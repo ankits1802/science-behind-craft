@@ -6,6 +6,7 @@ from typing import Any
 
 from app.composer.candidates import compose_request
 from app.composer.composer import ModelComposer
+from app.composer.translation import ModelTranslator
 from app.core.db import dispose_engine, session_scope, sessionmaker
 from app.planner.orchestrator import ResearchPlanner
 from app.providers import budget, router
@@ -30,7 +31,10 @@ async def run() -> dict[str, Any]:
     day_started_at = budget.day_start()
     left = day_budget_left(spent_since, day_started_at=day_started_at)
     embed = router_embedder(request_budget_usd=left)
-    composer = ModelComposer(model=router_structured_model(AiTask.COMPOSE, request_budget_usd=left))
+    composer = ModelComposer(
+        model=router_structured_model(AiTask.COMPOSE, request_budget_usd=left),
+        translator=ModelTranslator(model=router_structured_model(AiTask.TRANSLATE, request_budget_usd=left)),
+    )
 
     async def compose(pack: EvidencePack, question: str) -> ComposedAnswer:
         return await composer.compose(compose_request(pack, question))
