@@ -23,6 +23,20 @@ def test_the_defaults_cap_nothing() -> None:
     assert view["answerCapUsd"] == {"BASIC": None, "DETAILED": None, "EXPERT": None}
 
 
+def test_the_design_read_has_no_cap_until_one_is_set_and_lifted_again() -> None:
+    assert unlimited().design_read_usd is None
+    assert app_settings.public_view(dict(app_settings.DEFAULTS))["designReadCapUsd"] is None
+    current = dict(app_settings.DEFAULTS)
+    set_cap = app_settings.budget_changes({"designReadCapUsd": 0.5}, current)
+    assert set_cap == {spend_settings.DESIGN_READ_CAP_USD: 0.5}
+    assert app_settings.budget_changes({"designReadCapUsd": None}, current) == {
+        spend_settings.DESIGN_READ_CAP_USD: None
+    }
+    assert ceilings(**{spend_settings.DESIGN_READ_CAP_USD: 0.5}).design_read_usd == Decimal("0.5")
+    with pytest.raises(ValidationError):
+        AppSettingsUpdate.model_validate({"designReadCapUsd": -1})
+
+
 def test_the_answer_caps_per_depth_are_ai_budget_settings() -> None:
     assert ceilings().answer_usd == {
         "BASIC": Decimal("0.25"),

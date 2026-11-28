@@ -50,6 +50,9 @@ export function AiBudgetForm({ view, busy, onSave }: FormProps) {
           <CapField key={depth} label={`${DEPTH_NAMES[depth]}, dollars`} value={draft.answerCapUsd[depth] ?? ""} error={problems[`answerCapUsd.${depth}`]} busy={busy} onChange={(value) => change((d) => ({ ...d, answerCapUsd: { ...d.answerCapUsd, [depth]: value } }))} />
         ))}
       </BudgetGroup>
+      <BudgetGroup id="ai-budget-design-read" title="Each preview's design read" note="What the server's read of one preview's pictures may spend. Empty is no cap.">
+        <CapField label="Design read, dollars" value={draft.designReadCapUsd} error={problems.designReadCapUsd} busy={busy} onChange={(value) => change((d) => ({ ...d, designReadCapUsd: value }))} />
+      </BudgetGroup>
       <BudgetGroup id="ai-budget-role" title="Each person's day" note="What one person of each role may spend in a day. Master Admins have no caps.">
         {CAPPED_ROLES.map((role) => (
           <CapField key={role} label={`${roleLabel(role)}, dollars`} value={draft.roleDailyUsd[role] ?? ""} error={problems[`roleDailyUsd.${role}`]} busy={busy} onChange={(value) => change((d) => ({ ...d, roleDailyUsd: { ...d.roleDailyUsd, [role]: value } }))} />

@@ -12,8 +12,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import InvalidInput
 from app.models import AuditLog, DatasetTable, EnvDataset, MapLayerProposal, User
 from app.research.dataset_proposals import DatasetProposal
+from app.research.datasets import INDIA_OUTLINE_CAPTION
 from app.research.review_queue import LayerQueueItem, QueueApproval, QueueRejection, ReviewFilters
 from app.services import dataset_proposals as proposals
+from app.services.map_layer_served import served_layer, served_layers
 from app.services.review_queue import QueueAdapters, list_review_queue
 from app.services.review_queue_decisions import ItemRef, approve_item, reject_item
 from app.services.review_queue_errors import OwnItem
@@ -172,7 +174,7 @@ async def test_approving_and_rejecting_move_the_layer_with_an_audit_row(session:
     rejection = QueueRejection(reason="The licence page does not allow redistribution.")
     rejected = await reject_item(session, ItemRef("LAYERS", second.id), reviewer, rejection, now=NOW)
     assert (approved.kind, approved.status, rejected.status) == ("LAYERS", "APPROVED", "REJECTED")
-    assert "tools/maplayers" in approved.message
+    assert "draws it at once on its map" in approved.message
     await session.flush()
     assert (first.reviewedById, first.reviewNote, second.reviewNote) == (
         reviewer.id,
@@ -186,3 +188,44 @@ async def test_approving_and_rejecting_move_the_layer_with_an_audit_row(session:
     )
     assert actions.all() == ["review.layer_approved", "review.layer_rejected"]
     assert first.id not in await listed(session, reviewer)
+
+
+async def served_codes(session: AsyncSession) -> set[str]:
+    return {layer.code for layer in (await served_layers(session)).layers}
+
+
+async def test_an_approved_layer_is_drawn_from_its_stored_file_with_its_record_and_outline_caption(
+    session: AsyncSession,
+) -> None:
+    proposer = await person(session, "RESEARCHER")
+    stored = await proposed(session, proposer, "KV_TEST_SERVED_PITS")
+    row = await layer_row(session, stored.dataset.id)
+    approval = QueueApproval(note="Checked.")
+    await approve_item(session, ItemRef("LAYERS", row.id), await person(session, "ADMIN"), approval, now=NOW)
+    assert "KV_TEST_SERVED_PITS" in await served_codes(session)
+    served = await served_layer(session, "KV_TEST_SERVED_PITS")
+    assert served is not None
+    assert (served.layer.geometry, served.layer.layer_class, served.layer.features) == (
+        "POINT",
+        "POINT_SITES",
+        2,
+    )
+    assert (served.layer.variable, served.layer.unit) == ("clay pits recorded at the site", "count")
+    assert [feature.paths for feature in served.features] == [[[(69.75, 23.25)]], [[(72.5, 22.5)]]]
+    assert [feature.value for feature in served.features] == [4.0, None]
+    assert (served.dataset.code, served.dataset.licence) == ("KV_TEST_SERVED_PITS", "CC BY 4.0")
+    assert served.caption == INDIA_OUTLINE_CAPTION
+    assert len(served.version) == 64
+
+
+async def test_a_pending_or_rejected_layer_is_never_drawn(session: AsyncSession) -> None:
+    proposer = await person(session, "RESEARCHER")
+    await proposed(session, proposer, "KV_TEST_WAITING_PITS")
+    refused = await layer_row(session, (await proposed(session, proposer, "KV_TEST_REFUSED_PITS")).dataset.id)
+    rejection = QueueRejection(reason="The licence page does not allow redistribution.")
+    reviewer = await person(session, "ADMIN")
+    await reject_item(session, ItemRef("LAYERS", refused.id), reviewer, rejection, now=NOW)
+    shown = await served_codes(session)
+    assert "KV_TEST_WAITING_PITS" not in shown and "KV_TEST_REFUSED_PITS" not in shown
+    assert await served_layer(session, "KV_TEST_WAITING_PITS") is None
+    assert await served_layer(session, "KV_TEST_REFUSED_PITS") is None

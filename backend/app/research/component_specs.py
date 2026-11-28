@@ -13,6 +13,7 @@ from app.models.component_kinds import (
     DECLARED_ONLY_KINDS,
     PAGE_TOOL_KINDS,
     PIECE_KINDS,
+    TEAM_ART_KINDS,
 )
 
 from .base import ContractModel
@@ -46,16 +47,24 @@ SPEC_GROUPS: tuple[Mapping[str, type[ContractModel]], ...] = (
 )
 PAGE_TOOL = "the site builds the {kind} of every page from its data, so it is never delivered"
 AUTHORED_ART = (
-    "a {kind} draws an authored page's own art; give pictures with give_pictures and the site places them"
+    "a {kind} frames art the site generated for an authored page's own sections; give an AI picture with "
+    "give_pictures, where it rests on the facts it lists, and show it in a picture_plate"
+)
+TEAM_ART = (
+    "a {kind}'s panels are drawn only by the KalaVigyan team, with Gemini or ChatGPT image generation, so a "
+    "{kind} is never delivered"
 )
 MAP_POINTER = (
     "deliver a declared timeline_map instead: name each place by its Wikidata item, its LGD district or a "
     "cited coordinate, with the points, routes or undated facts that caption them, and the site resolves "
     "the places and draws the map on its own base map"
 )
-AUTHORED_SCRIPT = "a {kind} runs an authored page's own script; deliver a drawing or a diagram instead"
+AUTHORED_SCRIPT = (
+    "a {kind} lays its own stylesheet into the reader's page, outside the sandbox; deliver a coded_figure, "
+    "whose code runs in the sandboxed frame with the page's tokens, its cited values and a still"
+)
 AUTHORED_FORM = "a {kind} without places is an authored page's own route map; " + MAP_POINTER
-WITHHELD = (*PAGE_TOOL_KINDS, *AUTHORED_ART_KINDS, *AUTHORED_SCRIPT_KINDS)
+WITHHELD = (*PAGE_TOOL_KINDS, *AUTHORED_ART_KINDS, *TEAM_ART_KINDS, *AUTHORED_SCRIPT_KINDS)
 
 
 def _joined() -> Mapping[str, type[BaseModel]]:
@@ -91,6 +100,8 @@ def not_contributable(kind: str) -> str | None:
         return PAGE_TOOL.format(kind=kind)
     if kind in AUTHORED_ART_KINDS:
         return AUTHORED_ART.format(kind=kind)
+    if kind in TEAM_ART_KINDS:
+        return TEAM_ART.format(kind=kind)
     if kind in AUTHORED_SCRIPT_KINDS:
         return AUTHORED_SCRIPT.format(kind=kind)
     return None

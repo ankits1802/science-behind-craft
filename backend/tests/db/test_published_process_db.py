@@ -138,7 +138,7 @@ async def test_a_removed_layer_is_no_longer_fit_to_ship_and_keeps_its_file_and_r
     row = await session.get(MapLayerProposal, LAYER, populate_existing=True)
     assert row is not None and (row.status, row.reviewNote, row.sha256) == ("REJECTED", WHY, "b" * 64)
     assert confirmed.owners.empty
-    assert staged.items[0].outcome is not None and "tools/maplayers" in staged.items[0].outcome
+    assert staged.items[0].outcome is not None and "leaves the site's map at once" in staged.items[0].outcome
 
 
 async def test_a_placed_stage_is_refused_while_it_holds_a_picture_then_leaves_its_process_closing_up(

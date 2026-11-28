@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import logging
+import operator
 import uuid
 from collections.abc import Mapping
-from typing import Any, Literal
+from typing import Any, Literal, Protocol
 
 from pydantic import AwareDatetime, Field, ValidationError
+from sqlalchemy import ColumnElement
 
 from app.models.enums import COVERAGE_CLASSES, ENVIRONMENT_FACTORS, PLACE_ROLES
 from app.research.base import ContractModel
@@ -35,6 +37,8 @@ __all__ = [
     "IndexTerm",
     "IndexTiming",
     "IndexTool",
+    "dossier_held",
+    "holds_dossier",
     "stored_curated_page",
 ]
 
@@ -255,6 +259,7 @@ class CuratedPage(ContractModel):
     environment: list[IndexEnvironment]
     native_names: list[IndexNativeName] = Field(default_factory=list)
     claim_order: ClaimIds = Field(default_factory=list)
+    started: bool = Field(default=False, exclude_if=operator.not_)
 
     def concept_kinds(self) -> dict[uuid.UUID, str]:
         kinds = dict.fromkeys(self.craft_concepts.values(), "CRAFT")
@@ -284,3 +289,19 @@ def stored_curated_page(craft_id: uuid.UUID, page: Mapping[str, Any] | None) -> 
     except ValidationError:
         logger.warning("craft %s has a curated page index that no longer meets its model", craft_id)
         return None
+
+
+class StartedPage(Protocol):
+    @property
+    def started(self) -> bool: ...
+
+
+STARTED_KEY = CuratedPage.model_fields["started"].alias or "started"
+
+
+def holds_dossier(page: StartedPage) -> bool:
+    return not page.started
+
+
+def dossier_held(page_column: Any) -> ColumnElement[bool]:
+    return page_column[STARTED_KEY].as_boolean().is_not(True)

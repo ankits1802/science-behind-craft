@@ -1,13 +1,13 @@
 from __future__ import annotations
 
+import json
 import re
 import uuid
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable
 from datetime import datetime
-from types import MappingProxyType
 from typing import Annotated, Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import BaseModel, Field, model_validator
 
 from app.models.knowledge_pieces import LABEL_COLUMN_CHARS, LABEL_PATTERN
 
@@ -15,6 +15,7 @@ from .base import ContractModel, absent, empty
 from .component_proposals import ComponentMatch
 from .component_specs_general_delivery import CLAIMS_PER_UNIT_MAX, UnitKey
 from .crafts import SLUG_MAX_CHARS
+from .design_critique import DrawingAnswers, DrawingNote
 from .knowledge_writes import FactProposal
 from .layout_proposals import LAYOUT_NOTE_MAX_CHARS
 from .monograph_document import SUBJECT_KINDS
@@ -28,29 +29,24 @@ from .upload_links import CLAIMS_MAX, SlotDeclaration, UploadStart
 __all__ = [
     "ACCEPTED",
     "COMPONENT",
-    "COMPONENTS_PER_CALL_MAX",
     "FACT",
-    "FACTS_PER_CALL_MAX",
     "FACT_REF",
     "LAYOUT",
     "LISTED",
+    "PAGE_BYTES_MAX",
+    "PAGE_PARTS",
     "PAGE_PROPOSAL_SCHEMA_VERSION",
     "PART_KINDS",
     "PART_OUTCOMES",
-    "PER_CALL",
     "PICTURE",
-    "PICTURES_PER_CALL_MAX",
     "PREVIEW_OUTCOMES",
     "PROPOSAL_OUTCOMES",
     "REFUSED",
     "SECTION",
     "SHOWN",
     "STRUCTURE",
-    "STRUCTURE_PER_CALL_MAX",
     "TRANSLATION",
     "WITHDRAWAL",
-    "WITHDRAWALS_MAX",
-    "WITHDRAWALS_PER_CALL_MAX",
     "FactRef",
     "PageBundle",
     "PageComponent",
@@ -63,20 +59,13 @@ __all__ = [
     "PageWithdrawal",
     "PartReport",
     "fact_index",
-    "one_call_problem",
+    "oversized_problem",
+    "parts_bytes",
 ]
 
 PAGE_PROPOSAL_SCHEMA_VERSION = 1
-FACTS_MAX = 200
-STRUCTURE_MAX = 100
-COMPONENTS_MAX = 100
-PICTURES_MAX = 40
-WITHDRAWALS_MAX = 100
-FACTS_PER_CALL_MAX = 20
-STRUCTURE_PER_CALL_MAX = 20
-COMPONENTS_PER_CALL_MAX = 10
-PICTURES_PER_CALL_MAX = 10
-WITHDRAWALS_PER_CALL_MAX = 10
+PAGE_BYTES_MAX = 4_000_000
+PAGE_PARTS = ("facts", "structure", "components", "pictures", "withdrawals")
 NOTE_MAX_CHARS = 500
 WITHDRAW_REASON_MIN_CHARS = 3
 FACT, STRUCTURE, COMPONENT, LAYOUT, PICTURE, TRANSLATION, WITHDRAWAL, SECTION = PART_KINDS = (
@@ -93,21 +82,12 @@ ACCEPTED, REFUSED = PROPOSAL_OUTCOMES = ("ACCEPTED", "REFUSED")
 SHOWN, LISTED = "SHOWN", "LISTED"
 PREVIEW_OUTCOMES = (SHOWN, LISTED, REFUSED)
 PART_OUTCOMES = (ACCEPTED, REFUSED, SHOWN, LISTED)
-FACT_REF_PATTERN = r"^fact:(\d{1,3})$"
+FACT_REF_PATTERN = r"^fact:(\d{1,5})$"
 FACT_REF = re.compile(FACT_REF_PATTERN)
 SLUG_PATTERN = r"^[A-Za-z0-9-]+$"
-PER_CALL: Mapping[str, int] = MappingProxyType(
-    {
-        "facts": FACTS_PER_CALL_MAX,
-        "structure": STRUCTURE_PER_CALL_MAX,
-        "components": COMPONENTS_PER_CALL_MAX,
-        "pictures": PICTURES_PER_CALL_MAX,
-        "withdrawals": WITHDRAWALS_PER_CALL_MAX,
-    }
-)
-ONE_CALL = (
-    "a bundle sent in one call holds at most {most} {part}; a larger page is built in a draft, "
-    "edit_draft adding up to that many a call"
+OVERSIZED = (
+    "the page's parts would be {size} bytes, more than the {limit} one bundle or draft holds; propose the "
+    "page in two bundles, or submit the draft and open the next"
 )
 
 FactRef = Annotated[str, Field(pattern=FACT_REF_PATTERN)]
@@ -119,11 +99,14 @@ def fact_index(ref: str) -> int | None:
     return None if found is None else int(found.group(1))
 
 
-def one_call_problem(counts: Mapping[str, int]) -> str | None:
-    over = [(part, most) for part, most in PER_CALL.items() if counts.get(part, 0) > most]
-    if not over:
-        return None
-    return "; ".join(ONE_CALL.format(most=most, part=part) for part, most in over)
+def parts_bytes(parts: BaseModel) -> int:
+    dumped = parts.model_dump(mode="json", by_alias=True)
+    return len(json.dumps(dumped, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+
+
+def oversized_problem(parts: BaseModel) -> str | None:
+    size = parts_bytes(parts)
+    return None if size <= PAGE_BYTES_MAX else OVERSIZED.format(size=size, limit=PAGE_BYTES_MAX)
 
 
 class PageSubject(ContractModel):
@@ -184,20 +167,19 @@ class PageWithdrawal(ContractModel):
 class PageBundle(ContractModel):
     schema_version: Literal[1] = PAGE_PROPOSAL_SCHEMA_VERSION
     subject: PageSubject
-    facts: list[FactProposal] = Field(default_factory=list, max_length=FACTS_MAX)
-    structure: list[StructureProposal] = Field(default_factory=list, max_length=STRUCTURE_MAX)
-    components: list[PageComponent] = Field(default_factory=list, max_length=COMPONENTS_MAX)
+    facts: list[FactProposal] = Field(default_factory=list)
+    structure: list[StructureProposal] = Field(default_factory=list)
+    components: list[PageComponent] = Field(default_factory=list)
     layout: PageLayoutPart | None = None
-    pictures: list[PagePicture] = Field(default_factory=list, max_length=PICTURES_MAX)
+    pictures: list[PagePicture] = Field(default_factory=list)
     translation: PageTranslationPart | None = Field(default=None, exclude_if=absent)
-    withdrawals: list[PageWithdrawal] = Field(
-        default_factory=list, max_length=WITHDRAWALS_MAX, exclude_if=empty
-    )
+    withdrawals: list[PageWithdrawal] = Field(default_factory=list, exclude_if=empty)
     sections: list[SectionPart] = Field(default_factory=list, max_length=SECTIONS_MAX, exclude_if=empty)
     note: str | None = Field(default=None, min_length=1, max_length=NOTE_MAX_CHARS)
+    drawing_answers: DrawingAnswers = Field(default_factory=list, exclude_if=empty)
 
     def counts(self) -> dict[str, int]:
-        return {part: len(getattr(self, part)) for part in PER_CALL}
+        return {part: len(getattr(self, part)) for part in PAGE_PARTS}
 
     @model_validator(mode="after")
     def _holds_work(self) -> Self:
@@ -250,6 +232,7 @@ class PageProposalResult(ContractModel):
     parts: list[PartReport]
     message: str
     held: PageHeld | None = Field(default=None, exclude_if=absent)
+    drawing: list[DrawingNote] = Field(default_factory=list, exclude_if=empty)
 
 
 class PagePreviewResult(ContractModel):

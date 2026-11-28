@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Sequence
 from datetime import datetime
 
 from pydantic import ValidationError
@@ -8,20 +9,27 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import LayoutProposal, PagePreview, User
-from app.research.design_critique import DesignCritique
+from app.research.design_critique import DesignCritique, DrawingNote
 from app.research.page_proposals import ACCEPTED, LAYOUT, PagePreviewResult, PageProposalResult
 
 from .page_preview_links import preview_key, preview_token, token_preview
 from .page_reviews import DrawnPreview
 
 __all__ = [
+    "DRAWING_VERDICT",
     "attach_critique",
+    "carried_critique",
     "carry_critique",
     "critiqued",
     "latest_critique",
     "layout_critique",
     "stored_critique",
 ]
+
+DRAWING_VERDICT = (
+    "The proposer's AI wrote no critique of its last preview's pictures; it answered each fault the drawing "
+    "checks named."
+)
 
 
 async def critiqued(
@@ -77,11 +85,19 @@ async def carry_critique(
     session: AsyncSession, result: PageProposalResult, critique: DesignCritique | None
 ) -> None:
     layout = _accepted_layout(result)
-    proposal = None if critique is None or layout is None else await session.get(LayoutProposal, layout)
-    if critique is None or proposal is None:
+    if layout is None or (critique is None and not result.drawing):
         return
-    proposal.critique = critique.model_dump(mode="json")
+    proposal = await session.get(LayoutProposal, layout)
+    if proposal is None:
+        return
+    proposal.critique = carried_critique(critique, result.drawing).model_dump(mode="json")
     await session.flush()
+
+
+def carried_critique(critique: DesignCritique | None, drawing: Sequence[DrawingNote]) -> DesignCritique:
+    if critique is None:
+        return DesignCritique(verdict=DRAWING_VERDICT, drawing=list(drawing))
+    return critique.model_copy(update={"drawing": list(drawing)})
 
 
 def layout_critique(proposal: LayoutProposal) -> DesignCritique | None:

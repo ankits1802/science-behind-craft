@@ -24,14 +24,13 @@ PROPOSE_DESCRIPTION = (
     "(CONFLICT: their ids, no new fact), or a community or person a source names (GROUP_NAME: sources only, "
     "any craft; kept out of AI pictures, never shown). A category takes a reaction without a stage, a term, a "
     "question or a conflict. Stage and material keys are the page's own. Every name, colour and number "
-    "must be in a quote; the gates re-find every quote and grade each source. It waits for review; "
+    "must be in a quote; the gates re-find every quote and grade each source. Any craft or category takes "
+    "it: one with no curated page yet gets one, started by its first approved item. It waits for review; "
     "approval writes it into the page and its dossier, where a stage's after and why, a reaction with its "
     "formulas and an alternative become what the page's players and labs are composed from. A passing "
     "proposal completes the field task named as task_key. Names are snake_case."
 )
-NEEDS_PROPOSER = (
-    "propose_structure needs an account of Researcher or above; this account cannot propose structure."
-)
+NEEDS_PROPOSER = "propose_structure needs a signed-in account; this connection cannot propose structure."
 CHECKS_UNAVAILABLE = (
     "The checks could not run just now and nothing was stored; call propose_structure again later."
 )

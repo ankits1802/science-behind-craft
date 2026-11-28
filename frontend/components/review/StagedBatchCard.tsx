@@ -36,8 +36,6 @@ const DISCARD_DIALOG: ConfirmOptions = {
 };
 
 function BatchHeader({ batch, headingId }: { batch: StagedBatchView; headingId: string }) {
-  const open = batch.status === "OPEN";
-  const until = open ? batch.expiresAt : (batch.decidedAt ?? batch.expiresAt);
   const decided = `${lowerFirst(BATCH_STATUS_LABELS[batch.status])}${batch.decidedBy ? ` by ${batch.decidedBy}` : ""}`;
   return (
     <header className="grid gap-1">
@@ -46,8 +44,12 @@ function BatchHeader({ batch, headingId }: { batch: StagedBatchView; headingId: 
       </h3>
       <p className="font-ui text-label text-ink-3">
         Staged <time dateTime={batch.createdAt}>{formatDateTime(batch.createdAt)}</time>
-        {` · ${open ? "expires" : decided} `}
-        <time dateTime={until}>{formatDateTime(until)}</time>
+        {batch.decidedAt ? (
+          <>
+            {` · ${decided} `}
+            <time dateTime={batch.decidedAt}>{formatDateTime(batch.decidedAt)}</time>
+          </>
+        ) : null}
       </p>
     </header>
   );

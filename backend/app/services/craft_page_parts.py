@@ -11,7 +11,6 @@ from app.research.craft_page import (
     PagePicture,
     PagePlace,
     PageQuestion,
-    PageTerm,
 )
 from app.research.craft_page_process import (
     PageProcess,
@@ -35,7 +34,6 @@ __all__ = [
     "Visible",
     "page_communities",
     "page_differ",
-    "page_glossary",
     "page_pictures",
     "page_places",
     "page_process",
@@ -147,34 +145,6 @@ def page_questions(curated: CuratedPage | None, visible: Visible) -> list[PageQu
     ]
 
 
-def page_glossary(records: CraftPageRecords, visible: Visible) -> list[PageTerm]:
-    if records.curated is None:
-        return [
-            PageTerm(
-                key=term.key,
-                label=term.label,
-                names=list(term.names),
-                meaning=None,
-                language=None,
-                script=None,
-                claim_ids=[],
-            )
-            for term in records.terms
-        ]
-    return [
-        PageTerm(
-            key=term.term_key,
-            label=term.names[0] if term.names else term.term,
-            names=term.names,
-            meaning=term.meaning,
-            language=term.language,
-            script=term.script,
-            claim_ids=visible.keep(term.claim_ids),
-        )
-        for term in records.curated.glossary
-    ]
-
-
 def page_pictures(records: CraftPageRecords, visible: Visible) -> list[PagePicture]:
     if records.curated is not None:
         shown = shown_pictures(records.curated, records.media, visible.levels)
@@ -211,11 +181,12 @@ def page_process(records: CraftPageRecords, visible: Visible, differ: Sequence[D
         for p in records.process.processes
     }
     chosen = max(records.process.processes, key=lambda p: (counts[p.id], p.name), default=None)
+    unstaged = _unstaged(records.started, visible)
     if chosen is None:
-        return PageProcess(process_id=None, stages=[], reactions=[])
+        return PageProcess(process_id=None, stages=[], reactions=unstaged)
     stages = sorted((s for s in records.process.stages if s.process_id == chosen.id), key=lambda s: s.ordinal)
     shown = [_stored_stage(stage, records.process, (visible, differ)) for stage in stages]
-    return PageProcess(process_id=chosen.id, stages=[stage for stage in shown if stage], reactions=[])
+    return PageProcess(process_id=chosen.id, stages=[stage for stage in shown if stage], reactions=unstaged)
 
 
 def _stored_stage(
@@ -264,12 +235,20 @@ def _curated_process(
     stages = [
         _curated_stage(entry, rows[entry.stage_id], records, (visible, names, differ)) for entry in entries
     ]
-    unstaged = [_index_reaction(item, visible) for item in curated.reactions if item.reaction_id is None]
     return PageProcess(
         process_id=curated.process_id,
         stages=[stage for stage in stages if stage],
-        reactions=[reaction for reaction in unstaged if reaction],
+        reactions=_unstaged(curated, visible),
     )
+
+
+def _unstaged(page: CuratedPage | None, visible: Visible) -> list[PageReaction]:
+    found = [
+        _index_reaction(item, visible)
+        for item in (page.reactions if page else [])
+        if item.reaction_id is None
+    ]
+    return [reaction for reaction in found if reaction]
 
 
 def _curated_stage(

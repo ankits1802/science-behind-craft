@@ -11,7 +11,6 @@ from app.models import StoredDocument, StoredDocumentVersion
 from app.research.page_revalidation import PageOwners
 from app.research.review_queue import FactRetraction
 from app.research.staged_reviews import ConfirmedItem, StagedConfirmation
-from app.services import stored_document_versions
 from app.services.component_lifecycle import withdraw_registered
 from app.services.page_revalidation import claim_owners
 from app.services.review_queue_decisions import retract_fact
@@ -143,10 +142,9 @@ async def test_a_removal_leaves_the_pages_whose_copies_lack_its_mark_and_one_nam
     assert await removal_marks(session) == {FAMILY_SLUG: NOW, CATEGORY_SLUG: NOW}
 
 
-async def test_kept_versions_are_capped_per_page_and_language_keeping_the_newest(
-    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+async def test_every_superseded_version_is_kept_per_page_and_language_with_no_ceiling(
+    session: AsyncSession,
 ) -> None:
-    monkeypatch.setattr(stored_document_versions, "KEPT_VERSIONS_MAX", 2)
     await keep_superseded(session, current("craft", CRAFT_SLUG, version=1, language="hi"), now=NOW)
     await keep_superseded(session, current("family", FAMILY_SLUG, version=1), now=NOW)
     for version in (1, 2, 3):
@@ -161,6 +159,7 @@ async def test_kept_versions_are_capped_per_page_and_language_keeping_the_newest
         )
     )
     assert [tuple(row) for row in rows.all()] == [
+        (CRAFT_SLUG, "en", 1),
         (CRAFT_SLUG, "en", 2),
         (CRAFT_SLUG, "en", 3),
         (CRAFT_SLUG, "hi", 1),

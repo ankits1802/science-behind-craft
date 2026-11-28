@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Protocol
 
@@ -12,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.core.errors import InvalidInput
 from app.models import PagePreview, User
+from app.research.design_critique import DrawingAnswer, DrawingNote
 from app.research.page_render import (
     BROWSER,
     FAILED,
@@ -26,7 +28,7 @@ from app.research.page_render import (
     RenderResult,
     RenderUnmade,
 )
-from app.research.page_report_drawing import problem_line
+from app.research.page_report_drawing import answer_line, drawing_notes, unanswered_faults
 
 from .open_work_subjects import WorkSubject
 from .page_preview_links import preview_key, preview_token, token_preview
@@ -35,21 +37,23 @@ __all__ = [
     "RENDER_CLIENT_SECONDS",
     "PageRenderer",
     "RendererClient",
-    "drawing_refusal",
+    "answered_drawing",
+    "drawing_faults",
     "page_renderer",
     "record_drawing",
-    "refuse_a_failed_drawing",
 ]
 
 RENDER_CLIENT_SECONDS = RENDER_SECONDS + QUEUE_SECONDS + 5.0
-REFUSAL_LINES_MAX = 5
+UNANSWERED_LINES_MAX = 5
 NOT_RUNNING = "the renderer is not running on the API's box just now."
 NO_ANSWER = "the renderer did not answer within {seconds:g} s."
 OFF_CONTRACT = "the renderer answered {status} with a body off its contract."
-REFUSAL = (
-    "The latest preview of {kind} {slug} failed its drawing checks (rule 28 of the page checklist): {lines}. "
-    "Fix each one, call preview_page again and look at its pictures; propose_page takes the page once its "
-    "latest preview no longer fails them."
+UNANSWERED = (
+    "The latest preview of {kind} {slug} drew with faults its drawing checks name (rule 28 of the page "
+    "checklist), and these faults have no answer yet ({count}): {lines}. A fault never stops a page: "
+    "answer each drawn part's faults in drawing_answers [{{label, answer}}], saying what you changed or why "
+    "it stands, or fix them and call preview_page again. The faults and your answers go to the reviewer "
+    "with the page."
 )
 
 
@@ -96,9 +100,9 @@ async def record_drawing(
     await session.flush()
 
 
-async def drawing_refusal(
+async def drawing_faults(
     session: AsyncSession, user_id: uuid.UUID, subject: WorkSubject, *, now: datetime
-) -> str | None:
+) -> list[DrawnProblem]:
     row = await session.scalar(
         select(PagePreview)
         .where(
@@ -111,20 +115,26 @@ async def drawing_refusal(
         .limit(1)
     )
     if row is None or row.drawing != FAILED:
-        return None
-    problems = [DrawnProblem.model_validate(item) for item in row.drawingProblems or []]
-    lines = "; ".join(problem_line(problem) for problem in problems[:REFUSAL_LINES_MAX])
-    return REFUSAL.format(
-        kind=subject.kind, slug=subject.slug, lines=lines or "the problems its report named"
-    )
+        return []
+    return [DrawnProblem.model_validate(item) for item in row.drawingProblems or []]
 
 
-async def refuse_a_failed_drawing(
-    session: AsyncSession, user_id: uuid.UUID, subject: WorkSubject, *, now: datetime
-) -> None:
-    refusal = await drawing_refusal(session, user_id, subject, now=now)
-    if refusal is not None:
-        raise InvalidInput(refusal)
+async def answered_drawing(
+    session: AsyncSession,
+    user_id: uuid.UUID,
+    subject: WorkSubject,
+    answers: Sequence[DrawingAnswer],
+    *,
+    now: datetime,
+) -> list[DrawingNote]:
+    faults = await drawing_faults(session, user_id, subject, now=now)
+    waiting = unanswered_faults(faults, answers)
+    if waiting:
+        lines = "; ".join(answer_line(fault) for fault in waiting[:UNANSWERED_LINES_MAX])
+        raise InvalidInput(
+            UNANSWERED.format(kind=subject.kind, slug=subject.slug, count=len(waiting), lines=lines)
+        )
+    return drawing_notes(faults, answers)
 
 
 def _outcome(response: httpx.Response) -> RenderResult | RenderUnmade:

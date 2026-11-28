@@ -17,7 +17,6 @@ from app.core.rate_limit import (
     LAYOUT_PROPOSALS,
     PAGE_PREVIEWS,
     PAGE_PROPOSALS,
-    PICTURE_CHECKS,
     PROPOSAL_LIMITS,
     SITE_GAPS,
     STRUCTURE_PROPOSALS,
@@ -25,11 +24,13 @@ from app.core.rate_limit import (
     retry_after_value,
 )
 from app.models import User
-from app.research.page_proposals import COMPONENTS_MAX, FACTS_MAX, STRUCTURE_MAX, WITHDRAWALS_MAX
 
 __all__ = [
     "LIMIT_NOUNS",
+    "PAGE_COMPONENTS_AN_HOUR",
+    "PAGE_FACTS_AN_HOUR",
     "PAGE_PART_LIMITS",
+    "PAGE_STRUCTURE_AN_HOUR",
     "Spent",
     "proposal_limit",
     "refuse_page_part_when_spent",
@@ -48,15 +49,17 @@ LIMIT_NOUNS: Mapping[str, str] = MappingProxyType(
         STRUCTURE_PROPOSALS: "structure proposals",
         PAGE_PROPOSALS: "page bundles",
         PAGE_PREVIEWS: "page previews",
-        PICTURE_CHECKS: "picture checks",
         SITE_GAPS: "site gap reports",
     }
 )
+PAGE_FACTS_AN_HOUR = 200
+PAGE_STRUCTURE_AN_HOUR = 100
+PAGE_COMPONENTS_AN_HOUR = 200
 PAGE_PART_LIMITS: Mapping[str, int] = MappingProxyType(
     {
-        FACT_PROPOSALS: FACTS_MAX,
-        STRUCTURE_PROPOSALS: STRUCTURE_MAX,
-        COMPONENT_PROPOSALS: COMPONENTS_MAX + WITHDRAWALS_MAX,
+        FACT_PROPOSALS: PAGE_FACTS_AN_HOUR,
+        STRUCTURE_PROPOSALS: PAGE_STRUCTURE_AN_HOUR,
+        COMPONENT_PROPOSALS: PAGE_COMPONENTS_AN_HOUR,
     }
 )
 SPENT = "This account made {limit} {noun} this hour, the most one account may. Try again in {wait}."

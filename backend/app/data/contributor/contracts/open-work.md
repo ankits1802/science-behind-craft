@@ -411,7 +411,7 @@ answer and page.
   most 10, a reason of 12 to 300 characters saying what the picture shows) is recorded before any
   batch is taken. One account checks a link once (a partial unique index on `PictureCheck(linkId,
   userId)` where not `ruling`); a link another account holds, or one an Admin decided, is refused;
-  each verdict counts against the account's 60 `picture checks` an hour (`core/rate_limit`). The
+  no hourly allowance counts verdicts (decision 0259); the second look still decides a link. The
   verdict ends the account's reservation of the link (`COMPLETED`).
 - **Trust, both ways** (`research/picture_checks.checked_state`, from every verdict of the link in
   order). A `does_not_show` stops the link being served at once (`MediaRefClaim.refusedAt`); the
@@ -475,7 +475,7 @@ A proposal that names a task ends the proposer's reservation:
 | `extends?` with `extension` | `SUBJECT_LINK` keeps the extended label; `VARIANT` takes a new one |
 | `replaces?` | a registered component it takes the place of (Withdrawn, replaced, borrowed and held, below); a label of its own, never with `SUBJECT_LINK` |
 | `task_key?` | the task it completes (the checks, below) |
-| `spec` | the delivery: the kind's spec data, any of the 25 contributable kinds, authored or declared (a `timeline_map` declared only) |
+| `spec` | the delivery: the kind's spec data, any of the 28 contributable kinds, authored or declared (a `timeline_map` declared only) |
 | `units` | the delivery's units, `{u0001: {text, claimIds}}` |
 
 The delivery, `spec` and `units`, is required on MCP except for a `SUBJECT_LINK`, which carries none
@@ -540,7 +540,7 @@ The delivery, `spec` and `units`, is required on MCP except for a `SUBJECT_LINK`
   page.
 - **A steward's withdrawal is asked for.** For a steward it stores a one-item `StagedReview`
   (`staged_reviews.stage_request`: `COMPONENTS remove` off every page, the steward as proposer,
-  `clientName` `propose_page over MCP` or `the site's page proposal`, expiring in 3 days) that an
+  `clientName` `propose_page over MCP` or `the site's page proposal`, waiting until decided) that an
   Admin confirms on the Review page (`review-queue.md`, Staged over MCP), and the part answers
   `ACCEPTED`, `status STAGED`, no id, the component still on its pages. It needs a reason of 12 to
   500 characters, checked when the draft takes it and in the preview too; the same request already
@@ -616,7 +616,7 @@ The delivery, `spec` and `units`, is required on MCP except for a `SUBJECT_LINK`
 | `read_source` | sources | contribute | read-only, open-world | `SourceReading` |
 | `lookup` | sources | read | read-only, open-world | `LookupReply` |
 
-The page, draft and source tools need an account of Researcher or above (`PROPOSE_KNOWLEDGE`), but
+The page, draft and source tools need a signed-in account (`PROPOSE_KNOWLEDGE`, every role), but
 `lookup` and a pictures-only search, which anyone may call.
 
 - A write tool's changes are committed by the dispatch when it succeeds and rolled back when it
@@ -713,7 +713,7 @@ things more; a client on the 2025-11-25 handshake reaches everything above exact
   `supply_source.file` (a PDF or text file, 20 MB), `give_pictures.files` (one photograph for each
   picture that sets `upload true`, in order, 10 MB each, with the call's `declaration` and
   `confirmation`) and `propose_dataset.file` (the CSV, `.xlsx` workbook or GeoJSON whose `sha256` the
-  record gives, 5 MB); other clients see today's arguments. The first call checks everything the
+  record gives, 20 MB, decision 0259); other clients see today's arguments. The first call checks everything the
   bytes are not needed for, makes the same single-use slot as `upload` does and answers
   `upload_required` with the slot's url on the API origin (`PUT`, `Content-Type:
   application/octet-stream`, `credentials omit`) and its expiry, 75 minutes for each slot of a call
@@ -872,7 +872,7 @@ results' `nextStep`, never a description's.
 | Route | Who | Answer |
 |---|---|---|
 | `GET /api/knowledge/open-work?craftSlug&familySlug&categorySlug&field&kind&priority&limit` | anyone, counted against the public read limit when signed out; a signed-in reviewer also sees the review queues | `OpenWork`; wrong filters 422 |
-| `POST /api/knowledge/open-work/claim` and `/release`, body `{taskKey}` | `PROPOSE_KNOWLEDGE` (Researcher and above) | a reservation conflict or the held maximum 409, a key that is not open 422 |
+| `POST /api/knowledge/open-work/claim` and `/release`, body `{taskKey}` | `PROPOSE_KNOWLEDGE` (every role) | a reservation conflict or the held maximum 409, a key that is not open 422 |
 | `POST /api/knowledge/open-work/claims`, body `{taskKeys}` (1 to 10) | `PROPOSE_KNOWLEDGE` | `TaskClaims` |
 | `GET /api/knowledge/open-work/mine` | `PROPOSE_KNOWLEDGE` | `MyTasks` |
 | `GET /api/knowledge/stewardship` | `PROPOSE_KNOWLEDGE` | `MyCrafts` |
@@ -884,7 +884,8 @@ For stewardship, more than 10 crafts is 409, and a craft not stewarded or not kn
 ## Stewardship (round 7)
 
 A contributor adopts crafts and families (`steward_craft {craft_slug, action adopt}`, at most
-`STEWARD_CRAFTS_MAX` = 10 live at once) and drops them (`action drop`). A steward sees each craft's
+`STEWARD_CRAFTS_MAX` = 10 live at once below Professor, any number for a Professor and above, whose
+`my_work` shows `craftsMax` null; decision 0259) and drops them (`action drop`). A steward sees each craft's
 open work as one package (in `my_work`, and in the reply to an adoption), the tasks
 `list_open_work` gives for the craft (a family with its crafts) to that account, at most 200:
 
@@ -966,16 +967,18 @@ named and the tools that make them. A whole page from an account that publishes 
 instead of run. Each
 part of a bundle of more than one part counts against its kind's hour sized for one whole page
 (`api/proposal_limits.PAGE_PART_LIMITS`: 200 facts, 100 structure items, 200 components and
-withdrawals, each kind's bucket shared with single proposals; decision 0233), and the bundle also
+withdrawals, each kind's bucket shared with single proposals; decision 0233; none for a Professor and
+above, decision 0259), and the bundle also
 against the page bundles; a bundle of one part counts against that part's kind alone, as its
 retired tool did. A part is also refused when it names
 another page (a fact's or structure item's subject), when a category's bundle carries structure or
 pictures, when a component is keyed to another craft (`craft_slug` or a `CRAFT` subject), or when it
-cites a bundle fact that was refused. A page whose account's latest live preview of it failed its
-drawing checks (rule 28, below) is refused whole before any part runs, naming the problems; a later
-preview that does not fail them lifts it, and so does one whose pictures could not be made
-(`services/page_renders.refuse_a_failed_drawing`, run by `services/page_proposals.propose_page` and
-`services/page_holds.hold_page`). A refused part rolls back only itself: the others stand, and
+cites a bundle fact that was refused. Each fault the account's latest live preview of the page names
+(rule 28, below) waits for an answer in `drawing_answers [{label, answer}]` ('page' for the whole
+page), and the page waits only while a fault has none; the faults with their answers travel to the
+reviewer on the layout's critique (`services/page_renders.answered_drawing`, run by
+`services/page_proposals.propose_page` and `services/page_holds.hold_page`; decision 0259). A look
+fault never refuses the page. A refused part rolls back only itself: the others stand, and
 one report lists every part `{part, index, outcome ACCEPTED or REFUSED, status, id, message,
 upload?, matches?, waysOn?}` with the counts; a component refused for a close match carries the
 matches and the two ways on. A component citing a bundle fact that waits for review is stored, and
@@ -1108,7 +1111,8 @@ route whose model reads pictures (`providers/design_vision.py` over `providers/v
 by the same rubric with the design skill's sections 1 to 3 and Kutch Ajrakh's chapters as set; a
 drawing that failed its checks but drew its pictures is read, so a client that cannot see them learns
 what broke (decision 0248); it is SKIPPED with its reason when no picture came back, when its estimate passes the
-cap of $0.50 a preview (`DESIGN_READ_CAP_USD`), when the budget refuses it or the call fails, and a
+design read cap a Master Admin sets in the AI budget (`AI_DESIGN_READ_CAP_USD`, none by default;
+decision 0259), when the budget refuses it or the call fails, and a
 read of the same pictures (`pictures_key`, a SHA-256 over every picture's name and bytes) is taken
 from `DesignReadCache` for 30 days at no cost.
 
@@ -1146,16 +1150,16 @@ A draft is a page bundle built over many calls (`research/page_drafts.py`, `serv
 `propose_page` take its `draft_id`.
 
 - With `subject {kind, slug}`, the first edit opens one draft per account and page (the subject found
-  as `preview_page` finds it), and every later one works on the open one; an account holds at most
-  10 open drafts (`DRAFTS_OPEN_MAX`), and its drafts past their expiry are deleted when it opens one.
+  as `preview_page` finds it), and every later one works on the open one; a draft is kept until it is
+  proposed, never deleted for its age, and an account holds an open draft for as many pages as it
+  likes (decision 0259).
   With `draft_id` instead it works on that draft.
 - `add {facts?, structure?, components?, layout?, pictures?, supplied_sources?, withdrawals?, sections?,
   note?}` and `lists` append parts (a layout, lists or note replaces the draft's, a withdrawal of a
-  label the draft holds replaces it, and so does a section of a field the draft holds) and refuse an add past one call's bound (20 facts, 20 structure items,
-  10 components, 10 pictures, 10 withdrawals, `*_PER_CALL_MAX`, the bound of a bundle sent whole in
-  one call too), a draft past the room of a whole page (200 facts, 100 structure items, 100
-  components, 40 pictures, 100 withdrawals, 16 sections; decision 0233), 40 supplied sources, 4,000,000 bytes of
-  JSON (`DRAFT_BYTES_MAX`), a `fact:N` beyond its facts, a supplied source of another account, a
+  label the draft holds replaces it, and so does a section of a field the draft holds), any number of
+  each a call, and refuse a draft or a bundle sent whole past 4,000,000 bytes of JSON
+  (`research/page_proposals.PAGE_BYTES_MAX`, the one bound kept: it bounds the row and the memory a
+  call takes; decision 0259), more than one section a field, a `fact:N` beyond its facts, a supplied source of another account, a
   component without its spec (but a `SUBJECT_LINK`), a withdrawal of a component the account may not
   retire, or a placed borrowed component that cannot pass. `lists {mechanisms (up to 12),
   ambiguous_terms (up to 12), signature (fact:N or a fact id)}`.
@@ -1165,17 +1169,17 @@ A draft is a page bundle built over many calls (`research/page_drafts.py`, `serv
   `fact:i` refuses while a component, picture or the signature names it, and renumbers every later
   `fact:N`.
 - An edit with nothing to change returns the draft whole (`draft`), and with a `draft_id` a
-  submitted one too, until it expires.
+  submitted one too.
 - `preview_page {draft_id}` previews the draft's bundle (`PAGE_PREVIEWS`) and reports it with its
   lists; the draft keeps the link and the report's counts.
 - `propose_page {draft_id}` proposes the draft's bundle with the bundle's checks
   (`page_proposal_deps.page_proposed`, origin `AGENT`, `PAGE_PROPOSALS` and each part's own allowance)
   and keeps the result; the draft is then `SUBMITTED` and no longer changes.
-- Each change bumps `version`, moves `expiresAt` to 14 days on (`DRAFT_LIFETIME`) and drops the last
-  preview. Another account's draft, or an expired one, is "no open draft of yours".
+- Each change bumps `version` and drops the last preview. Another account's draft is "no open draft
+  of yours".
 
-`DraftView {schemaVersion 1, draftId, subject, state OPEN | SUBMITTED, version, updatedAt, expiresAt,
-bytes, bytesMax, counts and limits {facts, structure, components, layout, pictures, suppliedSources},
+`DraftView {schemaVersion 1, draftId, subject, state OPEN | SUBMITTED, version, updatedAt,
+bytes, bytesMax, counts {facts, structure, components, layout, pictures, suppliedSources},
 parts[{part, index, summary}], lists, preview {url, expiresAt, passed, failed, judged} | null, result
 (PageProposalResult) | null, draft (the whole parts, from an edit with nothing to change) | null, message, nextStep}` and
 `notices`.

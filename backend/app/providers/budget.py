@@ -55,6 +55,7 @@ class Ceilings:
     role_daily_usd: dict[str, Decimal | None]
     degrade_at: Decimal | None
     answer_usd: dict[str, Decimal | None]
+    design_read_usd: Decimal | None = None
 
     @classmethod
     def from_settings(cls, values: dict[str, Any]) -> Ceilings:
@@ -67,6 +68,7 @@ class Ceilings:
             role_daily_usd={role: cap_usd(cap) for role, cap in role_caps.items()},
             degrade_at=None if degrade_at is None else Decimal(str(degrade_at)),
             answer_usd={depth: cap_usd(cap) for depth, cap in answer_caps.items()},
+            design_read_usd=cap_usd(values.get(keys.DESIGN_READ_CAP_USD)),
         )
 
     def role_cap(self, role: str | None) -> Decimal | None:

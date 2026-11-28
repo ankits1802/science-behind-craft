@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "kind": "quiz",
+  "craft": "Bastar-Dhokra",
+  "craftName": "Bastar Dhokra",
+  "label": "bastar-dhokra/process/check-yourself-quiz",
+  "title": "Check yourself: casting a dhokra figure",
+  "description": "A short quiz on how a Bastar dhokra figure is cast: each question is a cited sentence with one word blanked, and the reader picks the word, then reads the sentence with its sources.",
+  "field": "PROCESS",
+  "within": null,
+  "spec": {
+    "title": "u0001",
+    "kicker": "Quiz",
+    "dek": "u0002",
+    "score": "u0003",
+    "status": "u0004",
+    "nextLabel": "Next question",
+    "questions": [
+      {
+        "before": "The caster wraps",
+        "after": "strings round the hard clay model.",
+        "choices": [
+          {
+            "term": "wax",
+            "right": true,
+            "sentence": [
+              "u0005"
+            ]
+          },
+          {
+            "term": "cotton",
+            "right": false,
+            "sentence": [
+              "u0006"
+            ]
+          }
+        ]
+      },
+      {
+        "before": "The model is covered with powdered soil from a",
+        "after": "hill.",
+        "choices": [
+          {
+            "term": "termite",
+            "right": true,
+            "sentence": [
+              "u0007"
+            ]
+          },
+          {
+            "term": "river",
+            "right": false,
+            "sentence": [
+              "u0008"
+            ]
+          }
+        ]
+      },
+      {
+        "before": "Molten metal is poured into the mould's funnel to replace the",
+        "after": ".",
+        "choices": [
+          {
+            "term": "wax",
+            "right": true,
+            "sentence": [
+              "u0009"
+            ]
+          },
+          {
+            "term": "clay",
+            "right": false,
+            "sentence": [
+              "u0010"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "units": {
+    "u0001": {
+      "text": "Check yourself",
+      "claims": []
+    },
+    "u0002": {
+      "text": "Questions on how a dhokra figure is cast, each answered by a sentence from the cited sources.",
+      "claims": [
+        "C061",
+        "C066",
+        "C070"
+      ]
+    },
+    "u0003": {
+      "text": "Your score",
+      "claims": []
+    },
+    "u0004": {
+      "text": "Choose the word that fills the blank",
+      "claims": []
+    },
+    "u0005": {
+      "text": "The caster wraps wax strings round the hard clay model.",
+      "claims": [
+        "C061"
+      ]
+    },
+    "u0006": {
+      "text": "Not cotton: the strings wrapped round the model are wax.",
+      "claims": [
+        "C061"
+      ]
+    },
+    "u0007": {
+      "text": "The model is covered with powdered soil from a termite hill.",
+      "claims": [
+        "C066"
+      ]
+    },
+    "u0008": {
+      "text": "Not a river: the soil is brought from a termite hill.",
+      "claims": [
+        "C066"
+      ]
+    },
+    "u0009": {
+      "text": "Molten metal is poured into the mould's funnel to replace the wax.",
+      "claims": [
+        "C070"
+      ]
+    },
+    "u0010": {
+      "text": "Not clay: the metal takes the place of the melted wax.",
+      "claims": [
+        "C070"
+      ]
+    }
+  },
+  "facts": {
+    "C061": {
+      "text": "Wax strings are wrapped closely around the hard, green-coated model, and further designs are added in plain wax.",
+      "quotes": [
+        {
+          "source": "S03",
+          "locator": "lines 1418-1421",
+          "quote": "When wax strings are ready as required, they are wrapped closely around the model, which is hard and dry and green with the application of sem-leaf liquid. When the model is totally covered with wax strings, designs of choice can be made with plain wax too."
+        },
+        {
+          "source": "S23",
+          "locator": "lines 103-104",
+          "quote": "7. Wrapping of strings (Tikkal Chadana): Wax strings are tightly wrapped around the dry clay form"
+        }
+      ]
+    },
+    "C066": {
+      "text": "A final layer of powdered termite-hill soil covers the model, with larger wax channels added to form an inverted funnel for pouring the metal.",
+      "quotes": [
+        {
+          "source": "S03",
+          "locator": "lines 1460-1461",
+          "quote": "Soil from the termite hill is brought, powdered and kneaded to make a smooth mixture."
+        },
+        {
+          "source": "S03",
+          "locator": "lines 1461-1464",
+          "quote": "a bigger channel or channels from wax are added to the earlier channels (for pouring metal) made at the bottom and covered with termite soil mixture to make the passage ready (inverted funnel shape) and dried."
+        }
+      ]
+    },
+    "C070": {
+      "text": "When the fired mould turns red it is held upside down, and molten metal from the crucible is poured into its funnel to replace the wax.",
+      "quotes": [
+        {
+          "source": "S03",
+          "locator": "lines 1476-1477",
+          "quote": "The model in the first furnace turns red on being properly kept in fire."
+        },
+        {
+          "source": "S03",
+          "locator": "lines 1478-1482",
+          "quote": "The model is held upside down for the liquid bell metal to be poured in the channels or funnels made at the bottom. The crucible is then lifted with long-handled pincers and the molten metal is poured in the funnel so that it can pass through the channel to replace the wax inside the model."
+        },
+        {
+          "source": "S15",
+          "locator": "lines 1162-1164",
+          "quote": "The wax inside the model is replaced by molten metal poured through funnel."
+        }
+      ]
+    }
+  },
+  "sources": {
+    "S03": {
+      "title": "Geographical Indications Journal No. 24",
+      "publisher": "Geographical Indications Registry, Government of India",
+      "year": 2008,
+      "url": "https://ipindia.nic.in/girindia/journal/24.pdf",
+      "reliability": "A"
+    },
+    "S15": {
+      "title": "Dhokra Shilp: The Bell Metal Craft of Bastar",
+      "publisher": "D'source, Industrial Design Centre, IIT Bombay",
+      "year": null,
+      "url": "https://dsource.in/sites/default/files/resource/dhokra-shilp/downloads/file/dhokra_shilp_bell_metal_craft_bastar.pdf",
+      "reliability": "B"
+    },
+    "S23": {
+      "title": "Dhokra craft Kondagaon",
+      "publisher": "Gaatha",
+      "year": null,
+      "url": "https://gaatha.org/Craft-of-India/dhokra-craft-kondagaon/",
+      "reliability": "D"
+    }
+  }
+}

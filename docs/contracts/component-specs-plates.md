@@ -48,7 +48,9 @@ chapter number, kicker, title with its id, dek and credit) and `masthead` (the f
 figure staged with the specimen label, its seal drawing, the held GI line, the place, the sources
 counted by grade and the curated day; the view writes "Monograph drawn from N sources", the
 reliability strip's spoken summary and "Curated 17 Nov 2026" from them). Every setting but the
-opener has a `figure`.
+opener has a `figure`. A contributor delivers a `picture_plate` or a `specimen_plate` in any setting
+but `masthead`, its picture an open-licence one with its credit and never an authored page's own
+`/monographs/` file (`component_specs_authored_delivery`, decision 0259).
 
 ### ai_illustration
 

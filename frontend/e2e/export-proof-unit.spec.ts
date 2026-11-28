@@ -149,10 +149,10 @@ test("a preview run's lesson note is listed under the exports, which still pass"
   expect(markdown).toContain("- no lesson pack was built: The Professor and Admin accounts sign in only on");
 });
 
-const LEARNER_CAPABILITIES = ["ASK_STANDARD", "VOICE", "GENERATE_IMAGE", "SAVE_EXPORT"];
+const LEARNER_CAPABILITIES = ["ASK_STANDARD", "VOICE", "GENERATE_IMAGE", "SAVE_EXPORT", "PROPOSE_KNOWLEDGE"];
 const SERVED_CAPABILITIES: Record<"STUDENT" | "RESEARCHER", string[]> = {
   STUDENT: LEARNER_CAPABILITIES,
-  RESEARCHER: [...LEARNER_CAPABILITIES, "GENERATE_VIDEO", "READ_RESEARCHER_QUOTES", "PROPOSE_KNOWLEDGE", "RUN_ENRICHMENT", "ACCEPT_ALIASES"]
+  RESEARCHER: [...LEARNER_CAPABILITIES, "GENERATE_VIDEO", "READ_RESEARCHER_QUOTES", "RUN_ENRICHMENT", "ACCEPT_ALIASES"]
 };
 
 test("the production nav expectation for learners is what the client draws for them with the capabilities the server grants", () => {

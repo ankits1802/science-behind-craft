@@ -19,6 +19,7 @@ const VIEW: AiBudgetView = {
   degradeAtFraction: 0.8,
   roleDailyUsd: { STUDENT: 0.5, ARTISAN: null, RESEARCHER: 3, PROFESSOR: 5, ADMIN: 10, MASTER_ADMIN: null },
   answerCapUsd: { BASIC: 0.25, DETAILED: 1, EXPERT: null },
+  designReadCapUsd: null,
   dailyAllowances: { STUDENT: { VOICE_SECONDS: 600, IMAGE: 5, VIDEO: 0 }, ARTISAN: NONE, RESEARCHER: NONE, PROFESSOR: NONE, ADMIN: NONE, MASTER_ADMIN: NONE },
   signUpMode: "ROSTER",
   domainAllowlist: []
@@ -42,7 +43,9 @@ test("an empty field is no cap both ways, and a Master Admin is never capped", (
   expect(draft.roleDailyUsd).not.toHaveProperty("MASTER_ADMIN");
   const sent = draftBudget({ ...draft, monthlyCeilingUsd: "", answerCapUsd: { ...draft.answerCapUsd, EXPERT: "2.5" } });
   expect([sent.monthlyCeilingUsd, sent.mediaCapUsd, sent.answerCapUsd.EXPERT, sent.dailyAllowances.STUDENT.VOICE_SECONDS]).toEqual([null, null, 2.5, 600]);
-  expect(Object.keys(sent).sort()).toEqual(["answerCapUsd", "dailyAllowances", "degradeAtFraction", "mediaCapUsd", "monthlyCeilingUsd", "roleDailyUsd"]);
+  expect(Object.keys(sent).sort()).toEqual(["answerCapUsd", "dailyAllowances", "degradeAtFraction", "designReadCapUsd", "mediaCapUsd", "monthlyCeilingUsd", "roleDailyUsd"]);
+  expect([draft.designReadCapUsd, sent.designReadCapUsd]).toEqual(["", null]);
+  expect(draftBudget({ ...draft, designReadCapUsd: "0.5" }).designReadCapUsd).toBe(0.5);
 });
 
 test("a draft is checked as the server checks it", () => {
@@ -51,11 +54,14 @@ test("a draft is checked as the server checks it", () => {
   expect(Object.keys(budgetProblems({ ...draft, monthlyCeilingUsd: "-1" }))).toEqual(["monthlyCeilingUsd"]);
   expect(Object.keys(budgetProblems({ ...draft, monthlyCeilingUsd: String(USD_CAP_MAX + 1) }))).toEqual(["monthlyCeilingUsd"]);
   expect(budgetProblems({ ...draft, mediaCapUsd: "900" })).toEqual({ mediaCapUsd: "The media cap can't exceed the monthly ceiling." });
+  expect(Object.keys(budgetProblems({ ...draft, designReadCapUsd: "-1" }))).toEqual(["designReadCapUsd"]);
+  expect(budgetProblems({ ...draft, designReadCapUsd: "" })).toEqual({});
   for (const mark of ["0", "1.5"]) expect(Object.keys(budgetProblems({ ...draft, degradeAtFraction: mark }))).toEqual(["degradeAtFraction"]);
   const halved = { ...draft, dailyAllowances: { ...draft.dailyAllowances, ADMIN: { VOICE_SECONDS: "2.5", IMAGE: "", VIDEO: String(ALLOWANCE_MAX + 1) } } };
   expect(Object.keys(budgetProblems(halved))).toEqual(["dailyAllowances.ADMIN.VOICE_SECONDS", "dailyAllowances.ADMIN.VIDEO"]);
   const admin = readRepo("backend", "app", "schemas", "admin.py");
   expect(admin).toContain("monthlyCeilingUsd: float | None = Field(default=None, ge=0, le=100_000)");
+  expect(admin).toContain("designReadCapUsd: float | None = Field(default=None, ge=0, le=1_000)");
   expect(admin).toContain("dailyAllowances: dict[str, dict[str, Annotated[int, Field(ge=0, le=1_000_000)] | None]] | None = None");
 });
 

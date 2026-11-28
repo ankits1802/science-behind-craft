@@ -25,6 +25,7 @@ __all__ = [
     "COLUMNS_MAX",
     "DATASET_UPLOAD_LIFETIME",
     "DATASET_UPLOAD_ROUTE",
+    "MEGABYTE",
     "ROWS_MAX",
     "SLOT_PREFIX",
     "TABLE_BYTES_MAX",
@@ -40,8 +41,9 @@ __all__ = [
     "upload_url",
 ]
 
-TABLE_BYTES_MAX = 5 * 1024 * 1024
-ROWS_MAX = 20_000
+MEGABYTE = 1024 * 1024
+TABLE_BYTES_MAX = 20 * MEGABYTE
+ROWS_MAX = 250_000
 COLUMNS_MAX = 60
 CELL_MAX_CHARS = 500
 TABLE_TYPES = ("text/csv", *WORKBOOK_TYPES)
@@ -129,7 +131,7 @@ def upload_types(proposal: DatasetProposal) -> list[str]:
 def parsed_table(data: bytes, *, sheet: str | None = None) -> ParsedTable:
     if not data or len(data) > TABLE_BYTES_MAX:
         raise TableRefused(
-            f"a table is 1 byte to {TABLE_BYTES_MAX // (1024 * 1024)} MB of CSV or an .xlsx workbook"
+            f"a table is 1 byte to {TABLE_BYTES_MAX // MEGABYTE} MB of CSV or an .xlsx workbook"
         )
     if not is_workbook(data):
         return _table(_csv_lines(data, sheet))

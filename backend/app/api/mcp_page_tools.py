@@ -44,7 +44,7 @@ from .mcp_guide_steps import (
     refuse_unread,
 )
 from .mcp_input import Question
-from .mcp_page_arguments import ONE_WORK, EditDraft, PageWork, PreviewWork, bundle_parts
+from .mcp_page_arguments import ONE_WORK, EditDraft, PageWork, PreviewWork, ProposeWork, bundle_parts
 from .mcp_page_texts import (
     ADD,
     CONFIRM,
@@ -232,10 +232,11 @@ def _pictures(images: list[RenderedImage]) -> list[ToolImage]:
     ]
 
 
-async def _propose_page(context: ToolContext, arguments: PageWork) -> PageReply:
+async def _propose_page(context: ToolContext, arguments: ProposeWork) -> PageReply:
     user, now = contributor(context, "propose_page", STUDIO_DOES), datetime.now(UTC)
     sent(context)
-    bundle, row, _ = await _work(context, user, arguments, now)
+    given, row, _ = await _work(context, user, arguments, now)
+    bundle = arguments.answered(given)
     whole = row is not None or bundle_parts(bundle) > 1
     if whole:
         await refuse_tool_when_spent(PAGE_PROPOSALS, user)
@@ -316,7 +317,7 @@ PAGE_TOOLS: tuple[Tool, ...] = (
         "propose_page",
         "Propose a page or one of its parts",
         PROPOSE_DESCRIPTION,
-        PageWork,
+        ProposeWork,
         PageReply,
         _propose_page,
         CONTRIBUTE_SCOPE,

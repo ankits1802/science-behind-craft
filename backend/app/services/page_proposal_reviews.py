@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import Capability, can, decides_own
 from app.models import (
     Claim,
     ComponentProposal,
@@ -100,11 +100,12 @@ async def open_page_proposals(
     session: AsyncSession, viewer: User, *, site: str, now: datetime
 ) -> PageProposalList:
     _reviewer(viewer)
+    others = [] if decides_own(viewer) else [PageProposal.userId != viewer.id]
     rows = await session.scalars(
         select(PageProposal)
         .where(
             PageProposal.closedAt.is_(None),
-            PageProposal.userId != viewer.id,
+            *others,
             PageProposal.createdAt >= now - OPEN_WINDOW,
         )
         .order_by(PageProposal.createdAt.desc(), PageProposal.id.desc())
@@ -134,7 +135,7 @@ async def reviewable(
     row = await session.get(PageProposal, proposal_id, with_for_update=lock)
     if row is None:
         raise UnknownItem(NO_PROPOSAL.format(id=proposal_id))
-    if row.userId == viewer.id:
+    if row.userId == viewer.id and not decides_own(viewer):
         raise OwnItem(OWN)
     return row
 

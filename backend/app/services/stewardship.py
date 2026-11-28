@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import InvalidInput, Refused
 from app.models import Craft, CraftSteward, User
 from app.research.open_work import TASKS_LIMIT_MAX, Viewer, WorkFilters
-from app.research.stewardship import STEWARD_CRAFTS_MAX, MyCrafts, StewardPackage, Stewardship
+from app.research.stewardship import MyCrafts, StewardPackage, Stewardship, steward_crafts_max
 
 from .open_work import list_open_work
 from .open_work_subjects import WorkSubject, craft_subject, craft_subjects
@@ -22,10 +22,12 @@ FAMILY = "family"
 TOO_MANY = "This account stewards {count} crafts, the most one account may; drop one with steward_craft before adopting another."
 NOT_ADOPTED = "This account does not steward {slug}; my_work lists the crafts it stewards."
 DROPPED = "This account no longer stewards {slug}; its open work stays open to everyone."
-LISTED = (
-    "This account stewards {count} of at most {most} crafts; each craft's tasks not open at your last look "
-    "come first, as new gaps. Stewardship never reserves a task: reserve_tasks does."
+LISTED_TAIL = (
+    "each craft's tasks not open at your last look come first, as new gaps. Stewardship never reserves a "
+    "task: reserve_tasks does."
 )
+LISTED = "This account stewards {count} of at most {most} crafts; " + LISTED_TAIL
+LISTED_UNCAPPED = "This account stewards {count} crafts, with no ceiling for its role; " + LISTED_TAIL
 
 
 async def adopt_craft(
@@ -34,8 +36,9 @@ async def adopt_craft(
     subject = await craft_subject(session, slug)
     row = await _live(session, user.id, subject.id)
     if row is None:
-        held = await _adopted(session, user.id)
-        if held >= STEWARD_CRAFTS_MAX:
+        most = steward_crafts_max(user)
+        held = await _adopted(session, user.id) if most is not None else 0
+        if most is not None and held >= most:
             raise Refused(CRAFTS_ADOPTED, TOO_MANY.format(count=held))
         row = await _stored(session, user.id, subject.id, now=now)
     return await _package(session, user.id, row, subject, site=site, now=now)
@@ -72,11 +75,13 @@ async def my_crafts(session: AsyncSession, user: User, *, site: str, now: dateti
         for row in rows
         if row.craftId in subjects
     ]
+    most = steward_crafts_max(user)
+    listed = LISTED_UNCAPPED if most is None else LISTED
     return MyCrafts(
         crafts=packages,
         adopted=len(packages),
-        adopted_max=STEWARD_CRAFTS_MAX,
-        message=LISTED.format(count=len(packages), most=STEWARD_CRAFTS_MAX),
+        adopted_max=most,
+        message=listed.format(count=len(packages), most=most),
     )
 
 

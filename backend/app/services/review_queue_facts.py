@@ -8,7 +8,7 @@ from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.clock import INDIA_TZ
-from app.core.roles import ROLE_LABELS, role_value
+from app.core.roles import ROLE_LABELS, decides_own, role_value
 from app.models import CandidateCheck, Claim, ReviewEvent, User
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
 from app.research.review_queue import (
@@ -108,7 +108,7 @@ async def _gated_claim(
     claim = await session.get(Claim, claim_id, with_for_update=True)
     if claim is None or not await _decidable(session, claim):
         raise UnknownItem(f"No proposed or researched fact has the id {claim_id}.")
-    if claim.createdById == reviewer.id and not own_allowed:
+    if claim.createdById == reviewer.id and not (own_allowed or decides_own(reviewer)):
         raise OwnItem("A reviewer does not decide their own fact; they may only retract it.")
     return claim
 

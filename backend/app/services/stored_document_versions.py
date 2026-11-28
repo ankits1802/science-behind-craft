@@ -15,7 +15,6 @@ from app.research.page_revalidation import PageOwners
 from .open_work_subjects import CATEGORY, WorkSubject
 
 __all__ = [
-    "KEPT_VERSIONS_MAX",
     "PAGE_LOCK",
     "PAGE_REVALIDATE",
     "REBUILD_RETRY",
@@ -38,8 +37,6 @@ PAGE_LOCK = "stored-document:{space}:{slug}"
 REMOVAL_LOCK = "stored-document:removals"
 CRAFT_SPACE = "craft"
 PAGE_REVALIDATE = timedelta(seconds=604_800)
-KEPT_VERSIONS_AN_HOUR = 1
-KEPT_VERSIONS_MAX = int(PAGE_REVALIDATE / timedelta(hours=1)) * KEPT_VERSIONS_AN_HOUR
 REBUILD_RETRY = timedelta(minutes=10)
 REMOVED_GRACE = 2 * REBUILD_RETRY
 REFRESH_RETRY = REBUILD_RETRY
@@ -81,7 +78,6 @@ async def keep_superseded(session: AsyncSession, row: StoredDocument, *, now: da
             set_={name: statement.excluded[name] for name in KEPT_COLUMNS},
         )
     )
-    await _capped(session, row)
 
 
 async def superseded_row(
@@ -141,23 +137,6 @@ async def drop_kept_versions(
         .where(_owned(StoredDocument, reached))
         .values(removedAt=now)
         .execution_options(synchronize_session=False)
-    )
-
-
-async def _capped(session: AsyncSession, row: StoredDocument) -> None:
-    same = and_(
-        StoredDocumentVersion.subjectKind == row.subjectKind,
-        StoredDocumentVersion.subjectSlug == row.subjectSlug,
-        StoredDocumentVersion.language == row.language,
-    )
-    newest = (
-        select(StoredDocumentVersion.version)
-        .where(same)
-        .order_by(StoredDocumentVersion.version.desc())
-        .limit(KEPT_VERSIONS_MAX)
-    )
-    await session.execute(
-        delete(StoredDocumentVersion).where(same, StoredDocumentVersion.version.not_in(newest))
     )
 
 

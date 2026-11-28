@@ -8,6 +8,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.geo.datasets import region_dataset
 from app.models import EnvDataset, MapLayerProposal, User
 from app.research.map_layer_geojson import layer_bounds
@@ -27,8 +28,8 @@ REJECTED = "REJECTED"
 LAYER_ORIGIN = KIND_ORIGINS[LAYERS][0]
 MESSAGES = {
     APPROVED: (
-        "Approved: an engineer adds it to the site's maps through tools/maplayers from the stored layer and "
-        "its record; nothing is drawn until then."
+        "Approved: the site draws it at once on its map from the stored layer, under its dataset record and "
+        "credit, with the Survey of India outline drawn above it."
     ),
     REJECTED: "Rejected: the layer stays private and is never drawn, and the reason is kept with it.",
 }
@@ -65,7 +66,7 @@ async def _decided(
     row = await session.get(MapLayerProposal, proposal_id, with_for_update=True)
     if row is None:
         raise UnknownItem(f"No map layer proposal has the id {proposal_id}.")
-    if row.proposerId == reviewer.id:
+    if row.proposerId == reviewer.id and not decides_own(reviewer):
         raise OwnItem("A reviewer does not decide their own proposal.")
     if row.status != PENDING:
         raise DecisionConflict(f"This proposal is {row.status.lower()} already. Reload the queue.")

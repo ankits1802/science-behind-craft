@@ -15,9 +15,7 @@ from app.models import User
 from app.research.base import ContractModel, absent
 from app.research.staged_reviews import (
     APPLIED,
-    BATCH_DAYS,
     REFUSED,
-    STAGED_ITEMS_PER_DAY_MAX,
     StagedBatchView,
 )
 from app.services.review_queue_errors import DecisionConflict, NotYourQueue, UnknownItem
@@ -48,7 +46,7 @@ TICK = "item_{number}"
 CONFIRM_MESSAGE = (
     "Your AI client {client} staged {count} review decisions for you. Nothing is published or changed until a "
     "person confirms; only your answer here counts, and each decision you confirm runs the Review page's own "
-    "checks again. What you leave waits on {url} for {days} days.\n\n{lines}"
+    "checks again. What you leave waits on {url} until an Admin confirms or discards it.\n\n{lines}"
 )
 CHOICES = (
     (ALL, "Confirm all of them"),
@@ -59,7 +57,7 @@ CHOICE_HELP = "All, only the ticked ones, or none for now"
 TICK_HELP = "Counts only when you choose to confirm the ones you tick"
 WAITS = (
     "The person {how} in their client, so nothing is published yet: the staged batch waits until an Admin "
-    "confirms it on {url}, within {days} days."
+    "confirms or discards it on {url}."
 )
 DECLINED, NONE_CHOSEN, NONE_TICKED, UNANSWERED = (
     "declined to confirm",
@@ -90,9 +88,6 @@ class StageReply(ContractModel):
     batch_id: uuid.UUID | None
     staged: list[StagedLine]
     refused: list[StagedLine]
-    staged_today: int
-    per_day_max: int = STAGED_ITEMS_PER_DAY_MAX
-    expires_at: datetime | None
     confirm_at: str
     published: bool = False
     batch: StagedBatchView | None = Field(default=None, exclude_if=absent)
@@ -102,7 +97,7 @@ class StageReply(ContractModel):
 def confirm_question(summary: StagedSummary, *, url: str) -> Question:
     lines = "\n".join(f"{line.position + 1}. {line.words}" for line in summary.lines)
     message = CONFIRM_MESSAGE.format(
-        client=summary.client_name, count=len(summary.lines), url=url, days=BATCH_DAYS, lines=lines
+        client=summary.client_name, count=len(summary.lines), url=url, lines=lines
     )
     properties: dict[str, Mapping[str, Any]] = {CHOICE: choice("Confirm", CHOICE_HELP, CHOICES)}
     for line in summary.lines:
@@ -179,7 +174,7 @@ def _waiting(answer: Answer | None, url: str) -> str:
         how = DECLINED
     else:
         how = NONE_TICKED if answer.text(CHOICE) == SOME else NONE_CHOSEN
-    return WAITS.format(how=how, url=url, days=BATCH_DAYS)
+    return WAITS.format(how=how, url=url)
 
 
 def _reviewer(context: ToolContext) -> User | None:

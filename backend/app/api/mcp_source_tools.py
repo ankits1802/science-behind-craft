@@ -32,9 +32,7 @@ PROPOSE_DESCRIPTION = (
     "other. Every name inside the proposal is snake_case; the old camelCase names work until the next release "
     "and say so in notices."
 )
-NEEDS_PROPOSER = (
-    "propose_source needs an account of Researcher or above; this account cannot propose sources."
-)
+NEEDS_PROPOSER = "propose_source needs a signed-in account; this connection cannot propose sources."
 CHECKS_UNAVAILABLE = (
     "The checks could not run just now and nothing was stored; call propose_source again later."
 )

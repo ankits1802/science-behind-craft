@@ -59,7 +59,7 @@ async def test_a_client_that_shows_forms_asks_the_person_what_each_staged_item_w
     assert request["method"] == "elicitation/create" and request["params"]["mode"] == "form"
     message = request["params"]["message"]
     assert message.startswith("Your AI client Claude staged 3 review decisions for you. Nothing is published")
-    assert f"What you leave waits on {REVIEW} for 3 days." in message
+    assert f"What you leave waits on {REVIEW} until an Admin confirms or discards it." in message
     assert "\n1. Approve “An indigo vat turns blue at its surface.”: it is published for readers." in message
     assert "\n2. Reject “Lime keeps the indigo vat alkaline.”: it is not published" in message
     assert (
@@ -119,7 +119,7 @@ async def test_a_declined_or_empty_answer_leaves_the_batch_waiting_on_the_review
     assert "batch" not in content and content["published"] is False and content["batchId"] == str(BATCH_ID)
     assert content["message"] == (
         f"The person {how} in their client, so nothing is published yet: the staged batch waits until an Admin "
-        f"confirms it on {REVIEW}, within 3 days."
+        f"confirms or discards it on {REVIEW}."
     )
     assert desk.batch is not None and desk.batch.status == "OPEN"
 
@@ -236,7 +236,6 @@ async def test_an_open_batch_is_its_own_proposer_s_through_the_client_that_stage
         clientName="Claude",
         status="OPEN",
         createdAt=now,
-        expiresAt=now + timedelta(days=3),
     )
     own = staged_review_summary.own_open_batch
     session: Any = held
@@ -244,6 +243,8 @@ async def test_an_open_batch_is_its_own_proposer_s_through_the_client_that_stage
     assert await own(session, BATCH_ID, person(OTHER_ID), grant_id=GRANT_ID, now=now) is None
     assert await own(session, BATCH_ID, person(), grant_id=uuid.uuid4(), now=now) is None
     assert await own(session, uuid.uuid4(), person(), grant_id=GRANT_ID, now=now) is None
-    assert await own(session, BATCH_ID, person(), grant_id=GRANT_ID, now=now + timedelta(days=4)) is None
+    assert (
+        await own(session, BATCH_ID, person(), grant_id=GRANT_ID, now=now + timedelta(days=40)) is held.batch
+    )
     held.batch.status = "CONFIRMED"
     assert await own(session, BATCH_ID, person(), grant_id=GRANT_ID, now=now) is None

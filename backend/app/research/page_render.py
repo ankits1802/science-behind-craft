@@ -10,6 +10,7 @@ from pydantic import Field
 from app.models.page_previews import PREVIEW_DRAWINGS
 
 from .base import ContractModel
+from .design_critique import DRAWN_FAULTS_MAX
 from .monograph_document import MonographDocument
 from .page_report_rules import OPENING, PICTURE_KIND
 from .spec_strings import spec_strings
@@ -79,7 +80,6 @@ CHAPTERS_SHOWN_MAX = 12
 IMAGE_BYTES_MAX = 1_000_000
 RENDER_SECONDS = 35.0
 QUEUE_SECONDS = 5.0
-PROBLEMS_MAX = 60
 PAGE_LABEL = "page"
 PICTURE_HOSTS = ("upload.wikimedia.org",)
 CHART_KINDS = frozenset({"chart"})
@@ -146,7 +146,7 @@ class RenderedImage(ContractModel):
 
 
 class RenderResult(ContractModel):
-    problems: list[DrawnProblem] = Field(max_length=2 * PROBLEMS_MAX)
+    problems: list[DrawnProblem] = Field(max_length=DRAWN_FAULTS_MAX)
     images: list[RenderedImage]
     blocked: list[str] = Field(default_factory=list)
     seconds: float = Field(ge=0)

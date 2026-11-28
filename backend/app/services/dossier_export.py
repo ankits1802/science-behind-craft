@@ -16,6 +16,7 @@ from app.curation.dossier_text import dossier_text
 from app.curation.files import CATEGORIES_DIR_NAME, CURATION_DIR, check_path, read_check_file
 from app.models import Craft, CraftCategory, CuratedCategory, CuratedCraft
 
+from .curated_index import dossier_held
 from .curation_keys import CURATED_STATUS
 from .dossier_diff import dossier_changes
 from .dossier_export_assembly import ExportedDossier, exported_dossier
@@ -93,11 +94,15 @@ class ExportRun:
 
 async def curated_slugs(session: AsyncSession) -> tuple[list[str], list[str]]:
     crafts = await session.scalars(
-        select(Craft.slug).where(Craft.id.in_(select(CuratedCraft.craftId))).order_by(Craft.slug)
+        select(Craft.slug)
+        .where(Craft.id.in_(select(CuratedCraft.craftId).where(dossier_held(CuratedCraft.page))))
+        .order_by(Craft.slug)
     )
     categories = await session.scalars(
         select(CraftCategory.slug)
-        .where(CraftCategory.id.in_(select(CuratedCategory.categoryId)))
+        .where(
+            CraftCategory.id.in_(select(CuratedCategory.categoryId).where(dossier_held(CuratedCategory.page)))
+        )
         .order_by(CraftCategory.slug)
     )
     return list(crafts.all()), list(categories.all())

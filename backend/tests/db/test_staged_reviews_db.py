@@ -7,7 +7,6 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.errors import InvalidInput
 from app.models import AuditLog, Claim, OAuthGrant, OAuthToken, ReviewEvent, Source, StagedReviewItem, User
 from app.research.review_queue import QueueApproval
 from app.research.staged_reviews import ConfirmedItem, StagedConfirmation, StagedDecision
@@ -128,7 +127,7 @@ async def test_staging_checks_each_decision_by_the_review_rules_and_changes_noth
     assert "not marked" in refused[5]
     assert "earlier in the same call" in refused[6]
     assert staged.batch is not None and staged.batch.clientName == "Claude"
-    assert staged.batch.expiresAt == NOW + timedelta(days=3) and staged.today == 3
+    assert not hasattr(staged.batch, "expiresAt") and len(staged.items) == 3
     assert await statuses(session) == before
     assert await session.scalar(select(Source.title).where(Source.id == SOURCE)) == "Indigo vats"
     events = await session.scalars(select(ReviewEvent).where(ReviewEvent.claimId.in_([AGENT_WAITING, LIVE])))
@@ -188,21 +187,21 @@ async def test_confirming_checks_each_item_again_and_refuses_one_decided_meanwhi
     assert second.outcome is not None and "cannot be rejected" in second.outcome
 
 
-async def test_a_batch_expires_after_three_days_and_is_neither_listed_nor_confirmed(
+async def test_a_batch_waits_past_three_days_listed_and_confirmed_with_its_items_checked_again(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
     staged = await stage_decisions(session, asked()[:1], await caller_of(session, people.admin), now=NOW)
     assert staged.batch is not None
-    listed = await open_batches(session, now=NOW + timedelta(days=2))
+    later = NOW + timedelta(days=30)
+    listed = await open_batches(session, now=later)
     assert [batch.id for batch in listed.batches] == [staged.batch.id]
-    assert listed.batches[0].proposed_by == people.admin.name
-    later = NOW + timedelta(days=3, minutes=1)
-    assert (await open_batches(session, now=later)).batches == []
+    assert (listed.batches[0].proposed_by, listed.batches[0].status) == (people.admin.name, "OPEN")
     chosen = StagedConfirmation(items=[ConfirmedItem(id=staged.items[0].id, action="approve", reason=WHY)])
+    await confirm_batch(session, staged.batch.id, chosen, people.admin, now=later)
+    assert (await statuses(session))[AGENT_WAITING] == "APPROVED"
     with pytest.raises(DecisionConflict):
         await confirm_batch(session, staged.batch.id, chosen, people.admin, now=later)
-    assert (await statuses(session))[AGENT_WAITING] == "DRAFT"
 
 
 async def test_a_review_connection_almost_a_year_old_still_only_stages_and_a_person_confirms(
@@ -244,20 +243,13 @@ async def test_only_an_admin_stages_or_confirms_and_a_discarded_batch_is_closed(
         await confirm_batch(session, staged.batch.id, chosen, people.admin, now=NOW)
 
 
-async def test_staging_stops_at_the_day_s_allowance(
-    seeded: tuple[AsyncSession, People], monkeypatch: pytest.MonkeyPatch
-) -> None:
+async def test_staging_has_no_daily_ceiling(seeded: tuple[AsyncSession, People]) -> None:
     session, people = seeded
     caller = await caller_of(session, people.admin)
-    await stage_decisions(session, asked()[:1], caller, now=NOW)
-    assert await staged_reviews.staged_today(session, people.admin, now=NOW) == 1
-    monkeypatch.setattr(
-        staged_reviews,
-        "day_allowance_problem",
-        lambda today, count: None if today + count <= 2 else f"{today} and {count}",
-    )
-    with pytest.raises(InvalidInput, match="1 and 2"):
-        await stage_decisions(session, asked()[1:2] + asked()[4:5], caller, now=NOW)
+    first = await stage_decisions(session, asked()[:1], caller, now=NOW)
+    second = await stage_decisions(session, asked()[1:2] + asked()[4:5], caller, now=NOW)
+    assert first.batch is not None and second.batch is not None
+    assert not hasattr(staged_reviews, "staged_today") and len(second.items) == 2
 
 
 async def test_a_confirmed_source_correction_and_differ_clearing_reach_the_records_with_their_audits(

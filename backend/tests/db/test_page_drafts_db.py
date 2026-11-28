@@ -8,7 +8,8 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
 from app.models import CraftCategory, PageDraft, User
-from app.research.page_drafts import DRAFT_LIFETIME, DraftAddition
+from app.research import page_proposals
+from app.research.page_drafts import DraftAddition
 from app.research.page_proposals import PageProposalResult, PageSubject
 from app.research.supplied_sources import SupplySource
 from app.services import page_drafts, supplied_sources
@@ -70,19 +71,19 @@ async def test_one_open_draft_per_account_and_page(session: AsyncSession) -> Non
     other = await page_drafts.create_draft(session, owner, subject(SECOND), now=NOW)
     theirs = await page_drafts.create_draft(session, await person(session), subject(), now=NOW)
     assert first.id == again.id and len({first.id, other.id, theirs.id}) == 3
-    assert (first.state, first.version, first.expiresAt) == ("OPEN", 1, NOW + DRAFT_LIFETIME)
+    assert (first.state, first.version) == ("OPEN", 1)
+    assert not hasattr(first, "expiresAt")
 
 
-async def test_an_unknown_page_and_too_many_open_drafts_are_refused(
-    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+async def test_an_unknown_page_is_refused_and_open_drafts_have_no_count_ceiling(
+    session: AsyncSession,
 ) -> None:
     owner = await person(session)
     with pytest.raises(InvalidInput, match="No category has the slug"):
         await page_drafts.create_draft(session, owner, subject("draft-test-missing"), now=NOW)
-    monkeypatch.setattr(page_drafts, "DRAFTS_OPEN_MAX", 1)
-    await page_drafts.create_draft(session, owner, subject(), now=NOW)
-    with pytest.raises(InvalidInput, match="1 open drafts"):
-        await page_drafts.create_draft(session, owner, subject(SECOND), now=NOW)
+    first = await page_drafts.create_draft(session, owner, subject(), now=NOW)
+    second = await page_drafts.create_draft(session, owner, subject(SECOND), now=NOW)
+    assert first.id != second.id and (first.state, second.state) == ("OPEN", "OPEN")
 
 
 async def test_parts_are_kept_changed_and_counted_with_each_version(session: AsyncSession) -> None:
@@ -92,7 +93,7 @@ async def test_parts_are_kept_changed_and_counted_with_each_version(session: Asy
     added = await page_drafts.add_to_draft(
         session, owner, draft.id, adding(facts=[FACT], note="Trade first."), now=later
     )
-    assert (added.version, added.expiresAt, added.bytes > 0) == (2, later + DRAFT_LIFETIME, True)
+    assert (added.version, added.updatedAt, added.bytes > 0) == (2, later, True)
     held = page_drafts.held_parts(added)
     assert (len(held.facts), held.note) == (1, "Trade first.")
     removed = await page_drafts.remove_from_draft(session, owner, draft.id, ("fact", 0), now=later)
@@ -101,15 +102,17 @@ async def test_parts_are_kept_changed_and_counted_with_each_version(session: Asy
     assert view.draft is not None and view.counts.facts == 0 and view.parts == []
 
 
-async def test_another_account_s_or_an_expired_draft_is_not_found(session: AsyncSession) -> None:
+async def test_another_account_s_draft_is_not_found_and_an_idle_draft_is_never_deleted(
+    session: AsyncSession,
+) -> None:
     owner = await person(session)
     draft = await page_drafts.create_draft(session, owner, subject(), now=NOW)
     with pytest.raises(InvalidInput, match="No open draft of yours"):
         await page_drafts.own_draft(session, await person(session), draft.id, now=NOW)
-    with pytest.raises(InvalidInput, match="No open draft of yours"):
-        await page_drafts.own_draft(session, owner, draft.id, now=NOW + DRAFT_LIFETIME)
-    fresh = await page_drafts.create_draft(session, owner, subject(), now=NOW + DRAFT_LIFETIME)
-    assert fresh.id != draft.id and await session.get(PageDraft, draft.id) is None
+    a_year_on = NOW + timedelta(days=365)
+    assert (await page_drafts.own_draft(session, owner, draft.id, now=a_year_on)).id == draft.id
+    again = await page_drafts.create_draft(session, owner, subject(), now=a_year_on)
+    assert again.id == draft.id and await session.get(PageDraft, draft.id) is not None
 
 
 async def test_a_draft_holds_at_most_its_size_and_only_its_own_sources(
@@ -124,7 +127,7 @@ async def test_a_draft_holds_at_most_its_size_and_only_its_own_sources(
         await page_drafts.add_to_draft(
             session, owner, draft.id, adding(supplied_sources=[supplied.row.id]), now=NOW
         )
-    monkeypatch.setattr(page_drafts, "DRAFT_BYTES_MAX", 100)
+    monkeypatch.setattr(page_proposals, "PAGE_BYTES_MAX", 100)
     with pytest.raises(InvalidInput, match="more than the 100"):
         await page_drafts.add_to_draft(session, owner, draft.id, adding(facts=[FACT]), now=NOW)
 

@@ -27,7 +27,7 @@ from app.research.retrieval import VISIBLE_SENSITIVITY
 from .catalogue_rows import CatalogueExtras, ConceptLink, curated_hero, material_link
 from .craft_claim_counts import craft_claim_counts
 from .craft_page_records import PAGE_MODE
-from .curated_index import CuratedPage, IndexPicture
+from .curated_index import CuratedPage, IndexPicture, dossier_held
 from .media_ref_store import stored_media_refs
 
 __all__ = ["load_catalogue_extras"]
@@ -72,7 +72,9 @@ def _depths(
 
 async def _curated_pictures(session: AsyncSession) -> CuratedPictures:
     rows = await session.execute(
-        select(CuratedCraft.craftId, CuratedCraft.coverage, CuratedCraft.page[PICTURES_KEY])
+        select(CuratedCraft.craftId, CuratedCraft.coverage, CuratedCraft.page[PICTURES_KEY]).where(
+            dossier_held(CuratedCraft.page)
+        )
     )
     found: CuratedPictures = {}
     for craft_id, coverage, pictures in rows.all():

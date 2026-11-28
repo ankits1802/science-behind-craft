@@ -164,12 +164,12 @@ async def test_a_declared_slot_gets_its_own_token_and_keeps_the_declaration(
 @pytest.mark.parametrize(
     ("user", "held", "facts", "says"),
     [
-        (person("STUDENT"), 0, {FACT: "x"}, "Researcher or above"),
+        (person("VISITOR"), 0, {FACT: "x"}, "needs a signed-in account"),
         (person(), 10, {FACT: "x"}, "holds 10 open upload links"),
         (person(), 0, {}, f"No shown fact has the id {FACT}"),
     ],
 )
-async def test_a_link_is_refused_to_a_student_past_ten_open_links_or_for_a_fact_not_shown(
+async def test_a_link_is_refused_to_no_known_role_past_ten_open_links_or_for_a_fact_not_shown(
     monkeypatch: pytest.MonkeyPatch, user: User, held: int, facts: dict[uuid.UUID, str], says: str
 ) -> None:
     shown(monkeypatch, facts)

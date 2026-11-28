@@ -115,7 +115,7 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   contributor re-sources it from keep it (`knowledge_view.contributor_claims_for`, and
   `claim_conditions(..., held=HELD_KEPT)`), its failed quotes shown as unquoted citations: MCP
   `get_facts` (`knowledge_api.craft_facts`) reads a craft's or family's facts through it for a
-  Researcher or above (`knowledge_api.held_facts_for`: `PROPOSE_KNOWLEDGE`), so a contributor
+  signed-in account (`knowledge_api.held_facts_for`: `PROPOSE_KNOWLEDGE`), so a contributor
   finds the held fact there to re-source it, and through `claims_for` for anyone else.
 - **A failed quote is never shown as a quote**: a view drops the words of a citation whose last
   check is `FAIL` and labels it `INFERRED` (`knowledge_view.shown_quote`), so a corroborated fact

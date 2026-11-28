@@ -4,8 +4,8 @@
 and each chapter at 1440 px, every picture captioned with its chapter. Before you propose, read
 them as the page's designer would, chapter by chapter, against this rubric; write down what you
 would fix; fix it; and preview again with your notes as `critique`. The critique is feedback you
-give yourself and the reviewer, never a gate: only rule 28 and the truth and safety checks refuse a
-page. The reviewer of your layout reads it beside the proposal, so they see what you judged.
+give yourself and the reviewer, never a gate: only the truth and safety checks refuse a page, and
+rule 28's faults need answers. The reviewer of your layout reads it beside the proposal, so they see what you judged.
 
 Read the design system first (`kalavigyan-design/1`, its principles, non-negotiables and colours by
 role in the four themes), then how Kutch Ajrakh set the same kind of chapter (`bar/1` lists its

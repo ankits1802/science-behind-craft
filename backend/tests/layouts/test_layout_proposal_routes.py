@@ -216,8 +216,10 @@ async def test_an_agent_s_layout_alone_goes_to_the_page_proposal_as_the_agent(
         "Lead.",
     )
     student = await call_tool({"bundle": bundle}, mcp_context("STUDENT"))
-    assert student["isError"] is True and "Researcher or above" in student["content"][0]["text"]
-    assert len(seen) == 1
+    assert student["isError"] is False and len(seen) == 2
+    unknown = await call_tool({"bundle": bundle}, mcp_context("VISITOR"))
+    assert unknown["isError"] is True and "needs a signed-in account" in unknown["content"][0]["text"]
+    assert len(seen) == 2
 
 
 def http(role: str, monkeypatch: pytest.MonkeyPatch, outcome: Any) -> TestClient:

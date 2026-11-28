@@ -604,9 +604,8 @@ An Admin or Master Admin with two-step verification on can review from their AI 
    selected. An edit shows each field's before and after, and is confirmed with the values it was
    staged with. Each item is checked again and applied as the Review page applies a decision, audited
    with the client and the person who confirmed it, and the pages it touched are refreshed. A removed
-   map layer an engineer already shipped in `tools/maplayers` stays on the maps until the engineer
-   takes it out. A batch
-   expires after three days; Discard batch closes one unapplied. A client that shows forms (protocol
+   contributed map layer leaves the site's map at once. A batch waits until it is confirmed or
+   discarded; Discard batch closes one unapplied. A client that shows forms (protocol
    2026-07-28, Claude Code among them) asks the Admin at once, in the client, to confirm all, some or
    none of the batch just staged, with what each item does and, for a page, a link that opens it on
    Review as it stood and as it will be; the same checks and audits run, and what is not confirmed
