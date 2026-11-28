@@ -114,8 +114,9 @@ and a count of the rest):
    SVG name colours only by design role, name no font, keep text at 12 px or more and blend no two
    roles in a gradient (The design's vocabulary, below); a swatch or dip names a depicted material;
    a spec sends no `themes`, which the server draws; and every free drawing of a `drawing`, a
-   `diagram`, a player, a toggle or a label card meets the bar for hand-drawn art, and every other
-   kind's free drawing paints no depicted material (The hand-drawn figure, below).
+   `diagram`, a player, a toggle or a label card is read against the bar for hand-drawn art, and every
+   other kind's free drawing for a depicted material, and what falls short is returned as `advice`,
+   never refused (The hand-drawn figure, below; decision 0262).
 
 The close-match search of `open-work.md` runs first: a copy of a registered component is refused
 before its spec is read.
@@ -335,17 +336,18 @@ time.
 A map of a page's places is drawn by the site, never by the contributor: a spec names its places
 and the dated points, routes and undated facts that caption them, the server resolves every place
 through the place finder the answers use, and the web draws it with the answers' timeline map on
-the site's own base map. A contributed `drawing` or authored `map_layer` that is a map by hand is
-refused with the same pointer (The hand-drawn map, below).
+the site's own base map. A contributed `drawing` or authored `map_layer` may be a map by hand; only
+one that draws India's outline or international border is refused with the same pointer (The
+hand-drawn map, below).
 
 | Part | What it holds |
 |---|---|
 | `head` | `{title, caption?}`, as every declared kind |
-| `places` | 1 to 30, each `{name, home?}` and one of `wikidata` (a Wikidata item, Q and digits), `district` (an LGD district code) or a cited coordinate (`longitude`, `latitude` and `at`, the unit that states both numbers and cites the fact that holds them); `name` is a label unit; `home: true` marks the page's own place, hatched in terracotta |
-| `points` | up to 40 `{place, yearFrom, yearTo, text}`: a place at a span of years |
-| `routes` | up to 40 `{start, end, yearFrom, yearTo, text}`: a move between two places |
-| `undated` | up to 40 `{place?, text}`: a fact of a place with no year, pinned at every year |
-| `layers` | up to 3 names the site holds, drawn beneath the places: `relief`, `rivers`, `minerals` (`tools/maplayers`, mirrored in `backend/app/data/layers`) or a district layer of `geo/layers.MAP_LAYERS` with stored values; at most one area layer (relief or a district layer) |
+| `places` | 1 to 99 (decision 0262), each `{name, home?}` and one of `wikidata` (a Wikidata item, Q and digits), `district` (an LGD district code) or a cited coordinate (`longitude`, `latitude` and `at`, the unit that states both numbers and cites the fact that holds them); `name` is a label unit; `home: true` marks the page's own place, hatched in terracotta |
+| `points` | up to 400 `{place, yearFrom, yearTo, text}`: a place at a span of years |
+| `routes` | up to 400 `{start, end, yearFrom, yearTo, text}`: a move between two places |
+| `undated` | up to 400 `{place?, text}`: a fact of a place with no year, pinned at every year |
+| `layers` | names the site holds, each once, drawn beneath the places: `relief`, `rivers`, `minerals` (`tools/maplayers`, mirrored in `backend/app/data/layers`) or a district layer of `geo/layers.MAP_LAYERS` with stored values; at most one area layer (relief or a district layer) |
 
 The model (`DeclaredTimelineMapSpec`) refuses a place named two ways or none, a coordinate without
 its `at`, a map with no point, route or undated fact, an index past the places, a place no entry
@@ -425,13 +427,14 @@ they are cached before the view nears (decision 0216). The mineral symbols and a
 fills are drawn from their files once the view loads. It rests on its last year with every place
 pinned; motion is only the entries' colour change, which both reduced-motion switches turn off.
 
-**The hand-drawn map** (`research/drawn_maps.drawn_map_problems`, in check 8 for `drawing` and
-`map_layer`): a drawing is a map, and refused with `component_specs.MAP_POINTER`, when it paints the
-base map's land, coast, borders or salt flats (`BASE_MAP_ROLES`), draws with the page kit's map
-frame and pins (`KIT_MAP_CLASSES`, `data-pin`), marks two or more places as dots in the place
-colours (`PLACE_ROLES`: terracotta, the map marker and place roles), or draws an outline of 60 or
-more points (`OUTLINE_VERTICES_MIN`) with two or more dots on it. A section, a mechanism, a vat or
-a drawing with one place dot is not a map.
+**The hand-drawn map** (`research/drawn_maps.drawn_boundary_problems`, in check 8 for `drawing` and
+`map_layer`; decision 0262): a map drawn by hand is allowed, its land, coast, rivers, routes, pins
+and places its own. Only India's outline is the law's: a drawing that paints India's international
+boundary or the land beyond it (`BOUNDARY_ROLES`: `--map-border-intl`, `--map-land-foreign`), or
+uses the classes the kit paints in them (`BOUNDARY_CLASSES`), is refused with
+`component_specs.MAP_POINTER`, since India is drawn only by the Survey of India outline the site's
+base carries (a `timeline_map`, a `map_layer` or a coded figure's `map`). An outline of India drawn in
+another role cannot be told from a region's land and is not refused.
 
 ## The figure kit (decision 0199)
 
@@ -455,10 +458,11 @@ copies for the web (`frontend/lib/artKit.ts`), and both sides' tests hold the th
 | `species` | `role` (`reactant`, `reagent`, `product`), `material?` or `mark?` (`clear`, `gas`, `ion`, the lane's marks, one or neither), `breaks` (default false, a reactant's only) | a species of one reaction as a bead in its material with the speckle texture and an ink edge; a colourless one by its mark: `clear` a raised bead with a solid ink-2 edge and a glint, `gas` three small rings, `ion` a bead with an ink-1 edge round a smaller ring; one with neither a dashed outline marked `data-kit-uncoloured`, which the preview's rule 27 names and its drawing checks fail (decision 0252); a crack across it where a bond breaks, a small arrow into a reagent that arrives; a scene of species stands the reactants and reagents before an arrow and the products after it (decision 0228) | every family |
 
 Motifs are `star`, `lattice`, `dots` and `lines`. A material is a depicted `--dye-*` or `--dip-*`
-token the design system records (`drawing_roles.MATERIAL_ROLES`); a material no record holds is
-refused and asked for first. Every part has a `label`, a unit that cites the facts that state it,
-as does every layer of a section (check 7, `kit_label_problems`); a part takes no coordinate,
-size or colour of its own.
+token the design system records (`drawing_roles.MATERIAL_ROLES`), or the material's colour as
+`#RRGGBB` (`art_kit.STATED_COLOUR`) when its label's cited facts state a colour, never the
+interactive indigo itself (`research/material_colours.py`, decision 0262). Every part has a `label`,
+a unit that cites the facts that state it, as does every layer of a section (check 7,
+`kit_label_problems`); a part takes no coordinate or size of its own.
 
 | Spec part | What it holds |
 |---|---|
@@ -486,8 +490,8 @@ material and the four layouts, at the sheet's widths, in the theme its switches 
 
 **Kit scenes** (decision 0200). A player's step, phase and stage drawing, a toggle's stage box and a
 label card's seal take a kit scene beside the free drawing: `{parts, motion?}`, one to three parts
-of the same vocabulary, or up to eight when every part is a species of one reaction
-(`SPECIES_PER_SCENE_MAX`, as a diagram panel), each labelled by a cited unit (`component_specs_kit_scene.KitScene`, told
+of the same vocabulary, or up to sixteen when every part is a species of one reaction, as many as
+a recorded reaction holds (`SPECIES_PER_SCENE_MAX`, decision 0262, as a diagram panel), each labelled by a cited unit (`component_specs_kit_scene.KitScene`, told
 from a drawing by `parts`). The five kinds are `KIT_SCENE_KINDS`: `reaction_player` (a step's
 `scene.art`, its where icon then optional), `dip_player` (`scene` and each phase's `drawing`),
 `stage_player` (`drawing`), `choice_toggle` (a `stage` part's `drawing`) and `label_card`
@@ -503,7 +507,9 @@ switch. The kit plays every reaction, dip and stage player on its own once it is
 a `drawing` or `diagram` delivery carries (a `drawing`'s SVG, a `diagram`'s drawing and chain
 drawings) and every free scene of the five kinds that take a kit scene (`drawn_art.scene_problems`:
 a player's scenes, phase and stage drawings, a toggle's stage box, a card's seal; icons excepted)
-is refused, naming the kit part to use, when it
+is accepted with `advice` naming the kit part to use (`component_specs_general_delivery.spec_advice`,
+returned on the delivery, `ComponentProposalResult` and the preview's and proposal's part reports;
+decision 0262), when it
 
 - sets text off the type scale: drawn at 320 px wide, a text is 12, 13, 14 or 16 px, within a
   quarter of a pixel (`UI_SIZES_PX`; under 12 px the vocabulary's floor refuses it);
@@ -527,12 +533,14 @@ places paints. A paint that names a variable is followed through the drawing's o
 included, is resolved where it is declared and inherited as CSS inherits it, a fallback is read
 too, and a property that refers to itself stands for nothing, so its paint is the parent's; a
 variable the drawing does not declare and the design does not define for a drawing (the page's
-`--dip-c` or `--hand`) is refused, since the page may hold a depicted material in it.
+`--dip-c`) is refused, since the page may hold a depicted material in it. The kit's illustration
+palette, `--ill-*` and `--hand`, defined on every page, is a design paint a drawing may use for a
+hand-made plate or scene (decision 0262); a drawing still keeps to the kit's classes and its box.
 
 A free scene in line work, painting no depicted material, is kept: a molecule's structure or an
 emblem drawn in ink. Every other kind's free drawing (an authored `chart`'s, a `map_layer`'s and
-the like: `drawn_art.data_drawing_problems`) draws data, and is refused, pointing to a composed
-diagram, when it paints a depicted material by the same reading; its words are not read, since a
+the like: `drawn_art.data_drawing_problems`) draws data, and is accepted with advice pointing to a
+composed diagram when it paints a depicted material by the same reading; its words are not read, since a
 data figure's subjects (water, cotton, the sun, layers) are the kit's words too. The molecule
 drawings of `structure_diagram` and `molecule_3d` (`MOLECULE_KINDS`) and a swatch's motif
 (`SWATCH_KINDS`: a swatch shows its depicted material by design, its print in it) are not held to
@@ -552,10 +560,12 @@ site's base, a stage scene that moves, a three.js model, a film the site holds p
 cited steps.
 
 - **The spec**: `head {title, caption?}`; `alt`, a unit saying what it shows; `code`, an HTML
-  fragment of at most 64 KiB with `style` and plain `script` elements; `values`, up to 120
+  fragment of at most 256 KiB with `style` and plain `script` elements; `values`, up to 120
   `{key, value, reading}`, every number it plots, animates or states, each stated by its `reading`
   unit; `texts`, up to 120 `{key, unit}`, the units whose words it shows; `libraries`, any of `d3`
-  (7.9.2, global `d3`) and `three` (0.187.0, global `THREE`); `map {layers, districts}`; `films`, up
+  (7.9.2, global `d3`), `three` (0.187.0, global `THREE`), `anime` (anime.js 3.2.2, global `anime`)
+  and `rough` (Rough.js 4.6.6, global `rough`), another vendored on request (`report_site_gap`);
+  `map {layers, districts}`; `films`, up
   to 4 `{key, src}` with `src` a film the site serves under `/monographs/`, or `{key, clip}` with `clip`
   the id of an approved AI video of the media store made from a fact the figure cites; and `still`, an SVG of
   the figure at rest, sent only when the code draws no single `svg` (a canvas or WebGL scene).
@@ -587,7 +597,7 @@ Delivery refuses it only for: a number it shows that is not one of its values (a
 to 12 is free), a sentence of its own past 80 characters, or a key `texts` or `films` do not hold;
 anything that reaches past the frame (network, storage, cookies, other windows, navigation, loaded
 scripts, addresses, the frame's ids, a library or film off the list, a clip the page does not hold); a timed script that never
-reads the flag, no still, or a map without its base; and code past 64 KiB. Each refusal names the
+reads the flag, no still, or a map without its base; and code past 256 KiB. Each refusal names the
 fault.
 
 ## How this document is kept true
@@ -604,9 +614,9 @@ fault.
 | The views | `frontend/e2e/monograph-kinds-general-unit.spec.ts` |
 | The declared timeline map's spec, its delivery rules and its authored form refused | `backend/tests/research/test_timeline_map_specs.py` |
 | Its places resolved and refused, its layers held and credited, a looked-up item's point kept | `backend/tests/db/test_timeline_map_places_db.py` |
-| The hand-drawn map refused, both ways | `backend/tests/research/test_drawn_maps.py` |
+| A hand-drawn map allowed, India's boundary drawn by hand refused | `backend/tests/research/test_drawn_maps.py` |
 | The kit's vocabulary, its families and the golden both sides read | `backend/tests/research/test_art_kit.py` and `frontend/e2e/art-kit-unit.spec.ts` |
-| A species part's roles, its bond, a scene of up to eight species and the react motion, the page's still of it, a colourless species' mark and one with no colour named and failed | `backend/tests/research/test_kit_species.py`, `backend/tests/exports/test_export_species.py`, `frontend/e2e/players-play-unit.spec.ts`, `frontend/e2e/kit-species-unit.spec.ts`, `backend/tests/research/test_page_report_species.py` |
+| A species part's roles, its bond, a scene of up to sixteen species and the react motion, the page's still of it, a colourless species' mark and one with no colour named and failed | `backend/tests/research/test_kit_species.py`, `backend/tests/exports/test_export_species.py`, `frontend/e2e/players-play-unit.spec.ts`, `frontend/e2e/kit-species-unit.spec.ts`, `backend/tests/research/test_page_report_species.py` |
 | A timeline's points and Play, no slider, and its play state, on a page and in an answer | `frontend/e2e/monograph-kinds-general-unit.spec.ts`, `frontend/e2e/timeline-map-declared-unit.spec.ts`, `frontend/e2e/journey-renderers-unit.spec.ts`, `frontend/e2e/answer-players-unit.spec.ts` |
 | The composed diagram's spec, its layouts, motions, materials and cited labels | `backend/tests/research/test_component_specs_kit.py` |
 | The hand-drawn figure refused and allowed, rule by rule, with Kutch Ajrakh's authored figures left alone | `backend/tests/research/test_drawn_art.py` |

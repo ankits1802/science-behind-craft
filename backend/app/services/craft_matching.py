@@ -10,6 +10,8 @@ from app.data.craft_text import core_key, script_of, to_latin_spoken
 from app.research.crafts import (
     FUZZY_MIN_SIMILARITY,
     MAX_CANDIDATES,
+    SEMANTIC_MIN_SIMILARITY,
+    SEMANTIC_WEIGHT,
     CraftCandidate,
     CraftResolution,
     MatchReason,
@@ -39,8 +41,6 @@ FUZZY_TOP_K = 10
 FUZZY_WEIGHT = 0.95
 FAMILY_WEIGHT = 0.7
 SEMANTIC_TOP_K = 10
-SEMANTIC_MIN_SIMILARITY = 0.6
-SEMANTIC_WEIGHT = 0.8
 AGREEMENT_BONUS = 0.05
 REGION_WEIGHT = 0.2
 PLACE_REASON_SCORE = 1.0

@@ -1,7 +1,7 @@
 import pytest
 
 from app.research.sandbox import sandbox_problems
-from app.research.simulation_art import ART_RULE, simulation_art_problems
+from app.research.simulation_art import MOTION_RULE, simulation_art_warnings, simulation_motion_problems
 
 from ..contracts.golden import golden_json
 from ..simulations.at_the_bar import IRON_AT_THE_BAR, KUT_AT_THE_BAR, WATER_AT_THE_BAR
@@ -23,10 +23,18 @@ AT = (
 )
 
 
-def details(html: str) -> list[str]:
-    found = simulation_art_problems(html)
-    assert {problem.rule for problem in found} <= {ART_RULE}
+def warned(html: str) -> list[str]:
+    return simulation_art_warnings(html)
+
+
+def stopped(html: str) -> list[str]:
+    found = simulation_motion_problems(html)
+    assert {problem.rule for problem in found} <= {MOTION_RULE}
     return [problem.detail for problem in found]
+
+
+def details(html: str) -> list[str]:
+    return warned(html) + stopped(html)
 
 
 def recorded_html(name: str) -> str:
@@ -43,28 +51,32 @@ def test_the_fragments_at_the_bar_still_pass_the_sandbox(html: str) -> None:
     assert sandbox_problems(html, {"fallLowFeet": 10.0, "fallHighFeet": 15.0}) == []
 
 
-def test_the_recorded_kut_explainer_falls_below_the_bar_on_every_count() -> None:
-    found = details(recorded_html(RECORDED[0]))
+def test_the_recorded_kut_explainer_is_warned_on_every_count_and_refused_only_for_its_timer() -> None:
+    found = warned(recorded_html(RECORDED[0]))
     colours = [detail.split("'")[1] for detail in found if detail.startswith("names the colour")]
     assert colours == ["#1d1b16", "#faf7f0", "#c9bfa8", "#fff", "#d8c9a3", "#3b2a20"]
     assert any(detail.startswith("sets text at '15px', off the type scale") for detail in found)
     assert any(detail.startswith("sets text in 'system-ui,sans-serif'") for detail in found)
     assert any(detail.startswith("rests at opacity .4") for detail in found)
-    assert any(detail.startswith("times its motion without reading") for detail in found)
     assert any("said to show cloth ('A strip of harde-treated cloth')" in detail for detail in found)
-    assert len(found) == 11
+    assert len(found) == 10
+    (timer,) = stopped(recorded_html(RECORDED[0]))
+    assert timer.startswith("times its motion without reading")
 
 
-def test_the_recorded_iron_explainer_falls_below_the_bar_without_painting_a_material() -> None:
-    found = details(recorded_html(RECORDED[1]))
+def test_the_recorded_iron_explainer_is_warned_without_a_material_and_refused_only_for_its_timer() -> None:
+    found = warned(recorded_html(RECORDED[1]))
     colours = [detail.split("'")[1] for detail in found if detail.startswith("names the colour")]
     assert colours == ["#1d1b16", "#faf7f0", "#c9bfa8", "#fff"]
     assert not any("said to show" in detail or "by hand" in detail for detail in found)
-    assert len(found) == 8
+    assert len(found) == 7
+    (timer,) = stopped(recorded_html(RECORDED[1]))
+    assert timer.startswith("times its motion without reading")
 
 
-def test_a_drawing_of_too_few_shapes_and_no_ink_is_held_to_the_scene_bar() -> None:
-    found = details(BELOW)
+def test_a_drawing_of_too_few_shapes_and_no_ink_is_warned_on_the_scene_bar_and_not_refused() -> None:
+    assert stopped(BELOW) == []
+    found = warned(BELOW)
     assert any("figure[0] draws 2 shapes, fewer than the 6" in detail for detail in found)
     assert any("figure[0] has no line work in ink" in detail for detail in found)
 
@@ -79,13 +91,13 @@ def test_a_drawing_of_too_few_shapes_and_no_ink_is_held_to_the_scene_bar() -> No
         ("<style>.a{font-size:1rem}</style>", "sets text at '1rem', off the type scale"),
         ("<style>.a{font-family:Georgia}</style>", "sets text in 'Georgia'"),
         ("<style>.a{opacity:40%}</style>", "rests at opacity 40%"),
-        ("<script>setTimeout(go, 1000);</script>", "times its motion without reading"),
         ("<script>a.setAttribute('fill', '#2f5d8a');</script>", "the script paints '#2f5d8a'"),
         ('<div role="img" aria-label="The vat at rest"></div>', "said to show vat"),
     ],
 )
-def test_each_rule_of_the_bar_refuses_its_own_fault(html: str, said: str) -> None:
-    assert any(said in detail for detail in details(html))
+def test_each_rule_of_the_bar_warns_of_its_own_fault_and_refuses_nothing(html: str, said: str) -> None:
+    assert any(said in detail for detail in warned(html))
+    assert stopped(html) == []
 
 
 OWN_FLAG = (
@@ -97,6 +109,7 @@ OWN_FLAG = (
 @pytest.mark.parametrize(
     ("html", "said"),
     [
+        ("<script>setTimeout(go, 1000);</script>", "times its motion without reading"),
         (OWN_FLAG, "times its motion without reading"),
         (
             '<svg viewBox="0 0 10 10"><rect width="4" height="4" fill="var(--sunk)">'
@@ -115,7 +128,8 @@ OWN_FLAG = (
 def test_motion_neither_switch_stops_and_a_timer_that_reads_no_frame_flag_are_refused(
     html: str, said: str
 ) -> None:
-    assert any(said in detail for detail in details(html))
+    assert any(said in detail for detail in stopped(html))
+    assert not any(said in detail for detail in warned(html))
 
 
 @pytest.mark.parametrize(
@@ -154,8 +168,11 @@ def test_a_timer_that_reads_the_frame_s_own_flag_either_way_passes(script: str) 
         ("<style>.unplayed{stroke-opacity:40%}</style>", "rests at stroke-opacity 40%"),
     ],
 )
-def test_a_figure_drawn_outside_the_static_svg_or_faded_at_rest_is_refused(html: str, said: str) -> None:
-    assert any(said in detail for detail in details(html))
+def test_a_figure_drawn_outside_the_static_svg_or_faded_at_rest_is_warned_and_not_refused(
+    html: str, said: str
+) -> None:
+    assert any(said in detail for detail in warned(html))
+    assert stopped(html) == []
 
 
 @pytest.mark.parametrize(
@@ -208,10 +225,11 @@ def test_a_control_in_indigo_a_still_timer_and_plain_words_pass(html: str) -> No
         ("<style>.a{--edge:#2f5d8a}</style>", "names the colour '#2f5d8a'"),
     ],
 )
-def test_a_token_the_frame_takes_from_the_page_is_never_redeclared_and_an_own_property_holds_no_colour(
+def test_a_token_the_frame_takes_from_the_page_redeclared_and_an_own_property_s_colour_are_warned(
     html: str, said: str
 ) -> None:
-    assert any(said in detail for detail in details(html))
+    assert any(said in detail for detail in warned(html))
+    assert stopped(html) == []
 
 
 @pytest.mark.parametrize(
@@ -238,8 +256,8 @@ DATA_IMAGE = "shows a data: image, which the bar cannot read as a drawing"
         '<script>picture.setAttribute("src", "data:image/webp;base64,UklGR");</script>',
     ],
 )
-def test_a_data_image_is_refused_since_the_bar_cannot_read_it_and_no_switch_holds_it_still(html: str) -> None:
-    assert any(detail.startswith(DATA_IMAGE) for detail in details(html))
+def test_a_data_image_is_refused_since_no_switch_holds_it_still(html: str) -> None:
+    assert any(detail.startswith(DATA_IMAGE) for detail in stopped(html))
 
 
 def test_words_about_data_and_an_image_are_not_a_data_image() -> None:

@@ -22,7 +22,7 @@ INPUTS = "craft.page.inputs.json"
 KUT_REACTION = "R02"
 
 
-async def test_the_recorded_draft_falls_below_the_bar_and_is_left_out_after_its_one_redraft(
+async def test_the_recorded_draft_moves_past_both_switches_and_is_left_out_after_its_one_redraft(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     matter, ask = ajrakh_matter_and_ask()
@@ -31,8 +31,9 @@ async def test_the_recorded_draft_falls_below_the_bar_and_is_left_out_after_its_
         built = await builder(DraftModel([]), matter=matter, explainer=explainer).build(ask)
     assert built.blocks == ()
     assert len(explainer.calls) == 2
-    assert "ART: names the colour '#1d1b16'" in explainer.calls[1]["user"]
-    assert any("rules failed: ART;" in record.getMessage() for record in caplog.records)
+    told = explainer.calls[1]["user"]
+    assert "MOTION: times its motion without reading" in told and "names the colour" not in told
+    assert any("rules failed: MOTION;" in record.getMessage() for record in caplog.records)
 
 
 async def test_the_recorded_draft_redrawn_at_the_bar_is_the_golden_with_its_own_markup() -> None:

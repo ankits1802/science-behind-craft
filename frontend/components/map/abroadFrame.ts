@@ -6,6 +6,7 @@ export const INSET_PADDING = 28;
 export const INSET_MARGIN_DEGREES = 4;
 export const INSET_LATITUDE_LIMIT = 80;
 export const INSET_PIN_RADIUS = 11;
+export const INSET_HOME_RADIUS = 5.5;
 export const INSET_NAME_ROOM = 120;
 
 export type GeoPoint = { longitude: number; latitude: number };

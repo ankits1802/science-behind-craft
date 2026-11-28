@@ -5,7 +5,10 @@ from typing import Self
 
 from pydantic import Field, model_validator
 
+from app.providers.embedding import router_embedder
+from app.providers.router import Principal
 from app.research.crafts import QUESTION_MAX_CHARS, SLUG_MAX_CHARS
+from app.research.embedding import TextEmbedder
 from app.research.knowledge_api import (
     FACTS_LIMIT_DEFAULT,
     FACTS_LIMIT_MAX,
@@ -44,7 +47,8 @@ COMPONENTS_DESCRIPTION = (
     "The registered interactive components (players, maps, molecules, charts), each with its label, title, "
     "description, kind, fields and the subjects it is keyed to. A component keyed to a concept, compound or "
     "place is shared by every craft it applies to and is placed on a page by its label, when its units cite "
-    "facts that page holds."
+    "facts that page holds; a shared/ figure draws on every craft it applies to when every fact it cites is "
+    "shown to readers."
 )
 
 
@@ -111,7 +115,14 @@ class ListComponents(Arguments):
 
 
 async def _find_crafts(context: ToolContext, arguments: FindCrafts) -> FoundCrafts:
-    return await craft_finder.find_crafts(context.session, context.index, arguments.query, site=context.site)
+    return await craft_finder.find_crafts(
+        context.session, context.index, arguments.query, site=context.site, embed=finder_embedder(context)
+    )
+
+
+def finder_embedder(context: ToolContext) -> TextEmbedder:
+    user = context.user
+    return router_embedder(None if user is None else Principal(user_id=user.id, role=user.role))
 
 
 async def _get_facts(context: ToolContext, arguments: GetFacts) -> CraftFacts:

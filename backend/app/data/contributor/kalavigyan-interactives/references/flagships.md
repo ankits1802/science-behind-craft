@@ -337,8 +337,9 @@ Each section gives:
 
 The flagship is the family's, drawn once on its category page. A craft of the family that holds its
 own facts gets its own player, molecule and what-if too, and they are composed by the server from
-that craft's page, never borrowed: Kutch Ajrakh's alizarin model and indigo vat cite Ajrakh's facts,
-and a page that places them for another craft fails its checks.
+that craft's page. Ajrakh's own figures are never borrowed; the `shared/` ones (the indigo vat, the
+alizarin model) draw on every craft they apply to, with Ajrakh's facts and sources shown to readers
+(decision 0262).
 
 1. Read the craft's keys first: `get_facts` gives its stage, material and reaction keys, `get_page`
    its coverage.

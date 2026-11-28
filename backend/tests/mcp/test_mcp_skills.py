@@ -87,13 +87,18 @@ async def test_each_skill_file_is_the_very_text_a_client_without_the_extension_r
 async def test_ajrakh_worked_through_is_the_bar_and_each_chapter_its_guide_serves() -> None:
     ajrakh = next(skill for skill in await listed() if skill["uri"] == AJRAKH)
     chapters = [resource["uri"] for resource in ajrakh["resources"][1:]]
-    assert chapters == [f"skill://kalavigyan-ajrakh/chapters/{chapter}.md" for chapter in worked_chapters()]
+    assert chapters == [
+        f"skill://kalavigyan-ajrakh/chapters/{chapter}/{sheet.page}.md"
+        for chapter in worked_chapters()
+        for sheet in guide_sheets(f"ajrakh-{chapter}")
+    ]
     entry = await read_text(AJRAKH)
     assert entry == ajrakh_skill_text() and bar_text() in entry
     for chapter in worked_chapters():
-        whole = "".join(sheet.text for sheet in guide_sheets(f"ajrakh-{chapter}"))
-        assert await read_text(f"skill://kalavigyan-ajrakh/chapters/{chapter}.md") == whole, chapter
-        assert f"`chapters/{chapter}.md`" in entry
+        for sheet in guide_sheets(f"ajrakh-{chapter}"):
+            uri = f"skill://kalavigyan-ajrakh/chapters/{chapter}/{sheet.page}.md"
+            assert await read_text(uri) == sheet.text, sheet.address
+        assert f"`chapters/{chapter}/1.md`" in entry
 
 
 async def test_a_client_without_the_extension_still_gets_every_skill_as_a_resource() -> None:

@@ -7,9 +7,14 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_engine
+from app.core.errors import ExternalFailure
 from app.models import Claim, Concept, Craft, CuratedCraft
+from app.research.craft_finding import LEXICAL_WEIGHT
+from app.research.crafts import SEMANTIC_WEIGHT
 from app.services.craft_finder import find_crafts
 from app.services.craft_resolver import CraftIndexStore
+
+from ..craft_fixtures import FixedEmbedder, unit
 
 pytestmark = pytest.mark.db
 
@@ -97,3 +102,38 @@ async def test_bell_metal_casting_finds_bastar_dhokra_above_the_empty_metal_cast
     assert scores[DHOKRA] > scores.get(EMPTY_ROW, 0.0)
     dhokra = next(item for item in found.crafts if item.craft.slug == DHOKRA)
     assert dhokra.fields is not None and dhokra.score >= 0.45
+
+
+async def _meant(session: AsyncSession) -> None:
+    session.add(
+        Craft(id=key("meant"), slug="Qorvane-Weave", name="Qorvane Weave", descriptorEmbedding=unit(1.0))
+    )
+    await session.flush()
+
+
+async def test_a_craft_described_in_other_words_is_found_by_its_meaning(session: AsyncSession) -> None:
+    await _meant(session)
+    embed = FixedEmbedder()
+    found = await find_crafts(session, CraftIndexStore(), "zzqx yyqv", site=SITE, embed=embed)
+    assert embed.calls == [["zzqx yyqv"]]
+    scores = {item.craft.slug: item.score for item in found.crafts}
+    assert scores["Qorvane-Weave"] == pytest.approx(LEXICAL_WEIGHT * SEMANTIC_WEIGHT, abs=1e-5)
+    without = await find_crafts(session, CraftIndexStore(), "zzqx yyqv", site=SITE)
+    assert "Qorvane-Weave" not in [item.craft.slug for item in without.crafts]
+
+
+async def test_a_craft_named_in_full_pays_for_no_embedding(session: AsyncSession) -> None:
+    await _meant(session)
+    embed = FixedEmbedder()
+    found = await find_crafts(session, CraftIndexStore(), "Bastar Dhokra", site=SITE, embed=embed)
+    assert found.crafts[0].craft.slug == DHOKRA and embed.calls == []
+
+
+async def test_a_failed_embedding_keeps_what_the_names_and_knowledge_found(session: AsyncSession) -> None:
+    await _meant(session)
+
+    async def failing(texts: list[str]) -> list[list[float]]:
+        raise ExternalFailure("the embedding route is down", kind="unavailable", service="model")
+
+    found = await find_crafts(session, CraftIndexStore(), "bell metal casting", site=SITE, embed=failing)
+    assert found.crafts[0].craft.slug == DHOKRA

@@ -3,6 +3,8 @@ from __future__ import annotations
 import math
 from typing import Any
 
+from app.research.component_specs_kit import stated_colour
+
 __all__ = [
     "INK",
     "INK_FAINT",
@@ -40,7 +42,7 @@ PrintBox = tuple[float, float, float, float]
 
 
 def paint(token: str) -> str:
-    return f"var({token})"
+    return token if stated_colour(token) else f"var({token})"
 
 
 def shaded(token: str, share: int) -> str:

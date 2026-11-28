@@ -1,3 +1,5 @@
+import { statedColour } from "@/lib/artKit";
+
 export type KitIds = { base: string; weave: string; grain: string; strata: string; speckle: string; ripple: string };
 
 export type PartIds = KitIds & { part: string };
@@ -14,7 +16,7 @@ export function partIds(ids: KitIds, key: string): PartIds {
 }
 
 export function paint(token: string): string {
-  return `var(${token})`;
+  return statedColour(token) ? token : `var(${token})`;
 }
 
 export function url(id: string): string {

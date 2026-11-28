@@ -12,6 +12,7 @@ __all__ = [
     "ColourSide",
     "ColourWord",
     "colour_of",
+    "names_colour",
     "states_colour",
 ]
 
@@ -47,3 +48,7 @@ def colour_of(word: str) -> str | None:
 
 def states_colour(stated: str, colour: str) -> bool:
     return any(COLOUR_SURFACES.get(word) == colour for word in WORDS.findall(stated.casefold()))
+
+
+def names_colour(stated: str) -> bool:
+    return any(word in COLOUR_SURFACES for word in WORDS.findall(stated.casefold()))

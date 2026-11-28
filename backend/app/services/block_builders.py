@@ -355,7 +355,8 @@ async def _bounded(entry: BuilderEntry, builder: BlockBuilder, ask: BuildAsk) ->
 
 
 def _outcome(entry: BuilderEntry, built: Built, shown: int, seconds: float) -> BuilderOutcome:
-    return BuilderOutcome(entry.kind, built.note or (ADDED if shown else NOTHING), shown, seconds)
+    outcome = built.note or (ADDED if shown else NOTHING)
+    return BuilderOutcome(entry.kind, outcome, shown, seconds, built.warnings if shown else ())
 
 
 def _checked(entry: BuilderEntry, built: Built, known: SourceRefs, ask: BuildAsk) -> list[Block]:

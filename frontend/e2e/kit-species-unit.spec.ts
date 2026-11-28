@@ -4,6 +4,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 
 import { kitIds } from "../components/artkit/kitIds";
 import { KitSceneArt } from "../components/artkit/KitScene";
+import { speciesBoxes } from "../components/artkit/SpeciesScene";
 import { ART_KIT } from "../lib/artKit";
 import { kitSceneShape, type KitScene } from "../lib/componentSpecsKitScene";
 import { parseShape, ShapeError } from "../lib/shape";
@@ -58,4 +59,21 @@ test("the release's drawing checks name a scene's species with no colour and pas
   const named = await drawingProblems(page, empty);
   expect(named.map((problem) => UNCOLOURED.exec(problem)?.[1]).filter(Boolean)).toEqual(["2"]);
   expect((await drawingProblems(page, filled)).filter((problem) => UNCOLOURED.test(problem))).toEqual([]);
+});
+
+test("a reaction of up to sixteen species is drawn as species, every bead inside its side of the scene, and a seventeenth is refused", () => {
+  expect(ART_KIT.speciesPerSceneMax).toBe(16);
+  const sides = [...Array.from({ length: 12 }, (_, at) => species("reactant", `u07${String(at).padStart(2, "0")}`, { mark: "ion" })), ...Array.from({ length: 4 }, (_, at) => species("product", `u08${at}0`, { mark: "clear" }))];
+  const parsed = scene(sides);
+  expect(parsed.parts).toHaveLength(16);
+  const boxes = speciesBoxes(parsed.parts as Parameters<typeof speciesBoxes>[0]);
+  for (const [at, box] of boxes.entries()) {
+    const left = at < 12 ? 0 : 136;
+    expect(box.size).toBeGreaterThan(12);
+    expect(box.x).toBeGreaterThanOrEqual(left);
+    expect(box.x + box.size).toBeLessThanOrEqual(left + 104 + 0.01);
+    expect(box.y + box.size).toBeLessThanOrEqual(156 + 0.01);
+  }
+  expect(drawn(sides).match(/data-kit-mark="/g)).toHaveLength(16);
+  expect(() => scene([...sides, species("product", "u0900", { mark: "gas" })])).toThrow(ShapeError);
 });

@@ -1,3 +1,4 @@
+import json
 import re
 from collections.abc import Iterable, Mapping
 from pathlib import Path
@@ -19,7 +20,7 @@ from app.models.component_kinds import (
     GENERAL_KINDS,
     PAGE_TOOL_KINDS,
 )
-from app.research.bar_references import CUT, KIT_GUIDES, trimmed_spec, worked_topic
+from app.research.bar_references import KIT_GUIDES, worked_topic
 from app.research.component_specs import CONTRIBUTABLE_KINDS
 from app.services.bar_references import worked_page, worked_text
 from app.services.compose_components import COMPOSED_KINDS
@@ -206,22 +207,16 @@ def test_each_worked_chapter_holds_every_component_of_its_chapter_with_its_spec(
         assert GUIDES[worked_topic(chapter.key)].text() == text
 
 
-def test_a_spec_keeps_its_shape_and_cuts_long_texts_lists_and_drawings() -> None:
-    drawing = {
-        "tag": "svg",
-        "children": [{"tag": "g", "children": [{"tag": "path", "children": [{"tag": "title"}]}]}],
-    }
-    spec = {"title": "u0001", "steps": [1, 2, 3, 4, 5], "note": "x" * 200, "drawing": drawing}
-    assert trimmed_spec(spec) == {
-        "title": "u0001",
-        "steps": [1, 2, 3, f"{CUT} and 2 more"],
-        "note": "x" * 160 + CUT,
-        "drawing": {
-            "tag": "svg",
-            "children": [{"tag": "g", "children": [{"tag": "path", "children": f"{CUT} 1 drawing nodes"}]}],
-        },
-    }
-    assert trimmed_spec({"steps": [1, 2, 3]}) == {"steps": [1, 2, 3]}
+def test_every_worked_spec_is_served_whole_with_every_text_list_and_drawing_node() -> None:
+    page = worked_page()
+    for chapter in page.chapters():
+        text = worked_text(chapter.key)
+        for component in page.components(chapter.key):
+            spec = page.specs.get(component.label)
+            if spec is None:
+                continue
+            whole = json.dumps(spec, ensure_ascii=False, indent=1).replace("`", "'")
+            assert whole in text, component.label
 
 
 @pytest.mark.parametrize("topic", sorted(KIT_GUIDES))

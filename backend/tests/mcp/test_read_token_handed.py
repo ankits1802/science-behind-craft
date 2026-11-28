@@ -77,10 +77,12 @@ async def test_reading_a_design_page_hands_both_and_the_token_and_another_page_h
     assert "readToken" not in other and [page["address"] for page in other["pages"]] == ["bar/1"]
 
 
-async def test_components_sent_without_the_token_are_still_refused_with_it(
+async def test_components_sent_without_the_token_go_in_with_the_design_pages_and_their_token_handed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     added = opened(monkeypatch, draft_row({"facts": [FACT]}))
-    refused = await call("edit_draft", {"draft_id": str(DRAFT_ID), "add": {"components": [DELIVERED]}})
-    assert refused["isError"] is True and design_read_token() in refused["content"][0]["text"]
-    assert added == []
+    built = await call("edit_draft", {"draft_id": str(DRAFT_ID), "add": {"components": [DELIVERED]}})
+    assert built["isError"] is False and len(added) == 1
+    guide = built["structuredContent"]["guide"]
+    assert [page["address"] for page in guide["pages"]] == design_addresses()
+    assert guide["readToken"] == design_read_token()

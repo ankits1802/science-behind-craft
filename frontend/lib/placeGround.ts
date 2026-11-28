@@ -66,6 +66,7 @@ export type CraftGround = {
   datasets: RegionDataset[];
   sources: SourceRef[];
   abroad?: GroundPin[];
+  beyond?: GroundPin[];
   rivers?: GroundRiver[];
 };
 export type MapPlaceGround = {
@@ -177,6 +178,7 @@ export const craftGroundShape: Shape<CraftGround> = object<CraftGround>({
   datasets: list(datasetShape),
   sources: list(sourceRefShape),
   abroad: optional(list(pinShape)),
+  beyond: optional(list(pinShape)),
   rivers: optional(list(riverShape))
 });
 

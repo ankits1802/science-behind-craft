@@ -273,7 +273,8 @@ around the anchor, outside it, and is not drawn by the view.
 run in the answers' sandboxed frame over the page's cited data, as large as a chapter section.
 
 - **`head {title, caption?}` and `alt`**: units; `alt` says what the figure shows and is drawn under it.
-- **`code`**: an HTML fragment of at most 64 KiB (`coded_figure_code.CODE_MAX_BYTES`): markup, `style`
+- **`code`**: an HTML fragment of at most 256 KiB (`coded_figure_code.CODE_MAX_BYTES`, the size of
+  Kutch Ajrakh's largest figures, which its page carries within its phone budget): markup, `style`
   elements and plain `script` elements (no attributes). Its geometry, colours, faces, labels,
   controls and decoration are its own; it is never refused for its look.
 - **`values`**, up to 120 `{key, value, reading}`: every number the figure plots, animates or states.
@@ -284,8 +285,10 @@ run in the answers' sandboxed frame over the page's cited data, as large as a ch
   `aria-label`; when the code sets either attribute to another key, the frame shows that unit's
   words. Every unit the figure shows is listed beneath it with its citations ("Words and sources in
   this figure").
-- **`libraries`**: `d3` (7.9.2, the global `d3`) and `three` (0.187.0, the global `THREE`), served
-  from `/monographs/kit/vendor/` and loaded before the code.
+- **`libraries`**: `d3` (7.9.2, the global `d3`), `three` (0.187.0, the global `THREE`), `anime`
+  (anime.js 3.2.2, the global `anime`) and `rough` (Rough.js 4.6.6, the global `rough`), served from
+  `/monographs/kit/vendor/` with their licences and loaded before the code. Another open library is
+  vendored on request: name it, its version and what it draws with `report_site_gap` (decision 0262).
 - **`map {layers, districts, rivers?, dams?}`**: `layers` any of `states`, `districts`, `rivers` and
   `relief`, `districts` up to 30 LGD codes, and up to 6 rivers and 6 dams named as a places map's
   `emphasis` names them (component-specs-general.md, The places map; decision 0239), each refused by
@@ -377,7 +380,7 @@ Delivery refuses a coded figure only for these, each with its reason:
   `document.documentElement.dataset.reducedMotion`, which it must read to draw its last state at
   once; no still (no single `svg` and no `still`); a map declared with no `svg[data-map]`, or a map
   drawn by hand without `map` (`drawn_maps`).
-- **Past its budget**: code past 64 KiB.
+- **Past its budget**: code past 256 KiB.
 
 **When to use it.** Compose first: a reaction, a dip, a molecule or a what-if is `compose_component`'s,
 and a figure a declared kind or the kit draws is that kind's. A coded figure is for what no kind or

@@ -4,9 +4,10 @@ import re
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass
 
-from .crafts import CraftRef
+from .crafts import SEMANTIC_WEIGHT, CraftRef
 
 __all__ = [
+    "EXACT_LEXICAL",
     "FIELDS_FOR_FULL_STANDING",
     "FOUND_MAX",
     "GENERIC_WORDS",
@@ -73,6 +74,7 @@ class CraftSignals:
     named_words: frozenset[str] = frozenset()
     held_words: frozenset[str] = frozenset()
     held_hits: int = 0
+    semantic: float = 0.0
     curated: bool = False
     claims: int = 0
     fields: int = 0
@@ -110,7 +112,7 @@ def finder_score(signals: CraftSignals, words: Sequence[str]) -> float:
     held = len(signals.held_words & wanted) / len(wanted) if wanted else 0.0
     in_full = named == 1.0 and signals.lexical >= EXACT_LEXICAL
     score = (
-        LEXICAL_WEIGHT * signals.lexical * named
+        LEXICAL_WEIGHT * max(signals.lexical * named, SEMANTIC_WEIGHT * signals.semantic)
         + (NAMED_IN_FULL_BONUS if in_full else 0.0)
         + KNOWLEDGE_WEIGHT * held
         + STANDING_WEIGHT * standing_score(signals)
@@ -133,6 +135,8 @@ def ranked_crafts(signals: Sequence[CraftSignals], words: Sequence[str]) -> list
 
 
 def _relevant(signals: CraftSignals, words: Sequence[str]) -> bool:
+    if signals.semantic > 0:
+        return True
     if not words:
         return signals.lexical > 0
     return bool(covered_words(words, signals.named_words)) or bool(signals.held_words & set(words))

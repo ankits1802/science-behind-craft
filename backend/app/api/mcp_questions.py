@@ -13,6 +13,7 @@ from app.services import craft_finder
 
 from .mcp_input import Answer, Question, choice, yes_no
 from .mcp_page_arguments import ONE_PAGE
+from .mcp_read_tools import finder_embedder
 from .mcp_tool_base import ToolContext
 
 __all__ = [
@@ -92,7 +93,9 @@ async def chosen_page(context: ToolContext) -> tuple[PageSubject, str]:
     craft = answer.text("craft")
     if craft is None:
         raise InvalidInput(NO_CHOICE)
-    found = await craft_finder.find_crafts(context.session, context.index, craft, site=context.site)
+    found = await craft_finder.find_crafts(
+        context.session, context.index, craft, site=context.site, embed=finder_embedder(context)
+    )
     if not found.crafts:
         raise InvalidInput(NO_CRAFT.format(craft=craft))
     best = found.crafts[0].craft
