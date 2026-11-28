@@ -45,14 +45,28 @@ def test_an_open_redistributable_record_with_its_doi_cited_has_no_problem() -> N
     assert record_problems(proposal()) == []
 
 
-def test_a_closed_licence_a_dataset_kept_from_redistribution_and_an_uncited_doi_are_problems() -> None:
-    closed = proposal(licence="CC BY-NC 4.0", licence_url="https://creativecommons.org/licenses/by-nc/4.0/")
-    assert record_problems(closed)[0].startswith(
-        "the licence 'CC BY-NC 4.0' is not one the gates read as open"
-    )
-    assert record_problems(proposal(redistributable=False)) == [
-        "a contributed dataset is one its licence lets anyone redistribute"
+NON_COMMERCIAL = {"licence": "CC BY-NC 4.0", "licence_url": "https://creativecommons.org/licenses/by-nc/4.0/"}
+
+
+def test_a_non_commercial_dataset_is_drawn_from_when_it_is_kept_from_redistribution() -> None:
+    assert record_problems(proposal(**NON_COMMERCIAL, redistributable=False)) == []
+    assert record_problems(proposal(redistributable=False)) == []
+    assert record_problems(proposal(**NON_COMMERCIAL)) == [
+        "redistributable is true only under a licence that lets anyone share the values; a non-commercial "
+        "dataset is drawn on KalaVigyan's pages and kept out of its downloads and exports"
     ]
+
+
+def test_a_reserved_unknown_or_no_derivatives_licence_and_an_uncited_doi_are_problems() -> None:
+    for licence, address in (
+        ("All rights reserved", "https://example.org/terms"),
+        ("Free for research use", "https://example.org/terms"),
+        ("CC BY-NC-ND 4.0", "https://creativecommons.org/licenses/by-nc-nd/4.0/"),
+    ):
+        closed = proposal(licence=licence, licence_url=address, redistributable=False)
+        assert record_problems(closed)[0].startswith(
+            f"the licence {licence!r} is not one KalaVigyan can draw from"
+        ), licence
     assert record_problems(proposal(doi="10.5281/zenodo.2")) == [
         "the citation names its DOI 10.5281/zenodo.2"
     ]

@@ -48,10 +48,11 @@ THUMB = (
 )
 CLOSED_CREDITS = (
     "Photo: A. Printer, CC BY-NC 4.0, via Flickr",
-    "Photo: A. Printer, CC BY-ND 4.0, via Flickr",
+    "Photo: A. Printer, CC BY-NC-ND 4.0, via Flickr",
     "Photo: A. Printer, all rights reserved",
     "Contributed to KalaVigyan",
 )
+CONTRIBUTED = "/api/crafts/contributed/0b6d6c1e-2f4a-4c55-9a51-3f3b0c1d2e4f"
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
 FLICKR_PAGE = "https://www.flickr.com/photos/nevilzaveri/339988080/"
 
@@ -163,8 +164,8 @@ def test_a_picture_whose_licence_forbids_a_copy_is_neither_read_nor_embedded(cre
     assert f"Picture: {PICTURE_ALT}" in [line.plain for line in figure.lines]
 
 
-@pytest.mark.parametrize("licence", ["CC BY-NC-SA 2.0", "CC BY-ND 2.0", "CC BY-NC-ND 2.0"])
-def test_an_nc_or_nd_picture_the_page_shows_is_named_and_linked_in_the_file_never_copied(
+@pytest.mark.parametrize("licence", ["CC BY-NC-SA 2.0", "CC BY-NC 4.0", "CC BY-NC-ND 2.0"])
+def test_an_nc_picture_the_page_shows_is_named_and_linked_in_the_file_never_copied(
     licence: str,
 ) -> None:
     credit = f"Photo: A. Printer, {licence}, via Flickr"
@@ -175,6 +176,32 @@ def test_an_nc_or_nd_picture_the_page_shows_is_named_and_linked_in_the_file_neve
     figure = plate(page_export(linked, export_specs(linked), pictures=found()))
     assert figure.pictures == () and figure.note == PICTURE_CLOSED.english
     assert figure.credits == (credit, FLICKR_PAGE)
+
+
+def test_an_nd_picture_is_copied_into_the_file_whole_as_its_terms_allow() -> None:
+    credit = "Photo: A. Printer, CC BY-ND 2.0, via Flickr"
+    page = picture_page(credit=credit)
+    assert copyable(credit)
+    [wanted] = wanted_pictures(page, export_specs(page))
+    assert (wanted.image_url, wanted.src) == (THUMB.format(width=1280), COMMONS_CLOTH)
+    figure = plate(page_export(page, export_specs(page), pictures=found()))
+    assert len(figure.pictures) == 1 and figure.note is None and figure.credits == (credit,)
+
+
+@pytest.mark.parametrize("credit", ["Contributed to KalaVigyan", "Illustration, made with a drawing model"])
+def test_a_picture_given_under_the_declaration_is_copied_from_the_site_and_only_from_its_own_address(
+    credit: str,
+) -> None:
+    page = picture_page(credit=credit, src=CONTRIBUTED, width=1200)
+    [wanted] = wanted_pictures(page, export_specs(page))
+    assert (wanted.image_url, wanted.src) == (f"https://kalavigyan.example{CONTRIBUTED}", CONTRIBUTED)
+    figure = plate(page_export(page, export_specs(page), pictures=found(CONTRIBUTED)))
+    assert len(figure.pictures) == 1 and figure.note is None
+    assert not copyable(credit)
+    elsewhere = picture_page(credit=credit)
+    assert wanted_pictures(elsewhere, export_specs(elsewhere)) == []
+    restricted = picture_page(credit="Photo: A. Printer, CC BY-NC 2.0, via Flickr", src=CONTRIBUTED)
+    assert wanted_pictures(restricted, export_specs(restricted)) == []
 
 
 def test_an_open_picture_is_asked_for_once_by_its_paper_address() -> None:

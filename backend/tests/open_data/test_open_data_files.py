@@ -7,7 +7,7 @@ from app.services.open_data_changes import release_changes
 from app.services.open_data_deposit import release_folder
 from app.services.open_data_files import csv_bytes, jsonl_bytes, manifest_text, release_files, sha256_of
 from app.services.open_data_structure_tables import MATERIALS
-from app.services.open_data_tables import FAMILIES, TABLES
+from app.services.open_data_tables import FAMILIES, TABLES, TABLES_BY_NAME
 
 from .release_fixtures import SITE, STAMP, empty_tables, family_row, tables_with
 
@@ -131,3 +131,10 @@ def test_a_release_folder_is_taken_only_when_every_file_matches_its_manifest() -
         release_folder({**built.files, "families.csv": b"slug\n"})
     with pytest.raises(InvalidInput, match="holds no"):
         release_folder({name: body for name, body in built.files.items() if name != "SHA256SUMS"})
+
+
+def test_the_open_data_hands_on_no_picture_no_quote_and_no_dataset_value() -> None:
+    columns = {name for table in TABLES for name in table.names()}
+    assert columns.isdisjoint({"quote", "picture", "image_url", "file_url", "picture_url", "thumbnail"})
+    datasets = TABLES_BY_NAME["datasets"].names()
+    assert "redistributable" in datasets and not any("value" in name for name in datasets)

@@ -7,7 +7,7 @@ from collections.abc import Sequence
 from app.core.errors import ExternalFailure, InvalidInput
 from app.planner.policy import SEARCH_TIMEOUT_SECONDS
 from app.research.images import ImageCandidate, ImageQuery, ImageSource, shown_licensed
-from app.research.licences import redistributable
+from app.research.licences import copied_whole, redistributable
 from app.research.open_pictures import photo_credit
 from app.sources.reference.commons_urls import COMMONS_WIDTHS, commons_thumbnail_url
 
@@ -59,7 +59,7 @@ async def _searched(source: ImageSource, query: ImageQuery) -> list[ImageCandida
 
 def _picture(candidate: ImageCandidate, author: str) -> FoundPicture:
     licence = candidate.licence or candidate.licence_url
-    handed = redistributable(candidate.licence, candidate.licence_url)
+    handed = copied_whole(candidate.licence, candidate.licence_url)
     return FoundPicture(
         provider=candidate.provider,
         page_url=candidate.page_url,
@@ -73,7 +73,7 @@ def _picture(candidate: ImageCandidate, author: str) -> FoundPicture:
         site=candidate.site,
         licence=candidate.licence,
         licence_url=candidate.licence_url,
-        open_licence=handed,
+        open_licence=redistributable(candidate.licence, candidate.licence_url),
         credit=photo_credit(author, licence, candidate.site),
         widths=picture_widths(candidate.original_url, candidate.width) if handed else [],
     )

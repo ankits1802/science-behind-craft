@@ -13,6 +13,7 @@ __all__ = [
     "RESTRICTING_PHRASES",
     "SHOWN_LICENCE_URL_PREFIXES",
     "SHOWN_RESTRICTIONS",
+    "copied_whole",
     "displayable",
     "licence_restrictions",
     "no_derivatives",
@@ -112,6 +113,11 @@ def displayable(licence: str | None, url: str | None = None) -> bool:
 def redistributable(licence: str | None, url: str | None = None) -> bool:
     restricted = licence_restrictions(licence) | licence_restrictions(url)
     return not restricted and (open_licence(licence) or open_licence(url))
+
+
+def copied_whole(licence: str | None, url: str | None = None) -> bool:
+    restricted = licence_restrictions(licence) | licence_restrictions(url)
+    return NON_COMMERCIAL not in restricted and displayable(licence, url)
 
 
 def no_derivatives(licence: str | None, url: str | None = None) -> bool:

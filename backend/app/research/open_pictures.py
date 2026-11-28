@@ -21,9 +21,9 @@ from .base import ContractModel, HttpsUrl
 from .images import clipped
 from .licences import (
     ALL_RIGHTS_RESERVED,
+    copied_whole,
     licence_restrictions,
     no_derivatives,
-    redistributable,
     shown_licence,
 )
 
@@ -52,7 +52,7 @@ OPEN_TERMS_VERSION = "open-licence-2026-11-24"
 PHOTO_PREFIX = "Photo: "
 ACCEPTED = (
     "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
-    "terms too; an NC or ND picture is shown on its pages, whole, and never handed on"
+    "terms too; an NC picture is shown on its pages and never handed on, an ND one is never cropped"
 )
 NOT_A_PICTURE_PAGE = (
     "{url} is not a picture's page on Wikimedia Commons (commons.wikimedia.org/wiki/File:...), Openverse "
@@ -133,7 +133,7 @@ class OpenSource(ContractModel):
 
     @property
     def handed_on(self) -> bool:
-        return redistributable(self.licence, self.licence_url)
+        return copied_whole(self.licence, self.licence_url)
 
     @property
     def whole(self) -> bool:

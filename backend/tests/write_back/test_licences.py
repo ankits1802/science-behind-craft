@@ -6,6 +6,7 @@ from app.research.evidence import EvidenceItem
 from app.research.licences import (
     NO_DERIVATIVES,
     NON_COMMERCIAL,
+    copied_whole,
     displayable,
     licence_restrictions,
     no_derivatives,
@@ -177,6 +178,20 @@ def test_an_open_licence_is_shown_and_handed_on_unless_its_address_says_otherwis
     restricted = "https://creativecommons.org/licenses/by-nc/2.0/"
     assert displayable("CC BY 2.0", restricted) and not redistributable("CC BY 2.0", restricted)
     assert not displayable("CC BY 2.0", "All rights reserved")
+
+
+def test_open_and_nd_terms_are_copied_whole_and_nc_reserved_or_unknown_ones_never() -> None:
+    for licence in ("CC BY-SA 4.0", "CC BY-ND 4.0", "https://creativecommons.org/licenses/by-nd/2.0/", "CC0"):
+        assert copied_whole(licence), licence
+    for licence in (
+        "CC BY-NC 4.0",
+        "CC BY-NC-ND 4.0",
+        "All rights reserved",
+        "Free for non-commercial use",
+        None,
+    ):
+        assert not copied_whole(licence), licence
+    assert not copied_whole("CC BY-ND 2.0", "https://creativecommons.org/licenses/by-nc-nd/2.0/")
 
 
 def test_each_restriction_is_read_and_only_nd_asks_for_the_picture_whole() -> None:

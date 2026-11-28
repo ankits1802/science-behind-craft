@@ -22,6 +22,7 @@ components of round 7 (`component-specs-general.md`) and decision 0111 (the MCP 
 | `diagram` takes a declared form composed from the figure kit, and the kind fixtures gain a composed diagram (amends this record) | [decision 0199](0199-a-kit-of-figure-parts-and-hand-drawn-art-held-to-the-bar.md) |
 | A twenty-fourth contributable kind, the coded figure (amends this record) | [decision 0231](0231-a-contributor-s-ai-writes-a-figure-s-code-over-the-page-s-cited-data.md) |
 | `reading_level` delivered, and Ask next and the page's languages built for every generated page (amends this record's page tools) | [decision 0233](0233-room-for-a-whole-page-its-reading-tools-and-the-site-s-own-gaps.md) |
+| A non-commercial dataset drawn on the site's own pages, recorded as not redistributable (amends item 5) | [decision 0258](0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

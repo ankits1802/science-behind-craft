@@ -48,7 +48,10 @@ chapter number, kicker, title with its id, dek and credit) and `masthead` (the f
 figure staged with the specimen label, its seal drawing, the held GI line, the place, the sources
 counted by grade and the curated day; the view writes "Monograph drawn from N sources", the
 reliability strip's spoken summary and "Curated 17 Nov 2026" from them). Every setting but the
-opener has a `figure`.
+opener has a `figure`. A picture whose licence carries ND terms is marked `whole: true` (decision
+0258): it takes no `focal` box (the spec refuses both), a page layout's crop is ignored for it
+(`lib/monographPlacement`), the view fits it whole at its own shape (`object-fit: contain`), and a
+page's PDF and Word copy it whole.
 
 ### ai_illustration
 

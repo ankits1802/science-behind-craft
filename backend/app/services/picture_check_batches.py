@@ -13,7 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.models import Claim, MediaRef as MediaRefRow, MediaRefClaim, TaskReservation, User
 from app.research.crafts import CraftRef
-from app.research.licences import redistributable
+from app.research.licences import copied_whole
 from app.research.media_refs import MediaRef
 from app.research.open_work import RESERVATION_TIME
 from app.research.picture_checks import PictureToCheck, check_key
@@ -106,7 +106,7 @@ async def take_batch(
 
 
 def _handed_on(media: MediaRef) -> bool:
-    return redistributable(media.licence, media.licence_url)
+    return copied_whole(media.licence, media.licence_url)
 
 
 async def _room(session: AsyncSession, user_id: uuid.UUID, *, now: datetime) -> int:

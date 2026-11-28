@@ -265,6 +265,7 @@ async def test_open_pictures_are_found_by_anyone_with_credit_and_the_commons_wid
             picture(ORIGINAL.replace("Ajrakh", "Bagru"), licence="CC BY-NC 4.0", author="B. Das"),
             picture(ORIGINAL.replace("Ajrakh", "Sanganer"), licence="All rights reserved", author="C. Roy"),
             picture(ORIGINAL.replace("Ajrakh", "Kalam"), licence="Free for personal use", author="D. Sen"),
+            picture(ORIGINAL.replace("Ajrakh", "Bandhani"), licence="CC BY-ND 4.0", author="E. Iyer"),
         ],
     )
     openverse = FakePictures(
@@ -274,7 +275,7 @@ async def test_open_pictures_are_found_by_anyone_with_credit_and_the_commons_wid
     result = content(
         await call("search_sources", {"query": "ajrakh block", "kinds": ["pictures"]}, tool_context(None))
     )
-    found, named = result["pictures"]
+    found, named, whole = result["pictures"]
     assert found["credit"] == "Photo: Ann Rao, CC BY-SA 4.0, via Wikimedia Commons"
     assert found["openLicence"] is True
     thumbs = "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Ajrakh_block.jpg"
@@ -291,6 +292,8 @@ async def test_open_pictures_are_found_by_anyone_with_credit_and_the_commons_wid
         [],
     )
     assert named["pageUrl"] == "https://commons.wikimedia.org/wiki/File:Ajrakh_block.jpg"
+    assert (whole["openLicence"], whole["originalUrl"]) == (False, ORIGINAL.replace("Ajrakh", "Bandhani"))
+    assert whole["widths"] != []
     assert result["searched"] == ["wikimedia_commons", "openverse"]
 
 

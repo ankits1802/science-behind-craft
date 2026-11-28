@@ -30,7 +30,7 @@ RTL_OVERRIDE, POP = chr(0x202E), chr(0x202C)
 HIDDEN_MARKS = f"{RTL_OVERRIDE}{POP}"
 ACCEPTED = (
     "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
-    "terms too; an NC or ND picture is shown on its pages, whole, and never handed on"
+    "terms too; an NC picture is shown on its pages and never handed on, an ND one is never cropped"
 )
 
 
@@ -227,7 +227,7 @@ def test_a_licence_is_judged_before_its_author() -> None:
         open_source(record(FLICKR, author=None, licence="All rights reserved", licence_url=None))
 
 
-def test_an_nc_picture_is_credited_and_shown_but_never_handed_on_and_an_nd_one_is_shown_whole() -> None:
+def test_an_nc_picture_is_credited_and_shown_but_never_handed_on_and_an_nd_one_is_handed_on_whole() -> None:
     nc = open_source(record(FLICKR, licence="CC BY-NC-SA 2.0", licence_url=None))
     nd = open_source(
         record(FLICKR, licence="CC BY-ND 2.0", licence_url="https://creativecommons.org/licenses/by-nd/2.0/")
@@ -235,7 +235,7 @@ def test_an_nc_picture_is_credited_and_shown_but_never_handed_on_and_an_nd_one_i
     shared = open_source(record(COMMONS))
     assert nc.credit == "Photo: Ketayun Katz, CC BY-NC-SA 2.0, via Flickr"
     assert (nc.handed_on, nc.whole) == (False, False)
-    assert (nd.handed_on, nd.whole) == (False, True)
+    assert (nd.handed_on, nd.whole) == (True, True)
     assert (shared.handed_on, shared.whole) == (True, False)
 
 
