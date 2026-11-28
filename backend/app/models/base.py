@@ -54,5 +54,11 @@ def updated_at() -> Mapped[datetime]:
     )
 
 
+def retired_lapse() -> Mapped[datetime]:
+    return mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=text("now() + interval '100 years'")
+    )
+
+
 def uuid_fk_type() -> UUID:
     return UUID(as_uuid=True)

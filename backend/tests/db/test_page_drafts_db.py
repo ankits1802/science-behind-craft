@@ -72,7 +72,7 @@ async def test_one_open_draft_per_account_and_page(session: AsyncSession) -> Non
     theirs = await page_drafts.create_draft(session, await person(session), subject(), now=NOW)
     assert first.id == again.id and len({first.id, other.id, theirs.id}) == 3
     assert (first.state, first.version) == ("OPEN", 1)
-    assert not hasattr(first, "expiresAt")
+    assert first.expiresAt > NOW + timedelta(days=365 * 99)
 
 
 async def test_an_unknown_page_is_refused_and_open_drafts_have_no_count_ceiling(
