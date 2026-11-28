@@ -9,3 +9,4 @@ __pycache__/
 .terraform/
 dist/
 .vercel
+.claude/craft-memory/crafts/*/review/
