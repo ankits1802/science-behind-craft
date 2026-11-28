@@ -43,6 +43,7 @@ PAPER_URL = f"https://doi.org/{DOI}"
 WIKI_URL = "https://en.wikipedia.org/wiki/Ajrakh"
 EXCERPT = "The cloth is dyed in an indigo vat kept with lime and jaggery for several days."
 ORIGINAL = "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ajrakh_block.jpg"
+PAGE_OF_BLOCK = "https://commons.wikimedia.org/wiki/File:Ajrakh_block.jpg"
 SNAPSHOT = f"https://web.archive.org/web/20261121080000/{PAGE_URL}"
 CONTRIBUTOR_TOOLS = {"search_sources", "read_source"}
 OPEN_TOOLS = {"lookup"}
@@ -285,13 +286,8 @@ async def test_open_pictures_are_found_by_anyone_with_credit_and_the_commons_wid
         {"width": 960, "url": f"{thumbs}/960px-Ajrakh_block.jpg"},
     ]
     assert named["credit"] == "Photo: B. Das, CC BY-NC 4.0, via Wikimedia Commons"
-    assert (named["openLicence"], named["imageUrl"], named["originalUrl"], named["widths"]) == (
-        False,
-        None,
-        None,
-        [],
-    )
-    assert named["pageUrl"] == "https://commons.wikimedia.org/wiki/File:Ajrakh_block.jpg"
+    named_file = (named["openLicence"], named["imageUrl"], named["originalUrl"], named["widths"])
+    assert named_file == (False, None, None, []) and named["pageUrl"] == PAGE_OF_BLOCK
     assert (whole["openLicence"], whole["originalUrl"]) == (False, ORIGINAL.replace("Ajrakh", "Bandhani"))
     assert whole["widths"] != []
     assert result["searched"] == ["wikimedia_commons", "openverse"]
