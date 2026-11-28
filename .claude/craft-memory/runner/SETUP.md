@@ -12,7 +12,7 @@ Do this once per machine. The same steps let a contributor run it on their own m
 
    Then, in `claude`, run `/mcp` and authenticate with a KalaVigyan account that may contribute. A connection lasts a year from its last use (decision 0255).
 4. **Sign in to GitHub** with `gh auth login`, as an account with push access to the repository. Set `git config user.name` and `user.email`.
-5. **For rendering at review:** `npx playwright install chromium`.
+5. **For rendering at review:** in `frontend`, run `npm ci`, then `npx playwright install chromium`.
 6. **Schedule it** for 01:00 every night, in PowerShell:
 
    ```
