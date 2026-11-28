@@ -1392,6 +1392,10 @@ Last updated: 2026-11-27.
   - **Long sessions** (PR #252, decision 0255, migration `0126_long_sessions`): once signed in, a
     person stays signed in for a year of use, on the site, in admin view and over MCP; sign-out is
     ended on the server, and every revocation still takes effect at once.
+  - **Custom pages, built by a pipeline** (PR #256, decision 0257, and PR #255): the owner rejected the MCP-composed Sanganeri page, so every craft is built by hand to the Ajrakh bar.
+    - The craft-monograph skill and the shared craft memory set the procedure, and a nightly runner takes one craft a night.
+    - `review.mjs` and a reviewer agent judge each page against Ajrakh.
+    - The site serves any built page by convention, and the `Craft merge` workflow publishes a passing craft without a person.
   - **Submitted to the Connectors Directory** (2026-11-27): 26 tools, 13 of them read-only, sign-in
     asked only when a tool needs it, with a Client ID Metadata Document. The request to approve the
     file host went to mcp-review@anthropic.com from the newsletter sender.

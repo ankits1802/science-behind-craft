@@ -19,6 +19,13 @@ and released together, each batch verified on production.
 
 ## Live now
 
+- **The owner's direction of 2026-11-28: every craft page is custom-built to the Kutch Ajrakh bar.** The owner rejected the Sanganeri page composed over MCP. Pages are now built by hand, as Ajrakh was, by an unattended nightly run or any contributor's Claude Code. The procedure is the skill `.claude/skills/kalavigyan-craft-monograph`, with the shared memory `.claude/craft-memory/`:
+  - **Claim:** one craft per `craft/<Slug>` branch.
+  - **Phases:** storyboard, research through the gates, a page with a bespoke figure per fact, and a self-review against Ajrakh and the best live page with `review.mjs` and an independent reviewer agent.
+  - **Going live:** the `Craft merge` workflow merges a passing craft pull request, and the site serves any `frontend/public/monographs/<slug>/index.html` by itself (decision 0257). No person reviews.
+  - **Sanganeri:** its storyboard (89 figures) is in the memory, and research comes next.
+  - **The audit:** an audit of the decisions made without the owner is at `.lead/data/audit/decisions-without-owner.md`: 109 restrictions in force, 53 to reverse and 36 for the owner.
+
 - **KalaVigyan `main` with the UX round** (2026-11-26 to 2026-11-27, decisions 0225 to 0255,
   PROGRESS.md, UX round): the page release `7f841c1c` (0227 to 0234, migration head
   `0121_coded_figures`), the gap release of PR #234 (0235 to 0246, migration head
