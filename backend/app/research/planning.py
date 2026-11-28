@@ -83,17 +83,17 @@ MODE_POLICIES: Mapping[str, ModePolicy] = MappingProxyType(
             mode="HYBRID",
             tiers=RETRIEVAL_TIERS,
             live_only_for_open_facets=True,
-            max_queries=4,
-            max_native_queries=2,
-            max_fetches=10,
+            max_queries=12,
+            max_native_queries=4,
+            max_fetches=32,
         ),
         "DEEP": ModePolicy(
             mode="DEEP",
             tiers=RETRIEVAL_TIERS,
             live_only_for_open_facets=False,
-            max_queries=24,
-            max_native_queries=6,
-            max_fetches=48,
+            max_queries=48,
+            max_native_queries=12,
+            max_fetches=96,
         ),
     }
 )

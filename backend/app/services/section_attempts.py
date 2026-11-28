@@ -208,12 +208,11 @@ def _prose(prose_id: str, facts: Sequence[Any], cited: CitedClaims) -> Block | N
 def _focus(spec: SectionSpec, context: SectionContext, offered: SectionCatalogue) -> ComposeFocus:
     records = context.process
     stages = ladder_stage_options(records) if records and spec.discipline == LADDER_DISCIPLINE else []
-    limit = section_sentence_limit(context.base.depth)
     return ComposeFocus(
         discipline=spec.discipline,
         title=DISCIPLINE_TITLES[spec.discipline],
         stages=stages,
-        sentences_max=context.fields.sentences_max(spec.discipline, limit),
+        sentences_max=section_sentence_limit(context.base.depth),
         components=offered.options(),
     )
 

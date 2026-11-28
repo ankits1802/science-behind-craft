@@ -84,8 +84,8 @@ async def test_a_sections_stored_facts_are_searched_in_its_field_unless_it_is_th
 async def test_hybrid_research_dedupes_ranks_and_reads_the_best_per_facet() -> None:
     openalex, crossref, web = hybrid_sources()
     pack = await planner(LiveSources(searchers=(openalex, crossref, web))).research(request())
-    assert openalex.searched == [("Ajrakh alum mordant", 5)]
-    assert web.searched == [("Kutch Ajrakh alizarin alum lake chemistry", 8)]
+    assert openalex.searched == [("Ajrakh alum mordant", 10)]
+    assert web.searched == [("Kutch Ajrakh alizarin alum lake chemistry", 15)]
     assert ids(pack.evidence) == [W1.id, C2.id, W2.id, P1.id, P2.id]
     lead = pack.evidence[0]
     assert (lead.found_by, lead.hits, lead.best_rank, lead.facet_indexes) == (
@@ -142,7 +142,7 @@ async def test_deep_reads_open_access_full_text_and_follows_cited_dois() -> None
     fetcher = FakeFetcher({OPEN_COPY: full_text})
     sources = LiveSources(searchers=(openalex, web), fetcher=fetcher, locator=locator, doi_source=crossref)
     pack = await planner(sources).research(request("DEEP"))
-    assert pack.plan.mode == "DEEP" and pack.plan.max_fetches == 48
+    assert pack.plan.mode == "DEEP" and pack.plan.max_fetches == 96
     assert ids(pack.evidence) == [W1.id, P1.id, "crossref:10.2000/ref.1"]
     reference = pack.evidence[2]
     assert (reference.followed_from, reference.facet_indexes, reference.found_by) == (
@@ -193,8 +193,8 @@ async def test_a_degraded_router_turns_deep_into_hybrid() -> None:
         request("DEEP")
     )
     assert pack.degraded is True
-    assert (pack.plan.mode, pack.plan.max_fetches) == ("HYBRID", 10)
-    assert openalex.searched == [("Ajrakh alum mordant", 5)]
+    assert (pack.plan.mode, pack.plan.max_fetches) == ("HYBRID", 32)
+    assert openalex.searched == [("Ajrakh alum mordant", 10)]
 
 
 async def test_web_search_fallback_seam_reads_through_the_adapter_that_found_the_page() -> None:

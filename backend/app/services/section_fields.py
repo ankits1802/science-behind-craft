@@ -6,12 +6,11 @@ from typing import Self
 
 from app.research.sections import SectionSpec
 
-__all__ = ["ASKED", "THIN", "UNASKED", "UNASKED_SENTENCES_DIVISOR", "SectionFields"]
+__all__ = ["ASKED", "THIN", "UNASKED", "SectionFields"]
 
 THIN = 2
 ASKED = 1
 UNASKED = 0
-UNASKED_SENTENCES_DIVISOR = 2
 
 
 @dataclass(frozen=True)
@@ -34,6 +33,3 @@ class SectionFields:
         if self.is_thin(discipline):
             return THIN
         return ASKED if self.is_asked(discipline) else UNASKED
-
-    def sentences_max(self, discipline: str, limit: int) -> int:
-        return limit if self.is_asked(discipline) else max(1, limit // UNASKED_SENTENCES_DIVISOR)

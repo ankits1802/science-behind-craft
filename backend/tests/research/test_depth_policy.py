@@ -10,6 +10,7 @@ from app.research.depth import (
     depth_policy,
     effective_depth,
     research_budget,
+    section_sentence_limit,
     selectable_depths,
 )
 
@@ -74,7 +75,7 @@ def test_depths_are_ordered_basic_detailed_expert() -> None:
 
 @pytest.mark.parametrize(
     ("depth", "mode", "queries", "fetches"),
-    [("BASIC", "HYBRID", 2, 5), ("DETAILED", "HYBRID", 4, 10), ("EXPERT", "DEEP", 24, 48)],
+    [("BASIC", "HYBRID", 6, 16), ("DETAILED", "HYBRID", 12, 32), ("EXPERT", "DEEP", 48, 96)],
 )
 def test_each_depth_researches_within_its_budget(depth: str, mode: str, queries: int, fetches: int) -> None:
     budget = research_budget(mode, depth)
@@ -83,15 +84,20 @@ def test_each_depth_researches_within_its_budget(depth: str, mode: str, queries:
 
 def test_a_degraded_expert_answer_keeps_the_hybrid_limits() -> None:
     budget = research_budget("HYBRID", "EXPERT")
-    assert (budget.max_queries, budget.max_fetches) == (4, 10)
+    assert (budget.max_queries, budget.max_fetches) == (12, 32)
     assert research_budget("VERIFIED", "EXPERT").max_queries == 0
 
 
 def test_without_a_depth_the_mode_sets_the_budget() -> None:
-    assert research_budget("DEEP").max_fetches == 48
+    assert research_budget("DEEP").max_fetches == 96
 
 
 def test_a_depth_may_not_research_beyond_its_mode() -> None:
     fields = DEPTH_POLICIES["BASIC"].model_dump() | {"maxQueries": 5}
     with pytest.raises(ValueError, match="within the limits of HYBRID"):
         type(DEPTH_POLICIES["BASIC"]).model_validate(fields)
+
+
+def test_sections_hold_twelve_sixteen_or_twenty_four_sentences_by_depth() -> None:
+    assert [section_sentence_limit(depth) for depth in DEPTH_POLICIES] == [12, 16, 24]
+    assert section_sentence_limit(None) == 12

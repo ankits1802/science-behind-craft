@@ -6,7 +6,7 @@ from app.services.market_builder import GI_PARTS, MARKET_PARTS, PRICE_PARTS, mar
 from app.services.research_ledger import NOTHING, ResearchLedger, first_shares
 from app.services.section_fields import SectionFields
 
-from .fakes import FakeResearch, SectionModel, pipeline, streamed
+from .fakes import UNDERSTOOD_REPLY, FakeResearch, SectionModel, pipeline, streamed, understanding_model
 from .piece_fakes import MemoryPieces
 from .test_answer_flow import REPLY
 from .test_market_builder import BLOCK, golden_offers, shown
@@ -34,16 +34,18 @@ def test_an_asked_field_the_craft_holds_fewer_than_three_facts_in_comes_first() 
     )
 
 
-def test_a_field_the_question_did_not_ask_gets_half_the_section_s_sentences() -> None:
-    fields = WATER_AND_CLIMATE
-    assert [fields.sentences_max(field, 8) for field in ("CLIMATE", "ECOLOGY", "PROCESS")] == [8, 8, 4]
-    assert fields.sentences_max("PROCESS", 1) == 1
+async def test_a_field_the_question_did_not_ask_writes_as_many_sentences_as_an_asked_one() -> None:
+    model = SectionModel(replies={"Geography and water": [REPLY], "Ecology": [REPLY]})
+    reply = {**UNDERSTOOD_REPLY, "disciplines": ["GEOGRAPHY", "ECOLOGY"], "asked": ["GEOGRAPHY"]}
+    await streamed(asked(), pipeline(understand_model=understanding_model(reply), compose_model=model))
+    systems = {call["title"]: call["system"] for call in model.calls}
+    assert set(systems) == {"Geography and water", "Ecology"}
+    assert all("- sentences: at most 16, in reading order" in system for system in systems.values())
 
 
 def test_an_understanding_that_names_no_asked_field_treats_every_field_as_asked() -> None:
     fields = SectionFields(held=frozenset({"PROCESS"}))
     assert (fields.priority("PROCESS"), fields.priority("ECOLOGY")) == (1, 2)
-    assert fields.sentences_max("PROCESS", 8) == 8
 
 
 def test_the_budget_goes_to_the_thin_asked_fields_before_any_other() -> None:
@@ -91,7 +93,7 @@ async def test_the_thin_asked_field_researches_fresh_with_the_whole_budget() -> 
     ecology = next(request for request in research.requests if request.focus == "ECOLOGY")
     geography = next(request for request in research.requests if request.focus == "GEOGRAPHY")
     assert ecology.share is not None and geography.share is not None
-    assert (ecology.fresh, ecology.share.queries, ecology.share.fetches) == (True, 4, 10)
+    assert (ecology.fresh, ecology.share.queries, ecology.share.fetches) == (True, 12, 32)
     assert geography.fresh is False
     assert all(reads is research.reads[0] and reads is not None for reads in research.reads)
 

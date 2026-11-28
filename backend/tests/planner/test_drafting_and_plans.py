@@ -50,7 +50,7 @@ async def test_the_question_reaches_the_model_only_as_untrusted_data() -> None:
         '<untrusted_source ref="craft" label="craft name and slug">\n'
         "Kutch Ajrakh (slug Kutch-Ajrakh)\n</untrusted_source>"
     )
-    assert "Queries: at most 4" in call["user"]
+    assert "Queries: at most 12" in call["user"]
 
 
 async def test_a_fenced_reply_is_read_and_degradation_is_carried() -> None:
@@ -96,7 +96,7 @@ async def test_hybrid_researches_only_the_open_facets() -> None:
     assert [(q.tier, q.facet_index, q.query.text) for q in plan.queries] == [
         ("T4", 1, "Kutch Ajrakh alizarin alum lake chemistry")
     ]
-    assert plan.max_fetches == 10
+    assert plan.max_fetches == 32
     covered_all = FacetCoverage(facet_index=1, claim_ids=COVERED.claim_ids)
     stored_only = retrieval_plan(request(), draft, [COVERED, covered_all], mode="HYBRID")
     assert (stored_only.tiers, stored_only.queries, stored_only.max_fetches) == (["T0", "T1", "T2"], [], 0)
@@ -110,7 +110,7 @@ async def test_deep_researches_every_facet_and_degrades_to_hybrid() -> None:
         "Ajrakh alum mordant",
         "Kutch Ajrakh alizarin alum lake chemistry",
     ]
-    assert plan.max_fetches == 48
+    assert plan.max_fetches == 96
     assert effective_mode("DEEP", degraded=True) == "HYBRID"
     assert effective_mode("HYBRID", degraded=True) == "HYBRID"
     assert effective_mode("DEEP", degraded=False) == "DEEP"

@@ -21,16 +21,18 @@ def reply(sections: int, sentences: int, follow_ups: int) -> dict[str, Any]:
     }
 
 
-def test_the_whole_answer_form_is_six_sections_of_eight_sentences_and_five_follow_ups() -> None:
-    assert AnswerForm(sections=6, sentences=8, follow_ups=5) == WHOLE_ANSWER_FORM
+def test_the_whole_answer_form_is_every_field_of_twenty_four_sentences_and_eight_follow_ups() -> None:
+    assert AnswerForm(sections=16, sentences=24, follow_ups=8) == WHOLE_ANSWER_FORM
 
 
-def test_a_whole_answer_reply_is_trimmed_to_its_form() -> None:
+def test_a_whole_answer_reply_keeps_what_the_old_form_cut_and_is_trimmed_past_its_own() -> None:
     allowed = compose_request(pack(), QUESTION).allowed
-    draft = parsed_answer(reply(9, 11, 7), allowed)
-    assert [section.heading for section in draft.sections] == [f"Part {letter}" for letter in "ABCDEF"]
-    assert {len(section.sentences) for section in draft.sections} == {8}
-    assert len(draft.follow_ups) == 5
+    kept = parsed_answer(reply(9, 11, 7), allowed)
+    assert [section.heading for section in kept.sections] == [f"Part {letter}" for letter in "ABCDEFGHI"]
+    assert {len(section.sentences) for section in kept.sections} == {11}
+    assert len(kept.follow_ups) == 7
+    trimmed = parsed_answer(reply(17, 25, 9), allowed)
+    assert (len(trimmed.sections), len(trimmed.sections[0].sentences), len(trimmed.follow_ups)) == (16, 24, 8)
 
 
 def test_a_narrower_form_trims_to_its_own_limits() -> None:
