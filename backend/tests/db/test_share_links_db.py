@@ -114,6 +114,20 @@ def closed_pair(explainer: Explainer) -> tuple[str, str]:
     return citation.claim_id, citation.source_id
 
 
+async def closed_chunk(session: AsyncSession, source_id: uuid.UUID, sensitivity: str) -> Chunk:
+    chunk = Chunk(
+        id=uuid.uuid4(),
+        sourceId=source_id,
+        ordinal=0,
+        text=CLOSED_TEXT,
+        acl="RESEARCHER",
+        sensitivity=sensitivity,
+    )
+    session.add(chunk)
+    await session.flush()
+    return chunk
+
+
 async def stored_citations(
     session: AsyncSession, explainer: Explainer, closed: tuple[str, str], *, sensitivity: str = RESTRICTED
 ) -> None:
@@ -141,16 +155,7 @@ async def stored_citations(
         for claim in claims
     )
     await session.flush()
-    chunk = Chunk(
-        id=uuid.uuid4(),
-        sourceId=uuid.UUID(closed[1]),
-        ordinal=0,
-        text=CLOSED_TEXT,
-        acl="RESEARCHER",
-        sensitivity=sensitivity,
-    )
-    session.add(chunk)
-    await session.flush()
+    chunk = await closed_chunk(session, uuid.UUID(closed[1]), sensitivity)
     session.add_all(
         ClaimSource(
             claimId=uuid.UUID(claim),
