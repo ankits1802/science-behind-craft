@@ -96,7 +96,7 @@ test("a craft pull request waits while it is a draft, unreviewed, failed, pendin
 
 test("the merge runs from main on the API alone, and the gates run on the pull request without write access", () => {
   const merging = readFileSync(join(WORKFLOWS, "craft-merge.yml"), "utf8");
-  expect(merging).toContain("workflows: [Craft page, Frontend checks, Hygiene]");
+  expect(merging).toContain('workflows: [Craft page, Frontend checks, Hygiene]\n    types: [completed]\n    branches: ["craft/**"]\n');
   expect(merging).toContain("          ref: main\n");
   expect(merging).toContain("run: node .github/scripts/craft_merge_run.mjs");
   expect(merging).not.toContain("pull_request");
