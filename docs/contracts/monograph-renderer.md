@@ -60,6 +60,7 @@ flowchart LR
 
 | Page | Route | Reads |
 |---|---|---|
+| a craft with a built page | `/crafts/<slug>` | `frontend/public/monographs/<slug-lowercase>/index.html`, as built (decision 0257) |
 | a craft | `/crafts/<slug>` | `GET /api/crafts/{slug}/monograph`, else the record of `GET /api/crafts/{slug}/page` |
 | a craft's cited edition | `/crafts/<slug>/v<N>` | `GET /api/crafts/{slug}/monograph?version=N` |
 | a craft's monograph (alias) | `/crafts/<slug>/monograph` | `GET /api/crafts/{slug}/monograph` |
@@ -83,6 +84,13 @@ reader to sign in and back, any other failure is thrown), titled "Preview: <titl
   Metadata: `monographMetadata` (title, the lede as description, the canonical `/crafts/<slug>`,
   the masthead photograph at 1280 with its caption and credit as Open Graph and Twitter image), or
   `craftPageMetadata` for a craft without a monograph.
+- **A craft with a built page** (decision 0257): a folder of `frontend/public/monographs/` named
+  like a lower-case slug and holding `index.html`, `kit` and `kutch-ajrakh` aside, is served at
+  `/crafts/<slug>` in any case by a `beforeFiles` rewrite that `next.config.ts` makes from the
+  folder list when it loads (`builtMonographs`, `builtMonographRewrite`); no list is edited. Its
+  editions, languages and `/monograph` alias stay the stored document's. The folder list is
+  `NEXT_PUBLIC_BUILT_MONOGRAPHS`, and `isMonograph` counts such a craft for the Monograph badge, the
+  shelves and the counts. `/monographs/:path*` stays `noindex`; the craft's address does not.
 - **`/crafts/<slug>/v<N>`**: that version of the document, or a 404.
 - The alias and the category preview keep the document's title and `robots: { index: false,
   follow: false }`. A document off its shape (`parseMonographDocument`, which also holds the

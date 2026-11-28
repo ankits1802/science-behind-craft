@@ -1,6 +1,35 @@
+import { existsSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
 import type { NextConfig } from "next";
 
 const isProduction = process.env.NODE_ENV === "production";
+
+export const MONOGRAPHS_FOLDER = join(__dirname, "public", "monographs");
+export const BUILT_PAGE_FILE = "index.html";
+export const NOT_BUILT_PAGES: readonly string[] = ["kit", "kutch-ajrakh"];
+export const BUILT_FOLDER_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+export type BuiltMonographRewrite = { source: string; destination: string };
+
+export function builtMonographs(folder: string = MONOGRAPHS_FOLDER): string[] {
+  if (!existsSync(folder)) return [];
+  return readdirSync(folder, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory() && BUILT_FOLDER_NAME.test(entry.name) && !NOT_BUILT_PAGES.includes(entry.name))
+    .filter((entry) => existsSync(join(folder, entry.name, BUILT_PAGE_FILE)))
+    .map((entry) => entry.name)
+    .sort();
+}
+
+export function anyCase(name: string): string {
+  return [...name].map((letter) => (/[a-z]/.test(letter) ? `[${letter}${letter.toUpperCase()}]` : letter)).join("");
+}
+
+export function builtMonographRewrite(name: string): BuiltMonographRewrite {
+  return { source: `/crafts/:slug(${anyCase(name)})`, destination: `/monographs/${name}/${BUILT_PAGE_FILE}` };
+}
+
+const BUILT_MONOGRAPHS = builtMonographs();
 
 export const ELEVENLABS_CONNECT_SOURCES = ["wss://livekit.rtc.elevenlabs.io", "https://livekit.rtc.elevenlabs.io"];
 export const GOOGLE_IDENTITY_SOURCE = "https://accounts.google.com/gsi/";
@@ -60,7 +89,8 @@ const nextConfig: NextConfig = {
     minimumCacheTTL: PICTURE_CACHE_SECONDS
   },
   env: {
-    NEXT_PUBLIC_BUILD_NUMBER: process.env.NEXT_PUBLIC_BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || ""
+    NEXT_PUBLIC_BUILD_NUMBER: process.env.NEXT_PUBLIC_BUILD_NUMBER || process.env.GITHUB_RUN_NUMBER || "",
+    NEXT_PUBLIC_BUILT_MONOGRAPHS: BUILT_MONOGRAPHS.join(",")
   },
   experimental: {
     proxyTimeout: 300_000
@@ -70,6 +100,9 @@ const nextConfig: NextConfig = {
   },
   turbopack: {
     root: __dirname
+  },
+  async rewrites() {
+    return { beforeFiles: BUILT_MONOGRAPHS.map(builtMonographRewrite), afterFiles: [], fallback: [] };
   },
   async headers() {
     return [

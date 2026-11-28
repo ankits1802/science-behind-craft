@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
 
-import nextConfig, { APPROVED_MONOGRAPHS } from "../next.config";
+import nextConfig, { APPROVED_MONOGRAPHS, builtMonographs } from "../next.config";
 
 const PUBLIC = join(__dirname, "..", "public");
 const APPROVED_FILE = "/monographs/kutch-ajrakh/index.html";
@@ -19,7 +19,13 @@ function matches(source: string, path: string): boolean {
 }
 
 test("the Kutch Ajrakh craft page is the React page, with no rewrite to the static file", async () => {
-  expect(nextConfig.rewrites).toBeUndefined();
+  const rewrites = await nextConfig.rewrites!();
+  const rules = Array.isArray(rewrites) ? rewrites : [...(rewrites.beforeFiles ?? []), ...(rewrites.afterFiles ?? []), ...(rewrites.fallback ?? [])];
+  for (const path of ["/crafts/Kutch-Ajrakh", "/crafts/kutch-ajrakh", "/crafts/Kutch-Ajrakh/v1"]) {
+    expect(rules.filter((rule) => matches(rule.source, path)), path).toEqual([]);
+    expect(rules.filter((rule) => getPathMatch(rule.source, { strict: true, sensitive: true })(path) !== false), path).toEqual([]);
+  }
+  expect(builtMonographs()).not.toContain("kutch-ajrakh");
   const route = readFileSync(CRAFT_ROUTE, "utf8");
   expect(route).toContain("<MonographShellPage document={document} deferred languages={languages} />");
   expect(route).toContain("<MonographDocumentPage document={document} deferred languages={languages} voices={voices} />");
