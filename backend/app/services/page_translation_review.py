@@ -7,7 +7,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput, Refused
-from app.core.roles import PROFESSOR, has_rank
+from app.core.roles import PROFESSOR, decides_own, has_rank
 from app.models import PageTextUnit, PageTranslation, User
 from app.research.page_proposals import PageSubject
 from app.research.page_translation_gates import TranslationCheck
@@ -104,7 +104,7 @@ async def _reviewable(session: AsyncSession, reviewer: User, translation_id: uui
         raise Refused(NOT_A_REVIEWER, REVIEWERS_ONLY.format(label=label))
     if row.status not in WAITING_TRANSLATION_STATUSES:
         raise Refused(NOT_WAITING, DECIDED.format(status=row.status))
-    if row.proposerId == reviewer.id:
+    if row.proposerId == reviewer.id and not decides_own(reviewer):
         raise Refused(OWN, YOUR_OWN)
     return row
 

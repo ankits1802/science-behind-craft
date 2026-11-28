@@ -79,8 +79,8 @@ them all), the design system
   craft's slug and page, `get_page` with no subject the sixteen fields.
 - Reserving tasks, proposing, and searching and reading sources need a signed-in connection: the
   client opens our site, you sign in, accept the MCP terms of use and approve the contribute scope.
-  Only accounts admitted on the access roster can sign in, and only a Researcher, Professor or Admin
-  can contribute.
+  Only accounts admitted on the access roster can sign in, and every signed-in account can
+  contribute; a new account's proposals are held for review.
 - `ask` answers a question in the signed-in person's name, as the site does, and counts against
   their asks; it is for reading, never a source for a fact.
 - Every tool names its group in its `_meta` as `kalavigyan/group`: reading, sources, work,
@@ -167,7 +167,7 @@ An account's tier is read from its record of contributed facts at the moment it 
 | ESTABLISHED | 5 or more accepted and at least 75 % of the decided ones | 10 | 60 | follows the review switch |
 | PROVEN | 25 or more accepted and at least 90 % of the decided ones | 20 | 150 | is published at once, one in five also reviewed |
 
-`my_work` says which tier the account holds. Professors and above hold the proven allowances, and
+`my_work` says which tier the account holds. Professors and above have no hourly allowance, and
 their own proposals are approved at once.
 
 ### Removing and editing published content (Admins)
@@ -197,14 +197,14 @@ own kind:
 | picture uploads | 20 |
 | page bundles | 10 |
 | page previews | 30 |
-| picture checks | 60 |
 | site gap reports | 20 |
 
 `supply_source` counts as a fact proposal and `preview_page` as a page preview. `propose_page` with
 a draft, or with a bundle of more than one part, counts as a page bundle, and each part against
 its kind's hour sized for one whole page (200 facts, 100 structure items, 200 components and
 withdrawals); a bundle of one part counts against that part's kind alone. A withdrawal counts
-against the component proposals, and a section against the structure proposals.
+against the component proposals, and a section against the structure proposals. A Professor, Admin
+or Master Admin has no hourly allowance at all, and nobody has one for picture checks.
 
 A spent allowance says how long to wait; nothing was stored.
 
@@ -240,7 +240,7 @@ for them before any search of your own.
   record as a component's subjects are keyed: a compound's or concept's id, a craft's slug, a
   district's `lgd:<code>`.
 
-`lookup` and a pictures search need no sign-in; the rest need a signed-in Researcher or above.
+`lookup` and a pictures search need no sign-in; the rest need a signed-in account.
 Each use has its own allowance an hour, by trust tier:
 
 | Use | Tools | NEW | ESTABLISHED | PROVEN |
@@ -337,8 +337,8 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
   each `species` part with no colour a `material` (a depicted material, as Kutch Ajrakh draws
   alizarin in `--dye-madder` and harda's tannin in `--dye-harda`) or, for a colourless substance, a
   `mark` (`clear`, `gas`, `ion`), and give its lane the same swatch, with `edit_draft`. The preview's
-  rule 27 names each step and species to fix, and its drawing checks refuse the page until none is
-  left.
+  rule 27 names each step and species to fix, and its drawing checks name each fault to fix or
+  answer.
 - See it drawn before you propose it: put it in a draft or a bundle with the facts it rests on and
   call `preview_page`. Send it with `propose_page`, alone in a bundle when it rests only on held
   facts. A page's edition `/crafts/<slug>/v<N>` and the rest of a page drawn at that version stay readable after a rebuild, until something is removed, edited, withdrawn or retracted from the page, which drops its earlier editions (the one current then once the web has refreshed the page); a page drawn at a dropped version reads the rest of the current one, and Monograph parity names a page whose rest could not be read. A component of its kind that the library already holds, drawing the same dataset's cells or resting on most of the same facts, refuses it with the matches and two ways on; a shared place or similar words never do. `considered_labels` and `extends` take only labels `list_components` returns, never one the cookbook marks page only. An Admin's
@@ -362,7 +362,7 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
   (its row and column), and the gates check every value against its stored row.
 - A new layer for the site's own maps goes the same way with a `layer` and a GeoJSON file in
   place of the CSV (`datasets.md`, Map layers over MCP). It is drawn nowhere until an Admin
-  approves it and an engineer ships it.
+  approves it.
 - To retire a figure you made, put its label under the draft's `withdrawals`; to improve it,
   propose the new one with `replaces` set to the old label, and approval moves it into the old
   one's place on every layout (`components.md`, Withdrawing, replacing and borrowing).
@@ -427,7 +427,7 @@ Whatever your client draws looks like the site, whether it stays in your chat or
   screen, and of each chapter. Look at each as a reader would: the masthead picture and the name in the first screen, nothing
   cut off or past the column, every figure, map and interactive whole. Rule 28 runs the release's
   drawing checks on every component and names each failure; fix it, preview again, and look again.
-  `propose_page` refuses a page while its latest preview fails rule 28. When the pictures could not
+  `propose_page` asks an answer to each rule 28 fault in `drawing_answers`; none refuses the page. When the pictures could not
   be made, judge the page on the link and preview again later. The report's `bar` sets the page
   beside Kutch Ajrakh as guidance only.
 - An account whose work goes live at once gets back `held.confirm_url` instead of a report when it
@@ -446,9 +446,9 @@ Whatever your client draws looks like the site, whether it stays in your chat or
 A page built over more than one call lives in a draft, and the `curate_page` prompt walks the whole
 job in order.
 
-- `edit_draft` with the page as `subject` opens your private draft of it (one a page, ten at once,
-  kept 14 days after its last change, room for a whole page: 200 facts, 100 components and 4 MB,
-  an add taking up to 20 facts and 10 components) on the first call and gives it back on every
+- `edit_draft` with the page as `subject` opens your private draft of it (one a page, kept until
+  you propose it, holding as many parts as 4 MB of JSON hold, an add taking any number) on the
+  first call and gives it back on every
   later one, with the design pages and their `read_token` while it holds no component. Give
   the page's lists first: its mechanisms, its ambiguous terms and its signature fact (`fact:N` of the
   draft, or a stored fact's id).

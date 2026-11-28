@@ -41,9 +41,7 @@ SPENT_SIGNED_OUT = (
     "Signed-out callers made {limit} {noun} together this hour, the most KalaVigyan allows them. "
     "Sign in, or try again in {wait}."
 )
-NOT_A_CONTRIBUTOR = (
-    "{tool} needs a signed-in account of Researcher or above, the accounts that contribute to KalaVigyan."
-)
+NOT_A_CONTRIBUTOR = "{tool} needs a signed-in account, the accounts that contribute to KalaVigyan."
 MINUTE = 60
 
 TierOf = Callable[[AsyncSession, User], Awaitable[str]]

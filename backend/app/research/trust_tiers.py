@@ -142,7 +142,7 @@ class TrustStanding(ContractModel):
     refused: int = Field(ge=0)
     waiting: int = Field(ge=0)
     tasks_held_max: int = Field(ge=1)
-    facts_per_hour: int = Field(ge=1)
+    facts_per_hour: int | None = Field(ge=1)
     review_sample_percent: int = Field(ge=0, le=PERCENT)
     override: TierOverrideView | None = None
 

@@ -62,9 +62,9 @@ def test_kutch_ajrakh_s_switch_of_panels_still_holds_and_needs_its_english_unit(
         LanguageSwitchSpec.model_validate(unlinked)
 
 
-def test_the_student_version_is_delivered_and_the_site_s_reading_tools_are_not() -> None:
+def test_the_student_version_and_the_quiz_are_delivered_and_the_site_s_links_are_not() -> None:
     assert "reading_level" in CONTRIBUTABLE_KINDS and not_contributable("reading_level") is None
-    assert "quiz" not in CONTRIBUTABLE_KINDS and not_contributable("quiz") is not None
+    assert "quiz" in CONTRIBUTABLE_KINDS and not_contributable("quiz") is None
     for kind in ("ask_next", "language_switch"):
         assert kind not in CONTRIBUTABLE_KINDS
         assert not_contributable(kind) == (

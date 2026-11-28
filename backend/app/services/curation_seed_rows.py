@@ -14,6 +14,7 @@ from app.models.science import live_process
 from app.research.retrieval import HIDDEN_CLAIM_STATUSES
 
 from .claim_seed import IMPORT_NOTE, SEED_PROCESS_VARIANT, SYSTEM_ACTOR
+from .curated_index import dossier_held
 from .curation_claims import review_event
 from .curation_keys import SUPERSEDED_STATUS
 from .curation_writes import BATCH, update_rows
@@ -59,7 +60,7 @@ def seed_claim() -> ColumnElement[bool]:
 
 
 async def retire_curated_seed_rows(session: AsyncSession) -> SeedRetirement:
-    crafts = select(CuratedCraft.craftId)
+    crafts = select(CuratedCraft.craftId).where(dossier_held(CuratedCraft.page))
     found = await session.execute(
         select(Claim.id, Claim.status, Claim.evidenceLevel).where(
             _about(Concept.craftId.in_(crafts)),

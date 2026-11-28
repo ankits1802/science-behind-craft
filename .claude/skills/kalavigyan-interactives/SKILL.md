@@ -200,7 +200,7 @@ design's bar or left out.
   and again with reduced motion on; work it by keyboard alone; step every state and read each against its
   facts. Preview again after each fix, then `propose_page`. Preview the page with a composed
   component and read its pictures before proposing: look at the preview's pictures of the
-  interactive's chapter and fix every rule 28 failure naming it (drawn empty, loading or moving at
+  interactive's chapter and fix or answer every rule 28 fault naming it (drawn empty, loading or moving at
   rest, too large, past its column) before opening the link.
 - **In the repository**: a valid and a refused spec of the kind in
   `backend/tests/research/test_component_specs_science.py`; the view resting on its state and

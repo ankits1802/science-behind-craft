@@ -75,7 +75,7 @@ CAPABILITY_MIN_ROLE: dict[Capability, str] = {
     Capability.GENERATE_VIDEO: RESEARCHER,
     Capability.SAVE_EXPORT: STUDENT,
     Capability.READ_RESEARCHER_QUOTES: RESEARCHER,
-    Capability.PROPOSE_KNOWLEDGE: RESEARCHER,
+    Capability.PROPOSE_KNOWLEDGE: STUDENT,
     Capability.RUN_ENRICHMENT: RESEARCHER,
     Capability.ACCEPT_ALIASES: RESEARCHER,
     Capability.MARK_CLAIM_LEVEL: PROFESSOR,
@@ -166,6 +166,14 @@ def may_manage_target(actor: Any, target: Any) -> bool:
 
 def is_uncapped(user_or_role: Any) -> bool:
     return role_value(user_or_role) in UNCAPPED_ROLES
+
+
+def decides_own(user_or_role: Any) -> bool:
+    return is_master_admin(user_or_role)
+
+
+def contributes_uncapped(user_or_role: Any) -> bool:
+    return has_rank(user_or_role, PROFESSOR)
 
 
 def requires_two_factor(user_or_role: Any) -> bool:

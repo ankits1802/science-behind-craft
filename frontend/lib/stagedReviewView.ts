@@ -100,8 +100,7 @@ export const STAGED_ACTION_LABELS: Record<StagedAction, string> = {
 export const BATCH_STATUS_LABELS: Record<BatchStatus, string> = {
   OPEN: "Open",
   CONFIRMED: "Confirmed",
-  DISCARDED: "Discarded",
-  EXPIRED: "Expired"
+  DISCARDED: "Discarded"
 };
 
 export const ITEM_STATE_LABELS: Record<ItemState, string> = {

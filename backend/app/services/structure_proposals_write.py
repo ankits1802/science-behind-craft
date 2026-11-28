@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import update
@@ -27,7 +28,7 @@ from .structure_proposals_claims import ClaimPlan, write_curated_claim
 from .structure_proposals_owner import (
     StructureOwner,
     owned_claim_ids,
-    owner_page,
+    page_to_write,
     proposal_owner,
     store_owner_page,
 )
@@ -46,7 +47,7 @@ from .structure_proposals_rows import stored_rows
 __all__ = ["NO_CRAFT", "NO_PAGE", "STALE_STRUCTURE", "held_claims", "write_structure"]
 
 STALE_STRUCTURE = "stale_structure"
-NO_PAGE = "The page of this proposal no longer has a curated page to write it into."
+NO_PAGE = "The page of this proposal is no longer held, so there is no page to write it into."
 NO_CRAFT = "The craft of this proposal is no longer held, so its name has no list to join."
 MOVED_ON = "The page has moved on since this was proposed: {problem}."
 OPEN_SENSITIVITY = "OPEN"
@@ -64,7 +65,9 @@ async def held_claims(session: AsyncSession, owner: StructureOwner) -> frozenset
     return await owned_claim_ids(session, owner) if owner.is_category else None
 
 
-async def write_structure(session: AsyncSession, row: StructureProposal, reviewer: User) -> uuid.UUID | None:
+async def write_structure(
+    session: AsyncSession, row: StructureProposal, reviewer: User, *, now: datetime
+) -> uuid.UUID | None:
     owner = await proposal_owner(session, row)
     item = parsed_item(row.item)
     if isinstance(item, GroupNameItem):
@@ -72,7 +75,7 @@ async def write_structure(session: AsyncSession, row: StructureProposal, reviewe
             raise Refused(STALE_STRUCTURE, NO_CRAFT)
         await keep_proposed_group_name(session, owner.id, row, item)
         return None
-    page = await owner_page(session, owner, lock=True) if owner is not None else None
+    page = await page_to_write(session, owner, at=now) if owner is not None else None
     if owner is None or page is None:
         raise Refused(STALE_STRUCTURE, NO_PAGE)
     problem = target_problem(page, item, held=await held_claims(session, owner))

@@ -17,7 +17,6 @@ from .page_report_rules import OPENING
 from .structured import StructuredReply, reply_object
 
 __all__ = [
-    "DESIGN_READ_CAP_USD",
     "DESIGN_READ_STATES",
     "DESIGN_READ_VERSION",
     "READ",
@@ -33,7 +32,6 @@ __all__ = [
 ]
 
 DESIGN_READ_VERSION = 1
-DESIGN_READ_CAP_USD = Decimal("0.50")
 CUT = "…"
 READ, SKIPPED = DESIGN_READ_STATES = ("READ", "SKIPPED")
 FIRST_SCREEN_PREFIX = "first-screen-"
@@ -57,7 +55,7 @@ class DesignRead(ContractModel):
     provider: str | None = None
     model: str | None = None
     cost_usd: Decimal = Field(default=Decimal(0), ge=0)
-    cap_usd: Decimal = DESIGN_READ_CAP_USD
+    cap_usd: Decimal | None = None
     cached: bool = False
 
 

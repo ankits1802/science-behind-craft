@@ -1,10 +1,10 @@
 import re
 from datetime import timedelta
 
+from app.services import stored_document_versions
 from app.services.naming import EXPORTS_PREFIX
 from app.services.page_export_files import PAGE_EXPORT_OWNER
 from app.services.stored_document_versions import (
-    KEPT_VERSIONS_MAX,
     PAGE_REVALIDATE,
     REBUILD_RETRY,
     REFRESH_RETRY,
@@ -33,11 +33,13 @@ def default(name: str) -> str:
     return found.group(1).strip('"')
 
 
-def test_a_page_keeps_one_version_an_hour_for_as_long_as_a_cached_page_can_name_one() -> None:
+def test_a_page_keeps_every_version_not_removed_for_cause_and_the_web_revalidates_as_the_api_expects() -> (
+    None
+):
     web = re.search(r"STATIC_PAGE_REVALIDATE_SECONDS = ([\d_]+);", WEB_PAGES.read_text(encoding="utf-8"))
     assert web is not None
     assert timedelta(seconds=int(web.group(1).replace("_", ""))) == PAGE_REVALIDATE
-    assert KEPT_VERSIONS_MAX == 7 * 24
+    assert not hasattr(stored_document_versions, "KEPT_VERSIONS_MAX")
 
 
 def test_a_removed_version_is_withheld_two_rebuild_retries_and_a_refresh_is_asked_once_a_retry() -> None:

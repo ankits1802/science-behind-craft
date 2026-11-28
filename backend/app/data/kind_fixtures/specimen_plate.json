@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "kind": "specimen_plate",
+  "craft": "Bastar-Dhokra",
+  "craftName": "Bastar Dhokra",
+  "label": "bastar-dhokra/design/cast-deer-specimen",
+  "title": "A cast deer, the specimen",
+  "description": "A specimen plate of a Bastar dhokra deer: its photograph under a label card that names it and says, from the stored fact, what lost-wax casting gives its surface, credited to its photographer under its open licence.",
+  "field": "DESIGN",
+  "within": null,
+  "spec": {
+    "picture": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Dokra_from_tribes_of_Bastar_DSCN1172_03.jpg",
+      "width": 3600,
+      "height": 2458,
+      "alt": "A cast metal deer decorated with parallel lines and a lattice, from Bastar",
+      "loading": "lazy",
+      "fetchPriority": null,
+      "decoding": "async"
+    },
+    "phase": "cast",
+    "kicker": "u0001",
+    "name": "u0002",
+    "nameId": "dhokra-deer-name",
+    "sentence": "u0003",
+    "replay": {
+      "label": "Look again",
+      "statusId": "dhokra-deer-status",
+      "status": "u0004"
+    },
+    "credit": "u0005"
+  },
+  "units": {
+    "u0001": {
+      "text": "The specimen",
+      "claims": []
+    },
+    "u0002": {
+      "text": "A cast deer",
+      "claims": []
+    },
+    "u0003": {
+      "text": "Lost-wax casting gives a dhokra object its distinct surface decoration: parallel and spiral lines, latticework and pellets.",
+      "claims": [
+        "C117"
+      ]
+    },
+    "u0004": {
+      "text": "The deer is shown again",
+      "claims": []
+    },
+    "u0005": {
+      "text": "Photograph: Sumita Roy Dutta, CC BY-SA, via Wikimedia Commons",
+      "claims": []
+    }
+  },
+  "facts": {
+    "C117": {
+      "text": "Lost-wax casting gives Dhokra objects in general distinct surface decoration such as parallel and spiral lines, latticework and pellets.",
+      "quotes": [
+        {
+          "source": "S16",
+          "locator": "lines 6-7",
+          "quote": "The use of the lost-wax technique results in the finished object featuring distinct surface decoration, such as parallel and spiral lines, latticework and pellets."
+        }
+      ]
+    }
+  },
+  "sources": {
+    "S16": {
+      "title": "Dhokra",
+      "publisher": "Impart Encyclopedia of Art",
+      "year": 2023,
+      "url": "https://imp-art.org/articles/dhokra/",
+      "reliability": "B"
+    }
+  }
+}

@@ -24,6 +24,8 @@ KIND_FIXTURE_ORDER = (
     "swatch_cards",
     "swatch_pair",
     "voice",
+    "picture_plate",
+    "specimen_plate",
     "stage_player",
     "dip_player",
     "reaction_player",
@@ -38,6 +40,7 @@ KIND_FIXTURE_ORDER = (
     "choice_toggle_copper",
     "coded_figure",
     "reading_level",
+    "quiz",
 )
 
 

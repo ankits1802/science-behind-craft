@@ -21,7 +21,7 @@ export const SOURCE_KINDS = [
   "OTHER",
   "MEDIA"
 ] as const;
-export const BATCH_STATUSES = ["OPEN", "CONFIRMED", "DISCARDED", "EXPIRED"] as const;
+export const BATCH_STATUSES = ["OPEN", "CONFIRMED", "DISCARDED"] as const;
 export const ITEM_STATES = ["STAGED", "APPLIED", "REFUSED", "SKIPPED"] as const;
 export const STAGED_REASON_MIN = 12;
 export const STAGED_REASON_MAX = REASON_MAX;
@@ -79,7 +79,6 @@ export type StagedBatchView = {
   clientName: string;
   proposedBy: string | null;
   createdAt: string;
-  expiresAt: string;
   decidedBy: string | null;
   decidedAt: string | null;
   refresh: string | null;
@@ -153,7 +152,6 @@ export const stagedBatchShape: Shape<StagedBatchView> = object<StagedBatchView>(
   clientName: text,
   proposedBy: nullable(text),
   createdAt: INSTANT,
-  expiresAt: INSTANT,
   decidedBy: nullable(text),
   decidedAt: nullable(INSTANT),
   refresh: nullable(text),

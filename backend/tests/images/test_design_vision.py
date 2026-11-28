@@ -16,8 +16,8 @@ from app.providers.design_vision import (
     read_design,
 )
 from app.providers.router import Principal, RouteChoice
-from app.providers.spend_settings import MODEL_PRICES
-from app.research.design_read import DESIGN_READ_CAP_USD, ModelReading, NotRead
+from app.providers.spend_settings import DESIGN_READ_CAP_USD, MODEL_PRICES
+from app.research.design_read import ModelReading, NotRead
 from app.research.design_read_prompt import DesignPicture, DesignRequest, design_schema
 
 from ..router_fakes import Recorded, anthropic_route, record_router
@@ -71,8 +71,9 @@ def reading(
     *,
     prices: dict[str, Any] | None = None,
     failure: ProviderError | None = None,
+    cap: float | None = None,
 ) -> Recorded:
-    recorded = record_router(monkeypatch, settings={MODEL_PRICES: prices or {}})
+    recorded = record_router(monkeypatch, settings={MODEL_PRICES: prices or {}, DESIGN_READ_CAP_USD: cap})
 
     async def loaded(_session: Any, task: AiTask) -> list[RouteChoice]:
         assert task == AiTask.EVAL_JUDGE
@@ -112,16 +113,25 @@ async def test_the_read_goes_to_the_first_judge_route_whose_model_reads_pictures
     assert image["type"] == "image" and image["source"]["media_type"] == "image/jpeg"
     assert [entry["outcome"] for entry in recorded.settled] == ["OK"]
     (reserved,) = recorded.reserved
-    assert reserved.task == "EVAL_JUDGE" and Decimal(0) < reserved.estimatedCostUsd <= DESIGN_READ_CAP_USD
+    assert reserved.task == "EVAL_JUDGE" and Decimal(0) < reserved.estimatedCostUsd
 
 
-async def test_the_cost_cap_stops_the_read_before_anything_is_reserved_or_sent(
+async def test_a_cost_cap_set_in_the_ai_budget_stops_the_read_before_anything_is_reserved_or_sent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    expensive = {"claude-opus-5-5": {"in": 400, "out": 2000}}
+    recorded = reading(monkeypatch, [OPUS], prices=expensive, cap=0.5)
+    found = await read_design(REQUEST, PRINCIPAL)
+    assert isinstance(found, NotRead) and "above the $0.500000 the AI budget lets" in found.reason
+    assert recorded.requests == [] and recorded.reserved == [] and recorded.settled == []
+
+
+async def test_with_no_cap_set_an_expensive_read_runs(monkeypatch: pytest.MonkeyPatch) -> None:
     recorded = reading(monkeypatch, [OPUS], prices={"claude-opus-5-5": {"in": 400, "out": 2000}})
     found = await read_design(REQUEST, PRINCIPAL)
-    assert isinstance(found, NotRead) and f"above the ${DESIGN_READ_CAP_USD}" in found.reason
-    assert recorded.requests == [] and recorded.reserved == [] and recorded.settled == []
+    assert isinstance(found, ModelReading)
+    (reserved,) = recorded.reserved
+    assert reserved.estimatedCostUsd > Decimal("0.5")
 
 
 async def test_without_a_judge_route_that_reads_pictures_nothing_runs(

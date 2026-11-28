@@ -8,6 +8,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.models import ComponentProposal, Craft, User
 from app.research.component_proposals import SUBJECT_LINK, ComponentProposalDraft, ProposedSubject
 from app.research.component_specs_general_delivery import DeliveredUnit
@@ -71,7 +72,7 @@ async def _decided(
     row = await session.get(ComponentProposal, proposal_id, with_for_update=True)
     if row is None:
         raise UnknownItem(f"No component proposal has the id {proposal_id}.")
-    if row.proposerId == reviewer.id:
+    if row.proposerId == reviewer.id and not decides_own(reviewer):
         raise OwnItem("A reviewer does not decide their own proposal.")
     if row.status != PENDING:
         raise DecisionConflict(f"This proposal is {row.status.lower()} already. Reload the queue.")

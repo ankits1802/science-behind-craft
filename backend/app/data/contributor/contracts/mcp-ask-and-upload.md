@@ -191,8 +191,8 @@ declared, nextStep}`. `uploadTypes` lists every accepted type: `image/png`, `ima
   bytes to it. Without a declaration the person declares the picture on the page.
 - Link and slot are one slot: whichever is used first closes both.
 
-Rules: Researcher and above (`PROPOSE_KNOWLEDGE`); at most 10 open links a person, and at most 20
-picture uploads started an hour (`IMAGE_UPLOADS`, Admins exempt, `knowledge-writes.md`); the craft, stage
+Rules: every role (`PROPOSE_KNOWLEDGE`); at most 10 open links a person, and at most 20
+picture uploads started an hour (`IMAGE_UPLOADS`, Professors and above exempt, `knowledge-writes.md`); the craft, stage
 and facts are checked when the link is made and again when the picture is declared. Tokens are
 `kvup_pg_` (page) and `kvup_sl_` (slot) followed by 32 random bytes; only their SHA-256 is stored.
 A slot stops working when its account's sessions are ended (signing out everywhere, for one) or

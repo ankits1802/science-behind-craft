@@ -24,6 +24,8 @@ from app.core.roles import (
     assignable_roles,
     can,
     capabilities_of,
+    contributes_uncapped,
+    decides_own,
     may_assign,
     may_manage_target,
     requires_two_factor,
@@ -78,7 +80,7 @@ MATRIX = {
     Capability.GENERATE_VIDEO: (False, False, True, True, True, True),
     Capability.SAVE_EXPORT: (True, True, True, True, True, True),
     Capability.READ_RESEARCHER_QUOTES: (False, False, True, True, True, True),
-    Capability.PROPOSE_KNOWLEDGE: (False, False, True, True, True, True),
+    Capability.PROPOSE_KNOWLEDGE: (True, True, True, True, True, True),
     Capability.RUN_ENRICHMENT: (False, False, True, True, True, True),
     Capability.ACCEPT_ALIASES: (False, False, True, True, True, True),
     Capability.MARK_CLAIM_LEVEL: (False, False, False, True, True, True),
@@ -131,6 +133,23 @@ def test_artisans_hold_every_student_capability() -> None:
     student = set(capabilities_of(STUDENT))
     artisan = set(capabilities_of(ARTISAN))
     assert artisan - student == {"CONTRIBUTE_TESTIMONY"}
+
+
+def test_every_role_proposes_and_an_unknown_role_does_not() -> None:
+    assert all(can(role, Capability.PROPOSE_KNOWLEDGE) for role in LADDER)
+    assert "PROPOSE_KNOWLEDGE" in capabilities_of(STUDENT)
+    assert "PROPOSE_KNOWLEDGE" in capabilities_of(ARTISAN)
+    assert not can("VISITOR", Capability.PROPOSE_KNOWLEDGE)
+    assert not can({"role": None}, Capability.PROPOSE_KNOWLEDGE)
+
+
+def test_only_a_master_admin_decides_their_own_proposals() -> None:
+    assert [decides_own(role) for role in LADDER] == [False, False, False, False, False, True]
+    assert not decides_own("VISITOR")
+
+
+def test_professors_and_above_contribute_without_allowances() -> None:
+    assert [contributes_uncapped(role) for role in LADDER] == [False, False, False, True, True, True]
 
 
 def test_the_lowest_role_stays_student() -> None:

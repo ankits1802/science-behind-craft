@@ -21,8 +21,8 @@ NOT_FOUND_DETAIL = "No upload slot has this address."
 TOO_LARGE_DETAIL = f"A table or a layer is at most {TABLE_BYTES_MAX // (1024 * 1024)} MB."
 STORED = "The dataset and its table are stored; cite its rows from a component's spec by the dataset's code."
 LAYER_STORED = (
-    "The dataset and its layer are stored for a reviewer: once approved, an engineer adds it to the site's maps "
-    "through tools/maplayers. It is drawn nowhere until then."
+    "The dataset and its layer are stored for a reviewer: once approved, the site draws it on its map from the "
+    "stored file. It is drawn nowhere until then."
 )
 
 

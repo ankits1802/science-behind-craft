@@ -79,7 +79,7 @@ SCOPE_TEXT = MappingProxyType(
             "Contribute",
             "Propose facts, sources and components in your name, under the contribution terms. Each "
             "proposal passes the same checks as one made on the site.",
-            "Contributing needs a Researcher account or above.",
+            "Contributing needs a signed-in account.",
         ),
         REVIEW_SCOPE: ScopeText(
             "Review",

@@ -117,10 +117,30 @@ async def test_my_work_holds_the_tasks_and_the_stewarded_crafts_and_keeps_what_w
     assert tool_context.session.commits == 1  # type: ignore[attr-defined]
 
 
-async def test_a_student_s_work_is_its_tasks_alone(mine: list[str]) -> None:
-    shown = (await call("my_work", {}, context("STUDENT")))["structuredContent"]
+async def test_a_student_stewards_and_an_account_of_no_known_role_holds_its_tasks_alone(
+    mine: list[str],
+) -> None:
+    student = (await call("my_work", {}, context("STUDENT")))["structuredContent"]
+    assert mine == ["tasks", "crafts"] and [craft["craft"]["slug"] for craft in student["crafts"]] == [
+        "Kutch-Ajrakh"
+    ]
+    mine.clear()
+    shown = (await call("my_work", {}, context("VISITOR")))["structuredContent"]
     assert mine == ["tasks"] and shown["crafts"] == []
-    assert shown["message"].startswith("Stewardship is for accounts of Researcher or above")
+    assert shown["message"].startswith("Stewardship is for accounts that contribute")
+
+
+async def test_my_work_carries_no_crafts_ceiling_for_a_professor(monkeypatch: pytest.MonkeyPatch) -> None:
+    async def my_tasks(session: Any, user: User, *, site: str, now: datetime) -> MyTasks:
+        return TASKS
+
+    async def my_crafts(session: Any, user: User, *, site: str, now: datetime) -> MyCrafts:
+        return MyCrafts(crafts=[PACKAGE], adopted=1, adopted_max=None, message="This account stewards 1.")
+
+    monkeypatch.setattr(mcp_work_tools.contribution_queue_tasks, "my_tasks", my_tasks)
+    monkeypatch.setattr(mcp_work_tools.stewardship, "my_crafts", my_crafts)
+    shown = (await call("my_work", {}, context("PROFESSOR")))["structuredContent"]
+    assert shown["craftsMax"] is None
 
 
 async def test_stewardship_is_for_accounts_that_may_contribute(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -136,8 +156,8 @@ async def test_stewardship_is_for_accounts_that_may_contribute(monkeypatch: pyte
     monkeypatch.setattr(mcp_work_tools.stewardship, "drop_craft", drop_craft)
     monkeypatch.setattr(mcp_work_tools.stewardship, "adopt_craft", adopt_craft)
     drop = {"craft_slug": "Kutch-Ajrakh", "action": "drop"}
-    student = await call("steward_craft", drop, context("STUDENT"))
-    assert student["isError"] is True and "Researcher or above" in student["content"][0]["text"]
+    unknown = await call("steward_craft", drop, context("VISITOR"))
+    assert unknown["isError"] is True and "needs a signed-in account" in unknown["content"][0]["text"]
     assert dropped == []
     researcher = await call("steward_craft", drop, context())
     assert (researcher["isError"], researcher["structuredContent"]["adopted"]) == (False, False)

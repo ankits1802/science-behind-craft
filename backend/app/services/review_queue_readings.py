@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.models import (
     Claim,
     ClaimSource,
@@ -149,7 +150,7 @@ async def decide_reading(
         .join(ClaimSource, ClaimSource.claimId == Claim.id)
         .where(ClaimSource.id == row.claimSourceId)
     )
-    if writer is not None and writer == reviewer.id:
+    if writer is not None and writer == reviewer.id and not decides_own(reviewer):
         raise OwnItem(OWN_READING)
     row.reviewStatus, row.reviewedById, row.reviewedAt, row.reviewNote = status, reviewer.id, now, note
     await audit.record(

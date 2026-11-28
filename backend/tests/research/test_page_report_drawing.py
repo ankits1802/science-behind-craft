@@ -1,8 +1,27 @@
 import base64
 
+import pytest
+from pydantic import ValidationError
+
+from app.research.design_critique import (
+    DesignCritique,
+    DesignNote,
+    DrawingAnswer,
+    DrawingNote,
+)
+from app.research.page_proposals import PageBundle
 from app.research.page_render import DrawnProblem, RenderedImage, RenderResult, RenderUnmade
 from app.research.page_report import PageReport, ReportInput, page_report
-from app.research.page_report_drawing import DRAWING_RULE, drawing_report, problem_line, with_drawing
+from app.research.page_report_drawing import (
+    DRAWING_RULE,
+    answer_line,
+    drawing_notes,
+    drawing_report,
+    problem_line,
+    unanswered_faults,
+    with_drawing,
+)
+from app.services.page_critique import DRAWING_VERDICT, carried_critique, stored_critique
 from app.services.page_report import checklist_titles
 
 from .page_report_rules_fixtures import FIGURE, page_document
@@ -90,3 +109,46 @@ def test_the_drawing_lists_the_pictures_kept_with_their_size() -> None:
 def test_a_problem_of_the_whole_page_is_said_as_the_page() -> None:
     assert problem_line(WIDE).startswith("390 px, the page: ")
     assert problem_line(ICON) == f"390 px, {FIGURE}: an icon of 24 units draws 239px wide"
+
+
+def test_a_fault_waits_only_until_its_drawn_part_has_an_answer() -> None:
+    faults = [ICON, WIDE]
+    assert unanswered_faults(faults, []) == faults
+    icon = DrawingAnswer(label=FIGURE, answer="The icon now draws at 24 px.")
+    assert unanswered_faults(faults, [icon]) == [WIDE]
+    page = DrawingAnswer(label="page", answer="The row now wraps.")
+    assert unanswered_faults(faults, [icon, page]) == []
+    assert answer_line(ICON) == f"'{FIGURE}' at 390 px: an icon of 24 units draws 239px wide"
+
+
+def test_each_answered_fault_becomes_a_note_with_its_width_problem_and_answer() -> None:
+    icon = DrawingAnswer(label=FIGURE, answer="The icon now draws at 24 px.")
+    stray = DrawingAnswer(label="another-figure", answer="Nothing named it.")
+    assert drawing_notes([ICON, WIDE], [icon, stray]) == [
+        DrawingNote(width=390, label=FIGURE, problem=ICON.problem, answer="The icon now draws at 24 px.")
+    ]
+
+
+def test_the_reviewer_s_critique_keeps_the_agent_s_notes_and_adds_the_answered_faults() -> None:
+    note = DesignNote(chapter="made", where="Fig. 2", problem="A wall of text.", fix="A stage player.")
+    answered = [DrawingNote(width=390, label=FIGURE, problem=ICON.problem, answer="Drawn at 24 px now.")]
+    carried = carried_critique(DesignCritique(verdict="Dense.", notes=[note]), answered)
+    assert (carried.verdict, carried.notes, carried.drawing) == ("Dense.", [note], answered)
+    alone = carried_critique(None, answered)
+    assert (alone.verdict, alone.notes, alone.drawing) == (DRAWING_VERDICT, [], answered)
+    assert stored_critique(alone.model_dump(mode="json")) == alone
+    plain = DesignCritique(verdict="Dense.", notes=[note])
+    assert "drawing" not in plain.model_dump(mode="json")
+
+
+def test_an_answer_is_given_once_for_each_drawn_part() -> None:
+    icon = {"label": FIGURE, "answer": "Drawn at 24 px now."}
+    given = {
+        "subject": {"kind": "craft", "slug": "Kutch-Ajrakh"},
+        "layout": {"baseVersion": 0, "entries": []},
+    }
+    bundle = PageBundle.model_validate(given | {"drawingAnswers": [icon]})
+    assert bundle.drawing_answers == [DrawingAnswer(label=FIGURE, answer="Drawn at 24 px now.")]
+    assert "drawingAnswers" not in PageBundle.model_validate(given).model_dump(mode="json")
+    with pytest.raises(ValidationError, match="faults once, under its label"):
+        PageBundle.model_validate(given | {"drawingAnswers": [icon, icon]})

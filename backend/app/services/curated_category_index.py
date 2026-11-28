@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import operator
 import uuid
 from collections.abc import Mapping
 from typing import Any, Literal
@@ -72,6 +73,7 @@ class CuratedCategoryPage(ContractModel):
     pictures: list[IndexPicture]
     materials: list[IndexMaterial] = Field(default_factory=list)
     reactions: list[IndexReaction] = Field(default_factory=list)
+    started: bool = Field(default=False, exclude_if=operator.not_)
 
     def piece_ids(self) -> dict[str, uuid.UUID]:
         return self.overview.piece_ids()

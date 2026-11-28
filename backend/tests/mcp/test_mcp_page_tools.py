@@ -106,7 +106,9 @@ def test_the_page_tools_are_contribute_tools_in_the_pages_group() -> None:
     for name in ("propose_component", "propose_layout", "create_draft", "submit_draft", "preview_draft"):
         assert name not in TOOLS
     schema = TOOLS["propose_page"].listed()["inputSchema"]
-    assert set(schema["properties"]) == {"bundle", "draft_id"}
+    assert set(schema["properties"]) == {"bundle", "draft_id", "drawing_answers"}
+    answers = schema["properties"]["drawing_answers"]
+    assert answers["items"]["required"] == ["label", "answer"] and "$defs" not in schema
 
 
 @pytest.mark.parametrize("arguments", [{}, {"bundle": BUNDLE, "draft_id": str(USER_ID)}])
@@ -162,6 +164,24 @@ async def test_a_component_alone_is_proposed_as_the_agent_with_its_own_allowance
     assert linked["isError"] is False and proposed[1][0].components[0].proposal.spec is None
 
 
+async def test_answers_to_the_drawing_faults_go_with_the_bundle_and_each_part_is_answered_once(
+    proposed: list[tuple[PageBundle, str, str]],
+) -> None:
+    tool_context = context(number=63)
+    delivered = {"proposal": COMPONENT | {"spec": TABLE, "units": UNITS}}
+    work = {"bundle": {"subject": SUBJECT, "components": [delivered]}}
+    answer = {"label": COMPONENT["label"], "answer": "The table now wraps inside the column."}
+    shown = await call("propose_page", work | {"drawing_answers": [answer]}, tool_context)
+    assert shown["isError"] is False
+    ((bundle, _, _),) = proposed
+    assert [(given.label, given.answer) for given in bundle.drawing_answers] == [
+        (COMPONENT["label"], "The table now wraps inside the column.")
+    ]
+    twice = await call("propose_page", work | {"drawing_answers": [answer, answer]}, tool_context)
+    assert twice["isError"] is True and "faults once, under its label" in twice["content"][0]["text"]
+    assert len(proposed) == 1
+
+
 async def test_a_bundle_of_several_parts_counts_as_a_page_bundle(
     proposed: list[tuple[PageBundle, str, str]],
 ) -> None:
@@ -205,9 +225,9 @@ async def test_a_preview_returns_its_private_link_read_only_and_kept(monkeypatch
 
 
 @pytest.mark.parametrize("name", PAGE_TOOL_NAMES)
-async def test_a_student_cannot_deliver_pages_or_components(name: str) -> None:
+async def test_an_account_of_no_known_role_cannot_deliver_pages_or_components(name: str) -> None:
     arguments = {"subject": SUBJECT, "lists": {"mechanisms": ["Alum fixes the red"]}}
     if name != "edit_draft":
         arguments = {"bundle": BUNDLE}
-    result = await call(name, arguments, context(role="STUDENT"))
-    assert result["isError"] is True and "Researcher or above" in result["content"][0]["text"]
+    result = await call(name, arguments, context(role="VISITOR"))
+    assert result["isError"] is True and "needs a signed-in account" in result["content"][0]["text"]

@@ -1,7 +1,7 @@
 # Component specs: delivered components and the declared kinds
 
 A component arrives finished: its kind's spec data and the texts it places, each resting on shown
-facts. The 25 contributable kinds (`component_specs.CONTRIBUTABLE_KINDS`) can be delivered this
+facts. The 28 contributable kinds (`component_specs.CONTRIBUTABLE_KINDS`) can be delivered this
 way; five of them (`drawing`, `chart`, `fact_table`, `timeline`, `map_layer`) also take a declared
 spec that draws anything new from data, `diagram` also takes a declared spec that composes a
 figure from the site's kit of designed parts (decision 0199), and `timeline_map` is delivered only
@@ -44,9 +44,13 @@ tool `related_crafts` takes both too: its declared form is the kin crafts the si
 generated craft document (`research/kin_crafts.KinCraftsSpec`, decision 0180). `diagram` takes
 both as well: a spec with a `head` is composed from the kit (The figure kit, below) and drawn by the
 kit's view, one without is a drawing or a chain of steps (`DiagramSpec`, Kutch Ajrakh's three). The page
-tools (`PAGE_TOOL_KINDS`), the authored art (`AUTHORED_ART_KINDS`) and the authored script
+tools (`PAGE_TOOL_KINDS`, `quiz` no longer among them), the authored AI art (`AUTHORED_ART_KINDS`:
+`ai_illustration`, `ai_video`), the team's art (`TEAM_ART_KINDS`: `comic`) and the authored script
 (`AUTHORED_SCRIPT_KINDS`: `model_explainer`) are refused with a reason
-(`component_specs.not_contributable`). `timeline_map` (`DECLARED_ONLY_KINDS`) takes two forms told
+(`component_specs.not_contributable`). `picture_plate`, `specimen_plate` and `quiz` are
+contributable (decision 0259, `research/component_specs_authored_delivery.py`): a plate's picture
+is never an authored page's own `/monographs/` file nor the masthead, and a delivered quiz has no
+`cite`, each choice's sentence one unit and the right choice's unit citing its facts. `timeline_map` (`DECLARED_ONLY_KINDS`) takes two forms told
 apart by `places` rather than `head` (`component_specs_either.declared_form`, `DECLARED_MARKS`): a
 spec with `places` is declared and contributable; one without is Kutch Ajrakh's authored route map,
 kept for that page and refused from a contributor with a pointer to the declared form

@@ -17,7 +17,7 @@ from app.research.page_proposal_review import PageProposalLine, PageProposalView
 from app.research.page_refresh import CHANGED, MCP_ORIGIN, PageRefreshState
 from app.research.review_labels import queue_label
 from app.research.review_queue import ReviewFilters
-from app.research.staged_reviews import BATCH_DAYS, MCP_QUEUE_KINDS, STAGED_ITEMS_PER_DAY_MAX, StagedDecision
+from app.research.staged_reviews import MCP_QUEUE_KINDS, StagedDecision
 from app.services.oauth_bearer import McpCaller
 from app.services.page_refresh_jobs import RefreshAsk, RefreshRefused, refresh_state
 from app.services.page_refresh_run import launch_refresh
@@ -57,7 +57,7 @@ STAGE_DESCRIPTION = (
     "content, kept in the record; approve or reject a page proposal, kind PAGES, "
     "as a whole page, one chapter or one component with page) and a reason of at least 12 characters. Each "
     "is checked by the rules the Review page and the original gates apply; refused ones say why. "
-    f"At most {STAGED_ITEMS_PER_DAY_MAX} a day; a batch expires after {BATCH_DAYS} days. A client that shows "
+    "A batch waits until an Admin confirms or discards it, with no daily ceiling. A client that shows "
     "forms asks the signed-in person at once to confirm all, some or none; only the person's answer confirms."
 )
 REFRESH_DESCRIPTION = (
@@ -67,7 +67,7 @@ REFRESH_DESCRIPTION = (
 )
 STAGED_MESSAGE = (
     "Nothing is published yet. {count} decisions wait in a staged batch until an Admin confirms them on "
-    "{url}, within {days} days. {refused}"
+    "{url}. {refused}"
 )
 NONE_STAGED = "Nothing was staged: every decision was refused. Nothing is published or changed."
 UNNAMED = "Name the item by its id, or a component by its label."
@@ -225,8 +225,6 @@ async def _stage_reviews(context: ToolContext, arguments: StageArguments) -> Sta
         batch_id=None if staged.batch is None else staged.batch.id,
         staged=kept,
         refused=sorted(refused, key=lambda line: line.index),
-        staged_today=staged.today,
-        expires_at=None if staged.batch is None else staged.batch.expiresAt,
         confirm_at=url,
         message=_staged_message(len(kept), len(refused), url),
     )
@@ -255,7 +253,7 @@ def _staged_message(count: int, refused: int, url: str) -> str:
     if count == 0:
         return NONE_STAGED
     said = f"{refused} were refused; each says why." if refused else ""
-    return STAGED_MESSAGE.format(count=count, url=url, days=BATCH_DAYS, refused=said).strip()
+    return STAGED_MESSAGE.format(count=count, url=url, refused=said).strip()
 
 
 async def _refresh_pages(context: ToolContext, arguments: RefreshArguments) -> RefreshReply:

@@ -121,7 +121,7 @@ async def test_the_fact_tools_are_listed_with_their_scopes_groups_and_hints() ->
     [
         (context(None), "needs a signed-in connection"),
         (context("RESEARCHER", frozenset({READ_SCOPE})), "needs the contribute scope"),
-        (context("STUDENT"), "Researcher or above"),
+        (context("VISITOR"), "needs a signed-in account"),
     ],
 )
 async def test_a_proposal_without_sign_in_scope_or_rank_is_a_tool_error(
@@ -162,6 +162,18 @@ async def test_one_fact_is_a_batch_of_one_queued_with_the_agent_origin_and_answe
         }
     )
     assert tool_context.session.ended == ["commit"]  # type: ignore[attr-defined]
+
+
+@pytest.mark.parametrize("role", ["STUDENT", "ARTISAN"])
+async def test_a_student_or_an_artisan_proposes_facts_held_like_anyone_s(
+    monkeypatch: pytest.MonkeyPatch, role: str
+) -> None:
+    seen: list[tuple[list[QueuedFact], str]] = []
+    monkeypatch.setattr(mcp_fact_tools.contribution_queue, "enqueue_facts", queued(seen))
+    result = await call("propose_facts", {"facts": [FACT]}, context(role))
+    assert result["isError"] is False
+    (([fact], origin),) = seen
+    assert (origin, fact.proposal.statement) == ("AGENT", STATEMENT)
 
 
 async def test_an_old_name_inside_a_fact_still_works_and_says_so(monkeypatch: pytest.MonkeyPatch) -> None:

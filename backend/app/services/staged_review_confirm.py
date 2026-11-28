@@ -24,7 +24,6 @@ from app.research.staged_reviews import (
     ConfirmedItem,
     StagedConfirmation,
     StagedDecision,
-    batch_status,
     stored_decision,
 )
 
@@ -129,9 +128,8 @@ async def _open_batch(
     batch = await session.get(StagedReview, batch_id, with_for_update=True)
     if batch is None:
         raise UnknownItem(NO_BATCH.format(id=batch_id))
-    status = batch_status(batch.status, batch.expiresAt, now=now)
-    if status != OPEN:
-        raise DecisionConflict(NOT_OPEN.format(status=status.lower()))
+    if batch.status != OPEN:
+        raise DecisionConflict(NOT_OPEN.format(status=batch.status.lower()))
     return batch
 
 

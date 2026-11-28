@@ -14,7 +14,7 @@ export type ScopeGuide = { scope: McpScope; title: string; allows: string; who: 
 export const SCOPE_GUIDES: readonly ScopeGuide[] = [
   { scope: "read", title: "Read", allows: "Read crafts, facts with their quotes and sources, sections, layouts and components, as anyone signed out reads them.", who: "Everyone" },
   { scope: "ask", title: "Ask", allows: "Ask questions and receive cited answers in your name; each counts against your asks, as on the site.", who: "Every role" },
-  { scope: "contribute", title: "Contribute", allows: "Propose facts, sources, structure, components, pages and pictures in your name, and claim open work; each proposal passes the same checks as one made on the site.", who: "Researcher, Professor, Admin and Master Admin" },
+  { scope: "contribute", title: "Contribute", allows: "Propose facts, sources, structure, components, pages and pictures in your name, and claim open work; each proposal passes the same checks as one made on the site.", who: "Every role" },
   { scope: "review", title: "Review", allows: "Read the review queue and admin reports, stage decisions that a person confirms on the Review page, and refresh changed pages; nothing staged is published until it is confirmed.", who: "Admin and Master Admin, with two-step verification on" }
 ];
 
@@ -35,8 +35,7 @@ export function abilitySentence(user: User): string {
   const held = heldScopes(user);
   const role = roleLabel(user.role);
   const verbs = listText(held.map((scope) => VERBS[scope]));
-  const next = hasRank(user, "RESEARCHER") ? "" : " Contributing needs a Researcher account or above.";
-  return `Your ${role} account lets your AI ${verbs} in your name.${next}`;
+  return `Your ${role} account lets your AI ${verbs} in your name.`;
 }
 
 export type Suggestion = { key: string; ask: string; needs: { kind: "tool" | "prompt"; name: string }; scope: McpScope };

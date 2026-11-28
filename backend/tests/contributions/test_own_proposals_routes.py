@@ -203,7 +203,10 @@ def test_the_form_offers_the_terms_every_field_every_kind_and_what_each_need_tak
         "chapter": form["fields"][0]["chapter"],
     }
     assert {"what_if", "molecule_3d", "reaction_player", "chart", "drawing"} <= set(form["kinds"])
-    assert not {"language_switch", "credits", "citation_tool", "picture_plate"} & set(form["kinds"])
+    assert {"picture_plate", "specimen_plate", "quiz"} <= set(form["kinds"])
+    assert not {"language_switch", "credits", "citation_tool", "comic", "model_explainer"} & set(
+        form["kinds"]
+    )
     assert form["subjectKinds"] == ["CRAFT", "CONCEPT", "PLACE", "COMPOUND"]
     assert (form["needs"]["molecules"], form["needs"]["what-if"]) == (
         ["molecule_3d"],

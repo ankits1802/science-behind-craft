@@ -58,31 +58,35 @@ Choose by what the reader must see:
 | a what-if experiment | `experiment_lab` holding one `choice_toggle` per experiment |
 | what no kind or composer draws: molecules meeting and a bond breaking, a bath scene, a route or map states on the site's base, a stage scene that moves, a three.js model, a clip of the media store beside its cited steps | `coded_figure`, your own code run sandboxed over the page's cited data (`kalavigyan://contracts/component-specs-general.md`, A coded figure) |
 
-The 25 kinds a contributor delivers, by group:
+The 28 kinds a contributor delivers, by group:
 
 - **Figures from data** (5): `drawing`, `chart`, `fact_table`, `timeline`, `map_layer`.
 - **Data and place** (4): `stat_tiles`, `map_sequence`, `source_disagreements`, `timeline_map`.
-- **Plates and voices** (4): `label_card`, `swatch_cards`, `swatch_pair`, `voice`.
+- **Plates and voices** (6): `label_card`, `swatch_cards`, `swatch_pair`, `voice`, `picture_plate`,
+  `specimen_plate`. A plate is delivered with an open-licence picture and its credit, never an
+  authored page's own file and never as the masthead.
 - **Science** (11): `reaction_player`, `dip_player`, `stage_player`, `diagram`, `molecule_3d`,
   `structure_diagram`, `equation_card`, `material_cards`, `experiment_lab`, `choice_toggle`,
   `coded_figure`.
-- **Reading** (1): `reading_level`, the student version, a title unit and one cited lede for a
-  younger reader. It stands in the page's reading chapter unless the layout places it.
+- **Reading** (2): `reading_level`, `quiz`. `reading_level` is the student version, a title unit
+  and one cited lede for a younger reader; a `quiz` asks questions whose right choice's unit cites
+  its facts. Both stand in the page's reading chapter unless the layout places them.
 
 Each has been drawn for a craft other than Kutch Ajrakh (Bidriware, Blue Pottery of Jaipur,
 Bastar Dhokra, cane and bamboo) from that craft's stored facts, and none needs Kutch Ajrakh's
 words: a dip player names its own phases, a material is any the design system records, and a
 dip player shows an equation only where a source states one. The site builds the rest itself:
 
-- **Built by the site for every page** (13): `ask_next`, `audio_player`, `citation_tool`,
+- **Built by the site for every page** (12): `ask_next`, `audio_player`, `citation_tool`,
   `concept_atlas`, `credits`, `explainer`, `film`, `generator`, `language_switch`,
-  `process_replay`, `quiz`, `related_crafts`, `source_list`. They are the page's apparatus,
+  `process_replay`, `related_crafts`, `source_list`. They are the page's apparatus,
   computed from its data; a proposal of one is refused. Every generated craft page draws Ask next
   from its suggested questions, and every page with a translated passage the switch of its
   languages, in its reading chapter.
-- **The authored page's own** (6): `picture_plate`, `specimen_plate`, `ai_illustration`, `ai_video`,
-  `comic`, `model_explainer`. Pictures are given with `give_pictures` and placed by the site; a
-  model runs the authored page's own script, so deliver a `drawing` or a `diagram` instead. A
+- **The authored page's own** (4): `ai_illustration`, `ai_video`, `comic`, `model_explainer`. AI
+  pictures are given with `give_pictures` and rest on the facts they list; comic panels are made
+  only by the team; a model runs the authored page's own script, so deliver a `coded_figure`
+  instead. A
   `timeline_map` without `places` is Kutch Ajrakh's own route map and is never delivered.
 
 Each kind's spec is checked against its model (the repository's
@@ -237,7 +241,7 @@ stated by their units.
   Review page (give a reason of 12 to 500 characters), and its replacement waits for review. Anyone
   else is refused. A withdrawal names a component of the bundle's own page.
 - **Withdrawing.** A withdrawal takes your registered component off every page that places it:
-  `{label, reason}` in a draft's or bundle's `withdrawals` (up to 10 a call and 100 a draft), or Withdraw on Your
+  `{label, reason}` in a draft's or bundle's `withdrawals` (any number, within the draft's 4 MB), or Withdraw on Your
   components on the site. It stays in the record, hidden, and keeps its label, so whatever comes next
   takes a label of its own.
 - **Replacing.** Propose the better one with `replaces` naming the old label. It is never refused as

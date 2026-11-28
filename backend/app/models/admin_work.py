@@ -103,12 +103,10 @@ class StagedReview(Base):
     decidedById: Mapped[uuid.UUID | None] = _person()
     decidedAt: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     createdAt: Mapped[datetime] = created_at()
-    expiresAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
     __table_args__ = (
         CheckConstraint(one_of("status", BATCH_STATUSES), name="status"),
         CheckConstraint('"status" = \'OPEN\' OR "decidedAt" IS NOT NULL', name="decided"),
-        CheckConstraint('"expiresAt" > "createdAt"', name="expires"),
         Index(None, "status", "createdAt"),
         Index(None, "proposerId", "createdAt"),
         Index(None, "decidedById"),

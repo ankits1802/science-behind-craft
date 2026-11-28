@@ -32,10 +32,10 @@ stateDiagram-v2
 
 | Action | Capability | Roles |
 |---|---|---|
-| Declare, upload, list own, withdraw | `PROPOSE_KNOWLEDGE` | Researcher and above |
+| Declare, upload, list own, withdraw | `PROPOSE_KNOWLEDGE` | every role |
 | Review the queue, approve, reject | `REVIEW_CONTRIBUTIONS` | Admin, Master Admin |
 
-A reviewer never decides their own picture.
+A reviewer never decides their own picture, but a Master Admin may decide their own (decision 0259).
 
 ## Routes (`/api/contributions/images`)
 
@@ -192,7 +192,7 @@ readAt}`, and null for any other; the web accepts it as optional (`lib/imageCont
 
 ## Screens
 
-- `/contributions/pictures` (Researcher and above): the declaration and the upload in one form (craft, what it is, the AI tool and prompt, the craft's facts to choose from, caption, description, the picture with a preview of it as it will be shown, caption first and credit after, the declaration; or up to ten pictures of one craft under one declaration through `POST /batch`, each with its own caption, description and prompt, sent one by one), and the contributor's own pictures with the screen's reasons while one is held, and Take it back while one still waits.
+- `/contributions/pictures` (every signed-in role): the declaration and the upload in one form (craft, what it is, the AI tool and prompt, the craft's facts to choose from, caption, description, the picture with a preview of it as it will be shown, caption first and credit after, the declaration; or up to ten pictures of one craft under one declaration through `POST /batch`, each with its own caption, description and prompt, sent one by one), and the contributor's own pictures with the screen's reasons while one is held, and Take it back while one still waits.
 - `/admin/pictures` (Admin and Master Admin): the queue by status, each picture with its label, caption, description, prompt, facts, AI mark and the screen's reasons, an open-licence picture's evidence (its credit linked to its page, its licence linked to its deed, its title, and the source's record it was read from with the day), Approve, and Refuse with a note. The contributor's own list shows an open-licence picture's credit linked to its page.
 
 ## On craft pages

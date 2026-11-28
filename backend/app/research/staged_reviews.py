@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Mapping
-from datetime import datetime, timedelta
+from datetime import datetime
 from types import MappingProxyType
 from typing import Annotated, Any, Literal, Self
 
@@ -47,14 +47,12 @@ __all__ = [
     "APPLIED",
     "AUTHORS_MAX",
     "BATCHES_SHOWN",
-    "BATCH_DAYS",
     "CLEAR",
     "CONFIRMED",
     "CORRECT",
     "DECISIONS_PER_CALL_MAX",
     "DISCARDED",
     "EDIT",
-    "EXPIRED",
     "MCP_QUEUE_KINDS",
     "OPEN",
     "PAGE_KINDS",
@@ -68,7 +66,6 @@ __all__ = [
     "SOURCES",
     "SOURCES_DIFFER",
     "STAGED",
-    "STAGED_ITEMS_PER_DAY_MAX",
     "STAGED_KIND_ACTIONS",
     "STAGED_REASON_MIN_CHARS",
     "STAGED_SCHEMA_VERSION",
@@ -80,24 +77,18 @@ __all__ = [
     "StagedDecision",
     "StagedItemView",
     "acts_on_published",
-    "batch_expiry",
-    "batch_status",
-    "day_allowance_problem",
     "stored_decision",
 ]
 
 STAGED_SCHEMA_VERSION = 1
 DECISIONS_PER_CALL_MAX = 20
-STAGED_ITEMS_PER_DAY_MAX = 100
 STAGED_REASON_MIN_CHARS = 12
-BATCH_DAYS = 3
 BATCHES_SHOWN = 20
 AUTHORS_MAX = 30
 AUTHOR_MAX_CHARS = 200
 TITLE_MAX_CHARS = 500
 YEAR_MIN, YEAR_MAX = 1000, 2100
 OPEN, CONFIRMED, DISCARDED = BATCH_STATUSES
-EXPIRED = "EXPIRED"
 STAGED, APPLIED, REFUSED, SKIPPED = ITEM_STATES
 MCP_QUEUE_KINDS: tuple[str, ...] = STAGED_QUEUE_KINDS
 SOURCES, SOURCES_DIFFER = STAGED_CORRECTION_KINDS
@@ -155,17 +146,13 @@ PAGE_ONLY = (
     "A page proposal's decision names its scope as page (the whole page, a chapter or one component), and "
     "only a page proposal's decision names one."
 )
-OVER_DAY = (
-    "Staging {asked} more would pass the {most} items an Admin may stage in a day; {left} are left until "
-    "midnight India time."
-)
 
 StagedKind = Literal[*STAGED_KIND_VALUES]
 StagedAction = Literal[*STAGED_ACTION_VALUES]
 StagedReason = Annotated[str, Field(min_length=STAGED_REASON_MIN_CHARS, max_length=REASON_MAX_CHARS)]
 Slug = Annotated[str, Field(min_length=1, max_length=SLUG_MAX_CHARS)]
 Author = Annotated[str, Field(min_length=1, max_length=AUTHOR_MAX_CHARS)]
-BatchStatus = Literal[*BATCH_STATUSES, "EXPIRED"]
+BatchStatus = Literal[*BATCH_STATUSES]
 ItemState = Literal[*ITEM_STATES]
 
 
@@ -250,7 +237,6 @@ class StagedBatchView(ContractModel):
     client_name: str
     proposed_by: str | None
     created_at: datetime
-    expires_at: datetime
     decided_by: str | None = None
     decided_at: datetime | None = None
     refresh: str | None = None
@@ -267,20 +253,6 @@ def stored_decision(decision: StagedDecision) -> dict[str, Any]:
     if decision.edit is not None:
         stored["edit"] = decision.edit.model_dump(mode="json")
     return stored
-
-
-def batch_status(stored: str, expires_at: datetime, *, now: datetime) -> str:
-    return EXPIRED if stored == OPEN and expires_at <= now else stored
-
-
-def batch_expiry(created_at: datetime) -> datetime:
-    return created_at + timedelta(days=BATCH_DAYS)
-
-
-def day_allowance_problem(today: int, asked: int, *, most: int = STAGED_ITEMS_PER_DAY_MAX) -> str | None:
-    if asked == 0 or today + asked <= most:
-        return None
-    return OVER_DAY.format(asked=asked, most=most, left=max(most - today, 0))
 
 
 def _filing_problem(decision: StagedDecision) -> str | None:

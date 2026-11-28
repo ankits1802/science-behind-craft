@@ -12,6 +12,8 @@ from app.core.mcp_scopes import CONTRIBUTE_SCOPE
 from app.core.rate_limit import COMPONENT_PROPOSALS
 from app.models import DatasetUpload, EnvDataset, User
 from app.research.dataset_proposals import (
+    MEGABYTE,
+    ROWS_MAX,
     TABLE_BYTES_MAX,
     TABLE_TYPES,
     DatasetProposal,
@@ -34,15 +36,17 @@ __all__ = ["DATASET_TOOLS", "PROPOSE_DATASET", "ProposeDataset"]
 
 DESCRIPTION = (
     "Proposes an open dataset whose rows a component draws: its record (code, title, publisher, edition, "
-    "version, period, native_resolution, crs, licence with licence_url, attribution, redistributable, citation "
-    "with doi, landing_url, url of the file, the file's sha256, and sheet when a workbook's table is not its "
-    "first sheet). The gates check the licence is open and redistributable, the code is new and the landing "
-    "page is reachable, then return a single-use upload slot that takes the table by PUT to upload_url within "
-    "30 minutes (UTF-8 CSV, or an .xlsx workbook with its values saved and no macros; a header row, at most "
-    "20000 rows); it is scanned for malware and its SHA-256 checked before the table is stored. A chart, "
-    "fact_table or map_layer then names the dataset's code as dataset and each value's row and column as its "
-    "cell, and the gates check every value against its stored row. A new map layer adds layer and its slot "
-    "takes WGS 84 GeoJSON, held for a reviewer."
+    "version, period, native_resolution, crs, licence with licence_url, attribution, redistributable, citation, "
+    "doi only when the dataset has one, landing_url, url of the file, the file's sha256, and sheet when a "
+    "workbook's table is not its first sheet). Without a DOI the stable landing_url with the version cites it, "
+    "and the day the file arrives is recorded as the day it was read. The gates check the licence is open and "
+    "redistributable, the code is new and the landing page is reachable, then return a single-use upload slot "
+    "that takes the table by PUT to upload_url within 30 minutes (UTF-8 CSV, or an .xlsx workbook with its "
+    f"values saved and no macros; a header row, at most {ROWS_MAX} rows and {TABLE_BYTES_MAX // MEGABYTE} MB); "
+    "it is scanned for malware and its SHA-256 checked before the table is stored. A chart, fact_table or "
+    "map_layer then names the dataset's code as dataset and each value's row and column as its cell, and the "
+    "gates check every value against its stored row. A new map layer adds layer and its slot takes WGS 84 "
+    "GeoJSON, held for a reviewer and drawn on the site's map once approved."
 )
 UPLOADS_OFF = "Dataset uploads are not open on this server right now."
 CHECKS_UNAVAILABLE = (
@@ -57,8 +61,8 @@ LAYER_UPLOAD_STEP = (
 REFUSED = "The dataset was not taken: {problems}."
 FILE_DESCRIPTION = (
     "The dataset's file itself, sent without passing through the chat: its table as UTF-8 CSV or an .xlsx "
-    "workbook (the sheet the record names, or else its first sheet), or a new map layer's GeoJSON, at most 5 MB, the very "
-    "file whose sha256 the record gives"
+    "workbook (the sheet the record names, or else its first sheet), or a new map layer's GeoJSON, at most "
+    f"{TABLE_BYTES_MAX // MEGABYTE} MB, the very file whose sha256 the record gives"
 )
 OTHER_FILE = "The file's SHA-256 is not the sha256 the record declares; send the dataset's own file."
 NOT_ARRIVED = "The dataset's file has not arrived or did not pass its checks, so nothing was stored."

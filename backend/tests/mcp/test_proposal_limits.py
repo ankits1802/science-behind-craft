@@ -34,7 +34,7 @@ from app.core.rate_limit import (
 )
 from app.main import create_app
 from app.models import User
-from app.research.page_proposals import COMPONENTS_MAX, FACTS_MAX, STRUCTURE_MAX, WITHDRAWALS_MAX, PageBundle
+from app.research.page_proposals import PageBundle
 from app.services import page_proposals, upload_links
 from app.services.craft_resolver import CraftIndexStore
 from app.services.open_work_subjects import WorkSubject
@@ -178,8 +178,8 @@ async def test_an_account_makes_its_kind_s_limit_in_an_hour_then_waits(kind: str
     assert (await proposal_attempt(other, researcher)).granted == 1
 
 
-@pytest.mark.parametrize("role", ["ADMIN", "MASTER_ADMIN"])
-async def test_admins_are_never_limited(role: str, allowance_counter: MemoryCounter) -> None:
+@pytest.mark.parametrize("role", ["PROFESSOR", "ADMIN", "MASTER_ADMIN"])
+async def test_professors_and_above_are_never_limited(role: str, allowance_counter: MemoryCounter) -> None:
     admin = person(role)
     for _ in range(LIMITS[FACT_PROPOSALS] + 5):
         assert await proposal_attempt(FACT_PROPOSALS, admin) == Taken(granted=1)
@@ -226,11 +226,11 @@ async def test_spent_component_and_layout_limits_refuse_their_bundle_parts(
     async def subject(session: Any, kind: str, slug: str) -> WorkSubject:
         return AJRAKH
 
-    async def drawn_whole(*args: Any, **kwargs: Any) -> None:
-        return None
+    async def nothing_to_answer(*args: Any, **kwargs: Any) -> list[Any]:
+        return []
 
     monkeypatch.setattr(page_proposals, "subject_by_key", subject)
-    monkeypatch.setattr(page_proposals, "refuse_a_failed_drawing", drawn_whole)
+    monkeypatch.setattr(page_proposals, "answered_drawing", nothing_to_answer)
     monkeypatch.setattr(page_proposals, "stored_proposal", never_called)
     monkeypatch.setattr(page_proposals, "propose_layout", never_called)
     nothing: Any = never_called
@@ -342,8 +342,11 @@ def test_the_site_s_picture_and_component_routes_share_the_limits(
     response = client(researcher).post(path, json={})
     assert response.status_code == 429 and "retry-after" in response.headers
     student = person("STUDENT", 33)
-    assert client(student).post(path, json={}).status_code == 403
-    assert not allowance_counter.asked(str(student.id), kind)
+    spent_already(allowance_counter, kind, student)
+    assert client(student).post(path, json={}).status_code == 429
+    unknown = person("VISITOR", 39)
+    assert client(unknown).post(path, json={}).status_code == 403
+    assert not allowance_counter.asked(str(unknown.id), kind)
 
 
 @pytest.mark.parametrize("kind", [FACT_PROPOSALS, STRUCTURE_PROPOSALS, COMPONENT_PROPOSALS])
@@ -360,11 +363,11 @@ async def test_a_page_s_parts_count_against_an_hour_sized_for_one_whole_page(
         await refuse_page_part_when_spent(kind, researcher)
 
 
-def test_the_page_allowances_hold_one_whole_draft_of_each_kind() -> None:
+def test_the_page_allowances_hold_one_whole_page_of_each_kind_an_hour() -> None:
     assert PAGE_PART_LIMITS == {
-        FACT_PROPOSALS: FACTS_MAX,
-        STRUCTURE_PROPOSALS: STRUCTURE_MAX,
-        COMPONENT_PROPOSALS: COMPONENTS_MAX + WITHDRAWALS_MAX,
+        FACT_PROPOSALS: 200,
+        STRUCTURE_PROPOSALS: 100,
+        COMPONENT_PROPOSALS: 200,
     }
     assert all(PAGE_PART_LIMITS[kind] > LIMITS[kind] for kind in PAGE_PART_LIMITS)
 

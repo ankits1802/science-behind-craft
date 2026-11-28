@@ -54,7 +54,6 @@ class PageDraft(Base):
     report: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     result: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     submittedAt: Mapped[datetime | None] = _stamp()
-    expiresAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
     createdAt: Mapped[datetime] = created_at()
     updatedAt: Mapped[datetime] = updated_at()
 
@@ -75,7 +74,6 @@ class PageDraft(Base):
             unique=True,
             postgresql_where=sql("\"state\" = 'OPEN'"),
         ),
-        Index(None, "userId", "expiresAt"),
     )
 
 

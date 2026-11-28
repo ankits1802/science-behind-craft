@@ -120,8 +120,8 @@ export tables, a registry's records, prices over the years):
   places with readings a `map_layer`, places with the years, moves or facts that caption them a
   `timeline_map`. Each value is stated by its reading unit, which cites its fact.
 - Put the facts and the component in one page bundle, see it with `preview_page`, then send it with
-  `propose_page`: the facts are proposed with the component, never twice. A draft holds at most
-  200 facts, an add 20; a figure of more values rests on a contributed dataset instead.
+  `propose_page`: the facts are proposed with the component, never twice. A draft holds as many
+  facts as its 4 MB hold, an add any number; a figure of many values rests on a contributed dataset.
 
 ## Maps of places
 
@@ -144,8 +144,8 @@ to your places.
 3. Ask for what lies beneath by name, at most one area layer: `relief` (ETOPO1 elevation bands),
    `rivers` (Natural Earth rivers and lakes), `minerals` (USGS MRDS deposits) or a district layer
    the site holds (the ids of `/api/map/layers`, such as `annual-precipitation`). A layer the site
-   does not hold is refused; a new one is proposed as Map layers over MCP, below, and drawn only
-   once an engineer ships it.
+   does not hold is refused; a new one is proposed as Map layers over MCP, below, and approval
+   draws it at once on the site's map from the stored file.
    A places map may also name a small river or a dam: a river as OpenStreetMap names it, or by the
    name the site's river register gives a river it matches to OpenStreetMap's by name and district,
    and a dam by OpenStreetMap's name for it or for the one reservoir it holds back. The site holds
@@ -173,14 +173,18 @@ not as one fact per value:
 
 1. Call `propose_dataset` with the dataset's record as above (code, title, publisher, edition,
    version, period, native_resolution, crs, licence with licence_url, attribution, redistributable,
-   citation with doi, landing_url, url of the file) and the SHA-256 of the file you will send: a
+   citation, doi only when the dataset has one, landing_url, url of the file) and the SHA-256 of
+   the file you will send: a
    UTF-8 CSV or an `.xlsx` workbook as it comes, with `sheet` naming the workbook's sheet when the
    table is not on its first.
 2. The gates check the record: the licence is one they read as open and the dataset may be
-   redistributed, the citation names its DOI, the code is new, and the landing page can be read.
+   redistributed, the citation names its DOI when one is given, the code is new, and the landing
+   page can be read. Most Indian open data (data.gov.in, the Census, CGWB, IMD, state portals) has
+   no DOI: its stable landing page with the version cites it, and the day the file arrives is
+   recorded as the day it was read.
    A refusal names every problem; nothing is stored.
 3. On a pass the reply gives a single-use upload slot: PUT the file (a header row of distinct
-   column names, 1 to 20000 rows of at most 60 columns, at most 5 MB) to `upload_url` within 30
+   column names, 1 to 250000 rows of at most 60 columns, at most 20 MB) to `upload_url` within 30
    minutes. A workbook is read for the values it saved: a formula whose value was never saved, an
    error value or a macro is refused by name, so open the workbook, let it calculate and save it
    first; an OpenDocument (`.ods`) sheet is saved as `.xlsx` or CSV. The file is scanned for malware
@@ -204,7 +208,7 @@ is proposed as the next part says.
 
 A new layer of the site's own maps (mineral sites, a soil series, groundwater) is proposed once, as
 a dataset whose file is the layer itself. It is checked by the rules of this guide and waits for a
-reviewer; nothing of it is drawn until an engineer ships it.
+reviewer; approval draws it at once on the site's map from the stored file.
 
 1. Call `propose_dataset` with the record as above, its `crs` WGS 84 (EPSG:4326), and a `layer`:
    - `layer_class`, which sets the geometry and the tolerance of the Simplification table:
@@ -216,15 +220,15 @@ reviewer; nothing of it is drawn until an engineer ships it.
      geometry alone), with its `variable` and the `unit` the dataset states;
    - `method`, how the dataset reads each value. A method that interpolates, krigs, uses inverse
      distance weighting, fits splines or smooths is refused.
-2. On a pass, PUT the GeoJSON FeatureCollection (UTF-8, at most 5 MB and 5000 features) to
+2. On a pass, PUT the GeoJSON FeatureCollection (UTF-8, at most 20 MB and 5000 features) to
    `upload_url`; its SHA-256 must be the one declared. It is refused when its `crs` member names
    another system, a feature's geometry is not its class's, a coordinate lies outside India's frame
    or carries more than three decimals (four for a point), a ring is open, a lake is under the
    least area its class keeps, or a feature leaves out its value (null where it has no reading,
    never zero in its place).
 3. A file that passes is stored with its record and waits in the review queue for an Admin. An
-   approval says the layer is fit to ship: an engineer then adds it to `tools/maplayers` from the
-   stored file and its record, and only then is it drawn. A rejection keeps it private.
+   approval draws it at once on the site's map from the stored file and its record, with its
+   credit and the India outline's caption. A rejection keeps it private.
 
 In the repository:
 

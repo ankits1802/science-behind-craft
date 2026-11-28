@@ -39,7 +39,7 @@ __all__ = [
     "proposal_problems",
 ]
 
-NEEDS_PROPOSER = "Proposing a dataset needs an account of Researcher or above."
+NEEDS_PROPOSER = "Proposing a dataset needs a signed-in account."
 TAKEN = "the code {code} names a dataset the site already holds; give a code of its own"
 UNREACHABLE = "the landing page {url} could not be read: give the dataset's own public page"
 USED = "This upload slot was used already. Call propose_dataset again for a new one."

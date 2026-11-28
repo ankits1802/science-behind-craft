@@ -66,6 +66,8 @@ file.
 | GET | `/api/crafts/{slug}/region` | public (decision 0079) | `CraftRegion`; 404 for an unknown slug; a `MERGED` slug answers with its target's region |
 | GET | `/api/map/layers` | public | `MapLayerList`; 404 while no `DR_DISTRICT_SHAPES` dataset row is stored (nothing could cite the boundary) |
 | GET | `/api/map/layers/{layer}` | public | `MapLayer`; 404 for an unknown or empty layer, or without the boundary row. `ETag: "<version>"`; a matching `If-None-Match` answers 304 |
+| GET | `/api/map/contributed-layers` | public | `ServedLayerList {schemaVersion 1, layers[{code, title, layerClass, geometry, features, variable, unit, valueProperty, method}], datasets, outlineCaption}`: the approved contributed layers (decision 0259) |
+| GET | `/api/map/contributed-layers/{code}` | public | `ServedLayer {schemaVersion 1, layer, dataset, caption, features[{paths, value}], version}` from the stored GeoJSON; 404 unless approved, 422 for a malformed code; `ETag` |
 
 All three answer `Cache-Control: private, no-cache` with a token and `public, max-age=300`
 without, with `Vary: Authorization` (decision 0079); the craft region's and the layer list's

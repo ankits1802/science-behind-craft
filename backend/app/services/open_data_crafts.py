@@ -21,6 +21,7 @@ from app.models import (
     CuratedCraft,
 )
 
+from .curated_index import dossier_held
 from .glossary_plan import wikidata_links
 from .open_data_values import Row, stamp_of
 
@@ -143,7 +144,9 @@ async def craft_place_rows(session: AsyncSession, lookup: CraftLookup) -> list[R
 
 
 async def category_rows(session: AsyncSession, lookup: CraftLookup, *, site: str) -> list[Row]:
-    found = select(CuratedCategory.categoryId, CuratedCategory.version, CuratedCategory.curatedAt)
+    found = select(CuratedCategory.categoryId, CuratedCategory.version, CuratedCategory.curatedAt).where(
+        dossier_held(CuratedCategory.page)
+    )
     curated = {row.categoryId: row for row in (await session.execute(found)).all()}
     ordered = sorted(lookup.categories.values(), key=lambda category: (category.sortOrder, category.slug))
     return [

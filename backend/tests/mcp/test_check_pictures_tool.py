@@ -12,11 +12,10 @@ from app.api import mcp_check_tools
 from app.api.mcp_check_tools import CheckPictures
 from app.api.mcp_tool_base import OPEN_WRITES, PICTURES, ToolContext
 from app.api.mcp_tools import TOOLS, answer
-from app.api.proposal_limits import Spent
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE
 from app.models import User
 from app.research.images import media_ref_of
-from app.research.picture_checks import PictureToCheck
+from app.research.picture_checks import PictureToCheck, RecordedCheck
 from app.services.craft_resolver import CraftIndexStore
 from app.services.export_pictures import Picture
 from app.services.picture_check_batches import CheckBatch, ShownCheck, check_picture_url
@@ -126,29 +125,27 @@ def test_a_verdict_with_what_the_picture_shows_is_read() -> None:
 
 
 async def test_an_account_without_the_work_capability_is_refused(quiet: list[Any]) -> None:
-    result = await called({"take": 0}, role="STUDENT")
+    result = await called({"take": 0}, role="VISITOR")
     assert result["isError"] is True
-    assert "check_pictures needs an account of Researcher or above" in result["content"][0]["text"]
+    assert "check_pictures needs a signed-in account" in result["content"][0]["text"]
 
 
-async def test_a_verdict_over_the_hour_s_allowance_is_refused_and_never_recorded(
+async def test_every_verdict_is_recorded_with_no_hourly_allowance(
     quiet: list[Any], monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    async def spent(*_: Any) -> Spent:
-        return Spent(message="This account made 60 picture checks this hour.", wait_seconds=60)
+    async def record(session: Any, user: User, given: Any, *, trusted: bool, now: datetime) -> RecordedCheck:
+        quiet.append(given.link_id)
+        return RecordedCheck(link_id=given.link_id, refused="the second look waits for another account")
 
-    monkeypatch.setattr(mcp_check_tools, "spent_limit", spent)
+    monkeypatch.setattr(mcp_check_tools, "record_verdict", record)
     reason = "A block-printed cloth drying in the sun"
-    result = await called(
-        {"verdicts": [{"link_id": str(LINK), "verdict": "shows", "reason": reason}], "take": 0}
-    )
-    assert result["isError"] is False and quiet == []
-    (refused,) = result["structuredContent"]["recorded"]
-    assert refused == {
-        "linkId": str(LINK),
-        "state": None,
-        "refused": "This account made 60 picture checks this hour.",
-    }
+    links = [uuid.UUID(int=n) for n in range(1, 11)]
+    verdicts = [{"link_id": str(link), "verdict": "shows", "reason": reason} for link in links]
+    for _ in range(7):
+        result = await called({"verdicts": verdicts, "take": 0})
+        assert result["isError"] is False
+    assert len(quiet) == 70 and "PICTURE_CHECKS" not in vars(mcp_check_tools)
+    assert "with no hourly allowance" in TOOLS["check_pictures"].description
 
 
 async def test_each_picture_of_a_batch_arrives_as_image_content_never_as_a_link(

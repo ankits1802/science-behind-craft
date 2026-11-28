@@ -74,7 +74,7 @@ def http(role: str, monkeypatch: pytest.MonkeyPatch, outcome: Any, seen: list[st
         ("RESEARCHER", RESULT, 200),
         ("RESEARCHER", Refused(STALE_STRUCTURE, "The page has moved on."), 409),
         ("RESEARCHER", Refused("no_account", "The account behind this proposal no longer exists."), 403),
-        ("RESEARCHER", InvalidInput("Structure-Test-Craft has no curated page yet."), 422),
+        ("RESEARCHER", InvalidInput("No craft has the slug 'structure-test-craft'."), 422),
         (
             "RESEARCHER",
             ExternalFailure("the fetcher could not be reached", kind="unavailable", retryable=True),
@@ -169,5 +169,7 @@ async def test_an_agent_s_structure_carries_the_agent_origin_and_refusals_are_to
     moved = await call_tool({"proposal": why}, mcp_context("RESEARCHER"))
     assert moved["isError"] is True and "moved on" in moved["content"][0]["text"]
     student = await call_tool({"proposal": BODY}, mcp_context("STUDENT"))
-    assert student["isError"] is True and "Researcher or above" in student["content"][0]["text"]
-    assert origins == ["AGENT", "AGENT"]
+    assert student["isError"] is False and student["structuredContent"]["outcome"] == "STORED"
+    unknown = await call_tool({"proposal": BODY}, mcp_context("VISITOR"))
+    assert unknown["isError"] is True and "needs a signed-in account" in unknown["content"][0]["text"]
+    assert origins == ["AGENT", "AGENT", "AGENT"]
