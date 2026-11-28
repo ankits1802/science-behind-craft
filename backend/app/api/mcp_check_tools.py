@@ -156,6 +156,7 @@ def _images(batch: CheckBatch | None) -> list[ToolImage]:
             mime="image/jpeg",
         )
         for shown in batch.shown
+        if shown.picture is not None
     ]
 
 

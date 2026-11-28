@@ -33,7 +33,8 @@ def _plate_figure(ask: FigureAsk, spec: Plate, lines: list[ExportText]) -> Expor
     credit = ask.plain(shown.credit) if shown is not None else ""
     credits = [credit] if credit else []
     if not copyable(credit):
-        return _described(ask, spec, (lines, credits), PICTURE_CLOSED)
+        link = ask.texts.link(shown.credit) if shown is not None else None
+        return _described(ask, spec, (lines, [*credits, link] if link else credits), PICTURE_CLOSED)
     picture = ask.pictures.of(spec.picture.src)
     if picture is None:
         return _described(ask, spec, (lines, credits), PICTURE_UNREAD)

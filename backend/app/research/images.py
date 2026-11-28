@@ -9,7 +9,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from .base import ContractModel, HttpsUrl
 from .evidence import ADAPTER_NAME_PATTERN, SEARCH_QUERY_MAX_CHARS
-from .licences import open_licence
+from .licences import displayable, open_licence
 from .media_refs import MediaRef
 from .public_suffixes import registrable_name
 
@@ -24,6 +24,7 @@ __all__ = [
     "openly_licensed",
     "same_site",
     "shown_inline",
+    "shown_licensed",
     "site_of",
     "without_tracking",
 ]
@@ -86,8 +87,12 @@ def openly_licensed(candidate: ImageCandidate) -> bool:
     return open_licence(candidate.licence) or open_licence(candidate.licence_url)
 
 
+def shown_licensed(candidate: ImageCandidate) -> bool:
+    return displayable(candidate.licence, candidate.licence_url)
+
+
 def shown_inline(candidate: ImageCandidate) -> bool:
-    return openly_licensed(candidate) and bool(candidate.author)
+    return shown_licensed(candidate) and bool(candidate.author)
 
 
 def media_ref_of(candidate: ImageCandidate, *, media_id: uuid.UUID, source_id: str | None) -> MediaRef:

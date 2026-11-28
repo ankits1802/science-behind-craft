@@ -13,6 +13,7 @@ from app.research.component_specs_plates_parts import Picture as ShownPicture
 from app.services.apa_references import apa_references
 from app.services.export_files import ExportTools
 from app.services.export_pictures import PictureSource, export_pictures
+from app.services.monograph_generated_pictures import credit_unit
 from app.services.page_export_document import export_specs, page_export
 from app.services.page_export_docx import page_docx
 from app.services.page_export_files import page_export_link
@@ -32,6 +33,7 @@ from .page_fixture import kutch_document
 from .picture_fixture import (
     CAPTION,
     COMMONS_CLOTH,
+    CREDIT_UNIT,
     OPEN_CREDIT,
     PAGE_URL,
     PICTURE_ALT,
@@ -51,6 +53,7 @@ CLOSED_CREDITS = (
     "Contributed to KalaVigyan",
 )
 WORD = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+FLICKR_PAGE = "https://www.flickr.com/photos/nevilzaveri/339988080/"
 
 
 class Pictures:
@@ -158,6 +161,20 @@ def test_a_picture_whose_licence_forbids_a_copy_is_neither_read_nor_embedded(cre
     figure = plate(page_export(page, export_specs(page), pictures=found()))
     assert figure.pictures == () and figure.note == PICTURE_CLOSED.english
     assert f"Picture: {PICTURE_ALT}" in [line.plain for line in figure.lines]
+
+
+@pytest.mark.parametrize("licence", ["CC BY-NC-SA 2.0", "CC BY-ND 2.0", "CC BY-NC-ND 2.0"])
+def test_an_nc_or_nd_picture_the_page_shows_is_named_and_linked_in_the_file_never_copied(
+    licence: str,
+) -> None:
+    credit = f"Photo: A. Printer, {licence}, via Flickr"
+    page = picture_page(credit=credit)
+    units = {**page.content.units, CREDIT_UNIT: credit_unit(credit, FLICKR_PAGE)}
+    linked = page.model_copy(update={"content": page.content.model_copy(update={"units": units})})
+    assert wanted_pictures(linked, export_specs(linked)) == []
+    figure = plate(page_export(linked, export_specs(linked), pictures=found()))
+    assert figure.pictures == () and figure.note == PICTURE_CLOSED.english
+    assert figure.credits == (credit, FLICKR_PAGE)
 
 
 def test_an_open_picture_is_asked_for_once_by_its_paper_address() -> None:

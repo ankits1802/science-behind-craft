@@ -14,7 +14,7 @@ import type { ChapterBlock, ChapterPlan } from "../lib/monographRenderLayout";
 import { shownPage } from "../lib/monographShownPage";
 
 import { FRONTEND } from "./moduleGraph";
-import { BLEED, COLUMN, IRON, KILN, layoutEntries, MARGIN, proseDocument, PULL, SIDE, sizedDocument, VAT, WIDE, withLayout } from "./placedLayoutFixture";
+import { BLEED, COLUMN, IRON, KILN, layoutEntries, MARGIN, PICTURE_HEIGHT, PICTURE_WIDTH, proseDocument, PULL, SIDE, sizedDocument, VAT, WIDE, withLayout } from "./placedLayoutFixture";
 import { PRIMITIVE_CSS } from "./primitivesPage";
 import { KIN, templateDocument } from "./templateMonographFixture";
 
@@ -79,6 +79,23 @@ test("a crop reaches the picture: its frame takes the box's shape and the pictur
   expect(box.top).toBeCloseTo(-2, 2);
   expect(box.width).toBeCloseTo(2, 2);
   expect(box.height).toBeCloseTo(4, 2);
+});
+
+test("an ND picture is drawn whole: its layout's crop is ignored and its frame takes the picture's own shape", async ({ page }) => {
+  const document = sizedDocument({ x: 0.25, y: 0.5, width: 0.5, height: 0.25 });
+  const spec = document.specs[COLUMN] as { picture: Record<string, unknown> };
+  spec.picture = { ...spec.picture, whole: true };
+  const html = pageHtml(document);
+  expect(home(html, COLUMN)).not.toContain("data-crop");
+  const drawnPicture = html.slice(html.indexOf(`data-component="${COLUMN}"`));
+  expect(drawnPicture).toMatch(/^[^]*?<img [^>]*style="object-fit:contain"/);
+  expect(drawnPicture.slice(0, drawnPicture.indexOf("</figure>"))).not.toContain("object-position");
+  await drawn(page, 1440, html);
+  const ratio = await page.locator(`[data-component="${COLUMN}"] .ph`).evaluate((frame) => {
+    const picture = (frame.querySelector("img") as HTMLElement).getBoundingClientRect();
+    return picture.width / picture.height;
+  });
+  expect(ratio).toBeCloseTo(PICTURE_WIDTH / PICTURE_HEIGHT, 1);
 });
 
 test("from 1200px the margin entry stands beside its paragraph, below 1200px inline after it, and each size has its width", async ({ page }) => {

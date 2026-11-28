@@ -32,7 +32,7 @@ export type ShownSource = { number: number; title: string };
 export type HeldMark = MonographMark;
 export type HeldNode = MonographNode;
 export type PictureFocal = { x: number; y: number; width: number; height: number };
-export type Picture = { src: string; width: number; height: number; alt: string; loading: "eager" | "lazy" | null; fetchPriority: "high" | null; decoding: "sync" | "async" | null; focal?: PictureFocal; themed?: boolean };
+export type Picture = { src: string; width: number; height: number; alt: string; loading: "eager" | "lazy" | null; fetchPriority: "high" | null; decoding: "sync" | "async" | null; focal?: PictureFocal; themed?: boolean; whole?: boolean };
 export type ArtFrame = { symbol: string; viewBox: string; width: number; height: number };
 
 export const unitRef = matching(UNIT_REF, "a unit id");
@@ -60,7 +60,8 @@ export const pictureShape = object<Picture>({
   fetchPriority: nullable(oneOf(["high"] as const)),
   decoding: nullable(oneOf(["sync", "async"] as const)),
   focal: optional(object<PictureFocal>({ x: fraction, y: fraction, width: fraction, height: fraction })),
-  themed: optional(boolean)
+  themed: optional(boolean),
+  whole: optional(boolean)
 });
 export const artFrameShape = object<ArtFrame>({ symbol: domId, viewBox, width: integer, height: integer });
 

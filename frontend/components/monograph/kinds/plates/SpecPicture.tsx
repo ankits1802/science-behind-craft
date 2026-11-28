@@ -1,7 +1,10 @@
+import type { CSSProperties } from "react";
+
 import { commonsThumb } from "@/lib/commonsPicture";
 import { THEME_VARIANTS } from "@/lib/componentSpecsGeneral";
 import type { Picture } from "@/lib/componentSpecsPlates";
 import { isLocalRaster, LOCAL_PICTURE_SIZES, localSrcSet } from "@/lib/localPicture";
+import { WHOLE_PICTURE } from "@/lib/pictureTerms";
 
 const COMMONS_UPLOAD = "https://upload.wikimedia.org/";
 const PLATE_WIDTH = 960;
@@ -10,11 +13,16 @@ export function pictureSource(picture: Picture): string {
   return picture.src.startsWith(COMMONS_UPLOAD) ? commonsThumb(picture.src, Math.min(PLATE_WIDTH, picture.width)) : picture.src;
 }
 
-export function focalPosition(picture: Picture): string | undefined {
+function focalPosition(picture: Picture): string | undefined {
   const focal = picture.focal;
   if (!focal) return undefined;
   const centre = (start: number, size: number) => `${Math.round((start + size / 2) * 1000) / 10}%`;
   return `${centre(focal.x, focal.width)} ${centre(focal.y, focal.height)}`;
+}
+
+export function pictureStyle(picture: Picture): CSSProperties | undefined {
+  if (picture.whole) return WHOLE_PICTURE;
+  return picture.focal ? { objectPosition: focalPosition(picture) } : undefined;
 }
 
 export function pictureWidths(picture: Picture): { srcSet?: string; sizes?: string } {
@@ -35,7 +43,7 @@ function ThemedPicture({ picture, className }: { picture: Picture; className?: s
       alt={picture.alt}
       loading={picture.loading ?? undefined}
       decoding={picture.decoding ?? undefined}
-      style={picture.focal ? { objectPosition: focalPosition(picture) } : undefined}
+      style={pictureStyle(picture)}
     />
   ));
 }
@@ -55,7 +63,7 @@ export function SpecPicture({ picture, className }: { picture: Picture; classNam
       fetchPriority={picture.fetchPriority ?? undefined}
       decoding={picture.decoding ?? undefined}
       crossOrigin={picture.src.startsWith(COMMONS_UPLOAD) ? "anonymous" : undefined}
-      style={picture.focal ? { objectPosition: focalPosition(picture) } : undefined}
+      style={pictureStyle(picture)}
     />
   );
 }

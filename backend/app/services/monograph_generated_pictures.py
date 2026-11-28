@@ -75,6 +75,7 @@ class PlateSource:
     facts: tuple[uuid.UUID, ...] = ()
     themed: bool = False
     credit_url: str | None = None
+    whole: bool = False
 
     def shown_with(self, visible: Collection[uuid.UUID]) -> bool:
         return all(fact in visible for fact in self.facts)
@@ -88,9 +89,7 @@ def plate_spec(
     caption_id, credit_id = (PLATE_UNITS.unit(2 * drawn + n) for n in (0, 1))
     caption = entry.caption if entry is not None and entry.caption else source.caption
     units = {caption_id: _plain_unit(caption), credit_id: credit_unit(source.credit, source.credit_url)}
-    crop = (
-        entry.crop.model_dump(mode="json") if entry is not None and entry.crop is not None else source.focal
-    )
+    crop = None if source.whole else _crop(source, entry)
     shown: dict[str, Any] = {
         "src": source.src,
         "width": source.width,
@@ -101,6 +100,8 @@ def plate_spec(
         shown["focal"] = dict(crop)
     if source.themed:
         shown["themed"] = True
+    if source.whole:
+        shown["whole"] = True
     spec = {
         "setting": "figure",
         "picture": shown,
@@ -212,8 +213,15 @@ def open_plate(
         credit=opened.credit,
         attribution=f"{opened.author}, {opened.licence}",
         credit_url=opened.page_url,
-        focal=row.focal,
+        focal=None if opened.whole else row.focal,
+        whole=opened.whole,
     )
+
+
+def _crop(source: PlateSource, entry: PageLayoutEntry | None) -> Mapping[str, Any] | None:
+    if entry is not None and entry.crop is not None:
+        return entry.crop.model_dump(mode="json")
+    return source.focal
 
 
 def _commons_file(opened: OpenSource) -> str | None:
