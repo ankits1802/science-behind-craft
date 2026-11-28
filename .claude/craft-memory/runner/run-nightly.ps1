@@ -1,6 +1,3 @@
-# One nightly craft run: Claude Code headless, the kalavigyan-craft-monograph skill, one craft taken forward.
-# Set up once per machine as runner/SETUP.md says; Windows Task Scheduler runs it every night.
-
 param(
     [string]$Repo = "C:\dev\IIT\science-behind-craft",
     [string]$Logs = "$env:USERPROFILE\kalavigyan-nightly-logs"
