@@ -276,10 +276,12 @@ twice.
   search (up to 3 items) or the `qid`, each item's document (label, description, aliases and
   statements) as `lines`, a plant's `taxon name` statement as `taxonName`.
 - **Pictures.** A pictures search runs the Commons and Openverse image sources (12 each), keeps only
-  pictures `research/images.openly_licensed` accepts that name an author, credits each as the
-  sources reference asks ("Photo: author, licence, via site"), and gives a Commons file's
-  thumbnails at the widths the site draws (`commons_urls.COMMONS_WIDTHS`, the same as
-  `frontend/lib/commonsPicture.ts`), never wider than the file. They are pictures from elsewhere:
+  pictures `research/images.shown_licensed` accepts (open, or CC NC or ND terms, decision 0258) that
+  name an author, credits each as the sources reference asks ("Photo: author, licence, via site"),
+  and gives a Commons file's thumbnails at the widths the site draws (`commons_urls.COMMONS_WIDTHS`,
+  the same as `frontend/lib/commonsPicture.ts`), never wider than the file. `openLicence` is true
+  for an open licence only. An NC picture is named, never handed on: `imageUrl` and `originalUrl`
+  null and no `widths` (`licences.copied_whole`); an ND one keeps its file, to be shown whole. They are pictures from elsewhere:
   an agent places one with `give_pictures` by its `page_url`, which reads its licence and author
   again from the source's own record and credits it the same way (decision 0192,
   `image-contributions.md`, Open-licence pictures); the dossier route still carries a picture's

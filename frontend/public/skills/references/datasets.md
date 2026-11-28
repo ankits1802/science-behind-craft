@@ -13,11 +13,15 @@ recorded with its version and citation, and nothing is drawn that the dataset do
 
 ## Open sources and licences
 
-- Use a dataset only when its licence allows redistribution: the public domain (a U.S. Government
+- Use a dataset when its licence lets anyone share the data: the public domain (a U.S. Government
   work included), CC0, PDDL, CC BY, CC BY-SA, ODC-By, ODbL, the Government Open Data License -
   India, or a publisher's own licence whose text says the data may be shared and on what terms.
-- Never a non-commercial or no-derivatives licence, a licence the publisher does not state, "for
-  reference only", or a download behind registration, a login or a key.
+- KalaVigyan is non-commercial, so a dataset under CC BY-NC or CC BY-NC-SA may be drawn on its own
+  pages too (decision 0258). Record it as not redistributable: its values stay out of every download
+  and of the open-data and Zenodo exports, and its credit says it is shown on the site only.
+- Never a no-derivatives licence (every chart, table or layer drawn from data derives from it), a
+  licence the publisher does not state, "for reference only", or a download behind registration, a
+  login or a key.
 - A dataset whose licence cannot be confirmed may be read for internal analysis, and none of its
   values or geometry is shown or exported until it is confirmed.
 - A licence that allows the data only inside a derived product (HydroSHEDS) shows it inside the
@@ -176,8 +180,9 @@ not as one fact per value:
    citation with doi, landing_url, url of the file) and the SHA-256 of the file you will send: a
    UTF-8 CSV or an `.xlsx` workbook as it comes, with `sheet` naming the workbook's sheet when the
    table is not on its first.
-2. The gates check the record: the licence is one they read as open and the dataset may be
-   redistributed, the citation names its DOI, the code is new, and the landing page can be read.
+2. The gates check the record: the licence lets KalaVigyan draw from it (open, or CC BY-NC or
+   CC BY-NC-SA with `redistributable` false), the citation names its DOI, the code is new, and the
+   landing page can be read.
    A refusal names every problem; nothing is stored.
 3. On a pass the reply gives a single-use upload slot: PUT the file (a header row of distinct
    column names, 1 to 20000 rows of at most 60 columns, at most 5 MB) to `upload_url` within 30
@@ -251,7 +256,9 @@ In the repository:
   `load.py --dry-run` checks dataset codes, keys and values without writing; the river network is
   checked before anything is written; and the run's summary lists the districts without values and
   without cells, so a gap is visible rather than filled.
-- A layer or value is shown publicly only when its dataset's record says it may be redistributed.
+- A layer or value is shown on KalaVigyan's pages when its dataset's licence lets KalaVigyan draw
+  from it, and leaves the site in a download or an export only when its record says it may be
+  redistributed.
 
 ## How this reference is kept true
 

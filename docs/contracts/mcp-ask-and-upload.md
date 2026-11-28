@@ -230,9 +230,10 @@ the call's pictures from 1; a refused picture or upload carries only its positio
 picture given by its page also carries `openSource` (its licence evidence and credit, as
 `ImageContributionView.openSource`) and `plate`, its picture's label for a draft's layout. The
 result's `content` holds the reply's JSON text first, then for each accepted raster picture given by
-its page a text line "Picture <position>: <credit>" and an `image` item (`data` base64, `mimeType`
-`image/jpeg`), its thumbnail of at most 320 px a side, so the agent sees what it placed;
-`structuredContent` holds the reply alone.
+its page and not under NC terms a text line "Picture <position>: <credit>" and an `image` item
+(`data` base64, `mimeType` `image/jpeg`), its thumbnail of at most 320 px a side, so the agent sees
+what it placed; an NC picture is named by its `openSource` and never handed back as an image
+(decision 0258). `structuredContent` holds the reply alone.
 
 ## HTTP routes (`/api/upload-links`)
 

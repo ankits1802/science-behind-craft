@@ -212,7 +212,7 @@ def test_a_layer_record_takes_its_plan_s_problems_and_a_geojson_upload() -> None
 
 def test_the_review_names_every_check_a_stored_layer_passed() -> None:
     assert layer_checks(RIVERS) == [
-        "Its licence is open and lets anyone redistribute the data",
+        "Its licence lets KalaVigyan draw it, and its record says whether anyone may share it",
         "It is in WGS 84 longitude and latitude (EPSG:4326)",
         "Simplified to 0.008 degree, within the 0.01 its layer class allows",
         "Every coordinate lies inside India's frame, at the precision the map keeps",

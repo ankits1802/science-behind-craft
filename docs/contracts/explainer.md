@@ -1127,7 +1127,7 @@ joined both kinds to `BUILT_BLOCK_KINDS` (decision 0061), their renderers being 
   `<fibre> fibre micrograph`), and for a fibre neither finds, the open paper figures
   (`sources/images/europe_pmc_figures`, the same texts; a figure's page is its article's DOI page,
   so its `sourceId` is the stored paper once research has stored it), only
-  candidates shown inline (open licence and author), not from a shop (`section_images.shown_candidates`)
+  candidates shown inline (a shown licence and author), not from a shop (`section_images.shown_candidates`)
   and whose title names the craft's world (the context `zoom_ground` reads for the craft,
   `craft_picture_context.picture_context_of`), relevance as for section pictures (two shared
   content stems with a claim) or, for a fibre, a claim naming the fibre; a chosen picture is kept as
@@ -1893,14 +1893,15 @@ is written "sentence" below; every sentence is cited.
   signed-in tap, and a `STORED` one is dated by its claims (decision 0166).
 - **`MediaRef {id, display, provider, pageUrl, imageUrl, width?, height?, title, alt, author?,
   site, credit?, licence?, licenceUrl?, sourceId?, retrievedAt}`** is one stored picture.
-  `INLINE` needs an open licence (`licences.open_licence` of the licence or its URL) and the
-  author; anything else is a `LINK_CARD` with the source site's thumbnail as `imageUrl`, its
+  `INLINE` needs a licence the site shows (`licences.displayable` of the licence and its URL:
+  open, or CC NC or ND terms, never all rights reserved or unknown; decision 0258) and the author;
+  the web fits an ND picture whole (`lib/pictureTerms.shownWhole`, `object-fit: contain`); anything else is a `LINK_CARD` with the source site's thumbnail as `imageUrl`, its
   `site` and `credit`, opening `pageUrl` (owner O2). `width` and `height` (the image's pixels)
   come together or not at all; `sourceId` names the stored source when the page is one.
 
 ### Pictures and terms as served (decision 0034)
 
-- **Image sources.** Wikimedia Commons, Openverse (open licences with a creator only) and SearXNG
+- **Image sources.** Wikimedia Commons, Openverse (shown licences with a creator only) and SearXNG
   image results, each an `ImageSource` (`research/images`); for an answer's sections Brave image
   results (`BraveAdapter.images`, `/res/v1/images/search`) back SearXNG when it finds fewer than
   two link cards or fails (`sources/images/web_images.WebImages`, decision 0166). A SearXNG or

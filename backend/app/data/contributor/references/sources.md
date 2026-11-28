@@ -82,19 +82,31 @@ never shown; pages show only the short quote and its citation.
 
 - **A source's own licence** is recorded as the source states it. Any source may be quoted in
   short verbatim quotes; its licence decides whether those quotes are shown to the public or kept
-  for researchers. A licence declared open that the page itself contradicts is refused. The
-  source tools mark each stated licence open or not by the very test the gates apply.
-- **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs an open licence that
-  allows reuse and changes: CC0, the public domain or the public domain mark, PDDL, CC BY or
-  CC BY-SA, any version. Never a non-commercial (NC) or no-derivatives (ND) licence, "all rights
-  reserved", "no known copyright restrictions", or a picture whose page states no licence or names
-  no author. It is credited where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via
-  Flickr", or "via Openverse from" the site that holds it), linked to its page. A pictures search
-  lists only pictures whose licence passes this rule and that name their author, each with that
-  credit line. Place one with `give_pictures` by its `page_url`: the server reads its licence and
-  author again from the source's own record, refuses one that fails saying why, writes the credit
-  itself, screens the file as it screens every picture and returns a thumbnail to look at. Never
-  write the licence or the credit yourself, and never give such a picture as a person's own.
+  for researchers. KalaVigyan is non-commercial, so full text under an open licence or under
+  Creative Commons NC or ND terms is read and quoted on its pages and answers for everyone; text whose terms grant no public display (all rights reserved, a
+  publisher's own terms, none stated) is kept for researchers. A licence declared open that the
+  page itself contradicts is refused. The source tools mark each stated licence open or not by the
+  very test the gates apply; open means KalaVigyan may hand the text on, which NC and ND are not.
+- **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs a licence that lets
+  KalaVigyan, which is non-commercial, show it: CC0, the public domain or the public domain mark,
+  PDDL, CC BY or CC BY-SA, any version, and their non-commercial (NC) and no-derivatives (ND) forms,
+  CC BY-NC, CC BY-NC-SA, CC BY-ND and CC BY-NC-ND. Never "all rights reserved", "no known copyright
+  restrictions", terms that are not a public licence (such as "free for non-commercial use"), or a
+  picture whose page states no licence or names no author. It is credited where it is shown: "Photo: Author, licence, via Wikimedia
+  Commons" ("via Flickr", or "via Openverse from" the site that holds it), linked to its page.
+- **An NC picture is shown, never handed on.** KalaVigyan's pages and answers show it; the page's
+  PDF and Word name it and link its page in its place, an MCP tool names it by its page instead of
+  handing back its file (a pictures search gives no file addresses for it, and `give_pictures`
+  returns no thumbnail), and the open-data exports hold no pictures.
+- **An ND picture is never cropped.** It is shown, copied into the PDF and Word and handed back
+  whole, at its own shape: a layout's crop and a focal box are ignored for it, so give it a place
+  where a whole picture reads. A pictures search marks `openLicence` true only for an open licence.
+- **Placing one.** A pictures search lists only pictures whose licence passes these rules and that
+  name their author, each with its credit line. Place one with `give_pictures` by its `page_url`:
+  the server reads its licence and author again from the source's own record, refuses one that
+  fails saying why, writes the credit itself, screens the file as it screens every picture and
+  returns a thumbnail to look at unless the picture is NC. Never write the licence or the credit
+  yourself, and never give such a picture as a person's own.
 - **A picture a person gives** carries the person's own declaration instead of a licence (the
   contributor skill, Pictures).
 - **A dataset** follows the dataset guide (`datasets.md`): the licences it may carry, how it is

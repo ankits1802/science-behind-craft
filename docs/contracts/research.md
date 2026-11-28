@@ -379,7 +379,7 @@ cited as sources of a sentence (an `images` block names the claims a picture ill
 | Adapter `name` | Service | Key | Kept |
 |---|---|---|---|
 | `wikimedia_commons` | Action API file search, `imageinfo` with `iiurlwidth=960` | none | image files with an https page; thumbnail, original size, author, licence and licence URL from `extmetadata`; `utm_` parameters dropped |
-| `openverse` | `api.openverse.org/v1/images/` with `license=by,by-sa,cc0,pdm`, at most 20 | none (anonymous) | open licences (`CC BY 2.0`, `CC0 1.0`, ...) with a creator, not mature; the Openverse thumbnail, the original URL for de-duplication, tags as the description |
+| `openverse` | `api.openverse.org/v1/images/` with `license=by,by-sa,cc0,pdm,by-nc,by-nc-sa,by-nd,by-nc-nd`, at most 20 | none (anonymous) | licences the site shows (`CC BY 2.0`, `CC0 1.0`, `CC BY-NC-SA 2.0`, ..., decision 0258) with a creator, not mature; the Openverse thumbnail, the original URL for de-duplication, tags as the description |
 | `searxng` | SearXNG JSON API with `categories=images` | none | https pages whose own site serves `img_src` (`research/images.same_site`); no licence, so always a link card |
 
 `ImageCandidate {provider, pageUrl, imageUrl, originalUrl, width?, height?, title, description?,
@@ -1061,9 +1061,10 @@ faster.
   document before its claims: source found by derived id, DOI or URL, else created with
   `origin=LIVE_RESEARCH`; its text chunked (`replace_source_chunks`) unless an imported
   source already has chunks or richer live text is stored. `chunk_acl`: abstracts and excerpts
-  are `PUBLIC`; full text is `PUBLIC` only when `research/licences.open_licence` accepts the
-  item's licence (CC0, CC BY, CC BY-SA, PDDL, public domain, by name or canonical URL) and the
-  item is not a T4 page declaring its own licence; else `RESEARCHER` (decision 0013).
+  are `PUBLIC`; full text is `PUBLIC` only when `research/licences.shown_licence` accepts the
+  item's licence (CC0, CC BY, CC BY-SA, PDDL, public domain, and CC BY with NC or ND terms, by name
+  or canonical URL; decision 0258) and the item is not a T4 page declaring its own licence; else
+  `RESEARCHER`: text whose terms grant no public display (decision 0013).
 - `services/research_write_back.store_live_research(session, pack, answer, *, embed, found_by,
   index, answer_id=None) -> StoredResearch {source_ids, results, skipped, embedded, sentence_keys,
   embedding_error, held}` keeps the documents, names the field and stored passages it may cite

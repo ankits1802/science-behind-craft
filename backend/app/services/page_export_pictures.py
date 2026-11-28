@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import re
 import uuid
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
@@ -15,8 +16,10 @@ from app.research.component_specs import checked_spec
 from app.research.component_specs_plates import PicturePlateSpec, SpecimenPlateSpec
 from app.research.component_specs_plates_parts import Picture as ShownPicture
 from app.research.component_specs_science_coded import CodedFigureSpec
-from app.research.licences import open_licence
+from app.research.craft_contributed import CONTRIBUTED_PATH
+from app.research.licences import copied_whole
 from app.research.monograph_document import MonographDocument
+from app.research.open_pictures import PHOTO_PREFIX
 from app.sources.reference.commons_urls import commons_fitting_width, commons_thumbnail_url
 
 from .export_pictures import Picture, PictureSource, export_pictures
@@ -34,6 +37,7 @@ __all__ = [
     "PlatePicture",
     "clip_still_src",
     "copyable",
+    "declared",
     "fetched_pictures",
     "paper_url",
     "plate_picture",
@@ -50,6 +54,7 @@ PICTURE_KINDS = frozenset({"picture_plate", "specimen_plate"})
 CODED_KIND = "coded_figure"
 CLIP_STILL_PATH = "/api/crafts/media/{asset_id}/still"
 COMMONS_UPLOAD = "https://upload.wikimedia.org/wikipedia/commons/"
+CONTRIBUTED = re.compile("^" + CONTRIBUTED_PATH.format(id="[0-9a-f-]{36}") + "$")
 
 
 @dataclass(frozen=True)
@@ -90,8 +95,13 @@ def clip_still_src(asset_id: uuid.UUID) -> str:
     return CLIP_STILL_PATH.format(asset_id=asset_id)
 
 
-def copyable(credit: str) -> bool:
-    return open_licence(credit)
+def copyable(credit: str, picture: ShownPicture | None = None) -> bool:
+    return (picture is not None and declared(credit, picture)) or copied_whole(credit)
+
+
+def declared(credit: str, picture: ShownPicture) -> bool:
+    contribution = CONTRIBUTED.fullmatch(picture.src) is not None and not credit.startswith(PHOTO_PREFIX)
+    return contribution and not picture.themed
 
 
 def paper_url(picture: ShownPicture, page_url: str) -> str:
@@ -109,7 +119,7 @@ def wanted_pictures(
     texts = PageTexts(document.content)
     wanted: dict[str, PaperPicture] = {}
     for shown in _plates(document, specs):
-        if shown.credit is None or not copyable(texts.plain(shown.credit)):
+        if shown.credit is None or not copyable(texts.plain(shown.credit), shown.picture):
             continue
         url = paper_url(shown.picture, document.page_url)
         wanted.setdefault(

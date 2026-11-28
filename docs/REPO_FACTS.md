@@ -120,15 +120,15 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Python suite | Files | Tests |
 | --- | ---: | ---: |
-| Backend, without a database | 901 | 6666 |
-| Backend, on Postgres | 248 | 1151 |
+| Backend, without a database | 901 | 6680 |
+| Backend, on Postgres | 248 | 1152 |
 | Tools | 37 | 306 |
 | Craft data ETL | 7 | 51 |
 | Geo ETL | 21 | 223 |
 
 | Frontend (`frontend/e2e/`) | Files | Tests |
 | --- | ---: | ---: |
-| Unit specs (`*-unit.spec.ts`) | 246 | 1753 |
+| Unit specs (`*-unit.spec.ts`) | 247 | 1757 |
 | Browser and release specs | 23 | 71 |
 
 A Python test is a `test_` function in a `test_` file; a frontend test is a `test(` call at the start of a line. Every suite runs on GitHub Actions, never on a development machine.
@@ -137,7 +137,7 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | What | Count |
 | --- | ---: |
-| Decision records (`docs/decisions/`) | 250 |
+| Decision records (`docs/decisions/`) | 252 |
 | Contracts (`docs/contracts/`) | 40 |
 | Workflows (`.github/workflows/`) | 30 |
 | Curated craft dossiers | 32 |
@@ -147,13 +147,13 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | Area | Files | Lines |
 | --- | ---: | ---: |
-| `backend/app` | 1673 | 236,327 |
-| `backend/tests` | 1337 | 175,476 |
+| `backend/app` | 1673 | 236,496 |
+| `backend/tests` | 1337 | 175,759 |
 | `backend/migrations` | 103 | 12,558 |
 | `frontend/app` | 120 | 10,469 |
-| `frontend/components` | 725 | 49,101 |
-| `frontend/lib` | 312 | 30,717 |
-| `frontend/e2e` | 388 | 43,865 |
+| `frontend/components` | 725 | 49,111 |
+| `frontend/lib` | 313 | 30,742 |
+| `frontend/e2e` | 389 | 43,958 |
 | `etl` | 80 | 11,545 |
 | `tools` | 140 | 13,627 |
 | `infra` | 19 | 2,524 |
