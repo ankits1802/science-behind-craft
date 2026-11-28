@@ -94,8 +94,8 @@ def test_a_plan_stays_inside_its_mode() -> None:
     assert len(plan(mode="DEEP", queries=[query] * 8, maxFetches=20).queries) == 8
     for changes in [
         {"mode": "VERIFIED", "maxFetches": 0},
-        {"queries": [query] * 5},
-        {"maxFetches": 11},
+        {"queries": [query] * 13},
+        {"maxFetches": 33},
         {"tiers": ["T0", "T1", "T2"]},
         {"tiers": ["T1", "T0", "T3"]},
         {"tiers": ["T0", "T0", "T3"]},

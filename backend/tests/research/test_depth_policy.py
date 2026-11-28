@@ -93,7 +93,7 @@ def test_without_a_depth_the_mode_sets_the_budget() -> None:
 
 
 def test_a_depth_may_not_research_beyond_its_mode() -> None:
-    fields = DEPTH_POLICIES["BASIC"].model_dump() | {"maxQueries": 5}
+    fields = DEPTH_POLICIES["BASIC"].model_dump() | {"maxQueries": 13}
     with pytest.raises(ValueError, match="within the limits of HYBRID"):
         type(DEPTH_POLICIES["BASIC"]).model_validate(fields)
 
