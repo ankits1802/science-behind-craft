@@ -154,7 +154,7 @@ async function pageHolds(run: Run, slot: Slot, claimId: string): Promise<boolean
 }
 
 async function readersSee(run: Run, slot: Slot, made: Proposal, before: number | null): Promise<void> {
-  settled("get_facts shows the fact to a signed-out reader with its citation and no quote", readerFactProblems(await readerFacts(run, slot), made.claimId, made.source));
+  settled("get_facts shows the fact to a signed-out reader with its citation and its short quote", readerFactProblems(await readerFacts(run, slot), made.claimId, made.source));
   const counted = await coverageClaims(run, slot);
   settled("the coverage count of the field grows by the fact", before !== null && counted === before + 1 ? [] : [`the ${slot.field} count went from ${before} to ${counted}`]);
   const shown = await polled(async () => ((await pageHolds(run, slot, made.claimId)) ? true : null), PAGE_WAIT_MS);

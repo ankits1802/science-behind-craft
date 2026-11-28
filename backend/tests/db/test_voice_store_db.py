@@ -223,7 +223,7 @@ async def test_the_claim_pack_holds_the_seeded_cited_claims(store: Stores) -> No
     assert pack.craft == AJRAKH and pack.mode == "HYBRID"
 
 
-async def test_a_student_s_pack_cites_a_closed_page_without_its_words_and_a_researcher_s_quotes_it(
+async def test_a_student_s_pack_and_a_researcher_s_both_quote_a_closed_page_s_short_quote(
     store: Stores,
 ) -> None:
     voice, session = store
@@ -244,10 +244,9 @@ async def test_a_student_s_pack_cites_a_closed_page_without_its_words_and_a_rese
     student = await voice.pack(AJRAKH, "HYBRID", chunk_acls_for("STUDENT"))
     researcher = await voice.pack(AJRAKH, "HYBRID", chunk_acls_for("RESEARCHER"))
     assert [(c["quote"], c["evidence"]) for c in student.cited.views[fact.id].citations] == [
-        (None, "INFERRED")
+        (CLOSED_QUOTE, "QUOTED")
     ]
     assert [c["quote"] for c in researcher.cited.views[fact.id].citations] == [CLOSED_QUOTE]
-    assert CLOSED_QUOTE not in repr(student.cited)
 
 
 @pytest.mark.usefixtures("allowances_an_owner_might_set")

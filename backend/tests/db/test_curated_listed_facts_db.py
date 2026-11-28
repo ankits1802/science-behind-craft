@@ -143,7 +143,7 @@ async def test_a_listed_fact_follows_its_field_s_curated_sentences_or_its_field_
     assert made.index(heading) < made.index(health)
 
 
-async def test_a_fact_a_curated_sentence_cites_is_written_once_and_a_closed_source_is_cited_unquoted(
+async def test_a_fact_a_curated_sentence_cites_is_written_once_and_a_closed_source_is_cited_with_its_short_quote(
     session: AsyncSession,
 ) -> None:
     document = await curated_document(session)
@@ -152,6 +152,5 @@ async def test_a_fact_a_curated_sentence_cites_is_written_once_and_a_closed_sour
     (health,) = citing(document, key(CLOSED_FIELD))
     quotes = document.content.citations[health]
     assert [(document.content.sources[quote.source].title, quote.quote) for quote in quotes] == [
-        ("A closed monograph on alum", None)
+        ("A closed monograph on alum", CLOSED_QUOTE)
     ]
-    assert CLOSED_QUOTE not in document.model_dump_json()
