@@ -9,10 +9,11 @@ These override the skill and any brief. Each rule records when the owner set it.
 4. **Data comes from its source.** Climate and geography values come from the site's own district data. Every dataset carries its licence and citation.
 5. **Research and page agents run on Opus only** (2026-11-28).
 6. **No generated images**, except a comic, whose panels the team makes only with Gemini or ChatGPT image generation (2026-11-28).
-7. **Pictures:**
-   - the craft's own field photographs come first;
-   - an open-licence picture only with its licence and author, and only of this craft and its place;
-   - never another craft's village or object as this craft's.
+7. **Pictures: use every good picture there is** (2026-11-28): "Field repository was there to aid, not to be the sole bearer."
+   - Search widely: Wikimedia Commons, Flickr and Openverse under open licences; museum collections with open images (V&A, the Met, Cooper Hewitt, the British Museum, the Rijksmuseum and others); the GI journal's own plates; government and NGO reports with open licences.
+   - The field repository's photographs add the craft's own blocks, materials and people. Use them beside the rest, never instead of them.
+   - Each picture shows this craft, its place or its materials, with its licence, author and source recorded. Choose the strongest picture for each slot whatever its source.
+   - Never use another craft's village or object as this craft's.
 8. **The design system** `kalavigyan-design` governs every page: phone first at 360 px, light and dark, reduced motion honoured, and keyboard and screen reader access.
 9. **No person reviews** (2026-11-28): "I want the AI itself to be able to review it and get it to the level. I do not wish to become bottleneck." A page goes live when its own review passes, both the hard gates and an independent reviewer agent comparing it with Ajrakh chapter by chapter, and CI is green. The owner may revert any page. No run presses a confirm link or changes production settings.
 10. **Brutal honesty.** Report shortfalls against Ajrakh plainly and early. Never report checks passed as quality reached. If an approach cannot reach the bar, say so before spending on it (2026-11-28).
