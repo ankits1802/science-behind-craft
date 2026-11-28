@@ -10,7 +10,7 @@ from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import Capability, can, reviews_queue
 from app.models import StagedReview, StagedReviewItem, User
 from app.research.page_revalidation import PageOwners
 from app.research.review_queue import QueueDecision
@@ -47,7 +47,9 @@ STAGED_DISCARDED = "review.staged_discarded"
 NO_BATCH = "No staged batch has the id {id}."
 NOT_OPEN = "This batch is {status}, so nothing in it can be confirmed or discarded."
 NOT_IN_BATCH = "These items are not in this batch: {ids}."
-NOT_AN_ADMIN = "Confirming staged decisions is for Admins and Master Admins."
+NOT_AN_ADMIN = (
+    "Confirming staged decisions is for Admins and Master Admins, and a Professor confirms their own."
+)
 NONE_CHOSEN = "No staged decision in this batch was chosen to confirm."
 OUTCOME_CHARS = 500
 
@@ -123,11 +125,13 @@ async def discard_batch(
 async def _open_batch(
     session: AsyncSession, batch_id: uuid.UUID, person: User, *, now: datetime
 ) -> StagedReview:
-    if not can(person, Capability.REVIEW_CONTRIBUTIONS):
+    if not reviews_queue(person):
         raise NotYourQueue(NOT_AN_ADMIN)
     batch = await session.get(StagedReview, batch_id, with_for_update=True)
     if batch is None:
         raise UnknownItem(NO_BATCH.format(id=batch_id))
+    if batch.proposerId != person.id and not can(person, Capability.REVIEW_CONTRIBUTIONS):
+        raise NotYourQueue(NOT_AN_ADMIN)
     if batch.status != OPEN:
         raise DecisionConflict(NOT_OPEN.format(status=batch.status.lower()))
     return batch

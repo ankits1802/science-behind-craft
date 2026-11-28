@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import hashlib
 import json
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
@@ -9,7 +10,9 @@ __all__ = [
     "CARRIED_FIELDS",
     "DOCUMENT_PART_SCHEMA_VERSION",
     "PART_BYTES_MAX",
+    "UNHASHED_FIELDS",
     "DocumentPart",
+    "body_hash",
     "compact_json",
     "document_parts",
     "part_body",
@@ -20,6 +23,7 @@ PART_BYTES_MAX = 1_000_000
 WRAPPER_BYTES = 64
 SHELL, SPECS, FRAGMENTS = "shell", "specs", "fragments"
 CARRIED_FIELDS = (SHELL, SPECS, FRAGMENTS)
+UNHASHED_FIELDS = frozenset({"version", "language"})
 
 
 @dataclass(frozen=True)
@@ -39,6 +43,12 @@ class DocumentPart:
 
 def compact_json(value: Any) -> str:
     return json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+
+
+def body_hash(body: Mapping[str, Any]) -> str:
+    hashed = {key: value for key, value in body.items() if key not in UNHASHED_FIELDS}
+    text = json.dumps(hashed, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def document_parts(body: Mapping[str, Any], *, most: int = PART_BYTES_MAX) -> list[DocumentPart]:

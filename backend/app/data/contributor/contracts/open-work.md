@@ -559,8 +559,9 @@ The delivery, `spec` and `units`, is required on MCP except for a `SUBJECT_LINK`
   page's pieces leave out, so every other page keeps drawing it; the same `take_off_pages` runs both
   and audits `component.removed` with the page. The row is a term of its page's stamp (the craft's,
   or the category's document terms), so the page's stored copy is rebuilt without the component,
-  and the removal drops the kept versions of that one page, as a withdrawal drops those of every
-  page it names whose copies place the component (decisions 0213 and 0219).
+  and the removal takes the component out of that one page's kept versions, as a withdrawal takes it
+  out of those of every page it names whose copies place it; only a takedown drops them (decisions
+  0213, 0219 and 0259).
 - **A borrowed component that cannot pass** is refused before it is proposed. Placing one means a
   `SUBJECT_LINK` part extending it, or a layout entry naming a library label that is not one of the
   bundle's own new components. A component is borrowed when another craft owns it or it is shared
@@ -964,7 +965,8 @@ proposal, no component of this bundle that was accepted and nothing the page dra
 (`services/page_layout_checks.layout_problem`, a picture's label aside): a component the bundle
 failed to make is never written into the page's layout, and the layout is refused with the labels
 named and the tools that make them. A whole page from an account that publishes at once is held
-instead of run. Each
+instead of run, except a Master Admin's while their `pagesUnattended` setting is on, the default
+(`services/page_holds.publishes_unattended`, decision 0259). Each
 part of a bundle of more than one part counts against its kind's hour sized for one whole page
 (`api/proposal_limits.PAGE_PART_LIMITS`: 200 facts, 100 structure items, 200 components and
 withdrawals, each kind's bucket shared with single proposals; decision 0233; none for a Professor and

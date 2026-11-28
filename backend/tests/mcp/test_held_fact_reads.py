@@ -17,18 +17,19 @@ SITE = "https://kalavigyan.example"
     ("role", "held"),
     [
         (None, HELD_LEFT_OUT),
-        ("STUDENT", HELD_LEFT_OUT),
-        ("ARTISAN", HELD_LEFT_OUT),
+        ("VISITOR", HELD_LEFT_OUT),
+        ("STUDENT", HELD_KEPT),
+        ("ARTISAN", HELD_KEPT),
         ("RESEARCHER", HELD_KEPT),
         ("PROFESSOR", HELD_KEPT),
         ("MASTER_ADMIN", HELD_KEPT),
     ],
 )
-def test_researchers_and_above_read_held_facts_to_re_source_them(role: str | None, held: str) -> None:
+def test_every_contributor_reads_held_facts_to_re_source_them(role: str | None, held: str) -> None:
     assert held_facts_for(role) == held
 
 
-async def test_get_facts_keeps_held_facts_for_a_researcher_and_leaves_them_out_for_others(
+async def test_get_facts_keeps_held_facts_for_a_contributor_and_leaves_them_out_for_a_signed_out_reader(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     seen: list[str] = []
@@ -40,7 +41,7 @@ async def test_get_facts_keeps_held_facts_for_a_researcher_and_leaves_them_out_f
     monkeypatch.setattr(mcp_read_tools.knowledge_api, "craft_facts", facts)
     call = {"jsonrpc": "2.0", "id": 1, "method": "tools/call"}
     params = {"name": "get_facts", "arguments": {"craft_slug": "Kutch-Ajrakh"}}
-    for user in (None, User(role="STUDENT"), User(role="RESEARCHER")):
+    for user in (None, User(role="VISITOR"), User(role="STUDENT")):
         context = ToolContext(session=None, index=CraftIndexStore(), site=SITE, user=user)  # type: ignore[arg-type]
         reply = await answer(call | {"params": params}, context)
         assert reply is not None and reply["result"]["isError"] is True

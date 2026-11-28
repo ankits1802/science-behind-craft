@@ -325,11 +325,11 @@ test("every export format the contract names has one label, in one order", () =>
   expect(LESSON_FORMAT_ORDER.map((format) => LESSON_FORMAT_LABEL[format])).toEqual(["Slides · PPTX", "Handout · PDF", "Web slides · HTML"]);
 });
 
-test("Saved is everyone's and Lessons only a professor's in the navigation, and addresses parse strictly", () => {
+test("Saved and Lessons are everyone's in the navigation, and addresses parse strictly", () => {
   const saved = NAV_ITEMS.find((item) => item.href === "/saved")!;
   const lessons = NAV_ITEMS.find((item) => item.href === "/lessons")!;
   expect(isNavItemVisible(saved, person("STUDENT"), false)).toBe(true);
-  expect(["STUDENT", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"].map((role) => isNavItemVisible(lessons, person(role as UserRole), false))).toEqual([false, false, true, true, true]);
+  expect(["STUDENT", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"].map((role) => isNavItemVisible(lessons, person(role as UserRole), false))).toEqual([true, true, true, true, true]);
   expect(explainerHref(EXPLAINER_ID, 1)).toBe(`/ask?explainer=${EXPLAINER_ID}&version=1`);
   expect([positiveParam("2"), positiveParam("0"), positiveParam("-1"), positiveParam("2x"), positiveParam(null)]).toEqual([2, null, null, null, null]);
 });

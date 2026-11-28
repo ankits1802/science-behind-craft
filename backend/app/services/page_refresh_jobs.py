@@ -20,7 +20,6 @@ from app.research.page_refresh import (
     CHANGED_COOLDOWN,
     DEAD_AFTER,
     EVERY,
-    EVERY_COOLDOWN,
     FAILED,
     FINISHED_PHASE,
     MCP_ORIGIN,
@@ -158,13 +157,12 @@ async def refresh_state(session: AsyncSession, viewer: User, *, now: datetime) -
     running = await _latest(session, PageRefreshJob.status == RUNNING)
     last = await _latest(session, PageRefreshJob.status != RUNNING)
     changed_at = await _last_start(session, PageRefreshJob.origin.in_(MANUAL_ORIGINS))
-    every_at = await _last_start(session, PageRefreshJob.scope == EVERY)
     return PageRefreshState(
         configured=bool((get_settings().web_revalidate_secret or "").strip()),
         running=running,
         last=last,
         next_allowed_at=cooldown_end(changed_at, CHANGED_COOLDOWN, now=now),
-        every_allowed_at=cooldown_end(every_at, EVERY_COOLDOWN, now=now),
+        every_allowed_at=cooldown_end(changed_at, CHANGED_COOLDOWN, now=now),
         may_refresh_every=is_master_admin(viewer),
     )
 
@@ -177,8 +175,6 @@ async def _refuse_early(session: AsyncSession, ask: RefreshAsk, *, now: datetime
     if ask.scope == NAMED or ask.origin not in MANUAL_ORIGINS:
         return
     await _refuse_within(session, PageRefreshJob.origin.in_(MANUAL_ORIGINS), CHANGED_COOLDOWN, now=now)
-    if ask.scope == EVERY:
-        await _refuse_within(session, PageRefreshJob.scope == EVERY, EVERY_COOLDOWN, now=now)
 
 
 async def _refuse_within(

@@ -20,7 +20,7 @@ const COPY = {
 
 const EVERY_DIALOG: ConfirmOptions = {
   title: "Refresh every page?",
-  body: "This rebuilds every stale page and stored document and refreshes every page on the site. It can run once a day.",
+  body: "This rebuilds every stale page and stored document and refreshes every page on the site. It can run again ten minutes after the last refresh.",
   confirmLabel: COPY.every
 };
 

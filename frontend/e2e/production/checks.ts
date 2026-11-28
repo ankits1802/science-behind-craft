@@ -40,7 +40,7 @@ export const GAP_COPY_PATTERNS: readonly RegExp[] = [
 export type NavExpectation = { bar: string[]; account: string[]; menu: string[]; depths: string[] };
 
 const LEARNER_BAR = ["Ask", "Crafts", "Map", "Saved"];
-const CONTRIBUTOR_TOOLS = ["Give a picture", "Propose knowledge"];
+const CONTRIBUTOR_TOOLS = ["Lessons", "Give a picture", "Propose knowledge"];
 const ACCOUNT_LINKS = ["Connect your AI", "Settings"];
 const EVERY_DEPTH = ["Basic", "Detailed", "Expert"];
 

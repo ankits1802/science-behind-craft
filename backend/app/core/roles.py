@@ -95,7 +95,7 @@ CAPABILITY_MIN_ROLE: dict[Capability, str] = {
     Capability.VIEW_USAGE: ADMIN,
     Capability.VIEW_EVALUATION: PROFESSOR,
     Capability.VIEW_AUDIT_LOG: ADMIN,
-    Capability.BUILD_LESSONS: PROFESSOR,
+    Capability.BUILD_LESSONS: STUDENT,
     Capability.HIDE_GENERATED: PROFESSOR,
     Capability.REVIEW_TESTIMONY: PROFESSOR,
     Capability.REVIEW_CONTRIBUTIONS: ADMIN,
@@ -166,6 +166,10 @@ def may_manage_target(actor: Any, target: Any) -> bool:
 
 def is_uncapped(user_or_role: Any) -> bool:
     return role_value(user_or_role) in UNCAPPED_ROLES
+
+
+def reviews_queue(user_or_role: Any) -> bool:
+    return can(user_or_role, Capability.MARK_CLAIM_LEVEL)
 
 
 def decides_own(user_or_role: Any) -> bool:

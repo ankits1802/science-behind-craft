@@ -431,7 +431,8 @@ Whatever your client draws looks like the site, whether it stays in your chat or
   be made, judge the page on the link and preview again later. The report's `bar` sets the page
   beside Kutch Ajrakh as guidance only.
 - An account whose work goes live at once gets back `held.confirm_url` instead of a report when it
-  proposes a draft or a several-part bundle. Send that link to your user and stop; they confirm it
+  proposes a draft or a several-part bundle (a Master Admin's runs at once unless they turned that
+  off in Settings). Send that link to your user and stop; they confirm it
   once while signed in. Never park a finished redesign in a preview to avoid publishing. The hold
   keeps the critique your latest preview took, so the person who confirms it sees what you judged,
   and the layout it proposes carries it to its reviewer.

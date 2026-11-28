@@ -111,6 +111,13 @@ class StagedChoice(Arguments):
         default=None, min_length=1, max_length=EDIT_FIELDS_MAX, description="An edit's fields and new values"
     )
     page: PageScopeArguments | None = Field(default=None, description="What a PAGES decision decides")
+    takedown: bool | None = Field(
+        default=None,
+        description=(
+            "true only for a legal takedown of published content: the removal also deletes every kept edition "
+            "of its pages; an ordinary removal or edit takes only the item out of kept editions"
+        ),
+    )
 
 
 class StageArguments(Arguments):

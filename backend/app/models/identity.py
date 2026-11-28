@@ -330,5 +330,6 @@ class UserPreference(Base):
     highContrast: Mapped[str] = mapped_column(String(16), nullable=False, server_default="system")
     answerLanguage: Mapped[str] = mapped_column(String(16), nullable=False, server_default="auto")
     alertDigest: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("false"))
+    pagesUnattended: Mapped[bool] = mapped_column(Boolean, nullable=False, server_default=text("true"))
     createdAt: Mapped[datetime] = created_at()
     updatedAt: Mapped[datetime] = updated_at()

@@ -25,7 +25,7 @@ PROPOSE_DESCRIPTION = (
     "any craft; kept out of AI pictures, never shown). A category takes a reaction without a stage, a term, a "
     "question or a conflict. Stage and material keys are the page's own. Every name, colour and number "
     "must be in a quote; the gates re-find every quote and grade each source. Any craft or category takes "
-    "it: one with no curated page yet gets one, started by its first approved item. It waits for review; "
+    "it: one with no curated page yet gets one when an item of it is approved. It waits for review; "
     "approval writes it into the page and its dossier, where a stage's after and why, a reaction with its "
     "formulas and an alternative become what the page's players and labs are composed from. A passing "
     "proposal completes the field task named as task_key. Names are snake_case."

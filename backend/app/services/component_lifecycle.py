@@ -20,7 +20,7 @@ from .component_library_applies import applies_on, registered_pieces
 from .component_retirers import may_retire, proposal_of
 from .open_work_subjects import CATEGORY, WorkSubject
 from .page_revalidation import claim_owners, craft_owners, merged_owners
-from .stored_document_versions import drop_kept_versions
+from .stored_document_versions import redact_kept_versions
 
 __all__ = [
     "NOT_REGISTERED",
@@ -84,7 +84,7 @@ async def withdraw_registered(
 ) -> Retired:
     piece = await live_piece(session, label, lock=True)
     retired = await take_off_pages(session, user, piece, page=None, reason=reason, now=now)
-    await drop_kept_versions(session, retired.owners, now=now, marks=(retired.label,))
+    await redact_kept_versions(session, retired.owners, marks=(retired.label,))
     return retired
 
 

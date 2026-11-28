@@ -1,4 +1,4 @@
-from app.models import PageDraft, StagedReview
+from app.models import PageDraft, StagedReview, UserPreference
 
 from .migration_scripts import migration
 
@@ -18,3 +18,9 @@ def test_the_migration_drops_the_lapse_columns_the_models_no_longer_map() -> Non
         "PageDraft_userId_expiresAt_idx",
         "StagedReview_expires_check",
     )
+
+
+def test_the_migration_adds_the_unattended_pages_preference_on_by_default() -> None:
+    column = UserPreference.__table__.c["pagesUnattended"]
+    assert (UserPreference.__tablename__, column.name) == (STEP.PREFERENCES, STEP.UNATTENDED)
+    assert column.nullable is False and str(column.server_default.arg) == "true"

@@ -84,9 +84,9 @@ def answering(outcome: Any, seen: list[Any]) -> Any:
     return answer
 
 
-def test_a_student_may_not_propose_a_component() -> None:
+def test_an_account_of_no_known_role_may_not_propose_a_component() -> None:
     session = Recorded()
-    response = client("STUDENT", session).post("/api/contributions/proposals/components", json=PROPOSAL)
+    response = client("VISITOR", session).post("/api/contributions/proposals/components", json=PROPOSAL)
     assert response.status_code == 403 and session.commits == 0
 
 

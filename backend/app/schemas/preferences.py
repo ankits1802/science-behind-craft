@@ -19,6 +19,7 @@ class PreferencesUpdate(APIModel):
     highContrast: Contrast | None = None
     answerLanguage: PreferredAnswerLanguage | None = None
     alertDigest: bool | None = None
+    pagesUnattended: bool | None = None
 
     @field_validator("highContrast", mode="before")
     @classmethod

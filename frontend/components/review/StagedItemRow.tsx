@@ -13,6 +13,7 @@ import {
   changesOf,
   decisionShown,
   filingLine,
+  isTakedown,
   ITEM_STATE_LABELS,
   kindLabel,
   outcomeLine,
@@ -20,6 +21,7 @@ import {
   refilesUnder,
   STAGED_ACTION_LABELS,
   stagedActions,
+  TAKEDOWN_LINE,
   takesPage,
   type DraftProblems,
   type StagedDraft
@@ -60,6 +62,7 @@ export function StagedItemEditor({ item, draft, problems, onChange }: EditorProp
         <span className="grid min-w-0 gap-1">
           <span className="kicker">{kindLabel(draft.kind, draft.action)}</span>
           <span className="font-reading text-body-sm text-ink-1 [overflow-wrap:anywhere]">{item.label}</span>
+          {isTakedown(item) ? <span className="font-ui text-ui text-error">{TAKEDOWN_LINE}</span> : null}
         </span>
       </label>
       <div className="grid gap-4 ps-7">
@@ -94,6 +97,7 @@ export function StagedItemResult({ item }: { item: StagedItemView }) {
       <p className="font-reading text-body-sm text-ink-1 [overflow-wrap:anywhere]">{item.label}</p>
       <StatusBadge tone={STATE_TONES[item.state]} label={ITEM_STATE_LABELS[item.state]} />
       {outcome ? <p className="max-w-measure font-ui text-ui text-ink-1">{outcome}</p> : null}
+      {isTakedown(item) ? <p className="max-w-measure font-ui text-ui text-error">{TAKEDOWN_LINE}</p> : null}
       <dl className="grid gap-x-6 gap-y-2 font-ui text-label sm:grid-cols-2">
         <ReviewTerm term="Action" value={STAGED_ACTION_LABELS[shown.action]} />
         <ReviewTerm term="Reason" value={shown.reason} />

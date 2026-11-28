@@ -154,10 +154,11 @@ test("the lesson list shows each pack and a way forward when there is none", () 
   expect(none).toContain('href="/saved"');
 });
 
-test("the lesson routes are a professor's, as the server's BUILD_LESSONS is", () => {
+test("the lesson routes are every signed-in role's, as the server's BUILD_LESSONS is", () => {
   expect(routeGuardFor("/lessons/new")?.gate).toBe("require(BUILD_LESSONS)");
   const roles: UserRole[] = ["STUDENT", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"];
-  expect(roles.map((role) => canAccessRoute(person(role), `/lessons/${PACK.id}`))).toEqual([false, false, true, true, true]);
+  expect(roles.map((role) => canAccessRoute(person(role), `/lessons/${PACK.id}`))).toEqual([true, true, true, true, true]);
+  expect(canAccessRoute(null, `/lessons/${PACK.id}`)).toBe(false);
   expect(canAccessRoute(person("STUDENT"), "/saved")).toBe(true);
 });
 

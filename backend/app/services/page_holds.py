@@ -10,7 +10,8 @@ from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, Refused
-from app.models import PageDraft, PageHold, User
+from app.core.roles import is_master_admin
+from app.models import PageDraft, PageHold, User, UserPreference
 from app.research.design_critique import DesignCritique, DrawingNote
 from app.research.page_drafts import OPEN as DRAFT_OPEN, DraftParts, part_summaries
 from app.research.page_holds import (
@@ -45,6 +46,7 @@ __all__ = [
     "discard_hold",
     "held_page",
     "hold_page",
+    "publishes_unattended",
 ]
 
 HELD_ACTION = "page.held"
@@ -119,6 +121,15 @@ def _held_critique(critique: DesignCritique | None, notes: Sequence[DrawingNote]
     if critique is None and not notes:
         return None
     return carried_critique(critique, notes).model_dump(mode="json")
+
+
+async def publishes_unattended(session: AsyncSession, user: User) -> bool:
+    if not is_master_admin(user):
+        return False
+    chosen = await session.scalar(
+        select(UserPreference.pagesUnattended).where(UserPreference.userId == user.id)
+    )
+    return chosen is not False
 
 
 async def held_page(
