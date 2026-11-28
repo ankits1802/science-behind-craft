@@ -228,12 +228,12 @@ test("the version picker shows only with two versions, with the changes and a wa
   expect(older).not.toContain('data-testid="version-changes"');
 });
 
-test("every role can save and export; lessons are offered to professors and above", () => {
+test("every role can save, export and make a lesson, and a signed-out reader sees none of it", () => {
   const ref = { explainerId: EXPLAINER_ID, version: 2 };
   const student = renderToStaticMarkup(createElement(ConfirmProvider, null, createElement(ExplainerActions, { explainer: ref, user: person("STUDENT") })));
   expect(student).toContain('data-testid="save-explainer"');
   expect(student).toContain('data-testid="explainer-export"');
-  expect(student).not.toContain('data-testid="make-lesson"');
+  expect(attribute(student, "make-lesson", "href")).toEqual([`/lessons/new?explainer=${EXPLAINER_ID}&amp;version=2`]);
   const professor = renderToStaticMarkup(createElement(ConfirmProvider, null, createElement(ExplainerActions, { explainer: ref, user: person("PROFESSOR") })));
   expect(attribute(professor, "make-lesson", "href")).toEqual([`/lessons/new?explainer=${EXPLAINER_ID}&amp;version=2`]);
   expect(renderToStaticMarkup(createElement(ExplainerActions, { explainer: ref, user: null }))).toBe("");
