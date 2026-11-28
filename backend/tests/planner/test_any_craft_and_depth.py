@@ -4,7 +4,7 @@ from app.planner.drafting import draft_plan
 from app.planner.orchestrator import ResearchPlanner
 from app.planner.plans import retrieval_plan
 from app.planner.reading import LiveSources
-from app.research.crafts import ANY_CRAFT_LINE
+from app.research.crafts import ANY_CRAFT_LINE, CraftRef
 from app.research.planning import FacetCoverage
 
 from .fakes import TWO_FACET_PLAN, FakeAdapter, FakeModel, FakeRetriever, model_for, request, scholarly
@@ -72,3 +72,16 @@ async def test_a_detailed_answer_keeps_the_hybrid_budget_and_an_expert_one_the_d
     expert = request("DEEP", depth="EXPERT")
     plan = retrieval_plan(expert, await draft_plan(model_for(), expert), OPEN, mode="DEEP")
     assert plan.max_fetches == 96
+
+
+async def test_a_comparison_plans_each_compared_craft_s_own_query_for_every_facet() -> None:
+    bagh = CraftRef(slug="Bagh-Print", name="Bagh Print", path="/crafts/Bagh-Print")
+    compared = request(compared=(bagh,), depth="DETAILED")
+    draft = await draft_plan(model_for(), compared)
+    plan = retrieval_plan(compared, draft, OPEN, mode="HYBRID")
+    texts = [query.query.text for query in plan.queries]
+    assert [text for text in texts if text.startswith("Bagh Print")] == [
+        f"Bagh Print {facet.target}" for facet in draft.facets
+    ]
+    assert not [text for text in texts if "Ajrakh" in text and "Bagh" in text]
+    assert [text for text in texts if "Ajrakh" in text]
