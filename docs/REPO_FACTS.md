@@ -120,7 +120,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Python suite | Files | Tests |
 | --- | ---: | ---: |
-| Backend, without a database | 901 | 6682 |
+| Backend, without a database | 901 | 6685 |
 | Backend, on Postgres | 248 | 1152 |
 | Tools | 37 | 306 |
 | Craft data ETL | 7 | 51 |
@@ -147,8 +147,8 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | Area | Files | Lines |
 | --- | ---: | ---: |
-| `backend/app` | 1673 | 236,532 |
-| `backend/tests` | 1337 | 175,808 |
+| `backend/app` | 1673 | 236,549 |
+| `backend/tests` | 1337 | 175,866 |
 | `backend/migrations` | 103 | 12,558 |
 | `frontend/app` | 120 | 10,469 |
 | `frontend/components` | 725 | 49,111 |

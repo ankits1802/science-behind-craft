@@ -129,6 +129,7 @@ def test_a_flickr_short_code_is_its_photo_number_in_base_58() -> None:
             "https://www.flickr.com/commons/usage/",
             "No known copyright restrictions",
         ),
+        ("Free for non-commercial use", None, "Free for non-commercial use"),
         ("CC BY-NC 2.0", None, "CC BY-NC 2.0"),
         ("CC BY-NC-SA 4.0", None, "CC BY-NC-SA 4.0"),
         ("CC BY-ND 4.0", None, "CC BY-ND 4.0"),
@@ -156,7 +157,7 @@ def test_public_domain_cc0_and_every_cc_by_licence_with_or_without_nc_and_nd_are
             None,
             "Its licence, © 2019 The Museum. All rights reserved., reserves",
         ),
-        ("Free for non-commercial use", None, "Its licence, Free for non-commercial use, is not one"),
+        ("Free for personal use", None, "Its licence, Free for personal use, is not one"),
         (
             "In copyright",
             "https://rightsstatements.org/vocab/InC/1.0/",
