@@ -134,9 +134,18 @@ never reused for that reader.
 ### Who may read a citation
 
 A citation's words (`ClaimSource.quote`) are read through `citation_access.readable_citation(acls)`,
-the one rule behind `reader_citations` (every view of a fact) and the re-reading below (decision
-0121):
+the one rule behind `reader_citations` (every view of a fact, the media claim set and a stored answer
+read publicly). It is a short quotation or a readable passage (decisions 0121 and 0260):
 
+- a short quotation (`citation_access.short_quotation`), readable by everyone: a verified quote of at
+  most `SHORT_QUOTE_MAX_CHARS` (300, the column's own bound, about one sentence or 50 words) whose
+  linked passage is not `RESTRICTED` (an unlinked one: no passage of its source is) and whose source
+  is not `RESTRICTED`. It is shown attributed to its source with its locator and link, as a
+  quotation for research and education; the passage around it, the full text and anything past the
+  bound stay with the passage's own access (`readable_passage`), so a closed page's text is never
+  served to a reader who may not read it, the open data still carries no quote's words, and a
+  restricted passage or source is never quoted;
+- otherwise the passage rule (`readable_passage`, which the re-reading below uses alone):
 - linked to a passage (`chunkId`): that passage's `acl` is one of `acls` and it is not
   `RESTRICTED`;
 - not linked and not quoted: readable, since it shows no words of its source;

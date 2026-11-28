@@ -807,8 +807,9 @@ Indexes: (`status`, `createdAt`), (`craftId`, `status`), (`userId`, `createdAt`)
    The recording date and the time locator together place every quote.
 2. **The concept.** A testimony concept of the craft (sensitivity `ATTRIBUTE_REQUIRED`, `originRef`
    `artisan-testimony`) with the contribution's `conceptType` and a name equal after NFKC, case and
-   space folding; failing that, a new one of that kind. Never an `OPEN` concept: some readers
-   (`craft_process`, `what_if_evidence`) select claims by concept without a sensitivity filter.
+   space folding; failing that, a new one of that kind. When the testimony stands as a fact (9.1),
+   the craft's own `OPEN` concept of that kind and name instead, else a new `OPEN` one with that
+   `originRef` (decision 0260), so every reader that selects by concept reads it as a fact.
 3. **The claim.** A `Claim` with:
 
    | Field | Value |
@@ -822,7 +823,7 @@ Indexes: (`status`, `createdAt`), (`craftId`, `status`), (`userId`, `createdAt`)
    | `evidenceLevel` | `PROVISIONAL`, always |
    | `levelReason` | "Artisan testimony, approved for showing <date>; not independently confirmed" |
    | `createdById`, `createdByKind` | the artisan, `USER` |
-   | `sensitivity` | `ATTRIBUTE_REQUIRED` |
+   | `sensitivity` | `ATTRIBUTE_REQUIRED`, or `OPEN` when it stands as a fact (9.1) |
 4. **The citation.** One `ClaimSource` with:
 
    | Field | Value |
@@ -941,8 +942,8 @@ Rules:
   `screens` is not empty, or while `english` is null for a quote not in English.
 - **Corroborating claims.** Each must be visible, `OPEN` and in the craft's scope, else 422 naming
   the id.
-- **Corroboration changes the display only.** The testimony claim stays `PROVISIONAL`. The fact
-  reaches answers only through the corroborating claims, which are facts with their own sources.
+- **Corroboration changes the display only.** The testimony claim stays `PROVISIONAL`. Testimony that
+  does not stand as a fact (9.1) reaches answers only through the corroborating claims.
 - **Reject.** A `reason` is required, and `OTHER` also needs a `note`.
 - **Audit.** Reviewer actions are audited (`testimony.edited`, `testimony.approved`,
   `testimony.rejected`), the detail naming the fields changed, never the texts.
@@ -950,14 +951,24 @@ Rules:
 ## 9. How approved testimony appears
 
 The rule everywhere: testimony is shown as the artisan's own words, labelled, cited to the
-conversation and credited, and never as a fact KalaVigyan states.
+conversation and credited, and as a fact only with the speaker's recorded consent.
 
-### 9.1 Never a fact
+### 9.1 A fact only with the speaker's recorded consent (decision 0260)
 
-Testimony claims have sensitivity `ATTRIBUTE_REQUIRED`, and every shared claim reader takes only
-`OPEN` claims: `claim_conditions`, `knowledge_view.claims_for` and `claims_by_id`. So no section,
-lede, expert take, follow-up, quiz, lesson, piece, saved re-check, count, catalogue entry or craft
-page fact can use testimony. The guard already exists; no new filter is written in any reader.
+Approved testimony stands as a fact when the conversation's consent stands at approval
+(`testimony_claims.consented_as_fact`): its `consentRecordId` names an `ARTISAN_RECORDING` record of
+the speaker that is not withdrawn (the recording notice says approved facts appear on KalaVigyan in
+the artisan's words, with the chosen credit, marked as their own account). Its claim and concept are
+then `OPEN`, so every shared reader (`claim_conditions`, `knowledge_view.claims_for`, `claims_by_id`,
+counts, pages and answers) reads it. It is marked as testimony wherever it shows: level
+`PROVISIONAL` with the testimony reason, predicate `artisan_testimony`, and its one citation the
+`FIELD_TESTIMONY` source ("Field testimony") credited as the speaker chose, so a speaker who chose
+not to be named is "An artisan of <craft>, <district>, <state>" and the reviewer's screens keep any
+other person's name out. Withdrawing the agreement erases every such fact, as before.
+
+Testimony without that consent keeps sensitivity `ATTRIBUTE_REQUIRED`, which every shared claim
+reader leaves out: no section, lede, expert take, follow-up, quiz, lesson, piece, saved re-check,
+count, catalogue entry or craft page fact uses it.
 
 Only `services/testimony_store.py` reads testimony. It takes:
 
