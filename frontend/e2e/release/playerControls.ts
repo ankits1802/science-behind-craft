@@ -15,8 +15,6 @@ const MOLECULE_MS = 30_000;
 const KIT_PLAYER = "figure.rp";
 const ANSWER_PLAYER = '[data-testid="reaction-player"]';
 const DIP_PLAYER = "figure.vat";
-const SHARED_DIP = '[data-component="shared/chemistry/indigo-vat-dip"]';
-const BORROWED_DIP = "the page draws the shared indigo vat dip, whose facts it does not hold";
 const CHOICE = '.seg[data-choice] button[data-v][aria-pressed="false"]';
 const EXPERIMENT = '[data-x][aria-pressed="false"]';
 const KIT_MOLECULE = ".mol[data-cid]";
@@ -176,14 +174,7 @@ async function drawnDip(page: Page): Promise<string[]> {
   return (await page.locator(DIP_PLAYER).count()) ? dipPlayer(page) : ["the document draws no dip player"];
 }
 
-async function unborrowedDip(page: Page): Promise<string[]> {
-  const borrowed = (await page.locator(SHARED_DIP).count()) ? [BORROWED_DIP] : [];
-  const own = (await page.locator(DIP_PLAYER).count()) ? await dipPlayer(page) : [];
-  return [...borrowed, ...own];
-}
-
 const DIP_DRAWN: DipCheck = { step: "Dip player", problems: drawnDip };
-export const DIP_UNBORROWED: DipCheck = { step: "No borrowed dip player", problems: unborrowedDip };
 
 export async function playerSession(watch: ControlWatch, page: Page, dip: DipCheck = DIP_DRAWN): Promise<void> {
   const reaction = await present(page, KIT_PLAYER, ANSWER_PLAYER);
