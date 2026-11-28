@@ -248,3 +248,18 @@ async def test_covered_questions_report_only_the_stored_search() -> None:
     sources = LiveSources(searchers=hybrid_sources())
     await planner(sources, retriever=retriever).research(request(), progress=progress)
     assert steps == [("SEARCHING_STORED", 2)]
+
+
+@pytest.mark.parametrize("mode", ["HYBRID", "DEEP"])
+async def test_a_crossref_work_without_an_abstract_is_read_through_its_open_copy(mode: str) -> None:
+    crossref = FakeAdapter("crossref", "T3", [C2], texts={})
+    locator = FakeLocator({"10.1000/c": OPEN_COPY})
+    fetcher = FakeFetcher({OPEN_COPY: "Alum binds alizarin to cotton in the open copy."})
+    sources = LiveSources(searchers=(crossref,), fetcher=fetcher, locator=locator)
+    pack = await planner(sources).research(request(mode))
+    (document,) = pack.documents
+    assert (
+        document.item.doi == "10.1000/c"
+        and document.text == "Alum binds alizarin to cotton in the open copy."
+    )
+    assert locator.asked == ["10.1000/c"]
