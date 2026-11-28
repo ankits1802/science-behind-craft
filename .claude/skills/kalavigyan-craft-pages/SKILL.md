@@ -68,7 +68,7 @@ component's spec, place and the sentences around it), the design skill and SYSTE
 | Reading it and taking quotes | `read_source`, which returns the text the gates will match, page by page or `around` given words, with locators; `read_source` with archive for a snapshot of a page that may vanish |
 | A quote before it is sent | `read_source` with the quote in its `quotes`: the QUOTES gate's verdict, and the nearest passage when it misses |
 | A compound's record and hazards, a plant's taxon name, a place's or craft's item | `lookup`, with kind compound or entity |
-| A photograph from KalaVigyan's own field portals | `list_field_photos` (each photo with a thumbnail and its `pictureUrl`), then place it by its label in the draft's layout (HERO for the masthead, OPENER, PLATE or FIGURE), captioned from what its thumbnail shows; the preview draws it (decision 0252), and these come before any searched picture |
+| A photograph from KalaVigyan's own field portals | `list_field_photos` (each photo with a thumbnail and its `pictureUrl`), then place it by its label in the draft's layout (HERO for the masthead, OPENER, PLATE or FIGURE), captioned from what its thumbnail shows; the preview draws it (decision 0252). They add to the searched and museum pictures, never replace them |
 | Finding open pictures | `search_sources` with kinds pictures (Commons and Openverse, open licences only, with author, credit and the site's widths), then `give_pictures` with its `page_url` |
 | A figure of a stage, a material or a section | a composed `diagram` from the figure kit (`components.md`); a player's or card's scene as a kit scene in its slot |
 | A map of the page's places, their years and moves | a declared `timeline_map` in the draft or bundle (the dataset guide, Maps of places); never a drawing |
@@ -206,8 +206,8 @@ What the Sanganeri build taught (2026-11-28):
 - **A section sentence carries nothing beyond its facts.** One sentence that added a publication date,
   a citation and a trend got the whole GEOLOGY section refused (FAITHFUL).
 - **Pictures an Admin's own client gives wait for a second reviewer**: the site will not let an
-  account decide its own contribution. Prefer the field photographs, and give searched pictures
-  only where nothing of the craft's own exists.
+  account decide its own contribution. That is no reason to drop them. Give the strong searched and
+  museum pictures anyway; the field photographs aid, they never stand in for the rest.
 - **Check the library before building**: a component that shows what a registered one already
   shows is refused, so place that one by its label instead.
 

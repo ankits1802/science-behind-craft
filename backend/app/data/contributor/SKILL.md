@@ -517,8 +517,8 @@ your text, and supplying a source counts against the hour's fact proposals.
   credited to KalaVigyan without a name, a picture from elsewhere to its author and licence. An AI image is always shown as an illustration naming its tool, never as a
   photograph, and never of a real person, place or object.
 - No account decides its own contribution: a picture your account gives waits for another reviewer,
-  even when your account reviews pictures. Place the field photographs first, and give a searched
-  picture only where nothing of the craft's own exists.
+  even when your account reviews pictures. Use field photographs beside searched and museum
+  pictures, never in their place: give every strong open picture of the craft.
 
 ## Checking pictures
 
