@@ -21,6 +21,7 @@ from app.research.coverage_chapters import field_chapter
 from app.research.craft_contributed import contributed_credit, contributed_key, contributed_url
 from app.research.image_contributions import AI_GENERATED, OPEN_LICENCE
 from app.research.image_intake_svg import SVG
+from app.research.licences import no_derivatives
 from app.research.media_refs import MediaRef
 from app.research.monograph_page import TextUnit
 from app.research.open_pictures import COMMONS, PHOTO_PREFIX, OpenSource, photo_credit
@@ -117,6 +118,7 @@ def plate_spec(
 def curated_plate(picture: IndexPicture, media: MediaRef) -> PlateSource:
     chapter, role = picture_placement(picture)
     named = ", ".join(part for part in (media.author, media.licence) if part)
+    whole = no_derivatives(media.licence, media.licence_url)
     return PlateSource(
         key=picture.key,
         chapter=chapter,
@@ -128,8 +130,9 @@ def curated_plate(picture: IndexPicture, media: MediaRef) -> PlateSource:
         caption=picture.caption,
         credit=photo_credit(media.author, media.licence, media.site),
         attribution=named or None,
-        focal=picture.focal.model_dump(mode="json") if picture.focal is not None else None,
+        focal=picture.focal.model_dump(mode="json") if picture.focal is not None and not whole else None,
         credit_url=str(media.page_url),
+        whole=whole,
     )
 
 

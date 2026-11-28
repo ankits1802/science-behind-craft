@@ -93,9 +93,11 @@ never shown; pages show only the short quote and its citation.
   CC BY-NC, CC BY-NC-SA, CC BY-ND and CC BY-NC-ND; the Government Open Data License - India
   (GODL-India) and the UK Open Government Licence (OGL); and a museum's or library's open-access
   statement on the source's own record (Flickr Commons' "no known copyright restrictions", a
-  rightsstatements.org No Copyright statement), which is shown but, granting no licence, never handed
-  on. Never "all rights reserved", terms that are not a public licence (such as "free for
-  non-commercial use"), or a picture whose page states no licence or names no author. It is credited
+  rightsstatements.org No Copyright statement) or its own non-commercial terms (the V&A's "free for
+  non-commercial use"), which is shown but, granting no open licence, never handed on. Curated
+  dossier pictures and Europe PMC figures follow the same rules. Never "all rights reserved", terms
+  that are not a public licence (such as "free for personal use"), or a picture whose page states no
+  licence or names no author. It is credited
   where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via Flickr", or "via Openverse
   from" the site that holds it), linked to its page.
 - **An NC picture is shown, never handed on.** KalaVigyan's pages and answers show it; the page's

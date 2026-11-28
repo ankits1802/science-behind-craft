@@ -160,8 +160,8 @@ NEVER_SHOWN = [
     "All rights reserved",
     "© The museum. All rights reserved.",
     "Text under CC BY 4.0; figures copyright the publisher, all rights reserved.",
-    "Free for non-commercial use",
-    "Non-commercial use only",
+    "Free for personal use",
+    "For reference only",
     "Licensed under a Creative Commons licence.",
     "publisher-specific-oa",
     ELSEVIER_TDM,
@@ -196,6 +196,9 @@ def test_an_open_licence_is_shown_and_handed_on_unless_its_address_says_otherwis
         ("No known copyright restrictions", None),
         (None, "http://rightsstatements.org/vocab/NoC-NC/1.0/"),
         ("No Copyright - United States", "https://rightsstatements.org/vocab/NoC-US/1.0/"),
+        ("Free for non-commercial use", None),
+        ("Non-commercial use only", None),
+        ("V&A terms of use", "https://www.vam.ac.uk/info/va-websites-terms-conditions"),
     ],
 )
 def test_a_museum_s_open_access_terms_are_shown_but_never_handed_on(
@@ -246,7 +249,7 @@ def test_full_text_under_non_commercial_or_no_derivatives_terms_is_public(licenc
     assert full_text(item) == "PUBLIC"
 
 
-@pytest.mark.parametrize("licence", ["All rights reserved", "Free for non-commercial use", ""])
+@pytest.mark.parametrize("licence", ["All rights reserved", "Free for personal use", ""])
 def test_full_text_under_reserved_or_unknown_terms_stays_for_researchers(licence: str) -> None:
     item = scholarly("W11", doi="10.1000/w11").model_copy(update={"licence": licence})
     assert full_text(item) == "RESEARCHER"

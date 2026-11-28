@@ -5,8 +5,9 @@ no-derivatives (ND) terms on its own pages and in its answers, and draws from NC
 picture keeps its licence and credit. An NC picture or dataset never leaves the site: a page's PDF
 and Word, the MCP tools' results and the open-data exports name and link it instead. An ND picture
 is never cropped: it is shown, copied and handed on whole. GODL-India, the UK OGL, ODC-By and ODbL
-are read as the open licences they are, and a museum's open-access statement on the source's own
-record is shown but never handed on. A picture given under the image declaration is copied into a
+are read as the open licences they are, and a museum's open-access statement or its own
+non-commercial terms (the V&A's) on the source's own record is shown but never handed on. Curated
+dossier pictures and Europe PMC figures follow the same rules. A picture given under the image declaration is copied into a
 page's PDF and Word. All rights reserved, unknown and missing terms stay refused.
 
 Date: 2026-11-28. Status: accepted (the owner, 2026-11-28: "It is non-commercial."; decisions 0013,
@@ -69,7 +70,7 @@ are in the sources and dataset references and the contributor skill.
    `copied_whole` (an open or Creative Commons licence, not NC: open or BY-ND), `redistributable`
    (open, no restriction
    in either) and `no_derivatives`. Terms that are not a public licence ("free for non-commercial
-   use", the V&A's own terms) are not read as one and stay refused.
+   use") are read as a museum's terms (item 2); others ("free for personal use") stay refused.
 2. **The open licences outside the four families, and museums' statements (audit row 18).**
    `open_licence` also reads the Government Open Data License - India (by name, "GODL-India", or its
    `data.gov.in` address), the UK Open Government Licence (by its exact name or its
@@ -80,14 +81,19 @@ are in the sources and dataset references and the contributor skill.
    copyright restrictions"; `MUSEUM_TERM_URL_PREFIXES`: Flickr's Commons usage page and the
    rightsstatements.org No Copyright statements). Such a statement grants no licence, so the picture
    is shown and never handed on (`copied_whole` asks for a Creative Commons or open licence). A
-   museum's own terms that are not open access (the V&A's) stay refused, as the audit asks the owner.
+   museum's own non-commercial terms are read the same way, as the owner's ruling that KalaVigyan is
+   non-commercial settles them (the lead, 2026-11-29): "free for non-commercial use", "non-commercial
+   use only" and the V&A's terms of use address (`vam.ac.uk/info/va-websites-terms-conditions`).
 3. **Shown wherever the site takes an open picture.** `give_pictures` by page takes NC and ND
    pictures, refuses all rights reserved by name and anything else naming its licence; the credit
    names the licence the address carries when the stated name omits a restriction ("CC BY 2.0" with
    `.../by-nd/2.0/` is CC BY-ND 2.0). Openverse is asked for the four NC and ND codes too, and an
-   answer's picture under them is `INLINE` (`images.shown_licensed`). Europe PMC figures stay
-   open-only: an NC article's full-text XML is not recorded for their tests. Curated dossier
-   pictures stay open-only: the dossier is the database's export, and Kutch Ajrakh's are crops.
+   answer's picture under them is `INLINE` (`images.shown_licensed`). Europe PMC figures take an
+   article under BY-NC, BY-NC-SA, BY-ND or BY-NC-ND as well (`europe_pmc_figures.LICENCE_NAMES`,
+   `shown_licence` on the article and its full text's licence address); where they are asked for is
+   unchanged. A curated dossier's picture is checked (`entity_rules.picture_problems`) and made
+   `INLINE` (`curation_records`) by `displayable`, and a curated ND picture drops its focal box and is
+   drawn whole (`curated_plate`); the dossier names a picture by its address, never its file.
 4. **An NC picture never leaves the site; it is named and linked.** A page's PDF and Word give it by
    its description and credit with the note `PICTURE_CLOSED`, now followed by the address its
    credit links (`PageTexts.link`). `give_pictures` returns no thumbnail for it
@@ -111,7 +117,7 @@ are in the sources and dataset references and the contributor skill.
    stays described, since paper reads rasters only. An open-licence contribution at the same
    address is judged by its licence. `PAGE_EXPORT_EDITION` 3, so no file made before is served.
 7. **NC datasets are drawn from, never handed on.** `propose_dataset` takes CC BY-NC and
-   CC BY-NC-SA datasets with `redistributable` false, refuses one claiming `redistributable` under
+   CC BY-NC-SA datasets, and a museum's non-commercial terms, with `redistributable` false, refuses one claiming `redistributable` under
    such a licence, and refuses ND, all rights reserved and unknown terms (a chart, table or layer
    drawn from data derives from it). The map layers review says "Its licence lets KalaVigyan draw
    it, and its record says whether anyone may share it". `DatasetCredit` already says such a
@@ -150,5 +156,7 @@ names this one, and the table above links the two both ways. It records the choi
 `backend/tests/db/test_picture_checks_db.py`, `backend/tests/exports/test_page_pictures.py`,
 `backend/tests/open_data/test_open_data_files.py`, `backend/tests/mcp/test_lookup_tools.py`,
 `backend/tests/mcp/test_reference_limits.py`, `backend/tests/sources/test_image_adapters.py`,
-`backend/tests/sources/test_zenodo.py`, `frontend/e2e/picture-terms-unit.spec.ts` and
+`backend/tests/sources/test_zenodo.py`, `backend/tests/sources/test_europe_pmc_figures.py`,
+`backend/tests/curation/test_curation_import_plan.py`, `backend/tests/layouts/test_generated_chapters.py`,
+`frontend/e2e/picture-terms-unit.spec.ts` and
 `frontend/e2e/monograph-placed-layout-unit.spec.ts`.

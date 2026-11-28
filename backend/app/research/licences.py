@@ -63,8 +63,14 @@ OPEN_LICENCE_URL_PREFIXES = (
     "nationalarchives.gov.uk/doc/open-government-licence/",
     "data.gov.in/government-open-data-license-india",
 )
-MUSEUM_TERM_NAMES = frozenset({"no known copyright restrictions"})
-MUSEUM_TERM_URL_PREFIXES = ("flickr.com/commons/usage/", "rightsstatements.org/vocab/noc-")
+MUSEUM_TERM_NAMES = frozenset(
+    {"no known copyright restrictions", "free for non commercial use", "non commercial use only"}
+)
+MUSEUM_TERM_URL_PREFIXES = (
+    "flickr.com/commons/usage/",
+    "rightsstatements.org/vocab/noc-",
+    "vam.ac.uk/info/va-websites-terms-conditions",
+)
 NON_COMMERCIAL, NO_DERIVATIVES, ALL_RIGHTS_RESERVED = "NC", "ND", "ALL_RIGHTS_RESERVED"
 RESTRICTIONS: Mapping[str, str] = MappingProxyType(
     {

@@ -12,9 +12,9 @@ from app.research.images import (
     ImageCandidate,
     ImageQuery,
     clipped,
-    openly_licensed,
+    shown_licensed,
 )
-from app.research.licences import open_licence
+from app.research.licences import shown_licence
 
 from ..adapter import Clock, checked_k, usable_records, utc_now
 from ..http import RatePolicy, SourceHttp
@@ -40,7 +40,15 @@ SEARCH_PAGE = 5
 OPEN_FULL_TEXT = "OPEN_ACCESS:y AND HAS_FT:y"
 YES = "Y"
 PMCID = re.compile(r"^PMC\d+$")
-LICENCE_NAMES = {"cc by": "CC BY", "cc by-sa": "CC BY-SA", "cc0": "CC0"}
+LICENCE_NAMES = {
+    "cc by": "CC BY",
+    "cc by-sa": "CC BY-SA",
+    "cc0": "CC0",
+    "cc by-nc": "CC BY-NC",
+    "cc by-nc-sa": "CC BY-NC-SA",
+    "cc by-nd": "CC BY-ND",
+    "cc by-nc-nd": "CC BY-NC-ND",
+}
 LICENCE_VERSION = re.compile(r"/(\d+(?:\.\d+)*)/?$")
 NO_FULL_TEXT_STATUSES = frozenset({404, 500})
 
@@ -126,7 +134,7 @@ class EuropePmcFiguresAdapter:
             licence_url=licence_url,
             retrieved_at=retrieved_at,
         )
-        if not openly_licensed(candidate):
+        if not shown_licensed(candidate):
             raise UnusableRecord(f"licence {named!r} is not on the open allow-list")
         return candidate
 
@@ -147,7 +155,7 @@ def _article(record: Any) -> _Article:
     if record.get("isOpenAccess") != YES or record.get("inEPMC") != YES or not PMCID.match(pmcid):
         raise UnusableRecord("no open full text in Europe PMC")
     licence = LICENCE_NAMES.get((clean_text(record.get("license")) or "").casefold())
-    if licence is None or not open_licence(licence):
+    if licence is None or not shown_licence(licence):
         raise UnusableRecord(f"licence {record.get('license')!r} is not open")
     author = _first_author(record)
     if author is None:
@@ -168,7 +176,7 @@ def _first_author(record: dict[str, Any]) -> str | None:
 def _figure_licence(licence: str, url: str | None) -> tuple[str, str | None] | None:
     if url is None:
         return licence, None
-    if not open_licence(url):
+    if not shown_licence(url):
         return None
     version = LICENCE_VERSION.search(url)
     return (f"{licence} {version.group(1)}" if version else licence), url

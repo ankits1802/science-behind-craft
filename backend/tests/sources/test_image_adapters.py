@@ -173,7 +173,7 @@ async def test_a_reserved_unknown_or_uncredited_picture_becomes_a_link_card_and_
         update={"licence": "CC BY-NC 4.0", "licence_url": "https://creativecommons.org/licenses/by-nc/4.0"}
     )
     reserved = gums.model_copy(update={"licence": "All rights reserved", "licence_url": None})
-    unknown = gums.model_copy(update={"licence": "Free for non-commercial use", "licence_url": None})
+    unknown = gums.model_copy(update={"licence": "Free for personal use", "licence_url": None})
     missing = gums.model_copy(update={"licence": None, "licence_url": None})
     uncredited = gums.model_copy(update={"author": None})
     assert media_ref_of(gums, media_id=uuid.uuid4(), source_id=None).display == "INLINE"

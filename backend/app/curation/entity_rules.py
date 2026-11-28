@@ -6,7 +6,7 @@ from difflib import get_close_matches
 
 from app.data.district_register import DistrictRegister
 from app.research.gi_registry import IMITATION_SOURCE_KINDS
-from app.research.licences import open_licence
+from app.research.licences import displayable
 from app.research.quotes import quote_occurs
 from app.research.stated_dates import states_date
 
@@ -116,9 +116,9 @@ def market_problems(dossier: Dossier) -> list[Problem]:
 
 def picture_problems(dossier: Dossier) -> list[Problem]:
     return [
-        Problem(picture.id, f"licence {picture.licence!r} is not on the open licence allow-list")
+        Problem(picture.id, f"licence {picture.licence!r} is not one KalaVigyan shows")
         for picture in dossier.pictures
-        if not (open_licence(picture.licence) or open_licence(picture.licence_url))
+        if not displayable(picture.licence, picture.licence_url)
     ]
 
 
