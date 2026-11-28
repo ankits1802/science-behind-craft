@@ -10,8 +10,9 @@ These override the skill and any brief. Each rule records when the owner set it.
 5. **Research and page agents run on Opus only** (2026-11-28).
 6. **No generated images**, except a comic, whose panels the team makes only with Gemini or ChatGPT image generation (2026-11-28).
 7. **Pictures: use every good picture there is** (2026-11-28): "Field repository was there to aid, not to be the sole bearer."
-   - Search widely: Wikimedia Commons, Flickr and Openverse under open licences; museum collections that publish open images (the Met, Cooper Hewitt, the Rijksmuseum and LACMA publish CC0; never non-commercial terms such as the V&A's or the British Museum's CC BY-NC-SA, which KalaVigyan refuses); the GI journal's own plates; government and NGO reports with open licences.
+   - Search widely: Wikimedia Commons, Flickr and Openverse under open licences; museum collections: CC0 ones (the Met, Cooper Hewitt, the Rijksmuseum, LACMA) and non-commercial ones too (the British Museum's CC BY-NC-SA, the V&A's free non-commercial use), because KalaVigyan is non-commercial (the owner, 2026-11-28); the GI journal's own plates; government and NGO reports with open licences.
    - The field repository's photographs add the craft's own blocks, materials and people. Use them beside the rest, never instead of them.
+   - Licences: public domain, CC0, CC BY, CC BY-SA and non-commercial (NC) licences are all usable, with the credit the licence asks for. A no-derivatives (ND) picture is shown whole, never cropped or altered.
    - Each picture shows this craft, its place or its materials, with its licence, author and source recorded. Choose the strongest picture for each slot whatever its source.
    - Never use another craft's village or object as this craft's.
 8. **The design system** `kalavigyan-design` governs every page: phone first at 360 px, light and dark, reduced motion honoured, and keyboard and screen reader access.
