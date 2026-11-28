@@ -5,12 +5,10 @@ from dataclasses import dataclass, replace
 
 from .dossier import Dossier
 from .limits import (
-    CATEGORY_CLAIMS_MAX,
     CATEGORY_CLAIMS_MIN,
     CATEGORY_CORE_DISCIPLINES,
     CATEGORY_SOURCES_MIN,
     CATEGORY_STRONG_SOURCES_MIN,
-    CLAIMS_MAX,
     DISCIPLINE_CLAIMS_MIN,
     FULL_CLAIMS_MIN,
     FULL_CORE_DISCIPLINES,
@@ -37,7 +35,6 @@ __all__ = [
 @dataclass(frozen=True)
 class Targets:
     claims_min: int
-    claims_max: int
     sources_min: int
     strong_sources_min: int
     core_disciplines: tuple[str, ...]
@@ -47,7 +44,6 @@ class Targets:
 
 CRAFT_TARGETS = Targets(
     claims_min=FULL_CLAIMS_MIN,
-    claims_max=CLAIMS_MAX,
     sources_min=FULL_SOURCES_MIN,
     strong_sources_min=FULL_STRONG_SOURCES_MIN,
     core_disciplines=FULL_CORE_DISCIPLINES,
@@ -59,7 +55,6 @@ SCOPE_TARGETS = {
     "FAMILY": replace(CRAFT_TARGETS, centre_kinds_without_district=FAMILY_CENTRE_KINDS),
     "CATEGORY": Targets(
         claims_min=CATEGORY_CLAIMS_MIN,
-        claims_max=CATEGORY_CLAIMS_MAX,
         sources_min=CATEGORY_SOURCES_MIN,
         strong_sources_min=CATEGORY_STRONG_SOURCES_MIN,
         core_disciplines=CATEGORY_CORE_DISCIPLINES,
@@ -70,19 +65,10 @@ SCOPE_TARGETS = {
 
 
 def coverage_problems(dossier: Dossier) -> list[Problem]:
-    found = []
-    claims_max = SCOPE_TARGETS[dossier.scope].claims_max
-    if len(dossier.claims) > claims_max:
-        found.append(
-            Problem(
-                "coverage",
-                f"{len(dossier.claims)} claims; a {dossier.scope} dossier holds at most {claims_max}",
-            )
-        )
     full = full_shortfalls(dossier)
     if dossier.coverage == "FULL":
-        return found + [Problem("coverage", f"FULL needs {shortfall}") for shortfall in full]
-    found += [Problem("coverage", f"THIN needs {shortfall}") for shortfall in thin_shortfalls(dossier)]
+        return [Problem("coverage", f"FULL needs {shortfall}") for shortfall in full]
+    found = [Problem("coverage", f"THIN needs {shortfall}") for shortfall in thin_shortfalls(dossier)]
     if not full:
         found.append(Problem("coverage", "the dossier meets every FULL target; mark it FULL"))
     return found
