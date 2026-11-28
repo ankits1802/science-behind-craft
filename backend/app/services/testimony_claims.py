@@ -18,10 +18,12 @@ from app.models import (
     Claim,
     ClaimSource,
     Concept,
+    ConsentRecord,
     Craft,
     ReviewEvent,
     Source,
 )
+from app.research.retrieval import VISIBLE_SENSITIVITY
 from app.research.testimony import SPEAKER_ROLE, Speaker, speaker, time_locator
 
 from .field_voices_credit import long_date
@@ -34,12 +36,14 @@ __all__ = [
     "ERASED_STATUS",
     "ERASED_TEXT",
     "ERASURE_ACTOR",
+    "FACT_SENSITIVITY",
     "FOUND_BY",
     "PREDICATE",
     "TESTIMONY_CONCEPT_REF",
     "TESTIMONY_SENSITIVITY",
     "ClaimWrite",
     "claim_versions",
+    "consented_as_fact",
     "contribution_locator",
     "conversation_speaker",
     "craft_display_name",
@@ -55,6 +59,8 @@ __all__ = [
 ARTISAN_ORIGIN = "ARTISAN"
 CONTRIBUTION_ORIGIN = "CONTRIBUTION"
 TESTIMONY_SENSITIVITY = "ATTRIBUTE_REQUIRED"
+FACT_SENSITIVITY = VISIBLE_SENSITIVITY
+RECORDING_CONSENT = "ARTISAN_RECORDING"
 TESTIMONY_CONCEPT_REF = "artisan-testimony"
 PREDICATE = "artisan_testimony"
 FOUND_BY = "artisan_conversation"
@@ -82,6 +88,7 @@ class ClaimWrite:
     reviewer_id: uuid.UUID
     now: datetime
     supersedes: uuid.UUID | None = None
+    sensitivity: str = TESTIMONY_SENSITIVITY
 
 
 def craft_display_name(craft: Craft) -> str:
@@ -144,16 +151,31 @@ async def ensure_source(session: AsyncSession, conversation: ArtisanConversation
     return source
 
 
-async def testimony_concept(session: AsyncSession, craft_id: uuid.UUID, kind: str, name: str) -> Concept:
-    wanted = fold_name(name)
-    candidates = await session.scalars(
-        select(Concept).where(
-            Concept.craftId == craft_id,
-            Concept.type == kind,
-            Concept.sensitivity == TESTIMONY_SENSITIVITY,
-            Concept.originRef == TESTIMONY_CONCEPT_REF,
-        )
+async def consented_as_fact(session: AsyncSession, conversation: ArtisanConversation) -> bool:
+    if conversation.consentRecordId is None:
+        return False
+    record = await session.get(ConsentRecord, conversation.consentRecordId)
+    return (
+        record is not None
+        and record.userId == conversation.userId
+        and record.kind == RECORDING_CONSENT
+        and record.withdrawnAt is None
     )
+
+
+async def testimony_concept(
+    session: AsyncSession,
+    craft_id: uuid.UUID,
+    kind: str,
+    name: str,
+    *,
+    sensitivity: str = TESTIMONY_SENSITIVITY,
+) -> Concept:
+    wanted = fold_name(name)
+    conditions = [Concept.craftId == craft_id, Concept.type == kind, Concept.sensitivity == sensitivity]
+    if sensitivity == TESTIMONY_SENSITIVITY:
+        conditions.append(Concept.originRef == TESTIMONY_CONCEPT_REF)
+    candidates = await session.scalars(select(Concept).where(*conditions).order_by(Concept.createdAt))
     for concept in candidates:
         if fold_name(concept.name) == wanted:
             return concept
@@ -161,7 +183,7 @@ async def testimony_concept(session: AsyncSession, craft_id: uuid.UUID, kind: st
         craftId=craft_id,
         type=kind,
         name=" ".join(name.split()),
-        sensitivity=TESTIMONY_SENSITIVITY,
+        sensitivity=sensitivity,
         originRef=TESTIMONY_CONCEPT_REF,
     )
     session.add(concept)
@@ -185,7 +207,7 @@ async def write_claim(session: AsyncSession, write: ClaimWrite) -> Claim:
         supersedesId=write.supersedes,
         createdById=contribution.userId,
         createdByKind="USER",
-        sensitivity=TESTIMONY_SENSITIVITY,
+        sensitivity=write.sensitivity,
         field=contribution.discipline,
     )
     session.add(claim)
@@ -255,7 +277,6 @@ async def drop_orphans(session: AsyncSession, conversation: ArtisanConversation)
         delete(Concept).where(
             Concept.craftId == conversation.craftId,
             Concept.originRef == TESTIMONY_CONCEPT_REF,
-            Concept.sensitivity == TESTIMONY_SENSITIVITY,
             ~resting,
             concept_unlinked(),
         )

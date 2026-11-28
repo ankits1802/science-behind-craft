@@ -26,7 +26,16 @@ from . import audit
 from .conversation_retention import settle_retention
 from .knowledge_view import craft_scope_of
 from .reader_profiles import held_back_name_terms
-from .testimony_claims import ClaimWrite, ensure_source, rewrite_credit, testimony_concept, write_claim
+from .testimony_claims import (
+    FACT_SENSITIVITY,
+    TESTIMONY_SENSITIVITY,
+    ClaimWrite,
+    consented_as_fact,
+    ensure_source,
+    rewrite_credit,
+    testimony_concept,
+    write_claim,
+)
 from .testimony_screens import contribution_screens, rescreen_contributions
 from .testimony_store import (
     ContributionProblems,
@@ -159,7 +168,10 @@ async def _publish(
     if conversation is None or craft is None:
         raise ContributionProblems(["the contribution's conversation or craft is gone"])
     source = await ensure_source(session, conversation, craft)
-    concept = await testimony_concept(session, craft.id, contribution.conceptType, contribution.conceptName)
+    shown = FACT_SENSITIVITY if await consented_as_fact(session, conversation) else TESTIMONY_SENSITIVITY
+    concept = await testimony_concept(
+        session, craft.id, contribution.conceptType, contribution.conceptName, sensitivity=shown
+    )
     write = ClaimWrite(
         contribution=contribution,
         concept_id=concept.id,
@@ -167,6 +179,7 @@ async def _publish(
         reviewer_id=reviewer.id,
         now=now,
         supersedes=contribution.claimId,
+        sensitivity=shown,
     )
     return await write_claim(session, write)
 
