@@ -6,8 +6,6 @@ import logging
 from collections.abc import Awaitable, Callable, Sequence
 from typing import TYPE_CHECKING
 
-from PIL import Image
-
 from app.core.errors import InvalidInput
 from app.providers.vision_calls import VisionImage
 from app.research.fetcher import PDF_MAX_DECOMPRESSED_BYTES
@@ -126,6 +124,8 @@ async def _scanned_text(reader: PdfReader, scans: ScanReader) -> str:
 
 
 def _page_pictures(reader: PdfReader, start: int, end: int) -> list[VisionImage]:
+    from PIL import Image
+
     try:
         found = (_page_picture(reader.pages[index]) for index in range(start, end))
         return [picture for picture in found if picture is not None]
