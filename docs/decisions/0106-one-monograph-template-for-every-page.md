@@ -19,6 +19,7 @@ decision 0101 build step 2's second half and item 14; builds on decision 0105.
 | The approved page's masthead, contents, margin notes, sub-rail and source groups drawn by the template (amends item 3) | [decision 0183](0183-the-shared-template-draws-the-approved-page.md) |
 | The kit plays every delivered dip player, lab and molecule on any page, as it plays Ajrakh's | [decision 0198](0198-a-craft-s-own-interactives-composed-and-played-on-every-page.md) |
 | The renderer draws every layout entry's size, margin and crop, and sets placed figures in the prose (amends item 3) | [decision 0227](0227-a-generated-page-set-as-its-layout-places-it.md) |
+| A craft with a page built by hand in its own folder is served that page at its address, not the template's | [decision 0257](0257-a-craft-s-built-page-serves-itself-reviews-itself-and-merges-itself.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
