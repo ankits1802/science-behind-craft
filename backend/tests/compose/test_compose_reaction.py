@@ -90,7 +90,7 @@ def test_a_player_with_a_reaction_too_crowded_for_a_scene_keeps_one_scene_in_lin
     ]
     assert {swatch["fill"] for swatch in swatches} == {"var(--raised)"}
     assert {swatch["stroke"] for swatch in swatches} == {"var(--ink-2)"}
-    assert len(swatches) == 4 + 3 + 3 + 9
+    assert len(swatches) == 4 + 3 + 3 + 17
     assert delivery_problems([component]) == []
 
 
