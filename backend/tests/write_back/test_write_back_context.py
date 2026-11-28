@@ -5,7 +5,6 @@ from app.research.composition import ComposedAnswer, ComposedSection, ComposedSe
 from app.research.evidence import EvidenceItem
 from app.research.evidence_pack import EvidencePack, PackedEvidence
 from app.research.sections import DISCIPLINE_TITLES
-from app.services.write_back_crafts import HELD_UNNAMED, SKIP_ABROAD
 from app.services.write_back_plan import WriteBackPlan, write_back_plan
 from app.sources.adapter import build_document
 
@@ -92,10 +91,15 @@ def test_a_khurja_study_s_chemistry_goes_to_khurja_not_to_the_family() -> None:
     assert (claim.craft_slug, claim.category_slug, claim.field) == (KHURJA.slug, None, "CHEMISTRY")
 
 
-def test_a_nigerian_study_named_by_its_title_stays_refused() -> None:
+def test_a_nigerian_study_named_by_its_title_is_kept_as_a_comparison_on_the_craft() -> None:
     plan = written(CHEMISTRY, said(f"{LIQUID}.", NIGERIA_STUDY, LIQUID))
-    assert (plan.claims, plan.held) == ((), ())
-    assert [skipped.reason for skipped in plan.skipped] == [SKIP_ABROAD.format(places="Nigerian")]
+    (claim,) = plan.claims
+    assert (plan.held, plan.skipped) == ((), ())
+    assert (claim.craft_slug, claim.held_because) == (KHURJA.slug, None)
+    assert (claim.subject.concept_type, claim.subject.concept_name) == (
+        "COMPARISON",
+        "Practice abroad: Nigerian",
+    )
 
 
 def test_a_paragraph_about_jaipur_blue_pottery_files_its_fact_under_blue_pottery() -> None:
@@ -104,16 +108,16 @@ def test_a_paragraph_about_jaipur_blue_pottery_files_its_fact_under_blue_pottery
     assert claim.craft_slug == BLUE_POTTERY.slug
 
 
-def test_a_handbook_s_glaze_chemistry_goes_to_the_family_and_its_process_sentence_is_held() -> None:
+def test_a_handbook_s_glaze_chemistry_goes_to_the_family_and_its_process_sentence_to_the_craft() -> None:
     chemistry = written(CHEMISTRY, said(f"{CELADON}.", HANDBOOK, CELADON))
     (claim,) = chemistry.claims
     assert (claim.craft_slug, claim.category_slug) == (None, MUD_FAMILY.slug)
     assert (claim.subject.concept_type, claim.subject.concept_name) == ("MECHANISM", MUD_FAMILY.name)
     assert claim.dedupe_key == family_key("iron oxide in a reducing fire gives celadon greens")
     process = written(PROCESS, said(f"{BISQUE}.", HANDBOOK, BISQUE))
-    (held,) = process.held
-    assert (process.claims, process.sentence_keys) == ((), (None,))
-    assert (held.craft_slug, held.held_because, held.field) == (KHURJA.slug, HELD_UNNAMED, "PROCESS")
+    (filed,) = process.claims
+    assert process.held == ()
+    assert (filed.craft_slug, filed.held_because, filed.field) == (KHURJA.slug, None, "PROCESS")
 
 
 def test_a_held_sentence_and_the_same_sentence_filed_are_one_filed_fact() -> None:

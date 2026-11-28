@@ -7,7 +7,6 @@ from app.research.composition import ComposedAnswer, ComposedSection, ComposedSe
 from app.research.evidence_pack import EvidencePack, PackedEvidence
 from app.research.planning import Facet, FacetCoverage
 from app.research.sections import DISCIPLINE_TITLES
-from app.services.write_back_crafts import SKIP_ABROAD, SKIP_SEVERAL_CRAFTS
 from app.services.write_back_names import CraftNames
 from app.services.write_back_plan import section_discipline, write_back_plan
 from app.sources.adapter import build_document
@@ -125,7 +124,7 @@ def test_a_sentence_naming_a_compared_craft_is_filed_under_that_craft() -> None:
     assert alone.craft_slug == BAGH.slug
 
 
-def test_a_sentence_naming_two_compared_crafts_or_whose_passage_names_both_is_skipped() -> None:
+def test_a_sentence_naming_two_compared_crafts_or_whose_passage_names_both_goes_to_their_family() -> None:
     both = said(
         "Ajrakh and Bagh printers both mordant the cloth with alum.",
         BAGH_ITEM.id,
@@ -137,8 +136,10 @@ def test_a_sentence_naming_two_compared_crafts_or_whose_passage_names_both_is_sk
         "printers mordant the cloth with alum before the madder bath",
     )
     plan = written(bagh_pack(), under("Materials", both, plain), names_for(AJRAKH, (BAGH,)))
-    assert [skipped.reason for skipped in plan.skipped] == [SKIP_SEVERAL_CRAFTS, SKIP_SEVERAL_CRAFTS]
-    assert (plan.claims, plan.held) == ((), ())
+    assert (plan.skipped, plan.held) == ((), ())
+    assert [(claim.craft_slug, claim.category_slug) for claim in plan.claims] == [
+        (None, TEXTILE_FAMILY.slug)
+    ] * 2
 
 
 def test_in_a_comparison_material_science_naming_nothing_goes_to_the_shared_family() -> None:
@@ -167,15 +168,16 @@ def test_the_same_general_sentence_is_one_fact_per_family() -> None:
     assert textiles.dedupe_key != clay.dedupe_key
 
 
-def test_a_sentence_about_a_place_abroad_is_skipped_with_the_reason() -> None:
+def test_a_sentence_about_practice_abroad_is_kept_as_a_comparison_on_the_craft() -> None:
     sentence = said(
         "In Persian practice, mordant baths held 8 g/L alum and were heated to 60 °C.",
         ABSTRACT_ITEM.id,
         FIGURE_QUOTE,
     )
     plan = written(pack(), under("Materials", sentence))
-    assert plan.claims == ()
-    assert [skipped.reason for skipped in plan.skipped] == [SKIP_ABROAD.format(places="Persian")]
+    (claim,) = plan.claims
+    assert (claim.craft_slug, claim.subject.concept_type) == (AJRAKH.slug, "COMPARISON")
+    assert claim.subject.concept_name == "Practice abroad: Persian"
 
 
 def test_names_for_another_craft_than_the_research_s_are_refused() -> None:

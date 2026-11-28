@@ -18,7 +18,14 @@ from app.research.vocabulary import CONCEPT_TYPE_DISCIPLINES
 from app.research.write_back import ClaimWriteBack, FoundBy, WriteBackCitation, WriteBackSubject
 
 from .curation_keys import DISCIPLINE_CONCEPT_TYPES
-from .write_back_crafts import CraftFiling, FilingTexts, craft_filing, researched_craft
+from .write_back_crafts import (
+    ABROAD_CONCEPT,
+    COMPARISON_CONCEPT_TYPE,
+    CraftFiling,
+    FilingTexts,
+    craft_filing,
+    researched_craft,
+)
 from .write_back_names import CraftNames
 from .write_back_passages import passage_around
 
@@ -215,6 +222,10 @@ def _filing_texts(sentence: ComposedSentence, cited: list[str], context: _Contex
 
 
 def _filed(filing: _Filing, craft: CraftFiling) -> _Filing:
+    if craft.abroad:
+        name = ABROAD_CONCEPT.format(places=", ".join(craft.abroad))
+        compared = WriteBackSubject(concept_type=COMPARISON_CONCEPT_TYPE, concept_name=name)
+        return replace(filing, craft_slug=craft.slug, subject=compared)
     if craft.family is None or filing.field is None:
         return replace(filing, craft_slug=craft.slug, held=craft.held)
     subject = WriteBackSubject(

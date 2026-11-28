@@ -1,6 +1,6 @@
 from app.data.english_words import load_english_words
 from app.services.craft_index import AliasRecord, CraftRecord, build_index
-from app.services.write_back_crafts import HELD_UNNAMED, CraftFiling, FilingTexts, craft_filing
+from app.services.write_back_crafts import CraftFiling, FilingTexts, craft_filing
 from app.services.write_back_names import craft_names
 
 from ..research.fixtures import AJRAKH
@@ -43,8 +43,8 @@ def filed(sentence: str, *, field: str) -> CraftFiling:
 
 
 def test_clay_facts_whose_source_says_slip_casting_are_not_filed_under_metal_casting() -> None:
-    assert filed(MIXERS, field="PROCESS") == CraftFiling(KHURJA.slug, held=HELD_UNNAMED)
-    assert filed(POLYMER, field="PROCESS") == CraftFiling(KHURJA.slug, held=HELD_UNNAMED)
+    assert filed(MIXERS, field="PROCESS") == CraftFiling(KHURJA.slug)
+    assert filed(POLYMER, field="PROCESS") == CraftFiling(KHURJA.slug)
     assert filed(PORCELAIN, field="CHEMISTRY") == CraftFiling(None, family=MUD_FAMILY)
 
 
@@ -68,9 +68,7 @@ def test_the_researched_craft_is_not_named_by_an_ordinary_english_word_of_its_ow
     assert casting.researched(["Metal casting uses lost wax."]) == [METAL_CASTING]
     assert casting.researched(["Cast metal bells ring true."]) == [METAL_CASTING]
     texts = FilingTexts("The vase was made by slip casting.", titles=(TITLE,))
-    assert craft_filing(texts, field="PROCESS", names=casting) == CraftFiling(
-        METAL_CASTING.slug, held=HELD_UNNAMED
-    )
+    assert craft_filing(texts, field="PROCESS", names=casting) == CraftFiling(METAL_CASTING.slug)
 
 
 def test_the_researched_craft_keeps_its_distinctive_one_word_names() -> None:

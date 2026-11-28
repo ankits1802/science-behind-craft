@@ -16,7 +16,7 @@ from app.research.sections import DISCIPLINE_TITLES
 from app.services.craft_resolver import CraftIndexStore
 from app.services.research_write_back import StoredResearch, sentence_claim_ids, store_live_research
 from app.services.review_queue_fact_views import fact_items
-from app.services.write_back_crafts import HELD_UNNAMED
+from app.services.write_back_crafts import HELD_OTHER_PLACE
 from app.services.write_back_gates import research_placement
 from app.sources.adapter import build_document
 
@@ -37,6 +37,14 @@ NOTES = evidence_item(
     quotes=[],
 )
 NOTES_TEXT = f"{AGED} before it is wedged. {LAKE} on the fibre."
+KUTCH_NOTES = evidence_item(
+    id="openalex:kutch-notes",
+    url="https://held.example.org/kutch-notes",
+    doi=None,
+    title="Notes on firing in Kutch",
+    quotes=[],
+)
+HELD_REASON = HELD_OTHER_PLACE.format(places="kutch")
 ZELVAR_NOTES = evidence_item(
     id="openalex:zelvar-notes",
     url="https://held.example.org/zelvar-notes",
@@ -105,11 +113,27 @@ async def written(
     )
 
 
-async def test_a_sentence_naming_no_craft_is_held_hidden_for_a_reviewer_under_the_craft_researched(
+def kutch_said() -> tuple[ComposedAnswer, EvidencePack]:
+    return under("PROCESS", f"{AGED}.", AGED, ref=KUTCH_NOTES.id), notes_pack(ZELVAR, KUTCH_NOTES)
+
+
+async def test_a_sentence_naming_no_craft_is_filed_under_the_craft_researched_at_the_switch_s_status(
     session: AsyncSession,
 ) -> None:
-    composed = under("PROCESS", f"{AGED}.", AGED)
-    stored = await written(session, ZELVAR, composed)
+    stored = await written(session, ZELVAR, under("PROCESS", f"{AGED}.", AGED))
+    assert stored.held == ()
+    (result,) = stored.results
+    claim = await session.get(Claim, result.claim_id)
+    assert claim is not None and claim.status == (await research_placement(session)).status
+    concept = await session.get(Concept, claim.subjectId)
+    assert concept.craftId == CRAFT
+
+
+async def test_a_sentence_whose_source_names_another_place_and_no_craft_is_held_for_a_reviewer(
+    session: AsyncSession,
+) -> None:
+    composed, pack = kutch_said()
+    stored = await written(session, ZELVAR, composed, pack)
     assert stored.results == ()
     (held,) = stored.held
     assert held.claim_id == expected_claim_id(AGED.casefold(), field="PROCESS") and held.created
@@ -123,10 +147,10 @@ async def test_a_sentence_naming_no_craft_is_held_hidden_for_a_reviewer_under_th
     assert {"QUOTES", "SOURCE", "DUPLICATE"} <= gates
     (event,) = (await session.scalars(select(ReviewEvent).where(ReviewEvent.claimId == claim.id))).all()
     assert (event.systemActor, event.toStatus) == ("live_research_held", "DRAFT")
-    assert f"held for a reviewer: it {HELD_UNNAMED}; approving files it under {ZELVAR.slug}" in event.note
+    assert f"held for a reviewer: it {HELD_REASON}; approving files it under {ZELVAR.slug}" in event.note
     assert sentence_claim_ids(composed, stored) == ((),)
     (shown,) = await fact_items(session, [claim.id])
-    assert shown.item.fact.held == HeldWriteBack(reason=HELD_UNNAMED, suggested_craft=ZELVAR.slug)
+    assert shown.item.fact.held == HeldWriteBack(reason=HELD_REASON, suggested_craft=ZELVAR.slug)
 
 
 async def test_the_same_general_sentence_is_one_fact_per_family_compared_with_its_own_family(
@@ -153,7 +177,7 @@ async def test_the_same_general_sentence_is_one_fact_per_family_compared_with_it
 async def test_a_held_sentence_filed_again_under_its_craft_leaves_the_hold_at_the_switch_s_status(
     session: AsyncSession,
 ) -> None:
-    (held,) = (await written(session, ZELVAR, under("PROCESS", f"{AGED}.", AGED))).held
+    (held,) = (await written(session, ZELVAR, *kutch_said())).held
     again = await written(
         session,
         ZELVAR,
@@ -179,7 +203,7 @@ async def test_a_held_sentence_filed_again_under_its_craft_leaves_the_hold_at_th
 async def test_a_held_sentence_released_live_is_flagged_with_the_fact_it_differs_from(
     session: AsyncSession,
 ) -> None:
-    (held,) = (await written(session, ZELVAR, under("PROCESS", f"{AGED}.", AGED))).held
+    (held,) = (await written(session, ZELVAR, *kutch_said())).held
     await judged_differing(session, held.claim_id)
     await written(
         session,
