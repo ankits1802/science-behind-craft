@@ -33,7 +33,7 @@ __all__ = [
 
 PAGE_EXPORT_OWNER = uuid.UUID(int=1)
 PAGE_EXPORT_WHAT = "Export"
-PAGE_EXPORT_EDITION = 2
+PAGE_EXPORT_EDITION = 3
 PAGE_EXPORT_BUILDS_AT_ONCE = 2
 PAGE_ENTITIES: Mapping[str, str] = MappingProxyType(
     {"craft": "Craft-Page", "family": "Family-Page", "category": "Category-Page"}

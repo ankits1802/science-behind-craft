@@ -2,12 +2,14 @@ from __future__ import annotations
 
 from collections import Counter
 
+from app.curation.entity_rules import picture_problems
 from app.models import enums as e
 from app.services.curation_keys import DISCIPLINE_CONCEPT_TYPES, curated_id
+from app.services.curation_records import media_rows
 from app.services.curation_rows import claim_source_id
 from app.services.term_glossary import term_id
 
-from .import_support import AJRAKH, expected_id, plan_of, raw
+from .import_support import AJRAKH, checked, expected_id, plan_of, raw
 
 KACHCHH = 449
 BARMER = 90
@@ -144,6 +146,25 @@ def test_pictures_are_inline_under_their_open_licence() -> None:
     assert {row["display"] for row in media} == {"INLINE"}
     assert {row["provider"] for row in media} == {"curation"}
     assert len(plan.part("mediaClaims")) == 9
+
+
+def test_a_curated_nc_picture_is_shown_inline_and_a_reserved_one_is_refused_and_carded() -> None:
+    dossier = checked(AJRAKH).dossier
+    assert dossier is not None
+    first = dossier.pictures[0]
+    terms = {
+        "licence": "CC BY-NC-SA 4.0",
+        "licence_url": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    }
+    shown = dossier.model_copy(update={"pictures": [first.model_copy(update=terms)]})
+    reserved = first.model_copy(update={"licence": "All rights reserved", "licence_url": None})
+    refused = dossier.model_copy(update={"pictures": [reserved]})
+    assert picture_problems(shown) == []
+    assert [row["display"] for row in media_rows(shown)] == ["INLINE"]
+    assert [problem.message for problem in picture_problems(refused)] == [
+        "licence 'All rights reserved' is not one KalaVigyan shows"
+    ]
+    assert [row["display"] for row in media_rows(refused)] == ["LINK_CARD"]
 
 
 def test_glossary_spellings_become_label_and_aliases() -> None:

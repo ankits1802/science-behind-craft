@@ -17,7 +17,7 @@ from .dataset_workbooks import (
     workbook_lines,
 )
 from .datasets import DATASET_CODE_PATTERN, DOI_PATTERN, SHA256_PATTERN
-from .licences import open_licence
+from .licences import displayable, no_derivatives, redistributable
 from .map_layer_proposals import LAYER_TYPES, MapLayerPlan, layer_problems
 
 __all__ = [
@@ -104,13 +104,17 @@ class TableRefused(ValueError):
 
 def record_problems(proposal: DatasetProposal) -> list[str]:
     problems = []
-    if not (open_licence(proposal.licence) or open_licence(proposal.licence_url)):
+    terms = (proposal.licence, proposal.licence_url)
+    if not displayable(*terms) or no_derivatives(*terms):
         problems.append(
-            f"the licence {proposal.licence!r} is not one the gates read as open: give a public-domain, CC0, "
-            "PDDL, CC BY or CC BY-SA licence with its address"
+            f"the licence {proposal.licence!r} is not one KalaVigyan can draw from: give a public-domain, CC0, "
+            "PDDL, CC BY, CC BY-SA, CC BY-NC or CC BY-NC-SA licence with its address"
         )
-    if not proposal.redistributable:
-        problems.append("a contributed dataset is one its licence lets anyone redistribute")
+    elif proposal.redistributable and not redistributable(*terms):
+        problems.append(
+            "redistributable is true only under a licence that lets anyone share the values; a non-commercial "
+            "dataset is drawn on KalaVigyan's pages and kept out of its downloads and exports"
+        )
     if proposal.doi is not None and proposal.doi not in proposal.citation:
         problems.append(f"the citation names its DOI {proposal.doi}")
     if proposal.layer is not None:

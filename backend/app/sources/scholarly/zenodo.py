@@ -6,7 +6,7 @@ from typing import Any
 
 from app.core.errors import ExternalFailure, InvalidInput
 from app.research.evidence import EvidenceItem, OpenAccessLocation, SearchQuery, SourceDocument
-from app.research.licences import open_licence
+from app.research.licences import shown_licence
 
 from ..adapter import Clock, HttpSourceAdapter, build_document, utc_now
 from ..http import SourceHttp
@@ -106,7 +106,7 @@ class ZenodoLocator:
         if metadata.get("access_right") != OPEN_ACCESS_RIGHT:
             return OpenAccessLocation(doi=checked, status="CLOSED", checked_at=self.clock())
         licence = _licence(metadata)
-        pdf_url = _readable_file(record) if open_licence(licence) else None
+        pdf_url = _readable_file(record) if shown_licence(licence) else None
         return OpenAccessLocation(
             doi=checked,
             status="GREEN",

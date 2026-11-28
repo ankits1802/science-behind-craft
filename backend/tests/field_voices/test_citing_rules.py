@@ -218,5 +218,5 @@ def test_a_credited_field_photograph_is_shown_inline_without_an_open_licence() -
     assert MediaRef.model_validate(media()).licence is None
     with pytest.raises(ValidationError, match="credit"):
         MediaRef.model_validate(media(credit=None))
-    with pytest.raises(ValidationError, match="open licence"):
+    with pytest.raises(ValidationError, match="licence that lets it be shown"):
         MediaRef.model_validate(media(provider="openverse"))

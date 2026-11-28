@@ -25,6 +25,7 @@ keys an interface words file holds gain `export.*`). The contracts are
 | The open licences | [decision 0192](0192-open-licence-pictures-placed-by-their-page.md) |
 | The phone budget the page's JavaScript is held to | [decision 0205](0205-a-page-measured-on-a-slowed-phone-held-to-its-budget-and-heavy-kinds-loaded-near.md) |
 | A page file made while a picture was unread used again for its hour, each picture given its own time, and a caller's builds counted (amends item 2) | [decision 0214](0214-a-page-export-filed-once-built-in-its-own-slots-at-a-caller-s-pace-and-its-rebuild-queued.md) |
+| An NC picture named and linked in the file; an ND one and a declared contribution copied (amends item 2, audit row 44) | [decision 0258](0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

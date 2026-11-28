@@ -218,9 +218,9 @@ for them before any search of your own.
   registry, reference work and web route that `sources.md` lists under Where to look, merged and
   ranked. Each result has its grade, whether KalaVigyan holds it already, its licence and whether
   that licence is open, an open-access copy where Unpaywall knows one, and its DOI or address.
-  `kinds` narrows the search to `scholarly`, `reference` or `web`, or adds `pictures`: open-licence
-  pictures on Wikimedia Commons and Openverse with their author, licence, credit line, size and
-  the widths the site draws. Give one to the page with `give_pictures` by its `page_url` (slot
+  `kinds` narrows the search to `scholarly`, `reference` or `web`, or adds `pictures`: pictures on
+  Wikimedia Commons and Openverse under licences the site shows, with their author, licence, credit
+  line, size and the widths the site draws; an NC one is named by its page, without its file. Give one to the page with `give_pictures` by its `page_url` (slot
   `MASTHEAD` for the opening picture), then name its `contribution_id` in the draft's `pictures`:
   the preview draws it, credited to its author, and it is never given as one's own.
 - `read_source` with a result's `url` or `doi`: the text exactly as the gates will fetch and match
@@ -501,9 +501,13 @@ your text, and supplying a source counts against the hour's fact proposals.
 - A picture from elsewhere, one `search_sources` found or any Wikimedia Commons, Openverse or Flickr
   page, comes as `page_url` with its facts, a caption you write from them, its alt text and its
   place: `slot` `MASTHEAD` for the top of the page, `stage_id` for a stage, nothing for a chapter's
-  plate. It needs no declaration: the server reads its licence and author itself, takes only public
-  domain, CC0, CC BY and CC BY-SA, and says why it refuses one. Open the thumbnail each accepted
-  picture returns before you place it, then lay it out in your draft by its `plate` label. A picture an answer finds by search must name the craft, its places or its family's world in its title. Pictures you give through `give_pictures` are never refused by that rule, so give the craft's own pictures, captioned by what they show.
+  plate. It needs no declaration: the server reads its licence and author itself, takes public
+  domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and CC BY of any version with
+  SA, NC or ND terms (KalaVigyan is non-commercial), never all rights reserved or unknown terms, and
+  says why it refuses one. An NC picture is shown on the
+  page but never handed on, so it comes back named, with no thumbnail; an ND one is never cropped,
+  whatever the layout asks (`sources.md`, Licences). Open the thumbnail each other accepted picture
+  returns before you place it, then lay it out in your draft by its `plate` label. A picture an answer finds by search must name the craft, its places or its family's world in its title. Pictures you give through `give_pictures` are never refused by that rule, so give the craft's own pictures, captioned by what they show.
 - `list_field_photos` lists a craft's field photographs from KalaVigyan's portals that its page
   already shows, never an artisan's identity photograph, each with its label, caption, credit and
   `pictureUrl`, and shows each as a thumbnail captioned with its label: look at it, caption it from

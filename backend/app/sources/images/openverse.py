@@ -10,7 +10,7 @@ from app.research.images import (
     ImageCandidate,
     ImageQuery,
     clipped,
-    openly_licensed,
+    shown_licensed,
 )
 from app.research.open_pictures import OPENVERSE, OpenPictureRecord
 
@@ -30,7 +30,16 @@ __all__ = [
 OPENVERSE_ENDPOINT = "https://api.openverse.org/v1/images/"
 OPENVERSE_RATE = RatePolicy(min_interval=1.0)
 OPENVERSE_PAGE_MAX = 20
-OPENVERSE_LICENCES = {"by": "CC BY", "by-sa": "CC BY-SA", "cc0": "CC0", "pdm": "Public Domain Mark"}
+OPENVERSE_LICENCES = {
+    "by": "CC BY",
+    "by-sa": "CC BY-SA",
+    "cc0": "CC0",
+    "pdm": "Public Domain Mark",
+    "by-nc": "CC BY-NC",
+    "by-nc-sa": "CC BY-NC-SA",
+    "by-nd": "CC BY-ND",
+    "by-nc-nd": "CC BY-NC-ND",
+}
 SOURCE_SITES = {"wikimedia": "Wikimedia Commons", "flickr": "Flickr"}
 WWW = "www."
 NOT_FOUND = "not_found"
@@ -93,8 +102,8 @@ class OpenverseAdapter:
             licence_url=https_or_none(record.get("license_url")),
             retrieved_at=retrieved_at,
         )
-        if not openly_licensed(candidate):
-            raise UnusableRecord(f"licence {licence!r} is not on the open allow-list")
+        if not shown_licensed(candidate):
+            raise UnusableRecord(f"licence {licence!r} is not one KalaVigyan shows")
         return candidate
 
     async def picture(self, identifier: str) -> OpenPictureRecord:
@@ -157,7 +166,7 @@ def _results(payload: Any) -> list[Any]:
 def _licence(record: dict[str, Any]) -> str:
     code = record.get("license")
     if code not in OPENVERSE_LICENCES:
-        raise UnusableRecord(f"licence {code!r} is not open")
+        raise UnusableRecord(f"licence {code!r} is not one KalaVigyan shows")
     version = clean_text(record.get("license_version"))
     name = OPENVERSE_LICENCES[code]
     return f"{name} {version}" if version else name

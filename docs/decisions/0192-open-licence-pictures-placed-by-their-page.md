@@ -24,6 +24,7 @@ reference and the page checklist (rules 2, 7 and 14).
 | The formats, the screens and pictures from the chat | [decision 0109](0109-image-formats-and-screens.md) |
 | Room for the page-quality tools | [decision 0191](0191-room-for-the-page-quality-tools.md) |
 | Open licences and how they are read | [decision 0013](0013-review-fixes-quotes-licences-scope.md), [decision 0139](0139-sources-and-providers-reach-outside-services-once.md) |
+| NC and ND pictures, GODL-India, the UK OGL and museums' open-access statements taken; an NC one never handed on, an ND one never cropped (amends item 3, audit row 18) | [decision 0258](0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

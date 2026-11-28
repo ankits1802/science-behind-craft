@@ -214,15 +214,17 @@ def test_a_ladder_climbs_by_ordinal_and_states_conditions_as_quoted() -> None:
         ProcessLadderBlock.model_validate(relevelled)
 
 
-def test_inline_images_need_an_open_licence_and_their_author() -> None:
+def test_inline_images_need_a_licence_the_site_shows_and_their_author() -> None:
     images = block(document(), "s1.b2")
     inline, card = images["items"][0]["media"], images["items"][1]["media"]
     assert MediaRef.model_validate(card).display == "LINK_CARD"
-    with pytest.raises(ValidationError, match="open licence"):
+    nc = {"licence": "CC BY-NC-SA 4.0", "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"}
+    assert MediaRef.model_validate({**inline, **nc}).display == "INLINE"
+    with pytest.raises(ValidationError, match="licence that lets it be shown"):
         MediaRef.model_validate({**inline, "licence": "All rights reserved", "licenceUrl": None})
     with pytest.raises(ValidationError, match="with its author"):
         MediaRef.model_validate({**inline, "author": None})
-    with pytest.raises(ValidationError, match="open licence"):
+    with pytest.raises(ValidationError, match="licence that lets it be shown"):
         MediaRef.model_validate({**card, "display": "INLINE", "author": "V&A"})
     with pytest.raises(ValidationError, match="width and height"):
         MediaRef.model_validate({**inline, "height": None})

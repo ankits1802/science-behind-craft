@@ -12,6 +12,7 @@ Date: 2026-11-18. Status: accepted.
 | The review that fixed it | [0070 Phase D review fixes](0070-phase-d-review-fixes.md) |
 | What amended it | [0153 Rivers are named from Wikidata then OpenStreetMap, groundwater comes from the India data portal, a region place shows its headline values, and the geo ETL fails every gap it can see](0153-rivers-named-groundwater-loaded-and-region-values-chosen.md): groundwater from the India data portal |
 | What amended it | [decision 0180](0180-places-abroad-yearly-series-picture-levels-figures-and-kin-crafts.md): the screen folds a yearly series into one row with a sparkline |
+| A non-commercial licence, such as Berkeley Earth's, no longer rules a dataset out (amends item 2) | [decision 0258](0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

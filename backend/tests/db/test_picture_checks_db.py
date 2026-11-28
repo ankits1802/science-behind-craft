@@ -82,6 +82,7 @@ async def linked(
     claim: uuid.UUID = FACT,
     relevance: str = "TEXT",
     image_url: str | None = None,
+    licence: str = "CC BY-SA 4.0",
 ) -> uuid.UUID:
     image = image_url or f"{THUMBS}4/40/{name}.jpg/960px-{name}.jpg"
     page = f"https://commons.wikimedia.org/wiki/File:{name}.jpg"
@@ -98,8 +99,8 @@ async def linked(
         alt=f"An indigo vat, {name}",
         author="A. Photographer",
         site="commons.wikimedia.org",
-        credit="A. Photographer, CC BY-SA 4.0",
-        licence="CC BY-SA 4.0",
+        credit=f"A. Photographer, {licence}",
+        licence=licence,
         licence_url=None,
         source_id=None,
         retrieved_at=NOW,
@@ -197,6 +198,21 @@ async def test_a_picture_that_cannot_be_fetched_is_skipped_and_never_reserved(se
     assert (kept in shown, gone in shown, batch.skipped) == (True, False, 1)
     reserved = await session.scalar(select(TaskReservation).where(TaskReservation.taskKey == check_key(gone)))
     assert reserved is None
+
+
+async def test_an_nc_picture_is_checked_by_its_page_and_never_fetched_for_another_client(
+    session: AsyncSession,
+) -> None:
+    people = await people_in(session)
+    named = await linked(session, "Shared", licence="CC BY-NC-SA 4.0")
+    open_one = await linked(session, "Open")
+    pictures = Pictures()
+    batch = await take_batch(session, people.researcher, take=5, source=pictures, now=NOW)
+    shown = {each.item.link_id: each for each in batch.shown}
+    assert shown[named].picture is None and shown[open_one].picture is not None
+    assert shown[named].item.page_url == "https://commons.wikimedia.org/wiki/File:Shared.jpg"
+    assert not any("Shared" in asked for asked in pictures.asked) and batch.skipped == 0
+    assert check_key(named) in await held_keys(session, people.researcher)
 
 
 async def test_a_refusal_hides_the_link_at_once_and_leaves_the_picture_s_other_links(

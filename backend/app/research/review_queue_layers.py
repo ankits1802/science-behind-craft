@@ -6,7 +6,7 @@ from .map_layer_proposals import MapLayerPlan
 
 __all__ = ["LayerBounds", "LayerReview", "layer_checks"]
 
-LICENCE_CHECK = "Its licence is open and lets anyone redistribute the data"
+LICENCE_CHECK = "Its licence lets KalaVigyan draw it, and its record says whether anyone may share it"
 CRS_CHECK = "It is in WGS 84 longitude and latitude (EPSG:4326)"
 FRAME_CHECK = "Every coordinate lies inside India's frame, at the precision the map keeps"
 VALUE_CHECK = "Every feature gives its {property} as a number, or null where it has no reading"

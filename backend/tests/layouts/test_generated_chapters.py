@@ -10,7 +10,7 @@ from app.services.monograph_generated_parts import StoredSection
 from app.services.monograph_generated_pictures import curated_plate
 from app.services.monograph_generated_units import SubjectRecord, chapter_heading
 
-from .generated_parts import ALUM, BAGH, RECORD, generated, media
+from .generated_parts import ALUM, BAGH, FOCAL, RECORD, generated, media
 from .pictures import picture
 
 
@@ -77,3 +77,16 @@ def test_a_picture_plate_carries_every_field_of_its_spec_and_one_off_the_picture
     rebuilt = assembled_document(with_elsewhere, Drawings(root=tmp_path))
     assert rebuilt is not None
     assert "bagh-print/pictures/i05" not in {component.label for component in rebuilt.content.components}
+
+
+def test_a_curated_nd_picture_drops_its_focal_box_and_is_drawn_whole_and_any_other_keeps_it() -> None:
+    nd = media("I06").model_copy(
+        update={
+            "licence": "CC BY-NC-ND 4.0",
+            "licence_url": "https://creativecommons.org/licenses/by-nc-nd/4.0/",
+        }
+    )
+    whole = curated_plate(picture("I06", role="PLATE", chapter="made", focal=FOCAL), nd)
+    assert (whole.whole, whole.focal) == (True, None)
+    framed = curated_plate(picture("I07", role="PLATE", chapter="made", focal=FOCAL), media("I07"))
+    assert (framed.whole, framed.focal) == (False, FOCAL)

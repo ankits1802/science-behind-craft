@@ -8,7 +8,7 @@ from app.core.errors import InvalidInput
 from app.curation.dossier import Dossier
 from app.curation.records import Picture, Term as DossierTerm
 from app.data.district_register import DistrictCodes
-from app.research.licences import open_licence
+from app.research.licences import displayable
 from app.research.media_refs import MediaRef
 from app.research.subject_keys import term_key
 from app.research.terms import TERM_LABEL_MAX_CHARS
@@ -52,7 +52,7 @@ def media_rows(dossier: Dossier) -> list[dict[str, Any]]:
 
 
 def _media_ref(picture: Picture, media_id: uuid.UUID, dossier: Dossier) -> MediaRef:
-    licensed = open_licence(picture.licence) or open_licence(picture.licence_url)
+    licensed = displayable(picture.licence, picture.licence_url)
     return MediaRef(
         id=media_id,
         display=INLINE if licensed else LINK_CARD,
