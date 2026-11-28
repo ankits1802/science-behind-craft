@@ -109,7 +109,7 @@ async def test_a_client_with_the_extension_is_offered_a_file_argument_on_the_thr
     source = tools["supply_source"]["inputSchema"]["properties"]["file"]
     assert source["x-mcp-file"] == {
         "accept": ["application/pdf", "text/plain", ".pdf", ".txt"],
-        "maxSize": 20 * 1024 * 1024,
+        "maxSize": 100 * 1024 * 1024,
     }
     assert source["required"] == ["id", "mimeType", "size"]
     photos = tools["give_pictures"]["inputSchema"]["properties"]["files"]
