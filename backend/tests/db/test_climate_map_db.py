@@ -217,7 +217,7 @@ async def test_a_stale_piece_is_not_shown_on_the_map(session: AsyncSession) -> N
     assert found is not None and [block.kind for block in found.blocks] == ["region_story"]
 
 
-async def test_a_district_story_quoting_a_closed_chunk_is_left_off_for_a_reader_who_may_not_read_it(
+async def test_a_district_story_quoting_a_closed_page_s_short_quote_is_shown_to_every_reader(
     session: AsyncSession,
 ) -> None:
     await store_place(session)
@@ -227,10 +227,9 @@ async def test_a_district_story_quoting_a_closed_chunk_is_left_off_for_a_reader_
     every = await district_records(session, KACHCHH, acls=EVERY_CHUNK_ACLS)
     shown = await district_records(session, KACHCHH, acls=OPEN_CHUNK_ACLS)
     assert every is not None and shown is not None
+    assert [block.kind for block in shown.blocks] == [block.kind for block in every.blocks]
     assert [block.kind for block in every.blocks] == ["region_story", "prose"]
-    assert CLOSED_QUOTE in blocks_text(every.blocks)
-    assert CLOSED_QUOTE not in blocks_text(shown.blocks)
-    assert len(shown.blocks) < len(every.blocks)
+    assert CLOSED_QUOTE in blocks_text(shown.blocks)
 
 
 def blocks_text(blocks: Sequence[Any]) -> str:

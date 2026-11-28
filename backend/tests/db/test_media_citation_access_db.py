@@ -89,13 +89,13 @@ async def _cited(session: AsyncSession, claim_id: uuid.UUID, source_id: uuid.UUI
     await session.flush()
 
 
-async def test_a_closed_licence_quote_with_no_passage_is_left_out_of_a_readers_media_bundle(
+async def test_a_closed_licence_short_quote_with_no_passage_joins_every_readers_media_bundle(
     session: AsyncSession,
 ) -> None:
     found = (await stage_claims(session, [STAGE]))[STAGE]
     assert {claim.id: [cite.chunk_acl for cite in claim.citations] for claim in found} == {
-        CLOSED: [RESEARCHER_CHUNK_ACL],
+        CLOSED: ["PUBLIC"],
         OPEN: ["PUBLIC"],
     }
-    assert [claim.id for claim in claim_set(found, acls=OPEN_CHUNK_ACLS)] == [OPEN]
+    assert {claim.id for claim in claim_set(found, acls=OPEN_CHUNK_ACLS)} == {CLOSED, OPEN}
     assert {claim.id for claim in claim_set(found, acls=EVERY_CHUNK_ACLS)} == {CLOSED, OPEN}

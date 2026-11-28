@@ -52,6 +52,7 @@ pytestmark = pytest.mark.db
 
 FIRST = 1
 CLOSED_TEXT = "Closed-licence full text that only a researcher may quote."
+RESTRICTED = "RESTRICTED"
 
 
 @pytest.fixture
@@ -113,7 +114,9 @@ def closed_pair(explainer: Explainer) -> tuple[str, str]:
     return citation.claim_id, citation.source_id
 
 
-async def stored_citations(session: AsyncSession, explainer: Explainer, closed: tuple[str, str]) -> None:
+async def stored_citations(
+    session: AsyncSession, explainer: Explainer, closed: tuple[str, str], *, sensitivity: str = RESTRICTED
+) -> None:
     craft = Craft(id=uuid.uuid4(), slug=f"Share-Test-{uuid.uuid4().hex[:8]}", name="Share Test Print")
     session.add(craft)
     await session.flush()
@@ -139,7 +142,12 @@ async def stored_citations(session: AsyncSession, explainer: Explainer, closed: 
     )
     await session.flush()
     chunk = Chunk(
-        id=uuid.uuid4(), sourceId=uuid.UUID(closed[1]), ordinal=0, text=CLOSED_TEXT, acl="RESEARCHER"
+        id=uuid.uuid4(),
+        sourceId=uuid.UUID(closed[1]),
+        ordinal=0,
+        text=CLOSED_TEXT,
+        acl="RESEARCHER",
+        sensitivity=sensitivity,
     )
     session.add(chunk)
     await session.flush()
@@ -155,7 +163,18 @@ async def stored_citations(session: AsyncSession, explainer: Explainer, closed: 
     await session.commit()
 
 
-async def test_a_shared_version_is_read_by_its_link_without_closed_quotes_until_its_asker_unshares(
+async def test_a_shared_version_keeps_a_closed_page_s_short_quote(db: Seeded) -> None:
+    asker = await reader(db.session)
+    explainer = await first_answer(db.session, asker)
+    closed = closed_pair(explainer)
+    await stored_citations(db.session, explainer, closed, sensitivity="OPEN")
+    link = await share_answer(db.session, asker.id, explainer.answer_id, FIRST, now=NOW)
+    shown = await shared_answer(db.session, token_of(link))
+    assert shown is not None and closed in cited_pairs(shown.explainer)
+    assert CLOSED_TEXT not in shown.model_dump_json()
+
+
+async def test_a_shared_version_is_read_by_its_link_without_restricted_quotes_until_its_asker_unshares(
     db: Seeded,
 ) -> None:
     asker = await reader(db.session)
