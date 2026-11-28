@@ -23,6 +23,7 @@ from app.research.monograph_page import (
 __all__ = [
     "CONTENT_FILE",
     "CRAFT_SUBJECT",
+    "FACTS_FILE",
     "FRAGMENTS_FOLDER",
     "KIT_DIR",
     "MONOGRAPHS_DIR",
@@ -30,6 +31,7 @@ __all__ = [
     "SPECS_FOLDER",
     "TEMPLATE_FILE",
     "authored_document",
+    "component_facts",
     "component_specs",
     "craft_page_url",
     "document_body",
@@ -53,6 +55,8 @@ TEMPLATE_FILE = "template.html"
 FRAGMENTS_FOLDER = "fragments"
 SPECS_FOLDER = "specs"
 NATIVE_FILE = "native.json"
+FACTS_FILE = "facts.json"
+NOT_FACTS = "{file} of {slug} maps each component label to a list of the facts it cites, at least one"
 CRAFT_SUBJECT = "craft"
 CRAFT_PATH = "/crafts/"
 FIRST_VERSION = 1
@@ -98,6 +102,20 @@ def native_views(slug: str) -> frozenset[str]:
     if not isinstance(labels, list) or not all(isinstance(label, str) for label in labels):
         raise InvalidInput(f"{NATIVE_FILE} of {slug} is not a list of component labels")
     return frozenset(labels)
+
+
+def component_facts(slug: str) -> dict[str, tuple[str, ...]]:
+    path = MONOGRAPHS_DIR / slug / FACTS_FILE
+    if not path.is_file():
+        return {}
+    found = json.loads(_text(path))
+    if not isinstance(found, dict) or not all(_fact_list(refs) for refs in found.values()):
+        raise InvalidInput(NOT_FACTS.format(file=FACTS_FILE, slug=slug))
+    return {str(label): tuple(refs) for label, refs in found.items()}
+
+
+def _fact_list(refs: Any) -> bool:
+    return isinstance(refs, list) and bool(refs) and all(isinstance(ref, str) and ref for ref in refs)
 
 
 def craft_page_url(site: str, slug: str) -> str:

@@ -1,3 +1,9 @@
+"use client";
+
+import { useMemo } from "react";
+
+import type { GeoPoint } from "@/components/map/abroadFrame";
+import { AbroadInset, type InsetPin, type InsetRoute } from "@/components/map/AbroadInset";
 import { RotatedLabel } from "@/components/map/physical/RotatedLabel";
 import type { DrawnRiver } from "@/components/map/place-context/useGroundRivers";
 import { inFrame, linePath, placed, type FrameView } from "@/lib/groundFrame";
@@ -5,8 +11,10 @@ import type { GroundFrame, GroundPin } from "@/lib/placeGround";
 
 export const ABROAD_PIN_PX = 5;
 export const NAMED_RIVER_PX = 2.25;
+export const BEYOND_LEAD = "Beyond this map";
 const HALO_SHARE = 2.2;
 const LABEL_GAP_PX = 6;
+const NO_ROUTES: readonly InsetRoute[] = [];
 
 function nameAt(river: DrawnRiver, frame: GroundFrame): readonly [number, number] | null {
   const inside = river.lines.flat().filter((point) => inFrame(frame, point));
@@ -53,5 +61,20 @@ export function AbroadPins({ pins, view, k }: { pins: readonly GroundPin[]; view
         );
       })}
     </g>
+  );
+}
+
+export function beyondSummary(pins: readonly GroundPin[]): string {
+  return `${BEYOND_LEAD}: ${pins.map((pin, at) => `${at + 1} ${pin.name}`).join(", ")}`;
+}
+
+export function BeyondInset({ pins, home }: { pins: readonly GroundPin[]; home: readonly GeoPoint[] }) {
+  const inset = useMemo<InsetPin[]>(() => pins.map((pin, at) => ({ key: pin.key, label: String(at + 1), name: pin.name, longitude: pin.longitude, latitude: pin.latitude })), [pins]);
+  const summary = beyondSummary(pins);
+  return (
+    <div className="grid min-w-0 gap-1.5 lg:max-w-md" dir="ltr" data-testid="ground-beyond">
+      <AbroadInset pins={inset} routes={NO_ROUTES} label={summary} home={home} />
+      <p className="font-ui text-caption text-ink-3">{summary}</p>
+    </div>
   );
 }

@@ -1,7 +1,8 @@
 import re
 
 from app.core.config import get_settings
-from app.renderer.settings import BROWSER_PATH, RENDERER_PORT
+from app.renderer.browser import BROWSER_FLAGS
+from app.renderer.settings import BROWSER_PATH, RENDERER_PORT, RENDERS_AT_ONCE
 
 from .fake_box import REPO, SWITCH
 from .test_release_wiring import DEPLOY, RELEASE, UNITS, read, service
@@ -12,6 +13,14 @@ INSTALL = DEPLOY / "install_renderer.sh"
 RENDER_ENV = DEPLOY / "render_env.sh"
 RUNBOOK = REPO / "docs" / "RUNBOOK.md"
 PRIVATE_RANGES = {"169.254.0.0/16", "10.0.0.0/8", "172.16.0.0/12", "192.168.0.0/16", "100.64.0.0/10"}
+PAGE_HEAP = re.compile(r"--max-old-space-size=(\d+)")
+BESIDE_EACH_PAGE_MB = 256
+RENDERER_AT_REST_MB = 121
+BOX_MB = 7800
+BOX_IN_USE_MB = 2300
+CLAMD_MB = 1400
+SECOND_COLOUR_MB = 559
+BUILD_ROOM_MB = 1024
 
 
 def pinned(name: str) -> str:
@@ -20,12 +29,31 @@ def pinned(name: str) -> str:
     return found.group(1)
 
 
+def megabytes(value: list[str]) -> int:
+    assert len(value) == 1 and value[0].endswith("M"), value
+    return int(value[0][:-1])
+
+
 def test_the_renderer_runs_its_own_process_under_a_memory_ceiling_that_never_swaps() -> None:
     unit = service(UNIT)
     assert unit["ExecStart"] == ["/opt/kalavigyan/current/backend/.venv/bin/python -m app.renderer"]
-    assert (unit["MemoryHigh"], unit["MemoryMax"], unit["MemorySwapMax"]) == (["1200M"], ["1536M"], ["0"])
-    assert unit["TasksMax"] == ["512"] and unit["KillMode"] == ["control-group"]
+    assert (unit["MemoryHigh"], unit["MemoryMax"], unit["MemorySwapMax"]) == (["2048M"], ["2560M"], ["0"])
+    assert unit["TasksMax"] == ["1536"] and unit["KillMode"] == ["control-group"]
+    assert unit["CPUQuota"] == ["150%"]
     assert "Environment=KV_PROCESS=renderer" in read(UNIT) and unit["SyslogIdentifier"] == ["kv-renderer"]
+
+
+def test_the_memory_ceiling_holds_every_render_at_once_and_leaves_the_box_room_for_a_release() -> None:
+    unit = service(UNIT)
+    heap = PAGE_HEAP.search(" ".join(BROWSER_FLAGS))
+    assert heap is not None
+    each = int(heap.group(1)) + BESIDE_EACH_PAGE_MB
+    high, most = megabytes(unit["MemoryHigh"]), megabytes(unit["MemoryMax"])
+    assert RENDERER_AT_REST_MB + RENDERS_AT_ONCE * each <= most
+    assert RENDERER_AT_REST_MB + (RENDERS_AT_ONCE + 1) * each > most
+    assert high < most
+    others = BOX_IN_USE_MB - RENDERER_AT_REST_MB + CLAMD_MB + SECOND_COLOUR_MB
+    assert others + most + BUILD_ROOM_MB <= BOX_MB
 
 
 def test_the_renderer_is_sandboxed_as_the_fetcher_is_and_never_reads_the_api_s_secrets() -> None:
@@ -97,7 +125,7 @@ def test_the_runbook_says_how_the_renderer_runs_and_what_to_do_when_it_is_down()
         "kv-renderer",
         "chromium.pin",
         "install_renderer.sh",
-        "MemoryMax 1536M",
+        f"MemoryMax {service(UNIT)['MemoryMax'][0]}",
         "8091",
         "journalctl -u kv-renderer",
     ):

@@ -164,10 +164,10 @@ the copy Monograph parity runs) and takes the first screen at both widths and ea
 
 | What | Value |
 |---|---|
-| Unit | `infra/deploy/units/kv-renderer.service`: `python -m app.renderer`, `DynamicUser=yes`, `ProtectSystem=strict`, private ranges and link-local blocked, MemoryHigh 1200M, MemoryMax 1536M, no swap, 512 tasks, restarted with the workers on every release |
+| Unit | `infra/deploy/units/kv-renderer.service`: `python -m app.renderer`, `DynamicUser=yes`, `ProtectSystem=strict`, private ranges and link-local blocked, MemoryHigh 2048M, MemoryMax 2560M, no swap, 1536 tasks, restarted with the workers on every release |
 | Browser | `infra/deploy/chromium.pin` (Chrome for Testing's chrome-headless-shell, version, URL and SHA-256), installed by `infra/deploy/install_renderer.sh` into `/opt/chrome-headless-shell/<version>`, with the Debian libraries its `deb.deps` names (GTK, wget and xdg-utils left out) and checked with `ldd` |
 | What it may reach | the site (`PUBLIC_WEB_URL` from `renderer.env`) and, for pictures only, `upload.wikimedia.org`: every other request is refused in the browser, and no other host name resolves |
-| Limits | one render at a time; a second waits 5 s and is told the renderer is busy; a render stops at 35 s; the API waits 45 s |
+| Limits | three renders at once, each in its own browser (decision 0262); a fourth waits 20 s and is told the renderer is busy; a render stops at 85 s; the API waits 110 s |
 | When it is down | the preview's report is still given; rule 28 says the pictures could not be made and why, and is the agent's to judge on the link; `propose_page` refuses only a page whose latest preview failed the checks |
 
 To look at it:
@@ -1023,8 +1023,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   recorded page is fixed, never accepted by the candidate.
 - **Phone budget**: the Frontend checks' smoke job measures `/crafts/Kutch-Ajrakh` and
   `/crafts/Phone-Fixtures` (every kind, served by the smoke API) at 360 with the CPU slowed four
-  times and Lighthouse's slow 4G, three loads each and a read to the end, and fails when a page
-  passes the limits drawn from its recorded numbers in `frontend/e2e/phone-budget.json`, naming the
+  times and Lighthouse's slow 4G, three loads each and a read to the end, and warns (an annotation
+  for each breach and the job summary; the check passes, decision 0262) when a page passes the
+  limits drawn from its recorded numbers in `frontend/e2e/phone-budget.json`, naming the
   scripts, pictures, element or nodes that grew (decision 0205). Each page's `phone-measure.json`
   is in the run's `frontend-smoke` artifact under `phone-budget/`; its `paths` hold each load's
   path to the largest element (every request started before it, from the page's resource timings,

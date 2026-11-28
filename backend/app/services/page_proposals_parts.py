@@ -97,7 +97,9 @@ def refused(part: str, index: int, *, status: str | None, ident: Any, message: s
 def component_report(index: int, result: ComponentProposalResult) -> PartReport:
     made = refused if result.outcome == REFUSED else accepted
     report = made(COMPONENT, index, status=result.status, ident=result.proposal_id, message=result.message)
-    return report.model_copy(update={"matches": result.matches, "ways_on": result.ways_on})
+    return report.model_copy(
+        update={"matches": result.matches, "ways_on": result.ways_on, "advice": result.advice}
+    )
 
 
 def fact_subject_problem(

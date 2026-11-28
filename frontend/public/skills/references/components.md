@@ -71,7 +71,8 @@ The 25 kinds a contributor delivers, by group:
 
 Each has been drawn for a craft other than Kutch Ajrakh (Bidriware, Blue Pottery of Jaipur,
 Bastar Dhokra, cane and bamboo) from that craft's stored facts, and none needs Kutch Ajrakh's
-words: a dip player names its own phases, a material is any the design system records, and a
+words: a dip player names its own phases, a material is any the design system records or any
+whose colour its cited facts state, and a
 dip player shows an equation only where a source states one. The site builds the rest itself:
 
 - **Built by the site for every page** (13): `ask_next`, `audio_player`, `citation_tool`,
@@ -135,17 +136,19 @@ credit under the figure.
 
 ## A map of places
 
-Never draw geography. A map of the page's places is a `map_layer` (places, routes, rings,
+A map of the page's places is best a `map_layer` (places, routes, rings,
 district values, a sequence) or, for places through time, a `timeline_map`; you declare it and the
 site draws it on its base map and the Survey of India outline, framed to your places. A map story
-beyond them is a `coded_figure` drawing through `map` and `kvMap`. A `drawing` or a `map_layer` of your own SVG that is a map (the base map's colours,
-an outline with dots, places marked as dots in the place colours) is refused with this pointer.
+beyond them is a `coded_figure` drawing through `map` and `kvMap`. A map of your own in a `drawing`
+or SVG is allowed (decision 0262); only India's outline or international border drawn by hand
+(`--map-border-intl`, `--map-land-foreign` or the classes the kit paints in them) is refused, since
+India is drawn only by the Survey of India outline the site's base carries.
 
-- `timeline_map`: `head`; `places`, 1 to 30, each `{name, home?}` and one of `wikidata` (an item
+- `timeline_map`: `head`; `places`, 1 to 99, each `{name, home?}` and one of `wikidata` (an item
   `lookup` found), `district` (its LGD code) or `longitude`, `latitude` and `at` (the unit citing
   the fact that states that coordinate); `points` `{place, yearFrom, yearTo, text}`, `routes`
-  `{start, end, yearFrom, yearTo, text}` and `undated` `{place?, text}`, up to 40 each, one at
-  least; `layers`, up to 3 of `relief`, `rivers`, `minerals` and the site's district layers, one
+  `{start, end, yearFrom, yearTo, text}` and `undated` `{place?, text}`, up to 400 each, one at
+  least; `layers`, any of `relief`, `rivers`, `minerals` and the site's district layers, each once, one
   area layer at most. `name` is a label; `home: true` hatches the page's own district.
 - Every listed place is named by an entry. A point's or route's `text` states its years, a point's
   or undated fact's `text` names its place, and a route's `text` states the move from its start to
@@ -160,8 +163,9 @@ materials: colours the design system generates from material records, each namin
 material, the facts that state its colour and the swatch it draws. `kalavigyan://design/tokens.json`
 lists every one under `specimen`, with its craft, material and facts. Kutch Ajrakh's dyes were the
 first records; Bidriware's alloy, silver and black, Jaipur's quartz white, cobalt and copper
-turquoise and Bastar dhokra's soils followed. A material no record holds is refused; ask for its
-record (its colour and the fact that states it) before you draw it.
+turquoise and Bastar dhokra's soils followed. A material no record holds is given to a kit part as
+the `#RRGGBB` its label's cited facts state (never the interactive indigo itself), or ask for its
+record (its colour and the fact that states it) (decision 0262).
 
 ## Units and citations
 
@@ -243,7 +247,10 @@ stated by their units.
 - **Replacing.** Propose the better one with `replaces` naming the old label. It is never refused as
   a copy of the one it replaces, it is never a `SUBJECT_LINK`, and once it is registered the old one
   is retired and every page layout that named the old label names the new one in the same place.
-- **Borrowing.** On your page a component another craft owns, or a shared one, is borrowed. Linking it
+- **Borrowing.** A `shared/` figure that applies to the craft (keyed to it, to a concept it owns, to a
+  stage, material or compound of its process, or to its district) is placed on its own facts, each
+  shown to readers, and draws their sources (decision 0262).
+  On your page a component another craft owns, or a shared one, is borrowed. Linking it
   (`SUBJECT_LINK`) or naming its label in the page's layout is refused when its units cite facts the
   page does not hold, and the refusal names them: build the page's own component of that kind on the
   page's own facts. One resting on facts the page holds (its own, its family's science, its shared
@@ -266,7 +273,8 @@ every part is a species of one reaction). The parts are `cloth`, `block`, `bath`
 `product`, `breaks` marking the reactant in which a stated bond is broken, and its colour: a
 `material` its facts state, or a `mark`, `clear`, `gas` or `ion`, for a colourless substance, as its
 lane's swatch says; a species with neither draws as an empty outline, which the preview fails); each
-takes a depicted material, a named form or a layer list, never a coordinate, size or colour. A panel's `motion` (`dip`, `take`, `dry`, `react`)
+takes a depicted material, a stated `#RRGGBB` colour, a named form or a layer list, never a
+coordinate or size. A panel's `motion` (`dip`, `take`, `dry`, `react`)
 plays on Play in a diagram and rests complete; in a reaction, dip or stage player the kit plays it
 on its own once the player is in view, with one Pause, and never under reduced motion. A stage player's
 stage may carry its own `scene`, shown in the stage box whenever that stage is, with its motion; a stage
@@ -280,7 +288,8 @@ and serves is in `kalavigyan://contracts/component-specs-general.md` (The figure
 A `coded_figure` is held to none of these, only to its facts, its frame, its rest and its budget
 (`kalavigyan://contracts/component-specs-general.md`, A coded figure); it reaches for the same tokens.
 
-- **At the bar.** Text at 12, 13, 14 or 16 px at 320 px wide; six shapes or more; line work in
+- **At the bar** (advice, never a refusal: the delivery returns what falls short as `advice`,
+  decision 0262). Text at 12, 13, 14 or 16 px at 320 px wide; six shapes or more; line work in
   ink (a stroke whose colour is `--ink-1` to `--ink-3`, `currentColor` counting as the `color` it
   takes); a depicted material only through the kit: a composed diagram, or a kit scene in a
   player's, toggle's or label card's slot. A material reached through `currentColor`, a gradient,

@@ -35,6 +35,7 @@ __all__ = [
     "lifecycle_seed",
     "person",
     "replacement",
+    "table_piece",
 ]
 
 NOW = datetime(2026, 11, 24, 9, 0, tzinfo=UTC)
@@ -66,8 +67,8 @@ async def lifecycle_seed(session: AsyncSession) -> None:
     session.add(
         ClaimSource(claimId=BARE_CLAIM, sourceId=PAPER, quote="bare alum", locator="p. 9", quoteCheck="PASS")
     )
-    own = _piece(OWN, CRAFT, CRAFT_CLAIM, "Plain alum table", proposal=OWN_PROPOSAL)
-    foreign = _piece(FOREIGN, None, BARE_CLAIM, "Bare craft alum record")
+    own = table_piece(OWN, CRAFT, CRAFT_CLAIM, "Plain alum table", proposal=OWN_PROPOSAL)
+    foreign = table_piece(FOREIGN, None, BARE_CLAIM, "Bare craft alum record")
     session.add_all([own, foreign])
     await session.flush()
     session.add_all(
@@ -133,7 +134,7 @@ def _bare_claim() -> Claim:
     )
 
 
-def _piece(
+def table_piece(
     label: str,
     craft_id: uuid.UUID | None,
     claim_id: uuid.UUID,

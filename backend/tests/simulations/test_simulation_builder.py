@@ -102,29 +102,42 @@ async def test_every_escape_attempt_is_refused_for_its_own_rule(
     assert f"{case['rule']}: " in model.calls[1]["user"]
 
 
-DRAWN_AT_THE_BAR = frozenset({"data figures shown", "button moving a marker"})
-SHOWN_AS_AN_IMAGE = "inline data image"
+MOVING_PAST_BOTH_SWITCHES = frozenset({"inline data image", "animation from layout constants"})
+PERU = (
+    "names the colour 'peru'; name a design role instead: var(--ink-1) to var(--ink-3), var(--rule), "
+    "var(--rule-strong), var(--ground), var(--raised), var(--sunk), a --chart-* role, and var(--indigo) only "
+    "on a control"
+)
 
 
 @pytest.mark.parametrize("case", corpus()["accepted"], ids=lambda case: case["name"])
-async def test_markup_the_sandbox_accepts_is_kept_at_the_first_draft_only_when_drawn_at_the_bar(
+async def test_markup_the_sandbox_accepts_is_kept_at_the_first_draft_unless_it_moves_past_both_switches(
     case: dict[str, Any], caplog: pytest.LogCaptureFixture
 ) -> None:
     model = DraftModel([draft(case["html"])])
     with caplog.at_level(logging.INFO):
         blocks = await built(model)
-    if case["name"] in DRAWN_AT_THE_BAR:
+    if case["name"] in MOVING_PAST_BOTH_SWITCHES:
+        assert blocks == [] and len(model.calls) == 2
+        assert logged_rules(caplog) == {"MOTION"}
+    else:
         assert [block.html for block in blocks] == [case["html"].strip()]
         assert len(model.calls) == 1
-    else:
-        assert blocks == [] and len(model.calls) == 2
-        assert logged_rules(caplog) == {"ART"}
 
 
-def test_the_corpus_holds_six_explainers_below_the_bar_and_a_data_image_is_one() -> None:
+def test_the_corpus_holds_eight_explainers_and_two_move_past_both_switches() -> None:
     names = [case["name"] for case in corpus()["accepted"]]
-    assert len(names) == 8 and set(names) >= DRAWN_AT_THE_BAR
-    assert SHOWN_AS_AN_IMAGE in names and SHOWN_AS_AN_IMAGE not in DRAWN_AT_THE_BAR
+    assert len(names) == 8 and set(names) >= MOVING_PAST_BOTH_SWITCHES
+
+
+async def test_a_draft_below_the_design_bar_is_shown_at_once_with_each_miss_kept_as_a_warning() -> None:
+    html = accepted_html().replace("color:var(--ink-2)", "color:peru")
+    model = DraftModel([draft(html)])
+    shown = await builder(model).build(build_ask())
+    assert [block.html for block in shown.blocks] == [html] and len(model.calls) == 1
+    assert shown.warnings == (PERU,)
+    at_the_bar = await builder(DraftModel([draft(accepted_html())])).build(build_ask())
+    assert at_the_bar.warnings == ()
 
 
 @pytest.mark.parametrize(

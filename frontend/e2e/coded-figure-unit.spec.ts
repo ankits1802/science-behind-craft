@@ -79,7 +79,14 @@ test("the frame runs sandboxed with scripts only, its data and words passed in, 
   expect(document).toContain(`<script src="${ORIGIN}${LIBRARY_PATHS.d3}"></script>`);
   expect(document).not.toContain(LIBRARY_PATHS.three);
   expect(document).toContain('"ammonium":20');
-  for (const path of Object.values(LIBRARY_PATHS)) expect(readFileSync(join(REPO, "frontend", "public", path)).length).toBeGreaterThan(100_000);
+  expect(Object.keys(LIBRARY_PATHS)).toEqual(["d3", "three", "anime", "rough"]);
+  for (const path of Object.values(LIBRARY_PATHS)) {
+    expect(readFileSync(join(REPO, "frontend", "public", path)).length).toBeGreaterThan(10_000);
+    expect(readFileSync(join(REPO, "frontend", "public", path.replace(".min.js", ".LICENSE.txt")), "utf8")).toMatch(/MIT License|ISC License|Copyright/);
+  }
+  const animated = codedFrameDocument({ origin: ORIGIN, figure: { ...FIGURE, libraries: ["anime", "rough"] }, words: WORDS, base: null }, null);
+  expect(animated).toContain(`script-src 'unsafe-inline' ${ORIGIN}${LIBRARY_PATHS.anime} ${ORIGIN}${LIBRARY_PATHS.rough};`);
+  expect(animated).not.toContain(LIBRARY_PATHS.d3);
 });
 
 test("in the frame the words come from the page's units, and nothing reaches the network", async ({ page }) => {

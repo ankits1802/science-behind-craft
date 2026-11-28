@@ -9,7 +9,12 @@ from pydantic import ValidationError
 from app.data.design_palette import THEMES
 from app.data.kind_fixture_files import KIND_FIXTURE_ORDER, KIND_FIXTURES_DIR, kind_fixtures
 from app.research.component_specs import CONTRIBUTABLE_KINDS, checked_spec, not_contributable
-from app.research.component_specs_general_delivery import DeliveredUnit, spec_problems, unit_problems
+from app.research.component_specs_general_delivery import (
+    DeliveredUnit,
+    spec_advice,
+    spec_problems,
+    unit_problems,
+)
 from app.services.drawing_themes import themed_markup
 from app.services.kind_fixture_specs import served_kind_fixtures
 
@@ -68,6 +73,7 @@ def test_each_fixture_passes_its_spec_model_and_the_delivery_gates(fixture: dict
         for key, fact in fixture["facts"].items()
     }
     assert spec_problems(fixture["kind"], fixture["spec"], units) == []
+    assert spec_advice(fixture["kind"], fixture["spec"], units) == []
     assert unit_problems(units, cited) == []
 
 

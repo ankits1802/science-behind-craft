@@ -10,7 +10,7 @@ from .art_kit import KIT_PARTS, parts_named_by
 from .component_specs_general_svg import sanitised_svg, svg_view_box
 from .component_specs_kit_scene import KIT_SCENE_KINDS
 from .component_specs_science_parts import SVG_TAGS
-from .drawing_roles import DRAWING_ROLES, INDIGO, MATERIAL_ROLES, MOLECULE_ROLE
+from .drawing_roles import DRAWING_ROLES, ILLUSTRATION_ROLE, INDIGO, MATERIAL_ROLES, MOLECULE_ROLE
 from .drawing_rules import DRAWN_WIDTH_MIN, TEXT_FLOOR_PX, drawn_texts, local_name
 from .drawing_spec_rules import SVG_KEY, THEMES_KEY, node_element
 from .drawn_paints import DrawnPaints, Shape, drawn_paints
@@ -197,7 +197,9 @@ def _painted_problems(drawn: Drawn, art: DrawnPaints, words: str, pointer: str) 
 
 
 def _design_token(role: str) -> bool:
-    return role in DRAWING_ROLES or bool(INDIGO.match(role) or MOLECULE_ROLE.match(role))
+    return role in DRAWING_ROLES or bool(
+        INDIGO.match(role) or MOLECULE_ROLE.match(role) or ILLUSTRATION_ROLE.match(role)
+    )
 
 
 def _named_problems(drawn: Drawn, words: str) -> list[str]:

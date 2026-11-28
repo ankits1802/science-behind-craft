@@ -24,9 +24,14 @@ server refuses any other colour and draws the drawing once per theme for the rea
   (`--rain-1` to `--rain-6`, `--heat-*`, `--density-*`, `--ph-*`, `--elevation-*`, `--earth-*`,
   `--cover-*`), never a bar or a line, because ramps flip in dark.
 - **Maps**: `--map-land`, `--map-water`, `--map-coast`, `--map-river`, `--map-salt` and the other
-  `--map-*` roles; the Rann is salt flat, stippled, never water.
+  `--map-*` roles; the Rann is salt flat, stippled, never water. A map of your own is allowed, but
+  never `--map-border-intl` or `--map-land-foreign`: India's outline is the site's, from the Survey
+  of India.
 - **Materials**: a dye, clay, metal or soil a source states is drawn in its depicted-material token
-  (`--dye-*`, `--dip-1` to `--dip-4`), framed and named in a key; never a control or a series.
+  (`--dye-*`, `--dip-1` to `--dip-4`), framed and named in a key; never a control or a series. A
+  material no token holds is drawn with the figure kit, whose parts also take the material's own
+  colour as `#RRGGBB` when the facts their label cites state that colour; the one colour refused is
+  the interactive indigo itself, which a reader would take for a control.
 - **Identity colours never on data.** `--indigo` is only for what a reader can press (a link, a
   citation numeral, a selected control), so a drawing never uses it. `--madder` marks a real hazard
   or the span where sources differ, `--terracotta` marks the place a page is about (an outline and

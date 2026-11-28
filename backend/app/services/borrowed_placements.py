@@ -22,6 +22,7 @@ from app.research.page_proposals import (
     PartReport,
 )
 
+from .borrowed_kin import held_by_kin
 from .component_library_applies import registered_pieces
 from .component_places_held import held_by_place
 from .open_work_subjects import CATEGORY, WorkSubject, subject_by_key
@@ -74,8 +75,9 @@ async def borrowed_problem(session: AsyncSession, subject: WorkSubject, labels: 
     if not borrowed:
         return None
     held = await held_claims(session, subject, [claim for piece, _ in borrowed for claim in piece.claimIds])
-    placed = await held_by_place(session, subject, [piece for piece, _ in borrowed])
-    found = [_problem(piece, owner, subject, held) for piece, owner in borrowed if piece.id not in placed]
+    pieces = [piece for piece, _ in borrowed]
+    drawn = await held_by_place(session, subject, pieces) | await held_by_kin(session, subject, pieces)
+    found = [_problem(piece, owner, subject, held) for piece, owner in borrowed if piece.id not in drawn]
     return " ".join(problem for problem in found if problem is not None) or None
 
 

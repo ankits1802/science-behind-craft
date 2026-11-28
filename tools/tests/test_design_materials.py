@@ -69,18 +69,23 @@ def test_each_record_names_a_material_and_facts_of_its_craft_s_dossier() -> None
         assert set(material.claims) <= {row["id"] for row in dossier["claims"]}, material.token
 
 
-def test_a_material_as_close_as_a_reserved_colour_is_refused() -> None:
+def test_a_material_as_close_as_a_reserved_colour_other_than_the_control_is_drawn() -> None:
     turmeric = SYSTEM.sem("turmeric", "light")
     near = Material("dye-test", "Bidriware", "M01", ("C070",), "A test swatch.", turmeric, True)
-    tokens = build(_with(near))
-    assert "specimen dye-test light 0.0 from turmeric" in validate(tokens, _with(near))
+    assert validate(build(_with(near)), _with(near)) == []
 
 
-def test_a_blue_as_saturated_as_the_interactive_indigo_is_refused() -> None:
-    indigo = SYSTEM.sem("indigo", "light")
-    blue = Material("dye-test", "Bidriware", "M01", ("C070",), "A test swatch.", indigo, True)
-    violations = validate(build(_with(blue)), _with(blue))
-    assert any(violation.endswith("reads as the interactive indigo") for violation in violations)
+def test_a_material_in_the_interactive_indigo_of_a_theme_is_refused() -> None:
+    for theme in ("light", "hcLight"):
+        indigo = SYSTEM.sem("indigo", theme)
+        blue = Material("dye-test", "Bidriware", "M01", ("C070",), "A test swatch.", indigo, True)
+        violations = validate(build(_with(blue)), _with(blue))
+        assert f"specimen dye-test {theme} 0.0 from the interactive indigo" in violations
+
+
+def test_a_blue_as_saturated_as_the_interactive_indigo_but_not_its_colour_is_drawn() -> None:
+    strong = Material("dye-test", "Bidriware", "M01", ("C070",), "A test swatch.", "#1C2CB0", True)
+    assert validate(build(_with(strong)), _with(strong)) == []
 
 
 @pytest.mark.parametrize(

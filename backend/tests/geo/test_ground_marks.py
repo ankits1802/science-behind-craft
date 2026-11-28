@@ -107,13 +107,43 @@ def test_the_frame_reaches_a_place_abroad_and_a_ground_without_marks_reads_as_be
     ground = craft_ground(replace(fixture_inputs(), abroad=(pin(),), rivers=(river(),)), measures)
     assert ground is not None
     assert ground.frame.holds(ORIGIN[0], ORIGIN[1] + 4.0)
-    assert ([p.key for p in ground.abroad], [r.key for r in ground.rivers]) == (
+    assert ([p.key for p in ground.abroad], ground.beyond, [r.key for r in ground.rivers]) == (
         [f"abroad-{ABROAD}"],
+        [],
         ["river-9-7-9"],
     )
-    beyond = craft_ground(replace(fixture_inputs(), abroad=(pin(latitude=ORIGIN[1] + 4.6),)), measures)
+    plain = craft_ground(fixture_inputs(), measures)
+    assert plain is not None
+    assert plain.model_dump(mode="json", by_alias=True) == golden_json(GOLDEN_GROUND)
+
+
+def test_a_place_abroad_past_the_reach_is_kept_beyond_the_frame_which_stays_the_located_places() -> None:
+    measures = direct_measures(fixture_layers())
+    far = pin(latitude=ORIGIN[1] + 4.6)
+    beyond = craft_ground(replace(fixture_inputs(), abroad=(far,)), measures)
     assert beyond is not None
-    assert beyond.model_dump(mode="json", by_alias=True) == golden_json(GOLDEN_GROUND)
+    assert (beyond.abroad, beyond.beyond) == ([], [far])
+    assert not beyond.frame.holds(far.longitude, far.latitude)
+    golden = golden_json(GOLDEN_GROUND)
+    assert beyond.model_dump(mode="json", by_alias=True) == {
+        **golden,
+        "beyond": [far.model_dump(mode="json", by_alias=True)],
+    }
+
+
+def test_a_place_past_the_reach_that_the_widened_frame_holds_is_pinned_on_the_map() -> None:
+    near = pin(key="abroad-Q9900002", latitude=ORIGIN[1] + 4.0)
+    held = pin(latitude=ORIGIN[1] + 4.6)
+    farther = pin(key="abroad-Q9900003", latitude=ORIGIN[1] + 6.0)
+    ground = craft_ground(
+        replace(fixture_inputs(), abroad=(near, held, farther)), direct_measures(fixture_layers())
+    )
+    assert ground is not None
+    assert (ground.frame.south, ground.frame.north) == (19.158, 24.842)
+    assert ([p.key for p in ground.abroad], [p.key for p in ground.beyond]) == (
+        ["abroad-Q9900002", f"abroad-{ABROAD}"],
+        ["abroad-Q9900003"],
+    )
 
 
 def test_a_river_cites_hydrorivers_for_its_lines_and_another_dataset_for_its_name() -> None:
@@ -127,14 +157,17 @@ def test_a_river_cites_hydrorivers_for_its_lines_and_another_dataset_for_its_nam
         river(reach_ids=[7, 7, 9])
 
 
-def test_every_mark_sits_once_inside_the_frame() -> None:
+def test_every_mark_sits_once_and_a_place_abroad_on_the_map_inside_its_frame() -> None:
     ground = golden_json(GOLDEN_GROUND)
     outside = pin(latitude=ground["frame"]["north"] + 1.0).model_dump(mode="json", by_alias=True)
     with pytest.raises(ValidationError, match="the frame holds every place abroad"):
         CraftGround.model_validate({**ground, "abroad": [outside]})
+    assert CraftGround.model_validate({**ground, "beyond": [outside]}).beyond[0].key == f"abroad-{ABROAD}"
     twice = pin(key=ground["places"][0]["key"], latitude=ORIGIN[1]).model_dump(mode="json", by_alias=True)
     with pytest.raises(ValidationError, match="listed once"):
         CraftGround.model_validate({**ground, "abroad": [twice]})
+    with pytest.raises(ValidationError, match="listed once"):
+        CraftGround.model_validate({**ground, "beyond": [{**outside, "key": ground["places"][0]["key"]}]})
 
 
 def test_a_place_abroad_named_twice_is_one_pin_with_both_roles_at_its_stored_point() -> None:

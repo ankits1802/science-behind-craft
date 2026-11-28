@@ -16,7 +16,6 @@ __all__ = [
     "AREA_LAYERS",
     "DECLARED_MARK",
     "ENTRIES_MAX",
-    "LAYERS_MAX",
     "PHYSICAL_LAYERS",
     "PLACES_MAX",
     "SERVER_PARTS",
@@ -32,9 +31,8 @@ __all__ = [
 
 TIMELINE_MAP = "timeline_map"
 DECLARED_MARK = "places"
-PLACES_MAX = 30
-ENTRIES_MAX = 40
-LAYERS_MAX = 3
+PLACES_MAX = 99
+ENTRIES_MAX = 400
 PHYSICAL_LAYERS = ("relief", "rivers", "minerals")
 AREA_LAYERS = ("relief",)
 LAYER_PATTERN = r"^[a-z0-9]+(?:-[a-z0-9]+)*$"
@@ -131,7 +129,7 @@ class DeclaredTimelineMapSpec(ContractModel):
     points: list[DatedPlace] = Field(default_factory=list, max_length=ENTRIES_MAX, exclude_if=empty)
     routes: list[DatedRoute] = Field(default_factory=list, max_length=ENTRIES_MAX, exclude_if=empty)
     undated: list[UndatedFact] = Field(default_factory=list, max_length=ENTRIES_MAX, exclude_if=empty)
-    layers: list[LayerName] = Field(default_factory=list, max_length=LAYERS_MAX, exclude_if=empty)
+    layers: list[LayerName] = Field(default_factory=list, exclude_if=empty)
     datasets: SkipJsonSchema[list[DatasetRef]] = Field(default_factory=list, exclude_if=empty)
     boundary_caption: SkipJsonSchema[str | None] = Field(default=None, max_length=300, exclude_if=absent)
 

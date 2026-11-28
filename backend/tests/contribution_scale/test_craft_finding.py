@@ -91,3 +91,17 @@ def test_a_query_that_is_a_craft_s_whole_name_puts_that_craft_first() -> None:
 def test_the_golden_list(query: str, order: list[str]) -> None:
     found = ranked_crafts(EVERYONE, query_words(query))
     assert [scored.signals.craft.slug for scored in found] == order
+
+
+def test_a_craft_found_only_by_its_meaning_is_listed_below_one_named_in_full() -> None:
+    meant = CraftSignals(craft=craft("Qorvane-Weave", "Qorvane Weave"), semantic=0.9)
+    words = query_words("cloth of crossed coloured yarns")
+    assert finder_score(meant, words) == pytest.approx(0.55 * 0.8 * 0.9, abs=1e-6)
+    assert [scored.signals.craft.slug for scored in ranked_crafts([meant], words)] == ["Qorvane-Weave"]
+    unmeant = CraftSignals(craft=craft("Qorvane-Weave", "Qorvane Weave"))
+    assert ranked_crafts([unmeant], words) == []
+    named = query_words("Metal Casting")
+    ranked = ranked_crafts(
+        [CraftSignals(craft=craft("Qorvane-Weave", "Qorvane Weave"), semantic=1.0), METAL_CASTING], named
+    )
+    assert [scored.signals.craft.slug for scored in ranked] == ["Metal-Casting", "Qorvane-Weave"]

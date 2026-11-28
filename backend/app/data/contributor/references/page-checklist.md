@@ -60,7 +60,9 @@ The rules below refer to them.
    inferred.
 5. **Provenance counts only this page's own sentences.** Sources borrowed from the family, the
    category or kin crafts are counted and numbered separately, and a family's fact is never filed
-   as the craft's own. A component borrowed from another page rests only on facts this page holds;
+   as the craft's own. A component borrowed from another page rests only on facts this page holds,
+   except a `shared/` figure that applies to the craft, which rests on its own facts shown to readers
+   and lists their sources (decision 0262);
    the server refuses the others before they are proposed.
 
 ## Repetition
@@ -152,7 +154,7 @@ The rules below refer to them.
     roles in a gradient. The server draws every drawing in the light, dark and high-contrast themes,
     and every figure and picture says in its alt text what it shows. The preview's report fails a
     delivered figure that breaks this and names the element. Figures of materials, sections and
-    steps are composed from the figure kit; the delivery refuses hand-drawn art below the bar and
+    steps are composed from the figure kit; the delivery advises on hand-drawn art below the bar and
     names the kit part to use. A reaction's species is drawn in the material its facts state, or by
     the mark of a colourless substance (clear, gas or ion), never as an empty outline, and its lane's
     swatch says the same; the report names each step and species drawn with no colour.

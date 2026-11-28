@@ -88,6 +88,18 @@ test("the map is framed to its places and rests on its last year with every plac
   expect([...html.matchAll(/data-testid="timeline-years">([^<]+)</g)].map((found) => found[1])).toEqual(["1422–1436", "18th century", "18th century", "19th century", "1956"]);
 });
 
+test("a distribution map past the old 30 places and 40 points parses whole and pins every place, numbered to 99", () => {
+  const places = Array.from({ length: 99 }, (_, at) => ({ name: "u0002", district: at + 1, found: { latitude: 12 + (at % 11) * 1.8, longitude: 70 + Math.floor(at / 11) * 2.6, districtLgd: at + 1 } }));
+  const points = Array.from({ length: 400 }, (_, at) => ({ place: at % 99, yearFrom: 1956, yearTo: 1956, text: `u${2000 + at}` }));
+  const spec = { ...BIDRIWARE.spec, places, points, routes: [], undated: [] };
+  const map = parseShape(timelineMapSpecShape, spec);
+  expect([map.places.length, map.points?.length]).toEqual([99, 400]);
+  const html = shownText(drawn(BIDRIWARE, spec));
+  expect(html.match(/data-testid="map-pin"/g)).toHaveLength(99);
+  expect(html).toContain('data-testid="map-pin-label">99</text>');
+  expect(html).not.toContain('data-testid="timeline-abroad"');
+});
+
 test("the figure names its places, cites every sentence's unit and credits the boundary and the layers", () => {
   const html = shownText(drawn(BIDRIWARE));
   expect(html).toContain('<p class="kv-fig-no">Map</p>');

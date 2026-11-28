@@ -11,9 +11,9 @@ from typing import Any
 from pydantic import ConfigDict, Field
 
 from app.core.errors import InvalidInput
-from app.data.guide_pages import PAGE_BYTES, guide_title, paged
+from app.data.guide_pages import PAGE_BYTES, PagedText, guide_title, paged, paged_by_section
 from app.data.skill_library import INDEX_URI
-from app.research.bar_references import KIT_GUIDES, worked_topic
+from app.research.bar_references import KIT_GUIDES, WORKED_PAGE_BYTES, worked_topic
 from app.research.base import ContractModel
 from app.research.page_counts import BAR_SLUG, Counts, chapter_order, content_counts, total_counts
 from app.services.bar_references import kit_text, worked_chapters, worked_text
@@ -61,7 +61,9 @@ CONTENTS_HEAD = (
     "# Every page of the guide\n\n"
     "Every guide the KalaVigyan MCP server serves, in numbered pages of at most {size:,} bytes: the references, "
     "the skills, the design system, the design pages, the contracts, the Kutch Ajrakh bar, Ajrakh's chapters "
-    "worked through and the kit they are drawn with. Read a page with `get_page` and "
+    "worked through and the kit they are drawn with. A worked chapter gives each component a page of its own, "
+    "of at most {worked:,} bytes, with its spec whole, a longer spec running on over pages of its own. Read a "
+    "page with `get_page` and "
     "`guide` set to its address, or as the resource `kalavigyan://guides/<topic>/<page>`. The tools hand you "
     "the page for the step you are on, and every page names the next.\n"
 )
@@ -91,11 +93,16 @@ TEMPLATE_DESCRIPTION = (
 )
 
 
+Pager = Callable[[str], tuple[PagedText, ...]]
+
+
 @dataclass(frozen=True)
 class Guide:
     topic: str
     whole: str
     text: Callable[[], str]
+    size: int = PAGE_BYTES
+    pages: Pager = paged
 
 
 class GuideSheet(ContractModel):
@@ -138,7 +145,7 @@ def bar_text() -> str:
 
 
 def contents_text() -> str:
-    parts = [CONTENTS_HEAD.format(size=PAGE_BYTES)]
+    parts = [CONTENTS_HEAD.format(size=PAGE_BYTES, worked=WORKED_PAGE_BYTES)]
     for topic in GUIDES:
         if topic == CONTENTS:
             continue
@@ -166,6 +173,14 @@ def _made(topic: str, text: Callable[[], str]) -> Guide:
     return Guide(topic, f"{GUIDE_PREFIX}{topic}/{FIRST_PAGE}", text)
 
 
+def _worked(chapter: str) -> Guide:
+    topic = worked_topic(chapter)
+    pages = partial(paged_by_section, size=WORKED_PAGE_BYTES)
+    return Guide(
+        topic, f"{GUIDE_PREFIX}{topic}/{FIRST_PAGE}", partial(worked_text, chapter), WORKED_PAGE_BYTES, pages
+    )
+
+
 def _registry() -> Mapping[str, Guide]:
     served = [
         Guide(_topic(uri), uri, resource.text)
@@ -176,7 +191,7 @@ def _registry() -> Mapping[str, Guide]:
         Guide(BAR, f"{GUIDE_PREFIX}{BAR}/{FIRST_PAGE}", bar_text),
         Guide(CONTENTS, GUIDE_PREFIX + CONTENTS_ADDRESS, contents_text),
         _made(MAP_LAYERS_TOPIC, map_layers_text),
-        *(_made(worked_topic(chapter), partial(worked_text, chapter)) for chapter in worked_chapters()),
+        *(_worked(chapter) for chapter in worked_chapters()),
         *(_made(topic, partial(kit_text, topic)) for topic in KIT_GUIDES),
     ]
     found: dict[str, Guide] = {}
@@ -199,7 +214,7 @@ def guide_sheets(topic: str) -> tuple[GuideSheet, ...]:
         raise InvalidInput(NO_TOPIC.format(topic=topic, contents=CONTENTS_ADDRESS))
     text = guide.text()
     title = guide_title(text) or topic
-    pages = paged(text)
+    pages = guide.pages(text)
     count = len(pages)
     return tuple(
         GuideSheet(

@@ -14,8 +14,9 @@ from app.services.page_preview import preview_page
 from app.services.page_preview_links import UnknownPreview, preview_document
 from app.services.page_proposals import PageTools, propose_page
 
-from ..research.general_spec_fixtures import TABLE, table_units
+from ..research.general_spec_fixtures import DRAWING, TABLE, drawing_units, table_units
 from .page_documents_seed import BARE_SLUG, CRAFT_CLAIM as FACT, CRAFT_PLAYER, CRAFT_SLUG, seed
+from .test_delivered_components_db import BELOW_THE_BAR, SKETCH_LABEL
 from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
@@ -195,3 +196,15 @@ async def test_a_component_part_refused_for_a_close_match_names_the_matches_and_
     assert CRAFT_PLAYER in [match.component.label for match in part.matches]
     assert len(part.ways_on) == 2 and part.ways_on[0].startswith("Place the existing component by its label")
     assert await session.scalar(select(ComponentProposal.id)) is None
+
+
+async def test_a_preview_shows_a_drawing_below_the_art_bar_with_the_bar_s_findings_as_advice(
+    session: AsyncSession,
+) -> None:
+    table = component(SKETCH_LABEL)
+    sketch = {**table, "proposal": {**table["proposal"], "kind": "drawing", "spec": DRAWING}}
+    sketch["proposal"]["units"] = drawing_units(FACT)
+    bundle = PageBundle.model_validate({"subject": SUBJECT, "facts": [FACT_PART], "components": [sketch]})
+    previewed = await preview_page(session, await person(session, RESEARCHER), bundle, site=SITE, now=NOW)
+    (shown,) = [part for part in previewed.parts if part.part == "component"]
+    assert (shown.outcome, shown.advice) == ("SHOWN", BELOW_THE_BAR)

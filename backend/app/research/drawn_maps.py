@@ -1,108 +1,63 @@
 from __future__ import annotations
 
-import re
 from collections.abc import Iterator, Mapping
-from dataclasses import dataclass
 from typing import Any
 from xml.etree import ElementTree
 
-from .component_specs import MAP_POINTER
 from .component_specs_general_svg import sanitised_svg
-from .drawing_roles import css_declarations, paint_roles
-from .drawing_rules import local_name
 from .drawing_spec_rules import SVG_KEY, THEMES_KEY, node_element
+from .drawn_paints import drawn_paints
 
 __all__ = [
-    "BASE_MAP_ROLES",
-    "KIT_MAP_CLASSES",
+    "BOUNDARY_CLASSES",
+    "BOUNDARY_POINTER",
+    "BOUNDARY_ROLES",
     "MAPPED_KINDS",
-    "OUTLINE_VERTICES_MIN",
-    "PLACE_DOTS_MIN",
-    "PLACE_ROLES",
-    "drawn_map",
-    "drawn_map_problems",
+    "drawn_boundary",
+    "drawn_boundary_problems",
 ]
 
 MAPPED_KINDS = frozenset({"drawing", "map_layer", "coded_figure"})
-BASE_MAP_ROLES = frozenset(
-    {
-        "map-land",
-        "map-land-foreign",
-        "map-coast",
-        "map-border-intl",
-        "map-border-state",
-        "map-border-district",
-        "map-salt",
-        "map-salt-hatch",
-    }
-)
-PLACE_ROLES = frozenset({"terracotta", "map-marker", "map-marker-ring", "map-place"})
-KIT_MAP_CLASSES = frozenset({"geo", "pin", "mk-disc", "mk-core", "mk-dot"})
-KIT_PIN_ATTRIBUTE = "data-pin"
-DOT_TAGS = frozenset({"circle", "ellipse"})
-OUTLINE_TAGS = frozenset({"path", "polygon", "polyline"})
-OUTLINE_ATTRIBUTES = ("d", "points")
-PAINTS = frozenset({"fill", "stroke"})
+BOUNDARY_ROLES = frozenset({"map-border-intl", "map-land-foreign"})
+BOUNDARY_CLASSES = frozenset({"foreign", "in-land", "indialo-line", "intl", "windia", "wland"})
+CLASS_ATTRIBUTE = "class"
 SVG_TAG = "svg"
-PLACE_DOTS_MIN = 2
-OUTLINE_VERTICES_MIN = 60
-NUMBER = re.compile(r"-?(?:\d+\.?\d*|\.\d+)(?:e-?\d+)?", re.IGNORECASE)
-DRAWN_MAP = "the {kind} draws a map by hand: {reason}; {pointer}"
-BASE_REASON = "it paints the base map's land, coast, borders or salt flats"
-KIT_REASON = "it draws with the page kit's map frame and pins"
-DOTS_REASON = "it marks {count} places as dots in the place colours"
-OUTLINE_REASON = "it draws an outline of {vertices} points with {count} dots on it"
+DRAWN_BOUNDARY = (
+    "the {kind} draws India's external boundary by hand: {reason}. Indian law has India's outline and its "
+    "international boundary shown only as the Survey of India depicts them, and the site's base map draws "
+    "them so; {pointer}"
+)
+ROLE_REASON = "it paints {named}, the design's roles for that boundary and the land beyond it"
+CLASS_REASON = "it draws with the page kit's {named} class, which paints that boundary or the land beyond it"
+BOUNDARY_POINTER = (
+    "keep the rivers, routes, places, a region's land and coast and a district's shape you drew, and leave "
+    "India's outline to the site: deliver the map as a declared timeline_map, or as a coded_figure whose map "
+    "names the site's layers, and the site draws the Survey of India outline beneath it"
+)
 
 
-@dataclass(frozen=True)
-class MapMarks:
-    base: bool = False
-    kit: bool = False
-    place_dots: int = 0
-    dots: int = 0
-    outline: int = 0
-
-
-def drawn_map(root: ElementTree.Element) -> str | None:
-    marks = map_marks(root)
-    if marks.base:
-        return BASE_REASON
-    if marks.kit:
-        return KIT_REASON
-    if marks.place_dots >= PLACE_DOTS_MIN:
-        return DOTS_REASON.format(count=marks.place_dots)
-    if marks.outline >= OUTLINE_VERTICES_MIN and marks.dots >= PLACE_DOTS_MIN:
-        return OUTLINE_REASON.format(vertices=marks.outline, count=marks.dots)
+def drawn_boundary(root: ElementTree.Element) -> str | None:
+    roles = sorted(set(drawn_paints(root).shown_roles()) & BOUNDARY_ROLES)
+    if roles:
+        return ROLE_REASON.format(named=", ".join(f"--{role}" for role in roles))
+    classes = sorted(_classes(root) & BOUNDARY_CLASSES)
+    if classes:
+        return CLASS_REASON.format(named=", ".join(classes))
     return None
 
 
-def drawn_map_problems(kind: str, spec: Mapping[str, Any]) -> list[str]:
+def drawn_boundary_problems(kind: str, spec: Mapping[str, Any]) -> list[str]:
     if kind not in MAPPED_KINDS:
         return []
     for root in _drawings(spec):
-        reason = drawn_map(root)
+        reason = drawn_boundary(root)
         if reason is not None:
-            return [DRAWN_MAP.format(kind=kind, reason=reason, pointer=MAP_POINTER)]
+            return [DRAWN_BOUNDARY.format(kind=kind, reason=reason, pointer=BOUNDARY_POINTER)]
     return []
 
 
-def map_marks(root: ElementTree.Element) -> MapMarks:
-    base, kit, place_dots, dots, outline = False, False, 0, 0, 0
-    for element, roles in _painted(root, {}):
-        tag = local_name(element.tag)
-        base = base or bool(roles & BASE_MAP_ROLES)
-        kit = kit or _kit_marked(element)
-        if tag in DOT_TAGS:
-            dots += 1
-            place_dots += int(bool(roles & PLACE_ROLES))
-        if tag in OUTLINE_TAGS:
-            outline = max(outline, _vertices(element))
-    return MapMarks(base=base, kit=kit, place_dots=place_dots, dots=dots, outline=outline)
-
-
-def _kit_marked(element: ElementTree.Element) -> bool:
-    classes = set((element.get("class") or "").split())
-    return bool(classes & KIT_MAP_CLASSES) or KIT_PIN_ATTRIBUTE in element.attrib
+def _classes(root: ElementTree.Element) -> set[str]:
+    return {name for element in root.iter() for name in (element.get(CLASS_ATTRIBUTE) or "").split()}
 
 
 def _drawings(spec: Mapping[str, Any]) -> Iterator[ElementTree.Element]:
@@ -123,24 +78,3 @@ def _svg_nodes(value: Any) -> Iterator[Mapping[str, Any]]:
     elif isinstance(value, list):
         for item in value:
             yield from _svg_nodes(item)
-
-
-def _painted(
-    element: ElementTree.Element, inherited: Mapping[str, frozenset[str]]
-) -> Iterator[tuple[ElementTree.Element, frozenset[str]]]:
-    paints = {**inherited, **_own_paints(element)}
-    yield element, frozenset[str]().union(*paints.values())
-    for child in element:
-        yield from _painted(child, paints)
-
-
-def _own_paints(element: ElementTree.Element) -> dict[str, frozenset[str]]:
-    found = {name: frozenset(paint_roles(value)) for name, value in element.attrib.items() if name in PAINTS}
-    for name, value in css_declarations(element.get("style") or ""):
-        if name in PAINTS:
-            found[name] = frozenset(paint_roles(value))
-    return found
-
-
-def _vertices(element: ElementTree.Element) -> int:
-    return max(len(NUMBER.findall(element.get(name) or "")) // 2 for name in OUTLINE_ATTRIBUTES)

@@ -11,11 +11,12 @@ from app.core.errors import InvalidInput
 from app.models import ComponentProposal, KnowledgePiece, KnowledgePieceSubject, User
 from app.research.component_proposals import ComponentProposalDraft
 from app.research.component_specs import checked_spec
+from app.research.drawn_art import KIT_POINTER
 from app.services.component_proposals import propose_component
 from app.services.monograph_generated import generated_document
 from app.services.review_queue_components import approve_component
 
-from ..research.general_spec_fixtures import TABLE, table_units
+from ..research.general_spec_fixtures import DRAWING, TABLE, drawing_units, table_units
 from .page_documents_seed import ADMIN, CRAFT, CRAFT_CLAIM as FACT, CRAFT_SLUG, seed
 from .testimony_seed import rolled_back_session
 
@@ -25,6 +26,11 @@ NOW = datetime(2026, 11, 20, 10, 0, tzinfo=UTC)
 RESEARCHER = uuid.UUID("9e0c0000-0000-4000-8000-000000000001")
 PROFESSOR = uuid.UUID("9e0c0000-0000-4000-8000-000000000002")
 LABEL = "page-docs-test-craft/chemistry/alum-mordant-table"
+SKETCH_LABEL = "page-docs-test-craft/chemistry/a-first-sketch"
+BELOW_THE_BAR = [
+    f"the drawing draws 1 shapes, fewer than the 6 a figure at the bar is drawn with; {KIT_POINTER}",
+    f"the drawing has no line work in ink: edge what it shows in --ink-1, --ink-2 or --ink-3; {KIT_POINTER}",
+]
 
 
 @pytest.fixture
@@ -59,6 +65,10 @@ def draft(**changes: Any) -> ComponentProposalDraft:
     return ComponentProposalDraft.model_validate({**values, **changes})
 
 
+def sketch(spec: dict[str, Any] = DRAWING) -> ComponentProposalDraft:
+    return draft(label=SKETCH_LABEL, kind="drawing", spec=spec, units=drawing_units(FACT))
+
+
 async def person(session: AsyncSession, user_id: uuid.UUID) -> User:
     found = await session.get(User, user_id)
     assert found is not None
@@ -71,6 +81,7 @@ async def test_a_delivered_component_waits_with_its_checked_spec_and_the_facts_i
     stored = await propose_component(session, await person(session, RESEARCHER), draft(), now=NOW)
     assert (stored.outcome, stored.status) == ("STORED", "PENDING")
     assert stored.message.startswith("Stored for review with its spec")
+    assert stored.advice == [] and "advice" not in stored.model_dump()
     row = await session.get(ComponentProposal, stored.proposal_id)
     assert row is not None
     assert row.spec == checked_spec("fact_table", TABLE).model_dump(mode="json")
@@ -157,3 +168,23 @@ async def test_a_unit_rests_only_on_shown_facts_and_their_numbers(
     with pytest.raises(InvalidInput, match=says):
         await propose_component(session, await person(session, RESEARCHER), changed, now=NOW)
     assert await session.scalar(select(ComponentProposal.id).where(ComponentProposal.label == LABEL)) is None
+
+
+async def test_a_drawing_below_the_art_bar_is_stored_with_the_bar_s_findings_as_advice(
+    session: AsyncSession,
+) -> None:
+    stored = await propose_component(session, await person(session, RESEARCHER), sketch(), now=NOW)
+    assert (stored.outcome, stored.status, stored.advice) == ("STORED", "PENDING", BELOW_THE_BAR)
+    assert stored.model_dump()["advice"] == BELOW_THE_BAR
+    assert await session.scalar(
+        select(ComponentProposal.kind).where(ComponentProposal.label == SKETCH_LABEL)
+    ) == ("drawing")
+
+
+async def test_a_drawing_that_draws_india_s_external_boundary_by_hand_is_refused(
+    session: AsyncSession,
+) -> None:
+    inked = 'fill="var(--ink-1)"'
+    border = {**DRAWING, "svg": DRAWING["svg"].replace(inked, 'fill="none" stroke="var(--map-border-intl)"')}
+    with pytest.raises(InvalidInput, match="draws India's external boundary by hand"):
+        await propose_component(session, await person(session, RESEARCHER), sketch(border), now=NOW)

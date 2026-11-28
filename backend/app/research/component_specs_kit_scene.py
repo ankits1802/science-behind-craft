@@ -8,7 +8,15 @@ from pydantic.alias_generators import to_camel
 
 from .art_kit import KIT_MOTIONS, SPECIES_PER_SCENE_MAX
 from .base import ContractModel, absent
-from .component_specs_kit import UNCITED, KitPartSpec, motion_problem, part_labels, parts_problem
+from .component_specs_kit import (
+    UNCITED,
+    KitPartSpec,
+    StatedColour,
+    motion_problem,
+    part_labels,
+    parts_problem,
+    stated_colours,
+)
 from .component_specs_plates_parts import DrawingElement
 from .component_specs_science_parts import SvgNode
 
@@ -25,6 +33,7 @@ __all__ = [
     "kit_scene_label_problems",
     "kit_scenes",
     "scene_form",
+    "scene_stated_colours",
 ]
 
 KIT_SCENE_KINDS = frozenset({"reaction_player", "dip_player", "stage_player", "choice_toggle", "label_card"})
@@ -99,3 +108,8 @@ def kit_scene_label_problems(spec: object, cited: Collection[str]) -> list[str]:
         for ref, where in part_labels(scene.parts, f"the kit scene at {path}")
         if ref not in cited
     ]
+
+
+def scene_stated_colours(spec: object) -> Iterator[StatedColour]:
+    for path, scene in kit_scenes(spec):
+        yield from stated_colours(scene.parts, f"the kit scene at {path}")

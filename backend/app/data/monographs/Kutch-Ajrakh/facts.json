@@ -1,0 +1,314 @@
+{
+ "kutch-ajrakh/design/indigo-ground-specimen": [
+  "C126",
+  "C086"
+ ],
+ "kutch-ajrakh/design/indigo-ground-print-photo": [
+  "C118",
+  "C126"
+ ],
+ "shared/chemistry/indican-indigo-leucoindigo-3d": [
+  "C154",
+  "C155"
+ ],
+ "kutch-ajrakh/chemistry/indoxyl-to-indigo-hypothesis": [
+  "category:Textiles-Based-Craft-Category:C106"
+ ],
+ "shared/chemistry/alizarin-aluminium-ring-structures": [
+  "C156",
+  "C093",
+  "C095"
+ ],
+ "shared/chemistry/indigo-in-cotton-fibre-explainer": [
+  "C154",
+  "C155",
+  "C086"
+ ],
+ "kutch-ajrakh/process/kut-fermenting-days-range": [
+  "C076",
+  "C077"
+ ],
+ "kutch-ajrakh/process/red-bath-hours-range": [
+  "C089",
+  "C090"
+ ],
+ "kutch-ajrakh/geography/suran-flowing-north-map": [
+  "C035",
+  "C039"
+ ],
+ "kutch-ajrakh/geography/suran-dry-below-tapar-dam-map": [
+  "C037",
+  "C039"
+ ],
+ "kutch-ajrakh/geology/dhamadka-epicentre-circle-map": [
+  "C022"
+ ],
+ "kutch-ajrakh/history/dhamadka-to-ajrakhpur-move-map": [
+  "C023"
+ ],
+ "kutch-ajrakh/geology/ajrakhpur-borewell-depth": [
+  "C042"
+ ],
+ "kutch-ajrakh/ecology/effluent-treatment-stats": [
+  "C056",
+  "C057"
+ ],
+ "kutch-ajrakh/geography/lower-sindh-ajrak-survey-stats": [
+  "C027"
+ ],
+ "kutch-ajrakh/geography/bhuj-ajrakhpur-dhamadka-distances": [
+  "C025",
+  "C023",
+  "C032",
+  "C033"
+ ],
+ "kutch-ajrakh/chemistry/what-if-lab": [
+  "C083",
+  "C085",
+  "C084",
+  "C093",
+  "C097",
+  "C095",
+  "C055",
+  "C041"
+ ],
+ "kutch-ajrakh/process/vat-setting-days": [
+  "C084",
+  "C085",
+  "C083"
+ ],
+ "kutch-ajrakh/process/red-bath-hours": [
+  "C089",
+  "C090"
+ ],
+ "kutch-ajrakh/society/khavda-khatris-2011-dots": [
+  "C045"
+ ],
+ "kutch-ajrakh/overview/listen": [
+  "C001",
+  "C068",
+  "C078",
+  "C002",
+  "C003",
+  "C006",
+  "C007",
+  "C004",
+  "C128",
+  "C099",
+  "C100",
+  "C101",
+  "C093",
+  "C095",
+  "C072",
+  "C055",
+  "C008"
+ ],
+ "kutch-ajrakh/overview/check-yourself-quiz": [
+  "C078",
+  "C081",
+  "C063",
+  "C117",
+  "C014",
+  "C129",
+  "C067",
+  "C070",
+  "C089",
+  "C091"
+ ],
+ "kutch-ajrakh/overview/ask-next": [
+  "C083",
+  "C079",
+  "C043",
+  "C062",
+  "C056",
+  "C072"
+ ],
+ "kutch-ajrakh/overview/answer-in-hindi-and-urdu": [
+  "C001",
+  "C068",
+  "C078",
+  "C093",
+  "C095",
+  "C072",
+  "C086",
+  "C118"
+ ],
+ "kutch-ajrakh/chemistry/ai-cloth-lifted-from-vat": [
+  "C086"
+ ],
+ "kutch-ajrakh/chemistry/ai-video-blue-in-the-air": [
+  "C086"
+ ],
+ "kutch-ajrakh/history/ai-caravan-on-salt-flat": [
+  "C007",
+  "C009"
+ ],
+ "kutch-ajrakh/design/ai-double-sided-ajrakh-drying": [
+  "C128"
+ ],
+ "kutch-ajrakh/geography/ai-dry-riverbed-and-well": [
+  "C039",
+  "C037",
+  "C040"
+ ],
+ "kutch-ajrakh/economics/ai-stacked-printed-yardage": [
+  "C136",
+  "C140"
+ ],
+ "kutch-ajrakh/design/ai-block-divided-into-sixteen": [
+  "C117"
+ ],
+ "kutch-ajrakh/process/ai-cloth-steeping-in-saaj": [
+  "C063"
+ ],
+ "kutch-ajrakh/overview/how-this-answer-was-made": [
+  "C068",
+  "C078",
+  "C157",
+  "C007",
+  "C009",
+  "C015",
+  "C134",
+  "C004",
+  "C128",
+  "C039",
+  "C037",
+  "C040",
+  "C136",
+  "C140",
+  "C132",
+  "C133",
+  "C117",
+  "C014",
+  "C063",
+  "C067",
+  "C070"
+ ],
+ "kutch-ajrakh/overview/source-list": [
+  "C001",
+  "C068",
+  "C078",
+  "C087",
+  "C086",
+  "C003",
+  "C004",
+  "C106",
+  "C100",
+  "C070",
+  "C093",
+  "C072",
+  "C097",
+  "C108",
+  "C114",
+  "C101",
+  "C064",
+  "C071",
+  "C076",
+  "C080",
+  "C082",
+  "C149",
+  "C098",
+  "C061",
+  "C055",
+  "C158",
+  "C112",
+  "C095",
+  "C090",
+  "C094",
+  "C111",
+  "C063",
+  "C148",
+  "C157",
+  "C013",
+  "C006",
+  "C046",
+  "C035",
+  "C051",
+  "C037",
+  "C023",
+  "C032",
+  "C007",
+  "C132",
+  "C029",
+  "C133",
+  "C135",
+  "C058",
+  "C134",
+  "C083",
+  "C099",
+  "C128",
+  "C115",
+  "C117",
+  "C062",
+  "C067",
+  "C074",
+  "C075",
+  "C079",
+  "C081",
+  "C088",
+  "C089",
+  "C091",
+  "C084",
+  "C105",
+  "C025",
+  "C033",
+  "C009",
+  "C142",
+  "C154",
+  "C155",
+  "C002",
+  "C096",
+  "C073",
+  "C113",
+  "C053",
+  "C039",
+  "C022",
+  "C040",
+  "C024",
+  "C011",
+  "C021",
+  "C020",
+  "C140",
+  "C119",
+  "C141",
+  "C129",
+  "C008",
+  "C012",
+  "C028",
+  "C034",
+  "C065",
+  "C077",
+  "C092",
+  "C085",
+  "C019",
+  "C045",
+  "C156",
+  "C027",
+  "C014",
+  "C015",
+  "C016",
+  "C118",
+  "C047",
+  "C138",
+  "C048",
+  "C049",
+  "C137",
+  "C131",
+  "C153",
+  "C057",
+  "C136",
+  "C026",
+  "C030",
+  "C125",
+  "C124",
+  "C041",
+  "C060",
+  "C042",
+  "C043",
+  "C056",
+  "C160"
+ ],
+ "kutch-ajrakh/overview/kin-craft-sources": [
+  "C159"
+ ]
+}

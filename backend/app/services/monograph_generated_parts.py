@@ -21,6 +21,7 @@ from app.models import (
 from app.models.enums import DISCIPLINES
 from app.research.component_specs_general_delivery import DeliveredComponent
 
+from .borrowed_kin import held_by_kin
 from .component_library import library_components
 from .component_places import PlaceBinding, component_binding, subject_place_keys
 from .component_places_held import held_by_place
@@ -151,11 +152,9 @@ async def held_rows(
     held = await held_claims(session, subject, cited)
     if subject.kind != CRAFT:
         held |= await _told_alike(session, cited, page_claims)
-    placed = await held_by_place(session, subject, borrowed)
+    drawn = await held_by_place(session, subject, borrowed) | await held_by_kin(session, subject, borrowed)
     return [
-        row
-        for row in rows
-        if not _borrowed(row, owner) or row.id in placed or set(row.claimIds or ()) <= held
+        row for row in rows if not _borrowed(row, owner) or row.id in drawn or set(row.claimIds or ()) <= held
     ]
 
 

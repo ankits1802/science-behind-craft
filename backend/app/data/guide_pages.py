@@ -1,8 +1,9 @@
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 
-__all__ = ["CONTINUED", "PAGE_BYTES", "PagedText", "guide_title", "paged"]
+__all__ = ["CONTINUED", "PAGE_BYTES", "PagedText", "guide_title", "paged", "paged_by_section"]
 
 PAGE_BYTES = 6000
 WIDEST_CHARACTER_BYTES = 4
@@ -30,12 +31,20 @@ class _Piece:
 
 
 def paged(text: str, *, size: int = PAGE_BYTES) -> tuple[PagedText, ...]:
+    return _paged(text, size, lambda piece: True)
+
+
+def paged_by_section(text: str, *, size: int) -> tuple[PagedText, ...]:
+    return _paged(text, size, lambda piece: not piece.first)
+
+
+def _paged(text: str, size: int, joins: Callable[[_Piece], bool]) -> tuple[PagedText, ...]:
     if size < WIDEST_CHARACTER_BYTES:
         raise ValueError(f"a guide page holds at least {WIDEST_CHARACTER_BYTES} bytes, not {size}")
     pieces = [piece for title, part in _sections(text) for piece in _pieces(title, part, size)]
     return tuple(
         PagedText(body="".join(piece.text for piece in page), sections=_titles(page))
-        for page in _packed(pieces, size)
+        for page in _packed(pieces, size, joins)
     )
 
 
@@ -107,11 +116,11 @@ def _cut(line: str, size: int) -> list[str]:
     return [*chunks, current] if current else chunks
 
 
-def _packed(pieces: list[_Piece], size: int) -> list[list[_Piece]]:
+def _packed(pieces: list[_Piece], size: int, joins: Callable[[_Piece], bool]) -> list[list[_Piece]]:
     pages: list[list[_Piece]] = []
     used = 0
     for piece in pieces:
-        if pages and used + piece.size <= size:
+        if pages and joins(piece) and used + piece.size <= size:
             pages[-1].append(piece)
             used += piece.size
             continue

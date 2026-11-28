@@ -3,10 +3,11 @@ from __future__ import annotations
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-__all__ = ["BROWSER_PATH", "RENDERER_PORT", "RendererSettings"]
+__all__ = ["BROWSER_PATH", "RENDERER_PORT", "RENDERS_AT_ONCE", "RendererSettings"]
 
 BROWSER_PATH = "/opt/chrome-headless-shell/current/chrome-headless-shell"
 RENDERER_PORT = 8091
+RENDERS_AT_ONCE = 3
 
 
 class RendererSettings(BaseSettings):

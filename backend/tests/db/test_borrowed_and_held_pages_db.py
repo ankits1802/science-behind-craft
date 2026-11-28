@@ -21,7 +21,6 @@ from app.services.trust_tiers import publishes_at_once
 from ..research.general_spec_fixtures import table_units
 from .component_lifecycle_seed import (
     ADMIN,
-    BARE_CLAIM,
     FOREIGN,
     NEW,
     NOW,
@@ -48,10 +47,10 @@ from .testimony_seed import rolled_back_session
 pytestmark = pytest.mark.db
 
 SUBJECT = {"kind": "craft", "slug": CRAFT_SLUG}
-BORROWED = (
-    f"{FOREIGN} is borrowed from the shared library and its units cite 1 fact this page does not hold "
-    f"({BARE_CLAIM}). Build Page Docs Test Craft's own fact_table on its own facts in this draft or bundle, "
-    "and place that instead."
+UNKIN = (
+    f"{CONCEPT_PLAYER} is borrowed from the shared library and its units cite 1 fact this page does not hold "
+    f"({CRAFT_CLAIM}). Build Page Docs Test Bare's own reaction_player on its own facts in this draft or "
+    "bundle, and place that instead."
 )
 PLACE = HoldPlace(site=SITE, client_name="Claude", now=NOW)
 
@@ -86,31 +85,39 @@ def linked(label: str, kind: str) -> dict[str, Any]:
     return {"proposal": proposal}
 
 
-async def test_a_borrowed_component_citing_facts_the_page_does_not_hold_is_refused_at_edit_preview_and_propose(
+async def test_a_shared_figure_kin_to_the_page_is_placed_at_edit_preview_and_propose_on_facts_it_does_not_hold(
     session: AsyncSession,
 ) -> None:
     user = await person(session, PROPOSER)
     draft = await create_draft(session, user, PageSubject.model_validate(SUBJECT), now=NOW)
     for added in ({"layout": placed(FOREIGN)}, {"components": [linked(FOREIGN, "fact_table")]}):
-        with pytest.raises(InvalidInput) as refused:
-            await add_to_draft(session, user, draft.id, DraftAddition.model_validate(added), now=NOW)
-        assert str(refused.value) == BORROWED
+        await add_to_draft(session, user, draft.id, DraftAddition.model_validate(added), now=NOW)
     bundle = PageBundle.model_validate(
         {"subject": SUBJECT, "components": [linked(FOREIGN, "fact_table")], "layout": placed(FOREIGN)}
     )
     previewed = await preview_page(session, user, bundle, site=SITE, now=NOW)
+    assert [(part.part, part.outcome) for part in previewed.parts] == [
+        ("component", "SHOWN"),
+        ("layout", "SHOWN"),
+    ]
     proposed = await propose_page(session, user, bundle, tools=tools(), now=NOW)
-    for parts in (previewed.parts, proposed.parts):
-        assert [(part.part, part.outcome, part.message) for part in parts] == [
-            ("component", "REFUSED", BORROWED),
-            ("layout", "REFUSED", BORROWED),
-        ]
-    assert (
-        await session.scalar(
-            select(func.count()).select_from(ComponentProposal).where(ComponentProposal.label == FOREIGN)
+    assert [(part.part, part.outcome) for part in proposed.parts] == [
+        ("component", "ACCEPTED"),
+        ("layout", "ACCEPTED"),
+    ]
+
+
+async def test_a_shared_figure_is_refused_where_it_is_not_kin_and_the_page_lacks_its_facts(
+    session: AsyncSession,
+) -> None:
+    user = await person(session, PROPOSER)
+    bare = {"kind": "craft", "slug": BARE_SLUG}
+    draft = await create_draft(session, user, PageSubject.model_validate(bare), now=NOW)
+    with pytest.raises(InvalidInput) as refused:
+        await add_to_draft(
+            session, user, draft.id, DraftAddition.model_validate({"layout": placed(CONCEPT_PLAYER)}), now=NOW
         )
-        == 0
-    )
+    assert str(refused.value) == UNKIN
 
 
 async def test_a_borrowed_component_whose_facts_the_page_holds_is_still_placed(session: AsyncSession) -> None:
@@ -139,13 +146,12 @@ async def test_a_borrowed_component_whose_facts_the_page_holds_is_still_placed(s
     ]
 
 
-async def test_the_page_draws_a_borrowed_component_only_when_it_holds_every_fact_its_units_cite(
+async def test_the_page_draws_the_shared_figures_kin_to_it_whether_or_not_it_holds_their_facts(
     session: AsyncSession,
 ) -> None:
     subject = await subject_by_key(session, "craft", CRAFT_SLUG)
     labels = {component.label for component in await subject_components(session, subject, [])}
-    assert CONCEPT_PLAYER in labels
-    assert FOREIGN not in labels
+    assert {CONCEPT_PLAYER, FOREIGN} <= labels
 
 
 async def _shared(session: AsyncSession) -> list[KnowledgePiece]:
@@ -174,14 +180,14 @@ async def test_a_category_page_holds_the_facts_of_the_crafts_on_its_shelves_what
         assert drawn == [CONCEPT_PLAYER, FOREIGN], told
 
 
-async def test_a_craft_page_holds_a_shared_figure_by_its_own_facts_whatever_science_it_tells(
+async def test_a_craft_page_draws_the_shared_figures_kin_to_it_and_a_sibling_they_do_not_apply_to_only_by_its_facts(
     session: AsyncSession,
 ) -> None:
     shared = await _shared(session)
     bare = await subject_by_key(session, "craft", BARE_SLUG)
     assert CONCEPT_PLAYER not in [row.label for row in await held_rows(session, bare, shared, [CRAFT_CLAIM])]
     craft = await subject_by_key(session, "craft", CRAFT_SLUG)
-    assert [row.label for row in await held_rows(session, craft, shared, [])] == [CONCEPT_PLAYER]
+    assert [row.label for row in await held_rows(session, craft, shared, [])] == [CONCEPT_PLAYER, FOREIGN]
 
 
 async def test_only_an_account_whose_proposals_reach_readers_at_once_has_its_pages_held(

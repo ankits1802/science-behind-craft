@@ -14,27 +14,18 @@ from .page_report_rules import OPENING, node_text
 from .spec_strings import spec_strings
 
 __all__ = [
-    "CUT",
     "KIT_GUIDES",
-    "LIST_KEPT",
-    "TEXT_KEPT",
+    "WORKED_PAGE_BYTES",
     "WORKED_PREFIX",
     "KitGuide",
     "WorkedPage",
     "kit_page",
-    "trimmed_spec",
     "worked_chapter",
     "worked_topic",
 ]
 
 WORKED_PREFIX = "ajrakh-"
-TEXT_KEPT = 160
-LIST_KEPT = 3
-NODE_DEPTH_KEPT = 2
-UNITS_SHOWN = 16
-LINE_KEPT = 140
-CUT = "…"
-TAG, CHILDREN = "tag", "children"
+WORKED_PAGE_BYTES = 24_000
 FENCE_MARK, FENCE_STAND_IN = "`", "'"
 HEAD = (
     "# Kutch Ajrakh, worked: {title}\n\n"
@@ -42,19 +33,16 @@ HEAD = (
     "its live document as the worked example of how a page is thought through. {home} Its {entries} layout "
     "entries hold {units} text units and {count} components: {kinds}. Read it for the thinking, never as a "
     "template: what in Ajrakh's facts called for each figure, "
-    "where it sits beside its prose and how it is built. Your craft's own facts call for figures of their own, "
+    "where it sits beside its prose and how it is built, every component on a page of its own with its spec "
+    "whole. Your craft's own facts call for figures of their own, "
     "with labels, units and facts of their own. Why Ajrakh has each kind, and which tool makes it, is in the "
     "cookbook (`cookbook/1`).\n\n"
 )
 ORDER_HEAD = (
-    "## The chapter in order\n\n"
-    "Every entry outside a component, top to bottom as the page draws it: a text unit by its id and tag with "
-    f"its words cut at {LINE_KEPT} characters, a component by its label and kind (its own section follows).\n\n"
+    "**The chapter in order.** Every entry outside a component, top to bottom as the page draws it: a text "
+    "unit by its id and tag with its words, a component by its label and kind (its own page follows).\n\n"
 )
-SPEC_NOTE = (
-    f"Its spec as stored, every text past {TEXT_KEPT} characters, every list past {LIST_KEPT} items and every "
-    f"drawing below {NODE_DEPTH_KEPT} levels cut where `{CUT}` stands; ids such as `u0001` are its units:"
-)
+SPEC_NOTE = "Its spec as stored, whole; ids such as `u0001` are its units:"
 NO_SPEC = "No spec is stored for it: the authored page draws it from its own markup."
 NOTHING = "nothing"
 GENERATED_HOME = "A generated page holds it as its `{chapter}` chapter."
@@ -128,8 +116,7 @@ class WorkedPage:
         unit = self.content.units.get(ref)
         if unit is None:
             return ""
-        words = " ".join(node_text(unit.nodes).split()).replace(FENCE_MARK, FENCE_STAND_IN)
-        return words if len(words) <= LINE_KEPT else words[:LINE_KEPT] + CUT
+        return " ".join(node_text(unit.nodes).split()).replace(FENCE_MARK, FENCE_STAND_IN)
 
     def entries(self, chapter: str) -> list[LayoutEntry]:
         return [entry for entry in self.content.layout if entry.chapter == chapter]
@@ -168,22 +155,6 @@ def worked_chapter(page: WorkedPage, key: str) -> str:
     order = ORDER_HEAD + "".join(f"{n}. {line}\n" for n, line in enumerate(lines, start=1) if line)
     sections = [_component_section(page, component, top) for component in components]
     return "\n".join([head + order, *sections])
-
-
-def trimmed_spec(value: Any, depth: int = 0) -> Any:
-    if isinstance(value, str):
-        return value if len(value) <= TEXT_KEPT else value[:TEXT_KEPT] + CUT
-    if isinstance(value, Mapping):
-        node = _is_node(value)
-        if node and depth >= NODE_DEPTH_KEPT:
-            return {TAG: value[TAG], CHILDREN: f"{CUT} {_node_count(value) - 1} drawing nodes"}
-        nested = depth + 1 if node else depth
-        return {key: trimmed_spec(item, nested) for key, item in value.items()}
-    if isinstance(value, list):
-        kept = [trimmed_spec(item, depth) for item in value[:LIST_KEPT]]
-        rest = len(value) - LIST_KEPT
-        return [*kept, f"{CUT} and {rest} more"] if rest > 0 else kept
-    return value
 
 
 def kit_page(guide: KitGuide, text: str) -> str:
@@ -246,25 +217,12 @@ def _unit_lines(page: WorkedPage, component: ComponentEntry) -> list[str]:
     held = page.held_units(component)
     if not held:
         return ["- Its units: none of its own."]
-    shown = [f"  - `{ref}`: {page.unit_line(ref) or '(no words)'}" for ref in held[:UNITS_SHOWN]]
-    more = len(held) - UNITS_SHOWN
-    tail = [f"  - {CUT} and {more} more."] if more > 0 else []
-    return [f"- Its units ({len(held)}), each a text a reader sees:", *shown, *tail]
+    shown = [f"  - `{ref}`: {page.unit_line(ref) or '(no words)'}" for ref in held]
+    return [f"- Its units ({len(held)}), each a text a reader sees:", *shown]
 
 
 def _spec_lines(spec: Mapping[str, Any] | None) -> list[str]:
     if spec is None:
         return [NO_SPEC]
-    shown = json.dumps(trimmed_spec(spec), ensure_ascii=False, indent=1).replace(FENCE_MARK, FENCE_STAND_IN)
+    shown = json.dumps(spec, ensure_ascii=False, indent=1).replace(FENCE_MARK, FENCE_STAND_IN)
     return [SPEC_NOTE, "", "```json", shown, "```"]
-
-
-def _is_node(value: Mapping[str, Any]) -> bool:
-    return isinstance(value.get(TAG), str)
-
-
-def _node_count(node: Mapping[str, Any]) -> int:
-    children = node.get(CHILDREN)
-    if not isinstance(children, list):
-        return 1
-    return 1 + sum(_node_count(child) for child in children if isinstance(child, Mapping))

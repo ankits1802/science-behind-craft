@@ -2,6 +2,7 @@
 
 import { useId, useState, type ReactNode } from "react";
 
+import { BeyondInset } from "@/components/map/place-context/GroundBeyond";
 import { GroundCredits, GroundTables, groundValueCount, PlaceSource } from "@/components/map/place-context/GroundCredits";
 import { GroundFacts, type NotesFor } from "@/components/map/place-context/GroundFacts";
 import { GroundLegend } from "@/components/map/place-context/GroundLegend";
@@ -101,6 +102,7 @@ export function GroundFigure({ ground, notes = [], renderUnit }: GroundFigurePro
   const dek = frameDek(ground.radiusKm, ground.places.length);
   const values = groundValueCount(ground);
   const abroad = ground.abroad ?? NO_PINS;
+  const beyond = ground.beyond ?? NO_PINS;
   const rivers = useGroundRivers(ground.rivers, ground.frame);
   return (
     <figure className="kv-figure" data-testid="why-here" data-places={ground.places.length}>
@@ -113,10 +115,11 @@ export function GroundFigure({ ground, notes = [], renderUnit }: GroundFigurePro
         <div className="grid min-w-0 gap-4">
           <GroundMap frame={ground.frame} pins={mapPins(ground.places)} deposits={ground.deposits} radiusKm={ground.radiusKm} title={title} description={dek} marks={{ abroad, rivers }} />
           <GroundLegend frame={ground.frame} deposits={ground.deposits} classes={ground.classes} radiusKm={ground.radiusKm} placed={PLACED_LABEL} named={{ abroad: abroad.length > 0, rivers: rivers.length > 0 }} />
+          {beyond.length > 0 ? <BeyondInset pins={beyond} home={ground.places} /> : null}
         </div>
         <Places ground={ground} notes={notesWriter(notes, renderUnit)} />
       </div>
-      <GroundCredits layers={ground.layers} datasets={ground.datasets} sources={ground.sources} marks={{ abroad, rivers: rivers.map((drawn) => drawn.river) }} />
+      <GroundCredits layers={ground.layers} datasets={ground.datasets} sources={ground.sources} marks={{ abroad: [...abroad, ...beyond], rivers: rivers.map((drawn) => drawn.river) }} />
       <details className="mt-2 min-w-0">
         <summary className="kv-link inline-flex min-h-target cursor-pointer items-center font-ui text-ui">{`All ${values} values`}</summary>
         <div className="overflow-x-auto pt-2">

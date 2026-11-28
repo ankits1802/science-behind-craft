@@ -163,8 +163,9 @@ to your places.
    day it was read and its SHA-256. That is how a layer is checked and named in prose; a layer the
    page marks as holding no record is refused until one is held.
 
-A map you draw yourself, as a `drawing` or your own SVG (an outline, a base map's colours, place
-dots), is refused with a pointer to the `map_layer` and the `timeline_map`.
+A map you draw yourself, as a `drawing` or your own SVG, is allowed (decision 0262); only India's
+outline or international border drawn by hand is refused, with a pointer to the `map_layer`, the
+`timeline_map` and a coded figure's `map`, which draw the Survey of India outline.
 
 ## Contributed datasets
 

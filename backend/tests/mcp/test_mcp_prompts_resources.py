@@ -151,7 +151,10 @@ async def test_write_a_section_and_deliver_a_component_add_their_own_rules() -> 
         "`preview_page` with a bundle",
         "Call `propose_page` with the same bundle or draft",
     )
-    assert 'sections [{field "HISTORY", sentences}]' in section and "one refused sentence refuses" in section
+    assert (
+        'sections [{field "HISTORY", sentences}]' in section
+        and "a refused sentence is left out alone" in section
+    )
     component = await prompt_text("propose_component", {"craft_slug": "Kutch-Ajrakh", "need": "molecules"})
     assert component.startswith("Find or deliver a 3D molecule for the craft Kutch-Ajrakh")
     assert "## Components" in component and "## Pages" in component

@@ -139,7 +139,12 @@ async def stored_proposal(
     if row.status == APPROVED and registers(row):
         await _registered_at_once(session, row)
     return ComponentProposalResult(
-        outcome="STORED", proposal_id=row.id, status=row.status, label=draft.label, message=_message(row)
+        outcome="STORED",
+        proposal_id=row.id,
+        status=row.status,
+        label=draft.label,
+        message=_message(row),
+        advice=[] if delivery is None else list(delivery.advice),
     )
 
 

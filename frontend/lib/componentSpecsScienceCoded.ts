@@ -6,7 +6,7 @@ import { mapBoxShape, STILL_PATH, watersShape } from "@/lib/mapStillShape";
 import { integer, list, matching, nullable, number, object, oneOf, optional, positive, ruled, text, type Shape } from "@/lib/shape";
 
 export const CODED_FIGURE_KIND = "coded_figure";
-export const CODED_LIBRARIES = ["d3", "three"] as const;
+export const CODED_LIBRARIES = ["d3", "three", "anime", "rough"] as const;
 export const MAP_LAYERS = ["states", "districts", "rivers", "relief"] as const;
 
 export type CodedLibrary = (typeof CODED_LIBRARIES)[number];

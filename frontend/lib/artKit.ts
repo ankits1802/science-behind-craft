@@ -7,9 +7,10 @@ export const ART_KIT = {
   families: ["textiles", "metal", "clay", "stone", "wood", "leather", "fibre", "paper", "more"],
   layouts: { steps: [2, 6], before_after: [2, 2], section: [1, 1], sequence: [2, 6] },
   partsPerPanelMax: 3,
-  speciesPerSceneMax: 8,
+  speciesPerSceneMax: 16,
   layers: [2, 6],
   earth: "earth",
+  statedColour: "^#[0-9A-Fa-f]{6}$",
   motions: ["dip", "take", "dry", "react"],
   motifs: MOTIFS,
   parts: {
@@ -60,11 +61,20 @@ export const FAMILY_NAMES: Readonly<Record<KitFamily, string>> = {
 
 const MATERIAL_TOKEN = /^--(?:dye-([a-z]+(?:-[a-z]+)*)|dip-[1-4])$/;
 const RECORDED: ReadonlySet<string> = new Set(DEPICTED_MATERIALS);
+const STATED_COLOUR = new RegExp(ART_KIT.statedColour);
 
 export function depictedToken(token: string): boolean {
   const found = MATERIAL_TOKEN.exec(token);
   if (!found) return false;
   return found[1] === undefined || RECORDED.has(found[1]);
+}
+
+export function statedColour(material: string): boolean {
+  return STATED_COLOUR.test(material);
+}
+
+export function kitMaterial(material: string): boolean {
+  return depictedToken(material) || statedColour(material);
 }
 
 export function materialName(token: string): string {

@@ -60,10 +60,29 @@ async def test_a_stored_explainer_whose_reaction_changed_is_built_again() -> Non
     assert block.reactions[0].label == "Scrap iron dissolving into iron acetate"
 
 
-async def test_a_stored_explainer_drawn_below_the_bar_is_never_reused_and_is_drawn_again_at_the_bar() -> None:
+async def test_a_stored_explainer_whose_timer_reads_no_frame_flag_is_never_reused_and_is_drawn_again() -> (
+    None
+):
     recorded = SimulationBlock.model_validate(mechanism_golden()["block"])
     explainer = DraftModel([mechanism_draft()])
     shared = builder(DraftModel([]), stored_mechanism(recorded), matter=matter(), explainer=explainer)
     (block,) = (await shared.build(iron_ask())).blocks
     assert block.reuse is None and len(explainer.calls) == 1
     assert block.html == IRON_AT_THE_BAR
+
+
+async def test_a_stored_explainer_below_only_the_design_bar_is_reused_with_its_miss_kept_as_a_warning() -> (
+    None
+):
+    linen = IRON_AT_THE_BAR.replace("background:var(--sunk)", "background:linen")
+    stored = SimulationBlock.model_validate(mechanism_golden()["block"] | at_the_bar(linen))
+    explainer = DraftModel([mechanism_draft()])
+    shared = builder(DraftModel([]), stored_mechanism(stored), matter=matter(), explainer=explainer)
+    built = await shared.build(iron_ask())
+    (block,) = built.blocks
+    assert block.reuse is not None and explainer.calls == [] and block.html == linen
+    assert built.warnings == (
+        "names the colour 'linen'; name a design role instead: var(--ink-1) to var(--ink-3), var(--rule), "
+        "var(--rule-strong), var(--ground), var(--raised), var(--sunk), a --chart-* role, and var(--indigo) "
+        "only on a control",
+    )

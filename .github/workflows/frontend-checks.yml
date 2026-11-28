@@ -204,7 +204,7 @@ jobs:
           NEXT_PUBLIC_API_URL: http://127.0.0.1:8000
         run: npm run test:smoke
 
-      - name: Measure the craft pages on a slowed phone against their budget
+      - name: Measure the craft pages on a slowed phone and warn of any past their budget
         if: ${{ !cancelled() }}
         env:
           E2E_SMOKE: "1"
