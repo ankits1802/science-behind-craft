@@ -19,7 +19,13 @@ from app.models.open_pictures import (
 
 from .base import ContractModel, HttpsUrl
 from .images import clipped
-from .licences import ALL_RIGHTS_RESERVED, NO_DERIVATIVES, NON_COMMERCIAL, licence_restriction, open_licence
+from .licences import (
+    ALL_RIGHTS_RESERVED,
+    licence_restrictions,
+    no_derivatives,
+    redistributable,
+    shown_licence,
+)
 
 __all__ = [
     "COMMONS",
@@ -44,20 +50,18 @@ COMMONS, OPENVERSE, FLICKR = OPEN_PICTURE_SITES
 SITE_NAMES = {COMMONS: "Wikimedia Commons", OPENVERSE: "Openverse", FLICKR: "Flickr"}
 OPEN_TERMS_VERSION = "open-licence-2026-11-24"
 PHOTO_PREFIX = "Photo: "
-ACCEPTED = "KalaVigyan takes only public domain, CC0, CC BY or CC BY-SA pictures, any version"
+ACCEPTED = (
+    "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
+    "terms too; an NC or ND picture is shown on its pages, whole, and never handed on"
+)
 NOT_A_PICTURE_PAGE = (
     "{url} is not a picture's page on Wikimedia Commons (commons.wikimedia.org/wiki/File:...), Openverse "
     "(openverse.org/image/<id>) or Flickr (flickr.com/photos/<owner>/<id>)"
 )
 NO_LICENCE = f"Its page states no licence, so it cannot be shown; {ACCEPTED}."
-RESTRICTED = "Its licence, {licence}, {why}; " + ACCEPTED + "."
+RESERVED = "Its licence, {licence}, reserves all rights, so it cannot be shown; " + ACCEPTED + "."
 NOT_OPEN = "Its licence, {licence}, is not one KalaVigyan takes; " + ACCEPTED + "."
 NO_AUTHOR = "Its page names no author to credit, so it cannot be shown."
-WHY_RESTRICTED = {
-    NON_COMMERCIAL: "forbids commercial use (NC)",
-    NO_DERIVATIVES: "forbids changes such as a crop (ND)",
-    ALL_RIGHTS_RESERVED: "reserves all rights",
-}
 UNCREDITED = frozenset(
     {"unknown", "unknown author", "author unknown", "anonymous", "not provided", "n/a", "none", "no author"}
 )
@@ -81,7 +85,7 @@ FLICKR_PHOTO = re.compile(r"^/photos/(?P<owner>[A-Za-z0-9@_.-]+)/(?P<id>\d{1,20}
 FLICKR_SHORT = re.compile(r"^/p/(?P<code>[1-9a-km-zA-HJ-NP-Z]{1,16})/?$")
 BASE58 = "123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"
 CC_URL = re.compile(
-    r"creativecommons\.org/(?:licenses/(?P<kind>by|by-sa)/(?P<version>\d+(?:\.\d+)?)"
+    r"creativecommons\.org/(?:licenses/(?P<kind>by(?:-nc)?(?:-sa|-nd)?)/(?P<version>\d+(?:\.\d+)?)"
     r"|publicdomain/(?P<dedication>zero|mark)/(?P<dedicated>\d+(?:\.\d+)?))",
     re.IGNORECASE,
 )
@@ -127,6 +131,14 @@ class OpenSource(ContractModel):
     height: int | None = Field(default=None, ge=1)
     read_at: AwareDatetime
 
+    @property
+    def handed_on(self) -> bool:
+        return redistributable(self.licence, self.licence_url)
+
+    @property
+    def whole(self) -> bool:
+        return no_derivatives(self.licence, self.licence_url)
+
 
 def open_link(url: str) -> OpenLink:
     parts = urlsplit(url.strip())
@@ -164,12 +176,12 @@ def credited_licence(name: str | None, url: str | None) -> str:
     if stated is None and not url:
         raise InvalidInput(NO_LICENCE)
     named = stated or str(url)
-    restriction = licence_restriction(stated) or licence_restriction(url)
-    if restriction is not None:
-        raise InvalidInput(RESTRICTED.format(licence=named, why=WHY_RESTRICTED[restriction]))
-    if not (open_licence(stated) or open_licence(url)):
+    restricted = licence_restrictions(stated) | licence_restrictions(url)
+    if ALL_RIGHTS_RESERVED in restricted:
+        raise InvalidInput(RESERVED.format(licence=named))
+    if not (shown_licence(stated) or shown_licence(url)):
         raise InvalidInput(NOT_OPEN.format(licence=named))
-    if stated is not None and open_licence(stated):
+    if stated is not None and shown_licence(stated) and licence_restrictions(stated) >= restricted:
         return clipped(stated, OPEN_LICENCE_CHARS)
     return _licence_of_url(url) or named
 

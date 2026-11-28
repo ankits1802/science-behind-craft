@@ -14,6 +14,8 @@ from .page_export_model import ExportReference, ExportText, Role, Run, RunStyle
 __all__ = ["CITE_MARK", "TAG_ROLES", "PageTexts", "page_references", "rich_runs"]
 
 CITE_MARK = "cite"
+LINK_MARK = "link"
+HREF = "href"
 MARK = "m"
 CHILDREN = "c"
 SOURCES = "g"
@@ -52,6 +54,10 @@ class PageTexts:
     def units(self, refs: Iterable[str | None], role: Role | None = None) -> list[ExportText]:
         found = (self.unit(ref, role) for ref in dict.fromkeys(refs))
         return [text for text in found if text is not None]
+
+    def link(self, ref: str | None) -> str | None:
+        unit = self.content.units.get(ref) if ref else None
+        return next(_links(unit.nodes), None) if unit is not None else None
 
     def marker(self, keys: Iterable[str]) -> str:
         sources = self.content.sources
@@ -92,6 +98,16 @@ def _reference_text(source: CitedSource) -> str:
     year = str(source.year) if source.year else None
     parts = (source.full_title or source.title, source.publisher, year)
     return CREDIT_SEPARATOR.join(part for part in parts if part)
+
+
+def _links(nodes: Sequence[Any]) -> Iterator[str]:
+    for node in nodes:
+        if not isinstance(node, Mapping):
+            continue
+        if node.get(MARK) == LINK_MARK and isinstance(node.get(HREF), str):
+            yield node[HREF]
+        children = node.get(CHILDREN, [])
+        yield from _links(children if isinstance(children, list) else [])
 
 
 def _merged(runs: Iterator[Run]) -> tuple[Run, ...]:

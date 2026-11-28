@@ -87,17 +87,23 @@ async def test_a_commons_image_becomes_the_inline_media_of_the_contract_fixture(
     assert media.model_dump(mode="json", by_alias=True) == golden_media("INLINE")
 
 
-async def test_openverse_keeps_only_open_licences_with_a_creator() -> None:
+async def test_openverse_keeps_open_non_commercial_and_no_derivatives_licences_with_a_creator() -> None:
     recorder = Recorder({OPENVERSE_API: Reply("openverse_images.json")})
     adapter = OpenverseAdapter(source_http(recorder, "openverse"), clock=at_retrieval)
     found = await adapter.images(ImageQuery(text="block printing india"), 8)
     assert [image.page_url.rsplit("/", 1)[1] for image in found] == [
         "3346259692",
         "4145434931",
+        "4127929096",
+        "80845578",
         "8356931475",
         "8356877663",
+        "316429534",
         "8356860093",
     ]
+    assert [image.licence for image in found[2:4]] == ["CC BY-NC-SA 2.0", "CC BY-NC-ND 2.0"]
+    shown = [media_ref_of(image, media_id=uuid.uuid4(), source_id=None) for image in found[2:4]]
+    assert [media.display for media in shown] == ["INLINE", "INLINE"]
     first = found[0]
     assert (first.licence, first.licence_url) == ("CC BY 2.0", "https://creativecommons.org/licenses/by/2.0/")
     assert (first.author, first.site, first.title) == (
@@ -114,13 +120,17 @@ async def test_openverse_keeps_only_open_licences_with_a_creator() -> None:
         "bhuj, block, blog, color, dhamadka"
     )
     sent = recorder.requests[0].url.params
-    assert (sent["license"], sent["page_size"], sent["mature"]) == ("by,by-sa,cc0,pdm", "8", "false")
+    assert (sent["license"], sent["page_size"], sent["mature"]) == (
+        "by,by-sa,cc0,pdm,by-nc,by-nc-sa,by-nd,by-nc-nd",
+        "8",
+        "false",
+    )
 
 
 @pytest.mark.parametrize(
     ("change", "reason"),
     [
-        ({"license": "by-nc-sa"}, "not open"),
+        ({"license": "sampling+"}, "not one KalaVigyan shows"),
         ({"creator": None}, "no creator"),
         ({"mature": True}, "mature"),
         ({"thumbnail": "http://api.openverse.org/thumb/"}, "no https"),
@@ -155,17 +165,21 @@ async def test_searxng_image_results_are_link_cards_served_by_the_page_site() ->
     assert [card.display for card in cards] == ["LINK_CARD", "LINK_CARD"]
 
 
-async def test_a_non_open_or_uncredited_picture_becomes_a_link_card() -> None:
+async def test_a_reserved_unknown_or_uncredited_picture_becomes_a_link_card_and_an_nc_one_is_shown() -> None:
     recorder = Recorder({COMMONS_API: Reply("commons_images.json")})
     adapter = WikimediaCommonsAdapter(source_http(recorder, "wikimedia_commons"), clock=at_retrieval)
     gums = (await adapter.images(ImageQuery(text="Ajrak printing"), 3))[1]
-    closed = gums.model_copy(
+    nc = gums.model_copy(
         update={"licence": "CC BY-NC 4.0", "licence_url": "https://creativecommons.org/licenses/by-nc/4.0"}
     )
+    reserved = gums.model_copy(update={"licence": "All rights reserved", "licence_url": None})
+    unknown = gums.model_copy(update={"licence": "Free for non-commercial use", "licence_url": None})
+    missing = gums.model_copy(update={"licence": None, "licence_url": None})
     uncredited = gums.model_copy(update={"author": None})
     assert media_ref_of(gums, media_id=uuid.uuid4(), source_id=None).display == "INLINE"
-    assert media_ref_of(closed, media_id=uuid.uuid4(), source_id=None).display == "LINK_CARD"
-    assert media_ref_of(uncredited, media_id=uuid.uuid4(), source_id=None).display == "LINK_CARD"
+    assert media_ref_of(nc, media_id=uuid.uuid4(), source_id=None).display == "INLINE"
+    for closed in (reserved, unknown, missing, uncredited):
+        assert media_ref_of(closed, media_id=uuid.uuid4(), source_id=None).display == "LINK_CARD"
 
 
 @pytest.mark.parametrize(

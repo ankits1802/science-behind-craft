@@ -10,7 +10,7 @@ from app.models.enums import MEDIA_DISPLAYS
 from .base import ContractModel, HttpsUrl
 from .evidence import ADAPTER_NAME_PATTERN
 from .field_voices import FIELD_IMAGE_PROVIDERS
-from .licences import open_licence
+from .licences import displayable
 
 __all__ = ["MEDIA_DISPLAYS", "MediaDisplay", "MediaRef"]
 
@@ -36,7 +36,7 @@ class MediaRef(ContractModel):
     retrieved_at: AwareDatetime
 
     @model_validator(mode="after")
-    def _inline_only_with_an_open_licence_and_its_author(self) -> Self:
+    def _inline_only_with_a_shown_licence_and_its_author(self) -> Self:
         if (self.width is None) != (self.height is None):
             raise ValueError(f"media {self.id} gives both its width and height, or neither")
         if self.display != "INLINE":
@@ -45,8 +45,8 @@ class MediaRef(ContractModel):
             if not (self.author and self.credit):
                 raise ValueError(f"field image {self.id} is shown inline only with its credit")
             return self
-        if not (open_licence(self.licence) or open_licence(self.licence_url)):
-            raise ValueError(f"media {self.id} is shown inline only under an open licence")
+        if not displayable(self.licence, self.licence_url):
+            raise ValueError(f"media {self.id} is shown inline only under a licence that lets it be shown")
         if not self.author:
             raise ValueError(f"media {self.id} is shown inline only with its author")
         return self

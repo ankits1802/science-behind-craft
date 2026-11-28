@@ -1,6 +1,6 @@
 import io
 from collections.abc import AsyncIterator
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import UTC, datetime
 from typing import Any, cast
 
@@ -12,9 +12,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import InvalidInput
 from app.models import ImageContribution, MediaAsset, OpenPicture, User
 from app.research.craft_contributed import contributed_url
+from app.research.craft_parts import Focal
 from app.research.image_contributions import BatchPicture
 from app.research.image_intake_fetch import FetchedPicture
 from app.research.open_pictures import COMMONS, FLICKR, OpenLink, OpenPictureRecord
+from app.research.page_layout import PageLayoutEntry
 from app.services import image_contributions as images
 from app.services.monograph_generated_pictures import plate_spec, plates_of
 from app.services.open_pictures import ON_THE_PAGE, OpenGiven, OpenPlacing, OpenTools, place_open_pictures
@@ -110,6 +112,7 @@ def given(position: int, page_url: str, **target: Any) -> OpenGiven:
 
 BLOCK_KEY = "File:Printing with Hand Carved Block.jpg"
 RACK_KEY = "339988080"
+LABEL_OF_RACK = "sanganeri-hand-block-printing/pictures/drying-rack"
 
 
 @pytest.fixture
@@ -192,14 +195,15 @@ async def test_a_licence_or_an_author_that_fails_is_refused_by_name_before_the_f
 ) -> None:
     files = Files({})
     records = {
-        BLOCK_KEY: commons(licence="CC BY-NC-SA 4.0", licence_url=None),
+        BLOCK_KEY: commons(licence="All rights reserved", licence_url=None),
         RACK_KEY: flickr(author=None),
     }
     chosen = [given(1, BLOCK_PAGE), given(2, RACK_PAGE)]
     placed = await place(session, people.researcher, chosen, tools(records, files))
     assert [picture.refused for picture in placed.pictures] == [
-        "Its licence, CC BY-NC-SA 4.0, forbids commercial use (NC); KalaVigyan takes only public domain, CC0, "
-        "CC BY or CC BY-SA pictures, any version.",
+        "Its licence, All rights reserved, reserves all rights, so it cannot be shown; KalaVigyan takes public "
+        "domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND terms too; an NC or ND "
+        "picture is shown on its pages, whole, and never handed on.",
         "Its page names no author to credit, so it cannot be shown.",
     ]
     assert (placed.given, files.asked) == (0, [])
@@ -288,3 +292,34 @@ async def test_an_approved_commons_picture_is_drawn_from_commons_and_a_flickr_on
             "c": [BLOCK_CREDIT.removeprefix("Photo: ")],
         },
     ]
+
+
+async def test_an_nc_nd_picture_is_taken_named_without_its_file_and_drawn_whole_whatever_the_layout_crops(
+    session: AsyncSession, people: People
+) -> None:
+    files = Files({RACK_FILE: picture(375, 500, seed=66)})
+    terms = {
+        "licence": "CC BY-NC-ND 2.0",
+        "licence_url": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+    }
+    kit = tools({RACK_KEY: flickr(**terms)}, files)
+    placed = await place(session, people.professor, [given(1, RACK_PAGE)], kit)
+    (shown,) = placed.pictures
+    assert (shown.status, shown.refused, placed.thumbnails) == ("APPROVED", None, [])
+    assert shown.open_source is not None and shown.open_source.credit == (
+        "Photo: nevil zaveri, CC BY-NC-ND 2.0, via Flickr"
+    )
+    row = await session.get(ImageContribution, shown.contribution_id)
+    assert row is not None
+    asset = await session.get(MediaAsset, row.assetId)
+    assert asset is not None
+    (rack,) = await plates_of(session, [(row, asset)], contributed_url)
+    assert (rack.whole, rack.focal) == (True, None)
+    crop = Focal(x=0.1, y=0.1, width=0.5, height=0.5)
+    entry = PageLayoutEntry(ref=LABEL_OF_RACK, chapter="glance", order=1, role="PLATE", crop=crop)
+    built = plate_spec(rack, entry, 0)
+    assert built is not None
+    spec, _ = built
+    assert spec["picture"]["whole"] is True and "focal" not in spec["picture"]
+    shared = plate_spec(replace(rack, whole=False), entry, 0)
+    assert shared is not None and shared[0]["picture"]["focal"] == crop.model_dump(mode="json")

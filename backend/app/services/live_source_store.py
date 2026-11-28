@@ -12,7 +12,7 @@ from app.core.errors import InvalidInput
 from app.data.craft_master_loader import ID_NAMESPACE
 from app.models import Chunk, Source
 from app.research.evidence import EvidenceItem, SourceDocument, canonical_url
-from app.research.licences import open_licence
+from app.research.licences import shown_licence
 from app.research.retrieval import PUBLIC_CHUNK_ACL, RESEARCHER_CHUNK_ACL
 from app.research.storable import storable_text
 from app.research.write_back import WRITE_BACK_ORIGIN
@@ -51,7 +51,7 @@ def chunk_acl(document: SourceDocument) -> str:
     if document.content != "FULL_TEXT":
         return PUBLIC_CHUNK_ACL
     item = document.item
-    if item.tier in SELF_DECLARED_LICENCE_TIERS or not open_licence(item.licence):
+    if item.tier in SELF_DECLARED_LICENCE_TIERS or not shown_licence(item.licence):
         return RESEARCHER_CHUNK_ACL
     return PUBLIC_CHUNK_ACL
 

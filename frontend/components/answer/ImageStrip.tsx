@@ -2,6 +2,7 @@
 
 import { MediaCredit, MediaPlate } from "@/components/answer/MediaPlate";
 import { pictureSources } from "@/lib/pictureSources";
+import { wholeStyle } from "@/lib/pictureTerms";
 import type { MediaRef } from "@/lib/explainerBlockBase";
 import type { ImagesBlock } from "@/lib/explainerContract";
 
@@ -11,7 +12,7 @@ export function PictureView({ media, onBroken }: { media: MediaRef; onBroken: ()
     <figure className="grid min-w-0 gap-2" data-display={media.display}>
       <a href={media.pageUrl} target="_blank" rel="noopener noreferrer" className="kv-photo block aspect-[4/3]">
         {/* eslint-disable-next-line @next/next/no-img-element -- Commons pictures load at their standard widths through commonsThumb, which next/image would not request */}
-        <img src={sources.src} srcSet={sources.srcSet} sizes={sources.sizes} alt={media.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={onBroken} />
+        <img src={sources.src} srcSet={sources.srcSet} sizes={sources.sizes} alt={media.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" style={wholeStyle(media)} onError={onBroken} />
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
       <figcaption className="break-words font-ui text-caption text-ink-3">

@@ -7,7 +7,7 @@ from PIL import Image
 
 from app.core.errors import InvalidInput
 from app.research.image_intake_pixels import THUMBNAIL_SIDE, thumbnail
-from app.research.licences import ALL_RIGHTS_RESERVED, NO_DERIVATIVES, NON_COMMERCIAL, licence_restriction
+from app.research.licences import ALL_RIGHTS_RESERVED, NO_DERIVATIVES, NON_COMMERCIAL, licence_restrictions
 from app.research.open_pictures import (
     COMMONS,
     FLICKR,
@@ -28,7 +28,10 @@ READ = datetime(2026, 11, 24, 9, 30, tzinfo=UTC)
 OPENVERSE_ID = "8aaf6614-3a94-4478-9cab-ca3aefdf940e"
 RTL_OVERRIDE, POP = chr(0x202E), chr(0x202C)
 HIDDEN_MARKS = f"{RTL_OVERRIDE}{POP}"
-ACCEPTED = "KalaVigyan takes only public domain, CC0, CC BY or CC BY-SA pictures, any version"
+ACCEPTED = (
+    "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
+    "terms too; an NC or ND picture is shown on its pages, whole, and never handed on"
+)
 
 
 @pytest.mark.parametrize(
@@ -118,9 +121,19 @@ def test_a_flickr_short_code_is_its_photo_number_in_base_58() -> None:
         ("CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "CC BY-SA 3.0"),
         ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "CC BY-SA 4.0"),
         ("Attribution-ShareAlike License", "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.0"),
+        ("CC BY-NC 2.0", None, "CC BY-NC 2.0"),
+        ("CC BY-NC-SA 4.0", None, "CC BY-NC-SA 4.0"),
+        ("CC BY-ND 4.0", None, "CC BY-ND 4.0"),
+        (
+            "Attribution-NonCommercial-NoDerivs License",
+            "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+            "CC BY-NC-ND 2.0",
+        ),
+        ("CC BY 2.0", "https://creativecommons.org/licenses/by-nd/2.0/", "CC BY-ND 2.0"),
+        (None, "https://creativecommons.org/licenses/by-nc-sa/2.0/", "CC BY-NC-SA 2.0"),
     ],
 )
-def test_public_domain_cc0_cc_by_and_cc_by_sa_of_any_version_are_taken(
+def test_public_domain_cc0_and_every_cc_by_licence_with_or_without_nc_and_nd_are_taken(
     name: str | None, url: str | None, shown: str
 ) -> None:
     assert credited_licence(name, url) == shown
@@ -129,21 +142,19 @@ def test_public_domain_cc0_cc_by_and_cc_by_sa_of_any_version_are_taken(
 @pytest.mark.parametrize(
     ("name", "url", "says"),
     [
-        ("CC BY-NC 2.0", None, "Its licence, CC BY-NC 2.0, forbids commercial use (NC)"),
-        ("CC BY-NC-SA 4.0", None, "Its licence, CC BY-NC-SA 4.0, forbids commercial use (NC)"),
-        ("CC BY-ND 4.0", None, "Its licence, CC BY-ND 4.0, forbids changes such as a crop (ND)"),
-        (
-            "CC BY 2.0",
-            "https://creativecommons.org/licenses/by-nd/2.0/",
-            "Its licence, CC BY 2.0, forbids changes such as a crop (ND)",
-        ),
         ("All Rights Reserved", None, "Its licence, All Rights Reserved, reserves all rights"),
+        (
+            "© 2019 The Museum. All rights reserved.",
+            None,
+            "Its licence, © 2019 The Museum. All rights reserved., reserves",
+        ),
+        ("Free for non-commercial use", None, "Its licence, Free for non-commercial use, is not one"),
         ("GFDL", None, "Its licence, GFDL, is not one KalaVigyan takes"),
         ("No known copyright restrictions", None, "Its licence, No known copyright restrictions, is not one"),
         (None, None, "Its page states no licence, so it cannot be shown"),
     ],
 )
-def test_non_commercial_no_derivatives_all_rights_reserved_and_unknown_licences_are_refused_by_name(
+def test_all_rights_reserved_unknown_and_missing_licences_are_refused_by_name(
     name: str | None, url: str | None, says: str
 ) -> None:
     with pytest.raises(InvalidInput) as refused:
@@ -152,11 +163,12 @@ def test_non_commercial_no_derivatives_all_rights_reserved_and_unknown_licences_
 
 
 def test_each_restriction_is_named_from_a_licence_s_name_or_address() -> None:
-    assert licence_restriction("Attribution-NonCommercial License") == NON_COMMERCIAL
-    assert licence_restriction("https://creativecommons.org/licenses/by-nc-nd/4.0/") == NON_COMMERCIAL
-    assert licence_restriction("Attribution-NoDerivs License") == NO_DERIVATIVES
-    assert licence_restriction("All rights reserved") == ALL_RIGHTS_RESERVED
-    assert licence_restriction("CC BY-SA 4.0") is None and licence_restriction(None) is None
+    assert licence_restrictions("Attribution-NonCommercial License") == {NON_COMMERCIAL}
+    both = {NON_COMMERCIAL, NO_DERIVATIVES}
+    assert licence_restrictions("https://creativecommons.org/licenses/by-nc-nd/4.0/") == both
+    assert licence_restrictions("Attribution-NoDerivs License") == {NO_DERIVATIVES}
+    assert licence_restrictions("All rights reserved") == {ALL_RIGHTS_RESERVED}
+    assert licence_restrictions("CC BY-SA 4.0") == frozenset() == licence_restrictions(None)
 
 
 @pytest.mark.parametrize("author", [None, "", "   ", "Unknown author", "anonymous", HIDDEN_MARKS])
@@ -211,8 +223,20 @@ def test_the_credit_line_keeps_only_the_parts_a_source_states() -> None:
 
 
 def test_a_licence_is_judged_before_its_author() -> None:
-    with pytest.raises(InvalidInput, match="forbids commercial use"):
-        open_source(record(FLICKR, author=None, licence="CC BY-NC 2.0", licence_url=None))
+    with pytest.raises(InvalidInput, match="reserves all rights"):
+        open_source(record(FLICKR, author=None, licence="All rights reserved", licence_url=None))
+
+
+def test_an_nc_picture_is_credited_and_shown_but_never_handed_on_and_an_nd_one_is_shown_whole() -> None:
+    nc = open_source(record(FLICKR, licence="CC BY-NC-SA 2.0", licence_url=None))
+    nd = open_source(
+        record(FLICKR, licence="CC BY-ND 2.0", licence_url="https://creativecommons.org/licenses/by-nd/2.0/")
+    )
+    shared = open_source(record(COMMONS))
+    assert nc.credit == "Photo: Ketayun Katz, CC BY-NC-SA 2.0, via Flickr"
+    assert (nc.handed_on, nc.whole) == (False, False)
+    assert (nd.handed_on, nd.whole) == (False, True)
+    assert (shared.handed_on, shared.whole) == (True, False)
 
 
 def test_the_thumbnail_returned_to_the_agent_is_a_small_jpeg_of_the_whole_picture() -> None:

@@ -85,7 +85,8 @@ function pictureOf(document: MonographDocument, label: string): { width: number;
   const spec = Object.hasOwn(document.specs, label) ? document.specs[label] : null;
   const picture = spec?.picture;
   if (!picture || typeof picture !== "object") return null;
-  const { width, height } = picture as Record<string, unknown>;
+  const { width, height, whole } = picture as Record<string, unknown>;
+  if (whole === true) return null;
   return typeof width === "number" && typeof height === "number" && width > 0 && height > 0 ? { width, height } : null;
 }
 
