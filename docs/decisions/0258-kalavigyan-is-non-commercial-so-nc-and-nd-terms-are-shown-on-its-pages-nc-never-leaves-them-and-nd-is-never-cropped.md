@@ -4,14 +4,18 @@ KalaVigyan shows pictures and reads full text under Creative Commons non-commerc
 no-derivatives (ND) terms on its own pages and in its answers, and draws from NC datasets. Each
 picture keeps its licence and credit. An NC picture or dataset never leaves the site: a page's PDF
 and Word, the MCP tools' results and the open-data exports name and link it instead. An ND picture
-is never cropped: it is shown, copied and handed on whole. A picture given under the image
-declaration is copied into a page's PDF and Word. All rights reserved, unknown and missing terms
-stay refused.
+is never cropped: it is shown, copied and handed on whole. GODL-India, the UK OGL, ODC-By and ODbL
+are read as the open licences they are, and a museum's open-access statement on the source's own
+record is shown but never handed on. A picture given under the image declaration is copied into a
+page's PDF and Word. All rights reserved, unknown and missing terms stay refused.
 
 Date: 2026-11-28. Status: accepted (the owner, 2026-11-28: "It is non-commercial."; decisions 0013,
 0065, 0114 and 0192 refused NC and ND terms as the lead's choice, never the owner's, which shut out
 the British Museum's CC BY-NC-SA pictures, every NC picture on Flickr and Berkeley Earth's data;
-the lead's scope check of the same day added datasets, ND and declared pictures in exports). It
+the lead's scope check of the same day added datasets, ND and declared pictures in exports; on
+2026-11-29 the owner said "reverse everything you recommend reversing", which adds rows 18 and 44 of
+the audit `.lead/data/audit/decisions-without-owner.md`: row 18, every licence outside four families
+refused by 0192, and row 44, contributors' own pictures dropped from page exports by 0208). It
 amends [decision 0013](0013-review-fixes-quotes-licences-scope.md) (item 4, full text public only
 under an open licence), [decision 0065](0065-climate-risk-and-ask-the-map.md) (item 2, Berkeley
 Earth not used as non-commercial), [decision 0114](0114-kinds-and-datasets.md) (item 5, a
@@ -62,17 +66,29 @@ are in the sources and dataset references and the contributor skill.
    prose naming one once its NC and ND words are set aside, or by deed address
    (`SHOWN_LICENCE_URL_PREFIXES`). `licence_restrictions` names every restriction in a licence and
    its address; callers ask `displayable` (shown, and all rights reserved in neither),
-   `copied_whole` (displayable and not NC: open or BY-ND), `redistributable` (open, no restriction
+   `copied_whole` (an open or Creative Commons licence, not NC: open or BY-ND), `redistributable`
+   (open, no restriction
    in either) and `no_derivatives`. Terms that are not a public licence ("free for non-commercial
    use", the V&A's own terms) are not read as one and stay refused.
-2. **Shown wherever the site takes an open picture.** `give_pictures` by page takes NC and ND
+2. **The open licences outside the four families, and museums' statements (audit row 18).**
+   `open_licence` also reads the Government Open Data License - India (by name, "GODL-India", or its
+   `data.gov.in` address), the UK Open Government Licence (by its exact name or its
+   `nationalarchives.gov.uk` address, since "OGL" alone also names a games licence), ODC-By and ODbL
+   (`EXACT_OPEN_NAMES` are never matched inside prose, so "an open database" or "Open Government
+   Data Platform" is no licence). `shown_licence` also takes a museum's or library's open-access
+   statement as the source's own record states it (`MUSEUM_TERM_NAMES`: Flickr Commons' "No known
+   copyright restrictions"; `MUSEUM_TERM_URL_PREFIXES`: Flickr's Commons usage page and the
+   rightsstatements.org No Copyright statements). Such a statement grants no licence, so the picture
+   is shown and never handed on (`copied_whole` asks for a Creative Commons or open licence). A
+   museum's own terms that are not open access (the V&A's) stay refused, as the audit asks the owner.
+3. **Shown wherever the site takes an open picture.** `give_pictures` by page takes NC and ND
    pictures, refuses all rights reserved by name and anything else naming its licence; the credit
    names the licence the address carries when the stated name omits a restriction ("CC BY 2.0" with
    `.../by-nd/2.0/` is CC BY-ND 2.0). Openverse is asked for the four NC and ND codes too, and an
    answer's picture under them is `INLINE` (`images.shown_licensed`). Europe PMC figures stay
    open-only: an NC article's full-text XML is not recorded for their tests. Curated dossier
    pictures stay open-only: the dossier is the database's export, and Kutch Ajrakh's are crops.
-3. **An NC picture never leaves the site; it is named and linked.** A page's PDF and Word give it by
+4. **An NC picture never leaves the site; it is named and linked.** A page's PDF and Word give it by
    its description and credit with the note `PICTURE_CLOSED`, now followed by the address its
    credit links (`PageTexts.link`). `give_pictures` returns no thumbnail for it
    (`OpenSource.handed_on`); the pictures search names it with no `imageUrl`, `originalUrl` or
@@ -80,7 +96,7 @@ are in the sources and dataset references and the contributor skill.
    answer); `check_pictures` names it by its page and reads no file for it (`ShownCheck.picture` is
    empty). The open-data and Zenodo exports carry no picture, quote or dataset value, as before.
    A preview's screenshots and a page's share card show the page as a reader sees it.
-4. **An ND picture is never cropped.** `OpenSource.whole` marks it; its plate takes neither its
+5. **An ND picture is never cropped.** `OpenSource.whole` marks it; its plate takes neither its
    focal box nor the layout's crop and carries `whole: true`, which the spec refuses beside a focal
    box. The web drops the crop for a whole picture (`monographPlacement.pictureOf`), so its frame
    takes the picture's own shape, and fits it whole with `object-fit: contain`
@@ -88,20 +104,20 @@ are in the sources and dataset references and the contributor skill.
    on the web (`lib/pictureTerms.shownWhole`, a mirror of `no_derivatives` for the `MediaRef` the API
    already sends) and fitted whole. A page's PDF and Word copy it whole, as its terms allow, at the
    paper's width; the MCP tools hand it back whole.
-5. **A picture given under the image declaration is copied into the file.** The declaration lets
-   the Centre publish the picture, so `copyable` also takes a plate whose `src` is the contributed
-   address (`/api/crafts/contributed/<id>`) and whose credit is not a "Photo: " credit (a
+6. **A picture given under the image declaration is copied into the file (audit row 44).** The
+   declaration lets the Centre publish the picture, so `copyable` also takes a plate whose `src` is
+   the contributed address (`/api/crafts/contributed/<id>`) and whose credit is not a "Photo: " credit (a
    photograph, a drawing or an AI image), read from the site's own host; a themed drawing (SVG)
    stays described, since paper reads rasters only. An open-licence contribution at the same
    address is judged by its licence. `PAGE_EXPORT_EDITION` 3, so no file made before is served.
-6. **NC datasets are drawn from, never handed on.** `propose_dataset` takes CC BY-NC and
+7. **NC datasets are drawn from, never handed on.** `propose_dataset` takes CC BY-NC and
    CC BY-NC-SA datasets with `redistributable` false, refuses one claiming `redistributable` under
    such a licence, and refuses ND, all rights reserved and unknown terms (a chart, table or layer
    drawn from data derives from it). The map layers review says "Its licence lets KalaVigyan draw
    it, and its record says whether anyone may share it". `DatasetCredit` already says such a
    dataset is shown on the site only, and the open data lists its record with `redistributable`
    false and never its values.
-7. **NC and ND full text is public** (`chunk_acl` asks `shown_licence`), so KalaVigyan's answers and
+8. **NC and ND full text is public** (`chunk_acl` asks `shown_licence`), so KalaVigyan's answers and
    pages may read and quote it for everyone, and a Zenodo record under such terms offers its file.
    `RESEARCHER` stays only where the terms themselves grant no public display: all rights reserved,
    a publisher's own text-and-data-mining or access terms (`publisher-specific-oa`, `implied-oa`,

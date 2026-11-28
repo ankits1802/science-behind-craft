@@ -29,8 +29,9 @@ OPENVERSE_ID = "8aaf6614-3a94-4478-9cab-ca3aefdf940e"
 RTL_OVERRIDE, POP = chr(0x202E), chr(0x202C)
 HIDDEN_MARKS = f"{RTL_OVERRIDE}{POP}"
 ACCEPTED = (
-    "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
-    "terms too; an NC picture is shown on its pages and never handed on, an ND one is never cropped"
+    "KalaVigyan takes public domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and "
+    "Creative Commons BY pictures of any version, with SA, NC or ND terms too; an NC picture is shown on its "
+    "pages and never handed on, an ND one is never cropped"
 )
 
 
@@ -121,6 +122,13 @@ def test_a_flickr_short_code_is_its_photo_number_in_base_58() -> None:
         ("CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "CC BY-SA 3.0"),
         ("CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "CC BY-SA 4.0"),
         ("Attribution-ShareAlike License", "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.0"),
+        ("GODL-India", "https://data.gov.in/government-open-data-license-india", "GODL-India"),
+        ("OGL 3", "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/", "OGL 3"),
+        (
+            "No known copyright restrictions",
+            "https://www.flickr.com/commons/usage/",
+            "No known copyright restrictions",
+        ),
         ("CC BY-NC 2.0", None, "CC BY-NC 2.0"),
         ("CC BY-NC-SA 4.0", None, "CC BY-NC-SA 4.0"),
         ("CC BY-ND 4.0", None, "CC BY-ND 4.0"),
@@ -149,8 +157,12 @@ def test_public_domain_cc0_and_every_cc_by_licence_with_or_without_nc_and_nd_are
             "Its licence, © 2019 The Museum. All rights reserved., reserves",
         ),
         ("Free for non-commercial use", None, "Its licence, Free for non-commercial use, is not one"),
+        (
+            "In copyright",
+            "https://rightsstatements.org/vocab/InC/1.0/",
+            "Its licence, In copyright, is not one",
+        ),
         ("GFDL", None, "Its licence, GFDL, is not one KalaVigyan takes"),
-        ("No known copyright restrictions", None, "Its licence, No known copyright restrictions, is not one"),
         (None, None, "Its page states no licence, so it cannot be shown"),
     ],
 )

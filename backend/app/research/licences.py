@@ -6,6 +6,9 @@ from types import MappingProxyType
 
 __all__ = [
     "ALL_RIGHTS_RESERVED",
+    "EXACT_OPEN_NAMES",
+    "MUSEUM_TERM_NAMES",
+    "MUSEUM_TERM_URL_PREFIXES",
     "NON_COMMERCIAL",
     "NO_DERIVATIVES",
     "OPEN_LICENCE_NAMES",
@@ -37,7 +40,17 @@ OPEN_LICENCE_NAMES = frozenset(
         "creative commons attribution sharealike",
         "creative commons attribution share alike",
         "open data commons public domain dedication and license",
+        "government open data license india",
+        "government open data licence india",
+        "godl india",
+        "odc by",
+        "odbl",
+        "open data commons attribution license",
+        "open data commons open database license",
     }
+)
+EXACT_OPEN_NAMES = frozenset(
+    {"open government licence", "open government license", "ogl uk", "open database license"}
 )
 OPEN_LICENCE_URL_PREFIXES = (
     "creativecommons.org/licenses/by/",
@@ -45,7 +58,13 @@ OPEN_LICENCE_URL_PREFIXES = (
     "creativecommons.org/publicdomain/zero/",
     "creativecommons.org/publicdomain/mark/",
     "opendatacommons.org/licenses/pddl/",
+    "opendatacommons.org/licenses/by/",
+    "opendatacommons.org/licenses/odbl/",
+    "nationalarchives.gov.uk/doc/open-government-licence/",
+    "data.gov.in/government-open-data-license-india",
 )
+MUSEUM_TERM_NAMES = frozenset({"no known copyright restrictions"})
+MUSEUM_TERM_URL_PREFIXES = ("flickr.com/commons/usage/", "rightsstatements.org/vocab/noc-")
 NON_COMMERCIAL, NO_DERIVATIVES, ALL_RIGHTS_RESERVED = "NC", "ND", "ALL_RIGHTS_RESERVED"
 RESTRICTIONS: Mapping[str, str] = MappingProxyType(
     {
@@ -89,6 +108,10 @@ def open_licence(licence: str | None) -> bool:
 
 
 def shown_licence(licence: str | None) -> bool:
+    return _creative_commons(licence) or _museum_terms(licence)
+
+
+def _creative_commons(licence: str | None) -> bool:
     if open_licence(licence):
         return True
     words = _words(licence)
@@ -117,11 +140,22 @@ def redistributable(licence: str | None, url: str | None = None) -> bool:
 
 def copied_whole(licence: str | None, url: str | None = None) -> bool:
     restricted = licence_restrictions(licence) | licence_restrictions(url)
-    return NON_COMMERCIAL not in restricted and displayable(licence, url)
+    licensed = _creative_commons(licence) or _creative_commons(url)
+    return licensed and NON_COMMERCIAL not in restricted and ALL_RIGHTS_RESERVED not in restricted
 
 
 def no_derivatives(licence: str | None, url: str | None = None) -> bool:
     return NO_DERIVATIVES in licence_restrictions(licence) | licence_restrictions(url)
+
+
+def _museum_terms(licence: str | None) -> bool:
+    words = _words(licence)
+    if not words or ALL_RIGHTS_RESERVED in _restrictions(words):
+        return False
+    urls = _urls(licence)
+    if urls:
+        return all(_url_path(url).startswith(MUSEUM_TERM_URL_PREFIXES) for url in urls)
+    return _licence_name(words) in MUSEUM_TERM_NAMES
 
 
 def _words(licence: str | None) -> list[str]:
@@ -186,10 +220,11 @@ def _occurs(name: tuple[str, ...], words: list[str]) -> bool:
     return False
 
 
-_OPEN_NAMES = frozenset(_licence_name(WORD.findall(name)) for name in OPEN_LICENCE_NAMES)
+_PROSED = frozenset(_licence_name(WORD.findall(name)) for name in OPEN_LICENCE_NAMES)
+_OPEN_NAMES = _PROSED | {_licence_name(WORD.findall(name)) for name in EXACT_OPEN_NAMES}
 _PROSE_NAMES = tuple(
     sorted(
-        {tuple(name.split()) for name in _OPEN_NAMES if len(name) >= SHORTEST_PROSE_NAME},
+        {tuple(name.split()) for name in _PROSED if len(name) >= SHORTEST_PROSE_NAME},
         key=lambda name: (-len(name), name),
     )
 )
