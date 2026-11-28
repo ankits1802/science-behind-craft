@@ -1062,8 +1062,9 @@ faster.
   `origin=LIVE_RESEARCH`; its text chunked (`replace_source_chunks`) unless an imported
   source already has chunks or richer live text is stored. `chunk_acl`: abstracts and excerpts
   are `PUBLIC`; full text is `PUBLIC` only when `research/licences.shown_licence` accepts the
-  item's licence (CC0, CC BY, CC BY-SA, PDDL, public domain, and CC BY with NC or ND terms, by name
-  or canonical URL; decision 0258) and the item is not a T4 page declaring its own licence; else
+  item's licence (CC0, CC BY, CC BY-SA, PDDL, public domain, GODL-India, the UK OGL, ODC-By, ODbL,
+  CC BY with NC or ND terms, and a museum's open-access statement, by name or canonical URL;
+  decision 0258) and the item is not a T4 page declaring its own licence; else
   `RESEARCHER`: text whose terms grant no public display (decision 0013).
 - `services/research_write_back.store_live_research(session, pack, answer, *, embed, found_by,
   index, answer_id=None) -> StoredResearch {source_ids, results, skipped, embedded, sentence_keys,

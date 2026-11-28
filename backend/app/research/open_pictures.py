@@ -51,8 +51,9 @@ SITE_NAMES = {COMMONS: "Wikimedia Commons", OPENVERSE: "Openverse", FLICKR: "Fli
 OPEN_TERMS_VERSION = "open-licence-2026-11-24"
 PHOTO_PREFIX = "Photo: "
 ACCEPTED = (
-    "KalaVigyan takes public domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND "
-    "terms too; an NC picture is shown on its pages and never handed on, an ND one is never cropped"
+    "KalaVigyan takes public domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and "
+    "Creative Commons BY pictures of any version, with SA, NC or ND terms too; an NC picture is shown on its "
+    "pages and never handed on, an ND one is never cropped"
 )
 NOT_A_PICTURE_PAGE = (
     "{url} is not a picture's page on Wikimedia Commons (commons.wikimedia.org/wiki/File:...), Openverse "

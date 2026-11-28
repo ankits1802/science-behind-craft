@@ -90,10 +90,14 @@ never shown; pages show only the short quote and its citation.
 - **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs a licence that lets
   KalaVigyan, which is non-commercial, show it: CC0, the public domain or the public domain mark,
   PDDL, CC BY or CC BY-SA, any version, and their non-commercial (NC) and no-derivatives (ND) forms,
-  CC BY-NC, CC BY-NC-SA, CC BY-ND and CC BY-NC-ND. Never "all rights reserved", "no known copyright
-  restrictions", terms that are not a public licence (such as "free for non-commercial use"), or a
-  picture whose page states no licence or names no author. It is credited where it is shown: "Photo: Author, licence, via Wikimedia
-  Commons" ("via Flickr", or "via Openverse from" the site that holds it), linked to its page.
+  CC BY-NC, CC BY-NC-SA, CC BY-ND and CC BY-NC-ND; the Government Open Data License - India
+  (GODL-India) and the UK Open Government Licence (OGL); and a museum's or library's open-access
+  statement on the source's own record (Flickr Commons' "no known copyright restrictions", a
+  rightsstatements.org No Copyright statement), which is shown but, granting no licence, never handed
+  on. Never "all rights reserved", terms that are not a public licence (such as "free for
+  non-commercial use"), or a picture whose page states no licence or names no author. It is credited
+  where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via Flickr", or "via Openverse
+  from" the site that holds it), linked to its page.
 - **An NC picture is shown, never handed on.** KalaVigyan's pages and answers show it; the page's
   PDF and Word name it and link its page in its place, an MCP tool names it by its page instead of
   handing back its file (a pictures search gives no file addresses for it, and `give_pictures`

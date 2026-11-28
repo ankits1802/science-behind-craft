@@ -202,8 +202,9 @@ async def test_a_licence_or_an_author_that_fails_is_refused_by_name_before_the_f
     placed = await place(session, people.researcher, chosen, tools(records, files))
     assert [picture.refused for picture in placed.pictures] == [
         "Its licence, All rights reserved, reserves all rights, so it cannot be shown; KalaVigyan takes public "
-        "domain, CC0 and Creative Commons BY pictures of any version, with SA, NC or ND terms too; an NC "
-        "picture is shown on its pages and never handed on, an ND one is never cropped.",
+        "domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and Creative Commons BY "
+        "pictures of any version, with SA, NC or ND terms too; an NC picture is shown on its pages and never "
+        "handed on, an ND one is never cropped.",
         "Its page names no author to credit, so it cannot be shown.",
     ]
     assert (placed.given, files.asked) == (0, [])

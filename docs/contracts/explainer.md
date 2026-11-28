@@ -1894,7 +1894,8 @@ is written "sentence" below; every sentence is cited.
 - **`MediaRef {id, display, provider, pageUrl, imageUrl, width?, height?, title, alt, author?,
   site, credit?, licence?, licenceUrl?, sourceId?, retrievedAt}`** is one stored picture.
   `INLINE` needs a licence the site shows (`licences.displayable` of the licence and its URL:
-  open, or CC NC or ND terms, never all rights reserved or unknown; decision 0258) and the author;
+  open, CC NC or ND terms or a museum's open-access statement, never all rights reserved or unknown;
+  decision 0258) and the author;
   the web fits an ND picture whole (`lib/pictureTerms.shownWhole`, `object-fit: contain`); anything else is a `LINK_CARD` with the source site's thumbnail as `imageUrl`, its
   `site` and `credit`, opening `pageUrl` (owner O2). `width` and `height` (the image's pixels)
   come together or not at all; `sourceId` names the stored source when the page is one.

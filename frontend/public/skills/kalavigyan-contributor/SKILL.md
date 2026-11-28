@@ -502,8 +502,9 @@ your text, and supplying a source counts against the hour's fact proposals.
   page, comes as `page_url` with its facts, a caption you write from them, its alt text and its
   place: `slot` `MASTHEAD` for the top of the page, `stage_id` for a stage, nothing for a chapter's
   plate. It needs no declaration: the server reads its licence and author itself, takes public
-  domain, CC0 and CC BY of any version with SA, NC or ND terms (KalaVigyan is non-commercial), never
-  all rights reserved or unknown terms, and says why it refuses one. An NC picture is shown on the
+  domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and CC BY of any version with
+  SA, NC or ND terms (KalaVigyan is non-commercial), never all rights reserved or unknown terms, and
+  says why it refuses one. An NC picture is shown on the
   page but never handed on, so it comes back named, with no thumbnail; an ND one is never cropped,
   whatever the layout asks (`sources.md`, Licences). Open the thumbnail each other accepted picture
   returns before you place it, then lay it out in your draft by its `plate` label. A picture an answer finds by search must name the craft, its places or its family's world in its title. Pictures you give through `give_pictures` are never refused by that rule, so give the craft's own pictures, captioned by what they show.

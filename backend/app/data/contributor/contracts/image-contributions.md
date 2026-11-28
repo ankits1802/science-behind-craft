@@ -133,10 +133,12 @@ declaration: the server, never the agent, decides the licence and the credit.
    (`www.flickr.com/services/oembed/`: `author_name`, `license`, `license_url`, `web_page`, `url`).
    A source that cannot be read is a refusal saying so; nothing is filed.
 2. **The licence** (decision 0258). Public domain (and the public domain mark and PDDL), CC0, and
-   CC BY of any version and port with or without SA, NC or ND terms are taken, by name or by
-   licence address (`research/licences.shown_licence`; KalaVigyan is non-commercial). A name or
-   address naming all rights reserved is refused saying so (`licence_restrictions`), and anything
-   else ("No known copyright restrictions", GFDL, "free for non-commercial use", none stated) is
+   CC BY of any version and port with or without SA, NC or ND terms, GODL-India and the UK OGL are
+   taken, by name or by licence address (`research/licences.shown_licence`; KalaVigyan is
+   non-commercial), and so is a museum's open-access statement on the source's own record (Flickr
+   Commons' "No known copyright restrictions", a rightsstatements.org No Copyright statement), shown
+   but never handed on. A name or address naming all rights reserved is refused saying so
+   (`licence_restrictions`), and anything else (GFDL, "free for non-commercial use", none stated) is
    refused naming the licence. The credit names the licence as the source states it, or by its
    Creative Commons address when the stated name is not one or omits a restriction the address
    carries ("Attribution-ShareAlike License" with `.../by-sa/2.0/` is CC BY-SA 2.0; "CC BY 2.0"

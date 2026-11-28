@@ -47,6 +47,15 @@ def full_text(item: EvidenceItem) -> str:
         "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
         "https://creativecommons.org/publicdomain/zero/1.0/",
         "https://opendatacommons.org/licenses/pddl/1-0/",
+        "Government Open Data License - India",
+        "GODL-India",
+        "https://data.gov.in/government-open-data-license-india",
+        "Open Government Licence v3.0",
+        "http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+        "ODbL 1.0",
+        "Open Data Commons Open Database License (ODbL) v1.0",
+        "ODC-By 1.0",
+        "https://opendatacommons.org/licenses/odbl/1-0/",
     ],
 )
 def test_open_licences_are_recognised_by_name_or_canonical_url(licence: str) -> None:
@@ -178,6 +187,35 @@ def test_an_open_licence_is_shown_and_handed_on_unless_its_address_says_otherwis
     restricted = "https://creativecommons.org/licenses/by-nc/2.0/"
     assert displayable("CC BY 2.0", restricted) and not redistributable("CC BY 2.0", restricted)
     assert not displayable("CC BY 2.0", "All rights reserved")
+
+
+@pytest.mark.parametrize(
+    ("licence", "url"),
+    [
+        ("No known copyright restrictions", "https://www.flickr.com/commons/usage/"),
+        ("No known copyright restrictions", None),
+        (None, "http://rightsstatements.org/vocab/NoC-NC/1.0/"),
+        ("No Copyright - United States", "https://rightsstatements.org/vocab/NoC-US/1.0/"),
+    ],
+)
+def test_a_museum_s_open_access_terms_are_shown_but_never_handed_on(
+    licence: str | None, url: str | None
+) -> None:
+    assert displayable(licence, url)
+    assert not copied_whole(licence, url) and not redistributable(licence, url)
+
+
+@pytest.mark.parametrize(
+    "terms",
+    [
+        "Open Government Data Platform India",
+        "an open database of block prints",
+        "https://rightsstatements.org/vocab/InC/1.0/",
+        "No known copyright restrictions; all rights reserved by the museum",
+    ],
+)
+def test_prose_near_an_open_government_or_museum_name_is_not_one(terms: str) -> None:
+    assert not open_licence(terms) and not shown_licence(terms)
 
 
 def test_open_and_nd_terms_are_copied_whole_and_nc_reserved_or_unknown_ones_never() -> None:
