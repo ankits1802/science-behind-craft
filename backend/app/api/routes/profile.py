@@ -4,7 +4,12 @@ from typing import Any
 from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.profile_bodies import ArtisanProfileUpdate, RecordingConsentRequest, StudentProfileUpdate
+from app.api.profile_bodies import (
+    ArtisanProfileUpdate,
+    PlaybackConsentRequest,
+    RecordingConsentRequest,
+    StudentProfileUpdate,
+)
 from app.api.public_deps import public_reader
 from app.api.routes.crafts import catalogue_cache
 from app.core.config import get_settings
@@ -26,6 +31,13 @@ from app.services.profile_writes import (
     save_artisan,
     save_student,
     withdraw_recording_consents,
+)
+from app.services.recording_playback import (
+    PLAYBACK_NOTICE,
+    PLAYBACK_NOTICE_VERSION,
+    PlaybackRefusal,
+    record_playback_consent,
+    withdraw_playback_consent,
 )
 from app.voice.artisan_notice import recording_notice
 
@@ -146,3 +158,34 @@ async def delete_recording_consent(
 async def get_districts(response: Response, reader: User | None = Depends(public_reader)) -> dict[str, Any]:
     response.headers["Cache-Control"] = PLACES_CACHE
     return {"states": list(load_listed_places())}
+
+
+@router.get("/artisan/playback-notice")
+async def get_playback_notice(user: User = Depends(get_current_user)) -> dict[str, Any]:
+    _refuse_unless_role(user, ARTISAN, ARTISAN_ONLY)
+    return {"version": PLAYBACK_NOTICE_VERSION, "body": PLAYBACK_NOTICE}
+
+
+@router.post("/profile/me/playback-consent", status_code=status.HTTP_201_CREATED)
+async def post_playback_consent(
+    payload: PlaybackConsentRequest,
+    user: User = Depends(get_current_user),
+    session: AsyncSession = Depends(get_session),
+) -> dict[str, Any]:
+    _refuse_unless_role(user, ARTISAN, ARTISAN_ONLY)
+    now = datetime.now(UTC)
+    try:
+        record = await record_playback_consent(session, user, notice_version=payload.noticeVersion, now=now)
+    except PlaybackRefusal as refusal:
+        raise HTTPException(status.HTTP_409_CONFLICT, str(refusal)) from None
+    await session.commit()
+    return {"kind": record.kind, "noticeVersion": record.noticeVersion, "acceptedAt": now.isoformat()}
+
+
+@router.delete("/profile/me/playback-consent")
+async def delete_playback_consent(
+    user: User = Depends(get_current_user), session: AsyncSession = Depends(get_session)
+) -> dict[str, int]:
+    withdrawn = await withdraw_playback_consent(session, user, now=datetime.now(UTC))
+    await session.commit()
+    return {"withdrawn": withdrawn}

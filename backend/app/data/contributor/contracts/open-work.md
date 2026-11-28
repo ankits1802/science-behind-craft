@@ -106,7 +106,7 @@ at most 20 ids; `count` is the whole number.
 | `CORROBORATE_FACT` | shown facts with a quote that failed and another that holds, per primary field | `CORROBORATE_FACT:...[:<FIELD>]` | facts | none (`propose_source`) |
 | `FIND_ANOTHER_SOURCE` | shown facts resting only on rotten sources (`nightly-upkeep.md`, 1a); `factIds` the facts, `sourceIds` the sources | `FIND_ANOTHER_SOURCE:<subject>:<slug>` | facts | none (`propose_source`) |
 | `REVIEW` | a review queue holds items, shown to its reviewers only | `REVIEW:<QUEUE>` | items waiting | none |
-| `MISSING_PICTURE` | a craft that is not curated has no picture waiting or approved for its masthead, its GI record (a GI craft), one of its stages or one of its materials; the target is `slot-masthead`, `slot-record`, `stage-<id>` or `material-<id>` (`image-contributions.md`) | `MISSING_PICTURE:craft:<slug>:<target>` | 1 | `give_picture` |
+| `MISSING_PICTURE` | a craft, curated or not (decision 0261), has no picture waiting or approved for its masthead, its GI record (a GI craft), one of its stages or one of its materials; the target is `slot-masthead`, `slot-record`, `stage-<id>` or `material-<id>` (`image-contributions.md`) | `MISSING_PICTURE:craft:<slug>:<target>` | 1 | `give_picture` |
 | `CHECK_PICTURES` | searched pictures linked to shown facts by their words alone wait for a person's look (Picture checks, below); one task for the whole site, `HIGH`, listed when no page is asked for, never reserved with `reserve_tasks` | `CHECK_PICTURES` | links waiting | none (`check_pictures`) |
 | `TRANSLATE` | a page with a monograph has passages not yet translated into a language it is offered in (Pages in other languages, below) | `TRANSLATE:<subject>:<slug>:<language>` | passages to translate | none (`preview_page`, `propose_page`) |
 | `ANSWER_GAP` | readers asked about a craft or family and the answer was thin or found no cited evidence (Questions readers asked, below) | `ANSWER_GAP:<subject>:<slug>:gap-<32 hex>` | readers who asked in the last 90 days | `research_field` |
@@ -711,7 +711,7 @@ things more; a client on the 2025-11-25 handshake reaches everything above exact
 - **Files** (`io.modelcontextprotocol/files`, the experimental extension, `api/mcp_files.py`), on
   while `MCP_FILE_UPLOADS_ENABLED` is true. To a client that declares `upload`, `tools/list` adds
   `supply_source.file` (a PDF or text file, 20 MB), `give_pictures.files` (one photograph for each
-  picture that sets `upload true`, in order, 10 MB each, with the call's `declaration` and
+  picture that sets `upload true`, in order, 50 MB each, with the call's `declaration` and
   `confirmation`) and `propose_dataset.file` (the CSV, `.xlsx` workbook or GeoJSON whose `sha256` the
   record gives, 5 MB); other clients see today's arguments. The first call checks everything the
   bytes are not needed for, makes the same single-use slot as `upload` does and answers

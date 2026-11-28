@@ -12,10 +12,17 @@ CONTRIBUTIONS = "ImageContribution"
 SITES_BEFORE = ("COMMONS", "OPENVERSE", "FLICKR")
 MUSEUMS = ("MET", "CLEVELAND", "SMITHSONIAN", "EUROPEANA", "RIJKSMUSEUM")
 SITES = (*SITES_BEFORE, *MUSEUMS)
+CONSENTS = "ConsentRecord"
+CONSENT_KIND = "ConsentKind"
+CONSENT_KINDS_BEFORE = ("PRIVACY_NOTICE", "VOICE_NOTICE", "ARTISAN_RECORDING", "GUARDIAN_CONSENT")
+PLAYBACK = "RECORDING_PLAYBACK"
+CONSENT_KINDS = (*CONSENT_KINDS_BEFORE, PLAYBACK)
 
 
 def upgrade() -> None:
     _check_sites(SITES)
+    with op.get_context().autocommit_block():
+        op.execute(f"ALTER TYPE \"{CONSENT_KIND}\" ADD VALUE IF NOT EXISTS '{PLAYBACK}'")
 
 
 def downgrade() -> None:
@@ -24,6 +31,14 @@ def downgrade() -> None:
         f'(SELECT "contributionId" FROM "{TABLE}" WHERE {_listed("site", MUSEUMS)})'
     )
     _check_sites(SITES_BEFORE)
+    kinds = ", ".join(f"'{kind}'" for kind in CONSENT_KINDS_BEFORE)
+    op.execute(f"DELETE FROM \"{CONSENTS}\" WHERE kind::text = '{PLAYBACK}'")
+    op.execute(f'ALTER TYPE "{CONSENT_KIND}" RENAME TO "{CONSENT_KIND}_before_0127"')
+    op.execute(f'CREATE TYPE "{CONSENT_KIND}" AS ENUM ({kinds})')
+    op.execute(
+        f'ALTER TABLE "{CONSENTS}" ALTER COLUMN kind TYPE "{CONSENT_KIND}" USING kind::text::"{CONSENT_KIND}"'
+    )
+    op.execute(f'DROP TYPE "{CONSENT_KIND}_before_0127"')
 
 
 def _check_sites(sites: Sequence[str]) -> None:

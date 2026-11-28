@@ -6,6 +6,7 @@ import { shownNativeName, type NativeName, type NativeScript } from "@/lib/edito
 export const RECORD_KICKER = "Craft";
 export const RECORD_PROVENANCE = "From the KalaVigyan craft list";
 export const RECORD_HEADING = "What the craft list records";
+export const REGISTER_DESCRIPTION_CREDIT = "The craft list's own description, not yet checked against a cited source";
 export const START_BODY = "Choose a question, or ask your own. Each answer is researched and cited as it is written, and becomes part of this page.";
 export const QUESTIONS_SHOWN = 3;
 export const LIST_SEPARATOR = ", ";
@@ -28,6 +29,7 @@ export type CraftRecordView = {
   place: string | null;
   provenance: string[];
   facts: RecordFact[];
+  description: string | null;
   start: string;
   questions: RecordQuestion[];
 };
@@ -88,6 +90,7 @@ export function craftRecordView(page: CraftPage): CraftRecordView {
     place: masthead.place,
     provenance: provenanceParts(masthead.nativeName),
     facts: recordFacts(page),
+    description: craft.registerDescription ?? null,
     start: `Start the research on ${masthead.name}`,
     questions: recordQuestions(page)
   };

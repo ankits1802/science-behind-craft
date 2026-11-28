@@ -23,7 +23,7 @@ through the very same adapters, keys and limits:
 | Reference | Wikipedia, Wikidata | `search_sources`; `lookup` for one item |
 | Web | SearXNG, then Brave when it finds too little | `search_sources` |
 | Compounds | PubChem, with its GHS hazard records | `lookup` |
-| Pictures | Wikimedia Commons, Openverse; Flickr pages too when placing one | `search_sources` with kinds pictures, then `give_pictures` with its `page_url` |
+| Pictures | Wikimedia Commons, Openverse, Europe PMC's open figures; Flickr pages and museum open-access pages (The Met, Cleveland, the Smithsonian, Europeana, the Rijksmuseum) too when placing one | `search_sources` with kinds pictures, then `give_pictures` with its `page_url` |
 | Snapshots | the Wayback Machine | `read_source` with archive; it names an existing one too |
 
 A source found anywhere else is judged by the same rules below.
@@ -84,12 +84,16 @@ never shown; pages show only the short quote and its citation.
   short verbatim quotes; its licence decides whether those quotes are shown to the public or kept
   for researchers. A licence declared open that the page itself contradicts is refused. The
   source tools mark each stated licence open or not by the very test the gates apply.
-- **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs an open licence that
+- **A picture from elsewhere** (Wikimedia Commons, Openverse, Flickr or a museum's open-access
+  collection: The Met, the Cleveland Museum of Art, the Smithsonian, Europeana, the Rijksmuseum,
+  whose licence is read from the museum's own record) needs an open licence that
   allows reuse and changes: CC0, the public domain or the public domain mark, PDDL, CC BY or
   CC BY-SA, any version. Never a non-commercial (NC) or no-derivatives (ND) licence, "all rights
   reserved", "no known copyright restrictions", or a picture whose page states no licence or names
-  no author. It is credited where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via
-  Flickr", or "via Openverse from" the site that holds it), linked to its page. A pictures search
+  no author under a licence that asks for attribution (a public domain or CC0 picture with no author
+  is credited "Author unknown"). It is credited where it is shown: "Photo: Author, licence, via
+  Wikimedia Commons" ("via Flickr", "via" the museum, or "via Openverse from" the site that holds
+  it), linked to its page. A pictures search
   lists only pictures whose licence passes this rule and that name their author, each with that
   credit line. Place one with `give_pictures` by its `page_url`: the server reads its licence and
   author again from the source's own record, refuses one that fails saying why, writes the credit

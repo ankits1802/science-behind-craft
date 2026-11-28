@@ -200,16 +200,20 @@ fewer sentences than the live page, never more.
 - **Experts:** a seat whose take adds no sentence and no claim not yet shown is not shown; the
   others stop agreeing or differing with it, and a difference whose two views share a claim or a
   source goes.
-- **Pictures:** one per images block (a section's own picture, and since decision 0087 up to three
-  concept pictures from the generated explainer's builder), the first ranked item that illustrates a claim the section's
+- **Pictures:** every item of an images block (a section's own pictures, and since decision 0087 a
+  block for each concept the generated explainer's builder pictures; one item a block before decision
+  0261), in rank order, that illustrates a claim the section's
   shown blocks cite, was not shown earlier in the answer (media id, page or image address, the
   zoom story's pictures included) and is not from a shop, marketplace or social site
   (`services/picture_sites.blocked_picture`: the maintained `BLOCKED_PICTURE_SITES` of shops,
   marketplaces, social sites, stock agencies and auctions, a `shop`, `store` or `stock` host
   label or a `.store` or `.shop` domain (`SALE_HOST_LABELS`), a `SHOP_PATH_SEGMENTS` path segment,
   a `/collections/<name>` store listing (`SHOP_LISTING_SEGMENTS`), or a title that sells
-  (`SALE_TITLE`: starting "Buy", "Shop" or "Online", "Online at" or "Online" closing a part of the
-  title, "best price", "for sale", "at auction", "stock photos", "royalty-free")). A zoom level whose picture was
+  (`SALE_TITLE`: starting "Buy" or "Shop", "online shopping", "best price", "for sale", "at auction",
+  "stock photos", "royalty-free"; `ONLINE_TITLE`: starting "Online", "online at", "online from",
+  "online in" or "Online" closing a part of the title, except on a museum, archive or university page,
+  `institution_page`: an `ac`, `edu` or `museum` suffix, a host label holding museum, archive, library
+  or universit, or one of `INSTITUTION_SITES`, decision 0261)). A zoom level whose picture was
   already shown or is blocked is left out of the zoom. A section's shown blocks are the ones the
   stream sends: a block citing a source the answer cannot send (a reused card's compound record the
   reuse lookup does not carry, say) is left out before the ledger hears of it, so its claims never
@@ -265,7 +269,7 @@ the signature figures and the lesson slides): the summary "Sources differ: {diff
 | `in_practice`, `open_questions` | D | declared |
 | `artisan_voice` | E | declared |
 | `designs` | deferred (owner, 2026-11-17) | declared |
-| `indigo_vat`, `mordant_bath`, `lost_wax`, `firing` | `SIGNATURE` (0077) | built as lede figures only (`BUILT_FIGURE_KINDS`, 0086), sent while `SIGNATURE_FIGURES_ENABLED` is on; never in a section |
+| `indigo_vat`, `mordant_bath`, `lost_wax`, `firing` | `SIGNATURE` (0077) | built as lede figures only (`BUILT_FIGURE_KINDS`, 0086), sent while `SIGNATURE_FIGURES_ENABLED` is on (the default since decision 0261); never in a section |
 
 A phase builds a kind by adding it to `BUILT_BLOCK_KINDS` (server and client, pinned by
 `e2e/backend-vocabulary-unit.spec.ts`) and its client shape and renderer; the envelope does not
@@ -587,7 +591,7 @@ ask. An answer for any craft gets none.
   whose stage, kind, label, species, equation or balance differ from the row, and a citation not
   linked to the reaction, when built and when its piece is reused.
 - **`material_card`** (`CHEMISTRY`, `MATERIALS`, 20 s): materials a section sentence marks by a
-  glossary term or names, at most 3, each offered with its own stored claims and the section's
+  glossary term or names, every one (decision 0261; at most 3 before), each offered with its own stored claims and the section's
   claims naming it (facts, at most 10), never a claim the section's blocks already cite. Materials
   linked to one PubChem CID (or one compound row) are one material (`merged_materials`): named for
   the one whose name is the compound's, else the shortest, with every use and term of the others
@@ -601,9 +605,9 @@ ask. An answer for any craft gets none.
   its chapter rows' record sources, so a page built without them cites none).
 - **`molecule_3d`** (`CHEMISTRY`, `MATERIALS`, 8 s): the compounds, in order of first mention and
   then (in `CHEMISTRY`, `PLAYED_FIELDS`) those of every stored reaction of the craft, with a
-  CID, a stored record source and a 3D conformer, one per CID; at most `MOLECULES_PER_SECTION` (3)
-  per section from `MOLECULE_CANDIDATES_MAX` (6) tried, ids `<section>.molecule<n>`, and the claim
-  ledger shows one per CID per answer (decisions 0080, 0090).
+  CID, a stored record source and a 3D conformer, one per CID; every one the section names, their
+  conformers read at once (decision 0261; at most 3 of 6 before), ids `<section>.molecule<n>`, and the
+  claim ledger shows one per CID per answer (decisions 0080, 0090).
 
 `GET /api/molecules/{pubchemCid}/conformer` (public; it checks the stored compound on the
 request's one session and releases the connection before the bucket and PubChem, decision 0050)
@@ -1124,8 +1128,9 @@ joined both kinds to `BUILT_BLOCK_KINDS` (decision 0061), their renderers being 
   the fibre materials' names, else the label of the craft's `FIBRE`-tagged term without its last
   scale word, `fibre_tagged`); the kept ones first, then for missing levels one Commons and one
   Openverse search (the section pictures' text, then the craft name; for the fibre
-  `<fibre> fibre micrograph`), and for a fibre neither finds, the open paper figures
-  (`sources/images/europe_pmc_figures`, the same texts; a figure's page is its article's DOI page,
+  `<fibre> fibre micrograph`), and beside them for every level the open paper figures (decision 0261;
+  before it only for a fibre neither found) (`sources/images/europe_pmc_figures`, the same texts and
+  the same licence checks; a figure's page is its article's DOI page,
   so its `sourceId` is the stored paper once research has stored it), only
   candidates shown inline (open licence and author), not from a shop (`section_images.shown_candidates`)
   and whose title names the craft's world (the context `zoom_ground` reads for the craft,
@@ -1286,10 +1291,11 @@ block wrapper, no reuse note).
 
 Registered in `BLOCK_BUILDERS` from `services/simulation_builder.py` for `piece_reuse.SIMULATION_FACETS`
 (`PROCESS`, `CHEMISTRY`, `PHYSICS`, `MATERIALS`, `GEOGRAPHY`, `GEOLOGY`, `CLIMATE`), waiting
-`SIMULATION_WAIT_SECONDS` (75 s, under the expert panel's 90 s; 150 s before decision 0142), with
+`SIMULATION_WAIT_SECONDS` (165 s since decision 0261, under `BUILDER_WAIT_MAX_SECONDS`; 75 s from
+decision 0142, 150 s before it), with
 `places_pieces` and `adds_pictures` (the one entry that may also return `images` blocks, its
 concept pictures), and `draws` `{kit_figure}` (the one entry that may return a composed figure in
-its own block's place, decision 0201: the kit figure is tried first for each concept, below). Its model calls draft within `SIMULATION_BUDGET_SECONDS` (60 s, the builder's
+its own block's place, decision 0201: the kit figure is tried first for each concept, below). Its model calls draft within `SIMULATION_BUDGET_SECONDS` (150 s since decision 0261, 60 s before; the builder's
 own `SimulationBudget`): a draft that runs past it adds nothing (`OUT_OF_TIME`), and a draft that
 fails its checks is redrafted only when the time left is at least the time the first draft took
 (else `NO_TIME_TO_REDRAFT`).
@@ -1308,9 +1314,9 @@ fails its checks is redrafted only when the time left is at least the time the f
   oxidation are one concept; and each stage's `RESIST` materials. A concept belongs to a section
   when a section sentence cites one of its claims or names one of its species or materials, and
   sections take concepts in the order their sentences first meet them. Per answer
-  (`simulation_grounding.EXPLAINERS_PER_ANSWER`): at most 1 explainer at Basic, 2 at Detailed and 3
-  at Expert, one per concept and at most one per section; a concept explained in one section is
-  neither explained nor pictured in another.
+  (`simulation_grounding.AnswerConcepts`): one explainer per concept at any depth and at most one per
+  section, with no count per answer (decision 0261; 1 at Basic, 2 at Detailed and 3 at Expert
+  before it); a concept explained in one section is neither explained nor pictured in another.
 - **Grounding** (`simulation_grounding.grounding_for`): the concept's own claims, then the
   section's fact-level claims, once each, at most `STATEMENTS_MAX` (16), refs `s1`, `s2`, ...; the
   concept's reactions, refs `r1`, `r2`, ..., each given to the model with its species, formulas,
@@ -1318,12 +1324,12 @@ fails its checks is redrafted only when the time left is at least the time the f
   the figures of its quotes as before, and one whose quotes state no figure asks no model.
 - **The model** is the answer's explainer route (`BuilderTools.explainer_model`, Claude Opus 5.5 at
   high effort for Expert answers, decision 0089), else the builders' compose model.
-- **Concept pictures.** A concept of the section that gets no explainer (past the answer's limit,
-  declined by the model, or failing its checks twice) gets its own picture search, at most
-  `CONCEPT_PICTURES_PER_SECTION` (3) per section, each its own `images` block searched for the
+- **Concept pictures.** A concept of the section that gets no explainer (declined by the model, or
+  failing its checks twice) gets its own picture search, every such concept once per answer
+  (decision 0261; at most 3 a section before it), each its own `images` block searched for the
   concept's compound or material names (`SectionImagesAsk.topic`, then with the craft's name, then
   the craft's name alone) and illustrating the section's claims about that concept; the claim
-  ledger keeps one picture per images block, never one already shown, never from a blocked site.
+  ledger keeps every picture of an images block not already shown and not from a blocked site.
 
 - **Offered values** (`research/simulation_draft.offered_values`): every plain number a quote of
   the section's fact-level claims states (`quotes.numbers_in`, so a formula's digits are not
@@ -1822,8 +1828,8 @@ with the quiz shape.
   own cited sentence (`blocks.named_in`), and every sentence is a fact.
 - **How the server builds a figure** (decision 0086, `services/signature_blocks.py` with the rules
   in `signature_rules.py` and the word lists in `signature_words.py`): only while the setting
-  `SIGNATURE_FIGURES_ENABLED` is on (default off: `LedeTools.figures` is `None` and the wire is
-  unchanged). After the lede's sentences are marked, the kind is `chosen_signature` over the term
+  `SIGNATURE_FIGURES_ENABLED` is on (the default since decision 0261; set false,
+  `LedeTools.figures` is `None` and the wire is unchanged). After the lede's sentences are marked, the kind is `chosen_signature` over the term
   keys of the question (as rendered in English) and then of the lede's sentences, in order. The
   figure is built by fixed rules, with no model call, from the lede's evidence (the craft's stored
   claims at the depth's mode, ranked for the question; hypotheses are never offered), each sentence
@@ -1900,13 +1906,14 @@ is written "sentence" below; every sentence is cited.
 
 ### Pictures and terms as served (decision 0034)
 
-- **Image sources.** Wikimedia Commons, Openverse (open licences with a creator only) and SearXNG
-  image results, each an `ImageSource` (`research/images`); for an answer's sections Brave image
+- **Image sources.** Wikimedia Commons, Openverse (open licences with a creator only), SearXNG
+  image results and, since decision 0261, the open paper figures of Europe PMC
+  (`sources/images/europe_pmc_figures`, its own licence checks), each an `ImageSource` (`research/images`); for an answer's sections Brave image
   results (`BraveAdapter.images`, `/res/v1/images/search`) back SearXNG when it finds fewer than
   two link cards or fails (`sources/images/web_images.WebImages`, decision 0166). A SearXNG or
-  Brave picture is kept only when the page's own site serves it (`same_site`: the page and the
-  image share a registrable name by the Public Suffix List, `research/public_suffixes` over the
-  snapshot `research/public_suffix_list.dat`, private domains included), never a search engine's
+  Brave picture is kept with the image address the search found on its page, on the page's own
+  site or any other host it embeds (decision 0261; the shared registrable name of decision 0166,
+  `research/public_suffixes`, still names a site for the shop rule), never a search engine's
   thumbnail (Brave's `thumbnail` and `placeholder` are never read), never over http; it has no
   licence, so it is a link card.
 - **Choosing.** A picture illustrates the claims (cited by the section's other blocks) whose
@@ -1919,10 +1926,11 @@ is written "sentence" below; every sentence is cited.
   English words (`data/english_words`) and "All India", together with its family's picture words
   (`pictureWords` in `data/craft_families.json`); with no craft, or one not found, it is every
   family's picture words. A description is never read for the context: an open image service's
-  description is often its uploader's tag list. A section shows at most 4, inline first, at most 2
-  link cards, each original image once; no relevant picture is no `images` block. Each picture is
+  description is often its uploader's tag list. A section shows every relevant picture, inline
+  first, each original image once, up to what one `images` block holds (`IMAGES_MAX`, 40; at most 4
+  and 2 link cards before decision 0261); no relevant picture is no `images` block. Each picture is
   stored once as a `MediaRef` row with its `MediaRefClaim` links. A section whose claims already
-  have stored pictures shows those, by the same caps, inline first, and searches only when none is
+  have stored pictures shows those, by the same rule, inline first, and searches only when none is
   stored; a stored picture is shown while its claim is visible, it is not a field photo nobody has
   reviewed, it passes today's shop and social rule (`section_images.stored_items`, decision 0166),
   and a `TEXT` link of a searched picture is served only while the picture's title names the

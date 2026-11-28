@@ -284,8 +284,9 @@ box (`services/slide_text.py`); a section's bullets or a reading or sources list
 size runs onto further slides titled `<title> (n/k)` (decision 0143); the PDF (fpdf2 with HarfBuzz shaping and the Noto fonts of every
 answer script, `app/data/exports/fonts/`) is the slides as A4 landscape pages, then the answers
 with each keyed sentence. References on the reading and sources slides are the APA text of the
-citation export. A slide's open picture is read only from `upload.wikimedia.org` or
-`api.openverse.org`, flattened to a JPEG of at most 1,600 px; one that cannot be read is left out
+citation export. A slide's picture is read from `upload.wikimedia.org`, `api.openverse.org`
+or the site's own hosts: `PUBLIC_WEB_URL`, `PUBLIC_API_URL` (field photographs) and the media
+bucket (`object_store.media_bucket_origin`, contributed and Flickr pictures; decision 0261), flattened to a JPEG of at most 1,600 px; one that cannot be read is left out
 with its credit.
 
 ## Exports (decision 0067 builds it)

@@ -139,8 +139,7 @@ test("the document draws an answer block natively, as the answer's own ladder in
 });
 
 test("an answer block holds every block kind a page may show and none it may not", () => {
-  expect(PAGE_BLOCK_KINDS).not.toContain("quiz");
-  expect(PAGE_BLOCK_KINDS).not.toContain("compare");
+  expect(PAGE_BLOCK_KINDS).toEqual(expect.arrayContaining(["quiz", "compare", "expert_view"]));
   expect(PAGE_BLOCK_KINDS).not.toContain("map_layer");
   expect(PAGE_BLOCK_KINDS).toEqual(expect.arrayContaining(["prose", "process_ladder", "reaction_player", "simulation", "what_if", "indigo_vat", "firing", "artisan_voice"]));
 });

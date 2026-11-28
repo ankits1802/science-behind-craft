@@ -5,7 +5,7 @@ import { integer, list, matching, nullable, object, oneOf, parseShape, ShapeErro
 import type { SourceRef } from "@/lib/types";
 
 export const ANSWER_BLOCK_KIND = "answer_block";
-export const NOT_ON_THE_PAGE = ["quiz", "compare", "map_layer"] as const;
+export const NOT_ON_THE_PAGE = ["map_layer"] as const;
 export const PAGE_BLOCK_KINDS = [...BUILT_BLOCK_KINDS.filter((kind) => !(NOT_ON_THE_PAGE as readonly string[]).includes(kind)), ...BUILT_FIGURE_KINDS, "artisan_voice"] as const;
 export const BLOCK_FIGURE_KINDS = ["FIGURE", "TABLE"] as const;
 export const SELF_TITLED_KINDS = ["region_story", "seasons"] as const;

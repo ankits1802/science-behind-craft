@@ -6,7 +6,7 @@ import { Masthead } from "@/components/editorial/Masthead";
 import { TypographicPlate } from "@/components/editorial/TypographicPlate";
 import { EmptyState } from "@/components/EmptyState";
 import { buttonLook } from "@/components/ui/button";
-import { RECORD_HEADING, RECORD_KICKER, START_BODY, type CraftRecordView } from "@/lib/craftRecord";
+import { RECORD_HEADING, RECORD_KICKER, REGISTER_DESCRIPTION_CREDIT, START_BODY, type CraftRecordView } from "@/lib/craftRecord";
 import type { FieldVoicesFirst } from "@/lib/fieldVoicesView";
 
 export function CraftWithoutMonograph({ record, voices = null }: { record: CraftRecordView; voices?: FieldVoicesFirst | null }) {
@@ -22,12 +22,18 @@ export function CraftWithoutMonograph({ record, voices = null }: { record: Craft
         />
       </div>
       <div className="kv-unc-body">
-        {record.facts.length ? (
+        {record.facts.length || record.description ? (
           <section className="kv-unc-facts" aria-labelledby="craft-record-h">
             <h2 id="craft-record-h" className="kicker">
               {RECORD_HEADING}
             </h2>
-            <FactGrid facts={record.facts} />
+            {record.facts.length ? <FactGrid facts={record.facts} /> : null}
+            {record.description ? (
+              <figure className="mt-6 grid gap-2" data-testid="craft-register-description">
+                <blockquote className="font-reading text-body text-ink-1">{record.description}</blockquote>
+                <figcaption className="font-ui text-label text-ink-3">{REGISTER_DESCRIPTION_CREDIT}</figcaption>
+              </figure>
+            ) : null}
           </section>
         ) : null}
         <FieldVoicesPart first={voices} />
