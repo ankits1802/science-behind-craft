@@ -82,11 +82,16 @@ def planned_queries(
     drafted = [query for query in draft.queries if query.facet_index in wanted]
     firsts = [_first_query(request.craft, draft, drafted, index) for index in facet_indexes]
     colourants = colourant_queries(search_question(request, draft), request.craft, draft, facet_indexes)
-    ordered = [*firsts, *colourants, *(query for query in drafted if query not in firsts)]
+    lead = [*firsts, *colourants, *(query for query in drafted if query not in firsts)]
+    ordered: list[tuple[DraftQuery, CraftRef | None]] = [
+        *((query, request.craft) for query in lead[: len(firsts)]),
+        *_compared_queries(request, draft, facet_indexes),
+    ]
+    ordered += [(query, request.craft) for query in lead[len(firsts) :]]
     planned: list[PlannedQuery] = []
     seen: set[tuple[str, str]] = set()
-    for query in ordered:
-        search = search_query(query.text, request.craft, withheld=request.withheld_terms)
+    for query, craft in ordered:
+        search = search_query(query.text, craft, withheld=request.withheld_terms)
         key = (query.tier, search.text.casefold()) if search else None
         if search is None or key in seen:
             continue
@@ -138,6 +143,18 @@ def search_query(
         logger.warning("left out a planned query that named a withheld term")
         return None
     return SearchQuery(text=anchored, language=language)
+
+
+def _compared_queries(
+    request: PlanRequest, draft: PlanDraft, facet_indexes: Sequence[int]
+) -> list[tuple[DraftQuery, CraftRef]]:
+    lead = request.craft.slug if request.craft else None
+    return [
+        (_first_query(craft, draft, (), index), craft)
+        for craft in request.compared
+        if craft.slug != lead
+        for index in facet_indexes
+    ]
 
 
 def _first_query(
