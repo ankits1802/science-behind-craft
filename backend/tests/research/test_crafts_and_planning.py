@@ -67,8 +67,8 @@ def test_mode_policies_follow_the_plan() -> None:
     }
     assert summary == {
         "VERIFIED": (("T0", "T1"), True, 0, 0),
-        "HYBRID": (("T0", "T1", "T2", "T3", "T4"), True, 4, 10),
-        "DEEP": (("T0", "T1", "T2", "T3", "T4"), False, 24, 48),
+        "HYBRID": (("T0", "T1", "T2", "T3", "T4"), True, 12, 32),
+        "DEEP": (("T0", "T1", "T2", "T3", "T4"), False, 48, 96),
     }
 
 
