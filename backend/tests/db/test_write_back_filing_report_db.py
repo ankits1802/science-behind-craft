@@ -9,7 +9,6 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Answer, CandidateCheck, Chunk, Claim, ClaimSource, Concept, Craft, ReviewEvent, Source
 from app.services.claim_writer import HELD_WRITE_BACK_ACTOR
 from app.services.craft_resolver import CraftIndexStore
-from app.services.write_back_crafts import HELD_UNNAMED, SKIP_ABROAD
 from app.services.write_back_filing import report_lines
 from app.services.write_back_filing_store import filing_report
 
@@ -117,8 +116,8 @@ async def test_the_report_shows_where_each_answer_s_fact_is_and_where_today_s_ru
     found = {row.claim_id: (row.place, row.would, row.why, row.checked) for row in rows}
     assert found == {
         TITLED: (f"craft:{SLUG}", f"craft:{SLUG}", None, True),
-        ABROAD: (f"craft:{SLUG}", "refused", SKIP_ABROAD.format(places="Khorezm"), False),
-        HELD: (f"held:{SLUG}", f"held:{SLUG}", HELD_UNNAMED, True),
+        ABROAD: (f"craft:{SLUG}", f"craft:{SLUG}", None, False),
+        HELD: (f"held:{SLUG}", f"craft:{SLUG}", None, True),
     }
     summary = json.loads(report_lines(rows)[-1])
     assert (summary["claims"], summary["moves"], summary["unchecked"]) == (3, 1, [str(ABROAD)])

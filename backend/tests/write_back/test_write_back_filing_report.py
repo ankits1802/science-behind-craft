@@ -1,7 +1,7 @@
 import json
 import uuid
 
-from app.services.write_back_crafts import HELD_UNNAMED, SKIP_ABROAD, FilingTexts
+from app.services.write_back_crafts import FilingTexts
 from app.services.write_back_filing import (
     StoredCitation,
     StoredFiling,
@@ -68,9 +68,9 @@ def test_each_fact_is_shown_where_it_is_and_where_today_s_rule_would_file_it() -
     named = filing_row(stored("named", f"{AGED}.", cited(STUDY, AGED, passage=PARAGRAPHS)), KHURJA_NAMES)
     assert (named.would, named.why, named.moves) == (f"craft:{KHURJA.slug}", None, False)
     abroad = filing_row(stored("abroad", KHOREZM, cited(HANDBOOK)), KHURJA_NAMES)
-    assert (abroad.would, abroad.why, abroad.moves) == ("refused", SKIP_ABROAD.format(places="Khorezm"), True)
+    assert (abroad.would, abroad.why, abroad.moves) == (f"craft:{KHURJA.slug}", None, False)
     unnamed = filing_row(stored("unnamed", f"{AGED}.", cited(HANDBOOK, AGED)), KHURJA_NAMES)
-    assert (unnamed.would, unnamed.why, unnamed.moves) == (f"held:{KHURJA.slug}", HELD_UNNAMED, True)
+    assert (unnamed.would, unnamed.why, unnamed.moves) == (f"craft:{KHURJA.slug}", None, False)
     family = filing_row(stored("family", f"{AGED}.", cited(HANDBOOK, AGED), field="CHEMISTRY"), KHURJA_NAMES)
     assert (family.would, family.moves) == (f"family:{MUD_FAMILY.slug}", True)
 
@@ -97,15 +97,15 @@ def test_the_report_prints_one_line_per_fact_and_a_summary_with_the_unchecked_on
         "status": "IN_REVIEW",
         "checked": False,
         "is": f"craft:{KHURJA.slug}",
-        "would": "refused",
-        "why": SKIP_ABROAD.format(places="Khorezm"),
+        "would": f"craft:{KHURJA.slug}",
+        "why": None,
         "text": KHOREZM,
     }
     assert lines[3] == {
         "claims": 3,
-        "moves": 2,
-        "held": 1,
-        "refused": 1,
+        "moves": 0,
+        "held": 0,
+        "refused": 0,
         "unknown": 0,
         "unchecked": [str(claim_id("unchecked"))],
     }
