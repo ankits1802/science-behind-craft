@@ -4,6 +4,7 @@ on:
   workflow_run:
     workflows: [Craft page, Frontend checks, Hygiene]
     types: [completed]
+    branches: ["craft/**"]
   schedule:
     - cron: "41 * * * *"
   workflow_dispatch:
