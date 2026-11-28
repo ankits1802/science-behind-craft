@@ -127,7 +127,8 @@ async def test_staging_checks_each_decision_by_the_review_rules_and_changes_noth
     assert "not marked" in refused[5]
     assert "earlier in the same call" in refused[6]
     assert staged.batch is not None and staged.batch.clientName == "Claude"
-    assert not hasattr(staged.batch, "expiresAt") and len(staged.items) == 3
+    await session.refresh(staged.batch)
+    assert staged.batch.expiresAt > NOW + timedelta(days=365 * 99) and len(staged.items) == 3
     assert await statuses(session) == before
     assert await session.scalar(select(Source.title).where(Source.id == SOURCE)) == "Indigo vats"
     events = await session.scalars(select(ReviewEvent).where(ReviewEvent.claimId.in_([AGENT_WAITING, LIVE])))

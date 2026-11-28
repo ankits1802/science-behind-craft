@@ -61,8 +61,8 @@ Stewardship's cap (row 42) had no record at all.
 3. **Allowances for Professors and above, and draft caps (row 10).** Professors, Admins and Master
    Admins have no hourly allowance (`core/roles.contributes_uncapped`), no facts-an-hour tier
    ceiling (`factsPerHour` null) and no 300-source ceiling. A draft and a bundle sent whole hold any
-   number of parts, added any number a call, and a draft is kept until it is proposed (migration
-   `0127_reverse_roles` drops `PageDraft.expiresAt`), with an open draft for as many pages as an
+   number of parts, added any number a call, and a draft is kept until it is proposed (the code no longer reads
+   `PageDraft.expiresAt`), with an open draft for as many pages as an
    account likes. Why: their parts publish at once anyway, and a run building a page richer than
    Ajrakh stopped mid-build. Kept, and why: the 4,000,000-byte bound on a draft or a bundle sent
    whole (`PAGE_BYTES_MAX`, the memory a call takes and the row it fills); the hourly allowances and
@@ -90,7 +90,7 @@ Stewardship's cap (row 42) had no record at all.
    removal, retraction, withdrawal or hiding takes it for cause. Why: a citation of an older edition
    answered 404 within days.
 9. **Staged batches wait, with no daily ceiling (row 41).** An Admin's AI stages any number of items a
-   day, and a batch waits until it is confirmed or discarded (migration `0127_reverse_roles` drops
+   day, and a batch waits until it is confirmed or discarded (the code no longer reads
    `StagedReview.expiresAt`). Why: "no caps for now on anyone"; confirmation already checks each item
    again. Kept: only a person confirms.
 10. **Stewardship (row 42).** A Professor and above stewards any number of crafts; below Professor
@@ -136,9 +136,11 @@ The owner's rows ("go with your suggestions"):
 
 ## Consequences
 
-Migration `0127_reverse_roles` (after `0126_long_sessions`) drops `PageDraft.expiresAt` with its
-index and `StagedReview.expiresAt` with its check; the lead re-chains it when the reversal lanes
-merge. The `DraftView` reply loses `expiresAt` and `limits`, `StagedBatchView` and the stage reply
+Migration `0127_reverse_roles` (after `0126_long_sessions`) adds `UserPreference.pagesUnattended`
+and gives `PageDraft.expiresAt` and `StagedReview.expiresAt` a default a century on
+(`models.base.retired_lapse`): this release neither reads nor writes them, but the release before
+still does (decision 0151), so they are dropped in the first release after this one ships; the
+lead re-chains the migration when the reversal lanes merge. The `DraftView` reply loses `expiresAt` and `limits`, `StagedBatchView` and the stage reply
 lose `expiresAt`, and the stage reply its `stagedToday` and `perDayMax`; the batch status `EXPIRED`
 is gone. A batch or draft that had lapsed before is open again; confirmation checks a batch's items
 again. A started page needs its approved structure carried into its first dossier.

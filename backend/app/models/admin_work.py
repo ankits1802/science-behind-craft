@@ -18,7 +18,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, created_at, one_of, uuid_pk
+from app.models.base import Base, created_at, one_of, retired_lapse, uuid_pk
 from app.models.oauth import CLIENT_NAME_CHARS
 
 __all__ = [
@@ -103,10 +103,12 @@ class StagedReview(Base):
     decidedById: Mapped[uuid.UUID | None] = _person()
     decidedAt: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     createdAt: Mapped[datetime] = created_at()
+    expiresAt: Mapped[datetime] = retired_lapse()
 
     __table_args__ = (
         CheckConstraint(one_of("status", BATCH_STATUSES), name="status"),
         CheckConstraint('"status" = \'OPEN\' OR "decidedAt" IS NOT NULL', name="decided"),
+        CheckConstraint('"expiresAt" > "createdAt"', name="expires"),
         Index(None, "status", "createdAt"),
         Index(None, "proposerId", "createdAt"),
         Index(None, "decidedById"),
