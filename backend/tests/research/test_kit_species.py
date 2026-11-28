@@ -20,12 +20,12 @@ def species(count: int, role: str = "reactant") -> list[dict[str, Any]]:
     return [{"part": "species", "role": role, "label": f"u06{10 + at}"} for at in range(count)]
 
 
-def test_a_scene_holds_up_to_eight_species_of_one_reaction_and_still_three_other_parts() -> None:
-    scene = KitScene.model_validate({"parts": [*species(5), *species(3, "product")], "motion": "react"})
-    assert [part.role for part in scene.parts if isinstance(part, SpeciesPart)].count("product") == 3
-    with pytest.raises(ValidationError, match="at most 8"):
-        KitScene.model_validate({"parts": [*species(6), *species(3, "product")]})
-    with pytest.raises(ValidationError, match="at most 3 parts, or at most 8 when every part is a species"):
+def test_a_scene_holds_up_to_sixteen_species_of_one_reaction_and_still_three_other_parts() -> None:
+    scene = KitScene.model_validate({"parts": [*species(8), *species(8, "product")], "motion": "react"})
+    assert [part.role for part in scene.parts if isinstance(part, SpeciesPart)].count("product") == 8
+    with pytest.raises(ValidationError, match="at most 16"):
+        KitScene.model_validate({"parts": [*species(9), *species(8, "product")]})
+    with pytest.raises(ValidationError, match="at most 3 parts, or at most 16 when every part is a species"):
         KitScene.model_validate({"parts": [*species(3), CLOTH]})
     assert len(KitScene.model_validate({"parts": [*species(2), CLOTH]}).parts) == 3
 

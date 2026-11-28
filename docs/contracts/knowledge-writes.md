@@ -592,16 +592,16 @@ A field's written section, its prose, is proposed as a part of a page bundle or 
 (`propose_page`; `open-work.md`, Page bundles), never on its own: `sections [{field, sentences
 [{text, claim_ids}], note?}]` (`research/section_proposals.SectionPart`), one a field and at most
 16, 1 to 24 sentences in order, each of 1 to 1,000 characters citing 1 to 8 stored facts by id, each
-once. A section cites stored facts only, never a bundle's `fact:N`. The checks run in order and stop
-at the first that fails; one refused sentence refuses the whole section, and each reason names its
-sentence (`services/section_gates.py`):
+once. A section cites stored facts only, never a bundle's `fact:N`. Each sentence meets HELD, FIELD
+and STATED in order, stopping at the first that refuses it, and then FAITHFUL; a refused sentence is
+left out alone and returned with its reasons, each naming its sentence, and the sentences that pass
+are kept (decision 0262, `services/section_gates.gated_section` and `faithful_read`):
 
 1. **HELD.** Every cited fact is held by the page (`page_held_facts.held_claims`, the test a
    borrowed figure meets) and shown to readers (a visible fact not held for a failed quote).
 2. **FIELD.** Every cited fact names the section's field as its primary or a secondary field.
-3. **SENTENCES.** At least 3 sentences (`SECTION_SENTENCES_MIN`), or as many as the facts the page
-   holds in the field allow (the field coverage's count, or the field's cited facts if more); the
-   passing reason says how many when the field allows fewer than 3.
+3. **SENTENCES.** The count of the sentences kept, never a refusal: a section of one sentence is
+   kept as one of twenty (decision 0262).
 4. **STATED.** The composer's prose checks (`section_blocks.prose_problems`): every cited fact is a
    fact, not a hypothesis, and no figure, formula, month, season, place or river is stated that the
    cited facts and their quotes do not state.
@@ -611,14 +611,16 @@ sentence (`services/section_gates.py`):
    facts do not, whether or not the judge calls a detail specific. A sentence that restates the
    fact it cites, once case and final stops are folded, is not asked. The judges are the thrifty
    ladder (`providers/judge_routes.thrifty_judges`): each provider's cheapest priced model first,
-   the default route only for an unusable reply. A judge that fails or is missing refuses the part
-   with "The checks could not run just now", storing nothing.
+   the default route only for an unusable reply. A judge that cannot be reached (it fails, is
+   missing or is out of budget) refuses nothing: the section is stored with FAITHFUL not passed and
+   the reason, held for a reviewer even from an account that reviews sections.
 
 `preview_page` runs the first four, the same functions `propose_page` runs
-(`services/section_proposals.checked_section` and `refusal_message`, decision 0254), and draws a
-passing section in place of the field's published one, the draft's new facts after it; a failing
-one is refused with the words the confirm would store. The judge, a model call, runs when the page
-is proposed.
+(`services/section_proposals.checked_section`, `refusal_message` and `left_out`, decision 0254), and
+draws the kept sentences in place of the field's published section, the draft's new facts after
+them, naming every sentence it left out and why; a section none of whose sentences passes is
+refused with the words the confirm would store. The judge, a model call, runs when the page is
+proposed.
 
 `propose_page` stores every checked section as a `SectionProposal` (migration
 `0125_section_proposals`: `proposerId`, `craftId` or `categoryId`, `field`, `sentences`, `checks`,
@@ -628,9 +630,13 @@ is proposed.
 
 | Case | Status | Part outcome | Message |
 |---|---|---|---|
-| A check refused it | `REFUSED`, kept for the record | `REFUSED` | the check and every reason |
-| Passed, a Professor's, Admin's or Master Admin's account | `APPROVED` | `ACCEPTED` | written at once |
-| Passed, any other account | `PENDING`, in the review queue as `SECTIONS` | `ACCEPTED` | stored for review |
+| No sentence passed | `REFUSED`, kept for the record | `REFUSED` | every sentence's reasons |
+| Some or all passed, the judge read them, a Professor's, Admin's or Master Admin's account | `APPROVED` | `ACCEPTED` | written at once, naming any sentence left out |
+| Some or all passed, any other account, or the judge could not be reached | `PENDING`, in the review queue as `SECTIONS` | `ACCEPTED` | stored for review, naming any sentence left out |
+
+The stored sentences are the kept ones and its checks theirs; the outcome also carries
+`refusedSentences [{number, text, check, reasons}]`, each left-out sentence by its place in the
+proposed section.
 
 Each section counts against `STRUCTURE_PROPOSALS`. A pending section hides its SECTION task from
 other contributors (`open_work.proposed_tasks`). Approval, at once or from the queue

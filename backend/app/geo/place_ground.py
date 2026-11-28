@@ -194,8 +194,9 @@ def craft_ground(inputs: GroundInputs, measures: Measures) -> CraftGround | None
     layers = measures.layers
     found = [measures.at((place.longitude, place.latitude)) for place in inputs.places]
     wanted = {name for material in inputs.materials for name in material_commodities(material)}
-    abroad = pins_in_reach(inputs.places, inputs.abroad)
-    points = [(p.longitude, p.latitude) for p in inputs.places] + [(p.longitude, p.latitude) for p in abroad]
+    reached = pins_in_reach(inputs.places, inputs.abroad)
+    points = [(p.longitude, p.latitude) for p in inputs.places] + [(p.longitude, p.latitude) for p in reached]
+    frame = measures.frame(place_box(points, DEPOSIT_RADIUS_KM))
     return CraftGround(
         schema_version=GROUND_SCHEMA_VERSION,
         craft=inputs.craft,
@@ -206,11 +207,12 @@ def craft_ground(inputs: GroundInputs, measures: Measures) -> CraftGround | None
         soil_materials=soil_materials(inputs.materials),
         deposits=_deposits(found, wanted),
         classes=list(layers.classes),
-        frame=measures.frame(place_box(points, DEPOSIT_RADIUS_KM)),
+        frame=frame,
         layers=list(layers.layers),
         datasets=list(inputs.datasets),
         sources=list(inputs.sources),
-        abroad=abroad,
+        abroad=[pin for pin in inputs.abroad if frame.holds(pin.longitude, pin.latitude)],
+        beyond=[pin for pin in inputs.abroad if not frame.holds(pin.longitude, pin.latitude)],
         rivers=list(inputs.rivers),
     )
 

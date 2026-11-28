@@ -109,12 +109,19 @@ def test_the_code_is_held_to_its_budget() -> None:
         checked_spec(KIND, _spec(code=padded))
 
 
+def test_a_chapter_sized_figure_past_the_old_64_kib_is_accepted_up_to_ajrakh_s_largest_specs() -> None:
+    assert CODE_MAX_BYTES == 256 * 1024
+    chapter = FIXTURE["spec"]["code"] + " " * (200 * 1024)
+    assert isinstance(checked_spec(KIND, _spec(code=chapter)), CodedFigureSpec)
+
+
 def test_a_value_is_stated_by_its_reading_and_a_library_is_one_the_site_pins() -> None:
     values = [{**FIXTURE["spec"]["values"][0], "value": 21.0}, *FIXTURE["spec"]["values"][1:]]
     assert "the value 21 is not stated by its unit u0004" in spec_problems(
         KIND, _spec(values=values), _units()
     )
     assert spec_problems(KIND, _spec(libraries=["d3", "three"]), _units()) == []
+    assert spec_problems(KIND, _spec(libraries=["anime", "rough"]), _units()) == []
     assert "libraries.0" in spec_problems(KIND, _spec(libraries=["jquery"]), _units())[0]
 
 
@@ -145,7 +152,7 @@ def test_a_film_is_a_served_file_or_a_media_store_clip_never_both_nor_neither() 
     )
 
 
-def test_a_map_figure_takes_the_site_base_and_a_hand_drawn_map_is_refused() -> None:
+def test_a_map_figure_takes_the_site_base_and_only_india_s_boundary_drawn_by_hand_is_refused() -> None:
     mapped = _code('<svg viewBox="0 0 320 200"', '<svg viewBox="0 0 320 200" data-map=""')
     assert (
         spec_problems(KIND, {**mapped, "map": {"layers": ["states", "rivers"], "districts": [468]}}, _units())
@@ -153,7 +160,10 @@ def test_a_map_figure_takes_the_site_base_and_a_hand_drawn_map_is_refused() -> N
     )
     dots = "".join(f'<circle cx="{x}" cy="60" r="4" fill="var(--terracotta)"/>' for x in (20, 40, 60))
     drawn = _code("</svg>", dots + "</svg>")
-    assert any("draws a map by hand" in problem for problem in spec_problems(KIND, drawn, _units()))
+    assert not any("by hand" in problem for problem in spec_problems(KIND, drawn, _units()))
+    border = _code("</svg>", '<path d="M10 10 L300 10" fill="none" stroke="var(--map-border-intl)"/></svg>')
+    refused = "draws India's external boundary by hand"
+    assert any(refused in problem for problem in spec_problems(KIND, border, _units()))
 
 
 def test_the_server_cuts_the_still_from_the_code_and_serves_it_in_four_themes() -> None:

@@ -4,7 +4,7 @@ from collections.abc import Iterable
 from pathlib import Path
 from typing import Any
 
-from app.research.component_specs_general_delivery import spec_problems, unit_problems
+from app.research.component_specs_general_delivery import spec_advice, spec_problems, unit_problems
 from app.research.page_proposals import PageComponent
 from app.services.compose_held import (
     CraftHeld,
@@ -243,5 +243,6 @@ def delivery_problems(components: Iterable[PageComponent], craft: CraftHeld = BA
         body = component.proposal
         assert body.spec is not None
         problems += spec_problems(body.kind, body.spec, body.units)
+        problems += spec_advice(body.kind, body.spec, body.units)
         problems += unit_problems(body.units, cited)
     return problems

@@ -15,8 +15,9 @@ from app.research.component_specs_either import DELIVERED_FORMS, declared_form
 from app.research.component_specs_general_delivery import DeliveredUnit, spec_problems
 from app.research.component_specs_timeline_map import (
     AREA_LAYERS,
-    LAYERS_MAX,
+    ENTRIES_MAX,
     PHYSICAL_LAYERS,
+    PLACES_MAX,
     DeclaredTimelineMapSpec,
     TimelineMapPlace,
 )
@@ -140,6 +141,53 @@ def test_rivers_and_minerals_lie_over_one_area_layer() -> None:
     assert isinstance(checked, DeclaredTimelineMapSpec) and checked.layers == ["relief", "rivers", "minerals"]
 
 
+def test_the_layers_are_bounded_by_their_rules_and_not_by_a_count() -> None:
+    assert "maxItems" not in DeclaredTimelineMapSpec.model_json_schema()["properties"]["layers"]
+    spec, _ = route_map("Many artisans from Bidar migrated to Hyderabad in 1956.")
+    four = ["relief", "rivers", "minerals", "annual-precipitation"]
+    with pytest.raises(ValidationError, match="one area layer at a time, not relief, annual-precipitation"):
+        checked_spec("timeline_map", {**spec, "layers": four})
+
+
+def districts_map(places: int, entries: int) -> dict[str, Any]:
+    return {
+        "head": {"title": "u0001"},
+        "places": [{"name": f"u{1000 + at}", "district": 1 + at} for at in range(places)],
+        "points": [
+            {"place": at % places, "yearFrom": 1956, "yearTo": 1956, "text": "u0002"} for at in range(entries)
+        ],
+    }
+
+
+def test_a_distribution_map_takes_99_places_and_400_points_routes_and_undated_facts() -> None:
+    assert (PLACES_MAX, ENTRIES_MAX) == (99, 400)
+    routes = [
+        {"start": at % 99, "end": (at + 1) % 99, "yearFrom": 1956, "yearTo": 1956, "text": "u0003"}
+        for at in range(400)
+    ]
+    undated = [{"place": at % 99, "text": "u0004"} for at in range(400)]
+    checked = checked_spec("timeline_map", {**districts_map(99, 400), "routes": routes, "undated": undated})
+    assert isinstance(checked, DeclaredTimelineMapSpec)
+    assert (len(checked.places), len(checked.points), len(checked.routes), len(checked.undated)) == (
+        99,
+        400,
+        400,
+        400,
+    )
+    assert checked.places[98].reference() == "district:99"
+
+
+@pytest.mark.parametrize(
+    ("places", "entries", "problem"),
+    [(100, 100, "List should have at most 99 items"), (99, 401, "List should have at most 400 items")],
+)
+def test_a_map_past_99_places_or_400_entries_of_a_kind_is_still_refused(
+    places: int, entries: int, problem: str
+) -> None:
+    with pytest.raises(ValidationError, match=problem):
+        checked_spec("timeline_map", districts_map(places, entries))
+
+
 def test_a_route_is_drawn_only_where_its_unit_states_the_move_and_its_years() -> None:
     spec, units = route_map("Many artisans from Bidar migrated to Hyderabad in 1956.")
     assert spec_problems("timeline_map", spec, units) == []
@@ -194,5 +242,5 @@ def test_the_dataset_guide_names_the_ways_to_name_a_place_and_the_layers_a_map_m
         assert f"`{key}" in maps, key
     for layer in PHYSICAL_LAYERS:
         assert f"`{layer}`" in maps, layer
-    assert AREA_LAYERS == ("relief",) and LAYERS_MAX == 3
+    assert AREA_LAYERS == ("relief",)
     assert "at most one area layer" in maps and "`timeline_map`" in maps

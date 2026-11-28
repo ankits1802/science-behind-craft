@@ -9,7 +9,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.research.component_specs import checked_spec
-from app.research.component_specs_general_delivery import DeliveredUnit, spec_problems
+from app.research.component_specs_general_delivery import DeliveredUnit, spec_advice, spec_problems
 from app.research.component_specs_kit_scene import KIT_SCENE_KINDS, KitScene, kit_scenes, scene_form
 from app.research.component_specs_science_players import DRAWN_STAGE, REST_SCENE
 from app.research.drawn_art import SCENE_POINTER, scene_problems
@@ -191,7 +191,7 @@ def test_every_kit_scene_label_cites_a_fact_named_by_its_place() -> None:
     ]
 
 
-def test_a_free_scene_that_paints_what_a_kit_part_draws_is_refused_naming_the_part() -> None:
+def test_a_free_scene_that_paints_what_a_kit_part_draws_is_kept_and_advised_the_part() -> None:
     spec = kit_dip_player()
     painted = copy.deepcopy(LINE_WORK)
     painted["children"].append(
@@ -203,15 +203,17 @@ def test_a_free_scene_that_paints_what_a_kit_part_draws_is_refused_naming_the_pa
     painted["children"].append({"tag": "title", "children": ["A cloth lifted from the vat"]})
     spec["phases"][0]["drawing"] = painted
     pointer = SCENE_POINTER.format(kind="dip_player")
-    assert spec_problems("dip_player", spec, units(spec)) == [
+    assert spec_problems("dip_player", spec, units(spec)) == []
+    assert spec_advice("dip_player", spec, units(spec)) == [
         "the dip_player's drawing at phases[0].drawing paints --dye-indigo by hand, which the kit's cloth part "
         f"draws textured, framed and named in a key; {pointer}"
     ]
     spec["phases"][0]["drawing"] = LINE_WORK
     assert spec_problems("dip_player", spec, units(spec)) == []
+    assert spec_advice("dip_player", spec, units(spec)) == []
 
 
-def test_kutch_ajrakh_s_authored_dip_would_be_refused_from_a_contributor_and_is_never_rechecked() -> None:
+def test_kutch_ajrakh_s_authored_dip_would_be_advised_from_a_contributor_and_is_never_rechecked() -> None:
     authored = json.loads((SPECS / "shared__chemistry__indigo-vat-dip.json").read_text(encoding="utf-8"))
     dumped = checked_spec("dip_player", authored).model_dump(mode="json")
     assert list(kit_scenes(checked_spec("dip_player", authored))) == []
@@ -283,9 +285,10 @@ def test_a_stage_scene_drawn_by_hand_is_one_svg_held_to_the_bar_for_drawn_art() 
         }
     )
     painted["children"].append({"tag": "title", "children": ["A cloth lifted from the vat"]})
-    refused = staged_player(painted)
+    hand_painted = staged_player(painted)
     pointer = SCENE_POINTER.format(kind="stage_player")
-    assert spec_problems("stage_player", refused, units(refused)) == [
+    assert spec_problems("stage_player", hand_painted, units(hand_painted)) == []
+    assert spec_advice("stage_player", hand_painted, units(hand_painted)) == [
         "the stage_player's drawing at stages[0].scene paints --dye-indigo by hand, which the kit's cloth part "
         f"draws textured, framed and named in a key; {pointer}"
     ]

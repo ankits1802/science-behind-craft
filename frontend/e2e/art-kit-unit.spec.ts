@@ -8,10 +8,10 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { KitSheet } from "../app/design/kit/KitSheet";
 import { nearBlocksLoaded } from "../components/answer/nearBlock";
 import { KitFigure } from "../components/artkit/KitFigure";
-import { kitIds, partIds } from "../components/artkit/kitIds";
+import { kitIds, paint, partIds } from "../components/artkit/kitIds";
 import { KitPartArt } from "../components/artkit/KitPartArt";
 import { COMPONENT_VIEWS } from "../components/monograph/componentViews";
-import { ART_KIT, depictedToken, KIT_MATERIALS, KIT_PART_NAMES } from "../lib/artKit";
+import { ART_KIT, depictedToken, KIT_MATERIALS, KIT_PART_NAMES, kitMaterial, statedColour } from "../lib/artKit";
 import { kitBeat, kitMotionClass, kitPanel, kitStatus, kitTimings } from "../lib/artKitMotion";
 import { nextStop } from "../lib/playInView";
 import { kitSheet, kitSheetLayouts } from "../lib/artKitSheet";
@@ -106,6 +106,24 @@ test("the shape refuses a spec off the kit, and takes earth only as a layer", ()
   expect(() => parseShape(kitDiagramShape, panel({ part: "cloth", form: "swatch", material: "earth", label: "u0005" }))).toThrow(ShapeError);
   const layers = [{ material: "earth", label: "u0006" }, { material: "--dye-mud", label: "u0007" }];
   expect(parseShape(kitDiagramShape, panel({ part: "section", layers, label: "u0005" })).panels).toHaveLength(2);
+});
+
+test("a part takes a material's stated colour written #RRGGBB and paints it as given, textured and edged in ink", () => {
+  expect(ART_KIT.statedColour).toBe("^#[0-9A-Fa-f]{6}$");
+  for (const colour of ["#8E5E4A", "#1c2cb0"]) expect(statedColour(colour) && kitMaterial(colour), colour).toBe(true);
+  for (const wrong of ["#8E5E4", "#8E5E4AFF", "red", "var(--ink-1)", "--dye-ultramarine"]) expect(kitMaterial(wrong), wrong).toBe(false);
+  expect(kitMaterial("--dye-river-soil")).toBe(true);
+  expect(paint("#8E5E4A")).toBe("#8E5E4A");
+  expect(paint("--dye-kut")).toBe("var(--dye-kut)");
+  const piece: KitPart = { part: "piece", shape: "lump", material: "#8E5E4A", label: "u0005" };
+  const steps = (part: Record<string, unknown>) => ({ head: { title: "u0001" }, layout: "steps", alt: "u0002", panels: [{ label: "u0003", parts: [part] }, { label: "u0004", parts: [part] }] });
+  expect(parseShape(kitDiagramShape, steps(piece)).panels[0].parts[0]).toEqual(piece);
+  expect(() => parseShape(kitDiagramShape, steps({ ...piece, material: "#8E5E4" }))).toThrow(ShapeError);
+  const svg = partArt(piece, "piece-stated");
+  expect(svg).toContain('fill="#8E5E4A"');
+  expect(svg).not.toContain("var(#8E5E4A)");
+  expect(svg).toMatch(/url\(#kit-unit-[\w-]+-(weave|ripple|strata|grain|speckle)\)/);
+  expect(svg).toContain('stroke="var(--ink-1)"');
 });
 
 for (const part of MATERIAL_PARTS) {

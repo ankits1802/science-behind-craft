@@ -35,6 +35,7 @@ __all__ = [
     "STORED",
     "WRITTEN",
     "PublishedSection",
+    "RefusedSentence",
     "SectionCheck",
     "SectionOutcome",
     "SectionPart",
@@ -82,11 +83,19 @@ class SectionCheck(ContractModel):
     reasons: list[str]
 
 
+class RefusedSentence(ContractModel):
+    number: int = Field(ge=1)
+    text: str
+    check: Literal[*SECTION_CHECKS]
+    reasons: list[str] = Field(min_length=1)
+
+
 class SectionOutcome(ContractModel):
     outcome: Literal[*SECTION_OUTCOMES]
     proposal_id: uuid.UUID
     status: Literal[*SECTION_PROPOSAL_STATUSES]
     checks: list[SectionCheck]
+    refused_sentences: list[RefusedSentence] = Field(default_factory=list)
     message: str
 
 

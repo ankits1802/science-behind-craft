@@ -7,6 +7,7 @@ from pydantic import ValidationError
 
 from app.api.mcp_page_arguments import bundle_parts
 from app.core.errors import InvalidInput
+from app.models import KnowledgePiece
 from app.research.component_proposals import ComponentProposalDraft, close_matches
 from app.research.knowledge_api import ComponentSummary
 from app.research.own_proposals import ComponentProposalBody
@@ -22,6 +23,7 @@ from app.research.page_holds import HoldDecision, hold_expiry, hold_state
 from app.research.page_layout import PageLayoutEntry
 from app.research.page_proposals import PageBundle, PageSubject
 from app.research.staged_reviews import STAGED_KIND_ACTIONS, ConfirmedItem, StagedDecision
+from app.services.borrowed_kin import is_shared_figure
 from app.services.component_layout_swaps import swapped_entries
 
 from .test_page_proposals import COMPONENT, SUBJECT
@@ -146,3 +148,17 @@ def test_a_person_may_change_a_removal_s_reason_and_page_but_never_turn_it_into_
     approval = ConfirmedItem.model_validate({"id": str(PIECE), "action": "approve", "reason": WHY})
     with pytest.raises(InvalidInput, match="stays one"):
         proposed.changed_to(approval)
+
+
+@pytest.mark.parametrize(
+    ("label", "owner", "shared"),
+    [
+        ("shared/chemistry/indigo-vat-dip", None, True),
+        ("sanganeri-hand-block-printing/chemistry/indigo-vat-and-air-player", None, False),
+        ("shared/chemistry/indigo-vat-dip", PIECE, False),
+    ],
+)
+def test_only_a_figure_under_shared_that_no_craft_owns_is_borrowed_by_kinship(
+    label: str, owner: uuid.UUID | None, shared: bool
+) -> None:
+    assert is_shared_figure(KnowledgePiece(label=label, craftId=owner)) is shared

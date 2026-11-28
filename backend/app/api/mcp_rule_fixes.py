@@ -28,7 +28,8 @@ RULE_FIXES: Mapping[int, str] = MappingProxyType(
         7: "edit_draft remove the repeated picture",
         9: (
             "edit_draft add components with each unit naming the claim_ids it rests on; a borrowed figure whose "
-            "facts the page does not hold is not drawn, so place your own figure on this page's facts"
+            "facts the page does not hold is not drawn, unless it is a shared/ figure that applies to the craft, "
+            "so place your own figure on this page's facts"
         ),
         10: "edit_draft: remove the unit that shows a progress state and add it back at rest",
         14: "give_pictures again with the picture's credit, then edit_draft add pictures [{contribution_id}]",

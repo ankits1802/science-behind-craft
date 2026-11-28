@@ -1,11 +1,20 @@
 import json
+import re
 import uuid
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 
 import httpx
 import pytest
 
-from app.research.page_render import RenderPlan, RenderRequest, RenderResult, RenderUnmade
+from app.research.page_render import (
+    QUEUE_SECONDS,
+    RENDER_SECONDS,
+    RenderPlan,
+    RenderRequest,
+    RenderResult,
+    RenderUnmade,
+)
 from app.services.page_preview_links import (
     RENDER_PASS_LIFETIME,
     UnknownPreview,
@@ -17,6 +26,7 @@ from app.services.page_preview_links import (
 )
 from app.services.page_renders import RENDER_CLIENT_SECONDS, RendererClient, page_renderer
 
+REPO = Path(__file__).resolve().parents[3]
 TOKEN = f"{'a' * 32}.1795000000.{'b' * 64}"
 REQUEST = RenderRequest(
     preview_url=f"https://kalavigyan.example/preview/{TOKEN}",
@@ -73,9 +83,18 @@ async def test_a_renderer_that_is_down_or_slow_never_stops_the_report() -> None:
         reason="UNREACHABLE", message="the renderer is not running on the API's box just now."
     )
     assert await answering(httpx.MockTransport(slow)).render(REQUEST) == RenderUnmade(
-        reason="TIMEOUT", message="the renderer did not answer within 45 s."
+        reason="TIMEOUT", message="the renderer did not answer within 110 s."
     )
-    assert RENDER_CLIENT_SECONDS == 45.0
+    assert RENDER_CLIENT_SECONDS == 110.0
+
+
+def test_the_api_s_wait_for_a_render_ends_inside_the_render_pass_and_the_edge_s_idle_timeout() -> None:
+    cloudfront = (REPO / "infra" / "terraform" / "cloudfront.tf").read_text(encoding="utf-8")
+    found = re.search(r"origin_read_timeout\s*=\s*(\d+)", cloudfront)
+    assert found is not None
+    assert (QUEUE_SECONDS, RENDER_SECONDS) == (20.0, 85.0)
+    assert RENDER_PASS_LIFETIME.total_seconds() > QUEUE_SECONDS + RENDER_SECONDS
+    assert QUEUE_SECONDS + RENDER_SECONDS < RENDER_CLIENT_SECONDS < int(found.group(1))
 
 
 def test_the_api_reaches_the_renderer_on_the_box_by_default() -> None:

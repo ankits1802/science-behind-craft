@@ -105,17 +105,22 @@ def test_a_species_takes_only_its_own_material_s_colour_and_every_label_cites_th
 
 
 def test_a_reaction_draws_as_species_only_when_its_scene_holds_every_one() -> None:
-    eight = reaction(
-        "OTHER",
-        tuple(HeldSpecies(f"r{at}") for at in range(5)),
-        tuple(HeldSpecies(f"p{at}") for at in range(3)),
-    )
     nine = reaction(
         "OTHER",
         tuple(HeldSpecies(f"r{at}") for at in range(5)),
         tuple(HeldSpecies(f"p{at}") for at in range(4)),
     )
-    assert species_drawn(eight) and not species_drawn(nine)
+    sixteen = reaction(
+        "OTHER",
+        tuple(HeldSpecies(f"r{at}") for at in range(8)),
+        tuple(HeldSpecies(f"p{at}") for at in range(8)),
+    )
+    seventeen = reaction(
+        "OTHER",
+        tuple(HeldSpecies(f"r{at}") for at in range(9)),
+        tuple(HeldSpecies(f"p{at}") for at in range(8)),
+    )
+    assert species_drawn(nine) and species_drawn(sixteen) and not species_drawn(seventeen)
     assert not species_drawn(reaction("OTHER", (), (HeldSpecies("p"),)))
     no_product = species_scene(BAGRU, reaction("OTHER", (HeldSpecies("r"),), ()), UnitBook())
     assert "motion" not in no_product

@@ -10,7 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.models.knowledge_pieces import DESCRIPTION_MAX_CHARS, LABEL_PATTERN, TITLE_COLUMN_CHARS
 from app.models.open_work import PROPOSAL_EXTENSIONS, PROPOSAL_STATUSES
 
-from .base import ContractModel
+from .base import ContractModel, empty
 from .component_showing import Showing, delivered_showing, same_showing
 from .component_specs import not_contributable
 from .component_specs_general_delivery import UNITS_MAX, DeliveredUnit, UnitKey
@@ -178,6 +178,7 @@ class ComponentProposalResult(ContractModel):
     message: str
     matches: list[ComponentMatch] = Field(default_factory=list)
     ways_on: list[str] = Field(default_factory=list)
+    advice: list[str] = Field(default_factory=list, exclude_if=empty)
 
 
 def content_words(text: str) -> frozenset[str]:

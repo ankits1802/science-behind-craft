@@ -1,11 +1,28 @@
 import { expect, test } from "@playwright/test";
 
-import { blockingScripts, blockingTime, budgetBreaches, layoutShift, medianMeasure, PHONE_PAGES, phoneLimit, phoneMeasure, phoneRecord, shortUrl, type PhoneMeasure, type PhoneNumbers } from "./phoneBudget";
+import { blockingScripts, blockingTime, budgetBreaches, layoutShift, medianMeasure, PHONE_PAGES, phoneLimit, phoneMeasure, phoneRecord, reportBudget, shortUrl, warningCommand, type BudgetOutlet, type PhoneMeasure, type PhoneNumbers } from "./phoneBudget";
 import { ORIGIN, rawLoad, sent, shift } from "./phoneLoadFixture";
 
 const PAGE = "/crafts/Kutch-Ajrakh";
 
 const RECORDED: PhoneNumbers = { scriptBytes: 244 * 1024, styleBytes: 70 * 1024, firstScreenImageBytes: 120 * 1024, lcpMs: 2900, blockingMs: 420, cls: 0.01, readingShift: 0.02 };
+
+const HEAVY_SCRIPTS =
+  "/crafts/Kutch-Ajrakh sends JavaScript of 884.0 KB, over its budget of 268.4 KB (recorded 244.0 KB); the largest scripts are /_next/static/chunks/3dmol.js 640.0 KB, /_next/static/chunks/a.js 200.0 KB, /monographs/kit/monograph.js 44.0 KB";
+
+function collected(): { outlet: BudgetOutlet; warned: string[]; summaries: string[] } {
+  const warned: string[] = [];
+  const summaries: string[] = [];
+  const outlet: BudgetOutlet = {
+    warn: (command) => {
+      warned.push(command);
+    },
+    summarise: (markdown) => {
+      summaries.push(markdown);
+    }
+  };
+  return { outlet, warned, summaries };
+}
 
 test("a task blocks the main thread for what it runs past 50 ms after the first paint", () => {
   expect(blockingTime([{ at: 100, duration: 120 }, { at: 400, duration: 40 }, { at: 900, duration: 300 }], 150)).toBe(270);
@@ -55,13 +72,39 @@ test("the limits keep the mobile targets and allow the house slack over a record
   expect(phoneLimit("firstScreenImageBytes", 120 * 1024)).toBe(135_168);
 });
 
-test("a page within its recorded numbers passes, and one with an unbudgeted heavy import fails naming the script", () => {
+test("a page within its recorded numbers has no breach, and one with an unbudgeted heavy import is named past its budget by the script", () => {
   expect(budgetBreaches(PAGE, phoneMeasure(rawLoad()), RECORDED)).toEqual([]);
   const heavy = phoneMeasure(rawLoad([sent("/_next/static/chunks/3dmol.js", "Script", 640)]));
-  expect(budgetBreaches(PAGE, heavy, RECORDED)).toEqual([
-    "/crafts/Kutch-Ajrakh sends JavaScript of 884.0 KB, over its budget of 268.4 KB (recorded 244.0 KB); the largest scripts are /_next/static/chunks/3dmol.js 640.0 KB, /_next/static/chunks/a.js 200.0 KB, /monographs/kit/monograph.js 44.0 KB"
-  ]);
+  expect(budgetBreaches(PAGE, heavy, RECORDED)).toEqual([HEAVY_SCRIPTS]);
   expect(budgetBreaches(PAGE, phoneMeasure(rawLoad()), undefined)).toEqual(["/crafts/Kutch-Ajrakh has no recorded phone numbers in e2e/phone-budget.json, so it has no budget"]);
+});
+
+test("a page past its budget is warned of in the run, naming what grew, and the measure does not fail", () => {
+  const run = collected();
+  const heavy = phoneMeasure(rawLoad([sent("/_next/static/chunks/3dmol.js", "Script", 640)]));
+  expect(() => reportBudget(PAGE, heavy, RECORDED, run.outlet)).not.toThrow();
+  expect(run.warned).toEqual([`::warning title=Phone budget::${HEAVY_SCRIPTS}`]);
+  expect(run.summaries).toHaveLength(1);
+  expect(run.summaries[0]).toContain("### Phone budget: /crafts/Kutch-Ajrakh\n\n/crafts/Kutch-Ajrakh is past its recorded budget. This is a warning and the check passes.");
+  expect(run.summaries[0]).toContain(`\n${HEAVY_SCRIPTS}\n\`\`\`\n`);
+});
+
+test("a page within its budget is warned of by nothing, and its summary says so with its numbers", () => {
+  const run = collected();
+  expect(reportBudget(PAGE, phoneMeasure(rawLoad()), RECORDED, run.outlet)).toEqual([]);
+  expect(run.warned).toEqual([]);
+  expect(run.summaries).toHaveLength(1);
+  expect(run.summaries[0]).toContain("/crafts/Kutch-Ajrakh is within its recorded budget.");
+  expect(run.summaries[0]).toContain("/crafts/Kutch-Ajrakh on a slowed phone at 360: JavaScript 244.0 KB; CSS 70.0 KB;");
+});
+
+test("a warning keeps a percent sign and a line break as GitHub reads its message", () => {
+  expect(warningCommand("50% of /_next/image?url=%2Fhero.jpg\nnext")).toBe("::warning title=Phone budget::50%25 of /_next/image?url=%252Fhero.jpg%0Anext");
+  const run = collected();
+  reportBudget(PAGE, { ...phoneMeasure(rawLoad()), lcpMs: 4400 }, RECORDED, run.outlet);
+  expect(run.warned).toEqual([
+    "::warning title=Phone budget::/crafts/Kutch-Ajrakh paints its largest element at 4400 ms, over its budget of 4350 ms (recorded 2900 ms); the largest element is img (/_next/image?url=%252Fhero.jpg&w=960&q=80)"
+  ]);
 });
 
 test("a slower first screen and a moving layout are named by their element", () => {

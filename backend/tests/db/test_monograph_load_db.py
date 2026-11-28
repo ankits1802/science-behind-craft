@@ -23,6 +23,7 @@ from app.models import (
 )
 from app.research.monograph_page import MonographContent
 from app.retrieval.indexing import embed_pending
+from app.services import monograph_load
 from app.services.component_library import library_components
 from app.services.monograph_load import load_monograph
 
@@ -253,3 +254,21 @@ async def test_a_category_fact_joins_the_section_and_another_crafts_fact_only_re
     assert loaded.components_written == [PLAYER, CHART]
     chart = await session.scalar(select(KnowledgePiece).where(KnowledgePiece.label == CHART))
     assert chart is not None and chart.claimIds == [theirs] and chart.craftId is None
+
+
+async def test_a_component_whose_units_cite_nothing_is_registered_by_the_facts_its_file_lists(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(monograph_load, "component_facts", lambda slug: {CHART: ("C001",)})
+    loaded = await load_monograph(session, _content(), now=NOW)
+    assert loaded.components_written == [PLAYER, CHART] and loaded.components_awaiting_facts == []
+    chart = await session.scalar(select(KnowledgePiece).where(KnowledgePiece.label == CHART))
+    assert chart is not None and chart.claimIds == [FACT] and chart.sourceIds == [str(SOURCE)]
+
+
+async def test_a_listed_fact_the_store_does_not_hold_leaves_the_component_awaiting_facts(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setattr(monograph_load, "component_facts", lambda slug: {CHART: ("C999",)})
+    loaded = await load_monograph(session, _content(), now=NOW)
+    assert loaded.components_awaiting_facts == [CHART]

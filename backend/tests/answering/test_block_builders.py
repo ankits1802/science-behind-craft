@@ -325,6 +325,28 @@ async def test_each_builder_s_outcome_and_time_is_recorded_for_its_section() -> 
     assert all(outcome.seconds >= 0 for outcome in outcomes)
 
 
+WARNED = "names the colour 'peru'"
+
+
+@dataclasses.dataclass
+class Warns:
+    async def build(self, ask: BuildAsk) -> Built:
+        return Built((CARD,), dict(CARD_SOURCES), warnings=(WARNED,))
+
+
+async def test_a_shown_block_s_warnings_are_kept_with_its_builder_s_outcome() -> None:
+    recorded: list[list[BuilderOutcome]] = []
+
+    async def record(answer_id: uuid.UUID, section_id: str, outcomes: list[BuilderOutcome]) -> None:
+        recorded.append(list(outcomes))
+
+    await BlockBuilders([(entry("material_card"), Warns())], record=record).added(ask())
+    ((outcome,),) = recorded
+    assert (outcome.outcome, outcome.blocks, outcome.warnings) == ("ADDED", 1, (WARNED,))
+    assert outcome.plain("s1")["warnings"] == [WARNED]
+    assert "warnings" not in BuilderOutcome("simulation", "NO_QUANTITY", 0, 0.31).plain("s1")
+
+
 def test_the_generated_explainer_drafts_within_a_budget_well_under_its_wait() -> None:
     entries = {item.kind: item for item in BLOCK_BUILDERS}
     assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 75.0

@@ -255,7 +255,7 @@ async def test_a_rejection_keeps_the_published_section_and_the_reason(session: A
 
 
 @pytest.mark.parametrize(
-    ("sentences", "check", "said"),
+    ("sentences", "kept", "said"),
     [
         (
             [
@@ -263,8 +263,8 @@ async def test_a_rejection_keeps_the_published_section_and_the_reason(session: A
                 ("Gum thickens the printing paste.", GUM_CLAIM),
                 (CATEGORY_TEXT, CATEGORY_CLAIM),
             ],
-            "HELD",
-            "sentence 2 cites",
+            [CRAFT_TEXT, CATEGORY_TEXT],
+            "Kept 2 of the 3 sentences proposed",
         ),
         (
             [
@@ -272,27 +272,45 @@ async def test_a_rejection_keeps_the_published_section_and_the_reason(session: A
                 (FAMILY_TEXT, FAMILY_CLAIM),
                 ("Printers in the town have dyed with alum for a long time.", HISTORY_CLAIM),
             ],
-            "FIELD",
+            [CRAFT_TEXT, FAMILY_TEXT],
             "a fact of HISTORY, not of CHEMISTRY",
         ),
         (
             [(CRAFT_TEXT, CRAFT_CLAIM), (FAMILY_TEXT, FAMILY_CLAIM)],
-            "SENTENCES",
-            "the section holds 2 sentences",
+            [CRAFT_TEXT, FAMILY_TEXT],
+            "The SENTENCES check says: 2 sentences.",
         ),
     ],
 )
-async def test_a_refused_section_is_kept_refused_and_changes_nothing(
-    session: AsyncSession, sentences: list[tuple[str, uuid.UUID]], check: str, said: str
+async def test_a_refused_sentence_is_left_out_alone_and_the_rest_wait_for_review(
+    session: AsyncSession, sentences: list[tuple[str, uuid.UUID]], kept: list[str], said: str
 ) -> None:
     report = await proposed(session, RESEARCHER, sentences)
+    assert (report.outcome, report.status) == ("ACCEPTED", "PENDING")
+    assert "Stored for review" in report.message and said in report.message
+    row = await session.get(SectionProposal, uuid.UUID(str(report.id)))
+    assert row is not None and [sentence["text"] for sentence in row.sentences] == kept
+    assert all(check["passed"] for check in row.checks)
+    assert [(section.version, section.status) for section in await chemistry(session)] == [(1, "PUBLISHED")]
+    assert await queue_count(session, "SECTIONS", QueueScope(viewer_id=ADMIN)) == 1
+
+
+async def test_a_section_whose_every_sentence_is_refused_is_kept_refused_and_changes_nothing(
+    session: AsyncSession,
+) -> None:
+    sentences = [
+        ("Gum thickens the printing paste.", GUM_CLAIM),
+        ("Printers in the town have dyed with alum for a long time.", HISTORY_CLAIM),
+    ]
+    report = await proposed(session, RESEARCHER, sentences)
     assert (report.outcome, report.status) == ("REFUSED", "REFUSED")
-    assert f"the {check} check refused the whole section" in report.message and said in report.message
+    assert report.message.startswith("Not stored for review: no sentence passed its checks")
+    assert "sentence 1 cites" in report.message and "a fact of HISTORY, not of CHEMISTRY" in report.message
     assert [(section.version, section.status) for section in await chemistry(session)] == [(1, "PUBLISHED")]
     assert await queue_count(session, "SECTIONS", QueueScope(viewer_id=ADMIN)) == 0
 
 
-async def test_an_unfaithful_sentence_refuses_the_section_with_what_the_judge_found(
+async def test_an_unfaithful_sentence_is_left_out_with_what_the_judge_found_and_the_rest_wait(
     session: AsyncSession,
 ) -> None:
     reply = {
@@ -308,10 +326,31 @@ async def test_an_unfaithful_sentence_refuses_the_section_with_what_the_judge_fo
     }
     sentences = [(RETOLD, CRAFT_CLAIM), (FAMILY_TEXT, FAMILY_CLAIM), (CATEGORY_TEXT, CATEGORY_CLAIM)]
     report = await proposed(session, RESEARCHER, sentences, FakeJudge(reply))
-    assert report.outcome == "REFUSED"
-    assert "the FAITHFUL check refused the whole section" in report.message
+    assert (report.outcome, report.status) == ("ACCEPTED", "PENDING")
+    assert "Kept 2 of the 3 sentences proposed" in report.message
     assert "sentence 1 says what its facts do not: the red of the madder" in report.message
+    row = await session.get(SectionProposal, uuid.UUID(str(report.id)))
+    assert row is not None and [sentence["text"] for sentence in row.sentences] == [
+        FAMILY_TEXT,
+        CATEGORY_TEXT,
+    ]
     assert [(section.version, section.status) for section in await chemistry(session)] == [(1, "PUBLISHED")]
+
+
+async def test_a_section_the_judge_cannot_read_is_held_for_a_reviewer_even_from_a_professor(
+    session: AsyncSession,
+) -> None:
+    sentences = [(RETOLD, CRAFT_CLAIM), (FAMILY_TEXT, FAMILY_CLAIM)]
+    for user_id in (RESEARCHER, PROFESSOR):
+        report = await proposed(session, user_id, sentences)
+        assert (report.outcome, report.status) == ("ACCEPTED", "PENDING")
+        assert "The judge could not be reached, so it is held for a reviewer" in report.message
+        row = await session.get(SectionProposal, uuid.UUID(str(report.id)))
+        assert row is not None and len(row.sentences) == 2
+        faithful = next(check for check in row.checks if check["check"] == "FAITHFUL")
+        assert faithful["passed"] is False and "could not be reached" in faithful["reasons"][0]
+    assert [(section.version, section.status) for section in await chemistry(session)] == [(1, "PUBLISHED")]
+    assert await queue_count(session, "SECTIONS", QueueScope(viewer_id=ADMIN)) == 2
 
 
 async def test_a_professor_s_section_is_written_at_once(session: AsyncSession) -> None:
@@ -339,8 +378,13 @@ async def test_the_preview_draws_a_bundle_s_section_in_place_of_the_published_on
     assert any(RETOLD.rstrip(".") in text for text in drawn), drawn
     assert await session.scalar(select(SectionProposal.id)) is None
     assert [(section.version, section.status) for section in await chemistry(session)] == [(1, "PUBLISHED")]
-    refused = await preview_page(session, user, bundle(sentences[:2]), site=SITE, now=NOW)
+    short = await preview_page(session, user, bundle(sentences[:2]), site=SITE, now=NOW)
+    assert [(part.part, part.outcome) for part in short.parts] == [("section", "SHOWN")]
+    mixed = [*sentences[:2], ("Printers in the town have dyed with alum for a long time.", HISTORY_CLAIM)]
+    dropped = await preview_page(session, user, bundle(mixed), site=SITE, now=NOW)
+    assert [(part.part, part.outcome) for part in dropped.parts] == [("section", "SHOWN")]
+    assert "Kept 2 of the 3 sentences proposed" in dropped.parts[0].message
+    alone = [("Printers in the town have dyed with alum for a long time.", HISTORY_CLAIM)]
+    refused = await preview_page(session, user, bundle(alone), site=SITE, now=NOW)
     assert [(part.part, part.outcome) for part in refused.parts] == [("section", "REFUSED")]
-    assert refused.parts[0].message.startswith(
-        "Not stored for review: the SENTENCES check refused the whole section, as one unit."
-    )
+    assert refused.parts[0].message.startswith("Not stored for review: no sentence passed its checks")

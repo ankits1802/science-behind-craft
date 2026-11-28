@@ -38,10 +38,11 @@ from app.services.trust_tiers import publishes_at_once
 from .mcp_guide_steps import (
     HandedGuide,
     design_sheets,
+    design_unread,
     failed_rules_guide,
+    first_components_guide,
     handed,
     kinds_guide,
-    refuse_unread,
 )
 from .mcp_input import Question
 from .mcp_page_arguments import ONE_WORK, EditDraft, PageWork, PreviewWork, bundle_parts
@@ -145,8 +146,8 @@ async def _edit_draft(context: ToolContext, arguments: EditDraft) -> DraftReply:
     user, now = contributor(context, "edit_draft", STUDIO_DOES), datetime.now(UTC)
     row, opened, chosen = await _opened(context, user, arguments, now)
     kinds = arguments.component_kinds()
-    if kinds and not page_drafts.held_parts(row).components:
-        refuse_unread(arguments.read_token)
+    first = bool(kinds) and not page_drafts.held_parts(row).components
+    unread = first and design_unread(arguments.read_token)
     for removed in arguments.removals():
         row = await page_drafts.remove_from_draft(context.session, user, row.id, removed, now=now)
     addition = arguments.addition()
@@ -159,7 +160,9 @@ async def _edit_draft(context: ToolContext, arguments: EditDraft) -> DraftReply:
         {
             **view.model_dump(),
             "notices": [*([chosen] if chosen else []), *arguments.notices()],
-            "guide": _draft_guide(row, kinds, opened=bool(opened)),
+            "guide": first_components_guide(kinds_guide(kinds))
+            if unread
+            else _draft_guide(row, kinds, opened=bool(opened)),
         }
     )
 
@@ -183,8 +186,7 @@ async def _work(
 
 async def _preview_page(context: ToolContext, arguments: PreviewWork) -> PreviewReply:
     user, now = contributor(context, "preview_page", STUDIO_DOES), datetime.now(UTC)
-    if arguments.builds_components():
-        refuse_unread(arguments.read_token)
+    unread = arguments.builds_components() and design_unread(arguments.read_token)
     bundle, row, lists = await _work(context, user, arguments, now)
     await refuse_tool_when_spent(PAGE_PREVIEWS, user)
     previewed = await page_preview.preview_page(context.session, user, bundle, site=context.site, now=now)
@@ -207,10 +209,15 @@ async def _preview_page(context: ToolContext, arguments: PreviewWork) -> Preview
             "report": drawn.report,
             "nextStep": _next_step(drawn.report),
             "notices": arguments.notices(),
-            "guide": failed_rules_guide(drawn.report),
+            "guide": _preview_guide(drawn.report, unread=unread),
         }
     )
     return reply.showing(_pictures(drawn.images))
+
+
+def _preview_guide(report: PageReport | None, *, unread: bool) -> HandedGuide | None:
+    failed = failed_rules_guide(report)
+    return first_components_guide(failed) if unread else failed
 
 
 def _next_step(report: PageReport | None) -> str:

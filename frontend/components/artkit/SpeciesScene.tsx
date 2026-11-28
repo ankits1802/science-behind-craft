@@ -14,6 +14,7 @@ const COLUMN_WIDTH = 104;
 const COLUMNS = [0, 136] as const;
 const GAP = 8;
 const ONE_ACROSS_MOST = 2;
+const TWO_ACROSS_MOST = 8;
 const BEAD_MOST = 96;
 const PAIRED_MOST = 48;
 
@@ -21,9 +22,9 @@ const hundredths = (value: number) => Math.round(value * 100) / 100;
 
 function column(left: number, count: number): PartBox[] {
   if (count === 0) return [];
-  const across = count <= ONE_ACROSS_MOST ? 1 : 2;
+  const across = count <= ONE_ACROSS_MOST ? 1 : count <= TWO_ACROSS_MOST ? 2 : 3;
   const rows = Math.ceil(count / across);
-  const size = Math.min(across === 1 ? BEAD_MOST : PAIRED_MOST, (FRAME_HEIGHT - GAP * (rows - 1)) / rows);
+  const size = Math.min(across === 1 ? BEAD_MOST : PAIRED_MOST, (FRAME_HEIGHT - GAP * (rows - 1)) / rows, (COLUMN_WIDTH - GAP * (across - 1)) / across);
   const x0 = left + (COLUMN_WIDTH - (across * size + GAP * (across - 1))) / 2;
   const y0 = FRAME_TOP + (FRAME_HEIGHT - (rows * size + GAP * (rows - 1))) / 2;
   return Array.from({ length: count }, (_, at) => ({ x: hundredths(x0 + (at % across) * (size + GAP)), y: hundredths(y0 + Math.floor(at / across) * (size + GAP)), size: hundredths(size) }));

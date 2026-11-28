@@ -31,6 +31,7 @@ __all__ = [
     "prose_block",
     "prose_problems",
     "section_sentences",
+    "sentence_problems",
 ]
 
 logger = logging.getLogger(__name__)
@@ -107,8 +108,12 @@ def prose_problems(sentences: Sequence[KeptSentence], cited: CitedClaims) -> lis
     return [
         f"sentence {number} {problem}"
         for number, sentence in enumerate(sentences, start=1)
-        for problem in _sentence_problems(sentence, _views(sentence, cited))
+        for problem in sentence_problems(sentence, cited)
     ]
+
+
+def sentence_problems(sentence: KeptSentence, cited: CitedClaims) -> list[str]:
+    return _sentence_problems(sentence, _views(sentence, cited))
 
 
 def prose_block(block_id: str, sentences: Sequence[KeptSentence], cited: CitedClaims) -> ProseBlock:

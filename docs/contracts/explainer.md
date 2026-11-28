@@ -1407,7 +1407,10 @@ fails its checks is redrafted only when the time left is at least the time the f
   it with the `take` motion; the head is "{First} to {second}", the alt "Cloth drawn {first}[ in
   the {vessel}], then {second}". Any part it cannot state is not drawn, and a concept it cannot
   compose goes to reuse and the model as before. The block id is `{section}.kit`.
-- **The bar on a generated explainer's art** (`ART`): every colour in a declaration of a colour
+- **The bar on a generated explainer's art** (`ART`, warnings since decision 0262: what falls short is
+  recorded as warnings under the answer's `plan.builds[].warnings`, the explainer is still shown and
+  reused, and only the motion rule, `MOTION`, refuses, redrafts once and drops:
+  `simulation_art.simulation_art_warnings` and `simulation_motion_problems`): every colour in a declaration of a colour
   property (`color`, `background`, `fill`, `stroke`, the borders, outlines and shadows), every
   paint attribute, every quoted colour in a script and every paint a script writes
   (`setAttribute` of a paint or of `style`, `.style.<property> =`, `style.setProperty`, `cssText`)

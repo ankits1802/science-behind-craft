@@ -35,7 +35,7 @@ from .component_specs_timeline_map_delivery import SERVER_SENT, timeline_map_pro
 from .component_specs_tools import spec_unit_refs
 from .drawing_spec_rules import SVG_KEY, THEMES_KEY, spec_design_problems
 from .drawn_art import drawn_art_problems
-from .drawn_maps import drawn_map_problems
+from .drawn_maps import drawn_boundary_problems
 from .quotes import numbers_in, unsupported_figures
 from .unit_ids import UNIT_REF, UNIT_REF_PATTERN
 from .unit_labels import LABEL_MAX_CHARS
@@ -56,6 +56,7 @@ __all__ = [
     "delivered_of",
     "problems_sentence",
     "renamed_spec",
+    "spec_advice",
     "spec_problems",
     "unit_problems",
 ]
@@ -124,19 +125,22 @@ def spec_problems(kind: str, spec: Mapping[str, Any], units: Mapping[str, Delive
         problems.append(THEMES_SENT)
     if kind == TIMELINE_MAP and server_parts_sent(spec):
         problems.append(SERVER_SENT)
-    texts = {ref: unit.text for ref, unit in units.items()}
-    problems += _drawn_maps(kind, checked, dumped) + drawn_art_problems(kind, dumped, texts)
-    problems += spec_design_problems(dumped)
+    problems += _drawn_boundaries(kind, checked, dumped) + spec_design_problems(dumped)
     return problems + _value_problems(kind, checked, units)
 
 
-def _drawn_maps(kind: str, spec: Any, dumped: dict[str, Any]) -> list[str]:
+def spec_advice(kind: str, spec: Mapping[str, Any], units: Mapping[str, DeliveredUnit]) -> list[str]:
+    dumped = checked_spec(kind, spec).model_dump(mode="json")
+    return drawn_art_problems(kind, dumped, {ref: unit.text for ref, unit in units.items()})
+
+
+def _drawn_boundaries(kind: str, spec: Any, dumped: dict[str, Any]) -> list[str]:
     if not isinstance(spec, CodedFigureSpec):
-        return drawn_map_problems(kind, dumped)
+        return drawn_boundary_problems(kind, dumped)
     still = served_still(dumped)
     if spec.map is not None or still is None:
         return []
-    return drawn_map_problems(kind, {SVG_KEY: still})
+    return drawn_boundary_problems(kind, {SVG_KEY: still})
 
 
 def unit_problems(

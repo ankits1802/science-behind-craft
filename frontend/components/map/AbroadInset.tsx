@@ -3,16 +3,18 @@
 import { useMemo, useRef } from "react";
 
 import { fitStyle, useFitScale } from "@/components/charts/useFitScale";
-import { abroadFrame, INSET_PIN_RADIUS, INSET_WIDTH, namesFit, type GeoPoint } from "@/components/map/abroadFrame";
+import { abroadFrame, INSET_HOME_RADIUS, INSET_PIN_RADIUS, INSET_WIDTH, namesFit, type GeoPoint } from "@/components/map/abroadFrame";
 import { outlinePath, type FrameProjection } from "@/components/map/projection";
 
 export type InsetPin = GeoPoint & { key: string; label: string; name: string };
 export type InsetRoute = { key: string; from: GeoPoint; to: GeoPoint };
+export type AbroadInsetProps = { pins: readonly InsetPin[]; routes: readonly InsetRoute[]; label: string; home?: readonly GeoPoint[] };
 
 const LABEL = { fontSize: "calc(var(--text-caption) * var(--k, 1))" };
 const HALO = { strokeWidth: "calc(6px * var(--k, 1))" };
 const TEXT_HALO = { strokeWidth: "calc(3px * var(--k, 1))" };
 const END_SHARE = 0.7;
+const NO_HOME: readonly GeoPoint[] = [];
 
 function Routes({ routes, frame }: { routes: readonly InsetRoute[]; frame: FrameProjection }) {
   return (
@@ -26,6 +28,18 @@ function Routes({ routes, frame }: { routes: readonly InsetRoute[]; frame: Frame
             <line x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="var(--terracotta)" strokeWidth={2} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
           </g>
         );
+      })}
+    </g>
+  );
+}
+
+function Home({ points, frame, scale }: { points: readonly GeoPoint[]; frame: FrameProjection; scale: number }) {
+  if (!points.length) return null;
+  return (
+    <g className="pointer-events-none" data-testid="timeline-abroad-home">
+      {points.map((point, at) => {
+        const { x, y } = frame.project(point.longitude, point.latitude);
+        return <circle key={at} cx={x} cy={y} r={INSET_HOME_RADIUS * scale} fill="var(--terracotta)" stroke="var(--map-label-halo)" strokeWidth={2} vectorEffect="non-scaling-stroke" />;
       })}
     </g>
   );
@@ -57,8 +71,8 @@ function Pins({ pins, frame, scale }: { pins: readonly InsetPin[]; frame: FrameP
   );
 }
 
-export function AbroadInset({ pins, routes, label }: { pins: readonly InsetPin[]; routes: readonly InsetRoute[]; label: string }) {
-  const frame = useMemo(() => abroadFrame(pins), [pins]);
+export function AbroadInset({ pins, routes, label, home = NO_HOME }: AbroadInsetProps) {
+  const frame = useMemo(() => abroadFrame([...pins, ...home]), [pins, home]);
   const outline = useMemo(() => outlinePath(frame), [frame]);
   const box = useRef<SVGSVGElement | null>(null);
   const scale = useFitScale(box, INSET_WIDTH);
@@ -68,6 +82,7 @@ export function AbroadInset({ pins, routes, label }: { pins: readonly InsetPin[]
       <rect width={width} height={height} fill="var(--sunk)" />
       <path d={outline} fillRule="evenodd" fill="var(--map-land)" stroke="var(--map-coast)" strokeWidth={0.75} strokeLinejoin="round" vectorEffect="non-scaling-stroke" data-testid="timeline-abroad-india" />
       <Routes routes={routes} frame={frame} />
+      <Home points={home} frame={frame} scale={scale} />
       <Pins pins={pins} frame={frame} scale={scale} />
     </svg>
   );

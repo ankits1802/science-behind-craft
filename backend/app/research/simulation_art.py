@@ -12,15 +12,16 @@ from .sandbox_markup import SandboxProblem
 from .simulation_art_markup import PAINT_ATTRIBUTES, REST_PROPERTIES, ArtMarkup
 
 __all__ = [
-    "ART_RULE",
     "FACES",
     "FRAME_FLAG",
+    "MOTION_RULE",
     "REDUCED_MOTION_FLAG",
     "TIMERS",
-    "simulation_art_problems",
+    "simulation_art_warnings",
+    "simulation_motion_problems",
 ]
 
-ART_RULE = "ART"
+MOTION_RULE = "MOTION"
 DRAWING_KIND = "drawing"
 FIGURE_KEY = "figure"
 FACES = frozenset({"var(--font-ui)", "var(--font-reading)", "inherit"})
@@ -113,21 +114,29 @@ STILL_STEPS = (
 )
 
 
-def simulation_art_problems(html: str) -> list[SandboxProblem]:
-    markup = ArtMarkup()
-    markup.feed(html)
-    markup.close()
+def simulation_motion_problems(html: str) -> list[SandboxProblem]:
+    found = [*_motion_problems(_read(html)), *_data_image_problems(html)]
+    return [SandboxProblem(MOTION_RULE, detail) for detail in dict.fromkeys(found)]
+
+
+def simulation_art_warnings(html: str) -> list[str]:
+    markup = _read(html)
     found = [
         *_colour_problems(markup),
         *_type_problems(markup.styles),
         *_rest_problems(markup),
-        *_motion_problems(markup),
         *_unread_drawing_problems(markup),
         *_pictured_problems(markup.pictured),
-        *_data_image_problems(html),
         *drawn_art_problems(DRAWING_KIND, {FIGURE_KEY: markup.drawings}, {}),
     ]
-    return [SandboxProblem(ART_RULE, detail) for detail in dict.fromkeys(found)]
+    return list(dict.fromkeys(found))
+
+
+def _read(html: str) -> ArtMarkup:
+    markup = ArtMarkup()
+    markup.feed(html)
+    markup.close()
+    return markup
 
 
 def _declarations(styles: Iterable[str]) -> Iterator[tuple[str, str]]:

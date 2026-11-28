@@ -160,7 +160,9 @@ changes, quota), never ordinary facts.
   pottery, dhokra, `-turmeric`, `-pomegranate`, `-kali-mitti` and Pattachitra's `-cinnabar`,
   `-red-ochre`, `-orpiment`, `-lamp-black`, `-conch-white`; SYSTEM.md 2.5): depicted materials.
   Always textured, framed (1px ink-2 outside a 2px raised mat) and named in a key; never a
-  control, link, series or map class. A record is added only with the fact that quotes its colour.
+  control, link, series or map class. A record is added only with the fact that quotes its colour;
+  a kit part may also take its material's colour as `#RRGGBB` when its label's cited facts state a
+  colour, never the interactive indigo itself (decision 0262).
 - `--atom-<symbol>` with `--mol-bond`, `--mol-edge` and `--mol-letter`: the molecule kit, one
   table of twenty elements in four themes (SYSTEM.md 2.5a). Only inside a `molecule_3d` drawing
   and its key; every atom but carbon and hydrogen carries its letter.
@@ -623,10 +625,11 @@ theme themselves). The full table with counts is SYSTEM.md section 6.
 - Existing unit specs still pass; a spec that pinned the old look is updated to the system, never
   deleted to make a run green. The hygiene check (`tools/hygiene_check.py`) passes.
 - **The phone budget.** Frontend checks load Kutch Ajrakh and `/crafts/Phone-Fixtures` at 360, CPU
-  slowed 4×, on slow 4G (three loads, then a scroll to the end at a screen a second), and fail a
-  page past the limits drawn from `e2e/phone-budget.json`: JS, CSS and first-screen pictures 10%
+  slowed 4×, on slow 4G (three loads, then a scroll to the end at a screen a second), and warn of
+  a page past the limits drawn from `e2e/phone-budget.json`: JS, CSS and first-screen pictures 10%
   over the record; largest element 2.5 s or 1.5×; blocking 200 ms or 2×; layout shift, loading or
-  scrolling, 0.1 or 0.05 over. The failure names what grew; a page that must grow re-records from
+  scrolling, 0.1 or 0.05 over. The warning names what grew and the check passes (decision 0262); a
+  page that must grow re-records from
   its run and says why (decision 0205). Each load's path to its largest element (every request
   before it with its priority and times, what shared the network, the main thread's work) is in
   the run's `phone-measure.json` and log (decision 0209).

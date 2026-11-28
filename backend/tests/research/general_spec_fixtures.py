@@ -11,6 +11,7 @@ __all__ = [
     "TABLE",
     "TIMELINE",
     "chart_units",
+    "drawing_units",
     "table_units",
 ]
 
@@ -65,6 +66,14 @@ def chart_units(claim: uuid.UUID) -> dict[str, Any]:
         "u0006": {"text": "518 mm", "claimIds": cited},
         "u0007": {"text": "The next year", "claimIds": cited},
         "u0008": {"text": "331 mm", "claimIds": cited},
+    }
+
+
+def drawing_units(claim: uuid.UUID) -> dict[str, Any]:
+    return {
+        "u0001": {"text": "A first sketch"},
+        "u0002": {"text": "The sketch shows the order of the work.", "claimIds": [str(claim)]},
+        "u0003": {"text": "Lines in ink on paper"},
     }
 
 
