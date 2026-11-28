@@ -32,7 +32,7 @@ from app.research.component_specs_general_delivery import (
 )
 from app.research.component_specs_general_svg import DRAWING_MAX_CHARS
 from app.research.knowledge_writes import PROPOSAL_FIELDS_MAX, PROPOSAL_QUOTES_MAX, PROPOSAL_SOURCES_MAX
-from app.research.licences import open_licence
+from app.research.licences import open_licence, shown_licence
 from app.research.page_holds import HOLD_DAYS
 from app.research.page_proposals import (
     FACTS_MAX,
@@ -122,13 +122,14 @@ def test_the_quote_rules_state_the_limits_the_gates_and_the_checker_apply() -> N
     assert f"up to {NUMBER_WORDS[PROPOSAL_FIELDS_MAX]} further fields" in flat(reference_text("fields"))
 
 
-def test_a_picture_from_elsewhere_needs_a_licence_the_server_reads_as_open() -> None:
+def test_a_picture_from_elsewhere_needs_a_licence_the_server_reads_as_one_it_shows() -> None:
     sources = flat(reference_text("sources"))
     bullet = sources.split("**A picture from elsewhere**")[1].split("**A picture a person gives**")[0]
     for licence in ("CC0", "PDDL", "CC BY", "CC BY-SA", "public domain"):
         assert licence in bullet and open_licence(licence), licence
-    for licence in ("CC BY-NC 4.0", "CC BY-ND 4.0", "CC BY-NC-SA 4.0", "All rights reserved"):
-        assert not open_licence(licence), licence
+    for licence in ("CC BY-NC", "CC BY-NC-SA", "CC BY-ND", "CC BY-NC-ND"):
+        assert licence in bullet and shown_licence(licence) and not open_licence(licence), licence
+    assert "all rights reserved" in bullet and not shown_licence("All rights reserved")
     assert "non-commercial (NC)" in bullet and "no-derivatives (ND)" in bullet
 
 

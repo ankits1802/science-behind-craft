@@ -1,5 +1,5 @@
 import { TypographicPlate } from "@/components/editorial/TypographicPlate";
-import { focalPosition } from "@/components/monograph/kinds/plates/SpecPicture";
+import { pictureStyle } from "@/components/monograph/kinds/plates/SpecPicture";
 import { unitNodes } from "@/components/monograph/UnitView";
 import { isCommonsFile } from "@/lib/commonsPicture";
 import type { MonographDocument } from "@/lib/monographDocument";
@@ -74,7 +74,7 @@ function Photo({ plate }: { plate: MastheadPlate }) {
         decoding="async"
         referrerPolicy="no-referrer"
         crossOrigin={isCommonsFile(sources.src) ? "anonymous" : undefined}
-        style={picture.focal ? { objectPosition: focalPosition(picture) } : undefined}
+        style={pictureStyle(picture)}
       />
     </div>
   );

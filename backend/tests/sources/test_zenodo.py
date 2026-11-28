@@ -117,11 +117,24 @@ async def test_an_open_record_under_an_open_licence_offers_its_pdf() -> None:
     assert found.checked_at == RETRIEVED
 
 
-async def test_an_open_record_under_a_non_commercial_licence_offers_no_file() -> None:
+async def test_an_open_record_under_a_non_commercial_licence_offers_its_file_for_kalavigyan_s_own_reading() -> (
+    None
+):
     finder, _ = locator({"zenodo.org/api/records/3339065": Reply("zenodo_record_closed_licence.json")})
     found = await finder.locate("10.5281/zenodo.3339065")
-    assert (found.status, found.pdf_url, found.landing_url) == ("GREEN", None, None)
+    assert (found.status, found.landing_url) == ("GREEN", "https://zenodo.org/records/3339065")
+    assert found.pdf_url == (
+        "https://zenodo.org/api/records/3339065/files/"
+        "25-Farideh%20Talebpour-Effects%20of%20Tin%20Chloride%20on%20Dyeing%20Wool%20.pdf/content"
+    )
     assert found.licence == "cc-by-nc-nd-1.0"
+
+
+async def test_an_open_record_under_a_licence_that_is_not_one_kalavigyan_shows_offers_no_file() -> None:
+    finder, _ = locator({"zenodo.org/api/records/3339065": Reply("zenodo_record_reserved.synthetic.json")})
+    found = await finder.locate("10.5281/zenodo.3339065")
+    assert (found.status, found.pdf_url, found.landing_url) == ("GREEN", None, None)
+    assert found.licence == "other-closed"
 
 
 async def test_a_restricted_record_is_closed() -> None:

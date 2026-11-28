@@ -11,6 +11,7 @@ Date: 2026-11-16. Status: accepted.
 |---|---|
 | The lanes it reviewed | [0012](0012-answer-stream-end-to-end.md) |
 | The figure check reads quantities, number words and element formulas | [decision 0146](0146-answers-recorded-and-bounded-on-the-box.md) |
+| Full text under NC or ND terms public, since KalaVigyan is non-commercial (amends item 4) | [decision 0258](0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

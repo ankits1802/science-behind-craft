@@ -3,6 +3,7 @@
 import { useState } from "react";
 
 import { pictureSources } from "@/lib/pictureSources";
+import { wholeStyle } from "@/lib/pictureTerms";
 import { Lightbox } from "@/components/ui/Lightbox";
 import { creditParts } from "@/lib/answerEssay";
 import type { PictureRole } from "@/lib/commonsPicture";
@@ -57,7 +58,7 @@ export function MediaPlate({ media, role = "plate", className }: { media: MediaR
       <div className="kv-photo max-h-[70vh]" style={{ aspectRatio: ratio }}>
         <button type="button" className="kv-photo-button" onClick={() => setOpen(true)} aria-haspopup="dialog">
           {/* eslint-disable-next-line @next/next/no-img-element -- Commons pictures load at their standard widths through commonsThumb, which next/image would not request */}
-          <img src={sources.src} srcSet={sources.srcSet} sizes={sources.sizes} alt={media.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" onError={() => setBroken(true)} />
+          <img src={sources.src} srcSet={sources.srcSet} sizes={sources.sizes} alt={media.alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" style={wholeStyle(media)} onError={() => setBroken(true)} />
           <span className="sr-only">Open the picture larger</span>
         </button>
       </div>

@@ -10,8 +10,11 @@ SEARCH = f"{REST}/search"
 POLYMERS = f"{REST}/PMC8037842/fullTextXML"
 DIGITAL_FIBRES = f"{REST}/PMC8175338/fullTextXML"
 OPEN_ONLY = f"{REST}/PMC13721911/fullTextXML"
+NON_COMMERCIAL = f"{REST}/PMC13693658/fullTextXML"
+NO_DERIVATIVES = f"{REST}/PMC13333023/fullTextXML"
 RETRIEVED = datetime(2026, 11, 23, 17, 5, tzinfo=UTC)
 CC_BY_4 = "https://creativecommons.org/licenses/by/4.0/"
+CC_BY_NC_4 = "https://creativecommons.org/licenses/by-nc/4.0/"
 
 
 def figures(routes: dict[str, Reply]) -> tuple[EuropePmcFiguresAdapter, Recorder]:
@@ -87,12 +90,29 @@ async def test_a_figure_another_work_is_cited_for_is_left_out_as_third_party_mat
     assert not any(image.image_url.endswith("polymers-13-01006-g012.jpg") for image in found)
 
 
-async def test_an_article_under_a_non_commercial_licence_is_never_read_and_one_without_full_text_offers_none() -> (
+async def test_a_non_commercial_article_offers_its_figures_under_its_licence_and_one_without_full_text_none() -> (
     None
 ):
     adapter, recorder = figures(
         {
             SEARCH: Reply("europe_pmc_figures_licences.json"),
+            NON_COMMERCIAL: Reply("europe_pmc_figures_non_commercial.synthetic.xml"),
+            NO_DERIVATIVES: Reply("europe_pmc_full_text_missing.json", status=404),
+        }
+    )
+    found = await adapter.images(ImageQuery(text="cotton fiber micrograph"), 10)
+    assert found and {(image.licence, image.licence_url) for image in found} == {("CC BY-NC 4.0", CC_BY_NC_4)}
+    assert [f"{request.url.host}{request.url.path}" for request in recorder.requests] == [
+        SEARCH,
+        NON_COMMERCIAL,
+        NO_DERIVATIVES,
+    ]
+
+
+async def test_an_article_under_terms_kalavigyan_does_not_show_is_never_read() -> None:
+    adapter, recorder = figures(
+        {
+            SEARCH: Reply("europe_pmc_figures_reserved.synthetic.json"),
             OPEN_ONLY: Reply("europe_pmc_full_text_missing.json", status=404),
         }
     )

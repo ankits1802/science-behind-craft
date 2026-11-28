@@ -192,9 +192,13 @@ so a family or a category page is drawn as a craft page is.
   drawn from its parts; an answer's kit figure (decision 0201) takes `export_pdf_kit.kit_figure_pdf`,
   the same renderer. A spec that does not parse is drawn from its words alone and logged.
 - **Pictures on paper** (`page_export_pictures`, decision 0208): each picture a `picture_plate` or
-  `specimen_plate` shows is read once, before the file is drawn, when its credit names an open
-  licence (`research/licences.open_licence` on the credit's words: CC0, CC BY, CC BY-SA, public
-  domain; NC, ND, all rights reserved and a credit naming no licence are never copied). A Commons
+  `specimen_plate` shows is read once, before the file is drawn, when it may be copied
+  (`page_export_pictures.copyable`, decision 0258): its credit names an open licence or ND terms
+  without NC (`research/licences.copied_whole` on the credit's words: CC0, CC BY, CC BY-SA, CC BY-ND,
+  public domain; an ND picture is copied whole, never cropped), or it is a picture given under the
+  image declaration (its `src` the contributed address `/api/crafts/contributed/<id>`, its credit
+  not a "Photo: " credit, and not a themed drawing, which paper cannot read). NC, all rights
+  reserved and any other credit naming no licence are never copied. A Commons
   file is read at the standard Commons width that fits the paper column (178 mm at 150 dpi, 1051
   px, so 1280; never wider than the file, the file itself under 330 px;
   `commons_urls.commons_fitting_width`), a picture the site serves itself (`/monographs/...`) from
@@ -205,7 +209,9 @@ so a family or a category page is drawn as a craft page is.
   under the figure's title (PDF up to 120 mm high; Word up to 150 by 110 mm as
   `word/media/figure<n>.jpeg`, its alt text as the description). One that was not read, or whose
   licence forbids a copy, is given by `Picture: <alt text>` and its credit, and the figure's note
-  says which (`PICTURE_UNREAD`, `PICTURE_CLOSED`).
+  says which (`PICTURE_UNREAD`, `PICTURE_CLOSED`); one whose licence forbids a copy is also linked:
+  the address its credit links (its page) follows the credit (`PageTexts.link`, decision 0258;
+  `PAGE_EXPORT_EDITION` 3, so no file made before is served again).
 - **Fixed words** (`page_export_words`, decision 0208): the words the export writes itself (the
   Sources heading, the reading note, the paper notes, the kind labels, the labels Drawn, Given by,
   Swatches, Key and Picture, the phrases of a home place, a resting step, a lab's figure, a swatch's

@@ -114,6 +114,15 @@ class Picture(ContractModel):
     decoding: Literal["sync", "async"] | None = None
     focal: Focal | None = Field(default=None, exclude_if=empty)
     themed: bool | None = Field(default=None, exclude_if=absent)
+    whole: bool | None = Field(default=None, exclude_if=absent)
+
+    @model_validator(mode="after")
+    def _whole_without_a_focal_box(self) -> Self:
+        if self.whole and self.focal is not None:
+            raise ValueError(
+                "a picture shown whole, as its licence's ND terms ask, takes no focal box or crop"
+            )
+        return self
 
 
 class ArtFrame(ContractModel):

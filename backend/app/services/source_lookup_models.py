@@ -183,8 +183,8 @@ class PictureWidth(ContractModel):
 class FoundPicture(ContractModel):
     provider: str
     page_url: str
-    image_url: str
-    original_url: str
+    image_url: str | None = None
+    original_url: str | None = None
     width: int | None = None
     height: int | None = None
     title: str

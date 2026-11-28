@@ -258,7 +258,7 @@ def _outcome(craft: Craft, item: _Accepted, row: ImageContribution) -> GivenPict
 
 async def _thumbnail(item: _Accepted) -> Thumbnail | None:
     image = item.screen.image
-    if image.vector:
+    if image.vector or not item.source.handed_on:
         return None
     data = await asyncio.to_thread(thumbnail, image.data)
     return Thumbnail(position=item.given.position, credit=item.source.credit, data=data)

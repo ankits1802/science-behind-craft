@@ -63,7 +63,8 @@ def placed(monkeypatch: pytest.MonkeyPatch) -> list[OpenPlacing]:
             plate=LABEL,
         )
         refused = [
-            GivenPicture(position=other.position, refused="Its licence, CC BY-NC 2.0, ...") for other in rest
+            GivenPicture(position=other.position, refused="Its licence, All rights reserved, ...")
+            for other in rest
         ]
         return PlacedPictures(
             craft=CRAFT,
@@ -135,7 +136,10 @@ async def test_a_refused_open_picture_says_why_and_shows_no_thumbnail_of_it(
     result = await call({"craft_slug": CRAFT.slug, "pictures": pictures}, context())
     shown = result["structuredContent"]
     assert (shown["given"], shown["refused"]) == (1, 1)
-    assert [picture["refused"] for picture in shown["pictures"]] == [None, "Its licence, CC BY-NC 2.0, ..."]
+    assert [picture["refused"] for picture in shown["pictures"]] == [
+        None,
+        "Its licence, All rights reserved, ...",
+    ]
     assert [item["type"] for item in result["content"]] == ["text", "text", "image"]
 
 

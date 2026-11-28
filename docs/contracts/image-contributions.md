@@ -9,7 +9,7 @@ Engineers, reviewers and a contributor's agent (over MCP) read it before a pictu
 
 | For | Read |
 |---|---|
-| Why pictures are taken this way | [decision 0101](../decisions/0101-knowledge-architecture-for-every-craft.md), items 12 and 17; [0104](../decisions/0104-image-contributions-intake.md); [0109](../decisions/0109-image-formats-and-screens.md); [0192](../decisions/0192-open-licence-pictures-placed-by-their-page.md) for open-licence pictures |
+| Why pictures are taken this way | [decision 0101](../decisions/0101-knowledge-architecture-for-every-craft.md), items 12 and 17; [0104](../decisions/0104-image-contributions-intake.md); [0109](../decisions/0109-image-formats-and-screens.md); [0192](../decisions/0192-open-licence-pictures-placed-by-their-page.md) for open-licence pictures; [0258](../decisions/0258-kalavigyan-is-non-commercial-so-nc-and-nd-terms-are-shown-on-its-pages-nc-never-leaves-them-and-nd-is-never-cropped.md) for NC and ND ones |
 | The declaration's own words | [legal/image-declaration.md](../legal/image-declaration.md) |
 | Giving a picture from a chat, and upload links | [mcp-ask-and-upload.md](mcp-ask-and-upload.md) |
 | Where an approved picture is placed | [craft-page.md](craft-page.md), Contributed pictures |
@@ -132,13 +132,19 @@ declaration: the server, never the agent, decides the licence and the credit.
    or Flickr picture is read from that site instead. Flickr: the keyless oEmbed
    (`www.flickr.com/services/oembed/`: `author_name`, `license`, `license_url`, `web_page`, `url`).
    A source that cannot be read is a refusal saying so; nothing is filed.
-2. **The licence.** Public domain (and the public domain mark and PDDL), CC0, CC BY and CC BY-SA of
-   any version and port are taken, by name or by licence address (`research/licences.open_licence`);
-   a name or address naming NC, ND or all rights reserved is refused saying which
-   (`licence_restriction`), and anything else ("No known copyright restrictions", GFDL, none stated)
-   is refused naming the licence. The credit names the licence as the source states it, or by its
-   Creative Commons address when the stated name is not one ("Attribution-ShareAlike License" with
-   `.../by-sa/2.0/` is CC BY-SA 2.0).
+2. **The licence** (decision 0258). Public domain (and the public domain mark and PDDL), CC0, and
+   CC BY of any version and port with or without SA, NC or ND terms, GODL-India and the UK OGL are
+   taken, by name or by licence address (`research/licences.shown_licence`; KalaVigyan is
+   non-commercial), and so is a museum's open-access statement or its own non-commercial terms on
+   the source's own record (Flickr Commons' "No known copyright restrictions", a rightsstatements.org
+   No Copyright statement, the V&A's "free for non-commercial use"), shown but never handed on. A name
+   or address naming all rights reserved is refused saying so (`licence_restrictions`), and anything
+   else (GFDL, "free for personal use", none stated) is refused naming the licence. The credit names the licence as the source states it, or by its
+   Creative Commons address when the stated name is not one or omits a restriction the address
+   carries ("Attribution-ShareAlike License" with `.../by-sa/2.0/` is CC BY-SA 2.0; "CC BY 2.0"
+   with `.../by-nd/2.0/` is CC BY-ND 2.0). An NC picture is shown and never handed on
+   (`OpenSource.handed_on`, `licences.copied_whole`); an ND one is handed on only whole and never
+   cropped (`OpenSource.whole`): its plate takes no focal box and no layout crop and is marked `whole`.
 3. **The author.** A picture whose author is missing, empty once hidden direction and control marks
    are removed, or a placeholder (unknown, anonymous, not provided) is refused.
 4. **Not on the page twice.** A picture whose page or file is already one of the craft's curated
@@ -156,8 +162,9 @@ declaration: the server, never the agent, decides the licence and the credit.
    `CLEAR` screen, is approved at once.
 7. **The answer.** Each picture is answered on its own, accepted with its `openSource` and its
    plate's label (`plate`, `<craft>/pictures/contributed-<12 hex>`, for a draft's layout) or refused
-   and why; each accepted raster also comes back as image content in the tool result, a JPEG of at
-   most 320 px a side after a text line "Picture <n>: <credit>", so the agent sees what it placed.
+   and why; each accepted raster that is not NC also comes back as image content in the tool
+   result, a JPEG of at most 320 px a side after a text line "Picture <n>: <credit>", so the agent
+   sees what it placed. An NC picture comes back named by its `openSource`, with no image.
 
 
 ## Storage

@@ -10,6 +10,7 @@ from ..learning.lesson_fixtures import picture_bytes
 __all__ = [
     "CAPTION",
     "COMMONS_CLOTH",
+    "CREDIT_UNIT",
     "OPEN_CREDIT",
     "PAGE_URL",
     "PICTURE_ALT",

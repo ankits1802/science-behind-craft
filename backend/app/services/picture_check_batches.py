@@ -13,6 +13,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import get_settings
 from app.models import Claim, MediaRef as MediaRefRow, MediaRefClaim, TaskReservation, User
 from app.research.crafts import CraftRef
+from app.research.licences import copied_whole
 from app.research.media_refs import MediaRef
 from app.research.open_work import RESERVATION_TIME
 from app.research.picture_checks import PictureToCheck, check_key
@@ -44,7 +45,7 @@ CANDIDATES_PER_PLACE = 2
 @dataclass(frozen=True)
 class ShownCheck:
     item: PictureToCheck
-    picture: Picture
+    picture: Picture | None
 
 
 @dataclass(frozen=True)
@@ -85,22 +86,27 @@ async def take_batch(
     session: AsyncSession, user: User, *, take: int, source: PictureSource, now: datetime
 ) -> CheckBatch:
     found = await _candidates(session, user.id, now=now, limit=take * CANDIDATES_PER_PLACE)
-    asks = [_Ask(each.media.id, check_picture_url(each.media)) for each in found]
+    asks = [_Ask(each.media.id, check_picture_url(each.media)) for each in found if _handed_on(each.media)]
     read = await export_pictures(asks, source, within=CHECK_FETCH_SECONDS)
     crafts = await fact_crafts(session, [each.claim_id for each in found])
     room = await _room(session, user.id, now=now)
     shown: list[ShownCheck] = []
     for each in found:
         picture = read.found.get(each.media.id)
-        if picture is None or len(shown) == take or (room <= 0 and not each.held):
+        unread = picture is None and _handed_on(each.media)
+        if unread or len(shown) == take or (room <= 0 and not each.held):
             continue
         until = await _reserved(session, user.id, each, now=now)
         if until is None:
             continue
         room -= 0 if each.held else 1
         shown.append(ShownCheck(_item(len(shown) + 1, each, crafts, until), picture))
-    skipped = sum(each.media.id not in read.found for each in found)
+    skipped = sum(each.media.id not in read.found and _handed_on(each.media) for each in found)
     return CheckBatch(shown=shown, skipped=skipped, full=room <= 0 and len(shown) < take)
+
+
+def _handed_on(media: MediaRef) -> bool:
+    return copied_whole(media.licence, media.licence_url)
 
 
 async def _room(session: AsyncSession, user_id: uuid.UUID, *, now: datetime) -> int:
