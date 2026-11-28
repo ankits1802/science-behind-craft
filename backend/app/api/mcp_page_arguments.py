@@ -7,25 +7,28 @@ from typing import Any, Literal, Self
 from pydantic import Field, model_validator
 from pydantic.json_schema import DEFAULT_REF_TEMPLATE, GenerateJsonSchema, JsonSchemaMode
 
+from app.models.knowledge_pieces import LABEL_COLUMN_CHARS
 from app.research.component_proposals import SUBJECT_LINK
-from app.research.design_critique import NOTES_MAX, VERDICT_CHARS, DesignCritique
+from app.research.design_critique import (
+    DRAWN_FAULTS_MAX,
+    NOTE_CHARS,
+    NOTES_MAX,
+    VERDICT_CHARS,
+    DesignCritique,
+    DrawingAnswers,
+)
 from app.research.knowledge_writes import FactProposal
 from app.research.monograph_document import SUBJECT_KINDS
-from app.research.page_drafts import DRAFT_PARTS, SUPPLIED_PER_DRAFT_MAX, DraftAddition, PageLists
+from app.research.page_drafts import DRAFT_PARTS, DraftAddition, PageLists
 from app.research.page_proposals import (
-    COMPONENTS_PER_CALL_MAX,
-    FACTS_PER_CALL_MAX,
     NOTE_MAX_CHARS,
-    PICTURES_PER_CALL_MAX,
-    STRUCTURE_PER_CALL_MAX,
-    WITHDRAWALS_PER_CALL_MAX,
     PageBundle,
     PageComponent,
     PageLayoutPart,
     PagePicture,
     PageSubject,
     PageWithdrawal,
-    one_call_problem,
+    oversized_problem,
 )
 from app.research.section_proposals import SECTIONS_MAX, SectionPart
 from app.research.structure_proposals import StructureProposal
@@ -43,9 +46,11 @@ __all__ = [
     "EditDraft",
     "PageWork",
     "PreviewWork",
+    "ProposeWork",
     "bundle_parts",
     "bundle_schema",
     "critique_schema",
+    "drawing_answers_schema",
     "undelivered",
 ]
 
@@ -65,6 +70,12 @@ CRITIQUE = (
     "fix}], one for each thing to fix; recorded with this preview, shown to the reviewer with the layout, "
     "never a gate"
 )
+DRAWING_ANSWERS = (
+    "The answer to each part the latest preview's drawing checks (rule 28) named: [{label, answer}], the "
+    "label as the fault gives it ('page' for the whole page) and what changed or why it stands. A fault "
+    "never refuses the page, but every drawn part's faults need an answer, and they go with the answers to "
+    "the reviewer"
+)
 READ_PICTURES = (
     "For a client that cannot see the returned pictures: true has the server read them (report.designRead), "
     "within a fixed cost; off by default"
@@ -83,7 +94,7 @@ def undelivered(components: Sequence[PageComponent]) -> str | None:
 
 
 def _bundle_problem(bundle: PageBundle) -> str | None:
-    return one_call_problem(bundle.counts()) or undelivered(bundle.components)
+    return oversized_problem(bundle) or undelivered(bundle.components)
 
 
 def bundle_parts(bundle: PageBundle) -> int:
@@ -102,33 +113,27 @@ def bundle_parts(bundle: PageBundle) -> int:
 class DraftAdd(Arguments):
     facts: list[FactProposal] = Field(
         default_factory=list,
-        max_length=FACTS_PER_CALL_MAX,
         description="Facts, each {subject {kind, slug}, field, statement, sources, task_key}",
     )
     structure: list[StructureProposal] = Field(
         default_factory=list,
-        max_length=STRUCTURE_PER_CALL_MAX,
         description="Structure items, each a structure proposal",
     )
     components: list[PageComponent] = Field(
         default_factory=list,
-        max_length=COMPONENTS_PER_CALL_MAX,
         description="Finished components and figures, each {proposal, cites}; cites names facts as fact:0 and on",
     )
     layout: PageLayoutPart | None = Field(default=None, description="The page's layout; replaces the draft's")
     pictures: list[PagePicture] = Field(
         default_factory=list,
-        max_length=PICTURES_PER_CALL_MAX,
         description="{contribution_id} of a picture already given, or a new {claim_ids, declaration}",
     )
     supplied_sources: list[uuid.UUID] = Field(
         default_factory=list,
-        max_length=SUPPLIED_PER_DRAFT_MAX,
         description="Ids of sources this account supplied",
     )
     withdrawals: list[PageWithdrawal] = Field(
         default_factory=list,
-        max_length=WITHDRAWALS_PER_CALL_MAX,
         description="{label, reason} of this account's registered components",
     )
     sections: list[SectionPart] = Field(
@@ -210,8 +215,9 @@ class EditDraft(StudioArguments):
         return DraftAddition.model_validate({**given, "lists": self.lists})
 
 
-def _parts(most: int) -> dict[str, Any]:
-    return {"type": "array", "items": {"type": "object"}, "maxItems": most}
+def _parts(most: int | None = None) -> dict[str, Any]:
+    listed: dict[str, Any] = {"type": "array", "items": {"type": "object"}}
+    return listed if most is None else {**listed, "maxItems": most}
 
 
 def critique_schema() -> dict[str, Any]:
@@ -227,6 +233,19 @@ def critique_schema() -> dict[str, Any]:
     }
 
 
+def drawing_answers_schema() -> dict[str, Any]:
+    answer = {
+        "type": "object",
+        "properties": {
+            "label": {"type": "string", "maxLength": LABEL_COLUMN_CHARS},
+            "answer": {"type": "string", "maxLength": NOTE_CHARS + 1},
+        },
+        "required": ["label", "answer"],
+        "additionalProperties": False,
+    }
+    return {"type": "array", "description": DRAWING_ANSWERS, "maxItems": DRAWN_FAULTS_MAX, "items": answer}
+
+
 def bundle_schema() -> dict[str, Any]:
     subject = {
         "type": "object",
@@ -234,12 +253,12 @@ def bundle_schema() -> dict[str, Any]:
         "required": ["kind", "slug"],
     }
     parts = {
-        "facts": _parts(FACTS_PER_CALL_MAX),
-        "structure": _parts(STRUCTURE_PER_CALL_MAX),
-        "components": _parts(COMPONENTS_PER_CALL_MAX),
+        "facts": _parts(),
+        "structure": _parts(),
+        "components": _parts(),
         "layout": {"type": "object"},
-        "pictures": _parts(PICTURES_PER_CALL_MAX),
-        "withdrawals": _parts(WITHDRAWALS_PER_CALL_MAX),
+        "pictures": _parts(),
+        "withdrawals": _parts(),
         "sections": _parts(SECTIONS_MAX),
         "translation": {"type": "object"},
         "note": {"type": "string", "maxLength": NOTE_MAX_CHARS},
@@ -281,6 +300,30 @@ class PageWork(StudioArguments):
         )
         schema.pop("$defs", None)
         return {**schema, "properties": {**schema["properties"], "bundle": bundle_schema()}}
+
+
+class ProposeWork(PageWork):
+    drawing_answers: DrawingAnswers = Field(default_factory=list, description=DRAWING_ANSWERS)
+
+    @classmethod
+    def model_json_schema(
+        cls,
+        by_alias: bool | None = None,
+        ref_template: str = DEFAULT_REF_TEMPLATE,
+        schema_generator: type[GenerateJsonSchema] = GenerateJsonSchema,
+        mode: JsonSchemaMode = "validation",
+        *,
+        union_format: Literal["any_of", "primitive_type_array"] = "any_of",
+    ) -> dict[str, Any]:
+        schema = super().model_json_schema(
+            by_alias, ref_template, schema_generator, mode, union_format=union_format
+        )
+        return {**schema, "properties": {**schema["properties"], "drawing_answers": drawing_answers_schema()}}
+
+    def answered(self, bundle: PageBundle) -> PageBundle:
+        if not self.drawing_answers:
+            return bundle
+        return bundle.model_copy(update={"drawing_answers": list(self.drawing_answers)})
 
 
 class PreviewWork(PageWork):

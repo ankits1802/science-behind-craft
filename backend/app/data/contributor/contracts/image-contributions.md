@@ -32,10 +32,10 @@ stateDiagram-v2
 
 | Action | Capability | Roles |
 |---|---|---|
-| Declare, upload, list own, withdraw | `PROPOSE_KNOWLEDGE` | Researcher and above |
+| Declare, upload, list own, withdraw | `PROPOSE_KNOWLEDGE` | every role |
 | Review the queue, approve, reject | `REVIEW_CONTRIBUTIONS` | Admin, Master Admin |
 
-A reviewer never decides their own picture.
+A reviewer never decides their own picture, but a Master Admin may decide their own (decision 0259).
 
 ## Routes (`/api/contributions/images`)
 
@@ -199,7 +199,7 @@ readAt}`, and null for any other; the web accepts it as optional (`lib/imageCont
 
 ## Screens
 
-- `/contributions/pictures` (Researcher and above): the declaration and the upload in one form (craft, what it is, the AI tool and prompt, the craft's facts to choose from, caption, description, the picture with a preview of it as it will be shown, caption first and credit after, the declaration; or up to ten pictures of one craft under one declaration through `POST /batch`, each with its own caption, description and prompt, sent one by one), and the contributor's own pictures with the screen's reasons while one is held, and Take it back while one still waits.
+- `/contributions/pictures` (every signed-in role): the declaration and the upload in one form (craft, what it is, the AI tool and prompt, the craft's facts to choose from, caption, description, the picture with a preview of it as it will be shown, caption first and credit after, the declaration; or up to ten pictures of one craft under one declaration through `POST /batch`, each with its own caption, description and prompt, sent one by one), and the contributor's own pictures with the screen's reasons while one is held, and Take it back while one still waits.
 - `/admin/pictures` (Admin and Master Admin): the queue by status, each picture with its label, caption, description, prompt, facts, AI mark and the screen's reasons, an open-licence picture's evidence (its credit linked to its page, its licence linked to its deed, its title, and the source's record it was read from with the day), Approve, and Refuse with a note. The contributor's own list shows an open-licence picture's credit linked to its page.
 
 ## On craft pages
@@ -245,8 +245,8 @@ approved picture, or an edit of its caption and alt text (3 to 300 characters), 
 a slot, or loose), and a person confirms it on the Review page (`review-queue.md`, Staged over MCP).
 A removal makes its file `PRIVATE`, so it leaves its pages and is no longer served, and keeps its
 record, credit and file (audit `picture.removed`); an edit is audited `picture.edited` with the values
-it replaced. Either drops every kept version of the picture's pages, so no earlier edition still
-draws it or its old caption (decision 0213). The contributor still cannot take back an approved picture.
+it replaced. Neither deletes a kept version of the picture's pages; only a legal takedown drops them
+all (decision 0259, amending 0213). The contributor still cannot take back an approved picture.
 
 ## From MCP
 

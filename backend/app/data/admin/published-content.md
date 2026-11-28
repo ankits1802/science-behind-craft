@@ -6,11 +6,11 @@ stores the decision in a batch, the Review page shows it with its reason and the
 it, and an Admin presses Confirm selected once for the batch. A client that shows forms asks the
 person whose AI staged the batch at once, in the client, to confirm all, some or none of it, saying
 what each item will do; only that person's answer confirms, never the AI, and what is left waits on
-the Review page. A batch expires three days after it was staged, and an Admin stages at most 100
-items in an India day. Every removal keeps the record, names
+the Review page. A batch waits until it is confirmed or discarded, and an Admin stages any number of
+items a day; confirmation checks each item again. Every removal keeps the record, names
 who confirmed it and why in the audit log, and refreshes the pages it touched. A removal or an edit
-also drops every earlier edition of those pages (`/crafts/<slug>/v<N>`), so none still shows what was
-removed or the text an edit replaced; the page's next version is kept again.
+also takes the removed item out of every earlier edition of those pages (`/crafts/<slug>/v<N>`), each
+still readable; a legal takedown (`takedown`) drops every earlier edition instead.
 
 ## Find the item
 
@@ -30,7 +30,7 @@ removed or the text an edit replaced; the page's next version is kept again.
 | `LAYOUTS` | `published` on the page: its current layout | the page goes back to the latest earlier layout that is neither this one nor one a removal took off, or to its default arrangement | |
 | `STRUCTURE` | `published` on the page: each entry with its fact's id and `entry` kind | off the page | the entry's own fields, below |
 | `READINGS` | `published` on a craft's page | off the process view and the craft's pages | |
-| `LAYERS` | `published` with no page: the approved map layers | no longer fit to ship; a layer already drawn from `tools/maplayers` leaves the maps when an engineer takes it out | |
+| `LAYERS` | `published` with no page: the approved map layers | leaves the site's map at once | |
 | `STAGES` | `published` on a craft's page: the stages answers found that were placed | off its process, the stages after it moving up one | |
 | `SOURCES` | `get_facts`, each fact's sources | unlinked from every fact that cites it | `correct`, as before |
 

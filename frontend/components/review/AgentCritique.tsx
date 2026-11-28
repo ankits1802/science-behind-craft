@@ -1,4 +1,4 @@
-import { CRITIQUE_LEAD, CRITIQUE_TITLE, noteHeading, notesLine, type DesignCritique } from "@/lib/designCritique";
+import { CRITIQUE_LEAD, CRITIQUE_TITLE, DRAWING_LEAD, DRAWING_TITLE, drawingHeading, noteHeading, notesLine, type DesignCritique, type DrawingNote } from "@/lib/designCritique";
 
 type HeadingLevel = "h2" | "h4";
 
@@ -26,6 +26,25 @@ export function AgentCritique({ critique, level = "h4" }: { critique: DesignCrit
           ))}
         </ol>
       ) : null}
+      {critique.drawing?.length ? <DrawingAnswers notes={critique.drawing} /> : null}
     </section>
+  );
+}
+
+function DrawingAnswers({ notes }: { notes: DrawingNote[] }) {
+  return (
+    <div className="grid gap-2 border-t border-rule pt-3" data-testid="drawing-answers">
+      <p className="font-ui text-label font-semibold text-ink-1">{DRAWING_TITLE}</p>
+      <p className="font-ui text-label text-ink-3">{DRAWING_LEAD}</p>
+      <ol className="grid gap-3">
+        {notes.map((note, index) => (
+          <li key={`${note.label}-${note.width}-${index}`} className="grid gap-0.5">
+            <p className="font-ui text-label font-semibold text-ink-1 [overflow-wrap:anywhere]">{drawingHeading(note)}</p>
+            <p className="font-ui text-label text-ink-2">{note.problem}</p>
+            <p className="font-ui text-label text-ink-1">{note.answer}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }

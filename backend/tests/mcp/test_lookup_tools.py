@@ -10,7 +10,7 @@ from app.api.mcp_tools import TOOLS
 from app.core.errors import ExternalFailure
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE, READ_SCOPE
 from app.core.rate_limit import LOOKUP_TIERS
-from app.core.roles import RESEARCHER, STUDENT
+from app.core.roles import RESEARCHER
 from app.models import Source
 from app.models.contributions import TRUST_TIERS
 from app.research.images import ImageCandidate
@@ -137,14 +137,14 @@ def test_the_commons_widths_are_the_widths_the_site_draws() -> None:
     assert tuple(int(width) for width in found.group(1).split(",")) == COMMONS_WIDTHS
 
 
-async def test_a_signed_out_call_or_an_account_below_researcher_is_refused(
+async def test_a_signed_out_call_or_an_account_of_no_known_role_is_refused(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     serve(monkeypatch, sources())
     signed_out = await call("search_sources", {"query": "indigo vat"}, tool_context(None))
     assert "needs a signed-in connection" in error_text(signed_out)
-    student = await call("read_source", {"url": PAGE_URL}, tool_context(person(STUDENT)))
-    assert "read_source needs a signed-in account of Researcher or above" in error_text(student)
+    unknown = await call("read_source", {"url": PAGE_URL}, tool_context(person("VISITOR")))
+    assert "read_source needs a signed-in account," in error_text(unknown)
 
 
 def every_kind() -> LookupSources:

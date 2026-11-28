@@ -85,7 +85,6 @@ def draft_row(parts: dict[str, Any] | None = None, **changes: Any) -> PageDraft:
         "parts": parts or {},
         "bytes": 0,
         "version": 1,
-        "expiresAt": NOW + timedelta(days=14),
         "createdAt": NOW,
         "updatedAt": NOW,
     }
@@ -140,9 +139,11 @@ def test_edit_draft_and_supply_source_are_contribute_writes_schemed_in_snake_cas
         ("propose_page", {"draft_id": str(DRAFT_ID)}),
     ],
 )
-async def test_a_student_cannot_use_the_studio(name: str, arguments: dict[str, Any]) -> None:
-    result = await call(name, arguments, context(role="STUDENT"))
-    assert result["isError"] is True and "Researcher or above" in result["content"][0]["text"]
+async def test_an_account_of_no_known_role_cannot_use_the_studio(
+    name: str, arguments: dict[str, Any]
+) -> None:
+    result = await call(name, arguments, context(role="VISITOR"))
+    assert result["isError"] is True and "needs a signed-in account" in result["content"][0]["text"]
 
 
 async def test_the_draft_is_named_by_its_page_or_its_id_one_of_them() -> None:
@@ -165,7 +166,8 @@ async def test_the_first_edit_opens_the_page_s_draft_and_one_with_nothing_to_cha
     content = (await call("edit_draft", {"subject": SUBJECT}, context(session=session)))["structuredContent"]
     assert session.commits == 1 and seen == [PageSubject(kind="craft", slug="Kutch-Ajrakh")]
     assert content["draftId"] == str(DRAFT_ID) and content["state"] == "OPEN"
-    assert content["counts"]["facts"] == 0 and content["limits"]["facts"] == 200
+    assert content["counts"]["facts"] == 0 and "limits" not in content and "expiresAt" not in content
+    assert content["bytesMax"] == 4_000_000
     assert content["message"].startswith("The draft for craft Kutch-Ajrakh is open")
     assert "edit_draft's add" in content["nextStep"] and content["draft"] is not None
 

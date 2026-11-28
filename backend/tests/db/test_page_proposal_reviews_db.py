@@ -131,6 +131,18 @@ async def test_a_proposal_without_stored_pictures_opens_and_is_drawn_on_request(
     await session.flush()
     with pytest.raises(OwnItem):
         await page_proposal(session, admin, row.id, site=SITE)
+    assert (await open_page_proposals(session, admin, site=SITE, now=NOW)).proposals == []
+
+
+async def test_a_master_admin_opens_lists_and_decides_their_own_page_proposal(session: AsyncSession) -> None:
+    row = await proposed(session, drawn=False)
+    owner = await person(session, ADMIN)
+    owner.role = "MASTER_ADMIN"
+    row.userId = ADMIN
+    await session.flush()
+    assert (await page_proposal(session, owner, row.id, site=SITE)).id == row.id
+    listed = await open_page_proposals(session, owner, site=SITE, now=NOW)
+    assert [each.id for each in listed.proposals] == [row.id]
 
 
 async def test_one_chapter_s_approval_applies_that_chapter_alone_and_a_rejection_s_note_reaches_open_work(

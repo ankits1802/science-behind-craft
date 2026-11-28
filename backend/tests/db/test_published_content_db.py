@@ -286,7 +286,7 @@ async def test_a_removal_restores_the_latest_earlier_arrangement_no_removal_took
     assert await removed_version(session, people, 5) == (6, [])
 
 
-async def test_a_discarded_or_expired_batch_leaves_published_content_as_it_was(
+async def test_a_discarded_batch_leaves_published_content_and_one_confirmed_days_later_applies(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -297,26 +297,23 @@ async def test_a_discarded_or_expired_batch_leaves_published_content_as_it_was(
         session, people, decided("FACTS", QUOTED, "edit", edit={"fields": {"text": GOOD_TEXT}})
     )
     with pytest.raises(DecisionConflict):
-        await confirm(session, people, second, now=NOW + timedelta(days=3, minutes=1))
+        await confirm(session, people, first, now=NOW)
+    await confirm(session, people, second, now=NOW + timedelta(days=3, minutes=1))
     claim = await session.get(Claim, QUOTED, populate_existing=True)
-    assert (
-        await shown(session) == [PICTURE]
-        and claim is not None
-        and claim.text == "Lime keeps the indigo vat alkaline."
-    )
+    assert await shown(session) == [PICTURE] and claim is not None and claim.text == GOOD_TEXT
 
 
 async def test_only_an_admin_stages_or_confirms_a_change_to_published_content(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
-    with pytest.raises(NotYourQueue):
-        await stage_decisions(
-            session,
-            [decided("IMAGES", PICTURE, "remove")],
-            await caller_of(session, people.professor),
-            now=NOW,
-        )
+    professor = await stage_decisions(
+        session,
+        [decided("IMAGES", PICTURE, "remove")],
+        await caller_of(session, people.professor),
+        now=NOW,
+    )
+    assert professor.batch is None and [each.index for each in professor.refused] == [0]
     staged = await stage(session, people, decided("IMAGES", PICTURE, "remove"))
     assert staged.batch is not None
     chosen = StagedConfirmation(items=[ConfirmedItem(id=staged.items[0].id, action="remove", reason=WHY)])

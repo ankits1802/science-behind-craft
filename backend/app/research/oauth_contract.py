@@ -79,14 +79,14 @@ SCOPE_TEXT = MappingProxyType(
             "Contribute",
             "Propose facts, sources and components in your name, under the contribution terms. Each "
             "proposal passes the same checks as one made on the site.",
-            "Contributing needs a Researcher account or above.",
+            "Contributing needs a signed-in account.",
         ),
         REVIEW_SCOPE: ScopeText(
             "Review",
             "Read the review queue and admin reports, stage review decisions and source corrections, and "
             "refresh pages, for as long as the connection lasts. Nothing the app stages reaches readers "
             "until a person confirms it.",
-            "Reviewing over MCP needs an Admin or Master Admin account with two-step verification on.",
+            "Reviewing over MCP needs a Professor, Admin or Master Admin account with two-step verification on.",
         ),
     }
 )

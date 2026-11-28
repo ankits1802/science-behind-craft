@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Mapping
-from datetime import datetime, timedelta
+from datetime import datetime
 from types import MappingProxyType
 from typing import Annotated, Any, Literal, Self
 
@@ -47,14 +47,12 @@ __all__ = [
     "APPLIED",
     "AUTHORS_MAX",
     "BATCHES_SHOWN",
-    "BATCH_DAYS",
     "CLEAR",
     "CONFIRMED",
     "CORRECT",
     "DECISIONS_PER_CALL_MAX",
     "DISCARDED",
     "EDIT",
-    "EXPIRED",
     "MCP_QUEUE_KINDS",
     "OPEN",
     "PAGE_KINDS",
@@ -68,7 +66,6 @@ __all__ = [
     "SOURCES",
     "SOURCES_DIFFER",
     "STAGED",
-    "STAGED_ITEMS_PER_DAY_MAX",
     "STAGED_KIND_ACTIONS",
     "STAGED_REASON_MIN_CHARS",
     "STAGED_SCHEMA_VERSION",
@@ -80,24 +77,18 @@ __all__ = [
     "StagedDecision",
     "StagedItemView",
     "acts_on_published",
-    "batch_expiry",
-    "batch_status",
-    "day_allowance_problem",
     "stored_decision",
 ]
 
 STAGED_SCHEMA_VERSION = 1
 DECISIONS_PER_CALL_MAX = 20
-STAGED_ITEMS_PER_DAY_MAX = 100
 STAGED_REASON_MIN_CHARS = 12
-BATCH_DAYS = 3
 BATCHES_SHOWN = 20
 AUTHORS_MAX = 30
 AUTHOR_MAX_CHARS = 200
 TITLE_MAX_CHARS = 500
 YEAR_MIN, YEAR_MAX = 1000, 2100
 OPEN, CONFIRMED, DISCARDED = BATCH_STATUSES
-EXPIRED = "EXPIRED"
 STAGED, APPLIED, REFUSED, SKIPPED = ITEM_STATES
 MCP_QUEUE_KINDS: tuple[str, ...] = STAGED_QUEUE_KINDS
 SOURCES, SOURCES_DIFFER = STAGED_CORRECTION_KINDS
@@ -151,13 +142,12 @@ EDIT_NEEDED = "An edit names the fields it changes as edit, and only an edit nam
 ENTRY_ONLY = "Only a removal or an edit of a structure entry names the entry's kind."
 SOURCE_ONLY = "Only a source correction carries a source's corrected fields."
 SOURCE_NEEDED = "A source correction names at least one corrected field."
+TAKEDOWN_ONLY = (
+    "Only a removal of published content is a legal takedown, which deletes every kept edition of its pages."
+)
 PAGE_ONLY = (
     "A page proposal's decision names its scope as page (the whole page, a chapter or one component), and "
     "only a page proposal's decision names one."
-)
-OVER_DAY = (
-    "Staging {asked} more would pass the {most} items an Admin may stage in a day; {left} are left until "
-    "midnight India time."
 )
 
 StagedKind = Literal[*STAGED_KIND_VALUES]
@@ -165,7 +155,7 @@ StagedAction = Literal[*STAGED_ACTION_VALUES]
 StagedReason = Annotated[str, Field(min_length=STAGED_REASON_MIN_CHARS, max_length=REASON_MAX_CHARS)]
 Slug = Annotated[str, Field(min_length=1, max_length=SLUG_MAX_CHARS)]
 Author = Annotated[str, Field(min_length=1, max_length=AUTHOR_MAX_CHARS)]
-BatchStatus = Literal[*BATCH_STATUSES, "EXPIRED"]
+BatchStatus = Literal[*BATCH_STATUSES]
 ItemState = Literal[*ITEM_STATES]
 
 
@@ -197,6 +187,7 @@ class StagedDecision(_Choice):
     entry: StructureKind | None = Field(default=None, exclude_if=absent)
     edit: StagedEdit | None = Field(default=None, exclude_if=absent)
     page: PageScope | None = Field(default=None, exclude_if=absent)
+    takedown: bool | None = Field(default=None, exclude_if=absent)
 
     @model_validator(mode="after")
     def _fits_its_kind(self) -> Self:
@@ -218,6 +209,7 @@ class StagedDecision(_Choice):
             raise InvalidInput(STAYS_AN_EDIT)
         fields = choice.model_dump(exclude={"id"})
         target = {"kind": self.kind, "id": self.id, "entry": self.entry, "edit": self.edit, "page": self.page}
+        target["takedown"] = self.takedown
         return StagedDecision.model_validate({**fields, **target})
 
     def as_staged(self, item_id: uuid.UUID) -> ConfirmedItem:
@@ -250,7 +242,6 @@ class StagedBatchView(ContractModel):
     client_name: str
     proposed_by: str | None
     created_at: datetime
-    expires_at: datetime
     decided_by: str | None = None
     decided_at: datetime | None = None
     refresh: str | None = None
@@ -267,20 +258,6 @@ def stored_decision(decision: StagedDecision) -> dict[str, Any]:
     if decision.edit is not None:
         stored["edit"] = decision.edit.model_dump(mode="json")
     return stored
-
-
-def batch_status(stored: str, expires_at: datetime, *, now: datetime) -> str:
-    return EXPIRED if stored == OPEN and expires_at <= now else stored
-
-
-def batch_expiry(created_at: datetime) -> datetime:
-    return created_at + timedelta(days=BATCH_DAYS)
-
-
-def day_allowance_problem(today: int, asked: int, *, most: int = STAGED_ITEMS_PER_DAY_MAX) -> str | None:
-    if asked == 0 or today + asked <= most:
-        return None
-    return OVER_DAY.format(asked=asked, most=most, left=max(most - today, 0))
 
 
 def _filing_problem(decision: StagedDecision) -> str | None:
@@ -311,6 +288,8 @@ def _page_problem(decision: StagedDecision) -> str | None:
 def _parts_problem(decision: StagedDecision) -> str | None:
     if (decision.page is not None) != (decision.kind in PAGE_KINDS):
         return PAGE_ONLY
+    if decision.takedown and decision.action != REMOVE:
+        return TAKEDOWN_ONLY
     if (decision.edit is not None) != (decision.action == EDIT):
         return EDIT_NEEDED
     if decision.entry is not None and not (decision.kind == STRUCTURE and acts_on_published(decision.action)):

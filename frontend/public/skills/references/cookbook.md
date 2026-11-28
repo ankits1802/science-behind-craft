@@ -16,10 +16,11 @@ for. The playbook (`playbook/1`) says when to reach for an entry; the component 
 | Chemistry | `reaction_player`, `molecule_3d`, `structure_diagram`, `equation_card`, `material_cards`, `diagram` |
 | Process | `stage_player`, `dip_player`, `diagram` |
 | Data figures | `chart`, `stat_tiles`, `fact_table`, `timeline`, `source_disagreements` |
-| Plates, swatches and voices | `swatch_cards`, `swatch_pair`, `label_card`, `voice`, `drawing` |
-| Pictures, given not delivered | `picture_plate`, `ai_illustration` |
-| The authored page's own | `specimen_plate`, `ai_video`, `comic`, `model_explainer` |
-| The site's own, on every page | `answer_block`, `why_here`, `related_crafts`, `concept_atlas`, `explainer`, `audio_player`, `quiz`, `ask_next`, `citation_tool`, `language_switch`, `reading_level`, `generator`, `film`, `process_replay`, `source_list`, `credits` |
+| Reading | `quiz` |
+| Plates, swatches and voices | `swatch_cards`, `swatch_pair`, `label_card`, `voice`, `drawing`, `picture_plate`, `specimen_plate` |
+| Pictures, given not delivered | `ai_illustration` |
+| The authored page's own | `ai_video`, `comic`, `model_explainer` |
+| The site's own, on every page | `answer_block`, `why_here`, `related_crafts`, `concept_atlas`, `explainer`, `audio_player`, `ask_next`, `citation_tool`, `language_switch`, `reading_level`, `generator`, `film`, `process_replay`, `source_list`, `credits` |
 
 ## Reading an entry
 
@@ -529,7 +530,8 @@ and dates with no map, quantities with no figure); it is yours to judge, never a
   `shared/history/mohenjo-daro-priest-king-trefoil`; `ajrakh-people/1`,
   `kutch-ajrakh/design/printer-hand-at-border-photo`.
 - **Made by**: `give_pictures`: an open-licence picture by its `page_url`, the person's own with
-  their declaration; then its `plate` label in the layout.
+  their declaration; then its `plate` label in the layout; or a delivered `picture_plate` with an
+  open-licence picture and its credit, never as the masthead (decision 0259).
 - **Facts**: the facts it illustrates, its caption written from them.
 - **Place**: `HERO` in `opening` for the masthead, `OPENER` with size `BLEED` for a chapter's
   first, `PLATE` with size `MARGIN` or `COLUMN` in the run; a `crop` for each.
@@ -556,10 +558,11 @@ and dates with no map, quantities with no figure); it is yours to judge, never a
 ## `specimen_plate`
 
 - **Shows**: the authored page's specimen of the cloth, with its label card.
-- **When a page needs it**: the authored page's own.
+- **When a page needs it**: a cloth or object whose specimen is its identity, with its label card.
 - **In Kutch Ajrakh**: the stars on an indigo ground are the cloth's identity, shown full width
   (`ajrakh-cloth/1`): `kutch-ajrakh/design/indigo-ground-specimen` (`[class="hero"]`).
-- **Made by**: the authored page; a contribution gives a picture or designs a `coded_figure`.
+- **Made by**: a delivered `specimen_plate` with an open-licence picture and its credit (decision
+  0259), or a `coded_figure`.
 - **Facts**: none to propose.
 - **Place**: not placed by a contribution.
 - **Check**: nothing to check.
@@ -665,12 +668,13 @@ and dates with no map, quantities with no figure); it is yours to judge, never a
 ## `quiz`
 
 - **Shows**: questions a reader checks themselves with.
-- **When a page needs it**: the site builds it.
+- **When a page needs it**: a reading chapter that lets a reader check what the page taught.
 - **In Kutch Ajrakh**: `ajrakh-reading/1`, `kutch-ajrakh/overview/check-yourself-quiz` (`#quiz-block`).
-- **Made by**: the site.
-- **Facts**: none.
-- **Place**: the site's.
-- **Check**: nothing to deliver.
+- **Made by**: a delivered `quiz` (decision 0259): each choice's sentence one unit, the right
+  choice's unit citing its facts, its words the question with the term in the blank.
+- **Facts**: the facts each right choice cites.
+- **Place**: the reading chapter, unless the layout places it.
+- **Check**: every right choice cited; no choice in free words.
 
 ## `ask_next`
 

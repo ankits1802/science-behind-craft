@@ -51,9 +51,9 @@ worked example of that thinking, never a template. Each step names what to read 
    by chapter, against the rubric (`design-critique/1`): write your notes, work through each, and
    preview again with them as `critique` before you propose. A client that cannot see pictures
    adds `read_pictures` for the server's read.
-10. **Propose, then the next round.** `propose_page` with the draft. A draft holds 10 components
-    and 20 facts, so a full page goes in rounds: follow the parts with `get_proposal`, open the
-    next draft for the same page with `edit_draft` and go on from step 5.
+10. **Propose, then the next round.** `propose_page` with the draft. A draft holds a whole page
+    within its 4 MB; when a page needs more, it goes in rounds: follow the parts with
+    `get_proposal`, open the next draft for the same page with `edit_draft` and go on from step 5.
 
 The first `edit_draft` that adds components goes in at once and is answered with the design pages
 and a `read_token`. Read the pages before the next component, and send the token on later calls to

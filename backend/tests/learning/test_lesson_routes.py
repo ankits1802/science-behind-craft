@@ -30,6 +30,7 @@ from .lesson_fixtures import FakeBucket, first_version, golden_pack, picture_byt
 NOW = datetime(2026, 11, 18, 10, 0, tzinfo=UTC)
 PROFESSOR = User(id=uuid.UUID(int=7), name="Asha Mehta", email="asha@example.org", role="PROFESSOR")
 STUDENT = User(id=uuid.UUID(int=9), name="Ravi Shah", email="ravi@example.org", role="STUDENT")
+UNKNOWN = User(id=uuid.UUID(int=10), name="Mira Das", email="mira@example.org", role="VISITOR")
 PACK_ID = uuid.UUID(learning(LESSON)["pack"]["id"])
 EXPLAINER_ID = uuid.UUID(learning(VERSIONS)["latest"]["mark"]["explainerId"])
 
@@ -88,16 +89,16 @@ def client(
         ("get", f"/api/lessons/{PACK_ID}/files/pptx"),
     ],
 )
-def test_a_student_cannot_build_list_open_or_download_a_lesson(
+def test_an_account_of_no_known_role_cannot_build_list_open_or_download_a_lesson(
     monkeypatch: pytest.MonkeyPatch, method: str, path: str
 ) -> None:
     async def never(*args: Any, **kwargs: Any) -> Any:
-        raise AssertionError("a student's request reached the lesson store")
+        raise AssertionError("a refused request reached the lesson store")
 
     for name in ("build_lesson", "lesson_list", "lesson_of", "delete_lesson"):
         monkeypatch.setattr(lessons, name, never)
     body = learning(LESSON)["request"] if method == "post" else None
-    answered = client(STUDENT).request(method.upper(), path, json=body)
+    answered = client(UNKNOWN).request(method.upper(), path, json=body)
     assert answered.status_code == 403
 
 

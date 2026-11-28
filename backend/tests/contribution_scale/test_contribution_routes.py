@@ -109,7 +109,8 @@ def test_a_batch_is_queued_with_the_contribution_origin_and_committed(
     assert session.ended == ["commit"]
 
 
-def test_a_student_cannot_steward_or_read_the_ledger() -> None:
+def test_no_known_role_stewards_and_a_student_does_not_read_the_ledger() -> None:
+    unknown = client(person("VISITOR"), FakeSession())
+    assert unknown.put("/api/knowledge/stewardship/Kutch-Ajrakh").status_code == 403
     student = client(person("STUDENT"), FakeSession())
-    assert student.put("/api/knowledge/stewardship/Kutch-Ajrakh").status_code == 403
     assert student.get("/api/knowledge/contribution-costs").status_code == 403

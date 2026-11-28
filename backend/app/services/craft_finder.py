@@ -6,7 +6,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Any
 
-from sqlalchemy import Select, func, literal, select, union_all
+from sqlalchemy import Select, and_, func, literal, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, spend_refusal
@@ -22,6 +22,7 @@ from .coverage_reads import found_coverage
 from .craft_index import CraftIndex
 from .craft_matching import lexical_match, ranked_candidates
 from .craft_resolver import CraftIndexStore, semantic_hits
+from .curated_index import dossier_held
 
 __all__ = ["CANDIDATES_EACH", "find_crafts"]
 
@@ -189,7 +190,7 @@ def _standing_query(slugs: Sequence[str]) -> Select[Any]:
             func.count(func.distinct(claims.c.claim_id)),
             func.count(func.distinct(claims.c.field)),
         )
-        .outerjoin(CuratedCraft, CuratedCraft.craftId == Craft.id)
+        .outerjoin(CuratedCraft, and_(CuratedCraft.craftId == Craft.id, dossier_held(CuratedCraft.page)))
         .outerjoin(claims, claims.c.craft_id == Craft.id)
         .where(Craft.slug.in_(list(slugs)))
         .group_by(Craft.slug)

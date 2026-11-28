@@ -13,6 +13,8 @@ from app.data.craft_master_loader import ACTIVE, seed_plan, seed_uuid
 from app.data.portal_craft_register import load_portal_crafts
 from app.models import Craft, CraftCategory, CraftSubCategory, CuratedCraft
 
+from .curated_index import dossier_held
+
 __all__ = [
     "CategoryRecord",
     "MemberRecord",
@@ -162,7 +164,11 @@ async def stored_categories(session: AsyncSession, *, slug: str | None = None) -
 async def _stored_members(session: AsyncSession, sub_ids: Sequence[uuid.UUID]) -> list[dict[str, Any]]:
     if not sub_ids:
         return []
-    curated = select(CuratedCraft.craftId).where(CuratedCraft.craftId == Craft.id).exists()
+    curated = (
+        select(CuratedCraft.craftId)
+        .where(CuratedCraft.craftId == Craft.id, dossier_held(CuratedCraft.page))
+        .exists()
+    )
     rows = await session.execute(
         select(
             Craft.slug,

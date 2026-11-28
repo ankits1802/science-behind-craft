@@ -10,7 +10,7 @@ import { AuthProvider } from "../components/AuthProvider";
 import { ComponentSlot } from "../components/monograph/ComponentSlot";
 import { askNextHref } from "../components/monograph/kinds/tools/AskNextView";
 import { writingLine } from "../components/monograph/kinds/tools/GeneratorView";
-import { quizScore, quizVerdict } from "../components/monograph/kinds/tools/QuizView";
+import { quizScore, quizVerdict, sentenceUnit } from "../components/monograph/kinds/tools/QuizView";
 import { MonographPage } from "../components/monograph/MonographPage";
 import { ThemeProvider } from "../components/ThemeProvider";
 import { pagePlan } from "../lib/monographRenderLayout";
@@ -79,6 +79,18 @@ test("the quiz opens on its first of three questions with three words to choose 
   expect(quizVerdict(spec.questions[0], "kut")).toBe("Right: kut.");
   expect(quizVerdict(spec.questions[0], "gach")).toBe("Not quite: the word is kut.");
   expect(quizScore([true, false, true], 3)).toBe("2 of 3");
+});
+
+test("a delivered quiz cites through each choice's unit, and Ajrakh's keeps its own cite and sentences", () => {
+  const ajrakh = parseShape(quizSpecShape, document.specs[LABEL.quiz]);
+  expect(ajrakh.questions.every((question) => question.cite !== undefined)).toBe(true);
+  expect(ajrakh.questions.flatMap((question) => question.choices).every((choice) => sentenceUnit(choice.sentence) === null)).toBe(true);
+  const fixture = JSON.parse(readFileSync(join(__dirname, "..", "..", "backend", "app", "data", "kind_fixtures", "quiz.json"), "utf8")) as { spec: unknown };
+  const delivered = parseShape(quizSpecShape, fixture.spec);
+  expect(delivered.questions.every((question) => question.cite === undefined)).toBe(true);
+  expect(delivered.questions[0].choices.map((choice) => sentenceUnit(choice.sentence))).toEqual(["u0005", "u0006"]);
+  expect(sentenceUnit(["u0005", "and more words"])).toBeNull();
+  expect(sentenceUnit(["The caster wraps wax strings round the model."])).toBeNull();
 });
 
 test("asking next goes to the app's ask screen, through sign-in for a reader who is signed out", () => {

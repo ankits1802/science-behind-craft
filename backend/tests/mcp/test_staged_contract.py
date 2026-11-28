@@ -6,6 +6,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from app.research import staged_reviews
 from app.research.page_refresh import PageRefreshState, cooldown_end
 from app.research.review_labels import LABEL_MAX_CHARS, cut_label
 from app.research.review_queue import QUEUE_KINDS
@@ -14,9 +15,6 @@ from app.research.staged_reviews import (
     ConfirmedItem,
     StagedBatchList,
     StagedDecision,
-    batch_expiry,
-    batch_status,
-    day_allowance_problem,
 )
 
 from ..contracts.golden import SHARED
@@ -97,24 +95,19 @@ def test_a_person_may_change_a_staged_decision_but_never_its_target() -> None:
     assert fixed.source is not None and fixed.source.container_title == "Journal of Environmental Biology"
 
 
-@pytest.mark.parametrize(
-    ("today", "asked", "left"),
-    [(0, 20, None), (80, 20, None), (99, 1, None), (99, 2, 1), (100, 1, 0), (0, 0, None), (120, 0, None)],
-)
-def test_an_admin_stages_at_most_a_hundred_items_a_day(today: int, asked: int, left: int | None) -> None:
-    problem = day_allowance_problem(today, asked)
-    if left is None:
-        assert problem is None
-    else:
-        assert problem is not None and f"{left} are left" in problem and "100" in problem
-
-
-def test_a_batch_expires_three_days_after_it_was_staged() -> None:
-    expires = batch_expiry(NOW)
-    assert expires == datetime(2026, 11, 26, 9, tzinfo=UTC)
-    assert batch_status("OPEN", expires, now=expires - timedelta(seconds=1)) == "OPEN"
-    assert batch_status("OPEN", expires, now=expires) == "EXPIRED"
-    assert batch_status("CONFIRMED", expires, now=expires + timedelta(days=1)) == "CONFIRMED"
+def test_a_batch_has_no_lapse_and_no_daily_ceiling() -> None:
+    for gone in (
+        "BATCH_DAYS",
+        "STAGED_ITEMS_PER_DAY_MAX",
+        "batch_expiry",
+        "batch_status",
+        "day_allowance_problem",
+    ):
+        assert not hasattr(staged_reviews, gone), gone
+    staged = golden("review.staged.golden.json")
+    assert "expiresAt" not in staged["batches"][0]
+    with pytest.raises(ValidationError):
+        StagedBatchList.model_validate({**staged, "batches": [{**staged["batches"][0], "status": "EXPIRED"}]})
 
 
 def test_a_cooldown_ends_at_its_length_after_the_last_start() -> None:

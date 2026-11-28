@@ -52,10 +52,10 @@ component on a page of its own with its spec whole, its place and the sentences 
 ## Connect
 
 - The session's client adds the KalaVigyan MCP server at `<PUBLIC_API_URL>/api/mcp`
-  (`docs/RUNBOOK.md`, MCP server), and the person running the session signs in as a Researcher or
-  above when the client asks. The agent never sees or handles the sign-in.
+  (`docs/RUNBOOK.md`, MCP server), and the person running the session signs in with any account
+  when the client asks. The agent never sees or handles the sign-in.
 - `tools/curation/propose.py` sends a working dossier's stand-alone facts through the Knowledge API
-  and the same gates. It reads a signed-in session token of a Researcher or above from
+  and the same gates. It reads a signed-in session token of any account from
   `KALAVIGYAN_TOKEN`, set by the person running the session: never print it, write it to a file or
   put it on a command line. Its address, `KALAVIGYAN_API` or `--api`, is the API origin
   (`PUBLIC_API_URL`), not the site, which refuses a write that does not come from its own pages.

@@ -1,6 +1,6 @@
 import { apiFetch } from "@/lib/api";
 import { INSTANT, UUID } from "@/lib/answerShapes";
-import { designCritiqueShape, type DesignCritique } from "@/lib/designCritique";
+import { designCritiqueShape, drawingNoteShape, type DesignCritique, type DrawingNote } from "@/lib/designCritique";
 import { countNoun, listText } from "@/lib/format";
 import { count, integer, list, nullable, object, oneOf, optional, parseShape, text, type Shape } from "@/lib/shape";
 import { partReportShape, type PartReport } from "@/lib/translationContract";
@@ -34,6 +34,7 @@ export type PageProposalResult = {
   parts: PartReport[];
   message: string;
   held?: PageHeld;
+  drawing?: DrawingNote[];
 };
 export type PageHoldView = {
   schemaVersion: 1;
@@ -81,7 +82,8 @@ const resultShape: Shape<PageProposalResult> = object<PageProposalResult>({
   refused: count,
   parts: list(partReportShape),
   message: text,
-  held: optional(object<PageHeld>({ id: UUID, confirmUrl: text, expiresAt: INSTANT }))
+  held: optional(object<PageHeld>({ id: UUID, confirmUrl: text, expiresAt: INSTANT })),
+  drawing: optional(list(drawingNoteShape))
 });
 
 export const pageHoldShape: Shape<PageHoldView> = object<PageHoldView>({

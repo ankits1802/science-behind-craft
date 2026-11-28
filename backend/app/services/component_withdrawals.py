@@ -10,7 +10,7 @@ from app.core.errors import InvalidInput, Refused
 from app.models import KnowledgePiece, User
 from app.research.review_queue import COMPONENTS, REASON_MAX_CHARS
 from app.research.review_switch import AGENT, CONTRIBUTION
-from app.research.staged_reviews import BATCH_DAYS, REMOVE, STAGED_REASON_MIN_CHARS, StagedDecision
+from app.research.staged_reviews import REMOVE, STAGED_REASON_MIN_CHARS, StagedDecision
 
 from .component_library_applies import applies_on
 from .component_lifecycle import NOT_RETIRING, NOT_YOURS, live_piece, piece_owners
@@ -41,8 +41,7 @@ REASON_NEEDED = (
 )
 ASKED = (
     "Asked: {label} stays on its pages until an Admin confirms its withdrawal on the Review page, because "
-    "this account stewards its craft but did not propose it; unconfirmed, the request lapses after {days} "
-    "days."
+    "this account stewards its craft but did not propose it; the request waits until an Admin decides it."
 )
 REQUEST_CLIENTS = MappingProxyType({AGENT: "propose_page over MCP", CONTRIBUTION: "the site's page proposal"})
 
@@ -96,7 +95,7 @@ async def ask_withdrawal(
         raise InvalidInput(_reason_needed(piece))
     decision = withdrawal_decision(piece, reason)
     await stage_request(session, decision, user, client_name=REQUEST_CLIENTS[origin], now=now)
-    return ASKED.format(label=piece.label, days=BATCH_DAYS)
+    return ASKED.format(label=piece.label)
 
 
 def withdrawal_decision(piece: KnowledgePiece, reason: str) -> StagedDecision:

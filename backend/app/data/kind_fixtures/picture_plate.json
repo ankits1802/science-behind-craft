@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "kind": "picture_plate",
+  "craft": "Bastar-Dhokra",
+  "craftName": "Bastar Dhokra",
+  "label": "bastar-dhokra/society/kondagaon-workshop-photo",
+  "title": "A caster's workshop in Kondagaon",
+  "description": "A photograph of a caster working on a dhokra figure at a workshop in Kondagaon, the town the craft's centre is in, captioned from Bastar Dhokra's stored fact and credited to its photographer under its open licence.",
+  "field": "SOCIETY",
+  "within": null,
+  "spec": {
+    "setting": "figure",
+    "picture": {
+      "src": "https://upload.wikimedia.org/wikipedia/commons/5/54/AT_WORKSHOP.jpg",
+      "width": 2592,
+      "height": 1944,
+      "alt": "A dhokra caster bent over a figure at a workshop in Kondagaon, Bastar",
+      "loading": "lazy",
+      "fetchPriority": null,
+      "decoding": "async"
+    },
+    "figure": {
+      "classes": [],
+      "crop": null,
+      "captions": [
+        {
+          "unit": "u0001",
+          "look": false
+        }
+      ],
+      "credit": "u0002"
+    },
+    "row": null,
+    "pull": null,
+    "opener": null,
+    "masthead": null
+  },
+  "units": {
+    "u0001": {
+      "text": "A caster at work on a figure in Kondagaon, the town considered the centre of handicraft manufacturing in the area.",
+      "claims": [
+        "C013"
+      ]
+    },
+    "u0002": {
+      "text": "Photograph: Sushilsakhuja, CC BY-SA, via Wikimedia Commons",
+      "claims": []
+    }
+  },
+  "facts": {
+    "C013": {
+      "text": "Kondagaon, one of the bigger towns in the area, is considered the centre of handicraft manufacturing.",
+      "quotes": [
+        {
+          "source": "S15",
+          "locator": "lines 154-155",
+          "quote": "Kondagaon is one of the bigger towns in the area and is considered to be the centre of handicrafts manufacturing."
+        }
+      ]
+    }
+  },
+  "sources": {
+    "S15": {
+      "title": "Dhokra Shilp: The Bell Metal Craft of Bastar",
+      "publisher": "D'source, Industrial Design Centre, IIT Bombay",
+      "year": null,
+      "url": "https://dsource.in/sites/default/files/resource/dhokra-shilp/downloads/file/dhokra_shilp_bell_metal_craft_bastar.pdf",
+      "reliability": "B"
+    }
+  }
+}

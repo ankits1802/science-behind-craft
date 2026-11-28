@@ -13,7 +13,7 @@ from urllib.parse import SplitResult, urlencode, urlsplit, urlunsplit
 
 from app.core.errors import AppError
 from app.core.mcp_scopes import ASK_SCOPE, CONTRIBUTE_SCOPE, MCP_SCOPES, READ_SCOPE, REVIEW_SCOPE
-from app.core.roles import Capability, can
+from app.core.roles import Capability, can, reviews_queue
 
 __all__ = [
     "ACCESS_DENIED",
@@ -187,7 +187,7 @@ def may_hold(user_or_role: Any, scope: str) -> bool:
     if scope == CONTRIBUTE_SCOPE:
         return can(user_or_role, Capability.PROPOSE_KNOWLEDGE)
     if scope == REVIEW_SCOPE:
-        return can(user_or_role, Capability.REVIEW_CONTRIBUTIONS) and _two_step_on(user_or_role)
+        return reviews_queue(user_or_role) and _two_step_on(user_or_role)
     return False
 
 

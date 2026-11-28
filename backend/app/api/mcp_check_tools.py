@@ -8,7 +8,6 @@ from pydantic import Field, PrivateAttr
 
 from app.core.errors import InvalidInput, Refused
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE
-from app.core.rate_limit import PICTURE_CHECKS, PICTURE_CHECKS_PER_WINDOW
 from app.models import User
 from app.models.media_refs import CHECK_REASON_MAX_CHARS, CHECK_REASON_MIN_CHARS
 from app.research.picture_checks import (
@@ -29,7 +28,6 @@ from app.services.trust_tiers import account_standing, publishes_at_once
 
 from .mcp_protocol import ToolImage
 from .mcp_tool_base import OPEN_WRITES, PICTURES, Arguments, Tool, ToolContext, contributor
-from .proposal_limits import spent_limit
 
 __all__ = ["CHECK_PICTURES", "CHECK_TOOLS", "ChecksReply"]
 
@@ -43,7 +41,7 @@ CHECK_DESCRIPTION = (
     "are recorded before the next batch is taken. A refusal hides that picture beside that fact at once; a "
     "picture is marked seen when a "
     "trusted account or two accounts agree, and disagreement goes to an Admin. One look per account per "
-    f"link, {PICTURE_CHECKS_PER_WINDOW} an hour."
+    "link, with no hourly allowance."
 )
 NOTHING_LEFT = "No searched picture waits for this account's look right now."
 FULL = "This account holds as many tasks as its trust tier allows; record verdicts or give some back first."
@@ -112,10 +110,6 @@ async def _recorded(
     trusted = await publishes_at_once(context.session, user.id, AGENT)
     recorded: list[Recorded | RecordedCheck] = []
     for each in {verdict.link_id: verdict for verdict in verdicts}.values():
-        spent = await spent_limit(PICTURE_CHECKS, user)
-        if spent is not None:
-            recorded.append(RecordedCheck(link_id=each.link_id, refused=spent.message))
-            continue
         given = GivenVerdict(each.link_id, VERDICT_WORDS[each.verdict] == SHOWS, each.reason)
         try:
             async with context.session.begin_nested():

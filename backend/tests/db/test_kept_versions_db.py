@@ -11,7 +11,6 @@ from app.models import StoredDocument, StoredDocumentVersion
 from app.research.page_revalidation import PageOwners
 from app.research.review_queue import FactRetraction
 from app.research.staged_reviews import ConfirmedItem, StagedConfirmation
-from app.services import stored_document_versions
 from app.services.component_lifecycle import withdraw_registered
 from app.services.page_revalidation import claim_owners
 from app.services.review_queue_decisions import retract_fact
@@ -66,6 +65,27 @@ def current(
     )
 
 
+def drawn(*, units: dict[str, list[str]] | None = None, labels: tuple[str, ...] = ()) -> dict[str, object]:
+    held = units or {}
+    layout = [{"chapter": "glance", "kind": "unit", "ref": key} for key in held]
+    layout += [{"chapter": "glance", "kind": "component", "ref": label} for label in labels]
+    content = {
+        "units": {key: {"chapter": "glance", "claimIds": claims} for key, claims in held.items()},
+        "components": [{"label": label, "chapter": "glance"} for label in labels],
+        "layout": layout,
+        "citations": {},
+        "citationClaims": {},
+    }
+    return {"content": content, "specs": {}, "fragments": {}}
+
+
+async def kept_bodies(session: AsyncSession, slug: str) -> list[dict[str, object]]:
+    rows = await session.scalars(
+        select(StoredDocumentVersion.document).where(StoredDocumentVersion.subjectSlug == slug)
+    )
+    return [json.loads(row) for row in rows.all()]
+
+
 def copies(kind: str, slug: str, drawn: object) -> list[StoredDocument | StoredDocumentVersion]:
     document = json.dumps(drawn)
     held = current(kind, slug, version=2, drawn=drawn)
@@ -81,40 +101,47 @@ def copies(kind: str, slug: str, drawn: object) -> list[StoredDocument | StoredD
     return [held, kept]
 
 
-async def test_a_retracted_fact_clears_the_pages_whose_copies_draw_it_and_leaves_those_that_never_did(
+async def test_a_retracted_fact_leaves_every_kept_version_and_takes_out_only_its_own_sentences(
     session: AsyncSession,
 ) -> None:
     await facts_from_research(session)
     assert str(SHOWN_FACT) in await with_a_kept_version(session, await page(session))
     owners = await claim_owners(session, [SHOWN_FACT])
     assert (FAMILY_SLUG in owners.crafts, owners.categories) == (True, (CATEGORY_SLUG,))
-    session.add_all(copies("family", FAMILY_SLUG, {"units": {"u1": {"claimIds": [str(SHOWN_FACT)]}}}))
-    session.add_all(copies("category", CATEGORY_SLUG, {"units": {"u1": {"claimIds": []}}}))
+    session.add_all(copies("family", FAMILY_SLUG, drawn(units={"u1": [str(SHOWN_FACT)], "u2": []})))
+    session.add_all(copies("category", CATEGORY_SLUG, drawn(units={"u1": []})))
     await session.flush()
+    before = await kept_slugs(session)
     retraction = FactRetraction(reason="Its quote names another river.")
     await retract_fact(session, SHOWN_FACT, await person(session, ADMIN), retraction, now=NOW)
-    assert await kept_slugs(session) == [CATEGORY_SLUG]
-    assert await removal_marks(session) == {CRAFT_SLUG: NOW, FAMILY_SLUG: NOW, CATEGORY_SLUG: None}
+    assert await kept_slugs(session) == before
+    (family,) = await kept_bodies(session, FAMILY_SLUG)
+    assert list(family["content"]["units"]) == ["u2"] and len(family["content"]["layout"]) == 1
+    assert await kept_bodies(session, CATEGORY_SLUG) == [drawn(units={"u1": []})]
+    assert await removal_marks(session) == {CRAFT_SLUG: None, FAMILY_SLUG: None, CATEGORY_SLUG: None}
 
 
-async def test_a_withdrawn_component_clears_the_pages_that_place_it_and_leaves_a_label_it_only_begins(
+async def test_a_withdrawn_component_leaves_the_pages_kept_versions_without_it_and_a_label_it_only_begins(
     session: AsyncSession,
 ) -> None:
     assert f'"{OWN}"' in await with_a_kept_version(session, await page(session))
-    session.add_all(copies("family", FAMILY_SLUG, {"components": [{"label": OWN}]}))
-    session.add_all(copies("category", CATEGORY_SLUG, {"components": [{"label": f"{OWN}-later"}]}))
+    session.add_all(copies("family", FAMILY_SLUG, drawn(labels=(OWN,))))
+    session.add_all(copies("category", CATEGORY_SLUG, drawn(labels=(f"{OWN}-later",))))
     await session.flush()
+    before = await kept_slugs(session)
     retired = await withdraw_registered(session, await person(session, PROPOSER), OWN, reason=None, now=NOW)
     assert FAMILY_SLUG in retired.owners.crafts and CATEGORY_SLUG in retired.owners.categories
-    assert await kept_slugs(session) == [CATEGORY_SLUG]
-    assert await removal_marks(session) == {CRAFT_SLUG: NOW, FAMILY_SLUG: NOW, CATEGORY_SLUG: None}
+    assert await kept_slugs(session) == before
+    assert await kept_bodies(session, FAMILY_SLUG) == [drawn()]
+    assert await kept_bodies(session, CATEGORY_SLUG) == [drawn(labels=(f"{OWN}-later",))]
+    assert await removal_marks(session) == {CRAFT_SLUG: None, FAMILY_SLUG: None, CATEGORY_SLUG: None}
 
 
-async def test_a_one_page_removal_clears_only_its_page_though_the_family_places_the_component_too(
+async def test_a_one_page_removal_takes_the_component_out_of_its_page_alone_though_the_family_places_it_too(
     session: AsyncSession,
 ) -> None:
     await with_a_kept_version(session, await page(session))
-    session.add_all(copies("family", FAMILY_SLUG, {"components": [{"label": OWN}]}))
+    session.add_all(copies("family", FAMILY_SLUG, drawn(labels=(OWN,))))
     await session.flush()
     admin = await person(session, ADMIN)
     removal = one_page_removal(await piece_id(session, OWN))
@@ -125,8 +152,11 @@ async def test_a_one_page_removal_clears_only_its_page_though_the_family_places_
         session, staged.batch.id, StagedConfirmation(items=chosen), admin, now=NOW
     )
     assert FAMILY_SLUG in confirmed.owners.crafts
-    assert await kept_slugs(session) == [FAMILY_SLUG]
-    assert await removal_marks(session) == {CRAFT_SLUG: NOW, FAMILY_SLUG: None}
+    assert await kept_slugs(session) == sorted([CRAFT_SLUG, FAMILY_SLUG])
+    (craft,) = await kept_bodies(session, CRAFT_SLUG)
+    assert OWN not in [component["label"] for component in craft["content"]["components"]]
+    assert await kept_bodies(session, FAMILY_SLUG) == [drawn(labels=(OWN,))]
+    assert await removal_marks(session) == {CRAFT_SLUG: None, FAMILY_SLUG: None}
 
 
 async def test_a_removal_leaves_the_pages_whose_copies_lack_its_mark_and_one_naming_none_clears_them_all(
@@ -143,10 +173,9 @@ async def test_a_removal_leaves_the_pages_whose_copies_lack_its_mark_and_one_nam
     assert await removal_marks(session) == {FAMILY_SLUG: NOW, CATEGORY_SLUG: NOW}
 
 
-async def test_kept_versions_are_capped_per_page_and_language_keeping_the_newest(
-    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+async def test_every_superseded_version_is_kept_per_page_and_language_with_no_ceiling(
+    session: AsyncSession,
 ) -> None:
-    monkeypatch.setattr(stored_document_versions, "KEPT_VERSIONS_MAX", 2)
     await keep_superseded(session, current("craft", CRAFT_SLUG, version=1, language="hi"), now=NOW)
     await keep_superseded(session, current("family", FAMILY_SLUG, version=1), now=NOW)
     for version in (1, 2, 3):
@@ -161,6 +190,7 @@ async def test_kept_versions_are_capped_per_page_and_language_keeping_the_newest
         )
     )
     assert [tuple(row) for row in rows.all()] == [
+        (CRAFT_SLUG, "en", 1),
         (CRAFT_SLUG, "en", 2),
         (CRAFT_SLUG, "en", 3),
         (CRAFT_SLUG, "hi", 1),

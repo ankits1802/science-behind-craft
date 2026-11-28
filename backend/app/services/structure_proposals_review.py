@@ -19,7 +19,7 @@ TARGET = "StructureProposal"
 async def approve_structure(
     session: AsyncSession, row: StructureProposal, reviewer: User, *, note: str | None, now: datetime
 ) -> uuid.UUID | None:
-    claim_id = await write_structure(session, row, reviewer)
+    claim_id = await write_structure(session, row, reviewer, now=now)
     row.claimId = claim_id
     await _decided(session, row, reviewer, (APPROVED_STATUS, note, now))
     return claim_id

@@ -17,7 +17,7 @@ const NODES = list(monographNodeShape, 1);
 export type QuoteCard = { source: string; byline: string; quote?: string; quoteUnit?: string; locator: string; keyed: boolean };
 export type ExplainerSpec = { kicker: string; title: string; sentence: string; keys: string[]; cardsLabel: string; cards: QuoteCard[] };
 export type QuizChoice = { term: string; right: boolean; sentence: MonographNode[] };
-export type QuizQuestion = { before: string; after: string; cite: { key: string; sources: string[] }; choices: QuizChoice[] };
+export type QuizQuestion = { before: string; after: string; cite?: { key: string; sources: string[] }; choices: QuizChoice[] };
 export type QuizSpec = { title: string; kicker: string; dek: string; score: string; status: string; nextLabel: string; questions: QuizQuestion[] };
 export type AskNextSpec = { craft: string; action: string; questions: string[] };
 export type GradeCount = { grade: "A" | "B" | "C" | "D"; count: number };
@@ -88,7 +88,7 @@ const quizQuestionShape: Shape<QuizQuestion> = {
     const parsed = object<QuizQuestion>({
       before: text,
       after: text,
-      cite: object({ key: text, sources: list(text, 1) }),
+      cite: optional(object({ key: text, sources: list(text, 1) })),
       choices: list(object<QuizChoice>({ term: text, right: boolean, sentence: NODES }), 2)
     }).parse(value, path);
     if (parsed.choices.filter((choice) => choice.right).length !== 1) throw new ShapeError(`${path}.choices`, "exactly one right choice");

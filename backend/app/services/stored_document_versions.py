@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from collections.abc import Sequence
 from datetime import datetime, timedelta
 from typing import Any
@@ -9,13 +10,13 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import StoredDocument, StoredDocumentVersion
-from app.research.document_parts import compact_json
+from app.research.document_parts import body_hash, compact_json
+from app.research.kept_redaction import redacted_body
 from app.research.page_revalidation import PageOwners
 
 from .open_work_subjects import CATEGORY, WorkSubject
 
 __all__ = [
-    "KEPT_VERSIONS_MAX",
     "PAGE_LOCK",
     "PAGE_REVALIDATE",
     "REBUILD_RETRY",
@@ -29,6 +30,7 @@ __all__ = [
     "keep_superseded",
     "lock_page",
     "page_lock_id",
+    "redact_kept_versions",
     "removal_lock_id",
     "superseded_row",
 ]
@@ -38,8 +40,6 @@ PAGE_LOCK = "stored-document:{space}:{slug}"
 REMOVAL_LOCK = "stored-document:removals"
 CRAFT_SPACE = "craft"
 PAGE_REVALIDATE = timedelta(seconds=604_800)
-KEPT_VERSIONS_AN_HOUR = 1
-KEPT_VERSIONS_MAX = int(PAGE_REVALIDATE / timedelta(hours=1)) * KEPT_VERSIONS_AN_HOUR
 REBUILD_RETRY = timedelta(minutes=10)
 REMOVED_GRACE = 2 * REBUILD_RETRY
 REFRESH_RETRY = REBUILD_RETRY
@@ -81,7 +81,6 @@ async def keep_superseded(session: AsyncSession, row: StoredDocument, *, now: da
             set_={name: statement.excluded[name] for name in KEPT_COLUMNS},
         )
     )
-    await _capped(session, row)
 
 
 async def superseded_row(
@@ -124,14 +123,23 @@ async def drop_expired(session: AsyncSession, *, now: datetime) -> None:
     )
 
 
+async def redact_kept_versions(session: AsyncSession, owners: PageOwners, *, marks: Sequence[str]) -> None:
+    if owners.empty or not marks:
+        return
+    await _lock_removal(session, owners)
+    for table in (StoredDocument, StoredDocumentVersion):
+        held = select(table).where(_owned(table, owners), _holds(table, marks)).with_for_update()
+        for row in (await session.scalars(held.execution_options(populate_existing=True))).all():
+            _redact(row, marks)
+    await session.flush()
+
+
 async def drop_kept_versions(
     session: AsyncSession, owners: PageOwners, *, now: datetime, marks: Sequence[str] = ()
 ) -> None:
     if owners.empty:
         return
-    await session.execute(select(func.pg_advisory_xact_lock(removal_lock_id())))
-    for kind, slug in _pages(owners):
-        await lock_page(session, kind, slug)
+    await _lock_removal(session, owners)
     reached = await _drawing(session, owners, marks) if marks else owners
     if reached.empty:
         return
@@ -144,21 +152,18 @@ async def drop_kept_versions(
     )
 
 
-async def _capped(session: AsyncSession, row: StoredDocument) -> None:
-    same = and_(
-        StoredDocumentVersion.subjectKind == row.subjectKind,
-        StoredDocumentVersion.subjectSlug == row.subjectSlug,
-        StoredDocumentVersion.language == row.language,
-    )
-    newest = (
-        select(StoredDocumentVersion.version)
-        .where(same)
-        .order_by(StoredDocumentVersion.version.desc())
-        .limit(KEPT_VERSIONS_MAX)
-    )
-    await session.execute(
-        delete(StoredDocumentVersion).where(same, StoredDocumentVersion.version.not_in(newest))
-    )
+async def _lock_removal(session: AsyncSession, owners: PageOwners) -> None:
+    await session.execute(select(func.pg_advisory_xact_lock(removal_lock_id())))
+    for kind, slug in _pages(owners):
+        await lock_page(session, kind, slug)
+
+
+def _redact(row: StoredDocument | StoredDocumentVersion, marks: Sequence[str]) -> None:
+    body = redacted_body(json.loads(row.document), marks)
+    if body is None:
+        return
+    row.document = compact_json(body)
+    row.contentHash = body_hash(body)
 
 
 async def _drawing(session: AsyncSession, owners: PageOwners, marks: Sequence[str]) -> PageOwners:

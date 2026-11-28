@@ -87,7 +87,7 @@ async def test_propose_source_is_listed_as_a_write_needing_the_contribute_scope(
     [
         (context(None), "needs a signed-in connection"),
         (context("RESEARCHER", frozenset({READ_SCOPE})), "needs the contribute scope"),
-        (context("STUDENT"), "Researcher or above"),
+        (context("VISITOR"), "needs a signed-in account"),
     ],
 )
 async def test_a_source_without_sign_in_scope_or_rank_is_a_tool_error(

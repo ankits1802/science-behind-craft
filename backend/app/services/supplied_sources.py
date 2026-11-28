@@ -11,7 +11,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.deps import token_matches_user
 from app.core.errors import InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import Capability, can, contributes_uncapped
 from app.core.security import TOKEN_VERSION_CLAIM
 from app.models import SuppliedSource, User
 from app.providers.router import Principal
@@ -79,11 +79,7 @@ async def supply_source(
 ) -> Supplied:
     if draft.access.accessed_on > now.date():
         raise InvalidInput(FUTURE.format(day=draft.access.accessed_on.isoformat()))
-    held = await session.scalar(
-        select(func.count()).select_from(SuppliedSource).where(SuppliedSource.userId == user.id)
-    )
-    if (held or 0) >= SUPPLIED_HELD_MAX:
-        raise InvalidInput(TOO_MANY.format(held=held))
+    await _refuse_past_the_held_most(session, user)
     words = _given_words(draft)
     if words is not None:
         await scanned_upload(words.encode("utf-8"))
@@ -93,6 +89,16 @@ async def supply_source(
     session.add(row)
     await session.flush()
     return Supplied(row=row, slot_token=slot)
+
+
+async def _refuse_past_the_held_most(session: AsyncSession, user: User) -> None:
+    if contributes_uncapped(user):
+        return
+    held = await session.scalar(
+        select(func.count()).select_from(SuppliedSource).where(SuppliedSource.userId == user.id)
+    )
+    if (held or 0) >= SUPPLIED_HELD_MAX:
+        raise InvalidInput(TOO_MANY.format(held=held))
 
 
 async def fill_supplied_slot(

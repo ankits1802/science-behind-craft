@@ -169,8 +169,8 @@ The rules below refer to them.
     sideways; every map, chart and interactive is whole at rest (drawn, not loading, not moving), and
     one the layout places is drawn at all; the first screen holds the masthead picture and the
     page's name once, as its one headline. A failure fails this rule with the component's label and
-    the problem in words, and `propose_page` refuses the page until a later preview no longer fails
-    it. The pictures come back with the report, the first screen at both widths and each chapter:
+    the problem in words, and `propose_page` takes the page once each fault is fixed or answered in
+    `drawing_answers`. The pictures come back with the report, the first screen at both widths and each chapter:
     look at them as a reader would before proposing. When the pictures cannot be made the rule is
     yours to judge on the link, never passed.
 
@@ -192,8 +192,8 @@ The rules below refer to them.
 - A contribution is seen before it is submitted: `preview_page` draws a bundle exactly as the site
   will draw the page, behind a private link for 24 hours, and returns pictures of its first screen at
   390 and 1440 px and of each chapter with rule 28's drawing checks. Look at the pictures, fix what
-  breaks a rule and preview again before `propose_page`, which refuses a page whose latest preview
-  fails rule 28. Read the link at 360 and 1440 px, in light and dark, for what the pictures leave out.
+  breaks a rule and preview again before `propose_page`, which takes the page once each rule 28
+  fault is fixed or answered in `drawing_answers`. Read the link at 360 and 1440 px, in light and dark, for what the pictures leave out.
 - Beside rule 29, the pictures are read as a designer would, chapter by chapter, against the rubric
   in `design-critique/1`: the agent writes its notes, fixes what it found and gives them as
   `critique` with the next preview, and the reviewer of its layout reads the latest. A client that

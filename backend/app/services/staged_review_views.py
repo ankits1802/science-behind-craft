@@ -16,7 +16,6 @@ from app.research.staged_reviews import (
     StagedBatchView,
     StagedDecision,
     StagedItemView,
-    batch_status,
 )
 
 __all__ = ["batch_items", "batch_view", "open_batches"]
@@ -25,7 +24,7 @@ __all__ = ["batch_items", "batch_view", "open_batches"]
 async def open_batches(session: AsyncSession, *, now: datetime) -> StagedBatchList:
     batches = await session.scalars(
         select(StagedReview)
-        .where(StagedReview.status == OPEN, StagedReview.expiresAt > now)
+        .where(StagedReview.status == OPEN)
         .order_by(StagedReview.createdAt.desc())
         .limit(BATCHES_SHOWN)
     )
@@ -39,11 +38,10 @@ async def batch_view(
     names = await _names(session, (batch.proposerId, batch.decidedById))
     return StagedBatchView(
         id=batch.id,
-        status=batch_status(batch.status, batch.expiresAt, now=now),
+        status=batch.status,
         client_name=batch.clientName,
         proposed_by=names.get(batch.proposerId) if batch.proposerId else None,
         created_at=batch.createdAt,
-        expires_at=batch.expiresAt,
         decided_by=names.get(batch.decidedById) if batch.decidedById else None,
         decided_at=batch.decidedAt,
         refresh=refresh,

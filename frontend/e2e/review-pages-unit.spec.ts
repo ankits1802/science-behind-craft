@@ -151,7 +151,6 @@ test("a page decision an Admin's AI staged reads with its scope, for a person to
     clientName: "Claude",
     proposedBy: "Admin Reviewer",
     createdAt: "2026-11-26T09:00:00Z",
-    expiresAt: "2026-11-29T09:00:00Z",
     decidedBy: null,
     decidedAt: null,
     refresh: null,

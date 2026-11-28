@@ -15,7 +15,7 @@ from app.research.page_drafts import (
     with_added,
     without,
 )
-from app.research.page_proposals import FACTS_MAX, PageSubject
+from app.research.page_proposals import PAGE_BYTES_MAX, PageSubject, oversized_problem, parts_bytes
 
 from .test_page_proposals import COMPONENT, FACT, SUBJECT
 
@@ -55,10 +55,14 @@ def test_parts_are_appended_and_the_layout_lists_and_note_replace_the_draft_s() 
     assert (counts.facts, counts.supplied_sources, counts.layout) == (2, 2, 0)
 
 
-def test_a_draft_holds_no_more_than_a_bundle_does() -> None:
-    full = with_added(DraftParts(), added(facts=[fact(n) for n in range(FACTS_MAX)]))
-    with pytest.raises(ValidationError, match=f"at most {FACTS_MAX} items"):
-        with_added(full, added(facts=[fact(FACTS_MAX)]))
+def test_a_draft_holds_past_the_old_two_hundred_facts_and_only_its_bytes_are_bounded() -> None:
+    full = with_added(DraftParts(), added(facts=[fact(n) for n in range(250)]))
+    assert len(full.facts) == 250 and oversized_problem(full) is None
+    bundled = draft_bundle(PageSubject.model_validate(SUBJECT), full)
+    assert len(bundled.facts) == 250 and oversized_problem(bundled) is None
+    past = PAGE_BYTES_MAX // parts_bytes(full) + 1
+    said = oversized_problem(full.model_copy(update={"facts": full.facts * past}))
+    assert said is not None and f"more than the {PAGE_BYTES_MAX} one bundle or draft holds" in said
 
 
 def test_a_part_names_only_facts_the_draft_holds() -> None:

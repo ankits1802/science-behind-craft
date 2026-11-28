@@ -262,7 +262,7 @@ def _parser() -> argparse.ArgumentParser:
         prog="propose",
         description=(
             "Send a working dossier's new facts through POST /api/knowledge/facts, where they pass the gates. "
-            f"The token is read from {TOKEN_ENV}: a signed-in session token of a Researcher or above."
+            f"The token is read from {TOKEN_ENV}: a signed-in session token of any account."
         ),
     )
     parser.add_argument("dossier", type=Path, help="the working dossier holding the new facts")

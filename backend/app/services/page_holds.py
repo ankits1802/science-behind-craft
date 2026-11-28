@@ -1,15 +1,18 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass
 from datetime import datetime
+from typing import Any
 
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, Refused
-from app.models import PageDraft, PageHold, User
+from app.core.roles import is_master_admin
+from app.models import PageDraft, PageHold, User, UserPreference
+from app.research.design_critique import DesignCritique, DrawingNote
 from app.research.page_drafts import OPEN as DRAFT_OPEN, DraftParts, part_summaries
 from app.research.page_holds import (
     CONFIRMED,
@@ -26,10 +29,10 @@ from app.research.page_proposals import PageBundle, PageHeld, PageProposalResult
 
 from . import audit
 from .open_work_subjects import WorkSubject, subject_by_key
-from .page_critique import carry_critique, latest_critique, stored_critique
+from .page_critique import carried_critique, carry_critique, latest_critique, stored_critique
 from .page_drafts import record_submission
 from .page_layouts import page_path, subject_path
-from .page_renders import refuse_a_failed_drawing
+from .page_renders import answered_drawing
 
 __all__ = [
     "CONFIRMED_ACTION",
@@ -43,6 +46,7 @@ __all__ = [
     "discard_hold",
     "held_page",
     "hold_page",
+    "publishes_unattended",
 ]
 
 HELD_ACTION = "page.held"
@@ -81,7 +85,7 @@ async def hold_page(
     session: AsyncSession, user: User, bundle: PageBundle, draft: PageDraft | None, place: HoldPlace
 ) -> PageProposalResult:
     subject = await subject_by_key(session, bundle.subject.kind, bundle.subject.slug)
-    await refuse_a_failed_drawing(session, user.id, subject, now=place.now)
+    notes = await answered_drawing(session, user.id, subject, bundle.drawing_answers, now=place.now)
     critique = await latest_critique(session, user.id, (subject.kind, subject.slug), now=place.now)
     await _discard_waiting(session, user, subject, place.now)
     row = PageHold(
@@ -93,7 +97,7 @@ async def hold_page(
         bundle=bundle.model_dump(mode="json", by_alias=True),
         clientName=place.client_name,
         previewUrl=_live_preview(draft, place.now),
-        critique=None if critique is None else critique.model_dump(mode="json"),
+        critique=_held_critique(critique, notes),
         createdAt=place.now,
         expiresAt=hold_expiry(place.now),
     )
@@ -109,7 +113,23 @@ async def hold_page(
         parts=[],
         message=HELD.format(url=url, days=HOLD_DAYS),
         held=PageHeld(id=row.id, confirm_url=url, expires_at=row.expiresAt),
+        drawing=notes,
     )
+
+
+def _held_critique(critique: DesignCritique | None, notes: Sequence[DrawingNote]) -> dict[str, Any] | None:
+    if critique is None and not notes:
+        return None
+    return carried_critique(critique, notes).model_dump(mode="json")
+
+
+async def publishes_unattended(session: AsyncSession, user: User) -> bool:
+    if not is_master_admin(user):
+        return False
+    chosen = await session.scalar(
+        select(UserPreference.pagesUnattended).where(UserPreference.userId == user.id)
+    )
+    return chosen is not False
 
 
 async def held_page(

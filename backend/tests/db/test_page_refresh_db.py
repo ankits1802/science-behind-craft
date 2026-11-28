@@ -80,7 +80,7 @@ async def test_one_job_runs_at_a_time_and_the_night_never_runs_beside_one(sessio
     assert audited.all() == [{"scope": "CHANGED", "origin": "MCP", "client": "Claude"}]
 
 
-async def test_a_manual_refresh_waits_ten_minutes_and_every_page_is_the_master_admins_once_a_day(
+async def test_a_manual_refresh_waits_ten_minutes_and_every_page_is_the_master_admins_as_often_as_that(
     session: AsyncSession,
 ) -> None:
     admin, master = await person(session, "ADMIN"), await person(session, "MASTER_ADMIN")
@@ -92,13 +92,14 @@ async def test_a_manual_refresh_waits_ten_minutes_and_every_page_is_the_master_a
         await start_refresh(session, asked("EVERY", admin), now=NOW + timedelta(minutes=11))
     assert not_master.value.reason == EVERY_FOR_MASTER
     await done(session, await start_refresh(session, asked("EVERY", master), now=NOW + timedelta(minutes=11)))
-    with pytest.raises(RefreshRefused) as daily:
-        await start_refresh(session, asked("EVERY", master), now=NOW + timedelta(hours=2))
-    assert daily.value.reason == TOO_SOON and daily.value.retry_after == (22 * 3600 + 11 * 60)
-    state = await refresh_state(session, master, now=NOW + timedelta(hours=2))
+    with pytest.raises(RefreshRefused) as paced:
+        await start_refresh(session, asked("EVERY", master), now=NOW + timedelta(minutes=15))
+    assert paced.value.reason == TOO_SOON and paced.value.retry_after == 360
+    await done(session, await start_refresh(session, asked("EVERY", master), now=NOW + timedelta(hours=2)))
+    state = await refresh_state(session, master, now=NOW + timedelta(hours=2, minutes=11))
     assert state.running is None and state.last is not None and state.last.scope == "EVERY"
     assert state.next_allowed_at is None and state.may_refresh_every is True
-    assert state.every_allowed_at == NOW + timedelta(minutes=11) + timedelta(hours=24)
+    assert state.every_allowed_at is None
 
 
 async def test_a_job_that_stopped_without_finishing_gives_way_after_fifteen_minutes(

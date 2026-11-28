@@ -14,6 +14,7 @@ from app.models.enums import EXPLAINER_DEPTHS
 __all__ = [
     "ANSWER_CAP_USD",
     "DEGRADE_AT_FRACTION",
+    "DESIGN_READ_CAP_USD",
     "MEDIA_CAP_USD",
     "MODEL_PRICES",
     "MONTHLY_CEILING_USD",
@@ -32,6 +33,7 @@ ROLE_DAILY_USD = "AI_ROLE_DAILY_USD"
 DEGRADE_AT_FRACTION = "AI_DEGRADE_AT_FRACTION"
 ANSWER_CAP_USD = "AI_ANSWER_CAP_USD"
 MODEL_PRICES = "AI_MODEL_PRICES"
+DESIGN_READ_CAP_USD = "AI_DESIGN_READ_CAP_USD"
 
 UNCAPPED_ROLE_DAILY_USD: Mapping[str, None] = MappingProxyType(dict.fromkeys(ROLE_RANK))
 UNCAPPED_ANSWER_USD: Mapping[str, None] = MappingProxyType(dict.fromkeys(EXPLAINER_DEPTHS))
@@ -44,6 +46,7 @@ SPEND_DEFAULTS: Mapping[str, Any] = MappingProxyType(
         DEGRADE_AT_FRACTION: None,
         ANSWER_CAP_USD: UNCAPPED_ANSWER_USD,
         MODEL_PRICES: MappingProxyType({}),
+        DESIGN_READ_CAP_USD: None,
     }
 )
 

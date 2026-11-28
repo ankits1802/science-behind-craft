@@ -84,9 +84,9 @@ def answering(outcome: Any, seen: list[Any]) -> Any:
     return answer
 
 
-def test_a_student_may_not_propose_a_component() -> None:
+def test_an_account_of_no_known_role_may_not_propose_a_component() -> None:
     session = Recorded()
-    response = client("STUDENT", session).post("/api/contributions/proposals/components", json=PROPOSAL)
+    response = client("VISITOR", session).post("/api/contributions/proposals/components", json=PROPOSAL)
     assert response.status_code == 403 and session.commits == 0
 
 
@@ -203,7 +203,10 @@ def test_the_form_offers_the_terms_every_field_every_kind_and_what_each_need_tak
         "chapter": form["fields"][0]["chapter"],
     }
     assert {"what_if", "molecule_3d", "reaction_player", "chart", "drawing"} <= set(form["kinds"])
-    assert not {"language_switch", "credits", "citation_tool", "picture_plate"} & set(form["kinds"])
+    assert {"picture_plate", "specimen_plate", "quiz"} <= set(form["kinds"])
+    assert not {"language_switch", "credits", "citation_tool", "comic", "model_explainer"} & set(
+        form["kinds"]
+    )
     assert form["subjectKinds"] == ["CRAFT", "CONCEPT", "PLACE", "COMPOUND"]
     assert (form["needs"]["molecules"], form["needs"]["what-if"]) == (
         ["molecule_3d"],

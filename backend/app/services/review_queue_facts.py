@@ -8,7 +8,7 @@ from sqlalchemy import exists, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.clock import INDIA_TZ
-from app.core.roles import ROLE_LABELS, role_value
+from app.core.roles import ROLE_LABELS, decides_own, role_value
 from app.models import CandidateCheck, Claim, ReviewEvent, User
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
 from app.research.review_queue import (
@@ -30,7 +30,7 @@ from .page_revalidation import claim_owners
 from .review_queue_errors import DecisionConflict, OwnItem, UnknownItem
 from .review_queue_refile import REFILED_FAMILY_NOTE, REFILED_NOTE, refile_fact, refile_family
 from .sources_differ import settle_sources_differ
-from .stored_document_versions import drop_kept_versions
+from .stored_document_versions import redact_kept_versions
 
 __all__ = ["FactDecision", "decide_fact"]
 
@@ -89,7 +89,7 @@ async def decide_fact(
     await session.flush()
     if was_status in SHOWN_CLAIM_STATUSES and claim.status not in SHOWN_CLAIM_STATUSES:
         owners = await claim_owners(session, [claim.id])
-        await drop_kept_versions(session, owners, now=now, marks=(str(claim.id),))
+        await redact_kept_versions(session, owners, marks=(str(claim.id),))
     differ = await _settled_differences(session, claim)
     await _record(session, reviewer, claim, decision, was_status)
     return QueueDecision(
@@ -108,7 +108,7 @@ async def _gated_claim(
     claim = await session.get(Claim, claim_id, with_for_update=True)
     if claim is None or not await _decidable(session, claim):
         raise UnknownItem(f"No proposed or researched fact has the id {claim_id}.")
-    if claim.createdById == reviewer.id and not own_allowed:
+    if claim.createdById == reviewer.id and not (own_allowed or decides_own(reviewer)):
         raise OwnItem("A reviewer does not decide their own fact; they may only retract it.")
     return claim
 

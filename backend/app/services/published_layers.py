@@ -22,8 +22,8 @@ __all__ = ["LAYER_REMOVED", "PUBLISHED_LAYERS"]
 LAYER_REMOVED = "layer.removed"
 _, APPROVED, REJECTED = LAYER_STATUSES
 REMOVED = (
-    "Removed: the layer is no longer fit to ship, kept private with its file, record and reason. Where an "
-    "engineer has already drawn it from tools/maplayers, it leaves the maps when the engineer takes it out."
+    "Removed: the layer is no longer fit to ship and leaves the site's map at once, kept private with its "
+    "file, record and reason."
 )
 
 

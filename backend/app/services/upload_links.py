@@ -54,7 +54,7 @@ __all__ = [
     "start_upload",
 ]
 
-NEEDS_PROPOSER = "Giving pictures needs an account of Researcher or above."
+NEEDS_PROPOSER = "Giving pictures needs a signed-in account."
 TOO_MANY = f"This account holds {OPEN_LINKS_MAX} open upload links. Use one, or wait for them to expire."
 USED_DETAIL = "This upload link was used already. Ask for a new one."
 EXPIRED_DETAIL = "This upload link has expired. Ask for a new one."

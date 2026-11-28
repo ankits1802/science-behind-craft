@@ -157,12 +157,19 @@ async def test_an_approved_category_term_is_a_curated_fact_of_the_category_with_
     assert crafted.all() == []
 
 
-async def test_a_category_without_a_curated_page_and_an_unknown_category_are_refused(
+async def test_a_category_without_a_curated_page_starts_one_and_an_unknown_category_is_refused(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
-    with pytest.raises(InvalidInput, match="has no curated page yet"):
-        await proposed(session, people.researcher, TERM, **ON_THE_CATEGORY)
+    result = await proposed(session, people.researcher, TERM, **ON_THE_CATEGORY)
+    assert (result.status, result.subject.kind) == ("PENDING", "category")
+    assert await session.get(CuratedCategory, CATEGORY, populate_existing=True) is None
+    assert (await approve(session, people, result.proposal_id)).status == "APPROVED"
+    page = await stored_category(session)
+    assert (page.version, page.started, page.searched) == (1, True, [])
+    assert [(term.key, term.term, term.claim_ids) for term in page.glossary] == [
+        ("W01", "Ajrak", [category_key("C001")])
+    ]
     with pytest.raises(InvalidInput, match="No category has the slug"):
         await proposed(
             session, people.researcher, TERM, subject={"kind": "category", "slug": "no-such-category"}

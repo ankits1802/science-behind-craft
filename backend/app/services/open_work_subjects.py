@@ -5,7 +5,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import ColumnElement, select
+from sqlalchemy import ColumnElement, and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
@@ -14,6 +14,8 @@ from app.data.curation_scopes import is_family
 from app.models import Craft, CraftCategory, CraftSubCategory, CuratedCategory, CuratedCraft
 from app.research.category_page import category_path
 from app.research.open_work import SUBJECT_KINDS, TaskSubject
+
+from .curated_index import dossier_held
 
 __all__ = [
     "CATEGORY",
@@ -97,7 +99,7 @@ async def _crafts(session: AsyncSession, *conditions: ColumnElement[bool]) -> li
             CuratedCraft.craftId.label("curated"),
         )
         .outerjoin(CraftSubCategory, CraftSubCategory.id == Craft.subCategoryId)
-        .outerjoin(CuratedCraft, CuratedCraft.craftId == Craft.id)
+        .outerjoin(CuratedCraft, and_(CuratedCraft.craftId == Craft.id, dossier_held(CuratedCraft.page)))
         .where(Craft.status == ACTIVE, *conditions)
         .order_by(Craft.slug)
     )
@@ -114,7 +116,10 @@ async def _craft(session: AsyncSession, slug: str, kind: str) -> WorkSubject:
 async def _categories(session: AsyncSession, *conditions: ColumnElement[bool]) -> list[WorkSubject]:
     rows = await session.execute(
         select(CraftCategory.id, CraftCategory.slug, CraftCategory.name, CuratedCategory.categoryId)
-        .outerjoin(CuratedCategory, CuratedCategory.categoryId == CraftCategory.id)
+        .outerjoin(
+            CuratedCategory,
+            and_(CuratedCategory.categoryId == CraftCategory.id, dossier_held(CuratedCategory.page)),
+        )
         .where(*conditions)
         .order_by(CraftCategory.sortOrder)
     )

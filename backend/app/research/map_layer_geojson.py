@@ -21,7 +21,7 @@ __all__ = [
     "ring_area",
 ]
 
-LAYER_BYTES_MAX = 5 * 1024 * 1024
+LAYER_BYTES_MAX = 20 * 1024 * 1024
 FEATURES_MAX = 5000
 GEOMETRY_TYPES: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {

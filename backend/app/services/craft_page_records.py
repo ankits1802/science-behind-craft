@@ -38,7 +38,7 @@ from .craft_page_market import MarketFacts, market_facts
 from .craft_page_offers import PageOffers, page_offers
 from .craft_picture_context import picture_context_of
 from .craft_process import process_records
-from .curated_index import CuratedPage, stored_curated_page
+from .curated_index import CuratedPage, holds_dossier, stored_curated_page
 from .field_voices_view import FieldVoicesPart, voices_part
 from .knowledge_view import ClaimView
 from .media_ref_store import StoredPicture, field_media, stored_media_ref, stored_media_refs
@@ -104,6 +104,11 @@ class CraftPageRecords:
     field_voices: FieldVoicesPart = field(default_factory=FieldVoicesPart)
     contributed: tuple[ContributedRecord, ...] = ()
     ai_media: tuple[AiMediaRecord, ...] = ()
+    started: CuratedPage | None = None
+
+    @property
+    def listed(self) -> CuratedPage | None:
+        return self.curated or self.started
 
 
 def page_craft(craft: Craft, names: tuple[str | None, str | None]) -> PageCraft:
@@ -130,7 +135,8 @@ def page_craft(craft: Craft, names: tuple[str | None, str | None]) -> PageCraft:
 async def craft_page_records(
     session: AsyncSession, craft: Craft, *, acls: Sequence[str] = OPEN_CHUNK_ACLS
 ) -> CraftPageRecords:
-    curated = await _curated(session, craft.id)
+    stored = await _curated(session, craft.id)
+    curated, started = (stored, None) if stored is None or holds_dossier(stored) else (None, stored)
     views, sources = await knowledge_view.claims_for(session, craft, mode=PAGE_MODE, acls=acls)
     views = await unheld_views(session, views)
     records = CraftPageRecords(
@@ -151,6 +157,7 @@ async def craft_page_records(
         ),
         contributed=await approved_pictures(session, craft.id),
         ai_media=await shared_ai_media(session, craft.id),
+        started=started,
     )
     if curated is None:
         return await _stored_extras(session, craft, records)

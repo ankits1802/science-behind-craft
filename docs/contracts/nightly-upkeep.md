@@ -115,7 +115,7 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   contributor re-sources it from keep it (`knowledge_view.contributor_claims_for`, and
   `claim_conditions(..., held=HELD_KEPT)`), its failed quotes shown as unquoted citations: MCP
   `get_facts` (`knowledge_api.craft_facts`) reads a craft's or family's facts through it for a
-  Researcher or above (`knowledge_api.held_facts_for`: `PROPOSE_KNOWLEDGE`), so a contributor
+  signed-in account (`knowledge_api.held_facts_for`: `PROPOSE_KNOWLEDGE`), so a contributor
   finds the held fact there to re-source it, and through `claims_for` for anyone else.
 - **A failed quote is never shown as a quote**: a view drops the words of a citation whose last
   check is `FAIL` and labels it `INFERRED` (`knowledge_view.shown_quote`), so a corroborated fact
@@ -241,9 +241,10 @@ changes only with a release.
   started (90 for the night's, whose run is bounded by its 60-minute workflow) stopped without
   finishing and is marked `FAILED` by the next start.
 - **Cooldown**: 10 minutes after the last refresh an Admin started, from the web or over MCP
-  (429 with `Retry-After`); every page, once in 24 hours.
-- **Every page** (`EVERY`), the Master Admin's only, asked for again in a dialog on the web and not
-  offered over MCP: every stale snapshot and document without the night's bounds, then every page
+  (429 with `Retry-After`), every page included; the once-a-day limit on every page is gone
+  (decision 0259).
+- **Every page** (`EVERY`), the Master Admin's only, asked for again in a dialog on the web, and
+  over MCP with `refresh_pages {start: true, every: true}` (decision 0259): every stale snapshot and document without the night's bounds, then every page
   `GET /api/site/pages` lists refreshed on the site.
 - **Named pages** (`NAMED`, origin `REVIEW`): confirming a staged review batch (`review-queue.md`,
   Staged over MCP) starts one for the crafts, families and categories its items touched, with no

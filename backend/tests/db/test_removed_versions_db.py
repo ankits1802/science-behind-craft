@@ -1,3 +1,4 @@
+import json
 import uuid
 from collections.abc import AsyncIterator
 from datetime import timedelta
@@ -12,6 +13,7 @@ from app.core.db import get_engine
 from app.core.errors import Refused
 from app.models import (
     ArticleSection,
+    AuditLog,
     Claim,
     ClaimSource,
     Craft,
@@ -106,10 +108,24 @@ async def free_elsewhere(*pages: tuple[str, str]) -> list[bool]:
     return taken
 
 
-def one_page_removal(piece: uuid.UUID) -> StagedDecision:
-    return StagedDecision.model_validate(
-        {"kind": "COMPONENTS", "id": piece, "action": "remove", "reason": WHY, "craft": CRAFT_SLUG}
-    )
+def one_page_removal(piece: uuid.UUID, *, takedown: bool | None = None) -> StagedDecision:
+    asked = {"kind": "COMPONENTS", "id": piece, "action": "remove", "reason": WHY, "craft": CRAFT_SLUG}
+    return StagedDecision.model_validate({**asked, "takedown": takedown})
+
+
+def drawn_labels(text: str) -> list[str]:
+    return [component["label"] for component in json.loads(text)["content"]["components"]]
+
+
+def cited_facts(text: str) -> set[str]:
+    units = json.loads(text)["content"]["units"].values()
+    return {claim for unit in units for claim in unit.get("claimIds", [])}
+
+
+async def kept_text(session: AsyncSession, subject: WorkSubject, version: int) -> str:
+    kept = await superseded_copy(session, subject, version)
+    assert kept is not None and kept.withheld is False
+    return kept.text
 
 
 async def withheld_until_its_grace(session: AsyncSession, subject: WorkSubject, version: int) -> str:
@@ -129,20 +145,22 @@ async def withheld_until_its_grace(session: AsyncSession, subject: WorkSubject, 
     return withheld.text
 
 
-async def test_a_confirmed_one_page_removal_leaves_no_kept_version_that_draws_it_withholds_the_one_it_reached_and_the_rebuild_lacks_it(
+async def test_a_confirmed_one_page_takedown_leaves_no_kept_version_that_draws_it_withholds_the_one_it_reached_and_the_rebuild_lacks_it(
     session: AsyncSession,
 ) -> None:
     subject = await page(session)
     first = await with_a_kept_version(session, subject)
     assert OWN in first
     admin = await person(session, ADMIN)
-    staged = await stage_decisions(
-        session, [one_page_removal(await piece_id(session, OWN))], await caller_of(session, admin), now=NOW
-    )
+    removal = one_page_removal(await piece_id(session, OWN), takedown=True)
+    staged = await stage_decisions(session, [removal], await caller_of(session, admin), now=NOW)
     assert staged.batch is not None and await kept_slugs(session) == [CRAFT_SLUG]
+    assert staged.items[0].label.startswith("Take down ")
     chosen = [ConfirmedItem(id=staged.items[0].id, action="remove", reason=WHY, craft=CRAFT_SLUG)]
     await confirm_batch(session, staged.batch.id, StagedConfirmation(items=chosen), admin, now=NOW)
     assert await kept_slugs(session) == []
+    taken = await session.scalar(select(AuditLog.detail).where(AuditLog.action == "published.taken_down"))
+    assert taken is not None and CRAFT_SLUG in taken["crafts"]
     craft = await session.get(Craft, CRAFT)
     assert craft is not None
     asked = DocumentAsk(language="en", version=SECTIONS_VERSION)
@@ -293,12 +311,12 @@ async def facts_from_research(session: AsyncSession) -> None:
     await session.flush()
 
 
-async def test_a_retracted_fact_leaves_every_kept_version_and_a_waiting_one_rejected_leaves_them(
+async def test_a_retracted_fact_leaves_every_kept_version_but_takes_itself_out_of_each(
     session: AsyncSession,
 ) -> None:
     await facts_from_research(session)
     subject = await page(session)
-    assert str(SHOWN_FACT) in await with_a_kept_version(session, subject)
+    assert str(SHOWN_FACT) in cited_facts(await with_a_kept_version(session, subject))
     admin = await person(session, ADMIN)
     rejection = QueueRejection(reason="It restates a fact the page already holds.")
     await reject_item(session, ItemRef("FACTS", WAITING_FACT), admin, rejection, now=NOW)
@@ -306,28 +324,32 @@ async def test_a_retracted_fact_leaves_every_kept_version_and_a_waiting_one_reje
     await retract_fact(
         session, SHOWN_FACT, admin, FactRetraction(reason="Its quote names another river."), now=NOW
     )
-    assert await kept_slugs(session) == []
+    assert await kept_slugs(session) == [CRAFT_SLUG]
+    assert str(SHOWN_FACT) not in cited_facts(await kept_text(session, subject, SECTIONS_VERSION))
     assert await rebuild_document(session, subject, now=LATER) == Rebuilt.CHANGED
     after = await stored_copy(session, subject)
-    assert after is not None and str(SHOWN_FACT) not in after.text
-    assert str(SHOWN_FACT) in await withheld_until_its_grace(session, subject, SECTIONS_VERSION + 1)
+    assert after is not None and str(SHOWN_FACT) not in cited_facts(after.text)
+    assert str(SHOWN_FACT) not in cited_facts(await kept_text(session, subject, SECTIONS_VERSION + 1))
 
 
-async def test_a_proposer_s_withdrawal_drops_the_kept_versions_and_a_stranger_s_refusal_leaves_them(
+async def test_a_proposer_s_withdrawal_takes_the_component_out_of_the_kept_versions_and_keeps_them(
     session: AsyncSession,
 ) -> None:
-    await with_a_kept_version(session, await page(session))
+    subject = await page(session)
+    assert OWN in drawn_labels(await with_a_kept_version(session, subject))
     with pytest.raises(Refused):
         await withdraw_registered(session, await person(session, STRANGER), OWN, reason=None, now=NOW)
-    assert await kept_slugs(session) == [CRAFT_SLUG]
+    assert OWN in drawn_labels(await kept_text(session, subject, SECTIONS_VERSION))
     await withdraw_registered(session, await person(session, PROPOSER), OWN, reason=None, now=NOW)
-    assert await kept_slugs(session) == []
+    assert await kept_slugs(session) == [CRAFT_SLUG]
+    assert OWN not in drawn_labels(await kept_text(session, subject, SECTIONS_VERSION))
 
 
-async def test_a_piece_hidden_from_its_craft_drops_that_page_s_kept_versions_and_another_craft_s_does_not(
+async def test_a_piece_hidden_from_its_craft_is_taken_out_of_that_page_s_kept_versions_alone(
     session: AsyncSession,
 ) -> None:
-    first = await with_a_kept_version(session, await page(session))
+    subject = await page(session)
+    first = await with_a_kept_version(session, subject)
     admin = await person(session, ADMIN)
     bare, craft = await session.get(Craft, BARE), await session.get(Craft, CRAFT)
     assert bare is not None and craft is not None
@@ -341,4 +363,5 @@ async def test_a_piece_hidden_from_its_craft_drops_that_page_s_kept_versions_and
     assert f'"{OWN}"' in first
     own = await piece_id(session, OWN)
     assert await set_page_piece_hidden(session, craft, own, hidden=True, user=admin, now=NOW) is True
-    assert await kept_slugs(session) == []
+    assert await kept_slugs(session) == [CRAFT_SLUG]
+    assert OWN not in drawn_labels(await kept_text(session, subject, SECTIONS_VERSION))

@@ -131,7 +131,7 @@ async def test_a_declined_form_leaves_the_batch_waiting_on_the_review_page(
     session, people = seeded
     tools = await tools_of(session, people.admin)
     content = await answered(tools, await asked(tools), {"confirm": {"action": "decline"}})
-    assert "waits until an Admin confirms it" in content["message"] and "batch" not in content
+    assert "waits until an Admin confirms or discards it" in content["message"] and "batch" not in content
     assert await statuses(session) == {AGENT_WAITING: "DRAFT", LIVE: "IN_REVIEW"}
     batch = await batch_of(session, content)
     assert batch.status == "OPEN" and await states_listed(session, batch.id) == ["STAGED", "STAGED"]

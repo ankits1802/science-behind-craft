@@ -81,7 +81,7 @@ export function canHideGenerated(user: User | null | undefined) {
 }
 
 export function canBuildLessons(user: User | null | undefined) {
-  return hasRank(user, "PROFESSOR");
+  return hasRank(user, "STUDENT");
 }
 
 export function canContributeTestimony(user: User | null | undefined) {
@@ -166,13 +166,13 @@ export const ROUTE_GUARDS: RouteGuard[] = [
   { path: "/admin/pictures", ...ADMIN_GUARD, can: canReviewContributions, gate: "require(REVIEW_CONTRIBUTIONS)" },
   { path: "/admin/field-photos", ...ADMIN_GUARD, can: canReviewContributions, gate: "require(REVIEW_CONTRIBUTIONS)" },
   { path: "/admin/review", ...PROFESSOR_GUARD, can: canReviewTestimony, gate: "queue_reviewer" },
-  { path: "/contributions/pictures", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For researchers and above", message: "Needs Researcher access or above." },
-  { path: "/contributions/facts", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For researchers and above", message: "Needs Researcher access or above." },
-  { path: "/contributions/components", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For researchers and above", message: "Needs Researcher access or above." },
-  { path: "/contributions/translations", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For researchers and above", message: "Needs Researcher access or above." },
-  { path: "/contributions/pages", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For researchers and above", message: "Needs Researcher access or above." },
+  { path: "/contributions/pictures", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
+  { path: "/contributions/facts", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
+  { path: "/contributions/components", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
+  { path: "/contributions/translations", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
+  { path: "/contributions/pages", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
   { path: "/contribute", can: canContributeTestimony, gate: "require(CONTRIBUTE_TESTIMONY)", title: "For artisans", message: "Artisan accounts only." },
-  { path: "/lessons", ...PROFESSOR_GUARD, can: canBuildLessons, gate: "require(BUILD_LESSONS)" }
+  { path: "/lessons", can: canBuildLessons, gate: "require(BUILD_LESSONS)", title: "For signed-in readers", message: "Needs a signed-in account." }
 ];
 
 function routeMatches(rulePath: string, pathname: string): boolean {

@@ -7,7 +7,7 @@ from typing import Annotated, Any, Literal, Self
 
 from pydantic import Field, model_validator
 
-from .base import ContractModel
+from .base import ContractModel, absent
 from .monograph_page import COMPONENT_LABEL_PATTERN
 from .spec_strings import spec_strings
 from .unit_ids import UNIT_REF_PATTERN
@@ -21,6 +21,7 @@ __all__ = [
     "GeneratorSpec",
     "LanguagePanel",
     "LanguageSwitchSpec",
+    "QuizQuestion",
     "QuizSpec",
     "ReadingLevelSpec",
     "spec_component_labels",
@@ -82,7 +83,7 @@ class QuizChoice(ContractModel):
 class QuizQuestion(ContractModel):
     before: str
     after: str
-    cite: CiteRef
+    cite: CiteRef | None = Field(default=None, exclude_if=absent)
     choices: list[QuizChoice] = Field(min_length=2, max_length=6)
 
     @model_validator(mode="after")

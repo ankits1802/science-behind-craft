@@ -157,8 +157,8 @@ def test_an_unknown_used_or_expired_link_says_so(
     assert (response.status_code, response.json()["detail"], session.ended) == (status, says, ["rollback"])
 
 
-def test_a_student_cannot_open_an_upload_link() -> None:
-    assert client("STUDENT", Session()).get(f"/api/upload-links/{LINK}").status_code == 403
+def test_an_account_of_no_known_role_cannot_open_an_upload_link() -> None:
+    assert client("VISITOR", Session()).get(f"/api/upload-links/{LINK}").status_code == 403
 
 
 def test_a_picture_through_the_link_is_declared_sent_and_committed(monkeypatch: pytest.MonkeyPatch) -> None:

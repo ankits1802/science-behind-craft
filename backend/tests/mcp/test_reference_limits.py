@@ -17,6 +17,7 @@ from app.models.component_kinds import (
     AUTHORED_SCRIPT_KINDS,
     GENERAL_KINDS,
     PAGE_TOOL_KINDS,
+    TEAM_ART_KINDS,
 )
 from app.models.enums import DISCIPLINES
 from app.models.knowledge import QUOTE_MAX_CHARS
@@ -35,10 +36,7 @@ from app.research.knowledge_writes import PROPOSAL_FIELDS_MAX, PROPOSAL_QUOTES_M
 from app.research.licences import open_licence, shown_licence
 from app.research.page_holds import HOLD_DAYS
 from app.research.page_proposals import (
-    FACTS_MAX,
-    FACTS_PER_CALL_MAX,
-    WITHDRAWALS_MAX,
-    WITHDRAWALS_PER_CALL_MAX,
+    PAGE_BYTES_MAX,
 )
 
 REPOSITORY = Path(__file__).resolve().parents[3]
@@ -48,7 +46,14 @@ NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 KIND_GROUPS = {
     "Figures from data": ("drawing", "chart", "fact_table", "timeline", "map_layer"),
     "Data and place": ("stat_tiles", "map_sequence", "source_disagreements", "timeline_map"),
-    "Plates and voices": ("label_card", "swatch_cards", "swatch_pair", "voice"),
+    "Plates and voices": (
+        "label_card",
+        "swatch_cards",
+        "swatch_pair",
+        "voice",
+        "picture_plate",
+        "specimen_plate",
+    ),
     "Science": (
         "reaction_player",
         "dip_player",
@@ -62,9 +67,9 @@ KIND_GROUPS = {
         "choice_toggle",
         "coded_figure",
     ),
-    "Reading": ("reading_level",),
+    "Reading": ("reading_level", "quiz"),
     "Built by the site for every page": PAGE_TOOL_KINDS,
-    "The authored page's own": (*AUTHORED_ART_KINDS, *AUTHORED_SCRIPT_KINDS),
+    "The authored page's own": (*AUTHORED_ART_KINDS, *TEAM_ART_KINDS, *AUTHORED_SCRIPT_KINDS),
 }
 DELIVERED_GROUPS = ("Figures from data", "Data and place", "Plates and voices", "Science", "Reading")
 GROUP = re.compile(
@@ -175,9 +180,8 @@ def test_the_component_guide_states_the_delivery_limits() -> None:
 
 def test_the_component_guide_states_how_many_withdrawals_a_bundle_holds_and_how_long_a_page_waits() -> None:
     components = flat(reference_text("components"))
-    assert (WITHDRAWALS_PER_CALL_MAX, WITHDRAWALS_MAX, HOLD_DAYS) == (10, 100, 3)
-    said = f"`withdrawals` (up to {WITHDRAWALS_PER_CALL_MAX} a call and {WITHDRAWALS_MAX} a draft)"
-    assert said in components
+    assert (PAGE_BYTES_MAX, HOLD_DAYS) == (4_000_000, 3)
+    assert "`withdrawals` (any number, within the draft's 4 MB)" in components
     assert f"opens it within {HOLD_DAYS} days and presses Confirm once" in components
 
 
@@ -196,7 +200,7 @@ def test_the_dataset_guide_states_the_map_s_frame_and_the_layers_tolerances() ->
     for layer, constants in TOLERANCES.items():
         for relative, name in constants:
             assert f"{constant(relative, name):g} " in rows[layer], (layer, name)
-    assert f"A draft holds at most {FACTS_MAX} facts, an add {FACTS_PER_CALL_MAX}" in datasets
+    assert "A draft holds as many facts as its 4 MB hold, an add any number" in datasets
 
 
 def test_the_gaps_script_and_the_curation_bar_count_by_the_server_s_limits() -> None:

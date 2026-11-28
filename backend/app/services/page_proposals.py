@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.rate_limit import COMPONENT_PROPOSALS, FACT_PROPOSALS, LAYOUT_PROPOSALS, STRUCTURE_PROPOSALS
 from app.models import User
+from app.research.design_critique import DrawingNote
 from app.research.fetcher import Fetcher
 from app.research.knowledge_writes import FactProposal
 from app.research.layout_proposals import LayoutProposalDraft, LayoutSubject
@@ -43,6 +44,7 @@ from .component_proposals import CheckedProposal, stored_proposal
 from .component_withdrawals import ASKED_STATUS, ask_withdrawal, withdrawable_piece
 from .fact_proposals import ProposalAdapters, propose_fact
 from .open_work_subjects import WorkSubject, subject_by_key
+from .page_critique import carry_critique
 from .page_layout_proposals import propose_layout
 from .page_layouts import subject_path
 from .page_part_checks import PartRun, part_checked
@@ -55,7 +57,7 @@ from .page_proposals_parts import (
     picture_claims,
     refused,
 )
-from .page_renders import refuse_a_failed_drawing
+from .page_renders import answered_drawing
 from .page_translations import checked_translation
 from .section_proposals import SectionContext, propose_section
 from .structure_proposals import propose_structure
@@ -101,7 +103,7 @@ async def propose_page(
     session: AsyncSession, user: User, bundle: PageBundle, *, tools: PageTools, now: datetime
 ) -> PageProposalResult:
     subject = await subject_by_key(session, bundle.subject.kind, bundle.subject.slug)
-    await refuse_a_failed_drawing(session, user.id, subject, now=now)
+    notes = await answered_drawing(session, user.id, subject, bundle.drawing_answers, now=now)
     checks = PartRun(session, user, bundle, subject, BundleFacts(), now)
     run = _Run(session, user, bundle, subject, tools, now, checks)
     for index, fact in enumerate(bundle.facts):
@@ -122,15 +124,22 @@ async def propose_page(
         await _record(run, WITHDRAWAL, index, partial(_withdrawal, run, index, withdrawal))
     for index, section in enumerate(bundle.sections):
         await _record(run, SECTION, index, partial(_section, run, index, section))
+    result = _result(run, notes)
+    await carry_critique(session, result, None)
+    return result
+
+
+def _result(run: _Run, notes: list[DrawingNote]) -> PageProposalResult:
     count = sum(report.outcome == REFUSED for report in run.reports)
     total = len(run.reports)
     return PageProposalResult(
         subject=PageSubject(kind=run.subject.kind, slug=run.subject.slug),
-        page_url=f"{tools.site}{subject_path(run.subject)}",
+        page_url=f"{run.tools.site}{subject_path(run.subject)}",
         accepted=total - count,
         refused=count,
         parts=run.reports,
         message=SUMMARY.format(accepted=total - count, total=total, refused=count),
+        drawing=notes,
     )
 
 
