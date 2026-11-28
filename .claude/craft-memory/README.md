@@ -11,4 +11,4 @@ The shared memory of the custom craft-page builds. It lives in the repository so
 | `crafts/<Slug>/storyboard.md`, `research-gaps.md`, `research.md`, `review.md` | One craft's design, research and review | The same machine |
 | `runner/` | The nightly runner script and its setup | The lead |
 
-A craft's files are committed on its own `craft/<Slug>` branch and reach `main` only when the owner approves the page. The shared files (`ground-rules.md`, `lessons.md`, `queue.md`) change on `main`.
+A craft's files are committed on its own `craft/<Slug>` branch and reach `main` by auto-merge when its own review passes and CI is green. The shared files (`ground-rules.md`, `lessons.md`, `queue.md`) change on `main`.
