@@ -116,3 +116,44 @@ async def test_a_held_page_that_places_a_component_that_cannot_pass_holds_nothin
     assert (
         content["nextStep"].startswith("Fix each refused part") and "nothing was held" in content["nextStep"]
     )
+
+
+def unattended(monkeypatch: pytest.MonkeyPatch, *, on: bool) -> list[str]:
+    asked: list[str] = []
+
+    async def publishes_unattended(session: Any, user: User) -> bool:
+        asked.append(str(user.role))
+        return on
+
+    monkeypatch.setattr(mcp_page_tools.page_holds, "publishes_unattended", publishes_unattended)
+    return asked
+
+
+async def test_a_master_admin_s_whole_page_runs_at_once_while_the_setting_is_on(
+    monkeypatch: pytest.MonkeyPatch, seen: dict[str, list[Any]]
+) -> None:
+    publishing(monkeypatch, seen, at_once=True)
+    asked = unattended(monkeypatch, on=True)
+    reply = await call("propose_page", {"bundle": WHOLE}, context(role="MASTER_ADMIN", number=75))
+    assert reply["isError"] is False and seen["held"] == [] and len(seen["proposed"]) == 1
+    assert asked == ["MASTER_ADMIN"] and "held" not in reply["structuredContent"]
+
+
+async def test_a_master_admin_who_turned_the_setting_off_is_held(
+    monkeypatch: pytest.MonkeyPatch, seen: dict[str, list[Any]]
+) -> None:
+    publishing(monkeypatch, seen, at_once=True)
+    unattended(monkeypatch, on=False)
+    reply = await call("propose_page", {"bundle": WHOLE}, context(role="MASTER_ADMIN", number=76))
+    assert seen["proposed"] == [] and len(seen["held"]) == 1
+    assert reply["structuredContent"]["held"]["confirmUrl"] == CONFIRM_URL
+
+
+@pytest.mark.parametrize("role", ["PROFESSOR", "ADMIN", "RESEARCHER"])
+async def test_every_other_trusted_account_is_still_held(
+    monkeypatch: pytest.MonkeyPatch, seen: dict[str, list[Any]], role: str
+) -> None:
+    publishing(monkeypatch, seen, at_once=True)
+    reply = await call("propose_page", {"bundle": WHOLE}, context(role=role, number=77))
+    assert seen["proposed"] == [] and len(seen["held"]) == 1
+    assert reply["structuredContent"]["held"]["id"] == str(HOLD)

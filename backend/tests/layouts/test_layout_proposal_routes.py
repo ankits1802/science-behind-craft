@@ -250,7 +250,8 @@ def http(role: str, monkeypatch: pytest.MonkeyPatch, outcome: Any) -> TestClient
         ("RESEARCHER", RESULT, 200),
         ("RESEARCHER", Refused(STALE_LAYOUT, "The layout of Bagh-Print is at version 3, not 2."), 409),
         ("RESEARCHER", InvalidInput("No craft has the slug Bagh-Print."), 422),
-        ("STUDENT", RESULT, 403),
+        ("STUDENT", RESULT, 200),
+        ("VISITOR", RESULT, 403),
     ],
 )
 def test_the_knowledge_api_takes_a_layout_proposal_with_its_status(

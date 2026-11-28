@@ -69,7 +69,7 @@ def _refs(spec: dict[str, Any]) -> set[str]:
 
 def test_every_kind_fixture_is_proven_here() -> None:
     assert set(FIXTURES) >= set(TEXT_PLACES)
-    assert len(FIXTURES) == 28
+    assert len(FIXTURES) == 31
 
 
 @pytest.mark.parametrize("label", sorted(FIXTURES))

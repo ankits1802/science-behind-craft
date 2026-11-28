@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import hashlib
 import json
 from pathlib import Path
 from typing import Any
@@ -11,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import InvalidInput
 from app.data.monograph_files import CONTENT_FILE, MONOGRAPHS_DIR
 from app.models import MonographDocument as DocumentRow
+from app.research.document_parts import body_hash
 from app.research.monograph_document import ENGLISH, MonographDocument, fragment_file_name, spec_file_name
 from app.research.monograph_page import (
     KIT_FILES,
@@ -56,7 +56,6 @@ NATIVE_FILE = "native.json"
 CRAFT_SUBJECT = "craft"
 CRAFT_PATH = "/crafts/"
 FIRST_VERSION = 1
-UNHASHED_FIELDS = frozenset({"version", "language"})
 GOLDEN_INDENT = 1
 
 
@@ -126,9 +125,7 @@ def document_body(document: MonographDocument) -> dict[str, Any]:
 
 
 def document_hash(document: MonographDocument) -> str:
-    body = document.model_dump(mode="json", by_alias=True, exclude=set(UNHASHED_FIELDS))
-    text = json.dumps(body, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+    return body_hash(document.model_dump(mode="json", by_alias=True))
 
 
 def document_json(document: MonographDocument) -> str:

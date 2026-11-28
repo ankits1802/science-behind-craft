@@ -268,14 +268,14 @@ test("nav labels must match the role exactly and in order", () => {
   expect(labelProblems("the menu", ["Ask", "Map"], ["Map", "Ask"])).toEqual(["the menu shows [Map, Ask]; this role should see [Ask, Map]"]);
   expect(NAV_BY_ROLE.STUDENT).toEqual({
     bar: ["Ask", "Crafts", "Map", "Saved"],
-    account: ["Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
-    menu: ["Ask", "Crafts", "Map", "Saved", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
+    account: ["Lessons", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
+    menu: ["Ask", "Crafts", "Map", "Saved", "Lessons", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
     depths: ["Basic", "Detailed", "Expert"]
   });
   expect(NAV_BY_ROLE.RESEARCHER).toEqual({
     bar: ["Ask", "Crafts", "Map", "Saved"],
-    account: ["Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
-    menu: ["Ask", "Crafts", "Map", "Saved", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
+    account: ["Lessons", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
+    menu: ["Ask", "Crafts", "Map", "Saved", "Lessons", "Give a picture", "Propose knowledge", "Connect your AI", "Settings"],
     depths: ["Basic", "Detailed", "Expert"]
   });
   expect(NAV_BY_ROLE.PROFESSOR).toBeUndefined();

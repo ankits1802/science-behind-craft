@@ -2,6 +2,7 @@ import { DISCIPLINES, type Discipline } from "@/lib/explainerBlockBase";
 import { DISCIPLINE_LABEL } from "@/lib/explainerView";
 import { byCount } from "@/lib/format";
 import type { FacetNews, Notification } from "@/lib/learningContract";
+import { preferenceChoice, type PreferenceChoice } from "@/lib/preferenceChoice";
 
 export const ASK_PATH = "/ask";
 export const SAVED_PATH = "/saved";
@@ -48,12 +49,10 @@ export function unreadText(unread: number): string | null {
   return `${unread} new ${byCount(unread, "note", "notes")}`;
 }
 
-export type DigestChoice = { offered: boolean; on: boolean };
+export type DigestChoice = PreferenceChoice;
 
 export function digestChoice(raw: unknown): DigestChoice {
-  if (!raw || typeof raw !== "object") return { offered: false, on: false };
-  const body = raw as { alertDigest?: unknown; alertDigestOffered?: unknown };
-  return { offered: body.alertDigestOffered === true, on: body.alertDigest === true };
+  return preferenceChoice(raw, "alertDigest", "alertDigestOffered");
 }
 
 export function notesCapText(shown: number): string | null {

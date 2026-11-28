@@ -11,6 +11,7 @@ import { ConnectedClientsCard } from "@/components/settings/ConnectedClientsCard
 import { PreferencesPanel } from "@/components/settings/PreferencesPanel";
 import { ProfileCards } from "@/components/settings/ProfileCards";
 import { TwoStepVerificationCard } from "@/components/settings/TwoStepVerificationCard";
+import { UnattendedPagesCard } from "@/components/settings/UnattendedPagesCard";
 import { SETTINGS_TAB_LABELS } from "@/components/settings/settingsTabs";
 import { useSettingsTab } from "@/components/settings/useSettingsTab";
 import { Tabs } from "@/components/ui/Tabs";
@@ -47,6 +48,7 @@ function SettingsScreen() {
         <div className={PANEL}>
           <PreferencesPanel />
           <AlertDigestCard />
+          <UnattendedPagesCard />
         </div>
       )
     },

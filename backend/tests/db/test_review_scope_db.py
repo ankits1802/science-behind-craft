@@ -81,9 +81,9 @@ async def test_review_lasts_as_long_as_the_connection_and_refreshes_silently_for
 
 @pytest.mark.parametrize(
     ("role", "two_step"),
-    [("ADMIN", False), ("MASTER_ADMIN", False), ("PROFESSOR", True), ("RESEARCHER", True)],
+    [("ADMIN", False), ("MASTER_ADMIN", False), ("PROFESSOR", False), ("RESEARCHER", True)],
 )
-async def test_review_is_refused_without_admin_and_two_step(
+async def test_review_is_refused_without_a_professor_or_above_and_two_step(
     session: AsyncSession, role: str, two_step: bool
 ) -> None:
     user = await account(session, role, two_step=two_step)

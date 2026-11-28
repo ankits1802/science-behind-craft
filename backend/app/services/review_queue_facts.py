@@ -30,7 +30,7 @@ from .page_revalidation import claim_owners
 from .review_queue_errors import DecisionConflict, OwnItem, UnknownItem
 from .review_queue_refile import REFILED_FAMILY_NOTE, REFILED_NOTE, refile_fact, refile_family
 from .sources_differ import settle_sources_differ
-from .stored_document_versions import drop_kept_versions
+from .stored_document_versions import redact_kept_versions
 
 __all__ = ["FactDecision", "decide_fact"]
 
@@ -89,7 +89,7 @@ async def decide_fact(
     await session.flush()
     if was_status in SHOWN_CLAIM_STATUSES and claim.status not in SHOWN_CLAIM_STATUSES:
         owners = await claim_owners(session, [claim.id])
-        await drop_kept_versions(session, owners, now=now, marks=(str(claim.id),))
+        await redact_kept_versions(session, owners, marks=(str(claim.id),))
     differ = await _settled_differences(session, claim)
     await _record(session, reviewer, claim, decision, was_status)
     return QueueDecision(

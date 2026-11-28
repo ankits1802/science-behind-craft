@@ -80,7 +80,8 @@ def http(role: str, monkeypatch: pytest.MonkeyPatch, outcome: Any, seen: list[st
             ExternalFailure("the fetcher could not be reached", kind="unavailable", retryable=True),
             503,
         ),
-        ("STUDENT", RESULT, 403),
+        ("STUDENT", RESULT, 200),
+        ("VISITOR", RESULT, 403),
     ],
 )
 def test_the_knowledge_api_takes_a_structure_proposal_with_its_status(

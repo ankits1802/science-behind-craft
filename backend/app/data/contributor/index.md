@@ -108,9 +108,12 @@ Written by `tools/mcp_index_build.py` from the registry; never edit it by hand.
 - `kalavigyan://components/map_sequence.schema.json`: The map_sequence spec schema.
 - `kalavigyan://components/material_cards.schema.json`: The material_cards spec schema.
 - `kalavigyan://components/molecule_3d.schema.json`: The molecule_3d spec schema.
+- `kalavigyan://components/picture_plate.schema.json`: The picture_plate spec schema.
+- `kalavigyan://components/quiz.schema.json`: The quiz spec schema.
 - `kalavigyan://components/reaction_player.schema.json`: The reaction_player spec schema.
 - `kalavigyan://components/reading_level.schema.json`: The reading_level spec schema.
 - `kalavigyan://components/source_disagreements.schema.json`: The source_disagreements spec schema.
+- `kalavigyan://components/specimen_plate.schema.json`: The specimen_plate spec schema.
 - `kalavigyan://components/stage_player.schema.json`: The stage_player spec schema.
 - `kalavigyan://components/stat_tiles.schema.json`: The stat_tiles spec schema.
 - `kalavigyan://components/structure_diagram.schema.json`: The structure_diagram spec schema.

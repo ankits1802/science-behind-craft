@@ -81,7 +81,7 @@ export function canHideGenerated(user: User | null | undefined) {
 }
 
 export function canBuildLessons(user: User | null | undefined) {
-  return hasRank(user, "PROFESSOR");
+  return hasRank(user, "STUDENT");
 }
 
 export function canContributeTestimony(user: User | null | undefined) {
@@ -172,7 +172,7 @@ export const ROUTE_GUARDS: RouteGuard[] = [
   { path: "/contributions/translations", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
   { path: "/contributions/pages", can: canContributeImages, gate: "require(PROPOSE_KNOWLEDGE)", title: "For contributors", message: "Needs a signed-in account." },
   { path: "/contribute", can: canContributeTestimony, gate: "require(CONTRIBUTE_TESTIMONY)", title: "For artisans", message: "Artisan accounts only." },
-  { path: "/lessons", ...PROFESSOR_GUARD, can: canBuildLessons, gate: "require(BUILD_LESSONS)" }
+  { path: "/lessons", can: canBuildLessons, gate: "require(BUILD_LESSONS)", title: "For signed-in readers", message: "Needs a signed-in account." }
 ];
 
 function routeMatches(rulePath: string, pathname: string): boolean {

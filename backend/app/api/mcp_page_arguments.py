@@ -71,10 +71,10 @@ CRITIQUE = (
     "never a gate"
 )
 DRAWING_ANSWERS = (
-    "Your answer to each part the latest preview's drawing checks (rule 28) named: [{label, answer}], the "
-    "label as the fault gives it ('page' for the whole page) and what you changed or why it stands. A fault "
-    "never refuses the page, but every drawn part's faults need an answer, and they go with yours to the "
-    "reviewer"
+    "The answer to each part the latest preview's drawing checks (rule 28) named: [{label, answer}], the "
+    "label as the fault gives it ('page' for the whole page) and what changed or why it stands. A fault "
+    "never refuses the page, but every drawn part's faults need an answer, and they go with the answers to "
+    "the reviewer"
 )
 READ_PICTURES = (
     "For a client that cannot see the returned pictures: true has the server read them (report.designRead), "

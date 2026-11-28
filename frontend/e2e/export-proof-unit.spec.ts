@@ -107,7 +107,7 @@ const PREVIEW = "https://kalavigyan-a1b2c3d4e-cxacraftecosystem-8028s-projects.v
 const PROFESSOR_ACCOUNT = { email: "e2e-professor@kalavigyan.example", password: "not-a-real-password", totpSecret: "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ" };
 
 test("production proves a lesson pack as the Professor, fails without the Professor's secrets, and a preview only notes it", () => {
-  expect(/Capability\.BUILD_LESSONS: (\w+),/.exec(readRepo("backend", "app", "core", "roles.py"))?.[1]).toBe("PROFESSOR");
+  expect(/Capability\.BUILD_LESSONS: (\w+),/.exec(readRepo("backend", "app", "core", "roles.py"))?.[1]).toBe("STUDENT");
   expect(lessonStep(PRODUCTION, PROFESSOR_ACCOUNT)).toEqual({ kind: "prove", account: PROFESSOR_ACCOUNT });
   const missing = lessonStep(PRODUCTION, null);
   expect(missing.kind).toBe("problem");
@@ -117,9 +117,10 @@ test("production proves a lesson pack as the Professor, fails without the Profes
   expect(preview.kind === "note" && preview.text).toContain(`never on ${PREVIEW}`);
   const researcher: User = { id: "e2e", email: "e2e@example.org", name: "E2E", role: "RESEARCHER" };
   const professor: User = { id: "e2e-professor", email: PROFESSOR_ACCOUNT.email, name: "E2E Professor", role: "PROFESSOR" };
-  expect(canBuildLessons(researcher)).toBe(false);
+  expect(canBuildLessons(researcher)).toBe(true);
+  expect(canBuildLessons(null)).toBe(false);
   expect(professorProblems(professor)).toEqual([]);
-  expect(professorProblems(researcher)).toEqual(["the Professor E2E account signed in as a Researcher, who may not build a lesson pack"]);
+  expect(professorProblems(researcher)).toEqual(["the Professor E2E account signed in as a Researcher"]);
 });
 
 test("a lesson pack fails when it cites nothing or a source its explainer never streamed", () => {
@@ -149,7 +150,7 @@ test("a preview run's lesson note is listed under the exports, which still pass"
   expect(markdown).toContain("- no lesson pack was built: The Professor and Admin accounts sign in only on");
 });
 
-const LEARNER_CAPABILITIES = ["ASK_STANDARD", "VOICE", "GENERATE_IMAGE", "SAVE_EXPORT", "PROPOSE_KNOWLEDGE"];
+const LEARNER_CAPABILITIES = ["ASK_STANDARD", "VOICE", "GENERATE_IMAGE", "SAVE_EXPORT", "PROPOSE_KNOWLEDGE", "BUILD_LESSONS"];
 const SERVED_CAPABILITIES: Record<"STUDENT" | "RESEARCHER", string[]> = {
   STUDENT: LEARNER_CAPABILITIES,
   RESEARCHER: [...LEARNER_CAPABILITIES, "GENERATE_VIDEO", "READ_RESEARCHER_QUOTES", "RUN_ENRICHMENT", "ACCEPT_ALIASES"]

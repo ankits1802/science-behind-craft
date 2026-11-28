@@ -240,7 +240,7 @@ async def _propose_page(context: ToolContext, arguments: ProposeWork) -> PageRep
     whole = row is not None or bundle_parts(bundle) > 1
     if whole:
         await refuse_tool_when_spent(PAGE_PROPOSALS, user)
-    if whole and await publishes_at_once(context.session, user.id, AGENT):
+    if whole and await _held(context, user):
         return await _hold_page(context, user, (bundle, row), arguments, now)
     result = await page_proposed(context.session, bundle, user, origin=AGENT, site=context.site)
     await page_critique.attach_critique(context.session, user, result, now=now)
@@ -248,6 +248,12 @@ async def _propose_page(context: ToolContext, arguments: ProposeWork) -> PageRep
         await page_drafts.record_submission(context.session, row, result, now=now)
     await _refresh_withdrawn(context, result)
     return _page_reply(result, arguments, FOLLOW if row is None else SUBMITTED)
+
+
+async def _held(context: ToolContext, user: User) -> bool:
+    if not await publishes_at_once(context.session, user.id, AGENT):
+        return False
+    return not await page_holds.publishes_unattended(context.session, user)
 
 
 async def _hold_page(

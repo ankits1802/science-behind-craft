@@ -88,8 +88,18 @@ def test_a_proposal_before_the_contribution_terms_are_accepted_is_refused(
     assert seen == []
 
 
-def test_a_student_may_not_propose_a_fact() -> None:
-    assert client("STUDENT").post("/api/knowledge/facts", json=PROPOSAL).status_code == 403
+def test_an_account_of_no_known_role_may_not_propose_a_fact() -> None:
+    assert client("VISITOR").post("/api/knowledge/facts", json=PROPOSAL).status_code == 403
+
+
+def test_a_student_s_proposal_runs_as_a_site_contribution_held_for_review(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    seen: list[tuple[FactProposal, str]] = []
+    monkeypatch.setattr(knowledge_writes, "proposed", answered(REPLY, seen))
+    response = client("STUDENT").post("/api/knowledge/facts", json=PROPOSAL)
+    assert response.status_code == 200 and response.json()["outcome"] == "WAITING"
+    assert len(seen) == 1
 
 
 def test_a_researcher_s_proposal_runs_as_a_site_contribution(monkeypatch: pytest.MonkeyPatch) -> None:

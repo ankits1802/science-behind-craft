@@ -96,9 +96,9 @@ async def test_a_gap_without_evidence_or_with_no_kind_the_site_knows_is_refused(
     assert result["isError"] is True and session.added == []
 
 
-async def test_a_reader_s_connection_cannot_file_a_gap() -> None:
+async def test_a_connection_of_no_known_role_cannot_file_a_gap() -> None:
     session = Recording()
-    result = await reported(GAP, context(person("STUDENT"), session))
+    result = await reported(GAP, context(person("VISITOR"), session))
     assert result["isError"] is True and session.added == []
 
 

@@ -22,13 +22,13 @@ export function lessonStep(url: string, account: Credentials | null): LessonStep
   const refusal = roleSiteRefusal(url);
   if (refusal !== null) return { kind: "note", text: `no lesson pack was built: ${refusal}` };
   if (account === null) {
-    return { kind: "problem", text: `no lesson pack was built: set ${PROFESSOR_SECRETS}, since only a Professor builds one (docs/RUNBOOK.md, Professor and Admin E2E accounts)` };
+    return { kind: "problem", text: `no lesson pack was built: set ${PROFESSOR_SECRETS}, since the Professor E2E account builds it (docs/RUNBOOK.md, Professor and Admin E2E accounts)` };
   }
   return { kind: "prove", account };
 }
 
 export function professorProblems(user: User): string[] {
-  return canBuildLessons(user) ? [] : [`the Professor E2E account signed in as a ${ROLE_LABELS[user.role]}, who may not build a lesson pack`];
+  return user.role === "PROFESSOR" && canBuildLessons(user) ? [] : [`the Professor E2E account signed in as a ${ROLE_LABELS[user.role]}`];
 }
 
 function proofQuestion(): KnownAnswerQuestion {

@@ -241,9 +241,10 @@ changes only with a release.
   started (90 for the night's, whose run is bounded by its 60-minute workflow) stopped without
   finishing and is marked `FAILED` by the next start.
 - **Cooldown**: 10 minutes after the last refresh an Admin started, from the web or over MCP
-  (429 with `Retry-After`); every page, once in 24 hours.
-- **Every page** (`EVERY`), the Master Admin's only, asked for again in a dialog on the web and not
-  offered over MCP: every stale snapshot and document without the night's bounds, then every page
+  (429 with `Retry-After`), every page included; the once-a-day limit on every page is gone
+  (decision 0259).
+- **Every page** (`EVERY`), the Master Admin's only, asked for again in a dialog on the web, and
+  over MCP with `refresh_pages {start: true, every: true}` (decision 0259): every stale snapshot and document without the night's bounds, then every page
   `GET /api/site/pages` lists refreshed on the site.
 - **Named pages** (`NAMED`, origin `REVIEW`): confirming a staged review batch (`review-queue.md`,
   Staged over MCP) starts one for the crafts, families and categories its items touched, with no

@@ -10,7 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import reviews_queue
 from app.models import ArtisanContribution, Claim, StagedReview, StagedReviewItem, User
 from app.research.review_labels import cut_label, queue_label
 from app.research.staged_reviews import (
@@ -41,7 +41,7 @@ __all__ = [
     "stage_request",
 ]
 
-NOT_AN_ADMIN = "Staging review decisions is for Admins and Master Admins."
+NOT_A_REVIEWER = "Staging review decisions is for Professors, Admins and Master Admins."
 TWICE = "This item is already decided earlier in the same call."
 NOT_WAITING = "No {kind} item with this id is in the review queue you review."
 NOT_PUBLISHED = "No published {kind} item has this id; review_queue with published lists them by page."
@@ -77,8 +77,8 @@ async def stage_decisions(
     session: AsyncSession, asked: Sequence[StagedDecision], caller: McpCaller, *, now: datetime
 ) -> Staged:
     proposer = caller.user
-    if not can(proposer, Capability.REVIEW_CONTRIBUTIONS):
-        raise NotYourQueue(NOT_AN_ADMIN)
+    if not reviews_queue(proposer):
+        raise NotYourQueue(NOT_A_REVIEWER)
     staged = Staged()
     kept: list[tuple[StagedDecision, str]] = []
     seen: set[tuple[object, ...]] = set()

@@ -10,7 +10,7 @@ from app.models import Craft, KnowledgePiece as PieceRow, MediaAsset, MediaJob, 
 
 from . import audit
 from .page_revalidation import craft_owners, refresh_pages
-from .stored_document_versions import drop_kept_versions
+from .stored_document_versions import redact_kept_versions
 
 __all__ = [
     "MEDIA_HIDDEN_ACTION",
@@ -65,7 +65,7 @@ async def set_page_piece_hidden(
         )
     if changed and hidden:
         marks = () if row.label is None else (row.label,)
-        await drop_kept_versions(session, await craft_owners(session, [craft.id]), now=now, marks=marks)
+        await redact_kept_versions(session, await craft_owners(session, [craft.id]), marks=marks)
     await session.commit()
     if changed:
         await refresh_pages(await craft_owners(session, [craft.id]))

@@ -86,7 +86,7 @@ SCOPE_TEXT = MappingProxyType(
             "Read the review queue and admin reports, stage review decisions and source corrections, and "
             "refresh pages, for as long as the connection lasts. Nothing the app stages reaches readers "
             "until a person confirms it.",
-            "Reviewing over MCP needs an Admin or Master Admin account with two-step verification on.",
+            "Reviewing over MCP needs a Professor, Admin or Master Admin account with two-step verification on.",
         ),
     }
 )

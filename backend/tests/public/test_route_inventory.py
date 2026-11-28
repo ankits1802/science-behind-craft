@@ -14,12 +14,13 @@ from app.main import create_app
 from app.models import User
 
 from ..readers import sign_in_as
-from .admin_route_inventory import ADMIN_ROUTES
+from .admin_route_inventory import ADMIN_ROUTES, CONTRIBUTOR_ROUTES
 
 PUBLIC, SIGN_IN_FLOW, SERVICE = "PUBLIC", "SIGN_IN_FLOW", "SERVICE"
 ASKING, OWN_RECORDS, ADMIN, CONSENT = "ASKING", "OWN_RECORDS", "ADMIN", "CONSENT"
+CONTRIBUTING = "CONTRIBUTING"
 OPEN_CLASSES = frozenset({PUBLIC, SIGN_IN_FLOW, SERVICE})
-GUARDED_CLASSES = frozenset({ASKING, OWN_RECORDS, ADMIN, CONSENT})
+GUARDED_CLASSES = frozenset({ASKING, OWN_RECORDS, ADMIN, CONSENT, CONTRIBUTING})
 
 PUBLIC_ROUTES = {
     ("GET", "/api/categories"),
@@ -209,6 +210,7 @@ ROUTE_CLASSES: dict[tuple[str, str], str] = {
     **dict.fromkeys(ASKING_ROUTES, ASKING),
     **dict.fromkeys(OWN_RECORD_ROUTES, OWN_RECORDS),
     **dict.fromkeys(ADMIN_ROUTES, ADMIN),
+    **dict.fromkeys(CONTRIBUTOR_ROUTES, CONTRIBUTING),
     **dict.fromkeys(CONSENT_ROUTES, CONSENT),
 }
 STUDENT = User(id=uuid.UUID(int=31), name="Ravi Shah", email="ravi@example.org", role="STUDENT")
@@ -220,7 +222,7 @@ PATH_VALUES = {
 }
 A_UUID = "6f1c2a4e-8d3b-4c5a-9e7f-0a1b2c3d4e5f"
 OPEN_GROUPS = (PUBLIC_ROUTES, SIGN_IN_ROUTES, SERVICE_ROUTES)
-GROUPS = (*OPEN_GROUPS, ASKING_ROUTES, OWN_RECORD_ROUTES, ADMIN_ROUTES, CONSENT_ROUTES)
+GROUPS = (*OPEN_GROUPS, ASKING_ROUTES, OWN_RECORD_ROUTES, ADMIN_ROUTES, CONTRIBUTOR_ROUTES, CONSENT_ROUTES)
 
 
 def _calls(dependant: Any) -> set[Any]:

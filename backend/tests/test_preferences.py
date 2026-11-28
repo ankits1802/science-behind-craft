@@ -17,6 +17,13 @@ def test_unknown_theme_and_fields_refused() -> None:
         PreferencesUpdate(fontSize=3)
 
 
+def test_the_unattended_pages_choice_is_kept_only_when_sent() -> None:
+    assert PreferencesUpdate(pagesUnattended=False).model_dump(exclude_unset=True) == {
+        "pagesUnattended": False
+    }
+    assert "pagesUnattended" not in PreferencesUpdate(theme="dark").model_dump(exclude_unset=True)
+
+
 def test_partial_update_keeps_only_sent_fields() -> None:
     sent = PreferencesUpdate(largerText=True).model_dump(exclude_unset=True, exclude_none=True)
     assert sent == {"largerText": True}

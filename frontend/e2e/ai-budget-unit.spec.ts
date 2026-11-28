@@ -72,7 +72,8 @@ test("the form shows every cap with No cap as its empty state and saves with one
   expect(html).toContain("Expert, dollars");
   expect(html).toContain("Student&#x27;s daily allowances");
   expect(html).not.toContain("Master Admin, dollars");
-  expect((html.match(/placeholder="No cap"/g) ?? []).length).toBe(3 + 3 + 5 + 5 * 3);
+  expect((html.match(/placeholder="No cap"/g) ?? []).length).toBe(3 + 1 + 3 + 5 + 5 * 3);
+  expect(html).toContain("Design read, dollars");
   expect((html.match(/data-variant="primary"/g) ?? []).length).toBe(1);
   expect(html).toContain("Your two-step code");
 });

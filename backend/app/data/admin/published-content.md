@@ -9,8 +9,8 @@ what each item will do; only that person's answer confirms, never the AI, and wh
 the Review page. A batch waits until it is confirmed or discarded, and an Admin stages any number of
 items a day; confirmation checks each item again. Every removal keeps the record, names
 who confirmed it and why in the audit log, and refreshes the pages it touched. A removal or an edit
-also drops every earlier edition of those pages (`/crafts/<slug>/v<N>`), so none still shows what was
-removed or the text an edit replaced; the page's next version is kept again.
+also takes the removed item out of every earlier edition of those pages (`/crafts/<slug>/v<N>`), each
+still readable; a legal takedown (`takedown`) drops every earlier edition instead.
 
 ## Find the item
 

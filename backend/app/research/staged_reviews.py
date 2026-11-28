@@ -142,6 +142,9 @@ EDIT_NEEDED = "An edit names the fields it changes as edit, and only an edit nam
 ENTRY_ONLY = "Only a removal or an edit of a structure entry names the entry's kind."
 SOURCE_ONLY = "Only a source correction carries a source's corrected fields."
 SOURCE_NEEDED = "A source correction names at least one corrected field."
+TAKEDOWN_ONLY = (
+    "Only a removal of published content is a legal takedown, which deletes every kept edition of its pages."
+)
 PAGE_ONLY = (
     "A page proposal's decision names its scope as page (the whole page, a chapter or one component), and "
     "only a page proposal's decision names one."
@@ -184,6 +187,7 @@ class StagedDecision(_Choice):
     entry: StructureKind | None = Field(default=None, exclude_if=absent)
     edit: StagedEdit | None = Field(default=None, exclude_if=absent)
     page: PageScope | None = Field(default=None, exclude_if=absent)
+    takedown: bool | None = Field(default=None, exclude_if=absent)
 
     @model_validator(mode="after")
     def _fits_its_kind(self) -> Self:
@@ -205,6 +209,7 @@ class StagedDecision(_Choice):
             raise InvalidInput(STAYS_AN_EDIT)
         fields = choice.model_dump(exclude={"id"})
         target = {"kind": self.kind, "id": self.id, "entry": self.entry, "edit": self.edit, "page": self.page}
+        target["takedown"] = self.takedown
         return StagedDecision.model_validate({**fields, **target})
 
     def as_staged(self, item_id: uuid.UUID) -> ConfirmedItem:
@@ -283,6 +288,8 @@ def _page_problem(decision: StagedDecision) -> str | None:
 def _parts_problem(decision: StagedDecision) -> str | None:
     if (decision.page is not None) != (decision.kind in PAGE_KINDS):
         return PAGE_ONLY
+    if decision.takedown and decision.action != REMOVE:
+        return TAKEDOWN_ONLY
     if (decision.edit is not None) != (decision.action == EDIT):
         return EDIT_NEEDED
     if decision.entry is not None and not (decision.kind == STRUCTURE and acts_on_published(decision.action)):

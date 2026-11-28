@@ -232,7 +232,7 @@ async def kept_of(session: AsyncSession) -> list[str]:
     return sorted(rows.all())
 
 
-async def test_a_reading_rejected_in_the_queue_drops_its_craft_s_kept_versions_and_one_approved_keeps_them(
+async def test_a_reading_rejected_or_approved_in_the_queue_keeps_every_kept_version(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -253,4 +253,4 @@ async def test_a_reading_rejected_in_the_queue_drops_its_craft_s_kept_versions_a
     assert await kept_of(session) == [OTHER_SLUG, SLUG]
     rejection = QueueRejection(reason="The quote states another vat's heat.")
     await reject_item(session, ItemRef("READINGS", READING), people.admin, rejection, now=NOW)
-    assert await kept_of(session) == [OTHER_SLUG]
+    assert await kept_of(session) == [OTHER_SLUG, SLUG]

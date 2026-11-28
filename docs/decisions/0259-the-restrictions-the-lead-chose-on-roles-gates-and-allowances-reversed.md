@@ -11,7 +11,8 @@ machine reason applies, the narrowest guard that answers it is kept, and named b
 
 Date: 2026-11-29. Status: accepted (the owner, 2026-11-29: "reverse everything you recommend
 reversing", on the lead's audit `decisions-without-owner.md`, rows 1, 2, 10, 11, 12, 24, 29, 39, 41,
-42, 43, 59 and 70; lane R1, `fix/reverse-roles`). The contracts are `docs/contracts/knowledge-writes.md`
+42, 43, 59 and 70; and, of the rows the audit left to the owner, "go with your suggestions" on the
+same day for rows 20, 40, 51, 87 and 91; lane R1, `fix/reverse-roles`). The contracts are `docs/contracts/knowledge-writes.md`
 (Who may propose; Allowances; Structure proposals; Supplied sources), `open-work.md` (Pages over MCP;
 Drafts; Stewardship; Picture checks; the design read), `review-queue.md` (Page proposals; Map layer
 proposals; Staged over MCP), `monograph-document.md`, `component-specs-general.md`,
@@ -30,6 +31,10 @@ proposals; Staged over MCP), `monograph-document.md`, `component-specs-general.m
 | 100 staged items a day and a three-day lapse (row 41) | [decision 0170](0170-review-over-mcp-staged-and-pages-refreshed-now.md) |
 | A $0.50 cap on the design read (row 43) | [decision 0237](0237-a-preview-s-pictures-read-as-a-designer-by-the-agent-and-by-the-server-only-when-asked.md) |
 | Picture checks capped at 60 an hour (row 70) | [decision 0222](0222-contributors-ai-clients-look-at-the-searched-pictures-answers-show.md) |
+| A trusted account's whole page held for a click (row 20) | [decision 0193](0193-components-withdrawn-replaced-or-borrowed-and-pages-held-for-one-confirmation.md) |
+| Any removal deletes every kept version (row 40) | [decision 0213](0213-what-is-removed-leaves-every-kept-version-and-a-one-page-removal-reaches-the-stored-page.md), [decision 0219](0219-a-removal-clears-the-pages-it-changes-and-a-kept-version-is-read-in-every-language-on-every-page.md) |
+| Review over MCP for Admins only, the whole refresh once a day and not over MCP (rows 51 and 91) | [decision 0170](0170-review-over-mcp-staged-and-pages-refreshed-now.md) |
+| Lesson packs for Professors only (row 87) | [decision 0062](0062-phase-d-contract.md), [decision 0067](0067-lessons-and-exports.md), [decision 0069](0069-learning-screens.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
@@ -103,6 +108,32 @@ Stewardship's cap (row 42) had no record at all.
 13. **Picture checks (row 70).** No hourly allowance counts verdicts. Kept: one look per account per
     link and the second look before a picture is marked seen.
 
+The owner's rows ("go with your suggestions"):
+
+14. **A Master Admin's whole page runs unattended (row 20).** A Master Admin's whole-page
+    `propose_page` over MCP runs at once, without the site's click, while their `pagesUnattended`
+    setting is on (`UserPreference`, default on, offered only to a Master Admin; migration
+    `0127_reverse_roles`). Kept: every other trusted account's whole page waits for its click,
+    since the agent once told the owner its proposals went live at once.
+15. **An ordinary removal redacts; a takedown deletes (row 40).** An ordinary edit, removal,
+    retraction, rejection, withdrawal or hiding takes only the removed item out of each kept version
+    that draws it, so every cited edition stays readable; deleting every kept version of the pages is
+    kept for a legal takedown, an Admin's explicit choice (`takedown`) on a staged removal of
+    published content. A removal that names no component or fact (a reading, layout, picture, source,
+    stage or structure entry) leaves the earlier editions as they were; a takedown still clears them.
+16. **Professors review over MCP (row 51).** A Professor with two-step verification on holds the
+    `review` scope (`core/roles.reviews_queue`), reads the queue and stages decisions for the kinds a
+    Professor reviews, and confirms their own batch; admin reports, the page refresh and other
+    people's batches stay with Admins. Two-step stays. The fresh-sign-in rule the owner named was
+    already gone for every role by the owner's own decision 0255, so Professors keep exactly what
+    Admins have.
+17. **Lesson packs for everyone (row 87).** `BUILD_LESSONS` is held from Student up: every signed-in
+    role builds and shares lesson packs.
+18. **The whole refresh (row 91).** Every page may be refreshed as often as the ten-minute pace
+    between manual refreshes allows, not once a day, and over MCP with `refresh_pages {start: true,
+    every: true}`, still the Master Admin's only. Kept, and why: the ten minutes between manual
+    refreshes and one job at a time, which pace the site's rendering.
+
 ## Consequences
 
 Migration `0127_reverse_roles` (after `0126_long_sessions`) drops `PageDraft.expiresAt` with its
@@ -125,6 +156,10 @@ and above uncapped), the MCP tool tests (`tests/mcp/test_mcp_fact_tools.py`,
 `tests/db/test_kept_versions_db.py`, `tests/db/test_page_drafts_db.py`,
 `tests/db/test_staged_reviews_db.py`, `tests/db/test_stewardship_db.py`,
 `tests/images/test_design_vision.py`, `tests/test_ai_budget_settings.py`,
-`tests/research/test_authored_kinds_delivery.py`, `tests/test_reverse_roles_migration.py`, and the
-web's `connect-guide-unit`, `page-holds-unit`, `ai-budget-unit`, `contributed-layers-unit`,
+`tests/research/test_authored_kinds_delivery.py`, `tests/test_reverse_roles_migration.py`,
+`tests/mcp/test_mcp_page_holds.py` and `tests/db/test_unattended_pages_db.py` (row 20),
+`tests/db/test_kept_versions_db.py` (row 40), `tests/mcp/test_oauth_rules.py`,
+`tests/db/test_review_scope_db.py` and `tests/mcp/test_review_tools.py` (rows 51 and 91),
+`tests/db/test_page_refresh_db.py` (row 91), and the web's `unattended-pages-unit`,
+`learning-contract-unit`, `lesson-map-screens-unit`, `connect-guide-unit`, `page-holds-unit`, `ai-budget-unit`, `contributed-layers-unit`,
 `design-critique-unit` and `kind-fixtures-unit` specs.

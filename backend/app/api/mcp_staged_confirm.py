@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.core.errors import InvalidInput
 from app.core.mcp_scopes import REVIEW_SCOPE
-from app.core.roles import Capability, can
+from app.core.roles import reviews_queue
 from app.models import User
 from app.research.base import ContractModel, absent
 from app.research.staged_reviews import (
@@ -179,7 +179,7 @@ def _waiting(answer: Answer | None, url: str) -> str:
 
 def _reviewer(context: ToolContext) -> User | None:
     user = context.user
-    if user is None or REVIEW_SCOPE not in context.scopes or not can(user, Capability.REVIEW_CONTRIBUTIONS):
+    if user is None or REVIEW_SCOPE not in context.scopes or not reviews_queue(user):
         return None
     return user
 

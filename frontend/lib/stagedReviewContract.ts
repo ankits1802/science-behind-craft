@@ -2,7 +2,7 @@ import { apiFetch } from "@/lib/api";
 import { INSTANT, UUID } from "@/lib/answerShapes";
 import { pageScopeShape, type PageScope } from "@/lib/pageProposalContract";
 import { REASON_MAX } from "@/lib/reviewQueueContract";
-import { anything, count, dictionary, integer, knownOnly, list, nullable, object, oneOf, optional, parseShape, text, type Shape } from "@/lib/shape";
+import { anything, boolean, count, dictionary, integer, knownOnly, list, nullable, object, oneOf, optional, parseShape, text, type Shape } from "@/lib/shape";
 
 export const STAGED_PATH = "/review-queue/staged";
 export const STAGED_KINDS = ["FACTS", "COMPONENTS", "LAYOUTS", "STRUCTURE", "READINGS", "LAYERS", "STAGES", "PICTURE_CHECKS", "SECTIONS", "SOURCES", "SOURCES_DIFFER", "IMAGES", "PAGES"] as const;
@@ -58,7 +58,7 @@ export type StagedChoice = {
 export type StagedEdit = { fields: Record<string, unknown>; before?: Record<string, unknown> };
 export type FieldChange = { field: string; before: string | null; after: string | null };
 
-export type StagedDecision = StagedChoice & { kind: StagedKind; id: string; entry?: string; edit?: StagedEdit; page?: PageScope };
+export type StagedDecision = StagedChoice & { kind: StagedKind; id: string; entry?: string; edit?: StagedEdit; page?: PageScope; takedown?: boolean };
 export type ConfirmedItem = StagedChoice & { id: string };
 export type StagedConfirmation = { items: ConfirmedItem[] };
 
@@ -114,7 +114,8 @@ const decisionShape: Shape<StagedDecision> = object<StagedDecision>({
   source: nullable(sourceFixShape),
   entry: optional(text),
   edit: optional(editShape),
-  page: optional(pageScopeShape)
+  page: optional(pageScopeShape),
+  takedown: optional(boolean)
 });
 
 const itemShape: Shape<StagedItemView> = object<StagedItemView>({

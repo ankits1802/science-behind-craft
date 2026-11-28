@@ -424,8 +424,9 @@ reviewed by Admins and Master Admins. Nothing is shown that the routes would ref
 
 ## Staged over MCP
 
-An Admin's or Master Admin's AI client, signed in with the `review` scope (`mcp-oauth.md`, Scopes
-and roles), reads the queue and stages decisions; nothing it stages changes a record or reaches a
+An Admin's, Master Admin's or Professor's AI client, signed in with the `review` scope
+(`mcp-oauth.md`, Scopes and roles), reads the queue and stages decisions, a Professor's for the kinds
+a Professor reviews and confirmed by that Professor in their client or by an Admin (decision 0259); nothing it stages changes a record or reaches a
 reader until a person confirms it here. The server never applies what an app proposes, so an
 instruction hidden in a quote or a contributed statement that the app reads and follows can at
 most put a decision in front of a person, who sees it with its reason and the app that proposed it
@@ -519,7 +520,10 @@ most put a decision in front of a person, who sees it with its reason and the ap
   the call, is listed with its reason; the rest are stored as one `StagedReview` (proposer,
   connection, token and `clientName` as `McpToolCall` keeps them, created) with its
   `StagedReviewItem` rows (position, kind, item, action, the decision, a label of at most 300
-  characters). A batch waits until an Admin confirms or discards it, and an Admin stages as many
+  characters); a removal of published content may carry `takedown` true, a legal takedown that drops
+  every kept version of its pages when confirmed (audit `published.taken_down`), where an ordinary
+  removal takes only the item out of them (decision 0259). A batch waits until an Admin confirms or
+  discards it, and an Admin stages as many
   items a day as it likes; confirmation checks each item again (decision 0259).
 - **Asked for by a steward** (decision 0212). A craft steward's withdrawal of a component it did not
   propose (`open-work.md`, Withdrawn, replaced, borrowed and held) is stored the same way by

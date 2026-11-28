@@ -88,14 +88,16 @@ test("an answered fault is headed by its part and width, and a critique of fault
   expect(notesLine({ verdict: "Set well.", notes: [], drawing: [] })).toBe(NO_NOTES);
 });
 
+const markup = (text: string): string => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#x27;");
+
 test("the reviewer reads every answered fault under the critique, and none without them", () => {
   const shown = renderToStaticMarkup(createElement(AgentCritique, { critique: { ...CRITIQUE, drawing: DRAWING } }));
   expect(shown).toContain('data-testid="drawing-answers"');
-  expect(shown).toContain(DRAWING_TITLE);
+  expect(shown).toContain(markup(DRAWING_TITLE));
   for (const note of DRAWING) {
-    expect(shown).toContain(drawingHeading(note));
-    expect(shown).toContain(note.problem);
+    expect(shown).toContain(markup(drawingHeading(note)));
+    expect(shown).toContain(markup(note.problem));
   }
-  expect(shown).toContain("The fact table now wraps inside the column.");
+  expect(shown).toContain(markup("The fact table now wraps inside the column."));
   expect(renderToStaticMarkup(createElement(AgentCritique, { critique: CRITIQUE }))).not.toContain("drawing-answers");
 });
