@@ -81,7 +81,8 @@ never shown; pages show only the short quote and its citation.
 ## Licences
 
 - **A source's own licence** is recorded as the source states it. Any source may be quoted in
-  short verbatim quotes; its licence decides whether those quotes are shown to the public or kept
+  short verbatim quotes, and every reader sees them, attributed and linked out, as quotations for
+  research and education; its licence decides only whether the source's full text is kept public or
   for researchers. A licence declared open that the page itself contradicts is refused. The
   source tools mark each stated licence open or not by the very test the gates apply.
 - **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs an open licence that

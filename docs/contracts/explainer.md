@@ -71,7 +71,7 @@ Last reviewed: 2026-11-18.
 ## The document (`Explainer`)
 
 `Explainer {schemaVersion 1, answerId, question, understood, lede?, sections[ExplainerSection]
-(at least one), sources[SourceRef], followUps[] (at most 5), createdAt}`. `lede` is the
+(at least one), sources[SourceRef], followUps[] (at most 8), createdAt}`. `lede` is the
 `LedeBlock` below; an explainer stored before decision 0077 has none and still reads.
 
 A finished explainer is kept on its `Answer` row under `payload.explainer`
@@ -2049,8 +2049,9 @@ How today's events map:
   its depth's cap in the AI budget when one is set (`AI_ANSWER_CAP_USD`, `answerCapUsd` on
   `/settings/ai-budget`; decisions 0031 and 0089). For now no cap, ceiling or mark is set, for any
   role or depth (decision 0093): no answer is refused, cut short or degraded for spend, and every
-  call asks for its model's documented maximum output. An Expert answer researches with 24
-  queries and 48 documents, composes up to 16 sentences per section on Claude Opus 5.5 at high
+  call asks for its model's documented maximum output. A Basic answer researches with 6 queries and
+  16 documents and composes up to 12 sentences per section, a Detailed one 12, 32 and 16, and an
+  Expert one 48 queries and 96 documents, composes up to 24 sentences per section (decision 0260) on Claude Opus 5.5 at high
   effort and builds its add-on blocks on Claude Sonnet 5.5 (`providers/answer_routes.py`).
 - The understanding step (`docs/contracts/research.md`, decision 0031) sends `understood` and
   keeps the fields the question touches and the expert seats on `Answer.understanding`.

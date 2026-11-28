@@ -710,7 +710,7 @@ things more; a client on the 2025-11-25 handshake reaches everything above exact
   what is left waits on the Review page (`review-queue.md`, Confirmed in the person's client).
 - **Files** (`io.modelcontextprotocol/files`, the experimental extension, `api/mcp_files.py`), on
   while `MCP_FILE_UPLOADS_ENABLED` is true. To a client that declares `upload`, `tools/list` adds
-  `supply_source.file` (a PDF or text file, 20 MB), `give_pictures.files` (one photograph for each
+  `supply_source.file` (a PDF or text file, 100 MB, a scanned PDF read page by page), `give_pictures.files` (one photograph for each
   picture that sets `upload true`, in order, 10 MB each, with the call's `declaration` and
   `confirmation`) and `propose_dataset.file` (the CSV, `.xlsx` workbook or GeoJSON whose `sha256` the
   record gives, 5 MB); other clients see today's arguments. The first call checks everything the

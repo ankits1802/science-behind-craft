@@ -305,13 +305,13 @@ code's fingerprint in its stamp brings about. The schema version stays 1, as it 
 A field's facts that a reader can see (`retrieval.md`, A fact a reader can see) and that no published
 section or curated structure of the page cites are listed in the field's chapter until a
 section is written (`services/craft_page_unwritten.py`, decisions 0149 and 0158): after the field's
-written sentences and fact grid, or under the field's `h3` title when it has no section, up to twelve
-facts (`UNWRITTEN_PER_FIELD`, the strongest level first, then by text), each an `li` unit
+written sentences and fact grid, or under the field's `h3` title when it has no section, every such
+fact (the strongest level first, then by text; decision 0260), each an `li` unit
 `fact-<field>-<id>` whose text is the fact's statement, carrying its claim id and cited like every
 sentence (a closed page's quote is left out, as everywhere). The chapter is the one the field belongs
 to (`coverage_chapters.FIELD_CHAPTERS`, the map coverage and the landing read), whatever concept the
 fact is about. The renderer draws consecutive `li` units as one cited list (`CitedList`,
-`monograph-renderer.md`). The facts are the subject's own fact-level facts filed under the field
+`monograph-renderer.md`), twelve at rest and the rest behind a Show all button with `aria-expanded`. The facts are the subject's own fact-level facts filed under the field
 (`open_work_counts.owned_facts`, the facts coverage counts), so a field the coverage counts is never
 empty on the page. A field with only listed facts is carried as a section of version 0, so the
 document's version still sums its written sections. A fact is not listed while a section's sentence,
@@ -372,7 +372,7 @@ contribution brought (`origin`) are left out.
   again as a plate, unless it is the masthead photograph.
 - **Every claim the page shows**: a cited claim of the page that no section, no structure and no
   field's list (Facts no section cites, above) shows is added to the text of its discipline
-  (`with_page_claims`): a claim filed under no field, or one past its field's twelve. So the document
+  (`with_page_claims`): a claim filed under no field. So the document
   shows every cited claim the tabbed page showed, each once.
 
 ## Pages in other languages (decision 0117)

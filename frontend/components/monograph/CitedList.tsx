@@ -24,7 +24,7 @@ export function CitedList({ units, sources, refs }: CitedListProps) {
   const folds = refs.length > CITED_ITEMS_SHOWN;
   return (
     <div className="mt-4 mb-6">
-      <ul id={listId} className={CITED_LIST_CLASS}>
+      <ul id={folds ? listId : undefined} className={CITED_LIST_CLASS}>
         {shownRefs(refs, open).map((ref) => (
           <UnitView key={ref} unit={units[ref]} sources={sources} as="li" className={CITED_ITEM_CLASS} />
         ))}
