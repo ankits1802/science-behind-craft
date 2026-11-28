@@ -1,35 +1,44 @@
 # Sanganeri Hand Block Printing: state
 
-**Phase:** storyboard, in progress (2026-11-28). **Branch:** not yet claimed. The first nightly run claims `craft/Sanganeri-Hand-Block-Printing`.
+**Phase:** storyboard DONE (2026-11-28); research next. **Branch:** unclaimed. The first nightly run claims `craft/Sanganeri-Hand-Block-Printing` and starts at research.
+
+## The design
+
+[`storyboard.md`](storyboard.md) holds:
+- 15 chapters and 89 figures (78 bespoke and 11 site reading tools, against Ajrakh's 71);
+- 22 picture slots, each with its candidate, source and licence;
+- the wow list: tapai's white coming last, one bath making two colours, one river under five names, the flowers the printers never saw, and who pays for clean water.
+
+[`research-gaps.md`](research-gaps.md) holds 61 gaps and 6 colour records, against a target of 68 or more sources and about 350 citations.
+
+## Research, first
+
+1. **Repair what is held, before new research:**
+   - about 50 held facts lack a verbatim quote: add the quote through `propose_source`, or retract them;
+   - 15 rest on an internal draft note or on books held without page references;
+   - six works are stored twice or more, so 56 source records are about 46 works.
+2. **Fill the 61 gaps** in `research-gaps.md`, the wow figures' needs first. Tapai's mechanism (why the sun clears the loose stain and spares the red and black, and what cow dung does) is the most important one.
+3. **Masthead and cloth pictures.** No open picture of a Sanganeri print was found yet. Search the CC0 museums (the Met, Cooper Hewitt, the Rijksmuseum, LACMA) for Sanganer or Jaipur block prints. If none exists, the masthead is a designed figure of the cloth, not a stand-in photograph.
+
+## Decisions made so the run need not wait (lead, 2026-11-28)
+
+- **Colours:**
+  - a figure shows only colours that a held fact or colour record states;
+  - a colour no fact states is not drawn;
+  - green is drawn as yellow over indigo only if a source says so.
+- **The flowers map:** a world map on Natural Earth (public domain), already credited in the site's layers.
+- **The Jaipur climate charts:** this page gets its own bespoke climate figures. The shared Jaipur charts stay as they are, so Bagru and other Jaipur pages are unaffected.
+- **Field photographs as evidence:** they are pictures, not facts. A figure never cites a photograph for a measurement. Block sizes come from cited sources, or are not drawn.
 
 ## Held so far
 
-- **Facts.** About 74 sources' worth of published facts, with sections for POLICY, PHYSICS, GEOLOGY, CLIMATE, BOTANY, HEALTH, SOCIETY and CHEMISTRY, all from the MCP rounds of 2026-11-28. Read them with `get_page` parts brief and coverage. Fact `3ec568cd` ("carried no information") should be retracted.
-- **Field photographs.** 31 from Jaipur, June 2026 (`list_field_photos`), mostly carved blocks and materials on a measuring grid. Useful ones:
-  - `field-accef08b70a2`: two blocks;
-  - `field-3ab41fb6c745`: three blocks;
-  - `field-e786aec4ffd7`: harda, alum and gum;
-  - `field-7c1e6ed1d558`: four blocks;
-  - `field-6a480ff324c0`: a bag of harda powder;
-  - `field-ad9dad855d95`: twigs;
-  - `field-c09774b26473`: pomegranate rind.
-- **Climate.** Jaipur district (LGD 102) at `/api/map/districts/102`:
-  - monthly rainfall normals: July 211 mm, August 234 mm;
-  - monthly temperature normals: May 33.4 °C;
-  - rain 665 mm a year, rising 57 mm a decade (p 0.01);
-  - temperature 25.6 °C, rising 0.1 °C a decade (p 0.04).
-- **The rejected MCP page.** Layout v11 and its generated components are the generated page the owner rejected. Do not reuse its design. Its facts, research and data stand.
-
-## Next
-
-1. Finish `storyboard.md` and `research-gaps.md`. A run on 2026-11-28 is writing them to `.lead/data/sanganeri/`; copy them here when done.
-2. Research the gaps.
-3. Build the page by hand.
-4. Review it beside Ajrakh.
-5. Open the pull request for the owner.
+- Facts from the MCP rounds of 2026-11-28 (`get_page` brief and coverage). Fact `3ec568cd` ("carried no information") should be retracted.
+- 31 field photographs (`list_field_photos`).
+- Jaipur district climate at `/api/map/districts/102`.
+- The rejected MCP page (layout v11): do not reuse its design.
 
 ## Runs
 
 | Date | Machine or account | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|---|
-| 2026-11-28 | lead's session | storyboard (started) | | | MCP rounds before this were rejected |
+| 2026-11-28 | lead's session | storyboard | about 592,000 | 33 | 89 figures, 61 gaps |

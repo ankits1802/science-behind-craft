@@ -54,7 +54,7 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
       - stitch the chapters into `index.html`;
       - every figure is bespoke code over cited facts;
       - every sentence carries its citation as Ajrakh's do, its quote taken from `get_facts`, never typed by hand;
-      - pictures go in `img/` with their licence, author and source. Search widely: museum collections, Commons, Flickr and Openverse, the GI journal, reports. Field photographs sit beside these, never instead of them.
+      - pictures go in `img/` with their licence, author and source. Search widely, open licences only (public domain, CC0, CC BY or CC BY-SA, never NC): CC0 museum collections (the Met, Cooper Hewitt, the Rijksmuseum, LACMA), Commons, Flickr and Openverse, the GI journal, reports. Field photographs sit beside these, never instead of them.
    4. **Review: the AI reviews its own page; no person does.** Loop until it passes, up to four rounds this run:
       - Render the page and Ajrakh's page with `.claude/craft-memory/runner/review.mjs`, at 360 and 1440 px, light and dark, with reduced motion on and off. It also writes the hard gates: figure count, citations resolved, console errors, overflow and accessibility.
       - Every hard gate must pass.
