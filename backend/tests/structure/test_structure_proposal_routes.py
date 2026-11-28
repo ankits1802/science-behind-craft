@@ -92,7 +92,7 @@ def test_the_knowledge_api_takes_a_structure_proposal_with_its_status(
     assert response.status_code == status
     if status == 200:
         assert response.json()["proposalId"] == str(RESULT.proposal_id)
-    assert seen == ([] if role == "STUDENT" else ["CONTRIBUTION"])
+    assert seen == ([] if role == "VISITOR" else ["CONTRIBUTION"])
 
 
 def test_a_malformed_structure_proposal_never_reaches_the_service(monkeypatch: pytest.MonkeyPatch) -> None:

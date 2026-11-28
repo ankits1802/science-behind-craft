@@ -147,7 +147,7 @@ async def test_a_client_without_form_elicitation_stages_as_before_and_is_never_a
     ("scopes", "role", "said"),
     [
         (("read", "contribute"), "ADMIN", "review scope"),
-        (("read", "review"), "PROFESSOR", "Admin and Master Admin"),
+        (("read", "review"), "RESEARCHER", "Professor, Admin and Master Admin"),
     ],
 )
 async def test_a_person_without_the_review_scope_or_rank_never_gets_the_form(
