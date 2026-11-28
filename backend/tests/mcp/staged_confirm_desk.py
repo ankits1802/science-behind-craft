@@ -1,6 +1,6 @@
 import uuid
 from collections.abc import Sequence
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Any
 
 import pytest
@@ -107,10 +107,9 @@ class Desk:
             clientName=caller.client_name,
             status=self.status,
             createdAt=now,
-            expiresAt=now + timedelta(days=3),
         )
         self.items = [_item(place, decision) for place, decision in enumerate(asked)]
-        return Staged(batch=self.batch, items=list(self.items), today=len(asked))
+        return Staged(batch=self.batch, items=list(self.items))
 
     async def batch_items(self, session: Any, batch_id: uuid.UUID) -> list[StagedReviewItem]:
         return list(self.items) if batch_id == BATCH_ID else []
@@ -146,7 +145,6 @@ class Desk:
             client_name=batch.clientName,
             proposed_by="Admin Reviewer",
             created_at=batch.createdAt,
-            expires_at=batch.expiresAt,
             refresh=refresh,
             items=[_view(item) for item in self.items],
         )

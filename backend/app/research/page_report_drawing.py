@@ -1,7 +1,9 @@
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Sequence
 
+from .design_critique import DrawingAnswer, DrawingNote
 from .page_render import (
     CHECKED,
     FAILED,
@@ -19,7 +21,15 @@ from .page_render import (
 from .page_report import READY, PageReport, RuleCheck
 from .page_report_rules import EVIDENCE_MAX, FAIL, JUDGE, PASS, Verdict
 
-__all__ = ["DRAWING_RULE", "drawing_report", "problem_line", "with_drawing"]
+__all__ = [
+    "DRAWING_RULE",
+    "answer_line",
+    "drawing_notes",
+    "drawing_report",
+    "problem_line",
+    "unanswered_faults",
+    "with_drawing",
+]
 
 DRAWING_RULE = 28
 CHECKED_LINE = (
@@ -58,6 +68,24 @@ def drawing_report(outcome: RenderResult | RenderUnmade) -> DrawingReport:
 def problem_line(problem: DrawnProblem) -> str:
     label = WHOLE_PAGE if problem.label == PAGE_LABEL else problem.label
     return f"{problem.width} px, {label}: {problem.problem}"
+
+
+def answer_line(problem: DrawnProblem) -> str:
+    return f"{problem.label!r} at {problem.width} px: {problem.problem}"
+
+
+def unanswered_faults(faults: Sequence[DrawnProblem], answers: Sequence[DrawingAnswer]) -> list[DrawnProblem]:
+    answered = {answer.label for answer in answers}
+    return [fault for fault in faults if fault.label not in answered]
+
+
+def drawing_notes(faults: Sequence[DrawnProblem], answers: Sequence[DrawingAnswer]) -> list[DrawingNote]:
+    said = {answer.label: answer.answer for answer in answers}
+    return [
+        DrawingNote(width=fault.width, label=fault.label, problem=fault.problem, answer=said[fault.label])
+        for fault in faults
+        if fault.label in said
+    ]
 
 
 def with_drawing(report: PageReport, drawing: DrawingReport) -> PageReport:

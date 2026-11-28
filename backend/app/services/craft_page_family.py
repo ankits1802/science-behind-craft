@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any
 
-from sqlalchemy import select
+from sqlalchemy import and_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.data.craft_families import CraftKind, FamilyPlace, load_craft_families
@@ -23,7 +23,7 @@ from app.research.media_refs import MediaRef
 from . import knowledge_view
 from .claim_holds import unheld_by_id
 from .craft_claim_counts import craft_claim_counts
-from .curated_index import CuratedPage, stored_curated_page
+from .curated_index import CuratedPage, dossier_held, stored_curated_page
 from .media_ref_store import stored_media_refs
 from .piece_lookup import stored_pieces
 
@@ -180,7 +180,7 @@ async def family_relatives(session: AsyncSession, craft: Craft, *, mode: str) ->
     rows = (
         await session.execute(
             select(*columns, CuratedCraft.coverage)
-            .outerjoin(CuratedCraft, CuratedCraft.craftId == Craft.id)
+            .outerjoin(CuratedCraft, and_(CuratedCraft.craftId == Craft.id, dossier_held(CuratedCraft.page)))
             .where(Craft.subCategoryId == craft.subCategoryId, Craft.status == ACTIVE, Craft.id != craft.id)
         )
     ).all()

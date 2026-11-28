@@ -4,25 +4,19 @@ import { useCallback, useMemo, type ReactNode } from "react";
 
 import { DataTable, type DataRow } from "@/components/charts/DataTable";
 import { failureMessage, useRemote } from "@/components/hooks/useRemote";
-import { MapCanvas, type MapScene } from "@/components/map/MapCanvas";
+import { LAYER_LAYOUT, LayerMap, type LayerView } from "@/components/map/LayerMap";
 import { MapRetry } from "@/components/map/MapRetry";
 import { MapSourceLine } from "@/components/map/MapSourceLine";
-import { MarkControls } from "@/components/map/MarkControls";
 import { MineralSymbols } from "@/components/map/physical/MineralsLayer";
 import { MineralsSide, ReliefSide, RiversSide } from "@/components/map/physical/PhysicalSide";
 import { ReliefOver, ReliefUnder } from "@/components/map/physical/ReliefLayer";
 import { RiversOver, RiversUnder } from "@/components/map/physical/RiversLayer";
-import { PlaceMarkers, placeMapMarks } from "@/components/map/PlaceMarkers";
-import { useMarkFocus } from "@/components/map/useStateRanking";
 import { Figure } from "@/components/ui/Figure";
 import { Skeleton } from "@/components/ui/Skeleton";
 import type { PlaceMarker } from "@/lib/mapFamilies";
 import { loadPhysical, mineralFinding, mineralSites, physicalLayer, type MineralsFile, type PhysicalFiles, type PhysicalLayerId, type ReliefFile, type RiversFile } from "@/lib/mapPhysical";
 
-const PLACE_MARKS_LABEL = "Craft places on the map";
-const LAYOUT = "grid gap-8 lg:grid-cols-[minmax(0,6.6fr)_minmax(0,4.4fr)] lg:items-start lg:gap-12";
-
-type Drawn = { under: ReactNode; over: (scene: MapScene) => ReactNode; side: ReactNode; dek: string; table: { rows: DataRow[]; node: ReactNode } };
+type Drawn = LayerView & { side: ReactNode; table: { rows: DataRow[]; node: ReactNode } };
 
 export const PHYSICAL_DEKS: Record<"relief" | "rivers", string> = {
   relief: "Elevation in bands at 100, 300, 600, 1,000, 2,000 and 4,000 m over shaded relief, with the main ranges and the highest named summits.",
@@ -61,33 +55,14 @@ function drawn(id: PhysicalLayerId, file: PhysicalFiles[PhysicalLayerId]): Drawn
   return mineralsDrawn(file as MineralsFile);
 }
 
-function PhysicalMap({ id, view, markers }: { id: PhysicalLayerId; view: Drawn; markers: readonly PlaceMarker[] }) {
-  const focus = useMarkFocus();
-  const title = physicalLayer(id).title;
-  return (
-    <MapCanvas
-      title={title}
-      description={markers.length ? `${view.dek} Craft places are marked as discs.` : view.dek}
-      under={view.under}
-      over={(scene) => (
-        <>
-          {view.over(scene)}
-          <PlaceMarkers markers={markers} scene={scene} active={focus.active} />
-        </>
-      )}
-      controls={(scene) => (markers.length ? <MarkControls marks={placeMapMarks(markers, scene.scale)} scene={scene} focus={focus} label={PLACE_MARKS_LABEL} /> : null)}
-    />
-  );
-}
-
 export function PhysicalLayerFigure({ id, markers, caption, controls }: { id: PhysicalLayerId; markers: readonly PlaceMarker[]; caption: string | null; controls?: ReactNode }) {
   const load = useCallback(() => loadPhysical(id), [id]);
   const file = useRemote(load);
   const view = useMemo(() => (file.data ? drawn(id, file.data) : null), [id, file.data]);
   return (
     <Figure number={1} kind="map" id="map-figure" title={physicalLayer(id).title} dek={view?.dek} source={<MapSourceLine caption={caption} counts={false} />} table={view?.table.node} valueCount={view?.table.rows.length}>
-      <div className={LAYOUT} data-testid="physical-layer" data-layer={id}>
-        <div className="min-w-0">{view ? <PhysicalMap id={id} view={view} markers={markers} /> : <Skeleton shape="chart" label="Drawing the layer" />}</div>
+      <div className={LAYER_LAYOUT} data-testid="physical-layer" data-layer={id}>
+        <div className="min-w-0">{view ? <LayerMap title={physicalLayer(id).title} view={view} markers={markers} /> : <Skeleton shape="chart" label="Drawing the layer" />}</div>
         <div className="grid content-start gap-[18px]">
           {controls}
           {file.failure ? <MapRetry message={failureMessage(file.failure, "This layer could not be drawn. Try again in a moment.")} onRetry={file.retry} /> : view?.side}

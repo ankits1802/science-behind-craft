@@ -2,7 +2,7 @@ import { apiFetch } from "@/lib/api";
 import { INSTANT, UUID } from "@/lib/answerShapes";
 import { pageScopeShape, type PageScope } from "@/lib/pageProposalContract";
 import { REASON_MAX } from "@/lib/reviewQueueContract";
-import { anything, count, dictionary, integer, knownOnly, list, nullable, object, oneOf, optional, parseShape, text, type Shape } from "@/lib/shape";
+import { anything, boolean, count, dictionary, integer, knownOnly, list, nullable, object, oneOf, optional, parseShape, text, type Shape } from "@/lib/shape";
 
 export const STAGED_PATH = "/review-queue/staged";
 export const STAGED_KINDS = ["FACTS", "COMPONENTS", "LAYOUTS", "STRUCTURE", "READINGS", "LAYERS", "STAGES", "PICTURE_CHECKS", "SECTIONS", "SOURCES", "SOURCES_DIFFER", "IMAGES", "PAGES"] as const;
@@ -21,7 +21,7 @@ export const SOURCE_KINDS = [
   "OTHER",
   "MEDIA"
 ] as const;
-export const BATCH_STATUSES = ["OPEN", "CONFIRMED", "DISCARDED", "EXPIRED"] as const;
+export const BATCH_STATUSES = ["OPEN", "CONFIRMED", "DISCARDED"] as const;
 export const ITEM_STATES = ["STAGED", "APPLIED", "REFUSED", "SKIPPED"] as const;
 export const STAGED_REASON_MIN = 12;
 export const STAGED_REASON_MAX = REASON_MAX;
@@ -58,7 +58,7 @@ export type StagedChoice = {
 export type StagedEdit = { fields: Record<string, unknown>; before?: Record<string, unknown> };
 export type FieldChange = { field: string; before: string | null; after: string | null };
 
-export type StagedDecision = StagedChoice & { kind: StagedKind; id: string; entry?: string; edit?: StagedEdit; page?: PageScope };
+export type StagedDecision = StagedChoice & { kind: StagedKind; id: string; entry?: string; edit?: StagedEdit; page?: PageScope; takedown?: boolean };
 export type ConfirmedItem = StagedChoice & { id: string };
 export type StagedConfirmation = { items: ConfirmedItem[] };
 
@@ -79,7 +79,6 @@ export type StagedBatchView = {
   clientName: string;
   proposedBy: string | null;
   createdAt: string;
-  expiresAt: string;
   decidedBy: string | null;
   decidedAt: string | null;
   refresh: string | null;
@@ -115,7 +114,8 @@ const decisionShape: Shape<StagedDecision> = object<StagedDecision>({
   source: nullable(sourceFixShape),
   entry: optional(text),
   edit: optional(editShape),
-  page: optional(pageScopeShape)
+  page: optional(pageScopeShape),
+  takedown: optional(boolean)
 });
 
 const itemShape: Shape<StagedItemView> = object<StagedItemView>({
@@ -153,7 +153,6 @@ export const stagedBatchShape: Shape<StagedBatchView> = object<StagedBatchView>(
   clientName: text,
   proposedBy: nullable(text),
   createdAt: INSTANT,
-  expiresAt: INSTANT,
   decidedBy: nullable(text),
   decidedAt: nullable(INSTANT),
   refresh: nullable(text),

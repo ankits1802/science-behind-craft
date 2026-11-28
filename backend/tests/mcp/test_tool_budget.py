@@ -42,7 +42,7 @@ GROUPED = {
     "pictures": {"give_pictures", "check_pictures", "list_field_photos"},
 }
 READ_BY_CLIENTS = {"find_crafts", "get_page", "get_facts", "list_components", "ask", "preview_page"}
-DELIVERED_KINDS = 25
+DELIVERED_KINDS = 28
 
 
 def size(value: Any) -> int:

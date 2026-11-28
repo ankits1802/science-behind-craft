@@ -10,7 +10,7 @@ from starlette.requests import HTTPConnection
 
 from app.core.allowances import Taken, give_back, take, take_sliding
 from app.core.config import get_settings
-from app.core.roles import ADMIN, has_rank
+from app.core.roles import contributes_uncapped
 
 CAMPUS_PAGE_VIEWS_PER_WINDOW = 30
 COUNTED_READS_PER_PAGE_VIEW = 30
@@ -38,7 +38,6 @@ IMAGE_UPLOADS = "pictures"
 STRUCTURE_PROPOSALS = "structure"
 PAGE_PROPOSALS = "pages"
 PAGE_PREVIEWS = "previews"
-PICTURE_CHECKS = "picture checks"
 SITE_GAPS = "site gaps"
 FACT_PROPOSALS_PER_WINDOW = 30
 COMPONENT_PROPOSALS_PER_WINDOW = 10
@@ -47,7 +46,6 @@ IMAGE_UPLOADS_PER_WINDOW = 20
 STRUCTURE_PROPOSALS_PER_WINDOW = 20
 PAGE_PROPOSALS_PER_WINDOW = 10
 PAGE_PREVIEWS_PER_WINDOW = 30
-PICTURE_CHECKS_PER_WINDOW = 60
 SITE_GAPS_PER_WINDOW = 20
 PROPOSAL_LIMITS: Mapping[str, int] = MappingProxyType(
     {
@@ -58,7 +56,6 @@ PROPOSAL_LIMITS: Mapping[str, int] = MappingProxyType(
         STRUCTURE_PROPOSALS: STRUCTURE_PROPOSALS_PER_WINDOW,
         PAGE_PROPOSALS: PAGE_PROPOSALS_PER_WINDOW,
         PAGE_PREVIEWS: PAGE_PREVIEWS_PER_WINDOW,
-        PICTURE_CHECKS: PICTURE_CHECKS_PER_WINDOW,
         SITE_GAPS: SITE_GAPS_PER_WINDOW,
     }
 )
@@ -220,7 +217,7 @@ async def proposal_attempt(
 async def proposal_slots(
     kind: str, user: Any, wanted: int, *, limit: int | None = None, now: datetime | None = None
 ) -> Taken:
-    if has_rank(user, ADMIN):
+    if contributes_uncapped(user):
         return Taken(granted=wanted)
     allowed = PROPOSAL_LIMITS[kind] if limit is None else limit
     return await take(str(user.id), kind, wanted, allowed, now=now)

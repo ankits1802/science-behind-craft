@@ -1,9 +1,11 @@
 from __future__ import annotations
 
 from datetime import datetime
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import Field
+
+from app.core.roles import contributes_uncapped
 
 from .base import ContractModel
 from .crafts import SLUG_MAX_CHARS
@@ -15,6 +17,7 @@ __all__ = [
     "MyCrafts",
     "StewardPackage",
     "Stewardship",
+    "steward_crafts_max",
 ]
 
 STEWARDSHIP_SCHEMA_VERSION = 1
@@ -35,7 +38,7 @@ class MyCrafts(ContractModel):
     schema_version: Literal[1] = STEWARDSHIP_SCHEMA_VERSION
     crafts: list[StewardPackage]
     adopted: int = Field(ge=0)
-    adopted_max: int = Field(ge=1)
+    adopted_max: int | None = Field(default=None, ge=1)
     message: str
 
 
@@ -44,3 +47,7 @@ class Stewardship(ContractModel):
     craft_slug: str = Field(min_length=1, max_length=SLUG_MAX_CHARS)
     adopted: bool
     message: str
+
+
+def steward_crafts_max(user_or_role: Any) -> int | None:
+    return None if contributes_uncapped(user_or_role) else STEWARD_CRAFTS_MAX

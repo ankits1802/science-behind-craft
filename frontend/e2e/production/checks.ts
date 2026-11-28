@@ -40,7 +40,7 @@ export const GAP_COPY_PATTERNS: readonly RegExp[] = [
 export type NavExpectation = { bar: string[]; account: string[]; menu: string[]; depths: string[] };
 
 const LEARNER_BAR = ["Ask", "Crafts", "Map", "Saved"];
-const RESEARCHER_TOOLS = ["Give a picture", "Propose knowledge"];
+const CONTRIBUTOR_TOOLS = ["Lessons", "Give a picture", "Propose knowledge"];
 const ACCOUNT_LINKS = ["Connect your AI", "Settings"];
 const EVERY_DEPTH = ["Basic", "Detailed", "Expert"];
 
@@ -48,8 +48,8 @@ export const READING_NAV_LABEL = "Reading";
 export const READING_BAR = ["Atlas", "Map", "Categories", "Compare"];
 
 export const NAV_BY_ROLE: Partial<Record<UserRole, NavExpectation>> = {
-  STUDENT: { bar: LEARNER_BAR, account: ACCOUNT_LINKS, menu: [...LEARNER_BAR, ...ACCOUNT_LINKS], depths: EVERY_DEPTH },
-  RESEARCHER: { bar: LEARNER_BAR, account: [...RESEARCHER_TOOLS, ...ACCOUNT_LINKS], menu: [...LEARNER_BAR, ...RESEARCHER_TOOLS, ...ACCOUNT_LINKS], depths: EVERY_DEPTH }
+  STUDENT: { bar: LEARNER_BAR, account: [...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], menu: [...LEARNER_BAR, ...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], depths: EVERY_DEPTH },
+  RESEARCHER: { bar: LEARNER_BAR, account: [...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], menu: [...LEARNER_BAR, ...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], depths: EVERY_DEPTH }
 };
 
 export function navExpectation(role: UserRole): NavExpectation | null {

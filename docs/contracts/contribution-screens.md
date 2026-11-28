@@ -34,7 +34,7 @@ The diagram follows a fact; a component waits, then is `APPROVED`, `REJECTED` or
 
 | Action | Capability | Roles |
 |---|---|---|
-| Read the form, accept the terms, search the library, propose, list own, withdraw | `PROPOSE_KNOWLEDGE` | Researcher and above |
+| Read the form, accept the terms, search the library, propose, list own, withdraw | `PROPOSE_KNOWLEDGE` | every role |
 
 Who proposed what is kept privately (`Claim.createdById`, `ComponentProposal.proposerId`) and is
 shown only to the proposer, on their own list.

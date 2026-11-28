@@ -55,8 +55,8 @@ RULE_FIXES: Mapping[int, str] = MappingProxyType(
             "(kit-stylesheet/1)"
         ),
         28: (
-            "edit_draft: remove the component the drawing names and add it back fixed as its problem says; "
-            "a toggle its lab draws is checked inside the lab"
+            "edit_draft: remove the component the drawing names and add it back fixed as its problem says, "
+            "or answer it in propose_page's drawing_answers; a toggle its lab draws is checked inside the lab"
         ),
     }
 )

@@ -30,7 +30,7 @@ PREVIEW = (
     "figure a chapter's story still needs and preview again."
 )
 SUBMITTED = (
-    "Follow each part with get_proposal or my_work; the draft stays readable until it expires. Then open the "
+    "Follow each part with get_proposal or my_work; the draft stays readable. Then open the "
     "next draft for the same page with edit_draft and go on until the page tells its story whole "
     "(playbook/1, step 10)."
 )
@@ -40,8 +40,9 @@ REVIEWED = (
     "would fix (chapter, where, problem, fix) and a verdict, fix what you found, designing the figure a "
     "chapter's story still needs (playbook/1, step 9; cookbook/1), and preview again with your notes as "
     "critique; a client that cannot see the pictures adds read_pictures for the server's read. When no rule "
-    "fails and every field is dense with its figures, propose_page with the same draft_id or bundle: your "
-    "latest critique goes to the reviewer with the layout."
+    "fails, or each drawing fault left (rule 28) has your answer, and every field is dense with its figures, "
+    "propose_page with the same draft_id or bundle and those answers as drawing_answers: your latest critique "
+    "and the answers go to the reviewer with the layout."
 )
 READ_NEXT = (
     "Next, building this page (playbook/1): read its brief (get_page, parts brief), its story and every fact "
@@ -62,9 +63,8 @@ CONFIRM = (
 )
 FIX_FIRST = "Fix each refused part (its message says how) and propose the page again; nothing was held."
 EDIT_DESCRIPTION = (
-    "Builds one craft, family or category page in a private draft over many calls, kept for this account for "
-    "14 days after its last change (one open draft a page, ten at once, 4 MB each). With the page as subject, "
-    "an edit opens the page's draft when it has none, and an edit with nothing to change returns it whole; a "
+    "Builds one craft, family or category page in a private draft over many calls, kept for this account until "
+    "it is proposed (one open draft a page). With the page as subject, an edit opens the page's draft when it has none, and an edit with nothing to change returns it whole; a "
     "draft_id reads one, a submitted one with its outcome too. add takes facts, structure items, finished "
     "components and dataset figures ({proposal, cites}, cites naming the draft's facts as fact:0 and on), the "
     "layout, pictures, supplied sources, withdrawals ({label, reason}: this account's registered "
@@ -74,10 +74,9 @@ EDIT_DESCRIPTION = (
     "component borrowed from another page whose units cite facts this page does not hold is refused, naming "
     "them, unless it is a shared/ figure that applies to the craft and cites facts shown to readers; remove takes parts by kind and index (removing a fact renumbers the later ones wherever "
     "they are named; a fact still named is kept); lists sets the page's mechanisms, ambiguous terms and "
-    "signature fact, which the preview checks. Each part is checked for its shape and the draft for its limits, "
-    "room for a whole page (200 facts, 100 structure items, 100 components, 40 pictures, 40 supplied sources, "
-    "100 withdrawals, a section for each of the 16 fields), an add taking up to 20 facts, 20 structure items, 10 components and 10 pictures a call, "
-    "as does a bundle sent whole; nothing in a draft is proposed until the draft itself is. Components added "
+    "signature fact, which the preview checks. Each part is checked for its shape, and the draft, like a bundle "
+    "sent whole, holds as many parts as its 4 MB of JSON hold (a section for each of the 16 fields), any number "
+    "a call; nothing in a draft is proposed until the draft itself is. Components added "
     "to a draft that holds none go in at once, answered with KalaVigyan's design pages unless the call "
     "carries the read_token those pages return."
 )
@@ -128,10 +127,14 @@ PROPOSE_DESCRIPTION = (
     "another page (a SUBJECT_LINK, or a library label in the layout) whose units cite facts this page does not "
     "hold is refused, unless it is a shared/ figure that applies to the craft and cites facts shown to "
     "readers. From an account whose proposals publish at once, a draft or a bundle of several parts is "
-    "held, nothing proposed, until the person signed in to it presses Confirm once on the reply's confirm_url. "
+    "held, nothing proposed, until the person signed in to it presses Confirm once on the reply's confirm_url; "
+    "a Master Admin's runs at once unless they turned that off in their settings. "
     "Each part counts against its kind's hour, sized for one whole page (a withdrawal as a component, a "
     "section as a structure item), and a "
-    "draft or a bundle of several parts also against the page bundles. While the page's latest preview fails "
-    "its drawing checks (rule 28), the page is refused, naming them, until a preview no longer does. A draft "
+    "draft or a bundle of several parts also against the page bundles. A drawing fault the page's latest "
+    "preview names (rule 28) never refuses the page: drawing_answers [{label, answer}] holds one answer for "
+    "each drawn part it names, saying what changed or why it stands, or the part is fixed and previewed again; "
+    "until each has an answer the reply lists the ones left, and the faults go with their answers to the "
+    "reviewer. A draft "
     "holds 10 components, so a full page is proposed in rounds."
 )

@@ -16,6 +16,7 @@ from app.research.review_labels import cut_label
 from app.research.review_queue import COMPONENTS, FACTS, IMAGES, LAYERS, LAYOUTS, READINGS, STAGES, STRUCTURE
 from app.research.staged_reviews import EDIT, REMOVE, SOURCES, StagedDecision
 
+from . import audit
 from .published_components import PUBLISHED_COMPONENTS
 from .published_facts import PUBLISHED_FACTS
 from .published_kinds import Carried, PublishedKind, PublishedLine, PublishedQuery, PublishedRef, ref_of
@@ -27,7 +28,7 @@ from .published_sources import PUBLISHED_SOURCES
 from .published_stages import PUBLISHED_STAGES
 from .published_structure import PUBLISHED_STRUCTURE
 from .review_queue_errors import NotYourQueue
-from .stored_document_versions import drop_kept_versions
+from .stored_document_versions import drop_kept_versions, redact_kept_versions
 
 __all__ = [
     "PUBLISHED_KINDS",
@@ -43,6 +44,8 @@ __all__ = [
 
 NOT_AN_ADMIN = "Changing published content is for Admins and Master Admins."
 VERBS = MappingProxyType({REMOVE: "Remove", EDIT: "Edit"})
+TAKE_DOWN = "Take down"
+TAKEDOWN_ACTION = "published.taken_down"
 LISTED_ELSEWHERE = MappingProxyType(
     {
         FACTS: "get_facts lists a page's facts with their ids; open one here by its id.",
@@ -70,7 +73,8 @@ async def published_label(session: AsyncSession, decision: StagedDecision) -> st
     name = await PUBLISHED_KINDS[decision.kind].name(session, ref_of(decision))
     if name is None:
         return None
-    return cut_label(f"{VERBS[decision.action]} {name}{_scope(decision)}")
+    verb = TAKE_DOWN if decision.takedown else VERBS[decision.action]
+    return cut_label(f"{verb} {name}{_scope(decision)}")
 
 
 def _scope(decision: StagedDecision) -> str:
@@ -105,8 +109,30 @@ async def carry_out(
     if not can(reviewer, Capability.REVIEW_CONTRIBUTIONS):
         raise NotYourQueue(NOT_AN_ADMIN)
     carried = await PUBLISHED_KINDS[decision.kind].actions[decision.action](session, decision, reviewer, now)
-    await drop_kept_versions(session, carried.reached, now=now, marks=carried.marks)
+    if decision.takedown:
+        await _taken_down(session, decision, reviewer, carried, now=now)
+    else:
+        await redact_kept_versions(session, carried.reached, marks=carried.marks)
     return carried
+
+
+async def _taken_down(
+    session: AsyncSession, decision: StagedDecision, reviewer: User, carried: Carried, *, now: datetime
+) -> None:
+    await drop_kept_versions(session, carried.reached, now=now, marks=carried.marks)
+    reached = carried.reached
+    await audit.record(
+        session,
+        action=TAKEDOWN_ACTION,
+        actor=reviewer,
+        target_type=decision.kind,
+        target_id=decision.id,
+        detail={
+            "crafts": list(reached.crafts),
+            "categories": list(reached.categories),
+            "reason": decision.reason,
+        },
+    )
 
 
 async def published_lines(session: AsyncSession, query: PublishedQuery) -> list[PublishedLine]:

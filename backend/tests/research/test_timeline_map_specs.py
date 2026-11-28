@@ -57,11 +57,12 @@ def route_map(
 
 
 def test_the_timeline_map_is_delivered_in_its_declared_form_only() -> None:
-    assert "timeline_map" in CONTRIBUTABLE_KINDS and len(CONTRIBUTABLE_KINDS) == 25
+    assert "timeline_map" in CONTRIBUTABLE_KINDS and len(CONTRIBUTABLE_KINDS) == 28
     assert DECLARED_ONLY_KINDS == ("timeline_map",) and AUTHORED_SCRIPT_KINDS == ("model_explainer",)
     assert not_contributable("timeline_map") is None
     assert not_contributable("model_explainer") == (
-        "a model_explainer runs an authored page's own script; deliver a drawing or a diagram instead"
+        "a model_explainer lays its own stylesheet into the reader's page, outside the sandbox; deliver a "
+        "coded_figure, whose code runs in the sandboxed frame with the page's tokens, its cited values and a still"
     )
     assert DELIVERED_FORMS["timeline_map"] is DeclaredTimelineMapSpec
 

@@ -305,11 +305,11 @@ and the note: the reading stands as its source states it, and the process view s
 its `OUTSIDE` status. Reject records `REJECTED` with the reason: the reading misreads its source, and
 the process view, the field coverage and the craft page leave it out (`models.science.shown_reading`);
 the row stays, so a re-run seed does not bring it back. A reviewer never decides a reading of a
-fact they wrote (403). Audit `review.reading_<approved|rejected>` with what it stated.
+fact they wrote (403), but a Master Admin may (decision 0259). Audit `review.reading_<approved|rejected>` with what it stated.
 
 **Map layer proposals** (`review_queue_layers.py`): approve records `APPROVED` with the reviewer,
-the time and the note: the layer is fit to ship, and an engineer adds it to `tools/maplayers` from
-the stored file and its record; nothing is drawn by the decision. Reject records `REJECTED` with
+the time and the note, and approval draws it at once on the site's map from the stored file
+(`GET /api/map/contributed-layers`, `services/map_layer_served.py`; decision 0259). Reject records `REJECTED` with
 the reason, and the layer stays private. Audit `review.layer_<approved|rejected>` with the dataset.
 No page is refreshed.
 
@@ -390,7 +390,8 @@ preview (`services/page_proposal_drawings.py`); a preview owned by an account th
 may show a waiting picture another account gave (`page_preview_pictures.shown_picture_file`).
 
 Routes (`api/routes/page_proposal_reviews.py`), for Admins and Master Admins (`REVIEW_CONTRIBUTIONS`;
-403 otherwise and for one's own proposal, 404 for an unknown one):
+403 otherwise and for one's own proposal but a Master Admin's, who lists and decides their own
+(`core/roles.decides_own`, decision 0259), 404 for an unknown one):
 
 | Route | Answer |
 |---|---|
@@ -423,8 +424,9 @@ reviewed by Admins and Master Admins. Nothing is shown that the routes would ref
 
 ## Staged over MCP
 
-An Admin's or Master Admin's AI client, signed in with the `review` scope (`mcp-oauth.md`, Scopes
-and roles), reads the queue and stages decisions; nothing it stages changes a record or reaches a
+An Admin's, Master Admin's or Professor's AI client, signed in with the `review` scope
+(`mcp-oauth.md`, Scopes and roles), reads the queue and stages decisions, a Professor's for the kinds
+a Professor reviews and confirmed by that Professor in their client or by an Admin (decision 0259); nothing it stages changes a record or reaches a
 reader until a person confirms it here. The server never applies what an app proposes, so an
 instruction hidden in a quote or a contributed statement that the app reads and follows can at
 most put a decision in front of a person, who sees it with its reason and the app that proposed it
@@ -516,10 +518,13 @@ most put a decision in front of a person, who sees it with its reason and the ap
   savepoint that is rolled back (`staged_review_apply.dry_run`); a source correction and a cleared
   mark are run the same way. A decision refused, or one naming an item already decided earlier in
   the call, is listed with its reason; the rest are stored as one `StagedReview` (proposer,
-  connection, token and `clientName` as `McpToolCall` keeps them, created, expires three days
-  later) with its `StagedReviewItem` rows (position, kind, item, action, the decision, a label of at
-  most 300 characters). An Admin stages at most 100 items an India day
-  (`research/staged_reviews.day_allowance_problem`); a call that would pass it is refused whole.
+  connection, token and `clientName` as `McpToolCall` keeps them, created) with its
+  `StagedReviewItem` rows (position, kind, item, action, the decision, a label of at most 300
+  characters); a removal of published content may carry `takedown` true, a legal takedown that drops
+  every kept version of its pages when confirmed (audit `published.taken_down`), where an ordinary
+  removal takes only the item out of them (decision 0259). A batch waits until an Admin confirms or
+  discards it, and an Admin stages as many
+  items a day as it likes; confirmation checks each item again (decision 0259).
 - **Asked for by a steward** (decision 0212). A craft steward's withdrawal of a component it did not
   propose (`open-work.md`, Withdrawn, replaced, borrowed and held) is stored the same way by
   `staged_reviews.stage_request`, one `COMPONENTS remove` a batch, with the steward as proposer, no
@@ -527,9 +532,9 @@ most put a decision in front of a person, who sees it with its reason and the ap
   not dry-run when stored, since the steward may not remove it, and is refused while the same change
   already waits in an open batch; the Admin who confirms it runs it, as every confirmation does.
 - **`GET /api/review-queue/staged`** (Admins, `REVIEW_CONTRIBUTIONS`) answers `StagedBatchList
-  {schemaVersion 1, batches[{id, status, clientName, proposedBy, createdAt, expiresAt, decidedBy,
+  {schemaVersion 1, batches[{id, status, clientName, proposedBy, createdAt, decidedBy,
   decidedAt, refresh, items[{id, position, label, decision, state, applied, outcome}]}]}`, the open
-  batches that have not expired, newest first, at most 20; golden `shared/review.staged.golden.json`.
+  batches, newest first, at most 20; golden `shared/review.staged.golden.json`.
 - **`POST /api/review-queue/staged/{batchId}/confirm`** `{items[{id, action, reason, craft?,
   family?, source?}]}` (1 to 20) confirms the batch in one request, by any Admin: an item not sent
   is `SKIPPED`; each item sent is the staged decision as the person left it (its kind and target
@@ -541,7 +546,7 @@ most put a decision in front of a person, who sees it with its reason and the ap
   `review.staged_applied {batch, client, proposedBy, action, changed}`. After the commit the pages
   of the crafts, families and categories its items touched are refreshed at once through the page
   refresh (`nightly-upkeep.md`, Refresh pages now: a `NAMED` job), or, while another refresh runs, sent to the site
-  directly as a single decision's are; `refresh` says which. A batch expired, confirmed or discarded
+  directly as a single decision's are; `refresh` says which. A batch confirmed or discarded
   is 409.
 - **`POST /api/review-queue/staged/{batchId}/discard`** closes a batch unapplied
   (`review.staged_discarded`).

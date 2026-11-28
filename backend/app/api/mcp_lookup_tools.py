@@ -52,7 +52,7 @@ SEARCH_DESCRIPTION = (
     "one, and its DOI or address; paid routes (Brave, Elsevier) run only within the account's paid searches. "
     "Each picture has a licence KalaVigyan accepts, its author, credit line, size and the Commons widths the "
     "site draws; KalaVigyan's team places such pictures, credited, and they are never given as one's own. A "
-    "pictures search is open to anyone; the rest needs an account of Researcher or above. Each kind of search "
+    "pictures search is open to anyone; the rest needs a signed-in account. Each kind of search "
     "counts once against the account's source searches."
 )
 READ_DESCRIPTION = (
@@ -66,8 +66,8 @@ READ_DESCRIPTION = (
     "the text it supplied. quotes runs the gate's matcher on each without proposing: passed or failed with "
     "the gate's reasons, where it stands, or the nearest passage and the share of its words it holds. archive "
     "has the Wayback Machine's Save Page Now (https://web.archive.org/save) save the page (up to two minutes). "
-    "With quotes or archive the text comes back only when around or start is named. Needs an account of "
-    "Researcher or above; the text and each quote count as source reads, an archive as a source archive."
+    "With quotes or archive the text comes back only when around or start is named. Needs a signed-in "
+    "account; the text and each quote count as source reads, an archive as a source archive."
 )
 LOOKUP_DESCRIPTION = (
     "Looks up a compound in PubChem as KalaVigyan's science engine does: its record (CID, formula, molecular "

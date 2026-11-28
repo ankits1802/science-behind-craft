@@ -14,6 +14,7 @@ from .base import ContractModel
 from .coded_figure_code import CODED_FIGURE
 from .coded_figure_still import served_still
 from .component_specs import checked_spec, not_contributable, withheld_form
+from .component_specs_authored_delivery import authored_kind_problems
 from .component_specs_general import (
     GENERAL_CHART,
     GENERAL_MAP_LAYER,
@@ -193,6 +194,7 @@ def _value_problems(kind: str, spec: Any, units: Mapping[str, DeliveredUnit]) ->
     return (
         kit_scene_label_problems(spec, cited)
         + map_layer_problems(spec, texts, cited)
+        + authored_kind_problems(spec, texts, cited)
         + [
             f"the value {value:g} is not stated by its unit {ref}"
             for value, ref in _stated_values(kind, spec)

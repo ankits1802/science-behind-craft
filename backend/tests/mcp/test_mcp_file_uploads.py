@@ -124,7 +124,7 @@ async def test_a_client_with_the_extension_is_offered_a_file_argument_on_the_thr
             ".xlsx",
             ".geojson",
         ],
-        "maxSize": 5 * 1024 * 1024,
+        "maxSize": 20 * 1024 * 1024,
     }
     assert {name for name, tool in TOOLS.items() if tool.files is not None} == {
         "supply_source",

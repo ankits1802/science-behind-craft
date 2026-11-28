@@ -9,6 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput, Refused
+from app.core.roles import decides_own
 from app.models import Craft, CraftCategory, LayoutProposal, User
 from app.research.crafts import CraftRef
 from app.research.layout_proposals import LayoutReview, LayoutSubject, layout_changes
@@ -84,7 +85,7 @@ async def _pending(session: AsyncSession, proposal_id: uuid.UUID, reviewer: User
     row = await session.get(LayoutProposal, proposal_id, with_for_update=True)
     if row is None:
         raise UnknownItem(f"No layout proposal has the id {proposal_id}.")
-    if row.proposerId == reviewer.id:
+    if row.proposerId == reviewer.id and not decides_own(reviewer):
         raise OwnItem("A reviewer does not decide their own proposal.")
     if row.status != PENDING:
         raise DecisionConflict(f"This proposal is {row.status.lower()} already. Reload the queue.")

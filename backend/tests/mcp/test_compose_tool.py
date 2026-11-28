@@ -91,8 +91,8 @@ async def test_a_craft_without_a_curated_page_composes_nothing_and_is_told_what_
 
 
 async def test_only_a_contributor_composes_and_at_most_one_key_narrows_it() -> None:
-    with pytest.raises(InvalidInput, match="Researcher or above"):
-        await composed({"craft": SLUG, "kind": "dip_player"}, role="STUDENT")
+    with pytest.raises(InvalidInput, match="needs a signed-in account"):
+        await composed({"craft": SLUG, "kind": "dip_player"}, role="VISITOR")
     with pytest.raises(ValueError, match="at most one"):
         ComposeComponent.model_validate(
             {"craft": SLUG, "kind": "dip_player", "about": {"stage": "S01", "material": "M01"}}

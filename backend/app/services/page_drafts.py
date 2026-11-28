@@ -1,20 +1,16 @@
 from __future__ import annotations
 
-import json
 import uuid
 from collections.abc import Callable
 from datetime import datetime
 
 from pydantic import ValidationError
-from sqlalchemy import delete, func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
 from app.models import PageDraft, SuppliedSource, User
 from app.research.page_drafts import (
-    DRAFT_BYTES_MAX,
-    DRAFT_LIFETIME,
-    DRAFTS_OPEN_MAX,
     OPEN,
     SUBMITTED,
     DraftAddition,
@@ -27,7 +23,14 @@ from app.research.page_drafts import (
     with_added,
     without,
 )
-from app.research.page_proposals import PageBundle, PagePreviewResult, PageProposalResult, PageSubject
+from app.research.page_proposals import (
+    PageBundle,
+    PagePreviewResult,
+    PageProposalResult,
+    PageSubject,
+    oversized_problem,
+    parts_bytes,
+)
 from app.research.page_report import PageReport
 
 from .borrowed_placements import borrowed_problem, linked_labels, placed_labels
@@ -51,12 +54,6 @@ __all__ = [
 
 UNKNOWN_DRAFT = "No open draft of yours has the id {draft_id}; edit_draft with the page's subject opens one, or gives back the one you hold."
 SUBMITTED_DRAFT = "The draft {draft_id} was submitted; edit_draft with the page's subject starts a new one."
-TOO_MANY = (
-    "This account holds {held} open drafts, the most one account may; submit one, or let one expire, first."
-)
-TOO_LARGE = (
-    "The draft would hold {size} bytes, more than the {limit} a draft may; submit it, or split the page."
-)
 EMPTY = (
     "The draft holds no part yet; edit_draft's add takes facts, structure, components, a layout or pictures."
 )
@@ -67,17 +64,9 @@ async def create_draft(
     session: AsyncSession, user: User, subject: PageSubject, *, now: datetime
 ) -> PageDraft:
     found = await subject_by_key(session, subject.kind, subject.slug)
-    await _prune(session, user.id, now)
     held = await _open(session, user.id, found.kind, found.slug)
     if held is not None:
         return held
-    count = await session.scalar(
-        select(func.count())
-        .select_from(PageDraft)
-        .where(PageDraft.userId == user.id, PageDraft.state == OPEN)
-    )
-    if (count or 0) >= DRAFTS_OPEN_MAX:
-        raise InvalidInput(TOO_MANY.format(held=count))
     row = PageDraft(
         id=uuid.uuid4(),
         userId=user.id,
@@ -87,7 +76,6 @@ async def create_draft(
         parts={},
         bytes=0,
         version=1,
-        expiresAt=now + DRAFT_LIFETIME,
         createdAt=now,
         updatedAt=now,
     )
@@ -109,7 +97,7 @@ async def own_draft(
     if lock:
         query = query.with_for_update().execution_options(populate_existing=True)
     row = await session.scalar(query)
-    if row is None or row.expiresAt <= now:
+    if row is None:
         raise InvalidInput(UNKNOWN_DRAFT.format(draft_id=draft_id))
     if open_only and row.state != OPEN:
         raise InvalidInput(SUBMITTED_DRAFT.format(draft_id=draft_id))
@@ -178,7 +166,6 @@ def draft_view(row: PageDraft, *, message: str, next_step: str, full: bool = Fal
         state=row.state,
         version=row.version,
         updated_at=row.updatedAt,
-        expires_at=row.expiresAt,
         bytes=row.bytes,
         counts=parts_counts(parts),
         parts=part_summaries(parts),
@@ -212,15 +199,13 @@ def _preview(row: PageDraft) -> DraftPreviewLink | None:
 
 
 def _write(row: PageDraft, parts: DraftParts, now: datetime) -> None:
-    dumped = parts.model_dump(mode="json", by_alias=True)
-    size = len(json.dumps(dumped, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
-    if size > DRAFT_BYTES_MAX:
-        raise InvalidInput(TOO_LARGE.format(size=size, limit=DRAFT_BYTES_MAX))
-    row.parts = dumped
-    row.bytes = size
+    oversized = oversized_problem(parts)
+    if oversized is not None:
+        raise InvalidInput(oversized)
+    row.parts = parts.model_dump(mode="json", by_alias=True)
+    row.bytes = parts_bytes(parts)
     row.version += 1
     row.updatedAt = now
-    row.expiresAt = now + DRAFT_LIFETIME
     row.previewUrl = None
     row.previewExpiresAt = None
     row.report = None
@@ -282,7 +267,3 @@ async def _open(session: AsyncSession, user_id: uuid.UUID, kind: str, slug: str)
             PageDraft.state == OPEN,
         )
     )
-
-
-async def _prune(session: AsyncSession, user_id: uuid.UUID, now: datetime) -> None:
-    await session.execute(delete(PageDraft).where(PageDraft.userId == user_id, PageDraft.expiresAt <= now))

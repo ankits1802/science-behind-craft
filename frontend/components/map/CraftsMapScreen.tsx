@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 
 import { useRemote } from "@/components/hooks/useRemote";
 import { useUrlSearch } from "@/components/hooks/useUrlSearch";
+import { ContributedLayerFigure } from "@/components/map/contributed/ContributedLayerFigure";
 import { DistrictPanel, useDistrict } from "@/components/map/DistrictPanel";
 import { LayerPicker } from "@/components/map/LayerPicker";
 import { MapLayerFigure } from "@/components/map/MapLayerFigure";
@@ -14,6 +15,7 @@ import { PhysicalLayerFigure } from "@/components/map/physical/PhysicalLayerFigu
 import { StateCraftsList } from "@/components/map/StateCraftsList";
 import { useStateRanking } from "@/components/map/useStateRanking";
 import { Toggle } from "@/components/ui/Toggle";
+import { chosenContributed, contributedValue, fetchContributedLayers } from "@/lib/contributedLayers";
 import { placedCountLine } from "@/lib/craftCatalogue";
 import type { CraftCatalogue } from "@/lib/craftCatalogueContract";
 import { DISTRICT_PARAM } from "@/lib/districtView";
@@ -47,11 +49,14 @@ export function CraftsMapScreen({ initial = null }: { initial?: CraftCatalogue |
   const write = useParamWriter(params);
   const ranking = useStateRanking(initial);
   const layers = useRemote(fetchMapLayers);
+  const contributedList = useRemote(fetchContributedLayers);
   const requested = params.get(LAYER_PARAM);
   const physical = physicalLayerId(requested);
-  const layerId = physical ? null : chosenLayerId(layers.data, requested);
+  const contributed = physical ? null : chosenContributed(contributedList.data, requested);
+  const layerId = physical || contributed ? null : chosenLayerId(layers.data, requested);
   const [chosenPlaces, setShowPlaces] = useState<boolean | null>(null);
-  const showPlaces = chosenPlaces ?? physical === null;
+  const showPlaces = chosenPlaces ?? (physical === null && contributed === null);
+  const picked = physical ?? (contributed ? contributedValue(contributed.code) : layerId);
   const layerData = useMapLayer(layerId);
   const districtLgd = layerId ? positiveParam(params.get(DISTRICT_PARAM)) : null;
   const district = useDistrict(districtLgd);
@@ -71,17 +76,19 @@ export function CraftsMapScreen({ initial = null }: { initial?: CraftCatalogue |
           <h1 className="mt-3 font-headline text-h1 text-ink-1">{MAP_TITLE}</h1>
           {ranking.catalogue ? <p className="mt-4 max-w-[44ch] font-reading text-lede text-ink-2">{placedCountLine(ranking.catalogue)}</p> : null}
         </div>
-        <LayerPicker list={layers.data} value={physical ?? layerId} onChange={(id) => write(LAYER_PARAM, id)} />
+        <LayerPicker list={layers.data} contributed={contributedList.data} value={picked} onChange={(id) => write(LAYER_PARAM, id)} />
       </header>
       {physical ? (
         <PhysicalLayerFigure id={physical} markers={shown} caption={outline} controls={placesToggle} />
+      ) : contributed ? (
+        <ContributedLayerFigure summary={contributed} markers={shown} controls={placesToggle} />
       ) : layerId ? (
         <MapLayerFigure data={layerData} markers={shown} boundary={boundary} pick={pick} controls={placesToggle} />
       ) : (
         <MapStatesFigure ranking={ranking} caption={outline} />
       )}
       {districtLgd !== null ? <DistrictPanel district={district} onClose={() => pick.onPick(null)} /> : null}
-      {!layerId && !physical && ranking.lists ? <StateCraftsList lists={ranking.lists} /> : null}
+      {!picked && ranking.lists ? <StateCraftsList lists={ranking.lists} /> : null}
     </article>
   );
 }

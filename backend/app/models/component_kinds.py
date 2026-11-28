@@ -10,6 +10,7 @@ __all__ = [
     "LINK_TOOL_KINDS",
     "PAGE_TOOL_KINDS",
     "PIECE_KINDS",
+    "TEAM_ART_KINDS",
 ]
 
 COMPONENT_KINDS = (
@@ -65,12 +66,12 @@ PAGE_TOOL_KINDS = (
     "generator",
     "language_switch",
     "process_replay",
-    "quiz",
     "related_crafts",
     "source_list",
 )
 LINK_TOOL_KINDS = ("ask_next", "language_switch")
-AUTHORED_ART_KINDS = ("ai_illustration", "ai_video", "comic", "picture_plate", "specimen_plate")
+AUTHORED_ART_KINDS = ("ai_illustration", "ai_video")
+TEAM_ART_KINDS = ("comic",)
 AUTHORED_SCRIPT_KINDS = ("model_explainer",)
 DECLARED_ONLY_KINDS = ("timeline_map",)
 PIECE_KINDS = (*BLOCK_KINDS, *COMPONENT_KINDS)

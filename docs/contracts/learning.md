@@ -191,7 +191,8 @@ on iron in the water (Khamir, Mongabay) and adds `s4` History on the move to Ajr
   a run (`services/digest_language.DigestTranslations`), and a line that comes back with no
   translation stays in English; the question is the reader's own words and the craft its name.
   `GET /api/preferences/me` answers `alertDigest` and `alertDigestOffered` (the
-  setting), and the client draws the opt-in only when it is offered.
+  setting), and the client draws the opt-in only when it is offered; it answers `pagesUnattended`
+  and `pagesUnattendedOffered` the same way for a Master Admin (decision 0259).
 
 | Method | Path | Who | Answer |
 |---|---|---|---|
@@ -208,9 +209,9 @@ fixture's explainer: three new Geography findings and one History.
 
 ## Lesson packs (decision 0067 builds it)
 
-A professor turns one version of their explainer into a lesson: slides, a reading list and a
+A reader turns one version of their explainer into a lesson: slides, a reading list and a
 quiz, downloadable as an HTML deck, PPTX and PDF. Capability `BUILD_LESSONS` (`core/roles`,
-Professor and above; the client's `canBuildLessons`); a pack is its builder's alone.
+every role, decision 0259; the client's `canBuildLessons`); a pack is its builder's alone.
 
 - **`LessonRequest {explainerId, version, title | null (the version's question when null),
   sectionIds[] (1 to one per field, 16, each once, READY sections of that version, in the order wanted), quiz}`.**

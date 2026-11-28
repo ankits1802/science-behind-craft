@@ -3,15 +3,14 @@ from __future__ import annotations
 import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass, field
-from datetime import datetime, time
+from datetime import datetime
 
 from pydantic import ValidationError
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.clock import INDIA_TZ
 from app.core.errors import AppError, InvalidInput
-from app.core.roles import Capability, can
+from app.core.roles import reviews_queue
 from app.models import ArtisanContribution, Claim, StagedReview, StagedReviewItem, User
 from app.research.review_labels import cut_label, queue_label
 from app.research.staged_reviews import (
@@ -20,8 +19,6 @@ from app.research.staged_reviews import (
     SOURCES_DIFFER,
     StagedDecision,
     acts_on_published,
-    batch_expiry,
-    day_allowance_problem,
     stored_decision,
 )
 
@@ -42,10 +39,9 @@ __all__ = [
     "request_problem",
     "stage_decisions",
     "stage_request",
-    "staged_today",
 ]
 
-NOT_AN_ADMIN = "Staging review decisions is for Admins and Master Admins."
+NOT_A_REVIEWER = "Staging review decisions is for Professors, Admins and Master Admins."
 TWICE = "This item is already decided earlier in the same call."
 NOT_WAITING = "No {kind} item with this id is in the review queue you review."
 NOT_PUBLISHED = "No published {kind} item has this id; review_queue with published lists them by page."
@@ -75,16 +71,15 @@ class Staged:
     batch: StagedReview | None = None
     items: list[StagedReviewItem] = field(default_factory=list)
     refused: list[StagedRefusal] = field(default_factory=list)
-    today: int = 0
 
 
 async def stage_decisions(
     session: AsyncSession, asked: Sequence[StagedDecision], caller: McpCaller, *, now: datetime
 ) -> Staged:
     proposer = caller.user
-    if not can(proposer, Capability.REVIEW_CONTRIBUTIONS):
-        raise NotYourQueue(NOT_AN_ADMIN)
-    staged = Staged(today=await staged_today(session, proposer, now=now))
+    if not reviews_queue(proposer):
+        raise NotYourQueue(NOT_A_REVIEWER)
+    staged = Staged()
     kept: list[tuple[StagedDecision, str]] = []
     seen: set[tuple[object, ...]] = set()
     for index, decision in enumerate(asked):
@@ -95,12 +90,8 @@ async def stage_decisions(
             continue
         seen.add(_target(decision))
         kept.append((checked.decision, checked.label))
-    over = day_allowance_problem(staged.today, len(kept))
-    if over is not None:
-        raise InvalidInput(over)
     if kept:
         staged.batch, staged.items = await _stored(session, kept, _batch(caller, now=now))
-        staged.today += len(kept)
     return staged
 
 
@@ -111,9 +102,7 @@ async def stage_request(
     if problem is not None:
         raise InvalidInput(problem)
     label = str(await published_label(session, decision))
-    batch = StagedReview(
-        proposerId=proposer.id, clientName=client_name, createdAt=now, expiresAt=batch_expiry(now)
-    )
+    batch = StagedReview(proposerId=proposer.id, clientName=client_name, createdAt=now)
     _, (item,) = await _stored(session, [(decision, label)], batch)
     return item
 
@@ -124,16 +113,6 @@ async def request_problem(session: AsyncSession, decision: StagedDecision, *, no
     if await _waiting(session, decision, now=now):
         return ASKED_ALREADY
     return None
-
-
-async def staged_today(session: AsyncSession, proposer: User, *, now: datetime) -> int:
-    midnight = datetime.combine(now.astimezone(INDIA_TZ).date(), time(), tzinfo=INDIA_TZ)
-    counted = await session.scalar(
-        select(func.count(StagedReviewItem.id))
-        .join(StagedReview, StagedReview.id == StagedReviewItem.batchId)
-        .where(StagedReview.proposerId == proposer.id, StagedReview.createdAt >= midnight)
-    )
-    return int(counted or 0)
 
 
 async def _checked(
@@ -201,7 +180,6 @@ async def _waiting(session: AsyncSession, decision: StagedDecision, *, now: date
             StagedReviewItem.itemId == decision.id,
             StagedReviewItem.action == decision.action,
             StagedReview.status == OPEN,
-            StagedReview.expiresAt > now,
         )
         .limit(1)
     )
@@ -215,7 +193,6 @@ def _batch(caller: McpCaller, *, now: datetime) -> StagedReview:
         tokenId=caller.token_id,
         clientName=caller.client_name,
         createdAt=now,
-        expiresAt=batch_expiry(now),
     )
 
 

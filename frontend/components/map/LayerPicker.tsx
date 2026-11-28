@@ -4,18 +4,21 @@ import { useMemo } from "react";
 
 import { FieldBlock } from "@/components/FormControls";
 import { SearchableSelect } from "@/components/ui/SearchableSelect";
+import { contributedOptions, type ServedLayerList } from "@/lib/contributedLayers";
 import { physicalOptions } from "@/lib/mapPhysical";
 import type { MapLayerList } from "@/lib/regionContract";
 import { layerOptions } from "@/lib/regionView";
 
 export const CRAFT_PLACES_LABEL = "Craft places";
 
-export function pickerOptions(list: MapLayerList | null): ReturnType<typeof physicalOptions> {
-  return [...physicalOptions(), ...(list ? layerOptions(list) : [])];
+export function pickerOptions(list: MapLayerList | null, contributed: ServedLayerList | null = null): ReturnType<typeof physicalOptions> {
+  return [...physicalOptions(), ...(list ? layerOptions(list) : []), ...contributedOptions(contributed)];
 }
 
-export function LayerPicker({ list, value, onChange }: { list: MapLayerList | null; value: string | null; onChange: (id: string | null) => void }) {
-  const options = useMemo(() => pickerOptions(list), [list]);
+type PickerProps = { list: MapLayerList | null; contributed: ServedLayerList | null; value: string | null; onChange: (id: string | null) => void };
+
+export function LayerPicker({ list, contributed, value, onChange }: PickerProps) {
+  const options = useMemo(() => pickerOptions(list, contributed), [list, contributed]);
   return (
     <div className="w-full sm:max-w-sm" data-testid="layer-picker">
       <FieldBlock label="Show on the map">

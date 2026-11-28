@@ -8,7 +8,7 @@ from sqlalchemy import func, select, union
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.core.roles import PROFESSOR, has_rank
+from app.core.roles import PROFESSOR, contributes_uncapped, has_rank
 from app.models import Claim, TrustTierOverride, User
 from app.research.trust_tiers import (
     PROVEN,
@@ -95,7 +95,7 @@ def standing_of(user: User, record: TierRecord, override: TrustTierOverride | No
         refused=record.refused,
         waiting=record.waiting,
         tasks_held_max=TIER_TASKS_HELD[allowance],
-        facts_per_hour=TIER_FACTS_PER_HOUR[allowance],
+        facts_per_hour=None if contributes_uncapped(user.role) else TIER_FACTS_PER_HOUR[allowance],
         review_sample_percent=0 if reviews else REVIEW_SAMPLE_PERCENT if tier == PROVEN else EVERY_ITEM,
         override=_override_view(override),
     )

@@ -138,7 +138,7 @@ async def test_a_removed_layer_is_no_longer_fit_to_ship_and_keeps_its_file_and_r
     row = await session.get(MapLayerProposal, LAYER, populate_existing=True)
     assert row is not None and (row.status, row.reviewNote, row.sha256) == ("REJECTED", WHY, "b" * 64)
     assert confirmed.owners.empty
-    assert staged.items[0].outcome is not None and "tools/maplayers" in staged.items[0].outcome
+    assert staged.items[0].outcome is not None and "leaves the site's map at once" in staged.items[0].outcome
 
 
 async def test_a_placed_stage_is_refused_while_it_holds_a_picture_then_leaves_its_process_closing_up(
@@ -232,7 +232,7 @@ async def kept_of(session: AsyncSession) -> list[str]:
     return sorted(rows.all())
 
 
-async def test_a_reading_rejected_in_the_queue_drops_its_craft_s_kept_versions_and_one_approved_keeps_them(
+async def test_a_reading_rejected_or_approved_in_the_queue_keeps_every_kept_version(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -253,4 +253,4 @@ async def test_a_reading_rejected_in_the_queue_drops_its_craft_s_kept_versions_a
     assert await kept_of(session) == [OTHER_SLUG, SLUG]
     rejection = QueueRejection(reason="The quote states another vat's heat.")
     await reject_item(session, ItemRef("READINGS", READING), people.admin, rejection, now=NOW)
-    assert await kept_of(session) == [OTHER_SLUG]
+    assert await kept_of(session) == [OTHER_SLUG, SLUG]

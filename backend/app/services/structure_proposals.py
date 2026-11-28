@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any
 
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -38,7 +38,7 @@ from .fact_task_checks import check_question_task
 from .live_source_store import keep_document
 from .proposal_writes import mark_contributed
 from .structure_proposals_dossier import dossier_problem
-from .structure_proposals_owner import StructureOwner, owner_page, subject_owner
+from .structure_proposals_owner import StructureOwner, page_or_started, subject_owner
 from .structure_proposals_page import OwnerPage, target_problem
 from .structure_proposals_review import approve_structure
 from .structure_proposals_write import held_claims
@@ -48,16 +48,16 @@ from .task_reservations import complete_task, give_back_task
 __all__ = ["CANDIDATE_REF", "curated_subject", "fitting_structure", "propose_structure", "stated_refusal"]
 
 CANDIDATE_REF = "structure"
-NOT_CURATED = (
-    "{slug} has no curated page yet, so its structure arrives with its first dossier. Propose facts for it "
-    "with propose_facts instead."
-)
 MESSAGES = {
     STORED: (
         "Stored for review: a Professor or Admin approves or rejects it, and approval writes it into the page and "
-        "its dossier with its fact. Who proposed it is kept privately."
+        "its dossier with its fact, starting the page's curated record if it has none yet. Who proposed it is "
+        "kept privately."
     ),
-    WRITTEN: "Written at once into the page and its dossier, because your account reviews structure.",
+    WRITTEN: (
+        "Written at once into the page and its dossier, starting the page's curated record if it had none, "
+        "because your account reviews structure."
+    ),
     REFUSED: "Not added: the {check} check refused it. {reason}",
 }
 NAME_MESSAGES = {
@@ -87,10 +87,7 @@ async def curated_subject(
     session: AsyncSession, subject: StructureSubject
 ) -> tuple[StructureOwner, OwnerPage]:
     owner = await subject_owner(session, subject)
-    page = await owner_page(session, owner, lock=False)
-    if page is None:
-        raise InvalidInput(NOT_CURATED.format(slug=owner.slug))
-    return owner, page
+    return owner, await page_or_started(session, owner, at=datetime.now(UTC))
 
 
 async def propose_structure(

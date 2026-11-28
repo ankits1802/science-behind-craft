@@ -36,6 +36,7 @@ __all__ = [
     "answered",
     "reads_pictures",
     "reserved",
+    "spend_ceilings",
     "vision_content",
     "vision_routes",
 ]
@@ -112,6 +113,11 @@ async def vision_routes(task: AiTask, *, prompt_tokens: int, max_tokens: int) ->
         )
         for route in routes
     ]
+
+
+async def spend_ceilings() -> budget.Ceilings:
+    async with sessionmaker()() as session:
+        return budget.Ceilings.from_settings(await spend_settings.load_spend_settings(session))
 
 
 async def reserved(route: VisionRoute, ask: VisionAsk) -> tuple[uuid.UUID, bool]:

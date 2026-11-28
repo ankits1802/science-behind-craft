@@ -37,11 +37,11 @@ from .craft_page_context import (
 )
 from .craft_page_evidence import page_evidence, stored_overview_sections
 from .craft_page_family import family_place, suggested_questions
+from .craft_page_glossary import page_glossary
 from .craft_page_parts import (
     Visible,
     page_communities,
     page_differ,
-    page_glossary,
     page_pictures,
     page_places,
     page_process,
@@ -89,7 +89,7 @@ def craft_page(records: CraftPageRecords, rows: ChapterRows | None = None) -> Cr
     claims = page_claims(records)
     visible = _visible(claims)
     curated = records.curated
-    craft = _named_in_its_scripts(records.craft, curated, visible)
+    craft = _named_in_its_scripts(records.craft, records.listed, visible)
     parts = _parts(records, claims, visible)
     process, pictures = parts["process"], parts["pictures"]
     sources = _sources(claims, records.sources)
@@ -140,7 +140,7 @@ def _visible(claims: Sequence[PageClaim]) -> Visible:
 
 def _parts(records: CraftPageRecords, claims: Sequence[PageClaim], visible: Visible) -> dict[str, Any]:
     curated = records.curated
-    differ = page_differ(curated, visible)
+    differ = page_differ(records.listed, visible)
     places = page_places(curated, visible)
     return {
         "overview": _overview(records, claims, visible),
@@ -153,12 +153,12 @@ def _parts(records: CraftPageRecords, claims: Sequence[PageClaim], visible: Visi
         "process": page_process(records, visible, differ),
         "glossary": page_glossary(records, visible),
         "pictures": page_pictures(records, visible),
-        "open_questions": page_questions(curated, visible),
+        "open_questions": page_questions(records.listed, visible),
     }
 
 
 def page_claims(records: CraftPageRecords) -> list[PageClaim]:
-    kinds = records.curated.concept_kinds() if records.curated else {}
+    kinds = records.listed.concept_kinds() if records.listed else {}
     claims = [_claim(view, records.facts[view.id], kinds, records.craft.name) for view in records.views]
     return sorted(
         claims, key=lambda c: (DISCIPLINES.index(c.discipline), LEVEL_ORDER[c.level], c.text, str(c.id))

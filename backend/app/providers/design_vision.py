@@ -1,12 +1,13 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from decimal import Decimal
 from typing import Any
 
 from app.providers import budget
 from app.providers.base import ChatRequest, ProviderError
 from app.providers.router import Principal
-from app.research.design_read import DESIGN_READ_CAP_USD, ModelReading, NotRead
+from app.research.design_read import ModelReading, NotRead
 from app.research.design_read_prompt import DesignPicture, DesignRequest
 
 from .judge_routes import JUDGE_TASK
@@ -18,6 +19,7 @@ from .vision_calls import (
     VisionRoute,
     answered,
     reserved,
+    spend_ceilings,
     vision_content,
     vision_routes,
 )
@@ -40,8 +42,8 @@ DESIGN_OUTPUT_TOKENS = 12_000
 DESIGN_EFFORT = "medium"
 NO_ROUTE = "No judge route reads pictures, so the designer's read did not run."
 OVER_CAP = (
-    "Reading these {pictures} pictures could cost up to ${estimate} on {model}, above the ${cap} one preview's "
-    "read may spend, so it did not run."
+    "Reading these {pictures} pictures could cost up to ${estimate} on {model}, above the ${cap} the AI budget "
+    "lets one preview's read spend, so it did not run."
 )
 NO_BUDGET = "The AI budget did not allow the designer's read."
 FAILED = "The designer's read could not run ({kind})."
@@ -54,11 +56,10 @@ async def read_design(request: DesignRequest, principal: Principal) -> ModelRead
     route = best_route(routes)
     if route is None:
         return NotRead(reason=NO_ROUTE)
-    if route.estimate_usd > DESIGN_READ_CAP_USD:
-        return NotRead(reason=_over_cap(route, request))
-    ask = VisionAsk(
-        task=JUDGE_TASK, use=DESIGN_USE, principal=principal, request_budget_usd=DESIGN_READ_CAP_USD
-    )
+    cap = (await spend_ceilings()).design_read_usd
+    if cap is not None and route.estimate_usd > cap:
+        return NotRead(reason=_over_cap(route, request, cap))
+    ask = VisionAsk(task=JUDGE_TASK, use=DESIGN_USE, principal=principal, request_budget_usd=cap)
     event_id, allowed = await reserved(route, ask)
     if not allowed:
         return NotRead(reason=NO_BUDGET)
@@ -98,10 +99,10 @@ def _part(part: str | DesignPicture) -> VisionPart:
     return VisionImage(mime=part.mime, data=part.data) if isinstance(part, DesignPicture) else part
 
 
-def _over_cap(route: VisionRoute, request: DesignRequest) -> str:
+def _over_cap(route: VisionRoute, request: DesignRequest, cap: Decimal) -> str:
     return OVER_CAP.format(
         pictures=request.pictures,
         estimate=route.estimate_usd,
         model=route.choice.model,
-        cap=DESIGN_READ_CAP_USD,
+        cap=cap,
     )

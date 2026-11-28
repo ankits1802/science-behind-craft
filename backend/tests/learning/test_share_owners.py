@@ -93,10 +93,11 @@ async def test_an_owner_with_nothing_shared_leaves_no_audit_record() -> None:
 @pytest.mark.parametrize(
     ("before", "after", "lessons_withdrawn"),
     [
-        ("PROFESSOR", "RESEARCHER", True),
-        ("ADMIN", "STUDENT", True),
+        ("PROFESSOR", "RESEARCHER", False),
+        ("ADMIN", "STUDENT", False),
         ("PROFESSOR", "ADMIN", False),
         ("RESEARCHER", "STUDENT", False),
+        ("PROFESSOR", "VISITOR", True),
     ],
 )
 async def test_a_role_that_can_no_longer_build_lessons_stops_sharing_them(

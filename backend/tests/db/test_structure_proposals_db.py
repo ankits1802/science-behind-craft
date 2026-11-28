@@ -199,7 +199,7 @@ async def test_a_name_no_quote_gives_is_refused_before_any_page_is_read(
     assert [check.check for check in result.checks] == ["STATED"]
 
 
-async def test_a_proposal_for_a_craft_without_a_curated_page_or_a_missing_stage_is_malformed(
+async def test_a_proposal_for_a_missing_stage_or_an_unknown_craft_is_malformed(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded

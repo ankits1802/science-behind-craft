@@ -63,12 +63,12 @@ route queue the fact first (The contribution queue, below).
 
 | Action | Capability | Roles |
 |---|---|---|
-| Propose a fact (`POST /api/knowledge/facts`, MCP `propose_facts`) | `PROPOSE_KNOWLEDGE` | Researcher and above |
-| Propose a page layout (`POST /api/knowledge/layouts`, MCP `propose_page` with a layout) | `PROPOSE_KNOWLEDGE` | Researcher and above |
-| Propose page structure (`POST /api/knowledge/structure`, MCP `propose_structure`) | `PROPOSE_KNOWLEDGE` | Researcher and above |
-| Propose a source for a held fact (MCP `propose_source`) | `PROPOSE_KNOWLEDGE` | Researcher and above |
-| Supply a source's text (MCP `supply_source`, its upload slot) | `PROPOSE_KNOWLEDGE` | Researcher and above |
-| Read a supplied source's text (`GET /api/knowledge/supplied-sources/{id}`) | its supplier, or `REVIEW_CONTRIBUTIONS` | Researcher and above for their own; Admin, Master Admin for any |
+| Propose a fact (`POST /api/knowledge/facts`, MCP `propose_facts`) | `PROPOSE_KNOWLEDGE` | every role |
+| Propose a page layout (`POST /api/knowledge/layouts`, MCP `propose_page` with a layout) | `PROPOSE_KNOWLEDGE` | every role |
+| Propose page structure (`POST /api/knowledge/structure`, MCP `propose_structure`) | `PROPOSE_KNOWLEDGE` | every role |
+| Propose a source for a held fact (MCP `propose_source`) | `PROPOSE_KNOWLEDGE` | every role |
+| Supply a source's text (MCP `supply_source`, its upload slot) | `PROPOSE_KNOWLEDGE` | every role |
+| Read a supplied source's text (`GET /api/knowledge/supplied-sources/{id}`) | its supplier, or `REVIEW_CONTRIBUTIONS` | every role for their own; Admin, Master Admin for any |
 | Read and set the review switch (`/api/knowledge/review-switch`) | `REVIEW_CONTRIBUTIONS` | Admin, Master Admin |
 
 The MCP tools also need a signed-in connection holding the `contribute` scope
@@ -225,8 +225,8 @@ refused (`REJECTED`, `RETRACTED`) and waiting (`DRAFT`, never counted for the ti
 - An admin holds an account at a tier whatever its record (`TrustTierOverride`, audited
   `knowledge.trust_tier_set`) or gives it back to its record (`tier: null`). The standing an admin
   reads is `TrustStanding {schemaVersion 1, userId, name, role, tier, earned, accepted, refused,
-  waiting, tasksHeldMax, factsPerHour, reviewSamplePercent (0 for a reviewer, 20 for proven, 100
-  otherwise), override {tier, note, setAt, setBy} | null}`.
+  waiting, tasksHeldMax, factsPerHour (null for a Professor and above, who has no hourly allowance),
+  reviewSamplePercent (0 for a reviewer, 20 for proven, 100 otherwise), override {tier, note, setAt, setBy} | null}`.
 - The ReviewEvent note says why (`... approved at once: a proven contributor's fact not drawn for
   review`, `... drawn for review (one in 5); it waits in the review queue`, `... waits hidden for a
   Professor's or Admin's approval: a new contributor's fact`), and the reply's message says the same.
@@ -261,7 +261,8 @@ refused (`REJECTED`, `RETRACTED`) and waiting (`DRAFT`, never counted for the ti
   whatever the channel: the channel stays in `ClaimSource.foundBy`. Migration `0044_contributed_origin`
   adds the value and moves the facts proposed before it (`RESEARCHER` claims written by a user with
   candidate checks) to it. The craft page shows a contributed fact with the provenance `RESEARCHER`
-  (`services/craft_page.ORIGIN_PROVENANCES`): every proposer is a Researcher or above.
+  (`services/craft_page.ORIGIN_PROVENANCES`): every proposer is a signed-in account, held for review
+  while it is new (decision 0259).
   A newly stored source is marked `origin CONTRIBUTION` with `addedById`.
 
 ## Routes
@@ -326,7 +327,8 @@ once in Postgres for every process (`core/allowances`, table `AllowanceBucket`):
 | `PAGE_PROPOSALS` | `PAGE_PROPOSALS_PER_WINDOW` = 10 | `POST /api/knowledge/pages`, MCP `propose_page` with a draft or a bundle of more than one part (each part also counts against its own kind; a bundle of one part counts against that part's kind alone, decision 0111) |
 | `PAGE_PREVIEWS` | `PAGE_PREVIEWS_PER_WINDOW` = 30 | `POST /api/knowledge/pages/preview`, MCP `preview_page`, of a bundle or a draft |
 
-- Admins and Master Admins are never limited. A proposal refused at a gate still counts. A request
+- Professors, Admins and Master Admins are never limited (`core/roles.contributes_uncapped`, decision
+  0259); their parts publish at once anyway. A proposal refused at a gate still counts. A request
   without the capability never counts; on the Knowledge API routes and over MCP neither does a
   malformed body or missing terms, while the site's component and picture routes count a request once
   the capability is checked, before its body.
@@ -466,9 +468,12 @@ The parts of a curated craft, family or category page that are not plain facts c
 at a time, each with the fact that states it, and pass the same gates; they wait in the review queue
 as kind `STRUCTURE`, and approval writes them into the page index (`CuratedCraft.page`, or
 `CuratedCategory.page` for a category) and the rows the page, the generated documents and the dossier
-export read. A craft or category without a curated page is refused (422): its structure arrives with
-its first dossier. The one exception is `GROUP_NAME` (decision 0181): a community or person a source
-names, kept only to keep that name out of AI pictures, which any craft takes and which writes no page.
+export read. A craft or category without a curated page takes structure too: it is checked against an
+empty page that is not stored, and its first approved item starts the page (`started: true`, version 1,
+coverage THIN, `services/curated_started.py`), which is not a dossier until one is built for it
+(decision 0259). An item whose target the page does not hold (a stage it has no stage for) is still
+refused. `GROUP_NAME` (decision 0181) is a community or person a source names, kept only to keep that
+name out of AI pictures, which any craft takes and which writes no page.
 
 `StructureProposal` (schema version 1, camelCase): `subject {kind craft | category, slug}` (a craft or
 family by slug, merges followed, or a category by slug; decision 0169), `item` (one of the kinds below, by `kind`), `field`, `statement` (20 characters
@@ -499,8 +504,7 @@ category's curated facts (`CuratedCategoryClaim`, keys after the category's high
 concepts carry no craft, a glossary term writes no `TermCraft`, an open question joins with no
 sub-categories, and a conflict names facts the category's dossier holds.
 
-**Refused before any check (422, or a tool error):** a malformed body; an unknown craft or category or
-one with no curated page (a `GROUP_NAME` needs only the craft); an item the dossier's own models refuse (`services/structure_proposals_dossier.py` builds
+**Refused before any check (422, or a tool error):** a malformed body; an unknown craft or category; an item the dossier's own models refuse (`services/structure_proposals_dossier.py` builds
 the dossier part: language and script patterns, sentence and name lengths, the why fields); an item that
 does not fit the page (`structure_proposals_page.target_problem`): an unknown stage or material, a native
 name the page already gives in that language, a glossary term or an open question it already holds, a
@@ -739,7 +743,8 @@ as ISBN-13), `access {how (SUBSCRIPTION, INSTITUTION, OWN_COPY, ARCHIVE or BLOCK
   looked up or anything is stored (decision 0245); a found signature is refused by its name and a
   scanner that does not answer refuses the call too, so nothing unscanned is kept.
 - **Limits**: supplying counts against the hour's `FACT_PROPOSALS`, like a source proposal; an account
-  holds at most 300 supplied sources (`SUPPLIED_HELD_MAX`).
+  below Professor holds at most 300 supplied sources (`SUPPLIED_HELD_MAX`, a storage bound on each
+  supplied text); a Professor and above holds any number.
 
 `SuppliedSourceReply {schemaVersion 1, suppliedSourceId, state READY | AWAITING_FILE, citeAs, grade,
 gradeReason, confirmed {index, workId, title, doi, year, authors} | null, characters, passages,

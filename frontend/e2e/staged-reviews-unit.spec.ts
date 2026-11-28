@@ -27,6 +27,7 @@ import {
   confirmProblem,
   decisionShown,
   draftOf,
+  isTakedown,
   kindLabel,
   outcomeLine,
   pageLine,
@@ -34,6 +35,7 @@ import {
   sourceProblem,
   STAGED_KIND_ACTIONS,
   stagedActions,
+  TAKEDOWN_LINE,
   takesPage,
   withBatch,
   withDraft,
@@ -133,6 +135,16 @@ test("a removal of published content stays a removal and keeps the one page it n
   expect(markup).toContain("Take it off its pages");
   expect(markup).toContain("The page of Sanganeri-Hand-Block-Printing");
   expect(markup).not.toContain("File under");
+});
+
+test("a legal takedown reads as one and an ordinary removal does not", () => {
+  const removal = items()[3];
+  const takedown = { ...removal, decision: { ...removal.decision, takedown: true } };
+  const batch = { ...golden().batches[0], items: [takedown] };
+  expect(parseStagedBatch(batch).items[0].decision.takedown).toBe(true);
+  expect([isTakedown(takedown), isTakedown(removal)]).toEqual([true, false]);
+  expect(renderToStaticMarkup(createElement(StagedItemResult, { item: takedown }))).toContain(TAKEDOWN_LINE);
+  expect(renderToStaticMarkup(createElement(StagedItemResult, { item: removal }))).not.toContain(TAKEDOWN_LINE);
 });
 
 test("a draft starts as the staged decision, selected", () => {

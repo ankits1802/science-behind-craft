@@ -22,6 +22,7 @@ export type AiBudget = {
   degradeAtFraction: Cap;
   roleDailyUsd: Record<string, Cap>;
   answerCapUsd: Record<string, Cap>;
+  designReadCapUsd: Cap;
   dailyAllowances: Record<string, Record<string, Cap>>;
 };
 
@@ -33,6 +34,7 @@ export type AiBudgetDraft = {
   degradeAtFraction: string;
   roleDailyUsd: Record<string, string>;
   answerCapUsd: Record<string, string>;
+  designReadCapUsd: string;
   dailyAllowances: Record<string, Record<string, string>>;
 };
 
@@ -50,6 +52,7 @@ export const aiBudgetShape: Shape<AiBudgetView> = object<AiBudgetView>({
   degradeAtFraction: cap,
   roleDailyUsd: dictionary(KEY, cap),
   answerCapUsd: dictionary(KEY, cap),
+  designReadCapUsd: cap,
   dailyAllowances: dictionary(KEY, dictionary(KEY, nullable(integer))),
   signUpMode: text,
   domainAllowlist: list(text)
@@ -70,6 +73,7 @@ export function budgetDraft(budget: AiBudget): AiBudgetDraft {
     degradeAtFraction: shown(budget.degradeAtFraction),
     roleDailyUsd: mapped(CAPPED_ROLES, (role) => shown(budget.roleDailyUsd[role])),
     answerCapUsd: mapped(DEPTHS, (depth) => shown(budget.answerCapUsd[depth])),
+    designReadCapUsd: shown(budget.designReadCapUsd),
     dailyAllowances: mapped(CAPPED_ROLES, (role) => mapped(ALLOWANCE_RESOURCES, (resource) => shown(budget.dailyAllowances[role]?.[resource])))
   };
 }
@@ -96,6 +100,7 @@ export function budgetProblems(draft: AiBudgetDraft): AiBudgetProblems {
   if (outOfRange(draft.degradeAtFraction, { max: 1, above: true })) problems.degradeAtFraction = "Enter a share above 0 and up to 1, or leave it empty for no mark.";
   for (const role of CAPPED_ROLES) if (outOfRange(draft.roleDailyUsd[role] ?? "", { max: USD_CAP_MAX })) problems[`roleDailyUsd.${role}`] = money;
   for (const depth of DEPTHS) if (outOfRange(draft.answerCapUsd[depth] ?? "", { max: ANSWER_CAP_MAX })) problems[`answerCapUsd.${depth}`] = `Enter an amount from 0 to ${ANSWER_CAP_MAX} dollars, or leave it empty for no cap.`;
+  if (outOfRange(draft.designReadCapUsd, { max: ANSWER_CAP_MAX })) problems.designReadCapUsd = `Enter an amount from 0 to ${ANSWER_CAP_MAX} dollars, or leave it empty for no cap.`;
   for (const role of CAPPED_ROLES) {
     for (const resource of ALLOWANCE_RESOURCES) {
       if (outOfRange(draft.dailyAllowances[role]?.[resource] ?? "", { max: ALLOWANCE_MAX, whole: true })) problems[`dailyAllowances.${role}.${resource}`] = "Enter a whole number, or leave it empty for no cap.";
@@ -111,6 +116,7 @@ export function draftBudget(draft: AiBudgetDraft): AiBudget {
     degradeAtFraction: capOf(draft.degradeAtFraction),
     roleDailyUsd: mapped(CAPPED_ROLES, (role) => capOf(draft.roleDailyUsd[role] ?? "")),
     answerCapUsd: mapped(DEPTHS, (depth) => capOf(draft.answerCapUsd[depth] ?? "")),
+    designReadCapUsd: capOf(draft.designReadCapUsd),
     dailyAllowances: mapped(CAPPED_ROLES, (role) => mapped(ALLOWANCE_RESOURCES, (resource) => capOf(draft.dailyAllowances[role]?.[resource] ?? "")))
   };
 }

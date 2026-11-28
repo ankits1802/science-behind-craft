@@ -3,7 +3,9 @@
 The database is the source of truth for curated knowledge. The dossiers in
 `backend/app/data/curation` become its versioned export: a backup in git, a diff against what the
 database holds, and the way to bulk import. New facts are written through the Knowledge API, where
-they pass the four gates. Curators and the engineers who run an export or a bulk import read it.
+they pass the four gates. Curators and the engineers who run an export or a bulk import read it. The export
+lists only pages holding a dossier; a page started by structure (`started: true`, decision 0259) is
+not exported until one is built for it.
 
 Last reviewed: 2026-11-28.
 
@@ -168,7 +170,7 @@ From the repository root: `python tools/curation/propose.py <working dossier> [-
   (its SHA-256) is unchanged since a recorded reply is not sent again; editing the fact sends it
   again.
 - **Token and address**: the token is read from `KALAVIGYAN_TOKEN` and is a signed-in session
-  token of a Researcher or above (the `accessToken` that `POST <origin>/api/auth/login` returns,
+  token of any signed-in account (the `accessToken` that `POST <origin>/api/auth/login` returns,
   or the site's session cookie; it lives as long as the session). An MCP OAuth access token is
   for `/api/mcp` only: an agent there proposes through `propose_facts`. The address is
   `KALAVIGYAN_API` or `--api`, the API origin (`PUBLIC_API_URL`), not the site, which refuses a

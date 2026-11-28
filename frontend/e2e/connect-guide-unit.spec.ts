@@ -103,12 +103,13 @@ test("the address is the metadata's https resource and nothing else", () => {
 });
 
 test("each role is told plainly what its AI may do", () => {
-  const learner = ["ASK_STANDARD", "VOICE"];
-  const researcher = [...learner, "PROPOSE_KNOWLEDGE"];
-  expect(heldScopes(account("STUDENT", learner))).toEqual(["read", "ask"]);
-  expect(abilitySentence(account("STUDENT", learner))).toBe("Your Student account lets your AI read and ask in your name. Contributing needs a Researcher account or above.");
+  const learner = ["ASK_STANDARD", "VOICE", "PROPOSE_KNOWLEDGE"];
+  const researcher = learner;
+  expect(heldScopes(account("STUDENT", learner))).toEqual(["read", "ask", "contribute"]);
+  expect(abilitySentence(account("STUDENT", learner))).toBe("Your Student account lets your AI read, ask and contribute in your name.");
+  expect(abilitySentence(account("ARTISAN", ["PROPOSE_KNOWLEDGE"]))).toBe("Your Artisan account lets your AI read and contribute in your name.");
   expect(abilitySentence(account("RESEARCHER", researcher))).toBe("Your Researcher account lets your AI read, ask and contribute in your name.");
-  expect(abilitySentence(account("PROFESSOR", researcher))).toBe("Your Professor account lets your AI read, ask and contribute in your name.");
+  expect(abilitySentence(account("PROFESSOR", researcher))).toBe("Your Professor account lets your AI read, ask, contribute and review in your name.");
   expect(abilitySentence(account("ADMIN", researcher))).toBe("Your Admin account lets your AI read, ask, contribute and review in your name.");
   expect(abilitySentence(account("MASTER_ADMIN", researcher))).toBe("Your Master Admin account lets your AI read, ask, contribute and review in your name.");
 });
@@ -116,7 +117,7 @@ test("each role is told plainly what its AI may do", () => {
 test("an account whose capabilities are unknown is held to reading, never given more", () => {
   expect(heldScopes(account("RESEARCHER"))).toEqual(["read"]);
   expect(abilitySentence(account("RESEARCHER"))).toBe("Your Researcher account lets your AI read in your name.");
-  expect(abilitySentence(account("ARTISAN"))).toBe("Your Artisan account lets your AI read in your name. Contributing needs a Researcher account or above.");
+  expect(abilitySentence(account("ARTISAN"))).toBe("Your Artisan account lets your AI read in your name.");
 });
 
 const TODAY: McpCatalogue = {

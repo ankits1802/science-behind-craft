@@ -11,6 +11,7 @@ from app.models import AppSetting
 from app.providers.spend_settings import (
     ANSWER_CAP_USD,
     DEGRADE_AT_FRACTION,
+    DESIGN_READ_CAP_USD,
     MEDIA_CAP_USD,
     MONTHLY_CEILING_USD,
     ROLE_DAILY_USD,
@@ -33,11 +34,12 @@ BUDGET_FIELDS: dict[str, str] = {
     "roleDailyUsd": ROLE_DAILY_USD,
     "degradeAtFraction": DEGRADE_AT_FRACTION,
     "answerCapUsd": ANSWER_CAP_USD,
+    "designReadCapUsd": DESIGN_READ_CAP_USD,
     "signUpMode": SIGN_UP_MODE,
     "domainAllowlist": DOMAIN_ALLOWLIST,
 }
 
-CAP_FIELDS = frozenset({"monthlyCeilingUsd", "mediaCapUsd", "degradeAtFraction"})
+CAP_FIELDS = frozenset({"monthlyCeilingUsd", "mediaCapUsd", "degradeAtFraction", "designReadCapUsd"})
 VOICE_FIELDS: dict[str, str] = {
     "transport": VOICE_TRANSPORT,
     "maxLiveSessions": VOICE_MAX_LIVE_SESSIONS,
@@ -98,6 +100,7 @@ def public_view(values: dict[str, Any]) -> dict[str, Any]:
         "roleDailyUsd": values[ROLE_DAILY_USD],
         "degradeAtFraction": values[DEGRADE_AT_FRACTION],
         "answerCapUsd": values[ANSWER_CAP_USD],
+        "designReadCapUsd": values[DESIGN_READ_CAP_USD],
         "signUpMode": values[SIGN_UP_MODE],
         "domainAllowlist": values[DOMAIN_ALLOWLIST],
     }

@@ -6,7 +6,9 @@ import { LegacyScope } from "@/components/monograph/LegacyScope";
 import { useMonographSlot } from "@/components/monograph/MonographSlotContext";
 import { parseToolSpec, quizSpecShape, type QuizQuestion } from "@/lib/componentSpecsTools";
 import type { ComponentViewProps } from "@/lib/componentViewContract";
+import type { MonographNode } from "@/lib/monographDocument";
 import { nodeElements } from "@/lib/monographRenderElements";
+import { UNIT_REF } from "@/lib/unitIds";
 
 export const BLANK = "\u2002\u2002\u2002\u2002";
 
@@ -31,8 +33,24 @@ function stepClass(answer: Answer, at: number): string | undefined {
   return at === answer.at ? "on" : undefined;
 }
 
-function QuestionView({ question, picked, onPick }: { question: QuizQuestion; picked: string | null; onPick: (term: string) => void }) {
+type RenderUnit = ComponentViewProps["renderUnit"];
+
+export function sentenceUnit(sentence: readonly MonographNode[]): string | null {
+  const [only] = sentence;
+  return sentence.length === 1 && typeof only === "string" && UNIT_REF.test(only) ? only : null;
+}
+
+function SlotNodes({ nodes }: { nodes: MonographNode[] }) {
   const { sources } = useMonographSlot();
+  return <>{nodeElements(nodes, sources)}</>;
+}
+
+function ChoiceSentence({ sentence, renderUnit }: { sentence: MonographNode[]; renderUnit: RenderUnit }) {
+  const unit = sentenceUnit(sentence);
+  return unit ? <>{renderUnit(unit)}</> : <SlotNodes nodes={sentence} />;
+}
+
+function QuestionView({ question, picked, onPick, renderUnit }: { question: QuizQuestion; picked: string | null; onPick: (term: string) => void; renderUnit: RenderUnit }) {
   return (
     <>
       <p className="quiz-q">
@@ -46,7 +64,7 @@ function QuestionView({ question, picked, onPick }: { question: QuizQuestion; pi
           )}
         </span>{" "}
         {question.after}
-        {nodeElements([{ m: "cite", key: question.cite.key, g: question.cite.sources, c: [] }], sources)}
+        {question.cite ? <SlotNodes nodes={[{ m: "cite", key: question.cite.key, g: question.cite.sources, c: [] }]} /> : null}
       </p>
       <div className="quiz-opts" role="group" aria-label="Choices">
         {question.choices.map((choice) => (
@@ -54,7 +72,11 @@ function QuestionView({ question, picked, onPick }: { question: QuizQuestion; pi
             <button type="button" className="quiz-opt" aria-pressed={picked === choice.term} disabled={picked !== null} onClick={() => onPick(choice.term)}>
               <i>{choice.term}</i>
             </button>
-            {picked ? <p className="quiz-src">{nodeElements(choice.sentence, sources)}</p> : null}
+            {picked ? (
+              <p className="quiz-src">
+                <ChoiceSentence sentence={choice.sentence} renderUnit={renderUnit} />
+              </p>
+            ) : null}
           </div>
         ))}
       </div>
@@ -96,7 +118,7 @@ export function QuizView({ spec, renderUnit }: ComponentViewProps) {
             {question ? <span className="quiz-count">{quizCount(answer.at, total)}</span> : null}
           </div>
           {question ? (
-            <QuestionView question={question} picked={answer.picked} onPick={pick} />
+            <QuestionView question={question} picked={answer.picked} onPick={pick} renderUnit={renderUnit} />
           ) : (
             <div className="quiz-done">
               <p className="score">{quizScore(answer.results, total)}</p>

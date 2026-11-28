@@ -7,6 +7,7 @@ from app.research.component_specs import checked_spec
 from app.research.component_specs_general_delivery import cited_cells, cited_dataset
 from app.research.dataset_proposals import (
     ROWS_MAX,
+    TABLE_BYTES_MAX,
     DatasetProposal,
     TableRefused,
     parsed_table,
@@ -98,6 +99,15 @@ def test_a_table_is_read_with_its_header_and_trimmed_cells() -> None:
 def test_a_table_off_its_rules_is_refused(data: bytes, says: str) -> None:
     with pytest.raises(TableRefused, match=says):
         parsed_table(data)
+
+
+def test_a_table_past_the_old_twenty_thousand_rows_is_read_without_a_doi() -> None:
+    lines = "district,value\n" + "Kachchh,1\n" * 30_000
+    table = parsed_table(lines.encode("utf-8"))
+    assert len(table.rows) == 30_000 and (ROWS_MAX, TABLE_BYTES_MAX) == (250_000, 20 * 1024 * 1024)
+    assert (
+        record_problems(proposal(doi=None, citation="A state department (2024). Artisans by district.")) == []
+    )
 
 
 def test_a_table_holds_at_most_its_rows() -> None:

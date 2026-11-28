@@ -10,6 +10,7 @@ from typing import Any
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.models import (
     Claim,
     ClaimSource,
@@ -21,7 +22,7 @@ from app.models import (
     Reaction,
     User,
 )
-from app.models.science import READING_REJECTED, live_process
+from app.models.science import live_process
 from app.research.crafts import CraftRef
 from app.research.open_work import QueueStanding
 from app.research.review_queue import READINGS, QueueDecision, QueueEntry, QueueKey, ReadingQueueItem
@@ -31,11 +32,9 @@ from app.science.units import Bounds
 
 from . import audit
 from .knowledge_view import craft_ref
-from .page_revalidation import craft_owners
 from .review_queue_errors import DecisionConflict, OwnItem, UnknownItem
 from .review_queue_fact_views import fact_sources
 from .review_queue_select import Rendered, rows_by_id
-from .stored_document_versions import drop_kept_versions
 
 __all__ = [
     "MESSAGES",
@@ -149,7 +148,7 @@ async def decide_reading(
         .join(ClaimSource, ClaimSource.claimId == Claim.id)
         .where(ClaimSource.id == row.claimSourceId)
     )
-    if writer is not None and writer == reviewer.id:
+    if writer is not None and writer == reviewer.id and not decides_own(reviewer):
         raise OwnItem(OWN_READING)
     row.reviewStatus, row.reviewedById, row.reviewedAt, row.reviewNote = status, reviewer.id, now, note
     await audit.record(
@@ -161,11 +160,6 @@ async def decide_reading(
         detail={"from": None, "to": status, "stated": row.stated},
     )
     await session.flush()
-    if status == READING_REJECTED:
-        crafts = [
-            craft for craft in (await session.scalars(reading_craft(row.id))).all() if craft is not None
-        ]
-        await drop_kept_versions(session, await craft_owners(session, crafts), now=now)
     return QueueDecision(kind=READINGS, id=row.id, status=status, message=MESSAGES[status])
 
 

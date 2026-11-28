@@ -80,8 +80,9 @@ test("routes are named once and escaped", () => {
   expect(DISTRICT_CRAFTS_PATH(449)).toBe("/map/districts/449");
 });
 
-test("professors and above build lesson packs", () => {
+test("every role builds lesson packs, and a signed-out reader does not", () => {
   const person = (role: UserRole): User => ({ id: role, email: `${role}@example.org`, name: role, role });
   const ladder: UserRole[] = ["STUDENT", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"];
-  expect(ladder.map((role) => canBuildLessons(person(role)))).toEqual([false, false, true, true, true]);
+  expect(ladder.map((role) => canBuildLessons(person(role)))).toEqual([true, true, true, true, true]);
+  expect(canBuildLessons(null)).toBe(false);
 });

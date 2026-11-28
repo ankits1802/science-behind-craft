@@ -221,7 +221,7 @@ twice.
 | `lookup` | read (anyone) | `kind` (`compound` or `entity`), `name` or `id` (a PubChem CID, or a Wikidata qid) | `LookupReply {schemaVersion 1, kind, query, compounds[{cid, title, formula, molecularWeight, iupacName, inchikey, smiles, url, licence, grade, held, heldName, synonyms[], pubchemSynonyms[], hazards? {title, url, publisher, licence, openLicence, attribution, lines[]}}], entities[{qid, label, url, licence, openLicence, grade, taxonName, pubchemCid, lines[]}], subjects[{kind, key, name, record, craftSlug?}], notices[]}`; `subjects` gives, for each record (`record` its CID or qid), what KalaVigyan holds by the key a component proposal names it with: a held compound's id, the open concepts linked to it as a material or named by its name or a synonym (shared ones first, at most 10, a craft's with its `craftSlug`), and for an entity the open concepts named by its label or taxon name, the active crafts of its name and the districts of its name (a trailing " district" dropped) as `lgd:<code>` |
 
 - **Who.** `search_sources` (but a pictures-only search) and `read_source` need a signed-in account
-  of Researcher or above (`PROPOSE_KNOWLEDGE`): they spend the Centre's keys, its fetcher and the
+  (`PROPOSE_KNOWLEDGE`, every role): they spend the Centre's keys, its fetcher and the
   Wayback Machine's goodwill. A signed-out call is challenged for sign-in like every contribute
   tool; the scope a call needs is read from its arguments (`Tool.scope_for`), so a pictures-only
   search and `lookup` are open to anyone: PubChem, Wikidata, Commons and Openverse are free and

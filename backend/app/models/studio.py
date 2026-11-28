@@ -6,7 +6,7 @@ from sqlalchemy import CheckConstraint, Date, DateTime, ForeignKey, Index, Integ
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column
 
-from app.models.base import Base, created_at, one_of, updated_at, uuid_pk
+from app.models.base import Base, created_at, one_of, retired_lapse, updated_at, uuid_pk
 from app.models.monograph_documents import SLUG_CHARS, SUBJECT_KIND_CHARS
 
 __all__ = [
@@ -54,7 +54,7 @@ class PageDraft(Base):
     report: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     result: Mapped[dict[str, Any] | None] = mapped_column(JSONB, nullable=True)
     submittedAt: Mapped[datetime | None] = _stamp()
-    expiresAt: Mapped[datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    expiresAt: Mapped[datetime] = retired_lapse()
     createdAt: Mapped[datetime] = created_at()
     updatedAt: Mapped[datetime] = updated_at()
 

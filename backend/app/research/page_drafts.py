@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Callable
-from datetime import datetime, timedelta
+from datetime import datetime
 from typing import Annotated, Any, Literal, Self
 
 from pydantic import Field, ValidationError, model_validator
@@ -10,13 +10,9 @@ from pydantic import Field, ValidationError, model_validator
 from .base import ContractModel, empty
 from .knowledge_writes import FactProposal
 from .page_proposals import (
-    COMPONENTS_MAX,
     FACT_REF_PATTERN,
-    FACTS_MAX,
     NOTE_MAX_CHARS,
-    PICTURES_MAX,
-    STRUCTURE_MAX,
-    WITHDRAWALS_MAX,
+    PAGE_BYTES_MAX,
     PageBundle,
     PageComponent,
     PageLayoutPart,
@@ -30,16 +26,11 @@ from .section_proposals import SECTIONS_MAX, SectionPart
 from .structure_proposals import StructureProposal
 
 __all__ = [
-    "DRAFTS_OPEN_MAX",
-    "DRAFT_BYTES_MAX",
-    "DRAFT_LIFETIME",
     "DRAFT_PARTS",
     "DRAFT_SCHEMA_VERSION",
     "DRAFT_STATES",
-    "LIMITS",
     "OPEN",
     "SUBMITTED",
-    "SUPPLIED_PER_DRAFT_MAX",
     "DraftAddition",
     "DraftCounts",
     "DraftPart",
@@ -56,10 +47,6 @@ __all__ = [
 ]
 
 DRAFT_SCHEMA_VERSION = 1
-DRAFT_LIFETIME = timedelta(days=14)
-DRAFTS_OPEN_MAX = 10
-DRAFT_BYTES_MAX = 4_000_000
-SUPPLIED_PER_DRAFT_MAX = 40
 LIST_ITEMS_MAX = 12
 SUMMARY_CHARS = 140
 OPEN, SUBMITTED = DRAFT_STATES = ("OPEN", "SUBMITTED")
@@ -89,13 +76,13 @@ class PageLists(ContractModel):
 
 
 class DraftParts(ContractModel):
-    facts: list[FactProposal] = Field(default_factory=list, max_length=FACTS_MAX)
-    structure: list[StructureProposal] = Field(default_factory=list, max_length=STRUCTURE_MAX)
-    components: list[PageComponent] = Field(default_factory=list, max_length=COMPONENTS_MAX)
+    facts: list[FactProposal] = Field(default_factory=list)
+    structure: list[StructureProposal] = Field(default_factory=list)
+    components: list[PageComponent] = Field(default_factory=list)
     layout: PageLayoutPart | None = None
-    pictures: list[PagePicture] = Field(default_factory=list, max_length=PICTURES_MAX)
-    supplied_sources: list[uuid.UUID] = Field(default_factory=list, max_length=SUPPLIED_PER_DRAFT_MAX)
-    withdrawals: list[PageWithdrawal] = Field(default_factory=list, max_length=WITHDRAWALS_MAX)
+    pictures: list[PagePicture] = Field(default_factory=list)
+    supplied_sources: list[uuid.UUID] = Field(default_factory=list)
+    withdrawals: list[PageWithdrawal] = Field(default_factory=list)
     sections: list[SectionPart] = Field(default_factory=list, max_length=SECTIONS_MAX, exclude_if=empty)
     lists: PageLists | None = None
     note: str | None = Field(default=None, min_length=1, max_length=NOTE_MAX_CHARS)
@@ -123,18 +110,6 @@ class DraftCounts(ContractModel):
     sections: int = Field(default=0, ge=0)
 
 
-LIMITS = DraftCounts(
-    facts=FACTS_MAX,
-    structure=STRUCTURE_MAX,
-    components=COMPONENTS_MAX,
-    layout=1,
-    pictures=PICTURES_MAX,
-    supplied_sources=SUPPLIED_PER_DRAFT_MAX,
-    withdrawals=WITHDRAWALS_MAX,
-    sections=SECTIONS_MAX,
-)
-
-
 class DraftPart(ContractModel):
     part: Literal[*DRAFT_PARTS]
     index: int = Field(ge=0)
@@ -156,11 +131,9 @@ class DraftView(ContractModel):
     state: Literal[*DRAFT_STATES]
     version: int = Field(ge=1)
     updated_at: datetime
-    expires_at: datetime
     bytes: int = Field(ge=0)
-    bytes_max: int = DRAFT_BYTES_MAX
+    bytes_max: int = PAGE_BYTES_MAX
     counts: DraftCounts
-    limits: DraftCounts = LIMITS
     parts: list[DraftPart]
     lists: PageLists | None
     preview: DraftPreviewLink | None

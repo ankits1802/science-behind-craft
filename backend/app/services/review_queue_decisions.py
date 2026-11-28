@@ -11,7 +11,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
-from app.core.roles import can
+from app.core.roles import can, decides_own
 from app.models import ImageContribution, User
 from app.models.science import READING_APPROVED, READING_REJECTED
 from app.research.open_work import REVIEW_QUEUE_LABELS
@@ -257,7 +257,7 @@ async def _refuse_own_picture(session: AsyncSession, item_id: uuid.UUID, reviewe
     contributor = await session.scalar(
         select(ImageContribution.contributorId).where(ImageContribution.id == item_id)
     )
-    if contributor is not None and contributor == reviewer.id:
+    if contributor is not None and contributor == reviewer.id and not decides_own(reviewer):
         raise OwnItem(OWN_ITEM)
 
 

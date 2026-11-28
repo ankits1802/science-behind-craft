@@ -51,7 +51,9 @@ reliability strip's spoken summary and "Curated 17 Nov 2026" from them). Every s
 opener has a `figure`. A picture whose licence carries ND terms is marked `whole: true` (decision
 0258): it takes no `focal` box (the spec refuses both), a page layout's crop is ignored for it
 (`lib/monographPlacement`), the view fits it whole at its own shape (`object-fit: contain`), and a
-page's PDF and Word copy it whole.
+page's PDF and Word copy it whole. A contributor delivers a `picture_plate` or a `specimen_plate` in any setting
+but `masthead`, its picture one the site shows under its licence (decision 0258), with its credit and never an authored page's own
+`/monographs/` file (`component_specs_authored_delivery`, decision 0259).
 
 ### ai_illustration
 

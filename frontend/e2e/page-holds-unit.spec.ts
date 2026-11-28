@@ -73,7 +73,7 @@ function held(view: PageHoldView): string {
 }
 
 const RESEARCHER: User = { id: "r", email: "r@example.org", name: "R", role: "RESEARCHER", capabilities: ["PROPOSE_KNOWLEDGE"] };
-const STUDENT: User = { id: "s", email: "s@example.org", name: "S", role: "STUDENT", capabilities: [] };
+const STUDENT: User = { id: "s", email: "s@example.org", name: "S", role: "STUDENT", capabilities: ["PROPOSE_KNOWLEDGE"] };
 
 test("a held page parses exactly as the backend serves it, waiting or confirmed", () => {
   expect(parseShape(pageHoldShape, WAITING)).toEqual(WAITING);
@@ -118,11 +118,12 @@ test("a waiting page offers confirm and discard, and a confirmed one shows each 
   expect(confirmed).not.toContain("Open the private preview");
 });
 
-test("only a Researcher or above opens a held page", () => {
+test("every contributing account opens a held page, and an account without the capability does not", () => {
   const gates = Object.fromEntries(ROUTE_GUARDS.map((guard) => [guard.path, guard.gate]));
   expect(gates["/contributions/pages"]).toBe("require(PROPOSE_KNOWLEDGE)");
   const path = `/contributions/pages/${HOLD}`;
-  expect([canAccessRoute(RESEARCHER, path), canAccessRoute(STUDENT, path)]).toEqual([true, false]);
+  const unknown: User = { ...STUDENT, capabilities: [] };
+  expect([canAccessRoute(RESEARCHER, path), canAccessRoute(STUDENT, path), canAccessRoute(unknown, path)]).toEqual([true, true, false]);
 });
 
 test("a held page shows its agent's design critique as a section of its own, waiting or confirmed", () => {

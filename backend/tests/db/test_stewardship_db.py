@@ -84,8 +84,7 @@ async def test_a_dropped_craft_leaves_the_list_and_cannot_be_dropped_twice(sessi
         await drop_craft(session, steward, SLUG, now=NOW)
 
 
-async def test_one_account_stewards_at_most_ten_crafts(session: AsyncSession) -> None:
-    steward = await account(session, OTHER)
+async def stewarding_ten(session: AsyncSession) -> None:
     slugs = list(
         await session.scalars(
             select(Craft.slug)
@@ -98,5 +97,21 @@ async def test_one_account_stewards_at_most_ten_crafts(session: AsyncSession) ->
     session.add_all([CraftSteward(userId=OTHER, craftId=craft_id, adoptedAt=NOW) for craft_id in ids])
     await session.flush()
     assert len(ids) == STEWARD_CRAFTS_MAX
+
+
+async def test_one_account_below_professor_stewards_at_most_ten_crafts(session: AsyncSession) -> None:
+    steward = await account(session, OTHER)
+    await stewarding_ten(session)
     with pytest.raises(Refused, match="stewards 10 crafts"):
         await adopt_craft(session, steward, SLUG, site=SITE, now=NOW)
+
+
+async def test_a_professor_stewards_past_ten_crafts_with_no_ceiling(session: AsyncSession) -> None:
+    steward = await account(session, OTHER)
+    steward.role = "PROFESSOR"
+    await stewarding_ten(session)
+    package = await adopt_craft(session, steward, SLUG, site=SITE, now=NOW)
+    assert package.craft.slug == SLUG
+    mine = await my_crafts(session, steward, site=SITE, now=NOW)
+    assert mine.adopted_max is None and SLUG in [craft.craft.slug for craft in mine.crafts]
+    assert f"stewards {mine.adopted} crafts, with no ceiling for its role" in mine.message

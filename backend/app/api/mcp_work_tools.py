@@ -44,7 +44,7 @@ __all__ = ["WORK_TOOLS", "MyWork", "ReservedTasks", "StewardReply"]
 ADOPT, DROP = STEWARD_ACTIONS = ("adopt", "drop")
 GAVE_BACK = "Gave back {released} tasks and refused {refused}; this account now holds {count} of its {most}."
 ADOPTED = "This account stewards {slug}; its tasks not open at your last look come first, as new gaps."
-NOT_STEWARD = "Stewardship is for accounts of Researcher or above; this account holds only its tasks."
+NOT_STEWARD = "Stewardship is for accounts that contribute; this account holds only its tasks."
 LIST_DESCRIPTION = (
     "What still needs work, as tasks computed from each craft's, family's and category's completeness: missing "
     "or thin fields, sections to write from stored facts, missing components (What-if, molecules, map, reaction "
@@ -72,7 +72,7 @@ STEWARD_DESCRIPTION = (
     "Adopts a craft or family for this account as its steward, and its open work comes back as one package "
     "with the gaps opened since the last look ahead of the rest; or drops it, and its open work stays open to "
     "everyone. Stewardship never reserves a task and never blocks anyone else. An account stewards at most "
-    f"{STEWARD_CRAFTS_MAX} crafts."
+    f"{STEWARD_CRAFTS_MAX} crafts; a Professor, Admin or Master Admin stewards as many as it chooses."
 )
 
 TaskKey = Annotated[str, Field(min_length=1, max_length=TASK_KEY_MAX_CHARS)]
@@ -132,7 +132,7 @@ class StewardCraft(Arguments):
 
 class MyWork(MyTasks):
     crafts: list[StewardPackage] = Field(default_factory=list)
-    crafts_max: int = STEWARD_CRAFTS_MAX
+    crafts_max: int | None = STEWARD_CRAFTS_MAX
     message: str
 
 

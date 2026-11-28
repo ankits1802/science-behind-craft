@@ -8,16 +8,16 @@ from pydantic import Field, PrivateAttr, ValidationError
 
 from app.core.errors import InvalidInput
 from app.core.mcp_scopes import REVIEW_SCOPE
-from app.core.roles import Capability, can
+from app.core.roles import Capability, can, reviews_queue
 from app.data.page_review_view import PAGE_REVIEW_VIEW_URI
 from app.models import ArtisanContribution, User
 from app.research.base import ContractModel
 from app.research.crafts import CraftRef
 from app.research.page_proposal_review import PageProposalLine, PageProposalView
-from app.research.page_refresh import CHANGED, MCP_ORIGIN, PageRefreshState
+from app.research.page_refresh import CHANGED, EVERY, MCP_ORIGIN, PageRefreshState
 from app.research.review_labels import queue_label
 from app.research.review_queue import ReviewFilters
-from app.research.staged_reviews import BATCH_DAYS, MCP_QUEUE_KINDS, STAGED_ITEMS_PER_DAY_MAX, StagedDecision
+from app.research.staged_reviews import MCP_QUEUE_KINDS, StagedDecision
 from app.services.oauth_bearer import McpCaller
 from app.services.page_refresh_jobs import RefreshAsk, RefreshRefused, refresh_state
 from app.services.page_refresh_run import launch_refresh
@@ -37,9 +37,11 @@ from .mcp_tool_base import ADMIN_GROUP, READ_ONLY, WRITES, Arguments, Tool, Tool
 __all__ = ["REVIEW_TOOLS", "QueueReply", "RefreshReply", "StageReply", "staged_decision"]
 
 NOT_AN_ADMIN = "{tool} is for Admin and Master Admin accounts signed in with the review scope."
+NOT_A_REVIEWER = "{tool} is for Professor, Admin and Master Admin accounts signed in with the review scope."
 NO_TRANSCRIPTS = "Testimony is reviewed on the site, not over MCP."
 QUEUE_DESCRIPTION = (
-    "For Admins: the review queue (facts, components, layouts, structure, readings, map layers, stages, "
+    "For Admins, and Professors for the facts, structure, readings, stages and sections they review: the "
+    "review queue (facts, components, layouts, structure, readings, map layers, stages, "
     "searched pictures whose checks disagree), filtered by kinds, craft and origin, newest to oldest; or one "
     "item whole with everything its card on the Review page shows: quotes, sources, gate checks, filing "
     "verdict, held reason and suggested craft. Any checked picture's link opens by its id, and approving or "
@@ -49,25 +51,29 @@ QUEUE_DESCRIPTION = (
     "each sentence, component and picture marked added, changed or removed, and its renderer's pictures."
 )
 STAGE_DESCRIPTION = (
-    "For Admins: stages up to 20 decisions for a person to confirm. Nothing is published, changed or shown to "
-    "readers until an Admin confirms the batch on the Review page; the server never applies what an app "
+    "For Admins, and Professors for the kinds they review: stages up to 20 decisions for a person to "
+    "confirm. Nothing is published, changed or shown to readers until the person confirms the batch (a "
+    "Professor their own, in the client; an Admin any, on the Review page); the server never applies what an app "
     "proposes. Each decision names the item's kind and id, an action the Review page allows (approve or "
     "reject; raise or retract a fact; approve a fact with craft or family to re-file it; correct a source's "
     "title, authors, year, journal or kind; clear a fact's sources-differ mark; remove or edit published "
-    "content, kept in the record; approve or reject a page proposal, kind PAGES, "
+    "content, kept in the record (an ordinary removal or edit takes only the item out of the page's kept "
+    "editions; takedown true, for a legal takedown alone, deletes every kept edition of its pages); approve "
+    "or reject a page proposal, kind PAGES, "
     "as a whole page, one chapter or one component with page) and a reason of at least 12 characters. Each "
     "is checked by the rules the Review page and the original gates apply; refused ones say why. "
-    f"At most {STAGED_ITEMS_PER_DAY_MAX} a day; a batch expires after {BATCH_DAYS} days. A client that shows "
+    "A batch waits until an Admin confirms or discards it, with no daily ceiling. A client that shows "
     "forms asks the signed-in person at once to confirm all, some or none; only the person's answer confirms."
 )
 REFRESH_DESCRIPTION = (
     "For Admins: the page refresh's state, or with start true a new refresh, which rebuilds the pages and "
     "stored documents that changed since the last refresh and refreshes them on the site, one job at a time, "
-    "at most once in ten minutes. It calls no model. Each reply gives the job's progress and outcome."
+    "at most once in ten minutes; with every true as well, a Master Admin refreshes every page on the site, "
+    "as often as that. It calls no model. Each reply gives the job's progress and outcome."
 )
 STAGED_MESSAGE = (
     "Nothing is published yet. {count} decisions wait in a staged batch until an Admin confirms them on "
-    "{url}, within {days} days. {refused}"
+    "{url}. {refused}"
 )
 NONE_STAGED = "Nothing was staged: every decision was refused. Nothing is published or changed."
 UNNAMED = "Name the item by its id, or a component by its label."
@@ -114,6 +120,9 @@ class QueueReply(ContractModel):
 
 class RefreshArguments(Arguments):
     start: bool = Field(default=False, description="True starts a refresh of what changed")
+    every: bool = Field(
+        default=False, description="With start, a Master Admin refreshes every page on the site instead"
+    )
 
 
 class RefreshReply(ContractModel):
@@ -129,10 +138,17 @@ def _admin(context: ToolContext, tool: str) -> User:
     return user
 
 
+def _reviewer(context: ToolContext, tool: str) -> User:
+    user = context.user
+    if user is None or REVIEW_SCOPE not in context.scopes or not reviews_queue(user):
+        raise InvalidInput(NOT_A_REVIEWER.format(tool=tool))
+    return user
+
+
 def _caller(context: ToolContext, tool: str) -> McpCaller:
-    _admin(context, tool)
+    _reviewer(context, tool)
     if context.caller is None:
-        raise InvalidInput(NOT_AN_ADMIN.format(tool=tool))
+        raise InvalidInput(NOT_A_REVIEWER.format(tool=tool))
     return context.caller
 
 
@@ -144,7 +160,7 @@ ADAPTERS = QueueAdapters(objects=None, turns_of=_no_transcripts)
 
 
 async def _review_queue(context: ToolContext, arguments: ReviewQueueArguments) -> QueueReply:
-    user, now = _admin(context, "review_queue"), datetime.now(UTC)
+    user, now = _reviewer(context, "review_queue"), datetime.now(UTC)
     if arguments.published is not None:
         read = await read_published(context, arguments.published)
         return QueueReply(
@@ -225,8 +241,6 @@ async def _stage_reviews(context: ToolContext, arguments: StageArguments) -> Sta
         batch_id=None if staged.batch is None else staged.batch.id,
         staged=kept,
         refused=sorted(refused, key=lambda line: line.index),
-        staged_today=staged.today,
-        expires_at=None if staged.batch is None else staged.batch.expiresAt,
         confirm_at=url,
         message=_staged_message(len(kept), len(refused), url),
     )
@@ -255,7 +269,7 @@ def _staged_message(count: int, refused: int, url: str) -> str:
     if count == 0:
         return NONE_STAGED
     said = f"{refused} were refused; each says why." if refused else ""
-    return STAGED_MESSAGE.format(count=count, url=url, days=BATCH_DAYS, refused=said).strip()
+    return STAGED_MESSAGE.format(count=count, url=url, refused=said).strip()
 
 
 async def _refresh_pages(context: ToolContext, arguments: RefreshArguments) -> RefreshReply:
@@ -264,12 +278,15 @@ async def _refresh_pages(context: ToolContext, arguments: RefreshArguments) -> R
     started = False
     if arguments.start:
         caller = _caller(context, "refresh_pages")
-        ask = RefreshAsk(CHANGED, MCP_ORIGIN, user, client_name=caller.client_name)
+        ask = RefreshAsk(
+            EVERY if arguments.every else CHANGED, MCP_ORIGIN, user, client_name=caller.client_name
+        )
         if context.background is None:
             raise InvalidInput("This server cannot run a refresh from here; start it on the site's settings.")
         try:
             await launch_refresh(context.session, ask, context.background, now=now)
-            started, message = True, "A refresh of what changed has started; call again to follow it."
+            what = "every page" if arguments.every else "what changed"
+            started, message = True, f"A refresh of {what} has started; call again to follow it."
         except RefreshRefused as refused:
             message = refused.message
     state = await refresh_state(context.session, user, now=datetime.now(UTC))

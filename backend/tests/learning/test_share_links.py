@@ -36,6 +36,7 @@ TOKEN = "k7Qm2vX9pL4sT8wB1nR6yC3dF5gH0jZa"
 ASKER = User(id=uuid.UUID(int=21), name="Meera Iyer", email="meera@example.org", role="RESEARCHER")
 PROFESSOR = User(id=uuid.UUID(int=22), name="Asha Mehta", email="asha@example.org", role="PROFESSOR")
 STUDENT = User(id=uuid.UUID(int=23), name="Ravi Shah", email="ravi@example.org", role="STUDENT")
+UNKNOWN = User(id=uuid.UUID(int=24), name="Mira Das", email="mira@example.org", role="VISITOR")
 LATEST = ExplainerVersionDocument.model_validate(learning(VERSIONS)["latest"])
 EXPLAINER_ID = LATEST.mark.explainer_id
 SHARED_AT = datetime(2026, 11, 18, 9, 30, tzinfo=UTC)
@@ -251,7 +252,8 @@ def test_only_a_lesson_builder_shares_a_lesson_and_only_their_own(monkeypatch: p
     assert client(PROFESSOR).put(f"/api/lessons/{uuid.uuid4()}/share").status_code == 404
     assert client(PROFESSOR).delete(f"/api/lessons/{pack_id}/share").status_code == 204
     assert client(PROFESSOR).delete(f"/api/lessons/{uuid.uuid4()}/share").status_code == 404
-    assert client(STUDENT).put(f"/api/lessons/{pack_id}/share").status_code == 403
+    assert client(STUDENT).put(f"/api/lessons/{uuid.uuid4()}/share").status_code == 404
+    assert client(UNKNOWN).put(f"/api/lessons/{pack_id}/share").status_code == 403
 
 
 async def test_a_public_explainer_keeps_what_an_anonymous_reader_may_quote(
@@ -322,7 +324,7 @@ def test_a_former_lesson_builder_still_reads_and_stops_their_own_share(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     pack_id = golden_pack().id
-    owned = (STUDENT.id, pack_id)
+    owned = (UNKNOWN.id, pack_id)
 
     async def share_of(session: Any, user_id: uuid.UUID, lesson_id: uuid.UUID) -> Any:
         return LESSON_SHARED if (user_id, lesson_id) == owned else None
@@ -332,7 +334,7 @@ def test_a_former_lesson_builder_still_reads_and_stops_their_own_share(
 
     monkeypatch.setattr(lessons, "lesson_share", share_of)
     monkeypatch.setattr(lessons, "unshare_lesson", unshare)
-    former = client(STUDENT)
+    former = client(UNKNOWN)
     assert former.get(f"/api/lessons/{pack_id}/share").json()["path"] == f"/shared/lessons/{TOKEN}"
     assert former.delete(f"/api/lessons/{pack_id}/share").status_code == 204
     assert former.get(f"/api/lessons/{uuid.uuid4()}/share").status_code == 404

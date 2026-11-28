@@ -97,11 +97,16 @@ export const STAGED_ACTION_LABELS: Record<StagedAction, string> = {
   edit: "Change it as shown"
 };
 
+export const TAKEDOWN_LINE = "A legal takedown: every kept edition of its pages is deleted, not only this item.";
+
+export function isTakedown(item: StagedItemView): boolean {
+  return item.decision.takedown === true;
+}
+
 export const BATCH_STATUS_LABELS: Record<BatchStatus, string> = {
   OPEN: "Open",
   CONFIRMED: "Confirmed",
-  DISCARDED: "Discarded",
-  EXPIRED: "Expired"
+  DISCARDED: "Discarded"
 };
 
 export const ITEM_STATE_LABELS: Record<ItemState, string> = {

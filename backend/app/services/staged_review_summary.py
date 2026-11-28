@@ -8,7 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import StagedReview, StagedReviewItem, User
 from app.research.staged_review_words import decision_words
-from app.research.staged_reviews import OPEN, StagedDecision, batch_status
+from app.research.staged_reviews import OPEN, StagedDecision
 
 from .page_proposal_reviews import page_touches
 from .staged_review_views import batch_items
@@ -28,7 +28,6 @@ class StagedLineWords:
 class StagedSummary:
     batch_id: uuid.UUID
     client_name: str
-    expires_at: datetime
     lines: tuple[StagedLineWords, ...]
 
 
@@ -40,12 +39,12 @@ async def own_open_batch(
         return None
     if batch.grantId is not None and batch.grantId != grant_id:
         return None
-    return batch if batch_status(batch.status, batch.expiresAt, now=now) == OPEN else None
+    return batch if batch.status == OPEN else None
 
 
 async def staged_summary(session: AsyncSession, batch: StagedReview, *, site: str) -> StagedSummary:
     lines = [await _line(session, item, site=site) for item in await batch_items(session, batch.id)]
-    return StagedSummary(batch.id, batch.clientName, batch.expiresAt, tuple(lines))
+    return StagedSummary(batch.id, batch.clientName, tuple(lines))
 
 
 async def _line(session: AsyncSession, item: StagedReviewItem, *, site: str) -> StagedLineWords:

@@ -144,16 +144,16 @@ def test_offline_access_is_accepted_and_grants_nothing_more_since_refresh_tokens
 @pytest.mark.parametrize(
     ("role", "held"),
     [
-        ("STUDENT", ("read", "ask")),
-        ("ARTISAN", ("read", "ask")),
+        ("STUDENT", ("read", "ask", "contribute")),
+        ("ARTISAN", ("read", "ask", "contribute")),
         ("RESEARCHER", ("read", "ask", "contribute")),
-        ("PROFESSOR", ("read", "ask", "contribute")),
+        ("PROFESSOR", ("read", "ask", "contribute", "review")),
         ("ADMIN", ("read", "ask", "contribute", "review")),
         ("MASTER_ADMIN", ("read", "ask", "contribute", "review")),
         ("UNKNOWN", ("read",)),
     ],
 )
-def test_review_is_for_admins_with_two_step_on_and_contribute_needs_propose_knowledge(
+def test_review_is_for_professors_and_above_with_two_step_on_and_every_role_contributes(
     role: str, held: tuple[str, ...]
 ) -> None:
     assert held_scopes(account(role), ("read", "ask", "contribute", "review")) == held
@@ -171,11 +171,12 @@ def test_review_is_for_admins_with_two_step_on_and_contribute_needs_propose_know
         (grantor("MASTER_ADMIN"), True),
         (grantor("ADMIN", two_step=False), False),
         (grantor("MASTER_ADMIN", two_step=False), False),
-        (grantor("PROFESSOR"), False),
+        (grantor("PROFESSOR"), True),
+        (grantor("PROFESSOR", two_step=False), False),
         (grantor("RESEARCHER"), False),
     ],
 )
-def test_review_is_granted_by_an_admin_with_two_step_however_long_ago_they_signed_in(
+def test_review_is_granted_by_a_professor_or_above_with_two_step_however_long_ago_they_signed_in(
     who: Grantor, may: bool
 ) -> None:
     assert who.may_grant("review") is may
@@ -219,12 +220,17 @@ def test_a_person_grants_only_what_was_asked_and_what_their_role_holds() -> None
     assert granted_scopes(grantor("ADMIN"), ("read", "review"), ("review",)) == ("read", "review")
     with pytest.raises(InvalidInput):
         granted_scopes(grantor("ADMIN"), ("read", "ask"), ("review",))
+    assert granted_scopes(grantor("PROFESSOR"), ("read", "review"), ("review",)) == ("read", "review")
     with pytest.raises(InvalidInput):
-        granted_scopes(grantor("PROFESSOR"), ("read", "review"), ("review",))
+        granted_scopes(grantor("PROFESSOR", two_step=False), ("read", "review"), ("review",))
+    with pytest.raises(InvalidInput):
+        granted_scopes(grantor("RESEARCHER"), ("read", "review"), ("review",))
     with pytest.raises(InvalidInput):
         granted_scopes(grantor("ADMIN", two_step=False), ("read", "review"), ("review",))
-    with pytest.raises(InvalidInput):
-        granted_scopes(grantor("STUDENT"), ("read", "contribute"), ("contribute",))
+    assert granted_scopes(grantor("STUDENT"), ("read", "contribute"), ("contribute",)) == (
+        "read",
+        "contribute",
+    )
 
 
 def test_registration_is_for_public_clients_with_safe_redirects() -> None:

@@ -39,6 +39,7 @@ from app.research.vocabulary import weakest_level
 
 from .category_register import CategoryRecord, MemberRecord
 from .curated_category_index import CuratedCategoryPage, IndexSentenceRefs
+from .curated_index import holds_dossier
 from .knowledge_view import ClaimView
 
 __all__ = ["CategoryClaimFacts", "CategoryPageRecords", "category_list", "category_page", "category_summary"]
@@ -80,7 +81,7 @@ def category_page(records: CategoryPageRecords) -> CategoryPage:
     return CategoryPage(
         schema_version=CATEGORY_PAGE_SCHEMA_VERSION,
         category=_category_ref(records.category),
-        curated=curated is not None,
+        curated=curated is not None and holds_dossier(curated),
         curation=_curation(curated),
         hero=next(
             (CategoryHero(media=p.media, caption=p.caption) for p in pictures if p.media.display == INLINE),
@@ -143,7 +144,7 @@ def _category_ref(category: CategoryRecord) -> CategoryRef:
 
 
 def _curation(curated: CuratedCategoryPage | None) -> CategoryCuration | None:
-    if curated is None:
+    if curated is None or not holds_dossier(curated):
         return None
     return CategoryCuration(
         version=curated.version,

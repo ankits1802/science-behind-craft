@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import Refused
+from app.core.roles import decides_own
 from app.models import Claim, Craft, ProcessStage, Source, StructureProposal as ProposalRow, User
 from app.research.crafts import CraftRef
 from app.research.review_queue import STRUCTURE, QueueDecision, StructureQueueItem
@@ -32,10 +33,10 @@ from .curated_index import CuratedPage
 from .knowledge_view import craft_ref
 from .review_queue_errors import DecisionConflict, OwnItem, UnknownItem
 from .review_queue_select import Rendered, rows_by_id
-from .structure_proposals_owner import StructureOwner, owner_page, proposal_owner
+from .structure_proposals_owner import StructureOwner, page_or_started, proposal_owner
 from .structure_proposals_page import OwnerPage, current_value, material_of, stage_of, target_problem
 from .structure_proposals_review import approve_structure, reject_structure
-from .structure_proposals_write import NO_PAGE, held_claims
+from .structure_proposals_write import held_claims
 
 __all__ = ["approve_structure_item", "reject_structure_item", "structure_items"]
 
@@ -53,7 +54,7 @@ SITE_RELATIVE = ""
 @dataclass(frozen=True)
 class _Subject:
     owner: StructureOwner
-    page: OwnerPage | None
+    page: OwnerPage
     held: frozenset[uuid.UUID] | None
 
 
@@ -109,7 +110,7 @@ async def _pending(session: AsyncSession, proposal_id: uuid.UUID, reviewer: User
     row = await session.get(ProposalRow, proposal_id, with_for_update=True)
     if row is None:
         raise UnknownItem(f"No structure proposal has the id {proposal_id}.")
-    if row.proposerId == reviewer.id:
+    if row.proposerId == reviewer.id and not decides_own(reviewer):
         raise OwnItem("A reviewer does not decide their own proposal.")
     if row.status != PENDING_STATUS:
         raise DecisionConflict(f"This proposal is {row.status.lower()} already. Reload the queue.")
@@ -120,7 +121,7 @@ async def _subject(session: AsyncSession, row: ProposalRow) -> _Subject | None:
     owner = await proposal_owner(session, row)
     if owner is None:
         return None
-    page = await owner_page(session, owner, lock=False)
+    page = await page_or_started(session, owner, at=row.createdAt)
     return _Subject(owner, page, await held_claims(session, owner))
 
 
@@ -193,8 +194,6 @@ def _review(row: ProposalRow, subject: _Subject, known: _Known) -> StructureRevi
 def _stale(item: Any, subject: _Subject) -> str | None:
     if item.kind == GROUP_NAME:
         return None
-    if subject.page is None:
-        return NO_PAGE
     return target_problem(subject.page, item, held=subject.held)
 
 

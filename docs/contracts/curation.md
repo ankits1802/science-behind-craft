@@ -610,7 +610,7 @@ Runs on every deploy right after `seed_crafts`, `seed_claims` and `seed_district
 the seed's edge sentences (claims with `subjectType` `EDGE` and origin `IMPORT` become `WITHDRAWN`,
 a review event each; their `ConceptEdge` rows stay), then imports every dossier whose checks pass
 (the rules above and a current check file), each whole or not at all, then retires the seed rows of
-every craft with a curated dossier (`curation_seed_rows.retire_curated_seed_rows`, decision 0142):
+every craft with a curated dossier, a page started by structure not being one (`curation_seed_rows.retire_curated_seed_rows`, decision 0142):
 its seed claims (a claim the seed's review event `seed import <id>` marks, on the craft's concepts
 or their edges, not hidden) become `SUPERSEDED` with a review event (`systemActor` `curation`, the
 status it had kept as `fromStatus`), and its `Seed process` is archived (`Process.archivedAt`), so

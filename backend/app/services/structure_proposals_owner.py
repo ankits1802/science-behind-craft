@@ -2,9 +2,11 @@ from __future__ import annotations
 
 import uuid
 from dataclasses import dataclass
+from datetime import datetime
 from typing import Any
 
 from sqlalchemy import func, select, update
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
@@ -22,6 +24,7 @@ from app.research.structure_proposals import CATEGORY_SUBJECT, CRAFT_SUBJECT, St
 from . import knowledge_view
 from .curated_category_index import stored_category_page
 from .curated_index import stored_curated_page
+from .curated_started import started_category_page, started_craft_page, started_digest
 from .structure_proposals_page import OwnerPage
 
 __all__ = [
@@ -30,7 +33,10 @@ __all__ = [
     "claim_marker",
     "owned_claim_ids",
     "owner_page",
+    "page_or_started",
+    "page_to_write",
     "proposal_owner",
+    "started_page",
     "store_owner_page",
     "subject_owner",
     "taken_claim_keys",
@@ -95,6 +101,35 @@ async def owner_page(session: AsyncSession, owner: StructureOwner, *, lock: bool
         return stored_category_page(owner.id, stored)
     query = select(CuratedCraft.page).where(CuratedCraft.craftId == owner.id)
     return stored_curated_page(owner.id, await session.scalar(query.with_for_update() if lock else query))
+
+
+def started_page(owner: StructureOwner, *, at: datetime) -> OwnerPage:
+    if owner.is_category:
+        return started_category_page(owner.slug, at=at)
+    return started_craft_page(owner.slug, at=at)
+
+
+async def page_or_started(session: AsyncSession, owner: StructureOwner, *, at: datetime) -> OwnerPage:
+    page = await owner_page(session, owner, lock=False)
+    return page if page is not None else started_page(owner, at=at)
+
+
+async def page_to_write(session: AsyncSession, owner: StructureOwner, *, at: datetime) -> OwnerPage | None:
+    page = await owner_page(session, owner, lock=True)
+    if page is not None:
+        return page
+    started = started_page(owner, at=at)
+    table, key = (CuratedCategory, "categoryId") if owner.is_category else (CuratedCraft, "craftId")
+    values = {
+        key: owner.id,
+        "version": started.version,
+        "curatedAt": started.curated_at,
+        "coverage": started.coverage,
+        "digest": started_digest(started),
+        "page": started.model_dump(mode="json", by_alias=True),
+    }
+    await session.execute(insert(table).values(values).on_conflict_do_nothing(index_elements=[key]))
+    return await owner_page(session, owner, lock=True)
 
 
 async def store_owner_page(session: AsyncSession, owner: StructureOwner, page: OwnerPage) -> None:
