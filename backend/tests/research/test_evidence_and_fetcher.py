@@ -91,10 +91,10 @@ async def test_an_adapter_meets_the_protocol_end_to_end() -> None:
 
 def test_fetch_requests_may_tighten_caps_but_never_loosen_them() -> None:
     request = FetchRequest(url="https://example.org/a.pdf")
-    assert (request.timeout_seconds, request.max_bytes) == (10.0, 3 * 1024 * 1024)
+    assert (request.timeout_seconds, request.max_bytes) == (30.0, 16 * 1024 * 1024)
     assert FetchRequest(url="https://example.org/", max_bytes=1024).max_bytes == 1024
     for changes in [
-        {"timeoutSeconds": 30},
+        {"timeoutSeconds": 31},
         {"maxBytes": FETCH_MAX_BYTES + 1},
         {"url": "http://example.org/"},
         {"url": "https://exa mple.org/"},
