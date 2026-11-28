@@ -94,3 +94,30 @@ async def test_a_fact_no_section_cites_follows_its_field_s_section_and_a_cited_o
     fact_ref = next(ref for ref, unit in document.content.units.items() if unit is listed)
     assert fact_ref in {entry.ref for entry in document.content.layout if entry.chapter == "chem"}
     assert all(unit.tag != "li" for unit in units_with(document, CRAFT_TEXT[:20]))
+
+
+async def test_a_field_lists_every_fact_no_section_cites_past_the_old_twelve(session: AsyncSession) -> None:
+    for number in range(1, 15):
+        claim_id = key(f"many-{number}")
+        session.add(
+            Claim(
+                id=claim_id,
+                subjectType="CONCEPT",
+                subjectId=EXPOSURE,
+                predicate="states",
+                text=f"Printers in the district record health finding number {number} in their own workshops.",
+                evidenceLevel="PROVISIONAL",
+                origin="CONTRIBUTION",
+                field="HEALTH",
+                sensitivity="OPEN",
+            )
+        )
+        await session.flush()
+        session.add(
+            ClaimSource(claimId=claim_id, sourceId=PAPER, quote=None, locator="p. 5", quoteCheck="NA")
+        )
+    await session.flush()
+    document = await generated_document(session, "craft", CRAFT_SLUG)
+    assert document is not None
+    listed = [unit for unit in document.content.units.values() if unit.tag == "li" and unit.field == "HEALTH"]
+    assert len(listed) == 15
