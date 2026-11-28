@@ -25,6 +25,7 @@ __all__ = [
     "SPECIES_MARKS",
     "SPECIES_PER_SCENE_MAX",
     "SPECIES_ROLES",
+    "STATED_COLOUR",
     "TOOLS",
     "VESSELS",
     "WATER_FORMS",
@@ -48,8 +49,9 @@ SPECIES_ROLES = ("reactant", "reagent", "product")
 SPECIES_MARKS = ("clear", "gas", "ion")
 KIT_MOTIONS = ("dip", "take", "dry", "react")
 EARTH = "earth"
+STATED_COLOUR = r"^#[0-9A-Fa-f]{6}$"
 PARTS_PER_PANEL_MAX = 3
-SPECIES_PER_SCENE_MAX = 8
+SPECIES_PER_SCENE_MAX = 16
 LAYERS_MIN = 2
 LAYERS_MAX = 6
 LAYOUTS = ("steps", "before_after", "section", "sequence")
@@ -178,6 +180,7 @@ def kit_vocabulary() -> dict[str, Any]:
         "speciesPerSceneMax": SPECIES_PER_SCENE_MAX,
         "layers": [LAYERS_MIN, LAYERS_MAX],
         "earth": EARTH,
+        "statedColour": STATED_COLOUR,
         "motions": list(KIT_MOTIONS),
         "motifs": list(MOTIFS),
         "parts": {name: part.as_dict() for name, part in KIT_PARTS.items()},

@@ -1,6 +1,8 @@
 from __future__ import annotations
 
+import re
 from collections.abc import Collection, Iterator, Sequence
+from dataclasses import dataclass
 from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, Field, model_validator
@@ -9,6 +11,7 @@ from .art_kit import (
     CLOTH_FORMS,
     HEAT_SOURCES,
     KIT_MOTIONS,
+    KIT_PARTS,
     LAYERS_MAX,
     LAYERS_MIN,
     LAYOUTS,
@@ -20,6 +23,7 @@ from .art_kit import (
     SPECIES_MARKS,
     SPECIES_PER_SCENE_MAX,
     SPECIES_ROLES,
+    STATED_COLOUR,
     TOOLS,
     VESSELS,
     WATER_FORMS,
@@ -45,21 +49,27 @@ __all__ = [
     "SectionLayer",
     "SectionPart",
     "SpeciesPart",
+    "StatedColour",
     "ToolPart",
     "WaterPart",
     "kit_label_problems",
     "kit_labels",
+    "kit_stated_colours",
     "motion_problem",
     "part_labels",
     "parts_problem",
+    "stated_colour",
+    "stated_colours",
 ]
 
 KIT_DIAGRAM = "diagram"
 TOKEN_PREFIX = "--"
 NOT_RECORDED = (
-    "{token} is not a depicted material the design system records: a kit part takes a --dye-* or --dip-* "
-    "material by its token, and a material no record holds is asked for first"
+    "{token} is not a depicted material the design system records or a colour written #RRGGBB: a kit part "
+    "takes a --dye-* or --dip-* material by its token, or the material's own colour as #RRGGBB when the "
+    "facts its label cites state that colour"
 )
+STATED = re.compile(STATED_COLOUR)
 UNCITED = (
     "the unit {ref}, the label of {where}, cites no fact: a kit part's label rests on the facts that state it"
 )
@@ -82,7 +92,13 @@ ONLY_A_REACTANT_BREAKS = (
 COLOUR_OR_MARK = "a species is drawn in its material's colour or by its mark (clear, gas or ion), not both"
 
 
+def stated_colour(material: object) -> bool:
+    return isinstance(material, str) and STATED.fullmatch(material) is not None
+
+
 def _material(token: str) -> str:
+    if stated_colour(token):
+        return token
     if not token.startswith(TOKEN_PREFIX) or token.removeprefix(TOKEN_PREFIX) not in MATERIAL_ROLES:
         raise ValueError(NOT_RECORDED.format(token=token))
     return token
@@ -272,8 +288,39 @@ def kit_labels(spec: DeclaredDiagramSpec) -> Iterator[tuple[str, str]]:
         yield from part_labels(panel.parts, f"panel {at}")
 
 
+@dataclass(frozen=True)
+class StatedColour:
+    colour: str
+    label: str
+    where: str
+
+
+def stated_colours(parts: Sequence[KitPartSpec], where: str) -> Iterator[StatedColour]:
+    for part in parts:
+        for path in KIT_PARTS[part.part].materials:
+            colour = _held(part, path)
+            if stated_colour(colour):
+                yield StatedColour(str(colour), part.label, f"{where}'s {part.part} part")
+        if isinstance(part, SectionPart):
+            for depth, layer in enumerate(part.layers, start=1):
+                if stated_colour(layer.material):
+                    yield StatedColour(layer.material, layer.label, f"layer {depth} of {where}'s section")
+
+
+def kit_stated_colours(spec: DeclaredDiagramSpec) -> Iterator[StatedColour]:
+    for at, panel in enumerate(spec.panels, start=1):
+        yield from stated_colours(panel.parts, f"panel {at}")
+
+
 def kit_label_problems(spec: DeclaredDiagramSpec, cited: Collection[str]) -> list[str]:
     return [UNCITED.format(ref=ref, where=where) for ref, where in kit_labels(spec) if ref not in cited]
+
+
+def _held(part: object, path: str) -> object:
+    value = part
+    for name in path.split("."):
+        value = getattr(value, name, None)
+    return value
 
 
 def _moves(part: object, name: str) -> bool:

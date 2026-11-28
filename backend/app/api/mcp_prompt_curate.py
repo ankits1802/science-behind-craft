@@ -37,7 +37,7 @@ CURATE_GUIDE = (
     "chapters, the design system and the kit among them). `get_page` gives the playbook and the bar again "
     "with a page's coverage; `edit_draft` each component kind's design rules or cookbook entry as you add "
     "it, and the design pages "
-    "before a page's first components, which wait for the read_token that comes with those pages; "
+    "with a page's first components, which go in at once; "
     "`preview_page` the checklist page of every rule its report fails; `give_pictures` the picture rules; "
     "`compose_component` the storyboard."
 )
@@ -88,9 +88,9 @@ COMPONENTS_STEP = (
     "this page's facts. Fill a declared kind by the component cookbook (`cookbook/1`): a chart, "
     "fact_table, timeline_map or map_layer from a dataset, every value stated by a cited fact or a stored row. "
     "Call `edit_draft` with each in add as {proposal, cites}, and with the layout on the version `get_page` "
-    "gave, each component in its chapter with its role, size and crop. The page's first components are "
-    "answered with the design pages and wait for the read_token they carry; each later add hands you its "
-    "kind's design rules."
+    "gave, each component in its chapter with its role, size and crop. The page's first components go in "
+    "at once and are answered with the design pages and their read_token, which says you read them; each "
+    "later add hands you its kind's design rules."
 )
 PICTURES_STEP = (
     "Give the pictures the page lacks, the masthead first: an open-licence picture `search_sources` finds "

@@ -29,7 +29,13 @@ from app.research.article_sections import SectionSentence
 from app.research.monograph_page import ComponentEntry, MonographContent, TextUnit
 
 from . import knowledge_view
-from .monograph_document import authored_document, craft_page_url, has_authored_content, store_document
+from .monograph_document import (
+    authored_document,
+    component_facts,
+    craft_page_url,
+    has_authored_content,
+    store_document,
+)
 from .monograph_generated_sections import SectionOwner, publish_section
 
 __all__ = [
@@ -37,6 +43,7 @@ __all__ = [
     "SECTION_TAGS",
     "MonographLoad",
     "cited_refs",
+    "component_refs",
     "component_units",
     "load_monograph",
 ]
@@ -91,6 +98,7 @@ class _Loading:
     content: MonographContent
     claims: Mapping[str, _Fact]
     report: MonographLoad
+    facts: Mapping[str, Sequence[str]]
 
 
 async def load_monograph(session: AsyncSession, content: MonographContent, *, now: datetime) -> MonographLoad:
@@ -98,12 +106,13 @@ async def load_monograph(session: AsyncSession, content: MonographContent, *, no
     if craft is None:
         raise InvalidInput(f"No craft has the slug {content.craft_slug}")
     report = MonographLoad(craft_slug=craft.slug)
-    claims = await _facts(session, craft.id, content)
+    facts = component_facts(content.craft_slug)
+    claims = await _facts(session, craft.id, [*content.citation_claims.values(), *facts.values()])
     sections = _sections(content, claims, report)
     for discipline, sentences in sections.items():
         written = await publish_section(session, SectionOwner.craft(craft.id), discipline, sentences)
         (report.sections_written if written else report.sections_unchanged).append(discipline)
-    loading = _Loading(craft=craft, content=content, claims=claims, report=report)
+    loading = _Loading(craft=craft, content=content, claims=claims, report=report, facts=facts)
     for component in content.components:
         await _register(session, loading, component)
     await session.flush()
@@ -122,13 +131,15 @@ async def _store_document(session: AsyncSession, craft: Craft, content: Monograp
     return await store_document(session, authored_document(content, title=craft.name, page_url=page_url))
 
 
-async def _facts(session: AsyncSession, craft_id: uuid.UUID, content: MonographContent) -> dict[str, _Fact]:
+async def _facts(
+    session: AsyncSession, craft_id: uuid.UUID, cited: Iterable[Sequence[str]]
+) -> dict[str, _Fact]:
     rows = await session.execute(
         select(CuratedClaim.key, CuratedClaim.claimId).where(CuratedClaim.craftId == craft_id)
     )
     found = {str(key): _Fact(claim_id, own=True) for key, claim_id in rows.all()}
     grouped: dict[tuple[str, str], set[str]] = defaultdict(set)
-    for refs in content.citation_claims.values():
+    for refs in cited:
         for ref in refs:
             matched = CROSS_REFERENCE.match(ref)
             if matched:
@@ -210,10 +221,14 @@ def cited_refs(content: MonographContent, units: Sequence[str]) -> list[str]:
     return [ref for key in keys for ref in content.citation_claims.get(key, [])]
 
 
+def component_refs(content: MonographContent, label: str, facts: Mapping[str, Sequence[str]]) -> list[str]:
+    return [*cited_refs(content, component_units(content, label)), *facts.get(label, ())]
+
+
 async def _register(session: AsyncSession, loading: _Loading, component: ComponentEntry) -> None:
     content, report = loading.content, loading.report
     units = component_units(content, component.label)
-    refs = cited_refs(content, units)
+    refs = component_refs(content, component.label, loading.facts)
     claim_ids = list(dict.fromkeys(loading.claims[ref].claim_id for ref in refs if ref in loading.claims))
     if not claim_ids:
         report.components_awaiting_facts.append(component.label)

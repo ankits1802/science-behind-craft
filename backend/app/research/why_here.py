@@ -135,6 +135,7 @@ class CraftGround(ContractModel):
     datasets: list[DatasetRef]
     sources: list[SourceRef]
     abroad: list[GroundPin] = Field(default_factory=list, exclude_if=empty)
+    beyond: list[GroundPin] = Field(default_factory=list, exclude_if=empty)
     rivers: list[GroundRiver] = Field(default_factory=list, exclude_if=empty)
 
     @model_validator(mode="after")
@@ -156,7 +157,8 @@ class CraftGround(ContractModel):
     def _every_mark_once_in_the_frame(self) -> Self:
         if any(not self.frame.holds(pin.longitude, pin.latitude) for pin in self.abroad):
             raise ValueError("the frame holds every place abroad")
-        keys = [*(p.key for p in self.places), *(p.key for p in self.abroad), *(r.key for r in self.rivers)]
+        pins = [*self.abroad, *self.beyond]
+        keys = [*(p.key for p in self.places), *(p.key for p in pins), *(r.key for r in self.rivers)]
         if len(set(keys)) != len(keys):
             raise ValueError("each place, place abroad and river is listed once")
         return self

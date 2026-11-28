@@ -15,16 +15,15 @@ from app.research.knowledge_writes import ProposalSubject
 from app.research.section_proposals import (
     APPROVED_STATUS,
     PENDING_STATUS,
-    REFUSED,
+    REFUSED_STATUS,
     REJECTED_STATUS,
     PublishedSection,
     SectionCheck,
     SectionTicket,
-    first_refusal,
 )
 
 from .contribution_queue_tickets import NOT_YOURS, own_ticket
-from .section_proposals import MESSAGES
+from .section_proposals import refused_message
 
 __all__ = ["followed_proposal", "section_ticket"]
 
@@ -98,9 +97,8 @@ async def _became(
 
 
 def _said(row: SectionProposal, checks: list[SectionCheck], section: PublishedSection | None) -> str:
-    refused = first_refusal(checks)
-    if refused is not None:
-        return MESSAGES[REFUSED].format(check=refused.check, reason="; ".join(refused.reasons))
+    if row.status == REFUSED_STATUS:
+        return refused_message([reason for check in checks if not check.passed for reason in check.reasons])
     if row.status == PENDING_STATUS:
         return WAITING_WORDS
     if row.status == REJECTED_STATUS:

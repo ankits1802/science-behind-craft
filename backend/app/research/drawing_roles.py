@@ -8,6 +8,7 @@ from .depicted_materials import DEPICTED_MATERIALS
 __all__ = [
     "ALLOWED_ROLES",
     "DRAWING_ROLES",
+    "ILLUSTRATION_ROLE",
     "INDIGO",
     "MATERIAL_ROLES",
     "MOLECULE_ROLE",
@@ -86,11 +87,13 @@ DRAWING_ROLES = (
     frozenset((*SURFACE_ROLES, *FLAGGED_ROLES, *CHART_ROLES, *RAMP_ROLES, *MAP_ROLES)) | MATERIAL_ROLES
 )
 MOLECULE_ROLE = re.compile(r"^(mol|atom)-[a-z]+$")
+ILLUSTRATION_ROLE = re.compile(r"^(hand|ill-[a-z0-9]+(-[a-z0-9]+)*)$")
 INDIGO = re.compile(r"^(c-)?(indigo|on-indigo)(-[a-z]+)?$")
 ALLOWED_ROLES = (
     "a design role: --ink-1 to --ink-3, --rule, --rule-strong, --ground, --raised or --sunk for lines, "
     "words and grounds; --chart-*, --series-*, a ramp step such as --rain-3 and --map-* for data; a "
-    "depicted --dye-* or --dip-* material; --terracotta only for place and --madder only for a hazard"
+    "depicted --dye-* or --dip-* material; --terracotta only for place and --madder only for a hazard; "
+    "the kit's illustration palette, --ill-* and --hand, for a hand-made plate or scene"
 )
 PAINT_PROPERTIES = frozenset({"fill", "stroke", "stop-color", "flood-color", "lighting-color", "color"})
 PLAIN_PAINTS = frozenset({"none", "transparent", "currentcolor", "inherit"})
@@ -108,7 +111,7 @@ DECLARATION = re.compile(r"(?P<name>--[\w-]+|[A-Za-z-]+)\s*:\s*(?P<value>[^;{}]+
 def role_problem(token: str, *, molecules: bool = False) -> str | None:
     if INDIGO.match(token):
         return f"--{token} is indigo, which means a control a reader can press, never a drawing"
-    if token in DRAWING_ROLES or (molecules and MOLECULE_ROLE.match(token)):
+    if token in DRAWING_ROLES or ILLUSTRATION_ROLE.match(token) or (molecules and MOLECULE_ROLE.match(token)):
         return None
     if token.startswith("dye-"):
         return f"--{token} is not a depicted material the design system records"

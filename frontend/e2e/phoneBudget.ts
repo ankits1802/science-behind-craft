@@ -33,6 +33,8 @@ const NAMED_COUNT = 5;
 const SHIFT_DIGITS = 4;
 const KIB = 1024;
 const TARGETS = LIGHTHOUSE_TARGETS.mobile.metrics;
+const WARNING_TITLE = "Phone budget";
+const PAST_BUDGET = "This is a warning and the check passes. To keep a growth that is wanted, copy this run's numbers from its phone-measure.json into e2e/phone-budget.json with the run id and date, in the change that says why.";
 const ON_THE_IMAGE_SERVICE = "/_next/image";
 const ADDRESS = /^https?:\/\/[^/\s]+/;
 
@@ -203,4 +205,23 @@ export function measureLine(path: string, measured: PhoneMeasure): string {
     `fonts ${kilobytes(measured.fontBytes)}`
   ];
   return `${path} on a slowed phone at 360: ${parts.join("; ")}`;
+}
+
+export type BudgetOutlet = { warn: (command: string) => void; summarise: (markdown: string) => void };
+
+export function warningCommand(line: string): string {
+  const message = line.replaceAll("%", "%25").replaceAll("\r", "%0D").replaceAll("\n", "%0A");
+  return `::warning title=${WARNING_TITLE}::${message}`;
+}
+
+export function budgetSummary(path: string, measured: PhoneMeasure, breaches: readonly string[]): string {
+  const verdict = breaches.length === 0 ? `${path} is within its recorded budget.` : `${path} is past its recorded budget. ${PAST_BUDGET}`;
+  return [`### ${WARNING_TITLE}: ${path}`, "", verdict, "", "```text", measureLine(path, measured), ...breaches, "```", ""].join("\n");
+}
+
+export function reportBudget(path: string, measured: PhoneMeasure, recorded: PhoneNumbers | undefined, outlet: BudgetOutlet): string[] {
+  const breaches = budgetBreaches(path, measured, recorded);
+  for (const line of breaches) outlet.warn(warningCommand(line));
+  outlet.summarise(budgetSummary(path, measured, breaches));
+  return breaches;
 }

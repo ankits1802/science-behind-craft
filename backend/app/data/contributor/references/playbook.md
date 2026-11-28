@@ -55,9 +55,9 @@ worked example of that thinking, never a template. Each step names what to read 
     and 20 facts, so a full page goes in rounds: follow the parts with `get_proposal`, open the
     next draft for the same page with `edit_draft` and go on from step 5.
 
-The first `edit_draft` that adds components is answered with the design pages, a `read_token` and
-nothing changed, which is expected, not a failure. Read the pages and repeat the call with that
-token.
+The first `edit_draft` that adds components goes in at once and is answered with the design pages
+and a `read_token`. Read the pages before the next component, and send the token on later calls to
+say you have.
 
 ## Done
 

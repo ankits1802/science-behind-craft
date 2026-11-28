@@ -86,15 +86,15 @@ def section_steps(values: Mapping[str, str]) -> list[str]:
         "shown on the page.",
         FOLLOW_STEP,
         "Write the section by Writing a section below: its sentences in order, each {text, claim_ids} naming the "
-        "id of every shown fact of this page and field it uses, saying nothing those facts do not, at least three "
-        "sentences or as many as the field's facts allow.",
+        "id of every shown fact of this page and field it uses, saying nothing those facts do not.",
         f'Call `preview_page` with a bundle {{subject {{kind "craft", slug "{craft}"}}, sections [{{field '
         f'"{field}", sentences}}]}}, or add the section to the page\'s draft with `edit_draft`: the preview draws '
         "it in place of the published one and checks it by the page checklist, and a refused sentence names "
         "why. Fix it and preview again.",
         "Call `propose_page` with the same bundle or draft: the judge reads each sentence against its facts, "
-        "one refused sentence refuses the whole section, and a section that passes waits for a reviewer, "
-        "unless your account reviews sections. Approved, it replaces the published section, which is kept in "
+        "a refused sentence is left out alone with its reason and the rest are kept, and the section waits for a "
+        "reviewer unless your account reviews sections and the judge was reached. Approved, it replaces the "
+        "published section, which is kept in "
         "the record, completes the task, and shows on the page after its next refresh.",
     ]
 

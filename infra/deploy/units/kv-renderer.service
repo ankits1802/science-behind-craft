@@ -19,10 +19,10 @@ Environment=KV_PROCESS=renderer
 SyslogIdentifier=kv-renderer
 ExecStart=/opt/kalavigyan/current/backend/.venv/bin/python -m app.renderer
 MemoryAccounting=yes
-MemoryHigh=1200M
-MemoryMax=1536M
+MemoryHigh=2048M
+MemoryMax=2560M
 MemorySwapMax=0
-TasksMax=512
+TasksMax=1536
 LimitNOFILE=4096
 LimitFSIZE=256M
 CPUQuota=150%

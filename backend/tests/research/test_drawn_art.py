@@ -8,7 +8,7 @@ import pytest
 
 from app.data.kind_fixture_files import kind_fixtures
 from app.research.component_specs import checked_spec
-from app.research.component_specs_general_delivery import DeliveredUnit, spec_problems
+from app.research.component_specs_general_delivery import DeliveredUnit, spec_advice, spec_problems
 from app.research.drawn_art import (
     KIT_POINTER,
     MATERIAL_PARTS,
@@ -92,7 +92,7 @@ def test_text_in_a_scaled_group_is_measured_as_drawn() -> None:
 
 
 @pytest.mark.parametrize(("size", "drawn"), [("30", "15.0"), ("40", "20.0"), ("25", "12.5")])
-def test_text_off_the_type_scale_is_refused_with_the_sizes_to_set(size: str, drawn: str) -> None:
+def test_text_off_the_type_scale_is_advised_with_the_sizes_to_set(size: str, drawn: str) -> None:
     body = rects(6) + f'<text x="10" y="200" font-size="{size}" fill="var(--ink-1)">Wax</text>'
     assert found("drawing", declared(body)) == [
         f"the drawing: the text 'Wax' is drawn at {drawn} px when the drawing is 320 px wide, off the type "
@@ -101,7 +101,7 @@ def test_text_off_the_type_scale_is_refused_with_the_sizes_to_set(size: str, dra
     ]
 
 
-def test_a_figure_of_fewer_than_six_shapes_is_refused_and_six_are_enough() -> None:
+def test_a_figure_of_fewer_than_six_shapes_is_advised_and_six_are_enough() -> None:
     assert found("drawing", declared(rects(5))) == [
         f"the drawing draws 5 shapes, fewer than the 6 a figure at the bar is drawn with; {KIT_POINTER}"
     ]
@@ -110,7 +110,7 @@ def test_a_figure_of_fewer_than_six_shapes_is_refused_and_six_are_enough() -> No
     assert "draws 5 shapes" in found("drawing", declared(pattern + rects(5)))[0]
 
 
-def test_a_figure_with_no_line_work_in_ink_is_refused_and_a_group_s_ink_counts() -> None:
+def test_a_figure_with_no_line_work_in_ink_is_advised_and_a_group_s_ink_counts() -> None:
     flat = rects(6, stroke="")
     assert found("drawing", declared(flat)) == [
         f"the drawing has no line work in ink: edge what it shows in --ink-1, --ink-2 or --ink-3; {KIT_POINTER}"
@@ -225,7 +225,7 @@ def test_a_variable_is_followed_through_the_drawing_s_own_declarations_where_it_
     assert scene_found("stage_player", stage_player([*inked_rects(6), kept])) == []
 
 
-def test_a_variable_the_drawing_never_declares_is_refused_where_a_page_s_material_could_hide() -> None:
+def test_a_variable_the_drawing_never_declares_is_advised_where_a_page_s_material_could_hide() -> None:
     assert scene_found("stage_player", stage_player([*inked_rects(6), tinted("fill: var(--dip-c)")])) == [
         PAINTED_THROUGH
     ]
@@ -249,17 +249,15 @@ def chart(fill: str) -> dict[str, Any]:
     }
 
 
-def test_a_chart_drawn_by_hand_in_a_depicted_material_is_sent_to_a_declared_diagram() -> None:
-    assert found("chart", chart("var(--dye-indigo)")) == [
+def test_a_chart_drawn_by_hand_in_a_depicted_material_is_kept_and_advised_a_declared_diagram() -> None:
+    painted = (
         "the chart's drawing at drawing paints --dye-indigo by hand, which the kit's cloth, bath, paste, section, "
         f"piece or species part draws textured, framed and named in a key; {KIT_POINTER}"
-    ]
-    assert found("chart", chart("var(--chart-series)")) == []
-    problems = spec_problems("chart", chart("var(--dye-indigo)"), {})
-    assert any(
-        problem.startswith("the chart's drawing at drawing paints --dye-indigo by hand")
-        for problem in problems
     )
+    assert found("chart", chart("var(--dye-indigo)")) == [painted]
+    assert found("chart", chart("var(--chart-series)")) == []
+    assert not any("by hand" in problem for problem in spec_problems("chart", chart("var(--dye-indigo)"), {}))
+    assert spec_advice("chart", chart("var(--dye-indigo)"), {}) == [painted]
 
 
 def test_a_map_layer_drawn_in_a_material_is_sent_to_the_kit_and_a_swatch_s_printed_motif_is_its_own() -> None:
@@ -305,7 +303,7 @@ def test_a_player_s_hand_painted_material_is_sent_to_a_kit_scene_textured_or_not
     assert scene_found("stage_player", stage_player([*inked_rects(6), lined])) == []
 
 
-def test_a_player_s_scene_is_held_to_the_bar_at_delivery_now_players_take_kit_scenes() -> None:
+def test_a_player_s_scene_is_advised_on_the_bar_at_delivery_now_players_take_kit_scenes() -> None:
     lone = {"tag": "ellipse", "attrs": {**SOIL, "fill": "var(--sunk)"}}
     held = [
         "the stage_player's drawing at drawing draws 1 shapes, fewer than the 6 a figure at the bar is drawn "
@@ -335,13 +333,14 @@ def test_molecule_drawings_are_the_molecule_kit_s_and_icons_are_not_figures() ->
     ]
 
 
-def test_the_delivery_gates_send_a_hand_painted_drawing_to_the_kit() -> None:
+def test_the_delivery_accepts_a_hand_painted_drawing_and_advises_the_kit() -> None:
     body = rects(6) + '<rect x="100" y="100" width="80" height="80" fill="var(--dye-indigo)"/>'
-    problems = spec_problems("drawing", declared(body), UNITS)
-    assert any(problem.startswith("the drawing paints --dye-indigo by hand") for problem in problems)
+    assert spec_problems("drawing", declared(body), UNITS) == []
+    assert spec_advice("drawing", declared(body), UNITS) == [PAINTED_INDIGO]
+    assert spec_advice("drawing", declared(rects(6)), UNITS) == []
 
 
-def test_kutch_ajrakh_s_authored_figures_would_be_refused_from_a_contributor_and_are_never_rechecked() -> (
+def test_kutch_ajrakh_s_authored_figures_would_be_advised_from_a_contributor_and_are_never_rechecked() -> (
     None
 ):
     spec = json.loads(

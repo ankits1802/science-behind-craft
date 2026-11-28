@@ -36,7 +36,7 @@ __all__ = [
 
 CODE_KEY_PATTERN = r"^[a-z][a-z0-9_]{0,39}$"
 FILM_PATTERN = r"^/monographs/[A-Za-z0-9][A-Za-z0-9._/-]*\.(mp4|webm)$"
-CODED_LIBRARIES = ("d3", "three")
+CODED_LIBRARIES = ("d3", "three", "anime", "rough")
 MAP_LAYERS = ("states", "districts", "rivers", "relief")
 VALUES_MAX = 120
 TEXTS_MAX = 120

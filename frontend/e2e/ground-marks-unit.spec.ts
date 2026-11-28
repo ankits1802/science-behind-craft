@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
+import { BEYOND_LEAD } from "@/components/map/place-context/GroundBeyond";
 import { creditedDatasets, GroundCredits } from "@/components/map/place-context/GroundCredits";
 import { GroundFigure } from "@/components/map/place-context/GroundFigure";
 import { ABROAD_LABEL, GroundLegend, NAMED_RIVER_LABEL } from "@/components/map/place-context/GroundLegend";
@@ -25,6 +26,7 @@ function dataset(code: string, attribution: string | null): RegionDataset {
 }
 
 const PIN: GroundPin = { key: "abroad-Q9900001", name: "Abroad region", roles: ["PRACTISED", "ORIGIN"], country: "Pakistan", wikidataId: "Q9900001", longitude: 77.3, latitude: 20.4 };
+const FAR: GroundPin = { key: "abroad-Q9900002", name: "Far port", roles: ["MARKET"], country: "United Kingdom", wikidataId: "Q9900002", longitude: -4.25, latitude: 55.86 };
 const RIVER: GroundRiver = { key: "river-9-7-9", name: "Test River", mainRiv: 9, reachIds: [7, 8, 9], hydrorivers: dataset("HYDRORIVERS_1_0", "WWF"), names: dataset("OSM_RIVER_NAMES", OSM_CREDIT) };
 
 function reach(id: number, nextDown: number, line: LonLat[]): [number, BasinReach] {
@@ -96,4 +98,33 @@ test("the figure lists a place abroad in its legend and credits at rest, and a n
   const legend = renderToStaticMarkup(createElement(GroundLegend, { frame: ground().frame, deposits: [], classes: ground().classes, radiusKm: 50, placed: "P", named: { abroad: false, rivers: true } }));
   expect(legend).toContain(NAMED_RIVER_LABEL);
   expect(legend).not.toContain(ABROAD_LABEL);
+});
+
+function circleAt(html: string, tag: string): [number, number] {
+  const found = new RegExp(`${tag}><circle cx="([0-9.-]+)" cy="([0-9.-]+)"`).exec(html);
+  return [Number(found?.[1]), Number(found?.[2])];
+}
+
+test("a place abroad past the map's reach is pinned, numbered and named in an inset over India's outline beside the craft's place, and credited", () => {
+  expect(parseShape(craftGroundShape, GOLDEN).beyond).toBeUndefined();
+  expect(parseWhyHereSpec({ ground: { ...GOLDEN, beyond: [FAR] }, notes: [] })?.ground.beyond).toEqual([FAR]);
+  expect(parseWhyHereSpec({ ground: { ...GOLDEN, beyond: [{ ...FAR, latitude: null }] }, notes: [] })).toBeNull();
+  const figure = renderToStaticMarkup(createElement(GroundFigure, { ground: ground({ beyond: [FAR] }) }));
+  expect(attribute(figure, "ground-beyond", "dir")).toEqual(["ltr"]);
+  expect(attribute(figure, "timeline-abroad", "aria-label")).toEqual([`${BEYOND_LEAD}: 1 Far port`]);
+  expect(figure.replace(/<[^>]+>/g, "")).toContain(`${BEYOND_LEAD}: 1 Far port`);
+  expect(attribute(figure, "timeline-abroad-pin", "data-pin")).toEqual(["1"]);
+  expect(figure).toContain('data-testid="timeline-abroad-name">Far port</text>');
+  expect(figure).toContain('data-testid="timeline-abroad-india"');
+  expect(figure).toContain('data-testid="ground-land"');
+  expect(figure).not.toContain('data-testid="ground-abroad-pin"');
+  const [width, height] = attribute(figure, "timeline-abroad", "viewBox")[0].split(" ").slice(2).map(Number);
+  const [farX, farY] = circleAt(figure, 'data-testid="timeline-abroad-pin" data-pin="1"');
+  const [homeX, homeY] = circleAt(figure, 'data-testid="timeline-abroad-home"');
+  expect([farX > 0, farX < homeX, homeX < width, farY > 0, farY < homeY, homeY < height]).toEqual([true, true, true, true, true, true]);
+  expect(/<circle[^>]*>/.exec(figure.split('data-testid="timeline-abroad-home"')[1])?.[0]).toContain('fill="var(--terracotta)"');
+  expect(figure.replace(/<[^>]+>/g, "")).toContain("Far port placed by Wikidata Q9900002 · CC0");
+  const plain = renderToStaticMarkup(createElement(GroundFigure, { ground: ground() }));
+  expect(plain).not.toContain('data-testid="ground-beyond"');
+  expect(plain).toContain('data-testid="ground-land"');
 });

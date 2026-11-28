@@ -3,6 +3,7 @@ from pathlib import Path
 
 from app.research.art_kit import FAMILIES, KIT_PARTS, kit_vocabulary, parts_named_by
 from app.research.depicted_materials import DEPICTED_MATERIALS
+from app.research.structure_proposals import SPECIES_MAX
 
 GOLDEN = Path(__file__).resolve().parents[3] / "shared" / "art-kit.golden.json"
 NINE_FAMILIES = ("textiles", "metal", "clay", "stone", "wood", "leather", "fibre", "paper", "more")
@@ -73,7 +74,7 @@ def test_a_reaction_s_species_is_a_part_every_family_draws_in_its_role() -> None
     assert species.families == FAMILIES
     assert species.choices["role"] == ("reactant", "reagent", "product")
     assert species.materials == ("material",)
-    assert kit_vocabulary()["speciesPerSceneMax"] == 8
+    assert kit_vocabulary()["speciesPerSceneMax"] == 16 == 2 * SPECIES_MAX
     assert kit_vocabulary()["partsPerPanelMax"] == 3
     assert parts_named_by("Oxygen, the reagent, arrives") == [("species", "reagent")]
     assert parts_named_by("Oxygen arrives from the air") == []

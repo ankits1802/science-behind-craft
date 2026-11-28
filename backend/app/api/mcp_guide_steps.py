@@ -8,7 +8,6 @@ from typing import Annotated
 
 from pydantic import Field
 
-from app.core.errors import Refused
 from app.research.base import ContractModel, absent, empty
 from app.research.component_specs_general import (
     GENERAL_CHART,
@@ -43,21 +42,21 @@ __all__ = [
     "PLAYBOOK",
     "STORYBOARD_SECTIONS",
     "UNITS",
-    "GuideUnread",
     "HandedGuide",
     "ReadToken",
     "RulePage",
     "cookbook_entry",
     "design_read_token",
     "design_sheets",
+    "design_unread",
     "failed_rules_guide",
+    "first_components_guide",
     "handed",
     "kind_anchor",
     "kinds_guide",
     "opening_guide",
     "page_guide",
     "picture_guide",
-    "refuse_unread",
     "rule_sheet",
     "storyboard_guide",
 ]
@@ -100,16 +99,11 @@ STORYBOARD_SECTIONS: tuple[Anchor, ...] = (
 READ_TOKEN_PREFIX = "kvread-"
 READ_TOKEN_DIGITS = 16
 READ_TOKEN_MAX_CHARS = 64
-UNREAD = "GUIDE_UNREAD"
 HOW = f"Read any other page with get_page and guide set to its address; {CONTENTS_ADDRESS} lists every page."
 READ_TOKEN_DESCRIPTION = (
-    "The read_token returned with KalaVigyan's design pages; components added to a draft that holds none, "
-    "and a bundle with components, are held back without it"
-)
-UNREAD_MESSAGE = (
-    "Nothing was changed. Before a page's first components, read the design pages below, the design rules "
-    "for a contributed figure and the figure kit; then send the same call again with read_token "
-    '"{token}". Every component you build follows them.'
+    "The read_token returned with KalaVigyan's design pages, to say they were read: components added to a "
+    "draft that holds none, and a bundle with components, are answered with those pages without it, and "
+    "nothing is held back"
 )
 
 ReadToken = Annotated[str | None, Field(max_length=READ_TOKEN_MAX_CHARS, description=READ_TOKEN_DESCRIPTION)]
@@ -126,13 +120,6 @@ class HandedGuide(ContractModel):
     rules: list[RulePage] = Field(default_factory=list, exclude_if=empty)
     read_token: str | None = Field(default=None, exclude_if=absent)
     how: str = HOW
-
-
-class GuideUnread(Refused):
-    def __init__(self, guide: HandedGuide) -> None:
-        said = UNREAD_MESSAGE.format(token=guide.read_token)
-        super().__init__(UNREAD, "\n\n".join([said, *(sheet.served() for sheet in guide.pages)]))
-        self.guide = guide
 
 
 def handed(sheets: Iterable[GuideSheet], *, rules: Sequence[RulePage] = ()) -> HandedGuide:
@@ -210,10 +197,13 @@ def design_read_token() -> str:
     return READ_TOKEN_PREFIX + hashlib.sha256(joined.encode("utf-8")).hexdigest()[:READ_TOKEN_DIGITS]
 
 
-def refuse_unread(token: str | None) -> None:
-    if token == design_read_token():
-        return
-    raise GuideUnread(handed(design_sheets()))
+def design_unread(token: str | None) -> bool:
+    return token != design_read_token()
+
+
+def first_components_guide(then: HandedGuide | None) -> HandedGuide:
+    following = [] if then is None else then.pages
+    return handed([*design_sheets(), *following], rules=[] if then is None else then.rules)
 
 
 def _ruled(numbers: Sequence[int]) -> HandedGuide:

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
@@ -8,18 +9,23 @@ from typing import Any
 from sqlalchemy import Select, func, literal, select, union_all
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.errors import AppError, spend_refusal
 from app.data.craft_text import core_key
 from app.models import Claim, Concept, Craft, CuratedCraft, KnowledgePiece
-from app.research.craft_finding import PLACE_SCORE, CraftSignals, query_words, ranked_crafts
+from app.research.craft_finding import EXACT_LEXICAL, PLACE_SCORE, CraftSignals, query_words, ranked_crafts
+from app.research.crafts import SEMANTIC_MIN_SIMILARITY
+from app.research.embedding import TextEmbedder
 from app.research.knowledge_api import FoundCraft, FoundCrafts
 from app.research.retrieval import SHOWN_CLAIM_STATUSES, VISIBLE_SENSITIVITY
 
 from .coverage_reads import found_coverage
 from .craft_index import CraftIndex
 from .craft_matching import lexical_match, ranked_candidates
-from .craft_resolver import CraftIndexStore
+from .craft_resolver import CraftIndexStore, semantic_hits
 
 __all__ = ["CANDIDATES_EACH", "find_crafts"]
+
+logger = logging.getLogger(__name__)
 
 CANDIDATES_EACH = 30
 TEXT_SEARCH = "english"
@@ -31,14 +37,23 @@ class _Held:
     hits: int
 
 
-async def find_crafts(session: AsyncSession, store: CraftIndexStore, query: str, *, site: str) -> FoundCrafts:
+async def find_crafts(
+    session: AsyncSession,
+    store: CraftIndexStore,
+    query: str,
+    *,
+    site: str,
+    embed: TextEmbedder | None = None,
+) -> FoundCrafts:
     index = await store.get(session)
     words = query_words(query)
     named = _named(index, query)
     held = await _held(session, words)
-    ids = [*named, *(craft_id for craft_id in held if craft_id not in named)]
+    meant = await _meant(session, index, query, named, embed)
+    ids = list(dict.fromkeys([*named, *held, *meant]))
     signals = await _standing(
-        session, [_signals(index, craft_id, named, held) for craft_id in ids if craft_id in index.refs]
+        session,
+        [_signals(index, craft_id, (named, held, meant)) for craft_id in ids if craft_id in index.refs],
     )
     ranked = ranked_crafts(signals, words)
     fields = await found_coverage(session, [scored.signals.craft.slug for scored in ranked])
@@ -67,6 +82,29 @@ def _named(index: CraftIndex, query: str) -> dict[uuid.UUID, tuple[float, frozen
         if craft_id not in found and keys & places:
             found[craft_id] = (PLACE_SCORE, _tokens(keys & places))
     return found
+
+
+async def _meant(
+    session: AsyncSession,
+    index: CraftIndex,
+    query: str,
+    named: Mapping[uuid.UUID, tuple[float, frozenset[str]]],
+    embed: TextEmbedder | None,
+) -> dict[uuid.UUID, float]:
+    if embed is None or not index.embedded or any(score >= EXACT_LEXICAL for score, _ in named.values()):
+        return {}
+    try:
+        hits = await semantic_hits(session, embed, query)
+    except AppError as error:
+        if spend_refusal(error):
+            raise
+        logger.warning("finding crafts by meaning failed, so the name and knowledge matches stand: %s", error)
+        return {}
+    return {
+        hit.craft_id: hit.similarity
+        for hit in hits
+        if hit.similarity >= SEMANTIC_MIN_SIMILARITY and hit.craft_id in index.refs
+    }
 
 
 async def _held(session: AsyncSession, words: Sequence[str]) -> dict[uuid.UUID, _Held]:
@@ -158,12 +196,13 @@ def _standing_query(slugs: Sequence[str]) -> Select[Any]:
     )
 
 
-def _signals(
-    index: CraftIndex,
-    craft_id: uuid.UUID,
-    named: Mapping[uuid.UUID, tuple[float, frozenset[str]]],
-    held: Mapping[uuid.UUID, _Held],
-) -> CraftSignals:
+Found = tuple[
+    Mapping[uuid.UUID, tuple[float, frozenset[str]]], Mapping[uuid.UUID, _Held], Mapping[uuid.UUID, float]
+]
+
+
+def _signals(index: CraftIndex, craft_id: uuid.UUID, found: Found) -> CraftSignals:
+    named, held, meant = found
     lexical, named_words = named.get(craft_id, (0.0, frozenset()))
     knowledge = held.get(craft_id, _Held(words=frozenset(), hits=0))
     return CraftSignals(
@@ -172,6 +211,7 @@ def _signals(
         named_words=named_words,
         held_words=knowledge.words,
         held_hits=knowledge.hits,
+        semantic=meant.get(craft_id, 0.0),
     )
 
 

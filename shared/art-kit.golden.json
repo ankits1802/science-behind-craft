@@ -8,9 +8,10 @@
     "sequence": [2, 6]
   },
   "partsPerPanelMax": 3,
-  "speciesPerSceneMax": 8,
+  "speciesPerSceneMax": 16,
   "layers": [2, 6],
   "earth": "earth",
+  "statedColour": "^#[0-9A-Fa-f]{6}$",
   "motions": ["dip", "take", "dry", "react"],
   "motifs": ["star", "lattice", "dots", "lines"],
   "parts": {

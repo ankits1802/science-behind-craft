@@ -5,9 +5,9 @@ import pytest
 from app.api.mcp_guides import GUIDE_PREFIX, GUIDES, bar_text, contents_text, guide_sheets
 from app.api.mcp_resources import RESOURCES
 from app.api.mcp_tools import ToolContext, answer
-from app.data.guide_pages import PAGE_BYTES, PagedText, guide_title, paged
+from app.data.guide_pages import PAGE_BYTES, PagedText, guide_title, paged, paged_by_section
 from app.data.skill_library import INDEX_URI
-from app.research.bar_references import KIT_GUIDES
+from app.research.bar_references import KIT_GUIDES, WORKED_PAGE_BYTES
 from app.services.bar_references import worked_topics
 from app.services.craft_resolver import CraftIndexStore
 
@@ -64,6 +64,30 @@ def test_a_guide_is_cut_at_its_sections_and_an_oversized_section_at_its_paragrap
     )
 
 
+def test_a_guide_paged_by_section_starts_each_section_on_a_page_of_its_own() -> None:
+    assert paged_by_section(SMALL, size=25) == (
+        PagedText(body="# T\n\nIntro.\n\n", sections=("T",)),
+        PagedText(body="## A\n\naaaa\n\n", sections=("A",)),
+        PagedText(body="## B\n\nbbbbbbbb\n\n", sections=("B",)),
+        PagedText(body="bbbbbbbb\n\n", sections=("B (continued)",)),
+        PagedText(body="## C\n\nc\n", sections=("C",)),
+    )
+    assert paged_by_section(SMALL, size=PAGE_BYTES)[1:] == (
+        PagedText(body="## A\n\naaaa\n\n", sections=("A",)),
+        PagedText(body="## B\n\nbbbbbbbb\n\nbbbbbbbb\n\n", sections=("B",)),
+        PagedText(body="## C\n\nc\n", sections=("C",)),
+    )
+
+
+def test_a_worked_chapter_gives_each_component_a_page_of_its_own_larger_than_a_guide_page() -> None:
+    assert WORKED_PAGE_BYTES > PAGE_BYTES
+    for topic in worked_topics():
+        assert GUIDES[topic].size == WORKED_PAGE_BYTES
+        for sheet in guide_sheets(topic):
+            labelled = [section for section in sheet.sections if section.startswith("`")]
+            assert len(labelled) <= 1, sheet.address
+
+
 def test_a_line_longer_than_a_page_is_cut_between_characters_never_inside_one() -> None:
     assert [page.body for page in paged("abcdefghij", size=4)] == ["abcd", "efgh", "ij"]
     assert [page.body for page in paged("ééé", size=5)] == ["éé", "é"]
@@ -98,7 +122,7 @@ def test_every_guide_is_paged_within_the_size_and_read_back_whole(topic: str) ->
     assert [sheet.address for sheet in sheets] == [f"{topic}/{number}" for number in range(1, count + 1)]
     assert [sheet.next for sheet in sheets] == [*(f"{topic}/{n}" for n in range(2, count + 1)), None]
     assert {sheet.pages for sheet in sheets} == {count}
-    assert all(len(sheet.text.encode("utf-8")) <= PAGE_BYTES for sheet in sheets)
+    assert all(len(sheet.text.encode("utf-8")) <= GUIDES[topic].size for sheet in sheets)
     assert sheets[0].sections[0] == sheets[0].title and all(sheet.sections for sheet in sheets)
 
 

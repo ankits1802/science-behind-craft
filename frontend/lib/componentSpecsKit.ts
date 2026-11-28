@@ -1,4 +1,4 @@
-import { ART_KIT, depictedToken, type ClothForm, type HeatSource, type KitLayout, type KitMotif, type KitMotion, type PasteForm, type PieceShape, type SpeciesMark, type SpeciesRole, type ToolName, type Vessel, type WaterForm } from "@/lib/artKit";
+import { ART_KIT, kitMaterial, type ClothForm, type HeatSource, type KitLayout, type KitMotif, type KitMotion, type PasteForm, type PieceShape, type SpeciesMark, type SpeciesRole, type ToolName, type Vessel, type WaterForm } from "@/lib/artKit";
 import { unitRef } from "@/lib/componentSpecsScienceParts";
 import { boolean, list, nullable, object, oneOf, optional, ShapeError, tagged, type Shape } from "@/lib/shape";
 
@@ -22,14 +22,14 @@ export type KitHead = { title: string; caption?: string | null };
 export type KitDiagramSpec = { head: KitHead; layout: KitLayout; alt: string; panels: KitPanel[] };
 
 const material: Shape<string> = {
-  expected: "a depicted material",
+  expected: "a depicted material or a stated colour",
   parse(value, path) {
-    if (typeof value !== "string" || !depictedToken(value)) throw new ShapeError(path, "a depicted material");
+    if (typeof value !== "string" || !kitMaterial(value)) throw new ShapeError(path, "a depicted material or a stated colour");
     return value;
   }
 };
 const layerMaterial: Shape<string> = {
-  expected: "a depicted material or earth",
+  expected: "a depicted material, a stated colour or earth",
   parse(value, path) {
     if (value === ART_KIT.earth) return value;
     return material.parse(value, path);

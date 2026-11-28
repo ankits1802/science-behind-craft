@@ -63,7 +63,7 @@ stateDiagram-v2
 | Stewardship | `services/stewardship.py`, contract `research/stewardship.py`, table `CraftSteward` (`models/contributions.py`, migration `0048_contribution_queue`) |
 | A component proposal | `services/component_proposals.py` (`checked_proposal`, the checks, and `stored_proposal`); what a component shows `research/component_showing.py`, the library's showings `services/component_library.library_showings` and `showing_components`; the delivered spec `component_proposals_spec.py`, registration `component_proposals_register.py` (`component-specs-general.md`) |
 | Withdrawing, replacing and taking a component off a page | `services/component_lifecycle.py` (`take_off_pages`, `withdraw_registered`, `retire_replaced`), `component_retirers.py` (who may), `component_withdrawals.py` (at once or asked, and the bundle's page), `component_layout_swaps.py`; tables `KnowledgePieceUnlink` and `PageHold` (`models/component_lifecycle.py`, migration `0103_component_lifecycle`) |
-| Borrowed components and the facts a page holds | `services/borrowed_placements.py`, `services/page_held_facts.py`, `services/component_places_held.held_by_place`; the preview's links and withdrawals `services/page_preview_lifecycle.py` |
+| Borrowed components and the facts a page holds | `services/borrowed_placements.py`, `services/page_held_facts.py`, `services/component_places_held.held_by_place`, `services/borrowed_kin.held_by_kin`; the preview's links and withdrawals `services/page_preview_lifecycle.py` |
 | A page held for one confirmation | `research/page_holds.py`, `services/page_holds.py`, `services/trust_tiers.publishes_at_once`; routes `api/routes/page_holds.py` |
 | `propose_page` and `preview_page` | `research/page_proposals.py` (the bundle and its reports), the one set of part checks both run `services/page_part_checks.py` (`PART_CHECKS`) with the layout's `services/page_layout_checks.py`, `services/page_proposals.py` with `page_proposals_parts.py`, `services/page_preview.py` with `page_preview_parts.py`, `page_preview_additions.py` and `page_preview_links.py` |
 | Tables | `models/open_work.py` (`TaskReservation`, `ComponentProposal`), migration `0038_open_work`; the delivered spec's columns and `models/page_previews.py` (`PagePreview`), migration `0049_delivered_components` |
@@ -572,6 +572,12 @@ The delivery, `spec` and `units`, is required on MCP except for a `SUBJECT_LINK`
   the way on: build the page's own component of that kind on its own facts. A shared component keyed
   to a place (`KnowledgePieceSubject.placeKey`) whose place binding meets a craft's own districts or
   states is held by that craft's page whatever it cites (`component_places_held.held_by_place`).
+  A `shared/` figure with no owning craft is held by a craft's or family's page it applies to
+  (`component_library_applies.applies_to`: keyed to the craft, to a concept it owns, to a stage,
+  material or compound of its process, or to its district, and not unlinked from it), whatever the
+  page holds, when every fact it cites is shown to readers; it draws its own facts' citations and
+  sources (`borrowed_kin.held_by_kin`, decision 0262). Another craft's own figure and a category
+  keep the rule above.
   `edit_draft` refuses the addition, and `preview_page` and `propose_page` refuse that part
   (`borrowed_placements.borrowed_problem`); the published page draws a borrowed component by the
   same rule (`monograph_generated_parts.held_rows`). One whose facts the page holds is placed as
@@ -672,7 +678,8 @@ things more; a client on the 2025-11-25 handshake reaches everything above exact
   (the playbook and the cookbook among them), `skill://kalavigyan-design/SKILL.md` with
   `references/SYSTEM.md`, `skill://kalavigyan-interactives/SKILL.md` with its two references,
   `skill://kalavigyan-datasets/SKILL.md`, and `skill://kalavigyan-ajrakh/SKILL.md` (frontmatter, the
-  bar and the list of chapters) with each worked chapter as `chapters/<chapter>.md`. Each file is
+  bar and the list of chapters) with each worked chapter as its guide's pages, `chapters/<chapter>/<n>.md`
+  (decision 0262: a component and its whole spec a page). Each file is
   read with `resources/read` at its `skill://` uri and is the very text of its resource or guide
   (one source: the same function reads both). A skill's frontmatter is plain `key: value` lines a
   YAML reader reads the same, its name its folder and its description at most 1,024 characters; the
@@ -827,13 +834,15 @@ results' `nextStep`, never a description's.
   link and the worked chapters' addresses; `contents`, every page of every other guide with the
   sections it holds (`api/mcp_guides.py`); one worked guide for each of Ajrakh's chapters,
   `ajrakh-<chapter>` (decision 0230, `research/bar_references.py`), read from its live document:
-  the chapter in order (each text unit by id and tag, each component by label and kind), then each
-  component's kind, field, anchor, title, description, place (its entry, the sentence before and
-  after), units and spec, texts past 160 characters, lists past 3 items and drawings below 2 levels
-  cut where `…` stands; and `kit-stylesheet` and `kit-script`, the kit's `monograph.css` and
+  the chapter in order (each text unit by id and tag with its words, each component by label and
+  kind), then each component's kind, field, anchor, title, description, place (its entry, the
+  sentence before and after), every unit with its words and its spec whole, nothing cut (decision
+  0262); and `kit-stylesheet` and `kit-script`, the kit's `monograph.css` and
   `monograph.js` as the server holds them, each in one fence.
-- **The pages.** A guide is cut into numbered pages of at most 6,000 bytes (`data/guide_pages.paged`):
-  a page holds whole `## ` sections while they fit, a section longer than a page is cut at its
+- **The pages.** A guide is cut into numbered pages of at most 6,000 bytes (`data/guide_pages.paged`),
+  and a worked chapter into a page for each component of at most 24,000 bytes
+  (`paged_by_section`, `bar_references.WORKED_PAGE_BYTES`), a longer spec running on over pages of
+  its own: a page holds whole `## ` sections while they fit, a section longer than a page is cut at its
   blank lines, a paragraph longer than a page at its lines, and a line at a character, never a
   heading inside a fence. The pages joined are the guide byte for byte; the guide stays its rules'
   one home. A page is `{address, title, page, pages, sections, next, whole, text}` (`GuideSheet`):
@@ -856,11 +865,12 @@ results' `nextStep`, never a description's.
   figure kit (decision 0199)"; `preview_page`, the checklist page of every rule the report fails,
   with `rules[{rule, page}]`; `give_pictures`, the pages of rules 2, 3, 7 and 14 with their `rules`;
   `compose_component`, the storyboard.
-- **Read before building.** A draft's first `edit_draft` that adds components (the draft holds none
-  yet), and a `preview_page` of a bundle with components, are answered with a tool error that
-  changes nothing and carries the design pages (the pages holding components' "The design rules for
-  a contributed figure" and "The figure kit", at most two) and a `read_token`. The same call sent
-  again with `read_token` goes on. A session's reading is known by that token and kept by the
+- **Read beside building.** A draft's first `edit_draft` that adds components (the draft holds none
+  yet), and a `preview_page` of a bundle with components, go in at once and are answered with the
+  design pages (the pages holding components' "The design rules for a contributed figure" and "The
+  figure kit", at most two) and a `read_token` in their `guide`, the kinds' pages after them as
+  `next`; nothing is held back (decision 0262). A call that carries `read_token` says the pages were
+  read and is handed its kinds' pages alone. A session's reading is known by that token and kept by the
   session that holds it: the token is `kvread-` and the first 16 hex digits of the SHA-256 of the
   design pages' addresses and texts, so only a session handed those pages as they read now can send
   it, and the server keeps nothing; a changed design page changes the token and is handed over
@@ -991,7 +1001,7 @@ plus the bundle (`PageAdditions` into `monograph_generated.generated_parts`):
 | Part | In the preview |
 |---|---|
 | A fact, and a structure item that states a fact | one more sentence at the end of its field's section, citing its proposed sources (unstored sources, numbered after the page's), once its page and task checks pass, and for a structure item its owner, target and stated checks; a conflict is listed only |
-| A component | drawn from its delivered spec where the page will draw it once registered, once the confirm's own checks pass: the page it is keyed to, a borrowed link, its task, every considered or extended label registered, its subjects, the library search for one that shows the same thing (refused with the matches and the two ways on) and the delivery checks; a `SUBJECT_LINK` whose facts the page holds is drawn as the registered component (listed when another craft owns it, since only that craft's page draws it) |
+| A component | drawn from its delivered spec where the page will draw it once registered, once the confirm's own checks pass: the page it is keyed to, a borrowed link, its task, every considered or extended label registered, its subjects, the library search for one that shows the same thing (refused with the matches and the two ways on) and the delivery checks; a `SUBJECT_LINK` that can pass (its facts held, or a shared figure kin to the page) is drawn as the registered component (listed when another craft owns it, since only that craft's page draws it) |
 | A withdrawal | the component is left off the page, checked as `propose_page` would check who may retire it, its reason and an Admin's request already waiting |
 | A section | drawn in place of its field's published section, the bundle's facts in that field after it, once its first four checks pass (`knowledge-writes.md`, Section proposals); refused with the confirm's own words otherwise; its judge reads it when it is proposed |
 | The layout | replaces the page's own as its next version, refused when its base version is stale, when it places a label nothing holds (the components of the bundle the preview refused among them) or a borrowed one that cannot pass |
@@ -1052,7 +1062,7 @@ same copy Monograph parity runs on live pages. It returns `RenderResult {problem
 problem}], images[{name, caption, width, height, data}], blocked[], seconds}`: the first screen at
 both widths (the desktop's at half size) and each chapter at 1440 px from its top, 1600 px at most,
 at two fifths size, JPEG, at most 1 MB in all, kept in that order (`kept_images`). `blocked` names
-what the browser was kept from. A renderer that is down, busy for 5 s, slower than 35 s or that
+what the browser was kept from. A renderer that is down, busy for 20 s, slower than 85 s or that
 cannot open the link answers `RenderUnmade {reason UNREACHABLE | BUSY | TIMEOUT | REFUSED | BROWSER |
 ELSEWHERE, message}` and the report is given all the same. The verdict is kept on the preview
 (`PagePreview.drawing` CHECKED, FAILED or UNMADE, `drawingProblems`).
@@ -1255,7 +1265,7 @@ differs from `docs/contracts`. After editing one of the five contracts, copy it 
 | The agent's critique and the server's read (decision 0237) | `backend/tests/pages/test_page_critique.py`, `test_page_design_read.py`, `backend/tests/research/test_design_read.py`, `backend/tests/images/test_design_vision.py`, `backend/tests/mcp/test_mcp_preview_critique.py`, `backend/tests/db/test_design_feedback_db.py`, `frontend/e2e/page-preview-card-unit.spec.ts` and `frontend/e2e/design-critique-unit.spec.ts` |
 | The render, rule 28, the counts beside Kutch Ajrakh and the refusal after a failed drawing; rule 29's opportunities and the one-call composition (`test_page_report_drawable.py`, `backend/tests/pages/test_page_report_held.py`, `backend/tests/mcp/test_compose_tool.py`) and the card (`frontend/e2e/page-preview-card-unit.spec.ts`) | `backend/tests/research/test_page_render.py`, `test_page_report_drawing.py`, `test_page_counts.py`, `backend/tests/renderer/`, `backend/tests/pages/test_page_renders.py`, `backend/tests/db/test_render_review_db.py`, `frontend/e2e/parity/parity-drawing-unit.spec.ts` and `frontend/e2e/preview-render-pass-unit.spec.ts` |
 | Drafts | `backend/tests/research/test_page_drafts.py`, `backend/tests/db/test_page_drafts_db.py` and `backend/tests/mcp/test_mcp_page_tools.py` |
-| Withdrawn, replaced, borrowed and held | `backend/tests/research/test_component_lifecycle_rules.py`, `backend/tests/db/test_component_lifecycle_db.py`, `test_borrowed_and_held_pages_db.py`, `test_shared_figures_held_db.py` and `backend/tests/mcp/test_mcp_page_holds.py` |
+| Withdrawn, replaced, borrowed and held | `backend/tests/research/test_component_lifecycle_rules.py`, `backend/tests/db/test_component_lifecycle_db.py`, `test_borrowed_and_held_pages_db.py`, `test_shared_figures_held_db.py`, `test_kin_shared_figures_db.py` and `backend/tests/mcp/test_mcp_page_holds.py` |
 | A craft's own interactive, composed and placed as `edit_draft` takes it | `backend/tests/compose/` and `backend/tests/mcp/test_compose_tool.py` |
 | The HTTP routes | `backend/tests/test_open_work_routes.py` and `backend/tests/public/test_route_inventory.py` |
 | The prompts and resources | `backend/tests/mcp/test_mcp_prompts_resources.py` and `test_mcp_prompt_curate.py` |

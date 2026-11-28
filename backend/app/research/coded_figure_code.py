@@ -26,7 +26,7 @@ __all__ = [
 ]
 
 CODED_FIGURE = "coded_figure"
-CODE_MAX_BYTES = 64 * 1024
+CODE_MAX_BYTES = 256 * 1024
 WORDS_ELEMENT_ID = "kv-words"
 MAP_ELEMENT_ID = "kv-map"
 FILMS_ELEMENT_ID = "kv-films"

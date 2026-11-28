@@ -133,6 +133,19 @@ def test_a_kit_cloth_is_drawn_in_its_depicted_material_with_its_printed_motif() 
     assert len(still.paths) == 1 + 24 + 1 + 22
 
 
+def test_a_kit_cloth_painted_in_a_stated_colour_is_drawn_in_that_colour_and_its_print_too() -> None:
+    cloth = ClothPart(
+        part="cloth",
+        form="swatch",
+        material="#8E5E4A",
+        printed=KitPrint(motif="dots", material="#1c2cb0"),
+        label="u0001",
+    )
+    still = part_still(cloth)
+    assert still.paths[0].fill == (0x8E, 0x5E, 0x4A)
+    assert sum(path.fill == (0x1C, 0x2C, 0xB0) for path in still.paths) == 24
+
+
 def test_a_kit_bath_holds_its_liquor_and_the_piece_dipped_in_it() -> None:
     bath = BathPart(part="bath", vessel="vat", liquor="--dye-indigo", piece="--dye-cloth", label="u0001")
     fills = [path.fill for path in part_still(bath).paths]

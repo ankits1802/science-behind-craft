@@ -99,8 +99,10 @@ KalaVigyan measures the land under every recorded craft place itself; nobody typ
   lake shore, the USGS MRDS deposits within `DEPOSIT_RADIUS_KM` (50) by class and commodity, and,
   from the stored district values, the district's rainfall, soil and cover readings
   (`ground_readings.READING_LAYERS`), each with its dataset and edition.
-- A place abroad that the dossier names is pinned from its stored Wikidata point when it lies within
-  500 km of a located place, and a river it names is drawn from its basin file, matched by name and
+- A place abroad that the dossier names is pinned from its stored Wikidata point: on the ground map
+  when its frame holds it (the frame widens for one within 500 km of a located place), otherwise
+  numbered and named in an inset under the map over India's outline beside the craft's places
+  (`CraftGround.beyond`, decision 0262), and a river it names is drawn from its basin file, matched by name and
   district through the river names datasets (`app/data/river_names.place_river`), citing HydroRIVERS
   and its name's dataset row (decision 0153).
 - A material meets a deposit only through `ground_materials.COMMODITY_TERMS`, which maps the words

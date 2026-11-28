@@ -31,7 +31,7 @@ from app.research.page_proposals import (
     PageSubject,
     PartReport,
 )
-from app.research.section_proposals import SENTENCES, SectionPart
+from app.research.section_proposals import SectionPart
 from app.research.structure_proposals import CONFLICT, StructureProposal
 
 from .component_proposals import CheckedProposal
@@ -49,7 +49,8 @@ from .page_preview_parts import PreviewDraft, previewed_component
 from .page_preview_pictures import given_plates
 from .page_proposals_parts import checked_part, component_report, refuse_on
 from .page_translation_preview import only_translation, preview_translation, previewed_translation
-from .section_proposals import CheckedSection, refusal_message
+from .section_gates import counted_sentences
+from .section_proposals import CheckedSection, left_out, refusal_message
 from .structure_proposals import stated_refusal
 
 __all__ = ["PreviewedPage", "preview_page", "previewed_document"]
@@ -75,7 +76,8 @@ LISTED_NAME = (
 SHOWN_COMPONENT = "Drawn from its spec where the page will draw it once it is registered."
 SHOWN_SECTION = (
     "Drawn in place of the {field} section the page publishes now, by the page checklist like the rest: "
-    "{said}. The judge reads each sentence against its facts when it is proposed."
+    "{count}. The judge reads each sentence against its facts when it is proposed, and keeps the "
+    "sentences it finds faithful."
 )
 NO_SPEC = "A component of a page bundle carries its spec, so that it is drawn as delivered."
 SHOWN_LAYOUT = "The page is ordered by this layout, as the next version would order it."
@@ -213,7 +215,8 @@ async def _component(run: PartRun, draft: PreviewDraft, index: int, component: P
         raise InvalidInput(NO_SPEC)
     else:
         draft.components.append(previewed_component(resolved, checked.delivery))
-        report = _report(COMPONENT, index, SHOWN, SHOWN_COMPONENT)
+        shown = _report(COMPONENT, index, SHOWN, SHOWN_COMPONENT)
+        report = shown.model_copy(update={"advice": list(checked.delivery.advice)})
     run.made.add(resolved.label)
     return report
 
@@ -232,12 +235,13 @@ async def _layout(run: PartRun, draft: PreviewDraft, part: PageLayoutPart) -> Pa
 
 async def _section(run: PartRun, draft: PreviewDraft, index: int, part: SectionPart) -> PartReport:
     checked: CheckedSection = await part_checked(run, SECTION, index, part)
-    refuse_on(refusal_message(checked.checks))
+    refuse_on(refusal_message(checked.gated))
+    kept = checked.gated.kept or part
     draft.written[part.field] = [
-        sentence.model_dump(mode="json", by_alias=True) for sentence in part.sentences
+        sentence.model_dump(mode="json", by_alias=True) for sentence in kept.sentences
     ]
-    said = next(check for check in checked.checks if check.check == SENTENCES).reasons[0]
-    return _report(SECTION, index, SHOWN, SHOWN_SECTION.format(field=part.field.lower(), said=said))
+    said = SHOWN_SECTION.format(field=part.field.lower(), count=counted_sentences(len(kept.sentences)))
+    return _report(SECTION, index, SHOWN, said + left_out(checked.gated))
 
 
 async def _published_layout(run: PartRun, document: MonographDocument) -> list[PartReport]:

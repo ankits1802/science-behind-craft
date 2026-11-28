@@ -1,13 +1,14 @@
 from __future__ import annotations
 
+import logging
 import uuid
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Iterator, Mapping, Sequence
 from dataclasses import dataclass, field
 from types import MappingProxyType
 
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.curation.limits import SECTION_SENTENCES_MIN
+from app.core.errors import AppError
 from app.research.article_sections import SectionSentence
 from app.research.candidate_gates import Candidate, HeldFact, statement_key
 from app.research.candidate_judge import JudgeAsk, novelty_request, parsed_new_details
@@ -17,6 +18,7 @@ from app.research.section_proposals import (
     HELD,
     SENTENCES,
     STATED,
+    RefusedSentence,
     SectionCheck,
     SectionPart,
     first_refusal,
@@ -27,39 +29,47 @@ from . import knowledge_view
 from .answer_events import CitedClaims
 from .candidate_gates import asked_judges
 from .claim_holds import unheld_by_id
-from .coverage import coverage_of
 from .knowledge_api import claim_fields
 from .knowledge_view import ClaimView
 from .open_work_subjects import WorkSubject
 from .page_held_facts import held_claims
-from .section_blocks import KeptSentence, prose_problems
+from .section_blocks import KeptSentence, sentence_problems
 
 __all__ = [
+    "Faithful",
+    "GatedSection",
     "ShownFacts",
-    "faithful_check",
-    "field_facts",
+    "counted_sentences",
+    "faithful_read",
+    "gated_section",
     "section_checks",
     "shown_facts",
     "stale_problem",
 ]
 
+logger = logging.getLogger(__name__)
+
 HELD_SIMILARITY = 1.0
 SENTENCE_REF = "sentence-{number}"
 NOT_HELD = "sentence {number} cites {ids}, which this page does not hold as a shown fact"
 OTHER_FIELD = "sentence {number} cites {claim}, a fact of {fields}, not of {field}"
-TOO_FEW = "the section holds {count} sentences, and the {facts} facts this page holds in {field} need at least {needed}"
+STATED_PROBLEM = "sentence {number} {problem}"
 UNFAITHFUL = "sentence {number} says what its facts do not: {details}"
 PASSED: Mapping[str, str] = MappingProxyType(
     {
         HELD: "every fact the section cites is a shown fact of this page",
         FIELD: "every fact the section cites is a fact of its field",
         STATED: "every number, name, date and place the section states is in the facts it cites",
-        FAITHFUL: "the judge ({model}) found nothing a sentence says that its facts do not",
+        FAITHFUL: "the judge ({model}) found nothing a kept sentence says that its facts do not",
     }
 )
-ENOUGH = "{count} sentences"
-AS_MANY = "{count} sentences, as many as the {facts} facts this page holds in {field} allow"
+COUNTED = "{count} sentences"
+COUNTED_ONE = "1 sentence"
 RESTATED = "every sentence restates the fact it cites, so no judge was asked"
+UNREAD = (
+    "the judge could not be reached ({error}), so no sentence was read against its facts; the section is "
+    "held for a reviewer, who reads each sentence beside the facts it cites"
+)
 NO_FIELD = "no field"
 
 
@@ -67,7 +77,37 @@ NO_FIELD = "no field"
 class ShownFacts:
     views: Mapping[uuid.UUID, ClaimView] = field(default_factory=dict)
     fields: Mapping[uuid.UUID, tuple[str, ...]] = field(default_factory=dict)
-    in_field: int = 0
+
+
+@dataclass(frozen=True)
+class GatedSection:
+    part: SectionPart
+    refused: tuple[RefusedSentence, ...] = ()
+
+    def kept_sentences(self) -> Iterator[tuple[int, SectionSentence]]:
+        dropped = {sentence.number for sentence in self.refused}
+        for number, sentence in enumerate(self.part.sentences, start=1):
+            if number not in dropped:
+                yield number, sentence
+
+    @property
+    def kept(self) -> SectionPart | None:
+        sentences = [sentence for _, sentence in self.kept_sentences()]
+        return self.part.model_copy(update={"sentences": sentences}) if sentences else None
+
+    def dropping(self, more: Sequence[RefusedSentence]) -> GatedSection:
+        refused = sorted((*self.refused, *more), key=lambda sentence: sentence.number)
+        return GatedSection(part=self.part, refused=tuple(refused))
+
+
+@dataclass(frozen=True)
+class Faithful:
+    check: SectionCheck
+    refused: tuple[RefusedSentence, ...] = ()
+
+    @property
+    def read(self) -> bool:
+        return self.check.passed
 
 
 async def shown_facts(session: AsyncSession, subject: WorkSubject, part: SectionPart) -> ShownFacts:
@@ -79,12 +119,13 @@ async def shown_facts(session: AsyncSession, subject: WorkSubject, part: Section
     return ShownFacts(views=shown, fields={claim: tuple(found) for claim, found in fields.items()})
 
 
-async def field_facts(session: AsyncSession, subject: WorkSubject, part: SectionPart) -> ShownFacts:
-    found = await shown_facts(session, subject, part)
-    coverage = await coverage_of(session, subject)
-    counted = next((entry.claims for entry in coverage.fields if entry.field == part.field), 0)
-    cited = sum(1 for claim in found.views if part.field in found.fields.get(claim, ()))
-    return ShownFacts(views=found.views, fields=found.fields, in_field=max(counted, cited))
+def gated_section(part: SectionPart, facts: ShownFacts) -> GatedSection:
+    refused = [
+        refusal
+        for number, sentence in enumerate(part.sentences, start=1)
+        if (refusal := _first_gate(number, sentence, part, facts)) is not None
+    ]
+    return GatedSection(part=part, refused=tuple(refused))
 
 
 def section_checks(part: SectionPart, facts: ShownFacts) -> list[SectionCheck]:
@@ -96,29 +137,39 @@ def stale_problem(part: SectionPart, facts: ShownFacts) -> str | None:
     return None if refused is None else "; ".join(refused.reasons)
 
 
-async def faithful_check(
-    part: SectionPart, facts: ShownFacts, judges: Sequence[StructuredModel]
-) -> SectionCheck:
+async def faithful_read(
+    gated: GatedSection, facts: ShownFacts, judges: Sequence[StructuredModel]
+) -> Faithful:
     asks = [
-        JudgeAsk(_candidate(part, number, sentence), _held_facts(sentence, facts))
-        for number, sentence in enumerate(part.sentences, start=1)
+        JudgeAsk(_candidate(gated.part, number, sentence), _held_facts(sentence, facts))
+        for number, sentence in gated.kept_sentences()
         if not _restates(sentence, facts)
     ]
     if not asks:
-        return SectionCheck(check=FAITHFUL, passed=True, reasons=[RESTATED])
-    found, model = await asked_judges(
-        judges, novelty_request(asks), lambda reply: parsed_new_details(reply, asks)
-    )
-    reasons = [
-        UNFAITHFUL.format(number=number, details="; ".join(details))
-        for number, _ in enumerate(part.sentences, start=1)
+        return Faithful(SectionCheck(check=FAITHFUL, passed=True, reasons=[RESTATED]))
+    try:
+        found, model = await asked_judges(
+            judges, novelty_request(asks), lambda reply: parsed_new_details(reply, asks)
+        )
+    except AppError as error:
+        logger.warning("a section's judge could not be reached, so it is held for review: %s", error)
+        return Faithful(SectionCheck(check=FAITHFUL, passed=False, reasons=[UNREAD.format(error=error)]))
+    refused = tuple(
+        RefusedSentence(
+            number=number,
+            text=sentence.text,
+            check=FAITHFUL,
+            reasons=[UNFAITHFUL.format(number=number, details="; ".join(details))],
+        )
+        for number, sentence in gated.kept_sentences()
         if (details := found.get(SENTENCE_REF.format(number=number)))
-    ]
+    )
     passed = PASSED[FAITHFUL].format(model=model or "the judge")
-    return SectionCheck(check=FAITHFUL, passed=not reasons, reasons=reasons or [passed])
+    return Faithful(SectionCheck(check=FAITHFUL, passed=True, reasons=[passed]), refused)
 
 
 Check = Callable[[SectionPart, ShownFacts], SectionCheck]
+SentenceGate = Callable[[int, SectionSentence, SectionPart, ShownFacts], list[str]]
 
 
 def _in_order(part: SectionPart, facts: ShownFacts, checks: Sequence[Check]) -> list[SectionCheck]:
@@ -130,46 +181,69 @@ def _in_order(part: SectionPart, facts: ShownFacts, checks: Sequence[Check]) -> 
     return done
 
 
-def _held(part: SectionPart, facts: ShownFacts) -> SectionCheck:
-    reasons = [
-        NOT_HELD.format(number=number, ids=", ".join(missing))
-        for number, sentence in enumerate(part.sentences, start=1)
-        if (missing := [str(claim) for claim in sentence.claim_ids if claim not in facts.views])
-    ]
-    return _checked(HELD, reasons, PASSED[HELD])
+def _held_reasons(number: int, sentence: SectionSentence, part: SectionPart, facts: ShownFacts) -> list[str]:
+    missing = [str(claim) for claim in sentence.claim_ids if claim not in facts.views]
+    return [NOT_HELD.format(number=number, ids=", ".join(missing))] if missing else []
 
 
-def _field(part: SectionPart, facts: ShownFacts) -> SectionCheck:
-    reasons = [
+def _field_reasons(number: int, sentence: SectionSentence, part: SectionPart, facts: ShownFacts) -> list[str]:
+    return [
         OTHER_FIELD.format(
             number=number, claim=claim, fields=_named(facts.fields.get(claim, ())), field=part.field
         )
-        for number, sentence in enumerate(part.sentences, start=1)
         for claim in sentence.claim_ids
         if part.field not in facts.fields.get(claim, ())
     ]
-    return _checked(FIELD, reasons, PASSED[FIELD])
+
+
+def _stated_reasons(
+    number: int, sentence: SectionSentence, part: SectionPart, facts: ShownFacts
+) -> list[str]:
+    kept = KeptSentence(sentence.text, tuple(sentence.claim_ids), (), False)
+    problems = sentence_problems(kept, CitedClaims(views=facts.views))
+    return [STATED_PROBLEM.format(number=number, problem=problem) for problem in problems]
+
+
+SENTENCE_GATES: tuple[tuple[str, SentenceGate], ...] = (
+    (HELD, _held_reasons),
+    (FIELD, _field_reasons),
+    (STATED, _stated_reasons),
+)
+
+
+def _first_gate(
+    number: int, sentence: SectionSentence, part: SectionPart, facts: ShownFacts
+) -> RefusedSentence | None:
+    for check, gate in SENTENCE_GATES:
+        reasons = gate(number, sentence, part, facts)
+        if reasons:
+            return RefusedSentence(number=number, text=sentence.text, check=check, reasons=reasons)
+    return None
+
+
+def _whole(check: str, gate: SentenceGate) -> Check:
+    def checked(part: SectionPart, facts: ShownFacts) -> SectionCheck:
+        reasons = [
+            reason
+            for number, sentence in enumerate(part.sentences, start=1)
+            for reason in gate(number, sentence, part, facts)
+        ]
+        return SectionCheck(check=check, passed=not reasons, reasons=reasons or [PASSED[check]])
+
+    return checked
+
+
+_held = _whole(HELD, _held_reasons)
+_field = _whole(FIELD, _field_reasons)
+_stated = _whole(STATED, _stated_reasons)
 
 
 def _sentences(part: SectionPart, facts: ShownFacts) -> SectionCheck:
-    count, held = len(part.sentences), facts.in_field
-    needed = min(SECTION_SENTENCES_MIN, held)
-    if count < needed:
-        reason = TOO_FEW.format(count=count, facts=held, field=part.field, needed=needed)
-        return SectionCheck(check=SENTENCES, passed=False, reasons=[reason])
-    said = ENOUGH if count >= SECTION_SENTENCES_MIN else AS_MANY
-    return SectionCheck(
-        check=SENTENCES, passed=True, reasons=[said.format(count=count, facts=held, field=part.field)]
-    )
+    return SectionCheck(check=SENTENCES, passed=True, reasons=[counted_sentences(len(part.sentences))])
 
 
-def _stated(part: SectionPart, facts: ShownFacts) -> SectionCheck:
-    kept = [KeptSentence(s.text, tuple(s.claim_ids), (), False) for s in part.sentences]
-    return _checked(STATED, prose_problems(kept, CitedClaims(views=facts.views)), PASSED[STATED])
-
-
-def _checked(check: str, reasons: list[str], passed: str) -> SectionCheck:
-    return SectionCheck(check=check, passed=not reasons, reasons=reasons or [passed])
+def counted_sentences(count: int) -> str:
+    return COUNTED_ONE if count == 1 else COUNTED.format(count=count)
 
 
 def _named(fields: Sequence[str]) -> str:

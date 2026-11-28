@@ -19,6 +19,7 @@ __all__ = [
     "FAILED",
     "NOTHING",
     "TIMED_OUT",
+    "WARNINGS_KEY",
     "BuildRecord",
     "BuilderOutcome",
     "answer_build_record",
@@ -32,6 +33,7 @@ ADDED = "ADDED"
 NOTHING = "NOTHING"
 TIMED_OUT = "TIMED_OUT"
 FAILED = "FAILED"
+WARNINGS_KEY = "warnings"
 SECONDS_PLACES = 1
 
 
@@ -41,15 +43,17 @@ class BuilderOutcome:
     outcome: str
     blocks: int
     seconds: float
+    warnings: tuple[str, ...] = ()
 
     def plain(self, section_id: str) -> dict[str, Any]:
-        return {
+        plain: dict[str, Any] = {
             "sectionId": section_id,
             "kind": self.kind,
             "outcome": self.outcome,
             "blocks": self.blocks,
             "seconds": round(self.seconds, SECONDS_PLACES),
         }
+        return {**plain, WARNINGS_KEY: list(self.warnings)} if self.warnings else plain
 
 
 class BuildRecord(Protocol):

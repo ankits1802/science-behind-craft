@@ -11,9 +11,9 @@ from typing import Any
 from app.data.contributor_kit import contributor_skill
 from app.data.skill_library import REFERENCES, SKILL_FILES, reference_text, skill_file_text
 from app.research.bar_references import worked_topic
-from app.services.bar_references import worked_chapters, worked_text
+from app.services.bar_references import worked_chapters
 
-from .mcp_guides import bar_text
+from .mcp_guides import bar_text, guide_sheet, guide_sheets
 from .mcp_protocol import INVALID_PARAMS, RequestError
 
 __all__ = [
@@ -53,8 +53,9 @@ AJRAKH_DESCRIPTION = (
 )
 AJRAKH_CHAPTERS = (
     "\n## The chapters, worked through\n\n"
-    "Each chapter of Kutch Ajrakh's page is a file of this skill, the same text the server serves as the guide "
-    "named beside it:\n\n"
+    "Each chapter of Kutch Ajrakh's page is a run of files of this skill, the same pages the server serves as "
+    "the guide named beside it: the first holds the chapter in order, and each after it one component with "
+    "its spec whole, a long spec running on over files of its own:\n\n"
 )
 
 
@@ -102,10 +103,7 @@ def frontmatter(text: str) -> dict[str, str]:
 
 def ajrakh_skill_text() -> str:
     head = f"{FENCE}\nname: {AJRAKH_SKILL}\ndescription: {AJRAKH_DESCRIPTION}\n{FENCE}\n\n"
-    listed = "".join(
-        f"- `chapters/{chapter}.md` (the guide `{worked_topic(chapter)}/1`)\n"
-        for chapter in worked_chapters()
-    )
+    listed = "".join(_chapter_line(chapter) for chapter in worked_chapters())
     return head + bar_text() + AJRAKH_CHAPTERS + listed
 
 
@@ -125,9 +123,23 @@ def _served(skill: str) -> McpSkill:
     )
 
 
+def _chapter_line(chapter: str) -> str:
+    topic, count = worked_topic(chapter), len(guide_sheets(worked_topic(chapter)))
+    return (
+        f"- `chapters/{chapter}/1.md` to `chapters/{chapter}/{count}.md` "
+        f"(the guide `{topic}/1` to `{topic}/{count}`)\n"
+    )
+
+
+def _sheet_text(address: str) -> str:
+    return guide_sheet(address).text
+
+
 def _ajrakh() -> McpSkill:
     chapters = tuple(
-        SkillPart(f"chapters/{chapter}.md", partial(worked_text, chapter)) for chapter in worked_chapters()
+        SkillPart(f"chapters/{chapter}/{sheet.page}.md", partial(_sheet_text, sheet.address))
+        for chapter in worked_chapters()
+        for sheet in guide_sheets(worked_topic(chapter))
     )
     return McpSkill(AJRAKH_SKILL, (SkillPart(SKILL_ENTRY, ajrakh_skill_text), *chapters))
 

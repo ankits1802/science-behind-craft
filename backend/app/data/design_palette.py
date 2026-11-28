@@ -11,6 +11,7 @@ from .contributor_kit import design_tokens
 __all__ = [
     "THEMES",
     "THEME_RULES",
+    "control_indigo",
     "design_palettes",
     "four_themes_css",
     "token_tables",
@@ -37,6 +38,7 @@ THEME_RULES = (
     (None, ':root[data-theme="dark"][data-high-contrast="true"]', "hcDark"),
 )
 TYPE_FAMILIES = ("headline", "reading", "ui", "code")
+CONTROL = "indigo"
 
 
 def _tokens() -> dict[str, Any]:
@@ -47,6 +49,11 @@ def _tokens() -> dict[str, Any]:
 def design_palettes() -> Mapping[str, Mapping[str, str]]:
     tokens = _tokens()
     return MappingProxyType({theme: MappingProxyType(dict(_palette(tokens, theme))) for theme in THEMES})
+
+
+def control_indigo() -> tuple[str, ...]:
+    palettes = design_palettes()
+    return tuple(palettes[theme][CONTROL] for theme in THEMES)
 
 
 def _palette(tokens: Mapping[str, Any], theme: str) -> Iterator[tuple[str, str]]:

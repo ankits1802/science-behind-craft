@@ -233,6 +233,7 @@ class PartReport(ContractModel):
     upload: UploadStart | None = None
     matches: list[ComponentMatch] = Field(default_factory=list, exclude_if=empty)
     ways_on: list[str] = Field(default_factory=list, exclude_if=empty)
+    advice: list[str] = Field(default_factory=list, exclude_if=empty)
 
 
 class PageHeld(ContractModel):

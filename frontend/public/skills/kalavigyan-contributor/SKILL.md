@@ -324,8 +324,8 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
 - Deliver it finished by the component guide: its kind, its spec as the kind's schema gives it
   (`kalavigyan://components/<kind>.schema.json`) and its units, each unit resting on shown facts or
   on the facts of the same draft or bundle.
-- A page's first components are answered with the design pages and nothing changes: read them,
-  then send the same call again with the `read_token` that came with them.
+- A page's first components go in at once and are answered with the design pages: read them,
+  and send the `read_token` that came with them on later calls to say you have.
 - A craft's interactives are composed, not written: `compose_component` with the craft's slug and
   one kind (`reaction_player`, `dip_player`, `molecule_3d` or `experiment_lab`), and `about` for one
   stage, reaction, material or compound, returns them finished from that craft's own facts and
@@ -353,8 +353,9 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
   or credits: `get_page` with `guide` `map-layers/1` lists every layer with the dataset record the
   server credits under the map (source, version, licence, citation, the day read, the SHA-256).
   Anything past these is yours to code (the cookbook's `coded_figure`). The server
-  refuses a place it cannot resolve, by name; a `drawing`, or SVG of your own, that is a map is
-  refused (the dataset guide, Maps of places).
+  refuses a place it cannot resolve, by name. You may draw a region's map yourself; the national
+  boundary of India is never hand-drawn but taken from the site's base (the dataset guide, Maps of
+  places; decision 0262).
 - A figure drawn from a table of values rests on a dataset, not on one fact per value:
   `propose_dataset` gives the dataset's record (`datasets.md`, Recording a dataset) and returns a
   single-use upload slot for its CSV file, checked against the SHA-256 you declare. A `chart`,
@@ -366,9 +367,10 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
 - To retire a figure you made, put its label under the draft's `withdrawals`; to improve it,
   propose the new one with `replaces` set to the old label, and approval moves it into the old
   one's place on every layout (`components.md`, Withdrawing, replacing and borrowing).
-- Read a library component's facts before you link it or lay it out on another page: if this page
-  lacks any of them the server refuses it by those ids, and the cure is a component of the same
-  kind built from this page's facts.
+- A `shared/` figure that applies to this craft is placed with its own facts and sources, each
+  shown to readers (decision 0262). Read any other library component's facts before you link it or
+  lay it out on another page: if this page lacks any of them the server refuses it by those ids, and
+  the cure is a component of the same kind built from this page's facts.
 - Every page exports as a PDF and a Word document. Readers download it from the page itself, on
   family and category pages too, with each open-licence plate's picture in its place. Each component
   is drawn there as its still at rest, with every unit it holds and its credits. Say in a
@@ -395,10 +397,11 @@ Whatever your client draws looks like the site, whether it stays in your chat or
   each drawing in all four themes, and the preview's report checks every figure on rule 27.
 - A figure of cloth, a vat, a paste, heat, water, a tool, a section or a shaped piece is composed,
   not drawn: deliver a `diagram` with a `head`, a `layout` and `panels` naming kit parts, each
-  part's label a cited unit (`kalavigyan://components/diagram.schema.json`). A drawing that paints a
-  depicted material by hand or names a kit part is refused with the part to use. A player's or
-  card's scene is given as a kit scene in its slot; a scene painting a depicted material by hand is
-  refused with the part to use.
+  part's label a cited unit (`kalavigyan://components/diagram.schema.json`); a part takes a
+  recorded material or a colour in `#RRGGBB` that a cited fact of its label names. A drawing that paints a depicted
+  material by hand or names a kit part is accepted with advice naming the part to use (decision
+  0262). A player's or card's scene is given as a kit scene in its slot; a scene painting a depicted
+  material by hand is accepted with the same advice.
 
 ## Pages
 
@@ -544,14 +547,16 @@ your text, and supplying a source counts against the hour's fact proposals.
   File each fact under the field a reader would look in: a community's work, wages and livelihood
   under SOCIETY, a GI's protection under POLICY. Facts filed elsewhere leave that field's section
   without the three it needs.
-- At least three sentences, in the order of the craft's process or history, tense as in the facts;
-  a field that holds fewer facts takes as many sentences as they allow.
+- As many sentences as the field's facts support, in the order of the craft's process or history,
+  tense as in the facts; one well-cited sentence is a section too.
 - A sentence the facts cannot support is not written: research the missing fact, propose it, and
   cite it once `get_proposal` says `readers.shown` is true.
 - Give it as `sections [{field, sentences [{text, claim_ids}]}]` in the page's draft
   (`edit_draft`'s add) or a bundle. `preview_page` draws it in place of the field's published
   section and names each refused sentence and why; `propose_page` then asks a judge for anything a
-  sentence says that its facts do not. One refused sentence refuses the whole section.
+  sentence says that its facts do not. A refused sentence is left out alone, named with its reason,
+  and the sentences that pass are kept; if the judge cannot be reached, the section waits for a
+  reviewer instead of being refused.
 - A section that passes waits for a Professor or Admin beside the published one (an account that
   reviews sections writes it at once). Approved, it replaces the published section, which is kept
   in the record, completes the SECTION task, and shows on the page after its next refresh. Follow it

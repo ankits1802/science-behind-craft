@@ -45,7 +45,6 @@ __all__ = ["asked", "given"]
 
 SUBJECT = {"kind": "craft", "slug": "Kutch-Ajrakh"}
 DELIVERED = {"proposal": COMPONENT}
-TOKEN = re.compile(r'read_token "(kvread-[0-9a-f]{16})"')
 RULE_LINE = "\n{number}. **"
 INSTRUCTIONS_BYTES_MAX = 2600
 
@@ -72,10 +71,6 @@ def holding_rule(number: int) -> GuideSheet:
     return next(
         each for each in guide_sheets("page-checklist") if RULE_LINE.format(number=number) in f"\n{each.text}"
     )
-
-
-def never_called(*args: Any, **kwargs: Any) -> Any:
-    raise AssertionError("the work ran before the design pages were read")
 
 
 def test_a_result_hands_two_pages_at_most_and_names_the_next() -> None:
@@ -152,7 +147,7 @@ def test_the_design_pages_fit_one_answer_and_their_token_is_their_digest() -> No
     assert handed([guide_sheets("bar")[0]]).read_token is None
 
 
-async def test_a_draft_s_first_components_wait_for_the_design_pages_then_go_in(
+async def test_a_draft_s_first_components_go_in_at_once_with_the_design_pages_handed_beside_them(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     added: list[Any] = []
@@ -167,17 +162,18 @@ async def test_a_draft_s_first_components_wait_for_the_design_pages_then_go_in(
     monkeypatch.setattr(mcp_page_tools.page_drafts, "add_to_draft", add)
     session = FakeSession()
     arguments = {"draft_id": str(DRAFT_ID), "add": {"components": [DELIVERED]}}
-    waiting = await call("edit_draft", arguments, context(session=session))
-    said = waiting["content"][0]["text"]
-    assert waiting["isError"] is True and said.startswith("Nothing was changed.")
-    assert "## The design rules for a contributed figure" in said and "## The figure kit" in said
-    assert (added, session.commits, session.rollbacks) == ([], 0, 1)
-    found = TOKEN.search(said)
-    assert found is not None and found.group(1) == design_read_token()
+    first = await call("edit_draft", arguments, context(session=session))
+    assert first["isError"] is False and len(added) == 1 and session.commits == 1
+    handed_first = first["structuredContent"]["guide"]
+    design = [page.address for page in design_sheets()]
+    addresses = [page["address"] for page in handed_first["pages"]]
+    assert addresses[: len(design)] == design and handed_first["readToken"] == design_read_token()
+    assert holding("components", "The declared kinds").address in [*addresses, handed_first.get("next")]
     wrong = await call("edit_draft", {**arguments, "read_token": "kvread-0000000000000000"})
-    assert wrong["isError"] is True and added == []
-    built = await call("edit_draft", {**arguments, "read_token": found.group(1)})
-    assert built["isError"] is False and len(added) == 1
+    assert wrong["isError"] is False and len(added) == 2
+    assert wrong["structuredContent"]["guide"]["readToken"] == design_read_token()
+    built = await call("edit_draft", {**arguments, "read_token": design_read_token()})
+    assert built["isError"] is False and len(added) == 3
     guide = built["structuredContent"]["guide"]
     assert [page["address"] for page in guide["pages"]] == [
         holding("components", "The declared kinds").address
@@ -216,18 +212,20 @@ async def bundle_previewed(
     )
 
 
-async def test_a_bundle_preview_with_components_waits_for_the_design_pages(
+async def test_a_bundle_preview_with_components_is_drawn_at_once_with_the_design_pages_handed(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     async def no_report(*args: Any, **kwargs: Any) -> None:
         return None
 
-    monkeypatch.setattr(mcp_page_tools.page_preview, "preview_page", never_called)
-    work = {"bundle": {"subject": SUBJECT, "components": [DELIVERED]}}
-    waiting = await call("preview_page", work)
-    assert waiting["isError"] is True and "## The figure kit" in waiting["content"][0]["text"]
     monkeypatch.setattr(mcp_page_tools.page_preview, "preview_page", bundle_previewed)
     monkeypatch.setattr(mcp_page_tools.page_report, "preview_report", no_report)
+    work = {"bundle": {"subject": SUBJECT, "components": [DELIVERED]}}
+    first = await call("preview_page", work)
+    assert first["isError"] is False and first["structuredContent"]["components"] == 1
+    handed_first = first["structuredContent"]["guide"]
+    assert [page["address"] for page in handed_first["pages"]] == [page.address for page in design_sheets()]
+    assert handed_first["readToken"] == design_read_token()
     shown = await call("preview_page", {**work, "read_token": design_read_token()})
     assert shown["isError"] is False and shown["structuredContent"]["components"] == 1
     assert "guide" not in shown["structuredContent"]

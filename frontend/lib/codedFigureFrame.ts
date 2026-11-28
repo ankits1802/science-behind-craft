@@ -14,7 +14,9 @@ export const DAM_SHARE = 0.012;
 export const CODED_SANDBOX = SANDBOX_ATTRIBUTE;
 export const LIBRARY_PATHS: Readonly<Record<CodedLibrary, string>> = {
   d3: "/monographs/kit/vendor/d3-7.9.2.min.js",
-  three: "/monographs/kit/vendor/three-0.187.0.min.js"
+  three: "/monographs/kit/vendor/three-0.187.0.min.js",
+  anime: "/monographs/kit/vendor/anime-3.2.2.min.js",
+  rough: "/monographs/kit/vendor/rough-4.6.6.min.js"
 };
 
 export type ClipLinks = Readonly<Record<string, string>>;

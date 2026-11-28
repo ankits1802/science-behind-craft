@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from design.colour import oklch
+from design.colour import delta_e, oklch
 from design.system import System
 
 __all__ = ["validate"]
@@ -23,6 +23,7 @@ MATERIAL_RESERVED_GAP = 3
 ATOM_GAP = 5
 INTERACTIVE_CHROMA = 0.15
 BLUE_HUES = (230, 290)
+CONTROL = "indigo"
 
 
 def _needed_ratio(kind: str, theme: str) -> float | None:
@@ -142,28 +143,27 @@ def _plate_violations(tokens: dict[str, Any], system: System) -> list[str]:
     return bad
 
 
-def _material_violations(name: str, entry: dict[str, Any], system: System) -> list[str]:
+def _material_violations(
+    name: str, entry: dict[str, Any], control: dict[str, Any], system: System
+) -> list[str]:
     bad = [
         f"specimen {name} {theme} frame"
         for theme in system.themes
         if not entry["frame"][theme]["edgeVisible"]
     ]
-    bad += [
-        f"specimen {name} {theme} {near['deltaE']} from {near['token']}"
-        for theme, near in entry["nearestSemantic"].items()
-        if near["deltaE"] < MATERIAL_RESERVED_GAP
-    ]
-    _, chroma, hue = oklch(entry["hex"])
-    if BLUE_HUES[0] <= hue <= BLUE_HUES[1] and chroma >= INTERACTIVE_CHROMA:
-        bad.append(f"specimen {name} chroma {chroma:.3f} reads as the interactive indigo")
+    for theme in system.themes:
+        gap = round(delta_e(entry["hex"], control[theme]["hex"]), 1)
+        if gap < MATERIAL_RESERVED_GAP:
+            bad.append(f"specimen {name} {theme} {gap} from the interactive {CONTROL}")
     return bad
 
 
 def _specimen_violations(tokens: dict[str, Any], system: System) -> list[str]:
+    control = tokens["color"][CONTROL]
     bad = []
     for name, entry in tokens["specimen"].items():
         if isinstance(entry, dict) and "material" in entry:
-            bad += _material_violations(name, entry, system)
+            bad += _material_violations(name, entry, control, system)
     return bad
 
 

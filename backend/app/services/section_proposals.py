@@ -14,6 +14,7 @@ from app.models import Craft, CraftCategory, SectionProposal, User
 from app.research.open_work import task_key
 from app.research.section_proposals import (
     APPROVED_STATUS,
+    FAITHFUL,
     PENDING_STATUS,
     REFUSED,
     REFUSED_STATUS,
@@ -21,10 +22,10 @@ from app.research.section_proposals import (
     SENTENCES,
     STORED,
     WRITTEN,
+    RefusedSentence,
     SectionCheck,
     SectionOutcome,
     SectionPart,
-    first_refusal,
 )
 from app.research.structured import StructuredModel
 
@@ -33,7 +34,16 @@ from .fact_proposals import role_now
 from .monograph_document import has_authored_content
 from .monograph_generated_sections import ReviewedBy, SectionOwner, publish_reviewed_section
 from .open_work_subjects import CATEGORY, WorkSubject, craft_subject, subject_by_key
-from .section_gates import ShownFacts, faithful_check, field_facts, section_checks, shown_facts, stale_problem
+from .section_gates import (
+    Faithful,
+    GatedSection,
+    ShownFacts,
+    faithful_read,
+    gated_section,
+    section_checks,
+    shown_facts,
+    stale_problem,
+)
 from .task_reservations import complete_task
 
 __all__ = [
@@ -42,8 +52,10 @@ __all__ = [
     "SectionContext",
     "approve_section",
     "checked_section",
+    "left_out",
     "propose_section",
     "refusal_message",
+    "refused_message",
     "reject_section",
     "row_part",
     "row_subject",
@@ -65,16 +77,24 @@ MESSAGES = {
         "Written at once in place of the field's published section, the replaced one kept in the record, "
         "because your account reviews sections; the page shows it after its next refresh."
     ),
-    REFUSED: "Not stored for review: the {check} check refused the whole section, as one unit. {reason}.",
+    REFUSED: "Not stored for review: no sentence passed its checks, each refused for its own reason. {reasons}.",
 }
 SAID = " The {check} check says: {reason}."
+LEFT_OUT = (
+    " Kept {kept} of the {proposed} sentences proposed; the others were left out, each for its own reason, "
+    "and can be proposed again once their facts say what they say: {reasons}."
+)
+UNREAD_HELD = (
+    " The judge could not be reached, so it is held for a reviewer, who reads each sentence beside its "
+    "facts, even from an account that reviews sections."
+)
 APPROVED_AT_ONCE = "approved at once: proposed by a {role} account"
 
 
 @dataclass(frozen=True)
 class CheckedSection:
     facts: ShownFacts
-    checks: tuple[SectionCheck, ...]
+    gated: GatedSection
 
 
 @dataclass(frozen=True)
@@ -94,32 +114,46 @@ async def propose_section(
     now: datetime,
 ) -> SectionOutcome:
     checked = await checked_section(session, subject, part)
-    facts, checks = checked.facts, list(checked.checks)
-    if first_refusal(checks) is None:
-        checks.append(await faithful_check(part, facts, context.judges))
-    row = _row(user, subject, part, checks, context)
+    gated, faithful = checked.gated, None
+    if gated.kept is not None:
+        faithful = await faithful_read(gated, checked.facts, context.judges)
+        gated = gated.dropping(faithful.refused)
+    checks = _recorded(gated, checked.facts, faithful)
+    row = _row(user, subject, gated, checks, context)
     row.createdAt = now
     session.add(row)
     await session.flush()
     role = await role_now(session, user.id)
-    if row.status == PENDING_STATUS and has_rank(role, PROFESSOR):
+    read = all(check.passed for check in checks)
+    if row.status == PENDING_STATUS and read and has_rank(role, PROFESSOR):
         note = APPROVED_AT_ONCE.format(role=ROLE_LABELS.get(role, role))
         await approve_section(session, row, user, note=note, now=now)
-    return _outcome(row, checks)
+    return _outcome(row, gated, checks)
 
 
 async def checked_section(session: AsyncSession, subject: WorkSubject, part: SectionPart) -> CheckedSection:
     if has_authored_content(subject.slug):
         raise InvalidInput(AUTHORED.format(slug=subject.slug))
-    facts = await field_facts(session, subject, part)
-    return CheckedSection(facts=facts, checks=tuple(section_checks(part, facts)))
+    facts = await shown_facts(session, subject, part)
+    return CheckedSection(facts=facts, gated=gated_section(part, facts))
 
 
-def refusal_message(checks: Sequence[SectionCheck]) -> str | None:
-    refused = first_refusal(list(checks))
-    if refused is None:
+def refusal_message(gated: GatedSection) -> str | None:
+    if gated.kept is not None:
         return None
-    return MESSAGES[REFUSED].format(check=refused.check, reason="; ".join(refused.reasons))
+    return refused_message([reason for sentence in gated.refused for reason in sentence.reasons])
+
+
+def refused_message(reasons: Sequence[str]) -> str:
+    return MESSAGES[REFUSED].format(reasons="; ".join(reasons))
+
+
+def left_out(gated: GatedSection) -> str:
+    kept = gated.kept
+    if not gated.refused or kept is None:
+        return ""
+    reasons = "; ".join(reason for sentence in gated.refused for reason in sentence.reasons)
+    return LEFT_OUT.format(kept=len(kept.sentences), proposed=len(gated.part.sentences), reasons=reasons)
 
 
 async def approve_section(
@@ -171,10 +205,22 @@ async def row_subject(session: AsyncSession, row: SectionProposal) -> WorkSubjec
         return None
 
 
+def _recorded(gated: GatedSection, facts: ShownFacts, faithful: Faithful | None) -> list[SectionCheck]:
+    kept = gated.kept
+    if kept is not None and faithful is not None:
+        return [*section_checks(kept, facts), faithful.check]
+    checks = section_checks(gated.part, facts)
+    if faithful is not None and faithful.refused:
+        reasons = [reason for sentence in faithful.refused for reason in sentence.reasons]
+        checks.append(SectionCheck(check=FAITHFUL, passed=False, reasons=reasons))
+    return checks
+
+
 def _row(
-    user: User, subject: WorkSubject, part: SectionPart, checks: list[SectionCheck], context: SectionContext
+    user: User, subject: WorkSubject, gated: GatedSection, checks: list[SectionCheck], context: SectionContext
 ) -> SectionProposal:
     category = subject.kind == CATEGORY
+    part = gated.kept or gated.part
     return SectionProposal(
         id=uuid.uuid4(),
         proposerId=user.id,
@@ -186,21 +232,29 @@ def _row(
         taskKey=task_key(SECTION_TASK, subject.task_subject(context.site), part.field),
         note=part.note,
         origin=context.origin,
-        status=PENDING_STATUS if first_refusal(checks) is None else REFUSED_STATUS,
+        status=REFUSED_STATUS if gated.kept is None else PENDING_STATUS,
     )
 
 
-def _outcome(row: SectionProposal, checks: list[SectionCheck]) -> SectionOutcome:
-    message = refusal_message(checks)
-    if message is not None:
-        return SectionOutcome(
-            outcome=REFUSED, proposal_id=row.id, status=row.status, checks=checks, message=message
+def _outcome(row: SectionProposal, gated: GatedSection, checks: list[SectionCheck]) -> SectionOutcome:
+    refused: list[RefusedSentence] = list(gated.refused)
+    message = refusal_message(gated)
+    if message is None:
+        outcome = WRITTEN if row.status == APPROVED_STATUS else STORED
+        counted = next(check for check in checks if check.check == SENTENCES)
+        message = (
+            MESSAGES[outcome] + SAID.format(check=counted.check, reason=counted.reasons[0]) + left_out(gated)
         )
-    outcome = WRITTEN if row.status == APPROVED_STATUS else STORED
-    counted = next(check for check in checks if check.check == SENTENCES)
-    message = MESSAGES[outcome] + SAID.format(check=counted.check, reason=counted.reasons[0])
+        message += "" if all(check.passed for check in checks) else UNREAD_HELD
+    else:
+        outcome = REFUSED
     return SectionOutcome(
-        outcome=outcome, proposal_id=row.id, status=row.status, checks=checks, message=message
+        outcome=outcome,
+        proposal_id=row.id,
+        status=row.status,
+        checks=checks,
+        refused_sentences=refused,
+        message=message,
     )
 
 

@@ -26,6 +26,7 @@ from app.research.page_render import (
 
 from .failures import RenderFailed
 from .guard import preview_refusal
+from .settings import RENDERS_AT_ONCE
 
 __all__ = ["STATUSES", "Renderer", "create_app"]
 
@@ -33,7 +34,8 @@ STATUSES: Mapping[str, int] = MappingProxyType(
     {REFUSED: 403, BUSY: 503, TIMEOUT: 504, BROWSER: 502, ELSEWHERE: 502}
 )
 BUSY_TEXT = (
-    "the renderer was drawing another preview for longer than {seconds:g} s; preview again in a minute"
+    "the renderer was drawing {renders:d} previews, as many as it draws at once, for longer than "
+    "{seconds:g} s; preview again in a minute"
 )
 LATE_TEXT = "the page was not drawn within {seconds:g} s, so the renderer stopped"
 
@@ -45,10 +47,15 @@ class Renderer(Protocol):
 
 
 def create_app(
-    renderer: Renderer, *, site: str, seconds: float = RENDER_SECONDS, queue: float = QUEUE_SECONDS
+    renderer: Renderer,
+    *,
+    site: str,
+    renders: int = RENDERS_AT_ONCE,
+    seconds: float = RENDER_SECONDS,
+    queue: float = QUEUE_SECONDS,
 ) -> FastAPI:
     app = FastAPI(title="KalaVigyan renderer", docs_url=None, redoc_url=None, openapi_url=None)
-    gate = asyncio.Lock()
+    gate = asyncio.Semaphore(renders)
 
     @app.get(RENDERER_HEALTH_PATH)
     async def health() -> dict[str, str]:
@@ -62,7 +69,7 @@ def create_app(
         try:
             await asyncio.wait_for(gate.acquire(), queue)
         except TimeoutError:
-            return _unmade(BUSY, BUSY_TEXT.format(seconds=queue))
+            return _unmade(BUSY, BUSY_TEXT.format(renders=renders, seconds=queue))
         try:
             return await _drawn(renderer, request, seconds)
         finally:

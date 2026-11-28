@@ -18,7 +18,7 @@ from app.research.crafts import CraftRef
 from app.research.explainer import Block
 from app.research.knowledge_pieces import SIMULATION_NAMESPACE, KnowledgePiece, placed_block
 from app.research.piece_reuse import SIMULATION_KIND, reusable_simulation
-from app.research.simulation_art import simulation_art_problems
+from app.research.simulation_art import simulation_art_warnings, simulation_motion_problems
 from app.research.simulation_draft import (
     DraftCheck,
     Grounding,
@@ -163,7 +163,8 @@ class SimulationBuilder:
             pictures += await self._pictures.found(ask, [chosen] if chosen is not None else [], answer)
         blocks: list[Block] = [*([made.block] if made.block is not None else []), *pictures]
         known = matter.records.sources if matter is not None else {}
-        return Built(tuple(blocks), sources_beyond(blocks, known, ask.cited), note=made.note)
+        sources = sources_beyond(blocks, known, ask.cited)
+        return Built(tuple(blocks), sources, note=made.note, warnings=_art_warnings(made.block))
 
     async def _explained(
         self, ask: BuildAsk, concept: Concept | None, matter: CraftMatter | None
@@ -255,8 +256,8 @@ class SimulationBuilder:
             created_at=self._clock(),
             grounding=grounding,
         )
-        art = simulation_art_problems(check.block.html) if check.block is not None else []
-        return DraftCheck(None, tuple(art)) if art else check
+        motion = simulation_motion_problems(check.block.html) if check.block is not None else []
+        return DraftCheck(None, tuple(motion)) if motion else check
 
     async def _stored_in_database(self, claim_ids: Collection[uuid.UUID], facet: str) -> list[KnowledgePiece]:
         async with self._tools.sessions() as session:
@@ -328,6 +329,10 @@ def _kit_figure(
 def _figures_key(ask: BuildAsk, concepts: Sequence[Concept], answer: AnswerConcepts) -> str | None:
     key = f"{FIGURES_KEY_PREFIX}:{ask.answer_id}:{ask.section.id}"
     return key if not concepts and answer.take(key) else None
+
+
+def _art_warnings(block: Block | None) -> tuple[str, ...]:
+    return tuple(simulation_art_warnings(block.html)) if isinstance(block, SimulationBlock) else ()
 
 
 async def _nothing() -> _Explained:

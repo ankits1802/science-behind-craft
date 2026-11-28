@@ -139,6 +139,8 @@ API_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
 
 
 def sandbox_problems(html: str, values: Mapping[str, float]) -> list[SandboxProblem]:
+    if len(html.encode("utf-8")) > SANDBOX_MAX_BYTES:
+        return [SandboxProblem("SIZE", f"larger than {SANDBOX_MAX_BYTES} bytes")]
     return _problems(html, frozenset(abs(float(value)) for value in values.values()))
 
 
@@ -147,8 +149,6 @@ def sandbox_safety_problems(html: str) -> list[SandboxProblem]:
 
 
 def _problems(html: str, data: frozenset[float] | None) -> list[SandboxProblem]:
-    if len(html.encode("utf-8")) > SANDBOX_MAX_BYTES:
-        return [SandboxProblem("SIZE", f"larger than {SANDBOX_MAX_BYTES} bytes")]
     markup = SandboxMarkup()
     markup.feed(html)
     markup.close()

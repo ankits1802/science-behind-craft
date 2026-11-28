@@ -10,8 +10,11 @@ CROWDED = HeldReaction(
     "R05",
     "OTHER",
     "S04",
-    tuple(HeldSpecies(name) for name in ("alizarin", "aluminium", "calcium", "tannin", "water")),
-    tuple(HeldSpecies(name) for name in ("red", "lake", "salt", "acid")),
+    tuple(
+        HeldSpecies(name)
+        for name in ("alizarin", "aluminium", "calcium", "tannin", "water", "iron", "lime", "gum", "clay")
+    ),
+    tuple(HeldSpecies(name) for name in ("red", "lake", "salt", "acid", "black", "pink", "residue", "foam")),
     (claim(4),),
 )
 
@@ -87,7 +90,7 @@ def test_a_player_with_a_reaction_too_crowded_for_a_scene_keeps_one_scene_in_lin
     ]
     assert {swatch["fill"] for swatch in swatches} == {"var(--raised)"}
     assert {swatch["stroke"] for swatch in swatches} == {"var(--ink-2)"}
-    assert len(swatches) == 4 + 3 + 3 + 9
+    assert len(swatches) == 4 + 3 + 3 + 17
     assert delivery_problems([component]) == []
 
 

@@ -83,7 +83,7 @@ its facts; a step's kit scene draws where it happens, so it needs no
 where icon. A step drawn by hand shows a where icon. One at most 32 units wide draws at its own size, one unit a pixel; a wider drawing draws as the 92 px vignette (decision 0210). Only a state the reader shows again names a `motion` (`react` for a step's species: the
 reactants come in, the reagent arrives, the bond breaks, the product forms); the kit plays it
 when shown and never under either reduced-motion switch. A free scene stays in line work: one painting a depicted
-material by hand is refused naming the kit part. `compose_component` builds a craft's reaction and
+material by hand is accepted with advice naming the kit part (decision 0262). `compose_component` builds a craft's reaction and
 dip scenes from the kit, each reaction step from its own species (decision 0228).
 
 An answer draws its own kit figure, with no model call, when a cited quote names cloth and states
@@ -131,10 +131,11 @@ design's bar or left out.
   uses it.
 - The specimen set holds the textile dyes and dips; bidri, blue pottery and dhokra materials;
   turmeric, pomegranate rind and kali mitti; and Pattachitra's five pigments (SYSTEM.md 2.5). A
-  family with none of its materials there asks the team first: a record is added only with the fact
-  whose quote states the colour, never a typed colour or another material's token. A molecule's
+  family with none of its materials there paints a kit part in the colour its label's fact states,
+  as `#RRGGBB` (never the interactive indigo), or asks for a record, added only with the fact whose
+  quote states the colour; never another material's token (decision 0262). A molecule's
   atoms are the kit's twenty elements (SYSTEM.md 2.5a).
-  Never a typed colour, and never the nearest token of another material.
+  Never a colour no cited fact states, and never the nearest token of another material.
 - A source's error stays verbatim and marked; disagreeing sources are both shown in the differs
   note, never settled by the drawing.
 - A photograph or an AI illustration is never a state: pictures are plates beside the figure.
@@ -186,8 +187,9 @@ design's bar or left out.
   `VARIANT` with its own label (`<craft>/<field>/<name>`) that keeps the flagship's states and
   cites the craft's facts; a craft that only places it is linked with a `SUBJECT_LINK`. The
   family's facts stay the family's, and the mechanism is explained once on a page.
-- A craft that lacks the family facts a flagship's units cite cannot link or lay it out; give it a
-  `VARIANT` resting on its own facts.
+- A `shared/` flagship draws on every craft it applies to, with the family's facts and sources
+  shown to readers (decision 0262); a craft it does not apply to, and another craft's own flagship,
+  cannot link or lay it out without those facts: give it a `VARIANT` resting on its own facts.
 - A craft whose own facts state reactions, colours after, a compound or a choice composes its own
   player, dip, molecule or what-if with `compose_component` (`references/flagships.md`, Each craft
   composes its own), citing only its facts.
@@ -209,8 +211,8 @@ design's bar or left out.
   page, at rest; and the release controls spec (`frontend/e2e/release/controls.spec.ts` with
   `playerControls.ts`) choosing a step, returning to the first, playing, seeing it move and pausing
   on a live page. A new kind adds its own case to each.
-- A kind whose React view is heavy joins `kinds/nearViews.tsx`, and the phone budget holds the pages
-  that draw it.
+- A kind whose React view is heavy joins `kinds/nearViews.tsx`, and the phone budget measures the
+  pages that draw it and warns past their record.
 
 ## Cost rules
 

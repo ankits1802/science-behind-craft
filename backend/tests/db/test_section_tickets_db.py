@@ -37,6 +37,7 @@ FAMILY_TEXT = "Printers across India print with carved wooden blocks."
 CATEGORY_TEXT = "Textile crafts dye, print and weave cloth."
 RESTATED = [(CRAFT_TEXT, CRAFT_CLAIM), (FAMILY_TEXT, FAMILY_CLAIM), (CATEGORY_TEXT, CATEGORY_CLAIM)]
 REASON = "It retells the list without joining the facts."
+UNHELD = uuid.UUID("5ec7e000-0000-4000-8000-0000000000ff")
 
 
 @pytest.fixture
@@ -142,12 +143,20 @@ async def test_a_rejected_section_carries_the_reviewer_s_reason_and_no_section(s
 
 
 async def test_a_refused_section_says_which_check_refused_it_and_why(session: AsyncSession) -> None:
-    proposal_id = await proposed(session, WRITER, RESTATED[:2])
+    proposal_id = await proposed(session, WRITER, [(CRAFT_TEXT, UNHELD)])
     ticket = await followed(session, WRITER, proposal_id)
     assert ticket.status == "REFUSED"
     refused = [check for check in ticket.checks if not check.passed]
-    assert [check.check for check in refused] == ["SENTENCES"] and refused[0].reasons
-    assert "the SENTENCES check refused the whole section" in ticket.message
+    assert [check.check for check in refused] == ["HELD"] and refused[0].reasons
+    assert ticket.message.startswith("Not stored for review: no sentence passed its checks")
+    assert f"sentence 1 cites {UNHELD}" in ticket.message
+
+
+async def test_a_short_section_is_followed_as_waiting_and_not_as_refused(session: AsyncSession) -> None:
+    proposal_id = await proposed(session, WRITER, RESTATED[:2])
+    ticket = await followed(session, WRITER, proposal_id)
+    assert ticket.status == "PENDING" and ticket.message.startswith("Waiting for review")
+    assert len(ticket.sentences) == 2
 
 
 async def test_a_professor_s_section_written_at_once_is_followed_as_approved(session: AsyncSession) -> None:

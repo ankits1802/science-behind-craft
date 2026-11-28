@@ -39,6 +39,7 @@ __all__ = [
     "descriptor_text",
     "fill_descriptor_embeddings",
     "load_index",
+    "semantic_hits",
 ]
 
 logger = logging.getLogger(__name__)
@@ -83,7 +84,7 @@ class DatabaseCraftResolver:
         if lexical.status == "RESOLVED" or not index.embedded:
             return lexical
         try:
-            hits = await self._semantic(query.text)
+            hits = await semantic_hits(self._session, self._embed, query.text)
         except AppError as error:
             if spend_refusal(error):
                 raise
@@ -91,24 +92,25 @@ class DatabaseCraftResolver:
             return lexical
         return resolution_from(index, match, hits)
 
-    async def _semantic(self, text: str) -> list[SemanticHit]:
-        await release_connection(self._session)
-        (vector,) = checked_vectors(await self._embed([text]), expected=1)
-        distance = Craft.descriptorEmbedding.cosine_distance(vector)
-        rows = (
-            await self._session.execute(
-                select(Craft.id, distance.label("distance"))
-                .where(
-                    Craft.status == ACTIVE,
-                    Craft.isCatchAll.is_(False),
-                    Craft.descriptorEmbedding.is_not(None),
-                    made_by_current_model(Craft.embeddingModel),
-                )
-                .order_by(distance, Craft.slug)
-                .limit(SEMANTIC_TOP_K)
+
+async def semantic_hits(session: AsyncSession, embed: TextEmbedder, text: str) -> list[SemanticHit]:
+    await release_connection(session)
+    (vector,) = checked_vectors(await embed([text]), expected=1)
+    distance = Craft.descriptorEmbedding.cosine_distance(vector)
+    rows = (
+        await session.execute(
+            select(Craft.id, distance.label("distance"))
+            .where(
+                Craft.status == ACTIVE,
+                Craft.isCatchAll.is_(False),
+                Craft.descriptorEmbedding.is_not(None),
+                made_by_current_model(Craft.embeddingModel),
             )
-        ).all()
-        return [SemanticHit(craft_id, 1.0 - float(gap)) for craft_id, gap in rows]
+            .order_by(distance, Craft.slug)
+            .limit(SEMANTIC_TOP_K)
+        )
+    ).all()
+    return [SemanticHit(craft_id, 1.0 - float(gap)) for craft_id, gap in rows]
 
 
 def descriptor_text(name: str, names: Sequence[str]) -> str:
