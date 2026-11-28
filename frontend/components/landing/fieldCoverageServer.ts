@@ -1,5 +1,5 @@
 import { fieldHoldings, type FieldHoldings } from "@/components/landing/fieldHoldings";
-import { isMonograph, readerCrafts } from "@/lib/atlasCollection";
+import { hasCuratedCoverage, readerCrafts } from "@/lib/atlasCollection";
 import type { CraftCatalogue } from "@/lib/craftCatalogueContract";
 import { MONOGRAPH_COVERAGE_PATH, monographCoverageShape, type FieldCoverage } from "@/lib/fieldCoverage";
 import { craftPageTag, STATIC_FETCH_TIMEOUT_MS } from "@/lib/server/readingPages";
@@ -24,7 +24,7 @@ export async function serverCoverages(slugs: readonly string[]): Promise<FieldCo
 
 export async function serverFieldHoldings(catalogue: CraftCatalogue | null): Promise<FieldHoldings | null> {
   if (!catalogue) return null;
-  const slugs = readerCrafts(catalogue).filter(isMonograph).map((craft) => craft.slug);
+  const slugs = readerCrafts(catalogue).filter(hasCuratedCoverage).map((craft) => craft.slug);
   const coverages = await serverCoverages(slugs);
   return coverages ? fieldHoldings(coverages) : null;
 }

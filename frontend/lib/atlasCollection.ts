@@ -1,4 +1,5 @@
 import type { PlateMaterial } from "@/components/editorial/TypographicPlate";
+import { hasBuiltMonograph } from "@/lib/builtMonographs";
 import type { CatalogueCraft, CraftCatalogue, CraftCatalogueCategory, CraftCatalogueSubCategory, FamilyPalette } from "@/lib/craftCatalogueContract";
 
 export const BIG_SHELF = 50;
@@ -88,8 +89,12 @@ export function readerCrafts(catalogue: CraftCatalogue): CatalogueCraft[] {
   return catalogue.crafts.filter(isReaderCraft);
 }
 
-export function isMonograph(craft: CatalogueCraft): boolean {
+export function hasCuratedCoverage(craft: CatalogueCraft): boolean {
   return craft.depth.coverage !== null;
+}
+
+export function isMonograph(craft: CatalogueCraft): boolean {
+  return hasCuratedCoverage(craft) || hasBuiltMonograph(craft.slug);
 }
 
 export function plateOrder(a: CatalogueCraft, b: CatalogueCraft): number {
