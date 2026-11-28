@@ -4,6 +4,7 @@ import hashlib
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timedelta
+from functools import partial
 
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -13,6 +14,8 @@ from app.core.errors import InvalidInput
 from app.core.roles import Capability, can
 from app.core.security import TOKEN_VERSION_CLAIM
 from app.models import SuppliedSource, User
+from app.providers.router import Principal
+from app.providers.scan_reading import read_scans
 from app.research.evidence import EvidenceItem
 from app.research.supplied_sources import (
     AWAITING_FILE,
@@ -108,7 +111,8 @@ async def fill_supplied_slot(
         raise UnknownSlot(token)
     await _require_live(session, row, now)
     await scanned_upload(data)
-    text = (await file_text(data, row.upload))[:SUPPLIED_TEXT_MAX_CHARS]
+    scans = partial(read_scans, principal=Principal(user_id=row.userId))
+    text = (await file_text(data, row.upload, scans=scans))[:SUPPLIED_TEXT_MAX_CHARS]
     if not text.strip():
         raise InvalidInput(EMPTY)
     _ready(row, text, now)

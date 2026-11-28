@@ -16,6 +16,7 @@ from app.services.upkeep_hidden import count_hidden_facts, last_hidden_facts
 
 from .reader_facts_seed import (
     CLOSED,
+    CLOSED_QUOTE,
     CRAFT,
     FAILING,
     FIELD,
@@ -57,12 +58,12 @@ async def test_coverage_get_facts_the_page_views_and_the_rule_count_the_same_fac
     assert coverage.count(FIELD).claims == len(SEEN) == 2
 
 
-async def test_a_fact_from_a_closed_source_keeps_its_citation_without_its_words_and_a_failed_quote_is_dropped(
+async def test_a_fact_from_a_closed_source_shows_its_short_quote_and_a_failed_quote_is_dropped(
     session: AsyncSession,
 ) -> None:
     views, sources = await knowledge_view.claims_by_id(session, [CLOSED, FAILING])
-    assert [(c["quote"], c["evidence"]) for c in views[CLOSED].citations] == [(None, "INFERRED")]
-    assert views[CLOSED].readable_citation_ids() == frozenset()
+    assert [(c["quote"], c["evidence"]) for c in views[CLOSED].citations] == [(CLOSED_QUOTE, "QUOTED")]
+    assert views[CLOSED].readable_citation_ids() == frozenset(str(c["id"]) for c in views[CLOSED].citations)
     assert [c["quote"] is None for c in views[FAILING].citations] == [False, True]
     assert key("study") in sources
 

@@ -13,7 +13,6 @@ from app.data.places_abroad import (
 from app.services.craft_index import AliasRecord, CraftRecord, build_index
 from app.services.write_back_crafts import (
     HELD_OTHER_PLACE,
-    SKIP_ABROAD,
     CraftFiling,
     FilingTexts,
     craft_filing,
@@ -62,11 +61,9 @@ def test_a_site_of_undivided_india_keeps_the_craft_its_source_names() -> None:
     assert filed(CHANHU, CHANHU_PASSAGE) == CraftFiling(CAMBAY.slug)
 
 
-def test_without_the_historical_sites_the_present_country_refuses_the_same_sentence() -> None:
+def test_without_the_historical_sites_the_present_country_files_the_same_sentence_as_a_comparison() -> None:
     bare = parse_places_abroad(json.loads(PLACES_ABROAD_FILE.read_text(encoding="utf-8")))
-    assert filed(CHANHU, CHANHU_PASSAGE, abroad=bare) == CraftFiling(
-        None, SKIP_ABROAD.format(places="Pakistan")
-    )
+    assert filed(CHANHU, CHANHU_PASSAGE, abroad=bare) == CraftFiling(CAMBAY.slug, abroad=("Pakistan",))
 
 
 def test_goods_found_abroad_keep_the_craft_its_source_names() -> None:
@@ -83,8 +80,10 @@ def test_goods_found_abroad_keep_the_craft_its_source_names() -> None:
         ("In Afghanistan, painters grind lapis lazuli for their blue.", "Afghanistan"),
     ],
 )
-def test_practice_abroad_is_still_refused_whatever_its_source_names(text: str, place: str) -> None:
-    assert filed(text, SUDAN_PASSAGE, field="PROCESS") == CraftFiling(None, SKIP_ABROAD.format(places=place))
+def test_practice_abroad_is_kept_as_a_comparison_on_the_craft_researched(text: str, place: str) -> None:
+    assert filed(text, SUDAN_PASSAGE, field="PROCESS") == CraftFiling(
+        CAMBAY.slug, refused=None, abroad=(place,)
+    )
 
 
 def test_a_kept_place_abroad_with_no_craft_named_waits_for_a_reviewer_instead_of_the_family() -> None:

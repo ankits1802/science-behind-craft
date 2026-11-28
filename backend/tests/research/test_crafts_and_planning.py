@@ -67,8 +67,8 @@ def test_mode_policies_follow_the_plan() -> None:
     }
     assert summary == {
         "VERIFIED": (("T0", "T1"), True, 0, 0),
-        "HYBRID": (("T0", "T1", "T2", "T3", "T4"), True, 4, 10),
-        "DEEP": (("T0", "T1", "T2", "T3", "T4"), False, 24, 48),
+        "HYBRID": (("T0", "T1", "T2", "T3", "T4"), True, 12, 32),
+        "DEEP": (("T0", "T1", "T2", "T3", "T4"), False, 48, 96),
     }
 
 
@@ -94,8 +94,8 @@ def test_a_plan_stays_inside_its_mode() -> None:
     assert len(plan(mode="DEEP", queries=[query] * 8, maxFetches=20).queries) == 8
     for changes in [
         {"mode": "VERIFIED", "maxFetches": 0},
-        {"queries": [query] * 5},
-        {"maxFetches": 11},
+        {"queries": [query] * 13},
+        {"maxFetches": 33},
         {"tiers": ["T0", "T1", "T2"]},
         {"tiers": ["T1", "T0", "T3"]},
         {"tiers": ["T0", "T0", "T3"]},

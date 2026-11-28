@@ -11,9 +11,8 @@ from app.research.vocabulary import ANSWER_LANGUAGE_SPECS, CANONICAL_LANGUAGE
 
 from .drafts import DraftAnswer, DraftSection, DraftSentence, sentence_problems
 
-__all__ = ["LANGUAGES_BY_SCRIPT", "RENDERED_QUOTES_MAX", "foreign_quotes", "quote_language", "rendered_draft"]
+__all__ = ["LANGUAGES_BY_SCRIPT", "foreign_quotes", "quote_language", "rendered_draft"]
 
-RENDERED_QUOTES_MAX = 8
 LANGUAGES_BY_SCRIPT: Mapping[str, tuple[str, ...]] = MappingProxyType(
     {
         script: tuple(code for code, spec in ANSWER_LANGUAGE_SPECS.items() if spec.script == script)
@@ -42,7 +41,7 @@ def foreign_quotes(sentences: Sequence[DraftSentence]) -> list[QuotedIn]:
             language = quote_language(span.ref, span.text)
             if language is not None:
                 found.setdefault(span.text, QuotedIn(span.text, language))
-    return list(found.values())[:RENDERED_QUOTES_MAX]
+    return list(found.values())
 
 
 async def rendered_draft(

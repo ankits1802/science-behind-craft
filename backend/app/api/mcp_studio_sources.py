@@ -42,7 +42,10 @@ DESCRIPTION = (
     "cite it; the QUOTES gate checks each quote verbatim against the supplied text, and the review queue shows "
     "that the fact rests on supplied text. Counts against the hour's fact proposals, like a source proposal."
 )
-FILE_DESCRIPTION = "The source's own PDF or text file, sent without passing through the chat; at most 20 MB"
+FILE_DESCRIPTION = (
+    "The source's own PDF or text file, sent without passing through the chat; at most "
+    f"{FILE_BYTES_MAX // (1024 * 1024)} MB, and a scanned PDF is read page by page"
+)
 SUPPLIED_FILE_TYPES = (FILE_TYPES[PDF], FILE_TYPES[TEXT], ".pdf", ".txt")
 TEXT_SUFFIXES = frozenset({".txt", ".md"})
 

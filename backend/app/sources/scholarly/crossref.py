@@ -59,7 +59,6 @@ class CrossrefAdapter(HttpSourceAdapter):
         params = self._polite | {
             "query": query.text,
             "rows": str(k),
-            "filter": "has-abstract:true",
             "select": WORK_FIELDS,
         }
         response = await self.http.get(f"{CROSSREF_API}/works", params=params)

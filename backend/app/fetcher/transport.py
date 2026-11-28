@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import ssl
-import zlib
 from collections.abc import Callable
 from dataclasses import dataclass, field
 from typing import Protocol
@@ -13,7 +12,7 @@ from app.core.retry_after import parse_headers
 from app.research.fetcher import FetchRefused
 
 from .addresses import IpAddress, Resolver, public_addresses, system_resolver
-from .content_codings import INFLATED_CODINGS, Inflater, content_codings
+from .content_codings import INFLATED_CODINGS, CodingError, Inflater, content_codings
 from .targets import Target
 
 __all__ = [
@@ -200,7 +199,7 @@ async def _body(response: httpx.Response, target: Target, max_bytes: int) -> byt
                 raise FetchRefused(target.url, "TOO_LARGE", f"sent more than {max_bytes} bytes")
     except httpx.TimeoutException:
         raise FetchRefused(target.url, "TIME_LIMIT", f"{target.host} stopped sending") from None
-    except httpx.HTTPError, zlib.error:
+    except httpx.HTTPError, CodingError:
         raise ExternalFailure(
             f"{target.host} broke the connection", kind="unavailable", retryable=True, service=SERVICE
         ) from None
@@ -215,7 +214,7 @@ def _inflater(response: httpx.Response, target: Target, max_bytes: int) -> Calla
         raise FetchRefused(
             target.url,
             "CONTENT_TYPE",
-            f"sent {', '.join(codings)} coded content; the fetcher inflates gzip or deflate",
+            f"sent {', '.join(codings)} coded content; the fetcher decodes gzip, deflate, br or zstd",
         )
     return Inflater(codings[0], limit=max_bytes).inflate
 

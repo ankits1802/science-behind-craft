@@ -210,11 +210,11 @@ Last reviewed: 2026-11-22.
   the reader cannot fetch it, and Akola's stages are seed concepts (`etl/crafts`, `claim_seed.stage_rows`);
   no Akola source states a reaction. Machilipatnam's GI journal (application 90, method of production)
   names block making first and fibre2fashion's Sanganer article (the dossier's S08) puts carving
-  before printing, but both dossiers hold the 150 claims a dossier may. No clay dossier's source
+  before printing; since decision 0260 a dossier has no claim ceiling, so both may take them. No clay dossier's source
   states the kaolinite reaction. No dyeing source stating a bath temperature or pH was searched.
 - **Waits on:** someone who can open GI application 845 supplying it (`supply_source`) and a seed
-  change for Akola's stages in `etl/crafts`; a curator choosing which claim Machilipatnam and
-  Sanganeri drop for an order claim, or seed `PRECEDES` edges `claim_seed.stage_rows` learns to read;
+  change for Akola's stages in `etl/crafts`; a curator adding the order claims to Machilipatnam's
+  and Sanganeri's dossiers, or seed `PRECEDES` edges `claim_seed.stage_rows` learns to read;
   a source on a curated clay craft's firing that states the reaction; a dyeing source stating a bath
   temperature or pH.
 - **Clears it:** Akola's reaction and stage places from such a source, each unordered stage's place

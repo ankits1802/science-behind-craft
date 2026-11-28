@@ -12,7 +12,7 @@ from app.research.quotes import quote_key
 from app.research.retrieval import OPEN_CHUNK_ACLS, PUBLIC_CHUNK_ACL
 from app.research.storable import storable_text
 
-from .citation_access import FAILED_QUOTE, readable_citation
+from .citation_access import FAILED_QUOTE, readable_passage
 from .quote_passages import Holding, QuotePassages, source_passages
 
 __all__ = ["CitedQuote", "cited_quotes", "relink_quotes"]
@@ -42,7 +42,7 @@ async def cited_quotes(session: AsyncSession, source_id: uuid.UUID) -> list[Cite
             select(ClaimSource.id).where(
                 ClaimSource.sourceId == source_id,
                 ClaimSource.quoteCheck != FAILED_QUOTE,
-                readable_citation(OPEN_CHUNK_ACLS),
+                readable_passage(OPEN_CHUNK_ACLS),
             )
         )
     )

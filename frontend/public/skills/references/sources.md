@@ -81,12 +81,14 @@ never shown; pages show only the short quote and its citation.
 ## Licences
 
 - **A source's own licence** is recorded as the source states it. Any source may be quoted in
-  short verbatim quotes; its licence decides whether those quotes are shown to the public or kept
-  for researchers. KalaVigyan is non-commercial, so full text under an open licence or under
-  Creative Commons NC or ND terms is read and quoted on its pages and answers for everyone; text whose terms grant no public display (all rights reserved, a
-  publisher's own terms, none stated) is kept for researchers. A licence declared open that the
-  page itself contradicts is refused. The source tools mark each stated licence open or not by the
-  very test the gates apply; open means KalaVigyan may hand the text on, which NC and ND are not.
+  short verbatim quotes, and every reader sees them, attributed and linked out, as quotations for
+  research and education (decision 0260). Its licence decides only whether the source's full text
+  is public or kept for researchers: KalaVigyan is non-commercial, so full text under an open
+  licence or under Creative Commons NC or ND terms is public; text whose terms grant no public
+  display (all rights reserved, a publisher's own terms, none stated) is kept for researchers. A
+  licence declared open that the page itself contradicts is refused. The source tools mark each
+  stated licence open or not by the very test the gates apply; open means KalaVigyan may hand the
+  text on, which NC and ND are not.
 - **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs a licence that lets
   KalaVigyan, which is non-commercial, show it: CC0, the public domain or the public domain mark,
   PDDL, CC BY or CC BY-SA, any version, and their non-commercial (NC) and no-derivatives (ND) forms,

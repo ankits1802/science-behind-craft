@@ -133,7 +133,7 @@ export function readerFactProblems(facts: Json, claimId: string, source: SourceC
   const listed = new Map(records(facts.sources).map((found) => [String(found.id), String(found.url)]));
   const cited = citations.find((citation) => listed.get(String(citation.sourceId)) === source.url);
   if (!cited) return [`the fact shows no citation of ${source.url}`];
-  return cited.quote === null || cited.quote === undefined ? [] : ["a signed-out reader is shown the closed page's words"];
+  return typeof cited.quote === "string" && cited.quote.trim() ? [] : ["a signed-out reader is not shown the closed page's short quote"];
 }
 
 export function documentHolds(document: Json, claimId: string): boolean {

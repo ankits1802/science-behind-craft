@@ -138,9 +138,9 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    page prints is not taken, because a DOI changes the key a source is stored under; a stored
    source is never re-described. A licence declared open (CC BY, CC0, public domain) that the
    page itself contradicts is refused. Otherwise the licence passes and is recorded; it decides
-   only whether quotes are public: a fetched page's full text is stored for researchers
-   (`chunk_acl`), so its quotes are withheld from public views and exports, whether or not a
-   passage holds them (Citations and their passages, below).
+   only whether its passages are public: a fetched page's full text is stored for researchers
+   (`chunk_acl`); its verified short quotes are shown to every reader as attributed quotations and
+   stay out of the open data (`retrieval.md`, Who may read a citation; decision 0260).
 3. **DUPLICATE.** The statement is embedded in the stored document form, titled as the stored
    facts are (`Candidate.title`, `candidate_gates.candidate_text`: the owner, the concept and the
    field, `candidate_store.subject_title`; decision 0136), and compared with the
@@ -701,9 +701,9 @@ fetcher) is supplied with its text, and the gates read that text instead of fetc
 BOOK, BOOK_CHAPTER, WEB_PAGE, ENCYCLOPEDIA, DATASET, GI_JOURNAL, GOVERNMENT_REPORT or OTHER), language}`
 (at least one of DOI, ISBN and url; a DOI is folded to lower case, an ISBN-10 or 13 is checked and kept
 as ISBN-13), `access {how (SUBSCRIPTION, INSTITUTION, OWN_COPY, ARCHIVE or BLOCKED_SITE), accessedOn
-(not after today), note?}`, `licence?` (the source's own), and exactly one of `passages` (1 to 60, each
-`{text (20 to 8,000), locator (1 to 200)}`, each once, 200,000 characters together), `text` (200 to
-200,000 characters) or `upload` (`pdf` or `text`).
+(not after today), note?}`, `licence?` (the source's own), and exactly one of `passages` (1 to 300, each
+`{text (20 to 8,000), locator (1 to 200)}`, each once, 1,000,000 characters together), `text` (200 to
+1,000,000 characters) or `upload` (`pdf` or `text`).
 
 - **Identity** (`services/supplied_sources_identity.py`): the title is searched in OpenAlex, Crossref
   and Semantic Scholar in that order (five results each, stopping at the first match). With a DOI only
@@ -720,8 +720,11 @@ as ISBN-13), `access {how (SUBSCRIPTION, INSTITUTION, OWN_COPY, ARCHIVE or BLOCK
 - **Upload slot**: `upload` stores the source `AWAITING_FILE` with a slot token (`kvss_` and 32 random
   bytes; only its SHA-256 is kept), valid 30 minutes, at `PUT /api/knowledge/supplied-sources/slots/
   {token}` (no session, counted as an anonymous read): a PDF (read with pypdf in a worker thread, two at
-  a time, the first 150 pages within the fetcher's 20 MB decompression limit, refused without a text
-  layer or when encrypted) or UTF-8 text, at most 20 MB, cut to 200,000 characters. The slot is single
+  a time, the first 1,000 pages within the fetcher's 100 MB decompression guard, refused when
+  encrypted; a PDF with no text layer is read page by page through the vision route, each page's
+  largest picture at most 2,000 pixels a side, four at a time, by the transcribing prompt of
+  `providers/scan_reading`, as the supplier's spend; decision 0260) or UTF-8 text, at most 100 MB, cut
+  to 1,000,000 characters. The slot is single
   use and stops when the supplier's sessions end, the account goes or it loses the capability (404
   unknown, 410 used, expired or changed account, 413 too large, 422 unreadable). Without the API origin
   configured an upload is refused and the text is asked for instead.
@@ -777,8 +780,9 @@ to the passage that holds it (`live_source_store.chunk_for_quote`): one passage,
 passages of the same access, linked to the first with both paragraphs as its locator
 (`retrieval.md`, The passage that holds a quote). Who may then read the quote follows its page, never
 the absence of a link: a linked quote follows its passage, an unlinked one the most closed passage of
-its source, and an unquoted citation shows no words and is read by everyone (`retrieval.md`, Who may
-read a citation).
+its source, and an unquoted citation shows no words and is read by everyone; a verified short quote
+is read by everyone whatever its passage's access, unless its passage or source is restricted
+(`retrieval.md`, Who may read a citation).
 
 `keep_document` stores a page's passages when the source has none, when a live-research source is
 read in full or had only an abstract, and, since decision 0121, when any other source (a curated or
@@ -786,7 +790,8 @@ contributed one) is read in full: its earlier passages are replaced by the full 
 own access. Re-reading never moves or hides what earlier citations rest on: every quoted citation of
 the source is re-linked to the passage that holds its quote now, and one that everyone could read
 before keeps a public passage of exactly its quote (`retrieval.md`, Re-reading a source). So a curated
-quote stays on its page, and a new quote of a closed page is for researchers.
+quote stays on its page, and a new short quote of a closed page is shown as a quotation while the
+page's text stays for researchers.
 
 ## Pages follow their facts (round 7)
 

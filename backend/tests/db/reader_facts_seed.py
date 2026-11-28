@@ -11,6 +11,7 @@ from app.retrieval.indexing import replace_source_chunks
 
 __all__ = [
     "CLOSED",
+    "CLOSED_QUOTE",
     "CONCEPT",
     "CRAFT",
     "FAILING",

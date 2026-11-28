@@ -51,7 +51,6 @@ CLAIM_READS = (
     f"/api/compare?crafts={AJRAKH}&crafts={BAGRU}&facets=MATERIALS",
 )
 NEVER_SHOWN = (RESTRICTED_CHUNK_QUOTE, RESTRICTED_SOURCE_QUOTE, GUARDED, WITHDRAWN)
-NOT_FOR_STUDENTS = (CLOSED_QUOTE, *NEVER_SHOWN)
 STUDENT = User(id=uuid.uuid4(), name="Asha", email="asha@example.com", role="STUDENT")
 RESEARCHER = User(id=uuid.uuid4(), name="Ravi", email="ravi@example.com", role="RESEARCHER")
 
@@ -140,7 +139,7 @@ def term_lookup(store: SqlTermStore) -> TermLookup:
     )
 
 
-async def test_an_anonymous_reader_gets_a_student_s_reads_and_no_closed_restricted_or_hidden_text(
+async def test_an_anonymous_reader_gets_a_student_s_reads_a_closed_short_quote_and_no_restricted_text(
     session: AsyncSession,
 ) -> None:
     await hide_material(session)
@@ -149,9 +148,9 @@ async def test_an_anonymous_reader_gets_a_student_s_reads_and_no_closed_restrict
         student = await read(session, path, STUDENT)
         assert (anonymous.status_code, student.status_code) == (200, 200), path
         assert anonymous.json() == student.json(), path
-        assert shown(anonymous.text, NOT_FOR_STUDENTS) == [], path
+        assert shown(anonymous.text, NEVER_SHOWN) == [], path
     page = await read(session, PAGE, None)
-    assert CLOSED_ONLY in page.text
+    assert shown(page.text, (CLOSED_QUOTE, CLOSED_ONLY)) == [CLOSED_QUOTE, CLOSED_ONLY]
 
 
 async def test_a_researcher_still_reads_the_closed_quotes_and_never_the_restricted_text(
@@ -166,7 +165,7 @@ async def test_a_researcher_still_reads_the_closed_quotes_and_never_the_restrict
     assert shown(page.text, NEVER_SHOWN) == shown(alum.text, NEVER_SHOWN) == []
 
 
-async def test_a_term_summary_quotes_a_closed_chunk_only_to_a_reader_who_may_read_it(
+async def test_a_term_summary_never_quotes_restricted_text_to_any_reader(
     session: AsyncSession,
 ) -> None:
     await hide_material(session)
@@ -175,6 +174,6 @@ async def test_a_term_summary_quotes_a_closed_chunk_only_to_a_reader_who_may_rea
     anonymous = await StoredTermLookup(term_store(session, OPEN_CHUNK_ACLS)).summary("kut", "en")
     student = await term_lookup(term_store(session, OPEN_CHUNK_ACLS)).summary("kut", "en")
     assert anonymous == student
-    assert shown(anonymous.model_dump_json(), NOT_FOR_STUDENTS) == []
+    assert shown(anonymous.model_dump_json(), NEVER_SHOWN) == []
     again = await StoredTermLookup(term_store(session, OPEN_CHUNK_ACLS)).summary("kut", "en")
     assert again.checked_at == anonymous.checked_at

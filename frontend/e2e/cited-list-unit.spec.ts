@@ -3,6 +3,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { FIELD_CHAPTER } from "../components/landing/fieldHoldings";
+import { CITED_ITEMS_SHOWN, CitedList, shownRefs } from "../components/monograph/CitedList";
 import { MonographChapter } from "../components/monograph/MonographChapters";
 import { DISCIPLINES, type Discipline } from "../lib/explainerBlockBase";
 import type { MonographDocument, MonographNode, MonographQuote, MonographUnit } from "../lib/monographDocument";
@@ -122,4 +123,32 @@ test("a listed fact keeps its citation cluster, and a closed source's citation c
   expect(health).toMatch(/^[^<]*<span class="nw">cloth\.<button class="kcite" type="button" data-c="fact-health-[0-9]+" data-g="g2" aria-haspopup="dialog" aria-expanded="false" aria-label="Source 2"/);
   expect(kitCites(document.content).c[factRef(CLOSED_FIELD)]).toEqual([["g2", "p. 4", null]]);
   expect(kitCites(document.content).c[factRef("PROCESS")]).toEqual([["g1", "p. 2", "The cloth is printed by hand."]]);
+});
+
+function manyFacts(count: number): { refs: string[]; units: Record<string, MonographUnit> } {
+  const refs = Array.from({ length: count }, (_, at) => `fact-process-${at + 1}`);
+  const units = Object.fromEntries(refs.map((ref, at) => [ref, unit("made", "li", "PROCESS", [`Fact number ${at + 1}.`], [`claim-${at + 1}`])]));
+  return { refs, units };
+}
+
+function listed(count: number): string {
+  const { refs, units } = manyFacts(count);
+  return renderToStaticMarkup(createElement(CitedList, { units, sources: {}, refs }));
+}
+
+test("a field's thirty facts show twelve at rest and a button that shows all thirty", () => {
+  const html = listed(30);
+  expect(html.match(/<li/g)?.length).toBe(CITED_ITEMS_SHOWN);
+  expect(html).toContain("Fact number 12.");
+  expect(html).not.toContain("Fact number 13.");
+  expect(html).toContain('aria-expanded="false"');
+  expect(html).toContain("Show all 30");
+  expect(shownRefs(manyFacts(30).refs, true)).toEqual(manyFacts(30).refs);
+});
+
+test("a list of twelve or fewer shows every fact, no button and the list as it was drawn before", () => {
+  const html = listed(CITED_ITEMS_SHOWN);
+  expect(html.match(/<li/g)?.length).toBe(CITED_ITEMS_SHOWN);
+  expect(html).not.toContain("Show all");
+  expect(html.startsWith(LIST_OPEN)).toBe(true);
 });
