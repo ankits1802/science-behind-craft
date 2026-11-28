@@ -200,7 +200,7 @@ async def test_a_licence_or_an_author_that_fails_is_refused_by_name_before_the_f
     assert [picture.refused for picture in placed.pictures] == [
         "Its licence, CC BY-NC-SA 4.0, forbids commercial use (NC); KalaVigyan takes only public domain, CC0, "
         "CC BY or CC BY-SA pictures, any version.",
-        "Its page names no author to credit, so it cannot be shown.",
+        "Its page names no author to credit, and its licence asks for one, so it cannot be shown.",
     ]
     assert (placed.given, files.asked) == (0, [])
     assert list(await session.scalars(select(OpenPicture))) == []

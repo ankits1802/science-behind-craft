@@ -36,12 +36,12 @@ from .craft_ai_media import AiMediaRecord, shared_ai_media
 from .craft_page_family import family_names, family_place, family_relatives, reader_name
 from .craft_page_market import MarketFacts, market_facts
 from .craft_page_offers import PageOffers, page_offers
-from .craft_picture_context import picture_context_of
+from .craft_picture_context import craft_name_context, picture_context_of
 from .craft_process import process_records
 from .curated_index import CuratedPage, stored_curated_page
 from .field_voices_view import FieldVoicesPart, voices_part
 from .knowledge_view import ClaimView
-from .media_ref_store import StoredPicture, field_media, stored_media_ref, stored_media_refs
+from .media_ref_store import VISION_RELEVANCE, StoredPicture, field_media, stored_media_ref, stored_media_refs
 from .piece_lookup import stored_pieces
 from .served_pictures import searched_text_link, served_picture
 from .term_glossary import glossary_entries
@@ -54,6 +54,7 @@ __all__ = [
     "PictureRecord",
     "TermRecord",
     "craft_page_records",
+    "may_lead",
     "page_craft",
     "stored_page_pictures",
 ]
@@ -209,25 +210,28 @@ async def _stored_extras(session: AsyncSession, craft: Craft, records: CraftPage
         StoredPicture(stored_media_ref(row), claim_id, relevance, refused_at is not None)
         for row, claim_id, relevance, refused_at in links.tuples()
     ]
-    pictures = stored_page_pictures(stored, await picture_context_of(session, craft))
+    context, named = await picture_context_of(session, craft), await craft_name_context(session, craft)
+    pictures = stored_page_pictures(stored, context, named=named)
     return replace(records, pictures=pictures, terms=await _terms(session, craft))
 
 
 def stored_page_pictures(
-    stored: Sequence[StoredPicture], context: PictureContext
+    stored: Sequence[StoredPicture], context: PictureContext, *, named: PictureContext
 ) -> tuple[PictureRecord, ...]:
     linked: dict[uuid.UUID, list[StoredPicture]] = {}
     for picture in stored:
         if served_picture(picture, context):
             linked.setdefault(picture.media.id, []).append(picture)
     return tuple(
-        PictureRecord(
-            links[0].media,
-            tuple(link.claim_id for link in links),
-            may_lead=not any(searched_text_link(link) for link in links),
-        )
+        PictureRecord(links[0].media, tuple(link.claim_id for link in links), may_lead=may_lead(links, named))
         for links in list(linked.values())[:PICTURES_SHOWN_MAX]
     )
+
+
+def may_lead(links: Sequence[StoredPicture], named: PictureContext) -> bool:
+    if any(link.relevance == VISION_RELEVANCE for link in links) or named.named_in(links[0].media.title):
+        return True
+    return not any(searched_text_link(link) for link in links)
 
 
 async def _terms(session: AsyncSession, craft: Craft) -> tuple[TermRecord, ...]:

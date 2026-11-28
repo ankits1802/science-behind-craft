@@ -1,8 +1,7 @@
 from __future__ import annotations
 
 import uuid
-from collections.abc import Iterable, Mapping, Sequence
-from types import MappingProxyType
+from collections.abc import Iterable, Sequence
 
 from app.research.blocks_play import SimulationBlock
 from app.research.citations import Citation
@@ -22,29 +21,25 @@ from .knowledge_view import ClaimView
 from .piece_lookup import view_states
 
 __all__ = [
-    "EXPLAINERS_PER_ANSWER",
     "STATEMENTS_MAX",
     "AnswerConcepts",
     "concept_states",
-    "explainer_limit",
     "grounded_claim_ids",
     "grounding_for",
     "reactions_hold",
 ]
 
 STATEMENTS_MAX = 16
-EXPLAINERS_PER_ANSWER: Mapping[str, int] = MappingProxyType({"BASIC": 1, "DETAILED": 2, "EXPERT": 3})
 
 
 class AnswerConcepts:
-    def __init__(self, limit: int) -> None:
-        self._limit = limit
+    def __init__(self) -> None:
         self._built: set[str] = set()
         self._drawn: set[str] = set()
         self._pictured: set[str] = set()
 
     def take(self, key: str) -> bool:
-        if self._shown(key) or len(self._built) >= self._limit:
+        if self._shown(key):
             return False
         self._built.add(key)
         return True
@@ -66,10 +61,6 @@ class AnswerConcepts:
 
     def _shown(self, key: str) -> bool:
         return key in self._built or key in self._drawn or key in self._pictured
-
-
-def explainer_limit(depth: str | None) -> int:
-    return EXPLAINERS_PER_ANSWER.get(depth or "EXPERT", 0)
 
 
 def grounding_for(facts: Sequence[KnownClaim], concept: Concept | None) -> Grounding:

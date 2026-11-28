@@ -147,3 +147,47 @@ async def test_section_pictures_never_offer_a_shop_s_picture() -> None:
     ).block(ask(STICKY))
     assert block is not None
     assert [item.media.page_url for item in block.items] == ["https://collections.vam.ac.uk/item/O1/"]
+
+
+@pytest.mark.parametrize(
+    ("page_url", "title"),
+    [
+        (
+            "https://www.britishmuseum.org/collection/object/A_1880-1",
+            "Ajrakh cloth | British Museum Collection Online",
+        ),
+        ("https://archive.org/details/ajrakh-printing", "Ajrakh printers at work, archive online"),
+        (
+            "https://collections.vam.ac.uk/item/O132500/",
+            "Ajrakh process sample - V&A Search the Collections Online",
+        ),
+        ("https://library.harvard.edu/ajrakh", "Kutch block printing, online from the Fine Arts Library"),
+        ("https://www.si.edu/object/nmah_1", "Resist-printed cotton | Smithsonian Collections Online"),
+    ],
+)
+def test_a_museum_archive_or_university_page_titled_online_is_shown(page_url: str, title: str) -> None:
+    assert not blocked_picture(page_url=page_url, image_url=f"{page_url.rstrip('/')}/a.jpg", title=title)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Ajrakh cloth | British Museum Collection Online",
+        "Ajrakh Dupatta Online - Handloom House",
+        "online Ajrakh Tussar Silk Saree with Natural Dyed Indigo | Gaatha",
+    ],
+)
+def test_the_same_online_title_on_any_other_page_is_still_refused(title: str) -> None:
+    assert blocked_picture(
+        page_url="https://handloomhouse.example.in/ajrakh",
+        image_url="https://handloomhouse.example.in/a.jpg",
+        title=title,
+    )
+
+
+def test_a_museum_page_titled_as_a_sale_is_still_refused() -> None:
+    assert blocked_picture(
+        page_url="https://www.metmuseum.org/art/collection/search/1",
+        image_url="https://images.metmuseum.org/a.jpg",
+        title="Buy prints of Ajrakh online at the museum store",
+    )

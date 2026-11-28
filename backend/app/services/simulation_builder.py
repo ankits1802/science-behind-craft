@@ -43,7 +43,6 @@ from .simulation_datasets import cited_datasets, first_district_rows
 from .simulation_grounding import (
     AnswerConcepts,
     concept_states,
-    explainer_limit,
     grounded_claim_ids,
     grounding_for,
     reactions_hold,
@@ -71,8 +70,8 @@ __all__ = [
 
 logger = logging.getLogger(__name__)
 
-SIMULATION_BUDGET_SECONDS = 60.0
-SIMULATION_WAIT_SECONDS = 75.0
+SIMULATION_BUDGET_SECONDS = 150.0
+SIMULATION_WAIT_SECONDS = 165.0
 PROBLEMS_LOGGED = 8
 FIGURES_KEY_PREFIX = "figures"
 PROSE_KIND = "prose"
@@ -263,7 +262,7 @@ class SimulationBuilder:
             return await simulation_pieces(session, claim_ids, [facet])
 
     def _answer(self, ask: BuildAsk) -> AnswerConcepts:
-        return self._answers.setdefault(ask.answer_id, AnswerConcepts(explainer_limit(ask.request.depth)))
+        return self._answers.setdefault(ask.answer_id, AnswerConcepts())
 
     async def _matter_of(self, ask: BuildAsk) -> CraftMatter | None:
         craft = ask.request.craft

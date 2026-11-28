@@ -13,7 +13,6 @@ from app.research.images import (
     ImageCandidate,
     ImageQuery,
     clipped,
-    same_site,
 )
 
 from ..adapter import Clock, checked_k, usable_records, utc_now
@@ -70,8 +69,6 @@ class SearxngAdapter(WebPageAdapter):
         image = https_or_none(record.get("img_src"))
         if page is None or image is None:
             raise UnusableRecord("no https page or image")
-        if not same_site(page, image):
-            raise UnusableRecord("the image is not served by the page's own site")
         width, height = _resolution(record.get("resolution"))
         content = clean_text(record.get("content"))
         author = clean_text(record.get("author"))

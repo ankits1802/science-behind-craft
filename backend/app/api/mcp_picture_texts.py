@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from app.research.image_intake_types import IMAGE_BYTES_MAX
+from app.research.museum_links import MUSEUM_PAGES
+
 __all__ = [
     "CONFIRMATION_FIELD",
     "DECLARATION_FIELD",
@@ -15,7 +18,8 @@ GIVE_DESCRIPTION = (
     "Takes up to ten pictures of one craft (photographs, drawings, or illustrations the person made with an AI "
     "tool elsewhere), each for its facts and optionally a stage, a material, a picture slot (MASTHEAD, RECORD) "
     "or a MISSING_PICTURE task. A picture already in the chat comes as image_url (fetched by the server, at "
-    "most 10 MB) or image_base64 (at most 6 MB, 12 MB together) with its caption and alt_text, under one "
+    f"most {IMAGE_BYTES_MAX // (1024 * 1024)} MB) or image_base64 (at most 6 MB, 12 MB together) with its "
+    "caption and alt_text, under one "
     "declaration that is the person's own: that they took or made the picture or hold the right to share it, "
     "that the Centre may publish it without their name, which cannot be revoked once approved, and for an AI "
     "image the tool, model and prompt, with the person's own words from the chat quoted as its confirmation. A "
@@ -26,7 +30,9 @@ GIVE_DESCRIPTION = (
     "and one look by the cheapest vision model for identity documents (Aadhaar, PAN, passports, any card with a "
     "face and a number), faces in AI images and unsafe content; a flagged picture always waits for an Admin, and "
     "location and camera details are removed. An AI image is always shown as an illustration, never of a real "
-    "person, place or object. An open-licence picture from Wikimedia Commons, Openverse or Flickr comes as "
+    "person, place or object. An open-licence picture from Wikimedia Commons, Openverse, Flickr or a museum's "
+    "open-access collection (The Met, the Cleveland Museum of Art, the Smithsonian, Europeana, the Rijksmuseum) "
+    "comes as "
     "page_url, its page, with the facts it illustrates and a caption written from them, and needs no "
     "declaration: the server reads its licence, author and file from the source's own API, takes only public "
     "domain, CC0, CC BY and CC BY-SA, credits it 'Photo: Author, licence, via site' linked to its page, "
@@ -35,8 +41,9 @@ GIVE_DESCRIPTION = (
     "waiting, refused and why, or its slot."
 )
 PAGE_FIELD = (
-    "An open-licence picture's page: commons.wikimedia.org/wiki/File:..., openverse.org/image/<id> or "
-    "flickr.com/photos/<owner>/<id>; no declaration, the server reads its licence and author"
+    "An open-licence picture's page: commons.wikimedia.org/wiki/File:..., openverse.org/image/<id>, "
+    f"flickr.com/photos/<owner>/<id>, or an object's page at {MUSEUM_PAGES}; no declaration, the server reads "
+    "its licence and author from the museum's own record"
 )
 OPEN_STEP = (
     "Look at each thumbnail before you place it; place the masthead with slot MASTHEAD and a stage's picture "

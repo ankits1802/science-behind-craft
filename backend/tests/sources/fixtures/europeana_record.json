@@ -1,0 +1,77 @@
+{
+ "apikey": "api2demo",
+ "success": true,
+ "object": {
+  "about": "/91619/SMVK_EM_objekt_1233960",
+  "aggregations": [
+   {
+    "about": "/aggregation/provider/91619/SMVK_EM_objekt_1233960",
+    "edmDataProvider": {
+     "def": [
+      "http://data.europeana.eu/organization/3736"
+     ]
+    },
+    "edmIsShownBy": "https://collections.smvk.se/carlotta-em/web/image/zoom/1338889/1887.08.4602_det.jpg",
+    "edmIsShownAt": "https://collections.smvk.se/carlotta-em/web/object/1233960",
+    "edmObject": "https://collections.smvk.se/carlotta-em/web/image/zoom/1338889/1887.08.4602_det.jpg",
+    "edmRights": {
+     "def": [
+      "http://creativecommons.org/publicdomain/zero/1.0/"
+     ]
+    },
+    "edmProvider": {
+     "def": [
+      "http://data.europeana.eu/organization/1615"
+     ]
+    }
+   }
+  ],
+  "organizations": [
+   {
+    "about": "http://data.europeana.eu/organization/3736",
+    "prefLabel": {
+     "sv": [
+      "Etnografiska museet"
+     ],
+     "en": [
+      "Museum of Ethnography"
+     ]
+    }
+   },
+   {
+    "about": "http://data.europeana.eu/organization/1615",
+    "prefLabel": {
+     "sv": [
+      "K-samsök"
+     ],
+     "en": [
+      "Swedish Open Cultural Heritage"
+     ]
+    }
+   }
+  ],
+  "proxies": [
+   {
+    "about": "/proxy/europeana/91619/SMVK_EM_objekt_1233960",
+    "dcTitle": {
+     "en": [
+      "sari, saree, shari"
+     ]
+    },
+    "dcCreator": null,
+    "europeanaProxy": true
+   },
+   {
+    "about": "/proxy/provider/91619/SMVK_EM_objekt_1233960",
+    "dcTitle": {
+     "def": [
+      "sari, saree, shari"
+     ]
+    },
+    "dcCreator": null,
+    "europeanaProxy": false
+   }
+  ],
+  "type": "IMAGE"
+ }
+}

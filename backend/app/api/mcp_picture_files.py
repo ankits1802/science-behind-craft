@@ -22,7 +22,8 @@ __all__ = ["PICTURE_FILES", "received_pictures"]
 
 FILES_DESCRIPTION = (
     "The photographs themselves, sent without passing through the chat: one for each picture that sets "
-    "upload true, in the same order, each at most 10 MB, screened and declared as that picture says"
+    f"upload true, in the same order, each at most {IMAGE_BYTES_MAX // (1024 * 1024)} MB, screened and declared "
+    "as that picture says"
 )
 UNMATCHED = (
     "files holds {files} photographs and pictures sets upload true {uploads} times; give one file for each "

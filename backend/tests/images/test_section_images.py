@@ -1,5 +1,6 @@
 import uuid
 from collections.abc import Sequence
+from typing import Any, cast
 
 import httpx
 
@@ -8,7 +9,7 @@ from app.research.blocks import ImagesBlock
 from app.research.image_relevance import ClaimText
 from app.research.images import ImageSource
 from app.services.live_sources import LiveSourcesStore
-from app.services.section_images import SectionImages, SectionImagesAsk, image_search_text
+from app.services.section_images import SectionImages, SectionImagesAsk, image_search_text, section_images
 
 from .fakes import FakeContexts, FakeMediaStore, FakeSource, candidate, searched_by, stored_picture
 
@@ -199,3 +200,43 @@ async def test_stored_pictures_are_shown_before_the_search_sources_are_built() -
     assert block is not None
     assert [item.media.title for item in block.items] == ["Sticky gums for printing"]
     assert built == []
+
+
+class LiveImages:
+    def __init__(self) -> None:
+        self.web = FakeSource("searxng", [])
+        self.paper = FakeSource("europe_pmc_figures", [])
+
+    async def web_images(self, sessions: Any) -> tuple[ImageSource, ...]:
+        return (self.web,)
+
+    async def figures(self) -> ImageSource:
+        return self.paper
+
+
+async def test_a_section_searches_open_paper_figures_beside_the_picture_services() -> None:
+    images = section_images(cast(Any, None), cast(LiveSourcesStore, LiveImages()))
+    assert [source.name for source in await images.sources()] == ["searxng", "europe_pmc_figures"]
+
+
+async def test_an_open_paper_figure_is_shown_in_a_section_and_a_closed_one_only_as_a_link() -> None:
+    open_figure = candidate(
+        "europe_pmc_figures",
+        1,
+        "Figure 2: printing with sticky gums on cotton",
+        licence="CC BY 4.0",
+        author="R",
+    )
+    closed_figure = candidate(
+        "europe_pmc_figures", 2, "Figure 3: sticky gums used for printing", licence=None, author=None
+    )
+    for figure, display in ((open_figure, "INLINE"), (closed_figure, "LINK_CARD")):
+        figures = FakeSource("europe_pmc_figures", [figure])
+        store = FakeMediaStore({STICKY.claim_id: STICKY})
+        block = await SectionImages(sources=searched_by(figures), store=store, context=FakeContexts()).block(
+            ask(STICKY)
+        )
+        assert block is not None
+        assert [(item.media.provider, item.media.display) for item in block.items] == [
+            ("europe_pmc_figures", display)
+        ]

@@ -3,9 +3,10 @@ from collections.abc import AsyncIterator
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.research.open_work import Viewer, WorkFilters
+from app.research.open_work import CoverageTargets, SubjectStanding, TaskSubject, Viewer, WorkFilters
 from app.services import image_contributions as images
 from app.services.open_work import list_open_work
+from app.services.open_work_pictures import picture_tasks
 
 from ..pictures import picture
 from .picture_seed import MATERIAL, NOW, SLUG, STAGE, People, people_in, seeded_session, sent
@@ -65,3 +66,32 @@ async def test_a_picture_waiting_for_review_holds_its_task_and_a_refusal_reopens
 async def test_an_approved_picture_closes_its_task(session: AsyncSession, people: People) -> None:
     await sent(session, people.professor, picture(seed=62), slot="MASTHEAD")
     assert await picture_keys(session) == [STAGE_TASK, MATERIAL_TASK]
+
+
+def craft_standing(*, curated: bool) -> SubjectStanding:
+    targets = CoverageTargets(
+        core_fields=("OVERVIEW",),
+        facts_min=3,
+        section_sentences_min=3,
+        quote_chars_min=25,
+        quote_chars_max=300,
+        components=True,
+    )
+    subject = TaskSubject(
+        kind="craft", slug=SLUG, name="Image Contribution Test Craft", page_url=f"{SITE}/crafts/{SLUG}"
+    )
+    return SubjectStanding(subject=subject, targets=targets, curated=curated)
+
+
+async def test_a_curated_craft_asks_for_pictures_as_an_uncurated_one_does(session: AsyncSession) -> None:
+    curated = [task.key for task in await picture_tasks(session, [craft_standing(curated=True)])]
+    uncurated = [task.key for task in await picture_tasks(session, [craft_standing(curated=False)])]
+    assert curated == uncurated == [MASTHEAD, STAGE_TASK, MATERIAL_TASK]
+
+
+async def test_a_curated_craft_s_held_picture_still_holds_its_task(
+    session: AsyncSession, people: People
+) -> None:
+    await sent(session, people.professor, picture(seed=63), slot="MASTHEAD")
+    keys = [task.key for task in await picture_tasks(session, [craft_standing(curated=True)])]
+    assert keys == [STAGE_TASK, MATERIAL_TASK]

@@ -11,6 +11,7 @@ import {
 
 export const SERVER_FETCH_TIMEOUT_MS = 4_000;
 export const PUBLIC_REVALIDATE_SECONDS = 3_600;
+export const PART_RETRY_REVALIDATE_SECONDS = 300;
 const NOT_FOUND = 404;
 
 export type ServerFetchFailure = "unconfigured" | "timeout" | "unreachable" | "refused" | "failed" | "invalid";
@@ -21,6 +22,18 @@ export function bodyOrAbsent<T>(result: ServerFetchResult<T>, unavailable: strin
   if (result.ok) return result.body;
   if (result.status === NOT_FOUND) return null;
   throw new Error(`${unavailable}: ${result.failure}`);
+}
+
+export type PartRead<T> = (revalidateSeconds: number) => Promise<ServerFetchResult<T>>;
+
+export async function partOrAbsent<T>(read: PartRead<T>, options: { revalidateSeconds: number; unavailable: string }): Promise<T | null> {
+  const first = await read(options.revalidateSeconds);
+  if (first.ok) return first.body;
+  if (first.status === NOT_FOUND) return null;
+  const again = await read(PART_RETRY_REVALIDATE_SECONDS);
+  if (again.ok) return again.body;
+  console.warn(`${options.unavailable}: ${again.failure}; the page is kept without it for ${PART_RETRY_REVALIDATE_SECONDS} s`);
+  return null;
 }
 
 type Env = Record<string, string | undefined>;

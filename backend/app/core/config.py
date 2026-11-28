@@ -145,7 +145,7 @@ class Settings(BaseSettings):
     voice_call_enabled: bool = Field(default=False, alias="VOICE_CALL_ENABLED")
     artisan_conversation_enabled: bool = Field(default=False, alias="ARTISAN_CONVERSATION_ENABLED")
     elevenlabs_artisan_agent_id: str | None = Field(default=None, alias="ELEVENLABS_ARTISAN_AGENT_ID")
-    signature_figures_enabled: bool = Field(default=False, alias="SIGNATURE_FIGURES_ENABLED")
+    signature_figures_enabled: bool = Field(default=True, alias="SIGNATURE_FIGURES_ENABLED")
     brave_search_api_key: str | None = Field(
         default=None, validation_alias=AliasChoices("BRAVE_SEARCH_API_KEY", "BRAVE_API_KEY")
     )
@@ -155,6 +155,8 @@ class Settings(BaseSettings):
     exa_api_key: str | None = Field(default=None, alias="EXA_API_KEY")
     tavily_api_key: str | None = Field(default=None, alias="TAVILY_API_KEY")
     openalex_api_key: str | None = Field(default=None, alias="OPENALEX_API_KEY")
+    smithsonian_api_key: str = Field(default="DEMO_KEY", alias="SMITHSONIAN_API_KEY")
+    europeana_api_key: str = Field(default="api2demo", alias="EUROPEANA_API_KEY")
     research_contact_email: EmailStr = Field(
         default="cxa.craftecosystem@gmail.com", alias="RESEARCH_CONTACT_EMAIL"
     )

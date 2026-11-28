@@ -6,7 +6,7 @@ from app.research.blocks import BlockBase
 from app.research.explainer import Block
 from app.services.claim_ledger import ClaimLedger
 
-from .indigo_blocks import ZAVERI, card, pictures, prose, supply
+from .indigo_blocks import VAT_PHOTO, ZAVERI, card, pictures, prose, supply
 from .indigo_claims import GREEN_BLUE, SOURCES, TWO_SHADES
 
 BLOCK = TypeAdapter(Block)
@@ -50,3 +50,17 @@ def test_a_picture_the_explainer_shows_is_not_shown_again() -> None:
     ledger = shown_before(pictures("s1.b2", (ZAVERI, (GREEN_BLUE,))))
     assert len(admitted(ledger, "s4", prose("s4.b1", (BLUE_IN_AIR, (GREEN_BLUE,))))) == 1
     assert admitted(ledger, "s4", pictures("s4.b2", (ZAVERI, (GREEN_BLUE,)))) == []
+
+
+def test_a_section_shows_every_picture_new_to_the_answer() -> None:
+    fresh = ClaimLedger()
+    admitted(fresh, "s4", prose("s4.b1", (BLUE_IN_AIR, (GREEN_BLUE,))))
+    (block,) = admitted(fresh, "s4", pictures("s4.b2", (ZAVERI, (GREEN_BLUE,)), (VAT_PHOTO, (GREEN_BLUE,))))
+    assert [str(item.media.id) for item in block.items] == [ZAVERI["id"], VAT_PHOTO["id"]]
+
+
+def test_a_section_s_pictures_leave_out_only_the_one_shown_before() -> None:
+    ledger = shown_before(pictures("s1.b2", (ZAVERI, (GREEN_BLUE,))))
+    admitted(ledger, "s4", prose("s4.b1", (BLUE_IN_AIR, (GREEN_BLUE,))))
+    (block,) = admitted(ledger, "s4", pictures("s4.b2", (ZAVERI, (GREEN_BLUE,)), (VAT_PHOTO, (GREEN_BLUE,))))
+    assert [str(item.media.id) for item in block.items] == [VAT_PHOTO["id"]]

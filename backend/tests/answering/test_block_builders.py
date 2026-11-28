@@ -325,8 +325,8 @@ async def test_each_builder_s_outcome_and_time_is_recorded_for_its_section() -> 
     assert all(outcome.seconds >= 0 for outcome in outcomes)
 
 
-def test_the_generated_explainer_drafts_within_a_budget_well_under_its_wait() -> None:
+def test_the_generated_explainer_drafts_within_a_generous_budget_under_its_wait() -> None:
     entries = {item.kind: item for item in BLOCK_BUILDERS}
-    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 75.0
-    assert SIMULATION_BUDGET_SECONDS == 60.0
-    assert entries["expert_view"].wait_seconds > SIMULATION_WAIT_SECONDS
+    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 165.0
+    assert SIMULATION_BUDGET_SECONDS == 150.0
+    assert SIMULATION_BUDGET_SECONDS < SIMULATION_WAIT_SECONDS <= BUILDER_WAIT_MAX_SECONDS

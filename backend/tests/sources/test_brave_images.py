@@ -6,6 +6,7 @@ import pytest
 
 from app.core.errors import ExternalFailure
 from app.research.images import ImageCandidate, ImageQuery
+from app.services.picture_sites import blocked_picture
 from app.sources.images.web_images import WebImages, with_web_image_fallback
 from app.sources.web.brave import BraveAdapter
 from app.sources.web.searxng import SearxngAdapter
@@ -16,6 +17,15 @@ from .test_web_adapters import PageFetcher
 BRAVE_IMAGES = "api.search.brave.com/res/v1/images/search"
 BRAVE_KEY = "test-brave-key-not-real"
 QUERY = ImageQuery(text="ajrakh block printing")
+STORE_CARD = (
+    "https://store.example.com/ajrakh-stole",
+    "https://images.cdn-example.net/stole.jpg",
+    600,
+    600,
+    "Ajrakh stole",
+    "store.example.com",
+    "brave",
+)
 DOWN = ExternalFailure("searxng could not be reached", kind="unavailable", retryable=True, service="searxng")
 
 
@@ -25,7 +35,7 @@ def brave(recorder: Recorder) -> BraveAdapter:
     )
 
 
-async def test_brave_image_results_are_link_cards_whose_picture_the_page_site_serves() -> None:
+async def test_brave_image_results_are_link_cards_whose_picture_may_come_from_another_host() -> None:
     recorder = Recorder({BRAVE_IMAGES: Reply("brave_images.synthetic.json")})
     cards = await brave(recorder).images(QUERY, 5)
     assert [(c.page_url, c.image_url, c.width, c.height, c.title, c.site, c.provider) for c in cards] == [
@@ -38,6 +48,7 @@ async def test_brave_image_results_are_link_cards_whose_picture_the_page_site_se
             "dsource.in",
             "brave",
         ),
+        STORE_CARD,
         (
             "https://www.vam.ac.uk/articles/ajrakh",
             "https://media.vam.ac.uk/media/thira/ajrakh.jpg",
@@ -148,11 +159,11 @@ def searxng(recorder: Recorder) -> SearxngAdapter:
 @pytest.mark.parametrize(
     ("make", "route", "name", "kept"),
     [
-        (brave, BRAVE_IMAGES, "brave_images.recorded.json", 7),
-        (searxng, "127.0.0.1/search", "searxng_images.recorded.json", 6),
+        (brave, BRAVE_IMAGES, "brave_images.recorded.json", 8),
+        (searxng, "127.0.0.1/search", "searxng_images.recorded.json", 8),
     ],
 )
-async def test_a_recorded_image_reply_from_the_box_keeps_only_pictures_the_page_site_serves(
+async def test_a_recorded_image_reply_from_the_box_keeps_every_https_picture_its_pages_show(
     make, route: str, name: str, kept: int
 ) -> None:
     cards = await make(Recorder({route: Reply(name)})).images(QUERY, 8)
@@ -160,3 +171,17 @@ async def test_a_recorded_image_reply_from_the_box_keeps_only_pictures_the_page_
     for card in cards:
         assert card.page_url.startswith("https://") and card.image_url.startswith("https://")
         assert card.provider == make.__name__ and card.width and card.height
+
+
+async def test_a_blog_picture_on_its_image_host_is_kept_and_a_social_site_s_picture_is_still_refused() -> (
+    None
+):
+    cards = await searxng(Recorder({"127.0.0.1/search": Reply("searxng_images.recorded.json")})).images(
+        QUERY, 8
+    )
+    by_page = {card.page_url.split("/")[2]: card for card in cards}
+    blog, social = by_page["www.ankionthemove.com"], by_page["www.instagram.com"]
+    assert blog.image_url.startswith("https://blogger.googleusercontent.com/img/")
+    assert not blocked_picture(page_url=blog.page_url, image_url=blog.image_url, title=blog.title)
+    assert social.image_url.startswith("https://i.pinimg.com/")
+    assert blocked_picture(page_url=social.page_url, image_url=social.image_url, title=social.title)

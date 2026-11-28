@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from urllib.parse import urlsplit
 
 import httpx
@@ -39,6 +40,6 @@ def site_host(site: str | None) -> frozenset[str]:
     return frozenset({parts.hostname}) if parts.scheme == HTTPS and parts.hostname else frozenset()
 
 
-def picture_files(client: httpx.AsyncClient, *, site: str | None = None) -> PictureFiles:
+def picture_files(client: httpx.AsyncClient, *, sites: Sequence[str | None] = ()) -> PictureFiles:
     http = SourceHttp(client=client, service=SERVICE, policy=PICTURE_RATE, cache=ResponseCache(max_entries=0))
-    return PictureFiles(http, PICTURE_HOSTS | site_host(site))
+    return PictureFiles(http, PICTURE_HOSTS.union(*(site_host(site) for site in sites)))
