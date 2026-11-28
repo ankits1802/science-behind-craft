@@ -106,7 +106,7 @@ test("the craft list's own description is shown on the record, marked as the lis
   const html = renderToStaticMarkup(createElement(CraftWithoutMonograph, { record: described }));
   expect(html).toContain('data-testid="craft-register-description"');
   expect(html).toContain(text);
-  expect(html).toContain(REGISTER_DESCRIPTION_CREDIT);
+  expect(html).toContain(REGISTER_DESCRIPTION_CREDIT.replace("'", "&#x27;"));
   const bare = craftRecordView(registerPage());
   expect(bare.description).toBeNull();
   expect(renderToStaticMarkup(createElement(CraftWithoutMonograph, { record: bare }))).not.toContain("craft-register-description");

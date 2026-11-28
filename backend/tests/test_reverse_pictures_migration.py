@@ -27,3 +27,4 @@ def test_it_adds_the_playback_consent_a_recording_needs_before_it_is_played() ->
         "GUARDIAN_CONSENT",
     )
     assert STEP.CONSENT_KINDS == CONSENT_KINDS == (*STEP.CONSENT_KINDS_BEFORE, "RECORDING_PLAYBACK")
+    assert STEP.ENUM_ADDITIONS == (("ConsentKind", ("RECORDING_PLAYBACK",)),)

@@ -148,7 +148,7 @@ async def test_a_section_whose_claims_have_stored_pictures_shows_them_and_search
     assert (commons.queries, store.kept, store.asked) == ([], [], [[STICKY.claim_id, WASHED.claim_id]])
 
 
-async def test_stored_pictures_show_open_ones_first_and_at_most_two_link_cards() -> None:
+async def test_stored_pictures_show_open_ones_first_and_every_link_card_after() -> None:
     cards = [
         candidate("searxng", n, f"Sticky gums for printing {n}", licence=None, author=None)
         for n in (11, 12, 13)
@@ -167,6 +167,7 @@ async def test_stored_pictures_show_open_ones_first_and_at_most_two_link_cards()
         ("Sticky gums for printing", "INLINE", "VISION"),
         ("Sticky gums for printing 11", "LINK_CARD", "TEXT"),
         ("Sticky gums for printing 12", "LINK_CARD", "TEXT"),
+        ("Sticky gums for printing 13", "LINK_CARD", "TEXT"),
     ]
 
 

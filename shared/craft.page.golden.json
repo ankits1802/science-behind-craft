@@ -35,7 +35,8 @@
     ],
     "stateOfOrigin": [
       "Gujarat"
-    ]
+    ],
+    "registerDescription": null
   },
   "curated": true,
   "curation": {
@@ -20231,7 +20232,8 @@
         "label": "How do you prepare the mordant paste?"
       },
       "citation": "Asha Demo, interview recorded 14 March 2026, Ajrakh documentation visit, Field Repository, 0:06–0:33",
-      "recordingId": "f87ce42b-49d4-5241-a935-3f60dcc84b6a"
+      "recordingId": "f87ce42b-49d4-5241-a935-3f60dcc84b6a",
+      "audioPath": null
     }
   ],
   "fieldPhotos": [

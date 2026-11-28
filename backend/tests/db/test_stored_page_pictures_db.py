@@ -131,4 +131,4 @@ async def test_a_craft_s_register_description_is_on_its_page_and_left_out_when_b
     await session.flush()
     blank = await craft_page_records(session, craft)
     assert blank.craft.register_description is None
-    assert "registerDescription" not in blank.craft.model_dump(mode="json", by_alias=True)
+    assert blank.craft.model_dump(mode="json", by_alias=True)["registerDescription"] is None

@@ -25,7 +25,8 @@ async def test_the_fibre_level_takes_a_paper_figure_when_commons_and_openverse_f
     store = FakeMediaStore({})
     ask = PicturesAsk("Kutch Ajrakh", (COTTON,), "cotton", (), textile_world("Kutch Ajrakh"))
     found = await ZoomPictures(sources=(commons,), keeper=store, figures=figures).pictures(ask)
-    assert figures.queries == ["cotton fibre micrograph"]
+    assert len(figures.queries) == 2 and figures.queries[0].startswith("Kutch Ajrakh")
+    assert figures.queries[1] == "cotton fibre micrograph"
     assert found["FIBRE"].media.provider == "europe_pmc_figures"
     assert found["FIBRE"].claim_ids == (COTTON.claim_id,)
 
@@ -39,7 +40,7 @@ async def test_open_paper_figures_are_asked_beside_commons_and_the_first_found_m
     ask = PicturesAsk("Kutch Ajrakh", (COTTON,), "cotton", (), textile_world("Kutch Ajrakh"))
     found = await ZoomPictures(sources=(commons,), keeper=FakeMediaStore({}), figures=figures).pictures(ask)
     assert found["FIBRE"].media.provider == "wikimedia_commons"
-    assert figures.queries == commons.queries == ["cotton fibre micrograph"]
+    assert figures.queries == commons.queries and "cotton fibre micrograph" in figures.queries
 
 
 async def test_a_craft_with_no_fibre_asks_figures_for_its_other_levels_and_takes_no_fibre_picture() -> None:

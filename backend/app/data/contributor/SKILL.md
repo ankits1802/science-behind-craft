@@ -499,8 +499,8 @@ your text, and supplying a source counts against the hour's fact proposals.
   the file. An agent with a shell may pass the confirmed declaration and PUT the bytes to the
   presigned `upload_url`.
 - A picture from elsewhere, one `search_sources` found or any Wikimedia Commons, Openverse or Flickr
-  page or a museum object's open-access page (The Met, the Cleveland Museum of Art, the Smithsonian,
-  Europeana, the Rijksmuseum), comes as `page_url` with its facts, a caption you write from them, its alt text and its
+  page or a museum object's open-access page (the museums `references/sources.md` names), comes as
+  `page_url` with its facts, a caption you write from them, its alt text and its
   place: `slot` `MASTHEAD` for the top of the page, `stage_id` for a stage, nothing for a chapter's
   plate. It needs no declaration: the server reads its licence and author itself, takes only public
   domain, CC0, CC BY and CC BY-SA, and says why it refuses one. Open the thumbnail each accepted
