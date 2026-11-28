@@ -109,7 +109,7 @@ async def test_crossref_search_and_fetch() -> None:
     assert article.authors == ["Ms.Monika Choudhary"]
     assert article.publisher == "Edtech Publishers (OPC) Private Limited"
     assert (article.source_type, article.trust) == ("PAPER", "A")
-    assert recorder.requests[0].url.params["filter"] == "has-abstract:true"
+    assert "filter" not in recorder.requests[0].url.params
     assert recorder.requests[0].url.params["mailto"] == CONTACT
     document = await adapter.fetch("crossref:10.55041/ijsrem46137")
     assert recorder.requests[1].url.params["mailto"] == CONTACT
