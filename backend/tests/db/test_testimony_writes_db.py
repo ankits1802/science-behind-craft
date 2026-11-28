@@ -1,3 +1,4 @@
+import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 
@@ -14,6 +15,7 @@ from app.models import (
     Claim,
     ClaimSource,
     Concept,
+    ConsentRecord,
     ReviewEvent,
     Source,
 )
@@ -119,7 +121,63 @@ async def test_approval_writes_the_claim_its_citation_and_the_records(session: A
     assert item.corroboratingClaimIds == [seeded.fact_claim]
 
 
-async def test_testimony_is_absent_from_every_fact_reader(session: AsyncSession) -> None:
+async def consented(session: AsyncSession, seeded: Seeded, *, withdrawn: bool = False) -> None:
+    record = ConsentRecord(
+        userId=seeded.artisan.id,
+        kind="ARTISAN_RECORDING",
+        noticeVersion=seeded.conversation.consentVersion,
+        acceptedAt=NOW - timedelta(days=1),
+        withdrawnAt=NOW if withdrawn else None,
+    )
+    session.add(record)
+    await session.flush()
+    seeded.conversation.consentRecordId = record.id
+    await session.flush()
+
+
+async def test_testimony_with_its_speaker_s_recorded_consent_stands_as_a_marked_fact(
+    session: AsyncSession,
+) -> None:
+    seeded = await seed(session)
+    await consented(session, seeded)
+    item = await approved(session, seeded)
+    await session.flush()
+    claim = await session.get(Claim, item.claimId)
+    assert claim is not None
+    assert (claim.sensitivity, claim.evidenceLevel, claim.predicate) == (
+        "OPEN",
+        "PROVISIONAL",
+        "artisan_testimony",
+    )
+    assert claim.levelReason is not None and claim.levelReason.startswith("Artisan testimony")
+    views, sources = await knowledge_view.claims_by_id(session, [item.claimId])
+    (view,) = views.values()
+    (cite,) = view.citations
+    source = sources[uuid.UUID(str(cite["sourceId"]))]
+    assert (source.kind, source.attribution, source.authors) == (
+        "FIELD_TESTIMONY",
+        "An artisan of Testimony Print, Testimony District, Testimony State",
+        [],
+    )
+    hybrid, _ = await knowledge_view.claims_for(session, seeded.craft, mode="HYBRID")
+    assert item.claimId in {found.id for found in hybrid}
+
+
+async def test_testimony_whose_consent_was_withdrawn_stays_out_of_every_fact_reader(
+    session: AsyncSession,
+) -> None:
+    seeded = await seed(session)
+    await consented(session, seeded, withdrawn=True)
+    item = await approved(session, seeded)
+    await session.flush()
+    claim = await session.get(Claim, item.claimId)
+    assert claim is not None and claim.sensitivity == "ATTRIBUTE_REQUIRED"
+    assert await knowledge_view.claims_by_id(session, [item.claimId]) == ({}, {})
+
+
+async def test_testimony_without_recorded_consent_is_absent_from_every_fact_reader(
+    session: AsyncSession,
+) -> None:
     seeded = await seed(session)
     item = await approved(session, seeded)
     await session.flush()
