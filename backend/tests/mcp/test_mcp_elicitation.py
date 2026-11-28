@@ -62,7 +62,7 @@ async def answered(
 def found(monkeypatch: pytest.MonkeyPatch) -> list[str]:
     queries: list[str] = []
 
-    async def find(session: Any, store: Any, query: str, *, site: str) -> FoundCrafts:
+    async def find(session: Any, store: Any, query: str, *, site: str, embed: Any = None) -> FoundCrafts:
         queries.append(query)
         craft = CraftRef(slug="Kutch-Ajrakh", name="Kutch Ajrakh", path="/crafts/Kutch-Ajrakh")
         return FoundCrafts(

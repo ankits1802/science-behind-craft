@@ -353,9 +353,9 @@ Two kinds of task are completed by a component, each named as the proposal's `ta
   or credits: `get_page` with `guide` `map-layers/1` lists every layer with the dataset record the
   server credits under the map (source, version, licence, citation, the day read, the SHA-256).
   Anything past these is yours to code (the cookbook's `coded_figure`). The server
-  refuses a place it cannot resolve, by name; a map of your own in a `drawing` or SVG is allowed,
-  and only India's outline or international border drawn by hand is refused: those come from the
-  site's base (the dataset guide, Maps of places; decision 0262).
+  refuses a place it cannot resolve, by name. You may draw a region's map yourself; the national
+  boundary of India is never hand-drawn but taken from the site's base (the dataset guide, Maps of
+  places; decision 0262).
 - A figure drawn from a table of values rests on a dataset, not on one fact per value:
   `propose_dataset` gives the dataset's record (`datasets.md`, Recording a dataset) and returns a
   single-use upload slot for its CSV file, checked against the SHA-256 you declare. A `chart`,
@@ -398,7 +398,7 @@ Whatever your client draws looks like the site, whether it stays in your chat or
 - A figure of cloth, a vat, a paste, heat, water, a tool, a section or a shaped piece is composed,
   not drawn: deliver a `diagram` with a `head`, a `layout` and `panels` naming kit parts, each
   part's label a cited unit (`kalavigyan://components/diagram.schema.json`); a part takes a
-  recorded material or the `#RRGGBB` its label's cited facts state. A drawing that paints a depicted
+  recorded material or a colour in `#RRGGBB` that a cited fact of its label names. A drawing that paints a depicted
   material by hand or names a kit part is accepted with advice naming the part to use (decision
   0262). A player's or card's scene is given as a kit scene in its slot; a scene painting a depicted
   material by hand is accepted with the same advice.

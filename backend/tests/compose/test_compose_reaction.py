@@ -10,8 +10,11 @@ CROWDED = HeldReaction(
     "R05",
     "OTHER",
     "S04",
-    tuple(HeldSpecies(name) for name in ("alizarin", "aluminium", "calcium", "tannin", "water")),
-    tuple(HeldSpecies(name) for name in ("red", "lake", "salt", "acid")),
+    tuple(
+        HeldSpecies(name)
+        for name in ("alizarin", "aluminium", "calcium", "tannin", "water", "iron", "lime", "gum", "clay")
+    ),
+    tuple(HeldSpecies(name) for name in ("red", "lake", "salt", "acid", "black", "pink", "residue", "foam")),
     (claim(4),),
 )
 

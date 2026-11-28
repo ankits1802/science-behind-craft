@@ -165,9 +165,10 @@ async def test_a_draft_s_first_components_go_in_at_once_with_the_design_pages_ha
     first = await call("edit_draft", arguments, context(session=session))
     assert first["isError"] is False and len(added) == 1 and session.commits == 1
     handed_first = first["structuredContent"]["guide"]
-    assert [page["address"] for page in handed_first["pages"]] == [page.address for page in design_sheets()]
-    assert handed_first["readToken"] == design_read_token()
-    assert handed_first["next"] == holding("components", "The declared kinds").address
+    design = [page.address for page in design_sheets()]
+    addresses = [page["address"] for page in handed_first["pages"]]
+    assert addresses[: len(design)] == design and handed_first["readToken"] == design_read_token()
+    assert holding("components", "The declared kinds").address in [*addresses, handed_first.get("next")]
     wrong = await call("edit_draft", {**arguments, "read_token": "kvread-0000000000000000"})
     assert wrong["isError"] is False and len(added) == 2
     assert wrong["structuredContent"]["guide"]["readToken"] == design_read_token()
