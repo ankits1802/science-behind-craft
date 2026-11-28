@@ -801,6 +801,7 @@ dependencies = [
     { name = "anyascii" },
     { name = "bcrypt" },
     { name = "boto3" },
+    { name = "brotli" },
     { name = "citeproc-py" },
     { name = "cryptography" },
     { name = "email-validator" },
@@ -837,7 +838,6 @@ dependencies = [
 [package.dev-dependencies]
 dev = [
     { name = "bibtexparser" },
-    { name = "brotli" },
     { name = "pytest" },
     { name = "pytest-asyncio" },
     { name = "rispy" },
@@ -851,6 +851,7 @@ requires-dist = [
     { name = "anyascii", specifier = ">=0.3.3" },
     { name = "bcrypt", specifier = ">=5.0.0" },
     { name = "boto3", specifier = ">=1.44.9" },
+    { name = "brotli", specifier = ">=1.2.1" },
     { name = "citeproc-py", specifier = ">=0.12.3" },
     { name = "cryptography", specifier = ">=50.0.2" },
     { name = "email-validator", specifier = ">=2.4.0" },
@@ -887,7 +888,6 @@ requires-dist = [
 [package.metadata.requires-dev]
 dev = [
     { name = "bibtexparser", specifier = ">=2.1.0" },
-    { name = "brotli", specifier = ">=1.2.1" },
     { name = "pytest", specifier = ">=9.2.0" },
     { name = "pytest-asyncio", specifier = ">=1.5.0" },
     { name = "rispy", specifier = ">=0.10.0" },
