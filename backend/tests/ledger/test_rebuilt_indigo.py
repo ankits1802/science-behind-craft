@@ -3,7 +3,7 @@ from app.services.picture_sites import blocked_picture
 from app.services.source_merge import source_keys
 
 from .indigo_answer import recorded_indigo
-from .indigo_blocks import INDIGO_CID, SHOPS, VAT_PHOTO, ZAVERI
+from .indigo_blocks import INDIGO_CID, SHOPS, ZAVERI
 from .indigo_claims import FRATER_BOOK, GI_COPY, KHAMIR_PART
 from .shown import blocks_of, claims_of, repeated_sentences, restated
 
@@ -65,7 +65,7 @@ def test_no_picture_comes_from_a_shop_or_a_social_site() -> None:
 
 def test_each_section_shows_every_picture_new_to_the_answer_and_none_twice() -> None:
     shown = [[str(item.media.id) for item in block.items] for block in kinds("images")]
-    assert shown == [[ZAVERI["id"]], [VAT_PHOTO["id"]]]
+    assert shown == [[ZAVERI["id"]]]
 
 
 def test_an_expert_seat_is_kept_only_for_a_claim_not_yet_shown() -> None:

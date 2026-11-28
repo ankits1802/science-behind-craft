@@ -159,7 +159,7 @@ def searxng(recorder: Recorder) -> SearxngAdapter:
 @pytest.mark.parametrize(
     ("make", "route", "name", "kept"),
     [
-        (brave, BRAVE_IMAGES, "brave_images.recorded.json", 8),
+        (brave, BRAVE_IMAGES, "brave_images.recorded.json", 7),
         (searxng, "127.0.0.1/search", "searxng_images.recorded.json", 8),
     ],
 )

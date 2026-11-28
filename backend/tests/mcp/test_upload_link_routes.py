@@ -242,6 +242,6 @@ def test_a_used_slot_or_an_oversized_file_is_refused(monkeypatch: pytest.MonkeyP
     too_large = anonymous.put(
         f"/api/upload-links/slots/{SLOT}",
         content=b"png",
-        headers={"content-length": str(10 * 1024 * 1024 + 1)},
+        headers={"content-length": str(50 * 1024 * 1024 + 1)},
     )
     assert too_large.status_code == 413

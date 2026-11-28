@@ -73,7 +73,7 @@ export type PageCraft = CraftLink & {
   giStatus: (typeof CRAFT_GI_STATUSES)[number] | null;
   stateOfPractice: string[];
   stateOfOrigin: string[];
-  registerDescription?: string;
+  registerDescription?: string | null;
 };
 export type SearchedFor = { query: string; site: string };
 export type CurationHeader = { version: number; curatedAt: string; coverage: (typeof COVERAGE_CLASSES)[number]; searched: SearchedFor[] };
@@ -291,7 +291,7 @@ const pageFieldsShape: Shape<CraftPage> = object<CraftPage>({
     giStatus: nullable(oneOf(CRAFT_GI_STATUSES)),
     stateOfPractice: list(text),
     stateOfOrigin: list(text),
-    registerDescription: optional(text)
+    registerDescription: optional(nullable(text))
   }),
   curated: boolean,
   masthead: mastheadShape,

@@ -12,7 +12,7 @@ export const FIELD_LIST_PAGE_SIZE = 25;
 
 export type FieldListKind = (typeof FIELD_LIST_KINDS)[number];
 export type VoiceStage = { kind: (typeof STAGE_LINK_KINDS)[number]; key: string | null; label: string };
-export type PageVoice = VoiceQuote & { stage: VoiceStage | null; citation: string; recordingId: string | null; audioPath?: string };
+export type PageVoice = VoiceQuote & { stage: VoiceStage | null; citation: string; recordingId: string | null; audioPath?: string | null };
 export type PhotoGroup = { kind: (typeof PHOTO_GROUP_KINDS)[number]; key: string; label: string };
 export type PageFieldPhoto = {
   itemId: string;
@@ -95,7 +95,7 @@ const NO_LICENCE: Shape<null> = {
 export const voiceStageShape: Shape<VoiceStage> = object<VoiceStage>({ kind: oneOf(STAGE_LINK_KINDS), key: nullable(text), label: text });
 
 export const pageVoiceShape: Shape<PageVoice> = checkedVoice(
-  object<PageVoice>({ ...voiceQuoteFields(), stage: nullable(voiceStageShape), citation: text, recordingId: nullable(UUID), audioPath: optional(matching(/^\/api\/field-voices\/testimony\/[0-9a-f-]{36}\/audio$/, "a testimony recording path")) })
+  object<PageVoice>({ ...voiceQuoteFields(), stage: nullable(voiceStageShape), citation: text, recordingId: nullable(UUID), audioPath: optional(nullable(matching(/^\/api\/field-voices\/testimony\/[0-9a-f-]{36}\/audio$/, "a testimony recording path"))) })
 );
 
 export const pageFieldPhotoShape: Shape<PageFieldPhoto> = object<PageFieldPhoto>({

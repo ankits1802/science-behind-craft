@@ -17,12 +17,15 @@ CONSENT_KIND = "ConsentKind"
 CONSENT_KINDS_BEFORE = ("PRIVACY_NOTICE", "VOICE_NOTICE", "ARTISAN_RECORDING", "GUARDIAN_CONSENT")
 PLAYBACK = "RECORDING_PLAYBACK"
 CONSENT_KINDS = (*CONSENT_KINDS_BEFORE, PLAYBACK)
+ENUM_ADDITIONS = (("ConsentKind", ("RECORDING_PLAYBACK",)),)
 
 
 def upgrade() -> None:
     _check_sites(SITES)
     with op.get_context().autocommit_block():
-        op.execute(f"ALTER TYPE \"{CONSENT_KIND}\" ADD VALUE IF NOT EXISTS '{PLAYBACK}'")
+        for enum_name, values in ENUM_ADDITIONS:
+            for value in values:
+                op.execute(f"ALTER TYPE \"{enum_name}\" ADD VALUE IF NOT EXISTS '{value}'")
 
 
 def downgrade() -> None:
