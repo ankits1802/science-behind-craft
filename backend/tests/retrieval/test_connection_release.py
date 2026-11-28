@@ -10,7 +10,7 @@ from app.research.embedding import EMBEDDING_DIMENSIONS
 from app.research.retrieval import KnowledgeQuery
 from app.retrieval.hybrid import StoredKnowledgeSearch
 from app.retrieval.indexing import _fill, _Pending
-from app.services.craft_resolver import CraftIndexStore, DatabaseCraftResolver
+from app.services.craft_resolver import semantic_hits
 
 
 class Embedded(Exception):
@@ -83,7 +83,6 @@ async def test_filling_vectors_releases_the_connection_before_every_embedding_ca
 async def test_the_craft_resolver_releases_the_connection_before_it_embeds_the_question() -> None:
     session = RecordingSession()
     await session.execute("craft index")
-    resolver = DatabaseCraftResolver(session, store=CraftIndexStore(), embed=embed_after(session, stop=True))
     with pytest.raises(Embedded):
-        await resolver._semantic("ajrakh block printing")
+        await semantic_hits(session, embed_after(session, stop=True), "ajrakh block printing")
     assert held_while_embedding(session.calls) == []
