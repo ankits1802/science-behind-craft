@@ -177,7 +177,7 @@ async def test_a_pdf_that_never_arrived_runs_nothing(
     ("file", "said"),
     [
         ({**PDF, "name": "notes.zip", "mimeType": "application/zip"}, "this tool takes application/pdf"),
-        ({**PDF, "size": 30 * 1024 * 1024}, "at most 20,971,520 bytes"),
+        ({**PDF, "size": 120 * 1024 * 1024}, "at most 104,857,600 bytes"),
         ({**PDF, "data": "JVBERi0xLjQ="}, "not taken inside the call"),
         ({**PDF, "size": 0}, "is empty"),
     ],
