@@ -2,7 +2,7 @@ from app.planner.colourants import asks_what_gives_a_colour
 from app.planner.drafting import PlanDraft
 from app.planner.plans import retrieval_plan
 from app.research.crafts import CraftRef
-from app.research.planning import FacetCoverage
+from app.research.planning import FacetCoverage, ResearchShare
 
 from ..research.fixtures import AJRAKH
 from .fakes import request
@@ -46,7 +46,10 @@ def test_a_question_asking_what_gives_a_glaze_its_colour_searches_the_colourant_
 
 def test_the_colourant_queries_stay_within_the_mode_s_query_limit() -> None:
     later = {"facetIndex": 0, "tier": "T3", "text": "Khurja kiln firing"}
-    plan = retrieval_plan(request(question=QUESTION, craft=KHURJA), draft(later), OPEN, mode="HYBRID")
+    share = ResearchShare(queries=4, native_queries=0, fetches=10)
+    plan = retrieval_plan(
+        request(question=QUESTION, craft=KHURJA, share=share), draft(later), OPEN, mode="HYBRID"
+    )
     assert len(plan.queries) == 4
     assert "Khurja kiln firing" not in [q.query.text for q in plan.queries]
 

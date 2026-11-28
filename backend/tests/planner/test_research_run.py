@@ -255,7 +255,8 @@ async def test_a_crossref_work_without_an_abstract_is_read_through_its_open_copy
     crossref = FakeAdapter("crossref", "T3", [C2], texts={})
     locator = FakeLocator({"10.1000/c": OPEN_COPY})
     fetcher = FakeFetcher({OPEN_COPY: "Alum binds alizarin to cotton in the open copy."})
-    sources = LiveSources(searchers=(crossref,), fetcher=fetcher, locator=locator)
+    web = FakeAdapter("web", "T4", [], texts={})
+    sources = LiveSources(searchers=(crossref, web), fetcher=fetcher, locator=locator)
     pack = await planner(sources).research(request(mode))
     (document,) = pack.documents
     assert (
