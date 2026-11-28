@@ -109,7 +109,7 @@ async def test_a_client_with_the_extension_is_offered_a_file_argument_on_the_thr
     source = tools["supply_source"]["inputSchema"]["properties"]["file"]
     assert source["x-mcp-file"] == {
         "accept": ["application/pdf", "text/plain", ".pdf", ".txt"],
-        "maxSize": 20 * 1024 * 1024,
+        "maxSize": 100 * 1024 * 1024,
     }
     assert source["required"] == ["id", "mimeType", "size"]
     photos = tools["give_pictures"]["inputSchema"]["properties"]["files"]
@@ -177,7 +177,7 @@ async def test_a_pdf_that_never_arrived_runs_nothing(
     ("file", "said"),
     [
         ({**PDF, "name": "notes.zip", "mimeType": "application/zip"}, "this tool takes application/pdf"),
-        ({**PDF, "size": 30 * 1024 * 1024}, "at most 20,971,520 bytes"),
+        ({**PDF, "size": 120 * 1024 * 1024}, "at most 104,857,600 bytes"),
         ({**PDF, "data": "JVBERi0xLjQ="}, "not taken inside the call"),
         ({**PDF, "size": 0}, "is empty"),
     ],

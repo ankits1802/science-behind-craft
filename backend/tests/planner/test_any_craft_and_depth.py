@@ -4,7 +4,7 @@ from app.planner.drafting import draft_plan
 from app.planner.orchestrator import ResearchPlanner
 from app.planner.plans import retrieval_plan
 from app.planner.reading import LiveSources
-from app.research.crafts import ANY_CRAFT_LINE
+from app.research.crafts import ANY_CRAFT_LINE, CraftRef
 from app.research.planning import FacetCoverage
 
 from .fakes import TWO_FACET_PLAN, FakeAdapter, FakeModel, FakeRetriever, model_for, request, scholarly
@@ -45,27 +45,43 @@ async def test_any_craft_searches_stored_knowledge_across_every_craft() -> None:
     assert (openalex.searched[0][0], web.searched[0][0]) == ("alum", "alizarin alum lake chemistry")
 
 
-async def test_a_basic_answer_researches_lightly() -> None:
-    six = {
+async def test_a_basic_answer_researches_six_queries_and_sixteen_documents() -> None:
+    eight = {
         **TWO_FACET_PLAN,
         "queries": [
-            {"facetIndex": 0, "tier": "T3", "text": "Ajrakh alum mordant"},
-            {"facetIndex": 1, "tier": "T4", "text": "Ajrakh alizarin alum lake chemistry"},
-            {"facetIndex": 0, "tier": "T4", "text": "Ajrakh alum source"},
+            {
+                "facetIndex": number % 2,
+                "tier": "T3" if number % 2 else "T4",
+                "text": f"Ajrakh alum query {number}",
+            }
+            for number in range(8)
         ],
     }
     basic = request(depth="BASIC")
-    model = FakeModel([json.dumps(six)])
+    model = FakeModel([json.dumps(eight)])
     draft = await draft_plan(model, basic)
-    assert "Queries: at most 2" in model.calls[0]["user"]
+    assert "Queries: at most 6" in model.calls[0]["user"]
     plan = retrieval_plan(basic, draft, OPEN, mode="HYBRID")
-    assert len(plan.queries) == 2 and plan.max_fetches == 5
+    assert len(plan.queries) == 6 and plan.max_fetches == 16
 
 
 async def test_a_detailed_answer_keeps_the_hybrid_budget_and_an_expert_one_the_deep_budget() -> None:
     detailed = request(depth="DETAILED")
     plan = retrieval_plan(detailed, await draft_plan(model_for(), detailed), OPEN, mode="HYBRID")
-    assert plan.max_fetches == 10
+    assert plan.max_fetches == 32
     expert = request("DEEP", depth="EXPERT")
     plan = retrieval_plan(expert, await draft_plan(model_for(), expert), OPEN, mode="DEEP")
-    assert plan.max_fetches == 48
+    assert plan.max_fetches == 96
+
+
+async def test_a_comparison_plans_each_compared_craft_s_own_query_for_every_facet() -> None:
+    bagh = CraftRef(slug="Bagh-Print", name="Bagh Print", path="/crafts/Bagh-Print")
+    compared = request(compared=(bagh,), depth="DETAILED")
+    draft = await draft_plan(model_for(), compared)
+    plan = retrieval_plan(compared, draft, OPEN, mode="HYBRID")
+    texts = [query.query.text for query in plan.queries]
+    assert [text for text in texts if text.startswith("Bagh Print")] == [
+        f"Bagh Print {facet.target}" for facet in draft.facets
+    ]
+    assert not [text for text in texts if "Ajrakh" in text and "Bagh" in text]
+    assert [text for text in texts if "Ajrakh" in text]

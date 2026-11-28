@@ -26,7 +26,7 @@ NATIVE_PLAN = {
 
 
 @pytest.mark.parametrize(
-    ("language", "mode", "native"), [("hi", "HYBRID", 2), ("ur", "DEEP", 6), ("en", "HYBRID", 0)]
+    ("language", "mode", "native"), [("hi", "HYBRID", 4), ("ur", "DEEP", 12), ("en", "HYBRID", 0)]
 )
 async def test_the_plan_call_asks_for_native_queries_only_outside_english(
     language: str, mode: str, native: int
@@ -50,6 +50,7 @@ async def test_native_queries_search_the_answer_languages_wikis_for_open_facets(
         ("T4", 1, "Kutch Ajrakh alizarin alum lake chemistry", "en"),
         ("T3", 1, "अजरख फिटकरी लेक रसायन", "hi"),
         ("T3", 1, "अजरख फिटकरी रंग बंधन", "hi"),
+        ("T3", 1, "अजरख की तीसरी खोज", "hi"),
     ]
     assert plan.tiers == ["T0", "T1", "T2", "T3", "T4"]
 
@@ -68,7 +69,7 @@ async def test_native_queries_run_only_on_wikipedia_and_wikidata() -> None:
     sources = LiveSources(searchers=(openalex, wikipedia, wikidata, web))
     await planner(sources, plan=NATIVE_PLAN).research(request(language="hi"))
     assert openalex.languages == ["en"]
-    assert wikipedia.languages == wikidata.languages == ["en", "hi", "hi"]
+    assert wikipedia.languages == wikidata.languages == ["en", "hi", "hi", "hi", "hi"]
     assert web.languages == ["en"]
 
 
@@ -104,6 +105,10 @@ async def test_a_plan_refuses_native_queries_off_the_reference_tier_or_over_the_
     on_web = {**plan, "queries": [{**plan["queries"][1], "tier": "T4"}]}
     with pytest.raises(ValidationError, match="native-language queries are T3"):
         RetrievalPlan.model_validate(on_web)
-    too_many = {**plan, "queries": [*plan["queries"], {**plan["queries"][1], "facetIndex": 0}]}
-    with pytest.raises(ValidationError, match="at most 2 native-language queries"):
+    extra = [
+        {**plan["queries"][1], "facetIndex": 0, "query": {**plan["queries"][1]["query"], "text": text}}
+        for text in ("अजरख एक", "अजरख दो")
+    ]
+    too_many = {**plan, "queries": [*plan["queries"], *extra]}
+    with pytest.raises(ValidationError, match="at most 4 native-language queries"):
         RetrievalPlan.model_validate(too_many)

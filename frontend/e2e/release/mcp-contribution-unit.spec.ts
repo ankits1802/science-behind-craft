@@ -108,12 +108,12 @@ test("a published reply must say readers see the fact, and a hidden one fails th
   expect(readerProblems({ ...SHOWN_REPLY, readers: undefined })).toEqual(["the reply does not say where readers see the fact"]);
 });
 
-test("a signed-out reader sees the fact cited by the closed page without its words, on the page and in the count", () => {
-  const facts = { sources: [STUDY], facts: [{ id: CLAIM, citations: [{ sourceId: "s1", quote: null }] }] };
+test("a signed-out reader sees the fact cited by the closed page with its short quote, on the page and in the count", () => {
+  const facts = { sources: [STUDY], facts: [{ id: CLAIM, citations: [{ sourceId: "s1", quote: "closed words" }] }] };
   const source = { url: STUDY.url, title: STUDY.title, licence: null };
   expect(readerFactProblems(facts, CLAIM, source)).toEqual([]);
-  expect(readerFactProblems({ ...facts, facts: [{ id: CLAIM, citations: [{ sourceId: "s1", quote: "closed words" }] }] }, CLAIM, source)).toEqual([
-    "a signed-out reader is shown the closed page's words"
+  expect(readerFactProblems({ ...facts, facts: [{ id: CLAIM, citations: [{ sourceId: "s1", quote: null }] }] }, CLAIM, source)).toEqual([
+    "a signed-out reader is not shown the closed page's short quote"
   ]);
   expect(readerFactProblems({ ...facts, facts: [] }, CLAIM, source)).toEqual([`get_facts does not show fact ${CLAIM} to a signed-out reader`]);
   expect(documentHolds({ content: { units: { "fact-policy-1": { claimIds: [CLAIM] } } } }, CLAIM)).toBe(true);

@@ -132,7 +132,8 @@ async def test_a_researched_summary_is_written_back_as_quoted_claims_of_the_term
     assert claim is not None
     assert (claim.evidenceLevel, claim.subjectId) == ("PROVISIONAL", term.concepts[0].concept_id)
     assert [source.url for source in summary.sources] == [PAGE]
-    assert await store_for(session).cached(term.id, "en") is None
+    shown = await store_for(session).cached(term.id, "en")
+    assert shown is not None and [s.text for s in shown.summary] == [SENTENCE]
 
 
 async def test_the_glossary_of_a_craft_marks_its_local_names_but_not_its_own_name(

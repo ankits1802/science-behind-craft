@@ -4,10 +4,11 @@ import uuid
 from collections.abc import Sequence
 from typing import Literal
 
-from sqlalchemy import ColumnElement, Select, and_, exists, or_, select
+from sqlalchemy import ColumnElement, Select, and_, exists, func, or_, select
 from sqlalchemy.orm import aliased
 
 from app.models import Chunk, Claim, ClaimSource, Concept, ConceptEdge, Source
+from app.models.knowledge import QUOTE_MAX_CHARS
 from app.research.retrieval import RESTRICTED_SENSITIVITY, SHOWN_CLAIM_STATUSES, VISIBLE_SENSITIVITY
 
 from .field_scope import withheld_field_sources
@@ -19,13 +20,16 @@ __all__ = [
     "HELD_KEPT",
     "HELD_LEFT_OUT",
     "READABLE",
+    "SHORT_QUOTE_MAX_CHARS",
     "HeldFacts",
     "cited_for_readers",
     "filed_for_readers",
     "held_claim",
     "readable_citation",
+    "readable_passage",
     "reader_citations",
     "reader_fact",
+    "short_quotation",
     "shown_source",
     "unheld",
 ]
@@ -34,6 +38,7 @@ FAILED_QUOTE = "FAIL"
 CONCEPT_SUBJECT = "CONCEPT"
 EDGE_SUBJECT = "EDGE"
 READABLE = "readable"
+SHORT_QUOTE_MAX_CHARS = QUOTE_MAX_CHARS
 
 type HeldFacts = Literal["LEFT_OUT", "KEPT"]
 HELD_LEFT_OUT: HeldFacts = "LEFT_OUT"
@@ -114,6 +119,29 @@ def reader_citations(
 
 
 def readable_citation(acls: Sequence[str]) -> ColumnElement[bool]:
+    return or_(readable_passage(acls), short_quotation())
+
+
+def short_quotation() -> ColumnElement[bool]:
+    restricted_passage = (
+        select(Chunk.id)
+        .where(
+            Chunk.sourceId == ClaimSource.sourceId,
+            Chunk.sensitivity == RESTRICTED_SENSITIVITY,
+            or_(ClaimSource.chunkId.is_(None), Chunk.id == ClaimSource.chunkId),
+        )
+        .correlate(ClaimSource)
+        .exists()
+    )
+    return and_(
+        ClaimSource.quote.is_not(None),
+        func.char_length(ClaimSource.quote) <= SHORT_QUOTE_MAX_CHARS,
+        ~restricted_passage,
+        ~_restricted_source(),
+    )
+
+
+def readable_passage(acls: Sequence[str]) -> ColumnElement[bool]:
     allowed = list(acls)
     linked = (
         select(Chunk.id)
@@ -142,10 +170,13 @@ def _every_passage_readable(acls: list[str]) -> ColumnElement[bool]:
         .correlate(ClaimSource)
         .exists()
     )
-    restricted = (
+    return and_(~closed, ~_restricted_source())
+
+
+def _restricted_source() -> ColumnElement[bool]:
+    return (
         select(Source.id)
         .where(Source.id == ClaimSource.sourceId, Source.sensitivity == RESTRICTED_SENSITIVITY)
         .correlate(ClaimSource)
         .exists()
     )
-    return and_(~closed, ~restricted)

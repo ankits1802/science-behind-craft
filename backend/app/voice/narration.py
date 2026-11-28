@@ -16,6 +16,7 @@ from app.schemas.listen import ListenWord
 
 __all__ = [
     "CHARACTERS_PER_MINUTE",
+    "HYPOTHESIS_MARKER",
     "NARRATION_VERSION",
     "PART_CHARACTERS",
     "SENTENCE_GAP",
@@ -31,7 +32,8 @@ __all__ = [
     "spoken_blocks",
 ]
 
-NARRATION_VERSION = 3
+NARRATION_VERSION = 4
+HYPOTHESIS_MARKER = "Hypothesis:"
 PART_CHARACTERS = 2_000
 CHARACTERS_PER_MINUTE = 1_000
 SENTENCE_GAP = " "
@@ -134,11 +136,12 @@ def _spoken(block: BlockBase, language: str) -> SpokenBlock | None:
     sentences = tuple(
         SpokenSentence(
             sentence_id=sentence.id,
-            text=sentence.text,
+            text=f"{HYPOTHESIS_MARKER} {sentence.text}"
+            if sentence.level == HYPOTHESIS_LEVEL
+            else sentence.text,
             language=language if sentence.translated else CANONICAL_LANGUAGE,
         )
         for sentence in block.shown_sentences()
-        if sentence.level != HYPOTHESIS_LEVEL
     )
     if not sentences:
         return None

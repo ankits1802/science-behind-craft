@@ -6,12 +6,10 @@ from dataclasses import dataclass
 from .write_back_names import CraftFamily, CraftNames
 
 __all__ = [
+    "ABROAD_CONCEPT",
+    "COMPARISON_CONCEPT_TYPE",
     "HELD_OTHER_PLACE",
-    "HELD_UNNAMED",
     "MATERIAL_SCIENCE_FIELDS",
-    "SKIP_ABROAD",
-    "SKIP_SEVERAL_CATALOGUED",
-    "SKIP_SEVERAL_CRAFTS",
     "CraftFiling",
     "FilingTexts",
     "craft_filing",
@@ -19,13 +17,9 @@ __all__ = [
 ]
 
 MATERIAL_SCIENCE_FIELDS = frozenset({"CHEMISTRY", "PHYSICS", "MATERIALS"})
-SKIP_SEVERAL_CRAFTS = "names more than one of the compared crafts, so no one craft's page can hold it"
-SKIP_SEVERAL_CATALOGUED = "names {crafts}, so no one craft's page can hold it"
-SKIP_ABROAD = "is about {places}, outside India or another culture's practice, so no Indian craft holds it"
 HELD_OTHER_PLACE = "names {places} but no craft of it"
-HELD_UNNAMED = (
-    "names no craft, nor do its passage and source, and is not material science its craft family shares"
-)
+COMPARISON_CONCEPT_TYPE = "COMPARISON"
+ABROAD_CONCEPT = "Practice abroad: {places}"
 
 
 @dataclass(frozen=True)
@@ -42,6 +36,7 @@ class CraftFiling:
     refused: str | None = None
     family: CraftFamily | None = None
     held: str | None = None
+    abroad: tuple[str, ...] = ()
 
 
 def craft_filing(said: FilingTexts, *, field: str | None, names: CraftNames) -> CraftFiling:
@@ -58,7 +53,7 @@ def craft_filing(said: FilingTexts, *, field: str | None, names: CraftNames) -> 
         return CraftFiling(names.lead_slug, held=HELD_OTHER_PLACE.format(places=", ".join(kept)))
     if field in MATERIAL_SCIENCE_FIELDS and names.family is not None:
         return CraftFiling(None, family=names.family)
-    return CraftFiling(names.lead_slug, held=HELD_UNNAMED)
+    return CraftFiling(names.lead_slug)
 
 
 def researched_craft(names: CraftNames) -> CraftFiling:
@@ -87,16 +82,15 @@ def _named(said: Sequence[str], names: CraftNames) -> CraftFiling | None:
         return None
     researched = names.researched(said)
     if len(researched) > 1:
-        return CraftFiling(None, SKIP_SEVERAL_CRAFTS)
+        return CraftFiling(None, family=names.family)
     if researched:
         return CraftFiling(researched[0].slug)
     others = names.catalogued(said)
     if len(others) > 1:
-        crafts = ", ".join(craft.name for craft in others)
-        return CraftFiling(None, SKIP_SEVERAL_CATALOGUED.format(crafts=crafts))
+        return CraftFiling(None)
     return CraftFiling(others[0].slug) if others else None
 
 
 def _abroad(said: Sequence[str], names: CraftNames) -> CraftFiling | None:
     abroad = names.abroad_in(said)
-    return CraftFiling(None, SKIP_ABROAD.format(places=", ".join(abroad))) if abroad else None
+    return CraftFiling(names.lead_slug, abroad=abroad) if abroad else None

@@ -21,7 +21,6 @@ from .open_work_subjects import CATEGORY, WorkSubject
 
 __all__ = [
     "FACT_TAG",
-    "UNWRITTEN_PER_FIELD",
     "UnwrittenFacts",
     "listed_units",
     "unwritten_facts",
@@ -29,7 +28,6 @@ __all__ = [
     "with_listed_fields",
 ]
 
-UNWRITTEN_PER_FIELD = 12
 LISTED_VERSION = 0
 FACT_TAG = "li"
 FACT_UNIT_PREFIX = "fact-"
@@ -57,7 +55,7 @@ async def unwritten_facts(
         if claim_id in views:
             by_field.setdefault(filed[claim_id], []).append(views[claim_id])
     ordered = {
-        discipline: tuple(_ordered(by_field[discipline])[:UNWRITTEN_PER_FIELD])
+        discipline: tuple(_ordered(by_field[discipline]))
         for discipline in DISCIPLINES
         if discipline in by_field
     }

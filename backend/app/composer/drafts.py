@@ -10,9 +10,11 @@ from typing import Any
 from pydantic import ValidationError
 
 from app.core.errors import ExternalFailure
+from app.models.enums import DISCIPLINES
 from app.research.composition import (
     FOLLOW_UPS_MAX,
     HEADING_MAX_CHARS,
+    SECTION_SENTENCES_LIMIT,
     ComposeCandidate,
     ComposedSentence,
     ComposeFocus,
@@ -53,8 +55,8 @@ logger = logging.getLogger(__name__)
 LINK_OR_MARKUP = re.compile(r"https?:|www\.|<|>|\]\(", re.IGNORECASE)
 LEDE_DRAFT_HEADING = "The direct answer"
 HEADING_QUOTES = "\"'‘’“”"
-MAX_SECTIONS = 6
-SECTION_SENTENCES_MAX = 8
+MAX_SECTIONS = len(DISCIPLINES)
+SECTION_SENTENCES_MAX = SECTION_SENTENCES_LIMIT
 
 
 @dataclass(frozen=True)

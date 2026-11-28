@@ -8,6 +8,7 @@ from app.research.composition import (
     FOLLOW_UPS_MAX,
     LEDE_SENTENCES_MAX,
     LEDE_SENTENCES_MIN,
+    SECTION_SENTENCES_DEFAULT,
     ComponentOption,
     ComposeCandidate,
     ComposeFocus,
@@ -15,6 +16,7 @@ from app.research.composition import (
     LedeRequest,
 )
 from app.research.crafts import craft_line
+from app.research.depth import section_sentence_limit
 from app.research.quotes import QUOTE_MIN_CHARS
 from app.research.reading_style import ReadingStyle, style_paragraph
 from app.research.sections import DISCIPLINE_FIELDS
@@ -50,6 +52,7 @@ __all__ = [
 ]
 
 SECTION_FOLLOW_UPS_MAX = 2
+EXPERT_SECTION_SENTENCES = section_sentence_limit("EXPERT")
 HEADING_WORDS_MAX = 9
 SECTIONS_LINE = "Sections to head, each with the refs of the sources it shows:"
 COMPONENTS_LABEL = "components already built for the craft, one per line: label, kind and description"
@@ -99,8 +102,8 @@ DIFFERING_SOURCES_RULE = (
 )
 
 
-def section_system_prompt(sentences_max: int = SECTION_SENTENCES_MAX) -> str:
-    depth_rules = f"{EXPERT_SECTION_RULES}\n" if sentences_max > SECTION_SENTENCES_MAX else ""
+def section_system_prompt(sentences_max: int = SECTION_SENTENCES_DEFAULT) -> str:
+    depth_rules = f"{EXPERT_SECTION_RULES}\n" if sentences_max >= EXPERT_SECTION_SENTENCES else ""
     return (
         "You write one section of an explainer that answers a learner's question about an Indian craft and "
         "the science behind it, using only the sources given. The Section line names the field it covers. "

@@ -78,7 +78,7 @@ async def test_only_the_fields_the_reply_marks_as_asked_are_asked_and_the_rest_e
     )
     assert (found.disciplines, found.asked) == (WATER_LISTED, ["GEOGRAPHY", "CLIMATE"])
     fields = SectionFields.of(found.asked, (), [])
-    assert [fields.sentences_max(field, 8) for field in WATER_LISTED] == [8, 8, 4, 4, 4]
+    assert [fields.is_asked(field) for field in WATER_LISTED] == [True, True, False, False, False]
     assert "- asked:" in UNDERSTAND_SYSTEM_PROMPT and "ECOLOGY the pollution" in UNDERSTAND_SYSTEM_PROMPT
     assert (
         "MATERIALS what its objects are made of (metal or alloy, clay, fibre, dye)"

@@ -93,20 +93,24 @@ def test_a_category_has_no_gi_record_and_a_section_for_each_supported_discipline
     assert ("overview", "DESIGN has 3 claims and no section; the sources support one") in messages
 
 
-def test_a_category_takes_up_to_250_claims_and_needs_no_process_stage() -> None:
+def capped(dossier: Dossier) -> list[str]:
+    return [problem.message for problem in coverage_problems(dossier) if "holds at most" in problem.message]
+
+
+def test_a_category_takes_any_number_of_claims_and_needs_no_process_stage() -> None:
     plain = category_plain(coverage="FULL")
     template = plain["claims"][0]
-    plain["claims"] = [dict(template, id=f"C{n:03d}") for n in range(1, 252)]
+    plain["claims"] = [dict(template, id=f"C{n:03d}") for n in range(1, 402)]
     category = Dossier.model_validate(plain)
-    assert coverage_problems(category)[0].message == "251 claims; a CATEGORY dossier holds at most 250"
+    assert capped(category) == []
     shortfalls = full_shortfalls(category.model_copy(update={"claims": category.claims[:60], "stages": []}))
     assert shortfalls[:2] == ["at least 12 sources (has 2)", "at least 5 sources rated A or B (has 1)"]
     assert "the process stages its sources name" not in shortfalls
     assert not [shortfall for shortfall in shortfalls if shortfall.startswith("at least 60 claims")]
     fewer = full_shortfalls(category.model_copy(update={"claims": category.claims[:59]}))
     assert "at least 60 claims (has 59)" in fewer
-    craft = Dossier.model_validate(passing_plain() | {"claims": plain["claims"][:151]})
-    assert coverage_problems(craft)[0].message == "151 claims; a CRAFT dossier holds at most 150"
+    craft = Dossier.model_validate(passing_plain() | {"claims": plain["claims"][:301]})
+    assert capped(craft) == []
 
 
 def write(path: Path, plain: dict[str, Any]) -> Dossier:

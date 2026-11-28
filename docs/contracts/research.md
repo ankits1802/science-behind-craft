@@ -275,7 +275,7 @@ job) share one pace per service. `ScholarlyPacing()` alone keeps a memory store,
 | Adapter `name` | Service | Key | Id after the colon | `fetch` content |
 |---|---|---|---|---|
 | `openalex` | OpenAlex works | `OPENALEX_API_KEY` optional | `W…` | `ABSTRACT` |
-| `crossref` | Crossref works (polite pool, abstracts only) | none | DOI | `ABSTRACT` |
+| `crossref` | Crossref works (polite pool; a work without an abstract is found by its metadata and read through its open copy, decision 0260) | none | DOI | `ABSTRACT` |
 | `semantic_scholar` | Semantic Scholar Graph | `SEMANTIC_SCHOLAR_API_KEY` optional | paper id | `ABSTRACT` |
 | `core` | CORE v3 | `CORE_API_KEY`; without it left out and listed in `unconfigured` | work id | `FULL_TEXT`, else `ABSTRACT` |
 | `europe_pmc` | Europe PMC REST | none | `<SRC>:<id>` | `FULL_TEXT` (`fullTextXML`) for an open-access record held in Europe PMC, else `ABSTRACT` (also when the full text answers 404 or 500) |
@@ -407,17 +407,18 @@ in native digits supports the same figure (decision 0023).
 
 `Fetcher.fetch(FetchRequest) -> FetchedPage`, run by the sandboxed `kv-fetcher.service`.
 
-- `FetchRequest {url (https), timeoutSeconds <= 10, maxBytes <= 3 MiB}`: a caller may tighten
+- `FetchRequest {url (https), timeoutSeconds <= 30, maxBytes <= 16 MiB}` (decision 0260): a caller may tighten
   the caps, never loosen them.
 - `FetchedPage {url, finalUrl, redirects[] (at most 3), status 2xx, contentType, bytes,
-  sha256 (of the raw body), fetchedAt, text (at most 200,000 characters), truncated,
+  sha256 (of the raw body), fetchedAt, text (at most 1,000,000 characters), truncated,
   metadata}`; `finalUrl` is the last redirect, or `url` when none.
   `PageMetadata {title?, authors[], published?, licence?, canonicalUrl?, siteName?, language?}`.
 - `contentType` is `text/html`, `application/pdf` or `text/plain`.
 - Sandbox rules (PLAN 6): https only; every resolved A/AAAA address checked and refused when
   private, loopback, link-local, CGNAT, ULA or metadata; connect to the pinned address and
   verify the certificate for the original host; each redirect re-checked; robots.txt honoured;
-  PDF parse capped at `PDF_MAX_PAGES` 50 and `PDF_MAX_DECOMPRESSED_BYTES` 20 MiB; scripts,
+  PDF parse capped at `PDF_MAX_PAGES` 500 and `PDF_MAX_DECOMPRESSED_BYTES` 100 MiB, the guard that keeps a
+  decompression bomb and the fetcher's 768 MB unit whole (decision 0260); scripts,
   styles and hidden text dropped. The fetcher has no database and no AWS credentials.
 - A rule that stops a fetch raises `FetchRefused(url, reason, detail)` (a `Refused`); `reason`
   is one of `NOT_HTTPS`, `BAD_URL`, `PRIVATE_ADDRESS`, `TLS_MISMATCH`, `TOO_MANY_REDIRECTS`,
@@ -471,10 +472,12 @@ How the sandbox applies the rules:
 - Size and time: one time limit for the whole fetch including robots, redirects and parsing
   (`TIME_LIMIT`); one client per host and address for the whole fetch, every hop resolved and
   checked again; a declared or streamed body over `maxBytes` is `TOO_LARGE`. Every hop asks for
-  `Accept-Encoding: identity`; a body sent `gzip` (or `x-gzip`) or `deflate` anyway is inflated
-  with its output held to `maxBytes` plus one byte, so `maxBytes` caps the decoded body and not
-  just the bytes on the wire, and any other coding, or more than one, is `CONTENT_TYPE` before the
-  body is read (`fetcher/content_codings`, decision 0185).
+  `Accept-Encoding: identity`; a body sent `gzip` (or `x-gzip`), `deflate`, `br` or `zstd` anyway is
+  decoded with its output held to `maxBytes` (brotli's output buffer stops a few kilobytes past it), so
+  `maxBytes` caps the decoded body and not just the bytes on the wire; a `zstd` frame asking a window
+  past 8 MiB (`ZSTD_WINDOW_LOG_MAX` 23, RFC 9659's bound for HTTP) is not decoded, and any other
+  coding, or more than one, is `CONTENT_TYPE` before the body is read (`fetcher/content_codings`,
+  decisions 0185 and 0260).
 - Content: `text/html` and `application/xhtml+xml` (reported as `text/html`), `application/pdf`
   and `text/plain`, and a body starting `%PDF-` declared `application/octet-stream` or
   `binary/octet-stream` (as Zenodo serves its files) read as a PDF; anything else `CONTENT_TYPE`. HTML main text by trafilatura after scripts,
@@ -683,8 +686,8 @@ document is read), which the answer stream turns into `trail` events.
   dropped; at most the mode's limit. `tiers` are the mode's stored tiers plus the live tiers
   the queries use; `maxFetches` is the mode's when there are queries, else 0.
 - **Search**: each query on every searcher of its tier at once,
-  `LIVE_BUDGETS[mode][tier].results_per_source` results each (`HYBRID` T3 5, T4 8; `DEEP` T3
-  10, T4 15), at most `SEARCH_CONCURRENCY` (12) at a time, each within `SEARCH_TIMEOUT_SECONDS`
+  `LIVE_BUDGETS[mode][tier].results_per_source` results each (T3 10, T4 15 in both modes, decision
+  0260), at most `SEARCH_CONCURRENCY` (12) at a time, each within `SEARCH_TIMEOUT_SECONDS`
   (30). A failure is recorded; all failing raises `ExternalFailure` (service `live_research`,
   `unavailable`); a query tier with no searcher is `NotConfigured`.
 - **Dedupe and rank**: hits merge by `source_key` and id into `PackedEvidence`; the kept item
@@ -696,7 +699,7 @@ document is read), which the answer stream turns into `trail` events.
   (`foundBy[0]`; `web` dispatches to SearXNG or Brave, which read through the fetcher), until
   `maxFetches` documents or `READ_ATTEMPT_FACTOR` (2) attempts per allowed document, at most
   `READ_CONCURRENCY` (8) at once, each within `DOCUMENT_TIMEOUT_SECONDS` (45). Where the tier's
-  budget has `open_access` (`DEEP` T3), an item with a DOI and no quotes is located with the
+  budget has `open_access` (T3, in both modes since decision 0260), an item with a DOI and no quotes is located with the
   `OpenAccessLocator` while its searcher reads the record (the abstract) at the same time; an open
   copy (PDF, else landing page) is read through the `Fetcher` as `FULL_TEXT`, with the copy's own
   licence (none when the locator gives none, never the record's) and `externalIds.open_access_url`
@@ -711,20 +714,19 @@ document is read), which the answer stream turns into `trail` events.
   Springer Nature full text of `PublisherFullText.read`, with `externalIds.full_text_from` and the
   text-mining licence; a failure is logged as a `FETCH` failure of `publisher_full_text`); without a
   publisher key nothing more is read.
-- **Follow references** (`DEEP`, with a `doi_source`): the same part of the plan's fetches as
-  `DEEP_REFERENCE_RESERVE` (15) is of `DEEP`'s 48 (`policy.reference_reserve`: 15 of 48, 6 of 20,
+- **Follow references** (every mode with a `doi_source`, decision 0260): the same part of the plan's fetches as
+  `DEEP_REFERENCE_RESERVE` (30) is of `DEEP`'s 96 (`policy.reference_reserve`: 30 of 96, 10 of 32, 6 of 20,
   1 of 4, none of 3; decisions 0046 and 0089) wait while the primary items are read; then DOIs cited in
-  documents whose tier `follows_references` (at most `REFERENCES_PER_DOCUMENT` 5 new per document, in text order)
+  documents whose tier `follows_references` (at most `REFERENCES_PER_DOCUMENT` 10 new per document, in text order)
   are fetched as `<doi_source>:<doi>` and opened like any scholarly item, the fetched abstract
   beside an open published copy. A read document the `reference_source` lists (`ReferenceLister.lists`:
-  an OpenAlex work, by its `externalIds.openalex`; decision 0181) then fills the rest of its five from
+  an OpenAlex work, by its `externalIds.openalex`; decision 0181) then fills the rest of its ten from
   its own reference list in one call (`ReferenceLister.references(item, k)`: OpenAlex `works` filtered
   `cited_by:<work>,has_abstract:true`, `sort cited_by_count:desc`, each work's abstract rebuilt as for a
   fetch), the lists sharing what the cited DOIs leave of the reserve in reading order
   (`references.cited_lists`). Followed works are opened like DOI leads, kept once by source key, and
-  a failed list is logged as a `FOLLOW` failure of `openalex` naming the parent. No model is called and
-  no budget grows: only `DEEP` (Expert) follows references, so a Basic or Detailed answer, the ones
-  measured, reads exactly what it read before. They join the
+  a failed list is logged as a `FOLLOW` failure of `openalex` naming the parent. No model is called;
+  every depth follows references within its own fetches (decision 0260). They join the
   evidence after the searched items with `followedFrom` set and the parent's facets.
 
 `LiveSources {searchers (distinct names), fetcher?, locator?, doi_source?, publisher?, reference_source?}`
@@ -780,7 +782,7 @@ evidence[PackedEvidence], documents[SourceDocument], failures[ResearchFailure], 
   as many queries as fit, in order, and counts the rest ("; and 4 more"), or only counts them
   when none fits (decision 0174).
 - `ComposedAnswer {sections[{heading (1-120), sentences[ComposedSentence] (at least one)}],
-  openQuestions[ComposedSentence], followUps[] (at most 5), notEnoughEvidence?}`: either cited
+  openQuestions[ComposedSentence], followUps[] (at most 8), notEnoughEvidence?}`: either cited
   sentences (sections or open questions) or `notEnoughEvidence`, never both, never neither.
 - `ComposedSentence {text (1-600), claimIds[uuid], evidenceIds[], spans[QuotedSpan]}`;
   `QuotedSpan {ref (a cited id), text (20-300)}` is the passage of that source the sentence
@@ -878,7 +880,8 @@ Gemini).
 - **Quotes in another language** (decision 0167): before any regenerate, the failing sentences'
   quotes written in an Indian script are rendered into English in one `TRANSLATE` call
   (`composer/quote_checks.rendered_draft` over `quote_renderings.english_renderings`, the
-  composer's `ModelTranslator`), at most `RENDERED_QUOTES_MAX` (8) per draft; a quote's language
+  composer's `ModelTranslator`; coverage research's composer has one too), every such quote of the
+  draft in batches of the translator's items (decision 0260); a quote's language
   is its script's (`gu` for Gujarati), or for a script two answer languages share (Devanagari,
   Bengali) the language its source id names (`wikipedia:hi:<page>`), else it is not rendered. A
   sentence that passes `sentence_violations(..., renderings=)` is kept, citing the verbatim quote;
@@ -902,8 +905,8 @@ Gemini).
   block. The section prompt asks at every depth, where sources differ, for both readings, each
   citing only its own source (`DIFFERING_SOURCES_RULE`, decision 0120), and the source rules ask
   for every negation, hedge, number word and unit as the quotes give them. At most
-  `ComposeFocus.sentencesMax` sentences (the depth's `section_sentences`: 8, or 16 at
-  Expert, whose prompt adds `EXPERT_SECTION_RULES`; decision 0089) and `SECTION_FOLLOW_UPS_MAX` (2)
+  `ComposeFocus.sentencesMax` sentences (the depth's `section_sentences`: 12 at Basic, 16 at Detailed,
+  24 at Expert, whose prompt adds `EXPERT_SECTION_RULES`; decisions 0089 and 0260) and `SECTION_FOLLOW_UPS_MAX` (2)
   follow-ups are kept; a stage id that was not offered is never chosen (logged). The same checks and the
   one regenerate apply. `ComposedAnswer.stageIds` carries the chosen stages; an answer showing only
   a ladder is an answer.
@@ -997,16 +1000,18 @@ faster.
   paragraph is over `PASSAGE_MAX_CHARS` (1,200), the quote's sentences and their neighbours, one
   before and one after at a time, while the passage stays within it), then the cited documents'
   titles. Field-interview documents give their quotes but no passage or title. At each level, in
-  whole words: naming two of the researched and compared crafts skips the sentence
-  (`SKIP_SEVERAL_CRAFTS`); naming one of them files it there; else naming exactly one other
+  whole words: naming two of the researched and compared crafts files the sentence on their shared
+  family when they share one, else on the shared concepts (decision 0260); naming one of them files it there; else naming exactly one other
   catalogued craft by a name, alias or spelling (`craft_matching.named_craft_ids` over
   `write_back_names.filing_index`: its full name, a name or alias of two words or more once stop
   words are dropped, a native-script alias, or a one-word alias that is neither an ordinary English
   word (`data/english_words.scowl.txt`, SCOWL size 50) nor a word three or more master crafts use in
   their names, so slip casting names no craft and Bidri, Ajrakh and Bandhani still do; decision
   0144) files it
-  there and several skip it; else a place outside India or another culture (`data/places_abroad`)
-  named as where the fact's practice is refuses it (`SKIP_ABROAD`). A place abroad named only as a
+  there and several leave it on the shared concepts; else a place outside India or another culture
+  (`data/places_abroad`) named as where the fact's practice is files it under the craft researched as a
+  comparison (subject concept `COMPARISON` named `Practice abroad: <places>`, shown under Comparisons;
+  decision 0260). A place abroad named only as a
   material's origin (within three words after from, imported, mined, quarried, sourced, brought,
   obtained or procured), as where goods went or were found (after exported, traded, shipped, sold,
   reached, excavated, unearthed, or been, was or were found), or as the present country of a
@@ -1031,13 +1036,14 @@ faster.
   category (type `curation_keys.DISCIPLINE_CONCEPT_TYPES[field]`), which the craft scope of
   decision 0122 reads; in a comparison only when every compared craft shares that category, and
   never when a level named a place abroad that refused nothing: that sentence is held
-  (`HELD_OTHER_PLACE`, naming the place). Any other is held (`HELD_UNNAMED`). A held write-back is filed under the craft researched with
+  (`HELD_OTHER_PLACE`, naming the place). Any other is filed under the craft researched at the
+  review switch's status (decision 0260; the nightly filing report or a reviewer re-files it). A held write-back is filed under the craft researched with
   `heldBecause` set to the reason: it is written hidden (`DRAFT`) for a reviewer whatever the
   review switch (knowledge-writes.md, The research write-back). A sentence resting on field
   interviews alone stays with the craft researched (`researched_craft`). Research for any craft
   reads the same levels by the same naming rules (decision 0188): a fact goes under the one
-  catalogued craft a level names, and nowhere when a level names several or a place abroad as
-  where the practice is; what names neither stays on the shared concepts, since there is no craft
+  catalogued craft a level names, on the shared concepts when a level names several, and as a
+  shared comparison when it names a place abroad as where the practice is; what names neither stays on the shared concepts, since there is no craft
   to hold it for and no family it shares. So a fact whose sentence, quote, passage or title names
   a craft never lands on a shared concept the graph links to other crafts (decision 0179).
   Predicate
@@ -1317,7 +1323,7 @@ research holds at most the pool less two connections and a sign-in always finds 
    another asked field next, a field the question did not ask last; the first rank present splits
    it and the rest start with none (`services/research_ledger.ResearchLedger`, `first_shares`).
    Sections start in rank order; a thin asked field with no reused floor researches `fresh`; a
-   field not asked composes at most half the depth's section sentences. A
+   field not asked composes as many sentences as an asked one (decision 0260). A
    section's first take (`take_section`) is its share plus a fair split, among the sections not
    yet started, of what is left above their shares, so budget an earlier section left reaches the
    later ones and no section takes the share of one still waiting (decision 0123); and up to

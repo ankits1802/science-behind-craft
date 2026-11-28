@@ -8,7 +8,13 @@ from sqlalchemy.sql import Select
 
 from app.models import Claim
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
-from app.retrieval.citation_access import HELD_KEPT, READABLE, reader_citations, reader_fact
+from app.retrieval.citation_access import (
+    HELD_KEPT,
+    READABLE,
+    SHORT_QUOTE_MAX_CHARS,
+    reader_citations,
+    reader_fact,
+)
 
 FACT = uuid.uuid5(uuid.NAMESPACE_URL, "test-citation-access/fact")
 
@@ -37,8 +43,16 @@ def test_every_citation_of_a_source_readers_may_see_is_read_with_whether_its_wor
     )
     assert "acl" not in where
     assert params_with(params, "acl_") == [["PUBLIC"], ["PUBLIC"]]
-    assert params_with(params, "sensitivity_") == ["RESTRICTED"] * 4
+    assert params_with(params, "sensitivity_") == ["RESTRICTED"] * 6
     assert params_with(params, "claimId_") == [[FACT]]
+
+
+def test_a_short_quote_is_readable_by_everyone_unless_its_passage_or_source_is_restricted() -> None:
+    sql, params = compiled(reader_citations([FACT], acls=("PUBLIC",)))
+    readable = sql.split(f" AS {READABLE} FROM ", 1)[0]
+    assert 'char_length("ClaimSource".quote) <= ' in readable
+    assert params_with(params, "char_length_") == [SHORT_QUOTE_MAX_CHARS] == [300]
+    assert '"Chunk".sensitivity = ' in readable and '"Source".sensitivity = ' in readable
 
 
 def test_a_fact_a_reader_sees_is_shown_open_filed_where_readers_look_cited_by_a_source_they_see_and_not_held() -> (

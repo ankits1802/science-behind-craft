@@ -3,7 +3,7 @@ import pytest
 from app.composer.candidates import research_summary
 from app.composer.composer import ModelComposer
 from app.composer.drafts import DraftAnswer, DraftSection, DraftSentence
-from app.composer.quote_checks import RENDERED_QUOTES_MAX, foreign_quotes, quote_language
+from app.composer.quote_checks import foreign_quotes, quote_language
 from app.research.composition import ComposeCandidate, ComposedSentence, ComposeRequest, QuotedSpan
 from app.research.translation import TranslationRequest
 
@@ -80,8 +80,8 @@ def test_a_quote_s_language_is_its_script_s_or_the_edition_its_source_names(
     assert quote_language(ref, text) == language
 
 
-def test_one_draft_renders_at_most_its_bound_of_quotes() -> None:
-    quotes = [f"{HINDI_QUOTE} {'अ' * n}" for n in range(1, RENDERED_QUOTES_MAX + 4)]
+def test_one_draft_renders_every_failing_quote_however_many() -> None:
+    quotes = [f"{HINDI_QUOTE} {'अ' * n}" for n in range(1, 12)]
     failing = [
         DraftSentence(
             "Alum",
@@ -94,4 +94,4 @@ def test_one_draft_renders_at_most_its_bound_of_quotes() -> None:
         for q in quotes
     ]
     draft = DraftAnswer(sections=(DraftSection("Alum", tuple(failing)),), follow_ups=())
-    assert [quote.text for quote in foreign_quotes(draft.failed)] == quotes[:RENDERED_QUOTES_MAX]
+    assert [quote.text for quote in foreign_quotes(draft.failed)] == quotes

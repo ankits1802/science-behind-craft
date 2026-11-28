@@ -290,7 +290,7 @@ a person wrote in that field (decision 0251, `dossier-export.md`, Reviewed secti
 | Target | FULL `CRAFT` or `FAMILY` | FULL `CATEGORY` | THIN (any scope) |
 |---|---|---|---|
 | Sources | 8 or more, 3 or more rated A or B | 12 or more, 5 or more rated A or B | whatever exists |
-| Claims | 40 to 150 | 60 to 250 | 5 to the scope's cap (150, or 250 for a category) |
+| Claims | 40 or more (150 a target, never a ceiling; decision 0260) | 60 or more (250 a target) | 5 or more |
 | Disciplines with 3 or more claims (hypotheses not counted) | `OVERVIEW`, `HISTORY`, `PROCESS`, `MATERIALS` and 2 more | `OVERVIEW`, `HISTORY`, `MATERIALS` and 2 more | no minimum |
 | Places | at least one centre (`PRACTISED` or `HISTORIC_CENTRE`), each Indian centre with its district; a `FAMILY` centre may be a `STATE` or `REGION` | at least one centre, at the level each source gives (`STATE` or `REGION` need no district) | as found |
 | Process | at least one stage | no minimum (stages belong to crafts) | as found |

@@ -153,7 +153,7 @@ async def test_stored_claims_that_compose_nothing_send_the_section_to_live_resea
     found = events(await streamed(asked(), pipeline(research=research, compose_model=model, pieces=held)))
     first, fresh = research.requests
     assert (first.fresh, fresh.fresh) == (False, True)
-    assert (fresh.share.queries, fresh.share.fetches) == (4, 10)
+    assert (fresh.share.queries, fresh.share.fetches) == (12, 32)
     states = [payload["state"] for name, payload in found if name == "section_state"]
     assert states == ["WRITING", "CHECKING", "RESEARCHING", "WRITING", "CHECKING"]
     (block,) = [payload["block"] for name, payload in found if name == "block"]
@@ -170,7 +170,8 @@ async def test_each_section_researches_its_own_field_within_a_share_of_the_depth
         asked("BASIC"), pipeline(research=research, understand_model=disciplines, compose_model=model)
     )
     shares = {r.focus: (r.share.queries, r.share.native_queries, r.share.fetches) for r in research.requests}
-    assert shares == {"CHEMISTRY": (1, 0, 2), "HISTORY": (1, 0, 2), "CLIMATE": (0, 0, 1)}
+    assert shares["CHEMISTRY"] == (2, 0, 6)
+    assert all(shares[field][:2] == (2, 0) and shares[field][2] >= 5 for field in ("HISTORY", "CLIMATE"))
     assert {request.seats for request in research.requests} == {("CHEMIST", "HISTORIAN")}
 
 

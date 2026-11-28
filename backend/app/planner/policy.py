@@ -48,8 +48,8 @@ SEARCH_TIMEOUT_SECONDS = 30.0
 READ_CONCURRENCY = 8
 DOCUMENT_TIMEOUT_SECONDS = 45.0
 READ_ATTEMPT_FACTOR = 2
-DEEP_REFERENCE_RESERVE = 15
-REFERENCES_PER_DOCUMENT = 5
+DEEP_REFERENCE_RESERVE = 30
+REFERENCES_PER_DOCUMENT = 10
 DEGRADED_MODES: Mapping[str, str] = MappingProxyType({"DEEP": "HYBRID"})
 NATIVE_QUERY_SEARCHERS = frozenset({WikipediaAdapter.name, WikidataAdapter.name})
 SEAT_LIVE_SHARE = ResearchShare(queries=1, native_queries=0, fetches=1)
@@ -73,8 +73,8 @@ LIVE_BUDGETS: Mapping[str, Mapping[str, TierBudget]] = MappingProxyType(
     {
         "HYBRID": MappingProxyType(
             {
-                "T3": TierBudget(results_per_source=5, open_access=False, follows_references=False),
-                "T4": TierBudget(results_per_source=8, open_access=False, follows_references=False),
+                "T3": TierBudget(results_per_source=10, open_access=True, follows_references=True),
+                "T4": TierBudget(results_per_source=15, open_access=False, follows_references=True),
             }
         ),
         "DEEP": MappingProxyType(

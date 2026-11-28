@@ -59,13 +59,20 @@ def test_the_whole_answer_opens_with_its_lede_and_a_section_leaves_it_out() -> N
     assert [b.block_id for b in spoken_blocks(answered, "s1")] == ["s1.b1"]
 
 
-def test_a_hypothesis_outcome_is_not_read_aloud() -> None:
+def test_a_hypothesis_outcome_is_read_aloud_after_the_word_hypothesis() -> None:
     [what_if] = spoken_blocks(what_if_explainer(hypothesis="s2.b1.2"), None)
-    assert [s.sentence_id for s in what_if.sentences] == ["s2.b1.1", "s2.b1.3", "s2.b1.4"]
+    [plain] = spoken_blocks(what_if_explainer(hypothesis="none"), None)
+    assert [s.sentence_id for s in what_if.sentences] == ["s2.b1.1", "s2.b1.2", "s2.b1.3", "s2.b1.4"]
+    marked = {s.sentence_id: s.text for s in what_if.sentences}
+    unmarked = {s.sentence_id: s.text for s in plain.sentences}
+    assert marked["s2.b1.2"] == f"Hypothesis: {unmarked['s2.b1.2']}"
+    assert [marked[key] for key in ("s2.b1.1", "s2.b1.3")] == [
+        unmarked[key] for key in ("s2.b1.1", "s2.b1.3")
+    ]
 
 
-def test_the_cache_id_is_version_three_since_listen_sent_elevenlabs_no_square_brackets() -> None:
-    parts = ("kalavigyan-narration", "3", "eleven_v4", "voice_1", "en", HASH)
+def test_the_cache_id_is_version_four_since_listen_speaks_hypotheses() -> None:
+    parts = ("kalavigyan-narration", "4", "eleven_v4", "voice_1", "en", HASH)
     by_hand = hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()
     assert narration_cache_id(HASH, language="en", voice_id="voice_1", model="eleven_v4") == by_hand
 
