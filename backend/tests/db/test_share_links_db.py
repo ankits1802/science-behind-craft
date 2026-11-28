@@ -260,7 +260,7 @@ async def test_withdrawing_an_owner_s_links_ends_answers_and_lessons_and_is_audi
     assert detail == {"cause": "users.deleted", "answers": 1, "lessons": 1}
 
 
-async def test_a_builder_who_may_no_longer_build_lessons_stops_sharing_them_and_keeps_answers(
+async def test_a_builder_moved_to_another_role_keeps_sharing_lessons_every_role_builds(
     db: Seeded,
 ) -> None:
     professor, explainer, token = await shared_version(db)
@@ -271,7 +271,7 @@ async def test_a_builder_who_may_no_longer_build_lessons_stops_sharing_them_and_
     await apply_role_change(db.session, professor, "RESEARCHER", objects=None)
     professor.role = "RESEARCHER"
     await db.session.commit()
-    assert await shared_lesson(db.session, lesson) is None
+    assert await shared_lesson(db.session, lesson) is not None
     assert await shared_answer(db.session, token) is not None
 
 
