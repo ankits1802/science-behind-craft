@@ -226,12 +226,15 @@ async def test_a_review_connection_almost_a_year_old_still_only_stages_and_a_per
     assert (await statuses(session))[AGENT_WAITING] == "APPROVED"
 
 
-async def test_only_an_admin_stages_or_confirms_and_a_discarded_batch_is_closed(
+async def test_a_reviewer_stages_a_professor_confirms_only_their_own_and_a_discarded_batch_is_closed(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
     with pytest.raises(NotYourQueue):
-        await stage_decisions(session, asked()[:1], await caller_of(session, people.professor), now=NOW)
+        await stage_decisions(session, asked()[:1], await caller_of(session, people.researcher), now=NOW)
+    own = await stage_decisions(session, asked()[:1], await caller_of(session, people.professor), now=NOW)
+    assert own.batch is not None and own.batch.proposerId == people.professor.id
+    await discard_batch(session, own.batch.id, people.professor, now=NOW)
     staged = await stage_decisions(session, asked()[:1], await caller_of(session, people.admin), now=NOW)
     assert staged.batch is not None
     chosen = StagedConfirmation(items=[ConfirmedItem(id=staged.items[0].id, action="approve", reason=WHY)])

@@ -105,7 +105,7 @@ async def test_connected_apps_lists_only_connections_the_server_still_serves(ses
     user.role = "STUDENT"
     await session.flush()
     [demoted] = await oauth_connections.connections(session, user, now=NOW)
-    assert demoted.scopes == ["read"]
+    assert demoted.scopes == ["read", "contribute"]
     user.tokenVersion += 1
     await session.flush()
     assert await oauth_connections.connections(session, user, now=NOW) == []

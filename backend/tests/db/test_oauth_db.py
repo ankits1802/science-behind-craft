@@ -285,7 +285,7 @@ async def test_a_demoted_account_keeps_only_the_scopes_its_role_still_holds(sess
     user.role = "STUDENT"
     await session.flush()
     caller = await oauth_bearer.caller_for(session, reply.access_token, resource=RESOURCE, now=NOW)
-    assert caller.scopes == frozenset({"read"})
+    assert caller.scopes == frozenset({"read", "contribute"})
 
 
 async def test_revoking_a_refresh_token_ends_the_connection_and_an_access_token_only_itself(
@@ -353,7 +353,7 @@ async def test_untrusted_requests_stop_and_other_faults_return_to_the_app(sessio
     query = parse_qs(urlsplit(wrong.redirect_to).query)
     assert (query["error"], query["state"]) == (["unsupported_response_type"], ["xyz"])
     with pytest.raises(InvalidInput):
-        await approved(session, user, client_id)
+        await approved(session, user, client_id, ("read", "review"))
 
 
 async def test_each_tool_call_is_audited_per_connection_with_no_arguments_kept(session: AsyncSession) -> None:
