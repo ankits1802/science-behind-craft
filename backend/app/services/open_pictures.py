@@ -11,6 +11,7 @@ from urllib.parse import unquote, urlsplit
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.config import get_settings
 from app.core.errors import ExternalFailure, InvalidInput
 from app.models import Craft, ImageContribution, OpenPicture, User
 from app.research.craft_contributed import contributed_key
@@ -30,6 +31,7 @@ from app.research.open_pictures import (
 )
 from app.research.page_layout import picture_label
 from app.research.upload_links import SlotCraft
+from app.sources.images.museums import MuseumKeys
 from app.sources.images.open_picture_pages import open_picture_pages
 
 from . import image_contributions as images
@@ -133,8 +135,10 @@ class _Placing:
 
 @asynccontextmanager
 async def open_picture_reader() -> AsyncIterator[PicturePages]:
+    settings = get_settings()
+    keys = MuseumKeys(smithsonian=settings.smithsonian_api_key, europeana=settings.europeana_api_key)
     async with live_source_client() as client:
-        yield open_picture_pages(client)
+        yield open_picture_pages(client, keys=keys)
 
 
 async def place_open_pictures(

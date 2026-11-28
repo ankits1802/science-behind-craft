@@ -16,7 +16,7 @@ from app.research.untrusted import untrusted_block
 from app.science.mechanisms import section_concepts, simulation_reaction
 from app.services.answer_events import CitedClaims
 from app.services.builder_interface import BuildAsk
-from app.services.simulation_grounding import AnswerConcepts, explainer_limit
+from app.services.simulation_grounding import AnswerConcepts
 
 from ..contracts.golden import golden_json
 from ..matter.fixtures import PA_CLAIM, RED_CLAIM, chemistry_ask, matter, view
@@ -233,21 +233,21 @@ async def test_one_answer_explains_a_concept_once_and_never_also_pictures_it() -
     assert second.blocks == () and pictures.asked == [] and len(explainer.calls) == 1
 
 
-async def test_past_the_answer_s_limit_a_concept_is_pictured_instead_and_asks_no_model() -> None:
+async def test_a_basic_answer_explains_a_further_concept_after_three_others() -> None:
     answer = uuid.UUID(int=10)
     explainer = DraftModel([mechanism_draft()])
     pictures = PictureSearches(found={f"reaction:{IRON_REACTION}": concept_picture("x", IRON_CLAIM)})
     shared = builder(DraftModel([]), matter=matter(), explainer=explainer, pictures=pictures)
-    shared._answers[answer] = AnswerConcepts(0)
-    built = await shared.build(iron_ask(answer_id=answer))
-    assert [b.kind for b in built.blocks] == ["images"]
-    assert explainer.calls == []
+    shared._answers[answer] = AnswerConcepts()
+    assert all(shared._answers[answer].take(key) for key in ("reaction:a", "reaction:b", "reaction:c"))
+    built = await shared.build(iron_ask(answer_id=answer, depth="BASIC"))
+    assert [b.kind for b in built.blocks] == ["simulation"]
+    assert len(explainer.calls) == 1 and pictures.asked == []
 
 
-def test_each_depth_allows_its_own_number_of_explainers() -> None:
-    assert [explainer_limit(d) for d in ("BASIC", "DETAILED", "EXPERT", None)] == [1, 2, 3, 3]
-    answer = AnswerConcepts(2)
-    assert [answer.take(k) for k in ("a", "a", "b", "c")] == [True, False, True, False]
+def test_an_answer_explains_every_concept_once_whatever_its_depth() -> None:
+    answer = AnswerConcepts()
+    assert [answer.take(k) for k in ("a", "a", "b", "c", "d")] == [True, False, True, True, True]
     answer.give_back("b")
     assert (answer.picture("b"), answer.picture("b"), answer.take("b"), answer.picture("a")) == (
         True,

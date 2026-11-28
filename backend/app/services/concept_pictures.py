@@ -10,11 +10,10 @@ from app.science.mechanisms import Concept
 from .builder_interface import BuildAsk
 from .simulation_grounding import AnswerConcepts
 
-__all__ = ["CONCEPT_PICTURES_PER_SECTION", "CONCEPT_PICTURE_SECONDS", "ConceptPictures", "PictureSearch"]
+__all__ = ["CONCEPT_PICTURE_SECONDS", "ConceptPictures", "PictureSearch"]
 
 logger = logging.getLogger(__name__)
 
-CONCEPT_PICTURES_PER_SECTION = 3
 CONCEPT_PICTURE_SECONDS = 8.0
 
 PictureSearch = Callable[[BuildAsk, Concept, str], Awaitable[ImagesBlock | None]]
@@ -27,12 +26,7 @@ class ConceptPictures:
     async def found(
         self, ask: BuildAsk, concepts: Sequence[Concept], answer: AnswerConcepts
     ) -> list[ImagesBlock]:
-        wanted: list[Concept] = []
-        for concept in concepts:
-            if len(wanted) == CONCEPT_PICTURES_PER_SECTION:
-                break
-            if concept.shown_claim_ids and answer.picture(concept.key):
-                wanted.append(concept)
+        wanted = [concept for concept in concepts if concept.shown_claim_ids and answer.picture(concept.key)]
         searched = await asyncio.gather(
             *(
                 self._bounded(ask, concept, f"{ask.section.id}.concept{n}")

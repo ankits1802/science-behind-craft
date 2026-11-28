@@ -193,7 +193,7 @@ def test_write_rivers_writes_reaches_topologies_and_their_hashes(tmp_path):
     manifest = write_rivers(reaches, hits, tmp_path, retrieved_at=dt.datetime(2026, 11, 17, tzinfo=dt.UTC))
     assert (tmp_path / REACHES_FILE).is_file()
     assert json.loads((tmp_path / BASINS_FILE).read_text(encoding="utf-8")) == manifest
-    assert manifest["uplandMinSkm"] == 100
+    assert manifest["uplandMinSkm"] == 0
     assert manifest["reaches"] == 4
     assert manifest["reachDistricts"] == 2
     assert pd.read_parquet(tmp_path / REACH_DISTRICTS_FILE).values.tolist() == [[BEND, 449, 0.5], [MOUTH, 449, 0.0]]
@@ -243,10 +243,10 @@ def test_the_placeholder_basin_reproduces_the_shared_river_golden():
     assert lines[PLACEHOLDER_OUTLET][-1] == (99_999, 0)
 
 
-def test_read_reaches_keeps_only_reaches_of_the_threshold_from_the_zipped_shapefile(tmp_path):
+def test_read_reaches_keeps_every_reach_of_the_zipped_shapefile_small_streams_included(tmp_path):
     source = network(
-        reach(SOURCE, BEND, MOUTH, [(69.0, 23.6), (69.1, 23.5)], upland=99.9),
-        reach(BEND, MOUTH, MOUTH, [(69.1, 23.5), (69.1, 23.4)], upland=100.0),
+        reach(SOURCE, BEND, MOUTH, [(69.0, 23.6), (69.1, 23.5)], upland=12.0),
+        reach(BEND, MOUTH, MOUTH, [(69.1, 23.5), (69.1, 23.4)], upland=99.9),
         reach(MOUTH, 0, MOUTH, [(69.1, 23.4), (69.2, 23.1)], upland=520.0),
     ).rename(columns={v: k for k, v in rivers.SOURCE_FIELDS.items()})
     source["ORD_FLOW"] = 6
@@ -259,7 +259,8 @@ def test_read_reaches_keeps_only_reaches_of_the_threshold_from_the_zipped_shapef
             handle.write(part, f"{folder.name}/{part.name}")
     reaches = rivers.read_reaches(archive)
     assert list(reaches.columns) == rivers.REACH_COLUMNS
-    assert reaches["hyrivId"].tolist() == [BEND, MOUTH]
+    assert reaches["hyrivId"].tolist() == [SOURCE, BEND, MOUTH]
+    assert reaches.loc[reaches["hyrivId"] == SOURCE, "uplandSkm"].tolist() == [12.0]
     assert reaches.crs.to_epsg() == 4326
     assert network_problems(reaches) == []
 
