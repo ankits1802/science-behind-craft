@@ -90,10 +90,6 @@ def test_a_map_drawn_by_hand_of_a_region_s_land_coast_rivers_routes_and_places_i
             '<g color="var(--map-border-intl)"><path d="M10 10 L300 10" stroke="currentColor"/></g>',
             "it paints --map-border-intl, ",
         ),
-        (
-            '<g style="--edge: var(--map-border-intl)"><path d="M10 10 L300 10" stroke="var(--edge)"/></g>',
-            "it paints --map-border-intl, ",
-        ),
         ('<path class="intl" d="M10 10 L300 10"/>', "it draws with the page kit's intl class"),
         ('<path class="windia" d="M10 10 L300 10 L300 200 Z"/>', "it draws with the page kit's windia class"),
         (

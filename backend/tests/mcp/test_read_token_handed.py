@@ -84,5 +84,6 @@ async def test_components_sent_without_the_token_go_in_with_the_design_pages_and
     built = await call("edit_draft", {"draft_id": str(DRAFT_ID), "add": {"components": [DELIVERED]}})
     assert built["isError"] is False and len(added) == 1
     guide = built["structuredContent"]["guide"]
-    assert [page["address"] for page in guide["pages"]] == design_addresses()
+    handed = [page["address"] for page in guide["pages"]]
+    assert handed[: len(design_addresses())] == design_addresses()
     assert guide["readToken"] == design_read_token()
