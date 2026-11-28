@@ -13,6 +13,7 @@ Date: 2026-11-19. Status: accepted. Overrides the craft page renderer (decisions
 | What it supersedes in part | [0071 The craft page reads as a curated reference](0071-craft-page-rebuild.md): its renderer, for Kutch Ajrakh only, until 2026-11-20 |
 | What it supersedes in part | [0095 The craft page becomes a monograph in chapters, public to read, built without a question](0095-craft-page-chapters.md): its renderer, for Kutch Ajrakh only, until 2026-11-20 |
 | What it supersedes in part | [0098 How the craft page chapters were built: the readings taken where the contract was open](0098-craft-page-chapters-build.md): its renderer, for Kutch Ajrakh only, until 2026-11-20 |
+| What amended it | [0257 A craft's built page serves itself at its address, reviews itself against Kutch Ajrakh and merges itself](0257-a-craft-s-built-page-serves-itself-reviews-itself-and-merges-itself.md): any craft's built page served as built, by its folder rather than a `CRAFT_MONOGRAPHS` entry; Kutch Ajrakh's file stays the parity reference |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
