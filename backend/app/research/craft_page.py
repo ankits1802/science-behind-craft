@@ -9,7 +9,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from app.models.enums import COVERAGE_CLASSES, GI_STATUSES, PLACE_ROLES
 
-from .base import ContractModel
+from .base import ContractModel, absent
 from .blocks import ExplainerSentence
 from .citations import Citation
 from .craft_chapters import Chapter
@@ -88,6 +88,7 @@ class PageCraft(CraftRef):
     gi_status: Literal[*GI_STATUSES] | None
     state_of_practice: list[str]
     state_of_origin: list[str]
+    register_description: str | None = Field(default=None, min_length=1, exclude_if=absent)
 
 
 class SearchedFor(ContractModel):

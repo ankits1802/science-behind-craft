@@ -99,3 +99,13 @@ test("Show all reads every later page in order and refuses a list that does not 
   const stuck = page("quotes", { quotes: voices(1) }, 4, "25");
   await expect(restOfList("25", async () => stuck, quotesOf)).rejects.toThrow("does not move past cursor 25");
 });
+
+test("a testimony quote plays its recording only when the server gives its consented path", () => {
+  const path = "/api/field-voices/testimony/6f1c2a4e-8d3b-4c5a-9e7f-0a1b2c3d4e5f/audio";
+  const played = drawn({ quotes: page("quotes", { quotes: [{ ...TESTIMONY, audioPath: path }] }, 1), images: NO_PHOTOS });
+  expect(count(played, "field-voice-audio")).toBe(1);
+  expect(played).toContain(`src="${path}"`);
+  expect(played).toContain("Hear it in the speaker&#x27;s own voice");
+  const silent = drawn({ quotes: page("quotes", { quotes: [TESTIMONY, VOICE] }, 2), images: NO_PHOTOS });
+  expect(count(silent, "field-voice-audio")).toBe(0);
+});

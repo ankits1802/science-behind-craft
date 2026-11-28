@@ -12,6 +12,7 @@ from app.research.craft_page import CraftPage, PageClaim
 from app.research.explainer import Block
 
 from .document_components_parts import HYPOTHESIS, StructureText, hypothesis_texts, part_texts
+from .document_learning import NO_LEARNING, PageLearning
 
 __all__ = [
     "BLOCK_SEGMENT",
@@ -43,6 +44,9 @@ DRAWN_BLOCK_KINDS = frozenset(
         "mordant_bath",
         "lost_wax",
         "firing",
+        "expert_view",
+        "quiz",
+        "compare",
     }
 )
 LEADING_PARTS = frozenset({"key_facts"})
@@ -121,11 +125,13 @@ def block_label(slug: str, block_id: str) -> str:
     return "/".join((slug.lower(), BLOCK_SEGMENT, LABEL_WORD.sub("-", block_id.lower()).strip("-")))
 
 
-def document_structure(page: CraftPage, known: Mapping[str, SourceRef] | None = None) -> DocumentStructure:
+def document_structure(
+    page: CraftPage, known: Mapping[str, SourceRef] | None = None, learning: PageLearning = NO_LEARNING
+) -> DocumentStructure:
     leading: dict[str, list[StructureItem]] = {}
     trailing: dict[str, list[StructureItem]] = {}
     taken: set[str] = set()
-    sources = {**(known or {}), **{source.id: _ref(source) for source in page.sources}}
+    sources = {**learning.sources, **(known or {}), **{source.id: _ref(source) for source in page.sources}}
     fields = {claim.id: claim.discipline for claim in page.claims}
     for chapter in page.chapters:
         for item in chapter.items:
@@ -138,6 +144,11 @@ def document_structure(page: CraftPage, known: Mapping[str, SourceRef] | None = 
             found = _block(page, chapter, item, sources, taken)
             if found is not None:
                 trailing.setdefault(chapter.key, []).append(found)
+    for key, block in learning.blocks:
+        title = next((chapter.title for chapter in page.chapters if chapter.key == key), key)
+        learned = _structure_block(page, block, (None, f"{title}: {page.craft.name}"), sources, taken)
+        if learned is not None:
+            trailing.setdefault(key, []).append(learned)
     shown = DocumentStructure(trailing={key: tuple(items) for key, items in trailing.items()}).claim_ids()
     held = hypothesis_texts([c for c in page.claims if c.level == HYPOTHESIS and c.id not in shown], taken)
     if held:
@@ -158,17 +169,29 @@ def _block(
     taken: set[str],
 ) -> StructureBlock | None:
     block = item.block
-    if block is None or block.kind not in DRAWN_BLOCK_KINDS:
+    if block is None:
+        return None
+    title = item.figure.title if item.figure is not None else f"{chapter.title}: {page.craft.name}"
+    return _structure_block(page, block, (item.figure, title), sources, taken)
+
+
+def _structure_block(
+    page: CraftPage,
+    block: Block,
+    head: tuple[FigureHead | None, str],
+    sources: Mapping[str, SourceRef],
+    taken: set[str],
+) -> StructureBlock | None:
+    if block.kind not in DRAWN_BLOCK_KINDS:
         return None
     source_ids, claims = block_citations(block)
     if any(source not in sources for source in source_ids):
         return None
-    label = _unique(block_label(page.craft.slug, block.id), taken)
-    title = item.figure.title if item.figure is not None else f"{chapter.title}: {page.craft.name}"
+    figure, title = head
     return StructureBlock(
-        label=label,
+        label=_unique(block_label(page.craft.slug, block.id), taken),
         block=block,
-        figure=item.figure,
+        figure=figure,
         title=title,
         description=f"{title}, drawn from the cited records of {page.craft.name}.",
         source_ids=source_ids,

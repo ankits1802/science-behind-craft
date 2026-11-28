@@ -125,6 +125,7 @@ def page_craft(craft: Craft, names: tuple[str | None, str | None]) -> PageCraft:
         gi_status=craft.giStatus,
         state_of_practice=list(craft.stateOfPractice or []),
         state_of_origin=list(craft.stateOfOrigin or []),
+        register_description=(craft.description or "").strip() or None,
     )
 
 

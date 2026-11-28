@@ -2140,7 +2140,7 @@
       "items": {
         "$ref": "#/$defs/Picture"
       },
-      "maxItems": 16,
+      "maxItems": 150,
       "title": "Pictures",
       "type": "array"
     },

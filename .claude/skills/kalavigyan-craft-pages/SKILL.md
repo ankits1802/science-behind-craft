@@ -121,7 +121,7 @@ A finished craft page has:
 
 | Part | Ajrakh | Bar for every craft |
 |---|---|---|
-| Pictures | 10, all placed | 8 or more where open-licence pictures exist, at most 16, every one placed |
+| Pictures | 10, all placed | 8 or more where open-licence pictures exist, every good one up to 150, every one placed |
 | Masthead | 1, with focal box | exactly 1 `MASTHEAD`, with `focal` and `width`/`height` |
 | Chapters with pictures | glance, made, chem, why, history, people | 4 or more; an `OPENER` per chapter where a fitting picture exists |
 | Stage pictures | `STAGE` placements on key stages | the stages a reader would want to see |

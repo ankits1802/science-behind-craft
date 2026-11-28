@@ -8,12 +8,12 @@ from pydantic import ValidationError
 
 from app.core.errors import ExternalFailure
 from app.research.blocks_matter import MaterialCardBlock
+from app.science.records import CompoundRecord
 from app.services import craft_matter as craft_matter_module, matter_builders
 from app.services.block_builders import BLOCK_BUILDERS, BlockBuilders
 from app.services.builder_interface import BuilderTools
 from app.services.matter_builders import (
-    MOLECULE_CANDIDATES_MAX,
-    MOLECULES_PER_SECTION,
+    LinkedCompound,
     MaterialCardBuilder,
     MoleculeBuilder,
     ReactionPlayerBuilder,
@@ -260,8 +260,40 @@ async def test_a_chemistry_section_also_draws_the_compounds_of_the_reactions_it_
     assert (await drawing(EveryConformer()).build(history)).blocks == ()
 
 
-def test_a_section_draws_at_most_three_molecules() -> None:
-    assert (MOLECULES_PER_SECTION, MOLECULE_CANDIDATES_MAX) == (3, 6)
+async def test_a_section_draws_every_compound_it_names_with_a_conformer_however_many(
+    stored: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stored["matter"] = matter(alum_linked=True)
+    named = [
+        LinkedCompound(
+            CompoundRecord(uuid.UUID(int=900 + n), f"Compound {n}", None, 1000 + n), 1000 + n, ALIZARIN_RECORD
+        )
+        for n in range(1, 8)
+    ]
+    monkeypatch.setattr(matter_builders, "molecule_candidates", lambda found, blocks: named)
+    drawn = (await drawing(EveryConformer()).build(chemistry_ask(discipline="HISTORY"))).blocks
+    assert [block.pubchem_cid for block in drawn] == [1001, 1002, 1003, 1004, 1005, 1006, 1007]
+
+
+async def test_a_named_compound_without_a_conformer_is_still_left_out(
+    stored: dict[str, Any], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    stored["matter"] = matter(alum_linked=True)
+
+    class SomeConformers(EveryConformer):
+        async def conformer(self, cid: int) -> str | None:
+            self.asked.append(cid)
+            return SDF_TEXT if cid % 2 else None
+
+    named = [
+        LinkedCompound(
+            CompoundRecord(uuid.UUID(int=900 + n), f"Compound {n}", None, 1000 + n), 1000 + n, ALIZARIN_RECORD
+        )
+        for n in range(1, 6)
+    ]
+    monkeypatch.setattr(matter_builders, "molecule_candidates", lambda found, blocks: named)
+    drawn = (await drawing(SomeConformers()).build(chemistry_ask(discipline="HISTORY"))).blocks
+    assert [block.pubchem_cid for block in drawn] == [1001, 1003, 1005]
 
 
 def test_a_card_cites_a_compound_record_only_with_its_pubchem_id() -> None:

@@ -10,7 +10,7 @@ from pydantic import AwareDatetime, Field, model_validator
 
 from app.models.enums import ENGLISH_SOURCES
 
-from .base import ContractModel, HttpsUrl
+from .base import ContractModel, HttpsUrl, absent
 from .crafts import CraftRef
 from .voices import VoiceQuote
 
@@ -99,6 +99,7 @@ class PageVoice(VoiceQuote):
     stage: VoiceStage | None = None
     citation: Line = Field(min_length=1, max_length=600)
     recording_id: uuid.UUID | None = None
+    audio_path: str | None = Field(default=None, min_length=1, exclude_if=absent)
 
 
 class PhotoGroup(ContractModel):

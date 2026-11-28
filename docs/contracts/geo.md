@@ -164,7 +164,7 @@ district reads nothing and needs no key.
 
 ## River lines (decisions 0043 and 0153)
 
-`python -m geo_etl rivers --out out/rivers` (the `riverlines` dataset of `geo-etl.yml`) reads every HydroRIVERS v1.0 Asia reach with `UPLAND_SKM >= 100` (`geo_etl/rivers.LINE_UPLAND_MIN_SKM`), keeps the whole basin of every reach that crosses a district polygon, checks the network (`network_problems`) and writes nothing when it finds a problem. It intersects every kept reach, on its full line, with the district shapes (`geo_etl/river_districts.reach_districts`; the same `district-shapes.json` the backend seeds `AdminDistrict` from): a reach enters a district at the smallest fraction of its length, from its upstream end, at which a point or line of the intersection starts, rounded to four decimals (`ENTRY_DECIMALS`). It writes, in `out/rivers/`:
+`python -m geo_etl rivers --out out/rivers` (the `riverlines` dataset of `geo-etl.yml`) reads every HydroRIVERS v1.0 Asia reach (`UPLAND_SKM >= 0`, `geo_etl/rivers.LINE_UPLAND_MIN_SKM`, so the release's own floor of 10 km² or 0.1 m³/s; 100 km² before decision 0261), keeps the whole basin of every reach that crosses a district polygon, checks the network (`network_problems`) and writes nothing when it finds a problem. It intersects every kept reach, on its full line, with the district shapes (`geo_etl/river_districts.reach_districts`; the same `district-shapes.json` the backend seeds `AdminDistrict` from): a reach enters a district at the smallest fraction of its length, from its upstream end, at which a point or line of the intersection starts, rounded to four decimals (`ENTRY_DECIMALS`). It writes, in `out/rivers/`:
 
 | File | Content |
 |---|---|

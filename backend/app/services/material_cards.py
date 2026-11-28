@@ -21,7 +21,6 @@ from .craft_matter import CraftMatter, GlossaryTerm, MaterialRows, first_naming,
 
 __all__ = [
     "CARD_STATEMENTS_MAX",
-    "MATERIAL_CARDS_MAX",
     "CardOffer",
     "card_offers",
     "material_card",
@@ -31,7 +30,6 @@ __all__ = [
 
 logger = logging.getLogger(__name__)
 
-MATERIAL_CARDS_MAX = 3
 CARD_STATEMENTS_MAX = 10
 
 
@@ -67,8 +65,6 @@ def card_offers(matter: CraftMatter, blocks: Sequence[Block], cited: CitedClaims
         claims = _offered_claims(material, matter, cited, shown=shown)
         if claims:
             offers.append(CardOffer(ref, material, {f"{ref}.c{n}": c for n, c in enumerate(claims, 1)}))
-        if len(offers) == MATERIAL_CARDS_MAX:
-            break
     return offers
 
 

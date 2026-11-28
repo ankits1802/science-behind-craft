@@ -1,8 +1,8 @@
 # Image contributions
 
 Pictures that readers with the right to propose knowledge give to a craft: photographs, drawings
-and AI-made illustrations, and open-licence pictures from Wikimedia Commons, Openverse or Flickr
-that a contributor's agent gives by their page (decision 0192). Each is declared or has its licence
+and AI-made illustrations, and open-licence pictures from Wikimedia Commons, Openverse, Flickr or a
+museum's open-access collection that a contributor's agent gives by their page (decisions 0192 and 0261). Each is declared or has its licence
 read by the server, checked on our side, screened, stored privately, and shared on approval. A Professor's, Admin's or Master Admin's picture is approved at once when the
 screen clears it; anyone else's, and every picture the screen flags or could not look at, waits for an Admin.
 Engineers, reviewers and a contributor's agent (over MCP) read it before a picture is given or decided.
@@ -43,7 +43,7 @@ A reviewer never decides their own picture.
 |---|---|---|
 | `POST ""` | `ImageDeclaration` | 201 `ImageContributionView`, status `AWAITING_FILE` |
 | `POST /batch` | `ImageBatch` | 201 `ImageContributionView[]`, each `AWAITING_FILE`, under one `PictureDeclaration` (channel `WEB`) |
-| `PUT /{id}/file` | the picture's bytes (any accepted format, at most 10 MB) | `ImageContributionView`, `PENDING` or `APPROVED` |
+| `PUT /{id}/file` | the picture's bytes (any accepted format, at most 50 MB) | `ImageContributionView`, `PENDING` or `APPROVED` |
 | `GET /mine` | none | `ImageContributionView[]`, newest first, at most 100 |
 | `POST /{id}/withdraw` | none | `ImageContributionView`, `WITHDRAWN`, only while the picture waits for its file or for review; an approved picture stays (409): consent cannot be revoked |
 | `GET /review?state=PENDING` | none | `ImageQueue {status, items[]}`, oldest first, at most 100 |
@@ -55,7 +55,7 @@ routes under `/review/{id}/` retired with decision 0145.
 
 Refusals: 404 for a contribution that is not the caller's (or does not exist), 409 for a state
 that does not allow the step (a second file, a decided picture, a repeat of a picture KalaVigyan
-holds, one's own picture), 413 over 10 MB, 422 for a declaration or file that fails its checks,
+holds, one's own picture), 413 over 50 MB, 422 for a declaration or file that fails its checks,
 503 when the media bucket is not configured.
 
 ## `ImageDeclaration`
@@ -83,7 +83,8 @@ Cheap first; the vision call is the last step and runs only for a picture that p
    are; a GIF keeps its first frame as a PNG; HEIC, HEIF, TIFF and BMP are turned upright and made
    WebP (quality 90, colour profile kept); an SVG is cleaned (`image_intake_svg.py`). Anything else
    is refused.
-2. **Size**: at most 10 MB received and stored; 320 to 8,192 pixels a side; at most 40 million
+2. **Size**: at most 50 MB received and stored (10 MB before decision 0261; the web's own forms still
+   offer 10 MB, the upload slot, a link and an MCP file 50 MB); 320 to 8,192 pixels a side; at most 40 million
    pixels and 128 MB decoded, refused from the header before decoding (`image_intake_pixels.py`,
    Pillow with pillow-heif, decoded in a worker thread, two at a time). An SVG is at most 2 MB and
    its size comes from its `viewBox` or its width and height.
@@ -118,7 +119,11 @@ a `CLEAR` picture of a Professor or above is approved at once.
 `give_pictures` takes a picture by its page (`page_url`): a Wikimedia Commons file page
 (`commons.wikimedia.org/wiki/File:...`, the mobile host, `w/index.php?title=File:...` or the upload
 address), an Openverse image (`openverse.org/image/<id>`, with or without a language, or its API
-record) or a Flickr photo (`flickr.com/photos/<owner>/<id>` or `flic.kr/p/<code>`), with its facts
+record), a Flickr photo (`flickr.com/photos/<owner>/<id>` or `flic.kr/p/<code>`) or a museum object's
+open-access page (decision 0261, `research/museum_links.py`: The Met `metmuseum.org/art/collection/search/<id>`,
+the Cleveland Museum of Art `clevelandart.org/art/<accession>`, the Smithsonian `si.edu/object/<id>` or
+`collections.si.edu/search/detail/edanmdm:<id>`, Europeana `europeana.eu/item/<dataset>/<id>`, the
+Rijksmuseum `rijksmuseum.nl/en/collection/<object number>` or `id.rijksmuseum.nl/<id>`), with its facts
 (`claim_ids`, at least one), its caption written from them, its alt text and its place: `slot`
 `MASTHEAD` or `RECORD`, a `stage_id`, a `material_id`, a `task_key`, or none, when its facts' field
 picks its chapter (`research/open_pictures.py`, `services/open_pictures.py`). It needs no
@@ -131,6 +136,15 @@ declaration: the server, never the agent, decides the licence and the credit.
    `license_version`, `license_url`, `foreign_landing_url`, `url`, `source`); a record of a Commons
    or Flickr picture is read from that site instead. Flickr: the keyless oEmbed
    (`www.flickr.com/services/oembed/`: `author_name`, `license`, `license_url`, `web_page`, `url`).
+   A museum: its own open-access record (`sources/images/museums.py`, `museum_records.py`): The Met's
+   object (`isPublicDomain`, read as CC0, `primaryImage`, `primaryImageSmall` fetched), Cleveland's
+   artwork (`share_license_status`, the print image), the Smithsonian's content record (the first
+   image's `usage.access`, `record_link`, its key `SMITHSONIAN_API_KEY`), Europeana's record (the
+   aggregation's `edmRights`, `edmIsShownBy`, the data provider's name, its key `EUROPEANA_API_KEY`;
+   both keys default to the services' public demonstration keys) and the Rijksmuseum's Linked Art
+   object (found by its object number, the rights its picture's digital object states, the IIIF image
+   fetched 2,000 px wide). An Openverse record of a museum's object is read from the museum. The
+   licence is the one the museum's record states, passed to the same licence check.
    A source that cannot be read is a refusal saying so; nothing is filed.
 2. **The licence.** Public domain (and the public domain mark and PDDL), CC0, CC BY and CC BY-SA of
    any version and port are taken, by name or by licence address (`research/licences.open_licence`);
@@ -140,7 +154,9 @@ declaration: the server, never the agent, decides the licence and the credit.
    Creative Commons address when the stated name is not one ("Attribution-ShareAlike License" with
    `.../by-sa/2.0/` is CC BY-SA 2.0).
 3. **The author.** A picture whose author is missing, empty once hidden direction and control marks
-   are removed, or a placeholder (unknown, anonymous, not provided) is refused.
+   are removed, or a placeholder (unknown, anonymous, not provided) is credited "Author unknown"
+   under the public domain, the public domain mark, PDDL or CC0, and refused under any licence that
+   asks for attribution (decision 0261, `open_pictures.needs_attribution`).
 4. **Not on the page twice.** A picture whose page or file is already one of the craft's curated
    pictures or a live open-licence picture of the craft is refused before its file is read.
 5. **The same screen.** The file is fetched through the picture fetcher (`/fetch-picture`) and goes
@@ -173,7 +189,7 @@ The cleaned file goes to the media bucket at `media/<contributor id>/<token>/<na
 | `ImageScreen` | one per contribution: the received MIME type and size, the fingerprint, the nearest stored picture and its distance, the verdict, flags and reasons, and the screen's provider, model, usage event, tokens and `costUsd` |
 | `ImageFingerprint` | one per stored picture, keyed by its `MediaAsset`: the signed 64-bit fingerprint. `python -m app.scripts.fingerprint_pictures` fills it for pictures stored before |
 | `PictureDeclaration` | one declaration for one or more pictures, with its channel (`WEB`, `LINK`, `SLOT`, `MCP`), origin, generator, terms version, when the rights were confirmed and, from MCP, the person's words of confirmation, under the contributor |
-| `OpenPicture` | one per open-licence contribution, keyed by it: `site` (`COMMONS`, `OPENVERSE`, `FLICKR`), `pageUrl`, `fileUrl`, `recordUrl`, `title`, `author`, `licence`, `licenceUrl`, `credit`, `width` and `height` of the original, `readAt` |
+| `OpenPicture` | one per open-licence contribution, keyed by it: `site` (`COMMONS`, `OPENVERSE`, `FLICKR`, and since migration 0127 `MET`, `CLEVELAND`, `SMITHSONIAN`, `EUROPEANA`, `RIJKSMUSEUM`), `pageUrl`, `fileUrl`, `recordUrl`, `title`, `author`, `licence`, `licenceUrl`, `credit`, `width` and `height` of the original, `readAt` |
 
 Migrations `0050_image_screens` and `0102_open_pictures` (the `OPEN_LICENCE` origin and
 `OpenPicture`; its downgrade removes the open-licence contributions). Row level security is on and
@@ -204,7 +220,8 @@ page. Each plate shows the caption first and the credit after, with the alt text
 The credit never names the contributor: "Contributed to KalaVigyan" for a photograph or drawing,
 "Illustration, made with <generator>" for an AI image, which is never shown as a photograph, and
 for an open-licence picture its own credit, "Photo: <author>, <licence>, via Wikimedia Commons"
-("via Flickr", or "via Openverse from <site>"), linked to its page (`ContributedPlate.sourceUrl`).
+("via Flickr", "via The Metropolitan Museum of Art" and the other museums' names, or "via Openverse
+from <site>"), linked to its page (`ContributedPlate.sourceUrl`).
 
 In a generated document (round 7, `services/monograph_generated_pictures.py`), an approved picture
 is a `picture_plate` labelled `<craft>/pictures/contributed-<first 12 hex of its id>`, after the

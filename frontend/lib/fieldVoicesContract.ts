@@ -1,7 +1,7 @@
 import { apiFetch } from "@/lib/api";
 import { craftLinkShape, HTTPS_URL, INSTANT, UUID, type CraftLink } from "@/lib/answerShapes";
 import { checkedVoice, voiceQuoteFields, VOICE_ENGLISH_SOURCES, VOICE_LANGUAGE, type VoiceQuote } from "@/lib/explainerVoices";
-import { boolean, integer, list, matching, nullable, object, oneOf, parseShape, ShapeError, text, type Shape } from "@/lib/shape";
+import { boolean, integer, list, matching, nullable, object, oneOf, optional, parseShape, ShapeError, text, type Shape } from "@/lib/shape";
 
 export const FIELD_ORIGINS = ["DESIGNER", "FIELD_REPOSITORY"] as const;
 export const STAGE_LINK_KINDS = ["DESIGN_STAGE", "QUESTION", "RECORD"] as const;
@@ -12,7 +12,7 @@ export const FIELD_LIST_PAGE_SIZE = 25;
 
 export type FieldListKind = (typeof FIELD_LIST_KINDS)[number];
 export type VoiceStage = { kind: (typeof STAGE_LINK_KINDS)[number]; key: string | null; label: string };
-export type PageVoice = VoiceQuote & { stage: VoiceStage | null; citation: string; recordingId: string | null };
+export type PageVoice = VoiceQuote & { stage: VoiceStage | null; citation: string; recordingId: string | null; audioPath?: string };
 export type PhotoGroup = { kind: (typeof PHOTO_GROUP_KINDS)[number]; key: string; label: string };
 export type PageFieldPhoto = {
   itemId: string;
@@ -95,7 +95,7 @@ const NO_LICENCE: Shape<null> = {
 export const voiceStageShape: Shape<VoiceStage> = object<VoiceStage>({ kind: oneOf(STAGE_LINK_KINDS), key: nullable(text), label: text });
 
 export const pageVoiceShape: Shape<PageVoice> = checkedVoice(
-  object<PageVoice>({ ...voiceQuoteFields(), stage: nullable(voiceStageShape), citation: text, recordingId: nullable(UUID) })
+  object<PageVoice>({ ...voiceQuoteFields(), stage: nullable(voiceStageShape), citation: text, recordingId: nullable(UUID), audioPath: optional(matching(/^\/api\/field-voices\/testimony\/[0-9a-f-]{36}\/audio$/, "a testimony recording path")) })
 );
 
 export const pageFieldPhotoShape: Shape<PageFieldPhoto> = object<PageFieldPhoto>({
