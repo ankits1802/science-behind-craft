@@ -22,12 +22,18 @@ const IDLE_MS = 10_000;
 const SCROLL_PAUSE_MS = 60;
 const SLICE_PX = 6000;
 const ABORTED = "net::ERR_ABORTED";
+const SANDBOX_WEBRTC = "Unrecognized Content-Security-Policy directive 'webrtc'.";
+const SANDBOX_FRAME = "about:srcdoc";
+
+function sandboxHardening(message) {
+  return message.text() === SANDBOX_WEBRTC && (message.location().url ?? "").startsWith(SANDBOX_FRAME);
+}
 
 function watch(page) {
   const errors = [];
   const sizes = [];
   page.on("console", (message) => {
-    if (message.type() === "error") errors.push(message.text());
+    if (message.type() === "error" && !sandboxHardening(message)) errors.push(message.text());
   });
   page.on("pageerror", (error) => errors.push(`uncaught: ${error.message}`));
   page.on("requestfailed", (request) => {

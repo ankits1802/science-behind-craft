@@ -22,6 +22,9 @@ const STYLE = [
   "@media (prefers-color-scheme: dark){body{color:#f0f0f0;background:#141414}}"
 ].join("");
 
+const SANDBOX_POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; webrtc 'block'";
+const SANDBOXED_FIGURE = `<iframe title="A sandboxed figure" sandbox="allow-scripts" srcdoc="<meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;${SANDBOX_POLICY}&quot;><p>A figure.</p>"></iframe>`;
+
 function chapter(id: string): string {
   const cite = `<button class="kcite" type="button" data-c="q-${id}" data-g="g1" aria-label="Source 1">1</button>`;
   const figure = `<figure><svg viewBox="0 0 120 40" role="img" aria-label="A bar for chapter ${id}"><rect width="90" height="20" fill="#2b4c7e"></rect></svg><figcaption>A bar for chapter ${id}.</figcaption></figure>`;
@@ -44,7 +47,7 @@ function publicRoot(): string {
     writeFileSync(join(root, "monographs", folder, "index.html"), html);
   };
   page("kutch-ajrakh", fixturePage("Kutch Ajrakh"));
-  page("good-craft", fixturePage("Good Craft"));
+  page("good-craft", fixturePage("Good Craft", { extra: SANDBOXED_FIGURE }));
   page("reviewed-craft", fixturePage("Reviewed Craft"));
   page("noisy-craft", fixturePage("Noisy Craft", { extra: '<script>console.error("the figure could not be drawn")</script>' }));
   page("wide-craft", fixturePage("Wide Craft", { extra: '<div style="width:900px;height:8px"></div>' }));
@@ -70,7 +73,7 @@ test.describe("the self-review renderer", () => {
     rmSync(root, { recursive: true, force: true });
   });
 
-  test("passes a page that meets every gate and writes each chapter's screenshot in every look, beside Ajrakh's", () => {
+  test("passes a page that meets every gate, its sandbox's own webrtc hardening aside, and writes each chapter's screenshot in every look, beside Ajrakh's", () => {
     const run = reviewed(root, "Good-Craft");
     expect(run.status, run.output).toBe(0);
     expect(run.gates?.passed, run.output).toBe(true);
