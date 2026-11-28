@@ -15,6 +15,11 @@ Kutch Ajrakh's approved page is the bar: `frontend/public/monographs/kutch-ajrak
 
 A page that only meets the checklist does not meet the bar. Before you call a page done, set it beside Ajrakh, chapter by chapter, and say where it falls short.
 
+**Ajrakh is the floor, not the template, and every page beats the one before it** (the owner, 2026-11-28). What made Ajrakh work is that it was creative and got things right on its own, without a yardstick:
+- Its maps and timelines are the right ideas. Keep them, and replace any of them when you find a better way to tell the fact.
+- Each new page must be better than the best custom page live so far: newer ideas, richer research, figures no earlier page had.
+- `lessons.md` records what made each page better, so the next one starts from there.
+
 Read decisions 0100, 0105 and 0106 in `docs/decisions/` for how Ajrakh was built: hand-built, approved by the owner, served as built, and ported to structured content only afterwards. Every craft here follows that path.
 
 ## One run, step by step
@@ -28,7 +33,7 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
    - Otherwise take the first craft in `.claude/craft-memory/queue.md` that has no `craft/<Slug>` branch. Claim it by pushing a new branch of that name. Pushing a new branch is atomic: if it already exists, the push fails and you take the next one.
    - Never work on a craft whose branch another machine holds, unless its last commit is more than 7 days old. Then record the takeover in its `state.md`.
 3. **Read its memory.** Read `crafts/<Slug>/state.md` and every file beside it: storyboard, research log, decisions. Start where it says.
-4. **Run the phases in order, one per run unless a run has room for more.** Each phase's output lives in the craft's memory folder and is committed to its branch.
+4. **Run every phase in one run; one craft a night is the aim.** Resume from the saved phase if a limit cut the last run. Each phase's output lives in the craft's memory folder and is committed to its branch.
    1. **Storyboard.** Write `storyboard.md`:
       - the craft's own story;
       - chapters at Ajrakh's scale;
@@ -50,14 +55,19 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
       - every figure is bespoke code over cited facts;
       - every sentence carries its citation as Ajrakh's do, its quote taken from `get_facts`, never typed by hand;
       - field photographs go in `img/` with their credits.
-   4. **Review.**
-      - Render the page at 360 and 1440 px, light and dark, with reduced motion on and off. Look at every figure.
-      - Compare it chapter by chapter with Ajrakh in `review.md`: counts, figures by role, research depth, and each place it falls short.
-      - Fix, then review again.
-   5. **Hand-off.**
-      - Open (or update) a draft pull request from `craft/<Slug>` titled `Custom monograph: <Craft name>`, with the review and a link to the page.
-      - Set `state.md` to `READY FOR OWNER`.
-      - Never merge it. The owner approves each page; the lead then serves it and ports it.
+   4. **Review: the AI reviews its own page; no person does.** Loop until it passes, up to four rounds this run:
+      - Render the page and Ajrakh's page with `.claude/craft-memory/runner/review.mjs`, at 360 and 1440 px, light and dark, with reduced motion on and off. It also writes the hard gates: figure count, citations resolved, console errors, overflow and accessibility.
+      - Every hard gate must pass.
+      - Spawn a reviewer subagent with fresh context. Give it only the screenshots of this page, of Ajrakh and of the best custom page live so far (`queue.md` names it), chapter by chapter, plus the storyboard and this skill's bar. It returns `review.md`: for each chapter, a pass or fail against Ajrakh's chapter and the best live page's, and every concrete defect (a stock-looking figure, an empty or cramped figure, a fact told twice, thin research, weak opening).
+      - The builder fixes every defect, and you render and review again.
+      - The review passes only when every chapter passes, every gate is green, and the page brings at least one idea no earlier page had. If four rounds do not pass, save the defects in `state.md`; the next run starts from them.
+   5. **Go live.** When the review passes:
+      - mark the draft pull request ready;
+      - turn on auto-merge (`gh pr merge --auto --merge`).
+
+      CI merges it when green, and the site serves `frontend/public/monographs/<slug-lowercase>/index.html` at `/crafts/<Slug>` by itself. Set `state.md` to `LIVE`.
+
+      A page that fails review never goes live.
 5. **Before the run ends** (budget spent, usage limit near, or phase done):
    - Commit and push the craft's files and memory.
    - Update `state.md`: the phase, what is done, what is next, what blocked, and the tokens and minutes this run used.
@@ -65,7 +75,7 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 
 ## Budget and stopping
 
-- A night's run has one account's usage. Research and storyboard fit one night; a build takes one to three nights.
+- A craft's compute is about one to two hours: storyboard and research about 30 minutes, the chapters in parallel about 45, review rounds about 30. One account's night holds that. Its weekly cap is the real limit.
 - Stop cleanly before the limit: an unsaved hour is lost.
 - If the usage limit cuts a run, the next run resumes from `state.md`. That is why it is written after every phase.
 - Spend on the page, not on ceremony: give subagents only their chapter's storyboard, the conventions and the facts they cite.
@@ -83,5 +93,5 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 - Invent a value, a quote, a date or a place.
 - Generate an image, except a comic's panels made by the team with Gemini or ChatGPT.
 - Use another craft's place or photograph as this craft's.
-- Merge to `main`, press a confirm link, or change production settings.
+- Merge anything but your own craft's pull request through auto-merge after the review passes, press a confirm link, or change production settings.
 - Print a secret.
