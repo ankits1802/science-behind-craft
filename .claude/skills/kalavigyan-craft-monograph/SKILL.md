@@ -56,16 +56,17 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
       - every sentence carries its citation as Ajrakh's do, its quote taken from `get_facts`, never typed by hand;
       - pictures go in `img/` with their licence, author and source. Search widely: museum collections (CC0 ones such as the Met, Cooper Hewitt, the Rijksmuseum and LACMA, and non-commercial ones such as the British Museum and the V&A, since KalaVigyan is non-commercial), Commons, Flickr and Openverse, the GI journal, reports. NC licences are fine with their credit; show an ND picture whole, never cropped. Field photographs sit beside these, never instead of them.
    4. **Review: the AI reviews its own page; no person does.** Loop until it passes, up to four rounds this run:
-      - Render the page and Ajrakh's page with `.claude/craft-memory/runner/review.mjs`, at 360 and 1440 px, light and dark, with reduced motion on and off. It also writes the hard gates: figure count, citations resolved, console errors, overflow and accessibility.
+      - Run `node .claude/craft-memory/runner/review.mjs <Slug>`. It renders this page, Ajrakh's and the best live page at 360 and 1440 px, light and dark, with reduced motion on and off, into the gitignored `review/` folder. It writes `gates.json`: at least as many figures as Ajrakh, every citation resolving, no console errors, no sideways overflow, no serious accessibility violations, and a first load under 3 MB. Ajrakh's own file fails accessibility and weight, so a page built from its shell must fix both.
       - Every hard gate must pass.
       - Spawn a reviewer subagent with fresh context. Give it only the screenshots of this page, of Ajrakh and of the best custom page live so far (`queue.md` names it), chapter by chapter, plus the storyboard and this skill's bar. It returns `review.md`: for each chapter, a pass or fail against Ajrakh's chapter and the best live page's, and every concrete defect (a stock-looking figure, an empty or cramped figure, a fact told twice, thin research, weak opening).
       - The builder fixes every defect, and you render and review again.
       - The review passes only when every chapter passes, every gate is green, and the page brings at least one idea no earlier page had. If four rounds do not pass, save the defects in `state.md`; the next run starts from them.
    5. **Go live.** When the review passes:
-      - mark the draft pull request ready;
-      - turn on auto-merge (`gh pr merge --auto --merge`).
+      - write `Verdict: PASS` and the `Page: <digest>` line that `review.mjs --verdict` prints into `review.md`;
+      - run `node .claude/craft-memory/runner/review.mjs <Slug> --verdict`; it must pass;
+      - mark the pull request ready.
 
-      CI merges it when green, and the site serves `frontend/public/monographs/<slug-lowercase>/index.html` at `/crafts/<Slug>` by itself. Set `state.md` to `LIVE`.
+      The `Craft merge` workflow merges it when every file is in the craft's two folders, the verdict holds and CI is green. The site then serves `frontend/public/monographs/<slug-lowercase>/index.html` at `/crafts/<Slug>` by itself. Set `state.md` to `LIVE`, and if the page beats the best live page, name it in `queue.md`.
 
       A page that fails review never goes live.
 5. **Before the run ends** (budget spent, usage limit near, or phase done):
@@ -93,5 +94,5 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 - Invent a value, a quote, a date or a place.
 - Generate an image, except a comic's panels made by the team with Gemini or ChatGPT.
 - Use another craft's place or photograph as this craft's.
-- Merge anything but your own craft's pull request through auto-merge after the review passes, press a confirm link, or change production settings.
+- Merge anything yourself: the `Craft merge` workflow merges a passing craft pull request. Never press a confirm link or change production settings.
 - Print a secret.
