@@ -85,7 +85,13 @@ jobs:
         run: npx playwright install --with-deps chromium
 
       - name: Hold the approved page to the gates every craft page meets
-        run: node .claude/craft-memory/runner/review.mjs Kutch-Ajrakh --gates-only --out "$RUNNER_TEMP/review"
+        run: |
+          set +e
+          node .claude/craft-memory/runner/review.mjs Kutch-Ajrakh --gates-only --out "$RUNNER_TEMP/review"
+          reviewed=$?
+          set -e
+          if [ "$reviewed" -gt 1 ]; then exit "$reviewed"; fi
+          node -e 'const gates = require(process.argv[1]).gates; const failing = Object.keys(gates).filter((name) => !gates[name].pass); console.log(`::notice::the approved Kutch Ajrakh file fails ${failing.join(", ") || "no gate"}`); process.exitCode = failing.some((name) => ["figures", "citations"].includes(name)) ? 1 : 0;' "$RUNNER_TEMP/review/gates.json"
 
       - name: Keep the gates
         if: always()

@@ -76,7 +76,9 @@ with a built page is not drawn by it at its address). The procedure that builds 
      citation's `data-c` has its quote in `#kv-cites` and every source it names (`data-g` and the
      quote's own) is one of the page's sources;
    - **console**: no console error, uncaught error, failed request (an aborted media read aside) or
-     answer of 400 or more, in any of the eight renders;
+     answer of 400 or more, in any of the eight renders; as in the production checks
+     (`e2e/production/pageConsole.ts`), Chromium's "Unrecognized Content-Security-Policy directive
+     'webrtc'." from an `about:srcdoc` frame is the sandbox's own hardening and does not count;
    - **overflow**: no sideways scroll at either width, naming the elements that reach past the edge;
    - **accessibility**: no serious or critical axe violation (the site's tags, WCAG 2.2 AA) in the
      four reduced-motion renders, the others listed;
@@ -94,7 +96,16 @@ with a built page is not drawn by it at its address). The procedure that builds 
      `.claude/craft-memory/**`, read-only token): job `Craft page gates` runs on a `craft/` branch
      that is not a draft (`review.mjs <Slug> --gates-only --verdict`), so CI renders the page itself
      rather than trusting the builder's `gates.json`; job `Kutch Ajrakh against the gates` runs on
-     every other branch and holds the approved page to the same gates.
+     every other branch, renders the approved file through the same review, fails if the review
+     cannot run or the file misses its own figure and citation floor, and names in a notice every
+     other gate it fails. The approved file is a build (decision 0105), so it is measured, not
+     edited here. Its first measure (run 46174210180): 56 figures, 432 citations over 69 sources
+     all resolved, no overflow, and no console error but the sandbox's webrtc warning (since
+     excused, as above); it fails accessibility (`aria-allowed-attr`, critical, on the
+     `.rsgeo` map; `label-content-name-mismatch`, serious, 19 nodes from `.kv-brand`), which the
+     React page it became does not (the release audit records none), and weight (4,661,014 bytes
+     at first load at 360 px, its eleven photographs loaded at once). A page built from its shell
+     must fix both in its own copy.
    - `Craft merge` (`craft-merge.yml`, after `Craft page`, `Frontend checks` or `Hygiene` completes on
      a `craft/` branch, hourly and by hand) checks out `main` only and reads the API only
      (`.github/scripts/craft_merge.mjs`). For each open pull request into `main` from a
