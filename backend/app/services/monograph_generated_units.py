@@ -28,6 +28,7 @@ __all__ = [
     "heading_unit",
     "masthead_units",
     "section_units",
+    "source_identity",
     "stored_source",
 ]
 
@@ -78,7 +79,7 @@ class SourceBook:
         self.sources: dict[str, CitedSource] = {}
 
     def key(self, source: CitedSource) -> str:
-        identity = source.url or source.title.casefold()
+        identity = source_identity(source)
         found = self._keys.get(identity)
         if found is not None:
             return found
@@ -89,7 +90,11 @@ class SourceBook:
         return key
 
     def known(self, source: CitedSource) -> str | None:
-        return self._keys.get(source.url or source.title.casefold())
+        return self._keys.get(source_identity(source))
+
+
+def source_identity(source: CitedSource) -> str:
+    return source.url or source.title.casefold()
 
 
 def stored_source(ref: Mapping[str, Any]) -> CitedSource:

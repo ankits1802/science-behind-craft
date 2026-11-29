@@ -111,6 +111,11 @@ The owner's own choices among the rows the audit left to the owner:
     and a compare table with its kin crafts (`services/document_learning`). Why: perspectives already
     paid for in answers never reached the public page. Kept: a take citing a fact the page does not
     hold is left out, and a map layer stays off the page, which the region story carries.
+    Amended 2026-11-29 after the release: a drawn block citing two records of one work (one URL,
+    or one title without a URL) names the first of them, so its spec lists that work once under its
+    book key; a block its own rules then refuse, such as a take whose differing views rest on one
+    work, is left out (`document_components._one_record_per_work`). Why: ten pages stopped
+    rebuilding when their compare tables and takes listed one work twice under one key.
 17. **Row 58, the register's description.** `PageCraft.registerDescription` carries the register's
     own description, and a craft without a monograph shows it under its record, credited as the craft
     list's own description, not yet checked against a cited source. Why: hundreds of crafts showed

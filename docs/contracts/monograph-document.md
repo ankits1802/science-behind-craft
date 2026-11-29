@@ -364,6 +364,8 @@ contribution brought (`origin`) are left out.
   figure head, numbered through the page in layout order, figures and tables apart, or null) and
   `sources` (`[{key, ref}]`: every source any citation inside the block names, as the
   `SourceRef`, and its key in the document's source book, so the block's numerals are the page's).
+  Two records of one work (one URL, or one title without a URL) are cited as the first of them, so
+  the work is listed once; a block its own rules then refuse is left out (decision 0261).
   A source the page does not list is read from `Source` (never a restricted one); a block citing a
   source that cannot be read is left out. The label is `<slug>/blocks/<block id>`, in the chapter
   the page puts it; `answer_block` is a document kind (`component_kinds.DOCUMENT_KINDS`), never a

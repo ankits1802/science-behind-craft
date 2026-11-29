@@ -1,10 +1,13 @@
 from __future__ import annotations
 
+import logging
 import re
 import uuid
 from collections.abc import Iterator, Mapping
 from dataclasses import dataclass, field
 from typing import Any
+
+from pydantic import TypeAdapter, ValidationError
 
 from app.research.citations import SourceRef
 from app.research.craft_chapters import Chapter, ChapterItem, FigureHead
@@ -13,6 +16,7 @@ from app.research.explainer import Block
 
 from .document_components_parts import HYPOTHESIS, StructureText, hypothesis_texts, part_texts
 from .document_learning import NO_LEARNING, PageLearning
+from .monograph_generated_units import source_identity, stored_source
 
 __all__ = [
     "BLOCK_SEGMENT",
@@ -26,6 +30,8 @@ __all__ = [
     "block_label",
     "document_structure",
 ]
+
+logger = logging.getLogger(__name__)
 
 BLOCK_SEGMENT = "blocks"
 SOURCES_CHAPTER = "sources"
@@ -53,6 +59,7 @@ LEADING_PARTS = frozenset({"key_facts"})
 LABEL_WORD = re.compile(r"[^a-z0-9]+")
 SOURCE_KEY = "sourceId"
 CLAIM_KEY = "claimId"
+BLOCKS = TypeAdapter(Block)
 
 
 @dataclass(frozen=True)
@@ -184,19 +191,51 @@ def _structure_block(
 ) -> StructureBlock | None:
     if block.kind not in DRAWN_BLOCK_KINDS:
         return None
-    source_ids, claims = block_citations(block)
-    if any(source not in sources for source in source_ids):
+    if any(source not in sources for source in block_citations(block)[0]):
         return None
+    drawn = _one_record_per_work(block, sources)
+    if drawn is None:
+        return None
+    source_ids, claims = block_citations(drawn)
     figure, title = head
     return StructureBlock(
         label=_unique(block_label(page.craft.slug, block.id), taken),
-        block=block,
+        block=drawn,
         figure=figure,
         title=title,
         description=f"{title}, drawn from the cited records of {page.craft.name}.",
         source_ids=source_ids,
         claims=claims,
     )
+
+
+def _one_record_per_work(block: Block, sources: Mapping[str, SourceRef]) -> Block | None:
+    first: dict[str, str] = {}
+    merged: dict[str, str] = {}
+    for source_id in block_citations(block)[0]:
+        kept = first.setdefault(_work(sources[source_id]), source_id)
+        if kept != source_id:
+            merged[source_id] = kept
+    if not merged:
+        return block
+    try:
+        return BLOCKS.validate_python(_renamed(block.model_dump(mode="json"), merged))
+    except ValidationError as broken:
+        reason = broken.errors()[0]["msg"]
+        logger.warning("block %s is left out: naming one record per work breaks it: %s", block.id, reason)
+        return None
+
+
+def _work(source: SourceRef) -> str:
+    return source_identity(stored_source(source.model_dump(mode="json")))
+
+
+def _renamed(node: Any, merged: Mapping[str, str]) -> Any:
+    if isinstance(node, dict):
+        return {name: _renamed(value, merged) for name, value in node.items()}
+    if isinstance(node, list):
+        return [_renamed(value, merged) for value in node]
+    return merged.get(node, node) if isinstance(node, str) else node
 
 
 def _ref(source: SourceRef) -> SourceRef:
