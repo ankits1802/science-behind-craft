@@ -27,7 +27,7 @@ import { PLACE_ROLES } from "@/lib/districtCraftsContract";
 import { fieldVoicesTotalsShape, pageFieldPhotoShape, pageVoiceShape, type FieldVoicesTotals, type PageFieldPhoto, type PageVoice } from "@/lib/fieldVoicesContract";
 import { DISCIPLINES, type Discipline } from "@/lib/explainerContract";
 import { pageProcessShape, type PageProcess } from "@/lib/craftPageProcess";
-import { boolean, count, integer, list, matching, nullable, number, object, oneOf, positive, ruled, ShapeError, text, type Shape } from "@/lib/shape";
+import { boolean, count, integer, list, matching, nullable, number, object, oneOf, optional, positive, ruled, ShapeError, text, type Shape } from "@/lib/shape";
 import type { Citation, SourceRef } from "@/lib/types";
 
 export const CRAFT_PAGE_PATH = (slug: string) => `/crafts/${encodeURIComponent(slug)}/page`;
@@ -73,6 +73,7 @@ export type PageCraft = CraftLink & {
   giStatus: (typeof CRAFT_GI_STATUSES)[number] | null;
   stateOfPractice: string[];
   stateOfOrigin: string[];
+  registerDescription?: string | null;
 };
 export type SearchedFor = { query: string; site: string };
 export type CurationHeader = { version: number; curatedAt: string; coverage: (typeof COVERAGE_CLASSES)[number]; searched: SearchedFor[] };
@@ -289,7 +290,8 @@ const pageFieldsShape: Shape<CraftPage> = object<CraftPage>({
     kindLabel: nullable(text),
     giStatus: nullable(oneOf(CRAFT_GI_STATUSES)),
     stateOfPractice: list(text),
-    stateOfOrigin: list(text)
+    stateOfOrigin: list(text),
+    registerDescription: optional(nullable(text))
   }),
   curated: boolean,
   masthead: mastheadShape,

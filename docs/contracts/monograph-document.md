@@ -49,7 +49,7 @@ flowchart LR
 | The static page, the served kit and the golden | `scripts/build_monograph.py` |
 | The split | `scripts/split_monograph.py` |
 | The web shapes | `frontend/lib/monographDocument.ts` and `frontend/lib/componentViewContract.ts` |
-| A curated craft's structure | `services/document_components.py` (the structure read from the craft page), `document_components_parts.py` (its records as text units), `document_components_store.py` (the page it reads), `monograph_generated_structure.py` (placing it), `research/component_specs_blocks.py` (the `answer_block` kind) |
+| A curated craft's structure | `services/document_components.py` (the structure read from the craft page), `document_learning.py` (decision 0261: the page's quiz from its chapters' sentences in `sources`, the craft's stored expert takes whose facts are all on the page in their field's chapter, and a compare table with its kin crafts in `kin`), `document_components_parts.py` (its records as text units), `document_components_store.py` (the page it reads), `monograph_generated_structure.py` (placing it), `research/component_specs_blocks.py` (the `answer_block` kind) |
 | The sections | `services/monograph_generated_sections.py` (the one writer), `services/curation_sections.py` and `scripts/publish_curated_sections.py` |
 | Pages in other languages | the code table of that section, below |
 | The page as a PDF and a Word document | `api/routes/page_exports.py`, `services/page_export_*.py` (its pictures in `page_export_pictures.py` and `page_export_plates.py`, its fixed words in `page_export_words.py`), `services/docx_writer.py`, the still renderer `services/export_still*.py`; the web's Download in `components/monograph/PageDownload*.tsx` and `lib/pageExport.ts` (Exports, below) |
@@ -203,7 +203,7 @@ so a family or a category page is drawn as a craft page is.
   px, so 1280; never wider than the file, the file itself under 330 px;
   `commons_urls.commons_fitting_width`), a picture the site serves itself (`/monographs/...`) from
   the page's own site; both through `picture_files` with its hosts (Commons, Openverse and the
-  site's `PUBLIC_WEB_URL` host, https only), at most four at once (`PICTURE_READS_AT_ONCE`), each
+  site's `PUBLIC_WEB_URL`, `PUBLIC_API_URL` and media bucket hosts, decision 0261, https only), at most four at once (`PICTURE_READS_AT_ONCE`), each
   within 10 s of its own read (`PAGE_PICTURE_SECONDS`, decision 0214), so a slow picture leaves no
   other unread. A picture read is flattened, one at a time, to a JPEG at most 1600 px a side and drawn
   under the figure's title (PDF up to 120 mm high; Word up to 150 by 110 mm as
@@ -357,7 +357,8 @@ contribution brought (`origin`) are left out.
 
 - **Figures**: each block of a kind the web draws (`DRAWN_BLOCK_KINDS`: the process ladder, reaction
   player, region story, climate, seasons, supply map, timeline map, market and GI record, material
-  cards, molecules, measures, concept graph, zoom story and the four signature figures) becomes one
+  cards, molecules, measures, concept graph, zoom story, the four signature figures and, since
+  decision 0261, a quiz, a compare table and an expert take) becomes one
   component of kind `answer_block` (`research/component_specs_blocks.AnswerBlockSpec`): `block`
   (the answer `Block`), `figure` (`{kind FIGURE or TABLE, number, title}` from the chapter item's
   figure head, numbered through the page in layout order, figures and tables apart, or null) and

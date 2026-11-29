@@ -380,7 +380,7 @@ cited as sources of a sentence (an `images` block names the claims a picture ill
 |---|---|---|---|
 | `wikimedia_commons` | Action API file search, `imageinfo` with `iiurlwidth=960` | none | image files with an https page; thumbnail, original size, author, licence and licence URL from `extmetadata`; `utm_` parameters dropped |
 | `openverse` | `api.openverse.org/v1/images/` with `license=by,by-sa,cc0,pdm,by-nc,by-nc-sa,by-nd,by-nc-nd`, at most 20 | none (anonymous) | licences the site shows (`CC BY 2.0`, `CC0 1.0`, `CC BY-NC-SA 2.0`, ..., decision 0258) with a creator, not mature; the Openverse thumbnail, the original URL for de-duplication, tags as the description |
-| `searxng` | SearXNG JSON API with `categories=images` | none | https pages whose own site serves `img_src` (`research/images.same_site`); no licence, so always a link card |
+| `searxng` | SearXNG JSON API with `categories=images` | none | https pages and the https `img_src` they show, on their own site or another host (decision 0261); no licence, so always a link card |
 
 `ImageCandidate {provider, pageUrl, imageUrl, originalUrl, width?, height?, title, description?,
 author?, site, credit?, licence?, licenceUrl?, retrievedAt}`: titles, authors, sites and credits

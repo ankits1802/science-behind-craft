@@ -4,7 +4,7 @@ Two signed-in MCP tools. `ask` runs our answer pipeline for the signed-in person
 finished answer as structured data, with a design kit and an MCP App view to draw it.
 `give_pictures` takes pictures that are already in the chat, by link or as base64, with the
 declaration the person confirmed there, open-licence pictures by their page on Wikimedia Commons,
-Openverse or Flickr with no declaration (decision 0192), and hands out a single-use link to our
+Openverse, Flickr or a museum's open-access collection with no declaration (decisions 0192 and 0261), and hands out a single-use link to our
 site (and, for agents with a shell, a presigned upload slot) for each picture that travels outside
 the chat.
 A contributor's agent reads it over MCP, and engineers read it before changing either tool.
@@ -43,7 +43,7 @@ flowchart LR
 | The tool `ask` (`ASK_TOOLS`) | `api/mcp_ask_tools.py`, registered in `api/mcp_tools.py` |
 | The tool `give_pictures` (`PICTURE_TOOLS`), its arguments and texts, and `start_picture`, which page bundles share | `api/mcp_picture_tools.py`, `api/mcp_picture_arguments.py`, `api/mcp_picture_texts.py`, registered in `api/mcp_tools.py` |
 | Giving pictures from the chat: per picture checks, screens, one declaration | `services/upload_links_give.py`, contracts in `research/image_contributions_give.py` |
-| Open-licence pictures by their page: the source records, the licence and credit, the screens, the thumbnails | `services/open_pictures.py`, `services/open_picture_rows.py`, `sources/images/open_picture_pages.py` (Commons, Openverse, `sources/images/flickr.py`), `research/open_pictures.py`; the image content `api/mcp_protocol.ToolImage` |
+| Open-licence pictures by their page: the source records, the licence and credit, the screens, the thumbnails | `services/open_pictures.py`, `services/open_picture_rows.py`, `sources/images/open_picture_pages.py` (Commons, Openverse, `sources/images/flickr.py`, `sources/images/museums.py`), `research/open_pictures.py`, `research/museum_links.py`; the image content `api/mcp_protocol.ToolImage` |
 | Fetching a picture's link | the fetcher's `POST /fetch-picture` (`fetcher/pictures.py`), its client `services/upload_links_fetch.py`, contract `research/image_intake_fetch.py` |
 | The vision screen's call | `providers/picture_vision.py` |
 | The answer kit and the answer view resources | `api/mcp_resources.py`, `data/answer_kit.py`, `data/design/answer-kit.md`, `data/design/answer-view.html` |
@@ -162,7 +162,7 @@ under no `PictureDeclaration` and reviewed by trust tier like any other.
 
 A link is fetched by the fetcher process, never by the API: `POST /fetch-picture` with `{url,
 maxBytes}` checks the URL (https, port 443, no credentials), resolves it to public addresses only,
-pins TLS to the named host, follows at most three redirects, streams at most 10 MB, and answers the
+pins TLS to the named host, follows at most three redirects, streams at most 50 MB, and answers the
 bytes with their type read from the bytes and `X-Final-Url`, or the fetcher's refusal (403) or
 failure (502) body. A link that is refused, or gives no picture, refuses that picture only.
 
@@ -205,7 +205,7 @@ opened refuses that picture only, with its reason.
 A client that speaks protocol 2026-07-28 and declares the files extension's `upload`
 (`io.modelcontextprotocol/files`, while `MCP_FILE_UPLOADS_ENABLED` is true) sees a top-level `files`
 argument: the photographs themselves, each `{id, name, mimeType, size, digest?}` marked
-`x-mcp-file` (the accepted types above, at most 10 MB each), one for each picture that sets
+`x-mcp-file` (the accepted types above, at most 50 MB each), one for each picture that sets
 `upload: true`, in the same order. They need the call's `declaration` and `confirmation`, as pictures
 given in the call do. The first call opens each picture's slot as above and answers
 `upload_required`, each target the slot's `uploadUrl` (`PUT`, `Content-Type:
@@ -247,7 +247,7 @@ what it placed; an NC picture is named by its `openSource` and never handed back
 `state` is `OPEN`, `USED` or `EXPIRED`; a used link stays used after it expires. Refusals: 404 for
 a token that is not the caller's or does not exist, 409 for renewing an open link or a repeat
 picture, 410 with the reason for a used or expired link or a slot whose account changed, 413 over
-10 MB, 422 for a declaration or file that fails its checks, 503 without the media bucket. The
+50 MB, 422 for a declaration or file that fails its checks, 503 without the media bucket. The
 picture is screened before the link is locked (cleaning, AI mark, repeats, the vision call), then
 goes through `image_contributions.declare` and `store_screened` (storage, approval at once for a
 Professor and above when the screen clears it), so it lands in the review queue and in the

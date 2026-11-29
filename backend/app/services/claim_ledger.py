@@ -285,17 +285,18 @@ class ClaimLedger:
 
     def _picture(self, section_id: str, payload: Payload) -> Block | None:
         cited = self._section_claims.get(section_id, set())
+        kept: list[Payload] = []
         for item in payload["items"]:
             media = item["media"]
-            claims = [claim for claim in item["claimIds"] if claim in cited]
-            if not claims or picture_keys(media) & self._pictures or blocked_media(media):
+            one = {**item, "claimIds": [claim for claim in item["claimIds"] if claim in cited]}
+            if not one["claimIds"] or picture_keys(media) & self._pictures or blocked_media(media):
                 continue
-            block = _validated("images", {**payload, "items": [{**item, "claimIds": claims}]})
-            if block is not None:
+            if _validated("images", {**payload, "items": [one]}) is not None:
                 self._pictures.update(picture_keys(media))
-                return block
-        logger.info("pictures %s show nothing new for this answer", payload["id"])
-        return None
+                kept.append(one)
+        if not kept:
+            logger.info("pictures %s show nothing new for this answer", payload["id"])
+        return _validated("images", {**payload, "items": kept}) if kept else None
 
     def _record(self, section_id: str, block: Block) -> None:
         self._section_claims.setdefault(section_id, set()).update(block.cited_claim_ids())

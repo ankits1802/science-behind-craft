@@ -10,11 +10,9 @@ from typing import Protocol
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 
 from app.core.errors import ExternalFailure
-from app.research.blocks import ImageItem, ImagesBlock
+from app.research.blocks import IMAGES_MAX, ImageItem, ImagesBlock
 from app.research.image_relevance import (
     CLAIMS_PER_IMAGE_MAX,
-    SECTION_IMAGES_MAX,
-    SECTION_LINK_CARDS_MAX,
     ChosenImage,
     ClaimText,
     PictureContext,
@@ -148,15 +146,7 @@ def stored_items(pictures: Iterable[StoredPicture], context: PictureContext) -> 
         if served_picture(picture, context):
             linked.setdefault(picture.media.id, []).append(picture)
     ordered = sorted(linked.values(), key=_shown_first)
-    items: list[ImageItem] = []
-    cards = 0
-    for links in ordered:
-        card = links[0].media.display != INLINE_DISPLAY
-        if card and cards >= SECTION_LINK_CARDS_MAX:
-            continue
-        cards += card
-        items.append(_stored_item(links))
-    return items[:SECTION_IMAGES_MAX]
+    return [_stored_item(links) for links in ordered][:IMAGES_MAX]
 
 
 def _shown_first(links: Sequence[StoredPicture]) -> tuple[bool, bool]:
@@ -186,7 +176,7 @@ def image_search_text(craft_name: str, claims: Sequence[ClaimText]) -> str:
 
 def section_images(sessions: async_sessionmaker[AsyncSession], live: LiveSourcesStore) -> SectionImages:
     async def sources() -> Sequence[ImageSource]:
-        return await live.web_images(sessions)
+        return (*await live.web_images(sessions), await live.figures())
 
     async def context(craft_slug: str | None) -> PictureContext:
         async with sessions() as session:

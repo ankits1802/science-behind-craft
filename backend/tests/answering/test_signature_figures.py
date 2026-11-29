@@ -66,8 +66,8 @@ def built(kind: str, *texts: str) -> Any:
     return signature_block(kind, FigureEvidence(ranked_facts(cited)))
 
 
-def test_the_figures_are_off_until_the_setting_turns_them_on(monkeypatch: pytest.MonkeyPatch) -> None:
-    assert Settings.model_fields["signature_figures_enabled"].default is False
+def test_the_figures_are_on_unless_the_setting_turns_them_off(monkeypatch: pytest.MonkeyPatch) -> None:
+    assert Settings.model_fields["signature_figures_enabled"].default is True
     assert LedeTools().figures is None
     monkeypatch.setattr(
         signature_blocks, "get_settings", lambda: SimpleNamespace(signature_figures_enabled=False)

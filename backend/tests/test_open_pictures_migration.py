@@ -13,7 +13,7 @@ def test_it_follows_the_oauth_code_token_version() -> None:
 def test_it_adds_the_open_licence_origin_to_the_origins_a_person_declares() -> None:
     assert STEP.ORIGINS_BEFORE == DECLARED_ORIGINS == ("PHOTOGRAPH", "DRAWING", "AI_GENERATED")
     assert STEP.ORIGINS == IMAGE_ORIGINS == (*DECLARED_ORIGINS, "OPEN_LICENCE")
-    assert STEP.SITES == OPEN_PICTURE_SITES == ("COMMONS", "OPENVERSE", "FLICKR")
+    assert STEP.SITES == OPEN_PICTURE_SITES[:3] == ("COMMONS", "OPENVERSE", "FLICKR")
 
 
 def test_the_release_before_reads_and_writes_a_picture_without_the_new_table() -> None:

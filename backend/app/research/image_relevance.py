@@ -5,14 +5,13 @@ from collections import Counter
 from collections.abc import Collection, Iterable, Sequence
 from dataclasses import dataclass
 
+from .blocks import IMAGES_MAX
 from .images import ImageCandidate, shown_inline
 from .quotes import content_stem, content_stems, content_words
 
 __all__ = [
     "CLAIMS_PER_IMAGE_MAX",
     "IMAGE_MIN_SHARED_STEMS",
-    "SECTION_IMAGES_MAX",
-    "SECTION_LINK_CARDS_MAX",
     "TOPIC_WORDS_MAX",
     "ChosenImage",
     "ClaimText",
@@ -28,8 +27,6 @@ __all__ = [
 IMAGE_MIN_SHARED_STEMS = 2
 CLAIMS_PER_IMAGE_MAX = 3
 TOPIC_WORDS_MAX = 2
-SECTION_IMAGES_MAX = 4
-SECTION_LINK_CARDS_MAX = 2
 
 
 @dataclass(frozen=True)
@@ -106,14 +103,7 @@ def choose_images(
                 (not shown_inline(candidate), -shown.shared, position, ChosenImage(candidate, shown))
             )
     found.sort(key=lambda entry: entry[:3])
-    chosen: list[ChosenImage] = []
-    cards = 0
-    for link_card, _, _, image in found:
-        if link_card and cards >= SECTION_LINK_CARDS_MAX:
-            continue
-        cards += link_card
-        chosen.append(image)
-    return chosen[:SECTION_IMAGES_MAX]
+    return [image for _, _, _, image in found][:IMAGES_MAX]
 
 
 def topic_words(claims: Sequence[ClaimText], *, leave_out: str) -> list[str]:

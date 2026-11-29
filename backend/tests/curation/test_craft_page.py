@@ -7,9 +7,11 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
+from app.data.english_words import load_english_words
 from app.research.citations import SourceRef
 from app.research.craft_page import CraftPage, PageCraft
 from app.research.crafts import CraftRef
+from app.research.image_relevance import picture_context
 from app.science.records import ProcessRecords
 from app.services.craft_page import craft_page
 from app.services.craft_page_records import ClaimFacts, CraftPageRecords, TermRecord, stored_page_pictures
@@ -180,6 +182,7 @@ def test_a_craft_without_a_dossier_gets_a_page_from_its_claims() -> None:
 
 
 AKOLA = ("Block Printing Of Akola", "Rajasthan")
+AKOLA_NAMED = picture_context(AKOLA[:1], (), (), ordinary=load_english_words())
 DHAMADKA = "stretch of art, dhamadka kutch"
 
 
@@ -196,17 +199,17 @@ def test_an_uncurated_page_serves_only_stored_pictures_of_its_craft_s_world_and_
         akola_link("curation", 4, DHAMADKA),
         akola_link("openverse", 5, DHAMADKA, relevance="VISION"),
     ]
-    served = stored_page_pictures(links, textile_world(*AKOLA))
+    served = stored_page_pictures(links, textile_world(*AKOLA), named=AKOLA_NAMED)
     assert [(picture.media.provider, picture.media.title, picture.may_lead) for picture in served] == [
-        ("openverse", "Dabu printing at Akola", False),
+        ("openverse", "Dabu printing at Akola", True),
         ("curation", DHAMADKA, True),
         ("openverse", DHAMADKA, True),
     ]
 
 
-def test_a_searched_picture_linked_by_its_words_never_leads_an_uncurated_page() -> None:
-    links = [akola_link("openverse", 3, "Dabu printing at Akola"), akola_link("curation", 4, DHAMADKA)]
-    served = stored_page_pictures(links, textile_world(*AKOLA))
+def test_a_searched_picture_naming_only_the_craft_s_world_never_leads_an_uncurated_page() -> None:
+    links = [akola_link("openverse", 3, "Dabu printing in Rajasthan"), akola_link("curation", 4, DHAMADKA)]
+    served = stored_page_pictures(links, textile_world(*AKOLA), named=AKOLA_NAMED)
     page = craft_page(replace(uncurated_records(), pictures=served))
     assert [(picture.media.provider, picture.role) for picture in page.pictures] == [
         ("openverse", "OVERVIEW"),
@@ -216,6 +219,30 @@ def test_a_searched_picture_linked_by_its_words_never_leads_an_uncurated_page() 
     alone = craft_page(replace(uncurated_records(), pictures=served[:1]))
     assert [picture.role for picture in alone.pictures] == ["OVERVIEW"]
     assert alone.masthead.picture is None
+
+
+def test_a_searched_picture_whose_title_names_the_craft_leads_an_uncurated_page() -> None:
+    served = stored_page_pictures(
+        [akola_link("openverse", 3, "Dabu printing at Akola")], textile_world(*AKOLA), named=AKOLA_NAMED
+    )
+    page = craft_page(replace(uncurated_records(), pictures=served))
+    assert [(picture.media.title, picture.role) for picture in page.pictures] == [
+        ("Dabu printing at Akola", "HERO")
+    ]
+    assert page.masthead.picture is not None
+
+
+def test_a_searched_picture_a_contributor_saw_leads_beside_a_link_still_worded() -> None:
+    links = [
+        akola_link("openverse", 7, "Dabu printing in Rajasthan"),
+        stored_picture(
+            candidate("openverse", 7, "Dabu printing in Rajasthan", licence="CC BY 2.0", author="A"),
+            uuid.UUID(int=5),
+            "VISION",
+        ),
+    ]
+    (served,) = stored_page_pictures(links, textile_world(*AKOLA), named=AKOLA_NAMED)
+    assert served.may_lead
 
 
 def test_duplicates_fold_under_one_entry_and_answers_are_told_apart() -> None:

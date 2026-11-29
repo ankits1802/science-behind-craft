@@ -14,7 +14,7 @@ from geo_etl.layers.hydrorivers import cached_archive, shapefile_member
 from geo_etl.river_districts import REACH_DISTRICTS_FILE, districts_by_reach, reach_districts
 from geo_etl.topology import SIMPLIFY_DEGREES, basin_topology, encoded
 
-LINE_UPLAND_MIN_SKM = 100
+LINE_UPLAND_MIN_SKM = 0
 STRAHLER_MAX = 15
 OUTLET = 0
 SOURCE_FIELDS = {

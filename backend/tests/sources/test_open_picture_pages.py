@@ -6,6 +6,7 @@ import pytest
 from app.core.errors import InvalidInput
 from app.research.open_pictures import COMMONS, FLICKR, OPENVERSE, open_link, open_source
 from app.sources.images.flickr import FlickrPhotos
+from app.sources.images.museums import MuseumKeys, MuseumPictures
 from app.sources.images.open_picture_pages import OpenPicturePages
 from app.sources.images.openverse import OpenverseAdapter
 from app.sources.reference.commons import WikimediaCommonsAdapter
@@ -18,6 +19,7 @@ DRYING = "8aaf6614-3a94-4478-9cab-ca3aefdf940e"
 ELSEWHERE = "0f6d5c3b-2a19-4e87-9b10-5d4c3b2a1908"
 BLOCK_PAGE = "https://commons.wikimedia.org/wiki/File:Printing_with_Hand_Carved_Block.jpg"
 BLOCK_FILE = "https://upload.wikimedia.org/wikipedia/commons/3/3c/Printing_with_Hand_Carved_Block.jpg"
+TEST_KEYS = MuseumKeys(smithsonian="test-smithsonian-key", europeana="test-europeana-key")
 
 
 def openverse_record(identifier: str) -> str:
@@ -32,6 +34,7 @@ def pages(routes: dict[str, Reply | list[Reply]]) -> tuple[OpenPicturePages, Rec
             WikimediaCommonsAdapter(source_http(recorder, "wikimedia_commons"), clock=clock),
             OpenverseAdapter(source_http(recorder, "openverse"), clock=clock),
             FlickrPhotos(source_http(recorder, "flickr"), clock=clock),
+            MuseumPictures(source_http(recorder, "museums"), keys=TEST_KEYS, clock=clock),
         ),
         recorder,
     )

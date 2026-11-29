@@ -131,7 +131,7 @@ def held(monkeypatch: pytest.MonkeyPatch) -> Held:
     monkeypatch.setattr(document_reads, "page_in_language", in_english)
     monkeypatch.setattr(document_reads, "rebuild_wanted", rebuild_wanted)
     monkeypatch.setattr(page_export_files, "page_file", page_file)
-    monkeypatch.setattr(export_files, "picture_files", lambda client, *, site=None: NoPictures())
+    monkeypatch.setattr(export_files, "picture_files", lambda client, *, sites=(): NoPictures())
     monkeypatch.setattr(export_deps, "media_bucket", lambda: state.bucket)
     free = WaitedSlots(PAGE_EXPORT_BUILDS_AT_ONCE, wait_seconds=0.05, retry_after=BUSY_RETRY_SECONDS)
     monkeypatch.setattr(export_deps, "_page_export_builds", free)

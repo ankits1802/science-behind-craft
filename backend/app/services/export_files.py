@@ -34,6 +34,7 @@ from .export_pictures import Picture, PictureSource, export_pictures
 from .export_store import Admission, BuiltExport, ExportFile, ExportObjects, stored_export_link
 from .lesson_deck import lesson_deck
 from .naming import export_file_name, lesson_file_name
+from .object_store import media_bucket_origin
 
 __all__ = [
     "EXPLAINER_ENTITY",
@@ -101,7 +102,10 @@ async def opened_export_tools(
     async with source_client(settings.research_contact_email) as client:
         yield ExportTools(
             objects=objects,
-            pictures=picture_files(client, site=settings.public_web_url),
+            pictures=picture_files(
+                client,
+                sites=(settings.public_web_url, settings.public_api_url, media_bucket_origin(settings)),
+            ),
             apa=apa_references,
             clock=lambda: datetime.now(UTC),
             builds=builds,

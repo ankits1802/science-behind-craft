@@ -1,0 +1,30 @@
+{
+ "status": 200,
+ "responseCode": 1,
+ "response": {
+  "id": "ld1-1643406825086-1643406867555-2",
+  "title": "Bidri Plate",
+  "unitCode": "NMNHANTHRO",
+  "type": "edanmdm",
+  "url": "edanmdm:nmnhanthropology_8450016",
+  "content": {
+   "freetext": {
+    "name": [
+     {
+      "label": "Donor Name",
+      "content": "Dr. Leo S. Figiel"
+     }
+    ]
+   },
+   "descriptiveNonRepeating": {
+    "title": {
+     "label": "title",
+     "content": "Bidri Plate"
+    },
+    "record_ID": "nmnhanthropology_8450016",
+    "record_link": "http://n2t.net/ark:/65665/3578737d0-3275-4211-9a21-7b8ae3dc0a6a",
+    "data_source": "NMNH - Anthropology Dept."
+   }
+  }
+ }
+}

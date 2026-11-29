@@ -124,7 +124,7 @@ async def test_without_a_declaration_an_upload_returns_only_the_link_for_the_per
     assert (shown["uploadMethod"], shown["uploadTypes"], shown["uploadMaxBytes"]) == (
         "PUT",
         UPLOAD_TYPES,
-        10 * 1024 * 1024,
+        50 * 1024 * 1024,
     )
     ((slot, declaration),) = seen
     assert (slot.craft_slug, slot.stage_id, slot.claim_ids, declaration) == (

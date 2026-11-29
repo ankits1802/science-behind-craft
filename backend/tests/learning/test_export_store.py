@@ -344,12 +344,14 @@ async def test_the_site_s_own_pictures_are_read_only_from_its_own_https_host() -
 
     own = "https://kalavigyan.example/monographs/kutch-ajrakh/img/cloth.jpg"
     async with httpx.AsyncClient(transport=httpx.MockTransport(answer)) as client:
-        files = picture_files(client, site="https://kalavigyan.example")
+        files = picture_files(client, sites=("https://kalavigyan.example",))
         assert (await files.picture(own))[1:4] == b"PNG"
         with pytest.raises(InvalidInput):
             await files.picture("https://elsewhere.example/monographs/kutch-ajrakh/img/cloth.jpg")
         with pytest.raises(InvalidInput):
-            await picture_files(client, site="http://localhost:3000").picture("http://localhost:3000/a.png")
+            await picture_files(client, sites=("http://localhost:3000",)).picture(
+                "http://localhost:3000/a.png"
+            )
     assert asked == [own]
 
 

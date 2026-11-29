@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import asyncio
 import logging
 from collections.abc import Awaitable, Callable, Iterable, Sequence
 from dataclasses import dataclass
@@ -19,7 +20,6 @@ from .object_store import media_bucket
 
 __all__ = [
     "MATERIAL_CARD_WAIT_SECONDS",
-    "MOLECULES_PER_SECTION",
     "MOLECULE_CANDIDATES_MAX",
     "PLAYED_FIELDS",
     "LinkedCompound",
@@ -34,7 +34,6 @@ logger = logging.getLogger(__name__)
 
 MATERIAL_CARD_WAIT_SECONDS = 20.0
 MOLECULE_CANDIDATES_MAX = 6
-MOLECULES_PER_SECTION = 3
 PLAYED_FIELDS = frozenset({"CHEMISTRY"})
 
 Bucket = Callable[[], ConformerObjects | None]
@@ -107,16 +106,12 @@ class MoleculeBuilder:
         if matter is None:
             return Built()
         played = played_compounds(matter) if ask.section.discipline in PLAYED_FIELDS else []
-        candidates = _distinct([*molecule_candidates(matter, ask.blocks), *played])[:MOLECULE_CANDIDATES_MAX]
+        candidates = _distinct([*molecule_candidates(matter, ask.blocks), *played])
         if not candidates:
             return Built()
         cache = ConformerCache(objects=objects, source=await self._pubchem())
-        drawn: list[LinkedCompound] = []
-        for candidate in candidates:
-            if len(drawn) == MOLECULES_PER_SECTION:
-                break
-            if await cache.conformer(candidate.pubchem_cid) is not None:
-                drawn.append(candidate)
+        found = await asyncio.gather(*(cache.conformer(candidate.pubchem_cid) for candidate in candidates))
+        drawn = [candidate for candidate, sdf in zip(candidates, found, strict=True) if sdf is not None]
         return _molecules(ask, drawn, matter)
 
 

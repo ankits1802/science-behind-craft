@@ -232,12 +232,13 @@ neither: order is set only when a source states the sequence, and no two stages 
   so. It cites at least one claim, except in a category dossier, where a question with no claim
   names the `subCategories` no source was found for.
 
-### Pictures (`pictures`, `I..`, at most 16; `curation/records.Picture`)
+### Pictures (`pictures`, `I..`, at most 150; `curation/records.Picture`)
 
 `url`, `pageUrl`, `author`, `licence`, `licenceUrl`, `caption`, and the `claimIds` or `stageId`
 it shows (at least one). The licence or licence URL is on the open-licence allow-list
-(`research/licences.open_licence`). No screenshots of other sites. At most 16 pictures
-(`limits.PICTURES_MAX`; 6 in schema 1). Optional, for the craft page:
+(`research/licences.open_licence`). No screenshots of other sites. At most 150 pictures,
+one for every fact a dossier may hold (`limits.PICTURES_MAX` is `CLAIMS_MAX`, decision 0261; 16 from
+decision 0095, 6 in schema 1). Optional, for the craft page:
 
 - `placement {chapter, role, stageId?, materialId?}`: `chapter` a key of
   `research/chapter_keys.CHAPTER_KEYS` (`glance`, `made`, `chem`, `why`, `history`, `market`,

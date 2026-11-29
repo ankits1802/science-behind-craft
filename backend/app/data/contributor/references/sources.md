@@ -23,7 +23,7 @@ through the very same adapters, keys and limits:
 | Reference | Wikipedia, Wikidata | `search_sources`; `lookup` for one item |
 | Web | SearXNG, then Brave when it finds too little | `search_sources` |
 | Compounds | PubChem, with its GHS hazard records | `lookup` |
-| Pictures | Wikimedia Commons, Openverse; Flickr pages too when placing one | `search_sources` with kinds pictures, then `give_pictures` with its `page_url` |
+| Pictures | Wikimedia Commons, Openverse, Europe PMC's open figures; Flickr pages and museum open-access pages (The Met, Cleveland, the Smithsonian, Europeana, the Rijksmuseum) too when placing one | `search_sources` with kinds pictures, then `give_pictures` with its `page_url` |
 | Snapshots | the Wayback Machine | `read_source` with archive; it names an existing one too |
 
 A source found anywhere else is judged by the same rules below.
@@ -89,7 +89,9 @@ never shown; pages show only the short quote and its citation.
   licence declared open that the page itself contradicts is refused. The source tools mark each
   stated licence open or not by the very test the gates apply; open means KalaVigyan may hand the
   text on, which NC and ND are not.
-- **A picture from elsewhere** (Wikimedia Commons, Openverse or Flickr) needs a licence that lets
+- **A picture from elsewhere** (Wikimedia Commons, Openverse, Flickr or a museum's open-access
+  collection: The Met, the Cleveland Museum of Art, the Smithsonian, Europeana, the Rijksmuseum,
+  whose licence is read from the museum's own record) needs a licence that lets
   KalaVigyan, which is non-commercial, show it: CC0, the public domain or the public domain mark,
   PDDL, CC BY or CC BY-SA, any version, and their non-commercial (NC) and no-derivatives (ND) forms,
   CC BY-NC, CC BY-NC-SA, CC BY-ND and CC BY-NC-ND; the Government Open Data License - India
@@ -99,9 +101,10 @@ never shown; pages show only the short quote and its citation.
   non-commercial use"), which is shown but, granting no open licence, never handed on. Curated
   dossier pictures and Europe PMC figures follow the same rules. Never "all rights reserved", terms
   that are not a public licence (such as "free for personal use"), or a picture whose page states no
-  licence or names no author. It is credited
-  where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via Flickr", or "via Openverse
-  from" the site that holds it), linked to its page.
+  licence, or names no author under a licence that asks for attribution (a public domain or CC0
+  picture with no author is credited "Author unknown"). It is credited
+  where it is shown: "Photo: Author, licence, via Wikimedia Commons" ("via Flickr", "via" the museum, or "via
+  Openverse from" the site that holds it), linked to its page.
 - **An NC picture is shown, never handed on.** KalaVigyan's pages and answers show it; the page's
   PDF and Word name it and link its page in its place, an MCP tool names it by its page instead of
   handing back its file (a pictures search gives no file addresses for it, and `give_pictures`

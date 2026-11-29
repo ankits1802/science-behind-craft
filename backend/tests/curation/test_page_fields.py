@@ -139,7 +139,7 @@ def test_the_schema_refuses_new_fields_off_the_contract(change: Callable[[dict[s
         Dossier.model_validate(plain)
 
 
-def test_sixteen_pictures_with_sizes_focal_boxes_and_placements_are_read() -> None:
+def test_a_picture_for_every_fact_with_sizes_focal_boxes_and_placements_is_read() -> None:
     pictures = [picture(f"I{number:02d}", width=4000, height=3000) for number in range(1, PICTURES_MAX + 1)]
     pictures[0] |= {
         "placement": {"chapter": "glance", "role": "MASTHEAD"},
@@ -148,7 +148,7 @@ def test_sixteen_pictures_with_sizes_focal_boxes_and_placements_are_read() -> No
     }
     dossier = changed_dossier(with_pictures(*pictures))
     first = dossier.pictures[0]
-    assert len(dossier.pictures) == 16
+    assert len(dossier.pictures) == PICTURES_MAX == 150
     assert (first.width, first.height, first.stand_in) == (4000, 3000, "Tasar silk, not ajrakh")
     assert first.placement is not None and (first.placement.chapter, first.placement.role) == (
         "glance",

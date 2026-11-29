@@ -142,3 +142,11 @@ def test_what_is_not_a_whole_picture_of_a_fair_size_is_refused(made: bytes) -> N
 def test_a_file_over_the_size_limit_is_refused_before_it_is_read() -> None:
     with pytest.raises(InvalidInput):
         inspected_image(_png(800, 600) + bytes(IMAGE_BYTES_MAX))
+
+
+def test_a_full_size_photograph_of_twenty_megabytes_is_received_under_the_fifty_megabyte_limit() -> None:
+    assert IMAGE_BYTES_MAX == 50 * 1024 * 1024
+    big = _png(800, 600, _png_chunk(b"IDAT", bytes(20 * 1024 * 1024)))
+    assert len(big) > 10 * 1024 * 1024
+    found = inspected_image(big)
+    assert (found.width, found.height) == (800, 600)

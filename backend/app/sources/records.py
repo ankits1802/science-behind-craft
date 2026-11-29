@@ -26,6 +26,7 @@ __all__ = [
     "published_since",
     "query_terms",
     "title_of",
+    "whole_number",
 ]
 
 AUTHORS_MAX = 50
@@ -115,6 +116,16 @@ def https_or_none(value: Any) -> str | None:
         return https_url(text)
     except ValueError:
         return None
+
+
+def whole_number(value: Any) -> int | None:
+    if isinstance(value, bool):
+        return None
+    if isinstance(value, int):
+        return value if value > 0 else None
+    if isinstance(value, str) and value.isdigit():
+        return int(value) or None
+    return None
 
 
 def partial_date_of(value: Any) -> str | None:

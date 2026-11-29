@@ -496,14 +496,15 @@ your text, and supplying a source counts against the hour's fact proposals.
   share it, that the Centre may publish it without their name, which cannot be revoked once
   approved, and for an AI image the tool, the model and the prompt. Never fill the declaration in.
 - `give_pictures` gives up to ten pictures of one craft under one declaration. A picture already in
-  the chat comes as `image_url` (an https link, at most 10 MB) or `image_base64` (at most 6 MB, 12 MB
-  together) with its caption and alt text, the declaration and the person's own words confirming it.
+  the chat comes as `image_url` (an https link, at most 50 MB) or `image_base64` (at most 6 MB, 12 MB
+  together; a larger one comes as `upload` true, at most 50 MB) with its caption and alt text, the declaration and the person's own words confirming it.
 - A picture still outside the chat comes as `upload` true, and you send the person its single-use
   link: within 30 minutes they sign in, declare the picture, see it as it will be shown and drop
   the file. An agent with a shell may pass the confirmed declaration and PUT the bytes to the
   presigned `upload_url`.
 - A picture from elsewhere, one `search_sources` found or any Wikimedia Commons, Openverse or Flickr
-  page, comes as `page_url` with its facts, a caption you write from them, its alt text and its
+  page or a museum object's open-access page (the museums `references/sources.md` names), comes as
+  `page_url` with its facts, a caption you write from them, its alt text and its
   place: `slot` `MASTHEAD` for the top of the page, `stage_id` for a stage, nothing for a chapter's
   plate. It needs no declaration: the server reads its licence and author itself, takes public
   domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and CC BY of any version with

@@ -102,15 +102,33 @@ async def linked(session: AsyncSession, claim_id: uuid.UUID, provider: str, titl
     return row.id
 
 
-async def test_an_uncurated_page_serves_its_world_s_stored_pictures_and_a_searched_one_never_leads(
+async def test_an_uncurated_page_serves_its_world_s_stored_pictures_and_only_one_naming_the_craft_leads(
     session: AsyncSession,
 ) -> None:
     craft, claim_id = await akola(session)
     elsewhere = await linked(session, claim_id, "openverse", DHAMADKA)
     named = await linked(session, claim_id, "openverse", "Dabu printing at Akola")
+    worldly = await linked(session, claim_id, "openverse", "Dabu printing in Rajasthan")
     picked = await linked(session, claim_id, "curation", DHAMADKA)
     records = await craft_page_records(session, craft)
     assert records.curated is None and claim_id in {view.id for view in records.views}
     served = {picture.media.id: picture.may_lead for picture in records.pictures}
-    assert served == {named: False, picked: True}
+    assert served == {named: True, worldly: False, picked: True}
     assert elsewhere not in served
+
+
+async def test_a_craft_s_register_description_is_on_its_page_and_left_out_when_blank(
+    session: AsyncSession,
+) -> None:
+    craft, _ = await akola(session)
+    craft.description = "  Dabu prints of Akola are resist printed with clay and gum.  "
+    await session.flush()
+    described = await craft_page_records(session, craft)
+    assert (
+        described.craft.register_description == "Dabu prints of Akola are resist printed with clay and gum."
+    )
+    craft.description = "   "
+    await session.flush()
+    blank = await craft_page_records(session, craft)
+    assert blank.craft.register_description is None
+    assert blank.craft.model_dump(mode="json", by_alias=True)["registerDescription"] is None

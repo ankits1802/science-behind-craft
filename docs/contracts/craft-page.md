@@ -152,7 +152,10 @@ term lookup that would research (decision 0079 item 4). A signed-out reader who 
 taken to sign in and returned to it. The full transcript of a field recording (`/voices/<id>`,
 decision 0084) is public since decision 0097, scrubbed and credited as the portals send it. Not on
 the page and still signed in, because they are personal data under their own consent terms:
-artisan conversation recordings (decision 0083), testimony waiting for review (decision 0083 item
+artisan conversation recordings (decision 0083; since decision 0261 an approved quote's own turn is
+played beside it, `PageVoice.audioPath`, `GET /api/field-voices/testimony/{contributionId}/audio`,
+only while its speaker's `RECORDING_PLAYBACK` consent to the current notice stands,
+`services/recording_playback`), testimony waiting for review (decision 0083 item
 16) and a reader's own records. An answer stays its asker's unless the asker shares a version by
 link (decision 0097); what an answer built for the craft reaches the page only as a registered
 component of the library or an AI asset, never with its asker.
@@ -303,8 +306,10 @@ lookups).
 | `market_gi` | `market` | imitation: the dossier's `market.imitation` claims in their order (`CraftGiRecord.imitationClaimIds`, decision 0167), then every claim `gi_registry.states_imitation` reads, by level then dossier order, each citing a GI journal, at most `IMITATION_MAX` |
 | `artisan_voice` | `people` | version 2: the portals' quotes and approved testimony (`voices`, newest first, at most 6) |
 
-The page builds no `expert_view` (model-composed takes), `quiz` (made per answer), `compare` (its
-own route), `map_layer` (the region story carries the layers), `what_if`, `concept_graph`,
+The page's chapters build no `expert_view`, `quiz` or `compare`; since decision 0261 a curated
+craft's monograph document draws them beside the chapters (`services/document_learning`: its stored
+expert takes whose facts the page holds, a quiz of its chapters' sentences and a compare table with
+its kin crafts). The page builds no `map_layer` (the region story carries the layers), `what_if`, `concept_graph`,
 `zoom_story`, `supply_map` or `measure` (retired rather than built, decision 0162), nor the
 declared kinds. An answer's pieces do not join the chapters: a piece registered as a library
 component reaches a monograph document through the component library
@@ -548,9 +553,12 @@ at most `PICTURES_SHOWN_MAX`, field photos left to its gallery), each passing th
 stored pictures pass (`served_pictures.served_picture`: not a shop's, and a `TEXT` link of a
 searched picture only while its title names the craft's world, read for the craft by
 `craft_picture_context.picture_context_of`; `docs/contracts/explainer.md`, Choosing). A searched
-picture linked by its words alone never takes the `HERO` role: the masthead shows a curator's
-pick or a picture a `VISION` link holds, else its typographic plate, and a
-searched picture stays a plate of its chapter (decision 0215).
+picture linked by its words alone takes the `HERO` role only when its title names the craft itself,
+by its name, local name or an alias (`craft_picture_context.craft_name_context`, decision 0261): the
+masthead shows a curator's pick, a picture a `VISION` link holds (a contributor's check marked it as
+showing the craft) or a searched picture naming the craft (`craft_page_records.may_lead`), else its
+typographic plate, and a searched picture naming only the craft's places or family stays a plate of
+its chapter (decision 0215).
 
 ## Dossier fields the page reads (curation schema 2)
 
@@ -567,7 +575,7 @@ holds each to its claim:
   RECORD, STAGE, MATERIAL), stageId, materialId}`, `focal {x, y, width, height}` (fractions),
   `width` and `height` (the file's, read from Commons by the fetch tool) and `standIn` (what the
   picture shows when it is not this craft or its place). One `MASTHEAD`, one `OPENER` per chapter, a
-  `STAGE` with its stage and a `MATERIAL` with its material. At most 16 pictures (was 6).
+  `STAGE` with its stage and a `MATERIAL` with its material. At most 150 pictures, a picture for every fact a dossier may hold (`limits.PICTURES_MAX`, decision 0261; 16 from decision 0095, 6 before).
 - `nativeNames[{text, language, script, claimId}]`: a name the claim's quote states the craft is
   called, the text occurring in that quote; these fill `localNames` and the masthead's name.
 
@@ -585,7 +593,7 @@ them for today's screen; the chapters reuse their builders.
 
 | Part | Fields | Notes |
 |---|---|---|
-| `PageCraft` | `slug, name, path, id, displayName, localName, localNames[LocalName], categoryName, subCategoryName, familyLabel, kindLabel, giStatus (GI, NON_GI, null), stateOfPractice[], stateOfOrigin[]` | `CraftRef` plus the register's facts. `displayName` is the reader's name: the register name with the corrections of `data/craft_names.json`, or for a catch-all row its kind's other name ("Other hand block printing"). `familyLabel` and `kindLabel` are the editorial labels of its category and sub-category from `data/craft_families.json`; `categoryName` and `subCategoryName` stay the register's words |
+| `PageCraft` | `slug, name, path, id, displayName, localName, localNames[LocalName], categoryName, subCategoryName, familyLabel, kindLabel, giStatus (GI, NON_GI, null), stateOfPractice[], stateOfOrigin[], registerDescription?` | `CraftRef` plus the register's facts. `registerDescription` (decision 0261) is the register's own description, left out when blank; a craft without a monograph shows it under its record, credited as the craft list's own description, not yet checked against a cited source. `displayName` is the reader's name: the register name with the corrections of `data/craft_names.json`, or for a catch-all row its kind's other name ("Other hand block printing"). `familyLabel` and `kindLabel` are the editorial labels of its category and sub-category from `data/craft_families.json`; `categoryName` and `subCategoryName` stay the register's words |
 | `LocalName` | `name, language, script, claimIds[] (one or more)` | a name a dossier states the craft itself is called, in the dossier's order; filled from its `nativeNames` whose claim the page shows (`services/craft_page`), so a craft without a dossier lists none |
 | `PageTabs` | `process, region, sharedScience, sources, evidence` | deprecated; `process` when the page has stages or reactions, `region` when the craft has a cited location or a state of practice the LGD register knows, `sharedScience` when the shared-science view has a node, `sources` when a source is listed, `evidence` whenever the page lists a claim |
 | `PageDepth` | `basis (CURATED, STORED_CLAIMS, REGISTER), coverage (FULL, THIN) or null, claims, sources, stages, pictures` | counts of the whole page, the same for every reader |
@@ -631,7 +639,7 @@ writes for the craft's kind, with its display name; prompts for Ask, not cited t
 | `PageTerm` | `key (term key or null), label, names[], meaning, language, script, claimIds[]` | kept as `glossary`; curated: the dossier's meaning and claims; not curated: `meaning` null |
 | `PagePicture` | `media: MediaRef, caption, role (HERO, OVERVIEW, STAGE), stageId, claimIds[]` | deprecated (`PagePlate` carries it); one `HERO` at most, which the public summary reads |
 | `PageQuestion` | `key, question, settledBy, claimIds[]` | deprecated (`open_questions` carries it) |
-| `PageVoice` | `itemId, origin (DESIGNER, FIELD_REPOSITORY, KALAVIGYAN), speaker {name or null, line, role (ARTISAN, DESIGNER), yearsInCraft, district, state}, quote (600 at most), language, english, englishSource, sourceId, locator, workshop, recordedOn, corroboratedBy[], stage, citation, recordingId` | deprecated (`artisan_voice` carries the same `VoiceQuote`); "Show all N" (`fieldVoicesTotal.quotes`) pages `GET /api/crafts/{slug}/field-voices?kind=quotes`; `recordingId` opens `/voices/<id>` for a signed-in reader |
+| `PageVoice` | `itemId, origin (DESIGNER, FIELD_REPOSITORY, KALAVIGYAN), speaker {name or null, line, role (ARTISAN, DESIGNER), yearsInCraft, district, state}, quote (600 at most), language, english, englishSource, sourceId, locator, workshop, recordedOn, corroboratedBy[], stage, citation, recordingId, audioPath?` | deprecated (`artisan_voice` carries the same `VoiceQuote`); "Show all N" (`fieldVoicesTotal.quotes`) pages `GET /api/crafts/{slug}/field-voices?kind=quotes`; `recordingId` opens `/voices/<id>` for a signed-in reader |
 | `PageFieldPhoto` | `itemId, origin, imageUrl, width, height, caption, alt, credit, credited[], workshop, takenOn, groups[] (one or more), statement, rightsHolder, licence (always null)` | carried by `field_photos`; never offered for reuse or download |
 
 ### Process (deprecated; `process_ladder` and `reaction_player` carry it)

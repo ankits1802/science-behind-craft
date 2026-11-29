@@ -26,8 +26,10 @@ from .licences import (
     no_derivatives,
     shown_licence,
 )
+from .museum_links import MUSEUM_NAMES, MUSEUM_PAGES, museum_link
 
 __all__ = [
+    "AUTHOR_UNKNOWN",
     "COMMONS",
     "FLICKR",
     "OPENVERSE",
@@ -41,13 +43,14 @@ __all__ = [
     "credited_licence",
     "credited_via",
     "flickr_photo_id",
+    "needs_attribution",
     "open_link",
     "open_source",
     "photo_credit",
 ]
 
-COMMONS, OPENVERSE, FLICKR = OPEN_PICTURE_SITES
-SITE_NAMES = {COMMONS: "Wikimedia Commons", OPENVERSE: "Openverse", FLICKR: "Flickr"}
+COMMONS, OPENVERSE, FLICKR = OPEN_PICTURE_SITES[:3]
+SITE_NAMES = {COMMONS: "Wikimedia Commons", OPENVERSE: "Openverse", FLICKR: "Flickr", **MUSEUM_NAMES}
 OPEN_TERMS_VERSION = "open-licence-2026-11-24"
 PHOTO_PREFIX = "Photo: "
 ACCEPTED = (
@@ -57,12 +60,18 @@ ACCEPTED = (
 )
 NOT_A_PICTURE_PAGE = (
     "{url} is not a picture's page on Wikimedia Commons (commons.wikimedia.org/wiki/File:...), Openverse "
-    "(openverse.org/image/<id>) or Flickr (flickr.com/photos/<owner>/<id>)"
+    "(openverse.org/image/<id>), Flickr (flickr.com/photos/<owner>/<id>), " + MUSEUM_PAGES
 )
 NO_LICENCE = f"Its page states no licence, so it cannot be shown; {ACCEPTED}."
 RESERVED = "Its licence, {licence}, reserves all rights, so it cannot be shown; " + ACCEPTED + "."
 NOT_OPEN = "Its licence, {licence}, is not one KalaVigyan takes; " + ACCEPTED + "."
-NO_AUTHOR = "Its page names no author to credit, so it cannot be shown."
+NO_AUTHOR = "Its page names no author to credit, and its licence asks for one, so it cannot be shown."
+AUTHOR_UNKNOWN = "Author unknown"
+PUBLIC_DOMAIN = re.compile(
+    r"\b(?:cc0|cc\s*zero|creative\s+commons\s+zero|public\s+domain|pddl|pdm|pd)\b|publicdomain/",
+    re.IGNORECASE,
+)
+ATTRIBUTION = re.compile(r"\bby\b|/licenses/", re.IGNORECASE)
 UNCREDITED = frozenset(
     {"unknown", "unknown author", "author unknown", "anonymous", "not provided", "n/a", "none", "no author"}
 )
@@ -145,7 +154,7 @@ def open_link(url: str) -> OpenLink:
     parts = urlsplit(url.strip())
     host = (parts.hostname or "").lower()
     if parts.scheme == "https":
-        for read in (_commons_link, _openverse_link, _flickr_link):
+        for read in (_commons_link, _openverse_link, _flickr_link, _museum_link):
             found = read(host, parts)
             if found is not None:
                 return found
@@ -154,7 +163,7 @@ def open_link(url: str) -> OpenLink:
 
 def open_source(record: OpenPictureRecord) -> OpenSource:
     licence = credited_licence(record.licence, record.licence_url)
-    author = credited_author(record.author)
+    author = credited_author(record.author, licence=licence)
     via = credited_via(record.site, record.original_site)
     return OpenSource(
         site=record.site,
@@ -187,11 +196,17 @@ def credited_licence(name: str | None, url: str | None) -> str:
     return _licence_of_url(url) or named
 
 
-def credited_author(author: str | None) -> str:
+def credited_author(author: str | None, *, licence: str) -> str:
     shown = _visible(author)
-    if not shown or shown.casefold().rstrip(".") in UNCREDITED:
+    if shown and shown.casefold().rstrip(".") not in UNCREDITED:
+        return clipped(shown, OPEN_AUTHOR_CHARS)
+    if needs_attribution(licence):
         raise InvalidInput(NO_AUTHOR)
-    return clipped(shown, OPEN_AUTHOR_CHARS)
+    return AUTHOR_UNKNOWN
+
+
+def needs_attribution(licence: str) -> bool:
+    return ATTRIBUTION.search(licence) is not None or PUBLIC_DOMAIN.search(licence) is None
 
 
 def credited_via(site: str, original_site: str | None) -> str:
@@ -258,6 +273,11 @@ def _flickr_link(host: str, parts: SplitResult) -> OpenLink | None:
             return None
         return OpenLink(FLICKR, str(flickr_photo_id(short["code"])), f"https://flic.kr/p/{short['code']}")
     return None
+
+
+def _museum_link(host: str, parts: SplitResult) -> OpenLink | None:
+    found = museum_link(host, parts)
+    return None if found is None else OpenLink(*found)
 
 
 def _licence_of_url(url: str | None) -> str | None:
