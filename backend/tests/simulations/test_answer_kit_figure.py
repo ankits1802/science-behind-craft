@@ -99,7 +99,7 @@ def second(ask: BuildAsk) -> BuildAsk:
     return replace(ask, section=ask.section.model_copy(update={"id": "s2"}))
 
 
-async def test_a_section_draws_its_kit_figure_after_the_answer_s_generated_explainers_are_spent() -> None:
+async def test_a_section_draws_its_kit_figure_after_another_section_s_generated_explainer() -> None:
     matter, kut, vat = basic_sections()
     explainer = DraftModel([recorded_draft() | {"html": KUT_AT_THE_BAR}])
     build = builder(DraftModel([]), matter=matter, explainer=explainer)
@@ -152,11 +152,11 @@ async def test_a_section_draws_no_kit_figure_of_a_change_its_own_prose_does_not_
 
 
 def test_one_concept_is_drawn_once_and_never_also_built_or_pictured() -> None:
-    answer = AnswerConcepts(limit=1)
+    answer = AnswerConcepts()
     assert answer.draw("reaction:vat")
     assert not answer.draw("reaction:vat")
     assert not answer.take("reaction:vat") and not answer.picture("reaction:vat")
-    assert answer.take("reaction:kut") and not answer.take("reaction:other")
+    assert answer.take("reaction:kut") and answer.take("reaction:other") and not answer.take("reaction:kut")
 
 
 def test_the_generated_explainer_s_builder_may_draw_a_kit_figure_in_its_place() -> None:

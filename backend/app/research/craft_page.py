@@ -88,6 +88,7 @@ class PageCraft(CraftRef):
     gi_status: Literal[*GI_STATUSES] | None
     state_of_practice: list[str]
     state_of_origin: list[str]
+    register_description: str | None = Field(default=None, min_length=1)
 
 
 class SearchedFor(ContractModel):

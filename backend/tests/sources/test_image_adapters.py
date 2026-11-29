@@ -2,6 +2,7 @@ import json
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -10,9 +11,10 @@ from app.research.images import (
     ImageQuery,
     clipped,
     media_ref_of,
-    same_site,
+    site_of,
     without_tracking,
 )
+from app.services.picture_sites import blocked_picture
 from app.sources.images.openverse import OpenverseAdapter
 from app.sources.records import UnusableRecord
 from app.sources.reference.commons import WikimediaCommonsAdapter
@@ -143,7 +145,7 @@ def test_an_openverse_result_without_an_open_licence_or_credit_is_left_out(chang
         adapter._candidate(record | change, RETRIEVED)
 
 
-async def test_searxng_image_results_are_link_cards_served_by_the_page_site() -> None:
+async def test_searxng_image_results_are_link_cards_whose_picture_may_come_from_another_host() -> None:
     recorder = Recorder({SEARXNG: Reply("searxng_images.synthetic.json")})
     adapter = SearxngAdapter(
         source_http(recorder, "searxng"),
@@ -154,15 +156,19 @@ async def test_searxng_image_results_are_link_cards_served_by_the_page_site() ->
     found = await adapter.images(ImageQuery(text="Kutch Ajrakh resist paste"), 10)
     assert [image.page_url for image in found] == [
         "https://collections.vam.ac.uk/item/O132500/",
+        "https://shop.example.in/ajrakh-resist-printed-stole",
         "https://museum.example.org/collection/ajrakh-resist-paste",
     ]
-    vam, museum = found
+    vam, stole, museum = found
+    assert stole.image_url == "https://cdn.imagehost.example.net/stole-ajrakh.jpg"
+    assert blocked_picture(page_url=stole.page_url, image_url=stole.image_url, title=stole.title)
+    assert not blocked_picture(page_url=museum.page_url, image_url=museum.image_url, title=museum.title)
     assert vam.image_url == "https://framemark.vam.ac.uk/collections/2015HK4003/full/!100,100/0/default.jpg"
     assert (vam.width, vam.height, vam.site, vam.licence) == (None, None, "collections.vam.ac.uk", None)
     assert (museum.width, museum.height, museum.author) == (1200, 800, "Museum photography studio")
     assert recorder.requests[0].url.params["categories"] == "images"
     cards = [media_ref_of(image, media_id=uuid.uuid4(), source_id=None) for image in found]
-    assert [card.display for card in cards] == ["LINK_CARD", "LINK_CARD"]
+    assert [card.display for card in cards] == ["LINK_CARD", "LINK_CARD", "LINK_CARD"]
 
 
 async def test_a_reserved_unknown_or_uncredited_picture_becomes_a_link_card_and_an_nc_one_is_shown() -> None:
@@ -193,10 +199,11 @@ async def test_a_reserved_unknown_or_uncredited_picture_becomes_a_link_card_and_
         ("https://localhost/page", "https://localhost/a.jpg", False),
     ],
 )
-def test_an_image_is_from_the_page_site_only_when_both_share_a_registrable_name(
+def test_two_addresses_are_one_site_only_when_both_share_a_registrable_name(
     page: str, image: str, same: bool
 ) -> None:
-    assert same_site(page, image) is same
+    first, second = (site_of(urlsplit(url).hostname or "") for url in (page, image))
+    assert (first is not None and first == second) is same
 
 
 def test_tracking_parameters_are_dropped_and_other_parameters_kept() -> None:

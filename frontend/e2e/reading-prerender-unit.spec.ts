@@ -9,6 +9,7 @@ import { PAGE_LANGUAGES_UNAVAILABLE, serverPageLanguages } from "@/lib/monograph
 import { documentOrAbsent, DOCUMENT_UNAVAILABLE, shellParams } from "@/lib/monographRenderServer";
 import { documentDigest } from "@/lib/monographRenderShell";
 import { PRERENDERED_PAGES, prerenderedParams } from "@/lib/server/readingPages";
+import { PART_RETRY_REVALIDATE_SECONDS } from "@/lib/server/serverFetch";
 import type { StaticPages } from "@/lib/sitePagesContract";
 
 const ROUTES = join(__dirname, "..", "app", "(reading)");
@@ -58,11 +59,13 @@ test("a monograph the server does not hold is absent, and any other failed read 
   expect(route("categories", "[slug]")).toContain("requiredCraftCatalogue()");
 });
 
-async function withApiAnswering<T>(status: number | "timeout", run: () => Promise<T>): Promise<T> {
+async function withApiAnswering<T>(status: number | "timeout", run: () => Promise<T>, revalidates: number[] = []): Promise<T> {
   const holder = globalThis as unknown as { fetch: typeof fetch };
-  const saved = { fetch: holder.fetch, origin: process.env.API_ORIGIN };
+  const saved = { fetch: holder.fetch, origin: process.env.API_ORIGIN, warn: console.warn };
   process.env.API_ORIGIN = "https://api.kalavigyan.example";
-  holder.fetch = async () => {
+  console.warn = () => undefined;
+  holder.fetch = async (_input: RequestInfo | URL, init?: RequestInit) => {
+    revalidates.push((init as { next?: { revalidate?: number } } | undefined)?.next?.revalidate ?? -1);
     if (status === "timeout") throw new DOMException("The operation timed out.", "TimeoutError");
     return new Response(JSON.stringify({ detail: "Not available" }), { status, headers: { "content-type": "application/json" } });
   };
@@ -70,20 +73,28 @@ async function withApiAnswering<T>(status: number | "timeout", run: () => Promis
     return await run();
   } finally {
     holder.fetch = saved.fetch;
+    console.warn = saved.warn;
     if (saved.origin === undefined) delete process.env.API_ORIGIN;
     else process.env.API_ORIGIN = saved.origin;
   }
 }
 
-test("a craft's field voices and a page's languages are absent only when the server holds none, and any other failed read fails the render so the last good page is kept", async () => {
+test("a page whose field voices or languages cannot be read is served without them, read again once on a short cache life", async () => {
+  expect(PART_RETRY_REVALIDATE_SECONDS).toBe(300);
+  expect(FIELD_VOICES_UNAVAILABLE).toBe("The craft's field voices could not be read");
+  expect(PAGE_LANGUAGES_UNAVAILABLE).toBe("The page's languages could not be read");
   for (const failure of [503, 500, "timeout"] as const) {
-    await withApiAnswering(failure, async () => {
-      await expect(craftFieldVoices("Kutch-Ajrakh")).rejects.toThrow(FIELD_VOICES_UNAVAILABLE);
-      await expect(serverPageLanguages("craft", "Kutch-Ajrakh")).rejects.toThrow(PAGE_LANGUAGES_UNAVAILABLE);
-    });
+    const voices: number[] = [];
+    await withApiAnswering(failure, async () => expect(await craftFieldVoices("Kutch-Ajrakh")).toBeNull(), voices);
+    expect(voices).toEqual([604800, 604800, 300, 300]);
+    const languages: number[] = [];
+    await withApiAnswering(failure, async () => expect(await serverPageLanguages("craft", "Kutch-Ajrakh")).toBeNull(), languages);
+    expect(languages).toEqual([604800, 300]);
   }
+  const absent: number[] = [];
   await withApiAnswering(404, async () => {
     expect(await craftFieldVoices("No-Such-Craft")).toBeNull();
     expect(await serverPageLanguages("category", "No-Such-Category")).toBeNull();
-  });
+  }, absent);
+  expect(absent).toEqual([604800, 604800, 604800]);
 });

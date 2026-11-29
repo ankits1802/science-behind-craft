@@ -27,6 +27,7 @@ from app.services.field_voices_items import FeedPerson
 from app.services.field_voices_records import sentences_within
 
 from . import knowledge_view, testimony_store
+from .recording_playback import PLAYBACK_PATH, playable_contributions
 
 __all__ = [
     "FieldVoicesPart",
@@ -179,12 +180,16 @@ async def _merged_voices(session: AsyncSession, craft_id: uuid.UUID, *, limit: i
     told_ids = [row.item for row in rows if row.origin == TESTIMONY_RANK]
     field_voices, known = await _field_quotes(session, field_ids)
     told = await testimony_store.quote_states(session, told_ids)
+    playable = await playable_contributions(session, [quote.contribution_id for quote in told.values()])
     known |= {
         str(quote.source_id): SourceRef.model_validate(quote.source)
         for quote in told.values()
         if quote.source
     }
-    voices = {**field_voices, **{key: _testimony_voice(quote) for key, quote in told.items()}}
+    voices = {
+        **field_voices,
+        **{key: _testimony_voice(quote, quote.contribution_id in playable) for key, quote in told.items()},
+    }
     ordered = [voices[row.item] for row in rows if row.item in voices]
     shown = [voice for voice in ordered if voice.source_id in known]
     total = await _field_quote_count(session, craft_id)
@@ -260,7 +265,7 @@ async def _field_quotes(
     return voices, sources
 
 
-def _testimony_voice(quote: testimony_store.TestimonyQuote) -> PageVoice:
+def _testimony_voice(quote: testimony_store.TestimonyQuote, playable: bool) -> PageVoice:
     speaker = quote.speaker
     return PageVoice(
         item_id=quote.item_id,
@@ -283,6 +288,7 @@ def _testimony_voice(quote: testimony_store.TestimonyQuote) -> PageVoice:
         stage=None,
         citation=f"{speaker.line}, recorded {_month(quote.recorded_on)}, {KALAVIGYAN_PUBLISHER}, {quote.locator}",
         recording_id=None,
+        audio_path=PLAYBACK_PATH.format(contribution_id=quote.contribution_id) if playable else None,
     )
 
 

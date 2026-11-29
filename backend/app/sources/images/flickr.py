@@ -10,7 +10,7 @@ from app.research.open_pictures import FLICKR, OpenPictureRecord
 
 from ..adapter import Clock, utc_now
 from ..http import RatePolicy, SourceHttp
-from ..records import clean_text, https_or_none, markup_text
+from ..records import clean_text, https_or_none, markup_text, whole_number
 
 __all__ = ["FLICKR_OEMBED", "FLICKR_RATE", "FlickrPhotos", "flickr_picture"]
 
@@ -70,15 +70,5 @@ def flickr_picture(payload: Any, *, asked: str, record_url: str, read_at: dateti
 
 
 def _size(payload: dict[str, Any]) -> tuple[int | None, int | None]:
-    width, height = _whole(payload.get("width")), _whole(payload.get("height"))
+    width, height = whole_number(payload.get("width")), whole_number(payload.get("height"))
     return (width, height) if width and height else (None, None)
-
-
-def _whole(value: Any) -> int | None:
-    if isinstance(value, bool):
-        return None
-    if isinstance(value, int):
-        return value if value > 0 else None
-    if isinstance(value, str) and value.isdigit():
-        return int(value) or None
-    return None

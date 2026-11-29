@@ -10,7 +10,7 @@ from app.core.errors import ExternalFailure, NotConfigured
 from app.core.key_checks import KeyVerdict, checked_get
 from app.research.evidence import EvidenceItem, SearchQuery
 from app.research.fetcher import Fetcher
-from app.research.images import ImageCandidate, ImageQuery, clipped, same_site
+from app.research.images import ImageCandidate, ImageQuery, clipped
 
 from ..adapter import Clock, checked_k, usable_records, utc_now
 from ..http import RatePolicy, SourceHttp
@@ -97,8 +97,6 @@ class BraveAdapter(WebPageAdapter):
         image = https_or_none(properties.get("url"))
         if page is None or image is None:
             raise UnusableRecord("no https page or image")
-        if not same_site(page, image):
-            raise UnusableRecord("the image is not served by the page's own site")
         width, height = _size(properties)
         return ImageCandidate(
             provider=self.name,

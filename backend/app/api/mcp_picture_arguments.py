@@ -19,6 +19,7 @@ from app.research.image_contributions import (
 )
 from app.research.image_contributions_give import CONFIRMATION_MAX_CHARS, GIVEN_BASE64_BYTES_MAX, GivenPicture
 from app.research.image_intake_fetch import IMAGE_BASE64_BYTES_MAX, base64_chars_max
+from app.research.image_intake_types import IMAGE_BYTES_MAX
 from app.research.upload_links import SlotCraft, SlotDeclaration, UploadSlot, UploadStart
 
 from .mcp_guide_steps import HandedGuide
@@ -54,7 +55,8 @@ TOO_MUCH_BASE64 = (
 
 class GivenOrUploaded(PictureTarget):
     image_url: HttpsUrl | None = Field(
-        default=None, description="An https link to the picture itself, at most 10 MB; the server fetches it"
+        default=None,
+        description=f"An https link to the picture itself, at most {IMAGE_BYTES_MAX // (1024 * 1024)} MB; the server fetches it",
     )
     image_base64: str | None = Field(
         default=None,

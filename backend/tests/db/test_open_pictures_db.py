@@ -205,7 +205,7 @@ async def test_a_licence_or_an_author_that_fails_is_refused_by_name_before_the_f
         "domain, CC0, GODL-India, the UK OGL, a museum's open-access statement and Creative Commons BY "
         "pictures of any version, with SA, NC or ND terms too; an NC picture is shown on its pages and never "
         "handed on, an ND one is never cropped.",
-        "Its page names no author to credit, so it cannot be shown.",
+        "Its page names no author to credit, and its licence asks for one, so it cannot be shown.",
     ]
     assert (placed.given, files.asked) == (0, [])
     assert list(await session.scalars(select(OpenPicture))) == []

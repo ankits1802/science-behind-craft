@@ -181,8 +181,6 @@ class ZoomPictures:
             return found
         candidates = await self._candidates(_search_texts(ask, wanted))
         chosen = chosen_level_images(candidates, ask, wanted)
-        if FIBRE_LEVEL in wanted and FIBRE_LEVEL not in chosen:
-            chosen |= await self._figure(ask)
         if not chosen:
             return found
         kept = await self.keeper.keep(list(chosen.values()))
@@ -192,20 +190,15 @@ class ZoomPictures:
         return found
 
     async def _candidates(self, searches: Sequence[tuple[str, ...]]) -> list[ImageCandidate]:
+        sources = (*self.sources, *(() if self.figures is None else (self.figures,)))
         found = await asyncio.gather(
             *(
                 searched_images(source, texts, seconds=self.search_seconds)
                 for texts in searches
-                for source in self.sources
+                for source in sources
             )
         )
         return [candidate for batch in found for candidate in batch]
-
-    async def _figure(self, ask: PicturesAsk) -> dict[str, ChosenImage]:
-        if self.figures is None or ask.fibre is None:
-            return {}
-        found = await searched_images(self.figures, _fibre_texts(ask.fibre), seconds=self.search_seconds)
-        return chosen_level_images(found, ask, [FIBRE_LEVEL])
 
 
 def picture_level(text: str, fibre: str | None, terms: Sequence[LevelTerm] = ()) -> str | None:

@@ -9,7 +9,15 @@ from typing import Any
 from app.core.config import Settings, get_settings
 from app.core.errors import ExternalFailure, NotConfigured, failure_kind
 
-__all__ = ["SERVER_SIDE_ENCRYPTION", "ObjectStore", "PresignedGet", "media_bucket", "object_store"]
+__all__ = [
+    "SERVER_SIDE_ENCRYPTION",
+    "ObjectStore",
+    "PresignedGet",
+    "bucket_origin",
+    "media_bucket",
+    "media_bucket_origin",
+    "object_store",
+]
 
 SERVER_SIDE_ENCRYPTION = "AES256"
 SERVICE = "s3"
@@ -34,7 +42,7 @@ class ObjectStore:
 
     @property
     def host(self) -> str:
-        return f"https://{self.bucket}.s3.{self.region}.amazonaws.com"
+        return bucket_origin(self.bucket, self.region)
 
     async def put(self, key: str, body: bytes, *, content_type: str) -> None:
         await asyncio.to_thread(self._put, key, body, content_type)
@@ -142,6 +150,14 @@ def object_store(settings: Settings, *, client: Any = None) -> ObjectStore:
         region=settings.aws_region,
         client=client or _s3_client(settings.aws_region),
     )
+
+
+def bucket_origin(bucket: str, region: str) -> str:
+    return f"https://{bucket}.s3.{region}.amazonaws.com"
+
+
+def media_bucket_origin(settings: Settings) -> str | None:
+    return bucket_origin(settings.s3_bucket, settings.aws_region) if settings.s3_bucket else None
 
 
 def media_bucket() -> ObjectStore | None:

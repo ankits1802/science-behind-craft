@@ -7,7 +7,13 @@ from app.research.testimony import ARTISAN_CRAFTS_MAX, CREDIT_NAME_MAX, CREDIT_S
 from app.research.vocabulary import AnswerLanguage
 from app.schemas.common import APIModel
 
-__all__ = ["ArtisanCredit", "ArtisanProfileUpdate", "RecordingConsentRequest", "StudentProfileUpdate"]
+__all__ = [
+    "ArtisanCredit",
+    "ArtisanProfileUpdate",
+    "PlaybackConsentRequest",
+    "RecordingConsentRequest",
+    "StudentProfileUpdate",
+]
 
 
 class StudentProfileUpdate(APIModel):
@@ -32,3 +38,7 @@ class ArtisanProfileUpdate(APIModel):
 class RecordingConsentRequest(APIModel):
     noticeVersion: str = Field(min_length=1, max_length=40)
     language: AnswerLanguage
+
+
+class PlaybackConsentRequest(APIModel):
+    noticeVersion: str = Field(min_length=1, max_length=40)

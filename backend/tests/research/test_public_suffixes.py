@@ -1,8 +1,10 @@
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 import pytest
 
-from app.research.images import same_site, site_of
+from app.research.images import site_of
 from app.research.public_suffixes import load_public_suffixes, parse_public_suffixes
 
 LISTED = parse_public_suffixes(
@@ -87,5 +89,5 @@ def test_a_site_is_named_by_the_public_suffix_list(host: str, site: str | None) 
         ("https://d1.cloudfront.net/page", "https://d2.cloudfront.net/a.jpg"),
     ],
 )
-def test_two_sites_under_a_suffix_the_old_label_list_missed_are_not_paired(page: str, image: str) -> None:
-    assert not same_site(page, image)
+def test_two_sites_under_a_suffix_the_old_label_list_missed_are_two_sites(page: str, image: str) -> None:
+    assert site_of(urlsplit(page).hostname or "") != site_of(urlsplit(image).hostname or "")

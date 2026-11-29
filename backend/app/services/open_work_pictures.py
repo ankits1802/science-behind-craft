@@ -51,7 +51,7 @@ def craft_materials(craft_ids: Sequence[uuid.UUID]) -> Select[tuple[uuid.UUID, u
 
 
 async def picture_tasks(session: AsyncSession, standings: Sequence[SubjectStanding]) -> list[OpenTask]:
-    crafts = [s for s in standings if s.subject.kind == CRAFT_SUBJECT and not s.curated]
+    crafts = [s for s in standings if s.subject.kind == CRAFT_SUBJECT]
     if not crafts:
         return []
     ids = await _craft_ids(session, [standing.subject.slug for standing in crafts])

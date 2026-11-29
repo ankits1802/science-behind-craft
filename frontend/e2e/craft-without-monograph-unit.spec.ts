@@ -9,7 +9,7 @@ import { CraftWithoutMonograph } from "../components/craft/CraftWithoutMonograph
 import { checkedCraftPage } from "../lib/craftPageChecks";
 import { craftPageShape, type CraftPage, type NativeName } from "../lib/craftPageContract";
 import { plateMaterial } from "../lib/craftPlate";
-import { craftRecordView, provenanceParts, recordNativeName, recordProvenance } from "../lib/craftRecord";
+import { craftRecordView, provenanceParts, recordNativeName, recordProvenance, REGISTER_DESCRIPTION_CREDIT } from "../lib/craftRecord";
 import { parseShape } from "../lib/shape";
 
 const REGISTER_PAGE = join(__dirname, "..", "..", "shared", "craft.page.register.golden.json");
@@ -97,4 +97,17 @@ test("each craft family takes its material ground, and painting, instruments and
   expect(plateMaterial("More crafts", "Figurines and toys")).toBe("toys");
   expect(plateMaterial("More crafts", "Jewellery")).toBe("misc");
   expect(plateMaterial(null, null)).toBe("misc");
+});
+
+test("the craft list's own description is shown on the record, marked as the list's, and nothing when the list has none", () => {
+  const text = "Farrukhabad prints are hand block printed textiles from Farrukhabad in Uttar Pradesh.";
+  const described = craftRecordView(registerPage((page) => (page.craft.registerDescription = text)));
+  expect(described.description).toBe(text);
+  const html = renderToStaticMarkup(createElement(CraftWithoutMonograph, { record: described }));
+  expect(html).toContain('data-testid="craft-register-description"');
+  expect(html).toContain(text);
+  expect(html).toContain(REGISTER_DESCRIPTION_CREDIT.replace("'", "&#x27;"));
+  const bare = craftRecordView(registerPage());
+  expect(bare.description).toBeNull();
+  expect(renderToStaticMarkup(createElement(CraftWithoutMonograph, { record: bare }))).not.toContain("craft-register-description");
 });

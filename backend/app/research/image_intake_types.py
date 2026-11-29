@@ -30,7 +30,7 @@ __all__ = [
     "received_type",
 ]
 
-IMAGE_BYTES_MAX = 10 * 1024 * 1024
+IMAGE_BYTES_MAX = 50 * 1024 * 1024
 PNG = "image/png"
 JPEG = "image/jpeg"
 WEBP = "image/webp"

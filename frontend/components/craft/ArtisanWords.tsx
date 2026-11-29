@@ -6,7 +6,7 @@ import { FieldListMore } from "@/components/craft/FieldListMore";
 import { useFieldList } from "@/components/craft/useFieldList";
 import { TextLink } from "@/components/ui/TextLink";
 import type { FieldVoicesList, PageVoice } from "@/lib/fieldVoicesContract";
-import { FIRST_QUOTES, FULL_INTERVIEW, interviewPath, MACHINE_TRANSLATION, quotesOf, VOICES_HEADING, voiceScript } from "@/lib/fieldVoicesView";
+import { FIRST_QUOTES, FULL_INTERVIEW, HEAR_THE_SPEAKER, interviewPath, MACHINE_TRANSLATION, quotesOf, VOICES_HEADING, voiceScript } from "@/lib/fieldVoicesView";
 import { cn } from "@/lib/utils";
 
 const QUOTES_NOUN = "quotes";
@@ -38,6 +38,9 @@ function VoiceItem({ voice }: { voice: PageVoice }) {
           <Spoken voice={voice} />
           <English voice={voice} />
         </blockquote>
+        {voice.audioPath ? (
+          <audio controls preload="none" src={voice.audioPath} aria-label={HEAR_THE_SPEAKER} className="w-full max-w-measure" data-testid="field-voice-audio" />
+        ) : null}
         <figcaption className="grid gap-1 font-ui text-label text-ink-3">
           <span className="[overflow-wrap:anywhere]">{voice.citation}</span>
           {voice.recordingId ? (

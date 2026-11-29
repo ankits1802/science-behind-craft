@@ -7,11 +7,16 @@ from app.research.images import site_of
 
 __all__ = [
     "BLOCKED_PICTURE_SITES",
+    "INSTITUTION_HOST_WORDS",
+    "INSTITUTION_SITES",
+    "INSTITUTION_SUFFIX_LABELS",
+    "ONLINE_TITLE",
     "SALE_HOST_LABELS",
     "SALE_TITLE",
     "SHOP_LISTING_SEGMENTS",
     "SHOP_PATH_SEGMENTS",
     "blocked_picture",
+    "institution_page",
 ]
 
 BLOCKED_PICTURE_SITES = frozenset(
@@ -137,9 +142,8 @@ SHOP_PATH_SEGMENTS = frozenset(
 SHOP_LISTING_SEGMENTS = frozenset({"collections"})
 SALE_HOST_LABELS = frozenset({"buy", "shop", "shopping", "stock", "store"})
 SALE_TITLE = re.compile(
-    r"^\s*(?:buy|shop|online)\b"
-    r"|\bonline\s+(?:at|from|in|shopping)\b"
-    r"|\bonline\s*(?:[|–—-]|\.{3}|…|$)"
+    r"^\s*(?:buy|shop)\b"
+    r"|\bonline\s+shopping\b"
     r"|\bbest\s+prices?\b"
     r"|\b(?:for|on)\s+sale\b"
     r"|\bat\s+auction\b"
@@ -147,12 +151,32 @@ SALE_TITLE = re.compile(
     r"|\broyalty[-\s]free\b",
     re.IGNORECASE,
 )
+ONLINE_TITLE = re.compile(
+    r"^\s*online\b|\bonline\s+(?:at|from|in)\b|\bonline\s*(?:[|–—-]|\.{3}|…|$)", re.IGNORECASE
+)
+INSTITUTION_SUFFIX_LABELS = frozenset({"ac", "edu", "museum"})
+INSTITUTION_HOST_WORDS = ("museum", "archive", "library", "universit")
+INSTITUTION_SITES = frozenset(
+    {"clevelandart.org", "europeana.eu", "si.edu", "nga.gov", "loc.gov", "bl.uk", "wellcomecollection.org"}
+)
 
 
 def blocked_picture(*, page_url: str, image_url: str, title: str) -> bool:
     if SALE_TITLE.search(title):
         return True
+    if ONLINE_TITLE.search(title) and not institution_page(page_url):
+        return True
     return any(_shop_or_social(url) for url in (page_url, image_url))
+
+
+def institution_page(url: str) -> bool:
+    host = (urlsplit(url).hostname or "").casefold()
+    site = site_of(host)
+    if site is None:
+        return False
+    if site in INSTITUTION_SITES or set(site.split(".")[1:]) & INSTITUTION_SUFFIX_LABELS:
+        return True
+    return any(word in label for label in host.split(".") for word in INSTITUTION_HOST_WORDS)
 
 
 def _shop_or_social(url: str) -> bool:

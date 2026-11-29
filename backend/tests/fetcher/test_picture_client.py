@@ -31,7 +31,7 @@ async def test_the_api_asks_the_fetcher_for_the_link_and_gets_its_bytes() -> Non
     assert (found.data, found.content_type, found.final_url) == (b"png", "image/png", LINK)
     (sent,) = seen
     assert str(sent.url) == f"{FETCHER}{PICTURE_FETCH_PATH}"
-    assert json.loads(sent.content) == {"url": LINK, "maxBytes": 10 * 1024 * 1024}
+    assert json.loads(sent.content) == {"url": LINK, "maxBytes": 50 * 1024 * 1024}
 
 
 @pytest.mark.parametrize(

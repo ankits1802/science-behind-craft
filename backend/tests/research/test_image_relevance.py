@@ -1,9 +1,8 @@
 import uuid
 from datetime import UTC, datetime
 
+from app.research.blocks import IMAGES_MAX
 from app.research.image_relevance import (
-    SECTION_IMAGES_MAX,
-    SECTION_LINK_CARDS_MAX,
     ClaimText,
     PictureContext,
     choose_images,
@@ -58,13 +57,18 @@ def test_words_of_the_craft_name_do_not_make_an_image_relevant() -> None:
     assert illustration(craft_only, [claim], leave_out="") is not None
 
 
-def test_inline_pictures_come_first_and_link_cards_are_capped() -> None:
+def test_inline_pictures_come_first_and_every_relevant_link_card_follows() -> None:
     cards = [picture(f"Sticky gums printing {n}", n=n, licence=None, author=None) for n in range(1, 5)]
-    inline = picture("Indigo printing with sticky gums", n=9)
-    chosen = choose_images([*cards, inline], [STICKY], leave_out="Kutch Ajrakh", context=PRINTING_WORLD)
-    assert chosen[0].candidate is inline
-    assert len(chosen) == 1 + SECTION_LINK_CARDS_MAX
-    assert len(chosen) <= SECTION_IMAGES_MAX
+    inline = [picture(f"Indigo printing with sticky gums {n}", n=n) for n in range(9, 13)]
+    chosen = choose_images([*cards, *inline], [STICKY], leave_out="Kutch Ajrakh", context=PRINTING_WORLD)
+    assert [image.candidate for image in chosen[:4]] == inline
+    assert [image.candidate for image in chosen[4:]] == cards
+
+
+def test_a_section_shows_at_most_what_one_pictures_block_holds() -> None:
+    many = [picture(f"Sticky gums printing {n}", n=n) for n in range(1, 46)]
+    chosen = choose_images(many, [STICKY], leave_out="", context=PRINTING_WORLD)
+    assert len(chosen) == IMAGES_MAX == 40
 
 
 def test_the_same_original_image_from_two_services_is_chosen_once() -> None:

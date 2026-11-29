@@ -122,7 +122,7 @@ def held(monkeypatch: pytest.MonkeyPatch) -> Held:
     monkeypatch.setattr(export_deps, "media_bucket", lambda: state.bucket)
     monkeypatch.setattr(export_deps, "opened_export_tools", at_now)
     monkeypatch.setattr(export_deps, "_shared_export_builds", slots(SHARED_EXPORT_BUILDS_AT_ONCE))
-    monkeypatch.setattr(export_files, "picture_files", lambda client, *, site=None: state.pictures)
+    monkeypatch.setattr(export_files, "picture_files", lambda client, *, sites=(): state.pictures)
     monkeypatch.setattr(export_files, "LESSON_RENDERERS", {"html": deck})
     return state
 

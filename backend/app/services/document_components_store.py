@@ -14,6 +14,7 @@ from . import knowledge_view
 from .craft_page_snapshots import OPEN, built_page
 from .craft_page_stamp import page_stamp
 from .document_components import DocumentStructure, block_citations, document_structure
+from .document_learning import page_learning
 from .open_work_subjects import WorkSubject
 
 __all__ = ["open_page", "subject_structure"]
@@ -28,7 +29,9 @@ async def subject_structure(session: AsyncSession, subject: WorkSubject) -> Docu
     if craft is None:
         return None
     page = await open_page(session, craft)
-    return document_structure(page, await _unlisted_sources(session, page))
+    return document_structure(
+        page, await _unlisted_sources(session, page), await page_learning(session, craft, page)
+    )
 
 
 async def open_page(session: AsyncSession, craft: Craft) -> CraftPage:

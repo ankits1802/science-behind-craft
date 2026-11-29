@@ -22,7 +22,6 @@ __all__ = [
     "clipped",
     "media_ref_of",
     "openly_licensed",
-    "same_site",
     "shown_inline",
     "shown_licensed",
     "site_of",
@@ -121,14 +120,6 @@ def site_of(host: str) -> str | None:
     if not name or _is_address(name):
         return None
     return registrable_name(name)
-
-
-def same_site(first_url: str, second_url: str) -> bool:
-    first, second = urlsplit(first_url).hostname, urlsplit(second_url).hostname
-    if not first or not second:
-        return False
-    site = site_of(first)
-    return site is not None and site == site_of(second)
 
 
 def without_tracking(url: str) -> str:

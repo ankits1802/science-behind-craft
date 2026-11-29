@@ -276,9 +276,9 @@ RiverTrace {datasetCode: "HYDRORIVERS_1_0", mainRiv, reachIds[] (>= 1), district
   the river system, which is the basin key), `ORD_STRA` (Strahler order), `UPLAND_SKM`,
   `DIS_AV_CMS`, `LENGTH_KM` and the line in WGS84. A reach flows into another reach or ends its
   river, and ends it exactly when it is the outlet (`hyrivId == mainRiv`). Kept: every reach
-  with `UPLAND_SKM >= 100` km² (`LINE_UPLAND_MIN_SKM`) of a basin at least one of whose kept
-  reaches crosses a district polygon, the whole basin, so every `nextDown` is stored and a river's
-  source as drawn is its first reach of that size. Stored by the geo ETL (`etl/geo`, run on GitHub
+  HydroRIVERS holds (`LINE_UPLAND_MIN_SKM` 0, decision 0261; 100 km² before) of a basin at least
+  one of whose kept reaches crosses a district polygon, the whole basin, so every `nextDown` is
+  stored and a river's source as drawn is its first reach in the release. Stored by the geo ETL (`etl/geo`, run on GitHub
   Actions, `riverlines`) in `RiverReach` (a `LINESTRING` in EPSG:4326) and `RiverBasin`
   (`mainRiv`, the `HYDRORIVERS_1_0` dataset row, reach count, topology SHA-256), migration
   `0016_river_reaches`, with the districts each reach crosses in `RiverReachDistrict` (migration

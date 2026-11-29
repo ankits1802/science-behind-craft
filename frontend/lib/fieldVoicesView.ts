@@ -6,6 +6,7 @@ export const FIRST_PHOTOS = 12;
 export const MACHINE_TRANSLATION = "Machine translation";
 export const VOICES_HEADING = "In the artisan's words";
 export const GALLERY_HEADING = "From the workshops";
+export const HEAR_THE_SPEAKER = "Hear it in the speaker's own voice";
 export const FULL_INTERVIEW = "Read the full interview";
 export const SHOW_FEWER = "Show fewer";
 

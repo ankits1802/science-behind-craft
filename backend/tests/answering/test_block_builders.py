@@ -347,8 +347,8 @@ async def test_a_shown_block_s_warnings_are_kept_with_its_builder_s_outcome() ->
     assert "warnings" not in BuilderOutcome("simulation", "NO_QUANTITY", 0, 0.31).plain("s1")
 
 
-def test_the_generated_explainer_drafts_within_a_budget_well_under_its_wait() -> None:
+def test_the_generated_explainer_drafts_within_a_generous_budget_under_its_wait() -> None:
     entries = {item.kind: item for item in BLOCK_BUILDERS}
-    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 75.0
-    assert SIMULATION_BUDGET_SECONDS == 60.0
-    assert entries["expert_view"].wait_seconds > SIMULATION_WAIT_SECONDS
+    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 165.0
+    assert SIMULATION_BUDGET_SECONDS == 150.0
+    assert SIMULATION_BUDGET_SECONDS < SIMULATION_WAIT_SECONDS <= BUILDER_WAIT_MAX_SECONDS
