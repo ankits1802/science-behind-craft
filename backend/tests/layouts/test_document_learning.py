@@ -92,7 +92,9 @@ def test_a_page_s_quiz_is_asked_of_the_sentences_its_chapters_show(page: CraftPa
 
 
 def drawn_of(structure: DocumentStructure, kind: str) -> list[StructureBlock]:
-    return [item for item in structure.items() if isinstance(item, StructureBlock) and item.block.kind == kind]
+    return [
+        item for item in structure.items() if isinstance(item, StructureBlock) and item.block.kind == kind
+    ]
 
 
 def test_a_compare_table_citing_two_records_of_one_work_lists_it_once_and_cites_what_it_lists(
