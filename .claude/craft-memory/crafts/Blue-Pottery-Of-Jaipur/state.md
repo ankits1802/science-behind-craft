@@ -1,6 +1,6 @@
 # Blue Pottery of Jaipur: state
 
-**Phase:** storyboard DONE (2026-12-02); research in progress. The frame is built (`frontend/public/monographs/blue-pottery-of-jaipur/frame.html`, `chapters/README.md`, `stitch.mjs`). **Branch:** `craft/Blue-Pottery-Of-Jaipur`, claimed by the lead's session on the owner's word ("completely design, research, and furnish the page for the blue pottery").
+**Phase:** build DONE (2026-12-02, 17 chapters stitched at 69df6856); review round 1 next. Stitch with `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery` (Kin cites Nizamabad's facts). Draft PR #275.
 
 ## Held at the start
 
@@ -13,6 +13,9 @@
 |---|---|---|---|---|---|
 | 2026-12-02 | lead's session | storyboard and gaps | about 1,600,000 (four reading subagents included) | 38 | 17 chapters, 81 figures (70 bespoke), 64 gaps |
 | 2026-12-02 | lead's session | frame | about 620,000 | 35 | Ajrakh shell, conventions, stitch.mjs, example chapter |
+| 2026-12-02 | lead's session | research, five lanes | about 3,100,000 in subagent context (lanes report 14M to 17M processed counting cached re-reads) | 35 each, in parallel | 422 proposals: 300 published, 122 refused; settle pass re-sends 27 |
+| 2026-12-02 | lead's session | pictures | about 360,000 | 40 | 20 of 22 slots, 103 pictures with 77 field photographs |
+| 2026-12-02 | lead's session | build, six lanes | about 3,300,000 in subagent context | 26 to 50 each, in parallel | 17 chapters, 77 numbered figures, 509 cited sentences, 109 sources |
 
 ## Decisions for the run
 
