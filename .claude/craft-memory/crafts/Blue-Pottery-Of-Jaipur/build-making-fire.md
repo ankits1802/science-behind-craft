@@ -57,7 +57,7 @@ By the research lanes' proposal keys (`research-matter.md`), queued or not yet s
 
 ## Pictures
 
-Placed from `pictures.md` after merging the pictures (about 21:25 IST):
+Placed from `pictures.md` after merging the pictures (about 21:18 IST):
 - **P6** `design-sketched-before-painting`, a margin plate beside the Making chapter's second passage, just before Fig. 11.
 - **P8** the four field tool photographs (`field-tool-sandpaper-b817a8cd64f4`, `field-tool-fine-brushes-f2d9fd8299b8`, `field-tool-paint-brushes-1ca6dc87976b`, `field-tool-scraper-knife-8095e07e4ffa`) as one plate of four, whole, directly under Fig. 16, with one caption and four credits.
 - **P12** `sanganer-workshop-kiln` beside the kiln passage before Fig. 28, and `sanganer-abandoned-kilns` beside the firing passage before Fig. 29, captioned only as their records name them.
@@ -65,4 +65,4 @@ Placed from `pictures.md` after merging the pictures (about 21:25 IST):
 
 ## Tokens and minutes
 
-About 50 minutes (20:37 to 21:28 IST). About 7 million input tokens processed, most of them cache reads, and about 75,000 output tokens. No subagents.
+About 45 minutes (20:37 to 21:22 IST). About 7 million input tokens processed, most of them cache reads, and about 75,000 output tokens. No subagents.
