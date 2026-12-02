@@ -1,6 +1,6 @@
 BP.figure('fig-not-thrown', function (fig, kit) {
   'use strict';
-  var svg = fig.querySelector('svg[data-fit]');
+  var svg = fig.querySelector('svg.nt-wheel');
   var keys = Array.prototype.slice.call(fig.querySelectorAll('.fig-key [data-row]'));
   var timers = [];
 
