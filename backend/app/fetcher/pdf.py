@@ -9,7 +9,9 @@ from pypdf.errors import LimitReachedError
 from pypdf.generic import DictionaryObject, StreamObject
 
 from app.research.fetcher import PDF_MAX_DECOMPRESSED_BYTES, PDF_MAX_PAGES, FetchRefused, PageMetadata
-from app.sources.records import clean_text, partial_date_of
+from app.sources.records import partial_date_of
+
+from .metadata_text import metadata_text
 
 __all__ = ["pdf_text"]
 
@@ -125,12 +127,11 @@ def _opened(url: str, body: bytes) -> PdfReader:
 
 def _metadata(reader: PdfReader) -> PageMetadata:
     info: Any = reader.metadata or {}
-    title = clean_text(getattr(info, "title", None))
-    author = clean_text(getattr(info, "author", None))
+    author = metadata_text(getattr(info, "author", None), 300)
     created = getattr(info, "creation_date_raw", None)
     return PageMetadata(
-        title=title[:1000] if title else None,
-        authors=[author[:300]] if author else [],
+        title=metadata_text(getattr(info, "title", None), 1000),
+        authors=[author] if author else [],
         published=_pdf_date(created),
     )
 

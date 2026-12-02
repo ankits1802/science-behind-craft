@@ -9,6 +9,7 @@ Date: 2026-11-17. Status: accepted.
 | For | Read |
 |---|---|
 | The contracts it names | [curation.md](../contracts/curation.md) |
+| The tool reads cells as the fetcher does and leaves a row holding a list to it | [decision 0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

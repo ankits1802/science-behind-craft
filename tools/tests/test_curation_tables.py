@@ -5,12 +5,17 @@ from app.curation.matching import match_key, quote_found
 from app.fetcher.extract import extract
 from app.research.quotes import normalise_quote_lines
 from app.research.untrusted import clean_untrusted_text
-from curation_support import SOURCES, fetched
+from curation_support import REPO, SOURCES, fetched
 
 from curation.reading import source_text
 from curation.tables import missing_table_rows, table_rows, with_table_rows
 
 LIVE = "https://example.org/test/registry"
+TECHNOLOGY_PAGE = REPO / "backend" / "tests" / "fetcher" / "fixtures" / "technology.html"
+SUMMARY_ITEMS = (
+    "Developed Lead-free Body possessing Dry Strength ~ 150% higher.",
+    "Developed Blue Pottery with Lead-free Engobe and Glaze having Fired Strength ~ 405% Higher.",
+)
 DOCUMENT_ROWS = [
     "| Sl.No. | Document | Date | Download |",
     "| 1 | 9001 - Reply to Formality Check Report by Applicant - 25-12-2025 | 25-12-2025 | |",
@@ -75,6 +80,22 @@ def test_cells_read_as_the_page_shows_them() -> None:
         ("Applicant", "Test Cooperative Society"),
         ("Area", "Kachchh Gujarat"),
     ]
+
+
+def test_a_row_holding_a_list_is_left_to_the_reader() -> None:
+    body = (
+        b"<table><tr><td>Class</td><td>16</td></tr>"
+        b"<tr><td>Goods</td><td><ul><li>Handicraft</li><li>Textile</li></ul></td></tr>"
+        b"<tr><td>Area</td><td>Kachchh</td></tr></table>"
+    )
+    assert table_rows(body) == [("Class", "16"), ("Area", "Kachchh")]
+
+
+def test_a_list_the_reader_wrote_line_by_line_is_not_added_again() -> None:
+    body = TECHNOLOGY_PAGE.read_bytes()
+    _, text, _ = source_text(fetched(LIVE, body, "text/html"))
+    assert text == before(body)
+    assert [text.count(item) for item in SUMMARY_ITEMS] == [1, 1]
 
 
 def test_only_innermost_tables_of_two_paired_rows_and_short_cells_are_read() -> None:
