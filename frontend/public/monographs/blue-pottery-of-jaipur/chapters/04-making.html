@@ -170,6 +170,7 @@
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-tools .tl-spec, :root:not([data-reduced-motion="true"]) #fig-tools .tl-more li { transition: opacity var(--dur-state) var(--ease-out); } }
 @media print { #fig-tools .fig-key { display: none; } }
 #fig-fifteen-days svg { display: block; max-width: 560px; margin-inline: auto; }
+@media (min-width: 1200px) { #fig-fifteen-days { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-6); align-items: start; } #fig-fifteen-days > figcaption { grid-column: 1 / -1; } #fig-fifteen-days > .fig-body { grid-column: 1; } #fig-fifteen-days > .fig-foot { grid-column: 2; margin-top: 0; } #fig-fifteen-days svg { max-width: none; } }
 #fig-fifteen-days .cell { stroke: var(--ground); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 #fig-fifteen-days .work { fill: var(--chart-series); }
 #fig-fifteen-days .wait { fill: var(--chart-emph); }
@@ -716,8 +717,8 @@
 </div>
 </li>
 </ol>
-<div class="tl-more"><p class="tl-mh">Named by the sources and pictured at work elsewhere on the page</p>
-<ul><li data-stage="shape finish"><i>Koochi</i>, a broom of husk: <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></li><li data-stage="shape">Plaster of Paris moulds: <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></li><li data-stage="shape paint"><i>Chaak</i>, the potter’s wheel: <a class="kv-figref inline" href="#fig-wheel-circle" data-fig-ref></a></li><li data-stage="fire"><i>Bhatti</i>, the kiln: <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a></li><li data-stage="shape">Grinding stones, from river beds: <a href="#dough">The dough</a></li></ul></div>
+<div class="tl-more"><p class="tl-mh">The workshop’s other tools, and the work each does</p>
+<ul><li data-stage="shape finish"><b><i>Koochi</i>, a broom of husk.</b> Brushes the ash off the piece dried in its mould, and the dust off the sanded piece.</li><li data-stage="shape"><b>Plaster of Paris moulds.</b> Shape the dough in the forms wanted; kept well, one mould serves many times.</li><li data-stage="shape paint"><b><i>Chaak</i>, the potter’s wheel.</b> Turns a vase’s neck and base, and spins a round piece under the brush tip for a neat ring.</li><li data-stage="fire"><b><i>Bhatti</i>, the kiln.</b> A dome whose door, also its chimney, sits at the apex.</li><li data-stage="shape"><b>Grinding stones.</b> Found on river beds and sold in the local market, they grind the multani mitti, saaji, katira gond and glass.</li></ul></div>
 </div>
 <div class="fig-foot">
 <div class="fig-key" role="toolbar" aria-label="Light the tools of one stage">
