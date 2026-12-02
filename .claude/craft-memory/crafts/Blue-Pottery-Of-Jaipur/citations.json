@@ -4039,6 +4039,23 @@
         }
       ]
     },
+    "38f651d1-4cbe-4eef-8e78-cfe8fe7fc34b": {
+      "text": "Shepard says the first stage of dehydration in a firing is called water smoking in commercial practice, after the white steam that issues from the stacks, and that the time it needs depends on the texture and structure of the body.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The time required for water smoking differs, depending on the texture and structure of the body.",
+          "locator": "Ceramic Processes, Firing schedule, Water smoking, p. 81"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "is referred to as water smoking in commercial ceramic practice because of the white steam that issues from the stacks.",
+          "locator": "Ceramic Processes, Firing schedule, Water smoking, p. 81"
+        }
+      ]
+    },
     "b47451a8-fb88-4f5a-a1df-afa93ebef7e3": {
       "text": "Shepard tests the lubricating water film between clay's minute plates with two plates of wet glass pressed tightly together: they slide across one another, although considerable force is needed to pull them apart.",
       "field": "CHEMISTRY",
@@ -4053,6 +4070,23 @@
           "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
           "quote": "They will slide across one another although considerable force is required to pull them apart.",
           "locator": "Ceramic Materials, Plasticity, p. 15"
+        }
+      ]
+    },
+    "9d68830f-5fd1-44ea-98b4-37c0c12e3f0b": {
+      "text": "Shepard's Ceramics for the Archaeologist says the inversion from alpha to beta quartz is sharp, at about 572 °C, and comes with a volume change of 2 per cent that may shatter a piece when the quartz reverts to its low-temperature form on cooling.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The crystal form of the two types differs, and there is a volume change of 2 percent, which may cause shattering when quartz formed at the higher temperature reverts to the low temperature form on cooling.",
+          "locator": "Ceramic Materials, Effects of heat on temper, p. 29"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The lowest (the inversion from alpha to beta quartz) is sharp and occurs at 572°",
+          "locator": "Ceramic Materials, Effects of heat on temper, p. 29"
         }
       ]
     },
