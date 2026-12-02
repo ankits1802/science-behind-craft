@@ -4242,9 +4242,19 @@
           "locator": "paragraph 4"
         },
         {
+          "sourceId": "f16c27e5-9196-50d5-8b13-ba5e0a013ad7",
+          "quote": "When the cooling continued, a quick alteration of the stresses took place in the narrow interval at around 573 °C.",
+          "locator": "Discussion, paragraph 79"
+        },
+        {
           "sourceId": "6b9fc08e-b76b-5a52-9926-6f31e1e33194",
           "quote": "In ceramics, this refers to the sudden volume change in crystalline quartz particles experience as they pass up and down a temperature window centering on 573C.",
           "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "f16c27e5-9196-50d5-8b13-ba5e0a013ad7",
+          "quote": "Around the temperature of 573 °C, quartz undergoes a reversible structural modification which is connected with ∼0.7% volume expansion when heated or contraction when cooled",
+          "locator": "Introduction, paragraph 10"
         },
         {
           "sourceId": "6b9fc08e-b76b-5a52-9926-6f31e1e33194",
@@ -11376,6 +11386,27 @@
       "url": null,
       "kind": "OTHER",
       "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "f16c27e5-9196-50d5-8b13-ba5e0a013ad7": {
+      "title": "Young’s Modulus of Different Illitic Clays during Heating and Cooling Stage of Firing",
+      "authors": [
+        "Tomáš Húlan",
+        "Igor Štubňa",
+        "Ján Ondruška",
+        "Štefan Csáki",
+        "František Lukáč",
+        "Marek Mánik",
+        "Libor Vozár",
+        "Jurijs Ozolins",
+        "Tiit Kaljuvee",
+        "Anton Trník"
+      ],
+      "publisher": "Materials",
+      "year": 2020,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7663826/",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "f6d8297f-9960-588a-9118-55064575a223": {
