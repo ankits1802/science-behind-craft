@@ -83,6 +83,19 @@
 #fig-pot-motifs .pm-act { display: flex; justify-content: center; margin-top: var(--space-3); }
 @media (min-width: 768px) { #fig-pot-motifs .pm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media print { #fig-pot-layers .pl-seg { display: none; } #fig-pot-layers .pl-panels { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #fig-pot-layers .pl-panels .pl-panel[data-state] { display: block; } #fig-gi-pot .gp-stage[data-live] .gp-art { opacity: 1; } #fig-gi-pot .gp-stage canvas, #fig-gi-pot .gp-pins, #fig-gi-pot .gp-play, #fig-pot-motifs .pm-act { display: none; } }
+#pot .bp-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+@media (min-width: 768px) { #pot .bp-plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#pot .bp-plates .cap, #pot .bp-more .cap { font-size: var(--text-ui); line-height: 1.45; }
+#pot .margin.keep .plate { max-width: 20rem; }
+#pot .margin.keep .plate + .plate { margin-top: var(--space-5); }
+#pot .bp-obj { min-width: 0; }
+#pot .bp-more { margin-top: var(--space-2); }
+#pot .bp-more > summary { display: inline-flex; align-items: center; min-height: var(--control-h-sm); padding: 0 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-control); background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1 var(--font-ui); cursor: pointer; list-style: none; }
+#pot .bp-more > summary::-webkit-details-marker { display: none; }
+@media (pointer: coarse) { #pot .bp-more > summary { min-height: var(--control-h-sm-touch); } }
+#pot .bp-more[open] > summary { margin-bottom: var(--space-3); }
+#pot .bp-more .plate + .plate { margin-top: var(--space-4); }
+@media print { #pot .bp-more > summary { display: none; } }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -93,7 +106,12 @@
 <h2 class="t-h2" id="pot-h">A light white pot under a thick glaze, known at a glance by its blue</h2>
 <p class="t-lede"><span class="s" data-src="4b766d68-3448-58bb-83f1-807c8cfbdf1a">Blue glaze pottery is a type of ceramics produced in Jaipur, decorated with hand-painted patterns, often floral or geometric, against a distinct blue background.</span> <span class="s" data-src="943280a2-234a-5595-9aec-b2ea1aefa81d">The Journal of Indian Art describes Jaipur ware as fine white pottery with a thick semi-translucent glaze, the same as Ancient Egypt’s Ushabti figures.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-raja-rani-vase-albert-hall">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/raja-rani-vase-albert-hall-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/raja-rani-vase-albert-hall-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/raja-rani-vase-albert-hall-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="1170" alt="A round-bellied vase painted in shades of blue on white: in a large leaf-framed medallion a crowned woman sits before a row of trees, with scrolling flowers and acanthus leaves round it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Vase with a Raja-Rani design, Jaipur, late 19th century. Albert Hall Museum, Jaipur, Acc. No. N381.</p><p class="credit" data-credit="raja-rani-vase-albert-hall"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -168,6 +186,27 @@
 </div>
 
 <div class="spread">
+<div class="wide bp-plates">
+<figure class="plate" id="pic-field-bowl-9b9c50f14bbd">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-9b9c50f14bbd-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-9b9c50f14bbd-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-9b9c50f14bbd-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="The cobalt footed bowl with white leaves, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The cobalt footed bowl with white leaves, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-9b9c50f14bbd"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-field-bowl-c3f1f70ca126">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-c3f1f70ca126-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-c3f1f70ca126-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-c3f1f70ca126-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="An oval soap case with three drain holes, plain grey-white and unpainted." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An oval soap case with three drain holes, plain grey-white and unpainted. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-c3f1f70ca126"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-field-soap-case-c1fdf78a87e7">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="A second plain, unpainted oval soap case with three drain holes." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A second plain, unpainted oval soap case with three drain holes. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-c1fdf78a87e7"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-field-soap-case-811e445d14fc">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-811e445d14fc-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-811e445d14fc-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-811e445d14fc-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="A second plain, unpainted oval soap case with three drain holes." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A second plain, unpainted oval soap case with three drain holes. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-811e445d14fc"></p></figcaption>
+</figure>
+</div>
+</div>
+
+<div class="spread">
 <div class="main prose">
 <p><span class="s" data-src="abb2dee0-d782-5da5-a2ee-47c6c0010ce3">In its infancy the blue glaze technique was used to make tiles to decorate mosques, tombs and palaces in Central Asia.</span> <span class="s" data-src="45d24335-75e7-5e3d-ad9b-c0f698c675c4">The GI application says the Mughals first wanted tiles for mosques resembling Persia’s, while the Jaipur Maharajas revived the craft for architectural extravagance.</span> <span class="s" data-src="00b50992-17f7-55bb-8abc-888ea3ae6aa3">Jaipur’s rulers were partial to blue-glazed ware, and marble halls in Rambagh Palace have fountains lined with blue tiles as centrepieces.</span></p>
 <p><span class="s" data-src="db7e1c02-f814-5669-bc61-e09b559793c8">The Jaipur School of Art catalogue for 1905 priced its pottery from four annas for a small menu-holder to five and a half rupees for a twenty-inch vase.</span> <span class="s" data-src="ded33f4d-1c41-545a-a7eb-ede7bd0d0baa">Pickle jars called martabans, named after the Burmese fort through which they were imported, were copied first in Delhi and later at Jaipur.</span></p>
@@ -194,6 +233,153 @@
 <details class="fig-table"><summary>All 9 sources</summary><div class="fig-scroll" role="region" aria-label="The objects each source names, as a table" tabindex="0"><table><caption>The objects each source names</caption><thead><tr><th scope="col">Source</th><th scope="col">Objects named</th></tr></thead><tbody><tr><th scope="row">Central Asia’s tiles</th><td>tile</td></tr><tr><th scope="row">Mughal mosques</th><td>tile</td></tr><tr><th scope="row">Rambagh Palace</th><td>tiled fountain</td></tr><tr><th scope="row">The 1905 catalogue</th><td>menu-holder, vase, 20 in.</td></tr><tr><th scope="row">Martabans</th><td>martaban</td></tr><tr><th scope="row">Utility products</th><td>Names no object: more mundane utility products</td></tr><tr><th scope="row">Crockery and tableware</th><td>cup, plate, tea pot, bowl</td></tr><tr><th scope="row">The GI application’s list</th><td>cup, plate, flower vase, tea pot, door knob, tile, button, jewellery</td></tr><tr><th scope="row">A 2019 list</th><td>lamp shade, cup, plate, jewellery box, tray, flower vase, bowl</td></tr></tbody></table></div></details>
 </div>
 </figure>
+</div>
+
+<div class="spread">
+<div class="wide bp-plates">
+<div class="bp-obj">
+<figure class="plate" id="pic-field-turtle-paperweight-9296432f04a6">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9296432f04a6-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9296432f04a6-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9296432f04a6-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="The cobalt turtle paperweight from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The cobalt turtle paperweight from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-turtle-paperweight-9296432f04a6"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-turtle-paperweight-9488091d5cfe">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9488091d5cfe-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9488091d5cfe-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-9488091d5cfe-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="Three earrings: a cobalt bead with a gold flower, a white drop painted with a blue fish on a red grid, and a white drop painted with yellow fruit on a blue grid." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Three earrings: a cobalt bead with a gold flower, a white drop painted with a blue fish on a red grid, and a white drop painted with yellow fruit on a blue grid. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-turtle-paperweight-9488091d5cfe"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-earrings-d675521bba7b">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-earrings-d675521bba7b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-earrings-d675521bba7b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-earrings-d675521bba7b-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="733" alt="The same three earrings, a second photograph." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The same three earrings, a second photograph. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-earrings-d675521bba7b"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-earrings-23f679782780">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-earrings-23f679782780-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-earrings-23f679782780-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-earrings-23f679782780-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A cobalt ashtray with a white leaf border, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A cobalt ashtray with a white leaf border, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-earrings-23f679782780"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-ashtray-0d1c6c5f6a61">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-ashtray-0d1c6c5f6a61-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-ashtray-0d1c6c5f6a61-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-ashtray-0d1c6c5f6a61-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="773" alt="The cobalt ashtray from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The cobalt ashtray from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-ashtray-0d1c6c5f6a61"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-ashtray-1d93ac834f05">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-ashtray-1d93ac834f05-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-ashtray-1d93ac834f05-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-ashtray-1d93ac834f05-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A turquoise incense stand painted with white petals round a yellow flower, from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise incense stand painted with white petals round a yellow flower, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-ashtray-1d93ac834f05"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-incense-stand-61cd221339b2">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-61cd221339b2-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-61cd221339b2-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-61cd221339b2-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="990" alt="The turquoise incense stand with the yellow flower, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The turquoise incense stand with the yellow flower, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-61cd221339b2"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-incense-stand-d510856331f6">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-d510856331f6-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-d510856331f6-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-d510856331f6-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A turquoise diya painted with a yellow lotus and a green leaf, from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise diya painted with a yellow lotus and a green leaf, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-d510856331f6"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-diya-1e66d99a25b2">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-1e66d99a25b2-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-1e66d99a25b2-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-1e66d99a25b2-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="884" alt="The turquoise diya with the yellow lotus, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The turquoise diya with the yellow lotus, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-1e66d99a25b2"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-diya-f9bc336e598f">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-f9bc336e598f-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-f9bc336e598f-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-f9bc336e598f-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A turquoise bowl painted with white and rust-red flowers on a white stem, from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise bowl painted with white and rust-red flowers on a white stem, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-f9bc336e598f"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-bowl-af8681e6714b">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-af8681e6714b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-af8681e6714b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-af8681e6714b-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1020" alt="A shallow turquoise bowl painted with white and rust-red flowers, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A shallow turquoise bowl painted with white and rust-red flowers, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-af8681e6714b"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-bowl-82d669bd5f29">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-82d669bd5f29-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-82d669bd5f29-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-82d669bd5f29-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A round cobalt coaster painted with white petals round a white flower." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A round cobalt coaster painted with white petals round a white flower. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-82d669bd5f29"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-coaster-5f8b26d7e023">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-coaster-5f8b26d7e023-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-coaster-5f8b26d7e023-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-coaster-5f8b26d7e023-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="971" alt="An oval white soap case painted with dark green leaves and blue flowers, from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An oval white soap case painted with dark green leaves and blue flowers, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-coaster-5f8b26d7e023"></p></figcaption>
+</figure>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-soap-case-d2d4462a2697">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-d2d4462a2697-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-d2d4462a2697-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-d2d4462a2697-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="686" alt="The white soap case with green leaves and blue flowers, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The white soap case with green leaves and blue flowers, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-d2d4462a2697"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>2 more views</summary>
+<figure class="plate" id="pic-field-soap-case-350ccad52642">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-350ccad52642-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-350ccad52642-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-350ccad52642-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="The white soap case with green leaves and blue flowers, a second photograph from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The white soap case with green leaves and blue flowers, a second photograph from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-350ccad52642"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-field-soap-case-71e98ea151e8">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-71e98ea151e8-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-71e98ea151e8-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-71e98ea151e8-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="723" alt="A six-pointed cobalt candle stand painted with yellow flowers, from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A six-pointed cobalt candle stand painted with yellow flowers, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-71e98ea151e8"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-candle-stand-66a9e7f95d24">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-66a9e7f95d24-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-66a9e7f95d24-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-66a9e7f95d24-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1103" alt="The six-pointed cobalt candle stand holding a tealight." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The six-pointed cobalt candle stand holding a tealight. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-66a9e7f95d24"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-candle-stand-9abd9dd7ac0f">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-9abd9dd7ac0f-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-9abd9dd7ac0f-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-9abd9dd7ac0f-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="A hand-shaped incense stand: a turquoise hand over a cobalt base with a turquoise flower, a yellow rim." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A hand-shaped incense stand: a turquoise hand over a cobalt base with a turquoise flower, a yellow rim. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-9abd9dd7ac0f"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-hand-incense-stand-4ab05d47c5b3">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-4ab05d47c5b3-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-4ab05d47c5b3-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-4ab05d47c5b3-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1531" alt="A wall hook with a pale green ceramic knob painted with cobalt petals." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A wall hook with a pale green ceramic knob painted with cobalt petals. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-hand-incense-stand-4ab05d47c5b3"></p></figcaption>
+</figure>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-wall-hook-ffe3afaf2b72">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-ffe3afaf2b72-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-ffe3afaf2b72-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-ffe3afaf2b72-960.jpg 936w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="936" height="1440" alt="A turquoise mug painted with a blue and yellow flower and green leaves, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise mug painted with a blue and yellow flower and green leaves, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-ffe3afaf2b72"></p></figcaption>
+</figure>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-mug-ebfe0ec29d72">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-mug-ebfe0ec29d72-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-mug-ebfe0ec29d72-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-mug-ebfe0ec29d72-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="794" alt="A turquoise mug from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise mug from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-mug-ebfe0ec29d72"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-mug-47c7c6febb3f">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-mug-47c7c6febb3f-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-mug-47c7c6febb3f-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-mug-47c7c6febb3f-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="A turquoise pen stand painted with green leaves and a pink bud, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise pen stand painted with green leaves and a pink bud, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-mug-47c7c6febb3f"></p></figcaption>
+</figure>
+</details>
+</div>
+<div class="bp-obj">
+<figure class="plate" id="pic-field-pen-stand-a63cb2390e66">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1065" alt="A turquoise pen stand from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise pen stand from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-pen-stand-a63cb2390e66"></p></figcaption>
+</figure>
+<details class="bp-more"><summary>Another view</summary>
+<figure class="plate" id="pic-field-pen-stand-08ee045323e2">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1275" alt="A turquoise pen stand from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise pen stand from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-pen-stand-08ee045323e2"></p></figcaption>
+</figure>
+</details>
+</div>
+</div>
 </div>
 
 <div class="spread">
