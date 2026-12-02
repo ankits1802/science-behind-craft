@@ -1,7 +1,7 @@
 import pytest
 
 from app.research.candidate_gates import CitedSource, publication_figures, quote_gate, source_gate
-from app.research.source_titles import first_heading, junk_title, usable_title
+from app.research.source_titles import first_heading, junk_title, misread_title, title_text, usable_title
 
 STUDY_URL = "https://www.jeb.co.in/journal_issues/200701_jan07/paper_14.pdf"
 METALS = (
@@ -11,6 +11,19 @@ METALS = (
 METALS_QUOTE = "the concentration of heavy metals decreased downstream due to accumulation in soil and crops"
 STUDY_TEXT = f"Results show that {METALS_QUOTE} irrigated by the wastewater."
 PAPER_TITLE = "Genotoxicity of textile dyes used in Sanganer"
+BACKSLASH = chr(92)
+SAVED_PATH = BACKSLASH.join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
+DRIVE_PATHS = (
+    SAVED_PATH,
+    BACKSLASH.join(["E:", "minor mineral", "10. Fuller's E"]),
+    BACKSLASH.join(["D:", "IMYB unit", "Final Review in pa"]),
+)
+LAYOUT_FILE = "NEW Report 1-6-2010.pmd"
+IARC_TITLE = "IARC Monographs Volume 131: Cobalt, antimony compounds, and weapons-grade tungsten alloy"
+FRIT_SENTENCE = (
+    "Archaeologists have found evidence of frit in Egypt, Mesopotamia, Europe, and the Mediterranean.[3] "
+    "The definition of frit as a sintered material can be applied to these contexts.[4][5][6]"
+)
 
 
 def study(published: str | None, quotes: tuple[str, ...] = (METALS_QUOTE,)) -> CitedSource:
@@ -64,3 +77,54 @@ def test_a_source_that_names_no_title_of_its_own_is_refused_by_the_source_gate()
     assert outcome.reasons == [
         f"{STUDY_URL} names no title of its own (its file says 'aa.MDI'); give the work's title as the source's title"
     ]
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        *DRIVE_PATHS,
+        LAYOUT_FILE,
+        "Survey of Jaipur potters.docx",
+        "Blue pottery brochure FINAL.indd",
+        f"<em>{IARC_TITLE[:16]}</em>{IARC_TITLE[16:]}",
+        f"&lt;em&gt;{IARC_TITLE[:16]}&lt;/em&gt;{IARC_TITLE[16:]}",
+        FRIT_SENTENCE,
+        "Adi Shankaracharya writes in Soundarya Lahari:[23][unreliable source?]",
+    ],
+)
+def test_a_path_a_layout_file_markup_or_a_footnote_mark_is_no_title(title: str) -> None:
+    assert misread_title(title)
+    assert junk_title(title)
+    assert usable_title(title, PAPER_TITLE) == PAPER_TITLE
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        PAPER_TITLE,
+        "Short Title",
+        "Synthesis of [60]fullerene glazes",
+        "https://ibm.gov.in/files/Cobalt_2022.pdf",
+    ],
+)
+def test_a_short_title_a_bracketed_word_or_an_address_is_not_misread(title: str) -> None:
+    assert not misread_title(title)
+
+
+def test_a_made_title_is_unescaped_once_and_loses_its_markup_and_footnote_marks() -> None:
+    assert title_text(f"<em>{IARC_TITLE[:16]}</em>{IARC_TITLE[16:]}") == IARC_TITLE
+    assert title_text(f"&lt;em&gt;{IARC_TITLE[:16]}&lt;/em&gt;{IARC_TITLE[16:]}") == IARC_TITLE
+    assert title_text("Dyes &amp;amp; mordants") == "Dyes &amp; mordants"
+    assert title_text(FRIT_SENTENCE) == (
+        "Archaeologists have found evidence of frit in Egypt, Mesopotamia, Europe, and the Mediterranean. "
+        "The definition of frit as a sintered material can be applied to these contexts."
+    )
+    assert title_text("Adi Shankaracharya writes in Soundarya Lahari:[23][unreliable source?]") == (
+        "Adi Shankaracharya writes in Soundarya Lahari:"
+    )
+    assert title_text(" <br/> ") is None
+
+
+def test_the_first_heading_skips_a_path_and_a_layout_file_and_drops_footnote_marks() -> None:
+    text = "\n".join([SAVED_PATH, LAYOUT_FILE, "Indian Minerals Yearbook 2022[1]", "Cobalt"])
+    assert first_heading(text) == "Indian Minerals Yearbook 2022"

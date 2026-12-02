@@ -486,7 +486,10 @@ How the sandbox applies the rules:
   would drop, is first written out of its table as lines, each cell's items, paragraphs and other
   blocks one to a line, the rows around it staying tables (`fetcher/table_cells.flow_list_rows`,
   decision 0263); metadata from the page
-  head, its licence link and `<html lang>`. PDF text by pypdf from the first `PDF_MAX_PAGES`
+  head, its licence link and `<html lang>`. A title, from the head or a PDF's `/Title`, is made once
+  (`fetcher/metadata_text.metadata_title`): unescaped once, its tags and footnote marks dropped
+  (`research/source_titles.title_text`), and none when it is a file's path or a layout or document
+  file's name (`file_title`, decision 0264). PDF text by pypdf from the first `PDF_MAX_PAGES`
   pages (`truncated` when more), `PDF_LIMIT` past `PDF_MAX_DECOMPRESSED_BYTES` of what text extraction decodes (page content,
   form objects, fonts' Unicode maps and Type 1 font files; no single stream past it either);
   parsing runs in two spawned worker processes (`fetcher/parsing`), a worker killed when the time

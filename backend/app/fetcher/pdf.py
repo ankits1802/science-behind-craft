@@ -11,7 +11,7 @@ from pypdf.generic import DictionaryObject, StreamObject
 from app.research.fetcher import PDF_MAX_DECOMPRESSED_BYTES, PDF_MAX_PAGES, FetchRefused, PageMetadata
 from app.sources.records import partial_date_of
 
-from .metadata_text import metadata_text
+from .metadata_text import metadata_text, metadata_title
 
 __all__ = ["pdf_text"]
 
@@ -130,7 +130,7 @@ def _metadata(reader: PdfReader) -> PageMetadata:
     author = metadata_text(getattr(info, "author", None), 300)
     created = getattr(info, "creation_date_raw", None)
     return PageMetadata(
-        title=metadata_text(getattr(info, "title", None), 1000),
+        title=metadata_title(getattr(info, "title", None)),
         authors=[author] if author else [],
         published=_pdf_date(created),
     )

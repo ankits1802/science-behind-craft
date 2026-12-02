@@ -1,19 +1,53 @@
 from __future__ import annotations
 
 import re
+from html import unescape
 
-__all__ = ["HEADING_MAX_CHARS", "TITLE_WORDS_MIN", "first_heading", "junk_title", "usable_title"]
+__all__ = [
+    "HEADING_MAX_CHARS",
+    "TITLE_WORDS_MIN",
+    "file_title",
+    "first_heading",
+    "junk_title",
+    "misread_title",
+    "title_text",
+    "usable_title",
+]
 
 TITLE_WORDS_MIN = 3
 HEADING_MAX_CHARS = 300
 HEADING_LINES_READ = 40
 FILE_NAME = re.compile(r"^[\w\-.]+\.[A-Za-z0-9]{2,5}$")
+FILE_PATH = re.compile(r"^[A-Za-z]:[\\/]|\\")
+DOCUMENT_FILE = re.compile(r"^[^/\\]*\.(?:pmd|docx?|indd|pdf)$", re.IGNORECASE)
+TAG = re.compile(r"</?[A-Za-z][^<>]*>")
+ENTITY = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9A-Fa-f]+);")
+FOOTNOTE_MARK = re.compile(r"\[(?:\d{1,3}|[a-z]|(?:note|nb) \d{1,3}|[a-z][a-z ]*(?:needed|\?))\](?!\w)")
 LETTER_WORD = re.compile(r"[^\W\d_]{2,}")
+
+
+def title_text(value: str | None) -> str | None:
+    if value is None:
+        return None
+    text = FOOTNOTE_MARK.sub("", TAG.sub("", unescape(value)))
+    return " ".join(text.split()) or None
+
+
+def file_title(title: str) -> bool:
+    text = title.strip()
+    return bool(FILE_PATH.search(text) or DOCUMENT_FILE.fullmatch(text))
+
+
+def misread_title(title: str | None) -> bool:
+    text = (title or "").strip()
+    if not text or file_title(text):
+        return True
+    return any(pattern.search(text) for pattern in (TAG, ENTITY, FOOTNOTE_MARK))
 
 
 def junk_title(title: str | None) -> bool:
     text = (title or "").strip()
-    if not text or FILE_NAME.fullmatch(text):
+    if misread_title(text) or FILE_NAME.fullmatch(text):
         return True
     return len(LETTER_WORD.findall(text)) < TITLE_WORDS_MIN
 
@@ -23,5 +57,7 @@ def usable_title(*offered: str | None) -> str | None:
 
 
 def first_heading(text: str | None) -> str | None:
-    lines = (line.strip() for line in (text or "").splitlines()[:HEADING_LINES_READ])
-    return next((line for line in lines if len(line) <= HEADING_MAX_CHARS and not junk_title(line)), None)
+    lines = (title_text(line) for line in (text or "").splitlines()[:HEADING_LINES_READ])
+    return next(
+        (line for line in lines if line and len(line) <= HEADING_MAX_CHARS and not junk_title(line)), None
+    )

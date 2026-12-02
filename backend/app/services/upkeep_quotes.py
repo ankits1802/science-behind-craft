@@ -16,6 +16,8 @@ from app.curation.matching import match_key, quote_found
 from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
 
+from .candidate_sources import read_title
+from .source_titles import retitle_misread
 from .upkeep_records import FAILED, record_fetch
 
 __all__ = [
@@ -65,12 +67,14 @@ class SourceCheck:
     verdicts: dict[uuid.UUID, str] = field(default_factory=dict)
     undecided: int = 0
     unreachable: bool = False
+    title: str | None = None
 
 
 @dataclass
 class QuotesReport:
     checks: list[SourceCheck] = field(default_factory=list)
     fetcher_unavailable: bool = False
+    retitled: int = 0
 
     def as_dict(self) -> dict[str, Any]:
         verdicts = [verdict for check in self.checks for verdict in check.verdicts.values()]
@@ -83,6 +87,7 @@ class QuotesReport:
             "quotesFailed": verdicts.count(FAIL),
             "quotesUndecided": sum(check.undecided for check in self.checks),
             "fetcherUnavailable": self.fetcher_unavailable,
+            "sourcesRetitled": self.retitled,
         }
 
     def _count(self, outcome: str) -> int:
@@ -112,7 +117,13 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         unreachable = failure.kind == UNAVAILABLE and failure.status is None
         return SourceCheck(due.source_id, "FAILED", problem, unreachable=unreachable)
     verdicts = quote_verdicts(page.text, truncated=page.truncated, quotes=due.quotes)
-    return SourceCheck(due.source_id, "FETCHED", verdicts=verdicts, undecided=len(due.quotes) - len(verdicts))
+    return SourceCheck(
+        due.source_id,
+        "FETCHED",
+        verdicts=verdicts,
+        undecided=len(due.quotes) - len(verdicts),
+        title=read_title(page),
+    )
 
 
 def fetcher_down(checks: Sequence[SourceCheck]) -> bool:
@@ -160,6 +171,7 @@ async def recheck_quotes(
     for check in report.checks:
         await _record_verdicts(session, check.verdicts, now)
         await record_fetch(session, check.source_id, outcome=check.outcome, problem=check.problem, now=now)
+        report.retitled += await retitle_misread(session, check.source_id, check.title)
     await session.commit()
     return report
 

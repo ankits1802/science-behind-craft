@@ -32,6 +32,7 @@ __all__ = [
     "proposal_fetcher",
     "read_source",
     "read_sources",
+    "read_title",
     "stored_source",
 ]
 
@@ -105,6 +106,13 @@ async def read_source(
     )
 
 
+def read_title(page: FetchedPage, proposed: str | None = None) -> str | None:
+    front = stated_front(page)
+    return usable_title(
+        page.metadata.title, proposed, front.title if front else None, first_heading(page.text)
+    )
+
+
 async def _fetched(fetcher: Fetcher, url: str) -> _Fetched:
     try:
         return _Fetched(page=await fetcher.fetch(FetchRequest(url=url)), unread=None)
@@ -120,10 +128,7 @@ def _document(proposed: ProposedSource, page: FetchedPage) -> SourceDocument | N
     if not page.text.strip():
         return None
     item = page_item(PROPOSAL_ADAPTER, proposed.url, page)
-    front = stated_front(page)
-    title = usable_title(
-        page.metadata.title, proposed.title, front.title if front else None, first_heading(page.text)
-    )
+    title = read_title(page, proposed.title)
     titled = item if title is None else item.model_copy(update={"title": title})
     licensed = titled if titled.licence else titled.model_copy(update={"licence": proposed.licence})
     return build_document(licensed, page.text, FULL_TEXT, truncated=page.truncated)

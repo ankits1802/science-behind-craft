@@ -12,7 +12,7 @@ from app.research.fetcher import FETCH_TEXT_MAX_CHARS, FetchRefused, PageMetadat
 from app.research.untrusted import clean_untrusted_text
 from app.sources.records import AUTHORS_MAX, https_or_none, partial_date_of
 
-from .metadata_text import metadata_text
+from .metadata_text import metadata_text, metadata_title
 from .pdf import pdf_text
 from .table_cells import flow_list_rows
 
@@ -104,7 +104,7 @@ def _drop_hidden(tree: lxml_html.HtmlElement) -> None:
 def _html_metadata(document: Any, declared_language: str | None) -> PageMetadata:
     authors = [a for a in AUTHOR_SPLIT.split(metadata_text(document.author, 2000) or "") if a][:AUTHORS_MAX]
     return PageMetadata(
-        title=metadata_text(document.title, 1000),
+        title=metadata_title(document.title),
         authors=authors,
         published=partial_date_of(document.date),
         licence=metadata_text(document.license, 200),

@@ -122,11 +122,16 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
 2. **SOURCE.** Each source is graded: a source already stored keeps its own reliability; a newly
    fetched page takes the grade the research pipeline gives a web page (C). A fact resting only on
    D sources is refused, except an ECONOMICS fact stating a price (the curation rule). A source
-   stored as RESTRICTED is refused. A source whose title is a file name or has fewer than three
-   words of letters takes the proposal's title, else, for a PDF, the title its first page states,
-   else the document's first such heading (`research/source_titles.usable_title`); one with none of
-   them is refused, asking for the work's title, and a stored source with such a title takes the
-   next proposal's usable title. A PDF, contributed or fetched by research, is described by its
+   stored as RESTRICTED is refused. A source whose title is a file name, a file's path (a
+   backslash, or a drive letter and colon first), a layout or document file's name (ending `.pmd`,
+   `.doc`, `.docx`, `.indd` or `.pdf`), still carries a tag, an entity or a footnote mark, or has
+   fewer than three words of letters takes the proposal's title, else, for a PDF, the title its
+   first page states, else the document's first such heading, its footnote marks dropped
+   (`research/source_titles.usable_title`, `candidate_sources.read_title`; decision 0264); one with
+   none of them is refused, asking for the work's title, and a stored source with such a title
+   takes the next proposal's usable title. A stored title that is a file's path or name, or
+   carries markup or a footnote mark, is also re-titled by the nightly quote re-check
+   (`nightly-upkeep.md`, step 1). A PDF, contributed or fetched by research, is described by its
    first page beside its file's metadata (`research/front_page`, `sources/web/page.page_item`):
    among its first 15 lines, a journal line (a name holding Journal, Bulletin, Proceedings,
    Transactions, Annals, Review, Letters, Quarterly or Magazine, then a month and a year) makes it
@@ -136,7 +141,7 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    with none left the first page's authors line (names of two to five words or initials, after a
    title line) gives the authors, the lines between it and the journal line the title. A DOI the
    page prints is not taken, because a DOI changes the key a source is stored under; a stored
-   source is never re-described. A licence declared open (CC BY, CC0, public domain) that the
+   source is never re-described, save its title as above. A licence declared open (CC BY, CC0, public domain) that the
    page itself contradicts is refused. Otherwise the licence passes and is recorded; it decides
    only whether its passages are public: a fetched page's full text is stored for researchers
    (`chunk_acl`); its verified short quotes are shown to every reader as attributed quotations and
