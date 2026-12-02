@@ -82,6 +82,7 @@
 #fig-arrival .tick, #fig-revivals .stem, #fig-register .tick { stroke: var(--chart-series); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
 #fig-arrival .hatch-differ, #fig-revivals .hatch-differ, #fig-register .hatch-differ { stroke: var(--chart-differ); stroke-width: 1.2; }
 #fig-arrival .hatch-none { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-arrival .differ-band { stroke: var(--chart-differ); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-arrival .lab.hyp-l { font-style: italic; }
 #fig-arrival .hyp-box { fill: none; stroke: var(--ink-2); stroke-width: 1.5px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #fig-arrival .sw-band, #fig-revivals .sw-band { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--chart-series); }
@@ -108,11 +109,27 @@
 #fig-kite .tag.legend circle { stroke: var(--ink-2); stroke-dasharray: 3 2; }
 #fig-kite .tag .lab { fill: var(--ink-1); font-weight: 600; }
 #fig-kite .record { stroke: var(--ink-1); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
-#fig-kite .dish { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.4px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-body { fill: var(--dye-cobalt); stroke: var(--ink-1); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-rim { fill: var(--dye-quartz-white); stroke: var(--ink-1); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-well { fill: var(--dye-quartz-white); stroke: var(--dye-cobalt); stroke-width: 2.4px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-band { fill: none; stroke: var(--dye-cobalt); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-food { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish-tale { fill: none; stroke: var(--ink-2); stroke-width: 1.4px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #fig-kite .sw-solid { fill: var(--raised); stroke: var(--ink-1); }
 #fig-kite .sw-dash { fill: var(--raised); stroke: var(--ink-2); stroke-dasharray: 3 2; }
-#fig-chini .wall-grid { display: grid; gap: 18px; }
-@media (min-width: 1024px) { #fig-chini .wall-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+#fig-chini .wall-grid { display: grid; gap: var(--space-6); }
+#fig-chini .niche-list { display: grid; gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; align-items: start; }
+@media (min-width: 640px) { #fig-chini .niche-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { #fig-chini .niche-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#fig-chini .niche-list > li { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--ink-1); min-width: 0; }
+#fig-chini .nl-h { display: flex; align-items: center; gap: 10px; font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-chini .nl-h .no { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; }
+#fig-chini .nl-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-chini .niche-list .plate .ph { background: var(--ground); }
+#fig-chini .niche-list .plate img { max-height: 260px; object-fit: contain; }
+#fig-chini .niche-list .plate .cap { font-size: var(--text-ui); line-height: 1.45; }
+#fig-chini .nl-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+#fig-chini .nl-three .plate img { max-height: 180px; }
 #fig-chini svg { max-width: 420px; margin-inline: auto; }
 #fig-chini .niche { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 #fig-chini .recess { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -160,16 +177,7 @@
 <h2 class="t-h2" id="history-h">A Turko-Persian blue that reached Jaipur by way of Delhi</h2>
 <p class="t-lede"><span class="s" data-src="1e9406c3">Blue glaze on pottery is an imported technique, first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.</span> <span class="s" data-src="7ab95b71">The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.</span></p>
 </div>
-<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
-<figure class="plate" id="pic-met-multan-tiles-2008-461">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="513" alt="Two square tiles side by side, each painted in cobalt and turquoise with fan-shaped palmettes and an interlaced cross round a small brick-red cross." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Two tiles, stonepaste painted under a transparent glaze, Multan, late 15th century. The Met, 2008.461 and 2008.462.</p><p class="credit" data-credit="met-multan-tiles-2008-461"></p></figcaption>
-</figure>
-<figure class="plate" id="pic-keir-fritware-bottle-iran">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="1378" alt="A pear-shaped bottle with a narrow dark neck, painted in cobalt with flowering plants on a white ground." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Bottle, fritware with underglaze painting in blue, Iran, 16th century. Keir Collection, K.1.2014.656.</p><p class="credit" data-credit="keir-fritware-bottle-iran"></p></figcaption>
-</figure>
-</aside>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -343,10 +351,9 @@
 <p class="chart-dek"><span class="s" data-src="baab2cc0">The Jaipur Museum Handbook stated that pottery of any value was not made in Jaipur until the School of Art opened in 1866.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 262" data-fit role="img" aria-labelledby="fig-arrival-st fig-arrival-sd"><title id="fig-arrival-st">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-sd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880, and who received full powers in 1851 by the Imperial Gazetteer. 1866, when the School of Art opened, or 1868 in the Imperial Gazetteer. A hatched span marks the sources’ disagreement, from 1562 to the end of the 19th century.</desc>
+<svg viewBox="0 0 328 280" data-fit role="img" aria-labelledby="fig-arrival-st fig-arrival-sd"><title id="fig-arrival-st">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-sd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880, and who received full powers in 1851 by the Imperial Gazetteer. 1866, when the School of Art opened, or 1868 in the Imperial Gazetteer. A hatched band under the five answers marks the span between them, from 1562 to the end of the 19th century, where the sources disagree.</desc>
 <defs><pattern id="fig-arrival-differ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V6"/></pattern><pattern id="fig-arrival-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hatch-none" d="M0 6 L6 0 M0 0 L6 6"/></pattern></defs>
-<g class="grid"><line x1="16" y1="14" x2="16" y2="236"/><line x1="90" y1="14" x2="90" y2="236"/><line x1="164" y1="14" x2="164" y2="236"/><line x1="238" y1="14" x2="238" y2="236"/><line x1="312" y1="14" x2="312" y2="236"/></g>
-<rect x="61.9" y="14" width="250.1" height="214" fill="url(#fig-arrival-differ)" opacity="0.5"/>
+<g class="grid"><line x1="16" y1="14" x2="16" y2="254"/><line x1="90" y1="14" x2="90" y2="254"/><line x1="164" y1="14" x2="164" y2="254"/><line x1="238" y1="14" x2="238" y2="254"/><line x1="312" y1="14" x2="312" y2="254"/></g>
 <text class="lab strong" x="16" y="30">1562 · Akbar’s gifts reach Rajasthan</text>
 <line class="tick" x1="61.9" y1="36" x2="61.9" y2="50"/><circle class="mark" cx="61.9" cy="43" r="4.5"/>
 <text class="lab strong" x="16" y="70">Man Singh I · no year in the source</text>
@@ -362,8 +369,9 @@
 <text class="lab strong" x="16" y="204">1866 or 1868 · the School of Art opens</text>
 <line class="tick alt" x1="288.3" y1="208" x2="288.3" y2="226"/>
 <line class="tick" x1="286.8" y1="210" x2="286.8" y2="224"/><circle class="mark" cx="286.8" cy="217" r="4.5"/>
-<line class="axis" x1="16" y1="236" x2="312" y2="236"/>
-<text class="ax" x="16" y="254">1500</text><text class="ax" x="90" y="254" text-anchor="middle">1600</text><text class="ax" x="164" y="254" text-anchor="middle">1700</text><text class="ax" x="238" y="254" text-anchor="middle">1800</text><text class="ax" x="312" y="254" text-anchor="end">1900</text>
+<rect class="differ-band" x="61.9" y="236" width="250.1" height="12" fill="url(#fig-arrival-differ)"/>
+<line class="axis" x1="16" y1="254" x2="312" y2="254"/>
+<text class="ax" x="16" y="272">1500</text><text class="ax" x="90" y="272" text-anchor="middle">1600</text><text class="ax" x="164" y="272" text-anchor="middle">1700</text><text class="ax" x="238" y="272" text-anchor="middle">1800</text><text class="ax" x="312" y="272" text-anchor="end">1900</text>
 </svg>
 </div>
 <div class="fig-foot">
@@ -396,7 +404,7 @@
 <p class="chart-dek hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="7d5bad57">Blue pottery was once believed to have let Mughal kings detect poisoned food, a change in the glaze colour showing the food was tampered with.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-kite-st fig-kite-sd"><title id="fig-kite-st">Two kites, one string cut, three tellings, and a dish</title><desc id="fig-kite-sd">The potters’ kite flies at the top right; its string runs down to the bottom right and is dotted with glass dust. The Maharaja’s kite drifts away at the top left, its string cut where the two strings crossed. Three numbered tags on the potters’ string stand for three tellings, listed under the drawing: 1, the GI application’s Churamani and his glass-dust string; 2, the statement of case and CBSE manual’s two brothers from Achnera, Churaman and Kaluram; 3, one family’s two forefathers, potters from Iran or Iraq. Below, a solid rule carries the record: in 1866 Churaman was made head of the School’s blue pottery section. At the bottom, a dish drawn in a dashed line stands for the belief that the glaze changed colour over poisoned food.</desc>
+<svg viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-kite-st fig-kite-sd"><title id="fig-kite-st">Two kites, one string cut, three tellings, and a dish</title><desc id="fig-kite-sd">The potters’ kite flies at the top right; its string runs down to the bottom right and is dotted with glass dust. The Maharaja’s kite drifts away at the top left, its string cut where the two strings crossed. Three numbered tags on the potters’ string stand for three tellings, listed under the drawing: 1, the GI application’s Churamani and his glass-dust string; 2, the statement of case and CBSE manual’s two brothers from Achnera, Churaman and Kaluram; 3, one family’s two forefathers, potters from Iran or Iraq. Below, a solid rule carries the record: in 1866 Churaman was made head of the School’s blue pottery section. At the bottom, a blue and white dish with food in it, ringed by a dashed line for a belief, stands for the tale that the glaze changed colour over poisoned food.</desc>
 <path class="string cut" d="M66 66 Q118 86 150 104"/>
 <path class="string cut" d="M150 104 Q96 150 20 196"/>
 <g transform="rotate(-28 62 40)"><path class="kite" d="M62 14 L84 40 L62 70 L40 40 Z"/><path class="spar" d="M62 14 V70 M40 40 H84"/><path class="spar" d="M62 70 q-6 8 0 14 q6 6 0 12"/></g>
@@ -411,8 +419,7 @@
 <line class="record" x1="16" y1="218" x2="312" y2="218"/>
 <text class="lab strong" x="16" y="236">Record · 1866 · Churaman, head of the</text>
 <text class="lab strong" x="16" y="252">School’s blue pottery section</text>
-<ellipse class="dish" cx="262" cy="270" rx="52" ry="17"/>
-<ellipse class="dish" cx="262" cy="268" rx="32" ry="9"/>
+<g class="dish-d"><ellipse class="dish-body" cx="262" cy="272" rx="50" ry="16"/><ellipse class="dish-rim" cx="262" cy="270" rx="50" ry="15"/><ellipse class="dish-well" cx="262" cy="270" rx="34" ry="9"/><path class="dish-band" d="M219 263Q262 254 305 263M219 277Q262 286 305 277"/><path class="dish-food" d="M244 270Q248 261 256 264Q262 258 270 264Q278 262 280 270Q262 274 244 270Z"/><ellipse class="dish-tale" cx="262" cy="271" rx="58" ry="22"/></g>
 <text class="lab" x="16" y="276">the glaze’s colour, said to</text>
 <text class="lab" x="16" y="292">change over poisoned food</text>
 </svg>
@@ -439,15 +446,15 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-chini" data-facts="f876284e ded33f4d 45d24335 00b50992 3857a0d3 1a65cef5 d5e77abe 13d2f55b" aria-labelledby="fig-chini-t">
+<figure class="kv-fig wide" id="fig-chini" data-facts="f876284e ded33f4d 00b50992 b63aaf9f 44b4e59c 1a65cef5 d5e77abe" aria-labelledby="fig-chini-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-chini-t">A wall of niches, the form of a chini-khana, holding what the patrons wanted</h3>
+<h3 class="chart-title" id="fig-chini-t">A chini-khana’s wall of niches, each holding a piece of what Jaipur’s potters drew on and made</h3>
 <p class="chart-dek"><span class="s" data-src="f876284e">The Mughals’ chini-khanas, which housed their collections of Chinese and Persian pottery, provided inspiration for the artisans.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="wall-grid">
-<svg viewBox="0 0 328 384" data-fit role="img" aria-labelledby="fig-chini-st fig-chini-sd"><title id="fig-chini-st">Six niches, each holding one thing the sources name</title><desc id="fig-chini-sd">A wall of six arched niches in two columns. 1 holds a bottle and a bowl, the Chinese and Persian pottery of a chini-khana. 2 holds a lidded pickle jar, a martaban. 3 holds a panel of square tiles, for mosques like Persia’s. 4 holds a fountain basin lined with tiles, as at Rambagh Palace. 5 holds a tall vase, Amber-shaped. 6 holds a domed cenotaph with a band of tiles. The objects are drawn as outlines; their sizes and shapes are not to scale.</desc>
+<svg viewBox="0 0 328 384" data-fit role="img" aria-labelledby="fig-chini-st fig-chini-sd"><title id="fig-chini-st">Six niches, each keyed to a picture of what it holds</title><desc id="fig-chini-sd">A wall of six arched niches in two columns, each keyed by its number to a picture below. 1 holds a bottle and a bowl, the Chinese and Persian pottery of a chini-khana. 2 holds a lidded jar, a martaban. 3 holds a panel of square tiles, the tilework of Amber Fort and Multan. 4 holds a fountain basin lined with tiles, as at Rambagh Palace. 5 holds a tall vase, as the School of Art showed in 1883. 6 holds a domed cenotaph with a band of tiles, beside the Albert Hall’s pieces. The objects are drawn as outlines, not to scale.</desc>
 <path class="niche" d="M6 126V40Q6 12 81 4Q156 12 156 40V126Z"/><path class="recess" d="M16 112V44Q16 22 81 15Q146 22 146 44V112Z"/>
 <path class="niche" d="M172 126V40Q172 12 247 4Q322 12 322 40V126Z"/><path class="recess" d="M182 112V44Q182 22 247 15Q312 22 312 44V112Z"/>
 <path class="niche" d="M6 252V166Q6 138 81 130Q156 138 156 166V252Z"/><path class="recess" d="M16 238V170Q16 148 81 141Q146 148 146 170V238Z"/>
@@ -468,29 +475,73 @@
 <g class="tag"><circle cx="190" cy="282" r="9"/><text class="lab" x="190" y="282" dominant-baseline="central" text-anchor="middle">6</text></g>
 <text class="lab cap-l" x="81" y="108" text-anchor="middle">chini-khana pottery</text>
 <text class="lab cap-l" x="247" y="108" text-anchor="middle">a martaban</text>
-<text class="lab cap-l" x="81" y="232" text-anchor="middle">mosque tiles</text>
+<text class="lab cap-l" x="81" y="232" text-anchor="middle">Amber Fort’s tiles</text>
 <text class="lab cap-l" x="247" y="232" text-anchor="middle">Rambagh’s fountains</text>
-<text class="lab cap-l" x="81" y="360" text-anchor="middle">Amber-shaped vase</text>
+<text class="lab cap-l" x="81" y="360" text-anchor="middle">vases of 1883</text>
 <text class="lab cap-l" x="247" y="360" text-anchor="middle">cenotaph tiles</text>
 </svg>
-<ol class="fig-list">
-<li><span class="no" aria-hidden="true">1</span><div class="body"><p class="lh">Chinese and Persian pottery</p><p class="ptr">The chini-khanas’ collections: the sentence above the wall.</p></div></li>
-<li><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">A martaban</p><p class="ptr">Pickle jars copied first in Delhi, later at Jaipur: told before <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>.</p></div></li>
-<li><span class="no" aria-hidden="true">3</span><div class="body"><p class="lh">Tiles for mosques</p><p class="ptr">What the Mughals first wanted: told before <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>.</p></div></li>
-<li><span class="no" aria-hidden="true">4</span><div class="body"><p class="lh">Rambagh Palace’s fountains</p><p><span class="s" data-src="d5e77abe">Wikipedia names the fountains inside the Polo Bar and the Maharani Suite of the Rambagh Palace complex as examples of some of the finest craftsmanship of Jaipur Blue Pottery.</span></p><p class="ptr">Its marble halls, with fountains lined with blue tiles, are told before <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>.</p></div></li>
-<li><span class="no" aria-hidden="true">5</span><div class="body"><p class="lh">An Amber-shaped vase</p><p class="ptr">Where their designs came from is told before <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>. The four sets made up to 1890, one found in Constantinople: leg 12 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>.</p></div></li>
-<li><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Cenotaph tiles and the Albert Hall</p><p><span class="s" data-src="1a65cef5">Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art and says he referred to Albert Hall Museum artefacts and cenotaph tiles around Jaipur to re-establish the tradition.</span></p></div></li>
+<ol class="niche-list" aria-label="What each niche holds, as pictures">
+<li><p class="nl-h"><span class="no" aria-hidden="true">1</span><span class="vh">Niche 1: </span>Chinese and Persian pottery</p>
+<figure class="plate" id="fig-chini-keir-bottle">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="1378" alt="A pear-shaped bottle with a narrow dark neck, painted in cobalt with flowering plants on a white ground." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Bottle, fritware with underglaze painting in blue, Iran, 16th century. Keir Collection, K.1.2014.656.</p><p class="credit" data-credit="keir-fritware-bottle-iran"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">2</span><span class="vh">Niche 2: </span>A martaban, made at Jaipur</p>
+<figure class="plate whole" id="fig-chini-martaban">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-768.jpg 594w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="594" height="768" alt="A lidded jar on a flared foot, painted with white flowering sprays outlined in blue on a turquoise ground inside arched panels, with bands of leaves above and below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Jar and cover, fritware with underglaze decoration, made in the Jeypore School of Art, Jaipur, about 1880. V&amp;A IS.3-1964.</p><p class="credit" data-credit="va-martaban-jar-is3-1964"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">3</span><span class="vh">Niche 3: </span>Tilework, as on Amber Fort and at Multan</p>
+<p class="nl-s"><span class="s" data-src="b63aaf9f">The India Ceramics Art Foundation says the first revival, with the Jaipur School of Art in 1866, took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.</span></p>
+<figure class="plate" id="fig-chini-multan-tiles">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="513" alt="Two square tiles side by side, each painted in cobalt and turquoise with fan-shaped palmettes and an interlaced cross round a small brick-red cross." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two tiles, stonepaste painted under a transparent glaze, Multan, late 15th century. The Met, 2008.461 and 2008.462.</p><p class="credit" data-credit="met-multan-tiles-2008-461"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">4</span><span class="vh">Niche 4: </span>Rambagh Palace’s fountains</p>
+<p class="nl-s"><span class="s" data-src="d5e77abe">Wikipedia names the fountains inside the Polo Bar and the Maharani Suite of the Rambagh Palace complex as examples of some of the finest craftsmanship of Jaipur Blue Pottery.</span></p>
+<figure class="plate" id="fig-chini-rambagh">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">5</span><span class="vh">Niche 5: </span>Vases the School showed in 1883</p>
+<p class="nl-s"><span class="s" data-src="44b4e59c">Hendley’s Memorials of the Jeypore Exhibition, held at Jeypore in the first two months of 1883, show two vases of semi-translucent pottery from the School of Art in Plate XXVIII.</span></p>
+<figure class="plate" id="fig-chini-hendley-vases">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="690" alt="A colour plate of two lidded vases on a red shelf, both painted with leafy scrolls and flowers in turquoise and white, with cobalt details." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two vases of semi-translucent pottery, School of Art, Jeypore. Plate XXVIII of Hendley’s <i>Memorials of the Jeypore Exhibition 1883</i>, vol. I.</p><p class="credit" data-credit="hendley-1883-plate-xxviii-vases"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">6</span><span class="vh">Niche 6: </span>Cenotaph tiles and the Albert Hall’s pieces</p>
+<p class="nl-s"><span class="s" data-src="1a65cef5">Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art and says he referred to Albert Hall Museum artefacts and cenotaph tiles around Jaipur to re-establish the tradition.</span></p>
+<div class="nl-three">
+<figure class="plate" id="fig-chini-saraswati-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1303" alt="An eight-sided pilgrim flask on a museum shelf, painted in blue on white, with a seated goddess in its central panel inside a border of flowers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Saraswati pilgrim flask, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 9308.</p><p class="credit" data-credit="albert-hall-saraswati-flask"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-chini-ganesha-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1549" alt="A double-handled pilgrim flask in blue and white with a figure of Ganesha modelled in relief on its face." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Ganesha pilgrim flask with double handles, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 8131.</p><p class="credit" data-credit="albert-hall-ganesha-flask"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-chini-elephant-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1707" alt="A double-handled pilgrim flask painted in cobalt and turquoise with an elephant and a crocodile fighting, on a stand with a museum label." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Pilgrim flask with double handles and a scene of an animal fight. Albert Hall Museum, Jaipur, Acc. No. N 382.</p><p class="credit" data-credit="albert-hall-elephant-crocodile-flask"></p></figcaption>
+</figure>
+</div>
+</li>
 </ol>
 </div>
 </div>
 <div class="fig-foot">
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 6 niches</summary><div class="fig-scroll" role="region" aria-label="The six niches, as a table" tabindex="0"><table><caption>What each niche holds, and who names it</caption><thead><tr><th scope="col">Niche</th><th scope="col">Object</th><th scope="col">Named by</th></tr></thead><tbody>
-<tr><th scope="row">1</th><td>Chinese and Persian pottery in the Mughals’ chini-khanas</td><td>Impart</td></tr>
-<tr><th scope="row">2</th><td>Martabans, pickle jars, copied first in Delhi, later at Jaipur</td><td>V&amp;A, jar IS.4-1964</td></tr>
-<tr><th scope="row">3</th><td>Tiles for mosques resembling those of Persia</td><td>GI application</td></tr>
+<tr><th scope="row">1</th><td>Chinese and Persian pottery in the Mughals’ chini-khanas; shown: a bottle from Iran, Keir Collection</td><td>Impart</td></tr>
+<tr><th scope="row">2</th><td>Martabans, pickle jars, copied first in Delhi, later at Jaipur; shown: jar IS.3-1964, made in the Jeypore School of Art</td><td>V&amp;A</td></tr>
+<tr><th scope="row">3</th><td>The blue-and-white quartz fritted tilework on Amber Fort, similar to Multan’s; shown: two Multan tiles, the Met</td><td>India Ceramics Art Foundation</td></tr>
 <tr><th scope="row">4</th><td>Rambagh Palace fountains lined with blue tiles</td><td>Statement of case; Journal of Indian Art</td></tr>
-<tr><th scope="row">5</th><td>Amber-shaped vases, four sets made up to 1890</td><td>Hendley, Handbook to the Jeypore Museum</td></tr>
+<tr><th scope="row">5</th><td>Two vases of semi-translucent pottery from the School of Art, Plate XXVIII</td><td>Hendley, Memorials of the Jeypore Exhibition, 1883</td></tr>
 <tr><th scope="row">6</th><td>Albert Hall Museum artefacts and the tiles of cenotaphs around Jaipur</td><td>Impart</td></tr>
 </tbody></table></div></details>
 </div>
@@ -498,32 +549,11 @@
 </div>
 
 <div class="spread">
-<div class="wide bp-plates">
-<figure class="plate" id="pic-rambagh-palace-courtyard">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
-</figure>
-<figure class="plate" id="pic-albert-hall-saraswati-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1303" alt="An eight-sided pilgrim flask on a museum shelf, painted in blue on white, with a seated goddess in its central panel inside a border of flowers." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Saraswati pilgrim flask, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 9308.</p><p class="credit" data-credit="albert-hall-saraswati-flask"></p></figcaption>
-</figure>
-<figure class="plate" id="pic-albert-hall-ganesha-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1549" alt="A double-handled pilgrim flask in blue and white with a figure of Ganesha modelled in relief on its face." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Ganesha pilgrim flask with double handles, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 8131.</p><p class="credit" data-credit="albert-hall-ganesha-flask"></p></figcaption>
-</figure>
-<figure class="plate" id="pic-albert-hall-elephant-crocodile-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1707" alt="A double-handled pilgrim flask painted in cobalt and turquoise with an elephant and a crocodile fighting, on a stand with a museum label." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Pilgrim flask with double handles and a scene of an animal fight. Albert Hall Museum, Jaipur, Acc. No. N 382.</p><p class="credit" data-credit="albert-hall-elephant-crocodile-flask"></p></figcaption>
-</figure>
-</div>
-</div>
-
-<div class="spread">
 <div class="main prose">
 <p><span class="s" data-src="e67ffd9c">Maharaja Sawai Ram Singh II set up a school of art at Jaipur in 1866, and blue glaze pottery thrived primarily under its aegis.</span> <span class="s" data-src="2aa3cf28">Hendley’s Memorials of the Jeypore Exhibition say that before the School of Art was established in 1866, two kinds of pottery, red and black, were made at Baswa, on the border nearest to Ulwar.</span> <span class="s" data-src="baab2cc0 ce64b533">The sources differ on the year the School opened: 1866 in the Jaipur Museum Handbook, 1868 in the Imperial Gazetteer of India.</span></p>
 <details class="differs"><summary>Sources differ: the School opened in 1866, or 1868</summary><div class="differs-body"><p><span class="s" data-src="ce64b533">The Imperial Gazetteer of India gives the Jaipur School of Art as opened in 1868, teaching drawing, painting, sculpture, wood-carving, pottery and gold and brass work, with a daily average attendance of 81 in 1904.</span></p></div></details>
-<p><span class="s" data-src="b63aaf9f">The India Ceramics Art Foundation says the first revival, with the Jaipur School of Art in 1866, took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.</span> The forms the revived School made are told with the motifs, before <a class="kv-figref inline" href="#fig-pot-motifs" data-fig-ref></a>. The School head potter’s notes on its moulds are in the making chapter, beside <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a>.</p>
-<p><span class="s" data-src="dfff289f">Under the School of Art’s director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.</span> <span class="s" data-src="44b4e59c">Hendley’s Memorials of that exhibition, held at Jeypore in the first two months of 1883, show two vases of semi-translucent pottery from the School of Art in Plate XXVIII.</span></p>
+<p>The forms the revived School made are told with the motifs, before <a class="kv-figref inline" href="#fig-pot-motifs" data-fig-ref></a>. The School head potter’s notes on its moulds are in the making chapter, beside <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a>.</p>
+<p><span class="s" data-src="dfff289f">Under the School of Art’s director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
@@ -648,19 +678,6 @@
 </tbody></table></div></details>
 </div>
 </figure>
-</div>
-
-<div class="spread">
-<div class="wide bp-plates two">
-<figure class="plate" id="pic-hendley-1883-plate-xxviii-vases">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="960" height="690" alt="A colour plate of two lidded vases on a red shelf, both painted with leafy scrolls and flowers in turquoise and white, with cobalt details." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Two vases of semi-translucent pottery, School of Art, Jeypore. Plate XXVIII of Hendley’s <i>Memorials of the Jeypore Exhibition 1883</i>, vol. I.</p><p class="credit" data-credit="hendley-1883-plate-xxviii-vases"></p></figcaption>
-</figure>
-<figure class="plate whole" id="pic-va-martaban-jar-is3-1964">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-768.jpg 594w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="594" height="768" alt="A lidded jar on a flared foot, painted with white flowering sprays outlined in blue on a turquoise ground inside arched panels, with bands of leaves above and below." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Jar and cover, fritware with underglaze decoration, made in the Jeypore School of Art, Jaipur, about 1880. V&amp;A IS.3-1964.</p><p class="credit" data-credit="va-martaban-jar-is3-1964"></p></figcaption>
-</figure>
-</div>
 </div>
 
 <div class="spread">
@@ -792,7 +809,7 @@
 <tr><th scope="row">1974</th><td>Rise</td><td>Padma Shri for Shekhawat</td><td>Padma Awards directory; 30 Stades</td></tr>
 <tr><th scope="row">2003</th><td>Fall</td><td>Ailing, partly from the lead in body and glaze</td><td>CGCRI, 2003</td></tr>
 <tr><th scope="row">2003</th><td>Rise</td><td>A lead-free body, five times stronger</td><td>CGCRI, 2003</td></tr>
-<tr><th scope="row">2008</th><td>Rise</td><td>GI certificate number 74, 10 July 2008</td><td>GI registry</td></tr>
+<tr><th scope="row">2008</th><td>Rise</td><td>The GI certificate, its date drawn in the market chapter</td><td>GI registry</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
