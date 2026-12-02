@@ -5,7 +5,6 @@ BP.figure('fig-dough-not-clay', function (fig, kit) {
   var play = fig.querySelector('[data-play]');
   var status = fig.querySelector('[data-fig-status]');
   var SAID = {
-    painted: 'Painted: the cobalt black and the copper ground brownish-black on the white body.',
     fired: 'Fired: the cobalt deep blue, the copper ground turquoise, the flower still white.'
   };
   var playing = false;
@@ -28,8 +27,8 @@ BP.figure('fig-dough-not-clay', function (fig, kit) {
   }
 
   function label() {
-    if (kit.reduced()) play.textContent = stage.getAttribute('data-phase') === 'fired' ? 'Show it painted' : 'Show it fired';
-    else play.textContent = playing ? 'Pause' : 'Play';
+    controls.hidden = kit.reduced();
+    play.textContent = playing ? 'Pause' : 'Play';
     play.setAttribute('aria-pressed', String(playing));
     status.setAttribute('aria-live', playing ? 'off' : 'polite');
   }
@@ -50,17 +49,10 @@ BP.figure('fig-dough-not-clay', function (fig, kit) {
     if (say && was) kit.say(SAID.fired);
   }
 
-  controls.hidden = false;
   label();
 
   play.addEventListener('click', function () {
-    if (kit.reduced()) {
-      var next = stage.getAttribute('data-phase') === 'fired' ? 'painted' : 'fired';
-      show(next);
-      label();
-      kit.say(SAID[next]);
-      return;
-    }
+    if (kit.reduced()) return;
     if (playing) {
       paused = true;
       stop(true);
