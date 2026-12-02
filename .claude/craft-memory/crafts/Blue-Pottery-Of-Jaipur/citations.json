@@ -6,6 +6,10 @@
     {
       "slug": "Blue-Pottery-Of-Jaipur",
       "name": "Blue Pottery of Jaipur"
+    },
+    {
+      "slug": "Nizamabad-Black-Pottery",
+      "name": "Nizamabad Black Pottery"
     }
   ],
   "facts": {
@@ -364,6 +368,23 @@
           "sourceId": "325bb7e9-0d44-5a91-bb97-47024cf3958a",
           "quote": "On an average, products make a gross profit of 30-40% profit on every piece at market rate.",
           "locator": "Profit, p. 65, lines 1208-1210"
+        }
+      ]
+    },
+    "f8c05eab-5729-49b3-a02d-51d3c3f2a1ba": {
+      "text": "A 2024 study surveyed 200 blue pottery artisans in Jaipur district, 50 each in the production clusters of Kot Jewer, Neota, Sanganer and Amer, through structured interviews.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer, with 50 artisans selected from each location. Data were collected through structured interviews",
+          "locator": "Abstract, p. 3533, lines 20-23"
         }
       ]
     },
@@ -980,6 +1001,28 @@
         }
       ]
     },
+    "70def93c-eba1-4fff-bc8b-398810f99bc1": {
+      "text": "IARC classified cobalt metal and soluble cobalt(II) salts as probably carcinogenic (Group 2A), cobalt(II) oxide as possibly carcinogenic (Group 2B), and cobalt(II,III) oxide as not classifiable (Group 3).",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "dd7da03b-ae03-5e28-84ef-ab9e5ed6633f",
+          "quote": "Cobalt metal and soluble cobalt(II) salts were classified as probably carcinogenic to humans (Group 2A) on the basis of sufficient evidence in experimental animals and strong mechanistic evidence in human primary cells.",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "dd7da03b-ae03-5e28-84ef-ab9e5ed6633f",
+          "quote": "Cobalt(II,III) oxide, cobalt(II) sulfide, other cobalt(II) compounds, and pentavalent antimony were each evaluated as not classifiable as to its carcinogenicity to humans (Group 3).",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "dd7da03b-ae03-5e28-84ef-ab9e5ed6633f",
+          "quote": "Cobalt(II) oxide and weapons-grade tungsten alloy were classified as possibly carcinogenic to humans (Group 2B) on the basis of sufficient evidence in experimental animals.",
+          "locator": "paragraph 4"
+        }
+      ]
+    },
     "53a476ff-882c-4412-b63b-248fa33fcd97": {
       "text": "In 2021 the Prajapatis of Kot Jewar received their largest-ever order, 45,000 pieces worth Rs35 lakh, from a Jaipur-based export house that sold them in the US and the UK; it took four and a half months.",
       "field": "OVERVIEW",
@@ -1101,6 +1144,23 @@
           "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
           "quote": "The social reformer and freedom fighter Ms.Kamaladevi Chattopadhyay assigned the task of researching and developing this pottery technique to a prominent artist, Mr. Kripal Singh Shekhawat.",
           "locator": "paragraph 5"
+        }
+      ]
+    },
+    "758222f6-60ac-44ed-af45-08e1e72cb115": {
+      "text": "Kripal Singh Shekhawat, from Sikar in Rajasthan, trained in painting at Shantiniketan and Tokyo, and learnt blue pottery after being persuaded in 1960 to head a craft-revival school sponsored by Rajmata Gayatri Devi, the Deccan Herald reports.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "63dcacbf-8580-5688-b59b-fa079ac2970f",
+          "quote": "In 1960, he was persuaded to head a school, sponsored by Rajmata Gayatri Devi, to revive dying crafts. It's then he learnt Jaipur blue pottery",
+          "locator": "paragraph 13"
+        },
+        {
+          "sourceId": "63dcacbf-8580-5688-b59b-fa079ac2970f",
+          "quote": "Hailing from Sikar, Rajasthan, Kripal grew up in a village where walls of homes were painted with murals done in the traditional Shekhawat style. An engineer by profession, he was drawn to painting and honed his artistic skills at Shantiniketan and Tokyo.",
+          "locator": "paragraph 13"
         }
       ]
     },
@@ -1301,6 +1361,18 @@
         }
       ]
     },
+    "d49e530d-39e0-4cd5-9c08-0e1645f046a8": {
+      "text": "Ramnarayan Prajapat told The Federal that before the pandemic his family's business worked with 300-400 rural artisans, including 50-70 women, but that only 100 artisans now remain employed full-time.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "\"Before the pandemic, we collaborated with 300-400 rural artisans, including 50-70 women, to craft these ceramics. Today, only 100 artisans remain employed full-time, while many have transitioned to working as independent contractors.",
+          "locator": "paragraph 18"
+        }
+      ]
+    },
     "39cbd33e-ba2c-495e-827b-ddbb0950e1c9": {
       "text": "Ramnarayan Prajapati began making blue pottery in the mid-1980s, carrying his pieces by bullock cart and bus about 40 km from Kot Jewar to Jaipur, and learnt from Kripal Singh Shekhawat.",
       "field": "OVERVIEW",
@@ -1471,6 +1543,50 @@
         }
       ]
     },
+    "d0696ea1-8513-48e9-8bb9-fa1f23e56934": {
+      "text": "Surveyed artisans reported fluctuating demand, competition from mass-produced goods and too few showrooms, and an underdeveloped marketing system forced heavy reliance on intermediaries and exporters, cutting profit margins, a 2024 study says.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Artisans reported fluctuating demand patterns, intense competition from mass-produced goods, inadequate advertising and promotion, limited understanding of customer preferences and insufficient showroom availability.",
+          "locator": "Marketing problems, p. 3539, lines 321-323"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "The underdeveloped marketing infrastructure forced heavy reliance on intermediaries and exporters, limiting direct consumer engagement and reducing profit margins.",
+          "locator": "Marketing problems, p. 3539, lines 323-325"
+        }
+      ]
+    },
+    "7e406e40-a8e7-49b2-9f13-0fd290489cd5": {
+      "text": "Surveyed blue pottery artisans rated lack of adequate and timely finance their top financial problem (mean 3.86), with inferior material quality (3.78) and traditional tools (3.75) high among production problems, a 2024 study found.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Financial constraints were significant, with lack of adequate and timely finance scoring highest (mean 3.86), high interest rates (mean 3.65) and shortage of working capital (mean 3.71).",
+          "locator": "Abstract, p. 3533, lines 33-35"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Major problems identified included inadequate supply of raw materials (mean 3.59), inferior material quality (mean 3.78), use of traditional tools (mean 3.75), lack of infrastructure (mean 3.66) and high production costs (mean 3.59).",
+          "locator": "Abstract, p. 3533, lines 30-33"
+        }
+      ]
+    },
     "fdac6d2a-65c2-49ba-ab23-42e7bc23ed25": {
       "text": "Tested with 5th to 95th percentile Indian manikins, the 2016 table scored an accepted RULA posture score of 2 for all, though 5th and 25th percentile users raise their shoulders, solvable with a 100 mm platform.",
       "field": "OVERVIEW",
@@ -1617,6 +1733,18 @@
         }
       ]
     },
+    "13e88898-d680-4a04-afca-a33eea2ce50c": {
+      "text": "The Deccan Herald reports that Kripal Singh Shekhawat received the Padma Shri in 1974 and the title of Shilp Guru in 2002, and died in 2008.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "63dcacbf-8580-5688-b59b-fa079ac2970f",
+          "quote": "He was awarded the Padmashri in 1974 and conferred upon with the title of Shilp Guru or a 'treasured maestro' in 2002. He passed away in 2008.",
+          "locator": "paragraph 13"
+        }
+      ]
+    },
     "80d367f1-164f-448b-88df-545ded062e5d": {
       "text": "The FDA lists pottery brightly decorated in orange, red or yellow among problem types for lead, as lead is often used with these pigments to increase their intensity.",
       "field": "OVERVIEW",
@@ -1677,6 +1805,23 @@
           "sourceId": "4a0be96e-0efa-5dfe-97c7-ebad64bfb54e",
           "quote": "Be aware that no amount of washing, boiling, or other process can remove lead from pottery.",
           "locator": "paragraph 30"
+        }
+      ]
+    },
+    "2b9e623f-0195-4da5-b757-a4043dc1f1af": {
+      "text": "The Federal reports that Ramnarayan Prajapat left home at 15 to learn blue pottery in Jaipur and Jodhpur and founded Ramnarayan Blue Art Potteries on 20 August 1980.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "On August 20, 1980, he founded Ramnarayan Blue Art Potteries as a modest bootstrap venture.",
+          "locator": "paragraph 11"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "But I, an eighth-grade dropout, left home at 15 to learn blue pottery in Jaipur and Jodhpur.\" he recounts.",
+          "locator": "paragraph 10"
         }
       ]
     },
@@ -1779,6 +1924,40 @@
           "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
           "quote": "They have around 3,000 customers, mostly in India. The main demand is from Jaipur where a large number of shops and outlets source from the Prajapatis. The other major demand centres are Delhi, Mumbai, Bengaluru, Pune and Kolkata.",
           "locator": "paragraph 54"
+        }
+      ]
+    },
+    "a302f4fa-d44e-4470-81f2-e46d6da5e2a0": {
+      "text": "The Prajapats took part in government and SME training programmes, and in 2019 their pottery shop was named India's Best Brand in a government-sponsored competition, The Federal reports.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Over the years, they participated in numerous government and SME training programs, successfully generating returns on the family's initial investment.",
+          "locator": "paragraph 11"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "In 2019, their efforts were nationally recognised when their pottery shop was named India's Best Brand in a government-sponsored competition.",
+          "locator": "paragraph 11"
+        }
+      ]
+    },
+    "fffb1985-89a8-4f98-8f20-a3d46e2ea213": {
+      "text": "The logo's statement of case asserts that blue pottery artisans employ no child labour in production or marketing, and that the stakeholders practise fair trade in producing and distributing the ware.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "0b510aae-71eb-5489-9c2c-01b2c346d72e",
+          "quote": "Hence the stakeholders are frrlly practising the concept of fair trade in the process of prcduction and distribution of the products.",
+          "locator": "para 18, p. 28, lines 182-183"
+        },
+        {
+          "sourceId": "0b510aae-71eb-5489-9c2c-01b2c346d72e",
+          "quote": "18. In the process of production, the artisans are also maintaining the ethnicity of the product by not employing child labour either in the process of pnduction or on marketing of the poduct.",
+          "locator": "para 18, p. 28, lines 180-182"
         }
       ]
     },
@@ -2202,6 +2381,23 @@
         }
       ]
     },
+    "10288a1d-5524-4e4c-8ca8-c831a081b815": {
+      "text": "D'Source says the heated glaze mixture is put into cold water to cool, where it splits into splinters that are collected and ground into frit.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The grounded frit is mixed with water to form glaze",
+          "locator": "Glazing, paragraph 15"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "When everything is done, mixture is put to cold water to cool and it splits to splinters. Splinters are collected and then grounded.",
+          "locator": "Glazing, paragraph 15"
+        }
+      ]
+    },
     "3570113e-2a8a-5f14-8659-4999b80ed1ff": {
       "text": "D'Source, Ceramics Monthly and the CBSE manual say the kiln is left to cool for 2-3 days before the products are taken out.",
       "field": "PROCESS",
@@ -2427,6 +2623,18 @@
           "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
           "quote": "The whole process can be divided into following main steps; 1. Making of the Dough 2. Making of the Molds 3. Casting of the Products 4. Scrubbing 5. Finishing 6. Attaching the Base 7. Smoothening 8. Designing 9. Colour Making 10. Painting 11. Glazing 12. Firing",
           "locator": "lines 297-309"
+        }
+      ]
+    },
+    "d97a5055-bcf7-4fd2-bd8a-4a02452626fe": {
+      "text": "The CBSE manual says the colouring oxides are bought in the market as small lumps, which are ground with edible gum into a powder.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The colors used in Blue Pottery are mainly oxides of metalsThese oxides are available in the market in form of small lumps. The lumps of oxides are mixed with edible gum and made into powdered form by grinding.",
+          "locator": "lines 403-406"
         }
       ]
     },
@@ -2839,6 +3047,23 @@
         }
       ]
     },
+    "aad73272-cac5-4aee-95d9-4206f7335a69": {
+      "text": "A piece that looks and feels dry can still hold plenty of water, and all of that water expands a thousand times when it turns to steam in the kiln.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "66a4b4b2-dbc3-5bc8-bbf1-b5644ba67afe",
+          "quote": "If just 2 or 3 percent needs removal, a typical industrial periodic kiln setting could have hundreds of pounds of water that must escape, all of which expands a thousand times when it turns to steam.",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "66a4b4b2-dbc3-5bc8-bbf1-b5644ba67afe",
+          "quote": "Whatever the case, all water has to come out and even though a piece looks and feels like it is dry, there can still be plenty of water present.",
+          "locator": "paragraph 4"
+        }
+      ]
+    },
     "a994d92a-e09f-5499-9e33-56809cb8daf1": {
       "text": "A solid turquoise ground is made by painting the surface not covered with designs with a mixture of copper oxide and gum.",
       "field": "CHEMISTRY",
@@ -3023,6 +3248,18 @@
         }
       ]
     },
+    "f9538052-c7d4-4ef0-9613-75c72d2bad64": {
+      "text": "Cobalt-bearing alkali borate glasses show a wide range of colours because the coordination of Co2+ changes with the alkali content of the glass.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "131a4ead-aa06-5137-93d2-37cc84a138f0",
+          "quote": "Co2+-bearing alkali borate glasses present a wide range of colors, due to a Co2+ coordination change as a function of the alkali content of the glass.",
+          "locator": "lines 20-21"
+        }
+      ]
+    },
     "42cb4a21-ccce-45c7-871c-03e3ea0be82e": {
       "text": "Copper gives a bluish to turquoise shade in a glaze with significant alkali or tin, but turns green in a high-lead glaze.",
       "field": "CHEMISTRY",
@@ -3061,6 +3298,30 @@
           "sourceId": "19c66e97-ad1c-58eb-a41c-9441764822f5",
           "quote": "Dehydroxylation of kaolinite commonly occurs between 400 and 700°C",
           "locator": "Introduction, paragraph 4"
+        }
+      ]
+    },
+    "e4364efc-925f-4909-9ebd-e9b6878e248f": {
+      "text": "For an opaque turquoise, Abu'l-Qasim adds ten dirhams of ground roasted copper to every man of ground tin.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "94669433-8058-5598-a26a-a0c4b5c6e0aa",
+          "quote": "If they want an opaque colour such as turquoise they add for every man of ground tin ten dirhams of ground roasted cooper [sic: copper?], and coat this on.",
+          "locator": "§25, paragraph 41"
+        }
+      ]
+    },
+    "121b8481-f756-486f-8dbe-febb148067a8": {
+      "text": "Frits soften over a range of temperatures, in contrast to crystalline raw materials, which melt suddenly.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "dbd551f0-fe27-50bd-9f66-e55a7c4017fd",
+          "quote": "Frits soften over a range of temperatures (in contrast to crystalline raw materials that melt suddenly) and lend themselves very well to production situations where repeatability and ease-of-use are necessary.",
+          "locator": "paragraph 17"
         }
       ]
     },
@@ -3214,6 +3475,18 @@
         }
       ]
     },
+    "bc300e31-9029-47ec-8464-f9504068f003": {
+      "text": "On one commercial stoneware mug Digitalfire describes, the fired glaze is about 0.5 mm thick inside and out, kept thin inside to avoid glaze compression issues.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "69e51476-6ae1-50b1-b450-40c00a308bc4",
+          "quote": "The fired glaze thickness is about 0.5 mm inside and out. They are wise to keep the thickness to a minimum on the inside to avoid glaze compression issues.",
+          "locator": "paragraph 15"
+        }
+      ]
+    },
     "aab6367f-8179-4c1c-beb0-9c14367f3206": {
       "text": "Potassium nitrate, saltpetre, forms clear colourless crystals, soluble in water, once used in glass making, and is a fire and explosion risk when heated or mixed with organic matter.",
       "field": "CHEMISTRY",
@@ -3243,6 +3516,18 @@
           "sourceId": "c8aa42a9-64fa-5596-99f6-95321bb446eb",
           "quote": "Clear colorless crystals that are slightly hygroscopic.",
           "locator": "Description, paragraph 3"
+        }
+      ]
+    },
+    "b92be4ee-b4d2-42a3-ae65-30c3232e1ccb": {
+      "text": "Quartz ceases to be stable at 870 °C but, without fluxes, does not change until a much higher temperature, when it converts to cristobalite or tridymite.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "8d1c002b-1b22-5e6e-beb1-a5b9821e6f81",
+          "quote": "At 870 °C quartz ceases to be stable but, in the absence of fluxes, does not alter until a much higher temperature is reached, when, depending on the temperature and nature of the fluxes present, it is converted into the polymorphs of cristobalite and / or tridymite.",
+          "locator": "paragraph 2"
         }
       ]
     },
@@ -3294,6 +3579,23 @@
           "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
           "quote": "Blue pottery is adorned with blue colour derived from cobalt oxide, green derived from copper oxide and white",
           "locator": "lines 171-172"
+        }
+      ]
+    },
+    "4268df7c-78cd-457f-86a6-78526d58efbf": {
+      "text": "The GI application form lists very little post-firing shrinkage among the features of blue pottery of Jaipur.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Very little post firing shrinkage.",
+          "locator": "line 143"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Requires only one firing for baking and glazing unlike clay pottery where two firings are required.",
+          "locator": "lines 144-145"
         }
       ]
     },
@@ -3386,6 +3688,18 @@
           "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
           "quote": "The design is filled in with other metal oxides, each of which is transformed into a bright colour by firing.",
           "locator": "lines 136-137"
+        }
+      ]
+    },
+    "f64dffb8-f566-4c97-a052-d1222dbe729e": {
+      "text": "Thickly applied glazes shrink more on drying and can lose their bond with the body, and the cracks that appear become bare patches after firing.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "69e51476-6ae1-50b1-b450-40c00a308bc4",
+          "quote": "Thickly applied glazes have more ability to assert their shrinkage and thus commonly compromise their bond with the body during drying. The cracks that appear then become bare patches after firing.",
+          "locator": "paragraph 25"
         }
       ]
     },
@@ -3808,6 +4122,23 @@
         }
       ]
     },
+    "9f63ca18-b182-4dff-b6f3-6ee62c757455": {
+      "text": "D'Source identifies the saaji in the dough as the edible salt generally used in making papads, sold in small pieces and ground to a fine powder.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Saaji (Soda Bicarbonate/Bentonite):",
+          "locator": "Raw Material, paragraph 45"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Saaji is an edible salt generally used in making papads. It is available in the form of small pieces and costs Rs.50 - Rs.60/Kg. It is also grounded and made into fine powder.",
+          "locator": "Raw Material, Saaji, paragraph 46"
+        }
+      ]
+    },
     "ea2e24fa-0e37-43c3-ae0d-99e8c105de7b": {
       "text": "FAO's JECFA specification for karaya gum lists Kadaya, Katilo, Kullo and Kuterra among its synonyms.",
       "field": "MATERIALS",
@@ -3946,6 +4277,45 @@
         }
       ]
     },
+    "5cc01e35-e9b9-411c-9792-60dbd3dc3b75": {
+      "text": "In Iznik quartz-frit pottery, microscopic analysis shows that the material labelled frit is interstitial glass connecting the quartz particles, formed on firing from glass added as frit.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "4155607f-09c2-54e1-8164-502d11d2baa3",
+          "quote": "The glass was added as frit and the interstitial glass formed on firing.",
+          "locator": "paragraph 10"
+        },
+        {
+          "sourceId": "4155607f-09c2-54e1-8164-502d11d2baa3",
+          "quote": "Microscopic analysis reveals that the material that has been labeled 'frit' is 'interstitial glass' which serves to connect the quartz particles.",
+          "locator": "paragraph 10"
+        },
+        {
+          "sourceId": "4155607f-09c2-54e1-8164-502d11d2baa3",
+          "quote": "It consists of a body, slip, and glaze, where the body and glaze are 'quartz-frit'.",
+          "locator": "paragraph 10"
+        }
+      ]
+    },
+    "62e1d4fd-4ae0-4bd5-a977-7cf0fa85d8dd": {
+      "text": "In Rajasthan Prosopis cineraria is popularly called khejri or khejra, and jant or janti in districts including Jaipur, Sikar, Jhunjhunu and Bharatpur.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "Khejri is known by many local names in zonal districts of Rajasthan, popularly it is called khejri or khejra. It is also called jant or janti in areas like Alwar, Sikar, Jhunjhunu, Churu, Jaipur, Bharatpur, Karoli, Dholpur, Samal village in Udaipur, and Banswara and Dungarpur districts of Rajasthan.",
+          "locator": "General attributes, paragraph 4"
+        },
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "Khejri (Prosopis cineraria) is one of the most common tree species found in India (in the dry regions of Rajasthan, Delhi, Gujarat, Punjab and Madhya Pradesh), Afghanistan, Iran, and Pakistan.",
+          "locator": "General attributes, paragraph 2"
+        }
+      ]
+    },
     "e56972cc-e844-45ac-99d8-fd6c26839594": {
       "text": "In kaolinite clay, a film of water molecules bonds the plates together, weakly enough to let them slip past each other in moulding but strongly enough for the clay to keep its shape.",
       "field": "MATERIALS",
@@ -4001,6 +4371,18 @@
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "had a type 2 microstructure with glass fragments still present as inter-particles, indicating that during firing, the reaction with quartz has just started",
           "locator": "section 3.2, lines 343-345"
+        }
+      ]
+    },
+    "3f949c33-c431-48d3-b74b-53ca8a0ea5bc": {
+      "text": "In the Ilkhanid stonepaste tiles studied, quartz particle sizes varied widely, up to 200-250 µm in diameter, and up to 500 µm in one coarser tile.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
+          "quote": "The sizes of the quartz particles vary widely with a maximum of 200/250 μm in diameter. M21 (Type IIA) has different and coarser (up to 500 μm in diameter) types of particles; they also differ in shape by being more angular.",
+          "locator": "section 3.2, lines 345-347"
         }
       ]
     },
@@ -4125,6 +4507,18 @@
           "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
           "quote": "Katira Gond acts as an adhesive and is readily available in the market.",
           "locator": "Raw Material, Katira Gond, paragraph 42"
+        }
+      ]
+    },
+    "b40e15f7-cab8-4454-9de6-0c3f631ccc1b": {
+      "text": "Khejri is recognised as the state tree of Rajasthan and called the kalpavriksha of the desert because every part of it is useful.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "Each part of the tree, from root to pod, finds some use or another. The extent of its importance is highlighted in its recognition as the 'state tree' of Rajasthan. Since all parts of khejri are useful it is called the 'kalpavriksha of the desert'.",
+          "locator": "Economic importance, paragraph 13"
         }
       ]
     },
@@ -4305,6 +4699,18 @@
         }
       ]
     },
+    "0679f171-6b5a-40c9-81e5-4501e6249379": {
+      "text": "The GI application form says no red clay is used in the base of blue pottery, unlike the pottery practised in Khurja and Ramour in Uttar Pradesh.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "There is no red clay used in the base as is the case in those that are practiced in Khurja and Ramour in UP.",
+          "locator": "lines 148-150"
+        }
+      ]
+    },
     "81ae4418-c799-50d7-941c-4a52df89abe2": {
       "text": "The Jaipur Museum Handbook gave clay and felspar, obtained in Jaipur State, as the principal ingredients of the pottery.",
       "field": "MATERIALS",
@@ -4319,6 +4725,18 @@
           "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
           "quote": "The clay and felspar, which are the principal ingredients in its manufacture, are, however, obtained in the State",
           "locator": "lines 2155-2156"
+        }
+      ]
+    },
+    "ce7d65e3-eff2-4485-a3f0-432822895a32": {
+      "text": "The Jeypore Museum handbook says the moulded vessels, once their parts are joined, are coated with powdered white felspar mixed with starch and then painted.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "921964e3-869a-5f07-ba3f-8749ba03965d",
+          "quote": "The vessels are formed in moulds, and, after union of the separate parts, are coated with powdered white felspar, mixed with starch, and then painted.",
+          "locator": "Jeypore pottery, p. 85, paragraphs 3563-3564"
         }
       ]
     },
@@ -4520,6 +4938,23 @@
           "sourceId": "3257740c-3820-56cc-a9a9-3a1ecdc6ee7a",
           "quote": "It is common in Indian cuisine as \"Goond Kateera\" (also spelled as \"Gond Katira\" - Hindi: गोंद कतीरा, Urdu: گوند کتیرا).",
           "locator": "paragraph 5"
+        }
+      ]
+    },
+    "03b02c16-0188-4b4f-98de-1ae40a1b38dd": {
+      "text": "Watt's official catalogue says the pottery of Delhi and Jaipur is not made of clay but of ground felspar (burbura) mixed with gum or starch, so it must be moulded by hand.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "43f701c6-51bd-50d9-b169-6fe1a1c802f3",
+          "quote": "Delhi and Jaipur. - {Plate No. 20, fig. ,^.)^The pottery.of",
+          "locator": "Ceramic Wares, Delhi and Jaipur, p. 90, paragraph 4117"
+        },
+        {
+          "sourceId": "43f701c6-51bd-50d9-b169-6fe1a1c802f3",
+          "quote": "these towns has a peculiarity of great interest. It is not made of clay but of ground felspar \\burbura) mixed with gum or starch. It cannot, in consequence, be formed on the potter's wheel but has to be moulded or wielded by the hand.",
+          "locator": "Ceramic Wares, Delhi and Jaipur, p. 90, paragraphs 4118-4121"
         }
       ]
     },
@@ -4876,6 +5311,23 @@
         }
       ]
     },
+    "501d3c77-fba9-41e9-a5d2-38f1562be158": {
+      "text": "Excessive lopping, especially in drought, worsens khejri mortality: insects lay eggs in the cut stumps and their larvae destroy the heartwood until the tree dries from the top.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "The larvae of the insects destroy the tissue of the trees by feeding on the sap of the heartwood. The tree starts to dry up from the top ultimately leading to its death.",
+          "locator": "Threat to conservation, paragraph 25"
+        },
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "Droughts: The problem of khejri mortality is more pronounced by excessive lopping especially during times of drought. The cut stump of the tree is an ideal place for insects to lay their eggs.",
+          "locator": "Threat to conservation, paragraph 25"
+        }
+      ]
+    },
     "ec81eca7-eda2-4d46-8e34-57191e4f83d6": {
       "text": "Gaatha says the glass powder is made from green glass of the kind used for tea glasses, bought as broken pieces from the kabaadi, a waste material collector.",
       "field": "GEOGRAPHY",
@@ -5035,6 +5487,18 @@
           "sourceId": "f08d88ea-a22a-5b95-b76d-feb21827aec4",
           "quote": "The tree is known locally as jandi or khejri (India), jand (Pakistan), and ghaf (Arabic).",
           "locator": "paragraph 4"
+        }
+      ]
+    },
+    "703f4fb7-2e8a-489c-a855-65abc547646b": {
+      "text": "Khejri provides most of the small forest cover of the desert, especially in traditional oran and gochar, sacred groves and pastures that are not protected legally.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1",
+          "quote": "Due to the arid climate, the percentage of forest cover in the desert is small. Khejri provides most of the forest cover, especially in traditional oran and gochar (sacred grooves and pasture lands); but these areas are not protected legally.",
+          "locator": "Worship, paragraph 20"
         }
       ]
     },
@@ -5209,6 +5673,28 @@
           "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
           "quote": "Scrap or broken pieces of glass is used in the process.",
           "locator": "Unit 2, Kaanch (Glass Powder), line 335"
+        }
+      ]
+    },
+    "22ab5343-bfca-4a62-955a-9d091b168875": {
+      "text": "The CBSE manuals say firing, done from below with wood and charcoal, is nowadays also powered by fuel or gas furnaces, and count the gas furnace among the craft's recent landmarks.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "Other landmarks are innovation of gas furnace and introduction of lead-free glaze.",
+          "locator": "Latest trends, lines 694-695"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "LATEST TRENDS IN BLUE POTTERY",
+          "locator": "Latest trends, line 687"
+        },
+        {
+          "sourceId": "0242174c-cda3-5ccf-a5ab-c33df93b949c",
+          "quote": "Heating is done from below using wood and charcoal. Now a days, firing is also powered by fuel or gas furnaces.",
+          "locator": "Furnace (Kiln), lines 1108-1113"
         }
       ]
     },
@@ -6833,6 +7319,1842 @@
           "locator": "line 20"
         }
       ]
+    },
+    "64f0cdce-8d52-5684-9524-838ad6daaea4": {
+      "text": "Folkartopedia notes that the black tint comes not from artificial colours or paint but from a number of steps the potter takes.",
+      "field": "OVERVIEW",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "Not by artificial colours or paint but this black tint is obtained by a number of steps that the potter takes to finally produce this distinct naturally made black colour.",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "98c4bb03-1b81-541c-8b1c-569d62164ebb": {
+      "text": "Nizamabad black pottery is a registered geographical indication, which received its GI tag in 2015.",
+      "field": "OVERVIEW",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "fdfa07f5-4ee3-561f-a613-d9476e4178a0",
+          "quote": "FROM APRIL 2015 - MARCH 2016",
+          "locator": "line 268"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Geographical Indications | Nizamabad Black Clay Pottery | | Status | Registered |",
+          "locator": "lines 55-56"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "it was granted the Geographical Indicator (GI) tag in 2015",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "fdfa07f5-4ee3-561f-a613-d9476e4178a0",
+          "quote": "237 459 Nizamabad Black Pottery Handicrafts Uttar Pradesh",
+          "locator": "line 270"
+        }
+      ]
+    },
+    "d4266f7a-d32c-5820-9f4c-d94e6b353779": {
+      "text": "Nizamabad black pottery is a special kind of clay ware with a dark lustrous body.",
+      "field": "OVERVIEW",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Nizamabad Black pottery is a sp ecial kind of clay ware with a dark lustrous body.",
+          "locator": "p. 7, D) Specification, line 130"
+        }
+      ]
+    },
+    "f12eb825-405d-5cde-a584-dea34bc5ca3c": {
+      "text": "The pottery features a shiny black surface with engraved silver patterns.",
+      "field": "OVERVIEW",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "This particular variety features a shiny black surface with engraved silver patterns.",
+          "locator": "p. 8, H) Proof of Origin, line 173"
+        }
+      ]
+    },
+    "d7e5806b-cf4d-5d54-8910-17b7df387427": {
+      "text": "After shaping, the items are baked in fire; unfired clay is called kachcha, uncooked, and fired clay becomes pakka, cooked.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After the clay mould is given a desired shape, the items are baked in fire (clay in its unfired state is considered kachcha: uncooked; once fired it becomes pakka: cooked",
+          "locator": "p. 9, I) Method of Production, lines 197-199"
+        }
+      ]
+    },
+    "9207f477-2f83-50d5-9d44-a6dd805201fa": {
+      "text": "After the first baking, the items are washed with powdered vegetable matter.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After the clay moul d is given a desired shape, the items are baked in fire and then are washed with powered vegetable matter.",
+          "locator": "p. 8, F) Description of the Goods, lines 153-154"
+        }
+      ]
+    },
+    "194d0a81-cea9-5e38-bafb-a101590605d6": {
+      "text": "After the smoke firing, the items are rubbed with oil and baked once again.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After following these procedures, the clay wares are then set to smoke firing which gives them the black luster. After creating the objects, the items are rubbed with oil and then baked once again.",
+          "locator": "p. 8, F) Description of the Goods, lines 156-158"
+        }
+      ]
+    },
+    "4c90bb89-7139-52b9-8845-6d9f19ad59d5": {
+      "text": "Ceramics Technical describes the mud being soaked, turned fine in a chakki or stone grinder, sieved several times and kneaded with about 40 percent water.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The dry mud is powdered. It is sieved several times",
+          "locator": "Process of making, line 10"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The mud is then kneaded with water. Approximately 40 percent of water is added to the mix.",
+          "locator": "Process of making, line 12"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The mud is soaked in water and in a chakki or a stone grinder turned to make it fine.",
+          "locator": "Process of making, line 10"
+        }
+      ]
+    },
+    "882b97a4-e44c-526c-9ca8-d14e7a9b905a": {
+      "text": "Ceramics Technical describes the pieces stacked in an earthen pot packed with wood, cow dung and saw dust, sealed, and lowered into a wood-fired kiln.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The pieces to be baked are stacked in an earthen pot and filled with wooden pieces, cow dung and saw dust in the empty spaces. The mouth of the pot is then sealed. This is then lowered into the woodfired kiln and allowed to bake.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "d01365f2-a487-5cf9-8a16-d74be4808ef6": {
+      "text": "Ceramics Technical gives the baking as 750 degrees Celsius for six to eight hours.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "It is baked at 750[degrees]C for six to eight hours time.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "8b542c5e-d862-5755-a0bd-1109860e63d7": {
+      "text": "Ceramics Technical states that making an object takes three to five days, whatever the number of pieces being made.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The making of an object takes three to five days, irrespective of the number of pieces to be made.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "abb5d206-e240-5c6e-b915-06272d3636d9": {
+      "text": "Cow dung fuels the firing, and in one account the oven, or bhatti, is fully covered with cow dung cakes.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Designs are etched or painted, and the objects fired in ovens fuelled with cow dung.",
+          "locator": "p. 9, I) Method of Production, line 194"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "The pottery then goes inside the bhatti (oven), which is then fully covered with cow dung cakes.",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "01c848d3-1529-59cf-a5bd-642367b262f4": {
+      "text": "Dishes and tea sets meant for use as crockery are double fired, in an open kiln and in a closed kiln.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Double firing in an open kiln and a closed kiln is done for dishes and tea sets used as crockery.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "70d48acb-89d5-5aa7-a662-53fd55f5cc74": {
+      "text": "Dry lumps of clay are beaten to a fine powder, water is added, and the clay is wedged by foot and then by hand to remove stones and coarse material.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The dry lumps of clay are beaten to a fine powder, water is added and the clay is wedged by foot and then by hand whilst re moving any stones and coarse material.",
+          "locator": "p. 9, I) Method of Production, lines 190-191"
+        }
+      ]
+    },
+    "b65e3c7c-6358-5240-8a79-d0fd13323ae3": {
+      "text": "Floral and geometric designs are then incised on the oiled surface with a sharp twig for decoration.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "intricate carvings are made through sharpened wooden sticks",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The surface is then burnished with mustard oil after which a sharp twig is used for decoration. Various beautiful floral and geometric designs are then itched to it.",
+          "locator": "p. 9, I) Method of Production, lines 200-201"
+        }
+      ]
+    },
+    "2088ce22-74dd-529b-8ca2-6f6f210eff52": {
+      "text": "Handmade in India describes firing in an open kiln, with dung cakes placed between the wares and the heap covered with straw and mud.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Firing is done in an open kiln by placing dung cakes between the wares and covering the heap with straw and mud.",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "bcd07913-7e7e-5eb2-a158-9b70f781ba79": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, says thrown pots are dried and smoothed with ghont, a quartz river stone.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Thrown pots are dried and smoothed with ghont, a quartz river stone.",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "dc5ba9bc-1e54-51a0-a41b-a9adae0b7e3f": {
+      "text": "In Ram Jatan's account to Ceramics Technical, the pots are dipped in the solution, dried, rubbed with mustard seed oil and engraved before they are baked in the kiln.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "After this starts the process of etching or engraving images on it.",
+          "locator": "Process of making, line 13"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The pot is now ready to be baked in the kiln.",
+          "locator": "Process of making, line 14"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The pots are dipped into this solution and again dried in the sun. Once dried, the piece is again rubbed with a cotton cloth and then with application of mustard seed oil.",
+          "locator": "Process of making, line 12"
+        }
+      ]
+    },
+    "9a1ab849-0f3b-5512-b1b2-5450262c9d59": {
+      "text": "In one potter's account the oven cools down after 10 to 12 hours, and then the pottery is removed.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "The oven cools down after 10 to 12 hours and then pottery is removed.",
+          "locator": "line 13"
+        }
+      ]
+    },
+    "fc4e26b3-cf37-5ecd-b908-b61e119b6e95": {
+      "text": "In one potter's account, kavis, a colour made of clay and water, is applied and the pottery is then left to dry.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Kavis, a colour made using clay and water, is applied and the pottery is then left to dry.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "ad285eba-78df-51e1-aa19-cabc77bd0246": {
+      "text": "In the potters' units the clay is filtered into small pits, mixed with water and left for some days until it thickens, then kneaded lump-free.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Their units have small pits into which the clay is filtered, mixed with water and left for some days. When it thickens, the clay is kneaded by feet or using machines to make it lump-free.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "ba8f6079-4cd5-594a-93e4-fb0499eea54f": {
+      "text": "One potter kneads the soaked clay with his feet, then after about 15 minutes kneads it further by hand to improve its elasticity.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "After about 15 minutes of kneading, a portion of the clay is lifted to a plain surface and further kneaded with hands to improve elasticity.",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "The clay has been soaking in water in the pit for some days and is now thick enough to be kneaded using feet",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "52e66306-700e-533c-aeb9-2e092c757521": {
+      "text": "Outlook Traveller describes a fuel-intensive firing of about 15 days in the kiln, locally called aawan, that produces about 300 pieces.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "A fuel-intensive method, which involves baking the clay pieces for about 15 days in the furnace or kiln or, aawan, as it is locally called, produces about 300 pieces.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "84bd0fe3-53c7-5b79-b94b-14c7a312cc2d": {
+      "text": "Potters dig clay from ponds in summer, during the dry months of April and May, and store it at home for use through the year.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "In Nizamabad, potters dig out clay from ponds during the dry months of April and May and store it inside their houses for use throughout the year.",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The mud for the pots is brought from ponds.",
+          "locator": "Process of making, line 9"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "The potters procure the clay during the summer months and store it in their homes for use throughout the year.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "d6c2bbc9-894f-519b-9eff-5273a7d634e7": {
+      "text": "Some vessels are coated with lacquer while still hot from the kiln, which gives them a glossy look and enhances their lustre.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "To lend a glossy look to the products, some vessels are coated with lacquer when still hot.",
+          "locator": "line 9"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "The lacquer application enhances the black pottery's lustre while it is still hot from the kiln.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "b7524b0d-6b77-56de-9ce5-8a330df56369": {
+      "text": "The GI journal also says the silver ornamentation is done on the baked surface, and that the pottery is incised after the firing that creates its black oxide.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Silver ornamentation is done on the baked surface which features a shiny black surface with engraved silver patterns.",
+          "locator": "p. 7, D) Specification, lines 133-134"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After this the dried pottery is polished with a vegetable matter, when fired, creates a black oxide, which gives the glowing black polished surface. It is then incised and tin is rubbed into the incised sections, creative silvery patterns.",
+          "locator": "p. 9, J) Uniqueness, lines 231-233"
+        }
+      ]
+    },
+    "9eb6ff16-f5f5-55be-b034-daaffd072ae4": {
+      "text": "The GI journal's description of the goods lists the later steps in order: baking, a vegetable wash, oil burnishing, twig decoration, smoke firing, oiling and baking again, filling the grooves, then washing and polishing.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After following these procedures, the clay wares are then set to smoke firing which gives them the black luster. After creating the objects, the items are rubbed with oil and then baked once again. The grooves of the design are then fill ed in by hand with a fine silvery powder.",
+          "locator": "p. 8, F) Description of the Goods, lines 156-159"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After the clay moul d is given a desired shape, the items are baked in fire and then are washed with powered vegetable matter. The surface is then burnished with mustard oil after which a sh arp twig is used fo r decoration.",
+          "locator": "p. 8, F) Description of the Goods, lines 153-155"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "When the silvery powder is washed with wa ter and polished, the clay wares exude a silvery hue against the black background of the terracotta.",
+          "locator": "p. 8, F) Description of the Goods, lines 160-161"
+        }
+      ]
+    },
+    "b6014980-dda6-5e18-9511-ada403078d05": {
+      "text": "The GI journal's method of production lists the first steps in order: clay procured from local ponds, beaten to a fine powder and wedged, then formed into objects.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The Objects are then formed.",
+          "locator": "p. 9, I) Method of Production, line 193"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The dry lumps of clay are beaten to a fine powder, water is added and the clay is wedged by foot",
+          "locator": "p. 9, I) Method of Production, line 190"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The clay is procured from local ponds.",
+          "locator": "p. 9, I) Method of Production, line 189"
+        }
+      ]
+    },
+    "64c9b010-880d-5687-be05-5898b78cd8da": {
+      "text": "The articles are fired with rice husks in an enclosed kiln.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "the articles are fired in enclosed kiln with rice husks",
+          "locator": "line 9"
+        }
+      ]
+    },
+    "504fb464-a1eb-5e3c-aa7f-d8276ff24559": {
+      "text": "The articles are shaped on potter's wheels; most wheels are turned by hand, though electric wheels are also used.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The craftsmen make articles out of clay which has a very fine texture and shapes very well to different forms on potter's wheels.",
+          "locator": "p. 9, I) Method of Production, lines 195-196"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Most potters work with wheels that turn by the hand. Electric wheels are also used.",
+          "locator": "Process of making, line 12"
+        }
+      ]
+    },
+    "a7fab460-f316-56d3-a1fc-7ed211f90c39": {
+      "text": "The dried piece is smoothed with a cutter and a burnished stone, then rubbed with an old piece of pure cotton cloth until it feels almost silken.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Now an old piece of pure cotton cloth is taken out and the piece is rubbed with it. It now gets a sheen and looks and feels almost silken.",
+          "locator": "Process of making, line 12"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "It is again turned on the wheel, smoothed using a cutter, burnished stone and a few other implements.",
+          "locator": "Process of making, line 12"
+        }
+      ]
+    },
+    "209d014e-0e4e-5ce9-a678-d320f5ab8280": {
+      "text": "The filled designs are washed with water and polished so the silvery powder sticks and shows a silvery hue against the black background.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "When the silvery powder is washed with wa ter and polished, the clay wares exude a silvery hue against the black background of the terracotta.",
+          "locator": "p. 8, F) Description of the Goods, lines 160-161"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Water is then applied, rubbed and applied again to ensure that the silvery powder sticks permanently on the carved design",
+          "locator": "line 13"
+        }
+      ]
+    },
+    "d41395d2-09ab-55c8-bdef-1d9002a75c7f": {
+      "text": "The grooves of the design are then filled in by hand with a fine silvery powder.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The grooves of the design are then fill ed in by hand with a fine silvery powder.",
+          "locator": "p. 8, F) Description of the Goods, line 159"
+        }
+      ]
+    },
+    "566c2f4a-d45e-5b24-9d23-b329d9eed131": {
+      "text": "The intricate geometric and floral patterns are drawn on the pottery with a fine iron needle.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "using a fine needle, carve the patterns on the dried clay",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "A fine iron needle is then used to draw intricate geometrical and floral patterns on the pottery.",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "33502360-65e9-581a-9965-a949019b0fbe": {
+      "text": "The patterns are usually carved by the women of the household, though men are also experts at this work.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Engraving is done freehand by the women with a paste of mercury, lead and zinc.",
+          "locator": "Process of making, line 15"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Women usually do this fine work though men also are experts in the art.",
+          "locator": "line 12"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "Then, the women of the household get together and, using a fine needle, carve the patterns on the dried clay",
+          "locator": "line 6"
+        }
+      ]
+    },
+    "1026a363-d2bc-51eb-8e77-44ef16f1d813": {
+      "text": "The pottery is partly dried in the sun to keep some moisture, then goes back on the wheel for kharat, peeling off uneven surfaces.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "A second round on the potter's wheel ensures removal, via scraping, of any anomalies in the shape",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "It is again turned on the wheel, smoothed using a cutter, burnished stone and a few other implements.",
+          "locator": "Process of making, line 12"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "the handmade pottery is partially dried in the sun to retain some moisture. It goes back on the wheel for 'kharat' or peeling off uneven surfaces.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "7d84e4f5-5b12-50b1-83ed-b4f7807f4726": {
+      "text": "The shaped object is removed from the wheel with a piece of thread and dried in the sun.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The object is shaped on the wheel and removed using a piece of thread. It is now dried in the sun.",
+          "locator": "Process of making, line 12"
+        }
+      ]
+    },
+    "feba4eae-97c9-582a-8dc0-67fa110bce3e": {
+      "text": "The washed surface of the pottery is then burnished with mustard oil.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The surface is then burnished with mustard oil",
+          "locator": "p. 9, I) Method of Production, line 200"
+        }
+      ]
+    },
+    "d2a86279-499b-5452-950a-d3188b35d2c5": {
+      "text": "To get the glowing black effect, the pottery is dipped into a slip of clay mixed with vegetable matter.",
+      "field": "PROCESS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "A pot is dipped in a thin liquid matter of clay mixed with a particular vegetable material.",
+          "locator": "p. 9, I) Method of Production, lines 202-203"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "To get the glowing black glazed effect, the pottery is dipped into a slip made of clay, mixed with vegetable matter.",
+          "locator": "p. 9, J) Uniqueness, lines 228-230"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The sheen is obtained by dipping it into a solution of clay, vegetable matter, dried, then rubbed with a vegetable oil and fired.",
+          "locator": "Process of making, line 11"
+        }
+      ]
+    },
+    "3d543291-c049-5af3-828a-5e79362c2728": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, attributes the black colour of the pottery to a clay slip and reduction firing.",
+      "field": "CHEMISTRY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The black colour of the pottery is the outcome of a clay slip and reduction firing.",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "f7b1a324-88ef-5480-afe5-a2f8e5dc1e5c": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, says the mango bark, bamboo leaves and adusath leaves of the slip all carbonise in the firing.",
+      "field": "CHEMISTRY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "mango bark, bamboo leaves and adusath leaves, all of which carbonise in the firing",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "366c1697-ea97-5158-a028-46711b74a7c5": {
+      "text": "Potters keep oxygen out of the kiln during firing, because oxygen would turn the pottery red instead of black.",
+      "field": "CHEMISTRY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "When the pottery is inside the oven, it is important to ensure that there is no scope for oxygen to enter and the heat level remains high. The presence of oxygen can turn the pottery red and it won't get the black colour",
+          "locator": "line 12"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "The pottery's colour is primarily due to the purposefully created oxygen-free conditions of the kiln. Oxygen will turn the clay red; therefore, the potters ensure that the kilns are air-tight to achieve the desired results.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "db3b6553-83cc-5097-976e-b39d86e7146d": {
+      "text": "Smoke given off by the fuel and trapped during the firing imparts the black colour to the pottery.",
+      "field": "CHEMISTRY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "The smoke that is generated in the process imparts the black colour.",
+          "locator": "line 9"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "When the baking starts, the combustibles give out smoke which is trapped inside the earthen pot in which it is baked. This smoke imparts a jet black colour to the objects inside.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "b88239b9-2b81-5832-a9d9-d7bebf13c109": {
+      "text": "The GI journal says the dried pottery, polished with vegetable matter, creates a black oxide when fired, which gives its glowing black surface.",
+      "field": "CHEMISTRY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "After this the dried pottery is polished with a vegetable matter, when fired, creates a black oxide, which gives the glowing black polished surface.",
+          "locator": "p. 9, J) Uniqueness, lines 231-232"
+        }
+      ]
+    },
+    "e939a6b5-53fb-5135-9cd6-3298a7cc9695": {
+      "text": "In the 1998 study, the black pottery products it developed reached a highest fired strength of about 400 kg.cm-2 at a firing temperature of about 850°C.",
+      "field": "PHYSICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "62b4f2db-0829-5553-b7e9-33c33696aa17",
+          "quote": "Prasad, C S and Maiti, Kedar Nath (1998) Physico-chemical characterisation of some common clays of Nizamabad, UP and their utilization in the production of black pottery.",
+          "locator": "citation, line 1"
+        },
+        {
+          "sourceId": "62b4f2db-0829-5553-b7e9-33c33696aa17",
+          "quote": "The products developed also possessed the highest fired strength of about 400 kg.cm-2 at the firing temperature of about 850°C.",
+          "locator": "abstract, line 4"
+        }
+      ]
+    },
+    "e96ab13e-f58c-576e-879a-a0bf92865c20": {
+      "text": "Kamaladevi Chattopadyay wrote that the clay is fired at a low temperature, so the ware becomes brittle and cannot hold any liquid.",
+      "field": "PHYSICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The use of this type of wares is however limited, for as the clay is fired at low temperature, it becomes brittle and cannot hold any liquid.",
+          "locator": "Process of making, line 11"
+        }
+      ]
+    },
+    "519499c2-73fc-5bec-8b71-e54077d8efd2": {
+      "text": "A 1998 study of Nizamabad clays names Dhuripur, Bhairopur and Nasirpur pond clays among the existing plastic clays used to produce black pottery.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "62b4f2db-0829-5553-b7e9-33c33696aa17",
+          "quote": "Prasad, C S and Maiti, Kedar Nath (1998) Physico-chemical characterisation of some common clays of Nizamabad, UP and their utilization in the production of black pottery.",
+          "locator": "citation, line 1"
+        },
+        {
+          "sourceId": "62b4f2db-0829-5553-b7e9-33c33696aa17",
+          "quote": "the existing plastic clays like Dhuripur, Bhairopur and Nasirpur pond clays for the production of black pottery",
+          "locator": "abstract, line 4"
+        }
+      ]
+    },
+    "9b093f1a-f508-5f2c-b81e-7891fbf23ff5": {
+      "text": "Ceramics Technical reported in 2014 that the availability of good-quality mud was a problem and that it came from villages deeper inside.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The availability of good quality mud is again a problem. Now it is obtained from villages that are deeper inside.",
+          "locator": "Process of making, line 9"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "| Publication: | Ceramics Technical | | Geographic Code: | 9INDI | | Date: | May 1, 2014 |",
+          "locator": "article details, lines 26-28"
+        }
+      ]
+    },
+    "ba6ba84b-f475-57e6-8667-797f2e22cddc": {
+      "text": "Folkartopedia says goat's milk is sometimes added and the mud sieved for days to obtain clay free of the slightest impurities.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "Sometimes, goat's milk is added and the mud is sieved for days to obtain the perfect clay without even the slightest of impurities.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "da05d1c5-6b7e-5767-81ca-35123c9532e5": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, calls the clay slip kabiz.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The kabiz (clay slip) contains, among other things, mango bark, bamboo leaves and adusath leaves",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "a929bba6-b166-596d-bc87-96bc9b87f9d2": {
+      "text": "In the account given to Ceramics Technical, the dipping solution is a local yellow mud, peeli mithi, with mango bark, natural leaves and caustic soda.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The solution is made using a local peeli mithi or yellow mud which is similar to fueller's earth. To the solution apart from the peeli mithi, proportions of mango bark, natural leaves and caustic soda are added.",
+          "locator": "Process of making, line 12"
+        }
+      ]
+    },
+    "fb2d41a3-ad64-5fcc-87c0-1898578401ca": {
+      "text": "In the account given to Ceramics Technical, the inlay is a mixture of glass, zinc and mercury, filled by hand and rubbed in with the nail.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "A mixture of glass, zinc and mercury (used by goldsmiths) is taken and mixed. This is filled by hand and rubbed with the nail into the etchings made earlier.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "2f9e0e27-c096-5b21-a39e-87e8c23dcb86": {
+      "text": "In the account given to Ceramics Technical, the zinc settles in the thin openings and the etchings do not lose their shine with time.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The zinc settles in the thin openings. The etchings are permanent and it does not lose shine with the passing away of time.",
+          "locator": "Process of making, line 14"
+        }
+      ]
+    },
+    "a088336f-d872-5a36-be65-aae0e41cd6d4": {
+      "text": "Kamaladevi Chattopadyay's Handicrafts of India, as quoted in Ceramics Technical, describes incising the pattern after baking and rubbing in mercury and tin.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "scintillating silvery ornamentation is done by incising the pattern on the surface after baking and rubbing in mercury and tin",
+          "locator": "Process of making, line 11"
+        }
+      ]
+    },
+    "33ca3bf8-8ab3-5488-a5b7-dc08e3f99652": {
+      "text": "Mustard oil is rubbed on the pottery before firing to make it shinier and smoother and to protect its surface from scratches.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Mustard oil is then rubbed on it to make it shinier.",
+          "locator": "line 11"
+        },
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "rubbed with mustard oil before firing, after which it gives a shiny and smooth finishing to the utensils and Also protects the surface from scratches",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "0b3b8345-72e9-56c9-a00d-060535a6b798": {
+      "text": "Potters keep the mud stored at home for a year, as they do the kanda, or cow dung, used for baking.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The mud is literally stored in the home for a year as is the kanda or cow dung used for baking.",
+          "locator": "Process of making, line 10"
+        }
+      ]
+    },
+    "17e2257a-a436-530d-9a33-0c436413e595": {
+      "text": "Several accounts fill the grooves with a mix of lead, zinc and mercury, which one account gives in equal proportion.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "silvery paint made of crushed lead, zinc, and mercury is used to fill in the grooves of the patterns",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "A powdered mix of lead, mercury and zinc in equal proportion is now filled into the carved design, giving it a silver finish.",
+          "locator": "line 13"
+        },
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "The grooves made by the sticks are filled with a mixture of zinc, lead and mercury",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Engraving is done freehand by the women with a paste of mercury, lead and zinc.",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "4bbbc3fd-9a5d-592e-8cce-8ac5984cf196": {
+      "text": "The Azamgarh district page names Kabeez or mango bark among the ingredients of the mud slip.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "washed with a mud slip made of Kabeez or mango bark",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "50a5fa07-eeba-5c73-a0b3-36fe0e629e13": {
+      "text": "The GI journal says tin is rubbed into the incised sections of the design to create silvery patterns.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "It is then incised and tin is rubbed into the incised sections of design, creative silvery patterns.",
+          "locator": "p. 9, I) Method of Production, lines 207-208"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "It is then incised and tin is rubbed into the incised sections, creative silvery patterns.",
+          "locator": "p. 9, J) Uniqueness, lines 232-233"
+        }
+      ]
+    },
+    "34c338fd-4a25-5848-83b2-7b7dd25b242b": {
+      "text": "The Times of India reports that the etched designs are filled with a silver paint made from zinc and mercury.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "Designs are etched on the dry surface, which is then filled with silver paint that is made from zinc and mercury.",
+          "locator": "line 9"
+        }
+      ]
+    },
+    "8e3256e9-23d6-5881-8b4d-5bcea6e493b0": {
+      "text": "The clay from the local ponds of Nizamabad is rich in mica.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "This area's clay has high mica content and has a very fine texture, giving a good finish to the products",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "The mica-rich clay from the local ponds of Nizamabad is ideal for the pottery practised here",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "0e33358e-0802-5a46-9468-f2a4bb7c3615": {
+      "text": "The clay is mixed with goat excreta, a widely available local product.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "and mixed with widely available local product goat excreta.",
+          "locator": "p. 9, I) Method of Production, line 192"
+        }
+      ]
+    },
+    "4b914a89-e538-5982-a044-0ba702faa8b7": {
+      "text": "The craftsmen work a clay of very fine texture that shapes very well to different forms.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The craftsmen make articles out of the clay which has a very fine texture and shapes very well to different forms.",
+          "locator": "p. 8, F) Description of the Goods, lines 150-151"
+        }
+      ]
+    },
+    "a6c451f3-6614-53f0-97d1-3eef968c6e42": {
+      "text": "The slip contains mango bark and bamboo leaves, with aarush or adhatoda leaves by the district's account, or adusath leaves in Handmade in India.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The kabiz (clay slip) contains, among other things, mango bark, bamboo leaves and adusath leaves, all of which carbonise in the firing.",
+          "locator": "Process of making, line 15"
+        },
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "The utensils are washed with a mud slip made of Kabeez or mango bark, bamboo leaves and aarush or adhatoda leaves",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "48f252de-9310-54ae-8b62-9d9f90fe01aa": {
+      "text": "The study found that Nasirpur field clay could be used up to 100% as a complete replacement for those pond clays.",
+      "field": "MATERIALS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "62b4f2db-0829-5553-b7e9-33c33696aa17",
+          "quote": "the alternative raw material, namely, Nasirpur field clay could be used even up to 100% in complete replacement of the existing plastic clays",
+          "locator": "abstract, line 4"
+        }
+      ]
+    },
+    "f4edc177-51fd-5c27-8d7d-88fac8ac744d": {
+      "text": "Nizamabad is a small town situated about 100 km (62 miles) north of Varanasi.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Nizamabad is a small town situated about 100km (62 miles) north of Varanasi",
+          "locator": "p. 8, G) Geographical Area, lines 166-167"
+        }
+      ]
+    },
+    "f86b4b7c-ebbe-5c30-a54b-ce9d08dadd8f": {
+      "text": "Nizamabad, in Azamgarh district of Uttar Pradesh, is renowned for its black pottery.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "One such different form that combines utility with a unique tradition of decoration is the Black Pottery from Nizamabad, Azamgarh District, Uttar Pradesh.",
+          "locator": "paragraph 1, line 2"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Nizamabad, in Azamgarh District of Uttar Pradesh, is renowned for its black pottery.",
+          "locator": "p. 8, H) Proof of Origin, line 172"
+        }
+      ]
+    },
+    "513ddee5-38ef-5924-a5c0-bb02c51cd5df": {
+      "text": "Rashmi Pratap describes Nizamabad as a village in Azamgarh, about 80 km from Varanasi.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Nizamabad, a village in Uttar Pradesh's Azamgarh, about 80 km from Varanasi",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "1bfcb6ab-68ae-5702-8fdf-88c7297af0be": {
+      "text": "The 2013 application form says Nizamabad lies on the river Tons, which feeds several lakes on the outskirts of the town.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Dated thls 23d Day of october, 2013",
+          "locator": "line 155"
+        },
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Nizamabad is a small town situated about 100km (62 miles) north of Varanasi on the river Tons. which feeds several lakes on the outskirts ofthe town",
+          "locator": "Geographical area of production, lines 40-42"
+        }
+      ]
+    },
+    "01c21676-fb04-5663-a97c-70ec3d982a1d": {
+      "text": "The GI journal says the Nizamabad black pottery cluster is scattered generally across all parts of Azamgarh district.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Nizamabad Black pottery cluster is scattered generally a ll parts of Azamgarh district.",
+          "locator": "p. 8, G) Geographical Area, lines 167-168"
+        }
+      ]
+    },
+    "00b3fedc-9261-5c08-be82-dd99a34ca3d8": {
+      "text": "The October 2013 application form named the whole of Azamgarh and Mau districts as the product's geographical area.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Whole Azamgarh and Mau districts of Uttar pradesh is the geographical area of this product.",
+          "locator": "Geographical area of production, lines 43-44"
+        },
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Dated thls 23d Day of october, 2013",
+          "locator": "line 155"
+        }
+      ]
+    },
+    "0b80b51b-edf1-5cad-9db9-09bfe779f338": {
+      "text": "The registry gives Uttar Pradesh as the geographical area of the Nizamabad Black Clay Pottery indication.",
+      "field": "GEOGRAPHY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Goods | Handicraft | | Geographical Area | Uttar Pradesh |",
+          "locator": "lines 61-62"
+        }
+      ]
+    },
+    "9099a7e9-596a-5b6a-9bda-7f509722242f": {
+      "text": "Folkartopedia writes that fine clay was once easily available locally, but with frequent drought in the region potters now process the clay several times.",
+      "field": "CLIMATE",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "Earlier fine textured clay was locally available easily but due to the course of time and frequent draughts in the region now the artists have to process the clay multiple times to finally reach to the wheel.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "d7554d59-3667-51e2-84ac-a9a1e0d89230": {
+      "text": "A Nizamabad potter told Rashmi Pratap that his ancestors came from Gujarat about 500 years ago.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Surendra's ancestors came from Gujarat, he says, about 500 years back and settled in what is now Uttar Pradesh.",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "b9a859f1-f10f-5703-bc62-b175a7fec820": {
+      "text": "Azamgarh potter Ram Jatan Ram Prajapati received the National Award for Master Craftsman from the Government of India in 2004.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Ram Jatan Ram Prajapati received the National Award for Master Craftsman from the Government of India in 2004.",
+          "locator": "paragraph 4, line 5"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The method of making as Ram Jatan rattles off with veritable ease saying, \"come to Azamgarh and you can view it first hand.\" I am not so sure, but try to follow the process. I have seen the pots being made locally by another Azamgarh potter in Delhi.",
+          "locator": "Process of making, line 9"
+        }
+      ]
+    },
+    "67a1f570-58a5-56d5-9916-88737f3fad55": {
+      "text": "Ceramics Technical notes that, as with other crafts, no records are available of the origins of Nizamabad black pottery.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Like all crafts, there are no available records as to its origins.",
+          "locator": "paragraph 5, line 6"
+        }
+      ]
+    },
+    "776d34f0-c989-5396-9f3f-24caf998a0e0": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, says the potters' ancestors came from Gujarat with Abdul Farah Nizamabadi in Emperor Alamgarh's reign, 400 years ago.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "According to historical accounts the art of black pottery came from Gujarat. The ancestors of the potters had accompanied Abdul Farah Nizamabadi to the village during the reign of Emperor Alamgarh, 400 years ago.",
+          "locator": "paragraph 5, line 6"
+        }
+      ]
+    },
+    "81a33224-6abf-5544-a2b1-a0dd361b4b9f": {
+      "text": "Local people say the Prajapati community has been making this pottery since the beginning.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "According to the local people, the Prajapati community has been making this pottery since the beginning.",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "d55898ab-08ce-5630-a13d-d93ff80f5494": {
+      "text": "Ram Jatan Ram Prajapati says the British gave a certificate for good work in 1905 to an Azamgarh product made with the naqqashi technique.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "In 1905, there is a certificate for good work given by the British for a product made from Azamgarh using the Naqqashi technique.",
+          "locator": "paragraph 5, line 6"
+        }
+      ]
+    },
+    "4a5a525b-736e-5787-bd47-42461784c55d": {
+      "text": "Sohit Kumar Prajapati is a state awardee of the Nizamabad black pottery craft.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Present were craftsmen who were awardees Ram Jatan Ram Prajapati, Mrs Pushpa Devi and Sohit Kumar Prajapati.",
+          "locator": "paragraph 4, line 5"
+        },
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "said Sohit Kumar Prajapati, a state awardee of the craft",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "79ab0bb4-28ec-5b95-b017-aee9e19738fb": {
+      "text": "Sohit Kumar Prajapati said that over 300 years ago, under the Mughal emperor Aurangzeb, some clay potters from Kutch migrated and settled at Nizamabad.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "Over 300 years ago during the reign of Mughal Emperor Aurangzeb, some clay potters from Kutch (Gujarat) had migrated to Azamgarh and settled at Nizamabad to earn living.",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "612a87b2-ef05-5b9d-8b8f-4103e2119486": {
+      "text": "The GI application says Muslim invaders attacked the town, originally called Hanumantgarh, in the mid-17th century and renamed it Nizamabad.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "In the mid-17th century Muslim invaders a ttacked this town, which was originally called Hanumantgarh (Hindu), changing the name to Nizamabad.",
+          "locator": "p. 8, H) Proof of Origin, lines 176-177"
+        },
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "The town was called Hanumantgarh that was renamed by the invaders as Nizamabad.",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "7b44e898-deb2-5ea2-bd89-b0f9e67894b8": {
+      "text": "The GI application says that early in the 19th century a feudal ruler of the town invited potters from Gujarat to live there in exchange for land.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Early in the 19th century one of its feudal rulers invited potters from Gujarat to come and live here in exchange for land.",
+          "locator": "p. 8, H) Proof of Origin, lines 177-179"
+        }
+      ]
+    },
+    "45317475-ddf9-5e4a-8edb-dfbdfa3373ea": {
+      "text": "The GI application says the decorative silver inlay developed through the influence of bidri metalwork brought by Muslims from Hyderabad.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The hi ghly decorative silver inlay incorporated into the pottery here has developed through the influence of bidri metalwork brought in by the Muslims from Hyderabad.",
+          "locator": "p. 8, H) Proof of Origin, lines 182-184"
+        }
+      ]
+    },
+    "b3f27a97-6151-51a7-b753-2a31832160ee": {
+      "text": "The GI application says the potters were asked to provide pots for pouring and holding water, and the shapes of the pots gradually became influenced by Muslim forms.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The potters were asked to provide pots for pouring and holding wate r, and gradually the shapes of the pots became influenced by Muslim forms.",
+          "locator": "p. 8, H) Proof of Origin, lines 180-182"
+        }
+      ]
+    },
+    "ed82b61d-13eb-53dc-9dc8-3fb36776139f": {
+      "text": "The GI application states that this kind of pottery originated in the Kutch region of Gujarat.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The art of making this kind of pottery originated in the Kutch region of Gujarat.",
+          "locator": "p. 8, F) Description of the Goods, line 147"
+        }
+      ]
+    },
+    "19e247ed-563a-54bd-91f9-08dbf9192920": {
+      "text": "Traditionally only Prajapatis were potters, and the skill was passed on from one generation to another.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Traditionally, only Prajapatis were potters and the skill was passed on from one generation to another.",
+          "locator": "line 22"
+        }
+      ]
+    },
+    "0b608e63-0699-59f5-aaab-a1946cc41059": {
+      "text": "A Nizamabad potter recounts the elders' story that a kaji sahib in the Mughal administration, impressed by Prajapati black pottery in Gujarat, brought some artisans to Uttar Pradesh and gave them land.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "We have been hearing from our elders that once a kaji sahib (judge) in the Mughal administration saw black pottery by the Prajapati community in Gujarat. He was so impressed by the work that he brought some artisans to Uttar Pradesh, gave them land for housing and agriculture",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "491d1c28-ae8b-5651-aa97-5a8a14bc0644": {
+      "text": "According to mythological beliefs, feudal rulers influenced by the Persian style called artisans to live in the town and make utensils.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "According to mythological beliefs, the feudal rulers, influenced by the Persian style, had called artisans to live in this city to make utensils, fruits.",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "bcbf0d3e-aeb5-5cfd-b9f1-66549c964789": {
+      "text": "It is believed that a qazi brought the craft of black pottery from Kutch to Nizamabad during the rule of the Mughal emperor Aurangzeb.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "It is believed that black pottery took root in Nizamabad due to a qazi's efforts during the rule of the Mughal emperor Aurangzeb. The qazi brought the art and craft of black pottery from Kutch, Gujarat, where it was first developed.",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "0dc70fd0-89a7-5693-9d01-324f0db52126": {
+      "text": "It is believed that the craft was brought to Nizamabad during the reign of the Mughals.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "It is believed to have been brought to Nizamabad during the reign of the Mughals.",
+          "locator": "p. 8, F) Description of the Goods, lines 147-148"
+        }
+      ]
+    },
+    "8c52eb17-f2fc-5919-b37f-38216f3ead04": {
+      "text": "It is usually said that the craft is more than 500 years old.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "It is usually said that the craft is more than 500 years old.",
+          "locator": "paragraph 5, line 6"
+        }
+      ]
+    },
+    "9c26d50e-f917-5ff5-9e8f-2a2447471e1c": {
+      "text": "The Azamgarh district page says that later, talented artisans discovered the technique of adding black colour through ash and smoke.",
+      "field": "HISTORY",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dccfb870-b897-512f-bae1-48a2cd6a9709",
+          "quote": "Later, talented artisans discovered the technique of adding black color through ash and smoke, which brought fame to this craft.",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "6d744d6e-421f-5f86-baf6-5e106331bd73": {
+      "text": "Ceramics Technical reported in 2014 that engraved Nizamabad pottery was made only to order, as the engraving's raw materials had become prohibitively expensive.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "| Publication: | Ceramics Technical | | Geographic Code: | 9INDI | | Date: | May 1, 2014 |",
+          "locator": "article details, lines 26-28"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The reason for not doing it is the raw materials used for the engraving or etching has become prohibitively expensive.",
+          "locator": "paragraph 6, line 7"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The coveted Nizamabad engraved pottery today is made exclusively on orders.",
+          "locator": "paragraph 6, line 7"
+        }
+      ]
+    },
+    "b33c6bce-197e-5ac2-a89e-1082be04b919": {
+      "text": "Ceramics Technical reported in 2014 that, for Nizamabad's engraved pottery, para or mercury cost $200 USD a kilogram and ranga or zinc $100 USD a kilogram.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The coveted Nizamabad engraved pottery today is made exclusively on orders.",
+          "locator": "paragraph 6, line 7"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "| Publication: | Ceramics Technical | | Geographic Code: | 9INDI | | Date: | May 1, 2014 |",
+          "locator": "article details, lines 26-28"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Para or mercury is $200 USD a kilogram while ranga or zinc is $100 USD a kilogram.",
+          "locator": "paragraph 6, line 7"
+        }
+      ]
+    },
+    "92025434-1e08-5068-8578-2819213e03f3": {
+      "text": "Folkartopedia reports that artisans suffer losses through breakage and during storage because the terracotta products are fragile.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Also breakability is another aspect that needs to be taken care of.",
+          "locator": "paragraph 6, line 7"
+        },
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "Due to the fragile nature of the terracotta products, the artisans suffer losses in breakage and during the storage.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "0bff6d49-c2d2-51d0-8dd0-9fafbe1fa538": {
+      "text": "Ram Jatan Ram Prajapati told Ceramics Technical in 2014 that around 80 homes made pottery, about eight to 10 did fancy work and only three made naqqashi pottery.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "| Publication: | Ceramics Technical | | Geographic Code: | 9INDI | | Date: | May 1, 2014 |",
+          "locator": "article details, lines 26-28"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "today there are around 80 homes which are involved in pottery, of which about eight to 10 do fancy work or that for [pottery] decorative purposes. Only three homes are doing the much coveted Naqqashi pottery",
+          "locator": "paragraph 6, line 7"
+        }
+      ]
+    },
+    "32f19856-e601-51fe-acdb-5e2e35512aa5": {
+      "text": "Ram Jatan said in 2014 that potters once supplied government emporiums, which then stocked only on consignment, leaving potters to their own marketing or orders.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "earlier we used to give it to Government run emporiums. Now they only stock on a consignment basis which leaves the potters no other option but to either rely on their own marketing or on orders.",
+          "locator": "Designs galore, line 18"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "| Publication: | Ceramics Technical | | Geographic Code: | 9INDI | | Date: | May 1, 2014 |",
+          "locator": "article details, lines 26-28"
+        }
+      ]
+    },
+    "23df4abf-8864-58a0-9234-14766e9d3e08": {
+      "text": "Rashmi Pratap reported that, with state government support, people from other castes, among them Gaur, Kahar, Musahar and Yadav, were also making black pottery.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "Gaur, Kahar (traditionally palanquin bearers), Musahar (marginalised landless labourers), Yadavs and others are also making black pottery now",
+          "locator": "line 22"
+        },
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "But now, with support from the state government, people from other castes are also learning and making black pottery.",
+          "locator": "line 22"
+        }
+      ]
+    },
+    "3f73e0b7-9eda-5b3d-a2a2-9d8e4d1b41e2": {
+      "text": "Sohit Kumar Prajapati said the potters applied for GI certification in October 2013 with support from NABARD, Lucknow and the Varanasi NGO Human Welfare Association.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "We have applied for GI certification for our artifacts in October 2013 with the support of National Bank for Agriculture and Rural Development (NABARD), Lucknow and a Varanasi-based NGO Human Welfare Association",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "c2148efa-9a3d-5582-9a22-88cfaf826316": {
+      "text": "The GI journal proposes an inspection committee including the Uttar Pradesh Department of Industries, the Development Commissioner (Handicrafts) office at Varanasi and a national or state award winner.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "To regulate the use of GI in the territory, it is proposed that the Inspection Committee shall consist the following members",
+          "locator": "p. 10, J) Inspection Body, lines 239-240"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "One National/State Award winner - Nizamabad Black pottery",
+          "locator": "p. 10, line 245"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The Department of Industries, Government of Uttar Pradesh",
+          "locator": "p. 10, line 241"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "O/o Development Commissioner (Handicraf t), Govt. of India having office at Varanasi",
+          "locator": "p. 10, lines 242-243"
+        }
+      ]
+    },
+    "5c249336-aeb6-5cbc-950b-3398c5b64ab0": {
+      "text": "The GI registry's authorised-user list for application 459 runs to 53 entries.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| 53 | AU/37336/GI/459/53 |",
+          "locator": "line 53"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Sl.No. | Authorized User No | Authorized User Name | Authorized User Address | Status |",
+          "locator": "line 94"
+        }
+      ]
+    },
+    "8c06bcc1-aa6f-525d-9679-43b6b3f5385e": {
+      "text": "The October 2013 GI application form described Nizamabad black clay pottery as a 100% export oriented product.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "100% export oriented product.",
+          "locator": "Uniqueness, line 92"
+        },
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Dated thls 23d Day of october, 2013",
+          "locator": "line 155"
+        }
+      ]
+    },
+    "432245d9-e2a8-5e23-ab07-9255fdb006ce": {
+      "text": "The Yuva Jagriti Pottery Shilp Samiti filed GI application 459 for Nizamabad Black Clay Pottery on 31 October 2013.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Application Number | 459 | | Geographical Indications | Nizamabad Black Clay Pottery | | Status | Registered | | Applicant Name | Yuva Jagriti Pottery Shilp Samiti |",
+          "locator": "lines 54-57"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Date of Filing | 31-10-2013 |",
+          "locator": "line 59"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "G.I. APPLICATION NUMBER - 459 Application Date - 31-10-2013",
+          "locator": "p. 7, lines 113-114"
+        }
+      ]
+    },
+    "2f014d43-bbc8-58bc-8d6c-29b35a686461": {
+      "text": "The application was advertised as accepted in Geographical Indications Journal 68, dated 15 July 2015.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "is hereby advertised as accepted under Sub-section (1) of Section 13",
+          "locator": "p. 7, lines 119-120"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Journal Number | 68 | | Availability Date | 15-07-2015 |",
+          "locator": "lines 64-65"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "in the Geographical Indications Journal 68 dated 15th July, 2015",
+          "locator": "p. 7, lines 111-112"
+        }
+      ]
+    },
+    "0050c83d-426a-52c0-99ac-711b614c6d17": {
+      "text": "The pottery is covered by Uttar Pradesh's One District One Product initiative, which the state government rolled out in 2018.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "dc8782f4-f312-502c-8783-2ec50cc830e4",
+          "quote": "This change has been brought about by the Uttar Pradesh government's One District One Product (ODOP) initiative, rolled out in 2018",
+          "locator": "line 17"
+        },
+        {
+          "sourceId": "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c",
+          "quote": "It is also covered by the government's One District, One Product (ODOP) initiative.",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "79011864-450e-5cc1-957a-0e2d06fdccdc": {
+      "text": "The registration of Nizamabad Black Clay Pottery as a geographical indication is valid up to 30 October 2033.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Registration Valid Upto | 30-10-2033 |",
+          "locator": "line 68"
+        }
+      ]
+    },
+    "4559324a-3f0c-5b0e-9279-9413c05300e9": {
+      "text": "The registry classes the goods as handicraft in class 27, black pottery.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "Types of Goods : Class 27 -Black Pottery",
+          "locator": "p. 7, line 128"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Class | 27 | | Goods | Handicraft |",
+          "locator": "lines 60-61"
+        }
+      ]
+    },
+    "8790ecf3-cb60-5b36-bdff-181a33e32e17": {
+      "text": "The registry issued certificate number 237 for the indication on 16 November 2015.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| Certificate Number | 237 | | Certificate Date | 16-11-2015 |",
+          "locator": "lines 66-67"
+        }
+      ]
+    },
+    "eb984167-de59-512d-ace4-2b6f40b944ef": {
+      "text": "The registry's file for application 459 holds a GI renewal letter of 28 September 2022 and renewal details of 3 June 2024.",
+      "field": "ECONOMICS",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| 1 | 459 - GI - Renewal Details - 03-06-2024 | 03-06-2024 | |",
+          "locator": "line 70"
+        },
+        {
+          "sourceId": "005bbb89-d310-5606-bfb7-aaeb419998a3",
+          "quote": "| 2 | 459 - GI - Renewal Letter - 28-09-2022 | 28-09-2022 | |",
+          "locator": "line 71"
+        }
+      ]
+    },
+    "ed45396f-3ea8-5c50-b09a-9463e25f4659": {
+      "text": "Ceramics Technical counts more than 50 naqqashi designs, among them jhoomar, bel, paurani, laung and papal.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The naqqashi done on the pottery is known by different names. There are more than 50 designs and many more are made. There are jhoomar, bel, paurani, laung, papal and more.",
+          "locator": "Designs galore, line 17"
+        }
+      ]
+    },
+    "8a5a89f2-c518-51e5-9ebd-b2053fdf9392": {
+      "text": "Ceramics Technical says the pottery is colloquially known as Bidri work, its technique drawing inspiration from the Bidri craft.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "It is also colloquially known as Bidri Work.",
+          "locator": "paragraph 2, line 3"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "This technique draws inspiration from Bidri craft.",
+          "locator": "paragraph 2, line 3"
+        }
+      ]
+    },
+    "dcf6cb08-9e0c-5e09-8b1b-8147ac4907af": {
+      "text": "Folkartopedia reports a wedding custom in the area in which a newly married couple decorates its rooftop with black terracotta elephants and horses.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "Some of the products are used customarily during weddings in the area (with the custom being that a newly married couple should decorate their rooftop with elephants and horses made of black terracotta).",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "3f5a7d50-9465-5228-bcbd-0f41152bdd44": {
+      "text": "Handmade in India, as quoted in Ceramics Technical, says the engraved motifs are derived from nature.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "The motifs are derived from nature.",
+          "locator": "Process of making, line 15"
+        }
+      ]
+    },
+    "08f1422d-2c27-5759-a107-3a2652fce8a0": {
+      "text": "Parts such as the spout or the handle are cast separately and then attached to the body.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "0f10e3e8-4717-527a-bf61-a653994af671",
+          "quote": "However, certain portions such as the spout or the handle are left out as they are cast separately and then attached to the body.",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "36903ab5-5139-5084-b19f-784c30a4c35d": {
+      "text": "Potters also make lamps, incense holders, tea-pots and sugar-bowls, and statues of gods and goddesses such as Ganesh, Laxmi, Shiva, Durga and Saraswati.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "ce83e4bd-d3d7-5b7d-a0ab-b385354c28bd",
+          "quote": "The artisans make a wide variety of decorative and household pottery items like lamps, containers, vases, flower pots, plates, incense holders and statues of Hindu gods and goddesses.",
+          "locator": "line 4"
+        },
+        {
+          "sourceId": "50cd96d1-9235-5ee4-8eba-b52f963f1dd6",
+          "quote": "The potters make tea-pots, sugar-bowls and other decorative articles. The earthen wares and statues of Gods and Goddesses particularly of Ganesh, Laxmi, Shiva, Durga and Saraswati are also made.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "c666194b-08e7-5167-8105-0f72fe5f60f3": {
+      "text": "The 2013 application form describes surahis as well admired water pots of Uttar Pradesh with green-blue glazes, plain surfaces and a base of red clay.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "A special kind of water pots, which is called surahis in colloquial language, are one of the well admired pots of Uttar Pradesh, stand uniform for green-blue glazes with plain surfaces. The base of this pot is made ofred clay.",
+          "locator": "Uniqueness, lines 85-89"
+        },
+        {
+          "sourceId": "f2bb4333-8ecc-5c91-a70f-7be9a651f711",
+          "quote": "Dated thls 23d Day of october, 2013",
+          "locator": "line 155"
+        }
+      ]
+    },
+    "907dbf28-0b3f-5644-91fb-e3d953528f8e": {
+      "text": "The GI journal says the craftsmen make vases, cups and saucers or tea sets, dinner sets, water jugs, plates, jars, flower pots, tableware and other items.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The craftsmen of Nizamabad Black pottery in Azamgarh district create an array of black pottery items that include Vases, Cups and Saucers (tea set), dinner set, Water Jugs, Plates, Jars, Flower Pots, tableware and other items.",
+          "locator": "p. 7, D) Specification, lines 136-138"
+        }
+      ]
+    },
+    "979c8fb3-0d7f-5f63-a7a1-c0550ef457af": {
+      "text": "The GI journal's statement of uniqueness says surahis, a special kind of water pot, are among the well admired pots of Nizamabad.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "A special kind of water pots, which is called surahis in colloquial language, are one of the well admired pots of Nizamabad.",
+          "locator": "p. 9, J) Uniqueness, lines 225-226"
+        }
+      ]
+    },
+    "6c8444b0-b406-5783-b1e4-7be8dbc2ffb4": {
+      "text": "The GI journal's statement of uniqueness says the craftsmen create a special pitcher-like form designed with thick slip into a light relief.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "The craftsmen create a special pitcher-like form which is designed with thick slip into a light relief.",
+          "locator": "p. 9, J) Uniqueness, lines 223-224"
+        }
+      ]
+    },
+    "c3e06062-c134-5bc6-9a78-c13b92c3d0c3": {
+      "text": "The engraving on the pot is called naqqashi, and its designs are mostly drawn freehand without any tracing.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "A sharp tool is commonly used for engraving on the pot. This is commonly referred to as naqqashi. The designs used vary but mostly are done freehand sans any tracing.",
+          "locator": "Process of making, line 13"
+        }
+      ]
+    },
+    "0a189a35-b931-50fe-951b-05b1788f4be7": {
+      "text": "The pottery stands out with striking designs of flowing lines and floral patterns, and floral and geometric designs are etched on it.",
+      "field": "DESIGN",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "They stand out with their striking designs of flowing lines and floral patterns on the surface.",
+          "locator": "p. 7, D) Specification, lines 134-135"
+        },
+        {
+          "sourceId": "47d596aa-d832-5c4a-8e93-2eb2aca51722",
+          "quote": "having various beautiful floral and geometric designs itched to it",
+          "locator": "p. 8, F) Description of the Goods, lines 163-164"
+        }
+      ]
+    },
+    "f62b808f-96bc-55ae-a0fb-5a375b06dd88": {
+      "text": "Ram Prajapati said potters stopped making everyday wares such as dinner and tea sets after people said the mercury and zinc in the naqqashi was poisonous.",
+      "field": "HEALTH",
+      "page": "Nizamabad-Black-Pottery",
+      "citations": [
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Earlier we used to make dinner sets, tea sets all of which were coveted and sold immediately.",
+          "locator": "Process of making, line 11"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "So only decorative pieces are made",
+          "locator": "Process of making, line 11"
+        },
+        {
+          "sourceId": "caa6c22b-46ba-5908-846f-6f07f1c7b6c8",
+          "quote": "Then, people began to tell us that the mercury and zinc used in the decorative naqqashi was poisonous and so we stopped making products that could be put to day to day use.",
+          "locator": "Process of making, line 11"
+        }
+      ]
     }
   },
   "sources": {
@@ -7255,6 +9577,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "7496727d-a20d-5f6b-8037-4863a2f6487b": {
+      "title": "An Analytical Study of the Problems and Prospects of Jaipur Blue Pottery (Garima Mishra and Durgesh Doraya, Journal of Information Systems Engineering and Management 9(4s), 2024)",
+      "authors": [
+        "Ajay Kumawat"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://www.jisem-journal.com/index.php/journal/article/download/14120/6742/23996",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "1c98c88e-b69c-561f-92de-c8ac4ce47394": {
       "title": "Craft Name: Blue Pottery",
       "authors": [],
@@ -7321,6 +9655,28 @@
       "publisher": "Homo Faber",
       "year": 2022,
       "url": "https://www.homofaber.com/en/artisans/ram_gopal_blue_pottery-ceramics-jaipur",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "dd7da03b-ae03-5e28-84ef-ab9e5ed6633f": {
+      "title": "<em>IARC Monographs</em> Volume 131: Cobalt, antimony compounds, and weapons-grade tungsten alloy",
+      "authors": [],
+      "publisher": "iarc.who.int",
+      "year": 2023,
+      "url": "https://www.iarc.who.int/news-events/iarc-monographs-volume-131-cobalt-antimony-compounds-and-weapons-grade-tungsten-alloy",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "63dcacbf-8580-5688-b59b-fa079ac2970f": {
+      "title": "Colour me bright & blue",
+      "authors": [
+        "DHNS Last Updated"
+      ],
+      "publisher": "Deccan Herald",
+      "year": 2016,
+      "url": "https://www.deccanherald.com/content/530097/colour-me-bright-blue.html",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
@@ -7434,6 +9790,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "66a4b4b2-dbc3-5bc8-bbf1-b5644ba67afe": {
+      "title": "Firing: What Happens to Ceramic Ware in a Firing Kiln",
+      "authors": [],
+      "publisher": "digitalfire.com",
+      "year": 2025,
+      "url": "https://digitalfire.com/article/firing:+what+happens+to+ceramic+ware+in+a+firing+kiln",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "94669433-8058-5598-a26a-a0c4b5c6e0aa": {
       "title": "Abu'l-Qasim's Treatise",
       "authors": [],
@@ -7495,6 +9861,18 @@
       "year": 2019,
       "url": "https://en.wikipedia.org/wiki/Cobalt(II,III)_oxide",
       "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "131a4ead-aa06-5137-93d2-37cc84a138f0": {
+      "title": "From minerals to Middle Ages stained glasses: the role of Co2+ speciation in the blue color (Hunault, Calas, Galoisy et al., European Mineralogical Conference, EMC2012-56-2)",
+      "authors": [
+        "European Mineralogical Conference"
+      ],
+      "publisher": null,
+      "year": 2012,
+      "url": "https://meetingorganizer.copernicus.org/EMC2012/EMC2012-56-2.pdf",
+      "kind": "OTHER",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
@@ -7574,6 +9952,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "69e51476-6ae1-50b1-b450-40c00a308bc4": {
+      "title": "Glaze thickness, Digitalfire Reference Library (Tony Hansen)",
+      "authors": [],
+      "publisher": "digitalfire.com",
+      "year": null,
+      "url": "https://digitalfire.com/glossary/glaze+thickness",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "c8aa42a9-64fa-5596-99f6-95321bb446eb": {
       "title": "Potassium nitrate, CAMEO: Conservation and Art Materials Encyclopedia Online, Museum of Fine Arts, Boston (Wayback Machine snapshot)",
       "authors": [],
@@ -7581,18 +9969,6 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260420085651/https://cameo.mfa.org/wiki/Potassium_nitrate",
       "kind": "WEB_PAGE",
-      "reliability": "C",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
-    "131a4ead-aa06-5137-93d2-37cc84a138f0": {
-      "title": "From minerals to Middle Ages stained glasses: the role of Co2+ speciation in the blue color (Hunault, Calas, Galoisy et al., European Mineralogical Conference, EMC2012-56-2)",
-      "authors": [
-        "European Mineralogical Conference"
-      ],
-      "publisher": null,
-      "year": 2012,
-      "url": "https://meetingorganizer.copernicus.org/EMC2012/EMC2012-56-2.pdf",
-      "kind": "OTHER",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
@@ -7771,6 +10147,26 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "4155607f-09c2-54e1-8164-502d11d2baa3": {
+      "title": "Raw materials in one contemporary recipe used in Jaipur are quartz powder, glass powder, fuller's earth, borax and tragacanth gum.[4][5] Raw materials for a glaze are reported to be glass powder, lead oxide, borax, potassium nitrate, zinc oxide and boric acid. The blue decoration is cobalt oxide.[6]",
+      "authors": [],
+      "publisher": "en.wikipedia.org",
+      "year": 2020,
+      "url": "https://en.wikipedia.org/wiki/Fritware",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "03ccc9d1-afd3-56e5-bba1-b0c091d9c6f1": {
+      "title": "Khejri: A Wonder Tree of the Thar | Sahapedia",
+      "authors": [],
+      "publisher": "Sahapedia",
+      "year": 2024,
+      "url": "https://www.sahapedia.org/khejri-wonder-tree-of-the-thar",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "154289d3-054c-5bd7-8e25-5318744a9298": {
       "title": "Internet Archaeology. 9. Mason & Gonnella. Figure 11",
       "authors": [],
@@ -7853,6 +10249,16 @@
       "publisher": "web.archive.org",
       "year": 2022,
       "url": "https://web.archive.org/web/20260515081852/https://cameo.mfa.org/wiki/Manganese_dioxide",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "43f701c6-51bd-50d9-b169-6fe1a1c802f3": {
+      "title": "Indian Art at Delhi 1903: Being the Official Catalogue of the Delhi Exhibition, 1902-1903 (George Watt)",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://dn721908.ca.archive.org/0/items/cu31924010093056/cu31924010093056_djvu.txt",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
@@ -7998,6 +10404,18 @@
       "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "0242174c-cda3-5ccf-a5ab-c33df93b949c": {
+      "title": "Blue Pottery, CBSE skill manual, Grade VI",
+      "authors": [
+        "SKILL MANUAL"
+      ],
+      "publisher": null,
+      "year": 2023,
+      "url": "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY6.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "64637e94-7f19-53b5-9985-675819d2de3b": {
       "title": "1911 Encyclopædia Britannica/Cobaltite - Wikisource, the free online library",
       "authors": [
@@ -8016,18 +10434,6 @@
       "publisher": null,
       "year": 2024,
       "url": "https://ibm.gov.in/writereaddata/files/171015789265eef0449c986Cobalt_2022.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
-    "0242174c-cda3-5ccf-a5ab-c33df93b949c": {
-      "title": "Blue Pottery, CBSE skill manual, Grade VI",
-      "authors": [
-        "SKILL MANUAL"
-      ],
-      "publisher": null,
-      "year": 2023,
-      "url": "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY6.pdf",
       "kind": "OTHER",
       "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
@@ -8066,6 +10472,117 @@
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "005bbb89-d310-5606-bfb7-aaeb419998a3": {
+      "title": "Application Details: Nizamabad Black Clay Pottery, Application Number 459",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, Intellectual Property India",
+      "year": null,
+      "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/459",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "0f10e3e8-4717-527a-bf61-a653994af671": {
+      "title": "Black Pottery of Nizamabad-Azamgarh, Uttar Pradesh",
+      "authors": [
+        "Yashaswini Singh"
+      ],
+      "publisher": "Folkartopedia",
+      "year": 2021,
+      "url": "https://www.folkartopedia.com/archive/black-pottery-of-nizamabad-azamgarh-uttar-pradesh/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "50cd96d1-9235-5ee4-8eba-b52f963f1dd6": {
+      "title": "Azamgarh black clay pottery in race to get GI tag",
+      "authors": [
+        "Binay Singh"
+      ],
+      "publisher": "The Times of India",
+      "year": 2015,
+      "url": "https://timesofindia.indiatimes.com/city/varanasi/Azamgarh-black-clay-pottery-in-race-to-get-GI-tag/articleshow/46883106.cms",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "dc8782f4-f312-502c-8783-2ec50cc830e4": {
+      "title": "How Nizamabad's 500-year-old black pottery is regaining lost glory",
+      "authors": [
+        "Rashmi Pratap"
+      ],
+      "publisher": "30 Stades",
+      "year": 2020,
+      "url": "https://30stades.com/2020/08/03/how-nizamabads-500-year-old-black-pottery-is-regaining-lost-glory-craft-uttar-pradesh/",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "6bbc8c25-ef0a-5ddc-a01f-f89c358c727c": {
+      "title": "All About The GI-Tagged Nizamabad Black Pottery",
+      "authors": [],
+      "publisher": "Outlook Traveller",
+      "year": 2023,
+      "url": "https://www.outlooktraveller.com/experiences/heritage/all-about-the-gi-tagged-nizamabad-black-pottery",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "fdfa07f5-4ee3-561f-a613-d9476e4178a0": {
+      "title": "Registration Details of Geographical Indications",
+      "authors": [],
+      "publisher": "IP India",
+      "year": null,
+      "url": "https://www.ipindia.gov.in/storage/uploads/docs-operator/aa9ef4c8-ae0e-4717-9181-52b6a9479b82.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "ce83e4bd-d3d7-5b7d-a0ab-b385354c28bd": {
+      "title": "Now GI tag for black clay pottery of Nizamabad",
+      "authors": [
+        "Manish Raj"
+      ],
+      "publisher": "The Times of India",
+      "year": 2015,
+      "url": "https://timesofindia.indiatimes.com/city/chennai/Now-GI-tag-for-black-clay-pottery-of-Nizamabad/articleshow/50003436.cms",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "f2bb4333-8ecc-5c91-a70f-7be9a651f711": {
+      "title": "Form GI-1C: Nizamabad Black Clay Pottery, application for registration of a geographical indication",
+      "authors": [],
+      "publisher": "Yuva Jagriti Pottery Shilp Samiti, Jan Kalyan Evam Gramin Utthan Sansthan and Human Welfare Association (copy hosted by oriGIn)",
+      "year": 2013,
+      "url": "https://www.origin-gi.com/wp-content/uploads/2017/01/208-nizamabad-black-pottery.pdf",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "dccfb870-b897-512f-bae1-48a2cd6a9709": {
+      "title": "Nizamabad Black Pottery",
+      "authors": [],
+      "publisher": "District Administration Azamgarh, Government of Uttar Pradesh",
+      "year": null,
+      "url": "https://azamgarh.nic.in/tourist-place/nizamabad-black-pottery/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Nizamabad-Black-Pottery"
+    },
+    "62b4f2db-0829-5553-b7e9-33c33696aa17": {
+      "title": "Physico-chemical characterisation of some common clays of Nizamabad, UP and their utilization in the production of black pottery",
+      "authors": [
+        "C S Prasad",
+        "Kedar Nath Maiti"
+      ],
+      "publisher": "Transactions of the Indian Ceramic Society (record in the CSIR-CGCRI repository)",
+      "year": 1998,
+      "url": "https://cgcri.csircentral.net/1586/",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Nizamabad-Black-Pottery"
     }
   }
 }
