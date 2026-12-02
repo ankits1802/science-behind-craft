@@ -1640,7 +1640,8 @@ details.differs .differs-body { margin-top: 6px; padding-block: 4px 2px; padding
 .fig-key svg { width: 14px; height: 14px; flex: none; }
 @media (pointer: coarse) { .fig-key button { min-height: var(--chip-h-touch); } }
 .fig-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-.fig-legend li { display: inline-flex; align-items: center; gap: 8px; }
+.fig-legend li { display: block; min-width: 0; max-width: 100%; }
+.fig-legend li > svg { display: inline-block; width: 22px; height: 12px; margin-inline-end: 8px; vertical-align: -1px; }
 .fig-legend svg { width: 22px; height: 12px; flex: none; }
 svg[data-fit] .lab, svg[data-fit] .ax { font-family: var(--font-ui); font-size: calc(var(--text-caption) * var(--k, 1)); font-variant-numeric: lining-nums tabular-nums; }
 svg[data-fit] .lab { fill: var(--ink-2); }
