@@ -1145,6 +1145,60 @@
         }
       ]
     },
+    "0defc1be-70c7-4234-bf98-abdc8233423b": {
+      "text": "In a 2024 survey of 200 blue pottery artisans, 70.5% of households had two earning members, 11.5% one and 17.5% three, and 64.0% of artisans lived in rented homes.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Housing status analysis showed that 64.0% (128 artisans) lived in rented homes, while only 36.0% (72 artisans) owned their houses",
+          "locator": "Results, Economic conditions, p. 3537, lines 216-217"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Economic profile analysis revealed that the majority of artisan households (70.5%, 141 households) had two earning members, while 11.5% (23 households) relied on a single earner and 17.5% (35 households) had three earning members",
+          "locator": "Results, Economic conditions, p. 3536, lines 202-204"
+        }
+      ]
+    },
+    "d94ad875-319d-4610-bafa-7747ef4ca0fa": {
+      "text": "In a 2024 survey, 34.5% of 200 blue pottery artisans had taken loans or owed money, borrowing mainly from banks (15.0%), cooperative societies (6.5%), NGOs (5.5%) and friends (5.5%).",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Debt status analysis indicated that 65.5% (131 artisans) were not in debt, while 34.5% (69 artisans) had taken loans or owed money. Among borrowers, banks were the primary source used by 15.0% (30 artisans), followed by cooperative societies at 6.5% (13 artisans), NGOs at 5.5% (11 artisans)",
+          "locator": "Results, Economic conditions, p. 3537, lines 223-225"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "and friends at 5.5% (11 artisans).",
+          "locator": "Results, Economic conditions, p. 3537, line 226"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        }
+      ]
+    },
     "467f4c63-ec63-4dc9-a1b5-a40503b41501": {
       "text": "In the CBSE manual's case study, one craftsman agreed to make Leela Bordia's design in hand-painted beads; its success won other artisans' confidence, and she formed Neerja International to sell the village craftsmen's pottery as Jaipur Blue Pottery.",
       "field": "OVERVIEW",
@@ -1293,6 +1347,18 @@
         }
       ]
     },
+    "333a6d1c-d732-408f-8051-9b14299383e4": {
+      "text": "Occupations that expose workers to silica dust include sandstone quarrying, the agate industry, slate pencil cutting, and the ceramic and pottery industry.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "6204d74d-3c54-5ac7-9661-d1d664a19e73",
+          "quote": "The occupations, which expose workers to silica dust, include sandstone quarry, agate industry, slate pencil cutting industry, ceramic and pottery industry, and many more.",
+          "locator": "Introduction, paragraph 14"
+        }
+      ]
+    },
     "e2e73580-ef7a-4aa4-b701-65a329ee048d": {
       "text": "Of 200 blue pottery artisans surveyed in 2024, 152 (76.0%) were men and 48 (24.0%) women; Kot Jewer had the highest share of women at 30.0% and Neota the lowest at 20.0%.",
       "field": "OVERVIEW",
@@ -1312,6 +1378,119 @@
           "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
           "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
           "locator": "p. 3533, lines 1-2"
+        }
+      ]
+    },
+    "63ee295b-ed65-4cdc-823f-8b8642a44486": {
+      "text": "Of 200 blue pottery artisans surveyed in 2024, 30.0% had secondary schooling, 26.5% higher secondary, 16.0% an undergraduate degree, 3.0% a postgraduate degree and 5.0% were illiterate.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Educational attainment analysis showeds that secondary school education was most common at 30.0% (60 artisans), closely followed by higher secondary at 26.5% (53 artisans), while illiteracy remained low at 5.0% (10 artisans), indicating some basic access to schooling.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 178-180"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Higher education levels including undergraduate (16.0%) and postgraduate (3.0%) were limited but varied by area",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 180-181"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        }
+      ]
+    },
+    "b8387972-2f99-493d-a952-a6465491b707": {
+      "text": "Of 200 blue pottery artisans surveyed in 2024, 37.5% were aged 20-30, 31.5% 30-40, 19.5% 40-50, 10.0% above 50 and 1.5% below 20.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "1 presents the age distribution, showing that the dominant age group was 20-30 years, comprising 37.5% of respondents (75 artisans), followed by 30-40 years at 31.5% (63 artisans), indicating a relatively young workforce.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 169-170"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "The 40-50 years category represented 19.5% (39 artisans), while those above 50 years constituted only 10.0% (20 artisans) and those below 20 years were minimal at 1.5% (3 artisans).",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 171-172"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        }
+      ]
+    },
+    "5c9b1e93-78f1-4c74-8f55-0b0c72ec18a5": {
+      "text": "Of 200 blue pottery artisans surveyed in 2024, 44.5% had an annual income of 1-5 lakh, 24.0% 5-10 lakh, 17.5% 10-15 lakh, 13.0% over 15 lakh and 1.0% below 1 lakh.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Annual income distribution showed that the majority of artisans (44.5%, 89",
+          "locator": "Results, Economic conditions, p. 3536, line 206"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "artisans) fell within the 1-5 lakh range, indicating modest earnings typical of small-scale craft-based occupations.",
+          "locator": "Results, Economic conditions, p. 3537, line 213"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "About 24.0% (48 artisans) earned 5-10 lakhs, 17.5% (35 artisans) fell in the 10-15 lakh range, 13.0% (26 artisans) earned more than 15 lakhs and only 1.0% (2 artisans) earned below 1 lakh.",
+          "locator": "Results, Economic conditions, p. 3537, lines 214-215"
+        }
+      ]
+    },
+    "8ab3c26d-0705-4a08-9b25-9c60f3bc1c6f": {
+      "text": "Of 200 blue pottery artisans surveyed in 2024, 84.0% began the craft after age 18, 11.0% between 15 and 18 and 5.0% below 15, with Kot Jewer and Neota each at 8.0% below 15.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Regarding entry into the craft, a dominant 84.0% (168 artisans) began their involvement after age 18, with 11.0% (22 artisans) entering between 15-18 years and only 5.0% (10 artisans) below 15 years.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 183-184"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "while Kot Jewer and Neota each had 8.0% below-15 entries, potentially reflecting earlier family involvement in rural settings.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 186-187"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
         }
       ]
     },
@@ -1525,6 +1704,23 @@
         {
           "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
           "quote": "Over the next few years, Prajapati trained several people in the craft and in the heydays, 300 artisans were engaged in the Blue Pottery business in Kot Jewar.",
+          "locator": "paragraph 23"
+        }
+      ]
+    },
+    "3be43791-09da-48f7-a3db-dd08150bc25e": {
+      "text": "Ramnarayan Prajapati offered trainees a small stipend and over the next few years trained several people in the craft; in the heyday, 300 artisans were engaged in blue pottery in Kot Jewar.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "When Ramnarayan Prajapati began making Blue Pottery artefacts in the mid-1980s, he had to carry the items on a bullock cart and bus from Kot Jewar to Jaipur, a distance of about 40 km.",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "Prajapati offered them a small stipend too during the training and they agreed to work with him. Over the next few years, Prajapati trained several people in the craft and in the heydays, 300 artisans were engaged in the Blue Pottery business in Kot Jewar.",
           "locator": "paragraph 23"
         }
       ]
@@ -10608,6 +10804,21 @@
       "publisher": "Passion Vista Magazine",
       "year": 2020,
       "url": "https://www.passionvista.com/ms-leela-bordia/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "6204d74d-3c54-5ac7-9661-d1d664a19e73": {
+      "title": "Comparison of respiratory morbidity between present and ex-workers of quartz crushing units: Healthy workers’ effect",
+      "authors": [
+        "Rajnarayan R Tiwari",
+        "Raj Narain",
+        "Y K Sharma",
+        "Sunil Kumar"
+      ],
+      "publisher": "Indian Journal of Occupational and Environmental Medicine",
+      "year": 1998,
+      "url": "https://web.archive.org/web/20250906115714/https://pmc.ncbi.nlm.nih.gov/articles/PMC3062020/",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"

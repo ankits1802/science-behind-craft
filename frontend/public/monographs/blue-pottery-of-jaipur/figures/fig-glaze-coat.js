@@ -5,7 +5,7 @@ BP.figure('fig-glaze-coat', function (fig, kit) {
   var SAID = {
     thin: 'Too thin: the coat leaves the pores exposed.',
     even: 'Even: the coat the source asks for.',
-    thick: 'Too thick: the coat gives a matte finish.'
+    thick: 'Too thick: the coat gives a matte finish, and can crack as it dries into bare patches after firing.'
   };
 
   function show(coat) {
