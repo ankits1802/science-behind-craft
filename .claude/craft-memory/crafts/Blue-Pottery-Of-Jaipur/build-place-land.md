@@ -6,6 +6,8 @@ Blue Pottery of Jaipur, chapters `07-why-jaipur.html` (rail: Why Jaipur) and `08
 
 Every climate, soil and place value is written into the HTML by a generator (kept in the session's scratchpad, not committed) that reads `place-102.json`, the site's `frontend/public/boundaries/district-shapes.json`, `neighbours.json` and `layers/minerals.json`, and `citations.json`. No value was typed: monthly rain, monthly temperature, the 45 yearly values, trends, p values, the monsoon share and the soil means all come from the record. Coordinates are Wikidata's, read through `lookup` (CC0): Jaipur Q66485, Sanganer Q7417836, Khetri Q2234697, Ajmer Q200049, Beawar Q757855, Udaipur Q200340, Neem Ka Thana Q2544374. District names come from `backend/app/data/lgd_register.json`. Every map carries the record's boundary caption. Each figure was rasterised from its SVG with the light tokens substituted and looked at before commit; no browser was run.
 
+**Stitch with `--fetch --with Nizamabad-Black-Pottery`.** These chapters cite facts published after the branch's `citations.json` was last fetched (the Khetri ore, khejri, saaji and starch facts, among them `050cef32`), so a stitch from the committed `citations.json` stops on them; with the fetch it passes (347 sentences, 57 figures on the merged page, 21:46).
+
 ## Figures built: 13 (6 in Why Jaipur, 7 in The land)
 
 | Fig. (stitched) | id | Form | Draws |
