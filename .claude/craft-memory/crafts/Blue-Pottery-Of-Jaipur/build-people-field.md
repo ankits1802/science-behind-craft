@@ -1,6 +1,6 @@
 # Build lane: people-field (chapters 13, 15, 16, 17, and the plates)
 
-Blue Pottery of Jaipur (`Blue-Pottery-Of-Jaipur`). Branch `craft-lane/bp-people-field`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 018e82ff and merged up to 08cfe6df. Built 2026-12-02, 21:17 to about 22:00 IST, against `citations.json` refreshed twice during the run (480 facts at the start, 655 by the end; the second fetch brought Shekhawat's life, Natni Bai, Giriraj Singh, the Gazetteer's 1868 and the saji review, and the chapters were rebuilt to use them).
+Blue Pottery of Jaipur (`Blue-Pottery-Of-Jaipur`). Branch `craft-lane/bp-people-field`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 018e82ff and merged up to 08cfe6df. Built 2026-12-02, 21:17 to 21:53 IST, against `citations.json` refreshed twice during the run (480 facts at the start, 655 by the end; the second fetch brought Shekhawat's life, Natni Bai, Giriraj Singh, the Gazetteer's 1868 and the saji review, and the chapters were rebuilt to use them).
 
 ## Figures built: 9 numbered figures, 4 chapters
 
@@ -78,5 +78,5 @@ Left out:
 
 ## Tokens and minutes
 
-- Minutes: about 45 (21:17 to about 22:02 IST).
+- Minutes: about 36 (21:17 to 21:53 IST).
 - Tokens: about 230,000 in context at the end; roughly 9 million input tokens processed across turns, most of them cache reads, and about 75,000 output tokens. No subagents.
