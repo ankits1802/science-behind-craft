@@ -30,6 +30,7 @@ from app.services import app_settings, trust_tiers
 from app.services.candidate_writes import checks_of
 from app.services.fact_proposals import ProposalAdapters, propose_fact
 from app.services.knowledge_view import claims_for
+from app.services.work_grades import DoiRegistries
 
 from ..craft_fixtures import unit
 from ..knowledge_writes.fakes import PAGE_URL, QUOTE, STATEMENT, FakeEmbedder, FakeFetcher, FakeJudge, page
@@ -132,6 +133,7 @@ def proposal(statement: str = STATEMENT, quote: str = QUOTE, **changes: Any) -> 
 def adapters(*replies: dict[str, Any], vector: list[float] | None = None) -> ProposalAdapters:
     return ProposalAdapters(
         fetcher=FakeFetcher({PAGE_URL: page()}),
+        registries=DoiRegistries(),
         embed=FakeEmbedder(vector or unit(1.0)),
         judge=FakeJudge(*replies),
     )

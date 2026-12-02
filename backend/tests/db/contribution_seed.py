@@ -10,6 +10,7 @@ from app.core.db import get_engine
 from app.models import Concept, Craft, CraftCategory, CraftSubCategory, User
 from app.research.knowledge_writes import FactProposal
 from app.services.fact_proposals import ProposalAdapters
+from app.services.work_grades import DoiRegistries
 
 from ..craft_fixtures import unit
 from ..knowledge_writes.fakes import PAGE_URL, QUOTE, STATEMENT, FakeEmbedder, FakeFetcher, FakeJudge, page
@@ -80,6 +81,7 @@ def fact(statement: str = STATEMENT, **changes: Any) -> FactProposal:
 def adapters(*replies: dict[str, Any], fetched: Any = None) -> ProposalAdapters:
     return ProposalAdapters(
         fetcher=FakeFetcher({PAGE_URL: fetched if fetched is not None else page()}),
+        registries=DoiRegistries(),
         embed=FakeEmbedder(unit(1.0)),
         judge=FakeJudge(*replies),
     )

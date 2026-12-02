@@ -26,6 +26,7 @@ from app.services import supplied_sources
 from app.services.fact_proposals import ProposalAdapters, propose_fact
 from app.services.review_queue_fact_views import fact_sources
 from app.services.supplied_sources_identity import no_lookup
+from app.services.work_grades import DoiRegistries
 
 from ..craft_fixtures import unit
 from ..knowledge_writes.fakes import FakeEmbedder, FakeFetcher, FakeJudge, page
@@ -113,7 +114,9 @@ def proposal(quote: str = QUOTE, url: str = CITE) -> FactProposal:
 
 
 def adapters(fetcher: FakeFetcher) -> ProposalAdapters:
-    return ProposalAdapters(fetcher=fetcher, embed=FakeEmbedder(unit(1.0)), judge=FakeJudge())
+    return ProposalAdapters(
+        fetcher=fetcher, registries=DoiRegistries(), embed=FakeEmbedder(unit(1.0)), judge=FakeJudge()
+    )
 
 
 async def test_a_fact_resting_on_supplied_text_passes_its_quotes_without_a_fetch(

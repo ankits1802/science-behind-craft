@@ -55,7 +55,10 @@ class FactFields(RenamedArguments):
     sources: list[ProposedSource] = Field(
         min_length=1,
         max_length=PROPOSAL_SOURCES_MAX,
-        description="1 to 5 sources, each {url (https), title, licence, quotes [{text (verbatim), locator}]}",
+        description=(
+            "1 to 5 sources, each {url (https), title, licence, doi (the work's DOI when url is its open copy), "
+            "quotes [{text (verbatim), locator}]}"
+        ),
     )
     task_key: str | None = Field(
         default=None,

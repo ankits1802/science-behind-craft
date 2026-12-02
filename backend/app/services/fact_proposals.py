@@ -32,6 +32,7 @@ from .fact_proposals_words import placement_message, placement_note
 from .fact_task_checks import check_question_task
 from .proposal_writes import ProposedClaim, cite_proposal, proposal_level, write_proposed_claim
 from .task_reservations import complete_task, give_back_task
+from .work_grades import DoiRegistries
 
 __all__ = [
     "NO_ACCOUNT",
@@ -52,6 +53,7 @@ PROPOSAL_REF = "proposal"
 @dataclass(frozen=True)
 class ProposalAdapters:
     fetcher: Fetcher
+    registries: DoiRegistries
     embed: TextEmbedder
     judge: StructuredModel
     escalate: tuple[StructuredModel, ...] = ()
@@ -94,7 +96,9 @@ async def propose_fact_run(
     role = await role_now(session, proposer.id)
     standing = await trust_tiers.account_standing(session, proposer.id)
     subject = await proposal_subject(session, proposal.subject)
-    read = await read_sources(session, adapters.fetcher, proposal, proposer_id=proposer.id)
+    read = await read_sources(
+        session, adapters.fetcher, proposal, registries=adapters.registries, proposer_id=proposer.id
+    )
     run = await _gated(_candidate(proposal, subject), read, adapters, SqlHeldFacts(session, subject))
     switch = await app_settings.review_switch(session)
     tiered = _placed(run, switch, origin, role=role, tier=standing.tier, ticket=ticket)

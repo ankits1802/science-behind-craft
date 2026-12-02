@@ -6,7 +6,7 @@ from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
 import httpx
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -23,13 +23,16 @@ from app.sources.adapter import build_document
 from app.sources.fetcher_client import FetcherClient
 from app.sources.web.page import page_item, stated_front
 
+from .scholarly_keys import scholarly_keys
 from .supplied_sources_gate import supplied_read
 from .web_fetches import web_fetch_recorder
+from .work_grades import DoiRegistries, cited_doi, doi_registries, keyed_by, registry_work, with_work
 
 __all__ = [
     "PROPOSAL_ADAPTER",
     "ReadSource",
     "proposal_fetcher",
+    "proposal_registries",
     "read_source",
     "read_sources",
     "read_title",
@@ -62,18 +65,32 @@ async def proposal_fetcher() -> AsyncIterator[Fetcher]:
         yield FetcherClient(get_settings().fetcher_url, client, record=web_fetch_recorder(session_scope))
 
 
+@asynccontextmanager
+async def proposal_registries(session: AsyncSession) -> AsyncIterator[DoiRegistries]:
+    async with doi_registries(await scholarly_keys(session)) as registries:
+        yield registries
+
+
 async def read_sources(
-    session: AsyncSession, fetcher: Fetcher, proposal: FactProposal, *, proposer_id: uuid.UUID | None = None
+    session: AsyncSession,
+    fetcher: Fetcher,
+    proposal: FactProposal,
+    *,
+    registries: DoiRegistries,
+    proposer_id: uuid.UUID | None = None,
 ) -> tuple[ReadSource, ...]:
     return tuple(
         [
-            await read_source(session, fetcher, proposed, proposer_id=proposer_id)
+            await read_source(session, fetcher, proposed, registries=registries, proposer_id=proposer_id)
             for proposed in proposal.sources
         ]
     )
 
 
-async def stored_source(session: AsyncSession, url: str) -> Source | None:
+async def stored_source(session: AsyncSession, url: str, doi: str | None = None) -> Source | None:
+    by_doi = await _stored_by_doi(session, doi) if doi is not None else None
+    if by_doi is not None:
+        return by_doi
     urls = sorted({url, canonical_url(url)})
     return await session.scalar(
         select(Source).where(Source.url.in_(urls)).order_by(Source.createdAt, Source.id).limit(1)
@@ -81,12 +98,20 @@ async def stored_source(session: AsyncSession, url: str) -> Source | None:
 
 
 async def read_source(
-    session: AsyncSession, fetcher: Fetcher, proposed: ProposedSource, *, proposer_id: uuid.UUID | None = None
+    session: AsyncSession,
+    fetcher: Fetcher,
+    proposed: ProposedSource,
+    *,
+    registries: DoiRegistries,
+    proposer_id: uuid.UUID | None = None,
 ) -> ReadSource:
-    stored = await stored_source(session, proposed.url)
+    doi = await cited_doi(registries, proposed.url, proposed.doi)
+    stored = await stored_source(session, proposed.url, doi)
     supplied = await supplied_read(session, proposed.url, proposer_id)
     fetched = _Fetched(page=None, unread=None) if supplied else await _fetched(fetcher, proposed.url)
     document = supplied.document if supplied else _document(proposed, fetched.page) if fetched.page else None
+    if document is not None and doi is not None and not supplied:
+        document = await _by_doi(document, stored, doi, registries)
     unread = None if document is not None else (fetched.unread or NO_TEXT)
     cited = CitedSource(
         url=proposed.url,
@@ -132,6 +157,24 @@ def _document(proposed: ProposedSource, page: FetchedPage) -> SourceDocument | N
     titled = item if title is None else item.model_copy(update={"title": title})
     licensed = titled if titled.licence else titled.model_copy(update={"licence": proposed.licence})
     return build_document(licensed, page.text, FULL_TEXT, truncated=page.truncated)
+
+
+async def _stored_by_doi(session: AsyncSession, doi: str) -> Source | None:
+    return await session.scalar(
+        select(Source)
+        .where(func.lower(Source.doi) == doi.lower())
+        .order_by(Source.createdAt, Source.id)
+        .limit(1)
+    )
+
+
+async def _by_doi(
+    document: SourceDocument, stored: Source | None, doi: str, registries: DoiRegistries
+) -> SourceDocument:
+    if stored is not None:
+        return keyed_by(document, stored.doi) if stored.doi else document
+    work = await registry_work(registries, doi)
+    return document if work is None else with_work(document, work)
 
 
 def _grade(stored: Source | None, document: SourceDocument | None) -> str | None:

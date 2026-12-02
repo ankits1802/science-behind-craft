@@ -14,6 +14,7 @@ from app.research.source_proposals import SourceProposal
 from app.services.claim_holds import held_claim_ids
 from app.services.source_proposals import SOURCE_ADDED, SourceAsk, propose_source
 from app.services.task_reservations import claim_task
+from app.services.work_grades import DoiRegistries
 
 from ..knowledge_writes.fakes import PAGE_URL, QUOTE, FakeFetcher, page
 from .claim_holds_seed import HELD, SLUG, SOUND, held_session
@@ -56,7 +57,12 @@ def proposal(claim_id: uuid.UUID = HELD, quote: str = QUOTE, **changes: Any) -> 
 
 def ask(user: User) -> SourceAsk:
     return SourceAsk(
-        proposer=user, origin="AGENT", fetcher=FakeFetcher({PAGE_URL: page()}), site=SITE, now=NOW
+        proposer=user,
+        origin="AGENT",
+        fetcher=FakeFetcher({PAGE_URL: page()}),
+        registries=DoiRegistries(),
+        site=SITE,
+        now=NOW,
     )
 
 

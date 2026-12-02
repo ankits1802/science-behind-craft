@@ -4,6 +4,8 @@ from datetime import datetime
 from typing import Any
 from urllib.parse import quote
 
+from pydantic import ValidationError
+
 from app.research.evidence import EvidenceItem, SearchQuery, SourceDocument
 
 from ..adapter import Clock, HttpSourceAdapter, build_document, utc_now
@@ -90,6 +92,13 @@ class CrossrefAdapter(HttpSourceAdapter):
 
     async def container_title(self, doi: str) -> str | None:
         return journal_of((await self._work(doi)).get("container-title"))
+
+    async def work(self, doi: str) -> EvidenceItem:
+        record = await self._work(doi)
+        try:
+            return self._item(record, self.clock())
+        except (UnusableRecord, ValidationError) as unusable:
+            raise self._not_found(doi, "no usable work record") from unusable
 
     async def _work(self, doi: str) -> dict[str, Any]:
         response = await self.http.get(f"{CROSSREF_API}/works/{quote(doi, safe='/')}", params=self._polite)

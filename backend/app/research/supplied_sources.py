@@ -6,6 +6,7 @@ from collections.abc import Mapping, Sequence
 from datetime import date, datetime
 from types import MappingProxyType
 from typing import Literal, Self
+from urllib.parse import unquote
 
 from pydantic import Field, field_validator, model_validator
 
@@ -38,6 +39,7 @@ __all__ = [
     "SupplySource",
     "cite_key",
     "cite_url",
+    "doi_address",
     "isbn13",
     "matching_work",
     "normal_doi",
@@ -261,6 +263,15 @@ class SuppliedSourceView(ContractModel):
 
 def supplied_text(passages: Sequence[SuppliedPassage]) -> str:
     return PASSAGE_SEPARATOR.join(passage.text for passage in passages)
+
+
+def doi_address(url: str) -> str | None:
+    if not url.lower().startswith(DOI_HOSTS):
+        return None
+    try:
+        return normal_doi(unquote(url))
+    except ValueError:
+        return None
 
 
 def cite_key(url: str) -> str:
