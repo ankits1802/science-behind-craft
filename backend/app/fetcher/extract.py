@@ -10,9 +10,11 @@ from lxml import html as lxml_html
 
 from app.research.fetcher import FETCH_TEXT_MAX_CHARS, FetchRefused, PageMetadata
 from app.research.untrusted import clean_untrusted_text
-from app.sources.records import AUTHORS_MAX, clean_text, https_or_none, partial_date_of
+from app.sources.records import AUTHORS_MAX, https_or_none, partial_date_of
 
+from .metadata_text import metadata_text
 from .pdf import pdf_text
+from .table_cells import flow_list_rows
 
 __all__ = [
     "HTML_TYPES",
@@ -72,6 +74,7 @@ def _html(url: str, body: bytes, *, max_chars: int) -> Extracted:
         if tree is None:
             raise ValueError("no document")
         _drop_hidden(tree)
+        flow_list_rows(tree)
         document = trafilatura.bare_extraction(
             tree,
             url=url,
@@ -99,15 +102,15 @@ def _drop_hidden(tree: lxml_html.HtmlElement) -> None:
 
 
 def _html_metadata(document: Any, declared_language: str | None) -> PageMetadata:
-    authors = [a for a in AUTHOR_SPLIT.split(_short(document.author, 2000) or "") if a][:AUTHORS_MAX]
+    authors = [a for a in AUTHOR_SPLIT.split(metadata_text(document.author, 2000) or "") if a][:AUTHORS_MAX]
     return PageMetadata(
-        title=_short(document.title, 1000),
+        title=metadata_text(document.title, 1000),
         authors=authors,
         published=partial_date_of(document.date),
-        licence=_short(document.license, 200),
+        licence=metadata_text(document.license, 200),
         canonical_url=https_or_none(document.url),
-        site_name=_short(document.sitename, 300),
-        language=_short(document.language or declared_language, 16),
+        site_name=metadata_text(document.sitename, 300),
+        language=metadata_text(document.language or declared_language, 16),
     )
 
 
@@ -125,10 +128,3 @@ def _decoded(body: bytes, charset: str | None) -> str:
         except LookupError:
             encoding = "utf-8"
     return body.decode(encoding, errors="replace")
-
-
-def _short(value: Any, limit: int) -> str | None:
-    if not isinstance(value, str):
-        return None
-    text = clean_text(clean_untrusted_text(value))
-    return text[:limit] if text else None

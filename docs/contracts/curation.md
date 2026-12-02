@@ -437,7 +437,9 @@ already meets every item; the checker catches some, the critic the rest.
   table inside it, at least two rows with two or more filled cells, and no cell over 1,000
   characters. Each row the extracted text does not already hold is added after it as one line,
   cells separated by ` | ` as the extraction writes the tables it keeps (`| Status | Pre
-  Examination |`), within the same cap. A page without such a table reads
+  Examination |`), within the same cap. A cell reads as the fetcher reads it
+  (`app.fetcher.table_cells.cell_lines`), and a row with a list in a cell is left out, since the
+  extraction writes it as lines of its own (decision 0263). A page without such a table reads
   exactly as before.
 - The text is normalised once (`research/quotes.normalise_quote_lines`): Unicode NFKC, soft
   hyphens removed, hyphenated line breaks joined, curly quotes and dashes folded to ASCII,
