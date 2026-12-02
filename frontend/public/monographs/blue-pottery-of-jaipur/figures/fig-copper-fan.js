@@ -3,15 +3,15 @@ BP.figure('fig-copper-fan', function (fig, kit) {
   var fan = fig.querySelector('[data-fan]');
   var keys = Array.prototype.slice.call(fig.querySelectorAll('[data-sides] button'));
   var SAID = {
-    tq: 'With significant alkali or tin in the glaze, copper gives a bluish to turquoise shade. Readings 1 to 4 name that colour.',
-    gr: 'In a high-lead glaze, copper turns green. Readings 5 to 8 name that colour.'
+    tq: 'With significant alkali or tin in the glaze, copper gives a bluish to turquoise shade. Readings 1 to 5 name that colour.',
+    gr: 'In a high-lead glaze, copper turns green. Readings 6 to 9 name that colour.'
   };
 
   function show(side) {
     keys.forEach(function (key) { key.setAttribute('aria-pressed', String(key.getAttribute('data-side') === side)); });
     if (side === null) {
       fan.removeAttribute('data-on');
-      kit.say('All eight readings shown.');
+      kit.say('All nine readings shown.');
       return;
     }
     fan.setAttribute('data-on', side);

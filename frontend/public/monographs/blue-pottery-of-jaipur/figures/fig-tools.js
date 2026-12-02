@@ -1,16 +1,15 @@
 BP.figure('fig-tools', function (fig, kit) {
   'use strict';
-  var svg = fig.querySelector('.fig-body svg');
-  var keys = Array.prototype.slice.call(fig.querySelectorAll('[data-part]'));
+  var keys = Array.prototype.slice.call(fig.querySelectorAll('.fig-key [data-part]'));
 
   function show(part) {
     keys.forEach(function (key) { key.setAttribute('aria-pressed', String(key.getAttribute('data-part') === part)); });
     if (part === null) {
-      svg.removeAttribute('data-on');
-      kit.say('All eight tools shown.');
+      fig.removeAttribute('data-on');
+      kit.say('Every tool shown.');
       return;
     }
-    svg.setAttribute('data-on', part);
+    fig.setAttribute('data-on', part);
     var key = keys.filter(function (each) { return each.getAttribute('data-part') === part; })[0];
     kit.say(key.getAttribute('data-name') + '.');
   }
