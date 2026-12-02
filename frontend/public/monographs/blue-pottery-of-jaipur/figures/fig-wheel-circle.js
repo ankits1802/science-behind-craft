@@ -190,7 +190,7 @@ BP.figure('fig-wheel-circle', function (fig, kit) {
       var fired = button.getAttribute('data-fired');
       svg.setAttribute('data-fired', fired);
       fires.forEach(function (each) { each.setAttribute('aria-pressed', String(each === button)); });
-      kit.say(fired === 'yes' ? 'Fired: the cobalt oxide is a deep blue.' : 'Unfired: the paste is drawn hatched, because the sources give no colour for it.');
+      kit.say(fired === 'yes' ? 'Fired: the cobalt oxide is a deep blue.' : 'Unfired: the paste is black, as cobalt tetraoxide is a black solid.');
     });
   });
 
