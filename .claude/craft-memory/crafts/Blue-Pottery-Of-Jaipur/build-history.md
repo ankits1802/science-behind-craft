@@ -18,7 +18,7 @@ Blue Pottery of Jaipur (`Blue-Pottery-Of-Jaipur`). Lane `history`, branch `craft
 | `fig-register` | The School's life as a bar, 1866 to 1954, with the 1954–1957 closing hatched as Sources differ, and a ruled register of nine dated entries with who recorded each | e67ffd9c ac36d1cd 3da710ec 9e9a6286 b9849d54 dfff289f 3857a0d3 db7e1c02 21261e46 9183dbc7 |
 | `fig-catalogue` | The 1905 catalogue as a page: five plate frames, 87 dots for the 87 specimens, the cheapest and dearest entries, and a 20-inch rule for the dearest vase | db7e1c02 |
 | `fig-revivals` | A broken time line, 1850 to 2015: nine dated rises on stems above, two dated falls below, numbered and keyed; no mark has a height | e67ffd9c dfff289f e7894867 9183dbc7 21261e46 3dc25347 1646a778 967edcd7 9143a326 2854d270 79981bb5 |
-| `fig-split` | One pot split down the middle: Jaipur's half in the quartz-white specimen with grains, a fired cobalt and copper-turquoise band and a glaze line; Nizamabad's half in line with its slip, inlaid grooves and "smoked black" in words; six paired rows of cited sentences (body, air in the kiln, black, firings, toxic metal, GI) | 6fc032c9 8b41b564 4b914a89 8e3256e9 3d543291 d2a86279 17e2257a, and the rows' 6dbbd10d 366c1697 f1c4cd81 db3b6553 a7d96aab 01c848d3 be5ebab9 f62b808f 79981bb5 8790ecf3 |
+| `fig-split` | One pot split down the middle: Jaipur's half in the quartz-white specimen with grains, a fired cobalt and copper-turquoise band and a glaze line; Nizamabad's half in line with its slip, inlaid grooves and "smoked black" in words; six paired rows of cited sentences (body, air in the kiln, black, firings, toxic metal, GI) | 6fc032c9 8b41b564 4b914a89 8e3256e9 3d543291 d2a86279 17e2257a, and the rows' 6dbbd10d 366c1697 f1c4cd81 db3b6553 a7d96aab 01c848d3 d15dd8fb f62b808f 79981bb5 8790ecf3 |
 | `fig-kilns` | Two kilns on two scales: peak temperature in °C, and firing, cooling and making on a ten-times time scale from 1 hour to 20 days; Jaipur filled, Nizamabad hollow, cooling emphasised as the title names it; Nizamabad's 6–8 hours against about 15 days hatched as Sources differ | f4cf5943 58c49cfa 6dbbd10d d4d26f09 3570113e c1a4d501 8a9d86ab d01365f2 e939a6b5 52e66306 9a1ab849 8b542c5e |
 | `fig-centres` | A dot matrix: six centres (Persia, Kashmir, Delhi, Khurja, Chinhat, Ancient Egypt) against five kinds of link (on the road, gave forms, judged the same, makes similar ware, one sold as the other's), each filled cell pointing to the figure or sentence that holds it | 7ab95b71 3857a0d3 71341e8b 3da710ec 9e9a6286 ded33f4d 431c9719 75a15eb0 04e3409d 7e879c68 3088930e 943280a2 |
 
@@ -29,9 +29,15 @@ Better forms than the storyboard's, and why:
 - **Fig. 52** is three labels joined by the two judgements, because the Delhi piece's picture (G60) is not held.
 - **Kin** gains a third figure, `fig-kilns`, because both crafts' sources give firing, cooling and making times that differ by an order of magnitude.
 
-## Sentences cited: 63
+## Sentences cited: 56
 
-41 in History, 22 in Kin. Five carry the Hypothesis mark, with its dashed rule and word: e7fcdbb7, e2ca7af9, 7d5bad57, bbc44919, 092b24c1. Two Sources-differ notes: the School's closing (1954 or 1957), and Nizamabad's firing (six to eight hours or about 15 days).
+34 in History, 22 in Kin. Five carry the Hypothesis mark, with its dashed rule and word: e7fcdbb7, e2ca7af9, 7d5bad57, bbc44919, 092b24c1. Two Sources-differ notes: the School's closing (1954 or 1957), and Nizamabad's firing (six to eight hours or about 15 days).
+
+## Facts told once
+
+After merging the craft branch (16bf47f7), eight of History's sentences were already told by the Pot chapter (`02-pot.html`): 6ce52b3e, 45d24335, abb2dee0, 00b50992, ded33f4d, 943280a2, e3fcc5fa, db7e1c02. History now points to the Pot chapter's figures for seven of them (`#fig-pot-range`, `#fig-pot-layers`) and draws them in its figures without retelling. Two overlaps remain for the lead to settle:
+- **db7e1c02**, the 1905 prices, is the dek of `fig-catalogue` and also a sentence in the Pot chapter's passage before `fig-pot-range`. The storyboard makes the price list History's (Fig. 49); the Pot passage could drop its sentence and link `#fig-catalogue`.
+- **Kin's Jaipur side** restates four facts other chapters tell (6fc032c9 and a7d96aab in Answer, 8b41b564 in Answer and Colour, f1c4cd81 in What if), each paired in a comparison with Nizamabad's. Free alternatives replaced two (d15dd8fb for be5ebab9, 3570113e for c1a4d501); none was free for these four.
 
 ## Pictures
 
@@ -42,7 +48,7 @@ P13 to P17 are not placed. `pictures.md` was not on `deploy/craft/Blue-Pottery-O
 - **No plate opens History.** Ajrakh's opens on the Mohenjo-daro priest-king; mine opens on its map. Until P13 lands, the chapter has no photograph at all, and neither does Kin.
 - **The map and the dates are two figures.** Ajrakh's dated record draws its line on the map as each moment is pressed; my map steps through legs, and the dates live in `fig-arrival` and `fig-revivals`. A reader cannot press a year and see where it was.
 - **Region legs are not lines.** Leg 1 (Central Asia) and leg 2 (into India) light a region name or the outline, because their sentences name regions, not places.
-- **Lists point instead of tell.** Five list items in `fig-road`, `fig-chini`, `fig-delhi` and `fig-centres` are pointers to the figure that holds the sentence, so a fact is not told twice; Ajrakh's cards repeat their sentences in full.
+- **Lists point instead of tell.** Eleven list items in `fig-road`, `fig-chini`, `fig-delhi` and `fig-centres` point to the figure or passage that holds the sentence, so a fact is not told twice; `fig-chini`'s list is mostly pointers. Ajrakh's cards repeat their sentences in full.
 - **Kin is one kin craft deep.** Ajrakh's Kin links four monographs by a shared stage and indexes six shared ideas across 23 monographs. Mine compares Nizamabad in depth and maps five other centres, but has no cross-atlas index, and does not place the Clay family's firing player ("From the Clay family monograph"), which I could not confirm exists.
 - **Nizamabad's black is in words.** No specimen record exists for it, so its half of the pot is drawn in line.
 - **Khurja Pottery's page holds no facts**, so the link to it lands on a plate.
@@ -64,4 +70,4 @@ Queued, by proposal key (from `research-place-history.md`):
 
 ## Cost
 
-About 40 minutes (20:40 to 21:20) on one Opus agent, no subagents. Tokens were not metered; the conversation held roughly 250,000 tokens at the end, most of it fact quotes, the storyboard and the two chapters.
+About 50 minutes (20:40 to 21:30) on one Opus agent, no subagents. Tokens were not metered; the conversation held roughly 250,000 tokens at the end, most of it fact quotes, the storyboard and the two chapters.
