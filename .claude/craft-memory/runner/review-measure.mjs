@@ -53,5 +53,23 @@ export function pageOverflow() {
     offenders.push(`${named(element)} reaches ${Math.round(box.right)} px`);
     if (offenders.length === 12) break;
   }
+  if (!offenders.length && scrollWidth > width + 1) {
+    const wide = () => document.documentElement.scrollWidth;
+    const guilty = (parent, depth) => {
+      for (const child of [...parent.children]) {
+        const before = child.style.display;
+        child.style.display = "none";
+        const fixed = wide() <= width + 1;
+        child.style.display = before;
+        if (fixed) {
+          offenders.push(`${named(child)}: hiding it brings the page to ${width} px`);
+          if (depth < 8 && child.children.length) guilty(child, depth + 1);
+          return true;
+        }
+      }
+      return false;
+    };
+    if (!guilty(document.body, 0)) offenders.push(`no single element restores ${width} px`);
+  }
   return { width, scrollWidth, offenders };
 }
