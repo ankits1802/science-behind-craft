@@ -40,9 +40,9 @@ Where another lane's chapter already told a fact, I cut my sentence or reworded 
 
 ## Where these chapters fall short of Ajrakh's
 
-- **Ajrakh's "How it is made" has a photograph; mine has none yet.** P6 (the sketched bowl on Commons) and P8 (the four field tool photographs) were not in `pictures.md` when I merged; P7 has no open picture at all. The Fire chapter likewise has no kiln photograph (P12). Both chapters open on drawings.
+- **No photograph of the work itself.** P6 (a design sketched before painting) sits beside the Making chapter's opening and P8's four tool photographs under the pegboard, but no open or field picture shows moulding or the ash (P7), and the two Fire photographs (P12) show kilns in Sanganer whose records do not name blue pottery. Ajrakh's chapter had a picture of its own process.
 - **Ajrakh's stage player is richer per stage.** Each of its eleven stages has a Why, often a Sources differ, a colour after with its source, and Materials with botanical names. Mine has a Why for three of ten stages, one Sources differ, and no Materials row: the materials and their botany belong to the Dough and Land chapters and most land facts are not published. Ajrakh's living-cloth engine is one drawing that changes; mine is ten hand-drawn scenes of one vase.
-- **Fig. 16 is the weakest figure on either chapter**: eight text tags on a pegboard, close to a styled list, until the field photographs hang on the pegs.
+- **Fig. 16 is the weakest figure on either chapter**: eight text tags on a pegboard, close to a styled list. The four field photographs sit in a plate beneath it rather than on the pegs, because only one of them (sandpaper, *regmaal*) matches a quoted tool name with certainty.
 - **The kiln's slabs are drawn, not sourced.** The sources say the pieces are stacked and stand on slabs, not how the slabs sit; the figure says so in its description.
 - **Fig. 31 rests on one general source** (`f90a3953`, a clay-body bisque article) plus the water-smoking hold; the craft's own source gives only "cracks". Fig. 32 draws no cause of blackening: none was found (G32).
 - **Untested.** Ajrakh's figures were seen and approved; none of mine has been rendered.
@@ -57,8 +57,12 @@ By the research lanes' proposal keys (`research-matter.md`), queued or not yet s
 
 ## Pictures
 
-No slot placed. `pictures.md` did not exist on `deploy/craft/Blue-Pottery-Of-Jaipur` when I merged (21:15 IST). Slots waiting: P6 (Making opener, beside Fig. 11), P8 (the tool photographs, onto Fig. 16's pegs), P12 (Fire opener, beside Fig. 28). P7 has no open picture.
+Placed from `pictures.md` after merging the pictures (about 21:25 IST):
+- **P6** `design-sketched-before-painting`, a margin plate beside the Making chapter's second passage, just before Fig. 11.
+- **P8** the four field tool photographs (`field-tool-sandpaper-b817a8cd64f4`, `field-tool-fine-brushes-f2d9fd8299b8`, `field-tool-paint-brushes-1ca6dc87976b`, `field-tool-scraper-knife-8095e07e4ffa`) as one plate of four, whole, directly under Fig. 16, with one caption and four credits.
+- **P12** `sanganer-workshop-kiln` beside the kiln passage before Fig. 28, and `sanganer-abandoned-kilns` beside the firing passage before Fig. 29, captioned only as their records name them.
+- **P7** has no usable picture (the pictures lane searched); Fig. 13's section carries it alone.
 
 ## Tokens and minutes
 
-About 40 minutes (20:37 to 21:20 IST). About 7 million input tokens processed, most of them cache reads, and about 75,000 output tokens. No subagents.
+About 50 minutes (20:37 to 21:28 IST). About 7 million input tokens processed, most of them cache reads, and about 75,000 output tokens. No subagents.
