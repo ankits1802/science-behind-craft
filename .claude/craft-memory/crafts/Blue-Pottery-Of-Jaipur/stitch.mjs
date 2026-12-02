@@ -30,6 +30,7 @@ const RELIABILITY = { A: "A · peer-reviewed or official", B: "B · reputable re
 const GRADES = ["A", "B", "C", "D"];
 const SHORT_TITLE_LIMIT = 72;
 const NOT_A_TITLE = /^[A-Za-z]:[\\/]|[\\]|\.(?:pmd|docx?|pdf|indd|xlsx?)$|\[\d+\]/i;
+const BOILERPLATE = /authority control|last updated|^authors?$|^default$|^[A-Za-z]$|\bisni\b|\bviaf\b|worldcat/i;
 const ENTITIES = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" };
 const VOID_TAGS = new Set(["br", "img", "wbr", "hr", "input", "source", "meta", "link"]);
 const NESTED_AT_RULES = new Set(["media", "supports", "container", "layer"]);
@@ -160,6 +161,7 @@ function worked(held) {
       if (named.year) source.year = named.year;
     }
     source.title = plain(decoded(source.title));
+    source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
   }
   const groups = new Map();
   const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);

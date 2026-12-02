@@ -1,12 +1,18 @@
 BP.figure('fig-dough-recipes', function (fig, kit) {
   'use strict';
-  var svg = fig.querySelector('svg[data-fit]');
-  var cores = Array.prototype.slice.call(svg.querySelectorAll('.core'));
+  var sets = Array.prototype.slice.call(fig.querySelectorAll('svg[data-cores]')).map(function (svg) {
+    var cores = Array.prototype.slice.call(svg.querySelectorAll('.core'));
+    return {
+      svg: svg,
+      axis: svg.getAttribute('data-cores') === 'y' ? 'translateY' : 'translateX',
+      cores: cores,
+      slots: cores.map(function (core) { return Number(core.getAttribute('data-at')); }),
+      order: cores.map(function (core) { return core.getAttribute('data-core'); })
+    };
+  });
   var keys = Array.prototype.slice.call(fig.querySelectorAll('.fig-key [data-core]'));
   var notes = Array.prototype.slice.call(fig.querySelectorAll('.cores [data-core]'));
   var compare = fig.querySelector('[data-compare]');
-  var slots = cores.map(function (core) { return Number(core.getAttribute('data-x')); });
-  var order = cores.map(function (core) { return core.getAttribute('data-core'); });
   var chosen = null;
 
   keys.forEach(function (key, at) {
@@ -23,16 +29,17 @@ BP.figure('fig-dough-recipes', function (fig, kit) {
 
   function place() {
     var on = compare.getAttribute('aria-pressed') === 'true' && chosen && chosen !== 'workshop';
-    var sequence = order.slice();
-    if (on) {
-      sequence = order.filter(function (key) { return key !== chosen; });
-      sequence.splice(sequence.indexOf('workshop'), 0, chosen);
-      svg.setAttribute('data-compare', '');
-    } else svg.removeAttribute('data-compare');
-    cores.forEach(function (core) {
-      var key = core.getAttribute('data-core');
-      var dx = slots[sequence.indexOf(key)] - Number(core.getAttribute('data-x'));
-      core.style.transform = dx ? 'translateX(' + dx + 'px)' : '';
+    sets.forEach(function (set) {
+      var sequence = set.order.slice();
+      if (on) {
+        sequence = set.order.filter(function (key) { return key !== chosen; });
+        sequence.splice(sequence.indexOf('workshop'), 0, chosen);
+        set.svg.setAttribute('data-compare', '');
+      } else set.svg.removeAttribute('data-compare');
+      set.cores.forEach(function (core, at) {
+        var shift = set.slots[sequence.indexOf(set.order[at])] - set.slots[at];
+        core.style.transform = shift ? set.axis + '(' + shift + 'px)' : '';
+      });
     });
     return on;
   }
@@ -48,7 +55,9 @@ BP.figure('fig-dough-recipes', function (fig, kit) {
     chosen = core;
     keys.forEach(function (key) { key.setAttribute('aria-pressed', String(key.getAttribute('data-core') === core)); });
     notes.forEach(function (note) { note.classList.toggle('is-on', note.getAttribute('data-core') === core); });
-    if (core) svg.setAttribute('data-on', core); else svg.removeAttribute('data-on');
+    sets.forEach(function (set) {
+      if (core) set.svg.setAttribute('data-on', core); else set.svg.removeAttribute('data-on');
+    });
     say();
   }
 
