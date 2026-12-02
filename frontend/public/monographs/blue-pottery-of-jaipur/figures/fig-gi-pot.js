@@ -159,6 +159,7 @@ BP.figure('fig-gi-pot', function (fig, kit) {
   }
 
   function draw() {
+    if (!three) return;
     var T = three.T;
     three.group.rotation.y = view.angle;
     three.group.updateMatrixWorld();
@@ -251,17 +252,62 @@ BP.figure('fig-gi-pot', function (fig, kit) {
     return texture;
   }
 
+  function colour(token) {
+    var probe = document.createElement('span');
+    probe.style.display = 'none';
+    probe.style.color = 'var(' + token + ')';
+    stage.appendChild(probe);
+    var value = getComputedStyle(probe).color;
+    stage.removeChild(probe);
+    return value;
+  }
+
+  function still() {
+    view.live = false;
+    view.playing = false;
+    stage.removeAttribute('data-live');
+    stage.setAttribute('data-gl', 'still');
+    if (play) play.hidden = true;
+    if (three) {
+      try { three.renderer.dispose(); } catch (error) { three = null; }
+    }
+    Array.prototype.slice.call(stage.querySelectorAll('canvas')).forEach(function (canvas) { canvas.parentNode.removeChild(canvas); });
+    pinLayer.innerHTML = '';
+    three = null;
+  }
+
+  function drawn() {
+    var gl = three.renderer.getContext();
+    var v = new three.T.Vector3(0, 0.82, 0).project(three.camera);
+    var width = gl.drawingBufferWidth, height = gl.drawingBufferHeight;
+    var x = Math.round((v.x + 1) / 2 * width), y = Math.round((v.y + 1) / 2 * height);
+    if (!width || !height || x < 0 || y < 0 || x >= width || y >= height) return false;
+    var pixel = new Uint8Array(4);
+    gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pixel);
+    return pixel[3] > 200;
+  }
+
+  function goLive() {
+    if (view.live || !three || !three.w || !three.h) return;
+    if (!drawn()) { still(); return; }
+    view.live = true;
+    stage.setAttribute('data-live', '');
+    stage.setAttribute('data-gl', 'live');
+    if (play) play.hidden = kit.reduced();
+    setPlaying(!kit.reduced());
+  }
+
   function build(T) {
-    var css = getComputedStyle(fig);
-    var colours = { white: css.getPropertyValue('--dye-quartz-white').trim(), cobalt: css.getPropertyValue('--dye-cobalt').trim(), turquoise: css.getPropertyValue('--dye-copper-turquoise').trim() };
+    var colours = { white: colour('--dye-quartz-white'), cobalt: colour('--dye-cobalt'), turquoise: colour('--dye-copper-turquoise') };
     if (!colours.white || !colours.cobalt || !colours.turquoise) return;
     var probe = document.createElement('canvas');
     if (!(probe.getContext('webgl2') || probe.getContext('webgl'))) return;
-    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    var renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearAlpha(0);
     var canvas = renderer.domElement;
     canvas.setAttribute('aria-hidden', 'true');
+    canvas.addEventListener('webglcontextlost', function (event) { event.preventDefault(); still(); });
     stage.insertBefore(canvas, pinLayer);
     var scene = new T.Scene();
     var halfW = 328 / 150 / 2, halfH = 352 / 150 / 2, cy = (336 - 176) / 150, lift = 0.2;
@@ -293,21 +339,20 @@ BP.figure('fig-gi-pot', function (fig, kit) {
     });
     three = { T: T, renderer: renderer, scene: scene, camera: camera, group: group, pins: pins, w: 0, h: 0 };
     function size() {
+      if (!three) return;
       var w = stage.clientWidth, h = stage.clientHeight;
       if (!w || !h) return;
       three.w = w;
       three.h = h;
       renderer.setSize(w, h, false);
-      if (view.inView) draw();
+      draw();
+      goLive();
     }
-    size();
     if ('ResizeObserver' in window) new ResizeObserver(size).observe(stage);
-    view.live = true;
-    stage.setAttribute('data-live', '');
-    if (play) play.hidden = kit.reduced();
     stage.addEventListener('pointerenter', function () { view.held = true; });
     stage.addEventListener('pointerleave', function () { view.held = false; wake(); });
     stage.addEventListener('pointerdown', function (event) {
+      if (!view.live) return;
       view.drag = { x: event.clientX, angle: view.angle };
       view.turning = false;
       if (stage.setPointerCapture) stage.setPointerCapture(event.pointerId);
@@ -320,8 +365,7 @@ BP.figure('fig-gi-pot', function (fig, kit) {
     function release() { view.drag = null; wake(); }
     stage.addEventListener('pointerup', release);
     stage.addEventListener('pointercancel', release);
-    setPlaying(!kit.reduced());
-    draw();
+    size();
   }
 
   kit.seen(function (shown) {
@@ -337,7 +381,7 @@ BP.figure('fig-gi-pot', function (fig, kit) {
 
   kit.need('three').then(function () {
     if (window.THREE) {
-      try { build(window.THREE); } catch (error) { three = null; }
+      try { build(window.THREE); } catch (error) { still(); }
     }
   }, function () {});
 });

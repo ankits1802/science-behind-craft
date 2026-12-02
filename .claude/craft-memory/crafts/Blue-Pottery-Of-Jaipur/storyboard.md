@@ -962,10 +962,10 @@ Ajrakh's counts are from its content file (`backend/app/data/monographs/Kutch-Aj
 | Form | Count | Figures |
 |---|---|---|
 | Players that play in view with one Pause | 2 | 1, 11 |
-| 3D (three.js for vessels and the kiln; SVG-projected for the lattice, ion and crystal, as Ajrakh drew its molecules) | 6 | 2, 14, 28 (three.js); 21, 30, 35 (projected) |
+| 3D (three.js for vessels; SVG-projected for the lattice, ion and crystal, as Ajrakh drew its molecules) | 5 | 2, 14 (three.js); 21, 30, 35 (projected) |
 | Labs the reader works | 7 | 8, 13, 15, 18, 25, 26, 63 |
 | Maps on the site's base (two reaching beyond India) | 6 | 33, 34, 43, 45, 55, 56 |
-| Sections, cores and micro views | 7 | 3, 7, 9, 31, 32, 38, 68 |
+| Sections, cores and micro views | 8 | 3, 7, 9, 28, 31, 32, 38, 68 |
 | Specimens, plates and collections | 10 | 4, 5, 10, 16, 20, 23, 24, 39, 42, 51 |
 | Tables of elements and matrices | 3 | 19, 22, 69 |
 | Charts drawn for their quantity | 8 | 17, 29, 36, 37, 41, 49, 57, 58 |
@@ -982,11 +982,12 @@ No figure is a default bar list. The nearest to a stock chart is Fig. 37, and it
 
 1. **Fig. 18, Paint grey, fire blue.** The reader grinds an oxide with gum, paints a tile traced from a Jaipur piece, puts it in the kiln, and it comes out cobalt and turquoise, each colour with the source that names it. It is this craft's vat moment, done by the reader's hand.
 2. **Fig. 1, Dough, not clay.** Two microscope fields under one thumb: the clay slides and holds, the dough cracks; in the fire the dough keeps 80 per cent of its quartz. The page's whole argument in one figure.
-3. **Fig. 28, Load the dome kiln.** A 3D dome the reader fills piece by piece, told the moment two pieces touch that they may turn black, then seals from the top.
-4. **Fig. 34, A palette mined in Rajasthan.** Every colour pinned to its mine or quarry, Khetri's cobalt and copper, Bharatpur's saind, Karauli's sandstone, with a switch that shows today's bought oxides losing their places.
-5. **Fig. 19, Ten elements of the palette.** A periodic table with only the craft's elements lit, each opening its fired colour, its compound and its hazards, including the two official verdicts on cobalt oxide that disagree.
+3. **Fig. 34, A palette mined in Rajasthan.** Every colour pinned to its mine or quarry, Khetri's cobalt and copper, Bharatpur's saind, Karauli's sandstone, with a switch that shows today's bought oxides losing their places.
+4. **Fig. 19, Ten elements of the palette.** A periodic table with only the craft's elements lit, each opening its fired colour, its compound and its hazards, including the two official verdicts on cobalt oxide that disagree.
 
 Fig. 30, quartz's 573 °C step at three scales, joins the list once **G30** holds a source linking the step to the cooling cracks.
+
+Fig. 28, the dome kiln, left this list in review round 1 (D31): it was built as a section the reader loads with buttons, not as a 3D dome, and a section tells its facts (the open centre, the door at the apex, nothing touching) better than a dome the reader must turn to see inside. Its title now says it is a section.
 
 ## Build notes
 

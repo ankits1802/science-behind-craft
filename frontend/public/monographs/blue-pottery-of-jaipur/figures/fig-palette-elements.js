@@ -1,6 +1,6 @@
 BP.figure('fig-palette-elements', function (fig, kit) {
   'use strict';
-  var table = fig.querySelector('[data-pt]');
+  var tables = Array.prototype.slice.call(fig.querySelectorAll('[data-pt]'));
   var keys = Array.prototype.slice.call(fig.querySelectorAll('[data-roles] button'));
   var SAID = {
     all: 'All thirteen elements shown.',
@@ -11,8 +11,10 @@ BP.figure('fig-palette-elements', function (fig, kit) {
 
   function show(role) {
     keys.forEach(function (key) { key.setAttribute('aria-pressed', String(key.getAttribute('data-role') === role)); });
-    if (role === 'all') table.removeAttribute('data-on');
-    else table.setAttribute('data-on', role);
+    tables.forEach(function (table) {
+      if (role === 'all') table.removeAttribute('data-on');
+      else table.setAttribute('data-on', role);
+    });
     kit.say(SAID[role]);
   }
 

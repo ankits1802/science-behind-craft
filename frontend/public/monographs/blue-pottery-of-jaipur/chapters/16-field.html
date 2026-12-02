@@ -9,8 +9,10 @@
 #fig-field-objects .fg-chev { grid-column: 2; grid-row: 1 / span 2; width: 28px; height: 28px; padding: 6px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--raised); }
 #fig-field-objects .fg-chev path { fill: none; stroke: var(--ink-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #fig-field-objects .fg-drawer[open] .fg-chev { transform: rotate(180deg); }
-#fig-field-objects .fg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; padding: var(--space-2) 0 var(--space-6); }
-@media (min-width: 768px) { #fig-field-objects .fg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#fig-field-objects .fg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; padding: var(--space-2) 0 0; }
+#fig-field-objects .fg-grid.one { grid-template-columns: minmax(0, 1fr); }
+#fig-field-objects .fg-credit { margin-top: var(--space-3); padding: 7px 0 var(--space-5); border-top: 1px solid var(--rule); font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+@media (min-width: 768px) { #field .fg-drawers { display: block; columns: 2; column-gap: var(--space-6); } #fig-field-objects .fg-drawer { break-inside: avoid; margin-bottom: var(--space-4); } }
 #fig-field-objects .fg-obj { min-width: 0; }
 #fig-field-objects .plate .ph { background: var(--sunk); }
 #fig-field-objects .plate .cap { font-size: var(--text-label); line-height: 1.45; }
@@ -38,8 +40,8 @@
 <figure class="kv-fig wide" id="fig-field-objects" aria-labelledby="fig-field-objects-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-field-objects-t">Twenty objects in Ten drawers, as the field team photographed them</h3>
-<p class="chart-dek">Photographed by Manisha Verma, Reena Parajapati and Nandkishor Kumawat for IIT Kharagpur’s field documentation on 16 September 2026, and shown whole. The objects in Figs. <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a>, and the tools beside <a class="kv-figref inline" href="#fig-tools" data-fig-ref></a>, are not repeated here.</p>
+<h3 class="chart-title" id="fig-field-objects-t">Twenty objects in ten drawers, as the field team photographed them</h3>
+<p class="chart-dek">Photographed by Manisha Verma, Reena Parajapati and Nandkishor Kumawat for IIT Kharagpur’s field documentation on 16 September 2026, and shown whole. The objects in <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a>, and the tools beside <a class="kv-figref inline" href="#fig-tools" data-fig-ref></a>, are not repeated here.</p>
 </figcaption>
 <div class="fig-body fg-drawers">
 <details class="fg-drawer" open>
@@ -48,16 +50,17 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-turtle-paperweight-036f3dd10547">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-036f3dd10547-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-036f3dd10547-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-036f3dd10547-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A turtle paperweight, its turquoise shell painted with a red and white flower, its head and feet yellow, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A turtle paperweight, its turquoise shell painted with a red and white flower, its head and feet yellow, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-turtle-paperweight-036f3dd10547"></p></figcaption>
+<figcaption><p class="cap">A turtle paperweight, its turquoise shell painted with a red and white flower, its head and feet yellow, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-turtle-paperweight-57301dd9777c">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-57301dd9777c-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-57301dd9777c-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-turtle-paperweight-57301dd9777c-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The turquoise turtle paperweight from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The turquoise turtle paperweight from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-turtle-paperweight-57301dd9777c"></p></figcaption>
+<figcaption><p class="cap">The turquoise turtle paperweight from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Ashtray</span><span class="fg-n">one object, 2 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -65,16 +68,17 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-ashtray-4033ef19ad3c">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-ashtray-4033ef19ad3c-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-ashtray-4033ef19ad3c-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-ashtray-4033ef19ad3c-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The yellow ashtray from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The yellow ashtray from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-ashtray-4033ef19ad3c"></p></figcaption>
+<figcaption><p class="cap">The yellow ashtray from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-ashtray-316e8d256219">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-ashtray-316e8d256219-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-ashtray-316e8d256219-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-ashtray-316e8d256219-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A yellow ashtray painted with green leaves and a red flower, from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A yellow ashtray painted with green leaves and a red flower, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-ashtray-316e8d256219"></p></figcaption>
+<figcaption><p class="cap">A yellow ashtray painted with green leaves and a red flower, from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Reena Parajapati, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Incense stands</span><span class="fg-n">2 objects, 4 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -82,28 +86,29 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-incense-stand-4b9f6ac71eb4">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-4b9f6ac71eb4-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-4b9f6ac71eb4-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-4b9f6ac71eb4-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A turquoise incense stand painted with white petals round a white flower pierced with holes, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A turquoise incense stand painted with white petals round a white flower pierced with holes, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-4b9f6ac71eb4"></p></figcaption>
+<figcaption><p class="cap">A turquoise incense stand painted with white petals round a white flower pierced with holes, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-incense-stand-86ec8171ef33">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-86ec8171ef33-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-86ec8171ef33-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-86ec8171ef33-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The turquoise incense stand with the white flower, from the side: a shallow dish on a white foot." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The turquoise incense stand with the white flower, from the side: a shallow dish on a white foot. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-86ec8171ef33"></p></figcaption>
+<figcaption><p class="cap">The turquoise incense stand with the white flower, from the side: a shallow dish on a white foot.</p></figcaption>
 </figure>
-</details>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-incense-stand-6925b7507845">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-6925b7507845-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-6925b7507845-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-6925b7507845-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A yellow incense stand painted with white petals round a cobalt centre, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A yellow incense stand painted with white petals round a cobalt centre, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-6925b7507845"></p></figcaption>
+<figcaption><p class="cap">A yellow incense stand painted with white petals round a cobalt centre, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-incense-stand-9a44c40059db">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-9a44c40059db-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-incense-stand-9a44c40059db-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-incense-stand-9a44c40059db-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The yellow incense stand from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The yellow incense stand from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-incense-stand-9a44c40059db"></p></figcaption>
+<figcaption><p class="cap">The yellow incense stand from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Hand-shaped incense stands</span><span class="fg-n">2 objects, 2 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -111,16 +116,17 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-hand-incense-stand-30c18b63ad39">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-30c18b63ad39-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-30c18b63ad39-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-30c18b63ad39-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A hand-shaped incense stand, white, the hand painted green over a green flower." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A hand-shaped incense stand, white, the hand painted green over a green flower. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-hand-incense-stand-30c18b63ad39"></p></figcaption>
+<figcaption><p class="cap">A hand-shaped incense stand, white, the hand painted green over a green flower.</p></figcaption>
 </figure>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-hand-incense-stand-70ecbaaa977b">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-70ecbaaa977b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-70ecbaaa977b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-hand-incense-stand-70ecbaaa977b-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A hand-shaped incense stand: a turquoise hand over a cobalt base with an orange flower." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A hand-shaped incense stand: a turquoise hand over a cobalt base with an orange flower. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-hand-incense-stand-70ecbaaa977b"></p></figcaption>
+<figcaption><p class="cap">A hand-shaped incense stand: a turquoise hand over a cobalt base with an orange flower.</p></figcaption>
 </figure>
 </div>
 </div>
+<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Diyas</span><span class="fg-n">2 objects, 4 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -128,28 +134,29 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-diya-55e21f3a7ecb">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-55e21f3a7ecb-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-55e21f3a7ecb-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-55e21f3a7ecb-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A turquoise diya painted with a white flower, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A turquoise diya painted with a white flower, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-55e21f3a7ecb"></p></figcaption>
+<figcaption><p class="cap">A turquoise diya painted with a white flower, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-diya-3a433148d089">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-3a433148d089-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-3a433148d089-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-3a433148d089-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The turquoise diya with the white flower, from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The turquoise diya with the white flower, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-3a433148d089"></p></figcaption>
+<figcaption><p class="cap">The turquoise diya with the white flower, from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-diya-4ea5203b4796">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-4ea5203b4796-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-4ea5203b4796-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-4ea5203b4796-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A cobalt diya painted with a white and turquoise flower, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A cobalt diya painted with a white and turquoise flower, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-4ea5203b4796"></p></figcaption>
+<figcaption><p class="cap">A cobalt diya painted with a white and turquoise flower, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-diya-f6785560cb07">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-diya-f6785560cb07-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-diya-f6785560cb07-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-diya-f6785560cb07-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The cobalt diya from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The cobalt diya from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-diya-f6785560cb07"></p></figcaption>
+<figcaption><p class="cap">The cobalt diya from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Reena Parajapati, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Dish</span><span class="fg-n">one object, 2 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -157,27 +164,29 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-bowl-bbc9df3f5edb">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-bbc9df3f5edb-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-bbc9df3f5edb-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-bbc9df3f5edb-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="799" alt="A shallow dish with a turquoise rim, its cobalt inside painted with white and rust-red flowers, from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A shallow dish with a turquoise rim, its cobalt inside painted with white and rust-red flowers, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-bbc9df3f5edb"></p></figcaption>
+<figcaption><p class="cap">A shallow dish with a turquoise rim, its cobalt inside painted with white and rust-red flowers, from the side.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-bowl-76b8527a9010">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-bowl-76b8527a9010-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-bowl-76b8527a9010-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-bowl-76b8527a9010-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The shallow dish with the cobalt inside, a second photograph from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The shallow dish with the cobalt inside, a second photograph from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-bowl-76b8527a9010"></p></figcaption>
+<figcaption><p class="cap">The shallow dish with the cobalt inside, a second photograph from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Coaster</span><span class="fg-n">one object, one photograph</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
-<div class="fg-grid">
+<div class="fg-grid one">
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-coaster-d7a68a76a406">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-coaster-d7a68a76a406-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-coaster-d7a68a76a406-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-coaster-d7a68a76a406-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A round cobalt coaster painted with an orange lotus and a green leaf." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A round cobalt coaster painted with an orange lotus and a green leaf. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-coaster-d7a68a76a406"></p></figcaption>
+<figcaption><p class="cap">A round cobalt coaster painted with an orange lotus and a green leaf.</p></figcaption>
 </figure>
 </div>
 </div>
+<p class="fg-credit">Photo: Reena Parajapati, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Soap cases</span><span class="fg-n">2 objects, 4 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -185,28 +194,29 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-61f87649fe75">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-61f87649fe75-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-61f87649fe75-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-61f87649fe75-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="An oval turquoise soap case painted with cobalt flowers and white leaves, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">An oval turquoise soap case painted with cobalt flowers and white leaves, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-61f87649fe75"></p></figcaption>
+<figcaption><p class="cap">An oval turquoise soap case painted with cobalt flowers and white leaves, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-7784a53a9853">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-7784a53a9853-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-7784a53a9853-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-7784a53a9853-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The turquoise soap case from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The turquoise soap case from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-7784a53a9853"></p></figcaption>
+<figcaption><p class="cap">The turquoise soap case from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-2be92ad1b9b9">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-2be92ad1b9b9-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-2be92ad1b9b9-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-2be92ad1b9b9-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="An oval cobalt soap case painted with white flowers and leaves, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">An oval cobalt soap case painted with white flowers and leaves, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-2be92ad1b9b9"></p></figcaption>
+<figcaption><p class="cap">An oval cobalt soap case painted with white flowers and leaves, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-3ab8f3dcc0b4">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-3ab8f3dcc0b4-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-3ab8f3dcc0b4-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-3ab8f3dcc0b4-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The cobalt soap case from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The cobalt soap case from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-soap-case-3ab8f3dcc0b4"></p></figcaption>
+<figcaption><p class="cap">The cobalt soap case from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Candle stands</span><span class="fg-n">3 objects, 6 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -214,40 +224,41 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-e95376e0cc36">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-e95376e0cc36-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-e95376e0cc36-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-e95376e0cc36-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The square cobalt candle stand from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The square cobalt candle stand from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-e95376e0cc36"></p></figcaption>
+<figcaption><p class="cap">The square cobalt candle stand from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-617883caeea3">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-617883caeea3-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-617883caeea3-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-617883caeea3-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="A square cobalt candle stand with white motifs at its corners, from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A square cobalt candle stand with white motifs at its corners, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-617883caeea3"></p></figcaption>
+<figcaption><p class="cap">A square cobalt candle stand with white motifs at its corners, from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-7f8acfc674af">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-7f8acfc674af-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-7f8acfc674af-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-7f8acfc674af-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A yellow lobed candle stand painted with blue lotus flowers, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A yellow lobed candle stand painted with blue lotus flowers, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-7f8acfc674af"></p></figcaption>
+<figcaption><p class="cap">A yellow lobed candle stand painted with blue lotus flowers, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-54a28cc81fa5">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-54a28cc81fa5-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-54a28cc81fa5-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-54a28cc81fa5-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The yellow lobed candle stand from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The yellow lobed candle stand from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-54a28cc81fa5"></p></figcaption>
+<figcaption><p class="cap">The yellow lobed candle stand from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-00fdf41ad4ea">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-00fdf41ad4ea-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-00fdf41ad4ea-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-00fdf41ad4ea-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1275" alt="A yellow star-shaped candle stand painted with white birds with cobalt wings, from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A yellow star-shaped candle stand painted with white birds with cobalt wings, from above. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-00fdf41ad4ea"></p></figcaption>
+<figcaption><p class="cap">A yellow star-shaped candle stand painted with white birds with cobalt wings, from above.</p></figcaption>
 </figure>
-<details class="fg-more"><summary>Side view</summary>
+</div>
+<div class="fg-obj">
 <figure class="plate" id="fig-field-objects-candle-stand-99c3f878e12b">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-99c3f878e12b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-candle-stand-99c3f878e12b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-candle-stand-99c3f878e12b-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="723" alt="The yellow star-shaped candle stand from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The yellow star-shaped candle stand from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-candle-stand-99c3f878e12b"></p></figcaption>
+<figcaption><p class="cap">The yellow star-shaped candle stand from the side.</p></figcaption>
 </figure>
-</details>
 </div>
 </div>
+<p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 <details class="fg-drawer" open>
 <summary><span class="fg-name">Wall hooks</span><span class="fg-n">5 objects, 5 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
@@ -255,34 +266,35 @@
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-11ecd02c580b">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-11ecd02c580b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-11ecd02c580b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-11ecd02c580b-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1280" alt="A wall hook with a ceramic knob shaped as a pink mushroom with red spots." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A wall hook with a ceramic knob shaped as a pink mushroom with red spots. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-11ecd02c580b"></p></figcaption>
+<figcaption><p class="cap">A wall hook with a ceramic knob shaped as a pink mushroom with red spots.</p></figcaption>
 </figure>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-2cf4eee783c7">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-2cf4eee783c7-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-2cf4eee783c7-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-2cf4eee783c7-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1280" alt="A wall hook with a cobalt ceramic knob painted with yellow petals." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A wall hook with a cobalt ceramic knob painted with yellow petals. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-2cf4eee783c7"></p></figcaption>
+<figcaption><p class="cap">A wall hook with a cobalt ceramic knob painted with yellow petals.</p></figcaption>
 </figure>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-62c9432b7cad">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-62c9432b7cad-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-62c9432b7cad-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-62c9432b7cad-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1280" alt="A wall hook with a cobalt and white flower-shaped ceramic knob." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A wall hook with a cobalt and white flower-shaped ceramic knob. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-62c9432b7cad"></p></figcaption>
+<figcaption><p class="cap">A wall hook with a cobalt and white flower-shaped ceramic knob.</p></figcaption>
 </figure>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-b9379390a9ca">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-b9379390a9ca-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-b9379390a9ca-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-b9379390a9ca-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1280" alt="A wall hook with a brown ceramic bird painted with white flowers." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A wall hook with a brown ceramic bird painted with white flowers. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-b9379390a9ca"></p></figcaption>
+<figcaption><p class="cap">A wall hook with a brown ceramic bird painted with white flowers.</p></figcaption>
 </figure>
 </div>
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-ccdc9fe5f367">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-ccdc9fe5f367-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-wall-hook-ccdc9fe5f367-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-wall-hook-ccdc9fe5f367-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 22vw, 46vw" width="960" height="1280" alt="A wall hook with a ceramic plaque shaped as two painted houses." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A wall hook with a ceramic plaque shaped as two painted houses. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-wall-hook-ccdc9fe5f367"></p></figcaption>
+<figcaption><p class="cap">A wall hook with a ceramic plaque shaped as two painted houses.</p></figcaption>
 </figure>
 </div>
 </div>
+<p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 </div>
 <div class="fig-foot">
