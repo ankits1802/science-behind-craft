@@ -1,6 +1,6 @@
 # Fix lane "r1-place": Why Jaipur and The land, review round 1
 
-Blue Pottery of Jaipur, `chapters/07-why-jaipur.html` (the review's chapter 08) and `chapters/08-land.html` (its chapter 09). Branch `craft-lane/bp-r1-place`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 24445ede, merged with it twice (df53b1fa, the token block; 98fd828d, the other fix lanes). Run of 3 December 2026, 00:47 to about 01:30 by the machine clock.
+Blue Pottery of Jaipur, `chapters/07-why-jaipur.html` (the review's chapter 08) and `chapters/08-land.html` (its chapter 09). Branch `craft-lane/bp-r1-place`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 24445ede, merged with it twice (df53b1fa, the token block; 98fd828d, the other fix lanes). Run of 3 December 2026, 00:47 to 01:25 by the machine clock.
 
 Stitch: `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery` passes on the merged branch: 502 cited sentences, 122 sources, 80 numbered figures, 43 figure scripts. `node --check` passes on every script this lane kept or changed. No comments in any file. `index.html` and `citations.json` are not committed.
 
@@ -97,4 +97,4 @@ Three materials are drawn in outline though a published fact names their colour,
 
 ## Tokens and minutes
 
-About 45 minutes of wall time (00:47 to about 01:32 by the machine clock), one Opus agent, no subagents. Tokens were not metered; the context held roughly 190,000 tokens at the end, most of it the two chapters' markup, the review's screenshots and the rasterised checks.
+About 38 minutes of wall time (00:47 to 01:25 by the machine clock), one Opus agent, no subagents. Tokens were not metered; the context held roughly 190,000 tokens at the end, most of it the two chapters' markup, the review's screenshots and the rasterised checks.
