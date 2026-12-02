@@ -1,0 +1,205 @@
+# Review round 0, from the chapter files (2026-12-02)
+
+GitHub Actions was in a major outage, so this round works from the chapter files, not renders.
+
+## Facts told in more than one chapter
+
+Chapters 15 (the quiz) and 17 (where sources differ) restate facts by design and are left out. For each fact below, keep the full telling in the chapter where a reader looks for it, and in the other chapter either drop the sentence or replace it with a link to that chapter's figure (`kv-figref`), unless the second telling serves a different point the figure needs.
+
+- `8b41b564`: 01-answer: "The statement of case says the design is filled in with metal oxides, each of which is transformed into a bright colour by firing." / 04-making: "Each metal oxide is transformed into a bright colour by firing: cobalt to deep blue, and copper to turquoise." / 05-colour: "The statement of case says the design is filled in with metal oxides, each of which is transformed into a bright colour by firing." / 14-kin: "At Jaipur the design is filled in with metal oxides that firing turns into bright colours, while at Nizamabad the black is the outcome of a "
+- `f4cf5943`: 01-answer: "One artisan family bakes its pieces at 750 to 850 °C for about five hours and opens the furnace only on the third day." / 06-fire: "The reported peaks run from 750 to 850 °C in one family’s account, through 800 to 850 °C in a closed charcoal kiln, to 1000 °C in one worksh" / 06-fire: "Every reported peak lies above 573 °C, so a body that keeps 80 per cent of its quartz passes the step twice in each firing, and the three-da"
+- `a3012896`: 01-answer: "The statement of case says 80 per cent of the quartz is left after firing, and this maintains the form of the vessel." / 06-fire: "The fired body keeps most of its quartz: 80 per cent of it, by the statement of case, which is what holds the vessel’s form." / 06-fire: "Every reported peak lies above 573 °C, so a body that keeps 80 per cent of its quartz passes the step twice in each firing, and the three-da"
+- `a7d96aab`: 01-answer: "Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs two firings." / 06-fire: "Blue pottery needs one firing for baking and glazing together, where clay pottery needs two." / 14-kin: "Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs two firings."
+- `20f22ef7`: 01-answer: "Because the dough lacks plasticity, it cannot be hard-pressed on the wheel to make large products, so many objects are made in plaster mould" / 12-what-if: "Because the dough lacks plasticity, it cannot be hard-pressed on the wheel to make large products, so many objects are made in plaster mould"
+- `6fc032c9`: 01-answer: "Outlook Traveller and an artisan interviewed by Urvashi Dev Rawal say the absence of clay is what distinguishes blue pottery." / 14-kin: "Outlook Traveller and an artisan interviewed by Urvashi Dev Rawal say the absence of clay is what distinguishes blue pottery."
+- `bf3c2a14`: 02-pot: "The statement of case lists nine major steps, among them engobe or astaar lagana, the application of a white base colour, and rangaai, the p" / 04-making: "The statement of case lists nine major steps: dough preparation, glaze making, fabrication, adding the base, finishing, white engobe, painti" / 04-making: "Both GI documents name the same nine steps in the same order, the base before finishing; the CBSE manual names twelve and puts finishing bef"
+- `d6bd5eac`: 02-pot: "Before painting, the piece is coated with a mixture of quartz powder, powdered glass, maida flour and water, then dried." / 04-making: "A coat of quartz powder, powdered glass, maida and water goes over the whole piece and dries, sealing its cracks and giving a clear white ba"
+- `9ad56bb8`: 02-pot: "The baseline study says a white paste of silica, glass powder and fine wheat flour seals the pottery’s cracks and gives a clear white base f" / 04-making: "A coat of quartz powder, powdered glass, maida and water goes over the whole piece and dries, sealing its cracks and giving a clear white ba"
+- `716a3833`: 02-pot: "The melted glaze is cooled and ground into a fine powdered frit, which is mixed with maida and water to make the final glaze." / 04-making: "The piece is dipped in the glaze, a frit ground fine and mixed with maida and water, and set in the sun to dry." / 05-colour: "The melted glaze is cooled and ground into a fine frit, which is mixed with maida and water to make the final glaze."
+- `ab3382a7`: 02-pot: "On firing, the oxide of cobalt becomes deep blue." / 04-making: "Each metal oxide is transformed into a bright colour by firing: cobalt to deep blue, and copper to turquoise." / 05-colour: "On firing, cobalt oxide becomes a deep blue, and Ceramics Monthly gives cobalt for dark blue and black." / 05-colour: "Chromium changes to green." / 05-colour: "Iron oxide becomes a red-brown, and Ceramics Monthly gives iron for brown." / 05-colour: "Cadmium produces a bright yellow."
+- `943280a2`: 02-pot: "The Journal of Indian Art describes Jaipur ware as fine white pottery with a thick semi-translucent glaze, the same as Ancient Egypt’s Ushab" / 05-colour: "The Journal of Indian Art described Jaipur ware as fine white pottery with a thick semi-translucent glaze, the same as that of Ancient Egypt"
+- `7ee1f502`: 02-pot: "The statement of case says the blue on the product is so dominant it is easily recognised, and cobalt-oxide blue is the key shade of its vis" / 05-colour: "Of those colours, the blue of cobalt oxide is the key shade, so dominant that it is easily recognised."
+- `506c290a`: 02-pot: "The GI application describes blue pottery products as quite light in weight, with a surface that shines but is less glossy." / 05-colour: "The GI application describes a surface that shines but is less glossy."
+- `37b8d58a`: 02-pot: "The colouring oxides are mixed with edible gum, which acts as a binding agent, and crushed on stone before being brushed on." / 05-colour: "The oxides are mixed with edible gum, which binds them, and crushed on stone before they are brushed on."
+- `bf7d12a0`: 02-pot: "The sources differ on the gum: the CBSE manual names katira, while the baseline study mixes the colours with water and the gum of babul tree" / 02-pot: "The CBSE manual says the colours are mixed with katira, the edible gum, which acts as a binding agent and makes the colours strong." / 05-colour: "The sources name different gums: katira in the CBSE manual, the gum of babul trees in a 2010 baseline study." / 05-colour: "The CBSE manual mixes the colours with katira, the edible gum, which binds them and makes the colours strong."
+- `2cd7fcd0`: 02-pot: "The sources differ on the gum: the CBSE manual names katira, while the baseline study mixes the colours with water and the gum of babul tree" / 02-pot: "The baseline study says the colours are ground with a sila batt and the powder is then mixed with water and the gum of babul trees." / 05-colour: "The sources name different gums: katira in the CBSE manual, the gum of babul trees in a 2010 baseline study." / 05-colour: "The baseline study grinds the colours on a sila batt, then mixes the powder with water and the gum of babul trees."
+- `ad8188e8`: 02-pot: "The Blue Pottery in Jaipur produces mostly functional wares, painted in Persian designs with colourful raw oxides." / 05-colour: "At the Blue Pottery in Jaipur, Ceramic Review reported, mostly functional wares are painted in Persian designs with colourful raw oxides."
+- `db7e1c02`: 02-pot: "The Jaipur School of Art catalogue for 1905 priced its pottery from four annas for a small menu-holder to five and a half rupees for a twent" / 09-history: "The Jaipur School of Art catalogue for 1905 priced its pottery from four annas for a small menu-holder to five and a half rupees for a twent"
+- `2bf03c92`: 02-pot: "The GI application says blue pottery does not crack much and is impervious, so it is found very suitable and hygienic for daily use." / 11-health: "The GI application says blue pottery does not crack much and is impervious, so it is found very suitable and hygienic for daily use."
+- `4b766d68`: 02-pot: "Blue glaze pottery is a type of ceramics produced in Jaipur, decorated with hand-painted patterns, often floral or geometric, against a dist" / masthead-lede: "Blue glaze pottery is a type of ceramics produced in Jaipur, decorated with hand-painted patterns, often floral or geometric, against a dist"
+- `6ce52b3e`: 02-pot: "Blue pottery is Turko-Persian in origin but is widely known as one of the distinctive crafts of Jaipur." / masthead-lede: "It is Turko-Persian in origin but is widely known as one of the distinctive crafts of Jaipur."
+- `36090219`: 03-dough: "At one workshop the raw materials are mixed with water and left overnight, then kneaded to a uniform consistency and rested 2 to 3 days befo" / 04-making: "Mixed with water, the materials stand overnight, are kneaded the next day, and rest 2 to 3 days more before use." / 04-making: "The dough rests 2 to 3 days, the moulded piece dries 1 to 2 days, and the kiln cools 2 to 3 days."
+- `5f9e5900`: 04-making: "The design is first sketched in pencil on the surface, then outlined with cobalt oxide and filled in with other oxides by colour." / 05-colour: "Each design is first sketched in pencil, then outlined with cobalt oxide and filled in with other oxides by colour."
+- `60036253`: 04-making: "The piece is dipped in the glaze, a frit ground fine and mixed with maida and water, and set in the sun to dry." / 05-colour: "The pieces are dipped in it and set in the sun to dry."
+- `38f34785`: 04-making: "Each metal oxide is transformed into a bright colour by firing: cobalt to deep blue, and copper to turquoise." / 05-colour: "On firing, cobalt oxide becomes a deep blue, and Ceramics Monthly gives cobalt for dark blue and black." / 05-colour: "Fired, copper oxide comes out turquoise, light blue or green, as different sources name it." / 05-colour: "Manganese gives purple in Ceramics Monthly’s list and dark brown in the statement of case’s." / 05-colour: "Iron oxide becomes a red-brown, and Ceramics Monthly gives iron for brown."
+- `5a67d571`: 04-making: "The pieces are stacked so that none touches another, the kiln is closed from the top, and the open centre lets the heat circulate." / 06-fire: "Pieces are stacked in the kiln so they do not touch, the kiln is closed from the top, and the open centre lets heat from wood and charcoal c"
+- `3570113e`: 04-making: "The dough rests 2 to 3 days, the moulded piece dries 1 to 2 days, and the kiln cools 2 to 3 days." / 06-fire: "D’Source, Ceramics Monthly and the CBSE manual say the kiln is left to cool for 2 to 3 days before the products are taken out." / 14-kin: "D’Source, Ceramics Monthly and the CBSE manual say Jaipur’s kiln is left to cool for 2 to 3 days, while in one Nizamabad potter’s account th"
+- `b9849d54`: 04-making: "The School of Art head potter’s notes describe moulds made of clay and baked before use, with the moulded contents emptied onto a slab and d" / 09-history: "The School of Art head potter’s notes describe moulds made of clay and baked before use, with the moulded contents emptied onto a slab and d"
+- `4a9e1f93`: 05-colour: "Hendley’s Jeypore Museum handbook has the painted ware dipped in a transparent glaze of glass." / 06-fire: "Hendley’s Jeypore Museum handbook says the glazed ware goes to the kiln when dry, and only one baking is required."
+- `4ee62b1c`: 05-colour: "The glaze coat must be even, since too thick a coat gives a matte finish and too thin a coat leaves the pores exposed." / 12-what-if: "Too thin a coat of glaze leaves the pores exposed." / 12-what-if: "Too thick a coat of glaze gives a matte finish."
+- `c1a4d501`: 06-fire: "The kiln is left to cool for about three days, avoiding rapid temperature changes that easily crack the ware." / 06-fire: "Every reported peak lies above 573 °C, so a body that keeps 80 per cent of its quartz passes the step twice in each firing, and the three-da" / 12-what-if: "The kiln is left to cool for about three days, avoiding rapid changes of temperature, which easily crack the ware."
+- `d4d26f09`: 06-fire: "Firing takes 4 to 5 hours and is kept gradual, because changes in temperature might cause cracks in the products." / 06-fire: "The steam account is about clay bodies in general; the Jaipur source gives cracking as the reason the firing is kept gradual, and does not n" / 12-what-if: "The firing itself is kept gradual for the same reason."
+- `d97aef30`: 06-fire: "Once made, blue pottery items cannot be reworked, and the smallest mistake could lead a piece to crack up or turn black." / 12-what-if: "Once made, a blue pottery piece cannot be reworked, and the smallest mistake can lead it to crack or turn black."
+- `9c0b0a89`: 06-fire: "Pieces that crack or whose colours do not emerge properly after firing are discarded, creating a lot of waste that is completely non-recycla" / 12-what-if: "Pieces that crack, or whose colours do not emerge properly after firing, are discarded, and the waste cannot be recycled."
+- `f1c4cd81`: 06-fire: "The CBSE manual warns that products stuck to each other in the kiln risk turning black, so stacking is done with utmost care." / 12-what-if: "The CBSE manual warns that products stuck to each other in the kiln may turn black, so stacking is done with the utmost care." / 14-kin: "The CBSE manual warns that products stuck to each other in the kiln risk turning black, so stacking is done with utmost care."
+- `6dbbd10d`: 06-fire: "The reported peaks run from 750 to 850 °C in one family’s account, through 800 to 850 °C in a closed charcoal kiln, to 1000 °C in one worksh" / 06-fire: "Every reported peak lies above 573 °C, so a body that keeps 80 per cent of its quartz passes the step twice in each firing, and the three-da" / 14-kin: "Ceramics Monthly reports that one Jaipur workshop fires its wood-fired kiln in oxidation for 8 hours to 1000 °C."
+- `d65012c4`: 07-why-jaipur: "The GI registration of Blue Pottery of Jaipur covers the geographical area of Rajasthan, in class 21 for handicraft goods." / 10-market: "The registration covers the geographical area of Rajasthan, in class 21 for handicraft goods."
+- `a5174681`: 07-why-jaipur: "The Federal reports that production halts during the monsoon because the traditional technique relies on sun-drying, and the CBSE manual lis" / 12-what-if: "Production halts in the monsoon, because the technique relies on drying in the sun."
+- `33509731`: 07-why-jaipur: "Karigars left without work in the monsoon may find other work and not come back, seriously cutting the number of workers and the quantity of" / 12-what-if: "Karigars left without work may find other work and not come back."
+- `5d47f104`: 07-why-jaipur: "Ramnarayan Prajapati says Kot Jewar once had 11 units producing blue pottery but now has just three, as many people sold their land and clos" / 13-people: "Ramnarayan Prajapati says Kot Jewar once had 11 units producing blue pottery but now has just three, as many people sold their land and clos"
+- `4f8cf274`: 07-why-jaipur: "Besides Jaipur, the pottery is practised in the villages of Neota and Kotjewar and among the Kumhar, Muslim, Natt, Rajput and Regar communit" / 13-people: "A 2010 baseline study and Khushboo Bharti name the same five communities, Kumhar, Muslim, Natt, Rajput and Regar, as makers of blue pottery."
+- `2db47f2e`: 07-why-jaipur: "Ramnarayan Prajapati turned to pottery to make ends meet, as his father could farm their 6 bighas in Kot Jewar only in the monsoon because t" / 13-people: "Ramnarayan Prajapati turned to pottery to make ends meet, as his father could farm their 6 bighas in Kot Jewar only in the monsoon because t"
+- `cfd75053`: 10-market: "A 2024 NIFT documentation says blue pottery is usually the primary source of income for most artisan houses, and enough to sustain their liv" / 13-people: "A 2024 NIFT documentation says blue pottery is usually the primary source of income for most artisan houses and is enough to sustain their l"
+- `3088930e`: 10-market: "Rawal’s feature and NABARD give the GI’s year as 2006 and Impart gives 2008; the registry’s record holds the filing in 2006 and the certific" / 14-kin: "Impart says Jaipur’s blue glaze pottery received a GI tag in 2008, while workshops making similar wares have cropped up elsewhere, such as C"
+- `79981bb5`: 10-market: "Rawal’s feature and NABARD give the GI’s year as 2006 and Impart gives 2008; the registry’s record holds the filing in 2006 and the certific" / 14-kin: "The registry issued Blue Pottery of Jaipur certificate number 74 on 10 July 2008."
+- `81db30f6`: 11-health: "Blue pottery suffered from lead in its body and glaze compositions, and from water leakage due to high porosity, fragility and glaze blacken" / 12-what-if: "With lead in its body and glaze, the ware suffered from water leaking through its porous body, from fragility and from glaze blackening."
+
+## Held facts no chapter uses yet
+
+145 of the page's 542 published facts are not cited or drawn anywhere. Each lane reads those in its chapters' fields and uses every one that deepens a figure or a passage, never as filler and never told twice.
+
+- `003511de` BOTANY: Babul is one of the vernacular names of Vachellia nilotica, more commonly known as Acacia nilotica.
+- `aad73272` CHEMISTRY: A piece that looks and feels dry can still hold plenty of water, and all of that water expands a thousand times when it turns to steam in the kiln.
+- `1463a384` CHEMISTRY: Abu'l-Qasim makes glass frit by mixing 105 parts of powdered shukar-i sang with 100 parts of shakhar, burnt ushnan plants, heating them in a kiln and putting the melt into a pit of water.
+- `5896e4b2` CHEMISTRY: Abu'l-Qasim records that maghnisiya added to glaze frit comes out black, and in a smaller amount a red the colour of an eggplant.
+- `2c4c7b06` CHEMISTRY: All the black decorations on the Ilkhanid tiles studied contained iron and chromium but no manganese, indicating black iron-chromium pigments alone.
+- `2ec3c87d` CHEMISTRY: Cobalt(II,III) oxide has the normal spinel structure, with Co2+ ions in tetrahedral sites and Co3+ ions in octahedral sites among the oxide anions.
+- `f9538052` CHEMISTRY: Cobalt-bearing alkali borate glasses show a wide range of colours because the coordination of Co2+ changes with the alkali content of the glass.
+- `9ca5d20b` CHEMISTRY: Dehydroxylation of kaolinite commonly occurs between 400 and 700 °C.
+- `e4364efc` CHEMISTRY: For an opaque turquoise, Abu'l-Qasim adds ten dirhams of ground roasted copper to every man of ground tin.
+- `121b8481` CHEMISTRY: Frits soften over a range of temperatures, in contrast to crystalline raw materials, which melt suddenly.
+- `e7f20358` CHEMISTRY: Gill, Rehren and Freestone attribute the high alumina of Mughal Delhi's tile glazes to local sand, with locally occurring reh or sajji mitti as the mineral soda flux.
+- `d2835639` CHEMISTRY: Lead oxide reacts easily with silica to form low-melting, high-gloss lead silicates, and lead glazes dissolve high percentages of colourants without losing transparency at low temperatures.
+- `0f4da75d` CHEMISTRY: Manganese in higher concentrations gives glass an amethyst colour, and purple manganese glass has been used since early Egyptian history.
+- `bc300e31` CHEMISTRY: On one commercial stoneware mug Digitalfire describes, the fired glaze is about 0.5 mm thick inside and out, kept thin inside to avoid glaze compression issues.
+- `2fbab464` CHEMISTRY: On the Ilkhanid tiles studied, the brown-red decoration was coloured by hematite, Fe2O3, confirmed by Raman spectroscopy.
+- `aab6367f` CHEMISTRY: Potassium nitrate, saltpetre, forms clear colourless crystals, soluble in water, once used in glass making, and is a fire and explosion risk when heated or mixed with organic matter.
+- `b92be4ee` CHEMISTRY: Quartz ceases to be stable at 870 °C but, without fluxes, does not change until a much higher temperature, when it converts to cristobalite or tridymite.
+- `4268df7c` CHEMISTRY: The GI application form lists very little post-firing shrinkage among the features of blue pottery of Jaipur.
+- `e7b476c2` CHEMISTRY: The word sindoor derives from the Sanskrit siṃdūra, which refers to a bright red pigment such as red lead or vermilion.
+- `5279f8e1` CHEMISTRY: The yellow of the lead glazes studied was achieved by lead stannate PbSnO3 crystals in the glassy matrix, stable up to about 750 °C in a lead glaze; above this temperature PbSnO3 starts disintegrating
+- `f64dffb8` CHEMISTRY: Thickly applied glazes shrink more on drying and can lose their bond with the body, and the cracks that appear become bare patches after firing.
+- `9fcdafe7` CHEMISTRY: A drying puddle of fine mud curls and cracks into polygons as its surface dries before the layer below.
+- `f5dc6057` CHEMISTRY: A kernel of popcorn bursts when its internal moisture is heated faster than the vapour can escape through the hull.
+- `0ad30014` CHEMISTRY: As water between particles evaporates, particles move closer until they touch; shrinkage then largely stops.
+- `d7a62596` CHEMISTRY: Carbon burns only where oxygen reaches it, so the interior of a thick charcoal lump can stay black long after its surface glows.
+- `8a9cc95d` CHEMISTRY: Carbon burns out from the surfaces inward and needs oxygen and time; where either is lacking, carbon remains in the core.
+- `cb78a956` CHEMISTRY: Coarse grains form a rigid skeleton that restrains shrinkage and leaves pore paths through which water vapour escapes, while grain boundaries can stop cracks from spreading.
+- `4ef9bdcd` CHEMISTRY: Concrete mixes use sand and gravel so that the cement paste, which shrinks on setting, is held within a rigid aggregate framework.
+- `18419744` CHEMISTRY: Dilatometer traces of quartz-bearing bodies show an abrupt step in length at the same temperature on both heating and cooling.
+- `8dc0edbe` CHEMISTRY: Hydroxyls leave as water vapour and kaolinite's structure collapses irreversibly to disordered metakaolin, which cannot rehydrate into plastic clay.
+- `15f7e5c5` CHEMISTRY: In oxidising conditions iron forms red hematite (Fe2O3); in reducing conditions lower oxides such as magnetite or FeO form, grey to black.
+- `9e185486` CHEMISTRY: Iron compounds are red-brown when fully oxidised and darken to grey or black when oxygen is removed from them.
+- `c55380a3` CHEMISTRY: Pressure and rubbing align fine platy particles parallel to the surface and compact it, making it smooth and reflective.
+- `a1ebb0cf` CHEMISTRY: The human body cools by sweating because the change of water from liquid to vapour takes up heat from the skin.
+- `dca434a3` CHEMISTRY: Thermal analysis curves of kaolinite show a strong endothermic peak with mass loss in the range of roughly 450–600 °C.
+- `fcf8ac0a` CHEMISTRY: Two flat glass slides with a thin film of water between them slide easily over each other yet are hard to pull apart.
+- `bde4269c` CHEMISTRY: Water seeping through the pores evaporates from the outer surface, absorbing latent heat and cooling the pot and its contents.
+- `13d2f55b` DESIGN: Hendley's Jeypore Museum handbook says vases marked Amber-shaped were reproduced from paintings on the palace walls at Amber, whose original designs were drawn about 200 years ago.
+- `04d78add` DESIGN: The India Ceramics Art Foundation says Kripal Singh, besides reviving and training many younger pottery students and painters, began a new modernisation of the techniques and glaze palette.
+- `75eed3d7` DESIGN: The India Ceramics Art Foundation says most of the revived School of Art forms were of an Indian type, like the surahi, lota and gulab pash, with illustrative details drawn from miniature painting.
+- `a47e9558` ECOLOGY: Broken pieces of glass for the glass powder are available with the kabaadi, a waste material collector.
+- `d4e79cb5` GEOGRAPHY: About 74% of India's fuller's earth resources, estimated at 261.38 million tonnes as on 1.4.2015, are located in Rajasthan.
+- `c26ab054` GEOGRAPHY: Gill, Rehren and Freestone note that cobaltite is also known in India in the ancient Babai copper mines at Khetri in Rajasthan, adjoining Delhi.
+- `cd68cf8e` GEOGRAPHY: Hendley's Memorials of the Jeypore Exhibition judged glazed pottery likely to become a permanent industry at Jeypore, as good materials for making it were available within easy reach.
+- `4e36f1b3` GEOGRAPHY: Hendley's Memorials say the second of the two kinds of pottery produced, the clay pottery, is made from white clay procured in the Bochdara hills, not far from Jeypore.
+- `281edf42` GEOGRAPHY: Mongabay India reports a 2014 CAZRI study finding khejri density on rain-fed land fell from 90 trees a hectare in the 1950s and 60s to merely 35 a hectare in the second decade of this century, in the 
+- `337fcc09` GEOGRAPHY: Rajasthan holds 740.46 million tonnes, or 19%, of India's 3,907.95 million tonnes of quartz and silica sand resources as on 1.4.2015, second to Haryana with 1,653.65 million tonnes (42%).
+- `a5ce4c6d` HISTORY: A consolidated text of the Wildlife (Protection) Act, 1972 lists Funambulus pennanti, the five-striped palm squirrel, in Schedule IV, entered by a notification of 9 September 1980.
+- `6d912091` HISTORY: Borax was used as a flux for soldering gold in Arabia in the 9th century, and by the 10th century in ceramic glazes in northern China.
+- `058d7bce` HISTORY: Elets eGov credits RUDA's efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer's hand block prints and Pokaran pottery.
+- `93c290b5` HISTORY: Elets eGov reports that RUDA carried out design development and product development for blue pottery at Kotjewar in Jaipur district, and ran an NID-MSME Design Clinic Project on blue pottery.
+- `b4c5405d` HISTORY: Elets eGov reports that Rajasthan's Rural Non Farm Development Authority (RUDA) introduced lead-free, high-strength blue pottery products, and after the GI gave artisans the Jaipur Blue logo and brand
+- `8bb0bd57` HISTORY: From the similar cobalt:arsenic ratio of the glazes and the Khetri cobaltite, Gill, Rehren and Freestone suggest the cobalt in Mughal Delhi's dark blue tile glazes was sourced locally from the Khetri 
+- `a9e6230a` HISTORY: Gill, Rehren and Freestone found that thirty glazed tile samples from Mughal buildings at Delhi have stonepaste bodies, placing them in the family of Islamic ceramics.
+- `db9d9ddc` HISTORY: Gill, Rehren and Freestone say a tradition of tiling began in Delhi under the Lodhi Sultans (1451-1526 CE), whose glazed tiles in shades of blue mark the first consistent use of tiles there.
+- `d7bda998` HISTORY: Gill, Rehren and Freestone say that under Akbar and Jahangir, art and architecture became increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and crafts
+- `4ff7a833` HISTORY: Hendley's Jeypore Museum handbook judged Delhi's white semi-translucent glazed pottery the same as the ware made in Jeypore, but somewhat more vitreous and less white.
+- `cc96c228` HISTORY: Hendley's Memorials of the Jeypore Exhibition say glazed pottery approaching the ancient Egyptian ware had been made in the School of Art for some years, the art introduced from Delhi.
+- `2aa3cf28` HISTORY: Hendley's Memorials of the Jeypore Exhibition say that before the School of Art was established in 1866, two kinds of pottery, red and black, were made at Baswa, on the border nearest to Ulwar.
+- `44b4e59c` HISTORY: Hendley's Memorials of the Jeypore Exhibition, held at Jeypore in the first two months of 1883, show two vases of semi-translucent pottery from the School of Art in Plate XXVIII.
+- `1f831873` HISTORY: In a Rajya Sabha answer for 13 March 2026, the Minister of Commerce and Industry stated that, as per the Government of Rajasthan, Blue Pottery is not an ODOP product.
+- `d978024d` HISTORY: The GI application form for Blue Pottery of Jaipur leaves its inspection body to be decided by the applicant, the Development Commissioner (Handicrafts).
+- `75c80d55` HISTORY: The GI application says each blue pottery piece is hand painted and unique, and that the craft really needs to be certified for its special quality of being hand made.
+- `3aeb2006` HISTORY: The Imperial Gazetteer of India dates Maharaja Ram Singh's succession at Jaipur to 1835 and his receiving full powers to 1851.
+- `5c64be52` HISTORY: The India Ceramics Art Foundation says Kripal Singh was chairman of the Rajasthan Lalit Kala Akademy between 1997 and 1999, and continued painting and pottery till his death in 2008.
+- `b63aaf9f` HISTORY: The India Ceramics Art Foundation says the first revival, with the Jaipur School of Art in 1866, took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort, similar to that
+- `a40487ec` HISTORY: The statement of case for the logo says stakeholders face infringement, as producers of other areas and other countries sell similar products in the name of Blue Pottery of Jaipur for its premium pric
+- `f926b5f8` HISTORY: Under the Geographical Indications of Goods Act, 1999, a valid registration gives an authorised user the exclusive right to use the geographical indication for the goods it is registered for.
+- `516b0191` HISTORY: Under the Geographical Indications of Goods Act, 1999, someone who is not an authorised user infringes a registered geographical indication by using it in a way that misleads people about the goods' g
+- `d5e77abe` HISTORY: Wikipedia names the fountains inside the Polo Bar and the Maharani Suite of the Rambagh Palace complex as examples of some of the finest craftsmanship of Jaipur Blue Pottery.
+- `484d9e0a` HISTORY: When and where a particular tempering recipe was first used in a region is not established without dated archaeological and analytical evidence.
+- `eb98a4ff` MATERIALS: Cadmium yellow is a permanent yellow pigment of cadmium sulfide, ranging from light yellow to orange with particle size and chemical composition, and its applications include colouring glass.
+- `0035a316` MATERIALS: Chromium(III) oxide, or chromia, appears as light to dark green fine crystals and, because of its considerable stability, is a commonly used pigment, the colorant in chrome green.
+- `5cc01e35` MATERIALS: In Iznik quartz-frit pottery, microscopic analysis shows that the material labelled frit is interstitial glass connecting the quartz particles, formed on firing from glass added as frit.
+- `e56972cc` MATERIALS: In kaolinite clay, a film of water molecules bonds the plates together, weakly enough to let them slip past each other in moulding but strongly enough for the clay to keep its shape.
+- `3f949c33` MATERIALS: In the Ilkhanid stonepaste tiles studied, quartz particle sizes varied widely, up to 200-250 µm in diameter, and up to 500 µm in one coarser tile.
+- `05235860` MATERIALS: Iron oxide reds, such as hematite and Indian red, give shades from light, bright red to deep purplish red and are stable, permanent pigments.
+- `0679f171` MATERIALS: The GI application form says no red clay is used in the base of blue pottery, unlike the pottery practised in Khurja and Ramour in Uttar Pradesh.
+- `3c7fd4b7` MATERIALS: The halophyte review rates the saji made from Suaeda fruticosa and from Salsola baryosma as low grade.
+- `47537b08` MATERIALS: When clay dries, most water molecules leave and the plates bond directly, making it rigid but fragile; moistened again, it becomes plastic once more.
+- `2f711506` MATERIALS: Zinc oxide is a fine, white, insoluble powder used as a pigment in ceramic glazes and as a glass colorant, among many other uses.
+- `a5f47c9b` MATERIALS: A clay whose minerals include kaolinite.
+- `67ed62a8` MATERIALS: A water pot fired at low temperature without glaze.
+- `c8194b96` MATERIALS: Clays and organic tempers contain plant and humic material.
+- `6e4c2444` MATERIALS: Kaolinite's layered structure contains hydroxyl groups — 'chemically combined water' distinct from pore water.
+- `e7289197` MATERIALS: Local clay cleaned of stones and roots, sometimes blended, ready to be worked.
+- `c769be8d` MATERIALS: Low firing leaves the body porous with connected pores.
+- `d17fc894` MATERIALS: Most clays and sand tempers contain quartz.
+- `9cb6d05c` MATERIALS: Most terracotta clays contain several percent iron compounds.
+- `ffde28e6` MATERIALS: Non-plastic materials such as sand, crushed fired pottery (grog) or chopped plant matter added to the clay.
+- `1c7d8db1` MATERIALS: Temper particles are coarse and do not shrink with the clay.
+- `6786c00e` MATERIALS: The iron occurs as oxides and hydroxides dispersed through the clay.
+- `3901e413` MATERIALS: The water added to make the clay plastic occupies the spaces between particles.
+- `c0ddeefd` MATERIALS: Vessels just formed, still containing their water of plasticity.
+- `44dc903c` MATERIALS: Ware appearing dry still holds some residual moisture.
+- `f8c05eab` OVERVIEW: A 2024 study surveyed 200 blue pottery artisans in Jaipur district, 50 each in the production clusters of Kot Jewer, Neota, Sanganer and Amer, through structured interviews.
+- `9f7ba1bb` OVERVIEW: A 2025 case study of Kot Jewar village says covid-19 was both a boon and a bane for the artisan community, and social media platforms helped artisans promote their blue pottery.
+- `a1bae6b3` OVERVIEW: Among 200 blue pottery artisans surveyed in 2024, 72.5% had learnt the craft through family tradition, 15.0% through exhibitions, 10.0% from other sources and 2.5% from social media.
+- `4c189bed` OVERVIEW: Among blue pottery body makers, normal BMI rose with years of work, from 33.3% at 10 years or less to 52.38% at 10 to 30 years and 66.6% beyond 30, a 2010 study found.
+- `eebf79ed` OVERVIEW: Among blue pottery workers with over 30 years' work, a 2010 study found abdominal pain in 67% of those doing all tasks.
+- `29be29ad` OVERVIEW: Blue pottery designers and colourers sit and work for long hours at a stretch, and many complained of digestion problems and gastric troubles, a 2010 study found.
+- `5dbaa3c3` OVERVIEW: CAMEO records cadmium yellow as highly toxic by inhalation, as dust or vapour, while swallowing it has been of little concern because it is very insoluble.
+- `a7e2c5e3` OVERVIEW: CAMEO records zinc oxide as nonpoisonous, but warns that zinc oxide fumes from firing may cause metal fume fever.
+- `e69b288a` OVERVIEW: For large orders, the Prajapat family's firm told The Federal, it partners with independent contractors, supplies them with raw materials and coordinates the work.
+- `e2e73580` OVERVIEW: Of 200 blue pottery artisans surveyed in 2024, 152 (76.0%) were men and 48 (24.0%) women; Kot Jewer had the highest share of women at 30.0% and Neota the lowest at 20.0%.
+- `47b8da4a` OVERVIEW: Ramnarayan Prajapati formed his company, RN Blue Art Pottery, in 1990; today it sells artefacts in India, the US, the UK, Dubai and Canada and has an annual turnover of Rs30 lakh.
+- `d0696ea1` OVERVIEW: Surveyed artisans reported fluctuating demand, competition from mass-produced goods and too few showrooms, and an underdeveloped marketing system forced heavy reliance on intermediaries and exporters,
+- `7e406e40` OVERVIEW: Surveyed blue pottery artisans rated lack of adequate and timely finance their top financial problem (mean 3.86), with inferior material quality (3.78) and traditional tools (3.75) high among producti
+- `495b0e41` OVERVIEW: The CBSE manual says New York alone imports 36 shipments of blue pottery from India, the largest share at 20%, and that the USA, Canada, France and Australia show great demand, especially for vases an
+- `a302f4fa` OVERVIEW: The Prajapats took part in government and SME training programmes, and in 2019 their pottery shop was named India's Best Brand in a government-sponsored competition, The Federal reports.
+- `fffb1985` OVERVIEW: The logo's statement of case asserts that blue pottery artisans employ no child labour in production or marketing, and that the stakeholders practise fair trade in producing and distributing the ware.
+- `e05cdc7d` OVERVIEW: Differential drying makes some parts shrink before others; the resulting stresses cause warping or cracking, especially at rims, handles and joins.
+- `48723e93` OVERVIEW: Potters choose red or black ware by managing the atmosphere, especially at the end of firing.
+- `7b429270` OVERVIEW: Potters warm the ware slowly at first, or pre-dry it near the fire, until the residual water has gone.
+- `d5046b4b` OVERVIEW: Stored water stays noticeably cooler than the surroundings, most so in dry, breezy weather.
+- `99240f46` OVERVIEW: Tempered ware cracks less in drying and firing, and cooking pots tolerate heating and cooling better.
+- `a759e8e0` OVERVIEW: The body can be thrown, coiled or moulded into vessels.
+- `2ec853fd` OVERVIEW: The compacted surface is less permeable and more decorative.
+- `210ba4f9` OVERVIEW: The irreversible change marks the transition from dried clay to ceramic.
+- `f74770b4` OVERVIEW: The retained carbon (and reduced iron) forms a black core, recording the firing conditions.
+- `7f4e2a5e` OVERVIEW: Unglazed water pots are most widely used in hot, dry northern Indian summers, and users say they cool less well during humid monsoon weather.
+- `10288a1d` PROCESS: D'Source says the heated glaze mixture is put into cold water to cool, where it splits into splinters that are collected and ground into frit.
+- `d97a5055` PROCESS: The CBSE manual says the colouring oxides are bought in the market as small lumps, which are ground with edible gum into a powder.
+- `3d61759f` PROCESS: A broken sherd shows a grey-black core between lighter surfaces.
+- `d5a0b889` PROCESS: After such firing a sherd placed in water stays hard instead of slaking back to mud.
+- `4fbe486b` PROCESS: Air-rich firings give red-orange ware; smothered firings give grey to black ware.
+- `49c9d8b6` PROCESS: Archaeologists test sherds by soaking them: underfired fragments soften, while those fired higher stay hard.
+- `dffeb387` PROCESS: Firing is brief or the fuel-rich fire is starved of air.
+- `6e79fcd3` PROCESS: Flakes blow off surfaces or whole pots burst early in the firing.
+- `450b4111` PROCESS: Partly dried ware, firm but still slightly damp.
+- `018e152b` PROCESS: Sharp cracks open, often heard as pinging while the kiln cools.
+- `c25ea86a` PROCESS: Tempered bodies shrink less and are more open-textured.
+- `a73bddee` PROCESS: The clay yields smoothly under the hands or on the wheel without cracking and keeps the new shape when released.
+- `56e7aa75` PROCESS: The fire is brought up fast from the start.
+- `029c2f0b` PROCESS: The firing reaches temperatures above roughly 450–600 °C.
+- `972a9109` PROCESS: The outside of a filled pot stays slightly damp.
+- `533fc453` PROCESS: The potter kneads a proportion of temper into the clay body.
+- `49f1e3a3` PROCESS: The potter opens the fire to air, or smothers it with fuel, dung or sawdust to cut off oxygen.
+- `87766a51` PROCESS: The potter rubs the leather-hard surface with a smooth pebble or bone.
+- `bd146fb2` PROCESS: The rubbed surface takes on a sheen that survives low firing.
+- `e32375f1` PROCESS: The temperature passes quickly through the region around 573 °C, on heating or especially on cooling.
+- `a2b4bb98` PROCESS: The vessel is filled and kept in a shaded, airy place.
+- `f00fb976` PROCESS: The ware is dried, ideally slowly and evenly in shade, before firing.
+- `b9232e87` PROCESS: Vessels become visibly smaller and can distort if one side dries faster.
+- `c32c158d` PROCESS: Water is worked into the clay and the mass is kneaded until uniform.
