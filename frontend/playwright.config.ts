@@ -108,7 +108,7 @@ export default defineConfig({
   workers: Number(process.env.E2E_WORKERS ?? 2),
   retries: Number(process.env.E2E_RETRIES ?? 0),
   reporter: [["list"]],
-  globalSetup: SMOKE && LOCAL ? "./e2e/smokeApi.ts" : undefined,
+  globalSetup: SMOKE && LOCAL ? "./e2e/smokeApi.ts" : PARITY ? "./e2e/parity/paritySetup.ts" : undefined,
   globalTeardown: PRODUCTION ? "./e2e/production/teardown.ts" : undefined,
   use: {
     baseURL: BASE_URL,

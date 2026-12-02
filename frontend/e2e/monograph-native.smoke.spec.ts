@@ -3,12 +3,14 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { expect, test, type Browser, type Page } from "@playwright/test";
 
 import { nativeComponents } from "./monographNative";
-import { anchorPlans, mainLines, markAnchors, markOverlays, openedPage, OVERLAYS_HIDDEN, pageAnswers, PageStalled, type AnchorPlan, type PageAnswers } from "./monographNativeBrowser";
+import { anchorPlans, mainLines, markAnchors, markOverlays, OVERLAYS_HIDDEN, pageAnswers, type AnchorPlan, type PageAnswers } from "./monographNativeBrowser";
 import { lineDiff, pixelDifference, type PixelDifference } from "./parity/parityMeasure";
 import { alignPhase } from "./parity/parityPhase";
 import { restingVat } from "./parity/parityRest";
 import { selfHostedFaces, servedFaces } from "./parity/parityStyles";
+import { openedPage } from "./parity/parityVisit";
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Scheme, type Width } from "./production/matrix";
+import { PageStalled } from "./production/stuckPage";
 import { FRAGMENT_VERSION, smokeApiAddress } from "./smokeApi";
 import { framesDrawn, roomBelow, tiledCapture, type Unplaced } from "./tiledCapture";
 
