@@ -1,0 +1,100 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn710900.ca.archive.org",
+    "dir": "/0/items/JeyporeMuseum"
+   },
+   {
+    "server": "dn760107.eu.archive.org",
+    "dir": "/0/items/JeyporeMuseum"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn710900.ca.archive.org",
+    "dir": "/0/items/JeyporeMuseum"
+   },
+   {
+    "server": "dn760107.eu.archive.org",
+    "dir": "/0/items/JeyporeMuseum"
+   }
+  ]
+ },
+ "created": 1796246932,
+ "d1": "ia600706.us.archive.org",
+ "d2": "ia800706.us.archive.org",
+ "dir": "/25/items/JeyporeMuseum",
+ "files": [
+  {
+   "name": "Jeypore Museum.djvu",
+   "source": "derivative",
+   "format": "DjVu",
+   "original": "Jeypore Museum_djvu.xml",
+   "mtime": "1430594923",
+   "size": "4159859",
+   "md5": "2429bc7de6fd7b104913d1accdf18ee2",
+   "crc32": "5a216440",
+   "sha1": "e1ad2738cb2bcb5f676528c74c7b06346c7ca7ef"
+  },
+  {
+   "name": "Jeypore Museum.gif",
+   "source": "derivative",
+   "format": "Animated GIF",
+   "original": "Jeypore Museum_jp2.zip",
+   "mtime": "1430591705",
+   "size": "127979",
+   "md5": "6c179ea81d43a0ae1ccd44b2667143b8",
+   "crc32": "1ef1afa8",
+   "sha1": "0092d5fedc665130688c830d2096e6ccfee7dade"
+  },
+  {
+   "name": "Jeypore Museum.pdf",
+   "source": "original",
+   "mtime": "1430591139",
+   "size": "8416466",
+   "md5": "568945646c4156790b2461d836c97d41",
+   "crc32": "ccc4eaf8",
+   "sha1": "61a2689b76485bbbb30c4b537006ea112fc04230",
+   "format": "Image Container PDF"
+  }
+ ],
+ "files_count": 3,
+ "item_last_updated": 1709217138,
+ "item_size": 116750250,
+ "metadata": {
+  "identifier": "JeyporeMuseum",
+  "mediatype": "texts",
+  "collection": [
+   "GardenOfShyamal",
+   "JaiGyan"
+  ],
+  "creator": "Thomas Holbein Hendley",
+  "date": "1895",
+  "description": "Hendley, Thomas Holbein (1895) Handbook to the Jeypore Museum. Calcutta.",
+  "language": "eng",
+  "licenseurl": "http://creativecommons.org/publicdomain/mark/1.0/",
+  "scanner": "Internet Archive HTML5 Uploader 1.6.1",
+  "subject": [
+   "India",
+   "Rajasthan",
+   "history",
+   "museum"
+  ],
+  "title": "Jeypore Museum",
+  "publicdate": "2015-05-02 18:25:40",
+  "addeddate": "2015-05-02 18:25:40",
+  "identifier-access": "http://archive.org/details/JeyporeMuseum",
+  "identifier-ark": "ark:/13960/t3323c473",
+  "ppi": "300",
+  "ocr": "ABBYY FineReader 9.0",
+  "repub_state": "4",
+  "backup_location": "ia905305_4"
+ },
+ "server": "ia800706.us.archive.org",
+ "uniq": 1118208878,
+ "workable_servers": [
+  "ia800706.us.archive.org",
+  "ia600706.us.archive.org"
+ ]
+}

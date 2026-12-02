@@ -53,8 +53,13 @@ its Crossref or OpenAlex record earns by these rules, the same grade `search_sou
 other page the grade of its host (C unless it is a government, university, museum or standards site
 KalaVigyan lists). So a paper keeps its registry's grade when you cite it at its DOI address
 (`https://doi.org/<doi>`), or at the open copy `read_source` found for its DOI with that DOI as the
-source's `doi`; cited at its publisher's page without its DOI, it is graded by that host. Either way,
-choose by the grades above.
+source's `doi`; cited at its publisher's page without its DOI, it is graded by that host. A Wayback
+Machine snapshot is graded as the page it copies would be, by that page's DOI or its host. A book or
+journal read through the Internet Archive (`archive.org/details`, `stream` or `download`) is graded
+by the archive's own record of the item: a text whose record names its publisher, or a library's
+collection, is graded as the published book or journal it is (A); any other item, such as a private
+upload naming no publisher, keeps the archive's grade (C), so prefer the copy whose record names
+them. Either way, choose by the grades above.
 
 ## Never used
 

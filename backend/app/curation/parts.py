@@ -7,6 +7,7 @@ from typing import Annotated, Self
 from pydantic import AfterValidator, Field, model_validator
 
 from app.models.knowledge import QUOTE_MAX_CHARS
+from app.research.archive_copies import WAYBACK_SNAPSHOT_PATTERN
 from app.research.base import ContractModel, HttpsUrl
 from app.research.evidence import DOI_PATTERN
 from app.research.vocabulary import Discipline, TrustTier
@@ -28,7 +29,6 @@ from .vocabulary import CuratedSourceKind, Sensitivity, SourceAccess, SourceSubK
 
 __all__ = [
     "LANGUAGE_PATTERN",
-    "WAYBACK_SNAPSHOT_PATTERN",
     "CitedQuote",
     "Claim",
     "Conflict",
@@ -38,7 +38,6 @@ __all__ = [
     "Subject",
 ]
 
-WAYBACK_SNAPSHOT_PATTERN = r"^https://web\.archive\.org/web/\d{4,14}(?:[a-z]{2}_)?/https?://\S+$"
 LANGUAGE_PATTERN = r"^[a-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$"
 
 

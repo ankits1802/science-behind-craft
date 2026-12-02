@@ -9,6 +9,7 @@ from pydantic import Field, field_validator, model_validator
 
 from app.models.knowledge import QUOTE_MAX_CHARS
 
+from .archive_copies import original_address
 from .base import ContractModel, HttpsUrl, absent
 from .candidate_gates import Gate, GateOutcome
 from .evidence import canonical_url, personal_data_in
@@ -90,7 +91,7 @@ class ProposedSource(ContractModel):
 
     @model_validator(mode="after")
     def _one_work(self) -> Self:
-        addressed = doi_address(self.url)
+        addressed = doi_address(original_address(self.url))
         if self.doi is not None and addressed is not None and addressed != self.doi:
             raise ValueError("the doi names another work than the DOI address given as url")
         return self

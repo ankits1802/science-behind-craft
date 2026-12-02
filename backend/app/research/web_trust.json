@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "about": "Domains whose web pages live research ranks above the general web's trust C (docs/contracts/research.md, web search adapters). A page's host takes the trust of the longest listed domain it equals or ends in, after a dot; any other host is C. A is kept for statutory records, national and international standards and peer-reviewed journals (the letter's 'peer-reviewed or official'); B for the sites of governments, universities, research institutes, museums and heritage bodies, whose pages rank with the reports, theses and repository copies the scholarly adapters call B. A zone counts only when its registry admits nobody else; a named institution is listed for what its own pages are.",
+  "about": "Domains whose web pages live research ranks above the general web's trust C (docs/contracts/research.md, web search adapters). A page's host takes the trust of the longest listed domain it equals or ends in, after a dot; any other host is C. A copy in the Wayback Machine (https://web.archive.org/web/<stamp>/<original>) is graded by its original's host (decision 0266). A is kept for statutory records, national and international standards and peer-reviewed journals (the letter's 'peer-reviewed or official'); B for the sites of governments, intergovernmental bodies, universities, research institutes, museums and heritage bodies, whose pages rank with the reports, theses and repository copies the scholarly adapters call B. A zone counts only when its registry admits nobody else; a named institution is listed for what its own pages are.",
   "domains": [
     {
       "domain": "gov.in",
@@ -87,6 +87,12 @@
       "reason": "The Royal Botanic Gardens, Kew, a botanical research institution; Plants of the World Online (powo.science.kew.org) is its curated register of accepted plant names, used for dye, fibre and gum plants."
     },
     {
+      "domain": "mfa.org",
+      "trust": "B",
+      "kind": "museum",
+      "reason": "The Museum of Fine Arts, Boston; its CAMEO (cameo.mfa.org), the Conservation and Art Materials Encyclopedia, is written and kept by the museum's conservation and scientific research staff, with the composition and history of pigments, glazes and materials; a reputable reference."
+    },
+    {
       "domain": "britishmuseum.org",
       "trust": "B",
       "kind": "museum",
@@ -109,6 +115,18 @@
       "trust": "B",
       "kind": "museum",
       "reason": "The Calico Museum of Textiles, Ahmedabad, India's principal museum of textiles, whose pages describe its collections and the techniques behind them; a reputable reference."
+    },
+    {
+      "domain": "who.int",
+      "trust": "B",
+      "kind": "intergovernmental body",
+      "reason": "The World Health Organization, the United Nations agency for health, governed by the World Health Assembly of its member states; its fact sheets, guidelines and reports are official, so they rank with the reports of governments."
+    },
+    {
+      "domain": "iarc.who.int",
+      "trust": "B",
+      "kind": "research institute",
+      "reason": "The International Agency for Research on Cancer, the WHO's cancer research agency; its IARC Monographs record the evaluations of carcinogenic hazards made by international working groups of independent scientists, ranked with the reports of research institutes."
     },
     {
       "domain": "unesco.org",

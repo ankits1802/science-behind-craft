@@ -8,6 +8,7 @@ from typing import Protocol
 
 from app.core.errors import NotConfigured
 from app.planner.reading import LiveSources
+from app.research.archive_copies import ArchiveItemReader
 from app.research.evidence import OpenAccessLocator, SourceAdapter, SourceDocument
 from app.research.fetcher import FetchedPage, Fetcher, FetchRequest
 from app.research.images import ImageSource
@@ -122,6 +123,7 @@ class LookupSources:
     pictures: tuple[ImageSource, ...] = ()
     archiver: Archiver | None = None
     snapshots: SnapshotFinder | None = None
+    items: ArchiveItemReader | None = None
 
     def searchers(self, kinds: Collection[str], *, paid: bool) -> tuple[SourceAdapter, ...]:
         chosen: list[SourceAdapter] = []
@@ -139,14 +141,14 @@ class LookupSources:
         return scholarly or (WEB in kinds and self.paid_web is not None)
 
     def doi_registries(self) -> DoiRegistries:
-        return registries_among(self.scholarly, self.locator)
+        return registries_among(self.scholarly, self.locator, items=self.items)
 
 
 def from_live(
     live: LiveSources,
     images: Sequence[ImageSource],
     fetcher: Fetcher,
-    extras: tuple[Archiver, SnapshotFinder],
+    extras: tuple[Archiver, SnapshotFinder, ArchiveItemReader],
 ) -> LookupSources:
     named = {searcher.name: searcher for searcher in live.searchers}
     web, paid_web = _web_routes(named.get(WEB))
@@ -165,6 +167,7 @@ def from_live(
         pictures=tuple(source for source in images if source.name in PICTURE_SOURCES),
         archiver=extras[0],
         snapshots=extras[1],
+        items=extras[2],
     )
 
 

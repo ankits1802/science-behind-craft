@@ -356,7 +356,15 @@ the four T3 reference adapters; none needs a key.
   holds takes the registry's grade instead, decision 0265): `A` for records, standards bodies and peer-reviewed
   journals (`ipindia.gov.in`, `bis.gov.in`, `iso.org`, `nopr.niscpr.res.in`), `B` for the
   government, academic and research zones (`gov.in`, `nic.in`, `gov`, `ac.in`, `edu.in`, `edu`,
-  `ac.uk`, `res.in`) and named museums and institutions; any other page `C` (decision 0139). SearXNG maps `freshnessDays` to the
+  `ac.uk`, `res.in`), the WHO and its cancer agency (`who.int`, `iarc.who.int`) and named museums
+  and institutions; any other page `C` (decision 0139). A Wayback Machine copy
+  (`https://web.archive.org/web/<stamp>/<original>`) is graded by its original's host, and by its
+  registry when its original is a DOI address or the DOI's open copy; a proposal's or `read_source`'s
+  Internet Archive item (`archive.org/details`, `stream` or `download`, or a storage server's
+  `/<n>/items/<identifier>/`) is graded by its own record at `https://archive.org/metadata/<identifier>`:
+  a text naming a publisher or held in a library collection of `research/archive_collections.json` is
+  a book `A`, or a journal's article `A` when it names a volume, issue or periodical type, and any
+  other item keeps its host's grade (`services/work_grades`, decision 0266). SearXNG maps `freshnessDays` to the
   narrowest `time_range` that covers it (day, week, month, year); Brave sends the exact date
   window; the date filter of the scholarly adapters then applies to both. Brave asks for at
   most 20 results.
