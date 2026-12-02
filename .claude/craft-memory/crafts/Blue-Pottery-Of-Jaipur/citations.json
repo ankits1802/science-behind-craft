@@ -1,0 +1,3306 @@
+{
+  "schemaVersion": 1,
+  "site": "https://kalavigyan.vercel.app",
+  "read": "2026-12-02",
+  "pages": [
+    {
+      "slug": "Blue-Pottery-Of-Jaipur",
+      "name": "Blue Pottery of Jaipur"
+    }
+  ],
+  "facts": {
+    "4b766d68-3448-58bb-83f1-807c8cfbdf1a": {
+      "text": "Blue glaze pottery is a type of ceramics produced in Jaipur, decorated with hand-painted patterns, often floral or geometric, against a distinct blue background.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "A type of ceramics produced in Jaipur, Rajasthan, blue glaze pottery is decorated with hand-painted patterns, often floral or geometric, set against a distinct blue background.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "6ce52b3e-23fd-5864-b2de-65d22edfb1c4": {
+      "text": "Blue pottery is Turko-Persian in origin but is widely known as one of the distinctive crafts of Jaipur.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "The magnificent technique of blue pottery, Turko-Persian in origin, reached East India with Turkish conquests in the 14th century and later flourished under Mughal patronage.",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "It traces its roots to Turko-Persian culture (beginning in the ninth and tenth centuries)",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Blue Pottery is Turko-Persian in origin, but today is widely known as one of the distinctive crafts of Jaipur.",
+          "locator": "lines 61-62"
+        }
+      ]
+    },
+    "7ae94119-55f9-5ecf-b80c-a8fe4e364678": {
+      "text": "Blue pottery of Jaipur is based on ground quartz, and its GI application calls it primarily a ceramic body made of quartz.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Blue pottery of Jaipur and its surrounding villages is unique in that primarily it is a ceramic body made of quartz.",
+          "locator": "lines 135-137"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Blue Pottery is based on ground quartz.",
+          "locator": "line 119"
+        }
+      ]
+    },
+    "f19bf9d1-3fe7-5cef-92c4-8c45472db0cd": {
+      "text": "Blue pottery of Jaipur is completely hand painted, which its GI documents list among its unique features.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Some of the unique features of Blue Pottery of Jaipur are it is completely hand painted",
+          "locator": "lines 173-174"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "The pottery is completely hand painted.",
+          "locator": "line 138"
+        }
+      ]
+    },
+    "6fc032c9-225b-595c-b408-4696572c6ad0": {
+      "text": "Outlook Traveller and an artisan interviewed by Urvashi Dev Rawal say the absence of clay is what distinguishes blue pottery.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "He says the distinctive feature of Blue Pottery is that it is not made with clay.",
+          "locator": "line 38"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "The absence of clay is what distinguishes blue pottery from traditional pottery.",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "506c290a-4d67-56ed-9dad-515c938ff221": {
+      "text": "The GI application describes blue pottery products as quite light in weight, with a surface that shines but is less glossy.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The products are quite light weight. The surface of the product shines and with less glossy.",
+          "locator": "lines 111-112"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "The blue pottery products are quite light weight. The surface shines but the shine is less glossy.",
+          "locator": "lines 51-53"
+        }
+      ]
+    },
+    "7ee1f502-fe1f-54f7-a160-b459b7337a60": {
+      "text": "The statement of case says the blue on the product is so dominant it is easily recognised, and cobalt-oxide blue is the key shade of its visual appeal.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The blue colour on the product is so dominant that it can be easily recognised on the naked eye.",
+          "locator": "lines 106-107"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The brilliance of blue created from the cobalt oxide is striking and is the key shade to create the visual appeal of these items.",
+          "locator": "lines 107-108"
+        }
+      ]
+    },
+    "7fc242b8-2bbe-5e20-9493-6a232906becb": {
+      "text": "The statement of case says the product perhaps owes its name to the prominent use of blue colour, and Outlook Traveller ties the name to the extensive use of cobalt blue dye.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Perhaps, the product owes its name from the use of blue colour prominently in the process of making of the product.",
+          "locator": "lines 105-106"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "The term \"blue pottery\" refers to the extensive use of cobalt blue dye to give the items a striking tint.",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "e05cdc7d-afe5-5c4a-b8da-6c23a7e8a104": {
+      "text": "Differential drying makes some parts shrink before others; the resulting stresses cause warping or cracking, especially at rims, handles and joins.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "594c97c9-d61b-551d-998e-755d4c8ed2b8": {
+      "text": "Potters avoid sudden draughts and fast cooling in this range.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "48723e93-e6b8-5f18-8a73-a83530381571": {
+      "text": "Potters choose red or black ware by managing the atmosphere, especially at the end of firing.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "7b429270-6ca8-511c-b25e-bcfe3c2686dd": {
+      "text": "Potters warm the ware slowly at first, or pre-dry it near the fire, until the residual water has gone.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "d5046b4b-62db-597e-917a-465fe3a9873e": {
+      "text": "Stored water stays noticeably cooler than the surroundings, most so in dry, breezy weather.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "99240f46-2050-5b65-95e2-9557b335f2bf": {
+      "text": "Tempered ware cracks less in drying and firing, and cooking pots tolerate heating and cooling better.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "a759e8e0-6f1c-5928-9140-cf27da65c6f2": {
+      "text": "The body can be thrown, coiled or moulded into vessels.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "2ec853fd-a31a-591e-b872-345e05752d24": {
+      "text": "The compacted surface is less permeable and more decorative.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "210ba4f9-bcd3-5541-b0c5-0e6f3252b987": {
+      "text": "The irreversible change marks the transition from dried clay to ceramic.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "f74770b4-1241-5669-9a32-1301b11ce229": {
+      "text": "The retained carbon (and reduced iron) forms a black core, recording the firing conditions.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "7f4e2a5e-12ba-5f5e-a351-9430af24f127": {
+      "text": "Unglazed water pots are most widely used in hot, dry northern Indian summers, and users say they cool less well during humid monsoon weather.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "8a9d86ab-39bb-5651-9605-1139cbd10440": {
+      "text": "A Kot Jewar artisan family told The Federal that a piece of blue pottery takes around 15 days to complete, whether a single plate or a batch of one hundred.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Creating a single piece of blue pottery takes around 15 days to complete, whether it's a single plate or a batch of one hundred.",
+          "locator": "line 17"
+        }
+      ]
+    },
+    "84a05e0e-363a-592b-9770-b4b26d14638e": {
+      "text": "A vase is made in four parts, a wheel-turned neck, two moulded hemispheres and a wheel-turned base, which are joined and smoothed over.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "A vase, for example, will be made up in four parts; a wheel-turned neck; two moulded hemispheres; and a wheel-turned base.",
+          "locator": "lines 130-132"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "All these four parts are joined together using the dough and the surface is smoothed.",
+          "locator": "lines 333-334"
+        }
+      ]
+    },
+    "60036253-ab41-5260-84d6-6ebbe2e34e11": {
+      "text": "After being dipped in the glaze, the pieces are set in the sun to dry, according to Ceramics Monthly and the CBSE manual.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The final products are dipped in this solution in a way that it gets an even coating. The product is finally dried in sun.",
+          "locator": "lines 416-418"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "After being dipped in the glaze, all pieces are set in the sun to dry.",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "165ca232-18ef-5571-85fc-083c7e2ecec3": {
+      "text": "After painting, the statement of case says, the piece is dipped into a homemade glaze of glass, borax and lead oxide made adhesive with boiled flour; it lists sindoor (red lead), suhaga (borax powder) and crushed glass.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "the unfired pieces are hand painted with oxide colours, dipped in clear glaze and fired once in wooden kilns.",
+          "locator": "lines 119-121"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Glaze -,Sindoor (red lead), Suhaga (Borax powder), Crushed glass.",
+          "locator": "lines 158-159"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The piece is then dipped into a homemade glaze of glass, borax and lead oxide which is made adhesive by the addition of boiled flour.",
+          "locator": "lines 139-140"
+        }
+      ]
+    },
+    "f1ca0c0f-cb9f-5ec0-b15c-42b12b4f41e6": {
+      "text": "Any holes the ash may have left are filled with a slurry of dough and water, and the piece is dried and sanded again.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The product is coated with, dough mixed with water to fill the pores and later the product is dried and rubbed with sandpaper again.",
+          "locator": "line 9"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "the dried pieces are smoothed with a slurry mixture of dough and water to fill any holes on the surface that may have been caused by the ash placed in the mold during drying.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "3ea8378f-f40a-537e-82d2-8e5910c3ec41": {
+      "text": "At one workshop the foot is thrown directly onto the dried, upturned form on a potter's wheel instead of being made in a plaster mould.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "Rather than making a foot with a plaster mold, the dried, plaster-cast form is placed upside down on a potter's wheel and the foot is thrown directly onto the form.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "36090219-0f81-5f08-a88d-e25bf0ebd4a8": {
+      "text": "At one workshop the raw materials are mixed with water and left overnight, then kneaded to a uniform consistency and rested 2-3 days before use.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "The raw materials are mixed with water and left overnight. The next day they are kneaded together into a uniform consistency and again left for 2-3 days before use.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "d6bd5eac-62bf-557f-a596-c1bcff65710e": {
+      "text": "Before painting, the piece is coated with a mixture of quartz powder, powdered glass, maida flour and water, then dried.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "the pieces are again coated by hand with a slip that is a mixture of quartz powder, powdered glass, and edible flour called maida.",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "It is then dried after being immersed in a solution of quartz powder, powdered glass, edible refined flour (maida), and water.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "a7d96aab-858b-5074-b0ab-2e5f334a7f04": {
+      "text": "Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs two firings.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Requires only one firing for baking and glazing unlike clay pottery where two firings are required.",
+          "locator": "lines 144-145"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "Jaipur potters do not bisque fire their wares",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "1f90e13e-eabc-5b4b-b272-3f7ec51e88e5": {
+      "text": "By wetting the edges, even dry pieces can be joined, and wetting the attachment area to leather hard prevents cracking between the parts.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "the attachment area is wet with water until it becomes leather hard to ease the transition from completely dry to wet dough and prevent cracking between the two parts",
+          "locator": "line 8"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "By wetting the edges, even the dry pieces can be joined.",
+          "locator": "lines 141-142"
+        }
+      ]
+    },
+    "6dbbd10d-3f3c-57dd-902a-dd367edad6b3": {
+      "text": "Ceramics Monthly reports that one Jaipur workshop fires its wood-fired kiln in oxidation for 8 hours to 1000°C.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "It is fired in oxidation for 8 hours to 1832°F (1000°C).",
+          "locator": "line 14"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "It is a wood-fired kiln with a small pit located right in front of the small opening where they throw the wood inside, with smaller stoke holes around the base.",
+          "locator": "line 14"
+        }
+      ]
+    },
+    "2e6b307b-1c1d-5912-8d95-43cff8b91f9a": {
+      "text": "D'Source describes the dough flattened with a flattening tool into a round roti-like shape about 1cm thick.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "A good amount of dough is flattened to a round roti like shape of approximate 1cm thickness with a flattening tool.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "3570113e-2a8a-5f14-8659-4999b80ed1ff": {
+      "text": "D'Source, Ceramics Monthly and the CBSE manual say the kiln is left to cool for 2-3 days before the products are taken out.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "Thereafter, the kiln is left for slow cooling for 2-3 days.",
+          "locator": "lines 431-432"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The kiln is left for cooling for 2-3 days and then products are taken out.",
+          "locator": "line 17"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "After cooling for 2-3 days, the kiln is unloaded and the pieces are sorted",
+          "locator": "line 14"
+        }
+      ]
+    },
+    "d4d26f09-ee70-5020-bd62-b3442457eff6": {
+      "text": "Firing takes 4-5 hours and is kept gradual, because changes in temperature might cause cracks in the products.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The firing takes place for 4-5 hours and the firing has to be controlled to be gradual because changes in temperature might cause cracks in products.",
+          "locator": "line 17"
+        }
+      ]
+    },
+    "e14320d4-a730-5e80-9002-f16c45592d3f": {
+      "text": "In certain regions diesel furnaces have replaced traditional wood or charcoal-fuelled kilns, and the new furnaces in use are diesel and gas powered.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The new furnaces being used are diesel and gas powered.",
+          "locator": "line 432"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "In certain regions, diesel furnaces have replaced traditional wood or charcoal-fueled kilns.",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "ae7df742-4a3f-5553-84a8-3bc1e146d159": {
+      "text": "Moulds are made from plaster of Paris in the desired shapes and, if maintained properly, can be used many times.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "Molds are made from Plaster of Paris (POP).",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The molds if maintained properly can be used for more numbers of times.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "f2426841-185c-5e3a-956a-2b709c372c29": {
+      "text": "On circular pieces a neat outline is drawn by placing the piece on a potter's wheel and touching the brush tip to it.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "If the product is circular shape then the outline is easy to give, product is just placed on potter's wheel and by touching the tip of brush to the product a neat line could be drawn.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "3170e2fc-d479-5274-a072-2d6c33f7240e": {
+      "text": "One Kot Jewar workshop names its tools regmaal (sandpaper), patti (iron blade), koochi (broom), chaak (potter's wheel) and bhatti (kiln).",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Other key instruments include Regmaal (sandpaper in 60, 100, and 180 grades), the Patti (iron blade/knife), Saancha (iron cutter), Koochi (broom), Chaak (potter's wheel), brushes, and the Bhatti (heating kiln).",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "f4cf5943-a414-51c7-98b4-63fc337c52c4": {
+      "text": "One artisan family bakes its pieces at 750 to 850 degrees Celsius for about five hours and opens the furnace only on the third day.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "It is then placed in the furnace and baked at 750 to 850 degrees Celsius.",
+          "locator": "line 45"
+        },
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "They are then fired for about five hours and left to cool the next day. The furnace is opened only on the third day,",
+          "locator": "line 46"
+        }
+      ]
+    },
+    "58c49cfa-ce54-5ba3-8331-b618ac7e586b": {
+      "text": "Pieces are fired at 800-850° C for six hours in a closed kiln fuelled with charcoal.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "they are frred at 800 - 8500 C for six hours in a closed kiln fuelled with charcoal.",
+          "locator": "lines 141-142"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "the object is baked in a kiln at 800-850° C for six hours.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "5a67d571-41a4-5bb2-b4ce-d6e382bfc826": {
+      "text": "Pieces are stacked in the kiln so they do not touch, the kiln is closed from the top, and the open centre lets heat from wood and charcoal circulate.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The kiln is closed from top and heating is done from below using wood and charcoal, and an even circulation of heat within the kiln is maintained by leaving the center core open for heat to move freely.",
+          "locator": "line 17"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The products are properly stacked inside so that it doesn't touch each other.",
+          "locator": "line 17"
+        }
+      ]
+    },
+    "06e99db1-da22-561e-b23a-904161153dd7": {
+      "text": "Products such as vases are given a base for stability, attached with some dough and sprinkled with water until leather hard.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "Products like vases are provided with base to give them stability. The base is attached to the product with some amount of dough and sprinkled with water to make it leather hard.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "db61a144-9d98-55c7-98f4-3d57c18c7d6a": {
+      "text": "The CBSE manual divides the process into twelve main steps, from making the dough and moulds through casting, finishing, painting and glazing to firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The whole process can be divided into following main steps; 1. Making of the Dough 2. Making of the Molds 3. Casting of the Products 4. Scrubbing 5. Finishing 6. Attaching the Base 7. Smoothening 8. Designing 9. Colour Making 10. Painting 11. Glazing 12. Firing",
+          "locator": "lines 297-309"
+        }
+      ]
+    },
+    "9f669c93-d173-59d0-8b8f-18f3ec07834a": {
+      "text": "The GI application form says production involves basically eleven steps, but the list it gives names nine, from preparation of dough to firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "basically eleven steps to name: Preparation of dough Glaze Making Bharan nikaalna (Fabrication of the wares) Pendi lagana (addition of the base)",
+          "locator": "lines 123-127"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Rezmaal ka kaam (finishing) Engobe/Asfaar lagana (application of white base color) Rangaai (painting design Bharana/bhatti ko jamana (loading of articles in the kiln) Pakana (Firing)",
+          "locator": "lines 128-132"
+        }
+      ]
+    },
+    "2f9e8ac5-2013-5662-ae28-b695bd7c0546": {
+      "text": "The School of Art head potter's notes describe pulverising and sieving the materials through wire gauze, then working them with water into a soft paste like bread dough.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Sufficient water is poured over it to produce a soft paste-like composition",
+          "locator": "lines 2215-2216"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "This composition is very similar to the kneaded flour prepared for making bread.",
+          "locator": "lines 2217-2218"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "pulverized, and reduced to a fine-grained powder by means of a wire gauze sieve.",
+          "locator": "lines 2214-2215"
+        }
+      ]
+    },
+    "5f9e5900-4551-546a-a366-70f59e4104fb": {
+      "text": "The design is first sketched in pencil on the surface, then outlined with cobalt oxide and filled in with other oxides by colour.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "The design is then applied onto the treated surface of the piece, rendered first in pencil and then with paint.",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "A sketch of the design is first done in pencil on the clay's surface, then outlined with cobalt oxide, and finally filled in with other oxides according to color.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "a254ed53-3ce1-51c9-b76f-792af498908f": {
+      "text": "The dough is rolled and flattened into a chapati about 4-5 millimetre thick and placed in a mould.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "It is then rolled and flattened into a 4-5 millimetre thick 'Chapatti' (pancake) and placed in moulds",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "a round shape like chapatti with an approximate thickness of 4-5 mm.",
+          "locator": "line 338"
+        }
+      ]
+    },
+    "cabbbe10-07fe-5e4a-bc47-e861b2994f9f": {
+      "text": "The dough-lined mould is packed with dry ash, or raakh, so that the dough takes the exact shape of the mould.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "They fill the inside of the mold with raakh or burnt wood ash to fit the chappati to the mold from the inside out",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The hollow empty spaces of the moulds are then packed with dry ashes.",
+          "locator": "line 2219"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The mold with dough in it is then filled with burnt wood dust and pressed gently so that dough takes the exact shape of the mold.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "89ee3b80-5a19-5900-9d7d-2024494d9424": {
+      "text": "The glaze is made by heating powdered glass, borax, zinc oxide, potassium nitrate and boric acid together until the mixture melts.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "A special glaze is prepared using different raw material like powdered glass, borax, zinc oxide, potassium nitrate, and boric acid.",
+          "locator": "line 15"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "A combination of powdered glass, borax, zinc oxide, potassium nitrate, and boric acid are mixed together and heated until the mixture melts.",
+          "locator": "line 12"
+        }
+      ]
+    },
+    "a0c80965-aa0c-5970-9500-2054f3ee658d": {
+      "text": "The head potter's notes and Impart make the final glaze by melting borax, sindhur or vermilion and glass, then powdering the cooled solid and mixing it with flour paste.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "It is then melted in a crucible and this melted liquid is Sheiwad to cool and solidify. The solid lump is then broken into fine grains and passed through a mill in order to reduce it to a fine powder.",
+          "locator": "lines 2240-2241"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "This glaze is prepared by melting borax, vermilion and glass at high temperatures. Once the solution has cooled and solidified, it is pulverised into a fine powder and mixed with a flour paste to form a thick glaze solution.",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Suhaga (borax) ... ... § seefs Sindhur (vermilion)",
+          "locator": "lines 2237-2238"
+        }
+      ]
+    },
+    "c1a4d501-9861-55f6-a01d-57fdfe66c814": {
+      "text": "The kiln is left to cool for about three days, avoiding rapid temperature changes that easily crack the ware.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The kiln is left to cool for three days, avoiding any rapid temperature change which so easily cracks the china.",
+          "locator": "lines 143-144"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "They are allowed to cool in the kiln for about three days, and are then removed, being ready for use.",
+          "locator": "lines 2244-2245"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "is then cooled for about three days before it is considered a finished product.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "716a3833-becc-58e8-ac90-d69a8b22a7ec": {
+      "text": "The melted glaze is cooled and ground into a fine powdered frit, which is mixed with maida and water to make the final glaze.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "After it cools, the resulting glass is again ground into a fine-powdered frit and mixed with maida and water to create the final glaze.",
+          "locator": "line 12"
+        },
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "Splinters are collected and then grounded. The grounded frit is mixed with water to form glaze",
+          "locator": "line 15"
+        }
+      ]
+    },
+    "a069a372-c2e4-5cb2-be06-e2ed97f20e13": {
+      "text": "The moulded piece dries for 1-2 days with the ash inside, after which the ash is brushed off with a small broom.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The product is left for drying for 1-2 days along with burnt wood dust in itself.",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "After it has dried completely, the excess raakh is brushed off using akoochi or small broom.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "edfe5ed5-5668-5aef-90c5-0d149a06e084": {
+      "text": "The rough edges of the dried piece are rubbed smooth on stone, and the piece is then rubbed with sandpaper to make its surface even.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "The rough edge of the product is smoothened by rubbing it on stone gently. After this, the product is rubbed with the sandpaper to remove grains and to make surface of product even.",
+          "locator": "line 9"
+        }
+      ]
+    },
+    "bf3c2a14-60e9-5d57-a67c-888ba22c1081": {
+      "text": "The statement of case lists nine major steps: dough preparation, glaze making, fabrication, adding the base, finishing, white engobe, painting, kiln loading and firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Rezmaal ka kaam (finishing), Engobe/Astaar lagana (application of white base color), Rangaai (painting design), Bharana/bhatti ko jamana (loading of articles in the kiln), Pakana (Firing).",
+          "locator": "lines 165-167"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The production of the blue pottery of Jaipur in Rajasthan involves basically major nine steps. These are Preparation of dough, Glaze making, Bharan nikaalna (Fabrication of the wares), Pendi lagana (addition of the base)",
+          "locator": "lines 163-165"
+        }
+      ]
+    },
+    "3fe08915-d921-5325-bcea-77632f137580": {
+      "text": "The statement of case says outlines are drawn in cobalt oxide with a squirrel-tail brush that painters make themselves from the tails of ground squirrels.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The outlines are drawn in cobalt oxide using a squirel-tail brush (little ground squirrels are frequently run over, and the painten collect the tails, from which they make their own brushed).",
+          "locator": "lines 134-136"
+        }
+      ]
+    },
+    "18d4aa26-bcc0-5872-8301-869bc327a03b": {
+      "text": "The traditional kiln resembles a dome whose door, also its chimney, sits at the apex in the middle of the dome.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "most closely resembling a geodesic dome, the door of the kiln is also its chimney and is located right at the apex in the middle of the dome.",
+          "locator": "line 14"
+        }
+      ]
+    },
+    "3d61759f-83f8-5bad-b476-f5bccc10d56f": {
+      "text": "A broken sherd shows a grey-black core between lighter surfaces.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "d5a0b889-da81-5e8f-8f1e-e4eeef86c6b7": {
+      "text": "After such firing a sherd placed in water stays hard instead of slaking back to mud.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "4fbe486b-605c-5c57-87b9-760c16214fe3": {
+      "text": "Air-rich firings give red-orange ware; smothered firings give grey to black ware.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "49c9d8b6-efcb-5948-86df-7d47c5162244": {
+      "text": "Archaeologists test sherds by soaking them: underfired fragments soften, while those fired higher stay hard.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "dffeb387-1708-5e8d-98de-ae480d4e2d87": {
+      "text": "Firing is brief or the fuel-rich fire is starved of air.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "6e79fcd3-d84a-5698-b881-2c62de782db7": {
+      "text": "Flakes blow off surfaces or whole pots burst early in the firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "450b4111-83ea-54a7-8168-615fb40a7606": {
+      "text": "Partly dried ware, firm but still slightly damp.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "018e152b-9243-50b1-9470-3a48582758b7": {
+      "text": "Sharp cracks open, often heard as pinging while the kiln cools.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c25ea86a-b0cf-5f1f-b7b7-26872806107e": {
+      "text": "Tempered bodies shrink less and are more open-textured.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "a73bddee-af9b-55e7-b41b-6e9098ac5fc4": {
+      "text": "The clay yields smoothly under the hands or on the wheel without cracking and keeps the new shape when released.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "56e7aa75-62d0-5759-96af-aee563feb1a6": {
+      "text": "The fire is brought up fast from the start.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "029c2f0b-e45a-5106-9d75-49ef68e1dfc0": {
+      "text": "The firing reaches temperatures above roughly 450–600 °C.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "972a9109-2d42-59fe-8080-e8c00bb6fa29": {
+      "text": "The outside of a filled pot stays slightly damp.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "533fc453-ed0a-5317-9090-41eaf83dfce8": {
+      "text": "The potter kneads a proportion of temper into the clay body.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "49f1e3a3-108b-55bc-8f64-8efa70881ac8": {
+      "text": "The potter opens the fire to air, or smothers it with fuel, dung or sawdust to cut off oxygen.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "87766a51-3e24-5b82-b3fc-e419caab4094": {
+      "text": "The potter rubs the leather-hard surface with a smooth pebble or bone.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "bd146fb2-f4d2-534f-92be-c0bbd77c4d52": {
+      "text": "The rubbed surface takes on a sheen that survives low firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "e32375f1-0915-5879-b321-5a4827c24a13": {
+      "text": "The temperature passes quickly through the region around 573 °C, on heating or especially on cooling.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "a2b4bb98-2557-51ca-a9d9-d384a0c7820c": {
+      "text": "The vessel is filled and kept in a shaded, airy place.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "f00fb976-29ea-5525-bfb9-5d7fd313bb55": {
+      "text": "The ware is dried, ideally slowly and evenly in shade, before firing.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "b9232e87-6c02-5a61-bc45-0dd0f33e6350": {
+      "text": "Vessels become visibly smaller and can distort if one side dries faster.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c32c158d-47aa-5e84-8ee8-bcd790512891": {
+      "text": "Water is worked into the clay and the mass is kneaded until uniform.",
+      "field": "PROCESS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "a994d92a-e09f-5499-9e33-56809cb8daf1": {
+      "text": "A solid turquoise ground is made by painting the surface not covered with designs with a mixture of copper oxide and gum.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "If the surface of the vessel not covered with designs should have a turquoise (fhzrozz) colour, it is painted with a preparation made of oxide of copper and gum.",
+          "locator": "lines 2232-2233"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "sometimes the entire surface may be treated with a mixture of copper oxide and gum to produce a solid turquoise colour",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "984c0242-7fc8-5ecd-b38a-67203e513576": {
+      "text": "At ambient pressure, alpha quartz changes abruptly to beta quartz at 573 °C.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d8a934e3-b7c5-50cb-baf3-838ae0cce90a",
+          "quote": "The transition from α-quartz to β-quartz occurs abruptly at 573 °C (1,063 °F; 846 K) at ambient pressure; the transition temperature is greater at higher pressures.",
+          "locator": "§ Crystal habit and structure"
+        }
+      ]
+    },
+    "38f34785-1262-5023-9af0-9c35995d63b5": {
+      "text": "Ceramics Monthly lists the Jaipur colours as copper for turquoise, chromium for green, cobalt for dark blue and black, iron for brown, cadmium for yellow and manganese for purple.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "The colors of Jaipur pottery are as follows: copper to create turquoise; chromium to create green; cobalt to create dark blue and black; iron to create brown; cadmium to create yellow; and manganese to create purple.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "a03bc847-412f-5e19-b380-85a43ab0ac0d": {
+      "text": "Copper oxide gives a light blue and chrome oxide a green, while the statement of case lists manganese for dark brown.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "cobalt oxide produces deep blue, copper oxide creates light blue, chrome oxide results in green",
+          "locator": "line 15"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Blue-Copper Oxide,Green-Chrome Oxide,Dark brown-Manganese.",
+          "locator": "line 162"
+        }
+      ]
+    },
+    "9ca5d20b-31d8-50a3-a0e4-c95d07fe4a91": {
+      "text": "Dehydroxylation of kaolinite commonly occurs between 400 and 700 °C.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "19c66e97-ad1c-58eb-a41c-9441764822f5",
+          "quote": "Dehydroxylation of kaolinite commonly occurs between 400 and 700°C",
+          "locator": "Introduction, paragraph 4"
+        }
+      ]
+    },
+    "7687cf86-9ccf-5fcc-9cd0-85f76c30a8dc": {
+      "text": "Kaolinite begins to lose its hydroxyl water at 550–600 °C, forming disordered metakaolin; hydroxyl loss continues up to 900 °C.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7fdeb9ad-7f2f-5481-9583-3976b3d15d39",
+          "quote": "Endothermic dehydration of kaolinite begins at 550–600 °C producing disordered metakaolin, but continuous hydroxyl loss is observed up to 900 °C (1,650 °F).",
+          "locator": "§ Metakaolin"
+        }
+      ]
+    },
+    "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18": {
+      "text": "On firing, the oxide of cobalt becomes deep blue, chromium turns green, cadmium gives bright yellow and iron oxide becomes red-brown.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The oxide of cobalt becomes a deep blue, that of chromium changes to green, cadmium produces a bright yellow and iron oxide becomes a red-brown.",
+          "locator": "lines 137-139"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "iron may be used for red, cadmium for yellow and chromium for green",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "3eed6f17-1060-5045-95e0-1ffc20774e3b": {
+      "text": "The CBSE manual says blue pottery is adorned with blue from cobalt oxide, green from copper oxide, and white.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "Blue pottery is adorned with blue colour derived from cobalt oxide, green derived from copper oxide and white",
+          "locator": "lines 171-172"
+        }
+      ]
+    },
+    "5e62c73c-6488-5f35-9397-a74f75c360a7": {
+      "text": "The V&A records that the green leaves on a Jaipur jar of about 1880 are painted in copper oxide against a turquoise copper ground.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7",
+          "quote": "Earthenware jar and cover, Jaipur, about 1880",
+          "locator": "line 9"
+        },
+        {
+          "sourceId": "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7",
+          "quote": "These with the green leaves are painted in green (copper oxide) and set against a turquoise (copper) ground.",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "37b8d58a-7a2d-5c8e-975c-8bc250a8bb04": {
+      "text": "The colouring oxides are mixed with edible gum, which acts as a binding agent, and crushed on stone before being brushed on.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "In order to create the underglaze colors, oxides are mixed with gum, which acts as a binding agent.",
+          "locator": "line 11"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "These oxides are combined with edible gum and crushed on the stone before being applied with a brush.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "76a21c5a-77c4-5196-9b36-89e6003c77c5": {
+      "text": "The glaze raw materials are heated to a high temperature, and borax reduces their melting point.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "These raw materials are heated at a high temperature; melting point is reduced by borax.",
+          "locator": "line 15"
+        }
+      ]
+    },
+    "a3012896-b216-542d-af9e-478ba32957d2": {
+      "text": "The statement of case says 80 per cent of the quartz is left after firing, and this maintains the form of the vessel.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "All the melts, but 80 per c€nt of the quartz is left, and this maintains the form of the vessel.",
+          "locator": "lines 142-143"
+        }
+      ]
+    },
+    "8b41b564-9be8-54dc-89fd-91daa78a2c7a": {
+      "text": "The statement of case says the design is filled in with other metal oxides, each of which is transformed into a bright colour by firing.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The design is filled in with other metal oxides, each of which is transformed into a bright colour by firing.",
+          "locator": "lines 136-137"
+        }
+      ]
+    },
+    "9fcdafe7-5da0-597f-b7cd-285a36ea9095": {
+      "text": "A drying puddle of fine mud curls and cracks into polygons as its surface dries before the layer below.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "f5dc6057-9972-5d4f-b90b-910757323bb8": {
+      "text": "A kernel of popcorn bursts when its internal moisture is heated faster than the vapour can escape through the hull.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "0ad30014-7e0c-567d-b794-76d14336ffbc": {
+      "text": "As water between particles evaporates, particles move closer until they touch; shrinkage then largely stops.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "7a6778e6-06c6-5706-b6d9-879f633986c0": {
+      "text": "At 573 °C quartz changes reversibly and suddenly between its alpha and beta forms with an abrupt volume change, straining the surrounding body.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "d7a62596-b5ea-5f51-ae0f-b4e4a171c043": {
+      "text": "Carbon burns only where oxygen reaches it, so the interior of a thick charcoal lump can stay black long after its surface glows.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "8a9cc95d-a573-5bcc-92b1-a136054a1a91": {
+      "text": "Carbon burns out from the surfaces inward and needs oxygen and time; where either is lacking, carbon remains in the core.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "cb78a956-5afc-50c6-8910-59ec3e0fbf0a": {
+      "text": "Coarse grains form a rigid skeleton that restrains shrinkage and leaves pore paths through which water vapour escapes, while grain boundaries can stop cracks from spreading.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "4ef9bdcd-0107-5406-b72a-5335f0f0d50c": {
+      "text": "Concrete mixes use sand and gravel so that the cement paste, which shrinks on setting, is held within a rigid aggregate framework.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "18419744-efaf-5da4-8474-a33e92f7efea": {
+      "text": "Dilatometer traces of quartz-bearing bodies show an abrupt step in length at the same temperature on both heating and cooling.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "8dc0edbe-a767-5dfc-aa3e-034dcf4fd895": {
+      "text": "Hydroxyls leave as water vapour and kaolinite's structure collapses irreversibly to disordered metakaolin, which cannot rehydrate into plastic clay.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "15f7e5c5-ddd4-5c72-872b-b15228f8afbd": {
+      "text": "In oxidising conditions iron forms red hematite (Fe2O3); in reducing conditions lower oxides such as magnetite or FeO form, grey to black.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "9e185486-5bf5-501d-908e-5d3a19207829": {
+      "text": "Iron compounds are red-brown when fully oxidised and darken to grey or black when oxygen is removed from them.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c55380a3-f2dd-5ff7-9c71-e338389468c3": {
+      "text": "Pressure and rubbing align fine platy particles parallel to the surface and compact it, making it smooth and reflective.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "a1ebb0cf-fe47-5208-addd-e23fbb775bc7": {
+      "text": "The human body cools by sweating because the change of water from liquid to vapour takes up heat from the skin.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "dca434a3-a5e4-5d88-8d75-55a815b67c00": {
+      "text": "Thermal analysis curves of kaolinite show a strong endothermic peak with mass loss in the range of roughly 450–600 °C.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "6fa4cd5d-96f3-5bce-ab13-ea8da0ae3848": {
+      "text": "Thin water films around the platy particles let them slide past one another while cohesive forces keep them together.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "fcf8ac0a-dde5-5150-a3f7-97289b780613": {
+      "text": "Two flat glass slides with a thin film of water between them slide easily over each other yet are hard to pull apart.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "bde4269c-091b-5c1a-a4a3-bab1192bfc05": {
+      "text": "Water seeping through the pores evaporates from the outer surface, absorbing latent heat and cooling the pot and its contents.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "f90a3953-bac7-5fe0-b5c0-3a53dd227c6b": {
+      "text": "Water turning to steam faster than it can escape through the pores builds pressure.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "20f22ef7-e455-5547-84f4-1e9dce5857e4": {
+      "text": "Because the dough lacks plasticity, it cannot be hard-pressed on the wheel to make large products, so many objects are made in plaster moulds.",
+      "field": "PHYSICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The dough used in blue pottery lacks plasticity due to which they can\"t be hard-pressed on wheel to make large products.",
+          "locator": "lines 322-323"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "Because of the low plasticity of the dough, many of the objects in Jaipur blue pottery are made in plaster molds, using press-molding techniques.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "81db30f6-803e-54a1-9741-f1201e29cbd0": {
+      "text": "Blue pottery suffered from lead in its body and glaze compositions and from water leakage due to high porosity, fragility and glaze blackening.",
+      "field": "PHYSICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d24b22c1-ea3a-5792-917b-64e14b2c105e",
+          "quote": "an ailing traditional blue pottery due to contents of lead in the body and glaze compositions",
+          "locator": "line 4"
+        },
+        {
+          "sourceId": "d24b22c1-ea3a-5792-917b-64e14b2c105e",
+          "quote": "Apart from the presence of lead in compositions, the blue pottery also suffered from defects like water leakage due to higher porosity, fragileness due to lower strength, glaze blackening etc.",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "d97aef30-8aca-509b-8644-4f9090697d0c": {
+      "text": "Once made, blue pottery items cannot be reworked, and the smallest mistake could lead a piece to crack up or turn black.",
+      "field": "PHYSICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The smallest mistake could lead to the piece either cracking up or tuming black.",
+          "locator": "lines 123-124"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Once made, the blue pottery items cannot b€ reworked.",
+          "locator": "lines 121-122"
+        }
+      ]
+    },
+    "f1c4cd81-cfec-5846-9410-586350b18024": {
+      "text": "The CBSE manual warns that products stuck to each other in the kiln risk turning black, so stacking is done with utmost care.",
+      "field": "PHYSICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "If products stick to each other there are possibilities of them turning black.",
+          "locator": "lines 423-424"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The stacking is done with utmost care so that no two products stick to each other",
+          "locator": "lines 421-422"
+        }
+      ]
+    },
+    "4ee62b1c-6113-5b82-a01c-38ed89ed4b48": {
+      "text": "The glaze coat must be even, since too thick a coat gives a matte finish and too thin a coat leaves the pores exposed.",
+      "field": "PHYSICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
+          "quote": "the coat of product should not be too thick or thin, and it should be evenly coated. Too thick will give matte finish and when it is too thin it will leave the pores exposed.",
+          "locator": "line 15"
+        }
+      ]
+    },
+    "8cd61a86-d0aa-5b14-9145-e275c2730258": {
+      "text": "A technological intervention eliminated lead, a toxic material and a proven health hazard in blue pottery.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
+          "quote": "The technological intervention has not only eliminated lead, a toxic material and a proven health hazard in blue pottery",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "948ff840-9669-58dc-b96e-e65067106042": {
+      "text": "Artisans were trained to turn out utility items such as crockery and tableware, which are finding increasing acceptance in domestic and foreign markets.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
+          "quote": "train the artisans to turn out utility items like crockery and tableware that are finding increasing acceptance in the domestic and foreign market",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "d17e84b4-ee39-57d4-8a0a-3a968d0a6bde": {
+      "text": "At one Jaipur family workshop the dough is roughly 1 part each of gum, rock salt and fuller's earth to 7 parts glass and 40 parts quartz.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "The other ingredients are quartz, glass, rock salt, and gum.",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "The ratios are roughly 1 part each of gum, salt, and clay (Fullers Earth, which is usually bentonite, kaolinite, montmorillonite, and attapulgite): 7 parts glass: 40 parts quartz.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "e03f8fc0-f3dd-5726-a7b8-8e141266378a": {
+      "text": "Its range includes lamp shades, crockery, jewellery boxes, serving trays, flower vases and bowls.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "5fc96c92-d45c-56b1-884b-9386f3dc5215",
+          "quote": "The objects of blue pottery are lamp sheds, crockery, Jewelry boxes, serving trays, flower vases, and bowls etc",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "9143a326-07cf-5831-9c8b-452dc7dffcac": {
+      "text": "Jaipur's hand-made blue pottery was once an ailing traditional craft, partly because of the lead in its body and glaze compositions.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
+          "quote": "enabling an ailing traditional blue pottery due to contents of lead in the body and glaze compositions to find new life",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "cdf7a5b7-cf89-5d6d-9fa6-98cdcbaaae05": {
+      "text": "One Jaipur potter calls the prepared body dough rather than a clay body, because clay ingredients make up only one part of the recipe.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "Doraya refers to preparing the materials as making dough, rather than making a clay body, because the ingredients in a typical clay body constitute only one part of the recipe.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "a6a3e0ed-33b3-51f0-8dd7-f4f8463aeb5d": {
+      "text": "One artisan family told Urvashi Dev Rawal that its glaze is a mixture of sindoor, borax and glass powder, melted at 1200 degrees Celsius, cooled in water and ground fine.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "The final step is to glaze the artefact using a mixture of sindoor, borax and glass powder. This mixture is melted in the furnace at 1200 degrees Celsius, then cooled in water and ground into a fine powder.",
+          "locator": "line 44"
+        }
+      ]
+    },
+    "a8f17a52-289c-5fca-a1bb-2f94731b534e": {
+      "text": "The Federal reports that firing relies on locally sourced, seasoned khezadi wood, with charcoal among the other essential materials.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "The firing process relies on locally sourced, seasoned Khezadi wood, while other essential ingredients include charcoal, water, borax powder, zinc oxide, potassium nitrate, and boric acid-each contributing to its unique texture.",
+          "locator": "line 16"
+        }
+      ]
+    },
+    "81ae4418-c799-50d7-941c-4a52df89abe2": {
+      "text": "The Jaipur Museum Handbook gave clay and felspar, obtained in Jaipur State, as the principal ingredients of the pottery.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The clay and felspar, which are the principal ingredients in its manufacture, are, however, obtained in the State",
+          "locator": "lines 2155-2156"
+        }
+      ]
+    },
+    "943280a2-234a-5595-9aec-b2ea1aefa81d": {
+      "text": "The Journal of Indian Art describes Jaipur ware as fine white pottery with a thick semi-translucent glaze, the same as Ancient Egypt's Ushabti figures.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "It is fine white pottery with a thick semi-translucent glaze, and (as was pointed out some years ago, we think by Sir George Birdwood) it is really the same as that of the well-known Ushabti figures of Ancient Egypt.",
+          "locator": "lines 2176-2178"
+        }
+      ]
+    },
+    "a78353ef-7508-5aec-8f27-ca57cb8e7058": {
+      "text": "The V&A records that Jaipur School of Art pieces, made of feldspar and starch, could not be thrown on a wheel and were raised by hand or moulded.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "42e799cf-07b2-5acf-b092-d5d30657291c",
+          "quote": "As the pieces were made of a mixture of feldspar and starch they could not be thrown on a wheel but were either raised by hand or in a mould.",
+          "locator": "line 13"
+        },
+        {
+          "sourceId": "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7",
+          "quote": "As the pieces were made of a mixture of feldspar and starch they could not be thrown on a wheel but were either raised by hand or shaped in a mould.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "fd9035ea-bd0b-576a-8fb9-dd6885bba1ed": {
+      "text": "The dough is made from ground quartz, glass (kaanch), katira gond, multani mitti (fuller's earth) and saaji (soda bicarbonate).",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Saaji (soda bicarbonate), Multan mitti (Fuller's earth), Kaatira gond (natural resin)",
+          "locator": "lines 157-158"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "The base mixture consists of ground quartz stone, Kaanch (glass), Katira Gond (edible gum), Multani Mitti (Fuller's Earth), Saaji (soda bicarbonate), and Maida (flour), which is used for coating and occasionally as a substitute for Fuller's Earth.",
+          "locator": "line 13"
+        }
+      ]
+    },
+    "aa1baa13-c49b-5a82-9528-13c9f7b0ea41": {
+      "text": "The head potter's notes list locally obtained quartz stone, kach (glass), sajjt (borax), katira (gum) and Multani matt, Multan clay or fuller's earth, as the materials of Jaipur pottery.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Multani matt (Multan clay, or fuller's earth)",
+          "locator": "line 2210"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Stone (quartz locally obtained)",
+          "locator": "line 2206"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Kach (glass) es ia sk oa TE ... I} seer Sajjt (borax) fis ae er Katira (gum)",
+          "locator": "lines 2207-2209"
+        }
+      ]
+    },
+    "fda1ffa2-f34d-5604-aec0-90471001efa1": {
+      "text": "The lead-free craft found new life and extended markets in countries outside India.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
+          "quote": "to find new life and extended markets in the countries outside India",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "8182bd0b-c9bb-51b3-a72c-eb2b3287f2b9": {
+      "text": "The same change made the body stronger, eco-friendly and export-worthy, and free from water leakage and glaze blackening.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
+          "quote": "made the body five times stronger, eco-friendly, export-worthy and free from other defects of water leakage and glaze blackening",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "a04fc858-aa72-5896-bb4f-9648672e68a2": {
+      "text": "Yellow was made from lead melted with pewter and then mixed with sandstone from Karauli.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "yellow - obtained by mixing lead and pewter, and yellow sandstone",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Yellow.-From lead. The lead is melted and mixed with vamg (pewter) to reduce it.",
+          "locator": "line 2262"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "then mixed with sandstone from Karauli and gives the required yellow colour.",
+          "locator": "line 2263"
+        }
+      ]
+    },
+    "a5f47c9b-d95c-54e5-95b2-ade0d6618202": {
+      "text": "A clay whose minerals include kaolinite.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "67ed62a8-31c9-588c-a375-c416d82e02b9": {
+      "text": "A water pot fired at low temperature without glaze.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "7fcbdb5f-38f2-5187-a91c-c1049992bb39": {
+      "text": "Clay minerals occur as extremely small, flat, sheet-like particles with large surface area.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c8194b96-8c5d-594a-8b65-46cdf8e2589f": {
+      "text": "Clays and organic tempers contain plant and humic material.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "6e4c2444-3a9e-5102-9658-257793ccb26d": {
+      "text": "Kaolinite's layered structure contains hydroxyl groups — 'chemically combined water' distinct from pore water.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "e7289197-4440-5251-8742-10ea6f5a8604": {
+      "text": "Local clay cleaned of stones and roots, sometimes blended, ready to be worked.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c769be8d-480a-5de9-ab07-a59b58b22980": {
+      "text": "Low firing leaves the body porous with connected pores.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "d17fc894-d059-580b-9576-86f5f086af1d": {
+      "text": "Most clays and sand tempers contain quartz.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "9cb6d05c-3230-5cbf-bd5b-d1ee598cfeba": {
+      "text": "Most terracotta clays contain several percent iron compounds.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "ffde28e6-3bcd-545f-a889-8d2d282abd05": {
+      "text": "Non-plastic materials such as sand, crushed fired pottery (grog) or chopped plant matter added to the clay.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "1c7d8db1-ec71-54df-988d-4d7c674b69f3": {
+      "text": "Temper particles are coarse and do not shrink with the clay.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "6786c00e-ce4f-52f6-be07-f8afb9ec3050": {
+      "text": "The iron occurs as oxides and hydroxides dispersed through the clay.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "3901e413-2832-5e5a-8b02-0951d8ce9c4a": {
+      "text": "The water added to make the clay plastic occupies the spaces between particles.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "c0ddeefd-9108-5202-8053-9d8d64c8d7cd": {
+      "text": "Vessels just formed, still containing their water of plasticity.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "44dc903c-8e93-5c37-a5e8-d0ed3572c18e": {
+      "text": "Ware appearing dry still holds some residual moisture.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "ad5fe481-7e5b-5c9f-85c2-294b45b56695": {
+      "text": "A Kot Jewar potter told Urvashi Dev Rawal that Kot Jewar was once a hub of blue pottery, and that at other centres like Jaipur, Mahla and Nevta the units shut down with time.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "Prajapati says Kot Jewar was once a hub of Blue Pottery. There were other centres like Jaipur, Mahla, and Nevta but with time the units shut down.",
+          "locator": "line 29"
+        }
+      ]
+    },
+    "4f8cf274-cd52-5f03-b5d0-80285fa00811": {
+      "text": "Besides Jaipur, the pottery is practised in the villages of Neota and Kotjewar and among the Kumhar, Muslim, Natt, Rajput and Regar communities.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "Although Jaipur has been the prominent center, other areas where this style of pottery is practiced include the villages of Neota and Kotjewar near Jaipur and in the communities of Kumhar, Muslim, Natt, Rajput, and Regar.",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "58828d4d-39f2-5d10-854b-a68dbe491c1b": {
+      "text": "Bulandshahr's district administration, describing its district in Uttar Pradesh, lists kitchenware work in Khurja and says Khurja is recognised for ceramic work.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "120bdc72-6da6-500b-a77c-5f089909f7f1",
+          "quote": "Khurja is recognized for ceramic work.",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "120bdc72-6da6-500b-a77c-5f089909f7f1",
+          "quote": "Currently Bulandshahr is a district of the state Uttar Pradesh",
+          "locator": "line 3"
+        },
+        {
+          "sourceId": "120bdc72-6da6-500b-a77c-5f089909f7f1",
+          "quote": "Yarning , fabricing work in Jahangirabad , work of the kitchenware in Khurja",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "6d7c8cec-2f77-58ab-a4c8-20d247948593": {
+      "text": "Kot Jewar village lies about 40 km from Jaipur, and The Federal reports that blue pottery has become the lifeblood of its community.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "from Kot Jewar to Jaipur, a distance of about 40 km.",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "In the village of Kot Jewar, 40 km from Jaipur, the ancient art of blue pottery has become the lifeblood of the community.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "ad8188e8-82c1-5fc0-954d-e46ea0c84f32": {
+      "text": "The Blue Pottery in Jaipur produces mostly functional wares, painted in Persian designs with colourful raw oxides.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "bb0b4687-09e3-5161-91fb-cca76b7a8d9a",
+          "quote": "The pottery produces mostly functional wares, elaborately painted in very Persian designs with colorful raw oxides",
+          "locator": "para 1"
+        }
+      ]
+    },
+    "2f5b7610-13df-5edb-a168-5af615056b63": {
+      "text": "The CBSE manual says the blue pottery cluster in Jaipur includes the Neota, Mehla, Mohana and KotJewar area.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "In Jaipur the cluster of Blue Pottery includes Neota, Mehla, Mohana and KotJewar area.",
+          "locator": "lines 508-509"
+        }
+      ]
+    },
+    "20242bb7-4055-5499-925e-6c7b888004a8": {
+      "text": "The GI documents say blue pottery is practised in many villages of Jaipur district, and the statement of case names families in Jaipur and nearby villages such as Nevta, Muhana, Mahalan and Kotjewar.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Blue pottery is practiced in many villages in the Jaipur district.",
+          "locator": "lines 94-95"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Many families in Jaipur and nearby villages like Sanganeq nevta, Muhana, Mahalan and Kotjewar are actively involved in producing these art works.",
+          "locator": "lines 102-104"
+        }
+      ]
+    },
+    "d65012c4-5374-5cb3-b28d-5999bd3588a2": {
+      "text": "The GI registration of Blue Pottery of Jaipur covers the geographical area of Rajasthan, in class 21 for handicraft goods.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Class | 21 | | Goods | Handicraft | | Geographical Area | Rajasthan |",
+          "locator": "lines 8-10"
+        }
+      ]
+    },
+    "f0fe6eb9-c308-56dc-961c-ce36aa0e45f7": {
+      "text": "Purple for the pottery was obtained from a stone called saind found in Bharatpur district of present-day Rajasthan.",
+      "field": "GEOLOGY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "purple - obtained from a stone known as saind found in Bharatpur district in present-day Rajasthan",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Purple (Bazjnz).-This colour is obtained from Biana in the Bharatpur State from a stone called Saznd.",
+          "locator": "lines 2264-2265"
+        }
+      ]
+    },
+    "b0e4c964-016b-59d0-ad08-e476ab5f5888": {
+      "text": "The Jaipur Museum Handbook of 1895 recorded that the cobalt and copper colouring the pottery were found near Bhagore, on the Raja of Khetri's estate.",
+      "field": "GEOLOGY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "the cobalt and copper, with which it is coloured, are also found near Bhagore, on the estate of the Raja of Khetri, a Jaipur noble.",
+          "locator": "lines 2156-2157"
+        },
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The following description is condensed from the Handbook of the Jaipur Museum, which was published in 1895",
+          "locator": "lines 2151-2152"
+        }
+      ]
+    },
+    "d38e5fa9-b6fb-564f-8a8e-cc6d07af8e7a": {
+      "text": "The Journal of Indian Art says the green came from an oxide of copper found with the cobalt in the same mines.",
+      "field": "GEOLOGY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The characteristic blue colour is derived from Syepoorite or Jeypoorite, an oxide of cobalt, and the green from an oxide of copper which is associated with it in the same mines.",
+          "locator": "lines 2158-2160"
+        }
+      ]
+    },
+    "3f7ae37f-4dda-5857-90b2-16727b7eafb5": {
+      "text": "The blue colour derives from jeypoorite and seypoorite, forms of cobalt oxide originally mined in the principality of Khetri in present-day Rajasthan.",
+      "field": "GEOLOGY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "Blue.-Obtained from cobalt from Khetri (Jaipur State).",
+          "locator": "line 2260"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "The distinct blue colour is derived from jeypoorite and seypoorite, forms of cobalt oxides that were originally mined in the principality of Khetri (in present-day Rajasthan).",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "1d225cd3-f048-583b-b61d-6c9f3a613261": {
+      "text": "In Kot Jewar, blue pottery pieces dry in the abundant sunlight on the rooftops and courtyards of artists' homes.",
+      "field": "CLIMATE",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "where these blue creations claim space on rooftops and courtyards of artists' homes, absorbing the abundant sunlight as part of their careful drying process.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "a5174681-9816-5ff8-9c2a-0dbc6ccfe154": {
+      "text": "The Federal reports that production halts during the monsoon because the traditional technique relies on sun-drying, and the CBSE manual lists dependency on the sun for drying among the industry's problems.",
+      "field": "CLIMATE",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "Some other problems faced by the blue pottery industry are:",
+          "locator": "line 485"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "7. Dependency on sun for drying.",
+          "locator": "line 493"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Production halts during the monsoon, as the traditional technique relies on sun-drying, making work impossible during the rainy season.",
+          "locator": "line 18"
+        }
+      ]
+    },
+    "460a469b-05a8-5de2-9012-b97bc619fa87": {
+      "text": "The GI application says the quartz composition of the ceramic is well suited to the hot and dry climate of the area.",
+      "field": "CLIMATE",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "The quartz composition of the ceramic is well suited to the hot and dry climate of the area.",
+          "locator": "lines 139-140"
+        }
+      ]
+    },
+    "1646a778-1f50-5985-a81a-6a1141b03917": {
+      "text": "A training school set up in 1963, named Sawai Ram Singh Shilp Kala Mandir, had Kripal Singh Shekhawat as its first director to train people in blue pottery.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The school established in 1963 was named Sawai Ram Singh Shilp Kala Mandir and Shri Kripal Singh Shekhawat,a renowned artist of Rajasthan was made the first director of the school to train people in blue pottery.",
+          "locator": "lines 165-168"
+        }
+      ]
+    },
+    "1e9406c3-2a54-56dc-9f83-074b97a1bf19": {
+      "text": "Blue glaze on pottery is an imported technique first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Mongol artisans fused Chinese glazing methods with Persian decorative motifs",
+          "locator": "line 3"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The use of blue glaze on pottery made from Multani mitti, or Fuller's earth, is an imported technique, first developed by enterprising Mongol artisans who combined Chinese glazing technology with Persian decorative arts.",
+          "locator": "lines 48-50"
+        }
+      ]
+    },
+    "1a65cef5-a4e2-5339-b4cf-82d13938afba": {
+      "text": "Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art and says he referred to Albert Hall Museum artefacts and cenotaph tiles around Jaipur to re-establish the tradition.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Kirpal Singh Shekhawat, principal of the Jaipur School of Art, referred to artefacts in the Albert Hall Museum, Jaipur, as well as the decorative tiles that clad cenotaphs around Jaipur, to re-establish the region's blue glaze pottery tradition.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "04e3409d-4cad-51d9-b8bb-f1fc405cce86": {
+      "text": "Impart says Jaipur blue glaze pottery emerged in the nineteenth century, with designs developed from Delhi and Khurja workshops of the Sultanate period.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Emerging in the nineteenth century, the designs found on blue glaze pottery in Jaipur were developed based on ceramics from the workshops of Delhi and Khurja (in present-day Uttar Pradesh) that were established during the Sultanate period.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "75a15eb0-97b5-555f-988c-4804d7e92a86": {
+      "text": "Impart says Ram Singh II, ruler of Jaipur, introduced blue glaze pottery to Jaipur from Delhi and Khurja.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Introduced in Jaipur from Delhi and Khurja by the ruler of Jaipur, Ram Singh II",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "abb2dee0-d782-5da5-a2ee-47c6c0010ce3": {
+      "text": "In its infancy the blue glaze technique was used to make tiles to decorate mosques, tombs and palaces in Central Asia.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "During its infancy, it was used to make tiles to decorate mosques, tombs and palaces in Central Asia.",
+          "locator": "lines 52-53"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "at first it was used to make tiles to decorate mosques, tombs, and palaces in Central Asia.",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "e7894867-de2f-554c-bc6a-aa691112b3fc": {
+      "text": "In the 1950s and after, Kamaladevi Chattopadhyay assigned Kripal Singh Shekhawat to research and develop the technique; Impart says the revival they led had support from Maharani Gayatri Devi.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "During the post-Independence era of the 1950s and beyond, the pottery tradition was again revived, with success this time, by two women.",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Successful attempts to revive the blue pottery industry were led by the social reformer Kamaladevi Chattopadhyay and artist Kirpal Singh Shekhawat, with support from Maharani Gayatri Devi.",
+          "locator": "line 8"
+        },
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "The social reformer and freedom fighter Ms.Kamaladevi Chattopadhyay assigned the task of researching and developing this pottery technique to a prominent artist, Mr. Kripal Singh Shekhawat.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "00b50992-17f7-55bb-8abc-888ea3ae6aa3": {
+      "text": "Jaipur's rulers were partial to blue-glazed ware, and marble halls in Rambagh Palace have fountains lined with blue tiles as centrepieces.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "There are, however, numerous evidences still extant in the architecture of Jaipur to show that the early rulers of Jaipur had a great liking for porcelain tiles.",
+          "locator": "lines 2194-2195"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The rulers of Jaipur were exceptionally partial to blue-glazed ware, and many marble halls in Rambagh Palace has as its centre piece a bubbling fountain lined with ravishing blue tiles.",
+          "locator": "lines 57-59"
+        }
+      ]
+    },
+    "688b2e74-fee2-5c91-af35-d6e472482083": {
+      "text": "Khushboo Bharti writes that the Maharani Gayatri Devi girls' school was the first educational institute to support teaching Jaipur pottery techniques, with a proper studio and kiln.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "MGD girls' school was the first educational institute to support the teaching of the Jaipur pottery techniques by creating a proper pottery studio with a kiln.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "967edcd7-f101-5b25-bc38-911efae38d97": {
+      "text": "Kripal Singh Shekhawat of Rajasthan, a craftsman credited with reviving blue pottery, was conferred the Padma Shri in 1974 in the field of art.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "Kripal Singh Shekhawat, a renowned craftsman who revived Blue Pottery and was conferred with the Padma Shri in 1974.",
+          "locator": "line 13"
+        },
+        {
+          "sourceId": "4c55f5de-7e2a-540f-888d-23e8393379eb",
+          "quote": "Shri Kirpal Singh Shekhawat RAJ PS24 Art",
+          "locator": "line 1383"
+        }
+      ]
+    },
+    "e67ffd9c-ecb9-550f-95ca-5ca1a9a14c88": {
+      "text": "Maharaja Sawai Ram Singh II set up a school of art at Jaipur in 1866, and blue glaze pottery thrived primarily under its aegis.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "the School of Art was established in 1866 at Jaipur",
+          "locator": "lines 104-105"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Sawai Ram Singh tr (1835-1880) set up a school of art in 1866",
+          "locator": "lines 72-73"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Introduced in Jaipur from Delhi and Khurja by the ruler of Jaipur, Ram Singh II, blue glaze pottery thrived primarily under the aegis of the Jaipur School of Art, founded in 1866.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "ded33f4d-1c41-545a-a7eb-ede7bd0d0baa": {
+      "text": "Pickle jars called martabans, named after the Burmese fort through which they were imported, were copied first in Delhi and later at Jaipur.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7",
+          "quote": "Pickle jars or martabans, as they were locally known, owing to the fort on the coast of Burma through which they were imported into India, were first copied in Delhi and later at Jaipur, where they were decorated in response to European taste.",
+          "locator": "line 13"
+        }
+      ]
+    },
+    "21261e46-5c2b-568f-ac3d-fd9a3aee5f65": {
+      "text": "The CBSE manual says blue pottery had almost vanished by the time of independence and the art school was closed down in 1954.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The family gradually lost its hold and the art of blue pottery almost vanished by the time of independence. In 1954 the art school was closed down.",
+          "locator": "lines 158-161"
+        }
+      ]
+    },
+    "02e6c630-e916-57f0-a159-8050b75406e1": {
+      "text": "The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar's gifts, including blue pottery made in Khurja, but the art developed only under Sawai Ram Singh I.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The blue pottery travelled from Mughal courts to Rajasthan in 1562 when the Mughal ruler Akbar sent some gift items including vases of Mughal art or blue pottery made in khurja but the art could be developed only in the times of Sawai Ram Singh I",
+          "locator": "lines 133-137"
+        }
+      ]
+    },
+    "4e95a305-9e72-5ed3-8ce5-d45d7fe5b425": {
+      "text": "The GI application says Man Singh I was the first to bring the art of blue and white to Jaipur, after his dealings with the Mughals and campaigns in Afghanistan.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Man Singh I was the first to bring the art of blue and white to Jaipur subsequent to his interactions with the Mughals and through his campaigns in Afghanistan.",
+          "locator": "lines 100-102"
+        }
+      ]
+    },
+    "e3fcc5fa-0907-592b-ba29-a6a38931b205": {
+      "text": "The GI application says that as royal patronage declined, artisans turned to more mundane and utility products to capture middle-class customers.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Slowly with the decline in the royal patronage, the artisans resorted to more mundane and utility products, trying to capture the middle class",
+          "locator": "lines 75-77"
+        }
+      ]
+    },
+    "9183dbc7-a7f5-5e4f-b3aa-564749bcd857": {
+      "text": "The GI application says that when the Government of India suddenly closed the School of Art in 1957, Maharani Gayatri Devi of Jaipur gave the craft a third dose of life.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "In 1957, when the School that had started in 1866 was suddenly closed by the Government of India, it took a Maharani- Gayatri Devi of Jaipur- to inject a third dose of life",
+          "locator": "lines 118-121"
+        }
+      ]
+    },
+    "45d24335-75e7-5e3d-ad9b-c0f698c675c4": {
+      "text": "The GI application says the Mughals first wanted the tiles for mosques resembling Persia's, while the Jaipur Maharajas revived the craft for architectural extravagance.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "When the technique arrived in the country, the purpose was religious as the Mughals wanted tiles to be made for the mosques, resembling those of Persia.",
+          "locator": "lines 66-69"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "But it's revival in Jaipur, by the Maharajas, was with a purpose of achieving architectural extravagance",
+          "locator": "lines 69-71"
+        }
+      ]
+    },
+    "baab2cc0-586e-5391-8ac2-8a354df84f1c": {
+      "text": "The Jaipur Museum Handbook stated that pottery of any value was not made in Jaipur until the School of Art opened in 1866.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "It was not until the opening of the School of Art in 1866 that pottery of any value was made in Jaipur",
+          "locator": "line 2153"
+        }
+      ]
+    },
+    "b9849d54-7c26-57dc-aa44-08175a279834": {
+      "text": "The School of Art head potter's notes describe moulds made of clay and baked before use, with the moulded contents emptied onto a slab and dried in the sun.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The moulds are made of clay and are baked before use. The soft contents of the mould are emptied on to a slab and dried in the sun.",
+          "locator": "lines 2219-2220"
+        }
+      ]
+    },
+    "3da710ec-d268-573b-a1e0-a5bc2beddc26": {
+      "text": "The School of Art head potter's notes say a Delhi potter was the first to make pottery at the School, followed by a family of potters from Biana in Bharatpur State.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "A Delhi potter was the first to manufacture pottery at the School of Art. After him came a family of potters from Biana in the Bharatpur State, whose direct descendants still carry on the manufacture and the work of instruction at the institution.",
+          "locator": "lines 2199-2201"
+        }
+      ]
+    },
+    "9e9a6286-3edf-5043-ac29-4c232121819f": {
+      "text": "The V&A says the Jaipur School of Art produced pottery in the late 19th century after a pupil of Bhola, chief artist of Delhi fritware, introduced the technique.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "42e799cf-07b2-5acf-b092-d5d30657291c",
+          "quote": "The school, in Jaipur, produced pottery in the late 19th century after one of the pupils of Bhola, who was a chief artist of Delhi fritware, introduced the technique.",
+          "locator": "line 5"
+        },
+        {
+          "sourceId": "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7",
+          "quote": "The school in Jaipur, Rajasthan, produced pottery in the late 19th century after one of the pupils of Bhola, who was a chief artist of Delhi fritware, introduced the technique.",
+          "locator": "line 5"
+        }
+      ]
+    },
+    "71341e8b-4313-5fa4-b500-9ce49d0a0757": {
+      "text": "The blue glaze technique grew beyond an architectural accessory to Kashmiri potters, reached the plains of Delhi and went to Jaipur in the 17th century.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "From there, the technique traveled to the plains of Delhi",
+          "locator": "lines 56-57"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "Gradually the blue glaze technique grew beyond an architectural accessory to Kashmiri potters.",
+          "locator": "lines 55-56"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "it was later introduced in Delhi and moved to Jaipur artisans in the 17th century.",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "It travelled from Delhi to Jaipur in the 17th century.",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "78ca2cb4-a44e-572f-880c-3eaea4b9d599": {
+      "text": "The blue glaze technique travelled to India in the 14th century, with early Muslim rulers and Turkish conquests.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "The magnificent technique of blue pottery, Turko-Persian in origin, reached East India with Turkish conquests in the 14th century",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "This technique traveled south to India with early Muslim potentates in the 14th century.",
+          "locator": "lines 50-51"
+        }
+      ]
+    },
+    "ac36d1cd-8453-5a72-8d75-a4e3688151cd": {
+      "text": "The statement of case and the CBSE manual trace Jaipur's blue pottery to two brothers from Achnera near Agra, whom the CBSE manual names Churaman and Kaluram, adding that Churaman headed the School's blue pottery section in 1866.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "In 1866 Maharaja Sawai Ram Singh II established his school of arts and industries in Kishanpol Bazar and Churaman was made the head of the bluepottery section.",
+          "locator": "lines 153-155"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "When the ruler saw the two brothers Churaman and Kaluram managed to bring down the royal kites almost every time",
+          "locator": "lines 144-146"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "watched as his kite masters were engaged in battle with two brothers from Achnera (near Agra.) who were to father the turquoise blue pottery of Jaipur.",
+          "locator": "lines 77-78"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "Thus their family migrated from Achnera and settled down in the Ganga Meharon ki Gali within the four walls of the pink city.",
+          "locator": "lines 149-150"
+        }
+      ]
+    },
+    "7ab95b71-1f05-5e62-89fc-222ace965b75": {
+      "text": "The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The Art of blue pottery cnme to Jaipur from Persia and Afghanistan via Mughal Courts.",
+          "locator": "lines 47-48"
+        }
+      ]
+    },
+    "3dc25347-b15c-585a-8337-28b7b9b3ec7c": {
+      "text": "The statement of case says the craft received a much needed boost in the 1960's when the artist Kripal Singh Shekhawat entered the field.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The craft received a much needed boost in the 1960's as intemationally renowned artist Kripal Singh Shekhawat entered the freld of Blue Pottery and raised the bar.",
+          "locator": "lines 95-97"
+        }
+      ]
+    },
+    "f2227754-7e34-599f-bfec-48536b99aa7e": {
+      "text": "The statement of case says the craft was practised by one family who guarded its secrets, leading to lower standards and a gradual dying out.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "the craft was practiced by one family who guarded its secrets so closely and refused to share their trade secrets with their fellow craftsmen so there was an eventual lowering of standards and a gradual dying out of the craft",
+          "locator": "lines 87-89"
+        }
+      ]
+    },
+    "dfff289f-1faa-5fcd-a16e-a1fa3d5320a1": {
+      "text": "Under the School of Art's director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Under the institute's director, Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "0e9c0f5b-cff6-5f93-9a71-0b36bcc87d05": {
+      "text": "Under the reign of Sawai Ram Singh II, local artisans were sent to Delhi to be trained in the craft.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "Jaipur ruler Maharaja Sawai Ram Singh II was a great patron of the arts.",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "He sent artisans to Delhi to learn from the masters there.",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
+          "quote": "under the reign of Sawai Ram Singh, local artisans were sent to Delhi to be trained in this Indian craft",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "9fdf11e0-1280-5401-89b9-3a4b4bd54d77": {
+      "text": "Years of waning patronage and the advent of modern technologies forced blue glaze pottery into neglect and decline.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "However, years of waning patronage and the advent of modern technologies forced the art into neglect and decline.",
+          "locator": "line 8"
+        }
+      ]
+    },
+    "bbc44919-15da-5296-9218-4c1985308404": {
+      "text": "A legend in the GI application tells that a potter named Churamani beat the Maharaja's kite master with a kite string coated in glass dust from his pottery.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "There is a story/legend which tells of how Maharaja",
+          "locator": "line 108"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Maharaja's kite master was defeated by a potter called Churamani, who had coated his kite string with glass dust of his blue green pottery.",
+          "locator": "lines 111-114"
+        }
+      ]
+    },
+    "7d5bad57-1e9e-5f6b-8375-5da8c32a3d75": {
+      "text": "Blue pottery was once believed to have let Mughal kings detect poisoned food, a change in the glaze colour showing the food was tampered with.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Mughal kings used blue pottery to check their food. If the colour of the glaze changed, it conveyed that the food had been tampered with, or poisoned.",
+          "locator": "line 4"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "The craft, which flourished under Mughal patronage, was once believed to serve a more utilitarian purpose-detecting poisoned food.",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "e2ca7af9-f33e-56c2-b2c7-2b1b772f853b": {
+      "text": "It is largely believed that, because they were not popularised, the original blue pottery techniques were lost.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "01f9fe0f-8087-57f1-948c-3336d887d3f2",
+          "quote": "Yet even during its revival, production techniques remained closely guarded secrets, and it is largely believed that because they were not popularized, the original blue pottery techniques were lost.",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "092b24c1-efa5-574b-86f0-bd3242af5d2a": {
+      "text": "One Jaipur pottery family's story says two forefathers cut the Maharaja's kite and, being potters from Iran or Iraq, made pottery to appease him.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "One day, two of his family members came to Jaipur and were flying a kite. They ended up crossing and cutting the Maharaja's kite. The Maharaja discovered that they were potters from Iran/Iraq and they ended up making pottery for the Maharaja to appease him after ruining his kite.",
+          "locator": "line 3"
+        }
+      ]
+    },
+    "e7fcdbb7-9077-558b-be3a-dca726d23d49": {
+      "text": "The GI application says Man Singh I's introduction of blue and white to Jaipur was possibly temporary.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "through his campaigns in Afghanistan. This was possibly temporary.",
+          "locator": "lines 102-103"
+        }
+      ]
+    },
+    "484d9e0a-7212-5d89-8c9d-3b3f51bd6fb7": {
+      "text": "When and where a particular tempering recipe was first used in a region is not established without dated archaeological and analytical evidence.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": []
+    },
+    "aa70fb8c-582b-58ed-8ce4-f6115ed639ba": {
+      "text": "A 2016 conference paper reports that, as an unorganised sector, blue pottery manufacturing had no statistical data on the number employed or accident rates.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "fba57c75-776c-5dd0-b7b5-3523938d9ddc",
+          "quote": "Blue pottery manufacturing is one of the famous art in India, very old profession employing many people. As an unorganized sector, no statistical data are available to date such as the number of people employed, accident rates, and other problems.",
+          "locator": "lines 26-28"
+        },
+        {
+          "sourceId": "fba57c75-776c-5dd0-b7b5-3523938d9ddc",
+          "quote": "Budapest, Hungary - August 22 - 23, 2016",
+          "locator": "line 2"
+        }
+      ]
+    },
+    "975cc0ac-2d5e-5487-a08c-7d60626a32eb": {
+      "text": "A logo for Blue Pottery of Jaipur was filed separately as GI application 540 by the Development Commissioner (Handicraft) on 28 December 2015.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "93c951af-e24f-582a-a463-fc3e7abebee4",
+          "quote": "| Date of Filing | 28-12-2015 |",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "93c951af-e24f-582a-a463-fc3e7abebee4",
+          "quote": "| Application Number | 540 | | Geographical Indications | Blue Pottery of Jaipur (Logo) | | Status | Registered | | Applicant Name | Development Commissioner (Handicraft) |",
+          "locator": "lines 2-5"
+        }
+      ]
+    },
+    "3c970169-e38f-5ef2-9c53-9826e5ce29c5": {
+      "text": "Blue Pottery of Jaipur was filed for registration as geographical indication application 66 by the Development Commissioner (Handicrafts) on 14 August 2006.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Date of Filing | 14-08-2006 |",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Application Number | 66 | | Geographical Indications | Blue Pottery of Jaipur | | Status | Registered | | Applicant Name | Development Commissioner (Handicrafts) |",
+          "locator": "lines 2-5"
+        },
+        {
+          "sourceId": "5e7e4766-45f0-5c56-97dc-b04379df2d8b",
+          "quote": "74 66 Blue Pottery of Jaipur Handicraft Rajasthan",
+          "locator": "line 90"
+        }
+      ]
+    },
+    "5d109368-c1fa-5424-a0bc-a7db0f3963a2": {
+      "text": "CSIR reports that CGCRI transferred its high-strength eco-friendly blue pottery glaze technology to artisans in several clusters around Jaipur.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "62816e42-1652-5d78-9e49-28e747722d86",
+          "quote": "This lead high strength eco-friendly blue pottery glaze and the technology was transferred to the artisans in several clusters around Jaipur through series of T&D programs as well as implementation at units' level by CGCRI.",
+          "locator": "line 4"
+        }
+      ]
+    },
+    "3088930e-b41c-586d-97b4-9a8c2b20f90c": {
+      "text": "Impart says Jaipur's blue glaze pottery received a GI tag in 2008, while workshops making similar wares have cropped up elsewhere, such as Chinhat near Lucknow.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Jaipur's blue glaze pottery received a Geographical Indication (GI) tag in 2008, and while the industry remains protected in Jaipur, several other workshops producing similar wares have cropped up in regions such as Chinhat near Lucknow in present-day Uttar Pradesh.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "3cb324eb-8bc5-51f2-838f-f6e810bd87ba": {
+      "text": "NABARD says Jaipur's blue pottery was registered under GI in 2006 with its support, and that it registered artisans as authorised users.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c1e2f5a5-3c96-5adc-91d1-973402be9bee",
+          "quote": "it was registered under GI in 2006 with support from NABARD. The organisation also took the initiative to register artisans/producers of this community as authorized users.",
+          "locator": "line 6"
+        }
+      ]
+    },
+    "abc40ab1-45b4-51c4-ba8f-5911cdc54a88": {
+      "text": "One artisan family says its manufacturing ratio is 50:50, so only half of the items remain fit for sale after firing.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "The manufacturing ratio is 50:50, meaning that only half of the items remain fit for sale after being baked in the furnace.",
+          "locator": "line 47"
+        }
+      ]
+    },
+    "7582ae29-4cc2-5bd6-808a-5abeff261a33": {
+      "text": "The Federal reports that the craft has a high damage ratio of 30-40%, and any breakage after firing means starting again.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "any post-firing breakage means starting from scratch.",
+          "locator": "line 18"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "the craft comes with challenges, including a high damage ratio of 30-40%.",
+          "locator": "line 18"
+        }
+      ]
+    },
+    "6af3bfda-6c8e-58f6-8b87-f6d868ff8975": {
+      "text": "The GI application says artisans are forced to keep low rates because the pottery competes with cheap factory-made look-alikes.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "And since they stand competition from the factory made cheap look-alikes, the artisans are forced to keep low rates.",
+          "locator": "lines 158-160"
+        }
+      ]
+    },
+    "b1f98ee4-49ea-59a8-8507-30369c240c88": {
+      "text": "The GI registry's record of application 66 lists 160 authorised users of the Blue Pottery of Jaipur geographical indication.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Sl.No. | Authorized User No | Authorized User Name | Authorized User Address | Status |",
+          "locator": "line 19"
+        },
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| 160 | AU/21933/GI/66/160 |",
+          "locator": "line 180"
+        }
+      ]
+    },
+    "db7e1c02-f814-5669-bc61-e09b559793c8": {
+      "text": "The Jaipur School of Art catalogue for 1905 priced its pottery from four annas for a small menu-holder to five and a half rupees for a twenty-inch vase.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The Jaipur School of Art Catalogue for 1905 contains five plates of illustrations of no fewer than eighty-seven separate specimens of pottery varying in price from a small menu-holder at four annas to a vase twenty inches high at five and a half rupees.",
+          "locator": "lines 2181-2183"
+        }
+      ]
+    },
+    "6d75a5f4-4c41-568c-98bc-3b60f5957088": {
+      "text": "The logo was registered with certificate number 293 on 29 April 2017, after publication in Geographical Indications Journal 93, and its record gives validity up to 27 December 2025.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "93c951af-e24f-582a-a463-fc3e7abebee4",
+          "quote": "| Registration Valid Upto | 27-12-2025 |",
+          "locator": "line 16"
+        },
+        {
+          "sourceId": "93c951af-e24f-582a-a463-fc3e7abebee4",
+          "quote": "| Journal Number | 93 | | Availability Date | 30-11-2016 | | Certificate Number | 293 | | Certificate Date | 29-04-2017 |",
+          "locator": "lines 12-15"
+        }
+      ]
+    },
+    "f073c953-1eeb-5bfb-b66a-b7ba518e81e0": {
+      "text": "The logo's statement of case says producers in other areas and other countries sell similar goods as Blue Pottery of Jaipur to earn its premium price.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The producers of other area and even producers of other countries are making the similar typ€ print and selling in the name of Blue pottery of Jaipur for deriving premium price associated with it",
+          "locator": "lines 195-197"
+        }
+      ]
+    },
+    "79981bb5-7fbf-57ba-80ee-07d855705668": {
+      "text": "The registry issued certificate number 74 on 10 July 2008, after the application appeared in Geographical Indications Journal Supp 1, available from 24 March 2008.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Journal Number | Supp 1 | | Availability Date | 24-03-2008 | | Certificate Number | 74 | | Certificate Date | 10-07-2008 |",
+          "locator": "lines 12-15"
+        }
+      ]
+    },
+    "560e887d-e409-59db-a4e1-2e67d45d9c3b": {
+      "text": "The registry record lists Blue Pottery of Jaipur with the status Registered and gives the registration as valid up to 13 August 2026.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Geographical Indications | Blue Pottery of Jaipur | | Status | Registered |",
+          "locator": "lines 3-4"
+        },
+        {
+          "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
+          "quote": "| Registration Valid Upto | 13-08-2026 |",
+          "locator": "line 16"
+        }
+      ]
+    },
+    "f0159f9d-84cf-5cfa-b3f3-abcccafa189d": {
+      "text": "Urvashi Dev Rawal's feature reports that blue pottery is historically linked to Jaipur and got the geographical indication tag in 2006.",
+      "field": "ECONOMICS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "it is historically linked to Jaipur and even got the Geographical Indication or GI tag in 2006.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "98183211-0b27-55f7-ac82-c8be819be4c2": {
+      "text": "Flower patterns and geometric designs, both common in the Islamic arts from which Jaipur pottery evolved, are common motifs, but animals such as elephants and peacocks also recur.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
+          "quote": "Many of the common motifs in Jaipur pottery are flower patterns or geometric designs-both are commonly seen in the Islamic arts from which Jaipur pottery evolved, but animals such as elephants and peacocks are also recurring images.",
+          "locator": "line 11"
+        }
+      ]
+    },
+    "2ac1c746-383a-50be-8e61-776c063313bc": {
+      "text": "The GI application says most items are domestic kitchenware such as cups, plates, flower vases and tea pots, with small items such as door knobs and tiles, and artisans have started making buttons and costume jewellery.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "The artisans have started making even buttons and costume jewellery",
+          "locator": "lines 87-89"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Also small items such as table top accessories, door knobs, pen stands, paper weights, tiles, incense stick stands, candle stands, bathroom fittings",
+          "locator": "lines 83-86"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Most of the items comprise of domestic kitchenware such as cups, plates, flower vases, tea pots, urns, tea coasters, napkin holders, bread holder.",
+          "locator": "lines 81-83"
+        }
+      ]
+    },
+    "45442d48-9e10-5eab-846e-9a47b97cf0a5": {
+      "text": "The GI application says traditional motifs such as tessellating jaali, all-over motifs and stylised floral designs reflect the pottery's Persian origins.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "The traditional motifs like tessellating type ot iaali, all over motifs and the stylized floral designs reflect their Persian origins.",
+          "locator": "lines 55-57"
+        },
+        {
+          "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
+          "quote": "The traditional motifs like tessellating type ofjaali, all over the motifs and the stylized floral designs reflect socio-cultural history",
+          "locator": "lines 115-116"
+        }
+      ]
+    },
+    "431c9719-f50a-52a7-9f54-74e008085b08": {
+      "text": "The Journal of Indian Art judged Jaipur ware practically the same as Delhi pottery but in some respects an improvement upon it.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "It has already been stated that the Jaipur ware is practically the same as that of Delhi; but it is, in some respects, an improvement upon it.",
+          "locator": "lines 2175-2176"
+        }
+      ]
+    },
+    "f876284e-e9cf-5c27-a809-87b366412572": {
+      "text": "The Mughals' chini-khanas, which housed their collections of Chinese and Persian pottery, provided inspiration for the artisans.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "Their assorted chini-khanas that housed their collections of Chinese and Persian pottery provided inspiration for the artisans.",
+          "locator": "line 7"
+        },
+        {
+          "sourceId": "7bf77ba1-f697-52ab-b0af-a3a598628b96",
+          "quote": "The impressive collections of the wealthy Mughals served as a reference point for the revival of the art.",
+          "locator": "line 7"
+        }
+      ]
+    },
+    "cb901633-509a-5f93-bcc6-72fc4dde796c": {
+      "text": "The head potter's notes describe the designs on Jaipur pottery as usually conventional and mythological.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f",
+          "quote": "The designs - are usually conventional and mythological.",
+          "locator": "lines 2231-2232"
+        }
+      ]
+    },
+    "2854d270-8c89-58b0-b2a3-fa6b20744864": {
+      "text": "A 2003 CGCRI paper reports that its intervention eliminated lead, a toxic material and proven health hazard, from blue pottery and made the body five times stronger.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d24b22c1-ea3a-5792-917b-64e14b2c105e",
+          "quote": "The technological intervention has not only eliminated lead, a toxic material and a proven health hazard in blue pottery, but made the body five times stronger, eco-friendly, export-worthy and free from other defects of water leakage and glaze blackening.",
+          "locator": "line 4"
+        },
+        {
+          "sourceId": "d24b22c1-ea3a-5792-917b-64e14b2c105e",
+          "quote": "Subramanian, R B V (2003) CGCRI gives new life to Jaipur blue pottery - a success story",
+          "locator": "line 1"
+        }
+      ]
+    },
+    "f700b2d7-d9c5-55a9-9a87-9e20ebecf4a1": {
+      "text": "A significant share of blue pottery workers work in poor postures with a high risk of musculoskeletal disorders, a main reason for absenteeism and leaving the profession.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "fba57c75-776c-5dd0-b7b5-3523938d9ddc",
+          "quote": "A significant population of the workers are working in poor postures which have high risk of Musculoskeletal disorders (MSDs) and is one of the main reason for absenteeism and leaving the profession of blue pottery manufacturing.",
+          "locator": "lines 18-20"
+        }
+      ]
+    },
+    "cfbadfcd-6a75-5268-9f2d-997234d28fc6": {
+      "text": "In a body-part discomfort survey of 30 male blue pottery workers, every worker reported discomfort in the lower back and knee.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "fba57c75-776c-5dd0-b7b5-3523938d9ddc",
+          "quote": "It was found that 100 % of workers experienced the discomfort in the lower back and knee.",
+          "locator": "line 44"
+        },
+        {
+          "sourceId": "fba57c75-776c-5dd0-b7b5-3523938d9ddc",
+          "quote": "For this assessment 30 male workers are selected using convenient sampling.",
+          "locator": "line 40"
+        }
+      ]
+    },
+    "be5ebab9-3ac2-5f36-aa68-59c6d894d4ed": {
+      "text": "The Federal reports that lead was traditionally used in the blue pottery glaze, but that modern techniques have shifted towards lead-free coatings.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Traditionally, lead was used in the glaze, but modern techniques have shifted towards lead-free coatings",
+          "locator": "line 16"
+        }
+      ]
+    },
+    "2bf03c92-4898-536a-bd1a-232959ea9f9c": {
+      "text": "The GI application says blue pottery does not crack much and is impervious, so it is found very suitable and hygienic for daily use.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Since it does not crack much and is impervious, it is found very suitable and hygienic for daily use.",
+          "locator": "lines 146-147"
+        }
+      ]
+    },
+    "e7d0bd48-ddd4-594e-a4a5-efe4f761ea68": {
+      "text": "The Rough Guide to India, quoted by The Federal, warns that Jaipur blue pottery should not be used for hot food as its glazes are unstable and potentially toxic.",
+      "field": "HEALTH",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "a word of caution comes from author Dave Abram in 'The Rough Guide to India,'",
+          "locator": "line 20"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "None of it-despite what some shop owners claim-should be used for hot food, as the glazes are unstable and potentially toxic.",
+          "locator": "line 20"
+        }
+      ]
+    }
+  },
+  "sources": {
+    "f66e94f6-93e5-54fe-9188-224db8c7e797": {
+      "title": "Application Details: Blue Pottery of Jaipur, Application Number 66",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, Intellectual Property India",
+      "year": null,
+      "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/66",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "56a6e5aa-d015-5404-97bc-941e42c2d528": {
+      "title": "Form GI-1: application for registration of the geographical indication Blue Pottery of Jaipur",
+      "authors": [],
+      "publisher": "Development Commissioner (Handicrafts), Ministry of Textiles, Government of India",
+      "year": null,
+      "url": "https://www.origin-gi.com/wp-content/uploads/2017/01/64-blue-pottery-of-jaipur.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "2bb413d0-a4f9-53da-aedc-f2dd895833f2": {
+      "title": "Statement of Case for Blue Pottery of Jaipur in Rajasthan",
+      "authors": [],
+      "publisher": "Development Commissioner (Handicraft), Government of India, filed with the Geographical Indications Registry",
+      "year": 2015,
+      "url": "https://ipindiaservices.gov.in/GI_DOC/540/540%20-%20Statement%20of%20Case%20-%2028-12-2015.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "7bf77ba1-f697-52ab-b0af-a3a598628b96": {
+      "title": "Blue Glaze Pottery",
+      "authors": [],
+      "publisher": "Impart Encyclopedia of Art (MAP Academy)",
+      "year": 2023,
+      "url": "https://imp-art.org/articles/blue-glaze-pottery/",
+      "kind": "ENCYCLOPEDIA",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "de919e6e-71fe-524f-a621-6db14064e95f": {
+      "title": "Blue Pottery",
+      "authors": [
+        "Preeti Nautiyal",
+        "Hinna Raisinghani",
+        "Neha Kapila",
+        "Veenu Bhati"
+      ],
+      "publisher": "Central Board of Secondary Education",
+      "year": null,
+      "url": "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY8.pdf",
+      "kind": "BOOK",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "01f9fe0f-8087-57f1-948c-3336d887d3f2": {
+      "title": "Contributions of Women in the Development of Jaipur Blue Pottery",
+      "authors": [
+        "Khushboo Bharti"
+      ],
+      "publisher": "Studio Potter",
+      "year": null,
+      "url": "https://studiopotter.org/contributions-women-development-jaipur-blue-pottery",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "67e15501-ddd4-5675-9dba-51a71b2b42de": {
+      "title": "On a bullock cart to the world: How this Jaipur man set up a successful Blue Pottery business",
+      "authors": [
+        "Urvashi Dev Rawal"
+      ],
+      "publisher": "30 Stades",
+      "year": 2023,
+      "url": "https://30stades.com/enterprise/how-jaipur-man-ramnarayan-prajapati-set-up-successful-blue-pottery-business-global-exports",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "14f63731-c804-5342-b62f-f1af9c50c5bd": {
+      "title": "Jaipur Blue Pottery: The No Clay Pottery Mughals Popularised",
+      "authors": [
+        "Sakshi Tickoo"
+      ],
+      "publisher": "Outlook Traveller",
+      "year": 2023,
+      "url": "https://www.outlooktraveller.com/experiences/heritage/jaipur-blue-pottery-a-story-of-no-clay-pottery",
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "97d8b909-75ca-514c-b32b-334a24b23b26": {
+      "title": "Clay Culture: Jaipur Blue Pottery",
+      "authors": [
+        "Maggie Connolly"
+      ],
+      "publisher": "Ceramics Monthly, Ceramic Arts Network",
+      "year": null,
+      "url": "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/Clay-Culture-Jaipur-Blue-Pottery-202409",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5e7e4766-45f0-5c56-97dc-b04379df2d8b": {
+      "title": "Registration details of Geographical Indications",
+      "authors": [],
+      "publisher": "IP India",
+      "year": null,
+      "url": "https://www.ipindia.gov.in/storage/uploads/docs-operator/aa9ef4c8-ae0e-4717-9181-52b6a9479b82.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "c1e2f5a5-3c96-5adc-91d1-973402be9bee": {
+      "title": "Blue Pottery of Jaipur",
+      "authors": [],
+      "publisher": "National Bank for Agriculture and Rural Development (NABARD)",
+      "year": null,
+      "url": "https://www.nabard.org/GI/blue-pottery-of-jaipur.aspx",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "3c99ad66-9656-5d35-b21e-f6f059edbb19": {
+      "title": "Blue Pottery Heritage: The Persian technique that India made its own",
+      "authors": [
+        "Veidehi Gite"
+      ],
+      "publisher": "The Federal",
+      "year": 2025,
+      "url": "https://thefederal.com/category/the-eighth-column/the-persian-pottery-technique-that-india-made-its-own-174809",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "3ed99ad9-2d8f-5646-9ab0-8b0ec148881f": {
+      "title": "Jaipur Pottery; Notes on Jaipur Pottery",
+      "authors": [],
+      "publisher": "The Journal of Indian Art, W. Griggs & Sons",
+      "year": 1916,
+      "url": "https://archive.org/download/sim_journal-of-indian-art-and-industries_1916-10_17_129-136/sim_journal-of-indian-art-and-industries_1916-10_17_129-136_djvu.txt",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "42e799cf-07b2-5acf-b092-d5d30657291c": {
+      "title": "Jar (IS.3-1964)",
+      "authors": [],
+      "publisher": "Victoria and Albert Museum",
+      "year": null,
+      "url": "https://collections.vam.ac.uk/item/O79143/jar-unknown",
+      "kind": "OTHER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "d13de1ef-8f5e-5db9-b3d0-2b3b01a8fea7": {
+      "title": "Jar (IS.4-1964)",
+      "authors": [],
+      "publisher": "Victoria and Albert Museum",
+      "year": null,
+      "url": "https://collections.vam.ac.uk/item/O79144/jar-unknown",
+      "kind": "OTHER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "4c55f5de-7e2a-540f-888d-23e8393379eb": {
+      "title": "Padma Awards Directory (1954-2017): Year-Wise List",
+      "authors": [],
+      "publisher": "Ministry of Home Affairs (Public Section), Government of India",
+      "year": null,
+      "url": "https://www.mha.gov.in/sites/default/files/2023-01/Year_Wise_main_25042017.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "93c951af-e24f-582a-a463-fc3e7abebee4": {
+      "title": "Application Details: Blue Pottery of Jaipur (Logo), Application Number 540",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, Intellectual Property India",
+      "year": null,
+      "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/540",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "c0950d13-13b9-59af-bea4-f833f3b40834": {
+      "title": "Blue Pottery - Jaipur, Rajasthan: Making Process",
+      "authors": [
+        "Bibhudutta Baral"
+      ],
+      "publisher": "D'Source, IDC School of Design, IIT Bombay",
+      "year": null,
+      "url": "https://www.dsource.in/resource/blue-pottery-jaipur-rajasthan-0/making-process",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "d24b22c1-ea3a-5792-917b-64e14b2c105e": {
+      "title": "CGCRI gives new life to Jaipur blue pottery - a success story",
+      "authors": [
+        "Kedar Nath Maiti",
+        "R M Savsani",
+        "R B V Subramanian"
+      ],
+      "publisher": "Transactions of the Indian Ceramic Society",
+      "year": 2003,
+      "url": "https://cgcri.csircentral.net/939/",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "fba57c75-776c-5dd0-b7b5-3523938d9ddc": {
+      "title": "Design of Blue Pottery Working Table for Indian Population Using Taguchi Approach",
+      "authors": [
+        "Awadhesh Kumar",
+        "Monica Sharma",
+        "Govind Sharan Dangayach",
+        "Anand Kumar K"
+      ],
+      "publisher": "Proceedings of the 2nd World Congress on Mechanical, Chemical, and Material Engineering (MCM'16)",
+      "year": 2016,
+      "url": "https://www.avestia.com/MCM2016_Proceedings/files/paper/ICMIE/111.pdf",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "62816e42-1652-5d78-9e49-28e747722d86": {
+      "title": "Pottery and Low cost Earthen Wares",
+      "authors": [],
+      "publisher": "CSIR Technology Portal, Council of Scientific and Industrial Research",
+      "year": null,
+      "url": "https://techindiacsir.anusandhan.net/online/pottery-and-low-cost-earthen-wares-T-1279-tech.htm",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "47d596aa-d832-5c4a-8e93-2eb2aca51722": {
+      "title": "Geographical Indications Journal No. 68: Nizamabad Black Pottery, G.I. Application No. 459",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, Government of India",
+      "year": 2015,
+      "url": "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%2FIPOJournal%2F1_74_1%2Fgi-journal-68.pdf",
+      "kind": "GI_JOURNAL",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "caa6c22b-46ba-5908-846f-6f07f1c7b6c8": {
+      "title": "Etched Black Pottery from Azamgarh, Nizamabad, India: Chitra Balasubramaniam explores the pottery traditions of Bidri work",
+      "authors": [
+        "Chitra Balasubramaniam"
+      ],
+      "publisher": "Ceramics Technical (on The Free Library)",
+      "year": 2014,
+      "url": "https://www.thefreelibrary.com/Etched+Black+Pottery+from+Azamgarh,+Nizamabad,+India%3A+Chitra...-a0372884209",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "4419aae3-df56-5276-a31f-1f7b085f8d64": {
+      "title": "Clay Doll Making Industry in Ghurni, West Bengal: Revisiting the Status during Covid Period",
+      "authors": [
+        "Sampriti Sanyal",
+        "Samhita Chaudhuri"
+      ],
+      "publisher": "BKGC Scholars, Bijoy Krishna Girls' College, Howrah",
+      "year": 2023,
+      "url": "https://bkgc.in/ejournal/paper_list/vol4_isu1_p49_56.pdf",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "e4724372-7f70-5754-9dc1-95d5bd43c8c0": {
+      "title": "Ghurni",
+      "authors": [],
+      "publisher": "Wikipedia",
+      "year": null,
+      "url": "https://en.wikipedia.org/wiki/Ghurni",
+      "kind": "ENCYCLOPEDIA",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "68ab03b5-f372-5db5-b578-eccd8d8b7cf9": {
+      "title": "Socio-Economic Study of the Clay Doll Making Ghurni Artisan Community in West Bengal",
+      "authors": [
+        "Sangita Das"
+      ],
+      "publisher": "New Literaria (Adrija Press)",
+      "year": 2026,
+      "url": "https://newliteraria.com/articles/v09i1/v09i1-17.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5edb5b5c-c33a-5d28-8a45-ecbf4062c66a": {
+      "title": "Socio Economic Status of Rural Population an Income Level Analysis: A Case Study of Krishnanagar in Nadia District, West Bengal",
+      "authors": [
+        "Pinki Hira"
+      ],
+      "publisher": "Research Review International Journal of Multidisciplinary",
+      "year": 2018,
+      "url": "https://zenodo.org/records/1403830/files/786-790_RRIJM180308142.pdf",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "810da2c4-f2ef-5c58-833a-69efbf6b2397": {
+      "title": "Rye, O. S. Pottery Technology: Principles and Reconstruction. Taraxacum, 1981.",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "BOOK",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "a20c556d-f794-546b-ae2a-d26d63b4f188": {
+      "title": "DCH Science Behind Craft programme — draft knowledge unit pending artisan and expert validation",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "7e383240-29ad-55f3-ab8b-e2aff8fb830f": {
+      "title": "Rice, P. M. Pottery Analysis: A Sourcebook. University of Chicago Press.",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "BOOK",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "d8a934e3-b7c5-50cb-baf3-838ae0cce90a": {
+      "title": "Quartz",
+      "authors": [
+        "Wikipedia contributors"
+      ],
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/w/index.php?title=Quartz&oldid=1383182792",
+      "kind": "ENCYCLOPEDIA",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "19c66e97-ad1c-58eb-a41c-9441764822f5": {
+      "title": "Comprehensive Examination of Dehydroxylation of Kaolinite, Disordered Kaolinite, and Dickite: Experimental Studies and Density Functional Theory",
+      "authors": [
+        "Mohammadreza Izadifar",
+        "Peter Thissen",
+        "Annett Steudel",
+        "Reinhard Kleeberg",
+        "Stephan Kaufhold",
+        "Jonas Kaltenbach",
+        "Rainer Schuhmann",
+        "Frank Dehn",
+        "Katja Emmerich"
+      ],
+      "publisher": "Clays and Clay Minerals, Vol. 68, Issue 4, pp. 319-333, Cambridge University Press",
+      "year": 2020,
+      "url": "https://www.cambridge.org/core/journals/clays-and-clay-minerals/article/comprehensive-examination-of-dehydroxylation-of-kaolinite-disordered-kaolinite-and-dickite-experimental-studies-and-density-functional-theory/9F667C379036AB2F76DAC9B237B49CDF",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "7fdeb9ad-7f2f-5481-9583-3976b3d15d39": {
+      "title": "Kaolinite",
+      "authors": [
+        "Wikipedia contributors"
+      ],
+      "publisher": "Wikimedia Foundation",
+      "year": 2026,
+      "url": "https://en.wikipedia.org/w/index.php?title=Kaolinite&oldid=1383311141",
+      "kind": "ENCYCLOPEDIA",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "a5c30efe-a0e2-519d-9ddd-8318d4aefe30": {
+      "title": "General observation",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "fd73f81e-bed2-5a21-9439-7b876c93edbe": {
+      "title": "General physics analogy",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "f6d8297f-9960-588a-9118-55064575a223": {
+      "title": "Rhodes, D. Clay and Glazes for the Potter. Chilton.",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "BOOK",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5416431e-e553-5162-8708-de14a7847e06": {
+      "title": "General chemistry",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "2860e0ad-e877-537c-8f24-0f19456b1503": {
+      "title": "General construction knowledge",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "f2c8b4e4-b9a8-5085-93c6-5168964d5502": {
+      "title": "General physiology",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": null,
+      "kind": "OTHER",
+      "reliability": "D",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "b2428fe2-3d0b-5713-b6c5-89e3249d4be5": {
+      "title": "CGCRI gives new life to Jaipur blue pottery - a success story",
+      "authors": [
+        "Maiti, Kedar Nath",
+        "Savsani, R M",
+        "Subramanian, R B V"
+      ],
+      "publisher": "Indian Ceramic Society",
+      "year": 2003,
+      "url": "https://core.ac.uk/works/67084176",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5fc96c92-d45c-56b1-884b-9386f3dc5215": {
+      "title": "BLUE POTTERY OF JAIPUR",
+      "authors": [
+        "Dr Anjali Pandey"
+      ],
+      "publisher": null,
+      "year": 2019,
+      "url": "https://doi.org/10.5281/zenodo.2631401",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "120bdc72-6da6-500b-a77c-5f089909f7f1": {
+      "title": "History",
+      "authors": [],
+      "publisher": "District Administration, Bulandshahr",
+      "year": null,
+      "url": "https://bulandshahar.nic.in/history/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "bb0b4687-09e3-5161-91fb-cca76b7a8d9a": {
+      "title": "Notes from the blue pottery",
+      "authors": [
+        "Allen, D"
+      ],
+      "publisher": null,
+      "year": 1998,
+      "url": "https://core.ac.uk/works/392627016",
+      "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    }
+  }
+}

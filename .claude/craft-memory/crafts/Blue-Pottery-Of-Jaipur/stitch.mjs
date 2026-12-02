@@ -1,0 +1,570 @@
+import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const CRAFT = dirname(fileURLToPath(import.meta.url));
+const SLUG = basename(CRAFT);
+const REPO = resolve(CRAFT, "..", "..", "..", "..");
+const FOLDER = SLUG.toLowerCase();
+const PAGE = join(REPO, "frontend", "public", "monographs", FOLDER);
+const SERVED = `/monographs/${FOLDER}`;
+const FRAME = join(PAGE, "frame.html");
+const CHAPTERS = join(PAGE, "chapters");
+const FIGURES = join(PAGE, "figures");
+const IMAGES = join(PAGE, "img");
+const CREDITS = join(IMAGES, "credits.json");
+const OUT = join(PAGE, "index.html");
+const CITATIONS = join(CRAFT, "citations.json");
+const TOKENS = join(REPO, "frontend", "app", "tokens.css");
+const SITE = "https://kalavigyan.vercel.app";
+const USAGE = "usage: node .claude/craft-memory/crafts/<Slug>/stitch.mjs [--fetch] [--with <Slug>]... [--strict] [--site <origin>]";
+
+const CHAPTER_FILE = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/;
+const SLOTS = ["masthead-picture", "masthead-lede", "data-credits"];
+const GROUPS = ["Government records", "Scholarship", "Museums and references", "Community and press", "Compound records"];
+const RECORDS = { COMPOUND_RECORD: "Compound records", GI_JOURNAL: "Government records", GOVERNMENT_REPORT: "Government records" };
+const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Scholarship", DATASET: "Scholarship", ENCYCLOPEDIA: "Museums and references" };
+const RELIABILITY = { A: "A · peer-reviewed or official", B: "B · reputable reference", C: "C · general web", D: "D · unknown" };
+const GRADES = ["A", "B", "C", "D"];
+const SHORT_TITLE_LIMIT = 72;
+const VOID_TAGS = new Set(["br", "img", "wbr", "hr", "input", "source", "meta", "link"]);
+const NESTED_AT_RULES = new Set(["media", "supports", "container", "layer"]);
+
+class StitchError extends Error {}
+
+function fail(message) {
+  throw new StitchError(message);
+}
+
+function options(argv) {
+  const chosen = { fetch: false, strict: false, site: SITE, kin: [] };
+  for (let at = 0; at < argv.length; at += 1) {
+    const word = argv[at];
+    if (word === "--fetch") chosen.fetch = true;
+    else if (word === "--strict") chosen.strict = true;
+    else if (word === "--with" && argv[at + 1]) chosen.kin.push(argv[(at += 1)]);
+    else if (word === "--site" && argv[at + 1]) chosen.site = argv[(at += 1)].replace(/\/+$/, "");
+    else fail(`${word} is not an option\n${USAGE}`);
+  }
+  return chosen;
+}
+
+function read(path) {
+  return readFileSync(path, "utf8").replace(/\r\n/g, "\n");
+}
+
+function escaped(text) {
+  return String(text ?? "").replace(/[&<>"]/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[char]);
+}
+
+function plain(html) {
+  return html.replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+}
+
+function opening(html, at) {
+  return html.slice(at, html.indexOf(">", at) + 1);
+}
+
+function attribute(tag, name) {
+  return new RegExp(`\\s${name}="([^"]*)"`).exec(tag)?.[1] ?? null;
+}
+
+function closeOf(html, open, tag) {
+  const pattern = new RegExp(`<(/?)${tag}\\b[^>]*>`, "gi");
+  pattern.lastIndex = open;
+  let depth = 0;
+  for (let match = pattern.exec(html); match; match = pattern.exec(html)) {
+    if (match[0].endsWith("/>")) continue;
+    depth += match[1] ? -1 : 1;
+    if (depth === 0) return match.index + match[0].length;
+  }
+  return fail(`the <${tag}> that starts "${plain(html.slice(open, open + 160)).slice(0, 60)}" is never closed`);
+}
+
+function shortTitle(title) {
+  const text = String(title).replace(/\s+/g, " ").trim();
+  if (text.length <= SHORT_TITLE_LIMIT) return text;
+  const cut = text.slice(0, SHORT_TITLE_LIMIT);
+  const space = text[SHORT_TITLE_LIMIT] === " " ? SHORT_TITLE_LIMIT : cut.lastIndexOf(" ");
+  return `${(space > 24 ? cut.slice(0, space) : cut).replace(/[\s,;:.]+$/, "")}…`;
+}
+
+function byline(source) {
+  const people = source.authors.filter(Boolean);
+  const named = people.length > 2 ? `${people[0]} and others` : people.join(" and ");
+  return named || source.publisher || "";
+}
+
+function kindGroup(source) {
+  if (RECORDS[source.kind]) return RECORDS[source.kind];
+  if (/\b(museum|archives?|gallery)\b/i.test(source.publisher ?? "")) return "Museums and references";
+  return WRITINGS[source.kind] ?? (/\b(university|institute)\b/i.test(source.publisher ?? "") ? "Scholarship" : "Community and press");
+}
+
+async function heldPage(site, slug) {
+  const url = `${site}/api/crafts/${encodeURIComponent(slug)}/page`;
+  const answer = await fetch(url, { headers: { accept: "application/json" } });
+  if (!answer.ok) fail(`${url} answered ${answer.status}; the craft's page could not be read`);
+  return answer.json();
+}
+
+function quoted(citation) {
+  return { sourceId: citation.sourceId, quote: citation.quote, locator: citation.locator ?? null };
+}
+
+function heldCitations(pages, site) {
+  const facts = {};
+  const sources = {};
+  for (const { slug, page } of pages) {
+    for (const source of page.sources ?? []) {
+      sources[source.id] ??= { title: source.title, authors: source.authors ?? [], publisher: source.publisher ?? null, year: source.year ?? null, url: source.url ?? null, kind: source.kind ?? null, reliability: source.reliability ?? null, page: slug };
+    }
+    for (const claim of page.claims ?? []) {
+      facts[claim.id] ??= { text: claim.text, field: claim.discipline ?? null, page: slug, citations: (claim.citations ?? []).filter((citation) => citation.quote).map(quoted) };
+    }
+  }
+  return { schemaVersion: 1, site, read: new Date().toISOString().slice(0, 10), pages: pages.map(({ slug, page }) => ({ slug, name: page.craft?.name ?? slug })), facts, sources };
+}
+
+async function citations(chosen) {
+  if (!chosen.fetch && existsSync(CITATIONS)) return JSON.parse(read(CITATIONS));
+  const slugs = [SLUG, ...chosen.kin.filter((slug) => slug !== SLUG)];
+  const pages = [];
+  for (const slug of slugs) pages.push({ slug, page: await heldPage(chosen.site, slug) });
+  const held = heldCitations(pages, chosen.site);
+  writeFileSync(CITATIONS, `${JSON.stringify(held, null, 2)}\n`);
+  return held;
+}
+
+function factFinder(held) {
+  const ids = Object.keys(held.facts);
+  const pages = held.pages.map((page) => page.slug).join(", ");
+  return (token, where) => {
+    const wanted = token.toLowerCase();
+    if (held.facts[wanted]) return wanted;
+    const found = wanted.length >= 8 ? ids.filter((id) => id.startsWith(wanted)) : [];
+    if (found.length === 1) return found[0];
+    if (found.length > 1) return fail(`${where} cites fact ${token}, which starts more than one held fact; write its whole id`);
+    return fail(`${where} cites fact ${token}, which KalaVigyan does not show for ${pages}: propose it through the gates, wait for it to be published, then run stitch with --fetch`);
+  };
+}
+
+function scopedStyle(css, chapter, ids, where) {
+  const stack = [];
+  let prelude = "";
+  const scoped = (selector) => [...selector.matchAll(/#([A-Za-z][\w-]*)/g)].some((match) => match[1] === chapter || ids.has(match[1]));
+  for (const char of css.replace(/\/\*[\s\S]*?\*\//g, "")) {
+    if (char === "{") {
+      const head = prelude.trim();
+      const within = stack[stack.length - 1];
+      prelude = "";
+      if (head.startsWith("@")) {
+        const rule = head.slice(1).split(/[\s(]/)[0].toLowerCase();
+        if (rule.endsWith("keyframes")) {
+          const name = head.split(/\s+/)[1] ?? "";
+          if (!name.startsWith(`${chapter}-`)) fail(`${where}: the keyframes "${name}" must be named ${chapter}-something, so no chapter's motion replaces another's`);
+          stack.push("keyframes");
+        } else if (NESTED_AT_RULES.has(rule)) stack.push("group");
+        else fail(`${where}: @${rule} is not allowed in a chapter's style`);
+      } else if (within === "keyframes") stack.push("frame");
+      else if (within === "rule") stack.push("rule");
+      else {
+        for (const selector of head.split(",")) {
+          if (!scoped(selector)) fail(`${where}: the selector "${selector.trim()}" names neither #${chapter} nor an id inside the chapter, so it could restyle another chapter`);
+        }
+        stack.push("rule");
+      }
+    } else if (char === "}") {
+      stack.pop();
+      prelude = "";
+    } else if (char === ";") {
+      if (prelude.trim().startsWith("@")) fail(`${where}: ${prelude.trim()} is not allowed in a chapter's style`);
+      prelude = "";
+    } else prelude += char;
+  }
+}
+
+function chapterFiles() {
+  if (!existsSync(CHAPTERS)) return [];
+  return readdirSync(CHAPTERS)
+    .filter((name) => CHAPTER_FILE.test(name))
+    .sort()
+    .map((name) => ({ name, marker: `<kv-slot chapter="${name.replace(/\.html$/, "")}"></kv-slot>`, html: read(join(CHAPTERS, name)).trim() }));
+}
+
+function chapterParts(file) {
+  const where = `chapters/${file.name}`;
+  if (!file.html.startsWith("<section")) fail(`${where} must hold one <section class="kv-ch" ...> and nothing around it`);
+  if (closeOf(file.html, 0, "section") !== file.html.length) fail(`${where} must hold one <section class="kv-ch" ...> and nothing around it`);
+  const tag = opening(file.html, 0);
+  const id = attribute(tag, "id");
+  if (!/\bkv-ch\b/.test(attribute(tag, "class") ?? "")) fail(`${where}: its section needs class="kv-ch"`);
+  if (!id || !/^[a-z][a-z0-9-]*$/.test(id)) fail(`${where}: its section needs an id in lower case with hyphens`);
+  if (!attribute(tag, "data-label") || !attribute(tag, "data-rail")) fail(`${where}: its section needs data-label (the menu's title) and data-rail (the rail's short label)`);
+  const ids = new Set([...file.html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
+  const styles = [];
+  const html = file.html.replace(/<style>([\s\S]*?)<\/style>\n?/g, (_, css) => {
+    scopedStyle(css, id, ids, where);
+    styles.push(css.trim());
+    return "";
+  });
+  return { id, html, styles };
+}
+
+function assembled(chosen) {
+  let page = read(FRAME);
+  if (existsSync(TOKENS)) page = page.replace(/<style id="kv-tokens">[\s\S]*?<\/style>/, () => `<style id="kv-tokens">\n${read(TOKENS).trimEnd()}\n</style>`);
+  for (const slot of SLOTS) {
+    const file = join(CHAPTERS, `${slot}.html`);
+    page = page.replace(`<kv-slot part="${slot}"></kv-slot>`, () => (existsSync(file) ? read(file).trim() : ""));
+  }
+  const styles = [];
+  const placed = [];
+  for (const file of chapterFiles()) {
+    if (!page.includes(file.marker)) fail(`chapters/${file.name} has no marker ${file.marker} in frame.html; add the marker where the chapter goes`);
+    const parts = chapterParts(file);
+    styles.push(...parts.styles);
+    page = page.replace(file.marker, () => parts.html.trim());
+    placed.push(file.name);
+  }
+  const waiting = [...page.matchAll(/<kv-slot chapter="([0-9]{2}-[a-z0-9-]+)"><\/kv-slot>\n?/g)].map((match) => match[1]);
+  if (waiting.length && chosen.strict) fail(`frame.html waits for chapters with no file yet: ${waiting.join(", ")}`);
+  page = page.replace(/<kv-slot chapter="[0-9]{2}-[a-z0-9-]+"><\/kv-slot>\n?/g, "");
+  if (/<kv-slot\b/.test(page)) fail(`frame.html holds a <kv-slot> stitch does not know: ${/<kv-slot\b[^>]*>/.exec(page)[0]}`);
+  page = intoId(page, "kv-chapter-styles", styles.length ? `\n${styles.join("\n")}\n` : "");
+  return { page, placed, waiting };
+}
+
+function intoId(page, id, html) {
+  const pattern = new RegExp(`(<(\\w+)\\b[^>]*\\sid="${id}"[^>]*>)[\\s\\S]*?(</\\2>)`);
+  if (!pattern.test(page)) fail(`frame.html has no element with id ${id} for stitch to fill`);
+  return page.replace(pattern, (_, open, name, close) => `${open}${html}${close}`);
+}
+
+function sections(page) {
+  const found = [];
+  for (const match of page.matchAll(/<section\b[^>]*\bclass="kv-ch\b[^"]*"[^>]*>/g)) {
+    found.push({ at: match.index, end: closeOf(page, match.index, "section"), tag: match[0] });
+  }
+  return found;
+}
+
+function filled(html, mark, text, every = true) {
+  const pattern = new RegExp(`(<(\\w+)\\b[^>]*\\b${mark}\\b[^>]*>)(</\\2>)`, every ? "g" : "");
+  return html.replace(pattern, (_, open, name, close) => `${open}${text}${close}`);
+}
+
+function numberedChapters(page) {
+  let number = 0;
+  const chapters = sections(page).map((section) => {
+    const fixed = attribute(section.tag, "data-ch") === "0";
+    return { section, fixed, number: fixed ? 0 : (number += 1) };
+  });
+  let out = page;
+  for (const { section, number: n, fixed } of [...chapters].reverse()) {
+    const body = filled(out.slice(section.at, section.end), "data-ch-no", String(n));
+    const tag = fixed ? section.tag : section.tag.replace(/\sdata-ch="[^"]*"/, "").replace(/^<section/, `<section data-ch="${n}"`);
+    out = out.slice(0, section.at) + tag + body.slice(section.tag.length) + out.slice(section.end);
+  }
+  const listed = chapters.map(({ section, number: n }) => ({ id: attribute(section.tag, "id"), number: n, label: attribute(section.tag, "data-label"), rail: attribute(section.tag, "data-rail") }));
+  for (const chapter of listed) if (!chapter.id || !chapter.label || !chapter.rail) fail(`a chapter section lacks an id, data-label or data-rail: ${JSON.stringify(chapter)}`);
+  return { page: out, chapters: listed };
+}
+
+function withRail(page, chapters) {
+  const numeral = (n) => (n ? `<b>${n}</b>` : "");
+  const rail = chapters.map((c, at) => `<li><a href="#${c.id}"${at === 0 ? ' aria-current="location"' : ""}>${numeral(c.number)}<span>${escaped(c.rail)}</span></a></li>`).join("");
+  const menu = chapters.map((c) => `<li><a href="#${c.id}"><b>${c.number || ""}</b><span>${escaped(c.label)}</span></a></li>`).join("");
+  return intoId(intoId(page, "kv-rail-list", rail), "kv-menu-list", menu);
+}
+
+function numberedFigures(page) {
+  const numbers = new Map();
+  let out = page;
+  const figures = [...page.matchAll(/<figure\b[^>]*\bclass="[^"]*\bkv-fig\b[^"]*"[^>]*>/g)];
+  figures.forEach((match, at) => {
+    const id = attribute(match[0], "id");
+    if (!id) fail(`a kv-fig figure has no id: ${match[0].slice(0, 120)}`);
+    numbers.set(id, at + 1);
+  });
+  for (const match of [...figures].reverse()) {
+    const end = closeOf(out, match.index, "figure");
+    const body = out.slice(match.index, end);
+    const id = attribute(match[0], "id");
+    if (!/\bdata-fig-no\b/.test(body)) fail(`figure ${id} has no <b data-fig-no></b> for its number`);
+    out = out.slice(0, match.index) + filled(body, "data-fig-no", String(numbers.get(id)), false) + out.slice(end);
+  }
+  out = out.replace(/(<a\b[^>]*\bhref="#([^"]+)"[^>]*\bdata-fig-ref\b[^>]*>)(<\/a>)/g, (_, tag, id, close) => {
+    if (!numbers.has(id)) fail(`a figure reference points to #${id}, which is no numbered figure on the page`);
+    return `${tag}Fig. ${numbers.get(id)}${close}`;
+  });
+  return { page: out, figures: numbers.size };
+}
+
+const SENTENCE = /<span\s+class="s(?:\s[^"]*)?"[^>]*>/g;
+const HAS_SENTENCE = /<span\s+class="s(?:\s[^"]*)?"/;
+
+function sentenceAt(page, match) {
+  const end = closeOf(page, match.index, "span");
+  const innerStart = match.index + match[0].length;
+  return { at: match.index, end, tag: match[0], inner: page.slice(innerStart, end - "</span>".length) };
+}
+
+function tokens(list) {
+  return (list ?? "").split(/[\s,]+/).filter(Boolean);
+}
+
+function placeOf(page, at) {
+  const section = [...page.slice(0, at).matchAll(/<section\b[^>]*\bclass="kv-ch\b[^"]*"[^>]*>/g)].pop();
+  return section ? `chapter #${attribute(section[0], "id")}` : "the frame";
+}
+
+function sentenceName(page, at, inner) {
+  return `the sentence "${plain(inner).slice(0, 70)}" in ${placeOf(page, at)}`;
+}
+
+function sourceNumbers(page, held, find) {
+  const numbers = new Map();
+  const take = (factId) => {
+    for (const citation of held.facts[factId].citations) {
+      if (!held.sources[citation.sourceId]) fail(`fact ${factId} cites source ${citation.sourceId}, which citations.json does not hold; run stitch with --fetch`);
+      if (!numbers.has(citation.sourceId)) numbers.set(citation.sourceId, numbers.size + 1);
+    }
+  };
+  const marks = /<span\s+class="s(?:\s[^"]*)?"[^>]*>|<figure\b[^>]*\bdata-facts="[^"]*"[^>]*>/g;
+  for (const match of page.matchAll(marks)) {
+    const list = attribute(match[0], match[0].startsWith("<figure") ? "data-facts" : "data-src");
+    const where = match[0].startsWith("<figure") ? `figure ${attribute(match[0], "id")} in ${placeOf(page, match.index)}` : sentenceName(page, match.index, page.slice(match.index, match.index + 240));
+    if (list === null || !tokens(list).length) fail(`${where} names no facts: write data-src="<fact id> ..." on every <span class="s">`);
+    for (const token of tokens(list)) {
+      const id = find(token, where);
+      if (!held.facts[id].citations.length) fail(`${where} cites fact ${id}, which has no quoted source`);
+      take(id);
+    }
+  }
+  return numbers;
+}
+
+function lastWordAt(inner) {
+  let depth = 0;
+  let found = -1;
+  for (let at = 0; at < inner.length; at += 1) {
+    if (inner[at] === "<") {
+      const close = inner.indexOf(">", at);
+      const tag = inner.slice(at, close + 1);
+      const name = /^<\/?\s*([a-zA-Z0-9]+)/.exec(tag)?.[1]?.toLowerCase() ?? "";
+      if (tag.startsWith("</")) depth -= 1;
+      else if (!tag.endsWith("/>") && !VOID_TAGS.has(name)) depth += 1;
+      at = close;
+    } else if (depth === 0 && /\s/.test(inner[at])) found = at;
+  }
+  return found;
+}
+
+function citedSentences(page, held, find, numbers) {
+  const quotes = {};
+  const counts = new Map();
+  const replaced = [];
+  for (const match of page.matchAll(SENTENCE)) {
+    const sentence = sentenceAt(page, match);
+    const where = sentenceName(page, sentence.at, sentence.inner);
+    if (/class="kcite"/.test(sentence.inner)) fail(`${where} already holds a citation button; write data-src only and let stitch draw the button`);
+    if (HAS_SENTENCE.test(sentence.inner)) fail(`${where} holds another sentence; sentences do not nest`);
+    const facts = [...new Set(tokens(attribute(sentence.tag, "data-src")).map((token) => find(token, where)))].sort();
+    const key = `f:${facts.join("+")}`;
+    const cited = facts.flatMap((id) => held.facts[id].citations);
+    const sourceIds = [...new Set(cited.map((citation) => citation.sourceId))].sort((a, b) => numbers.get(a) - numbers.get(b));
+    const seen = new Set();
+    quotes[key] = cited
+      .map((citation) => [`g${numbers.get(citation.sourceId)}`, citation.locator ?? "", citation.quote])
+      .filter((entry) => !seen.has(`${entry[0]}\u0000${entry[2]}`) && seen.add(`${entry[0]}\u0000${entry[2]}`));
+    for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    const shown = sourceIds.map((id) => numbers.get(id));
+    const name = shown.length === 1 ? `Source ${shown[0]}` : `Sources ${shown.join(", ")}`;
+    const titles = sourceIds.map((id) => shortTitle(held.sources[id].title)).join("; ");
+    const button = `<button class="kcite" type="button" data-c="${key}" data-g="${shown.map((n) => `g${n}`).join(" ")}" aria-haspopup="dialog" aria-expanded="false" aria-label="${name}" aria-description="${escaped(titles)}">${shown.join(",")}</button>`;
+    const inner = sentence.inner.replace(/\s+$/, "");
+    const space = lastWordAt(inner);
+    const glued = space < 0 ? `<span class="nw">${inner}${button}</span>` : `${inner.slice(0, space + 1)}<span class="nw">${inner.slice(space + 1)}${button}</span>`;
+    replaced.push({ at: sentence.at, end: sentence.end, html: `${sentence.tag}${glued}</span>` });
+  }
+  let out = page;
+  for (const { at, end, html } of replaced.reverse()) out = out.slice(0, at) + html + out.slice(end);
+  return { page: out, quotes, counts, sentences: replaced.length };
+}
+
+function sourceLines(page, held, find, numbers) {
+  let out = page;
+  const figures = [...page.matchAll(/<figure\b[^>]*\bdata-facts="([^"]*)"[^>]*>/g)].reverse();
+  for (const match of figures) {
+    const end = closeOf(out, match.index, "figure");
+    let body = out.slice(match.index, end);
+    const id = attribute(match[0], "id");
+    if (!/\bdata-src-line\b/.test(body)) fail(`figure ${id} names its facts but has no <p class="src-line" data-src-line></p>`);
+    const facts = new Set(tokens(match[1]).map((token) => find(token, `figure ${id}`)));
+    for (const tag of body.matchAll(SENTENCE)) for (const token of tokens(attribute(tag[0], "data-src"))) facts.add(find(token, `figure ${id}`));
+    const sourceIds = [...new Set([...facts].flatMap((fact) => held.facts[fact].citations.map((citation) => citation.sourceId)))].sort((a, b) => numbers.get(a) - numbers.get(b));
+    const named = sourceIds.map((sid) => `<b>${numbers.get(sid)}</b> ${escaped(shortTitle(held.sources[sid].title))}`).join("; ");
+    body = filled(body, "data-src-line", `${sourceIds.length === 1 ? "Source" : "Sources"}: ${named}`, false);
+    out = out.slice(0, match.index) + body + out.slice(end);
+  }
+  return out;
+}
+
+function marginNotes(page, held, numbers) {
+  const byNumber = new Map([...numbers].map(([id, n]) => [n, id]));
+  const chapterStarts = sections(page).map((section) => section.at);
+  const noted = new Map();
+  return page.replace(/<ul data-notes><\/ul>/g, (whole, at) => {
+    const chapter = chapterStarts.filter((start) => start < at).pop() ?? 0;
+    const seen = noted.get(chapter) ?? new Set();
+    noted.set(chapter, seen);
+    const spread = page.lastIndexOf('<div class="spread', at);
+    const shown = [];
+    for (const match of page.slice(spread, at).matchAll(/class="kcite"[^>]*\bdata-g="([^"]*)"/g)) {
+      for (const group of tokens(match[1])) {
+        if (seen.has(group)) continue;
+        seen.add(group);
+        shown.push(group);
+      }
+    }
+    const items = shown.map((group) => {
+      const source = held.sources[byNumber.get(Number(group.slice(1)))];
+      return `<li data-g="${group}"><b>${group.slice(1)}</b><span>${escaped(shortTitle(source.title))}${source.year ? `, ${source.year}` : ""}</span></li>`;
+    });
+    return `<ul data-notes>${items.join("")}</ul>`;
+  });
+}
+
+function sourceList(held, numbers, counts) {
+  const ownPage = held.pages[0]?.slug;
+  const names = new Map(held.pages.map((page) => [page.slug, page.name]));
+  const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
+  return GROUPS.map((title) => {
+    const rows = ordered.filter(([id]) => kindGroup(held.sources[id]) === title).map(([id, n]) => {
+      const source = held.sources[id];
+      const by = [byline(source), source.year].filter(Boolean).join(", ");
+      const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${RELIABILITY[source.reliability]}</span>` : "";
+      const supports = counts.get(id) ?? 0;
+      const from = source.page !== ownPage ? `<span class="mg">From the ${escaped(names.get(source.page) ?? source.page)} monograph</span>` : "";
+      const link = source.url ? `<a class="kv-src-link" href="${escaped(source.url)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
+      return `<li class="kv-src-li"><button type="button" class="src" data-g="g${n}" aria-pressed="false"><b>${n}</b><span class="src-main"><span class="src-t">${escaped(source.title)}</span><small>${by ? `<span>${escaped(by)}</span>` : ""}${grade}<span>${supports === 1 ? "Supports 1 sentence here" : `Supports ${supports} sentences here`}</span></small>${from}</span></button>${link}</li>`;
+    });
+    return rows.length ? `<div class="src-group"><h3>${title}</h3><ul>${rows.join("")}</ul></div>` : "";
+  }).join("");
+}
+
+function provenance(held, numbers) {
+  const total = numbers.size;
+  const tally = GRADES.map((grade) => [grade, [...numbers.keys()].filter((id) => held.sources[id].reliability === grade).length]).filter(([, count]) => count);
+  const ungraded = total - tally.reduce((sum, [, count]) => sum + count, 0);
+  const spoken = [...tally.map(([grade, count]) => `${count} graded ${grade}`), ...(ungraded ? [`${ungraded} not graded`] : [])].join(", ");
+  const strip = tally.map(([grade, count]) => `<span class="rs-g"><span class="rel ${grade}" aria-hidden="true"></span>${grade}&#8239;${count}</span>`).join("");
+  return `<span>Drawn from ${total} ${total === 1 ? "source" : "sources"}</span><span class="rel-strip" role="img" aria-label="Reliability of the ${total} sources: ${spoken}">${strip}</span>`;
+}
+
+function citeData(held, numbers, quotes) {
+  const ownPage = held.pages[0]?.slug;
+  const names = new Map(held.pages.map((page) => [page.slug, page.name]));
+  const s = {};
+  for (const [id, n] of numbers) {
+    const source = held.sources[id];
+    const scope = source.page !== ownPage ? `${names.get(source.page) ?? source.page} monograph` : "";
+    s[`g${n}`] = [n, shortTitle(source.title), source.title, byline(source), source.year, source.reliability, source.url, scope];
+  }
+  return JSON.stringify({ s, c: quotes }).replace(/</g, "\\u003c");
+}
+
+function credited(page) {
+  const credits = existsSync(CREDITS) ? JSON.parse(read(CREDITS)).pictures ?? {} : {};
+  const byFile = new Map(Object.entries(credits).flatMap(([key, entry]) => entry.files.map((file) => [file, key])));
+  for (const [key, entry] of Object.entries(credits)) {
+    for (const file of entry.files) if (!existsSync(join(IMAGES, file))) fail(`img/credits.json lists ${file} under ${key}, but img/ has no such file`);
+    for (const field of ["shows", "author", "licence", "source"]) if (!entry[field]) fail(`img/credits.json: ${key} gives no ${field}`);
+    if (/\bND\b/.test(entry.licence) && entry.changes) fail(`img/credits.json: ${key} is ${entry.licence}, which may not be changed, yet it records "${entry.changes}"; show it whole`);
+  }
+  for (const file of existsSync(IMAGES) ? readdirSync(IMAGES) : []) {
+    if (file !== "credits.json" && !byFile.has(file)) fail(`img/${file} has no entry in img/credits.json: record its author, licence and source`);
+  }
+  const line = (entry) => `Photo: <a href="${escaped(entry.source)}" rel="noopener" target="_blank">${escaped(entry.author)}</a>, ${entry.licenceUrl ? `<a href="${escaped(entry.licenceUrl)}" rel="noopener" target="_blank">${escaped(entry.licence)}</a>` : escaped(entry.licence)}${entry.via ? `, via ${escaped(entry.via)}` : ""}${entry.changes ? `, ${escaped(entry.changes)}` : ""}`;
+  const shown = [];
+  for (const match of page.matchAll(/<img\b[^>]*>/g)) {
+    const src = attribute(match[0], "src") ?? "";
+    if (!src.startsWith(`${SERVED}/img/`)) fail(`a picture is served from ${src}; keep every picture in ${SERVED}/img/ with its credit`);
+    const files = [src, ...(attribute(match[0], "srcset") ?? "").split(",").map((part) => part.trim().split(/\s+/)[0]).filter(Boolean)];
+    const keys = new Set(files.map((file) => byFile.get(file.slice(`${SERVED}/img/`.length)) ?? fail(`${file} has no entry in img/credits.json`)));
+    if (keys.size !== 1) fail(`one <img> mixes the files of ${[...keys].join(" and ")}`);
+    const key = [...keys][0];
+    if (shown.includes(key)) fail(`the picture ${key} appears twice on the page; a page shows each picture once`);
+    const figure = page.lastIndexOf("<figure", match.index);
+    if (/\bND\b/.test(credits[key].licence) && !/class="[^"]*\bwhole\b/.test(opening(page, figure))) fail(`${key} is ${credits[key].licence}: its <figure class="plate"> needs the class whole, so it is shown uncropped`);
+    shown.push(key);
+  }
+  const out = page.replace(/(<p\b[^>]*\bdata-credit="([^"]+)"[^>]*>)(<\/p>)/g, (_, tag, key, close) => {
+    if (!credits[key]) fail(`a credit names ${key}, which img/credits.json does not hold`);
+    if (!shown.includes(key)) fail(`a credit names ${key}, but no <img> on the page shows it`);
+    return `${tag}${line(credits[key])}${close}`;
+  });
+  const list = shown.map((key) => `<li>${escaped(credits[key].shows)}. ${line(credits[key])}</li>`).join("");
+  return intoId(out, "kv-credit-list", list);
+}
+
+function checkedFigureScripts(page) {
+  const used = new Set();
+  for (const match of page.matchAll(/<figure\b[^>]*\bdata-script="([^"]*)"[^>]*>/g)) {
+    const id = attribute(match[0], "id");
+    const expected = `${SERVED}/figures/${id}.js`;
+    if (match[1] !== expected) fail(`figure ${id} loads ${match[1]}; its script must be ${expected}`);
+    const file = join(FIGURES, `${id}.js`);
+    if (!existsSync(file)) fail(`figure ${id} loads figures/${id}.js, which does not exist`);
+    if (!new RegExp(`BP\\.figure\\(\\s*['"]${id}['"]`).test(read(file))) fail(`figures/${id}.js must register itself with BP.figure('${id}', ...)`);
+    used.add(`${id}.js`);
+  }
+  for (const file of existsSync(FIGURES) ? readdirSync(FIGURES) : []) {
+    if (!used.has(file)) fail(`figures/${file} belongs to no figure on the page: give its figure data-script, or delete it`);
+  }
+  return used.size;
+}
+
+function checkedIds(page) {
+  const seen = new Map();
+  for (const match of page.matchAll(/\sid="([^"]+)"/g)) seen.set(match[1], (seen.get(match[1]) ?? 0) + 1);
+  const twice = [...seen].filter(([, count]) => count > 1).map(([id]) => id);
+  if (twice.length) fail(`these ids appear more than once on the page, so two parts would collide: ${twice.join(", ")}`);
+}
+
+async function stitch(argv) {
+  const chosen = options(argv);
+  if (!existsSync(FRAME)) fail(`${FRAME} does not exist`);
+  const held = await citations(chosen);
+  const find = factFinder(held);
+  const { page: joined, placed, waiting } = assembled(chosen);
+  const { page: chaptered, chapters } = numberedChapters(joined);
+  const railed = withRail(chaptered, chapters);
+  const { page: figured, figures } = numberedFigures(railed);
+  const numbers = sourceNumbers(figured, held, find);
+  const { page: cited, quotes, counts, sentences } = citedSentences(figured, held, find, numbers);
+  const lined = sourceLines(cited, held, find, numbers);
+  const noted = marginNotes(lined, held, numbers);
+  const sourced = intoId(noted, "kv-sources", sourceList(held, numbers, counts));
+  const listed = intoId(intoId(sourced, "kv-provenance", provenance(held, numbers)), "kv-cites", citeData(held, numbers, quotes));
+  const page = credited(listed);
+  const scripts = checkedFigureScripts(page);
+  checkedIds(page);
+  writeFileSync(OUT, page);
+  const drawn = [...page.matchAll(/<figure\b/g)].length;
+  return [
+    `${SLUG}: wrote ${OUT.slice(REPO.length + 1).replace(/\\/g, "/")} (${Buffer.byteLength(page)} bytes)`,
+    `chapters: ${placed.length ? placed.join(", ") : "none yet"}${waiting.length ? `; markers still waiting: ${waiting.join(", ")}` : ""}`,
+    `${sentences} cited sentences, ${numbers.size} sources, ${figures} numbered figures and ${drawn} figure elements, ${scripts} figure scripts`,
+    `facts read ${held.read} from ${held.site} for ${held.pages.map((p) => p.slug).join(", ")}`
+  ].join("\n");
+}
+
+stitch(process.argv.slice(2)).then(
+  (told) => console.log(told),
+  (error) => {
+    console.error(error instanceof StitchError ? `stitch: ${error.message}` : error);
+    process.exitCode = 1;
+  }
+);
