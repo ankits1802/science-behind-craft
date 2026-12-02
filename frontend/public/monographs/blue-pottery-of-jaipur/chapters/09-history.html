@@ -130,6 +130,7 @@
 #fig-chini .niche-list .plate .cap { font-size: var(--text-ui); line-height: 1.45; }
 #fig-chini .nl-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
 #fig-chini .nl-three .plate img { max-height: 180px; }
+@media (min-width: 640px) { #fig-chini .niche-list > li.nl-wide { grid-column: span 2; } #fig-chini .niche-list > li.nl-full { grid-column: 1 / -1; } #fig-chini .nl-full .nl-three { gap: var(--space-5); } #fig-chini .nl-full .nl-three .plate img { max-height: 340px; } #fig-chini .nl-wide .plate img { max-height: 360px; } }
 #fig-chini svg { max-width: 420px; margin-inline: auto; }
 #fig-chini .niche { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
 #fig-chini .recess { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -152,7 +153,10 @@
 #fig-register .register .by { grid-column: 2; color: var(--ink-3); }
 #fig-register .register > li.differ { border-inline-start: 2px solid var(--madder); padding-inline-start: 10px; }
 @media (min-width: 640px) { #fig-register .register > li { grid-template-columns: 76px minmax(0, 1fr) minmax(0, 0.6fr); } #fig-register .register .by { grid-column: 3; } }
-#fig-catalogue svg { max-width: 440px; margin-inline: auto; }
+#fig-catalogue svg { display: block; width: 100%; max-width: 480px; margin-inline: auto; }
+#history .hs-pair { display: grid; gap: var(--space-6); align-items: start; }
+#history .hs-pair > .kv-fig { margin-block: 8px; }
+@media (min-width: 1024px) { #history .hs-pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--space-7); } }
 #fig-catalogue .page { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-catalogue .plate-f { fill: var(--ground); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-catalogue .plate-r { stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -162,7 +166,8 @@
 #fig-catalogue .lab.big { font-size: calc(var(--text-h3) * var(--k, 1)); font-family: var(--font-headline); fill: var(--ink-1); }
 #history .bp-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
 #history .bp-plates.two { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 640px) { #history .bp-plates.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 640px) { #history .bp-plates.two { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.667fr); } }
+#history .main > .plate { margin-top: var(--space-5); }
 @media (min-width: 768px) { #history .bp-plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #history .bp-plates .cap { font-size: var(--text-ui); line-height: 1.45; }
 #history .margin.keep .plate { max-width: 20rem; }
@@ -175,7 +180,7 @@
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="history-h">A Turko-Persian blue that reached Jaipur by way of Delhi</h2>
-<p class="t-lede"><span class="s" data-src="1e9406c3">Blue glaze on pottery is an imported technique, first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.</span> <span class="s" data-src="7ab95b71">The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.</span></p>
+<p class="t-lede"><span class="s" data-src="6ce52b3e">Blue pottery is Turko-Persian in origin, but today is widely known as one of the distinctive crafts of Jaipur.</span> <span class="s" data-src="7ab95b71">The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
@@ -185,7 +190,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-road-t">Twelve legs of the blue’s road, each lit on the map and on its date</h3>
-<p class="chart-dek"><span class="s" data-src="71341e8b">The blue glaze technique grew beyond an architectural accessory to Kashmiri potters, reached the plains of Delhi and went to Jaipur in the 17th century.</span></p>
+<p class="chart-dek"><span class="s" data-src="1e9406c3">Blue glaze on pottery is an imported technique, first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.</span></p>
 </figcaption>
 <div class="fig-body" data-road>
 <div class="road-panels">
@@ -277,17 +282,17 @@
 </div>
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
 <ol class="fig-list">
-<li data-leg-item><span class="no" aria-hidden="true">1</span><div class="body"><p class="lh">Central Asia<span class="when">in its infancy</span></p><p class="ptr">The Mongol artisans are in the chapter’s opening; the tiles for Central Asia’s mosques, tombs and palaces are told before <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">1</span><div class="body"><p class="lh">Central Asia<span class="when">in its infancy</span></p><p><span class="s" data-src="abb2dee0">In its infancy the blue glaze technique was used to make tiles to decorate mosques, tombs and palaces in Central Asia.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">Into India<span class="when">14th century</span></p><p><span class="s" data-src="78ca2cb4">The blue glaze technique travelled to India in the 14th century, with early Muslim rulers and Turkish conquests.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">3</span><div class="body"><p class="lh">Delhi’s own tiles<span class="when">1451 to 1526</span></p><p><span class="s" data-src="db9d9ddc">Gill, Rehren and Freestone say a tradition of tiling began in Delhi under the Lodhi Sultans (1451-1526 CE), whose glazed tiles in shades of blue mark the first consistent use of tiles there.</span> <span class="s" data-src="a9e6230a">They found that thirty glazed tile samples from Mughal buildings at Delhi have stonepaste bodies, placing them in the family of Islamic ceramics.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">4</span><div class="body"><p class="lh">Persia and Afghanistan<span class="when">via the Mughal courts</span></p><p><span class="s" data-src="4e95a305">The GI application says Man Singh I was the first to bring the art of blue and white to Jaipur, after his dealings with the Mughals and campaigns in Afghanistan.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">5</span><div class="body"><p class="lh">Iran and Central Asia to the Mughal court<span class="when">under Akbar and Jahangir</span></p><p><span class="s" data-src="d7bda998">Gill, Rehren and Freestone say that under Akbar and Jahangir, art and architecture became increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Khetri’s cobalt to Delhi<span class="when">Mughal tiles</span></p><p><span class="s" data-src="8bb0bd57">From the similar cobalt:arsenic ratio of the glazes and the Khetri cobaltite, Gill, Rehren and Freestone suggest the cobalt in Mughal Delhi’s dark blue tile glazes was sourced locally from the Khetri mines.</span> The mines themselves are in <a class="kv-figref inline" href="#fig-palette-mines" data-fig-ref></a>.</p></div></li>
-<li data-leg-item><span class="no" aria-hidden="true">7</span><div class="body"><p class="lh">Kashmir, Delhi and Jaipur<span class="when">17th century</span></p><p class="ptr">Kashmiri potters, then the plains of Delhi, then Jaipur: the sentence above the map.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">7</span><div class="body"><p class="lh">Kashmir, Delhi and Jaipur<span class="when">17th century</span></p><p><span class="s" data-src="71341e8b">The blue glaze technique grew beyond an architectural accessory to Kashmiri potters, reached the plains of Delhi and went to Jaipur in the 17th century.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">8</span><div class="body"><p class="lh">Delhi and Khurja<span class="when">19th century</span></p><p><span class="s" data-src="75a15eb0">Impart says Ram Singh II, ruler of Jaipur, introduced blue glaze pottery to Jaipur from Delhi and Khurja.</span> <span class="s" data-src="04e3409d">Impart dates its emergence to the nineteenth century, with designs developed from Delhi and Khurja workshops of the Sultanate period.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">9</span><div class="body"><p class="lh">Sent to Delhi<span class="when">under Ram Singh II, from 1835</span></p><p><span class="s" data-src="0e9c0f5b">Under the reign of Sawai Ram Singh II, local artisans were sent to Delhi to be trained in the craft.</span> <span class="s" data-src="3aeb2006">The Imperial Gazetteer of India dates Maharaja Ram Singh’s succession at Jaipur to 1835 and his receiving full powers to 1851.</span></p></div></li>
-<li data-leg-item><span class="no" aria-hidden="true">10</span><div class="body"><p class="lh">Achnera, near Agra<span class="when">two brothers</span></p><p class="ptr">The two brothers from Achnera, and the kite fight told of them, are in <a class="kv-figref inline" href="#fig-kite" data-fig-ref></a>.</p></div></li>
-<li data-leg-item><span class="no" aria-hidden="true">11</span><div class="body"><p class="lh">The School’s first potters<span class="when">late 19th century</span></p><p><span class="s" data-src="3da710ec">The School of Art head potter’s notes say a Delhi potter was the first to make pottery at the School, followed by a family of potters from Biana in Bharatpur State.</span> <span class="s" data-src="9e9a6286">The V&amp;A says the School produced pottery in the late 19th century after a pupil of Bhola, chief artist of Delhi fritware, introduced the technique.</span> <span class="s" data-src="cc96c228">Hendley’s Memorials of the Jeypore Exhibition say glazed pottery approaching the ancient Egyptian ware had been made in the School of Art for some years, the art introduced from Delhi.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">10</span><div class="body"><p class="lh">Achnera, near Agra<span class="when">two brothers</span></p><p class="ptr">Churaman and Kaluram, by the CBSE manual’s names; the record of them and the kite fight told of them stand side by side in <a class="kv-figref inline" href="#fig-kite" data-fig-ref></a>.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">11</span><div class="body"><p class="lh">The School’s first potters<span class="when">late 19th century</span></p><p><span class="s" data-src="3da710ec">The School of Art head potter’s notes say a Delhi potter was the first to make pottery at the School, followed by a family of potters from Biana in Bharatpur State.</span> <span class="s" data-src="9e9a6286">The V&amp;A says the School produced pottery in the late 19th century after a pupil of Bhola, chief artist of Delhi fritware, introduced the technique.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">12</span><div class="body"><p class="lh">Back west, to Constantinople<span class="when">up to 1890</span></p><p><span class="s" data-src="3857a0d3">Hendley wrote that only four sets of the Amber-shaped vases were made up to 1890, and that he found part of the fourth in a Constantinople shop, for sale as Persian ware.</span></p></div></li>
 </ol>
 <ul class="fig-legend">
@@ -334,13 +339,12 @@
 <div class="main prose">
 <p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
 <p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
-</div>
-<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
 <figure class="plate" id="pic-bremner-multan-potters-1902">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
 </figure>
-</aside>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -507,26 +511,26 @@
 <figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
 </figure>
 </li>
-<li><p class="nl-h"><span class="no" aria-hidden="true">5</span><span class="vh">Niche 5: </span>Vases the School showed in 1883</p>
+<li class="nl-wide"><p class="nl-h"><span class="no" aria-hidden="true">5</span><span class="vh">Niche 5: </span>Vases the School showed in 1883</p>
 <p class="nl-s"><span class="s" data-src="44b4e59c">Hendley’s Memorials of the Jeypore Exhibition, held at Jeypore in the first two months of 1883, show two vases of semi-translucent pottery from the School of Art in Plate XXVIII.</span></p>
 <figure class="plate" id="fig-chini-hendley-vases">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="690" alt="A colour plate of two lidded vases on a red shelf, both painted with leafy scrolls and flowers in turquoise and white, with cobalt details." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-960.jpg 960w" sizes="(min-width: 1200px) 620px, (min-width: 640px) 90vw, 100vw" width="960" height="690" alt="A colour plate of two lidded vases on a red shelf, both painted with leafy scrolls and flowers in turquoise and white, with cobalt details." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Two vases of semi-translucent pottery, School of Art, Jeypore. Plate XXVIII of Hendley’s <i>Memorials of the Jeypore Exhibition 1883</i>, vol. I.</p><p class="credit" data-credit="hendley-1883-plate-xxviii-vases"></p></figcaption>
 </figure>
 </li>
-<li><p class="nl-h"><span class="no" aria-hidden="true">6</span><span class="vh">Niche 6: </span>Cenotaph tiles and the Albert Hall’s pieces</p>
+<li class="nl-full"><p class="nl-h"><span class="no" aria-hidden="true">6</span><span class="vh">Niche 6: </span>Cenotaph tiles and the Albert Hall’s pieces</p>
 <p class="nl-s"><span class="s" data-src="1a65cef5">Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art and says he referred to Albert Hall Museum artefacts and cenotaph tiles around Jaipur to re-establish the tradition.</span></p>
 <div class="nl-three">
 <figure class="plate" id="fig-chini-saraswati-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1303" alt="An eight-sided pilgrim flask on a museum shelf, painted in blue on white, with a seated goddess in its central panel inside a border of flowers." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 30vw, 30vw" width="960" height="1303" alt="An eight-sided pilgrim flask on a museum shelf, painted in blue on white, with a seated goddess in its central panel inside a border of flowers." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Saraswati pilgrim flask, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 9308.</p><p class="credit" data-credit="albert-hall-saraswati-flask"></p></figcaption>
 </figure>
 <figure class="plate" id="fig-chini-ganesha-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1549" alt="A double-handled pilgrim flask in blue and white with a figure of Ganesha modelled in relief on its face." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 30vw, 30vw" width="960" height="1549" alt="A double-handled pilgrim flask in blue and white with a figure of Ganesha modelled in relief on its face." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Ganesha pilgrim flask with double handles, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 8131.</p><p class="credit" data-credit="albert-hall-ganesha-flask"></p></figcaption>
 </figure>
 <figure class="plate" id="fig-chini-elephant-flask">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-960.jpg 960w" sizes="(min-width: 1200px) 96px, (min-width: 640px) 15vw, 30vw" width="960" height="1707" alt="A double-handled pilgrim flask painted in cobalt and turquoise with an elephant and a crocodile fighting, on a stand with a museum label." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 30vw, 30vw" width="960" height="1707" alt="A double-handled pilgrim flask painted in cobalt and turquoise with an elephant and a crocodile fighting, on a stand with a museum label." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Pilgrim flask with double handles and a scene of an animal fight. Albert Hall Museum, Jaipur, Acc. No. N 382.</p><p class="credit" data-credit="albert-hall-elephant-crocodile-flask"></p></figcaption>
 </figure>
 </div>
@@ -552,14 +556,13 @@
 <div class="main prose">
 <p><span class="s" data-src="e67ffd9c">Maharaja Sawai Ram Singh II set up a school of art at Jaipur in 1866, and blue glaze pottery thrived primarily under its aegis.</span> <span class="s" data-src="2aa3cf28">Hendley’s Memorials of the Jeypore Exhibition say that before the School of Art was established in 1866, two kinds of pottery, red and black, were made at Baswa, on the border nearest to Ulwar.</span> <span class="s" data-src="baab2cc0 ce64b533">The sources differ on the year the School opened: 1866 in the Jaipur Museum Handbook, 1868 in the Imperial Gazetteer of India.</span></p>
 <details class="differs"><summary>Sources differ: the School opened in 1866, or 1868</summary><div class="differs-body"><p><span class="s" data-src="ce64b533">The Imperial Gazetteer of India gives the Jaipur School of Art as opened in 1868, teaching drawing, painting, sculpture, wood-carving, pottery and gold and brass work, with a daily average attendance of 81 in 1904.</span></p></div></details>
-<p>The forms the revived School made are told with the motifs, before <a class="kv-figref inline" href="#fig-pot-motifs" data-fig-ref></a>. The School head potter’s notes on its moulds are in the making chapter, beside <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a>.</p>
 <p><span class="s" data-src="dfff289f">Under the School of Art’s director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-delhi" data-facts="431c9719 943280a2 9e9a6286 ded33f4d 4ff7a833" aria-labelledby="fig-delhi-t">
+<figure class="kv-fig wide" id="fig-delhi" data-facts="431c9719 943280a2 9e9a6286 ded33f4d 4ff7a833 cc96c228" aria-labelledby="fig-delhi-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-delhi-t">Two judges call Jaipur’s ware the same as Delhi’s: one finds Jaipur’s better in some respects, the other Delhi’s more vitreous and less white</h3>
@@ -597,9 +600,8 @@
 </div>
 <div class="fig-foot">
 <ol class="fig-list">
-<li><span class="no" aria-hidden="true">=</span><div class="body"><p class="lh">Jaipur and Ancient Egypt</p><p class="ptr">Fine white pottery with a thick semi-translucent glaze, the same as the Ushabti figures’: told with the pot’s layers, <a class="kv-figref inline" href="#fig-pot-layers" data-fig-ref></a>.</p></div></li>
+<li><span class="no" aria-hidden="true">=</span><div class="body"><p class="lh">Jaipur and Ancient Egypt, judged by Hendley</p><p><span class="s" data-src="cc96c228">Hendley’s Memorials of the Jeypore Exhibition say glazed pottery approaching the ancient Egyptian ware had been made in the School of Art for some years, the art introduced from Delhi.</span></p></div></li>
 <li><span class="no" aria-hidden="true">≈</span><div class="body"><p class="lh">Delhi, judged by Hendley</p><p><span class="s" data-src="4ff7a833">Hendley’s Jeypore Museum handbook judged Delhi’s white semi-translucent glazed pottery the same as the ware made in Jeypore, but somewhat more vitreous and less white.</span></p></div></li>
-<li><span class="no" aria-hidden="true">←</span><div class="body"><p class="lh">Delhi to Jaipur</p><p class="ptr">Bhola’s pupil is leg 11 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>; the martabans are niche 2 of <a class="kv-figref inline" href="#fig-chini" data-fig-ref></a>.</p></div></li>
 </ol>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 4 judgements</summary><div class="fig-scroll" role="region" aria-label="The three wares compared, as a table" tabindex="0"><table><caption>Delhi, Jaipur and Ancient Egypt, as the sources compare them</caption><thead><tr><th scope="col">Ware</th><th scope="col">What the sources say</th><th scope="col">Source</th></tr></thead><tbody>
@@ -626,7 +628,8 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-register" data-facts="e67ffd9c ac36d1cd 3da710ec 9e9a6286 b9849d54 dfff289f 3857a0d3 db7e1c02 21261e46 9183dbc7" aria-labelledby="fig-register-t">
+<div class="wide hs-pair">
+<figure class="kv-fig" id="fig-register" data-facts="e67ffd9c ac36d1cd 3da710ec 9e9a6286 b9849d54 dfff289f 3857a0d3 db7e1c02 21261e46 9183dbc7" aria-labelledby="fig-register-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-register-t">The School of Art’s pottery, 1866 to 1954 or 1957, as a register</h3>
@@ -678,10 +681,7 @@
 </tbody></table></div></details>
 </div>
 </figure>
-</div>
-
-<div class="spread">
-<figure class="kv-fig wide" id="fig-catalogue" data-facts="db7e1c02" aria-labelledby="fig-catalogue-t">
+<figure class="kv-fig" id="fig-catalogue" data-facts="db7e1c02" aria-labelledby="fig-catalogue-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-catalogue-t">The 1905 catalogue: 87 pieces, from four annas to five and a half rupees</h3>
@@ -718,6 +718,7 @@
 </tbody></table></div></details>
 </div>
 </figure>
+</div>
 </div>
 
 <div class="spread">

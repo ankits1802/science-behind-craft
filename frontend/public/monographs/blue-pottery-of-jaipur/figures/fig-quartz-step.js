@@ -19,7 +19,7 @@ BP.figure('fig-quartz-step', function (fig, kit) {
     phase = next;
     svg.setAttribute('data-phase', next);
     kit.say(next === 'beta'
-      ? '573 °C passed on the way up: alpha quartz turns to beta quartz, each grain 0.45% longer, straining the body around it.'
+      ? '573 °C passed on the way up: alpha quartz turns to beta quartz, each grain about 2 per cent larger in volume, straining the body around it.'
       : '573 °C passed on the way down: beta quartz turns back to alpha quartz and the grains shrink, straining the body again.');
   }
 

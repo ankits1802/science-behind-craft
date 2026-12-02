@@ -32,11 +32,30 @@
 #fig-making-stages .mk-tx > p.mk-after { margin-top: 8px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-making-stages .lk { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-inline-end: 6px; }
 #fig-making-stages .mk-phs { display: grid; gap: var(--space-4); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+#fig-making-stages .mk-strip { margin-bottom: var(--space-5); padding-bottom: var(--space-4); border-bottom: 1px solid var(--rule); }
+#fig-making-stages .mk-strip-h { margin-bottom: var(--space-2); font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-2); }
+#fig-making-stages .mk-strip svg { display: block; width: 100%; max-width: 720px; }
+#fig-making-stages .sw-wt { fill: var(--dye-quartz-white); }
+#fig-making-stages .sw-frame { fill: none; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#fig-making-stages .sw-dot circle, #fig-making-stages .sw-ashd { fill: var(--ink-3); }
+#fig-making-stages .sw-glz { fill: var(--ink-2); }
+#fig-making-stages .sw-seam { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+#fig-making-stages .sw-rawp { fill: none; stroke: var(--dye-cobalt-oxide-black); stroke-width: 1.6; vector-effect: non-scaling-stroke; }
+#fig-making-stages .sw-rawc { fill: var(--dye-cobalt-oxide-black); }
+#fig-making-stages .sw-tq { fill: var(--dye-copper-turquoise); stroke: var(--dye-cobalt); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#fig-making-stages .sw-co { fill: var(--dye-cobalt); }
 #fig-making-stages .mk-phs .cap { font-size: var(--text-label); }
-@media (min-width: 640px) { #fig-making-stages .mk-st { grid-template-columns: 116px minmax(0, 1fr); } #fig-making-stages .mk-phs { grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } }
+@media (min-width: 640px) { #fig-making-stages .mk-st { grid-template-columns: 116px minmax(0, 1fr); } #fig-making-stages .mk-phs { grid-template-columns: minmax(0, 0.667fr) minmax(0, 1.5fr) minmax(0, 1.5fr) minmax(0, 1.5fr); align-items: start; } }
 @media (min-width: 1024px) { #fig-making-stages .mk-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(5, auto); grid-auto-flow: column; } }
 @media print { #fig-making-stages .mk-st { break-inside: avoid; } }
-#fig-step-counts svg { display: block; max-width: 440px; margin-inline: auto; }
+#fig-step-counts .sc-body > svg { display: block; width: 100%; max-width: 440px; margin-inline: auto; }
+#fig-step-counts .sc-side { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
+#fig-step-counts .sc-ask { font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-step-counts .sc-key { display: grid; gap: var(--space-3); }
+#fig-step-counts .sc-key button { display: grid; grid-template-columns: minmax(0, 1fr) auto; justify-items: start; gap: 2px var(--space-3); min-height: var(--control-h); padding: var(--space-2) var(--space-4); border-radius: var(--radius-control); text-align: start; line-height: 1.3; }
+#fig-step-counts .sc-key button b { grid-column: 2; grid-row: 1 / span 2; align-self: center; font: 400 var(--text-h3)/1 var(--font-headline); }
+#fig-step-counts .sc-sub { font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 1024px) { #fig-step-counts .sc-body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--space-7); align-items: center; } #fig-step-counts .sc-body > svg { max-width: none; } #fig-step-counts .sc-side { margin-top: 0; } }
 #fig-step-counts .cord { stroke: var(--ink-2); stroke-width: 1.6; fill: none; vector-effect: non-scaling-stroke; }
 #fig-step-counts .cord-soc { stroke-dasharray: 5 3; }
 #fig-step-counts .bead { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
@@ -85,7 +104,10 @@
 #fig-mould-ash .ctl { display: grid; gap: 10px; }
 #fig-mould-ash .ctl .seg { justify-self: start; }
 @media print { #fig-mould-ash .mv-st { display: block; } #fig-mould-ash .mvp { visibility: visible; margin-top: 6px; } }
-#fig-vase-parts .vp-stage { position: relative; max-width: 400px; margin-inline: auto; }
+#making .mk-pair { display: grid; gap: var(--space-6); align-items: start; }
+#making .mk-pair > .kv-fig { margin-block: 8px; }
+@media (min-width: 1024px) { #making .mk-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); } }
+#fig-vase-parts .vp-stage { position: relative; max-width: 480px; margin-inline: auto; }
 #fig-vase-parts .vp-stage svg { display: block; width: 100%; }
 #fig-vase-parts .vp-gl { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
 #fig-vase-parts .vp-gl:active { cursor: grabbing; }
@@ -105,7 +127,7 @@
 #fig-vase-parts .vp-stage[data-view="joined"] .joined { display: inline; }
 #fig-vase-parts .ctl { display: flex; flex-wrap: wrap; gap: 10px; }
 @media print { #fig-vase-parts .vp-gl { display: none; } #fig-vase-parts .vp-stage[data-gl="on"] .vp-still { visibility: visible; } }
-#fig-wheel-circle svg { display: block; max-width: 400px; margin-inline: auto; touch-action: manipulation; }
+#fig-wheel-circle svg { display: block; width: 100%; max-width: 480px; margin-inline: auto; touch-action: manipulation; }
 #fig-wheel-circle .wheel { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-wheel-circle .head { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-wheel-circle .plate { fill: var(--dye-quartz-white); stroke: var(--ink-1); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -190,6 +212,10 @@
 <p class="chart-dek"><span class="s" data-src="1089c9df">A 2010 baseline study found that usually the artisan or their family members carry out every stage, from preparing the raw material to the finished product.</span></p>
 </figcaption>
 <div class="fig-body">
+<div class="mk-strip">
+<p class="mk-strip-h">The surface of the piece after each stage</p>
+<svg viewBox="0 0 328 56" data-fit role="img" aria-labelledby="fig-making-stages-sw-t fig-making-stages-sw-d"><title id="fig-making-stages-sw-t">Ten swatches, the surface of the vase after each stage</title><desc id="fig-making-stages-sw-d">Stages 1 to 7 leave the surface white: dough, the rolled round, the dough in its mould with ash, the dried half, the joined parts with their seam, the smoothed piece and the white base coat. After stage 8 a flower is outlined in black cobalt paste. After stage 9 the same black flower lies under a coat of unfired glaze. After stage 10, the firing, the outline is cobalt blue and the petals turquoise on white.</desc><defs><pattern id="fig-making-stages-sw-ash" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="sw-ashd" cx="1.5" cy="1.5" r="0.9"/><circle class="sw-ashd" cx="4" cy="3.8" r="0.7"/></pattern><pattern id="fig-making-stages-sw-glaze" width="6" height="6" patternUnits="userSpaceOnUse"><circle class="sw-glz" cx="2" cy="2" r="0.8"/><circle class="sw-glz" cx="5" cy="4.6" r="0.6"/></pattern></defs><rect class="sw-wt" x="1" y="2" width="30" height="30"/><g class="sw-dot"><circle cx="8" cy="9" r="0.9"/><circle cx="20" cy="12" r="0.9"/><circle cx="13" cy="21" r="0.9"/><circle cx="25" cy="25" r="0.9"/><circle cx="7" cy="27" r="0.9"/></g><rect class="sw-frame" x="1" y="2" width="30" height="30"/><text class="lab" x="16" y="50" text-anchor="middle">1</text><rect class="sw-wt" x="33.8" y="2" width="30" height="30"/><rect class="sw-frame" x="33.8" y="2" width="30" height="30"/><text class="lab" x="48.8" y="50" text-anchor="middle">2</text><rect class="sw-wt" x="66.6" y="2" width="30" height="30"/><rect x="66.6" y="2" width="30" height="30" fill="url(#fig-making-stages-sw-ash)"/><rect class="sw-frame" x="66.6" y="2" width="30" height="30"/><text class="lab" x="81.6" y="50" text-anchor="middle">3</text><rect class="sw-wt" x="99.4" y="2" width="30" height="30"/><rect class="sw-frame" x="99.4" y="2" width="30" height="30"/><text class="lab" x="114.4" y="50" text-anchor="middle">4</text><rect class="sw-wt" x="132.2" y="2" width="30" height="30"/><path class="sw-seam" d="M132.2 17 H162.2"/><rect class="sw-frame" x="132.2" y="2" width="30" height="30"/><text class="lab" x="147.2" y="50" text-anchor="middle">5</text><rect class="sw-wt" x="165" y="2" width="30" height="30"/><rect class="sw-frame" x="165" y="2" width="30" height="30"/><text class="lab" x="180" y="50" text-anchor="middle">6</text><rect class="sw-wt" x="197.8" y="2" width="30" height="30"/><rect class="sw-frame" x="197.8" y="2" width="30" height="30"/><text class="lab" x="212.8" y="50" text-anchor="middle">7</text><rect class="sw-wt" x="230.6" y="2" width="30" height="30"/><g class="sw-raw"><ellipse class="sw-rawp" cx="245.6" cy="10.8" rx="2.3" ry="4.4" transform="rotate(0 245.6 10.8)"/><ellipse class="sw-rawp" cx="251.0" cy="13.9" rx="2.3" ry="4.4" transform="rotate(60 251.0 13.9)"/><ellipse class="sw-rawp" cx="251.0" cy="20.1" rx="2.3" ry="4.4" transform="rotate(120 251.0 20.1)"/><ellipse class="sw-rawp" cx="245.6" cy="23.2" rx="2.3" ry="4.4" transform="rotate(180 245.6 23.2)"/><ellipse class="sw-rawp" cx="240.2" cy="20.1" rx="2.3" ry="4.4" transform="rotate(240 240.2 20.1)"/><ellipse class="sw-rawp" cx="240.2" cy="13.9" rx="2.3" ry="4.4" transform="rotate(300 240.2 13.9)"/><circle class="sw-rawc" cx="245.6" cy="17" r="2.6"/></g><rect class="sw-frame" x="230.6" y="2" width="30" height="30"/><text class="lab" x="245.6" y="50" text-anchor="middle">8</text><rect class="sw-wt" x="263.4" y="2" width="30" height="30"/><g class="sw-raw"><ellipse class="sw-rawp" cx="278.4" cy="10.8" rx="2.3" ry="4.4" transform="rotate(0 278.4 10.8)"/><ellipse class="sw-rawp" cx="283.8" cy="13.9" rx="2.3" ry="4.4" transform="rotate(60 283.8 13.9)"/><ellipse class="sw-rawp" cx="283.8" cy="20.1" rx="2.3" ry="4.4" transform="rotate(120 283.8 20.1)"/><ellipse class="sw-rawp" cx="278.4" cy="23.2" rx="2.3" ry="4.4" transform="rotate(180 278.4 23.2)"/><ellipse class="sw-rawp" cx="273.0" cy="20.1" rx="2.3" ry="4.4" transform="rotate(240 273.0 20.1)"/><ellipse class="sw-rawp" cx="273.0" cy="13.9" rx="2.3" ry="4.4" transform="rotate(300 273.0 13.9)"/><circle class="sw-rawc" cx="278.4" cy="17" r="2.6"/></g><rect x="263.4" y="2" width="30" height="30" fill="url(#fig-making-stages-sw-glaze)"/><rect class="sw-frame" x="263.4" y="2" width="30" height="30"/><text class="lab" x="278.4" y="50" text-anchor="middle">9</text><rect class="sw-wt" x="296.2" y="2" width="30" height="30"/><ellipse class="sw-tq" cx="311.2" cy="10.8" rx="2.3" ry="4.4" transform="rotate(0 311.2 10.8)"/><ellipse class="sw-tq" cx="316.6" cy="13.9" rx="2.3" ry="4.4" transform="rotate(60 316.6 13.9)"/><ellipse class="sw-tq" cx="316.6" cy="20.1" rx="2.3" ry="4.4" transform="rotate(120 316.6 20.1)"/><ellipse class="sw-tq" cx="311.2" cy="23.2" rx="2.3" ry="4.4" transform="rotate(180 311.2 23.2)"/><ellipse class="sw-tq" cx="305.8" cy="20.1" rx="2.3" ry="4.4" transform="rotate(240 305.8 20.1)"/><ellipse class="sw-tq" cx="305.8" cy="13.9" rx="2.3" ry="4.4" transform="rotate(300 305.8 13.9)"/><circle class="sw-co" cx="311.2" cy="17" r="2.6"/><rect class="sw-frame" x="296.2" y="2" width="30" height="30"/><text class="lab" x="311.2" y="50" text-anchor="middle">10</text></svg>
+</div>
 <ol class="mk-list">
 <li class="mk-st">
 <svg class="mk-d" viewBox="0 0 150 200" role="img" aria-labelledby="fig-making-stages-d1"><title id="fig-making-stages-d1">Stage 1: the materials sieved to a powder, and a mound of dough on a slab</title><g transform="matrix(0.6 0 0 0.6 -23.4 -0.5)">
@@ -349,6 +375,7 @@
 <figure class="plate"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-960.jpg 533w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 33vw, 100vw" width="533" height="800" alt="From above, a young man bent over a round stone wheel head, his hands round a small white piece at its centre." loading="lazy" decoding="async"></div><figcaption><p class="cap">A base attached on the potter’s wheel.</p><p class="credit" data-credit="base-turned-on-wheel"></p></figcaption></figure>
 <figure class="plate"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 33vw, 100vw" width="800" height="533" alt="A hand rubbing an upturned white cup in circles on a stone slab, rings of white dust round it." loading="lazy" decoding="async"></div><figcaption><p class="cap">Rough edges smoothed by rubbing on a stone.</p><p class="credit" data-credit="edges-rubbed-on-stone"></p></figcaption></figure>
 <figure class="plate"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 33vw, 100vw" width="800" height="533" alt="A young man seated cross-legged on a workshop floor, smoothing a round white piece pierced with holes; stacks of white pieces round him and a pale green wall behind." loading="lazy" decoding="async"></div><figcaption><p class="cap">A dried piece smoothed again in the workshop.</p><p class="credit" data-credit="workshop-smoothing-pieces"></p></figcaption></figure>
+<figure class="plate"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/painted-pieces-drying-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/painted-pieces-drying-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/painted-pieces-drying-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 30vw, 100vw" width="800" height="533" alt="Six small oval plates on a concrete floor, each painted with an elephant under a patterned cloth, on yellow, pale lilac and brown grounds." loading="lazy" decoding="async"></div><figcaption><p class="cap">Painted pieces laid out to dry after painting.</p><p class="credit" data-credit="painted-pieces-drying"></p></figcaption></figure>
 </div>
 </div>
 <div class="fig-foot">
@@ -368,7 +395,7 @@
 <h3 class="chart-title" id="fig-step-counts-t">Nine, eleven or twelve: three documents count one process</h3>
 <p class="chart-dek"><span class="s" data-src="9f669c93 bf3c2a14 db61a144">Both GI documents name the same nine steps in the same order, the base before finishing; the CBSE manual names twelve and puts finishing before the base.</span></p>
 </figcaption>
-<div class="fig-body">
+<div class="fig-body sc-body">
 <svg viewBox="0 0 328 396" data-fit role="img" aria-labelledby="fig-step-counts-st fig-step-counts-sd"><title id="fig-step-counts-st">Three cords of beads, one bead for each step a document names</title><desc id="fig-step-counts-sd">On the left, the CBSE manual’s twelve steps: dough, moulds, casting, scrubbing, finishing, base, smoothening, designing, colour making, painting, glazing, firing. On the right, two cords side by side for the GI form and the statement of case, each with the same nine steps: dough, glaze making, bharan nikaalna, pendi lagana, rezmaal ka kaam, astaar lagana, rangaai, bharana and pakana. The GI form’s cord ends with two empty beads, because it says eleven steps and names nine. Lines join the steps both lists name with the same word: dough to dough, finishing to rezmaal ka kaam, base to pendi lagana, painting to rangaai, and firing to pakana. The base and finishing lines cross.</desc>
 <text class="lab strong" x="132" y="16" text-anchor="end">CBSE manual</text>
 <text class="lab" x="132" y="32" text-anchor="end">twelve named</text>
@@ -420,14 +447,17 @@
 <text class="lab" x="202" y="284">9 Pakana</text>
 </g>
 </svg>
-</div>
-<div class="fig-foot">
-<div class="fig-key" role="toolbar" aria-label="Light one document’s cord">
-<button type="button" aria-pressed="false" data-part="cbse" data-name="The CBSE manual names twelve steps">CBSE manual <b>12</b></button>
-<button type="button" aria-pressed="false" data-part="form" data-name="The GI form says eleven steps and names nine">GI form <b>11</b></button>
-<button type="button" aria-pressed="false" data-part="soc" data-name="The statement of case says nine steps and names nine">Statement of case <b>9</b></button>
+<div class="sc-side">
+<p class="sc-ask">Light one document’s cord:</p>
+<div class="fig-key sc-key" role="toolbar" aria-label="Light one document’s cord">
+<button type="button" aria-pressed="false" data-part="cbse" data-name="The CBSE manual names twelve steps">CBSE manual <b>12</b><span class="sc-sub">twelve named, finishing before the base</span></button>
+<button type="button" aria-pressed="false" data-part="form" data-name="The GI form says eleven steps and names nine">GI form <b>11</b><span class="sc-sub">says eleven, names nine</span></button>
+<button type="button" aria-pressed="false" data-part="soc" data-name="The statement of case says nine steps and names nine">Statement of case <b>9</b><span class="sc-sub">says nine, names nine</span></button>
 </div>
 <ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-join" d="M1 6 H21"/></svg>The same word in both lists</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="k-empty" cx="11" cy="6" r="4.5"/></svg>Counted, never named</li></ul>
+</div>
+</div>
+<div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 21 steps</summary><div class="fig-scroll" role="region" aria-label="The steps of each document, as a table" tabindex="0"><table><caption>The steps as each document names them</caption><thead><tr><th scope="col">Place</th><th scope="col">CBSE manual</th><th scope="col">GI form and statement of case</th></tr></thead><tbody><tr><th scope="row">1</th><td>Making of the dough</td><td>Preparation of dough</td></tr><tr><th scope="row">2</th><td>Making of the moulds</td><td>Glaze making</td></tr><tr><th scope="row">3</th><td>Casting of the products</td><td><i>Bharan nikaalna</i>, fabrication of the wares</td></tr><tr><th scope="row">4</th><td>Scrubbing</td><td><i>Pendi lagana</i>, addition of the base</td></tr><tr><th scope="row">5</th><td>Finishing</td><td><i>Rezmaal ka kaam</i>, finishing</td></tr><tr><th scope="row">6</th><td>Attaching the base</td><td><i>Astaar lagana</i>, application of the white base colour</td></tr><tr><th scope="row">7</th><td>Smoothening</td><td><i>Rangaai</i>, painting the design</td></tr><tr><th scope="row">8</th><td>Designing</td><td><i>Bharana</i> or <i>bhatti ko jamana</i>, loading the kiln</td></tr><tr><th scope="row">9</th><td>Colour making</td><td><i>Pakana</i>, firing</td></tr><tr><th scope="row">10</th><td>Painting</td><td>The GI form counts eleven steps; none is named</td></tr><tr><th scope="row">11</th><td>Glazing</td><td>The GI form counts eleven steps; none is named</td></tr><tr><th scope="row">12</th><td>Firing</td><td></td></tr></tbody></table></div></details>
@@ -531,7 +561,8 @@
 
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-vase-parts" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-vase-parts.js" data-facts="84a05e0e 06e99db1 1f90e13e 3ea8378f 20f22ef7" aria-labelledby="fig-vase-parts-t">
+<div class="wide mk-pair">
+<figure class="kv-fig" id="fig-vase-parts" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-vase-parts.js" data-facts="84a05e0e 06e99db1 1f90e13e 3ea8378f 20f22ef7" aria-labelledby="fig-vase-parts-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-vase-parts-t">The round belly is two moulded halves, between a turned neck and a turned base</h3>
@@ -591,11 +622,7 @@
 <details class="fig-table"><summary>All 4 parts</summary><div class="fig-scroll" role="region" aria-label="The four parts, as a table" tabindex="0"><table><caption>The parts of one vase</caption><thead><tr><th scope="col">Part</th><th scope="col">Made</th><th scope="col">Joined</th></tr></thead><tbody><tr><th scope="row">Neck</th><td>Turned on the wheel</td><td>Edges wetted, joined with dough</td></tr><tr><th scope="row">Upper half</th><td>Pressed in a mould</td><td>Edges wetted, joined with dough</td></tr><tr><th scope="row">Lower half</th><td>Pressed in a mould</td><td>Edges wetted, joined with dough</td></tr><tr><th scope="row">Base</th><td>Turned on the wheel; at one workshop thrown onto the upturned form</td><td>Attached with dough, sprinkled with water until leather hard</td></tr></tbody></table></div></details>
 </div>
 </figure>
-</div>
-
-
-<div class="spread">
-<figure class="kv-fig wide" id="fig-wheel-circle" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-wheel-circle.js" data-facts="f2426841 5f9e5900 ab3382a7 9ad56bb8" aria-labelledby="fig-wheel-circle-t">
+<figure class="kv-fig" id="fig-wheel-circle" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-wheel-circle.js" data-facts="f2426841 5f9e5900 ab3382a7 9ad56bb8" aria-labelledby="fig-wheel-circle-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-wheel-circle-t">The wheel turns, the brush stays still, and the ring comes out true</h3>
@@ -632,6 +659,7 @@
 <details class="fig-table"><summary>All 3 rings</summary><div class="fig-scroll" role="region" aria-label="The rings, as a table" tabindex="0"><table><caption>What the lab draws, and from which fact</caption><thead><tr><th scope="col">Drawn</th><th scope="col">From</th></tr></thead><tbody><tr><th scope="row">A white plate</th><td>The white base coat gives a clear white base for painting</td></tr><tr><th scope="row">A pencil ring</th><td>The design is sketched in pencil first</td></tr><tr><th scope="row">A ring drawn by the turning wheel</th><td>The brush tip touched to the piece on the wheel draws a neat line</td></tr><tr><th scope="row">Fired cobalt</th><td>The oxide of cobalt becomes a deep blue on firing</td></tr></tbody></table></div></details>
 </div>
 </figure>
+</div>
 </div>
 
 <div class="spread">
