@@ -4,12 +4,13 @@ from datetime import UTC, datetime, timedelta
 
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Claim, ClaimSource, Craft, CraftPageSnapshot, Source, SourceUpkeep
+from app.models import AuditLog, Claim, ClaimSource, Craft, CraftPageSnapshot, Source, SourceUpkeep
 from app.research.craft_page import CRAFT_PAGE_SCHEMA_VERSION
 from app.services.craft_page_stamp import page_stamp
+from app.services.source_titles import RETITLED
 from app.services.static_pages import static_pages
 from app.services.upkeep_archive import archive_sources, sources_at_risk
 from app.services.upkeep_pages import stale_crafts
@@ -28,6 +29,7 @@ SITE = "https://upkeep-test.example.org"
 CRAFT = uuid.UUID("5e1f0000-0000-4000-8000-000000000001")
 CONCEPT_SUBJECT = uuid.UUID("5e1f0000-0000-4000-8000-000000000002")
 TEXT = "Harde, the fruit of Terminalia chebula, gives the cloth its first yellow."
+SAVED_PATH = chr(92).join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
 
 
 def source_id(n: int) -> uuid.UUID:
@@ -119,6 +121,34 @@ async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession)
     await recheck_quotes(session, fetcher, now=NOW + timedelta(days=31), limit=100_000)
     kept = await session.get(SourceUpkeep, source_id(2), populate_existing=True)
     assert kept is not None and (kept.outcome, kept.failures) == ("FAILED", 2)
+
+
+async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_title_stays(
+    session: AsyncSession,
+) -> None:
+    titles = {6: SAVED_PATH, 7: "<em>IARC Monographs</em> Volume 131: Cobalt", 8: "Taj Mahal"}
+    for n, title in titles.items():
+        await cited(session, n, ["the fruit of Terminalia chebula"], url=f"{SITE}/titled-{n}")
+        await session.execute(update(Source).where(Source.id == source_id(n)).values(title=title))
+    pages = {
+        f"{SITE}/titled-{n}": fetched_page(f"{SITE}/titled-{n}", f"Harde in the dyer's vat\n{TEXT}")
+        for n in titles
+    }
+    await recheck_quotes(session, ScriptedFetcher(pages), now=NOW, limit=100_000)
+    stored = dict(
+        (
+            await session.execute(select(Source.id, Source.title).where(Source.url.like(f"{SITE}/titled-%")))
+        ).all()
+    )
+    assert stored == {
+        source_id(6): "Harde in the dyer's vat",
+        source_id(7): "IARC Monographs Volume 131: Cobalt",
+        source_id(8): "Taj Mahal",
+    }
+    audited = await session.scalars(
+        select(AuditLog.targetId).where(AuditLog.action == RETITLED, AuditLog.actorKind == "SYSTEM")
+    )
+    assert {str(source_id(6)), str(source_id(7))} <= set(audited)
 
 
 async def test_only_open_live_unarchived_sources_without_a_doi_are_archived(session: AsyncSession) -> None:

@@ -1,7 +1,7 @@
 import pytest
 
 from app.fetcher.extract import content_type_of, extract
-from app.fetcher.metadata_text import metadata_text
+from app.fetcher.metadata_text import metadata_text, metadata_title
 from app.fetcher.pdf import pdf_text
 from app.research.fetcher import FETCH_TEXT_MAX_CHARS, FetchRefused, PageMetadata
 from app.research.quotes import quote_occurs
@@ -20,6 +20,7 @@ from .site import fixture
 URL = "https://crafts.example.org/ajrakh/resist-printing"
 PDF_URL = "https://crafts.example.org/notes.pdf"
 TECHNOLOGY_URL = "https://crafts.example.org/technologies/blue-pottery"
+SAVED_PATH = chr(92).join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
 SUMMARY_ITEMS = (
     "Developed Lead-free Body possessing Dry Strength ~ 150% higher.",
     "Developed Blue Pottery with Lead-free Engobe and Glaze having Fired Strength ~ 405% Higher.",
@@ -211,6 +212,24 @@ def test_a_quote_either_side_of_the_replaced_character_is_still_found() -> None:
 def test_a_metadata_string_leaves_the_parser_through_the_same_cleaning() -> None:
     title = f"Survey{chr(0xD835)} of Jaipur{chr(0x200B)} blue pottery"
     assert metadata_text(title, 1000) == f"Survey{REPLACEMENT_CHARACTER} of Jaipur blue pottery"
+    assert metadata_title(title) == f"Survey{REPLACEMENT_CHARACTER} of Jaipur blue pottery"
+
+
+@pytest.mark.parametrize("title", [SAVED_PATH, "NEW Report 1-6-2010.pmd"])
+def test_a_pdf_whose_title_is_a_saved_file_s_path_or_name_states_no_title(title: str) -> None:
+    body = pdf_with_pages(["Indian Minerals Yearbook 2022", "Cobalt"], title=title, author="R. Iyer")
+    _, _, metadata = pdf_text(PDF_URL, body)
+    assert metadata == PageMetadata(title=None, authors=["R. Iyer"])
+
+
+def test_a_metadata_title_is_unescaped_once_and_loses_its_markup_and_footnote_marks() -> None:
+    assert (
+        metadata_title("<em>IARC Monographs</em> Volume 131: Cobalt") == "IARC Monographs Volume 131: Cobalt"
+    )
+    assert metadata_title("&lt;em&gt;IARC Monographs&lt;/em&gt; Volume 131") == "IARC Monographs Volume 131"
+    assert metadata_title("Frit - Wikipedia[3]") == "Frit - Wikipedia"
+    assert metadata_title("<br>") is None
+    assert metadata_title(None) is None
 
 
 def _technology_text() -> str:

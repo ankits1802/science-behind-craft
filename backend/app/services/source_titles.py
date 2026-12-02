@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.errors import InvalidInput
 from app.models import ClaimSource, Source
 from app.research.front_page import producer_token
-from app.research.source_titles import junk_title
+from app.research.source_titles import junk_title, misread_title, title_text, usable_title
 from app.research.storable import storable_text
 
 from . import audit
@@ -22,6 +22,7 @@ __all__ = [
     "junk_titled",
     "producer_authored",
     "retitle_junk",
+    "retitle_misread",
     "retitle_source",
 ]
 
@@ -63,8 +64,24 @@ async def retitle_junk(session: AsyncSession, source_id: uuid.UUID, title: str) 
     stored = await session.scalar(select(Source.title).where(Source.id == source_id))
     if stored is None or not junk_title(stored):
         return False
-    await session.execute(
-        update(Source).where(Source.id == source_id).values(title=storable_text(title.strip()))
+    await _set_title(session, source_id, title)
+    return True
+
+
+async def retitle_misread(session: AsyncSession, source_id: uuid.UUID, read: str | None) -> bool:
+    stored = await session.scalar(select(Source.title).where(Source.id == source_id))
+    if stored is None or not misread_title(stored):
+        return False
+    title = usable_title(title_text(stored), read)
+    if title is None:
+        return False
+    await _set_title(session, source_id, title)
+    await audit.record(
+        session,
+        action=RETITLED,
+        target_type="Source",
+        target_id=source_id,
+        detail={"from": stored, "to": title},
     )
     return True
 
@@ -98,9 +115,7 @@ async def retitle_source(session: AsyncSession, source_id: uuid.UUID, title: str
     before = await session.scalar(select(Source.title).where(Source.id == source_id))
     if before is None:
         raise InvalidInput(f"No source has the id {source_id}")
-    await session.execute(
-        update(Source).where(Source.id == source_id).values(title=storable_text(title.strip()))
-    )
+    await _set_title(session, source_id, title)
     await audit.record(
         session,
         action=RETITLED,
@@ -110,6 +125,12 @@ async def retitle_source(session: AsyncSession, source_id: uuid.UUID, title: str
         detail={"from": before, "to": title.strip()},
     )
     return before
+
+
+async def _set_title(session: AsyncSession, source_id: uuid.UUID, title: str) -> None:
+    await session.execute(
+        update(Source).where(Source.id == source_id).values(title=storable_text(title.strip()))
+    )
 
 
 async def _citation_counts(session: AsyncSession, source_ids: list[uuid.UUID]) -> dict[uuid.UUID, int]:

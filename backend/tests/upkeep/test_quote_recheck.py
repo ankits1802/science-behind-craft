@@ -24,6 +24,8 @@ PAGE = f"Alum, a double sulphate, binds the madder red to the cotton.\nIt is boi
 PAGE_URL = "https://crafts.example.org/ajrakh/mordants"
 GONE_URL = "https://crafts.example.org/ajrakh/missing"
 ROBOTS_URL = "https://crafts.example.org/ajrakh/private"
+PDF_URL = "https://ibm.gov.in/writereaddata/files/171015789265eef0449c986Cobalt_2022.pdf"
+SAVED_PATH = chr(92).join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
 
 
 def test_a_quote_found_in_the_fetched_text_passes_and_one_missing_fails() -> None:
@@ -52,6 +54,7 @@ class Recorded:
         self.fetches: list[tuple[uuid.UUID, str, str | None]] = []
         self.verdicts: dict[uuid.UUID, str] = {}
         self.limits: list[int] = []
+        self.retitles: list[tuple[uuid.UUID, str | None]] = []
         self.commits = 0
 
     async def commit(self) -> None:
@@ -83,9 +86,14 @@ def recorded(monkeypatch: pytest.MonkeyPatch) -> Recorded:
     async def record_verdicts(session: Any, verdicts: dict[uuid.UUID, str], now: Any) -> None:
         seen.verdicts.update(verdicts)
 
+    async def retitle_misread(session: Any, source_id: uuid.UUID, read: str | None) -> bool:
+        seen.retitles.append((source_id, read))
+        return read is not None
+
     monkeypatch.setattr(upkeep_quotes, "sources_due", sources_due)
     monkeypatch.setattr(upkeep_quotes, "record_fetch", record_fetch)
     monkeypatch.setattr(upkeep_quotes, "_record_verdicts", record_verdicts)
+    monkeypatch.setattr(upkeep_quotes, "retitle_misread", retitle_misread)
     return seen
 
 
@@ -108,8 +116,26 @@ async def test_each_source_records_its_fetch_outcome_and_its_quotes(recorded: Re
         "quotesFailed": 1,
         "quotesUndecided": 0,
         "fetcherUnavailable": False,
+        "sourcesRetitled": 1,
     }
     assert recorded.commits == 1
+
+
+async def test_each_source_offers_the_title_its_page_states_to_heal_a_misread_one(recorded: Recorded) -> None:
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE), GONE_URL: gone(GONE_URL)})
+    await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert recorded.retitles == [
+        (uuid.UUID(int=10), "Alum, a double sulphate, binds the madder red to the cotton."),
+        (uuid.UUID(int=11), None),
+        (uuid.UUID(int=12), None),
+    ]
+
+
+async def test_a_pdf_whose_file_names_no_title_offers_its_first_heading() -> None:
+    text = "\n".join([SAVED_PATH, "Indian Minerals Yearbook 2022[1]", "(Part- II : Metals & Alloys)"])
+    page = fetched_page(PDF_URL, text).model_copy(update={"content_type": "application/pdf"})
+    check = await check_source(ScriptedFetcher({PDF_URL: page}), DueSource(uuid.UUID(int=14), PDF_URL, ()))
+    assert (check.outcome, check.title) == ("FETCHED", "Indian Minerals Yearbook 2022")
 
 
 async def test_the_night_checks_no_more_sources_than_its_bound(recorded: Recorded) -> None:

@@ -12,7 +12,8 @@ moved are refreshed on the CDN; a night that changed nothing sends nothing. Answ
 constant, so a night's work and its load on other sites are known in advance.
 Operators and the engineers who add a step read it.
 
-Last reviewed: 2026-11-23 (step 3d, decision 0150; Refresh pages now, decision 0170).
+Last reviewed: 2026-12-03 (step 1's titles, decision 0264; step 3d, decision 0150; Refresh pages now,
+decision 0170).
 
 | For | Read |
 |---|---|
@@ -21,6 +22,7 @@ Last reviewed: 2026-11-23 (step 3d, decision 0150; Refresh pages now, decision 0
 | The healing tasks open work computes from these verdicts | [open-work.md](open-work.md) |
 | How a fact repaired by a new source returns to its pages | [knowledge-writes.md](knowledge-writes.md), Source proposals and Pages follow their facts |
 | Why answers leave a held fact out | [decision 0121](../decisions/0121-quote-visibility.md) |
+| Why the re-check also re-titles a source whose title is a file's path or name, markup or a footnote mark | [decision 0264](../decisions/0264-a-source-s-title-is-never-a-file-s-path-or-name-markup-or-a-footnote-mark.md) |
 | The box, the deploy hook and the secrets | [RUNBOOK.md](../RUNBOOK.md), Nightly upkeep and page builds |
 
 ```mermaid
@@ -54,7 +56,7 @@ The workflow runs `python -m app.scripts.nightly_upkeep` as the `kalavigyan` use
 
 | Step | Module | Bound (constant) | Records |
 |---|---|---|---|
-| 1. Re-verify quotes | `services/upkeep_quotes.py` | `QUOTE_SOURCES_PER_NIGHT` = 50 sources; a source is due again after `QUOTE_RECHECK_AFTER` = 30 days, or after `FAILING_RECHECK_AFTER` = 7 days when its last fetch failed or one of its quotes failed | `ClaimSource.quoteCheck` (`PASS`/`FAIL`) and `checkedAt`; `SourceUpkeep` (outcome, failures, problem) |
+| 1. Re-verify quotes | `services/upkeep_quotes.py` | `QUOTE_SOURCES_PER_NIGHT` = 50 sources; a source is due again after `QUOTE_RECHECK_AFTER` = 30 days, or after `FAILING_RECHECK_AFTER` = 7 days when its last fetch failed or one of its quotes failed | `ClaimSource.quoteCheck` (`PASS`/`FAIL`) and `checkedAt`; `SourceUpkeep` (outcome, failures, problem); `Source.title` when it is misread, with `AuditLog` action `source.retitled` (decision 0264) |
 | 1a. Hold and heal | `services/upkeep_healing.py`, `services/claim_holds.py`, `services/upkeep_links.py` | every claim, once; `ARCHIVES_ATTACHED_PER_NIGHT` = 200 | `AuditLog` actions `upkeep.claims_held` and `upkeep.claims_lifted` with the ids; `Source.externalIds.archivedUrl` for a rotten source with a saved snapshot |
 | 2. Archive sources at risk | `services/upkeep_archive.py`, adapter `sources/wayback_save.py` | `ARCHIVES_PER_NIGHT` = 10; a failed save is retried after `ARCHIVE_RETRY_AFTER` = 30 days | `SourceUpkeep.archiveUrl`, `archivedAt`, `archiveTriedAt` |
 | 3. Sweep orphaned concepts | `services/orphan_concepts.py` | `ORPHANS_PER_NIGHT` = 500; a concept stands at least `ORPHAN_MIN_AGE` = 7 days | `AuditLog` action `upkeep.orphans_reported` with the ids reported |
@@ -89,6 +91,14 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   fetcher will not read) records `REFUSED` and its reason; a failure (gone, unreachable, rate
   limited) records `FAILED` with its kind and status and adds one to `failures`, which returns to
   0 at the next good fetch. `failures` is the link-rot signal.
+- **A title that is not a title** is re-titled (`source_titles.retitle_misread`, decision 0264): a
+  stored title that is a file's path or name, or carries a tag, an entity or a footnote mark
+  (`research/source_titles.misread_title`), becomes its own words with markup and marks dropped
+  when they make a title of three words or more, else the title the page read states, as a
+  proposal reads it (`candidate_sources.read_title`: its metadata title, a PDF's first-page
+  title, its first heading). A fetch that fails offers no page title. A title that only has fewer
+  than three words is left as it is. Each change is an `AuditLog` row `source.retitled` with the
+  title before and after.
 - **A night when the fetcher itself is away** blames no source: when every one of at least
   `FETCHER_OUTAGE_MIN` = 3 due sources failed as unreachable with no HTTP status, nothing is
   recorded, the report says `fetcherUnavailable`, and the run is not `ok`. The night's results are
@@ -310,7 +320,7 @@ night. Neither changes `ok`.
 
 ```
 {ok, quotes {sourcesChecked, fetched, refused, unreachable, quotesPassed, quotesFailed, quotesUndecided,
-         fetcherUnavailable},
+         fetcherUnavailable, sourcesRetitled},
  healing {claimsHeld, claimsLifted, heldNow, corroborate, sourcesRotten, archivesAttached, pagesRefreshed},
  archive {archived, archiveFailed},
  orphans {orphansFound, orphansRemoved, orphansReported, orphans[{id, name, type, craftId}]},
