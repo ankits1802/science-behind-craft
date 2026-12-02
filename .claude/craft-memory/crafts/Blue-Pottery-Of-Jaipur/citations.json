@@ -3663,6 +3663,11 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "all black decorations contained iron and chromium, but no manganese, indicating the sole use of black-iron-chromium pigments",
+          "locator": "section 3.5, line 116"
+        },
+        {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "The XRF analyses showed that all black decorations contained iron and chromium, but no manganese, indicating the sole use of black-iron-chromium pigments.",
           "locator": "section 3.5, lines 486-487"
@@ -3802,6 +3807,11 @@
       "field": "CHEMISTRY",
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "If alkali components or tin are present in significant quantities, copper will give a bluish to turquoise shade, whereas it will turn green in high lead glazes [22,31,35]",
+          "locator": "section 3.4, line 103"
+        },
         {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "If alkali components or tin are present in significant quantities, copper will give a bluish to turquoise shade, whereas it will turn green in high lead glazes",
@@ -4033,6 +4043,11 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "Most colours are obtained by metal ions dissolved in the glassy matrix. The principal ions used are copper and cobalt (Figure 7)",
+          "locator": "section 3.4, line 103"
+        },
+        {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "Most colours are obtained by metal ions dissolved in the glassy matrix. The principal ions used are copper and cobalt",
           "locator": "section 3.4, lines 454-455"
@@ -4073,6 +4088,11 @@
       "field": "CHEMISTRY",
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "iron XRF signals were obtained from the brown-red decoration, and the presence of hematite Fe2O3 as the colouring agent was confirmed by Raman spectroscopy",
+          "locator": "section 3.5, line 117"
+        },
         {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "Strong iron XRF signals were obtained from the brown-red decoration, and the presence of hematite Fe2O3 as the colouring agent was confirmed by Raman spectroscopy.",
@@ -4182,6 +4202,23 @@
           "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
           "quote": "They will slide across one another although considerable force is required to pull them apart.",
           "locator": "Ceramic Materials, Plasticity, p. 15"
+        }
+      ]
+    },
+    "54a19232-52a6-4056-8c44-2f18b26f7f9d": {
+      "text": "Shepard's Ceramics for the Archaeologist says steam trapped by too rapid firing shatters pottery, so thorough drying is essential before a vessel is fired.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "Shattering of pottery from steam trapped by too rapid firing",
+          "locator": "Ceramic Processes, Firing schedule, Water smoking, p. 81"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "Thorough drying is essential; otherwise expansion of steam on firing will shatter a vessel.",
+          "locator": "Ceramic Processes, Firing, p. 87"
         }
       ]
     },
@@ -4367,6 +4404,11 @@
       "field": "CHEMISTRY",
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "The yellow colour was achieved by lead stannate PbSnO3 crystals in the glassy matrix, which are stable up to about 750 °C in a lead glaze [34]. Above this temperature, PbSnO3 starts disintegrating into SnO2.",
+          "locator": "section 3.4, line 99"
+        },
         {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "Above this temperature, PbSnO3 starts disintegrating into SnO2.",
@@ -5246,6 +5288,11 @@
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "had a type 2 microstructure with glass fragments still present as inter-particles, indicating that during firing, the reaction with quartz has just started",
           "locator": "section 3.2, lines 343-345"
+        },
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "The stonepaste group II tiles without lustre decoration (P11, P14, P15, M20, M21, M22, M27) had a type 2 microstructure with glass fragments still present as inter-particles, indicating that during firing, the reaction with quartz has just started (Figure 4)",
+          "locator": "section 3.2, line 82"
         }
       ]
     },
@@ -5254,6 +5301,11 @@
       "field": "MATERIALS",
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "The sizes of the quartz particles vary widely with a maximum of 200/250 μm in diameter. M21 (Type IIA) has different and coarser (up to 500 μm in diameter) types of particles",
+          "locator": "section 3.2, line 82"
+        },
         {
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "The sizes of the quartz particles vary widely with a maximum of 200/250 μm in diameter. M21 (Type IIA) has different and coarser (up to 500 μm in diameter) types of particles; they also differ in shape by being more angular.",
@@ -5723,6 +5775,11 @@
           "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
           "quote": "The 'glass' used to produce the stonepaste contained some Pb and Sn, which probably indicates the use of glaze material instead of glass as a \"binder\" between the quartz particles.",
           "locator": "section 4, lines 552-554"
+        },
+        {
+          "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
+          "quote": "'glass' used to produce the stonepaste contained some Pb and Sn, which probably indicates the use of glaze material instead of glass as a \"binder\" between the quartz particles",
+          "locator": "section 4, line 121"
         }
       ]
     },
@@ -10821,7 +10878,7 @@
       "year": 2016,
       "url": "https://web.archive.org/web/20171210123629id_/http://ipindiaservices.gov.in/GI_DOC/540/540%20-%20Statement%20of%20Case%20-%2028-12-2015.pdf",
       "kind": "OTHER",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "3c99ad66-9656-5d35-b21e-f6f059edbb19": {
@@ -10893,7 +10950,7 @@
       "year": 2017,
       "url": "https://web.archive.org/web/20251006173217id_/https://www.mha.gov.in/sites/default/files/2023-01/Year_Wise_main_25042017.pdf",
       "kind": "OTHER",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "93c951af-e24f-582a-a463-fc3e7abebee4": {
@@ -11144,7 +11201,7 @@
       "year": null,
       "url": "https://dn790003.ca.archive.org/0/items/dli.csl.8735/8735_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "1c98c88e-b69c-561f-92de-c8ac4ce47394": {
@@ -11164,7 +11221,7 @@
       "year": 2026,
       "url": "https://web.archive.org/web/20260509141700/https://cameo.mfa.org/wiki/Cadmium_yellow",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "5ed5a22c-7350-53b3-8353-7e5fdf69a153": {
@@ -11174,7 +11231,7 @@
       "year": 2026,
       "url": "https://web.archive.org/web/20260513134420/https://cameo.mfa.org/wiki/Red_lead",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "9adcad1e-7bcd-5e21-92b3-10e8c6b237b3": {
@@ -11184,7 +11241,7 @@
       "year": 2026,
       "url": "https://web.archive.org/web/20260309153413/https://cameo.mfa.org/wiki/Vermilion",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "5af4c75e-d71f-5407-9ef7-e3af8af8ebf6": {
@@ -11194,7 +11251,7 @@
       "year": 2026,
       "url": "https://web.archive.org/web/20260416055622/https://cameo.mfa.org/wiki/Zinc_oxide",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "dbd551f0-fe27-50bd-9f66-e55a7c4017fd": {
@@ -11273,7 +11330,7 @@
       "year": 1998,
       "url": "https://web.archive.org/web/20250906115714/https://pmc.ncbi.nlm.nih.gov/articles/PMC3062020/",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "36c8328b-d50c-56b8-a958-817bad75aeba": {
@@ -11372,7 +11429,7 @@
       "year": null,
       "url": "https://dn760104.eu.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "8535f141-d225-5999-a8b5-fa62eb7d74cb": {
@@ -11415,6 +11472,21 @@
       "url": "https://islamicceramics.ashmolean.org/Glossary/abulqasim.htm",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d": {
+      "title": "Bodies and Glazes of Architectural Ceramics from the Ilkhanid Period at Takht-e Soleyman (North-Western Iran)",
+      "authors": [
+        "Stefan Röhrs",
+        "Alexandra Dumazet",
+        "Katharina Kuntz",
+        "Ute Franke"
+      ],
+      "publisher": "MDPI",
+      "year": 2022,
+      "url": "https://www.mdpi.com/2075-163X/12/2/158",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32": {
@@ -11470,7 +11542,7 @@
       "year": 2020,
       "url": "https://web.archive.org/web/20260419114613/https://cameo.mfa.org/wiki/Cobalt_oxide",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "5c460b77-007e-53f6-a6ca-ca8a7ec16cda": {
@@ -11627,7 +11699,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260124085452/https://cameo.mfa.org/wiki/Lead-tin_yellow",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "69e51476-6ae1-50b1-b450-40c00a308bc4": {
@@ -11647,7 +11719,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260420085651/https://cameo.mfa.org/wiki/Potassium_nitrate",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "8d1c002b-1b22-5e6e-beb1-a5b9821e6f81": {
@@ -11816,7 +11888,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20251116191557/https://cameo.mfa.org/wiki/Copper_oxide_black",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "7f87bf80-b32d-54d3-b386-1dbbc5cea15d": {
@@ -11943,7 +12015,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260120064603/https://cameo.mfa.org/wiki/Iron_oxide_red",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "5fc96c92-d45c-56b1-884b-9386f3dc5215": {
@@ -11987,7 +12059,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260515081852/https://cameo.mfa.org/wiki/Manganese_dioxide",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "43f701c6-51bd-50d9-b169-6fe1a1c802f3": {
@@ -11997,7 +12069,7 @@
       "year": null,
       "url": "https://dn721908.ca.archive.org/0/items/cu31924010093056/cu31924010093056_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "502811a0-4639-56fc-8407-05b63d73606f": {
@@ -12024,7 +12096,7 @@
       "year": null,
       "url": "https://dn760007.eu.archive.org/0/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "120bdc72-6da6-500b-a77c-5f089909f7f1": {
@@ -12056,7 +12128,7 @@
       "year": null,
       "url": "https://ia800506.us.archive.org/11/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e": {
@@ -12100,7 +12172,7 @@
       "year": null,
       "url": "https://dn721608.ca.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "7bea262d-7b1a-5856-a670-268a488932bc": {
@@ -12110,7 +12182,7 @@
       "year": null,
       "url": "https://dn790009.ca.archive.org/0/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "7661f105-e2a3-5970-92a5-c91b6ebae4ee": {
@@ -12210,7 +12282,7 @@
       "year": 2013,
       "url": "https://web.archive.org/web/20151115051859/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_389.gif",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "838ecc5c-6a9f-5227-9e7e-9b0d824a4494": {
@@ -12254,7 +12326,7 @@
       "year": 2022,
       "url": "https://web.archive.org/web/20260511142957/https://cameo.mfa.org/wiki/Borax",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "b80f2b44-7534-551a-bc92-305773877711": {
@@ -12383,7 +12455,7 @@
       "year": 2013,
       "url": "https://web.archive.org/web/20151115052007/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_393.gif",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "8a6b164d-f551-5bc6-afc8-bc69cdb00f76": {
@@ -12393,7 +12465,7 @@
       "year": 2013,
       "url": "https://web.archive.org/web/20151115051951/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_392.gif",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "66b78db7-e9d0-518c-bb41-a3aaa2b9c716": {
@@ -12403,7 +12475,7 @@
       "year": 2013,
       "url": "https://web.archive.org/web/20151115051909/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_407.gif",
       "kind": "WEB_PAGE",
-      "reliability": "C",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "5306659b-e9bb-5a3c-a857-391cb0a9fd9b": {
