@@ -15,6 +15,7 @@ from app.research.retrieval import HIDDEN_CLAIM_STATUSES
 from app.services import own_proposals
 from app.services.component_proposals import propose_component
 from app.services.fact_proposals import ProposalAdapters, propose_fact
+from app.services.work_grades import DoiRegistries
 
 from ..craft_fixtures import unit
 from ..knowledge_writes.fakes import PAGE_URL, QUOTE, STATEMENT, FakeEmbedder, FakeFetcher, FakeJudge, page
@@ -258,7 +259,10 @@ async def test_a_fact_proposed_through_the_gates_is_listed_as_waiting_and_can_be
         }
     )
     gates = ProposalAdapters(
-        fetcher=FakeFetcher({PAGE_URL: page()}), embed=FakeEmbedder(unit(1.0)), judge=FakeJudge()
+        fetcher=FakeFetcher({PAGE_URL: page()}),
+        registries=DoiRegistries(),
+        embed=FakeEmbedder(unit(1.0)),
+        judge=FakeJudge(),
     )
     reply = await propose_fact(session, proposal, researcher, "CONTRIBUTION", adapters=gates, now=NOW)
     assert reply.outcome == "WAITING"

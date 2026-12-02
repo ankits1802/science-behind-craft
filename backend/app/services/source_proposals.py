@@ -24,6 +24,7 @@ from .claim_holds import is_held
 from .open_work import open_task
 from .proposal_writes import cite_proposal
 from .task_reservations import complete_task, give_back_task
+from .work_grades import DoiRegistries
 
 __all__ = ["SOURCE_ADDED", "SourceAsk", "propose_source", "task_problem"]
 
@@ -40,6 +41,7 @@ class SourceAsk:
     proposer: User
     origin: str
     fetcher: Fetcher
+    registries: DoiRegistries
     site: str
     now: datetime
 
@@ -56,7 +58,10 @@ async def propose_source(
         )
     was_held = await is_held(session, claim.id)
     read = tuple(
-        [await read_source(session, ask.fetcher, s, proposer_id=ask.proposer.id) for s in proposal.sources]
+        [
+            await read_source(session, ask.fetcher, s, registries=ask.registries, proposer_id=ask.proposer.id)
+            for s in proposal.sources
+        ]
     )
     outcomes = first_gates(
         Candidate(ref=SOURCE_REF, statement=claim.text, field=claim.field), [r.cited for r in read]

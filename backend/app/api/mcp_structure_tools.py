@@ -40,7 +40,7 @@ class ProposeStructure(SnakeBodyArguments):
     proposal: StructureProposal = Field(
         description=(
             "subject {kind, slug}, item (its kind and parts, such as stage_key), field, statement (one sentence), "
-            "sources [{url, title, licence, language, quotes [{text, locator}]}], the task_key it is for, an "
+            "sources [{url, title, licence, doi, language, quotes [{text, locator}]}], the task_key it is for, an "
             "optional note; CONFLICT gives no field, statement or sources, GROUP_NAME sources only"
         )
     )

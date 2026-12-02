@@ -46,7 +46,7 @@ route queue the fact first (The contribution queue, below).
 | The pure gate decisions | `research/candidate_gates.py` |
 | The judge's prompts, schemas and reply rules | `research/candidate_judge.py` |
 | The switch and where a fact is placed | `research/review_switch.py`; the switch setting in `services/app_settings.py` |
-| Fetching and grading the sources | `services/candidate_sources.py` |
+| Fetching and grading the sources | `services/candidate_sources.py`; a DOI's registry grade in `services/work_grades.py` (decision 0265), and a held source graded again in `services/source_grades.py` and `scripts/source_grades.py` |
 | The subject's held facts | `services/candidate_store.py` |
 | Running the gates with the adapters | `services/candidate_gates.py` |
 | The stored outcomes and sources differ | `services/candidate_writes.py`; the flag settled from live pairs in `services/sources_differ.py` |
@@ -83,7 +83,7 @@ with a tool error naming the scope. The site's routes ask for the contribution t
 | `field` | one of the 16 fields (`get_page` with no subject) |
 | `fields` | up to 3 secondary fields, distinct and without the primary one |
 | `statement` | 20 to 1,000 characters, one fact, no personal data (emails, phone and Aadhaar-like numbers are refused) |
-| `sources` | 1 to 5, each named once (by canonical URL): `{url (https), title, licence?, quotes: [{text (at most 300 characters), locator?}] (1 to 6, each once)}` |
+| `sources` | 1 to 5, each named once (by canonical URL): `{url (https), title, licence?, doi? (the work's DOI, when the url is its open copy; refused when the url is the address of another DOI), quotes: [{text (at most 300 characters), locator?}] (1 to 6, each once)}` |
 | `taskKey` | optional, the open-work task the proposer claimed for this fact (below) |
 
 - `taskKey` (optional): the open-work task the proposer claimed for this fact
@@ -119,8 +119,13 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    and the caller is asked to try again (503, or a tool error). A source the proposer supplied
    (Supplied sources, below) is read from the supplied text instead of being fetched, and the
    gate's reasons say so.
-2. **SOURCE.** Each source is graded: a source already stored keeps its own reliability; a newly
-   fetched page takes the grade the research pipeline gives a web page (C). A fact resting only on
+2. **SOURCE.** Each source is graded: a source already stored, found by its DOI and then by its url,
+   keeps its own reliability. A source not held whose DOI is known (its url is a DOI address, or it
+   gives `doi` and Unpaywall places that DOI's open copy at its url) takes the grade the source rubric
+   gives the DOI's Crossref or OpenAlex record, the best of them as `search_sources` leads with the
+   best, with the record's kind, and is stored under the DOI (`services/work_grades`, decision 0265).
+   Any other newly fetched page, and a DOI no registry holds, takes the grade the research pipeline
+   gives a web page by its host (`research/web_trust.json`; C for most hosts). A fact resting only on
    D sources is refused, except an ECONOMICS fact stating a price (the curation rule). A source
    stored as RESTRICTED is refused. A source whose title is a file name or has fewer than three
    words of letters takes the proposal's title, else, for a PDF, the title its first page states,

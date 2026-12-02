@@ -21,6 +21,7 @@ from app.retrieval.quote_passages import source_passages
 
 __all__ = [
     "CONTENT_STORAGE",
+    "EVIDENCE_ID_KEY",
     "QuoteChunk",
     "chunk_acl",
     "chunk_for_quote",

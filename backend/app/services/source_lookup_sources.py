@@ -14,6 +14,8 @@ from app.research.images import ImageSource
 from app.sources.reference.pubchem import PubChemAdapter, PubChemCompound
 from app.sources.web.fallback import WebSearch
 
+from .work_grades import DoiRegistries, registries_among
+
 __all__ = [
     "PAID_ROUTES",
     "PICTURE_SOURCES",
@@ -135,6 +137,9 @@ class LookupSources:
     def reaches_paid(self, kinds: Collection[str]) -> bool:
         scholarly = SCHOLARLY in kinds and any(a.name in PAID_ROUTES for a in self.scholarly)
         return scholarly or (WEB in kinds and self.paid_web is not None)
+
+    def doi_registries(self) -> DoiRegistries:
+        return registries_among(self.scholarly, self.locator)
 
 
 def from_live(

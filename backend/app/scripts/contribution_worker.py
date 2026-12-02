@@ -18,17 +18,20 @@ from app.research.gate_thrift import GateThrift
 from app.services.candidate_sources import proposal_fetcher
 from app.services.contribution_queue_worker import ContributionWorker, WorkerSettings, drain
 from app.services.fact_proposals import ProposalAdapters
+from app.services.scholarly_keys import scholarly_keys
+from app.services.work_grades import DoiRegistries, doi_registries
 
 __all__ = ["main", "runs_at_once", "serve", "thrifty_adapters"]
 
 logger = logging.getLogger("kalavigyan.contributions")
 
 
-def thrifty_adapters(user: User, fetcher: Fetcher) -> ProposalAdapters:
+def thrifty_adapters(user: User, fetcher: Fetcher, registries: DoiRegistries) -> ProposalAdapters:
     principal = Principal(user_id=user.id, role=user.role)
     judges = thrifty_judges(principal)
     return ProposalAdapters(
         fetcher=fetcher,
+        registries=registries,
         embed=router_embedder(principal),
         judge=judges.first,
         escalate=judges.escalate,
@@ -53,17 +56,20 @@ async def serve(settings: WorkerSettings, *, once: bool) -> int:
     loop = asyncio.get_running_loop()
     for stop_signal in (signal.SIGTERM, signal.SIGINT):
         loop.add_signal_handler(stop_signal, stop.set)
+    sessions = sessionmaker()
     try:
-        async with proposal_fetcher() as fetcher:
+        async with sessions() as session:
+            keys = await scholarly_keys(session)
+        async with proposal_fetcher() as fetcher, doi_registries(keys) as registries:
 
             def adapters(user: User) -> ProposalAdapters:
-                return thrifty_adapters(user, fetcher)
+                return thrifty_adapters(user, fetcher, registries)
 
             if once:
-                worked = await drain(sessionmaker(), adapters)
+                worked = await drain(sessions, adapters)
                 logger.info("the contribution queue checked %s proposals", worked)
                 return worked
-            await ContributionWorker(sessionmaker(), adapters, settings).run(stop)
+            await ContributionWorker(sessions, adapters, settings).run(stop)
     finally:
         await dispose_engine()
     return 0

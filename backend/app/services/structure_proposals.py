@@ -44,6 +44,7 @@ from .structure_proposals_review import approve_structure
 from .structure_proposals_write import held_claims
 from .supplied_sources_gate import keep_supplied
 from .task_reservations import complete_task, give_back_task
+from .work_grades import DoiRegistries
 
 __all__ = ["CANDIDATE_REF", "curated_subject", "fitting_structure", "propose_structure", "stated_refusal"]
 
@@ -96,12 +97,13 @@ async def propose_structure(
     proposal: StructureProposal,
     *,
     context: tuple[str, Fetcher, str],
+    registries: DoiRegistries,
     now: datetime,
 ) -> StructureProposalResult:
     origin, fetcher, site = context
     role = await role_now(session, user.id)
     owner = await fitting_structure(session, proposal)
-    checked = await _checked(session, fetcher, proposal, user.id)
+    checked = await _checked(session, fetcher, proposal, user.id, registries=registries)
     kept = await _kept(session, checked.read, user.id) if checked.passed else {}
     row = _row(proposal, (owner, user.id, origin), checked, kept, now)
     session.add(row)
@@ -144,14 +146,24 @@ async def _fitting_owner(session: AsyncSession, proposal: StructureProposal) -> 
 
 
 async def _checked(
-    session: AsyncSession, fetcher: Fetcher, proposal: StructureProposal, proposer_id: uuid.UUID
+    session: AsyncSession,
+    fetcher: Fetcher,
+    proposal: StructureProposal,
+    proposer_id: uuid.UUID,
+    *,
+    registries: DoiRegistries,
 ) -> _Checked:
     if proposal.item.kind == CONFLICT:
         return _Checked(checks=(), read=())
     stated = stated_check(proposal.item, _quotes(proposal))
     if not stated.passed:
         return _Checked(checks=(stated,), read=())
-    read = tuple([await read_source(session, fetcher, s, proposer_id=proposer_id) for s in proposal.sources])
+    read = tuple(
+        [
+            await read_source(session, fetcher, s, registries=registries, proposer_id=proposer_id)
+            for s in proposal.sources
+        ]
+    )
     candidate = Candidate(ref=CANDIDATE_REF, statement=_gated_statement(proposal), field=proposal.field)
     outcomes = first_gates(candidate, [source.cited for source in read])
     gates = [
