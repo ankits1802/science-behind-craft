@@ -57,6 +57,65 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+  screens:
+    name: Craft page screens for its review
+    if: startsWith(github.head_ref, 'craft/')
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: frontend/package.json
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install npm 12
+        run: npm install --global npm@12 && npm --version
+
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: frontend
+        run: npx playwright install --with-deps chromium
+
+      - name: Render the page, Kutch Ajrakh and the best live page for the reviewer
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: |
+          set +e
+          node .claude/craft-memory/runner/review.mjs "${HEAD_REF#craft/}" --out "$RUNNER_TEMP/review"
+          rendered=$?
+          set -e
+          if [ "$rendered" -gt 1 ]; then exit "$rendered"; fi
+
+      - name: Keep the gates
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: craft-page-review-gates
+          path: ${{ runner.temp }}/review/gates.json
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Keep the screens the reviewer reads
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: craft-page-review
+          path: |
+            ${{ runner.temp }}/review/gates.json
+            ${{ runner.temp }}/review/*/1440-light-reduced
+            ${{ runner.temp }}/review/*/360-light-reduced
+            ${{ runner.temp }}/review/page/360-dark-reduced
+          if-no-files-found: ignore
+          retention-days: 14
+
   bar:
     name: Kutch Ajrakh against the gates
     if: ${{ !startsWith(github.head_ref, 'craft/') }}
