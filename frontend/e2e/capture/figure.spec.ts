@@ -4,11 +4,12 @@ import { join, resolve } from "node:path";
 import { expect, test, type BrowserContext, type Page } from "@playwright/test";
 
 import { FIRST_SHEET_PATH } from "../../lib/kitFirstSheet";
-import { mainLines, openedPage } from "../monographNativeBrowser";
+import { mainLines } from "../monographNativeBrowser";
 import { specFile } from "../monographMarkup";
 import { lineDiff } from "../parity/parityMeasure";
 import { restingVat } from "../parity/parityRest";
 import { selfHostedFaces, servedFaces } from "../parity/parityStyles";
+import { openedPage } from "../parity/parityVisit";
 import { passPreviewProtection } from "../production/preview";
 
 import { drawnStyles, elementProps, matchedForms, outerMarkup, placedOffsets, placeProbe, readSheets } from "./figureBrowser";

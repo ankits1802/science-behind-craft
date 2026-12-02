@@ -1,9 +1,10 @@
 import type { CDPSession, Page } from "@playwright/test";
 
-import { clip } from "./checks";
+import { clip, errorHeadline } from "./checks";
 
 export const PAUSE_WAIT_MS = 5_000;
 export const DEBUGGER_CALL_MS = 3_000;
+export const STALL_ANSWER_MS = 5_000;
 const FRAMES_SHOWN = 6;
 const SOURCE_SPAN = 120;
 
@@ -21,6 +22,17 @@ function delay(ms: number): Promise<null> {
 
 export function within<T>(call: Promise<T>, ms: number): Promise<T | null> {
   return Promise.race([call.catch(() => null), delay(ms)]);
+}
+
+export class PageStalled extends Error {}
+
+export function answered<T>(work: Promise<T>, ms: number, what: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const stalled = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new PageStalled(`${what} did not finish within ${ms / 1000} s`)), ms);
+  });
+  work.catch(() => undefined);
+  return Promise.race([work, stalled]).finally(() => clearTimeout(timer));
 }
 
 export async function answersScript(page: Page, withinMs: number): Promise<boolean> {
@@ -41,6 +53,12 @@ export async function stuckStack(debuggerSession: CDPSession): Promise<string[]>
   const frames = await Promise.all(event.callFrames.slice(0, FRAMES_SHOWN).map((frame) => describeFrame(debuggerSession, frame)));
   await within(debuggerSession.send("Debugger.resume"), DEBUGGER_CALL_MS);
   return frames;
+}
+
+export async function whyStalled(page: Page, debuggerSession: CDPSession): Promise<string[]> {
+  if (await answersScript(page, STALL_ANSWER_MS)) return ["still runs script"];
+  const stack = await stuckStack(debuggerSession).catch((error: unknown) => [`gave no stack: ${errorHeadline(error)}`]);
+  return ["stopped running script", ...stack];
 }
 
 export async function stopScript(debuggerSession: CDPSession): Promise<boolean> {

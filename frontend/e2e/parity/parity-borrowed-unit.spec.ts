@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 
 import { apiOrigin, borrowedCases, craftsWithClaims, pageKind, pagesToVisit, sameText, subjectPage, type SubjectPage } from "./parityBorrowed";
 import { gatedDifferences, generatedRoot } from "./parityComponent";
-import { sharedOnce } from "./parityShared";
+import { LISTING_FAILED, LISTING_NAME, listedPages, readListing, UNLISTED, writtenListing } from "./parityListing";
 
 const CHAIN = "shared/chemistry/indigo-leaf-to-cloth-chain";
 const PLAYER = "shared/chemistry/indigo-reduction-player";
@@ -61,17 +61,19 @@ test("only crafts that hold claims are read for a document, from the API a previ
   expect(apiOrigin("")).toBe("https://kalavigyan.vercel.app");
 });
 
-test("the documents are read once a run, however many workers ask", async () => {
+test("the pages that borrow are read from the listing the run's setup wrote, and a missing listing or one that could not be made fails with its reason", async () => {
+  const listed = page("Bagru", "craft", [[CHAIN, "diagram"]], true);
   const folder = mkdtempSync(join(tmpdir(), "kv-parity-"));
-  let made = 0;
-  const make = async () => {
-    made += 1;
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    return { pages: made };
-  };
-  const found = await Promise.all([sharedOnce(folder, "pages", make), sharedOnce(folder, "pages", make), sharedOnce(folder, "pages", make)]);
-  expect(made).toBe(1);
-  expect(found).toEqual([{ pages: 1 }, { pages: 1 }, { pages: 1 }]);
+  expect(readListing(folder)).toBeNull();
+  expect(() => listedPages(readListing(folder))).toThrow(UNLISTED);
+  await writtenListing(folder, async () => [listed]);
+  expect(listedPages(readListing(folder))).toEqual([listed]);
+  await writtenListing(folder, async () => {
+    throw new Error("the site did not answer /api/site/pages");
+  });
+  expect(() => listedPages(readListing(folder))).toThrow(`${LISTING_FAILED}: the site did not answer /api/site/pages`);
+  writeFileSync(join(folder, LISTING_NAME), JSON.stringify({ pages: [] }));
+  expect(listedPages(readListing(folder))).toEqual([]);
 });
 
 test("a borrowed component's root is found by its authored selector inside whatever frame its layout size draws", async ({ page }) => {
