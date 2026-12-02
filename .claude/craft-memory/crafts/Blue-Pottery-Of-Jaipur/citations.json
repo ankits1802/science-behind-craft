@@ -388,6 +388,28 @@
         }
       ]
     },
+    "9f7ba1bb-11cf-4830-99b9-9bd48a24a3f0": {
+      "text": "A 2025 case study of Kot Jewar village says covid-19 was both a boon and a bane for the artisan community, and social media platforms helped artisans promote their blue pottery.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "f35b36b1-9d15-57b7-a684-cbb026c62fe8",
+          "quote": "2025-07-04Published Online",
+          "locator": "paragraph 22"
+        },
+        {
+          "sourceId": "f35b36b1-9d15-57b7-a684-cbb026c62fe8",
+          "quote": "However, COVID proved to be both a boon and a bane for the artisan community. 'Technology is a blessing in disguise', social media platforms have helped the artisan community to promote their art",
+          "locator": "abstract, paragraph 5"
+        },
+        {
+          "sourceId": "f35b36b1-9d15-57b7-a684-cbb026c62fe8",
+          "quote": "Reviving tradition: Technological advancements in Blue Pottery art during covid-19 pandemic - A case study of Kot Jewar village",
+          "locator": "title, paragraph 1"
+        }
+      ]
+    },
     "aa7b94af-0048-40d2-8e42-f5a3a3deef41": {
       "text": "AIACA's Craft Katha page says a blue pottery product typically takes 5-12 days to make and involves 2-4 artisans in the process.",
       "field": "OVERVIEW",
@@ -894,6 +916,28 @@
         }
       ]
     },
+    "e69b288a-abda-483f-b37c-515db8b2909e": {
+      "text": "For large orders, the Prajapat family's firm told The Federal, it partners with independent contractors, supplies them with raw materials and coordinates the work.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "For large orders, we partner with these contractors, supply them with raw materials, and coordinate to complete the work efficiently,",
+          "locator": "paragraph 18"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Despite these hurdles, the Prajapat's consistently meet deadlines, driving remarkable growth for their family-run business.",
+          "locator": "paragraph 18"
+        },
+        {
+          "sourceId": "3c99ad66-9656-5d35-b21e-f6f059edbb19",
+          "quote": "Today, only 100 artisans remain employed full-time, while many have transitioned to working as independent contractors.",
+          "locator": "paragraph 18"
+        }
+      ]
+    },
     "7f4bb5fb-3d46-4b43-a38c-4bb6bafec0ca": {
       "text": "For most artisans the craft has passed down through generations since its 1960s revival; children start with low-skill work like filling paint and later take over the family business.",
       "field": "OVERVIEW",
@@ -1161,6 +1205,18 @@
           "sourceId": "63dcacbf-8580-5688-b59b-fa079ac2970f",
           "quote": "Hailing from Sikar, Rajasthan, Kripal grew up in a village where walls of homes were painted with murals done in the traditional Shekhawat style. An engineer by profession, he was drawn to painting and honed his artistic skills at Shantiniketan and Tokyo.",
           "locator": "paragraph 13"
+        }
+      ]
+    },
+    "f55a9c6f-ef0d-4963-bbe3-afb449f1630f": {
+      "text": "Kripal Singh had a painting and pottery workshop at his home, where he trained young School of Art graduates, kashigars (tile workers) and kumbhars in the basics of production.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "Kripal Singh also had a workshop for both painting and pottery at his home where he trained young School of Art graduates, kashigars (tile workers) and kumbhars in the basics of production.",
+          "locator": "paragraph 2"
         }
       ]
     },
@@ -1692,6 +1748,35 @@
         }
       ]
     },
+    "82f52f67-a317-40e0-af78-ea6ecba39cc1": {
+      "text": "The CBSE manual names Natni Bai of Jaipur as the only well-known craftswoman of blue pottery; she apprenticed with Sawan Singh and Jamna Prasad and later worked for Satya Narya Nahta, who opened one of Jaipur's earliest small-scale blue pottery units.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
+          "quote": "The only well-known craftswoman is Natni Bai of Jaipur who first apprenticed with Sawan Singh and Jamna Prasad. She later affiliated herself with potter Sawan Singh and began working for Satya Narya Nahta, a marble exporter who opened one of the earliest small-scale units of blue pottery in Jaipur.",
+          "locator": "Unit 6, Manufacturers and artisans of blue pottery, lines 961-964"
+        }
+      ]
+    },
+    "2239248c-33fc-4050-bf88-42f32c761128": {
+      "text": "The CBSE manual names master craftsman Giriraj Singh, trained by Jamna Prasad and Sawan Singh, son of the famous potter Kalu Ram of U.P., and Kalu Ram's grandson Dhan Singh among the legendary craftsmen.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
+          "quote": "GIRIRAJ SINGH Master craftsman trained by Jamna Prasad and Sawan Singh, son of the famous potter Kalu Ram of U.P.",
+          "locator": "Unit 6, Manufacturers and artisans of blue pottery, lines 957-959"
+        },
+        {
+          "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
+          "quote": "Other legendary craftsmen were Kalu Ram's grandson Dhan Singh",
+          "locator": "Unit 6, Manufacturers and artisans of blue pottery, line 965"
+        }
+      ]
+    },
     "0033964b-170a-43b9-ae96-9711aa7992ef": {
       "text": "The CBSE manual names the major importers of blue pottery from India as the USA, the UK, France, the UAE, Australia, Japan, Singapore and Norway.",
       "field": "OVERVIEW",
@@ -1701,6 +1786,23 @@
           "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
           "quote": "Countries that are major importers of blue pottery from India 1. USA 2. UK 3. France 4. UAE 5. Australia 6. Japan 7. Singapore 8. Norway",
           "locator": "Global perspective, p. 39, lines 716-724"
+        }
+      ]
+    },
+    "495b0e41-80d8-4fd8-96ab-3bad764405ee": {
+      "text": "The CBSE manual says New York alone imports 36 shipments of blue pottery from India, the largest share at 20%, and that the USA, Canada, France and Australia show great demand, especially for vases and home décor.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
+          "quote": "New York solely imports 36 shipments of blue pottery from India and holds the largest share of 20%.",
+          "locator": "Unit 8, Around the world with blue pottery, lines 1136-1137"
+        },
+        {
+          "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
+          "quote": "In the countries like USA, Canada, France, Australia, etc. there is a great demand of blue pottery articles specially vases and products used in home décor.",
+          "locator": "Unit 8, Around the world with blue pottery, lines 1134-1136"
         }
       ]
     },
@@ -3137,6 +3239,18 @@
         }
       ]
     },
+    "2c4c7b06-41e0-4fef-a797-4b9263e6349c": {
+      "text": "All the black decorations on the Ilkhanid tiles studied contained iron and chromium but no manganese, indicating black iron-chromium pigments alone.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
+          "quote": "The XRF analyses showed that all black decorations contained iron and chromium, but no manganese, indicating the sole use of black-iron-chromium pigments.",
+          "locator": "section 3.5, lines 486-487"
+        }
+      ]
+    },
     "984c0242-7fc8-5ecd-b38a-67203e513576": {
       "text": "At ambient pressure, alpha quartz changes abruptly to beta quartz at 573 °C.",
       "field": "CHEMISTRY",
@@ -3325,6 +3439,23 @@
         }
       ]
     },
+    "e7f20358-2783-4351-a991-1790a4c09d95": {
+      "text": "Gill, Rehren and Freestone attribute the high alumina of Mughal Delhi's tile glazes to local sand, with locally occurring reh or sajji mitti as the mineral soda flux.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "43aad5c0-63b3-5ca9-8568-7881535f849f",
+          "quote": "High alumina is attributable to local sand used, while locally occurring reh or sajji mitti was the mineral soda flux utilised in their production.",
+          "locator": "Conclusions, p. 553"
+        },
+        {
+          "sourceId": "43aad5c0-63b3-5ca9-8568-7881535f849f",
+          "quote": "Glazes of tiles employed at Delhi in the Mughal period are notably different in their chemical composition from those of glazed ceramics typically associated with the central Islamic lands,",
+          "locator": "Conclusions, p. 553"
+        }
+      ]
+    },
     "b106bf15-36ae-4a7e-96c7-cf4f9a4f9569": {
       "text": "Gum katira contains D-galactose, L-rhamnose and D-galacturonic acid in a molar ratio of 3:2:1, with trace amounts of ketohexose.",
       "field": "CHEMISTRY",
@@ -3392,6 +3523,23 @@
           "sourceId": "7fdeb9ad-7f2f-5481-9583-3976b3d15d39",
           "quote": "Endothermic dehydration of kaolinite begins at 550–600 °C producing disordered metakaolin, but continuous hydroxyl loss is observed up to 900 °C (1,650 °F).",
           "locator": "§ Metakaolin"
+        }
+      ]
+    },
+    "d2835639-2039-47b8-b6a3-6134366ee39d": {
+      "text": "Lead oxide reacts easily with silica to form low-melting, high-gloss lead silicates, and lead glazes dissolve high percentages of colourants without losing transparency at low temperatures.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "6acf3e30-47e1-51c9-b644-c82efb962dbe",
+          "quote": "They can dissolve high percentages of colorants without losing transparency. And do this at amazingly low temperatures.",
+          "locator": "paragraph 30"
+        },
+        {
+          "sourceId": "6acf3e30-47e1-51c9-b644-c82efb962dbe",
+          "quote": "-Reacts easily with silica to form low melting lead silicates of high gloss and deep character.",
+          "locator": "Notes, paragraph 3"
         }
       ]
     },
@@ -3484,6 +3632,18 @@
           "sourceId": "69e51476-6ae1-50b1-b450-40c00a308bc4",
           "quote": "The fired glaze thickness is about 0.5 mm inside and out. They are wise to keep the thickness to a minimum on the inside to avoid glaze compression issues.",
           "locator": "paragraph 15"
+        }
+      ]
+    },
+    "2fbab464-e933-48bb-80bb-0f1412cdbb98": {
+      "text": "On the Ilkhanid tiles studied, the brown-red decoration was coloured by hematite, Fe2O3, confirmed by Raman spectroscopy.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
+          "quote": "Strong iron XRF signals were obtained from the brown-red decoration, and the presence of hematite Fe2O3 as the colouring agent was confirmed by Raman spectroscopy.",
+          "locator": "section 3.5, line 499"
         }
       ]
     },
@@ -3688,6 +3848,18 @@
           "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
           "quote": "The design is filled in with other metal oxides, each of which is transformed into a bright colour by firing.",
           "locator": "lines 136-137"
+        }
+      ]
+    },
+    "e7b476c2-563e-41f5-8432-f950728a5a7c": {
+      "text": "The word sindoor derives from the Sanskrit siṃdūra, which refers to a bright red pigment such as red lead or vermilion.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "e752952c-3c4e-51cd-8399-2f3178a52046",
+          "quote": "The word sindoor is derived from the Sanskrit word siṃdūra, which refers to a bright red pigment, such as red lead or vermilion, and is historically associated in rituals with the brilliance and symbolic power of this colour.",
+          "locator": "paragraph 4"
         }
       ]
     },
@@ -4182,6 +4354,23 @@
           "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
           "quote": "Tragacanth Gond- It is can be obtained from a regular grocer's shop and costs about Rs.150 per kilogram. It is available in the form of grains and needs to be ground up before use.",
           "locator": "Raw materials, paragraph 21"
+        }
+      ]
+    },
+    "4110befa-8bc7-46fc-bdb6-36c7b2a7f003": {
+      "text": "Gaatha says the filler pressed into the mould is not raakh alone but a mixture of fine bajri, small stones, with raakh.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "It is again turned upside down and the raakh and bajri mix is removed from it.",
+          "locator": "Cleaning, paragraph 44"
+        },
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "After that, a mixture of fine 'Bajri' (stones) and 'Raakh' (ash made from burnt wood) is put into the mold and is lightly pressed so that the dough takes the exact shape of the mold.",
+          "locator": "Pressing it into Molds, paragraph 42"
         }
       ]
     },
@@ -4851,6 +5040,33 @@
         }
       ]
     },
+    "3c7fd4b7-683b-4e13-a058-da430e5b8fe9": {
+      "text": "The halophyte review rates the saji made from Suaeda fruticosa and from Salsola baryosma as low grade.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "Browsed by animals. Production of low grade saji",
+          "locator": "Table 1, Salsola baryosma, Usages, lines 382-383"
+        },
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "Also used for low grade saji production.",
+          "locator": "Table 1, Suaeda fruticosa, Usages, lines 366-367"
+        },
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "Salsola barysoma Family: Chenopoidiaceae",
+          "locator": "Table 1, Salsola baryosma, line 370"
+        },
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "Suaeda fruticosa Family: Chenopoidiaceae",
+          "locator": "Table 1, Suaeda fruticosa, line 354"
+        }
+      ]
+    },
     "aa1baa13-c49b-5a82-9528-13c9f7b0ea41": {
       "text": "The head potter's notes list locally obtained quartz stone, kach (glass), sajjt (borax), katira (gum) and Multani matt, Multan clay or fuller's earth, as the materials of Jaipur pottery.",
       "field": "MATERIALS",
@@ -5270,6 +5486,18 @@
         }
       ]
     },
+    "c858d69d-41c7-47f5-9f6e-5743ee554799": {
+      "text": "Coggin Brown and Dey, cited by Gill and colleagues, say the cobalt ore sehta was extracted by crushing and panning black slate from the copper mines, the concentrate used by jewellers for blue enamel.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "324541a0-7666-5e18-9b68-7c2e6f2420df",
+          "quote": "Coggin Brown and Dey (1955) mention that the cobalt ore, locally referred to as sehta, was extracted by the crushing and panning of black slate taken from the copper mines, the concentrate so produced used as a colourant for blue enamel work by jewellers.",
+          "locator": "Section 5, p. 551"
+        }
+      ]
+    },
     "2248ac74-4585-4cd2-bbbf-9670cf70cb2b": {
       "text": "Colonel J. C. Brooke, quoted by Mallet, wrote that in some of the mines of Khetree a sulphuret of cobalt is found in thin layers between the masses of copper ore, not above 200 lbs per month in any mine.",
       "field": "GEOGRAPHY",
@@ -5349,6 +5577,35 @@
           "sourceId": "bdacaf4c-a085-5a24-ae45-bd11a7e0bc52",
           "quote": "The gathering of firewood for the kilns poses a further environmental hazard, especially in an arid zone such as Rajasthan.",
           "locator": "section 6.4 Environmental Status, lines 2189-2191"
+        }
+      ]
+    },
+    "7d0a3b6c-725a-435a-b87f-9117da74eed9": {
+      "text": "Gill and colleagues report that Mallet's analyses found the Khetri cobalt mineral to contain 28 wt% cobalt and 44 wt% arsenic, with traces of nickel and impurities of iron and sulphur.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e",
+          "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan,",
+          "locator": "Section 5, p. 551"
+        },
+        {
+          "sourceId": "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e",
+          "quote": "On analyses by Mallet (1887), the mineral was found to contain 28 wt% cobalt and 44 wt% arsenic together with traces of nickel, other impurities present being iron and sulphur.",
+          "locator": "Section 5, p. 551"
+        }
+      ]
+    },
+    "c26ab054-fc69-4926-912e-41ef2eb3375b": {
+      "text": "Gill, Rehren and Freestone note that cobaltite is also known in India in the ancient Babai copper mines at Khetri in Rajasthan, adjoining Delhi.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "38558367-1a99-5405-85fe-3ab1cb18646b",
+          "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan, adjoining Delhi",
+          "locator": "Section 5, p. 551"
         }
       ]
     },
@@ -5763,6 +6020,18 @@
           "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
           "quote": "| Class | 21 | | Goods | Handicraft | | Geographical Area | Rajasthan |",
           "locator": "lines 8-10"
+        }
+      ]
+    },
+    "b8c802d6-cb36-4d05-85b6-ee5fad04589b": {
+      "text": "The Imperial Gazetteer of India says nickel and cobalt are found at Babai, 7 miles south of Khetri, with copper pyrites disseminated through the slates, the ore being known as sehta.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "1d299d72-2597-55cf-a0d1-d07ab62fb6b5",
+          "quote": "Nickel and cobalt are found at Babai (7 miles south of Khetri) in association with copper pyrites disseminated through the slates, the ore being known as sehta.",
+          "locator": "vol. 13, p. 383"
         }
       ]
     },
@@ -6223,6 +6492,91 @@
         }
       ]
     },
+    "88a2c8b6-2186-4d11-8b1e-745e7eb866cc": {
+      "text": "DAG writes that Shekhawat studied at Santiniketan under Nandalal Bose and, going to Japan in 1951, trained for two years in traditional oriental painting and decoration at the Tokyo National University of Fine Arts.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b80f2b44-7534-551a-bc92-305773877711",
+          "quote": "He was accepted at the Tokyo National University of Fine Arts for a two-year training in traditional oriental painting and decoration.",
+          "locator": "paragraph 9, quoting Kristine Michael"
+        },
+        {
+          "sourceId": "b80f2b44-7534-551a-bc92-305773877711",
+          "quote": "Following a brief stint at the Lucknow College of Art, he eventually found his way to Santiniketan to study under the tutelage of Nandalal Bose",
+          "locator": "paragraph 5"
+        },
+        {
+          "sourceId": "b80f2b44-7534-551a-bc92-305773877711",
+          "quote": "In Japan (he went there in 1951)",
+          "locator": "paragraph 11"
+        }
+      ]
+    },
+    "058d7bce-568f-4335-a8ed-0094dc35f78f": {
+      "text": "Elets eGov credits RUDA's efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer's hand block prints and Pokaran pottery.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0",
+          "quote": "With RUDA's efforts, GI registration has been procured for Kota Doria Handloom Fabric, Blue Pottery of Jaipur a,Hand Block Printed Textiles of Sanganer and Pokaran pottery.",
+          "locator": "paragraph 40"
+        }
+      ]
+    },
+    "93c290b5-5b94-4c9a-aacd-91b625790d2e": {
+      "text": "Elets eGov reports that RUDA carried out design development and product development for blue pottery at Kotjewar in Jaipur district, and ran an NID-MSME Design Clinic Project on blue pottery.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0",
+          "quote": "- NID-MSME Design Clinic Project - Blue Pottery and Namada",
+          "locator": "paragraph 20"
+        },
+        {
+          "sourceId": "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0",
+          "quote": "RUDA has also extensively carried out design development and product development at Pokharan (Jaisalmer) for Clay Pottery, at Sikandara and Manpura for Stone Handicrafts and for Blue Pottery at Kotjewar (Jaipur).",
+          "locator": "paragraph 24"
+        }
+      ]
+    },
+    "b4c5405d-42f5-428c-867e-5fd7b5228e12": {
+      "text": "Elets eGov reports that Rajasthan's Rural Non Farm Development Authority (RUDA) introduced lead-free, high-strength blue pottery products, and after the GI gave artisans the Jaipur Blue logo and brand name.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0",
+          "quote": "Rural Non Farm Development Authority (RUDA) promotes the rural non-farm sectors including stone and pottery artisans, as well as leather and embroidery artists, writes Elets News Network (ENN).",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0",
+          "quote": "RUDA has very successfully introduced lead free and high strength products in Blue Pottery for which Jaipur is internationally known. After obtaining a geographical indication for Blue Pottery, RUDA has provided \"Jaipur Blue\" logo and brand name to the blue pottery artisans.",
+          "locator": "paragraph 23"
+        }
+      ]
+    },
+    "8bb0bd57-3472-4802-876d-8dfafae378eb": {
+      "text": "From the similar cobalt:arsenic ratio of the glazes and the Khetri cobaltite, Gill, Rehren and Freestone suggest the cobalt in Mughal Delhi's dark blue tile glazes was sourced locally from the Khetri mines.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "09bb7ea7-428e-5e49-b53b-30a5ea8b3cb9",
+          "quote": "Given the close similarity in the cobalt:arsenic ratio of the analysed dark blue glazes and the cobaltite ore from Khetri,",
+          "locator": "Section 5, p. 552"
+        },
+        {
+          "sourceId": "09bb7ea7-428e-5e49-b53b-30a5ea8b3cb9",
+          "quote": "there is thus strong reason to suggest that the cobalt colourant employed in the Delhi glazes was sourced locally from the Khetri mines in Rajasthan, of which it bears its signature.",
+          "locator": "Section 5, p. 552"
+        }
+      ]
+    },
     "7a788d50-bca6-4bc7-b5b0-0add777d3b8b": {
       "text": "Fuller's earth is declared a minor mineral under the MM(DR) Act 1957, so its producers report production directly to the states and not to the Indian Bureau of Mines.",
       "field": "HISTORY",
@@ -6237,6 +6591,64 @@
           "sourceId": "45292c1e-6ad1-5820-889c-cc0016929af9",
           "quote": "As defined in Clause (e) of the Section-3 of MM(DR) Act 1957, 'fuller's earth' has been declared as 'Minor Mineral', hence the producers rep ort the p roduction d ata directly to the respective States and not to IBM.",
           "locator": "Production, lines 49-53"
+        }
+      ]
+    },
+    "050cef32-5241-4701-a602-6608534c8c02": {
+      "text": "Gill and colleagues report that the extraction of sehta at Khetri reportedly ceased in 1908 CE, replaced by an imported variety of cobalt of better quality.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "ba074759-885d-5806-9fd4-3b5e9e452023",
+          "quote": "Although the extraction of sehta reportedly ceased in 1908 CE, being replaced by an imported variety of cobalt of better quality (Coggin-Brown and Dey, 1955),",
+          "locator": "Section 5, p. 551"
+        },
+        {
+          "sourceId": "ba074759-885d-5806-9fd4-3b5e9e452023",
+          "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan,",
+          "locator": "Section 5, p. 551"
+        }
+      ]
+    },
+    "a9e6230a-9d27-40a9-a9d5-23c773c5e556": {
+      "text": "Gill, Rehren and Freestone found that thirty glazed tile samples from Mughal buildings at Delhi have stonepaste bodies, placing them in the family of Islamic ceramics.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "6c705181-a4f7-5ee9-a3c6-bddfb7fab6bc",
+          "quote": "Analysis shows that the tiles have stonepaste bodies, indicating that they form part of the family of Islamic ceramics.",
+          "locator": "Abstract, p. 546"
+        },
+        {
+          "sourceId": "6c705181-a4f7-5ee9-a3c6-bddfb7fab6bc",
+          "quote": "The character and composition of thirty tile samples from Mughal buildings at Delhi, in northern India, were investigated by EPMA-WDS and SEM-EDS.",
+          "locator": "Abstract, p. 546"
+        }
+      ]
+    },
+    "db9d9ddc-e85c-4f8b-99bb-4230fd3c403d": {
+      "text": "Gill, Rehren and Freestone say a tradition of tiling began in Delhi under the Lodhi Sultans (1451-1526 CE), whose glazed tiles in shades of blue mark the first consistent use of tiles there.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "6d183a81-00d5-53aa-9713-83a9bd8857aa",
+          "quote": "A tradition of tiling commenced in Delhi and its environs during the reign of the Lodhi Sultans (1451e1526 CE), the employment of glazed tiles in shades of blue on their buildings marking the first consistent use of tiles here.",
+          "locator": "Section 2, p. 546"
+        }
+      ]
+    },
+    "d7bda998-1c92-482b-ba21-b36a27f6f59d": {
+      "text": "Gill, Rehren and Freestone say that under Akbar and Jahangir, art and architecture became increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "88831fd3-587b-5e19-8fd2-63396b7a34bd",
+          "quote": "especially in the reigns of the Mughal emperors Akbar (1556e1605 CE) and Jahangir (1605e1627 CE). Art and architecture now became to be increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen from these",
+          "locator": "Section 2, p. 546"
         }
       ]
     },
@@ -6363,6 +6775,28 @@
         }
       ]
     },
+    "1f831873-b20e-4d34-bac9-364160954a3c": {
+      "text": "In a Rajya Sabha answer for 13 March 2026, the Minister of Commerce and Industry stated that, as per the Government of Rajasthan, Blue Pottery is not an ODOP product.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "009cabda-9e9b-5503-bf51-fcb71c515d38",
+          "quote": "THE MINISTER OF COMMERCE & INDUSTRY",
+          "locator": "line 19"
+        },
+        {
+          "sourceId": "009cabda-9e9b-5503-bf51-fcb71c515d38",
+          "quote": "TO BE ANSWERED ON FRIDAY, THE 13TH MARCH, 2026.",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "009cabda-9e9b-5503-bf51-fcb71c515d38",
+          "quote": "(b): As per the information received from the Government of Rajasthan, Jodhpur Furniture, and Bhilwara Textile Industry are included under the ODOP initiative. Blue Pottery is not an ODOP Product.",
+          "locator": "lines 32-33"
+        }
+      ]
+    },
     "abb2dee0-d782-5da5-a2ee-47c6c0010ce3": {
       "text": "In its infancy the blue glaze technique was used to make tiles to decorate mosques, tombs and palaces in Central Asia.",
       "field": "HISTORY",
@@ -6455,6 +6889,55 @@
           "sourceId": "643053d4-4bf1-5de7-9b2c-512d014b7801",
           "quote": "1974 Dr. Camille Bulcke BLGM PB1 Litt. & Edu.",
           "locator": "lines 1357-1358 (the year heading of the 1974 list, which runs to the 1975 heading at line 1446)"
+        }
+      ]
+    },
+    "12ac7cb5-39f2-46a9-b386-2db052641374": {
+      "text": "Kripal Singh Shekhawat was born in Mau, Rajasthan, in 1922 and died on 15 February 2008 in Jaipur.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "Kripal Singh, born in Mau in 1922, is also known for his contribution as a painting student of Nandalal Bose at shantiniketan.",
+          "locator": "paragraph 3"
+        },
+        {
+          "sourceId": "b29c8b94-d76c-51ac-8e21-b1bf80cc24b0",
+          "quote": "Born in Mau Rajasthan in 1922, he studied original painting at the Shanti Niketan in West Bengal",
+          "locator": "paragraph 10"
+        },
+        {
+          "sourceId": "b80f2b44-7534-551a-bc92-305773877711",
+          "quote": "Kripal Singh Shekhawat (1922-2008) was a renowned artist and ceramist of India",
+          "locator": "paragraph 2"
+        },
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "while he continued with his painting and pottery till his death in 2008.",
+          "locator": "paragraph 3"
+        },
+        {
+          "sourceId": "b29c8b94-d76c-51ac-8e21-b1bf80cc24b0",
+          "quote": "He died on 15 February 2008 in Jaipur.",
+          "locator": "paragraph 13"
+        }
+      ]
+    },
+    "b6b3fc98-bb40-4c75-9398-670682f1929b": {
+      "text": "Kripal Singh Shekhawat was honoured with the title Shilp Guru by the Government of India in 2002.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b29c8b94-d76c-51ac-8e21-b1bf80cc24b0",
+          "quote": "He was conferred the Padma Shri in 1974 and was also honoured with the title Shilp Guru by the Government of India in 2002.",
+          "locator": "paragraph 12"
+        },
+        {
+          "sourceId": "b80f2b44-7534-551a-bc92-305773877711",
+          "quote": "Shekhawat received the Padma Shri in 1974 and the title Shilp Guru in 2002.",
+          "locator": "paragraph 2"
         }
       ]
     },
@@ -6557,6 +7040,23 @@
         }
       ]
     },
+    "d978024d-c75c-41a6-92cb-9d82638e05d7": {
+      "text": "The GI application form for Blue Pottery of Jaipur leaves its inspection body to be decided by the applicant, the Development Commissioner (Handicrafts).",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "I Inspection Body To be decided by DC(H)",
+          "locator": "lines 151-153"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "a Name of the Applicant Development Commissioner (Handicrafts ),",
+          "locator": "line 11"
+        }
+      ]
+    },
     "4e95a305-9e72-5ed3-8ce5-d45d7fe5b425": {
       "text": "The GI application says Man Singh I was the first to bring the art of blue and white to Jaipur, after his dealings with the Mughals and campaigns in Afghanistan.",
       "field": "HISTORY",
@@ -6566,6 +7066,23 @@
           "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
           "quote": "Man Singh I was the first to bring the art of blue and white to Jaipur subsequent to his interactions with the Mughals and through his campaigns in Afghanistan.",
           "locator": "lines 100-102"
+        }
+      ]
+    },
+    "75c80d55-592e-45e8-89c1-4410d09bcdbe": {
+      "text": "The GI application says each blue pottery piece is hand painted and unique, and that the craft really needs to be certified for its special quality of being hand made.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Hence this craft really needs to be certified for its special quality of being 'hand made'.",
+          "locator": "lines 160-162"
+        },
+        {
+          "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
+          "quote": "Blue pottery is truly a 'handicraf item as each piece is hand painted and thus unique.",
+          "locator": "lines 155-156"
         }
       ]
     },
@@ -6607,6 +7124,81 @@
           "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
           "quote": "But it's revival in Jaipur, by the Maharajas, was with a purpose of achieving architectural extravagance",
           "locator": "lines 69-71"
+        }
+      ]
+    },
+    "3aeb2006-7917-4e4f-9c63-333bfa5eb041": {
+      "text": "The Imperial Gazetteer of India dates Maharaja Ram Singh's succession at Jaipur to 1835 and his receiving full powers to 1851.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "396581c9-063e-5fe8-baf1-a7d0c632fa8c",
+          "quote": "Maharaja Ram Singh received full powers in 1851",
+          "locator": "vol. 13, p. 387"
+        },
+        {
+          "sourceId": "8a6b164d-f551-5bc6-afc8-bc69cdb00f76",
+          "quote": "of a British officer to reside at the capital. In 1835, on the succession of Maharaja Rain Singh, a serious disturbance in the city took place,",
+          "locator": "vol. 13, p. 386"
+        }
+      ]
+    },
+    "ce64b533-14d2-4618-a8a0-b8ab6a5a435f": {
+      "text": "The Imperial Gazetteer of India gives the Jaipur School of Art as opened in 1868, teaching drawing, painting, sculpture, wood-carving, pottery and gold and brass work, with a daily average attendance of 81 in 1904.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "66b78db7-e9d0-518c-bb41-a3aaa2b9c716",
+          "quote": "The School of Art, opened in 1868, has done much useful work ; drawing, painting, sculpture, wood-carving, pottery, and working in gold and brass are taught, and the daily average attendance in 1904 was 81.",
+          "locator": "vol. 13, p. 401"
+        }
+      ]
+    },
+    "5c64be52-85e9-467e-82db-1efffef97ebe": {
+      "text": "The India Ceramics Art Foundation says Kripal Singh was chairman of the Rajasthan Lalit Kala Akademy between 1997 and 1999, and continued painting and pottery till his death in 2008.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "He was also chairman of the Rajasthan Lalit Kala Akademy between 1997 and 1999, while he continued with his painting and pottery till his death in 2008.",
+          "locator": "paragraph 3"
+        }
+      ]
+    },
+    "a8b78dc2-20fc-4749-9c3c-00784831de2d": {
+      "text": "The India Ceramics Art Foundation says Shekhawat's revival inspired Leela Bordia, whose ceramics initiative Neerja International, with craftsman Giriraj Singh, expanded the traditional products into new markets.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "His pathbreaking revival inspired others like entrepreneur Leela Bordia, under whose artistic direction in collaboration with craftsman Giriraj Singh there was a flowering and expansion of the traditional line of products",
+          "locator": "paragraph 3"
+        },
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "to encompass new markets through her ceramics initiative Neerja International that revitalised this craft.",
+          "locator": "paragraph 3"
+        }
+      ]
+    },
+    "b63aaf9f-faa4-4c44-9555-025f235d18e8": {
+      "text": "The India Ceramics Art Foundation says the first revival, with the Jaipur School of Art in 1866, took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "The inspiration was the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "What is now known widely as the Jaipur Blue Pottery had its first revival in the mid-19th century with the advent of the Jaipur School of Art in 1866 under the patronage of Maharaja Sawai Ram Singh.",
+          "locator": "paragraph 1"
         }
       ]
     },
@@ -6739,6 +7331,28 @@
         }
       ]
     },
+    "a40487ec-67c7-46df-8493-6bd070d8451f": {
+      "text": "The statement of case for the logo says stakeholders face infringement, as producers of other areas and other countries sell similar products in the name of Blue Pottery of Jaipur for its premium price.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "0b510aae-71eb-5489-9c2c-01b2c346d72e",
+          "quote": "The producers of other area and even producers of other countries are making the similar typ€ print and selling in the name of Blue pottery of Jaipur for deriving premium price associated with it",
+          "locator": "paragraph 19, lines 195-197"
+        },
+        {
+          "sourceId": "0b510aae-71eb-5489-9c2c-01b2c346d72e",
+          "quote": "19. Further, with the growing demand pattern of the product, the stakeholden are now facing the brunt of infringement.",
+          "locator": "paragraph 19, lines 194-195"
+        },
+        {
+          "sourceId": "0b510aae-71eb-5489-9c2c-01b2c346d72e",
+          "quote": "requested to register the Logo of the product under the Pa(-A of the Geographical Indication (GI) Act,1999.",
+          "locator": "paragraph 21, lines 213-214"
+        }
+      ]
+    },
     "7ab95b71-1f05-5e62-89fc-222ace965b75": {
       "text": "The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.",
       "field": "HISTORY",
@@ -6775,6 +7389,50 @@
         }
       ]
     },
+    "f926b5f8-718f-4f6e-ad94-9286a0f8d229": {
+      "text": "Under the Geographical Indications of Goods Act, 1999, a valid registration gives an authorised user the exclusive right to use the geographical indication for the goods it is registered for.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "Rights conferred by registration.21. (1) Subject to the other provisions of this Act, the registration of a geographical indication shall, if valid, give,-",
+          "locator": "section 21(1), paragraph 149"
+        },
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "(b) to the authorised user thereof the exclusive right to the use of the geographical indication in relation to the goods in respect of which the geographical indication is registered.",
+          "locator": "section 21(1)(b), paragraph 151"
+        },
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "Short title, extent and commencement.1. (1) This Act may be called the Geographical Indications of Goods (Registration and Protection) Act, 1999.",
+          "locator": "section 1(1), paragraph 23"
+        }
+      ]
+    },
+    "516b0191-43d2-42a0-9c86-05b526b2ae9e": {
+      "text": "Under the Geographical Indications of Goods Act, 1999, someone who is not an authorised user infringes a registered geographical indication by using it in a way that misleads people about the goods' geographical origin.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "Short title, extent and commencement.1. (1) This Act may be called the Geographical Indications of Goods (Registration and Protection) Act, 1999.",
+          "locator": "section 1(1), paragraph 23"
+        },
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "that indicates or suggests that such goods originate in a geographical area other than the true place of origin of such goods in a manner which misleads the persons as to the geographical origin of such goods",
+          "locator": "section 22(1)(a), paragraph 155"
+        },
+        {
+          "sourceId": "5306659b-e9bb-5a3c-a857-391cb0a9fd9b",
+          "quote": "Infringement or registered geographical indications.22. (1) A registered geographical indication is infringed by a person who, not being an authorised user thereof,-",
+          "locator": "section 22(1), paragraph 154"
+        }
+      ]
+    },
     "dfff289f-1faa-5fcd-a16e-a1fa3d5320a1": {
       "text": "Under the School of Art's director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.",
       "field": "HISTORY",
@@ -6806,6 +7464,18 @@
           "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
           "quote": "under the reign of Sawai Ram Singh, local artisans were sent to Delhi to be trained in this Indian craft",
           "locator": "line 7"
+        }
+      ]
+    },
+    "d5e77abe-19ae-4b98-bb49-f7e5c47789c0": {
+      "text": "Wikipedia names the fountains inside the Polo Bar and the Maharani Suite of the Rambagh Palace complex as examples of some of the finest craftsmanship of Jaipur Blue Pottery.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "bc7f34fc-eb00-5ee4-ac0d-8f87f7464fc9",
+          "quote": "The fountains inside the Polo Bar and the Maharani Suite within the Rambagh Palace complex are examples of some of the finest craftsmanship of Jaipur Blue Pottery and evidence the support of royal patronage to the art.",
+          "locator": "paragraph 10"
         }
       ]
     },
@@ -7189,6 +7859,30 @@
           "sourceId": "2bb413d0-a4f9-53da-aedc-f2dd895833f2",
           "quote": "The traditional motifs like tessellating type ofjaali, all over the motifs and the stylized floral designs reflect socio-cultural history",
           "locator": "lines 115-116"
+        }
+      ]
+    },
+    "04d78add-b6e3-4534-a704-a00fbb7dd5f1": {
+      "text": "The India Ceramics Art Foundation says Kripal Singh, besides reviving and training many younger pottery students and painters, began a new modernisation of the techniques and glaze palette.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "besides reviving and training many younger pottery students and painters, began a new modernisation of the techniques and glaze palette in an individual stylistic development.",
+          "locator": "paragraph 3"
+        }
+      ]
+    },
+    "75eed3d7-b976-47c2-90a8-2e07fdeb3394": {
+      "text": "The India Ceramics Art Foundation says most of the revived School of Art forms were of an Indian type, like the surahi, lota and gulab pash, with illustrative details drawn from miniature painting.",
+      "field": "DESIGN",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "de4bbf1e-9560-568c-a347-8bd54fecb4f1",
+          "quote": "With an emphasis on preserving a Rajasthani design aesthetic, most of the forms were of an Indian type, like the surahi, lota and gulab pash, but with illustrative details based on miniature painting artistic devices.",
+          "locator": "paragraph 1"
         }
       ]
     },
@@ -9589,6 +10283,21 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "f35b36b1-9d15-57b7-a684-cbb026c62fe8": {
+      "title": "Reviving tradition: Technological advancements in Blue Pottery art…",
+      "authors": [
+        "Swami",
+        "Manisha",
+        "Sharma",
+        "Pragya"
+      ],
+      "publisher": "Zenodo",
+      "year": 2025,
+      "url": "https://zenodo.org/records/15802993",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "1c98c88e-b69c-561f-92de-c8ac4ce47394": {
       "title": "Craft Name: Blue Pottery",
       "authors": [],
@@ -9681,6 +10390,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "de4bbf1e-9560-568c-a347-8bd54fecb4f1": {
+      "title": "Lt. Kripal Singh Shekhawat",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 1997,
+      "url": "https://web.archive.org/web/20260208132539/https://icaf.org.in/team-members/lt-kripal-singh-shekhawat/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "b0460610-1bde-5e4b-a280-cb4681daa292": {
       "title": "Ms.Leela Bordia - Passion Vista Magazine",
       "authors": [
@@ -9705,6 +10424,18 @@
       "year": 1998,
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3062020/",
       "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "e9a4d169-89a5-552a-a567-d803ca43ef77": {
+      "title": "Blue Pottery, CBSE skill manual, Grade VII",
+      "authors": [
+        "Edmunds"
+      ],
+      "publisher": null,
+      "year": 2023,
+      "url": "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY7.pdf",
+      "kind": "OTHER",
       "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
@@ -9810,6 +10541,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32": {
+      "title": "Bodies and Glazes of Architectural Ceramics from the Ilkhanid Period at Takht-e Soleyman (North-Western Iran)",
+      "authors": [
+        "Stefan Röhrs, Alexandra Dumazet, Katharina Kuntz and Ute Franke"
+      ],
+      "publisher": null,
+      "year": 2022,
+      "url": "https://www.mdpi.com/2075-163X/12/2/158/pdf?version=1644481772",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "d8a934e3-b7c5-50cb-baf3-838ae0cce90a": {
       "title": "Quartz",
       "authors": [
@@ -9876,18 +10619,6 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
-    "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32": {
-      "title": "Bodies and Glazes of Architectural Ceramics from the Ilkhanid Period at Takht-e Soleyman (North-Western Iran)",
-      "authors": [
-        "Stefan Röhrs, Alexandra Dumazet, Katharina Kuntz and Ute Franke"
-      ],
-      "publisher": null,
-      "year": 2022,
-      "url": "https://www.mdpi.com/2075-163X/12/2/158/pdf?version=1644481772",
-      "kind": "OTHER",
-      "reliability": "C",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
     "19c66e97-ad1c-58eb-a41c-9441764822f5": {
       "title": "Comprehensive Examination of Dehydroxylation of Kaolinite, Disordered Kaolinite, and Dickite: Experimental Studies and Density Functional Theory",
       "authors": [
@@ -9906,6 +10637,18 @@
       "url": "https://www.cambridge.org/core/journals/clays-and-clay-minerals/article/comprehensive-examination-of-dehydroxylation-of-kaolinite-disordered-kaolinite-and-dickite-experimental-studies-and-density-functional-theory/9F667C379036AB2F76DAC9B237B49CDF",
       "kind": "PAPER",
       "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "43aad5c0-63b3-5ca9-8568-7881535f849f": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160520Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=8d39a47a1a2b8e632e0370ca75147abdf66159898692df8e46222f93bf72246b",
+      "kind": "OTHER",
+      "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a": {
@@ -9940,6 +10683,16 @@
       "url": "https://en.wikipedia.org/w/index.php?title=Kaolinite&oldid=1383311141",
       "kind": "ENCYCLOPEDIA",
       "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "6acf3e30-47e1-51c9-b644-c82efb962dbe": {
+      "title": "PbO (Lead Oxide)",
+      "authors": [],
+      "publisher": "digitalfire.com",
+      "year": null,
+      "url": "https://digitalfire.com/oxide/pbo",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "27f08148-bfab-5290-bb75-cefa8cd2e07d": {
@@ -9978,6 +10731,16 @@
       "publisher": "en.wikipedia.org",
       "year": 2025,
       "url": "https://en.wikipedia.org/wiki/Quartz_inversion",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "e752952c-3c4e-51cd-8399-2f3178a52046": {
+      "title": "Adi Shankaracharya writes in Soundarya Lahari:[23][unreliable source?]",
+      "authors": [],
+      "publisher": "en.wikipedia.org",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/Sindoor",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
@@ -10221,18 +10984,6 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
-    "e9a4d169-89a5-552a-a567-d803ca43ef77": {
-      "title": "Blue Pottery, CBSE skill manual, Grade VII",
-      "authors": [
-        "Edmunds"
-      ],
-      "publisher": null,
-      "year": 2023,
-      "url": "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY7.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
     "56b2e494-d3a3-5a21-b0fb-b6baad6e1587": {
       "title": "Maida (flour) - Wikipedia",
       "authors": [],
@@ -10310,6 +11061,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "324541a0-7666-5e18-9b68-7c2e6f2420df": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160421Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=daea49bbf6f0c42f7e382a6a154279ab0fee1c0decd34713a613221ddfc6c0eb",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "4905a94f-ed5e-5857-a298-168c374465a2": {
       "title": "F. R. Mallet, On Cobaltite and Danaite from the Khetri Mines, Rajputana; with some remarks on Jaipurite (Syepoorite), Records of the Geological Survey of India, vol. XIV, pp. 190-196 (Internet Archive full text)",
       "authors": [],
@@ -10317,6 +11080,30 @@
       "year": null,
       "url": "https://ia800506.us.archive.org/11/items/dli.ministry.19668/E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt",
       "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160438Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=fcd1581c39ffd2f0c781cdf44ca21c55232b743c3f821c84e36a587bc4f4fd3d",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "38558367-1a99-5405-85fe-3ab1cb18646b": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160407Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=6ee46cbae008e9769a6b014ad531cd24ce5f743c2f6404cb90645d3b2477f4dd",
+      "kind": "OTHER",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
@@ -10428,6 +11215,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "1d299d72-2597-55cf-a0d1-d07ab62fb6b5": {
+      "title": "Imperial Gazetteer2 of India, Volume 13, page 383 -- Imperial Gazetteer of India -- Digital South Asia Library",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 2013,
+      "url": "https://web.archive.org/web/20151115051859/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_389.gif",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "838ecc5c-6a9f-5227-9e7e-9b0d824a4494": {
       "title": "C:\\Users\\USER\\OneDrive\\Desktop\\",
       "authors": [],
@@ -10460,6 +11257,112 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "b80f2b44-7534-551a-bc92-305773877711": {
+      "title": "Rajasthan via Japan: On Kripal Singh Shekhawat",
+      "authors": [],
+      "publisher": "dagworld.com",
+      "year": 2023,
+      "url": "https://dagworld.com/rajasthan-via-japan-on-kripal-singh-shekhawat.html",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "72436b9f-75cd-5966-84d0-f4d7f6b1e8c0": {
+      "title": "RUDA: Promoting Rajasthan Artisans Globally",
+      "authors": [
+        "Elets News Network"
+      ],
+      "publisher": "Elets eGov",
+      "year": 2019,
+      "url": "https://egov.eletsonline.com/2019/03/ruda-promoting-rajasthan-artisans-globally/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "09bb7ea7-428e-5e49-b53b-30a5ea8b3cb9": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160506Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=85dc945d1cab3fa9c611c83d9cd2c5c2f1d775f3ece22c8658d839304a0170b4",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "ba074759-885d-5806-9fd4-3b5e9e452023": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160454Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=006048d078150d05f9acc603df8d769238a1b27f45398290ae8e8b7d258bb10f",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "6c705181-a4f7-5ee9-a3c6-bddfb7fab6bc": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160305Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=9572ab6af22719d3602657f43130d7af64338099f8a9a46011f5d2a0fd87a15d",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "6d183a81-00d5-53aa-9713-83a9bd8857aa": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160321Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=ba95aa1dc701e705ae26e0ab10b2499e4216357d51eec03bbffbc225c2782e4a",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "88831fd3-587b-5e19-8fd2-63396b7a34bd": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://s3-eu-west-1.amazonaws.com/figshare-production-eu-qnl-ror-storage2312-eu-west-1/48878935/10.1016_j.jas.2014.06.007.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=AKIA3OGA3B5WN66LM3CB/20261202/eu-west-1/s3/aws4_request&X-Amz-Date=20261202T160337Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=89fa2c6f41ffb2bccd66942107c6945c17cb2031f497ef87faf51f4a0f51bdaf",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "009cabda-9e9b-5503-bf51-fcb71c515d38": {
+      "title": "Rajya Sabha Starred Question No. 240, Implementation of ODOP Scheme in Rajasthan, answer of 13 March 2026 (Ministry of Commerce & Industry)",
+      "authors": [
+        "Dinesh"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://sansad.in/getFile/annex/270/AS240_m8Fgl9.pdf?source=pqars",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "b29c8b94-d76c-51ac-8e21-b1bf80cc24b0": {
+      "title": "Kripal Singh Shekhawat - Wikipedia",
+      "authors": [
+        "Authority control databases International ISNI VIAF FAST WorldCat National United States"
+      ],
+      "publisher": "en.wikipedia.org",
+      "year": 2008,
+      "url": "https://en.wikipedia.org/wiki/Kripal_Singh_Shekhawat",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "b62eabe8-1f5c-5014-a056-a200505053d0": {
       "title": "Challenges and opportunities for silicosis prevention and control: need for a national health program on silicosis in India - Journal of Occupational Medicine and Toxicology",
       "authors": [
@@ -10469,6 +11372,58 @@
       "publisher": "BioMed Central",
       "year": 2023,
       "url": "https://web.archive.org/web/20250804072814/https://occup-med.biomedcentral.com/articles/10.1186/s12995-023-00379-1",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "396581c9-063e-5fe8-baf1-a7d0c632fa8c": {
+      "title": "Imperial Gazetteer2 of India, Volume 13, page 387 -- Imperial Gazetteer of India -- Digital South Asia Library",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 2013,
+      "url": "https://web.archive.org/web/20151115052007/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_393.gif",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "8a6b164d-f551-5bc6-afc8-bc69cdb00f76": {
+      "title": "Imperial Gazetteer2 of India, Volume 13, page 386 -- Imperial Gazetteer of India -- Digital South Asia Library",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 2013,
+      "url": "https://web.archive.org/web/20151115051951/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_392.gif",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "66b78db7-e9d0-518c-bb41-a3aaa2b9c716": {
+      "title": "Imperial Gazetteer2 of India, Volume 13, page 401 -- Imperial Gazetteer of India -- Digital South Asia Library",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 2013,
+      "url": "https://web.archive.org/web/20151115051909/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_407.gif",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5306659b-e9bb-5a3c-a857-391cb0a9fd9b": {
+      "title": "Geographical Indications of Goods (Registration and Protection) Act, 1999 - Wikisource, the free online library",
+      "authors": [
+        "Authors"
+      ],
+      "publisher": "en.wikisource.org",
+      "year": 2020,
+      "url": "https://en.wikisource.org/wiki/Geographical_Indications_of_Goods_(Registration_and_Protection)_Act,_1999",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "bc7f34fc-eb00-5ee4-ac0d-8f87f7464fc9": {
+      "title": "Blue pottery of Jaipur - Wikipedia",
+      "authors": [],
+      "publisher": "en.wikipedia.org",
+      "year": 2012,
+      "url": "https://en.wikipedia.org/wiki/Blue_pottery_of_Jaipur",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
