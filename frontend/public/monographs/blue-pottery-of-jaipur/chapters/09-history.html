@@ -118,27 +118,22 @@
 #fig-kite .sw-solid { fill: var(--raised); stroke: var(--ink-1); }
 #fig-kite .sw-dash { fill: var(--raised); stroke: var(--ink-2); stroke-dasharray: 3 2; }
 #fig-chini .wall-grid { display: grid; gap: var(--space-6); }
+#history .h-pair { display: grid; gap: var(--space-6); min-width: 0; }
+@media (min-width: 1200px) { #history .h-pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } #history .h-pair > .kv-fig { margin-block: 8px; } #history .h-pair > .plate { margin-top: 22px; } }
+#fig-chini .niche-list > li { display: grid; gap: var(--space-3); align-content: start; min-width: 0; padding: 52px var(--space-3) var(--space-3); border: 1px solid var(--rule-strong); border-start-start-radius: 50% 48px; border-start-end-radius: 50% 48px; background: var(--raised); }
 #fig-chini .niche-list { display: grid; gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; align-items: start; }
 @media (min-width: 640px) { #fig-chini .niche-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { #fig-chini .niche-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-#fig-chini .niche-list > li { display: grid; gap: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--ink-1); min-width: 0; }
 #fig-chini .nl-h { display: flex; align-items: center; gap: 10px; font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-chini .nl-h .no { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; }
 #fig-chini .nl-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-chini .niche-list .plate .ph { background: var(--ground); }
 #fig-chini .niche-list .plate img { max-height: 260px; object-fit: contain; }
 #fig-chini .niche-list .plate .cap { font-size: var(--text-ui); line-height: 1.45; }
-#fig-chini .nl-three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+#fig-chini .nl-three { display: grid; gap: var(--space-3); align-items: start; }
+@media (min-width: 640px) { #fig-chini .nl-three { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #fig-chini .nl-three .plate img { max-height: 180px; }
 @media (min-width: 640px) { #fig-chini .niche-list > li.nl-wide { grid-column: span 2; } #fig-chini .niche-list > li.nl-full { grid-column: 1 / -1; } #fig-chini .nl-full .nl-three { gap: var(--space-5); } #fig-chini .nl-full .nl-three .plate img { max-height: 340px; } #fig-chini .nl-wide .plate img { max-height: 360px; } }
-#fig-chini svg { max-width: 420px; margin-inline: auto; }
-#fig-chini .niche { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
-#fig-chini .recess { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-#fig-chini .obj { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
-#fig-chini .obj-line { fill: none; stroke: var(--ink-1); stroke-width: 1.1px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
-#fig-chini .tag circle { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-#fig-chini .tag .lab, #fig-chini .cap-l { fill: var(--ink-1); }
-#fig-chini .tag .lab { font-weight: 600; }
 #fig-delhi svg { max-width: 560px; margin-inline: auto; }
 #fig-delhi .card { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-delhi .card-mat { fill: none; stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -287,11 +282,11 @@
 <li data-leg-item><span class="no" aria-hidden="true">3</span><div class="body"><p class="lh">Delhi’s own tiles<span class="when">1451 to 1526</span></p><p><span class="s" data-src="db9d9ddc">Gill, Rehren and Freestone say a tradition of tiling began in Delhi under the Lodhi Sultans (1451-1526 CE), whose glazed tiles in shades of blue mark the first consistent use of tiles there.</span> <span class="s" data-src="a9e6230a">They found that thirty glazed tile samples from Mughal buildings at Delhi have stonepaste bodies, placing them in the family of Islamic ceramics.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">4</span><div class="body"><p class="lh">Persia and Afghanistan<span class="when">via the Mughal courts</span></p><p><span class="s" data-src="4e95a305">The GI application says Man Singh I was the first to bring the art of blue and white to Jaipur, after his dealings with the Mughals and campaigns in Afghanistan.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">5</span><div class="body"><p class="lh">Iran and Central Asia to the Mughal court<span class="when">under Akbar and Jahangir</span></p><p><span class="s" data-src="d7bda998">Gill, Rehren and Freestone say that under Akbar and Jahangir, art and architecture became increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen.</span></p></div></li>
-<li data-leg-item><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Khetri’s cobalt to Delhi<span class="when">Mughal tiles</span></p><p><span class="s" data-src="8bb0bd57">From the similar cobalt:arsenic ratio of the glazes and the Khetri cobaltite, Gill, Rehren and Freestone suggest the cobalt in Mughal Delhi’s dark blue tile glazes was sourced locally from the Khetri mines.</span> The mines themselves are in <a class="kv-figref inline" href="#fig-palette-mines" data-fig-ref></a>.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Khetri’s cobalt to Delhi<span class="when">Mughal tiles</span></p><p><span class="s" data-src="8bb0bd57">From the similar cobalt:arsenic ratio of the glazes and the Khetri cobaltite, Gill, Rehren and Freestone suggest the cobalt in Mughal Delhi’s dark blue tile glazes was sourced locally from the Khetri mines.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">7</span><div class="body"><p class="lh">Kashmir, Delhi and Jaipur<span class="when">17th century</span></p><p><span class="s" data-src="71341e8b">The blue glaze technique grew beyond an architectural accessory to Kashmiri potters, reached the plains of Delhi and went to Jaipur in the 17th century.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">8</span><div class="body"><p class="lh">Delhi and Khurja<span class="when">19th century</span></p><p><span class="s" data-src="75a15eb0">Impart says Ram Singh II, ruler of Jaipur, introduced blue glaze pottery to Jaipur from Delhi and Khurja.</span> <span class="s" data-src="04e3409d">Impart dates its emergence to the nineteenth century, with designs developed from Delhi and Khurja workshops of the Sultanate period.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">9</span><div class="body"><p class="lh">Sent to Delhi<span class="when">under Ram Singh II, from 1835</span></p><p><span class="s" data-src="0e9c0f5b">Under the reign of Sawai Ram Singh II, local artisans were sent to Delhi to be trained in the craft.</span> <span class="s" data-src="3aeb2006">The Imperial Gazetteer of India dates Maharaja Ram Singh’s succession at Jaipur to 1835 and his receiving full powers to 1851.</span></p></div></li>
-<li data-leg-item><span class="no" aria-hidden="true">10</span><div class="body"><p class="lh">Achnera, near Agra<span class="when">two brothers</span></p><p class="ptr">Churaman and Kaluram, by the CBSE manual’s names; the record of them and the kite fight told of them stand side by side in <a class="kv-figref inline" href="#fig-kite" data-fig-ref></a>.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">10</span><div class="body"><p class="lh">Achnera, near Agra<span class="when">two brothers</span></p><p><span class="s" data-src="ac36d1cd">The statement of case and the CBSE manual trace Jaipur’s blue pottery to two brothers from Achnera near Agra.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">11</span><div class="body"><p class="lh">The School’s first potters<span class="when">late 19th century</span></p><p><span class="s" data-src="3da710ec">The School of Art head potter’s notes say a Delhi potter was the first to make pottery at the School, followed by a family of potters from Biana in Bharatpur State.</span> <span class="s" data-src="9e9a6286">The V&amp;A says the School produced pottery in the late 19th century after a pupil of Bhola, chief artist of Delhi fritware, introduced the technique.</span></p></div></li>
 <li data-leg-item><span class="no" aria-hidden="true">12</span><div class="body"><p class="lh">Back west, to Constantinople<span class="when">up to 1890</span></p><p><span class="s" data-src="3857a0d3">Hendley wrote that only four sets of the Amber-shaped vases were made up to 1890, and that he found part of the fourth in a Constantinople shop, for sale as Persian ware.</span></p></div></li>
 </ol>
@@ -339,16 +334,13 @@
 <div class="main prose">
 <p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
 <p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
-<figure class="plate" id="pic-bremner-multan-potters-1902">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
-</figure>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-arrival" data-facts="02e6c630 4e95a305 e7fcdbb7 71341e8b 04e3409d 75a15eb0 e67ffd9c baab2cc0 3aeb2006 ce64b533" aria-labelledby="fig-arrival-t">
+<div class="wide h-pair">
+<figure class="kv-fig" id="fig-arrival" data-facts="02e6c630 4e95a305 e7fcdbb7 71341e8b 04e3409d 75a15eb0 e67ffd9c baab2cc0 3aeb2006 ce64b533" aria-labelledby="fig-arrival-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-arrival-t">Five answers to when the blue reached Jaipur, three centuries apart</h3>
@@ -398,6 +390,11 @@
 </tbody></table></div></details>
 </div>
 </figure>
+<figure class="plate" id="pic-bremner-multan-potters-1902">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 400px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
+</figure>
+</div>
 </div>
 
 <div class="spread">
@@ -435,7 +432,7 @@
 </ul>
 <ol class="fig-list">
 <li class="hyp"><span class="no dash" aria-hidden="true">1</span><div class="body"><p class="lh">The GI application</p><p><span class="hyp-tag">Hypothesis</span><span class="s" data-src="bbc44919">A legend in the GI application tells that a potter named Churamani beat the Maharaja’s kite master with a kite string coated in glass dust from his pottery.</span></p></div></li>
-<li><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">The statement of case and the CBSE manual</p><p><span class="s" data-src="ac36d1cd">The statement of case and the CBSE manual trace Jaipur’s blue pottery to two brothers from Achnera near Agra, whom the CBSE manual names Churaman and Kaluram, adding that Churaman headed the School’s blue pottery section in 1866.</span></p></div></li>
+<li><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">The statement of case and the CBSE manual</p><p><span class="s" data-src="ac36d1cd">The CBSE manual names the two brothers from Achnera Churaman and Kaluram, and adds that Churaman headed the School’s blue pottery section in 1866.</span></p></div></li>
 <li class="hyp"><span class="no dash" aria-hidden="true">3</span><div class="body"><p class="lh">One pottery family</p><p><span class="hyp-tag">Hypothesis</span><span class="s" data-src="092b24c1">One Jaipur pottery family’s story says two forefathers cut the Maharaja’s kite and, being potters from Iran or Iraq, made pottery to appease him.</span></p></div></li>
 </ol>
 <p class="src-line" data-src-line></p>
@@ -450,40 +447,14 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-chini" data-facts="f876284e ded33f4d 00b50992 b63aaf9f 44b4e59c 1a65cef5 d5e77abe" aria-labelledby="fig-chini-t">
+<figure class="kv-fig wide" id="fig-chini" data-facts="f876284e ded33f4d 00b50992 b63aaf9f 44b4e59c 1a65cef5" aria-labelledby="fig-chini-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-chini-t">A chini-khana’s wall of niches, each holding a piece of what Jaipur’s potters drew on and made</h3>
+<h3 class="chart-title" id="fig-chini-t">A chini-khana’s wall of six niches, each holding a piece of what Jaipur’s potters drew on and made</h3>
 <p class="chart-dek"><span class="s" data-src="f876284e">The Mughals’ chini-khanas, which housed their collections of Chinese and Persian pottery, provided inspiration for the artisans.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="wall-grid">
-<svg viewBox="0 0 328 384" data-fit role="img" aria-labelledby="fig-chini-st fig-chini-sd"><title id="fig-chini-st">Six niches, each keyed to a picture of what it holds</title><desc id="fig-chini-sd">A wall of six arched niches in two columns, each keyed by its number to a picture below. 1 holds a bottle and a bowl, the Chinese and Persian pottery of a chini-khana. 2 holds a lidded jar, a martaban. 3 holds a panel of square tiles, the tilework of Amber Fort and Multan. 4 holds a fountain basin lined with tiles, as at Rambagh Palace. 5 holds a tall vase, as the School of Art showed in 1883. 6 holds a domed cenotaph with a band of tiles, beside the Albert Hall’s pieces. The objects are drawn as outlines, not to scale.</desc>
-<path class="niche" d="M6 126V40Q6 12 81 4Q156 12 156 40V126Z"/><path class="recess" d="M16 112V44Q16 22 81 15Q146 22 146 44V112Z"/>
-<path class="niche" d="M172 126V40Q172 12 247 4Q322 12 322 40V126Z"/><path class="recess" d="M182 112V44Q182 22 247 15Q312 22 312 44V112Z"/>
-<path class="niche" d="M6 252V166Q6 138 81 130Q156 138 156 166V252Z"/><path class="recess" d="M16 238V170Q16 148 81 141Q146 148 146 170V238Z"/>
-<path class="niche" d="M172 252V166Q172 138 247 130Q322 138 322 166V252Z"/><path class="recess" d="M182 238V170Q182 148 247 141Q312 148 312 170V238Z"/>
-<path class="niche" d="M6 378V292Q6 264 81 256Q156 264 156 292V378Z"/><path class="recess" d="M16 364V296Q16 274 81 267Q146 274 146 296V364Z"/>
-<path class="niche" d="M172 378V292Q172 264 247 256Q322 264 322 292V378Z"/><path class="recess" d="M182 364V296Q182 274 247 267Q312 274 312 296V364Z"/>
-<path class="obj" d="M58 92 Q46 92 46 80 Q46 66 54 60 L54 44 L62 44 L62 60 Q70 66 70 80 Q70 92 58 92Z"/><path class="obj" d="M82 78 H120 Q118 94 101 94 Q84 94 82 78Z"/>
-<path class="obj" d="M226 94 Q216 94 216 80 Q216 62 230 56 H264 Q278 62 278 80 Q278 94 268 94Z"/><path class="obj" d="M232 56 Q232 46 247 44 Q262 46 262 56Z"/><circle class="obj" cx="247" cy="41" r="3"/>
-<g><rect class="obj" x="56" y="160" width="16" height="16"/><rect class="obj" x="72" y="160" width="16" height="16"/><rect class="obj" x="88" y="160" width="16" height="16"/><rect class="obj" x="56" y="176" width="16" height="16"/><rect class="obj" x="72" y="176" width="16" height="16"/><rect class="obj" x="88" y="176" width="16" height="16"/><rect class="obj" x="56" y="192" width="16" height="16"/><rect class="obj" x="72" y="192" width="16" height="16"/><rect class="obj" x="88" y="192" width="16" height="16"/><path class="obj-line" d="M64 164v8M60 168h8M80 164v8M76 168h8M96 164v8M92 168h8M64 180v8M60 184h8M80 180v8M76 184h8M96 180v8M92 184h8M64 196v8M60 200h8M80 196v8M76 200h8M96 196v8M92 200h8"/></g>
-<path class="obj" d="M210 202 H284 L276 222 H218 Z"/><path class="obj-line" d="M218 208h58M226 202v20M238 202v20M250 202v20M262 202v20M274 202v6"/><path class="obj-line" d="M247 202 V168 M247 170 Q236 176 232 192 M247 170 Q258 176 262 192"/>
-<path class="obj" d="M81 346 Q64 346 64 330 Q64 312 74 304 Q70 296 72 288 L90 288 Q92 296 88 304 Q98 312 98 330 Q98 346 81 346Z"/><path class="obj-line" d="M68 322 H94 M66 332 H96"/>
-<path class="obj" d="M226 346 V318 M268 346 V318"/><path class="obj" d="M220 318 H274 V312 H220 Z"/><path class="obj" d="M224 312 Q224 288 247 284 Q270 288 270 312 Z"/><path class="obj-line" d="M226 346 V318 M268 346 V318 M240 346 V318 M254 346 V318 M220 346 H274"/><path class="obj-line" d="M247 284 V278"/>
-<g class="tag"><circle cx="24" cy="30" r="9"/><text class="lab" x="24" y="30" dominant-baseline="central" text-anchor="middle">1</text></g>
-<g class="tag"><circle cx="190" cy="30" r="9"/><text class="lab" x="190" y="30" dominant-baseline="central" text-anchor="middle">2</text></g>
-<g class="tag"><circle cx="24" cy="156" r="9"/><text class="lab" x="24" y="156" dominant-baseline="central" text-anchor="middle">3</text></g>
-<g class="tag"><circle cx="190" cy="156" r="9"/><text class="lab" x="190" y="156" dominant-baseline="central" text-anchor="middle">4</text></g>
-<g class="tag"><circle cx="24" cy="282" r="9"/><text class="lab" x="24" y="282" dominant-baseline="central" text-anchor="middle">5</text></g>
-<g class="tag"><circle cx="190" cy="282" r="9"/><text class="lab" x="190" y="282" dominant-baseline="central" text-anchor="middle">6</text></g>
-<text class="lab cap-l" x="81" y="108" text-anchor="middle">chini-khana pottery</text>
-<text class="lab cap-l" x="247" y="108" text-anchor="middle">a martaban</text>
-<text class="lab cap-l" x="81" y="232" text-anchor="middle">Amber Fort’s tiles</text>
-<text class="lab cap-l" x="247" y="232" text-anchor="middle">Rambagh’s fountains</text>
-<text class="lab cap-l" x="81" y="360" text-anchor="middle">vases of 1883</text>
-<text class="lab cap-l" x="247" y="360" text-anchor="middle">cenotaph tiles</text>
-</svg>
 <ol class="niche-list" aria-label="What each niche holds, as pictures">
 <li><p class="nl-h"><span class="no" aria-hidden="true">1</span><span class="vh">Niche 1: </span>Chinese and Persian pottery</p>
 <figure class="plate" id="fig-chini-keir-bottle">
@@ -505,7 +476,6 @@
 </figure>
 </li>
 <li><p class="nl-h"><span class="no" aria-hidden="true">4</span><span class="vh">Niche 4: </span>Rambagh Palace’s fountains</p>
-<p class="nl-s"><span class="s" data-src="d5e77abe">Wikipedia names the fountains inside the Polo Bar and the Maharani Suite of the Rambagh Palace complex as examples of some of the finest craftsmanship of Jaipur Blue Pottery.</span></p>
 <figure class="plate" id="fig-chini-rambagh">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
@@ -766,7 +736,7 @@
 <g class="badge"><circle cx="286.1" cy="78" r="8"/><text class="lab up" x="286.1" y="78" dominant-baseline="central" text-anchor="middle">11</text></g>
 <g class="badge fall-b"><circle cx="138.5" cy="198" r="8"/><text class="lab up" x="138.5" y="198" dominant-baseline="central" text-anchor="middle">4</text></g>
 <g class="badge fall-b"><circle cx="267.6" cy="198" r="8"/><text class="lab up" x="267.6" y="198" dominant-baseline="central" text-anchor="middle">9</text></g>
-<text class="ax" x="16" y="166">1850</text>
+<text class="ax" x="16" y="166" text-anchor="middle">1850</text>
 <text class="ax" x="63" y="166" text-anchor="middle">1900</text>
 <text class="ax" x="114" y="166" text-anchor="middle">1950</text>
 <text class="ax" x="211.3" y="166" text-anchor="middle">1975</text>
