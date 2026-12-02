@@ -57,3 +57,12 @@ Write `.claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/build-<lane>.md` in yo
 - every place your chapter falls short of Ajrakh's matching chapter, said plainly;
 - the facts still waiting, by proposal key;
 - the tokens and minutes used.
+
+## Rules from review round 1 (2026-12-03)
+
+The reviewer's defects are in `review.md` beside this file, numbered D1 to D86. Answer every defect in your chapters, and write how each was fixed, by number, in your notes. Two rules hold for every chapter:
+
+- **No blank column (D86).** At 1440 px the main column must never stand empty beside a margin. A margin holds notes and at most one small picture per spread. Set other pictures beside the figure they illustrate, as plates in the column or in a `.wide` row.
+- **Every figure shows something of its own (D85).** A figure made of pointers ("told in Fig. N") is folded into the figure it points to, or given its own reading.
+
+A material colour is drawn in its `--dye-*` token wherever a published fact names it. The frame holds the tokens; an outlined empty box is only for a colour no fact names. Every 3D figure has a drawn SVG still at first paint that stands alone if WebGL fails, as it may in CI.
