@@ -12,11 +12,6 @@ BP.figure('fig-forty-five-years', function (fig, kit) {
     if (first === null) first = Number(parts[0]);
     years[parts[0]] = { rain: parts[1], temp: parts[2] };
   });
-  var events = {};
-  box.getAttribute('data-events').split(' ').forEach(function (entry) {
-    var parts = entry.split(':');
-    events[parts[0]] = parts[1];
-  });
 
   function show() {
     var year = input.value;
@@ -24,7 +19,7 @@ BP.figure('fig-forty-five-years', function (fig, kit) {
     if (!row) return;
     cursor.setAttribute('x', String(x0 + (Number(year) - first) * step));
     cursor.setAttribute('visibility', 'visible');
-    kit.say(year + ': ' + row.rain + ' mm of rain, ' + row.temp + ' °C' + (events[year] ? '; event ' + events[year] : '') + '.');
+    kit.say(year + ': ' + row.rain + ' mm of rain, ' + row.temp + ' °C' + '.');
   }
 
   input.addEventListener('input', show);
