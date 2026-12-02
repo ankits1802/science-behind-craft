@@ -444,6 +444,28 @@
         }
       ]
     },
+    "a1bae6b3-b6d9-4ec6-839d-4bbed1c1534a": {
+      "text": "Among 200 blue pottery artisans surveyed in 2024, 72.5% had learnt the craft through family tradition, 15.0% through exhibitions, 10.0% from other sources and 2.5% from social media.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "The primary source of skill acquisition was family tradition at 72.5% (145 artisans), followed by exhibitions at 15.0% (30 artisans), other sources at 10.0% (20 artisans) and social media at a minimal 2.5% (5 artisans), reflecting the craft's reliance on generational knowledge transfer.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 189-191"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        }
+      ]
+    },
     "c54aafd6-3dc0-4948-8a04-ec000f6fa306": {
       "text": "Among blue pottery body makers in a 2010 study, normal eyesight fell from 87% to 71% after more than 10 years' work, and 22 reported watering, eye strain, blurred vision and irritation.",
       "field": "OVERVIEW",
@@ -1271,6 +1293,28 @@
         }
       ]
     },
+    "e2e73580-ef7a-4aa4-b701-65a329ee048d": {
+      "text": "Of 200 blue pottery artisans surveyed in 2024, 152 (76.0%) were men and 48 (24.0%) women; Kot Jewer had the highest share of women at 30.0% and Neota the lowest at 20.0%.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "This descriptive and analytical study examined 200 blue pottery artisans across four major production clusters in Jaipur district: Kot Jewer, Neota, Sanganer and Amer",
+          "locator": "Abstract, lines 20-22"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Gender distribution analysis revealed a male-dominated industry with 152 males (76.0%) compared to 48 females (24.0%). Kot Jewer had the highest female representation at 30.0%, while Neota had the lowest at 20.0%.",
+          "locator": "Results, Demographic characteristics, p. 3536, lines 174-176"
+        },
+        {
+          "sourceId": "7496727d-a20d-5f6b-8037-4863a2f6487b",
+          "quote": "Journal of Information Systems Engineering and Management 2024, 9(4s)",
+          "locator": "p. 3533, lines 1-2"
+        }
+      ]
+    },
     "96b2c50a-2247-441e-92dd-7cb4cc81e978": {
       "text": "Of the 91 workers a 2010 study examined, 47 did every step, 17 only made the body, 8 designed and coloured, 12 only coloured, 4 crushed and ground glass and 3 prepared colours.",
       "field": "OVERVIEW",
@@ -1443,6 +1487,23 @@
           "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
           "quote": "When Ramnarayan Prajapati began making Blue Pottery artefacts in the mid-1980s, he had to carry the items on a bullock cart and bus from Kot Jewar to Jaipur, a distance of about 40 km.",
           "locator": "paragraph 1"
+        }
+      ]
+    },
+    "47b8da4a-4f8c-48a8-890d-a1d2caec4e8a": {
+      "text": "Ramnarayan Prajapati formed his company, RN Blue Art Pottery, in 1990; today it sells artefacts in India, the US, the UK, Dubai and Canada and has an annual turnover of Rs30 lakh.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "When Ramnarayan Prajapati began making Blue Pottery artefacts in the mid-1980s, he had to carry the items on a bullock cart and bus from Kot Jewar to Jaipur, a distance of about 40 km.",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "67e15501-ddd4-5675-9dba-51a71b2b42de",
+          "quote": "This first-generation businessman formed his company, RN Blue Art Pottery, in 1990. Today, it sells artefacts in India, the US, the UK, Dubai and Canada and has an annual turnover of Rs30 lakh.",
+          "locator": "paragraph 5"
         }
       ]
     },
@@ -3863,6 +3924,23 @@
         }
       ]
     },
+    "5279f8e1-63c6-4ce8-a194-a296b8562523": {
+      "text": "The yellow of the lead glazes studied was achieved by lead stannate PbSnO3 crystals in the glassy matrix, stable up to about 750 °C in a lead glaze; above this temperature PbSnO3 starts disintegrating into SnO2.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
+          "quote": "Above this temperature, PbSnO3 starts disintegrating into SnO2.",
+          "locator": "section 3.4, lines 433-434"
+        },
+        {
+          "sourceId": "d092e5e1-8a95-5c67-bdb7-76c0fb5fdd32",
+          "quote": "The yellow colour was achieved by lead stannate PbSnO3 crystals in the glassy matrix, which are stable up to about 750 ◦C in a lead glaze",
+          "locator": "section 3.4, lines 432-433"
+        }
+      ]
+    },
     "f64dffb8-f566-4c97-a052-d1222dbe729e": {
       "text": "Thickly applied glazes shrink more on drying and can lose their bond with the body, and the cracks that appear become bare patches after firing.",
       "field": "CHEMISTRY",
@@ -4240,6 +4318,50 @@
           "sourceId": "aef24be8-32a5-5897-9ac8-10e3d1d3ae66",
           "quote": "A brownish-black amorphous powder.",
           "locator": "Description, paragraph 3"
+        }
+      ]
+    },
+    "eb98a4ff-5d92-4b0d-a9c2-c9af92199469": {
+      "text": "Cadmium yellow is a permanent yellow pigment of cadmium sulfide, ranging from light yellow to orange with particle size and chemical composition, and its applications include colouring glass.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "cac3de41-e291-5b7b-89a2-fe5092e6d7f8",
+          "quote": "Variations in particle size and chemical composition produce as range of colors from light yellow to orange.",
+          "locator": "Description, paragraph 3"
+        },
+        {
+          "sourceId": "cac3de41-e291-5b7b-89a2-fe5092e6d7f8",
+          "quote": "Applications - Paint pigments - Coloring glass",
+          "locator": "Applications, paragraphs 6-8"
+        },
+        {
+          "sourceId": "cac3de41-e291-5b7b-89a2-fe5092e6d7f8",
+          "quote": "A permanent, yellow pigment composed of cadmium sulfide.",
+          "locator": "Description, paragraph 3"
+        }
+      ]
+    },
+    "0035a316-bf88-4d6e-97aa-c66c0cecf832": {
+      "text": "Chromium(III) oxide, or chromia, appears as light to dark green fine crystals and, because of its considerable stability, is a commonly used pigment, the colorant in chrome green.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7f87bf80-b32d-54d3-b386-1dbbc5cea15d",
+          "quote": "| Appearance | light to dark green, fine crystals |",
+          "locator": "infobox, Properties"
+        },
+        {
+          "sourceId": "7f87bf80-b32d-54d3-b386-1dbbc5cea15d",
+          "quote": "Chromium(III) oxide (or chromia) is an inorganic compound with the formula Cr",
+          "locator": "paragraph 44"
+        },
+        {
+          "sourceId": "7f87bf80-b32d-54d3-b386-1dbbc5cea15d",
+          "quote": "Because of its considerable stability, chromia is a commonly used pigment. It was originally called viridian. It is used in paints, inks, and glasses. It is the colorant in \"chrome green\" and \"institutional green\".",
+          "locator": "paragraph 84"
         }
       ]
     },
@@ -5406,6 +5528,23 @@
         }
       ]
     },
+    "d4e79cb5-e8a8-4e6c-a91e-7b6b63982a86": {
+      "text": "About 74% of India's fuller's earth resources, estimated at 261.38 million tonnes as on 1.4.2015, are located in Rajasthan.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "45292c1e-6ad1-5820-889c-cc0016929af9",
+          "quote": "The total reserves/resources of fuller's earth in India as on 1.4.2015 as per NMI database, based on UNFC system has been estimated at 261.38 million tonnes.",
+          "locator": "Reserves/Resources, lines 35-38"
+        },
+        {
+          "sourceId": "45292c1e-6ad1-5820-889c-cc0016929af9",
+          "quote": "About 74% of the total resources are located in Rajasthan while the remaining resources are in Telangana (10%), Arunachal Pradesh (8%) and Assam (7%).",
+          "locator": "Reserves/Resources, lines 41-44"
+        }
+      ]
+    },
     "b4c65821-8294-4a1b-83f4-8128a111a210": {
       "text": "Artisans once made their own long-lasting brushes from the hair of the squirrel's tail, but now, with a ban on the material, they buy brushes from the market.",
       "field": "GEOGRAPHY",
@@ -5841,6 +5980,23 @@
         }
       ]
     },
+    "281edf42-6535-426a-ae11-968162fab782": {
+      "text": "Mongabay India reports a 2014 CAZRI study finding khejri density on rain-fed land fell from 90 trees a hectare in the 1950s and 60s to merely 35 a hectare in the second decade of this century, in the Thar's 12 dry districts, attributed to indiscriminate groundwater use.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "b975b2a5-291c-5ce0-81c6-87036c4be4ab",
+          "quote": "According to the report, the density of khejri trees per hectare was 90 in rain-fed land in the 1950s and 60s. But in the second decade of this century, their number had decreased to merely 35 per hectare in the 12 dry districts of the Thar.",
+          "locator": "paragraph 33"
+        },
+        {
+          "sourceId": "b975b2a5-291c-5ce0-81c6-87036c4be4ab",
+          "quote": "According to research by CAZRI in 2014, khejri trees are rapidly decreasing due to indiscriminate use of groundwater.",
+          "locator": "paragraph 33"
+        }
+      ]
+    },
     "9c0b0a89-2c22-457c-b8e9-0ed7b697ea58": {
       "text": "Pieces that crack or whose colours do not emerge properly after firing are discarded, creating a lot of waste that is completely non-recyclable.",
       "field": "GEOGRAPHY",
@@ -5867,6 +6023,23 @@
           "sourceId": "e9a4d169-89a5-552a-a567-d803ca43ef77",
           "quote": "Quartz is produced from nearby places like Ajmer, Beawar, Udaipur and Neem ka Thana.",
           "locator": "Unit 2, Ground Quartz Stone, lines 330-331"
+        }
+      ]
+    },
+    "337fcc09-334d-4dcf-bfdd-5fdd4926d70a": {
+      "text": "Rajasthan holds 740.46 million tonnes, or 19%, of India's 3,907.95 million tonnes of quartz and silica sand resources as on 1.4.2015, second to Haryana with 1,653.65 million tonnes (42%).",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "7a279b93-9537-55f4-ab0a-617f9db662d8",
+          "quote": "Statewise, Haryana alone accounts for 1,653.65 million tonnes (42%) of the total resources, followed by Rajasthan at 740.46 million tonnes (19%),",
+          "locator": "Reserves/Resources, lines 109-112"
+        },
+        {
+          "sourceId": "7a279b93-9537-55f4-ab0a-617f9db662d8",
+          "quote": "as on 1.4.2015, the total reserves/resources of quartz and silica sand in the country has been estimated at 3,907.95 million tonnes",
+          "locator": "Reserves/Resources, lines 95-97"
         }
       ]
     },
@@ -6426,6 +6599,33 @@
           "sourceId": "f08d88ea-a22a-5b95-b76d-feb21827aec4",
           "quote": "The tree is known locally as jandi or khejri (India), jand (Pakistan), and ghaf (Arabic). Its synonym is P. spicigera.",
           "locator": "paragraph 4"
+        }
+      ]
+    },
+    "a5ce4c6d-25b9-4b73-a439-905154ae4e4f": {
+      "text": "A consolidated text of the Wildlife (Protection) Act, 1972 lists Funambulus pennanti, the five-striped palm squirrel, in Schedule IV, entered by a notification of 9 September 1980.",
+      "field": "HISTORY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "d6776e81-c569-52ab-ac0c-3cb7c8fdf6e9",
+          "quote": "SCHEDULE IV (Sections 2, 8, 9,11 and 61)",
+          "locator": "Schedule IV, lines 2182-2183"
+        },
+        {
+          "sourceId": "d6776e81-c569-52ab-ac0c-3cb7c8fdf6e9",
+          "quote": "3 Vide Notification No. Fl-28/78 FRY(WL), dt, 9-9-1980.",
+          "locator": "Schedule IV, footnote 3, line 2199"
+        },
+        {
+          "sourceId": "d6776e81-c569-52ab-ac0c-3cb7c8fdf6e9",
+          "quote": "3[3-A. Five-striped plam squirrel (Funambulus pennanti)]",
+          "locator": "Schedule IV, item 3-A, line 2189"
+        },
+        {
+          "sourceId": "d6776e81-c569-52ab-ac0c-3cb7c8fdf6e9",
+          "quote": "THE WILDLIFE (PROTECTION) ACT, 1972 (No. 53 of 1972)",
+          "locator": "title, lines 1-2"
         }
       ]
     },
@@ -10861,6 +11061,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "7f87bf80-b32d-54d3-b386-1dbbc5cea15d": {
+      "title": "Chromium(III) oxide - Wikipedia",
+      "authors": [],
+      "publisher": "en.wikipedia.org",
+      "year": 2009,
+      "url": "https://en.wikipedia.org/wiki/Chromium(III)_oxide",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "ca0ac024-d847-58e4-8bd1-4661bd27f2a5": {
       "title": "Karaya Gum, JECFA specification (33rd JECFA 1988, FNP 52)",
       "authors": [
@@ -11166,6 +11376,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "7a279b93-9537-55f4-ab0a-617f9db662d8": {
+      "title": "D:\\IMYB unit\\Final Review in pa",
+      "authors": [
+        "ACER"
+      ],
+      "publisher": null,
+      "year": 2023,
+      "url": "https://ibm.gov.in/writereaddata/files/1683715566645b75ee5929620_QuartzOther_Silica_Minerals.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "1ab7a5e1-f7d5-51c1-9a95-ae4e05caa3c5": {
       "title": "Notes from the blue pottery",
       "authors": [
@@ -11245,6 +11467,18 @@
       "url": "https://webmineral.com/data/Jaipurite.shtml",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "d6776e81-c569-52ab-ac0c-3cb7c8fdf6e9": {
+      "title": "THE WILDLIFE (PROTECTION) ACT, 1972",
+      "authors": [
+        "Amit Asthana"
+      ],
+      "publisher": null,
+      "year": 2006,
+      "url": "https://www.tnslaim.tn.gov.in/docs/lib/The%20Wildlife%20(Protection)%20Act%201972.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "10e50f4a-dd2c-581e-b1c3-975d2f3d5664": {
