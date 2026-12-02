@@ -124,6 +124,13 @@
 #fig-catalogue .rule-l { stroke: var(--ink-1); stroke-width: 1.2px; vector-effect: non-scaling-stroke; fill: none; }
 #fig-catalogue .lead { stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; fill: none; }
 #fig-catalogue .lab.big { font-size: calc(var(--text-h3) * var(--k, 1)); font-family: var(--font-headline); fill: var(--ink-1); }
+#history .bp-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+#history .bp-plates.two { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { #history .bp-plates.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { #history .bp-plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#history .bp-plates .cap { font-size: var(--text-ui); line-height: 1.45; }
+#history .margin.keep .plate { max-width: 20rem; }
+#history .margin.keep .plate + .plate { margin-top: var(--space-5); }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -134,7 +141,16 @@
 <h2 class="t-h2" id="history-h">A Turko-Persian blue that reached Jaipur by way of Delhi</h2>
 <p class="t-lede"><span class="s" data-src="1e9406c3">Blue glaze on pottery is an imported technique, first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.</span> <span class="s" data-src="7ab95b71">The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-met-multan-tiles-2008-461">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="513" alt="Two square tiles side by side, each painted in cobalt and turquoise with fan-shaped palmettes and an interlaced cross round a small brick-red cross." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two tiles, stonepaste painted under a transparent glaze, Multan, late 15th century. The Met, 2008.461 and 2008.462.</p><p class="credit" data-credit="met-multan-tiles-2008-461"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-keir-fritware-bottle-iran">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/keir-fritware-bottle-iran-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="1378" alt="A pear-shaped bottle with a narrow dark neck, painted in cobalt with flowering plants on a white ground." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Bottle, fritware with underglaze painting in blue, Iran, 16th century. Keir Collection, K.1.2014.656.</p><p class="credit" data-credit="keir-fritware-bottle-iran"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -270,7 +286,12 @@
 <p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
 <p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-bremner-multan-potters-1902">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -433,6 +454,27 @@
 </div>
 
 <div class="spread">
+<div class="wide bp-plates">
+<figure class="plate" id="pic-rambagh-palace-courtyard">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-albert-hall-saraswati-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-saraswati-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1303" alt="An eight-sided pilgrim flask on a museum shelf, painted in blue on white, with a seated goddess in its central panel inside a border of flowers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Saraswati pilgrim flask, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 9308.</p><p class="credit" data-credit="albert-hall-saraswati-flask"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-albert-hall-ganesha-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-ganesha-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1549" alt="A double-handled pilgrim flask in blue and white with a figure of Ganesha modelled in relief on its face." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Ganesha pilgrim flask with double handles, Jaipur School of Art, late 19th century. Albert Hall Museum, Jaipur, Acc. No. 8131.</p><p class="credit" data-credit="albert-hall-ganesha-flask"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-albert-hall-elephant-crocodile-flask">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/albert-hall-elephant-crocodile-flask-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 25vw, 50vw" width="960" height="1707" alt="A double-handled pilgrim flask painted in cobalt and turquoise with an elephant and a crocodile fighting, on a stand with a museum label." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Pilgrim flask with double handles and a scene of an animal fight. Albert Hall Museum, Jaipur, Acc. No. N 382.</p><p class="credit" data-credit="albert-hall-elephant-crocodile-flask"></p></figcaption>
+</figure>
+</div>
+</div>
+
+<div class="spread">
 <div class="main prose">
 <p><span class="s" data-src="e67ffd9c">Maharaja Sawai Ram Singh II set up a school of art at Jaipur in 1866, and blue glaze pottery thrived primarily under its aegis.</span> <span class="s" data-src="b9849d54">The School of Art head potter’s notes describe moulds made of clay and baked before use, with the moulded contents emptied onto a slab and dried in the sun.</span> <span class="s" data-src="dfff289f">Under the School of Art’s director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.</span></p>
 </div>
@@ -484,6 +526,19 @@
 </tbody></table></div></details>
 </div>
 </figure>
+</div>
+
+<div class="spread">
+<div class="wide bp-plates two">
+<figure class="plate whole" id="pic-va-jaipur-vase-is21-1891">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-768.jpg 768w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="768" height="600" alt="A wide round-bellied vase with two loop handles and a short neck, painted all over in cobalt with bands of stylised flowers on white." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Vase, glazed and painted fritware, Jaipur, late 19th century. V&amp;A IS.21-1891.</p><p class="credit" data-credit="va-jaipur-vase-is21-1891"></p></figcaption>
+</figure>
+<figure class="plate whole" id="pic-va-delhi-water-bottle-is41-1884">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-768.jpg 512w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="512" height="768" alt="A round lidded water bottle on a small foot, painted with a running pattern of blue flowers and leaves on white." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Water bottle, fritware with underglaze painting, Delhi, about 1880. V&amp;A IS.41-1884.</p><p class="credit" data-credit="va-delhi-water-bottle-is41-1884"></p></figcaption>
+</figure>
+</div>
 </div>
 
 <div class="spread">
@@ -539,6 +594,19 @@
 </tbody></table></div></details>
 </div>
 </figure>
+</div>
+
+<div class="spread">
+<div class="wide bp-plates two">
+<figure class="plate" id="pic-hendley-1883-plate-xxviii-vases">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/hendley-1883-plate-xxviii-vases-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="960" height="690" alt="A colour plate of two lidded vases on a red shelf, both painted with leafy scrolls and flowers in turquoise and white, with cobalt details." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two vases of semi-translucent pottery, School of Art, Jeypore. Plate XXVIII of Hendley’s <i>Memorials of the Jeypore Exhibition 1883</i>, vol. I.</p><p class="credit" data-credit="hendley-1883-plate-xxviii-vases"></p></figcaption>
+</figure>
+<figure class="plate whole" id="pic-va-martaban-jar-is3-1964">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is3-1964-768.jpg 594w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="594" height="768" alt="A lidded jar on a flared foot, painted with white flowering sprays outlined in blue on a turquoise ground inside arched panels, with bands of leaves above and below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Jar and cover, fritware with underglaze decoration, made in the Jeypore School of Art, Jaipur, about 1880. V&amp;A IS.3-1964.</p><p class="credit" data-credit="va-martaban-jar-is3-1964"></p></figcaption>
+</figure>
+</div>
 </div>
 
 <div class="spread">

@@ -156,6 +156,13 @@
 #fig-lead-out .records li { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
 #fig-lead-out .records .when { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
 #fig-lead-out .records p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#colour .bp-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+#colour .bp-plates.two { grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 640px) { #colour .bp-plates.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { #colour .bp-plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+#colour .bp-plates .cap { font-size: var(--text-ui); line-height: 1.45; }
+#colour .margin.keep .plate { max-width: 20rem; }
+#colour .margin.keep .plate + .plate { margin-top: var(--space-5); }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -166,7 +173,12 @@
 <h2 class="t-h2" id="colour-h">Oxides that take their colour in the fire</h2>
 <p class="t-lede"><span class="s" data-src="8b41b564">The statement of case says the design is filled in with metal oxides, each of which is transformed into a bright colour by firing.</span> <span class="s" data-src="7ee1f502">Of those colours, the blue of cobalt oxide is the key shade, so dominant that it is easily recognised.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-painted-piece-before-firing">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/painted-piece-before-firing-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/painted-piece-before-firing-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/painted-piece-before-firing-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="1280" alt="A lidded cylindrical jar painted all over with small pink and turquoise flowers on a yellow-green ground, on a workshop counter; behind it a vase painted with white flowers on dark grey." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A painted piece ready to go into the furnace, 2022.</p><p class="credit" data-credit="painted-piece-before-firing"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -174,7 +186,16 @@
 <p><span class="s" data-src="37b8d58a">The oxides are mixed with edible gum, which binds them, and crushed on stone before they are brushed on.</span> <span class="s" data-src="ad8188e8">At the Blue Pottery in Jaipur, Ceramic Review reported, mostly functional wares are painted in Persian designs with colourful raw oxides.</span> <span class="s" data-src="bf7d12a0 2cd7fcd0">The sources name different gums: katira in the CBSE manual, the gum of babul trees in a 2010 baseline study.</span></p>
 <details class="differs"><summary>Sources differ: which gum binds the colours</summary><div class="differs-body"><p><span class="s" data-src="bf7d12a0">The CBSE manual mixes the colours with katira, the edible gum, which binds them and makes the colours strong.</span> <span class="s" data-src="2cd7fcd0">The baseline study grinds the colours on a sila batt, then mixes the powder with water and the gum of babul trees.</span></p></div></details>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-field-square-plate-6afa23cdc652">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-square-plate-6afa23cdc652-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-square-plate-6afa23cdc652-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-square-plate-6afa23cdc652-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="1275" alt="The square turquoise plate with yellow flowers, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The square turquoise plate with yellow flowers, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-square-plate-6afa23cdc652"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-field-square-plate-63c1da81cb88">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-square-plate-63c1da81cb88-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-square-plate-63c1da81cb88-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-square-plate-63c1da81cb88-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="960" height="723" alt="The square turquoise plate with yellow flowers, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The square turquoise plate with yellow flowers, from the side. Field photograph, 16 September 2026.</p><p class="credit" data-credit="field-square-plate-63c1da81cb88"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -279,10 +300,28 @@
 </div>
 
 <div class="spread">
+<div class="wide bp-plates two">
+<figure class="plate" id="pic-cobalt-oxide-blaafarvevaerket">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/cobalt-oxide-blaafarvevaerket-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/cobalt-oxide-blaafarvevaerket-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/cobalt-oxide-blaafarvevaerket-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="960" height="960" alt="A round glass dish of black powder with a paper label reading Kobolt-Oxyd." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Cobalt oxide, shown at the Blaafarveværket cobalt works museum, Modum, Norway.</p><p class="credit" data-credit="cobalt-oxide-blaafarvevaerket"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-copper-ii-oxide-sample">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/copper-ii-oxide-sample-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/copper-ii-oxide-sample-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/copper-ii-oxide-sample-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="960" height="600" alt="A shallow glass dish heaped with fine black powder." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Copper(II) oxide, CuO.</p><p class="credit" data-credit="copper-ii-oxide-sample"></p></figcaption>
+</figure>
+</div>
+</div>
+
+<div class="spread">
 <div class="main prose">
 <p><span class="s" data-src="42cb4a21">Copper gives a bluish to turquoise shade in a glaze with significant alkali or tin, but turns green in a high-lead glaze.</span> <span class="s" data-src="de237492">In glass, 2 to 3 per cent of copper oxide produces a turquoise colour.</span> <span class="s" data-src="063d6f7d">Abu’l-Qasim’s treatise records that glaze frit with a little roasted copper comes out of the firing transparent green, like green glass.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and pictures for this passage"><ul data-notes></ul>
+<figure class="plate whole" id="pic-va-martaban-jar-is4-1964">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is4-1964-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is4-1964-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-martaban-jar-is4-1964-768.jpg 588w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="588" height="768" alt="A lidded jar on a flared foot, its body divided by cobalt arches, each panel painted with white, cobalt and purple flowers and green leaves on a turquoise ground." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Jar and cover (<i>martaban</i>), glazed and painted fritware, made in the Jeypore School of Art, Jaipur, about 1880. V&amp;A IS.4-1964.</p><p class="credit" data-credit="va-martaban-jar-is4-1964"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
