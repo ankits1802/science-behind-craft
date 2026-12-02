@@ -228,6 +228,7 @@ function scopedStyle(css, chapter, ids, where) {
         stack.push("rule");
       }
     } else if (char === "}") {
+      if (!stack.length) fail(`${where}: its style closes a block it never opened; check the braces`);
       stack.pop();
       prelude = "";
     } else if (char === ";") {
@@ -235,6 +236,7 @@ function scopedStyle(css, chapter, ids, where) {
       prelude = "";
     } else prelude += char;
   }
+  if (stack.length) fail(`${where}: its style leaves ${stack.length} ${stack.length === 1 ? "block" : "blocks"} open, so every later chapter's rules would fall inside it; check the braces`);
 }
 
 function chapterFiles() {
