@@ -16,7 +16,7 @@
 #fig-dough-parts svg[data-grid] { max-width: 520px; margin-inline: auto; display: block; }
 #fig-dough-parts .dp-grid { display: grid; gap: var(--space-5); }
 #fig-dough-parts .dp-grid .parts { margin: 0; padding: 0; list-style: none; }
-@media (min-width: 1024px) { #fig-dough-parts .dp-grid { grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); gap: var(--space-6); align-items: start; } #fig-dough-parts svg[data-grid] { max-width: none; } }
+@media (min-width: 1024px) { #fig-dough-parts { display: grid; grid-template-columns: minmax(0, 11fr) minmax(0, 9fr); column-gap: var(--space-6); align-items: start; } #fig-dough-parts > figcaption { grid-column: 1 / -1; } #fig-dough-parts > .fig-body, #fig-dough-parts .dp-grid { display: contents; } #fig-dough-parts svg[data-grid] { grid-column: 1; grid-row: 2; max-width: none; margin-top: 18px; padding: 16px; box-sizing: border-box; background: var(--sunk); border-radius: var(--radius-plate); } #fig-dough-parts .dp-grid .parts { margin-top: 18px; } #fig-dough-parts .dp-grid .parts { grid-column: 2; grid-row: 2 / span 2; } #fig-dough-parts > .fig-foot { grid-column: 1; grid-row: 3; margin-top: var(--space-4); } }
 #fig-dough-parts .floor line { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
 #fig-dough-parts .mo { fill: none; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
 #fig-dough-parts .pq { fill: var(--dye-quartz-white); }
@@ -236,7 +236,7 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-grains-held" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-grains-held.js" data-facts="449add2d-b4cb-4224-8322-feb9ce51a015 ad627cd0-7d21-45cd-a12d-dacd1f42c601 ff5e0bec-ea9e-47a3-ab88-9dc60576302b 3f949c33-c431-48d3-b74b-53ca8a0ea5bc 5cc01e35-e9b9-411c-9792-60dbd3dc3b75 a3012896-b216-542d-af9e-478ba32957d2" aria-labelledby="fig-grains-held-t">
+<figure class="kv-fig wide" id="fig-grains-held" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-grains-held.js" data-facts="449add2d-b4cb-4224-8322-feb9ce51a015 ad627cd0-7d21-45cd-a12d-dacd1f42c601 ff5e0bec-ea9e-47a3-ab88-9dc60576302b 3f949c33-c431-48d3-b74b-53ca8a0ea5bc a3012896-b216-542d-af9e-478ba32957d2" aria-labelledby="fig-grains-held-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-grains-held-t">In stonepaste, not yet in Jaipur’s body, glass and clay cement the quartz</h3>
