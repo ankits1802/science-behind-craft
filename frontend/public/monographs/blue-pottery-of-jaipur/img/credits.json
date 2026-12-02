@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "pictures": {
+    "school-of-art-pottery-albert-hall": {
+      "files": ["school-of-art-pottery-albert-hall-500.jpg", "school-of-art-pottery-albert-hall-960.jpg"],
+      "shows": "Blue pottery of the Jaipur School of Art in a case at the Albert Hall Museum, Jaipur",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Pottery,_Jaipur_School_of_Art.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "painted-piece-before-firing": {
+      "files": ["painted-piece-before-firing-500.jpg", "painted-piece-before-firing-960.jpg"],
+      "shows": "A painted blue pottery piece ready to go into the furnace",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Pottery_painted_object.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    }
+  }
+}
