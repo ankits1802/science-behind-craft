@@ -410,6 +410,18 @@
         }
       ]
     },
+    "7c42ac68-e2ee-4e01-b17f-393565f4ad39": {
+      "text": "A medico-topographical account of Jeypore records Mr. Moir's figure for its dear fuel: the first quality cost two to two-and-a-half maunds per rupee.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "46e47106-b589-59fa-968a-9dafa66df937",
+          "quote": "Mr. Moir observes that fuel of all kinds is very dear in Jeypore, the first quality costing two to two-and-a-half maunds per rupee",
+          "locator": "paragraphs 1661-1662"
+        }
+      ]
+    },
     "aa7b94af-0048-40d2-8e42-f5a3a3deef41": {
       "text": "AIACA's Craft Katha page says a blue pottery product typically takes 5-12 days to make and involves 2-4 artisans in the process.",
       "field": "OVERVIEW",
@@ -865,6 +877,67 @@
         }
       ]
     },
+    "ca545493-e356-45d8-913a-ce9171f542b8": {
+      "text": "D'Source gives Rs 8 to Rs 10 a kilogram as the price artisans now pay for the scrap or broken glass of the dough.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Scrap or broken pieces of glass is used in the process.",
+          "locator": "paragraph 40"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "but now artisans buy it at the rate of Rs.8 - Rs.10/Kg.",
+          "locator": "paragraph 40"
+        }
+      ]
+    },
+    "024f0e87-6ad4-4841-b2af-e94163fbed18": {
+      "text": "D'Source gives the prices of the dough's bought materials as Rs 100 to Rs 120 a kilogram for katira gond, Rs 50 to Rs 60 for saaji, Rs 18 to Rs 20 for multani mitti and Rs 16 to Rs 18 for maida, the last two from a grocer's shop.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Saaji is an edible salt generally used in making papads. It is available in the form of small pieces and costs Rs.50 - Rs.60/Kg.",
+          "locator": "paragraph 46"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Katira Gond acts as an adhesive and is readily available in the market. It costs Rs.100 - Rs.120/Kg.",
+          "locator": "paragraph 42"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "This can be procured from grocer's shop for Rs.16 - Rs.18/Kg",
+          "locator": "paragraph 48"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Maida is used for coating the products and is also sometimes used as a substitute in place of Multani Mitti.",
+          "locator": "paragraph 48"
+        },
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Multani Mitti or Fullers Earth is very fine in nature and is available in form of solid lumps. It cost Rs.18 - Rs.20/ Kg and can be easily found in a grocer's shop.",
+          "locator": "paragraph 44"
+        }
+      ]
+    },
+    "29c12334-8467-4329-bb33-da39050ab115": {
+      "text": "D'Source says powdered quartz, snow white and bought in bulk as the main raw material, cost Rs 2200 to Rs 2500 a ton as of 2011-12.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a13db001-c7b3-5326-ba06-4065e265d462",
+          "quote": "Powered quartz is snow white in color and is the main raw material for which it is bought in bulk. The cost varies from Rs.2200 - Rs.2500/Ton (As of in the year 2011-12).",
+          "locator": "paragraph 38"
+        }
+      ]
+    },
     "cf8c0a96-641e-4959-867b-66cd5bdb02e3": {
       "text": "Fake blue pottery, often of cheaper ceramic or clay, is heavier, with an inconsistent finish and a smooth base instead of the real ware's characteristic roughness, the NIFT documentation says.",
       "field": "OVERVIEW",
@@ -1018,6 +1091,45 @@
           "sourceId": "dbd551f0-fe27-50bd-9f66-e55a7c4017fd",
           "quote": "Many other materials are unsafe in the workplace and fritting theoretically decreases their toxicity for production workers by locking them into a stable glass chemistry (lead and barium are examples).",
           "locator": "paragraph 11"
+        }
+      ]
+    },
+    "cf195dcc-c668-4a7c-9c2c-f6d9326eee1a": {
+      "text": "Gaatha gives katira gond at Rs 80 to 85 a kilogram in big pieces, tragacanth gond at about Rs 150 a kilogram in grains, fuller's earth at about Rs 8 to 10 and saaji at about Rs 40 to 50, each of the last two in small pieces.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "It is obtained from the market in big pieces and costs Rs. 80-85 per kilogram.",
+          "locator": "paragraph 20, Katira Gond"
+        },
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "Tragacanth Gond- It is can be obtained from a regular grocer's shop and costs about Rs.150 per kilogram. It is available in the form of grains and needs to be ground up before use.",
+          "locator": "paragraph 21"
+        },
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "Saaji (soda bicarbonate/ bentonite)- It is available in the market in the form of small pieces and costs about Rs. 40-50 per kilogram.",
+          "locator": "paragraph 23"
+        },
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "Fullers Earth (Multani Mitti)- It is available in the market in small pieces and costs about Rs. 8 - 10 per kilogram.",
+          "locator": "paragraph 22"
+        }
+      ]
+    },
+    "249ef533-cf31-4e56-bfd0-0a036c04cd08": {
+      "text": "Gaatha gives the price of broken green tea-glass from the kabaadi, a waste material collector, as around Rs 4 to 5 a kilogram.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "8e4516d4-993f-50cb-ab86-c20e8fcbb68c",
+          "quote": "Green glass which is normally used in making tea glasses is taken into use. Broken pieces of glass are available with the 'Kabaadi' (a waste material collector) and costs around Rs. 4-5 per kilogram.",
+          "locator": "paragraph 19"
         }
       ]
     },
@@ -4937,6 +5049,28 @@
           "sourceId": "3257740c-3820-56cc-a9a9-3a1ecdc6ee7a",
           "quote": "It absorbs water to become a gel, which can be stirred into a paste.",
           "locator": "paragraph 2"
+        }
+      ]
+    },
+    "a284e572-fadd-4298-b0c3-8a4b7b93129c": {
+      "text": "Hafez and colleagues give babul as the Hindi and trade name of Vachellia nilotica, whose fissured bark exudes a gum that varies from pale yellow to black with the tannin it holds.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "aaf6ff7b-536c-51a7-84f3-c783270d4d35",
+          "quote": "older trees have dark brown, rough bark that is furrowed and features deep, longitudinal fissures that exude gum.",
+          "locator": "lines 132-134"
+        },
+        {
+          "sourceId": "aaf6ff7b-536c-51a7-84f3-c783270d4d35",
+          "quote": "Hindi (babul, Godi, Telia); German (Arabische Gummiakazie); Trade name (babul)",
+          "locator": "lines 127-129"
+        },
+        {
+          "sourceId": "aaf6ff7b-536c-51a7-84f3-c783270d4d35",
+          "quote": "The gum exudate from vachellia trees varies from pale yellow to black depending on the amount of tannin it contains.",
+          "locator": "lines 163-165"
         }
       ]
     },
@@ -10981,6 +11115,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "46e47106-b589-59fa-968a-9dafa66df937": {
+      "title": "A Medico-Topographical Account of Jeypore",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://dn790003.ca.archive.org/0/items/dli.csl.8735/8735_djvu.txt",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "1c98c88e-b69c-561f-92de-c8ac4ce47394": {
       "title": "Craft Name: Blue Pottery",
       "authors": [],
@@ -11685,6 +11829,24 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "aaf6ff7b-536c-51a7-84f3-c783270d4d35": {
+      "title": "The Acacia (Vachellia nilotica (L.) P.J.H. Hurter & Mabb.): Traditional Uses and Recent Advances on Its Pharmacological Attributes and Potential Activities",
+      "authors": [
+        "Lamiaa O Hafez",
+        "Yeray Brito-Casillas",
+        "Noha Abdelmageed",
+        "Isabel M Alemán-Cabrera",
+        "Samy A F Morad",
+        "Mahmoud H Abdel-Raheem",
+        "Ana M Wägner"
+      ],
+      "publisher": "MDPI",
+      "year": 2024,
+      "url": "https://www.mdpi.com/2072-6643/16/24/4278",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "9267fa0a-f8d8-5933-ab51-1a69a95b13e4": {
       "title": "Diversity and Utilization of Halophytes of Hot Arid Rangelands: A Review (Annals of Arid Zone 58(3-4), 2019)",
       "authors": [
@@ -11800,16 +11962,6 @@
       "publisher": null,
       "year": null,
       "url": "https://dn721908.ca.archive.org/0/items/cu31924010093056/cu31924010093056_djvu.txt",
-      "kind": "WEB_PAGE",
-      "reliability": "C",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
-    "46e47106-b589-59fa-968a-9dafa66df937": {
-      "title": "A Medico-Topographical Account of Jeypore",
-      "authors": [],
-      "publisher": null,
-      "year": null,
-      "url": "https://dn790003.ca.archive.org/0/items/dli.csl.8735/8735_djvu.txt",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
