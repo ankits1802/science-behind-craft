@@ -6,7 +6,7 @@ from typing import Any
 from app.core.db import dispose_engine, sessionmaker
 from app.services.claim_pages import refresh_claim_pages
 from app.services.scholarly_keys import scholarly_keys
-from app.services.source_grades import grade_reads, host_graded, regraded_claims, store_grades
+from app.services.source_grades import free_dois, grade_reads, host_graded, regraded_claims, store_grades
 from app.services.work_grades import doi_registries
 
 
@@ -19,9 +19,10 @@ async def run(*, write: bool, limit: int | None) -> dict[str, Any]:
             held = await host_graded(session, limit=limit)
             keys = await scholarly_keys(session)
         async with doi_registries(keys) as registries:
-            reads = await grade_reads(held, registries)
-        if write:
-            async with sessions() as session:
+            found = await grade_reads(held, registries)
+        async with sessions() as session:
+            reads = await free_dois(session, found)
+            if write:
                 written = await store_grades(session, reads)
                 await session.commit()
                 refreshed = await refresh_claim_pages(session, await regraded_claims(session, written))
@@ -30,6 +31,7 @@ async def run(*, write: bool, limit: int | None) -> dict[str, Any]:
     return {
         "read": len(reads),
         "changes": sum(1 for read in reads if read.changes),
+        "doisFound": sum(1 for read in reads if read.stores_doi),
         "written": len(written),
         "pagesRefreshed": refreshed,
         "sources": [read.as_dict() for read in reads],

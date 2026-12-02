@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from collections.abc import AsyncIterator, Iterable
+from collections.abc import AsyncIterator, Awaitable, Iterable, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
 
@@ -18,12 +18,15 @@ from app.research.archive_copies import (
 )
 from app.research.evidence import (
     EvidenceItem,
+    LocationRegistry,
     OpenAccessLocation,
     OpenAccessLocator,
     SourceDocument,
+    TitleRegistry,
     WorkRegistry,
     canonical_url,
 )
+from app.research.source_titles import junk_title, title_words
 from app.research.supplied_sources import doi_address
 from app.research.web_trust import web_trust
 from app.sources.archive_items import archive_items
@@ -32,24 +35,41 @@ from app.sources.records import classify
 from app.sources.scholarly.registry import ScholarlyKeys, scholarly_sources
 
 __all__ = [
+    "BY_COPY",
+    "BY_DOI",
+    "BY_LOCATION",
+    "BY_TITLE_AND_YEAR",
+    "GRADED_BY_KEY",
     "HOST_LIST",
+    "MATCHED_BY_KEY",
+    "CitedWork",
     "DoiRegistries",
     "WorkGrade",
+    "WorkMatch",
     "cited_doi",
     "copy_grade",
     "doi_registries",
     "item_grade",
     "keyed_by",
+    "matched_work",
     "registries_among",
     "registry_work",
     "with_grade",
+    "with_match",
     "with_work",
+    "work_grade",
 ]
 
 logger = logging.getLogger(__name__)
 
 NOT_FOUND = "not_found"
 HOST_LIST = "web_trust"
+BY_DOI = "doi"
+BY_COPY = "copy"
+BY_LOCATION = "location"
+BY_TITLE_AND_YEAR = "title_and_year"
+GRADED_BY_KEY = "gradedBy"
+MATCHED_BY_KEY = "matchedBy"
 
 
 @dataclass(frozen=True)
@@ -57,6 +77,8 @@ class DoiRegistries:
     works: tuple[WorkRegistry, ...] = ()
     locator: OpenAccessLocator | None = None
     items: ArchiveItemReader | None = None
+    locations: tuple[LocationRegistry, ...] = ()
+    titles: tuple[TitleRegistry, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -64,15 +86,34 @@ class WorkGrade:
     trust: str
     found_in: str
     source_type: str | None = None
+    record: str | None = None
+    matched: str | None = None
+    doi: str | None = None
+
+
+@dataclass(frozen=True)
+class CitedWork:
+    addresses: tuple[str, ...]
+    title: str | None = None
+    year: int | None = None
+
+
+@dataclass(frozen=True)
+class WorkMatch:
+    work: EvidenceItem
+    matched: str
 
 
 def registries_among(
     adapters: Iterable[object], locator: OpenAccessLocator | None, *, items: ArchiveItemReader | None = None
 ) -> DoiRegistries:
+    found = tuple(adapters)
     return DoiRegistries(
-        works=tuple(adapter for adapter in adapters if isinstance(adapter, WorkRegistry)),
+        works=tuple(adapter for adapter in found if isinstance(adapter, WorkRegistry)),
         locator=locator,
         items=items,
+        locations=tuple(adapter for adapter in found if isinstance(adapter, LocationRegistry)),
+        titles=tuple(adapter for adapter in found if isinstance(adapter, TitleRegistry)),
     )
 
 
@@ -104,6 +145,41 @@ async def registry_work(registries: DoiRegistries, doi: str) -> EvidenceItem | N
     return min(known, key=lambda item: item.trust) if known else None
 
 
+async def matched_work(registries: DoiRegistries, cited: CitedWork) -> WorkMatch | None:
+    located = await _gathered(
+        _listed(registry.name, registry.located(cited.addresses)) for registry in registries.locations
+    )
+    work = _one_work(located)
+    if work is not None:
+        return WorkMatch(work, BY_LOCATION)
+    title, year = cited.title, cited.year
+    if title is None or year is None or junk_title(title):
+        return None
+    titled = await _gathered(
+        _listed(registry.name, registry.titled(title, year)) for registry in registries.titles
+    )
+    work = _one_work([item for item in titled if _same_title_and_year(item, title, year)])
+    return None if work is None else WorkMatch(work, BY_TITLE_AND_YEAR)
+
+
+def work_grade(work: EvidenceItem, matched: str) -> WorkGrade:
+    return WorkGrade(
+        trust=work.trust,
+        found_in=work.adapter,
+        source_type=work.source_type,
+        record=work.id,
+        matched=matched,
+        doi=work.doi,
+    )
+
+
+def with_match(document: SourceDocument, match: WorkMatch) -> SourceDocument:
+    graded = with_work(document, match.work)
+    found = {GRADED_BY_KEY: match.work.id, MATCHED_BY_KEY: match.matched}
+    item = graded.item.model_copy(update={"external_ids": graded.item.external_ids | found})
+    return graded.model_copy(update={"item": item})
+
+
 def with_work(document: SourceDocument, work: EvidenceItem) -> SourceDocument:
     item = document.item.model_copy(
         update={"trust": work.trust, "source_type": work.source_type, "doi": work.doi}
@@ -123,13 +199,19 @@ async def item_grade(registries: DoiRegistries, identifier: str) -> WorkGrade | 
     if kind is None:
         return None
     source_type, trust = classify(kind)
-    return WorkGrade(trust=trust, found_in=registries.items.name, source_type=source_type)
+    return WorkGrade(
+        trust=trust,
+        found_in=registries.items.name,
+        source_type=source_type,
+        record=identifier,
+        matched=BY_COPY,
+    )
 
 
 async def copy_grade(registries: DoiRegistries, url: str) -> WorkGrade | None:
     original = wayback_original(url)
     if original is not None:
-        return WorkGrade(trust=web_trust(original), found_in=HOST_LIST)
+        return WorkGrade(trust=web_trust(original), found_in=HOST_LIST, record=original, matched=BY_COPY)
     identifier = archive_identifier(url)
     return None if identifier is None else await item_grade(registries, identifier)
 
@@ -145,6 +227,33 @@ async def _work(registry: WorkRegistry, doi: str) -> EvidenceItem | None:
     except ExternalFailure as failure:
         _unless_missing(failure, f"{registry.name} could not say what {doi} is")
         return None
+
+
+async def _gathered(asks: Iterable[Awaitable[list[EvidenceItem]]]) -> list[EvidenceItem]:
+    found = await asyncio.gather(*asks)
+    return [item for items in found for item in items]
+
+
+async def _listed(name: str, asked: Awaitable[list[EvidenceItem]]) -> list[EvidenceItem]:
+    try:
+        return await asked
+    except ExternalFailure as failure:
+        _unless_missing(failure, f"{name} could not find the work a source cites")
+        return []
+
+
+def _one_work(items: Sequence[EvidenceItem]) -> EvidenceItem | None:
+    if len({item.source_key for item in items}) != 1:
+        return None
+    return min(items, key=lambda item: item.trust)
+
+
+def _same_title_and_year(item: EvidenceItem, title: str, year: int) -> bool:
+    return (
+        item.published is not None
+        and item.published[:4] == f"{year:04d}"
+        and title_words(item.title) == title_words(title)
+    )
 
 
 async def _item(reader: ArchiveItemReader, identifier: str) -> ArchiveItem | None:

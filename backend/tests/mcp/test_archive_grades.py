@@ -176,4 +176,7 @@ async def test_a_held_archive_copy_is_graded_again_by_the_same_rules() -> None:
         "from": "C",
         "to": "B",
         "foundIn": "web_trust",
+        "record": "https://cameo.mfa.org/wiki/Borax",
+        "matched": "copy",
+        "storesDoi": False,
     }

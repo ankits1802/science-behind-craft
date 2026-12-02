@@ -46,7 +46,7 @@ route queue the fact first (The contribution queue, below).
 | The pure gate decisions | `research/candidate_gates.py` |
 | The judge's prompts, schemas and reply rules | `research/candidate_judge.py` |
 | The switch and where a fact is placed | `research/review_switch.py`; the switch setting in `services/app_settings.py` |
-| Fetching and grading the sources | `services/candidate_sources.py`; a DOI's registry grade and an archive copy's grade in `services/work_grades.py` (decisions 0265, 0266), and a held source graded again in `services/source_grades.py` and `scripts/source_grades.py` |
+| Fetching and grading the sources | `services/candidate_sources.py`; a DOI's registry grade, an archive copy's grade and a paper's record found by its address or exact title and year in `services/work_grades.py` (decisions 0265, 0266, 0267), and a held source graded again in `services/source_grades.py` and `scripts/source_grades.py` |
 | The subject's held facts | `services/candidate_store.py` |
 | Running the gates with the adapters | `services/candidate_gates.py` |
 | The stored outcomes and sources differ | `services/candidate_writes.py`; the flag settled from live pairs in `services/sources_differ.py` |
@@ -129,9 +129,14 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    `stream` or `download`, or a storage server's `/<n>/items/<identifier>/`) takes the rubric's grade for
    a published book or journal (A) when the archive's record of it (`archive.org/metadata/<identifier>`)
    is a text naming a publisher or held in a library's collection (`research/archive_collections.json`),
-   with that kind (decision 0266). Any other newly fetched page, and a DOI no registry holds, takes the
-   grade the research pipeline gives a web page by its host (`research/web_trust.json`; C for most
-   hosts). A fact resting only on
+   with that kind (decision 0266). Any other source not held, with no DOI known, takes the grade and kind
+   of a Crossref or OpenAlex record only when the match is certain: OpenAlex lists its address (cited or
+   final) as a landing page or PDF of one of the work's locations, or else the registries hold exactly one
+   work whose title's words and year are the page's own; it is then stored under that work's DOI, with the
+   record's id (`gradedBy`) and how it matched (`matchedBy`: `location` or `title_and_year`) among its
+   external ids, and a source held under that DOI is that source with its grade (decision 0267). Any other
+   newly fetched page, and a DOI no registry holds, takes the grade the research pipeline gives a web page
+   by its host (`research/web_trust.json`; C for most hosts). A fact resting only on
    D sources is refused, except an ECONOMICS fact stating a price (the curation rule). A source
    stored as RESTRICTED is refused. A source whose title is a file name, a file's path (a
    backslash, or a drive letter and colon first), a layout or document file's name (ending `.pmd`,

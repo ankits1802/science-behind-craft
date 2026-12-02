@@ -291,7 +291,15 @@ repository copies, datasets, theses and reports `B`; anything else `C`. `freshne
 dated items whose latest possible day is on or after the cutoff. Crossref and OpenAlex also say what a
 DOI is (`research/evidence.WorkRegistry`): `work(doi)` reads `/works/{doi}` or `/works/doi:{doi}` and
 returns the record as a search hit, graded the same way, or `not_found`; the gates grade a DOI by it
-before its page's host (`services/work_grades`, decision 0265).
+before its page's host (`services/work_grades`, decision 0265). For a source with no DOI, OpenAlex lists
+the works it knows at an address (`research/evidence.LocationRegistry`: `located(urls)` asks
+`/works?filter=locations.landing_page_url:<forms>`, the address in its https and http forms with and
+without its trailing slash, and keeps a work only when one of its locations' landing page or PDF is that
+address), and both registries search a title within its year (`research/evidence.TitleRegistry`:
+`titled(title, year)`, Crossref's `query.bibliographic` within `from-pub-date` and `until-pub-date`,
+OpenAlex's `search` within `publication_year`, ten records each); the gates and `source_grades` take a
+record only when its address matched, or its title's words and its year are the source's, and the
+records name one work (decision 0267).
 
 ### Reference adapters (`app/sources/reference/`, decision 0006)
 
@@ -353,7 +361,7 @@ the four T3 reference adapters; none needs a key.
   since the id is the URL `fetch` reads.
 - A hit, and a page by its final URL, takes the trust of the longest domain of the reviewed list
   `research/web_trust.json` it ends in (a proposal's or `read_source`'s page whose DOI a registry
-  holds takes the registry's grade instead, decision 0265): `A` for records, standards bodies and peer-reviewed
+  holds, or whose record its address or exact title and year names, takes the registry's grade instead, decisions 0265 and 0267): `A` for records, standards bodies and peer-reviewed
   journals (`ipindia.gov.in`, `bis.gov.in`, `iso.org`, `nopr.niscpr.res.in`), `B` for the
   government, academic and research zones (`gov.in`, `nic.in`, `gov`, `ac.in`, `edu.in`, `edu`,
   `ac.uk`, `res.in`), the WHO and its cancer agency (`who.int`, `iarc.who.int`) and named museums

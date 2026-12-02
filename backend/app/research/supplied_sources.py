@@ -14,6 +14,7 @@ from .base import ContractModel, HttpsUrl
 from .evidence import DOI_PATTERN, EvidenceItem, canonical_url, shares_an_author
 from .fetcher import FETCH_TEXT_MAX_CHARS
 from .monograph_document import LANGUAGE_TAG
+from .source_titles import title_words
 from .vocabulary import TrustTier
 
 __all__ = [
@@ -86,7 +87,6 @@ DOI_PREFIXES = ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "d
 DOI_HOSTS = ("https://doi.org/", "https://dx.doi.org/")
 ISBN_URL = "https://openlibrary.org/isbn/{isbn}"
 DOI_URL = "https://doi.org/{doi}"
-WORD = re.compile(r"[^\W_]+")
 TITLE_PREFIX_WORDS = 4
 YEAR_SLACK = 1
 UNNAMED_CEILING = "C"
@@ -325,7 +325,7 @@ def _same_work(identity: SourceIdentity, item: EvidenceItem) -> bool:
 
 
 def _same_title(declared: str, indexed: str) -> bool:
-    mine, theirs = _words(declared), _words(indexed)
+    mine, theirs = title_words(declared), title_words(indexed)
     if mine == theirs:
         return True
     shorter, longer = sorted((mine, theirs), key=len)
@@ -342,7 +342,3 @@ def _same_author(identity: SourceIdentity, item: EvidenceItem) -> bool:
     if not identity.authors or not item.authors:
         return True
     return shares_an_author(identity.authors, item.authors)
-
-
-def _words(text: str) -> tuple[str, ...]:
-    return tuple(word.casefold() for word in WORD.findall(text))

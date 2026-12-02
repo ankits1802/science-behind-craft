@@ -13,6 +13,7 @@ from app.research.evidence import DOI_PATTERN
 
 __all__ = [
     "AUTHORS_MAX",
+    "MATCH_ROWS",
     "WORK_KINDS",
     "UnusableRecord",
     "classify",
@@ -30,6 +31,7 @@ __all__ = [
 ]
 
 AUTHORS_MAX = 50
+MATCH_ROWS = 10
 QUERY_TERMS_MAX = 8
 QUERY_TERM = re.compile(r"[^\W_]+")
 WORK_KINDS: dict[str, tuple[str, str]] = {

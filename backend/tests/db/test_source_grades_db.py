@@ -11,8 +11,15 @@ from app.research.evidence import EvidenceItem
 from app.research.knowledge_writes import ProposedQuote, ProposedSource
 from app.services.candidate_sources import read_source
 from app.services.live_source_store import keep_document
-from app.services.source_grades import REGRADED, GradeRead, HeldSource, host_graded, store_grades
-from app.services.work_grades import DoiRegistries
+from app.services.source_grades import (
+    REGRADED,
+    GradeRead,
+    HeldSource,
+    free_dois,
+    host_graded,
+    store_grades,
+)
+from app.services.work_grades import CitedWork, DoiRegistries
 
 from ..knowledge_writes.fakes import FETCHED_AT, PAGE_URL, QUOTE, FakeFetcher, page
 from .testimony_seed import rolled_back_session
@@ -33,6 +40,9 @@ REGISTRY_DOI = "10.1000/kv.grade.registry"
 CURATED_DOI = "10.1000/kv.grade.curated"
 CITED_DOI = "10.1000/kv.grade.cited"
 CITED_URL = f"https://doi.org/{CITED_DOI}"
+FOUND_DOI = "10.1000/kv.grade.found"
+RECORD = "openalex:W1000"
+PUBLISHER_URL = "https://www.mdpi.com/kv/grade/publisher"
 SNAPSHOT_URL = "https://web.archive.org/web/20260511142957/https://cameo.mfa.org/wiki/Borax"
 ITEM_CITED = "https://archive.org/download/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt"
 ITEM_STORED = "https://dn760104.eu.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt"
@@ -56,7 +66,7 @@ async def session() -> AsyncIterator[AsyncSession]:
                     url="https://www.mdpi.com/kv/grade/proposed",
                     reliability="C",
                 ),
-                source(PUBLISHER, "proposal:https://www.mdpi.com/kv/grade/publisher", reliability="C"),
+                source(PUBLISHER, f"proposal:{PUBLISHER_URL}", reliability="C", year=2024),
                 source(SEARCHED, f"searxng:https://dx.doi.org/{SEARCHED_DOI}", reliability="B"),
                 source(REGISTRY, f"crossref:{REGISTRY_DOI}", doi=REGISTRY_DOI, reliability="A"),
                 source(CURATED, None, doi=CURATED_DOI, reliability="C"),
@@ -69,7 +79,7 @@ async def session() -> AsyncIterator[AsyncSession]:
         yield opened
 
 
-async def test_only_a_source_its_host_graded_whose_doi_is_known_or_read_through_an_archive_is_read_again(
+async def test_every_source_its_host_graded_is_read_again_by_its_doi_its_copy_or_its_record(
     session: AsyncSession,
 ) -> None:
     listed = {held.id: held for held in await host_graded(session)}
@@ -77,7 +87,9 @@ async def test_only_a_source_its_host_graded_whose_doi_is_known_or_read_through_
     assert listed[SEARCHED] == HeldSource(SEARCHED, SEARCHED_DOI, "B")
     assert listed[SNAPSHOT] == HeldSource(SNAPSHOT, None, "C", SNAPSHOT_URL)
     assert listed[ITEM] == HeldSource(ITEM, None, "C", ITEM_CITED)
-    assert {PUBLISHER, REGISTRY, CURATED, CURATED_COPY}.isdisjoint(listed)
+    cited = CitedWork((PUBLISHER_URL,), "Natural printing practices", 2024)
+    assert listed[PUBLISHER] == HeldSource(PUBLISHER, None, "C", None, cited)
+    assert {REGISTRY, CURATED, CURATED_COPY}.isdisjoint(listed)
 
 
 async def test_a_registry_grade_is_stored_with_an_audit_row_and_nothing_moves_without_one(
@@ -102,7 +114,38 @@ async def test_a_registry_grade_is_stored_with_an_audit_row_and_nothing_moves_wi
         "from": "C",
         "to": "A",
         "foundIn": "crossref",
+        "record": None,
+        "matched": None,
+        "storesDoi": False,
     }
+
+
+def found(source_id: uuid.UUID, doi: str) -> GradeRead:
+    return GradeRead(source_id, doi, "C", "A", "openalex", None, RECORD, "location", stores_doi=True)
+
+
+async def test_a_found_doi_is_stored_with_the_grade_only_where_no_other_source_holds_it(
+    session: AsyncSession,
+) -> None:
+    reads = await free_dois(
+        session, [found(PUBLISHER, FOUND_DOI), found(SNAPSHOT, FOUND_DOI.upper()), found(ITEM, REGISTRY_DOI)]
+    )
+    assert [read.stores_doi for read in reads] == [True, False, False]
+    assert [read.changes for read in reads] == [True, True, True]
+    regraded = [PUBLISHER, SNAPSHOT, ITEM]
+    assert await store_grades(session, reads) == regraded
+    await session.flush()
+    query = select(Source.id, Source.doi, Source.reliability).where(Source.id.in_(regraded))
+    assert {row[0]: row[1:] for row in (await session.execute(query)).tuples().all()} == {
+        PUBLISHER: (FOUND_DOI, "A"),
+        SNAPSHOT: (None, "A"),
+        ITEM: (None, "A"),
+    }
+    audit = await session.scalar(
+        select(AuditLog).where(AuditLog.action == REGRADED, AuditLog.targetId == str(PUBLISHER))
+    )
+    assert audit is not None and audit.detail["record"] == RECORD
+    assert (audit.detail["matched"], audit.detail["storesDoi"]) == ("location", True)
 
 
 @dataclass(frozen=True)
@@ -141,3 +184,33 @@ async def test_a_source_cited_at_its_doi_is_kept_under_it_with_the_registry_grad
     again = await read_source(session, fetcher, cited, registries=DoiRegistries())
     assert again.stored is not None and (again.cited.grade, again.stored.id) == ("A", source_id)
     assert again.document is not None and await keep_document(session, again.document) == source_id
+
+
+@dataclass(frozen=True)
+class Located:
+    found: dict[str, EvidenceItem]
+    name: str = "openalex"
+
+    async def located(self, urls: list[str]) -> list[EvidenceItem]:
+        return [self.found[url] for url in urls if url in self.found]
+
+
+async def test_a_page_whose_record_names_a_held_doi_is_that_source_with_its_grade(
+    session: AsyncSession,
+) -> None:
+    preprint = EvidenceItem(
+        id=RECORD,
+        adapter="openalex",
+        tier="T3",
+        source_type="PAPER",
+        url=f"https://doi.org/{REGISTRY_DOI}",
+        title="Indigo in Ajrakh",
+        retrieved_at=FETCHED_AT,
+        doi=REGISTRY_DOI,
+        trust="B",
+    )
+    cited = ProposedSource(url=PAGE_URL, title="Indigo in Ajrakh", quotes=[ProposedQuote(text=QUOTE)])
+    registries = DoiRegistries(locations=(Located({PAGE_URL: preprint}),))
+    read = await read_source(session, FakeFetcher({PAGE_URL: page()}), cited, registries=registries)
+    assert read.stored is not None and (read.stored.id, read.cited.grade) == (REGISTRY, "A")
+    assert read.document is not None and await keep_document(session, read.document) == REGISTRY
