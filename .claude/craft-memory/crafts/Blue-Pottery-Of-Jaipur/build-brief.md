@@ -35,6 +35,8 @@ When your chapters are otherwise done:
 
 ## Where you work
 
+- **Alone.** Spawn no subagents and no forks: the lead keeps at most five agents running at once.
+
 - **Branch.** Work in your own git worktree, on a branch `craft-lane/bp-<lane>` made from `deploy/craft/Blue-Pottery-Of-Jaipur`.
 - **What you commit.** Only your chapter files (`chapters/NN-key.html`) and your figure scripts (`figures/fig-*.js`). Never commit `frame.html`, `index.html` or `citations.json`, and never another lane's files.
 - **Check before you commit.**
