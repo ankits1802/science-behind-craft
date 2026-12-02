@@ -92,4 +92,4 @@ Stitch passes (`--with Nizamabad-Black-Pottery`): 430 cited sentences, 94 source
 
 ## Use
 
-About 330,000 tokens of context and about 45 minutes, one session, no subagents.
+About 330,000 tokens of context and about 30 minutes by the clock (03:25 to 03:55), one session, no subagents.
