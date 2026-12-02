@@ -1,0 +1,404 @@
+<section class="kv-ch" id="people" data-label="People and voices" data-rail="People" aria-labelledby="people-h">
+<style>
+#people .pv-roll { display: grid; gap: var(--space-5); margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--ink-1); list-style: none; }
+#people .pv-roll li { display: grid; gap: var(--space-2); }
+#people .pv-roll .pv-names { font: 400 var(--text-h3)/1.3 var(--font-headline); color: var(--ink-1); text-wrap: balance; }
+#people .pv-roll .pv-names span + span::before { content: " \00B7 "; color: var(--ink-3); }
+#people .pv-roll .pv-go { justify-self: start; font: 500 var(--text-label)/1.4 var(--font-ui); }
+@media (min-width: 768px) { #people .pv-roll { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); } }
+#fig-who-makes svg { display: block; max-width: 30rem; margin-inline: auto; }
+#fig-who-makes .wm-frame { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-who-makes .wm-inner { fill: none; stroke: var(--ink-2); stroke-width: 0.75; }
+#fig-who-makes .nm { font-family: var(--font-headline); font-size: 22px; font-weight: 400; fill: var(--ink-1); }
+#fig-who-makes svg[data-fit] .lab.k { font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; fill: var(--ink-3); }
+#fig-who-makes .dot { fill: var(--ink-1); }
+#fig-who-makes .wm-rule { stroke: var(--rule); stroke-width: 1; }
+#fig-who-makes .wm-split { stroke: var(--ink-2); stroke-width: 1; }
+#fig-who-makes .wm-row.is-dim { opacity: 0.22; }
+#fig-who-makes .col.is-dim, #fig-who-makes .dot.is-dim { opacity: 0.22; }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-who-makes .wm-row, :root:not([data-reduced-motion="true"]) #fig-who-makes .col, :root:not([data-reduced-motion="true"]) #fig-who-makes .dot { transition: opacity var(--dur-state) var(--ease-out); } }
+#fig-who-makes .fig-key { margin-top: var(--space-4); justify-content: center; }
+#fig-teachers .tr .who { display: block; font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-teachers .tr .tr-root > .who { font-size: var(--text-h3); }
+#fig-teachers .tr .what { display: block; max-width: 44ch; margin-top: 2px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-teachers .tr .by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-teachers .tr .also { display: block; margin-top: var(--space-2); padding: 6px 10px; border: 1px dashed var(--ink-2); border-radius: var(--radius-control); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); max-width: 44ch; }
+#fig-teachers .tr .also b { font-weight: 600; color: var(--ink-1); }
+#fig-teachers .tr-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-4); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-teachers .tr-key svg { width: 28px; height: 12px; vertical-align: middle; margin-inline-end: 6px; }
+#fig-teachers .tr-key .ln { stroke: var(--ink-2); stroke-width: 1.5; }
+#fig-teachers .tr-key .dl { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 2; }
+#fig-women .wo-scale { display: block; width: 100%; height: auto; }
+#fig-women .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-women .tick { stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-women .decade { fill: url(#fig-women-hatch); stroke: var(--ink-1); stroke-width: 1; }
+#fig-women .hatch-l { stroke: var(--ink-2); stroke-width: 1; }
+#fig-women .pin { fill: var(--ink-1); }
+#fig-women .und { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
+#fig-women .wo-list { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-women .wo-list li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-women .wo-list .yr { font: 600 var(--text-label)/1.5 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#fig-women .wo-list .yr.none { font-weight: 400; color: var(--ink-3); }
+#fig-women .wo-list .who { display: block; font: 400 1.0625rem/1.35 var(--font-headline); color: var(--ink-1); }
+#fig-women .wo-list .what { display: block; margin-top: 2px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-women .wo-list .by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-women .wo-h { margin-top: var(--space-6); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-women .steps { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+#fig-women .steps li { padding: 10px 12px; border: 1px solid var(--rule-strong); border-radius: var(--radius-plate); background: var(--raised); }
+#fig-women .steps li.w { border: 2px solid var(--ink-1); }
+#fig-women .steps .st { display: block; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-women .steps .wh { display: block; margin-top: 4px; font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) { #fig-women .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+#fig-women .count { display: block; width: 100%; height: auto; margin-top: var(--space-4); }
+#fig-women .bar-all { fill: var(--chart-series); }
+#fig-women .bar-w { fill: var(--chart-emph); }
+#fig-women .rng { fill: url(#fig-women-range); stroke: var(--ink-1); stroke-width: 1; }
+#fig-women .rng-l { stroke: var(--ground); stroke-width: 1.5; }
+#fig-women .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-women .key svg { width: 22px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
+#fig-voices .vo-wall { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { #fig-voices .vo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-voices .vo { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5) var(--space-5) var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#fig-voices .vo blockquote { margin: 0; font: italic 400 var(--text-quote)/1.5 var(--font-reading); color: var(--ink-1); }
+#fig-voices .vo blockquote p::before { content: "\201C"; }
+#fig-voices .vo blockquote p::after { content: "\201D"; }
+#fig-voices .vo .k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-voices .vo .say { margin-top: auto; padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#fig-voices .vo-who { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-bottom: var(--space-4); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-voices .vo-who b { font-weight: 600; color: var(--ink-1); }
+@media print { #fig-who-makes .fig-key { display: none; } #fig-who-makes .wm-row.is-dim, #fig-who-makes .col.is-dim, #fig-who-makes .dot.is-dim { opacity: 1; } }
+#fig-teachers .tr, #fig-teachers .tr ul { margin: 0; padding: 0; list-style: none; }
+#fig-teachers .tr { display: grid; gap: var(--space-6); }
+#fig-teachers .tr ul { margin-inline-start: 10px; }
+#fig-teachers .tr ul > li { position: relative; padding-top: var(--space-3); padding-inline-start: 24px; }
+#fig-teachers .tr ul > li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-inline-start: 1.5px solid var(--ink-2); }
+#fig-teachers .tr ul > li:last-child::before { bottom: auto; height: calc(var(--space-3) + 0.75em); }
+#fig-teachers .tr ul > li::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(var(--space-3) + 0.75em); width: 18px; border-top: 1.5px solid var(--ink-2); }
+#fig-shekhawat .ll { display: block; width: 100%; height: auto; }
+#fig-shekhawat .life { fill: var(--chart-series); }
+#fig-shekhawat .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-shekhawat .lead { stroke: var(--ink-2); stroke-width: 1; }
+#fig-shekhawat .ev { fill: var(--ink-1); stroke: var(--ground); stroke-width: 1.5; }
+#fig-shekhawat .stay { fill: var(--ink-1); }
+#fig-shekhawat .decade { fill: url(#fig-shekhawat-hatch); stroke: var(--ink-2); stroke-width: 1; }
+#fig-shekhawat .hatch-l { stroke: var(--ink-2); stroke-width: 1; }
+#fig-shekhawat .ev-list { display: grid; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-shekhawat .ev-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-shekhawat .ev-list .yr { font: 600 var(--text-label)/1.5 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#fig-shekhawat .ev-list .yr.none { font-weight: 400; color: var(--ink-3); }
+#fig-shekhawat .ev-list .what { display: block; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-shekhawat .ev-list .by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-shekhawat .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-shekhawat .key svg { width: 22px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="people-h">Made at home, and taught from one pair of hands to the next</h2>
+<p class="t-lede"><span class="s" data-src="dc013dff">A 2010 baseline study counted about 1000 people in its blue pottery study cluster employed in its manufacture and export, 370 of them directly in manufacturing and dependent on it for their livelihood.</span> <span class="s" data-src="7f4bb5fb">For most artisans the craft has passed down through generations since its 1960s revival; children start with low-skill work like filling paint and later take over the family business.</span></p>
+<ol class="pv-roll" aria-label="The people this chapter names, as their sources name them">
+<li><span class="kicker">Communities</span><span class="pv-names"><span>Kumhar</span><span>Muslim</span><span>Natt</span><span>Rajput</span><span>Regar</span><span>kumbhars</span><span>kashigars</span><span>Kalbeliyas</span><span>Saperas</span></span><a class="kv-figref pv-go inline" href="#fig-who-makes" data-fig-ref></a></li>
+<li><span class="kicker">A life</span><span class="pv-names"><span>Kripal Singh Shekhawat</span></span><a class="kv-figref pv-go inline" href="#fig-shekhawat" data-fig-ref></a></li>
+<li><span class="kicker">Teachers and pupils</span><span class="pv-names"><span>Jamna Prasad</span><span>Sawan Singh</span><span>Giriraj Singh</span><span>Gopal Saini</span><span>Ramnarayan Prajapati</span><span>Nand Kishore</span><span>Vimal</span><span>Ganesh Sapera</span></span><a class="kv-figref pv-go inline" href="#fig-teachers" data-fig-ref></a></li>
+<li><span class="kicker">Women</span><span class="pv-names"><span>Kamaladevi Chattopadhyay</span><span>Gayatri Devi</span><span>Natni Bai</span><span>Leela Bordia</span><span>Meenakshi Rathore</span><span>Garima</span><span>Chetna Arora</span><span>Khushboo Bharti</span></span><a class="kv-figref pv-go inline" href="#fig-women" data-fig-ref></a></li>
+<li><span class="kicker">Voices</span><span class="pv-names"><span>Ramnarayan Prajapati</span><span>Ganesh Sapera</span><span>Vimal</span></span><a class="kv-figref pv-go inline" href="#fig-voices" data-fig-ref></a></li>
+</ol>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="af6642e7">Blue pottery is normally made in household units, though export houses exist; artisans employ karigars on a project or per-piece basis, and household members help with the work.</span> <span class="s" data-src="cfd75053">A 2024 NIFT documentation says blue pottery is usually the primary source of income for most artisan houses and is enough to sustain their livelihood.</span> <span class="s" data-src="cce1d3ad">A 2010 baseline study found blue pottery artisans socially disadvantaged, most uneducated or with a low level of education and with limited access to basic services.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-who-makes" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-who-makes.js" data-facts="71df9dda 4f8cf274 eca05c71 f55a9c6f 34f54474" aria-labelledby="fig-who-makes-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-who-makes-t">Five communities named in two lists, and others the craft took in</h3>
+<p class="chart-dek"><span class="s" data-src="71df9dda 4f8cf274">A 2010 baseline study and Khushboo Bharti name the same five communities, Kumhar, Muslim, Natt, Rajput and Regar, as makers of blue pottery.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 454" data-fit role="img" aria-labelledby="fig-who-makes-st fig-who-makes-sd"><title id="fig-who-makes-st">A name plate of the communities the sources name as makers of blue pottery</title><desc id="fig-who-makes-sd">The plate has two parts. Named in two lists: Kumhar, Muslim, Natt, Rajput and Regar, each named both by the 2010 baseline study and by Khushboo Bharti. Taken into the craft: kumbhars, earlier red clay potters, given the opportunity to pursue blue pottery, as the NIFT documentation records, and among those Kripal Singh trained at his home workshop, as the India Ceramics Art Foundation records; kashigars, tile workers, also trained there; and Kalbeliyas and Saperas, from the bastis of Kot Jewar, whom Ramnarayan Prajapati trained with a small stipend, as Urvashi Dev Rawal reports.</desc>
+<rect class="wm-frame" x="0.5" y="0.5" width="327" height="453" rx="2"/>
+<rect class="wm-inner" x="5.5" y="5.5" width="317" height="443" rx="1"/>
+<text class="lab k" x="18" y="32">Named in two lists</text>
+<g class="col" data-col="s1"><text class="lab" x="236" y="32" text-anchor="middle">2010 study</text></g>
+<g class="col" data-col="s2"><text class="lab" x="294" y="32" text-anchor="middle">Bharti</text></g>
+<g class="wm-row" data-by="s1 s2"><text class="nm" x="18" y="68">Kumhar</text><circle class="dot" data-col="s1" cx="236" cy="61" r="5"/><circle class="dot" data-col="s2" cx="294" cy="61" r="5"/><line class="wm-rule" x1="18" y1="80" x2="310" y2="80"/></g>
+<g class="wm-row" data-by="s1 s2"><text class="nm" x="18" y="102">Muslim</text><circle class="dot" data-col="s1" cx="236" cy="95" r="5"/><circle class="dot" data-col="s2" cx="294" cy="95" r="5"/><line class="wm-rule" x1="18" y1="114" x2="310" y2="114"/></g>
+<g class="wm-row" data-by="s1 s2"><text class="nm" x="18" y="136">Natt</text><circle class="dot" data-col="s1" cx="236" cy="129" r="5"/><circle class="dot" data-col="s2" cx="294" cy="129" r="5"/><line class="wm-rule" x1="18" y1="148" x2="310" y2="148"/></g>
+<g class="wm-row" data-by="s1 s2"><text class="nm" x="18" y="170">Rajput</text><circle class="dot" data-col="s1" cx="236" cy="163" r="5"/><circle class="dot" data-col="s2" cx="294" cy="163" r="5"/><line class="wm-rule" x1="18" y1="182" x2="310" y2="182"/></g>
+<g class="wm-row" data-by="s1 s2"><text class="nm" x="18" y="204">Regar</text><circle class="dot" data-col="s1" cx="236" cy="197" r="5"/><circle class="dot" data-col="s2" cx="294" cy="197" r="5"/></g>
+<line class="wm-split" x1="18" y1="226" x2="310" y2="226"/>
+<text class="lab k" x="18" y="252">Taken into the craft</text>
+<g class="wm-row" data-by="s3 s4"><text class="nm" x="18" y="286">kumbhars</text><text class="lab strong" x="310" y="286" text-anchor="end">NIFT, ICAF</text><text class="lab" x="18" y="306">earlier red clay potters, given the chance</text><text class="lab" x="18" y="322">trained at Kripal Singh’s home workshop</text><line class="wm-rule" x1="18" y1="334" x2="310" y2="334"/></g>
+<g class="wm-row" data-by="s4"><text class="nm" x="18" y="362">kashigars</text><text class="lab strong" x="310" y="362" text-anchor="end">ICAF</text><text class="lab" x="18" y="382">tile workers, trained there too</text><line class="wm-rule" x1="18" y1="394" x2="310" y2="394"/></g>
+<g class="wm-row" data-by="s5"><text class="nm" x="18" y="420">Kalbeliyas, Saperas</text><text class="lab strong" x="310" y="420" text-anchor="end">Rawal</text><text class="lab" x="18" y="440">of Kot Jewar’s bastis, trained with a stipend</text></g>
+</svg>
+<div class="fig-key" role="toolbar" aria-label="Light the names one source gives" aria-controls="fig-who-makes-status">
+<button type="button" aria-pressed="false" data-by="s1">2010 study<span class="vh"> by the Hazards Centre for AIACA</span></button>
+<button type="button" aria-pressed="false" data-by="s2">Bharti</button>
+<button type="button" aria-pressed="false" data-by="s3">NIFT<span class="vh"> documentation, 2024</span></button>
+<button type="button" aria-pressed="false" data-by="s4">ICAF<span class="vh">, the India Ceramics Art Foundation</span></button>
+<button type="button" aria-pressed="false" data-by="s5">Rawal<span class="vh">, 2023</span></button>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" id="fig-who-makes-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 names</summary><div class="fig-scroll" role="region" aria-label="The communities, as a table" tabindex="0"><table><caption>The communities and who names them</caption><thead><tr><th scope="col">Name, as the source spells it</th><th scope="col">Named by</th><th scope="col">What the source says</th></tr></thead><tbody>
+<tr><th scope="row">Kumhar</th><td>2010 baseline study; Khushboo Bharti</td><td>Among the communities making blue pottery</td></tr>
+<tr><th scope="row">Muslim</th><td>2010 baseline study; Khushboo Bharti</td><td>Among the communities making blue pottery</td></tr>
+<tr><th scope="row">Natt</th><td>2010 baseline study; Khushboo Bharti</td><td>Among the communities making blue pottery</td></tr>
+<tr><th scope="row">Rajput</th><td>2010 baseline study; Khushboo Bharti</td><td>Among the communities making blue pottery</td></tr>
+<tr><th scope="row">Regar</th><td>2010 baseline study; Khushboo Bharti</td><td>Among the communities making blue pottery</td></tr>
+<tr><th scope="row">kumbhars</th><td>NIFT documentation; India Ceramics Art Foundation</td><td>Earlier red clay potters, given the opportunity to pursue blue pottery; among those Kripal Singh trained at his home workshop</td></tr>
+<tr><th scope="row">kashigars</th><td>India Ceramics Art Foundation</td><td>Tile workers, among those Kripal Singh trained at his home workshop</td></tr>
+<tr><th scope="row">Kalbeliyas</th><td>Urvashi Dev Rawal</td><td>From Kot Jewar’s bastis, trained by Ramnarayan Prajapati with a small stipend</td></tr>
+<tr><th scope="row">Saperas</th><td>Urvashi Dev Rawal</td><td>From Kot Jewar’s bastis, trained by Ramnarayan Prajapati with a small stipend</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="eca05c71">The NIFT documentation says that while Maharani Gayatri Devi uplifted all communities, the kumbhars, earlier red clay potters, were given the opportunity to pursue blue pottery.</span> <span class="s" data-src="34f54474">Ramnarayan Prajapati says he trained people from Kot Jewar’s bastis of Kalbeliyas, Saperas and other communities, offering a small stipend during the training.</span></p>
+<p><span class="s" data-src="fbe594c3">Renowned blue pottery artisans also hold workshops or classes for students and enthusiasts to propagate the craft and ensure it lives on.</span> <span class="s" data-src="7edf2d87">Blue pottery artisan Sanjay Prajapati took over his grandfather’s business, the 2024 NIFT documentation records.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-shekhawat" data-facts="12ac7cb5 88a2c8b6 758222f6 1646a778 f55a9c6f 967edcd7 13e88898 b6b3fc98 e7894867 1a65cef5" aria-labelledby="fig-shekhawat-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-shekhawat-t">Kripal Singh Shekhawat, 1922 to 2008: a painter trained in Santiniketan and Tokyo, who learnt blue pottery in 1960</h3>
+<p class="chart-dek"><span class="s" data-src="758222f6">Kripal Singh Shekhawat, from Sikar in Rajasthan, trained in painting at Shantiniketan and Tokyo, and learnt blue pottery after being persuaded in 1960 to head a craft-revival school sponsored by Rajmata Gayatri Devi, the Deccan Herald reports.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg class="ll" viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-shekhawat-st fig-shekhawat-sd"><title id="fig-shekhawat-st">Kripal Singh Shekhawat’s life on a scale of years, 1920 to 2010</title><desc id="fig-shekhawat-sd">A bar runs from his birth in 1922 to his death in 2008. Marked on it: two years in Tokyo from 1951; the 1950s, hatched, when Kamaladevi Chattopadhyay assigned him to develop the technique; 1960, when he was persuaded to head a craft-revival school and learnt blue pottery; 1963, when he became first director of the Sawai Ram Singh Shilp Kala Mandir; the Padma Shri in 1974; the title Shilp Guru in 2002; and his death in 2008.</desc><defs><pattern id="fig-shekhawat-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-l" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+<rect class="decade" x="114.7" y="94" width="32.9" height="8"/>
+<rect class="life" x="22.6" y="82" width="282.8" height="10" rx="1"/>
+<rect class="stay" x="118" y="76" width="6.6" height="6"/>
+<line class="lead" x1="22.6" y1="63" x2="22.6" y2="80"/><text class="lab strong" x="22.6" y="58">born, 1922</text>
+<line class="lead" x1="121.3" y1="45" x2="121.3" y2="75"/><text class="lab" x="121.3" y="40" text-anchor="middle">Tokyo, from 1951</text>
+<line class="lead" x1="193.6" y1="63" x2="193.6" y2="80"/><text class="lab" x="193.6" y="58" text-anchor="middle">Padma Shri, 1974</text>
+<line class="lead" x1="285.7" y1="45" x2="285.7" y2="80"/><text class="lab" x="285.7" y="40" text-anchor="end">Shilp Guru, 2002</text>
+<line class="lead" x1="305.4" y1="27" x2="305.4" y2="80"/><text class="lab strong" x="305.4" y="22" text-anchor="end">died, 2008</text>
+<text class="lab" x="110" y="102" text-anchor="end">assigned, 1950s</text>
+<line class="lead" x1="147.6" y1="104" x2="147.6" y2="110"/><text class="lab strong" x="147.6" y="122" text-anchor="end">heads a school, 1960</text>
+<line class="lead" x1="157.4" y1="94" x2="157.4" y2="110"/><text class="lab" x="157.4" y="122">first director, 1963</text>
+<circle class="ev" cx="147.6" cy="87" r="4"/><circle class="ev" cx="157.4" cy="87" r="4"/><circle class="ev" cx="193.6" cy="87" r="4"/><circle class="ev" cx="285.7" cy="87" r="4"/>
+<line class="ax-line" x1="16" y1="146" x2="312" y2="146"/>
+<line class="ax-line" x1="16" y1="146" x2="16" y2="150"/><text class="ax" x="16" y="160" text-anchor="start">1920</text>
+<line class="ax-line" x1="81.8" y1="146" x2="81.8" y2="150"/><text class="ax" x="81.8" y="160" text-anchor="middle">1940</text>
+<line class="ax-line" x1="147.6" y1="146" x2="147.6" y2="150"/><text class="ax" x="147.6" y="160" text-anchor="middle">1960</text>
+<line class="ax-line" x1="213.3" y1="146" x2="213.3" y2="150"/><text class="ax" x="213.3" y="160" text-anchor="middle">1980</text>
+<line class="ax-line" x1="279.1" y1="146" x2="279.1" y2="150"/><text class="ax" x="279.1" y="160" text-anchor="middle">2000</text>
+</svg>
+<p class="key"><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</span></p>
+<ul class="ev-list" aria-label="Kripal Singh Shekhawat’s life, as the sources date it">
+<li><span class="yr">1922</span><span><span class="what">Born in Mau, Rajasthan; the Deccan Herald says he hailed from Sikar.</span><span class="by">Wikipedia; India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
+<li><span class="yr none">Undated</span><span><span class="what">Studied at Santiniketan under Nandalal Bose.</span><span class="by">DAG</span></span></li>
+<li><span class="yr">1951</span><span><span class="what">Went to Japan, for a two-year training in traditional oriental painting and decoration at the Tokyo National University of Fine Arts.</span><span class="by">DAG</span></span></li>
+<li><span class="yr">1950s on</span><span><span class="what">Assigned by Kamaladevi Chattopadhyay to research and develop the technique.</span><span class="by">Khushboo Bharti; Impart</span></span></li>
+<li><span class="yr">1960</span><span><span class="what">Persuaded to head a craft-revival school sponsored by Rajmata Gayatri Devi, and then learnt blue pottery.</span><span class="by">Deccan Herald</span></span></li>
+<li><span class="yr">1963</span><span><span class="what">First director of the Sawai Ram Singh Shilp Kala Mandir, a training school set up that year.</span><span class="by">CBSE manual</span></span></li>
+<li><span class="yr none">Undated</span><span><span class="what">Principal of the Jaipur School of Art, as Impart describes him; trained School of Art graduates, kashigars and kumbhars at his home workshop.</span><span class="by">Impart; India Ceramics Art Foundation</span></span></li>
+<li><span class="yr">1974</span><span><span class="what">Padma Shri.</span><span class="by">Padma Awards Directory; Deccan Herald</span></span></li>
+<li><span class="yr">2002</span><span><span class="what">The title Shilp Guru, from the Government of India.</span><span class="by">Wikipedia; DAG; Deccan Herald</span></span></li>
+<li><span class="yr">2008</span><span><span class="what">Died on 15 February, in Jaipur.</span><span class="by">Wikipedia; India Ceramics Art Foundation; DAG</span></span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="12ac7cb5">Kripal Singh Shekhawat was born in Mau, Rajasthan, in 1922 and died on 15 February 2008 in Jaipur.</span> <span class="s" data-src="88a2c8b6">DAG writes that Shekhawat studied at Santiniketan under Nandalal Bose and, going to Japan in 1951, trained for two years in traditional oriental painting and decoration at the Tokyo National University of Fine Arts.</span></p>
+<p><span class="s" data-src="f55a9c6f">Kripal Singh had a painting and pottery workshop at his home, where he trained young School of Art graduates, kashigars (tile workers) and kumbhars in the basics of production.</span> <span class="s" data-src="13e88898 b6b3fc98">He received the Padma Shri in 1974 and the title of Shilp Guru from the Government of India in 2002.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-teachers" data-facts="39cbd33e a68311d2 2e2a6ea2 36ef4c93 2b9e623f 8f5a0f77 0c2c0fd0 c7e39e6f f55a9c6f a8b78dc2 2239248c 82f52f67" aria-labelledby="fig-teachers-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-teachers-t">Two lines of teachers, Kripal Singh Shekhawat’s and Jamna Prasad and Sawan Singh’s, meeting in Leela Bordia’s Neerja International</h3>
+<p class="chart-dek"><span class="s" data-src="39cbd33e a68311d2">Ramnarayan Prajapati of Kot Jewar learnt from Kripal Singh Shekhawat, and Gopal Saini founded Ram Gopal Blue Pottery in 1993 after training with him.</span></p>
+</figcaption>
+<div class="fig-body">
+<ul class="tr" aria-label="Who learnt from whom, as a tree">
+<li class="tr-root"><span class="who">Kripal Singh Shekhawat</span><span class="what">His life is drawn in <a class="kv-figref inline" href="#fig-shekhawat" data-fig-ref></a>.</span>
+<ul>
+<li><span class="who">Young School of Art graduates, kashigars and kumbhars</span><span class="what">Trained in the basics of production at his home workshop.</span><span class="by">India Ceramics Art Foundation</span></li>
+<li><span class="who">Gopal Saini</span><span class="what">Trained with him, then founded Ram Gopal Blue Pottery in 1993; the studio employs 60 artisans. National Award 2009, Shilpguru 2016, 37 years of practice.</span><span class="by">Homo Faber; NIFT documentation</span></li>
+<li><span class="who">Ramnarayan Prajapati</span><span class="what">Learnt from him, and began making blue pottery in the mid-1980s, carrying it about 40 km by bullock cart and bus from Kot Jewar to Jaipur.</span><span class="by">Urvashi Dev Rawal</span><span class="also"><b>Also</b> learnt from his father, Nand Kishore, as the NIFT documentation records it, spelling him Ram Narayan Prajapat. The Federal spells him Ramnarayan Prajapat and says he left home at 15 to learn in Jaipur and Jodhpur, founding his firm on 20 August 1980.</span>
+<ul>
+<li><span class="who">Vimal and his brother</span><span class="what">His sons: they watched him work as children, and he taught them systematically in the holidays. Vimal joined the business in 2019.</span><span class="by">Urvashi Dev Rawal</span></li>
+<li><span class="who">About 300 people of Kot Jewar</span><span class="what">Taught by him; at the height 300 artisans worked in the business there, and about 100 still work with his family.</span><span class="by">Urvashi Dev Rawal</span></li>
+<li><span class="who">Ganesh Sapera’s father</span><span class="what">Learnt from him.</span><span class="by">Urvashi Dev Rawal</span>
+<ul>
+<li><span class="who">Ganesh Sapera and his mother</span><span class="what">Taught by Ganesh’s father.</span><span class="by">Urvashi Dev Rawal</span></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<span class="also"><b>Inspired</b> Leela Bordia, whose Neerja International, with the craftsman Giriraj Singh, took the traditional products into new markets.</span><span class="by">India Ceramics Art Foundation</span>
+</li>
+<li class="tr-root"><span class="who">Jamna Prasad and Sawan Singh</span><span class="what">The CBSE manual adds: “son of the famous potter Kalu Ram of U.P.”, and names Kalu Ram’s grandson Dhan Singh among the legendary craftsmen.</span>
+<ul>
+<li><span class="who">Giriraj Singh</span><span class="what">A master craftsman they trained; he worked with Leela Bordia at Neerja International.</span><span class="by">CBSE manual; India Ceramics Art Foundation</span></li>
+<li><span class="who">Natni Bai</span><span class="what">Apprenticed with them; later worked for Satya Narya Nahta, who opened one of Jaipur’s earliest small-scale blue pottery units.</span><span class="by">CBSE manual</span></li>
+</ul>
+</li>
+</ul>
+<p class="tr-key"><span><svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path class="ln" d="M2 1 V7 H26"/></svg>learnt from, as the source says</span><span><svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><rect class="dl" x="1" y="1" width="26" height="10" rx="2"/></svg>a second teacher, a second account, or a link the source calls inspiration</span></p>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 10 links</summary><div class="fig-scroll" role="region" aria-label="Who learnt from whom, as a table" tabindex="0"><table><caption>Teachers and those they taught</caption><thead><tr><th scope="col">Teacher</th><th scope="col">Learnt from them</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Kripal Singh Shekhawat</th><td>Young School of Art graduates, kashigars and kumbhars, at his home workshop</td><td>India Ceramics Art Foundation</td></tr>
+<tr><th scope="row">Kripal Singh Shekhawat</th><td>Gopal Saini, who founded Ram Gopal Blue Pottery in 1993</td><td>Homo Faber</td></tr>
+<tr><th scope="row">Kripal Singh Shekhawat</th><td>Ramnarayan Prajapati, from the mid-1980s</td><td>Urvashi Dev Rawal</td></tr>
+<tr><th scope="row">Nand Kishore</th><td>His son, Ram Narayan Prajapat</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">Ramnarayan Prajapati</th><td>His sons, Vimal and his brother</td><td>Urvashi Dev Rawal</td></tr>
+<tr><th scope="row">Ramnarayan Prajapati</th><td>About 300 people of Kot Jewar</td><td>Urvashi Dev Rawal</td></tr>
+<tr><th scope="row">Ramnarayan Prajapati</th><td>Ganesh Sapera’s father</td><td>Urvashi Dev Rawal</td></tr>
+<tr><th scope="row">Ganesh Sapera’s father</th><td>Ganesh Sapera and his mother</td><td>Urvashi Dev Rawal</td></tr>
+<tr><th scope="row">Jamna Prasad and Sawan Singh</th><td>Giriraj Singh, master craftsman</td><td>CBSE manual</td></tr>
+<tr><th scope="row">Sawan Singh and Jamna Prasad</th><td>Natni Bai, as an apprentice</td><td>CBSE manual</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="36ef4c93">Ram Narayan Prajapat of Kot Jawar learnt blue pottery from his father, Nand Kishore, the NIFT documentation records.</span> <span class="s" data-src="0c2c0fd0">Ramnarayan Prajapati has taught blue pottery to around 300 people from Kot Jewar; at its height 300 artisans worked in the business there, and around 100 still work with his family.</span> <span class="s" data-src="2e2a6ea2">The NIFT documentation profiles Shilpguru Gopal Saini, founder of Ram Gopal Blue Pottery, with 37 years of practice, a National Award in 2009 and the Shilpguru title in 2016.</span></p>
+<p><span class="s" data-src="2239248c">The CBSE manual names master craftsman Giriraj Singh, trained by Jamna Prasad and Sawan Singh, son of the famous potter Kalu Ram of U.P., and Kalu Ram’s grandson Dhan Singh among the legendary craftsmen.</span> <span class="s" data-src="a8b78dc2">The India Ceramics Art Foundation says Shekhawat’s revival inspired Leela Bordia, whose ceramics initiative Neerja International, with craftsman Giriraj Singh, expanded the traditional products into new markets.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-women" data-facts="81104186 a46af6c1 31652888 467f4c63 82f52f67 d3c646e5 5ff79f46 44224c56 66c166f5 01807f19 d49e530d" aria-labelledby="fig-women-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-women-t">Women in the record: patrons of one revival, the founder of another, one named craftswoman, and the hands that crush the glass</h3>
+<p class="chart-dek"><span class="s" data-src="81104186">Khushboo Bharti writes that the post-Independence revival of the 1950s and after succeeded through two women, Kamaladevi Chattopadhyay and Gayatri Devi.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg class="wo-scale" viewBox="0 0 328 96" data-fit role="img" aria-labelledby="fig-women-st fig-women-sd"><title id="fig-women-st">The dated entries on a scale of years, 1950 to 2025</title><desc id="fig-women-sd">A scale from 1950 to 2025. A hatched band covers the 1950s, the decade of the revival Khushboo Bharti credits to Kamaladevi Chattopadhyay and Gayatri Devi. A tick at 1978 marks Leela Bordia beginning to revive blue pottery in the villages around Jaipur. A tick at 2016 marks Garima joining her father Gopal Saini’s atelier. Four women are undated in their sources: Natni Bai, Meenakshi Rathore, Chetna Arora and Khushboo Bharti.</desc><defs><pattern id="fig-women-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="hatch-l" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+<line class="ax-line" x1="12" y1="70" x2="252" y2="70"/>
+<text class="ax" x="12" y="88" text-anchor="start">1950</text><line class="ax-line" x1="12" y1="66" x2="12" y2="74"/>
+<text class="ax" x="76" y="88" text-anchor="middle">1970</text><line class="ax-line" x1="76" y1="66" x2="76" y2="74"/>
+<text class="ax" x="140" y="88" text-anchor="middle">1990</text><line class="ax-line" x1="140" y1="66" x2="140" y2="74"/>
+<text class="ax" x="204" y="88" text-anchor="middle">2010</text><line class="ax-line" x1="204" y1="66" x2="204" y2="74"/>
+<rect class="decade" x="12" y="52" width="32" height="14"/>
+<text class="lab strong" x="12" y="28">1950s</text><text class="lab" x="12" y="44">two women</text>
+<line class="tick" x1="101.6" y1="48" x2="101.6" y2="70"/><circle class="pin" cx="101.6" cy="48" r="3.5"/>
+<text class="lab strong" x="101.6" y="28" text-anchor="middle">1978</text><text class="lab" x="101.6" y="44" text-anchor="middle">Bordia</text>
+<line class="tick" x1="223" y1="48" x2="223" y2="70"/><circle class="pin" cx="223" cy="48" r="3.5"/>
+<text class="lab strong" x="223" y="28" text-anchor="middle">2016</text><text class="lab" x="223" y="44" text-anchor="middle">Garima</text>
+<rect class="und" x="264" y="40" width="58" height="40" rx="2"/>
+<text class="lab" x="293" y="56" text-anchor="middle">4 undated</text><text class="lab" x="293" y="72" text-anchor="middle">in sources</text>
+</svg>
+<ul class="wo-list" aria-label="The women the sources name, in time order">
+<li><span class="yr">1950s</span><span><span class="who">Kamaladevi Chattopadhyay and Gayatri Devi</span><span class="what">The two women through whom the post-Independence revival succeeded.</span><span class="by">Khushboo Bharti</span></span></li>
+<li><span class="yr">1978</span><span><span class="who">Leela Bordia</span><span class="what">Began reviving blue pottery while doing social welfare work in villages around Jaipur; turned from big, heavy vases to small utility items; one craftsman made her design in hand-painted beads; she formed Neerja International to sell the village craftsmen’s pottery as Jaipur Blue Pottery.</span><span class="by">Passion Vista; CBSE manual</span></span></li>
+<li><span class="yr">2016</span><span><span class="who">Garima</span><span class="what">Joined her father Gopal Saini’s atelier.</span><span class="by">Homo Faber</span></span></li>
+<li><span class="yr none">Undated</span><span><span class="who">Natni Bai</span><span class="what">The only well-known craftswoman, in the CBSE manual’s words; she apprenticed with Sawan Singh and Jamna Prasad.</span><span class="by">CBSE manual</span></span></li>
+<li><span class="yr none">Undated</span><span><span class="who">Meenakshi Rathore</span><span class="what">A daughter of Kripal Singh Shekhawat; practising since she was in 7th grade, when her father went to North America.</span><span class="by">NIFT documentation</span></span></li>
+<li><span class="yr none">Undated</span><span><span class="who">Chetna Arora and Khushboo Bharti</span><span class="what">Two women artists who use the craft’s traditional techniques as a medium of self-expression.</span><span class="by">Khushboo Bharti</span></span></li>
+</ul>
+<p class="wo-h">Who does which work, as two sources tell it</p>
+<ul class="steps" aria-label="The work, and who does it">
+<li><span class="st">Dough</span><span class="wh">men, historically</span></li>
+<li><span class="st">Shaping</span><span class="wh">men, historically</span></li>
+<li><span class="st">Kiln firing</span><span class="wh">men, historically</span></li>
+<li class="w"><span class="st">Crushing glass</span><span class="wh">usually women, in 2010</span></li>
+<li class="w"><span class="st">Painting, decorating</span><span class="wh">women, more and more</span></li>
+</ul>
+<p class="wo-h">One Kot Jewar business before the pandemic</p>
+<svg class="count" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-women-ct fig-women-cd"><title id="fig-women-ct">300 to 400 artisans, 50 to 70 of them women</title><desc id="fig-women-cd">On a scale from 0 to 400 artisans: a bar to 300 with a hatched end from 300 to 400, the range of rural artisans Ramnarayan Prajapat’s business worked with before the pandemic; and a bar to 50 with a hatched end from 50 to 70, the women among them.</desc><defs><pattern id="fig-women-range" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="bar-all" opacity="0.35"/><line class="rng-l" x1="0" y1="0" x2="0" y2="5"/></pattern></defs>
+<text class="lab" x="12" y="14">All artisans</text>
+<rect class="bar-all" x="12" y="20" width="219" height="16"/><rect class="rng" x="231" y="20" width="73" height="16"/>
+<text class="lab" x="12" y="52">Women</text>
+<rect class="bar-w" x="12" y="58" width="36.5" height="16"/><rect class="rng" x="48.5" y="58" width="14.6" height="16"/>
+<text class="ax" x="12" y="90" text-anchor="middle">0</text><text class="ax" x="158" y="90" text-anchor="middle">200</text><text class="ax" x="304" y="90" text-anchor="middle">400</text>
+</svg>
+<p class="key"><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="rng" width="22" height="12"/></svg>the range the source gives</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span></p>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 11 entries</summary><div class="fig-scroll" role="region" aria-label="The entries, as a table" tabindex="0"><table><caption>Women in the record, and the work by who does it</caption><thead><tr><th scope="col">When</th><th scope="col">Who or what</th><th scope="col">What the source says</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">1950s</th><td>Kamaladevi Chattopadhyay, Gayatri Devi</td><td>The revival succeeded through these two women</td><td>Khushboo Bharti</td></tr>
+<tr><th scope="row">1978</th><td>Leela Bordia</td><td>Began reviving it; small utility items; beads; Neerja International</td><td>Passion Vista; CBSE manual</td></tr>
+<tr><th scope="row">2016</th><td>Garima</td><td>Joined her father’s atelier</td><td>Homo Faber</td></tr>
+<tr><th scope="row">Undated</th><td>Natni Bai</td><td>The only well-known craftswoman; apprenticed with Sawan Singh and Jamna Prasad</td><td>CBSE manual</td></tr>
+<tr><th scope="row">Undated</th><td>Meenakshi Rathore</td><td>Practising since 7th grade</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">Undated</th><td>Chetna Arora, Khushboo Bharti</td><td>The techniques as self-expression</td><td>Khushboo Bharti</td></tr>
+<tr><th scope="row">Historically</th><td>Dough, shaping, kiln firing</td><td>Done by men</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">Now</th><td>Painting and decorating</td><td>Women more involved</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">2010</th><td>Crushing and grinding glass</td><td>Usually done by women</td><td>2010 baseline study</td></tr>
+<tr><th scope="row">Before the pandemic</th><td>All artisans</td><td>300 to 400</td><td>The Federal</td></tr>
+<tr><th scope="row">Before the pandemic</th><td>Women among them</td><td>50 to 70</td><td>The Federal</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="a46af6c1">Passion Vista reports that Leela Bordia began reviving blue pottery in 1978, while doing social welfare work in villages in and around Jaipur district, and later launched Neerja International to market the craftsmen’s work.</span> <span class="s" data-src="467f4c63">In the CBSE manual’s case study, one craftsman agreed to make her design in hand-painted beads; its success won other artisans’ confidence, and she formed Neerja International to sell the village craftsmen’s pottery as Jaipur Blue Pottery.</span></p>
+<p><span class="s" data-src="82f52f67">The CBSE manual names Natni Bai of Jaipur as the only well-known craftswoman of blue pottery; she apprenticed with Sawan Singh and Jamna Prasad and later worked for Satya Narya Nahta, who opened one of Jaipur’s earliest small-scale blue pottery units.</span></p>
+<p><span class="s" data-src="66c166f5">The NIFT documentation says blue pottery was historically male-dominated, with men doing dough preparation, shaping and kiln firing, while women have become more involved, particularly in painting and decorating.</span> <span class="s" data-src="d3c646e5">Meenakshi Rathore, a daughter of Kripal Singh Shekhawat, has practised blue pottery since she was in 7th grade, when her father went to North America, the NIFT documentation records.</span> <span class="s" data-src="5ff79f46">Gopal Saini of Ram Gopal Blue Pottery works with his daughter Garima, who joined the atelier in 2016, Homo Faber reports.</span> <span class="s" data-src="44224c56">Khushboo Bharti names two women artists, Chetna Arora and herself, who use the traditional techniques of Jaipur blue pottery as a medium of self-expression.</span></p>
+<p><span class="s" data-src="d49e530d">Ramnarayan Prajapat told The Federal that before the pandemic his family’s business worked with 300-400 rural artisans, including 50-70 women, but that only 100 artisans now remain employed full-time.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-voices" data-facts="2db47f2e 2b9e623f 5d47f104 015a3b1e c7e39e6f 8f5a0f77" aria-labelledby="fig-voices-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-voices-t">In the potters’ words: saline land, a long apprenticeship, and units that closed</h3>
+<p class="chart-dek"><span class="s" data-src="2db47f2e">Ramnarayan Prajapati turned to pottery to make ends meet, as his father could farm their 6 bighas in Kot Jewar only in the monsoon because the water was saline.</span></p>
+</figcaption>
+<div class="fig-body">
+<p class="vo-who"><span><b>Ramnarayan Prajapati</b>, Kot Jewar, to Urvashi Dev Rawal (2023) and Veidehi Gite (2025)</span><span><b>Ganesh Sapera</b>, who works with him</span><span><b>Vimal</b>, his son</span></p>
+<ol class="vo-wall">
+<li class="vo"><p class="k">Why pottery</p><blockquote><p>The water in our area was saline. We could do farming only in the monsoon.</p></blockquote><p class="say">Ramnarayan Prajapati, to Urvashi Dev Rawal.</p></li>
+<li class="vo"><p class="k">Leaving home</p><blockquote><p>…I, an eighth-grade dropout, left home at 15 to learn blue pottery in Jaipur and Jodhpur.</p></blockquote><p class="say"><span class="s" data-src="2b9e623f">The Federal reports that Ramnarayan Prajapat left home at 15 to learn blue pottery in Jaipur and Jodhpur and founded Ramnarayan Blue Art Potteries on 20 August 1980.</span></p></li>
+<li class="vo"><p class="k">Learning at home</p><blockquote><p>We would see him work every day and learnt the skill. But our father would teach us systematically during the holidays.</p></blockquote><p class="say"><span class="s" data-src="8f5a0f77">Ramnarayan Prajapati’s son Vimal joined the family business in 2019; he and his brother picked up the craft as children watching their father, who taught them systematically in the holidays.</span></p></li>
+<li class="vo"><p class="k">A skill that keeps a family home</p><blockquote><p>My father learnt from Ramnarayan ji and he taught my mother and me too. He gave us a skill and made us self-reliant so we don't have to migrate to the city in search of work or beg.</p></blockquote><p class="say"><span class="s" data-src="c7e39e6f">Ganesh Sapera, who works with Ramnarayan Prajapati, says his father learnt the craft from Prajapati and taught his mother and him too, so they need not migrate to the city for work.</span></p></li>
+<li class="vo"><p class="k">The hours</p><blockquote><p>Pottery requires hard work. You have to work for 10-12 hours daily to sustain yourself.</p></blockquote><p class="say"><span class="s" data-src="015a3b1e">Ramnarayan Prajapati says the new generation is not coming forward to learn blue pottery, a craft that needs 10-12 hours of work daily to sustain oneself.</span></p></li>
+<li class="vo"><p class="k">Units that closed</p><blockquote><p>When the boom in land prices came, many people sold their land and closed their businesses in these areas. Kot Jewar once had 11 units producing Blue Pottery. But today there are just three</p></blockquote><p class="say"><span class="s" data-src="5d47f104">Ramnarayan Prajapati says Kot Jewar once had 11 units producing blue pottery but now has just three, as many people sold their land and closed their businesses when land prices boomed.</span></p></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+</div>
+</section>
