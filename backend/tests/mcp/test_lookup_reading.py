@@ -12,6 +12,7 @@ from app.services import source_lookup_read
 from app.services.candidate_sources import read_source
 from app.services.source_lookup_sources import LookupSources
 from app.services.source_lookup_text import best_window
+from app.services.work_grades import DoiRegistries
 
 from .lookup_fakes import (
     PAGE_LINES,
@@ -58,7 +59,9 @@ async def test_read_source_returns_the_very_text_the_quotes_gate_matches(
     proposed = ProposedSource(
         url=PAGE_URL, title="Indigo in Ajrakh", quotes=[ProposedQuote(text=PAGE_LINES[1])]
     )
-    gate = await read_source(FakeSession(), FakeFetcher({PAGE_URL: page()}), proposed)
+    gate = await read_source(
+        FakeSession(), FakeFetcher({PAGE_URL: page()}), proposed, registries=DoiRegistries()
+    )
     assert gate.cited.text == page().text == PAGE_TEXT.strip()
     assert quote_key(" ".join(passage["text"] for passage in text["passages"])) == quote_key(gate.cited.text)
     for line in PAGE_LINES:
@@ -157,9 +160,11 @@ async def test_reading_and_checking_in_one_call_use_the_text_the_signed_in_perso
     serve(monkeypatch, reading(FakeFetcher({PAGE_URL: page()})))
     readers: list[uuid.UUID | None] = []
 
-    async def spy(session: Any, fetcher: Any, proposed: Any, *, proposer_id: uuid.UUID | None = None) -> Any:
+    async def spy(
+        session: Any, fetcher: Any, proposed: Any, *, registries: Any, proposer_id: uuid.UUID | None = None
+    ) -> Any:
         readers.append(proposer_id)
-        return await read_source(session, fetcher, proposed)
+        return await read_source(session, fetcher, proposed, registries=registries)
 
     monkeypatch.setattr(source_lookup_read, "read_source", spy)
     both = await tool({"url": PAGE_URL, "around": "lime", "quotes": [{"text": PAGE_LINES[1]}]})

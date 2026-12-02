@@ -29,6 +29,7 @@ __all__ = [
     "SearchQuery",
     "SourceAdapter",
     "SourceDocument",
+    "WorkRegistry",
     "canonical_url",
     "personal_data_in",
     "shares_an_author",
@@ -196,6 +197,13 @@ class OpenAccessLocator(Protocol):
     name: str
 
     async def locate(self, doi: str) -> OpenAccessLocation: ...
+
+
+@runtime_checkable
+class WorkRegistry(Protocol):
+    name: str
+
+    async def work(self, doi: str) -> EvidenceItem: ...
 
 
 @runtime_checkable

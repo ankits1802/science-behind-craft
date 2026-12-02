@@ -2,8 +2,10 @@ from __future__ import annotations
 
 from datetime import datetime
 from typing import Any
+from urllib.parse import quote
 
 import httpx
+from pydantic import ValidationError
 
 from app.core.errors import ExternalFailure
 from app.core.key_checks import KeyVerdict, checked_get
@@ -93,6 +95,16 @@ class OpenAlexAdapter(HttpSourceAdapter):
             trust=trust,
             external_ids={"openalex": work_id},
         )
+
+    async def work(self, doi: str) -> EvidenceItem:
+        params = self._params | {"select": WORK_FIELDS}
+        response = await self.http.get(
+            f"{OPENALEX_API}/works/doi:{quote(doi, safe='/')}", params=params, secret_params=self._secret
+        )
+        try:
+            return self._item(response.json(self.name), self.clock())
+        except (UnusableRecord, ValidationError) as unusable:
+            raise self._not_found(doi, "no usable work record") from unusable
 
     def lists(self, item: EvidenceItem) -> bool:
         return bool(item.external_ids.get(self.name))

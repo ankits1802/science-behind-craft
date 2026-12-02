@@ -11,6 +11,7 @@ from app.research.knowledge_writes import FactProposal
 from app.retrieval.text import document_text
 from app.services.candidate_gates import first_gates, gate_run, later_gates
 from app.services.candidate_sources import read_sources
+from app.services.work_grades import DoiRegistries
 
 from .fakes import (
     JUDGE_MODEL,
@@ -32,6 +33,8 @@ VECTOR = [1.0] + [0.0] * (EMBEDDING_DIMENSIONS - 1)
 FIRST = Candidate(ref="c1", statement=STATEMENT, field="PROCESS")
 SECOND = Candidate(ref="c2", statement="Ajrakh printers wash the cloth in running water.", field="PROCESS")
 NEAR = held("near", "Ajrakh cloth goes into the vat four times.", 0.95)
+
+NO_REGISTRIES = DoiRegistries()
 
 
 class StoredSession:
@@ -128,7 +131,9 @@ async def test_a_far_neighbour_skips_the_comparison_but_not_the_novelty_judgemen
 
 async def test_a_read_page_is_graded_as_the_research_pipeline_grades_a_web_page() -> None:
     fetcher = FakeFetcher({PAGE_URL: page(licence=None, title=None)})
-    (read,) = await read_sources(StoredSession(), fetcher, proposal(licence="CC BY 4.0"))  # type: ignore[arg-type]
+    (read,) = await read_sources(
+        StoredSession(), fetcher, proposal(licence="CC BY 4.0"), registries=NO_REGISTRIES
+    )  # type: ignore[arg-type]
     assert (read.cited.grade, read.cited.text, read.cited.declared_licence) == ("C", PAGE_TEXT, "CC BY 4.0")
     assert read.document is not None
     assert (read.document.item.title, read.document.item.licence) == (DECLARED_TITLE, "CC BY 4.0")
@@ -137,7 +142,7 @@ async def test_a_read_page_is_graded_as_the_research_pipeline_grades_a_web_page(
 async def test_a_stored_source_keeps_its_own_grade_and_restriction() -> None:
     stored = Source(url=PAGE_URL, title="Stored", kind="PAPER", reliability="A", sensitivity="RESTRICTED")
     fetcher = FakeFetcher({PAGE_URL: page(licence="All rights reserved")})
-    (read,) = await read_sources(StoredSession(stored), fetcher, proposal())  # type: ignore[arg-type]
+    (read,) = await read_sources(StoredSession(stored), fetcher, proposal(), registries=NO_REGISTRIES)  # type: ignore[arg-type]
     assert (read.cited.grade, read.cited.restricted, read.cited.stated_licence) == (
         "A",
         True,
@@ -147,18 +152,18 @@ async def test_a_stored_source_keeps_its_own_grade_and_restriction() -> None:
 
 async def test_a_refused_or_failed_fetch_becomes_the_unread_reason_and_an_outage_is_raised() -> None:
     refused = FakeFetcher({PAGE_URL: FetchRefused(PAGE_URL, "ROBOTS_DISALLOWED")})
-    (read,) = await read_sources(StoredSession(), refused, proposal())  # type: ignore[arg-type]
+    (read,) = await read_sources(StoredSession(), refused, proposal(), registries=NO_REGISTRIES)  # type: ignore[arg-type]
     assert (read.cited.text, read.cited.unread, read.document) == (
         None,
         "Fetch refused (ROBOTS_DISALLOWED)",
         None,
     )
     gone = FakeFetcher({PAGE_URL: ExternalFailure("the page answered 404", kind="not_found")})
-    (missing,) = await read_sources(StoredSession(), gone, proposal())  # type: ignore[arg-type]
+    (missing,) = await read_sources(StoredSession(), gone, proposal(), registries=NO_REGISTRIES)  # type: ignore[arg-type]
     assert missing.cited.unread == "the page answered 404"
     blank = FakeFetcher({PAGE_URL: page(text="   ")})
-    (empty,) = await read_sources(StoredSession(), blank, proposal())  # type: ignore[arg-type]
+    (empty,) = await read_sources(StoredSession(), blank, proposal(), registries=NO_REGISTRIES)  # type: ignore[arg-type]
     assert empty.cited.unread == "the page has no readable text"
     down = FakeFetcher({PAGE_URL: ExternalFailure("no answer", kind="unavailable", retryable=True)})
     with pytest.raises(ExternalFailure):
-        await read_sources(StoredSession(), down, proposal())  # type: ignore[arg-type]
+        await read_sources(StoredSession(), down, proposal(), registries=NO_REGISTRIES)  # type: ignore[arg-type]

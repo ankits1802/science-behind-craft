@@ -11,7 +11,7 @@ from app.models import User
 from app.providers.judge_routes import thrifty_judges
 from app.providers.router import Principal
 from app.research.page_proposals import ACCEPTED, STRUCTURE, PageBundle, PageProposalResult, PartReport
-from app.services.candidate_sources import proposal_fetcher
+from app.services.candidate_sources import proposal_fetcher, proposal_registries
 from app.services.craft_resolver import CraftIndexStore
 from app.services.page_proposal_records import NO_SNAPSHOT, page_snapshot, record_page_proposal
 from app.services.page_proposals import PageTools, propose_page
@@ -34,9 +34,9 @@ async def page_proposed(
     context = ToolContext(
         session=session, index=CraftIndexStore(), site=site, user=user, scopes=frozenset({CONTRIBUTE_SCOPE})
     )
-    async with proposal_fetcher() as fetcher:
+    async with proposal_fetcher() as fetcher, proposal_registries(session) as registries:
         tools = PageTools(
-            gates=gate_adapters(user, fetcher),
+            gates=gate_adapters(user, fetcher, registries),
             fetcher=fetcher,
             start_picture=partial(start_picture, context),
             spend=partial(_spend, user, whole=whole),

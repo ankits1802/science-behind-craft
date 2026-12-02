@@ -22,6 +22,7 @@ from app.research.fetcher import FetchedPage, PageMetadata
 from app.research.structure_proposals import StructureProposal, StructureProposalResult
 from app.services.curated_index import CuratedPage
 from app.services.structure_proposals import propose_structure
+from app.services.work_grades import DoiRegistries
 
 from ..knowledge_writes.fakes import FakeFetcher
 from ..structure.pages import (
@@ -95,7 +96,9 @@ async def proposed(
 ) -> StructureProposalResult:
     body: StructureProposal = proposal(item, **changes)
     fetcher = FakeFetcher({PAGE_URL: fetched(text)})
-    return await propose_structure(session, user, body, context=("CONTRIBUTION", fetcher, SITE), now=NOW)
+    return await propose_structure(
+        session, user, body, context=("CONTRIBUTION", fetcher, SITE), registries=DoiRegistries(), now=NOW
+    )
 
 
 async def stored_page(session: AsyncSession) -> CuratedPage:

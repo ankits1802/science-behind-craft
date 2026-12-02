@@ -15,6 +15,7 @@ from .evidence import canonical_url, personal_data_in
 from .open_work import TASK_KEY_MAX_CHARS, parse_task_key
 from .open_work_gap_keys import GAP_TASK, is_gap_detail
 from .review_switch import ProposalOutcome
+from .supplied_sources import doi_address, normal_doi
 from .vocabulary import Discipline, EvidenceLevel
 
 __all__ = [
@@ -47,6 +48,7 @@ STATEMENT_MAX_CHARS = 1000
 SUBJECT_SLUG_MAX_CHARS = 200
 TITLE_MAX_CHARS = 1000
 LICENCE_MAX_CHARS = 200
+DOI_MAX_CHARS = 255
 LOCATOR_MAX_CHARS = 300
 FACT_TASK_KINDS = ("MISSING_FIELD", "THIN_FIELD", "SECOND_SOURCE", "SOURCES_DIFFER", GAP_TASK)
 FIELDLESS_TASK_KINDS = frozenset({"SECOND_SOURCE", "SOURCES_DIFFER"})
@@ -71,13 +73,26 @@ class ProposedSource(ContractModel):
     url: HttpsUrl
     title: str = Field(min_length=1, max_length=TITLE_MAX_CHARS)
     licence: str | None = Field(default=None, min_length=1, max_length=LICENCE_MAX_CHARS)
+    doi: str | None = Field(default=None, min_length=1, max_length=DOI_MAX_CHARS, exclude_if=absent)
     quotes: list[ProposedQuote] = Field(min_length=1, max_length=PROPOSAL_QUOTES_MAX)
+
+    @field_validator("doi")
+    @classmethod
+    def _doi(cls, value: str | None) -> str | None:
+        return None if value is None else normal_doi(value)
 
     @model_validator(mode="after")
     def _each_quote_once(self) -> Self:
         texts = [quote.text for quote in self.quotes]
         if len(set(texts)) != len(texts):
             raise ValueError("a source gives each quote once")
+        return self
+
+    @model_validator(mode="after")
+    def _one_work(self) -> Self:
+        addressed = doi_address(self.url)
+        if self.doi is not None and addressed is not None and addressed != self.doi:
+            raise ValueError("the doi names another work than the DOI address given as url")
         return self
 
 
