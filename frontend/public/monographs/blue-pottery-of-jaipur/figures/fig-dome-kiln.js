@@ -1,0 +1,228 @@
+BP.figure('fig-dome-kiln', function (fig, kit) {
+  'use strict';
+  var NS = 'http://www.w3.org/2000/svg';
+  var WIDE = 328;
+  var TALL = 380;
+  var stage = fig.querySelector('.dk-stage');
+  var svg = stage.querySelector('svg');
+  var piecesLayer = svg.querySelector('[data-pieces]');
+  var ringsLayer = svg.querySelector('[data-rings]');
+  var blockLayer = svg.querySelector('[data-block]');
+  var tray = Array.prototype.slice.call(fig.querySelectorAll('[data-tray] [data-kind]'));
+  var emptyButton = fig.querySelector('[data-empty]');
+  var lidButton = fig.querySelector('[data-lid-toggle]');
+  var fireButton = fig.querySelector('[data-fire]');
+  var KINDS = {
+    vase: { name: 'vase', w: 26, h: 40, d: 'M-7 -40 L7 -40 L5 -36 L5 -29 A13 13 0 0 1 6 -5.5 L8 0 L-8 0 L-6 -5.5 A13 13 0 0 1 -5 -29 L-5 -36 Z' },
+    bowl: { name: 'bowl', w: 30, h: 16, d: 'M-15 -16 L15 -16 Q13 -2 6 -1 L6 0 L-6 0 L-6 -1 Q-13 -2 -15 -16 Z' },
+    plate: { name: 'plate', w: 36, h: 6, d: 'M-18 -6 L18 -6 Q16 -1 8 -1 L8 0 L-8 0 L-8 -1 Q-16 -1 -18 -6 Z' },
+    cup: { name: 'cup', w: 18, h: 20, d: 'M-9 -20 L9 -20 L7 0 L-7 0 Z' },
+    tile: { name: 'tile', w: 14, h: 4, d: 'M-7 -4 H7 V0 H-7 Z' }
+  };
+  var PLACES = [
+    { id: 'fl', name: 'the floor, left of the centre', x0: 70, x1: 144, y: 250, h: 46, box: [66, 204, 142, 256] },
+    { id: 'fr', name: 'the floor, right of the centre', x0: 184, x1: 258, y: 250, h: 46, box: [186, 204, 262, 256] },
+    { id: 'l1', name: 'the lower slab, left', x0: 86, x1: 140, y: 200, h: 44, box: [70, 154, 142, 204] },
+    { id: 'r1', name: 'the lower slab, right', x0: 188, x1: 242, y: 200, h: 44, box: [186, 154, 258, 204] },
+    { id: 'l2', name: 'the upper slab, left', x0: 108, x1: 140, y: 152, h: 40, box: [92, 104, 142, 154] },
+    { id: 'r2', name: 'the upper slab, right', x0: 188, x1: 220, y: 152, h: 40, box: [186, 104, 236, 154] },
+    { id: 'core', name: 'the open centre', x0: 146, x1: 182, y: 250, h: 150, box: [142, 100, 186, 256], core: true }
+  ];
+  var REST = { fl: ['vase', 'bowl'], fr: ['plate', 'cup'], l1: ['cup', 'cup'], r1: ['bowl', 'tile'], l2: ['vase'], r2: ['cup'], core: [] };
+  var load = {};
+  var lid = 'shut';
+  var chosen = null;
+  var firing = null;
+  var placeButtons = [];
+
+  function cap(text) { return text.charAt(0).toUpperCase() + text.slice(1); }
+  function round(n) { return Math.round(n * 100) / 100; }
+  function make(name, attributes) {
+    var node = document.createElementNS(NS, name);
+    Object.keys(attributes).forEach(function (key) { node.setAttribute(key, String(attributes[key])); });
+    return node;
+  }
+  function clear(layer) { while (layer.firstChild) layer.removeChild(layer.firstChild); }
+  function reset() { PLACES.forEach(function (place) { load[place.id] = (REST[place.id] || []).slice(); }); }
+  function empty() { PLACES.forEach(function (place) { load[place.id] = []; }); }
+
+  function arrange(place, list) {
+    var widths = list.map(function (kind) { return KINDS[kind].w; });
+    var sum = widths.reduce(function (a, b) { return a + b; }, 0);
+    var n = list.length;
+    var room = place.x1 - place.x0;
+    var xs = [];
+    var touch = [];
+    if (!n) return { xs: xs, touch: touch };
+    if (place.core) return { xs: [164], touch: touch };
+    var edge = (room - sum) / (n + 1);
+    var x = place.x0;
+    if (edge >= 3) {
+      x += edge;
+      widths.forEach(function (w) { xs.push(x + w / 2); x += w + edge; });
+      return { xs: xs, touch: touch };
+    }
+    if (n === 1) return { xs: [(place.x0 + place.x1) / 2], touch: touch };
+    var gap = (room - sum) / (n - 1);
+    widths.forEach(function (w) { xs.push(x + w / 2); x += w + gap; });
+    if (gap < 3) for (var i = 0; i < n - 1; i += 1) touch.push(i);
+    return { xs: xs, touch: touch };
+  }
+
+  function words(list) {
+    if (!list.length) return 'empty';
+    return list.map(function (kind) { return KINDS[kind].name; }).join(', ');
+  }
+
+  function render() {
+    clear(piecesLayer);
+    clear(ringsLayer);
+    clear(blockLayer);
+    var touching = [];
+    PLACES.forEach(function (place, index) {
+      var list = load[place.id];
+      var laid = arrange(place, list);
+      list.forEach(function (kind, i) {
+        var group = make('g', { transform: 'translate(' + round(laid.xs[i]) + ' ' + place.y + ')' });
+        group.appendChild(make('path', { 'class': 'wt', d: KINDS[kind].d }));
+        piecesLayer.appendChild(group);
+      });
+      laid.touch.forEach(function (i) {
+        var a = KINDS[list[i]];
+        var b = KINDS[list[i + 1]];
+        var low = Math.min(a.h, b.h);
+        ringsLayer.appendChild(make('circle', { 'class': 'ring', cx: round(laid.xs[i] + a.w / 2), cy: round(place.y - low / 2), r: Math.max(7, Math.min(12, low / 2 + 4)) }));
+        touching.push({ place: place, a: a.name, b: b.name });
+      });
+      var label = placeButtons[index] && placeButtons[index].querySelector('.vh');
+      if (label) label.textContent = cap(place.name) + ': ' + words(list);
+    });
+    var blocked = load.core.length > 0;
+    svg.setAttribute('data-core', blocked ? 'blocked' : 'open');
+    if (blocked) blockLayer.appendChild(make('path', { 'class': 'block', d: 'M152 112 L176 136 M176 112 L152 136' }));
+    return { touching: touching, blocked: blocked };
+  }
+
+  function fits(place, kind) {
+    var list = load[place.id];
+    if (place.core) return list.length === 0;
+    var sum = list.reduce(function (total, each) { return total + KINDS[each].w; }, 0);
+    return sum + KINDS[kind].w <= place.x1 - place.x0;
+  }
+
+  function choose(kind) {
+    chosen = kind;
+    tray.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-kind') === kind)); });
+    if (kind) {
+      stage.setAttribute('data-armed', '');
+      kit.say('The ' + KINDS[kind].name + ' is chosen. Now choose a place in the kiln.');
+    } else {
+      stage.removeAttribute('data-armed');
+      kit.say('No piece chosen. Choosing a place that holds pieces takes the last one out.');
+    }
+  }
+
+  function pressPlace(place) {
+    var list = load[place.id];
+    if (chosen) {
+      var kind = KINDS[chosen];
+      if (place.core && list.length) { kit.say('The centre already holds a piece.'); return; }
+      if (kind.h > place.h) { kit.say('The ' + kind.name + ' is too tall for ' + place.name + '.'); return; }
+      if (!fits(place, chosen)) { kit.say('There is no room for the ' + kind.name + ' on ' + place.name + '.'); return; }
+      list.push(chosen);
+      var result = render();
+      if (place.core) {
+        kit.say('The ' + kind.name + ' now stands in the open centre, which is left open so heat can move freely. It blocks the centre.');
+        return;
+      }
+      var here = result.touching.filter(function (pair) { return pair.place === place; });
+      kit.say('The ' + kind.name + ' is on ' + place.name + '. ' + (here.length ? 'It is pressed against its neighbour: pieces that stick to each other may turn black.' : 'Nothing touches.'));
+      return;
+    }
+    if (list.length) {
+      var gone = list.pop();
+      render();
+      kit.say('The ' + KINDS[gone].name + ' is taken out of ' + place.name + '.');
+      return;
+    }
+    kit.say(cap(place.name) + ' is empty. Choose a piece first.');
+  }
+
+  function roving(buttons, pressed) {
+    buttons.forEach(function (button, at) {
+      button.tabIndex = at === 0 ? 0 : -1;
+      button.addEventListener('click', function () { pressed(at); });
+      button.addEventListener('keydown', function (event) {
+        var last = buttons.length - 1;
+        var next = { ArrowRight: at === last ? 0 : at + 1, ArrowDown: at === last ? 0 : at + 1, ArrowLeft: at === 0 ? last : at - 1, ArrowUp: at === 0 ? last : at - 1, Home: 0, End: last }[event.key];
+        if (next === undefined) return;
+        event.preventDefault();
+        buttons.forEach(function (each, index) { each.tabIndex = index === next ? 0 : -1; });
+        buttons[next].focus();
+      });
+    });
+  }
+
+  var places = document.createElement('div');
+  places.setAttribute('role', 'toolbar');
+  places.setAttribute('aria-label', 'Places in the kiln');
+  PLACES.forEach(function (place) {
+    var button = document.createElement('button');
+    var box = place.box;
+    button.type = 'button';
+    button.className = 'dk-place';
+    button.style.left = ((box[0] + box[2]) / 2 / WIDE * 100).toFixed(3) + '%';
+    button.style.top = ((box[1] + box[3]) / 2 / TALL * 100).toFixed(3) + '%';
+    button.style.width = ((box[2] - box[0]) / WIDE * 100).toFixed(3) + '%';
+    button.style.height = ((box[3] - box[1]) / TALL * 100).toFixed(3) + '%';
+    var label = document.createElement('span');
+    label.className = 'vh';
+    button.appendChild(label);
+    places.appendChild(button);
+    placeButtons.push(button);
+  });
+  stage.appendChild(places);
+
+  roving(placeButtons, function (at) { pressPlace(PLACES[at]); });
+  roving(tray, function (at) {
+    var kind = tray[at].getAttribute('data-kind');
+    choose(chosen === kind ? null : kind);
+  });
+
+  emptyButton.addEventListener('click', function () {
+    empty();
+    render();
+    kit.say('The kiln is empty. Choose a piece, then a place.');
+  });
+
+  lidButton.addEventListener('click', function () {
+    lid = lid === 'shut' ? 'open' : 'shut';
+    svg.setAttribute('data-lid', lid);
+    lidButton.setAttribute('aria-pressed', String(lid === 'shut'));
+    kit.say(lid === 'shut' ? 'The top is closed.' : 'The top is open: it is the kiln’s door and also its chimney.');
+  });
+
+  fireButton.addEventListener('click', function () {
+    var result = render();
+    var count = PLACES.reduce(function (total, place) { return total + load[place.id].length; }, 0);
+    if (lid === 'open') { kit.say('Close the top first: the kiln is closed from the top before it is fired.'); return; }
+    if (!count) { kit.say('The kiln is empty. Load it first.'); return; }
+    if (!kit.reduced()) {
+      svg.classList.add('is-firing');
+      if (firing) clearTimeout(firing);
+      firing = setTimeout(function () { svg.classList.remove('is-firing'); firing = null; }, 4000);
+    }
+    var said = [result.blocked ? 'A piece blocks the centre, so the heat cannot rise freely through it.' : 'The heat rises through the open centre to every slab.'];
+    if (result.touching.length === 1) said.push('One pair of pieces touches: they may turn black.');
+    else if (result.touching.length > 1) said.push(result.touching.length + ' pairs of pieces touch: they may turn black.');
+    else said.push('No two pieces touch.');
+    kit.say('Fired with ' + count + (count === 1 ? ' piece. ' : ' pieces. ') + said.join(' '));
+  });
+
+  kit.onMotion(function () {
+    if (kit.reduced()) svg.classList.remove('is-firing');
+  });
+
+  reset();
+  render();
+});
