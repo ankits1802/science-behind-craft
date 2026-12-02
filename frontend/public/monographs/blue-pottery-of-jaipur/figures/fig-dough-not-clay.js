@@ -6,7 +6,7 @@ BP.figure('fig-dough-not-clay', function (fig, kit) {
   var status = fig.querySelector('[data-fig-status]');
   var SAID = {
     painted: 'Painted: the cobalt black and the copper ground brownish-black on the white body.',
-    fired: 'Fired once: the cobalt deep blue, the copper ground turquoise, the flower still white.'
+    fired: 'Fired: the cobalt deep blue, the copper ground turquoise, the flower still white.'
   };
   var playing = false;
   var paused = false;
