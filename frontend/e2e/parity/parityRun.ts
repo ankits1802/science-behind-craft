@@ -4,40 +4,27 @@ import { AUTHORED_PATH, pageKind, type BorrowedCase, type SubjectPage } from "./
 import { authoredRoot, drawing, gatedDifferences, generatedRoot, sanityProblems, widthAs, type SanityProblem } from "./parityComponent";
 import { pixelDifference } from "./parityMeasure";
 import { clearedShot } from "./parityOverlays";
-import { fullSizePictures } from "./parityPictures";
-import { pageReadiness, readinessProblem } from "./parityReady";
-import { playersAtRest } from "./parityRest";
+import { pageReadiness, READY_TIMEOUT_MS, readinessProblem } from "./parityReady";
 import type { StyleDifference } from "./parityStyles";
+import { PageVisit, STEP_MS } from "./parityVisit";
 
 export type CaseResult = { label: string; kind: string; page: string; pageKind: string; found: boolean; widths: [number, number]; differences: StyleDifference[]; count: number; pixels: number | null };
 export type Shots = (name: string, image: Buffer) => void;
 
 const SETTLE_MS = 1500;
-const STEP_MS = 30;
+const READY_MARGIN_MS = 15_000;
 const SHOWN_DIFFERENCES = 40;
 const SHOT_TIMEOUT_MS = 20_000;
 const CHAPTER = "#chem";
 const CHAPTER_QUALITY = 70;
 
-async function scrolled(page: Page): Promise<void> {
-  await page.evaluate(async (step) => {
-    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, step));
-    }
-    window.scrollTo(0, 0);
-  }, STEP_MS);
-}
-
-export async function readPage(page: Page, path: string): Promise<SanityProblem[]> {
-  await page.goto(path, { waitUntil: "networkidle", timeout: 120_000 });
-  await scrolled(page);
-  const problem = readinessProblem(await pageReadiness(page));
-  await scrolled(page);
-  await page.waitForTimeout(SETTLE_MS);
-  await fullSizePictures(page);
-  await playersAtRest(page);
-  return problem === null ? [] : [{ label: `${page.url()} page`, problem }];
+async function readPage(visit: PageVisit): Promise<SanityProblem[]> {
+  await visit.open();
+  await visit.scrollThrough();
+  const problem = readinessProblem(await visit.step("draw its rest and bind its kit", () => pageReadiness(visit.page), READY_TIMEOUT_MS + READY_MARGIN_MS));
+  await visit.scrollThrough();
+  await visit.settle();
+  return problem === null ? [] : [{ label: `${visit.page.url()} page`, problem }];
 }
 
 async function revealed(root: ElementHandle<Element>): Promise<void> {
@@ -73,7 +60,7 @@ function missing(found: BorrowedCase): CaseResult {
   return { label: found.label, kind: found.kind, page: found.page.path, pageKind: pageKind(found.page), found: false, widths: [0, 0], differences: [], count: 1, pixels: null };
 }
 
-export async function compareCase(authored: Page, rendered: Page, found: BorrowedCase, save: Shots): Promise<CaseResult> {
+async function compareCase(authored: Page, rendered: Page, found: BorrowedCase, save: Shots): Promise<CaseResult> {
   const mine = await generatedRoot(rendered, found.label, found.frame, found.root);
   if (!mine || !found.root) return missing(found);
   const text = await mine.evaluate((element) => (element as HTMLElement).innerText ?? "");
@@ -91,18 +78,20 @@ export async function compareCase(authored: Page, rendered: Page, found: Borrowe
   return { label: found.label, kind: found.kind, page: found.page.path, pageKind: pageKind(found.page), found: true, widths: [approved.width, before], differences: differences.slice(0, SHOWN_DIFFERENCES), count: differences.length, pixels: ratio };
 }
 
-export async function pageSanity(page: Page, subject: SubjectPage): Promise<SanityProblem[]> {
+async function componentSanity(page: Page, label: string): Promise<SanityProblem[]> {
+  const root = await page.$(`[data-component="${label.replace(/"/g, '\\"')}"]`);
+  if (!root) return [];
+  await inView(page, root);
+  return sanityProblems(page, label, root);
+}
+
+async function pageSanity(visit: PageVisit, subject: SubjectPage): Promise<SanityProblem[]> {
   const problems: SanityProblem[] = [];
-  for (const component of subject.components) {
-    const root = await page.$(`[data-component="${component.label.replace(/"/g, '\\"')}"]`);
-    if (!root) continue;
-    await inView(page, root);
-    problems.push(...(await sanityProblems(page, component.label, root)));
-  }
+  for (const component of subject.components) problems.push(...(await visit.step(`check the drawing of ${component.label}`, () => componentSanity(visit.page, component.label))));
   return problems;
 }
 
-export async function chapterShot(page: Page, subject: SubjectPage, save: Shots): Promise<boolean> {
+async function chapterShot(page: Page, subject: SubjectPage, save: Shots): Promise<boolean> {
   const chapter = await page.$(CHAPTER);
   if (!chapter) return false;
   const image = await shot(page, chapter, "jpeg");
@@ -112,18 +101,22 @@ export async function chapterShot(page: Page, subject: SubjectPage, save: Shots)
 
 export type PassReport = { results: CaseResult[]; sanity: SanityProblem[]; chapters: string[] };
 
-export async function borrowedPass(context: BrowserContext, cases: readonly BorrowedCase[], visits: readonly SubjectPage[], save: Shots): Promise<PassReport> {
-  const authored = await context.newPage();
-  const report: PassReport = { results: [], sanity: await readPage(authored, AUTHORED_PATH), chapters: [] };
-  for (const visit of visits) {
-    const page = await context.newPage();
-    report.sanity.push(...(await readPage(page, visit.path)));
-    if (await chapterShot(page, visit, save)) report.chapters.push(visit.path);
-    report.sanity.push(...(await pageSanity(page, visit)));
-    for (const found of cases.filter((item) => item.page.path === visit.path)) report.results.push(await compareCase(authored, page, found, save));
-    await page.close();
-  }
-  await authored.close();
+async function comparedCases(authored: PageVisit, visit: PageVisit, cases: readonly BorrowedCase[], save: Shots): Promise<CaseResult[]> {
+  const results: CaseResult[] = [];
+  for (const found of cases) results.push(await visit.step(`compare ${found.label} with Kutch Ajrakh's`, () => compareCase(authored.page, visit.page, found, save), STEP_MS, [authored]));
+  return results;
+}
+
+export async function pagePass(context: BrowserContext, subject: SubjectPage, cases: readonly BorrowedCase[], save: Shots): Promise<PassReport> {
+  const authored = cases.length ? await PageVisit.inNewPage(context, AUTHORED_PATH) : null;
+  const report: PassReport = { results: [], sanity: authored ? await readPage(authored) : [], chapters: [] };
+  const visit = await PageVisit.inNewPage(context, subject.path);
+  report.sanity.push(...(await readPage(visit)));
+  if (await visit.step("capture its chemistry chapter", () => chapterShot(visit.page, subject, save))) report.chapters.push(subject.path);
+  report.sanity.push(...(await pageSanity(visit, subject)));
+  if (authored) report.results.push(...(await comparedCases(authored, visit, cases, save)));
+  await visit.close();
+  await authored?.close();
   return report;
 }
 

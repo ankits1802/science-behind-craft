@@ -1,5 +1,11 @@
 from __future__ import annotations
 
+REPLACEMENT_CHARACTER = chr(0xFFFD)
+TILDE_AS_LONE_SURROGATE = b"1 beginbfchar\n<7E> <D835>\nendbfchar\n"
+TILDE_AND_CARET_AS_SURROGATE_PAIR = b"2 beginbfchar\n<7E> <D835>\n<5E> <DC00>\nendbfchar\n"
+LONE_SURROGATE_DRAWN = "Alum fixes the red dye~Indigo needs a reduced vat."
+LONE_SURROGATE_READ = f"Alum fixes the red dye{REPLACEMENT_CHARACTER}Indigo needs a reduced vat."
+
 
 def _escaped(text: str) -> str:
     return text.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)")

@@ -35,7 +35,7 @@ flowchart LR
 | [0004](0004-craft-resolver.md) | The craft resolver | · |
 | [0005](0005-scholarly-source-adapters.md) | Scholarly source adapters | [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) |
 | [0006](0006-reference-source-adapters.md) | Reference source adapters: Wikipedia, Wikidata, PubChem, Wikimedia Commons | · |
-| [0007](0007-web-search-and-fetcher.md) | Web search adapters and the fetcher sandbox | [0173](0173-a-release-that-keeps-serving-and-its-way-back.md), [0185](0185-a-code-bound-to-its-approver-robots-rules-without-backtracking-and-a-cap-on-inflated-bodies.md) and [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) |
+| [0007](0007-web-search-and-fetcher.md) | Web search adapters and the fetcher sandbox | [0173](0173-a-release-that-keeps-serving-and-its-way-back.md), [0185](0185-a-code-bound-to-its-approver-robots-rules-without-backtracking-and-a-cap-on-inflated-bodies.md), [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) and [0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
 | [0008](0008-stored-knowledge-retrieval.md) | Stored-knowledge retrieval | [0166](0166-pictures-terms-and-stored-pieces-kept-true.md) |
 | [0009](0009-planner-and-tiered-research.md) | Planner and tiered research | [0181](0181-names-kept-out-of-pictures-reference-lists-and-the-wood-handbook.md) and [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) |
 | [0010](0010-composer.md) | Composer | [0138](0138-answers-composed-from-the-asked-fields.md) and [0144](0144-stored-passages-as-evidence.md) |
@@ -86,7 +86,7 @@ flowchart LR
 | [0048](0048-place-renderers.md) | Place renderers: region story, map layer, seasons and supply | [0092](0092-design-system.md), [0153](0153-rivers-named-groundwater-loaded-and-region-values-chosen.md) and [0242](0242-every-moving-figure-plays-the-vat-the-zoom-the-river-a-map-s-sequence-and-a-stored-explainer.md) |
 | [0049](0049-matter-and-expert-renderers.md) | Matter and expert renderers | [0152](0152-matter-read-once-and-the-science-seed-kept-true.md) and [0238](0238-an-answer-s-figures-play-like-a-page-s-on-the-site-and-over-mcp.md) |
 | [0050](0050-phase-b-review-fixes.md) | Phase B review fixes | [0153](0153-rivers-named-groundwater-loaded-and-region-values-chosen.md) and [0160](0160-place-builders-kept-true.md) |
-| [0051](0051-curation-tooling.md) | Curation tooling: the dossier model, fetch, verify and check | [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) |
+| [0051](0051-curation-tooling.md) | Curation tooling: the dossier model, fetch, verify and check | [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) and [0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
 | [0052](0052-opus-composes-at-medium-effort.md) | Opus 5.5 composes answers, at medium effort | · |
 | [0053](0053-curated-dossier-import.md) | Curated dossiers are imported on deploy and served as one craft page | [0142](0142-curated-crafts-read-only-curated-rows.md) and [0171](0171-imports-keep-approvals-and-differences-settle.md) |
 | [0054](0054-phase-c-contract.md) | Phase C contract: generated explainers, the what-if lab, zoom, timelines and film mode | [0147](0147-time-market-and-figures-kept-true.md) |
@@ -305,6 +305,7 @@ flowchart LR
 | [0260](0260-research-reads-more-and-readers-see-more-the-research-and-source-limits-are-lifted.md) | Research reads more and readers see more: a closed page's verified short quote (300 characters at most) is shown to every reader, every depth researches, follows references and writes more, a dossier has no claim ceiling, consented testimony is a marked fact, scanned PDFs, brotli and zstd pages, Crossref works without an abstract and compared crafts are read, findings are filed rather than refused, a field lists every fact and Listen speaks hypotheses | · |
 | [0261](0261-pictures-and-content-the-lead-restricted-without-the-owner-are-reversed.md) | Pictures and content the lead restricted without the owner are reversed: museum pages are read, a picture naming its craft may lead, every good picture is shown, explainers and paper figures are not counted out, and a page keeps itself when a part fails | · |
 | [0262](0262-the-mcp-design-gates-set-without-the-owner-are-reversed.md) | The MCP design gates set without the owner are reversed: Ajrakh served whole and registered, a section keeps its good sentences, drawings, maps and colours are free within the law, and a refusal that guarded taste becomes advice | · |
+| [0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) | A lone surrogate in a fetched text reads as the replacement character, and a table row holding a list is read line by line | · |
 
 ## How this document is kept true
 

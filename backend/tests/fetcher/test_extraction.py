@@ -1,14 +1,29 @@
 import pytest
 
 from app.fetcher.extract import content_type_of, extract
+from app.fetcher.metadata_text import metadata_text
 from app.fetcher.pdf import pdf_text
 from app.research.fetcher import FETCH_TEXT_MAX_CHARS, FetchRefused, PageMetadata
+from app.research.quotes import quote_occurs
 
-from .pdf_fixture import pdf_with_pages, pdf_with_resources
+from .pdf_fixture import (
+    LONE_SURROGATE_DRAWN,
+    LONE_SURROGATE_READ,
+    REPLACEMENT_CHARACTER,
+    TILDE_AND_CARET_AS_SURROGATE_PAIR,
+    TILDE_AS_LONE_SURROGATE,
+    pdf_with_pages,
+    pdf_with_resources,
+)
 from .site import fixture
 
 URL = "https://crafts.example.org/ajrakh/resist-printing"
 PDF_URL = "https://crafts.example.org/notes.pdf"
+TECHNOLOGY_URL = "https://crafts.example.org/technologies/blue-pottery"
+SUMMARY_ITEMS = (
+    "Developed Lead-free Body possessing Dry Strength ~ 150% higher.",
+    "Developed Blue Pottery with Lead-free Engobe and Glaze having Fired Strength ~ 405% Higher.",
+)
 ARTICLE_PARAGRAPHS = [
     "Ajrakh printers in Kutch soak cotton in a solution of camel dung, soda ash and castor oil before the first printing.",
     "The resist paste of lime and gum arabic keeps the dye away from the printed areas, and alum is printed where red is wanted.",
@@ -170,3 +185,54 @@ def test_text_is_cut_at_the_fetcher_cap_unless_the_caller_names_a_larger_one() -
         "https://example.org/long.txt", "text/plain", body, "utf-8", max_chars=FETCH_TEXT_MAX_CHARS + 1
     )
     assert (len(whole.text), whole.truncated) == (FETCH_TEXT_MAX_CHARS + 1, False)
+
+
+def test_a_lone_surrogate_in_a_pdf_s_text_layer_reads_as_the_replacement_character() -> None:
+    body = pdf_with_resources(LONE_SURROGATE_DRAWN, to_unicode=TILDE_AS_LONE_SURROGATE)
+    assert extract(PDF_URL, "application/pdf", body, None).text == LONE_SURROGATE_READ
+
+
+def test_a_surrogate_pair_split_over_two_codes_reads_as_its_character() -> None:
+    body = pdf_with_resources(
+        "The bold letter ~^ in a formula.", to_unicode=TILDE_AND_CARET_AS_SURROGATE_PAIR
+    )
+    text = extract(PDF_URL, "application/pdf", body, None).text
+    assert text == f"The bold letter {chr(0x1D400)} in a formula."
+
+
+def test_a_quote_either_side_of_the_replaced_character_is_still_found() -> None:
+    body = pdf_with_resources(LONE_SURROGATE_DRAWN, to_unicode=TILDE_AS_LONE_SURROGATE)
+    text = extract(PDF_URL, "application/pdf", body, None).text
+    assert quote_occurs("Alum fixes the red dye", text)
+    assert quote_occurs("Indigo needs a reduced vat", text)
+    assert quote_occurs(f"the red dye{REPLACEMENT_CHARACTER}Indigo needs", text)
+
+
+def test_a_metadata_string_leaves_the_parser_through_the_same_cleaning() -> None:
+    title = f"Survey{chr(0xD835)} of Jaipur{chr(0x200B)} blue pottery"
+    assert metadata_text(title, 1000) == f"Survey{REPLACEMENT_CHARACTER} of Jaipur blue pottery"
+
+
+def _technology_text() -> str:
+    return extract(TECHNOLOGY_URL, "text/html", fixture("technology.html"), None).text
+
+
+def test_a_list_in_a_table_cell_is_read_one_item_to_a_line_under_its_label() -> None:
+    lines = _technology_text().splitlines()
+    label = lines.index("Summary Application:")
+    assert lines[label + 1 : label + 3] == list(SUMMARY_ITEMS)
+
+
+def test_a_quote_across_the_items_of_a_cell_s_list_is_found() -> None:
+    assert quote_occurs(" ".join(SUMMARY_ITEMS), _technology_text())
+
+
+def test_a_cell_s_list_is_read_once_and_the_table_s_other_rows_stay_rows() -> None:
+    text = _technology_text()
+    assert [text.count(line) for line in ("Summary Application:", *SUMMARY_ITEMS)] == [1, 1, 1]
+    assert {
+        "| Technology: | Lead-free blue pottery |",
+        "| Process: | The body is pressed into plaster moulds and dried in the shade."
+        " The glazed ware is fired once in a closed kiln. |",
+        "| Status: | Transferred to artisans |",
+    } <= set(text.splitlines())

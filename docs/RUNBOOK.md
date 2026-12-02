@@ -113,7 +113,16 @@ be read, or did not arrive, is named in the failures with that cause beside the 
 does not draw (decision 0210). A page the web still serves at a version a removal has since dropped,
 as after the post-deploy check retracts its test fact, reads the rest of the current version as a
 reader does, so the run compares it whole; a rest route that fails for the current version is still
-named (decision 0223).
+named (decision 0223). The run's global setup (`e2e/parity/paritySetup.ts`) lists the pages that
+borrow once, before the tests load, so each page that places a borrowed component (and one page of
+each kind that places none) is a test of its own at every width, of at most 10 minutes, and one
+slow page cannot hold the others. Every step on a page is bounded and named
+(`e2e/parity/parityVisit.ts`): opening it, each component's drawing check, each comparison and each
+chapter within a minute, its readiness within 75 s, and the scroll through it one screen a step,
+each within 15 s, all within 60 s and at most 400 screens. A page that stalls fails its own test
+with the page, the step, and whether its script still runs or the call frames it is stuck in. Twice,
+on 28 and 29 November, a borrowing page at 360 or 834 stalled in the scroll through it and held the
+run until its 40 minutes were spent; what stalled it is not yet known, and the next stall names it.
 
 ## Connection budget
 

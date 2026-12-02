@@ -6,44 +6,38 @@ import { expect, test, type Browser, type BrowserContext, type Page } from "@pla
 import { contextOptions, DESKTOP, WIDE, type Scheme } from "../production/matrix";
 import { passPreviewProtection } from "../production/preview";
 
-import { borrowedCases, pagesToVisit, subjectPages } from "./parityBorrowed";
+import { borrowedCases, pagesToVisit, type SubjectPage } from "./parityBorrowed";
 import { driftSteps, heightDifferences, sectionHeights, type DriftReport } from "./parityDrift";
+import { listedPages, PARITY_CHECK, PARITY_REPORT_DIR, readListing } from "./parityListing";
 import { chapterIds, lineDiff, pixelDifference, type PixelDifference } from "./parityMeasure";
 import { clearedShot, type ClearedPlace, type ClearedShot } from "./parityOverlays";
 import { alignPhase } from "./parityPhase";
-import { fullSizePictures } from "./parityPictures";
 import { placeBorrows, placeFacts, strayBorrows } from "./parityPlaces";
-import { playersAtRest, restingVat } from "./parityRest";
-import { borrowedPass, failures, type PassReport } from "./parityRun";
-import { sharedOnce } from "./parityShared";
+import { restingVat } from "./parityRest";
+import { failures, pagePass, type PassReport } from "./parityRun";
 import { ancestorLayers, chapterOffsets, elementStyles, fontReport, selfHostedFaces, servedFaces, styleDifferences, type StyleDifference } from "./parityStyles";
+import { PageVisit, STEP_MS } from "./parityVisit";
 
 const APPROVED = "/monographs/kutch-ajrakh/index.html";
 const RENDERED = "/crafts/Kutch-Ajrakh/monograph";
-const REPORT_DIR = process.env.E2E_REPORT_DIR ?? "parity-run";
-const SETTLE_MS = 1500;
-const KIT_TIMEOUT_MS = 30_000;
 const PIXEL_TOLERANCE = 0.02;
 const SHOT_TIMEOUT_MS = 10_000;
 const CHAPTERS_TIMEOUT_MS = 15 * 60_000;
-const BORROWED_TIMEOUT_MS = 40 * 60_000;
-const CHECK = process.env.E2E_PARITY_CHECK ?? "all";
-const BORROWED_ONLY = CHECK === "borrowed";
+const BORROWED_PAGE_TIMEOUT_MS = 10 * 60_000;
+const BORROWED_ONLY = PARITY_CHECK === "borrowed";
+const MONOGRAPH_ONLY = PARITY_CHECK === "monograph";
+const LISTING = MONOGRAPH_ONLY ? null : readListing(PARITY_REPORT_DIR);
+const LISTED: SubjectPage[] = LISTING && "pages" in LISTING ? LISTING.pages : [];
+const CASES = borrowedCases(LISTED);
+const VISITS = pagesToVisit(CASES, LISTED);
 
-async function opened(page: Page, path: string): Promise<void> {
-  await page.goto(path, { waitUntil: "networkidle" });
-  await page.waitForFunction(() => "KV" in window, undefined, { timeout: KIT_TIMEOUT_MS }).catch(() => undefined);
-  await page.evaluate(async () => {
-    for (let y = 0; y < document.body.scrollHeight; y += window.innerHeight) {
-      window.scrollTo(0, y);
-      await new Promise((resolve) => setTimeout(resolve, 30));
-    }
-    window.scrollTo(0, 0);
-  });
-  await page.waitForTimeout(SETTLE_MS);
-  await fullSizePictures(page);
-  await playersAtRest(page);
-}
+type Visits = { approved: PageVisit; rendered: PageVisit };
+type ChapterFindings = {
+  differences: Record<string, PixelDifference | "missing">;
+  styles: Record<string, StyleDifference[]>;
+  layers: Record<string, { approved: string[]; rendered: string[] }>;
+  overlays: Record<string, { approved: ClearedPlace | null; rendered: ClearedPlace | null }>;
+};
 
 async function mainText(page: Page): Promise<string[]> {
   const text = await page.evaluate(() => (document.querySelector("#kv-main") as HTMLElement | null)?.innerText ?? "");
@@ -51,7 +45,7 @@ async function mainText(page: Page): Promise<string[]> {
 }
 
 function report(name: string, body: unknown): void {
-  const folder = join(REPORT_DIR, test.info().project.name);
+  const folder = join(PARITY_REPORT_DIR, test.info().project.name);
   mkdirSync(folder, { recursive: true });
   writeFileSync(join(folder, name), Buffer.isBuffer(body) ? body : JSON.stringify(body, null, 1));
 }
@@ -61,13 +55,17 @@ async function chapterShot(page: Page, selector: string): Promise<ClearedShot> {
   return element ? clearedShot(page, element, { timeout: SHOT_TIMEOUT_MS }) : { image: null, place: null };
 }
 
-async function bothPages(context: BrowserContext): Promise<{ approved: Page; rendered: Page }> {
-  const rendered = await context.newPage();
-  await opened(rendered, RENDERED);
-  const approved = await context.newPage();
-  await servedFaces(approved, await selfHostedFaces(rendered));
-  await opened(approved, APPROVED);
+async function bothPages(context: BrowserContext): Promise<Visits> {
+  const rendered = await PageVisit.inNewPage(context, RENDERED);
+  await rendered.openSettled();
+  const approved = await PageVisit.inNewPage(context, APPROVED);
+  await servedFaces(approved.page, await rendered.step("list its self-hosted fonts", () => selfHostedFaces(rendered.page)));
+  await approved.openSettled();
   return { approved, rendered };
+}
+
+function onBoth<T>(pages: Visits, what: string, work: () => Promise<T>): Promise<T> {
+  return pages.rendered.step(`${what} (with ${APPROVED})`, work, STEP_MS, [pages.approved]);
 }
 
 test.use({ reducedMotion: "reduce" });
@@ -80,7 +78,8 @@ test.beforeEach(async ({ context }) => {
 test("the React page reads exactly as the approved page", async ({ context }) => {
   test.skip(BORROWED_ONLY, "this run checks the borrowed components only");
   const { approved, rendered } = await bothPages(context);
-  const diff = lineDiff(await mainText(approved), await mainText(rendered));
+  const lines = { approved: await approved.step("read its text", () => mainText(approved.page)), rendered: await rendered.step("read its text", () => mainText(rendered.page)) };
+  const diff = lineDiff(lines.approved, lines.rendered);
   report("text.json", diff);
   expect(diff.onlyApproved.length + diff.onlyRendered.length, "lines that differ (see text.json)").toBe(0);
 });
@@ -95,71 +94,74 @@ async function driftReports(approved: Page, rendered: Page, offsets: { approved:
   return reports;
 }
 
+async function compareChapter({ approved, rendered }: { approved: Page; rendered: Page }, id: string, found: ChapterFindings): Promise<void> {
+  const selector = `[id="${id}"]`;
+  if (!(await rendered.locator(selector).count())) {
+    found.differences[id] = "missing";
+    return;
+  }
+  if (!(await approved.locator(selector).first().isVisible())) return;
+  const shotBefore = await chapterShot(approved, selector);
+  const before = shotBefore.image;
+  if (!before) return;
+  const shotAfter = await chapterShot(rendered, selector);
+  const after = shotAfter.image;
+  found.overlays[id] = { approved: shotBefore.place, rendered: shotAfter.place };
+  if (!after) {
+    found.differences[id] = "missing";
+    return;
+  }
+  const difference = await pixelDifference(before, after);
+  found.differences[id] = difference;
+  if (difference.ratio <= PIXEL_TOLERANCE) return;
+  report(`${id}.approved.png`, before);
+  report(`${id}.rendered.png`, after);
+  found.styles[id] = styleDifferences(await elementStyles(approved, id), await elementStyles(rendered, id));
+  found.layers[id] = { approved: await ancestorLayers(approved, id), rendered: await ancestorLayers(rendered, id) };
+}
+
 test("every chapter of the React page looks as the approved page does", async ({ context }) => {
   test.skip(BORROWED_ONLY, "this run checks the borrowed components only");
   test.setTimeout(CHAPTERS_TIMEOUT_MS);
-  const { approved, rendered } = await bothPages(context);
-  report("phase.json", { marginPx: await alignPhase(approved, rendered) });
-  const ids = chapterIds(await approved.evaluate(() => [...document.querySelectorAll("main [id]")].map((element) => element.id)));
-  const differences: Record<string, PixelDifference | "missing"> = {};
-  const styles: Record<string, StyleDifference[]> = {};
-  report("fonts.json", { approved: await fontReport(approved), rendered: await fontReport(rendered) });
-  const offsets = { approved: await chapterOffsets(approved), rendered: await chapterOffsets(rendered) };
+  const visits = await bothPages(context);
+  const pages = { approved: visits.approved.page, rendered: visits.rendered.page };
+  report("phase.json", { marginPx: await onBoth(visits, "align its phase", () => alignPhase(pages.approved, pages.rendered)) });
+  const ids = chapterIds(await visits.approved.step("list its chapters", () => pages.approved.evaluate(() => [...document.querySelectorAll("main [id]")].map((element) => element.id))));
+  report("fonts.json", await onBoth(visits, "read the fonts", async () => ({ approved: await fontReport(pages.approved), rendered: await fontReport(pages.rendered) })));
+  const offsets = await onBoth(visits, "read the chapter offsets", async () => ({ approved: await chapterOffsets(pages.approved), rendered: await chapterOffsets(pages.rendered) }));
   report("offsets.json", offsets);
-  report("drift.json", await driftReports(approved, rendered, offsets));
-  const layers: Record<string, { approved: string[]; rendered: string[] }> = {};
-  const overlays: Record<string, { approved: ClearedPlace | null; rendered: ClearedPlace | null }> = {};
-  for (const id of ids) {
-    const selector = `[id="${id}"]`;
-    if (!(await rendered.locator(selector).count())) {
-      differences[id] = "missing";
-      continue;
-    }
-    if (!(await approved.locator(selector).first().isVisible())) continue;
-    const shotBefore = await chapterShot(approved, selector);
-    const before = shotBefore.image;
-    if (!before) continue;
-    const shotAfter = await chapterShot(rendered, selector);
-    const after = shotAfter.image;
-    overlays[id] = { approved: shotBefore.place, rendered: shotAfter.place };
-    if (!after) {
-      differences[id] = "missing";
-      continue;
-    }
-    const found = await pixelDifference(before, after);
-    differences[id] = found;
-    if (found.ratio > PIXEL_TOLERANCE) {
-      report(`${id}.approved.png`, before);
-      report(`${id}.rendered.png`, after);
-      styles[id] = styleDifferences(await elementStyles(approved, id), await elementStyles(rendered, id));
-      layers[id] = { approved: await ancestorLayers(approved, id), rendered: await ancestorLayers(rendered, id) };
-    }
-  }
-  report("pixels.json", differences);
-  report("styles.json", styles);
-  report("layers.json", layers);
-  report("overlays.json", overlays);
-  const failing = Object.entries(differences).filter(([, found]) => found === "missing" || found.ratio > PIXEL_TOLERANCE);
+  report("drift.json", await onBoth(visits, "measure the drift", () => driftReports(pages.approved, pages.rendered, offsets)));
+  const found: ChapterFindings = { differences: {}, styles: {}, layers: {}, overlays: {} };
+  for (const id of ids) await onBoth(visits, `compare chapter ${id}`, () => compareChapter(pages, id, found));
+  report("pixels.json", found.differences);
+  report("styles.json", found.styles);
+  report("layers.json", found.layers);
+  report("overlays.json", found.overlays);
+  const failing = Object.entries(found.differences).filter(([, difference]) => difference === "missing" || difference.ratio > PIXEL_TOLERANCE);
   expect(failing.map(([id]) => id), "chapters that differ (see pixels.json)").toEqual([]);
 });
 
+async function figureAnswers(page: Page): Promise<Record<string, string | null>> {
+  const cite = page.locator("main .kcite").first();
+  await cite.scrollIntoViewIfNeeded();
+  await cite.click();
+  const popover = page.locator("[role='dialog']:visible").first();
+  const quote = (await popover.count()) ? await popover.innerText() : null;
+  await page.keyboard.press("Escape");
+  const dip = page.locator("#fig1 button").first();
+  const before = await page.locator("#fig1").getAttribute("data-dips");
+  if (await dip.count()) await dip.click();
+  const after = await page.locator("#fig1").getAttribute("data-dips");
+  return { quote: quote?.replace(/\s+/g, " ").trim() ?? null, dipsBefore: before, dipsAfter: after };
+}
+
 test("a citation and the first figure answer as on the approved page", async ({ context }) => {
   test.skip(BORROWED_ONLY, "this run checks the borrowed components only");
-  const pages = { approved: await context.newPage(), rendered: await context.newPage() };
   const answers: Record<string, Record<string, string | null>> = {};
-  for (const [name, page] of Object.entries(pages)) {
-    await opened(page, name === "approved" ? APPROVED : RENDERED);
-    const cite = page.locator("main .kcite").first();
-    await cite.scrollIntoViewIfNeeded();
-    await cite.click();
-    const popover = page.locator("[role='dialog']:visible").first();
-    const quote = (await popover.count()) ? await popover.innerText() : null;
-    await page.keyboard.press("Escape");
-    const dip = page.locator("#fig1 button").first();
-    const before = await page.locator("#fig1").getAttribute("data-dips");
-    if (await dip.count()) await dip.click();
-    const after = await page.locator("#fig1").getAttribute("data-dips");
-    answers[name] = { quote: quote?.replace(/\s+/g, " ").trim() ?? null, dipsBefore: before, dipsAfter: after };
+  for (const [name, path] of Object.entries({ approved: APPROVED, rendered: RENDERED })) {
+    const visit = await PageVisit.inNewPage(context, path);
+    await visit.openSettled();
+    answers[name] = await visit.step("answer a citation and the first figure", () => figureAnswers(visit.page));
   }
   report("interactions.json", answers);
   expect(answers.rendered).toEqual(answers.approved);
@@ -173,29 +175,38 @@ async function wideContext(browser: Browser, scheme: Scheme): Promise<BrowserCon
   return context;
 }
 
-test("every component borrowed from Kutch Ajrakh draws on each page that places it as on Kutch Ajrakh's page", async ({ browser, context, page }) => {
-  test.skip(CHECK === "monograph", "this run checks the Kutch Ajrakh page only");
-  test.setTimeout(BORROWED_TIMEOUT_MS);
-  const pages = await sharedOnce(REPORT_DIR, "borrowed-enumeration", () => subjectPages(context.request, process.env.E2E_BASE_URL ?? ""));
+test("the components borrowed from Kutch Ajrakh and the pages that place them are listed", () => {
+  test.skip(MONOGRAPH_ONLY, "this run checks the Kutch Ajrakh page only");
+  const pages = listedPages(LISTING);
   const cases = borrowedCases(pages);
-  const visits = pagesToVisit(cases, pages);
-  report("borrowed-pages.json", { pages: pages.map(({ components, ...page }) => ({ ...page, components: components.map((found) => `${found.kind} ${found.label}`) })), cases: cases.map((found) => `${found.label} on ${found.page.path}`) });
-  const scheme: Scheme = test.info().project.use.colorScheme === "dark" ? "dark" : "light";
-  const passes: { width: number; context: BrowserContext }[] = [{ width: page.viewportSize()?.width ?? 0, context }];
-  if (page.viewportSize()?.width === DESKTOP.viewport.width) passes.push({ width: WIDE.viewport.width, context: await wideContext(browser, scheme) });
-  const reports: Record<string, PassReport> = {};
-  for (const pass of passes) reports[String(pass.width)] = await borrowedPass(pass.context, cases, visits, (name, image) => report(`${pass.width}-${name}`, image));
-  report("borrowed.json", reports);
+  report("borrowed-pages.json", { pages: pages.map(({ components, ...page }) => ({ ...page, components: components.map((found) => `${found.kind} ${found.label}`) })), cases: cases.map((found) => `${found.label} on ${found.page.path}`), visits: pagesToVisit(cases, pages).map((page) => page.path) });
   expect(cases.length, "components borrowed from Kutch Ajrakh (see borrowed-pages.json)").toBeGreaterThan(0);
-  expect(Object.values(reports).flatMap(failures), "borrowed components that draw unlike their home (see borrowed.json)").toEqual([]);
 });
 
+for (const visit of VISITS) {
+  test(`every component borrowed from Kutch Ajrakh draws on ${visit.path} as on Kutch Ajrakh's page`, async ({ browser, context, viewport }) => {
+    test.setTimeout(BORROWED_PAGE_TIMEOUT_MS);
+    const cases = CASES.filter((found) => found.page.path === visit.path);
+    const width = viewport?.width ?? 0;
+    const scheme: Scheme = test.info().project.use.colorScheme === "dark" ? "dark" : "light";
+    const wide = width === DESKTOP.viewport.width ? await wideContext(browser, scheme) : null;
+    const passes = [{ width, context }, ...(wide ? [{ width: WIDE.viewport.width, context: wide }] : [])];
+    const reports: Record<string, PassReport> = {};
+    try {
+      for (const pass of passes) reports[String(pass.width)] = await pagePass(pass.context, visit, cases, (name, image) => report(`${pass.width}-${name}`, image));
+    } finally {
+      await wide?.close();
+    }
+    report(`borrowed-${visit.slug}.json`, reports);
+    expect(Object.values(reports).flatMap(failures), `borrowed components on ${visit.path} that draw unlike their home (see borrowed-${visit.slug}.json)`).toEqual([]);
+  });
+}
+
 test("no page draws a borrowed figure of a place it is not about", async ({ context, page }) => {
-  test.skip(CHECK === "monograph", "this run checks the Kutch Ajrakh page only");
+  test.skip(MONOGRAPH_ONLY, "this run checks the Kutch Ajrakh page only");
   test.skip(page.viewportSize()?.width !== DESKTOP.viewport.width || test.info().project.use.colorScheme === "dark", "one project reads the documents' places");
   const site = process.env.E2E_BASE_URL ?? "";
-  const pages = await sharedOnce(REPORT_DIR, "borrowed-enumeration", () => subjectPages(context.request, site));
-  const borrows = placeBorrows(pages);
+  const borrows = placeBorrows(listedPages(LISTING));
   const stray = strayBorrows(borrows, await placeFacts(context.request, site, borrows));
   report("places.json", { borrows, stray });
   expect(stray, "borrowed figures of a place the page is not about (see places.json)").toEqual([]);
