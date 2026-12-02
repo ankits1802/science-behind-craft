@@ -75,6 +75,8 @@
 #fig-road .sw-reg-t { color: var(--map-label-minor); }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-road .leg, :root:not([data-reduced-motion="true"]) #fig-road .badge { transition: opacity var(--dur-state) var(--ease-out); } }
 #fig-arrival svg, #fig-revivals svg, #fig-register svg { max-width: 640px; margin-inline: auto; }
+#fig-arrival svg.ar-wide { display: none; max-width: none; }
+@media (min-width: 1200px) { #fig-arrival svg.ar-wide { display: block; } #fig-arrival svg.ar-narrow { display: none; } }
 #fig-arrival .axis, #fig-revivals .axis, #fig-register .axis { stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-arrival .grid line, #fig-revivals .grid line { stroke: var(--chart-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-arrival .band, #fig-revivals .band { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--chart-series); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -118,8 +120,6 @@
 #fig-kite .sw-solid { fill: var(--raised); stroke: var(--ink-1); }
 #fig-kite .sw-dash { fill: var(--raised); stroke: var(--ink-2); stroke-dasharray: 3 2; }
 #fig-chini .wall-grid { display: grid; gap: var(--space-6); }
-#history .h-pair { display: grid; gap: var(--space-6); min-width: 0; }
-@media (min-width: 1200px) { #history .h-pair { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } #history .h-pair > .kv-fig { margin-block: 8px; } #history .h-pair > .plate { margin-top: 22px; } }
 #fig-chini .niche-list > li { display: grid; gap: var(--space-3); align-content: start; min-width: 0; padding: 52px var(--space-3) var(--space-3); border: 1px solid var(--rule-strong); border-start-start-radius: 50% 48px; border-start-end-radius: 50% 48px; background: var(--raised); }
 #fig-chini .niche-list { display: grid; gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; align-items: start; }
 @media (min-width: 640px) { #fig-chini .niche-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -151,6 +151,8 @@
 #fig-catalogue svg { display: block; width: 100%; max-width: 480px; margin-inline: auto; }
 #history .hs-pair { display: grid; gap: var(--space-6); align-items: start; }
 #history .hs-pair > .kv-fig { margin-block: 8px; }
+#history .hs-col { display: grid; gap: var(--space-5); align-content: start; min-width: 0; }
+#history .hs-col > .kv-fig { margin-block: 8px; }
 @media (min-width: 1024px) { #history .hs-pair { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--space-7); } }
 #fig-catalogue .page { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-catalogue .plate-f { fill: var(--ground); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -335,26 +337,29 @@
 <p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
 <p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-bremner-multan-potters-1902">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
+</figure></aside>
 </div>
 
 <div class="spread">
-<div class="wide h-pair">
-<figure class="kv-fig" id="fig-arrival" data-facts="02e6c630 4e95a305 e7fcdbb7 71341e8b 04e3409d 75a15eb0 e67ffd9c baab2cc0 3aeb2006 ce64b533" aria-labelledby="fig-arrival-t">
+<figure class="kv-fig wide" id="fig-arrival" data-facts="02e6c630 4e95a305 e7fcdbb7 71341e8b 04e3409d 75a15eb0 e67ffd9c baab2cc0 3aeb2006 ce64b533" aria-labelledby="fig-arrival-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-arrival-t">Five answers to when the blue reached Jaipur, three centuries apart</h3>
 <p class="chart-dek"><span class="s" data-src="baab2cc0">The Jaipur Museum Handbook stated that pottery of any value was not made in Jaipur until the School of Art opened in 1866.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 280" data-fit role="img" aria-labelledby="fig-arrival-st fig-arrival-sd"><title id="fig-arrival-st">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-sd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880, and who received full powers in 1851 by the Imperial Gazetteer. 1866, when the School of Art opened, or 1868 in the Imperial Gazetteer. A hatched band under the five answers marks the span between them, from 1562 to the end of the 19th century, where the sources disagree.</desc>
+<svg class="ar-narrow" viewBox="0 0 328 280" data-fit role="img" aria-labelledby="fig-arrival-st fig-arrival-sd"><title id="fig-arrival-st">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-sd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880, and who received full powers in 1851 by the Imperial Gazetteer. 1866, when the School of Art opened, or 1868 in the Imperial Gazetteer. A hatched band under the five answers marks the span between them, from 1562 to the end of the 19th century, where the sources disagree.</desc>
 <defs><pattern id="fig-arrival-differ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V6"/></pattern><pattern id="fig-arrival-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hatch-none" d="M0 6 L6 0 M0 0 L6 6"/></pattern></defs>
 <g class="grid"><line x1="16" y1="14" x2="16" y2="254"/><line x1="90" y1="14" x2="90" y2="254"/><line x1="164" y1="14" x2="164" y2="254"/><line x1="238" y1="14" x2="238" y2="254"/><line x1="312" y1="14" x2="312" y2="254"/></g>
 <text class="lab strong" x="16" y="30">1562 · Akbar’s gifts reach Rajasthan</text>
 <line class="tick" x1="61.9" y1="36" x2="61.9" y2="50"/><circle class="mark" cx="61.9" cy="43" r="4.5"/>
 <text class="lab strong" x="16" y="70">Man Singh I · no year in the source</text>
 <rect x="16" y="76" width="296" height="10" fill="url(#fig-arrival-none)"/>
-<rect class="hyp-box" x="16" y="90" width="180" height="16" rx="2"/>
+<rect class="hyp-box" x="16" y="90" width="252" height="16" rx="2"/>
 <text class="lab hyp-l" x="22" y="102">Hypothesis: possibly temporary</text>
 <text class="lab strong" x="16" y="124">17th century, by way of Delhi</text>
 <rect class="band" x="90" y="130" width="74" height="10"/>
@@ -368,6 +373,27 @@
 <rect class="differ-band" x="61.9" y="236" width="250.1" height="12" fill="url(#fig-arrival-differ)"/>
 <line class="axis" x1="16" y1="254" x2="312" y2="254"/>
 <text class="ax" x="16" y="272">1500</text><text class="ax" x="90" y="272" text-anchor="middle">1600</text><text class="ax" x="164" y="272" text-anchor="middle">1700</text><text class="ax" x="238" y="272" text-anchor="middle">1800</text><text class="ax" x="312" y="272" text-anchor="end">1900</text>
+</svg><svg class="ar-wide" viewBox="0 0 560 280" data-fit role="img" aria-labelledby="fig-arrival-wst fig-arrival-wsd"><title id="fig-arrival-wst">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-wsd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880, and who received full powers in 1851 by the Imperial Gazetteer. 1866, when the School of Art opened, or 1868 in the Imperial Gazetteer. A hatched band under the five answers marks the span between them, from 1562 to the end of the 19th century, where the sources disagree.</desc>
+<defs><pattern id="fig-arrival-wdiffer" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V6"/></pattern><pattern id="fig-arrival-wnone" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hatch-none" d="M0 6 L6 0 M0 0 L6 6"/></pattern></defs>
+<g class="grid"><line x1="16" y1="14" x2="16" y2="254"/><line x1="148" y1="14" x2="148" y2="254"/><line x1="280" y1="14" x2="280" y2="254"/><line x1="412" y1="14" x2="412" y2="254"/><line x1="544" y1="14" x2="544" y2="254"/></g>
+<text class="lab strong" x="16" y="30">1562 · Akbar’s gifts reach Rajasthan</text>
+<line class="tick" x1="97.9" y1="36" x2="97.9" y2="50"/><circle class="mark" cx="97.9" cy="43" r="4.5"/>
+<text class="lab strong" x="16" y="70">Man Singh I · no year in the source</text>
+<rect x="16" y="76" width="528" height="10" fill="url(#fig-arrival-wnone)"/>
+<rect class="hyp-box" x="16" y="90" width="252" height="16" rx="2"/>
+<text class="lab hyp-l" x="22" y="102">Hypothesis: possibly temporary</text>
+<text class="lab strong" x="16" y="124">17th century, by way of Delhi</text>
+<rect class="band" x="148" y="130" width="132" height="10"/>
+<text class="lab strong" x="16" y="164">19th century · Ram Singh II, 1835–1880</text>
+<rect class="band" x="412" y="170" width="132" height="10"/>
+<rect class="mark" x="458.2" y="167" width="59.4" height="16"/>
+<line class="tick" x1="479.2" y1="162" x2="479.2" y2="188"/>
+<text class="lab strong" x="16" y="204">1866 or 1868 · the School of Art opens</text>
+<line class="tick alt" x1="501.7" y1="208" x2="501.7" y2="226"/>
+<line class="tick" x1="499" y1="210" x2="499" y2="224"/><circle class="mark" cx="499" cy="217" r="4.5"/>
+<rect class="differ-band" x="97.9" y="236" width="446.1" height="12" fill="url(#fig-arrival-wdiffer)"/>
+<line class="axis" x1="16" y1="254" x2="544" y2="254"/>
+<text class="ax" x="16" y="272">1500</text><text class="ax" x="148" y="272" text-anchor="middle">1600</text><text class="ax" x="280" y="272" text-anchor="middle">1700</text><text class="ax" x="412" y="272" text-anchor="middle">1800</text><text class="ax" x="544" y="272" text-anchor="end">1900</text>
 </svg>
 </div>
 <div class="fig-foot">
@@ -390,11 +416,6 @@
 </tbody></table></div></details>
 </div>
 </figure>
-<figure class="plate" id="pic-bremner-multan-potters-1902">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 400px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
-</figure>
-</div>
 </div>
 
 <div class="spread">
@@ -468,17 +489,17 @@
 <figcaption><p class="cap">Jar and cover, fritware with underglaze decoration, made in the Jeypore School of Art, Jaipur, about 1880. V&amp;A IS.3-1964.</p><p class="credit" data-credit="va-martaban-jar-is3-1964"></p></figcaption>
 </figure>
 </li>
-<li><p class="nl-h"><span class="no" aria-hidden="true">3</span><span class="vh">Niche 3: </span>Tilework, as on Amber Fort and at Multan</p>
+<li><p class="nl-h"><span class="no" aria-hidden="true">3</span><span class="vh">Niche 3: </span>Rambagh Palace’s fountains</p>
+<figure class="plate" id="fig-chini-rambagh">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
+</figure>
+</li>
+<li><p class="nl-h"><span class="no" aria-hidden="true">4</span><span class="vh">Niche 4: </span>Tilework, as on Amber Fort and at Multan</p>
 <p class="nl-s"><span class="s" data-src="b63aaf9f">The India Ceramics Art Foundation says the first revival, with the Jaipur School of Art in 1866, took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.</span></p>
 <figure class="plate" id="fig-chini-multan-tiles">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/met-multan-tiles-2008-461-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="513" alt="Two square tiles side by side, each painted in cobalt and turquoise with fan-shaped palmettes and an interlaced cross round a small brick-red cross." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Two tiles, stonepaste painted under a transparent glaze, Multan, late 15th century. The Met, 2008.461 and 2008.462.</p><p class="credit" data-credit="met-multan-tiles-2008-461"></p></figcaption>
-</figure>
-</li>
-<li><p class="nl-h"><span class="no" aria-hidden="true">4</span><span class="vh">Niche 4: </span>Rambagh Palace’s fountains</p>
-<figure class="plate" id="fig-chini-rambagh">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/rambagh-palace-courtyard-960.jpg 960w" sizes="(min-width: 1200px) 290px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="A long formal garden enclosed by cream arcaded palace wings, with a water channel and fountain running down its middle between clipped hedges." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The courtyard of Rambagh Palace, Jaipur, with its central fountain, 2022.</p><p class="credit" data-credit="rambagh-palace-courtyard"></p></figcaption>
 </figure>
 </li>
 <li class="nl-wide"><p class="nl-h"><span class="no" aria-hidden="true">5</span><span class="vh">Niche 5: </span>Vases the School showed in 1883</p>
@@ -513,8 +534,8 @@
 <details class="fig-table"><summary>All 6 niches</summary><div class="fig-scroll" role="region" aria-label="The six niches, as a table" tabindex="0"><table><caption>What each niche holds, and who names it</caption><thead><tr><th scope="col">Niche</th><th scope="col">Object</th><th scope="col">Named by</th></tr></thead><tbody>
 <tr><th scope="row">1</th><td>Chinese and Persian pottery in the Mughals’ chini-khanas; shown: a bottle from Iran, Keir Collection</td><td>Impart</td></tr>
 <tr><th scope="row">2</th><td>Martabans, pickle jars, copied first in Delhi, later at Jaipur; shown: jar IS.3-1964, made in the Jeypore School of Art</td><td>V&amp;A</td></tr>
-<tr><th scope="row">3</th><td>The blue-and-white quartz fritted tilework on Amber Fort, similar to Multan’s; shown: two Multan tiles, the Met</td><td>India Ceramics Art Foundation</td></tr>
-<tr><th scope="row">4</th><td>Rambagh Palace fountains lined with blue tiles</td><td>Statement of case; Journal of Indian Art</td></tr>
+<tr><th scope="row">3</th><td>Rambagh Palace fountains lined with blue tiles</td><td>Statement of case; Journal of Indian Art</td></tr>
+<tr><th scope="row">4</th><td>The blue-and-white quartz fritted tilework on Amber Fort, similar to Multan’s; shown: two Multan tiles, the Met</td><td>India Ceramics Art Foundation</td></tr>
 <tr><th scope="row">5</th><td>Two vases of semi-translucent pottery from the School of Art, Plate XXVIII</td><td>Hendley, Memorials of the Jeypore Exhibition, 1883</td></tr>
 <tr><th scope="row">6</th><td>Albert Hall Museum artefacts and the tiles of cenotaphs around Jaipur</td><td>Impart</td></tr>
 </tbody></table></div></details>
@@ -585,19 +606,6 @@
 </div>
 
 <div class="spread">
-<div class="wide bp-plates two">
-<figure class="plate whole" id="pic-va-jaipur-vase-is21-1891">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-768.jpg 768w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="768" height="600" alt="A wide round-bellied vase with two loop handles and a short neck, painted all over in cobalt with bands of stylised flowers on white." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Vase, glazed and painted fritware, Jaipur, late 19th century. V&amp;A IS.21-1891.</p><p class="credit" data-credit="va-jaipur-vase-is21-1891"></p></figcaption>
-</figure>
-<figure class="plate whole" id="pic-va-delhi-water-bottle-is41-1884">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-768.jpg 512w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="512" height="768" alt="A round lidded water bottle on a small foot, painted with a running pattern of blue flowers and leaves on white." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Water bottle, fritware with underglaze painting, Delhi, about 1880. V&amp;A IS.41-1884.</p><p class="credit" data-credit="va-delhi-water-bottle-is41-1884"></p></figcaption>
-</figure>
-</div>
-</div>
-
-<div class="spread">
 <div class="wide hs-pair">
 <figure class="kv-fig" id="fig-register" data-facts="e67ffd9c ac36d1cd 3da710ec 9e9a6286 b9849d54 dfff289f 3857a0d3 db7e1c02 21261e46 9183dbc7" aria-labelledby="fig-register-t">
 <figcaption>
@@ -651,6 +659,7 @@
 </tbody></table></div></details>
 </div>
 </figure>
+<div class="hs-col">
 <figure class="kv-fig" id="fig-catalogue" data-facts="db7e1c02" aria-labelledby="fig-catalogue-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
@@ -674,7 +683,7 @@
 <path class="rule-l" d="M286 248h9M286 238h4M286 228h4M286 218h4M286 208h4M286 198h9M286 188h4M286 178h4M286 168h4M286 158h4M286 148h9M286 138h4M286 128h4M286 118h4M286 108h4M286 98h9M286 88h4M286 78h4M286 68h4M286 58h4M286 48h9"/>
 <text class="ax" x="300" y="252">0</text>
 <text class="ax" x="300" y="152">10</text>
-<text class="ax" x="300" y="52">20 in</text>
+<text class="ax" x="300" y="52">20</text><text class="ax" x="300" y="66">in</text>
 <path class="lead" d="M250 238 H270 V48 H284"/>
 </svg>
 </div>
@@ -688,6 +697,17 @@
 </tbody></table></div></details>
 </div>
 </figure>
+<div class="bp-plates two hs-plates">
+<figure class="plate whole" id="pic-va-jaipur-vase-is21-1891">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-jaipur-vase-is21-1891-768.jpg 768w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="768" height="600" alt="A wide round-bellied vase with two loop handles and a short neck, painted all over in cobalt with bands of stylised flowers on white." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Vase, glazed and painted fritware, Jaipur, late 19th century. V&amp;A IS.21-1891.</p><p class="credit" data-credit="va-jaipur-vase-is21-1891"></p></figcaption>
+</figure>
+<figure class="plate whole" id="pic-va-delhi-water-bottle-is41-1884">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/va-delhi-water-bottle-is41-1884-768.jpg 512w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 50vw, 100vw" width="512" height="768" alt="A round lidded water bottle on a small foot, painted with a running pattern of blue flowers and leaves on white." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Water bottle, fritware with underglaze painting, Delhi, about 1880. V&amp;A IS.41-1884.</p><p class="credit" data-credit="va-delhi-water-bottle-is41-1884"></p></figcaption>
+</figure>
+</div>
+</div>
 </div>
 </div>
 

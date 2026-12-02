@@ -10,8 +10,9 @@
 #fig-field-objects .fg-chev path { fill: none; stroke: var(--ink-1); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 #fig-field-objects .fg-drawer[open] .fg-chev { transform: rotate(180deg); }
 #fig-field-objects .fg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; padding: var(--space-2) 0 0; }
+#fig-field-objects .fg-note { margin-top: var(--space-1); max-width: 60ch; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
 #fig-field-objects .fg-credit { margin-top: var(--space-3); padding: 7px 0 var(--space-5); border-top: 1px solid var(--rule); font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
-@media (min-width: 768px) { #field .fg-drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-field-objects .fg-drawer.full { grid-column: 1 / -1; } #fig-field-objects .full.c4 .fg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } #fig-field-objects .full.c5 .fg-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } #fig-field-objects .full.c6 .fg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 768px) { #field .fg-drawers { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-field-objects .fg-drawer.full { grid-column: 1 / -1; } #fig-field-objects .full.c4 .fg-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } #fig-field-objects .full.c5 .fg-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } #fig-field-objects .full.c6 .fg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-field-objects .full.c3 .fg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) { #fig-field-objects .full.c6 .fg-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
 #fig-field-objects .fg-obj { min-width: 0; }
 #fig-field-objects .plate .ph { background: var(--sunk); aspect-ratio: 1; }
@@ -37,7 +38,7 @@
 <figure class="kv-fig wide" id="fig-field-objects" aria-labelledby="fig-field-objects-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-field-objects-t">Thirty-two objects in eleven drawers, as the field team photographed them</h3>
+<h3 class="chart-title" id="fig-field-objects-t">Thirty-two objects in twelve drawers, as the field team photographed them</h3>
 <p class="chart-dek">Photographed by Manisha Verma, Reena Parajapati and Nandkishor Kumawat for IIT Kharagpur’s field documentation on 16 September 2026, and shown whole. The cup, plate, bowl, knob and earrings that stand for the kinds the sources name are on the shelves of <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a>, the six painted pieces in <a class="kv-figref inline" href="#fig-pot-motifs" data-fig-ref></a>, and the tools in <a class="kv-figref inline" href="#fig-tools" data-fig-ref></a>; none is repeated here.</p>
 </figcaption>
 <div class="fig-body fg-drawers">
@@ -239,8 +240,8 @@
 </div>
 <p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
-<details class="fg-drawer full c4" open>
-<summary><span class="fg-name">Soap cases</span><span class="fg-n">five objects, 8 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
+<details class="fg-drawer full c6" open>
+<summary><span class="fg-name">Soap cases</span><span class="fg-n">three objects, 6 photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
 <div class="fg-grid">
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-61f87649fe75">
@@ -278,6 +279,13 @@
 <figcaption><p class="cap">The white soap case with green leaves and blue flowers, from the side.</p></figcaption>
 </figure>
 </div>
+</div>
+<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
+</details>
+<details class="fg-drawer" open>
+<summary><span class="fg-name">Soap cases, unpainted</span><span class="fg-n">two objects, two photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
+<p class="fg-note">Their field records call them plain grey-white and unpainted: no oxide is painted on them.</p>
+<div class="fg-grid">
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-soap-case-c1fdf78a87e7">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-soap-case-c1fdf78a87e7-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 768px) 24vw, 46vw" width="960" height="1275" alt="An oval soap case with three drain holes, plain grey-white and unpainted." loading="lazy" decoding="async"></div>
@@ -293,8 +301,27 @@
 </div>
 <p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
+<details class="fg-drawer" open>
+<summary><span class="fg-name">Pen stand</span><span class="fg-n">one object, two photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
+<div class="fg-grid">
+<div class="fg-obj">
+<figure class="plate" id="fig-field-objects-pen-stand-a63cb2390e66">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 768px) 24vw, 46vw" width="960" height="1065" alt="A turquoise pen stand painted with green leaves and a pink bud, from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise pen stand painted with green leaves and a pink bud, from the side.</p></figcaption>
+</figure>
+</div>
+<div class="fg-obj">
+<figure class="plate" id="fig-field-objects-pen-stand-08ee045323e2">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 768px) 24vw, 46vw" width="960" height="1275" alt="A turquoise pen stand from above." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A turquoise pen stand from above.</p></figcaption>
+</figure>
+</div>
+</div>
+<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
+</details>
 <details class="fg-drawer full c5" open>
 <summary><span class="fg-name">Wall hooks</span><span class="fg-n">five objects, five photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
+<p class="fg-note">Two knobs are cobalt. The mushroom, the bird and the houses are painted in other colours; their field records describe each by its look alone and do not say how it was made.</p>
 <div class="fg-grid">
 <div class="fg-obj">
 <figure class="plate" id="fig-field-objects-wall-hook-2cf4eee783c7">
@@ -329,7 +356,7 @@
 </div>
 <p class="fg-credit">Photos: Manisha Verma, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
-<details class="fg-drawer" open>
+<details class="fg-drawer full c3" open>
 <summary><span class="fg-name">Hand-shaped incense stands</span><span class="fg-n">three objects, three photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
 <div class="fg-grid">
 <div class="fg-obj">
@@ -400,24 +427,6 @@
 </div>
 </div>
 <p class="fg-credit">Photos: Reena Parajapati, IIT Kharagpur field documentation, via Field Repository</p>
-</details>
-<details class="fg-drawer" open>
-<summary><span class="fg-name">Pen stand</span><span class="fg-n">one object, two photographs</span><svg class="fg-chev" viewBox="0 0 14 14" width="28" height="28" aria-hidden="true" focusable="false"><path d="M3 5 L7 9 L11 5"/></svg></summary>
-<div class="fg-grid">
-<div class="fg-obj">
-<figure class="plate" id="fig-field-objects-pen-stand-a63cb2390e66">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-a63cb2390e66-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 768px) 24vw, 46vw" width="960" height="1065" alt="A turquoise pen stand painted with green leaves and a pink bud, from the side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A turquoise pen stand painted with green leaves and a pink bud, from the side.</p></figcaption>
-</figure>
-</div>
-<div class="fg-obj">
-<figure class="plate" id="fig-field-objects-pen-stand-08ee045323e2">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-pen-stand-08ee045323e2-960.jpg 960w" sizes="(min-width: 1200px) 240px, (min-width: 768px) 24vw, 46vw" width="960" height="1275" alt="A turquoise pen stand from above." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">A turquoise pen stand from above.</p></figcaption>
-</figure>
-</div>
-</div>
-<p class="fg-credit">Photos: Nandkishor Kumawat, IIT Kharagpur field documentation, via Field Repository</p>
 </details>
 </div>
 <div class="fig-foot">

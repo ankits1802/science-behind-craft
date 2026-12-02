@@ -6,7 +6,7 @@
 #fig-who-makes svg { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
 #people .pp-pair { display: grid; gap: var(--space-6); align-items: start; }
 #people .pp-pair > .kv-fig { margin-block: 8px; }
-@media (min-width: 1024px) { #people .pp-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); } }
+@media (min-width: 1024px) { #people .pp-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); column-gap: var(--space-7); } #fig-two-hundred svg { max-width: none; } }
 #fig-who-makes .wm-frame { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
 #fig-who-makes .wm-inner { fill: none; stroke: var(--ink-2); stroke-width: 0.75; }
 #fig-who-makes .nm { font-family: var(--font-headline); font-size: 22px; font-weight: 400; fill: var(--ink-1); }
@@ -75,6 +75,7 @@
 #fig-teachers .tr ul > li:last-child::before { bottom: auto; height: calc(var(--space-3) + 0.75em); }
 #fig-teachers .tr ul > li::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(var(--space-3) + 0.75em); width: 18px; border-top: 1.5px solid var(--ink-2); }
 @media (min-width: 1024px) { #fig-teachers .tr > li > ul { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-6); margin-top: var(--space-3); } #fig-teachers .tr > li > ul::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(-1 * var(--space-3)); height: var(--space-3); border-inline-start: 1.5px solid var(--ink-2); } #fig-teachers .tr > li > ul > li { padding-top: var(--space-5); padding-inline-start: 0; } #fig-teachers .tr > li > ul > li::before { top: 0; bottom: auto; height: 0; inset-inline-end: calc(-1 * var(--space-6)); border-inline-start: 0; border-top: 1.5px solid var(--ink-2); } #fig-teachers .tr > li > ul > li:last-child::before { content: none; } #fig-teachers .tr > li > ul > li::after { top: 0; width: 0; height: calc(var(--space-5) - 4px); border-top: 0; border-inline-start: 1.5px solid var(--ink-2); } }
+@media (min-width: 1200px) { #fig-teachers .tr { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); row-gap: 0; align-items: start; } #fig-teachers .tr > li:first-child, #fig-teachers .tr > li:first-child > ul { display: contents; } #fig-teachers .tr > li:first-child > ul::before { content: none; } #fig-teachers .tr > li:first-child > .who { grid-column: 1 / -1; grid-row: 1; position: relative; margin-bottom: var(--space-3); } #fig-teachers .tr > li:first-child > .who::after { content: ""; position: absolute; inset-inline-start: 0; top: 100%; height: var(--space-3); border-inline-start: 1.5px solid var(--ink-2); } #fig-teachers .tr > li:first-child > ul > li { grid-row: 2; } #fig-teachers .tr > li:first-child > ul > li:nth-child(3) { grid-column: 3; grid-row: 2 / 6; } #fig-teachers .tr > li:first-child > .also { grid-column: 1 / 3; grid-row: 3; margin-top: var(--space-5); } #fig-teachers .tr > li:first-child > .by { grid-column: 1 / 3; grid-row: 4; } #fig-teachers .tr > li:nth-child(2) { grid-column: 1 / 3; grid-row: 5; margin-top: var(--space-6); } }
 #fig-shekhawat .ll { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
 #fig-shekhawat .life { fill: var(--chart-series); }
 #fig-shekhawat .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
@@ -84,7 +85,7 @@
 #fig-two-hundred svg { width: 100%; max-width: 480px; margin-inline: auto; display: block; }
 #fig-two-hundred .d { fill: var(--chart-series); stroke: var(--ink-1); stroke-width: 0.5; }
 #fig-two-hundred svg[data-view="0"] .d.e0, #fig-two-hundred svg[data-view="1"] .d.e1, #fig-two-hundred svg[data-view="2"] .d.e2, #fig-two-hundred svg[data-view="3"] .d.e3, #fig-two-hundred svg[data-view="4"] .d.e4, #fig-two-hundred svg[data-view="5"] .d.e5, #fig-two-hundred svg[data-view="6"] .d.e6, #fig-two-hundred svg[data-view="7"] .d.e7 { fill: var(--chart-emph); }
-#fig-two-hundred svg[data-view="0"] .d.h0, #fig-two-hundred svg[data-view="1"] .d.h1, #fig-two-hundred svg[data-view="2"] .d.h2, #fig-two-hundred svg[data-view="3"] .d.h3, #fig-two-hundred svg[data-view="4"] .d.h4, #fig-two-hundred svg[data-view="5"] .d.h5, #fig-two-hundred svg[data-view="6"] .d.h6, #fig-two-hundred svg[data-view="7"] .d.h7, #fig-two-hundred .d.hx { fill: none; stroke: var(--ink-3); stroke-dasharray: 1.5 1.5; }
+#fig-two-hundred svg[data-view="0"] .d.h0, #fig-two-hundred svg[data-view="1"] .d.h1, #fig-two-hundred svg[data-view="2"] .d.h2, #fig-two-hundred svg[data-view="3"] .d.h3, #fig-two-hundred svg[data-view="4"] .d.h4, #fig-two-hundred svg[data-view="5"] .d.h5, #fig-two-hundred svg[data-view="6"] .d.h6, #fig-two-hundred svg[data-view="7"] .d.h7, #fig-two-hundred .d.hx { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 1.5; }
 #fig-two-hundred .ax { fill: var(--chart-axis-text); }
 #fig-two-hundred .fig-key { margin-bottom: 12px; }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-two-hundred .d { transition: cx var(--dur-panel) var(--ease-inout), cy var(--dur-panel) var(--ease-inout); } }
@@ -217,7 +218,7 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-shekhawat" data-facts="12ac7cb5 88a2c8b6 758222f6 1646a778 f55a9c6f 967edcd7 13e88898 b6b3fc98 e7894867 1a65cef5 5c64be52 04d78add" aria-labelledby="fig-shekhawat-t">
+<figure class="kv-fig wide" id="fig-shekhawat" data-facts="12ac7cb5 88a2c8b6 758222f6 1646a778 f55a9c6f 967edcd7 13e88898 e7894867 1a65cef5 5c64be52 04d78add" aria-labelledby="fig-shekhawat-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-shekhawat-t">Kripal Singh Shekhawat, 1922 to 2008: a painter trained in Santiniketan and Tokyo, who learnt blue pottery in 1960</h3>
@@ -247,7 +248,7 @@
 </svg>
 <p class="key"><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</span></p>
 <ul class="ev-list" aria-label="Kripal Singh Shekhawat’s life, as the sources date it">
-<li><span class="yr">1922</span><span><span class="what">Born in Mau, Rajasthan; the Deccan Herald says he hailed from Sikar.</span><span class="by">Wikipedia; India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
+<li><span class="yr">1922</span><span><span class="what">Born in Mau; the Deccan Herald says he hailed from Sikar.</span><span class="by">India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
 <li><span class="yr none">Undated</span><span><span class="what">Studied at Santiniketan under Nandalal Bose.</span><span class="by">DAG</span></span></li>
 <li><span class="yr">1951</span><span><span class="what">Went to Japan, for a two-year training in traditional oriental painting and decoration at the Tokyo National University of Fine Arts.</span><span class="by">DAG</span></span></li>
 <li><span class="yr">1950s on</span><span><span class="what">Assigned by Kamaladevi Chattopadhyay to research and develop the technique.</span><span class="by">Khushboo Bharti; Impart</span></span></li>
@@ -257,8 +258,8 @@
 <li><span class="yr">1974</span><span><span class="what">Padma Shri.</span><span class="by">Padma Awards Directory; Deccan Herald</span></span></li>
 <li><span class="yr none">Undated</span><span><span class="what">Began, besides reviving and training many younger pottery students and painters, a new modernisation of the techniques and glaze palette.</span><span class="by">India Ceramics Art Foundation</span></span></li>
 <li><span class="yr">1997 to 1999</span><span><span class="what">Chairman of the Rajasthan Lalit Kala Akademy; he went on painting and making pottery till his death.</span><span class="by">India Ceramics Art Foundation</span></span></li>
-<li><span class="yr">2002</span><span><span class="what">The title Shilp Guru, from the Government of India.</span><span class="by">Wikipedia; DAG; Deccan Herald</span></span></li>
-<li><span class="yr">2008</span><span><span class="what">Died on 15 February, in Jaipur.</span><span class="by">Wikipedia; India Ceramics Art Foundation; DAG</span></span></li>
+<li><span class="yr">2002</span><span><span class="what">The title Shilp Guru, a “treasured maestro”.</span><span class="by">Deccan Herald</span></span></li>
+<li><span class="yr">2008</span><span><span class="what">Died, still painting and making pottery.</span><span class="by">India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
 </ul>
 </div>
 <div class="fig-foot">
@@ -338,11 +339,11 @@
 <text class="ax" x="140" y="88" text-anchor="middle">1990</text><line class="ax-line" x1="140" y1="66" x2="140" y2="74"/>
 <text class="ax" x="204" y="88" text-anchor="middle">2010</text><line class="ax-line" x1="204" y1="66" x2="204" y2="74"/>
 <rect class="decade" x="12" y="52" width="32" height="14"/>
-<text class="lab strong" x="12" y="28">1950s</text><text class="lab" x="12" y="44">two women</text>
-<line class="tick" x1="101.6" y1="48" x2="101.6" y2="70"/><circle class="pin" cx="101.6" cy="48" r="3.5"/>
-<text class="lab strong" x="97" y="28">1978</text><text class="lab" x="97" y="44">Bordia</text>
-<line class="tick" x1="223" y1="48" x2="223" y2="70"/><circle class="pin" cx="223" cy="48" r="3.5"/>
-<text class="lab strong" x="223" y="28" text-anchor="middle">2016</text><text class="lab" x="223" y="44" text-anchor="middle">Garima</text>
+<text class="lab strong" x="12" y="22">1950s</text><text class="lab" x="12" y="38">two women</text>
+<line class="tick" x1="101.6" y1="50" x2="101.6" y2="70"/><circle class="pin" cx="101.6" cy="50" r="3.5"/>
+<text class="lab strong" x="97" y="22">1978</text><text class="lab" x="97" y="38">Bordia</text>
+<line class="tick" x1="223" y1="50" x2="223" y2="70"/><circle class="pin" cx="223" cy="50" r="3.5"/>
+<text class="lab strong" x="223" y="22" text-anchor="middle">2016</text><text class="lab" x="223" y="38" text-anchor="middle">Garima</text>
 <rect class="und" x="264" y="40" width="58" height="40" rx="2"/>
 <text class="lab" x="293" y="56" text-anchor="middle">4 undated</text><text class="lab" x="293" y="72" text-anchor="middle">in sources</text>
 </svg>

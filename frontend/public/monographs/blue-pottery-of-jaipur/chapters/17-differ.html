@@ -12,9 +12,9 @@
 #fig-differ .dr-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
 #fig-differ .dr-bar { fill: var(--chart-series); }
 #fig-differ .dr-pt { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1.5; }
-#fig-differ .dr-hl { stroke: var(--chart-differ); stroke-width: 1.25; }
-#fig-differ .dr-span { opacity: 0.85; }
-#fig-differ .dr-ruler .lab.strong { paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+#fig-differ .dr-hl { stroke: var(--chart-differ); stroke-width: 1.8; }
+#fig-differ .dr-span { opacity: 1; }
+#fig-differ .dr-ruler .lab.strong, #fig-differ .dr-ruler .lab { paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
 #fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
 #fig-differ .dr-read { min-width: 0; }
 #fig-differ .dr-read + .dr-read::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
@@ -42,14 +42,14 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-differ.js" data-facts="a254ed53 2e6b307b bf3c2a14 db61a144 f4cf5943 58c49cfa 6dbbd10d d4d26f09 df932c23 e67ffd9c ce64b533 21261e46 9183dbc7 1a65cef5 1646a778 758222f6 f0159f9d 3cb324eb 3088930e 3c970169 79981bb5 abc40ab1 a103c01a 7582ae29 9f669c93 431c9719 4ff7a833 cc96c228 b63aaf9f cce1d3ad 63ee295b 058d7bce 281edf42" aria-labelledby="fig-differ-t">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-differ.js" data-facts="a254ed53 2e6b307b bf3c2a14 db61a144 f4cf5943 58c49cfa 6dbbd10d d4d26f09 df932c23 e67ffd9c ce64b533 21261e46 9183dbc7 1a65cef5 1646a778 758222f6 f0159f9d 3cb324eb 3088930e 3c970169 79981bb5 abc40ab1 a103c01a 7582ae29 9f669c93 431c9719 4ff7a833 cc96c228 b63aaf9f cce1d3ad 63ee295b 058d7bce" aria-labelledby="fig-differ-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-differ-t">27 questions on which this page’s sources disagree, each with every reading in its source’s words</h3>
+<h3 class="chart-title" id="fig-differ-t">26 questions on which this page’s sources disagree, each with every reading in its source’s words</h3>
 <p class="chart-dek">Each card quotes every reading word for word, names where it stands in its source, and links to the figure that draws it. The page settles none of them.</p>
 </figcaption>
 <div class="fig-body">
-<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>27</b></button><button type="button" aria-pressed="false" data-group="matter">Body and dough <b>3</b></button><button type="button" aria-pressed="false" data-group="colour">Colour and glaze <b>5</b></button><button type="button" aria-pressed="false" data-group="making">Making and fire <b>4</b></button><button type="button" aria-pressed="false" data-group="history">History and people <b>9</b></button><button type="button" aria-pressed="false" data-group="market">Market and health <b>4</b></button><button type="button" aria-pressed="false" data-group="land">Land and kin <b>2</b></button></div>
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>26</b></button><button type="button" aria-pressed="false" data-group="matter">Body and dough <b>3</b></button><button type="button" aria-pressed="false" data-group="colour">Colour and glaze <b>5</b></button><button type="button" aria-pressed="false" data-group="making">Making and fire <b>4</b></button><button type="button" aria-pressed="false" data-group="history">History and people <b>9</b></button><button type="button" aria-pressed="false" data-group="market">Market and health <b>4</b></button><button type="button" aria-pressed="false" data-group="land">Land and kin <b>1</b></button></div>
 <div class="dr-board" id="fig-differ-board">
 <article class="dr-card" data-group="matter" id="fig-differ-body" aria-labelledby="fig-differ-body-h">
 <h4 class="dr-q" id="fig-differ-body-h">What is the body made of?</h4>
@@ -283,17 +283,6 @@
 </ol>
 <p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-lead-out" data-fig-ref></a></p>
 </article>
-<article class="dr-card" data-group="land" id="fig-differ-khejri" aria-labelledby="fig-differ-khejri-h">
-<h4 class="dr-q" id="fig-differ-khejri-h">More khejri, or fewer?</h4>
-<p class="dr-s"><span class="s" data-src="d51a5f3f 281edf42 0a2645de">Mapping in part of Nagaur district found more khejri trees in 2013-2014 than in the 1960s, while a CAZRI study reported by Mongabay India found khejri density on the Thar’s rain-fed land fell from 90 to 35 trees a hectare, and media reports count about 2.5 million trees cut in Rajasthan over 14 years for solar energy, about three quarters of them khejri, rohida and desi babul.</span></p>
-
-<ol class="dr-reads">
-<li class="dr-read"><p class="dr-v">More, in part of Nagaur</p><blockquote class="dr-quote"><p>…indicated increase in khejri trees in the region in 2013-2014 compared to 1960s. The number and tree density were higher under irrigated croplands than under rainfed.</p></blockquote><p class="dr-by">Utilizing Geo-information Tools for Mapping…, 2017, Abstract, paragraph 2</p></li>
-<li class="dr-read"><p class="dr-v">Fewer, on the Thar’s rain-fed land</p><blockquote class="dr-quote"><p>According to the report, the density of khejri trees per hectare was 90 in rain-fed land in the 1950s and 60s. But in the second decade of this century, their number had decreased to merely 35 per hectare in the 12 dry districts of the Thar.</p></blockquote><p class="dr-by">A beloved ‘tree of life’ is vanishing from…, 2025, paragraph 33</p></li>
-<li class="dr-read"><p class="dr-v">Cut, across Rajasthan</p><blockquote class="dr-quote"><p>…about 2.5 million trees have been cut in Rajasthan in the last 14 years for 21,000 MW solar energy. About three quarters of these are khejri, rohida and desi babul trees.</p></blockquote><p class="dr-by">A beloved ‘tree of life’ is vanishing from an already…, 2025, paragraph 15</p></li>
-</ol>
-<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-khejri" data-fig-ref></a></p>
-</article>
 <article class="dr-card" data-group="land" id="fig-differ-nizamabad" aria-labelledby="fig-differ-nizamabad-h">
 <h4 class="dr-q" id="fig-differ-nizamabad-h">Nizamabad: hours or days in the kiln?</h4>
 <p class="dr-s"><span class="s" data-src="d01365f2 52e66306">For Nizamabad’s black pottery, Ceramics Technical gives a baking of 750 °C for six to eight hours, while Outlook Traveller describes a firing of about 15 days in the kiln, the aawan.</span></p>
@@ -350,7 +339,7 @@
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 27 disagreements</summary><div class="fig-scroll" role="region" aria-label="The disagreements, as a table" tabindex="0"><table><caption>Where the sources differ</caption><thead><tr><th scope="col">Question</th><th scope="col">The readings</th><th scope="col">Part of the page</th></tr></thead><tbody>
+<details class="fig-table"><summary>All 26 disagreements</summary><div class="fig-scroll" role="region" aria-label="The disagreements, as a table" tabindex="0"><table><caption>Where the sources differ</caption><thead><tr><th scope="col">Question</th><th scope="col">The readings</th><th scope="col">Part of the page</th></tr></thead><tbody>
 <tr><th scope="row">What is the body made of?</th><td>Clay and felspar; Feldspar and starch; Quartz</td><td>Body and dough</td></tr>
 <tr><th scope="row">What is <i>saaji</i>?</th><td>Soda bicarbonate; Borax; The salt of papads; Rock salt; Sodium and potassium bicarbonate, from desert plants</td><td>Body and dough</td></tr>
 <tr><th scope="row">Which plant gives <i>katira</i>?</th><td>Banyan; <i>Cochlospermum religiosum</i>; <i>Astragalus</i>, as tragacanth; Two gums, bought apart</td><td>Body and dough</td></tr>
@@ -372,7 +361,6 @@
 <tr><th scope="row">Did the GI come in 2006 or 2008?</th><td>2006; 2008</td><td>Market and health</td></tr>
 <tr><th scope="row">How many pieces are lost in the kiln?</th><td>Half; Up to 70:30, bigger pieces; 30 to 40%</td><td>Market and health</td></tr>
 <tr><th scope="row">Sound for daily use, or not for hot food?</th><td>Impervious, hygienic; Leaking water; Not for hot food</td><td>Market and health</td></tr>
-<tr><th scope="row">More khejri, or fewer?</th><td>More, in part of Nagaur; Cut, across Rajasthan</td><td>Land and kin</td></tr>
 <tr><th scope="row">Nizamabad: hours or days in the kiln?</th><td>Six to eight hours; About 15 days</td><td>Land and kin</td></tr>
 <tr><th scope="row">Is Jaipur’s ware better than Delhi’s?</th><td>Jaipur’s, in some respects; Delhi’s more vitreous, less white</td><td>History and people</td></tr>
 <tr><th scope="row">What did the School’s revival follow?</th><td>An art from Delhi; Amber Fort’s tilework</td><td>History and people</td></tr>
