@@ -59,7 +59,7 @@ BP.figure('fig-vase-parts', function (fig, kit) {
     var canvas = document.createElement('canvas');
     canvas.className = 'vp-gl';
     canvas.setAttribute('aria-hidden', 'true');
-    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true });
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
     var scene = new THREE.Scene();
@@ -72,13 +72,20 @@ BP.figure('fig-vase-parts', function (fig, kit) {
     scene.add(sky);
     scene.add(sun);
 
-    var body = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour('--rule-strong')), roughness: 0.92, metalness: 0, side: THREE.DoubleSide });
+    var body = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour('--dye-quartz-white')), roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
+    var band = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour('--dye-cobalt')), roughness: 0.45, metalness: 0, side: THREE.DoubleSide });
     var ink = new THREE.MeshBasicMaterial({ color: new THREE.Color(colour('--ink-1')) });
     var table = new THREE.MeshStandardMaterial({ color: new THREE.Color(colour('--raised')), roughness: 1, metalness: 0 });
 
-    function lathe(points) {
-      return new THREE.Mesh(new THREE.LatheGeometry(points.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 72), body);
+    function lathe(points, material) {
+      return new THREE.Mesh(new THREE.LatheGeometry(points.map(function (p) { return new THREE.Vector2(p[0], p[1]); }), 72), material || body);
     }
+    function banded(pieces) {
+      var group = new THREE.Group();
+      pieces.forEach(function (piece) { group.add(lathe(piece[0], piece[1])); });
+      return group;
+    }
+    var BAND = 0.35;
     function arcPoints(from, to) {
       var points = [];
       for (var i = 0; i <= 18; i += 1) {
@@ -97,9 +104,9 @@ BP.figure('fig-vase-parts', function (fig, kit) {
     var assembly = new THREE.Group();
     scene.add(assembly);
     var parts = {
-      neck: lathe([[16, 57.8], [16, 102], [24, 114]]),
-      upper: lathe(arcPoints(Math.PI / 2, Math.asin(16 / 60))),
-      lower: lathe(arcPoints(Math.PI - Math.asin(22 / 60), Math.PI / 2)),
+      neck: banded([[[[16, 57.8], [16, 102], [22.7, 112]], body], [[[22.7, 112], [24, 114]], band]]),
+      upper: banded([[arcPoints(Math.PI / 2, Math.PI / 2 - BAND), band], [arcPoints(Math.PI / 2 - BAND, Math.asin(16 / 60)), body]]),
+      lower: banded([[arcPoints(Math.PI - Math.asin(22 / 60), Math.PI / 2 + BAND), body], [arcPoints(Math.PI / 2 + BAND, Math.PI / 2), band]]),
       base: lathe([[0, -76], [30, -76], [22, -55.8]])
     };
     Object.keys(parts).forEach(function (key) { assembly.add(parts[key]); });
@@ -191,7 +198,8 @@ BP.figure('fig-vase-parts', function (fig, kit) {
     }
 
     function recolour() {
-      body.color.set(colour('--rule-strong'));
+      body.color.set(colour('--dye-quartz-white'));
+      band.color.set(colour('--dye-cobalt'));
       ink.color.set(colour('--ink-1'));
       table.color.set(colour('--raised'));
       kick();

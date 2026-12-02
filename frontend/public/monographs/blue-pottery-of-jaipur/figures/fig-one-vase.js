@@ -6,13 +6,13 @@ BP.figure('fig-one-vase', function (fig, kit) {
   var rows = Array.prototype.slice.call(fig.querySelectorAll('.outcomes li'));
   var EXCLUSIVE = { thin: 'thick', thick: 'thin' };
   var SAID = {
-    wheel: 'Hard-pressed on the wheel: the dough lacks the plasticity for a large piece.',
-    thin: 'Glazed too thin: the pores are left exposed.',
-    thick: 'Glazed too thick: a matte finish.',
-    touch: 'Touching another piece in the kiln: it may turn black.',
-    fast: 'Cooled fast: rapid changes of temperature crack the ware.',
-    lead: 'A lead body and glaze: water leaks through the porous body, it is fragile, and the glaze blackens.',
-    monsoon: 'The monsoon: work stops, because the pieces dry in the sun.'
+    wheel: 'Hard-pressed on the wheel: no large body rises; the vase is left a dashed outline over a lump, to be moulded instead.',
+    thin: 'Glazed too thin: no shine, and the pores of the body left open.',
+    thick: 'Glazed too thick: a heavy coat that dries matte.',
+    touch: 'Touching another piece in the kiln: stuck, and black where they meet.',
+    fast: 'Cooled fast: a crack through its wall.',
+    lead: 'A lead body and glaze: water beading through the foot, and blackened glaze.',
+    monsoon: 'Made in the monsoon: left an undried form, no paint, no glaze, no fire.'
   };
   var NAME = { wheel: 'Hard-pressing', thin: 'The thin glaze', thick: 'The thick glaze', touch: 'Touching in the kiln', fast: 'Fast cooling', lead: 'The lead body and glaze', monsoon: 'The monsoon' };
 

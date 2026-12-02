@@ -2,7 +2,7 @@ BP.figure('fig-dome-kiln', function (fig, kit) {
   'use strict';
   var NS = 'http://www.w3.org/2000/svg';
   var WIDE = 328;
-  var TALL = 380;
+  var TALL = 460;
   var stage = fig.querySelector('.dk-stage');
   var svg = stage.querySelector('svg');
   var piecesLayer = svg.querySelector('[data-pieces]');
