@@ -1,15 +1,8 @@
 <section class="kv-ch" id="people" data-label="People and voices" data-rail="People" aria-labelledby="people-h">
 <style>
 #people .pp-plates { display: grid; gap: var(--space-5); align-items: end; }
-@media (min-width: 640px) { #people .pp-plates { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); } }
+@media (min-width: 640px) { #people .pp-plates { grid-template-columns: minmax(0, 4fr) minmax(0, 9fr); } }
 #people .pp-plates .plate .cap { font-size: var(--text-ui); line-height: 1.45; }
-#people .pv-roll { display: grid; gap: var(--space-5); margin: var(--space-7) 0 0; padding: var(--space-5) 0 0; border-top: 1px solid var(--ink-1); list-style: none; }
-#people .pv-roll li { display: grid; gap: var(--space-2); }
-#people .pv-roll .pv-names { font: 400 var(--text-h3)/1.3 var(--font-headline); color: var(--ink-1); text-wrap: balance; }
-#people .pv-roll .pv-names > span { white-space: nowrap; }
-#people .pv-roll .pv-names > span:not(:last-child)::after { content: "\00A0\00B7"; color: var(--ink-3); }
-#people .pv-roll .pv-go { justify-self: start; font: 500 var(--text-label)/1.4 var(--font-ui); }
-@media (min-width: 768px) { #people .pv-roll { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); } }
 #fig-who-makes svg { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
 #people .pp-pair { display: grid; gap: var(--space-6); align-items: start; }
 #people .pp-pair > .kv-fig { margin-block: 8px; }
@@ -81,6 +74,7 @@
 #fig-teachers .tr ul > li::before { content: ""; position: absolute; inset-inline-start: 0; top: 0; bottom: 0; border-inline-start: 1.5px solid var(--ink-2); }
 #fig-teachers .tr ul > li:last-child::before { bottom: auto; height: calc(var(--space-3) + 0.75em); }
 #fig-teachers .tr ul > li::after { content: ""; position: absolute; inset-inline-start: 0; top: calc(var(--space-3) + 0.75em); width: 18px; border-top: 1.5px solid var(--ink-2); }
+@media (min-width: 1024px) { #fig-teachers .tr > li > ul { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: var(--space-6); margin-top: var(--space-3); } #fig-teachers .tr > li > ul::before { content: ""; position: absolute; inset-inline-start: 0; top: calc(-1 * var(--space-3)); height: var(--space-3); border-inline-start: 1.5px solid var(--ink-2); } #fig-teachers .tr > li > ul > li { padding-top: var(--space-5); padding-inline-start: 0; } #fig-teachers .tr > li > ul > li::before { top: 0; bottom: auto; height: 0; inset-inline-end: calc(-1 * var(--space-6)); border-inline-start: 0; border-top: 1.5px solid var(--ink-2); } #fig-teachers .tr > li > ul > li:last-child::before { content: none; } #fig-teachers .tr > li > ul > li::after { top: 0; width: 0; height: calc(var(--space-5) - 4px); border-top: 0; border-inline-start: 1.5px solid var(--ink-2); } }
 #fig-shekhawat .ll { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
 #fig-shekhawat .life { fill: var(--chart-series); }
 #fig-shekhawat .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
@@ -113,21 +107,6 @@
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="people-h">Made at home, and taught from one pair of hands to the next</h2>
 <p class="t-lede"><span class="s" data-src="dc013dff">A 2010 baseline study counted about 1000 people in its blue pottery study cluster employed in its manufacture and export, 370 of them directly in manufacturing and dependent on it for their livelihood.</span> <span class="s" data-src="7f4bb5fb">For most artisans the craft has passed down through generations since its 1960s revival; children start with low-skill work like filling paint and later take over the family business.</span></p>
-<ol class="pv-roll" aria-label="The people this chapter names, as their sources name them">
-<li><span class="kicker">Communities</span><span class="pv-names"><span>Kumhar</span> <span>Muslim</span> <span>Natt</span> <span>Rajput</span> <span>Regar</span> <span>kumbhars</span> <span>kashigars</span> <span>Kalbeliyas</span> <span>Saperas</span></span><a class="kv-figref pv-go inline" href="#fig-who-makes" data-fig-ref></a></li>
-<li><span class="kicker">A life</span><span class="pv-names"><span>Kripal Singh Shekhawat</span></span><a class="kv-figref pv-go inline" href="#fig-shekhawat" data-fig-ref></a></li>
-<li><span class="kicker">Teachers and pupils</span><span class="pv-names"><span>Jamna Prasad</span> <span>Sawan Singh</span> <span>Giriraj Singh</span> <span>Gopal Saini</span> <span>Ramnarayan Prajapati</span> <span>Nand Kishore</span> <span>Vimal</span> <span>Ganesh Sapera</span></span><a class="kv-figref pv-go inline" href="#fig-teachers" data-fig-ref></a></li>
-<li><span class="kicker">Women</span><span class="pv-names"><span>Kamaladevi Chattopadhyay</span> <span>Gayatri Devi</span> <span>Natni Bai</span> <span>Leela Bordia</span> <span>Meenakshi Rathore</span> <span>Garima</span> <span>Chetna Arora</span> <span>Khushboo Bharti</span></span><a class="kv-figref pv-go inline" href="#fig-women" data-fig-ref></a></li>
-<li><span class="kicker">Voices</span><span class="pv-names"><span>Ramnarayan Prajapati</span> <span>Ganesh Sapera</span> <span>Vimal</span></span><a class="kv-figref pv-go inline" href="#fig-voices" data-fig-ref></a></li>
-<li><span class="kicker">Two hundred, counted</span><span class="pv-names"><span>Kot Jewar</span> <span>Neota</span> <span>Sanganer</span> <span>Amer</span></span><a class="kv-figref pv-go inline" href="#fig-two-hundred" data-fig-ref></a></li>
-</ol>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
-
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="af6642e7">Blue pottery is normally made in household units, though export houses exist; artisans employ karigars on a project or per-piece basis, and household members help with the work.</span> <span class="s" data-src="cce1d3ad">A 2010 baseline study found blue pottery artisans socially disadvantaged, most uneducated or with a low level of education and with limited access to basic services.</span> What the craft earns a household is the market chapter's: <a class="kv-figref inline" href="#fig-survey-money" data-fig-ref></a>.</p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
@@ -143,6 +122,13 @@
 <figcaption><p class="cap">Ground raw material sieved through a jaali, an iron sieve.</p><p class="credit" data-credit="raw-material-sieved"></p></figcaption>
 </figure>
 </div>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="af6642e7">Blue pottery is normally made in household units, though export houses exist; artisans employ karigars on a project or per-piece basis, and household members help with the work.</span> <span class="s" data-src="cce1d3ad">A 2010 baseline study found blue pottery artisans socially disadvantaged, most uneducated or with a low level of education and with limited access to basic services.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -214,7 +200,7 @@
 </svg></div>
 <div class="fig-foot">
 <div class="fig-key" role="toolbar" aria-label="Group the 200 by one question"><button type="button" aria-pressed="false" data-v="0" tabindex="-1" data-say="Four clusters, 50 artisans each: Kot Jewar, Neota, Sanganer and Amer.">Clusters</button><button type="button" aria-pressed="true" data-v="1" data-say="152 men, 76.0%, and 48 women, 24.0%; women were 30.0% at Kot Jewar and 20.0% at Neota.">Men and women</button><button type="button" aria-pressed="false" data-v="2" tabindex="-1" data-say="Aged below 20, 1.5%; 20 to 30, 37.5%; 30 to 40, 31.5%; 40 to 50, 19.5%; above 50, 10.0%.">Age</button><button type="button" aria-pressed="false" data-v="3" tabindex="-1" data-say="Illiterate 5.0%; secondary 30.0%; higher secondary 26.5%; undergraduate 16.0%; postgraduate 3.0%; the rest the study does not divide here.">Schooling</button><button type="button" aria-pressed="false" data-v="4" tabindex="-1" data-say="Learnt the craft through family tradition, 72.5%; exhibitions, 15.0%; other sources, 10.0%; social media, 2.5%.">Learnt from</button><button type="button" aria-pressed="false" data-v="5" tabindex="-1" data-say="Began the craft below age 15, 5.0%; between 15 and 18, 11.0%; after 18, 84.0%; Kot Jewar and Neota each 8.0% below 15.">Began at</button><button type="button" aria-pressed="false" data-v="6" tabindex="-1" data-say="Households with one earning member, 11.5%; two, 70.5%; three, 17.5%.">Earners at home</button><button type="button" aria-pressed="false" data-v="7" tabindex="-1" data-say="Lived in rented homes, 64.0%; owned their houses, 36.0%.">Home</button></div>
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="d" cx="11" cy="6" r="4"/></svg>One artisan</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="d hx" cx="11" cy="6" r="4"/></svg>An answer the study does not give</li></ul>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="d" cx="11" cy="6" r="4"/></svg>One artisan</li><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="d hx" cx="11" cy="6" r="4"/></svg>An answer the study does not give</li></ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 28 answers</summary><div class="fig-scroll" role="region" aria-label="The survey's answers, as a table" tabindex="0"><table><caption>200 blue pottery artisans surveyed in 2024</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Share or count</th></tr></thead><tbody><tr><th scope="row">Clusters</th><td>Kot Jewar</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Neota</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Sanganer</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Amer</td><td>50</td></tr><tr><th scope="row">Men and women</th><td>men</td><td>76.0%</td></tr><tr><th scope="row">Men and women</th><td>women</td><td>24.0%</td></tr><tr><th scope="row">Age</th><td>below 20</td><td>1.5%</td></tr><tr><th scope="row">Age</th><td>20 to 30</td><td>37.5%</td></tr><tr><th scope="row">Age</th><td>30 to 40</td><td>31.5%</td></tr><tr><th scope="row">Age</th><td>40 to 50</td><td>19.5%</td></tr><tr><th scope="row">Age</th><td>above 50</td><td>10.0%</td></tr><tr><th scope="row">Schooling</th><td>illiterate</td><td>5.0%</td></tr><tr><th scope="row">Schooling</th><td>secondary</td><td>30.0%</td></tr><tr><th scope="row">Schooling</th><td>higher secondary</td><td>26.5%</td></tr><tr><th scope="row">Schooling</th><td>undergraduate</td><td>16.0%</td></tr><tr><th scope="row">Schooling</th><td>postgraduate</td><td>3.0%</td></tr><tr><th scope="row">Learnt from</th><td>family tradition</td><td>72.5%</td></tr><tr><th scope="row">Learnt from</th><td>exhibitions</td><td>15.0%</td></tr><tr><th scope="row">Learnt from</th><td>other sources</td><td>10.0%</td></tr><tr><th scope="row">Learnt from</th><td>social media</td><td>2.5%</td></tr><tr><th scope="row">Began at</th><td>below 15</td><td>5.0%</td></tr><tr><th scope="row">Began at</th><td>15 to 18</td><td>11.0%</td></tr><tr><th scope="row">Began at</th><td>after 18</td><td>84.0%</td></tr><tr><th scope="row">Earners at home</th><td>one earner</td><td>11.5%</td></tr><tr><th scope="row">Earners at home</th><td>two earners</td><td>70.5%</td></tr><tr><th scope="row">Earners at home</th><td>three earners</td><td>17.5%</td></tr><tr><th scope="row">Home</th><td>rented</td><td>64.0%</td></tr><tr><th scope="row">Home</th><td>owned</td><td>36.0%</td></tr></tbody></table></div></details>
@@ -259,7 +245,7 @@
 <line class="ax-line" x1="213.3" y1="174" x2="213.3" y2="178"/><text class="ax" x="213.3" y="188" text-anchor="middle">1980</text>
 <line class="ax-line" x1="279.1" y1="174" x2="279.1" y2="178"/><text class="ax" x="279.1" y="188" text-anchor="middle">2000</text>
 </svg>
-<p class="key"><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</span></p>
+<p class="key"><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</span></p>
 <ul class="ev-list" aria-label="Kripal Singh Shekhawat’s life, as the sources date it">
 <li><span class="yr">1922</span><span><span class="what">Born in Mau, Rajasthan; the Deccan Herald says he hailed from Sikar.</span><span class="by">Wikipedia; India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
 <li><span class="yr none">Undated</span><span><span class="what">Studied at Santiniketan under Nandalal Bose.</span><span class="by">DAG</span></span></li>
@@ -291,7 +277,7 @@
 </figcaption>
 <div class="fig-body">
 <ul class="tr" aria-label="Who learnt from whom, as a tree">
-<li class="tr-root"><span class="who">Kripal Singh Shekhawat</span><span class="what">His life is drawn in <a class="kv-figref inline" href="#fig-shekhawat" data-fig-ref></a>.</span>
+<li class="tr-root"><span class="who">Kripal Singh Shekhawat</span>
 <ul>
 <li><span class="who">Young School of Art graduates, kashigars and kumbhars</span><span class="what">Trained in the basics of production at his home workshop.</span><span class="by">India Ceramics Art Foundation</span></li>
 <li><span class="who">Gopal Saini</span><span class="what">Trained with him, then founded Ram Gopal Blue Pottery in 1993; the studio employs 60 artisans. National Award 2009, Shilpguru 2016, 37 years of practice.</span><span class="by">Homo Faber; NIFT documentation</span></li>
@@ -316,7 +302,7 @@
 </ul>
 </li>
 </ul>
-<p class="tr-key"><span><svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><path class="ln" d="M2 1 V7 H26"/></svg>learnt from, as the source says</span><span><svg viewBox="0 0 28 12" aria-hidden="true" focusable="false"><rect class="dl" x="1" y="1" width="26" height="10" rx="2"/></svg>a second teacher, a second account, or a link the source calls inspiration</span></p>
+<p class="tr-key"><span><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><path class="ln" d="M2 1 V7 H26"/></svg>learnt from, as the source says</span><span><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><rect class="dl" x="1" y="1" width="26" height="10" rx="2"/></svg>a second teacher, a second account, or a link the source calls inspiration</span></p>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
@@ -384,7 +370,7 @@
 <rect class="bar-w" x="12" y="58" width="36.5" height="16"/><rect class="rng" x="48.5" y="58" width="14.6" height="16"/>
 <text class="ax" x="12" y="90" text-anchor="middle">0</text><text class="ax" x="158" y="90" text-anchor="middle">200</text><text class="ax" x="304" y="90" text-anchor="middle">400</text>
 </svg>
-<p class="key"><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="rng" width="22" height="12"/></svg>the range the source gives</span><span><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span></p>
+<p class="key"><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="rng" width="22" height="12"/></svg>the range the source gives</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span></p>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
