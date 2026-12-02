@@ -79,4 +79,4 @@ Figure numbers below are round 4's. The stitch passes with every chapter: 448 ci
 
 ## Spend
 
-About 30 minutes of the machine clock (04:34 to 05:20) and about 400,000 tokens.
+About 35 minutes of the machine clock (04:34 to 05:09) and about 400,000 tokens.
