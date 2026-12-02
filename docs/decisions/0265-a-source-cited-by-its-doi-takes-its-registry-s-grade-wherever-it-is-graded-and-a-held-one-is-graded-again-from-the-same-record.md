@@ -20,6 +20,7 @@ source not yet held). It grades by the rubric of [decision 0110](0110-contributo
 | The rubric a registry's kind of work is graded by | [decision 0110](0110-contributor-supplied-sources.md), item 2 |
 | A page's grade by its host | [decision 0139](0139-sources-and-providers-reach-outside-services-once.md), item 11 |
 | A source read through an archive is graded as the work it copies, and held archive copies are graded again (amends items 2 and 5) | [decision 0266](0266-a-source-read-through-an-archive-is-graded-as-the-work-it-copies-not-by-the-archive-s-host.md) |
+| A paper cited without its DOI is graded by the one record its address or its exact title and year names, and held ones are graded again so (amends items 2 and 5) | [decision 0267](0267-a-paper-cited-without-its-doi-is-graded-by-the-one-registry-record-its-address-or-its-exact-title-and-year-names.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

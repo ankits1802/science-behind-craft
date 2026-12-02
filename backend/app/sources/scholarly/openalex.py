@@ -1,20 +1,22 @@
 from __future__ import annotations
 
+from collections.abc import Sequence
 from datetime import datetime
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit, urlunsplit
 
 import httpx
 from pydantic import ValidationError
 
 from app.core.errors import ExternalFailure
 from app.core.key_checks import KeyVerdict, checked_get
-from app.research.evidence import EvidenceItem, SearchQuery, SourceDocument
+from app.research.evidence import EvidenceItem, SearchQuery, SourceDocument, canonical_url
 
 from ..adapter import Clock, HttpSourceAdapter, build_document, checked_k, usable_records, utc_now
 from ..http import SourceHttp
 from ..records import (
     AUTHORS_MAX,
+    MATCH_ROWS,
     UnusableRecord,
     classify,
     clean_text,
@@ -42,6 +44,10 @@ WORK_FIELDS = (
     "id,doi,display_name,publication_date,publication_year,type,authorships,primary_location,best_oa_location"
 )
 DOCUMENT_FIELDS = f"{WORK_FIELDS},abstract_inverted_index"
+LOCATION_FIELDS = f"{WORK_FIELDS},locations"
+LOCATION_FILTER = "locations.landing_page_url"
+FILTER_MARKS = frozenset(",|+")
+WEB_SCHEMES = ("https", "http")
 REFERENCE_ORDER = "cited_by_count:desc"
 CONTAINER_SOURCE_TYPES = frozenset({"journal", "conference", "book series"})
 TYPE_KINDS = {
@@ -106,6 +112,34 @@ class OpenAlexAdapter(HttpSourceAdapter):
         except (UnusableRecord, ValidationError) as unusable:
             raise self._not_found(doi, "no usable work record") from unusable
 
+    async def located(self, urls: Sequence[str]) -> list[EvidenceItem]:
+        asked = _address_forms(urls)
+        if not asked:
+            return []
+        params = self._params | {
+            "filter": f"{LOCATION_FILTER}:{'|'.join(asked)}",
+            "per-page": str(MATCH_ROWS),
+            "select": LOCATION_FIELDS,
+        }
+        response = await self.http.get(f"{OPENALEX_API}/works", params=params, secret_params=self._secret)
+        wanted = {key for key in map(_location_key, urls) if key is not None}
+        records = [
+            record
+            for record in response.json(self.name).get("results") or []
+            if wanted & _record_locations(record)
+        ]
+        return self._usable_items(records, self.clock())
+
+    async def titled(self, title: str, year: int) -> list[EvidenceItem]:
+        params = self._params | {
+            "search": title,
+            "filter": f"publication_year:{year}",
+            "per-page": str(MATCH_ROWS),
+            "select": WORK_FIELDS,
+        }
+        response = await self.http.get(f"{OPENALEX_API}/works", params=params, secret_params=self._secret)
+        return self._usable_items(response.json(self.name).get("results") or [], self.clock())
+
     def lists(self, item: EvidenceItem) -> bool:
         return bool(item.external_ids.get(self.name))
 
@@ -161,6 +195,30 @@ def _container(source: dict[str, Any]) -> str | None:
     if source.get("type") not in CONTAINER_SOURCE_TYPES:
         return None
     return journal_of(source.get("display_name"))
+
+
+def _address_forms(urls: Sequence[str]) -> list[str]:
+    forms = set(urls)
+    for url in urls:
+        parts = urlsplit(canonical_url(url))
+        for scheme in WEB_SCHEMES:
+            for path in (parts.path, parts.path.rstrip("/") + "/"):
+                forms.add(urlunsplit((scheme, parts.netloc, path, parts.query, "")))
+    return sorted(form for form in forms if not FILTER_MARKS & set(form))
+
+
+def _record_locations(record: Any) -> set[str]:
+    locations = [location for location in record.get("locations") or [] if isinstance(location, dict)]
+    addresses = [location.get(key) for location in locations for key in ("landing_page_url", "pdf_url")]
+    keys = {_location_key(address) for address in addresses if isinstance(address, str) and address}
+    return {key for key in keys if key is not None}
+
+
+def _location_key(url: str) -> str | None:
+    try:
+        return canonical_url(urlunsplit((WEB_SCHEMES[0], *urlsplit(url)[1:])))
+    except ValueError:
+        return None
 
 
 def _work_id(value: Any) -> str:

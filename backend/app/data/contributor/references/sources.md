@@ -53,7 +53,10 @@ its Crossref or OpenAlex record earns by these rules, the same grade `search_sou
 other page the grade of its host (C unless it is a government, university, museum or standards site
 KalaVigyan lists). So a paper keeps its registry's grade when you cite it at its DOI address
 (`https://doi.org/<doi>`), or at the open copy `read_source` found for its DOI with that DOI as the
-source's `doi`; cited at its publisher's page without its DOI, it is graded by that host. A Wayback
+source's `doi`; cited at its publisher's or a repository's page without its DOI, it takes its
+registry's grade when OpenAlex lists that page as one of the work's locations, or when exactly one work
+in Crossref or OpenAlex has the page's title, word for word, and its year, and else the host's grade:
+a near title, another year or two works of one title change nothing. A Wayback
 Machine snapshot is graded as the page it copies would be, by that page's DOI or its host. A book or
 journal read through the Internet Archive (`archive.org/details`, `stream` or `download`) is graded
 by the archive's own record of the item: a text whose record names its publisher, or a library's

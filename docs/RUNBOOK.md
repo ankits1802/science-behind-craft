@@ -976,9 +976,12 @@ fixture or the category page (`docs/contracts/category-page.md`).
   `python -m app.scripts.source_grades` reads every held source graded by its host whose DOI is known
   (proposed or found by web search at its DOI address) from Crossref and OpenAlex, and every one read
   through an archive (a Wayback Machine copy by its original's host, an Internet Archive item by its
-  record at `archive.org/metadata`), and prints `{read, changes, written, pagesRefreshed, sources
-  [{id, doi, copy, from, to, foundIn}]}` (`--limit <n>` to read fewer); `--write` stores each grade that
-  differs with a `source.regraded` audit row and refreshes the pages citing it (decisions 0265, 0266).
+  record at `archive.org/metadata`), and every other one by the work OpenAlex lists at its address or
+  the one work of its exact title and year, and prints `{read, changes, doisFound, written,
+  pagesRefreshed, sources [{id, doi, copy, from, to, foundIn, record, matched, storesDoi}]}`
+  (`--limit <n>` to read fewer); `--write` stores each grade that differs, and each DOI found that no
+  other source holds, with a `source.regraded` audit row and refreshes the pages citing it (decisions
+  0265, 0266, 0267).
 - **Generated retrieval questions** (`eval-questions.yml`): by hand only, from main:
   `gh workflow run eval-questions.yml -R cxacraftecosystem-ui/KalaVigyan --ref main` (`-f cap=<USD>`,
   3 by default). It writes a question for each sampled published fact on the box and keeps the set as

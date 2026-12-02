@@ -22,6 +22,7 @@ __all__ = [
     "SEARCH_MAX_K",
     "SEARCH_QUERY_MAX_CHARS",
     "EvidenceItem",
+    "LocationRegistry",
     "OpenAccessLocation",
     "OpenAccessLocator",
     "Quote",
@@ -29,6 +30,7 @@ __all__ = [
     "SearchQuery",
     "SourceAdapter",
     "SourceDocument",
+    "TitleRegistry",
     "WorkRegistry",
     "canonical_url",
     "personal_data_in",
@@ -204,6 +206,20 @@ class WorkRegistry(Protocol):
     name: str
 
     async def work(self, doi: str) -> EvidenceItem: ...
+
+
+@runtime_checkable
+class LocationRegistry(Protocol):
+    name: str
+
+    async def located(self, urls: Sequence[str]) -> list[EvidenceItem]: ...
+
+
+@runtime_checkable
+class TitleRegistry(Protocol):
+    name: str
+
+    async def titled(self, title: str, year: int) -> list[EvidenceItem]: ...
 
 
 @runtime_checkable

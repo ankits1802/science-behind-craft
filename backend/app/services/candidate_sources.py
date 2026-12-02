@@ -13,7 +13,7 @@ from app.core.config import get_settings
 from app.core.db import session_scope
 from app.core.errors import ExternalFailure
 from app.models import Source
-from app.research.archive_copies import archive_identifier
+from app.research.archive_copies import archive_identifier, is_archive_copy
 from app.research.candidate_gates import CitedSource
 from app.research.evidence import SourceDocument, canonical_url
 from app.research.fetcher import FetchedPage, Fetcher, FetchRefused, FetchRequest
@@ -28,13 +28,16 @@ from .scholarly_keys import scholarly_keys
 from .supplied_sources_gate import supplied_read
 from .web_fetches import web_fetch_recorder
 from .work_grades import (
+    CitedWork,
     DoiRegistries,
     cited_doi,
     doi_registries,
     item_grade,
     keyed_by,
+    matched_work,
     registry_work,
     with_grade,
+    with_match,
     with_work,
 )
 
@@ -122,6 +125,7 @@ async def read_source(
     document = supplied.document if supplied else _document(proposed, fetched.page) if fetched.page else None
     if document is not None and not supplied:
         document = await _graded(document, stored, doi, registries, proposed.url)
+        stored = stored or await _held_work(session, document, doi)
     unread = None if document is not None else (fetched.unread or NO_TEXT)
     cited = CitedSource(
         url=proposed.url,
@@ -183,11 +187,28 @@ async def _graded(
 ) -> SourceDocument:
     if doi is not None:
         return await _by_doi(document, stored, doi, registries)
-    identifier = archive_identifier(cited) or archive_identifier(document.item.url)
-    if stored is not None or identifier is None:
+    if stored is not None:
         return document
-    grade = await item_grade(registries, identifier)
-    return document if grade is None else with_grade(document, grade)
+    identifier = archive_identifier(cited) or archive_identifier(document.item.url)
+    if identifier is not None:
+        grade = await item_grade(registries, identifier)
+        return document if grade is None else with_grade(document, grade)
+    if is_archive_copy(cited) or is_archive_copy(document.item.url):
+        return document
+    match = await matched_work(registries, _cited_work(document, cited))
+    return document if match is None else with_match(document, match)
+
+
+def _cited_work(document: SourceDocument, cited: str) -> CitedWork:
+    item = document.item
+    year = int(item.published[:4]) if item.published else None
+    return CitedWork(tuple(dict.fromkeys((cited, item.url))), item.title, year)
+
+
+async def _held_work(session: AsyncSession, document: SourceDocument, doi: str | None) -> Source | None:
+    if doi is not None or document.item.doi is None:
+        return None
+    return await _stored_by_doi(session, document.item.doi)
 
 
 async def _by_doi(

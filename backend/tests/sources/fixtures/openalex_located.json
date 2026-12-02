@@ -1,0 +1,116 @@
+{
+ "meta": {
+  "count": 1,
+  "page": 1,
+  "per_page": 10
+ },
+ "results": [
+  {
+   "id": "https://openalex.org/W4383878936",
+   "doi": "https://doi.org/10.1186/s12995-023-00379-1",
+   "display_name": "Challenges and opportunities for silicosis prevention and control: need for a national health program on silicosis in India",
+   "publication_date": "2023-07-11",
+   "publication_year": 2023,
+   "type": "review",
+   "authorships": [
+    {
+     "author": {
+      "display_name": "Mihir Prafulbhai Rupani"
+     }
+    }
+   ],
+   "primary_location": {
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1186/s12995-023-00379-1",
+    "pdf_url": "https://occup-med.biomedcentral.com/counter/pdf/10.1186/s12995-023-00379-1",
+    "source": {
+     "id": "https://openalex.org/S61677374",
+     "display_name": "Journal of Occupational Medicine and Toxicology",
+     "issn_l": "1745-6673",
+     "is_oa": true,
+     "host_organization_name": "BioMed Central",
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "version": "publishedVersion"
+   },
+   "best_oa_location": {
+    "is_oa": true,
+    "landing_page_url": "https://doi.org/10.1186/s12995-023-00379-1",
+    "pdf_url": "https://occup-med.biomedcentral.com/counter/pdf/10.1186/s12995-023-00379-1",
+    "source": {
+     "id": "https://openalex.org/S61677374",
+     "display_name": "Journal of Occupational Medicine and Toxicology",
+     "issn_l": "1745-6673",
+     "is_oa": true,
+     "host_organization_name": "BioMed Central",
+     "type": "journal"
+    },
+    "license": "cc-by",
+    "version": "publishedVersion"
+   },
+   "locations": [
+    {
+     "is_oa": true,
+     "landing_page_url": "https://doi.org/10.1186/s12995-023-00379-1",
+     "pdf_url": "https://occup-med.biomedcentral.com/counter/pdf/10.1186/s12995-023-00379-1",
+     "source": {
+      "id": "https://openalex.org/S61677374",
+      "display_name": "Journal of Occupational Medicine and Toxicology",
+      "issn_l": "1745-6673",
+      "is_oa": true,
+      "host_organization_name": "BioMed Central",
+      "type": "journal"
+     },
+     "license": "cc-by",
+     "version": "publishedVersion"
+    },
+    {
+     "is_oa": true,
+     "landing_page_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/10337186",
+     "pdf_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10337186/pdf/12995_2023_Article_379.pdf",
+     "source": {
+      "id": "https://openalex.org/S2764455111",
+      "display_name": "PubMed Central",
+      "issn_l": null,
+      "is_oa": true,
+      "host_organization_name": "National Institutes of Health",
+      "type": "repository"
+     },
+     "license": "cc-by",
+     "version": "publishedVersion"
+    },
+    {
+     "is_oa": false,
+     "landing_page_url": "https://pubmed.ncbi.nlm.nih.gov/37434229",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306525036",
+      "display_name": "PubMed",
+      "issn_l": null,
+      "is_oa": false,
+      "host_organization_name": "National Institutes of Health",
+      "type": "repository"
+     },
+     "license": null,
+     "version": "publishedVersion"
+    },
+    {
+     "is_oa": false,
+     "landing_page_url": "https://doaj.org/article/4298036b4621406db3ff5fd848d3a6b0",
+     "pdf_url": null,
+     "source": {
+      "id": "https://openalex.org/S4306401280",
+      "display_name": "DOAJ (DOAJ: Directory of Open Access Journals)",
+      "issn_l": null,
+      "is_oa": false,
+      "host_organization_name": null,
+      "type": "repository"
+     },
+     "license": null,
+     "version": "submittedVersion"
+    }
+   ]
+  }
+ ]
+}

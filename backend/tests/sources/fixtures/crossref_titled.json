@@ -1,0 +1,140 @@
+{
+ "status": "ok",
+ "message-type": "work-list",
+ "message": {
+  "total-results": 45201,
+  "items": [
+   {
+    "DOI": "10.1186/s12995-023-00379-1",
+    "title": [
+     "Challenges and opportunities for silicosis prevention and control: need for a national health program on silicosis in India"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       7,
+       11
+      ]
+     ]
+    },
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC",
+    "author": [
+     {
+      "given": "Mihir P.",
+      "family": "Rupani"
+     }
+    ],
+    "container-title": [
+     "Journal of Occupational Medicine and Toxicology"
+    ],
+    "license": [
+     {
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+     }
+    ]
+   },
+   {
+    "DOI": "10.1038/s41598-023-30012-4",
+    "title": [
+     "A mixed-methods study on impact of silicosis on tuberculosis treatment outcomes and need for TB-silicosis collaborative activities in India"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       2,
+       16
+      ]
+     ]
+    },
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC",
+    "author": [
+     {
+      "given": "Mihir P.",
+      "family": "Rupani"
+     }
+    ],
+    "container-title": [
+     "Scientific Reports"
+    ],
+    "license": [
+     {
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+     }
+    ]
+   },
+   {
+    "DOI": "10.1186/s13690-023-01189-x",
+    "title": [
+     "Silicosis as a predictor of tuberculosis mortality and treatment failure and need for incorporation in differentiated TB care models in India"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       9,
+       26
+      ]
+     ]
+    },
+    "type": "journal-article",
+    "publisher": "Springer Science and Business Media LLC",
+    "author": [
+     {
+      "given": "Mihir P.",
+      "family": "Rupani"
+     }
+    ],
+    "container-title": [
+     "Archives of Public Health"
+    ],
+    "license": [
+     {
+      "URL": "https://creativecommons.org/licenses/by/4.0"
+     }
+    ]
+   },
+   {
+    "DOI": "10.1016/j.ijtb.2023.05.003",
+    "title": [
+     "Elimination of tuberculosis requires prior control of silicosis including sub-radiological silicosis"
+    ],
+    "issued": {
+     "date-parts": [
+      [
+       2023,
+       7
+      ]
+     ]
+    },
+    "type": "journal-article",
+    "publisher": "Elsevier BV",
+    "author": [
+     {
+      "given": "Dharmendra",
+      "family": "Singh"
+     },
+     {
+      "given": "Bidisa",
+      "family": "Sarkar"
+     },
+     {
+      "given": "Kamalesh",
+      "family": "Sarkar"
+     }
+    ],
+    "container-title": [
+     "Indian Journal of Tuberculosis"
+    ],
+    "license": [
+     {
+      "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+     }
+    ]
+   }
+  ]
+ }
+}

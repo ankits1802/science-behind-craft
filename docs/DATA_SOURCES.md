@@ -174,8 +174,8 @@ work by DOI or the service's record URL; what is kept of what it reads is below 
 
 | Adapter | Service | Terms that bind us |
 |---|---|---|
-| `openalex` | OpenAlex works API: search, a work's abstract, and in Expert research a read work's reference list (`cited_by`, decision 0181) | Metadata CC0; daily allowance per key or per IP |
-| `crossref` | Crossref REST API, polite pool (`mailto`) | Metadata free to reuse; abstracts remain the publishers' |
+| `openalex` | OpenAlex works API: search, a work's abstract, in Expert research a read work's reference list (`cited_by`, decision 0181), and the work listed at a cited address or of a cited title and year, to grade a source with no DOI (decision 0267) | Metadata CC0; daily allowance per key or per IP |
+| `crossref` | Crossref REST API, polite pool (`mailto`): search, a DOI's record, and the work of a cited title and year, to grade a source with no DOI (decision 0267) | Metadata free to reuse; abstracts remain the publishers' |
 | `semantic_scholar` | Semantic Scholar Academic Graph | API licence; publishers may elide abstracts |
 | `core` | CORE API v3 | Key required; full texts keep their own licences |
 | `europe_pmc` | Europe PMC REST: search, and `fullTextXML` for a record that is open access and in Europe PMC | Per-article licence (the `license` field); the full text keeps it |

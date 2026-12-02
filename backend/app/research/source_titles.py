@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from html import unescape
 
 __all__ = [
@@ -11,6 +12,7 @@ __all__ = [
     "junk_title",
     "misread_title",
     "title_text",
+    "title_words",
     "usable_title",
 ]
 
@@ -24,6 +26,7 @@ TAG = re.compile(r"</?[A-Za-z][^<>]*>")
 ENTITY = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9A-Fa-f]+);")
 FOOTNOTE_MARK = re.compile(r"\[(?:\d{1,3}|[a-z]|(?:note|nb) \d{1,3}|[a-z][a-z ]*(?:needed|\?))\](?!\w)")
 LETTER_WORD = re.compile(r"[^\W\d_]{2,}")
+TITLE_WORD = re.compile(r"[^\W_]+")
 
 
 def title_text(value: str | None) -> str | None:
@@ -31,6 +34,10 @@ def title_text(value: str | None) -> str | None:
         return None
     text = FOOTNOTE_MARK.sub("", TAG.sub("", unescape(value)))
     return " ".join(text.split()) or None
+
+
+def title_words(title: str) -> tuple[str, ...]:
+    return tuple(word.casefold() for word in TITLE_WORD.findall(unicodedata.normalize("NFKC", title)))
 
 
 def file_title(title: str) -> bool:

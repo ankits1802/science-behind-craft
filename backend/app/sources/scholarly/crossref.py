@@ -12,6 +12,7 @@ from ..adapter import Clock, HttpSourceAdapter, build_document, utc_now
 from ..http import SourceHttp
 from ..records import (
     AUTHORS_MAX,
+    MATCH_ROWS,
     UnusableRecord,
     classify,
     clean_text,
@@ -92,6 +93,17 @@ class CrossrefAdapter(HttpSourceAdapter):
 
     async def container_title(self, doi: str) -> str | None:
         return journal_of((await self._work(doi)).get("container-title"))
+
+    async def titled(self, title: str, year: int) -> list[EvidenceItem]:
+        params = self._polite | {
+            "query.bibliographic": title,
+            "filter": f"from-pub-date:{year},until-pub-date:{year}",
+            "rows": str(MATCH_ROWS),
+            "select": WORK_FIELDS,
+        }
+        response = await self.http.get(f"{CROSSREF_API}/works", params=params)
+        records = (response.json(self.name).get("message") or {}).get("items") or []
+        return self._usable_items(records, self.clock())
 
     async def work(self, doi: str) -> EvidenceItem:
         record = await self._work(doi)
