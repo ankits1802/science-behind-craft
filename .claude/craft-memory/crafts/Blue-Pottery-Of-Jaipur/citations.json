@@ -1356,6 +1356,11 @@
           "sourceId": "6204d74d-3c54-5ac7-9661-d1d664a19e73",
           "quote": "The occupations, which expose workers to silica dust, include sandstone quarry, agate industry, slate pencil cutting industry, ceramic and pottery industry, and many more.",
           "locator": "Introduction, paragraph 14"
+        },
+        {
+          "sourceId": "36c8328b-d50c-56b8-a958-817bad75aeba",
+          "quote": "The occupations, which expose workers to silica dust, include sandstone quarry, agate industry, slate pencil cutting industry, ceramic and pottery industry",
+          "locator": "Introduction"
         }
       ]
     },
@@ -3523,6 +3528,23 @@
         }
       ]
     },
+    "16f3a493-7214-44e0-b054-7e5b1d02a446": {
+      "text": "Adding water lowers a clay's yield point and raises its extensibility, and each clay reaches its maximum workability at a certain water content.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "Each clay will reach its maximum workability with a certain water content.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The yield point can be decreased by adding water; at the same time the extensibility will be increased.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        }
+      ]
+    },
     "2c4c7b06-41e0-4fef-a797-4b9263e6349c": {
       "text": "All the black decorations on the Ilkhanid tiles studied contained iron and chromium but no manganese, indicating black iron-chromium pigments alone.",
       "field": "CHEMISTRY",
@@ -3643,6 +3665,11 @@
           "sourceId": "5c460b77-007e-53f6-a6ca-ca8a7ec16cda",
           "quote": "Co3O4 adopts the normal spinel structure, with Co2+ ions in tetrahedral interstices and Co3+ ions in the octahedral interstices of the cubic close-packed lattice of oxide anions.",
           "locator": "paragraph 32"
+        },
+        {
+          "sourceId": "94759bfb-dc89-5f7f-9d05-b1021640538f",
+          "quote": "Co3O4 crystallizes in a normal spinel structure where Co2+ ions occupy tetrahedral sites and Co3+ ions occupy octahedral sites within the cubic lattice.",
+          "locator": "paragraph 48"
         }
       ]
     },
@@ -4009,6 +4036,23 @@
           "sourceId": "5ed5a22c-7350-53b3-8353-7e5fdf69a153",
           "quote": "Instead, red lead is used to color glass and ceramic glazes.",
           "locator": "Description, paragraph 3"
+        }
+      ]
+    },
+    "b47451a8-fb88-4f5a-a1df-afa93ebef7e3": {
+      "text": "Shepard tests the lubricating water film between clay's minute plates with two plates of wet glass pressed tightly together: they slide across one another, although considerable force is needed to pull them apart.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The water film acts as a lubricant allowing the minute plates to glide over one another. This effect can be tested by pressing two plates of wet glass tightly together.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "They will slide across one another although considerable force is required to pull them apart.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
         }
       ]
     },
@@ -4545,6 +4589,28 @@
           "sourceId": "b2428fe2-3d0b-5713-b6c5-89e3249d4be5",
           "quote": "train the artisans to turn out utility items like crockery and tableware that are finding increasing acceptance in the domestic and foreign market",
           "locator": "para 1"
+        }
+      ]
+    },
+    "39292006-db78-416a-a638-3356d07d9937": {
+      "text": "As clay particles get finer, both the attractive forces between them and the surface area lubricated by water increase, yet clay minerals of an identical size range still differ greatly in plasticity, which explains the great difference between kaolin and bentonite.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "This fact explains the great difference in plasticity between kaolin and bentonite.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "These forces and the surface area subject to lubrication are both increased as particle size is reduced.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "But the clay minerals themselves vary greatly in plasticity even when their size range is identical",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
         }
       ]
     },
@@ -11215,6 +11281,25 @@
       "url": "https://en.wikipedia.org/wiki/Cobalt(II,III)_oxide",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "94759bfb-dc89-5f7f-9d05-b1021640538f": {
+      "title": "A Comprehensive Overview of Co3O4 Nanoparticles: Solution Combustion Synthesis and Potential Applications",
+      "authors": [
+        "Togzhan T Mashan",
+        "Muhammad Hashami",
+        "Nurgul S Bergeneva",
+        "Nurgul N Nurmukhanbetova",
+        "Aigul S Beisebayeva",
+        "Meruyert Nazhipkyzy",
+        "Gulnar U Mamatova",
+        "Aigerim G Zhaxybayeva"
+      ],
+      "publisher": "Nanomaterials",
+      "year": 2025,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12196281/",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "131a4ead-aa06-5137-93d2-37cc84a138f0": {
