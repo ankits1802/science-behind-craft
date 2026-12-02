@@ -7,12 +7,18 @@ on:
       - "frontend/public/monographs/**"
       - ".claude/craft-memory/**"
       - ".github/workflows/craft-page.yml"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: The craft's KalaVigyan slug, rendered from the branch the run is started on
+        required: true
+        type: string
 
 permissions:
   contents: read
 
 concurrency:
-  group: craft-page-${{ github.event.pull_request.number }}
+  group: craft-page-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -59,7 +65,7 @@ jobs:
 
   screens:
     name: Craft page screens for its review
-    if: startsWith(github.head_ref, 'craft/')
+    if: startsWith(github.head_ref, 'craft/') || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-26.04
     timeout-minutes: 60
     steps:
@@ -87,9 +93,10 @@ jobs:
       - name: Render the page, Kutch Ajrakh and the best live page for the reviewer
         env:
           HEAD_REF: ${{ github.head_ref }}
+          SLUG: ${{ inputs.slug }}
         run: |
           set +e
-          node .claude/craft-memory/runner/review.mjs "${HEAD_REF#craft/}" --out "$RUNNER_TEMP/review"
+          node .claude/craft-memory/runner/review.mjs "${SLUG:-${HEAD_REF#craft/}}" --out "$RUNNER_TEMP/review"
           rendered=$?
           set -e
           if [ "$rendered" -gt 1 ]; then exit "$rendered"; fi
@@ -118,7 +125,7 @@ jobs:
 
   bar:
     name: Kutch Ajrakh against the gates
-    if: ${{ !startsWith(github.head_ref, 'craft/') }}
+    if: ${{ github.event_name == 'pull_request' && !startsWith(github.head_ref, 'craft/') }}
     runs-on: ubuntu-26.04
     timeout-minutes: 45
     steps:
