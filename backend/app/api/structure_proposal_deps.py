@@ -10,7 +10,7 @@ from app.providers.embedding import router_embedder
 from app.providers.router import Principal
 from app.research.review_queue import STRUCTURE, QueueDecision
 from app.research.structure_proposals import StructureProposal, StructureProposalResult
-from app.services.candidate_sources import proposal_fetcher
+from app.services.candidate_sources import proposal_fetcher, proposal_registries
 from app.services.review_queue_refresh import refresh_after_decision
 from app.services.structure_proposals import propose_structure
 from app.services.written_vectors import embed_now
@@ -25,10 +25,15 @@ def site_origin() -> str:
 async def structure_proposed(
     session: AsyncSession, proposal: StructureProposal, user: User, *, origin: str, site: str
 ) -> StructureProposalResult:
-    async with proposal_fetcher() as fetcher:
+    async with proposal_fetcher() as fetcher, proposal_registries(session) as registries:
         try:
             result = await propose_structure(
-                session, user, proposal, context=(origin, fetcher, site), now=datetime.now(UTC)
+                session,
+                user,
+                proposal,
+                context=(origin, fetcher, site),
+                registries=registries,
+                now=datetime.now(UTC),
             )
         except Exception:
             await session.rollback()

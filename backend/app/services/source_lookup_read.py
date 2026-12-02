@@ -69,15 +69,14 @@ async def read_page(
     *,
     reader_id: uuid.UUID | None = None,
 ) -> ReadSource:
+    named = {"url": address.url, "title": address.url, "licence": address.licence, "doi": address.doi}
     if quotes:
-        proposed = ProposedSource(
-            url=address.url, title=address.url, licence=address.licence, quotes=list(quotes)
-        )
+        proposed = ProposedSource(**named, quotes=list(quotes))
     else:
-        proposed = ProposedSource.model_construct(
-            url=address.url, title=address.url, licence=address.licence, quotes=[]
-        )
-    return await read_source(session, sources.fetcher, proposed, proposer_id=reader_id)
+        proposed = ProposedSource.model_construct(**named, quotes=[])
+    return await read_source(
+        session, sources.fetcher, proposed, registries=sources.doi_registries(), proposer_id=reader_id
+    )
 
 
 def gate_lines(read: ReadSource) -> list[str]:

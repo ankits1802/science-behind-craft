@@ -288,7 +288,10 @@ job) share one pace per service. `ScholarlyPacing()` alone keeps a memory store,
 Search hits carry no quotes; `fetch` returns the text quotes are taken from. A record with no
 text to return is `not_found`. Trust: journal articles, books and chapters `A`; preprints,
 repository copies, datasets, theses and reports `B`; anything else `C`. `freshnessDays` keeps
-dated items whose latest possible day is on or after the cutoff.
+dated items whose latest possible day is on or after the cutoff. Crossref and OpenAlex also say what a
+DOI is (`research/evidence.WorkRegistry`): `work(doi)` reads `/works/{doi}` or `/works/doi:{doi}` and
+returns the record as a search hit, graded the same way, or `not_found`; the gates grade a DOI by it
+before its page's host (`services/work_grades`, decision 0265).
 
 ### Reference adapters (`app/sources/reference/`, decision 0006)
 
@@ -349,7 +352,8 @@ the four T3 reference adapters; none needs a key.
   dropped; a URL that would make an id longer than `EVIDENCE_ID_MAX_CHARS` (500) is left out,
   since the id is the URL `fetch` reads.
 - A hit, and a page by its final URL, takes the trust of the longest domain of the reviewed list
-  `research/web_trust.json` it ends in: `A` for records, standards bodies and peer-reviewed
+  `research/web_trust.json` it ends in (a proposal's or `read_source`'s page whose DOI a registry
+  holds takes the registry's grade instead, decision 0265): `A` for records, standards bodies and peer-reviewed
   journals (`ipindia.gov.in`, `bis.gov.in`, `iso.org`, `nopr.niscpr.res.in`), `B` for the
   government, academic and research zones (`gov.in`, `nic.in`, `gov`, `ac.in`, `edu.in`, `edu`,
   `ac.uk`, `res.in`) and named museums and institutions; any other page `C` (decision 0139). SearXNG maps `freshnessDays` to the

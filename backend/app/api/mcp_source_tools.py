@@ -12,7 +12,7 @@ from app.core.roles import Capability, can
 from app.models import User
 from app.research.review_switch import AGENT
 from app.research.source_proposals import ADDED, SourceProposal, SourceProposalReply
-from app.services.candidate_sources import proposal_fetcher
+from app.services.candidate_sources import proposal_fetcher, proposal_registries
 from app.services.claim_pages import refresh_claim_pages
 from app.services.source_proposals import SourceAsk, propose_source
 
@@ -41,8 +41,8 @@ CHECKS_UNAVAILABLE = (
 class ProposeSource(SnakeBodyArguments):
     proposal: SourceProposal = Field(
         description=(
-            "claim_id (the fact), sources [{url, title, licence, quotes [{text, locator}]}] and the task_key it "
-            "is for"
+            "claim_id (the fact), sources [{url, title, licence, doi, quotes [{text, locator}]}] and the task_key "
+            "it is for"
         )
     )
 
@@ -54,9 +54,16 @@ class SourceToolReply(SourceProposalReply):
 async def source_proposed(
     session: AsyncSession, proposal: SourceProposal, user: User, *, origin: str, site: str
 ) -> SourceProposalReply:
-    async with proposal_fetcher() as fetcher:
+    async with proposal_fetcher() as fetcher, proposal_registries(session) as registries:
         try:
-            ask = SourceAsk(proposer=user, origin=origin, fetcher=fetcher, site=site, now=datetime.now(UTC))
+            ask = SourceAsk(
+                proposer=user,
+                origin=origin,
+                fetcher=fetcher,
+                registries=registries,
+                site=site,
+                now=datetime.now(UTC),
+            )
             reply = await propose_source(session, proposal, ask)
         except Exception:
             await session.rollback()

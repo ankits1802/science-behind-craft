@@ -20,6 +20,7 @@ from app.services.curation_approvals import BEHIND_FILE
 from app.services.curation_import import BEHIND, IMPORTED, import_dossier, import_path
 from app.services.dossier_export import export_dossier
 from app.services.structure_proposals import propose_structure
+from app.services.work_grades import DoiRegistries
 
 from ..curation.import_support import AJRAKH, checked
 from ..knowledge_writes.fakes import FakeFetcher
@@ -155,7 +156,12 @@ async def _approved(
     )
     fetcher = FakeFetcher({PAGE_URL: fetched()})
     result = await propose_structure(
-        session, researcher, body, context=("CONTRIBUTION", fetcher, SITE), now=NOW
+        session,
+        researcher,
+        body,
+        context=("CONTRIBUTION", fetcher, SITE),
+        registries=DoiRegistries(),
+        now=NOW,
     )
     assert result.status == "PENDING"
     ref = decisions.ItemRef(STRUCTURE, result.proposal_id)
