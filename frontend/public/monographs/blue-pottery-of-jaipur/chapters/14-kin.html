@@ -1,7 +1,31 @@
 <section class="kv-ch" id="kin" data-label="Kin crafts" data-rail="Kin crafts" aria-labelledby="kin-h">
 <style>
-#kin .kin-links { margin-top: 14px; font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
-#kin .kin-links a { color: var(--indigo); text-underline-offset: 3px; }
+#kin .kin-more { border-top: 1px solid var(--ink-1); padding-top: var(--space-4); }
+#kin .kin-cards { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+#kin .kin-card { display: grid; align-content: start; gap: 6px; padding: var(--space-4); background: var(--raised); border: 1px solid var(--rule-strong); border-radius: var(--radius-card); }
+#kin .kin-sw { width: 64px; height: 40px; margin-bottom: 4px; }
+#kin .kin-mat { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#kin .kin-nb { fill: var(--dye-nizamabad-black); }
+#kin .kin-ag { fill: none; stroke: var(--dye-nizamabad-silver); stroke-width: 2; stroke-linecap: round; }
+#kin .kin-qw { fill: var(--dye-quartz-white); stroke: var(--ink-3); stroke-width: 0.5; }
+#kin .kin-co { fill: none; stroke: var(--dye-cobalt); stroke-width: 3; stroke-linecap: round; }
+#kin .kin-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kin-n { font: 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
+#kin .kin-n a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#kin .kin-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#kin .kin-s, #kin .ss-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kin-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#kin .kin-key svg { flex: none; }
+#kin .kin-more > .t-h3 + .kin-cards { margin-top: var(--space-3); }
+#kin #kin-same { margin-top: var(--space-7); }
+#kin .kin-d { margin-top: var(--space-2); max-width: 66ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#kin .ss-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--ink-1); }
+#kin .ss-list > li { display: grid; gap: 4px 18px; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+#kin .ss-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#kin .ss-here { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#kin .ss-s b { font-weight: 600; }
+@media (min-width: 768px) { #kin .kin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kin .kin-two { grid-column: 1 / -1; } #kin .ss-list > li { grid-template-columns: 11rem minmax(0, 1fr); } #kin .ss-here { grid-column: 1; grid-row: 2; } #kin .ss-s { grid-column: 2; grid-row: 1 / span 2; } }
+@media (min-width: 1200px) { #kin .kin-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } #kin .kin-two { grid-column: auto; } }
 #kin .pairs { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--ink-1); }
 #kin .pair { display: grid; gap: 6px 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
 #kin .pair .ph { font: 600 var(--text-label)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
@@ -61,7 +85,6 @@
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="kin-h">Blue painted on quartz at Jaipur, black smoked into clay at Nizamabad</h2>
 <p class="t-lede"><span class="s" data-src="d4266f7a">Nizamabad black pottery is a special kind of clay ware with a dark lustrous body.</span> <span class="s" data-src="64f0cdce">Folkartopedia notes that its black tint comes not from artificial colours or paint but from a number of steps the potter takes.</span></p>
-<p class="kin-links">The kin crafts’ own pages: <a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a> · <a href="/crafts/Khurja-Pottery">Khurja Pottery</a> · <a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a> · <a href="/crafts/Pokaran-Pottery">Pokaran Pottery</a></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
@@ -216,13 +239,6 @@
 </div>
 
 <div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="058d7bce">Elets eGov credits RUDA’s efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer’s hand block prints and Pokaran pottery.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
-
-<div class="spread">
 <figure class="kv-fig wide" id="fig-centres" data-facts="7ab95b71 3857a0d3 71341e8b 3da710ec 9e9a6286 ded33f4d 431c9719 75a15eb0 04e3409d 7e879c68 3088930e 943280a2 58828d4d" aria-labelledby="fig-centres-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
@@ -266,7 +282,6 @@
 <div class="ce-side">
 <p class="ce-h">Made like Jaipur’s today</p>
 <ul class="ce-today">
-<li><p class="ce-n">Khurja</p><p class="ce-t"><span class="s" data-src="58828d4d">Bulandshahr’s district administration, describing its district in Uttar Pradesh, lists kitchenware work in Khurja and says Khurja is recognised for ceramic work.</span></p></li>
 <li><p class="ce-n">Chinhat</p><p class="ce-t"><span class="s" data-src="3088930e">Impart says workshops making wares similar to Jaipur’s blue glaze pottery have cropped up elsewhere, such as Chinhat near Lucknow.</span></p></li>
 </ul>
 </div>
@@ -290,6 +305,29 @@
 </tbody></table></div></details>
 </div>
 </figure>
+</div>
+
+
+<div class="spread">
+<div class="wide kin-more">
+<h3 class="t-h3" id="kin-pages">The kin crafts’ own pages</h3>
+<ul class="kin-cards">
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="63" height="39"/><rect class="kin-nb" x="4" y="4" width="56" height="32"/><path class="kin-ag" d="M10 20 Q20 10 32 20 T54 20"/></svg><p class="kin-k">Shares the kiln, and ends black</p><p class="kin-n"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a></p><p class="kin-s"><span class="s" data-src="f12eb825">The pottery features a shiny black surface with engraved silver patterns.</span></p></li>
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="63" height="39"/><rect class="kin-qw" x="4" y="4" width="56" height="32"/><path class="kin-co" d="M10 28 C18 12 26 12 32 20 S46 28 54 12"/></svg><p class="kin-k">Shares the road, and the market</p><p class="kin-n"><a href="/crafts/Khurja-Pottery">Khurja Pottery</a></p><p class="kin-s"><span class="s" data-src="58828d4d">Bulandshahr’s district administration, describing its district in Uttar Pradesh, lists kitchenware work in Khurja and says Khurja is recognised for ceramic work.</span></p></li>
+<li class="kin-card kin-two"><p class="kin-k">Share the GI drive</p><p class="kin-n"><a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a> · <a href="/crafts/Pokaran-Pottery">Pokaran Pottery</a></p><p class="kin-s"><span class="s" data-src="058d7bce">Elets eGov credits RUDA’s efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer’s hand block prints and Pokaran pottery.</span></p></li>
+</ul>
+<p class="kin-key"><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-nb" x="2" y="2" width="18" height="8"/></svg>Nizamabad’s smoked black, with its silver inlay <svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-qw" x="2" y="2" width="18" height="8"/></svg>Jaipur’s white body with its cobalt, the ware Khurja is tied to</p>
+<h3 class="t-h3" id="kin-same">The same science, in Nizamabad’s monograph</h3>
+<p class="kin-d">Six things this page’s sentences name that Nizamabad Black Pottery’s cited sentences name too. Each gives Nizamabad’s sentence, and the figure here that draws Jaipur’s side.</p>
+<ol class="ss-list">
+<li><p class="ss-h">Quartz</p><p class="ss-here">Here: the body, ground quartz, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="bcd07913">Handmade in India, as quoted in Ceramics Technical, says Nizamabad’s thrown pots are dried and smoothed with ghont, a <b>quartz</b> river stone.</span></p></li>
+<li><p class="ss-h">Glass</p><p class="ss-here">Here: glass in the dough, <a class="kv-figref inline" href="#fig-dough-not-clay" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="fb2d41a3">In the account given to Ceramics Technical, Nizamabad’s inlay is a mixture of <b>glass</b>, zinc and mercury, filled by hand and rubbed in with the nail.</span></p></li>
+<li><p class="ss-h">Zinc</p><p class="ss-here">Here: zinc oxide in the glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="2f9e0e27">In the account given to Ceramics Technical, the <b>zinc</b> settles in the thin openings and the etchings do not lose their shine with time.</span></p></li>
+<li><p class="ss-h">An oxide made in the fire</p><p class="ss-here">Here: oxides that take their colour in the fire, <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="b88239b9">The GI journal says Nizamabad’s dried pottery, polished with vegetable matter, creates a black <b>oxide</b> when fired, which gives its glowing black surface.</span></p></li>
+<li><p class="ss-h">The bhatti</p><p class="ss-here">Here: the domed kiln, <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="abb5d206">Cow dung fuels Nizamabad’s firing, and in one account the oven, or <b>bhatti</b>, is fully covered with cow dung cakes.</span></p></li>
+<li><p class="ss-h">The surahi</p><p class="ss-here">Here: among the School of Art’s revived forms, beside <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="979c8fb3">The GI journal’s statement of uniqueness says <b>surahis</b>, a special kind of water pot, are among the well admired pots of Nizamabad.</span></p></li>
+</ol>
+</div>
 </div>
 
 </div>

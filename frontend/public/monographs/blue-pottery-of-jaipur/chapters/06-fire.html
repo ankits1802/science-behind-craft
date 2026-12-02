@@ -4,13 +4,15 @@
 #fire .inf-tag { font: 500 var(--text-caption)/1 var(--font-ui); color: var(--turmeric-text); white-space: nowrap; }
 #pic-sanganer-kiln { max-width: 360px; }
 #fig-one-firing svg { display: block; max-width: 460px; margin-inline: auto; }
+#fig-one-firing svg.of-wide { display: none; max-width: none; }
+@media (min-width: 1200px) { #fig-one-firing svg.of-wide { display: block; } #fig-one-firing svg.of-narrow { display: none; } }
 #fig-one-firing .tk { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-one-firing .perf { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
 #fig-one-firing .ob { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-one-firing .wt { fill: var(--dye-quartz-white); stroke: var(--ink-1); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-one-firing .glz { fill: url(#fig-one-firing-glaze); stroke: none; }
 #fig-one-firing .gd { fill: var(--ink-3); }
-#fig-one-firing .raw { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+#fig-one-firing .raw { fill: none; stroke: var(--dye-cobalt-oxide-black); stroke-width: 2.4; vector-effect: non-scaling-stroke; }
 #fig-one-firing .co-s { fill: none; stroke: var(--dye-cobalt); stroke-width: 2.4; vector-effect: non-scaling-stroke; }
 #fig-one-firing .fl { fill: none; stroke: var(--ink-1); stroke-width: 1.3; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
 #fig-one-firing .arw { fill: none; stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
@@ -135,14 +137,14 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-one-firing" data-facts="a7d96aab 4a9e1f93 9f669c93 ab3382a7" aria-labelledby="fig-one-firing-t">
+<figure class="kv-fig wide" id="fig-one-firing" data-facts="a7d96aab 4a9e1f93 9f669c93 ab3382a7 399af8a9" aria-labelledby="fig-one-firing-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-one-firing-t">Clay pottery is fired twice; blue pottery goes into the kiln once</h3>
 <p class="chart-dek"><span class="s" data-src="a7d96aab">Blue pottery needs one firing for baking and glazing together, where clay pottery needs two.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 260" data-fit role="img" aria-labelledby="fig-one-firing-st fig-one-firing-sd"><title id="fig-one-firing-st">Two kiln tickets, two firings against one</title><desc id="fig-one-firing-sd">The first ticket, clay pottery: a shaped pot, a first firing, the baked pot, a second firing, the glazed pot. The second ticket, blue pottery: a white piece already painted and glazed, one firing that bakes and glazes at once, and the fired piece, its band cobalt blue. Before firing the painted band is dashed, because the sources give no colour for the unfired paste.</desc>
+<svg class="of-narrow" viewBox="0 0 328 260" data-fit role="img" aria-labelledby="fig-one-firing-st fig-one-firing-sd"><title id="fig-one-firing-st">Two kiln tickets, two firings against one</title><desc id="fig-one-firing-sd">The first ticket, clay pottery: a shaped pot, a first firing, the baked pot, a second firing, the glazed pot. The second ticket, blue pottery: a white piece already painted and glazed, one firing that bakes and glazes at once, and the fired piece, its band cobalt blue. Before firing the painted band is black, because cobalt tetraoxide is a black solid.</desc>
 <defs>
 <pattern id="fig-one-firing-glaze" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="gd" cx="1.5" cy="1.5" r="0.7"/><circle class="gd" cx="4" cy="3.8" r="0.6"/></pattern>
 <marker id="fig-one-firing-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0 0 L8 4 L0 8 Z"/></marker>
@@ -179,7 +181,44 @@
 <text class="lab" x="64" y="240" text-anchor="middle">painted, glazed</text>
 <text class="lab strong" x="164" y="240" text-anchor="middle">one firing</text>
 <text class="lab" x="264" y="240" text-anchor="middle">fired</text>
-</svg>
+</svg><svg class="of-wide" viewBox="0 0 664 130" data-fit role="img" aria-labelledby="fig-one-firing-wt fig-one-firing-wd"><title id="fig-one-firing-wt">Two kiln tickets, two firings against one</title><desc id="fig-one-firing-wd">The first ticket, clay pottery: a shaped pot, a first firing, the baked pot, a second firing, the glazed pot. The second ticket, blue pottery: a white piece already painted and glazed, one firing that bakes and glazes at once, and the fired piece, its band cobalt blue. Before firing the painted band is black, because cobalt tetraoxide is a black solid.</desc>
+<defs>
+<pattern id="fig-one-firing-wglaze" width="5" height="5" patternUnits="userSpaceOnUse"><circle class="gd" cx="1.5" cy="1.5" r="0.7"/><circle class="gd" cx="4" cy="3.8" r="0.6"/></pattern>
+<marker id="fig-one-firing-war" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arh" d="M0 0 L8 4 L0 8 Z"/></marker>
+</defs>
+<rect class="tk" x="4" y="6" width="320" height="118" rx="6"/>
+<path class="perf" d="M4 40 H324"/>
+<text class="lab strong" x="16" y="28">Clay pottery: two firings</text>
+<path class="ob" d="M37 56 L51 56 L49 60 L49 67 A13 13 0 0 1 50 90.5 L52 96 L36 96 L38 90.5 A13 13 0 0 1 39 67 L39 60 Z"/>
+<path class="arw" d="M60 78 H88" marker-end="url(#fig-one-firing-war)"/>
+<path class="fl" d="M104 62 C113 74 115 86 104 92 C93 86 95 74 104 62 Z M104 74 C108 80 109 86 104 88 C99 86 100 80 104 74 Z"/>
+<path class="arw" d="M120 78 H146" marker-end="url(#fig-one-firing-war)"/>
+<path class="ob" d="M157 56 L171 56 L169 60 L169 67 A13 13 0 0 1 170 90.5 L172 96 L156 96 L158 90.5 A13 13 0 0 1 159 67 L159 60 Z"/>
+<path class="arw" d="M182 78 H208" marker-end="url(#fig-one-firing-war)"/>
+<path class="fl" d="M224 62 C233 74 235 86 224 92 C213 86 215 74 224 62 Z M224 74 C228 80 229 86 224 88 C219 86 220 80 224 74 Z"/>
+<path class="arw" d="M240 78 H266" marker-end="url(#fig-one-firing-war)"/>
+<path class="ob" d="M277 56 L291 56 L289 60 L289 67 A13 13 0 0 1 290 90.5 L292 96 L276 96 L278 90.5 A13 13 0 0 1 279 67 L279 60 Z"/>
+<path class="glz" d="M277 56 L291 56 L289 60 L289 67 A13 13 0 0 1 290 90.5 L292 96 L276 96 L278 90.5 A13 13 0 0 1 279 67 L279 60 Z"/>
+<text class="lab" x="44" y="114" text-anchor="middle">shaped</text>
+<text class="lab strong" x="104" y="114" text-anchor="middle">fire 1</text>
+<text class="lab" x="164" y="114" text-anchor="middle">baked</text>
+<text class="lab strong" x="224" y="114" text-anchor="middle">fire 2</text>
+<text class="lab" x="284" y="114" text-anchor="middle">glazed</text>
+<g transform="translate(336 -130)"><rect class="tk" x="4" y="136" width="320" height="118" rx="6"/>
+<path class="perf" d="M4 170 H324"/>
+<text class="lab strong" x="16" y="158">Blue pottery: one firing</text>
+<path class="wt" d="M57 180 L71 180 L69 184 L69 191 A13 13 0 0 1 70 214.5 L72 220 L56 220 L58 214.5 A13 13 0 0 1 59 191 L59 184 Z"/>
+<path class="raw" d="M52 203 H76 M59 187 H69"/>
+<path class="glz" d="M57 180 L71 180 L69 184 L69 191 A13 13 0 0 1 70 214.5 L72 220 L56 220 L58 214.5 A13 13 0 0 1 59 191 L59 184 Z"/>
+<path class="arw" d="M84 202 H146" marker-end="url(#fig-one-firing-war)"/>
+<path class="fl" d="M164 186 C173 198 175 210 164 216 C153 210 155 198 164 186 Z M164 198 C168 204 169 210 164 212 C159 210 160 204 164 198 Z"/>
+<path class="arw" d="M182 202 H246" marker-end="url(#fig-one-firing-war)"/>
+<path class="wt" d="M257 180 L271 180 L269 184 L269 191 A13 13 0 0 1 270 214.5 L272 220 L256 220 L258 214.5 A13 13 0 0 1 259 191 L259 184 Z"/>
+<path class="co-s" d="M252 203 H276 M259 187 H269"/>
+<text class="lab" x="64" y="240" text-anchor="middle">painted, glazed</text>
+<text class="lab strong" x="164" y="240" text-anchor="middle">one firing</text>
+<text class="lab" x="264" y="240" text-anchor="middle">fired</text>
+</g></svg>
 </div>
 <div class="fig-foot">
 <p class="fig-cap"><span class="s" data-src="4a9e1f93">Hendley’s Jeypore Museum handbook says the glazed ware goes to the kiln when dry, and only one baking is required.</span></p>
@@ -343,7 +382,7 @@
 <text class="ax" x="42" y="38" text-anchor="end">1000</text><text class="ax" x="42" y="128" text-anchor="end">500</text><text class="ax" x="42" y="218" text-anchor="end">0</text>
 <text class="ax" x="48" y="230" text-anchor="middle">0</text><text class="ax" x="112" y="230" text-anchor="middle">2</text><text class="ax" x="176" y="230" text-anchor="middle">4</text><text class="ax" x="240" y="230" text-anchor="middle">6</text><text class="ax" x="304" y="230" text-anchor="end">8 h</text>
 <path class="ref" d="M48 111.0 H304"/>
-<text class="lab" x="52" y="122">572 °C, the quartz step</text>
+<text class="lab" x="304" y="107" text-anchor="end">572 °C, the quartz step</text>
 <g class="src s-c"><circle class="mk" cx="304" cy="34" r="5"/><text class="lab strong" x="296" y="26" text-anchor="end">1000 °C in 8 h</text></g>
 <g class="src s-a"><rect class="mk" x="236" y="61" width="8" height="9" rx="2"/><text class="lab strong" x="230" y="52" text-anchor="end">800–850 °C, 6 h</text></g>
 <g class="src s-b"><rect class="mk" x="204" y="61" width="8" height="18" rx="2"/><text class="lab strong" x="200" y="94" text-anchor="end">750–850 °C, about 5 h</text></g>
@@ -433,11 +472,11 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-slow-start" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-slow-start.js" data-facts="f90a3953 38f651d1 d4d26f09" aria-labelledby="fig-slow-start-t">
+<figure class="kv-fig wide" id="fig-slow-start" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-slow-start.js" data-facts="54a19232 38f651d1 d4d26f09" aria-labelledby="fig-slow-start-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-slow-start-t">Heat too fast, and water in the pores becomes steam with nowhere to go</h3>
-<p class="chart-dek"><span class="s" data-src="f90a3953">Water turning to steam faster than it can escape through the pores builds pressure.</span></p>
+<h3 class="chart-title" id="fig-slow-start-t">Heat too fast, and steam trapped in the wall shatters it</h3>
+<p class="chart-dek"><span class="s" data-src="54a19232">Shepard’s Ceramics for the Archaeologist says steam trapped by too rapid firing shatters pottery, so thorough drying is essential before a vessel is fired.</span></p>
 </figcaption>
 <div class="fig-body">
 <svg viewBox="0 0 328 246" data-fit role="img" aria-labelledby="fig-slow-start-st fig-slow-start-sd"><title id="fig-slow-start-st">One pore, heated slowly and heated fast</title><desc id="fig-slow-start-sd">Two magnified pieces of a wall, each with a pore holding water and a path to the surface. On the left, heated slowly, the vapour leaves by the path and the gauge reads low. On the right, heated fast, the pore is crowded with steam, the gauge reads high, and a flake of the surface has blown off. The gauges carry no numbers; the sources give none. Under the right-hand piece: steam trapped by too rapid firing shatters the piece, as Shepard says.</desc>
@@ -464,16 +503,16 @@
 <path class="ln" d="M226 118 L214 104 M262 118 L276 106"/>
 <g class="move"><path class="flake" d="M220 30 L262 22 L264 32 L226 40 Z"/></g>
 <path class="ln" d="M288 30 A12 12 0 0 1 312 30"/><path class="ln" d="M300 30 L308.7 25"/>
-<text class="lab" x="168" y="202">pressure builds: steam</text>
-<text class="lab" x="168" y="218">trapped by too rapid</text>
-<text class="lab" x="168" y="234">firing shatters the piece</text>
+<text class="lab" x="168" y="202">steam trapped by too</text>
+<text class="lab" x="168" y="218">rapid firing shatters</text>
+<text class="lab" x="168" y="234">the piece</text>
 </svg>
 </div>
 <div class="fig-foot">
 <div class="kv-actions"><button class="kv-btn sm" type="button" data-heat>Heat both</button></div>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>Both pores</summary><div class="fig-scroll" role="region" aria-label="The two pores, as a table" tabindex="0"><table><caption>Slow and fast heating</caption><thead><tr><th scope="col">Heating</th><th scope="col">Water in the pores</th><th scope="col">What follows</th></tr></thead><tbody><tr><th scope="row">Slow, gradual</th><td>Leaves as vapour through the pores</td><td>The piece stays whole</td></tr><tr><th scope="row">Fast</th><td>Turns to steam faster than it can escape through the pores</td><td>Pressure builds; trapped steam shatters the piece</td></tr><tr><th scope="row">The stage, by Shepard</th><td>Water smoking, named for the white steam from the stacks</td><td>Its time depends on the body’s texture and structure</td></tr></tbody></table></div></details>
+<details class="fig-table"><summary>Both pores</summary><div class="fig-scroll" role="region" aria-label="The two pores, as a table" tabindex="0"><table><caption>Slow and fast heating</caption><thead><tr><th scope="col">Heating</th><th scope="col">Water in the pores</th><th scope="col">What follows</th></tr></thead><tbody><tr><th scope="row">Slow, gradual</th><td>Leaves as vapour through the pores</td><td>The piece stays whole</td></tr><tr><th scope="row">Fast</th><td>Steam trapped by too rapid firing</td><td>Shatters the piece; thorough drying is essential first</td></tr><tr><th scope="row">The stage, by Shepard</th><td>Water smoking, named for the white steam from the stacks</td><td>Its time depends on the body’s texture and structure</td></tr></tbody></table></div></details>
 <p class="note-then">Shepard writes of ceramic bodies in general. The Jaipur source, D’Source, gives cracking as the reason its firing of 4 to 5 hours is kept gradual, and does not name steam.</p>
 </div>
 </figure>
