@@ -1,19 +1,109 @@
 {
   "schemaVersion": 1,
   "pictures": {
-    "school-of-art-pottery-albert-hall": {
-      "files": ["school-of-art-pottery-albert-hall-500.jpg", "school-of-art-pottery-albert-hall-960.jpg"],
-      "shows": "Blue pottery of the Jaipur School of Art in a case at the Albert Hall Museum, Jaipur",
+    "blue-pottery-shop-shelves-jaipur": {
+      "files": [
+        "blue-pottery-shop-shelves-jaipur-500.jpg",
+        "blue-pottery-shop-shelves-jaipur-960.jpg"
+      ],
+      "shows": "Shelves of blue pottery jars, vases, cups and planters in cobalt, turquoise, yellow and green, made in Jaipur",
+      "author": "Atcelsius",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_pottery_from_Jaipur_2.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "raja-rani-vase-albert-hall": {
+      "files": [
+        "raja-rani-vase-albert-hall-500.jpg",
+        "raja-rani-vase-albert-hall-960.jpg"
+      ],
+      "shows": "Jaipur blue pottery vase with a Raja-Rani design, late 19th century, Albert Hall Museum, Jaipur, Acc. No. N381",
       "author": "Neek-Theri",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Blue_Pottery,_Jaipur_School_of_Art.jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Jaipur_Blue_Pottery_Vase_with_Raja-Rani_Design.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "hendley-1883-pottery-recipe": {
+      "files": [
+        "hendley-1883-pottery-recipe-500.jpg",
+        "hendley-1883-pottery-recipe-960.jpg"
+      ],
+      "shows": "Page 57 of Hendley's Memorials of the Jeypore Exhibition, 1883, vol. I: chapter XIV, Pottery, with the materials of the School of Art's stone pottery",
+      "author": "Thomas Holbein Hendley",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/memorialsjeypor1hend/page/n74/",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "multani-mitti": {
+      "files": [
+        "multani-mitti-500.jpg",
+        "multani-mitti-960.jpg"
+      ],
+      "shows": "Lumps of Multani mitti, a special earth from Multan, Punjab, Pakistan, in a tray",
+      "author": "Khalid Mahmood",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Multani_Mitti.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "tragacanth-gum": {
+      "files": [
+        "tragacanth-gum-500.jpg",
+        "tragacanth-gum-960.jpg"
+      ],
+      "shows": "Flakes and ribbons of tragacanth gum",
+      "author": "R. Boroujerdi",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tragacanth_(By_R.Boroujerdi).JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "cochlospermum-religiosum-in-flower": {
+      "files": [
+        "cochlospermum-religiosum-in-flower-500.jpg",
+        "cochlospermum-religiosum-in-flower-960.jpg"
+      ],
+      "shows": "Cochlospermum religiosum in flower, on the eastern slopes of the Western Ghats",
+      "author": "A. J. T. Johnsingh, WWF-India and NCF",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cochlospermum_religiosum_AJT_Johnsingh.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "design-sketched-before-painting": {
+      "files": [
+        "design-sketched-before-painting-500.jpg",
+        "design-sketched-before-painting-960.jpg"
+      ],
+      "shows": "Blue pottery design being sketched and painted before glazing: a bowl with a pencilled design and a painted bottle on a workshop shelf",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Pottery_Making_Process.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-02",
       "changes": null
     },
     "painted-piece-before-firing": {
-      "files": ["painted-piece-before-firing-500.jpg", "painted-piece-before-firing-960.jpg"],
+      "files": [
+        "painted-piece-before-firing-500.jpg",
+        "painted-piece-before-firing-960.jpg"
+      ],
       "shows": "A painted blue pottery piece ready to go into the furnace",
       "author": "Neek-Theri",
       "licence": "CC BY-SA 4.0",
@@ -22,6 +112,1336 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-02",
       "changes": null
+    },
+    "cobalt-oxide-blaafarvevaerket": {
+      "files": [
+        "cobalt-oxide-blaafarvevaerket-500.jpg",
+        "cobalt-oxide-blaafarvevaerket-960.jpg"
+      ],
+      "shows": "Cobalt oxide shown in a dish at the Blaafarveværket cobalt works museum, Modum, Norway",
+      "author": "Wolfmann",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:BLAAFARVEV%C3%86RKET_(Cobalt_Works_Blue_pigment_factory_1773-1893)_museum_Modum_NORWAY_2025-08-13_Glasshytten_glass_smeltery_utstilling_bl%C3%A5farge_fra_koboltmalm_Kobolt-Oxyd_Blue_pigment_from_cobalt_ore_Cobalt_oxide_IMG_1464.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "copper-ii-oxide-sample": {
+      "files": [
+        "copper-ii-oxide-sample-500.jpg",
+        "copper-ii-oxide-sample-960.jpg"
+      ],
+      "shows": "A sample of copper(II) oxide, CuO, a black powder on a glass dish",
+      "author": "Adam Rędzikowski",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Copper(II)_oxide_sample.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "keir-fritware-bottle-iran": {
+      "files": [
+        "keir-fritware-bottle-iran-500.jpg",
+        "keir-fritware-bottle-iran-960.jpg"
+      ],
+      "shows": "Bottle of fritware with underglaze painting in blue, Iran, 16th century, Keir Collection K.1.2014.656",
+      "author": "Keir Collection of Islamic Art, on loan to the Dallas Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bottle_with_underglaze_painting_in_blue.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "bremner-multan-potters-1902": {
+      "files": [
+        "bremner-multan-potters-1902-500.jpg",
+        "bremner-multan-potters-1902-960.jpg"
+      ],
+      "shows": "Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902",
+      "author": "Fred Bremner",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Photograph_of_potters_in_Multan,_Punjab,_British_India,_by_Fred_Bremner,_ca.1902.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "albert-hall-saraswati-flask": {
+      "files": [
+        "albert-hall-saraswati-flask-500.jpg",
+        "albert-hall-saraswati-flask-960.jpg"
+      ],
+      "shows": "Saraswati pilgrim flask, blue pottery, Jaipur School of Art, late 19th century, Albert Hall Museum, Jaipur, Acc. No. 9308",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Saraswati_Piligrim_Flask.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "albert-hall-ganesha-flask": {
+      "files": [
+        "albert-hall-ganesha-flask-500.jpg",
+        "albert-hall-ganesha-flask-960.jpg"
+      ],
+      "shows": "Ganesha pilgrim flask with double handles, blue pottery, Jaipur School of Art, late 19th century, Albert Hall Museum, Jaipur, Acc. No. 8131",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Ganesha_Pilgrim_Flask.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "albert-hall-elephant-crocodile-flask": {
+      "files": [
+        "albert-hall-elephant-crocodile-flask-500.jpg",
+        "albert-hall-elephant-crocodile-flask-960.jpg"
+      ],
+      "shows": "Blue pottery pilgrim flask with double handles and a scene of an animal fight, Albert Hall Museum, Jaipur, Acc. No. N 382",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_pottery_pilgrim_flask.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "rambagh-palace-courtyard": {
+      "files": [
+        "rambagh-palace-courtyard-500.jpg",
+        "rambagh-palace-courtyard-960.jpg"
+      ],
+      "shows": "The courtyard of Rambagh Palace, Jaipur, with its central fountain and water channel",
+      "author": "Chainwit.",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Rambagh_Palace_hotel_Jaipur_lobby_courtyard.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "hendley-1883-plate-xxviii-vases": {
+      "files": [
+        "hendley-1883-plate-xxviii-vases-500.jpg",
+        "hendley-1883-plate-xxviii-vases-960.jpg"
+      ],
+      "shows": "Plate XXVIII of Hendley's Memorials of the Jeypore Exhibition, 1883, vol. I: two vases of semi-translucent pottery, School of Art, Jeypore",
+      "author": "Thomas Holbein Hendley",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/memorialsjeypor1hend/page/n148/",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-02",
+      "changes": "rotated and cropped"
+    },
+    "met-multan-tiles-2008-461": {
+      "files": [
+        "met-multan-tiles-2008-461-500.jpg",
+        "met-multan-tiles-2008-461-960.jpg"
+      ],
+      "shows": "Two tiles, stonepaste, polychrome painted under transparent glaze, Multan, late 15th century, the Met 2008.461 and 2008.462",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://www.metmuseum.org/art/collection/search/456929",
+      "via": "The Met Open Access",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "sanganer-workshop-kiln": {
+      "files": [
+        "sanganer-workshop-kiln-500.jpg",
+        "sanganer-workshop-kiln-960.jpg"
+      ],
+      "shows": "A kiln with its firing door in a pottery workshop in Sanganer, Rajasthan, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6788950402",
+      "via": "Flickr",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "sanganer-abandoned-kilns": {
+      "files": [
+        "sanganer-abandoned-kilns-500.jpg",
+        "sanganer-abandoned-kilns-960.jpg"
+      ],
+      "shows": "Abandoned pottery kilns off a back alley in Sanganer, Rajasthan, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6780377102",
+      "via": "Flickr",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "amer-fort-craft-shop": {
+      "files": [
+        "amer-fort-craft-shop-500.jpg",
+        "amer-fort-craft-shop-960.jpg"
+      ],
+      "shows": "Blue pottery vases, pen stands and planters set out at an artisan craft shop in Amer fort, Jaipur, 2011",
+      "author": "Nagarjun",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://www.flickr.com/photos/64924693@N00/7042156171",
+      "via": "Flickr",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "va-martaban-jar-is4-1964": {
+      "files": [
+        "va-martaban-jar-is4-1964-500.jpg",
+        "va-martaban-jar-is4-1964-768.jpg"
+      ],
+      "shows": "Jar and cover (martaban), glazed and painted fritware, made in the Jeypore School of Art, Jaipur, about 1880, V&A IS.4-1964",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O79144",
+      "via": null,
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "va-martaban-jar-is3-1964": {
+      "files": [
+        "va-martaban-jar-is3-1964-500.jpg",
+        "va-martaban-jar-is3-1964-768.jpg"
+      ],
+      "shows": "Jar and cover, fritware with underglaze decoration, made in the Jeypore School of Art, Jaipur, about 1880, V&A IS.3-1964",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O79143",
+      "via": null,
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "va-jaipur-vase-is21-1891": {
+      "files": [
+        "va-jaipur-vase-is21-1891-500.jpg",
+        "va-jaipur-vase-is21-1891-768.jpg"
+      ],
+      "shows": "Vase, glazed and painted fritware, painted in blue and black on a white ground, Jaipur, late 19th century, V&A IS.21-1891",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O70172",
+      "via": null,
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "va-delhi-water-bottle-is41-1884": {
+      "files": [
+        "va-delhi-water-bottle-is41-1884-500.jpg",
+        "va-delhi-water-bottle-is41-1884-768.jpg"
+      ],
+      "shows": "Water bottle, fritware with underglaze painting, a running floral pattern in blue on a white ground, Delhi, about 1880, V&A IS.41-1884",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O475030",
+      "via": null,
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "va-chipped-tile-im82a-1926": {
+      "files": [
+        "va-chipped-tile-im82a-1926-500.jpg",
+        "va-chipped-tile-im82a-1926-768.jpg"
+      ],
+      "shows": "Tile of felspar and yellow clay mixed with starch, painted in two blues, white and yellow, Jaipur, about 1913, with its pair IM.82-1926, V&A IM.82A-1926",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O403458",
+      "via": null,
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-turtle-paperweight-9296432f04a6": {
+      "files": [
+        "field-turtle-paperweight-9296432f04a6-500.jpg",
+        "field-turtle-paperweight-9296432f04a6-960.jpg"
+      ],
+      "shows": "A turtle paperweight, its cobalt shell painted with white flowers, its head and feet turquoise, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9296432f-04a6-523d-a11e-f8ad349d9798",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-turtle-paperweight-9488091d5cfe": {
+      "files": [
+        "field-turtle-paperweight-9488091d5cfe-500.jpg",
+        "field-turtle-paperweight-9488091d5cfe-960.jpg"
+      ],
+      "shows": "The cobalt turtle paperweight from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9488091d-5cfe-510c-8e7b-58c6f3d9045a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-turtle-paperweight-036f3dd10547": {
+      "files": [
+        "field-turtle-paperweight-036f3dd10547-500.jpg",
+        "field-turtle-paperweight-036f3dd10547-960.jpg"
+      ],
+      "shows": "A turtle paperweight, its turquoise shell painted with a red and white flower, its head and feet yellow, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/036f3dd1-0547-5991-800d-33f52bcaec44",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-turtle-paperweight-57301dd9777c": {
+      "files": [
+        "field-turtle-paperweight-57301dd9777c-500.jpg",
+        "field-turtle-paperweight-57301dd9777c-960.jpg"
+      ],
+      "shows": "The turquoise turtle paperweight from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/57301dd9-777c-5125-90f6-a66a6f5d3203",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-earrings-d675521bba7b": {
+      "files": [
+        "field-earrings-d675521bba7b-500.jpg",
+        "field-earrings-d675521bba7b-960.jpg"
+      ],
+      "shows": "Three earrings: a cobalt bead with a gold flower, a white drop painted with a blue fish on a red grid, and a white drop painted with yellow fruit on a blue grid",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/d675521b-ba7b-5cf2-84e1-f2f767ef4595",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-earrings-23f679782780": {
+      "files": [
+        "field-earrings-23f679782780-500.jpg",
+        "field-earrings-23f679782780-960.jpg"
+      ],
+      "shows": "The same three earrings, a second photograph",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/23f67978-2780-5e39-896f-11833e13465e",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-ashtray-0d1c6c5f6a61": {
+      "files": [
+        "field-ashtray-0d1c6c5f6a61-500.jpg",
+        "field-ashtray-0d1c6c5f6a61-960.jpg"
+      ],
+      "shows": "A cobalt ashtray with a white leaf border, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0d1c6c5f-6a61-5f47-b9d2-dede5f3a495a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-ashtray-1d93ac834f05": {
+      "files": [
+        "field-ashtray-1d93ac834f05-500.jpg",
+        "field-ashtray-1d93ac834f05-960.jpg"
+      ],
+      "shows": "The cobalt ashtray from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/1d93ac83-4f05-507f-ac67-4876a92eec46",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-ashtray-316e8d256219": {
+      "files": [
+        "field-ashtray-316e8d256219-500.jpg",
+        "field-ashtray-316e8d256219-960.jpg"
+      ],
+      "shows": "A yellow ashtray painted with green leaves and a red flower, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/316e8d25-6219-54d5-b5f6-fadb05518d81",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-ashtray-4033ef19ad3c": {
+      "files": [
+        "field-ashtray-4033ef19ad3c-500.jpg",
+        "field-ashtray-4033ef19ad3c-960.jpg"
+      ],
+      "shows": "The yellow ashtray from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/4033ef19-ad3c-53b8-a693-04cf8f187c64",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-incense-stand-4b9f6ac71eb4": {
+      "files": [
+        "field-incense-stand-4b9f6ac71eb4-500.jpg",
+        "field-incense-stand-4b9f6ac71eb4-960.jpg"
+      ],
+      "shows": "A turquoise incense stand painted with white petals round a white flower pierced with holes, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/4b9f6ac7-1eb4-5bd2-ba65-ed8323b58b0b",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-incense-stand-61cd221339b2": {
+      "files": [
+        "field-incense-stand-61cd221339b2-500.jpg",
+        "field-incense-stand-61cd221339b2-960.jpg"
+      ],
+      "shows": "A turquoise incense stand painted with white petals round a yellow flower, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/61cd2213-39b2-508e-9b3a-5d5d5c2b8c4e",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-incense-stand-86ec8171ef33": {
+      "files": [
+        "field-incense-stand-86ec8171ef33-500.jpg",
+        "field-incense-stand-86ec8171ef33-960.jpg"
+      ],
+      "shows": "The turquoise incense stand with the white flower, from the side: a shallow dish on a white foot",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/86ec8171-ef33-503f-ab49-5ba96cb55540",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-incense-stand-d510856331f6": {
+      "files": [
+        "field-incense-stand-d510856331f6-500.jpg",
+        "field-incense-stand-d510856331f6-960.jpg"
+      ],
+      "shows": "The turquoise incense stand with the yellow flower, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/d5108563-31f6-5f4f-b0f2-5efe653150c2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-incense-stand-6925b7507845": {
+      "files": [
+        "field-incense-stand-6925b7507845-500.jpg",
+        "field-incense-stand-6925b7507845-960.jpg"
+      ],
+      "shows": "A yellow incense stand painted with white petals round a cobalt centre, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/6925b750-7845-5e86-9f1b-1f1f34f25043",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-incense-stand-9a44c40059db": {
+      "files": [
+        "field-incense-stand-9a44c40059db-500.jpg",
+        "field-incense-stand-9a44c40059db-960.jpg"
+      ],
+      "shows": "The yellow incense stand from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9a44c400-59db-5e24-b97c-504754723734",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-diya-55e21f3a7ecb": {
+      "files": [
+        "field-diya-55e21f3a7ecb-500.jpg",
+        "field-diya-55e21f3a7ecb-960.jpg"
+      ],
+      "shows": "A turquoise diya painted with a white flower, from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/55e21f3a-7ecb-56bd-a5c4-313a4170d03e",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-diya-1e66d99a25b2": {
+      "files": [
+        "field-diya-1e66d99a25b2-500.jpg",
+        "field-diya-1e66d99a25b2-960.jpg"
+      ],
+      "shows": "A turquoise diya painted with a yellow lotus and a green leaf, from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/1e66d99a-25b2-5d9f-9497-1b8eeaea9e31",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-diya-3a433148d089": {
+      "files": [
+        "field-diya-3a433148d089-500.jpg",
+        "field-diya-3a433148d089-960.jpg"
+      ],
+      "shows": "The turquoise diya with the white flower, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3a433148-d089-59b5-9cf7-4cf37c1f37e7",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-diya-4ea5203b4796": {
+      "files": [
+        "field-diya-4ea5203b4796-500.jpg",
+        "field-diya-4ea5203b4796-960.jpg"
+      ],
+      "shows": "A cobalt diya painted with a white and turquoise flower, from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/4ea5203b-4796-5282-a3e5-8ccb7da9d107",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-diya-f6785560cb07": {
+      "files": [
+        "field-diya-f6785560cb07-500.jpg",
+        "field-diya-f6785560cb07-960.jpg"
+      ],
+      "shows": "The cobalt diya from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/f6785560-cb07-526e-9c8f-bc194648cbbd",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-diya-f9bc336e598f": {
+      "files": [
+        "field-diya-f9bc336e598f-500.jpg",
+        "field-diya-f9bc336e598f-960.jpg"
+      ],
+      "shows": "The turquoise diya with the yellow lotus, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/f9bc336e-598f-5642-8832-fe01c77f6363",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-plate-5f1e98a965f3": {
+      "files": [
+        "field-wall-plate-5f1e98a965f3-500.jpg",
+        "field-wall-plate-5f1e98a965f3-960.jpg"
+      ],
+      "shows": "The white wall plate with the cobalt peacock, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/5f1e98a9-65f3-502f-a0b5-927f2fcf1d82",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-plate-8d0b957011e0": {
+      "files": [
+        "field-wall-plate-8d0b957011e0-500.jpg",
+        "field-wall-plate-8d0b957011e0-960.jpg"
+      ],
+      "shows": "A white wall plate painted in cobalt with lotus flowers, buds and leaves, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/8d0b9570-11e0-5b21-a4d6-935740c05bf1",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-plate-d5e8607589e5": {
+      "files": [
+        "field-wall-plate-d5e8607589e5-500.jpg",
+        "field-wall-plate-d5e8607589e5-960.jpg"
+      ],
+      "shows": "A white wall plate painted in cobalt with a peacock on a branch among plants, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/d5e86075-89e5-5e12-90e0-a4b059ec2b49",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-plate-ea98639ebec9": {
+      "files": [
+        "field-wall-plate-ea98639ebec9-500.jpg",
+        "field-wall-plate-ea98639ebec9-960.jpg"
+      ],
+      "shows": "The white wall plate with cobalt lotus flowers, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ea98639e-bec9-540b-a92c-76353fa6c95a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-bbc9df3f5edb": {
+      "files": [
+        "field-bowl-bbc9df3f5edb-500.jpg",
+        "field-bowl-bbc9df3f5edb-960.jpg"
+      ],
+      "shows": "A shallow dish with a turquoise rim, its cobalt inside painted with white and rust-red flowers, from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/bbc9df3f-5edb-5a93-8235-feb2e4555e4a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-33e53ace5e8b": {
+      "files": [
+        "field-bowl-33e53ace5e8b-500.jpg",
+        "field-bowl-33e53ace5e8b-960.jpg"
+      ],
+      "shows": "A turquoise footed bowl painted with white leaves, from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/33e53ace-5e8b-5de0-a5ed-ac3a4b3ad23f",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-76b8527a9010": {
+      "files": [
+        "field-bowl-76b8527a9010-500.jpg",
+        "field-bowl-76b8527a9010-960.jpg"
+      ],
+      "shows": "The shallow dish with the cobalt inside, a second photograph from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/76b8527a-9010-5cb0-895e-58f4f7fa2018",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-82d669bd5f29": {
+      "files": [
+        "field-bowl-82d669bd5f29-500.jpg",
+        "field-bowl-82d669bd5f29-960.jpg"
+      ],
+      "shows": "A shallow turquoise bowl painted with white and rust-red flowers, from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/82d669bd-5f29-5d05-b3bc-c58d18e19ef3",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-af8681e6714b": {
+      "files": [
+        "field-bowl-af8681e6714b-500.jpg",
+        "field-bowl-af8681e6714b-960.jpg"
+      ],
+      "shows": "A turquoise bowl painted with white and rust-red flowers on a white stem, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/af8681e6-714b-5bb7-a454-d6c7204fe2e7",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-bowl-9b9c50f14bbd": {
+      "files": [
+        "field-bowl-9b9c50f14bbd-500.jpg",
+        "field-bowl-9b9c50f14bbd-960.jpg"
+      ],
+      "shows": "A cobalt footed bowl with a band of white leaves, from above, its inside plain, white and matte",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9b9c50f1-4bbd-539a-8b31-dc9c18867951",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-c3f1f70ca126": {
+      "files": [
+        "field-bowl-c3f1f70ca126-500.jpg",
+        "field-bowl-c3f1f70ca126-960.jpg"
+      ],
+      "shows": "The cobalt footed bowl with white leaves, from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/c3f1f70c-a126-521b-ab4a-0289dc5102f5",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-bowl-ca14016eebd7": {
+      "files": [
+        "field-bowl-ca14016eebd7-500.jpg",
+        "field-bowl-ca14016eebd7-960.jpg"
+      ],
+      "shows": "A turquoise bowl painted with a rosette of white leaves round a white star, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ca14016e-ebd7-576b-a40a-a3102d1e51b9",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-coaster-071a8a5bf9f5": {
+      "files": [
+        "field-coaster-071a8a5bf9f5-500.jpg",
+        "field-coaster-071a8a5bf9f5-960.jpg"
+      ],
+      "shows": "A round yellow coaster painted with a white elephant under a cobalt and red cloth",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/071a8a5b-f9f5-5f7b-a251-9e735d5f6970",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-coaster-5f8b26d7e023": {
+      "files": [
+        "field-coaster-5f8b26d7e023-500.jpg",
+        "field-coaster-5f8b26d7e023-960.jpg"
+      ],
+      "shows": "A round cobalt coaster painted with white petals round a white flower",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/5f8b26d7-e023-54ad-8e47-190d9d2c9058",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-coaster-d7a68a76a406": {
+      "files": [
+        "field-coaster-d7a68a76a406-500.jpg",
+        "field-coaster-d7a68a76a406-960.jpg"
+      ],
+      "shows": "A round cobalt coaster painted with an orange lotus and a green leaf",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/d7a68a76-a406-56bb-aa01-01822a8dc426",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-61f87649fe75": {
+      "files": [
+        "field-soap-case-61f87649fe75-500.jpg",
+        "field-soap-case-61f87649fe75-960.jpg"
+      ],
+      "shows": "An oval turquoise soap case painted with cobalt flowers and white leaves, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/61f87649-fe75-5f83-acda-d44d97590807",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-7784a53a9853": {
+      "files": [
+        "field-soap-case-7784a53a9853-500.jpg",
+        "field-soap-case-7784a53a9853-960.jpg"
+      ],
+      "shows": "The turquoise soap case from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/7784a53a-9853-5470-b71e-e82f49c97df4",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-c1fdf78a87e7": {
+      "files": [
+        "field-soap-case-c1fdf78a87e7-500.jpg",
+        "field-soap-case-c1fdf78a87e7-960.jpg"
+      ],
+      "shows": "An oval soap case with three drain holes, plain grey-white and unpainted",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/c1fdf78a-87e7-5cb9-a7d1-055c0ebf3db5",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-2be92ad1b9b9": {
+      "files": [
+        "field-soap-case-2be92ad1b9b9-500.jpg",
+        "field-soap-case-2be92ad1b9b9-960.jpg"
+      ],
+      "shows": "An oval cobalt soap case painted with white flowers and leaves, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/2be92ad1-b9b9-50a8-b094-91562cf9118f",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-3ab8f3dcc0b4": {
+      "files": [
+        "field-soap-case-3ab8f3dcc0b4-500.jpg",
+        "field-soap-case-3ab8f3dcc0b4-960.jpg"
+      ],
+      "shows": "The cobalt soap case from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3ab8f3dc-c0b4-5c36-b70f-74294657a3e2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-811e445d14fc": {
+      "files": [
+        "field-soap-case-811e445d14fc-500.jpg",
+        "field-soap-case-811e445d14fc-960.jpg"
+      ],
+      "shows": "A second plain, unpainted oval soap case with three drain holes",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/811e445d-14fc-548d-8de5-0329c9272799",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-037671725705": {
+      "files": [
+        "field-soap-case-037671725705-500.jpg",
+        "field-soap-case-037671725705-960.jpg"
+      ],
+      "shows": "The white soap case with blue tulip motifs, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/03767172-5705-5242-ba19-bd8c28b6e2df",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-5ba359666738": {
+      "files": [
+        "field-soap-case-5ba359666738-500.jpg",
+        "field-soap-case-5ba359666738-960.jpg"
+      ],
+      "shows": "An oval white soap case painted with blue tulip motifs, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/5ba35966-6738-54e6-a083-e8b2028efd4f",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-d2d4462a2697": {
+      "files": [
+        "field-soap-case-d2d4462a2697-500.jpg",
+        "field-soap-case-d2d4462a2697-960.jpg"
+      ],
+      "shows": "An oval white soap case painted with dark green leaves and blue flowers, from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/d2d4462a-2697-544a-8ba9-3f2455bd3b74",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-soap-case-350ccad52642": {
+      "files": [
+        "field-soap-case-350ccad52642-500.jpg",
+        "field-soap-case-350ccad52642-960.jpg"
+      ],
+      "shows": "The white soap case with green leaves and blue flowers, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/350ccad5-2642-5d5a-8bd1-88c05edc9a08",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-soap-case-71e98ea151e8": {
+      "files": [
+        "field-soap-case-71e98ea151e8-500.jpg",
+        "field-soap-case-71e98ea151e8-960.jpg"
+      ],
+      "shows": "The white soap case with green leaves and blue flowers, a second photograph from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/71e98ea1-51e8-521c-9250-de514520f850",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-617883caeea3": {
+      "files": [
+        "field-candle-stand-617883caeea3-500.jpg",
+        "field-candle-stand-617883caeea3-960.jpg"
+      ],
+      "shows": "A square cobalt candle stand with white motifs at its corners, from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/617883ca-eea3-52f2-9d5b-e7d45248f03b",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-e95376e0cc36": {
+      "files": [
+        "field-candle-stand-e95376e0cc36-500.jpg",
+        "field-candle-stand-e95376e0cc36-960.jpg"
+      ],
+      "shows": "The square cobalt candle stand from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e95376e0-cc36-5ccd-bc7f-9a38b303a76a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-66a9e7f95d24": {
+      "files": [
+        "field-candle-stand-66a9e7f95d24-500.jpg",
+        "field-candle-stand-66a9e7f95d24-960.jpg"
+      ],
+      "shows": "A six-pointed cobalt candle stand painted with yellow flowers, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/66a9e7f9-5d24-571e-accc-7b75df26984c",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-candle-stand-9abd9dd7ac0f": {
+      "files": [
+        "field-candle-stand-9abd9dd7ac0f-500.jpg",
+        "field-candle-stand-9abd9dd7ac0f-960.jpg"
+      ],
+      "shows": "The six-pointed cobalt candle stand holding a tealight",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9abd9dd7-ac0f-5627-a560-896bf6e93606",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-7f8acfc674af": {
+      "files": [
+        "field-candle-stand-7f8acfc674af-500.jpg",
+        "field-candle-stand-7f8acfc674af-960.jpg"
+      ],
+      "shows": "A yellow lobed candle stand painted with blue lotus flowers, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/7f8acfc6-74af-5d75-8f44-be4774dea123",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-00fdf41ad4ea": {
+      "files": [
+        "field-candle-stand-00fdf41ad4ea-500.jpg",
+        "field-candle-stand-00fdf41ad4ea-960.jpg"
+      ],
+      "shows": "A yellow star-shaped candle stand painted with white birds with cobalt wings, from above",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/00fdf41a-d4ea-5085-bf87-6db285f01ff1",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-54a28cc81fa5": {
+      "files": [
+        "field-candle-stand-54a28cc81fa5-500.jpg",
+        "field-candle-stand-54a28cc81fa5-960.jpg"
+      ],
+      "shows": "The yellow lobed candle stand from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/54a28cc8-1fa5-5bc4-a85b-b3be90b3ada1",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-candle-stand-99c3f878e12b": {
+      "files": [
+        "field-candle-stand-99c3f878e12b-500.jpg",
+        "field-candle-stand-99c3f878e12b-960.jpg"
+      ],
+      "shows": "The yellow star-shaped candle stand from the side",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/99c3f878-e12b-5b28-b4d0-6f14a7e5d805",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-square-plate-63c1da81cb88": {
+      "files": [
+        "field-square-plate-63c1da81cb88-500.jpg",
+        "field-square-plate-63c1da81cb88-960.jpg"
+      ],
+      "shows": "The square turquoise plate with yellow flowers, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/63c1da81-cb88-5da9-b04a-354b749f334b",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-square-plate-6afa23cdc652": {
+      "files": [
+        "field-square-plate-6afa23cdc652-500.jpg",
+        "field-square-plate-6afa23cdc652-960.jpg"
+      ],
+      "shows": "A square turquoise plate painted with white leaves on a white stem, yellow flowers and red buds, from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/6afa23cd-c652-5ade-b215-4423c3909066",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-square-plate-a2f4323c9ef5": {
+      "files": [
+        "field-square-plate-a2f4323c9ef5-500.jpg",
+        "field-square-plate-a2f4323c9ef5-960.jpg"
+      ],
+      "shows": "The square cobalt plate from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a2f4323c-9ef5-5ea4-8cd8-268558423611",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-square-plate-2c98dc13597a": {
+      "files": [
+        "field-square-plate-2c98dc13597a-500.jpg",
+        "field-square-plate-2c98dc13597a-960.jpg"
+      ],
+      "shows": "A square cobalt plate painted with white and yellow flowers and green leaves on a scrolling stem, from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/2c98dc13-597a-57f7-939b-7c9a6ff46773",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-hand-incense-stand-30c18b63ad39": {
+      "files": [
+        "field-hand-incense-stand-30c18b63ad39-500.jpg",
+        "field-hand-incense-stand-30c18b63ad39-960.jpg"
+      ],
+      "shows": "A hand-shaped incense stand, white, the hand painted green over a green flower",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/30c18b63-ad39-52cf-bd9c-9a8300853386",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-hand-incense-stand-4ab05d47c5b3": {
+      "files": [
+        "field-hand-incense-stand-4ab05d47c5b3-500.jpg",
+        "field-hand-incense-stand-4ab05d47c5b3-960.jpg"
+      ],
+      "shows": "A hand-shaped incense stand: a turquoise hand over a cobalt base with a turquoise flower, a yellow rim",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/4ab05d47-c5b3-5e86-bd29-429c8e0e6a12",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-hand-incense-stand-70ecbaaa977b": {
+      "files": [
+        "field-hand-incense-stand-70ecbaaa977b-500.jpg",
+        "field-hand-incense-stand-70ecbaaa977b-960.jpg"
+      ],
+      "shows": "A hand-shaped incense stand: a turquoise hand over a cobalt base with an orange flower",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/70ecbaaa-977b-514a-8d8a-0cd2826149a8",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-hook-11ecd02c580b": {
+      "files": [
+        "field-wall-hook-11ecd02c580b-500.jpg",
+        "field-wall-hook-11ecd02c580b-960.jpg"
+      ],
+      "shows": "A wall hook with a ceramic knob shaped as a pink mushroom with red spots",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/11ecd02c-580b-5d94-9e31-226fae90ea51",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-hook-2cf4eee783c7": {
+      "files": [
+        "field-wall-hook-2cf4eee783c7-500.jpg",
+        "field-wall-hook-2cf4eee783c7-960.jpg"
+      ],
+      "shows": "A wall hook with a cobalt ceramic knob painted with yellow petals",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/2cf4eee7-83c7-5f3b-ba84-8cb230abddda",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-hook-ffe3afaf2b72": {
+      "files": [
+        "field-wall-hook-ffe3afaf2b72-500.jpg",
+        "field-wall-hook-ffe3afaf2b72-960.jpg"
+      ],
+      "shows": "A wall hook with a pale green ceramic knob painted with cobalt petals",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ffe3afaf-2b72-577f-84e7-8a51c5a2ca55",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-wall-hook-62c9432b7cad": {
+      "files": [
+        "field-wall-hook-62c9432b7cad-500.jpg",
+        "field-wall-hook-62c9432b7cad-960.jpg"
+      ],
+      "shows": "A wall hook with a cobalt and white flower-shaped ceramic knob",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/62c9432b-7cad-5abe-9e92-127f68a00a5a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-hook-b9379390a9ca": {
+      "files": [
+        "field-wall-hook-b9379390a9ca-500.jpg",
+        "field-wall-hook-b9379390a9ca-960.jpg"
+      ],
+      "shows": "A wall hook with a brown ceramic bird painted with white flowers",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/b9379390-a9ca-5c10-b456-aa623b5a77c7",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-wall-hook-ccdc9fe5f367": {
+      "files": [
+        "field-wall-hook-ccdc9fe5f367-500.jpg",
+        "field-wall-hook-ccdc9fe5f367-960.jpg"
+      ],
+      "shows": "A wall hook with a ceramic plaque shaped as two painted houses",
+      "author": "Manisha Verma",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ccdc9fe5-f367-5b9e-937c-917c00e3298a",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-mug-47c7c6febb3f": {
+      "files": [
+        "field-mug-47c7c6febb3f-500.jpg",
+        "field-mug-47c7c6febb3f-960.jpg"
+      ],
+      "shows": "A turquoise mug from above",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/47c7c6fe-bb3f-5b8a-b5c1-2d36cba2a6fa",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-mug-ebfe0ec29d72": {
+      "files": [
+        "field-mug-ebfe0ec29d72-500.jpg",
+        "field-mug-ebfe0ec29d72-960.jpg"
+      ],
+      "shows": "A turquoise mug painted with a blue and yellow flower and green leaves, from the side",
+      "author": "Reena Parajapati",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ebfe0ec2-9d72-5d36-a27b-14ae613bcc5d",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-pen-stand-08ee045323e2": {
+      "files": [
+        "field-pen-stand-08ee045323e2-500.jpg",
+        "field-pen-stand-08ee045323e2-960.jpg"
+      ],
+      "shows": "A turquoise pen stand from above",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/08ee0453-23e2-5ef8-b219-383244153bbc",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "field-pen-stand-a63cb2390e66": {
+      "files": [
+        "field-pen-stand-a63cb2390e66-500.jpg",
+        "field-pen-stand-a63cb2390e66-960.jpg"
+      ],
+      "shows": "A turquoise pen stand painted with green leaves and a pink bud, from the side",
+      "author": "Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a63cb239-0e66-544b-90ac-6c1f45ff89e3",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-tool-sandpaper-b817a8cd64f4": {
+      "files": [
+        "field-tool-sandpaper-b817a8cd64f4-500.jpg",
+        "field-tool-sandpaper-b817a8cd64f4-960.jpg"
+      ],
+      "shows": "A strip of sandpaper photographed on an A3 grid",
+      "author": "Manisha Verma, Reena Parajapati, Nandkishor Kumawat, Priya Jethwa",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/b817a8cd-64f4-5391-8b6f-92fec91c1875",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-tool-fine-brushes-f2d9fd8299b8": {
+      "files": [
+        "field-tool-fine-brushes-f2d9fd8299b8-500.jpg",
+        "field-tool-fine-brushes-f2d9fd8299b8-960.jpg"
+      ],
+      "shows": "Three fine brushes for detail work, one with a red wooden handle and two with clear barrels, photographed on an A3 grid",
+      "author": "Manisha Verma, Reena Parajapati, Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/f2d9fd82-99b8-59c1-b33c-3d050a284ae0",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-tool-paint-brushes-1ca6dc87976b": {
+      "files": [
+        "field-tool-paint-brushes-1ca6dc87976b-500.jpg",
+        "field-tool-paint-brushes-1ca6dc87976b-960.jpg"
+      ],
+      "shows": "Two paint brushes, with green and red handles, photographed on an A3 grid",
+      "author": "Manisha Verma, Reena Parajapati, Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/1ca6dc87-976b-51b6-9c2a-e73fb1f8e957",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
+    },
+    "field-tool-scraper-knife-8095e07e4ffa": {
+      "files": [
+        "field-tool-scraper-knife-8095e07e4ffa-500.jpg",
+        "field-tool-scraper-knife-8095e07e4ffa-960.jpg"
+      ],
+      "shows": "A scraper knife with an orange handle, photographed on an A3 grid",
+      "author": "Manisha Verma, Reena Parajapati, Nandkishor Kumawat",
+      "licence": "Not openly licensed",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/8095e07e-4ffa-5dd1-8594-3135f6516460",
+      "via": "Field Repository",
+      "retrieved": "2026-12-02",
+      "changes": "cropped"
     }
   }
 }
