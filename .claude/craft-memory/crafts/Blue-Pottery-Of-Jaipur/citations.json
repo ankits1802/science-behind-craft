@@ -3450,6 +3450,23 @@
         }
       ]
     },
+    "38e26ced-426d-4266-b5f1-c29949cfea32": {
+      "text": "A wet clay starts to flow plastically only beyond a definite yield point, and a workable clay has a yield point high enough to prevent accidental deformation before drying and enough extensibility to be formed without cracking.",
+      "field": "CHEMISTRY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The plastic flow of a wet clay begins at a definite point (the yield point).",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "A workable clay should have a high enough yield point to prevent accidental deformation before drying and a large enough extensibility to allow for forming without cracking.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        }
+      ]
+    },
     "1463a384-82ca-4969-a675-9c82e13e802d": {
       "text": "Abu'l-Qasim makes glass frit by mixing 105 parts of powdered shukar-i sang with 100 parts of shakhar, burnt ushnan plants, heating them in a kiln and putting the melt into a pit of water.",
       "field": "CHEMISTRY",
@@ -11112,6 +11129,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "68bea796-7b07-59eb-8a3d-c4ff38922d1c": {
+      "title": "Ceramics for the Archaeologist, by Anna O. Shepard, Carnegie Institution of Washington Publication 609",
+      "authors": [
+        "ANNA O. SHEPARD"
+      ],
+      "publisher": null,
+      "year": 2007,
+      "url": "https://publicationsonline.carnegiescience.edu/publications_online/Ceramics_arch.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "94669433-8058-5598-a26a-a0c4b5c6e0aa": {
       "title": "Abu'l-Qasim's Treatise",
       "authors": [],
@@ -11344,18 +11373,6 @@
       "url": "https://en.wikipedia.org/wiki/Quartz_inversion",
       "kind": "WEB_PAGE",
       "reliability": "C",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
-    "68bea796-7b07-59eb-8a3d-c4ff38922d1c": {
-      "title": "Ceramics for the Archaeologist, by Anna O. Shepard, Carnegie Institution of Washington Publication 609",
-      "authors": [
-        "ANNA O. SHEPARD"
-      ],
-      "publisher": null,
-      "year": 2007,
-      "url": "https://publicationsonline.carnegiescience.edu/publications_online/Ceramics_arch.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "e752952c-3c4e-51cd-8399-2f3178a52046": {
