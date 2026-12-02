@@ -26,7 +26,21 @@ const SLOTS = ["masthead-picture", "masthead-lede", "data-credits"];
 const GROUPS = ["Government records", "Scholarship", "Museums and references", "Community and press", "Compound records"];
 const RECORDS = { COMPOUND_RECORD: "Compound records", GI_JOURNAL: "Government records", GOVERNMENT_REPORT: "Government records" };
 const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Scholarship", DATASET: "Scholarship", ENCYCLOPEDIA: "Museums and references" };
-const RELIABILITY = { A: "A · peer-reviewed or official", B: "B · reputable reference", C: "C · general web", D: "D · unknown" };
+const RELIABILITY = { A: "A · peer-reviewed journal, statutory record or standard", B: "B · government, university, museum or reference body", C: "C · general web", D: "D · unknown" };
+const GRADE_ORDER = ["A", "B", "C", "D"];
+const ARCHIVED = /^https?:\/\/web\.archive\.org\/web\/[^/]+\/(https?:\/\/.+)$/i;
+const HOST_BYLINES = [
+  [/(^|\.)cameo\.mfa\.org$/i, "CAMEO, Museum of Fine Arts, Boston"],
+  [/(^|\.)wikipedia\.org$/i, "Wikipedia"],
+  [/(^|\.)wikisource\.org$/i, "Wikisource"],
+  [/(^|\.)dsal\.uchicago\.edu$/i, "Digital South Asia Library, University of Chicago"]
+];
+const GROUP_BY_HOST = [
+  [/(^|\.)(gov\.in|nic\.in|gov|sansad\.in|ipindia\.gov\.in|who\.int|europa\.eu)$/i, "Government records"],
+  [/(^|\.)(doi\.org|springer\.com|sciencedirect\.com|mdpi\.com|wiley\.com|tandfonline\.com|biomedcentral\.com|nature\.com|ias\.ac\.in|icar\.org\.in|zenodo\.org|core\.ac\.uk|carnegiescience\.edu|ac\.uk|edu|ac\.in|res\.in|jisem-journal\.com|ijssrr\.com|archive\.org)$/i, "Scholarship"],
+  [/(^|\.)(wikipedia\.org|wikisource\.org|britannica\.com|mfa\.org|metmuseum\.org|vam\.ac\.uk|britishmuseum\.org|digitalfire\.com|dsource\.in|sahapedia\.org|uchicago\.edu)$/i, "Museums and references"],
+  [/(^|\.)(pubchem\.ncbi\.nlm\.nih\.gov)$/i, "Compound records"]
+];
 const GRADES = ["A", "B", "C", "D"];
 const SHORT_TITLE_LIMIT = 72;
 const NOT_A_TITLE = /^[A-Za-z]:[\\/]|[\\]|\.(?:pmd|docx?|pdf|indd|xlsx?)$|\[\d+\]/i;
@@ -100,8 +114,20 @@ function byline(source) {
   return named || source.publisher || "";
 }
 
+function hostOf(url) {
+  try {
+    const archived = ARCHIVED.exec(url ?? "");
+    return new URL(archived ? archived[1] : url).hostname.replace(/^www\./, "");
+  } catch {
+    return "";
+  }
+}
+
 function kindGroup(source) {
   if (RECORDS[source.kind]) return RECORDS[source.kind];
+  if (WRITINGS[source.kind]) return WRITINGS[source.kind];
+  const host = hostOf(source.url);
+  for (const [pattern, group] of GROUP_BY_HOST) if (pattern.test(host)) return group;
   if (/\b(museum|archives?|gallery)\b/i.test(source.publisher ?? "")) return "Museums and references";
   return WRITINGS[source.kind] ?? (/\b(university|institute)\b/i.test(source.publisher ?? "") ? "Scholarship" : "Community and press");
 }
@@ -162,6 +188,13 @@ function worked(held) {
     }
     source.title = plain(decoded(source.title));
     source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
+    const archived = ARCHIVED.exec(source.url ?? "");
+    if (archived && !named?.byline) {
+      const host = hostOf(source.url);
+      const known = HOST_BYLINES.find(([pattern]) => pattern.test(host));
+      source.authors = [];
+      source.publisher = known ? `${known[1]}, via the Internet Archive` : `${host}, via the Internet Archive`;
+    }
     if (source.publisher && BOILERPLATE.test(String(source.publisher).trim())) source.publisher = null;
   }
   const groups = new Map();
@@ -181,6 +214,8 @@ function worked(held) {
   const canonical = new Map();
   for (const ids of groups.values()) {
     const first = ids.find((id) => held.sources[id].page === ownPage) ?? ids[0];
+    const best = ids.map((id) => held.sources[id].reliability).filter((grade) => GRADE_ORDER.includes(grade)).sort((a, b) => GRADE_ORDER.indexOf(a) - GRADE_ORDER.indexOf(b))[0];
+    if (best) held.sources[first].reliability = best;
     for (const id of ids) canonical.set(id, first);
   }
   for (const fact of Object.values(held.facts)) {
@@ -512,8 +547,10 @@ function sourceList(held, numbers, counts, drawnCounts) {
   const ownPage = held.pages[0]?.slug;
   const names = new Map(held.pages.map((page) => [page.slug, page.name]));
   const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
-  return GROUPS.map((title) => {
-    const rows = ordered.filter(([id]) => kindGroup(held.sources[id]) === title).map(([id, n]) => {
+  const groupOf = (id) => (held.sources[id].page !== ownPage ? `From the ${names.get(held.sources[id].page) ?? held.sources[id].page} monograph, counted apart` : kindGroup(held.sources[id]));
+  const titles = [...GROUPS, ...[...new Set(ordered.map(([id]) => groupOf(id)))].filter((title) => !GROUPS.includes(title))];
+  return titles.map((title) => {
+    const rows = ordered.filter(([id]) => groupOf(id) === title).map(([id, n]) => {
       const source = held.sources[id];
       const by = [byline(source), source.year].filter(Boolean).join(", ");
       const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${RELIABILITY[source.reliability]}</span>` : "";
@@ -527,12 +564,16 @@ function sourceList(held, numbers, counts, drawnCounts) {
 }
 
 function provenance(held, numbers) {
-  const total = numbers.size;
-  const tally = GRADES.map((grade) => [grade, [...numbers.keys()].filter((id) => held.sources[id].reliability === grade).length]).filter(([, count]) => count);
+  const ownPage = held.pages[0]?.slug;
+  const own = [...numbers.keys()].filter((id) => held.sources[id].page === ownPage);
+  const apart = numbers.size - own.length;
+  const total = own.length;
+  const tally = GRADES.map((grade) => [grade, own.filter((id) => held.sources[id].reliability === grade).length]).filter(([, count]) => count);
   const ungraded = total - tally.reduce((sum, [, count]) => sum + count, 0);
   const spoken = [...tally.map(([grade, count]) => `${count} graded ${grade}`), ...(ungraded ? [`${ungraded} not graded`] : [])].join(", ");
   const strip = tally.map(([grade, count]) => `<span class="rs-g"><span class="rel ${grade}" aria-hidden="true"></span>${grade}&#8239;${count}</span>`).join("");
-  return `<span>Drawn from ${total} ${total === 1 ? "source" : "sources"}</span><span class="rel-strip" role="img" aria-label="Reliability of the ${total} sources: ${spoken}">${strip}</span>`;
+  const kin = apart ? `, and ${apart} from kin monographs counted apart` : "";
+  return `<span>Drawn from ${total} ${total === 1 ? "source" : "sources"}${kin}</span><span class="rel-strip" role="img" aria-label="Reliability of the ${total} sources: ${spoken}">${strip}</span>`;
 }
 
 function citeData(held, numbers, quotes) {
