@@ -2642,9 +2642,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The base is mainly fixed on the product (if round in shape) on the potter\"s wheel. The product is turned upside down over the potter\"s wheel",
+          "locator": "The Process, Attaching the Base, p. 20"
+        },
+        {
           "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
           "quote": "Rather than making a foot with a plaster mold, the dried, plaster-cast form is placed upside down on a potter's wheel and the foot is thrown directly onto the form.",
           "locator": "line 8"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "A small amount of dough is used along with some water to make the base.",
+          "locator": "The Process, Attaching the Base, p. 20"
         }
       ]
     },
@@ -3707,6 +3717,11 @@
           "locator": "Conclusions, p. 553"
         },
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "High alumina is attributable to local sand used, while locally occurring reh or sajji mitti was the mineral soda flux utilised in their production. Alkali feldspars present in the sand",
+          "locator": "section 6, Conclusions, p. 553"
+        },
+        {
           "sourceId": "43aad5c0-63b3-5ca9-8568-7881535f849f",
           "quote": "Glazes of tiles employed at Delhi in the Mughal period are notably different in their chemical composition from those of glazed ceramics typically associated with the central Islamic lands,",
           "locator": "Conclusions, p. 553"
@@ -3727,6 +3742,11 @@
           "sourceId": "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a",
           "quote": "and D-galacturonic acid in a molar ratio of 3:2:1 with trace amounts of ketohexose [19].",
           "locator": "Introduction, p. 2, line 69"
+        },
+        {
+          "sourceId": "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62",
+          "quote": "The gum contains D-galactose, L-rhamnose, and D-galacturonic acid in a molar ratio of 3:2:1 with trace amounts of ketohexose",
+          "locator": "Introduction, paragraph 6"
         }
       ]
     },
@@ -3945,6 +3965,11 @@
           "sourceId": "8d1c002b-1b22-5e6e-beb1-a5b9821e6f81",
           "quote": "At 870 °C quartz ceases to be stable but, in the absence of fluxes, does not alter until a much higher temperature is reached, when, depending on the temperature and nature of the fluxes present, it is converted into the polymorphs of cristobalite and / or tridymite.",
           "locator": "paragraph 2"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "A second inversion point of quartz at which it is transformed to the mineral tridymite occurs at 870°C, but this change is sluggish and occurs only under favorable conditions.",
+          "locator": "Ceramic Materials, Effects of heat on temper, p. 29"
         }
       ]
     },
@@ -4039,9 +4064,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The lumps of oxides are mixed with edible gum and made into powdered form by grinding. Edible gum acts as a binding agent.",
+          "locator": "The Process, Color Making, p. 21"
+        },
+        {
           "sourceId": "97d8b909-75ca-514c-b32b-334a24b23b26",
           "quote": "In order to create the underglaze colors, oxides are mixed with gum, which acts as a binding agent.",
           "locator": "line 11"
+        },
+        {
+          "sourceId": "de919e6e-71fe-524f-a621-6db14064e95f",
+          "quote": "The designs/outlines made on the products are now filled with the oxide colors using fine brushes.",
+          "locator": "The Process, Painting, p. 21"
         },
         {
           "sourceId": "14f63731-c804-5342-b62f-f1af9c50c5bd",
@@ -4295,6 +4330,16 @@
           "locator": "paragraph 5"
         },
         {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "This water hull that surrounds and separates them is thin enough to allow attractive forces to operate.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "The water film acts as a lubricant allowing the minute plates to glide over one another.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
           "sourceId": "9ca8854f-c20b-5db5-bce0-0c0b8ec2d215",
           "quote": "In kaolinite clay, the bonding between plates is provided by a film of water molecules that hydrogen bond the plates together.",
           "locator": "paragraph 5"
@@ -4329,9 +4374,19 @@
           "locator": "paragraph 18"
         },
         {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "Shattering of pottery from steam trapped by too rapid firing",
+          "locator": "Ceramic Processes, Firing schedule, Water smoking, p. 81"
+        },
+        {
           "sourceId": "92a9174e-bb5d-5cee-b125-d1e0dceac966",
           "quote": "Fast Firing: Fast firing can cause the mechanical and eventually the chemical water in the clay to release explosive steam.",
           "locator": "paragraph 61"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "Thorough drying is essential; otherwise expansion of steam on firing will shatter a vessel.",
+          "locator": "Ceramic Processes, Firing, p. 87"
         }
       ]
     },
@@ -4609,6 +4664,11 @@
           "sourceId": "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a",
           "quote": "which when collected is thermogenic, semi-transparent, pale, sweet in taste, a sedative in nature, and slightly soluble in water, though it swells in water to form a transparent mass.",
           "locator": "section 3, p. 3, lines 133-134"
+        },
+        {
+          "sourceId": "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62",
+          "quote": "semi-transparent, pale, sweet in taste, a sedative in nature, and slightly soluble in water, though it swells in water to form a transparent mass",
+          "locator": "section 3, paragraph 15"
         }
       ]
     },
@@ -4698,6 +4758,11 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62",
+          "quote": "Gum katira and its derivatives exhibit specific characteristics, such as high levels of swelling in water, significant viscosity, excellent flow properties, and high water retention",
+          "locator": "Introduction, paragraph 6"
+        },
+        {
           "sourceId": "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a",
           "quote": "Gum katira and its derivatives exhibit specific characteristics, such as high levels of swelling in water, significant viscosity, excellent flow properties, and high water retention [17].",
           "locator": "Introduction, p. 2, lines 70-71"
@@ -4718,6 +4783,16 @@
           "sourceId": "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a",
           "quote": "The gum katira is obtained from C. religiosum Linn. (Family Cochlospermaceae) and has been used in foods and pharmaceutical preparations for thousands of years [19,59,60].",
           "locator": "section 2, p. 3, lines 124-125"
+        },
+        {
+          "sourceId": "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62",
+          "quote": "The gum katira is obtained from C. religiosum Linn. (Family Cochlospermaceae)",
+          "locator": "section 2, paragraph 13"
+        },
+        {
+          "sourceId": "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62",
+          "quote": "Gum katira is a natural plant exudate obtained from the stem bark of Cochlospermum religiosum",
+          "locator": "Introduction, paragraph 6"
         }
       ]
     },
@@ -4828,6 +4903,16 @@
       "field": "MATERIALS",
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "It is believed that the force of the surface film of water which holds particles together explains the yield point. The sliding of platelike particles across each other influences extensibility.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
+        {
+          "sourceId": "68bea796-7b07-59eb-8a3d-c4ff38922d1c",
+          "quote": "A workable clay should have a high enough yield point to prevent accidental deformation before drying and a large enough extensibility to allow for forming without cracking.",
+          "locator": "Ceramic Materials, Plasticity, p. 15"
+        },
         {
           "sourceId": "9ca8854f-c20b-5db5-bce0-0c0b8ec2d215",
           "quote": "The bonds are weak enough to allow the plates to slip past each other when the clay is being moulded, but strong enough to hold the plates in place and allow the moulded clay to retain its shape after it is moulded.",
@@ -5827,6 +5912,16 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Coggin Brown and Dey (1955) mention that the cobalt ore, locally referred to as sehta, was extracted by the crushing and panning of black slate taken from the copper mines",
+          "locator": "section 5, p. 551"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "the concentrate so produced used as a colourant for blue enamel work by jewellers",
+          "locator": "section 5, p. 551"
+        },
+        {
           "sourceId": "324541a0-7666-5e18-9b68-7c2e6f2420df",
           "quote": "Coggin Brown and Dey (1955) mention that the cobalt ore, locally referred to as sehta, was extracted by the crushing and panning of black slate taken from the copper mines, the concentrate so produced used as a colourant for blue enamel work by jewellers.",
           "locator": "Section 5, p. 551"
@@ -5921,6 +6016,11 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "On analyses by Mallet (1887), the mineral was found to contain 28 wt% cobalt and 44 wt% arsenic together with traces of nickel",
+          "locator": "section 5, p. 551"
+        },
+        {
           "sourceId": "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e",
           "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan,",
           "locator": "Section 5, p. 551"
@@ -5929,6 +6029,16 @@
           "sourceId": "c25c8b86-38ed-5821-bc1d-8bcb68dddb7e",
           "quote": "On analyses by Mallet (1887), the mineral was found to contain 28 wt% cobalt and 44 wt% arsenic together with traces of nickel, other impurities present being iron and sulphur.",
           "locator": "Section 5, p. 551"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "other impurities present being iron and sulphur",
+          "locator": "section 5, p. 551"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan, adjoining Delhi",
+          "locator": "section 5, p. 551"
         }
       ]
     },
@@ -5938,9 +6048,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri",
+          "locator": "section 5, p. 551"
+        },
+        {
           "sourceId": "38558367-1a99-5405-85fe-3ab1cb18646b",
           "quote": "Cobaltite is however also known to occur in India in the ancient Babai copper mines at Khetri in the province of Rajasthan, adjoining Delhi",
           "locator": "Section 5, p. 551"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "in the province of Rajasthan, adjoining Delhi",
+          "locator": "section 5, p. 551"
         }
       ]
     },
@@ -6970,6 +7090,11 @@
           "sourceId": "09bb7ea7-428e-5e49-b53b-30a5ea8b3cb9",
           "quote": "there is thus strong reason to suggest that the cobalt colourant employed in the Delhi glazes was sourced locally from the Khetri mines in Rajasthan, of which it bears its signature.",
           "locator": "Section 5, p. 552"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Given the close similarity in the cobalt:arsenic ratio of the analysed dark blue glazes and the cobaltite ore from Khetri, and for reasons as detailed above, there is thus strong reason to suggest that the cobalt colourant employed in the Delhi glazes was sourced locally",
+          "locator": "section 5, p. 552"
         }
       ]
     },
@@ -6996,6 +7121,11 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Although the extraction of sehta reportedly ceased in 1908 CE, being replaced by an imported variety of cobalt of better quality",
+          "locator": "section 5, p. 551"
+        },
+        {
           "sourceId": "ba074759-885d-5806-9fd4-3b5e9e452023",
           "quote": "Although the extraction of sehta reportedly ceased in 1908 CE, being replaced by an imported variety of cobalt of better quality (Coggin-Brown and Dey, 1955),",
           "locator": "Section 5, p. 551"
@@ -7018,8 +7148,18 @@
           "locator": "Abstract, p. 546"
         },
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Analysis shows that the tiles have stonepaste bodies, indicating that they form part of the family of Islamic ceramics",
+          "locator": "Abstract, p. 546"
+        },
+        {
           "sourceId": "6c705181-a4f7-5ee9-a3c6-bddfb7fab6bc",
           "quote": "The character and composition of thirty tile samples from Mughal buildings at Delhi, in northern India, were investigated by EPMA-WDS and SEM-EDS.",
+          "locator": "Abstract, p. 546"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "The character and composition of thirty tile samples from Mughal buildings at Delhi, in northern India, were investigated",
           "locator": "Abstract, p. 546"
         }
       ]
@@ -7030,9 +7170,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "A tradition of tiling commenced in Delhi and its environs during the reign of the Lodhi Sultans (1451e1526 CE)",
+          "locator": "section 2, p. 546"
+        },
+        {
           "sourceId": "6d183a81-00d5-53aa-9713-83a9bd8857aa",
           "quote": "A tradition of tiling commenced in Delhi and its environs during the reign of the Lodhi Sultans (1451e1526 CE), the employment of glazed tiles in shades of blue on their buildings marking the first consistent use of tiles here.",
           "locator": "Section 2, p. 546"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "the employment of glazed tiles in shades of blue on their buildings marking the first consistent use of tiles here",
+          "locator": "section 2, p. 546"
         }
       ]
     },
@@ -7042,9 +7192,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "in the reigns of the Mughal emperors Akbar (1556e1605 CE) and Jahangir (1605e1627 CE)",
+          "locator": "section 2, p. 546"
+        },
+        {
           "sourceId": "88831fd3-587b-5e19-8fd2-63396b7a34bd",
           "quote": "especially in the reigns of the Mughal emperors Akbar (1556e1605 CE) and Jahangir (1605e1627 CE). Art and architecture now became to be increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen from these",
           "locator": "Section 2, p. 546"
+        },
+        {
+          "sourceId": "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada",
+          "quote": "Art and architecture now became to be increasingly influenced by Iran and Central Asia, spurred by the emigration of architects, artisans and craftsmen",
+          "locator": "section 2, p. 546"
         }
       ]
     },
@@ -11062,6 +11222,18 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "4441cd8f-cf1e-5720-a9d4-fe3cf6a4fada": {
+      "title": "Tradition and indigeneity in Mughal architectural glazed tiles",
+      "authors": [
+        "M.S. Gill"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://discovery.ucl.ac.uk/id/eprint/1436575/1/1-s2.0-S0305440314002283-main.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "ff06bea1-3ce2-50d5-8bd9-66e8f568f00a": {
       "title": "Recent Progress on Modified Gum Katira Polysaccharidesand Their Various Potential Applications",
       "authors": [
@@ -11072,6 +11244,24 @@
       "url": "https://www.mdpi.com/2073-4360/14/17/3648/pdf?version=1662125936",
       "kind": "OTHER",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "21b8a31a-3ad0-55f1-b7ef-8d187ad74e62": {
+      "title": "Recent Progress on Modified Gum Katira Polysaccharides and Their Various Potential Applications",
+      "authors": [
+        "Mahendra Singh",
+        "Chaitany Jayprakash Raorane",
+        "Alka",
+        "Divya Shastri",
+        "Vinit Raj",
+        "Seong-Cheol Kim",
+        "Minkal Tuteja"
+      ],
+      "publisher": "Polymers",
+      "year": 2022,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9460252/",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "d6d6e9db-deae-5f16-872a-83f7428d828b": {
@@ -11144,6 +11334,18 @@
       "url": "https://en.wikipedia.org/wiki/Quartz_inversion",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "68bea796-7b07-59eb-8a3d-c4ff38922d1c": {
+      "title": "Ceramics for the Archaeologist, by Anna O. Shepard, Carnegie Institution of Washington Publication 609",
+      "authors": [
+        "ANNA O. SHEPARD"
+      ],
+      "publisher": null,
+      "year": 2007,
+      "url": "https://publicationsonline.carnegiescience.edu/publications_online/Ceramics_arch.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "e752952c-3c4e-51cd-8399-2f3178a52046": {

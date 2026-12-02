@@ -1,20 +1,6 @@
 {
   "schemaVersion": 1,
   "pictures": {
-    "blue-pottery-shop-shelves-jaipur": {
-      "files": [
-        "blue-pottery-shop-shelves-jaipur-500.jpg",
-        "blue-pottery-shop-shelves-jaipur-960.jpg"
-      ],
-      "shows": "Shelves of blue pottery jars, vases, cups and planters in cobalt, turquoise, yellow and green, made in Jaipur",
-      "author": "Atcelsius",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Blue_pottery_from_Jaipur_2.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-02",
-      "changes": "cropped"
-    },
     "raja-rani-vase-albert-hall": {
       "files": [
         "raja-rani-vase-albert-hall-500.jpg",
@@ -1890,6 +1876,20 @@
       "via": "iNaturalist",
       "retrieved": "2026-12-02",
       "changes": null
+    },
+    "designer-vase-jaipur": {
+      "files": [
+        "designer-vase-jaipur-500.jpg",
+        "designer-vase-jaipur-960.jpg"
+      ],
+      "shows": "A tall blue pottery vase from Jaipur, its neck and body painted with small flowers on a turquoise and cobalt ground, with a yellow-ground panel of a tree, under a glossy glaze",
+      "author": "Neek-Theri",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Blue_Pottery_Designer_Vase.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
     }
   }
 }
