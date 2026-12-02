@@ -457,3 +457,201 @@ Every field photograph not placed above, whole, for the drawer gallery: two colu
 - Flickr, lorises, "Jaipur pottery closeup" and "blue pottery from Jaipur" (CC BY-NC-SA 2.0, 1024 px): usable second choices for the market chapter. Flickr, chamko rani, a Jaipur stall (CC BY-SA 2.0, 1024 px): identifiable people at close range.
 - V&A IM.84-1926, a tile of "ground feldspar and starch", and IS.136-1886, a huqqa base: usable second choices at 768 px. V&A Delhi pieces IM.57-1917, IM.146-1923, IS.47-1884, IS.49-1884 and IS.50-1884: other Delhi candidates for Fig. 52.
 - *Sterculia urens* on Commons (Dinesh Valke, CC BY-SA 2.0): branches only.
+
+## Pictures lane 2
+
+The second pictures lane, 2 December 2026, for the process and the people the first lane could not picture. It adds 32 pictures: 29 from D'source's documentation of the craft, which pictures every stage from the dough to the closed kiln, and three of the land's plants. Every file is in `img/` with its entry in `img/credits.json`. Each picture is shown once on the page, so where a picture is offered to two slots, the builder places it in one.
+
+### Rules that travel with these files
+
+- **D'source's licence.** D'source's About page states: "D'source content is licensed under Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License" (https://www.dsource.in/about, read 2 December 2026). The resource's own pages carry no other statement, so the site's statement governs them. `research-land.md` lists the source's licence as "none stated"; this statement corrects that. CC BY-NC-SA allows a crop: record it in `changes`, and the cropped picture stays under the same licence.
+- **D'source's credit.** The resource, "Blue Pottery - Jaipur: Art of Blue Glaze Pottery", credits its "Documentation and Content" to Prof. Dr. Bibhudutta Baral, Anisha Crasto and Anushree Kumar of NID Bengaluru, and names no photographer. `credits.json` gives the author as "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru", via "D'source (IDC, IIT Bombay)". Each entry's `source` is the gallery page the picture sits on; the picture opens there in a lightbox and has no page of its own. The file numbers below are the gallery's own (`.../minigallery/<gallery>/<n>.jpg`).
+- **Sizes.** D'source serves its pictures at 800 px on the long side. The `-960.jpg` keeps that native size (800×533 or 533×800) and is never enlarged. Use the true width in `srcset`: `-960.jpg 800w`, or `533w` for an upright picture.
+- **Places.** D'source documents the craft at Kot Jewar: its introduction calls Kot Jewar "the next big center after Jaipur", and its "People and Place" page pictures the village. Its process captions name no place, so the captions below name Kot Jewar only where D'source's own caption does (two pictures).
+- **People.** The people below are published by D'source at work. Its posed family portrait and its photograph of children are not taken (see "Seen and not taken").
+- **Captions** state only what the picture shows and what its record says. D'source's caption is quoted in each entry; a claim about the craft drawn from D'source's text belongs to the cited sentence beside the picture.
+
+### P7. Fig. 13, the mould and the ash (chapter 4, `fig-mould-ash`): filled
+
+Six pictures, in the order of the work: flatten, line the mould, fill with ash, turn out, dry, brush out. They can run as a strip beside the section drawing. May crop: yes, all six. Source page: https://www.dsource.in/resource/blue-pottery-jaipur/making-process (gallery 2394).
+
+- **`dough-flattened-like-chapati`** (gallery 2394, no. 5): `dough-flattened-like-chapati-500.jpg` 500×333, `dough-flattened-like-chapati-960.jpg` 800×533. D'source: "The dough is flattened in a round shape like chapatti."
+  - Alt: "A hand pressing a round of pale dough flat on a stone floor with a small block, the other hand steadying it."
+  - Caption: "Dough flattened into a round, like a chapatti."
+- **`dough-set-in-mould`** (no. 6): `dough-set-in-mould-500.jpg` 500×333, `dough-set-in-mould-960.jpg` 800×533. D'source: "The round shaped dough is placed in the mold and the mold is wiggled until dough sets properly inside the mold."
+  - Alt: "Two hands cupping a white plaster mould lined with the round of dough, its ruffled edge standing above the rim."
+  - Caption: "The round of dough set into the mould, which is wiggled until the dough settles."
+- **`raakh-filled-into-mould`** (no. 8): `raakh-filled-into-mould-500.jpg` 500×333, `raakh-filled-into-mould-960.jpg` 800×533. D'source: "The raakh is filled inside the mold."
+  - Alt: "One hand pressing grey ash into the dough-lined mould while the other holds a handful of ash; trimmed scraps of dough lie beside it."
+  - Caption: "Raakh, burnt wood dust, filled into the lined mould."
+- **`mould-turned-out`** (no. 9): `mould-turned-out-500.jpg` 500×333, `mould-turned-out-960.jpg` 800×533. D'source: "The mold is turned upside down to remove the shaped dough."
+  - Alt: "Hands turning a white mould over on the floor to release the shaped piece, smudges of ash round it."
+  - Caption: "The mould turned upside down to release the shaped dough."
+- **`cast-cups-drying-with-raakh`** (no. 11): `cast-cups-drying-with-raakh-500.jpg` 500×333, `cast-cups-drying-with-raakh-960.jpg` 800×533. D'source: "The dried products, after removing the raakh are now ready for finishing process."
+  - Alt: "From above, nine white cast cups standing together on a dusty floor, each still full of grey ash."
+  - Caption: "Cast cups drying, still full of raakh."
+  - Note: D'source's caption speaks of the pieces after the raakh is removed, while the picture shows it still inside; the caption above says only what is seen.
+- **`raakh-brushed-off-with-koochi`** (no. 12): `raakh-brushed-off-with-koochi-500.jpg` 500×333, `raakh-brushed-off-with-koochi-960.jpg` 800×533. D'source: "The dried raakh is brushed off using a koochi (small broom)."
+  - Alt: "Hands brushing dried ash out of a white cup with a small broom of grass stalks bound with string."
+  - Caption: "Dried raakh brushed out with a koochi, a small broom."
+
+### Fig. 11, the stages (chapter 4, `fig-making-stages`): finishing
+
+May crop: yes. Source page: making-process (gallery 2394).
+
+- **`edges-rubbed-on-stone`** (no. 13): `edges-rubbed-on-stone-500.jpg` 500×333, `edges-rubbed-on-stone-960.jpg` 800×533. D'source: "Rough edges are smoothened by rubbing on a stone."
+  - Alt: "A hand rubbing an upturned white cup in circles on a stone slab, rings of white dust round it."
+  - Caption: "Rough edges smoothed by rubbing on a stone."
+- **`base-turned-on-wheel`** (no. 17): `base-turned-on-wheel-500.jpg` 500×750, `base-turned-on-wheel-960.jpg` 533×800. D'source: "The base is attached using potter's wheel."
+  - Alt: "From above, a young man bent over a round stone wheel head, his hands round a small white piece at its centre."
+  - Caption: "A base attached on the potter's wheel."
+- **`workshop-smoothing-pieces`** (no. 18): `workshop-smoothing-pieces-500.jpg` 500×333, `workshop-smoothing-pieces-960.jpg` 800×533. D'source: "The product is again smoothened after drying."
+  - Alt: "A young man seated cross-legged on a workshop floor, smoothing a round white piece pierced with holes; stacks of white pieces round him and a pale green wall behind."
+  - Caption: "A dried piece smoothed again in the workshop."
+  - Also offered to P22 (people at work) and to the drying pieces of a workshop.
+
+### Fig. 18, painting (chapter 5, `fig-oxide-lab`, and the P9 opener)
+
+May crop: yes. Source pages: making-process (gallery 2394) and tools-and-raw-materials (gallery 2387).
+
+- **`design-outlined-by-hand`** (making-process no. 20): `design-outlined-by-hand-500.jpg` 500×333, `design-outlined-by-hand-960.jpg` 800×533. D'source: "Artisan designs from their imagination."
+  - Alt: "Hands holding a white disc while a fine brush outlines a black flower inside a black ring."
+  - Caption: "An artisan outlining a design by hand."
+  - The outline is drawn on a piece held in the hand, not on a turning wheel.
+- **`design-filled-with-oxide-colours`** (no. 21): `design-filled-with-oxide-colours-500.jpg` 500×333, `design-filled-with-oxide-colours-960.jpg` 800×533. D'source: "The designs on the products are filled with the oxide colors after sketching."
+  - Alt: "Hands holding a white disc while a brush fills an outlined flower with green; its leaves are painted orange-brown."
+  - Caption: "The sketched design filled with oxide colours."
+- **`painted-pieces-drying`** (no. 22): `painted-pieces-drying-500.jpg` 500×333, `painted-pieces-drying-960.jpg` 800×533. D'source: "The product is kept for drying after painting."
+  - Alt: "Six small round painted pieces on a grey floor, on yellow, lilac and brown grounds, each with a white elephant under a red and white cloth."
+  - Caption: "Painted pieces left to dry."
+- **`oxide-colour-pots`** (tools-and-raw-materials no. 12): `oxide-colour-pots-500.jpg` 500×333, `oxide-colour-pots-960.jpg` 800×533. D'source: "Oxide colors used to paint on products."
+  - Alt: "From above, a pot of brushes beside open pots of grey, black, brown, yellow and green colour, a palette knife resting in one."
+  - Caption: "Oxide colours used to paint the pieces."
+  - Note: the paint pots the gap list asked of the field team for each paste's colour before firing (**G24**). Which oxide makes which colour is the cited sentence's to say.
+
+### The glaze (chapter 5, `fig-glaze-coat`)
+
+May crop: yes. Source page: making-process (gallery 2394).
+
+- **`piece-dipped-in-glaze`** (no. 23): `piece-dipped-in-glaze-500.jpg` 500×333, `piece-dipped-in-glaze-960.jpg` 800×533. D'source: "The product is dipped in final solution of glaze to obtain shine."
+  - Alt: "A hand lifting a small white piece out of a basin of white glaze, the glaze running off it; rows of white pieces behind."
+  - Caption: "A piece dipped in the glaze."
+- **`glazed-pieces-drying`** (no. 24): `glazed-pieces-drying-500.jpg` 500×333, `glazed-pieces-drying-960.jpg` 800×533. D'source: "The excess solution is removed and kept for drying."
+  - Alt: "A glaze-coated hand holding a small white bowl over the basin, dozens of glazed bowls laid out behind."
+  - Caption: "The excess glaze removed and the pieces set out to dry."
+
+### P12. The kiln (chapter 6, the Fire opener and `fig-dome-kiln`)
+
+D'source's own kiln, its loading and its closing. Unlike the first lane's Sanganer kilns, whose records name only "pottery", these are blue pottery's own; `bhatti-kiln-being-loaded` is the stronger Fire opener. May crop: yes, all four.
+
+- **`bhatti-kiln-being-loaded`** (tools-and-raw-materials no. 18, gallery 2387): `bhatti-kiln-being-loaded-500.jpg` 500×333, `bhatti-kiln-being-loaded-960.jpg` 800×533. Source page: https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials. D'source: "Traditional Bhatti used to fire the products."
+  - Alt: "A large domed kiln of plastered clay in a yard, two men working at the opening on its top, firewood heaped behind."
+  - Caption: "A traditional bhatti, the kiln that fires the pieces, with two men at its top."
+- **`pieces-between-patiya`** (making-process no. 26): `pieces-between-patiya-500.jpg` 500×333, `pieces-between-patiya-960.jpg` 800×533. D'source: "Products are placed between the two patiya (cement plates) and separated by nails."
+  - Alt: "Two white cylindrical pieces on a white plate, a second plate resting above them on terracotta stands."
+  - Caption: "Pieces set between two patiya, cement plates, for the kiln."
+- **`pieces-stacked-in-kiln`** (no. 27): `pieces-stacked-in-kiln-500.jpg` 500×333, `pieces-stacked-in-kiln-960.jpg` 800×533. D'source: "The final products are stacked inside the furnace."
+  - Alt: "Looking down into the kiln: dozens of white cylindrical pieces stacked in tiers, terracotta stands among them."
+  - Caption: "Pieces stacked inside the kiln."
+- **`kiln-closed-with-plates`** (no. 28): `kiln-closed-with-plates-500.jpg` 500×333, `kiln-closed-with-plates-960.jpg` 800×533. D'source: "Furnace is closed by cement/terracotta plates."
+  - Alt: "Broad pale plates laid over the white pieces stacked inside the dome of the kiln."
+  - Caption: "The kiln closed with cement and terracotta plates."
+
+### P22. People (chapter 13, the People opener and `fig-who-makes`)
+
+People at work, as D'source published them. May crop: yes.
+
+- **`woman-grinding-multani-mitti`** (introduction no. 3, gallery 2378): `woman-grinding-multani-mitti-500.jpg` 500×750, `woman-grinding-multani-mitti-960.jpg` 533×800. Source page: https://www.dsource.in/resource/blue-pottery-jaipur/introduction. D'source: "The women involved in grinding Multani Mitti (Fullers Earth)."
+  - Alt: "A woman in an orange veil seated on the ground, breaking pale lumps with a stone on a flat slab, crushed pieces heaped round her."
+  - Caption: "A woman grinding multani mitti, fuller's earth."
+  - The strongest People opener: the craft's work, a person, and a material of the dough in one frame. D'source's wider view of the same scene (making-process no. 1) is not taken.
+- **`raw-material-sieved`** (making-process no. 2): `raw-material-sieved-500.jpg` 500×333, `raw-material-sieved-960.jpg` 800×533. D'source: "The grounded raw material is sieved with Jaali (Iron Sieve)."
+  - Alt: "A young man crouched on a floor, sieving white powder through a round iron sieve into a basin, a heap of powder beside him."
+  - Caption: "Ground raw material sieved through a jaali, an iron sieve."
+- Also at work: `workshop-smoothing-pieces`, `base-turned-on-wheel` and `bhatti-kiln-being-loaded` above.
+- **Not filled:** Kripal Singh Shekhawat and his own work (see "Still no picture").
+
+### Kot Jewar (chapter 7, `fig-drying-roof`; chapter 13)
+
+May crop: yes. Source pages: introduction (gallery 2378) and people-and-place (gallery 2381).
+
+- **`kot-jewar-rooftop-drying`** (introduction no. 6): `kot-jewar-rooftop-drying-500.jpg` 500×750, `kot-jewar-rooftop-drying-960.jpg` 533×800. D'source: "A typical work environment at Kot Jewar."
+  - Alt: "A long flat rooftop with rows of small white pieces set out to dry, basins, a bucket and a broom in front, the village and fields beyond."
+  - Caption: "A rooftop work place at Kot Jewar, pieces set out to dry."
+  - The picture for `fig-drying-roof`, whose figure is the roof's drying season.
+- **`kot-jewar-village-hills-ponds`** (people-and-place no. 4): `kot-jewar-village-hills-ponds-500.jpg` 500×333, `kot-jewar-village-hills-ponds-960.jpg` 800×533. Source page: https://www.dsource.in/resource/blue-pottery-jaipur/people-and-place. D'source: "The village of Kot Jewer is surrounded by hills, sand dunes and ponds."
+  - Alt: "From a rooftop: flat roofs, a thatched hut and trees, then a pond, a sandy plain and low hills on the horizon."
+  - Caption: "Kot Jewar, with ponds, sand and hills round the village."
+
+### The dough's materials (chapter 3, `fig-dough-parts` and `fig-dough-binders`; chapter 8)
+
+The five materials of the dough as D'source photographed them at the workshop: the craft's own, where P4 shows Multan's earth and P5 a gum from Iran. `multani-mitti-lumps-workshop` and `katira-gond-in-hand` are the stronger pictures for Fig. 10 (`fig-dough-binders`). May crop: yes, all five. Source page: tools-and-raw-materials (gallery 2387).
+
+- **`quartz-powder-in-hand`** (no. 1): `quartz-powder-in-hand-500.jpg` 500×333, `quartz-powder-in-hand-960.jpg` 800×533. D'source: "Quartz- the main raw material in blue pottery."
+  - Alt: "A hand held out with a heap of fine white powder in its palm."
+  - Caption: "Quartz, the main raw material."
+- **`saaji-lumps-in-hand`** (no. 2): `saaji-lumps-in-hand-500.jpg` 500×333, `saaji-lumps-in-hand-960.jpg` 800×533. D'source: "Lumps of salt sajja."
+  - Alt: "An open palm holding a dozen grey, glittering lumps."
+  - Caption: "Lumps of saaji salt."
+- **`scrap-glass-kaanch`** (no. 3): `scrap-glass-kaanch-500.jpg` 500×333, `scrap-glass-kaanch-960.jpg` 800×533. D'source: "Kaanch (Glass)."
+  - Alt: "A clear, glassy lump lying on a dark stained floor."
+  - Caption: "Kaanch, glass."
+- **`multani-mitti-lumps-workshop`** (no. 4): `multani-mitti-lumps-workshop-500.jpg` 500×333, `multani-mitti-lumps-workshop-960.jpg` 800×533. D'source: "Multani Mitti (Fullers Earth)."
+  - Alt: "Pale cream slabs of earth resting on a jute sack."
+  - Caption: "Multani mitti, fuller's earth."
+- **`katira-gond-in-hand`** (no. 5): `katira-gond-in-hand-500.jpg` 500×333, `katira-gond-in-hand-960.jpg` 800×533. D'source: "Katira Gond (Edible Gum)."
+  - Alt: "A hand holding amber and brown flakes of gum over an open white sack."
+  - Caption: "Katira gond, an edible gum."
+  - Note: which tree the gum comes from is the sources' question (**G09**), never the caption's.
+
+### The land (chapter 8)
+
+- **`kiln-firewood-stack`** (tools-and-raw-materials no. 21, gallery 2387): `kiln-firewood-stack-500.jpg` 500×333, `kiln-firewood-stack-960.jpg` 800×533. CC BY-NC-SA 4.0, D'source. D'source: "Wood used as a fuel."
+  - Alt: "A heap of cut branches and split firewood in a lane between mud walls."
+  - Caption: "Wood used as fuel for the kiln."
+  - For `fig-kiln-fuel`. D'source's text names the wood khezadi (held in `a8f17a52`); the caption does not, since the photograph's own caption does not name the tree.
+  - May crop: yes.
+- **`khejri-lopping-harsawa`**: `khejri-lopping-harsawa-500.jpg` 500×667, `khejri-lopping-harsawa-960.jpg` 960×1280. "Khejro Lopping" (LRBurdak), Wikimedia Commons, CC BY-SA 3.0. Its record: "Khejri (Prosopis cineraria) tree lopping for fodder at village Harsawa, Rajasthan".
+  - Alt: "Trees with their branches cut back to bare stumps on sandy ground, a man sitting in the crown of one, a green bush in front."
+  - Caption: "Khejri trees lopped for fodder at Harsawa, Rajasthan."
+  - For the khejri passage of `fig-plant-ledger` or `fig-kiln-fuel`: the lopping the chapter's sentences describe.
+  - May crop: yes.
+- **`khejri-tree-rajasthan`**: `khejri-tree-rajasthan-500.jpg` 500×667, `khejri-tree-rajasthan-960.jpg` 960×1280. "Prosopis cineraria - Khejri" (LRBurdak, 26 April 2008), Wikimedia Commons, CC BY-SA 4.0. Its record: "Prosopis cineraria tree known as Khejri in Rajasthani and Hindi". The record names no place.
+  - Alt: "A single tree with a rounded crown of small leaves standing on bare sandy ground under a blue sky."
+  - Caption: "A khejri tree, *Prosopis cineraria*, 2008."
+  - May crop: yes.
+- **`soda-stocksii-jodhpur`**: `soda-stocksii-jodhpur-500.jpg` 500×375, `soda-stocksii-jodhpur-960.jpg` 960×720. Denzil Britto, 10 October 2025, Jodhpur, Rajasthan, iNaturalist observation 319885128 (research grade), CC BY-NC 4.0.
+  - Alt: "A dense grey-green shrub of slender jointed stems with small pale flowers clustered along them."
+  - Caption: "*Soda stocksii*, Jodhpur, Rajasthan, October 2025."
+  - For `fig-saaji`. iNaturalist files *Haloxylon stocksii* under *Soda stocksii*. That this is the chapter's *Haloxylon recurvum* is a synonymy no held source states; until one does, the caption gives the record's name only (as **G09** for katira).
+  - May crop: yes.
+
+### Still no picture
+
+- **Kripal Singh Shekhawat or his own work.** Searched: Wikimedia Commons (his name; his article on English Wikipedia has no image), Openverse, Flickr ("kripal singh shekhawat", "Kripal Singh", "kripal kumbh") and public.resource.org's Flickr copy of the PIB archive ("Shekhawat", "Kripal"). None found (**G61**).
+- **Painting on a turning wheel.** D'source's painters hold the piece in the hand. No open picture of outlining on a wheel was found.
+- **A lit kiln.** D'source shows the kiln loaded and closed, never burning.
+- **Saaji plants in Rajasthan other than *Soda stocksii*.** iNaturalist (Rajasthan, open licences, research grade) holds *Suaeda fruticosa* only as a seedling in Jaipur, and *Caroxylon imbricatum* only as a close-up of flowers at Jodhpur; iNaturalist files *Salsola baryosma* under another species. Commons holds *Salsola imbricata* and *Suaeda* from other countries only. None taken.
+- **Fuller's earth pits.** Commons, Openverse and Flickr ("fuller's earth mine", "multani mitti", "bikaner mine", "bentonite barmer") hold no open picture of a pit in Rajasthan.
+- **Workshops at Sanganer or in Jaipur city.** Nothing beyond the first lane's Sanganer kilns.
+
+### Where this lane searched
+
+- **Flickr**, through its API with every licence that allows display with credit (BY, BY-SA, BY-NC, BY-NC-SA, BY-ND, BY-NC-ND, CC0, public domain): "blue pottery jaipur", "jaipur blue pottery workshop", "kot jewar", "blue pottery artisan", "blue pottery kiln", "neerja", "kripal singh shekhawat", "blue pottery", "jaipur pottery", "sanganer pottery", "blue pottery making", "ब्लू पॉटरी", "नीली मिट्टी के बर्तन", "jaipur ceramics", "blue pottery rajasthan", "jaipur potter", "blue pottery factory", "blue pottery india", "blue pottery workshop", "pottery workshop jaipur", "blue pottery sanganer", "blue pottery amer", "jaipur crafts", "jaipur artisan", "Leela Bordia", "blue pottery artisans", "jaipur blue", "pottery rajasthan", "potters rajasthan", "rajasthan crafts", "jaipur handicraft", "jaipur ceramic", "cobalt pottery india", "kripal kumbh", "dastkar", "blue pottery mould", "pottery painting india", "glazing pottery india", "kiln india pottery"; the tags bluepottery, sanganer, jaipur+pottery, rajasthan+pottery, jaipur+workshop, jaipur+artisan, jaipur+crafts; and the photostreams of public.resource.org (the PIB archive), Eric Parker (Sanganer, 2011), kaniths and yosibiroum. About 3,400 records read; besides the first lane's, only kaniths' photograph shows the craft's people (below).
+- **Openverse** (Flickr, Commons, iNaturalist and others): the same terms, and the plants of the Land chapter.
+- **Wikimedia Commons**: "Category:Blue Pottery of Jaipur" and its subcategory "Mythological Pottery" (18 files, all Neek-Theri's and all seen by the first lane), and searches for blue pottery with Jaipur, workshop, artisan, kiln, Sanganer, mould and making, "Kripal Singh Shekhawat", "ब्लू पॉटरी", khejri, *Prosopis cineraria*, *Salsola*, *Suaeda*, *Haloxylon*, fuller's earth and multani mitti.
+- **iNaturalist** (Rajasthan, open licences, research grade): *Haloxylon*, *Salsola*, *Suaeda*, *Prosopis cineraria*, *Cochlospermum religiosum*.
+- **D'source**: the "Blue Pottery - Jaipur" resource, all six picture pages (65 pictures), its credits and the site's licence statement.
+- **Government pages**: the Development Commissioner (Handicrafts)'s blue pottery page (handicrafts.nic.in) refused the connection on https and http. No PIB photograph of the craft was found by web search or in the PIB archive on Flickr.
+- **Sahapedia**: no page on the craft found by web search.
+- **Not reached in this lane:** data.gov.in, the GI journal's plates, the IGNCA and the museum collections (the first lane searched the V&A, the Met, Cleveland and the Smithsonian).
+
+### Seen and not taken
+
+- **kaniths, "Blue Pottery, Jaipur"** (Flickr 6886090798, CC BY-NC-SA 2.0, 816×616): a young man kneeling on a blue mat in a shop in Jaipur, working a bundle of threads among painted tiles and bowls of beads. What he is making is not stated, and the photograph is heavily processed inside a black frame. A second choice for People if a picture from Jaipur itself is wanted.
+- **D'source, not taken:** "The craftsman and his family" and "Children around Kot Jewar" (people-and-place nos. 1 and 6): a posed family portrait and a group of children, not people at work. "Ancestral house of the crafts person", "Local god Raamdev ji shrine" and "The village environment" (nos. 2, 3 and 5): usable for Kot Jewar. Other process pictures (making-process nos. 1, 3, 4, 7, 10, 14, 15, 16, 19, 25 and 29; tools-and-raw-materials nos. 6 to 11, 13 to 17, 19, 20, 22 and 23; introduction nos. 1, 2, 4, 5 and 7): all CC BY-NC-SA 4.0 at 800 px on the same pages, for a builder who wants another step.
+- **nevil zaveri, "unfinished harmony #2, sanganer"** (Flickr 340005946, CC BY 2.0, 500×375 only): unglazed white square pots "in the handmade pottery making unit of sanganer". Its record does not name blue pottery.
+- **Eric Parker, "Pottery - D7K 1255 ep"** (Flickr 6882749133, CC BY-NC 2.0): "Street side pottery factory, near Hawa Mahal, Jaipur": red clay pots, another ware.
+- **Other Jaipur pottery on Flickr** (Jaymis, enjosmith, Dey Alexander, kdt, michaelmccomb): red clay and terracotta. **yosibiroum, "Blue Pottery / Jaipur"** (CC BY-SA 2.0): tableware on a tray, a second choice for the market chapter.
+- **Khejri, seconds:** amolmm's grove of khejri at Tal Chhapar (iNaturalist 207362416, CC BY-NC 4.0, 2048×1365); Asbchoudhary9's tree at Sikar (Commons, CC BY-SA 4.0); Dinesh Valke's close-ups at Jaisalmer (Commons, CC BY-SA 2.0).
+- ***Haloxylon salicornicum*** at Jaisalmer (Larry Chen, iNaturalist 397303346, CC BY-NC 4.0): a clear shrub in the sand, but not a species the chapter names.

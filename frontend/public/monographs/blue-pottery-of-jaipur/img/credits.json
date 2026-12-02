@@ -1442,6 +1442,454 @@
       "via": "Field Repository",
       "retrieved": "2026-12-02",
       "changes": "cropped"
+    },
+    "dough-flattened-like-chapati": {
+      "files": [
+        "dough-flattened-like-chapati-500.jpg",
+        "dough-flattened-like-chapati-960.jpg"
+      ],
+      "shows": "Blue pottery dough flattened into a round like a chapatti with a flattening tool, before it goes into the mould, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "dough-set-in-mould": {
+      "files": [
+        "dough-set-in-mould-500.jpg",
+        "dough-set-in-mould-960.jpg"
+      ],
+      "shows": "The round of blue pottery dough set inside a plaster mould, the mould wiggled until the dough settles, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "raakh-filled-into-mould": {
+      "files": [
+        "raakh-filled-into-mould-500.jpg",
+        "raakh-filled-into-mould-960.jpg"
+      ],
+      "shows": "Raakh (burnt wood dust) being filled into the dough-lined mould, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "mould-turned-out": {
+      "files": [
+        "mould-turned-out-500.jpg",
+        "mould-turned-out-960.jpg"
+      ],
+      "shows": "The mould turned upside down to release the shaped piece, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "cast-cups-drying-with-raakh": {
+      "files": [
+        "cast-cups-drying-with-raakh-500.jpg",
+        "cast-cups-drying-with-raakh-960.jpg"
+      ],
+      "shows": "Cast cups left to dry, still filled with raakh, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "raakh-brushed-off-with-koochi": {
+      "files": [
+        "raakh-brushed-off-with-koochi-500.jpg",
+        "raakh-brushed-off-with-koochi-960.jpg"
+      ],
+      "shows": "Dried raakh brushed out of a cast cup with a koochi (small broom), from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "edges-rubbed-on-stone": {
+      "files": [
+        "edges-rubbed-on-stone-500.jpg",
+        "edges-rubbed-on-stone-960.jpg"
+      ],
+      "shows": "A cast cup's rough edges smoothed by rubbing it on a stone, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "base-turned-on-wheel": {
+      "files": [
+        "base-turned-on-wheel-500.jpg",
+        "base-turned-on-wheel-960.jpg"
+      ],
+      "shows": "A base attached on the potter's wheel, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "workshop-smoothing-pieces": {
+      "files": [
+        "workshop-smoothing-pieces-500.jpg",
+        "workshop-smoothing-pieces-960.jpg"
+      ],
+      "shows": "An artisan seated in a workshop smoothing a dried piece, stacks of white pieces round him, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "design-outlined-by-hand": {
+      "files": [
+        "design-outlined-by-hand-500.jpg",
+        "design-outlined-by-hand-960.jpg"
+      ],
+      "shows": "An artisan outlining a design by hand on a white disc with a fine brush, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "design-filled-with-oxide-colours": {
+      "files": [
+        "design-filled-with-oxide-colours-500.jpg",
+        "design-filled-with-oxide-colours-960.jpg"
+      ],
+      "shows": "A sketched design being filled with oxide colours, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "painted-pieces-drying": {
+      "files": [
+        "painted-pieces-drying-500.jpg",
+        "painted-pieces-drying-960.jpg"
+      ],
+      "shows": "Painted pieces laid out to dry after painting, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "piece-dipped-in-glaze": {
+      "files": [
+        "piece-dipped-in-glaze-500.jpg",
+        "piece-dipped-in-glaze-960.jpg"
+      ],
+      "shows": "A painted piece dipped in the final glaze solution, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "glazed-pieces-drying": {
+      "files": [
+        "glazed-pieces-drying-500.jpg",
+        "glazed-pieces-drying-960.jpg"
+      ],
+      "shows": "Excess glaze removed and the glazed pieces kept to dry, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "pieces-between-patiya": {
+      "files": [
+        "pieces-between-patiya-500.jpg",
+        "pieces-between-patiya-960.jpg"
+      ],
+      "shows": "Pieces placed between two patiya (cement plates) separated by nails, for firing, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "pieces-stacked-in-kiln": {
+      "files": [
+        "pieces-stacked-in-kiln-500.jpg",
+        "pieces-stacked-in-kiln-960.jpg"
+      ],
+      "shows": "Pieces stacked inside the furnace for firing, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "kiln-closed-with-plates": {
+      "files": [
+        "kiln-closed-with-plates-500.jpg",
+        "kiln-closed-with-plates-960.jpg"
+      ],
+      "shows": "The furnace closed with cement and terracotta plates over the stacked pieces, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "raw-material-sieved": {
+      "files": [
+        "raw-material-sieved-500.jpg",
+        "raw-material-sieved-960.jpg"
+      ],
+      "shows": "Ground raw material sieved through a jaali (iron sieve), from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "bhatti-kiln-being-loaded": {
+      "files": [
+        "bhatti-kiln-being-loaded-500.jpg",
+        "bhatti-kiln-being-loaded-960.jpg"
+      ],
+      "shows": "A traditional bhatti, the domed kiln used to fire blue pottery, with two men at work on its top, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "oxide-colour-pots": {
+      "files": [
+        "oxide-colour-pots-500.jpg",
+        "oxide-colour-pots-960.jpg"
+      ],
+      "shows": "Pots of the oxide colours used to paint blue pottery, with brushes, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "quartz-powder-in-hand": {
+      "files": [
+        "quartz-powder-in-hand-500.jpg",
+        "quartz-powder-in-hand-960.jpg"
+      ],
+      "shows": "Quartz powder, the main raw material of blue pottery, in a hand, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "saaji-lumps-in-hand": {
+      "files": [
+        "saaji-lumps-in-hand-500.jpg",
+        "saaji-lumps-in-hand-960.jpg"
+      ],
+      "shows": "Lumps of saaji (sajja) salt, a raw material of blue pottery dough, in a hand, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "scrap-glass-kaanch": {
+      "files": [
+        "scrap-glass-kaanch-500.jpg",
+        "scrap-glass-kaanch-960.jpg"
+      ],
+      "shows": "A piece of kaanch (glass), a raw material of blue pottery dough, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "multani-mitti-lumps-workshop": {
+      "files": [
+        "multani-mitti-lumps-workshop-500.jpg",
+        "multani-mitti-lumps-workshop-960.jpg"
+      ],
+      "shows": "Lumps of multani mitti (fuller's earth), a raw material of blue pottery dough, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "katira-gond-in-hand": {
+      "files": [
+        "katira-gond-in-hand-500.jpg",
+        "katira-gond-in-hand-960.jpg"
+      ],
+      "shows": "Katira gond (edible gum), a raw material of blue pottery dough, in a hand over its sack, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "kiln-firewood-stack": {
+      "files": [
+        "kiln-firewood-stack-500.jpg",
+        "kiln-firewood-stack-960.jpg"
+      ],
+      "shows": "A stack of wood used as fuel to fire blue pottery, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "woman-grinding-multani-mitti": {
+      "files": [
+        "woman-grinding-multani-mitti-500.jpg",
+        "woman-grinding-multani-mitti-960.jpg"
+      ],
+      "shows": "A woman grinding multani mitti (fuller's earth) for blue pottery with a stone, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "kot-jewar-rooftop-drying": {
+      "files": [
+        "kot-jewar-rooftop-drying-500.jpg",
+        "kot-jewar-rooftop-drying-960.jpg"
+      ],
+      "shows": "A rooftop work place at Kot Jewar with rows of white blue pottery pieces set out to dry, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "kot-jewar-village-hills-ponds": {
+      "files": [
+        "kot-jewar-village-hills-ponds-500.jpg",
+        "kot-jewar-village-hills-ponds-960.jpg"
+      ],
+      "shows": "The village of Kot Jewar, with ponds, sand and hills beyond its roofs, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/people-and-place",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "khejri-lopping-harsawa": {
+      "files": [
+        "khejri-lopping-harsawa-500.jpg",
+        "khejri-lopping-harsawa-960.jpg"
+      ],
+      "shows": "Khejri (Prosopis cineraria) trees lopped for fodder at the village of Harsawa, Rajasthan, a man in the crown of one",
+      "author": "LRBurdak",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Khejro_Lopping.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "khejri-tree-rajasthan": {
+      "files": [
+        "khejri-tree-rajasthan-500.jpg",
+        "khejri-tree-rajasthan-960.jpg"
+      ],
+      "shows": "A khejri tree (Prosopis cineraria) standing alone on sandy ground in Rajasthan, 2008",
+      "author": "LRBurdak",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Prosopis_cineraria_-_Khejri.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-02",
+      "changes": null
+    },
+    "soda-stocksii-jodhpur": {
+      "files": [
+        "soda-stocksii-jodhpur-500.jpg",
+        "soda-stocksii-jodhpur-960.jpg"
+      ],
+      "shows": "A shrub of Soda stocksii (Haloxylon stocksii) at Jodhpur, Rajasthan, October 2025",
+      "author": "Denzil Britto",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0",
+      "source": "https://www.inaturalist.org/observations/319885128",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-02",
+      "changes": null
     }
   }
 }
