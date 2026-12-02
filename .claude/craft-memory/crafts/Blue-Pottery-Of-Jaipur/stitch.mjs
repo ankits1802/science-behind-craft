@@ -162,6 +162,7 @@ function worked(held) {
     }
     source.title = plain(decoded(source.title));
     source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
+    if (source.publisher && BOILERPLATE.test(String(source.publisher).trim())) source.publisher = null;
   }
   const groups = new Map();
   const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);

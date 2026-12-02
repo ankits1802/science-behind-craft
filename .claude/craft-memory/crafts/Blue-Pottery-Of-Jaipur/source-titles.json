@@ -142,5 +142,33 @@
     "title": "The Imperial Gazetteer of India, volume 13",
     "byline": "Digital South Asia Library, via the Internet Archive",
     "year": 1908
+  },
+  "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY7.pdf": {
+    "title": "Blue Pottery, CBSE skill manual, Grade VII",
+    "byline": "Central Board of Secondary Education",
+    "year": 2023
+  },
+  "https://cbseacademic.nic.in/web_material/Curriculum23/publication/BLUE_POTTERY6.pdf": {
+    "title": "Blue Pottery, CBSE skill manual, Grade VI",
+    "byline": "Central Board of Secondary Education",
+    "year": 2023
+  },
+  "https://fssai.gov.in/upload/uploadfiles/files/Chapter%202_4_Cereals_and_Cereal_products.pdf": {
+    "byline": "Food Safety and Standards Authority of India"
+  },
+  "https://publicationsonline.carnegiescience.edu/publications_online/Ceramics_arch.pdf": {
+    "title": "Ceramics for the Archaeologist, Publication 609",
+    "byline": "Anna O. Shepard, Carnegie Institution of Washington",
+    "year": 1956
+  },
+  "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/Techno-File-The-Chemistry-of-Color": {
+    "title": "Techno File: The Chemistry of Color",
+    "byline": "Ceramics Monthly",
+    "year": 2016
+  },
+  "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file--bisque-firing": {
+    "title": "Techno File: Bisque Firing",
+    "byline": "Ceramics Monthly",
+    "year": 2018
   }
 }
