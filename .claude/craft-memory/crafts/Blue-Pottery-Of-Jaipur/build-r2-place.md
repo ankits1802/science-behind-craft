@@ -111,4 +111,4 @@ The chapter now has three figures: a map with a specimen drawer, the khejri hect
 
 ## Tokens and minutes
 
-About 40 minutes of wall time, 02:15 to about 02:55 by the machine clock. One Opus agent, no subagents. Tokens were not metered. The context held roughly 230,000 tokens at the end, most of it the two chapters' markup, the review, the skills and the rasterised checks.
+About 30 minutes of wall time, 02:15 to 02:45 by the machine clock. One Opus agent, no subagents. Tokens were not metered. The context held roughly 230,000 tokens at the end, most of it the two chapters' markup, the review, the skills and the rasterised checks.
