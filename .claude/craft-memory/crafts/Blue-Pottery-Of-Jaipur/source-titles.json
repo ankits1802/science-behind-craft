@@ -50,8 +50,8 @@
     "year": 2023
   },
   "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica/Cobaltite": {
-    "title": "Cobaltite",
-    "byline": "Encyclopædia Britannica, 11th edition, via Wikisource",
+    "title": "Cobaltite, Encyclopædia Britannica, eleventh edition",
+    "byline": "Encyclopædia Britannica, via Wikisource",
     "year": 1911
   },
   "https://bulandshahar.nic.in/history/": {
@@ -68,5 +68,79 @@
     "title": "The Petrology of Syrian Stonepaste Ceramics: the View from Aleppo",
     "byline": "R. B. Mason and J. Gonnella, Internet Archaeology 9",
     "year": 2000
+  },
+  "https://www.jisem-journal.com/index.php/journal/article/download/14120/6742/23996": {
+    "title": "An Analytical Study of the Problems and Prospects of Jaipur Blue Pottery",
+    "byline": "Garima Mishra and Durgesh Doraya, Journal of Information Systems Engineering and Management 9(4s)",
+    "year": 2024
+  },
+  "https://www.deccanherald.com/content/530097/colour-me-bright-blue.html": {
+    "title": "Colour me bright & blue",
+    "byline": "Deccan Herald",
+    "year": 2016
+  },
+  "https://en.wikipedia.org/wiki/Glass_coloring_and_color_marking": {
+    "title": "Glass coloring and color marking",
+    "byline": "Wikipedia"
+  },
+  "https://en.wikipedia.org/wiki/Kripal_Singh_Shekhawat": {
+    "title": "Kripal Singh Shekhawat",
+    "byline": "Wikipedia"
+  },
+  "https://web.archive.org/web/20260124085452/https://cameo.mfa.org/wiki/Lead-tin_yellow": {
+    "title": "Lead-tin yellow, CAMEO",
+    "byline": "Museum of Fine Arts, Boston, via the Internet Archive"
+  },
+  "https://web.archive.org/web/20251116191557/https://cameo.mfa.org/wiki/Copper_oxide_black": {
+    "title": "Copper oxide black, CAMEO",
+    "byline": "Museum of Fine Arts, Boston, via the Internet Archive"
+  },
+  "https://web.archive.org/web/20260120064603/https://cameo.mfa.org/wiki/Iron_oxide_red": {
+    "title": "Iron oxide red, CAMEO",
+    "byline": "Museum of Fine Arts, Boston, via the Internet Archive"
+  },
+  "https://researchspace.bathspa.ac.uk/2098/": {
+    "title": "Notes from the blue pottery",
+    "byline": "D. Allen, Ceramic Review",
+    "year": 1998
+  },
+  "https://core.ac.uk/works/392627016": {
+    "title": "Notes from the blue pottery",
+    "byline": "D. Allen, Ceramic Review",
+    "year": 1998
+  },
+  "https://sansad.in/getFile/annex/270/AS240_m8Fgl9.pdf?source=pqars": {
+    "title": "Rajya Sabha Starred Question No. 240: Implementation of ODOP Scheme in Rajasthan",
+    "byline": "Rajya Sabha, Parliament of India",
+    "year": 2026
+  },
+  "https://en.wikisource.org/wiki/Geographical_Indications_of_Goods_(Registration_and_Protection)_Act,_1999": {
+    "title": "The Geographical Indications of Goods (Registration and Protection) Act, 1999",
+    "byline": "Government of India, via Wikisource",
+    "year": 1999
+  },
+  "https://zenodo.org/records/15802993": {
+    "title": "Reviving tradition: Technological advancements in Blue Pottery art",
+    "byline": "Manisha Swami and Pragya Sharma"
+  },
+  "https://web.archive.org/web/20151115051859/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_389.gif": {
+    "title": "The Imperial Gazetteer of India, volume 13",
+    "byline": "Digital South Asia Library, via the Internet Archive",
+    "year": 1908
+  },
+  "https://web.archive.org/web/20151115052007/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_393.gif": {
+    "title": "The Imperial Gazetteer of India, volume 13",
+    "byline": "Digital South Asia Library, via the Internet Archive",
+    "year": 1908
+  },
+  "https://web.archive.org/web/20151115051951/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_392.gif": {
+    "title": "The Imperial Gazetteer of India, volume 13",
+    "byline": "Digital South Asia Library, via the Internet Archive",
+    "year": 1908
+  },
+  "https://web.archive.org/web/20151115051909/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_407.gif": {
+    "title": "The Imperial Gazetteer of India, volume 13",
+    "byline": "Digital South Asia Library, via the Internet Archive",
+    "year": 1908
   }
 }
