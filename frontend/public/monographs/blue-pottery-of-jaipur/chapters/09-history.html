@@ -1,0 +1,680 @@
+<section class="kv-ch" id="history" data-label="History" data-rail="History" aria-labelledby="history-h">
+<style>
+#history .hyp { border-inline-start: 2px dashed var(--ink-2); padding-inline-start: 12px; }
+#history .hyp-tag { display: inline-block; margin-inline-end: 8px; padding: 0 6px; border: 1px dashed var(--ink-2); border-radius: var(--radius-control); font: 500 var(--text-caption)/1.5 var(--font-ui); font-style: normal; color: var(--ink-2); vertical-align: 0.12em; }
+#history .fig-list { display: grid; gap: 14px; margin-top: 18px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); counter-reset: none; }
+#history .fig-list > li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 2px 10px; align-items: start; }
+#history .fig-list .no { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 2px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#history .fig-list .no.dash { border-style: dashed; }
+#history .fig-list .body > * + * { margin-top: 6px; }
+#history .fig-list .lh { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#history .fig-list .lh .when { font-weight: 400; color: var(--ink-3); }
+#history .fig-list .lh .when::before { content: " · "; }
+#history .fig-list .ptr { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#history .fig-key .k-no { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+#fig-road .road-panels { display: grid; gap: 16px; }
+@media (min-width: 768px) { #fig-road .road-panels { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } }
+#fig-road .panel-k { margin-bottom: 6px; font: 500 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-road .sea { fill: var(--map-water); }
+#fig-road .land-x { fill: var(--map-land-foreign); stroke: var(--map-coast); stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
+#fig-road .lake { fill: var(--map-water); }
+#fig-road .india { fill: var(--map-land); stroke: var(--map-border-intl); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-road .land-in { fill: var(--map-land); }
+#fig-road .river { fill: none; stroke: var(--map-river); stroke-width: 1.2px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#fig-road .zoom-box { fill: none; stroke: var(--map-selection); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-road .leg path { fill: none; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#fig-road .leg .halo { stroke: var(--map-label-halo); stroke-width: 4.5px; }
+#fig-road .leg .ln { stroke: var(--chart-series); stroke-width: 1.8px; }
+#fig-road .leg.out .ln { stroke-dasharray: 5 4; }
+#fig-road .pin circle { r: calc(3.6px * var(--k, 1)); fill: var(--map-marker); stroke: var(--map-marker-ring); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-road .pin.home circle { r: calc(4.6px * var(--k, 1)); fill: var(--map-place); }
+#fig-road .badge circle { r: calc(8px * var(--k, 1)); fill: var(--map-marker); stroke: var(--map-marker-ring); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-road svg[data-fit] .lab { fill: var(--map-label); paint-order: stroke; stroke: var(--map-label-halo); stroke-width: calc(3px * var(--k, 1)); stroke-linejoin: round; }
+#fig-road svg[data-fit] .badge .lab { font-weight: 600; stroke: none; }
+#fig-road svg[data-fit] .lab.strong { font-weight: 600; }
+#fig-road svg[data-fit] .lab.reg { fill: var(--map-label-minor); font-style: italic; }
+#fig-road svg[data-fit] .lab.riv { fill: var(--map-water-label); font-style: italic; }
+#fig-road .scale path { fill: none; stroke: var(--map-label); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-road [data-leg] .leg, #fig-road [data-leg] .badge { opacity: 0.25; }
+#fig-road [data-leg="3"] .leg-3, #fig-road [data-leg="4"] .leg-4, #fig-road [data-leg="5"] .leg-5, #fig-road [data-leg="6"] .leg-6, #fig-road [data-leg="7"] .leg-7, #fig-road [data-leg="8"] .leg-8, #fig-road [data-leg="9"] .leg-9 { opacity: 1; }
+#fig-road [data-leg="3"] .b-3, #fig-road [data-leg="4"] .b-4, #fig-road [data-leg="5"] .b-5, #fig-road [data-leg="6"] .b-6, #fig-road [data-leg="7"] .b-7, #fig-road [data-leg="8"] .b-8, #fig-road [data-leg="9"] .b-9 { opacity: 1; }
+#fig-road [data-leg="3"] .leg-3 .ln, #fig-road [data-leg="4"] .leg-4 .ln, #fig-road [data-leg="5"] .leg-5 .ln, #fig-road [data-leg="6"] .leg-6 .ln, #fig-road [data-leg="7"] .leg-7 .ln, #fig-road [data-leg="8"] .leg-8 .ln, #fig-road [data-leg="9"] .leg-9 .ln { stroke: var(--chart-emph); stroke-width: 3px; }
+#fig-road [data-leg="1"] .reg-1 .lab, #fig-road [data-leg="2"] .reg-2 .lab, #fig-road [data-leg="3"] .reg-3 .lab, #fig-road [data-leg="4"] .reg-4 .lab { fill: var(--map-label); font-weight: 600; }
+#fig-road [data-leg="2"] .india { stroke: var(--map-selection); stroke-width: 2.4px; }
+#fig-road .road-ctl { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center; margin-top: 4px; }
+#fig-road .fig-key button { min-width: 44px; justify-content: center; }
+#fig-road [data-road-play] path { fill: currentColor; }
+#fig-road [data-road-play] .i-pause, #fig-road [data-road-play][aria-pressed="true"] .i-play { display: none; }
+#fig-road [data-road-play][aria-pressed="true"] .i-pause { display: inline; }
+#fig-road .fig-list > li.is-on .s { background: linear-gradient(transparent 56%, var(--turmeric-wash) 56%, var(--turmeric-wash) 95%, transparent 95%); }
+#fig-road .fig-list > li.is-on .no { background: var(--ink-1); color: var(--ground); border-color: var(--ink-1); }
+#fig-road .sw-home { fill: var(--map-place); stroke: var(--map-marker-ring); }
+#fig-road .sw-pin { fill: var(--map-marker); stroke: var(--map-marker-ring); }
+#fig-road .sw-in { stroke: var(--chart-series); stroke-width: 2; fill: none; }
+#fig-road .sw-out { stroke: var(--chart-series); stroke-width: 2; stroke-dasharray: 4 3; fill: none; }
+#fig-road .sw-on { stroke: var(--chart-emph); stroke-width: 3; fill: none; }
+#fig-road .sw-reg-t { color: var(--map-label-minor); }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-road .leg, :root:not([data-reduced-motion="true"]) #fig-road .badge { transition: opacity var(--dur-state) var(--ease-out); } }
+#fig-arrival svg, #fig-revivals svg, #fig-register svg { max-width: 640px; margin-inline: auto; }
+#fig-arrival .axis, #fig-revivals .axis, #fig-register .axis { stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-arrival .grid line, #fig-revivals .grid line { stroke: var(--chart-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-arrival .band, #fig-revivals .band { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--chart-series); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-arrival .mark, #fig-revivals .mark, #fig-register .mark { fill: var(--chart-series); }
+#fig-arrival .tick, #fig-revivals .stem, #fig-register .tick { stroke: var(--chart-series); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#fig-arrival .hatch-differ, #fig-revivals .hatch-differ, #fig-register .hatch-differ { stroke: var(--chart-differ); stroke-width: 1.2; }
+#fig-arrival .hatch-none { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-arrival .lab.hyp-l { font-style: italic; }
+#fig-arrival .hyp-box { fill: none; stroke: var(--ink-2); stroke-width: 1.5px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+#fig-arrival .sw-band, #fig-revivals .sw-band { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--chart-series); }
+#fig-arrival .sw-mark, #fig-revivals .sw-mark { fill: var(--chart-series); }
+#fig-arrival .sw-tick { stroke: var(--chart-series); stroke-width: 2; }
+#fig-arrival .sw-hyp { fill: none; stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#fig-revivals .fall { stroke: var(--chart-series); stroke-width: 1.5px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+#fig-revivals .badge circle { r: calc(8px * var(--k, 1)); fill: var(--raised); stroke: var(--chart-series); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-revivals .fall-b circle { stroke-dasharray: 3 2; }
+#fig-revivals svg[data-fit] .lab.up { fill: var(--ink-1); font-weight: 600; }
+#fig-revivals .rk { display: grid; gap: 4px 18px; margin-top: 14px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) { #fig-revivals .rk { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-revivals .rk b { display: inline-block; min-width: 24px; color: var(--ink-1); font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+#fig-revivals .rk .down { color: var(--ink-1); }
+#fig-revivals .sw-stem { stroke: var(--chart-series); stroke-width: 2; }
+#fig-revivals .sw-fall { stroke: var(--chart-series); stroke-width: 2; stroke-dasharray: 3 2; }
+#fig-kite svg { max-width: 560px; margin-inline: auto; }
+#fig-kite .string { fill: none; stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-kite .string.cut { stroke-dasharray: 2 3; stroke: var(--ink-2); }
+#fig-kite .kite { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+#fig-kite .spar { fill: none; stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-kite .dust { fill: var(--ink-2); }
+#fig-kite .tag circle { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-kite .tag.legend circle { stroke: var(--ink-2); stroke-dasharray: 3 2; }
+#fig-kite .tag .lab { fill: var(--ink-1); font-weight: 600; }
+#fig-kite .record { stroke: var(--ink-1); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#fig-kite .dish { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.4px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+#fig-kite .sw-solid { fill: var(--raised); stroke: var(--ink-1); }
+#fig-kite .sw-dash { fill: var(--raised); stroke: var(--ink-2); stroke-dasharray: 3 2; }
+#fig-chini .wall-grid { display: grid; gap: 18px; }
+@media (min-width: 1024px) { #fig-chini .wall-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
+#fig-chini svg { max-width: 420px; margin-inline: auto; }
+#fig-chini .niche { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-chini .recess { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-chini .obj { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.3px; vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+#fig-chini .obj-line { fill: none; stroke: var(--ink-1); stroke-width: 1.1px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#fig-chini .tag circle { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-chini .tag .lab, #fig-chini .cap-l { fill: var(--ink-1); }
+#fig-chini .tag .lab { font-weight: 600; }
+#fig-delhi svg { max-width: 560px; margin-inline: auto; }
+#fig-delhi .card { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-delhi .card-mat { fill: none; stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-delhi .link { fill: none; stroke: var(--ink-1); stroke-width: 1.3px; vector-effect: non-scaling-stroke; }
+#fig-delhi .lab.big { font-size: calc(var(--text-h3) * var(--k, 1)); font-family: var(--font-headline); fill: var(--ink-1); }
+#fig-register .life { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--chart-series); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-register .lab.end { text-anchor: end; }
+#fig-register .register { display: grid; margin-top: 16px; border-top: 1px solid var(--ink-1); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-register .register > li { display: grid; grid-template-columns: 76px minmax(0, 1fr); gap: 2px 14px; padding: 9px 0; border-bottom: 1px solid var(--rule); }
+#fig-register .register .d { font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+#fig-register .register .e { font: italic 400 var(--text-body-sm)/1.45 var(--font-reading); color: var(--ink-1); }
+#fig-register .register .by { grid-column: 2; color: var(--ink-3); }
+#fig-register .register > li.differ { border-inline-start: 2px solid var(--madder); padding-inline-start: 10px; }
+@media (min-width: 640px) { #fig-register .register > li { grid-template-columns: 76px minmax(0, 1fr) minmax(0, 0.6fr); } #fig-register .register .by { grid-column: 3; } }
+#fig-catalogue svg { max-width: 440px; margin-inline: auto; }
+#fig-catalogue .page { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-catalogue .plate-f { fill: var(--ground); stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-catalogue .plate-r { stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-catalogue .spec { fill: var(--chart-series); }
+#fig-catalogue .rule-l { stroke: var(--ink-1); stroke-width: 1.2px; vector-effect: non-scaling-stroke; fill: none; }
+#fig-catalogue .lead { stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; fill: none; }
+#fig-catalogue .lab.big { font-size: calc(var(--text-h3) * var(--k, 1)); font-family: var(--font-headline); fill: var(--ink-1); }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="history-h">A Turko-Persian blue that reached Jaipur by way of Delhi</h2>
+<p class="t-lede"><span class="s" data-src="6ce52b3e">Blue pottery is Turko-Persian in origin but is widely known as one of the distinctive crafts of Jaipur.</span> <span class="s" data-src="45d24335">The GI application says the Mughals first wanted the tiles for mosques resembling Persia’s, while the Jaipur Maharajas revived the craft for architectural extravagance.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-road" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-road.js" data-facts="1e9406c3 abb2dee0 78ca2cb4 71341e8b 7ab95b71 4e95a305 75a15eb0 04e3409d 0e9c0f5b ac36d1cd 3da710ec 9e9a6286 3857a0d3" aria-labelledby="fig-road-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-road-t">The road of the blue, leg by leg, as the sources tell it</h3>
+<p class="chart-dek"><span class="s" data-src="7ab95b71">The statement of case says the art of blue pottery came to Jaipur from Persia and Afghanistan via the Mughal courts.</span></p>
+</figcaption>
+<div class="fig-body" data-road>
+<div class="road-panels">
+<div><p class="panel-k">From Constantinople to India</p>
+<svg class="road-map road-cont" viewBox="0 0 328 217" data-fit role="img" aria-labelledby="fig-road-c-t fig-road-c-d">
+<title id="fig-road-c-t">The road from Central Asia to Jaipur, and back to Constantinople</title>
+<desc id="fig-road-c-d">A map from Constantinople and the Caspian Sea to India. Central Asia, Persia, Afghanistan and Kashmir are named as regions. Lines join Kashmir to Delhi and Jaipur, Persia and Afghanistan to Jaipur, and Jaipur to Persia and on to Constantinople. A small box around Delhi and Jaipur is drawn larger in the second map.</desc>
+<rect class="sea" width="328" height="217"/>
+<path class="land-x" fill-rule="evenodd" d="M-2 57.2L-1.2 57.2L-1.1 58.4L1.6 57.3L1.2 58.8L-2 59ZM42.7 55.7L40.1 57.4L39.9 57.9L40.6 59.1L38.9 59.2L37.4 60.5L35.6 60.9L35.4 61.5L32.5 60.6L31.9 59.3L31.8 58.6L34.7 58.1L35 56.9L38.4 57.1ZM272.4 200.8L273.8 200.9L276.1 203.3L278.5 207.3L278.7 208.1L279.4 208.6L279.7 210.2L281.9 215L281.5 218.6L272.1 218.6L271 210L271.2 209.3L271.2 210.7L271.5 210.7L272.1 205.9L273 204.2L272.9 202.1L274.7 202.7L272.7 201.7ZM55 113.2L53.1 112L53.2 111.5L55.3 113ZM140.1 184.9L142.2 184.7L143.9 185.4L141.9 186.5L139.9 186.7L137.8 185.5L138.9 184.5ZM165.1 142.2L164.7 142.3L164.7 141.6L165.9 139.6L166.3 140.6ZM152.3 104.5L151.2 105.8L147.9 106.4L147.8 106L150.2 105.1L150.2 104.4L150.9 104.6L152.5 104.1L152.8 104.4ZM80.7 162L81.1 162L81 161.5L81.6 162L81.5 162.8L81.1 162.2L80.2 162.1L79.6 161.2L80 160.3ZM71.4 167.7L71.6 168L71.9 167.6L72.7 168.3L70.5 168.2L70.4 167.7L71 167.8L70.3 167.4L70.4 166.6L71.1 166.9ZM124.2 110.4L124 110.8L123.5 109.9L123.5 108.4L124.1 108.4ZM112.4 89.3L111.9 89.4L111.4 88.3L111.9 87.3L112.8 88.4ZM326.9 131.7L325.6 131.9L326.4 130.4L325.5 127.5L326 127.4L327.3 129.5ZM9.3 53.8L8.7 53.7L8.7 52.5L9.7 51.5L11.3 51L10.5 53.1ZM5.9 56.5L5.7 56.8L5.5 56.5L5.4 55.7L6.2 54.5ZM4.2 43.3L5.3 43.8L4.3 44.2L2.9 43.8ZM0.5 41L0 41.3L-0.5 40.8L0 40.2L-0.8 39L0.8 39.2ZM2.1 34.7L3 36.3L2.5 36.2L2.8 36.6L2.4 36.7L0.5 36.1L1.4 35.5L0.4 36L-0.8 35.4L0.8 34.5ZM330 -2L330 127.8L328.8 128.8L327.7 128.9L326.3 126.5L326 123.3L325.8 124.2L324.3 124L325.9 125.1L326 125.8L325.3 126.3L325.7 127.1L325.3 127.3L325.1 128L326.1 130.2L324.1 133.2L323.3 132.9L324 131.3L322.7 132.1L322.5 131.6L322.4 130.5L322.9 129.6L322.4 130L322 132.3L320.8 133.5L320.3 130.7L320.4 132.7L319.7 133.8L319.1 133.8L318.4 132.9L318.2 131.7L318 132.6L317.7 132.6L318.2 134.2L317.4 134.2L317.2 133.7L316.6 134.6L316.6 132.2L316.1 131.5L315.8 134.1L315.1 134.4L314.3 133.6L314.1 134.3L313.5 134.3L313.1 133.9L313.9 131.4L312.6 130.1L312.7 130.8L313.7 131.5L312.6 133.2L311.2 134.2L308.3 135L307.1 136.5L307.7 139.5L306.6 141.7L304.7 143.4L304 143.2L304.3 143.5L303.9 144.1L300.6 145.2L300.2 145.2L300.5 144.9L300.3 144.1L299 144.8L298.6 145.8L299.6 145.3L300 145.6L296.6 148.4L293.2 153.1L290.9 154.3L288.6 156.9L284.4 159.8L284 160.7L284.4 161.6L283.9 162.8L281.4 164.1L279 164.1L277.4 167.3L276.7 167.3L276.4 166.7L275.8 166.6L274 167.6L272.8 171.2L273.4 174.5L273.1 176L274 180.1L273.3 178.8L272.8 179.4L274.2 180.8L273.6 184.6L271.8 188.5L271.4 191.6L270.9 192.4L271.5 192.2L271.7 193L271.7 197.9L269 198.3L268.7 199.5L267.1 202.2L267 202.8L267.5 203.5L269.5 204.3L267.3 203.9L264.5 204.8L263.4 206L262.7 208.8L261.2 209.9L260 210.5L258.9 210.2L257.2 208.7L255.1 205.9L253.9 202.8L253.5 200.1L254 200.7L254.2 202.3L254.6 202.3L254.1 200.2L253.3 199.3L250.9 192.1L248.3 188.2L247 185.3L244.1 174.4L242 171.2L241.2 169.4L241.9 169.4L241.1 168.4L241.4 167.9L240.6 167.6L239.6 165.7L236.5 151.1L237.2 149L237 148.2L236.3 149.2L236.2 148.7L236.2 147.4L237.1 147.5L236.1 147.1L235.5 144.4L236.6 139.7L236.2 137.2L235.6 136.8L235.3 135.8L235.8 135.2L235.2 135.2L237.7 133.6L234.9 133.9L235.7 132.4L234.8 132.4L234.9 131.3L236.2 130.9L233 130.7L233.7 131.2L233.5 131.7L232.3 133.2L233.2 133.7L233.4 134.9L232.2 137L227.2 139.3L225.7 139.3L222.7 137.3L216.8 130.6L217.2 129.8L218.4 130.6L222.9 129L224.6 126.6L224.5 126.1L223.7 126.9L222.6 126.9L220.3 127.9L218.2 127.4L216.1 126.3L215.2 125.5L214 123.4L215.9 121.8L213.1 123.2L212.8 121.8L212.5 122.4L211.2 121.5L210.3 122L210.2 121.4L209.7 121.6L208.5 120L207.8 116.7L205.4 116.1L205.4 114.1L204 112.1L203 112L202.5 112.6L204.2 112.8L195.7 113.6L195.1 114.3L192.1 113.1L189.5 113.4L189.2 114.2L185 113.9L183.3 114.6L182.7 114.1L181.2 114.6L179.3 114.2L178.7 114.8L174.9 113.8L174.1 112.9L173.6 113.6L168.8 112.6L166.8 113L165.5 112.2L162.5 112L161.2 111.4L160.4 111.7L160.1 111.3L158.1 110.9L157 107.6L156.6 105.2L155.1 103.4L153.2 103L152 103.3L145.1 106.9L142.5 105.8L139.8 105.6L138.5 104.4L134.7 102.3L133.6 100.6L131.4 99.4L128.8 99L127.6 97.7L126.5 94.4L125.5 93.6L125.5 92.5L124.5 92L124.4 90.5L122 87.7L121.5 86.1L118.9 87L116.2 85.3L116.3 85L117.3 84.9L117.2 84.6L116.1 84.4L115.2 87L113.3 87.6L111.7 87L110.9 87.1L111.7 89.6L110.9 89.4L109.6 90.6L111.3 90.8L111.9 93L115.1 99L115 100L117.3 101.3L116.9 101.6L118.1 103.1L121.9 106L121.1 105.9L121.2 106.8L122.2 108L121.9 109.1L121.3 109.1L121.5 109.9L125.2 116.5L124.9 113.1L126.2 109.8L127.5 108.9L128.9 110.3L128.6 112.4L129.2 115L128.3 117.2L127.5 117.6L128.3 118L127.7 119.1L128.9 119.4L129.2 119.1L130 119.5L130.4 120.9L131.8 121.1L134.5 120.1L140.3 120.6L142 120L143.3 119.4L145.1 116.4L151.1 110.9L152.2 108.5L153.5 107.7L152.9 111.7L153.2 112.1L153.3 115.2L154.6 118.3L157.5 121.4L163.1 123.1L164.4 123L165.4 123.7L168.7 128.5L170.7 129.4L170.7 130.5L168.4 135L166 137.2L163.9 141.2L162.5 141.1L162.7 140.1L162.3 140.2L160.8 142.1L160 145.3L160.5 149L157.3 149.6L155.6 150.5L154.7 151.4L154.2 153.8L153.3 154.8L148.8 155.6L147.6 157.1L147.7 158.5L146.7 160.1L145.2 160.6L144.2 160.2L141.6 160.3L139.3 161.7L134.1 163.3L132.4 165L132.3 167.9L129.2 169.7L117.8 173.6L116.3 174.7L114.4 176.9L112.4 177.2L111 177L108 179.1L104.9 180.2L99.2 181L97.9 182.5L96.7 182.9L96.1 183.9L94.6 184.2L93.9 183.9L92.6 184.7L90.9 185.1L89 184.3L88.2 184.6L87 181.4L87.2 179L86.2 177.2L85.5 172L85.1 170.9L84.1 170.3L84.3 169.8L84.7 170.1L84.8 169.8L84.4 167.9L85 165.8L84.7 163.4L84.3 161.8L82.7 159.7L82.2 157.9L79 154.7L76.9 150.9L76.3 148.6L74.5 144.8L71.1 142L69.3 141.3L67 138L66.1 136.1L66.3 134.9L65.5 132.9L65.9 128.9L62.9 122.6L60.1 119.9L58.2 119.3L56.4 116.4L56.9 115.6L56.3 113.7L46.3 98.3L44 97.7L43.5 98.1L45.3 89.7L44.1 91.3L42.4 98.4L41.5 99.8L39.2 98.2L36.6 95.3L36 93L33.9 89.9L33.1 87.4L32.7 87.6L32.1 89.3L33.3 91L33.5 92.9L34.8 95.3L38.1 99L38.1 100.7L39.6 103L40.2 106.1L46.4 118.3L49.4 121.3L48.1 121.4L48 122.2L48.1 124.1L48.9 126.9L50 128.1L51.6 128.7L52.6 130L54.6 131.7L55.1 134.5L56.8 137.2L56.8 137.6L56.3 137.3L56.2 137.9L56.7 140.3L56.5 142.8L56.8 145.8L57.9 150.1L60.2 151.6L61.6 153.3L62 153.1L63.5 154.3L65.2 157.9L67.1 166.4L68.2 168.6L68.8 169.1L69.6 170.9L70 169L70.9 169.7L71.7 171.5L73.4 172L74.7 173.1L76.6 173.7L79 177.3L82 179.6L82.8 181.7L83.4 181.6L84.8 183.6L85.6 183.9L85.8 183.4L86.2 183.8L87.6 186.4L87.9 187.4L87.5 188.3L84.8 190L84 191L83.4 190.9L83.5 191.3L86.6 190.9L88 192.2L90.1 195.3L92.2 197.1L95.6 197.3L100 195L103.8 195.5L108 193.1L109.6 193.5L113.9 192.3L116.4 192.6L121.7 191.1L123.5 190L124.3 188.8L125.1 188.6L127.4 189.4L126.6 192.2L126.9 196L126.3 197.2L127.1 197L127.1 196.6L128 197.1L128.1 197.6L127.2 197.3L125.8 197.8L125.3 203L121.6 209.9L120.4 211.2L119.4 214L117 218.6L-2 218.6L-2 78.4L-0.5 78.1L6.3 79.5L7.8 80.4L12.7 81.3L15.5 82.5L17.3 82L19.8 80.3L21.3 80.1L22.2 79L24.8 78.4L23 79.2L25.2 79L25.6 78.2L27.9 79L29.7 78.5L31 79.7L29.7 78.9L29.1 79.9L30.3 80.3L30.8 81.1L31.7 80.5L31.4 79.9L33.3 81.2L36 80.6L36.3 81.1L38.7 80.8L41.3 79.9L43.8 76.5L46 69.9L48.5 64.5L48.7 63.3L50.4 61.6L50 56.7L49.3 55.9L50.2 53.5L49.5 51.7L51.4 49.7L51.4 48.9L50.7 48.3L47.4 50.2L43.9 48.9L38.8 52.4L34.3 53.2L32.2 52.4L30.4 50.4L26.4 48.8L23.4 48.6L22.4 51.9L21.4 51.7L18.6 52.6L16.3 51.6L15 49.4L14.2 49.7L11.6 48.9L10.2 49.9L10.5 49.2L8.4 49.7L7.3 49.4L10.1 48.8L11.3 47.7L6.4 48L6.6 47.1L7.7 46.9L7.7 46.4L6.2 45.6L5.4 44.1L6.2 43.7L6.2 42.3L1.5 40.6L2.1 40.1L1.9 38.7L2.2 38.6L3 39.1L3.4 40.3L3.7 39.8L4.3 40.1L5.8 39.7L4.6 39.5L3.9 38.2L5.1 37.2L4.1 36.8L4.3 35.9L3.4 34.9L4.5 33.5L0.6 33.9L0.9 31L3.7 28.7L6.5 28.4L7.4 29.1L8.7 29.1L9.3 28.8L8.7 28.2L9.5 28.1L10 28.2L9.9 28.9L15.2 28.8L15.4 28.6L14.1 27.9L14.9 27.4L19.4 26.7L17 26.4L15.7 25.7L15.4 25.3L15.9 24.1L26.5 24.7L27.5 23.5L31.8 21.2L37.2 19.6L44.2 19.9L45.4 19.3L46.2 19.5L46 20.3L46.9 21.2L48.2 21.8L50.7 21.5L51.4 22.9L52.5 23.8L54.4 23.3L55.8 24.3L62.5 25.7L67.8 24.7L69.7 25.4L72 25.5L77.8 22.9L79.2 21.3L79.5 19.9L77.8 15.5L70 11.4L64.2 6.8L61.5 6.1L59.8 4.5L58 4.5L56.5 3L53.7 2.1L53.6 1.8L55.2 1.2L54.1 0.7L54.5 0.5L56.6 1.3L58.8 0.7L58.6 -0.4L59.9 -2L45 -2L47.7 1L50.5 0.7L51.3 0.3L53.4 0.6L52.4 2.4L49.8 2.8L48.8 2.2L47.8 2.3L45.9 3.9L44 3.9L42.7 4.4L41.8 5.4L39.9 6.3L37.6 5.3L38.4 3.3L38.1 2.3L34.9 0.9L33.4 1L32.8 0.5L36 -1.4L37.8 -2L21.2 -2L18.2 -1L18.8 0.9L18 3.7L15.4 4.2L15.6 3L14.6 3.3L14.8 3.9L14.2 5.3L14.6 5.2L13.3 6.8L12.9 11.2L12.4 11.9L10.8 11.8L9.7 13L9.5 15.5L7.5 17.1L8.6 17.7L10 19.4L10 20.5L11.1 22.2L15.4 24L15.1 25L14 25.5L11 24.9L9.7 25.4L7.6 25.5L6.3 27.1L3.9 28.1L1 30.5L1.3 29.2L4 27.4L0.5 27.5L0.1 26.6L-2 26L-2 -2ZM112.9 -2L111.8 -1.3L109.5 -1L109.2 -0.5L108.3 -1L108.6 -0.2L107.7 1.6L106.4 3.8L106 3.5L104.7 4.7L104.5 5.6L107.5 7.9L108.3 10.9L109.2 9.1L108.5 11.2L108.3 13.9L109.5 15.1L109.6 15.9L113 20L115.2 21.8L118.4 26.4L120 27.7L122 28.1L123 29.4L120.7 29.2L118.8 29.9L117.7 33.1L117.9 34.6L116.9 36.4L116.1 35.8L115.9 36.1L115.3 37.6L115.4 40L116.5 44.1L117.9 44.9L121.8 45.5L122.8 47L125.8 48.9L130 50L132.2 50L140.1 48.2L140.9 48.2L139.7 48.7L141.1 48.8L141.4 48.1L140.4 42.6L140.6 36.9L139.8 35.4L137.9 34.7L137 35.1L136.9 34.1L137.4 33.1L139.3 33.5L138.6 32.8L138.7 31.5L136.2 31L136.4 32.2L135.3 30.6L134.9 28.7L136 25.1L137 26.3L139.4 26.3L140.6 27.3L143.2 27L142.9 26.2L144.7 26L144.8 24.9L141.8 22.4L140.5 19.2L140 19L137.1 19.2L136.1 19.8L135.3 21.3L135.7 21.6L135.5 24.2L133.6 20.3L133.5 19.1L134.4 16.6L134.2 15.4L130.7 14.8L129.3 13.2L127.6 13.1L127.7 11.4L125.3 7.4L122.4 6.2L122.6 5.2L123.2 4.9L125.4 4.9L127 5.6L128.9 5.5L127.7 5L126.2 3.3L128.3 0.8L133.4 0.5L137.3 0.9L135.1 -0.4L136 -2Z"/>
+<path class="lake" d="M263.9 16.4L261.7 17.3L261 18.3L260 18.7L257 18.6L253.6 17.8L253.4 17.2L260.8 15.7L263.7 15.6L263 16.1ZM99.2 43.7L99.6 43.9L100.1 45.9L99.2 46.2L98.6 47.1L98.1 47L97.1 43.5L96.3 42.8L96.8 41.6L96 41.1L96.4 40.7L97.7 40.7L98.3 41.8L98.1 43.3ZM160.8 21L159.9 21.7L158.2 22.1L157.3 21.2L156.7 21.2L157.8 18L159.2 18.2L160 20.2ZM85.7 40.3L85.1 39.5L82.5 39.4L83 38.3L86.2 37.6L86.6 37.4L86.2 37L86.6 36.9L88.9 36.9L86.8 38.2L86.7 38.8L87.4 39.4L87 39.9ZM163.1 2.5L165.1 -1.9L166.7 -2L166.1 -1.7L165.9 -0.5L164.9 0.2L164.9 2.1L164.2 2.8L164.6 3.8L163.9 5.6L163.3 6L162.7 5.8L163.1 5L162.6 3.7ZM243.6 -2L243.4 -1.4L243.8 -1L242.7 -0.1L243 1.3L242.8 2.8L242.5 2.8L242.2 1.8L239.4 -0.6L239.9 -1.3L239.4 -1.7Z"/>
+<path class="india" fill-rule="evenodd" d="M262 56.3L262.6 55.8L263.2 56L263.6 55L266.4 54.2L266.7 53.6L267.6 53.9L268.8 53.9L269.2 53.5L269.7 53.6L269.9 54.3L270.3 54L271 55.5L271.7 55.8L272.3 55.5L272.5 55.7L272.3 56L272.8 56.7L273.5 55.8L274.6 56.4L273.9 57.1L273.9 57.9L273.5 58.4L273.5 59.7L273.2 59.8L272.9 60.7L271.4 61.2L271.5 62L270 62.1L270.5 63.4L269.9 63.6L269.5 64.7L267.4 64.5L266.9 64.9L267.9 66.7L267 66.8L267.1 68.2L268 69.2L268.5 69L269.5 69.3L269.1 70.3L270.3 71.7L270.2 72.1L269.5 73L268.8 72.8L268.1 73.2L268 73.9L267.3 74.1L266.3 73.3L266.1 72L264.4 72.9L264.9 74.4L266.3 76L265.9 77L266.7 78.2L266 78.7L266.4 79.1L266.3 79.8L266.9 80L267.9 79L269.6 81.5L270 81.4L270.5 81.9L271.2 81.5L271.8 81.7L272.1 82.3L273.7 82.9L273.6 83.9L275.6 84.6L277.7 85.8L277.5 86.2L277.1 86L276.3 87.2L275.5 87.4L275 88.4L274.3 88.6L274.6 89.5L273.7 90.3L274.1 91.1L274 91.7L273.7 91.6L273.9 92.1L273.2 92.2L272.9 93.8L275.1 95.4L275 94.7L275.4 94.6L277.1 95.9L278.6 96.4L279.1 97.7L279.8 97.6L280 98L282 99.3L282.9 98.9L284.9 100.3L286.2 100L286.3 101.3L288.6 101.5L289.2 102.2L289.7 101.8L289.6 101.4L290.7 101.4L292 102.1L292 101.7L292.8 101.7L293.4 101.2L294.2 101.9L295.8 102.2L296.2 102.9L295.9 103.8L297.5 104.3L298 104.7L297.8 104.9L298.7 104.8L298.8 105.4L299.4 105.5L300.9 104.8L301.4 105.1L301.4 106L302 106.5L302.9 106L303.9 106.4L304.4 106.2L306.5 107.3L308.2 106.4L308.3 107.2L309.5 107.8L310.2 107.2L310.9 107.6L312.3 107L313 107.7L313.8 105.5L313.5 104.2L312.8 103.4L313.2 102.2L313.1 101.3L313.9 99.6L313.5 98.9L313.6 98.7L315 98.6L316.1 97.8L317.1 98.4L317.3 99.3L316.7 100.9L316.9 101.8L317.5 102.2L316.6 103.3L317.3 103.5L317.3 104.4L317.5 104.1L318.6 105.1L319.8 104.9L321.8 105.8L323.9 105.4L324 105L324.7 104.6L326.5 105.4L330 105.1L330 126.2L328.8 123L329.2 121.6L329.8 121L330 120.4L330 114.4L325.2 114.5L322.2 113.7L322.3 111.7L322 110.7L322.3 110.1L321.3 108.4L320.9 108.8L321.2 109.4L320.8 109.9L320 109.4L319.7 109.7L318.7 108.9L318.4 107.5L317.7 107.1L317.4 107.4L318.2 108.4L317.4 108.1L317.1 108.4L316.9 108L316.2 108.2L316.6 107.8L315.1 106.6L314.9 106.1L314.5 107L315.3 107.1L315.5 107.7L315.2 107.6L314.6 108.5L313.8 108.9L313.8 109.6L313.3 110.2L313.4 110.9L314.2 110.8L315.6 112.5L316.4 112.7L316.9 112.4L317.1 113.3L317.9 113.8L317.5 114.4L317.1 114.1L316.9 114.4L315.1 114.2L315.2 115L314.6 116.1L314 115.6L313.6 115.7L313.7 116.2L312.9 117.2L313.5 118.1L315.4 119.2L316.3 119.2L316.6 119.6L316.6 121.4L315.8 121.7L315.7 122.9L316.6 124L316.9 123.8L316.5 125.2L317.9 125.4L317.1 126.5L317.8 127.5L317.5 128.6L318.3 131.2L317.7 131L317.3 131.3L317.5 131.7L316.9 131.5L316.5 132.2L315.9 132.1L315.8 131.7L315.9 132.2L315.7 132L315.3 132.8L315.2 132L314.8 133.4L314.6 132.5L314.2 133.7L313.7 132.9L313.9 131.3L313.1 131L313.8 131.6L313.1 132.1L312 133.8L309.9 134.7L308.4 134.9L307.3 136L306.7 137L307.6 139L307 139.1L306.6 140L306.8 139.7L308.1 139.4L306.5 140.5L306.4 141.2L306.6 141.6L306.9 141.1L306.8 141.5L305.5 142.5L304.7 143.6L304.2 143.1L303.9 143.3L304.5 143.6L304 144L301 144.9L298.6 146.5L296.3 148.5L296.7 148.4L295.5 150.3L293.3 153L291.1 154.2L289.9 155.3L289.8 155.1L289.7 155.8L289.2 156.5L289 156.3L288.7 157L285.5 158.8L284.4 159.8L284.5 159.5L283.8 160.7L284.1 161.9L282.8 162.1L283.3 162.1L283.5 162.6L283.9 162.4L283.6 163L284.2 162.8L281.2 164.3L280.3 164L280.4 163.7L278.9 164.1L279.5 164.1L278.6 164.6L278 166.3L277.3 167.1L277 166.7L276.7 167.4L276.4 166.6L275.2 166.8L275 166.3L275.2 166.8L274.1 167.3L273.5 169L273 169.8L272.6 169.8L273 169.7L272.9 170.5L272.5 170.4L272.9 170.5L272.7 172.7L273.1 173.5L273.2 173.3L273.3 174L273.5 174L273.2 176.6L274.3 181.1L273.3 185.9L271.8 188.4L271.3 190.6L271.8 193.1L271.9 198L271.2 198.2L271.4 198L270.6 197.7L270.2 198L271.1 198.2L270.1 198L270.4 197.9L270.2 197.8L268.8 198.4L268.8 199.5L267.4 201.5L266.9 202.6L267.6 203.6L268.4 203.8L265.7 204.3L263.5 205.5L263.2 206.7L263.6 206.8L263.1 207.1L262.7 208.9L260.1 210.6L258.9 210.3L257.2 208.8L255.1 205.9L255.7 205.5L255.3 205.4L255 205.7L254 202.9L253.5 200L254.2 201.5L254.3 200.6L253.4 199.9L250.9 191.9L249.8 190L248.3 188.4L246.4 183.7L245.7 180.9L245.6 179.3L246 179.3L245.7 179.1L245.9 179L245.5 179.1L244 174.3L243.6 173.7L243.7 173.2L242.8 173L242.5 171.7L241.8 171.1L242 170.8L241.6 169.6L241.1 169.3L242 169.5L241.1 169L242 168.5L242.2 168.7L241.8 168.5L241 168.8L240.6 167.6L240.9 167.5L240.5 167.4L239.5 165.7L239.5 164.7L239.3 164.8L238.7 162.9L238.9 162.5L238.5 160.2L238.8 160.2L238.1 158.7L238.4 158.6L238 158.1L237.4 155.3L237.7 155.1L237.3 155L237.2 153.7L236.8 153.5L237 153.1L237.6 153.9L237.4 153L237.6 153.2L237.8 152.9L237.3 153.2L236.8 152.8L236.6 151.2L236.8 151.3L236.4 150.8L236.5 150.2L236.9 150.1L237.1 150.4L236.9 150.7L237.1 150.8L237.1 150.5L237.4 150.9L237.1 150.2L237.5 150.2L236.7 149.7L236.9 149.3L237.4 149.2L237.1 148.7L237.4 147.4L236.7 147.5L236.4 147L236 147.1L235.9 146.5L236.6 146.1L235.8 146.1L235.7 145.8L236.1 145.7L235.7 145.5L235.8 144.5L235.4 144.4L235.7 143.7L236 144L235.7 143.1L235.9 142.3L236.2 142.3L235.9 142.1L236.8 140.5L236.4 139.3L236.9 139.2L236.6 139.2L236.6 138.7L236.3 138.9L235.8 137.6L236.6 137.5L236.1 137.6L236.3 137.2L235.7 137.4L236.2 136.6L235.2 137.3L235.3 136.7L235.6 136.7L235.1 136.4L235.6 135.9L235.3 135.7L235.7 135.2L236.3 135.5L235.8 135.2L235.4 135.4L235.9 134.6L235.4 134.8L235.2 134.6L236.2 134.2L236 133.8L234.9 134.1L234.8 133.9L235.3 132.5L235.8 132.5L234.9 132.9L234.7 132.5L235.1 131.1L236 131.3L236.2 130.8L236.6 130.9L236.4 130.6L235.9 130.9L235.1 130.5L234.9 130.2L234.6 130.4L234.6 130.1L233.5 131.1L233.2 132.2L233.1 131.7L233 131.9L232.6 131.6L233.1 132.5L232.5 131.9L232.3 132.1L232.9 132.4L232.5 132.3L232.7 132.5L232.4 132.6L232.8 132.8L233.2 132.5L233.4 133.6L233.1 133.2L232.8 133.2L233.3 133.4L233.7 134.3L233.2 135.5L232.7 136.1L232.5 136L232.7 136.7L230.2 138L229.8 138.2L230.4 137.8L229.6 137.8L229.9 138L229.5 138.5L229 138.6L229 138.3L228.6 138.5L229 138.6L227.8 139.2L227 139.4L226.3 139.1L226.2 139.6L224.3 138.7L222.8 137.5L218.1 132.5L216.7 130.5L217.3 129.5L217.3 130L218 129.9L217.9 130.8L219.3 130.6L219.6 130.1L220.1 130.5L220.7 129.6L220.9 130.2L222.3 129L222.8 129.3L223.4 128.1L223.9 128.2L224 127.8L224.4 127.6L224.7 126.9L224.3 126.8L224.8 126.9L224.6 126.6L225.7 125.5L226.2 126.1L227.6 125.3L228.2 125.7L230.7 125.8L229.6 125.5L229.7 125.2L229.4 125L229.2 125.5L228.1 125.4L229.1 124.6L228.3 124.8L228.9 124.2L228.3 124.1L228.7 123.4L227.3 123L227.4 121.7L228.4 121L228.2 120.3L227.7 120.3L227.9 119.7L227.2 119.4L227 119.8L226.8 119.3L226.1 119.7L224.9 119.6L226 119.6L226.8 118.9L227.7 118.7L227.1 118.4L227 117.6L227.6 117.1L226.5 114.5L225.4 113.1L225.4 111.4L223.4 111.3L222.5 110.1L222.9 106.6L222.3 106.3L221.5 106.5L219.6 105.5L219.9 103.1L222.2 100.9L222.7 99.6L223.9 98.4L225 98.4L225.8 99.9L226.4 100.1L228.1 99.4L230.4 99.2L231.6 98.7L231.8 97.8L233.2 96.2L234.1 94.1L236.9 92.7L238.6 89.6L239.2 87.5L241.2 86.8L242.1 86.1L241.6 85.2L242 84.8L241.9 84.6L242.6 84.3L244.4 81.9L245.7 81.1L245.7 80.9L245.1 81.1L244.8 80.8L245 79.5L245.5 79.2L245.2 78.8L245.3 78.4L244.6 77.5L245 77.3L245.2 76.6L246.3 76.2L246.7 75.7L248.4 75.5L249.2 74.7L248.7 73.9L247.7 73.3L245.7 73.2L245.4 72.5L245.8 71.2L245.4 71.7L244 71.6L241.8 70.3L241.1 70.5L240.4 69.8L240.5 69.2L240 68.2L240.4 67.4L240 66.8L240.2 65.3L239.8 64.7L239.6 63.1L239.1 62.6L239.4 61.5L240.4 61.5L240.8 60.3L242.1 59.8L242.9 58.4L240.8 57.8L240.7 56.9L241.2 56.2L238.6 55.6L237.9 55.1L237.6 54.2L235 54.3L234.7 54L234.9 52.2L237.1 50.9L237.7 50L237.5 49.6L238 49.4L241.6 49.5L241.6 49.1L240.5 48.3L241.4 48.2L242.5 48.8L244.4 47.8L244.9 48.1L244.8 47.7L245.6 47.4L245.9 47.7L246.4 47.5L246.8 48.2L246.8 47.9L248 47.7L248.4 48.1L249.3 48.1L249.6 49.4L249.9 49.4L250 49.1L250.9 49.2L252 50.1L252.3 50.7L253.6 51.5L254.1 51.4L255.1 52.5L255.6 52.4L256.4 53.2L256 53.7L256.4 54.3L259.2 55L259.8 56.1L259 56.1L259.3 56.4ZM216.4 119.5L216.6 119.1L216.9 119.5L220 119.3L220.7 120L222.2 120L222.6 119.2L223.1 119.1L222.4 120.1L222.6 121.4L225.2 121.2L226.3 121.5L226.7 121.9L226.2 122.3L226.9 122.5L227.8 123.5L227.4 123.5L227.6 124L227.9 123.9L226.2 124.7L226 125.5L226 125.1L225.1 125.6L223.6 125.4L222.3 126.9L222.6 127L221 127.4L220.4 127.9L220.6 128.1L220.2 127.7L219.8 128L218 127.5L215.1 125.6L215.7 126.1L215 125.2L215.4 125.3L215.3 125L215.7 124.8L215.2 124.9L214.5 123.9L214.8 122.5L215.7 121.9L217.1 122.4L217 121.6L217.5 121.5L217.6 120.8L218.2 120.3L217.4 120.3L216.7 119.6L216.8 119.5ZM236.1 149.4L236.4 148.9L236.1 147.4L237 147.5L236.9 148.9L236.5 149.1L236.2 149.8Z"/>
+<rect class="zoom-box" x="246.8" y="92.8" width="18.2" height="14.6"/>
+<g class="leg leg-3 in" data-leg="3"><path class="halo" d="M249.3 63Q257.7 77.8 258.4 94.7"/><path class="ln" d="M249.3 63Q257.7 77.8 258.4 94.7"/><path class="halo" d="M258.4 94.7Q254.9 99.6 251.4 104.6"/><path class="ln" d="M258.4 94.7Q254.9 99.6 251.4 104.6"/></g>
+<g class="leg leg-4 in" data-leg="4"><path class="halo" d="M141.3 74.8Q200.5 74.3 251.4 104.6"/><path class="ln" d="M141.3 74.8Q200.5 74.3 251.4 104.6"/><path class="halo" d="M201.8 67Q228.9 82.8 251.4 104.6"/><path class="ln" d="M201.8 67Q228.9 82.8 251.4 104.6"/></g>
+<g class="leg leg-9 out" data-leg="9"><path class="halo" d="M251.4 104.6Q191.6 107.3 141.3 74.8"/><path class="ln" d="M251.4 104.6Q191.6 107.3 141.3 74.8"/><path class="halo" d="M141.3 74.8Q69.2 72.8 14.9 25.3"/><path class="ln" d="M141.3 74.8Q69.2 72.8 14.9 25.3"/></g>
+<g class="reg reg-1"><text class="lab reg" x="194.3" y="27.6" text-anchor="middle">Central Asia</text></g>
+<g class="reg reg-2"><text class="lab reg" x="268.5" y="140.1" text-anchor="middle">India</text></g>
+<g class="reg reg-4"><text class="lab reg" x="141.3" y="70.8" text-anchor="middle">Persia</text><text class="lab reg" x="205.8" y="56" text-anchor="middle">Afghanistan</text></g>
+<g class="reg reg-3"><text class="lab reg" x="254.3" y="60">Kashmir</text></g>
+<g class="pin"><circle cx="14.9" cy="25.3" r="3.2"/></g>
+<text class="lab" x="20.9" y="20.3">Constantinople</text>
+<g class="pin"><circle cx="258.4" cy="94.7" r="2.6"/></g>
+<g class="pin home"><circle cx="251.4" cy="104.6" r="3.2"/></g>
+<text class="lab" x="267.4" y="92.7">Delhi</text>
+<text class="lab strong" x="245.4" y="116.6" text-anchor="end">Jaipur</text>
+<g class="badge b-3"><circle cx="255.8" cy="78.3" r="7.5"/><text class="lab" x="255.8" y="82.3" text-anchor="middle">3</text></g>
+<g class="badge b-4"><circle cx="198.4" cy="82" r="7.5"/><text class="lab" x="198.4" y="86" text-anchor="middle">4</text></g>
+<g class="badge b-9"><circle cx="73.7" cy="61.4" r="7.5"/><text class="lab" x="73.7" y="65.4" text-anchor="middle">9</text></g>
+</svg>
+</div>
+<div><p class="panel-k">Delhi to Jaipur, the box in the first map</p>
+<svg class="road-map road-zoom" viewBox="0 0 328 268" data-fit role="img" aria-labelledby="fig-road-z-t fig-road-z-d">
+<title id="fig-road-z-t">Delhi, Khurja, Achnera, Biana and Jaipur</title>
+<desc id="fig-road-z-d">The country between Delhi and Jaipur, with the Yamuna. Lines join Delhi to Jaipur four times, for four sentences, and Khurja, Achnera and Biana to Jaipur once each. One line, drawn dashed, runs from Jaipur back to Delhi.</desc>
+<rect class="land-in" width="328" height="268"/>
+<path class="river" d="M289 3.2L292.1 8.8L290.9 16.9L294 19.3L293.7 22.8L299.1 31.6L298.5 39.1L300.2 44.2L306.6 52.6L307.9 57.4L306.6 59.6L307.9 61.6L306.5 64.6L308.9 71.3L317.3 80.1L324.6 92L332 98.3M209.2 0.2L207.4 3.8L211.5 8.8L209.7 12.7L211.1 16.1L209.2 19.9L209.4 21.5L211.1 21.8L212.3 27.5L211.7 32L214.1 36.3L214.9 41.9L217.8 43.3L222.6 51.7L225.7 53.1L225.7 56.1L228.5 54.6L230.3 58.6L233.8 58.2L234 62.1L236.6 62.5L233.8 70.5L235.8 72.1L236.1 75.7L240.4 77.9L236.6 81.4L240.4 84.3L236.4 87.3L237.3 93.3L234.2 91.3L234 98.1L237.3 100.8L239.3 105.6L239.5 107.7L237.3 109L238.7 113.4L245.4 118.8L244.2 123.8L250.6 122.3L254.2 123.8L251.9 127.8L253.9 132.1L252.8 137.6L254.7 141L251 143.6L255.7 145.3L253.7 152.8L259.4 166.4L263.5 165.5L262.7 171.5L269.8 178.4L271.9 174.5L274.2 180L275.9 179.5L276.7 175.7L278.2 175.1L280.3 180.2L280.7 178L283.2 178.4L285 181.4L284.7 187.3L289.3 185L296.9 187.9L300.7 186.2L301.7 188.4L300.4 194.3L301.9 196.9L305 196.2L304 194.3L306.2 194.8L307.2 197.2L310.3 192.9L314.8 192.9L315.2 194.3L311.9 195.7L309.7 199.2L313.7 197.8L319.9 200L322.5 204.3L322.1 206.2L326.1 207.8L329.3 213.1L330.9 212.5L329 207.7M221.9 271.6L229.1 271.2L231.6 266.2L238.2 265.9L247.5 259L256.5 256.6L259.1 253.6L267 249.4L266 246.5L271.6 244.3L273.6 240.4L283.6 237.1L289.6 238.4L291.6 226.9L296.2 228.1L297.8 224.1L305.7 224.6L308 221L312.1 220.2"/>
+<g class="leg leg-3 in" data-leg="3"><path class="halo" d="M211.1 34.3Q143.8 121.9 83.8 214.6"/><path class="ln" d="M211.1 34.3Q143.8 121.9 83.8 214.6"/></g>
+<g class="leg leg-5 in" data-leg="5"><path class="halo" d="M211.1 34.3Q111.4 99 83.8 214.6"/><path class="ln" d="M211.1 34.3Q111.4 99 83.8 214.6"/><path class="halo" d="M268.8 77.2Q162.6 127.4 83.8 214.6"/><path class="ln" d="M268.8 77.2Q162.6 127.4 83.8 214.6"/></g>
+<g class="leg leg-6 out" data-leg="6"><path class="halo" d="M211.1 34.3Q170.9 141 83.8 214.6"/><path class="ln" d="M211.1 34.3Q170.9 141 83.8 214.6"/></g>
+<g class="leg leg-7 in" data-leg="7"><path class="halo" d="M261.5 187.3Q169.9 183.2 83.8 214.6"/><path class="ln" d="M261.5 187.3Q169.9 183.2 83.8 214.6"/></g>
+<g class="leg leg-8 in" data-leg="8"><path class="halo" d="M211.1 34.3Q197.9 160.1 83.8 214.6"/><path class="ln" d="M211.1 34.3Q197.9 160.1 83.8 214.6"/><path class="halo" d="M216.8 216.1Q150.1 231.3 83.8 214.6"/><path class="ln" d="M216.8 216.1Q150.1 231.3 83.8 214.6"/></g>
+<g class="pin"><circle cx="211.1" cy="34.3" r="3.6"/></g>
+<text class="lab" x="219.1" y="30.3">Delhi</text>
+<g class="pin"><circle cx="268.8" cy="77.2" r="3.6"/></g>
+<text class="lab" x="276.8" y="81.2">Khurja</text>
+<g class="pin"><circle cx="261.5" cy="187.3" r="3.6"/></g>
+<text class="lab" x="269.5" y="191.3">Achnera</text>
+<g class="pin"><circle cx="216.8" cy="216.1" r="3.6"/></g>
+<text class="lab" x="216.8" y="234.1" text-anchor="middle">Biana</text>
+<g class="pin home"><circle cx="83.8" cy="214.6" r="4.4"/></g>
+<text class="lab strong" x="83.8" y="234.6" text-anchor="middle">Jaipur</text>
+<text class="lab riv" x="259.9" y="132.1">Yamuna</text>
+<g class="badge b-3"><circle cx="181.8" cy="73.1" r="7.5"/><text class="lab" x="181.8" y="77.1" text-anchor="middle">3</text></g>
+<g class="badge b-5"><circle cx="140.1" cy="97.6" r="7.5"/><text class="lab" x="140.1" y="101.6" text-anchor="middle">5</text></g>
+<g class="badge b-6"><circle cx="151.4" cy="143.4" r="7.5"/><text class="lab" x="151.4" y="147.4" text-anchor="middle">6</text></g>
+<g class="badge b-7"><circle cx="171.3" cy="192" r="7.5"/><text class="lab" x="171.3" y="196" text-anchor="middle">7</text></g>
+<g class="badge b-8"><circle cx="143.2" cy="175.4" r="7.5"/><text class="lab" x="143.2" y="179.4" text-anchor="middle">8</text></g>
+<g class="scale"><path d="M12 254h46.3M12 250v8M58.3 250v8"/><text class="ax" x="64.3" y="258">50 km</text></g>
+</svg>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<div class="road-ctl">
+<button class="kv-btn sm" type="button" data-road-play aria-pressed="false"><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><path class="i-play" d="M4 2.5v9l7-4.5z"/><path class="i-pause" d="M3.5 2.5h2.5v9H3.5zM8 2.5h2.5v9H8z"/></svg><span data-label>Play</span></button>
+<div class="fig-key" role="toolbar" aria-label="Show one leg of the road">
+<button type="button" aria-pressed="false" data-leg-key="1" data-name="Central Asia"><span class="k-no">1</span><span class="vh"> Central Asia</span></button>
+<button type="button" aria-pressed="false" data-leg-key="2" data-name="Into India"><span class="k-no">2</span><span class="vh"> Into India</span></button>
+<button type="button" aria-pressed="false" data-leg-key="3" data-name="Kashmir, Delhi and Jaipur"><span class="k-no">3</span><span class="vh"> Kashmir, Delhi and Jaipur</span></button>
+<button type="button" aria-pressed="false" data-leg-key="4" data-name="Persia and Afghanistan"><span class="k-no">4</span><span class="vh"> Persia and Afghanistan</span></button>
+<button type="button" aria-pressed="false" data-leg-key="5" data-name="Delhi and Khurja"><span class="k-no">5</span><span class="vh"> Delhi and Khurja</span></button>
+<button type="button" aria-pressed="false" data-leg-key="6" data-name="Sent to Delhi"><span class="k-no">6</span><span class="vh"> Sent to Delhi</span></button>
+<button type="button" aria-pressed="false" data-leg-key="7" data-name="Achnera"><span class="k-no">7</span><span class="vh"> Achnera</span></button>
+<button type="button" aria-pressed="false" data-leg-key="8" data-name="The School’s first potters"><span class="k-no">8</span><span class="vh"> The School’s first potters</span></button>
+<button type="button" aria-pressed="false" data-leg-key="9" data-name="To Constantinople"><span class="k-no">9</span><span class="vh"> To Constantinople</span></button>
+</div>
+</div>
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<ol class="fig-list">
+<li data-leg-item><span class="no" aria-hidden="true">1</span><div class="body"><p class="lh">Central Asia<span class="when">in its infancy</span></p><p><span class="s" data-src="1e9406c3">Blue glaze on pottery is an imported technique, first developed by Mongol artisans who combined Chinese glazing technology with Persian decorative arts.</span> <span class="s" data-src="abb2dee0">In its infancy the technique was used to make tiles to decorate mosques, tombs and palaces in Central Asia.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">Into India<span class="when">14th century</span></p><p><span class="s" data-src="78ca2cb4">The blue glaze technique travelled to India in the 14th century, with early Muslim rulers and Turkish conquests.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">3</span><div class="body"><p class="lh">Kashmir, Delhi and Jaipur<span class="when">17th century</span></p><p><span class="s" data-src="71341e8b">The technique grew beyond an architectural accessory to Kashmiri potters, reached the plains of Delhi and went to Jaipur in the 17th century.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">4</span><div class="body"><p class="lh">Persia and Afghanistan<span class="when">via the Mughal courts</span></p><p><span class="s" data-src="4e95a305">The GI application says Man Singh I was the first to bring the art of blue and white to Jaipur, after his dealings with the Mughals and campaigns in Afghanistan.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">5</span><div class="body"><p class="lh">Delhi and Khurja<span class="when">19th century</span></p><p><span class="s" data-src="75a15eb0">Impart says Ram Singh II, ruler of Jaipur, introduced blue glaze pottery to Jaipur from Delhi and Khurja.</span> <span class="s" data-src="04e3409d">Impart dates its emergence to the nineteenth century, with designs developed from Delhi and Khurja workshops of the Sultanate period.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Sent to Delhi<span class="when">under Ram Singh II</span></p><p><span class="s" data-src="0e9c0f5b">Under the reign of Sawai Ram Singh II, local artisans were sent to Delhi to be trained in the craft.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">7</span><div class="body"><p class="lh">Achnera, near Agra<span class="when">two brothers</span></p><p class="ptr">The two brothers from Achnera, and the kite fight told of them, are in <a class="kv-figref inline" href="#fig-kite" data-fig-ref></a>.</p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">8</span><div class="body"><p class="lh">The School’s first potters<span class="when">late 19th century</span></p><p><span class="s" data-src="3da710ec">The School of Art head potter’s notes say a Delhi potter was the first to make pottery at the School, followed by a family of potters from Biana in Bharatpur State.</span> <span class="s" data-src="9e9a6286">The V&amp;A says the School produced pottery in the late 19th century after a pupil of Bhola, chief artist of Delhi fritware, introduced the technique.</span></p></div></li>
+<li data-leg-item><span class="no" aria-hidden="true">9</span><div class="body"><p class="lh">Back west, to Constantinople<span class="when">up to 1890</span></p><p><span class="s" data-src="3857a0d3">Hendley wrote that only four sets of the Amber-shaped vases were made up to 1890, and that he found part of the fourth in a Constantinople shop, for sale as Persian ware.</span></p></div></li>
+</ol>
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-home" cx="11" cy="6" r="4.5"/></svg>Jaipur</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-pin" cx="11" cy="6" r="4"/></svg>A place a sentence names</li>
+<li><i class="sw-reg-t">Persia</i> in italic: a region a sentence names</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="sw-in" d="M1 6h20"/></svg>Towards Jaipur</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="sw-out" d="M1 6h20"/></svg>Away from Jaipur</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="sw-on" d="M1 6h20"/></svg>The leg shown</li>
+</ul>
+<p class="fig-cap">Lines join the places a cited sentence names, in the order it names them; they are not roads or caravan routes. External boundaries of India as depicted by Survey of India; land, lakes and the Yamuna beyond the outline from Natural Earth.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 legs</summary><div class="fig-scroll" role="region" aria-label="The nine legs of the road, as a table" tabindex="0"><table><caption>The road of the blue, as the sources tell it</caption><thead><tr><th scope="col">Leg</th><th scope="col">Places</th><th scope="col">When, in the source’s words</th><th scope="col">Sources</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Central Asia</td><td>In its infancy</td><td>Statement of case; Ceramics Monthly; The Federal</td></tr>
+<tr><th scope="row">2</th><td>Central Asia to India</td><td>14th century</td><td>Statement of case; Outlook Traveller</td></tr>
+<tr><th scope="row">3</th><td>Kashmir, Delhi, Jaipur</td><td>17th century</td><td>Statement of case; Outlook Traveller; Ceramics Monthly</td></tr>
+<tr><th scope="row">4</th><td>Persia and Afghanistan to Jaipur</td><td>Via the Mughal courts; under Man Singh I</td><td>Statement of case; GI application</td></tr>
+<tr><th scope="row">5</th><td>Delhi and Khurja to Jaipur</td><td>Nineteenth century; under Ram Singh II</td><td>Impart</td></tr>
+<tr><th scope="row">6</th><td>Jaipur to Delhi</td><td>Under Sawai Ram Singh II</td><td>30 Stades; Outlook Traveller</td></tr>
+<tr><th scope="row">7</th><td>Achnera to Jaipur</td><td>Churaman heads the section in 1866</td><td>Statement of case; CBSE manual</td></tr>
+<tr><th scope="row">8</th><td>Delhi and Biana to Jaipur</td><td>Late 19th century</td><td>Journal of Indian Art; V&amp;A</td></tr>
+<tr><th scope="row">9</th><td>Jaipur, Persia, Constantinople</td><td>Up to 1890</td><td>Hendley, Handbook to the Jeypore Museum</td></tr>
+</tbody></table></div></details>
+<details class="fig-table"><summary>All 6 places</summary><div class="fig-scroll" role="region" aria-label="The places on the map, as a table" tabindex="0"><table><caption>Where each place is drawn, from Wikidata (CC0)</caption><thead><tr><th scope="col">Place</th><th scope="col">Wikidata item</th><th scope="col">Longitude</th><th scope="col">Latitude</th></tr></thead><tbody>
+<tr><th scope="row">Jaipur</th><td>Q66485</td><td>75.82° E</td><td>26.915° N</td></tr>
+<tr><th scope="row">Delhi</th><td>Q1353</td><td>77.217° E</td><td>28.667° N</td></tr>
+<tr><th scope="row">Khurja</th><td>Q2235607</td><td>77.85° E</td><td>28.25° N</td></tr>
+<tr><th scope="row">Achnera (Achhnera)</th><td>Q490739</td><td>77.77° E</td><td>27.18° N</td></tr>
+<tr><th scope="row">Biana (Bayana)</th><td>Q760257</td><td>77.28° E</td><td>26.9° N</td></tr>
+<tr><th scope="row">Constantinople (Istanbul)</th><td>Q406</td><td>28.96° E</td><td>41.01° N</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
+<p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-arrival" data-facts="02e6c630 4e95a305 e7fcdbb7 71341e8b 04e3409d 75a15eb0 e67ffd9c baab2cc0" aria-labelledby="fig-arrival-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-arrival-t">Five answers to when the blue reached Jaipur, three centuries apart</h3>
+<p class="chart-dek"><span class="s" data-src="baab2cc0">The Jaipur Museum Handbook stated that pottery of any value was not made in Jaipur until the School of Art opened in 1866.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 262" data-fit role="img" aria-labelledby="fig-arrival-st fig-arrival-sd"><title id="fig-arrival-st">Five dates for the blue’s arrival in Jaipur, on a ruler from 1500 to 1900</title><desc id="fig-arrival-sd">1562, Akbar’s gifts, in the CBSE manual. Man Singh I, with no year in the GI application, which calls it possibly temporary. The 17th century, by way of Delhi. The 19th century, under Ram Singh II, whose reign the statement of case gives as 1835 to 1880. 1866, when the School of Art opened. A hatched span marks the sources’ disagreement, from 1562 to the end of the 19th century.</desc>
+<defs><pattern id="fig-arrival-differ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V6"/></pattern><pattern id="fig-arrival-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hatch-none" d="M0 6 L6 0 M0 0 L6 6"/></pattern></defs>
+<g class="grid"><line x1="16" y1="14" x2="16" y2="236"/><line x1="90" y1="14" x2="90" y2="236"/><line x1="164" y1="14" x2="164" y2="236"/><line x1="238" y1="14" x2="238" y2="236"/><line x1="312" y1="14" x2="312" y2="236"/></g>
+<rect x="61.9" y="14" width="250.1" height="214" fill="url(#fig-arrival-differ)" opacity="0.5"/>
+<text class="lab strong" x="16" y="30">1562 · Akbar’s gifts reach Rajasthan</text>
+<line class="tick" x1="61.9" y1="36" x2="61.9" y2="50"/><circle class="mark" cx="61.9" cy="43" r="4.5"/>
+<text class="lab strong" x="16" y="70">Man Singh I · no year in the source</text>
+<rect x="16" y="76" width="296" height="10" fill="url(#fig-arrival-none)"/>
+<rect class="hyp-box" x="16" y="90" width="180" height="16" rx="2"/>
+<text class="lab hyp-l" x="22" y="102">Hypothesis: possibly temporary</text>
+<text class="lab strong" x="16" y="124">17th century, by way of Delhi</text>
+<rect class="band" x="90" y="130" width="74" height="10"/>
+<text class="lab strong" x="16" y="164">19th century · Ram Singh II, 1835–1880</text>
+<rect class="band" x="238" y="170" width="74" height="10"/>
+<rect class="mark" x="263.9" y="167" width="33.3" height="16"/>
+<text class="lab strong" x="16" y="204">1866 · the School of Art opens</text>
+<line class="tick" x1="286.8" y1="210" x2="286.8" y2="224"/><circle class="mark" cx="286.8" cy="217" r="4.5"/>
+<line class="axis" x1="16" y1="236" x2="312" y2="236"/>
+<text class="ax" x="16" y="254">1500</text><text class="ax" x="90" y="254" text-anchor="middle">1600</text><text class="ax" x="164" y="254" text-anchor="middle">1700</text><text class="ax" x="238" y="254" text-anchor="middle">1800</text><text class="ax" x="312" y="254" text-anchor="end">1900</text>
+</svg>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-mark" cx="11" cy="6" r="4"/><path class="sw-tick" d="M11 0v12"/></svg>A year</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-band" x="1" y="2" width="20" height="8"/></svg>A century</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-mark" x="1" y="1" width="20" height="10"/></svg>A reign</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-arrival-differ)"/></svg>Sources differ: the span between the answers</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-arrival-none)"/></svg>No year in this source</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-hyp" x="1" y="1" width="20" height="10"/></svg>Hypothesis</li>
+</ul>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 answers</summary><div class="fig-scroll" role="region" aria-label="The five answers, as a table" tabindex="0"><table><caption>When the blue reached Jaipur, answer by answer</caption><thead><tr><th scope="col">Answer</th><th scope="col">When</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Akbar’s gifts reach Rajasthan</th><td>1562</td><td>CBSE skill manual, Grade VIII</td></tr>
+<tr><th scope="row">Man Singh I brings blue and white</th><td>No year given; possibly temporary</td><td>GI application</td></tr>
+<tr><th scope="row">By way of Kashmir and Delhi</th><td>17th century</td><td>Outlook Traveller; Ceramics Monthly</td></tr>
+<tr><th scope="row">From Delhi and Khurja, under Ram Singh II</th><td>19th century; reign 1835 to 1880</td><td>Impart; statement of case</td></tr>
+<tr><th scope="row">The School of Art opens</th><td>1866</td><td>Handbook to the Jaipur Museum; GI application; statement of case; Impart</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kite" data-facts="bbc44919 ac36d1cd 092b24c1 7d5bad57" aria-labelledby="fig-kite-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kite-t">Three tellings of one kite fight, and a dish that showed poison</h3>
+<p class="chart-dek hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="7d5bad57">Blue pottery was once believed to have let Mughal kings detect poisoned food, a change in the glaze colour showing the food was tampered with.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-kite-st fig-kite-sd"><title id="fig-kite-st">Two kites, one string cut, three tellings, and a dish</title><desc id="fig-kite-sd">The potters’ kite flies at the top right; its string runs down to the bottom right and is dotted with glass dust. The Maharaja’s kite drifts away at the top left, its string cut where the two strings crossed. Three numbered tags on the potters’ string stand for three tellings, listed under the drawing: 1, the GI application’s Churamani and his glass-dust string; 2, the statement of case and CBSE manual’s two brothers from Achnera, Churaman and Kaluram; 3, one family’s two forefathers, potters from Iran or Iraq. Below, a solid rule carries the record: in 1866 Churaman was made head of the School’s blue pottery section. At the bottom, a dish drawn in a dashed line stands for the belief that the glaze changed colour over poisoned food.</desc>
+<path class="string cut" d="M66 66 Q118 86 150 104"/>
+<path class="string cut" d="M150 104 Q96 150 20 196"/>
+<g transform="rotate(-28 62 40)"><path class="kite" d="M62 14 L84 40 L62 70 L40 40 Z"/><path class="spar" d="M62 14 V70 M40 40 H84"/><path class="spar" d="M62 70 q-6 8 0 14 q6 6 0 12"/></g>
+<path class="string" d="M262 52 Q200 90 150 104 Q240 150 304 214"/>
+<path class="kite" d="M262 10 L284 34 L262 62 L240 34 Z"/><path class="spar" d="M262 10 V62 M240 34 H284"/><path class="spar" d="M262 62 q6 8 0 14 q-6 6 0 12"/>
+<g class="dust"><circle cx="236" cy="70" r="1.3"/><circle cx="214" cy="82" r="1.3"/><circle cx="192" cy="92" r="1.3"/><circle cx="170" cy="100" r="1.3"/><circle cx="174" cy="117" r="1.3"/><circle cx="222" cy="147" r="1.3"/><circle cx="260" cy="175" r="1.3"/><circle cx="292" cy="203" r="1.3"/></g>
+<text class="lab" x="96" y="22">the Maharaja’s kite</text>
+<text class="lab" x="320" y="100" text-anchor="end">the potters’ kite</text>
+<g class="tag legend"><circle cx="201.7" cy="133.3" r="10"/><text class="lab" x="201.7" y="133.3" dominant-baseline="central" text-anchor="middle">1</text></g>
+<g class="tag"><circle cx="241.2" cy="160.1" r="10"/><text class="lab" x="241.2" y="160.1" dominant-baseline="central" text-anchor="middle">2</text></g>
+<g class="tag legend"><circle cx="277.4" cy="189.2" r="10"/><text class="lab" x="277.4" y="189.2" dominant-baseline="central" text-anchor="middle">3</text></g>
+<line class="record" x1="16" y1="218" x2="312" y2="218"/>
+<text class="lab strong" x="16" y="236">Record · 1866 · Churaman, head of the</text>
+<text class="lab strong" x="16" y="252">School’s blue pottery section</text>
+<ellipse class="dish" cx="262" cy="270" rx="52" ry="17"/>
+<ellipse class="dish" cx="262" cy="268" rx="32" ry="9"/>
+<text class="lab" x="16" y="276">the glaze’s colour, said to</text>
+<text class="lab" x="16" y="292">change over poisoned food</text>
+</svg>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-dash" cx="11" cy="6" r="5"/></svg>A legend or family story (Hypothesis)</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-solid" cx="11" cy="6" r="5"/></svg>A telling the GI documents and the CBSE manual give as record</li>
+</ul>
+<ol class="fig-list">
+<li class="hyp"><span class="no dash" aria-hidden="true">1</span><div class="body"><p class="lh">The GI application</p><p><span class="hyp-tag">Hypothesis</span><span class="s" data-src="bbc44919">A legend in the GI application tells that a potter named Churamani beat the Maharaja’s kite master with a kite string coated in glass dust from his pottery.</span></p></div></li>
+<li><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">The statement of case and the CBSE manual</p><p><span class="s" data-src="ac36d1cd">The statement of case and the CBSE manual trace Jaipur’s blue pottery to two brothers from Achnera near Agra, whom the CBSE manual names Churaman and Kaluram, adding that Churaman headed the School’s blue pottery section in 1866.</span></p></div></li>
+<li class="hyp"><span class="no dash" aria-hidden="true">3</span><div class="body"><p class="lh">One pottery family</p><p><span class="hyp-tag">Hypothesis</span><span class="s" data-src="092b24c1">One Jaipur pottery family’s story says two forefathers cut the Maharaja’s kite and, being potters from Iran or Iraq, made pottery to appease him.</span></p></div></li>
+</ol>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 tellings</summary><div class="fig-scroll" role="region" aria-label="The four tellings, as a table" tabindex="0"><table><caption>The kite legend and the poison belief, telling by telling</caption><thead><tr><th scope="col">Telling</th><th scope="col">Who</th><th scope="col">Where it is told</th><th scope="col">Standing</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Churamani, his kite string coated with glass dust of his blue-green pottery</td><td>GI application</td><td>Legend</td></tr>
+<tr><th scope="row">2</th><td>Two brothers from Achnera, Churaman and Kaluram; Churaman heads the blue pottery section in 1866</td><td>Statement of case; CBSE manual</td><td>Record</td></tr>
+<tr><th scope="row">3</th><td>Two forefathers, potters from Iran or Iraq</td><td>One family, to Ceramics Monthly</td><td>Family story</td></tr>
+<tr><th scope="row">Dish</th><td>Mughal kings, the glaze said to change colour over poisoned food</td><td>The Federal</td><td>Belief</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-chini" data-facts="f876284e ded33f4d 45d24335 00b50992 3857a0d3 1a65cef5" aria-labelledby="fig-chini-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-chini-t">A wall of niches, the form of a chini-khana, holding what the patrons wanted</h3>
+<p class="chart-dek"><span class="s" data-src="f876284e">The Mughals’ chini-khanas, which housed their collections of Chinese and Persian pottery, provided inspiration for the artisans.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="wall-grid">
+<svg viewBox="0 0 328 384" data-fit role="img" aria-labelledby="fig-chini-st fig-chini-sd"><title id="fig-chini-st">Six niches, each holding one thing the sources name</title><desc id="fig-chini-sd">A wall of six arched niches in two columns. 1 holds a bottle and a bowl, the Chinese and Persian pottery of a chini-khana. 2 holds a lidded pickle jar, a martaban. 3 holds a panel of square tiles, for mosques like Persia’s. 4 holds a fountain basin lined with tiles, as at Rambagh Palace. 5 holds a tall vase, Amber-shaped. 6 holds a domed cenotaph with a band of tiles. The objects are drawn as outlines; their sizes and shapes are not to scale.</desc>
+<path class="niche" d="M6 126V40Q6 12 81 4Q156 12 156 40V126Z"/><path class="recess" d="M16 112V44Q16 22 81 15Q146 22 146 44V112Z"/>
+<path class="niche" d="M172 126V40Q172 12 247 4Q322 12 322 40V126Z"/><path class="recess" d="M182 112V44Q182 22 247 15Q312 22 312 44V112Z"/>
+<path class="niche" d="M6 252V166Q6 138 81 130Q156 138 156 166V252Z"/><path class="recess" d="M16 238V170Q16 148 81 141Q146 148 146 170V238Z"/>
+<path class="niche" d="M172 252V166Q172 138 247 130Q322 138 322 166V252Z"/><path class="recess" d="M182 238V170Q182 148 247 141Q312 148 312 170V238Z"/>
+<path class="niche" d="M6 378V292Q6 264 81 256Q156 264 156 292V378Z"/><path class="recess" d="M16 364V296Q16 274 81 267Q146 274 146 296V364Z"/>
+<path class="niche" d="M172 378V292Q172 264 247 256Q322 264 322 292V378Z"/><path class="recess" d="M182 364V296Q182 274 247 267Q312 274 312 296V364Z"/>
+<path class="obj" d="M58 92 Q46 92 46 80 Q46 66 54 60 L54 44 L62 44 L62 60 Q70 66 70 80 Q70 92 58 92Z"/><path class="obj" d="M82 78 H120 Q118 94 101 94 Q84 94 82 78Z"/>
+<path class="obj" d="M226 94 Q216 94 216 80 Q216 62 230 56 H264 Q278 62 278 80 Q278 94 268 94Z"/><path class="obj" d="M232 56 Q232 46 247 44 Q262 46 262 56Z"/><circle class="obj" cx="247" cy="41" r="3"/>
+<g><rect class="obj" x="56" y="160" width="16" height="16"/><rect class="obj" x="72" y="160" width="16" height="16"/><rect class="obj" x="88" y="160" width="16" height="16"/><rect class="obj" x="56" y="176" width="16" height="16"/><rect class="obj" x="72" y="176" width="16" height="16"/><rect class="obj" x="88" y="176" width="16" height="16"/><rect class="obj" x="56" y="192" width="16" height="16"/><rect class="obj" x="72" y="192" width="16" height="16"/><rect class="obj" x="88" y="192" width="16" height="16"/><path class="obj-line" d="M64 164v8M60 168h8M80 164v8M76 168h8M96 164v8M92 168h8M64 180v8M60 184h8M80 180v8M76 184h8M96 180v8M92 184h8M64 196v8M60 200h8M80 196v8M76 200h8M96 196v8M92 200h8"/></g>
+<path class="obj" d="M210 202 H284 L276 222 H218 Z"/><path class="obj-line" d="M218 208h58M226 202v20M238 202v20M250 202v20M262 202v20M274 202v6"/><path class="obj-line" d="M247 202 V168 M247 170 Q236 176 232 192 M247 170 Q258 176 262 192"/>
+<path class="obj" d="M81 346 Q64 346 64 330 Q64 312 74 304 Q70 296 72 288 L90 288 Q92 296 88 304 Q98 312 98 330 Q98 346 81 346Z"/><path class="obj-line" d="M68 322 H94 M66 332 H96"/>
+<path class="obj" d="M226 346 V318 M268 346 V318"/><path class="obj" d="M220 318 H274 V312 H220 Z"/><path class="obj" d="M224 312 Q224 288 247 284 Q270 288 270 312 Z"/><path class="obj-line" d="M226 346 V318 M268 346 V318 M240 346 V318 M254 346 V318 M220 346 H274"/><path class="obj-line" d="M247 284 V278"/>
+<g class="tag"><circle cx="24" cy="30" r="9"/><text class="lab" x="24" y="30" dominant-baseline="central" text-anchor="middle">1</text></g>
+<g class="tag"><circle cx="190" cy="30" r="9"/><text class="lab" x="190" y="30" dominant-baseline="central" text-anchor="middle">2</text></g>
+<g class="tag"><circle cx="24" cy="156" r="9"/><text class="lab" x="24" y="156" dominant-baseline="central" text-anchor="middle">3</text></g>
+<g class="tag"><circle cx="190" cy="156" r="9"/><text class="lab" x="190" y="156" dominant-baseline="central" text-anchor="middle">4</text></g>
+<g class="tag"><circle cx="24" cy="282" r="9"/><text class="lab" x="24" y="282" dominant-baseline="central" text-anchor="middle">5</text></g>
+<g class="tag"><circle cx="190" cy="282" r="9"/><text class="lab" x="190" y="282" dominant-baseline="central" text-anchor="middle">6</text></g>
+<text class="lab cap-l" x="81" y="108" text-anchor="middle">chini-khana pottery</text>
+<text class="lab cap-l" x="247" y="108" text-anchor="middle">a martaban</text>
+<text class="lab cap-l" x="81" y="232" text-anchor="middle">mosque tiles</text>
+<text class="lab cap-l" x="247" y="232" text-anchor="middle">Rambagh’s fountains</text>
+<text class="lab cap-l" x="81" y="360" text-anchor="middle">Amber-shaped vase</text>
+<text class="lab cap-l" x="247" y="360" text-anchor="middle">cenotaph tiles</text>
+</svg>
+<ol class="fig-list">
+<li><span class="no" aria-hidden="true">1</span><div class="body"><p class="lh">Chinese and Persian pottery</p><p class="ptr">The chini-khanas’ collections, in the sentence above the wall.</p></div></li>
+<li><span class="no" aria-hidden="true">2</span><div class="body"><p class="lh">A martaban</p><p><span class="s" data-src="ded33f4d">Pickle jars called martabans, named after the Burmese fort through which they were imported, were copied first in Delhi and later at Jaipur.</span></p></div></li>
+<li><span class="no" aria-hidden="true">3</span><div class="body"><p class="lh">Tiles for mosques</p><p class="ptr">What the Mughals first wanted, in the chapter’s opening.</p></div></li>
+<li><span class="no" aria-hidden="true">4</span><div class="body"><p class="lh">Rambagh Palace’s fountains</p><p><span class="s" data-src="00b50992">Jaipur’s rulers were partial to blue-glazed ware, and marble halls in Rambagh Palace have fountains lined with blue tiles as centrepieces.</span></p></div></li>
+<li><span class="no" aria-hidden="true">5</span><div class="body"><p class="lh">An Amber-shaped vase</p><p class="ptr">The four sets made up to 1890, one found in Constantinople: leg 9 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>.</p></div></li>
+<li><span class="no" aria-hidden="true">6</span><div class="body"><p class="lh">Cenotaph tiles and the Albert Hall</p><p><span class="s" data-src="1a65cef5">Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art and says he referred to Albert Hall Museum artefacts and cenotaph tiles around Jaipur to re-establish the tradition.</span></p></div></li>
+</ol>
+</div>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 niches</summary><div class="fig-scroll" role="region" aria-label="The six niches, as a table" tabindex="0"><table><caption>What each niche holds, and who names it</caption><thead><tr><th scope="col">Niche</th><th scope="col">Object</th><th scope="col">Named by</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>Chinese and Persian pottery in the Mughals’ chini-khanas</td><td>Impart</td></tr>
+<tr><th scope="row">2</th><td>Martabans, pickle jars, copied first in Delhi, later at Jaipur</td><td>V&amp;A, jar IS.4-1964</td></tr>
+<tr><th scope="row">3</th><td>Tiles for mosques resembling those of Persia</td><td>GI application</td></tr>
+<tr><th scope="row">4</th><td>Rambagh Palace fountains lined with blue tiles</td><td>Statement of case; Journal of Indian Art</td></tr>
+<tr><th scope="row">5</th><td>Amber-shaped vases, four sets made up to 1890</td><td>Hendley, Handbook to the Jeypore Museum</td></tr>
+<tr><th scope="row">6</th><td>Albert Hall Museum artefacts and the tiles of cenotaphs around Jaipur</td><td>Impart</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="e67ffd9c">Maharaja Sawai Ram Singh II set up a school of art at Jaipur in 1866, and blue glaze pottery thrived primarily under its aegis.</span> <span class="s" data-src="b9849d54">The School of Art head potter’s notes describe moulds made of clay and baked before use, with the moulded contents emptied onto a slab and dried in the sun.</span> <span class="s" data-src="dfff289f">Under the School of Art’s director Opendronath Sen, the pottery was displayed at the 1883 Jaipur Exhibition, encouraging a rise in local production.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-delhi" data-facts="431c9719 943280a2 9e9a6286 ded33f4d" aria-labelledby="fig-delhi-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-delhi-t">Like Delhi’s ware, in some respects better, and the same glaze as Egypt’s ushabti</h3>
+<p class="chart-dek"><span class="s" data-src="431c9719">The Journal of Indian Art judged Jaipur ware practically the same as Delhi pottery but in some respects an improvement upon it.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 236" data-fit role="img" aria-labelledby="fig-delhi-st fig-delhi-sd"><title id="fig-delhi-st">Three labels joined by two judgements</title><desc id="fig-delhi-sd">A label for Delhi ware: Bhola, chief artist of Delhi fritware, where martabans were first copied. A label for Jaipur ware: fine white pottery with a thick semi-translucent glaze. A bracket joins them: practically the same, in some respects an improvement, after the Journal of Indian Art, 1916. A line joins Jaipur to a third label, the Ushabti figures of Ancient Egypt: really the same, after Birdwood.</desc>
+<rect class="card" x="6" y="8" width="148" height="90" rx="2"/><rect class="card-mat" x="10" y="12" width="140" height="82" rx="1"/>
+<text class="lab strong" x="18" y="32">Delhi ware</text>
+<text class="lab" x="18" y="52">Bhola, chief artist</text>
+<text class="lab" x="18" y="68">of Delhi fritware;</text>
+<text class="lab" x="18" y="84">martabans first copied</text>
+<rect class="card" x="174" y="8" width="148" height="90" rx="2"/><rect class="card-mat" x="178" y="12" width="140" height="82" rx="1"/>
+<text class="lab strong" x="186" y="32">Jaipur ware</text>
+<text class="lab" x="186" y="52">fine white pottery,</text>
+<text class="lab" x="186" y="68">a thick semi-</text>
+<text class="lab" x="186" y="84">translucent glaze</text>
+<text class="lab big" x="164" y="60" text-anchor="middle">≈</text>
+<path class="link" d="M80 98 V108 H248 V98"/>
+<text class="lab strong" x="164" y="128" text-anchor="middle">practically the same;</text>
+<text class="lab" x="164" y="144" text-anchor="middle">in some respects an improvement</text>
+<text class="ax" x="164" y="160" text-anchor="middle">Journal of Indian Art, 1916</text>
+<path class="link" d="M300 98 V196 H154"/>
+<rect class="card" x="6" y="168" width="148" height="58" rx="2"/><rect class="card-mat" x="10" y="172" width="140" height="50" rx="1"/>
+<text class="lab strong" x="18" y="192">Ancient Egypt</text>
+<text class="lab" x="18" y="210">Ushabti figures</text>
+<text class="lab strong" x="230" y="186" text-anchor="middle">“really the same”</text>
+<text class="ax" x="230" y="214" text-anchor="middle">after Birdwood</text>
+</svg>
+</div>
+<div class="fig-foot">
+<ol class="fig-list">
+<li><span class="no" aria-hidden="true">=</span><div class="body"><p class="lh">Jaipur and Ancient Egypt</p><p><span class="s" data-src="943280a2">The Journal of Indian Art describes Jaipur ware as fine white pottery with a thick semi-translucent glaze, the same as Ancient Egypt’s Ushabti figures.</span></p></div></li>
+<li><span class="no" aria-hidden="true">←</span><div class="body"><p class="lh">Delhi to Jaipur</p><p class="ptr">Bhola’s pupil is leg 8 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>; the martabans are niche 2 of <a class="kv-figref inline" href="#fig-chini" data-fig-ref></a>.</p></div></li>
+</ol>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 3 wares</summary><div class="fig-scroll" role="region" aria-label="The three wares compared, as a table" tabindex="0"><table><caption>Delhi, Jaipur and Ancient Egypt, as the sources compare them</caption><thead><tr><th scope="col">Ware</th><th scope="col">What the sources say</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Delhi</th><td>Bhola, chief artist of Delhi fritware; martabans first copied there</td><td>V&amp;A, jars IS.3-1964 and IS.4-1964</td></tr>
+<tr><th scope="row">Jaipur</th><td>Practically the same as Delhi’s, in some respects an improvement; fine white, with a thick semi-translucent glaze</td><td>Journal of Indian Art, 1916</td></tr>
+<tr><th scope="row">Ancient Egypt</th><td>Ushabti figures, really the same as Jaipur ware, as Birdwood pointed out</td><td>Journal of Indian Art, 1916</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-register" data-facts="e67ffd9c ac36d1cd 3da710ec 9e9a6286 b9849d54 dfff289f 3857a0d3 db7e1c02 21261e46 9183dbc7" aria-labelledby="fig-register-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-register-t">The School of Art’s pottery, 1866 to 1954 or 1957, as a register</h3>
+<p class="chart-dek"><span class="s" data-src="21261e46 9183dbc7">The CBSE manual says the art school was closed down in 1954, while the GI application says the Government of India suddenly closed it in 1957.</span></p>
+<details class="differs"><summary>Sources differ on when the School closed</summary><div class="differs-body"><span class="s" data-src="21261e46">The CBSE manual says blue pottery had almost vanished by the time of independence and the art school was closed down in 1954.</span> <span class="s" data-src="9183dbc7">The GI application says that when the Government of India suddenly closed the School of Art in 1957, Maharani Gayatri Devi of Jaipur gave the craft a third dose of life.</span></div></details>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 72" data-fit role="img" aria-labelledby="fig-register-st fig-register-sd"><title id="fig-register-st">The School’s life on a line from 1866 to 1957</title><desc id="fig-register-sd">A bar runs from 1866, when the School opened, to 1954. A hatched span from 1954 to 1957 marks the two closing years the sources give. Ticks mark 1883, the Jaipur Exhibition; 1890, the Amber-shaped sets; 1905, the catalogue; and 1916, when the head potter’s notes were printed.</desc>
+<defs><pattern id="fig-register-differ" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V5"/></pattern></defs>
+<rect class="life" x="16" y="34" width="277.1" height="10"/>
+<rect x="293.1" y="30" width="9.5" height="18" fill="url(#fig-register-differ)"/>
+<line class="tick" x1="69.5" y1="26" x2="69.5" y2="52"/><line class="tick" x1="91.6" y1="26" x2="91.6" y2="52"/><line class="tick" x1="138.8" y1="26" x2="138.8" y2="52"/><line class="tick" x1="173.5" y1="26" x2="173.5" y2="52"/>
+<text class="ax" x="16" y="64">1866</text>
+<text class="ax" x="69.5" y="20" text-anchor="middle">1883</text>
+<text class="ax" x="91.6" y="64" text-anchor="middle">1890</text>
+<text class="ax" x="138.8" y="20" text-anchor="middle">1905</text>
+<text class="ax" x="173.5" y="64" text-anchor="middle">1916</text>
+<text class="ax" x="297" y="20" text-anchor="end">1954</text>
+<text class="ax" x="312" y="64" text-anchor="end">1957</text>
+</svg>
+<ol class="register">
+<li><span class="d">1866</span><span class="e">Sawai Ram Singh II sets up the School of Art</span><span class="by">GI application; statement of case; Impart</span></li>
+<li><span class="d">1866</span><span class="e">Churaman made head of the blue pottery section, in Kishanpol Bazar</span><span class="by">CBSE manual</span></li>
+<li><span class="d">First</span><span class="e">A Delhi potter; after him, a family of potters from Biana</span><span class="by">Head potter’s notes</span></li>
+<li><span class="d">Late 1800s</span><span class="e">A pupil of Bhola, of Delhi, introduces the technique</span><span class="by">V&amp;A</span></li>
+<li><span class="d">1883</span><span class="e">Shown at the Jaipur Exhibition, under Opendronath Sen</span><span class="by">Impart</span></li>
+<li><span class="d">To 1890</span><span class="e">Four sets of Amber-shaped vases made</span><span class="by">Hendley’s handbook</span></li>
+<li><span class="d">1905</span><span class="e">A catalogue of eighty-seven specimens</span><span class="by">Journal of Indian Art</span></li>
+<li><span class="d">1916</span><span class="e">Moulds of baked clay; the pieces dried in the sun</span><span class="by">Head potter’s notes, in the Journal of Indian Art</span></li>
+<li class="differ"><span class="d">1954 or 1957</span><span class="e">The School closes</span><span class="by">CBSE manual; GI application</span></li>
+</ol>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="life" x="1" y="2" width="20" height="8"/></svg>The School open</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-register-differ)"/></svg>Sources differ on the closing year</li>
+</ul>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 entries</summary><div class="fig-scroll" role="region" aria-label="The register's entries, as a table" tabindex="0"><table><caption>The School of Art’s pottery, entry by entry</caption><thead><tr><th scope="col">When</th><th scope="col">Entry</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">1866</th><td>School of Art set up by Sawai Ram Singh II</td><td>GI application; statement of case; Impart</td></tr>
+<tr><th scope="row">1866</th><td>Churaman head of the blue pottery section</td><td>CBSE manual</td></tr>
+<tr><th scope="row">First</th><td>A Delhi potter, then a family from Biana</td><td>Journal of Indian Art, 1916</td></tr>
+<tr><th scope="row">Late 19th century</th><td>A pupil of Bhola introduces the technique</td><td>V&amp;A</td></tr>
+<tr><th scope="row">1883</th><td>Jaipur Exhibition, under Opendronath Sen</td><td>Impart</td></tr>
+<tr><th scope="row">Up to 1890</th><td>Four sets of Amber-shaped vases</td><td>Hendley, Handbook to the Jeypore Museum</td></tr>
+<tr><th scope="row">1905</th><td>Catalogue: 87 specimens on five plates</td><td>Journal of Indian Art, 1916</td></tr>
+<tr><th scope="row">1916</th><td>Head potter’s notes: clay moulds, sun-drying</td><td>Journal of Indian Art, 1916</td></tr>
+<tr><th scope="row">1954 or 1957</th><td>The School closes</td><td>CBSE manual; GI application</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-catalogue" data-facts="db7e1c02" aria-labelledby="fig-catalogue-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-catalogue-t">The 1905 catalogue: 87 pieces, from four annas to five and a half rupees</h3>
+<p class="chart-dek"><span class="s" data-src="db7e1c02">The Jaipur School of Art catalogue for 1905 priced its pottery from four annas for a small menu-holder to five and a half rupees for a twenty-inch vase.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 258" data-fit role="img" aria-labelledby="fig-catalogue-st fig-catalogue-sd"><title id="fig-catalogue-st">A catalogue page and a twenty-inch rule</title><desc id="fig-catalogue-sd">A page headed Jaipur School of Art, Catalogue for 1905, shows five plate frames for its five plates of illustrations and 87 dots, one for each separate specimen. At its foot are the cheapest and dearest entries: a small menu-holder at four annas and a vase twenty inches high at five and a half rupees. Beside the page, a rule marked from 0 to 20 inches gives the dearest vase its height.</desc>
+<rect class="page" x="6" y="6" width="244" height="246" rx="2"/>
+<text class="lab strong" x="18" y="28">Jaipur School of Art</text>
+<text class="lab" x="18" y="44">Catalogue for 1905</text>
+<g><rect class="plate-f" x="18" y="56" width="36" height="42"/><rect class="plate-f" x="62" y="56" width="36" height="42"/><rect class="plate-f" x="106" y="56" width="36" height="42"/><rect class="plate-f" x="150" y="56" width="36" height="42"/><rect class="plate-f" x="194" y="56" width="36" height="42"/><path class="plate-r" d="M24 66h24M24 74h24M24 82h24M24 90h16M68 66h24M68 74h24M68 82h24M68 90h16M112 66h24M112 74h24M112 82h24M112 90h16M156 66h24M156 74h24M156 82h24M156 90h16M200 66h24M200 74h24M200 82h24M200 90h16"/></g>
+<text class="lab" x="18" y="114">five plates of illustrations</text>
+<g class="spec"><circle cx="24" cy="130" r="3.4"/><circle cx="37.5" cy="130" r="3.4"/><circle cx="51" cy="130" r="3.4"/><circle cx="64.5" cy="130" r="3.4"/><circle cx="78" cy="130" r="3.4"/><circle cx="91.5" cy="130" r="3.4"/><circle cx="105" cy="130" r="3.4"/><circle cx="118.5" cy="130" r="3.4"/><circle cx="132" cy="130" r="3.4"/><circle cx="145.5" cy="130" r="3.4"/><circle cx="159" cy="130" r="3.4"/><circle cx="172.5" cy="130" r="3.4"/><circle cx="186" cy="130" r="3.4"/><circle cx="199.5" cy="130" r="3.4"/><circle cx="213" cy="130" r="3.4"/><circle cx="24" cy="142" r="3.4"/><circle cx="37.5" cy="142" r="3.4"/><circle cx="51" cy="142" r="3.4"/><circle cx="64.5" cy="142" r="3.4"/><circle cx="78" cy="142" r="3.4"/><circle cx="91.5" cy="142" r="3.4"/><circle cx="105" cy="142" r="3.4"/><circle cx="118.5" cy="142" r="3.4"/><circle cx="132" cy="142" r="3.4"/><circle cx="145.5" cy="142" r="3.4"/><circle cx="159" cy="142" r="3.4"/><circle cx="172.5" cy="142" r="3.4"/><circle cx="186" cy="142" r="3.4"/><circle cx="199.5" cy="142" r="3.4"/><circle cx="213" cy="142" r="3.4"/><circle cx="24" cy="154" r="3.4"/><circle cx="37.5" cy="154" r="3.4"/><circle cx="51" cy="154" r="3.4"/><circle cx="64.5" cy="154" r="3.4"/><circle cx="78" cy="154" r="3.4"/><circle cx="91.5" cy="154" r="3.4"/><circle cx="105" cy="154" r="3.4"/><circle cx="118.5" cy="154" r="3.4"/><circle cx="132" cy="154" r="3.4"/><circle cx="145.5" cy="154" r="3.4"/><circle cx="159" cy="154" r="3.4"/><circle cx="172.5" cy="154" r="3.4"/><circle cx="186" cy="154" r="3.4"/><circle cx="199.5" cy="154" r="3.4"/><circle cx="213" cy="154" r="3.4"/><circle cx="24" cy="166" r="3.4"/><circle cx="37.5" cy="166" r="3.4"/><circle cx="51" cy="166" r="3.4"/><circle cx="64.5" cy="166" r="3.4"/><circle cx="78" cy="166" r="3.4"/><circle cx="91.5" cy="166" r="3.4"/><circle cx="105" cy="166" r="3.4"/><circle cx="118.5" cy="166" r="3.4"/><circle cx="132" cy="166" r="3.4"/><circle cx="145.5" cy="166" r="3.4"/><circle cx="159" cy="166" r="3.4"/><circle cx="172.5" cy="166" r="3.4"/><circle cx="186" cy="166" r="3.4"/><circle cx="199.5" cy="166" r="3.4"/><circle cx="213" cy="166" r="3.4"/><circle cx="24" cy="178" r="3.4"/><circle cx="37.5" cy="178" r="3.4"/><circle cx="51" cy="178" r="3.4"/><circle cx="64.5" cy="178" r="3.4"/><circle cx="78" cy="178" r="3.4"/><circle cx="91.5" cy="178" r="3.4"/><circle cx="105" cy="178" r="3.4"/><circle cx="118.5" cy="178" r="3.4"/><circle cx="132" cy="178" r="3.4"/><circle cx="145.5" cy="178" r="3.4"/><circle cx="159" cy="178" r="3.4"/><circle cx="172.5" cy="178" r="3.4"/><circle cx="186" cy="178" r="3.4"/><circle cx="199.5" cy="178" r="3.4"/><circle cx="213" cy="178" r="3.4"/><circle cx="24" cy="190" r="3.4"/><circle cx="37.5" cy="190" r="3.4"/><circle cx="51" cy="190" r="3.4"/><circle cx="64.5" cy="190" r="3.4"/><circle cx="78" cy="190" r="3.4"/><circle cx="91.5" cy="190" r="3.4"/><circle cx="105" cy="190" r="3.4"/><circle cx="118.5" cy="190" r="3.4"/><circle cx="132" cy="190" r="3.4"/><circle cx="145.5" cy="190" r="3.4"/><circle cx="159" cy="190" r="3.4"/><circle cx="172.5" cy="190" r="3.4"/></g>
+<text class="lab" x="18" y="204">no fewer than 87 separate specimens</text>
+<text class="lab" x="18" y="224">a small menu-holder</text>
+<text class="lab strong" x="240" y="224" text-anchor="end">4 annas</text>
+<text class="lab" x="18" y="242">a vase twenty inches high</text>
+<text class="lab strong" x="240" y="242" text-anchor="end">5½ rupees</text>
+<path class="rule-l" d="M286 48 V248"/>
+<path class="rule-l" d="M286 248h9M286 238h4M286 228h4M286 218h4M286 208h4M286 198h9M286 188h4M286 178h4M286 168h4M286 158h4M286 148h9M286 138h4M286 128h4M286 118h4M286 108h4M286 98h9M286 88h4M286 78h4M286 68h4M286 58h4M286 48h9"/>
+<text class="ax" x="300" y="252">0</text>
+<text class="ax" x="300" y="152">10</text>
+<text class="ax" x="300" y="52">20 in</text>
+<path class="lead" d="M250 238 H270 V48 H284"/>
+</svg>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 values</summary><div class="fig-scroll" role="region" aria-label="The catalogue's values, as a table" tabindex="0"><table><caption>The Jaipur School of Art catalogue for 1905</caption><thead><tr><th scope="col">What</th><th scope="col">Value, as the source gives it</th></tr></thead><tbody>
+<tr><th scope="row">Plates of illustrations</th><td>Five</td></tr>
+<tr><th scope="row">Separate specimens of pottery</th><td>No fewer than eighty-seven</td></tr>
+<tr><th scope="row">Cheapest: a small menu-holder</th><td>Four annas</td></tr>
+<tr><th scope="row">Dearest: a vase twenty inches high</th><td>Five and a half rupees</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="f2227754">The statement of case says the craft was practised by one family who guarded its secrets, leading to lower standards and a gradual dying out.</span> <span class="s" data-src="e3fcc5fa">The GI application says that as royal patronage declined, artisans turned to more mundane and utility products to capture middle-class customers.</span> <span class="s" data-src="9fdf11e0">Years of waning patronage and the advent of modern technologies forced blue glaze pottery into neglect and decline.</span></p>
+<p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e2ca7af9">It is largely believed that, because they were not popularised, the original blue pottery techniques were lost.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-revivals" data-facts="e67ffd9c dfff289f e7894867 9183dbc7 21261e46 3dc25347 1646a778 967edcd7 9143a326 2854d270 79981bb5" aria-labelledby="fig-revivals-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-revivals-t">The sources date nine rises and two falls; the other declines carry no date</h3>
+<p class="chart-dek"><span class="s" data-src="3dc25347">The statement of case says the craft received a much needed boost in the 1960s when the artist Kripal Singh Shekhawat entered the field.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 214" data-fit role="img" aria-labelledby="fig-revivals-st fig-revivals-sd"><title id="fig-revivals-st">Rises above the line and falls below it, 1850 to 2015</title><desc id="fig-revivals-sd">Numbered marks on a time line. Above it, nine rises: 1, the School of Art opens in 1866; 2, the 1883 Jaipur Exhibition; 3, the 1950s revival; 5, Gayatri Devi’s third dose of life in 1957; 6, the 1960s boost; 7, the Shilp Kala Mandir in 1963; 8, the Padma Shri in 1974; 10, the lead-free body of 2003; 11, the GI certificate of 2008. Below it, two falls: 4, the School’s closing, in 1954 or 1957, by when the craft had almost vanished; 9, the lead that the 2003 paper says left the craft ailing. The line changes scale at 1950, giving the crowded 1950s to 1970s room, and skips 1980 to 1995, where none of these events falls. No mark has a height that measures anything.</desc>
+<defs><pattern id="fig-revivals-differ" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V5"/></pattern></defs>
+<g class="grid"><line x1="16" y1="16" x2="16" y2="150"/><line x1="63" y1="16" x2="63" y2="150"/><line x1="110" y1="16" x2="110" y2="150"/><line x1="211.3" y1="16" x2="211.3" y2="150"/><line x1="256.5" y1="16" x2="256.5" y2="150"/><line x1="312" y1="16" x2="312" y2="150"/></g>
+<rect class="band" x="110" y="136" width="45.3" height="8"/>
+<rect class="band" x="155.3" y="136" width="37.3" height="8"/>
+<rect x="132.9" y="144" width="11.2" height="12" fill="url(#fig-revivals-differ)"/>
+<line class="stem" x1="31" y1="150" x2="31" y2="118"/>
+<line class="stem" x1="47" y1="150" x2="47" y2="98"/>
+<line class="stem" x1="127.3" y1="136" x2="127.3" y2="118"/>
+<line class="stem" x1="144.1" y1="150" x2="144.1" y2="96"/>
+<line class="stem" x1="183.3" y1="136" x2="183.3" y2="52"/>
+<line class="stem" x1="166.5" y1="150" x2="166.5" y2="74"/>
+<line class="stem" x1="207.6" y1="150" x2="207.6" y2="108"/>
+<line class="stem" x1="267.6" y1="150" x2="267.6" y2="108"/>
+<line class="stem" x1="286.1" y1="150" x2="286.1" y2="86"/>
+<line class="fall" x1="138.5" y1="150" x2="138.5" y2="190"/>
+<line class="fall" x1="267.6" y1="150" x2="267.6" y2="190"/>
+<path class="axis" d="M16 150H110M118 150H230M238 150H312M108 155l4 -10M116 155l4 -10M228 155l4 -10M236 155l4 -10"/>
+<g class="badge"><circle cx="31" cy="110" r="8"/><text class="lab up" x="31" y="110" dominant-baseline="central" text-anchor="middle">1</text></g>
+<g class="badge"><circle cx="47" cy="90" r="8"/><text class="lab up" x="47" y="90" dominant-baseline="central" text-anchor="middle">2</text></g>
+<g class="badge"><circle cx="127.3" cy="110" r="8"/><text class="lab up" x="127.3" y="110" dominant-baseline="central" text-anchor="middle">3</text></g>
+<g class="badge"><circle cx="144.1" cy="88" r="8"/><text class="lab up" x="144.1" y="88" dominant-baseline="central" text-anchor="middle">5</text></g>
+<g class="badge"><circle cx="183.3" cy="44" r="8"/><text class="lab up" x="183.3" y="44" dominant-baseline="central" text-anchor="middle">6</text></g>
+<g class="badge"><circle cx="166.5" cy="66" r="8"/><text class="lab up" x="166.5" y="66" dominant-baseline="central" text-anchor="middle">7</text></g>
+<g class="badge"><circle cx="207.6" cy="100" r="8"/><text class="lab up" x="207.6" y="100" dominant-baseline="central" text-anchor="middle">8</text></g>
+<g class="badge"><circle cx="267.6" cy="100" r="8"/><text class="lab up" x="267.6" y="100" dominant-baseline="central" text-anchor="middle">10</text></g>
+<g class="badge"><circle cx="286.1" cy="78" r="8"/><text class="lab up" x="286.1" y="78" dominant-baseline="central" text-anchor="middle">11</text></g>
+<g class="badge fall-b"><circle cx="138.5" cy="198" r="8"/><text class="lab up" x="138.5" y="198" dominant-baseline="central" text-anchor="middle">4</text></g>
+<g class="badge fall-b"><circle cx="267.6" cy="198" r="8"/><text class="lab up" x="267.6" y="198" dominant-baseline="central" text-anchor="middle">9</text></g>
+<text class="ax" x="16" y="166">1850</text>
+<text class="ax" x="63" y="166" text-anchor="middle">1900</text>
+<text class="ax" x="114" y="166" text-anchor="middle">1950</text>
+<text class="ax" x="211.3" y="166" text-anchor="middle">1975</text>
+<text class="ax" x="256.5" y="166" text-anchor="middle">2000</text>
+<text class="ax" x="312" y="166" text-anchor="end">2015</text>
+</svg>
+<ol class="rk">
+<li><b>1</b> 1866 · the School of Art opens</li>
+<li><b>2</b> 1883 · the Jaipur Exhibition</li>
+<li><b>3</b> 1950s · Kamaladevi Chattopadhyay and Kripal Singh Shekhawat</li>
+<li class="down"><b>4</b> 1954 or 1957 · the School closes</li>
+<li><b>5</b> 1957 · Gayatri Devi’s “third dose of life”</li>
+<li><b>6</b> 1960s · “a much needed boost”</li>
+<li><b>7</b> 1963 · the Shilp Kala Mandir</li>
+<li><b>8</b> 1974 · Padma Shri for Shekhawat</li>
+<li class="down"><b>9</b> 2003 · ailing, partly from lead</li>
+<li><b>10</b> 2003 · a lead-free body</li>
+<li><b>11</b> 2008 · the GI certificate</li>
+</ol>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="sw-stem" d="M11 12V1"/><circle class="sw-mark" cx="11" cy="3" r="2.5"/></svg>A rise, dated</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="sw-fall" d="M11 0V11"/><circle class="sw-mark" cx="11" cy="9" r="2.5"/></svg>A fall, dated</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-band" x="1" y="2" width="20" height="8"/></svg>A decade</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-revivals-differ)"/></svg>Sources differ: 1954 or 1957</li>
+</ul>
+<ol class="fig-list">
+<li><span class="no" aria-hidden="true">↑</span><div class="body"><p class="lh">1950s</p><p><span class="s" data-src="e7894867">In the 1950s and after, Kamaladevi Chattopadhyay assigned Kripal Singh Shekhawat to research and develop the technique, and Impart says the revival they led had support from Maharani Gayatri Devi.</span></p></div></li>
+<li><span class="no" aria-hidden="true">↑</span><div class="body"><p class="lh">Undated</p><p><span class="s" data-src="688b2e74">Khushboo Bharti writes that the Maharani Gayatri Devi girls’ school was the first educational institute to support teaching Jaipur pottery techniques, with a proper studio and kiln.</span></p></div></li>
+</ol>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 11 dated events</summary><div class="fig-scroll" role="region" aria-label="The dated rises and falls, as a table" tabindex="0"><table><caption>Rises and falls the sources date</caption><thead><tr><th scope="col">When</th><th scope="col">Rise or fall</th><th scope="col">Event</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">1866</th><td>Rise</td><td>The School of Art opens</td><td>GI application; statement of case; Impart</td></tr>
+<tr><th scope="row">1883</th><td>Rise</td><td>The Jaipur Exhibition encourages local production</td><td>Impart</td></tr>
+<tr><th scope="row">1950s</th><td>Rise</td><td>Kamaladevi Chattopadhyay sets Kripal Singh Shekhawat to the technique</td><td>Studio Potter; Impart</td></tr>
+<tr><th scope="row">1954 or 1957</th><td>Fall</td><td>The School closes; the craft had almost vanished by independence</td><td>CBSE manual; GI application</td></tr>
+<tr><th scope="row">1957</th><td>Rise</td><td>Maharani Gayatri Devi’s “third dose of life”</td><td>GI application</td></tr>
+<tr><th scope="row">1960s</th><td>Rise</td><td>A much needed boost as Shekhawat enters the field</td><td>Statement of case</td></tr>
+<tr><th scope="row">1963</th><td>Rise</td><td>Sawai Ram Singh Shilp Kala Mandir, Shekhawat its first director</td><td>CBSE manual</td></tr>
+<tr><th scope="row">1974</th><td>Rise</td><td>Padma Shri for Shekhawat</td><td>Padma Awards directory; 30 Stades</td></tr>
+<tr><th scope="row">2003</th><td>Fall</td><td>Ailing, partly from the lead in body and glaze</td><td>CGCRI, 2003</td></tr>
+<tr><th scope="row">2003</th><td>Rise</td><td>A lead-free body, five times stronger</td><td>CGCRI, 2003</td></tr>
+<tr><th scope="row">2008</th><td>Rise</td><td>GI certificate number 74, 10 July 2008</td><td>GI registry</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+</div>
+</section>
