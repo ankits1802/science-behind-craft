@@ -10,7 +10,10 @@
 #people .pv-roll .pv-names > span:not(:last-child)::after { content: "\00A0\00B7"; color: var(--ink-3); }
 #people .pv-roll .pv-go { justify-self: start; font: 500 var(--text-label)/1.4 var(--font-ui); }
 @media (min-width: 768px) { #people .pv-roll { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-7); } }
-#fig-who-makes svg { display: block; max-width: 30rem; margin-inline: auto; }
+#fig-who-makes svg { display: block; width: 100%; max-width: 30rem; margin-inline: auto; }
+#people .pp-pair { display: grid; gap: var(--space-6); align-items: start; }
+#people .pp-pair > .kv-fig { margin-block: 8px; }
+@media (min-width: 1024px) { #people .pp-pair { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); } }
 #fig-who-makes .wm-frame { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
 #fig-who-makes .wm-inner { fill: none; stroke: var(--ink-2); stroke-width: 0.75; }
 #fig-who-makes .nm { font-family: var(--font-headline); font-size: 22px; font-weight: 400; fill: var(--ink-1); }
@@ -35,7 +38,7 @@
 #fig-women .wo-scale { display: block; width: 100%; height: auto; }
 #fig-women .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
 #fig-women .tick { stroke: var(--ink-1); stroke-width: 1.5; }
-#fig-women .decade { fill: url(#fig-women-hatch); stroke: var(--ink-1); stroke-width: 1; }
+#fig-women .decade { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1; stroke-dasharray: 2 2; }
 #fig-women .hatch-l { stroke: var(--ink-2); stroke-width: 1; }
 #fig-women .pin { fill: var(--ink-1); }
 #fig-women .und { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 3; }
@@ -84,7 +87,7 @@
 #fig-shekhawat .lead { stroke: var(--ink-2); stroke-width: 1; }
 #fig-shekhawat .ev { fill: var(--ink-1); stroke: var(--ground); stroke-width: 1.5; }
 #fig-shekhawat .stay { fill: var(--ink-1); }
-#fig-two-hundred svg { max-width: 460px; margin-inline: auto; display: block; }
+#fig-two-hundred svg { width: 100%; max-width: 480px; margin-inline: auto; display: block; }
 #fig-two-hundred .d { fill: var(--chart-series); stroke: var(--ink-1); stroke-width: 0.5; }
 #fig-two-hundred svg[data-view="0"] .d.e0, #fig-two-hundred svg[data-view="1"] .d.e1, #fig-two-hundred svg[data-view="2"] .d.e2, #fig-two-hundred svg[data-view="3"] .d.e3, #fig-two-hundred svg[data-view="4"] .d.e4, #fig-two-hundred svg[data-view="5"] .d.e5, #fig-two-hundred svg[data-view="6"] .d.e6, #fig-two-hundred svg[data-view="7"] .d.e7 { fill: var(--chart-emph); }
 #fig-two-hundred svg[data-view="0"] .d.h0, #fig-two-hundred svg[data-view="1"] .d.h1, #fig-two-hundred svg[data-view="2"] .d.h2, #fig-two-hundred svg[data-view="3"] .d.h3, #fig-two-hundred svg[data-view="4"] .d.h4, #fig-two-hundred svg[data-view="5"] .d.h5, #fig-two-hundred svg[data-view="6"] .d.h6, #fig-two-hundred svg[data-view="7"] .d.h7, #fig-two-hundred .d.hx { fill: none; stroke: var(--ink-3); stroke-dasharray: 1.5 1.5; }
@@ -143,7 +146,8 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-who-makes" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-who-makes.js" data-facts="71df9dda 4f8cf274 eca05c71 f55a9c6f 34f54474" aria-labelledby="fig-who-makes-t">
+<div class="wide pp-pair">
+<figure class="kv-fig" id="fig-who-makes" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-who-makes.js" data-facts="71df9dda 4f8cf274 eca05c71 f55a9c6f 34f54474" aria-labelledby="fig-who-makes-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-who-makes-t">Five communities named in two lists, and others the craft took in</h3>
@@ -191,19 +195,7 @@
 </tbody></table></div></details>
 </div>
 </figure>
-</div>
-
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="eca05c71">The NIFT documentation says that while Maharani Gayatri Devi uplifted all communities, the kumbhars, earlier red clay potters, were given the opportunity to pursue blue pottery.</span> <span class="s" data-src="34f54474">Ramnarayan Prajapati says he trained people from Kot Jewar’s bastis of Kalbeliyas, Saperas and other communities, offering a small stipend during the training.</span></p>
-<p><span class="s" data-src="fbe594c3">Renowned blue pottery artisans also hold workshops or classes for students and enthusiasts to propagate the craft and ensure it lives on.</span> <span class="s" data-src="7edf2d87">Blue pottery artisan Sanjay Prajapati took over his grandfather’s business, the 2024 NIFT documentation records.</span></p>
-<p><span class="s" data-src="a1bae6b3">Among 200 blue pottery artisans surveyed in 2024, 72.5% had learnt the craft through family tradition, 15.0% through exhibitions, 10.0% from other sources and 2.5% from social media.</span> <span class="s" data-src="e2e73580">Of the 200, 152 (76.0%) were men and 48 (24.0%) women; Kot Jewar had the highest share of women at 30.0% and Neota the lowest at 20.0%.</span> <span class="s" data-src="63ee295b">Of the 200, 30.0% had secondary schooling, 26.5% higher secondary, 16.0% an undergraduate degree, 3.0% a postgraduate degree and 5.0% were illiterate.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
-
-<div class="spread">
-<figure class="kv-fig wide" id="fig-two-hundred" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-two-hundred.js" data-facts="f8c05eab e2e73580 b8387972 63ee295b a1bae6b3 8ab3c26d 0defc1be" aria-labelledby="fig-two-hundred-t">
+<figure class="kv-fig" id="fig-two-hundred" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-two-hundred.js" data-facts="f8c05eab e2e73580 b8387972 63ee295b a1bae6b3 8ab3c26d 0defc1be" aria-labelledby="fig-two-hundred-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-two-hundred-t">The survey's 200 artisans: 152 men and 48 women, and 145 who learnt the craft from family</h3>
@@ -228,6 +220,14 @@
 <details class="fig-table"><summary>All 28 answers</summary><div class="fig-scroll" role="region" aria-label="The survey's answers, as a table" tabindex="0"><table><caption>200 blue pottery artisans surveyed in 2024</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Share or count</th></tr></thead><tbody><tr><th scope="row">Clusters</th><td>Kot Jewar</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Neota</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Sanganer</td><td>50</td></tr><tr><th scope="row">Clusters</th><td>Amer</td><td>50</td></tr><tr><th scope="row">Men and women</th><td>men</td><td>76.0%</td></tr><tr><th scope="row">Men and women</th><td>women</td><td>24.0%</td></tr><tr><th scope="row">Age</th><td>below 20</td><td>1.5%</td></tr><tr><th scope="row">Age</th><td>20 to 30</td><td>37.5%</td></tr><tr><th scope="row">Age</th><td>30 to 40</td><td>31.5%</td></tr><tr><th scope="row">Age</th><td>40 to 50</td><td>19.5%</td></tr><tr><th scope="row">Age</th><td>above 50</td><td>10.0%</td></tr><tr><th scope="row">Schooling</th><td>illiterate</td><td>5.0%</td></tr><tr><th scope="row">Schooling</th><td>secondary</td><td>30.0%</td></tr><tr><th scope="row">Schooling</th><td>higher secondary</td><td>26.5%</td></tr><tr><th scope="row">Schooling</th><td>undergraduate</td><td>16.0%</td></tr><tr><th scope="row">Schooling</th><td>postgraduate</td><td>3.0%</td></tr><tr><th scope="row">Learnt from</th><td>family tradition</td><td>72.5%</td></tr><tr><th scope="row">Learnt from</th><td>exhibitions</td><td>15.0%</td></tr><tr><th scope="row">Learnt from</th><td>other sources</td><td>10.0%</td></tr><tr><th scope="row">Learnt from</th><td>social media</td><td>2.5%</td></tr><tr><th scope="row">Began at</th><td>below 15</td><td>5.0%</td></tr><tr><th scope="row">Began at</th><td>15 to 18</td><td>11.0%</td></tr><tr><th scope="row">Began at</th><td>after 18</td><td>84.0%</td></tr><tr><th scope="row">Earners at home</th><td>one earner</td><td>11.5%</td></tr><tr><th scope="row">Earners at home</th><td>two earners</td><td>70.5%</td></tr><tr><th scope="row">Earners at home</th><td>three earners</td><td>17.5%</td></tr><tr><th scope="row">Home</th><td>rented</td><td>64.0%</td></tr><tr><th scope="row">Home</th><td>owned</td><td>36.0%</td></tr></tbody></table></div></details>
 </div>
 </figure>
+</div>
+</div>
+
+<div class="spread">
+<div class="main prose">
+<p><span class="s" data-src="fbe594c3">Renowned blue pottery artisans also hold workshops or classes for students and enthusiasts to propagate the craft and ensure it lives on.</span> <span class="s" data-src="7edf2d87">Blue pottery artisan Sanjay Prajapati took over his grandfather’s business, the 2024 NIFT documentation records.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -338,14 +338,6 @@
 </div>
 
 <div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="36ef4c93">Ramnarayan Prajapati of Kot Jewar learnt blue pottery from his father, Nand Kishore, the NIFT documentation records.</span> <span class="s" data-src="0c2c0fd0">Ramnarayan Prajapati has taught blue pottery to around 300 people from Kot Jewar; at its height 300 artisans worked in the business there, and around 100 still work with his family.</span> <span class="s" data-src="2e2a6ea2">The NIFT documentation profiles Shilpguru Gopal Saini, founder of Ram Gopal Blue Pottery, with 37 years of practice, a National Award in 2009 and the Shilpguru title in 2016.</span></p>
-<p><span class="s" data-src="2239248c">The CBSE manual names master craftsman Giriraj Singh, trained by Jamna Prasad and Sawan Singh, son of the famous potter Kalu Ram of U.P., and Kalu Ram’s grandson Dhan Singh among the legendary craftsmen.</span> <span class="s" data-src="a8b78dc2">The India Ceramics Art Foundation says Shekhawat’s revival inspired Leela Bordia, whose ceramics initiative Neerja International, with craftsman Giriraj Singh, expanded the traditional products into new markets.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
-
-<div class="spread">
 <figure class="kv-fig wide" id="fig-women" data-facts="81104186 a46af6c1 31652888 467f4c63 82f52f67 d3c646e5 5ff79f46 44224c56 66c166f5 01807f19 d49e530d" aria-labelledby="fig-women-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
@@ -362,7 +354,7 @@
 <rect class="decade" x="12" y="52" width="32" height="14"/>
 <text class="lab strong" x="12" y="28">1950s</text><text class="lab" x="12" y="44">two women</text>
 <line class="tick" x1="101.6" y1="48" x2="101.6" y2="70"/><circle class="pin" cx="101.6" cy="48" r="3.5"/>
-<text class="lab strong" x="101.6" y="28" text-anchor="middle">1978</text><text class="lab" x="101.6" y="44" text-anchor="middle">Bordia</text>
+<text class="lab strong" x="97" y="28">1978</text><text class="lab" x="97" y="44">Bordia</text>
 <line class="tick" x1="223" y1="48" x2="223" y2="70"/><circle class="pin" cx="223" cy="48" r="3.5"/>
 <text class="lab strong" x="223" y="28" text-anchor="middle">2016</text><text class="lab" x="223" y="44" text-anchor="middle">Garima</text>
 <rect class="und" x="264" y="40" width="58" height="40" rx="2"/>
@@ -412,16 +404,6 @@
 </tbody></table></div></details>
 </div>
 </figure>
-</div>
-
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="a46af6c1">Passion Vista reports that Leela Bordia began reviving blue pottery in 1978, while doing social welfare work in villages in and around Jaipur district, and later launched Neerja International to market the craftsmen’s work.</span> <span class="s" data-src="467f4c63">In the CBSE manual’s case study, one craftsman agreed to make her design in hand-painted beads; its success won other artisans’ confidence, and she formed Neerja International to sell the village craftsmen’s pottery as Jaipur Blue Pottery.</span></p>
-<p><span class="s" data-src="82f52f67">The CBSE manual names Natni Bai of Jaipur as the only well-known craftswoman of blue pottery; she apprenticed with Sawan Singh and Jamna Prasad and later worked for Satya Narya Nahta, who opened one of Jaipur’s earliest small-scale blue pottery units.</span></p>
-<p><span class="s" data-src="66c166f5">The NIFT documentation says blue pottery was historically male-dominated, with men doing dough preparation, shaping and kiln firing, while women have become more involved, particularly in painting and decorating.</span> <span class="s" data-src="d3c646e5">Meenakshi Rathore, a daughter of Kripal Singh Shekhawat, has practised blue pottery since she was in 7th grade, when her father went to North America, the NIFT documentation records.</span> <span class="s" data-src="5ff79f46">Gopal Saini of Ram Gopal Blue Pottery works with his daughter Garima, who joined the atelier in 2016, Homo Faber reports.</span> <span class="s" data-src="44224c56">Khushboo Bharti names two women artists, Chetna Arora and herself, who use the traditional techniques of Jaipur blue pottery as a medium of self-expression.</span></p>
-<p><span class="s" data-src="d49e530d">Ramnarayan Prajapati told The Federal that before the pandemic his family’s business worked with 300-400 rural artisans, including 50-70 women, but that only 100 artisans now remain employed full-time.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
