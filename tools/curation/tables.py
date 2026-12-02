@@ -1,10 +1,9 @@
 from __future__ import annotations
 
-import re
-
 import trafilatura
 from app.curation.matching import match_key, quote_found
 from app.fetcher.extract import HIDDEN_STYLE, HIDDEN_XPATH
+from app.fetcher.table_cells import cell_lines, row_holds_list
 from lxml import html as lxml_html
 
 __all__ = [
@@ -19,28 +18,6 @@ __all__ = [
 CELL_CHARS_MAX = 1000
 DATA_ROWS_MIN = 2
 CELL_SEPARATOR = " | "
-BREAKING_TAGS = frozenset(
-    {
-        "br",
-        "p",
-        "div",
-        "li",
-        "ul",
-        "ol",
-        "dl",
-        "dt",
-        "dd",
-        "h1",
-        "h2",
-        "h3",
-        "h4",
-        "h5",
-        "h6",
-        "pre",
-        "blockquote",
-    }
-)
-WHITESPACE = re.compile(r"\s+")
 
 
 def with_table_rows(body: bytes, text: str, truncated: bool, *, max_chars: int) -> tuple[str, bool]:
@@ -73,28 +50,15 @@ def table_rows(body: bytes) -> list[tuple[str, ...]]:
 
 
 def _data_rows(table: lxml_html.HtmlElement) -> list[tuple[str, ...]]:
-    rows = [tuple(_cell_text(cell) for cell in row.xpath("./th|./td")) for row in table.iter("tr")]
-    filled = [row for row in rows if any(row)]
-    paired = sum(1 for row in filled if sum(1 for cell in row if cell) >= 2)
-    short = all(len(cell) <= CELL_CHARS_MAX for row in filled for cell in row)
-    return filled if paired >= DATA_ROWS_MIN and short else []
+    rows = [(_cells(row), row_holds_list(row)) for row in table.iter("tr")]
+    filled = [(cells, listed) for cells, listed in rows if any(cells)]
+    paired = sum(1 for cells, _ in filled if sum(1 for cell in cells if cell) >= 2)
+    short = all(len(cell) <= CELL_CHARS_MAX for cells, _ in filled for cell in cells)
+    return [cells for cells, listed in filled if not listed] if paired >= DATA_ROWS_MIN and short else []
 
 
-def _cell_text(cell: lxml_html.HtmlElement) -> str:
-    parts: list[str] = []
-    _collect(cell, parts)
-    return WHITESPACE.sub(" ", "".join(parts)).strip()
-
-
-def _collect(element: lxml_html.HtmlElement, parts: list[str]) -> None:
-    breaking = element.tag in BREAKING_TAGS
-    parts.append(" " if breaking else "")
-    parts.append(element.text or "")
-    for child in element:
-        if isinstance(child.tag, str):
-            _collect(child, parts)
-        parts.append(child.tail or "")
-    parts.append(" " if breaking else "")
+def _cells(row: lxml_html.HtmlElement) -> tuple[str, ...]:
+    return tuple(" ".join(cell_lines(cell)) for cell in row.xpath("./th|./td"))
 
 
 def _line(cells: tuple[str, ...]) -> str:

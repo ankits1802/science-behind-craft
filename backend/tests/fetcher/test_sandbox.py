@@ -8,7 +8,13 @@ import pytest
 from app.core.errors import ExternalFailure
 from app.research.fetcher import FetchRefused, FetchRequest
 
-from .pdf_fixture import pdf_with_pages
+from .pdf_fixture import (
+    LONE_SURROGATE_DRAWN,
+    LONE_SURROGATE_READ,
+    TILDE_AS_LONE_SURROGATE,
+    pdf_with_pages,
+    pdf_with_resources,
+)
 from .site import FETCHED, PUBLIC_A, PUBLIC_B, Site, fixture, html, redirect
 
 ARTICLE = "https://crafts.example.org/ajrakh/resist-printing"
@@ -228,6 +234,19 @@ async def test_a_pdf_is_read_through_the_light_extractor() -> None:
         "Alum fixes the red dye on cotton.",
         "Mordants",
     )
+
+
+async def test_a_pdf_whose_text_layer_holds_a_lone_surrogate_is_read_not_refused() -> None:
+    body = pdf_with_resources(LONE_SURROGATE_DRAWN, to_unicode=TILDE_AS_LONE_SURROGATE)
+    site = article_site(
+        **{
+            f"{HOST}/survey.pdf": httpx.Response(
+                200, content=body, headers={"content-type": "application/pdf"}
+            )
+        }
+    )
+    page = await site.fetcher().fetch(FetchRequest(url=f"https://{HOST}/survey.pdf"))
+    assert (page.content_type, page.text) == ("application/pdf", LONE_SURROGATE_READ)
 
 
 @pytest.mark.parametrize("served_as", ["application/octet-stream", "binary/octet-stream"])

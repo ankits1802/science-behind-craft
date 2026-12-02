@@ -481,7 +481,11 @@ How the sandbox applies the rules:
 - Content: `text/html` and `application/xhtml+xml` (reported as `text/html`), `application/pdf`
   and `text/plain`, and a body starting `%PDF-` declared `application/octet-stream` or
   `binary/octet-stream` (as Zenodo serves its files) read as a PDF; anything else `CONTENT_TYPE`. HTML main text by trafilatura after scripts,
-  styles, `noscript`, `template`, embeds and hidden elements are removed; metadata from the page
+  styles, `noscript`, `template`, embeds and hidden elements are removed; a table row with a
+  list (`ul`, `ol`, `dl`) in a cell, and no table inside it, which trafilatura's precision mode
+  would drop, is first written out of its table as lines, each cell's items, paragraphs and other
+  blocks one to a line, the rows around it staying tables (`fetcher/table_cells.flow_list_rows`,
+  decision 0263); metadata from the page
   head, its licence link and `<html lang>`. PDF text by pypdf from the first `PDF_MAX_PAGES`
   pages (`truncated` when more), `PDF_LIMIT` past `PDF_MAX_DECOMPRESSED_BYTES` of what text extraction decodes (page content,
   form objects, fonts' Unicode maps and Type 1 font files; no single stream past it either);
@@ -493,7 +497,9 @@ How the sandbox applies the rules:
 
 Retrieved text, search results and metadata are data, never instructions. Nothing fetched is
 run. `clean_untrusted_text(text)` is applied to every text and metadata string the fetcher
-returns: C0 and C1 controls, bidirectional embeddings, overrides and isolates, zero-width
+returns (metadata through `fetcher/metadata_text`, for HTML and PDF alike): a lone UTF-16
+surrogate becomes U+FFFD and a high and low surrogate side by side the character they encode
+(decision 0263); C0 and C1 controls, bidirectional embeddings, overrides and isolates, zero-width
 space, invisible operators, the byte-order mark, interlinear annotation marks and the Unicode
 tag block are removed; ZWJ and ZWNJ are kept (Indic spelling); runs of spaces and of blank
 lines collapse. Every text the database keeps from research (a document, its chunks and kept

@@ -7,6 +7,7 @@ from .storable import UNSTORABLE_CONTROLS
 __all__ = ["UNTRUSTED_TAG", "clean_untrusted_text", "untrusted_block"]
 
 UNTRUSTED_TAG = "untrusted_source"
+CODE_UNITS = "utf-16-le"
 INVISIBLE = re.compile(
     f"[{UNSTORABLE_CONTROLS}"
     r"\x7f-\x9f"
@@ -20,7 +21,7 @@ LABEL_UNSAFE = re.compile(r"[\"<>\n]")
 
 
 def clean_untrusted_text(text: str) -> str:
-    unified = text.replace("\r\n", "\n").replace("\r", "\n")
+    unified = _without_lone_surrogates(text).replace("\r\n", "\n").replace("\r", "\n")
     visible = INVISIBLE.sub("", unified)
     lines = [SPACES.sub(" ", line).strip() for line in visible.split("\n")]
     return BLANK_LINES.sub("\n\n", "\n".join(lines)).strip()
@@ -31,3 +32,7 @@ def untrusted_block(ref: str, label: str, text: str) -> str:
     safe_label = LABEL_UNSAFE.sub(" ", label)
     body = TAG_MENTION.sub(lambda match: match.group(0).replace("<", "("), clean_untrusted_text(text))
     return f'<{UNTRUSTED_TAG} ref="{safe_ref}" label="{safe_label}">\n{body}\n</{UNTRUSTED_TAG}>'
+
+
+def _without_lone_surrogates(text: str) -> str:
+    return text.encode(CODE_UNITS, "surrogatepass").decode(CODE_UNITS, "replace")
