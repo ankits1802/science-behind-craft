@@ -114,26 +114,6 @@
   --dye-quartz-white: #F1EFE7;
   --dye-cobalt: #385E95;
   --dye-copper-turquoise: #429595;
-  --dye-chrome-green: #4E7A3A;
-  --dye-cadmium-yellow: #EFC12A;
-  --dye-iron-red-brown: #8B3E22;
-  --dye-manganese-purple: #5E3A6E;
-  --dye-copper-light-blue: #8DBBD6;
-  --dye-copper-green: #3D7F57;
-  --dye-copper-oxide-black: #3A2C24;
-  --dye-manganese-dioxide: #222020;
-  --dye-cobalt-pink: #E6A3B4;
-  --dye-red-lead: #E0522B;
-  --dye-vermilion: #D42A1E;
-  --dye-lead-yellow: #E2C044;
-  --dye-karauli-sandstone: #D8BA72;
-  --dye-blackened: #23201E;
-  --dye-cobalt-oxide-black: #1E1E24;
-  --dye-chromia-green: #5E8C3F;
-  --dye-iron-oxide-red-light: #C23B22;
-  --dye-iron-oxide-red-deep: #6B2737;
-  --dye-cadmium-sulfide-light: #F2D649;
-  --dye-cadmium-sulfide-orange: #E8862A;
   --dye-field-soil: #3B342E;
   --dye-sem-green: #5F7B3B;
   --dye-river-soil: #8E5E4A;
@@ -1381,6 +1361,30 @@
   color: var(--ink-1);
 }
 </style>
+<style id="kv-page-tokens">
+:root {
+  --dye-chrome-green: #4E7A3A;
+  --dye-cadmium-yellow: #EFC12A;
+  --dye-iron-red-brown: #8B3E22;
+  --dye-manganese-purple: #5E3A6E;
+  --dye-copper-light-blue: #8DBBD6;
+  --dye-copper-green: #3D7F57;
+  --dye-copper-oxide-black: #3A2C24;
+  --dye-manganese-dioxide: #222020;
+  --dye-cobalt-pink: #E6A3B4;
+  --dye-red-lead: #E0522B;
+  --dye-vermilion: #D42A1E;
+  --dye-lead-yellow: #E2C044;
+  --dye-karauli-sandstone: #D8BA72;
+  --dye-blackened: #23201E;
+  --dye-cobalt-oxide-black: #1E1E24;
+  --dye-chromia-green: #5E8C3F;
+  --dye-iron-oxide-red-light: #C23B22;
+  --dye-iron-oxide-red-deep: #6B2737;
+  --dye-cadmium-sulfide-light: #F2D649;
+  --dye-cadmium-sulfide-orange: #E8862A;
+}
+</style>
 <style id="kv-frame">
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--rail-h) + 1rem); }
@@ -1644,7 +1648,7 @@ svg[data-fit] .ax { fill: var(--chart-axis-text); }
 .kv-src-status:empty { display: none; }
 .sources { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 40px; }
 @media (min-width: 768px) { .sources { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1200px) { .sources { display: block; columns: 3 300px; column-gap: 40px; } .src-group { break-inside: avoid; } }
+@media (min-width: 1200px) { .sources { display: block; columns: 3 300px; column-gap: 40px; } .src-group h3 { break-after: avoid; } .kv-src-li { break-inside: avoid; } }
 .src-group h3 { padding: 22px 0 8px; border-bottom: 1px solid var(--ink-1); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .kv-src-li { display: grid; }
 .src { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 4px; width: 100%; padding: 10px 6px 11px 0; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: start; cursor: pointer; color: var(--ink-1); }

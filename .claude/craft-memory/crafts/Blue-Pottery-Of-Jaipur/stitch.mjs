@@ -15,6 +15,8 @@ const IMAGES = join(PAGE, "img");
 const CREDITS = join(IMAGES, "credits.json");
 const OUT = join(PAGE, "index.html");
 const CITATIONS = join(CRAFT, "citations.json");
+const TITLES = join(CRAFT, "source-titles.json");
+const WORKS = join(CRAFT, "source-works.json");
 const TOKENS = join(REPO, "frontend", "app", "tokens.css");
 const SITE = "https://kalavigyan.vercel.app";
 const USAGE = "usage: node .claude/craft-memory/crafts/<Slug>/stitch.mjs [--fetch] [--with <Slug>]... [--strict] [--site <origin>]";
@@ -27,6 +29,8 @@ const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Sch
 const RELIABILITY = { A: "A · peer-reviewed or official", B: "B · reputable reference", C: "C · general web", D: "D · unknown" };
 const GRADES = ["A", "B", "C", "D"];
 const SHORT_TITLE_LIMIT = 72;
+const NOT_A_TITLE = /^[A-Za-z]:[\\/]|[\\]|\.(?:pmd|docx?|pdf|indd|xlsx?)$|\[\d+\]/i;
+const ENTITIES = { "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'", "&amp;": "&" };
 const VOID_TAGS = new Set(["br", "img", "wbr", "hr", "input", "source", "meta", "link"]);
 const NESTED_AT_RULES = new Set(["media", "supports", "container", "layer"]);
 
@@ -134,6 +138,53 @@ async function citations(chosen) {
   const held = heldCitations(pages, chosen.site);
   writeFileSync(CITATIONS, `${JSON.stringify(held, null, 2)}\n`);
   return held;
+}
+
+function decoded(text) {
+  return String(text ?? "").replace(/&(?:lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity]);
+}
+
+function workKey(source) {
+  return `${plain(source.title).toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()}|${source.year ?? ""}`;
+}
+
+function worked(held) {
+  const titles = existsSync(TITLES) ? JSON.parse(read(TITLES)) : {};
+  const works = existsSync(WORKS) ? JSON.parse(read(WORKS)) : {};
+  const ownPage = held.pages[0]?.slug;
+  for (const source of Object.values(held.sources)) {
+    const named = titles[source.url];
+    if (named) {
+      source.title = named.title ?? source.title;
+      if (named.byline) source.authors = [named.byline];
+      if (named.year) source.year = named.year;
+    }
+    source.title = plain(decoded(source.title));
+  }
+  const groups = new Map();
+  const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);
+  const byUrl = new Map();
+  for (const [id, source] of Object.entries(held.sources)) byUrl.set(source.url, [...(byUrl.get(source.url) ?? []), id]);
+  const listed = new Set();
+  for (const [work, urls] of Object.entries(works)) {
+    for (const url of urls) {
+      for (const id of byUrl.get(url) ?? []) {
+        grouped(`file:${work}`, id);
+        listed.add(id);
+      }
+    }
+  }
+  for (const [id, source] of Object.entries(held.sources)) if (!listed.has(id)) grouped(`title:${workKey(source)}`, id);
+  const canonical = new Map();
+  for (const ids of groups.values()) {
+    const first = ids.find((id) => held.sources[id].page === ownPage) ?? ids[0];
+    for (const id of ids) canonical.set(id, first);
+  }
+  for (const fact of Object.values(held.facts)) {
+    for (const citation of fact.citations) citation.sourceId = canonical.get(citation.sourceId) ?? citation.sourceId;
+  }
+  const untitled = Object.values(held.sources).filter((source) => NOT_A_TITLE.test(source.title)).map((source) => source.url ?? source.title);
+  return { merged: [...canonical].filter(([id, to]) => id !== to).length, untitled };
 }
 
 function factFinder(held) {
@@ -436,7 +487,23 @@ function marginNotes(page, held, numbers) {
   });
 }
 
-function sourceList(held, numbers, counts) {
+function figureSupport(page, held, find) {
+  const counts = new Map();
+  for (const match of page.matchAll(/<figure\b[^>]*\bdata-facts="([^"]*)"[^>]*>/g)) {
+    const id = attribute(match[0], "id");
+    const sourceIds = new Set(tokens(match[1]).flatMap((token) => held.facts[find(token, `figure ${id}`)].citations.map((citation) => citation.sourceId)));
+    for (const sid of sourceIds) counts.set(sid, (counts.get(sid) ?? 0) + 1);
+  }
+  return counts;
+}
+
+function supportLine(sentences, figures) {
+  const said = sentences ? `${sentences} ${sentences === 1 ? "sentence" : "sentences"}` : "";
+  const drawn = figures ? `${figures} ${figures === 1 ? "figure" : "figures"}` : "";
+  return `Supports ${[said, drawn].filter(Boolean).join(" and ")} here`;
+}
+
+function sourceList(held, numbers, counts, drawnCounts) {
   const ownPage = held.pages[0]?.slug;
   const names = new Map(held.pages.map((page) => [page.slug, page.name]));
   const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
@@ -445,10 +512,10 @@ function sourceList(held, numbers, counts) {
       const source = held.sources[id];
       const by = [byline(source), source.year].filter(Boolean).join(", ");
       const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${RELIABILITY[source.reliability]}</span>` : "";
-      const supports = counts.get(id) ?? 0;
+      const supports = supportLine(counts.get(id) ?? 0, drawnCounts.get(id) ?? 0);
       const from = source.page !== ownPage ? `<span class="mg">From the ${escaped(names.get(source.page) ?? source.page)} monograph</span>` : "";
       const link = source.url ? `<a class="kv-src-link" href="${escaped(source.url)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
-      return `<li class="kv-src-li"><button type="button" class="src" data-g="g${n}" aria-pressed="false"><b>${n}</b><span class="src-main"><span class="src-t">${escaped(source.title)}</span><small>${by ? `<span>${escaped(by)}</span>` : ""}${grade}<span>${supports === 1 ? "Supports 1 sentence here" : `Supports ${supports} sentences here`}</span></small>${from}</span></button>${link}</li>`;
+      return `<li class="kv-src-li"><button type="button" class="src" data-g="g${n}" aria-pressed="false"><b>${n}</b><span class="src-main"><span class="src-t">${escaped(source.title)}</span><small>${by ? `<span>${escaped(by)}</span>` : ""}${grade}<span>${supports}</span></small>${from}</span></button>${link}</li>`;
     });
     return rows.length ? `<div class="src-group"><h3>${title}</h3><ul>${rows.join("")}</ul></div>` : "";
   }).join("");
@@ -537,6 +604,7 @@ async function stitch(argv) {
   const chosen = options(argv);
   if (!existsSync(FRAME)) fail(`${FRAME} does not exist`);
   const held = await citations(chosen);
+  const { merged, untitled } = worked(held);
   const find = factFinder(held);
   const { page: joined, placed, waiting } = assembled(chosen);
   const { page: chaptered, chapters } = numberedChapters(joined);
@@ -546,7 +614,7 @@ async function stitch(argv) {
   const { page: cited, quotes, counts, sentences } = citedSentences(figured, held, find, numbers);
   const lined = sourceLines(cited, held, find, numbers);
   const noted = marginNotes(lined, held, numbers);
-  const sourced = intoId(noted, "kv-sources", sourceList(held, numbers, counts));
+  const sourced = intoId(noted, "kv-sources", sourceList(held, numbers, counts, figureSupport(lined, held, find)));
   const listed = intoId(intoId(sourced, "kv-provenance", provenance(held, numbers)), "kv-cites", citeData(held, numbers, quotes));
   const page = credited(listed);
   const scripts = checkedFigureScripts(page);
@@ -557,7 +625,9 @@ async function stitch(argv) {
     `${SLUG}: wrote ${OUT.slice(REPO.length + 1).replace(/\\/g, "/")} (${Buffer.byteLength(page)} bytes)`,
     `chapters: ${placed.length ? placed.join(", ") : "none yet"}${waiting.length ? `; markers still waiting: ${waiting.join(", ")}` : ""}`,
     `${sentences} cited sentences, ${numbers.size} sources, ${figures} numbered figures and ${drawn} figure elements, ${scripts} figure scripts`,
-    `facts read ${held.read} from ${held.site} for ${held.pages.map((p) => p.slug).join(", ")}`
+    `facts read ${held.read} from ${held.site} for ${held.pages.map((p) => p.slug).join(", ")}`,
+    `${merged} source records folded into the works they repeat`,
+    ...(untitled.length ? [`warning: ${untitled.length} sources still show a file path or a footnoted sentence as their title; give each its title in source-titles.json: ${untitled.join(" ; ")}`] : [])
   ].join("\n");
 }
 
