@@ -11,8 +11,8 @@
 #fig-making-stages .ash { fill: url(#fig-making-stages-ash); stroke: var(--ink-3); stroke-width: 1; vector-effect: non-scaling-stroke; }
 #fig-making-stages .seam { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #fig-making-stages .sketch { fill: none; stroke: var(--ink-3); stroke-width: 0.9; stroke-dasharray: 1.5 2; vector-effect: non-scaling-stroke; }
-#fig-making-stages .raw { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
-#fig-making-stages .rawfill { fill: url(#fig-making-stages-raw); stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 3 2; vector-effect: non-scaling-stroke; }
+#fig-making-stages .raw { fill: none; stroke: var(--dye-cobalt-oxide-black, var(--ink-1)); stroke-width: 2; vector-effect: non-scaling-stroke; }
+#fig-making-stages .rawfill { fill: var(--dye-copper-oxide-black, url(#fig-making-stages-raw)); stroke: var(--dye-cobalt-oxide-black, var(--ink-1)); stroke-width: 2; vector-effect: non-scaling-stroke; }
 #fig-making-stages .glz { fill: url(#fig-making-stages-glaze); stroke: none; }
 #fig-making-stages .co { fill: var(--dye-cobalt); }
 #fig-making-stages .hp-l { stroke: var(--ink-2); stroke-width: 1.1; }
@@ -44,7 +44,12 @@
 #fig-making-stages .st-h i { font-family: var(--font-reading); font-weight: 500; }
 #fig-making-stages .st p { margin-top: 6px; }
 #fig-making-stages .st .lk { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-inline-end: 6px; }
-#fig-making-stages .fig-legend .k-raw { stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 3 2; fill: none; }
+#fig-making-stages .fig-legend .k-raw { stroke: var(--dye-cobalt-oxide-black, var(--ink-1)); stroke-width: 2.4; fill: none; }
+#fig-making-stages .fig-legend .k-rawfill { fill: var(--dye-copper-oxide-black, var(--ink-2)); stroke: var(--ink-2); stroke-width: 1; }
+#fig-making-stages .st-ph { max-width: 260px; margin-top: var(--space-3); }
+#fig-making-stages .st-phs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 540px; }
+#fig-making-stages .st-phs .st-ph { max-width: none; }
+#fig-making-stages .st .cap { font-size: var(--text-label); }
 #fig-making-stages .fig-legend .k-co { fill: var(--dye-cobalt); }
 #fig-making-stages .fig-legend .k-tq { fill: var(--dye-copper-turquoise); }
 #fig-making-stages .fig-legend .k-wt { fill: var(--dye-quartz-white); stroke: var(--ink-2); }
@@ -90,6 +95,10 @@
 #fig-mould-ash .mv-st { display: grid; }
 #fig-mould-ash .mvp { grid-area: 1 / 1; visibility: hidden; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-mould-ash .mvp.is-on { visibility: visible; }
+#fig-mould-ash .mv-ph { max-width: 360px; margin-bottom: var(--space-2); }
+#fig-mould-ash .mv-two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); max-width: 600px; }
+#fig-mould-ash .mv-two .mv-ph { max-width: none; }
+#fig-mould-ash .mvp .cap { font-size: var(--text-label); }
 #fig-mould-ash .mvp .lk { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-inline-end: 6px; }
 #fig-mould-ash .ctl { display: grid; gap: 10px; }
 #fig-mould-ash .ctl .seg { justify-self: start; }
@@ -131,22 +140,26 @@
 #fig-wheel-circle .fig-legend .k-raw { fill: url(#fig-wheel-circle-raw); stroke: var(--ink-2); }
 #fig-wheel-circle .fig-legend .k-co { fill: var(--dye-cobalt); }
 #pic-design-sketched { max-width: 360px; }
-#pic-workshop-tools { max-width: 520px; margin-inline: auto; }
-#pic-workshop-tools .ph { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; align-items: end; background: none; overflow: visible; }
-#pic-workshop-tools .ph img { border-radius: var(--radius-plate); }
-#pic-workshop-tools .credit + .credit { margin-top: 2px; padding-top: 0; border-top: 0; }
-#fig-tools svg { display: block; max-width: 520px; margin-inline: auto; }
-#fig-tools .board { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-#fig-tools .holes { fill: url(#fig-tools-holes); }
-#fig-tools .hp-d { fill: var(--rule-strong); }
-#fig-tools .peg { fill: var(--ink-2); }
-#fig-tools .string { stroke: var(--ink-3); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
-#fig-tools .tag rect { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-#fig-tools .tag circle { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
-#fig-tools .lab.name { fill: var(--ink-1); font-style: italic; font-weight: 600; }
-#fig-tools svg[data-on] .tag { opacity: 0.22; }
-#fig-tools svg[data-on="shape"] .on-shape, #fig-tools svg[data-on="finish"] .on-finish, #fig-tools svg[data-on="paint"] .on-paint, #fig-tools svg[data-on="fire"] .on-fire { opacity: 1; }
-@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-tools .tag { transition: opacity var(--dur-state) var(--ease-out); } }
+#fig-tools .tl-board { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+#fig-tools .tl-spec { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: var(--space-3); align-items: start; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-tools .tl-ph { padding: 6px; background: var(--raised); border: 1px solid var(--ink-2); border-radius: 2px; }
+#fig-tools .tl-ph img { display: block; width: 100%; height: auto; }
+#fig-tools .tl-lab { min-width: 0; display: grid; gap: 4px; align-content: start; }
+#fig-tools .tl-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-tools .tl-n { font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-tools .tl-n i { font-family: var(--font-reading); font-weight: 500; }
+#fig-tools .tl-rec { font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-2); }
+#fig-tools .tl-does, #fig-tools .tl-said { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-tools .tl-does .lk { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-inline-end: 6px; }
+#fig-tools .tl-more { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-tools .tl-mh { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-2); }
+#fig-tools .tl-more ul { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; gap: 6px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-tools .tl-more li { padding-inline-start: 10px; border-inline-start: 2px solid transparent; }
+#fig-tools[data-on] .tl-spec, #fig-tools[data-on] .tl-more li { opacity: 0.3; }
+#fig-tools[data-on="shape"] [data-stage~="shape"], #fig-tools[data-on="finish"] [data-stage~="finish"], #fig-tools[data-on="paint"] [data-stage~="paint"], #fig-tools[data-on="fire"] [data-stage~="fire"] { opacity: 1; border-inline-start-color: var(--ink-1); }
+@media (min-width: 768px) { #fig-tools .tl-board { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } #fig-tools .tl-spec { grid-template-columns: minmax(0, 1fr); } #fig-tools .tl-ph { max-width: 150px; } #fig-tools .tl-more ul { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-tools .tl-spec, :root:not([data-reduced-motion="true"]) #fig-tools .tl-more li { transition: opacity var(--dur-state) var(--ease-out); } }
+@media print { #fig-tools .fig-key { display: none; } }
 #fig-fifteen-days svg { display: block; max-width: 560px; margin-inline: auto; }
 #fig-fifteen-days .cell { stroke: var(--ground); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
 #fig-fifteen-days .work { fill: var(--chart-series); }
@@ -171,14 +184,7 @@
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="making-h">Pressed, joined, painted, fired: one vase in ten stages</h2>
-<p class="t-lede"><span class="s" data-src="bf3c2a14">The statement of case lists nine major steps: dough preparation, glaze making, fabrication, adding the base, finishing, white engobe, painting, kiln loading and firing.</span> <span class="s" data-src="8a9d86ab">A Kot Jewar artisan family told The Federal that a piece of blue pottery takes around 15 days to complete, whether a single plate or a batch of one hundred.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
-
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="45a05819">Hendley’s Jeypore Museum handbook says the vessels are formed in moulds and, after their separate parts are joined, coated with powdered white felspar mixed with starch, then painted.</span></p>
+<p class="t-lede"><span class="s" data-src="bf3c2a14">The statement of case lists nine major steps: dough preparation, glaze making, fabrication, adding the base, finishing, white engobe, painting, kiln loading and firing.</span> <span class="s" data-src="45a05819">Hendley’s Jeypore Museum handbook says the vessels are formed in moulds and, after their separate parts are joined, coated with powdered white felspar mixed with starch, then painted.</span></p>
 </div>
 <aside class="margin note keep" aria-label="Sources and a picture for this passage"><ul data-notes></ul>
 <figure class="plate" id="pic-design-sketched">
@@ -188,8 +194,9 @@
 </aside>
 </div>
 
+
 <div class="spread">
-<figure class="kv-fig wide" id="fig-making-stages" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-making-stages.js" data-facts="36090219 a254ed53 2e6b307b ae7df742 cabbbe10 a069a372 84a05e0e 06e99db1 edfe5ed5 f1ca0c0f d6bd5eac 9ad56bb8 5f9e5900 3fe08915 716a3833 60036253 5a67d571 8b41b564 ab3382a7 38f34785 9f669c93" aria-labelledby="fig-making-stages-t">
+<figure class="kv-fig wide" id="fig-making-stages" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-making-stages.js" data-facts="36090219 a254ed53 ae7df742 cabbbe10 a069a372 84a05e0e 06e99db1 1f90e13e edfe5ed5 f1ca0c0f d6bd5eac 9ad56bb8 5f9e5900 3fe08915 99edc42b 716a3833 60036253 5a67d571 8b41b564 ab3382a7 38f34785 9f669c93" aria-labelledby="fig-making-stages-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-making-stages-t">One vase carried through every stage, from dough to the kiln</h3>
@@ -197,7 +204,7 @@
 </figcaption>
 <div class="fig-body">
 <div class="pl">
-<svg class="pl-draw" viewBox="0 0 328 300" data-fit role="img" data-at="10" aria-labelledby="fig-making-stages-st fig-making-stages-sd"><title id="fig-making-stages-st">One vase drawn after each of ten stages, resting on the fired vase</title><desc id="fig-making-stages-sd">Stage 1, a mound of dough on a slab. Stage 2, the dough rolled into a flat round. Stage 3, a plaster mould in section, the dough lining its hollow and the hollow packed with ash. Stage 4, the dried half-shell out of the mould, its ash brushed off with a small broom. Stage 5, the vase joined from a neck, two halves and a base, its seams wetted. Stage 6, the joined vase with its pits filled and sanded. Stage 7, the vase coated white. Stage 8, a flower sketched in pencil and outlined in unfired oxide paste. Stage 9, the painted vase coated in glaze and set in the sun. Stage 10, the fired vase, its outlines cobalt blue and its petals turquoise on white.</desc>
+<svg class="pl-draw" viewBox="0 0 328 300" data-fit role="img" data-at="10" aria-labelledby="fig-making-stages-st fig-making-stages-sd"><title id="fig-making-stages-st">One vase drawn after each of ten stages, resting on the fired vase</title><desc id="fig-making-stages-sd">Stage 1, a mound of dough on a slab. Stage 2, the dough rolled into a flat round. Stage 3, a plaster mould in section, the dough lining its hollow and the hollow packed with ash. Stage 4, the dried half-shell out of the mould, its ash brushed off with a small broom. Stage 5, the vase joined from a neck, two halves and a base, its seams wetted. Stage 6, the joined vase with its pits filled and sanded. Stage 7, the vase coated white. Stage 8, a flower sketched in pencil and outlined in cobalt oxide paste, drawn black, the colour of the oxide as a solid. Stage 9, the painted vase coated in glaze and set in the sun. Stage 10, the fired vase, its outlines cobalt blue and its petals turquoise on white.</desc>
 <defs>
 <pattern id="fig-making-stages-ash" width="6" height="6" patternUnits="userSpaceOnUse"><circle class="dot" cx="1.5" cy="1.5" r="0.9"/><circle class="dot" cx="4.5" cy="4" r="0.7"/></pattern>
 <pattern id="fig-making-stages-raw" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path class="hp-l" d="M0 0 V5"/></pattern>
@@ -310,49 +317,66 @@
 <div class="pl-st">
 <div class="st" data-n="1" data-after="a soft dough, rested before use">
 <h4 class="st-h" data-name>Dough<span>Preparation of dough</span></h4>
-<p><span class="lk">Done</span><span class="s" data-src="36090219">Mixed with water, the materials stand overnight, are kneaded the next day, and rest 2 to 3 days more before use.</span></p>
+<p><span class="lk">Done</span>Mixed with water, left overnight, kneaded and rested, as the chapter on the dough tells it: <a href="#dough">The dough</a>.</p>
+<p><span class="lk">Materials</span>Ground quartz · glass, <i>kaanch</i> · <i>katira gond</i> · <i>multani mitti</i>, fuller’s earth · <i>saaji</i>; in their parts, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p>
 </div>
 <div class="st" data-n="2" data-after="a flat round of dough">
 <h4 class="st-h" data-name>Chapati<span>Part of <i>bharan nikaalna</i>, fabrication</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="a254ed53">The dough is rolled and flattened into a chapati about 4 to 5 millimetres thick and placed in a mould.</span></p>
-<details class="differs"><summary>Sources differ on the thickness</summary><div class="differs-body"><p><span class="s" data-src="2e6b307b">D’Source describes the dough flattened with a flattening tool into a round roti-like shape about 1 cm thick.</span></p></div></details>
+<p><span class="lk">Differs</span>The round’s thickness, 4 to 5 mm or about 1 cm, drawn both ways in <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a>.</p>
 </div>
 <div class="st" data-n="3" data-after="dough lining the mould, the hollow packed with ash">
 <h4 class="st-h" data-name>Mould and ash<span>Part of <i>bharan nikaalna</i>, fabrication</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="ae7df742">Moulds are made from plaster of Paris in the desired shapes and, if maintained properly, can be used many times.</span> <span class="s" data-src="cabbbe10">The dough-lined mould is packed with dry ash, <i>raakh</i>, so that the dough takes the exact shape of the mould.</span></p>
+<p><span class="lk">Why</span>Why the ash is dry, and what else may fill the mould: <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a>.</p>
+<p><span class="lk">Materials</span>Plaster of Paris · <i>raakh</i>, burnt wood dust</p>
 </div>
 <div class="st" data-n="4" data-after="a dry half-shell, its ash brushed off">
 <h4 class="st-h" data-name>Drying<span>Part of <i>bharan nikaalna</i>, fabrication</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="a069a372">The moulded piece dries for 1 to 2 days with the ash inside, after which the ash is brushed off with a small broom.</span></p>
+<p><span class="lk">Tools</span><i>Koochi</i>, a small broom, at work in <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></p>
 </div>
 <div class="st" data-n="5" data-after="one vase of four parts, its seams wetted">
 <h4 class="st-h" data-name><i>Pendi lagana</i><span>Joining the parts and adding the base</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="84a05e0e">A vase is made in four parts, a wheel-turned neck, two moulded hemispheres and a wheel-turned base, which are joined and smoothed over.</span></p>
-<p><span class="lk">Why</span><span class="s" data-src="06e99db1">Products such as vases are given a base for stability, attached with some dough and sprinkled with water until leather hard.</span></p>
+<p><span class="lk">Why</span><span class="s" data-src="06e99db1">Products such as vases are given a base for stability, attached with some dough and sprinkled with water until leather hard.</span> <span class="s" data-src="1f90e13e">By wetting the edges, even dry pieces can be joined, and wetting the attachment area to leather hard prevents cracking between the parts.</span></p>
+<p><span class="lk">Tools</span><i>Chaak</i>, the potter’s wheel</p>
+<figure class="plate st-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/base-turned-on-wheel-960.jpg 533w" sizes="(min-width: 768px) 260px, 70vw" width="533" height="800" alt="From above, a young man bent over a round stone wheel head, his hands round a small white piece at its centre." loading="lazy" decoding="async"></div><figcaption><p class="cap">A base attached on the potter’s wheel.</p><p class="credit" data-credit="base-turned-on-wheel"></p></figcaption></figure>
 </div>
 <div class="st" data-n="6" data-after="an even surface, its pits filled">
 <h4 class="st-h" data-name><i>Rezmaal ka kaam</i><span>Finishing</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="edfe5ed5">The rough edges of the dried piece are rubbed smooth on stone, and the piece is then rubbed with sandpaper to make its surface even.</span> <span class="s" data-src="f1ca0c0f">Any holes the ash may have left are filled with a slurry of dough and water, and the piece is dried and sanded again.</span></p>
+<p><span class="lk">Materials</span>A slurry of dough and water</p>
+<p><span class="lk">Tools</span>A stone · <i>regmaal</i>, sandpaper, pinned in <a class="kv-figref inline" href="#fig-tools" data-fig-ref></a></p>
+<div class="st-phs"><figure class="plate st-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/edges-rubbed-on-stone-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="A hand rubbing an upturned white cup in circles on a stone slab, rings of white dust round it." loading="lazy" decoding="async"></div><figcaption><p class="cap">Rough edges smoothed by rubbing on a stone.</p><p class="credit" data-credit="edges-rubbed-on-stone"></p></figcaption></figure><figure class="plate st-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/workshop-smoothing-pieces-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="A young man seated cross-legged on a workshop floor, smoothing a round white piece pierced with holes; stacks of white pieces round him and a pale green wall behind." loading="lazy" decoding="async"></div><figcaption><p class="cap">A dried piece smoothed again in the workshop.</p><p class="credit" data-credit="workshop-smoothing-pieces"></p></figcaption></figure></div>
 </div>
 <div class="st" data-n="7" data-after="white all over">
 <h4 class="st-h" data-name><i>Astaar lagana</i><span>The white base coat, the engobe</span></h4>
-<p><span class="lk">Done</span><span class="s" data-src="d6bd5eac 9ad56bb8">A coat of quartz powder, powdered glass, maida and water goes over the whole piece and dries, sealing its cracks and giving a clear white base for painting.</span></p>
+<p><span class="lk">Done</span><span class="s" data-src="d6bd5eac">A coat of quartz powder, powdered glass, maida and water goes over the whole piece and dries.</span></p>
+<p><span class="lk">Why</span><span class="s" data-src="9ad56bb8">The baseline study says this white paste of silica, glass powder and fine wheat flour seals the pottery’s cracks and gives a clear white base for painting.</span></p>
+<p><span class="lk">Materials</span>Quartz powder · powdered glass · <i>maida</i>, refined wheat flour · water</p>
 </div>
-<div class="st" data-n="8" data-after="the design in unfired oxide pastes">
+<div class="st" data-n="8" data-after="the design outlined in black cobalt paste">
 <h4 class="st-h" data-name><i>Rangaai</i><span>Painting the design</span></h4>
 <p><span class="lk">Done</span><span class="s" data-src="5f9e5900">The design is first sketched in pencil on the surface, then outlined with cobalt oxide and filled in with other oxides by colour.</span> <span class="s" data-src="3fe08915">The statement of case says the outlines are drawn with a squirrel-tail brush that painters make themselves.</span></p>
+<p><span class="lk">Why</span>A ring drawn true on round pieces: <a class="kv-figref inline" href="#fig-wheel-circle" data-fig-ref></a>. Each oxide’s colour before and after the fire: <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a>.</p>
+<p><span class="lk">Materials</span>Oxides of cobalt and copper, ground with gum</p>
+<p><span class="lk">Tools</span>Brushes, pinned in <a class="kv-figref inline" href="#fig-tools" data-fig-ref></a></p>
 </div>
 <div class="st" data-n="9" data-after="coated in glaze, dried in the sun">
 <h4 class="st-h" data-name>Glaze<span>The glaze, made beforehand, applied</span></h4>
-<p><span class="lk">Done</span><span class="s" data-src="716a3833 60036253">The piece is dipped in the glaze, a frit ground fine and mixed with maida and water, and set in the sun to dry.</span></p>
+<p><span class="lk">Done</span><span class="s" data-src="60036253">The piece is dipped in the glaze and set in the sun to dry.</span></p>
+<p><span class="lk">Why</span>Why the coat must be even: <a class="kv-figref inline" href="#fig-glaze-coat" data-fig-ref></a>.</p>
+<p><span class="lk">Materials</span>Glass frit ground fine, with <i>maida</i> and water; its recipes in <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p>
 </div>
 <div class="st is-on" data-n="10" data-after="cobalt outlines and turquoise petals on white">
 <h4 class="st-h" data-name><i>Bharana</i> and <i>pakana</i><span>Loading the kiln and firing</span></h4>
-<p><span class="lk">Done</span><span class="s" data-src="5a67d571">The pieces are stacked so that none touches another, the kiln is closed from the top, and the open centre lets the heat circulate.</span></p>
-<p><span class="lk">Why</span><span class="s" data-src="8b41b564 ab3382a7 38f34785">Each metal oxide is transformed into a bright colour by firing: cobalt to deep blue, and copper to turquoise.</span></p>
+<p><span class="lk">Done</span>Loaded so that nothing touches, and fired once: <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a>.</p>
+<p><span class="lk">Why</span>In the one firing the black pastes come out blue and turquoise: <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a>.</p>
+<p><span class="lk">Tools</span><i>Bhatti</i>, the kiln</p>
 </div>
 </div>
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-wt" x="1" y="1" width="20" height="10"/></svg>White body and base coat</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-raw" d="M1 6 H21"/></svg>Oxide paste before firing; its colour is not recorded</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-co" x="1" y="1" width="20" height="10"/></svg>Cobalt, fired</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-tq" x="1" y="1" width="20" height="10"/></svg>Copper, fired</li></ul>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-wt" x="1" y="1" width="20" height="10"/></svg>White body and base coat</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-raw" d="M1 6 H21"/></svg>Cobalt paste before firing: its oxide is a black solid</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-co" x="1" y="1" width="20" height="10"/></svg>Cobalt, fired</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-tq" x="1" y="1" width="20" height="10"/></svg>Copper, fired</li></ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 10 stages</summary><div class="fig-scroll" role="region" aria-label="The ten stages, as a table" tabindex="0"><table><caption>Ten stages of one vase</caption><thead><tr><th scope="col">Stage</th><th scope="col">Name in the GI documents</th><th scope="col">The piece after</th></tr></thead><tbody><tr><th scope="row">1 Dough</th><td>Preparation of dough</td><td>A soft dough, rested 2 to 3 days</td></tr><tr><th scope="row">2 Chapati</th><td><i>Bharan nikaalna</i></td><td>A round 4 to 5 mm thick, or about 1 cm</td></tr><tr><th scope="row">3 Mould and ash</th><td><i>Bharan nikaalna</i></td><td>Dough lining a plaster mould, packed with ash</td></tr><tr><th scope="row">4 Drying</th><td><i>Bharan nikaalna</i></td><td>A half-shell dried 1 to 2 days</td></tr><tr><th scope="row">5 Joining</th><td><i>Pendi lagana</i></td><td>Neck, two halves and base joined</td></tr><tr><th scope="row">6 Finishing</th><td><i>Rezmaal ka kaam</i></td><td>Edges and pits smoothed</td></tr><tr><th scope="row">7 White coat</th><td><i>Astaar lagana</i></td><td>White all over</td></tr><tr><th scope="row">8 Painting</th><td><i>Rangaai</i></td><td>Pencil, cobalt outline, oxide fills</td></tr><tr><th scope="row">9 Glaze</th><td>Glaze making</td><td>Glazed, dried in the sun</td></tr><tr><th scope="row">10 Loading and firing</th><td><i>Bharana</i>, <i>pakana</i></td><td>Fired once</td></tr></tbody></table></div></details>
@@ -360,12 +384,6 @@
 </figure>
 </div>
 
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="db61a144">The CBSE manual divides the process into twelve main steps, from making the dough and moulds through casting, finishing, painting and glazing to firing.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
 
 <div class="spread">
 <figure class="kv-fig wide" id="fig-step-counts" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-step-counts.js" data-facts="9f669c93 bf3c2a14 db61a144" aria-labelledby="fig-step-counts-t">
@@ -449,7 +467,7 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-mould-ash" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-mould-ash.js" data-facts="a254ed53 2e6b307b ae7df742 cabbbe10 489d9a6b a069a372 f1ca0c0f edfe5ed5" aria-labelledby="fig-mould-ash-t">
+<figure class="kv-fig wide" id="fig-mould-ash" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-mould-ash.js" data-facts="a254ed53 2e6b307b ae7df742 cabbbe10 489d9a6b 4110befa a069a372 f1ca0c0f edfe5ed5" aria-labelledby="fig-mould-ash-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-mould-ash-t">Ash, packed into the hollow, holds the dough to the mould</h3>
@@ -517,12 +535,14 @@
 <div class="seg" role="group" aria-label="Thickness of the round"><button type="button" aria-pressed="true" data-th="mm">4 to 5 mm</button><button type="button" aria-pressed="false" data-th="cm">About 1 cm</button></div>
 </div>
 <div class="mv-st">
-<p class="mvp" data-mv="1"><span class="lk">Roll</span><span class="s" data-src="a254ed53 2e6b307b">The round is about 4 to 5 mm thick in one account and about 1 cm in D’Source’s.</span></p>
-<p class="mvp" data-mv="2"><span class="lk">Line</span><span class="s" data-src="ae7df742">The mould is plaster of Paris, and kept well it can be used many times.</span></p>
-<p class="mvp is-on" data-mv="3"><span class="lk">Pack</span><span class="s" data-src="cabbbe10">The hollow of the dough-lined mould is packed with dry ash.</span></p>
-<p class="mvp" data-mv="4"><span class="lk">Wait</span><span class="s" data-src="a069a372">The piece is left to dry for 1 to 2 days with the ash still in it.</span></p>
-<p class="mvp" data-mv="5"><span class="lk">Brush</span><span class="s" data-src="a069a372">Once it has dried, the excess ash is brushed off with a <i>koochi</i>, a small broom.</span></p>
-<p class="mvp" data-mv="6"><span class="lk">Fill</span><span class="s" data-src="f1ca0c0f edfe5ed5">Holes the ash may have left are filled with a slurry of dough and water, the edges rubbed on stone, and the piece sanded even.</span></p>
+<div class="mvp" data-mv="1"><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/dough-flattened-like-chapati-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/dough-flattened-like-chapati-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/dough-flattened-like-chapati-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="A hand pressing a round of pale dough flat on a stone floor with a small block, the other hand steadying it." loading="lazy" decoding="async"></div><figcaption><p class="cap">Dough flattened into a round, like a chapatti.</p><p class="credit" data-credit="dough-flattened-like-chapati"></p></figcaption></figure><p><span class="lk">Roll</span><span class="s" data-src="a254ed53 2e6b307b">The round is about 4 to 5 mm thick in one account and about 1 cm in D’Source’s.</span></p>
+<details class="differs"><summary>Sources differ on the thickness</summary><div class="differs-body"><p><span class="s" data-src="2e6b307b">D’Source describes the dough flattened with a flattening tool into a round roti-like shape about 1 cm thick.</span></p></div></details></div>
+<div class="mvp" data-mv="2"><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/dough-set-in-mould-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/dough-set-in-mould-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/dough-set-in-mould-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="Two hands cupping a white plaster mould lined with the round of dough, its ruffled edge standing above the rim." loading="lazy" decoding="async"></div><figcaption><p class="cap">The round of dough set into the mould, which is wiggled until the dough settles.</p><p class="credit" data-credit="dough-set-in-mould"></p></figcaption></figure><p><span class="lk">Line</span>Into a mould of plaster of Paris, stage 3 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>.</p></div>
+<div class="mvp is-on" data-mv="3"><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/raakh-filled-into-mould-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/raakh-filled-into-mould-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/raakh-filled-into-mould-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="One hand pressing grey ash into the dough-lined mould while the other holds a handful of ash; trimmed scraps of dough lie beside it." loading="lazy" decoding="async"></div><figcaption><p class="cap"><i>Raakh</i>, burnt wood dust, filled into the lined mould.</p><p class="credit" data-credit="raakh-filled-into-mould"></p></figcaption></figure><p><span class="lk">Pack</span><span class="s" data-src="489d9a6b 4110befa">The sources differ on the filler: dry ash, <i>raakh</i>, in one account, and in Gaatha’s a mixture of fine <i>bajri</i>, small stones, with <i>raakh</i>.</span></p>
+<details class="differs"><summary>Sources differ on the filler</summary><div class="differs-body"><p><span class="s" data-src="4110befa">Gaatha says the filler pressed into the mould is not <i>raakh</i> alone but a mixture of fine <i>bajri</i>, small stones, with <i>raakh</i>.</span></p></div></details></div>
+<div class="mvp" data-mv="4"><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/cast-cups-drying-with-raakh-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/cast-cups-drying-with-raakh-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/cast-cups-drying-with-raakh-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="From above, nine white cast cups standing together on a dusty floor, each still full of grey ash." loading="lazy" decoding="async"></div><figcaption><p class="cap">Cast cups drying, still full of <i>raakh</i>.</p><p class="credit" data-credit="cast-cups-drying-with-raakh"></p></figcaption></figure><p><span class="lk">Wait</span>One to two days, stage 4 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>.</p></div>
+<div class="mvp" data-mv="5"><div class="mv-two"><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/mould-turned-out-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/mould-turned-out-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/mould-turned-out-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="Hands turning a white mould over on the floor to release the shaped piece, smudges of ash round it." loading="lazy" decoding="async"></div><figcaption><p class="cap">The mould turned upside down to release the shaped dough.</p><p class="credit" data-credit="mould-turned-out"></p></figcaption></figure><figure class="plate mv-ph"><div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/raakh-brushed-off-with-koochi-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/raakh-brushed-off-with-koochi-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/raakh-brushed-off-with-koochi-960.jpg 800w" sizes="(min-width: 768px) 260px, 70vw" width="800" height="533" alt="Hands brushing dried ash out of a white cup with a small broom of grass stalks bound with string." loading="lazy" decoding="async"></div><figcaption><p class="cap">Dried <i>raakh</i> brushed out with a <i>koochi</i>, a small broom.</p><p class="credit" data-credit="raakh-brushed-off-with-koochi"></p></figcaption></figure></div><p><span class="lk">Brush</span>Tipped out and brushed clean, stage 4 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>.</p></div>
+<div class="mvp" data-mv="6"><p><span class="lk">Fill</span>The pits filled with slurry, the edges rubbed and the piece sanded, stage 6 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>.</p></div>
 </div>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
@@ -531,19 +551,13 @@
 </figure>
 </div>
 
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="1f90e13e">By wetting the edges, even dry pieces can be joined, and wetting the attachment area to leather hard prevents cracking between the parts.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
 
 <div class="spread">
 <figure class="kv-fig wide" id="fig-vase-parts" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-vase-parts.js" data-facts="84a05e0e 06e99db1 1f90e13e 3ea8378f 20f22ef7" aria-labelledby="fig-vase-parts-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-vase-parts-t">The round belly is two moulded halves, between a turned neck and a turned base</h3>
-<p class="chart-dek"><span class="s" data-src="84a05e0e">All four parts are joined together with dough, and the surface is smoothed over.</span></p>
+<p class="chart-dek"><span class="s" data-src="3ea8378f">At one workshop the foot is thrown directly onto the dried, upturned form on a potter’s wheel instead of being made in a plaster mould.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="vp-stage" data-view="apart" data-way="base">
@@ -592,12 +606,6 @@
 </figure>
 </div>
 
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="b4c65821">Artisans once made their own long-lasting brushes from the hair of the squirrel’s tail, but now, with a ban on the material, they buy brushes from the market.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
 
 <div class="spread">
 <figure class="kv-fig wide" id="fig-wheel-circle" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-wheel-circle.js" data-facts="f2426841 5f9e5900 ab3382a7 9ad56bb8" aria-labelledby="fig-wheel-circle-t">
@@ -647,54 +655,84 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-tools" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-tools.js" data-facts="3170e2fc 556a8591 3fe08915 b4c65821 4424190d ae7df742 f2426841 18d4aa26 84a05e0e a069a372 edfe5ed5" aria-labelledby="fig-tools-t">
+<figure class="kv-fig wide" id="fig-tools" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-tools.js" data-facts="3170e2fc 556a8591 3fe08915 b4c65821 4424190d ae7df742 f2426841 18d4aa26 84a05e0e a069a372 edfe5ed5 5f9e5900" aria-labelledby="fig-tools-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-tools-t">Eight tools the sources name, each on its peg</h3>
+<h3 class="chart-title" id="fig-tools-t">Four tools from a workshop, pinned as specimens, each with the work it does</h3>
 <p class="chart-dek"><span class="s" data-src="556a8591">The small broom, <i>koochi</i>, used to brush off the dust left by sanding, is made of husk.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 372" data-fit role="img" aria-labelledby="fig-tools-st fig-tools-sd"><title id="fig-tools-st">A pegboard of named tools</title><desc id="fig-tools-sd">Eight tags hang from pegs, two across. Regmaal, sandpaper. Patti, an iron blade. Koochi, a small broom of husk. Chaak, the potter’s wheel. Brushes, once made from squirrel tails and now bought. Grinding stone, from river beds. Moulds, of plaster of Paris. Bhatti, the kiln. Each tag carries only its name and what the sources say of it; no tool is drawn.</desc>
-<defs><pattern id="fig-tools-holes" width="16" height="16" patternUnits="userSpaceOnUse"><circle class="hp-d" cx="8" cy="8" r="1.3"/></pattern></defs>
-<rect class="board" x="4" y="4" width="320" height="364" rx="3"/>
-<rect class="holes" x="8" y="8" width="312" height="356"/>
-<g class="tag on-finish"><circle class="peg" cx="88" cy="24" r="3"/><path class="string" d="M88 24 L60 44 M88 24 L116 44"/><rect x="14" y="44" width="148" height="66" rx="4"/><circle cx="88" cy="54" r="3.5"/><text class="lab name" x="26" y="76">regmaal</text><text class="lab" x="26" y="92">sandpaper</text></g>
-<g class="tag"><circle class="peg" cx="240" cy="24" r="3"/><path class="string" d="M240 24 L212 44 M240 24 L268 44"/><rect x="166" y="44" width="148" height="66" rx="4"/><circle cx="240" cy="54" r="3.5"/><text class="lab name" x="178" y="76">patti</text><text class="lab" x="178" y="92">iron blade</text></g>
-<g class="tag on-shape on-finish"><circle class="peg" cx="88" cy="114" r="3"/><path class="string" d="M88 114 L60 134 M88 114 L116 134"/><rect x="14" y="134" width="148" height="66" rx="4"/><circle cx="88" cy="144" r="3.5"/><text class="lab name" x="26" y="166">koochi</text><text class="lab" x="26" y="182">small broom of husk</text></g>
-<g class="tag on-shape on-paint"><circle class="peg" cx="240" cy="114" r="3"/><path class="string" d="M240 114 L212 134 M240 114 L268 134"/><rect x="166" y="134" width="148" height="66" rx="4"/><circle cx="240" cy="144" r="3.5"/><text class="lab name" x="178" y="166">chaak</text><text class="lab" x="178" y="182">potter’s wheel</text></g>
-<g class="tag on-paint"><circle class="peg" cx="88" cy="204" r="3"/><path class="string" d="M88 204 L60 224 M88 204 L116 224"/><rect x="14" y="224" width="148" height="66" rx="4"/><circle cx="88" cy="234" r="3.5"/><text class="lab name" x="26" y="250">brushes</text><text class="lab" x="26" y="266">once squirrel tail,</text><text class="lab" x="26" y="282">now bought</text></g>
-<g class="tag"><circle class="peg" cx="240" cy="204" r="3"/><path class="string" d="M240 204 L212 224 M240 204 L268 224"/><rect x="166" y="224" width="148" height="66" rx="4"/><circle cx="240" cy="234" r="3.5"/><text class="lab name" x="178" y="256">grinding stone</text><text class="lab" x="178" y="272">from river beds</text></g>
-<g class="tag on-shape"><circle class="peg" cx="88" cy="294" r="3"/><path class="string" d="M88 294 L60 310 M88 294 L116 310"/><rect x="14" y="310" width="148" height="54" rx="4"/><circle cx="88" cy="319" r="3.5"/><text class="lab name" x="26" y="338">moulds</text><text class="lab" x="26" y="354">plaster of Paris</text></g>
-<g class="tag on-fire"><circle class="peg" cx="240" cy="294" r="3"/><path class="string" d="M240 294 L212 310 M240 294 L268 310"/><rect x="166" y="310" width="148" height="54" rx="4"/><circle cx="240" cy="319" r="3.5"/><text class="lab name" x="178" y="338">bhatti</text><text class="lab" x="178" y="354">the kiln, a dome</text></g>
-</svg>
+<ol class="tl-board">
+<li class="tl-spec" data-stage="finish">
+<div class="tl-ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-960.jpg 518w" sizes="(min-width: 768px) 150px, 96px" width="518" height="1272" alt="A strip of sandpaper photographed on an A3 grid." loading="lazy" decoding="async"></div>
+<div class="tl-lab">
+<p class="tl-k">Field photograph, on an A3 grid</p>
+<h4 class="tl-n"><i>Regmaal</i>, sandpaper</h4>
+<p class="tl-rec">A strip of sandpaper.</p>
+<p class="tl-does"><span class="lk">Does</span>Rubs the dried piece even once its edges are rubbed on stone, stage 6 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>. Its dust is brushed off with the <i>koochi</i>.</p>
+
+<p class="credit" data-credit="field-tool-sandpaper-b817a8cd64f4"></p>
+</div>
+</li>
+<li class="tl-spec" data-stage="paint">
+<div class="tl-ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-960.jpg 518w" sizes="(min-width: 768px) 150px, 96px" width="518" height="1848" alt="Three fine brushes for detail work, one with a red wooden handle and two with clear barrels, photographed on an A3 grid." loading="lazy" decoding="async"></div>
+<div class="tl-lab">
+<p class="tl-k">Field photograph, on an A3 grid</p>
+<h4 class="tl-n">Fine brushes</h4>
+<p class="tl-rec">Three, for detail work, as the field record names them.</p>
+<p class="tl-does"><span class="lk">Does</span>Draw the outlines of the design, stage 8 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>, and the rings of <a class="kv-figref inline" href="#fig-wheel-circle" data-fig-ref></a>.</p>
+<p class="tl-said"><span class="s" data-src="b4c65821">Artisans once made their own long-lasting brushes from the hair of the squirrel’s tail, but now, with a ban on the material, they buy brushes from the market.</span></p>
+<p class="credit" data-credit="field-tool-fine-brushes-f2d9fd8299b8"></p>
+</div>
+</li>
+<li class="tl-spec" data-stage="paint">
+<div class="tl-ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-960.jpg 519w" sizes="(min-width: 768px) 150px, 96px" width="519" height="1728" alt="Two paint brushes, with green and red handles, photographed on an A3 grid." loading="lazy" decoding="async"></div>
+<div class="tl-lab">
+<p class="tl-k">Field photograph, on an A3 grid</p>
+<h4 class="tl-n">Paint brushes</h4>
+<p class="tl-rec">Two, as the field record names them.</p>
+<p class="tl-does"><span class="lk">Does</span>Fill the outlined design with the other oxides, stage 8 of <a class="kv-figref inline" href="#fig-making-stages" data-fig-ref></a>.</p>
+
+<p class="credit" data-credit="field-tool-paint-brushes-1ca6dc87976b"></p>
+</div>
+</li>
+<li class="tl-spec" data-stage="shape">
+<div class="tl-ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-960.jpg 518w" sizes="(min-width: 768px) 150px, 96px" width="518" height="1560" alt="A scraper knife with an orange handle, photographed on an A3 grid." loading="lazy" decoding="async"></div>
+<div class="tl-lab">
+<p class="tl-k">Field photograph, on an A3 grid</p>
+<h4 class="tl-n">Scraper knife</h4>
+<p class="tl-rec">An orange-handled knife, as the field record names it. The workshop’s list above names a <i>patti</i>, an iron blade; the record does not say this is one.</p>
+
+
+<p class="credit" data-credit="field-tool-scraper-knife-8095e07e4ffa"></p>
+</div>
+</li>
+</ol>
+<div class="tl-more"><p class="tl-mh">Named by the sources and pictured at work elsewhere on the page</p>
+<ul><li data-stage="shape finish"><i>Koochi</i>, a broom of husk: <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></li><li data-stage="shape">Plaster of Paris moulds: <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></li><li data-stage="shape paint"><i>Chaak</i>, the potter’s wheel: <a class="kv-figref inline" href="#fig-wheel-circle" data-fig-ref></a></li><li data-stage="fire"><i>Bhatti</i>, the kiln: <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a></li><li data-stage="shape">Grinding stones, from river beds: <a href="#dough">The dough</a></li></ul></div>
 </div>
 <div class="fig-foot">
 <div class="fig-key" role="toolbar" aria-label="Light the tools of one stage">
-<button type="button" aria-pressed="false" data-part="shape" data-name="Shaping: moulds, the broom and the wheel">Shaping</button>
+<button type="button" aria-pressed="false" data-part="shape" data-name="Shaping: the knife, the moulds, the broom, the wheel and the grinding stones">Shaping</button>
 <button type="button" aria-pressed="false" data-part="finish" data-name="Finishing: sandpaper and the broom">Finishing</button>
-<button type="button" aria-pressed="false" data-part="paint" data-name="Painting: brushes and the wheel">Painting</button>
+<button type="button" aria-pressed="false" data-part="paint" data-name="Painting: the fine brushes, the paint brushes and the wheel">Painting</button>
 <button type="button" aria-pressed="false" data-part="fire" data-name="Firing: the kiln">Firing</button>
 </div>
+<p class="fig-cap">Photographed by the field team, 15 September 2026, each crop kept to its tool. The sandpaper matches the workshop’s word <i>regmaal</i>; the other three are named as their records name them.</p>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 8 tools</summary><div class="fig-scroll" role="region" aria-label="The tools, as a table" tabindex="0"><table><caption>The tools and what the sources say of them</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it is</th><th scope="col">Used for</th></tr></thead><tbody><tr><th scope="row"><i>Regmaal</i></th><td>Sandpaper</td><td>Making the surface even</td></tr><tr><th scope="row"><i>Patti</i></th><td>Iron blade</td><td>Not stated</td></tr><tr><th scope="row"><i>Koochi</i></th><td>A small broom of husk</td><td>Brushing off ash and sanding dust</td></tr><tr><th scope="row"><i>Chaak</i></th><td>Potter’s wheel</td><td>Turning necks and bases; painting rings on round pieces</td></tr><tr><th scope="row">Brushes</th><td>Once of squirrel tail, now bought</td><td>Outlines in cobalt oxide</td></tr><tr><th scope="row">Grinding stone</th><td>Found on river beds</td><td>Grinding <i>multani mitti</i>, <i>saaji</i>, <i>katira gond</i> and glass</td></tr><tr><th scope="row">Moulds</th><td>Plaster of Paris</td><td>Shaping the dough</td></tr><tr><th scope="row"><i>Bhatti</i></th><td>The kiln, a dome</td><td>Firing</td></tr></tbody></table></div></details>
+<details class="fig-table"><summary>All 9 tools</summary><div class="fig-scroll" role="region" aria-label="The tools, as a table" tabindex="0"><table><caption>The tools and what the sources say of them</caption><thead><tr><th scope="col">Tool</th><th scope="col">What it is</th><th scope="col">Used for</th></tr></thead><tbody><tr><th scope="row"><i>Regmaal</i></th><td>Sandpaper, photographed</td><td>Making the surface even</td></tr><tr><th scope="row">Fine brushes</th><td>Photographed; once of squirrel tail, now bought</td><td>Outlines in cobalt oxide</td></tr><tr><th scope="row">Paint brushes</th><td>Photographed</td><td>Filling the design with oxides</td></tr><tr><th scope="row">Scraper knife</th><td>Photographed, named by its record</td><td>Its record gives no use</td></tr><tr><th scope="row"><i>Patti</i></th><td>Iron blade, named by one workshop</td><td>Its source gives no use</td></tr><tr><th scope="row"><i>Koochi</i></th><td>A small broom of husk</td><td>Brushing off ash and sanding dust</td></tr><tr><th scope="row"><i>Chaak</i></th><td>Potter’s wheel</td><td>Turning necks and bases; painting rings on round pieces</td></tr><tr><th scope="row">Grinding stone</th><td>Found on river beds</td><td>Grinding <i>multani mitti</i>, <i>saaji</i>, <i>katira gond</i> and glass</td></tr><tr><th scope="row">Moulds</th><td>Plaster of Paris</td><td>Shaping the dough</td></tr><tr><th scope="row"><i>Bhatti</i></th><td>The kiln, a dome</td><td>Firing</td></tr></tbody></table></div></details>
 </div>
 </figure>
 </div>
 
-<div class="spread">
-<figure class="plate wide" id="pic-workshop-tools">
-<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-sandpaper-b817a8cd64f4-960.jpg 518w" sizes="(min-width: 768px) 125px, 22vw" width="518" height="1272" alt="A strip of sandpaper photographed on an A3 grid." loading="lazy" decoding="async"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-fine-brushes-f2d9fd8299b8-960.jpg 518w" sizes="(min-width: 768px) 125px, 22vw" width="518" height="1848" alt="Three fine brushes for detail work, one with a red wooden handle and two with clear barrels, photographed on an A3 grid." loading="lazy" decoding="async"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-paint-brushes-1ca6dc87976b-960.jpg 519w" sizes="(min-width: 768px) 125px, 22vw" width="519" height="1728" alt="Two paint brushes, with green and red handles, photographed on an A3 grid." loading="lazy" decoding="async"><img src="/monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/field-tool-scraper-knife-8095e07e4ffa-960.jpg 518w" sizes="(min-width: 768px) 125px, 22vw" width="518" height="1560" alt="A scraper knife with an orange handle, photographed on an A3 grid." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Four tools photographed on an A3 grid by the field team, 15 September 2026: a strip of sandpaper, three fine brushes for detail work, two paint brushes and a scraper knife.</p><p class="credit" data-credit="field-tool-sandpaper-b817a8cd64f4"></p><p class="credit" data-credit="field-tool-fine-brushes-f2d9fd8299b8"></p><p class="credit" data-credit="field-tool-paint-brushes-1ca6dc87976b"></p><p class="credit" data-credit="field-tool-scraper-knife-8095e07e4ffa"></p></figcaption>
-</figure>
-</div>
 
 <div class="spread">
 <figure class="kv-fig wide" id="fig-fifteen-days" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-fifteen-days.js" data-facts="8a9d86ab 36090219 a069a372 d4d26f09 6dbbd10d 3570113e" aria-labelledby="fig-fifteen-days-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-fifteen-days-t">Fifteen days for one plate or a hundred: much of it is waiting</h3>
-<p class="chart-dek"><span class="s" data-src="36090219 a069a372 3570113e">The dough rests 2 to 3 days, the moulded piece dries 1 to 2 days, and the kiln cools 2 to 3 days.</span></p>
+<p class="chart-dek"><span class="s" data-src="8a9d86ab">A Kot Jewar artisan family told The Federal that a piece of blue pottery takes around 15 days to complete, whether a single plate or a batch of one hundred.</span></p>
 </figcaption>
 <div class="fig-body">
 <svg viewBox="0 0 328 250" data-fit role="img" data-show="all" aria-labelledby="fig-fifteen-days-st fig-fifteen-days-sd"><title id="fig-fifteen-days-st">Two rows of fifteen days, one plate and a hundred, filled alike</title><desc id="fig-fifteen-days-sd">Both rows run the same fifteen days. Day 1, the materials mixed and left overnight. Days 2 to 4, kneaded and resting, the fourth day only in the longer reading. Days 5 and 6, drying in the mould, the sixth only in the longer reading. Days 7 to 11, hatched: the sources do not say how long the joining, finishing, white coat, painting and glaze take. Day 12, the firing, 4 to 8 hours by the sources. Days 13 to 15, cooling, the fifteenth only in the longer reading. The days are placed in the order of the work; the sources give how long each stage takes, not on which day it falls.</desc>

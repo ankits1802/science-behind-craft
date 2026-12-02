@@ -18,6 +18,10 @@
 #fig-dome-kiln .dk-stage { position: relative; max-width: 460px; margin-inline: auto; }
 #fig-dome-kiln .dk-stage svg { display: block; width: 100%; }
 #fig-dome-kiln .wall { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#fig-dome-kiln .fig-legend .k-slab { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1; }
+#fire .fire-plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); align-items: start; }
+#fire .fire-plates .cap { font-size: var(--text-ui); line-height: 1.45; }
+@media (min-width: 768px) { #fire .fire-plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #fig-dome-kiln .slab { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1; vector-effect: non-scaling-stroke; }
 #fig-dome-kiln .gnd { fill: none; stroke: var(--ink-2); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
 #fig-dome-kiln .box { fill: none; stroke: var(--ink-1); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
@@ -81,6 +85,7 @@
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-quartz-step .strain { transition: opacity var(--dur-panel) var(--ease-out); } }
 #fig-quartz-step .axis { stroke: var(--chart-axis-line); stroke-width: 1; fill: none; vector-effect: non-scaling-stroke; }
 #fig-quartz-step .zone { fill: var(--chart-band); }
+#fig-quartz-step .ref870, #fig-quartz-step .fig-legend .k-870 { stroke: var(--ink-1); stroke-width: 1.5; stroke-dasharray: 1 3; stroke-linecap: round; fill: none; vector-effect: non-scaling-stroke; }
 #fig-quartz-step .ref { stroke: var(--chart-reference); stroke-width: 1.5; stroke-dasharray: 3 4; fill: none; vector-effect: non-scaling-stroke; }
 #fig-quartz-step .hd { stroke: var(--chart-differ); stroke-width: 1.2; }
 #fig-quartz-step .now { fill: var(--ink-1); }
@@ -138,7 +143,12 @@
 <h2 class="t-h2" id="fire-h">One firing, a dome of fire, and three days to cool</h2>
 <p class="t-lede"><span class="s" data-src="4a9e1f93">Hendley’s Jeypore Museum handbook says the glazed ware goes to the kiln when dry, and only one baking is required.</span> <span class="s" data-src="c1a4d501">The kiln is left to cool for about three days, avoiding rapid temperature changes that easily crack the ware.</span></p>
 </div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+<aside class="margin note keep" aria-label="Sources and a picture for this passage"><ul data-notes></ul>
+<figure class="plate" id="pic-bhatti-kiln-being-loaded">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bhatti-kiln-being-loaded-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bhatti-kiln-being-loaded-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bhatti-kiln-being-loaded-960.jpg 800w" sizes="(min-width: 1200px) 240px, (min-width: 640px) 320px, 100vw" width="800" height="533" alt="A large domed kiln of plastered clay in a yard, two men working at the opening on its top, firewood heaped behind." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A traditional <i>bhatti</i>, the kiln that fires the pieces, with two men at its top.</p><p class="credit" data-credit="bhatti-kiln-being-loaded"></p></figcaption>
+</figure>
+</aside>
 </div>
 
 <div class="spread">
@@ -276,12 +286,29 @@
 </div>
 <div class="kv-actions"><button class="kv-btn sm" type="button" data-empty>Empty the kiln</button><button class="kv-btn sm" type="button" aria-pressed="true" data-lid-toggle>Close the top</button><button class="kv-btn sm" type="button" data-fire>Fire</button></div>
 </div>
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-heat" d="M1 6 H21"/></svg>Heat, rising through the open centre</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="k-ring" cx="11" cy="6" r="4.5"/></svg>Pieces touching: they may turn black</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-blk" x="1" y="1" width="20" height="10"/></svg>Blackened, in the still below the kiln</li></ul>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-heat" d="M1 6 H21"/></svg>Heat, rising through the open centre</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="k-ring" cx="11" cy="6" r="4.5"/></svg>Pieces touching: they may turn black</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-blk" x="1" y="1" width="20" height="10"/></svg>Blackened, in the still below the kiln</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-slab" x="1" y="4" width="20" height="4"/></svg>Slab: a drawing convention. One artisan says each piece stands on a slab; no source says how the slabs are set in the dome, so their places are drawn, not sourced</li></ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 10 pieces</summary><div class="fig-scroll" role="region" aria-label="The load at rest, as a table" tabindex="0"><table><caption>The kiln as loaded at rest</caption><thead><tr><th scope="col">Place</th><th scope="col">Pieces</th><th scope="col">Touching</th></tr></thead><tbody><tr><th scope="row">Floor, left of the centre</th><td>Vase, bowl</td><td>No</td></tr><tr><th scope="row">Floor, right of the centre</th><td>Plate, cup</td><td>No</td></tr><tr><th scope="row">Lower slab, left</th><td>Cup, cup</td><td>No</td></tr><tr><th scope="row">Lower slab, right</th><td>Bowl, tile</td><td>No</td></tr><tr><th scope="row">Upper slab, left</th><td>Vase</td><td>No</td></tr><tr><th scope="row">Upper slab, right</th><td>Cup</td><td>No</td></tr><tr><th scope="row">The centre</th><td>Left open</td><td></td></tr></tbody></table></div></details>
 </div>
 </figure>
+</div>
+
+<div class="spread">
+<div class="wide fire-plates">
+<figure class="plate" id="pic-pieces-between-patiya">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/pieces-between-patiya-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/pieces-between-patiya-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/pieces-between-patiya-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 50vw" width="800" height="533" alt="Two white cylindrical pieces on a white plate, a second plate resting above them on terracotta stands." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Pieces set between two <i>patiya</i>, cement plates, for the kiln.</p><p class="credit" data-credit="pieces-between-patiya"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-pieces-stacked-in-kiln">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/pieces-stacked-in-kiln-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/pieces-stacked-in-kiln-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/pieces-stacked-in-kiln-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 50vw" width="800" height="533" alt="Looking down into the kiln: dozens of white cylindrical pieces stacked in tiers, terracotta stands among them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Pieces stacked inside the kiln.</p><p class="credit" data-credit="pieces-stacked-in-kiln"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-kiln-closed-with-plates">
+<div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/kiln-closed-with-plates-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/kiln-closed-with-plates-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/kiln-closed-with-plates-960.jpg 800w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 50vw" width="800" height="533" alt="Broad pale plates laid over the white pieces stacked inside the dome of the kiln." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The kiln closed with cement and terracotta plates.</p><p class="credit" data-credit="kiln-closed-with-plates"></p></figcaption>
+</figure>
+</div>
 </div>
 
 <div class="spread">
@@ -355,20 +382,20 @@
 
 <div class="spread">
 <div class="main prose">
-<p><span class="s" data-src="a3012896">The fired body keeps most of its quartz: 80 per cent of it, by the statement of case, which is what holds the vessel’s form.</span> <span class="s" data-src="984c0242">At ambient pressure, alpha quartz changes abruptly to beta quartz at 573 °C.</span> <span class="s" data-src="3f5a6fab">The change comes with a linear expansion of 0.45%, and cooling too quickly through it can crack ceramic ware, a fault called dunting.</span></p>
+<p><span class="s" data-src="a3012896">The fired body keeps most of its quartz: 80 per cent of it, by the statement of case, which is what holds the vessel’s form.</span> <span class="s" data-src="984c0242">At ambient pressure, alpha quartz changes abruptly to beta quartz at 573 °C.</span> <span class="s" data-src="3f5a6fab">The change comes with a linear expansion of 0.45%, and cooling too quickly through it can crack ceramic ware, a fault called dunting.</span> <span class="s" data-src="b92be4ee">Quartz ceases to be stable at 870 °C but, without fluxes, does not change until a much higher temperature, when it converts to cristobalite or tridymite.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-quartz-step" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-quartz-step.js" data-facts="984c0242 7a6778e6 3f5a6fab 8f17c0cc a3012896 c1a4d501 f4cf5943 6dbbd10d" aria-labelledby="fig-quartz-step-t">
+<figure class="kv-fig wide" id="fig-quartz-step" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-quartz-step.js" data-facts="984c0242 7a6778e6 3f5a6fab 8f17c0cc b92be4ee a3012896 c1a4d501 f4cf5943 6dbbd10d" aria-labelledby="fig-quartz-step-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-quartz-step-t">At 573 °C every quartz grain in the body jumps in size, and jumps back on the way down</h3>
 <p class="chart-dek"><span class="s" data-src="7a6778e6">Quartz particles have a different thermal expansion and contraction from the brittle body around them, and their sudden volume change at 573 °C strains it.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 380" data-fit role="img" data-phase="alpha" aria-labelledby="fig-quartz-step-st fig-quartz-step-sd"><title id="fig-quartz-step-st">Quartz grains in the body, a temperature ruler, and two cooled walls</title><desc id="fig-quartz-step-sd">Above, seven quartz grains in a glassy body, each drawn solid at its size below 573 °C, alpha quartz, with a dashed outline at its size above 573 °C, beta quartz; the step, a linear expansion of 0.45%, is drawn 30 times larger so that it shows. Moving the temperature past 573 °C swaps the solid and dashed outlines and marks the strain at the grain edges. In the middle, a ruler from 0 to 1000 °C with the 500 to 600 °C zone shaded, a dashed line at 573 °C, and the reported firing peaks, 750 to 1000 °C, hatched. Below, two pieces of wall: one cooled slowly, whole; one cooled too fast through 573 °C, cracked, a dunt.</desc>
+<svg viewBox="0 0 328 380" data-fit role="img" data-phase="alpha" aria-labelledby="fig-quartz-step-st fig-quartz-step-sd"><title id="fig-quartz-step-st">Quartz grains in the body, a temperature ruler, and two cooled walls</title><desc id="fig-quartz-step-sd">Above, seven quartz grains in a glassy body, each drawn solid at its size below 573 °C, alpha quartz, with a dashed outline at its size above 573 °C, beta quartz; the step, a linear expansion of 0.45%, is drawn 30 times larger so that it shows. Moving the temperature past 573 °C swaps the solid and dashed outlines and marks the strain at the grain edges. In the middle, a ruler from 0 to 1000 °C with the 500 to 600 °C zone shaded, a dashed line at 573 °C, a dotted line at 870 °C, where quartz ceases to be stable though without fluxes it does not yet change, and the reported firing peaks, 750 to 1000 °C, hatched. Below, two pieces of wall: one cooled slowly, whole; one cooled too fast through 573 °C, cracked, a dunt.</desc>
 <defs>
 <pattern id="fig-quartz-step-glass" width="7" height="7" patternUnits="userSpaceOnUse"><circle class="gd" cx="2" cy="2" r="0.6"/><circle class="gd" cx="5.5" cy="5" r="0.5"/></pattern>
 <pattern id="fig-quartz-step-grain" width="8" height="8" patternUnits="userSpaceOnUse"><circle class="gd" cx="2" cy="3" r="1"/><circle class="gd" cx="6" cy="6.5" r="0.8"/></pattern>
@@ -390,7 +417,7 @@
 <rect class="zone" x="164" y="230" width="28" height="14"/>
 <rect x="234" y="232" width="70" height="8" fill="url(#fig-quartz-step-differ)"/>
 <path class="axis" d="M24 240 H304 M24 240 V245 M164 240 V245 M304 240 V245"/>
-<path class="ref" d="M184.4 226 V250"/>
+<path class="ref" d="M184.4 226 V250"/><path class="ref870" d="M267.6 216 V250"/><text class="lab" x="267.6" y="210" text-anchor="middle">870 °C</text>
 <g data-now transform="translate(31 0)"><path class="now" d="M0 247 L5 255 L-5 255 Z"/></g>
 <text class="ax" x="24" y="270">0</text><text class="ax" x="164" y="270" text-anchor="middle">500</text><text class="ax" x="304" y="270" text-anchor="end">1000 °C</text>
 <text class="lab strong" x="16" y="298">slow cool</text>
@@ -406,10 +433,10 @@
 </div>
 <div class="fig-foot">
 <div class="qs-ctl"><label for="fig-quartz-step-temp">Kiln temperature</label><input id="fig-quartz-step-temp" type="range" min="25" max="1000" step="1" value="25"><span data-out>25 °C</span></div>
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-al" x="1" y="1" width="20" height="10"/></svg>Quartz grain, its size now</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-be" x="1" y="1" width="20" height="10"/></svg>Its size in the other form</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-strain" d="M2 6 H20"/></svg>Strain at the grain’s edge</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-zone" x="1" y="1" width="20" height="10"/></svg>The 500 to 600 °C zone</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-hd" x="1" y="1" width="20" height="10"/></svg>Sources differ: firing peaks</li></ul>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-al" x="1" y="1" width="20" height="10"/></svg>Quartz grain, its size now</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-be" x="1" y="1" width="20" height="10"/></svg>Its size in the other form</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-strain" d="M2 6 H20"/></svg>Strain at the grain’s edge</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-zone" x="1" y="1" width="20" height="10"/></svg>The 500 to 600 °C zone</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="k-870" d="M11 1 V11"/></svg>870 °C: quartz no longer stable, unchanged without fluxes</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="k-hd" x="1" y="1" width="20" height="10"/></svg>Sources differ: firing peaks</li></ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 6 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>The quartz step and the fire</caption><thead><tr><th scope="col">Value</th><th scope="col">Reading</th></tr></thead><tbody><tr><th scope="row">Alpha to beta quartz, at ambient pressure</th><td>573 °C</td></tr><tr><th scope="row">The inversion zone</th><td>500 to 600 °C</td></tr><tr><th scope="row">Linear expansion at the step</th><td>0.45%</td></tr><tr><th scope="row">Quartz left in the body after firing</th><td>80 per cent</td></tr><tr><th scope="row">Reported firing peaks</th><td>750 to 1000 °C</td></tr><tr><th scope="row">Cooling in the kiln</th><td>About three days</td></tr></tbody></table></div></details>
+<details class="fig-table"><summary>All 7 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>The quartz step and the fire</caption><thead><tr><th scope="col">Value</th><th scope="col">Reading</th></tr></thead><tbody><tr><th scope="row">Alpha to beta quartz, at ambient pressure</th><td>573 °C</td></tr><tr><th scope="row">The inversion zone</th><td>500 to 600 °C</td></tr><tr><th scope="row">Linear expansion at the step</th><td>0.45%</td></tr><tr><th scope="row">Quartz ceases to be stable</th><td>870 °C; without fluxes it changes only far higher</td></tr><tr><th scope="row">Quartz left in the body after firing</th><td>80 per cent</td></tr><tr><th scope="row">Reported firing peaks</th><td>750 to 1000 °C</td></tr><tr><th scope="row">Cooling in the kiln</th><td>About three days</td></tr></tbody></table></div></details>
 </div>
 </figure>
 </div>
@@ -417,27 +444,26 @@
 <div class="spread">
 <div class="main prose">
 <p><span class="s" data-src="8f17c0cc">A dunting crack comes from stresses as parts of a piece change temperature, and so dimensions, at different rates; around the quartz inversion one area can change volume while another does not.</span> <span class="s" data-src="7d61c66c">To avoid dunting and other thermal shock faults from the quartz inversion, cooling rates not exceeding 50 °C an hour have been recommended.</span> <span class="s" data-src="594c97c9">Potters avoid sudden draughts and fast cooling in this range.</span></p>
-<p><span class="s inf" data-src="a3012896 984c0242 f4cf5943 6dbbd10d c1a4d501">Every reported peak lies above 573 °C, so a body that keeps 80 per cent of its quartz passes the step twice in each firing, and the three-day cool takes it down through the step slowly.</span> <span class="inf-tag">Inferred</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
 <div class="main prose">
-<p><span class="s" data-src="431721a6">In water smoking, the last mechanical water leaves the body, and firings are typically taken to the boiling point or somewhat beyond and held until all the water is removed.</span></p>
+<p><span class="s" data-src="aad73272">A piece that looks and feels dry can still hold plenty of water, and all of that water expands a thousand times when it turns to steam in the kiln.</span> <span class="s" data-src="431721a6">In water smoking, the last mechanical water leaves the body, and firings are typically taken to the boiling point or somewhat beyond and held until all the water is removed.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-slow-start" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-slow-start.js" data-facts="f90a3953 d4d26f09 431721a6" aria-labelledby="fig-slow-start-t">
+<figure class="kv-fig wide" id="fig-slow-start" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-slow-start.js" data-facts="f90a3953 aad73272 d4d26f09 431721a6" aria-labelledby="fig-slow-start-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-slow-start-t">Heat too fast, and water in the pores becomes steam with nowhere to go</h3>
 <p class="chart-dek"><span class="s" data-src="f90a3953">Water turning to steam faster than it can escape through the pores builds pressure.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 230" data-fit role="img" aria-labelledby="fig-slow-start-st fig-slow-start-sd"><title id="fig-slow-start-st">One pore, heated slowly and heated fast</title><desc id="fig-slow-start-sd">Two magnified pieces of a wall, each with a pore holding water and a path to the surface. On the left, heated slowly, the vapour leaves by the path and the gauge reads low. On the right, heated fast, the pore is crowded with steam, the gauge reads high, and a flake of the surface has blown off. The gauges carry no numbers; the sources give none.</desc>
+<svg viewBox="0 0 328 246" data-fit role="img" aria-labelledby="fig-slow-start-st fig-slow-start-sd"><title id="fig-slow-start-st">One pore, heated slowly and heated fast</title><desc id="fig-slow-start-sd">Two magnified pieces of a wall, each with a pore holding water and a path to the surface. On the left, heated slowly, the vapour leaves by the path and the gauge reads low. On the right, heated fast, the pore is crowded with steam, the gauge reads high, and a flake of the surface has blown off. The gauges carry no numbers; the sources give none. Under the right-hand piece: its water expanded a thousand times as steam.</desc>
 <defs>
 <pattern id="fig-slow-start-grains" width="12" height="12" patternUnits="userSpaceOnUse"><rect class="gb" width="12" height="12"/><path class="gp" d="M1 2 L6 1 L10 3 L9 8 L4 10 L1 7 Z"/></pattern>
 <marker id="fig-slow-start-ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path class="arh" d="M0 0 L8 4 L0 8 Z"/></marker>
@@ -461,26 +487,21 @@
 <path class="ln" d="M226 118 L214 104 M262 118 L276 106"/>
 <g class="move"><path class="flake" d="M220 30 L262 22 L264 32 L226 40 Z"/></g>
 <path class="ln" d="M288 30 A12 12 0 0 1 312 30"/><path class="ln" d="M300 30 L308.7 25"/>
-<text class="lab" x="168" y="202">pressure builds:</text>
-<text class="lab" x="168" y="218">explosive steam</text>
+<text class="lab" x="168" y="202">pressure builds: steam,</text>
+<text class="lab" x="168" y="218">its water expanded</text>
+<text class="lab" x="168" y="234">a thousand times</text>
 </svg>
 </div>
 <div class="fig-foot">
 <div class="kv-actions"><button class="kv-btn sm" type="button" data-heat>Heat both</button></div>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>Both pores</summary><div class="fig-scroll" role="region" aria-label="The two pores, as a table" tabindex="0"><table><caption>Slow and fast heating</caption><thead><tr><th scope="col">Heating</th><th scope="col">Water in the pores</th><th scope="col">What follows</th></tr></thead><tbody><tr><th scope="row">Slow, gradual</th><td>Leaves as vapour through the pores</td><td>The piece stays whole</td></tr><tr><th scope="row">Fast</th><td>Turns to steam faster than it can escape</td><td>Pressure builds; explosive steam</td></tr></tbody></table></div></details>
-<p class="note-then"><span class="s inf" data-src="f90a3953 d4d26f09">The steam account is about clay bodies in general; the Jaipur source gives cracking as the reason the firing is kept gradual, and does not name steam.</span> <span class="inf-tag">Inferred link</span></p>
+<details class="fig-table"><summary>Both pores</summary><div class="fig-scroll" role="region" aria-label="The two pores, as a table" tabindex="0"><table><caption>Slow and fast heating</caption><thead><tr><th scope="col">Heating</th><th scope="col">Water in the pores</th><th scope="col">What follows</th></tr></thead><tbody><tr><th scope="row">Slow, gradual</th><td>Leaves as vapour through the pores</td><td>The piece stays whole</td></tr><tr><th scope="row">Fast</th><td>Turns to steam faster than it can escape, expanding a thousand times</td><td>Pressure builds; explosive steam</td></tr><tr><th scope="row">Before either</th><td>A piece that looks and feels dry can still hold plenty of water</td><td>All of it must leave</td></tr></tbody></table></div></details>
+<p class="note-then">These accounts are of ceramic bodies in general. The Jaipur source gives cracking as the reason its firing is kept gradual, in <a class="kv-figref inline" href="#fig-firing-clock" data-fig-ref></a>, and does not name steam.</p>
 </div>
 </figure>
 </div>
 
-<div class="spread">
-<div class="main prose">
-<p><span class="s" data-src="d97aef30">Once made, blue pottery items cannot be reworked, and the smallest mistake could lead a piece to crack up or turn black.</span> <span class="s" data-src="9c0b0a89">Pieces that crack or whose colours do not emerge properly after firing are discarded, creating a lot of waste that is completely non-recyclable.</span></p>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
 
 <div class="spread">
 <figure class="kv-fig wide" id="fig-black-touch" data-facts="f1c4cd81 ff3d99bf 81db30f6 8182bd0b" aria-labelledby="fig-black-touch-t">
