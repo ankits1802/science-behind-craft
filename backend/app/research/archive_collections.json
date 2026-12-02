@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "about": "Internet Archive collections whose items are scans of a library's own holdings (decision 0266). An item read through the archive is graded as the published book or journal volume it is when its metadata record is a text (mediatype texts) that names a publisher or sits in one of these collections; any other item keeps the grade its host gives. A collection is listed only when the archive's own record of it names the library whose shelves its scans come from.",
+  "collections": [
+    {
+      "collection": "smithsonian",
+      "library": "Smithsonian Libraries and Archives",
+      "reason": "The archive's record of the collection names the Smithsonian Libraries and Archives, a system of 21 branch libraries of the Smithsonian Institution, whose catalogued books it scanned, such as Hendley's Memorials of the Jeypore Exhibition (1883)."
+    },
+    {
+      "collection": "cornell",
+      "library": "Cornell University Library",
+      "reason": "The archive's record of the collection states that the originals of its books are in the Cornell University Library, digitised from its shelves in 2008 with each book's call number."
+    },
+    {
+      "collection": "americana",
+      "library": "American Libraries",
+      "reason": "The archive's record of the collection names material contributed by libraries across the United States, from the Library of Congress to university and public libraries, each item scanned from a library's catalogued copy."
+    },
+    {
+      "collection": "toronto",
+      "library": "Canadian Libraries",
+      "reason": "The archive's record of the collection names the scanning centre on the campus of the University of Toronto, which has digitised the holdings of more than 250 Canadian libraries and institutions."
+    },
+    {
+      "collection": "cdl",
+      "library": "California Digital Library",
+      "reason": "The archive's record of the collection names the California Digital Library, which assembles the scholarship of the University of California libraries; its items are scans of those libraries' books."
+    },
+    {
+      "collection": "europeanlibraries",
+      "library": "European Libraries",
+      "reason": "The archive's record of the collection describes it as scanned books from European libraries, each item a copy from a library's holdings."
+    },
+    {
+      "collection": "biodiversity",
+      "library": "Biodiversity Heritage Library",
+      "reason": "The archive's record of the collection names the Biodiversity Heritage Library, a consortium of natural history and botanical libraries that digitises their published literature."
+    }
+  ]
+}

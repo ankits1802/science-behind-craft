@@ -12,7 +12,7 @@ from app.research.evidence import EvidenceItem
 from app.research.fetcher import FetchedPage
 from app.research.knowledge_writes import ProposedQuote, ProposedSource
 from app.services.candidate_sources import ReadSource, read_source
-from app.services.source_grades import HeldDoi, grade_reads
+from app.services.source_grades import HeldSource, grade_reads
 from app.services.source_lookup_sources import LookupSources
 from app.services.work_grades import DoiRegistries, registry_work
 from app.sources.scholarly.crossref import CrossrefAdapter
@@ -190,7 +190,7 @@ def test_a_doi_and_a_doi_address_naming_two_works_are_refused() -> None:
 async def test_a_held_source_is_graded_again_from_the_same_registry_evidence() -> None:
     article = item("crossref", DOI_URL, doi=DOI, trust="A")
     registries = DoiRegistries(works=(FakeRegistry("crossref", {DOI: article}),))
-    held = [HeldDoi(uuid.UUID(int=1), DOI, "C"), HeldDoi(uuid.UUID(int=2), MISSING_DOI, "C")]
+    held = [HeldSource(uuid.UUID(int=1), DOI, "C"), HeldSource(uuid.UUID(int=2), MISSING_DOI, "C")]
     reads = await grade_reads(held, registries)
     assert [(read.grade, read.found_in, read.changes) for read in reads] == [
         ("A", "crossref", True),

@@ -1,0 +1,128 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn720006.ca.archive.org",
+    "dir": "/0/items/sim_journal-of-indian-art-and-industries_1916-10_17_129-136"
+   },
+   {
+    "server": "dn760109.eu.archive.org",
+    "dir": "/0/items/sim_journal-of-indian-art-and-industries_1916-10_17_129-136"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn720006.ca.archive.org",
+    "dir": "/0/items/sim_journal-of-indian-art-and-industries_1916-10_17_129-136"
+   },
+   {
+    "server": "dn760109.eu.archive.org",
+    "dir": "/0/items/sim_journal-of-indian-art-and-industries_1916-10_17_129-136"
+   }
+  ]
+ },
+ "created": 1796222647,
+ "d1": "ia600607.us.archive.org",
+ "d2": "ia800607.us.archive.org",
+ "dir": "/30/items/sim_journal-of-indian-art-and-industries_1916-10_17_129-136",
+ "files": [
+  {
+   "name": "__ia_thumb.jpg",
+   "source": "original",
+   "mtime": "1693096460",
+   "size": "7422",
+   "md5": "9f7b7ff9b59819fb44c8029a75a5cba1",
+   "crc32": "ffb9c32d",
+   "sha1": "d09293036e31075dc6398a255e7dc93a6cfc68a3",
+   "format": "Item Tile",
+   "rotation": "0"
+  },
+  {
+   "name": "header/header_0000.jp2",
+   "source": "original",
+   "mtime": "1632994105",
+   "size": "869543",
+   "md5": "6954587992955928f92ce706cc7cf9f0",
+   "crc32": "a3bb5468",
+   "sha1": "aff2f499bcca52c6cd21c7849887942e24e669be",
+   "format": "JPEG 2000"
+  },
+  {
+   "name": "header/header_0001.jp2",
+   "source": "original",
+   "mtime": "1632994104",
+   "size": "552885",
+   "md5": "71464b5a2063d9a7b539958f82ff4fcd",
+   "crc32": "04a96dd9",
+   "sha1": "e4758d3ae55984c492f79b8d3205fe4db17b1efa",
+   "format": "JPEG 2000"
+  }
+ ],
+ "files_count": 3,
+ "item_last_updated": 1772857592,
+ "item_size": 484665977,
+ "metadata": {
+  "identifier": "sim_journal-of-indian-art-and-industries_1916-10_17_129-136",
+  "adaptive_ocr": "true",
+  "betterpdf": "true",
+  "boxid": "IA1529702",
+  "canister": "IA1529702-02",
+  "collection": [
+   "pub_journal-of-indian-art-and-industries",
+   "sim_microfilm",
+   "periodicals"
+  ],
+  "contrast_max": "250",
+  "contrast_min": "31",
+  "contributor": "Internet Archive",
+  "copies": "2",
+  "date": "1916-10",
+  "derive_version": "0.0.19",
+  "description": "The Journal of Indian Art and Industries 1916-10: <a href=\"https://archive.org/search.php?query=sim_pubid%3A5583%20AND%20volume%3A17\" rel=\"ugc nofollow\">Volume 17</a>, Issue 129-136.<br />Digitized from <a href=\"https://archive.org/details/sim_raw_scan_IA1529702-02/page/n582\" rel=\"ugc nofollow\">IA15",
+  "issue": "129-136",
+  "language": "English",
+  "mediatype": "texts",
+  "next_item": "sim_journal-of-social-science-proceedings_1869-06_1",
+  "ppi": "400",
+  "previous_item": "sim_journal-of-indian-art-and-industries_1916_17_index",
+  "pub_type": "Historical Journals",
+  "publisher": "Open Court Publishing Co",
+  "scanner": "microfilm04.cebu.archive.org",
+  "scanningcenter": "cebu",
+  "sim_pubid": "5583",
+  "software_version": "nextStar 4.5.0.20626",
+  "source": [
+   "IA1529702-02",
+   "microfilm"
+  ],
+  "subject": [
+   "Fine & Performing Arts",
+   "Historical Journals",
+   "microfilm"
+  ],
+  "title": "The Journal of Indian Art and Industries  1916-10: Vol 17 Iss 129-136",
+  "volume": "17",
+  "publicdate": "2021-09-30 09:28:16",
+  "addeddate": "2021-09-30 09:28:16",
+  "identifier-access": "http://archive.org/details/sim_journal-of-indian-art-and-industries_1916-10_17_129-136",
+  "identifier-ark": "ark:/13960/t72w5135c",
+  "imagecount": "265",
+  "ocr": "tesseract 5.0.0-beta-20210815",
+  "ocr_parameters": "-l eng",
+  "ocr_module_version": "0.0.13",
+  "ocr_detected_script": "Latin",
+  "ocr_detected_script_conf": "0.6368",
+  "ocr_detected_lang": "en",
+  "ocr_detected_lang_conf": "1.0000",
+  "page_number_confidence": "32",
+  "foldoutcount": "0",
+  "page_number_module_version": "1.0.5",
+  "pdf_module_version": "0.0.23"
+ },
+ "server": "ia600607.us.archive.org",
+ "uniq": 1334081740,
+ "workable_servers": [
+  "ia600607.us.archive.org",
+  "ia800607.us.archive.org"
+ ]
+}

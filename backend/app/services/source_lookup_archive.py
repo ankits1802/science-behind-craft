@@ -8,8 +8,8 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
-from app.curation.parts import WAYBACK_SNAPSHOT_PATTERN
 from app.models import Source, SourceUpkeep
+from app.research.archive_copies import WAYBACK_SNAPSHOT_PATTERN
 from app.sources.http import RatePolicy, ResponseCache, SourceHttp
 
 from .source_lookup_models import ArchivedSource

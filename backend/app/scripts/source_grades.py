@@ -39,7 +39,7 @@ async def run(*, write: bool, limit: int | None) -> dict[str, Any]:
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="source_grades")
     parser.add_argument(
-        "--write", action="store_true", help="store each registry grade that differs; a dry run without it"
+        "--write", action="store_true", help="store each grade that differs; a dry run without it"
     )
     parser.add_argument("--limit", type=int, default=None, help="read at most this many held sources")
     args = parser.parse_args(argv)

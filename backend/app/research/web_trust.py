@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from pydantic import Field, model_validator
 
+from .archive_copies import original_address
 from .base import ContractModel
 from .vocabulary import TrustTier
 
@@ -30,7 +31,15 @@ __all__ = [
 WEB_TRUST_FILE = Path(__file__).with_name("web_trust.json")
 WEB_DEFAULT_TRUST: TrustTier = "C"
 RANKED_TRUSTS = ("A", "B")
-DOMAIN_KINDS = ("government", "standards body", "museum", "university", "research institute", "heritage body")
+DOMAIN_KINDS = (
+    "government",
+    "intergovernmental body",
+    "standards body",
+    "museum",
+    "university",
+    "research institute",
+    "heritage body",
+)
 DOMAIN_PATTERN = r"^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)*$"
 DOMAIN_MAX_CHARS = 253
 REASON_MIN_CHARS = 40
@@ -63,7 +72,7 @@ class WebTrust:
     by_domain: Mapping[str, TrustTier]
 
     def trust_of(self, url: str) -> TrustTier:
-        labels = _host_labels(url)
+        labels = _host_labels(original_address(url))
         for start in range(len(labels)):
             found = self.by_domain.get(".".join(labels[start:]))
             if found is not None:

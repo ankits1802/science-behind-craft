@@ -11,8 +11,8 @@ from sqlalchemy import or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
-from app.curation.parts import WAYBACK_SNAPSHOT_PATTERN
 from app.models import Source, SourceUpkeep
+from app.research.archive_copies import WAYBACK_SNAPSHOT_PATTERN
 
 from .upkeep_records import record_archive, record_archive_try
 

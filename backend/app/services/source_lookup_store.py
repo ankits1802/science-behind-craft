@@ -5,6 +5,7 @@ import httpx
 from app.core.db import sessionmaker
 from app.core.errors import NotConfigured
 from app.research.fetcher import FetchedPage
+from app.sources.archive_items import ArchiveItems, archive_items
 from app.sources.wayback_save import WaybackSaver
 
 from .live_sources import LiveSourcesStore, live_source_client
@@ -21,7 +22,7 @@ class LookupStore:
         self._live = live or LiveSourcesStore()
         self._pages: TtlCache[str, FetchedPage] = TtlCache()
         self._client: httpx.AsyncClient | None = None
-        self._extras: tuple[WaybackSaver, WaybackSnapshots] | None = None
+        self._extras: tuple[WaybackSaver, WaybackSnapshots, ArchiveItems] | None = None
 
     async def sources(self) -> LookupSources:
         live = await self._live.get(sessionmaker())
@@ -30,10 +31,14 @@ class LookupStore:
         images = await self._live.images()
         return from_live(live, images, CachedFetcher(live.fetcher, self._pages), self._archive_tools())
 
-    def _archive_tools(self) -> tuple[WaybackSaver, WaybackSnapshots]:
+    def _archive_tools(self) -> tuple[WaybackSaver, WaybackSnapshots, ArchiveItems]:
         if self._extras is None:
             self._client = self._client or live_source_client()
-            self._extras = (WaybackSaver(self._client), wayback_snapshots(self._client))
+            self._extras = (
+                WaybackSaver(self._client),
+                wayback_snapshots(self._client),
+                archive_items(self._client),
+            )
         return self._extras
 
 

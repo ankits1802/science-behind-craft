@@ -26,6 +26,7 @@ fetcher) and `docs/contracts/explainer.md` (the `paced` event).
 | The coverage job and the licence rule | [0011](0011-claim-write-back-and-coverage-enrichment.md), [0013](0013-review-fixes-quotes-licences-scope.md) |
 | The `AiTask` re-export goes, and every router settles a cut-off call alike | [decision 0146](0146-answers-recorded-and-bounded-on-the-box.md) |
 | The composer reads a failing quote in an Indian script through its rendering, and the planner reads a closed DOI from its publisher | [decision 0167](0167-answer-leftovers-kept-true.md) |
+| A Wayback Machine copy is graded by its original's host, and the WHO, its cancer agency and the Museum of Fine Arts, Boston join the host list (amends item 11) | [decision 0266](0266-a-source-read-through-an-archive-is-graded-as-the-work-it-copies-not-by-the-archive-s-host.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

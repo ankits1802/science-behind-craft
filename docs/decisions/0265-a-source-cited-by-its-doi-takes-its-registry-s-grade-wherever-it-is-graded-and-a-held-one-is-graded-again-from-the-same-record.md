@@ -19,6 +19,7 @@ source not yet held). It grades by the rubric of [decision 0110](0110-contributo
 | The four gates and the SOURCE gate | [decision 0101](0101-knowledge-architecture-for-every-craft.md) |
 | The rubric a registry's kind of work is graded by | [decision 0110](0110-contributor-supplied-sources.md), item 2 |
 | A page's grade by its host | [decision 0139](0139-sources-and-providers-reach-outside-services-once.md), item 11 |
+| A source read through an archive is graded as the work it copies, and held archive copies are graded again (amends items 2 and 5) | [decision 0266](0266-a-source-read-through-an-archive-is-graded-as-the-work-it-copies-not-by-the-archive-s-host.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

@@ -1,0 +1,114 @@
+{
+ "alternate_locations": {
+  "servers": [
+   {
+    "server": "dn760007.eu.archive.org",
+    "dir": "/0/items/dli.ministry.19668"
+   },
+   {
+    "server": "dn790009.ca.archive.org",
+    "dir": "/0/items/dli.ministry.19668"
+   }
+  ],
+  "workable": [
+   {
+    "server": "dn760007.eu.archive.org",
+    "dir": "/0/items/dli.ministry.19668"
+   },
+   {
+    "server": "dn790009.ca.archive.org",
+    "dir": "/0/items/dli.ministry.19668"
+   }
+  ]
+ },
+ "created": 1796248709,
+ "d1": "ia600506.us.archive.org",
+ "d2": "ia800506.us.archive.org",
+ "dir": "/11/items/dli.ministry.19668",
+ "files": [
+  {
+   "name": "E15062_Records_Of_The_Geological_Survey_Of_India.pdf",
+   "source": "original",
+   "mtime": "1615073108",
+   "size": "85877922",
+   "md5": "c95354138f970fc1dda596ad350351f7",
+   "crc32": "a1226671",
+   "sha1": "5abdc84eaf552c8f86f69bde43f5fa64bd83b1df",
+   "format": "Image Container PDF"
+  },
+  {
+   "name": "E15062_Records_Of_The_Geological_Survey_Of_India_chocr.html.gz",
+   "source": "derivative",
+   "ocr": "tesseract 5.0.0-alpha-20201231-10-g1236",
+   "ocr_parameters": "-l eng",
+   "ocr_module_version": "0.0.12",
+   "ocr_detected_script": "Latin",
+   "ocr_detected_script_conf": "0.9416",
+   "ocr_detected_lang": "en",
+   "ocr_detected_lang_conf": "1.0000",
+   "format": "chOCR",
+   "original": "E15062_Records_Of_The_Geological_Survey_Of_India_jp2.zip",
+   "mtime": "1617575522",
+   "size": "34569629",
+   "md5": "0eb1a55692320df6bde8902a12251207",
+   "crc32": "36710f84",
+   "sha1": "2ac4ec98c506f3a6e42cc4da4e6f6d55e8bac8a4"
+  },
+  {
+   "name": "E15062_Records_Of_The_Geological_Survey_Of_India_djvu.txt",
+   "source": "derivative",
+   "format": "DjVuTXT",
+   "original": "E15062_Records_Of_The_Geological_Survey_Of_India_djvu.xml",
+   "mtime": "1617575924",
+   "size": "2426804",
+   "md5": "150cb94470486307c0a9da1fde64ad9d",
+   "crc32": "85528713",
+   "sha1": "6fd0523c527e4c3936a8dbcdad64bd7115853649"
+  }
+ ],
+ "files_count": 3,
+ "item_last_updated": 1774714234,
+ "item_size": 1478678121,
+ "metadata": {
+  "identifier": "dli.ministry.19668",
+  "collection": [
+   "digitallibraryindia",
+   "JaiGyan"
+  ],
+  "date": "1881",
+  "identifier-bib": [
+   "Accession Number: E15062",
+   "Library: Salar Jung Museum, Hyderabad"
+  ],
+  "language": "eng",
+  "mediatype": "texts",
+  "publisher": "Government Printing, Calcutta",
+  "scanner": "Internet Archive Python library 1.9.9",
+  "subject": [
+   "Geology:Mines and mineral resources; Earthquakes; Geological Survey of India",
+   "MinistryOfCulture"
+  ],
+  "title": "Records of the Geological Survey of India",
+  "publicdate": "2021-03-06 23:25:19",
+  "addeddate": "2021-03-06 23:25:19",
+  "original-source": "http://indianculture.gov.in/records-geological-survey-india",
+  "identifier-access": "http://archive.org/details/dli.ministry.19668",
+  "identifier-ark": "ark:/13960/t49q3jg4w",
+  "ppi": "600",
+  "ocr": "tesseract 5.0.0-alpha-20201231-10-g1236",
+  "ocr_parameters": "-l eng",
+  "ocr_module_version": "0.0.12",
+  "ocr_detected_script": "Latin",
+  "ocr_detected_script_conf": "0.9416",
+  "ocr_detected_lang": "en",
+  "ocr_detected_lang_conf": "1.0000",
+  "page_number_confidence": "84.71",
+  "pdf_module_version": "0.0.10"
+ },
+ "server": "ia800506.us.archive.org",
+ "uniq": 529802356,
+ "workable_servers": [
+  "ia800506.us.archive.org",
+  "ia600506.us.archive.org"
+ ]
+}

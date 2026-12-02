@@ -77,5 +77,44 @@ def test_the_shipped_list_ranks_records_standards_and_journals_a_and_institution
     assert web_trust(url) == trust
 
 
+@pytest.mark.parametrize(
+    ("url", "trust"),
+    [
+        ("https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health", "B"),
+        ("https://www.iarc.who.int/news-events/iarc-monographs-volume-131-cobalt-antimony-compounds", "B"),
+        ("https://monographs.iarc.who.int/agents-classified-by-the-iarc/", "B"),
+        ("https://cameo.mfa.org/wiki/Cobalt_oxide", "B"),
+        ("https://www.mfa.org/collections", "B"),
+        ("https://notwho.int/", "C"),
+    ],
+)
+def test_the_who_its_cancer_agency_and_the_museum_of_fine_arts_boston_rank_with_official_bodies_and_museums(
+    url: str, trust: str
+) -> None:
+    assert web_trust(url) == trust
+
+
+@pytest.mark.parametrize(
+    ("url", "trust"),
+    [
+        (
+            "https://web.archive.org/web/20151115051859/http://dsal.uchicago.edu/reference/gazetteer/text.html?objectid=DS405.1.I34_V13_389.gif",
+            "B",
+        ),
+        ("https://web.archive.org/web/20260511142957/https://cameo.mfa.org/wiki/Borax", "B"),
+        (
+            "https://web.archive.org/web/20171210123629id_/http://ipindiaservices.gov.in/GI_DOC/540/540.pdf",
+            "B",
+        ),
+        ("https://web.archive.org/web/20250101000000/https://search.ipindia.gov.in/GIRPublic/", "A"),
+        ("https://web.archive.org/web/20260208132539/https://icaf.org.in/team-members/", "C"),
+        ("https://web.archive.org/save/https://cameo.mfa.org/wiki/Borax", "C"),
+        ("https://archive.org/details/memorialsjeypor1hend", "C"),
+    ],
+)
+def test_a_wayback_copy_takes_the_trust_of_its_original_s_host(url: str, trust: str) -> None:
+    assert web_trust(url) == trust
+
+
 def test_the_shipped_list_loads_once() -> None:
     assert load_web_trust() is load_web_trust()

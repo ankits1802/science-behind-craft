@@ -13,6 +13,7 @@ from app.core.config import get_settings
 from app.core.db import session_scope
 from app.core.errors import ExternalFailure
 from app.models import Source
+from app.research.archive_copies import archive_identifier
 from app.research.candidate_gates import CitedSource
 from app.research.evidence import SourceDocument, canonical_url
 from app.research.fetcher import FetchedPage, Fetcher, FetchRefused, FetchRequest
@@ -26,7 +27,16 @@ from app.sources.web.page import page_item, stated_front
 from .scholarly_keys import scholarly_keys
 from .supplied_sources_gate import supplied_read
 from .web_fetches import web_fetch_recorder
-from .work_grades import DoiRegistries, cited_doi, doi_registries, keyed_by, registry_work, with_work
+from .work_grades import (
+    DoiRegistries,
+    cited_doi,
+    doi_registries,
+    item_grade,
+    keyed_by,
+    registry_work,
+    with_grade,
+    with_work,
+)
 
 __all__ = [
     "PROPOSAL_ADAPTER",
@@ -110,8 +120,8 @@ async def read_source(
     supplied = await supplied_read(session, proposed.url, proposer_id)
     fetched = _Fetched(page=None, unread=None) if supplied else await _fetched(fetcher, proposed.url)
     document = supplied.document if supplied else _document(proposed, fetched.page) if fetched.page else None
-    if document is not None and doi is not None and not supplied:
-        document = await _by_doi(document, stored, doi, registries)
+    if document is not None and not supplied:
+        document = await _graded(document, stored, doi, registries, proposed.url)
     unread = None if document is not None else (fetched.unread or NO_TEXT)
     cited = CitedSource(
         url=proposed.url,
@@ -166,6 +176,18 @@ async def _stored_by_doi(session: AsyncSession, doi: str) -> Source | None:
         .order_by(Source.createdAt, Source.id)
         .limit(1)
     )
+
+
+async def _graded(
+    document: SourceDocument, stored: Source | None, doi: str | None, registries: DoiRegistries, cited: str
+) -> SourceDocument:
+    if doi is not None:
+        return await _by_doi(document, stored, doi, registries)
+    identifier = archive_identifier(cited) or archive_identifier(document.item.url)
+    if stored is not None or identifier is None:
+        return document
+    grade = await item_grade(registries, identifier)
+    return document if grade is None else with_grade(document, grade)
 
 
 async def _by_doi(

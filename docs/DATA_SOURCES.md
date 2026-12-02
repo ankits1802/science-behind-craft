@@ -281,7 +281,15 @@ A web page's trust comes from KalaVigyan's own reviewed list, `backend/app/resea
 (decision 0139), not from any outside dataset: each row names a domain and why it is ranked, from
 the registry rules of its zone (NIC for `gov.in` and `nic.in`, ERNET for `ac.in`, `edu.in` and
 `res.in`, CISA for `gov`, EDUCAUSE for `edu`, Jisc for `ac.uk`) or the institution it is. The owner
-reviews the list; a page on no listed domain stays `C`.
+reviews the list; a page on no listed domain stays `C`. A Wayback Machine copy is graded by its
+original's host (decision 0266).
+
+A page read through the Internet Archive (`archive.org/details`, `stream` or `download`) is graded by
+the item's own record, read from the archive's public metadata API
+(`https://archive.org/metadata/<identifier>`, paced at one request a second, nothing stored but the
+grade): a text naming a publisher, or held in a library's collection named in KalaVigyan's reviewed
+list `backend/app/research/archive_collections.json` (each row citing the archive's own record of
+the collection), is graded as the published book or journal it is (decision 0266).
 
 ## Pictures from the web
 
