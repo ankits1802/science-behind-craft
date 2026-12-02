@@ -1,6 +1,6 @@
 # Blue Pottery of Jaipur: state
 
-**Phase:** storyboard, in progress (2026-12-02). **Branch:** `craft/Blue-Pottery-Of-Jaipur`, claimed by the lead's session on the owner's word ("completely design, research, and furnish the page for the blue pottery").
+**Phase:** storyboard DONE (2026-12-02); research in progress. The frame is built (`frontend/public/monographs/blue-pottery-of-jaipur/frame.html`, `chapters/README.md`, `stitch.mjs`). **Branch:** `craft/Blue-Pottery-Of-Jaipur`, claimed by the lead's session on the owner's word ("completely design, research, and furnish the page for the blue pottery").
 
 ## Held at the start
 
@@ -11,3 +11,11 @@
 
 | Date | Machine or account | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|---|
+| 2026-12-02 | lead's session | storyboard and gaps | about 1,600,000 (four reading subagents included) | 38 | 17 chapters, 81 figures (70 bespoke), 64 gaps |
+| 2026-12-02 | lead's session | frame | about 620,000 | 35 | Ajrakh shell, conventions, stitch.mjs, example chapter |
+
+## Decisions for the run
+
+- **NC pictures are usable.** The picture search marks them `openLicence: false` only because they may not be handed on. A built page shows them with their credit (decision 0258, ground rule 7).
+- **Oxide colours before firing:** draw only colours a source states. Without one, the lab shows the unfired paint as the source describes it in words, never as an invented swatch.
+- **The GI:** read the registry for both registrations' current status before Fig. 53 is drawn. If they have lapsed, the page says so as the registry states it.
