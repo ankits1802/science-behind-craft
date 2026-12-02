@@ -1,6 +1,6 @@
 # Fix lane "r3-land": The land, review round 3
 
-Blue Pottery of Jaipur, `chapters/08-land.html` (the review's chapter 09). Branch `craft-lane/bp-r3-land`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 0db2d6f1. Run of 3 December 2026, 03:24 to about 04:00 IST by the machine clock.
+Blue Pottery of Jaipur, `chapters/08-land.html` (the review's chapter 09). Branch `craft-lane/bp-r3-land`, made from `deploy/craft/Blue-Pottery-Of-Jaipur` at 0db2d6f1. Run of 3 December 2026, 03:24 to 03:55 IST by the machine clock.
 
 Stitch: `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery`, then `--strict`, both pass: 453 cited sentences, 106 sources, 78 numbered figures. The chapter holds no script, so there is nothing for `node --check`. No comments. Tags balance, no id repeats on the page, every `aria-labelledby`, `href="#…"` and `url(#…)` resolves, every selector is scoped, no hex, no physical property, breakpoints 640 and 1024 only. `index.html` and `citations.json` are not committed.
 
@@ -78,4 +78,4 @@ No published production share exists. IBM's production tonnages (`bpj-land-060`,
 
 ## Tokens and minutes
 
-About 40 minutes of wall time by the machine clock (03:24 to about 04:05 IST). One Opus agent, no subagents. Tokens were not metered; the context held roughly 260,000 tokens at the end, most of it the skills, the review, the old chapter, map data reads and rasterised checks.
+About 30 minutes of wall time by the machine clock (03:24 to 03:55 IST). One Opus agent, no subagents. Tokens were not metered; the context held roughly 260,000 tokens at the end, most of it the skills, the review, the old chapter, map data reads and rasterised checks.
