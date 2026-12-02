@@ -19,3 +19,8 @@
 - **NC pictures are usable.** The picture search marks them `openLicence: false` only because they may not be handed on. A built page shows them with their credit (decision 0258, ground rule 7).
 - **Oxide colours before firing:** draw only colours a source states. Without one, the lab shows the unfired paint as the source describes it in words, never as an invented swatch.
 - **The GI:** read the registry for both registrations' current status before Fig. 53 is drawn. If they have lapsed, the page says so as the registry states it.
+
+## Site gaps found by this run
+
+- **The fact queue is the research bottleneck** (2026-12-02). Five lanes sent about 400 proposals in 30 minutes. The contribution worker checks 4 at once, at about one a minute, so the queue took hours to drain. Next time, send research in smaller waves, or run fewer lanes, and never have lanes poll it: one settle pass after it drains.
+- **The page reader fails on text with a lone surrogate** (2026-12-02, kv-fetcher, `backend/app/fetcher/sandbox.py` line 74). `FetchedPage(text=...)` fails pydantic's `string_unicode` check on a Rajasthan government PDF. The fetch errors instead of cleaning the text. A fix lane should replace lone surrogates before the model is built.
