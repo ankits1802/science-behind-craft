@@ -5,9 +5,10 @@ BP.figure('fig-markets-named', function (fig, kit) {
   var notes = Array.prototype.slice.call(fig.querySelectorAll('.col-notes [data-col]'));
   var said = {
     cbse: '1, the CBSE manual’s major importers: USA, UK, France, UAE, Australia, Japan, Singapore and Norway.',
-    pv: '2, Passion Vista on Neerja International: France, the UK, the USA, Japan and more.',
-    pr: '3, the Prajapatis’ products: the US, the UK, the Netherlands, Dubai and Canada.',
-    ord: '4, the 2021 order of 45,000 pieces, sold by a Jaipur export house: the US and the UK.'
+    dem: '2, the CBSE manual’s countries of great demand: the USA, Canada, France and Australia.',
+    pv: '3, Passion Vista on Neerja International: France, the UK, the USA, Japan and more.',
+    pr: '4, the Prajapatis’ products: the US, the UK, the Netherlands, Dubai and Canada.',
+    ord: '5, the 2021 order of 45,000 pieces, sold by a Jaipur export house: the US and the UK.'
   };
 
   function show(col) {
@@ -15,7 +16,7 @@ BP.figure('fig-markets-named', function (fig, kit) {
     notes.forEach(function (note) { note.classList.toggle('is-on', note.getAttribute('data-col') === col); });
     if (col === null) {
       grid.removeAttribute('data-on');
-      kit.say('All four lists shown.');
+      kit.say('All five lists shown.');
       return;
     }
     grid.setAttribute('data-on', col);

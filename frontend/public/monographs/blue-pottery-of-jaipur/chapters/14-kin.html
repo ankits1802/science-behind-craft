@@ -7,12 +7,26 @@
 #kin .pair .ph { font: 600 var(--text-label)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #kin .pair .who { display: block; margin-bottom: 2px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
 #kin .pair .cell { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .pair .ptr { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
 @media (min-width: 640px) { #kin .pair { grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr); } }
 #kin .fig-list { display: grid; gap: 12px; margin-top: 18px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
 #kin .fig-list > li { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 2px 12px; }
 #kin .fig-list .lh { font: 600 var(--text-label)/1.5 var(--font-ui); color: var(--ink-1); }
 #kin .fig-list .ptr { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
 #fig-split svg { max-width: 460px; margin-inline: auto; }
+#fig-kin-index svg { max-width: 460px; margin-inline: auto; display: block; }
+#fig-kin-index .row-rule { stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#fig-kin-index .on { fill: var(--chart-series); stroke: var(--ink-1); stroke-width: 0.8; }
+#fig-kin-index .off { fill: var(--rule-strong); }
+#fig-kin-index .keyl { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-kin-index .keyl b { margin-inline-end: 4px; color: var(--ink-1); }
+#fig-kin-index .ki-shelf { display: grid; gap: 12px; margin-top: 16px; }
+#fig-kin-index .ki-card { padding: 12px 0; border-top: 1px solid var(--ink-1); }
+#fig-kin-index .ki-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-kin-index .ki-n { margin-top: 4px; font: 400 var(--text-h3)/1.25 var(--font-headline); }
+#fig-kin-index .ki-n a { color: var(--indigo); text-underline-offset: 3px; }
+#fig-kin-index .ki-chips { display: grid; gap: 4px; margin-top: 8px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) { #fig-kin-index .ki-shelf { grid-template-columns: 1fr 1fr; column-gap: 24px; } }
 #fig-split .half-j { fill: var(--dye-quartz-white); stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 #fig-split .half-n { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 #fig-split .grain { fill: var(--ink-3); }
@@ -65,7 +79,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-split-t">One pot split down the middle: two bodies, two ways to colour them</h3>
-<p class="chart-dek"><span class="s" data-src="8b41b564 3d543291">At Jaipur the design is filled in with metal oxides that firing turns into bright colours, while at Nizamabad the black is the outcome of a clay slip and reduction firing.</span></p>
+<p class="chart-dek"><span class="s" data-src="3d543291">At Nizamabad, Handmade in India, as quoted in Ceramics Technical, attributes the black colour of the pottery to a clay slip and reduction firing.</span> Jaipur’s colours are in <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a>.</p>
 </figcaption>
 <div class="fig-body">
 <svg viewBox="0 0 328 232" data-fit role="img" aria-labelledby="fig-split-st fig-split-sd"><title id="fig-split-st">A pot, its left half Jaipur’s and its right half Nizamabad’s</title><desc id="fig-split-sd">The left half is drawn in the white of the quartz body, with grains in it, a band painted in fired cobalt blue and copper turquoise, and a glaze line outside; its labels read glaze, painted oxides and quartz dough. The right half is drawn in line: a dashed clay slip just inside its outline, incised grooves filled with metal on its shoulder, and the label fine mica clay; its black is named in words, smoked black. The shapes are a diagram, not a measured pot.</desc>
@@ -103,12 +117,12 @@
 <li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw sw-n" x="1" y="1" width="20" height="10"/></svg>Nizamabad, drawn in line; its black in words</li>
 </ul>
 <div class="pairs">
-<div class="pair"><p class="ph">Body</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="6fc032c9">Outlook Traveller and an artisan interviewed by Urvashi Dev Rawal say the absence of clay is what distinguishes blue pottery.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="4b914a89">The craftsmen work a clay of very fine texture that shapes very well to different forms.</span> <span class="s" data-src="8e3256e9">The clay from the local ponds of Nizamabad is rich in mica.</span></p></div>
-<div class="pair"><p class="ph">Air in the kiln</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="6dbbd10d">Ceramics Monthly reports that one Jaipur workshop fires its wood-fired kiln in oxidation for 8 hours to 1000 °C.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="366c1697">Potters keep oxygen out of the kiln during firing, because oxygen would turn the pottery red instead of black.</span></p></div>
-<div class="pair"><p class="ph">Black</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="f1c4cd81">The CBSE manual warns that products stuck to each other in the kiln risk turning black, so stacking is done with utmost care.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="db3b6553">Smoke given off by the fuel and trapped during the firing imparts the black colour to the pottery.</span></p></div>
-<div class="pair"><p class="ph">Firings</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="a7d96aab">Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs two firings.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="01c848d3">Dishes and tea sets meant for use as crockery are double fired, in an open kiln and in a closed kiln.</span></p></div>
+<div class="pair"><p class="ph">Body</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="0679f171">The GI application form says no red clay is used in the base of blue pottery, unlike the pottery practised in Khurja and Ramour in Uttar Pradesh.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="4b914a89">The craftsmen work a clay of very fine texture that shapes very well to different forms.</span> <span class="s" data-src="8e3256e9">The clay from the local ponds of Nizamabad is rich in mica.</span></p></div>
+<div class="pair"><p class="ph">Air in the kiln</p><p class="cell"><span class="who">Jaipur</span><span class="ptr">The firing’s air and heat: <a class="kv-figref inline" href="#fig-firing-clock" data-fig-ref></a>.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="366c1697">Potters keep oxygen out of the kiln during firing, because oxygen would turn the pottery red instead of black.</span></p></div>
+<div class="pair"><p class="ph">Black</p><p class="cell"><span class="who">Jaipur</span><span class="ptr">Where black is a fault: <a class="kv-figref inline" href="#fig-black-touch" data-fig-ref></a>.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="db3b6553">Smoke given off by the fuel and trapped during the firing imparts the black colour to the pottery.</span></p></div>
+<div class="pair"><p class="ph">Firings</p><p class="cell"><span class="who">Jaipur</span><span class="ptr">How many firings: <a class="kv-figref inline" href="#fig-one-firing" data-fig-ref></a>.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="01c848d3">Dishes and tea sets meant for use as crockery are double fired, in an open kiln and in a closed kiln.</span></p></div>
 <div class="pair"><p class="ph">Toxic metal</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="d15dd8fb">A baseline study found green glass containing lead oxide still used in many units, and completely phased out only in Kot Jewar, through RUDA’s technical intervention.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="f62b808f">Ram Prajapati said potters stopped making everyday wares such as dinner and tea sets after people said the mercury and zinc in the naqqashi was poisonous.</span></p></div>
-<div class="pair"><p class="ph">GI</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="79981bb5">The registry issued Blue Pottery of Jaipur certificate number 74 on 10 July 2008.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="8790ecf3">The registry issued certificate number 237 for Nizamabad Black Clay Pottery on 16 November 2015.</span></p></div>
+<div class="pair"><p class="ph">GI</p><p class="cell"><span class="who">Jaipur</span><span class="ptr">Its two GI records: <a class="kv-figref inline" href="#fig-gi-marks" data-fig-ref></a>.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="8790ecf3">The registry issued certificate number 237 for Nizamabad Black Clay Pottery on 16 November 2015.</span></p></div>
 </div>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 7 comparisons</summary><div class="fig-scroll" role="region" aria-label="Jaipur and Nizamabad compared, as a table" tabindex="0"><table><caption>Jaipur’s blue pottery and Nizamabad’s black pottery, side by side</caption><thead><tr><th scope="col">What</th><th scope="col">Jaipur</th><th scope="col">Nizamabad</th></tr></thead><tbody>
@@ -129,7 +143,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-kilns-t">Jaipur’s kiln cools for days, Nizamabad’s for hours</h3>
-<p class="chart-dek"><span class="s" data-src="3570113e 9a1ab849">D’Source, Ceramics Monthly and the CBSE manual say Jaipur’s kiln is left to cool for 2 to 3 days, while in one Nizamabad potter’s account the oven cools down after 10 to 12 hours.</span></p>
+<p class="chart-dek"><span class="s" data-src="9a1ab849">In one Nizamabad potter’s account the oven cools down after 10 to 12 hours, and then the pottery is removed.</span> Jaipur’s cooling, told in the fire chapter, is drawn beside it.</p>
 <details class="differs"><summary>Sources differ on how long Nizamabad fires</summary><div class="differs-body"><span class="s" data-src="d01365f2">Ceramics Technical gives the baking as 750 degrees Celsius for six to eight hours.</span> <span class="s" data-src="52e66306">Outlook Traveller describes a fuel-intensive firing of about 15 days in the kiln, locally called aawan, that produces about 300 pieces.</span></div></details>
 </figcaption>
 <div class="fig-body">
@@ -222,7 +236,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-centres-t">The other blue centres: what each shares with Jaipur</h3>
-<p class="chart-dek"><span class="s" data-src="3088930e">Impart says Jaipur’s blue glaze pottery received a GI tag in 2008, while workshops making similar wares have cropped up elsewhere, such as Chinhat near Lucknow.</span></p>
+<p class="chart-dek"><span class="s" data-src="3088930e">Impart says workshops making wares similar to Jaipur’s blue glaze pottery have cropped up elsewhere, such as Chinhat near Lucknow.</span></p>
 </figcaption>
 <div class="fig-body">
 <svg viewBox="0 0 328 206" data-fit role="img" aria-labelledby="fig-centres-st fig-centres-sd"><title id="fig-centres-st">Six centres against five kinds of link to Jaipur</title><desc id="fig-centres-sd">Persia: A, E. Kashmir: A. Delhi: A, B, C. Khurja: A, B, D, E. Chinhat: D. Ancient Egypt: C. A is on the road to Jaipur, B gave forms or designs, C judged the same ware, D makes similar ware today, E one sold as the other’s.</desc>
@@ -284,10 +298,10 @@
 <li><b>E</b> One sold as the other’s</li>
 </ol>
 <ol class="fig-list">
-<li><p class="lh">Persia</p><p class="ptr">A: leg 4 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. E: Jaipur’s Amber-shaped vases, for sale in Constantinople as Persian ware, leg 9.</p></li>
-<li><p class="lh">Kashmir</p><p class="ptr">A: Kashmiri potters, leg 3 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>.</p></li>
-<li><p class="lh">Delhi</p><p class="ptr">A: legs 3, 5, 6 and 8 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. B: the martabans, niche 2 of <a class="kv-figref inline" href="#fig-chini" data-fig-ref></a>. C: <a class="kv-figref inline" href="#fig-delhi" data-fig-ref></a>.</p></li>
-<li><p class="lh">Khurja</p><p class="ptr">A and B: leg 5 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. D and E: the knock-offs, in the passage above.</p></li>
+<li><p class="lh">Persia</p><p class="ptr">A: leg 4 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. E: Jaipur’s Amber-shaped vases, for sale in Constantinople as Persian ware, leg 12.</p></li>
+<li><p class="lh">Kashmir</p><p class="ptr">A: Kashmiri potters, leg 7 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>.</p></li>
+<li><p class="lh">Delhi</p><p class="ptr">A: legs 3, 5, 6, 7, 8, 9 and 11 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. B: the martabans, niche 2 of <a class="kv-figref inline" href="#fig-chini" data-fig-ref></a>. C: <a class="kv-figref inline" href="#fig-delhi" data-fig-ref></a>.</p></li>
+<li><p class="lh">Khurja</p><p class="ptr">A and B: leg 8 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>. D and E: the knock-offs, in the passage above.</p></li>
 <li><p class="lh">Chinhat</p><p class="ptr">D: in the sentence above the grid.</p></li>
 <li><p class="lh">Ancient Egypt</p><p class="ptr">C: the Ushabti figures of <a class="kv-figref inline" href="#fig-delhi" data-fig-ref></a>.</p></li>
 </ol>
@@ -306,6 +320,40 @@
 <tr><th scope="row">Chinhat</th><td>D: workshops making similar wares</td><td>Impart</td></tr>
 <tr><th scope="row">Ancient Egypt</th><td>C: the Ushabti figures’ glaze, really the same</td><td>Journal of Indian Art, 1916</td></tr>
 </tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-index" data-facts="058d7bce 0679f171 75a15eb0 02e6c630 7e879c68 33983326 f8c05eab" aria-labelledby="fig-kin-index-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-index-t">Four crafts of the atlas this page meets, and where each one meets it</h3>
+<p class="chart-dek"><span class="s" data-src="058d7bce">Elets eGov credits RUDA's efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer's hand block prints and Pokaran pottery.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 128" data-fit role="img" aria-labelledby="fig-kin-index-st fig-kin-index-sd"><title id="fig-kin-index-st">Four kin crafts against four ways this page meets them</title><desc id="fig-kin-index-sd">Nizamabad Black Pottery: compared in depth, body, kiln and GI. Khurja Pottery: on the road to Jaipur, a red clay base that Jaipur does without, and look-alikes sold as blue pottery. Sanganeri Hand Block Printing: a GI that RUDA procured, and Sanganer a centre of blue pottery. Pokaran Pottery: a GI that RUDA procured.</desc>
+<text class="lab strong" x="150" y="16" text-anchor="middle">A</text><text class="lab strong" x="194" y="16" text-anchor="middle">B</text><text class="lab strong" x="238" y="16" text-anchor="middle">C</text><text class="lab strong" x="282" y="16" text-anchor="middle">D</text>
+<line class="row-rule" x1="4" y1="24" x2="324" y2="24"/>
+<text class="lab" x="6" y="44">Nizamabad</text><circle class="on" cx="150" cy="40" r="8"/><circle class="off" cx="194" cy="40" r="1.6"/><circle class="off" cx="238" cy="40" r="1.6"/><circle class="off" cx="282" cy="40" r="1.6"/>
+<line class="row-rule" x1="4" y1="54" x2="324" y2="54"/>
+<text class="lab" x="6" y="74">Khurja</text><circle class="on" cx="150" cy="70" r="8"/><circle class="on" cx="194" cy="70" r="8"/><circle class="off" cx="238" cy="70" r="1.6"/><circle class="off" cx="282" cy="70" r="1.6"/>
+<line class="row-rule" x1="4" y1="84" x2="324" y2="84"/>
+<text class="lab" x="6" y="104">Sanganer</text><circle class="off" cx="150" cy="100" r="1.6"/><circle class="off" cx="194" cy="100" r="1.6"/><circle class="on" cx="238" cy="100" r="8"/><circle class="on" cx="282" cy="100" r="8"/>
+<line class="row-rule" x1="4" y1="114" x2="324" y2="114"/>
+<text class="lab" x="6" y="124">Pokaran</text><circle class="off" cx="150" cy="120" r="1.6"/><circle class="off" cx="194" cy="120" r="1.6"/><circle class="on" cx="238" cy="120" r="8"/><circle class="off" cx="282" cy="120" r="1.6"/>
+</svg>
+<ol class="keyl"><li><b>A</b> Set beside Jaipur’s ware</li><li><b>B</b> On the road, or sold as blue pottery</li><li><b>C</b> A GI that RUDA procured</li><li><b>D</b> A place where blue pottery is made</li></ol>
+<ul class="ki-shelf">
+<li class="ki-card"><p class="ki-k">Uttar Pradesh · monograph</p><p class="ki-n"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a></p><ul class="ki-chips"><li><span class="ki-what">Body and colour, A:</span> <a class="kv-figref inline" href="#fig-split" data-fig-ref></a></li><li><span class="ki-what">Kilns and cooling, A:</span> <a class="kv-figref inline" href="#fig-kilns" data-fig-ref></a></li></ul></li>
+<li class="ki-card"><p class="ki-k">Uttar Pradesh · page</p><p class="ki-n"><a href="/crafts/Khurja-Pottery">Khurja Pottery</a></p><ul class="ki-chips"><li><span class="ki-what">On the road, B: leg 8 of</span> <a class="kv-figref inline" href="#fig-road" data-fig-ref></a></li><li><span class="ki-what">Akbar’s gifts made there, B:</span> <a class="kv-figref inline" href="#fig-arrival" data-fig-ref></a></li><li><span class="ki-what">Sold as blue pottery, B:</span> <a class="kv-figref inline" href="#fig-look-alikes" data-fig-ref></a></li><li><span class="ki-what">A red clay base, A: the first row of</span> <a class="kv-figref inline" href="#fig-split" data-fig-ref></a></li></ul></li>
+<li class="ki-card"><p class="ki-k">Rajasthan · monograph</p><p class="ki-n"><a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a></p><ul class="ki-chips"><li><span class="ki-what">Sanganer among the centres, D:</span> <a class="kv-figref inline" href="#fig-cluster-spellings" data-fig-ref></a></li><li><span class="ki-what">One of the survey’s four clusters, D:</span> <a class="kv-figref inline" href="#fig-two-hundred" data-fig-ref></a></li><li><span class="ki-what">RUDA and the GI, C:</span> <a class="kv-figref inline" href="#fig-gi-rights" data-fig-ref></a></li></ul></li>
+<li class="ki-card"><p class="ki-k">Rajasthan · page</p><p class="ki-n"><a href="/crafts/Pokaran-Pottery">Pokaran Pottery</a></p><ul class="ki-chips"><li><span class="ki-what">RUDA and the GI, C:</span> <a class="kv-figref inline" href="#fig-gi-rights" data-fig-ref></a></li></ul></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 crafts</summary><div class="fig-scroll" role="region" aria-label="The kin crafts and where this page meets them, as a table" tabindex="0"><table><caption>Kin crafts in the KalaVigyan atlas, and where this page meets them</caption><thead><tr><th scope="col">Craft</th><th scope="col">State</th><th scope="col">Where this page meets it</th></tr></thead><tbody><tr><th scope="row">Nizamabad Black Pottery</th><td>Uttar Pradesh</td><td>body, colour, kiln and GI set beside Jaipur’s</td></tr><tr><th scope="row">Khurja Pottery</th><td>Uttar Pradesh</td><td>on the road to Jaipur; Akbar’s gifts; a red clay base; look-alikes</td></tr><tr><th scope="row">Sanganeri Hand Block Printing</th><td>Rajasthan</td><td>a GI that RUDA procured; Sanganer a centre of blue pottery</td></tr><tr><th scope="row">Pokaran Pottery</th><td>Rajasthan</td><td>a GI that RUDA procured</td></tr></tbody></table></div></details>
 </div>
 </figure>
 </div>
