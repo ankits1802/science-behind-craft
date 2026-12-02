@@ -4704,6 +4704,28 @@
         }
       ]
     },
+    "399af8a9-2ad6-4ed7-b294-61404786d9b8": {
+      "text": "ATSDR's Toxicological Profile for Cobalt gives cobalt tetraoxide as a black solid and cobalt(II) oxide as a grey solid.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "0f099419-9462-5a02-94f5-886a31a532f9",
+          "quote": "Physical state Solida Solida Solidh",
+          "locator": "Table 4-2, line 9119"
+        },
+        {
+          "sourceId": "0f099419-9462-5a02-94f5-886a31a532f9",
+          "quote": "Color Graya Blacka Reda",
+          "locator": "Table 4-2, line 9118"
+        },
+        {
+          "sourceId": "0f099419-9462-5a02-94f5-886a31a532f9",
+          "quote": "Property Cobalt (II) oxide Cobalt tetraoxide Cobalt (II) sulfate",
+          "locator": "Table 4-2, line 9116"
+        }
+      ]
+    },
     "d73dee22-8f49-4656-8399-b21914a15ffa": {
       "text": "Abu'l-Qasim describes shukar-i sang, the craftsmen's name for hajar-i maha, as a white, clear, shiny stone, less clear than rock crystal but clearer than white marble.",
       "field": "MATERIALS",
@@ -11762,6 +11784,18 @@
       "year": 2003,
       "url": "https://core.ac.uk/works/67084176",
       "kind": "PAPER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "0f099419-9462-5a02-94f5-886a31a532f9": {
+      "title": "Toxicological Profile for Cobalt",
+      "authors": [
+        "Agency for Toxic Substances and Disease Registry (ATSDR)"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp33.pdf",
+      "kind": "OTHER",
       "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
