@@ -27,7 +27,7 @@ BP.figure('fig-oxide-lab', function (fig, kit) {
     });
   }
 
-  function oxideOf(part) { return tile.querySelector('use[data-part="' + part + '"]').getAttribute('data-ox'); }
+  function oxideOf(part) { return tile.querySelector('[data-part="' + part + '"]').getAttribute('data-ox'); }
 
   function firedText() {
     return Object.keys(PART).map(function (part) {
@@ -45,7 +45,7 @@ BP.figure('fig-oxide-lab', function (fig, kit) {
   roving(paints, function (key) {
     var part = key.getAttribute('data-paint');
     window.clearTimeout(timer);
-    Array.prototype.slice.call(tile.querySelectorAll('use[data-part="' + part + '"]')).forEach(function (shape) { shape.setAttribute('data-ox', brush); });
+    Array.prototype.slice.call(tile.querySelectorAll('[data-part="' + part + '"]')).forEach(function (shape) { shape.setAttribute('data-ox', brush); });
     key.querySelector('b').textContent = SHORT[brush];
     tile.setAttribute('data-phase', 'painted');
     kit.say(PART[part] + ' painted with ' + NAME[brush] + ', ' + RAW[brush] + ' before the fire. Fire the tile to see its colour.');
