@@ -1,6 +1,6 @@
 # Blue Pottery of Jaipur: state
 
-**Phase:** build DONE (2026-12-02, 17 chapters stitched at 69df6856); review round 1 next. Stitch with `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery` (Kin cites Nizamabad's facts). Draft PR #275.
+**Phase:** review. Round 0 (from the chapter files, during GitHub's Actions outage) DONE at a609fb11: 544 cited sentences, 138 sources, 85 numbered figures, 202 figure elements. Round 1 (CI render, gates, reviewer agent) next. Stitch with `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery`. Draft PR #275. When the PR's runs do not start, render with `gh workflow run "Craft page" --ref craft/Blue-Pottery-Of-Jaipur -f slug=Blue-Pottery-Of-Jaipur` (once PR #280 is on main).
 
 ## Held at the start
 
@@ -16,6 +16,8 @@
 | 2026-12-02 | lead's session | research, five lanes | about 3,100,000 in subagent context (lanes report 14M to 17M processed counting cached re-reads) | 35 each, in parallel | 422 proposals: 300 published, 122 refused; settle pass re-sends 27 |
 | 2026-12-02 | lead's session | pictures | about 360,000 | 40 | 20 of 22 slots, 103 pictures with 77 field photographs |
 | 2026-12-02 | lead's session | build, six lanes | about 3,300,000 in subagent context | 26 to 50 each, in parallel | 17 chapters, 77 numbered figures, 509 cited sentences, 109 sources |
+| 2026-12-02 | lead's session | pictures 2 | about 320,000 | 30 | 32 pictures: 29 D'source process and people (CC BY-NC-SA 4.0), 3 land |
+| 2026-12-02 | lead's session | review round 0, two fix lanes | about 1,160,000 in subagent context | 35 and 60 | 89 newly published facts used, about 60 duplicate sentences removed, 8 new figures, 11 rebuilt |
 
 ## Decisions for the run
 
