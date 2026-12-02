@@ -8,7 +8,7 @@ BP.figure('fig-mould-ash', function (fig, kit) {
 
   function words(element) {
     var copy = element.cloneNode(true);
-    Array.prototype.slice.call(copy.querySelectorAll('button, .lk')).forEach(function (node) { node.parentNode.removeChild(node); });
+    Array.prototype.slice.call(copy.querySelectorAll('button, .lk, figure, details')).forEach(function (node) { node.parentNode.removeChild(node); });
     return copy.textContent.replace(/\s+/g, ' ').trim();
   }
 
