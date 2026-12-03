@@ -1,6 +1,6 @@
 # Sanganeri Hand Block Printing: state
 
-**Phase:** build DONE (2026-12-03, 15 chapters at 9e9b8113: 680 cited sentences with the kin chapter's, 134 sources with kin, 86 numbered figures); review next. **Branch:** `craft/Sanganeri-Hand-Block-Printing`, claimed 2026-12-03 by the lead's session on the owner's word. Stitch: `node .claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/stitch.mjs --fetch --with Bagru-Hand-Block-Print --with Kutch-Ajrakh --with Machilipatnam-Kalamkari --with Bagh-Prints-Of-Madhya-Pradesh --with Dabu-Hand-Block-Printing --with Block-Printing-Of-Akola`. Render: `gh workflow run "Craft page" --ref craft/Sanganeri-Hand-Block-Printing -f slug=Sanganeri-Hand-Block-Printing`.
+**Phase:** review (2026-12-03). Round 1 FAILED with 76 defects (`review-round1.md`); six fix lanes answered them (`build-fix-*.md`), merged at 2dc9cdf1 (878 cited sentences with the Hindi and Urdu translations, 127 own sources, 82 numbered figures). Round 2 render: run 47093342105. **Branch:** `craft/Sanganeri-Hand-Block-Printing`, claimed 2026-12-03 by the lead's session on the owner's word. Stitch: `node .claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/stitch.mjs --fetch --with Bagru-Hand-Block-Print --with Kutch-Ajrakh --with Machilipatnam-Kalamkari --with Bagh-Prints-Of-Madhya-Pradesh --with Dabu-Hand-Block-Printing --with Block-Printing-Of-Akola`. Render: `gh workflow run "Craft page" --ref craft/Sanganeri-Hand-Block-Printing -f slug=Sanganeri-Hand-Block-Printing`.
 
 ## The design
 
@@ -48,3 +48,4 @@
 ## Do not cite
 
 Reported for retraction (research-repairs.md): `3ec568cd`, `daccd00a`, `53b936f9`, `9de0da7e`, `8a41cd5f`. Duplicates made by the structure bug (decision 0268 fixes it going forward): cite `8554c29f`, never `3ccc072e` or `607560f0`; cite `0b36a8d4`, never `5f9bbd70`; `0efd0885` repeats `4de37203`.
+| 2026-12-03 | lead's session | chem-deep, classification, review 1, six fix lanes | about 3,700,000 in subagent context | 30 to 75 each | 76 defects answered |
