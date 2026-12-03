@@ -183,3 +183,51 @@ Facts met for other lanes, not proposed: the Rajya Sabha report's 2015 TTZ Autho
 ## Cost
 
 27 minutes (23:59 to 00:26). About 105 tool calls. Tokens: not metered in-session; the context reached roughly 200,000 tokens, and cumulative input across calls (mostly cached) is of the order of 10 million. 480 source reads used, the hour's allowance.
+
+---
+
+# Wave 2 (place lane), started 2026-12-04 01:13
+
+Keys `agr-place2-NNN`. Aim: close wave 1's misses (CPCB's 2002-2024 Agra table, Bergin 2015 whole, a government source for the ASI's clay as fuller's earth, Makrana's grain size and quarry workers' lungs, the TTZ's later orders).
+
+## Place data saved (wave 2)
+
+- `air-cpcb-agra.json` (D3): CPCB, *Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)*, read whole at its Wayback copy `https://web.archive.org/web/20250814152031id_/https://cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf` (the `id_` form is what reads; the plain snapshot URL returns "no main text"). Graded B by `read_source`. Licence none stated (a government record). Four stations (Taj Mahal 01, Itmad-ud-daullah 416, Rambagh 417, Nunhai 415), 23 years each, SO2, NO2, PM10, SPM throughout, PM2.5 from 2013 (Taj) and 2016 (the other three); the 2009 annual standards as the table states them (SO2 20, NO2 30, PM10 60, PM2.5 40 µg/m3; these are the notification's values for ecologically sensitive areas, which the table does not say). The file records how each row was split into stations (a reading of the header; see its `parse_note`). Fig. 43 can now draw its whole coupon row, 2002 to 2024, for four stations.
+
+## Batch 1 (wave 2), sent 2026-12-04 01:20: 9 queued (positions 58 to 66), none refused at intake
+
+Source: the CPCB table above. All quotes passed `read_source`'s check first.
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-001 | 181d1490 | ECOLOGY | G38, D3 | CPCB's four Agra stations, 2002-2024 | queued |
+| agr-place2-002 | 6932d39c | POLICY | G38 | the 2009 annual standards as the table states: SO2 20, NO2 30, PM10 60, PM2.5 40 | queued |
+| agr-place2-003 | 353dff8d | ECOLOGY | G38, D3 | Taj station 2024: PM10 150, PM2.5 101, against 60 and 40 | queued |
+| agr-place2-004 | 394fd8bf | ECOLOGY | G38, D3 | Taj station 2024: SO2 4, NO2 14, against 20 and 30 | queued |
+| agr-place2-005 | d60a7b50 | ECOLOGY | G38, D3 | Taj station 2002: SO2 5, NO2 22, PM10 147, SPM 376 (column reading from the header) | queued |
+| agr-place2-006 | aacfd1ba | ECOLOGY | G38, D3 | Itmad-ud-daullah station 2024: PM10 159, PM2.5 103 | queued |
+| agr-place2-007 | 5315c666 | ECOLOGY | G38, D3 | Nunhai station 2024: PM10 209, PM2.5 130, SPM 383 | queued |
+| agr-place2-008 | 09405050 | ECOLOGY | G38, D3 | Rambagh station 2024: PM10 152, PM2.5 99 | queued |
+| agr-place2-009 | efe53843 | ECOLOGY | G38, D3 | Nunhai station 2002: PM10 234, SPM 675 (column reading from the header) | queued |
+
+## Batch 2 (wave 2), sent 2026-12-04 01:31: 13 queued (positions 47 to 59), none refused at intake
+
+Sources: Kaur 2026, "Selected historical quarries of India: an account", *Boletín Geológico y Minero* 137(1): 012, doi 10.21701/bolgeomin/137.1/012, CC BY 4.0, read at its Wayback copy `https://web.archive.org/web/20260831143528id_/https://bgm.revistas.csic.es/index.php/bgm/article/download/773/750` (the live CSIC host fails TLS), cited with its DOI so it grades A; it quotes Erskine's 1908 Rajputana gazetteer and Nath's 1985 translations of Shah Jahan's firmans. And the IUGS's own heritage-stone record for Makrana Marble, `iugs-geoheritage.org/geoheritage_stones/makrana-marble/` (C by host; the designating body's page). Six of the Kaur quotes were checked with `read_source` first (all passed); the rest are copied whole from single lines it returned.
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-010 | 8d14ad9d | HISTORY | G19, G29 | Makrana marble quarried there for over 400 years | queued |
+| agr-place2-011 | 7bfc848f | ECONOMICS | G57 | 2026: around 800 quarries, manual to semi-mechanical, unskilled to semi-skilled workers | queued |
+| agr-place2-012 | 0c4a46b6 | SOCIETY | G57 | many quarry workers descend from Iranian families who came in Shah Jahan's reign | queued |
+| agr-place2-013 | 370be811 | ECONOMICS | G57, G23 | ~550 operational quarries in 2003 (Bhadra et al.), 745 on a 2017 satellite image | queued |
+| agr-place2-014 | ebc49816 | GEOLOGY | G19, G29 | best Makrana White from the Devi-Gunawati range: Chousira, Ulodi, Pahad Kuan | queued |
+| agr-place2-015 | 0bd8f971 | ECOLOGY | G23 | continuous quarrying: deeper pits and safety concerns | queued |
+| agr-place2-016 | da943b26 | HISTORY | G36 | firman of 21 Jan 1632: hired carts to Makrana to carry marble to Agra | queued |
+| agr-place2-017 | dae8574b | HISTORY | G36, G57 | firman of 21 Jun 1637: stone-cutters held at Amer and Rajnagar, Makrana short | queued |
+| agr-place2-018 | fcef614a | HISTORY | G19 | three firmans in the Bikaner Archives confirm the Taj's marble from Makrana (Ajmer province) | queued |
+| agr-place2-019 | 9e45e080 | ECONOMICS | G57, G22 | Erskine 1908: quarries 30-75 ft deep, out-turn ~900 or 1000 tons a year | queued |
+| agr-place2-020 | 7adb7b16 | SOCIETY | G57 | Erskine 1908: 26 quarries, ~100 labourers daily, mostly Silawat Muslims | queued |
+| agr-place2-021 | 4a842cd1 | GEOGRAPHY | G36 | Erskine 1908: Makrana in Parbatsar district, Jodhpur State, on the Jodhpur-Bikaner Railway | queued |
+| agr-place2-022 | e45bfcd5 | GEOLOGY | G29 | IUGS record: Proterozoic Delhi Supergroup, Kumbhalgarh Group, South Delhi Fold Belt | queued |
+
+Not proposed from Kaur 2026, already held: the oxcart to Agra (72fef154, G&G), the chips burnt into lime (53f3119e, GI 64 quoting Erskine's same words), blasting and steel saws (4aa03b59), the 400 km (7a7ac3b4). For other lanes: Kaur's EGU 2020 abstract (doi 10.5194/egusphere-egu2020-12693, CC BY, B) names the Taj's inlaid stones "Yellow Jaisalmer Limestone, black slate, carnelian, agate, Khatu Rainbow Sandstone, onyx, lapis lazuli, malachite, jade, mother pearl" (G23/G24); Kaur 2026 has Erskine on Bansi Paharpur sandstone (the Taj's red sandstone).
