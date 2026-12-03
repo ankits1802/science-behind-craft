@@ -834,5 +834,12 @@
     "group": "Scholarship",
     "reason": "Transactions of the Indian Ceramic Society 57(6), peer-reviewed; Nizamabad monograph's source",
     "apart": true
+  },
+  "https://www.mdpi.com/2073-4360/17/23/3163": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Polymers 17(23), 3163, 2025, a peer-reviewed MDPI journal",
+    "apart": false
   }
 }
