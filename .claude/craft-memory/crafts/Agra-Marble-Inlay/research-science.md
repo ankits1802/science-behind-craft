@@ -145,3 +145,174 @@ Each line holds once the facts named pass the gates (outcomes pending at writing
 About 30 minutes of wall-clock time (first read to last write, 2026-12-04, by the system clock), about 135 tool calls. Tokens were not metered by this agent: the context ended near 200k tokens, most of it cached; the lead's session log has the exact count. Proposals: 68 of 80 (four batches: 20, 20, 20, 8). Source reads: the hourly 480 was spent, which is what stopped the wave.
 
 New sources: 13 works (A 5: Shushakova 2013, Ocak 2009, Fan 2021, Kozowyk 2016, Nair 2024; B 6: USGS *Natural Gemstones*, Pratt 1901, Jensen 2001 as read, Smith College, Rzepa 2011, NPS; C 2 as read: Earle, and Hänni 2021, which may lift to A on its DOI). Short of the lane's target of 30 new works with 20 A; wave 2 should start from the five reads listed above.
+
+---
+
+# Wave 2 (science lane), 2026-12-04
+
+Keys `agr-sci2-NNN`. Written as the wave runs; the summary sections come at the end.
+
+## Proposals sent, wave 2
+
+### Batch 1 (20, queued at positions 91 to 110; no refusal at intake)
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-sci2-001 | 5c111793 | CHEMISTRY | G21 | Agate's pore iron oxidises to ferric iron, hematite on heating; ferric iron gives carnelian red (Li 2023) | queued |
+| agr-sci2-002 | 30ba3a45 | MATERIALS | G09 | Carnelian beads (Pamir, Iron Age) translucent with vitreous lustre (Li 2023) | queued |
+| agr-sci2-003 | 536ba089 | CHEMISTRY | G21 | Blue turquoise = Cu octahedra; blue-to-yellow shift set by Fe (Wang and Guo 2021) | queued |
+| agr-sci2-004 | 65950508 | PHYSICS | G21 | Cu2+ d-d absorption band ~673 nm, orange-red, to 800 nm with Fe2+ (Wang and Guo 2021) | queued |
+| agr-sci2-005 | eba92fd6 | CHEMISTRY | G21 | Fe3+ gives turquoise green; Fe3+ for Al yellow; more Fe brown (Wang and Guo 2021) | queued |
+| agr-sci2-006 | 84a1eda8 | CHEMISTRY | G21 | Malachite = blue-green basic copper carbonate Cu2CO3(OH)2 (Peng 2022) | queued |
+| agr-sci2-007 | 6b6e307b | PHYSICS | G02 | Meyer hardness: calcite 2.2, quartz 14, corundum 27 GPa (Mohs 3, 7, 9) (Masuda 2018) | queued |
+| agr-sci2-008 | c6712c65 | PHYSICS | G02 | Meyer hardness: talc 0.5, gypsum 1.7 GPa (Masuda 2018) | queued |
+| agr-sci2-009 | ba11f4fb | PHYSICS | G06 | Particles softer than the surface cause little wear (DoITPoMS, Cambridge) | queued |
+| agr-sci2-010 | 5654e510 | PHYSICS | G06, G07 | Angular > rounded; larger particles more wear (DoITPoMS; Heino 2018) | queued |
+| agr-sci2-011 | 59d76d64 | PHYSICS | G06 | Abrasion by plastic grooving or brittle fracture chips (DoITPoMS) | queued |
+| agr-sci2-012 | 0f9bf977 | PHYSICS | G06 | Wear rate drops suddenly at material/abrasive hardness ratio ~0.8 (Heino 2018) | queued |
+| agr-sci2-013 | ee048a4f | PHYSICS | G19 | Beeswax DSC: melting onset 45.5 °C, peak 70 °C; others ~63 °C (Bucio 2021) | queued |
+| agr-sci2-014 | 2b3606ce | PHYSICS | G19 | Stick-lac and shellac soften at 65-70 °C, melt ~10° higher (Baboo and Goswami 2010) | queued |
+| agr-sci2-015 | 64fa03ff | PHYSICS | G19 | No sharp melting point; shellac's depends on source (Baboo and Goswami 2010) | queued |
+| agr-sci2-016 | c60d6889 | MATERIALS | G19 | Lac resin's adhesive quality: setting jewels, sword hilts, mending pottery (Baboo and Goswami 2010) | queued |
+| agr-sci2-017 | 357c02df | MATERIALS | G05, G19 | Lac residue made into a grinding wheel for jade, still used (Baboo and Goswami 2010) | queued |
+| agr-sci2-018 | bd974677 | BOTANY | G19 | Shellac from Kerria lacca on kusum, palas, Ziziphus mauritiana (Baboo and Goswami 2010) | queued |
+| agr-sci2-019 | 18fadf36 | MATERIALS | G19 | Rosin (colophony): solid, brittle conifer resin; colourless to black (Kugler 2019) | queued |
+| agr-sci2-020 | f20315b2 | CHEMISTRY | G19 | Resin acids C19H29COOH up to 95 wt% of rosin (Kugler 2019) | queued |
+
+### Batch 2 (20 sent, 19 queued at positions 79 to 97; 022 refused at intake: a quote over 300 characters, re-sent fixed in batch 3)
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-sci2-021 | 4563ed36 | MATERIALS | G09, G01 | Lapis semitranslucent to opaque; Mohs 5-6 by its mix of minerals (GIA) | queued |
+| agr-sci2-022 | none | GEOLOGY | G09, G21 | Turquoise forms where acidic copper-rich groundwater meets P and Al minerals (GIA) | refused at intake (quote over 300 characters); re-sent |
+| agr-sci2-023 | 78b2d11e | MATERIALS | G09 | Turquoise: aggregate of microscopic crystals; packing sets porosity and lustre (GIA) | queued |
+| agr-sci2-024 | a49fa115 | HISTORY | G05 | V&A watercolour, Lucknow c. 1815-20: a woman polishing carnelians on a bow lathe | queued |
+| agr-sci2-025 | 3b4cedca | GEOLOGY | G23 | Pyrophyllite Al2O3.4SiO2.H2O, like talc; Mahoba, Hamirpur, Jhansi, Lalitpur (IBM 2022) | queued |
+| agr-sci2-026 | 3c4a9951 | MATERIALS | G23 | Pyrophyllite harder than talc; soft, used extensively in handicrafts (IBM 2022) | queued |
+| agr-sci2-027 | 47a3a8c0 | MATERIALS | G23 | Talc hydrous Mg silicate; steatite; soapstone ~50 % talc, soft and soapy (IBM 2020) | queued |
+| agr-sci2-028 | 54da77fe | MATERIALS | G23 | Soapstone melting point 1,630 °C; useful in sculpturing (IBM 2020) | queued |
+| agr-sci2-029 | abe39f6a | CHEMISTRY | G21 | Malachite: CO3 groups among three Cu(O,OH)6 octahedra in chains (Perkins, LibreTexts) | queued |
+| agr-sci2-030 | be94cae9 | CHEMISTRY | G19 | Epoxies: thermosets; oxirane ring cross-links with amine hardener (Griswold and Uricheck 1998) | queued |
+| agr-sci2-031 | be762ebd | MATERIALS | G19 | Epoxies resist solvents, inert, strong, negligible shrinkage (Griswold and Uricheck 1998) | queued |
+| agr-sci2-032 | 5e8ff6ec | MATERIALS | G19 | Araldite AY series used for yellowing resistance and faster cure; HXTAL 48-72 h (Griswold and Uricheck 1998) | queued |
+| agr-sci2-033 | 54d48b51 | MATERIALS | G19 | Epoxy resin or hardener can migrate into stone and stain it (Griswold and Uricheck 1998) | queued |
+| agr-sci2-034 | 52575529 | GEOLOGY | G17 | Marble's colours from impurities: hematite pink to brown, limonite yellow, chlorite green, graphite black (Zăuleț 2022) | queued |
+| agr-sci2-035 | c73d65b6 | CHEMISTRY | G14 | Black crust up to 1 mm: SOx on CaCO3 makes gypsum, which traps carbon (Zăuleț 2022) | queued |
+| agr-sci2-036 | 8e7d0971 | CHEMISTRY | G15 | Rain's carbonic acid turns CaCO3 to soluble bicarbonate; humid climates take the polish (Zăuleț 2022) | queued |
+| agr-sci2-037 | df1036f9 | CHEMISTRY | G14 | SO2 and NOx with water make sulphuric and nitric acids (Zăuleț 2022) | queued |
+| agr-sci2-038 | 5e6074c8 | PHYSICS | G11 | Thermal microcracking raises marble's low porosity and water uptake (Zăuleț 2022) | queued |
+| agr-sci2-039 | 93d14321 | CHEMISTRY | G15 | Malachite effervesces in cold dilute HCl (Perkins, LibreTexts) | queued |
+| agr-sci2-040 | eba0cd5c | CHEMISTRY | G15 | 5 % HCl: calcite fizzes, dolomite only powdered, aragonite to varying degrees (Perkins, LibreTexts) | queued |
+
+### Batch 3 (19, queued at positions 76 to 94; no refusal at intake)
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-sci2-022 | 990f9c33 | GEOLOGY | G09, G21 | Turquoise forms where acidic copper-rich groundwater meets P and Al minerals; semitranslucent to opaque (GIA), re-sent fixed | queued |
+| agr-sci2-041 | 89cebe10 | PHYSICS | G02 | Meyer hardness: fluorite 2.1, apatite 7.0, orthoclase 9.3, topaz 23 GPa (Masuda 2018) | queued |
+| agr-sci2-042 | d0267348 | PHYSICS | G02, G03 | Vickers: mild steel ~9 GPa, diamond ~70-100 GPa (University of Cambridge) | queued |
+| agr-sci2-043 | 8adce10a | PHYSICS | G02 | Vickers test: square pyramid diamond dent; area to force ratio (University of Cambridge) | queued |
+| agr-sci2-044 | 480dcaf7 | CHEMISTRY | G21 | Carnelian's red-orange is iron, from formation or lateritic sediments (Kenoyer et al. 2025) | queued |
+| agr-sci2-045 | 30c573eb | CHEMISTRY | G21 | Iron-rich agate reddens on heating as iron oxidises; geothermal or sun (Kenoyer et al. 2025) | queued |
+| agr-sci2-046 | fa00f254 | MATERIALS | G21 | Unheated agate greyish yellow; best carnelian human-made by controlled heating, Khambhat (Kenoyer et al. 2025) | queued |
+| agr-sci2-047 | 79173307 | PHYSICS | G09 | Heated carnelian semi-translucent deep red-orange; unheated dull yellow-grey (Kenoyer et al. 2025) | queued |
+| agr-sci2-048 | f3ca9d4e | MATERIALS | G09 | Gem coral semitranslucent to opaque (USGS) | queued |
+| agr-sci2-049 | 9286c1bd | MATERIALS | G01, G09 | Malachite hardness 3.5-4, adamantine, transparent to translucent (Perkins, LibreTexts, C) | queued |
+| agr-sci2-050 | 70ce221f | MATERIALS | G21 | Malachite usually fine-grained, massive, colloform or banded (Perkins, LibreTexts) | queued |
+| agr-sci2-051 | 421164c1 | PHYSICS | G05 | Cambay bow drill: string turned round the shank, coconut-shell bearing, leg pressure (Penn Museum Expedition, C) | queued |
+| agr-sci2-052 | a49b14e4 | PHYSICS | G06 | Metals wear by plastic deformation, ceramics by brittle fracture (DoITPoMS) | queued |
+| agr-sci2-053 | 87928287 | PHYSICS | G19 | Beeswax ductile; candelilla and paraffin brittle (Bucio 2021) | queued |
+| agr-sci2-054 | 4cfe7918 | MATERIALS | G21 | Turquoise's adsorbed water <2 %, varies with humidity, affects colour (Wang and Guo 2021) | queued |
+| agr-sci2-055 | a2c86e65 | GEOLOGY | G21 | Turquoise in limonite or sandstone; matrix marks dark brown or tan (GIA) | queued |
+| agr-sci2-056 | f326b024 | CHEMISTRY | G21 | Carnelian beads: Si and O 98 wt%, alpha-quartz (Li 2023) | queued |
+| agr-sci2-057 | d04fc22d | MATERIALS | G19 | Polyester resins adopted by the marble industry after World War II (Griswold and Uricheck 1998) | queued |
+| agr-sci2-058 | a80e7cf4 | PHYSICS | G08 | Epoxy with wax and fumed silica emulates translucent marble (Griswold and Uricheck 1998) | queued |
+
+### Batch 4 (15 sent: 14, then 060 re-sent fixed; queued at positions 77 to 90)
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-sci2-059 | 342b54c6 | CHEMISTRY | G17 | Iron stains from pyrite and siderite in the stone or from nearby iron (Campanella 2022) | queued |
+| agr-sci2-060 | 1782534d | CHEMISTRY | G17 | Rust stains brownish; lepidocrocite turns to goethite and hematite (Campanella 2022); first send refused at intake (quote over 300 characters), re-sent fixed | queued |
+| agr-sci2-061 | 16262829 | CHEMISTRY | G17, G20 | Carboxylic acids (citrate, oxalic, tartaric) chelate iron to clean stains (Campanella 2022) | queued |
+| agr-sci2-062 | e246b012 | GEOLOGY | G21 | Marble: metamorphosed limestone of calcite CaCO3, dolomite CaMg(CO3)2 or both (Zăuleț 2022) | queued |
+| agr-sci2-063 | 8ad5a373 | PHYSICS | G11 | Day-night heating stresses calcite grain boundaries: microcracks, grains detach (Zăuleț 2022) | queued |
+| agr-sci2-064 | 469de40f | CLIMATE | G15 | Marble decays faster in humid climates, lasts longer in dry ones (Zăuleț 2022) | queued |
+| agr-sci2-065 | 04451299 | CHEMISTRY | G21 | Turquoise group formula A0-1B6(PO4)4(OH)8·4H2O, Cu2+ at A (Wang and Guo 2021) | queued |
+| agr-sci2-066 | 44b2c421 | PHYSICS | G21 | Turquoise Fe3+ peaks 422 and 428 nm, band 370 nm (Wang and Guo 2021) | queued |
+| agr-sci2-067 | c9da1324 | GEOLOGY | G23 | Rajasthan the hub of talc; resources 316 Mt (2015), Rajasthan 57 % (IBM 2020) | queued |
+| agr-sci2-068 | 91a2a20f | PHYSICS | G06 | Hard means less tough; best wear resistance at intermediate values (DoITPoMS) | queued |
+| agr-sci2-069 | 30f1a975 | GEOLOGY | G21 | Deccan Traps agates geochemically alike; traced only to Deccan agate (Kenoyer et al. 2025) | queued |
+| agr-sci2-070 | cefa3b36 | MATERIALS | G19, G05 | Shellac adhesive to 130 °C for binding grinding wheels to shafts (Baboo and Goswami 2010) | queued |
+| agr-sci2-071 | a8c20d93 | ECOLOGY | G19 | ~50,000 lac insects per kg of lac resin (Baboo and Goswami 2010) | queued |
+| agr-sci2-072 | cdb695ee | PHYSICS | G02, G03 | Synthetic diamond polycrystalline; finer grains harder, up to 200 GPa Vickers (University of Cambridge) | queued |
+
+## Wave 2 sources
+
+Grades: "as read" is what `read_source` reported at the address cited; where a DOI was given beside an open copy, the gate should grade the work by its DOI (lesson 18), shown after the arrow. Held: KalaVigyan already held the work for another page (never this page's own held sources, which stay with the repairs lane).
+
+| Work | Year | Grade | Licence | Gaps |
+|---|---|---|---|---|
+| Li, Xue, Wu et al., "Artificial coloration of ancient agate beads: a mineralogical study", *Heritage Science*, doi 10.1186/s40494-023-01039-7 (Wayback copy; the live page loops) | 2023 | C as read, A by DOI | CC BY 4.0 | G21, G09 |
+| Wang and Guo, "The impact of trace metal cations and absorbed water on colour transition of turquoise", *R. Soc. Open Sci.* 8: 201110, doi 10.1098/rsos.201110 (PMC8074670, Wayback copy) | 2021 | B as read, A by DOI | CC BY 4.0 | G21 |
+| Peng, Hills-Kimball et al., "Exploring the Colors of Copper-Containing Pigments, Copper (II) Oxide and Malachite...", *Colorants* 1: 23, doi 10.3390/colorants1040023 (Wayback copy) | 2022 | C as read, A by DOI | CC BY 4.0 | G21 |
+| Masuda, Omori et al., "Loop energy: A useful indicator of the hardness of minerals from depth-sensing indentation tests", *J. Struct. Geol.*, doi 10.1016/j.jsg.2018.09.004 (accepted version, Shizuoka repository) | 2018 | C as read, A by DOI | CC BY-NC-ND 4.0 | G02 |
+| DoITPoMS, University of Cambridge, "Wear by hard particles - abrasion and erosion" (Tribology teaching package) | 2004 | B | CC BY-NC-SA 4.0 | G06 |
+| Heino, V., *The Effect of Rock Properties on the High Stress Abrasive Wear Behavior of Steels, Hardmetals and White Cast Irons*, doctoral thesis, Tampere University of Technology, Publication 1575 | 2018 | A as read (a thesis; the gate may record B) | none stated | G06, G07 |
+| Bucio, Moreno-Tovar et al., "Characterization of Beeswax, Candelilla Wax and Paraffin Wax for Coating Cheeses", *Coatings* 11: 261, doi 10.3390/coatings11030261 (Wayback copy) | 2021 | C as read, A by DOI | CC BY 4.0 | G19 |
+| Baboo, B. and Goswami, D. N., *Processing, Chemistry and Applications of Lac*, ICAR (archive.org) | 2010 | A | none stated | G19, G05 |
+| Kugler, Ossowicz et al., "Advances in Rosin-Based Chemicals", *Molecules* 24: 1651, doi 10.3390/molecules24091651 (PMC6539233, Wayback copy) | 2019 | B as read, A by DOI | CC BY 4.0 | G19 |
+| GIA, "Lapis Lazuli Description" (gia.edu/articles) | 2026 as fetched | B | none stated | G09, G01 |
+| GIA, "Turquoise Description" (gia.edu/articles) | 2026 as fetched | B | none stated | G09, G21 |
+| V&A, O19956, album of 53 drawings of occupations, Lucknow, c. 1815-20 | record | B | none stated | G05 |
+| Indian Bureau of Mines, *Indian Minerals Yearbook 2022*, 30.19 Pyrophyllite | 2024 | B | none stated | G23 |
+| Indian Bureau of Mines, *Indian Minerals Yearbook 2020*, 30.22 Talc, Soapstone and Steatite | 2021 | B | none stated | G23 |
+| Griswold, J. and Uricheck, S., "Loss Compensation Methods for Stone", *JAIC* 37(1): 89-110, doi 10.1179/019713698806082985 (CoOL copy) | 1998 | A | none stated | G19, G08 |
+| Zăuleț et al., "Evaluation of Marble Alteration Processes", *Sci. Bull. Valahia Univ. Mater. Mech.* 18(19), doi 10.2478/bsmm-2022-0015 | 2022 | C at the PDF, A by DOI | CC BY 4.0 | G11, G14, G15, G17 |
+| Perkins et al., *Mineralogy* (LibreTexts), sections 3.9 and 14.7.4 | 2022 | C | CC BY-NC-SA 4.0 | G01, G15, G21 |
+| University of Cambridge, "Harder than diamond: have scientists really found something tougher...?" (opinion) | 2016 | B | none stated | G02, G03 |
+| Kenoyer et al., "Tracing the origins of Carnelian ornaments in Northeast Africa...", *Archaeol. Anthropol. Sci.* 17: 121, doi 10.1007/s12520-025-02228-0 (held) | 2025 | A by DOI (C at the PDF) | CC BY 4.0 | G21, G09 |
+| Campanella et al., "A green approach to clean iron stains from marble surfaces", *Heritage Science* 10: 79, doi 10.1186/s40494-022-00715-4 (Wayback copy) | 2022 | C as read, A by DOI | CC BY 4.0 | G17 |
+| Penn Museum, *Expedition*, "Cambay Beadmaking" (held) | 1981 as fetched | C | none stated | G05 |
+| USGS, *Natural Gemstones* (wave 1's source, re-used for coral) | 2011 | B | US Government | G09 |
+
+Wave 2 added 21 works: 12 A (by DOI where given), 7 B, 2 C. With wave 1's 13 (5 A, 6 B, 2 C), the lane holds 34 works, about 17 A (18 if Hänni lifts on its DOI): past the target of 30 works, about 3 short of 20 A. Two of the A grades depend on the gate grading the DOI beside a Wayback or repository copy; Heino's thesis may be recorded B.
+
+## Wave 2: what each figure can now draw
+
+Once the facts pass the gates. Lesson 4 binds every line: these facts are about minerals, glues, wear and stone; the figures tie them to Agra only through the GI's lists.
+
+- **Fig. 1, the measured ruler.** Now drawable from one method: Meyer hardness by depth-sensing indentation (Masuda 2018): talc 0.5, gypsum 1.7, fluorite 2.1, calcite 2.2, apatite 7.0, orthoclase 9.3, quartz 14, topaz 23, corundum 27 GPa (007, 008, 041). Diamond comes from a second method, Vickers 70 to 100 GPa, with mild steel at about 9 GPa (042); the caption must say the two are different tests (043 explains Vickers). The ruler shows quartz 14 against calcite 2.2 and corundum 27, and steel's 9 below quartz. Malachite's Mohs rung: 3.5 to 4 (049, C source). Lapis: GIA's 5 to 6 against USGS's 5 to 5.5 (021 against wave 1's 003): a "sources differ" card.
+- **Fig. 9, the acid test.** Malachite fizzes in cold dilute HCl (039); dolomite only when powdered, aragonite to differing degrees (040); rain's carbonic acid turns calcite to soluble bicarbonate (036). Still missing: a source saying quartz does not react; the equation CaCO3 + 2H+ written out.
+- **Fig. 10, colour.** Turquoise: Cu2+ absorbs around 673 nm in the orange-red (004), Fe3+ peaks at 422 and 428 nm (066), Fe3+ turns it green, yellow, brown (005); its blue from Cu octahedra (003); formula (065). Malachite: Cu2CO3(OH)2 (006), carbonate groups among Cu(O,OH)6 octahedra (029). Carnelian: iron, oxidised to ferric iron and hematite by heat (001, 044, 045); unheated greyish yellow, best carnelian made by controlled heating, Khambhat (046). The spectrum band can be drawn for turquoise only; malachite and carnelian draw the element at its site, no band.
+- **Fig. 12, the beds.** Talc, steatite and soapstone defined (027); soapstone's melting point 1,630 °C and use in sculpture (028); Rajasthan the hub of talc (067); pyrophyllite like talc, harder, soft, used in handicrafts, found in Mahoba and Lalitpur (025, 026). Still no source naming the GI's selam, gorara or palewa as a mineral.
+- **Fig. 14, why marble stays white or stains.** Marble's colours from impurities: hematite pink to brown, limonite yellow, chlorite green, graphite black (034); iron stains from pyrite, siderite or nearby iron (059); rust's lepidocrocite turning to goethite and hematite (060); carboxylic acids chelate iron away (061).
+- **Fig. 16, translucency.** Carnelian translucent (002) and heated carnelian semi-translucent (047); lapis, turquoise and coral semitranslucent to opaque (021, 022, 048); malachite transparent to translucent as a mineral (049). Still missing: light transmission through marble by thickness; jasper and onyx.
+- **Fig. 18, marble in Agra's year.** Day-night heating stresses calcite grain boundaries, microcracks, grains detach (063); microcracking raises porosity and water uptake (038); decay faster in humid climates (064).
+- **Fig. 29, the bow.** A bow lathe polishing carnelians, Lucknow c. 1815-20 (024); the Cambay driller's bow string turned round the shank (051); lac residue made into a jade-grinding wheel (017); shellac adhesive binding grinding wheels to shafts (070). Still missing: the bow lathe's reversing stroke and any speed.
+- **Fig. 30, what grinds what.** The rule: particles softer than the surface cause little wear (009); the wear rate drops suddenly at a material-to-abrasive hardness ratio of about 0.8 (012), which gives the curve's threshold as a step, without data points; angular and larger grits cut more (010); grooving against brittle chipping (011, 052); hard against tough (068).
+- **Fig. 32, grit by grit.** Only that larger particles wear more (010). Grit sizes are still missing.
+- **Figs. 33, 34 and 70, the glue.** Thermometer bands: beeswax begins melting at 45.5 °C and peaks at 70 °C, others near 63 °C (013), beeswax ductile (053); stick-lac and shellac soften at 65 to 70 °C and melt about 10 °C higher, with no sharp melting point (014, 015). Colophony: solid, brittle conifer resin, resin acids C19H29COOH up to 95 % (019, 020), but no softening point. Epoxy: a thermoset that cross-links through its oxirane ring with an amine hardener (030), inert and strong (031); Araldite AY epoxies used in stone conservation (032); resin can stain stone (033); polyester adopted by the marble industry (057). Lac's adhesive history: setting jewels and sword hilts (016); shellac from Kerria lacca on kusum, palas and Ziziphus (018); 50,000 insects per kilogram (071).
+- **Fig. 40, acid on calcite.** Black crust up to 1 mm: sulphur oxides make gypsum, which traps carbon (035); SO2 and NOx with water make sulphuric and nitric acids (037); carbonic acid in rain (036).
+- **Figs. 64, 67, 69.** 64: mild steel about 9 GPa against quartz 14 GPa (042, 007); the chisel is not "mild steel" in any source, so the caption names the source's metal. 67: malachite and aragonite react (039, 040). 69: gypsum 1.7 GPa (008).
+- **Fig. 81, sources differ.** Fluorite (Mohs 4) measured 2.1 GPa, below calcite (Mohs 3) at 2.2 GPa (041, 007); lapis 5 to 6 against 5 to 5.5.
+
+## Wave 2: still missing, with what was searched
+
+- **G07 grit sizes.** ISO 6344-3 is not open (ANSI preview 403; iTeh sample PDF unreadable; iTeh catalogue page gives no values, C). FEPA tables exist only in trade charts (C). Not proposed.
+- **G05 the bow drive.** Kenoyer and Vidale 1992 (harappa.com, C, OCR garbled); core.ac.uk 403; Getty, Bedini not open. The mechanism of a reversing bow lathe and its speed are not held.
+- **G23 the GI's local stones.** No A or B source names selam, gorara or palewa as minerals. The Varanasi Soft Stone GI document (held, C) calls soft stone pyrophyllite; NABARD (C) places Mahoba's Gaura stone in Gaurahari village. Neither proposed.
+- **G08 light through marble by thickness.** Searched "marble translucency light transmission slab thickness" (nothing on stone); the Beinecke Library's 1¼-inch marble panels: Yale pages 404 or empty.
+- **G19 colophony's softening point; araldite named as BADGE.** Getty's Selwitz PDF unreadable; CAMEO and Stone World 403; Elsevier reviews unparsed. FAO's beeswax and shellac values were read but their degree signs are garbled ("74-780C"), so not used.
+- **G20 polishing compounds.** King et al. 2014 (calcium oxalate on marble): ACS 403.
+- **G17 Macchia 2022.** The Wayback copy holds only its references.
+- **G02 the inlay stones' own indentation hardness and silicon carbide's.** Broz 2006 (RRUFF 403, De Gruyter 405); Winchell 1945 (scanned); Andrews 1991 (NRCan) landing page only.
+- **Turquoise, malachite chromophore spectra beyond turquoise.** Malachite's Cu2+ band not found in an open mineral source.
+
+## Wave 2: proposals and outcomes
+
+74 sends under 72 keys (`agr-sci2-001` to `-072`): all 72 queued; two first sends (022, 060) were refused at intake for a quote over 300 characters and re-sent fixed. Six of the lane's 80 are left for the settle pass. At the last `my_work` (after batch 4) none had cleared the gates. The settle pass should read every `agr-sci-` and `agr-sci2-` key once the queue drains.
+
+## Wave 2: tokens and minutes
+
+About 40 minutes of wall-clock time (about 19:03 to 19:43 UTC, 2026-12-03, by the queue's timestamps and the system clock), about 110 tool calls. Source reads: about 60 `read_source` texts and about 45 quote checks, near 105 of the shared hourly 480; 13 `search_sources` searches; my_work twice (after batches 2 and 4); `get_proposal` never. Tokens were not metered by this agent; the context ended near 200k tokens, most of it cached. The lead's session log has the exact count.
