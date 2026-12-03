@@ -176,8 +176,12 @@ async function citations(chosen) {
   return held;
 }
 
+const VOLATILE_PARAM = /^(x-amz-[a-z-]+|utm_[a-z]+|expires|signature|key-pair-id|policy|token|fbclid|gclid)$/i;
+
 function bare(url) {
-  return String(url ?? "").split("?")[0].split("#")[0];
+  const [path, query = ""] = String(url ?? "").split("#")[0].split("?");
+  const kept = query.split("&").filter((pair) => pair && !VOLATILE_PARAM.test(decodeURIComponent(pair.split("=")[0])));
+  return kept.length ? `${path}?${kept.join("&")}` : path;
 }
 
 function keyed(table, url) {
@@ -226,6 +230,8 @@ function worked(held) {
       source.publisher = known ? `${known[1]}, via the Internet Archive` : `${host}, via the Internet Archive`;
     }
     if (source.publisher && BOILERPLATE.test(String(source.publisher).trim())) source.publisher = null;
+    source.href = named?.href ?? kind?.href ?? source.url;
+    if (/[?&](x-amz-signature|signature|expires)=/i.test(source.href ?? "")) console.warn(`warning: ${source.title} links to a signed address that expires; give its stable address as "href" in source-titles.json`);
   }
   const groups = new Map();
   const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);
@@ -593,7 +599,7 @@ function sourceList(held, numbers, counts, drawnCounts) {
       const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${source.workKind ? `${source.reliability} · ${escaped(source.workKind)}` : RELIABILITY[source.reliability]}</span>` : "";
       const supports = supportLine(counts.get(id) ?? 0, drawnCounts.get(id) ?? 0);
       const from = source.page !== ownPage ? `<span class="mg">From the ${escaped(names.get(source.page) ?? source.page)} monograph</span>` : "";
-      const link = source.url ? `<a class="kv-src-link" href="${escaped(source.url)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
+      const link = source.href ? `<a class="kv-src-link" href="${escaped(source.href)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
       return `<li class="kv-src-li"><button type="button" class="src" data-g="g${n}" aria-pressed="false"><b>${n}</b><span class="src-main"><span class="src-t">${escaped(source.title)}</span><small>${by ? `<span>${escaped(by)}</span>` : ""}${grade}<span>${supports}</span></small>${from}</span></button>${link}</li>`;
     });
     return rows.length ? `<div class="src-group"><h3>${title}</h3><ul>${rows.join("")}</ul></div>` : "";
@@ -620,7 +626,7 @@ function citeData(held, numbers, quotes) {
   for (const [id, n] of numbers) {
     const source = held.sources[id];
     const scope = source.page !== ownPage ? `${names.get(source.page) ?? source.page} monograph` : "";
-    s[`g${n}`] = [n, shortTitle(source.title), source.title, byline(source), source.year, source.reliability, source.url, scope];
+    s[`g${n}`] = [n, shortTitle(source.title), source.title, byline(source), source.year, source.reliability, source.href, scope];
   }
   return JSON.stringify({ s, c: quotes }).replace(/</g, "\\u003c");
 }
