@@ -72,6 +72,23 @@
         }
       ]
     },
+    "12f6cffe-ab33-4181-884a-c00b2c28fde3": {
+      "text": "Bhadra and colleagues identified about 550 operational marble quarries at Makrana as of 2003, while a 2017 satellite image shows 745 functional sites, Kaur reports.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Bhadra et al. (2007) identifying about 550 operational quarries as of 2003, while a 2017 satellite image shows 745 functional sites",
+          "locator": "section 3.1, p. 4, lines 165-166"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Makrana Marble has been quarried near Makrana, Rajasthan, for over four hundred years.",
+          "locator": "section 3.1, p. 4, line 161"
+        }
+      ]
+    },
     "45d870eb-8346-4d13-800a-1e0de090c19e": {
       "text": "Business Standard reported in 2025 a demand to restore entry through the Taj Mahal's south gate, closed to entry in 2017, to raise tourist footfall for the shopkeepers and artists there.",
       "field": "OVERVIEW",
@@ -140,6 +157,40 @@
         }
       ]
     },
+    "03dd367d-196a-4a49-8555-2dc6281c38fd": {
+      "text": "Erskine's 1908 account, quoted by Kaur, gives Makrana's marble quarries as 30 to 75 feet deep, with a yearly out-turn averaging about 900 or 1000 tons.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The quarries vary in depth from 30 to 75 feet and the yearly out-turn averages about 900 or 1000 tons.",
+          "locator": "section 3.1, p. 6, lines 212-213 (Erskine 1908)"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Erskine (1908) further documented the quarries of Makrana Marble and its use in building the Victoria",
+          "locator": "section 3.1, p. 6, line 206"
+        }
+      ]
+    },
+    "e016525b-d276-47dc-9e28-4cbdfe7afc63": {
+      "text": "Erskine's 1908 account, quoted by Kaur, says twenty-six Makrana quarries were being worked, employing about 100 labourers daily, mostly of the Silawat caste of Muhammadans.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "There are now twenty-six quarries being worked, which give employment to about 100 labourers daily, mostly of the Silawat caste of Muhammadans",
+          "locator": "section 3.1, p. 6, lines 215-216 (Erskine 1908)"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Erskine (1908) further documented the quarries of Makrana Marble and its use in building the Victoria",
+          "locator": "section 3.1, p. 6, line 206"
+        }
+      ]
+    },
     "f5c8cccb-00c7-43de-942d-55dbe78f772b": {
       "text": "Gems & Gemology says that in India the term parchin kari is used both for the simple form of inlay and for the intricate examples found throughout the Taj Mahal.",
       "field": "OVERVIEW",
@@ -205,6 +256,45 @@
           "sourceId": "c2587cf0-a709-501b-acf4-5ce0005e4c2d",
           "quote": "which had been adapted into the local Mughal style and came to be known as parchin kari, literally meaning 'driven in'.",
           "locator": "paragraph 4"
+        }
+      ]
+    },
+    "bec39c95-be53-4324-8fe4-a132ab84a436": {
+      "text": "Kaur writes that many of Makrana's quarry workers are descendants of Iranian families who migrated during Shah Jahan's reign.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Makrana Marble has been quarried near Makrana, Rajasthan, for over four hundred years.",
+          "locator": "section 3.1, p. 4, line 161"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "employing mainly unskilled to semi-skilled workers, many of whom are descendants of Iranian families who migrated during Shah Jehan's reign",
+          "locator": "section 3.1, p. 4, lines 162-163"
+        }
+      ]
+    },
+    "d558b3de-ae9a-4f9f-a6ab-a405324de086": {
+      "text": "Kaur wrote in 2026 that Makrana hosts around 800 quarries, from small manual operations to larger semi-mechanical ones, employing mainly unskilled to semi-skilled workers.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "town currently hosts around 800 odd quarries, ranging from small manual operations to larger semimechanical ones, employing mainly unskilled to semi-skilled workers",
+          "locator": "section 3.1, p. 4, line 162"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Makrana Marble has been quarried near Makrana, Rajasthan, for over four hundred years.",
+          "locator": "section 3.1, p. 4, line 161"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Boletín Geológico y Minero, 137 (1), 2026, 012",
+          "locator": "running head, p. 4, line 152"
         }
       ]
     },
@@ -1263,6 +1353,28 @@
         }
       ]
     },
+    "f565cf92-62fe-4bd4-b888-b3a76fcb992f": {
+      "text": "A Cambay bead driller turns the bow's string around the drill shank, which turns in a coconut-shell bearing cupped in his palm, and uses his leg to apply a controlled downward force.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e470a673-0c65-512e-a71e-ee9f485d04b8",
+          "quote": "His leg is positioned over the work in such a way as to allow him to use it to apply a carefully controlled downward force.",
+          "locator": "paragraph 20"
+        },
+        {
+          "sourceId": "e470a673-0c65-512e-a71e-ee9f485d04b8",
+          "quote": "He then places his right arm under his right leg, turns the string of the bow around the drill shank, places the tip of the drill on the object to be perforated, adjusts the water and begins to work.",
+          "locator": "paragraph 20"
+        },
+        {
+          "sourceId": "e470a673-0c65-512e-a71e-ee9f485d04b8",
+          "quote": "He cups a small (ca. 5 by 5 cm.) fragment of hard coconut shell in his right palm. This acts as the top bearing in which the drill shank turns.",
+          "locator": "paragraph 20"
+        }
+      ]
+    },
     "c5b839f7-df22-4761-9df8-d255e7baca1d": {
       "text": "A corundum's hardness is often misjudged: made into a wheel it may cut less well than another of the same hardness, because their cutting efficiency differs.",
       "field": "CHEMISTRY",
@@ -1289,6 +1401,18 @@
           "sourceId": "9a9ab572-ba3c-5ea2-9ae0-c2de31811c05",
           "quote": "Hand sample: effervesces in dilute hydrochloric acid without powedering, can fluoresce under UV light, single clear crystals exibit birefringence ('double refraction').",
           "locator": "Distinguishing Features row"
+        }
+      ]
+    },
+    "117017f4-2314-455a-866b-eee15f17c340": {
+      "text": "A heated carnelian flake fragment was semi-translucent with the deep red-orange typical of heated carnelian, while a dull yellow-grey flake was probably unheated carnelian.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "431d74f3-96bd-5d82-9dfc-4ff27abc1987",
+          "quote": "The color of the flake is a dull yellow grey that indicates it is probably unheated carnelian. The other flake fragment (D417, Fig. 3b) is semi translucent with a deep red orange color that is typical of heated carnelian.",
+          "locator": "Results, p. 11, lines 718-721"
         }
       ]
     },
@@ -1435,6 +1559,40 @@
         }
       ]
     },
+    "c5ac28e4-7b02-4160-8faa-65c8b83c9442": {
+      "text": "Carboxylic acids, citrate above all but also oxalic and tartaric acid, have been the compounds most used to remove iron stains from stone, for their lower aggressiveness and their iron-chelating capacity.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "77074294-71d6-5ef0-9a5d-529104e6f49f",
+          "quote": "Generally, carboxylic acids have been the most used compounds in the cultural heritage sector, both for their lower aggressiveness towards artifacts and for their chelating capacity of iron.",
+          "locator": "Introduction, paragraph 13"
+        },
+        {
+          "sourceId": "77074294-71d6-5ef0-9a5d-529104e6f49f",
+          "quote": "One of the most used complexing agents has been the citrate [5, 16, 17], although other carboxylic acids, such as oxalic and tartaric acid, have also been tested.",
+          "locator": "Introduction, paragraph 14"
+        }
+      ]
+    },
+    "b54eee38-f658-40f7-bb92-5a836fed305f": {
+      "text": "Carnelian beads analysed from the Pamir Plateau contained silicon, oxygen, sodium, potassium, calcium and iron, silicon and oxygen making up 98 % by weight, indicating alpha-quartz.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "61b19e7e-a690-58e4-99b4-ebec04a90204",
+          "quote": "All samples contained Si, O, Na, K, Ca, and Fe. Si and O account for 98wt.% of the elements in weight percent (Table 2), indicative of the chemical composition of the α-quartz mineral [51].",
+          "locator": "Results, paragraph 28"
+        },
+        {
+          "sourceId": "61b19e7e-a690-58e4-99b4-ebec04a90204",
+          "quote": "systematic mineralogical analyses were conducted on carnelian beads from an Iron Age cemetery on the Pamir Plateau",
+          "locator": "Conclusions, paragraph 57"
+        }
+      ]
+    },
     "1dea4c66-3f91-4def-b4d9-9aae792aef02": {
       "text": "Chalcedony, chrysoprase and heliotrope resisted grinding most (GH 167-174); chalcedony is twisted fibres of microcrystalline alpha-quartz, and its intertwined microstructure gives it an outstanding grinding hardness.",
       "field": "CHEMISTRY",
@@ -1531,6 +1689,18 @@
           "sourceId": "e87761de-c889-5a69-b169-93fa79a0598f",
           "quote": "In fact, while each mineral on the list is harder than the one before it, the relative measured hardnesses (vertical axis) are not linear. For example apatite is about three times harder than fluorite and diamond is three times harder than corundum.",
           "locator": "section 2.6, paragraph 10"
+        }
+      ]
+    },
+    "bede7eba-fdef-4977-bf10-a1777d3f51cf": {
+      "text": "Epoxy fills that incorporate microcrystalline wax with fumed silica as a filler can effectively emulate large-crystal translucent marbles.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "Repairs that incorporate microcrystalline wax along with fumed silica as a filler for epoxy can effectively emulate large-crystal translucent marbles (Craft 1996).",
+          "locator": "Epoxy fills, lines 9-11"
         }
       ]
     },
@@ -1731,6 +1901,23 @@
         }
       ]
     },
+    "1489cb05-f185-44fc-b5f2-ee2649073132": {
+      "text": "In copper-rich turquoise, double absorption peaks at 422 and 428 nm in the violet-blue are caused by electron transitions of Fe3+, with a weak Fe3+ band at 370 nm in the ultraviolet.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "In addition, the double absorption peaks at 422 and 428 nm in the violet-blue region are caused by the electron transition of Fe3+ (6A1 → 4E and 4A1(4G)), while the weak absorption band in the ultraviolet region of 370 nm is caused by the Fe3+ electron transition",
+          "locator": "3.2 UV-Vis spectra, paragraph 41"
+        },
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "For Cu-rich turquoise (figure 4a), the absorption band in the orange-red region occurs around 673 nm due to the d-d electron transition of Cu2+ [6]",
+          "locator": "3.2 UV-Vis spectra, paragraph 41"
+        }
+      ]
+    },
     "65f6a085-0cab-414f-a826-299a816b8388": {
       "text": "In depth-sensing indentation tests, fluorite (Mohs 4) gave a Meyer hardness of 2.1 GPa, apatite (5) 7.0 GPa, orthoclase (6) 9.3 GPa and topaz (8) 23 GPa.",
       "field": "CHEMISTRY",
@@ -1853,6 +2040,23 @@
           "sourceId": "b4ebc3ee-621a-561d-8996-f1848c90d1c3",
           "quote": "Twodimensional finite-element simulations are used to elucidate microcracking initiation and propagation in calcitic",
           "locator": "p. 1265, Introduction"
+        }
+      ]
+    },
+    "c5befbdc-c775-4d0b-9fe6-0edc7348bc52": {
+      "text": "In flexural and tensile tests, beeswax was ductile while candelilla and paraffin waxes were brittle.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "69595e3e-c8c2-57fe-8fcd-0773d4469897",
+          "quote": "A study on the physical and mechanical properties of beeswax (BW), candelilla wax (CW), paraffin wax (PW) and blends was carried out",
+          "locator": "Abstract, paragraph 2"
+        },
+        {
+          "sourceId": "69595e3e-c8c2-57fe-8fcd-0773d4469897",
+          "quote": "In the flexural and tensile tests, BW was ductile; CW and PW were brittle.",
+          "locator": "Abstract, paragraph 2"
         }
       ]
     },
@@ -2311,6 +2515,23 @@
         }
       ]
     },
+    "2fe02f5f-9213-4474-b09f-728d89804045": {
+      "text": "Rust stains on stone are brownish iron compounds; the lepidocrocite generally found in them tends to transform over time into goethite and hematite.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "77074294-71d6-5ef0-9a5d-529104e6f49f",
+          "quote": "The detailed mechanism for rust formation is highly complex [11]; depending on the pH value, different compounds, all characterized by a brownish color, are formed.",
+          "locator": "Introduction, paragraph 12"
+        },
+        {
+          "sourceId": "77074294-71d6-5ef0-9a5d-529104e6f49f",
+          "quote": "Typically, in the iron stains, lepidocrocite has been generally found which tends to transform itself over time into better-defined forms, such as goethite and hematite [15].",
+          "locator": "Introduction, paragraph 12"
+        }
+      ]
+    },
     "d35eb39c-7b98-417f-98b0-1d7dcb3b4f53": {
       "text": "Scanning electron microscopy found the carbonaceous particles at the surface of the Taj Mahal to average about 1 micrometre in size.",
       "field": "CHEMISTRY",
@@ -2342,6 +2563,23 @@
           "sourceId": "c72fc97e-b65a-5bda-aac8-a0b44957993a",
           "quote": "Calcium sulphite hemi-hydrate is not a stable product and rapidly oxidized to gypsum (CaSO4·2H2O) by the oxygen in the presence of water",
           "locator": "p. 213, Introduction"
+        }
+      ]
+    },
+    "95e7f6e8-8021-49cb-a94c-0289b6e0f35b": {
+      "text": "Synthetic diamonds are polycrystalline aggregates of small grains; the smaller the grain size, the more grain boundaries and the harder the material, some reaching a Vickers hardness of up to 200 GPa.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "2aa567ec-bee7-59b5-bf15-719ee84afaa7",
+          "quote": "Producing diamonds synthetically creates stones that are polycrystalline and made up of aggregates of much smaller crystallites or \"grains\" ranging from a few microns down to several nanometers in size.",
+          "locator": "paragraph 20"
+        },
+        {
+          "sourceId": "2aa567ec-bee7-59b5-bf15-719ee84afaa7",
+          "quote": "The smaller the grain size, the more grain boundaries and the harder the material. Recent research on some synthetic diamond has shown it to have a Vickers hardness of up to 200 GPa.",
+          "locator": "paragraph 20"
         }
       ]
     },
@@ -2582,6 +2820,23 @@
         }
       ]
     },
+    "acfa0d37-260d-48fc-9491-32671797842a": {
+      "text": "Turquoise, a hydrated copper aluminium phosphate, belongs to a mineral group with the general formula A0-1B6(PO4)4(OH)8·4H2O, mostly Cu2+ or Fe2+ at A and Al3+ and Fe3+ at B.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "The general formula for the turquoise group can be written as A0-1B6(PO4)4(OH)8·4H2O with Cu2+ or Fe2+ as the most popular constituents at the A-position and Al3+ and Fe3+ at the B-position.",
+          "locator": "1. Introduction, paragraph 6"
+        },
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "Turquoise, a hydrated copper aluminium phosphate, is a main mineral in the turquoise group which consists of at least six isostructural end-members",
+          "locator": "1. Introduction, paragraph 6"
+        }
+      ]
+    },
     "4cee4d7c-e89b-47b9-80fc-51d6ecdb2a77": {
       "text": "Waste burning emissions gave a fractional cover of the Taj's surface of 0.73 (±0.67) a year, and dung cake burning an additional 5.7 × 10-2 (±1.6 × 10-2).",
       "field": "CHEMISTRY",
@@ -2652,6 +2907,18 @@
         }
       ]
     },
+    "fb6508de-3f77-49cb-a5dd-ad576e128a06": {
+      "text": "Among the agates of the Taj's mosaic, in shades of red, white and yellow, Voysey named the ribbon, fortification, tubular, moss or mocha stone, and star agates.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "They are of various shades of red, white and yellow. Among the Agates are the ribbon agate, the fortification agate, the tubular agate, moss agate or mocha stone and the star agate.",
+          "locator": "p. 432, lines 12440-12441"
+        }
+      ]
+    },
     "91be4bf2-ad48-4ad7-95b3-c285252559f1": {
       "text": "Beeswax acts as a plasticiser in resin adhesives, and may have been used with resin as an adhesive approximately 40,000 years ago.",
       "field": "MATERIALS",
@@ -2710,6 +2977,18 @@
         }
       ]
     },
+    "9c3df985-5dc2-4e39-93c1-8bdf5e975680": {
+      "text": "Coarse malachite crystals are rare; malachite is usually fine-grained and massive, frequently colloform or banded, and often intergrown with other secondary copper minerals.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "4a4dd6d5-3f75-5ada-8091-a7d4e0258226",
+          "quote": "Coarse malachite crystals are rare. Malachite is usually fine-grained and massive; frequently colloform or banded, and often intergrown with other secondary copper minerals.",
+          "locator": "Malachite, Habit, paragraph 19"
+        }
+      ]
+    },
     "31d19827-ef59-5958-b056-ac60e8834ddd": {
       "text": "Coral, a vibrant red or pink organic material, is often used for accenting inlay designs.",
       "field": "MATERIALS",
@@ -2748,6 +3027,18 @@
           "sourceId": "e3088cc2-5586-584f-89fa-e2b010a3e483",
           "quote": "Coral (hardness: 3.5-4 Mohs) Formed mainly of calcite (calcium carbon ate) or conchiolin, a horny organic substance",
           "locator": "p. 4, lines 360-362"
+        }
+      ]
+    },
+    "ee290df3-638a-4688-bfa8-5ef26fac57f2": {
+      "text": "Gem coral ranges from semitranslucent to opaque and occurs in colours including white, pink and orange.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e3088cc2-5586-584f-89fa-e2b010a3e483",
+          "quote": "Gem coral ranges from semitranslucent to opaque and occurs in white, pink, orange,",
+          "locator": "Coral, lines 370-372"
         }
       ]
     },
@@ -3073,6 +3364,23 @@
         }
       ]
     },
+    "7cefaa30-516a-4f19-a5e6-fe37c3f653dc": {
+      "text": "Malachite has a hardness of 3.5 to 4 and an adamantine lustre, and is transparent to translucent.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "4a4dd6d5-3f75-5ada-8091-a7d4e0258226",
+          "quote": "| luster/transparency | adamantine/transparent to translucent |",
+          "locator": "Malachite, Physical Properties table, paragraph 11"
+        },
+        {
+          "sourceId": "4a4dd6d5-3f75-5ada-8091-a7d4e0258226",
+          "quote": "Physical Properties | hardness | 3.5 to 4 | | specific gravity | 3.7 to 4.0 |",
+          "locator": "Malachite, Physical Properties table, paragraphs 7-9"
+        }
+      ]
+    },
     "4198b3f8-8d9b-5082-b4dc-a4d00151ab61": {
       "text": "Malachite is a striking green stone, often used for its deep, swirling patterns.",
       "field": "MATERIALS",
@@ -3205,6 +3513,18 @@
           "sourceId": "0a6e478d-f5f9-571c-8ebf-e4936e6c9340",
           "quote": "who use finely powdered “trade secret” mixtures of polishing compounds for this purpose.",
           "locator": "para 1"
+        }
+      ]
+    },
+    "0c900890-43ef-4745-8b77-825eba3e2609": {
+      "text": "Polyester resins, traditionally used by stonemasons for repairs, became common in restoration after the marble industry adopted them after World War II.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "Polyester resins have traditionally been used by stonemasons for repairs. They became commonly used for restoration after their adoption by the marble industry after World War II (Brady 1991).",
+          "locator": "Polyester fills, lines 12-14"
         }
       ]
     },
@@ -3529,6 +3849,23 @@
         }
       ]
     },
+    "3faab134-7d2b-4a11-9293-52f800356582": {
+      "text": "The adsorbed water in natural turquoise is usually less than 2 % and varies with the humidity of its surroundings, and its content generally influences turquoise's colour.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "The content of adsorbed water in natural turquoise is usually less than 2% and varies as a function of environmental humidity [34].",
+          "locator": "1. Introduction, paragraph 8"
+        },
+        {
+          "sourceId": "db7d48bb-939c-5b8c-9b2d-b99f5d6dbaf7",
+          "quote": "Three types of water are found in turquoise, including hydroxyl groups with strong hydrogen bonds (Al-OH), [Cu(H2O)4]2+ with relatively weak hydrogen bonds and adsorbed water in pores or micro-fractures, whose content generally influences colour [33].",
+          "locator": "1. Introduction, paragraph 8"
+        }
+      ]
+    },
     "a493fc67-1f84-5f60-9fbb-1d7353558948": {
       "text": "The base marbles of Agra inlay include Indian white marble, black marble and Indian green marble (Boroda green), from Rajasthan and Agra.",
       "field": "MATERIALS",
@@ -3656,6 +3993,108 @@
           "sourceId": "6376d66d-d3d8-579d-996d-24b3dfa72137",
           "quote": "Fine-textured turquoise has an attractive, waxy luster when it's polished. Turquoise with a less-dense crystal structure has higher porosity and coarser texture, resulting in a dull luster when it's polished.",
           "locator": "paragraph 8"
+        }
+      ]
+    },
+    "338e5d8e-f66f-48ac-a933-ff4af5409ae0": {
+      "text": "Twentieth-century shellac compositions included a heat- and water-resistant adhesive withstanding 130 °C, especially for binding a grinding wheel to its metal mounting on a rotating shaft.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
+          "quote": "In the twentieth century also, in spite of the availability of the synthetic substitutes, interest on shellac in developing adhesive/cement compositions persisted among inventors.",
+          "locator": "Applications of lac, lines 4815-4817"
+        },
+        {
+          "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
+          "quote": "heat-and-water resistant adhesive (Stille, 1932) for any type of surfaces that withstand 130° C, especially for binding grinding wheel to metallic mounting on a rotating shaft",
+          "locator": "Applications of lac, lines 4819-4821"
+        }
+      ]
+    },
+    "611abb58-8873-4ac2-b493-fd04f75e8b80": {
+      "text": "Unheated iron-rich agates look greyish yellow to light brown; the best carnelian, largely free of fractures, is almost always made by people through repeated controlled heating, as documented at Khambhat, Gujarat.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "431d74f3-96bd-5d82-9dfc-4ff27abc1987",
+          "quote": "However, the highest quality carnelian (i.e., material that is largely free of fractures) is almost always a human-made product. Unweathered, iron-rich agates that have not been naturally heated tend to have a greyish yellow to light brown appearance.",
+          "locator": "Discussion, p. 14, lines 838-842"
+        },
+        {
+          "sourceId": "431d74f3-96bd-5d82-9dfc-4ff27abc1987",
+          "quote": "The painstaking process of turning agates of this kind into carnelian by subjecting them to multiple, carefully controlled heating has been documented at the major bead-making center of Khambhat, Gujarat",
+          "locator": "Discussion, p. 14, lines 842-844"
+        }
+      ]
+    },
+    "ae306cb8-f11d-4f9d-921e-b416be08358c": {
+      "text": "Voysey described the Taj mosaic's jasper as blood-red, of the kind found in the basaltic trap of Hindusthan, and its heliotrope or bloodstone as used in great profusion.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The Jasper is blood-red, and of the kind found in thebasaltic trap and wacken rocks of Hindusthan",
+          "locator": "p. 432, lines 12435-12436"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "Some of the specimens of Heliotrope or Bloodstone are large and beautiful, and it is used in great profusion in the Mosaic.",
+          "locator": "p. 432, line 12437"
+        }
+      ]
+    },
+    "a1bcad0c-d45b-4881-9736-f19b9432c3ea": {
+      "text": "Voysey described the lapis lazuli pieces forming the upper border of the tomb of Momtaza Begam as a deep blue, with interspersed crystals of iron pyrites.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "Some pieces which form the upper border of the tomb of Momtaza Begam are of a beautiful deep blue colour, containing interspersed crystals of Iron Pyrites",
+          "locator": "p. 432, lines 12431-12433"
+        }
+      ]
+    },
+    "8b09b080-cc79-4dfb-8169-2bbbfef431b2": {
+      "text": "Voysey thought the lapis lazuli of the Taj's mosaic a foreign stone, which he had not found in India and which was said to come from Ceylon and Thibet, and the stone most rarely used in the mosaic.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The Lapis Lazuli I am inclined to think is a foreign stone. I have not hitherto found it in India. It is said to come from Ceylon and from Thibet.",
+          "locator": "p. 432, lines 12429-12431"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "This stone is the most rarely used in the Mosaic of the Taj.",
+          "locator": "p. 432, lines 12433-12434"
+        }
+      ]
+    },
+    "a09b9c9e-31b9-4a46-a0e4-d35ab267bb8b": {
+      "text": "Voysey wrote that the mosaic's agates, carnelians and sardes were said to come in abundance from the Sone, Nerbaddah and Godaveri rivers, and that the great manufacture was at Cambay.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "They are of various shades of red, white and yellow. Among the Agates are the ribbon agate, the fortification agate, the tubular agate, moss agate or mocha stone and the star agate.",
+          "locator": "p. 432, lines 12440-12441"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The Carnelians and Sardés are remarkably fine.",
+          "locator": "p. 432, lines 12441-12442"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The Sone, the Nerbaddah and Godaveri rivers are said to produce them in abundance. The great manufacture is at Cambay.",
+          "locator": "p. 432, lines 12442-12443"
         }
       ]
     },
@@ -3834,6 +4273,35 @@
         }
       ]
     },
+    "2d5f5138-b7e1-4665-a275-c6daeca77d70": {
+      "text": "Agate from ten deposits analysed in India's Deccan Traps shows broad geochemical similarities, so an agate artefact often can be traced only to Deccan agate, not to a precise deposit.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "431d74f3-96bd-5d82-9dfc-4ff27abc1987",
+          "quote": "In that region, it is not always possible to definitively state that an agate artifact came from a precise deposit, only that it appears to have been made from Deccan agate.",
+          "locator": "Discussion, p. 15, lines 931-934"
+        },
+        {
+          "sourceId": "431d74f3-96bd-5d82-9dfc-4ff27abc1987",
+          "quote": "We have observed such similarities among agate samples from the 10 deposits we have analyzed within the extensive volcanic formation of India known as the Deccan Traps.",
+          "locator": "Discussion, p. 15, lines 929-931"
+        }
+      ]
+    },
+    "b34da8e7-a725-4ac3-a10a-c4b8637dbdfc": {
+      "text": "Around 50,000 lac insects are required to produce one kilogram of lac resin.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
+          "quote": "To produee 1 kg of lac resin around 50,000 insects are required (Table 1.1).",
+          "locator": "Chapter 1, Lac insects and lac hosts, lines 277-278"
+        }
+      ]
+    },
     "9b89970f-4b8a-4482-beef-a2f835f1e9ec": {
       "text": "Calcite, the primary mineral in both marble and limestone, occurs in almost all rock types and has a hardness of 3 on its cleavage and 2.5 on {001}.",
       "field": "GEOGRAPHY",
@@ -3865,6 +4333,23 @@
           "sourceId": "e469fffc-934c-5f7d-b532-d293adcffe45",
           "quote": "Increase in spread of mining area, waste dumps and built up land is indicated in temporal analysis of visually interpreted aerial photographs of September 1967 and January 1976 and Geo coded satellite imagery of February 1998.",
           "locator": "Conclusion, item 1, p. 6"
+        }
+      ]
+    },
+    "2f64b57a-1b1f-4512-ae64-ba61069285f2": {
+      "text": "Erskine's 1908 account, quoted by Kaur, places Makrana village in the Parbatsar district of Jodhpur State, Rajputana, on the Jodhpur-Bikaner Railway.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Erskine (1908) further documented the quarries of Makrana Marble and its use in building the Victoria",
+          "locator": "section 3.1, p. 6, line 206"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "Village in the Parbatsar district of the State of Jodhpur, Rajputana situated in 270 3' N and 740 44' E, on the Jodhpur-Bikaner Railway.",
+          "locator": "section 3.1, p. 6, lines 208-209 (Erskine 1908)"
         }
       ]
     },
@@ -4011,6 +4496,60 @@
         }
       ]
     },
+    "8590ca1b-b494-41c2-ad84-956e675d61e3": {
+      "text": "In 2002 CPCB's Nunhai monitoring station in Agra recorded annual averages of 234 µg/m3 PM10 and 675 µg/m3 suspended particulate matter, with no PM2.5 value.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2002 5 27 175 467 5 33 234 675",
+          "locator": "lines 44-46"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Nunhai Monitoring station (Code-415)",
+          "locator": "line 41"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 43"
+        }
+      ]
+    },
+    "032d0b97-d434-47fe-ace1-4eaceef2731c": {
+      "text": "In 2002 CPCB's Taj Mahal monitoring station recorded annual averages of 5 µg/m3 sulphur dioxide, 22 nitrogen dioxide, 147 PM10 and 376 suspended particulate matter, with no PM2.5 value.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Taj mahal Monitoring station (Code-01)",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2002 5 22 147 376 5 25 174 483",
+          "locator": "lines 11-13"
+        }
+      ]
+    },
     "7b9fb129-2889-4382-952a-fe68bdb08f9b": {
       "text": "In 2022 Agra's PM10 was highest in the post-monsoon season at 253.1 micrograms per cubic metre, followed by winter (220.4), summer (209.9) and the monsoon (85.0).",
       "field": "GEOGRAPHY",
@@ -4025,6 +4564,166 @@
           "sourceId": "b4b45c37-c7c3-553c-930e-16fba899d78e",
           "quote": "The study area suffers with the highest concentration of PM10 (253.1 μg m-3) during the post-monsoon season. This is followed by the winter season (220.4 μg m-3), summer season (209.9 μg m-3), & monsoon season (85.0 μg m-3).",
           "locator": "Results, paragraph 2"
+        }
+      ]
+    },
+    "d234a569-be44-4134-9d1b-247dcd7cd27f": {
+      "text": "In 2024 CPCB's Itmad-ud-daullah monitoring station in Agra recorded annual averages of 159 µg/m3 PM10 and 103 µg/m3 PM2.5.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2024 4 14 101 150 235 4 18 103 159 279",
+          "locator": "line 35"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Itmad-ud-daullah Monitoring station (Code-416)",
+          "locator": "line 8"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+          "locator": "line 2 (title)"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 10"
+        }
+      ]
+    },
+    "641eb1c8-0fc1-4ebe-adbb-cf440ac93496": {
+      "text": "In 2024 CPCB's Nunhai monitoring station in Agra recorded annual averages of 209 µg/m3 PM10, 130 µg/m3 PM2.5 and 383 µg/m3 suspended particulate matter.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Nunhai Monitoring station (Code-415)",
+          "locator": "line 41"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 43"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2024 4 18 99 152 284 4 28 130 209 383",
+          "locator": "line 68"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+          "locator": "line 2 (title)"
+        }
+      ]
+    },
+    "e2992b5f-b3de-4004-9c3a-ccf0e13a01ce": {
+      "text": "In 2024 CPCB's Rambagh monitoring station in Agra recorded annual averages of 152 µg/m3 PM10 and 99 µg/m3 PM2.5.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 43"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+          "locator": "line 2 (title)"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2024 4 18 99 152 284 4 28 130 209 383",
+          "locator": "line 68"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Rambagh Monitoring station (Code-417)",
+          "locator": "line 39"
+        }
+      ]
+    },
+    "3792147f-dad1-4ca0-b2f0-5b64c43d49ad": {
+      "text": "In 2024 the annual average PM10 at CPCB's Taj Mahal monitoring station was 150 µg/m3 and PM2.5 was 101 µg/m3, against annual standards of 60 and 40 µg/m3.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual average Standard as per 2009 notification: SO2: 20μg/m3, NO2: 30μg/m3, PM10: 60μg/m3 , PM2.5: 40μg/m3",
+          "locator": "line 70"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2024 4 14 101 150 235 4 18 103 159 279",
+          "locator": "line 35"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Taj mahal Monitoring station (Code-01)",
+          "locator": "line 6"
+        }
+      ]
+    },
+    "6a1ac7d6-ca7b-42ba-9c80-f95b58efaa57": {
+      "text": "In 2024 the annual average sulphur dioxide at CPCB's Taj Mahal monitoring station was 4 µg/m3 and nitrogen dioxide 14 µg/m3, against annual standards of 20 and 30 µg/m3.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM",
+          "locator": "line 10"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Note: all above annual average values are in μg/m3,",
+          "locator": "line 69"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual average Standard as per 2009 notification: SO2: 20μg/m3, NO2: 30μg/m3, PM10: 60μg/m3 , PM2.5: 40μg/m3",
+          "locator": "line 70"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Taj mahal Monitoring station (Code-01)",
+          "locator": "line 6"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "2024 4 14 101 150 235 4 18 103 159 279",
+          "locator": "line 35"
         }
       ]
     },
@@ -4089,6 +4788,28 @@
         }
       ]
     },
+    "45829676-fda7-4761-9b35-1738789ce62d": {
+      "text": "Kaur writes that continuous quarrying at Makrana has led to deeper pits and safety concerns in the region.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "from the Devi-Gunawati range, with notable quarries at Chousira, Ulodi, and Pahad Kuan",
+          "locator": "section 3.1, p. 5, line 171"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The best Makrana White marble is predominantly quarried",
+          "locator": "section 3.1, p. 4, line 166"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "However, continuous quarrying has led to deeper pits and safety concerns in the region.",
+          "locator": "section 3.1, p. 5, lines 172-173"
+        }
+      ]
+    },
     "c73a7fe3-3963-405c-90a9-bbb6b4d99b60": {
       "text": "Lal and colleagues estimate that open burning of municipal solid waste deposits about 150 (±130) mg of PM2.5 per square metre a year on the Taj Mahal, against about 12 (±3.2) from dung cake burning.",
       "field": "GEOGRAPHY",
@@ -4142,6 +4863,18 @@
         }
       ]
     },
+    "998364f7-ab66-4076-ac83-d751ba5e2f77": {
+      "text": "Marble decays faster in a humid climate, while in drier regions it can stay resistant to decay for much longer.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "c4f0b178-1cd7-5887-a7e5-9db420e7cc73",
+          "quote": "In a humid or humid climate, the rate of decay is intensified (in drier regions marble can remain resistant to decay for much longer)",
+          "locator": "1. Introduction, p. 29, lines 87-89"
+        }
+      ]
+    },
     "2dd5e801-6ed5-493e-a4df-a8be75fb58dc": {
       "text": "Marble's colours and veins come from mineral impurities: iron oxides and hydroxides, mainly hematite, give pink, red, orange and brown; limonite yellow veins; iron silicates such as chlorite green; graphite black.",
       "field": "GEOGRAPHY",
@@ -4168,6 +4901,23 @@
           "sourceId": "aec24ba6-891e-5c68-955b-1036fbf694a4",
           "quote": "The NEERI in its report has found as a fact that the industries in the TTZ (districts of Agra, mathura, Ferozabad and Bharatpur) are the main source of pollution causing damage to the Taj.",
           "locator": "p. 21"
+        }
+      ]
+    },
+    "75cfbbf1-de72-4b15-b95b-09cad2bfbe5e": {
+      "text": "NEERI's report of 16 October 1993 found that gaseous pollutants in the air, particularly in the winter period, react with the Taj Mahal's marble surface and degrade it.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The study also revealed that the presence of gaseous pollutants in the air, particularly in the winter period, reacts with the marble surface of the monument and causes deterioration in quality.",
+          "locator": "p. 792, lines 167-168"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The NEERI report (16 October 1993) also identified the causes for deterioration of the Taj Mahal",
+          "locator": "p. 791, line 162"
         }
       ]
     },
@@ -4209,6 +4959,50 @@
           "sourceId": "70ed23a5-293a-5284-9408-804d9248595d",
           "quote": "The use of marble slurry as a construction material, in cement manufacturing, in synthetic gypsum production, in road construction, and in tile manufacturing has also been promoted by the state pollution board of Rajasthan and by the CPCB [7,8].",
           "locator": "Introduction"
+        }
+      ]
+    },
+    "9536ce9b-14e2-4299-b8d4-5ec13d3b4d7d": {
+      "text": "The Central Board for the Prevention and Control of Water Pollution found foundries, rubber processing units, chemical factories, thermal power stations, railway marshalling yards and vehicular traffic causing pollution in the Taj Mahal region.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The Central Board for the Prevention and Control of Water Pollution (CBPCWP), New Delhi, found that foundries, rubber processing units, chemical factories, thermal power stations, railway marshalling yards, and vehicular traffic are the causes for pollution in the Taj Mahal region",
+          "locator": "p. 791, lines 150-152"
+        }
+      ]
+    },
+    "05918812-9dde-4490-b332-65f4b8babe5f": {
+      "text": "The Central Pollution Control Board tabulates annual average air-quality data for 2002 to 2024 from its four monitoring stations in Agra: Taj Mahal, Itmad-ud-daullah, Rambagh and Nunhai.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Nunhai Monitoring station (Code-415)",
+          "locator": "line 41"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+          "locator": "line 2 (title)"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Rambagh Monitoring station (Code-417)",
+          "locator": "line 39"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Itmad-ud-daullah Monitoring station (Code-416)",
+          "locator": "line 8"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Taj mahal Monitoring station (Code-01)",
+          "locator": "line 6"
         }
       ]
     },
@@ -4279,6 +5073,23 @@
           "sourceId": "e469fffc-934c-5f7d-b532-d293adcffe45",
           "quote": "Soil samples show slight increase in Ca, SO4, Na, TiO2 and Mg content of soils in the immediate vicinity of dumps. Ground water samples show appreciable increase in Ca, SO4, NO3, Mg, TDS and SiO2 values of the water samples of mine pit water and slurry laden water.",
           "locator": "Conclusion, item 7, p. 7"
+        }
+      ]
+    },
+    "6bc7e0e2-7f58-45b1-a819-671cdd033b50": {
+      "text": "The IUGS's heritage-stone record for Makrana Marble places it in the Proterozoic Delhi Supergroup, Kumbhalgarh Group, in the South Delhi Fold Belt, around Makrana in Rajasthan.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "aa0f8d84-855e-5b57-a89d-60fb1ca9c95d",
+          "quote": "Proterozoic - Delhi Supergroup - Kumbhalgarh Group; South Delhi Fold Belt",
+          "locator": "paragraph 2"
+        },
+        {
+          "sourceId": "aa0f8d84-855e-5b57-a89d-60fb1ca9c95d",
+          "quote": "Rajasthan, around Makrana",
+          "locator": "paragraph 3"
         }
       ]
     },
@@ -4454,6 +5265,23 @@
         }
       ]
     },
+    "d98368fa-21f0-457f-a6db-f66a536b2dd0": {
+      "text": "The best Makrana White marble is quarried mainly from the Devi-Gunawati range, with notable quarries at Chousira, Ulodi and Pahad Kuan.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "from the Devi-Gunawati range, with notable quarries at Chousira, Ulodi, and Pahad Kuan",
+          "locator": "section 3.1, p. 5, line 171"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The best Makrana White marble is predominantly quarried",
+          "locator": "section 3.1, p. 4, line 166"
+        }
+      ]
+    },
     "34d0a592-fde4-4f1b-9fff-ad523785243f": {
       "text": "The petitioner in the Taj case named the foundries, the chemical or hazardous industries and the refinery at Mathura as the major sources of damage to the Taj.",
       "field": "GEOGRAPHY",
@@ -4475,6 +5303,18 @@
           "sourceId": "00649300-2f9f-5bed-98e2-b7d1e9c07142",
           "quote": "the streaks/bands of grey, green and pink shades in other commercial varieties of Makrana marble are attributed to the silicate mineral impurities.",
           "locator": "abstract"
+        }
+      ]
+    },
+    "307ef845-51ae-4a75-a460-ef160b2d8756": {
+      "text": "UNESCO experts reported that the level of suspended particulate matter and the dust falling on the Taj Mahal's surface were responsible for the yellow colour on its marble.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The experts from UNESCO [20] submitted the report stating that the Suspended Particulate Matters (SPM) level and dust fall on the surface of the structure are responsible for causing the yellow colour on the Taj Mahal marble.",
+          "locator": "p. 792, lines 203-206"
         }
       ]
     },
@@ -4642,6 +5482,11 @@
           "sourceId": "8eb2170f-277c-5548-888c-1a831cd0eec4",
           "quote": "Makrana marble is the first GHSR from India and in fact the first from the whole of Asia",
           "locator": "slide: Taj Mahal"
+        },
+        {
+          "sourceId": "49fe92cc-2666-5d96-9c77-6582f51f0f22",
+          "quote": "Makrana marble has been recently designated as a Global Heritage Stone Resource (GHSR) by IUGS. Makrana marble is the first GHSR from India and in fact the first from the whole of Asia to join the list of 22 designated GHSR's from around the globe.",
+          "locator": "abstract, line 3"
         },
         {
           "sourceId": "2711febd-898a-5709-b592-9bed66dd0946",
@@ -4822,6 +5667,23 @@
         }
       ]
     },
+    "6ec9b078-6c29-41ed-8495-89d23ad9cdb8": {
+      "text": "After notices to 511 industries, the Supreme Court ordered on 5 May 1993, on the Uttar Pradesh Pollution Control Board's report, that the industries install anti-pollution devices and effluent treatment plants.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "Based on the directions of the Supreme Court on M.C. Mehta's presentation in person [9], notices",
+          "locator": "p. 791, line 158"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "notices were issued to 511 industries Based on the report filed by the Uttar Pradesh Pollution Control Board (UPPCB), the court passed the orders (5 May 1993) requiring the industries to install anti-pollution devices and effluent treatment plants.",
+          "locator": "p. 791, lines 158-161"
+        }
+      ]
+    },
     "c34bf471-48ff-4359-b4bf-091960df8f57": {
       "text": "Against brown carbon, the TTZ Authority reported in 2015 sealing 66 petha units still using coal and lodging 28 FIRs under a ban on burning cow dung cakes within Agra's city limits.",
       "field": "HISTORY",
@@ -4868,6 +5730,23 @@
           "sourceId": "610abb6b-ae14-5d80-aff9-23ee9da42473",
           "quote": "Since the time of Shah Jahan, Agra in Uttar Pradesh has remained a thriving centre for marble work, including inlay.",
           "locator": "paragraph 3"
+        }
+      ]
+    },
+    "6b8abfb5-864d-4772-8669-6220d332f6a1": {
+      "text": "Among its orders for the TTZ, the Supreme Court said the Government of India must decide whether to declare Agra a heritage city.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "12. Further, for controlling air pollution in the TTZ area, the court passed the following orders:",
+          "locator": "p. 794, line 259"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "g. The Government of India must decide the issue of declaring the Agra as a heritage city.",
+          "locator": "p. 794, lines 270-271"
         }
       ]
     },
@@ -4982,6 +5861,35 @@
         }
       ]
     },
+    "c6299705-5bda-4d8c-b417-4cb86bdf53e8": {
+      "text": "By an order of 14 March 1996 the Supreme Court directed GAIL, IOC and UPSIDC to identify industrial areas outside the TTZ and to take steps to provide gas supply connections.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The court in its order dated 14 March 1996 directed the Gas Authority of India Limited (GAIL), IOC, and the UPSIDC to identify industrial areas outside TTZ and take steps for providing gas supply connections.",
+          "locator": "p. 792, lines 193-195"
+        }
+      ]
+    },
+    "60919639-791a-4af1-92f3-f2ed6df8cb1c": {
+      "text": "CPCB's Agra air-quality table gives the annual average standards of the 2009 notification as 20 µg/m3 for SO2, 30 for NO2, 60 for PM10 and 40 for PM2.5.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual average Standard as per 2009 notification: SO2: 20μg/m3, NO2: 30μg/m3, PM10: 60μg/m3 , PM2.5: 40μg/m3",
+          "locator": "line 70"
+        },
+        {
+          "sourceId": "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d",
+          "quote": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+          "locator": "line 2 (title)"
+        }
+      ]
+    },
     "735a3789-08ec-4a74-8d7a-2bacaca71c05": {
       "text": "Cindrić calls the cenotaphs of Shah Jahan and Mumtaz Mahal inside the Taj Mahal one of the finest examples of pacchikari produced by artisans at the Mughal court.",
       "field": "HISTORY",
@@ -5047,6 +5955,18 @@
           "sourceId": "e52a2664-3a7b-5dfe-b806-eaca75fe3853",
           "quote": "Before the Taj Mahal, the tomb of Itmad-ud-Daula in Agra (1621-1627 CE) marked a turning point in Mughal architecture.",
           "locator": "The Jewel Box of Mughal India"
+        }
+      ]
+    },
+    "ae53311c-82bf-4253-b4c5-f93b95361aa3": {
+      "text": "Following an Indian Oil Corporation report, the Supreme Court held on 5 August 1994 that natural gas was the best option for the fired heaters and boilers of the Mathura refinery.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "Following the report of the Indian Oil Corporation (IOC), the court held that (5 August 1994) the use of natural gas is the best option for the fired heaters and boilers in the Mathura refinery.",
+          "locator": "p. 792, lines 190-191"
         }
       ]
     },
@@ -5229,6 +6149,23 @@
         }
       ]
     },
+    "47836519-6d6e-475c-8589-fb28a9d54f6b": {
+      "text": "H. Voysey counted the stones in the mosaic of the Taj and of Agra's other buildings as twelve kinds, including the species of calcedony, all but the shelly limestones being used in the Taj's mosaic.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The whole of these with the exception of the shelly limestones, are used in the Mosaic of the Taj.",
+          "locator": "p. 432, lines 12427-12428"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The stones used in the mosaic of the T4j, and of the other buildings, are of twelve kinds, including the different species of Calcedony",
+          "locator": "p. 431, lines 12412-12413"
+        }
+      ]
+    },
     "df0caecf-2947-57a3-b557-b3d192206f6f": {
       "text": "Humayun, the second Mughal emperor, is credited with introducing inlay as a significant feature of Mughal architecture.",
       "field": "HISTORY",
@@ -5238,6 +6175,18 @@
           "sourceId": "e52a2664-3a7b-5dfe-b806-eaca75fe3853",
           "quote": "Humayun, the second Mughal emperor, is credited with introducing inlay as a significant feature of Mughal architecture.",
           "locator": "From Rome to the Mughal Courts"
+        }
+      ]
+    },
+    "674c268f-21b2-4da3-b11a-19d7a831669e": {
+      "text": "In an order of 11 February 1994 the Supreme Court asked NEERI to examine propane in place of coal for the TTZ's industries, and directed that their relocation with incentives be examined.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The court in its order (11 February 1994) suggested that NEERI examine the use of propane fuel instead of coal by the industries located in TTZ. The court also directed to examine the relocation of industries from TTZ by offering certain incentives to the industries.",
+          "locator": "p. 792, lines 175-177"
         }
       ]
     },
@@ -5406,6 +6355,18 @@
         }
       ]
     },
+    "a305e44a-b3a3-4cdb-82f5-154b8034e1ad": {
+      "text": "On the Supreme Court's directions, the Government of India appointed a committee on 18 May 1994, headed by S. Varadharajan, to survey the TTZ and report on its sources of pollution.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "On the directions of the Supreme Court of India, the government of India appointed a committee on May 18, 1994, headed by Dr. S. Varadharajan, to undertake a survey of the TTZ area and submit a report regarding the source of pollution in the TTZ",
+          "locator": "p. 792, lines 180-182"
+        }
+      ]
+    },
     "c9def5c9-98ae-5ba2-ac8d-f87f27ac11de": {
       "text": "Outlook Traveller reports that Shah Jahan brought pietra dura to India in the 17th century, with experts from Persia, when he commissioned the Taj Mahal.",
       "field": "HISTORY",
@@ -5483,6 +6444,50 @@
           "sourceId": "c7d16814-980c-566f-b6ff-14965157614c",
           "quote": "These artisans have skill, but they have no financial assistance, though government is launching various schemes for the handicraft artisans but they are not aware of the government initiatives.",
           "locator": "p. 2160, lines 128-129"
+        }
+      ]
+    },
+    "eccdc194-e26c-4499-9000-2241a949dd79": {
+      "text": "Shah Jahan's firman of 21 January 1632, as Kaur gives it, asked for as many hired carts as possible to be sent to Makrana to transport marble to the capital, Agra.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The first translated Firman/imperial order dated 21st January 1632 \"As a great number of carts is required for transportation of marble needed for constructing buildings (at the Capital)",
+          "locator": "section 3.1, p. 5, lines 185-186"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The three \"Imperial Firmans\" issued by Emperor Shah Jahan addressed to Mirza Raja Jaisingh of Amer regarding marble supply from Makrana for the Taj Mahal are archived in the Bikaner Archives, Rajasthan",
+          "locator": "section 3.1, p. 5, lines 178-180"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "It is, again, desired of you that as many carts on hire be arranged as possible at the earliest time, as has already been written to you, and be sent to Makrana for expediting the transport of marble to the Capital (Agra).",
+          "locator": "section 3.1, p. 5, lines 187-189"
+        }
+      ]
+    },
+    "7a7db68d-bab3-4d8a-8ced-e148e72ef66e": {
+      "text": "Shah Jahan's firman of 21 June 1637 complained that stone-cutters retained at Amer and Rajnagar left Makrana short of stone-cutters, so that procuring marble suffered.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The third translated Firman dated 21st June 1637",
+          "locator": "section 3.1, p. 6, line 202"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "We hear that your men retain the stone-cutters (sangtarãsh) of the region at Ambar (Amer) and Rajnagar. This creates shortage of stone-cutters (miners) at Makrana and the work (of procuring marble) suffers.",
+          "locator": "section 3.1, p. 6, lines 202-203"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The three \"Imperial Firmans\" issued by Emperor Shah Jahan addressed to Mirza Raja Jaisingh of Amer regarding marble supply from Makrana for the Taj Mahal are archived in the Bikaner Archives, Rajasthan",
+          "locator": "section 3.1, p. 5, lines 178-180"
         }
       ]
     },
@@ -5651,6 +6656,28 @@
         }
       ]
     },
+    "8e1ddbef-4de5-465c-ae26-3f9571bb6e52": {
+      "text": "The Supreme Court also ordered an Agra bypass road to divert traffic from the city, to be finished by the end of December 1996, and a Gokul Barrage to infuse life into the Yamuna.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "d. Gokul Barrage must be constructed to infuse life into the river Yamuna, in the city of Agra beside which the Taj Mahal is located.",
+          "locator": "p. 794, lines 264-265"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "c. Construction of the Agra bypass road to divert the traffic from the city, which must be completed by the end of December 1996.",
+          "locator": "p. 794, lines 262-263"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "12. Further, for controlling air pollution in the TTZ area, the court passed the following orders:",
+          "locator": "p. 794, line 259"
+        }
+      ]
+    },
     "11c7da53-afd1-44c0-a0cb-2af216536bba": {
       "text": "The Supreme Court directed that industries not in a position to obtain gas connections, for any reason, stop functioning with coke or coal in the Taj Trapezium Zone and may relocate.",
       "field": "HISTORY",
@@ -5663,6 +6690,28 @@
         }
       ]
     },
+    "bc955833-653b-4d1c-a8ea-3ca739057ff5": {
+      "text": "The Supreme Court ordered all 292 TTZ industries to approach GAIL for a gas connection, and GAIL to begin supplying them gas from 30 June 1997.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "any cost. The court accordingly passed the following orders:",
+          "locator": "p. 793, line 240"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "4. The GAIL shall commence the gas supply to these industries from 30 June 1997.",
+          "locator": "p. 793, line 247"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "1. All the 292 industries must approach GAIL for a grant of gas connection.",
+          "locator": "p. 793, line 241"
+        }
+      ]
+    },
     "2f229d38-4ae2-48ef-b2ed-356fc10cc429": {
       "text": "The Supreme Court ordered that relocating industries must not function or operate in the Taj Trapezium Zone beyond 31 December 1997.",
       "field": "HISTORY",
@@ -5672,6 +6721,33 @@
           "sourceId": "aec24ba6-891e-5c68-955b-1036fbf694a4",
           "quote": "The relocating industries shall not function and operate in TTZ beyond December 31, 1997.",
           "locator": "p. 46, direction 7"
+        }
+      ]
+    },
+    "1d7b1d7c-f71b-4792-b410-86adea7095ab": {
+      "text": "The Supreme Court ordered that workers of the TTZ industries that relocated keep continuity of employment at the new site, and that those who agreed to relocate be paid one year's wages as a bonus.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "6. The workers employed in relocating industries shall have continuity of employment at relocated place.",
+          "locator": "p. 793, lines 250-251"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "9. All the workers who agreed to relocation shall be paid one year's wages as a bonus.",
+          "locator": "p. 793, line 255"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "any cost. The court accordingly passed the following orders:",
+          "locator": "p. 793, line 240"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "hence, the atmospheric pollution in the TTZ area must be removed at",
+          "locator": "p. 793, line 239"
         }
       ]
     },
@@ -5869,6 +6945,18 @@
         }
       ]
     },
+    "c54c7af0-4d48-45de-b533-bac4104d9ed1": {
+      "text": "The state pollution control board identified 510 polluting industries in the TTZ, but the Supreme Court confined its order to 292, which had to change over to natural gas or stop functioning.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The UPSPCB has identified 510 industries as pollutants from the TTZ; however, the court confined to it to 292 industries, and ordered them to change over to natural gas as industrial fuel or stop functioning.",
+          "locator": "p. 793, lines 212-214"
+        }
+      ]
+    },
     "f42e22ab-b8ca-53ba-9f64-716edaedea0c": {
       "text": "The tomb of Itimad-ud-Daulah in Agra is considered the first Mughal structure in India built entirely of white marble.",
       "field": "HISTORY",
@@ -5910,6 +6998,45 @@
           "sourceId": "e52a2664-3a7b-5dfe-b806-eaca75fe3853",
           "quote": "Before the Taj Mahal, the tomb of Itmad-ud-Daula in Agra (1621-1627 CE) marked a turning point in Mughal architecture.",
           "locator": "The Jewel Box of Mughal India"
+        }
+      ]
+    },
+    "f04fddf1-c861-41bc-aa67-303ec8fb0c66": {
+      "text": "Three firmans of Shah Jahan on marble supply from Makrana for the Taj Mahal are archived in the Bikaner Archives and confirm that its marble came from Makrana's quarries in the Ajmer province.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "These documents confirm that the marble used in the Taj Mahal came from Makrana quarries in the Ajmer province during the Mughal period",
+          "locator": "section 3.1, p. 5, lines 180-181"
+        },
+        {
+          "sourceId": "9b67ff9e-18ad-56fa-816f-3d0aff8e322e",
+          "quote": "The three \"Imperial Firmans\" issued by Emperor Shah Jahan addressed to Mirza Raja Jaisingh of Amer regarding marble supply from Makrana for the Taj Mahal are archived in the Bikaner Archives, Rajasthan",
+          "locator": "section 3.1, p. 5, lines 178-180"
+        }
+      ]
+    },
+    "573e7a14-9ef7-4734-b02f-331dd3efecec": {
+      "text": "To control air pollution in the TTZ, the Supreme Court ordered a hydrocracker unit set up at the Mathura refinery and a 50-bed hospital for treating affected people in the region.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "12. Further, for controlling air pollution in the TTZ area, the court passed the following orders:",
+          "locator": "p. 794, line 259"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "a. The setting up of hydrocrackers unit by the Mathura Refinery.",
+          "locator": "p. 794, line 260"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "b. The setting up of a 50-bed hospital for treatment of affected people in the region.",
+          "locator": "p. 794, line 261"
         }
       ]
     },
@@ -6709,6 +7836,35 @@
         }
       ]
     },
+    "53823bcd-131e-4168-a057-c26cbc5aae1b": {
+      "text": "Voysey took plasma for a mixture of quartz and chlorite, and wrote that its principal use in the Taj's mosaic was to vary the shades of the flowers' leaves.",
+      "field": "DESIGN",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "its principal use in the Mosaic is to vary the shades of the leaves of the flowers.",
+          "locator": "p. 433, lines 12449-12450"
+        },
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The Plasma, which appears to me to be a mixture more or less intimate of Quartz and Chlorite",
+          "locator": "p. 433, line 12449"
+        }
+      ]
+    },
+    "80e734b1-407b-466a-ab89-2a9db0a78bca": {
+      "text": "Voysey wrote that clay slate was used in the mosaic's borders as a contrast to the white marble, though it took a very inferior polish and was much subject to decomposition.",
+      "field": "DESIGN",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "It is used in the borders of the Mosaic as a contrast to the white marble, but takes a very inferior polish and is much subject to decomposition.",
+          "locator": "pp. 433-434, lines 12455-12456"
+        }
+      ]
+    },
     "2b75e424-0421-459c-8e14-843c6eda96c9": {
       "text": "Watt wrote that the tulip, iris and Imperial lily could hardly have been familiar to the stone-workers of Agra and Delhi, yet became so engrafted in the art that they were inlaid with life-like accuracy.",
       "field": "DESIGN",
@@ -7065,6 +8221,18 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "d78557c9-cd80-5f6e-adf6-8aac1050119e": {
+      "title": "The Role of the Supreme Court of India in the Preservation of the Taj Mahal: A Heritage Monument in India",
+      "authors": [
+        "Academic Formatting"
+      ],
+      "publisher": null,
+      "year": 2025,
+      "url": "https://journals.ap2.pt/index.php/ais/article/download/684/469",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "787b87c2-61a9-51bd-adaa-4ef5d752bd34": {
       "title": "Mausoleum of I'timad al-Daula",
       "authors": [],
@@ -7113,6 +8281,18 @@
       "url": "https://www.aiacaonline.org/craftkatha-pop-up/marble-inlay/",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "9b67ff9e-18ad-56fa-816f-3d0aff8e322e": {
+      "title": "Selected historical quarries of India: an account; Canteras históricas selectas de la India: un relato",
+      "authors": [
+        "Kaur"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://web.archive.org/web/20260831143528id_/https://bgm.revistas.csic.es/index.php/bgm/article/download/773/750",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
     "9543b228-046f-5641-9b04-8bf00d2e9fdb": {
@@ -7317,6 +8497,16 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "e470a673-0c65-512e-a71e-ee9f485d04b8": {
+      "title": "Expedition Magazine | Cambay Beadmaking",
+      "authors": [],
+      "publisher": "Expedition Magazine",
+      "year": 2007,
+      "url": "https://www.penn.museum/sites/expedition/cambay-beadmaking/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
     "d14d861f-dd14-547e-a2c2-4faf53ffcdea": {
       "title": "The occurrence and distribution of corundum in the United States (USGS Bulletin 180)",
       "authors": [
@@ -7337,6 +8527,21 @@
       "url": "https://www.science.smith.edu/geosciences/petrology/petrography/calcite/calcite.html",
       "kind": "WEB_PAGE",
       "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "431d74f3-96bd-5d82-9dfc-4ff27abc1987": {
+      "title": "Tracing the origins of Carnelian ornaments in Northeast Africa: morphological, technological and chemical compositional analyses of beads from medieval and post-medieval upper Nubia, Sudan.",
+      "authors": [
+        "Kenoyer JM",
+        "Then-Obłuska J",
+        "Law R",
+        "Dussubieux L"
+      ],
+      "publisher": "Archaeological and anthropological sciences",
+      "year": 2025,
+      "url": "https://doi.org/10.1007/s12520-025-02228-0",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
     "ee1bcbef-b192-55c9-b96b-aef083a7e003": {
@@ -7413,6 +8618,52 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "77074294-71d6-5ef0-9a5d-529104e6f49f": {
+      "title": "A green approach to clean iron stains from marble surfaces - Heritage Science",
+      "authors": [
+        "Campanella",
+        "Luigi",
+        "Cardellicchio",
+        "Francesco",
+        "Dell’Aglio",
+        "Emanuele",
+        "Reale",
+        "Rita",
+        "Salvi",
+        "Anna Maria"
+      ],
+      "publisher": "SpringerOpen",
+      "year": 2022,
+      "url": "https://web.archive.org/web/20240710201233/https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-022-00715-4",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "61b19e7e-a690-58e4-99b4-ebec04a90204": {
+      "title": "Artificial coloration of ancient agate beads: a mineralogical study - Heritage Science",
+      "authors": [
+        "Li",
+        "Xiaoguang",
+        "Xue",
+        "Haozhong",
+        "Wu",
+        "Xinhua",
+        "Qin",
+        "Dahai",
+        "Chen",
+        "Daiming",
+        "Yuan",
+        "Jiangyan",
+        "Tang",
+        "Zihua"
+      ],
+      "publisher": "SpringerOpen",
+      "year": 2023,
+      "url": "https://web.archive.org/web/20240915144222/https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-023-01039-7",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
     "e87761de-c889-5a69-b169-93fa79a0598f": {
       "title": "2.6 Mineral Properties – Physical Geology – 2nd Edition",
       "authors": [
@@ -7435,6 +8686,21 @@
       "url": "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/03%3A_Mineral_Properties/3.09%3A_Reaction_to_Dilute_Hydrochloric_Acid",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "1075a215-59e8-5159-9192-7499ff038ba7": {
+      "title": "LOSS COMPENSATION METHODS FOR STONE",
+      "authors": [
+        "GRISWOLD",
+        "JOHN",
+        "URICHECK",
+        "SARI"
+      ],
+      "publisher": "Permission-Implied",
+      "year": 1998,
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic37-01-007_7.html",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
     "ec151eb0-444b-5208-add9-dd5991d24308": {
@@ -7494,31 +8760,6 @@
       "url": "https://trepo.tuni.fi/bitstream/handle/10024/114401/heino_1575.pdf?sequence=1",
       "kind": "PAPER",
       "reliability": "A",
-      "page": "Agra-Marble-Inlay"
-    },
-    "61b19e7e-a690-58e4-99b4-ebec04a90204": {
-      "title": "Artificial coloration of ancient agate beads: a mineralogical study - Heritage Science",
-      "authors": [
-        "Li",
-        "Xiaoguang",
-        "Xue",
-        "Haozhong",
-        "Wu",
-        "Xinhua",
-        "Qin",
-        "Dahai",
-        "Chen",
-        "Daiming",
-        "Yuan",
-        "Jiangyan",
-        "Tang",
-        "Zihua"
-      ],
-      "publisher": "SpringerOpen",
-      "year": 2023,
-      "url": "https://web.archive.org/web/20240915144222/https://heritagesciencejournal.springeropen.com/articles/10.1186/s40494-023-01039-7",
-      "kind": "WEB_PAGE",
-      "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
     "ac71f803-d111-5e28-ba98-556cb3aa32e3": {
@@ -7673,6 +8914,16 @@
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
+    "2aa567ec-bee7-59b5-bf15-719ee84afaa7": {
+      "title": "Opinion: Harder than diamond: have scientists really found something tougher than nature’s invincible material?",
+      "authors": [],
+      "publisher": "University of Cambridge",
+      "year": 2016,
+      "url": "https://www.cam.ac.uk/research/discussion/opinion-harder-than-diamond-have-scientists-really-found-something-tougher-than-natures-invincible",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "8c379996-f540-51c9-bec7-c23203925e5d": {
       "title": "Rajya Sabha, Department-related Parliamentary Standing Committee on Science & Technology, Environment & Forests, Two Hundred Sixty Second Report on Effects of Pollution on Taj (July 2015)",
       "authors": [
@@ -7685,27 +8936,22 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "7d72fdca-cd19-5e66-9a4f-c33b091da65c": {
+      "title": "On the Building Stones and Mosaic of Akberabad or Agra, Asiatic Researches, vol. XV (Calcutta, 1825)",
+      "authors": [],
+      "publisher": "Calcutta",
+      "year": 1825,
+      "url": "https://archive.org/stream/asiaticresearche151825cal/asiaticresearche151825cal_djvu.txt",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "874a8b48-e206-5fd8-abb4-25d06e365391": {
       "title": "La iconografía vegetal en piedra en el Taj Mahal (Agra, India) y su asignación taxonómica (D. Giraldo-Cañas, Rev. Acad. Colomb. Cienc. 37(143): 189-205, 2013)",
       "authors": [],
       "publisher": null,
       "year": 2013,
       "url": "https://raccefyn.co/index.php/raccefyn/es/article/download/3/3",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Agra-Marble-Inlay"
-    },
-    "1075a215-59e8-5159-9192-7499ff038ba7": {
-      "title": "LOSS COMPENSATION METHODS FOR STONE",
-      "authors": [
-        "GRISWOLD",
-        "JOHN",
-        "URICHECK",
-        "SARI"
-      ],
-      "publisher": "Permission-Implied",
-      "year": 1998,
-      "url": "https://cool.culturalheritage.org/jaic/articles/jaic37-01-007_7.html",
       "kind": "PAPER",
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
@@ -7838,6 +9084,16 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "f4ad3110-1201-5b0b-8b3d-fb3457ee3e6d": {
+      "title": "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)",
+      "authors": [],
+      "publisher": null,
+      "year": 2025,
+      "url": "https://web.archive.org/web/20250814152031id_/https://cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "d5b08c05-9405-5430-9093-ec973aa4fb8c": {
       "title": "Makrana Marble: a Popular Heritage Stone Resource from NW India - Geoheritage",
       "authors": [
@@ -7876,6 +9132,16 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "aa0f8d84-855e-5b57-a89d-60fb1ca9c95d": {
+      "title": "Makrana Marble - IUGS",
+      "authors": [],
+      "publisher": "IUGS",
+      "year": 2023,
+      "url": "https://iugs-geoheritage.org/geoheritage_stones/makrana-marble/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
     "00649300-2f9f-5bed-98e2-b7d1e9c07142": {
       "title": "Makrana Marble: a Popular Heritage Stone Resource from NW India - Geoheritage",
       "authors": [
@@ -7897,6 +9163,18 @@
       "url": "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=f99a7194-6883-4e46-86fc-3c82c80054e6",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "49fe92cc-2666-5d96-9c77-6582f51f0f22": {
+      "title": "Inlaid natural stones in Makrana Marble Taj Mausoleum of India",
+      "authors": [
+        "Gurmeet Kaur"
+      ],
+      "publisher": "1",
+      "year": 2020,
+      "url": "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-12693.html",
+      "kind": "PAPER",
+      "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
     "40dfc78d-6fae-58c2-ba76-09b5a7288035": {
