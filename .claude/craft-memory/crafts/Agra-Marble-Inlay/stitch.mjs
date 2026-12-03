@@ -23,7 +23,7 @@ const USAGE = "usage: node .claude/craft-memory/crafts/<Slug>/stitch.mjs [--fetc
 
 const CHAPTER_FILE = /^(\d{2})-([a-z0-9]+(?:-[a-z0-9]+)*)\.html$/;
 const SLOTS = ["masthead-picture", "masthead-lede", "data-credits"];
-const GROUPS = ["Government records", "Scholarship", "Museums and references", "Community and press", "Compound records"];
+const GROUPS = ["Government records", "Courts and law", "Scholarship", "Museums and references", "Community and press", "Compound records"];
 const RECORDS = { COMPOUND_RECORD: "Compound records", GI_JOURNAL: "Government records", GOVERNMENT_REPORT: "Government records" };
 const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Scholarship", DATASET: "Scholarship", ENCYCLOPEDIA: "Museums and references" };
 const RELIABILITY = { A: "A · peer-reviewed article, statute or standard", B: "B · government record, institution, museum, scholarly book or reference", C: "C · general web", D: "D · unknown" };
@@ -475,10 +475,14 @@ function sentenceName(page, at, inner) {
 
 function sourceNumbers(page, held, find) {
   const numbers = new Map();
+  const ownPage = held.pages[0]?.slug;
+  const kinPages = new Map();
   const take = (factId) => {
+    const factPage = held.facts[factId].page;
     for (const citation of held.facts[factId].citations) {
       if (!held.sources[citation.sourceId]) fail(`fact ${factId} cites source ${citation.sourceId}, which citations.json does not hold; run stitch with --fetch`);
       if (!numbers.has(citation.sourceId)) numbers.set(citation.sourceId, numbers.size + 1);
+      if (factPage !== ownPage) kinPages.set(citation.sourceId, [...(kinPages.get(citation.sourceId) ?? []), factPage]);
     }
   };
   const marks = /<span\s+class="s(?:\s[^"]*)?"[^>]*>|<figure\b[^>]*\bdata-facts="[^"]*"[^>]*>/g;
@@ -491,6 +495,10 @@ function sourceNumbers(page, held, find) {
       if (!held.facts[id].citations.length) fail(`${where} cites fact ${id}, which has no quoted source`);
       take(id);
     }
+  }
+  for (const [id, pages] of kinPages) {
+    const source = held.sources[id];
+    if (source.page !== ownPage && !pages.includes(source.page)) source.page = pages[0];
   }
   return numbers;
 }
