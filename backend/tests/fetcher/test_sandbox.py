@@ -156,9 +156,10 @@ async def test_a_streamed_body_over_the_cap_is_cut_off() -> None:
     assert refused.value.reason == "TOO_LARGE"
 
 
-async def test_content_types_other_than_html_pdf_and_text_are_refused() -> None:
+@pytest.mark.parametrize(("served_as", "body"), [("image/png", b"\x89PNG"), ("application/json", b"{}")])
+async def test_content_types_other_than_html_pdf_and_text_are_refused(served_as: str, body: bytes) -> None:
     site = article_site(
-        **{ARTICLE_KEY: httpx.Response(200, content=b"\x89PNG", headers={"content-type": "image/png"})}
+        **{ARTICLE_KEY: httpx.Response(200, content=body, headers={"content-type": served_as})}
     )
     with pytest.raises(FetchRefused) as refused:
         await site.fetcher().fetch(FetchRequest(url=ARTICLE))
