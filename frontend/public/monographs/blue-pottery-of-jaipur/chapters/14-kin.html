@@ -17,9 +17,16 @@
 #kin .kin-kl { stroke: var(--dye-nizamabad-silver); stroke-width: 1.5; }
 #kin .kin-key { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 #kin .kin-more > .t-h3 + .kin-cards { margin-top: var(--space-3); }
-#fig-shared svg { max-width: 640px; margin-inline: auto; }
+#fig-shared .fig-body > svg { display: block; max-width: 640px; margin-inline: auto; }
+#fig-shared .fig-body > svg.sh-wide { display: none; max-width: none; }
+@media (min-width: 1200px) { #fig-shared .fig-body > svg.sh-wide { display: block; } #fig-shared .fig-body > svg.sh-narrow { display: none; } }
+#fig-shared svg.sh-wide .lab { font-size: calc(var(--text-label) * var(--k, 1)); }
 #fig-shared .th { fill: none; stroke: var(--chart-series); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
 #fig-shared .th.emph { stroke: var(--chart-emph); stroke-width: 2.6px; }
+#fig-shared .th.weak { stroke-dasharray: 4 4; }
+#fig-shared .lg-th { fill: none; stroke: var(--chart-series); stroke-width: 1.4; }
+#fig-shared .lg-th.emph { stroke: var(--chart-emph); stroke-width: 2.6; }
+#fig-shared .lg-th.weak { stroke-dasharray: 4 3; }
 #fig-shared .nd { fill: var(--chart-series); }
 #fig-shared .nd.emph { fill: var(--chart-emph); }
 #fig-shared .sh-list { margin: var(--space-6) 0 0; padding: 0; list-style: none; }
@@ -326,8 +333,9 @@
 <p class="chart-dek">Each thread joins a material of Jaipur’s pot to another KalaVigyan page whose cited sentences name it. Beneath, each page’s sentence says what the material is or does there, cited as that page cites it.</p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 304" data-fit role="img" aria-labelledby="fig-shared-st fig-shared-sd"><title id="fig-shared-st">Threads from seven materials of Jaipur’s pot to ten other crafts’ pages</title><desc id="fig-shared-sd">Seven materials of Jaipur’s pot on the left, ten other crafts’ pages on the right, joined by 17 threads. Quartz and silica: Agates of Cambay, Nizamabad Black Pottery and Firozabad Glass. Glass: Nizamabad Black Pottery and Firozabad Glass. Cobalt: Firozabad Glass and Konark Stone Carving. Borax and boron: Firozabad Glass and Cane and Bamboo Craft. Lead: Firozabad Glass and Bidriware. Zinc: Nizamabad Black Pottery and Bidriware. Gum: Kutch Ajrakh, Sanganeri Hand Block Printing, Machilipatnam Kalamkari and Orissa Pattachitra. Firozabad Glass’s five threads are emphasised; Nizamabad has three, Bidriware two and every other page one.</desc>
-<path class="th" d="M102 40C153 40 153 40 204 40M102 40C153 40 153 68 204 68M102 82C153 82 153 68 204 68M102 250C153 250 153 68 204 68M102 124C153 124 153 124 204 124M102 166C153 166 153 152 204 152M102 208C153 208 153 180 204 180M102 250C153 250 153 180 204 180M102 292C153 292 153 208 204 208M102 292C153 292 153 236 204 236M102 292C153 292 153 264 204 264M102 292C153 292 153 292 204 292"/>
+<svg class="sh-narrow" viewBox="0 0 328 304" data-fit role="img" aria-labelledby="fig-shared-st fig-shared-sd"><title id="fig-shared-st">Threads from seven materials of Jaipur’s pot to ten other crafts’ pages</title><desc id="fig-shared-sd">Seven materials of Jaipur’s pot on the left, ten other crafts’ pages on the right, joined by 17 threads. Quartz and silica: Agates of Cambay, Nizamabad Black Pottery and Firozabad Glass. Glass: Nizamabad Black Pottery and Firozabad Glass. Cobalt: Firozabad Glass and Konark Stone Carving. Borax and boron: Firozabad Glass and Cane and Bamboo Craft. Lead: Firozabad Glass and Bidriware. Zinc: Nizamabad Black Pottery and Bidriware. Gum: Kutch Ajrakh, Sanganeri Hand Block Printing, Machilipatnam Kalamkari and Orissa Pattachitra. Firozabad Glass’s five threads are emphasised; Nizamabad has three, Bidriware two and every other page one. The thread to Konark Stone Carving is dashed, a weaker tie: serpentine is often rich in cobalt among other ores, which is no use of cobalt.</desc>
+<path class="th" d="M102 40C153 40 153 40 204 40M102 40C153 40 153 68 204 68M102 82C153 82 153 68 204 68M102 250C153 250 153 68 204 68M102 166C153 166 153 152 204 152M102 208C153 208 153 180 204 180M102 250C153 250 153 180 204 180M102 292C153 292 153 208 204 208M102 292C153 292 153 236 204 236M102 292C153 292 153 264 204 264M102 292C153 292 153 292 204 292"/>
+<path class="th weak" d="M102 124C153 124 153 124 204 124"/>
 <path class="th emph" d="M102 40C153 40 153 96 204 96M102 82C153 82 153 96 204 96M102 124C153 124 153 96 204 96M102 166C153 166 153 96 204 96M102 208C153 208 153 96 204 96"/>
 <g class="nd"><circle cx="102" cy="40" r="4"/><circle cx="102" cy="82" r="4"/><circle cx="102" cy="124" r="4"/><circle cx="102" cy="166" r="4"/><circle cx="102" cy="208" r="4"/><circle cx="102" cy="250" r="4"/><circle cx="102" cy="292" r="4"/><circle cx="204" cy="40" r="4"/><circle cx="204" cy="68" r="4"/><circle cx="204" cy="124" r="4"/><circle cx="204" cy="152" r="4"/><circle cx="204" cy="180" r="4"/><circle cx="204" cy="208" r="4"/><circle cx="204" cy="236" r="4"/><circle cx="204" cy="264" r="4"/><circle cx="204" cy="292" r="4"/></g>
 <circle class="nd emph" cx="204" cy="96" r="5"/>
@@ -351,6 +359,50 @@
 <text class="lab" x="210" y="268">Kalamkari</text>
 <text class="lab" x="210" y="296">Pattachitra</text>
 </svg>
+<svg class="sh-wide" viewBox="0 0 960 584" data-fit role="img" aria-labelledby="fig-shared-wt fig-shared-wd"><title id="fig-shared-wt">Threads from seven materials of Jaipur’s pot to ten other crafts’ pages, each labelled with what the material does there</title><desc id="fig-shared-wd">Seven materials of Jaipur’s pot on the left, ten other crafts’ pages on the right, joined by 17 threads, each labelled with what the material is or does on that page. Quartz and silica: the stone itself at Agates of Cambay, sand for the glass at Firozabad Glass, a smoothing stone at Nizamabad Black Pottery. Glass: the ware itself at Firozabad Glass, in the inlay at Nizamabad Black Pottery. Cobalt: blue in the glass at Firozabad Glass; among serpentine’s ores at Konark Stone Carving, a dashed and weaker tie. Borax and boron: borosilicate glass at Firozabad Glass, a preservative at Cane and Bamboo Craft. Lead: lead glass at Firozabad Glass, a pad under the silver at Bidriware. Zinc: the alloy at Bidriware, in the inlay at Nizamabad Black Pottery. Gum: in the resist at Kutch Ajrakh, a thickener at Sanganeri Hand Block Printing, in the red mordant at Machilipatnam Kalamkari, the paint’s binder at Orissa Pattachitra. Firozabad Glass’s five threads are emphasised.</desc>
+<path class="th" d="M160 90C180 90 180 64 196 64H444C572 64 572 64 700 64M160 90C180 90 180 116 196 116H444C572 116 572 134 700 134M160 169C180 169 180 182 196 182H444C572 182 572 134 700 134M160 301C180 301 180 314 196 314H444C572 314 572 314 700 314M160 367C180 367 180 380 196 380H444C572 380 572 400 700 400M160 433C180 433 180 420 196 420H444C572 420 572 400 700 400M160 433C180 433 180 446 196 446H444C572 446 572 134 700 134M160 525C180 525 180 486 196 486H444C572 486 572 486 700 486M160 525C180 525 180 512 196 512H444C572 512 572 512 700 512M160 525C180 525 180 538 196 538H444C572 538 572 538 700 538M160 525C180 525 180 564 196 564H444C572 564 572 564 700 564"/>
+<path class="th weak" d="M160 235C180 235 180 248 196 248H444C572 248 572 262 700 262"/>
+<path class="th emph" d="M160 90C180 90 180 90 196 90H444C572 90 572 222 700 222M160 169C180 169 180 156 196 156H444C572 156 572 222 700 222M160 235C180 235 180 222 196 222H444C572 222 572 222 700 222M160 301C180 301 180 288 196 288H444C572 288 572 222 700 222M160 367C180 367 180 354 196 354H444C572 354 572 222 700 222"/>
+<g class="nd"><circle cx="160" cy="90" r="4"/><circle cx="160" cy="169" r="4"/><circle cx="160" cy="235" r="4"/><circle cx="160" cy="301" r="4"/><circle cx="160" cy="367" r="4"/><circle cx="160" cy="433" r="4"/><circle cx="160" cy="525" r="4"/><circle cx="700" cy="64" r="4"/><circle cx="700" cy="134" r="4"/><circle cx="700" cy="262" r="4"/><circle cx="700" cy="314" r="4"/><circle cx="700" cy="400" r="4"/><circle cx="700" cy="486" r="4"/><circle cx="700" cy="512" r="4"/><circle cx="700" cy="538" r="4"/><circle cx="700" cy="564" r="4"/></g>
+<circle class="nd emph" cx="700" cy="222" r="5"/>
+<text class="lab strong" x="150" y="24" text-anchor="end">Jaipur’s pot</text>
+<text class="lab strong" x="204" y="24">What it is or does there</text>
+<text class="lab strong" x="712" y="24">Another page</text>
+<text class="lab" x="150" y="94" text-anchor="end">Quartz and silica</text>
+<text class="lab" x="150" y="173" text-anchor="end">Glass</text>
+<text class="lab" x="150" y="239" text-anchor="end">Cobalt</text>
+<text class="lab" x="150" y="305" text-anchor="end">Borax and boron</text>
+<text class="lab" x="150" y="371" text-anchor="end">Lead</text>
+<text class="lab" x="150" y="437" text-anchor="end">Zinc</text>
+<text class="lab" x="150" y="529" text-anchor="end">Gum</text>
+<text class="lab" x="204" y="58">the stone itself</text>
+<text class="lab" x="204" y="84">sand for the glass</text>
+<text class="lab" x="204" y="110">a smoothing stone</text>
+<text class="lab" x="204" y="150">the ware itself</text>
+<text class="lab" x="204" y="176">in the inlay</text>
+<text class="lab" x="204" y="216">blue in the glass</text>
+<text class="lab" x="204" y="242">among serpentine’s ores</text>
+<text class="lab" x="204" y="282">borosilicate glass</text>
+<text class="lab" x="204" y="308">a preservative</text>
+<text class="lab" x="204" y="348">lead glass</text>
+<text class="lab" x="204" y="374">a pad under the silver</text>
+<text class="lab" x="204" y="414">the alloy</text>
+<text class="lab" x="204" y="440">in the inlay</text>
+<text class="lab" x="204" y="480">in the resist</text>
+<text class="lab" x="204" y="506">a thickener</text>
+<text class="lab" x="204" y="532">in the red mordant</text>
+<text class="lab" x="204" y="558">the paint’s binder</text>
+<text class="lab" x="712" y="68">Agates of Cambay</text>
+<text class="lab" x="712" y="138">Nizamabad Black Pottery</text>
+<text class="lab strong" x="712" y="226">Firozabad Glass</text>
+<text class="lab" x="712" y="266">Konark Stone Carving</text>
+<text class="lab" x="712" y="318">Cane and Bamboo Craft</text>
+<text class="lab" x="712" y="404">Bidriware</text>
+<text class="lab" x="712" y="490">Kutch Ajrakh</text>
+<text class="lab" x="712" y="516">Sanganeri Hand Block Printing</text>
+<text class="lab" x="712" y="542">Machilipatnam Kalamkari</text>
+<text class="lab" x="712" y="568">Orissa Pattachitra</text>
+</svg>
 <ol class="sh-list">
 <li class="sh-m"><h4 class="sh-h">Quartz and silica</h4><p class="sh-here">In Jaipur’s pot: the body, ground quartz, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p><ul class="sh-kin">
 <li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· the stone itself</span></p><p class="sh-s"><span class="s" data-src="7078e844">The GI journal says agate is a microcrystalline quartz in the general category of chalcedony.</span></p></li>
@@ -363,7 +415,7 @@
 </ul></li>
 <li class="sh-m"><h4 class="sh-h">Cobalt</h4><p class="sh-here">In Jaipur’s pot: the outlines, fired blue, <a class="kv-figref inline" href="#fig-cobalt-blue" data-fig-ref></a></p><ul class="sh-kin">
 <li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· blue in the glass</span></p><p class="sh-s"><span class="s" data-src="f267f88d">TERI explains that in glassmaking, oxides of iron give a greenish-blue colour, selenium oxide gives red and cobalt gives blue.</span></p></li>
-<li><p class="sh-c"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a> <span class="sh-r">· in serpentine</span></p><p class="sh-s"><span class="s" data-src="cec4de57">The GI journal gives serpentine’s chemical formula as (Mg, Fe)<sub>3</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> and says it is also often rich in other metal ores, including chromium, manganese, cobalt and nickel.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a> <span class="sh-r">· in serpentine, a weaker tie</span></p><p class="sh-s"><span class="s" data-src="cec4de57">The GI journal gives serpentine’s chemical formula as (Mg, Fe)<sub>3</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> and says it is also often rich in other metal ores, including chromium, manganese, cobalt and nickel.</span></p></li>
 </ul></li>
 <li class="sh-m"><h4 class="sh-h">Borax and boron</h4><p class="sh-here">In Jaipur’s pot: borax in every glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><ul class="sh-kin">
 <li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· borosilicate glass</span></p><p class="sh-s"><span class="s" data-src="9b992dee">Firozabad’s borosilicate glass, the GI journal says, is 12% boron, 82% silica sand and 6% soda ash, produced at around 1600 °C.</span></p></li>
@@ -386,6 +438,7 @@
 </ol>
 </div>
 <div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="lg-th" d="M1 6 H21"/></svg>A material named in that page’s cited sentence</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="lg-th emph" d="M1 6 H21"/></svg>Firozabad Glass, which names five of the seven</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="lg-th weak" d="M1 6 H21"/></svg>A weaker tie: cobalt named among serpentine’s ores, not used</li></ul>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 17 threads</summary><div class="fig-scroll" role="region" aria-label="The threads, as a table" tabindex="0"><table><caption>Each material of Jaipur’s pot, the other crafts’ pages that name it, and what it is or does there</caption><thead><tr><th scope="col">Material</th><th scope="col">Page</th><th scope="col">What it is or does there</th></tr></thead><tbody>
 <tr><th scope="row">Quartz and silica</th><td>Agates of Cambay</td><td>Agate is a microcrystalline quartz</td></tr>
@@ -394,7 +447,7 @@
 <tr><th scope="row">Glass</th><td>Firozabad Glass</td><td>Soda lime silica glass: 33% soda ash, 66% silica sand, 1% chemicals, around 1450 °C</td></tr>
 <tr><th scope="row">Glass</th><td>Nizamabad Black Pottery</td><td>In the inlay, with zinc and mercury</td></tr>
 <tr><th scope="row">Cobalt</th><td>Firozabad Glass</td><td>Gives blue to glass</td></tr>
-<tr><th scope="row">Cobalt</th><td>Konark Stone Carving</td><td>Among the metal ores serpentine is often rich in</td></tr>
+<tr><th scope="row">Cobalt</th><td>Konark Stone Carving</td><td>Among the metal ores serpentine is often rich in; a weaker tie, not a use of cobalt</td></tr>
 <tr><th scope="row">Borax and boron</th><td>Firozabad Glass</td><td>Borosilicate glass: 12% boron, 82% silica sand, 6% soda ash, around 1600 °C</td></tr>
 <tr><th scope="row">Borax and boron</th><td>Cane and Bamboo Craft</td><td>Boric acid with borax, a preservative against borers, termites and fungi</td></tr>
 <tr><th scope="row">Lead</th><td>Firozabad Glass</td><td>Lead or soft glass, around 24% lead in the raw material</td></tr>
