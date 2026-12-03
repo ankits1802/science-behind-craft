@@ -319,6 +319,17 @@ function scopedStyle(css, chapter, ids, where) {
   if (stack.length) fail(`${where}: its style leaves ${stack.length} ${stack.length === 1 ? "block" : "blocks"} open, so every later chapter's rules would fall inside it; check the braces`);
 }
 
+const BALANCED_TAGS = ["div", "figure", "figcaption", "section", "table", "thead", "tbody", "ul", "ol", "dl", "details", "aside", "nav", "header", "footer"];
+
+function balancedElements(html, where) {
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+  for (const tag of BALANCED_TAGS) {
+    const opened = (body.match(new RegExp(`<${tag}(?=[\\s>])`, "g")) ?? []).length;
+    const closed = (body.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
+    if (opened !== closed) fail(`${where}: it opens ${opened} <${tag}> and closes ${closed}, so the page's grid can break after it; balance its elements`);
+  }
+}
+
 function chapterFiles() {
   if (!existsSync(CHAPTERS)) return [];
   return readdirSync(CHAPTERS)
@@ -343,6 +354,7 @@ function chapterParts(file) {
     styles.push(css.trim());
     return "";
   });
+  balancedElements(html, where);
   return { id, html, styles };
 }
 
