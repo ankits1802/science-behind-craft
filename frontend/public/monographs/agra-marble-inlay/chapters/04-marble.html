@@ -1,0 +1,519 @@
+<section class="kv-ch" id="marble" data-label="The marble: calcite, light and heat" data-rail="Marble" aria-labelledby="marble-h">
+<style>
+#marble .c-carn { fill: var(--dye-agra-carnelian, var(--sunk)); }
+#marble .c-lapis { fill: var(--dye-agra-lapis, var(--sunk)); }
+#marble .c-coral { fill: var(--dye-agra-coral, var(--sunk)); }
+#marble .c-mala { fill: var(--dye-agra-malachite, var(--sunk)); }
+#marble .c-marble { fill: var(--dye-agra-makrana, var(--raised)); }
+#marble .c-plain { fill: var(--raised); }
+#marble .chip { stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+#marble .lead { fill: none; stroke: var(--ink-2); stroke-width: 0.9; }
+#marble .axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
+#marble .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
+#marble .grid { fill: none; stroke: var(--chart-grid); stroke-width: 1; }
+#marble .rng { fill: var(--chart-series); }
+#marble .rng.em { fill: var(--chart-emph); }
+#marble .panel-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--space-2); }
+#marble .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); margin-top: var(--space-5); }
+#marble .rows > div { min-width: 0; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#marble .rows h4 { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); margin-bottom: 4px; }
+#marble .rows p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#marble .rows p + p { margin-top: var(--space-2); }
+#marble svg[data-fit] .lab.q { font-family: var(--font-reading); font-style: italic; }
+#marble .two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#marble .two > * { min-width: 0; }
+#marble .two svg { display: block; width: 100%; max-width: 520px; height: auto; }
+#marble .two svg + .panel-h { margin-top: var(--space-5); }
+#fig-calcitic .blk { stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-calcitic .imp { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-calcitic .nr { fill: url(#fig-calcitic-nr); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-calcitic .nr-l { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-calcitic .cls { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-calcitic .cls.d { fill: var(--sunk); }
+#fig-grains .tex { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-grains .gb { fill: none; stroke: var(--ink-2); stroke-width: 1.2; stroke-linejoin: round; }
+#fig-grains .sec { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-grains .drop { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-grains .seep { fill: none; stroke: var(--ink-2); stroke-width: 1.1; stroke-dasharray: 3 3; }
+#fig-grains .dust { fill: var(--ink-2); }
+#fig-glow .pics { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-glow .pics .plate { min-width: 0; }
+#fig-glow .pics .cap { font-size: var(--text-label); line-height: 1.4; }
+#fig-glow .link { fill: none; stroke: var(--rule-strong); stroke-width: 1.4; }
+#fig-glow .dot { stroke: var(--ink-1); stroke-width: 1.2; fill: var(--raised); }
+#fig-glow .dot.s { fill: var(--ink-1); }
+#fig-glow .bar { stroke-width: 9; stroke-linecap: round; }
+#fig-glow .bar.c-mala { stroke: var(--dye-agra-malachite, var(--ink-2)); }
+#fig-glow .bar.c-lapis { stroke: var(--dye-agra-lapis, var(--ink-2)); }
+#fig-glow .bar.c-coral { stroke: var(--dye-agra-coral, var(--ink-2)); }
+#fig-glow .pt { stroke: var(--ink-2); stroke-width: 1; }
+#fig-double .wd { font-family: var(--font-reading); font-size: 30px; fill: var(--ink-1); }
+#fig-double .wd.ghost { fill: var(--ink-2); }
+#fig-double .rh { fill: var(--raised); fill-opacity: 0.55; stroke: var(--ink-1); stroke-width: 1.4; stroke-linejoin: round; }
+#fig-double .rh-edge { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+#fig-double .mk { stroke: var(--ink-1); stroke-width: 2.2; }
+#fig-double .span { fill: none; stroke: var(--ink-1); stroke-width: 1.3; }
+#fig-double .db-ctl { margin-bottom: var(--space-3); }
+#fig-double .db-ctl[hidden] { display: none; }
+#fig-double .db[data-lifted] .on-crystal { display: none; }
+#fig-double .db:not([data-lifted]) .off-crystal { display: none; }
+#fig-year-grain .h1 { fill: var(--heat-1); }
+#fig-year-grain .h2 { fill: var(--heat-2); }
+#fig-year-grain .h3 { fill: var(--heat-3); }
+#fig-year-grain .h4 { fill: var(--heat-4); }
+#fig-year-grain .h5 { fill: var(--heat-5); }
+#fig-year-grain .h6 { fill: var(--heat-6); }
+#fig-year-grain .ring path { stroke: var(--ground); stroke-width: 1; }
+#fig-year-grain .grain { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-year-grain .cax { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+#fig-year-grain .arr { fill: none; stroke: var(--ink-1); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#fig-year-grain .zero { stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-year-grain .fig-legend .h1, #fig-year-grain .fig-legend .h2, #fig-year-grain .fig-legend .h3, #fig-year-grain .fig-legend .h4, #fig-year-grain .fig-legend .h5, #fig-year-grain .fig-legend .h6 { stroke: var(--ink-3); stroke-width: 0.5; }
+@media (min-width: 768px) { #marble .rows { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-glow .pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { #marble .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #marble .rows.r3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media print { #fig-double .db-ctl { display: none; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="marble-h">Almost pure calcite: why Makrana’s marble stays white, takes in little water and lets light in</h2>
+<p class="t-lede"><span class="s" data-src="2a54db1a">Makrana’s and Sirohi’s are the only calcitic marbles in India; every other marble in the country is dolomitic.</span></p>
+<div class="prose"><p><span class="s" data-src="6af90441">About 63 per cent of India’s marble resources lie in Rajasthan, 21 per cent in Jammu and Kashmir, 6 per cent in Gujarat and 4 per cent in Chhattisgarh, the Indian Bureau of Mines reports.</span></p></div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-calcitic" data-facts="40e688ca 5d49bd42 60b1a0a3 1ab01cb9 11db1679 e5424dd3 324fa26b b071dd95 ca0f0e28 f76541aa 2dd5e801" aria-labelledby="fig-calcitic-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-calcitic-t">Calcite, not dolomite: Makrana’s marble is over 98 per cent calcium carbonate, Sirohi’s 90</h3>
+<p class="chart-dek"><span class="s" data-src="40e688ca">Makrana marble is more than 98 per cent calcium carbonate, and its impurities, magnesium oxide, iron oxide and silica among them, make up less than 2 per cent.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="two">
+<div>
+<p class="panel-h">A hundred parts by mass</p>
+<svg viewBox="0 0 328 172" data-fit role="img" aria-labelledby="fig-calcitic-bt fig-calcitic-bd"><title id="fig-calcitic-bt">Makrana and Sirohi marble, each cut into its parts by mass</title><desc id="fig-calcitic-bd">Two bars, each a hundred parts. Makrana marble: calcium carbonate above 98 parts, and a sliver of impurities below 2. Sirohi marble: calcium carbonate 90 parts and silica 8.52, the rest not given in the comparison and cross-hatched.</desc>
+<defs><pattern id="fig-calcitic-nr" width="6" height="6" patternUnits="userSpaceOnUse"><path class="nr-l" d="M0 6L6 0M0 0L6 6"/></pattern></defs>
+<text class="lab strong" x="8" y="16">Makrana</text>
+<rect class="blk c-marble" x="8" y="24" width="305.8" height="32"/>
+<rect class="imp" x="313.8" y="24" width="6.2" height="32"/>
+<text class="lab" x="8" y="74">calcium carbonate, above 98</text>
+<path class="lead" d="M317 57V80"/>
+<text class="lab" x="312" y="90" text-anchor="end">impurities, below 2</text>
+<text class="lab strong" x="8" y="112">Sirohi</text>
+<rect class="blk c-plain" x="8" y="120" width="280.8" height="32"/>
+<rect class="imp" x="288.8" y="120" width="26.6" height="32"/>
+<rect class="nr" x="315.4" y="120" width="4.6" height="32"/>
+<text class="lab" x="8" y="168">calcium carbonate, 90</text>
+<text class="lab" x="320" y="168" text-anchor="end">silica, 8.52</text>
+</svg>
+<p class="panel-h">How the IBM sorts marble, by magnesium carbonate</p>
+<svg viewBox="0 0 328 96" data-fit role="img" aria-labelledby="fig-calcitic-ct fig-calcitic-cd"><title id="fig-calcitic-ct">The Indian Bureau of Mines’ two classes of marble</title><desc id="fig-calcitic-cd">A scale of magnesium carbonate from 0 to 20 per cent. Calcite marble holds not more than 5 per cent; dolomitic marble from 5 to 20 per cent, as dolomite.</desc>
+<rect class="cls" x="20" y="30" width="72" height="22"/>
+<rect class="cls d" x="92" y="30" width="216" height="22"/>
+<text class="lab strong" x="20" y="22">calcite marble</text>
+<text class="lab strong" x="308" y="22" text-anchor="end">dolomitic marble</text>
+<path class="axis" d="M20 58H308"/>
+<path class="tick" d="M20 58V63M92 58V63M164 58V63M236 58V63M308 58V63"/>
+<text class="ax" x="20" y="76" text-anchor="middle">0</text>
+<text class="ax" x="92" y="76" text-anchor="middle">5</text>
+<text class="ax" x="164" y="76" text-anchor="middle">10</text>
+<text class="ax" x="236" y="76" text-anchor="middle">15</text>
+<text class="ax" x="308" y="76" text-anchor="end">20 %</text>
+<text class="lab" x="20" y="92">magnesium carbonate, per cent</text>
+</svg>
+</div>
+<div>
+<p class="panel-h">Makrana’s analysis, per cent, as the GI journal tables it</p>
+<svg viewBox="0 0 328 214" data-fit role="img" aria-labelledby="fig-calcitic-ot fig-calcitic-od"><title id="fig-calcitic-ot">The oxides of Makrana marble, as ranges</title><desc id="fig-calcitic-od">Above, on a scale of 0 to 60 per cent: calcium oxide 50 to 56, and loss on ignition 34.8 to 43.2. Below, the three small parts on a scale of 0 to 2 per cent, thirty times larger: magnesium oxide 0.8 to 1.8, silica 0.33 to 1.20, and ferric oxide 0.10 to 0.28.</desc>
+<text class="lab" x="60" y="20">CaO, calcium oxide: 50 to 56</text>
+<rect class="rng" x="273.3" y="26" width="25.6" height="9"/>
+<text class="lab" x="60" y="52">loss on ignition: 34.8 to 43.2</text>
+<rect class="rng" x="208.5" y="58" width="35.8" height="9"/>
+<path class="axis" d="M60 78H316"/>
+<path class="tick" d="M60 78V83M145.3 78V83M230.7 78V83M316 78V83"/>
+<text class="ax" x="60" y="96" text-anchor="middle">0</text>
+<text class="ax" x="145.3" y="96" text-anchor="middle">20</text>
+<text class="ax" x="230.7" y="96" text-anchor="middle">40</text>
+<text class="ax" x="316" y="96" text-anchor="end">60</text>
+<text class="lab" x="60" y="118">MgO, magnesium oxide: 0.8 to 1.8</text>
+<rect class="rng" x="162.4" y="124" width="128" height="9"/>
+<text class="lab" x="60" y="146">SiO₂, silica: 0.33 to 1.20</text>
+<rect class="rng" x="102.2" y="152" width="111.4" height="9"/>
+<text class="lab" x="60" y="174">Fe₂O₃, ferric oxide: 0.10 to 0.28</text>
+<rect class="rng" x="72.8" y="180" width="23" height="9"/>
+<path class="axis" d="M60 196H316"/>
+<path class="tick" d="M60 196V201M124 196V201M188 196V201M252 196V201M316 196V201"/>
+<text class="ax" x="60" y="212" text-anchor="middle">0</text>
+<text class="ax" x="124" y="212" text-anchor="middle">0.5</text>
+<text class="ax" x="188" y="212" text-anchor="middle">1</text>
+<text class="ax" x="252" y="212" text-anchor="middle">1.5</text>
+<text class="ax" x="316" y="212" text-anchor="end">2</text>
+<text class="lab" x="8" y="108">×30</text>
+</svg>
+</div>
+</div>
+<div class="rows r3">
+<div><h4>Against Sirohi</h4><p><span class="s" data-src="5d49bd42">The GI journal’s comparison puts Makrana marble above 98 per cent calcium carbonate, with 0.33 to 1.20 per cent silica, against 90 per cent and 8.52 per cent for Sirohi marble.</span> <span class="s" data-src="11db1679">With high calcium carbonate and only slight silica and ferric oxide, the GI journal says, Makrana marble keeps its shine, while Sirohi marble loses its shine over time.</span></p></div>
+<div><h4>The analysis</h4><p><span class="s" data-src="60b1a0a3">The GI journal tables Makrana marble as 50 to 56 per cent calcium oxide, 0.8 to 1.8 magnesium oxide, 0.33 to 1.20 silica and 0.10 to 0.28 ferric oxide, with a loss on ignition of 34.8 to 43.2.</span> <span class="s" data-src="1ab01cb9">Its calcium oxide, 50 to 56 per cent, is high beside the other marbles of Rajasthan.</span></p></div>
+<div><h4>Calcite or dolomite</h4><p><span class="s" data-src="e5424dd3 324fa26b">The Indian Bureau of Mines calls a crystalline limestone with not more than 5 per cent magnesium carbonate a calcite marble, and one with 5 to 20 per cent, as dolomite, a dolomitic marble.</span></p></div>
+<div><h4>Why it stays white</h4><p><span class="s" data-src="b071dd95">With negligible magnesium and iron, the GI says, Makrana marble keeps its white for hundreds of years, while other marbles turn grey, black or yellow as their magnesium and iron oxidise.</span></p></div>
+<div><h4>Its shades</h4><p><span class="s" data-src="ca0f0e28">With its impurities Makrana marble runs from pure white to white with grey or pink shades.</span> <span class="s" data-src="f76541aa">The streaks and bands of grey, green and pink in its other commercial varieties are put down to silicate minerals.</span></p></div>
+<div><h4>What colours marble</h4><p><span class="s" data-src="2dd5e801">In marble generally, iron oxides and hydroxides, mainly hematite, give pink, red, orange and brown, limonite yellow veins, iron silicates such as chlorite green, and graphite black.</span></p></div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The IBM’s classes count magnesium carbonate, while the GI journal gives Makrana’s magnesium as oxide, so Makrana is not set on that scale. The drop test that tells calcite from dolomite is <a class="kv-figref inline" href="#fig-acid-drop" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 values</summary><div class="fig-scroll" role="region" aria-label="The composition, as a table" tabindex="0"><table><caption>Makrana and Sirohi marble, per cent by mass</caption><thead><tr><th scope="col">Part</th><th scope="col">Makrana</th><th scope="col">Sirohi</th></tr></thead><tbody>
+<tr><th scope="row">Calcium carbonate</th><td>above 98</td><td>90</td></tr>
+<tr><th scope="row">Impurities</th><td>below 2</td><td></td></tr>
+<tr><th scope="row">Calcium oxide</th><td>50 to 56</td><td></td></tr>
+<tr><th scope="row">Magnesium oxide</th><td>0.8 to 1.8</td><td></td></tr>
+<tr><th scope="row">Silica</th><td>0.33 to 1.20</td><td>8.52</td></tr>
+<tr><th scope="row">Ferric oxide</th><td>0.10 to 0.28</td><td></td></tr>
+<tr><th scope="row">Loss on ignition</th><td>34.8 to 43.2</td><td></td></tr>
+<tr><th scope="row">Calcite marble, IBM</th><td colspan="2">not more than 5 magnesium carbonate</td></tr>
+<tr><th scope="row">Dolomitic marble, IBM</th><td colspan="2">5 to 20 magnesium carbonate, as dolomite</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-grains" data-facts="e4a35710 cad5a93f 62cd75de 934c34aa 52da4187 0275c9d0 f3d56295 704abe00 f5697798 e185d938 695887b9" aria-labelledby="fig-grains-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-grains-t">Grains that interlock, and a drop of water that stays on top: 0.04 per cent, the lowest of the calcitic marbles</h3>
+<p class="chart-dek"><span class="s" data-src="e4a35710">The GI journal says the close interlocking of Makrana marble’s grains gives it strength, hardness and translucency.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="two">
+<div>
+<p class="panel-h">Two kinds of grain boundary, drawn</p>
+<svg viewBox="0 0 328 186" data-fit role="img" aria-labelledby="fig-grains-gt fig-grains-gd"><title id="fig-grains-gt">Straight and interlobate grain boundaries</title><desc id="fig-grains-gd">Two squares of drawn grains. On the left the grains meet along straight boundaries, which mark a lower binding energy. On the right the same grains meet along lobed, interlocking boundaries, which mark a higher binding energy. Drawn, not traced from Makrana marble.</desc>
+<rect class="tex" x="8" y="10" width="150" height="120"/>
+<path class="gb" d="M8 52L62 60L112 46L158 40M70 10L62 60L36 90L8 96M62 60L96 100L158 88M112 46L96 100M36 90L44 130M96 100L120 130M112 46L126 10"/>
+<rect class="tex" x="170" y="10" width="150" height="120"/>
+<path class="gb" d="M170 52Q184 44 198 58Q212 66 224 60Q238 52 250 52Q262 40 274 46Q290 36 320 40M232 10Q222 22 236 32Q226 44 238 52Q222 64 228 74Q208 76 214 88Q196 90 198 96Q184 90 170 96M224 60Q232 76 246 80Q250 92 258 100Q276 88 288 96Q304 84 320 88M274 46Q270 62 284 70Q264 80 258 100M198 96Q212 108 204 118Q214 122 206 130M258 100Q274 108 268 118Q280 124 282 130M274 46Q292 34 282 22Q296 14 288 10"/>
+<text class="lab strong" x="8" y="150">straight</text>
+<text class="lab" x="8" y="165">boundaries: lower</text>
+<text class="lab" x="8" y="180">binding energy</text>
+<text class="lab strong" x="170" y="150">interlobate</text>
+<text class="lab" x="170" y="165">boundaries: higher</text>
+<text class="lab" x="170" y="180">binding energy</text>
+</svg>
+<p class="panel-h">A drop on a polished face, as the GI describes it</p>
+<svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-grains-wt fig-grains-wd"><title id="fig-grains-wt">Water on Makrana marble and on a more porous imported marble</title><desc id="fig-grains-wd">Two sections of polished stone with a drop of water on each. On Makrana marble, less porous, the drop sits on the surface: its water absorption is 0.04 per cent. On a finer-grained, more porous imported marble, dashed lines show water, dust and soot passing into the stone. Drawn from the GI journal’s words, not measured.</desc>
+<rect class="sec" x="8" y="56" width="150" height="50"/>
+<path class="drop" d="M58 56C58 34 108 34 108 56Z"/>
+<text class="lab strong" x="8" y="20">Makrana</text>
+<text class="lab" x="8" y="124">less porous; takes up</text>
+<text class="lab" x="8" y="139">0.04 % of water</text>
+<rect class="sec" x="170" y="56" width="150" height="50"/>
+<path class="drop" d="M214 56C218 46 272 46 276 56Z"/>
+<path class="seep" d="M226 58L222 98M245 58V102M264 58L270 96"/>
+<circle class="dust" cx="232" cy="72" r="1.6"/><circle class="dust" cx="252" cy="84" r="1.6"/><circle class="dust" cx="262" cy="70" r="1.6"/><circle class="dust" cx="240" cy="92" r="1.6"/>
+<text class="lab strong" x="170" y="20">imported marble</text>
+<text class="lab" x="170" y="124">finer-grained, more</text>
+<text class="lab" x="170" y="139">porous: water, dust</text>
+<text class="lab" x="170" y="154">and soot filter in</text>
+</svg>
+</div>
+<div>
+<p class="panel-h">Its strength, megapascals, as the GI journal tables it</p>
+<svg viewBox="0 0 328 124" data-fit role="img" aria-labelledby="fig-grains-st fig-grains-sd"><title id="fig-grains-st">The strength of Makrana marble</title><desc id="fig-grains-sd">A scale of 0 to 100 megapascals. Compressive strength dry, 83 to 96. Compressive strength wet, 67 to 85. Flexural strength, 16 to 17.</desc>
+<text class="lab" x="20" y="14">compressive, dry: 83 to 96</text>
+<rect class="rng" x="259" y="20" width="37.4" height="9"/>
+<text class="lab" x="20" y="44">compressive, wet: 67 to 85</text>
+<rect class="rng" x="213" y="50" width="51.8" height="9"/>
+<text class="lab" x="20" y="74">flexural: 16 to 17</text>
+<rect class="rng" x="66.1" y="80" width="2.9" height="9"/>
+<path class="axis" d="M20 98H308"/>
+<path class="tick" d="M20 98V103M77.6 98V103M135.2 98V103M192.8 98V103M250.4 98V103M308 98V103"/>
+<text class="ax" x="20" y="117" text-anchor="middle">0</text>
+<text class="ax" x="77.6" y="117" text-anchor="middle">20</text>
+<text class="ax" x="135.2" y="117" text-anchor="middle">40</text>
+<text class="ax" x="192.8" y="117" text-anchor="middle">60</text>
+<text class="ax" x="250.4" y="117" text-anchor="middle">80</text>
+<text class="ax" x="308" y="117" text-anchor="end">100 MPa</text>
+</svg>
+<div class="rows">
+<div><h4>Weight and wear</h4><p><span class="s" data-src="f3d56295">The GI journal gives its bulk specific gravity as 2.68 to 2.69 and its bulk density as 2,600 to 2,700 kg per cubic metre.</span> <span class="s" data-src="704abe00">Its compressive strength is 83 to 96 MPa dry and 67 to 85 MPa wet, and its flexural strength 16 to 17 MPa.</span> <span class="s" data-src="f5697798">Under abrasion it wears 3.1 on average, and 3.2 mm at most on any one specimen.</span></p></div>
+<div><h4>Against Greece and Italy</h4><p><span class="s" data-src="0275c9d0">The GI application calls Makrana marble harder and more resistant to abrasion than marbles imported from Greece and Italy, yet easy to work, having no free silica.</span></p></div>
+</div>
+</div>
+</div>
+<div class="rows r3">
+<div><h4>Boundaries</h4><p><span class="s" data-src="cad5a93f">In marble, simple grain boundaries mark a lower binding energy between the grains, and interlobate or seriate ones a higher binding energy.</span></p></div>
+<div><h4>Texture</h4><p><span class="s" data-src="62cd75de">Garg and colleagues write that its crystalline, granoblastic, compact and interlocking texture makes it less porous and adds to its resistance and durability.</span></p></div>
+<div><h4>Water</h4><p><span class="s" data-src="934c34aa">Its water absorption is 0.04 per cent, the lowest among all calcitic marbles.</span> <span class="s" data-src="52da4187">Being less porous than imported marbles, the GI journal says, it lets no water, dust or soot filter in, while finer-grained, more porous imported marbles fade over time.</span></p></div>
+</div>
+</div>
+<div class="fig-foot">
+<details class="differs"><summary>Sources differ: coarse grain or fine</summary><div class="differs-body"><p><span class="s" data-src="e185d938">The GI journal says the coarseness of Makrana marble’s grain makes it resistant to weathering.</span> <span class="s" data-src="695887b9">The Geological Survey of India calls it fine grained, with stable, well-distributed colours, and says its White and Albeta varieties are preferred for monuments and sculpture.</span></p></div></details>
+<p class="fig-cap">The grains are drawn to show two kinds of boundary, not traced from a section of Makrana marble, and no grain size is given. The two drops illustrate the GI journal’s words; no drop was measured.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 8 values</summary><div class="fig-scroll" role="region" aria-label="The properties, as a table" tabindex="0"><table><caption>The properties of Makrana marble, from the GI journal</caption><thead><tr><th scope="col">Property</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Water absorption</th><td>0.04 %, the lowest among calcitic marbles</td></tr>
+<tr><th scope="row">Bulk specific gravity</th><td>2.68 to 2.69</td></tr>
+<tr><th scope="row">Bulk density</th><td>2,600 to 2,700 kg/m³</td></tr>
+<tr><th scope="row">Compressive strength, dry</th><td>83 to 96 MPa</td></tr>
+<tr><th scope="row">Compressive strength, wet</th><td>67 to 85 MPa</td></tr>
+<tr><th scope="row">Flexural strength</th><td>16 to 17 MPa</td></tr>
+<tr><th scope="row">Wear, average</th><td>3.1</td></tr>
+<tr><th scope="row">Wear, most on one specimen</th><td>3.2 mm</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="e185d938">Its translucence, the GI journal says, gives Makrana marble a delicate softness that finer-grained marble could never have.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-glow" data-facts="b796b06f f3c3e101 839e1561 6382128f 7cefaa30 9076989c ee290df3 e0dd505a e4a35710" aria-labelledby="fig-glow-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-glow-t">Light in the marble: scattered over and over, absorbed far less, so a lit slab glows while lapis stays dark</h3>
+<p class="chart-dek"><span class="s" data-src="b796b06f">Marble is a translucent material whose true look only subsurface scattering captures, and a marble block 40 mm wide showed a great deal of such scattering of laser light.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="pics">
+<figure class="plate" id="fig-glow-round">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-marble-lit-from-behind-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-marble-lit-from-behind-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-marble-lit-from-behind-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 768px) 45vw, 92vw" width="960" height="720" alt="A round inlaid marble top in a dark room, a light shone through it: the marble glows pale, the orange stones glow, the dark leaves stay dark." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An inlaid marble top with a light shone through it, titled “Agra marble”: the marble and the orange stones glow, the dark ones do not.</p><p class="credit" data-credit="agra-marble-lit-from-behind"></p></figcaption>
+</figure>
+<figure class="plate whole" id="fig-glow-octagon">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-inlay-lit-from-behind-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-inlay-lit-from-behind-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-inlay-lit-from-behind-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 768px) 45vw, 92vw" width="960" height="720" alt="An octagonal inlaid marble piece lit from behind: the marble glows orange, the inlaid flowers stand out as dark shapes." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An inlaid octagonal piece lit from behind at a marble shop on an Agra tour: the marble glows orange and the inlaid flowers stand dark against it.</p><p class="credit" data-credit="agra-inlay-lit-from-behind"></p></figcaption>
+</figure>
+</div>
+<div class="two">
+<div>
+<p class="panel-h">Measured for marble, per millimetre, on a ruler of tens</p>
+<svg viewBox="0 0 328 154" data-fit role="img" aria-labelledby="fig-glow-lt fig-glow-ld"><title id="fig-glow-lt">Marble’s absorption and scattering coefficients, in red, green and blue light</title><desc id="fig-glow-ld">A logarithmic ruler from 0.001 to 10 per millimetre. For red light the absorption coefficient is 0.0021 and the reduced scattering coefficient 2.19; for green, 0.0041 and 2.62; for blue, 0.0071 and 3.00. In every colour the scattering lies three steps of ten above the absorption, and blue is both absorbed and scattered most.</desc>
+<path class="grid" d="M20 24V100M92 24V100M164 24V100M236 24V100M308 24V100"/>
+<path class="link" d="M43.2 40H260.5"/><circle class="dot" cx="43.2" cy="40" r="4"/><circle class="dot s" cx="260.5" cy="40" r="4"/>
+<text class="lab" x="152" y="34" text-anchor="middle">red</text>
+<path class="link" d="M64.1 62H266.1"/><circle class="dot" cx="64.1" cy="62" r="4"/><circle class="dot s" cx="266.1" cy="62" r="4"/>
+<text class="lab" x="164" y="56" text-anchor="middle">green</text>
+<path class="link" d="M81.3 84H270.4"/><circle class="dot" cx="81.3" cy="84" r="4"/><circle class="dot s" cx="270.4" cy="84" r="4"/>
+<text class="lab" x="174" y="78" text-anchor="middle">blue</text>
+<path class="axis" d="M20 100H308"/>
+<text class="ax" x="20" y="116" text-anchor="start">0.001</text>
+<text class="ax" x="92" y="116" text-anchor="middle">0.01</text>
+<text class="ax" x="164" y="116" text-anchor="middle">0.1</text>
+<text class="ax" x="236" y="116" text-anchor="middle">1</text>
+<text class="ax" x="308" y="116" text-anchor="end">10</text>
+<text class="lab" x="20" y="134">○ absorption: 0.0021 to 0.0071</text>
+<text class="lab" x="308" y="150" text-anchor="end">● reduced scattering: 2.19 to 3.00</text>
+</svg>
+<p class="panel-h">Light returned from the face</p>
+<svg viewBox="0 0 328 74" data-fit role="img" aria-labelledby="fig-glow-rt fig-glow-rd"><title id="fig-glow-rt">Marble’s diffuse reflectance</title><desc id="fig-glow-rd">A scale from 0 to 1. Marble’s diffuse reflectance is 0.75 in blue light, 0.79 in green and 0.83 in red.</desc>
+<text class="lab" x="20" y="16">blue 0.75, green 0.79, red 0.83</text>
+<path class="axis" d="M20 40H308"/>
+<path class="tick" d="M20 40V45M164 40V45M308 40V45"/>
+<circle class="dot" cx="236" cy="40" r="4"/><circle class="dot" cx="247.5" cy="40" r="4"/><circle class="dot" cx="259" cy="40" r="4"/>
+<text class="ax" x="20" y="60" text-anchor="middle">0</text>
+<text class="ax" x="164" y="60" text-anchor="middle">0.5</text>
+<text class="ax" x="308" y="60" text-anchor="end">1</text>
+</svg>
+</div>
+<div>
+<p class="panel-h">How much light each material lets through, as its source grades it</p>
+<svg viewBox="0 0 328 186" data-fit role="img" aria-labelledby="fig-glow-dt fig-glow-dd"><title id="fig-glow-dt">The inlay’s materials from transparent to opaque</title><desc id="fig-glow-dd">Four grades from left to right: transparent, translucent, semitranslucent, opaque. Alabaster, in the GI’s words, transparent. Malachite, the mineral, transparent to translucent. Carnelian beads, translucent. Makrana marble, translucent, in the GI journal’s word translucency. Lapis lazuli, semitranslucent to opaque. Gem coral, semitranslucent to opaque.</desc>
+<path class="grid" d="M140 36V180M190 36V180M245 36V180M300 36V180"/>
+<path class="lead" d="M140 18V34M190 32V34M245 18V34M300 32V34"/>
+<text class="lab" x="140" y="14" text-anchor="middle">transparent</text>
+<text class="lab" x="190" y="29" text-anchor="middle">translucent</text>
+<text class="lab" x="245" y="14" text-anchor="middle">semitranslucent</text>
+<text class="lab" x="300" y="29" text-anchor="middle">opaque</text>
+<text class="lab" x="8" y="56">alabaster, GI</text>
+<circle class="pt c-plain" cx="140" cy="52" r="6"/>
+<text class="lab" x="8" y="80">malachite</text>
+<path class="bar c-mala" d="M140 76H190"/>
+<text class="lab" x="8" y="104">carnelian beads</text>
+<circle class="pt c-carn" cx="190" cy="100" r="6"/>
+<text class="lab" x="8" y="128">Makrana, GI</text>
+<circle class="pt c-marble" cx="190" cy="124" r="6"/>
+<text class="lab" x="8" y="152">lapis lazuli</text>
+<path class="bar c-lapis" d="M245 148H300"/>
+<text class="lab" x="8" y="176">gem coral</text>
+<path class="bar c-coral" d="M245 172H300"/>
+</svg>
+</div>
+</div>
+<div class="rows r3">
+<div><h4>Measured for marble</h4><p><span class="s" data-src="f3c3e101">Measured for marble, the reduced scattering coefficient is 2.19, 2.62 and 3.00 per mm, and the absorption coefficient 0.0021, 0.0041 and 0.0071 per mm, in red, green and blue light.</span> <span class="s" data-src="839e1561">Its diffuse reflectance is 0.83, 0.79 and 0.75 in red, green and blue, with its refractive index taken as 1.5.</span></p></div>
+<div><h4>The stones</h4><p><span class="s" data-src="6382128f">Carnelian beads from an Iron Age cemetery on the Pamir Plateau were translucent, with a glassy lustre.</span> <span class="s" data-src="7cefaa30">Malachite, as a mineral, has a hardness of 3.5 to 4 and an adamantine lustre, and is transparent to translucent.</span></p></div>
+<div><h4>The dark ones</h4><p><span class="s" data-src="9076989c">Lapis lazuli is semitranslucent to opaque, with a waxy to glassy lustre, and its hardness runs from 5 to 6 by its mix of minerals.</span> <span class="s" data-src="ee290df3">Gem coral ranges from semitranslucent to opaque, in colours that include white, pink and orange.</span></p></div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">No source here measures how much light passes through marble of a given thickness, so no slab is lit by a computed glow: the coefficients are drawn as measured on a marble sample in a study of light in materials, not on Makrana’s. The grades are each source’s own words, set in order; malachite’s are for the mineral, not for the massive stone that is inlaid. Lapis lazuli’s hardness sits on the ladder of <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 15 values</summary><div class="fig-scroll" role="region" aria-label="The optical values, as a table" tabindex="0"><table><caption>Light in marble and in the stones</caption><thead><tr><th scope="col">Material</th><th scope="col">Quantity</th><th scope="col">Red</th><th scope="col">Green</th><th scope="col">Blue</th></tr></thead><tbody>
+<tr><th scope="row">Marble</th><td>reduced scattering, per mm</td><td>2.19</td><td>2.62</td><td>3.00</td></tr>
+<tr><th scope="row">Marble</th><td>absorption, per mm</td><td>0.0021</td><td>0.0041</td><td>0.0071</td></tr>
+<tr><th scope="row">Marble</th><td>diffuse reflectance</td><td>0.83</td><td>0.79</td><td>0.75</td></tr>
+<tr><th scope="row">Alabaster</th><td>in the GI’s words</td><td colspan="3">white and transparent</td></tr>
+<tr><th scope="row">Malachite, the mineral</th><td>diaphaneity</td><td colspan="3">transparent to translucent</td></tr>
+<tr><th scope="row">Carnelian beads</th><td>diaphaneity</td><td colspan="3">translucent</td></tr>
+<tr><th scope="row">Makrana marble</th><td>in the GI journal’s words</td><td colspan="3">translucency</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td>diaphaneity</td><td colspan="3">semitranslucent to opaque</td></tr>
+<tr><th scope="row">Gem coral</th><td>diaphaneity</td><td colspan="3">semitranslucent to opaque</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-double" data-script="/monographs/agra-marble-inlay/figures/fig-double.js" data-facts="2244fb20 36d8a679 474cf75d 8ea845d5" aria-labelledby="fig-double-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-double-t">One crystal, two images: calcite bends light by two amounts, 1.486 and 1.658, and doubles what lies beneath it</h3>
+<p class="chart-dek"><span class="s" data-src="2244fb20">Single clear crystals of calcite show birefringence, or double refraction.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key db-ctl" hidden><button type="button" aria-pressed="false">Lift the crystal</button></div>
+<div class="two">
+<div class="db">
+<p class="panel-h">A clear calcite crystal laid on a word</p>
+<svg viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-double-wt fig-double-wd"><title id="fig-double-wt">The word Agra seen through a clear calcite crystal</title><desc id="fig-double-wd">A line of three words, Agra, Agra, Agra. A clear calcite crystal lies on the middle one, drawn as a rhomb seen from above. Through the crystal the middle word appears twice, one image a little above and beside the other; outside it each word appears once. Lifting the crystal leaves the middle word single. Not to scale.</desc>
+<text class="wd" x="8" y="96">Agra</text>
+<text class="wd" x="252" y="96">Agra</text>
+<g class="off-crystal"><text class="wd" x="134" y="96">Agra</text></g>
+<g class="on-crystal">
+<path class="rh" d="M104 44H218L236 124H122Z"/>
+<path class="rh-edge" d="M104 44L122 124M218 44L236 124"/>
+<text class="wd" x="134" y="100">Agra</text>
+<text class="wd ghost" x="144" y="84">Agra</text>
+<text class="lab" x="164" y="142" text-anchor="middle">calcite, two images</text>
+</g>
+</svg>
+</div>
+<div>
+<p class="panel-h">Calcite’s two refractive indices</p>
+<svg viewBox="0 0 328 116" data-fit role="img" aria-labelledby="fig-double-it fig-double-id"><title id="fig-double-it">Calcite’s refractive indices on a ruler</title><desc id="fig-double-id">A ruler of refractive index from 1.45 to 1.70. Calcite’s two indices are marked: epsilon 1.486 and omega 1.658. A bracket between them spans the maximum birefringence, 0.172. Calcite is uniaxial negative.</desc>
+<line class="mk" x1="61.5" y1="26" x2="61.5" y2="80"/>
+<line class="mk" x1="259.6" y1="26" x2="259.6" y2="80"/>
+<text class="lab strong" x="67" y="36">ε 1.486</text>
+<text class="lab strong" x="253" y="36" text-anchor="end">ω 1.658</text>
+<path class="span" d="M61.5 58H259.6M61.5 52V64M259.6 52V64"/>
+<text class="lab" x="160" y="52" text-anchor="middle">birefringence 0.172</text>
+<text class="lab" x="160" y="74" text-anchor="middle">uniaxial negative</text>
+<path class="axis" d="M20 80H308"/>
+<path class="tick" d="M20 80V85M77.6 80V85M135.2 80V85M192.8 80V85M250.4 80V85M308 80V85"/>
+<text class="ax" x="20" y="100" text-anchor="middle">1.45</text>
+<text class="ax" x="77.6" y="100" text-anchor="middle">1.50</text>
+<text class="ax" x="135.2" y="100" text-anchor="middle">1.55</text>
+<text class="ax" x="192.8" y="100" text-anchor="middle">1.60</text>
+<text class="ax" x="250.4" y="100" text-anchor="middle">1.65</text>
+<text class="ax" x="308" y="100" text-anchor="end">1.70</text>
+</svg>
+<div class="rows">
+<div><h4>Calcite’s optics</h4><p><span class="s" data-src="36d8a679">Calcite is optically uniaxial and negative, with refractive indices of 1.486 (epsilon) and 1.658 (omega) and a maximum birefringence of 0.172.</span> <span class="s" data-src="474cf75d">In thin section its refractive index is lower than dolomite’s, and unlike calcite, dolomite holds cloudy inclusions with iron oxides.</span></p></div>
+<div><h4>In Makrana White</h4><p><span class="s" data-src="8ea845d5">The commercial variety Makrana White, called Sang-e-Marmar in Makrana, pure white or ivory stone, is made of about 100 per cent white calcite grains.</span></p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The gap between the two images is drawn, not computed: it grows with the crystal’s thickness, which no source here gives. No source here ties calcite’s double refraction to the glow of the marble in <a class="kv-figref inline" href="#fig-glow" data-fig-ref></a>, so the two are set side by side and not joined.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 3 values</summary><div class="fig-scroll" role="region" aria-label="Calcite’s optical values, as a table" tabindex="0"><table><caption>Calcite’s optical values</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Refractive index, epsilon</th><td>1.486</td></tr>
+<tr><th scope="row">Refractive index, omega</th><td>1.658</td></tr>
+<tr><th scope="row">Maximum birefringence</th><td>0.172; uniaxial negative</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-year-grain" data-facts="ea34f636 c6ebc8d9 d31a1e47 1240700c 4f302068" aria-labelledby="fig-year-grain-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-year-grain-t">One calcite grain in Agra’s year: it expands along its axis by 26.0 millionths per degree and by −6.0 across it, while the months run from 14.2 to 33.9 °C</h3>
+<p class="chart-dek"><span class="s" data-src="ea34f636">Calcite and dolomite, the minerals of marble, expand with heat very differently along their crystal directions, and the misfit sets up large stresses, mostly at triple junctions and along grain boundaries.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="two">
+<div>
+<p class="panel-h">A calcite grain inside Agra district’s mean temperature, by month</p>
+<svg viewBox="0 0 328 296" data-fit role="img" aria-labelledby="fig-year-grain-yt fig-year-grain-yd"><title id="fig-year-grain-yt">A calcite grain at the centre of Agra’s year</title><desc id="fig-year-grain-yd">A ring of twelve months, January at the top, each shaded by its mean temperature in Agra district for 1981 to 2010: January 14.2 °C, February 17.8, March 23.6, April 29.8, May 33.5, June 33.9, July 30.7, August 29.4, September 28.9, October 26.0, November 20.5, December 15.6. At the centre a calcite grain with its crystal axis drawn dashed: long arrows outward along the axis for its expansion coefficient of 26.0 millionths per degree, short arrows inward across it for minus 6.0.</desc>
+<g class="ring"><path class="h1" d="M165.5 72 L165.9 48 A108 108 0 0 1 216.4 61.5 L204.7 82.5 A84 84 0 0 0 165.5 72 Z"/><text class="lab" x="195.1" y="44.1" text-anchor="middle">J 14.2</text><path class="h1" d="M207.3 84 L219.6 63.4 A108 108 0 0 1 256.6 100.4 L236 112.7 A84 84 0 0 0 207.3 84 Z"/><text class="lab" x="248.9" y="75.1" text-anchor="start">F 17.8</text><path class="h3" d="M237.5 115.3 L258.5 103.6 A108 108 0 0 1 272 154.1 L248 154.5 A84 84 0 0 0 237.5 115.3 Z"/><text class="lab" x="279.9" y="128.9" text-anchor="start">M 23.6</text><path class="h4" d="M248 157.5 L272 157.9 A108 108 0 0 1 258.5 208.4 L237.5 196.7 A84 84 0 0 0 248 157.5 Z"/><text class="lab" x="279.9" y="191.1" text-anchor="start">A 29.8</text><path class="h6" d="M236 199.3 L256.6 211.6 A108 108 0 0 1 219.6 248.6 L207.3 228 A84 84 0 0 0 236 199.3 Z"/><text class="lab" x="248.9" y="244.9" text-anchor="start">M 33.5</text><path class="h6" d="M204.7 229.5 L216.4 250.5 A108 108 0 0 1 165.9 264 L165.5 240 A84 84 0 0 0 204.7 229.5 Z"/><text class="lab" x="195.1" y="275.9" text-anchor="middle">J 33.9</text><path class="h5" d="M162.5 240 L162.1 264 A108 108 0 0 1 111.6 250.5 L123.3 229.5 A84 84 0 0 0 162.5 240 Z"/><text class="lab" x="132.9" y="275.9" text-anchor="middle">J 30.7</text><path class="h4" d="M120.7 228 L108.4 248.6 A108 108 0 0 1 71.4 211.6 L92 199.3 A84 84 0 0 0 120.7 228 Z"/><text class="lab" x="79.1" y="244.9" text-anchor="end">A 29.4</text><path class="h4" d="M90.5 196.7 L69.5 208.4 A108 108 0 0 1 56 157.9 L80 157.5 A84 84 0 0 0 90.5 196.7 Z"/><text class="lab" x="48.1" y="191.1" text-anchor="end">S 28.9</text><path class="h4" d="M80 154.5 L56 154.1 A108 108 0 0 1 69.5 103.6 L90.5 115.3 A84 84 0 0 0 80 154.5 Z"/><text class="lab" x="48.1" y="128.9" text-anchor="end">O 26.0</text><path class="h2" d="M92 112.7 L71.4 100.4 A108 108 0 0 1 108.4 63.4 L120.7 84 A84 84 0 0 0 92 112.7 Z"/><text class="lab" x="79.1" y="75.1" text-anchor="end">N 20.5</text><path class="h1" d="M123.3 82.5 L111.6 61.5 A108 108 0 0 1 162.1 48 L162.5 72 A84 84 0 0 0 123.3 82.5 Z"/><text class="lab" x="132.9" y="44.1" text-anchor="middle">D 15.6</text></g>
+<path class="cax" d="M164 82V230"/>
+<ellipse class="grain" cx="164" cy="156" rx="22" ry="30"/>
+<path class="arr" d="M164 124V87M158 93L164 87L170 93M164 188V225M158 219L164 225L170 219"/>
+<path class="arr" d="M126 156H135M131 152L135 156L131 160M202 156H193M197 152L193 156L197 160"/>
+<text class="lab strong" x="172" y="104">+26.0</text>
+<text class="lab strong" x="124" y="176" text-anchor="end">−6.0</text>
+</svg>
+</div>
+<div>
+<p class="panel-h">The coefficients, millionths per degree Celsius</p>
+<svg viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-year-grain-ct fig-year-grain-cd"><title id="fig-year-grain-ct">Thermal expansion coefficients of calcite and dolomite</title><desc id="fig-year-grain-cd">Bars from zero. Calcite across its axis, minus 6.0; calcite along its axis, plus 26.0; dolomite across, plus 6.0; dolomite along, plus 26.0, in millionths per degree Celsius.</desc>
+<text class="lab" x="128" y="14">calcite, across: −6.0</text>
+<rect class="rng em" x="84.8" y="20" width="37.2" height="10"/>
+<text class="lab" x="128" y="44">calcite, along: +26.0</text>
+<rect class="rng" x="122" y="50" width="161.2" height="10"/>
+<text class="lab" x="128" y="74">dolomite, across: +6.0</text>
+<rect class="rng" x="122" y="80" width="37.2" height="10"/>
+<text class="lab" x="128" y="104">dolomite, along: +26.0</text>
+<rect class="rng" x="122" y="110" width="161.2" height="10"/>
+<path class="zero" d="M122 16V124"/>
+<path class="axis" d="M60 128H308"/>
+<path class="tick" d="M60 128V133M122 128V133M184 128V133M246 128V133M308 128V133"/>
+<text class="ax" x="60" y="146" text-anchor="middle">−10</text>
+<text class="ax" x="122" y="146" text-anchor="middle">0</text>
+<text class="ax" x="184" y="146" text-anchor="middle">10</text>
+<text class="ax" x="246" y="146" text-anchor="middle">20</text>
+<text class="ax" x="308" y="146" text-anchor="end">30</text>
+</svg>
+<div class="rows">
+<div><h4>The numbers</h4><p><span class="s" data-src="c6ebc8d9">Calcite’s crystal coefficients of thermal expansion are −6.0 and 26.0 millionths per degree Celsius, against dolomite’s 6.0 and 26.0.</span></p></div>
+<div><h4>Grain size</h4><p><span class="s" data-src="d31a1e47">Microcracking lessens with grain size down to a critical size, which for a change of 50 °C is about 45 micrometres for calcite and 80 for dolomite.</span></p></div>
+<div><h4>Heating and cooling</h4><p><span class="s" data-src="1240700c">In finite-element simulations of marble, every microstructure cracked more on cooling than on heating.</span></p></div>
+<div><h4>Calcitic marble</h4><p><span class="s" data-src="4f302068">This mismatch degrades calcitic marbles more than dolomitic ones, and worse where the grain boundaries are straight, the kind drawn in <a class="kv-figref inline" href="#fig-grains" data-fig-ref></a>.</span></p></div>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="h1" x="0" y="1" width="7" height="10"/><rect class="h3" x="7" y="1" width="8" height="10"/><rect class="h6" x="15" y="1" width="7" height="10"/></svg>Mean temperature, °C: under 18, 18 to 22, 22 to 26, 26 to 30, 30 to 33, 33 and over</li></ul>
+<p class="fig-cap">The ring is Agra district’s mean temperature for each month, 1981 to 2010, from CHELSA V2.1 through KalaVigyan’s district records; the same records give the coldest month’s minimum as 8.1 °C and the warmest month’s maximum as 40.1 °C. The arrows show each coefficient’s sign and size, not a change in the grain’s shape. No source here measures what Agra’s year does to its marble.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 16 values</summary><div class="fig-scroll" role="region" aria-label="The coefficients and temperatures, as a table" tabindex="0"><table><caption>Thermal expansion, and Agra district’s mean monthly temperature</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Calcite, across the axis</th><td>−6.0 × 10⁻⁶ per °C</td></tr>
+<tr><th scope="row">Calcite, along the axis</th><td>26.0 × 10⁻⁶ per °C</td></tr>
+<tr><th scope="row">Dolomite, across the axis</th><td>6.0 × 10⁻⁶ per °C</td></tr>
+<tr><th scope="row">Dolomite, along the axis</th><td>26.0 × 10⁻⁶ per °C</td></tr>
+<tr><th scope="row">Agra, January</th><td>14.2 °C</td></tr>
+<tr><th scope="row">Agra, February</th><td>17.8 °C</td></tr>
+<tr><th scope="row">Agra, March</th><td>23.6 °C</td></tr>
+<tr><th scope="row">Agra, April</th><td>29.8 °C</td></tr>
+<tr><th scope="row">Agra, May</th><td>33.5 °C</td></tr>
+<tr><th scope="row">Agra, June</th><td>33.9 °C</td></tr>
+<tr><th scope="row">Agra, July</th><td>30.7 °C</td></tr>
+<tr><th scope="row">Agra, August</th><td>29.4 °C</td></tr>
+<tr><th scope="row">Agra, September</th><td>28.9 °C</td></tr>
+<tr><th scope="row">Agra, October</th><td>26.0 °C</td></tr>
+<tr><th scope="row">Agra, November</th><td>20.5 °C</td></tr>
+<tr><th scope="row">Agra, December</th><td>15.6 °C</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+</div>
+</section>
