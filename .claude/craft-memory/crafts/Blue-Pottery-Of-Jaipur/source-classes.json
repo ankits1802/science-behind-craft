@@ -763,7 +763,8 @@
   "group": "Museums and references",
   "reason": "Wikipedia article, continuously revised",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://dagworld.com/rajasthan-via-japan-on-kripal-singh-shekhawat.html": {
   "kind": "gallery publication",
@@ -920,6 +921,34 @@
   "group": "Government records",
   "reason": "ATSDR ToxFAQs for mercury, US Department of Health and Human Services, October 2024",
   "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "apart": false
+ },
+ "https://cnmnc.units.it/files/editor/IMA_Master_List_%282026-07%29.pdf": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The official list of mineral species of the International Mineralogical Association's Commission on New Minerals, Nomenclature and Classification, July 2026",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp5.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile, US Department of Health and Human Services, draft for public comment, 2026",
+  "apart": false
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp60.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "ATSDR toxicological profile, US Department of Health and Human Services, 2005",
+  "apart": false
+ },
+ "https://japsonline.com/admin/php/uploads/3977_pdf.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Applied Pharmaceutical Science 13(10), 2023, a peer-reviewed journal",
   "apart": false
  }
 }
