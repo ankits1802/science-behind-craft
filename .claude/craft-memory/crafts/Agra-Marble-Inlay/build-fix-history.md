@@ -21,7 +21,9 @@ Cropped to the object, `changes: "cropped"` in `credits.json`, re-saved at quali
 
 ## Sentences cited
 
-No new fact. New in these chapters: 63ce46bc (Watt's grape bloom). Moved within the chapters: a63a3f08, 45d870eb, 081be3b5, e6701668, 2553222f, a6336350. Dropped: none.
+No new fact. New in these chapters: 63ce46bc (Watt's grape bloom). Moved within the chapters: a63a3f08, 45d870eb, 081be3b5, e6701668, 2553222f, a6336350. Dropped: 7e514006 (the ASI's pen-knife and copper pins), told word for word in chapter 13's what-if; it stays there. Drawn here but told as a sentence elsewhere: a929dc30 (chapter 9), 11561ba1 (chapter 16), bc36ceed and 7cb55c13 (this lane's own prose).
+
+After merging `deploy/craft/Agra-Marble-Inlay` at 2b699bfe, no other sentence of chapters 10 and 11 is told in chapters 1 to 14; the stitch passes with the seven kin crafts.
 
 ## Short of the bar, plainly
 
@@ -38,4 +40,4 @@ None needed for these fixes. Wanted for depth: dated, measured Agra objects in m
 
 ## Tokens and minutes
 
-About 300,000 tokens in this lane's context; about 50 minutes.
+About 300,000 tokens in this lane's context; 35 minutes by the clock.
