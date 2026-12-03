@@ -38,7 +38,9 @@ export function reviewPasses(text) {
 
 export function checkProblems(checks, statuses) {
   const problems = REQUIRED_CHECKS.filter((name) => !checks.some((check) => check.name === name && check.conclusion === "success")).map((name) => `${name} has not passed`);
+  const superseded = (check) => check.conclusion === "cancelled" && checks.some((other) => other !== check && other.name === check.name && other.status === "completed" && PASSING_CONCLUSIONS.includes(other.conclusion));
   for (const check of checks) {
+    if (superseded(check)) continue;
     if (check.status !== "completed") problems.push(`${check.name} is still ${check.status}`);
     else if (!PASSING_CONCLUSIONS.includes(check.conclusion)) problems.push(`${check.name} ended ${check.conclusion}`);
   }
