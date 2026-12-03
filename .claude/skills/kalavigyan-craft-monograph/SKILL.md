@@ -44,7 +44,7 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
    2. **Research.** Fill the gaps through the KalaVigyan MCP:
       - `search_sources` and `read_source` with quote checks;
       - `propose_facts`, then `get_proposal` until DONE;
-      - `propose_structure` for stage, native and botanical entries;
+      - `propose_structure` for stage, native and botanical entries, naming a fact the page already holds as `claim_id` instead of restating it (decision 0268);
       - climate and geography values from the site's own district data (`/api/map/districts/{lgd}`), never typed in.
 
       Log every source and fact id in `research.md`. Target Ajrakh's depth.

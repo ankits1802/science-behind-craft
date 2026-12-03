@@ -21,10 +21,12 @@ from app.models import (
 from app.research.fetcher import FetchedPage, PageMetadata
 from app.research.structure_proposals import StructureProposal, StructureProposalResult
 from app.services.curated_index import CuratedPage
+from app.services.fact_proposals import ProposalAdapters
 from app.services.structure_proposals import propose_structure
 from app.services.work_grades import DoiRegistries
 
-from ..knowledge_writes.fakes import FakeFetcher
+from ..craft_fixtures import unit
+from ..knowledge_writes.fakes import FakeEmbedder, FakeFetcher, FakeJudge
 from ..structure.pages import (
     HELD_A,
     HELD_B,
@@ -49,6 +51,7 @@ __all__ = [
     "People",
     "curated_key",
     "fetched",
+    "gates",
     "proposed",
     "seeded_session",
     "stored_page",
@@ -76,6 +79,15 @@ def curated_key(claim_key: str) -> uuid.UUID:
     return uuid.uuid5(ID_NAMESPACE, f"curation:{SLUG}:{claim_key}")
 
 
+def gates(text: str = PAGE_TEXT, *replies: dict[str, Any]) -> ProposalAdapters:
+    return ProposalAdapters(
+        fetcher=FakeFetcher({PAGE_URL: fetched(text)}),
+        registries=DoiRegistries(),
+        embed=FakeEmbedder(unit(1.0)),
+        judge=FakeJudge(*replies),
+    )
+
+
 def fetched(text: str = PAGE_TEXT) -> FetchedPage:
     return FetchedPage(
         url=PAGE_URL,
@@ -95,9 +107,8 @@ async def proposed(
     session: AsyncSession, user: User, item: dict[str, Any], *, text: str = PAGE_TEXT, **changes: Any
 ) -> StructureProposalResult:
     body: StructureProposal = proposal(item, **changes)
-    fetcher = FakeFetcher({PAGE_URL: fetched(text)})
     return await propose_structure(
-        session, user, body, context=("CONTRIBUTION", fetcher, SITE), registries=DoiRegistries(), now=NOW
+        session, user, body, context=("CONTRIBUTION", SITE), adapters=gates(text), now=NOW
     )
 
 

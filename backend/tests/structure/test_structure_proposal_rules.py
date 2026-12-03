@@ -75,6 +75,17 @@ def test_a_conflict_names_held_facts_and_carries_no_new_fact() -> None:
         proposal(CONFLICT | {"claimIds": [str(HELD_A), str(HELD_A)]}, statement=None, sources=[], field=None)
 
 
+def test_an_item_resting_on_a_held_fact_names_it_and_gives_no_fact_of_its_own() -> None:
+    resting = proposal(AFTER, statement=None, sources=[], field=None, claimId=str(HELD_A))
+    assert (resting.claim_id, resting.statement, resting.field, resting.sources) == (HELD_A, None, None, [])
+    for changes in ({}, {"statement": None, "sources": []}, {"field": None, "sources": []}):
+        with pytest.raises(ValidationError, match="rests on a held fact names it as claim_id"):
+            proposal(AFTER, claimId=str(HELD_A), **changes)
+    for item in (CONFLICT, {"kind": "GROUP_NAME", "name": "Khatri", "groupKind": "COMMUNITY"}):
+        with pytest.raises(ValidationError, match="rests on none"):
+            proposal(item, statement=None, sources=[], field=None, claimId=str(HELD_A))
+
+
 @pytest.mark.parametrize(
     ("changes", "words"),
     [

@@ -24,9 +24,11 @@ PROPOSE_DESCRIPTION = (
     "(CONFLICT: their ids, no new fact), or a community or person a source names (GROUP_NAME: sources only, "
     "any craft; kept out of AI pictures, never shown). A category takes a reaction without a stage, a term, a "
     "question or a conflict. Stage and material keys are the page's own. Every name, colour and number "
-    "must be in a quote; the gates re-find every quote and grade each source. Any craft or category takes "
-    "it: one with no curated page yet gets one when an item of it is approved. It waits for review; "
-    "approval writes it into the page and its dossier, where a stage's after and why, a reaction with its "
+    "must be in a quote; the gates re-find every quote, grade each source and refuse a fact already held, as "
+    "for a fact. An item a held fact of the page already states names it as claim_id instead of a statement "
+    "and sources, and rests on it; a statement repeating a held fact rests on that fact. Any craft or "
+    "category takes it: one with no curated page yet gets one when an item of it is approved. It waits for "
+    "review; approval writes it into the page and its dossier, where a stage's after and why, a reaction with its "
     "formulas and an alternative become what the page's players and labs are composed from. A passing "
     "proposal completes the field task named as task_key. Names are snake_case."
 )
@@ -41,7 +43,8 @@ class ProposeStructure(SnakeBodyArguments):
         description=(
             "subject {kind, slug}, item (its kind and parts, such as stage_key), field, statement (one sentence), "
             "sources [{url, title, licence, doi, language, quotes [{text, locator}]}], the task_key it is for, an "
-            "optional note; CONFLICT gives no field, statement or sources, GROUP_NAME sources only"
+            "optional note; or claim_id, a held fact of the page that states it, alone; CONFLICT gives no field, "
+            "statement or sources, GROUP_NAME sources only"
         )
     )
 

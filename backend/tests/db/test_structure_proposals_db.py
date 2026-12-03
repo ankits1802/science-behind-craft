@@ -67,6 +67,8 @@ async def test_a_researcher_s_native_name_passes_the_checks_and_waits_for_a_revi
         ("STATED", True),
         ("QUOTES", True),
         ("SOURCE", True),
+        ("DUPLICATE", True),
+        ("NOVELTY", True),
     ]
     assert result.page_url == f"https://kalavigyan.example/crafts/{SLUG}"
     kept = await session.scalar(
@@ -142,7 +144,7 @@ async def test_the_approved_fact_cites_its_quote_from_a_source_the_dossier_now_k
         "access": "OPEN",
     }
     gates = await session.scalars(select(CandidateCheck.gate).where(CandidateCheck.claimId == claim_id))
-    assert sorted(gates.all()) == ["QUOTES", "SOURCE"]
+    assert sorted(gates.all()) == ["DUPLICATE", "NOVELTY", "QUOTES", "SOURCE"]
     row = await session.get(StructureProposal, result.proposal_id)
     assert (row.status, row.reviewedById, row.reviewNote, row.claimId) == (
         "APPROVED",

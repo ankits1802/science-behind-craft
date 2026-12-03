@@ -13,6 +13,7 @@ the dossiers its export) and 0101 (contributions through the gates).
 | What amended it | [0111 Twenty-one MCP tools in six groups, with small schemas](0111-fewer-mcp-tools.md): the tools it names; its gates and contracts stand |
 | What amended it | [decision 0162](0162-unused-craft-page-chapters-retired.md): an approved glossary term's shared entry and an approved reaction's science row are written at approval |
 | What amended it | [decision 0171](0171-imports-keep-approvals-and-differences-settle.md): the import takes a dossier only when it holds every approved fact and conflict (item 4) |
+| What amended it | [decision 0268](0268-a-structure-item-rests-on-the-held-fact-that-states-it-a-source-s-address-drops-its-tracking-and-an-archive-item-is-described-by-its-record.md): an item rests on the held fact that states it and writes none, and a new statement passes the duplicate and novelty gates (items 1 and 3) |
 | What it builds on | [0053 Curated dossiers are imported on deploy and served as one craft page](0053-curated-dossier-import.md): the database as the source of truth and the dossiers as its export |
 | What it builds on | [0101 One knowledge architecture for every craft: facts, sections, components, monographs](0101-knowledge-architecture-for-every-craft.md): contributions through the gates |
 | A category page takes structure, and a material's alternative is a structure kind | [decision 0169](0169-mcp-follow-ups-kept-true.md) |

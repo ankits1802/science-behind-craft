@@ -171,8 +171,11 @@ family figure only when the page holds every fact its units cite.
 
 1. **Read the page** and derive its three lists (the page checklist).
 2. **Use what is held.** Structure that held facts already state goes in through
-   `propose_structure`, each item with the fact and the quote that state it: a stage's after and
-   its why, native names and botanical names that already sit in a quote. No new source is needed.
+   `propose_structure`, each item naming the held fact that states it as `claim_id`, with no field,
+   statement or sources: a stage's after and its why, native names and botanical names that already
+   sit in a quote. No new source is needed, and no second fact is written; restating a held fact as
+   the item's statement only rests on that fact, and a new statement passes the duplicate and novelty
+   gates (decision 0268).
 3. **Fill the remaining gaps from new sources**, open ones only (the source rubric), found with
    `search_sources` and read with `read_source`, every quote passed by `read_source`'s check before it is
    sent, compounds and taxon names from `lookup`: new facts

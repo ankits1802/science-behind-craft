@@ -1014,8 +1014,8 @@ plus the bundle (`PageAdditions` into `monograph_generated.generated_parts`):
 
 The preview and the confirm run the same functions on the same part, so a part the confirm would
 refuse is refused here with the same reason. The only checks left to the confirm need what a
-preview does not do (decision 0254): a model call (a fact's later gates, NOVELTY among them, and a
-section's FAITHFUL judge) or a live read of every source (the QUOTES and SOURCE gates of a fact and
+preview does not do (decision 0254): a model call (a fact's or a structure item's later gates, NOVELTY
+among them, and a section's FAITHFUL judge) or a live read of every source (the QUOTES and SOURCE gates of a fact and
 a structure item; `read_source` with `quotes` runs the same reader and matcher beforehand), and what
 only the confirm can know (an hour's limit spent, a label taken by a concurrent proposal, a fact
 this bundle proposes that a picture's slot or a component registered at once needs shown). With no

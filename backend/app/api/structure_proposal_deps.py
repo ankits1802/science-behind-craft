@@ -15,6 +15,8 @@ from app.services.review_queue_refresh import refresh_after_decision
 from app.services.structure_proposals import propose_structure
 from app.services.written_vectors import embed_now
 
+from .proposal_deps import gate_adapters
+
 __all__ = ["site_origin", "structure_proposed"]
 
 
@@ -31,8 +33,8 @@ async def structure_proposed(
                 session,
                 user,
                 proposal,
-                context=(origin, fetcher, site),
-                registries=registries,
+                context=(origin, site),
+                adapters=gate_adapters(user, fetcher, registries),
                 now=datetime.now(UTC),
             )
         except Exception:

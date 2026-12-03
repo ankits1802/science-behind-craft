@@ -129,7 +129,10 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    `stream` or `download`, or a storage server's `/<n>/items/<identifier>/`) takes the rubric's grade for
    a published book or journal (A) when the archive's record of it (`archive.org/metadata/<identifier>`)
    is a text naming a publisher or held in a library's collection (`research/archive_collections.json`),
-   with that kind (decision 0266). Any other source not held, with no DOI known, takes the grade and kind
+   with that kind (decision 0266); the record also gives the stored source its title, its creators as
+   authors (`Hendley, Thomas Holbein, 1847-1917, author` read as `Thomas Holbein Hendley`), its year and
+   its publisher, never the archive's own page title (`Full text of "..."`), upload year or host
+   (decision 0268). Any other source not held, with no DOI known, takes the grade and kind
    of a Crossref or OpenAlex record only when the match is certain: OpenAlex lists its address (cited or
    final) as a landing page or PDF of one of the work's locations, or else the registries hold exactly one
    work whose title's words and year are the page's own; it is then stored under that work's DOI, with the
@@ -501,8 +504,11 @@ family by slug, merges followed, or a category by slug; decision 0169), `item` (
 and up, at most 600 because it becomes a dossier sentence; no personal data), `sources` (1 to 5, each
 named once: `{url, title, licence?, language (a language tag such as en or gu-Gujr), quotes [{text,
 locator}]}`, every quote with its locator), `taskKey?` (a field or corroboration task of the same page
-naming `field`, as for a fact), `note?` (1 to 500 characters). A `CONFLICT` item gives no field,
-statement, sources or task. A `GROUP_NAME` item gives its sources and no field, statement or task.
+naming `field`, as for a fact), `note?` (1 to 500 characters), `claimId?` (decision 0268). A `CONFLICT`
+item gives no field, statement, sources or task. A `GROUP_NAME` item gives its sources and no field,
+statement or task. An item that a held fact of the page's dossier already states gives that fact's id
+as `claimId` and no field, statement, sources or task: it rests on that fact, takes the fact's field
+and text, and approval writes no new fact; a `CONFLICT` or `GROUP_NAME` gives no `claimId`.
 
 | Item `kind` | Parts | The fact is about |
 |---|---|---|
@@ -530,20 +536,30 @@ the dossier part: language and script patterns, sentence and name lengths, the w
 does not fit the page (`structure_proposals_page.target_problem`): an unknown stage or material, a native
 name the page already gives in that language, a glossary term or an open question it already holds, a
 conflict naming a fact outside the page's claim order (a category's: its curated facts) or one it
-already shows, an alternative naming a material the page does not hold or one it already gives.
+already shows, an alternative naming a material the page does not hold or one it already gives, a
+`claimId` that is not a held fact of the page's dossier (its `CuratedClaim` or `CuratedCategoryClaim`
+marker, a status review has not closed).
 
 **Checks, in order** (`StructureCheck {check, passed, reasons[]}`; a refusal stops the run):
 
 1. `STATED`: every name, colour and number the item gives is in one of the proposal's own quotes (case
-   folded, whole words): the native name, the term, the botanical name, each reactant and product by
+   folded, whole words), or with `claimId` in one of that fact's stored quotes (a quote the re-check
+   failed does not count): the native name, the term, the botanical name, each reactant and product by
    name or formula, each colour word, and of a GI record its numbers, journal issue, proprietors, the
    count of authorised users and the year of each date, and a group name. Nothing is fetched when it
    fails.
 2. `QUOTES` and 3. `SOURCE`: the fact gates of the same name, on the statement and the sources (a group
    name is gated as its own statement).
+4. `DUPLICATE` and 5. `NOVELTY`: the fact gates of the same name, on the statement against the facts the
+   craft or category holds, with the same embedder, judges and thrift as gates 3 and 4 of a proposed fact
+   (above), except that a word-for-word twin is looked for in every field, not only the statement's
+   (decision 0268). When `DUPLICATE` refuses because a held fact of the page's dossier says the same and
+   that fact's quotes hold what the item names, the item rests on that fact instead: the check is
+   recorded as `HELD` and the proposal's `claimId` is that fact. A twin outside the dossier, or one whose
+   quotes do not hold the item's names, is refused as a fact would be, the reason naming the fact.
 
-The duplicate and novelty gates do not run: the item, not the sentence, is what is new. A `CONFLICT`
-has no checks.
+With `claimId`, the checks are `STATED` and `HELD`, nothing is fetched, and no gate runs on a sentence.
+A group name runs no `DUPLICATE` or `NOVELTY`, since it is no fact. A `CONFLICT` has no checks.
 
 **Placement.** Passed: the fetched pages are kept (`keep_document`, a new page marked `CONTRIBUTION`
 with the proposer) and the proposal is stored `PENDING`, or written at once (`APPROVED`) when the
@@ -552,13 +568,16 @@ proposer is a Professor, Admin or Master Admin (the role read from the account r
 given back when they refuse, as for a fact.
 
 **Approval** (`services/structure_proposals_write.write_structure`, the page row locked) re-checks that
-the item still fits the page (409 otherwise, and the proposal can only be rejected), then:
+the item still fits the page (409 otherwise, and the proposal can only be rejected). An item resting on a
+held fact (`claimId` set when it was proposed) writes no fact: it is refused with 409 when that fact is
+no longer a held fact of the dossier, and otherwise joins the page index on that fact as below (a
+glossary term still gets its concept). Any other item:
 
 - the fact becomes a curated fact of the dossier: claim id `curated_id(slug, C<next>)` (the next key
   after the craft's highest `C` key, three digits), `APPROVED` at `PROVISIONAL`, origin `CONTRIBUTION`,
   `createdById` the proposer, a `CuratedClaim` marker with the key and field, one `CandidateCheck` per
-  QUOTES and SOURCE outcome, a `ReviewEvent` by the reviewer, and its place at the end of the page's
-  claim order;
+  QUOTES, SOURCE, DUPLICATE and NOVELTY outcome, a `ReviewEvent` by the reviewer, and its place at the
+  end of the page's claim order;
 - each quote is a `ClaimSource` found by `curation` (the dossier's own citation; the channel stays on
   the proposal's `origin`), id `claim_source_id(slug, key, S<key>, quote)`, from a source the dossier
   keeps: one it already keeps by that address, else the kept page marked `externalIds.curation
@@ -590,7 +609,9 @@ item under its key (`tests/db/test_structure_export_db.py`); importing that expo
 fact's quotes to the dossier's own source rows.
 
 `StructureProposalResult {schemaVersion 1, outcome STORED | WRITTEN | REFUSED, proposalId, status,
-kind, subject, claimId, checks[], pageUrl, message}`. A refused proposal is a 200 whose checks say why.
+kind, subject, claimId, checks[], pageUrl, message}`; `claimId` is the held fact an item rests on from
+the moment it is proposed, else the fact approval wrote. A refused proposal is a 200 whose checks say
+why.
 
 Table `StructureProposal` (migration `0047_structure_proposals`; `categoryId` and a nullable `craftId`,
 exactly one set, the `ALTERNATIVE` kind since `0092_readings_layers_categories` and `GROUP_NAME` since
@@ -598,7 +619,8 @@ exactly one set, the `ALTERNATIVE` kind since `0092_readings_layers_categories` 
 `craftId`, `categoryId`, `kind`,
 `item` (JSONB), `field`, `statement`, `sources` (JSONB: each with its quotes, language and the kept
 `sourceId`), `checks` (JSONB), `taskKey`, `note`, `origin` (`CONTRIBUTION`, `AGENT`), `status`
-(`PENDING`, `APPROVED`, `REJECTED`, `REFUSED`), `reviewedById`, `reviewedAt`, `reviewNote`, `claimId`,
+(`PENDING`, `APPROVED`, `REJECTED`, `REFUSED`), `reviewedById`, `reviewedAt`, `reviewNote`, `claimId`
+(the held fact an item rests on, set when it is proposed; else the fact its approval wrote),
 row level security on and no grants to the public roles.
 
 | Route | Body | Answer |

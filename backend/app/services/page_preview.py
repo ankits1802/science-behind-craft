@@ -70,6 +70,9 @@ SHOWN_STATEMENT = (
     "Drawn as a sentence of its field's section; approval also writes it into the page's structure."
 )
 LISTED_CONFLICT = "A conflict changes no sentence until a reviewer decides it, so the preview lists it only."
+LISTED_RESTING = (
+    "It rests on a fact the page already holds, so it adds no sentence and the preview lists it only."
+)
 LISTED_NAME = (
     "A name kept out of AI pictures changes no sentence and is never shown, so the preview lists it only."
 )
@@ -195,9 +198,11 @@ async def _fact(run: PartRun, draft: PreviewDraft, index: int, fact: FactProposa
 
 async def _structure(run: PartRun, draft: PreviewDraft, index: int, item: StructureProposal) -> PartReport:
     await part_checked(run, STRUCTURE, index, item)
-    refuse_on(stated_refusal(item))
+    refuse_on(await stated_refusal(run.session, item))
     if item.item.kind == CONFLICT:
         return _report(STRUCTURE, index, LISTED, LISTED_CONFLICT)
+    if item.claim_id is not None:
+        return _report(STRUCTURE, index, LISTED, LISTED_RESTING)
     if item.field is None or item.statement is None:
         return _report(STRUCTURE, index, LISTED, LISTED_NAME)
     draft.drafted(f"structure:{index}", item.field, item.statement, item.sources)

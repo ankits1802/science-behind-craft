@@ -20,6 +20,8 @@ DRIVE_PATHS = (
 )
 LAYOUT_FILE = "NEW Report 1-6-2010.pmd"
 IARC_TITLE = "IARC Monographs Volume 131: Cobalt, antimony compounds, and weapons-grade tungsten alloy"
+CROOKES_TITLE = "A practical handbook of dyeing and calico-printing"
+ARCHIVE_PAGE_TITLE = f'Full text of "{CROOKES_TITLE}"'
 FRIT_SENTENCE = (
     "Archaeologists have found evidence of frit in Egypt, Mesopotamia, Europe, and the Mediterranean.[3] "
     "The definition of frit as a sintered material can be applied to these contexts.[4][5][6]"
@@ -90,6 +92,7 @@ def test_a_source_that_names_no_title_of_its_own_is_refused_by_the_source_gate()
         f"&lt;em&gt;{IARC_TITLE[:16]}&lt;/em&gt;{IARC_TITLE[16:]}",
         FRIT_SENTENCE,
         "Adi Shankaracharya writes in Soundarya Lahari:[23][unreliable source?]",
+        ARCHIVE_PAGE_TITLE,
     ],
 )
 def test_a_path_a_layout_file_markup_or_a_footnote_mark_is_no_title(title: str) -> None:
@@ -123,6 +126,15 @@ def test_a_made_title_is_unescaped_once_and_loses_its_markup_and_footnote_marks(
         "Adi Shankaracharya writes in Soundarya Lahari:"
     )
     assert title_text(" <br/> ") is None
+
+
+def test_an_internet_archive_full_text_page_s_title_is_the_work_s_title_within_it() -> None:
+    assert title_text(ARCHIVE_PAGE_TITLE) == CROOKES_TITLE
+    assert title_text(f"Full text of &quot;{CROOKES_TITLE}&quot;") == CROOKES_TITLE
+    assert title_text(f"Full text of “{CROOKES_TITLE}”") == CROOKES_TITLE
+    assert title_text(f"Full Text Of {CROOKES_TITLE}") == CROOKES_TITLE
+    assert usable_title(title_text(ARCHIVE_PAGE_TITLE), None) == CROOKES_TITLE
+    assert not misread_title(f"On the full text of {CROOKES_TITLE}")
 
 
 def test_the_first_heading_skips_a_path_and_a_layout_file_and_drops_footnote_marks() -> None:

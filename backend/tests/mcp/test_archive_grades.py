@@ -131,6 +131,37 @@ async def test_an_internet_archive_item_is_graded_by_its_own_record_as_a_publish
     assert [request.url.path for request in recorder.requests] == [f"/metadata/{identifier}"]
 
 
+def full_text(identifier: str) -> str:
+    return f"https://archive.org/stream/{identifier}/{identifier}_djvu.txt"
+
+
+async def test_a_full_text_page_is_titled_dated_and_credited_by_the_item_s_record_not_by_the_archive() -> (
+    None
+):
+    reader, _ = archive_reader()
+    url = full_text(MEMORIALS)
+    fetched = page(
+        url, title='Full text of "Memorials of the Jeypore Exhibition 1883"', content_type="text/html"
+    )
+    gated = await gate_read(url, fetched, DoiRegistries(items=reader))
+    assert gated.document is not None
+    item = gated.document.item
+    assert (item.title, item.authors, item.published, item.publisher) == (
+        "Memorials of the Jeypore Exhibition 1883",
+        ["Thomas Holbein Hendley"],
+        "1883",
+        "London : W. Griggs",
+    )
+
+
+async def test_a_full_text_page_the_archive_cannot_describe_is_never_titled_full_text_of() -> None:
+    reader, _ = archive_reader()
+    url = full_text("kv-archive-down")
+    fetched = page(url, title='Full text of "Memorials of the Jeypore Exhibition 1883"')
+    gated = await gate_read(url, fetched, DoiRegistries(items=reader))
+    assert gated.document is not None and gated.document.item.title == "Read through an archive"
+
+
 async def test_an_item_the_archive_cannot_describe_keeps_its_host_grade() -> None:
     reader, _ = archive_reader()
     url = download("kv-archive-down")

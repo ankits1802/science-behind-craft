@@ -126,7 +126,12 @@ async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession)
 async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_title_stays(
     session: AsyncSession,
 ) -> None:
-    titles = {6: SAVED_PATH, 7: "<em>IARC Monographs</em> Volume 131: Cobalt", 8: "Taj Mahal"}
+    titles = {
+        6: SAVED_PATH,
+        7: "<em>IARC Monographs</em> Volume 131: Cobalt",
+        8: "Taj Mahal",
+        9: 'Full text of "A practical handbook of dyeing and calico-printing"',
+    }
     for n, title in titles.items():
         await cited(session, n, ["the fruit of Terminalia chebula"], url=f"{SITE}/titled-{n}")
         await session.execute(update(Source).where(Source.id == source_id(n)).values(title=title))
@@ -144,11 +149,12 @@ async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_
         source_id(6): "Harde in the dyer's vat",
         source_id(7): "IARC Monographs Volume 131: Cobalt",
         source_id(8): "Taj Mahal",
+        source_id(9): "A practical handbook of dyeing and calico-printing",
     }
     audited = await session.scalars(
         select(AuditLog.targetId).where(AuditLog.action == RETITLED, AuditLog.actorKind == "SYSTEM")
     )
-    assert {str(source_id(6)), str(source_id(7))} <= set(audited)
+    assert {str(source_id(6)), str(source_id(7)), str(source_id(9))} <= set(audited)
 
 
 async def test_only_open_live_unarchived_sources_without_a_doi_are_archived(session: AsyncSession) -> None:

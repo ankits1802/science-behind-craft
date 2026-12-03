@@ -3,14 +3,14 @@ from __future__ import annotations
 import hashlib
 import re
 from collections.abc import Callable, Sequence
-from typing import Literal, Protocol, Self, runtime_checkable
-from urllib.parse import urlsplit, urlunsplit
+from typing import Annotated, Literal, Protocol, Self, runtime_checkable
+from urllib.parse import unquote_plus, urlsplit, urlunsplit
 
-from pydantic import AwareDatetime, Field, field_validator, model_validator
+from pydantic import AfterValidator, AwareDatetime, Field, field_validator, model_validator
 
 from app.models.knowledge import CONTAINER_TITLE_CHARS, QUOTE_MAX_CHARS
 
-from .base import ContractModel, HttpsUrl, PartialDate
+from .base import ContractModel, HttpsUrl, PartialDate, https_url
 from .quotes import quote_occurs
 from .vocabulary import FacetType, LiveTier, SourceType, TrustTier
 
@@ -21,6 +21,8 @@ __all__ = [
     "OPEN_ACCESS_STATUSES",
     "SEARCH_MAX_K",
     "SEARCH_QUERY_MAX_CHARS",
+    "TRACKING_PARAMS",
+    "TRACKING_PREFIXES",
     "EvidenceItem",
     "LocationRegistry",
     "OpenAccessLocation",
@@ -30,11 +32,13 @@ __all__ = [
     "SearchQuery",
     "SourceAdapter",
     "SourceDocument",
+    "SourceUrl",
     "TitleRegistry",
     "WorkRegistry",
     "canonical_url",
     "personal_data_in",
     "shares_an_author",
+    "untracked_url",
     "without_personal_data",
 ]
 
@@ -51,12 +55,59 @@ PERSONAL_DATA = {
     "phone-like number": re.compile(r"(?<!\d)(?:\+?\d[ -]?){10,}(?!\d)"),
 }
 NAME_WORD = re.compile(r"[^\W_]+")
+TRACKING_PREFIXES = ("utm_", "__cf_chl_")
+TRACKING_PARAMS = frozenset(
+    {
+        "fbclid",
+        "gclid",
+        "gclsrc",
+        "dclid",
+        "gbraid",
+        "wbraid",
+        "msclkid",
+        "yclid",
+        "twclid",
+        "ttclid",
+        "igshid",
+        "mc_cid",
+        "mc_eid",
+        "_ga",
+        "_gl",
+        "_hsenc",
+        "_hsmi",
+        "jsessionid",
+        "phpsessid",
+        "sessionid",
+        "session_id",
+        "cfid",
+        "cftoken",
+    }
+)
+SESSION_PATH_PARAM = re.compile(r";jsessionid=[^/?#;]*", re.IGNORECASE)
 PERSONAL_DATA_PLACEHOLDERS = {
     "email address": "[email]",
     "spoken email address": "[email]",
     "Aadhaar-like number": "[number]",
     "phone-like number": "[number]",
 }
+
+
+def untracked_url(url: str) -> str:
+    parts = urlsplit(url)
+    pairs = parts.query.split("&") if parts.query else []
+    kept = [pair for pair in pairs if not _tracking(pair)]
+    path = SESSION_PATH_PARAM.sub("", parts.path)
+    if len(kept) == len(pairs) and path == parts.path:
+        return url
+    return urlunsplit((parts.scheme, parts.netloc, path, "&".join(kept), parts.fragment))
+
+
+def _tracking(pair: str) -> bool:
+    name = unquote_plus(pair.partition("=")[0]).strip().casefold()
+    return name in TRACKING_PARAMS or name.startswith(TRACKING_PREFIXES)
+
+
+SourceUrl = Annotated[str, AfterValidator(https_url), AfterValidator(untracked_url)]
 
 
 class Quote(ContractModel):
@@ -69,7 +120,7 @@ class EvidenceItem(ContractModel):
     adapter: str = Field(pattern=ADAPTER_NAME_PATTERN)
     tier: LiveTier
     source_type: SourceType
-    url: HttpsUrl
+    url: SourceUrl
     title: str = Field(min_length=1, max_length=1000)
     authors: list[str] = Field(default_factory=list)
     published: PartialDate | None = None
@@ -177,7 +228,7 @@ def _name_words(name: str) -> tuple[str, ...]:
 
 
 def canonical_url(url: str) -> str:
-    parts = urlsplit(url)
+    parts = urlsplit(untracked_url(url))
     host = (parts.hostname or "").lower()
     port = f":{parts.port}" if parts.port and parts.port != 443 else ""
     path = parts.path.rstrip("/") or "/"

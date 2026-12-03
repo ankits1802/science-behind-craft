@@ -5,6 +5,7 @@ import unicodedata
 from html import unescape
 
 __all__ = [
+    "ARCHIVE_TEXT_PAGE",
     "HEADING_MAX_CHARS",
     "TITLE_WORDS_MIN",
     "file_title",
@@ -27,13 +28,16 @@ ENTITY = re.compile(r"&(?:[A-Za-z][A-Za-z0-9]*|#[0-9]+|#[xX][0-9A-Fa-f]+);")
 FOOTNOTE_MARK = re.compile(r"\[(?:\d{1,3}|[a-z]|(?:note|nb) \d{1,3}|[a-z][a-z ]*(?:needed|\?))\](?!\w)")
 LETTER_WORD = re.compile(r"[^\W\d_]{2,}")
 TITLE_WORD = re.compile(r"[^\W_]+")
+ARCHIVE_TEXT_PAGE = re.compile(r"^Full text of\s+(?P<title>.+)$", re.IGNORECASE)
+TITLE_QUOTES = "\"' “”‘’"
 
 
 def title_text(value: str | None) -> str | None:
     if value is None:
         return None
-    text = FOOTNOTE_MARK.sub("", TAG.sub("", unescape(value)))
-    return " ".join(text.split()) or None
+    text = " ".join(FOOTNOTE_MARK.sub("", TAG.sub("", unescape(value))).split())
+    page = ARCHIVE_TEXT_PAGE.match(text)
+    return (page.group("title").strip(TITLE_QUOTES) if page else text) or None
 
 
 def title_words(title: str) -> tuple[str, ...]:
@@ -49,7 +53,7 @@ def misread_title(title: str | None) -> bool:
     text = (title or "").strip()
     if not text or file_title(text):
         return True
-    return any(pattern.search(text) for pattern in (TAG, ENTITY, FOOTNOTE_MARK))
+    return any(pattern.search(text) for pattern in (TAG, ENTITY, FOOTNOTE_MARK, ARCHIVE_TEXT_PAGE))
 
 
 def junk_title(title: str | None) -> bool:

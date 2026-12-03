@@ -186,7 +186,15 @@ class SourceAdapter(Protocol):
   `p. 12`, `section 3.2`, `para 4`); a search hit may have none.
 - `item.source_key` is the source identity for dedupe: `doi:<lowercased doi>`, else
   `url:<canonical url>` (lowercased scheme and host, default port and fragment dropped,
-  trailing slash removed except the root).
+  trailing slash removed except the root, and tracking, consent and session parameters dropped).
+  A source's address (`EvidenceItem.url`, `ProposedSource.url`: `research/evidence.SourceUrl`) is
+  stored and matched without those parameters (`evidence.untracked_url`): `utm_*`, Cloudflare's
+  challenge tokens `__cf_chl_*`, the click ids (`fbclid`, `gclid`, `gclsrc`, `dclid`, `gbraid`,
+  `wbraid`, `msclkid`, `yclid`, `twclid`, `ttclid`, `igshid`), Mailchimp's, Google Analytics' and
+  HubSpot's (`mc_cid`, `mc_eid`, `_ga`, `_gl`, `_hsenc`, `_hsmi`) and session ids (`jsessionid`,
+  also as a `;jsessionid=` path parameter, `phpsessid`, `sessionid`, `session_id`, `cfid`,
+  `cftoken`), names compared case-folded; every other parameter stays byte for byte, in its order
+  (decision 0268).
 - `fetch(item_id)` returns `SourceDocument {item, text, textSha256, truncated, content}`:
   `text` is the cleaned plain text the quotes were taken from, made storable by
   `adapter.build_document` (`research/storable.storable_text`: no NUL, no C0 control but tab,
@@ -372,7 +380,9 @@ the four T3 reference adapters; none needs a key.
   `/<n>/items/<identifier>/`) is graded by its own record at `https://archive.org/metadata/<identifier>`:
   a text naming a publisher or held in a library collection of `research/archive_collections.json` is
   a book `A`, or a journal's article `A` when it names a volume, issue or periodical type, and any
-  other item keeps its host's grade (`services/work_grades`, decision 0266). SearXNG maps `freshnessDays` to the
+  other item keeps its host's grade (`services/work_grades`, decision 0266). A proposal's read of such
+  an item also takes its title, creators (catalogue form read as a citation names a person), year and
+  publisher from that record (`work_grades.archive_described`, decision 0268). SearXNG maps `freshnessDays` to the
   narrowest `time_range` that covers it (day, week, month, year); Brave sends the exact date
   window; the date filter of the scholarly adapters then applies to both. Brave asks for at
   most 20 results.
@@ -508,8 +518,9 @@ How the sandbox applies the rules:
   decision 0263); metadata from the page
   head, its licence link and `<html lang>`. A title, from the head or a PDF's `/Title`, is made once
   (`fetcher/metadata_text.metadata_title`): unescaped once, its tags and footnote marks dropped
-  (`research/source_titles.title_text`), and none when it is a file's path or a layout or document
-  file's name (`file_title`, decision 0264). PDF text by pypdf from the first `PDF_MAX_PAGES`
+  and an Internet Archive full-text page's `Full text of "<title>"` read as the title it quotes
+  (`research/source_titles.title_text`, decision 0268), and none when it is a file's path or a
+  layout or document file's name (`file_title`, decision 0264). PDF text by pypdf from the first `PDF_MAX_PAGES`
   pages (`truncated` when more), `PDF_LIMIT` past `PDF_MAX_DECOMPRESSED_BYTES` of what text extraction decodes (page content,
   form objects, fonts' Unicode maps and Type 1 font files; no single stream past it either);
   parsing runs in two spawned worker processes (`fetcher/parsing`), a worker killed when the time
