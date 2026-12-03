@@ -1,6 +1,6 @@
 # Build lane "matter": the stones and the marble
 
-Agra Marble Inlay, chapters 3 (`chapters/03-stones.html`, section `#stones`) and 4 (`chapters/04-marble.html`, section `#marble`), Figs. 8 to 18. Branch `craft-lane/agr-matter`, from `deploy/craft/Agra-Marble-Inlay`, merged with it again at 5c0f5117/20f4d1cd before the last stitch. Facts refreshed with `stitch.mjs --fetch` (523 published facts); the stitch passes with every chapter now on the branch. No local browser: label fit was checked by a script that estimates each SVG label's width at 360 px; the CI render is still the judge.
+Agra Marble Inlay, chapters 3 (`chapters/03-stones.html`, section `#stones`) and 4 (`chapters/04-marble.html`, section `#marble`), Figs. 8 to 18. Branch `craft-lane/agr-matter`, from `deploy/craft/Agra-Marble-Inlay`, merged with it again at 5c0f5117/20f4d1cd before the last stitch. Facts refreshed with `stitch.mjs --fetch` (523 published facts); the stitch passes with every chapter now on the branch. **Stitch with `--fetch`:** ten facts these chapters cite (1489cb05, acfa0d37, 3faab134, b54eee38, 2d5f5138, a09b9c9e, ae306cb8, addca5e3, 8b09b080, 2b259cc4) were published after the branch's committed `citations.json`, which this lane does not commit, so a stitch without `--fetch` stops on them. No local browser: label fit was checked by a script that estimates each SVG label's width at 360 px; the CI render is still the judge.
 
 ## Figures built
 
