@@ -194,7 +194,7 @@ Keys `agr-place2-NNN`. Aim: close wave 1's misses (CPCB's 2002-2024 Agra table, 
 
 - `air-cpcb-agra.json` (D3): CPCB, *Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)*, read whole at its Wayback copy `https://web.archive.org/web/20250814152031id_/https://cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf` (the `id_` form is what reads; the plain snapshot URL returns "no main text"). Graded B by `read_source`. Licence none stated (a government record). Four stations (Taj Mahal 01, Itmad-ud-daullah 416, Rambagh 417, Nunhai 415), 23 years each, SO2, NO2, PM10, SPM throughout, PM2.5 from 2013 (Taj) and 2016 (the other three); the 2009 annual standards as the table states them (SO2 20, NO2 30, PM10 60, PM2.5 40 µg/m3; these are the notification's values for ecologically sensitive areas, which the table does not say). The file records how each row was split into stations (a reading of the header; see its `parse_note`). Fig. 43 can now draw its whole coupon row, 2002 to 2024, for four stations.
 
-## Batch 1 (wave 2), sent 2026-12-04 01:20: 9 queued (positions 58 to 66), none refused at intake
+## Batch 1 (wave 2), sent 2026-12-04 01:19: 9 queued (positions 58 to 66), none refused at intake
 
 Source: the CPCB table above. All quotes passed `read_source`'s check first.
 
@@ -210,7 +210,7 @@ Source: the CPCB table above. All quotes passed `read_source`'s check first.
 | agr-place2-008 | 09405050 | ECOLOGY | G38, D3 | Rambagh station 2024: PM10 152, PM2.5 99 | queued |
 | agr-place2-009 | efe53843 | ECOLOGY | G38, D3 | Nunhai station 2002: PM10 234, SPM 675 (column reading from the header) | queued |
 
-## Batch 2 (wave 2), sent 2026-12-04 01:31: 13 queued (positions 47 to 59), none refused at intake
+## Batch 2 (wave 2), sent 2026-12-04 01:25: 13 queued (positions 47 to 59), none refused at intake
 
 Sources: Kaur 2026, "Selected historical quarries of India: an account", *Boletín Geológico y Minero* 137(1): 012, doi 10.21701/bolgeomin/137.1/012, CC BY 4.0, read at its Wayback copy `https://web.archive.org/web/20260831143528id_/https://bgm.revistas.csic.es/index.php/bgm/article/download/773/750` (the live CSIC host fails TLS), cited with its DOI so it grades A; it quotes Erskine's 1908 Rajputana gazetteer and Nath's 1985 translations of Shah Jahan's firmans. And the IUGS's own heritage-stone record for Makrana Marble, `iugs-geoheritage.org/geoheritage_stones/makrana-marble/` (C by host; the designating body's page). Six of the Kaur quotes were checked with `read_source` first (all passed); the rest are copied whole from single lines it returned.
 
@@ -231,3 +231,141 @@ Sources: Kaur 2026, "Selected historical quarries of India: an account", *Bolet�
 | agr-place2-022 | e45bfcd5 | GEOLOGY | G29 | IUGS record: Proterozoic Delhi Supergroup, Kumbhalgarh Group, South Delhi Fold Belt | queued |
 
 Not proposed from Kaur 2026, already held: the oxcart to Agra (72fef154, G&G), the chips burnt into lime (53f3119e, GI 64 quoting Erskine's same words), blasting and steel saws (4aa03b59), the 400 km (7a7ac3b4). For other lanes: Kaur's EGU 2020 abstract (doi 10.5194/egusphere-egu2020-12693, CC BY, B) names the Taj's inlaid stones "Yellow Jaisalmer Limestone, black slate, carnelian, agate, Khatu Rainbow Sandstone, onyx, lapis lazuli, malachite, jade, mother pearl" (G23/G24); Kaur 2026 has Erskine on Bansi Paharpur sandstone (the Taj's red sandstone).
+
+## Batch 3 (wave 2), sent 2026-12-04 01:29: 14 queued (positions 41 to 54), none refused at intake
+
+Source: Zaheeruddin 2025, "The Role of the Supreme Court of India in the Preservation of the Taj Mahal: A Heritage Monument in India", *Architectural Image Studies* 6(4), doi 10.62754/ais.v6i4.684, CC BY-NC-ND 4.0, open PDF `journals.ap2.pt/index.php/ais/article/download/684/469`, graded A by `read_source`. Read pp. 791-795 (lines 150-331). It gives the interim orders of 1993-1996 by date and the 1996 judgment's orders that wave 1 did not take. Six quotes checked first (all passed).
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-023 | 69a2c78c | POLICY | G62, Fig. 39 | 5 May 1993: after notices to 511 industries, anti-pollution devices and ETPs ordered | queued |
+| agr-place2-024 | 84dd2658 | POLICY | G62, Fig. 39 | 11 Feb 1994: NEERI to examine propane for coal; relocation with incentives | queued |
+| agr-place2-025 | 94581f3e | POLICY | G62, G38 | 18 May 1994: Varadharajan committee appointed to survey the TTZ | queued |
+| agr-place2-026 | ff546ad9 | POLICY | G38, G62 | 5 Aug 1994: natural gas best for the Mathura refinery's heaters and boilers | queued |
+| agr-place2-027 | f5d6fc23 | POLICY | G62, Fig. 39 | 14 Mar 1996: GAIL, IOC, UPSIDC to find industrial areas outside the TTZ and gas | queued |
+| agr-place2-028 | d0e21e30 | POLICY | G62 | 510 polluting industries identified; the court confined its order to 292 | queued |
+| agr-place2-029 | 472b2253 | ECOLOGY | G16 | UNESCO experts: SPM and dust fall caused the marble's yellow colour | queued |
+| agr-place2-030 | 09d8cdf0 | ECOLOGY | G38 | CBPCWP: foundries, rubber units, chemical works, power stations, marshalling yards, traffic | queued |
+| agr-place2-031 | e8c8a419 | CLIMATE | G33 (THIN_FIELD CLIMATE task) | NEERI 1993: gaseous pollutants, particularly in winter, react with the marble | queued |
+| agr-place2-032 | cce260ed | POLICY | G62 | relocated industries' workers: continuity of employment; one year's wages as bonus | queued |
+| agr-place2-033 | 3c245f27 | POLICY | G62, G38 | hydrocracker at the Mathura refinery; a 50-bed hospital | queued |
+| agr-place2-034 | c13f923d | POLICY | G62, Fig. 39 | Agra bypass by end of Dec 1996; Gokul Barrage on the Yamuna | queued |
+| agr-place2-035 | 1a0c53f0 | POLICY | G62 | the Government of India to decide on declaring Agra a heritage city | queued |
+| agr-place2-036 | 9189d86a | POLICY | G62, Fig. 39 | all 292 to approach GAIL; gas supply from 30 Jun 1997 | queued |
+
+Not proposed, already held from wave 1: green belt (023), shops in the Taj premises closed (008), 292 industries to gas (001), coal stopped 30 Apr 1997 (002-003), precautionary principle (006).
+
+## Batch 4 (wave 2), sent 2026-12-04 01:33: 7 queued (positions 63 to 69), none refused; plus one source added
+
+Sources: Das, "Black carbon, dust discolouring Taj Mahal", *Nature India*, 12 Dec 2014, doi 10.1038/nindia.2014.170 (the DOI resolves over http, so cited at `https://www.nature.com/articles/nindia.2014.170`; graded A by host), a news report of Bergin et al. 2015 that gives what the paper's abstract does not: the coupons' placing and exposure, the particle sizes, and each particle type's colour. All six quotes checked first. And Saxena 2017, "Study of plant growth & soil pollution by marble slurry", *EQA* 26, doi 10.6092/issn.2281-4485/6309 (abstract only; A; CC BY-NC 3.0 for pre-2020 articles, as the journal page states).
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-037 | 0d93424a | PHYSICS | G16, Fig. 41 | black carbon turns marble greyish; brown carbon and dust give yellowish-brown (UV absorption) | queued |
+| agr-place2-038 | 1bc5319e | PHYSICS | G16, Fig. 41 | all combined: darker shades of yellow-brown | queued |
+| agr-place2-039 | 42c7d0fa | ECOLOGY | G16, Fig. 41 | pre-cleaned marble cuboids ~300 m from the main dome, two months' exposure | queued |
+| agr-place2-040 | 92457a21 | PHYSICS | G16, Fig. 41 | particles under 2 µm 30% of the cover; half carbon-based; carbon under 3 µm dominant | queued |
+| agr-place2-041 | 1c93cd8b | ECOLOGY | G16 | particles mainly from burning biomass, crop residues and trash | queued |
+| agr-place2-042 | f408d076 | ECOLOGY | G38 | daily fine particles and TSP much above WHO limits | queued |
+| agr-place2-043 | 3b51401a | ECOLOGY | G37, Fig. 23 | Makrana: slurry powder mixes with soil and slowly destroys its upper strata | queued |
+| (propose_source) | n/a | GEOLOGY | G29 | Kaur's EGU 2020 abstract at its DOI (B, CC BY) added to held fact adb28084 (IUGS lists Makrana as the first GHSR from India and Asia), beside its Wikipedia quote | **ADDED** at once |
+
+## Batch 5 (wave 2), sent 2026-12-04 01:35: 6 queued (positions 60 to 65), none refused
+
+Source: Central Pollution Control Board, *Pollution Control Acts, Rules and Notifications Issued Thereunder* (2010 edition), at the Delhi Pollution Control Committee's copy `dpccocmms.nic.in/SPCB_DOCUMENTS/Pollution_Control_Law.pdf` (B; 18,886 lines, truncated by the reader after about 18,500, so the NAAQS 2009 text in it was not reached). It prints MoEF's order S.O. 489(E) of 30 April 2003 reconstituting the TTZ Authority, whole (pp. 339-341), and the Environment (Protection) Rules' diesel specification (entry 78). Six quotes checked first, all passed.
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-044 | 16a168d1 | POLICY | G35, G62 | 30 Apr 2003, S.O. 489(E): the TTZ Authority reconstituted, superseding S.O. 350(E) of 17 May 1999 | queued |
+| agr-place2-045 | 9295d3e9 | GEOGRAPHY | G35, D4 | the order's trapezoid, west and east of the Taj, in the Agra and Bharatpur Divisions | queued |
+| agr-place2-046 | fdf52eeb | POLICY | G62 | the Authority's powers: monitor Taj and TTZ schemes; vehicle emission and fuel quality standards | queued |
+| agr-place2-047 | 8942e2c6 | POLICY | G62 | chaired by UP's environment secretary; Agra's Commissioner vice chairman; an ASI member | queued |
+| agr-place2-048 | 6a419bd2 | POLICY | G62 | headquarters at Agra; reports to MoEF at least every two months | queued |
+| agr-place2-049 | 050d3aff | POLICY | G62, G38 | diesel sulphur 0.50% by 1 Apr 1996 in four metros and the Taj Trapezium; 0.25% there by 1 Oct 1996 | queued |
+
+`ttz-boundary.json` (D4) now carries the notified order's own text as its source (`source.notified_order`): the same four corners as the Rajya Sabha report, from S.O. 489(E). The order's Annexure map was not in the text.
+
+## Batch 6 (wave 2), sent 2026-12-04 01:38: 7 queued (positions 77 to 83), none refused
+
+Source: Supreme Court of India, Record of Proceedings, W.P.(C) No. 13381/1984, *M.C. Mehta v. Union of India & Ors.*, "In re: Taj Trapezium Zone", order of 22 April 2025 (Oka and Bhuyan, JJ.), the court's own copy `api.sci.gov.in/supremecourt/1984/63426/63426_1984_4_40_61051_Order_22-Apr-2025.pdf` (B, as `read_source` grades the host), read whole (541 lines). The court's later orders in the Taj case sit under diary 63426/1984 on api.sci.gov.in; a web search found those of 11 Feb, 18 Mar, 25 Mar and 22 Apr 2025 and an office report of 12 Nov 2025. Six quotes checked first, all passed.
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-050 | 578681dc | POLICY | G62, Fig. 44 | 14 Oct 2024, para 27: no new or expanded industries in the TTZ without the court's leave | queued |
+| agr-place2-051 | 9301ce79 | POLICY | G62, Fig. 44 | 22 Apr 2025: the bar covers relocating or shifting industries within the TTZ too | queued |
+| agr-place2-052 | 33a3b7b6 | POLICY | G62 | 60 TTZ industries expanded after 1996; the 1996 judgment, prima facie, no embargo | queued |
+| agr-place2-053 | 90354a39 | POLICY | G62, G38 | NEERI to run a cumulative impact assessment (carrying capacity) of the notified industrial area | queued |
+| agr-place2-054 | 6fc62b58 | POLICY | G62 | the state pollution board to inspect the 60 industries, reporting every five | queued |
+| agr-place2-055 | 4df7c9c8 | ECOLOGY | G38 | Firozabad city has only two CAAQMS; one more ordered in the industrial cluster | queued |
+| agr-place2-056 | 9da7749f | POLICY | G62 | NEERI's Sectoral Guidelines for glass industries (17 Dec 2024) apply across the whole TTZ; nothing acted on without leave | queued |
+
+Searched for an order naming marble, stone or inlay workshops: none in the 22 Apr 2025 order; "marble" does not occur in the office report of 12 Nov 2025. Fig. 44 can now draw the zone's rule for any industry (agr-place2-050, 051) in the court's words, and its caption must say no order names stone or inlay workshops. Not proposed: the order's tree-felling items (CEC Report 17 of 2024, notices to those who felled over 100 trees), which bear on the zone's trees, not the craft.
+
+## Batch 7 (wave 2), sent 2026-12-04 01:41: 5 queued (positions 75 to 79), none refused
+
+Sources: CPCB, *National Ambient Air Quality Status and Trends 2019* (the report's "Major findings - 2019"; title as the series names it, the PDF's own metadata gives none), at PIB's copy `static.pib.gov.in/WriteReadData/userfiles/NAAQS.pdf` (B; 11,655 lines). Its note to the city tables names Agra, Firozabad and Mathura "(Taj-Trapezium)" as cities in an ecologically sensitive area and gives both sets of annual standards, which explains the CPCB Agra table's 20 and 30. Four quotes checked first, all passed. Plus Zaheeruddin 2025 and Nature India 2014 (above).
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place2-057 | 3c451d1f | ECOLOGY | G38 | CPCB's national air monitoring began in 1984 with 7 stations at Agra and Anpara | queued |
+| agr-place2-058 | 21aaeb93 | POLICY | G38, Fig. 43 | Agra, Firozabad, Mathura (Taj Trapezium) are ESA cities: SO2 20, NO2 30 against 50, 40 elsewhere | queued |
+| agr-place2-059 | 29f597f5 | POLICY | G62, G38 | second Varadharajan report 1995: pollution the only threat; Agra's polluting industries out of the TTZ | queued |
+| agr-place2-060 | c34b20c7 | ECOLOGY | G38 | NEERI, 19 Dec 1993: industries miss emission standards; natural gas or CNG proposed | queued |
+| agr-place2-061 | 44d9f4e1 | ECOLOGY | G38, G16 | fine particles in Agra mainly black carbon, organic carbon and dust | queued |
+
+`air-quality.json` now points at `air-cpcb-agra.json` and no longer lists the CPCB table as missing.
+
+## Wave 2: status
+
+Ended 2026-12-04 01:44 (31 minutes). **62 proposals**: 61 facts queued (agr-place2-001 to 061, positions 41 to 83 when sent), none refused at intake, plus one `propose_source` ADDED at once (Kaur's EGU 2020 abstract on `adb28084`). 18 of the lane's 80 left unspent for the lead's settle pass. Two `my_work` reads (after batches 5 and 7) showed every one of this wave's facts still QUEUED, about 70 to 80 proposals ahead: **outcomes so far: 0 published, 0 refused by the gates, 61 waiting.** Wave 1's facts are publishing meanwhile (e.g. `4cc274a2`, `91adb03e`, `d35eb39c`, `f3e61ee8`, `27655610` are on the page, PROVISIONAL). The account's tier is NEW.
+
+By field (61): POLICY 26, ECOLOGY 19, PHYSICS 4, HISTORY 4, ECONOMICS 3, GEOLOGY 2, SOCIETY 2, GEOGRAPHY 2, CLIMATE 1 (with the THIN_FIELD CLIMATE task key).
+
+### Sources added in wave 2 (new to the page)
+
+| # | Work | Year | Grade (as read_source reports) | Licence | Keys |
+|---|---|---|---|---|---|
+| 12 | CPCB, *Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)*, Wayback `id_` copy | 2025 | B | none stated | 001-009 |
+| 13 | Kaur, "Selected historical quarries of India: an account", *Bol. Geol. Min.* 137(1): 012, doi 10.21701/bolgeomin/137.1/012 (Wayback copy, cited with DOI) | 2026 | A by DOI (C as the snapshot alone) | CC BY 4.0 | 010-021 |
+| 14 | IUGS, heritage-stone record "Makrana Marble", iugs-geoheritage.org | 2023 | C (host; the designating body's own page) | none stated | 022 |
+| 15 | Zaheeruddin, "The Role of the Supreme Court of India in the Preservation of the Taj Mahal", *Architectural Image Studies* 6(4), doi 10.62754/ais.v6i4.684 | 2025 | A | CC BY-NC-ND 4.0 | 023-036, 059, 060 |
+| 16 | Das, "Black carbon, dust discolouring Taj Mahal", *Nature India*, doi 10.1038/nindia.2014.170 (at nature.com) | 2014 | A | none stated | 037-042, 061 |
+| 17 | Saxena, "Study of plant growth & soil pollution by marble slurry", *EQA*, doi 10.6092/issn.2281-4485/6309 (abstract) | 2017 | A | CC BY-NC 3.0 | 043 |
+| 18 | CPCB, *Pollution Control Acts, Rules and Notifications Issued Thereunder* (MoEF order S.O. 489(E), 30 Apr 2003; EP Rules entry 78), DPCC's copy | 2010 | B | none stated | 044-049 |
+| 19 | Supreme Court of India, Record of Proceedings, W.P.(C) 13381/1984, In re: Taj Trapezium Zone, order of 22 Apr 2025, api.sci.gov.in | 2025 | B (host; a primary court record) | none stated | 050-056 |
+| 20 | CPCB, *National Ambient Air Quality Status and Trends 2019*, PIB's copy | 2020 | B | none stated | 057, 058 |
+| 21 | Kaur, "Inlaid natural stones in Makrana Marble Taj Mausoleum of India", EGU2020-12693, doi 10.5194/egusphere-egu2020-12693 | 2020 | B | CC BY 4.0 | source on held `adb28084` |
+
+**Wave 2: 10 new works (4 A, 5 B, 1 C).** Lane total over both waves: 21 works (9 A, 10 B, 2 C), against the target of 30 with 12 or more A.
+
+### Figures: what wave 2 lets them draw (if the facts pass)
+
+- **Fig. 43, the air on a coupon.** Now drawable whole: `air-cpcb-agra.json` gives 23 years (2002-2024) at four stations, SO2, NO2, PM10, SPM throughout and PM2.5 from 2013 or 2016, with the table's own annual standards. Sentences can cite the stations (001), the standards and why they are 20 and 30 (002, 058), the Taj station's 2002 and 2024 rows (003-005), the other stations in 2024 (006-008), Nunhai in 2002 (009), and 1984's first stations at Agra (057). The dataset carries no licence statement; cite CPCB. The station split of the short rows is a reading of the header (the file says so); 005 and 009 test whether the judge accepts it.
+- **Fig. 41, brown on white.** Now has the coupons' placing and exposure (039: pre-cleaned cuboids about 300 m from the dome, two months), the particle sizes on them (040), and **each particle type's colour** (037: black carbon greyish; brown carbon and dust yellowish-brown by UV absorption; 038: all together darker yellow-brown), plus the sources (041) and Agra's particle mix (061), and the UNESCO experts' 1995 view (029). Still not: Bergin's measured reflectance numbers or per-species shares; the coupons' tints must be drawn as the named hues, not as measured colours.
+- **Fig. 39, the map the court drew.** The notified boundary text itself (S.O. 489(E), 2003; `ttz-boundary.json` updated), the Authority's reconstitution, powers, members and seat (044-048), the diesel sulphur limit set for the Taj Trapezium in 1996 (049), and dated orders to step through: 5 May 1993 (023), 11 Feb 1994 (024), 18 May 1994 (025), 5 Aug 1994 (026), 14 Mar 1996 (027), 510 to 292 (028), 30 Jun 1997 gas (036), hydrocracker and hospital (033), bypass and Gokul Barrage (034), heritage city (035), workers (032), 1995 Varadharajan (059), NEERI 1993 (060), and the 2024-2025 orders (050-056). Still not: industries as points; the order's Annexure map.
+- **Fig. 44, what the zone asks of a workshop.** Can now be drawn as a ledger: since 14 Oct 2024 no new or expanded industry in the TTZ without the court's leave (050), extended to relocation within the zone on 22 Apr 2025 (051). No order found names marble, stone or inlay workshops; the caption must say the rule is for "industries" in the court's word.
+- **Figs. 19 and 22 (Makrana).** Firmans of 1632 and 1637 on carts and stone-cutters (016-018), Erskine 1908 on depth, out-turn, railway and workforce (019-021), quarry counts in 2003, 2017 and 2026 (011, 013), the Devi-Gunawati range and its quarries (014), the IUGS's geological setting (022). Erskine's "900 or 1000 tons" a year (1908) sits beside GI 64's two production figures; it does not arbitrate them.
+- **Fig. 23.** Slurry and soil at Makrana (043, abstract only), deeper pits and safety (015). Still no Makrana lung study (see below).
+- **Fig. 42.** Nothing new: no readable government source ties the ASI's clay to fuller's earth.
+- **Fig. 15.** Nothing new: no grain size for Makrana.
+
+### Gaps still open after wave 2, and what was searched
+
+- **Makrana's grain size (G12).** Garg et al. 2019 (Springer, closed), Natani and Raghav 2003, *J. Geol. Soc. India* 62 (doi 10.17491/jgsi/2003/620309; GeoScienceWorld 403, geosocindia.org 404, Wayback save failed), the IUGS's *First 55 IUGS Heritage Stones* (26.8 MB, over the reader's 16 MB cap), its Makrana web page (geology line only), Kaur 2026 (no grain size), three scholarly searches. **Not filled.** Ask the owner whether someone can `supply_source` Garg et al. 2019 or Natani and Raghav 2003.
+- **Bergin 2015 whole.** No open copy anywhere (ACS 403; Scholars@Duke abstract only). Nature India's report (source 16) carries its colours and sizes; the paper's numbers still need `supply_source`.
+- **A government source that the ASI's clay pack is fuller's earth (G63).** Searched the Rajya Sabha debates of 11 May 2016 (no Taj passage), PIB, sansad.in and Lok Sabha answers (web search finds only newspapers: Indian Express 2020, Quartz, HuffPost, Mumbai Mirror 2015 on a Lok Sabha reply), ASI's *Indian Archaeology 1999-2000 - A Review* (31 MB, over the cap), IBM's fuller's earth chapter (no "multani"), Garg and Thakur 2016 (ScienceDirect 403), Meskell 2024 (T&F 403). **Not filled.** The page already holds G&G's "multani mitti clay pack" (`229552cf`) and IBM's fuller's earth (`fefd8154`); a source equating multani mitti and fuller's earth is the missing link (science lane's G18 may hold it).
+- **Makrana quarrying and workers' lungs (G43).** The only Makrana study, Rathore, Yadav and Chaudhary 2025 (doi 10.5281/zenodo.17212475, Hindi, *Anthology The Research*), reads only as its Zenodo abstract, and its reference list shows signs of being invented (generic "Dr." authors, journals that do not match). **Not used, deliberately.** Real studies found are of Rajsamand (JEBMH 2021, doi 10.18410/jebmh/2021/11) and Kishangarh, not Makrana. The people lane has proposed a 2011 lung-function study of Agra's marble factory workers (agr-ppl2-015 to 020).
+- **TTZ orders after 1996.** Filled in part: the 2003 order and the 2024-2025 Supreme Court orders. The TTZ Authority's own GOs (1999-2022, archived from ttzauthority.com) and the Varadharajan report are scans with no text layer. The court's orders of 11 Feb, 18 Mar and 25 Mar 2025 are on api.sci.gov.in but were not read for facts (25 Mar has no "Taj Mahal"; the 22 Apr order covers the industry rules).
+- **G33 CLIMATE.** One fact sent (031). No IMD normals read.
+- **G34 (Agra's localities), G40 (Agra workshop dust), G57 (Makrana prices), G66 (Rajasthan's marble policy), G25 (Boroda green), G39 (biofilm)**: not filled. A 2024 paper on Makrana's artisans' incomes (doi 10.37648/ijrssh.v14i03.001) has only an abstract citing Wikipedia; not used.
+
+Site gaps seen (for `report_site_gap` by the lead):
+- Zenodo PDFs are refused by the reader (`CONTENT_TYPE: application/octet-stream`); only record pages read.
+- A Wayback snapshot of a PDF reads only in its `id_` form; the plain snapshot URL returns "no main text".
+- The Supreme Court's own record of proceedings and CPCB's reports are graded B by host; they are primary government records.
+
+For other lanes (not proposed): Kaur's EGU 2020 abstract lists the Taj's inlaid stones including "Yellow Jaisalmer Limestone, black slate ... Khatu Rainbow Sandstone" (science G23 / people G24); Kaur 2026 quotes Erskine on Bansi Paharpur sandstone, the red stone of Agra's Mughal monuments.
+
+### Cost (wave 2)
+
+31 minutes (01:13 to 01:44). About 80 tool calls; 7 `propose_facts` batches, 1 `propose_source`, 2 `my_work`. Source reads: about 45 page reads and 40 quote checks. Tokens: not metered in-session; context reached about 175,000 tokens, cumulative input across calls (mostly cached) of the order of 9 million. One rate-limit refusal ("many calls in the last few minutes"), retried once.
