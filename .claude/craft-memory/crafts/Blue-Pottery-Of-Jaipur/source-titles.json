@@ -184,5 +184,10 @@
  },
  "https://zenodo.org/records/2631401": {
   "title": "Blue Pottery of Jaipur"
+ },
+ "https://www.atsdr.cdc.gov/toxfaqs/tfacts46.pdf": {
+  "title": "Mercury - ToxFAQs",
+  "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+  "year": 2024
  }
 }
