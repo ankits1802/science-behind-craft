@@ -1,7 +1,7 @@
 BP.figure('fig-cluster-spellings', function (fig, kit) {
   'use strict';
   var bar = fig.querySelector('.conc');
-  var map = fig.querySelector('.fig-body svg');
+  var map = fig.querySelector('.map-row');
   var keys = Array.prototype.slice.call(bar.querySelectorAll('button[data-place]'));
 
   function show(place) {

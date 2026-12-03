@@ -24,8 +24,7 @@
 #fig-teachers .tr .by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
 #fig-teachers .tr .also { display: block; margin-top: var(--space-2); padding: 6px 10px; border: 1px dashed var(--ink-2); border-radius: var(--radius-control); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); max-width: 44ch; }
 #fig-teachers .tr .also b { font-weight: 600; color: var(--ink-1); }
-#fig-teachers .tr-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-4); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-teachers .tr-key svg { width: 28px; height: 12px; vertical-align: middle; margin-inline-end: 6px; }
+#fig-teachers .tr-key { margin-top: var(--space-4); }
 #fig-teachers .tr-key .ln { stroke: var(--ink-2); stroke-width: 1.5; }
 #fig-teachers .tr-key .dl { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 2; }
 #fig-women .wo-scale { display: block; width: 100%; height: auto; }
@@ -54,8 +53,7 @@
 #fig-women .bar-w { fill: var(--chart-emph); }
 #fig-women .rng { fill: url(#fig-women-range); stroke: var(--ink-1); stroke-width: 1; }
 #fig-women .rng-l { stroke: var(--ground); stroke-width: 1.5; }
-#fig-women .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-women .key svg { width: 22px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
+#fig-women .key { margin-top: var(--space-3); }
 #fig-voices .vo-wall { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 768px) { #fig-voices .vo-wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 #fig-voices .vo { display: flex; flex-direction: column; gap: var(--space-3); padding: var(--space-5) var(--space-5) var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
@@ -103,8 +101,7 @@
 #fig-shekhawat .ev-list .yr.none { font-weight: 400; color: var(--ink-3); }
 #fig-shekhawat .ev-list .what { display: block; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-shekhawat .ev-list .by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
-#fig-shekhawat .key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-shekhawat .key svg { width: 22px; height: 12px; margin-inline-end: 6px; vertical-align: middle; }
+#fig-shekhawat .key { margin-top: var(--space-3); }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -261,7 +258,7 @@
 <line class="ax-line" x1="213.3" y1="174" x2="213.3" y2="178"/><text class="ax" x="213.3" y="188" text-anchor="middle">1980</text>
 <line class="ax-line" x1="279.1" y1="174" x2="279.1" y2="178"/><text class="ax" x="279.1" y="188" text-anchor="middle">2000</text>
 </svg>
-<p class="key"><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</span></p>
+<ul class="fig-legend key"><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="life" width="22" height="12"/></svg>his life, to scale</li><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</li><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="stay" y="3" width="22" height="6"/></svg>his time in Japan, from 1951, for a two-year training</li></ul>
 <ul class="ev-list" aria-label="Kripal Singh Shekhawat’s life, as the sources date it">
 <li><span class="yr">1922</span><span><span class="what">Born in Mau; the Deccan Herald says he hailed from Sikar.</span><span class="by">India Ceramics Art Foundation; DAG; Deccan Herald</span></span></li>
 <li><span class="yr none">Undated</span><span><span class="what">Studied at Santiniketan under Nandalal Bose.</span><span class="by">DAG</span></span></li>
@@ -318,7 +315,7 @@
 </ul>
 </li>
 </ul>
-<p class="tr-key"><span><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><path class="ln" d="M2 1 V7 H26"/></svg>learnt from, as the source says</span><span><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><rect class="dl" x="1" y="1" width="26" height="10" rx="2"/></svg>a second teacher, a second account, or a link the source calls inspiration</span></p>
+<ul class="fig-legend tr-key"><li><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><path class="ln" d="M2 1 V7 H26"/></svg>learnt from, as the source says</li><li><svg viewBox="0 0 28 12" width="28" height="12" aria-hidden="true" focusable="false"><rect class="dl" x="1" y="1" width="26" height="10" rx="2"/></svg>a second teacher, a second account, or a link the source calls inspiration</li></ul>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
@@ -386,7 +383,7 @@
 <rect class="bar-w" x="12" y="58" width="36.5" height="16"/><rect class="rng" x="48.5" y="58" width="14.6" height="16"/>
 <text class="ax" x="12" y="90" text-anchor="middle">0</text><text class="ax" x="158" y="90" text-anchor="middle">200</text><text class="ax" x="304" y="90" text-anchor="middle">400</text>
 </svg>
-<p class="key"><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="rng" width="22" height="12"/></svg>the range the source gives</span><span><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</span></p>
+<ul class="fig-legend key"><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="rng" width="22" height="12"/></svg>the range the source gives</li><li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="decade" width="22" height="12"/></svg>a whole decade</li></ul>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
