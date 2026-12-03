@@ -1,0 +1,669 @@
+<section class="kv-ch" id="stones" data-label="The stones and their colours" data-rail="Stones" aria-labelledby="stones-h">
+<style>
+#stones .c-carn { fill: var(--dye-agra-carnelian, var(--sunk)); }
+#stones .c-carnred { fill: var(--dye-agra-carnelian-red, var(--sunk)); }
+#stones .c-turq { fill: var(--dye-agra-turquoise, var(--sunk)); }
+#stones .c-lapis { fill: var(--dye-agra-lapis, var(--sunk)); }
+#stones .c-coral { fill: var(--dye-agra-coral, var(--sunk)); }
+#stones .c-mala { fill: var(--dye-agra-malachite, var(--sunk)); }
+#stones .c-mop { fill: var(--dye-agra-mother-of-pearl, var(--sunk)); }
+#stones .c-marble { fill: var(--dye-agra-makrana, var(--raised)); }
+#stones .c-plain { fill: var(--raised); }
+#stones .chip { stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+#stones .lead { fill: none; stroke: var(--ink-2); stroke-width: 0.9; }
+#stones .axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
+#stones .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
+#stones svg[data-fit] .lab.q { font-family: var(--font-reading); font-style: italic; }
+#stones svg[data-fit] .lab.halo { paint-order: stroke; stroke: var(--map-label-halo); stroke-width: 3px; stroke-linejoin: round; }
+#stones .vh-note { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-stone-tray .tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
+#fig-stone-tray .tray > li { min-width: 0; }
+#fig-stone-tray .ph, #fig-stone-tray .dr { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background: var(--raised); border: 1px solid var(--rule); overflow: hidden; }
+#fig-stone-tray .ph img { width: 100%; height: 100%; object-fit: contain; }
+#fig-stone-tray .dr svg { display: block; width: 100%; height: 100%; }
+#fig-stone-tray .nm { margin-top: 10px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-stone-tray .gi { margin-top: 4px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-stone-tray .plate figcaption { margin-top: 0; }
+#fig-stone-tray .plate .cap { margin-top: 6px; font-size: var(--text-label); line-height: 1.4; }
+#fig-stone-tray .plate .credit { margin-top: 6px; }
+#fig-stone-tray .dr-cap { margin-top: 6px; font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-2); }
+#fig-stone-tray .band { fill: none; stroke: var(--ink-2); stroke-width: 1.1; }
+#fig-stone-tray .sheen { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
+#fig-acid-drop .ad { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-acid-drop .ad > * { min-width: 0; }
+#fig-acid-drop .ad svg { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; }
+#fig-acid-drop .drop { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.1; }
+#fig-acid-drop .bub { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1; }
+#fig-acid-drop .bub.var { stroke-dasharray: 2 2; }
+#fig-acid-drop .grain { fill: var(--ink-3); }
+#fig-acid-drop .dropper { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1; }
+#fig-acid-drop .chip.c-marble { stroke: var(--ink-2); }
+#fig-acid-drop .ad-ctl { margin-bottom: var(--space-3); }
+#fig-acid-drop .ad-ctl[hidden] { display: none; }
+#fig-acid-drop .ad-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+#fig-acid-drop .ad-key > div { min-width: 0; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-acid-drop .ad-key h4 { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); margin-bottom: 4px; }
+#fig-acid-drop .ad-key p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+@keyframes stones-rise { 0% { transform: translateY(8px); opacity: 0.25; } 100% { transform: translateY(-6px); opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub { transform-box: fill-box; animation: stones-rise 1.6s var(--ease-out) infinite; } :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub:nth-of-type(2n) { animation-delay: -0.5s; } :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub:nth-of-type(3n) { animation-delay: -1.1s; } }
+#fig-stone-colour .sc-ruler { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+#fig-stone-colour .mk { stroke: var(--ink-1); stroke-width: 2.2; }
+#fig-stone-colour .mk.calc { stroke-dasharray: 4 3; stroke-width: 1.6; }
+#fig-stone-colour .span { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-colour .sc-grid { margin-top: var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-stone-colour .sc-card { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-stone-colour .sc-h { font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-stone-colour .sc-card svg { display: block; width: 100%; max-width: 240px; height: auto; margin-block: var(--space-3); }
+#fig-stone-colour .sc-card p + p { margin-top: var(--space-2); }
+#fig-stone-colour .sc-card p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-stone-colour .sc-card p.sc-h { font: 600 var(--text-h4)/1.3 var(--font-ui); }
+#fig-stone-colour .sc-wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-stone-colour .sc-wide > * { min-width: 0; }
+#fig-stone-colour .sc-wide .plate .ph { max-width: 220px; }
+#fig-stone-colour .atom-s { fill: var(--atom-s); stroke: var(--mol-edge); stroke-width: 1; }
+#fig-stone-colour .atom-cu { fill: var(--atom-cu); stroke: var(--mol-edge); stroke-width: 1; }
+#fig-stone-colour .atom-o { fill: var(--atom-o); stroke: var(--mol-edge); stroke-width: 1; }
+#fig-stone-colour .atom-c { fill: var(--atom-c); stroke: var(--mol-edge); stroke-width: 1; }
+#fig-stone-colour .vtx { fill: var(--ground); stroke: var(--ink-2); stroke-width: 1; }
+#fig-stone-colour .bond { stroke: var(--mol-bond); stroke-width: 2.2; }
+#fig-stone-colour .edge { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+#fig-stone-colour .oct { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+#fig-stone-colour svg[data-fit] .lab.ml { fill: var(--mol-letter); font-weight: 600; }
+#fig-stone-colour .strip-a { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-stone-colour .strip-b { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-stone-colour .arrow { fill: none; stroke: var(--ink-1); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
+#fig-nacre .nc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-nacre .nc > * { min-width: 0; }
+#fig-nacre .nc-pics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-content: start; }
+#fig-nacre .nc-pics .plate { min-width: 0; }
+#fig-nacre .nc-pics .cap { font-size: var(--text-label); line-height: 1.4; }
+#fig-nacre .nc-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--space-2); }
+#fig-nacre .nc-h + svg { margin-bottom: var(--space-5); }
+#fig-nacre svg { display: block; width: 100%; max-width: 520px; height: auto; }
+#fig-nacre .tab { fill: var(--raised); }
+#fig-nacre .mortar { fill: var(--ink-1); }
+#fig-nacre .lay-a { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-nacre .lay-c { fill: var(--ink-2); }
+#fig-nacre .ray { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-linecap: round; }
+#fig-nacre .ray.two { stroke-dasharray: 5 3; }
+#fig-nacre .bar { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-nacre .wave { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-nacre .wave.b { stroke-dasharray: 5 3; }
+#fig-nacre .scale { stroke: var(--ink-1); stroke-width: 2; }
+#fig-nacre .turns { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-nacre .turns li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--raised); }
+#fig-nacre .turns li.arr { padding: 0; border: 0; background: none; color: var(--ink-3); }
+#fig-nacre .nc-txt p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-nacre .nc-txt p + p { margin-top: var(--space-2); }
+#fig-beds .bd-tiers { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+#fig-beds .slab { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-beds .slab.c-marble { stroke: var(--ink-2); }
+#fig-beds .floor { stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-beds .bd-cards { margin-top: var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
+#fig-beds .bd-card { min-width: 0; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-beds .bd-card h4 { font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-beds .bd-card .gi-w { margin-top: 2px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-beds .bd-card p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-beds .bd-card p + p { margin-top: var(--space-2); }
+#fig-beds .bd-card p.gi-w { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-stone-roads .sr { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-stone-roads .sr > * { min-width: 0; }
+#fig-stone-roads .sr svg { display: block; width: 100%; max-width: 520px; height: auto; margin-inline: auto; }
+#fig-stone-roads .sea { fill: var(--map-water); }
+#fig-stone-roads .land-f { fill: var(--map-land-foreign); stroke: var(--map-coast); stroke-width: 0.6; stroke-linejoin: round; }
+#fig-stone-roads .land-f.src { stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-roads .land-i { fill: var(--map-land); stroke: var(--map-border-intl); stroke-width: 0.9; stroke-linejoin: round; }
+#fig-stone-roads .route { fill: none; stroke: var(--chart-series); stroke-width: 2.2; stroke-linecap: round; }
+#fig-stone-roads .route.edge { stroke-dasharray: 6 4; }
+#fig-stone-roads .origin { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-roads .place { fill: var(--ground); stroke: var(--terracotta); stroke-width: 2.6; }
+#fig-stone-roads .made { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-roads .sr-h { margin-top: var(--space-4); margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-stone-roads .sr-h:first-child { margin-top: 0; }
+#fig-stone-roads .fig-legend .made { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-roads svg[data-fit] .lab.place-l { fill: var(--ink-1); font-weight: 600; }
+#fig-stone-roads .sr-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+#fig-stone-roads .sr-key li { display: block; position: relative; min-width: 0; padding-block: 8px; padding-inline-start: 30px; border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-stone-roads .sr-key li b { font-weight: 600; color: var(--ink-1); }
+#fig-stone-roads .sr-key li svg { position: absolute; inset-inline-start: 0; top: 11px; width: 20px; height: 14px; }
+#fig-stone-roads .sr-txt { margin-top: var(--space-4); }
+#fig-stone-roads .sr-txt p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-stone-roads .sr-txt p + p { margin-top: var(--space-2); }
+#fig-stone-roads .fig-legend .route { fill: none; stroke: var(--chart-series); stroke-width: 2.2; }
+#fig-stone-roads .fig-legend .route.edge { stroke-dasharray: 6 4; }
+#fig-stone-roads .fig-legend .place { fill: var(--ground); stroke: var(--terracotta); stroke-width: 2.2; }
+#fig-stone-roads .fig-legend .origin { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-stone-roads .fig-legend .src { fill: var(--map-land-foreign); stroke: var(--ink-1); stroke-width: 1.4; }
+:root[data-theme="dark"] #stones .chip.c-mala, :root[data-theme="dark"] #stones .chip.c-lapis { stroke: var(--rule-strong); }
+@media (min-width: 640px) { #fig-acid-drop .ad-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } #fig-stone-colour .sc-wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } #fig-nacre .nc-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 768px) { #fig-stone-tray .tray { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-stone-colour .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } #fig-stone-colour .sc-card.span2 { grid-column: 1 / -1; } #fig-beds .bd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-stone-roads .sr-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
+@media (min-width: 1024px) { #fig-acid-drop .ad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #fig-acid-drop .ad-key { grid-template-columns: minmax(0, 1fr); } #fig-nacre .nc { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-7); align-items: start; } #fig-nacre .nc-pics { grid-template-columns: minmax(0, 1fr); } #fig-beds .bd-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-stone-roads .sr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #fig-stone-roads .sr-key { grid-template-columns: minmax(0, 1fr); } }
+@media print { #fig-acid-drop .ad-ctl { display: none; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="stones-h">Quartz, copper, sulphur and shell: what the stones are, and what colours them</h2>
+<p class="t-lede"><span class="s" data-src="005f0aaa 88711597 1245cc37">Lapis lazuli owes its colour to sulphur, held in the stone as the S<sub>3</sub><sup>−</sup> radical anion; blue turquoise has copper octahedra in its crystal; and in agate, ferric iron spread through the pores and channels gives the red called carnelian red.</span></p>
+<div class="prose"><p><span class="s" data-src="09f9834e">Beside these the GI lists jade, which it calls green, and quartz, which it says comes clear, pink, purple or green.</span> <span class="s" data-src="bbecd041">Gold or silver foil is sometimes laid on to give an inlaid piece a luxurious finish, along its edges, in its borders or as highlights.</span></p></div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-stone-tray" data-facts="7ac200e6 1d505cf6 3db396d3 d597da6d 09f9834e 4198b3f8 6c9163b3 31d19827" aria-labelledby="fig-stone-tray-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-stone-tray-t">The GI’s palette, stone by stone: nine materials, each beside the GI’s own words for it</h3>
+<p class="chart-dek"><span class="s" data-src="7ac200e6">Agate, turquoise, cornelian, jasper, mother of pearl, malachite, lapis lazuli and black marble are the materials the GI names for marble inlay in Agra.</span></p>
+</figcaption>
+<div class="fig-body">
+<ul class="tray">
+<li>
+<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-plain" d="M30 62C30 34 58 22 82 24C110 26 132 42 130 66C128 90 104 98 80 98C54 98 30 88 30 62Z"/><path class="band" d="M40 62C40 40 62 31 81 33C103 35 120 47 119 65C118 84 100 90 80 90C59 90 40 83 40 62Z"/><path class="band" d="M50 62C50 46 66 40 81 41C97 43 108 51 108 64C107 77 95 82 80 82C64 82 50 77 50 62Z"/><path class="band" d="M60 62C60 52 70 48 81 49C91 50 98 55 97 63C97 71 89 74 80 74C70 74 60 71 60 62Z"/><path class="band" d="M69 62C69 57 74 55 80 56C86 57 88 59 88 63C88 66 84 67 80 67C75 67 69 66 69 62Z"/></svg></div>
+<p class="nm">Agate</p>
+<p class="gi"><span class="s" data-src="1d505cf6">The GI describes agate by its distinctive bands, in a variety of colours.</span></p>
+<p class="dr-cap">Drawn: its bands in outline, its colours left to the GI’s words.</p>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-turquoise">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg" srcset="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg 500w, /monographs/agra-marble-inlay/img/turquoise-nishapur-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="Pieces of rough blue-green turquoise." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Turquoise</p><p class="gi"><span class="s" data-src="1d505cf6">The GI calls turquoise a stone of a blue-green hue, used often in intricate inlay.</span></p><p class="cap">Turquoise of Nishapur, from the village of Ma’dan, Iran.</p><p class="credit" data-credit="turquoise-nishapur"></p></figcaption>
+</figure>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-cornelian">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-polished-pebbles-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="576" alt="Two polished orange-red pebbles of carnelian beside a millimetre scale." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Cornelian</p><p class="gi"><span class="s" data-src="3db396d3">Carnelian, known for its bright reddish-orange, is often used in the floral patterns.</span></p><p class="cap">Two polished pebbles of carnelian beside a millimetre scale.</p><p class="credit" data-credit="carnelian-polished-pebbles"></p></figcaption>
+</figure>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-jasper">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/red-jasper-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="614" alt="A polished pebble of red jasper." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Jasper</p><p class="gi"><span class="s" data-src="d597da6d">Jasper comes in red, yellow, green and brown, and is often used for the inlay’s more earthy tones.</span></p><p class="cap">A polished pebble of red jasper.</p><p class="credit" data-credit="red-jasper-polished"></p></figcaption>
+</figure>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-onyx">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/black-onyx-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="A polished piece of onyx." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Onyx</p><p class="gi"><span class="s" data-src="09f9834e">Onyx, in the GI’s words, is prized for the stark contrast of its black and white layers.</span></p><p class="cap">A polished piece of onyx.</p><p class="credit" data-credit="black-onyx-polished"></p></figcaption>
+</figure>
+</li>
+<li>
+<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-mop" d="M34 60C34 38 56 26 80 26C106 26 126 40 126 60C126 82 106 94 80 94C54 94 34 82 34 60Z"/><path class="sheen" d="M48 52C60 40 78 36 98 40"/><path class="sheen" d="M46 64C62 50 86 46 110 52"/><path class="sheen" d="M54 78C70 66 92 62 114 66"/></svg></div>
+<p class="nm">Mother of pearl</p>
+<p class="gi"><span class="s" data-src="1d505cf6">Mother of pearl, the GI says, is a smooth, iridescent, ivory-white material used for its elegant sheen.</span></p>
+<p class="dr-cap">Drawn: its sheen is photographed and explained in <a class="kv-figref inline" href="#fig-nacre" data-fig-ref></a>.</p>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-malachite">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/malachite-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="701" alt="A slab of polished malachite, banded in light and dark green." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Malachite</p><p class="gi"><span class="s" data-src="4198b3f8">Malachite is a striking green stone, chosen often for its deep, swirling patterns.</span></p><p class="cap">Polished malachite from the Democratic Republic of the Congo.</p><p class="credit" data-credit="malachite-polished"></p></figcaption>
+</figure>
+</li>
+<li>
+<figure class="plate" id="fig-stone-tray-lapis">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg" srcset="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg 500w, /monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="912" alt="A piece of deep blue lapis lazuli flecked with lighter mineral." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Lapis lazuli</p><p class="gi"><span class="s" data-src="6c9163b3">The GI calls lapis lazuli a vivid blue stone, prized for its intense colour and used of old in royal palaces and tombs.</span></p><p class="cap">Lapis lazuli from the Sar-e-Sang deposit in the Hindu Kush, Afghanistan.</p><p class="credit" data-credit="lapis-lazuli-sar-e-sang"></p></figcaption>
+</figure>
+</li>
+<li>
+<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-coral" d="M40 62C40 40 62 28 82 30C104 32 122 46 122 64C122 84 102 94 80 94C58 94 40 84 40 62Z"/></svg></div>
+<p class="nm">Coral</p>
+<p class="gi"><span class="s" data-src="31d19827">Coral, a vibrant red or pink organic material, is used most often to accent a design.</span></p>
+<p class="dr-cap">Drawn: a cut piece in the coral of the page’s key.</p>
+</li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Each photograph shows the stone, not Agra’s own supply: the specimens come from the places their captions name. Black marble, the last of the GI’s list, is with the beds in <a class="kv-figref inline" href="#fig-beds" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 materials</summary><div class="fig-scroll" role="region" aria-label="The materials, as a table" tabindex="0"><table><caption>The GI’s materials and its words for them</caption><thead><tr><th scope="col">Material</th><th scope="col">The GI’s words</th><th scope="col">Shown as</th></tr></thead><tbody>
+<tr><th scope="row">Agate</th><td>distinctive banding, a variety of colours; green, blue, purple, yellow</td><td>drawing</td></tr>
+<tr><th scope="row">Turquoise</th><td>blue-green hue; sky blue</td><td>photograph</td></tr>
+<tr><th scope="row">Cornelian</th><td>bright reddish-orange, used in floral patterns; orange and red</td><td>photograph</td></tr>
+<tr><th scope="row">Jasper</th><td>red, yellow, green and brown, for earthy tones</td><td>photograph</td></tr>
+<tr><th scope="row">Onyx</th><td>stark contrast of black and white layers</td><td>photograph</td></tr>
+<tr><th scope="row">Mother of pearl</th><td>smooth, iridescent, ivory-white; shell</td><td>drawing</td></tr>
+<tr><th scope="row">Malachite</th><td>striking green, deep swirling patterns</td><td>photograph</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td>vivid blue, intense colour; royal palaces and tombs</td><td>photograph</td></tr>
+<tr><th scope="row">Coral</th><td>vibrant red or pink organic material, for accents</td><td>drawing</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-acid-drop" data-script="/monographs/agra-marble-inlay/figures/fig-acid-drop.js" data-facts="86eb5d5d 8118084d 25866e44 0d34bbc1 f0bcb561" aria-labelledby="fig-acid-drop-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-acid-drop-t">The acid test: a drop of dilute acid makes calcite and malachite fizz, while coarse dolomite stays still</h3>
+<p class="chart-dek"><span class="s" data-src="86eb5d5d">In dilute (5 per cent) hydrochloric acid coarse calcite fizzes, dolomite fizzes only when finely powdered, and aragonite and other carbonates fizz to different degrees.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key ad-ctl" hidden><button type="button" aria-pressed="false">Pause</button></div>
+<div class="ad">
+<svg viewBox="0 0 328 312" data-fit role="img" aria-labelledby="fig-acid-drop-st fig-acid-drop-sd"><title id="fig-acid-drop-st">A drop of dilute acid on five carbonate minerals</title><desc id="fig-acid-drop-sd">Five samples, each with a drop of dilute hydrochloric acid on it. Coarse calcite, the mineral of Makrana marble and most of coral: bubbles rise, it fizzes. Coarse dolomite: no bubbles. Dolomite finely powdered: bubbles rise. Aragonite, the mineral of nacre: bubbles drawn dashed, for it fizzes to different degrees. Malachite: bubbles rise, it fizzes in cold dilute acid.</desc>
+<text class="lab strong" x="164" y="14" text-anchor="middle">a drop of dilute (5 %) hydrochloric acid</text>
+<g>
+<circle class="bub" cx="51" cy="60" r="3"/><circle class="bub" cx="61" cy="50" r="2.5"/><circle class="bub" cx="53" cy="40" r="2"/><circle class="bub" cx="63" cy="32" r="2"/><circle class="bub" cx="47" cy="27" r="1.8"/>
+<path class="chip c-marble" d="M22 104L28 81L86 78L92 102Z"/>
+<path class="drop" d="M43 80C43 68 69 68 69 80Z"/>
+</g>
+<text class="lab strong" x="56" y="124" text-anchor="middle">calcite</text>
+<text class="lab" x="56" y="139" text-anchor="middle">coarse: fizzes</text>
+<text class="lab" x="56" y="154" text-anchor="middle">marble, coral</text>
+<g>
+<path class="chip c-plain" d="M130 104L136 81L194 78L200 102Z"/>
+<path class="drop" d="M151 80C151 68 177 68 177 80Z"/>
+</g>
+<text class="lab strong" x="162" y="124" text-anchor="middle">dolomite</text>
+<text class="lab" x="162" y="139" text-anchor="middle">coarse: no fizz</text>
+<g>
+<circle class="bub" cx="267" cy="66" r="3"/><circle class="bub" cx="278" cy="56" r="2.5"/><circle class="bub" cx="270" cy="45" r="2"/><circle class="bub" cx="280" cy="36" r="2"/>
+<path class="chip c-plain" d="M234 104Q272 72 310 104Z"/>
+<circle class="grain" cx="252" cy="99" r="1"/><circle class="grain" cx="262" cy="94" r="1"/><circle class="grain" cx="284" cy="95" r="1"/><circle class="grain" cx="294" cy="100" r="1"/><circle class="grain" cx="272" cy="100" r="1"/>
+<path class="drop" d="M261 89C261 77 283 77 283 89Z"/>
+</g>
+<text class="lab strong" x="270" y="124" text-anchor="middle">dolomite</text>
+<text class="lab" x="270" y="139" text-anchor="middle">powder: fizzes</text>
+<g>
+<circle class="bub var" cx="78" cy="214" r="3"/><circle class="bub var" cx="88" cy="200" r="2.2"/>
+<path class="chip c-mop" d="M48 254L54 231L112 228L118 252Z"/>
+<path class="drop" d="M69 230C69 218 95 218 95 230Z"/>
+</g>
+<text class="lab strong" x="82" y="274" text-anchor="middle">aragonite</text>
+<text class="lab" x="82" y="289" text-anchor="middle">to different degrees</text>
+<text class="lab" x="82" y="304" text-anchor="middle">nacre: mother of pearl</text>
+<g>
+<circle class="bub" cx="240" cy="210" r="3"/><circle class="bub" cx="251" cy="199" r="2.5"/><circle class="bub" cx="242" cy="188" r="2"/><circle class="bub" cx="253" cy="180" r="2"/><circle class="bub" cx="237" cy="176" r="1.8"/>
+<path class="chip c-mala" d="M211 254L217 231L275 228L281 252Z"/>
+<path class="drop" d="M232 230C232 218 258 218 258 230Z"/>
+</g>
+<text class="lab strong" x="246" y="274" text-anchor="middle">malachite</text>
+<text class="lab" x="246" y="289" text-anchor="middle">fizzes, in cold acid</text>
+<text class="lab" x="246" y="304" text-anchor="middle">an inlay stone</text>
+</svg>
+<div class="ad-key">
+<div><h4>Malachite</h4><p><span class="s" data-src="8118084d">Malachite fizzes in cold dilute hydrochloric acid, unlike most of the other secondary copper minerals it may be mistaken for.</span> <span class="s" data-src="25866e44">It is a blue-green basic copper carbonate, Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub>.</span></p></div>
+<div><h4>Coral</h4><p><span class="s" data-src="0d34bbc1">Gem coral is formed mainly of calcite or of conchiolin, a horny organic substance.</span></p></div>
+<div><h4>Mother of pearl</h4><p><span class="s" data-src="f0bcb561">Nacre, which molluscs secrete as shell or as pearl, is built of aragonite tablets bonded by a thin layer of organic conchiolin.</span></p></div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">The samples are drawn, and the bubbles say only whether a source reports fizzing, not how much gas or how fast. Makrana’s marble is the calcite of the first sample, and the dolomite beside it is the mineral of India’s other marbles; both are weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a>. The quartz stones, turquoise and lapis lazuli are not drawn: none of the sources here puts acid on them.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 samples</summary><div class="fig-scroll" role="region" aria-label="The acid test, as a table" tabindex="0"><table><caption>What a drop of dilute hydrochloric acid does, by source</caption><thead><tr><th scope="col">Sample</th><th scope="col">In dilute acid</th><th scope="col">In the inlay</th></tr></thead><tbody>
+<tr><th scope="row">Calcite, coarse</th><td>fizzes, without powdering</td><td>Makrana marble; most gem coral</td></tr>
+<tr><th scope="row">Dolomite, coarse</th><td>does not fizz</td><td>India’s dolomitic marbles</td></tr>
+<tr><th scope="row">Dolomite, finely powdered</th><td>fizzes</td><td></td></tr>
+<tr><th scope="row">Aragonite</th><td>fizzes to different degrees</td><td>the tablets of nacre, mother of pearl</td></tr>
+<tr><th scope="row">Malachite, Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub></th><td>fizzes in cold dilute acid</td><td>an inlay stone</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-stone-colour" data-facts="005f0aaa b6c7a83c bb89433b 88711597 7fef7a78 1489cb05 acfa0d37 3faab134 3a79e491 9c3df985 1245cc37 611abb58 117017f4 b54eee38 15f8939b c0d6027d" aria-labelledby="fig-stone-colour-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-stone-colour-t">Why each stone has its colour: sulphur in lapis, copper in turquoise and malachite, iron in cornelian and the red quartz stones</h3>
+<p class="chart-dek"><span class="s" data-src="b6c7a83c">The S<sub>3</sub><sup>−</sup> ion that colours lapis lazuli absorbs light most strongly at about 619 nm, measured in solution in an ionic liquid, and at about 650 nm by calculation.</span></p>
+</figcaption>
+<div class="fig-body">
+<p class="vh-note">Where the colourers of lapis lazuli and turquoise absorb light, on one ruler</p>
+<svg class="sc-ruler" viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-stone-colour-rt fig-stone-colour-rd"><title id="fig-stone-colour-rt">Where lapis lazuli’s sulphur and turquoise’s copper and iron absorb light, by wavelength</title><desc id="fig-stone-colour-rd">A wavelength ruler from 350 to 800 nanometres. Lapis lazuli: the S3 minus ion absorbs most strongly at about 619 nm as measured, drawn as a solid mark, and about 650 nm as calculated, drawn dashed. Turquoise: a weak band of Fe3+ at 370 nm in the ultraviolet, drawn dashed; a double peak of Fe3+ at 422 and 428 nm in the violet-blue; and copper’s Cu2+ band around 673 nm in the orange-red, which can stretch to 800 nm where it joins a weak band of Fe2+, drawn as a bracket from 673 to 800.</desc>
+<path class="chip c-lapis" d="M8 6h12v12H8z"/>
+<text class="lab strong" x="26" y="16">lapis lazuli, S₃⁻</text>
+<line class="mk" x1="198.6" y1="24" x2="198.6" y2="54"/>
+<line class="mk calc" x1="218.7" y1="24" x2="218.7" y2="54"/>
+<text class="lab" x="192" y="44" text-anchor="end">619, measured</text>
+<text class="lab" x="224" y="36">650,</text>
+<text class="lab" x="224" y="50">calculated</text>
+<path class="chip c-turq" d="M8 62h12v12H8z"/>
+<text class="lab strong" x="26" y="72">turquoise, Cu²⁺ and Fe³⁺</text>
+<line class="mk calc" x1="37" y1="80" x2="37" y2="112"/>
+<line class="mk" x1="70.7" y1="80" x2="70.7" y2="112"/>
+<line class="mk" x1="74.6" y1="80" x2="74.6" y2="112"/>
+<line class="mk" x1="233.6" y1="80" x2="233.6" y2="112"/>
+<path class="span" d="M233.6 104H316M316 98V110"/>
+<text class="lab" x="31" y="108" text-anchor="end">370</text>
+<text class="lab" x="82" y="94">Fe³⁺: 422 and 428</text>
+<text class="lab" x="228" y="110" text-anchor="end">Cu²⁺: around 673</text>
+<text class="lab" x="240" y="96">to 800</text>
+<path class="axis" d="M24 126H316"/>
+<path class="tick" d="M24 126V131M56.4 126V131M121.3 126V131M186.2 126V131M251.1 126V131M316 126V131"/>
+<text class="ax" x="24" y="145" text-anchor="start">350</text>
+<text class="ax" x="56.4" y="145" text-anchor="middle">400</text>
+<text class="ax" x="121.3" y="145" text-anchor="middle">500</text>
+<text class="ax" x="186.2" y="145" text-anchor="middle">600</text>
+<text class="ax" x="251.1" y="145" text-anchor="middle">700</text>
+<text class="ax" x="316" y="145" text-anchor="end">800 nm</text>
+</svg>
+<div class="sc-grid">
+<div class="sc-card">
+<p class="sc-h">Lapis lazuli: sulphur</p>
+<svg viewBox="0 0 160 110" data-fit role="img" aria-labelledby="fig-stone-colour-lt fig-stone-colour-ld"><title id="fig-stone-colour-lt">The S3 minus radical anion</title><desc id="fig-stone-colour-ld">Three sulphur atoms joined in a group carrying one negative charge, the ion that colours lapis lazuli. Beneath, the stone’s approximate formula, (Na,Ca)8(AlSiO4)6(S,SO4,Cl)1-2.</desc>
+<line class="bond" x1="44" y1="48" x2="116" y2="48"/>
+<circle class="atom-s" cx="44" cy="48" r="15"/><circle class="atom-s" cx="80" cy="48" r="15"/><circle class="atom-s" cx="116" cy="48" r="15"/>
+<text class="lab ml" x="44" y="52.5" text-anchor="middle">S</text><text class="lab ml" x="80" y="52.5" text-anchor="middle">S</text><text class="lab ml" x="116" y="52.5" text-anchor="middle">S</text>
+<path class="edge" d="M22 24V72M138 24V72M22 24H27M22 72H27M138 24H133M138 72H133"/>
+<text class="lab strong" x="144" y="26">−</text>
+<text class="lab" x="80" y="96" text-anchor="middle">(Na,Ca)₈(AlSiO₄)₆(S,SO₄,Cl)₁₋₂</text>
+</svg>
+<p><span class="s" data-src="bb89433b">A lapis lazuli from Afghanistan was a phlogopite-diopside-lazurite schist, about 42 per cent lazurite and 35 per cent diopside.</span></p>
+</div>
+<div class="sc-card">
+<p class="sc-h">Turquoise: copper, shifted by iron</p>
+<svg viewBox="0 0 200 110" data-fit role="img" aria-labelledby="fig-stone-colour-tt fig-stone-colour-td"><title id="fig-stone-colour-tt">A copper octahedron in turquoise</title><desc id="fig-stone-colour-td">A copper atom at the centre of an octahedron, its six corners drawn as open points. The copper octahedra make turquoise blue; how much iron it holds moves its colour from blue towards yellow.</desc>
+<path class="edge" d="M60 10L20 54L60 100L100 54ZM20 54L46 70L100 54L74 38ZM60 10L46 70L60 100L74 38Z"/>
+<line class="bond" x1="60" y1="54" x2="60" y2="14"/><line class="bond" x1="60" y1="54" x2="60" y2="96"/><line class="bond" x1="60" y1="54" x2="24" y2="54"/><line class="bond" x1="60" y1="54" x2="96" y2="54"/>
+<circle class="atom-cu" cx="60" cy="54" r="13"/>
+<text class="lab ml" x="60" y="58.5" text-anchor="middle">Cu</text>
+<circle class="vtx" cx="60" cy="10" r="3.5"/><circle class="vtx" cx="60" cy="100" r="3.5"/><circle class="vtx" cx="20" cy="54" r="3.5"/><circle class="vtx" cx="100" cy="54" r="3.5"/><circle class="vtx" cx="46" cy="70" r="3.5"/><circle class="vtx" cx="74" cy="38" r="3.5"/>
+<text class="lab" x="112" y="34">copper:</text>
+<text class="lab" x="112" y="48">blue</text>
+<text class="lab" x="112" y="80">more iron:</text>
+<text class="lab" x="112" y="94">to yellow</text>
+</svg>
+<p><span class="s" data-src="7fef7a78">In copper-rich turquoise an absorption band near 673 nm, in the orange-red, comes from a d–d transition of Cu<sup>2+</sup>, and it can reach 800 nm where it joins a weak band from Fe<sup>2+</sup>.</span> <span class="s" data-src="1489cb05">A double peak at 422 and 428 nm, in the violet-blue, comes from Fe<sup>3+</sup>, with a weak Fe<sup>3+</sup> band at 370 nm in the ultraviolet.</span></p><p><span class="s" data-src="acfa0d37">Turquoise, a hydrated copper aluminium phosphate, belongs to a mineral group of general formula A<sub>0–1</sub>B<sub>6</sub>(PO<sub>4</sub>)<sub>4</sub>(OH)<sub>8</sub>·4H<sub>2</sub>O, with Cu<sup>2+</sup> or Fe<sup>2+</sup> mostly at A and Al<sup>3+</sup> and Fe<sup>3+</sup> at B.</span> <span class="s" data-src="3faab134">Its adsorbed water, usually under 2 per cent, rises and falls with the humidity around it, and generally bears on its colour.</span></p>
+</div>
+<div class="sc-card">
+<p class="sc-h">Malachite: copper round carbonate</p>
+<svg viewBox="0 0 160 120" data-fit role="img" aria-labelledby="fig-stone-colour-mt fig-stone-colour-md"><title id="fig-stone-colour-mt">A carbonate group among three copper octahedra in malachite</title><desc id="fig-stone-colour-md">A triangular carbonate group, a carbon atom with three oxygens, at the centre. Around it three octahedra, each with a copper atom at its heart, drawn as diamonds, one beyond each oxygen. In the crystal the octahedra share edges and form chains.</desc>
+<path class="oct" d="M80 4L98 22L80 40L62 22Z"/><path class="oct" d="M40 70L58 88L40 106L22 88Z"/><path class="oct" d="M120 70L138 88L120 106L102 88Z"/>
+<line class="bond" x1="80" y1="66" x2="80" y2="40"/><line class="bond" x1="80" y1="66" x2="58" y2="78"/><line class="bond" x1="80" y1="66" x2="102" y2="78"/>
+<circle class="atom-cu" cx="80" cy="22" r="9"/><circle class="atom-cu" cx="40" cy="88" r="9"/><circle class="atom-cu" cx="120" cy="88" r="9"/>
+<circle class="atom-o" cx="80" cy="46" r="8"/><circle class="atom-o" cx="62" cy="76" r="8"/><circle class="atom-o" cx="98" cy="76" r="8"/>
+<circle class="atom-c" cx="80" cy="66" r="8"/>
+<text class="lab ml" x="80" y="70.5" text-anchor="middle">C</text>
+<text class="lab ml" x="80" y="50.5" text-anchor="middle">O</text><text class="lab ml" x="62" y="80.5" text-anchor="middle">O</text><text class="lab ml" x="98" y="80.5" text-anchor="middle">O</text>
+<text class="lab" x="104" y="20">Cu(O,OH)₆</text>
+</svg>
+<p><span class="s" data-src="3a79e491">In malachite’s structure each triangular carbonate group is ringed by three Cu(O,OH)<sub>6</sub> octahedra, which share edges and form chains.</span> <span class="s" data-src="9c3df985">Coarse crystals are rare: malachite is usually fine-grained and massive, often banded, and often grown together with other secondary copper minerals.</span></p>
+</div>
+<div class="sc-card">
+<p class="sc-h">Bloodstone and red jasper: hematite in quartz</p>
+<svg viewBox="0 0 160 112" data-fit role="img" aria-labelledby="fig-stone-colour-qt fig-stone-colour-qd"><title id="fig-stone-colour-qt">Two quartz stones by their minerals</title><desc id="fig-stone-colour-qd">Two strips, each a hundred parts. A heliotrope, or bloodstone, from India: 98 parts chalcedony and 2 parts hematite. A red jasper from South Africa: 99 parts quartz, its hematite and andradite among the rest.</desc>
+<text class="lab strong" x="4" y="14">bloodstone, India</text>
+<rect class="strip-a" x="4" y="22" width="148" height="16"/><rect class="strip-b" x="149" y="22" width="3" height="16"/>
+<text class="lab" x="4" y="54">chalcedony 98</text>
+<text class="lab" x="156" y="54" text-anchor="end">hematite 2</text>
+<text class="lab strong" x="4" y="74">red jasper, South Africa</text>
+<rect class="strip-a" x="4" y="82" width="146.5" height="16"/>
+<text class="lab" x="4" y="110">quartz 99</text>
+</svg>
+<p><span class="s" data-src="15f8939b">A heliotrope, or bloodstone, from India was green chalcedony with red spots, 98 per cent chalcedony and 2 per cent hematite.</span> <span class="s" data-src="c0d6027d">A red jasper from South Africa was a quartzite bearing andradite and hematite, 99 per cent quartz.</span></p>
+</div>
+<div class="sc-card span2">
+<p class="sc-h">Cornelian: iron, reddened by heat</p>
+<div class="sc-wide">
+<div>
+<svg viewBox="0 0 220 104" data-fit role="img" aria-labelledby="fig-stone-colour-ct fig-stone-colour-cd"><title id="fig-stone-colour-ct">Agate before and after heating</title><desc id="fig-stone-colour-cd">On the left an unheated, iron-rich agate, greyish yellow to light brown, drawn in outline. An arrow marked heated leads to the right, to cornelian, deep red-orange, where ferric iron fills the pores and channels.</desc>
+<path class="chip c-plain" d="M8 52C8 30 26 22 44 22C64 22 78 34 78 52C78 72 62 80 44 80C24 80 8 72 8 52Z"/>
+<path class="arrow" d="M90 52H128M122 46L128 52L122 58"/>
+<text class="lab" x="109" y="40" text-anchor="middle">heated</text>
+<path class="chip c-carn" d="M140 52C140 30 158 22 176 22C196 22 210 34 210 52C210 72 194 80 176 80C156 80 140 72 140 52Z"/>
+<text class="lab" x="43" y="98" text-anchor="middle">unheated</text>
+<text class="lab" x="216" y="98" text-anchor="end">cornelian, Fe³⁺</text>
+</svg>
+<p><span class="s" data-src="611abb58">Unheated iron-rich agates look greyish yellow to light brown, and the best cornelian, largely free of fractures, is almost always made by people through repeated, carefully controlled heating, as documented at Khambhat in Gujarat.</span> <span class="s" data-src="117017f4">In one study a heated flake was semi-translucent and the deep red-orange typical of heated carnelian, while a dull yellow-grey flake was probably unheated.</span> <span class="s" data-src="b54eee38">Carnelian beads from the Pamir Plateau were 98 per cent silicon and oxygen by weight, the make-up of alpha-quartz, with sodium, potassium, calcium and iron besides.</span></p>
+</div>
+<figure class="plate" id="fig-stone-colour-amulet">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-amulet-north-india-960.jpg 736w" sizes="(min-width: 1200px) 220px, (min-width: 640px) 30vw, 60vw" width="736" height="1308" alt="A polished red-orange carnelian amulet, carved with lines of script." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A carnelian amulet inscribed with the Throne Verse, Northern India, 1650 to 1750.</p><p class="credit" data-credit="carnelian-amulet-north-india"></p></figcaption>
+</figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Only lapis lazuli and turquoise have measured absorptions here, so only they sit on the ruler; the dashed marks are lapis’s calculated peak and turquoise’s weak band. The molecules are drawn flat and not to scale. The lapis, bloodstone and jasper were samples in laboratory studies, not stones from Agra’s benches.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 stones</summary><div class="fig-scroll" role="region" aria-label="What colours each stone, as a table" tabindex="0"><table><caption>What colours each stone, by source</caption><thead><tr><th scope="col">Stone</th><th scope="col">What gives the colour</th><th scope="col">Measured absorption</th><th scope="col">What it is made of</th></tr></thead><tbody>
+<tr><th scope="row">Lapis lazuli</th><td>sulphur, as the S<sub>3</sub><sup>−</sup> radical anion</td><td>about 619 nm measured; about 650 nm calculated</td><td>(Na,Ca)<sub>8</sub>(AlSiO<sub>4</sub>)<sub>6</sub>(S,SO<sub>4</sub>,Cl)<sub>1–2</sub>, approximately; one Afghan sample 42 % lazurite, 35 % diopside</td></tr>
+<tr><th scope="row">Turquoise</th><td>copper octahedra; iron shifts blue to yellow; adsorbed water, under 2 %, bears on it</td><td>around 673 nm, Cu<sup>2+</sup>, reaching 800 nm with Fe<sup>2+</sup>; 422 and 428 nm, Fe<sup>3+</sup>; 370 nm, Fe<sup>3+</sup>, weak</td><td>a hydrated copper aluminium phosphate, group formula A<sub>0–1</sub>B<sub>6</sub>(PO<sub>4</sub>)<sub>4</sub>(OH)<sub>8</sub>·4H<sub>2</sub>O</td></tr>
+<tr><th scope="row">Malachite</th><td>copper, in Cu(O,OH)<sub>6</sub> octahedra round carbonate groups</td><td></td><td>Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub>, a basic copper carbonate</td></tr>
+<tr><th scope="row">Cornelian</th><td>ferric iron in the pores and channels of agate, formed by heating</td><td></td><td>agate; Pamir beads 98 % silicon and oxygen, alpha-quartz</td></tr>
+<tr><th scope="row">Bloodstone; red jasper</th><td>hematite</td><td></td><td>98 % chalcedony, 2 % hematite; 99 % quartz</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-nacre" data-facts="f0bcb561 19b09fde c6936a28 578d5bb8" aria-labelledby="fig-nacre-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-nacre-t">Mother of pearl: colour without a pigment, from light that returns in step between thin layers</h3>
+<p class="chart-dek"><span class="s" data-src="c6936a28">In nacre, red light at 622.25 nm and blue at 414.83 nm add together to give magenta, and as the angle of incidence grows the colour turns orange, then yellow, then green.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="nc">
+<div class="nc-pics">
+<figure class="plate" id="fig-nacre-cabochons">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/mother-of-pearl-cabochons-500.jpg" srcset="/monographs/agra-marble-inlay/img/mother-of-pearl-cabochons-500.jpg 500w, /monographs/agra-marble-inlay/img/mother-of-pearl-cabochons-960.jpg 960w" sizes="(min-width: 1200px) 360px, (min-width: 640px) 45vw, 45vw" width="960" height="789" alt="Two polished mother-of-pearl cabochons, their surfaces shimmering in pinks, greens and silver." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Two mother-of-pearl cabochons cut from freshwater mussel shell.</p><p class="credit" data-credit="mother-of-pearl-cabochons"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-nacre-dish">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-dish-mother-of-pearl-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-dish-mother-of-pearl-500.jpg 500w, /monographs/agra-marble-inlay/img/va-dish-mother-of-pearl-768.jpg 768w" sizes="(min-width: 1200px) 360px, (min-width: 640px) 45vw, 45vw" width="768" height="576" alt="An oval white marble dish with a scalloped edge, a running floral design inlaid in mother of pearl and green marble." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A white marble dish inlaid with mother of pearl and green marble, 19th century; its record names no place.</p><p class="credit" data-credit="va-dish-mother-of-pearl"></p></figcaption>
+</figure>
+</div>
+<div>
+<p class="nc-h">Nacre in section, drawn to scale</p>
+<svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-nacre-bt fig-nacre-bd"><title id="fig-nacre-bt">Nacre’s brick-and-mortar structure, to scale</title><desc id="fig-nacre-bd">Seven rows of aragonite tablets laid like bricks, each tablet about 0.5 micrometres thick and 10 micrometres wide, the rows offset. Between them runs organic conchiolin about 25 nanometres thick, drawn at the same scale as a hairline. A scale bar marks one micrometre.</desc>
+<rect class="mortar" x="0" y="24" width="328" height="95.6"/>
+<rect class="tab" x="-39.00" y="24.00" width="260" height="13"/><rect class="tab" x="221.65" y="24.00" width="260" height="13"/><rect class="tab" x="482.30" y="24.00" width="260" height="13"/><rect class="tab" x="-130.00" y="37.65" width="260" height="13"/><rect class="tab" x="130.65" y="37.65" width="260" height="13"/><rect class="tab" x="391.30" y="37.65" width="260" height="13"/><rect class="tab" x="-39.00" y="51.30" width="260" height="13"/><rect class="tab" x="221.65" y="51.30" width="260" height="13"/><rect class="tab" x="482.30" y="51.30" width="260" height="13"/><rect class="tab" x="-130.00" y="64.95" width="260" height="13"/><rect class="tab" x="130.65" y="64.95" width="260" height="13"/><rect class="tab" x="391.30" y="64.95" width="260" height="13"/><rect class="tab" x="-39.00" y="78.60" width="260" height="13"/><rect class="tab" x="221.65" y="78.60" width="260" height="13"/><rect class="tab" x="482.30" y="78.60" width="260" height="13"/><rect class="tab" x="-130.00" y="92.25" width="260" height="13"/><rect class="tab" x="130.65" y="92.25" width="260" height="13"/><rect class="tab" x="391.30" y="92.25" width="260" height="13"/><rect class="tab" x="-39.00" y="105.90" width="260" height="13"/><rect class="tab" x="221.65" y="105.90" width="260" height="13"/><rect class="tab" x="482.30" y="105.90" width="260" height="13"/>
+<path class="lead" d="M220 36V19"/>
+<text class="lab" x="320" y="14" text-anchor="end">a tablet, about 0.5 μm thick</text>
+<path class="lead" d="M60 50.5H44V140"/>
+<text class="lab" x="8" y="152">conchiolin, about 25 nm</text>
+<path class="scale" d="M240 136H266"/>
+<text class="lab" x="272" y="140">1 μm</text>
+</svg>
+<p class="nc-h">Two reflections, one path longer</p>
+<svg viewBox="0 0 328 176" data-fit role="img" aria-labelledby="fig-nacre-rt fig-nacre-rd"><title id="fig-nacre-rt">Light reflected from two layers of nacre</title><desc id="fig-nacre-rd">A ray of light strikes the top of an aragonite layer 350 nanometres thick. Part reflects at once. Part passes down through the aragonite and a conchiolin layer 25 nanometres thick and reflects from the next boundary, leaving parallel to the first ray. The second ray’s optical path is longer by 1244.5 nanometres. Not to scale.</desc>
+<rect class="lay-a" x="8" y="70" width="312" height="50"/>
+<rect class="lay-c" x="8" y="120" width="312" height="5"/>
+<rect class="lay-a" x="8" y="125" width="312" height="40"/>
+<path class="ray" d="M40 14L100 70L160 14"/>
+<path class="ray two" d="M100 70L140 125L180 70L236 18"/>
+<text class="lab strong" x="166" y="20">1</text>
+<text class="lab strong" x="242" y="22">2</text>
+<text class="lab" x="16" y="98">aragonite, 350 nm</text>
+<text class="lab" x="200" y="98">path difference</text>
+<text class="lab strong" x="200" y="113">1244.5 nm</text>
+<path class="lead" d="M70 138V124"/>
+<text class="lab" x="16" y="152">conchiolin, 25 nm</text>
+</svg>
+<p class="nc-h">The waves that fit that difference</p>
+<svg viewBox="0 0 328 134" data-fit role="img" aria-labelledby="fig-nacre-wt fig-nacre-wd"><title id="fig-nacre-wt">Red and blue light that stay in step over 1244.5 nanometres</title><desc id="fig-nacre-wd">A bar 1244.5 nanometres long, drawn to a scale. Beneath it, red light of 622.25 nanometres fits exactly two waves along the bar, and blue light of 414.83 nanometres fits three, so both leave in step; red and blue together give magenta.</desc>
+<path class="bar" d="M20 20H308M20 14V26M308 14V26"/>
+<text class="lab" x="164" y="40" text-anchor="middle">1244.5 nm</text>
+<path class="wave" d="M20 62L21.5 61.3L23 60.6L24.5 59.9L26 59.2L27.5 58.5L29 57.8L30.5 57.1L32 56.5L33.5 55.9L35 55.3L36.5 54.7L38 54.2L39.5 53.7L41 53.3L42.5 52.9L44 52.5L45.5 52.1L47 51.8L48.5 51.6L50 51.4L51.5 51.2L53 51.1L54.5 51L56 51L57.5 51L59 51.1L60.5 51.2L62 51.4L63.5 51.6L65 51.8L66.5 52.1L68 52.5L69.5 52.9L71 53.3L72.5 53.7L74 54.2L75.5 54.7L77 55.3L78.5 55.9L80 56.5L81.5 57.1L83 57.8L84.5 58.5L86 59.2L87.5 59.9L89 60.6L90.5 61.3L92 62L93.5 62.7L95 63.4L96.5 64.1L98 64.8L99.5 65.5L101 66.2L102.5 66.9L104 67.5L105.5 68.1L107 68.7L108.5 69.3L110 69.8L111.5 70.3L113 70.7L114.5 71.1L116 71.5L117.5 71.9L119 72.2L120.5 72.4L122 72.6L123.5 72.8L125 72.9L126.5 73L128 73L129.5 73L131 72.9L132.5 72.8L134 72.6L135.5 72.4L137 72.2L138.5 71.9L140 71.5L141.5 71.1L143 70.7L144.5 70.3L146 69.8L147.5 69.3L149 68.7L150.5 68.1L152 67.5L153.5 66.9L155 66.2L156.5 65.5L158 64.8L159.5 64.1L161 63.4L162.5 62.7L164 62L165.5 61.3L167 60.6L168.5 59.9L170 59.2L171.5 58.5L173 57.8L174.5 57.1L176 56.5L177.5 55.9L179 55.3L180.5 54.7L182 54.2L183.5 53.7L185 53.3L186.5 52.9L188 52.5L189.5 52.1L191 51.8L192.5 51.6L194 51.4L195.5 51.2L197 51.1L198.5 51L200 51L201.5 51L203 51.1L204.5 51.2L206 51.4L207.5 51.6L209 51.8L210.5 52.1L212 52.5L213.5 52.9L215 53.3L216.5 53.7L218 54.2L219.5 54.7L221 55.3L222.5 55.9L224 56.5L225.5 57.1L227 57.8L228.5 58.5L230 59.2L231.5 59.9L233 60.6L234.5 61.3L236 62L237.5 62.7L239 63.4L240.5 64.1L242 64.8L243.5 65.5L245 66.2L246.5 66.9L248 67.5L249.5 68.1L251 68.7L252.5 69.3L254 69.8L255.5 70.3L257 70.7L258.5 71.1L260 71.5L261.5 71.9L263 72.2L264.5 72.4L266 72.6L267.5 72.8L269 72.9L270.5 73L272 73L273.5 73L275 72.9L276.5 72.8L278 72.6L279.5 72.4L281 72.2L282.5 71.9L284 71.5L285.5 71.1L287 70.7L288.5 70.3L290 69.8L291.5 69.3L293 68.7L294.5 68.1L296 67.5L297.5 66.9L299 66.2L300.5 65.5L302 64.8L303.5 64.1L305 63.4L306.5 62.7L308 62"/>
+<path class="wave b" d="M20 104L21 103.3L22 102.6L23 101.9L24 101.2L25 100.5L26 99.8L27 99.1L28 98.5L29 97.9L30 97.3L31 96.7L32 96.2L33 95.7L34 95.3L35 94.9L36 94.5L37 94.1L38 93.8L39 93.6L40 93.4L41 93.2L42 93.1L43 93L44 93L45 93L46 93.1L47 93.2L48 93.4L49 93.6L50 93.8L51 94.1L52 94.5L53 94.9L54 95.3L55 95.7L56 96.2L57 96.7L58 97.3L59 97.9L60 98.5L61 99.1L62 99.8L63 100.5L64 101.2L65 101.9L66 102.6L67 103.3L68 104L69 104.7L70 105.4L71 106.1L72 106.8L73 107.5L74 108.2L75 108.9L76 109.5L77 110.1L78 110.7L79 111.3L80 111.8L81 112.3L82 112.7L83 113.1L84 113.5L85 113.9L86 114.2L87 114.4L88 114.6L89 114.8L90 114.9L91 115L92 115L93 115L94 114.9L95 114.8L96 114.6L97 114.4L98 114.2L99 113.9L100 113.5L101 113.1L102 112.7L103 112.3L104 111.8L105 111.3L106 110.7L107 110.1L108 109.5L109 108.9L110 108.2L111 107.5L112 106.8L113 106.1L114 105.4L115 104.7L116 104L117 103.3L118 102.6L119 101.9L120 101.2L121 100.5L122 99.8L123 99.1L124 98.5L125 97.9L126 97.3L127 96.7L128 96.2L129 95.7L130 95.3L131 94.9L132 94.5L133 94.1L134 93.8L135 93.6L136 93.4L137 93.2L138 93.1L139 93L140 93L141 93L142 93.1L143 93.2L144 93.4L145 93.6L146 93.8L147 94.1L148 94.5L149 94.9L150 95.3L151 95.7L152 96.2L153 96.7L154 97.3L155 97.9L156 98.5L157 99.1L158 99.8L159 100.5L160 101.2L161 101.9L162 102.6L163 103.3L164 104L165 104.7L166 105.4L167 106.1L168 106.8L169 107.5L170 108.2L171 108.9L172 109.5L173 110.1L174 110.7L175 111.3L176 111.8L177 112.3L178 112.7L179 113.1L180 113.5L181 113.9L182 114.2L183 114.4L184 114.6L185 114.8L186 114.9L187 115L188 115L189 115L190 114.9L191 114.8L192 114.6L193 114.4L194 114.2L195 113.9L196 113.5L197 113.1L198 112.7L199 112.3L200 111.8L201 111.3L202 110.7L203 110.1L204 109.5L205 108.9L206 108.2L207 107.5L208 106.8L209 106.1L210 105.4L211 104.7L212 104L213 103.3L214 102.6L215 101.9L216 101.2L217 100.5L218 99.8L219 99.1L220 98.5L221 97.9L222 97.3L223 96.7L224 96.2L225 95.7L226 95.3L227 94.9L228 94.5L229 94.1L230 93.8L231 93.6L232 93.4L233 93.2L234 93.1L235 93L236 93L237 93L238 93.1L239 93.2L240 93.4L241 93.6L242 93.8L243 94.1L244 94.5L245 94.9L246 95.3L247 95.7L248 96.2L249 96.7L250 97.3L251 97.9L252 98.5L253 99.1L254 99.8L255 100.5L256 101.2L257 101.9L258 102.6L259 103.3L260 104L261 104.7L262 105.4L263 106.1L264 106.8L265 107.5L266 108.2L267 108.9L268 109.5L269 110.1L270 110.7L271 111.3L272 111.8L273 112.3L274 112.7L275 113.1L276 113.5L277 113.9L278 114.2L279 114.4L280 114.6L281 114.8L282 114.9L283 115L284 115L285 115L286 114.9L287 114.8L288 114.6L289 114.4L290 114.2L291 113.9L292 113.5L293 113.1L294 112.7L295 112.3L296 111.8L297 111.3L298 110.7L299 110.1L300 109.5L301 108.9L302 108.2L303 107.5L304 106.8L305 106.1L306 105.4L307 104.7L308 104"/>
+<text class="lab" x="20" y="84">red, 622.25 nm: 2 × 622.25 = 1244.5</text>
+<text class="lab" x="20" y="128">blue, 414.83 nm: 3 × 414.83 ≈ 1244.5</text>
+</svg>
+<p class="nc-h">As the angle of incidence grows</p>
+<ol class="turns" aria-label="The colour as the angle of incidence grows"><li>magenta</li><li class="arr" aria-hidden="true">→</li><li>orange</li><li class="arr" aria-hidden="true">→</li><li>yellow</li><li class="arr" aria-hidden="true">→</li><li>green</li></ol>
+<div class="nc-txt">
+<p><span class="s" data-src="19b09fde">Light waves stay in step when their optical path difference is a whole number of wavelengths, and with layers of 350 nm of aragonite and 25 nm of conchiolin that difference in nacre is 1244.5 nm.</span></p>
+<p><span class="s" data-src="578d5bb8">In a Tahitian pearl cut open for study, the interference colour patterns pointed to aragonite layers 300 to 325 nm thick.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The section is drawn to scale from the tablets’ stated sizes; the two-ray drawing is not to scale. The multiplications on the wave ruler are arithmetic on the source’s own numbers. The colours are named in words, not painted: the page holds no cited colour for them.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 7 values</summary><div class="fig-scroll" role="region" aria-label="The nacre values, as a table" tabindex="0"><table><caption>The sizes and wavelengths of nacre’s colour</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Aragonite tablet, thickness</th><td>about 0.5 μm</td></tr>
+<tr><th scope="row">Aragonite tablet, width</th><td>about 10 μm</td></tr>
+<tr><th scope="row">Conchiolin between tablets</th><td>about 25 nm</td></tr>
+<tr><th scope="row">Layers in the worked example</th><td>350 nm aragonite, 25 nm conchiolin</td></tr>
+<tr><th scope="row">Optical path difference</th><td>1244.5 nm</td></tr>
+<tr><th scope="row">Red and blue that add to magenta</th><td>622.25 nm and 414.83 nm</td></tr>
+<tr><th scope="row">Aragonite layers in a Tahitian pearl</th><td>300 to 325 nm</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="53f449b6">Agra’s stone handicrafts, the GI says, are made from soapstones such as selam, from alabaster, gorara and palewa, and from Makrana marble.</span> <span class="s" data-src="a493fc67">The base marbles of its inlay include Indian white marble, black marble and Indian green marble, called Boroda green, from Rajasthan and Agra.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-beds" data-facts="08175e7e d1a52953 eaf666c2 8d059e27 6993e008 1f3b3257 e0dd505a 62b935b3 824397e9 395db19a" aria-labelledby="fig-beds-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-beds-t">Five beds, as the GI judges them: soft or hard, cold or hot, harmless or harmful to the artisan</h3>
+<p class="chart-dek"><span class="s" data-src="1f3b3257">The GI says selam is made into Taj replicas, small boxes and small statues, alabaster into lamp shades, containers and egg-shaped ornaments, and palawa into agarbatti stands and elephants.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg class="bd-tiers" viewBox="0 0 328 250" data-fit role="img" aria-labelledby="fig-beds-st fig-beds-sd"><title id="fig-beds-st">The five beds on three steps of the GI’s own words for their hardness</title><desc id="fig-beds-sd">Three steps. On the top step, which the GI calls hard: palawa, black, with harmful dust, and Makrana marble, white, hard and durable. On the middle step, harder than selam and alabaster: gorara, mottled, hot and harmful. On the bottom step, soft: selam, white, cold and not harmful, and alabaster, white, hot and harmful. The GI does not say whether palawa or Makrana marble is the harder.</desc>
+<text class="lab strong" x="8" y="16">called hard</text>
+<rect class="slab" x="8" y="26" width="150" height="16" rx="2"/>
+<rect class="slab c-marble" x="170" y="26" width="150" height="16" rx="2"/>
+<path class="floor" d="M4 43H324"/>
+<text class="lab strong" x="8" y="60">palawa</text>
+<text class="lab q" x="8" y="75">harmful dust</text>
+<text class="lab strong" x="170" y="60">Makrana marble</text>
+<text class="lab q" x="170" y="75">hard, durable</text>
+<text class="lab strong" x="8" y="102">harder than selam and alabaster</text>
+<rect class="slab" x="8" y="112" width="150" height="16" rx="2"/>
+<path class="floor" d="M4 129H164"/>
+<text class="lab strong" x="8" y="146">gorara</text>
+<text class="lab q" x="8" y="161">mottled; hot, harmful</text>
+<text class="lab strong" x="8" y="188">soft</text>
+<rect class="slab" x="8" y="198" width="150" height="16" rx="2"/>
+<rect class="slab" x="170" y="198" width="150" height="16" rx="2"/>
+<path class="floor" d="M4 215H324"/>
+<text class="lab strong" x="8" y="232">selam</text>
+<text class="lab q" x="8" y="247">cold, not harmful</text>
+<text class="lab strong" x="170" y="232">alabaster</text>
+<text class="lab q" x="170" y="247">hot, harmful</text>
+</svg>
+<div class="bd-cards">
+<div class="bd-card"><h4>Selam</h4><p class="gi-w">a soapstone, in the GI’s list</p><p><span class="s" data-src="d1a52953">The GI calls selam white, soft, cold and not harmful to the artisan, and its softness keeps the pieces made of it to 10 or 12 inches.</span></p><p><span class="s" data-src="62b935b3">Soapstone, in the Indian Bureau of Mines’ words, is a massive talcose rock of variable talc, usually 50 per cent, soft and soapy; talc itself is a hydrous magnesium silicate.</span> <span class="s" data-src="824397e9">Its high melting point, 1,630 °C, fits soapstone for refractories and fireplaces, and it is also useful in sculpture.</span></p></div>
+<div class="bd-card"><h4>Alabaster</h4><p class="gi-w">“Italian marble”, the GI calls it</p><p><span class="s" data-src="eaf666c2">Alabaster is popular for its whiteness, softness and smoothness, but the GI calls it hot and harmful to the artisans’ health.</span> <span class="s" data-src="e0dd505a">The GI describes it as a gypsum-type stone, white and transparent.</span></p></div>
+<div class="bd-card"><h4>Gorara, or gorahari</h4><p class="gi-w">mottled</p><p><span class="s" data-src="8d059e27">Gorara is soft, yet harder than selam and alabaster, and polished it shows shades from grey to bright pink and from green to black, but the GI calls it harmful to the artisan.</span></p></div>
+<div class="bd-card"><h4>Palawa</h4><p class="gi-w">a black stone</p><p><span class="s" data-src="6993e008">The GI calls palawa, a black stone, hard beside the other soapstones, and says it gives off a heavy and harmful dust.</span></p></div>
+<div class="bd-card"><h4>Black marble</h4><p class="gi-w">one of the GI’s base marbles</p><p><span class="s" data-src="395db19a">The Indian Bureau of Mines classes the black marble of Bhainslana, Katra and Sirohi as limestone, which is not metamorphosed, is softer, and needs frequent polishing.</span></p></div>
+<div class="bd-card"><h4>Makrana marble</h4><p class="gi-w">calcite, weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a></p><p><span class="s" data-src="08175e7e">White marble quarried at Makrana served the Mughals as a royal stone, and the GI calls it hard, durable and white.</span></p></div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The steps are the GI’s comparisons, not measurements: it calls gorara harder than selam and alabaster, and palawa hard beside the other soapstones, but sets no scale. “Hot” and “cold” are the GI’s words, not temperatures. The slabs are drawn, not photographed.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 beds</summary><div class="fig-scroll" role="region" aria-label="The beds, as a table" tabindex="0"><table><caption>The beds of Agra’s stone handicrafts, in the GI’s words</caption><thead><tr><th scope="col">Bed</th><th scope="col">Hardness, in words</th><th scope="col">Colour</th><th scope="col">For the artisan</th><th scope="col">Made into</th></tr></thead><tbody>
+<tr><th scope="row">Selam</th><td>soft</td><td>white</td><td>cold, not harmful</td><td>Taj replicas, small boxes, small statues; up to 10 to 12 inches</td></tr>
+<tr><th scope="row">Alabaster</th><td>soft</td><td>white, transparent</td><td>hot, harmful</td><td>lamp shades, containers, egg-shaped ornaments</td></tr>
+<tr><th scope="row">Gorara</th><td>soft, harder than selam and alabaster</td><td>grey to bright pink, green to black when polished</td><td>harmful</td><td></td></tr>
+<tr><th scope="row">Palawa</th><td>hard beside the other soapstones</td><td>black</td><td>heavy, harmful dust</td><td>agarbatti stands, elephants</td></tr>
+<tr><th scope="row">Makrana marble</th><td>hard, durable</td><td>white</td><td></td><td>the inlay’s base</td></tr>
+<tr><th scope="row">Black marble</th><td></td><td>black</td><td></td><td>a base marble</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="a08964cc">Writing of the gem materials the Mughal artisans used, Gems &amp; Gemology says lapis lazuli was mined in Afghanistan, turquoise came from Persia, and rubies, sapphire and rock crystal were shipped in from Ceylon and Pegu.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-stone-roads" data-facts="a08964cc aeada6a9 b9736c19 31d4a710 2d5f5138 a09b9c9e ae306cb8 addca5e3 8b09b080 2b259cc4" aria-labelledby="fig-stone-roads-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-stone-roads-t">Where the stones came from, by three accounts: lapis from Afghanistan, turquoise from Persia, jade from Chinese Turkestan, and agates from India’s own rivers and traps</h3>
+<p class="chart-dek"><span class="s" data-src="b9736c19">On a panel probably made in Agra about 1640, the V&amp;A says, Makrana marble was inlaid with nephrite jade from Kashgar and Khotan, lapis lazuli from Afghanistan, and carnelian, heliotrope and agate from the Indian subcontinent.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="sr">
+<svg viewBox="0 0 328 340.2" data-fit role="img" aria-labelledby="fig-stone-roads-st fig-stone-roads-sd"><title id="fig-stone-roads-st">The sources of the Mughal era’s gem materials, with lines to Agra</title><desc id="fig-stone-roads-sd">A map of South Asia with India in the outline of the Survey of India, Agra marked as the place. Lines run to Agra from Afghanistan, outlined, for lapis lazuli; from Persia, beyond the frame to the west, for turquoise; from Khotan in Chinese Turkestan, near the top edge, and from Kashgar, beyond the frame to the north, for nephrite jade; from Ceylon, outlined, and from Pegu, to the east, for rubies, sapphire and rock crystal. India itself gave agates from the Deccan Traps and rock crystal, and carnelian, heliotrope and agate. Cambay, on the Gulf of Khambhat, is marked with a square as the place Voysey names for the great manufacture of agates and carnelians, with no line, since no source says the Taj’s stones went from there to Agra.</desc>
+<rect class="sea" x="0" y="0" width="328" height="340.2"/><path class="land-f src" d="M84.2 10.7L82.4 10.7L81.0 10.8L79.3 11.2L77.6 11.1L75.9 11.5L74.2 12.1L72.3 12.5L71.4 13.6L70.0 14.3L68.6 14.8L67.2 15.0L66.6 16.4L65.0 17.4L63.3 18.5L63.6 20.1L64.7 21.0L65.7 22.1L65.8 23.7L66.8 25.1L66.3 26.8L67.3 28.1L66.3 29.2L65.6 30.9L63.9 31.6L63.1 32.9L61.9 33.7L61.0 34.9L61.3 36.4L62.1 38.0L61.7 39.6L60.7 40.7L59.1 41.2L56.5 41.3L54.6 41.2L51.5 40.2L50.2 41.0L50.8 42.7L52.1 43.6L53.1 44.8L53.2 46.2L54.4 47.5L52.6 49.1L51.4 49.8L49.9 50.2L48.4 50.3L46.7 50.5L46.5 52.3L45.4 53.5L45.7 55.0L44.5 56.0L44.0 57.6L44.3 59.1L44.4 61.2L43.9 62.8L42.8 64.3L41.8 65.2L40.2 65.7L38.8 64.5L37.5 63.5L36.1 63.8L34.5 64.0L32.9 64.2L31.6 65.4L29.9 66.1L28.2 66.5L28.6 67.9L27.5 69.3L25.7 69.8L24.2 69.7L22.5 69.5L20.7 69.1L19.4 70.0L18.9 71.4L17.7 72.3L16.2 72.8L15.2 76.2L15.7 77.9L15.6 79.9L14.9 81.3L15.9 82.9L14.5 84.2L3.3 87.3L1.2 87.0L0.0 11.4L0.8 10.0L0.6 8.4L2.8 7.2L7.8 6.9L9.0 5.8L9.4 4.0L10.9 3.8L13.4 4.8L14.6 5.5L16.4 5.8L18.3 5.6L19.7 5.6L21.9 5.4L23.3 5.8L24.3 6.9L26.1 7.1L27.4 6.5L29.0 7.0L29.9 8.4L31.2 9.2L32.3 10.2L33.8 9.2L35.0 8.2L36.5 7.8L38.1 7.2L39.4 6.5L41.0 6.4L42.7 7.2L44.1 8.3L45.7 7.5L45.5 5.9L45.7 4.5L46.7 3.4L48.2 3.4L49.7 3.2L51.3 3.5L53.0 3.7L53.9 2.6L53.9 1.1L53.0 0.0L64.3 0.0L66.9 0.0L66.3 1.5L66.0 3.0L65.9 5.1L65.9 6.6L65.3 8.1L65.6 9.9L66.5 11.8L67.9 12.7L72.1 10.7L73.4 9.7L74.8 9.3L77.2 9.1L78.2 7.4L79.6 6.7L81.2 6.1L82.6 5.1L84.2 4.7L86.4 4.7L87.9 4.9L87.2 6.2L88.7 6.7L90.8 6.1L92.2 5.7L93.7 5.1L95.4 5.5L97.9 5.9L98.9 7.0L97.5 6.4L96.0 6.9L94.7 7.5L95.3 9.1L93.9 9.8L92.6 10.6L91.3 11.3L89.7 11.4L88.0 10.7L85.5 10.7ZM87.5 12.2L89.0 12.4L87.5 12.4L85.4 12.4L87.2 12.5Z"/><path class="land-f" d="M234.7 166.8L234.9 168.8L235.0 167.3L235.1 168.9L235.6 167.5L236.0 168.9L234.6 168.6L234.3 167.1L235.8 167.2ZM227.9 116.1L227.7 117.6L227.0 119.6L227.1 118.1L227.7 116.8ZM265.4 174.8L265.4 173.3L264.5 172.0L264.8 170.5L264.4 168.9L264.2 167.4L263.8 165.9L263.5 164.4L263.1 163.0L264.0 161.5L263.0 162.7L261.8 160.4L260.5 158.6L260.0 156.8L259.2 158.1L258.0 158.7L257.2 160.3L255.8 159.5L254.3 159.5L253.5 158.4L252.8 157.0L251.7 155.1L251.8 153.3L251.4 151.9L251.7 150.4L250.1 149.4L251.1 150.8L248.6 151.0L249.7 152.1L251.0 152.4L251.4 154.0L249.9 154.8L250.4 156.1L249.7 157.6L250.5 159.2L249.8 160.6L251.4 161.1L251.5 162.7L250.4 164.1L249.5 163.0L249.2 164.4L248.5 166.1L247.6 167.9L246.6 166.8L246.5 165.4L247.8 164.2L246.4 165.4L245.2 166.2L244.7 164.5L244.4 162.9L245.3 161.3L244.4 162.4L244.3 164.4L244.1 165.8L243.7 167.6L242.2 167.5L241.7 168.9L241.0 167.7L241.3 166.2L241.7 164.8L241.7 163.3L241.4 164.9L240.6 163.1L240.4 164.9L240.9 166.3L240.4 168.0L239.5 166.8L238.7 167.9L238.4 169.6L237.7 168.1L236.6 167.0L236.4 165.3L235.8 163.9L235.5 165.4L234.0 165.8L234.7 164.2L235.0 166.1L235.5 164.7L235.8 163.3L235.5 162.0L235.0 160.4L234.7 158.3L234.4 156.4L234.2 154.7L235.1 153.6L233.7 153.4L232.6 152.5L233.3 150.7L231.9 149.6L231.3 147.8L231.7 146.3L232.7 145.2L232.5 143.8L233.1 142.2L231.5 142.1L229.9 141.4L227.4 140.1L226.5 138.6L226.4 137.2L227.0 135.6L228.7 135.5L229.8 134.6L230.1 132.8L231.5 132.6L233.0 132.5L234.7 132.6L233.9 131.0L233.5 129.6L231.8 129.7L230.6 128.9L229.8 127.7L228.5 126.6L226.8 126.1L227.0 124.3L227.5 122.7L229.0 121.9L230.0 120.5L229.0 119.2L229.6 117.7L230.7 118.5L232.0 119.2L233.1 120.5L234.1 121.6L235.6 121.6L234.6 120.5L235.6 119.5L236.8 120.5L237.1 122.3L238.4 123.2L239.7 123.8L241.1 123.8L241.4 122.3L242.8 122.4L243.4 123.8L244.1 125.2L243.7 126.8L244.0 129.0L243.7 130.7L246.8 132.2L248.3 132.6L250.3 132.7L251.8 132.7L253.3 132.9L254.9 132.7L256.5 132.4L258.0 132.6L259.4 133.0L260.8 132.8L262.2 132.7L263.9 132.6L265.9 132.7L267.2 133.5L268.7 134.2L269.7 135.2L268.7 136.5L267.4 135.9L266.8 139.2L266.2 140.8L264.7 141.4L264.0 143.3L262.6 142.9L261.4 143.8L259.9 144.4L258.7 145.2L257.5 146.1L257.4 147.5L257.0 148.9L257.6 150.5L258.0 152.1L258.4 153.8L259.2 152.6L260.3 154.7L261.5 155.5L262.6 154.6L262.3 153.2L262.7 151.6L264.0 150.6L263.9 148.8L265.4 148.5L266.8 148.0L267.6 149.2L268.1 150.9L268.6 152.5L268.6 155.0L269.2 156.7L269.7 158.2L270.0 159.7L270.3 161.8L270.8 164.2L270.7 166.0L270.5 168.7L270.6 171.2L271.1 173.1L269.8 172.6L268.5 171.8L267.0 172.7L266.6 174.5L267.5 175.7L267.6 177.4L268.2 178.9L267.0 177.1L266.2 175.9ZM263.7 168.5L264.7 169.6L264.5 171.1L263.7 169.9ZM257.0 163.6L255.8 165.0L255.9 163.4L255.9 161.9L257.0 163.0ZM251.6 164.0L252.1 162.2L251.9 160.5L250.9 158.9L251.8 157.7L252.5 159.3L253.6 161.2L253.6 164.1L252.9 165.3L251.4 165.7Z"/><path class="land-f" d="M235.3 110.3L235.5 108.8L236.3 107.4L237.7 106.1L238.7 105.0L240.1 103.0L241.3 101.9L242.8 101.6L243.9 100.6L246.2 99.7L247.7 99.6L248.7 100.7L250.4 100.7L250.1 102.6L251.6 102.6L253.2 102.8L255.0 103.5L256.9 102.7L258.5 103.0L260.0 103.5L261.6 104.2L263.2 105.3L261.6 105.1L261.0 107.0L261.7 108.6L263.4 108.7L265.0 108.8L265.9 110.5L265.2 112.0L265.7 113.3L265.9 115.1L264.6 115.5L263.0 115.5L261.4 116.1L260.0 115.9L258.5 116.2L257.1 116.0L255.4 116.2L252.5 116.4L250.0 115.7L248.7 115.2L247.4 116.2L245.3 116.8L243.9 117.0L242.4 116.8L241.1 116.1L239.7 115.9L238.2 115.8L236.7 115.8L235.8 114.8L234.4 114.5L234.0 112.9L233.2 111.5L234.5 110.6Z"/><path class="land-f" d="M259.7 103.5L258.2 102.7L256.1 103.6L254.3 103.0L252.6 102.7L251.1 102.6L251.3 101.2L249.9 100.4L248.3 100.6L247.0 100.0L245.1 100.1L243.4 100.9L241.6 101.8L240.4 102.7L239.4 104.3L238.0 105.3L237.0 107.2L235.9 108.0L235.6 110.1L234.2 110.3L233.2 109.0L233.4 107.5L234.2 104.9L233.8 103.5L232.4 102.8L231.0 103.2L228.6 103.9L227.3 104.2L228.0 105.5L227.1 107.4L227.7 105.7L226.4 104.4L224.7 104.4L223.5 105.3L222.0 105.4L220.2 105.4L218.7 105.1L217.0 104.3L215.4 103.8L213.9 103.1L212.2 102.2L211.7 103.6L210.2 103.9L208.7 103.3L208.4 101.7L207.5 102.9L207.4 104.4L206.3 103.6L205.5 102.2L204.3 101.2L203.7 99.8L202.0 100.4L200.3 100.6L198.7 100.2L197.8 98.8L198.6 97.2L197.3 96.7L196.2 97.7L194.6 97.2L193.4 96.3L192.1 95.7L191.1 94.7L189.6 93.9L189.4 92.5L188.9 90.9L187.4 90.1L185.3 90.4L184.0 91.2L182.5 90.2L181.4 89.2L180.8 87.8L179.5 86.7L177.9 86.4L176.6 85.7L175.2 85.2L174.1 84.2L172.5 83.0L171.0 82.1L169.6 81.9L168.8 80.2L167.6 79.0L165.7 78.7L164.3 78.2L162.9 79.0L161.8 79.9L160.9 81.1L160.1 82.4L158.6 81.2L157.8 79.9L156.0 79.3L154.2 77.9L152.5 77.5L150.9 76.8L149.9 75.7L149.0 74.5L147.8 73.5L145.9 72.4L144.5 72.9L143.3 72.0L142.2 71.0L141.3 69.7L140.6 68.5L139.5 67.5L138.5 68.8L137.1 69.2L136.1 68.1L135.7 66.7L136.8 65.7L135.6 64.6L135.9 62.5L134.3 60.1L133.4 58.7L133.2 57.2L132.6 55.8L134.0 55.4L135.2 54.8L136.6 55.1L136.7 56.6L138.1 57.7L139.5 57.4L140.3 56.2L141.7 55.3L143.2 55.3L144.2 53.7L143.3 52.4L142.1 51.5L142.2 50.0L141.4 48.8L139.8 49.1L138.4 47.7L137.7 46.0L137.6 44.6L138.5 43.4L137.6 41.8L138.1 40.4L139.6 40.3L142.4 40.4L143.3 38.8L143.7 37.1L144.0 35.7L145.5 35.7L146.5 34.6L147.5 33.4L148.9 33.0L149.5 31.4L150.0 29.5L150.3 28.1L151.0 26.6L151.4 25.2L150.1 24.5L149.3 25.8L148.1 24.5L146.7 23.7L145.4 23.0L144.3 21.8L142.8 21.0L141.4 20.6L140.2 21.7L138.4 21.2L136.2 21.4L134.5 22.3L132.4 23.1L130.9 23.8L129.8 24.8L128.4 25.2L126.9 25.3L124.4 25.5L122.5 24.7L124.1 24.7L122.7 23.0L120.2 22.7L118.7 22.1L117.2 21.1L117.0 19.4L116.1 18.1L114.2 17.7L112.7 16.6L111.0 15.6L109.5 15.4L108.3 13.5L106.9 12.5L105.5 12.0L104.1 12.5L103.6 10.9L101.8 10.1L100.1 9.8L98.9 10.5L97.9 9.4L95.6 9.4L94.3 8.3L95.0 7.0L96.6 6.7L98.1 7.1L100.6 6.1L100.5 4.2L99.1 3.4L99.3 1.9L99.1 0.2L328.0 0.0L328.0 107.0L326.9 108.0L325.6 107.0L325.1 105.6L324.6 103.9L324.4 102.2L323.1 101.1L322.2 99.6L320.6 99.3L319.9 98.0L318.2 98.7L317.8 100.2L316.6 101.0L315.4 100.3L313.5 100.0L310.6 99.0L309.2 98.9L307.4 99.6L306.8 98.2L308.4 96.5L309.2 95.0L308.4 93.6L306.7 93.1L305.3 92.8L305.5 91.3L305.2 89.9L303.3 89.3L301.7 89.4L301.2 90.7L299.5 90.8L298.9 92.2L297.6 92.7L296.2 92.5L294.4 91.6L293.0 91.4L291.6 91.2L290.7 89.9L289.6 90.7L288.2 91.0L287.8 92.5L286.9 93.7L284.7 94.5L284.1 95.8L282.3 96.4L280.8 96.5L279.0 96.5L277.6 98.0L276.9 99.2L274.5 100.6L273.3 101.5L271.9 101.9L272.2 103.3L271.2 104.6L269.6 105.2L268.3 105.6L266.3 105.4L264.9 106.0L263.5 106.3L262.2 105.6L260.7 105.1L261.3 103.8ZM324.9 143.8L322.1 144.8L320.9 145.6L319.6 146.5L318.5 145.7L320.3 143.8L320.4 142.2L319.7 140.5L318.7 138.8L318.6 137.3L319.9 136.4L320.3 135.1L320.6 133.7L321.2 132.2L322.9 131.8L323.9 130.7L324.4 129.1L326.0 128.9L327.2 127.4L328.0 126.0L328.0 143.8L326.4 144.0Z"/><path class="land-f" d="M295.9 337.7L297.3 337.0L299.0 337.1L301.4 337.4L302.8 338.7L304.3 340.1L296.0 340.2L296.3 338.7Z"/><path class="land-f src" d="M165.8 326.3L164.8 328.1L163.5 329.1L161.7 330.6L160.2 331.2L158.3 331.9L156.8 332.5L155.6 333.2L154.2 333.7L152.8 333.2L150.9 332.8L149.5 331.6L148.8 330.2L148.3 328.2L147.1 324.5L147.0 322.9L146.7 320.6L146.4 316.3L146.4 314.8L146.0 313.2L145.5 311.0L146.0 309.2L145.8 310.9L146.6 312.2L146.8 310.6L146.9 308.5L147.3 306.5L148.0 304.3L147.8 302.8L148.5 301.6L149.5 299.6L149.0 297.9L150.1 296.8L149.1 295.6L150.7 296.1L152.6 296.4L154.0 296.9L152.6 296.2L151.4 295.5L150.0 295.3L148.5 294.6L148.2 293.1L149.7 293.1L151.8 295.1L150.9 293.8L152.5 295.2L155.7 297.9L156.4 299.1L157.0 300.5L157.5 302.0L159.1 303.2L159.9 304.8L160.6 306.1L161.7 307.0L162.0 308.5L162.5 310.3L163.2 312.1L163.9 313.6L164.9 314.6L165.5 316.1L165.7 317.6L166.7 319.1L166.7 321.5L166.3 324.4L165.7 326.0Z"/><path class="land-f" d="M289.7 227.0L290.0 228.4L288.6 229.6L289.0 228.0ZM319.3 223.5L319.2 225.0L318.8 226.5L318.2 224.8L318.2 223.3ZM281.9 200.3L280.4 200.1L279.5 198.9L280.7 198.2L281.9 198.9ZM281.3 191.4L282.6 192.3L284.0 192.9L283.3 194.1L281.9 193.8L281.0 192.5ZM319.4 98.3L320.6 99.3L322.2 99.6L323.0 101.0L324.3 101.9L324.2 103.6L324.7 105.0L325.5 106.7L326.0 108.2L327.0 106.7L328.0 126.0L327.2 127.4L326.4 128.7L324.6 128.2L324.2 130.0L323.6 131.4L322.5 132.4L321.0 133.0L320.3 135.1L320.7 136.5L319.3 136.9L318.7 138.8L318.4 140.3L319.9 141.0L320.5 142.5L318.5 145.7L319.5 146.7L320.9 145.6L322.1 144.8L324.2 144.0L326.0 144.0L327.4 143.7L328.0 190.0L326.1 190.1L324.2 189.2L323.3 190.3L322.0 191.3L321.2 192.7L321.3 194.1L321.3 196.1L320.3 197.6L320.4 199.2L320.8 201.2L319.4 201.9L317.7 202.6L317.8 204.2L319.6 204.5L320.1 206.2L320.8 208.0L320.2 209.4L320.8 210.8L322.5 212.6L323.5 213.9L325.0 215.8L325.7 217.0L327.0 217.7L327.8 219.1L327.6 220.8L328.0 235.1L326.8 235.9L325.2 236.7L324.8 238.1L325.3 239.8L326.0 241.9L327.2 243.1L328.0 244.5L328.0 257.2L327.7 255.6L326.9 254.1L326.0 252.9L325.6 250.9L325.4 249.4L325.1 250.8L324.9 252.2L324.8 253.7L324.3 252.3L324.1 250.7L323.7 249.3L324.1 247.7L323.3 246.3L323.1 244.6L322.3 243.3L322.6 241.9L321.4 240.6L321.2 239.0L321.3 237.2L320.6 235.7L320.8 233.9L320.7 232.5L320.4 231.0L320.1 229.5L319.1 228.5L319.6 226.1L319.5 224.5L320.0 223.0L318.3 223.0L316.7 222.0L315.7 220.5L315.3 219.2L315.0 217.5L314.5 216.2L313.6 215.0L312.4 214.0L312.1 215.6L312.4 217.1L312.3 218.8L311.6 220.6L310.5 222.0L309.7 223.2L308.0 223.6L306.6 222.7L306.0 221.1L306.1 222.8L307.0 224.0L305.9 225.0L304.5 224.8L303.5 226.2L302.0 226.7L300.7 228.1L299.1 230.6L297.9 231.5L296.8 230.3L297.6 228.7L297.5 227.0L297.4 228.7L296.5 229.9L296.7 228.5L296.2 230.6L295.4 228.5L296.2 227.3L294.7 227.8L294.6 230.2L293.4 231.0L292.6 229.5L293.3 228.2L292.9 226.8L292.5 228.6L291.6 229.8L290.2 229.4L291.4 228.4L292.0 226.9L291.2 228.4L290.1 229.3L290.8 227.7L290.8 225.9L291.2 223.6L290.7 225.2L289.3 225.6L288.8 227.5L287.6 228.6L286.4 226.9L286.6 224.9L286.9 223.1L287.8 221.9L288.2 220.3L288.8 218.7L289.1 216.8L289.3 215.3L289.8 213.2L290.1 211.7L289.6 210.3L289.1 209.0L289.1 207.4L288.7 206.0L287.5 205.0L287.5 203.3L286.7 202.1L285.8 200.1L285.8 198.6L284.7 197.6L284.7 196.0L284.8 194.1L284.3 195.6L283.9 197.1L283.8 198.6L282.5 197.8L281.2 197.1L280.4 195.4L279.5 194.0L280.6 193.1L281.6 194.2L283.0 194.6L284.2 193.2L283.2 192.0L282.2 191.0L282.5 189.5L280.9 189.7L281.0 188.2L279.7 187.4L278.3 185.9L276.5 186.2L276.9 188.4L276.1 186.9L275.9 188.4L275.1 186.9L274.3 185.5L275.8 184.5L274.5 185.2L275.0 183.4L275.3 181.6L274.9 183.0L274.0 184.6L272.4 184.7L274.1 183.5L273.0 181.8L271.4 179.7L271.9 181.6L272.1 183.9L271.3 182.5L270.2 181.3L269.3 179.8L267.9 177.2L267.6 175.9L266.6 174.5L266.7 173.1L267.7 172.0L269.0 172.6L270.3 173.7L270.8 172.0L270.5 168.7L270.7 167.1L270.4 165.3L270.2 162.2L270.8 164.2L270.7 165.8L271.3 164.5L273.2 165.3L274.7 164.6L275.6 163.6L276.0 162.0L275.4 160.7L275.3 159.2L275.2 157.8L275.9 156.4L275.9 154.9L277.4 155.1L278.1 153.7L278.2 152.2L278.3 150.8L278.6 148.7L277.9 146.6L277.4 145.2L278.0 143.9L279.0 145.0L280.5 144.8L281.9 144.9L283.2 145.4L285.0 146.1L286.0 145.0L286.4 143.3L287.0 141.7L287.7 140.2L288.4 139.0L289.2 137.7L290.0 136.5L290.7 134.9L290.9 133.4L289.5 132.6L290.0 130.4L291.7 129.3L292.7 128.2L293.5 127.0L293.8 125.5L295.2 123.8L294.6 122.4L294.3 120.8L294.2 119.3L295.0 117.9L296.2 117.0L297.8 116.8L298.6 115.6L300.1 114.8L301.4 113.7L303.0 112.8L303.7 111.6L305.0 110.9L307.7 110.4L309.3 109.9L310.8 109.8L312.4 111.2L313.6 112.3L312.4 109.6L312.1 108.1L312.9 106.4L314.0 105.5L315.1 104.7L316.4 104.3L316.3 102.8L316.4 101.3L317.7 100.3L318.2 98.7ZM324.0 282.0L325.1 281.2L325.7 282.5L325.7 283.9L325.5 282.5ZM324.7 275.8L325.3 274.3L325.8 272.6L325.9 274.4L325.7 275.9ZM327.3 264.8L326.9 266.5L326.2 265.1L326.1 263.6ZM326.4 259.2L326.2 260.7L325.7 259.3L325.5 257.8Z"/><path class="land-f" d="M158.9 81.7L160.4 82.2L161.3 81.1L161.8 79.7L163.2 79.0L165.5 78.7L167.3 78.8L168.7 79.0L169.4 80.6L170.4 82.0L172.1 82.8L173.9 84.1L175.2 85.2L176.6 85.7L177.9 86.4L179.4 86.5L180.1 88.0L181.3 88.8L182.4 90.0L183.3 91.2L184.6 90.4L186.0 90.1L187.6 90.3L188.6 91.4L189.5 92.6L190.1 94.2L191.4 95.0L192.6 96.0L193.9 97.0L195.3 97.7L197.0 97.1L198.6 97.1L198.1 98.5L197.8 100.0L199.5 100.5L201.2 100.2L202.8 100.7L204.3 101.2L205.5 102.2L206.3 103.6L207.4 104.4L207.5 102.9L208.4 101.7L208.7 103.3L210.0 104.0L211.5 104.0L212.0 102.4L213.5 102.3L214.8 103.2L216.3 103.8L217.5 104.9L219.2 105.2L221.0 105.1L222.6 105.2L224.0 105.0L225.5 104.4L227.0 104.7L227.5 106.5L226.7 108.2L226.6 109.6L226.4 111.1L226.1 112.6L227.0 113.7L227.7 115.0L228.0 116.4L227.5 117.7L227.0 119.6L225.9 120.6L224.8 119.6L223.3 120.2L221.7 120.4L220.2 120.0L218.7 120.5L217.3 120.2L216.7 118.5L215.4 119.2L213.9 119.8L211.8 119.2L210.3 118.4L209.0 118.2L207.0 117.7L205.5 118.3L203.9 117.7L203.7 116.3L202.1 115.8L200.4 116.6L198.8 116.5L197.5 115.6L196.2 114.5L194.7 114.0L193.4 113.6L193.5 112.0L193.0 110.7L190.1 110.0L188.8 109.0L187.4 109.4L186.2 110.2L184.0 109.4L182.2 109.1L181.1 110.2L179.7 109.9L177.7 109.3L176.3 108.9L174.8 108.5L174.5 106.9L173.0 106.9L171.2 106.4L169.2 105.1L167.7 104.4L166.4 105.1L164.8 103.9L163.5 103.2L162.4 102.3L160.7 101.8L159.9 99.9L158.1 99.4L156.9 98.7L155.4 97.7L153.9 96.8L152.5 97.1L151.2 96.3L149.8 95.6L148.7 94.7L148.8 93.3L149.6 91.6L150.5 90.5L150.6 89.1L151.5 87.3L151.7 85.6L152.8 84.4L153.8 82.9L155.4 82.1L156.4 81.1L158.1 80.2Z"/><path class="land-f" d="M49.2 143.6L47.4 142.5L44.5 142.3L43.1 142.6L41.6 142.6L40.0 142.5L39.0 145.4L36.2 145.4L34.8 146.0L33.5 147.4L32.5 146.3L31.2 146.8L29.3 146.7L27.9 146.4L26.7 145.2L25.6 144.2L25.2 142.3L25.1 140.5L24.2 139.2L24.3 137.7L23.0 136.8L21.2 136.2L19.6 136.3L19.4 134.4L19.8 132.7L18.4 131.2L17.8 129.2L16.4 128.5L14.9 128.4L13.7 129.5L15.1 129.2L16.7 129.6L15.3 129.8L13.3 130.0L11.9 130.3L10.3 130.7L7.6 130.6L6.2 130.6L4.7 131.5L2.7 131.3L1.0 131.2L0.0 87.0L2.8 87.2L14.5 84.2L15.7 83.0L14.8 81.7L15.5 80.1L15.7 77.9L15.2 76.2L16.2 72.8L17.7 72.3L18.9 71.4L19.4 70.0L20.7 69.1L22.3 68.7L23.8 69.6L25.7 69.8L27.1 69.5L29.0 68.6L28.1 67.6L29.4 66.5L30.5 65.5L32.0 65.1L33.2 63.6L35.5 64.1L36.9 64.4L38.6 63.9L39.6 65.6L41.2 65.3L42.8 64.3L43.9 62.8L44.4 61.2L44.3 59.5L44.0 57.6L44.5 56.0L45.7 55.0L45.4 53.5L46.5 52.3L46.5 50.8L47.9 50.3L49.9 50.2L51.4 49.8L52.6 49.1L54.3 47.8L53.6 46.4L53.1 44.8L52.1 43.6L50.8 42.7L49.9 41.3L51.1 40.2L53.6 40.9L55.4 41.2L57.8 41.2L59.8 41.1L61.6 40.3L62.2 38.7L62.4 37.2L60.9 35.8L61.9 34.4L62.6 33.2L63.9 31.6L65.6 30.9L66.1 29.5L67.2 28.5L66.3 27.1L67.2 25.8L66.6 24.3L66.0 22.8L65.3 21.5L63.6 20.1L63.3 18.5L64.8 17.5L66.6 16.4L67.2 15.0L68.7 15.7L70.0 14.3L71.4 13.6L72.3 12.5L73.8 12.1L75.2 11.9L77.0 11.1L78.4 11.2L80.0 10.9L82.4 10.7L84.2 10.7L86.8 10.5L88.1 10.9L89.4 11.9L87.9 12.6L86.5 12.6L84.9 12.2L82.7 12.6L81.7 13.6L80.6 14.6L79.6 15.6L78.6 16.6L77.2 17.1L76.5 18.3L76.7 19.7L77.2 21.1L78.6 21.2L80.3 20.9L82.1 21.4L82.9 23.2L84.1 23.8L85.7 24.5L87.9 24.6L87.7 26.1L87.7 27.5L89.1 27.9L90.7 28.6L91.4 30.0L90.7 31.3L89.6 32.2L88.2 32.6L87.0 33.8L85.8 34.9L84.9 36.2L85.3 37.8L85.5 39.3L86.3 41.5L86.5 43.3L86.6 44.7L86.8 46.4L86.5 48.0L87.1 49.3L88.0 50.5L89.8 50.8L93.4 52.8L94.7 53.3L96.2 52.9L96.8 54.3L96.6 55.7L98.0 56.4L99.4 56.7L101.1 57.0L102.5 57.6L103.6 58.7L103.0 60.1L101.8 60.8L99.9 61.2L98.4 61.6L97.1 62.3L95.9 63.4L95.4 64.9L96.2 66.1L96.6 67.6L95.6 68.9L95.4 70.4L96.9 70.7L95.9 71.8L94.8 72.7L93.5 73.6L92.5 74.9L91.4 76.1L90.4 77.3L89.5 78.4L90.0 80.4L88.2 81.9L86.0 82.5L84.4 83.2L83.3 86.9L81.2 90.8L80.0 92.6L74.6 95.3L72.9 99.2L70.9 101.1L69.9 103.7L67.6 104.6L65.8 105.0L64.2 105.0L62.7 105.4L60.4 106.5L58.8 106.6L57.8 105.6L57.4 104.2L56.3 103.2L54.8 103.4L52.7 105.4L51.7 107.9L50.4 109.2L48.9 110.7L47.5 111.9L46.8 113.4L46.5 115.5L48.2 116.9L49.6 117.9L52.0 117.8L53.1 118.6L53.2 120.3L53.1 121.8L52.4 123.2L52.4 124.8L53.6 126.3L54.9 127.4L56.4 127.3L57.8 127.3L58.0 129.2L58.5 131.0L59.2 132.2L60.5 135.1L61.2 136.6L61.8 137.9L60.7 139.0L61.1 140.3L59.9 141.9L57.9 142.8L56.7 141.2L54.9 141.2L53.6 141.7L52.1 143.1L49.2 143.6Z"/><path class="land-f" d="M325.9 314.2L325.6 312.8L325.8 311.3L327.3 311.0L327.0 312.5L327.0 314.0ZM325.3 239.8L324.8 238.1L324.9 236.7L326.4 236.1L327.8 235.0L328.0 244.5L327.2 243.1L326.0 241.9L325.5 240.6ZM325.9 216.7L324.1 215.0L323.3 213.5L320.9 211.0L320.0 209.5L320.8 208.0L320.1 206.2L319.6 204.5L318.2 204.7L317.5 203.1L318.8 202.4L320.1 201.9L320.6 200.4L320.4 198.7L320.4 197.1L321.4 195.3L321.0 193.7L321.5 192.4L322.6 191.0L323.4 188.9L324.8 189.6L327.4 190.1L328.0 219.2L327.0 217.7L325.7 217.0ZM326.9 310.6L325.8 309.6L325.5 307.8L325.1 306.3L325.3 304.6L325.7 303.2L326.3 301.9L326.7 300.5L326.6 299.0L327.0 297.7L327.4 296.2L328.0 308.5L327.5 310.2Z"/><path class="land-f" d="M96.7 5.3L94.7 5.3L93.2 5.2L91.8 5.9L89.8 6.4L88.3 7.0L86.5 7.0L87.8 5.7L86.4 4.7L84.8 4.4L83.2 4.6L81.7 5.5L79.8 6.5L78.5 7.1L77.4 8.8L75.8 9.3L74.3 9.4L73.0 10.0L69.3 12.5L67.5 12.7L66.4 11.1L65.6 9.3L65.4 7.6L66.0 6.0L66.1 4.3L66.2 2.8L66.4 1.3L98.9 0.0L99.6 1.4L98.8 2.6L100.3 4.1L101.5 5.2L99.3 6.5L97.9 5.9ZM30.4 3.9L31.3 2.7L32.5 1.5L33.2 0.0L53.0 0.0L53.9 1.1L53.9 2.6L53.0 3.7L51.3 3.5L49.7 3.2L48.2 3.4L46.7 3.4L45.7 4.5L45.5 5.9L45.7 7.5L44.1 8.3L42.7 7.2L41.4 6.0L39.9 6.0L38.5 6.5L37.4 7.4L35.9 7.8L34.8 9.1L33.2 9.6L31.7 9.5L30.4 8.6L30.1 7.0L30.1 5.0Z"/><path class="land-f" d="M16.9 6.0L15.5 5.9L13.8 5.2L11.2 4.1L9.7 3.9L9.0 5.3L8.1 6.7L3.5 7.0L1.0 8.0L0.7 9.6L0.0 11.4L0.0 0.0L18.6 0.0L17.7 1.2L17.7 2.9L17.9 4.5L17.1 6.0Z"/><path class="land-f" d="M29.4 7.0L27.9 7.1L26.1 7.1L24.6 7.4L23.5 6.5L22.4 5.4L19.7 5.6L18.3 5.6L17.5 4.2L17.7 2.5L18.0 0.7L33.2 0.0L32.5 1.5L31.3 2.7L30.4 3.9L30.2 5.8L29.9 7.4Z"/><path class="land-i" d="M128.3 25.1L129.5 24.1L130.8 23.7L133.0 22.6L135.0 21.8L136.8 21.2L139.0 20.7L141.4 20.6L143.1 20.2L143.8 21.4L145.0 22.1L145.6 23.6L147.0 24.3L148.5 24.0L149.0 25.9L150.2 25.0L151.9 24.7L151.2 26.6L151.2 28.1L150.6 30.3L149.8 31.6L149.2 33.3L147.5 33.4L146.6 34.6L145.8 35.8L144.0 35.7L144.3 37.4L143.5 38.7L142.9 40.1L140.6 40.4L138.7 40.3L138.2 41.6L139.0 43.3L139.6 44.7L137.9 44.7L138.2 47.2L139.1 48.3L140.2 49.2L141.7 49.1L142.3 50.5L142.6 52.0L143.4 53.2L144.1 54.5L142.8 56.2L141.2 56.2L139.7 57.7L137.7 57.4L136.4 55.7L135.2 54.8L133.9 55.5L133.6 57.0L134.0 58.4L134.8 59.8L136.2 61.5L136.2 63.3L136.4 64.9L136.6 66.3L136.3 68.2L137.8 69.0L139.0 67.6L140.4 67.9L141.2 69.0L141.8 70.5L142.9 71.8L144.6 72.7L146.1 72.0L147.4 72.9L149.6 74.3L150.9 74.9L150.6 76.4L152.5 77.0L153.7 77.8L155.6 78.3L157.3 79.3L158.6 80.3L156.8 80.7L155.9 81.9L154.3 82.9L153.3 84.6L152.2 85.9L151.9 87.5L150.8 88.6L151.4 90.8L149.9 91.8L149.0 93.8L150.6 95.4L152.0 96.7L153.5 97.6L154.0 96.1L155.2 97.2L156.9 98.2L158.4 98.6L160.2 99.6L161.3 101.3L162.9 102.1L164.2 103.3L166.8 104.8L168.6 104.1L169.9 105.0L172.2 106.7L174.8 106.2L175.2 107.6L176.9 108.5L179.4 109.0L180.7 110.3L181.5 109.0L183.6 108.9L185.9 110.1L187.6 109.2L188.7 108.3L190.1 109.7L193.3 110.3L194.0 111.5L193.6 113.0L195.0 113.8L196.6 114.2L198.8 115.1L200.2 116.5L201.8 115.9L203.0 115.1L204.1 117.4L205.3 118.3L207.0 117.2L208.6 117.8L211.5 118.5L213.8 119.8L215.4 119.4L216.8 118.1L217.3 119.5L218.9 119.9L220.9 119.6L222.3 120.2L223.8 119.9L225.0 119.1L226.0 120.1L227.1 118.3L228.0 116.4L227.4 114.8L226.9 113.4L226.3 112.0L226.7 110.3L226.5 108.6L228.0 105.5L227.3 104.2L229.4 103.5L230.9 102.8L232.2 102.0L234.2 103.2L234.7 104.8L234.2 106.4L233.8 107.8L233.9 109.5L234.9 110.9L233.8 111.8L234.6 114.3L236.2 114.5L237.1 115.7L238.9 115.3L242.1 116.1L243.3 116.9L245.2 116.7L247.4 116.2L248.9 115.1L250.8 115.7L252.3 116.2L255.8 116.0L257.5 115.7L259.2 115.4L261.3 115.6L263.2 115.2L264.8 115.2L266.1 114.2L265.2 112.9L265.6 111.3L265.5 109.6L263.5 108.7L262.0 108.5L260.7 107.7L261.5 105.7L262.9 105.7L264.8 105.6L267.3 104.5L269.0 105.0L270.6 104.6L272.0 103.6L271.5 101.8L273.0 101.5L274.1 100.6L276.1 99.5L277.6 97.1L279.0 96.3L280.7 96.1L282.2 95.9L284.1 94.8L285.7 94.0L287.0 93.2L287.2 91.3L288.7 91.0L290.4 89.8L291.6 90.5L294.2 91.6L296.1 91.8L298.0 91.6L299.5 90.7L300.9 90.8L302.2 89.2L303.9 89.1L305.2 89.8L306.5 90.7L305.5 91.7L307.3 91.8L308.1 93.6L309.5 94.8L309.0 96.2L308.4 97.5L309.7 96.9L311.2 98.0L312.4 99.0L313.5 99.9L315.8 100.3L316.9 101.2L316.4 102.6L317.1 104.5L315.1 105.3L313.7 106.1L312.5 107.4L312.6 109.0L313.6 110.5L315.0 112.0L313.6 112.3L312.1 111.6L311.4 110.1L309.7 109.9L307.9 110.6L306.0 110.9L304.2 111.8L303.2 113.2L301.4 114.2L299.9 115.7L298.3 116.9L297.0 117.4L295.5 117.8L294.6 119.5L295.2 121.7L295.8 123.5L294.3 124.9L294.5 126.3L293.5 127.6L292.5 128.8L291.0 129.8L289.9 132.4L291.5 133.2L291.2 134.8L290.5 136.4L290.0 137.7L288.8 139.1L288.3 140.5L287.5 141.7L286.9 143.4L286.2 145.8L283.7 145.6L282.0 145.0L280.4 145.5L278.6 144.2L278.1 145.7L278.4 147.6L278.7 149.9L278.5 151.5L278.4 153.2L277.9 154.7L276.4 154.9L276.2 156.5L275.7 158.1L276.0 159.7L276.0 161.2L276.6 163.2L275.1 163.8L274.5 165.3L273.6 166.4L271.8 164.3L271.5 165.7L270.4 164.6L270.0 160.2L269.9 158.5L269.2 156.7L268.6 155.0L268.3 153.2L268.5 151.7L267.9 149.7L267.6 148.0L265.6 148.7L264.4 147.9L264.6 150.3L263.4 151.2L262.7 152.7L263.2 154.6L261.5 155.7L260.2 154.9L259.4 152.8L259.1 154.8L258.4 152.9L257.6 150.5L256.8 148.8L257.7 146.8L258.1 145.1L259.2 143.9L261.2 144.0L262.6 143.4L264.3 142.3L265.8 141.2L266.2 139.7L267.4 137.0L267.8 135.6L269.6 136.0L268.9 134.3L267.3 133.7L265.3 132.7L262.6 132.8L261.1 133.2L259.3 132.8L257.7 132.5L256.0 132.6L254.7 133.0L253.0 132.8L251.4 132.9L249.8 133.1L248.3 132.6L246.6 132.3L244.7 131.4L244.2 127.9L243.6 126.0L244.1 124.3L243.0 122.6L241.5 122.6L241.4 124.5L240.0 124.1L238.5 123.7L237.3 122.8L236.8 121.3L235.8 119.8L236.0 121.2L234.5 121.4L232.6 121.5L232.8 119.9L231.5 119.1L230.1 117.5L229.3 119.2L230.8 119.4L230.0 120.8L228.5 122.2L227.8 123.7L226.9 125.1L227.6 126.5L229.7 127.2L230.4 128.4L232.0 129.2L233.5 129.5L234.3 130.8L235.9 131.5L235.3 132.8L233.6 132.7L232.1 132.5L230.6 132.6L229.9 135.3L228.3 135.0L227.4 136.5L226.2 138.1L227.3 139.8L229.3 140.5L230.9 141.7L232.4 142.0L232.9 144.1L233.3 145.9L231.7 146.5L231.5 148.7L233.4 150.6L233.0 152.3L234.9 153.0L234.5 154.5L234.5 156.1L235.5 157.1L235.4 158.7L235.2 160.1L235.8 161.5L236.0 162.9L235.0 164.2L233.3 165.2L232.0 165.7L230.7 167.0L230.6 165.5L229.9 167.2L228.6 167.9L227.6 166.4L228.3 165.1L226.6 163.7L228.0 164.9L226.6 165.8L225.9 167.3L224.5 168.8L223.0 169.6L221.1 170.0L218.4 170.7L215.3 173.0L214.7 174.9L216.0 177.8L214.8 178.7L214.0 180.4L215.7 179.4L214.4 181.2L213.7 182.7L213.3 184.1L211.9 184.9L210.3 187.0L208.8 186.5L203.4 189.6L200.5 191.1L198.7 192.4L195.8 194.9L194.9 196.1L193.7 197.6L192.6 199.4L191.5 200.6L190.1 202.2L188.8 203.8L184.3 206.7L183.1 207.6L182.0 208.8L180.6 211.0L178.5 212.5L176.3 213.8L173.5 215.2L171.4 217.1L170.6 218.3L170.9 219.7L170.5 221.2L169.0 221.0L169.7 222.3L168.2 224.0L166.5 224.7L165.1 225.4L163.5 225.0L162.0 224.5L160.7 225.2L160.1 227.1L159.1 228.3L157.7 230.2L156.5 231.2L156.0 229.7L154.4 229.8L151.8 231.2L150.6 232.8L149.5 235.6L149.3 237.0L149.3 240.9L149.5 242.3L150.3 243.9L150.1 245.7L149.8 247.1L150.9 251.7L150.8 253.3L151.4 254.9L151.9 256.6L151.4 258.4L151.0 260.4L150.9 262.2L150.0 265.5L148.8 267.2L147.1 270.2L146.2 274.2L146.9 277.1L147.1 278.9L147.0 284.2L147.3 288.0L145.5 287.8L143.9 288.0L141.4 288.7L141.0 290.2L140.3 291.9L138.6 294.4L137.9 296.5L139.1 298.3L140.6 298.7L138.3 298.8L136.1 299.4L134.7 300.3L133.1 300.5L131.2 301.9L130.6 304.0L130.3 306.9L129.7 308.2L127.1 309.6L125.0 310.6L122.4 310.8L119.1 308.1L117.3 305.5L116.2 303.6L114.9 302.6L116.1 301.9L114.7 301.4L112.9 297.1L112.0 291.6L112.5 293.0L113.3 294.5L113.4 292.8L112.3 291.4L111.2 289.4L110.4 286.7L108.8 283.0L108.0 279.6L106.9 276.7L105.4 274.0L103.7 271.8L102.3 270.2L98.2 261.5L97.2 256.6L96.7 253.3L96.2 250.8L95.1 249.2L94.8 247.5L93.7 244.0L92.9 242.9L92.0 241.6L91.2 240.1L90.1 238.8L89.1 235.3L88.2 234.2L89.7 233.6L88.2 233.8L87.6 232.4L86.9 230.7L85.7 229.2L85.0 228.0L84.8 226.5L84.0 223.9L83.8 222.5L83.5 221.0L83.3 219.4L83.0 217.9L83.0 216.2L82.7 214.7L82.4 213.3L81.8 211.5L81.2 208.8L80.6 207.5L80.4 206.0L81.0 204.6L79.7 203.8L79.6 202.1L79.1 200.4L80.0 199.0L80.4 200.5L81.2 199.3L79.6 198.5L80.8 197.4L80.4 195.2L79.4 193.8L78.3 192.8L79.4 191.8L77.8 191.6L77.6 189.6L77.5 188.2L77.7 186.1L78.1 184.7L78.4 183.3L79.4 181.4L79.6 180.0L79.6 178.5L78.2 177.0L79.4 175.8L77.7 175.6L78.8 174.4L77.3 174.8L77.0 173.3L77.7 171.5L76.8 170.3L78.7 169.6L76.7 169.3L76.6 167.8L77.0 166.5L76.1 164.4L78.2 164.2L76.5 162.8L74.0 163.6L73.4 165.0L71.8 164.9L72.8 166.1L71.5 165.4L72.1 167.0L73.4 168.6L72.1 167.8L73.8 169.8L72.9 172.0L71.9 173.2L71.0 174.8L68.9 175.9L67.5 176.4L66.0 176.4L65.4 177.8L63.1 178.5L61.0 179.3L59.6 178.8L55.8 178.0L53.0 175.8L47.7 169.8L43.9 166.4L41.3 163.5L41.6 161.6L43.0 161.9L43.6 163.4L44.9 163.0L46.4 162.8L47.8 162.1L48.8 161.0L50.2 161.3L51.5 160.6L52.9 160.5L53.7 159.1L55.1 158.5L56.0 157.4L56.6 156.1L57.4 154.8L58.5 153.8L60.0 154.1L61.6 153.7L63.4 153.7L66.2 153.6L68.1 154.1L65.9 153.6L63.2 153.4L65.0 151.8L63.5 152.1L64.6 151.0L64.2 149.5L62.8 149.3L61.5 147.2L62.6 145.7L63.6 144.7L62.3 143.8L61.8 142.5L60.4 142.1L57.9 142.8L60.0 142.2L61.4 141.5L61.2 139.4L62.1 137.9L60.5 135.3L60.1 133.1L58.7 131.7L57.9 130.5L57.8 127.3L55.2 127.6L52.4 124.8L52.3 123.3L53.1 121.6L53.1 118.4L50.3 118.3L46.7 116.4L46.7 113.7L47.4 111.9L50.1 109.6L51.7 107.9L52.7 105.4L55.1 103.2L57.1 103.2L58.1 105.1L59.9 106.4L63.1 105.1L64.9 104.7L67.6 104.6L69.9 103.7L70.2 102.1L72.1 100.1L73.8 96.3L78.0 93.4L80.0 92.6L80.6 91.3L83.3 86.9L84.4 83.0L86.4 82.3L88.4 81.8L90.0 80.4L89.1 78.7L89.9 77.4L91.2 76.4L92.5 74.9L93.4 73.6L95.1 72.5L96.6 71.5L95.2 70.6L95.3 69.2L96.0 67.7L96.2 66.1L95.4 64.9L95.6 63.4L97.1 62.4L98.8 61.0L100.8 61.0L103.0 60.0L103.7 58.7L101.9 57.4L100.3 56.4L98.8 56.4L97.3 56.6L96.7 55.3L97.1 52.8L95.7 53.6L94.2 53.5L91.6 52.2L89.9 51.7L88.7 51.0L86.7 50.1L86.0 47.3L86.8 45.7L86.0 44.2L86.3 41.9L85.5 40.7L85.4 38.5L84.7 37.1L84.9 34.8L86.8 34.8L87.4 33.1L88.6 32.1L90.1 31.7L91.1 30.1L90.6 28.8L88.8 28.1L87.3 27.1L88.4 25.0L84.6 24.3L81.9 22.9L81.4 21.3L78.7 21.3L76.4 21.4L76.3 19.7L76.2 17.4L78.2 16.7L79.6 15.1L81.0 14.3L81.2 12.7L83.5 12.5L85.1 12.1L87.1 12.6L89.1 12.5L88.3 11.3L86.9 10.3L88.5 10.5L89.8 11.0L91.4 11.1L93.2 10.2L94.4 9.3L96.2 9.0L98.4 8.8L99.1 10.1L100.2 9.2L102.2 9.8L103.9 9.9L104.0 11.8L107.0 12.0L109.1 13.5L110.4 14.9L112.1 16.2L113.8 16.6L115.1 18.0L116.5 18.5L117.5 19.6L117.5 21.4L119.6 22.2L121.0 22.6L122.4 23.0L123.5 23.9L123.1 25.3L124.6 25.2L126.1 25.5L128.2 25.4ZM281.2 322.5L281.2 321.0L282.4 320.1L283.2 321.4L283.8 323.0L283.2 324.6L281.8 323.3ZM40.6 142.3L42.5 142.0L44.7 142.0L46.5 142.2L48.9 143.3L51.7 143.3L52.6 141.9L52.1 143.5L52.4 145.3L54.1 145.9L56.2 145.8L59.3 146.1L59.5 147.6L60.8 147.9L61.8 149.6L62.3 151.0L60.6 151.2L59.3 152.2L58.2 153.4L56.3 153.7L54.7 153.3L53.6 154.4L52.6 155.6L50.8 156.6L48.7 158.1L47.2 158.2L45.1 157.4L43.6 157.2L39.4 154.7L38.1 153.7L39.3 154.6L38.2 153.4L39.2 152.3L37.7 151.4L36.7 149.8L37.1 148.3L38.4 147.2L40.7 147.0L42.7 146.1L43.6 143.9L41.7 143.3L40.6 142.3ZM268.7 285.3L268.5 283.0L269.9 281.8L270.7 284.1L270.1 285.8L268.7 285.7ZM78.5 197.9L78.9 196.3L78.4 194.3L80.3 194.2L80.1 196.2L79.2 197.2L78.6 198.5ZM272.8 259.9L273.2 258.4L273.1 256.8L273.4 254.9L274.5 253.9L275.0 255.3L274.7 257.0L274.8 259.4L273.8 260.4L274.2 261.9L274.2 264.0L274.2 265.4L273.6 266.9L273.2 268.7L272.2 269.7L272.0 271.9L272.2 273.4L271.8 275.8L270.8 274.3L270.2 272.1L271.0 269.4L271.7 267.8L271.8 265.2L272.1 263.4L271.9 261.9L272.6 260.1Z"/>
+<path class="route edge" d="M0 104Q62 96 124.5 110"/>
+<path class="route edge" d="M109.5 0Q113 58 127 107"/>
+<path class="route" d="M147.8 8.3Q146 62 131.5 107"/>
+<path class="route" d="M40 40Q84 60 125 108"/>
+<path class="route" d="M155.3 312Q162 210 131 117"/>
+<path class="route" d="M308.6 214.6Q222 140 134.5 113.5"/>
+<circle class="origin" cx="147.8" cy="8.3" r="3.6"/>
+<circle class="origin" cx="308.6" cy="214.6" r="3.6"/>
+<circle class="place" cx="129.3" cy="111.9" r="5"/>
+<rect class="made" x="73.4" y="159.2" width="7" height="7"/>
+<text class="lab halo place-l" x="121" y="130" text-anchor="end">Agra</text>
+<text class="lab halo" x="4" y="22">Afghanistan</text>
+<text class="lab halo" x="4" y="124">Persia, beyond</text>
+<text class="lab halo" x="4" y="139">the frame</text>
+<text class="lab halo" x="156" y="14">Khotan; Kashgar,</text>
+<text class="lab halo" x="156" y="28">beyond the frame</text>
+<text class="lab halo" x="300" y="234" text-anchor="end">Pegu</text>
+<text class="lab halo" x="168" y="324">Ceylon</text>
+<text class="lab halo" x="80" y="236">India</text>
+<text class="lab halo" x="68" y="167" text-anchor="end">Cambay</text>
+</svg>
+<div>
+<p class="sr-h">The Mughal era: Gems &amp; Gemology and the V&amp;A</p>
+<ul class="sr-key">
+<li><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect class="chip c-lapis" x="1" y="1" width="18" height="12" rx="2"/></svg><b>Lapis lazuli</b>: Afghanistan</li>
+<li><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect class="chip c-turq" x="1" y="1" width="18" height="12" rx="2"/></svg><b>Turquoise</b>: Persia</li>
+<li><b>Nephrite jade</b>: Khotan and Kashgar, in Chinese Turkestan</li>
+<li><b>Rubies, sapphire, rock crystal</b>: Ceylon and Pegu</li>
+<li><svg viewBox="0 0 20 14" aria-hidden="true" focusable="false"><rect class="chip c-carn" x="1" y="1" width="18" height="12" rx="2"/></svg><b>Carnelian, heliotrope, agate</b>: the Indian subcontinent; agates and rock crystal from the Deccan Traps</li>
+</ul>
+<div class="sr-txt">
+<p><span class="s" data-src="aeada6a9">Nephrite, Gems &amp; Gemology says, was imported from Khotan and Kashgar in Chinese Turkestan, while jadeite did not arrive from Burma until later in the nineteenth century.</span></p>
+<p><span class="s" data-src="31d4a710">India itself was a source of rock crystal, and of agates recovered from the Deccan Traps.</span> <span class="s" data-src="2d5f5138">Agate from ten deposits in the Deccan Traps is so alike in its chemistry that an agate piece can often be traced only to Deccan agate, not to one deposit.</span></p>
+</div>
+<p class="sr-h">The Taj’s mosaic in 1825: Voysey</p>
+<div class="sr-txt">
+<p><span class="s" data-src="a09b9c9e">Voysey wrote that the mosaic’s agates, carnelians and sards were said to come in abundance from the Sone, the Narmada and the Godavari, and that the great manufacture was at Cambay.</span> <span class="s" data-src="ae306cb8">He described its jasper as blood-red, of the kind found in the basaltic trap of Hindustan, and its heliotrope, or bloodstone, as used in great profusion.</span> <span class="s" data-src="addca5e3">The yellow marble he saw mainly in the tombs of Itimad-ud-Daulah, where his sarcophagus and his wife’s are solid blocks of it, said to come from Gujarat.</span></p>
+</div>
+<details class="differs"><summary>Sources differ: where the lapis came from</summary><div class="differs-body"><p><span class="s" data-src="8b09b080">Voysey took the lapis lazuli of the Taj’s mosaic for a foreign stone, which he had not found in India and which was said to come from Ceylon and Tibet, and the stone most rarely used in the mosaic.</span> <span class="s" data-src="a08964cc b9736c19">Gems &amp; Gemology and the V&amp;A name Afghanistan.</span></p></div></details>
+<p class="sr-h">Today: a newspaper’s list</p>
+<div class="sr-txt">
+<p><span class="s" data-src="2b259cc4">A Deccan Herald feature lists the inlay’s stones each with countries in brackets, among them lapis lazuli from Afghanistan, malachite from South Africa, turquoise from Iran, coral from Italy and Japan, and jasper from Japan.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="route"/></svg>From a place a source names</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="route edge"/></svg>From beyond the frame</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="2" y="1" width="18" height="10" class="src"/></svg>A country a source names</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4" class="origin"/></svg>A town a source names</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="7.5" y="2.5" width="7" height="7" class="made"/></svg>Where Voysey says the stones were worked</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4" class="place"/></svg>Agra</li></ul>
+<p class="fig-cap">The map draws the Mughal-era sources only; Voysey’s rivers and the newspaper’s distant countries are in the lists beside it. The lines show only where a stone came from, not the road it took; a country’s line starts anywhere inside it. External boundaries of India as depicted by Survey of India; the neighbours from Natural Earth; Agra, Khotan, Kashgar, Pegu (Bago) and Cambay (Khambhat) placed from Wikidata.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 16 places</summary><div class="fig-scroll" role="region" aria-label="Where the stones came from, as a table" tabindex="0"><table><caption>Where the Mughal era’s stones came from, by source</caption><thead><tr><th scope="col">Place</th><th scope="col">Stones</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Afghanistan</th><td>lapis lazuli</td><td>Gems &amp; Gemology; the V&amp;A</td></tr>
+<tr><th scope="row">Persia</th><td>turquoise</td><td>Gems &amp; Gemology</td></tr>
+<tr><th scope="row">Khotan and Kashgar, Chinese Turkestan</th><td>nephrite jade</td><td>Gems &amp; Gemology; the V&amp;A</td></tr>
+<tr><th scope="row">Ceylon (Sri Lanka) and Pegu</th><td>rubies, sapphire, rock crystal</td><td>Gems &amp; Gemology</td></tr>
+<tr><th scope="row">The Deccan Traps, India</th><td>agates; rock crystal from India</td><td>Gems &amp; Gemology</td></tr>
+<tr><th scope="row">The Indian subcontinent</th><td>carnelian, heliotrope, agate</td><td>the V&amp;A</td></tr>
+<tr><th scope="row">The Sone, the Narmada and the Godavari</th><td>agates, carnelians, sards, said to come from them</td><td>Voysey, 1825</td></tr>
+<tr><th scope="row">Cambay</th><td>the great manufacture of those stones</td><td>Voysey, 1825</td></tr>
+<tr><th scope="row">The basaltic trap of Hindustan</th><td>blood-red jasper, of the kind found there</td><td>Voysey, 1825</td></tr>
+<tr><th scope="row">Gujarat</th><td>yellow marble, said to come from there</td><td>Voysey, 1825</td></tr>
+<tr><th scope="row">Ceylon and Tibet</th><td>lapis lazuli, said to come from them</td><td>Voysey, 1825</td></tr>
+<tr><th scope="row">Afghanistan</th><td>lapis lazuli, today</td><td>Deccan Herald</td></tr>
+<tr><th scope="row">South Africa</th><td>malachite, today</td><td>Deccan Herald</td></tr>
+<tr><th scope="row">Iran</th><td>turquoise, today</td><td>Deccan Herald</td></tr>
+<tr><th scope="row">Italy and Japan</th><td>coral, today</td><td>Deccan Herald</td></tr>
+<tr><th scope="row">Japan</th><td>jasper, today</td><td>Deccan Herald</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+</div>
+</section>

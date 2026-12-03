@@ -1,0 +1,385 @@
+<section class="kv-ch" id="making" data-label="How it is made" data-rail="Making" aria-labelledby="making-h">
+<style>
+#making .st-a { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1; stroke-linejoin: round; }
+#making .st-b { fill: var(--dye-agra-black-marble, var(--ink-2)); stroke: var(--ink-1); stroke-width: 1; stroke-linejoin: round; }
+#making .mk-key { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#making .mk-key li { position: relative; padding-inline-start: 26px; }
+#making .mk-key svg { position: absolute; inset-inline-start: 0; top: 0.2em; width: 18px; height: 14px; }
+#making .mk-notes { display: grid; gap: 10px; margin-top: 14px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#making .mk-notes li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
+#making .mk-who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#making .fig-body svg { margin-inline: auto; }
+#fig-mk-divider .dv-con { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-mk-divider .dv-inner { stroke-dasharray: 4 3; }
+#fig-mk-divider .dv-pin { fill: var(--ink-1); }
+#fig-mk-divider .dv-leg { stroke: var(--ink-1); stroke-width: 2.4; stroke-linecap: round; }
+#fig-mk-divider .dv-hinge { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mk-divider .dv-rad { stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 2 3; }
+#fig-mk-divider .dv-arc { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mk-divider .dv-mark { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-mk-divider .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#fig-mk-divider svg[data-upto="5"] .dv-con, #fig-mk-divider svg[data-upto="5"] .dv-arc, #fig-mk-divider svg[data-upto="5"] .dv-mark { opacity: 0.45; }
+#fig-mk-divider svg[data-upto="5"] [data-only="1"] { display: none; }
+#fig-mk-divider .dv-s.off { display: none; }
+#fig-mk-divider .fig-body svg { max-width: 420px; }
+#fig-mk-divider .dv-steps { display: grid; gap: 8px; margin-top: 14px; counter-reset: dv; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#fig-mk-divider .dv-steps li { position: relative; padding-inline-start: 30px; counter-increment: dv; }
+#fig-mk-divider .dv-steps li::before { content: counter(dv); position: absolute; inset-inline-start: 0; top: 0.05em; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--rule-strong); font: 600 var(--text-caption)/18px var(--font-ui); text-align: center; color: var(--ink-2); }
+#fig-mk-divider .dv-steps li.on { color: var(--ink-1); }
+#fig-mk-divider .dv-steps li.on::before { background: var(--ink-1); border-color: var(--ink-1); color: var(--ground); }
+#fig-mk-divider .dv-plates { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 14px; margin-top: 18px; align-items: start; }
+#fig-mk-divider .fig-key { margin-top: 14px; }
+#fig-mk-stages .tt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 14px; }
+#fig-mk-stages .tt-grid > li { min-width: 0; }
+#fig-mk-stages .tt-grid svg { width: 100%; height: auto; display: block; }
+#fig-mk-stages .tt-h { margin-top: 6px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-mk-stages .tt-h b { display: inline-block; min-width: 1.6em; font-variant-numeric: lining-nums tabular-nums; color: var(--ink-3); }
+#fig-mk-stages .tt-t { margin-top: 4px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#fig-mk-stages .tt-slab { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1; }
+#fig-mk-stages .tt-slab-edge { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+#fig-mk-stages .tt-paper { fill: var(--raised); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mk-stages .tt-pencil { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 2; }
+#fig-mk-stages .tt-trace { fill: none; stroke: var(--ink-1); stroke-width: 0.9; }
+#fig-mk-stages .tt-brass { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-mk-stages .tt-hatch { fill: url(#fig-mk-stages-hatch); stroke: none; }
+#fig-mk-stages .tt-hatch-l { stroke: var(--ink-3); stroke-width: 0.8; }
+#fig-mk-stages .tt-hole { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1; }
+#fig-mk-stages .tt-bench { fill: var(--sunk); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mk-stages .tt-groove { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-mk-stages .tt-arrow { stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-mk-stages .tt-glued { stroke-width: 2.2; }
+#fig-mk-stages .tt-rubber { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-mk-stages .tt-shine { fill: none; stroke: var(--ink-3); stroke-width: 1.4; stroke-linecap: round; }
+#fig-mk-stages .tt-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 22px; padding-top: 14px; border-top: 1px solid var(--rule); }
+#fig-mk-stages .tt-photos .plate .cap { font-size: var(--text-ui); }
+#fig-mk-order .fig-body svg { max-width: 560px; }
+#fig-mk-order .ord-box { fill: var(--raised); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mk-order .ord-box.o { stroke: var(--chart-emph); stroke-width: 2.2; }
+#fig-mk-order .ord-box.s { stroke: var(--chart-series); stroke-width: 2.2; stroke-dasharray: 5 2; }
+#fig-mk-order .ord-o { fill: none; stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-mk-order .ord-s { fill: none; stroke: var(--chart-series); stroke-width: 2.2; stroke-dasharray: 5 2; }
+#fig-mk-order .ord-g { fill: none; stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 1.5 3; }
+#fig-mk-order .lab.src { font-weight: 600; fill: var(--ink-1); }
+#fig-mk-order .lab.box { fill: var(--ink-1); }
+#fig-mk-order .lab.no { fill: var(--ink-3); }
+#fig-mk-order .mk-key .o { stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-mk-order .mk-key .s { stroke: var(--chart-series); stroke-width: 2.2; stroke-dasharray: 5 2; }
+#fig-mk-order .mk-key .g { stroke: var(--ink-3); stroke-width: 1.4; stroke-dasharray: 1.5 3; }
+#fig-mk-template .fig-body svg { max-width: 520px; }
+#fig-mk-template .tp-brass { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-mk-template .tp-hatch { fill: url(#fig-mk-template-hatch); }
+#fig-mk-template .tp-hatch-l { stroke: var(--ink-3); stroke-width: 0.8; }
+#fig-mk-template .tp-cut { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-mk-template .tp-pick { fill: var(--turmeric-wash); stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mk-template .tp-stone { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 3 3; }
+#fig-mk-template .tp-stone.off { display: none; }
+#fig-mk-template .tp-stone.now { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1.2; stroke-dasharray: none; }
+#fig-mk-template .tp-line { fill: none; stroke: var(--ink-1); stroke-width: 2.2; stroke-dasharray: 7 3; }
+#fig-mk-template .tp-lead { stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 2 3; fill: none; }
+#fig-mk-template .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#fig-mk-template .fig-key { margin-top: 14px; }
+#fig-mk-bench { --u: 16px; }
+#fig-mk-bench .dr { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px 16px; }
+#fig-mk-bench .dr > .plate { flex: none; width: auto; margin: 0; }
+#fig-mk-bench .dr-crop { position: relative; overflow: hidden; width: calc(var(--u) * var(--w)); height: calc(var(--u) * var(--h)); border-radius: var(--radius-plate); background: var(--sunk); }
+#fig-mk-bench .dr-crop img { position: absolute; max-width: none; height: auto; width: calc(var(--u) * var(--iw)); inset-inline-start: calc(var(--u) * var(--x) * -1); top: calc(var(--u) * var(--y) * -1); }
+#fig-mk-bench .dr .plate figcaption { margin-top: 6px; max-width: calc(var(--u) * 5.2); min-width: 4.5rem; }
+#fig-mk-bench .dr .plate .cap { font: 500 var(--text-caption)/1.35 var(--font-ui); font-style: normal; color: var(--ink-1); }
+#fig-mk-bench .dr .plate .cap i { font-family: var(--font-reading); font-size: var(--text-label); color: var(--ink-2); }
+#fig-mk-bench .dr-credits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px 18px; margin-top: 16px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-mk-bench .dr-credits li { display: block; }
+#fig-mk-bench .dr-credits .credit { display: inline; margin: 0; padding: 0; border: 0; }
+#fig-mk-bench .dr-credits b { font-weight: 600; color: var(--ink-2); }
+#fig-mk-bench .dr-inch { display: flex; flex-direction: column; gap: 4px; align-self: flex-end; font: 500 var(--text-caption)/1.2 var(--font-ui); color: var(--ink-2); }
+#fig-mk-bench .dr-inch i { display: block; width: var(--u); height: 8px; border: 1.5px solid var(--ink-1); border-top: 0; }
+#fig-mk-bench .dr-grinder { --w: 4.32; --h: 12.2; --iw: 8.306; --x: 1.661; --y: 0.664; }
+#fig-mk-bench .dr-blade { --w: 4.31; --h: 4.44; --iw: 12.69; --x: 4.822; --y: 1.015; }
+#fig-mk-bench .dr-bits { --w: 4.02; --h: 6.98; --iw: 6.18; --x: 0.433; --y: 1.978; }
+#fig-mk-bench .dr-disc { --w: 3.04; --h: 3.08; --iw: 4.673; --x: 0.701; --y: 2.71; }
+#fig-mk-bench .dr-strips { --w: 2.31; --h: 7.22; --iw: 7.44; --x: 1.935; --y: 3.795; }
+#fig-mk-bench .dr-hammer { --w: 1.98; --h: 10.58; --iw: 7.634; --x: 1.954; --y: 2.015; }
+#fig-mk-bench .dr-chisel { --w: 0.87; --h: 7.5; --iw: 6.203; --x: 2.233; --y: 2.605; }
+#fig-mk-bench .dr-engrave { --w: 1.94; --h: 7.56; --iw: 6.25; --x: 1.938; --y: 2.813; }
+#fig-mk-bench .dr-tools { --w: 4.29; --h: 8.29; --iw: 7.143; --x: 1.357; --y: 3.286; }
+@media (min-width: 768px) {
+  #fig-mk-stages .tt-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  #fig-mk-stages .tt-photos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #fig-mk-bench { --u: 21px; }
+  #fig-mk-bench .dr-credits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  #fig-mk-divider.mk-split, #fig-mk-template.mk-split, #fig-mk-order.mk-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #making .mk-split > figcaption { grid-column: 1 / -1; }
+  #making .mk-split > .fig-body { grid-column: 1; grid-row: 2 / span 2; }
+  #making .mk-split > .mk-side { grid-column: 2; grid-row: 2; margin-top: 18px; }
+  #making .mk-split > .fig-foot { grid-column: 2; grid-row: 3; }
+  #fig-mk-bench { --u: 24px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) #fig-mk-template .tp-stone { transition: opacity var(--dur-state) var(--ease-out); }
+}
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="making-h">A design set out with a divider, a template cut in brass, a groove for every stone</h2>
+<p class="t-lede"><span class="s" data-src="20bbed68">The GI application says product designs rest on the artisans’ experience, mostly by traditional techniques such as drawing by hand and copying drawing structures from actual pieces onto paper sheets.</span> <span class="s" data-src="89af04fa">Agra’s artisans use country-made machines for cutting, grinding, buffing and polishing stone, yet curvilinear designs still need skilful handling of chisel and hammer.</span></p>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate" id="pic-mk-opener">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-marble-artisan-demonstrating-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-marble-artisan-demonstrating-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-marble-artisan-demonstrating-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="640" alt="A man crouches over a large octagonal table top covered in an orange layer, setting stones into a pattern of blue and green rosettes, with a box of cut pieces beside him on the top." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A marble artisan in Agra demonstrating the inlaying process on an octagonal top.</p><p class="credit" data-credit="agra-marble-artisan-demonstrating"></p></figcaption>
+</figure></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide mk-split" id="fig-mk-divider" data-script="/monographs/agra-marble-inlay/figures/fig-mk-divider.js" data-facts="a8bcabbf 839974ce" aria-labelledby="fig-mk-divider-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mk-divider-t">A divider sets out a six-pointed star: a circle, its radius stepped six times round it, two triangles and a concentric circle</h3>
+<p class="chart-dek"><span class="s" data-src="a8bcabbf">In the GI’s method a master artist plans each design, dividing the marble panel into systematic sections with traditional geometric tools and making a final sketch at 1:1 scale.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 296" data-fit data-upto="5" role="img" aria-labelledby="fig-mk-divider-st fig-mk-divider-sd"><title id="fig-mk-divider-st">A six-pointed star set out with a divider, shown finished with its construction lines</title><desc id="fig-mk-divider-sd">A circle drawn with the divider at one opening. The same opening stepped round the circle marks six points, numbered 1 to 6. Joining every other point draws two triangles that cross. A smaller concentric circle passes through the six crossings. The finished star: six points in one stone around a hexagon in another, the construction lines left faint.</desc>
+<g class="dv-s" data-s="1"><circle class="dv-con" cx="164" cy="150" r="106"/><circle class="dv-pin" cx="164" cy="150" r="2.6"/></g><g class="dv-s dv-tool" data-s="1" data-only="1"><line class="dv-leg" x1="217" y1="58" x2="164" y2="150"/><line class="dv-leg" x1="217" y1="58" x2="270" y2="150"/><circle class="dv-hinge" cx="217" cy="58" r="5"/><text class="lab" x="227" y="62">prakaar</text><line class="dv-rad" x1="164" y1="150" x2="270" y2="150"/><text class="lab" x="217" y="166" text-anchor="middle">one opening</text></g><g class="dv-s" data-s="2"><path class="dv-arc" d="M154.38 30.05 A106 106 0 0 1 171.27 59.3"/><circle class="dv-mark" cx="164" cy="44" r="3"/><text class="lab" x="164" y="33" text-anchor="middle">1</text><path class="dv-arc" d="M263.07 81.7 A106 106 0 0 1 246.18 110.95"/><circle class="dv-mark" cx="255.8" cy="97" r="3"/><text class="lab" x="268.79" y="93.5" text-anchor="middle">2</text><path class="dv-arc" d="M272.69 201.65 A106 106 0 0 1 238.91 201.65"/><circle class="dv-mark" cx="255.8" cy="203" r="3"/><text class="lab" x="268.79" y="214.5" text-anchor="middle">3</text><path class="dv-arc" d="M173.62 269.95 A106 106 0 0 1 156.73 240.7"/><circle class="dv-mark" cx="164" cy="256" r="3"/><text class="lab" x="164" y="275" text-anchor="middle">4</text><path class="dv-arc" d="M64.93 218.3 A106 106 0 0 1 81.82 189.05"/><circle class="dv-mark" cx="72.2" cy="203" r="3"/><text class="lab" x="59.21" y="214.5" text-anchor="middle">5</text><path class="dv-arc" d="M55.31 98.35 A106 106 0 0 1 89.09 98.35"/><circle class="dv-mark" cx="72.2" cy="97" r="3"/><text class="lab" x="59.21" y="93.5" text-anchor="middle">6</text></g><g class="dv-s" data-s="3"><path class="dv-con" d="M164 44 L255.8 203 L72.2 203 Z"/><path class="dv-con" d="M255.8 97 L164 256 L72.2 97 Z"/></g><g class="dv-s" data-s="4"><circle class="dv-con dv-inner" cx="164" cy="150" r="61.2"/></g><g class="dv-s" data-s="5"><path class="st-a" d="M164 44 L194.6 97 L133.4 97 Z"/><path class="st-a" d="M255.8 97 L225.2 150 L194.6 97 Z"/><path class="st-a" d="M255.8 203 L194.6 203 L225.2 150 Z"/><path class="st-a" d="M164 256 L133.4 203 L194.6 203 Z"/><path class="st-a" d="M72.2 203 L102.8 150 L133.4 203 Z"/><path class="st-a" d="M72.2 97 L133.4 97 L102.8 150 Z"/><path class="st-b" d="M194.6 97 L225.2 150 L194.6 203 L133.4 203 L102.8 150 L133.4 97 Z"/></g>
+</svg>
+<div class="dv-plates">
+<figure class="plate" id="pic-mk-compass">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-compass-3bf395f7ea86-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-compass-3bf395f7ea86-500.jpg 500w, /monographs/agra-marble-inlay/img/field-compass-3bf395f7ea86-960.jpg 960w" sizes="(min-width: 1200px) 140px, 33vw" width="960" height="1705" alt="A small steel divider with a needle point and a knurled screw lying on a sheet ruled in one-inch squares; it spans about four and a half squares." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A metal compass photographed in Agra on the field team’s one-inch grid.</p><p class="credit" data-credit="field-compass-3bf395f7ea86"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-mk-itmad-wall">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/itmad-ud-daulah-inlaid-wall-500.jpg" srcset="/monographs/agra-marble-inlay/img/itmad-ud-daulah-inlaid-wall-500.jpg 500w, /monographs/agra-marble-inlay/img/itmad-ud-daulah-inlaid-wall-960.jpg 960w" sizes="(min-width: 1200px) 280px, 66vw" width="960" height="540" alt="A marble wall divided into framed panels, each filled with a lattice of six-pointed stars and hexagons inlaid in brown, yellow and black stone, with floral borders between them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Panels of six-pointed stars inlaid on a wall of the tomb of Itmad-ud-Daulah, Agra.</p><p class="credit" data-credit="itmad-ud-daulah-inlaid-wall"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="mk-side">
+<div class="fig-key" role="toolbar" aria-label="Steps of the construction" data-dv-tools>
+<button type="button" aria-pressed="false" tabindex="-1" data-step="1"><b>1</b> Circle</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-step="2"><b>2</b> Six steps</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-step="3"><b>3</b> Triangles</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-step="4"><b>4</b> Inner circle</button>
+<button type="button" aria-pressed="true" tabindex="0" data-step="5"><b>5</b> Star</button>
+</div>
+<ol class="dv-steps" data-dv-list>
+<li>Open the divider and draw the circle round a fixed point.</li>
+<li>Keep the same opening and step it round the circle: it fits six times.</li>
+<li>Join every other point: two triangles cross.</li>
+<li>Close the divider to a crossing and draw a concentric circle through all six.</li>
+<li class="on">The star: six points round a hexagon, one piece of stone for each.</li>
+</ol>
+<ul class="mk-notes">
+<li><span class="s" data-src="839974ce">The GI names the pen drill, barma, which makes rough outlines of patterns on the marble and carves designs, and the divider, prakaar, which draws concentric circles for geometric patterns.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 steps</summary><div class="fig-scroll" role="region" aria-label="The steps, as a table" tabindex="0"><table><caption>The construction, step by step</caption><thead><tr><th scope="col">Step</th><th scope="col">The divider</th><th scope="col">What it leaves</th></tr></thead><tbody>
+<tr><td>1</td><td>set to one opening, turned round a point</td><td>a circle</td></tr>
+<tr><td>2</td><td>the same opening, stepped round the circle</td><td>six equal points</td></tr>
+<tr><td>3</td><td>not used: a straight edge joins the points</td><td>two crossing triangles</td></tr>
+<tr><td>4</td><td>closed to a crossing, turned round the same point</td><td>a concentric circle through six crossings</td></tr>
+<tr><td>5</td><td>not used</td><td>a star of seven pieces: six points and a hexagon</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-mk-stages" data-facts="22c17098 4cd54950 a89dde1f 5d8f2ca5 e948191f a790ddb8 a640c825 786eb00e 63b5ec3e f011cc7e" aria-labelledby="fig-mk-stages-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mk-stages-t">One star through the GI’s ten stages, from a sketch on paper to a polished top</h3>
+<p class="chart-dek">One table top in every panel, drawn not to scale; each panel changes only what its stage changes.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="tt-grid">
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p1"><title id="fig-mk-stages-p1">Stage 1: The star sketched on paper, with a square of each of its two stones beside it.</title><rect class="tt-paper" x="10" y="10" width="130" height="130" rx="1.5"/><path class="tt-pencil" d="M75 29 L88.28 52 L114.84 52 L101.56 75 L114.84 98 L88.28 98 L75 121 L61.72 98 L35.16 98 L48.44 75 L35.16 52 L61.72 52 Z"/><path class="tt-pencil" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/><rect class="st-a" x="102" y="112" width="14" height="14"/><rect class="st-b" x="120" y="112" width="14" height="14"/></svg>
+<p class="tt-h"><b>1</b>Design and colours</p>
+<p class="tt-t"><span class="s" data-src="22c17098">Choosing the design involves setting its colour scheme and tonality and choosing different stones by their shades.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p2"><title id="fig-mk-stages-p2">Stage 2: A brass sheet with the star’s seven pieces cut out of it.</title><defs><pattern id="fig-mk-stages-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="tt-hatch-l" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="tt-brass" x="10" y="10" width="130" height="130" rx="1.5"/><rect class="tt-hatch" x="10" y="10" width="130" height="130" rx="1.5"/><path class="tt-hole" d="M75 21 L88.28 44 L61.72 44 Z"/><path class="tt-hole" d="M121.77 48 L108.49 71 L95.21 48 Z"/><path class="tt-hole" d="M121.77 102 L95.21 102 L108.49 79 Z"/><path class="tt-hole" d="M75 129 L61.72 106 L88.28 106 Z"/><path class="tt-hole" d="M28.23 102 L41.51 79 L54.79 102 Z"/><path class="tt-hole" d="M28.23 48 L54.79 48 L41.51 71 Z"/><path class="tt-hole" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/></svg>
+<p class="tt-h"><b>2</b>Templates</p>
+<p class="tt-t">Brass templates of every piece: <a class="kv-figref inline" href="#fig-mk-template" data-fig-ref></a></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p3"><title id="fig-mk-stages-p3">Stage 3: A blank white slab with two small stones on it.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><rect class="st-a" x="22" y="104" width="40" height="26" rx="1"/><rect class="st-b" x="70" y="104" width="34" height="26" rx="1"/><rect class="tt-slab-edge" x="10" y="10" width="130" height="130" rx="1.5"/></svg>
+<p class="tt-h"><b>3</b>Stones</p>
+<p class="tt-t"><span class="s" data-src="4cd54950">Base stones and inlay stones are sourced to suit the design, and the base stone may be white or black marble or soapstone.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p4"><title id="fig-mk-stages-p4">Stage 4: The star’s outline drawn on the slab.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="tt-trace" d="M75 29 L88.28 52 L114.84 52 L101.56 75 L114.84 98 L88.28 98 L75 121 L61.72 98 L35.16 98 L48.44 75 L35.16 52 L61.72 52 Z"/><path class="tt-trace" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/></svg>
+<p class="tt-h"><b>4</b>Traced</p>
+<p class="tt-t"><span class="s" data-src="a89dde1f">In the GI application’s method, craftsmen trace the design onto the base stone using a sharp tool.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p5"><title id="fig-mk-stages-p5">Stage 5: Seven cut pieces laid apart: six points and a hexagon.</title><rect class="tt-bench" x="10" y="10" width="130" height="130" rx="1.5"/><path class="st-a" d="M75 15 L88.28 38 L61.72 38 Z"/><path class="st-a" d="M126.96 45 L113.68 68 L100.4 45 Z"/><path class="st-a" d="M126.96 105 L100.4 105 L113.68 82 Z"/><path class="st-a" d="M75 135 L61.72 112 L88.28 112 Z"/><path class="st-a" d="M23.04 105 L36.32 82 L49.6 105 Z"/><path class="st-a" d="M23.04 45 L49.6 45 L36.32 68 Z"/><path class="st-b" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/></svg>
+<p class="tt-h"><b>5</b>Cut and shaped</p>
+<p class="tt-t"><span class="s" data-src="5d8f2ca5">The inlay stones are cut and shaped to the design on an emery wheel, and because each part is shaped individually the work is time consuming.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p6"><title id="fig-mk-stages-p6">Stage 6: The star sunk into the slab as empty grooves.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="tt-groove" d="M75 29 L88.28 52 L61.72 52 Z"/><path class="tt-groove" d="M114.84 52 L101.56 75 L88.28 52 Z"/><path class="tt-groove" d="M114.84 98 L88.28 98 L101.56 75 Z"/><path class="tt-groove" d="M75 121 L61.72 98 L88.28 98 Z"/><path class="tt-groove" d="M35.16 98 L48.44 75 L61.72 98 Z"/><path class="tt-groove" d="M35.16 52 L61.72 52 L48.44 75 Z"/><path class="tt-groove" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/></svg>
+<p class="tt-h"><b>6</b>Grooved</p>
+<p class="tt-t"><span class="s" data-src="e948191f">Grooves are cut into the base stone with a chisel so that the shaped stones fit them perfectly.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p7"><title id="fig-mk-stages-p7">Stage 7: Six pieces in their grooves and the last point above its groove, going in.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="st-a" d="M114.84 52 L101.56 75 L88.28 52 Z"/><path class="st-a" d="M114.84 98 L88.28 98 L101.56 75 Z"/><path class="st-a" d="M75 121 L61.72 98 L88.28 98 Z"/><path class="st-a" d="M35.16 98 L48.44 75 L61.72 98 Z"/><path class="st-a" d="M35.16 52 L61.72 52 L48.44 75 Z"/><path class="st-b" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/><path class="tt-groove" d="M75 29 L88.28 52 L61.72 52 Z"/><path class="st-a" d="M75 17 L88.28 40 L61.72 40 Z"/></svg>
+<p class="tt-h"><b>7</b>Set</p>
+<p class="tt-t">What holds each stone: <a class="kv-figref inline" href="#fig-cut-glue" data-fig-ref></a></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p8"><title id="fig-mk-stages-p8">Stage 8: Every piece in place, each with its glue line drawn heavy.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="st-a tt-glued" d="M75 29 L88.28 52 L61.72 52 Z"/><path class="st-a tt-glued" d="M114.84 52 L101.56 75 L88.28 52 Z"/><path class="st-a tt-glued" d="M114.84 98 L88.28 98 L101.56 75 Z"/><path class="st-a tt-glued" d="M75 121 L61.72 98 L88.28 98 Z"/><path class="st-a tt-glued" d="M35.16 98 L48.44 75 L61.72 98 Z"/><path class="st-a tt-glued" d="M35.16 52 L61.72 52 L48.44 75 Z"/><path class="st-b tt-glued" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/></svg>
+<p class="tt-h"><b>8</b>Dried</p>
+<p class="tt-t"><span class="s" data-src="a790ddb8">Once inlaid, the stones are left for some time to dry so that they are properly pasted.</span></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p9"><title id="fig-mk-stages-p9">Stage 9: The set star with a rubbing block lying on the face.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="st-a" d="M75 29 L88.28 52 L61.72 52 Z"/><path class="st-a" d="M114.84 52 L101.56 75 L88.28 52 Z"/><path class="st-a" d="M114.84 98 L88.28 98 L101.56 75 Z"/><path class="st-a" d="M75 121 L61.72 98 L88.28 98 Z"/><path class="st-a" d="M35.16 98 L48.44 75 L61.72 98 Z"/><path class="st-a" d="M35.16 52 L61.72 52 L48.44 75 Z"/><path class="st-b" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/><rect class="tt-rubber" x="88" y="96" width="44" height="30" rx="3" transform="rotate(-12 110 111)"/></svg>
+<p class="tt-h"><b>9</b>Ground</p>
+<p class="tt-t">How the face is ground and rubbed: <a class="kv-figref inline" href="#fig-cut-grits" data-fig-ref></a></p></li>
+<li><svg viewBox="0 0 150 150" role="img" aria-labelledby="fig-mk-stages-p10"><title id="fig-mk-stages-p10">Stage 10: The finished top, with a line of sheen across it.</title><rect class="tt-slab" x="10" y="10" width="130" height="130" rx="1.5"/><path class="st-a" d="M75 29 L88.28 52 L61.72 52 Z"/><path class="st-a" d="M114.84 52 L101.56 75 L88.28 52 Z"/><path class="st-a" d="M114.84 98 L88.28 98 L101.56 75 Z"/><path class="st-a" d="M75 121 L61.72 98 L88.28 98 Z"/><path class="st-a" d="M35.16 98 L48.44 75 L61.72 98 Z"/><path class="st-a" d="M35.16 52 L61.72 52 L48.44 75 Z"/><path class="st-b" d="M88.28 52 L101.56 75 L88.28 98 L61.72 98 L48.44 75 L61.72 52 Z"/><path class="tt-shine" d="M22 40 L40 22 M22 58 L58 22"/></svg>
+<p class="tt-h"><b>10</b>Polished</p>
+<p class="tt-t">The last polish, in the same figure: <a class="kv-figref inline" href="#fig-cut-grits" data-fig-ref></a></p></li>
+</ol>
+<div class="tt-photos">
+<figure class="plate" id="pic-mk-engrave-tips">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-engraving-tool-tips-753506913837-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-engraving-tool-tips-753506913837-500.jpg 500w, /monographs/agra-marble-inlay/img/field-engraving-tool-tips-753506913837-960.jpg 960w" sizes="(min-width: 768px) 220px, 50vw" width="960" height="1705" alt="The sharp points of two steel engraving tools, close up on a ruled sheet." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Beside stage 4: the pointed tips of two engraving tools, photographed in Agra.</p><p class="credit" data-credit="field-engraving-tool-tips-753506913837"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-mk-chisel-tips">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-sculpting-tool-tips-498a55690641-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-sculpting-tool-tips-498a55690641-500.jpg 500w, /monographs/agra-marble-inlay/img/field-sculpting-tool-tips-498a55690641-960.jpg 960w" sizes="(min-width: 768px) 220px, 50vw" width="960" height="1705" alt="Four steel rods with flat, bevelled chisel tips, their shanks bound with brass-coloured wire, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Beside stage 6: the flat tips of four sculpting tools.</p><p class="credit" data-credit="field-sculpting-tool-tips-498a55690641"></p></figcaption>
+</figure>
+<figure class="plate whole" id="pic-mk-table-in-progress">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-inlay-table-in-progress-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-inlay-table-in-progress-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-inlay-table-in-progress-960.jpg 960w" sizes="(min-width: 768px) 220px, 50vw" width="960" height="720" alt="A woman bends over a large octagonal marble top coated orange, working its border with a fine tool; blue flowers and a green centrepiece are already set in it, and a small bowl stands at its edge." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Beside stage 7: a table top being inlaid at a marble company in Agra.</p><p class="credit" data-credit="agra-inlay-table-in-progress"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-mk-polish-wheel">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-polishing-wheel-in-use-905553c37177-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-polishing-wheel-in-use-905553c37177-500.jpg 500w, /monographs/agra-marble-inlay/img/field-polishing-wheel-in-use-905553c37177-960.jpg 960w" sizes="(min-width: 768px) 220px, 50vw" width="960" height="1705" alt="A hand holds a small marble piece inlaid with a green and orange flower beside the white polishing wheel of an electric bench grinder." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Beside stage 9: a hand and an inlaid piece at the polishing wheel of a bench grinder.</p><p class="credit" data-credit="field-polishing-wheel-in-use-905553c37177"></p></figcaption>
+</figure>
+</div>
+<ul class="mk-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path class="st-a" d="M2 13 L9 1 L16 13 Z"/></svg>points: one stone, carnelian in the drawing</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path class="st-b" d="M5 1 L13 1 L17 7 L13 13 L5 13 L1 7 Z"/></svg>centre: a second stone, black marble in the drawing</li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 10 stages</summary><div class="fig-scroll" role="region" aria-label="The stages, as a table" tabindex="0"><table><caption>The GI’s stages, in its order</caption><thead><tr><th scope="col">Stage</th><th scope="col">What is done</th><th scope="col">The panel shows</th></tr></thead><tbody>
+<tr><td>1</td><td>design chosen, colour scheme and tonality set, stones chosen by shade</td><td>the star sketched, two stones beside it</td></tr>
+<tr><td>2</td><td>drawing traced on brass, cut into templates of every component</td><td>a brass sheet with the seven pieces cut out</td></tr>
+<tr><td>3</td><td>base and inlay stones sourced to suit the design</td><td>a white slab and two stones</td></tr>
+<tr><td>4</td><td>design traced onto the base with a sharp tool</td><td>the star’s outline on the slab</td></tr>
+<tr><td>5</td><td>stones cut and shaped on an emery wheel, each part alone</td><td>seven pieces cut</td></tr>
+<tr><td>6</td><td>grooves cut with a chisel for the shaped stones</td><td>the star sunk into the slab</td></tr>
+<tr><td>7</td><td>stones inlaid with glue</td><td>the last point going in</td></tr>
+<tr><td>8</td><td>left for some time to dry</td><td>every piece set, its glue line drawn</td></tr>
+<tr><td>9</td><td>ground and polished through graded grits, rubbed with pigments and wax</td><td>a rubbing block on the face</td></tr>
+<tr><td>10</td><td>hand polished with a powder on moist muslin; final polish with zinc powder</td><td>the finished top</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide mk-split" id="fig-mk-order" data-facts="a89dde1f 5d8f2ca5 e948191f 786eb00e 22d69abc 201daf78 fd8c4422 3993227a fbe2f6dc" aria-labelledby="fig-mk-order-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mk-order-t">Where the outline on the marble comes from: the GI and Gems &amp; Gemology mark it first; Core77 and Dastkari Haat Samiti mark it round stones already cut</h3>
+<p class="chart-dek"><span class="s" data-src="22d69abc fd8c4422">Core77 has the marble covered with henna paint and Dastkari Haat Samiti with red earth or a washable dye; in both, the cut pieces are laid on it and their outlines marked, Core77’s by scratching and Dastkari’s with a diamond-tipped stylus.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 280" data-fit role="img" aria-labelledby="fig-mk-order-st fig-mk-order-sd"><title id="fig-mk-order-st">Four sources’ orders of the work, side by side, with the same kind of step joined across them</title><desc id="fig-mk-order-sd">GI: 1 trace the design, 2 shape the stones, 3 cut grooves, 4 set in glue, 5 dry, 6 grind and polish. Core77: 1 grind the pieces to fit, 2 cover the plate with henna, 3 scratch the outlines round the pieces, 4 carve grooves, 5 glue, 6 smooth with a grindstone shard, which takes the henna off, 7 wax. Dastkari Haat Samiti: 1 the pieces ready, 2 stuck together, 3 laid on a surface coloured with red earth or a dye, 4 the outline marked with a stylus. Gems and Gemology: 1 the pattern drawn in henna, 2 a space carved, 3 filled with thin pieces and organic glue. The line joining the outline steps runs from the GI’s first step to Core77’s third, Dastkari’s fourth and Gems and Gemology’s first; the line joining the shaping steps runs from the GI’s second to the first of Core77 and Dastkari, so the two lines cross.</desc>
+<text class="lab src" x="37" y="22" text-anchor="middle">GI</text><text class="lab src" x="119" y="22" text-anchor="middle">Core77</text><text class="lab src" x="201" y="22" text-anchor="middle">Dastkari</text><text class="lab src" x="283" y="22" text-anchor="middle">G&amp;G</text><path class="ord-g" d="M68 116 C80 116 76 148 88 148"/><path class="ord-s" d="M68 84 C80 84 76 52 88 52"/><path class="ord-s" d="M150 52 C162 52 158 52 170 52"/><path class="ord-o" d="M68 52 C80 52 76 116 88 116"/><path class="ord-o" d="M150 116 C162 116 158 148 170 148"/><path class="ord-o" d="M232 148 C244 148 240 52 252 52"/><rect class="ord-box o" x="6" y="40" width="62" height="24" rx="3"/><text class="lab box" x="37" y="56.5" text-anchor="middle">trace</text><rect class="ord-box s" x="6" y="72" width="62" height="24" rx="3"/><text class="lab box" x="37" y="88.5" text-anchor="middle">shape</text><rect class="ord-box" x="6" y="104" width="62" height="24" rx="3"/><text class="lab box" x="37" y="120.5" text-anchor="middle">groove</text><rect class="ord-box" x="6" y="136" width="62" height="24" rx="3"/><text class="lab box" x="37" y="152.5" text-anchor="middle">set</text><rect class="ord-box" x="6" y="168" width="62" height="24" rx="3"/><text class="lab box" x="37" y="184.5" text-anchor="middle">dry</text><rect class="ord-box" x="6" y="200" width="62" height="24" rx="3"/><text class="lab box" x="37" y="216.5" text-anchor="middle">polish</text><rect class="ord-box s" x="88" y="40" width="62" height="24" rx="3"/><text class="lab box" x="119" y="56.5" text-anchor="middle">grind</text><rect class="ord-box" x="88" y="72" width="62" height="24" rx="3"/><text class="lab box" x="119" y="88.5" text-anchor="middle">henna</text><rect class="ord-box o" x="88" y="104" width="62" height="24" rx="3"/><text class="lab box" x="119" y="120.5" text-anchor="middle">scratch</text><rect class="ord-box" x="88" y="136" width="62" height="24" rx="3"/><text class="lab box" x="119" y="152.5" text-anchor="middle">carve</text><rect class="ord-box" x="88" y="168" width="62" height="24" rx="3"/><text class="lab box" x="119" y="184.5" text-anchor="middle">glue</text><rect class="ord-box" x="88" y="200" width="62" height="24" rx="3"/><text class="lab box" x="119" y="216.5" text-anchor="middle">smooth</text><rect class="ord-box" x="88" y="232" width="62" height="24" rx="3"/><text class="lab box" x="119" y="248.5" text-anchor="middle">wax</text><rect class="ord-box s" x="170" y="40" width="62" height="24" rx="3"/><text class="lab box" x="201" y="56.5" text-anchor="middle">pieces</text><rect class="ord-box" x="170" y="72" width="62" height="24" rx="3"/><text class="lab box" x="201" y="88.5" text-anchor="middle">stick</text><rect class="ord-box" x="170" y="104" width="62" height="24" rx="3"/><text class="lab box" x="201" y="120.5" text-anchor="middle">earth</text><rect class="ord-box o" x="170" y="136" width="62" height="24" rx="3"/><text class="lab box" x="201" y="152.5" text-anchor="middle">stylus</text><rect class="ord-box o" x="252" y="40" width="62" height="24" rx="3"/><text class="lab box" x="283" y="56.5" text-anchor="middle">henna</text><rect class="ord-box" x="252" y="72" width="62" height="24" rx="3"/><text class="lab box" x="283" y="88.5" text-anchor="middle">carve</text><rect class="ord-box" x="252" y="104" width="62" height="24" rx="3"/><text class="lab box" x="283" y="120.5" text-anchor="middle">fill</text>
+</svg></div>
+<div class="mk-side">
+<ul class="mk-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="o" x1="1" y1="7" x2="17" y2="7"/></svg>the outline marked on the marble</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="s" x1="1" y1="7" x2="17" y2="7"/></svg>the stones shaped</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="g" x1="1" y1="7" x2="17" y2="7"/></svg>the grooves cut</li>
+</ul>
+<ul class="mk-notes">
+<li><span class="mk-who">Gems &amp; Gemology, a journal paper</span><span class="s" data-src="3993227a">In the method Gems &amp; Gemology describes, a master artist known as the parchinkar first draws the pattern in henna dye on the marble’s surface.</span> <span class="s" data-src="fbe2f6dc">The carved space is filled with thin polished pieces of gem material fixed with organic glue, grooved to fit together so that the joins are almost invisible.</span></li>
+<li><span class="mk-who">Core77, a design magazine</span><span class="s" data-src="201daf78">After the inlays are in, a grindstone shard smooths the surface and removes the henna, and the piece is finished with a layer of wax.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 orders</summary><div class="fig-scroll" role="region" aria-label="The orders, as a table" tabindex="0"><table><caption>Each source’s order of the work</caption><thead><tr><th scope="col">Source</th><th scope="col">Outline marked</th><th scope="col">Stones shaped</th><th scope="col">Grooves cut</th><th scope="col">Steps in all</th></tr></thead><tbody>
+<tr><td>GI application</td><td>step 1, from the design</td><td>step 2</td><td>step 3</td><td>6</td></tr>
+<tr><td>Core77</td><td>step 3, round the pieces</td><td>step 1</td><td>step 4</td><td>7</td></tr>
+<tr><td>Dastkari Haat Samiti</td><td>step 4, round the pieces</td><td>step 1</td><td>not described</td><td>4</td></tr>
+<tr><td>Gems &amp; Gemology</td><td>step 1, in henna</td><td>not described</td><td>step 2</td><td>3</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide mk-split" id="fig-mk-template" data-script="/monographs/agra-marble-inlay/figures/fig-mk-template.js" data-facts="a640c825 094cf715" aria-labelledby="fig-mk-template-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mk-template-t">The brass template is the stone’s target: a piece is ground until its edge meets the template’s</h3>
+<p class="chart-dek"><span class="s" data-src="a640c825">The whole drawing is traced on a brass sheet, which a specialist cuts out accurately to make templates of every component of the design.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 214" data-fit role="img" aria-labelledby="fig-mk-template-st fig-mk-template-sd"><title id="fig-mk-template-st">A brass sheet cut into the templates of a star’s seven pieces, and one point’s template on its stone, enlarged</title><desc id="fig-mk-template-sd">On the left, a brass sheet with the star’s six points and its hexagon cut out of it; one point is marked. On the right, that point’s template outline, enlarged, laid on a slice of stone: the stone’s edge is shown before grinding and after each of three passes, the last meeting the template’s edge. The passes are drawn not to scale.</desc>
+<defs><pattern id="fig-mk-template-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line class="tp-hatch-l" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
+<text class="lab" x="8" y="24">brass templates</text>
+<text class="lab" x="320" y="24" text-anchor="end">one point on its stone</text>
+<rect class="tp-brass" x="8" y="44" width="148" height="152" rx="1.5"/><rect class="tp-hatch" x="8" y="44" width="148" height="152" rx="1.5"/><path class="tp-cut" d="M82 50 L102.21 85 L61.79 85 Z"/><path class="tp-cut" d="M142.62 85 L122.41 120 L102.21 85 Z"/><path class="tp-cut" d="M142.62 155 L102.21 155 L122.41 120 Z"/><path class="tp-cut" d="M82 190 L61.79 155 L102.21 155 Z"/><path class="tp-cut" d="M21.38 155 L41.59 120 L61.79 155 Z"/><path class="tp-cut" d="M21.38 85 L61.79 85 L41.59 120 Z"/><path class="tp-cut" d="M102.21 85 L122.41 120 L102.21 155 L61.79 155 L41.59 120 L61.79 85 Z"/><path class="tp-pick" d="M142.62 85 L122.41 120 L102.21 85 Z"/>
+<path class="tp-lead" d="M122 97 C 160 97, 180 118, 214 118"/>
+<path class="tp-stone" data-pass="0" d="M310.48 83.08 L250 187.83 L189.52 83.08 Z"/><path class="tp-stone" data-pass="1" d="M302.68 87.58 L250 178.83 L197.32 87.58 Z"/><path class="tp-stone" data-pass="2" d="M296.62 91.08 L250 171.83 L203.38 91.08 Z"/><path class="tp-stone tp-fit now" data-pass="3" d="M291.42 94.08 L250 165.83 L208.58 94.08 Z"/><path class="tp-line" d="M291.42 94.08 L250 165.83 L208.58 94.08 Z"/>
+<text class="lab" x="320" y="208" text-anchor="end" data-tp-word>edge meets the template</text>
+</svg></div>
+<div class="mk-side">
+<div class="fig-key" role="toolbar" aria-label="Grinding passes" data-tp-tools>
+<button type="button" aria-pressed="false" tabindex="-1" data-pass="0">Rough</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-pass="1">Pass 1</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-pass="2">Pass 2</button>
+<button type="button" aria-pressed="true" tabindex="0" data-pass="3">Pass 3</button>
+</div>
+<ul class="mk-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="tp-line" x1="1" y1="7" x2="17" y2="7"/></svg>the template’s edge</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="tp-stone" x1="1" y1="7" x2="17" y2="7"/></svg>the stone’s edge before each pass</li>
+</ul>
+<ul class="mk-notes">
+<li><span class="mk-who">Dastkari Haat Samiti, Agra, 2018</span><span class="s" data-src="094cf715">Dastkari Haat Samiti’s account of Agra stone inlay says each tiny piece is cut by hand on an electric turning wheel, with no pattern or guide for the individual bits.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>Both accounts</summary><div class="fig-scroll" role="region" aria-label="The accounts, as a table" tabindex="0"><table><caption>How a piece is brought to its shape</caption><thead><tr><th scope="col">Source</th><th scope="col">Guide for each piece</th></tr></thead><tbody>
+<tr><td>GI application</td><td>a brass template for every component, cut by a specialist</td></tr>
+<tr><td>Dastkari Haat Samiti</td><td>none for the individual bits; each cut by hand on an electric wheel</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-mk-bench" data-facts="ce42ae67 121bdb9c 16e86e91" aria-labelledby="fig-mk-bench-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mk-bench-t">Nine tools photographed in Agra in November 2026, each on a one-inch grid, set here at one scale</h3>
+<p class="chart-dek"><span class="s" data-src="ce42ae67">The GI names the flat chisel, chheeni, which carves fine details on the marble surface, and the cold chisel, tanki, which cuts the raw slab to the product’s basic shape.</span> <span class="s" data-src="121bdb9c">The hammer, hatora, drives the chisel through raw marble for both sculpting and carving.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="dr">
+<p class="dr-inch"><i></i>1 inch</p>
+<figure class="plate dr-grinder" id="pic-mk-grinder"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-angle-grinder-99b65d7eeeba-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-angle-grinder-99b65d7eeeba-500.jpg 500w, /monographs/agra-marble-inlay/img/field-angle-grinder-99b65d7eeeba-960.jpg 960w" sizes="(min-width: 1200px) 200px, (min-width: 768px) 175px, 133px" width="960" height="1705" alt="An electric angle grinder with a blue body, black head and a small disc on its guard, lying along a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Angle grinder</p></figcaption></figure>
+<figure class="plate dr-blade" id="pic-mk-blade"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-cutting-blade-c53e73be3c07-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-cutting-blade-c53e73be3c07-500.jpg 500w, /monographs/agra-marble-inlay/img/field-cutting-blade-c53e73be3c07-960.jpg 960w" sizes="(min-width: 1200px) 305px, (min-width: 768px) 267px, 204px" width="960" height="540" alt="A flat steel cutting disc with curved slots round its rim and a bright centre, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Four-inch cutting blade for marble</p></figcaption></figure>
+<figure class="plate dr-bits" id="pic-mk-bits"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-cutting-bits-grid-12a4f4c3f04e-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-cutting-bits-grid-12a4f4c3f04e-500.jpg 500w, /monographs/agra-marble-inlay/img/field-cutting-bits-grid-12a4f4c3f04e-960.jpg 960w" sizes="(min-width: 1200px) 149px, (min-width: 768px) 130px, 99px" width="960" height="1705" alt="A torn blue plastic packet holding eight small gold-coloured cutting discs and two thin steel spindles, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Marble cutting discs and two spindles, in their packet</p></figcaption></figure>
+<figure class="plate dr-disc" id="pic-mk-disc"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-cutting-disc-3a69826e2e20-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-cutting-disc-3a69826e2e20-500.jpg 500w, /monographs/agra-marble-inlay/img/field-cutting-disc-3a69826e2e20-960.jpg 960w" sizes="(min-width: 1200px) 113px, (min-width: 768px) 99px, 75px" width="960" height="1705" alt="A small dark cutting blade whose orange and blue paper label is torn at the centre hole, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Cutting blade with its paper label</p></figcaption></figure>
+<figure class="plate dr-strips" id="pic-mk-strips"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-strip-blade-grid-682506e36dd1-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-strip-blade-grid-682506e36dd1-500.jpg 500w, /monographs/agra-marble-inlay/img/field-strip-blade-grid-682506e36dd1-960.jpg 960w" sizes="(min-width: 1200px) 179px, (min-width: 768px) 157px, 120px" width="960" height="1705" alt="Two flat steel strips, one crusted white, each with a slot at one end, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Two strip blades</p></figcaption></figure>
+<figure class="plate dr-hammer" id="pic-mk-hammer"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-flat-hammer-7c976955e9a7-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-flat-hammer-7c976955e9a7-500.jpg 500w, /monographs/agra-marble-inlay/img/field-flat-hammer-7c976955e9a7-960.jpg 960w" sizes="(min-width: 1200px) 184px, (min-width: 768px) 161px, 123px" width="960" height="1705" alt="A long, flat, rusted iron bar lying along a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Flat hammer; <i>hatora, the GI’s hammer</i></p></figcaption></figure>
+<figure class="plate dr-chisel" id="pic-mk-chisel"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-sculpting-tool-f79bfc2b469d-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-sculpting-tool-f79bfc2b469d-500.jpg 500w, /monographs/agra-marble-inlay/img/field-sculpting-tool-f79bfc2b469d-960.jpg 960w" sizes="(min-width: 1200px) 149px, (min-width: 768px) 131px, 100px" width="960" height="1705" alt="A long thin dark steel rod with a small flat tip, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Sculpting tool</p></figcaption></figure>
+<figure class="plate dr-engrave" id="pic-mk-engrave"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-engraving-tools-grid-627a259f748f-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-engraving-tools-grid-627a259f748f-500.jpg 500w, /monographs/agra-marble-inlay/img/field-engraving-tools-grid-627a259f748f-960.jpg 960w" sizes="(min-width: 1200px) 150px, (min-width: 768px) 132px, 100px" width="960" height="1705" alt="Two steel rods, one thick and pale, one thin and dark, each sharpened to a point, on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Two sculpting and engraving tools</p></figcaption></figure>
+<figure class="plate dr-tools" id="pic-mk-tools"><div class="ph dr-crop"><img src="/monographs/agra-marble-inlay/img/field-sculpting-tools-grid-e4ad28b846c5-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-sculpting-tools-grid-e4ad28b846c5-500.jpg 500w, /monographs/agra-marble-inlay/img/field-sculpting-tools-grid-e4ad28b846c5-960.jpg 960w" sizes="(min-width: 1200px) 172px, (min-width: 768px) 151px, 115px" width="960" height="1705" alt="Four steel rods of different thickness with flat chisel tips, lying side by side on a sheet ruled in one-inch squares." loading="lazy" decoding="async"></div><figcaption><p class="cap">Four sculpting tools</p></figcaption></figure>
+</div>
+<ul class="dr-credits"><li><b>Angle grinder.</b> <p class="credit" data-credit="field-angle-grinder-99b65d7eeeba"></p></li><li><b>Four-inch cutting blade for marble.</b> <p class="credit" data-credit="field-cutting-blade-c53e73be3c07"></p></li><li><b>Marble cutting discs and two spindles, in their packet.</b> <p class="credit" data-credit="field-cutting-bits-grid-12a4f4c3f04e"></p></li><li><b>Cutting blade with its paper label.</b> <p class="credit" data-credit="field-cutting-disc-3a69826e2e20"></p></li><li><b>Two strip blades.</b> <p class="credit" data-credit="field-strip-blade-grid-682506e36dd1"></p></li><li><b>Flat hammer.</b> <p class="credit" data-credit="field-flat-hammer-7c976955e9a7"></p></li><li><b>Sculpting tool.</b> <p class="credit" data-credit="field-sculpting-tool-f79bfc2b469d"></p></li><li><b>Two sculpting and engraving tools.</b> <p class="credit" data-credit="field-engraving-tools-grid-627a259f748f"></p></li><li><b>Four sculpting tools.</b> <p class="credit" data-credit="field-sculpting-tools-grid-e4ad28b846c5"></p></li></ul>
+<ul class="mk-notes">
+<li><span class="s" data-src="16e86e91">The GI application lists simple stone-carving tools that include the Handle, Cutter, Ramma, Hand Bitt, Rinch (Key), Chaini, Takim Nipple, Chapni, Ari, File and Reti.</span></li>
+<li>Each tile is cropped from its photograph and scaled so that the grid’s squares match, by eye; a tool’s name is the field record’s, and a GI name stands beside it only where the two name the same tool.</li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 tools</summary><div class="fig-scroll" role="region" aria-label="The tools, as a table" tabindex="0"><table><caption>The tools in the drawer</caption><thead><tr><th scope="col">Field record’s name</th><th scope="col">GI name</th></tr></thead><tbody>
+<tr><td>Angle grinder</td><td>none matched</td></tr>
+<tr><td>Four-inch cutting blade for marble</td><td>none matched</td></tr>
+<tr><td>Marble cutting discs and two spindles, in their packet</td><td>none matched</td></tr>
+<tr><td>Cutting blade with its paper label</td><td>none matched</td></tr>
+<tr><td>Two strip blades</td><td>none matched</td></tr>
+<tr><td>Flat hammer</td><td>hatora (hammer)</td></tr>
+<tr><td>Sculpting tool</td><td>none matched</td></tr>
+<tr><td>Two sculpting and engraving tools</td><td>none matched</td></tr>
+<tr><td>Four sculpting tools</td><td>none matched</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>

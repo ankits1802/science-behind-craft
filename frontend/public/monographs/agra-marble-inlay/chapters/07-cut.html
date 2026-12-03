@@ -1,0 +1,383 @@
+<section class="kv-ch" id="cut" data-label="Abrasive, bow and glue" data-rail="Cut" aria-labelledby="cut-h">
+<style>
+#cut .fig-body svg { margin-inline: auto; }
+#cut .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#cut .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#cut .ct-notes { display: grid; gap: 10px; margin-top: 14px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#cut .ct-notes li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
+#cut .ct-who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#cut .ct-data { font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-3); }
+#cut .ct-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+#cut .ct-plates .plate .cap { font-size: var(--text-ui); }
+#cut .ct-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#cut .ct-key li { position: relative; padding-inline-start: 26px; }
+#cut .ct-key svg { position: absolute; inset-inline-start: 0; top: 0.2em; width: 18px; height: 14px; }
+#fig-cut-bow .fig-body svg { max-width: 520px; }
+#fig-cut-bow .bw-base { fill: var(--rule); stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-bow .bw-post { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-bow .bw-spindle { stroke: var(--ink-1); stroke-width: 3; stroke-linecap: round; }
+#fig-cut-bow .bw-drum { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-cut-bow .bw-band { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-cut-bow .bw-rod { fill: none; stroke: var(--ink-1); stroke-width: 4; stroke-linecap: round; }
+#fig-cut-bow .bw-wheel { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-cut-bow .bw-hub { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-bow .bw-piece { fill: var(--dye-agra-carnelian, var(--ink-2)); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-bow .bw-lead { stroke: var(--ink-3); stroke-width: 1; }
+#fig-cut-wear .fig-body svg { max-width: 520px; }
+#fig-cut-wear .wr-matrix { fill: var(--ink-2); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-wear .wr-grain { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; }
+#fig-cut-wear .wr-stone { fill: var(--rule); stroke: none; }
+#fig-cut-wear .wr-surf { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-linejoin: round; }
+#fig-cut-wear .wr-crack { fill: none; stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-wear .wr-chip { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-wear .wr-low { fill: var(--chart-band); }
+#fig-cut-wear .wr-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-cut-wear .wr-tick { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-cut-wear .wr-tick.em { stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-cut-motor .fig-body svg { max-width: 440px; }
+#fig-cut-motor .wj-screen { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-motor .wj-grid { stroke: var(--rule); stroke-width: 0.8; }
+#fig-cut-motor .wj-draw { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 5 2; }
+#fig-cut-motor .wj-arrow { stroke: var(--ink-2); stroke-width: 1.4; }
+#fig-cut-motor .wj-head { fill: var(--ink-2); }
+#fig-cut-motor .wj-slab { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-motor .wj-kerf { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-cut-motor .wj-nozzle { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-motor .wj-jet { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 2; }
+#fig-cut-grits .gr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+#fig-cut-grits .gr-row h4 { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-cut-grits .gr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+#fig-cut-grits .gr-pair svg { width: 100%; height: auto; display: block; }
+#fig-cut-grits .gr-w { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-cut-grits .gr-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-grits .gr-stone { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-grits .gr-block { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-grits .gr-dot { fill: var(--ink-2); }
+#fig-cut-grits .gr-layer { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1; stroke-dasharray: 3 2; }
+#fig-cut-grits .gr-cloth { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-grits .gr-weave { stroke: var(--rule-strong); stroke-width: 0.8; }
+#fig-cut-grits .gr-powder { fill: var(--ink-3); }
+#fig-cut-glue .fig-body svg { max-width: 460px; }
+#fig-cut-glue .gl-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-glue .gl-stone { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-glue .gl-line { fill: var(--ink-2); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-glue .gl-lead { stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-glue .gl-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
+#fig-cut-glue .gl-cards button { display: block; width: 100%; min-height: 44px; padding: 10px 12px; text-align: start; border: 1px solid var(--rule-strong); border-radius: var(--radius-control); background: var(--raised); color: var(--ink-1); font: 400 var(--text-body-sm)/1.4 var(--font-reading); cursor: pointer; }
+#fig-cut-glue .gl-cards button b { display: block; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#fig-cut-glue .gl-cards button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); }
+#fig-cut-glue .gl-cards button[aria-pressed="true"] b { color: var(--indigo-hover); }
+#fig-cut-glue .gl-now { margin-top: 10px; font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-cut-heat .fig-body svg { max-width: 420px; }
+#fig-cut-heat .ht-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-cut-heat .ht-grid { stroke: var(--chart-grid); stroke-width: 0.8; }
+#fig-cut-heat .ht-month { stroke: var(--series-heat); stroke-width: 2; }
+#fig-cut-heat .ht-agra { stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-cut-heat .ht-wax { fill: var(--chart-series); opacity: 0.35; }
+#fig-cut-heat .ht-lac { fill: var(--chart-series); opacity: 0.35; }
+#fig-cut-heat .ht-edge { stroke: var(--chart-series); stroke-width: 2; }
+#fig-cut-heat .ht-other { stroke: var(--chart-series); stroke-width: 1.4; stroke-dasharray: 3 3; }
+#fig-cut-heat .ht-up { stroke: var(--ink-2); stroke-width: 1.4; fill: none; }
+#fig-cut-heat .ht-head { stroke: var(--ink-2); stroke-width: 1.4; fill: none; }
+#fig-cut-heat .ct-key .m { stroke: var(--series-heat); stroke-width: 2; }
+#fig-cut-heat .ct-key .a { stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-cut-heat .ct-key .w { fill: var(--chart-series); opacity: 0.35; }
+#fig-cut-henna .fig-body svg { max-width: 520px; }
+#fig-cut-henna .hn-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-henna .hn-henna { fill: var(--dye-agra-henna, var(--rule-strong)); stroke: none; }
+#fig-cut-henna .hn-scratch { fill: none; stroke: var(--dye-agra-makrana, var(--ground)); stroke-width: 2.4; stroke-linejoin: round; }
+#fig-cut-henna .mol-b { stroke: var(--ink-1); stroke-width: 1.6; stroke-linecap: round; }
+#fig-cut-henna .lab.mol-o { fill: var(--ink-1); font-weight: 600; }
+#fig-cut-henna .hn-leaf { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-henna .hn-law { fill: var(--chart-emph); }
+#fig-cut-henna .hn-lead { stroke: var(--ink-2); stroke-width: 1; }
+@media (min-width: 768px) {
+  #cut .ct-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fig-cut-motor .ct-plates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #fig-cut-grits .gr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fig-cut-glue .gl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) {
+  #cut .ct-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #cut .ct-pair > .kv-fig { margin-block: 8px; }
+  #cut .ct-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #cut .ct-split > figcaption { grid-column: 1 / -1; }
+  #cut .ct-split > .fig-body { grid-column: 1; grid-row: 2 / span 2; }
+  #cut .ct-split > .ct-side { grid-column: 2; grid-row: 2; margin-top: 18px; }
+  #cut .ct-split > .fig-foot { grid-column: 2; grid-row: 3; }
+}
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="cut-h">A wheel turned by a bow, a grit harder than the stone, a glue that holds it: how a stone is cut, set and finished</h2>
+<p class="t-lede"><span class="s" data-src="99637fdd">Lapidaries shape the gemstones on a hand-driven tool called Saan &amp; Kamaani, holding tiny pieces in their fingertips against an emery wheel turned by a cane rod with a leather band.</span></p>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate whole" id="pic-ct-opener">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="720" alt="Close view of a grinding wheel on a horizontal spindle between two white posts: a yellow cord is wound round a wooden drum on the spindle and runs up to a rod, and coloured chips of stone lie on the floor below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A craftsman cutting stone at a bow-driven wheel at a marble company in Agra; its record says the pieces on the floor are soon to be flower petals.</p><p class="credit" data-credit="agra-cutting-petals-at-wheel"></p></figcaption>
+</figure></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-bow" data-facts="99637fdd 10b59bef d04e2883 804843fc" aria-labelledby="fig-cut-bow-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-bow-t">Saan &amp; Kamaani: a cane rod’s leather band turns the emery wheel, and the fingertips hold the piece to its rim</h3>
+<p class="chart-dek"><span class="s" data-src="10b59bef">A watercolour done in Lucknow, probably about 1815 to 1820, now in the V&amp;A, shows a woman polishing carnelians with a bow lathe, seated at a wheel.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 222" data-fit role="img" aria-labelledby="fig-cut-bow-st fig-cut-bow-sd"><title id="fig-cut-bow-st">The hand-driven wheel, drawn after the photographs beside it</title><desc id="fig-cut-bow-sd">A horizontal spindle rests on two posts set in a base. A drum on the spindle carries a leather band wound round it; the band’s two ends run up to the ends of a long cane rod held above. At the right end of the spindle stands the emery wheel, seen edge on, and a small piece is held to its rim by the fingertips. Not to scale.</desc>
+<rect class="bw-base" x="16" y="184" width="300" height="14" rx="2"/><rect class="bw-post" x="96" y="112" width="20" height="74" rx="2"/><rect class="bw-post" x="212" y="112" width="20" height="74" rx="2"/><line class="bw-spindle" x1="70" y1="126" x2="268" y2="126"/><rect class="bw-drum" x="134" y="111" width="58" height="30" rx="4"/><path class="bw-band" d="M152 111 L170 141 M162 111 L180 141"/><path class="bw-rod" d="M30 70 Q 150 52 262 74"/><path class="bw-band" d="M34 70 L152 111 M170 141 C 200 150 236 110 258 74"/><ellipse class="bw-wheel" cx="280" cy="126" rx="13" ry="54"/><ellipse class="bw-hub" cx="280" cy="126" rx="4" ry="12"/><path class="bw-piece" d="M292 86 L306 78 L304 94 Z"/><text class="lab" x="30" y="44">cane rod</text><line class="bw-lead" x1="56" y1="49" x2="66" y2="66"/><text class="lab" x="40" y="114">leather band</text><line class="bw-lead" x1="92" y1="104" x2="108" y2="94"/><text class="lab" x="16" y="160">spindle</text><line class="bw-lead" x1="44" y1="150" x2="76" y2="128"/><text class="lab" x="316" y="214" text-anchor="end">emery wheel</text><line class="bw-lead" x1="290" y1="203" x2="284" y2="181"/><text class="lab" x="316" y="44" text-anchor="end">piece held in</text><text class="lab" x="316" y="60" text-anchor="end">the fingertips</text><line class="bw-lead" x1="300" y1="65" x2="300" y2="80"/>
+</svg></div>
+<div class="ct-side">
+<ul class="ct-notes">
+<li><span class="ct-who">Gems &amp; Gemology, on the Mughal workshops</span><span class="s" data-src="d04e2883">Gems &amp; Gemology says that in advanced inlays a bow saw coated with abrasives was used to fashion the slivers of gem material.</span></li>
+<li><span class="ct-who">Indian Council of Agricultural Research, on lac</span><span class="s" data-src="804843fc">The residue left after extracting the dye from lac was made into a grinding wheel for jade, a technique still used today.</span></li>
+</ul>
+<div class="ct-plates">
+<figure class="plate" id="pic-ct-row-of-wheels">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg" srcset="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg 500w, /monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-960.jpg 960w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw" width="960" height="720" alt="Four young men sit in a row at grinding wheels on horizontal spindles fixed in a stone bench; the nearest draws a long rod whose cord is wound round his spindle, and a bowl of water stands beside each wheel." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Workers grinding marble at bow-driven wheels near the entrance to the Taj Mahal, June 2006.</p><p class="credit" data-credit="marble-grinding-near-taj-2006"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-ct-taj-ganj-wheel">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-960.jpg 960w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw" width="960" height="1280" alt="A man seated on the floor holds a piece to a grey wheel on a spindle between two stone posts, a long rod across the spindle; inlaid round table tops lean against the wall behind him." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A craftsman shaping a piece at a bow-driven wheel in Taj Ganj, Agra, inlaid plates behind him, 8 November 2015.</p><p class="credit" data-credit="taj-ganj-craftsman-at-wheel"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 parts</summary><div class="fig-scroll" role="region" aria-label="The parts, as a table" tabindex="0"><table><caption>The hand-driven wheel’s parts, as the GI names them</caption><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>cane rod</td><td>carries the leather band</td></tr>
+<tr><td>leather band</td><td>turns the wheel, by hand</td></tr>
+<tr><td>emery wheel</td><td>shapes the piece held to it</td></tr>
+<tr><td>fingertips</td><td>hold the tiny piece to the wheel</td></tr>
+<tr><td>spindle, posts and drum</td><td>drawn from the photographs; the GI does not name them</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-wear" data-facts="6d0f097b abe8673e 4800f2a2 2996bd95 c5b839f7" aria-labelledby="fig-cut-wear-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-wear-t">What grinds what: the wear rate drops suddenly once the worn stone’s hardness reaches about 0.8 of the abrasive’s</h3>
+<p class="chart-dek"><span class="s" data-src="6d0f097b">In abrasive wear the abrasive’s hardness difference with the wearing material is key; the wear rate suddenly decreases at a material-to-abrasive hardness ratio of around 0.8.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 336" data-fit role="img" aria-labelledby="fig-cut-wear-st fig-cut-wear-sd"><title id="fig-cut-wear-st">Emery in section, one grain at work in two ways, and the hardness ratio at which wear drops</title><desc id="fig-cut-wear-sd">Top: a section through emery, angular corundum grains set in magnetite or hematite. Middle: one grain on a stone’s surface, on the left pushing up a plastic groove with ridges on either side, on the right breaking the surface in brittle fracture, cracks running sideways beneath the groove and chips thrown off. Bottom: a ruler of the worn material’s hardness divided by the abrasive’s, from 0 past 1, marked at 0.8, where the wear rate drops suddenly. Not to scale.</desc>
+<text class="lab k" x="8" y="16">EMERY, IN SECTION</text><rect class="wr-matrix" x="8" y="26" width="312" height="58" rx="2"/><path class="wr-grain" d="M15 42 L20 33 L29 37 L26 47 L19 46 Z"/><path class="wr-grain" d="M39 64 L46 53 L57 59 L54 71 L45 70 Z"/><path class="wr-grain" d="M59 38 L68 25 L81 33 L78 47 L67 46 Z"/><path class="wr-grain" d="M89 60 L94 51 L103 55 L100 65 L93 64 Z"/><path class="wr-grain" d="M113 44 L120 33 L131 39 L128 51 L119 50 Z"/><path class="wr-grain" d="M139 68 L148 55 L161 63 L158 77 L147 76 Z"/><path class="wr-grain" d="M163 40 L168 31 L177 35 L174 45 L167 44 Z"/><path class="wr-grain" d="M187 60 L194 49 L205 55 L202 67 L193 66 Z"/><path class="wr-grain" d="M211 46 L220 33 L233 41 L230 55 L219 54 Z"/><path class="wr-grain" d="M241 66 L246 57 L255 61 L252 71 L245 70 Z"/><path class="wr-grain" d="M261 40 L268 29 L279 35 L276 47 L267 46 Z"/><path class="wr-grain" d="M285 58 L294 45 L307 53 L304 67 L293 66 Z"/><text class="lab" x="8" y="102">corundum grains, the cutting part,</text><text class="lab" x="8" y="118">set in magnetite or hematite</text><text class="lab k" x="8" y="140">ONE GRAIN ON THE STONE</text><path class="wr-surf" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186"/><path class="wr-grain" d="M76 160 L86 146 L100 152 L98 170 L84 176 Z"/><path class="wr-stone" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186 L156 214 L8 214 Z"/><text class="lab" x="82" y="232" text-anchor="middle">a plastic groove</text><path class="wr-surf" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186"/><path class="wr-stone" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186 L320 214 L172 214 Z"/><path class="wr-crack" d="M232 198 L214 206 M250 198 L270 205 M241 198 L241 210"/><path class="wr-chip" d="M264 176 L272 170 L276 178 Z M208 172 L214 166 L218 174 Z"/><path class="wr-grain" d="M232 160 L242 146 L256 152 L254 170 L240 176 Z"/><text class="lab" x="246" y="232" text-anchor="middle">brittle fracture</text><text class="lab k" x="8" y="262">THE HARDNESS RATIO</text><rect class="wr-low" x="213.33" y="270" width="98.67" height="18"/><line class="wr-axis" x1="16" y1="288" x2="312" y2="288"/><line class="wr-tick" x1="16" y1="284" x2="16" y2="293"/><line class="wr-tick em" x1="213.33" y1="266" x2="213.33" y2="293"/><line class="wr-tick" x1="262.67" y1="284" x2="262.67" y2="293"/><text class="ax" x="16" y="308" text-anchor="start">0</text><text class="ax" x="213.33" y="308" text-anchor="middle">0.8</text><text class="ax" x="262.67" y="308" text-anchor="middle">1</text><text class="lab" x="207.33" y="282" text-anchor="end">wear rate higher</text><text class="lab strong" x="219.33" y="282">drops</text><text class="lab" x="8" y="328">worn material’s hardness ÷ the abrasive’s</text>
+</svg></div>
+<div class="ct-side">
+<ul class="ct-notes">
+<li><span class="ct-who">Emery</span><span class="s" data-src="abe8673e">Emery is a mechanical admixture of corundum and magnetite or hematite; its corundum gives it its abrasive qualities, and its abrasive efficiency varies with the percentage of corundum.</span></li>
+<li><span class="ct-who">Two ways to wear</span><span class="s" data-src="4800f2a2">Abrasive wear arises either from plastic deformation forming a groove or from brittle fracture, in which lateral cracks beneath a plastic groove produce chips that are removed.</span></li>
+<li><span class="ct-who">The grain’s edge</span><span class="s" data-src="2996bd95">Corundum that persistently breaks regularly loses its cutting efficiency, because it is the irregular fracture that produces the best cutting edge.</span> <span class="s" data-src="c5b839f7">A corundum’s hardness is often misjudged: made into a wheel it may cut less well than another of the same hardness, because their cutting efficiency differs.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 3 rules</summary><div class="fig-scroll" role="region" aria-label="The rules, as a table" tabindex="0"><table><caption>What the drawing rests on</caption><thead><tr><th scope="col">Panel</th><th scope="col">Stated value or rule</th></tr></thead><tbody>
+<tr><td>Emery</td><td>corundum with magnetite or hematite; more corundum, more efficient</td></tr>
+<tr><td>One grain</td><td>a plastic groove, or brittle fracture with lateral cracks and chips</td></tr>
+<tr><td>The ratio</td><td>wear rate drops suddenly at a hardness ratio of about 0.8</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-cut-motor" data-facts="f2b5ac95 2a248ca1 2550dff1" aria-labelledby="fig-cut-motor-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-motor-t">From the bow to the motor and the water jet: what powers the cut today</h3>
+<p class="chart-dek"><span class="s" data-src="f2b5ac95">Outlook Traveller writes that for a marble inlay artefact the marble is chiselled with a diamond-tipped chisel, while the stones are cut and shaped with a hand-operated machine.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-cut-motor-st fig-cut-motor-sd"><title id="fig-cut-motor-st">A drawing on a screen grid guiding a water jet through a slab</title><desc id="fig-cut-motor-sd">On the left, a computer drawing of one star point on a grid. An arrow leads to a nozzle above a marble slab, its thin jet cutting the same point’s outline through the slab. Not to scale.</desc>
+<text class="lab k" x="8" y="16">FOR INTRICATE WORK</text><rect class="wj-screen" x="8" y="28" width="132" height="104" rx="3"/><line class="wj-grid" x1="20" y1="30" x2="20" y2="130"/><line class="wj-grid" x1="32" y1="30" x2="32" y2="130"/><line class="wj-grid" x1="44" y1="30" x2="44" y2="130"/><line class="wj-grid" x1="56" y1="30" x2="56" y2="130"/><line class="wj-grid" x1="68" y1="30" x2="68" y2="130"/><line class="wj-grid" x1="80" y1="30" x2="80" y2="130"/><line class="wj-grid" x1="92" y1="30" x2="92" y2="130"/><line class="wj-grid" x1="104" y1="30" x2="104" y2="130"/><line class="wj-grid" x1="116" y1="30" x2="116" y2="130"/><line class="wj-grid" x1="128" y1="30" x2="128" y2="130"/><line class="wj-grid" x1="10" y1="40" x2="138" y2="40"/><line class="wj-grid" x1="10" y1="52" x2="138" y2="52"/><line class="wj-grid" x1="10" y1="64" x2="138" y2="64"/><line class="wj-grid" x1="10" y1="76" x2="138" y2="76"/><line class="wj-grid" x1="10" y1="88" x2="138" y2="88"/><line class="wj-grid" x1="10" y1="100" x2="138" y2="100"/><line class="wj-grid" x1="10" y1="112" x2="138" y2="112"/><line class="wj-grid" x1="10" y1="124" x2="138" y2="124"/><path class="wj-draw" d="M74 46 L104 106 L44 106 Z"/><text class="lab" x="74" y="152" text-anchor="middle">a CAD drawing</text><path class="wj-arrow" d="M150 80 L178 80"/><path class="wj-head" d="M178 75 L186 80 L178 85 Z"/><rect class="wj-slab" x="196" y="92" width="124" height="40" rx="2"/><path class="wj-kerf" d="M258 112 L288 128 L228 128 Z"/><rect class="wj-nozzle" x="250" y="34" width="16" height="36" rx="2"/><path class="wj-nozzle" d="M250 70 L266 70 L260 80 L256 80 Z"/><line class="wj-jet" x1="258" y1="80" x2="258" y2="112"/><text class="lab" x="258" y="152" text-anchor="middle">a water jet</text>
+</svg>
+<ul class="ct-notes">
+<li><span class="ct-who">The GI application</span><span class="s" data-src="2550dff1">The GI application reports that water jet cutting is used for intricate work and that some experts produce marble inlay to CAD drawings.</span></li>
+<li><span class="ct-who">Business Standard, 2025</span><span class="s" data-src="2a248ca1">Business Standard reported in 2025 that, despite the GI tag, Agra’s pachchikari artisans face inconsistent electricity for powering modern tools, forcing them to rely on slower manual methods.</span></li>
+</ul>
+<div class="ct-plates">
+<figure class="plate" id="pic-ct-bench-grinder">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-bench-grinder-620745c0e8da-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-bench-grinder-620745c0e8da-500.jpg 500w, /monographs/agra-marble-inlay/img/field-bench-grinder-620745c0e8da-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="1705" alt="A small pale green electric bench grinder with a grey grinding wheel at one end and a white polishing wheel at the other, standing on a board on folded cloth." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A compact electric bench grinder and polishing machine, photographed in Agra.</p><p class="credit" data-credit="field-bench-grinder-620745c0e8da"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-ct-grinder-plate">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg 500w, /monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="540" alt="The dusty black and blue body of an angle grinder, its printed rating plate close up." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The rating plate of the angle grinder in <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a>, close up.</p><p class="credit" data-credit="field-angle-grinder-label-ac0a724c3d05"></p></figcaption>
+</figure>
+<figure class="plate" id="pic-ct-blade-edge">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-cutting-blade-edge-c5e1b32c3ae4-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-cutting-blade-edge-c5e1b32c3ae4-500.jpg 500w, /monographs/agra-marble-inlay/img/field-cutting-blade-edge-c5e1b32c3ae4-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="1705" alt="Half of a grey cutting disc close up, its matt rim cut by curved slots and its bright steel centre discoloured blue and brown." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The four-inch cutting blade’s slotted rim, close up.</p><p class="credit" data-credit="field-cutting-blade-edge-c5e1b32c3ae4"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 3 powers</summary><div class="fig-scroll" role="region" aria-label="The powers, as a table" tabindex="0"><table><caption>What drives the cut, as the sources name it</caption><thead><tr><th scope="col">Power</th><th scope="col">Named for</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>the hand, through a cane rod and band</td><td>shaping the stones</td><td>GI application; Outlook Traveller</td></tr>
+<tr><td>electricity</td><td>modern tools, when the supply holds</td><td>Business Standard</td></tr>
+<tr><td>a water jet, to a CAD drawing</td><td>intricate work</td><td>GI application</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-cut-grits" data-facts="63b5ec3e f011cc7e 0920e673" aria-labelledby="fig-cut-grits-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-grits-t">The face is finished in two passages of the GI: graded grits, then pigments and wax; a powder on moist muslin, then zinc</h3>
+<p class="chart-dek"><span class="s" data-src="63b5ec3e">Grinding and polishing is a multi-stage process using graded grits of hard stone, followed by continuous rubbing with pigments and wax.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="gr-grid">
+<div class="gr-row"><h4>GI application, p. 10</h4>
+<div class="gr-pair">
+<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-a"><title id="fig-cut-grits-a">A block of hard stone grit rubbed across the face of the marble and its inlaid stone</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-block" x="28" y="30" width="94" height="22" rx="2"/><circle class="gr-dot" cx="32" cy="34" r="1.2"/><circle class="gr-dot" cx="69" cy="47" r="1.2"/><circle class="gr-dot" cx="106" cy="45" r="1.2"/><circle class="gr-dot" cx="57" cy="43" r="1.2"/><circle class="gr-dot" cx="94" cy="41" r="1.2"/><circle class="gr-dot" cx="45" cy="39" r="1.2"/><circle class="gr-dot" cx="82" cy="37" r="1.2"/><circle class="gr-dot" cx="33" cy="35" r="1.2"/><circle class="gr-dot" cx="70" cy="48" r="1.2"/><circle class="gr-dot" cx="107" cy="46" r="1.2"/><circle class="gr-dot" cx="58" cy="44" r="1.2"/><circle class="gr-dot" cx="95" cy="42" r="1.2"/><circle class="gr-dot" cx="46" cy="40" r="1.2"/><circle class="gr-dot" cx="83" cy="38" r="1.2"/><circle class="gr-dot" cx="34" cy="36" r="1.2"/><circle class="gr-dot" cx="71" cy="34" r="1.2"/><circle class="gr-dot" cx="108" cy="47" r="1.2"/><circle class="gr-dot" cx="59" cy="45" r="1.2"/><circle class="gr-dot" cx="96" cy="43" r="1.2"/><circle class="gr-dot" cx="47" cy="41" r="1.2"/><circle class="gr-dot" cx="84" cy="39" r="1.2"/><circle class="gr-dot" cx="35" cy="37" r="1.2"/><circle class="gr-dot" cx="72" cy="35" r="1.2"/><circle class="gr-dot" cx="109" cy="48" r="1.2"/><circle class="gr-dot" cx="60" cy="46" r="1.2"/><circle class="gr-dot" cx="97" cy="44" r="1.2"/></svg><p class="gr-w">graded grits of hard stone</p></div>
+<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-b"><title id="fig-cut-grits-b">A thin layer rubbed into the face over the marble and the stone</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-layer" x="6" y="49" width="138" height="5"/></svg><p class="gr-w">pigments and wax, rubbed in continuously</p></div>
+</div></div>
+<div class="gr-row"><h4>GI application, p. 12</h4>
+<div class="gr-pair">
+<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-c"><title id="fig-cut-grits-c">A pad of soft cloth carrying a powder over the face</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-cloth" x="30" y="26" width="90" height="22" rx="8"/><line class="gr-weave" x1="36" y1="28" x2="36" y2="46"/><line class="gr-weave" x1="42" y1="28" x2="42" y2="46"/><line class="gr-weave" x1="48" y1="28" x2="48" y2="46"/><line class="gr-weave" x1="54" y1="28" x2="54" y2="46"/><line class="gr-weave" x1="60" y1="28" x2="60" y2="46"/><line class="gr-weave" x1="66" y1="28" x2="66" y2="46"/><line class="gr-weave" x1="72" y1="28" x2="72" y2="46"/><line class="gr-weave" x1="78" y1="28" x2="78" y2="46"/><line class="gr-weave" x1="84" y1="28" x2="84" y2="46"/><line class="gr-weave" x1="90" y1="28" x2="90" y2="46"/><line class="gr-weave" x1="96" y1="28" x2="96" y2="46"/><line class="gr-weave" x1="102" y1="28" x2="102" y2="46"/><line class="gr-weave" x1="108" y1="28" x2="108" y2="46"/><line class="gr-weave" x1="114" y1="28" x2="114" y2="46"/><line class="gr-weave" x1="32" y1="31" x2="118" y2="31"/><line class="gr-weave" x1="32" y1="36" x2="118" y2="36"/><line class="gr-weave" x1="32" y1="41" x2="118" y2="41"/><circle class="gr-powder" cx="34" cy="49" r="1.2"/><circle class="gr-powder" cx="71" cy="50" r="1.2"/><circle class="gr-powder" cx="108" cy="51" r="1.2"/><circle class="gr-powder" cx="63" cy="52" r="1.2"/><circle class="gr-powder" cx="100" cy="49" r="1.2"/><circle class="gr-powder" cx="55" cy="50" r="1.2"/><circle class="gr-powder" cx="92" cy="51" r="1.2"/><circle class="gr-powder" cx="47" cy="52" r="1.2"/><circle class="gr-powder" cx="84" cy="49" r="1.2"/><circle class="gr-powder" cx="39" cy="50" r="1.2"/><circle class="gr-powder" cx="76" cy="51" r="1.2"/><circle class="gr-powder" cx="113" cy="52" r="1.2"/><circle class="gr-powder" cx="68" cy="49" r="1.2"/><circle class="gr-powder" cx="105" cy="50" r="1.2"/><circle class="gr-powder" cx="60" cy="51" r="1.2"/><circle class="gr-powder" cx="97" cy="52" r="1.2"/><circle class="gr-powder" cx="52" cy="49" r="1.2"/><circle class="gr-powder" cx="89" cy="50" r="1.2"/></svg><p class="gr-w">a traditional powder on soft, moist muslin</p></div>
+<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-d"><title id="fig-cut-grits-d">A fine powder on the face for the last polish</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><circle class="gr-powder" cx="10" cy="49" r="1.2"/><circle class="gr-powder" cx="47" cy="50" r="1.2"/><circle class="gr-powder" cx="84" cy="51" r="1.2"/><circle class="gr-powder" cx="121" cy="52" r="1.2"/><circle class="gr-powder" cx="28" cy="49" r="1.2"/><circle class="gr-powder" cx="65" cy="50" r="1.2"/><circle class="gr-powder" cx="102" cy="51" r="1.2"/><circle class="gr-powder" cx="139" cy="52" r="1.2"/><circle class="gr-powder" cx="46" cy="49" r="1.2"/><circle class="gr-powder" cx="83" cy="50" r="1.2"/><circle class="gr-powder" cx="120" cy="51" r="1.2"/><circle class="gr-powder" cx="27" cy="52" r="1.2"/><circle class="gr-powder" cx="64" cy="49" r="1.2"/><circle class="gr-powder" cx="101" cy="50" r="1.2"/><circle class="gr-powder" cx="138" cy="51" r="1.2"/><circle class="gr-powder" cx="45" cy="52" r="1.2"/><circle class="gr-powder" cx="82" cy="49" r="1.2"/><circle class="gr-powder" cx="119" cy="50" r="1.2"/><circle class="gr-powder" cx="26" cy="51" r="1.2"/><circle class="gr-powder" cx="63" cy="52" r="1.2"/><circle class="gr-powder" cx="100" cy="49" r="1.2"/><circle class="gr-powder" cx="137" cy="50" r="1.2"/><circle class="gr-powder" cx="44" cy="51" r="1.2"/><circle class="gr-powder" cx="81" cy="52" r="1.2"/><circle class="gr-powder" cx="118" cy="49" r="1.2"/><circle class="gr-powder" cx="25" cy="50" r="1.2"/><circle class="gr-powder" cx="62" cy="51" r="1.2"/><circle class="gr-powder" cx="99" cy="52" r="1.2"/><circle class="gr-powder" cx="136" cy="49" r="1.2"/><circle class="gr-powder" cx="43" cy="50" r="1.2"/><circle class="gr-powder" cx="80" cy="51" r="1.2"/><circle class="gr-powder" cx="117" cy="52" r="1.2"/><circle class="gr-powder" cx="24" cy="49" r="1.2"/><circle class="gr-powder" cx="61" cy="50" r="1.2"/></svg><p class="gr-w">zinc powder, the final polish</p></div>
+</div></div>
+</div>
+<ul class="ct-notes">
+<li><span class="s" data-src="f011cc7e">The piece is hand polished with a traditional polishing powder on a soft, moist muslin cloth, and the final polishing is done with zinc powder.</span></li>
+<li><span class="s" data-src="0920e673">The GI application also names varnish, araldite and wax polish as used for finishing Agra’s stone inlay work.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 steps</summary><div class="fig-scroll" role="region" aria-label="The steps, as a table" tabindex="0"><table><caption>The finish, in the GI’s two passages</caption><thead><tr><th scope="col">Passage</th><th scope="col">Material on the face</th></tr></thead><tbody>
+<tr><td>p. 10</td><td>graded grits of hard stone</td></tr>
+<tr><td>p. 10</td><td>pigments and wax, rubbed continuously</td></tr>
+<tr><td>p. 12</td><td>a traditional polishing powder on soft, moist muslin</td></tr>
+<tr><td>p. 12</td><td>zinc powder, the final polish</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><div class="wide ct-pair">
+<figure class="kv-fig" id="fig-cut-glue" data-script="/monographs/agra-marble-inlay/figures/fig-cut-glue.js" data-facts="786eb00e aba7d260 fbe2f6dc 91be4bf2 92f7dde2 e55bbe38 db7e1aaa" aria-labelledby="fig-cut-glue-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-glue-t">What holds the stone: four accounts of one glue line</h3>
+<p class="chart-dek"><span class="s" data-src="786eb00e">The GI application says the stones are inlaid into the grooves with glue, by traditional methods using charcoal or modern ones using araldite.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-cut-glue-st fig-cut-glue-sd"><title id="fig-cut-glue-st">One stone in its groove in the marble, in section, with the glue line round it</title><desc id="fig-cut-glue-sd">A block of marble cut with a groove; a stone sits in the groove, and a dark glue line fills the gap below and beside it. The glue’s makings are given in the four accounts listed beside the drawing. Not to scale.</desc>
+<text class="lab k" x="8" y="16">ONE STONE IN ITS GROOVE, IN SECTION</text><path class="gl-marble" d="M8 60 L120 60 L120 112 L208 112 L208 60 L320 60 L320 150 L8 150 Z"/><path class="gl-line" data-gl-line d="M120 60 L120 112 L208 112 L208 60 L200 60 L200 104 L128 104 L128 60 Z"/><rect class="gl-stone" x="128" y="56" width="72" height="48" rx="1"/><text class="lab" x="40" y="104" text-anchor="middle">marble</text><text class="lab" x="164" y="86" text-anchor="middle" data-gl-stone>stone</text><line class="gl-lead" x1="206" y1="108" x2="236" y2="128"/><text class="lab strong" x="240" y="132">glue line</text>
+</svg>
+<div class="gl-cards" role="toolbar" aria-label="Accounts of the glue" data-gl-tools>
+<button type="button" aria-pressed="true" tabindex="0" data-gl="0"><b>GI application</b>charcoal, by tradition, or araldite</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-gl="1"><b>Global InCH</b>“pressed into place and fixed with a burning charcoal”</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-gl="2"><b>Core77</b>a paste of sugar cane, beeswax, honey, lemon juice, marble dust and lentils</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-gl="3"><b>Gems &amp; Gemology</b>“organic glue”</button>
+</div>
+<p class="gl-now" data-gl-now>Shown: the GI application’s account.</p>
+<ul class="ct-notes">
+<li><span class="ct-who">Core77, a design magazine</span><span class="s" data-src="aba7d260">Core77 reports that the glue still in use is a paste made from sugar cane, beeswax, honey, lemon juice, marble dust and lentils.</span></li>
+<li><span class="ct-who">What beeswax and resins do in a glue</span><span class="s" data-src="91be4bf2">Beeswax acts as a plasticiser in resin adhesives, and may have been used with resin as an adhesive approximately 40,000 years ago.</span> <span class="s" data-src="92f7dde2">Pine rosin, also known as colophony, is obtained by removing the volatile turpentine portions from pine resin.</span> <span class="s" data-src="e55bbe38">In lap shear and impact tests of rosin, or colophony, adhesives with beeswax and ochre, compound rosin adhesives performed better than single-component rosin adhesives.</span></li>
+<li><span class="ct-who">Lac, a resin for setting stones</span><span class="s" data-src="db7e1aaa">The superb adhesive quality of lac resin made it useful for setting jewels and sword hilts and for repairing broken pottery.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 accounts</summary><div class="fig-scroll" role="region" aria-label="The accounts, as a table" tabindex="0"><table><caption>The glue, in each source’s words</caption><thead><tr><th scope="col">Source</th><th scope="col">The glue</th></tr></thead><tbody>
+<tr><td>GI application</td><td>glue; charcoal, traditionally, or araldite</td></tr>
+<tr><td>Global InCH</td><td>fixed with a burning charcoal</td></tr>
+<tr><td>Core77</td><td>sugar cane, beeswax, honey, lemon juice, marble dust, lentils</td></tr>
+<tr><td>Gems &amp; Gemology</td><td>organic glue</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+<figure class="kv-fig" id="fig-cut-heat" data-facts="fb692ffc 18951428" aria-labelledby="fig-cut-heat-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-heat-t">Agra’s hottest month stays below where beeswax begins to melt and shellac softens</h3>
+<p class="chart-dek"><span class="s" data-src="fb692ffc">From an exhaustive study at the Indian lac institute, the softening range of stick-lac and shellac is taken as 65 to 70 °C, with melting points about 10 degrees higher.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 316" data-fit role="img" aria-labelledby="fig-cut-heat-st fig-cut-heat-sd"><title id="fig-cut-heat-st">A temperature scale from 0 to 90 °C with Agra’s temperatures and the melting and softening of two glue materials</title><desc id="fig-cut-heat-sd">Agra district’s twelve monthly mean temperatures, 1981 to 2010, sit between 14.2 °C in January and 33.9 °C in June. The mean daily maximum of the hottest month is 40.1 °C. Beeswax begins to melt at 45.5 °C, its melting peaks at 70 °C, and other authors give a peak near 63 °C. Stick-lac and shellac soften between 65 and 70 °C and melt about 10 degrees higher.</desc>
+<line class="ht-axis" x1="48" y1="300" x2="48" y2="30"/><line class="ht-grid" x1="44" y1="300" x2="320" y2="300"/><text class="ax" x="40" y="304" text-anchor="end">0</text><line class="ht-grid" x1="44" y1="270" x2="320" y2="270"/><text class="ax" x="40" y="274" text-anchor="end">10</text><line class="ht-grid" x1="44" y1="240" x2="320" y2="240"/><text class="ax" x="40" y="244" text-anchor="end">20</text><line class="ht-grid" x1="44" y1="210" x2="320" y2="210"/><text class="ax" x="40" y="214" text-anchor="end">30</text><line class="ht-grid" x1="44" y1="180" x2="320" y2="180"/><text class="ax" x="40" y="184" text-anchor="end">40</text><line class="ht-grid" x1="44" y1="150" x2="320" y2="150"/><text class="ax" x="40" y="154" text-anchor="end">50</text><line class="ht-grid" x1="44" y1="120" x2="320" y2="120"/><text class="ax" x="40" y="124" text-anchor="end">60</text><line class="ht-grid" x1="44" y1="90" x2="320" y2="90"/><text class="ax" x="40" y="94" text-anchor="end">70</text><line class="ht-grid" x1="44" y1="60" x2="320" y2="60"/><text class="ax" x="40" y="64" text-anchor="end">80</text><line class="ht-grid" x1="44" y1="30" x2="320" y2="30"/><text class="ax" x="40" y="34" text-anchor="end">90</text><text class="ax" x="40" y="16" text-anchor="end">°C</text><line class="ht-month" x1="54" y1="257.4" x2="70" y2="257.4"/><line class="ht-month" x1="54" y1="246.6" x2="70" y2="246.6"/><line class="ht-month" x1="54" y1="229.2" x2="70" y2="229.2"/><line class="ht-month" x1="54" y1="210.6" x2="70" y2="210.6"/><line class="ht-month" x1="54" y1="199.5" x2="70" y2="199.5"/><line class="ht-month" x1="54" y1="198.3" x2="70" y2="198.3"/><line class="ht-month" x1="54" y1="207.9" x2="70" y2="207.9"/><line class="ht-month" x1="54" y1="211.8" x2="70" y2="211.8"/><line class="ht-month" x1="54" y1="213.3" x2="70" y2="213.3"/><line class="ht-month" x1="54" y1="222" x2="70" y2="222"/><line class="ht-month" x1="54" y1="238.5" x2="70" y2="238.5"/><line class="ht-month" x1="54" y1="253.2" x2="70" y2="253.2"/><text class="lab" x="76" y="232">Agra: twelve</text><text class="lab" x="76" y="248">monthly means</text><line class="ht-agra" x1="52" y1="179.82" x2="320" y2="179.82"/><text class="lab strong" x="54" y="195.82">Agra’s hottest month, 40.1</text><rect class="ht-wax" x="150" y="90" width="36" height="73.5"/><line class="ht-edge" x1="146" y1="163.5" x2="190" y2="163.5"/><line class="ht-edge" x1="146" y1="90" x2="190" y2="90"/><line class="ht-other" x1="146" y1="111" x2="190" y2="111"/><text class="lab" x="142" y="167.5" text-anchor="end">onset 45.5</text><text class="lab" x="142" y="94" text-anchor="end">peak 70</text><text class="lab" x="142" y="115" text-anchor="end">others ≈ 63</text><text class="lab strong" x="168" y="82" text-anchor="middle">beeswax</text><rect class="ht-lac" x="236" y="90" width="36" height="15"/><line class="ht-edge" x1="232" y1="105" x2="276" y2="105"/><line class="ht-edge" x1="232" y1="90" x2="276" y2="90"/><path class="ht-up" d="M254 90 L254 60"/><path class="ht-head" d="M249 66 L254 60 L259 66"/><text class="lab strong" x="254" y="30" text-anchor="middle">shellac</text><text class="lab" x="320" y="50" text-anchor="end">melts ≈ 10 higher</text><text class="lab" x="320" y="121" text-anchor="end">softens 65–70</text>
+</svg>
+<ul class="ct-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="m" x1="2" y1="7" x2="16" y2="7"/></svg>Agra district, one tick a month, mean temperature</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="a" x1="1" y1="7" x2="17" y2="7"/></svg>Agra’s hottest month, mean daily maximum</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="w" x="1" y="2" width="16" height="10"/></svg>a glue material melting or softening</li>
+</ul>
+<ul class="ct-notes">
+<li><span class="s" data-src="18951428">In differential scanning calorimetry, beeswax began to melt at 45.5 °C and its melting peaked at 70 °C; other authors recorded lower peaks near 63 °C.</span></li>
+<li><span class="s" data-src="b4573825">Adding beeswax or fat may let a resin adhesive be softened at a lower temperature, making it easy to remove a dull or broken stone insert.</span></li>
+<li><span class="s" data-src="812c7116">Shellac comes from the hardened secretion of lac insects feeding on resin-bearing trees; in India <i class="bot">Kerria lacca</i> is cultured on kusum (<i class="bot">Schleichera oleosa</i>), palas (<i class="bot">Butea monosperma</i>) and <i class="bot">Ziziphus mauritiana</i>.</span></li>
+</ul>
+<p class="ct-data">Agra district’s temperatures: CHELSA V2.1 climatologies, 1981 to 2010 (Karger and others, 2021), CC0 1.0, through KalaVigyan’s district record.</p>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 16 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>The temperatures drawn, in °C</caption><thead><tr><th scope="col">What</th><th scope="col">°C</th></tr></thead><tbody>
+<tr><td>Agra district, January mean</td><td>14.2</td></tr>
+<tr><td>Agra district, February mean</td><td>17.8</td></tr>
+<tr><td>Agra district, March mean</td><td>23.6</td></tr>
+<tr><td>Agra district, April mean</td><td>29.8</td></tr>
+<tr><td>Agra district, May mean</td><td>33.5</td></tr>
+<tr><td>Agra district, June mean</td><td>33.9</td></tr>
+<tr><td>Agra district, July mean</td><td>30.7</td></tr>
+<tr><td>Agra district, August mean</td><td>29.4</td></tr>
+<tr><td>Agra district, September mean</td><td>28.9</td></tr>
+<tr><td>Agra district, October mean</td><td>26.0</td></tr>
+<tr><td>Agra district, November mean</td><td>20.5</td></tr>
+<tr><td>Agra district, December mean</td><td>15.6</td></tr>
+<tr><td>Agra district, hottest month’s mean daily maximum</td><td>40.1</td></tr>
+<tr><td>Beeswax, melting onset; peak (other authors’ peak)</td><td>45.5; 70 (about 63)</td></tr>
+<tr><td>Stick-lac and shellac, softening range</td><td>65 to 70</td></tr>
+<tr><td>Stick-lac and shellac, melting point</td><td>about 10 above the softening range</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div></div>
+
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-henna" data-facts="b995ddea 280fa6dc 22d69abc" aria-labelledby="fig-cut-henna-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-cut-henna-t">Henna’s lawsone, 2-hydroxy-1,4-naphthoquinone, is at most 1.5 per cent of the leaf</h3>
+<p class="chart-dek"><span class="s" data-src="b995ddea">Lawsone, chemically 2-hydroxy-1,4-naphthoquinone, is obtained mainly from <i class="bot">Lawsonia inermis</i>, henna, a plant ubiquitous to North Africa, the Middle East and South Asia.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 248" data-fit role="img" aria-labelledby="fig-cut-henna-st fig-cut-henna-sd"><title id="fig-cut-henna-st">Henna on marble, the lawsone molecule, and lawsone’s share of a henna leaf</title><desc id="fig-cut-henna-sd">Left: a marble chip covered with a layer of henna, a star point’s outline scratched through it to the white stone. Right: lawsone, two fused six-membered rings, one carrying two oxygen atoms double-bonded opposite each other and a hydroxyl group beside one of them. Below: a strip standing for a henna leaf, the lawsone in it drawn as a sliver of 0.5 to 1.5 per cent at its start.</desc>
+<text class="lab k" x="8" y="16">ON THE MARBLE</text><rect class="hn-marble" x="8" y="28" width="140" height="112" rx="2"/><rect class="hn-henna" x="20" y="40" width="116" height="88" rx="1"/><path class="hn-scratch" d="M78 52 L110 112 L46 112 Z"/><text class="lab" x="78" y="160" text-anchor="middle">henna, outline</text><text class="lab" x="78" y="176" text-anchor="middle">scratched through</text><text class="lab k" x="180" y="16">LAWSONE</text>
+<g transform="translate(150 20)"><line class="mol-b" x1="70" y1="60" x2="87.32" y2="70"/><line class="mol-b" x1="87.32" y1="70" x2="87.32" y2="90"/><line class="mol-b" x1="87.32" y1="90" x2="70" y2="100"/><line class="mol-b" x1="70" y1="100" x2="52.68" y2="90"/><line class="mol-b" x1="52.68" y1="90" x2="52.68" y2="70"/><line class="mol-b" x1="52.68" y1="70" x2="70" y2="60"/><line class="mol-b" x1="104.64" y1="60" x2="121.96" y2="70"/><line class="mol-b" x1="121.96" y1="70" x2="121.96" y2="90"/><line class="mol-b" x1="121.96" y1="90" x2="104.64" y2="100"/><line class="mol-b" x1="104.64" y1="100" x2="87.32" y2="90"/><line class="mol-b" x1="68.34" y1="64.96" x2="57.81" y2="71.04"/><line class="mol-b" x1="68.34" y1="95.04" x2="57.81" y2="88.96"/><line class="mol-b" x1="83.86" y1="73.92" x2="83.86" y2="86.08"/><line class="mol-b" x1="118.5" y1="73.92" x2="118.5" y2="86.08"/><line class="mol-b" x1="102.04" y1="60" x2="102.04" y2="49"/><line class="mol-b" x1="107.24" y1="60" x2="107.24" y2="49"/><line class="mol-b" x1="102.04" y1="100" x2="102.04" y2="111"/><line class="mol-b" x1="107.24" y1="100" x2="107.24" y2="111"/><line class="mol-b" x1="121.96" y1="70" x2="131.96" y2="64.5"/><text class="lab mol-o" x="104.64" y="40" text-anchor="middle">O</text><text class="lab mol-o" x="104.64" y="128" text-anchor="middle">O</text><text class="lab mol-o" x="137.96" y="65">OH</text></g>
+<text class="lab" x="252" y="170" text-anchor="middle">2-hydroxy-1,4-</text>
+<text class="lab" x="252" y="186" text-anchor="middle">naphthoquinone</text>
+<rect class="hn-leaf" x="8" y="210" width="312" height="16" rx="2"/>
+<rect class="hn-law" x="9.56" y="210" width="3.12" height="16"/>
+<line class="hn-lead" x1="11" y1="230" x2="24" y2="240"/>
+<text class="lab" x="28" y="244">lawsone, 0.5 to 1.5 per cent of the leaf</text>
+<text class="lab" x="316" y="204" text-anchor="end">a henna leaf, whole</text>
+</svg></div>
+<div class="ct-side">
+<ul class="ct-notes">
+<li><span class="s" data-src="280fa6dc">Lawsone was first isolated in the 1950s from the leaves of the henna plant, in which it is present at 0.5 to 1.5 per cent, made via the phenylpropanoid pathway.</span></li>
+<li><span class="s" data-src="56457be8">Henna, a brown-green powder, is traditionally used to colour hair and skin, and has also been used as a dye for textiles such as silk.</span> <span class="s" data-src="67842b55"><i class="bot">Lawsonia inermis</i> is known locally as Henna, Madurang, Mendi, Manghati, Goranti and Madayantika.</span></li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>Lawsone and henna</caption><thead><tr><th scope="col">What</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>Lawsone, chemical name</td><td>2-hydroxy-1,4-naphthoquinone</td></tr>
+<tr><td>Main plant source</td><td><i class="bot">Lawsonia inermis</i>, henna</td></tr>
+<tr><td>Share of the leaf</td><td>0.5 to 1.5 per cent</td></tr>
+<tr><td>First isolated</td><td>the 1950s</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
