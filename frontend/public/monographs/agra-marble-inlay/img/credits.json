@@ -320,7 +320,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Carnelian_Amulet_inscribed_with_The_Throne_Verse,_1650-1750_CE,_Northern_India.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "carnelian-polished-pebbles": {
       "files": [
@@ -348,7 +348,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/99b65d7e-eeba-5402-b316-3fae025fb529",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-angle-grinder-grid-2763cf3d01ff": {
       "files": [
@@ -376,7 +376,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/ac0a724c-3d05-535c-84a7-c500703ec912",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "rotated 180 degrees so that the plate reads the right way up"
     },
     "field-bench-grinder-620745c0e8da": {
       "files": [
@@ -432,7 +432,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/12a4f4c3-f04e-594b-8af0-58aeb371bcf7",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-blade-c53e73be3c07": {
       "files": [
@@ -446,7 +446,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/c53e73be-3c07-5649-a210-63b013988f9d",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-blade-edge-c5e1b32c3ae4": {
       "files": [
@@ -488,7 +488,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/3a69826e-2e20-5b2a-8ee8-626f32895969",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-disc-grid-6d2fa4f0e937": {
       "files": [
@@ -530,7 +530,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/627a259f-748f-5b58-808c-4970da81e37e",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-flat-hammer-7c976955e9a7": {
       "files": [
@@ -544,7 +544,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/7c976955-e9a7-5972-aa12-1f95d2ff2d7b",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-polishing-wheel-in-use-905553c37177": {
       "files": [
@@ -572,7 +572,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/f79bfc2b-469d-5a53-b9e8-12ec07b26797",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-sculpting-tool-tips-498a55690641": {
       "files": [
@@ -600,7 +600,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/e4ad28b8-46c5-5d9e-b603-fc502b8a1769",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-strip-blade-22f267d29bdd": {
       "files": [
@@ -628,7 +628,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/682506e3-6dd1-5585-af21-e608895b0f14",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "itmad-ud-daulah-inlaid-panels": {
       "files": [
@@ -726,6 +726,20 @@
       "source": "https://commons.wikimedia.org/wiki/File:Lapis_lazuli_(lazuritic_metamorphite)_(Sar-e-Sang_Deposit,_Sakhi_Formation,_Precambrian,_2.4-2.7_Ga_(%3F);_Sar-e-Sang_Mining_District,_Hindu-Kush_Mountains,_Afghanistan)_12.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "lawsonia-inermis-botanical-painting": {
+      "files": [
+        "lawsonia-inermis-botanical-painting-500.jpg",
+        "lawsonia-inermis-botanical-painting-960.jpg"
+      ],
+      "shows": "Henna, Lawsonia inermis, a flowering branch in an Indian botanical painting of the early 1800s, labelled Lawsonia spinosa, from Richard Cresswell's collection",
+      "author": "Sheikh Zainuddin",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Henna_-_Sheikh_Zain_al-din_-_19_1927_2_67.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
       "changes": null
     },
     "makrana-marble-block-on-lorry": {
@@ -1428,6 +1442,20 @@
       "retrieved": "2026-12-03",
       "changes": "cropped"
     },
+    "va-woman-polishing-carnelians": {
+      "files": [
+        "va-woman-polishing-carnelians-500.jpg",
+        "va-woman-polishing-carnelians-768.jpg"
+      ],
+      "shows": "A woman polishing carnelians at a bow lathe, from an album of 53 paintings of occupations done in Lucknow, probably about 1815 to 1820, V&A AL.7970:13",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O19956",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": "cropped to the painted sheet, without the museum's mount"
+    },
     "wellcome-itmad-ud-daulah-gouache": {
       "files": [
         "wellcome-itmad-ud-daulah-gouache-500.jpg",
@@ -1483,6 +1511,103 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
+    },
+    "agate-banded-polished": {
+      "files": [
+        "agate-banded-polished-500.jpg",
+        "agate-banded-polished-960.jpg"
+      ],
+      "shows": "A cut and polished agate, banded in grey-blue, white and orange, 7.6 cm across",
+      "author": "James St. John",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Agate_1_%2829790070266%29.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "red-coral-polished": {
+      "files": [
+        "red-coral-polished-500.jpg",
+        "red-coral-polished-960.jpg"
+      ],
+      "shows": "A polished piece of precious red coral, Corallium rubrum, about 1.7 cm long",
+      "author": "James St. John",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Corallium_rubrum_%28polished_precious_red_coral%29_1.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "mother-of-pearl-nacre-polished": {
+      "files": [
+        "mother-of-pearl-nacre-polished-500.jpg",
+        "mother-of-pearl-nacre-polished-960.jpg"
+      ],
+      "shows": "Polished nacreous aragonite, mother of pearl, its surface iridescent",
+      "author": "James St. John",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nacreous_aragonite_%28%22mother-of-pearl%22%29_9.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "bloodstone-heliotrope": {
+      "files": [
+        "bloodstone-heliotrope-500.jpg",
+        "bloodstone-heliotrope-960.jpg"
+      ],
+      "shows": "A piece of bloodstone, green chalcedony with red patches",
+      "author": "James St. John",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Bloodstone_6.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "alabaster-gypsum-specimen": {
+      "files": [
+        "alabaster-gypsum-specimen-500.jpg",
+        "alabaster-gypsum-specimen-960.jpg"
+      ],
+      "shows": "A specimen of alabaster, a fine-grained, dense variety of gypsum",
+      "author": "Darla Sondrol",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gypsum_%28alabaster%29_%28GeoDIL_number_-_500%29.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "carrara-marble-thin-section-1932": {
+      "files": [
+        "carrara-marble-thin-section-1932-500.jpg",
+        "carrara-marble-thin-section-1932-960.jpg"
+      ],
+      "shows": "Carrara marble in thin section between crossed polarisers, about thirty times enlarged: an autochrome micrograph, 1932",
+      "author": "Leo Wehrli, ETH-Bibliothek Zürich",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:ETH-BIB-Marmor_Carrara-Dia_247-M-00056.tif",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "visible-spectrum-linear": {
+      "files": [
+        "visible-spectrum-linear-960.jpg"
+      ],
+      "shows": "The visible spectrum drawn on a linear wavelength scale from 380 to 760 nanometres",
+      "author": "SiriusB",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Linear_visible_spectrum_ciecam02.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": "cropped: the wavelength axis below the band removed"
     }
   }
 }

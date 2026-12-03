@@ -19,7 +19,7 @@ BP.figure('fig-mk-template', function (fig, kit) {
       b.tabIndex = on ? 0 : -1;
       if (on && focus) b.focus();
     });
-    kit.say(pass === 0 ? 'The rough stone, larger than its template.' : 'Pass ' + pass + ' of 3: ' + words[pass] + '.');
+    kit.say(pass === 0 ? 'The rough stone, larger than its petal’s template.' : 'Pass ' + pass + ' of 3: ' + words[pass] + '.');
   }
   buttons.forEach(function (b, i) {
     b.addEventListener('click', function () { show(Number(b.getAttribute('data-pass')), false); });
