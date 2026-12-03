@@ -1,6 +1,6 @@
 # Research lanes: the brief every lane follows
 
-Agra Marble Inlay (`Agra-Marble-Inlay`). The research phase runs as five lanes at once, split by field so no two lanes propose the same facts. Each lane owns the gaps named for it in `research-gaps.md` (beside this file) and the shortlisted sources in that file's section 8 that serve its gaps.
+Agra Marble Inlay (`Agra-Marble-Inlay`). The research phase runs as four lanes at once, split by field so no two lanes propose the same facts. Each lane owns the gaps named for it in `research-gaps.md` (beside this file) and the shortlisted sources in that file's section 8 that serve its gaps.
 
 ## Method
 
@@ -40,5 +40,17 @@ The storyboard lane sets each research lane's gaps and targets in `research-gaps
 
 | Lane | Gaps in `research-gaps.md` | New accepted facts | New distinct sources |
 |---|---|---|---|
+| **science** (hardness, light, abrasives, adhesive, calcite and stone chemistry) | G01 to G11, G13 to G15, G17, G19 to G23, G70 | 145 | 30, of them 20 or more A |
+| **place** (Makrana, Agra, climate, air and the courts) | G12, G16, G18, G25, G29, G31 to G40, G43, G57, G62 to G64, G66; datasets D3 and D4 | 140 | 30, of them 12 or more A |
+| **people and market** (history, workforce, economics, health, the GI) | G24, G28, G41, G42, G44 to G51, G53 to G56, G58 to G61, G65, G68, G69, G71 | 150 | 35, of them 12 or more A |
+| **repairs** (facts held without quotes, misfiled, duplicated or resting on an encyclopaedia or the general web; and the held sources read whole) | R1 to R10, G26, G27, G30, G52, G73 | 105: about 45 re-sourced and about 60 from the held sources read whole (R10). Refilings and retractions are done, not counted | 8 (Koch, the ASI's monument pages, D'source and the strongest replacements) |
+| **All** | 73 gaps and 10 repairs | **540**, to about 695 published facts (Sanganeri: 679) | **103**, to 110 or more own works, 45 or more A, at most 10 C (Sanganeri: 97) |
+
+How the lanes stay apart:
+- **By gap.** Each gap belongs to one lane. A lane that meets a fact for another lane's gap names it in its notes, by gap number, and does not propose it.
+- **By source.** The sources KalaVigyan already holds for this page belong to the repairs lane (R10). The other three lanes propose from new sources only. A source two lanes both need (D'source, Koch, the GI registry) is read by each for its own gaps' facts only.
+- **By key.** `agr-science-NNN`, `agr-place-NNN`, `agr-people-NNN`, `agr-repairs-NNN`.
+
+**Two waves are needed.** At 80 proposals per lane, one wave sends at most 320 proposals, about 250 accepted, and leaves the page near 400 facts, short of Sanganeri's 679. The targets assume a second wave of up to 80 per lane after the lead's settle pass, on the gaps the first left. This needs the lead's approval. Within each wave, a lane sends its signature gaps first: science G01 to G04 (Fig. 1's ladder), place G16 and G62 (the air chapter), people and market G59 and G53 (the market and people chapters, weakest today), repairs R4 and R5 (the encyclopaedia and web-only facts).
 
 Stop at about 150 turns, or earlier when the lane's gaps are exhausted. Write your file as you go.
