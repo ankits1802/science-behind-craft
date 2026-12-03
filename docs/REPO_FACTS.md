@@ -128,7 +128,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Frontend (`frontend/e2e/`) | Files | Tests |
 | --- | ---: | ---: |
-| Unit specs (`*-unit.spec.ts`) | 253 | 1803 |
+| Unit specs (`*-unit.spec.ts`) | 253 | 1812 |
 | Browser and release specs | 23 | 72 |
 
 A Python test is a `test_` function in a `test_` file; a frontend test is a `test(` call at the start of a line. Every suite runs on GitHub Actions, never on a development machine.
@@ -151,9 +151,9 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 | `backend/tests` | 1359 | 180,598 |
 | `backend/migrations` | 105 | 12,644 |
 | `frontend/app` | 120 | 10,472 |
-| `frontend/components` | 730 | 49,426 |
-| `frontend/lib` | 316 | 30,940 |
-| `frontend/e2e` | 397 | 44,887 |
+| `frontend/components` | 731 | 49,423 |
+| `frontend/lib` | 316 | 30,949 |
+| `frontend/e2e` | 397 | 45,009 |
 | `etl` | 80 | 11,546 |
 | `tools` | 140 | 13,617 |
 | `infra` | 19 | 2,524 |

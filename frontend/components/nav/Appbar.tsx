@@ -1,7 +1,7 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { AppbarLockup } from "@/components/BrandMark";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { cn } from "@/lib/utils";
 
 export type AppbarTone = "page" | "photo";
@@ -29,9 +29,9 @@ export function Appbar({ brandHref, tone = "page", brand = "full", overlay = fal
   return (
     <header className={cn("kv-bar", photo && "kv-on-photo")} data-tone={photo ? "photo" : undefined} data-overlay={overlay ? "" : undefined} data-testid="appbar">
       <div className="kv-shell-wrap kv-bar-in flex-wrap">
-        <Link href={brandHref} className="kv-bar-brand">
+        <SiteLink href={brandHref} className="kv-bar-brand">
           <Lockup brand={brand} />
-        </Link>
+        </SiteLink>
         {children}
       </div>
     </header>
@@ -42,10 +42,10 @@ export function AppNav({ links, label = "Main", children }: { links: readonly Ba
   return (
     <nav className="kv-bar-nav" aria-label={label}>
       {links.map((link) => (
-        <Link key={link.href} href={link.href} className="kv-bar-link" aria-current={link.current ? "page" : undefined}>
+        <SiteLink key={link.href} href={link.href} className="kv-bar-link" aria-current={link.current ? "page" : undefined}>
           {link.label}
           {link.badge}
-        </Link>
+        </SiteLink>
       ))}
       {children}
     </nav>

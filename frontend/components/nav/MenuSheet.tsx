@@ -1,12 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useCallback, useEffect, useId, useState, type ReactNode } from "react";
 import { Menu, X } from "lucide-react";
 
 import { ControlCount } from "@/components/nav/navBadges";
 import { Sheet } from "@/components/ui/Sheet";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const MENU_LABEL = "Menu";
 
@@ -17,11 +17,11 @@ export function MenuLinks({ entries, onNavigate }: { entries: readonly MenuEntry
     <ul className="kv-menu-list">
       {entries.map((entry) => (
         <li key={entry.href}>
-          <Link href={entry.href} className="kv-menu-link" aria-current={entry.current ? "page" : undefined} onClick={onNavigate}>
+          <SiteLink href={entry.href} className="kv-menu-link" aria-current={entry.current ? "page" : undefined} onClick={onNavigate}>
             {entry.icon}
             <span className="min-w-0 truncate">{entry.label}</span>
             {entry.badge}
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ul>

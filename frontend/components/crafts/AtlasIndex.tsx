@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState, type ReactNode } from "react";
 
 import { FamilySwatch } from "@/components/crafts/FamilySwatch";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { categoryHref, familyMaterial, familyName, indexSubLine, sortedFamilies, subFamilyCounts } from "@/lib/atlasCollection";
 import { ALL_INDIA, allPlacesLabel, PLACES_SHOWN, searchHref, shownIdeas, type StateCounts } from "@/lib/atlasIndex";
@@ -27,14 +27,14 @@ function Families({ catalogue }: { catalogue: CraftCatalogue }) {
     <ol>
       {sortedFamilies(catalogue).map((category) => (
         <li key={category.id}>
-          <Link href={categoryHref(category)} className={`${ROW} items-center`} data-testid="index-family">
+          <SiteLink href={categoryHref(category)} className={`${ROW} items-center`} data-testid="index-family">
             <FamilySwatch material={familyMaterial(category)} className="h-[42px] w-[34px]" />
             <span className="grid min-w-0 gap-0.5">
               <span className={NAME}>{familyName(category)}</span>
               <span className="font-ui text-label font-normal text-ink-3">{indexSubLine(subFamilyCounts(category))}</span>
             </span>
             <b className={COUNT}>{category.readerCount}</b>
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ol>
@@ -44,10 +44,10 @@ function Families({ catalogue }: { catalogue: CraftCatalogue }) {
 function PlaceRow({ name, count }: { name: string; count: number }) {
   return (
     <li>
-      <Link href={searchHref(name)} className={ROW} data-testid="index-place">
+      <SiteLink href={searchHref(name)} className={ROW} data-testid="index-place">
         <span className={NAME}>{name}</span>
         <b className={COUNT}>{count}</b>
-      </Link>
+      </SiteLink>
     </li>
   );
 }
@@ -81,10 +81,10 @@ function Ideas({ catalogue }: { catalogue: CraftCatalogue }) {
     <ol>
       {shownIdeas(catalogue).map((concept) => (
         <li key={concept.key}>
-          <Link href={searchHref(concept.label)} className={ROW} data-testid="index-idea">
+          <SiteLink href={searchHref(concept.label)} className={ROW} data-testid="index-idea">
             <span className={NAME}>{concept.label}</span>
             <b className={COUNT}>{concept.craftSlugs.length}</b>
-          </Link>
+          </SiteLink>
         </li>
       ))}
     </ol>

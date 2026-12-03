@@ -21,6 +21,7 @@ with a built page is not drawn by it at its address). The procedure that builds 
 | The approved Ajrakh page served as built, and how that ended | [decision 0100](0100-ajrakh-monograph-served-as-built.md) |
 | The one React template every other page keeps | [decision 0106](0106-one-monograph-template-for-every-page.md) |
 | Ajrakh as structured content, the page the template draws | [decision 0105](0105-ajrakh-page-as-structured-content.md) |
+| What amended it | [decision 0270](0270-a-link-to-a-craft-s-built-page-loads-it-as-a-document-and-the-release-check-reads-it-as-built.md): a link in the app to a built page is a plain anchor, a document navigation, since the client router's fetch of the address answers 404 (item 3 and the second consequence) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

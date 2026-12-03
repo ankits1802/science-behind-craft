@@ -8,7 +8,7 @@ import { labelsOf } from "./production/appbarChecks";
 import { segmentScreens } from "./production/capture";
 import { CRAFT_TEMPLATES, drawnTemplate } from "./production/craftChecks";
 import { NO_FAMILY_SCIENCE_NOTE, REST_NOT_DRAWN, documentProblems, essayProblems, hubProblems, recordProblems } from "./production/pageGates";
-import { DOCUMENT_READ, ESSAY_ROOT, HUB_ROOT, RAIL_LINKS, RECORD_ROOT, REST_HOLDER, documentShape, essayShape, hubShape, recordShape, type DocumentShape, type RecordShape } from "./production/pageShapes";
+import { BUILT_READ, DOCUMENT_READ, ESSAY_ROOT, HUB_ROOT, RAIL_LINKS, RECORD_ROOT, REST_HOLDER, builtShape, documentShape, essayShape, hubShape, recordShape, type DocumentShape, type RecordShape } from "./production/pageShapes";
 
 const DOCUMENT: DocumentShape = { heading: "Kutch Ajrakh", chapters: ["The answer", "The cloth"], railTargets: ["answer", "cloth"], missingTargets: [], citedSentences: 12, restWaiting: false };
 const RECORD: RecordShape = { heading: "Kasuti Embroidery", facts: 4, start: "Start the research on Kasuti Embroidery", questions: 3, plate: true, rail: 0, citeThis: false };
@@ -79,6 +79,23 @@ test("a document is read from its chapters, its rail and its cited sentences, by
     restWaiting: false
   });
   expect(await drawnTemplate(page)).toBe("document");
+});
+
+test("a built monograph is read from its own page: its heading, its chapter sections and its cited sentences", async ({ page }) => {
+  await page.setContent(
+    `<main id="kv-main"><section class="kv-ch kv-mast" id="opening"><h1 class="lc-title">Blue Pottery  of Jaipur</h1></section>` +
+      `<section class="kv-ch" id="dough"><p><span class="s" data-src="7ae94119 cdf7a5b7">Quartz.</span> <span class="s">Uncited.</span> <span class="s" data-src="a254ed53">Gum.</span></p></section></main>`
+  );
+  expect(await page.evaluate(builtShape, BUILT_READ)).toEqual({ heading: "Blue Pottery of Jaipur", chapters: 2, citedSentences: 2 });
+  await page.setContent(`<main id="kv-main"><p>Not found</p></main>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toEqual({ heading: "", chapters: 0, citedSentences: 0 });
+});
+
+test("the app's generated document drawn in a built page's place is no built monograph", async ({ page }) => {
+  await page.setContent(`<main id="main-content"><div class="kv-monograph"><section class="kv-ch" data-label="The answer"><h1>Blue Pottery of Jaipur</h1><p><span class="s" data-src="a1">One.</span></p></section></div></main>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toBeNull();
+  await page.setContent(`<div><h1>Blue Pottery of Jaipur</h1></div>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toBeNull();
 });
 
 test("a craft record, a hub and an essay are read from their markup", async ({ page }) => {

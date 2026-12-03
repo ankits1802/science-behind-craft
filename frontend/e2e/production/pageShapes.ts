@@ -29,6 +29,14 @@ export type HubShape = {
   chapters: number;
 };
 
+export type BuiltShape = {
+  heading: string;
+  chapters: number;
+  citedSentences: number;
+};
+
+export type BuiltRead = { root: string; chapter: string; cited: string; generated: string };
+
 export type EssayShape = {
   question: string;
   lede: number;
@@ -43,6 +51,8 @@ export const ESSAY_ROOT = '[data-testid="answer-view"]';
 export const RAIL_LINKS = 'nav[aria-label="Chapters"] a[href^="#"]';
 export const REST_HOLDER = `[${DEFERRED_ATTRIBUTE}]`;
 export const DOCUMENT_READ: DocumentRead = { root: DOCUMENT_ROOT, rail: RAIL_LINKS, rest: REST_HOLDER };
+export const BUILT_ROOT = "main";
+export const BUILT_READ: BuiltRead = { root: BUILT_ROOT, chapter: "section", cited: ".s[data-src]", generated: DOCUMENT_ROOT };
 
 export function documentShape(options: DocumentRead): DocumentShape | null {
   const root = document.querySelector(options.root);
@@ -57,6 +67,16 @@ export function documentShape(options: DocumentRead): DocumentShape | null {
     missingTargets: railTargets.filter((target) => !target || document.getElementById(target) === null),
     citedSentences: root.querySelectorAll(".s[data-src], .s:has(.kcite)").length,
     restWaiting: document.querySelector(options.rest) !== null
+  };
+}
+
+export function builtShape(options: BuiltRead): BuiltShape | null {
+  const root = document.querySelector(options.root);
+  if (!root || document.querySelector(options.generated)) return null;
+  return {
+    heading: (root.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(),
+    chapters: root.querySelectorAll(options.chapter).length,
+    citedSentences: root.querySelectorAll(options.cited).length
   };
 }
 

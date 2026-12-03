@@ -1,11 +1,10 @@
-import Link from "next/link";
-
 import { FieldVoicesPart } from "@/components/craft/FieldVoicesPart";
 import { FactGrid } from "@/components/editorial/FactGrid";
 import { Masthead } from "@/components/editorial/Masthead";
 import { TypographicPlate } from "@/components/editorial/TypographicPlate";
 import { EmptyState } from "@/components/EmptyState";
 import { buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { RECORD_HEADING, RECORD_KICKER, REGISTER_DESCRIPTION_CREDIT, START_BODY, type CraftRecordView } from "@/lib/craftRecord";
 import type { FieldVoicesFirst } from "@/lib/fieldVoicesView";
 
@@ -43,9 +42,9 @@ export function CraftWithoutMonograph({ record, voices = null }: { record: Craft
             title={record.start}
             body={START_BODY}
             actions={record.questions.map((question) => (
-              <Link key={question.href} href={question.href} {...buttonLook({ variant: "quiet", size: "sm" })}>
+              <SiteLink key={question.href} href={question.href} {...buttonLook({ variant: "quiet", size: "sm" })}>
                 {question.question}
-              </Link>
+              </SiteLink>
             ))}
           />
         </section>

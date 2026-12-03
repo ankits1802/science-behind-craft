@@ -1,13 +1,13 @@
 "use client";
 
 import { useId, useMemo, useState, type ReactNode } from "react";
-import Link from "next/link";
 
 import { CitationProvider, useOptionalCitations, type CitationLookup } from "@/components/answer/CitationContext";
 import { ConceptGraphFigure } from "@/components/answer/learning/ConceptGraphFigure";
 import { useConceptCrafts, type ConceptCraftsView } from "@/components/answer/learning/useConceptCrafts";
 import { READING_PROSE } from "@/components/answer/place/figureMarks";
 import { CitedText } from "@/components/answer/ProseBlockView";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import type { CraftLink } from "@/lib/answerShapes";
 import { listedSourceNumbers } from "@/lib/citations";
@@ -51,9 +51,9 @@ function CraftList({ node, focus }: { node: ConceptNode; focus: CraftLink | null
         <ul id={listId} className="grid min-w-0 grid-cols-[minmax(0,1fr)] border-t border-ink-1 md:grid-cols-[repeat(2,minmax(0,1fr))] md:gap-x-8" aria-label={`Crafts that share ${node.label}`} data-testid="concept-list">
           {crafts.shown.map((entry) => (
             <li key={entry.craft.slug} className="grid min-w-0 content-start gap-1 border-b border-rule py-3" data-testid="concept-list-craft" data-focus={entry.craft.slug === focus?.slug ? "true" : "false"}>
-              <Link href={entry.craft.path} className="kv-link w-fit break-words font-ui text-h4">
+              <SiteLink href={entry.craft.path} className="kv-link w-fit break-words font-ui text-h4">
                 {entry.craft.name}
-              </Link>
+              </SiteLink>
               <CitedText id={entry.sentence.id} sentences={[entry.sentence]} className={READING_PROSE} />
             </li>
           ))}

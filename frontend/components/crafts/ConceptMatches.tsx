@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useId, useMemo, useState } from "react";
 
 import { Cite } from "@/components/editorial/CitationCluster";
@@ -8,6 +7,7 @@ import { useRemote } from "@/components/hooks/useRemote";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/Chip";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { craftHref } from "@/lib/atlasCollection";
 import { conceptNeighbours } from "@/lib/atlasIndex";
 import { conceptDek, conceptRows, conceptTerms, craftMeta, fetchSharedConcept, isTermKey, markTerms, RESULT_ROWS_SHOWN, type ConceptRow, type MarkedPart } from "@/lib/atlasSearch";
@@ -53,9 +53,9 @@ function CitedLine({ row, terms, lookup }: { row: ConceptRow; terms: readonly st
 function ResultRow({ row, catalogue, terms, lookup }: { row: ConceptRow; catalogue: CraftCatalogue; terms: readonly string[]; lookup: Lookup }) {
   return (
     <li className="grid min-w-0 content-start gap-0.5 border-t border-rule py-3.5" data-testid="concept-row">
-      <Link href={craftHref(row.craft)} className="w-fit font-reading text-body font-medium text-ink-1 hover:text-indigo hover:underline hover:underline-offset-3">
+      <SiteLink href={craftHref(row.craft)} className="w-fit font-reading text-body font-medium text-ink-1 hover:text-indigo hover:underline hover:underline-offset-3">
         {row.craft.displayName}
-      </Link>
+      </SiteLink>
       <span className="font-ui text-label font-normal text-ink-3">{craftMeta(catalogue, row.craft)}</span>
       <CitedLine row={row} terms={terms} lookup={lookup} />
     </li>

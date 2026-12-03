@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState, type FormEvent } from "react";
-import Link from "next/link";
 import { ArrowRight, GitCompareArrows } from "lucide-react";
 
 import { QuizView } from "@/components/answer/learning/QuizView";
@@ -9,6 +8,7 @@ import { useRemote } from "@/components/hooks/useRemote";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Accordion } from "@/components/ui/Accordion";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { askable, QUESTION_MAX } from "@/lib/askRequest";
 import { compareSuggestions } from "@/lib/comparePage";
 import type { Understood } from "@/lib/explainerContract";
@@ -55,10 +55,10 @@ export function CompareLinks({ understood }: { understood: Understood }) {
   return (
     <nav aria-label="Compare" className="flex min-w-0 flex-wrap gap-2" data-testid="compare-links">
       {links.map((link) => (
-        <Link key={link.href} href={link.href} {...buttonLook({ variant: "quiet", size: "sm", className: "max-w-full" })}>
+        <SiteLink key={link.href} href={link.href} {...buttonLook({ variant: "quiet", size: "sm", className: "max-w-full" })}>
           <GitCompareArrows aria-hidden />
           <span className="min-w-0 truncate">{link.label}</span>
-        </Link>
+        </SiteLink>
       ))}
     </nav>
   );

@@ -1,6 +1,6 @@
-import Link from "next/link";
 import type { ReactNode } from "react";
 
+import { SiteLink } from "@/components/ui/SiteLink";
 import { cn } from "@/lib/utils";
 
 type Shared = { children: ReactNode; standalone?: boolean; className?: string };
@@ -22,9 +22,9 @@ export function TextLink(props: AsLink | AsButton) {
       );
     }
     return (
-      <Link href={props.href} className={className} data-standalone={standalone}>
+      <SiteLink href={props.href} className={className} data-standalone={standalone}>
         {props.children}
-      </Link>
+      </SiteLink>
     );
   }
   return (

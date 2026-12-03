@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useId, useState } from "react";
 
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { RANKED_SHOWN } from "@/lib/mapStates";
 import { cn } from "@/lib/utils";
@@ -14,9 +14,9 @@ function RowName({ row, emph }: { row: RankedRow; emph: boolean }) {
   const look = cn("min-w-0 break-words", emph ? "font-semibold text-ink-1" : "text-ink-1");
   if (row.href) {
     return (
-      <Link href={row.href} className={cn(look, "underline-offset-3 hover:text-indigo-hover hover:underline")}>
+      <SiteLink href={row.href} className={cn(look, "underline-offset-3 hover:text-indigo-hover hover:underline")}>
         {row.name}
-      </Link>
+      </SiteLink>
     );
   }
   if (row.onPick) {

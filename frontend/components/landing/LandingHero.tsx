@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 import { useAuth } from "@/components/AuthProvider";
@@ -13,6 +12,7 @@ import { VAT_PLAYED_KEY, VatSteps } from "@/components/landing/VatSteps";
 import { useVatMoment } from "@/components/motion/useVatMoment";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const HERO_TITLE_ID = "landing-title";
 
@@ -46,30 +46,30 @@ function HeroActions() {
   if (user) {
     return (
       <ActionGroup align="start" className="kv-hero-actions">
-        <Link href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
+        <SiteLink href="/ask" {...buttonLook({ variant: "primary", onPhoto: true })}>
           Start asking
-        </Link>
-        <Link href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
+        </SiteLink>
+        <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "quiet", onPhoto: true })}>
           Explore the crafts
-        </Link>
+        </SiteLink>
       </ActionGroup>
     );
   }
   return (
     <>
       <ActionGroup align="start" className="kv-hero-actions">
-        <Link href={ATLAS_HREF} {...buttonLook({ variant: "primary", onPhoto: true })}>
+        <SiteLink href={ATLAS_HREF} {...buttonLook({ variant: "primary", onPhoto: true })}>
           Explore the crafts
-        </Link>
-        <Link href="/login" {...buttonLook({ variant: "quiet", onPhoto: true })}>
+        </SiteLink>
+        <SiteLink href="/login" {...buttonLook({ variant: "quiet", onPhoto: true })}>
           Sign in
-        </Link>
+        </SiteLink>
       </ActionGroup>
       <p className="kv-hero-access font-ui text-label">
         {ACCESS_LINE}{" "}
-        <Link href="/signup" className="kv-hero-access-link">
+        <SiteLink href="/signup" className="kv-hero-access-link">
           {ACCESS_LINK}
-        </Link>
+        </SiteLink>
       </p>
     </>
   );

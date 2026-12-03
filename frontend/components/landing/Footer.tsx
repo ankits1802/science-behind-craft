@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { SiteLink } from "@/components/ui/SiteLink";
 import { cn } from "@/lib/utils";
 
 export const INSTITUTION_LINE = "KalaVigyan, from IIT Kharagpur and its Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform.";
@@ -13,12 +12,12 @@ export function InstitutionFooter({ className }: { className?: string }) {
       <div className="kv-shell-wrap">
         <p>
           {INSTITUTION_LINE} {CITATION_PROMISE}{" "}
-          <Link href={DATASET_PAGE} className="kv-link font-normal">
+          <SiteLink href={DATASET_PAGE} className="kv-link font-normal">
             {CITE_DATASET_LINK}
-          </Link>{" "}
-          <Link href="/privacy" className="kv-link font-normal">
+          </SiteLink>{" "}
+          <SiteLink href="/privacy" className="kv-link font-normal">
             Privacy
-          </Link>
+          </SiteLink>
         </p>
       </div>
     </footer>
