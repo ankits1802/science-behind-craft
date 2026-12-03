@@ -20,6 +20,13 @@ Agra Marble Inlay (`Agra-Marble-Inlay`). Gaps G24, G28, G41, G42, G44 to G51, G5
 | S10 | Archaeological Survey of India, *Annual Report 1903-4* (Government Printing, Calcutta, 1906), archive.org `in.ernet.dli.2015.207529` (DLI scan; OCR errors kept) | 1906 | C at this copy (the archive record names no publisher) | public domain | G51, G47 |
 | S11 | *The Imperial Gazetteer of India*, vol. V, Abazai to Arcot (1908), Agra District, archive.org `in.ernet.dli.2015.61232` | 1908 | C at this copy (no publisher in the record) | public domain | G50 |
 
+| S12 | AIACA (All India Artisans and Craftworkers Welfare Association), CraftKatha, "Craft Name: Marble Inlay (Pachchikari / Parchinkari)", region Agra, Jaipur, Makrana | 2025 | C (artisans' organisation, no named author) | none stated | G54, G55, G58 |
+| S13 | Dastkari Haat Samiti, "Stone Crafts of Agra: How Carved and Inlaid Products are Made", text Aloka Hiremath, Google Arts & Culture, February 2018 | 2018 | C | none stated | G28, G58 |
+| S14 | V&A, "One of ten drawings of details of pietra-dura ornamentation on the cenotaphs of Shah Jahan and his wife Mumtaz Mahal, at Agra", ca. 1840, AL.8484:4 (`O403922`) | record | B | V&A terms | G48 (Fig. 49) |
+| S15 | V&A, Table with pietre dure panels, Florence (Grand Ducal Workshops) 1640-80, LOAN:GILBERT.86-2008 (`O157758`) | record | B | V&A terms | G46 |
+
+New works: 15 (S1 to S15). By work: **A 4** (S1 and S4 by their DOIs, S8, S9), **B 8** (S2, S5, S6, S7, S10, S11, S14, S15), **C 3** (S3, S12, S13). Caveats: `read_source` graded S1 and S4 C at the hosts read (journalijar.com, nature.com); both are cited with their DOIs, which the registry grades A, and the gate decides. S10 (ASI 1903-4) and S11 (Imperial Gazetteer) are government records but `read_source` grades them C because their archive.org records name no publisher. Target was 35 works, 12 or more A: **short by 20 works and 8 A.**
+
 Seen and not used: the V&A's box IS.116:1-1886 and box 1099A/1-1874 (no dimensions; the first also bought at the 1886 exhibition); the V&A's ten watercolour drawings of the cenotaphs' pietra dura, Agra, ca. 1840 (AL.8484:3 to :11, 72.5 x 105 cm; a candidate for Fig. 49 if San Diego's records stay unreachable); FAMSF 1981.2.6, "Study of the floral pietra dura in the Tomb of Arjumand Banu", c. 1835 (only an AMICA mirror, C, read); the Met's 910557 (robots refuse); NIOSH's talc page (fetches only the respirator table); the census's DCHB Agra 2011 (times out; its snapshot has no text); Shukla and Singh 2025 (Zenodo abstract only, names "Inlay work" and "pitradura" among Agra-Brij crafts); the GI registry's page for 661 (document list not rendered).
 
 Notes for other lanes from S1: p. 2159, lines 98-100, "it needs more than a day to create a small flower. At times, a single magnolia flower may have more than 100 individual pieces and may require about one week to make" (**G26**, repairs lane: a second account against Direct Create's 40 pieces). p. 2159, lines 104-117, the stones it lists include Pana Shell, amethyst, jade, variscite, tiger's eye, "Omyx" (MATERIALS; no lane's gap; for the lead).
@@ -95,6 +102,26 @@ Notes for other lanes from S1: p. 2159, lines 98-100, "it needs more than a day 
 | agr-ppl-053 | fffcf994 | S11 | HISTORY (+ECON) | G50 | Agra city celebrated for marble articles inlaid with precious stones | queued |
 | agr-ppl-054 | 9b22aeea | S5 | DESIGN (+HIST) | G46 | strapwork shows European design's subtle influence (V&A, c. 1640 panel) | queued |
 
+### Batch 4 (sent 2026-12-04, 13 facts)
+
+| Key | Proposal id | Source | Field (+) | Gap | Fact, one line | Outcome |
+|---|---|---|---|---|---|---|
+| agr-ppl-055 | c295e34a | S2 | HISTORY (+DES) | G50 | the cenotaphs among the finest pacchikari of the Mughal court | queued |
+| agr-ppl-056 | cdb25d6d | S3 | ECONOMICS (+POL) | G56 | demand to reopen the Taj's south gate to entry (closed 2017) for the shops and artists there | queued |
+| agr-ppl-057 | 360985c8 | S3 | POLICY (+ECON) | G65 | NHDP and PM-VIKAS exist; implementation gaps limit their impact (2025) | queued |
+| agr-ppl-058 | 372c2eb3 | S14 | HISTORY (+DES) | G48 (Fig. 49) | ten Agra watercolours of the cenotaphs' pietra dura, ca. 1840; one 72.5 x 105 cm | queued |
+| agr-ppl-059 | f2b531e1 | S10 | HISTORY (+MAT) | G51 | Jawab frieze: red sandstone inlaid yellow and white marble; costly, only visible parts restored | queued |
+| agr-ppl-060 | 94d29118 | S8 | HISTORY (+ECON) | G50 | Watt: Bharatpur's inlaid marble in some respects superior to Agra's | queued |
+| agr-ppl-061 | ff7479dc | S12 | ECONOMICS (+SOC) | G54, G58 | 3-7 days to 2-4 weeks or months; 4-8 specialized artisans (Agra, Jaipur, Makrana) | queued |
+| agr-ppl-062 | c6b41dac | S12 | ECONOMICS (+MAT) | G55 | buyer's tests: real marble heavy and cool; thin stones visible in cavities from the side | queued |
+| agr-ppl-063 | 7cfbb6ab | S13 | PROCESS (+ECON) | G28 | each piece cut by hand on an electric turning wheel, no guide (2018) | queued |
+| agr-ppl-064 | 3221c4b0 | S13 | SOCIETY (+PROC) | G58 | a workshop's craftsmen each specialized in a part of the process | queued |
+| agr-ppl-065 | 91920659 | S13 | SOCIETY | G58 | artisans named: Narendar Kumar Verma, Anwar Khan, Mohammad Rais, Vakiluddin | queued |
+| agr-ppl-066 | c94b3a1c | S13 | PROCESS | G28 (Fig. 26) | red earth or washable dye; pieces laid on; outline marked with a diamond-tipped stylus | queued |
+| agr-ppl-067 | 34994d8c | S15 | HISTORY (+DES) | G46 | Florence, Grand Ducal Workshops, 1640-80: fourteen commessi panels in a Roman tabletop | queued |
+
+**Sent: 67 of 80.** 13 left unspent for the lead's settle pass or wave 2. All 67 were accepted into the queue; none refused at submission. Outcomes: none read yet. `my_work` on this account lists only the latest 20 outcomes of every lane together (after each batch it showed other lanes' proposals), so this lane's outcomes need the lead's settle pass by key (`agr-ppl-001` to `agr-ppl-067`). The account is tier NEW, so facts that pass the gates wait for review (held) rather than publish.
+
 ## Figures
 
 What each figure this lane serves can draw once the facts above publish (every one is queued or held; none is drawn until published).
@@ -102,16 +129,19 @@ What each figure this lane serves can draw once the facts above publish (every o
 - **Fig. 6 (flowers of paradise):** can now give taxa: Coelogyne sp. and Anemone rivularis (native), Fritillaria imperialis, Tulipa sp. and Lilium martagon (introduced), each in the Taj's pietra dura (037 to 041); the count of 46 species in 42 genera (037); Watt's tulip, iris and Imperial lily as flowers Agra's stone-workers could hardly have known (045). Still cannot: a "today" row tying an Agra piece's flower to a Taj flower (G69); Giraldo-Cañas's figures are not open-licence pictures.
 - **Fig. 7 (five names):** gains "pacchikari", in Hindi and Urdu (017). Still no script forms (G71 open).
 - **Fig. 13 (stones then and now):** the Taj-era arcs gain the V&A's Kashgar and Khotan jade, Afghan lapis, subcontinental carnelian, heliotrope and agate (031). Today's sources (G24) still have no source.
-- **Fig. 28 and 31 (bench, bow to motor):** Business Standard's inconsistent electricity forcing manual methods (025); Seth and Bhatnagar's "old, traditional techniques and tools" (014). No source says which powered tools Agra's workshops use or since when (G28).
+- **Fig. 28 and 31 (bench, bow to motor):** each piece cut by hand on an electric turning wheel (063, 2018); inconsistent electricity forcing manual methods (025, 2025); "old, traditional techniques and tools" (014, 2016). Still no source on when motors came in, or their speeds.
 - **Fig. 37 (why here):** the Gazetteer's and Watt's "great centre" rows (035, 053), with Cindrić's colonial patronage (019). Visitors (G56) still unmeasured.
 - **Fig. 45 (whose technique):** two more parents: Birdwood's indigenous art against Austin de Bordeaux's Florentine pietra dura (044, Watt 1903); the V&A's "introduced from Italy ... during the reign of Jahangir" (032), a solid line where 36e75d77 is dashed.
 - **Fig. 47 (who made the inlay):** the ASI's 1903-4 "story" of the inlay-workers' sheds west of the Taj garden, and Tajganj residents finding stones there (052): a place on the map, drawn as a story.
 - **Fig. 49 (painted for travellers):** San Diego's records not reached; the V&A's ten Agra watercolours of the cenotaphs' pietra dura, ca. 1840, 72.5 x 105 cm (AL.8484, seen, not proposed) can stand in if the lead wants them proposed in wave 2.
 - **Fig. 50 (stones restored):** now drawable: 300 marble flowers and 600 feet of band renewed, and the pen-knife test that led to two copper pins per flower (050, 051). Still no public-domain photograph of losses.
 - **Fig. 51 (wall to coaster):** dated and measured objects: frieze fragment, Agra, early 17th c., 325 x 315 mm (033); panel, Agra c. 1640, 742 x 830 mm (030); dish bought at the 1886 Colonial and Indian Exhibition (034, unmeasured); Watt's 1902-1903 table, chess board and plates (036, 042, 049, unmeasured); Cindrić's 1840s-1940s turn to small objects (020). Still no measured modern piece.
-- **Fig. 52 (Florence and Agra):** the V&A's strapwork note (054). No Florentine object record yet (G46).
+- **Fig. 26 (stone first or groove first):** a fourth order: Dastkari Haat Samiti's pieces laid on a dyed surface and outlined with a diamond-tipped stylus before carving (066).
+- **Fig. 49:** the V&A's ten Agra watercolours, ca. 1840, one 72.5 x 105 cm (058), can stand in for San Diego's 1834 paintings.
+- **Fig. 52 (Florence and Agra):** a dated Florentine object: fourteen commessi panels from the Grand Ducal Workshops, 1640-80 (067), beside the V&A's Agra panel of about 1640 (030) and its strapwork note (054). The Galleria dei Lavori's 1588 founding still unsourced.
 - **Fig. 54 (who buys):** Business Standard's flood of machine-made goods (023); exports and visitors still unmeasured (G53, G56): the flow stays a ledger.
-- **Fig. 55 (real and copy):** Business Standard (023) on machine-made goods; AIACA's tests (to send, below). 
+- **Fig. 55 (real and copy):** Business Standard (023) on machine-made goods; AIACA's two buyer's tests, weight and coolness, and thin stones visible in their cavities from the side (062). The figure can draw both tests on two pieces; no source yet names a specific copy material sold as Agra work.
+- **Fig. 58 (trades):** a workshop of specialists, each on a part of the process (064); typically 4-8 artisans per product (061); four named artisans (065).
 - **Fig. 56 (what a piece earns):** 1902-1903 prices: Rs. 62, 312, 437, 1,625 (036, 042, 049); piece rates and daily wages exist only as words (002, 003, 015). No present-day price or division of a price: the figure can become "prices in 1903", not "what a piece earns today".
 - **Fig. 57 (the survey at its size):** 25 inlay artisans, convenient sampling, questionnaire and interview (001), with the issues they were asked about (004, 006, 011, 012, 016). The Likert counts in the paper's charts are garbled in the text and were not proposed: the figure draws the 25 and the issues, not the answers' split.
 - **Fig. 58 and 59 (trades, lineage):** home-based piece work for contractors, middlemen and exporters (002, 003); children not continuing; families in the trade 400+ years (009, 010); Covid-19 switch of trades (022). Women's work, apprenticeship and religion still unsourced beyond held facts.
@@ -123,24 +153,29 @@ What each figure this lane serves can draw once the facts above publish (every o
 ## Gaps not filled, and what was searched
 
 - **G24 today's stone sources:** no source on where Agra's workshops buy carnelian, lapis, malachite or turquoise today. Searched: the Agra cluster and artisan searches below; Dastkari Haat Samiti's story names only soapstone from Madhya Pradesh and Rajasthan for carving. Wave 2: AIACA, D'source, EPCH.
-- **G28 machines today:** only Business Standard's electricity remark (025). Dastkari Haat Samiti (Google Arts & Culture, 2018, Aloka Hiremath) says inlay uses "a diamond-tipped chisel and stylus, with electric turning wheels" (seen by WebFetch, not yet read by `read_source`; wave 2).
+- **G28 machines today:** partly filled (025, 063, 066); no date for when powered tools came in.
 - **G41:** done for Khambhat (Rupani 2024). Patel and Robbins 2011, Chaudhury 2010, Bhagia and Sadhu 2008, Falk 2019, Saini 2026, Khetan and Babu 2025 not read; IARC 100C and NIOSH's silica REL not read.
 - **G42 Agra workers' health:** only Seth and Bhatnagar's survey (004 to 006). Searched "stone inlay workers Agra occupational health musculoskeletal eye dust survey" (scholarly): quarry, wood dust and Makrana (G43, the place lane's) papers only.
 - **G44 talc and gypsum dust:** NIOSH's talc page fetches only its respirator table; not proposed.
-- **G45 epoxy on the skin:** not reached (wave 2: `lookup` bisphenol A diglycidyl ether, ECHA).
-- **G46 Florence:** the V&A's Gilbert table (LOAN:GILBERT.86, panels from the "Grand Ducal workshops", Florence, 1640-80, 132 x 80 cm, stones listed) found by the V&A API, not yet read by `read_source`; the Galleria dei Lavori's 1588 founding not sourced.
+- **G46 Florence:** one dated Florentine record (067); the Galleria dei Lavori's 1588 founding and Koch's essays not reached.
 - **G48 San Diego's 1834 paintings:** the museum's records not found by search; FAMSF 1981.2.6 (c. 1835, 29.1 x 22.1 cm) seen only on an AMICA mirror (C). The V&A's AL.8484 watercolours (ca. 1840) are the alternative.
 - **G49 Voysey 1825:** *Asiatic Researches* vol. 15 is on archive.org (`in.gov.ignca.25094`, 1825); its contents list "On the Building Stones and Mosaic of Akberabad or Agra. By (the late) H. Voysey" (item VII), but the paper's text was not found in characters 0 to 900,000 of the djvu text. Wave 2: the other scan `dli.calcutta.03686`, or the full text's tail.
 - **G53 size of the trade:** one count only (021). The DC (Handicrafts) page `handicrafts.nic.in/.../AgraMarbleInlayWebPage.html` timed out twice; the census DCHB Agra 2011 Part A timed out (its snapshot has no text); EPCH and ODOP not reached. No turnover or export figure.
 - **G54 prices and wages:** only 1902-1903 prices (Watt) and words for piece rates. No present-day price, wage or days per piece beyond the held 40 pieces a week and S1's magnolia (G26, repairs).
-- **G55 copies and tests:** Business Standard (023). AIACA's CraftKatha page (C) gives two buyer's tests ("genuine marble is heavy and cool to the touch"; thin stone pieces visible in their cavities from the side) and "4-8 specialized artisans" and "3-7 days to 2-4 weeks" per piece: seen by WebFetch, `read_source` blocked by the shared read allowance at the time; wave 2.
+- **G55 copies and tests:** partly filled (023, 062, both C). No A or B source on imitations (soapstone, alabaster or resin sold as Agra marble inlay).
+- **G45 epoxy:** `lookup` gives bisphenol A diglycidyl ether's GHS lines (H315, H317 "May cause an allergic skin reaction", H319; Regulation (EC) 1272/2008 and ECHA via PubChem CID 2286), but PubChem's compound page does not carry them as fetched, so no quotable address was found. Wave 2: ECHA's substance page or the regulation's Annex VI.
 - **G56 visitors to the Taj:** tourism.gov.in's *India Tourism Data Compendium* 2024 and 2025 (403; snapshots unparsed or "PdfReadError"), NITI Aayog's review of ticketed monuments (403), a PIB file (24 MB, over the cap). News reports give 6.26 million domestic and 0.645 million foreign visitors in 2024-25 (C, not proposed).
 - **G58 who the inlayers are:** religion, women's work and apprenticeship beyond the held facts remain unsourced; Dastkari Haat Samiti names artisans (Narendar Kumar Verma, Anwar Khan, Mohammad Rais, Vakiluddin) but quotes none.
 - **G60 artisans' words:** one speaker quoted (Mohammed Zubair, Business Standard 2025). Seth and Bhatnagar interviewed 25 artisans but print no quotation.
 - **G61 the GI in full:** the registry's page for 661 renders no document list; the statement of case as published is GI Journal 196 (held, the repairs lane's R10). The registry page also gives "Geographical Area | Uttar Pradesh" and "Goods | Handi Crafts" (repairs lane: held source).
-- **G65 schemes:** Seth and Bhatnagar (007, 008) and Business Standard on NHDP and PM-VIKAS (seen, not proposed). ODOP, AHVY and the TTZ rules for small units not reached.
+- **G65 schemes:** Seth and Bhatnagar (007, 008) and Business Standard on NHDP and PM-VIKAS (057). No scheme document itself: ODOP, AHVY, the DC (Handicrafts) page and the TTZ rules for small units not reached.
+- **G48:** San Diego not reached; the V&A's ca. 1840 Agra watercolours proposed instead (058).
 - **G69 today's designs:** Watt's Taj-design bowl (046) is the only design-from-monument record; nothing on CAD or pattern books today.
 - **G71 scripts:** "pacchikari" in Hindi and Urdu (017) in Latin letters only. Platts 1884: DSAL refuses robots; archive.org's Part 1 djvu text (5.4 MB) times out.
+
+## Cost
+
+About 45 minutes of wall time (2026-12-03 18:25 to 19:10 UTC), about 75 tool calls, and roughly 0.2 million tokens of context (my estimate; the harness has the exact count). About 8 minutes were lost waiting on the account's shared hourly read allowance (480 reads, spent by all four lanes together), and one call hit the connection's rate limit. Last outcome check (`my_work`, after batch 4): all 67 still queued, about 160 proposals ahead of the last.
 
 Notes for other lanes:
 - **G26 (repairs):** S1, p. 2159, lines 98-100: "it needs more than a day to create a small flower. At times, a single magnolia flower may have more than 100 individual pieces and may require about one week to make."
