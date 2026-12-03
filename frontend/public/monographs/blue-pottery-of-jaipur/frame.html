@@ -1643,7 +1643,7 @@ details.differs .differs-body { margin-top: 6px; padding-block: 4px 2px; padding
 @media (pointer: coarse) { .fig-key button { min-height: var(--chip-h-touch); } }
 .fig-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 .fig-legend li { display: block; position: relative; min-width: 0; max-width: 100%; padding-inline-start: 30px; }
-.fig-legend li > svg:first-child { position: absolute; inset-inline-start: 0; top: 0.35em; width: 22px; height: 12px; }
+.fig-legend li > svg:first-child { position: absolute !important; inset-inline-start: 0 !important; top: 0.35em !important; display: block !important; width: 22px !important; height: 12px !important; max-width: none !important; margin: 0 !important; }
 .fig-legend svg { width: 22px; height: 12px; flex: none; }
 svg[data-fit] .lab, svg[data-fit] .ax { font-family: var(--font-ui); font-size: calc(var(--text-caption) * var(--k, 1)); font-variant-numeric: lining-nums tabular-nums; }
 svg[data-fit] .lab { fill: var(--ink-2); }
