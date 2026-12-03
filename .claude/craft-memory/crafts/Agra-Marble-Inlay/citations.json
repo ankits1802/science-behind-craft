@@ -9,6 +9,82 @@
     }
   ],
   "facts": {
+    "b6e77144-95e7-42c4-bd9a-79d9c1a312e9": {
+      "text": "A dust control device for Khambhat's agate-grinding machines, with a hood, flexible pipes, a 0.5 HP suction motor and a bag filter, reduced dust exposure by 93%.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The efficacy of the device in reducing dust exposure was found to be 93%.",
+          "locator": "Dust control device, paragraph 36"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The dust control device includes a hood, flexible pipes and a suction motor of 0.5 HP and a bag filter specially designed for agate-grinding machines.",
+          "locator": "Dust control device, paragraph 36"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "In the agate industry of Khambhat (Gujarat) not only workers but also people staying in the vicinity of the agate-grinding facilities are exposed to crystalline silica.",
+          "locator": "Abstract, paragraph 2"
+        }
+      ]
+    },
+    "8bbf4606-331a-49bd-b295-5eca2248b1ed": {
+      "text": "A study of Khambhat's agate industry found silicosis in 32% and tuberculosis in 37% of agate grinders, against tuberculosis in 4% of controls.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The prevalence of TB in controls is 4% [Table 2].",
+          "locator": "Calculation of benefits, paragraph 47"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The prevalence of silicosis among grinders is 32 %.",
+          "locator": "Calculation of benefits, paragraph 49"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The prevalence of TB among grinders is 37%.",
+          "locator": "Calculation of benefits, paragraph 45"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "In the agate industry of Khambhat (Gujarat) not only workers but also people staying in the vicinity of the agate-grinding facilities are exposed to crystalline silica.",
+          "locator": "Abstract, paragraph 2"
+        }
+      ]
+    },
+    "7b0dd8c1-27bc-4f4d-8081-9cf585418edf": {
+      "text": "A study published in 2011 measured the lung function of 90 male workers from Agra's marble factories, 62 who smoked and 28 who did not, against controls living far away in Bareilly.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "The subjects of the control group are selected from those who are residing far away from the marble factories of Agra i.e., from Bareilly, UP.",
+          "locator": "p. 8, Material and Methods, lines 99-102"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "The study was performed on 90 male marble factory workers in which 62 workers with smoking habits and 28 workers are nonsmokers.",
+          "locator": "p. 7, Abstract, lines 15-16"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "There are numbers of marble factories are found in Agra, UP, India and the numbers of workers perform their duties to those factories to maintain their family wages.",
+          "locator": "p. 7, Abstract, lines 10-11"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "NJIRM 2011; Vol. 2(3). July- September eISSN: 0975-9840 pISSN: 2230 - 9969",
+          "locator": "p. 7, running head, line 2"
+        }
+      ]
+    },
     "3a632646-4ea6-4c3a-a7d4-60c1e18d80a1": {
       "text": "AIACA's CraftKatha, on marble inlay of Agra, Jaipur and Makrana, says a product takes from 3-7 days to 2-4 weeks or even several months, with typically 4-8 specialized artisans involved.",
       "field": "OVERVIEW",
@@ -140,6 +216,23 @@
         }
       ]
     },
+    "f49df01b-3f8f-4c2e-9866-5988f66aa319": {
+      "text": "By the Handicrafts Exporters Association of Agra's estimate, the district had about 810 registered functional units employing 12,000 artisans across the parchinkari value chain in 2018, a number ThePrint's writers say grew to 1,150 by 2021.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "In 2018, there were approximately 810 registered functional units in the district employing 12,000 artisans across the parchinkari value chain, according to an estimate by the Handicrafts Exporters Association of Agra.",
+          "locator": "paragraph 10"
+        },
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "This number had grown to 1,150 by 2021, after sustained promotion of parchinkari under ODOP",
+          "locator": "paragraph 10"
+        }
+      ]
+    },
     "2ae39721-9ea2-4629-a534-4139f1f4ff93": {
       "text": "Dastkari Haat Samiti's 2018 documentation of Agra's stone inlay names its artisans as Narendar Kumar Verma, Anwar Khan, Mohammad Rais, Vakiluddin and associates in the community.",
       "field": "OVERVIEW",
@@ -154,6 +247,35 @@
           "sourceId": "9543b228-046f-5641-9b04-8bf00d2e9fdb",
           "quote": "Stone Inlay: Craft of Agra (2018-02)Dastkari Haat Samiti",
           "locator": "paragraph 52"
+        }
+      ]
+    },
+    "239fc778-e08d-4c3e-a398-b902207dd6dc": {
+      "text": "Deccan Herald reported that inlay pieces sold at Rs 30,000 each in the emporia hardly fetch the artists one thousand rupees.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "The artifacts that are sold at Rs 30,000 per piece at the emporia, hardly fetch one thousand to the artists.",
+          "locator": "paragraph 17"
+        }
+      ]
+    },
+    "bd96a61e-d97e-4e5d-a536-a98e4e472b71": {
+      "text": "Deccan Herald reported that the Agra inlay artisan Mudassar suffers breathing ailments from inhaling stone dust all his life, in a small workroom whose walls carry an almost one-inch layer of dust.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "Mudassar's workplace, a very small room in a ghetto, has an almost one inch thick layer of dust on his walls.",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "As if there is no end to his miseries, Mudassar has also been suffering from breathing ailments because of inhaling the stone dust all his life.",
+          "locator": "paragraph 1"
         }
       ]
     },
@@ -242,6 +364,28 @@
         }
       ]
     },
+    "6d564b9f-f1bd-4710-a0db-68e3993e7ce6": {
+      "text": "In Khambhat, silicosis was found in 8% of the non-grinders, family members and neighbours living near the agate-grinding facilities.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The others include non-grinders, family members and neighbors or residents in the vicinity of the agate industry.",
+          "locator": "Results, paragraph 27"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "The prevalence of silicosis in the others category is 8%.",
+          "locator": "Calculation of benefits, paragraph 58"
+        },
+        {
+          "sourceId": "21be9041-eb52-5612-b573-be81a0870260",
+          "quote": "In the agate industry of Khambhat (Gujarat) not only workers but also people staying in the vicinity of the agate-grinding facilities are exposed to crystalline silica.",
+          "locator": "Abstract, paragraph 2"
+        }
+      ]
+    },
     "41402286-c8cf-5a3e-bfe2-a21cb11ac933": {
       "text": "In Mughal India pietra dura, adapted into the local Mughal style, came to be known as parchin kari, literally meaning 'driven in'.",
       "field": "OVERVIEW",
@@ -256,6 +400,62 @@
           "sourceId": "c2587cf0-a709-501b-acf4-5ce0005e4c2d",
           "quote": "which had been adapted into the local Mughal style and came to be known as parchin kari, literally meaning 'driven in'.",
           "locator": "paragraph 4"
+        }
+      ]
+    },
+    "d028b5f5-72e3-46be-917b-73c6adcd012f": {
+      "text": "In that study, FVC (p<0.001) and FEV1 (p<0.01) differed significantly between the control group and the Agra marble factory workers who smoked.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "there was a significant difference in FVC (p<0.001) and FEV1 (p<0.01) between control group and marble workers with smoking habits.",
+          "locator": "p. 7, Abstract, lines 21-23"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "There are numbers of marble factories are found in Agra, UP, India and the numbers of workers perform their duties to those factories to maintain their family wages.",
+          "locator": "p. 7, Abstract, lines 10-11"
+        }
+      ]
+    },
+    "fc2d560f-2c96-4393-a334-1066edd6f767": {
+      "text": "In the 2011 study, marble factory workers who smoked had a mean FVC of 2.225 L and FEV1 of 1.798 L, against 2.661 L and 2.109 L among control smokers.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "GROUP PARAMETER FVC (L) FEV1 (L) FEV1/FVC PEFR (L/min) FEF25-75% (L/min) MVV (L/min)",
+          "locator": "p. 9, Table I, header, line 165"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "NJIRM 2011; Vol. 2(3). July- September eISSN: 0975-9840 pISSN: 2230 - 9969",
+          "locator": "p. 7, running head, line 2"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "SMOKER Control (n=20) 2.661 ±0.455 2.109 ±0.420",
+          "locator": "p. 9, Table I, smokers, control row, lines 166-172"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "Marble (n=62) 2.225 ±0.622 1.798 ±0.413",
+          "locator": "p. 9, Table I, smokers, marble workers row, lines 181-186"
+        }
+      ]
+    },
+    "9717c4c8-304e-4e9e-858b-ebc5ed6062e6": {
+      "text": "Iqbal Ahmed, a pietra dura expert at Nai ki Mandi in Agra, shilpguru and national award winner, started learning the work in childhood from his father Hafiz Ahmed.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "Iqbal Ahmed, another pietra dura expert at Nai ki Mandi in Agra, shilpguru and a national award winner, 57, started learning the work in his childhood from his father Hafiz Ahmed.",
+          "locator": "paragraph 6"
         }
       ]
     },
@@ -320,6 +520,40 @@
         }
       ]
     },
+    "60a41c1f-a93f-402c-95b6-0ae46834538d": {
+      "text": "NIOSH lists the symptoms of exposure to calcium sulfate, of which gypsum is the dihydrate form, as irritation of the eyes, skin and upper respiratory system, conjunctivitis, rhinitis and nosebleed.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "2b0efcbe-5b4d-555e-b8a0-2e2919403305",
+          "quote": "inhalation, skin and/or eye contact",
+          "locator": "Exposure Routes, paragraph 38"
+        },
+        {
+          "sourceId": "2b0efcbe-5b4d-555e-b8a0-2e2919403305",
+          "quote": "[Note: Gypsum is the dihydrate form and Plaster of Paris is the hemihydrate form.]",
+          "locator": "Synonyms, paragraph 4"
+        },
+        {
+          "sourceId": "2b0efcbe-5b4d-555e-b8a0-2e2919403305",
+          "quote": "irritation eyes, skin, upper respiratory system; conjunctivitis; rhinitis, epistaxis (nosebleed)",
+          "locator": "Symptoms, paragraph 40"
+        }
+      ]
+    },
+    "5054229a-4a01-4979-8e57-c966c04ea3be": {
+      "text": "NIOSH's recommended exposure limit for calcium sulfate dust is 10 mg/m3 total and 5 mg/m3 respirable, as time-weighted averages.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "2b0efcbe-5b4d-555e-b8a0-2e2919403305",
+          "quote": "NIOSH REL TWA 10 mg/m3 (total) TWA 5 mg/m3 (resp)",
+          "locator": "Exposure Limits, paragraphs 6-7"
+        }
+      ]
+    },
     "4d4370a7-07d5-4d71-b345-cab6cbc4eefb": {
       "text": "Of 463 agate-stone workers tested in Khambhat, 58% were positive for latent TB infection, nearly double the burden of the general population, Rupani and colleagues found.",
       "field": "OVERVIEW",
@@ -334,6 +568,18 @@
           "sourceId": "250464b4-b950-5a0d-9f9c-02d82ece8d39",
           "quote": "Among agate-stone workers, 58% tested positive for LTBI, with predictors including longer exposure, type of work, and BCG vaccination. Our findings reveal a nearly double burden of LTBI compared to the general population",
           "locator": "Abstract, paragraph 2"
+        }
+      ]
+    },
+    "11561ba1-c210-465b-982a-7d93cc300904": {
+      "text": "Over 50 per cent of the marble inlay work produced in Agra reached the global market in 2020, according to ThePrint's writers.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "Over 50 per cent of the marble inlay work produced in Agra reached the global market in 2020",
+          "locator": "paragraph 14"
         }
       ]
     },
@@ -580,6 +826,33 @@
         }
       ]
     },
+    "9c6b67be-489d-4735-aea4-45ef81797a5c": {
+      "text": "The 2011 study reported that most workers in Agra's marble factories smoked during their working period, and that they mainly cut and transported marble plates.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "Majority of the workers are habituated to smoke during their working period.",
+          "locator": "p. 7, Abstract, lines 11-12"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "There are numbers of marble factories are found in Agra, UP, India and the numbers of workers perform their duties to those factories to maintain their family wages.",
+          "locator": "p. 7, Abstract, lines 10-11"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "The marble factory workers mainly involved in cutting and transportation of marble plates.",
+          "locator": "p. 7, Introduction, lines 58-60"
+        },
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "NJIRM 2011; Vol. 2(3). July- September eISSN: 0975-9840 pISSN: 2230 - 9969",
+          "locator": "p. 7, running head, line 2"
+        }
+      ]
+    },
     "7166726c-d362-4a59-ab29-3b104357ee4b": {
       "text": "The 2014 Makrana Marble GI journal entry counts about 900 mines in the area of production and more than one lakh people employed in the marble industry as a whole.",
       "field": "OVERVIEW",
@@ -628,6 +901,18 @@
           "sourceId": "28bd4eb8-a001-5714-936d-0db91640b155",
           "quote": "GI Journal No. 64 6 November 28, 2014",
           "locator": "page header, p. 6"
+        }
+      ]
+    },
+    "3b8958f0-1ed0-4dc7-88ee-d263aee92707": {
+      "text": "The Agra gazetteer says the inlay craft was chiefly in the hands of Hindus, the best-known firms being Nathu Ram and sons and Bihari Lai and sons, while a few Musalmans still carried on the business.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "fb896c89-e98a-59f2-8ba0-2990acc23de7",
+          "quote": "The craft is chiefly in the hands of Hindus, the best known, firms being Nathu Ram and sons, and Bihari Lai and sons ; but a few Musalmans still carry on the business.",
+          "locator": "p. 54, Manufactures: Inlaying, lines 2423-2426"
         }
       ]
     },
@@ -744,6 +1029,47 @@
           "sourceId": "28bd4eb8-a001-5714-936d-0db91640b155",
           "quote": "Though Makrana Marble is exported all over the world, it is mostly exported to the Gulf Countries, European Countries, South East Asian Countries, Russia and Pakistan.",
           "locator": "uniqueness, reputation, p. 11"
+        }
+      ]
+    },
+    "2553222f-e1b3-4b9b-af0b-0bd9f245917a": {
+      "text": "The Taj Mahal at Agra also had the highest foreign footfall of the ASI's monuments, 3.97 lakh visitors in 2022-23 and 6.81 lakh in 2023-24.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a2b65bfc-8259-57d2-9586-a16ed5ce7460",
+          "quote": "Foreign Footfall (in Lakhs) 2022-23 2023-24 1 Taj Mahal Agra 3.97 6.81",
+          "locator": "p. 34, Table 24, lines 1152-1154"
+        },
+        {
+          "sourceId": "a2b65bfc-8259-57d2-9586-a16ed5ce7460",
+          "quote": "Top 10 ASI Monuments with Highest Foreign Visitors footfall during Financial Year 2022-23 & 2023-24",
+          "locator": "p. 34, Table 24, lines 1167-1169"
+        }
+      ]
+    },
+    "a7fa5160-fd7c-4399-bba8-979d6f445fae": {
+      "text": "The inlay artisan Mudassar told Deccan Herald: \"We begin at an early age and the exposure is such that we absorb the skill as by osmosis!\"",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "\"We begin at an early age and the exposure is such that we absorb the skill as by osmosis!\" states Mudassar.",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
+    "098f53ae-c53a-4ab3-b4da-23663023046c": {
+      "text": "The study's authors suggested that marble factory workers could protect themselves from the dust by using a mask or a towel over the mouth and nose.",
+      "field": "OVERVIEW",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2",
+          "quote": "it is suggested that if the marble factories workers use the mask or raping the towel over the mouth and nose they can protect themselves from exposure to dust.",
+          "locator": "p. 9, Conclusion, lines 274-278"
         }
       ]
     },
@@ -2399,6 +2725,23 @@
         }
       ]
     },
+    "529a7ebd-8882-4732-bbfa-38df61ec5b87": {
+      "text": "Nature India reports that, in the Taj Mahal study, black carbon turned the marble surface greyish, while brown carbon and dust, absorbing preferentially at ultraviolet wavelengths, gave yellowish-brown hues.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "They say black carbon, brown carbon and dust particles the key culprits that change the ability of the marble surfaces to reflect light.",
+          "locator": "paragraph 2"
+        },
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "Black carbon changed the colour of the surface to greyish. Both brown carbon and dust influenced colour with preferential absorption at ultraviolet wavelengths resulting in yellowish-brown hues.",
+          "locator": "paragraph 8"
+        }
+      ]
+    },
     "5c7876f3-0f1e-4d97-bad1-7d5a6253a09f": {
       "text": "Of 25 ornamental stones, the lowest grinding hardness was recorded for carbonate-rich rocks such as magnesite, malachite and rhodochrosite (GH 11-17), malachite measuring 17.",
       "field": "CHEMISTRY",
@@ -2454,6 +2797,23 @@
           "sourceId": "202e011d-7dd0-53b2-886c-6ea473ce5723",
           "quote": "While the mass loading of organic species, which contains light-absorbing brown carbon (BrC), is nearly eight times more than BC loading, BC is a strong light absorber [1, 50].",
           "locator": "Deposition and soiling of the Taj Mahal, paragraph 2"
+        }
+      ]
+    },
+    "72b486b7-b5f5-45b4-8f6f-5779cdc5875a": {
+      "text": "On the exposed marble, particles under 2 micrometres made up 30% of the surface-covering fine particles; roughly half were carbon-based, and carbon particles under 3 micrometres dominated.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "Analyses revealed that particles having diameter less than 2 micrometre accounted for 30% of the surface-covering fine particles.",
+          "locator": "paragraph 6"
+        },
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "They observed that roughly half of the fine particles were carbon-based and carbon particles having diameter less than 3 micrometre dominated the surface of the marble pieces.",
+          "locator": "paragraph 6"
         }
       ]
     },
@@ -3001,6 +3361,18 @@
         }
       ]
     },
+    "2b259cc4-f461-4668-9d22-f33e0d3eeb6a": {
+      "text": "Deccan Herald's feature lists the inlay's semi-precious stones each with countries in brackets, among them lapis lazuli (Afghanistan), malachite (South Africa), turquoise (Iran), coral (Italy, Japan) and jasper (Japan).",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "beautiful floral and geometric patterns are created using various semi-precious stones like Lapis Lazuli (Afghanistan), Malachite (South Africa), Turquoise (Iran), Coral (Italy, Japan), Tiger Eye (India, Germany), Red Onyx (Germany), Blood Stone (Italy), Jasper (Japan) and many other stones.",
+          "locator": "paragraph 2"
+        }
+      ]
+    },
     "abe8673e-9a0b-4d14-a35f-954abeec1737": {
       "text": "Emery is a mechanical admixture of corundum and magnetite or hematite; its corundum gives it its abrasive qualities, and its abrasive efficiency varies with the percentage of corundum.",
       "field": "MATERIALS",
@@ -3136,6 +3508,23 @@
           "sourceId": "c72fc97e-b65a-5bda-aac8-a0b44957993a",
           "quote": "Gypsum is moderately soluble and occupies more volume than CaCO3. As a result, the marble surfaces are eroded in rain-washed areas and disintegrated at sheltered places.",
           "locator": "p. 213, Introduction"
+        }
+      ]
+    },
+    "4ff1a120-6718-47f9-b7f3-6581adb8c837": {
+      "text": "Havell listed where the Taj's materials came from: Jaipur the marble, the Panjab jasper, China jade and crystal, Tibet turquoises, Ceylon lapis lazuli and sapphires, Arabia coral and cornelian, Panna diamonds, and Persia onyx and amethyst.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a6f3a333-22ae-50eb-a8de-52144595f638",
+          "quote": "Every part of India and Central Asia contributed the materials; Jaipur, the marble; Fatehpur Sikri, the red sandstone ; the Panjab, jasper ; China, the jade and crystal; Tibet, turquoises; Ceylon, lapis lazuli and sapphires ; Arabia, coral and cornelian ;",
+          "locator": "p. 74, lines 1971-1976"
+        },
+        {
+          "sourceId": "a6f3a333-22ae-50eb-a8de-52144595f638",
+          "quote": "Panna in Bundelkund, diamonds; Persia, onyx and amethyst.",
+          "locator": "p. 74, lines 1977-1978"
         }
       ]
     },
@@ -3632,6 +4021,18 @@
         }
       ]
     },
+    "f4c17a04-9f96-4022-9af7-aaee9e66c4fe": {
+      "text": "The Agra gazetteer records that mother-of-pearl had also been introduced into the inlay work, with considerable success.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "fb896c89-e98a-59f2-8ba0-2990acc23de7",
+          "quote": "Motherof-pearl has also been introduced into the work, with considerable success",
+          "locator": "p. 54, Manufactures: Inlaying, lines 2423-2424"
+        }
+      ]
+    },
     "09f9834e-8787-4a38-8f41-9f440d39a874": {
       "text": "The GI application describes jade as green, onyx as black and white layers in stark contrast, and quartz as clear, pink, purple or green.",
       "field": "MATERIALS",
@@ -4059,6 +4460,18 @@
         }
       ]
     },
+    "addca5e3-ee77-401c-8bfc-705a344a3689": {
+      "text": "Voysey saw yellow marble principally in the tombs of Etimad ad Daulah, whose sarcophagus and his wife's are solid blocks of it, said to come from Guzerat.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "7d72fdca-cd19-5e66-9a4f-c33b091da65c",
+          "quote": "The yellow marble is seen principally in the tombs of Etimad ad Daulah, the Vizir of Jehangir. His sarcophagus and that of his wife are formed of solid blocks of it. It is said to come from Guzerat.",
+          "locator": "p. 433, line 12451"
+        }
+      ]
+    },
     "8b09b080-cc79-4dfb-8169-2bbbfef431b2": {
       "text": "Voysey thought the lapis lazuli of the Taj's mosaic a foreign stone, which he had not found in India and which was said to come from Ceylon and Thibet, and the stone most rarely used in the mosaic.",
       "field": "MATERIALS",
@@ -4299,6 +4712,23 @@
           "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
           "quote": "To produee 1 kg of lac resin around 50,000 insects are required (Table 1.1).",
           "locator": "Chapter 1, Lac insects and lac hosts, lines 277-278"
+        }
+      ]
+    },
+    "0284ae02-600a-45b5-94a9-484e5f6bf9f6": {
+      "text": "Around the Taj Mahal, the study found daily concentrations of fine particles and total suspended fine particles much higher than the World Health Organisation's permissible limits.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "The researchers measured the concentration of fine particles, total suspended fine particles, anions, organic carbon, elemental carbon and trace elements in the air around Taj Mahal.",
+          "locator": "paragraph 4"
+        },
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "the researchers detected that daily concentration of fine particles and total suspended fine particles were much higher than the permissible limits stipulated by World Health Organisation.",
+          "locator": "paragraph 5"
         }
       ]
     },
@@ -4727,6 +5157,33 @@
         }
       ]
     },
+    "a4b8cf0e-866f-41b6-9ea3-33191d1e604c": {
+      "text": "In 2025 Firozabad city had only two continuous ambient air quality monitoring stations, and the Supreme Court told the TTZ Authority to place at least one more in the industrial cluster at once.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "As far as clause (ii) of the recommendations of paragraph 6 which is quoted above is concerned, the TTZ authority shall ensure immediate implementation.",
+          "locator": "p. 11, lines 375-377"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Date : 22-04-2025 This petition was called on for hearing today.",
+          "locator": "p. 1, line 27"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "ii. Provision be made for real-time monitoring of ambient air quality by establishing a Continuous Ambient Air Quality Monitoring Station (CAAQMS)",
+          "locator": "p. 9, lines 312-314"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Understandably, at present, only two CAAQMS are there in the Firozabad city. At least one more CAAQMS is to be positioned strategically in the Industrial cluster.",
+          "locator": "p. 9, lines 315-319"
+        }
+      ]
+    },
     "01fd7799-7a96-428f-a25f-125039ac1761": {
       "text": "In the Geological Survey of India's impact matrix for Makrana's mining, socio-economics scores +4950, while soil and land use scores -2805, air and noise -2080, health and safety -1485, aesthetics -1200 and water resources -900.",
       "field": "GEOGRAPHY",
@@ -4921,6 +5378,23 @@
         }
       ]
     },
+    "177b9e6a-48b3-4cea-97f4-da9a5a76042b": {
+      "text": "NEERI's report of 19 December 1993 found the TTZ's industries not meeting the prescribed emission standards and proposed natural gas or compressed natural gas in place of solid and liquid fuels.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The NEERI Report (19 December 1993) stated that the government has passed stringent regulations to control the pollution around the Taj Mahal structure; however, industries are not meeting the prescribed emission standards",
+          "locator": "p. 792, lines 170-172"
+        },
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "The NEERI proposed the use of clean fuel such as natural gas or compressed natural gas in place of solid and liquid fuels.",
+          "locator": "p. 792, lines 172-174"
+        }
+      ]
+    },
     "67c4eb1c-a617-57f6-ad63-989fc265f64f": {
       "text": "Nai Ki Mandi, Taj Ganj and the areas around the Taj Mahal are the main areas of Agra known for inlay work on stone items.",
       "field": "GEOGRAPHY",
@@ -4962,6 +5436,50 @@
         }
       ]
     },
+    "1b46e54d-49e7-4d25-8fea-8a653b8a5926": {
+      "text": "Saxena's 2017 study of soil at Makrana's marble industries says slurry powder from the industries mixes with the soil and slowly destroys its upper strata.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ea5776b1-de38-5d28-a1b1-4a11125be65e",
+          "quote": "From these industries slurry powder is come out from the earth and mixed with soil. Slowly soils upper strata become destroy from this slurry.",
+          "locator": "abstract (line 5)"
+        },
+        {
+          "sourceId": "ea5776b1-de38-5d28-a1b1-4a11125be65e",
+          "quote": "In the present study marble industries soil pollution by marble slurry was taken from the industrial site situated in Makrana.",
+          "locator": "abstract (line 5)"
+        },
+        {
+          "sourceId": "ea5776b1-de38-5d28-a1b1-4a11125be65e",
+          "quote": "Copyright (c) 2017 NEHA SAXENA",
+          "locator": "line 9"
+        }
+      ]
+    },
+    "c7c449a8-05ca-4306-9f27-1218da53fe59": {
+      "text": "The 2003 order defines the Taj Trapezium Zone as a trapezoid with one side west and one side east of the Taj Mahal, lying in the Agra Division of Uttar Pradesh and the Bharatpur Division of Rajasthan.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "New Delhi, the 30th April, 2003",
+          "locator": "p. 339, line 12851"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "2. The geographical limits of the Taj Trapezium Zone (see Annexure) is defined in the",
+          "locator": "p. 340, para 2, line 12904"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "between 260 45\"N & 770 15\"E to 270 45\"N & 770 15\"E in the West of the Taj Mahal and in the East of Taj Mahal between 270 00\"N & 780 30\"E to 270 30\"N & 780 30\"E, lying in the Agra Division of Uttar Pradesh and in the Bharatpur Division of the State of Rajasthan.",
+          "locator": "p. 340, para 2, lines 12905-12908"
+        }
+      ]
+    },
     "9536ce9b-14e2-4299-b8d4-5ec13d3b4d7d": {
       "text": "The Central Board for the Prevention and Control of Water Pollution found foundries, rubber processing units, chemical factories, thermal power stations, railway marshalling yards and vehicular traffic causing pollution in the Taj Mahal region.",
       "field": "GEOGRAPHY",
@@ -4971,6 +5489,18 @@
           "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
           "quote": "The Central Board for the Prevention and Control of Water Pollution (CBPCWP), New Delhi, found that foundries, rubber processing units, chemical factories, thermal power stations, railway marshalling yards, and vehicular traffic are the causes for pollution in the Taj Mahal region",
           "locator": "p. 791, lines 150-152"
+        }
+      ]
+    },
+    "bef98e3d-2756-47e7-b09c-1b2cab93992a": {
+      "text": "The Central Pollution Control Board began its National Ambient Air Quality Monitoring programme in 1984 with 7 stations at Agra and Anpara.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ef18535a-2a11-5458-a772-1b158b47eaa0",
+          "quote": "Central Pollution Control Board initiated National Ambient Air Quality Monitoring (NAAQM) programme in the year 1984 with 7 stations at Agra and Anpara.",
+          "locator": "section 1.5.2, Present status of NAMP, lines 332-334"
         }
       ]
     },
@@ -5291,6 +5821,18 @@
           "sourceId": "aec24ba6-891e-5c68-955b-1036fbf694a4",
           "quote": "According to the petitioner, the foundries, chemical/hazardous industries and the refinery at Mathura are the major sources of damage to The Taj.",
           "locator": "p. 2"
+        }
+      ]
+    },
+    "34f6f74e-bba6-484f-a98a-d5bf2cc037cc": {
+      "text": "The researchers placed pre-cleaned white marble cuboids about 300 metres from the Taj Mahal's main dome and analysed their surface deposits after two months' exposure.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "e381c465-986d-54d7-b681-06bcc3b7f2d9",
+          "quote": "they securely placed pre-cleaned cuboids of white marbles roughly 300 metres away from the main dome of Taj Mahal. After a two-month exposure to pollutant-laden air, the marbles were analysed for surface deposits.",
+          "locator": "paragraph 4"
         }
       ]
     },
@@ -5626,6 +6168,23 @@
         }
       ]
     },
+    "2d6abedb-74a5-4dc4-87ee-e99ace73b0c7": {
+      "text": "A circular of Uttar Pradesh's MSME department on 24 April 2020 widened the state's ODOP scheme, adding Agra's parchinkari as a supplementary product beside Agra's original ODOP, leather goods.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "Agra's pietra-dura (marble inlay work), better known as parchinkari, found its way to the top of the list. This delicate, highly specialised artisanal craft would now supplement Agra's original ODOP, leather goods.",
+          "locator": "paragraph 7"
+        },
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "On 24 April 2020, the MSME department of Government of UP issued a circular that significantly expanded the scope of its statewide ODOP initiative.",
+          "locator": "paragraph 7"
+        }
+      ]
+    },
     "5323d9a8-28a4-576a-8e9d-ebcaffc509ac": {
       "text": "A design magazine reports that the Taj Mahal's inlay artisans passed their skills to later generations, but only to the men and only within the family.",
       "field": "HISTORY",
@@ -5730,6 +6289,18 @@
           "sourceId": "610abb6b-ae14-5d80-aff9-23ee9da42473",
           "quote": "Since the time of Shah Jahan, Agra in Uttar Pradesh has remained a thriving centre for marble work, including inlay.",
           "locator": "paragraph 3"
+        }
+      ]
+    },
+    "afc6be1b-1b53-4cf2-a97a-6d8ce47df6ce": {
+      "text": "Agra's district gazetteer calls stone-inlaying a distinctive craft, often wrongly termed mosaic, long practised on sandstone under the Pathans and Mughals, which reached its zenith in Itimad-ud-daula, the fort and the Taj Mahal.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "fb896c89-e98a-59f2-8ba0-2990acc23de7",
+          "quote": "Tho ether distinctive craft is that of stone-inlaying, often wrongly termed mosaic. Work of this nature on sandstone had long been practised under the Pathans and Mughals, but it reached its zenith in the marvellous inlaid marbles of Itimad-ud-daula, the fort and the Taj Mahal.",
+          "locator": "p. 54, Manufactures: Inlaying"
         }
       ]
     },
@@ -5870,6 +6441,72 @@
           "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
           "quote": "The court in its order dated 14 March 1996 directed the Gas Authority of India Limited (GAIL), IOC, and the UPSIDC to identify industrial areas outside TTZ and take steps for providing gas supply connections.",
           "locator": "p. 792, lines 193-195"
+        }
+      ]
+    },
+    "4c6c8588-a4ad-4327-b1de-460db19147fe": {
+      "text": "By an order of 30 April 2003, S.O. 489(E), the Ministry of Environment and Forests reconstituted the Taj Trapezium Zone Pollution (Prevention and Control) Authority, superseding its order S.O. 350(E) of 17 May 1999.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "Act) and in supersession of the order of the Government. of India in the Ministry of Environment & Forests, number S.O.350(E), dated 17th May, 1999",
+          "locator": "p. 339, lines 12854-12855"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "New Delhi, the 30th April, 2003",
+          "locator": "p. 339, line 12851"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "the Central Government hereby reconstitutes the Taj Trapezium Zone Pollution (Prevention and Control) Authority",
+          "locator": "p. 339, line 12856"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "S.O. 489(E).- In exercise of the powers conferred by sub-section (1) and (3) of section 3",
+          "locator": "p. 339, line 12852"
+        }
+      ]
+    },
+    "e487cb72-37d0-426e-a9c2-f279e9134835": {
+      "text": "By paragraph 27 of its order of 14 October 2024, the Supreme Court barred the TTZ Authority, until further orders, from permitting new industries or the expansion of existing industries without the Court's leave.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "shall not permit setting up of new industries or expansion of existing industries without leave of this Court.\"",
+          "locator": "p. 8, lines 282-284"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "\"27. We also make it clear that till further orders are passed by this Court, TTZ Authority",
+          "locator": "p. 7, lines 278-279"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "But, there is an order passed by this Court on 14th October, 2024, of which paragraph 27 reads thus:",
+          "locator": "p. 7, lines 276-277"
+        }
+      ]
+    },
+    "acca947f-b591-4e1d-b9e4-447d97476b61": {
+      "text": "CPCB counts Agra, Firozabad and Mathura in the Taj Trapezium as cities in an ecologically sensitive area, whose annual standards are 20 µg/m3 of SO2 and 30 of NO2, against 50 and 40 elsewhere.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ef18535a-2a11-5458-a772-1b158b47eaa0",
+          "quote": "NAAQS (annual): SO2=50 μg/m3, NO2=40 μg/m3, PM10=60 μg/m3, PM2.5 = 40 μg/m3 (Residential / industrial / rural / other areas) and SO2=20 μg/m3, NO2=30 μg/m3, PM10=60 μg/m3, PM2.5 = 40 μg/m3 (Ecologically sensitive area)",
+          "locator": "note to the table of cities, lines 1831-1832"
+        },
+        {
+          "sourceId": "ef18535a-2a11-5458-a772-1b158b47eaa0",
+          "quote": "NB. Alwar in Rajasthan (Aravali Hills), Agra, Firozabad, Mathura in Uttar Pradesh (Taj-Trapezium), Dehradun in Uttarakhand (Doon valley) are cities in Ecologically sensitive area.",
+          "locator": "note to the table of cities, line 1830"
         }
       ]
     },
@@ -6166,6 +6803,35 @@
         }
       ]
     },
+    "48ad2e40-5cde-4726-8872-49974f6df633": {
+      "text": "Havell found no evidence worth considering for the common Anglo-Indian belief that Austin de Bordeaux, a French goldsmith, designed or superintended the Taj's pietra dura, which he held entirely of the Persian school.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a6f3a333-22ae-50eb-a8de-52144595f638",
+          "quote": "Austin de Bordeaux, a French goldsmith, who was employed by Shah Jahan in making the celebrated Peacock throne",
+          "locator": "p. 75, lines 1991-1993"
+        },
+        {
+          "sourceId": "a6f3a333-22ae-50eb-a8de-52144595f638",
+          "quote": "there is no evidence worthy of consideration to support the common AngloIndian belief that he designed or superintended the pietra dura, or inlaid marble decoration of the building, which is entirely of the Persian school.",
+          "locator": "p. 75, lines 1994-1997"
+        }
+      ]
+    },
+    "47ed8329-4084-4d73-a97e-8a0806e0ddc4": {
+      "text": "Havell wrote that the Taj's mosaic workers came from Kanauj and Baghdad, its chief masons from Baghdad, Delhi and Multan, and its dome builders from Asiatic Turkey and Samarkand.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a6f3a333-22ae-50eb-a8de-52144595f638",
+          "quote": "The master-builders came from many different parts ; the chief masons from Baghdad, Delhi, and Multan ; the dome builders from Asiatic Turkey and from Samarkand; the mosaic workers from Kanauj and from Baghdad",
+          "locator": "p. 74, lines 1967-1971"
+        }
+      ]
+    },
     "df0caecf-2947-57a3-b557-b3d192206f6f": {
       "text": "Humayun, the second Mughal emperor, is credited with introducing inlay as a significant feature of Mughal architecture.",
       "field": "HISTORY",
@@ -6178,6 +6844,28 @@
         }
       ]
     },
+    "81d340ad-82d0-4336-96a1-3be83bc281bf": {
+      "text": "In April 2025 the Supreme Court entrusted NEERI with a cumulative impact assessment, with emphasis on carrying capacity, of the glass and all other industries in the TTZ's notified industrial area.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Date : 22-04-2025 This petition was called on for hearing today.",
+          "locator": "p. 1, line 27"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "We direct that the NEERI shall be entrusted with the job of Cumulative Impact Assessment study, as suggested in clause (i) of paragraph 6 of the report of the CEC.",
+          "locator": "p. 10, lines 343-346"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "i. \"6(i) A Cumulative Impact Assessment study with emphasis on Carrying Capacity of the industrial area shall be done considering not only the glass industries (existing and proposed) in the given notified industrial area, but all other",
+          "locator": "pp. 8-9, lines 303-307"
+        }
+      ]
+    },
     "674c268f-21b2-4da3-b11a-19d7a831669e": {
       "text": "In an order of 11 February 1994 the Supreme Court asked NEERI to examine propane in place of coal for the TTZ's industries, and directed that their relocation with incentives be examined.",
       "field": "HISTORY",
@@ -6187,6 +6875,23 @@
           "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
           "quote": "The court in its order (11 February 1994) suggested that NEERI examine the use of propane fuel instead of coal by the industries located in TTZ. The court also directed to examine the relocation of industries from TTZ by offering certain incentives to the industries.",
           "locator": "p. 792, lines 175-177"
+        }
+      ]
+    },
+    "1a7ae7ce-c6fd-4bce-8ffb-cbe35d315cd9": {
+      "text": "In early April 2025 UNESCO began a project, 'World Heritage, Sustainable Development and Local Communities', to conserve parchinkari, centred on the skills, livelihoods and market access of Taj Ganj's stone inlay artisans.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "75112c49-5ea2-5312-9245-0825021af0c2",
+          "quote": "यूनेस्को ने, पर्चिनकारी के संरक्षण हेतु अप्रैल (2025) के शुरू में 'विश्व धरोहर, सतत विकास, और स्थानीय समुदाय' नामक एक नवीन परियोजना आरम्भ की है.",
+          "locator": "paragraph 6"
+        },
+        {
+          "sourceId": "75112c49-5ea2-5312-9245-0825021af0c2",
+          "quote": "यह परियोजना ताजगंज के पत्थर जड़ाई (पर्चिनकारी) कारीगरों के कौशल विकास, आजीविका और बाज़ार तक पहुँच को मज़बूत करने पर केन्द्रित है.",
+          "locator": "paragraph 10"
         }
       ]
     },
@@ -6216,6 +6921,33 @@
           "sourceId": "aec24ba6-891e-5c68-955b-1036fbf694a4",
           "quote": "The 'onus of proof' is on an industry to show that its operation with the aid of coke/coal is environmentally benign.",
           "locator": "p. 45"
+        }
+      ]
+    },
+    "8607c3f8-2401-45cd-b56a-287c43b39b09": {
+      "text": "India's diesel specification under the Environment (Protection) Rules set sulphur in high-speed diesel at 0.50 per cent by mass by 1 April 1996 in the four metros and the Taj Trapezium, and 0.25 per cent there by 1 October 1996.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "(a) Above specifications apply to HSD only.",
+          "locator": "entry 78, note (a), p. 476, line 18276"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "(iv) Sulphur, percent by mass 0.50(3) P : 33",
+          "locator": "entry 78, p. 476, line 18268"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "(3) (i) 0.50 percent by mass by 1st April 1996 in four metros and Taj Trapezium; (ii) 0.25 percent by mass by 1st October,1996 in Taj Trapezium;",
+          "locator": "entry 78, note 3, p. 476, lines 18272-18273"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "78. SPECIFICATION OF DIESEL FUEL FOR EMISSION RELATED",
+          "locator": "Environment (Protection) Rules, 1986, Schedule I, entry 78, p. 476, line 18258"
         }
       ]
     },
@@ -6330,6 +7062,23 @@
           "sourceId": "8c379996-f540-51c9-bec7-c23203925e5d",
           "quote": "At present three stations are being run by the ASI, CPCB & the UPPCB respectively.",
           "locator": "para 49"
+        }
+      ]
+    },
+    "9c404154-1cc2-4473-8c3e-979510f62b5e": {
+      "text": "On 22 April 2025 the Supreme Court clarified that its bar also covers relocating or shifting existing industries within the TTZ without the Court's leave.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "We clarify paragraph 27 to mean that the prohibition imposed therein will also be on re-location or shifting of existing industries within the limits of the TTZ authority without the leave of the Court.",
+          "locator": "p. 8, lines 285-288"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Date : 22-04-2025 This petition was called on for hearing today.",
+          "locator": "p. 1, line 27"
         }
       ]
     },
@@ -6491,6 +7240,55 @@
         }
       ]
     },
+    "bdb9dcf8-046f-4480-af40-85c4ee48a425": {
+      "text": "The 2003 order empowers the TTZ Authority to monitor schemes protecting the Taj Mahal and the zone's environment, and to enforce emission standards for motor vehicles and fuel quality standards.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "New Delhi, the 30th April, 2003",
+          "locator": "p. 339, line 12851"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "3.The Authority shall, within the geographical limits of Agra Division and Bharatpur Division and the Taj Trapezium Zone in the States of Uttar Pradesh and Rajasthan respectively, have the power to -",
+          "locator": "p. 340, para 3, lines 12909-12911"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "(i) monitor the progress of implementation of various schemes for protection of the Taj Mahal and programmes for protection and improvement of the environment in Taj Trapezium zone;",
+          "locator": "p. 340, para 3, lines 12912-12914"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "(iii) take all necessary steps to ensure compliance of specified emission standards by motor vehicles and ensuring compliance of fuel quality standards;",
+          "locator": "p. 340, para 3, lines 12916-12918"
+        }
+      ]
+    },
+    "2b1c9d66-dd9f-41b0-8942-61386885af91": {
+      "text": "The 2003 order sets the TTZ Authority's headquarters at Agra and requires it to report on its activities to the Ministry of Environment and Forests at least once every two months.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "8. The Authority shall have its headquarter at Agra in the State of Uttar Pradesh.",
+          "locator": "p. 341, para 8, line 12931"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "7. The Authority shall furnish a report about its activities at least once in two months to the Central Government in the Ministry of Environment & Forests.",
+          "locator": "p. 341, para 7, lines 12929-12930"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "New Delhi, the 30th April, 2003",
+          "locator": "p. 339, line 12851"
+        }
+      ]
+    },
     "2e4bea50-6afa-45b2-b9e7-a549308196b0": {
       "text": "The 2014 Makrana Marble GI journal entry says a mine owner pays the Government of Rajasthan a royalty of Rs 300 per ton of marble extracted, and Rs 20 crore was paid in the past year.",
       "field": "HISTORY",
@@ -6542,6 +7340,18 @@
           "sourceId": "d0e7d305-156f-5dea-ab21-27eb7a63b651",
           "quote": "1. One Representative Office of the Development Commissioner for Handicrafts, Govt. of India, Ministry of Textile, Sanjay Palace, Agra",
           "locator": "Application 661, inspection body, p. 13"
+        }
+      ]
+    },
+    "b1241f6e-4773-49a8-8290-a9b30eeca963": {
+      "text": "The Agra gazetteer says the inlay was no longer applied to buildings but confined to small objects such as tables, bowls, chess-boards and paper-weights, some of great beauty fetching very high prices.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "fb896c89-e98a-59f2-8ba0-2990acc23de7",
+          "quote": "The work is no longer applied to buildings, but is confined to small objects such as tables, bowls, chess-boards, paper-weights and the like. Some of these are of great beauty and fetch very high prices.",
+          "locator": "p. 54, Manufactures: Inlaying, lines 2420-2423"
         }
       ]
     },
@@ -6675,6 +7485,55 @@
           "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
           "quote": "12. Further, for controlling air pollution in the TTZ area, the court passed the following orders:",
           "locator": "p. 794, line 259"
+        }
+      ]
+    },
+    "4facf4a1-d1b6-4fe9-921b-608dd2444efd": {
+      "text": "The Supreme Court directed Uttar Pradesh's pollution control board to send a team to the 60 TTZ industries to examine their pollution, reporting after every five industries.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "In the meanwhile, we direct the State Pollution Control Board to constitute a team to visit the 60 industries, which are mentioned in Annexure-4 of the",
+          "locator": "p. 10, lines 357-359"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "After completing the study of every five industries, the Pollution Control Board shall submit an interim report to this Court",
+          "locator": "p. 11, lines 366-368"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "of pollution created by these industries. A systematic",
+          "locator": "p. 11, line 364"
+        }
+      ]
+    },
+    "ee21ab8d-2b2e-4d31-8338-52276207a817": {
+      "text": "The Supreme Court directed in April 2025 that NEERI's Sectoral Guidelines for glass industries, dated 17 December 2024, apply across the whole TTZ, and that no recommendation under them be acted on without its leave.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Date : 22-04-2025 This petition was called on for hearing today.",
+          "locator": "p. 1, line 27"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "No recommendation shall be acted upon without leave of this Court.",
+          "locator": "p. 15, lines 499-500"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "We direct that the Guidelines will apply not only to the Firozabad district but the entire TTZ area.",
+          "locator": "p. 15, lines 490-492"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "SECTORAL GUIDELINES FOR GLASS INDUSTRIES IN NOTIFIED INDUSTRIAL AREAS OF FIROZABAD DISTRICT FALLING UNDER THE TTZ AREA DATED 17TH DECEMBER, 2024",
+          "locator": "p. 13, lines 435-437"
         }
       ]
     },
@@ -6945,6 +7804,18 @@
         }
       ]
     },
+    "a4231b9c-6703-4714-b355-e0d15cb31271": {
+      "text": "The second Varadharajan Committee report of 1995 held that environmental pollution was the only threat to the Taj Mahal and that Agra's polluting industries must be shifted outside the TTZ.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "d78557c9-cd80-5f6e-adf6-8aac1050119e",
+          "quote": "According to the Second Varadharajan Committee Report (1995), the only threat to the Taj Mahal is environmental pollution; therefore, polluting industries from Agra must be shifted to outside the TTZ area.",
+          "locator": "p. 793, lines 207-209"
+        }
+      ]
+    },
     "c54c7af0-4d48-45de-b533-bac4104d9ed1": {
       "text": "The state pollution control board identified 510 polluting industries in the TTZ, but the Supreme Court confined its order to 292, which had to change over to natural gas or stop functioning.",
       "field": "HISTORY",
@@ -7049,6 +7920,77 @@
           "sourceId": "0540e90b-d5a9-5967-9903-7cf0971586d3",
           "quote": "An immense mausoleum of white marble, built in Agra between 1631 and 1648 by order of the Mughal emperor Shah Jahan in memory of his favourite wife",
           "locator": "short description"
+        }
+      ]
+    },
+    "a6336350-540a-4ba5-88b0-88a4a307fe76": {
+      "text": "Under ODOP, the Financial Assistance Scheme upgraded nine major marble inlay units at a cost of INR 2.6 crore, ThePrint's writers report.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "8cc0b346-f04d-54b8-af1f-e8ab0df2311b",
+          "quote": "The ODOP initiative has rolled out specific interventions to support artisans such as the Financial Assistance Scheme, which has upgraded nine major units at a cost of INR 2.6 crore",
+          "locator": "paragraph 13"
+        }
+      ]
+    },
+    "4d580e80-10c0-47e1-9d48-f61f824b6a0f": {
+      "text": "Under the 2003 order the TTZ Authority is chaired by Uttar Pradesh's environment secretary, with the Commissioner of Agra Division as vice chairman and a representative of the Archaeological Survey of India among its members.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "2. Commissioner, Agra Division Vice Chairman",
+          "locator": "p. 339, line 12863"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "7. A representative of the Archeological Survey of India Member",
+          "locator": "p. 339, lines 12874-12876"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "1. Principal Secretary/Secretary, Environment Department, Government of Uttar Pradesh Chairman",
+          "locator": "p. 339, lines 12860-12862"
+        },
+        {
+          "sourceId": "af656e68-e949-55fd-b958-741f81ccd155",
+          "quote": "New Delhi, the 30th April, 2003",
+          "locator": "p. 339, line 12851"
+        }
+      ]
+    },
+    "6dbb9787-c9d7-482e-b418-cc8c7df0e8bb": {
+      "text": "Uttar Pradesh listed 60 TTZ industries that had expanded after the 1996 judgment; in April 2025 the Supreme Court found, prima facie, that the judgment itself imposed no embargo on new or expanded industries.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Prima facie, after perusal of the said order, we",
+          "locator": "p. 7, line 267"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "contained a list of 60 industries which are in the TTZ area and have undergone expansion after the order dated 30th December, 1996 was passed by this Court",
+          "locator": "p. 7, lines 263-265"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "we find that the order per se does not impose any embargo on setting up of new industries or expansion of existing industries in the TTZ area.",
+          "locator": "p. 7, lines 267-270"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "A counter affidavit was filed by the State Government to which Annexure A-4 was annexed which",
+          "locator": "p. 7, lines 261-262"
+        },
+        {
+          "sourceId": "979ba9e9-c7c8-5561-b95e-faa0483450c6",
+          "quote": "Date : 22-04-2025 This petition was called on for hearing today.",
+          "locator": "p. 1, line 27"
         }
       ]
     },
@@ -7574,6 +8516,18 @@
         }
       ]
     },
+    "fb9cc988-aedb-42ec-83fa-9ab1bd8663bd": {
+      "text": "Iqbal Ahmed said his workshop takes flower patterns from Persian or Italian books, and that in the past they pressed real flowers in books and used the flattened flowers as designs.",
+      "field": "DESIGN",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "33a7d25f-5950-55fc-bc0c-5407b885dd0c",
+          "quote": "\"We take flower patterns from Persian or Italian books. While in the past, we used to take original flowers, press them into books and used the flattened flowers as our designs,\" informs Iqbal.",
+          "locator": "paragraph 14"
+        }
+      ]
+    },
     "62d61347-fbc0-41cb-9917-0927638cf684": {
       "text": "Kaur's EGU 2020 presentation describes the Taj's main mausoleum as an octagonal edifice whose arched doorways, walls and floor are adorned with inlaid work in semi-precious natural stones and rocks.",
       "field": "DESIGN",
@@ -7641,6 +8595,18 @@
           "sourceId": "c7d16814-980c-566f-b6ff-14965157614c",
           "quote": "The artisans are still using old, traditional techniques and tools for production and this is the very reason they are not able to compete. Another important reason is that they are still using century old designs and are not ready to change those.",
           "locator": "p. 2161, lines 152-154"
+        }
+      ]
+    },
+    "1fa04a73-af7a-478a-a06c-12d8f2347b68": {
+      "text": "The Agra gazetteer says the inlay's original designs were geometrical, and that forms of flowers, butterflies and birds began to be introduced as early as the beginning of the seventeenth century.",
+      "field": "DESIGN",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "fb896c89-e98a-59f2-8ba0-2990acc23de7",
+          "quote": "The original designs were geometrical, but as early as the beginning of the seventeenth century the forms of flowers, butterflies and birds began to be introduced.",
+          "locator": "p. 54, Manufactures: Inlaying, lines 2417-2420"
         }
       ]
     },
@@ -8233,6 +9199,18 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "af656e68-e949-55fd-b958-741f81ccd155": {
+      "title": "Pollution Control Acts, Rules and Notifications Issued Thereunder (Central Pollution Control Board)",
+      "authors": [
+        "POLLUTION CONTROL ACTS"
+      ],
+      "publisher": null,
+      "year": 2010,
+      "url": "https://dpccocmms.nic.in/SPCB_DOCUMENTS/Pollution_Control_Law.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "787b87c2-61a9-51bd-adaa-4ef5d752bd34": {
       "title": "Mausoleum of I'timad al-Daula",
       "authors": [],
@@ -8273,6 +9251,29 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "21be9041-eb52-5612-b573-be81a0870260": {
+      "title": "Cost–benefit analysis of installing dust control devices in the agate industry, Khambhat (Gujarat)",
+      "authors": [
+        "Lakho J Bhagia",
+        "H G Sadhu"
+      ],
+      "publisher": "Indian Journal of Occupational and Environmental Medicine",
+      "year": 1995,
+      "url": "https://web.archive.org/web/20250209100251/https://pmc.ncbi.nlm.nih.gov/articles/PMC2796742/",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "d7a9f2d8-27cb-5df5-b2af-7c2d826b2ba2": {
+      "title": "Caesarean Myomectomy: Prospective Study",
+      "authors": [],
+      "publisher": null,
+      "year": 2011,
+      "url": "https://nicpd.ac.in/ojs-/index.php/njirm/article/download/1913/1734/3442",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "56598f6b-6077-5558-9d2f-c66250ab06eb": {
       "title": "Craft Name: Marble Inlay (Pachchikari / Parchinkari)",
       "authors": [],
@@ -8295,6 +9296,19 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "8cc0b346-f04d-54b8-af1f-e8ab0df2311b": {
+      "title": "Agra’s parchinkari — How ODOP is taking Mughal-era marble handicrafts to modern markets",
+      "authors": [
+        "Sanyukta Samaddar",
+        "Adhiraj Parthasarathy"
+      ],
+      "publisher": "ThePrint",
+      "year": 2022,
+      "url": "https://theprint.in/opinion/agras-parchinkari-how-odop-is-taking-mughal-era-marble-handicrafts-to-modern-markets/870956/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
     "9543b228-046f-5641-9b04-8bf00d2e9fdb": {
       "title": "Stone Crafts of Agra: How Carved and Inlaid Products are Made - Google Arts & Culture",
       "authors": [],
@@ -8303,6 +9317,28 @@
       "url": "https://artsandculture.google.com/story/HgUhBzMmLJ-aKQ",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "33a7d25f-5950-55fc-bc0c-5407b885dd0c": {
+      "title": "Smooth marble leaves rough edges",
+      "authors": [
+        "DHNS Last Updated"
+      ],
+      "publisher": "Deccan Herald",
+      "year": 2026,
+      "url": "https://www.deccanherald.com/features/smooth-marble-leaves-rough-edges-2564292",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "2b0efcbe-5b4d-555e-b8a0-2e2919403305": {
+      "title": "NIOSH Pocket Guide to Chemical Hazards: Calcium sulfate",
+      "authors": [],
+      "publisher": "cdc.gov",
+      "year": 2019,
+      "url": "https://www.cdc.gov/niosh/npg/npgd0095.html",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
     "250464b4-b950-5a0d-9f9c-02d82ece8d39": {
@@ -8450,6 +9486,18 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "fb896c89-e98a-59f2-8ba0-2990acc23de7": {
+      "title": "Agra: a Gazetteer of the District Gazetteers of the United Provinces of Agra and Oudh",
+      "authors": [
+        "H.R. Nevill"
+      ],
+      "publisher": "Allahabad, Superintendent, Government Press",
+      "year": 1905,
+      "url": "https://archive.org/stream/dli.csl.2960/2960_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "e469fffc-934c-5f7d-b532-d293adcffe45": {
       "title": "Geological and Environmental Status of Makrana Marble Mining Area, Nagaur District, Rajasthan and Strategy for Sustainable Development",
       "authors": [],
@@ -8468,6 +9516,16 @@
       "publisher": null,
       "year": 2016,
       "url": "https://ibm.gov.in/writereaddata/files/08012016122216Marble%20-2014-Final.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "a2b65bfc-8259-57d2-9586-a16ed5ce7460": {
+      "title": "India Tourism Data Compendium: Key Highlights 2024 (Ministry of Tourism, Government of India)",
+      "authors": [],
+      "publisher": null,
+      "year": 2025,
+      "url": "https://web.archive.org/web/20251206195139id_/https://tourism.gov.in/sites/default/files/2025-02/India%20Tourism%20Data%20Compendium%20key%20highlights%202024.pdf",
       "kind": "OTHER",
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
@@ -8875,6 +9933,19 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "e381c465-986d-54d7-b681-06bcc3b7f2d9": {
+      "title": "Black carbon, dust discolouring Taj Mahal",
+      "authors": [
+        "Das",
+        "Biplab"
+      ],
+      "publisher": "Nature",
+      "year": 2014,
+      "url": "https://www.nature.com/articles/nindia.2014.170?error=cookies_not_supported&code=2b586677-d311-4e88-ab57-fab4cda53937",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "e3088cc2-5586-584f-89fa-e2b010a3e483": {
       "title": "U.S. Department of the Interior",
       "authors": [
@@ -8953,6 +10024,18 @@
       "year": 2013,
       "url": "https://raccefyn.co/index.php/raccefyn/es/article/download/3/3",
       "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "a6f3a333-22ae-50eb-a8de-52144595f638": {
+      "title": "A handbook to Agra and the Taj, Sikandra, Fatehpur-Sikri and the neighbourhood",
+      "authors": [
+        "E. B. (Ernest Binfield) Havell"
+      ],
+      "publisher": "London, New York, Bombay, Longmans, Green, and co.",
+      "year": 1904,
+      "url": "https://archive.org/stream/cu31924024120200/cu31924024120200_djvu.txt",
+      "kind": "BOOK",
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
@@ -9094,6 +10177,16 @@
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
+    "979ba9e9-c7c8-5561-b95e-faa0483450c6": {
+      "title": "Supreme Court of India, Record of Proceedings, W.P.(C) No. 13381/1984, M.C. Mehta v. Union of India & Ors., In re: Taj Trapezium Zone, order of 22 April 2025",
+      "authors": [],
+      "publisher": null,
+      "year": 2025,
+      "url": "https://api.sci.gov.in/supremecourt/1984/63426/63426_1984_4_40_61051_Order_22-Apr-2025.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "d5b08c05-9405-5430-9093-ec973aa4fb8c": {
       "title": "Makrana Marble: a Popular Heritage Stone Resource from NW India - Geoheritage",
       "authors": [
@@ -9130,6 +10223,30 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11855097/",
       "kind": "PAPER",
       "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "ea5776b1-de38-5d28-a1b1-4a11125be65e": {
+      "title": "STUDY OF PLANT GROWTH & SOIL POLLUTION BY MARBLE SLURRY",
+      "authors": [
+        "NEHA SAXENA"
+      ],
+      "publisher": "EQA - International Journal of Environmental Quality",
+      "year": 2017,
+      "url": "https://eqa.unibo.it/article/view/6309",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "ef18535a-2a11-5458-a772-1b158b47eaa0": {
+      "title": "Central Pollution Control Board, National Ambient Air Quality Status and Trends 2019",
+      "authors": [
+        "Dr-SAgrawal"
+      ],
+      "publisher": null,
+      "year": 2020,
+      "url": "https://static.pib.gov.in/WriteReadData/userfiles/NAAQS.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
     "aa0f8d84-855e-5b57-a89d-60fb1ca9c95d": {
@@ -9243,6 +10360,16 @@
       "url": "https://web.archive.org/web/20251002214557/https://sites.lsa.umich.edu/khamseen/topics/2025/the-british-appropriation-of-mughal-pacchikari-stone-inlay-in-agra-ca-1840-1940/",
       "kind": "WEB_PAGE",
       "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "75112c49-5ea2-5312-9245-0825021af0c2": {
+      "title": "भारत: आगरा में पर्चिनकारी कला के संरक्षण प्रयास",
+      "authors": [],
+      "publisher": "यूएन समाचार",
+      "year": 2025,
+      "url": "https://news.un.org/hi/story/2025/04/1084356",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
     "98f1c305-1e25-536a-aeed-3771f09beec6": {
