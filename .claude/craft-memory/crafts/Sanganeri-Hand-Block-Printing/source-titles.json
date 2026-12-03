@@ -1,1 +1,95 @@
-{}
+{
+  "https://en.wikipedia.org/wiki/Sanganer": {
+    "title": "Sanganer",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Ochre": {
+    "title": "Ochre",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Alizarin": {
+    "title": "Alizarin",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Jaggery": {
+    "title": "Jaggery",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Aluminium_sulfate": {
+    "title": "Aluminium sulfate",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Iron_gall_ink": {
+    "title": "Iron gall ink",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Indigo_dye": {
+    "title": "Indigo dye",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Tannic_acid": {
+    "title": "Tannic acid",
+    "byline": "Wikipedia contributors"
+  },
+  "https://en.wikipedia.org/wiki/Dravyavati_River": {
+    "title": "Dravyavati River",
+    "byline": "Wikipedia contributors"
+  },
+  "https://www.nilamind.com/blogs/blogs/why-monsoon-is-a-slow-time-for-hand-block-printing": {
+    "title": "Why Is Monsoon a Slow Time for Hand Block Printing?",
+    "byline": "Sanghamitra Ghosh, Nilam India (a clothing brand's blog)",
+    "year": 2026
+  },
+  "https://ijssrr.com/journal/article/download/2842/2010": {
+    "title": "Block Printing in Transition: Economic Viability and Artisan Livelihoods in Sanganer, Rajasthan",
+    "byline": "Trisha Kara, International Journal of Social Science Research and Review 8(8)",
+    "year": 2025
+  },
+  "https://ijssrr.com/journal/article/view/2842": {
+    "title": "Block Printing in Transition: Economic Viability and Artisan Livelihoods in Sanganer, Rajasthan",
+    "byline": "Trisha Kara, International Journal of Social Science Research and Review 8(8)",
+    "year": 2025
+  },
+  "https://sielc.com/leucoindigo": {
+    "title": "Leucoindigo",
+    "byline": "SIELC Technologies"
+  },
+  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C72480": {
+    "title": "Alizarin, NIST Chemistry WebBook (NIST Standard Reference Database 69)",
+    "byline": "National Institute of Standards and Technology"
+  },
+  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C482893": {
+    "title": "Indigo, NIST Chemistry WebBook (NIST Standard Reference Database 69)",
+    "byline": "National Institute of Standards and Technology"
+  },
+  "https://ipindia.gov.in/page-content/geographical-indications-act-1999": {
+    "title": "The Geographical Indications of Goods (Registration and Protection) Act, 1999",
+    "byline": "Government of India, published by IP India",
+    "year": 1999
+  },
+  "https://www.origin-gi.com/wp-content/uploads/2017/01/102-sanganeri-hand-block-printing.pdf": {
+    "title": "Application for Registration of a Geographical Indication: Sanganeri Hand Block Printing (Form GI-1 with statement of case), GI application 147",
+    "byline": "Calico Printers Co-operative Society Ltd., Sanganer (applicant); PDF hosted by oriGIn",
+    "year": 2008
+  },
+  "https://web.archive.org/web/20220827214855id_/https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf": {
+    "title": "Environmental impact of dyeing and printing industry of Sanganer, Rajasthan (India)",
+    "byline": "Ikbal Husain, Jakir Husain and Mohammed Arif, Turkish Journal of Engineering and Environmental Sciences 37: 272-285 (Wayback Machine copy)",
+    "year": 2013
+  },
+  "https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf": {
+    "title": "Environmental impact of dyeing and printing industry of Sanganer, Rajasthan (India)",
+    "byline": "Ikbal Husain, Jakir Husain and Mohammed Arif, Turkish Journal of Engineering and Environmental Sciences 37: 272-285",
+    "year": 2013
+  },
+  "https://link.springer.com/content/pdf/10.1007/s10040-021-02301-7.pdf": {
+    "title": "Anthropogenic and geogenic influences on peri-urban aquifers in semi-arid regions: insights from a case study in northeast Jaipur, Rajasthan, India",
+    "byline": "Theresa Frommen, Maike Groeschke, Maximilian Nölscher, Paul Koeniger and Michael Schneider, Hydrogeology Journal 29",
+    "year": 2021
+  },
+  "https://web.archive.org/web/2024id_/https://www.metmuseum.org/perspectives/indian-block-printed-textiles": {
+    "title": "Indian Block-Printed Textiles: Past and Present",
+    "byline": "Yael Rosenfield, The Metropolitan Museum of Art (Wayback Machine copy)",
+    "year": 2016
+  }
+}
