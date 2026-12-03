@@ -60,19 +60,9 @@
 #fig-join-lens .ln-view[data-z="8"] { background-size: 800% auto; background-position: 69.05% 57.31%; }
 #fig-join-lens .ln-view[data-z="12"] { background-size: 1200% auto; background-position: 68.18% 56.79%; }
 #fig-join-lens .ln-k { margin-top: 6px; font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-3); }
-#fig-goods .gd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-#fig-goods .gd-grid > * { min-width: 0; }
-#fig-goods .gd-scale svg { display: block; width: 100%; max-width: 460px; height: auto; margin-inline: auto; }
-#fig-goods .axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
-#fig-goods .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
-#fig-goods .span { fill: none; stroke: var(--ink-1); stroke-width: 2.4; }
-#fig-goods .span.dash { stroke-dasharray: 3 3; }
-#fig-goods .top { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1; }
-#fig-goods .scroll { fill: none; stroke: var(--dye-agra-black-marble, var(--ink-1)); stroke-width: 1.4; }
-#fig-goods .fl { fill: var(--dye-agra-carnelian, var(--sunk)); stroke: var(--dye-agra-black-marble, var(--ink-1)); stroke-width: 0.4; }
-#fig-goods .gd-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
+#fig-goods .gd-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 #fig-goods .gd-plates > * { min-width: 0; }
-#fig-goods .gd-table { width: 100%; border-collapse: collapse; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-goods .gd-table { width: 100%; margin-top: var(--space-5); border-collapse: collapse; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
 #fig-goods .gd-table th, #fig-goods .gd-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
 #fig-goods .gd-table thead th { font-weight: 600; color: var(--ink-2); border-bottom-color: var(--ink-1); }
 #fig-goods .gd-table tbody th { font: 600 var(--text-label)/1.45 var(--font-ui); }
@@ -118,7 +108,6 @@
 #fig-gi-work .gw-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-flower-apart .fa-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-join-lens .ln-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-#fig-goods .gd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-paradise .pd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 }
 @media print { #fig-gi-work .gw-keys, #fig-join-lens .ln-keys, #fig-flower-apart .fa-range { display: none; } }
@@ -274,83 +263,23 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-goods" data-facts="c8590876 9db0f7dc f423b8f4 5ccd4063 d1a52953 1f3b3257 7cb55c13" aria-labelledby="fig-goods-t">
+<figure class="kv-fig wide" id="fig-goods" data-facts="c8590876 9db0f7dc f423b8f4" aria-labelledby="fig-goods-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-goods-t">What Agra makes, at its size: a 62 cm table top, and the soft stone stopping at a foot</h3>
+<h3 class="chart-title" id="fig-goods-t">What Agra makes, in each source’s own words: four goods named twice, the rest once</h3>
 <p class="chart-dek"><span class="s" data-src="c8590876">Inlay is made into table tops, plates, chess boards, coasters, flower vases, decorative elephants and replicas of the Taj Mahal.</span></p>
 </figcaption>
 <div class="fig-body">
-<div class="gd-grid">
-<div class="gd-scale">
-<p class="w-h">At one scale, in centimetres</p>
-<svg data-fit viewBox="0 0 328 426" role="img" aria-labelledby="fig-goods-st fig-goods-sd"><title id="fig-goods-st">The sizes the sources give, drawn to one scale</title><desc id="fig-goods-sd">A ruler from 0 to 70 centimetres. Above it two spans: pieces of selam, the soft white stone, up to 10 to 12 inches, about 25 to 30 centimetres; and an inlaid elephant of one or two feet, about 30 to 61 centimetres. Below, at the same scale, the V&amp;A’s Agra table top of about 1860 to 1870, a white marble square 62 by 62 centimetres seen from above, with its border of orange flowers in dark scrolling circles drawn after its photograph, and under it the same top seen edge on, 2 centimetres deep.</desc>
-<path class="axis" d="M16 58H310"/>
-<path class="tick" d="M16 58V63"/>
-<text class="ax" x="16" y="75" text-anchor="middle">0</text>
-<path class="tick" d="M58 58V63"/>
-<text class="ax" x="58" y="75" text-anchor="middle">10</text>
-<path class="tick" d="M100 58V63"/>
-<text class="ax" x="100" y="75" text-anchor="middle">20</text>
-<path class="tick" d="M142 58V63"/>
-<text class="ax" x="142" y="75" text-anchor="middle">30</text>
-<path class="tick" d="M184 58V63"/>
-<text class="ax" x="184" y="75" text-anchor="middle">40</text>
-<path class="tick" d="M226 58V63"/>
-<text class="ax" x="226" y="75" text-anchor="middle">50</text>
-<path class="tick" d="M268 58V63"/>
-<text class="ax" x="268" y="75" text-anchor="middle">60</text>
-<path class="tick" d="M310 58V63"/>
-<text class="ax" x="310" y="75" text-anchor="middle">70</text>
-<text class="ax" x="314" y="54" text-anchor="end">cm</text>
-<path class="span" d="M16 44H122.7"/>
-<path class="span dash" d="M122.7 44H144.1"/>
-<path class="tick" d="M16 40V48M144.1 40V48"/>
-<text class="lab" x="16" y="36">selam pieces: up to 10 to 12 inches</text>
-<path class="span" d="M144.1 18H272.2"/>
-<path class="tick" d="M144.1 14V22M272.2 14V22"/>
-<text class="lab" x="272.2" y="11" text-anchor="end">an inlaid elephant: one or two feet</text>
-<rect class="top" x="16" y="84" width="260.4" height="260.4"/>
-<circle class="scroll" cx="69" cy="111.3" r="21.6"/>
-<path class="fl" d="M69 100.5L71.5 107.1L78.4 105.9L73.9 111.3L78.4 116.7L71.5 115.5L69 122.1L66.6 115.5L59.7 116.7L64.2 111.3L59.7 105.9L66.6 107.1Z"/>
-<circle class="scroll" cx="249.1" cy="137" r="21.6"/>
-<path class="fl" d="M249.1 126.2L251.5 132.8L258.5 131.6L254 137L258.5 142.4L251.5 141.2L249.1 147.8L246.7 141.2L239.7 142.4L244.2 137L239.7 131.6L246.7 132.8Z"/>
-<circle class="scroll" cx="223.4" cy="317.1" r="21.6"/>
-<path class="fl" d="M223.4 306.3L225.8 312.9L232.7 311.7L228.2 317.1L232.7 322.5L225.8 321.3L223.4 327.9L220.9 321.3L214 322.5L218.5 317.1L214 311.7L220.9 312.9Z"/>
-<circle class="scroll" cx="43.3" cy="291.4" r="21.6"/>
-<path class="fl" d="M43.3 280.6L45.7 287.2L52.7 286L48.2 291.4L52.7 296.8L45.7 295.6L43.3 302.2L40.9 295.6L33.9 296.8L38.4 291.4L33.9 286L40.9 287.2Z"/>
-<circle class="scroll" cx="120.5" cy="111.3" r="21.6"/>
-<path class="fl" d="M120.5 100.5L122.9 107.1L129.8 105.9L125.3 111.3L129.8 116.7L122.9 115.5L120.5 122.1L118 115.5L111.1 116.7L115.6 111.3L111.1 105.9L118 107.1Z"/>
-<circle class="scroll" cx="249.1" cy="188.5" r="21.6"/>
-<path class="fl" d="M249.1 177.7L251.5 184.3L258.5 183.1L254 188.5L258.5 193.9L251.5 192.7L249.1 199.3L246.7 192.7L239.7 193.9L244.2 188.5L239.7 183.1L246.7 184.3Z"/>
-<circle class="scroll" cx="171.9" cy="317.1" r="21.6"/>
-<path class="fl" d="M171.9 306.3L174.4 312.9L181.3 311.7L176.8 317.1L181.3 322.5L174.4 321.3L171.9 327.9L169.5 321.3L162.6 322.5L167.1 317.1L162.6 311.7L169.5 312.9Z"/>
-<circle class="scroll" cx="43.3" cy="239.9" r="21.6"/>
-<path class="fl" d="M43.3 229.1L45.7 235.7L52.7 234.5L48.2 239.9L52.7 245.3L45.7 244.1L43.3 250.7L40.9 244.1L33.9 245.3L38.4 239.9L33.9 234.5L40.9 235.7Z"/>
-<circle class="scroll" cx="171.9" cy="111.3" r="21.6"/>
-<path class="fl" d="M171.9 100.5L174.4 107.1L181.3 105.9L176.8 111.3L181.3 116.7L174.4 115.5L171.9 122.1L169.5 115.5L162.6 116.7L167.1 111.3L162.6 105.9L169.5 107.1Z"/>
-<circle class="scroll" cx="249.1" cy="239.9" r="21.6"/>
-<path class="fl" d="M249.1 229.1L251.5 235.7L258.5 234.5L254 239.9L258.5 245.3L251.5 244.1L249.1 250.7L246.7 244.1L239.7 245.3L244.2 239.9L239.7 234.5L246.7 235.7Z"/>
-<circle class="scroll" cx="120.5" cy="317.1" r="21.6"/>
-<path class="fl" d="M120.5 306.3L122.9 312.9L129.8 311.7L125.3 317.1L129.8 322.5L122.9 321.3L120.5 327.9L118 321.3L111.1 322.5L115.6 317.1L111.1 311.7L118 312.9Z"/>
-<circle class="scroll" cx="43.3" cy="188.5" r="21.6"/>
-<path class="fl" d="M43.3 177.7L45.7 184.3L52.7 183.1L48.2 188.5L52.7 193.9L45.7 192.7L43.3 199.3L40.9 192.7L33.9 193.9L38.4 188.5L33.9 183.1L40.9 184.3Z"/>
-<circle class="scroll" cx="223.4" cy="111.3" r="21.6"/>
-<path class="fl" d="M223.4 100.5L225.8 107.1L232.7 105.9L228.2 111.3L232.7 116.7L225.8 115.5L223.4 122.1L220.9 115.5L214 116.7L218.5 111.3L214 105.9L220.9 107.1Z"/>
-<circle class="scroll" cx="249.1" cy="291.4" r="21.6"/>
-<path class="fl" d="M249.1 280.6L251.5 287.2L258.5 286L254 291.4L258.5 296.8L251.5 295.6L249.1 302.2L246.7 295.6L239.7 296.8L244.2 291.4L239.7 286L246.7 287.2Z"/>
-<circle class="scroll" cx="69" cy="317.1" r="21.6"/>
-<path class="fl" d="M69 306.3L71.5 312.9L78.4 311.7L73.9 317.1L78.4 322.5L71.5 321.3L69 327.9L66.6 321.3L59.7 322.5L64.2 317.1L59.7 311.7L66.6 312.9Z"/>
-<circle class="scroll" cx="43.3" cy="137" r="21.6"/>
-<path class="fl" d="M43.3 126.2L45.7 132.8L52.7 131.6L48.2 137L52.7 142.4L45.7 141.2L43.3 147.8L40.9 141.2L33.9 142.4L38.4 137L33.9 131.6L40.9 132.8Z"/>
-<rect class="top" x="16" y="356.4" width="260.4" height="8.4"/>
-<text class="lab" x="16" y="380.8">the same top, edge on: 2 cm deep</text>
-<text class="lab strong" x="16" y="402.8">The V&amp;A’s Agra table top, about 1860–70</text>
-<text class="lab" x="16" y="418.8">62 by 62 cm, drawn after its photograph</text>
-</svg>
+<div class="gd-plates">
+<figure class="plate" id="fig-goods-coasters">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="Round white marble coasters, one leaning against a round marble box that holds the rest, each inlaid with a ring of small orange flowers, a band of blue and turquoise chequers and a central flower of green and orange." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The GI’s coaster set: white marble parchinkari coasters from Agra in their round box.</p><p class="credit" data-credit="agra-parchinkari-coaster-set"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-goods-workshop">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-marble-workshop-2019-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 45vw, 100vw" width="960" height="638" alt="Two craftsmen in a workshop: one bends over a small piece in his hands, the other sits at a bow-driven wheel. In front of them a round white table top inlaid with coloured flowers and an octagonal top with dishes of cut stone; more inlaid tops lean against the wall." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Table tops at the workshop: two craftsmen in Agra, an inlaid round table top and dishes of cut stone in front of them, 2019.</p><p class="credit" data-credit="agra-marble-workshop-2019"></p></figcaption>
+</figure>
 </div>
-<div>
-<p class="w-h">The goods, in each source’s own words</p>
 <table class="gd-table">
 <caption class="vh">The goods each source names, in its own words</caption>
 <thead><tr><th scope="col">Good</th><th scope="col">GI application 661</th><th scope="col">Gems &amp; Gemology</th><th scope="col">Outlook Traveller</th></tr></thead>
@@ -373,26 +302,9 @@
 <p><span class="s" data-src="f423b8f4">It says marble inlay is used to make detailed elephants, the elephant being a symbol of prosperity in Indian culture.</span></p>
 </div>
 </div>
-</div>
-<div class="gd-plates">
-<figure class="plate" id="fig-goods-coasters">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="Round white marble coasters, one leaning against a round marble box that holds the rest, each inlaid with a ring of small orange flowers, a band of blue and turquoise chequers and a central flower of green and orange." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The GI’s coaster set: white marble parchinkari coasters from Agra in their round box. Its record gives no size.</p><p class="credit" data-credit="agra-parchinkari-coaster-set"></p></figcaption>
-</figure>
-<figure class="plate" id="fig-goods-workshop">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-marble-workshop-2019-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 640px) 45vw, 100vw" width="960" height="638" alt="Two craftsmen in a workshop: one bends over a small piece in his hands, the other sits at a bow-driven wheel. In front of them a round white table top inlaid with coloured flowers and an octagonal top with dishes of cut stone; more inlaid tops lean against the wall." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Table tops at the workshop: two craftsmen in Agra, an inlaid round table top and dishes of cut stone in front of them, 2019.</p><p class="credit" data-credit="agra-marble-workshop-2019"></p></figcaption>
-</figure>
-</div>
-</div>
 <div class="fig-foot">
-<p class="fig-cap">Drawn to one scale: the V&amp;A’s record gives its Agra table top as 62 by 62 by 2 cm; the GI keeps selam, the soft white stone of its Taj replicas, small boxes and small statues, to 10 or 12 inches; an artisan speaks of an inlaid elephant of one or two feet. The table top’s border is drawn after the museum’s photograph, which is in <a class="kv-figref inline" href="#fig-hist-buyers" data-fig-ref></a> with its date. The two photographs and the words in the table carry no size. A rule at the left of a row marks the goods two sources name.</p>
+<p class="fig-cap">Each word in the table is the source’s own, from the passages cited above; a rule at the left marks the goods two sources name. None of the three lists, and neither photograph’s record, gives a size. The pieces whose records do, from a 17th-century frieze to an eight-foot table top of today, are drawn at one scale in <a class="kv-figref inline" href="#fig-hist-buyers" data-fig-ref></a>.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 3 sizes</summary><div class="fig-scroll" role="region" aria-label="The sizes, as a table" tabindex="0"><table><caption>The sizes drawn, as the sources give them</caption><thead><tr><th scope="col">Good</th><th scope="col">Size as given</th><th scope="col">Drawn as</th><th scope="col">Source</th></tr></thead><tbody>
-<tr><th scope="row">Table top, Agra, about 1860 to 1870</th><td>62 by 62 cm, 2 cm deep</td><td>62 by 62 cm, 2 cm</td><td>V&amp;A 1104-1874</td></tr>
-<tr><th scope="row">Selam pieces: Taj replicas, small boxes, small statues</th><td>up to 10 to 12 inches</td><td>up to 25.4 to 30.5 cm</td><td>GI application 661</td></tr>
-<tr><th scope="row">An inlaid elephant</th><td>one or two feet</td><td>30.5 to 61 cm</td><td>Asan Khan, The Federal</td></tr>
-</tbody></table></div></details>
 </div>
 </figure>
 </div>
