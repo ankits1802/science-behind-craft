@@ -1608,6 +1608,48 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": "cropped: the wavelength axis below the band removed"
+    },
+    "redoute-lilium-martagon": {
+      "files": [
+        "redoute-lilium-martagon-500.jpg",
+        "redoute-lilium-martagon-960.jpg"
+      ],
+      "shows": "The martagon lily, Lilium martagon, plate 146 of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilium_martagon_-_Les_liliac%C3%A9es,_vol._3_-_t._146.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "redoute-fritillaria-imperialis": {
+      "files": [
+        "redoute-fritillaria-imperialis-500.jpg",
+        "redoute-fritillaria-imperialis-960.jpg"
+      ],
+      "shows": "The crown imperial, Fritillaria imperialis, a plate of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fritillaria_imperialis_in_Les_liliacees.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "redoute-tulipa-suaveolens": {
+      "files": [
+        "redoute-tulipa-suaveolens-500.jpg",
+        "redoute-tulipa-suaveolens-960.jpg"
+      ],
+      "shows": "A tulip, Tulipa suaveolens, a plate of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_in_Les_liliacees.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
     }
   }
 }

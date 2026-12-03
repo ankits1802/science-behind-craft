@@ -7,9 +7,9 @@ BP.figure('fig-hardness', function (fig, kit) {
   var marked = Array.prototype.slice.call(fig.querySelectorAll('[data-lo]'));
   var lines = Array.prototype.slice.call(fig.querySelectorAll('.tl'));
   var told = {
-    s: 'Hardened steel file, 6.5: harder than the marble, coral, lapis lazuli and turquoise, softer than cornelian and the other quartz stones. Black marble, malachite and mother of pearl are not placed.',
-    e: 'Emery’s corundum, 9: harder than every inlay material placed on the scale. Black marble, malachite and mother of pearl are not placed.',
-    d: 'Diamond tip, 10: harder than every inlay material placed on the scale. Black marble, malachite and mother of pearl are not placed.'
+    s: 'The file, drawn as a hardened steel file at 6.5: harder than the marble, coral, malachite, lapis lazuli and turquoise, softer than cornelian and the other quartz stones. Mother of pearl and black marble have no rung.',
+    e: 'The Saan and Kamaani’s emery, whose corundum is 9: harder than every inlay material on the scale. Mother of pearl and black marble have no rung.',
+    d: 'The chheeni with a diamond tip, 10: harder than every inlay material on the scale. Mother of pearl and black marble have no rung.'
   };
   var shown = '';
 
