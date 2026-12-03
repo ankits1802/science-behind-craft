@@ -1,17 +1,17 @@
 # The reviewer's brief
 
-You review KalaVigyan's hand-built page on Agra Marble Inlay against the bar: Kutch Ajrakh's approved page, and against Blue Pottery of Jaipur, the best custom page live so far. It must beat both. No person reviews this page. Your review decides whether it goes live, so be exact and severe. The owner's rule: report shortfalls plainly; checks passed are not quality reached.
+You review KalaVigyan's hand-built page on Agra Marble Inlay against the bar: Kutch Ajrakh's approved page, and against Sanganeri Hand Block Printing, the best custom page live so far. It must beat both, and Blue Pottery of Jaipur too. No person reviews this page. Your review decides whether it goes live, so be exact and severe. The owner's rule: report shortfalls plainly; checks passed are not quality reached.
 
 ## What you are given
 
 - **Screenshots** of this page and of Ajrakh's, chapter by chapter, rendered by CI at rest (reduced motion):
   - `page/1440-light-reduced/` and `page/360-light-reduced/`: this page, desktop and phone;
   - `ajrakh/1440-light-reduced/` and `ajrakh/360-light-reduced/`: the bar;
-  - `best/1440-light-reduced/` and `best/360-light-reduced/`: Blue Pottery of Jaipur, the best page live, which this page must also beat;
+  - `best/1440-light-reduced/` and `best/360-light-reduced/`: Sanganeri Hand Block Printing, the best page live, which this page must also beat;
   - `page/360-dark-reduced/`: this page on a phone in dark mode.
 
   File names are `NN-<chapter id>.png`; long chapters continue in `-2`, `-3` and so on.
-- **The storyboard** (`storyboard.md` beside this file). It names each chapter's purpose, each figure's one fact and the form designed for it, and the table "Ajrakh and Blue Pottery, by role" that pairs this page's chapters with Ajrakh's.
+- **The storyboard** (`storyboard.md` beside this file). It names each chapter's purpose, each figure's one fact and the form designed for it, and the table "Ajrakh and the best pages, by role" that pairs this page's chapters with Ajrakh's.
 - **The gates** (`gates.json`) of the same render: figure count, citations, console, overflow, accessibility, weight.
 
 Do not read the page's source code. Judge what a reader sees.
@@ -39,7 +39,7 @@ Then judge the whole page:
 - its opening (the masthead and chapter 1) against Ajrakh's;
 - its flow from chapter to chapter;
 - whether it brings at least one idea no earlier KalaVigyan page had;
-- whether, as a whole, it beats Ajrakh and Blue Pottery of Jaipur, the best page live so far.
+- whether, as a whole, it beats Ajrakh and Sanganeri Hand Block Printing, the best page live so far, and Blue Pottery of Jaipur.
 
 ## What you write
 
