@@ -34,7 +34,7 @@ Agra Marble Inlay. Branch `craft-lane/agr-fix-making`, from `deploy/craft/Agra-M
 
 ## New facts (none published yet)
 
-Sent at 22:38 UTC, keys `agr-fix-making-001` to `-006`, one batch, checked once with `my_work`: all six queued, and every try so far failed with "Every route for EMBED failed", the gates' embedding outage that already failed the settle lane's proposals. **Re-send them with the same keys once EMBED is back.**
+Sent at 22:38 UTC, keys `agr-fix-making-001` to `-006`, one batch, checked once with `my_work`: all six queued, and every try failed with "Every route for EMBED failed": the site's embedding service has answered HTTP 402 since about 20:00 UTC (the lead's word), so they will fail. No further proposals were sent. Every figure here is built from facts already published; these six are what this lane would send once the service is restored, with the same keys.
 - 001: Hänni's method: six 20 x 20 mm blocks, 24 cm2, cast-iron lap, 4 kg, 30 minutes, 400-grit SiC of 22 um.
 - 002: chalcedony lost 0.45 cm3, heliotrope 0.47, smoky quartz 0.78.
 - 003: red jasper 1.44 cm3, lapis lazuli 2.44, malachite 4.54 (malachite GH 17).
