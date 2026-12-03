@@ -233,6 +233,12 @@ function worked(held) {
     source.href = named?.href ?? kind?.href ?? source.url;
     if (/[?&](x-amz-signature|signature|expires)=/i.test(source.href ?? "")) console.warn(`warning: ${source.title} links to a signed address that expires; give its stable address as "href" in source-titles.json`);
   }
+  const hidden = new Set(Object.entries(held.sources).filter(([, source]) => keyed(classes, source.url)?.hide).map(([id]) => id));
+  for (const fact of Object.values(held.facts)) {
+    const kept = fact.citations.filter((citation) => !hidden.has(citation.sourceId));
+    if (kept.length) fact.citations = kept;
+    else if (fact.citations.length) console.warn(`warning: a fact rests only on a source marked hide; it stays cited to it: ${fact.citations.map((citation) => held.sources[citation.sourceId]?.title).join("; ")}`);
+  }
   const groups = new Map();
   const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);
   const byUrl = new Map();
@@ -431,6 +437,7 @@ function numberedFigures(page) {
 }
 
 const SENTENCE = /<span\s+class="s(?:\s[^"]*)?"[^>]*>/g;
+const TRANSLATED = /[ऀ-ॿ؀-ۿ]/;
 const HAS_SENTENCE = /<span\s+class="s(?:\s[^"]*)?"/;
 
 function sentenceAt(page, match) {
@@ -507,7 +514,7 @@ function citedSentences(page, held, find, numbers) {
     quotes[key] = cited
       .map((citation) => [`g${numbers.get(citation.sourceId)}`, citation.locator ?? "", citation.quote])
       .filter((entry) => !seen.has(`${entry[0]}\u0000${entry[2]}`) && seen.add(`${entry[0]}\u0000${entry[2]}`));
-    for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    if (!TRANSLATED.test(sentence.inner.replace(/<[^>]*>/g, ""))) for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
     const shown = sourceIds.map((id) => numbers.get(id));
     const name = shown.length === 1 ? `Source ${shown[0]}` : `Sources ${shown.join(", ")}`;
     const titles = sourceIds.map((id) => shortTitle(held.sources[id].title)).join("; ");
