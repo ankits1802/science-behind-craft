@@ -7,8 +7,9 @@
 #stones .c-coral { fill: var(--dye-agra-coral, var(--sunk)); }
 #stones .c-mala { fill: var(--dye-agra-malachite, var(--sunk)); }
 #stones .c-mop { fill: var(--dye-agra-mother-of-pearl, var(--sunk)); }
+#stones .c-jasp { fill: var(--dye-agra-jasper-red, var(--sunk)); }
+#stones .c-agate-raw { fill: var(--dye-agra-agate-unheated, var(--dye-mud)); }
 #stones .c-marble { fill: var(--dye-agra-makrana, var(--raised)); }
-#stones .c-plain { fill: var(--raised); }
 #stones .chip { stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
 #stones .lead { fill: none; stroke: var(--ink-2); stroke-width: 0.9; }
 #stones .axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
@@ -18,25 +19,23 @@
 #stones .vh-note { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
 #fig-stone-tray .tray { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
 #fig-stone-tray .tray > li { min-width: 0; }
-#fig-stone-tray .ph, #fig-stone-tray .dr { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background: var(--raised); border: 1px solid var(--rule); overflow: hidden; }
-#fig-stone-tray .ph img { width: 100%; height: 100%; object-fit: contain; }
-#fig-stone-tray .dr svg { display: block; width: 100%; height: 100%; }
+#fig-stone-tray .ph { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background: var(--raised); border: 1px solid var(--rule); overflow: hidden; }
+#fig-stone-tray .ph img { width: 100%; height: 100%; object-fit: cover; }
 #fig-stone-tray .nm { margin-top: 10px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
 #fig-stone-tray .gi { margin-top: 4px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-stone-tray .plate figcaption { margin-top: 0; }
 #fig-stone-tray .plate .cap { margin-top: 6px; font-size: var(--text-label); line-height: 1.4; }
 #fig-stone-tray .plate .credit { margin-top: 6px; }
-#fig-stone-tray .dr-cap { margin-top: 6px; font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-2); }
-#fig-stone-tray .band { fill: none; stroke: var(--ink-2); stroke-width: 1.1; }
-#fig-stone-tray .sheen { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
 #fig-acid-drop .ad { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 #fig-acid-drop .ad > * { min-width: 0; }
 #fig-acid-drop .ad svg { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; }
 #fig-acid-drop .drop { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.1; }
 #fig-acid-drop .bub { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1; }
 #fig-acid-drop .bub.var { stroke-dasharray: 2 2; }
-#fig-acid-drop .grain { fill: var(--ink-3); }
-#fig-acid-drop .dropper { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1; }
+#fig-acid-drop .drop.nr { fill: url(#fig-acid-drop-nr); }
+#fig-acid-drop .nr-l { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-acid-drop .rowrule { stroke: var(--rule); stroke-width: 1; }
+#stones .c-onyx { fill: var(--dye-agra-black-marble, var(--ink-1)); }
 #fig-acid-drop .chip.c-marble { stroke: var(--ink-2); }
 #fig-acid-drop .ad-ctl { margin-bottom: var(--space-3); }
 #fig-acid-drop .ad-ctl[hidden] { display: none; }
@@ -46,7 +45,6 @@
 #fig-acid-drop .ad-key p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @keyframes stones-rise { 0% { transform: translateY(8px); opacity: 0.25; } 100% { transform: translateY(-6px); opacity: 1; } }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub { transform-box: fill-box; animation: stones-rise 1.6s var(--ease-out) infinite; } :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub:nth-of-type(2n) { animation-delay: -0.5s; } :root:not([data-reduced-motion="true"]) #fig-acid-drop .ad.run .bub:nth-of-type(3n) { animation-delay: -1.1s; } }
-#fig-stone-colour .sc-ruler { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
 #fig-stone-colour .mk { stroke: var(--ink-1); stroke-width: 2.2; }
 #fig-stone-colour .mk.calc { stroke-dasharray: 4 3; stroke-width: 1.6; }
 #fig-stone-colour .span { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
@@ -59,7 +57,18 @@
 #fig-stone-colour .sc-card p.sc-h { font: 600 var(--text-h4)/1.3 var(--font-ui); }
 #fig-stone-colour .sc-wide { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 #fig-stone-colour .sc-wide > * { min-width: 0; }
-#fig-stone-colour .sc-wide .plate .ph { max-width: 220px; }
+#fig-stone-colour .sc-h4 { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: var(--space-3); }
+#fig-stone-colour .sc-spec { position: relative; max-width: 680px; margin-inline: auto; }
+#fig-stone-colour .sc-spec img { position: absolute; inset-inline-start: 13.253%; inset-block-start: 32.353%; inline-size: 75.174%; block-size: 14.706%; max-width: none; object-fit: fill; }
+#fig-stone-colour .sc-spec svg { position: relative; display: block; width: 100%; height: auto; }
+#fig-stone-colour .sc-off { fill: var(--sunk); }
+#fig-stone-colour .halo { stroke: var(--ground); stroke-width: 5; }
+#fig-stone-colour .sc-wide .plate .ph { max-width: 320px; }
+#fig-stone-colour .sc-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); align-items: start; margin-block: var(--space-3); }
+#fig-stone-colour .sc-pair > * { min-width: 0; }
+#fig-stone-colour .sc-card .sc-peb svg { max-width: none; margin: 0; }
+#fig-stone-colour .sc-card .cap { margin-top: 10px; font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-2); }
+#fig-stone-colour .sc-card .credit { font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
 #fig-stone-colour .atom-s { fill: var(--atom-s); stroke: var(--mol-edge); stroke-width: 1; }
 #fig-stone-colour .atom-cu { fill: var(--atom-cu); stroke: var(--mol-edge); stroke-width: 1; }
 #fig-stone-colour .atom-o { fill: var(--atom-o); stroke: var(--mol-edge); stroke-width: 1; }
@@ -69,8 +78,6 @@
 #fig-stone-colour .edge { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
 #fig-stone-colour .oct { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
 #fig-stone-colour svg[data-fit] .lab.ml { fill: var(--mol-letter); font-weight: 600; }
-#fig-stone-colour .strip-a { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
-#fig-stone-colour .strip-b { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; }
 #fig-stone-colour .arrow { fill: none; stroke: var(--ink-1); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; }
 #fig-nacre .nc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-nacre .nc > * { min-width: 0; }
@@ -87,17 +94,40 @@
 #fig-nacre .ray { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-linecap: round; }
 #fig-nacre .ray.two { stroke-dasharray: 5 3; }
 #fig-nacre .bar { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
-#fig-nacre .wave { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
-#fig-nacre .wave.b { stroke-dasharray: 5 3; }
+#fig-nacre .wave { fill: none; stroke: var(--dye-agra-nacre-red, var(--dye-madder)); stroke-width: 2.6; }
+#fig-nacre .wave.b { stroke: var(--dye-agra-nacre-blue, var(--dye-cobalt)); }
+#fig-nacre .sw { stroke: var(--ink-2); stroke-width: 1; }
+#fig-nacre .sw-red { fill: var(--dye-agra-nacre-red, var(--dye-madder)); }
+#fig-nacre .sw-blue { fill: var(--dye-agra-nacre-blue, var(--dye-cobalt)); }
+#fig-nacre .sw-mag { fill: var(--dye-agra-nacre-magenta, var(--dye-madder-bright)); }
+#fig-nacre .sw-ora { fill: var(--dye-agra-nacre-orange, var(--dye-kesari)); }
+#fig-nacre .sw-yel { fill: var(--dye-agra-nacre-yellow, var(--dye-turmeric)); }
+#fig-nacre .sw-gre { fill: var(--dye-agra-nacre-green, var(--dye-sem-green)); }
+#fig-nacre .turns li svg { width: 22px; height: 22px; flex: none; }
 #fig-nacre .scale { stroke: var(--ink-1); stroke-width: 2; }
 #fig-nacre .turns { list-style: none; display: flex; flex-wrap: wrap; gap: 6px 4px; align-items: center; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
-#fig-nacre .turns li { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--raised); }
+#fig-nacre .turns li { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px 4px 5px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--raised); }
 #fig-nacre .turns li.arr { padding: 0; border: 0; background: none; color: var(--ink-3); }
 #fig-nacre .nc-txt p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-nacre .nc-txt p + p { margin-top: var(--space-2); }
 #fig-beds .bd-tiers { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
 #fig-beds .slab { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
-#fig-beds .slab.c-marble { stroke: var(--ink-2); }
+#fig-beds .slab.open { fill: none; }
+#fig-beds .c-selam { fill: var(--dye-agra-selam, var(--dye-agra-makrana)); }
+#fig-beds .c-alab { fill: var(--dye-agra-alabaster, var(--dye-agra-makrana)); }
+#fig-beds .c-palawa { fill: var(--dye-agra-palawa, var(--dye-agra-black-marble)); }
+#fig-beds .c-bmarble { fill: var(--dye-agra-black-marble, var(--ink-1)); }
+#fig-beds .c-gor-grey { fill: var(--dye-agra-gorara-grey, var(--rule-strong)); }
+#fig-beds .c-gor-pink { fill: var(--dye-agra-gorara-pink, var(--dye-pink)); }
+#fig-beds .c-gor-green { fill: var(--dye-agra-gorara-green, var(--dye-sem-green)); }
+#fig-beds .c-gor-black { fill: var(--dye-agra-gorara-black, var(--dye-agra-black-marble)); }
+#fig-beds .bd-sw { display: block; width: 100%; height: 18px; margin-bottom: var(--space-2); }
+#fig-beds .bd-card .plate { margin-bottom: var(--space-3); }
+#fig-beds .bd-card .plate .ph { aspect-ratio: 2 / 1; }
+#fig-beds .bd-card .plate img { width: 100%; height: 100%; object-fit: cover; }
+#fig-beds .bd-card .plate .cap { font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-2); }
+#fig-beds .bd-card .plate .credit { font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+:root[data-theme="dark"] #fig-beds .slab { stroke: var(--rule-strong); stroke-width: 1.4; }
 #fig-beds .floor { stroke: var(--ink-1); stroke-width: 1.4; }
 #fig-beds .bd-cards { margin-top: var(--space-5); display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
 #fig-beds .bd-card { min-width: 0; padding-block: var(--space-3); border-top: 1px solid var(--rule); }
@@ -134,7 +164,7 @@
 #fig-stone-roads .fig-legend .place { fill: var(--ground); stroke: var(--terracotta); stroke-width: 2.2; }
 #fig-stone-roads .fig-legend .origin { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
 #fig-stone-roads .fig-legend .src { fill: var(--map-land-foreign); stroke: var(--ink-1); stroke-width: 1.4; }
-:root[data-theme="dark"] #stones .chip.c-mala, :root[data-theme="dark"] #stones .chip.c-lapis { stroke: var(--rule-strong); }
+:root[data-theme="dark"] #stones .chip { stroke: var(--rule-strong); }
 @media (min-width: 640px) { #fig-acid-drop .ad-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } #fig-stone-colour .sc-wide { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; } #fig-nacre .nc-pics { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 768px) { #fig-stone-tray .tray { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-stone-colour .sc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } #fig-stone-colour .sc-card.span2 { grid-column: 1 / -1; } #fig-beds .bd-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-stone-roads .sr-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); } }
 @media (min-width: 1024px) { #fig-acid-drop .ad { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #fig-acid-drop .ad-key { grid-template-columns: minmax(0, 1fr); } #fig-nacre .nc { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); column-gap: var(--space-7); align-items: start; } #fig-nacre .nc-pics { grid-template-columns: minmax(0, 1fr); } #fig-beds .bd-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-stone-roads .sr { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #fig-stone-roads .sr-key { grid-template-columns: minmax(0, 1fr); } }
@@ -163,129 +193,112 @@
 <div class="fig-body">
 <ul class="tray">
 <li>
-<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-plain" d="M30 62C30 34 58 22 82 24C110 26 132 42 130 66C128 90 104 98 80 98C54 98 30 88 30 62Z"/><path class="band" d="M40 62C40 40 62 31 81 33C103 35 120 47 119 65C118 84 100 90 80 90C59 90 40 83 40 62Z"/><path class="band" d="M50 62C50 46 66 40 81 41C97 43 108 51 108 64C107 77 95 82 80 82C64 82 50 77 50 62Z"/><path class="band" d="M60 62C60 52 70 48 81 49C91 50 98 55 97 63C97 71 89 74 80 74C70 74 60 71 60 62Z"/><path class="band" d="M69 62C69 57 74 55 80 56C86 57 88 59 88 63C88 66 84 67 80 67C75 67 69 66 69 62Z"/></svg></div>
-<p class="nm">Agate</p>
-<p class="gi"><span class="s" data-src="1d505cf6">The GI describes agate by its distinctive bands, in a variety of colours.</span></p>
-<p class="dr-cap">Drawn: its bands in outline, its colours left to the GI’s words.</p>
+<figure class="plate" id="fig-stone-tray-agate">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agate-banded-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/agate-banded-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/agate-banded-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="740" alt="A cut and polished agate, its bands grey-blue and white round an orange heart, ringed with crystals." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Agate</p><p class="gi"><span class="s" data-src="1d505cf6">The GI describes agate by its distinctive bands, in a variety of colours.</span></p><p class="cap">A cut and polished agate, 7.6 cm across.</p><p class="credit" data-credit="agate-banded-polished"></p></figcaption>
+</figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-turquoise">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg" srcset="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg 500w, /monographs/agra-marble-inlay/img/turquoise-nishapur-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="Pieces of rough blue-green turquoise." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg" srcset="/monographs/agra-marble-inlay/img/turquoise-nishapur-500.jpg 500w, /monographs/agra-marble-inlay/img/turquoise-nishapur-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="Pieces of rough blue-green turquoise." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Turquoise</p><p class="gi"><span class="s" data-src="1d505cf6">The GI calls turquoise a stone of a blue-green hue, used often in intricate inlay.</span></p><p class="cap">Turquoise of Nishapur, from the village of Ma’dan, Iran.</p><p class="credit" data-credit="turquoise-nishapur"></p></figcaption>
 </figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-cornelian">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-polished-pebbles-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="576" alt="Two polished orange-red pebbles of carnelian beside a millimetre scale." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-polished-pebbles-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-polished-pebbles-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="576" alt="Two polished orange-red pebbles of carnelian beside a millimetre scale." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Cornelian</p><p class="gi"><span class="s" data-src="3db396d3">Carnelian, known for its bright reddish-orange, is often used in the floral patterns.</span></p><p class="cap">Two polished pebbles of carnelian beside a millimetre scale.</p><p class="credit" data-credit="carnelian-polished-pebbles"></p></figcaption>
 </figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-jasper">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/red-jasper-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="614" alt="A polished pebble of red jasper." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/red-jasper-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/red-jasper-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="614" alt="A polished pebble of red jasper." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Jasper</p><p class="gi"><span class="s" data-src="d597da6d">Jasper comes in red, yellow, green and brown, and is often used for the inlay’s more earthy tones.</span></p><p class="cap">A polished pebble of red jasper.</p><p class="credit" data-credit="red-jasper-polished"></p></figcaption>
 </figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-onyx">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/black-onyx-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="A polished piece of onyx." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/black-onyx-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/black-onyx-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="720" alt="A polished piece of onyx." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Onyx</p><p class="gi"><span class="s" data-src="09f9834e">Onyx, in the GI’s words, is prized for the stark contrast of its black and white layers.</span></p><p class="cap">A polished piece of onyx.</p><p class="credit" data-credit="black-onyx-polished"></p></figcaption>
 </figure>
 </li>
 <li>
-<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-mop" d="M34 60C34 38 56 26 80 26C106 26 126 40 126 60C126 82 106 94 80 94C54 94 34 82 34 60Z"/><path class="sheen" d="M48 52C60 40 78 36 98 40"/><path class="sheen" d="M46 64C62 50 86 46 110 52"/><path class="sheen" d="M54 78C70 66 92 62 114 66"/></svg></div>
-<p class="nm">Mother of pearl</p>
-<p class="gi"><span class="s" data-src="1d505cf6">Mother of pearl, the GI says, is a smooth, iridescent, ivory-white material used for its elegant sheen.</span></p>
-<p class="dr-cap">Drawn: its sheen is photographed and explained in <a class="kv-figref inline" href="#fig-nacre" data-fig-ref></a>.</p>
+<figure class="plate" id="fig-stone-tray-mop">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/mother-of-pearl-nacre-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/mother-of-pearl-nacre-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/mother-of-pearl-nacre-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="708" alt="Five polished oval pieces of mother of pearl, pale pink and ivory, one flashing green and pink." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Mother of pearl</p><p class="gi"><span class="s" data-src="1d505cf6">Mother of pearl, the GI says, is a smooth, iridescent, ivory-white material used for its elegant sheen.</span></p><p class="cap">Polished nacre, mother of pearl, its surface iridescent; how its colour arises is drawn in <a class="kv-figref inline" href="#fig-nacre" data-fig-ref></a>.</p><p class="credit" data-credit="mother-of-pearl-nacre-polished"></p></figcaption>
+</figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-malachite">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/malachite-polished-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="701" alt="A slab of polished malachite, banded in light and dark green." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/malachite-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/malachite-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="701" alt="A slab of polished malachite, banded in light and dark green." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Malachite</p><p class="gi"><span class="s" data-src="4198b3f8">Malachite is a striking green stone, chosen often for its deep, swirling patterns.</span></p><p class="cap">Polished malachite from the Democratic Republic of the Congo.</p><p class="credit" data-credit="malachite-polished"></p></figcaption>
 </figure>
 </li>
 <li>
 <figure class="plate" id="fig-stone-tray-lapis">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg" srcset="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg 500w, /monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 768px) 30vw, 45vw" width="960" height="912" alt="A piece of deep blue lapis lazuli flecked with lighter mineral." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg" srcset="/monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-500.jpg 500w, /monographs/agra-marble-inlay/img/lapis-lazuli-sar-e-sang-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="912" alt="A piece of deep blue lapis lazuli flecked with lighter mineral." loading="lazy" decoding="async"></div>
 <figcaption><p class="nm">Lapis lazuli</p><p class="gi"><span class="s" data-src="6c9163b3">The GI calls lapis lazuli a vivid blue stone, prized for its intense colour and used of old in royal palaces and tombs.</span></p><p class="cap">Lapis lazuli from the Sar-e-Sang deposit in the Hindu Kush, Afghanistan.</p><p class="credit" data-credit="lapis-lazuli-sar-e-sang"></p></figcaption>
 </figure>
 </li>
 <li>
-<div class="dr"><svg viewBox="0 0 160 120" aria-hidden="true" focusable="false"><path class="chip c-coral" d="M40 62C40 40 62 28 82 30C104 32 122 46 122 64C122 84 102 94 80 94C58 94 40 84 40 62Z"/></svg></div>
-<p class="nm">Coral</p>
-<p class="gi"><span class="s" data-src="31d19827">Coral, a vibrant red or pink organic material, is used most often to accent a design.</span></p>
-<p class="dr-cap">Drawn: a cut piece in the coral of the page’s key.</p>
+<figure class="plate" id="fig-stone-tray-coral">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/red-coral-polished-500.jpg" srcset="/monographs/agra-marble-inlay/img/red-coral-polished-500.jpg 500w, /monographs/agra-marble-inlay/img/red-coral-polished-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 768px) 30vw, 45vw" width="960" height="641" alt="A polished piece of deep orange-red coral." loading="lazy" decoding="async"></div>
+<figcaption><p class="nm">Coral</p><p class="gi"><span class="s" data-src="31d19827">Coral, a vibrant red or pink organic material, is used most often to accent a design.</span></p><p class="cap">Precious red coral, <i class="bot">Corallium rubrum</i>, polished, about 1.7 cm long.</p><p class="credit" data-credit="red-coral-polished"></p></figcaption>
+</figure>
 </li>
 </ul>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">Each photograph shows the stone, not Agra’s own supply: the specimens come from the places their captions name. Black marble, the last of the GI’s list, is with the beds in <a class="kv-figref inline" href="#fig-beds" data-fig-ref></a>.</p>
+<p class="fig-cap">Each photograph shows the stone, not Agra’s own supply: the specimens come from the places their captions name, or from none. Black marble, the last of the GI’s list, is with the beds in <a class="kv-figref inline" href="#fig-beds" data-fig-ref></a>.</p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 9 materials</summary><div class="fig-scroll" role="region" aria-label="The materials, as a table" tabindex="0"><table><caption>The GI’s materials and its words for them</caption><thead><tr><th scope="col">Material</th><th scope="col">The GI’s words</th><th scope="col">Shown as</th></tr></thead><tbody>
-<tr><th scope="row">Agate</th><td>distinctive banding, a variety of colours; green, blue, purple, yellow</td><td>drawing</td></tr>
+<tr><th scope="row">Agate</th><td>distinctive banding, a variety of colours; green, blue, purple, yellow</td><td>photograph</td></tr>
 <tr><th scope="row">Turquoise</th><td>blue-green hue; sky blue</td><td>photograph</td></tr>
 <tr><th scope="row">Cornelian</th><td>bright reddish-orange, used in floral patterns; orange and red</td><td>photograph</td></tr>
 <tr><th scope="row">Jasper</th><td>red, yellow, green and brown, for earthy tones</td><td>photograph</td></tr>
 <tr><th scope="row">Onyx</th><td>stark contrast of black and white layers</td><td>photograph</td></tr>
-<tr><th scope="row">Mother of pearl</th><td>smooth, iridescent, ivory-white; shell</td><td>drawing</td></tr>
+<tr><th scope="row">Mother of pearl</th><td>smooth, iridescent, ivory-white; shell</td><td>photograph</td></tr>
 <tr><th scope="row">Malachite</th><td>striking green, deep swirling patterns</td><td>photograph</td></tr>
 <tr><th scope="row">Lapis lazuli</th><td>vivid blue, intense colour; royal palaces and tombs</td><td>photograph</td></tr>
-<tr><th scope="row">Coral</th><td>vibrant red or pink organic material, for accents</td><td>drawing</td></tr>
+<tr><th scope="row">Coral</th><td>vibrant red or pink organic material, for accents</td><td>photograph</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-acid-drop" data-script="/monographs/agra-marble-inlay/figures/fig-acid-drop.js" data-facts="86eb5d5d 8118084d 25866e44 0d34bbc1 f0bcb561" aria-labelledby="fig-acid-drop-t">
+<figure class="kv-fig wide" id="fig-acid-drop" data-script="/monographs/agra-marble-inlay/figures/fig-acid-drop.js" data-facts="86eb5d5d 8118084d 25866e44 0d34bbc1 f0bcb561 10c151df bb89433b acfa0d37" aria-labelledby="fig-acid-drop-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-acid-drop-t">The acid test: a drop of dilute acid makes calcite and malachite fizz, while coarse dolomite stays still</h3>
+<h3 class="chart-title" id="fig-acid-drop-t">The acid test: a drop of dilute acid makes the carbonates fizz, the marble’s calcite, coral, mother of pearl and malachite</h3>
 <p class="chart-dek"><span class="s" data-src="86eb5d5d">In dilute (5 per cent) hydrochloric acid coarse calcite fizzes, dolomite fizzes only when finely powdered, and aragonite and other carbonates fizz to different degrees.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="fig-key ad-ctl" hidden><button type="button" aria-pressed="false">Pause</button></div>
 <div class="ad">
-<svg viewBox="0 0 328 312" data-fit role="img" aria-labelledby="fig-acid-drop-st fig-acid-drop-sd"><title id="fig-acid-drop-st">A drop of dilute acid on five carbonate minerals</title><desc id="fig-acid-drop-sd">Five samples, each with a drop of dilute hydrochloric acid on it. Coarse calcite, the mineral of Makrana marble and most of coral: bubbles rise, it fizzes. Coarse dolomite: no bubbles. Dolomite finely powdered: bubbles rise. Aragonite, the mineral of nacre: bubbles drawn dashed, for it fizzes to different degrees. Malachite: bubbles rise, it fizzes in cold dilute acid.</desc>
-<text class="lab strong" x="164" y="14" text-anchor="middle">a drop of dilute (5 %) hydrochloric acid</text>
-<g>
-<circle class="bub" cx="51" cy="60" r="3"/><circle class="bub" cx="61" cy="50" r="2.5"/><circle class="bub" cx="53" cy="40" r="2"/><circle class="bub" cx="63" cy="32" r="2"/><circle class="bub" cx="47" cy="27" r="1.8"/>
-<path class="chip c-marble" d="M22 104L28 81L86 78L92 102Z"/>
-<path class="drop" d="M43 80C43 68 69 68 69 80Z"/>
-</g>
-<text class="lab strong" x="56" y="124" text-anchor="middle">calcite</text>
-<text class="lab" x="56" y="139" text-anchor="middle">coarse: fizzes</text>
-<text class="lab" x="56" y="154" text-anchor="middle">marble, coral</text>
-<g>
-<path class="chip c-plain" d="M130 104L136 81L194 78L200 102Z"/>
-<path class="drop" d="M151 80C151 68 177 68 177 80Z"/>
-</g>
-<text class="lab strong" x="162" y="124" text-anchor="middle">dolomite</text>
-<text class="lab" x="162" y="139" text-anchor="middle">coarse: no fizz</text>
-<g>
-<circle class="bub" cx="267" cy="66" r="3"/><circle class="bub" cx="278" cy="56" r="2.5"/><circle class="bub" cx="270" cy="45" r="2"/><circle class="bub" cx="280" cy="36" r="2"/>
-<path class="chip c-plain" d="M234 104Q272 72 310 104Z"/>
-<circle class="grain" cx="252" cy="99" r="1"/><circle class="grain" cx="262" cy="94" r="1"/><circle class="grain" cx="284" cy="95" r="1"/><circle class="grain" cx="294" cy="100" r="1"/><circle class="grain" cx="272" cy="100" r="1"/>
-<path class="drop" d="M261 89C261 77 283 77 283 89Z"/>
-</g>
-<text class="lab strong" x="270" y="124" text-anchor="middle">dolomite</text>
-<text class="lab" x="270" y="139" text-anchor="middle">powder: fizzes</text>
-<g>
-<circle class="bub var" cx="78" cy="214" r="3"/><circle class="bub var" cx="88" cy="200" r="2.2"/>
-<path class="chip c-mop" d="M48 254L54 231L112 228L118 252Z"/>
-<path class="drop" d="M69 230C69 218 95 218 95 230Z"/>
-</g>
-<text class="lab strong" x="82" y="274" text-anchor="middle">aragonite</text>
-<text class="lab" x="82" y="289" text-anchor="middle">to different degrees</text>
-<text class="lab" x="82" y="304" text-anchor="middle">nacre: mother of pearl</text>
-<g>
-<circle class="bub" cx="240" cy="210" r="3"/><circle class="bub" cx="251" cy="199" r="2.5"/><circle class="bub" cx="242" cy="188" r="2"/><circle class="bub" cx="253" cy="180" r="2"/><circle class="bub" cx="237" cy="176" r="1.8"/>
-<path class="chip c-mala" d="M211 254L217 231L275 228L281 252Z"/>
-<path class="drop" d="M232 230C232 218 258 218 258 230Z"/>
-</g>
-<text class="lab strong" x="246" y="274" text-anchor="middle">malachite</text>
-<text class="lab" x="246" y="289" text-anchor="middle">fizzes, in cold acid</text>
-<text class="lab" x="246" y="304" text-anchor="middle">an inlay stone</text>
+<svg viewBox="0 0 328 312" data-fit role="img" aria-labelledby="fig-acid-drop-st fig-acid-drop-sd"><title id="fig-acid-drop-st">A drop of dilute acid on the inlay’s materials</title><desc id="fig-acid-drop-sd">Two rows of polished samples drawn in their colours, each with a drop of dilute hydrochloric acid on it. First row, the carbonates: Makrana marble, which is calcite, and coral, mostly calcite, with bubbles rising: they fizz; mother of pearl, whose nacre is aragonite, with dashed bubbles, for aragonite fizzes to different degrees; and malachite, with bubbles, for it fizzes in cold dilute acid. Second row: cornelian, jasper and onyx, varieties of silica, and lapis lazuli and turquoise, each with its drop cross-hatched, for no source here reports the test on them.</desc>
+<defs><pattern id="fig-acid-drop-nr" width="5" height="5" patternUnits="userSpaceOnUse"><path class="nr-l" d="M0 5L5 0M0 0L5 5"/></pattern></defs>
+<text class="lab strong" x="8" y="16">carbonates: a source reports fizzing</text>
+<g><circle class="bub" cx="37" cy="64" r="3"/><circle class="bub" cx="47" cy="54" r="2.5"/><circle class="bub" cx="39" cy="43" r="2"/><circle class="bub" cx="49" cy="35" r="2"/><circle class="bub" cx="33" cy="30" r="1.8"/><path class="chip c-marble" d="M10 108L16 85L70 82L76 106Z"/><path class="drop" d="M30 84C30 72 54 72 54 84Z"/></g>
+<text class="lab strong" x="42" y="126" text-anchor="middle">marble</text><text class="lab" x="42" y="141" text-anchor="middle">calcite</text>
+<g><circle class="bub" cx="119" cy="64" r="3"/><circle class="bub" cx="129" cy="54" r="2.5"/><circle class="bub" cx="121" cy="43" r="2"/><circle class="bub" cx="131" cy="35" r="2"/><circle class="bub" cx="115" cy="30" r="1.8"/><path class="chip c-coral" d="M92 108L98 85L152 82L158 106Z"/><path class="drop" d="M112 84C112 72 136 72 136 84Z"/></g>
+<text class="lab strong" x="124" y="126" text-anchor="middle">coral</text><text class="lab" x="124" y="141" text-anchor="middle">calcite</text>
+<g><circle class="bub var" cx="201" cy="64" r="3"/><circle class="bub var" cx="211" cy="54" r="2.5"/><circle class="bub var" cx="203" cy="43" r="2"/><path class="chip c-mop" d="M174 108L180 85L234 82L240 106Z"/><path class="drop" d="M194 84C194 72 218 72 218 84Z"/></g>
+<text class="lab strong" x="206" y="126" text-anchor="middle">nacre</text><text class="lab" x="206" y="141" text-anchor="middle">aragonite</text>
+<g><circle class="bub" cx="283" cy="64" r="3"/><circle class="bub" cx="293" cy="54" r="2.5"/><circle class="bub" cx="285" cy="43" r="2"/><circle class="bub" cx="295" cy="35" r="2"/><circle class="bub" cx="279" cy="30" r="1.8"/><path class="chip c-mala" d="M256 108L262 85L316 82L322 106Z"/><path class="drop" d="M276 84C276 72 300 72 300 84Z"/></g>
+<text class="lab strong" x="288" y="126" text-anchor="middle">malachite</text><text class="lab" x="288" y="141" text-anchor="middle">cold acid</text>
+<path class="rowrule" d="M8 160H320"/>
+<text class="lab strong" x="8" y="184">silica stones, lapis lazuli, turquoise</text>
+<g><path class="chip c-carn" d="M9 262L15 239L59 236L65 260Z"/><path class="drop nr" d="M24 238C24 226 48 226 48 238Z"/></g>
+<text class="lab strong" x="36" y="280" text-anchor="middle">cornelian</text><text class="lab" x="36" y="295" text-anchor="middle">silica</text>
+<g><path class="chip c-jasp" d="M72 262L78 239L122 236L128 260Z"/><path class="drop nr" d="M87 238C87 226 111 226 111 238Z"/></g>
+<text class="lab strong" x="99" y="280" text-anchor="middle">jasper</text><text class="lab" x="99" y="295" text-anchor="middle">silica</text>
+<g><path class="chip c-onyx" d="M135 262L141 239L185 236L191 260Z"/><path class="drop nr" d="M150 238C150 226 174 226 174 238Z"/></g>
+<text class="lab strong" x="162" y="280" text-anchor="middle">onyx</text><text class="lab" x="162" y="295" text-anchor="middle">silica</text>
+<g><path class="chip c-lapis" d="M198 262L204 239L248 236L254 260Z"/><path class="drop nr" d="M213 238C213 226 237 226 237 238Z"/></g>
+<text class="lab strong" x="225" y="280" text-anchor="middle">lapis</text><text class="lab" x="225" y="295" text-anchor="middle">lazurite</text>
+<g><path class="chip c-turq" d="M261 262L267 239L311 236L317 260Z"/><path class="drop nr" d="M276 238C276 226 300 226 300 238Z"/></g>
+<text class="lab strong" x="288" y="280" text-anchor="middle">turquoise</text><text class="lab" x="288" y="295" text-anchor="middle">phosphate</text>
 </svg>
 <div class="ad-key">
 <div><h4>Malachite</h4><p><span class="s" data-src="8118084d">Malachite fizzes in cold dilute hydrochloric acid, unlike most of the other secondary copper minerals it may be mistaken for.</span> <span class="s" data-src="25866e44">It is a blue-green basic copper carbonate, Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub>.</span></p></div>
@@ -296,14 +309,17 @@
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">The samples are drawn, and the bubbles say only whether a source reports fizzing, not how much gas or how fast. Makrana’s marble is the calcite of the first sample, and the dolomite beside it is the mineral of India’s other marbles; both are weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a>. The quartz stones, turquoise and lapis lazuli are not drawn: none of the sources here puts acid on them.</p>
+<p class="fig-cap">The samples are drawn in the stones’ colours, and the bubbles say only whether a source reports fizzing, not how much gas or how fast. A cross-hatched drop marks a stone on which no source here reports the test; agate and bloodstone, silica like cornelian, are not drawn. Dolomite, the mineral of India’s other marbles, fizzes only as a powder, as the line above says; Makrana’s calcite and Sirohi’s are weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a>.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 5 samples</summary><div class="fig-scroll" role="region" aria-label="The acid test, as a table" tabindex="0"><table><caption>What a drop of dilute hydrochloric acid does, by source</caption><thead><tr><th scope="col">Sample</th><th scope="col">In dilute acid</th><th scope="col">In the inlay</th></tr></thead><tbody>
+<details class="fig-table"><summary>All 10 samples</summary><div class="fig-scroll" role="region" aria-label="The acid test, as a table" tabindex="0"><table><caption>What a drop of dilute hydrochloric acid does, by source</caption><thead><tr><th scope="col">Sample</th><th scope="col">In dilute acid</th><th scope="col">In the inlay</th></tr></thead><tbody>
 <tr><th scope="row">Calcite, coarse</th><td>fizzes, without powdering</td><td>Makrana marble; most gem coral</td></tr>
 <tr><th scope="row">Dolomite, coarse</th><td>does not fizz</td><td>India’s dolomitic marbles</td></tr>
 <tr><th scope="row">Dolomite, finely powdered</th><td>fizzes</td><td></td></tr>
 <tr><th scope="row">Aragonite</th><td>fizzes to different degrees</td><td>the tablets of nacre, mother of pearl</td></tr>
 <tr><th scope="row">Malachite, Cu<sub>2</sub>CO<sub>3</sub>(OH)<sub>2</sub></th><td>fizzes in cold dilute acid</td><td>an inlay stone</td></tr>
+<tr><th scope="row">Cornelian, jasper, onyx</th><td></td><td>inlay stones, varieties of silica</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td></td><td>an inlay stone</td></tr>
+<tr><th scope="row">Turquoise</th><td></td><td>an inlay stone</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
@@ -317,35 +333,37 @@
 <p class="chart-dek"><span class="s" data-src="b6c7a83c">The S<sub>3</sub><sup>−</sup> ion that colours lapis lazuli absorbs light most strongly at about 619 nm, measured in solution in an ionic liquid, and at about 650 nm by calculation.</span></p>
 </figcaption>
 <div class="fig-body">
-<p class="vh-note">Where the colourers of lapis lazuli and turquoise absorb light, on one ruler</p>
-<svg class="sc-ruler" viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-stone-colour-rt fig-stone-colour-rd"><title id="fig-stone-colour-rt">Where lapis lazuli’s sulphur and turquoise’s copper and iron absorb light, by wavelength</title><desc id="fig-stone-colour-rd">A wavelength ruler from 350 to 800 nanometres. Lapis lazuli: the S3 minus ion absorbs most strongly at about 619 nm as measured, drawn as a solid mark, and about 650 nm as calculated, drawn dashed. Turquoise: a weak band of Fe3+ at 370 nm in the ultraviolet, drawn dashed; a double peak of Fe3+ at 422 and 428 nm in the violet-blue; and copper’s Cu2+ band around 673 nm in the orange-red, which can stretch to 800 nm where it joins a weak band of Fe2+, drawn as a bracket from 673 to 800.</desc>
-<path class="chip c-lapis" d="M8 6h12v12H8z"/>
-<text class="lab strong" x="26" y="16">lapis lazuli, S₃⁻</text>
-<line class="mk" x1="198.6" y1="24" x2="198.6" y2="54"/>
-<line class="mk calc" x1="218.7" y1="24" x2="218.7" y2="54"/>
-<text class="lab" x="192" y="44" text-anchor="end">619, measured</text>
-<text class="lab" x="224" y="36">650,</text>
-<text class="lab" x="224" y="50">calculated</text>
-<path class="chip c-turq" d="M8 62h12v12H8z"/>
-<text class="lab strong" x="26" y="72">turquoise, Cu²⁺ and Fe³⁺</text>
-<line class="mk calc" x1="37" y1="80" x2="37" y2="112"/>
-<line class="mk" x1="70.7" y1="80" x2="70.7" y2="112"/>
-<line class="mk" x1="74.6" y1="80" x2="74.6" y2="112"/>
-<line class="mk" x1="233.6" y1="80" x2="233.6" y2="112"/>
-<path class="span" d="M233.6 104H316M316 98V110"/>
-<text class="lab" x="31" y="108" text-anchor="end">370</text>
-<text class="lab" x="82" y="94">Fe³⁺: 422 and 428</text>
-<text class="lab" x="228" y="110" text-anchor="end">Cu²⁺: around 673</text>
-<text class="lab" x="240" y="96">to 800</text>
-<path class="axis" d="M24 126H316"/>
-<path class="tick" d="M24 126V131M56.4 126V131M121.3 126V131M186.2 126V131M251.1 126V131M316 126V131"/>
-<text class="ax" x="24" y="145" text-anchor="start">350</text>
-<text class="ax" x="56.4" y="145" text-anchor="middle">400</text>
-<text class="ax" x="121.3" y="145" text-anchor="middle">500</text>
-<text class="ax" x="186.2" y="145" text-anchor="middle">600</text>
-<text class="ax" x="251.1" y="145" text-anchor="middle">700</text>
-<text class="ax" x="316" y="145" text-anchor="end">800 nm</text>
+<p class="sc-h4">White light, by wavelength, and where two stones take light out of it</p>
+<div class="sc-spec">
+<img src="/monographs/agra-marble-inlay/img/visible-spectrum-linear-960.jpg" width="960" height="153" alt="The visible spectrum, violet at 380 nanometres through blue, green, yellow and orange to deep red at 760." loading="lazy" decoding="async">
+<svg viewBox="0 0 328 204" data-fit role="img" aria-labelledby="fig-stone-colour-rt fig-stone-colour-rd"><title id="fig-stone-colour-rt">Where lapis lazuli’s sulphur and turquoise’s copper and iron absorb light, set on the visible spectrum</title><desc id="fig-stone-colour-rd">A band of the visible spectrum from 380 to 760 nanometres, violet through blue, green, yellow and orange to deep red, on a ruler from 350 to 800. Above it, lapis lazuli, drawn in its blue: the S3 minus ion absorbs most strongly at about 619 nm as measured, a solid mark where the band is orange, and about 650 nm as calculated, a dashed mark in the red. Below it, turquoise, drawn in its blue-green: a weak band of Fe3+ at 370 nm in the ultraviolet, short of the visible band, drawn dashed; a double peak of Fe3+ at 422 and 428 nm in the violet-blue; and copper’s Cu2+ band around 673 nm in the red, which can stretch to 800 nm where it joins a weak band of Fe2+, drawn as a bracket from 673 past the end of the visible band.</desc>
+<rect class="sc-off" x="24" y="66" width="19.5" height="30"/>
+<rect class="sc-off" x="290" y="66" width="26" height="30"/>
+<rect class="chip c-lapis" x="8" y="6" width="18" height="18"/>
+<text class="lab strong" x="32" y="20">lapis lazuli: the S₃⁻ ion</text>
+<line class="halo" x1="198.6" y1="52" x2="198.6" y2="96"/><line class="mk" x1="198.6" y1="52" x2="198.6" y2="96"/>
+<line class="halo" x1="218.7" y1="52" x2="218.7" y2="96"/><line class="mk calc" x1="218.7" y1="52" x2="218.7" y2="96"/>
+<text class="lab" x="193" y="46" text-anchor="end">619 measured</text>
+<text class="lab" x="224" y="46">650 calculated</text>
+<path class="tick" d="M56.4 96V101M121.3 96V101M186.2 96V101M251.1 96V101M316 96V101"/>
+<text class="ax" x="56.4" y="113" text-anchor="middle">400</text>
+<text class="ax" x="121.3" y="113" text-anchor="middle">500</text>
+<text class="ax" x="186.2" y="113" text-anchor="middle">600</text>
+<text class="ax" x="251.1" y="113" text-anchor="middle">700</text>
+<text class="ax" x="316" y="113" text-anchor="end">800 nm</text>
+<line class="halo" x1="37" y1="66" x2="37" y2="140"/><line class="mk calc" x1="37" y1="66" x2="37" y2="140"/>
+<line class="halo" x1="70.7" y1="66" x2="70.7" y2="140"/><line class="mk" x1="70.7" y1="66" x2="70.7" y2="140"/>
+<line class="halo" x1="74.6" y1="66" x2="74.6" y2="140"/><line class="mk" x1="74.6" y1="66" x2="74.6" y2="140"/>
+<line class="halo" x1="233.6" y1="66" x2="233.6" y2="140"/><line class="mk" x1="233.6" y1="66" x2="233.6" y2="140"/>
+<path class="span" d="M233.6 134H316M316 128V140"/>
+<text class="lab" x="37" y="154" text-anchor="middle">370</text>
+<text class="lab" x="8" y="168">ultraviolet</text>
+<text class="lab" x="82" y="154">Fe³⁺: 422 and 428</text>
+<text class="lab" x="316" y="168" text-anchor="end">Cu²⁺: around 673, to 800</text>
+<rect class="chip c-turq" x="8" y="178" width="18" height="18"/>
+<text class="lab strong" x="32" y="192">turquoise: Cu²⁺ and Fe³⁺</text>
 </svg>
+</div>
 <div class="sc-grid">
 <div class="sc-card">
 <p class="sc-h">Lapis lazuli: sulphur</p>
@@ -390,23 +408,24 @@
 </div>
 <div class="sc-card">
 <p class="sc-h">Bloodstone and red jasper: hematite in quartz</p>
-<svg viewBox="0 0 160 112" data-fit role="img" aria-labelledby="fig-stone-colour-qt fig-stone-colour-qd"><title id="fig-stone-colour-qt">Two quartz stones by their minerals</title><desc id="fig-stone-colour-qd">Two strips, each a hundred parts. A heliotrope, or bloodstone, from India: 98 parts chalcedony and 2 parts hematite. A red jasper from South Africa: 99 parts quartz, its hematite and andradite among the rest.</desc>
-<text class="lab strong" x="4" y="14">bloodstone, India</text>
-<rect class="strip-a" x="4" y="22" width="148" height="16"/><rect class="strip-b" x="149" y="22" width="3" height="16"/>
-<text class="lab" x="4" y="54">chalcedony 98</text>
-<text class="lab" x="156" y="54" text-anchor="end">hematite 2</text>
-<text class="lab strong" x="4" y="74">red jasper, South Africa</text>
-<rect class="strip-a" x="4" y="82" width="146.5" height="16"/>
-<text class="lab" x="4" y="110">quartz 99</text>
-</svg>
+<div class="sc-pair">
+<figure class="plate" id="fig-stone-colour-bloodstone">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/bloodstone-heliotrope-500.jpg" srcset="/monographs/agra-marble-inlay/img/bloodstone-heliotrope-500.jpg 500w, /monographs/agra-marble-inlay/img/bloodstone-heliotrope-960.jpg 960w" sizes="(min-width: 1200px) 160px, (min-width: 768px) 20vw, 45vw" width="960" height="834" alt="A rough piece of bloodstone, dark green with a broad band of brick red." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Bloodstone, green chalcedony patched with red.</p><p class="credit" data-credit="bloodstone-heliotrope"></p></figcaption>
+</figure>
+<div class="sc-peb">
+<svg viewBox="0 0 120 104" role="img" aria-labelledby="fig-stone-colour-jt fig-stone-colour-jd"><title id="fig-stone-colour-jt">Red jasper</title><desc id="fig-stone-colour-jd">A polished pebble of red jasper, drawn in the page’s red jasper colour.</desc><path class="chip c-jasp" d="M14 56C10 30 38 14 64 16C92 18 112 34 108 58C104 82 80 92 58 90C34 88 18 80 14 56Z"/></svg>
+<p class="cap">Red jasper, in the page’s colour for it.</p>
+</div>
+</div>
 <p><span class="s" data-src="15f8939b">A heliotrope, or bloodstone, from India was green chalcedony with red spots, 98 per cent chalcedony and 2 per cent hematite.</span> <span class="s" data-src="c0d6027d">A red jasper from South Africa was a quartzite bearing andradite and hematite, 99 per cent quartz.</span></p>
 </div>
 <div class="sc-card span2">
 <p class="sc-h">Cornelian: iron, reddened by heat</p>
 <div class="sc-wide">
 <div>
-<svg viewBox="0 0 220 104" data-fit role="img" aria-labelledby="fig-stone-colour-ct fig-stone-colour-cd"><title id="fig-stone-colour-ct">Agate before and after heating</title><desc id="fig-stone-colour-cd">On the left an unheated, iron-rich agate, greyish yellow to light brown, drawn in outline. An arrow marked heated leads to the right, to cornelian, deep red-orange, where ferric iron fills the pores and channels.</desc>
-<path class="chip c-plain" d="M8 52C8 30 26 22 44 22C64 22 78 34 78 52C78 72 62 80 44 80C24 80 8 72 8 52Z"/>
+<svg viewBox="0 0 220 104" data-fit role="img" aria-labelledby="fig-stone-colour-ct fig-stone-colour-cd"><title id="fig-stone-colour-ct">Agate before and after heating</title><desc id="fig-stone-colour-cd">On the left an unheated, iron-rich agate, drawn greyish yellow to light brown. An arrow marked heated leads to the right, to cornelian, deep red-orange, where ferric iron fills the pores and channels.</desc>
+<path class="chip c-agate-raw" d="M8 52C8 30 26 22 44 22C64 22 78 34 78 52C78 72 62 80 44 80C24 80 8 72 8 52Z"/>
 <path class="arrow" d="M90 52H128M122 46L128 52L122 58"/>
 <text class="lab" x="109" y="40" text-anchor="middle">heated</text>
 <path class="chip c-carn" d="M140 52C140 30 158 22 176 22C196 22 210 34 210 52C210 72 194 80 176 80C156 80 140 72 140 52Z"/>
@@ -416,7 +435,7 @@
 <p><span class="s" data-src="611abb58">Unheated iron-rich agates look greyish yellow to light brown, and the best cornelian, largely free of fractures, is almost always made by people through repeated, carefully controlled heating, as documented at Khambhat in Gujarat.</span> <span class="s" data-src="117017f4">In one study a heated flake was semi-translucent and the deep red-orange typical of heated carnelian, while a dull yellow-grey flake was probably unheated.</span> <span class="s" data-src="b54eee38">Carnelian beads from the Pamir Plateau were 98 per cent silicon and oxygen by weight, the make-up of alpha-quartz, with sodium, potassium, calcium and iron besides.</span></p>
 </div>
 <figure class="plate" id="fig-stone-colour-amulet">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-amulet-north-india-960.jpg 736w" sizes="(min-width: 1200px) 220px, (min-width: 640px) 30vw, 60vw" width="736" height="1308" alt="A polished red-orange carnelian amulet, carved with lines of script." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg" srcset="/monographs/agra-marble-inlay/img/carnelian-amulet-north-india-500.jpg 500w, /monographs/agra-marble-inlay/img/carnelian-amulet-north-india-960.jpg 736w" sizes="(min-width: 1200px) 260px, (min-width: 640px) 36vw, 92vw" width="736" height="420" alt="An oval red-orange carnelian amulet carved with lines of script, set in a gold mount with small red and green stones." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">A carnelian amulet inscribed with the Throne Verse, Northern India, 1650 to 1750.</p><p class="credit" data-credit="carnelian-amulet-north-india"></p></figcaption>
 </figure>
 </div>
@@ -424,7 +443,8 @@
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">Only lapis lazuli and turquoise have measured absorptions here, so only they sit on the ruler; the dashed marks are lapis’s calculated peak and turquoise’s weak band. The molecules are drawn flat and not to scale. The lapis, bloodstone and jasper were samples in laboratory studies, not stones from Agra’s benches.</p>
+<p class="fig-cap">Only lapis lazuli and turquoise have measured absorptions here, so only they are set on the spectrum; the dashed marks are lapis’s calculated peak and turquoise’s weak band. The marks show where each absorption peaks, not how wide it is. Each stone’s square is its colour as the page draws it, the colour that is left. The spectrum is a published rendering of the visible wavelengths, set to the ruler’s scale. The molecules are drawn flat and not to scale. The lapis, bloodstone and jasper in the text were samples in laboratory studies, not stones from Agra’s benches.</p>
+<p class="credit" data-credit="visible-spectrum-linear"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 5 stones</summary><div class="fig-scroll" role="region" aria-label="What colours each stone, as a table" tabindex="0"><table><caption>What colours each stone, by source</caption><thead><tr><th scope="col">Stone</th><th scope="col">What gives the colour</th><th scope="col">Measured absorption</th><th scope="col">What it is made of</th></tr></thead><tbody>
 <tr><th scope="row">Lapis lazuli</th><td>sulphur, as the S<sub>3</sub><sup>−</sup> radical anion</td><td>about 619 nm measured; about 650 nm calculated</td><td>(Na,Ca)<sub>8</sub>(AlSiO<sub>4</sub>)<sub>6</sub>(S,SO<sub>4</sub>,Cl)<sub>1–2</sub>, approximately; one Afghan sample 42 % lazurite, 35 % diopside</td></tr>
@@ -484,16 +504,16 @@
 <text class="lab" x="16" y="152">conchiolin, 25 nm</text>
 </svg>
 <p class="nc-h">The waves that fit that difference</p>
-<svg viewBox="0 0 328 134" data-fit role="img" aria-labelledby="fig-nacre-wt fig-nacre-wd"><title id="fig-nacre-wt">Red and blue light that stay in step over 1244.5 nanometres</title><desc id="fig-nacre-wd">A bar 1244.5 nanometres long, drawn to a scale. Beneath it, red light of 622.25 nanometres fits exactly two waves along the bar, and blue light of 414.83 nanometres fits three, so both leave in step; red and blue together give magenta.</desc>
+<svg viewBox="0 0 328 134" data-fit role="img" aria-labelledby="fig-nacre-wt fig-nacre-wd"><title id="fig-nacre-wt">Red and blue light that stay in step over 1244.5 nanometres</title><desc id="fig-nacre-wd">A bar 1244.5 nanometres long, drawn to a scale. Beneath it, red light of 622.25 nanometres, drawn red, fits exactly two waves along the bar, and blue light of 414.83 nanometres, drawn blue, fits three, so both leave in step; red and blue together give magenta.</desc>
 <path class="bar" d="M20 20H308M20 14V26M308 14V26"/>
 <text class="lab" x="164" y="40" text-anchor="middle">1244.5 nm</text>
 <path class="wave" d="M20 62L21.5 61.3L23 60.6L24.5 59.9L26 59.2L27.5 58.5L29 57.8L30.5 57.1L32 56.5L33.5 55.9L35 55.3L36.5 54.7L38 54.2L39.5 53.7L41 53.3L42.5 52.9L44 52.5L45.5 52.1L47 51.8L48.5 51.6L50 51.4L51.5 51.2L53 51.1L54.5 51L56 51L57.5 51L59 51.1L60.5 51.2L62 51.4L63.5 51.6L65 51.8L66.5 52.1L68 52.5L69.5 52.9L71 53.3L72.5 53.7L74 54.2L75.5 54.7L77 55.3L78.5 55.9L80 56.5L81.5 57.1L83 57.8L84.5 58.5L86 59.2L87.5 59.9L89 60.6L90.5 61.3L92 62L93.5 62.7L95 63.4L96.5 64.1L98 64.8L99.5 65.5L101 66.2L102.5 66.9L104 67.5L105.5 68.1L107 68.7L108.5 69.3L110 69.8L111.5 70.3L113 70.7L114.5 71.1L116 71.5L117.5 71.9L119 72.2L120.5 72.4L122 72.6L123.5 72.8L125 72.9L126.5 73L128 73L129.5 73L131 72.9L132.5 72.8L134 72.6L135.5 72.4L137 72.2L138.5 71.9L140 71.5L141.5 71.1L143 70.7L144.5 70.3L146 69.8L147.5 69.3L149 68.7L150.5 68.1L152 67.5L153.5 66.9L155 66.2L156.5 65.5L158 64.8L159.5 64.1L161 63.4L162.5 62.7L164 62L165.5 61.3L167 60.6L168.5 59.9L170 59.2L171.5 58.5L173 57.8L174.5 57.1L176 56.5L177.5 55.9L179 55.3L180.5 54.7L182 54.2L183.5 53.7L185 53.3L186.5 52.9L188 52.5L189.5 52.1L191 51.8L192.5 51.6L194 51.4L195.5 51.2L197 51.1L198.5 51L200 51L201.5 51L203 51.1L204.5 51.2L206 51.4L207.5 51.6L209 51.8L210.5 52.1L212 52.5L213.5 52.9L215 53.3L216.5 53.7L218 54.2L219.5 54.7L221 55.3L222.5 55.9L224 56.5L225.5 57.1L227 57.8L228.5 58.5L230 59.2L231.5 59.9L233 60.6L234.5 61.3L236 62L237.5 62.7L239 63.4L240.5 64.1L242 64.8L243.5 65.5L245 66.2L246.5 66.9L248 67.5L249.5 68.1L251 68.7L252.5 69.3L254 69.8L255.5 70.3L257 70.7L258.5 71.1L260 71.5L261.5 71.9L263 72.2L264.5 72.4L266 72.6L267.5 72.8L269 72.9L270.5 73L272 73L273.5 73L275 72.9L276.5 72.8L278 72.6L279.5 72.4L281 72.2L282.5 71.9L284 71.5L285.5 71.1L287 70.7L288.5 70.3L290 69.8L291.5 69.3L293 68.7L294.5 68.1L296 67.5L297.5 66.9L299 66.2L300.5 65.5L302 64.8L303.5 64.1L305 63.4L306.5 62.7L308 62"/>
 <path class="wave b" d="M20 104L21 103.3L22 102.6L23 101.9L24 101.2L25 100.5L26 99.8L27 99.1L28 98.5L29 97.9L30 97.3L31 96.7L32 96.2L33 95.7L34 95.3L35 94.9L36 94.5L37 94.1L38 93.8L39 93.6L40 93.4L41 93.2L42 93.1L43 93L44 93L45 93L46 93.1L47 93.2L48 93.4L49 93.6L50 93.8L51 94.1L52 94.5L53 94.9L54 95.3L55 95.7L56 96.2L57 96.7L58 97.3L59 97.9L60 98.5L61 99.1L62 99.8L63 100.5L64 101.2L65 101.9L66 102.6L67 103.3L68 104L69 104.7L70 105.4L71 106.1L72 106.8L73 107.5L74 108.2L75 108.9L76 109.5L77 110.1L78 110.7L79 111.3L80 111.8L81 112.3L82 112.7L83 113.1L84 113.5L85 113.9L86 114.2L87 114.4L88 114.6L89 114.8L90 114.9L91 115L92 115L93 115L94 114.9L95 114.8L96 114.6L97 114.4L98 114.2L99 113.9L100 113.5L101 113.1L102 112.7L103 112.3L104 111.8L105 111.3L106 110.7L107 110.1L108 109.5L109 108.9L110 108.2L111 107.5L112 106.8L113 106.1L114 105.4L115 104.7L116 104L117 103.3L118 102.6L119 101.9L120 101.2L121 100.5L122 99.8L123 99.1L124 98.5L125 97.9L126 97.3L127 96.7L128 96.2L129 95.7L130 95.3L131 94.9L132 94.5L133 94.1L134 93.8L135 93.6L136 93.4L137 93.2L138 93.1L139 93L140 93L141 93L142 93.1L143 93.2L144 93.4L145 93.6L146 93.8L147 94.1L148 94.5L149 94.9L150 95.3L151 95.7L152 96.2L153 96.7L154 97.3L155 97.9L156 98.5L157 99.1L158 99.8L159 100.5L160 101.2L161 101.9L162 102.6L163 103.3L164 104L165 104.7L166 105.4L167 106.1L168 106.8L169 107.5L170 108.2L171 108.9L172 109.5L173 110.1L174 110.7L175 111.3L176 111.8L177 112.3L178 112.7L179 113.1L180 113.5L181 113.9L182 114.2L183 114.4L184 114.6L185 114.8L186 114.9L187 115L188 115L189 115L190 114.9L191 114.8L192 114.6L193 114.4L194 114.2L195 113.9L196 113.5L197 113.1L198 112.7L199 112.3L200 111.8L201 111.3L202 110.7L203 110.1L204 109.5L205 108.9L206 108.2L207 107.5L208 106.8L209 106.1L210 105.4L211 104.7L212 104L213 103.3L214 102.6L215 101.9L216 101.2L217 100.5L218 99.8L219 99.1L220 98.5L221 97.9L222 97.3L223 96.7L224 96.2L225 95.7L226 95.3L227 94.9L228 94.5L229 94.1L230 93.8L231 93.6L232 93.4L233 93.2L234 93.1L235 93L236 93L237 93L238 93.1L239 93.2L240 93.4L241 93.6L242 93.8L243 94.1L244 94.5L245 94.9L246 95.3L247 95.7L248 96.2L249 96.7L250 97.3L251 97.9L252 98.5L253 99.1L254 99.8L255 100.5L256 101.2L257 101.9L258 102.6L259 103.3L260 104L261 104.7L262 105.4L263 106.1L264 106.8L265 107.5L266 108.2L267 108.9L268 109.5L269 110.1L270 110.7L271 111.3L272 111.8L273 112.3L274 112.7L275 113.1L276 113.5L277 113.9L278 114.2L279 114.4L280 114.6L281 114.8L282 114.9L283 115L284 115L285 115L286 114.9L287 114.8L288 114.6L289 114.4L290 114.2L291 113.9L292 113.5L293 113.1L294 112.7L295 112.3L296 111.8L297 111.3L298 110.7L299 110.1L300 109.5L301 108.9L302 108.2L303 107.5L304 106.8L305 106.1L306 105.4L307 104.7L308 104"/>
-<text class="lab" x="20" y="84">red, 622.25 nm: 2 × 622.25 = 1244.5</text>
-<text class="lab" x="20" y="128">blue, 414.83 nm: 3 × 414.83 ≈ 1244.5</text>
+<circle class="sw sw-red" cx="26" cy="80" r="6"/><text class="lab" x="38" y="84">red, 622.25 nm: 2 × 622.25 = 1244.5</text>
+<circle class="sw sw-blue" cx="26" cy="124" r="6"/><text class="lab" x="38" y="128">blue, 414.83 nm: 3 × 414.83 ≈ 1244.5</text>
 </svg>
 <p class="nc-h">As the angle of incidence grows</p>
-<ol class="turns" aria-label="The colour as the angle of incidence grows"><li>magenta</li><li class="arr" aria-hidden="true">→</li><li>orange</li><li class="arr" aria-hidden="true">→</li><li>yellow</li><li class="arr" aria-hidden="true">→</li><li>green</li></ol>
+<ol class="turns" aria-label="The colour as the angle of incidence grows"><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle class="sw sw-mag" cx="11" cy="11" r="10"/></svg>magenta</li><li class="arr" aria-hidden="true">→</li><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle class="sw sw-ora" cx="11" cy="11" r="10"/></svg>orange</li><li class="arr" aria-hidden="true">→</li><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle class="sw sw-yel" cx="11" cy="11" r="10"/></svg>yellow</li><li class="arr" aria-hidden="true">→</li><li><svg viewBox="0 0 22 22" aria-hidden="true" focusable="false"><circle class="sw sw-gre" cx="11" cy="11" r="10"/></svg>green</li></ol>
 <div class="nc-txt">
 <p><span class="s" data-src="19b09fde">Light waves stay in step when their optical path difference is a whole number of wavelengths, and with layers of 350 nm of aragonite and 25 nm of conchiolin that difference in nacre is 1244.5 nm.</span></p>
 <p><span class="s" data-src="578d5bb8">In a Tahitian pearl cut open for study, the interference colour patterns pointed to aragonite layers 300 to 325 nm thick.</span></p>
@@ -502,7 +522,7 @@
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">The section is drawn to scale from the tablets’ stated sizes; the two-ray drawing is not to scale. The multiplications on the wave ruler are arithmetic on the source’s own numbers. The colours are named in words, not painted: the page holds no cited colour for them.</p>
+<p class="fig-cap">The section is drawn to scale from the tablets’ stated sizes; the two-ray drawing is not to scale. The multiplications on the wave ruler are arithmetic on the source’s own numbers. The waves and swatches are painted in the colours the source names: red and blue, and the magenta, orange, yellow and green they give as the angle grows.</p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 7 values</summary><div class="fig-scroll" role="region" aria-label="The nacre values, as a table" tabindex="0"><table><caption>The sizes and wavelengths of nacre’s colour</caption><thead><tr><th scope="col">Quantity</th><th scope="col">Value</th></tr></thead><tbody>
 <tr><th scope="row">Aragonite tablet, thickness</th><td>about 0.5 μm</td></tr>
@@ -530,23 +550,23 @@
 <p class="chart-dek"><span class="s" data-src="1f3b3257">The GI says selam is made into Taj replicas, small boxes and small statues, alabaster into lamp shades, containers and egg-shaped ornaments, and palawa into agarbatti stands and elephants.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg class="bd-tiers" viewBox="0 0 328 250" data-fit role="img" aria-labelledby="fig-beds-st fig-beds-sd"><title id="fig-beds-st">The five beds on three steps of the GI’s own words for their hardness</title><desc id="fig-beds-sd">Three steps. On the top step, which the GI calls hard: palawa, black, with harmful dust, and Makrana marble, white, hard and durable. On the middle step, harder than selam and alabaster: gorara, mottled, hot and harmful. On the bottom step, soft: selam, white, cold and not harmful, and alabaster, white, hot and harmful. The GI does not say whether palawa or Makrana marble is the harder.</desc>
+<svg class="bd-tiers" viewBox="0 0 328 250" data-fit role="img" aria-labelledby="fig-beds-st fig-beds-sd"><title id="fig-beds-st">The five beds on three steps of the GI’s own words for their hardness</title><desc id="fig-beds-sd">Three steps, each bed drawn as a slab in its colour. On the top step, which the GI calls hard: palawa, black, with harmful dust, and Makrana marble, white, hard and durable. On the middle step, harder than selam and alabaster: gorara, mottled, polishing from grey to bright pink and from green to black, hot and harmful. On the bottom step, soft: selam, white, cold and not harmful, and alabaster, white, hot and harmful. The GI does not say whether palawa or Makrana marble is the harder.</desc>
 <text class="lab strong" x="8" y="16">called hard</text>
-<rect class="slab" x="8" y="26" width="150" height="16" rx="2"/>
-<rect class="slab c-marble" x="170" y="26" width="150" height="16" rx="2"/>
+<rect class="slab c-palawa" x="8" y="22" width="150" height="20" rx="2"/>
+<rect class="slab c-marble" x="170" y="22" width="150" height="20" rx="2"/>
 <path class="floor" d="M4 43H324"/>
 <text class="lab strong" x="8" y="60">palawa</text>
 <text class="lab q" x="8" y="75">harmful dust</text>
 <text class="lab strong" x="170" y="60">Makrana marble</text>
 <text class="lab q" x="170" y="75">hard, durable</text>
 <text class="lab strong" x="8" y="102">harder than selam and alabaster</text>
-<rect class="slab" x="8" y="112" width="150" height="16" rx="2"/>
+<path class="c-gor-grey" d="M8 108H50L44 128H8Z"/><path class="c-gor-pink" d="M50 108H90L82 128H44Z"/><path class="c-gor-green" d="M90 108H126L132 128H82Z"/><path class="c-gor-black" d="M126 108H158V128H132Z"/><rect class="slab open" x="8" y="108" width="150" height="20" rx="2"/>
 <path class="floor" d="M4 129H164"/>
 <text class="lab strong" x="8" y="146">gorara</text>
-<text class="lab q" x="8" y="161">mottled; hot, harmful</text>
+<text class="lab q" x="8" y="161">grey to pink, green to black</text>
 <text class="lab strong" x="8" y="188">soft</text>
-<rect class="slab" x="8" y="198" width="150" height="16" rx="2"/>
-<rect class="slab" x="170" y="198" width="150" height="16" rx="2"/>
+<rect class="slab c-selam" x="8" y="194" width="150" height="20" rx="2"/>
+<rect class="slab c-alab" x="170" y="194" width="150" height="20" rx="2"/>
 <path class="floor" d="M4 215H324"/>
 <text class="lab strong" x="8" y="232">selam</text>
 <text class="lab q" x="8" y="247">cold, not harmful</text>
@@ -554,16 +574,16 @@
 <text class="lab q" x="170" y="247">hot, harmful</text>
 </svg>
 <div class="bd-cards">
-<div class="bd-card"><h4>Selam</h4><p class="gi-w">a soapstone, in the GI’s list</p><p><span class="s" data-src="d1a52953">The GI calls selam white, soft, cold and not harmful to the artisan, and its softness keeps the pieces made of it to 10 or 12 inches.</span></p><p><span class="s" data-src="62b935b3">Soapstone, in the Indian Bureau of Mines’ words, is a massive talcose rock of variable talc, usually 50 per cent, soft and soapy; talc itself is a hydrous magnesium silicate.</span> <span class="s" data-src="824397e9">Its high melting point, 1,630 °C, fits soapstone for refractories and fireplaces, and it is also useful in sculpture.</span></p></div>
-<div class="bd-card"><h4>Alabaster</h4><p class="gi-w">“Italian marble”, the GI calls it</p><p><span class="s" data-src="eaf666c2">Alabaster is popular for its whiteness, softness and smoothness, but the GI calls it hot and harmful to the artisans’ health.</span> <span class="s" data-src="e0dd505a">The GI describes it as a gypsum-type stone, white and transparent.</span></p></div>
-<div class="bd-card"><h4>Gorara, or gorahari</h4><p class="gi-w">mottled</p><p><span class="s" data-src="8d059e27">Gorara is soft, yet harder than selam and alabaster, and polished it shows shades from grey to bright pink and from green to black, but the GI calls it harmful to the artisan.</span></p></div>
-<div class="bd-card"><h4>Palawa</h4><p class="gi-w">a black stone</p><p><span class="s" data-src="6993e008">The GI calls palawa, a black stone, hard beside the other soapstones, and says it gives off a heavy and harmful dust.</span></p></div>
-<div class="bd-card"><h4>Black marble</h4><p class="gi-w">one of the GI’s base marbles</p><p><span class="s" data-src="395db19a">The Indian Bureau of Mines classes the black marble of Bhainslana, Katra and Sirohi as limestone, which is not metamorphosed, is softer, and needs frequent polishing.</span></p></div>
-<div class="bd-card"><h4>Makrana marble</h4><p class="gi-w">calcite, weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a></p><p><span class="s" data-src="08175e7e">White marble quarried at Makrana served the Mughals as a royal stone, and the GI calls it hard, durable and white.</span></p></div>
+<div class="bd-card"><svg class="bd-sw" viewBox="0 0 200 18" aria-hidden="true" focusable="false"><rect class="slab c-selam" x="0.5" y="0.5" width="199" height="17" rx="2"/></svg><h4>Selam</h4><p class="gi-w">a soapstone, in the GI’s list</p><p><span class="s" data-src="d1a52953">The GI calls selam white, soft, cold and not harmful to the artisan, and its softness keeps the pieces made of it to 10 or 12 inches.</span></p><p><span class="s" data-src="62b935b3">Soapstone, in the Indian Bureau of Mines’ words, is a massive talcose rock of variable talc, usually 50 per cent, soft and soapy; talc itself is a hydrous magnesium silicate.</span> <span class="s" data-src="824397e9">Its high melting point, 1,630 °C, fits soapstone for refractories and fireplaces, and it is also useful in sculpture.</span></p></div>
+<div class="bd-card"><figure class="plate" id="fig-beds-alabaster"><div class="ph"><img src="/monographs/agra-marble-inlay/img/alabaster-gypsum-specimen-500.jpg" srcset="/monographs/agra-marble-inlay/img/alabaster-gypsum-specimen-500.jpg 500w, /monographs/agra-marble-inlay/img/alabaster-gypsum-specimen-960.jpg 960w" sizes="(min-width: 1200px) 200px, (min-width: 768px) 30vw, 92vw" width="960" height="668" alt="A block of white alabaster, finely crystalline, with a catalogue number on it." loading="lazy" decoding="async"></div><figcaption><p class="cap">Alabaster, a fine-grained variety of gypsum: a teaching specimen, not Agra’s stone.</p><p class="credit" data-credit="alabaster-gypsum-specimen"></p></figcaption></figure><h4>Alabaster</h4><p class="gi-w">“Italian marble”, the GI calls it</p><p><span class="s" data-src="eaf666c2">Alabaster is popular for its whiteness, softness and smoothness, but the GI calls it hot and harmful to the artisans’ health.</span> <span class="s" data-src="e0dd505a">The GI describes it as a gypsum-type stone, white and transparent.</span></p></div>
+<div class="bd-card"><svg class="bd-sw" viewBox="0 0 200 18" aria-hidden="true" focusable="false"><path class="c-gor-grey" d="M0.5 0.5H56L48 17.5H0.5Z"/><path class="c-gor-pink" d="M56 0.5H112L102 17.5H48Z"/><path class="c-gor-green" d="M112 0.5H160L168 17.5H102Z"/><path class="c-gor-black" d="M160 0.5H199.5V17.5H168Z"/><rect class="slab open" x="0.5" y="0.5" width="199" height="17" rx="2"/></svg><h4>Gorara, or gorahari</h4><p class="gi-w">mottled</p><p><span class="s" data-src="8d059e27">Gorara is soft, yet harder than selam and alabaster, and polished it shows shades from grey to bright pink and from green to black, but the GI calls it harmful to the artisan.</span></p></div>
+<div class="bd-card"><svg class="bd-sw" viewBox="0 0 200 18" aria-hidden="true" focusable="false"><rect class="slab c-palawa" x="0.5" y="0.5" width="199" height="17" rx="2"/></svg><h4>Palawa</h4><p class="gi-w">a black stone</p><p><span class="s" data-src="6993e008">The GI calls palawa, a black stone, hard beside the other soapstones, and says it gives off a heavy and harmful dust.</span></p></div>
+<div class="bd-card"><svg class="bd-sw" viewBox="0 0 200 18" aria-hidden="true" focusable="false"><rect class="slab c-bmarble" x="0.5" y="0.5" width="199" height="17" rx="2"/></svg><h4>Black marble</h4><p class="gi-w">one of the GI’s base marbles</p><p><span class="s" data-src="395db19a">The Indian Bureau of Mines classes the black marble of Bhainslana, Katra and Sirohi as limestone, which is not metamorphosed, is softer, and needs frequent polishing.</span></p></div>
+<div class="bd-card"><svg class="bd-sw" viewBox="0 0 200 18" aria-hidden="true" focusable="false"><rect class="slab c-marble" x="0.5" y="0.5" width="199" height="17" rx="2"/></svg><h4>Makrana marble</h4><p class="gi-w">calcite, weighed in <a class="kv-figref inline" href="#fig-calcitic" data-fig-ref></a></p><p><span class="s" data-src="08175e7e">White marble quarried at Makrana served the Mughals as a royal stone, and the GI calls it hard, durable and white.</span></p></div>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">The steps are the GI’s comparisons, not measurements: it calls gorara harder than selam and alabaster, and palawa hard beside the other soapstones, but sets no scale. “Hot” and “cold” are the GI’s words, not temperatures. The slabs are drawn, not photographed.</p>
+<p class="fig-cap">The steps are the GI’s comparisons, not measurements: it calls gorara harder than selam and alabaster, and palawa hard beside the other soapstones, but sets no scale. “Hot” and “cold” are the GI’s words, not temperatures. Each slab is drawn in the colour the GI gives the bed; alabaster is also shown in a photograph of the mineral.</p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 6 beds</summary><div class="fig-scroll" role="region" aria-label="The beds, as a table" tabindex="0"><table><caption>The beds of Agra’s stone handicrafts, in the GI’s words</caption><thead><tr><th scope="col">Bed</th><th scope="col">Hardness, in words</th><th scope="col">Colour</th><th scope="col">For the artisan</th><th scope="col">Made into</th></tr></thead><tbody>
 <tr><th scope="row">Selam</th><td>soft</td><td>white</td><td>cold, not harmful</td><td>Taj replicas, small boxes, small statues; up to 10 to 12 inches</td></tr>
