@@ -17,6 +17,9 @@ Status: in progress.
 | new | Smith College Department of Geosciences, petrography mineral pages, "Calcite" | undated | B | none stated | G08, G15, G21 |
 | new | Ocak, Y., Sofuoglu, A., Tihminlioglu, F. and Böke, H., "Protection of marble surfaces by using biodegradable polymers as coating agent", *Progress in Organic Coatings* 66: 213-220, doi 10.1016/j.porgcoat.2009.07.007 (IYTE repository copy) | 2009 | A | other-oa | G14, G20 |
 | new | Fan, N., Zhou, C. and Myagkaya, E., "Investigation of nacre nanostructure by analyzing its structural color pattern", *Scientific Reports* 11: 19686, doi 10.1038/s41598-021-99327-4 | 2021 | A | CC BY 4.0 | G10 |
+| new | Kozowyk, P. R. B., Langejans, G. H. J. and Poulis, J. A., "Lap Shear and Impact Testing of Ochre and Beeswax in Experimental Middle Stone Age Compound Adhesives", *PLoS ONE* 11(3): e0150436, doi 10.1371/journal.pone.0150436 | 2016 | A | CC BY 4.0 | G19 |
+| new | Nair, A. S., Sekar, M. et al., "Lawsone Unleashed: A Comprehensive Review on Chemistry, Biosynthesis, and Therapeutic Potentials", *Drug Design, Development and Therapy* 18, doi 10.2147/dddt.s463545 | 2024 | A | CC BY-NC 4.0 | G22, G70 |
+| new | Rzepa, H., "Lapis lazuli: the colour of ultramarine", Henry Rzepa's Blog (Imperial College), doi 10.59350/b8k2p-han68 | 2011 | B | CC BY 4.0 | G21 |
 
 ## Facts proposed, by gap
 
@@ -62,9 +65,60 @@ Status: in progress.
 | agr-sci-038 | 465b08a8 | PHYSICS | G10 | Nacre's interference colour from double layers, set by aragonite thickness (Fan 2021) | queued |
 | agr-sci-039 | 0130ae53 | PHYSICS | G10 | In phase at whole wavelengths; 350 nm + 25 nm layers give OPD 1244.5 nm (Fan 2021) | queued |
 | agr-sci-040 | b4217aae | PHYSICS | G10 | Red 622.25 nm + blue 414.83 nm = magenta; to orange, yellow, green with angle (Fan 2021) | queued |
+| agr-sci-041 | 6b6e87e4 | GEOLOGY | G21 | Heliotrope (India): green chalcedony 98 %, hematite 2 % (Hänni 2021) | queued |
+| agr-sci-042 | a0b77fa6 | GEOLOGY | G21 | Lapis (Afghanistan): phlogopite-diopside-lazurite schist, lazurite 42 %, diopside 35 % (Hänni 2021) | queued |
+| agr-sci-043 | 5ced0865 | GEOLOGY | G21 | Red jasper: andradite- and hematite-bearing quartzite, 99 % quartz (Hänni 2021) | queued |
+| agr-sci-044 | 8dd28780 | PHYSICS | G02 | Scratch hardness not applicable to rocks of mixed minerals (Hänni 2021) | queued |
+| agr-sci-045 | b508aa65 | PHYSICS | G03 | Diamond hardest but friable, chips; corundum 9 wears on edges (Hänni 2021) | queued |
+| agr-sci-046 | d6ccfab8 | PHYSICS | G02, G07 | Rosiwal's method: 0.2 mm corundum powder, metal lap, 8 min, weight loss (Hänni 2021) | queued |
+| agr-sci-047 | a5ac1968 | MATERIALS | G19 | Colophony = pine resin without its turpentine (Kozowyk 2016) | queued |
+| agr-sci-048 | 7f270e81 | MATERIALS | G19 | Beeswax plasticises resin adhesives; used with resin ~40,000 years ago (Kozowyk 2016) | queued |
+| agr-sci-049 | 3b836fd9 | PHYSICS | G19 | Beeswax or fat lets a resin adhesive soften at lower temperature, freeing a stone insert (Kozowyk 2016) | queued |
+| agr-sci-050 | ecf59f18 | MATERIALS | G19 | Compound rosin adhesives beat single-component rosin in shear and impact (Kozowyk 2016) | queued |
+| agr-sci-051 | 9cc0807f | CHEMISTRY | G22 | Lawsone = 2-hydroxy-1,4-naphthoquinone, mainly from Lawsonia inermis (Nair 2024) | queued |
+| agr-sci-052 | e9130c26 | BOTANY | G70, G22 | Lawsone isolated from henna leaves in the 1950s; 0.5-1.5 %; phenylpropanoid pathway (Nair 2024) | queued |
+| agr-sci-053 | d3aff570 | BOTANY | G70 | Local names: Henna, Madurang, Mendi, Manghati, Goranti, Madayantika (Nair 2024) | queued |
+| agr-sci-054 | d3273071 | BOTANY | G70 | Henna a brown-green powder; colours hair, skin, silk (Nair 2024) | queued |
+| agr-sci-055 | 12d22376 | CHEMISTRY | G21 | Lapis formula ~(Na,Ca)8(AlSiO4)6(S,SO4,Cl)1-2; colour from S3- radical anion (Rzepa 2011) | queued |
+| agr-sci-056 | 4cd27f8d | PHYSICS | G21 | S3- absorbs most at ~619 nm measured, ~650 nm calculated (Rzepa 2011) | queued |
+| agr-sci-057 | 7f60c830 | MATERIALS | G01 | Jade 6 Mohs; nephrite Ca-Mg silicate, jadeite Na-Al silicate (USGS) | queued |
+| agr-sci-058 | bc5e5f70 | PHYSICS | G03, G06 | Garnet abrasive only 7-7.5 against corundum 9 (Pratt 1901) | queued |
+| agr-sci-059 | a200e8b9 | MATERIALS | G21 | Calcite lower RI than dolomite; dolomite has cloudy iron-oxide inclusions (Smith College) | queued |
+| agr-sci-060 | 511af2b0 | CHEMISTRY | G15 | Calcite soluble in dilute acid, gives off CO2 bubbles (Earle); may be judged a duplicate of 031 | queued |
 
 ## Figures: what they can now draw
 
+Each line holds once the facts named pass the gates (outcomes pending at writing; see the table). Lesson 4 binds every line: these facts are about minerals, light, heat and glues, and a figure ties them to Agra only through the GI's own list of stones and tools.
+
+- **Fig. 1, the hardness ladder.** Can draw every rung: talc 1, gypsum 2, calcite 3 (marble; 2.5 to 3 by direction, 032), coral 3.5 to 4, pearl (nacre) 2.5 to 4.5, lapis 5 to 5.5, turquoise 5 to 6, jade 6, quartz 7 (agate, onyx, bloodstone, cornelian, jasper as cryptocrystalline silica), corundum 9 (emery's abrasive), diamond 10 (002 to 009, 032, 057). Malachite has no Mohs rung from a mineralogy source: Hänni's table gives a calculated average of 3.8 (018); draw it as "about 3.8, calculated". Tool brackets: fingernail 2.5, copper 3.5, knife blade or glass 5.5, hardened steel file 6.5 (012, C source), so the steel chisel's bracket stops below quartz 7. The second, "measured" ruler: no indentation (Knoop or Vickers) values could be read (Broz 2006 and Knoop 1939 unreadable); instead draw the measured-hardness steps as stated, apatite about 3x fluorite and diamond 3x corundum (013), or switch the second ruler to Rosiwal's grinding hardness (quartz 100, corundum 1,000, chalcedony 174, heliotrope 167, red jasper 54, lapis 32, malachite 17: 015 to 018). That second ruler is the better story: it shows bloodstone harder to grind than quartz and lapis and malachite far softer.
+- **Fig. 9, the acid test.** Calcite fizzes in dilute acid (031, 060); the formulas of calcite (CaCO3, 033), quartz (SiO2, 005), turquoise (005? no: 004, hydrous copper aluminum phosphate), lapis (055). Still missing: a mineralogy source saying malachite and aragonite effervesce and quartz does not; the general equation CaCO3 + 2H+.
+- **Fig. 10, why each stone has its colour.** Lapis: sulphur as the S3- radical anion, absorbing at about 619 nm measured (055, 056). Heliotrope and red jasper carry hematite (041, 043; 019 says hematite coats jasper's grain boundaries). Still missing: copper as malachite's and turquoise's chromophore (turquoise is named a copper phosphate in 004, which states composition, not cause), iron in carnelian, calcite's colourlessness.
+- **Fig. 11, mother of pearl.** Fully drawable: tablets 0.5 um by 10 um with 25 nm conchiolin (037), colour from interference set by aragonite thickness (038), the worked example 350 nm + 25 nm giving 1244.5 nm, red 622.25 nm + blue 414.83 nm = magenta, shifting to orange, yellow, green with angle (039, 040). The computed tilt slider can use these numbers.
+- **Fig. 16, light in marble.** Drawable: measured reduced scattering 2.19/2.62/3.00 per mm and absorption 0.0021/0.0041/0.0071 per mm in R/G/B (028), subsurface scattering in a 40 mm block (029). Missing: G09, which inlay stones are translucent (no diaphaneity source read).
+- **Fig. 17, double refraction.** Drawable: calcite's indices 1.486 and 1.658, birefringence 0.172, uniaxial negative; clear crystals double-refract (030, 031). Missing: a source linking birefringence to marble's grain-boundary scattering, so the grains panel stays out, as the storyboard allows.
+- **Fig. 18, marble in Agra's year.** Drawable: calcite's a11 -6.0 and a33 26.0 x 10^-6 per degree C (024), the anisotropy and stresses at triple junctions (021), microcracking and granular disintegration under temperature change (022), calcitic worse than dolomitic (023), critical grain size about 45 um at a 50 degree C change (025). Caption claims only physics plus the district temperatures.
+- **Fig. 30, what grinds what.** Drawable without the curve: corundum 9 next to diamond 10 (009), garnet 7 to 7.5 (058), emery = corundum + magnetite or hematite, its efficiency set by its corundum (008), hardness misjudged against cutting efficiency (010), irregular fracture gives the best edge (011). The wear-against-hardness-ratio curve (G06) is not yet held.
+- **Fig. 32, grit by grit.** Only Rosiwal's 0.2 mm corundum powder (046) and calcium oxalate as a protective film on marble (036, G20's oxalic-acid link). G07 grit sizes and G06 relief are not held.
+- **Figs. 33 and 34, the glue.** Drawable as words: colophony is pine resin without its turpentine (047), beeswax plasticises resin adhesives (048), beeswax or fat lets a resin adhesive soften at a lower temperature, freeing a stone insert (049), compound rosin adhesives beat single ones (050). Missing for the thermometer: cited melting or softening points of beeswax, colophony and shellac, and araldite's chemistry (BADGE identified by PubChem lookup only, CID 2286; the PubChem page is not readable by the gate). Fig. 34 stays conditional; Fig. 70 holds no softening point yet.
+- **Fig. 35, henna.** Drawable: lawsone = 2-hydroxy-1,4-naphthoquinone from Lawsonia inermis (051), in the leaves at 0.5 to 1.5 % (052), local names (053), henna a brown-green powder that colours skin, hair and silk (054). BOTANY now has four facts.
+- **Fig. 40, acid on calcite.** Drawable: SO2 turns calcite to calcium sulphite hemihydrate then gypsum (033), both equations (034), gypsum's larger volume and solubility (035). Missing: black crusts trapping soot (G14's second half), carbonic acid in rain (G15).
+- **Figs. 64 to 70, the what-if.** 64 (steel cannot scratch carnelian) holds through 005 and 012; 67 (acid) holds for calcite only; 69 (alabaster) holds gypsum 2 on the Mohs scale (002) but no source says the GI's "Italian marble" is gypsum; 70 waits on a softening point.
+- **Fig. 81, sources differ.** New cards: scratch hardness against grinding hardness (020, 044, 017, 019) and the GI's "one of the hardest materials to work" against calcite's 3 (002, 032).
+
 ## Gaps not filled, with what was searched
+
+- **G02 indentation values.** Broz, Cook and Whitney 2006: DOI returns no text; the co-author's PDF (robertfcook.org) is font-garbled. Knoop, Peters and Emerson 1939 (NBS): PDF over the 16 MB cap. Tabor 1954 and Gerberich 2015: no open copy. Whitney 2007 is readable (robertfcook.org) but covers metamorphic minerals.
+- **Handbook of Mineralogy** (every mineral): the PDFs come back as substitution-cipher text (font encoding), so no quote can pass. Do not send another lane there.
+- **G04 emery petrology.** Stamatakis and Malegiannaki 2018 (Samos emery): 403, archive empty. Held instead: Pratt 1901.
+- **G05 the bow drive.** Kenoyer, Vidale and Bhan 1994 (CORE 29511243): core.ac.uk answers 403. Bedini 1965: not tried (JSTOR). Not filled.
+- **G06 the wear-ratio rule.** Searched "abrasive wear hardness ratio 1.2 soft abrasive regime": candidates are theses (Liu 2017 TU Delft; Masen 2004 Twente); not yet read.
+- **G07 grit sizes.** FEPA and ISO standards are not open. Not filled.
+- **G09 translucency of each stone.** Not searched beyond the GIA site (404).
+- **G13 power tools.** Not attempted (a maker's page would be C; low value).
+- **G15 malachite and aragonite fizz; the CaCO3 + 2H+ equation.** Open Geology's mineral descriptions sit behind a bot wall; OSTI acid-rain report (Reimann 1991) has no equation. Not filled.
+- **G17 marble yellowing.** Macchia et al. 2022 (Analytica, MDPI): not yet read; MDPI answers 403 to the fetcher, use a Wayback copy with its DOI.
+- **G19 melting points; araldite.** Scientific American Supplement 1892: paywalled. Jaroměřský 2023 thesis: Charles University repository, graded C by host and in Czech; not read. PubChem pages are behind a browser check.
+- **G21 copper and iron chromophores.** Gliozzo 2019 (EMU Notes, CC BY) and Farsang 2023 (Am. Mineral., CC BY) both 403 at GeoScienceWorld. GIA's chalcedony page 404.
+- **G23 the GI's local stones.** Searched "soapstone steatite talc handicraft Agra gorara Banda Lalitpur": nothing names selam, gorara or palewa as minerals. Spence 1940 (NRCan) gives only a landing page.
 
 ## Tokens and minutes

@@ -16,6 +16,10 @@ Agra Marble Inlay (`Agra-Marble-Inlay`). Gaps G24, G28, G41, G42, G44 to G51, G5
 | S7 | V&A, Tray (dish), Agra, 19th century, IS.115-1886 (`O482776`), bought from the Colonial and Indian Exhibition, London, 1886 | record | B | V&A terms | G47, G50 |
 | S8 | Watt, George, *Indian Art at Delhi, 1903: Being the Official Catalogue of the Delhi Exhibition, 1902-1903*, Superintendent of Government Printing, Calcutta, 1903; archive.org `cu31924010093056` (djvu text; OCR errors kept verbatim) | 1903 | A (archive record names its publisher) | public domain | G50, G54, G69 |
 
+| S9 | Giraldo-Cañas, D., "La iconografía vegetal en piedra en el Taj Mahal (Agra, India) y su asignación taxonómica", *Rev. Acad. Colomb. Cienc.* 37(143): 189-205, doi 10.18257/raccefyn.3 (Spanish; the PDF's font encoding garbles some words, quoted verbatim) | 2013 | A | open access | G68 |
+| S10 | Archaeological Survey of India, *Annual Report 1903-4* (Government Printing, Calcutta, 1906), archive.org `in.ernet.dli.2015.207529` (DLI scan; OCR errors kept) | 1906 | C at this copy (the archive record names no publisher) | public domain | G51, G47 |
+| S11 | *The Imperial Gazetteer of India*, vol. V, Abazai to Arcot (1908), Agra District, archive.org `in.ernet.dli.2015.61232` | 1908 | C at this copy (no publisher in the record) | public domain | G50 |
+
 Seen and not used: the V&A's box IS.116:1-1886 and box 1099A/1-1874 (no dimensions; the first also bought at the 1886 exhibition); the V&A's ten watercolour drawings of the cenotaphs' pietra dura, Agra, ca. 1840 (AL.8484:3 to :11, 72.5 x 105 cm; a candidate for Fig. 49 if San Diego's records stay unreachable); FAMSF 1981.2.6, "Study of the floral pietra dura in the Tomb of Arjumand Banu", c. 1835 (only an AMICA mirror, C, read); the Met's 910557 (robots refuse); NIOSH's talc page (fetches only the respirator table); the census's DCHB Agra 2011 (times out; its snapshot has no text); Shukla and Singh 2025 (Zenodo abstract only, names "Inlay work" and "pitradura" among Agra-Brij crafts); the GI registry's page for 661 (document list not rendered).
 
 Notes for other lanes from S1: p. 2159, lines 98-100, "it needs more than a day to create a small flower. At times, a single magnolia flower may have more than 100 individual pieces and may require about one week to make" (**G26**, repairs lane: a second account against Direct Create's 40 pieces). p. 2159, lines 104-117, the stones it lists include Pana Shell, amethyst, jade, variscite, tiger's eye, "Omyx" (MATERIALS; no lane's gap; for the lead).
@@ -68,9 +72,53 @@ Notes for other lanes from S1: p. 2159, lines 98-100, "it needs more than a day 
 | agr-ppl-035 | 694b2898 | S8 | HISTORY (+ECON) | G50 | Watt: inlaying on marble the glory of Indian stonework; Agra doubtless its centre | queued |
 | agr-ppl-036 | 0a60f5f1 | S8 | ECONOMICS (+HIST) | G54 | Watt: Nathu Ram & Sons' circular table, Rs. 437, 1902-1903 | queued |
 
+### Batch 3 (sent 2026-12-04, 18 facts)
+
+| Key | Proposal id | Source | Field (+) | Gap | Fact, one line | Outcome |
+|---|---|---|---|---|---|---|
+| agr-ppl-037 | 211ad677 | S9 | BOTANY (+DES) | G68 | 46 species, 42 genera, 29 families in the Taj's stone plant iconography; four styles | queued |
+| agr-ppl-038 | 2a07ce4c | S9 | DESIGN (+BOT) | G68 | three techniques: pietra dura, relief in marble and red sandstone, pierced marble | queued |
+| agr-ppl-039 | 8e1a6db3 | S9 | BOTANY (+DES) | G68 | pietra dura flowers: Coelogyne sp. (angel orchid), Anemone rivularis, both listed native | queued |
+| agr-ppl-040 | 994e68c2 | S9 | BOTANY (+DES, GEO) | G68 | Fritillaria imperialis (native of Turkey, Iran, Afghanistan, Kashmir); Tulipa sp. (introduced from Eurasia) | queued |
+| agr-ppl-041 | f0a2fc00 | S9 | BOTANY (+DES) | G68 | Lilium martagon in the mausoleum's pietra dura, introduced from Asia Minor and Mongolia | queued |
+| agr-ppl-042 | 9ff53715 | S8 | ECONOMICS (+HIST) | G54 | chess board Rs. 1,625 (1902-1903) | queued |
+| agr-ppl-043 | d712991f | S8 | MATERIALS (+DES, HIST) | G50 | usual style: marble with "the inferior gems", agate, cornelian, lapis | queued |
+| agr-ppl-044 | 1d48429c | S8 | HISTORY | G50 (Fig. 45) | Birdwood: indigenous; others: Florentine, by Austin de Bordeaux | queued |
+| agr-ppl-045 | 7b078c4a | S8 | DESIGN (+BOT, HIST) | G69 | tulip, iris, Imperial lily hardly known to Agra's stone-workers, inlaid life-like | queued |
+| agr-ppl-046 | 601b193c | S8 | DESIGN (+HIST, ECON) | G69 | bowl from Taj designs at Percy Brown's suggestion; silver medal; Behari Lall and Son of Agra | queued |
+| agr-ppl-047 | 7045ece9 | S8 | HISTORY (+DES) | G50 | no present-day piece of 1902-1903 approached McMinn's older Agra series | queued |
+| agr-ppl-048 | a92a0ff7 | S8 | DESIGN | G69 | vine scroll: grape's bloom made by each fruit's separate pieces | queued |
+| agr-ppl-049 | 82134420 | S8 | ECONOMICS (+HIST) | G54 | Agra plates at Rs. 62 and Rs. 312 (1902-1903) | queued |
+| agr-ppl-050 | 6680aea1 | S10 | HISTORY (+PROC) | G51 | about 300 marble flowers, 600 lineal feet of band renewed in the Taj garden's battlements | queued |
+| agr-ppl-051 | 55c2bbee | S10 | PROCESS (+HIST, MAT) | G51 | pieces could be picked out with a pen-knife; each flower secured with two copper pins | queued |
+| agr-ppl-052 | 6be71281 | S10 | HISTORY (+SOC) | G47 | Tajganj residents picked up stones west of the Taj garden; "the story is" the inlay-workers' sheds stood there | queued |
+| agr-ppl-053 | fffcf994 | S11 | HISTORY (+ECON) | G50 | Agra city celebrated for marble articles inlaid with precious stones | queued |
+| agr-ppl-054 | 9b22aeea | S5 | DESIGN (+HIST) | G46 | strapwork shows European design's subtle influence (V&A, c. 1640 panel) | queued |
+
 ## Figures
 
-(filled at the end)
+What each figure this lane serves can draw once the facts above publish (every one is queued or held; none is drawn until published).
+
+- **Fig. 6 (flowers of paradise):** can now give taxa: Coelogyne sp. and Anemone rivularis (native), Fritillaria imperialis, Tulipa sp. and Lilium martagon (introduced), each in the Taj's pietra dura (037 to 041); the count of 46 species in 42 genera (037); Watt's tulip, iris and Imperial lily as flowers Agra's stone-workers could hardly have known (045). Still cannot: a "today" row tying an Agra piece's flower to a Taj flower (G69); Giraldo-Cañas's figures are not open-licence pictures.
+- **Fig. 7 (five names):** gains "pacchikari", in Hindi and Urdu (017). Still no script forms (G71 open).
+- **Fig. 13 (stones then and now):** the Taj-era arcs gain the V&A's Kashgar and Khotan jade, Afghan lapis, subcontinental carnelian, heliotrope and agate (031). Today's sources (G24) still have no source.
+- **Fig. 28 and 31 (bench, bow to motor):** Business Standard's inconsistent electricity forcing manual methods (025); Seth and Bhatnagar's "old, traditional techniques and tools" (014). No source says which powered tools Agra's workshops use or since when (G28).
+- **Fig. 37 (why here):** the Gazetteer's and Watt's "great centre" rows (035, 053), with Cindrić's colonial patronage (019). Visitors (G56) still unmeasured.
+- **Fig. 45 (whose technique):** two more parents: Birdwood's indigenous art against Austin de Bordeaux's Florentine pietra dura (044, Watt 1903); the V&A's "introduced from Italy ... during the reign of Jahangir" (032), a solid line where 36e75d77 is dashed.
+- **Fig. 47 (who made the inlay):** the ASI's 1903-4 "story" of the inlay-workers' sheds west of the Taj garden, and Tajganj residents finding stones there (052): a place on the map, drawn as a story.
+- **Fig. 49 (painted for travellers):** San Diego's records not reached; the V&A's ten Agra watercolours of the cenotaphs' pietra dura, ca. 1840, 72.5 x 105 cm (AL.8484, seen, not proposed) can stand in if the lead wants them proposed in wave 2.
+- **Fig. 50 (stones restored):** now drawable: 300 marble flowers and 600 feet of band renewed, and the pen-knife test that led to two copper pins per flower (050, 051). Still no public-domain photograph of losses.
+- **Fig. 51 (wall to coaster):** dated and measured objects: frieze fragment, Agra, early 17th c., 325 x 315 mm (033); panel, Agra c. 1640, 742 x 830 mm (030); dish bought at the 1886 Colonial and Indian Exhibition (034, unmeasured); Watt's 1902-1903 table, chess board and plates (036, 042, 049, unmeasured); Cindrić's 1840s-1940s turn to small objects (020). Still no measured modern piece.
+- **Fig. 52 (Florence and Agra):** the V&A's strapwork note (054). No Florentine object record yet (G46).
+- **Fig. 54 (who buys):** Business Standard's flood of machine-made goods (023); exports and visitors still unmeasured (G53, G56): the flow stays a ledger.
+- **Fig. 55 (real and copy):** Business Standard (023) on machine-made goods; AIACA's tests (to send, below). 
+- **Fig. 56 (what a piece earns):** 1902-1903 prices: Rs. 62, 312, 437, 1,625 (036, 042, 049); piece rates and daily wages exist only as words (002, 003, 015). No present-day price or division of a price: the figure can become "prices in 1903", not "what a piece earns today".
+- **Fig. 57 (the survey at its size):** 25 inlay artisans, convenient sampling, questionnaire and interview (001), with the issues they were asked about (004, 006, 011, 012, 016). The Likert counts in the paper's charts are garbled in the text and were not proposed: the figure draws the 25 and the issues, not the answers' split.
+- **Fig. 58 and 59 (trades, lineage):** home-based piece work for contractors, middlemen and exporters (002, 003); children not continuing; families in the trade 400+ years (009, 010); Covid-19 switch of trades (022). Women's work, apprenticeship and religion still unsourced beyond held facts.
+- **Fig. 60 (dust):** Khambhat's agate: over 60% free silica, dust 0.11-0.12 mg/m3 against 0.025-0.05, silicosis 18-69%, latent TB 58% of 463 (026 to 029), all as Khambhat's own workers (lesson 4); Agra's own: the survey's skin diseases, asthma, poor eyesight, TB, broken fingertips, lung problems, no safety measures (004, 005, 006). No measurement of Agra's dust (G42).
+- **Fig. 61 (fingertips):** "broken finger tips" from Agra's survey (004) beside Core77's abraded fingers (held).
+- **Fig. 62 (artisans' words):** one Agra voice in his own words, Mohammed Zubair, 22, Business Standard 2025 (024, 022); Bajpayee's 2009 interviews reported through Seth and Bhatnagar (009). Thin: one quoted speaker.
+- **Fig. 63 (how many hands):** one count: over a thousand pachhikari artists in Tajganj alone (021, Business Standard, Sept. 2025). No government or survey count (G53).
 
 ## Gaps not filled
 

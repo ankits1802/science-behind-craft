@@ -2,7 +2,9 @@
 
 Lane: place. Gaps G12, G16, G18, G25, G29, G31 to G40, G43, G57, G62 to G64, G66; datasets D3 and D4. Wave 1. Started 2026-12-03 23:59.
 
-Status: in progress.
+Status: wave 1 done, ended 2026-12-04 00:26 (27 minutes). **80 of 80 proposals sent**: 79 queued (keys agr-place-001 to 079), one refused at intake for a quote over 300 characters (036) and re-sent fixed under the same key. One `my_work` read at the end listed only the science lane's newest 20 outcomes, all still queued (queue positions reached 185); **none of this lane's outcomes is known yet: 0 published, 0 refused by the gates, 79 waiting.** `my_work` reports this account's tier as NEW, so facts that pass the gates will be held for review rather than published at once. The lead's settle pass reads the outcomes by key (lesson 10).
+
+Queued proposals by field (79): POLICY 19, ECOLOGY 16, CHEMISTRY 14, GEOLOGY 10, PHYSICS 6, CLIMATE 4, ECONOMICS 3, HISTORY 3, MATERIALS 2, GEOGRAPHY 1, HEALTH 1.
 
 ## Place data saved
 
@@ -24,7 +26,14 @@ Status: in progress.
 | 3 | Lal, Nagpure, Luo, Tripathi, Ramaswami, Bergin and Russell, "Municipal solid waste and dung cake burning: discoloring the Taj Mahal and human health impacts in Agra", *Environ. Res. Lett.* 11: 104009, doi 10.1088/1748-9326/11/10/104009, read whole at its Wayback HTML (IOP's robots.txt refuses the fetcher; the PDF snapshot has no text) | 2016 | A by DOI (C as the Wayback page alone) | CC BY 3.0 | 033-040, 036, 041-043 |
 | 4 | Bergin, Tripathi, Jai Devi, Gupta, McKenzie, Rana, Shafer, Villalobos and Schauer, "The discoloration of the Taj Mahal due to particulate carbon and dust deposition", *Environ. Sci. Technol.* 49(2): 808-812, doi 10.1021/es504005q, abstract only, read at Scholars@Duke (`scholars.duke.edu/publication/1091197`); ACS answers 403, no open full text found | 2015 | B as read (Duke host); A if the gate grades by the DOI given | none stated | 044-048 |
 | 5 | Indian Bureau of Mines, *Indian Minerals Yearbook 2014*, Part III, 35. Marble (`ibm.gov.in/writereaddata/files/08012016122216Marble%20-2014-Final.pdf`), read whole | 2014 (issued 2016) | B | none stated | 053-059 |
-| 6 | Indian Bureau of Mines, *Indian Minerals Yearbook 2022*, Part III, 30.15 Marble, advance release, March 2024 (`ibm.gov.in/writereaddata/files/17127559976616951dd4e5bmarble.pdf`), read whole | 2024 | B | none stated | 060+ |
+| 6 | Indian Bureau of Mines, *Indian Minerals Yearbook 2022*, Part III, 30.15 Marble, advance release, March 2024 (`ibm.gov.in/writereaddata/files/17127559976616951dd4e5bmarble.pdf`), read whole | 2024 | B | none stated | 060-063 |
+| 7 | Garg, Kaur, Pandit, Fareeduddin, Kaur, Kamboj and Thakur, "Makrana Marble: a Popular Heritage Stone Resource from NW India", *Geoheritage* 11, doi 10.1007/s12371-018-00343-0, abstract at Springer (the DOI resolves over http; full text closed) | 2019 | A by DOI (C as Springer's page alone) | publisher's (TDM) | 064-068 |
+| 8 | Singh, Fitzgerald, Dada and Frank, "Marble Waste Dump Yard in Rajasthan, India Revealed as a Potential Asbestos Exposure Hazard", *IJERPH* 22(2): 215, doi 10.3390/ijerph22020215, read at PMC11855097 (MDPI answers 403). About Rajsamand, not Makrana: only its statements on CPCB and RSPCB slurry policy were used | 2025 | A | CC BY 4.0 | 069-070 |
+| 9 | Rupani, "Challenges and opportunities for silicosis prevention and control: need for a national health program on silicosis in India", *J. Occup. Med. Toxicol.* 18, doi 10.1186/s12995-023-00379-1 | 2023 | A by DOI (C as Springer's page) | CC BY 4.0 | 071-073 |
+| 10 | Indian Bureau of Mines, *Indian Minerals Yearbook 2015*, Part III, 22. Fuller's Earth (July 2017), `ibm.gov.in/writereaddata/files/08092017095859Fullersearth2015(Final).pdf` | 2017 | B | none stated | 074-075 |
+| 11 | Kushwaha, Saxena and Kumar, "Estimating health and economic burden of PM10 pollution in Agra, India using AirQ+ and VSL approaches", *Sci. Rep.* 15, doi 10.1038/s41598-025-09137-1 | 2025 | A by DOI (C as nature.com's page) | CC BY-NC-ND 4.0 | 076-079 |
+
+**New distinct works: 11** (none held before), against the lane's target of 30 with 12 or more A. By the DOI rule: 5 A (rows 3, 7, 8, 9, 11; row 4 too if its DOI is used), 5 B (rows 1, 4, 5, 6, 10), 1 C (row 2). The two primary documents, the 1996 judgment and the 2015 Rajya Sabha report, are graded by host (B and C), not as the court record and parliamentary report they are.
 
 ## Facts proposed, by gap
 
@@ -53,7 +62,7 @@ Batch 1, sent 2026-12-04 00:10 (queued at positions 48 to 67; outcome read later
 | agr-place-019 | 9f9bcb94 | CHEMISTRY | G16 | NEERI 1993: black soot 0.6% calcium, traces of sulphate | queued |
 | agr-place-020 | 3670cb28 | ECOLOGY | G38, G33 | SPM at the Taj above 200 ug/m3 monthly, 1981-85, except the monsoon | queued |
 
-Batch 2, sent 2026-12-04 00:13. 19 queued (positions 59 to 77), 1 refused at intake.
+Batch 2, sent 2026-12-04 00:12. 19 queued (positions 59 to 77), 1 refused at intake.
 
 | Key | Proposal id | Field | Gap | One line | Outcome |
 |---|---|---|---|---|---|
@@ -78,7 +87,7 @@ Batch 2, sent 2026-12-04 00:13. 19 queued (positions 59 to 77), 1 refused at int
 | agr-place-039 | 5a213887 | HISTORY | G63 | treatment cleanings four times since 1994 | queued |
 | agr-place-040 | f5a82489 | CHEMISTRY | G16 | organic matter (with brown carbon) ~8 times the black carbon loading | queued |
 
-Batch 3, sent 2026-12-04 00:20. 20 queued (positions 105 to 124), none refused at intake.
+Batch 3, sent 2026-12-04 00:15. 20 queued (positions 105 to 124), none refused at intake.
 
 | Key | Proposal id | Field | Gap | One line | Outcome |
 |---|---|---|---|---|---|
@@ -103,8 +112,74 @@ Batch 3, sent 2026-12-04 00:20. 20 queued (positions 105 to 124), none refused a
 | agr-place-058 | 50959cd4 | GEOLOGY | G25 | Black Marble of Bhainslana, Katra, Sirohi: limestone, softer, needs polishing | queued |
 | agr-place-059 | be40ce60 | GEOLOGY | G25 | Vadodara marble: green, white, pink, cream | queued |
 
+Batch 4, sent 2026-12-04 00:22. 20 queued (positions 154 to 173), none refused at intake.
+
+| Key | Proposal id | Field | Gap | One line | Outcome |
+|---|---|---|---|---|---|
+| agr-place-060 | 8b47bdc9 | GEOLOGY | G31 | India's marble resources 1,945 Mt (1.4.2015), reserves ~4.5 Mt | queued |
+| agr-place-061 | aeefcac3 | GEOLOGY | G31 | resources: Rajasthan 63%, J&K 21%, Gujarat 6%, Chhattisgarh 4% | queued |
+| agr-place-062 | cdc5b162 | ECONOMICS | G31, G22 | Rajasthan's marble production 2019-20 to 2021-22 (10.6, 16.2, 10.6 Mt) | queued |
+| agr-place-063 | f91030e6 | POLICY | G66 | Marble Development and Conservation Rules 2002: 20-30 year leases, mining plan | queued |
+| agr-place-064 | 855bdfd0 | GEOLOGY | G29, G12 | granoblastic, interlocking texture: less porous, more durable | queued |
+| agr-place-065 | 92f62c5a | MATERIALS | G29 | Makrana White, 'Sang-e-Marmar', ~100% white calcite grains | queued |
+| agr-place-066 | 3d1096a6 | GEOLOGY | G29 | grey, green and pink bands from silicate impurities | queued |
+| agr-place-067 | 798f4b06 | HISTORY | G29 | Victoria Memorial, Red Forts, Humayun's and Akbar's tombs in Makrana marble | queued |
+| agr-place-068 | 12fb138c | GEOLOGY | G29 | Garg et al.: Makrana fulfils the GHSR criteria (the nomination, not the designation) | queued |
+| agr-place-069 | 365296b9 | ECOLOGY | G37 | CPCB slurry guidelines: designated disposal spots | queued |
+| agr-place-070 | da2381ea | ECOLOGY | G37 | RSPCB and CPCB promote slurry in cement, gypsum, roads, tiles | queued |
+| agr-place-071 | 492c36c1 | POLICY | G64 | 2019 policy: 23,436 silicosis cases among 192,143 screened (12%) | queued |
+| agr-place-072 | 82ca6682 | HEALTH | G64, G43 | Rajasthan: silicosis higher in stone carvers than miners; 37% and 38-79% | queued |
+| agr-place-073 | ac3d5059 | POLICY | G64 | the policy followed a decade of efforts (RSHRC, Mine Labour Protection Campaign) | queued |
+| agr-place-074 | 315d0358 | CHEMISTRY | G18 | fuller's earth: bleaching clay, decolorises and purifies oils | queued |
+| agr-place-075 | db6c0c83 | CHEMISTRY | G18 | fuller's earth: non-swelling, calcium-bearing; calcium bentonite | queued |
+| agr-place-076 | bd9c6ec7 | CLIMATE | G33, D3 | Agra PM10 2022 by season: 253.1, 220.4, 209.9, 85.0 | queued |
+| agr-place-077 | c5f44616 | ECOLOGY | G38, D3 | Agra PM10 2022 annual 198.5 against the NAAQS 60 | queued |
+| agr-place-078 | 5cb7d7f2 | CLIMATE | G33 | the monsoon lowest, from rain washout | queued |
+| agr-place-079 | a7867556 | CLIMATE | G33 | winter PM10: coal, wood, dung cakes; low boundary layer, stable air (hedged) | queued |
+
 ## Figures: what each can now draw
+
+Outcomes are unknown, so "can draw" below means "will draw if the facts named pass".
+
+- **Fig. 39, the map the court drew.** Can draw: the trapezium from `ttz-boundary.json` (D4: four corners given by the Rajya Sabha report; the polygon computes to about 10,305 km² against the stated 10400 sq km); the districts by their site codes (`place-data.json`); the 1983 declaration (025), the area (026), the 1999 authority (027), the 1996 judgment and its dated directions (001-006: gas by 15 Feb 1997 to apply, coke/coal stopped 30 Apr 1997, closure 31 Dec 1997), the brick kilns stopped (007), the green belt (023), the 1998 monitoring station (049), NEERI's four districts (015), Varadharajan's north-west and south-east rule (013, 014), the Mathura refinery named by the petitioner (009). Cannot draw: industries as points (the judgment lists 292 by address, not by coordinate); the notified boundary line itself (the 1999 notification is a scan, unread); the 2017-2018 vision-document orders and any NGT order (not read).
+- **Fig. 40, acid on calcite** (science lane's): the Taj-specific NEERI mechanism is here (016-019, 022) if the science lane wants Taj evidence beside the chemistry.
+- **Fig. 41, brown on white.** Can draw: Bergin's finding (044-046, 048) and Lal's deposition numbers (033, 034, 040), particle size (035), deposition velocity (036), fractional cover and its threshold of 1 (037, 038), the ASI's dissent that it is a surface phenomenon easily cleaned (032). Cannot draw: Bergin's measured coupon colours and per-species shares, because only the abstract was readable (ACS 403); the coupons must be labelled "drawn from the fractional cover Lal states", not Bergin's colours.
+- **Fig. 42, the clay pack.** Can draw: the ASI's Clay Pack method and why it is called safe (028, 029), its limit on hard crusts (030), marble's low porosity (031), cleanings four times since 1994 (039), every several years (047), the dirty floral panels in 2015 (052), and what fuller's earth is (074, 075). Cannot draw: that the ASI's clay **is** fuller's earth (multani mitti). Only newspapers and an unreadable Lok Sabha answer say so; the two clay facts stand alone until a readable government source ties them.
+- **Fig. 43, the air on a coupon (cond.).** Can draw a partial series from `air-quality.json` (D3): SPM at the Taj in 1981-85, 1987, 1991, 1993 (020, 021); PM10 in Agra 2022, annual and four seasons (076-078); the NAAQS 60 (077); SO2 and NO2 within limits in 2015 (050). Cannot draw the year-by-year coupon row: CPCB's 2002-2024 Agra station table was unreadable this run.
+- **Fig. 44, what the zone asks of a workshop (cond.).** Only indirect: emporia and shops in the Taj premises closed (008), brick kilns (007), coal-using petha units sealed (051), the buffer zone barring new polluting enterprises (043). No order naming stone or inlay workshops was found; the caption should say so.
+- **Fig. 14 and Fig. 22.** IBM's calcite and dolomitic marble definitions (056, 057), the distribution of resources (060, 061), Rajasthan's production for three years (062) to set beside the GI's 6.5 million and 6.5 lakh tonnes; Makrana's varieties (053). IBM does not give Makrana's own production or reserve, so it cannot arbitrate the GI's two figures directly.
+- **Fig. 12 and G25.** Black marble of Bhainslana, Katra and Sirohi as limestone (058); Vadodara's green, white, pink and cream (059). No source ties either to Agra's "Boroda green"; the page must not draw that link.
+- **Fig. 15.** Texture and porosity (064), 'Sang-e-Marmar' and ~100% calcite (065), silicate-coloured bands (066). Still no micrograph, grain size or water absorption of other marbles: Garg et al.'s full text is closed.
+- **Fig. 19.** Makrana marble's other monuments (067); the GHSR claim (068) is the nomination's argument, not the IUGS designation, so `adb28084` still needs the IUGS list.
+- **Fig. 23.** The slurry rules (069, 070), Rajasthan's silicosis policy and prevalence (071-073). No Makrana-specific slurry quantity or lung study read.
+- **Figs. 18 and 34.** Agra's monthly temperatures, extremes and rain are in `place-data.json` from the site's own record, unchanged from the storyboard's values. CLIMATE facts that bear on the marble or the air: 020, 042, 076, 078, 079.
 
 ## Gaps not filled, and what was searched
 
+- **G12** (Makrana's grain and porosity against Carrara): only Garg's abstract; the paper (doi 10.1007/s12371-018-00343-0) is closed, the CRC chapter by Kaur et al. (doi 10.1201/9780429286391-5) closed. Not filled.
+- **G16**: Bergin 2015's body unread (ACS 403; Scholars@Duke has the abstract only). The per-species shares and coupon colours need the paper; ask the owner whether someone can `supply_source` it.
+- **G18/G63 link**: no readable source says the ASI's clay pack uses fuller's earth. Searched: Lok Sabha and Rajya Sabha answers (eparlib.nic.in refuses the fetcher by robots.txt; eparlib.sansad.in timed out). Press (The Hindu, PTI, Quartz) says so and is C; not used.
+- **G29**: the IUGS designation of Makrana as a GHSR not found in an IUGS list this run (not searched for lack of reads).
+- **G32** (Sirohi marble): IBM names Sirohi's black marble only (058).
+- **G34** (Agra's inlay localities beyond the GI): not searched; left for wave 2.
+- **G36** (how the marble travels): not found in IBM's chapters.
+- **G38**: the Varadharajan report itself is on the TTZ Authority's archived site (Wayback 20250804211638, 10 MB) but was quoted only through the judgment; the Mathura refinery's later orders unread.
+- **G39** (biofilm, optional): not attempted.
+- **G40** (Agra workshop dust): not searched.
+- **G43** (Makrana workers' lungs): the Hindi study (doi 10.5281/zenodo.17212475) is on Zenodo, which the fetcher cannot read (Sanganeri's site gap). Not filled.
+- **G57** (Makrana's prices and employment): not found.
+- **G62** later orders (Taj vision document, NGT): not read. The TTZ Authority's own government orders (GO-1999 to GO-2022) are archived (Wayback, August 2025) but the 1999 one is a scan.
+- **G66** (Rajasthan Marble Policy, slurry rules): only the central Marble Development and Conservation Rules (063) via IBM; Rajasthan's own policy not read.
+- **D3**: CPCB's "Annual Average of AAQM Data at 04 CPCB Monitoring Stations in Agra (2002-2024)" (`cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf`) now redirects to cpcb.gov.in and returns HTML; its Wayback copy (20250814152031) could not be read because the Internet Archive was offline at 00:24 and this account's 480 source reads for the hour were spent. This is the one source that would complete Fig. 43. The NAAQS 2009 notification on cpcb.nic.in has an expired certificate and no text layer.
+- **D4**: drawn from corner coordinates, not the notified line (see `ttz-boundary.json`).
+
+Site gaps seen (for `report_site_gap` by the lead):
+- Agra's district record (`/api/map/districts/118`) carries Sanganeri's region story, its river named "Mashi" and its steps citing Sanganeri facts.
+- The gates grade the Supreme Court's own judgment (api.sci.gov.in) B and a Rajya Sabha committee report C, by host; both are primary records.
+- ttzauthority.com, the TTZ Authority's domain, now serves a gambling page; only its Wayback copies to August 2025 are genuine.
+
+Facts met for other lanes, not proposed: the Rajya Sabha report's 2015 TTZ Authority measures against black carbon (Metro, CNG stations, goods carriers banned near the Taj) are place-lane material left for wave 2; the court's emporia closure (008) may interest the people and market lane (G56).
+
 ## Cost
+
+27 minutes (23:59 to 00:26). About 105 tool calls. Tokens: not metered in-session; the context reached roughly 200,000 tokens, and cumulative input across calls (mostly cached) is of the order of 10 million. 480 source reads used, the hour's allowance.
