@@ -181,7 +181,9 @@
   "title": "Sodium nitrite"
  },
  "https://archive.org/stream/manualofindiant00gamb/manualofindiant00gamb_djvu.txt": {
-  "title": "A Manual of Indian Timbers"
+  "title": "A Manual of Indian Timbers (new edition, London, 1902)",
+  "byline": "J. S. Gamble, London, Sampson Low, Marston",
+  "year": 1902
  },
  "https://en.wikipedia.org/wiki/Gum_arabic": {
   "title": "Gum arabic"
@@ -233,5 +235,10 @@
   "byline": "Shilpi Dhall and Nidhi Vats",
   "year": 2014,
   "href": "https://doi.org/10.6084/m9.figshare.915340.v1"
+ },
+ "https://archive.org/stream/manualofindianti00gambuoft/manualofindianti00gambuoft_djvu.txt": {
+  "title": "A Manual of Indian Timbers (first edition, Calcutta, 1881)",
+  "byline": "J. S. Gamble, Calcutta, Office of the Superintendent of Government Printing",
+  "year": 1881
  }
 }

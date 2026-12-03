@@ -917,7 +917,7 @@
   "apart": false
  },
  "https://archive.org/stream/manualofindiant00gamb/manualofindiant00gamb_djvu.txt": {
-  "kind": "historical primary",
+  "kind": "scholarly book",
   "grade": "B",
   "group": "Scholarship",
   "reason": "Gamble's A Manual of Indian Timbers, new edition (London: Sampson Low, Marston, 1902), a published book",
@@ -1264,9 +1264,9 @@
  "https://archive.org/stream/manualofindianti00gambuoft/manualofindianti00gambuoft_djvu.txt": {
   "kind": "scholarly book",
   "grade": "B",
-  "group": "Museums and references",
+  "group": "Scholarship",
   "reason": "J. S. Gamble's A Manual of Indian Timbers (Calcutta, Office of the Superintendent of Government Printing, 1881), a scholarly reference on India's woods, read in the Internet Archive's copy",
-  "byline": "J. S. Gamble",
+  "byline": "J. S. Gamble, Calcutta, Office of the Superintendent of Government Printing",
   "year": 1881,
   "apart": false
  },

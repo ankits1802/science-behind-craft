@@ -3,9 +3,10 @@ BP.figure('fig-red-lake', function (fig, kit) {
   var art = fig.querySelector('.rl-free');
   var keys = Array.prototype.slice.call(fig.querySelectorAll('button[data-model]'));
   var SAY = {
-    a: 'Model A: a six-member ring through the oxygens at positions 1 and 9.',
-    b: 'Model B: a five-member ring through the two hydroxyl oxygens at positions 1 and 2.',
-    both: 'Both rings: they share the oxygen at position 1 and differ in the second.'
+    none: 'Alizarin alone: no ring closed, and the hydrogen bond from the 1-OH to the 9-C=O drawn dotted.',
+    a: 'The six-member ring: aluminium on the oxygens at 1 and 9.',
+    b: 'The five-member ring: aluminium on the oxygens at 1 and 2.',
+    both: 'Both rings: they share the oxygen at 1 and differ in the second.'
   };
 
   function choose(key) {
