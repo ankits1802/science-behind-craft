@@ -91,6 +91,7 @@
 #fig-survey-money svg { max-width: 460px; margin-inline: auto; display: block; }
 #fig-survey-money svg.sm-wide { display: none; max-width: none; }
 @media (min-width: 1200px) { #fig-survey-money svg.sm-wide { display: block; } #fig-survey-money svg.sm-narrow { display: none; } }
+#fig-survey-money svg.sm-wide .lab, #fig-survey-money svg.sm-wide .ax, #fig-survey-money svg.sm-wide .kt { font-size: max(calc(var(--text-caption) * var(--k, 1)), min(calc(var(--text-label) * var(--k, 1)), calc(var(--text-label) * 1.02))); }
 #fig-survey-money .kt { font: 600 var(--text-caption)/1 var(--font-ui); fill: var(--ink-3); letter-spacing: 0.08em; text-transform: uppercase; font-size: calc(var(--text-caption) * var(--k, 1)); }
 #fig-survey-money .d { fill: var(--chart-series); stroke: var(--ink-1); stroke-width: 0.5; }
 #fig-survey-money .d.e, #fig-survey-money .m.e { fill: var(--chart-emph); }

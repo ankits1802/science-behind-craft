@@ -30,7 +30,11 @@
 #fig-dough-not-clay .dnc-why-h { font: 600 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-dough-not-clay .dnc-why-h b { font-weight: 600; }
 #fig-dough-not-clay .dnc-why-g { display: grid; gap: var(--space-3); margin-top: var(--space-2); }
-#fig-dough-not-clay .dnc-mech { display: block; width: 100%; max-width: 460px; }
+#fig-dough-not-clay .dnc-chain { display: block; width: 100%; max-width: 460px; min-width: 0; }
+#fig-dough-not-clay .dnc-mech { display: block; width: 100%; height: auto; }
+#fig-dough-not-clay .dnc-steps { list-style: none; margin: var(--space-2) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--space-2); font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-2); text-align: center; }
+#fig-dough-not-clay .dnc-steps li { min-width: 0; }
+#fig-dough-not-clay .dnc-steps b { font-weight: 600; color: var(--ink-1); }
 #fig-dough-not-clay .dnc-why-t { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); max-width: 62ch; }
 #fig-dough-not-clay .m-sw { stroke: var(--ink-2); stroke-width: 1; }
 #fig-dough-not-clay .m-raw { fill: var(--dye-cobalt-oxide-black); }
@@ -127,7 +131,8 @@
 <div class="dnc-why">
 <p class="dnc-why-h"><b>Why black turns blue</b></p>
 <div class="dnc-why-g">
-<svg class="dnc-mech" data-fit viewBox="0 0 328 104" role="img" aria-labelledby="fig-dough-not-clay-mt fig-dough-not-clay-md"><title id="fig-dough-not-clay-mt">From black cobalt oxide to blue cobalt ions in the glass</title><desc id="fig-dough-not-clay-md">Four steps from left to right. First, cobalt tetraoxide, a black solid, as painted. Second, in the fire, cobalt ions dissolved in the glassy matrix of the glaze. Third, one cobalt ion among four oxygens, tetrahedral Co2+, the efficient colouring form. Fourth, the deep blue that the oxide of cobalt becomes on firing.</desc>
+<div class="dnc-chain">
+<svg class="dnc-mech" viewBox="0 0 328 58" role="img" aria-labelledby="fig-dough-not-clay-mt fig-dough-not-clay-md"><title id="fig-dough-not-clay-mt">From black cobalt oxide to blue cobalt ions in the glass</title><desc id="fig-dough-not-clay-md">Four steps from left to right. First, cobalt tetraoxide, a black solid, as painted. Second, in the fire, cobalt ions dissolved in the glassy matrix of the glaze. Third, one cobalt ion among four oxygens, tetrahedral Co2+, the efficient colouring form. Fourth, the deep blue that the oxide of cobalt becomes on firing.</desc>
 <rect class="m-sw m-raw" x="21" y="10" width="40" height="40"/>
 <path class="m-arr" d="M67 30 H95" marker-end="url(#fig-dough-not-clay-head)"/>
 <rect class="m-glass" x="99" y="8" width="48" height="44" rx="2"/>
@@ -137,11 +142,9 @@
 <g transform="translate(205 31)"><path class="m-bond" d="M0 0 L0 -19 M0 0 L-18 9 M0 0 L18 9 M0 0 L6 4"/><circle class="m-o" cx="0" cy="-19" r="5.5"/><circle class="m-o" cx="-18" cy="9" r="5.5"/><circle class="m-o" cx="18" cy="9" r="5.5"/><circle class="m-o m-back" cx="6" cy="4" r="4.2"/><circle class="m-ion" r="7"/></g>
 <path class="m-arr" d="M231 30 H259" marker-end="url(#fig-dough-not-clay-head)"/>
 <rect class="m-sw m-blue" x="267" y="10" width="40" height="40"/>
-<text class="lab" text-anchor="middle"><tspan x="41" y="72">Cobalt oxide,</tspan><tspan x="41" y="87">a black solid</tspan></text>
-<text class="lab" text-anchor="middle"><tspan x="123" y="72">Co²⁺ ions in</tspan><tspan x="123" y="87">the glass</tspan></text>
-<text class="lab" text-anchor="middle"><tspan x="205" y="72">Co²⁺ among</tspan><tspan x="205" y="87">four oxygens</tspan></text>
-<text class="lab strong" text-anchor="middle"><tspan x="287" y="72">Deep blue</tspan></text>
 </svg>
+<ol class="dnc-steps" aria-hidden="true"><li>Cobalt oxide, a black solid</li><li>Co²⁺ ions in the glass</li><li>Co²⁺ among four oxygens</li><li><b>Deep blue</b></li></ol>
+</div>
 <p class="dnc-why-t"><span class="s" data-src="c50cbcd2">Most glaze colours come from metal ions dissolved in the glassy matrix, and in the Ilkhanid glazes one study examined, copper and cobalt were the principal ions.</span> <a class="kv-figref inline" href="#fig-cobalt-blue" data-fig-ref></a> draws the cobalt ion in the glass, and <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a> paints a tile in six oxides and fires it.</p>
 </div>
 </div>
