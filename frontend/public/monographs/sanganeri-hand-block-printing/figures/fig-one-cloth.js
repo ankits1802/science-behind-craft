@@ -5,15 +5,14 @@ BP.figure('fig-one-cloth', function (fig, kit) {
   var reset = fig.querySelector('[data-reset]');
   var rows = Array.prototype.slice.call(fig.querySelectorAll('.outcomes li'));
   var SAID = {
-    "harda": "Harda skipped: a lens on one flower shows the bare cotton holding fewer of the mordant’s ions.",
-    "thin": "Paste too thin: the outlines spread and the red flushes past them.",
+    "thin": "Paste too thin: the black lines spread and the red flushes past the cups.",
     "dhawai": "No dhawai in the red bath: patches and stains on the ground.",
     "tapai": "Tapai skipped: the ground stays off-white to yellow, and the print looks dull.",
     "pleats": "Pleats left closed: the border is patchy where the folds held air.",
     "dip": "One dip only: the blue stripe is a pale sky blue.",
     "alum": "Too long in the alum: the dabu over the blue stripe breaks and comes away."
   };
-  var NAME = {"harda":"Skipping the harda","thin":"The thin paste","dhawai":"Leaving out the dhawai","tapai":"Skipping the tapai","pleats":"The closed pleats","dip":"The single dip","alum":"The long alum dip"};
+  var NAME = {"thin":"The thin paste","dhawai":"Leaving out the dhawai","tapai":"Skipping the tapai","pleats":"The closed pleats","dip":"The single dip","alum":"The long alum dip"};
 
   function on() { return (cloth.getAttribute('data-on') || '').split(' ').filter(Boolean); }
 
