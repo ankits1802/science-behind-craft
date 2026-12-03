@@ -123,7 +123,8 @@
 #fig-chini .niche-list > li { display: grid; gap: var(--space-3); align-content: start; min-width: 0; padding: 52px var(--space-3) var(--space-3); border: 1px solid var(--rule-strong); border-start-start-radius: 50% 48px; border-start-end-radius: 50% 48px; background: var(--raised); }
 #fig-chini .niche-list { display: grid; gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; align-items: start; }
 @media (min-width: 640px) { #fig-chini .niche-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1024px) { #fig-chini .niche-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { #fig-chini .niche-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-chini .niche-list > li:nth-child(-n+3) .plate img { height: 260px; } }
+@media (min-width: 640px) { #fig-chini .niche-list { align-items: stretch; } }
 #fig-chini .nl-h { display: flex; align-items: center; gap: 10px; font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-chini .nl-h .no { display: inline-flex; flex: 0 0 24px; align-items: center; justify-content: center; width: 24px; height: 24px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; }
 #fig-chini .nl-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
@@ -165,6 +166,8 @@
 #history .bp-plates.two { grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 640px) { #history .bp-plates.two { grid-template-columns: minmax(0, 1.28fr) minmax(0, 0.667fr); } }
 #history .main > .plate { margin-top: var(--space-5); }
+#history .hy-lead .hy-plate .cap { font-size: var(--text-ui); line-height: 1.45; }
+@media (min-width: 1200px) { #history .hy-lead { display: grid; grid-template-columns: minmax(0, 1fr) 240px; column-gap: var(--space-6); align-items: start; } #history .hy-lead > p { grid-column: 1; } #history .hy-lead > .hy-plate { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; } }
 @media (min-width: 768px) { #history .bp-plates { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 #history .bp-plates .cap { font-size: var(--text-ui); line-height: 1.45; }
 #history .margin.keep .plate { max-width: 20rem; }
@@ -333,15 +336,15 @@
 </div>
 
 <div class="spread">
-<div class="main prose">
+<div class="main prose hy-lead">
 <p><span class="s" data-src="02e6c630">The CBSE manual says blue pottery travelled from the Mughal courts to Rajasthan in 1562 as Akbar’s gifts, including blue pottery made in Khurja, but that the art developed only under Sawai Ram Singh I.</span></p>
 <p class="hyp"><span class="hyp-tag">Hypothesis</span><span class="s" data-src="e7fcdbb7">The GI application says Man Singh I’s introduction of blue and white to Jaipur was possibly temporary.</span></p>
-</div>
-<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul>
-<figure class="plate" id="pic-bremner-multan-potters-1902">
+<figure class="plate hy-plate" id="pic-bremner-multan-potters-1902">
 <div class="ph"><img src="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg" srcset="/monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-500.jpg 500w, /monographs/blue-pottery-of-jaipur/img/bremner-multan-potters-1902-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="782" alt="A black-and-white photograph of turbaned men seated and standing at a workshop doorway, painted plates hung on the wall behind them and large jars and dishes round them." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Potters in Multan, Punjab, with hand-painted blue pottery, photographed by Fred Bremner about 1902.</p><p class="credit" data-credit="bremner-multan-potters-1902"></p></figcaption>
-</figure></aside>
+</figure>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -401,8 +404,8 @@
 <li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="sw-mark" cx="11" cy="6" r="4"/><path class="sw-tick" d="M11 0v12"/></svg>A year</li>
 <li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-band" x="1" y="2" width="20" height="8"/></svg>A century</li>
 <li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-mark" x="1" y="1" width="20" height="10"/></svg>A reign</li>
-<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-arrival-differ)"/></svg>Sources differ: the span between the answers</li>
-<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-arrival-none)"/></svg>No year in this source</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><defs><pattern id="fig-arrival-kdiffer" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V6"/></pattern></defs><rect width="22" height="12" fill="url(#fig-arrival-kdiffer)"/></svg>Sources differ: the span between the answers</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><defs><pattern id="fig-arrival-knone" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hatch-none" d="M0 6 L6 0 M0 0 L6 6"/></pattern></defs><rect width="22" height="12" fill="url(#fig-arrival-knone)"/></svg>No year in this source</li>
 <li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="sw-hyp" x="1" y="1" width="20" height="10"/></svg>Hypothesis</li>
 </ul>
 <p class="fig-cap">Where each answer happened is on the road: Man Singh I, leg 4; the 17th century, leg 7; Ram Singh II, legs 8 and 9; the School, legs 10 and 11 of <a class="kv-figref inline" href="#fig-road" data-fig-ref></a>.</p>

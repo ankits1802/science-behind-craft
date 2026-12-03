@@ -120,6 +120,12 @@
 #fig-back-to-ground .tagbox { fill: var(--raised); stroke: var(--rule-strong); stroke-width: 0.8; }
 #fig-back-to-ground .leach { fill: none; stroke: var(--ink-1); stroke-width: 1.2; stroke-dasharray: 3 3; }
 #fig-back-to-ground .head { fill: var(--ink-1); }
+#fig-back-to-ground .kiln { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; }
+#fig-back-to-ground .kiln-in { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 0.9; }
+#fig-back-to-ground .mouth { fill: var(--ink-2); }
+#fig-back-to-ground .flow { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-back-to-ground svg.bg-wide { display: none; }
+@media (min-width: 1200px) { #fig-back-to-ground svg.bg-wide { display: block; } #fig-back-to-ground svg.bg-narrow { display: none; } }
 
 #land .margin .plate .cap { font-size: var(--text-ui); }
 #land .m-caption { font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
@@ -301,26 +307,39 @@
 <div class="spread">
 <div class="main prose"><h3 class="t-h3" id="land-ground">Back to the ground</h3>
 <p><span class="s" data-src="9c0b0a89-2c22-457c-b8e9-0ed7b697ea58">Pieces that crack or whose colours do not emerge properly after firing are discarded, creating a lot of waste that is completely non-recyclable.</span></p>
-<figure class="kv-fig" id="fig-back-to-ground" data-facts="9c0b0a89-2c22-457c-b8e9-0ed7b697ea58 7505d92a-a5e1-4b3b-b0fd-3220f877a823" aria-labelledby="fig-back-to-ground-t">
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-back-to-ground" data-facts="9c0b0a89-2c22-457c-b8e9-0ed7b697ea58 7505d92a-a5e1-4b3b-b0fd-3220f877a823" aria-labelledby="fig-back-to-ground-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-back-to-ground-t">A pot that fails in the fire goes back to the ground, and rain carries its colours into the soil</h3>
 <p class="chart-dek"><span class="s" data-src="7505d92a-a5e1-4b3b-b0fd-3220f877a823">Disposed damaged pottery brings its toxic metallic-oxide colours into contact with the environment, and when water or rain leaches them they enter the soil and can be potentially hazardous.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 200" data-fit role="img" aria-labelledby="fig-back-to-ground-st fig-back-to-ground-sd"><title id="fig-back-to-ground-st">Discarded pieces, rain, and the soil under them</title><desc id="fig-back-to-ground-sd">A section through the ground. On the surface, a heap of discarded pieces: pots that cracked, or whose colours did not come out, painted in cobalt blue and copper turquoise. Rain falls on them, and arrows carry the metallic-oxide colours down from the heap into the soil below.</desc>
+<div class="fig-body"><svg class="bg-narrow" viewBox="0 0 328 200" data-fit role="img" aria-labelledby="fig-back-to-ground-st fig-back-to-ground-sd"><title id="fig-back-to-ground-st">Discarded pieces, rain, and the soil under them</title><desc id="fig-back-to-ground-sd">A section through the ground. On the surface, a heap of discarded pieces: pots that cracked, or whose colours did not come out, painted in cobalt blue and copper turquoise. Rain falls on them, and arrows carry the metallic-oxide colours down from the heap into the soil below.</desc>
 <path class="rain" d="M20 18l-5 18M42 24l-5 18M64 30l-5 18M86 18l-5 18M108 24l-5 18M130 30l-5 18M152 18l-5 18M174 24l-5 18M196 30l-5 18M218 18l-5 18M240 24l-5 18M262 30l-5 18M284 18l-5 18M306 24l-5 18"/><text class="lab minor" x="322" y="14" text-anchor="end">water or rain</text>
 <rect class="soil" x="2" y="104" width="324" height="94"/><path class="strata" d="M6 120H322M6 134H322M6 148H322M6 162H322M6 176H322"/><path class="surf" d="M2 104H326"/>
 <path class="body" d="M90 102L100 80L120 76L124 102Z"/><path class="cob" d="M102 85L118 81"/><path class="body" d="M126 102L132 86L152 82L154 96L148 102Z"/><path class="tq" d="M134 91L150 87"/><path class="body" d="M150 102L164 74L186 80L190 102Z"/><path class="cob" d="M166 79L184 85"/><path class="body" d="M192 102L196 90L212 88L214 102Z"/><path class="tq" d="M198 95L210 93"/><path class="body" d="M112 84L124 70L140 76L132 88Z"/><path class="cob" d="M126 75L138 81"/><path class="body" d="M170 80L180 70L194 76L188 86Z"/><path class="tq" d="M182 75L192 81"/>
 <text class="lab" x="10" y="60">cracked, or the colours</text><text class="lab" x="10" y="74">did not come out:</text><text class="lab" x="10" y="88">discarded</text>
 <path class="leach" d="M130 112v40M160 112v52M190 112v34"/><path class="head" d="M126 148l4 7l4 -7zM156 160l4 7l4 -7zM186 142l4 7l4 -7z"/>
 <rect class="tagbox" x="214" y="120" width="112" height="52"/><text class="lab" x="222" y="136">the oxides,</text><text class="lab" x="222" y="150">leached, enter</text><text class="lab" x="222" y="164">the soil</text>
+</svg><svg class="bg-wide" viewBox="0 0 1000 250" data-fit role="img" aria-labelledby="fig-back-to-ground-wt fig-back-to-ground-wd"><title id="fig-back-to-ground-wt">From the kiln to the heap, and from the heap into the soil</title><desc id="fig-back-to-ground-wd">A section through the ground, read from left to right. The kiln, with pieces inside it. An arrow carries the pieces that cracked, or whose colours did not come out, to a heap of discarded pieces painted in cobalt blue and copper turquoise: waste that is completely non-recyclable. Rain falls on the heap, and arrows carry the metallic-oxide colours down from it into the soil, where they can be potentially hazardous.</desc>
+<path class="rain" d="M372 14l-6 20M396 22l-6 20M420 30l-6 20M444 14l-6 20M468 22l-6 20M492 30l-6 20M516 14l-6 20M540 22l-6 20M564 30l-6 20M588 14l-6 20"/><text class="lab minor" x="604" y="30">water or rain</text>
+<rect class="soil" x="2" y="150" width="996" height="98"/><path class="strata" d="M6 168H994M6 186H994M6 204H994M6 222H994M6 240H994"/><path class="surf" d="M2 150H998"/>
+<path class="kiln" d="M52 120C52 52 208 52 208 120Z"/><path class="kiln-in" d="M72 120C72 78 188 78 188 120Z"/><path class="body" d="M90 120L93 108L103 106L106 120Z"/><path class="body" d="M116 120L119 100L141 100L144 120Z"/><path class="body" d="M154 120L157 108L167 106L170 120Z"/><rect class="kiln" x="40" y="120" width="180" height="30"/><path class="mouth" d="M116 150V138C116 130 144 130 144 138V150Z"/><text class="lab minor" x="130" y="50" text-anchor="middle">the kiln</text>
+<text class="lab" x="232" y="88">cracked, or the colours</text><text class="lab" x="232" y="102">did not come out</text><path class="flow" d="M228 132H338"/><path class="head" d="M336 127l9 5l-9 5z"/>
+<path class="body" d="M358 148L376 108.4L412 101.2L419.2 148Z"/><path class="cob" d="M379.6 117.4L408.4 110.2"/><path class="body" d="M422.8 148L433.6 119.2L469.6 112L473.2 137.2L462.4 148Z"/><path class="tq" d="M437.2 128.2L466 121"/><path class="body" d="M466 148L491.2 97.6L530.8 108.4L538 148Z"/><path class="cob" d="M494.8 106.6L527.2 117.4"/><path class="body" d="M541.6 148L548.8 126.4L577.6 122.8L581.2 148Z"/><path class="tq" d="M552.4 135.4L574 131.8"/><path class="body" d="M397.6 115.6L419.2 90.4L448 101.2L433.6 122.8Z"/><path class="cob" d="M422.8 99.4L444.4 110.2"/><path class="body" d="M502 108.4L520 90.4L545.2 101.2L534.4 119.2Z"/><path class="tq" d="M523.6 99.4L541.6 110.2"/>
+<text class="lab" x="600" y="118">discarded, as waste that is</text><text class="lab" x="600" y="132">completely non-recyclable</text>
+<path class="leach" d="M420 158v44M470 158v58M520 158v38"/><path class="head" d="M416 198l4 7l4 -7zM466 212l4 7l4 -7zM516 192l4 7l4 -7z"/>
+<rect class="tagbox" x="560" y="172" width="292" height="62"/><text class="lab" x="572" y="190">the metallic-oxide colours, leached,</text><text class="lab" x="572" y="205">enter the soil and can be</text><text class="lab" x="572" y="220">potentially hazardous</text>
 </svg></div>
 <div class="fig-foot">
 <ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="body" d="M2 11L6 2L16 1L19 11Z"/><path class="cob" d="M7 5L14 4"/></svg>A discarded piece: quartz body, cobalt and copper colours</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="leach" d="M11 0V12"/></svg>The colours, leached into the soil</li></ul>
 <p class="src-line" data-src-line></p>
 </div>
-</figure></div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</figure>
 </div>
 
 </div>
