@@ -76,6 +76,24 @@ Answer every defect in your chapters, and write how each was fixed, by number, i
 - **A picture shows what its caption and its chapter claim** (D1, D6, D12, D49).
 - **Pictures.** You may fetch new open-licence pictures into `img/` and add their entries to `img/credits.json` in the existing format. The lead merges credits.json.
 
+## Rules from Sanganeri's review round 2 (2026-12-03)
+
+Round 2's defects are in `review-round2.md` beside this file, D1 to D49, from render 47093342105 of commit 2dc9cdf1. Sixteen of seventeen chapters passed; what is left is mostly finish. Answer every defect in your chapters, by number, in your notes. Round 1's rules still hold.
+
+- **The traced buti, never a stock flower (D6, D15, D35).**
+  - Every drawn motif is the buti traced from V&A 4497(IS): copy its paths from Fig. 23's drawing in `chapters/05-chemistry.html` (`#fig-chem-one-bath`, `svg.ob-main`). Draw its stem and leaves in syahi and its flowers in begar, as there, or Watt's spray where a figure is about Watt.
+  - Never a generic five- or six-petal daisy or a heart.
+  - Draw at true size only where a cited fact gives the size; otherwise say "not to scale".
+- **A fact told once, across the whole page.** Before you keep a sentence, search the stitched `index.html` for the same fact in another chapter. Round 2 lists the repeats by number: D2, D3, D12, D18, D30, D32, D33, D37, D45.
+- **The web carries no fact the GI or a paper states (D47).** In your chapters, re-cite any sentence resting on these sources to the GI application, the GI journal or a journal paper that states the same:
+  - Jain and Hada's magazine article;
+  - Gaatha;
+  - India Water Portal.
+
+  Search the held facts first (`get_page` brief); propose only if none holds it. Cut sentences resting only on the clothing brand's blog or the practitioner's site.
+- **Phone layouts (D22, D39, D42).** At 360 px, a two-column row of label and text becomes the label above the text at full width. A wide table becomes one card per row.
+- **No blank column, labels of 12 px or more, readable in dark mode** (D10, D11, D13, D16, D17, D21, D26, D28, D44).
+
 ## Fix lanes
 
 - Each fix lane works on `craft-lane/sng-fix-<lane>` from `deploy/craft/Sanganeri-Hand-Block-Printing`, touching only its own chapters' files and their figure scripts, plus `img/`.
