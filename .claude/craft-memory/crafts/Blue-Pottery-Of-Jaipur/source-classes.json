@@ -109,7 +109,8 @@
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://www.mdpi.com/2075-163X/12/2/158": {
     "kind": "journal article",
@@ -313,14 +314,16 @@
     "group": "Museums and references",
     "reason": "Wikipedia article, continuously revised",
     "year": null,
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://web.archive.org/web/20260515081852/https://cameo.mfa.org/wiki/Manganese_dioxide": {
     "kind": "reference work",
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://en.wikipedia.org/wiki/Chromium(III)_oxide": {
     "kind": "encyclopedia article",
@@ -329,28 +332,32 @@
     "reason": "Wikipedia article, continuously revised",
     "byline": "Wikipedia contributors",
     "year": null,
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://web.archive.org/web/20260120064603/https://cameo.mfa.org/wiki/Iron_oxide_red": {
     "kind": "reference work",
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://web.archive.org/web/20260509141700/https://cameo.mfa.org/wiki/Cadmium_yellow": {
     "kind": "reference work",
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://web.archive.org/web/20260309153413/https://cameo.mfa.org/wiki/Vermilion": {
     "kind": "reference work",
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://web.archive.org/web/20260416055622/https://cameo.mfa.org/wiki/Zinc_oxide": {
     "kind": "reference work",
@@ -371,7 +378,8 @@
     "grade": "B",
     "group": "Museums and references",
     "reason": "CAMEO materials database, Museum of Fine Arts, Boston (archived copy)",
-    "apart": false
+    "apart": false,
+    "hide": true
   },
   "https://techindiacsir.anusandhan.net/online/pottery-and-low-cost-earthen-wares-T-1279-tech.htm": {
     "kind": "government record",
@@ -840,6 +848,78 @@
     "grade": "A",
     "group": "Scholarship",
     "reason": "Polymers 17(23), 3163, 2025, a peer-reviewed MDPI journal",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp132.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR toxicological profile for copper, US Department of Health and Human Services, 2024",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp151-c4.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR toxicological profile for manganese, chapter 4, US Department of Health and Human Services, 2012",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp7-c4.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR toxicological profile for chromium, chapter 4, US Department of Health and Human Services, 2012",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp5-c4.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR draft toxicological profile for cadmium, chapter 4, US Department of Health and Human Services",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp46-c4.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR toxicological profile for mercury, chapter 4, US Department of Health and Human Services, 2024",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxprofiles/tp13-c4.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR toxicological profile for lead, chapter 4, US Department of Health and Human Services, 2020",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
+    "apart": false
+  },
+  "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1002": {
+    "kind": "intergovernmental record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "International Chemical Safety Card 1002, lead tetroxide, ILO and WHO, October 2001",
+    "byline": "International Labour Organization and World Health Organization",
+    "apart": false
+  },
+  "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1577": {
+    "kind": "intergovernmental record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "International Chemical Safety Card 1577, ferric oxide, ILO and WHO, October 2004",
+    "byline": "International Labour Organization and World Health Organization",
+    "apart": false
+  },
+  "https://www.atsdr.cdc.gov/toxfaqs/tfacts46.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "ATSDR ToxFAQs for mercury, US Department of Health and Human Services, October 2024",
+    "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
     "apart": false
   }
 }

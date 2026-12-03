@@ -1890,6 +1890,75 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": "cropped"
+    },
+    "met-squinch-tile-447256": {
+      "files": [
+        "met-squinch-tile-447256-240.jpg",
+        "met-squinch-tile-447256-480.jpg"
+      ],
+      "shows": "Tile from a squinch, stonepaste, carved and glazed, Samarqand, present-day Uzbekistan, second half of the 14th century, the Met 447256",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://www.metmuseum.org/art/collection/search/447256",
+      "via": "The Met Open Access",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "va-martaban-jar-is2-1964": {
+      "files": [
+        "va-martaban-jar-is2-1964-240.jpg",
+        "va-martaban-jar-is2-1964-480.jpg"
+      ],
+      "shows": "Jar and cover, a pickle jar or martaban painted with a tiger hunt, fritware with underglaze decoration, Jaipur, about 1880, V&A IS.2-1964",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O79142",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "flower-vase-blue-ground": {
+      "files": [
+        "flower-vase-blue-ground-240.jpg",
+        "flower-vase-blue-ground-480.jpg"
+      ],
+      "shows": "The typical blue pottery flower vase, painted with flowers and leaves on a cobalt ground, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "serving-tray-elephant": {
+      "files": [
+        "serving-tray-elephant-240.jpg",
+        "serving-tray-elephant-480.jpg"
+      ],
+      "shows": "A small oval serving tray painted with a caparisoned elephant on a lilac ground, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/products",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "tile-floral-turquoise": {
+      "files": [
+        "tile-floral-turquoise-240.jpg"
+      ],
+      "shows": "A square blue pottery tile painted with flowers in a white cartouche on a turquoise ground, from D'source's documentation \"Blue Pottery - Jaipur\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/blue-pottery-jaipur/products",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
     }
   }
 }
