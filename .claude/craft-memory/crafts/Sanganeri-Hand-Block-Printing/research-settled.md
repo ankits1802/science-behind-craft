@@ -221,3 +221,105 @@ Every research proposal of 2026-12-03, read from the queue after it drained: 210
 | sng-process-064 | QUOTES | 1869 in the statement appears in none of its quotes |
 | sng-process-065 | QUOTES | 2023 in the statement appears in none of its quotes |
 | sng-repairs-001 | QUOTES | quote 1 from https://pmc.ncbi.nlm.nih.gov/articles/PMC8314846/ is not in the page as fetched |
+
+## Re-sent by the settle pass
+
+The settle pass of 2026-12-03 took the 70 proposals refused by the QUOTES gate (no key ended in `b` or `c`; none had a published `<key>b`). It re-sent 62 under `<key>b`, each once, and left 8 alone because the people lane had already re-sent them under new keys. Outcomes: 50 published, 12 refused. None was refused by QUOTES. The 12 are 11 NOVELTY and 1 DUPLICATE (041b, already held as `57c6456c`), and none is to be re-sent. Sent 07:46-07:49 UTC, all done by 08:07.
+
+How the gate reads numbers (from `backend/app/research/quotes.py` and `stated_figures.py`), for later lanes:
+
+- A number is matched as a whole token: `12.04.2023` is one number, so "2023" or "12 April" in a statement is unsupported by it. `April 12, 2023` or `558/2022` give separate tokens.
+- `G5` in a statement is read as a formula and must appear as `G5` in a quote; the paper's `G 5` does not match it.
+- A source's own publication year passes without a quote only when the gate knows the source's date. It did not for the archive.org texts, the V&A pages, the NGT PDF or the UvA copy.
+
+The fixes:
+
+- **NGT action taken report (24 facts):** added the order's signature line, "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022" (lines 735-737). Days that sit only inside dotted dates were dropped, keeping the month (022, 068), or the year was carried by a second quote (034: "Case No. 554/2021"). 064 gives months for the three earlier orders.
+- **Indian Kanoon, Vijay Singh Punia (073):** "20.9.95" is one token, so the day was dropped: "In September 1995".
+- **Husain 2013 (6 facts):** the source labels G1-G11 were replaced by what they mean ("the first four sources", "two groundwater sources", "eleven").
+- **O'Neill 1869 (8 facts):** added "Entered according to Act of Congress, in the year 1869, by" (paragraph 31).
+- **Crookes (8 facts):** the archive.org text holds no "1874" at all, so the year was dropped from the statements. The quotes under 20 characters were joined to their neighbours (031, 044, 047), each checked with `read_source`. 031 adds the section heading "White Bieaching Linen Yarn".
+- **Groeneveld et al. 2023 (7 facts):** added "Dyes and Pigments 210 (2023) 110999". 018's quote crossed a page break with a page number inside it, so it was split into two quotes.
+- **Zhuang et al. 2020 (3) and Tran et al. 2025 (1):** added the HAL cover line with the journal and year.
+- **Sugar Tech 2021 (repairs-001):** PMC answers a browser check, so it was re-sent on the Wayback copy, which `read_source` dates 2021-07-27.
+- **GI Journal No. 30 (041, 045, 067):** re-sent unchanged. The refusal was a fetch time-out, and all seven quotes passed `read_source` on 2026-12-03.
+
+Every re-sent fact passed the gate's own `unsupported_figures` before it was sent. Every new or changed quote passed `read_source`.
+
+| Key | Outcome | Fact id or reason | Fix |
+|---|---|---|---|
+| sng-people-041b | REFUSED | DUPLICATE: fact 57c6456c-4df3-4b0a-bb0d-73ab767dcd96 already says the same: Both state that application 147 was advertised as accepted under section 13(1) for classes 24 and 25, so the candidate adds no new information. | re-sent unchanged (source timed out) |
+| sng-people-045b | PUBLISHED | 9859a8c0-67f1-4a18-884e-088eb506622a | re-sent unchanged (source timed out) |
+| sng-people-067b | PUBLISHED | 70d2fd41-878b-474a-b2b2-a20773daf696 | re-sent unchanged (source timed out) |
+| sng-place-010b | PUBLISHED | a1d2e003-d583-4b4d-8460-0eb9f7913e7f | statement reworded |
+| sng-place-011b | PUBLISHED | f3b231e1-74d8-4122-b928-d6993377d1a2 | statement reworded |
+| sng-place-013b | PUBLISHED | 9ad4a10d-a65b-4913-992d-1d83c11cff36 | statement reworded |
+| sng-place-014b | PUBLISHED | 31fd2a3d-043d-41dc-a9ea-9e2470cf6285 | statement reworded |
+| sng-place-021b | PUBLISHED | f0c736ba-b9db-4417-8251-1f5bc9efd050 | April 12, 2023 quote added |
+| sng-place-022b | PUBLISHED | 0257b7a2-4d68-4599-8e94-c367d14a6eaf | statement reworded; April 12, 2023 quote added |
+| sng-place-023b | PUBLISHED | c10ab71c-3052-4e55-8437-dc283f65488c | April 12, 2023 quote added |
+| sng-place-024b | PUBLISHED | 0d60ef4e-c88a-492b-aa35-ba1ed1631e1e | April 12, 2023 quote added |
+| sng-place-025b | PUBLISHED | 9db3a95a-2de0-4e83-a5e9-b3ebd5d67ae7 | April 12, 2023 quote added |
+| sng-place-026b | PUBLISHED | bb8b6c8b-726b-415b-bed1-2104b9e016b2 | April 12, 2023 quote added |
+| sng-place-027b | PUBLISHED | 90e0fa3b-1b1a-43d2-9a9a-c68734d010b4 | April 12, 2023 quote added |
+| sng-place-028b | PUBLISHED | 0902e3cf-c871-43d5-87b2-55064540e644 | April 12, 2023 quote added |
+| sng-place-029b | PUBLISHED | c9535104-326c-41fa-bc0f-19304e44ac6a | April 12, 2023 quote added |
+| sng-place-030b | PUBLISHED | 53d4b07e-6b26-4734-a0b0-f42b2fa38ecd | April 12, 2023 quote added |
+| sng-place-031b | PUBLISHED | 4bd6ef14-d667-489a-a2eb-fd2322108bc7 | April 12, 2023 quote added |
+| sng-place-034b | PUBLISHED | 5c3dbbf3-f5c9-4fed-9119-3056afeb500c | statement reworded; 2021 quote added |
+| sng-place-035b | PUBLISHED | b73c0f09-bdf4-44f7-b1d8-c8a209917ba0 | April 12, 2023 quote added |
+| sng-place-056b | PUBLISHED | ccc216f0-c880-44cb-b3ac-223063b36f90 | April 12, 2023 quote added |
+| sng-place-057b | PUBLISHED | 5c50c1c8-09dc-4f68-93be-d162fedff59a | April 12, 2023 quote added |
+| sng-place-058b | PUBLISHED | 7e94f860-b180-4a51-9b00-b4b97a126d67 | April 12, 2023 quote added |
+| sng-place-059b | PUBLISHED | 460b508e-d245-4e14-92a0-540e4733987b | April 12, 2023 quote added |
+| sng-place-060b | REFUSED | NOVELTY: it is too general to teach a reader anything about this craft. The candidate's general claim of toxic, carcinogenic effluent harming health, water, soil and agriculture is already stated by the held facts on Sanganer toxic wastewater, unevaluated dye exposure, and mutagenic effluent contami | April 12, 2023 quote added |
+| sng-place-063b | REFUSED | NOVELTY: The held facts already state that Sanganer textile wastewater reaches canals and drains and is used for irrigation, and that the CETP receives far less than its capacity; the only new element, the pump sets drawing the wastewater, is not an explicit detail of any held fact but is a minor el | April 12, 2023 quote added |
+| sng-place-064b | PUBLISHED | 93f0cd2f-9f12-463c-83ed-3a1fec2e0704 | statement reworded |
+| sng-place-065b | PUBLISHED | 0c999667-f1cd-4551-bb1a-f9316c162af4 | April 12, 2023 quote added |
+| sng-place-067b | PUBLISHED | b18a9ba8-75d3-4a07-9f6c-8d566ca069eb | April 12, 2023 quote added |
+| sng-place-068b | PUBLISHED | 4caf170d-0d79-43b8-a8dd-31de74dfb76a | statement reworded; April 12, 2023 quote added |
+| sng-place-069b | PUBLISHED | 7cfefa4b-09c6-41e3-a546-ca198598b529 | April 12, 2023 quote added |
+| sng-place-073b | PUBLISHED | b6a2b9d1-11d1-4e82-a9a8-53bc3511a5a0 | statement reworded |
+| sng-place-078b | PUBLISHED | c326674c-32ae-4841-b5e5-75f1e3659b54 | statement reworded |
+| sng-place-079b | PUBLISHED | eabbc318-f351-4618-84c6-8a85ed6c98cd | statement reworded |
+| sng-process-001b | PUBLISHED | fdb49bc4-5298-4cec-9362-5b2d900c2fb7 | 1869 quote added |
+| sng-process-002b | PUBLISHED | a75e3c74-6061-478e-b339-972e87e6b3d4 | 1869 quote added |
+| sng-process-003b | PUBLISHED | 7b3ffb9d-3407-4209-a975-0d6e0b374f74 | 1869 quote added |
+| sng-process-004b | REFUSED | NOVELTY: Crookes's statement that madder dyes give only a feeble colour unmordanted and fast brilliant hues with mordants is already stated by the held fact that madder requires an absolutely necessary mordant to fix. | statement reworded |
+| sng-process-005b | PUBLISHED | b4b6d002-783e-4112-97f3-aed2435ff80e | statement reworded |
+| sng-process-006b | PUBLISHED | e89b49e9-ae2c-4512-8250-3838c13eb696 | statement reworded |
+| sng-process-008b | PUBLISHED | bc4128ac-9502-4b07-8af7-e6d3218f5fbc | statement reworded |
+| sng-process-012b | REFUSED | NOVELTY: The proposed mechanism of fibrous dung residue absorbing excess mordant to keep it off white areas is already stated in substance by the held Crookes and O'Neill facts on precipitating oxide and keeping it off the white parts. | 1869 quote added |
+| sng-process-013b | REFUSED | NOVELTY: The held facts already attribute to O'Neill in 1869 the deoxidizing effect of cow dung decoction, and Crookes describes dung's chemistry and its role in precipitating mordant oxides, so nothing new is added. | 1869 quote added |
+| sng-process-014b | PUBLISHED | 7d3d64c4-58a8-4aa8-979f-4dc5f30fd3e2 | 2023 quote added |
+| sng-process-015b | PUBLISHED | cf4f4eef-7c46-4c1a-893b-73cf7ee7fe11 | 2025 quote added |
+| sng-process-017b | REFUSED | NOVELTY: it is too general to teach a reader anything about this craft. The held facts cover photodegradation of dyes by light but say nothing about humidity, the 2023 review, or dye diffusion, and the general physics point does not teach a reader anything specific about this craft's materials or pr | 2023 quote added |
+| sng-process-018b | PUBLISHED | 377bf212-1bc7-4077-9823-136d08b6111c | quotes replaced |
+| sng-process-019b | PUBLISHED | 4295c665-7604-4174-bdd2-3823bcbeec16 | 2023 quote added |
+| sng-process-020b | REFUSED | NOVELTY: it is too general to teach a reader anything about this craft. The candidate's general claims about dye-fibre-mordant complex stability and mordant influence on lightfastness are already stated by the held facts on mordants, complexation and fastness, and it teaches nothing specific to a cr | 2023 quote added |
+| sng-process-021b | PUBLISHED | b1740538-e69f-4f25-9fa1-f5750eba6d4a | 2023 quote added |
+| sng-process-023b | PUBLISHED | 9b5a01c0-0403-472d-bc05-28b0c9d77019 | 2020 quote added |
+| sng-process-024b | PUBLISHED | 4df94999-4c6c-4eaf-97ee-35481bb2e7b2 | 2020 quote added |
+| sng-process-025b | REFUSED | NOVELTY: The candidate only says the alizarin lake's structure and chemistry were disputed in 2020, which the held facts already convey with the specific competing binding models and the 2020 study details. | 2020 quote added |
+| sng-process-031b | PUBLISHED | f4355076-255f-4cf3-9745-71d4dea70ab9 | statement reworded; quotes replaced |
+| sng-process-041b | PUBLISHED | 450dddd1-bda5-4984-8bd0-cb86e7e65e04 | statement reworded |
+| sng-process-044b | REFUSED | NOVELTY: Crookes's and O'Neill's held facts already state that madder dyeing soils the white portions and that bleaching is needed to clear them, so the candidate adds nothing new. | quotes replaced |
+| sng-process-047b | PUBLISHED | 59e94e90-34c1-456d-b5ae-49eb3c877f48 | quotes replaced |
+| sng-process-061b | PUBLISHED | 2e1f9663-6c8e-47eb-94a0-b9ade3295dcd | 1869 quote added |
+| sng-process-062b | PUBLISHED | ba957888-a580-4ad5-96ce-6a98e6f366c8 | 1869 quote added |
+| sng-process-064b | REFUSED | NOVELTY: The candidate's claim that cow dung was used for clearing garancine-dyed goods, with O'Neill's 1869 caution against it, is already stated by the held facts on cow-dung clearing, O'Neill's 1869 account, and the madder-dyeing context. | 1869 quote added |
+| sng-process-065b | REFUSED | NOVELTY: it is too general to teach a reader anything about this craft. The candidate's details (cellulose less photolabile, a 2023 review) are not stated by any held fact, and it is a general materials-science claim rather than something specific to Indian craft practice, so it is judged not to add | 2023 quote added |
+| sng-repairs-001b | PUBLISHED | b07d0358-fb95-4db2-9191-ed72770e423f | read from the Wayback copy |
+
+Not re-sent (already fixed under another key by the people lane):
+
+| Key | Why | Fact id of the fix, or its gate |
+|---|---|---|
+| sng-people-008 | fix sent as sng-people-057, refused by NOVELTY | NOVELTY |
+| sng-people-009 | fixed as sng-people-058 | 353b767a-8de6-40aa-8059-96b083ae5ace |
+| sng-people-014 | fixed as sng-people-059 | 879b52e8-24be-472f-9bb7-b9d94ca2f410 |
+| sng-people-015 | fixed as sng-people-060 | e5f0350f-e60f-4a02-9cbd-b93367da10ad |
+| sng-people-019 | fixed as sng-people-061 | 6d0ea953-e307-40bf-b468-52878b377738 |
+| sng-people-023 | fixed as sng-people-062 | af7d875c-9451-4df0-8063-a97a6285a6db |
+| sng-people-032 | fixed as sng-people-063 | c5af8946-5b13-4b5e-8b16-2a1e86d56293 |
+| sng-people-035 | fixed as sng-people-064 | d767cfbb-a01c-448e-b1f0-186848b8d127 |
