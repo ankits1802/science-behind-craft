@@ -12,6 +12,7 @@ Date: 2026-11-16. Status: accepted.
 | The fetcher's process runs as a user of its own that sees no other user's processes | [decision 0173](0173-a-release-that-keeps-serving-and-its-way-back.md) |
 | A robots.txt rule is matched without a regular expression, and the size cap holds on an inflated body | [decision 0185](0185-a-code-bound-to-its-approver-robots-rules-without-backtracking-and-a-cap-on-inflated-bodies.md) |
 | A lone surrogate reads as U+FFFD, and a table row holding a list is read line by line | [decision 0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
+| A page request ends its `Accept` with `*/*;q=0.1`, so a server that negotiates its answer still hands over an open file (amends item 7) | [decision 0269](0269-the-reader-asks-for-any-type-last-so-a-repository-that-negotiates-its-answer-hands-over-an-open-file.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

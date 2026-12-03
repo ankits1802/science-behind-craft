@@ -16,7 +16,7 @@ from .transport import Hop, PinnedHttp, PinnedSession, remote_failure
 
 __all__ = ["ACCEPT", "SandboxFetcher"]
 
-ACCEPT = "text/html,application/xhtml+xml,application/pdf;q=0.9,text/plain;q=0.8"
+ACCEPT = "text/html,application/xhtml+xml,application/pdf;q=0.9,text/plain;q=0.8,*/*;q=0.1"
 
 
 @dataclass
