@@ -1,0 +1,192 @@
+<section class="kv-ch" id="kin" data-label="Kin crafts" data-rail="Kin" aria-labelledby="kin-h">
+<style>
+#kin .fig-body svg { display: block; margin-inline: auto; max-width: 460px; }
+#kin .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#kin .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#kin .kn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#kin .kn-grid > * { min-width: 0; }
+#kin .kn-k { margin: 0 0 var(--space-3); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kn-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kn-list > li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
+#kin .kn-who { display: block; margin-bottom: 2px; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kn-who a, #kin .sh-c a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#kin .kn-who a:hover, #kin .sh-c a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#fig-kin-ladder .kl-ax, #fig-kin-ladder .kl-tk { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-kin-ladder .kl-knife { stroke: var(--chart-reference); stroke-width: 1.4; stroke-dasharray: 3 4; }
+#fig-kin-ladder .kl-band { fill: var(--chart-series); }
+#fig-kin-ladder .kl-pt { fill: var(--chart-series); stroke: var(--ink-1); stroke-width: 1; }
+#fig-kin-ladder .kl-order { display: grid; gap: var(--space-4); margin: var(--space-5) 0 0; padding: 0; list-style: none; }
+#fig-kin-ladder .kl-row { display: grid; gap: 6px; min-width: 0; }
+#fig-kin-ladder .kl-steps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 4px; margin: 0; padding: 0; list-style: none; }
+#fig-kin-ladder .kl-steps li { display: inline-flex; align-items: center; gap: 4px; font: 400 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-kin-ladder .kl-steps li + li::before { content: "<" / ""; padding-inline-end: 4px; color: var(--ink-3); }
+#fig-kin-ladder .kl-chip { display: inline-block; padding: 4px 8px; border: 1px solid var(--rule-strong); border-radius: var(--radius-control); background: var(--raised); }
+#fig-kin-ladder .kl-chip i { color: var(--ink-2); }
+#fig-kin-ladder .kl-name { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-kin-ladder .kl-note { font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-kin-shared .th { fill: none; stroke: var(--chart-series); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-kin-shared .th.emph { stroke: var(--chart-emph); stroke-width: 2.6px; }
+#fig-kin-shared .nd { fill: var(--chart-series); }
+#fig-kin-shared .nd.emph { fill: var(--chart-emph); }
+#fig-kin-shared .sh-list { margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+#fig-kin-shared .sh-m { break-inside: avoid; padding-block: var(--space-3) var(--space-5); border-top: 1px solid var(--ink-1); }
+#fig-kin-shared .sh-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-kin-shared .sh-here { margin-top: 4px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-kin-shared .sh-here a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#fig-kin-shared .sh-kin { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+#fig-kin-shared .sh-c { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-kin-shared .sh-r { font-weight: 400; color: var(--ink-2); }
+#fig-kin-shared .sh-s { margin-top: 2px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+@media (min-width: 1024px) {
+  #kin .kn-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+  #fig-kin-shared .sh-list { columns: 2; column-gap: var(--space-7); }
+}
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="kin-h">The same stones on other benches: agate at Khambhat, soapstone at Varanasi, marble from Konark to Mysuru, and silver hammered into Bidar’s grooves</h2>
+<p class="t-lede"><span class="s" data-src="b0334789">Crosthwaite judged that the best soapstone carving came from Agra, the soft and tenacious stone lending itself readily to the chisel.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-kin-ladder" data-facts="9ad91338 4c8dcb82 cd623aba 50c964d2 a3d4627c e1c999b2 0e52b18e 17301c64" aria-labelledby="fig-kin-ladder-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-ladder-t">Hard and soft on five kin pages: Cambay’s agate at 6.5 to 7, above a knife; Varanasi’s soapstone at 2.5, below it; and three carving towns’ stones, in order only</h3>
+<p class="chart-dek"><span class="s" data-src="9ad91338">The GI specification for the Agates of Cambay gives agate a specific gravity of 2.57-2.64, a refractive index of 1.53-1.55 and a hardness of 6.5 to 7.</span> Agra’s own flower stones, its marble and its tools stand on the same scale in <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a>.</p>
+</figcaption>
+<div class="fig-body"><div class="kn-grid">
+<div>
+<svg class="kl-svg" viewBox="0 0 328 214" data-fit role="img" aria-labelledby="fig-kin-ladder-st fig-kin-ladder-sd"><title id="fig-kin-ladder-st">The kin pages’ stated hardnesses on Mohs’ scale</title><desc id="fig-kin-ladder-sd">Mohs’ scale from 1 to 10, with a dashed line at 5.5 for a knife blade. Agates of Cambay: agate, a band from 6.5 to 7, above the knife. Varanasi Soft Stone Jali Work: talc at 1 and common soapstone at 2.5, below it; Varanasi’s GI says a rock a knife blade cannot scratch is not soapstone.</desc>
+<text class="lab k" x="14" y="16">MOHS’ SCALE, FROM THE KIN PAGES</text>
+<line class="kl-knife" x1="164" y1="44" x2="164" y2="200"/>
+<text class="lab" x="164" y="38" text-anchor="middle">knife blade, 5.5</text>
+<line class="kl-ax" x1="24" y1="64" x2="304" y2="64"/>
+<line class="kl-tk" x1="24" y1="58" x2="24" y2="64"/><text class="ax" x="24" y="78" text-anchor="middle">1</text><line class="kl-tk" x1="55.1" y1="58" x2="55.1" y2="64"/><text class="ax" x="55.1" y="78" text-anchor="middle">2</text><line class="kl-tk" x1="86.2" y1="58" x2="86.2" y2="64"/><text class="ax" x="86.2" y="78" text-anchor="middle">3</text><line class="kl-tk" x1="117.3" y1="58" x2="117.3" y2="64"/><text class="ax" x="117.3" y="78" text-anchor="middle">4</text><line class="kl-tk" x1="148.4" y1="58" x2="148.4" y2="64"/><text class="ax" x="148.4" y="78" text-anchor="middle">5</text><line class="kl-tk" x1="179.6" y1="58" x2="179.6" y2="64"/><text class="ax" x="179.6" y="78" text-anchor="middle">6</text><line class="kl-tk" x1="210.7" y1="58" x2="210.7" y2="64"/><text class="ax" x="210.7" y="78" text-anchor="middle">7</text><line class="kl-tk" x1="241.8" y1="58" x2="241.8" y2="64"/><text class="ax" x="241.8" y="78" text-anchor="middle">8</text><line class="kl-tk" x1="272.9" y1="58" x2="272.9" y2="64"/><text class="ax" x="272.9" y="78" text-anchor="middle">9</text><line class="kl-tk" x1="304" y1="58" x2="304" y2="64"/><text class="ax" x="304" y="78" text-anchor="middle">10</text>
+<text class="lab strong" x="14" y="110">Agates of Cambay</text>
+<rect class="kl-band" x="195.1" y="118" width="15.6" height="12"/>
+<text class="lab" x="216.7" y="128">agate 6.5–7</text>
+<text class="lab strong" x="14" y="156">Varanasi jali</text>
+<circle class="kl-pt" cx="24" cy="174" r="5"/>
+<circle class="kl-pt" cx="70.7" cy="174" r="5"/>
+<text class="lab" x="24" y="198">talc 1</text>
+<text class="lab" x="80.7" y="178">soapstone</text>
+<text class="lab" x="80.7" y="194">2.5</text>
+</svg>
+<ol class="kl-order">
+<li class="kl-row"><span class="kl-name">Konark, and Odisha’s carvers</span><ul class="kl-steps"><li><span class="kl-chip">soapstone <i>khadipathara</i></span></li><li><span class="kl-chip">chlorite <i>kochilapathara</i></span></li><li><span class="kl-chip">khondalite <i>sahanapathara</i></span></li><li><span class="kl-chip">black granite <i>mugunipathara</i></span></li></ul><span class="kl-note">softest first; no Mohs value given</span></li>
+<li class="kl-row"><span class="kl-name">Mamallapuram</span><ul class="kl-steps"><li><span class="kl-chip">blue metal</span></li><li><span class="kl-chip">high-density granite</span></li></ul><span class="kl-note">softer first; no Mohs value given</span></li>
+<li class="kl-row"><span class="kl-name">Mysuru, the Hoysala temples</span><ul class="kl-steps"><li><span class="kl-chip">chloritic schist</span></li><li><span class="kl-chip">granite, sandstone</span></li></ul><span class="kl-note">softer first; no Mohs value given</span></li>
+</ol>
+</div>
+<div>
+<p class="kn-k">What each page says</p>
+<ul class="kn-list">
+<li><span class="kn-who"><a href="/crafts/Varanasi-Soft-Stone-Jali-Work">Varanasi Soft Stone Jali Work</a></span><span class="s" data-src="4c8dcb82">The GI application says soapstone is relatively soft because of its high talc content, talc having a value of 1 on the Mohs hardness scale.</span> <span class="s" data-src="cd623aba">Common non-architectural soapstone, it says, can just barely be scratched with a fingernail, a hardness of 2.5 on the Mohs scale.</span> <span class="s" data-src="50c964d2">It adds that a rock which cannot be scratched with a knife blade, of hardness 5.5, is not soapstone.</span></li>
+<li><span class="kn-who"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a></span><span class="s" data-src="a3d4627c">Odisha’s carvers handle ultra soft white soapstone (<i>khadipathara</i>), slightly harder greenish chlorite (<i>kochilapathara</i>), still harder pinkish khondalite (<i>sahanapathara</i> or <i>baulapathara</i>) and, hardest of all, black granite (<i>mugunipathara</i>).</span> <span class="s" data-src="17301c64">Odisha Tourism says harder stones are worked by chiselling out the extra material, while softer stones are scraped with a sharp flat-edged iron tool.</span></li>
+<li><span class="kn-who"><a href="/crafts/Mahabalipuram-Stone-Sculpture">Mahabalipuram Stone Sculpture</a></span><span class="s" data-src="e1c999b2">Sivonen writes that the stone mostly used for Mamallapuram granite sculpture, usually called black granite, was blue metal, a slightly softer version of granite that holds details better than high-density granite.</span></li>
+<li><span class="kn-who"><a href="/crafts/Mysuru-Stone-Carving">Mysuru Stone Carving</a></span><span class="s" data-src="0e52b18e">Deccan Herald, writing of the Keshava Temple at Somanathapura, says chloritic schist, the stone of this and most other Hoysala temples, is softer than the granite and sandstone used earlier.</span></li>
+</ul>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 stones</summary><div class="fig-scroll" role="region" aria-label="The stones, as a table" tabindex="0"><table><caption>The kin pages’ stones, with a Mohs value where the page gives one</caption><thead><tr><th scope="col">Page</th><th scope="col">Stone</th><th scope="col">Hardness</th></tr></thead><tbody>
+<tr><td>Agates of Cambay</td><td>agate</td><td>6.5 to 7</td></tr>
+<tr><td>Varanasi Soft Stone Jali Work</td><td>talc</td><td>1</td></tr>
+<tr><td>Varanasi Soft Stone Jali Work</td><td>common soapstone</td><td>2.5</td></tr>
+<tr><td>Varanasi Soft Stone Jali Work</td><td>a knife blade, the test for soapstone</td><td>5.5</td></tr>
+<tr><td>Konark Stone Carving</td><td>soapstone, khadipathara</td><td>softest of four</td></tr>
+<tr><td>Konark Stone Carving</td><td>chlorite, kochilapathara</td><td>second of four</td></tr>
+<tr><td>Konark Stone Carving</td><td>khondalite, sahanapathara</td><td>third of four</td></tr>
+<tr><td>Konark Stone Carving</td><td>black granite, mugunipathara</td><td>hardest of four</td></tr>
+<tr><td>Mahabalipuram Stone Sculpture</td><td>blue metal</td><td>slightly softer than granite</td></tr>
+<tr><td>Mahabalipuram Stone Sculpture</td><td>high-density granite</td><td>harder</td></tr>
+<tr><td>Mysuru Stone Carving</td><td>chloritic schist</td><td>softer than granite and sandstone</td></tr>
+<tr><td>Mysuru Stone Carving</td><td>granite</td><td>harder</td></tr>
+<tr><td>Mysuru Stone Carving</td><td>sandstone</td><td>harder</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-kin-shared" data-facts="c2dbf258 6a5671ad f2ea2031 6bc8c3cc d1314e42 ccc8e61f 9e191521 7bf24ce6 17956ae8 8059c7a8 00b8c02f ed61723f ba422cd7 9f38fab3 dfcf3cf8 31b59f80 1bbc056a" aria-labelledby="fig-kin-shared-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-shared-t">Eight of the inlay’s materials and methods, named on seven other crafts’ pages; Khambhat’s agate workshops share four of them</h3>
+<p class="chart-dek">Each thread joins a material or method of Agra’s inlay to another KalaVigyan page whose cited sentences name it. Beneath, each page’s sentence says what the material is or does there, cited as that page cites it.</p>
+</figcaption>
+<div class="fig-body">
+<svg class="ks-svg" viewBox="0 0 328 322" data-fit role="img" aria-labelledby="fig-kin-shared-st fig-kin-shared-sd"><title id="fig-kin-shared-st">Threads from eight of Agra inlay’s materials and methods to seven other crafts’ pages</title><desc id="fig-kin-shared-sd">Eight materials and methods of Agra’s inlay on the left, seven other crafts’ pages on the right, joined by 16 threads. Marble: Konark Stone Carving, Mysuru Stone Carving, Varanasi Soft Stone Jali Work and Mahabalipuram Stone Sculpture. Soapstone: Mysuru and Varanasi. Chisels and hammers: Konark and Mamallapuram. Stone dust: Agates of Cambay, Varanasi, Mamallapuram and Blue Pottery of Jaipur. Carnelian, lapis lazuli and emery: Agates of Cambay. Inlay set into a groove: Bidriware. Cambay’s four threads are emphasised; Varanasi and Mamallapuram have three each, Konark and Mysuru two, Blue Pottery and Bidriware one.</desc>
+<path class="th" d="M102 40C153 40 153 40 204 40M102 40C153 40 153 84.3 204 84.3M102 40C153 40 153 128.6 204 128.6M102 40C153 40 153 172.9 204 172.9M102 78C153 78 153 84.3 204 84.3M102 78C153 78 153 128.6 204 128.6M102 116C153 116 153 40 204 40M102 116C153 116 153 172.9 204 172.9M102 154C153 154 153 128.6 204 128.6M102 154C153 154 153 172.9 204 172.9M102 154C153 154 153 261.5 204 261.5M102 306C153 306 153 305.8 204 305.8"/>
+<path class="th emph" d="M102 154C153 154 153 217.2 204 217.2M102 192C153 192 153 217.2 204 217.2M102 230C153 230 153 217.2 204 217.2M102 268C153 268 153 217.2 204 217.2"/>
+<circle class="nd" cx="102" cy="40" r="4"/><text class="lab" x="96" y="44" text-anchor="end">Marble</text><circle class="nd" cx="102" cy="78" r="4"/><text class="lab" x="96" y="82" text-anchor="end">Soapstone</text><circle class="nd" cx="102" cy="116" r="4"/><text class="lab" x="96" y="120" text-anchor="end">Chisels</text><circle class="nd" cx="102" cy="154" r="4"/><text class="lab" x="96" y="158" text-anchor="end">Stone dust</text><circle class="nd" cx="102" cy="192" r="4"/><text class="lab" x="96" y="196" text-anchor="end">Carnelian</text><circle class="nd" cx="102" cy="230" r="4"/><text class="lab" x="96" y="234" text-anchor="end">Lapis lazuli</text><circle class="nd" cx="102" cy="268" r="4"/><text class="lab" x="96" y="272" text-anchor="end">Emery</text><circle class="nd" cx="102" cy="306" r="4"/><text class="lab" x="96" y="310" text-anchor="end">Inlay</text>
+<circle class="nd" cx="204" cy="40" r="4"/><text class="lab" x="210" y="44">Konark carving</text><circle class="nd" cx="204" cy="84.3" r="4"/><text class="lab" x="210" y="88.3">Mysuru carving</text><circle class="nd" cx="204" cy="128.6" r="4"/><text class="lab" x="210" y="132.6">Varanasi jali</text><circle class="nd" cx="204" cy="172.9" r="4"/><text class="lab" x="210" y="176.9">Mamallapuram</text><circle class="nd emph" cx="204" cy="217.2" r="5"/><text class="lab strong" x="210" y="221.2">Cambay agates</text><circle class="nd" cx="204" cy="261.5" r="4"/><text class="lab" x="210" y="265.5">Blue Pottery</text><circle class="nd" cx="204" cy="305.8" r="4"/><text class="lab" x="210" y="309.8">Bidriware</text>
+<text class="lab strong" x="96" y="16" text-anchor="end">Agra’s inlay</text>
+<text class="lab strong" x="210" y="16">Another page</text>
+</svg>
+<ol class="sh-list">
+<li class="sh-m"><h4 class="sh-h">Marble</h4><p class="sh-here">In Agra: the bed, Makrana marble, <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a> <span class="sh-r">· carved instead of it</span></p><p class="sh-s"><span class="s" data-src="c2dbf258">The EPCH report says Odisha’s stone work uses, instead of hard marble, a soft pink stone brought from the Barbil areas, which polishes to mottled bright pink, green to black.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Mysuru-Stone-Carving">Mysuru Stone Carving</a> <span class="sh-r">· a sculptor’s stone</span></p><p class="sh-s"><span class="s" data-src="f2ea2031">Outlook Traveller reports that Arun Yogiraj relies equally on marble and granite, and sometimes uses softer stones that are easier to cut for carving.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Varanasi-Soft-Stone-Jali-Work">Varanasi Soft Stone Jali Work</a> <span class="sh-r">· now and then</span></p><p class="sh-s"><span class="s" data-src="6bc8c3cc">The GI application gives soapstone as the base material of Varanasi stone craft, with marble and gorara used occasionally.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Mahabalipuram-Stone-Sculpture">Mahabalipuram Stone Sculpture</a> <span class="sh-r">· for souvenirs</span></p><p class="sh-s"><span class="s" data-src="6a5671ad">Sivonen found souvenir carvings made of soft stones such as gadapa stone from Andhra Pradesh and green stone from Bangalore, and of marble, which had replaced gadapa stone as the most popular.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Soapstone</h4><p class="sh-here">In Agra: carved beside marble, as Crosthwaite wrote above</p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Mysuru-Stone-Carving">Mysuru Stone Carving</a> <span class="sh-r">· the main stone</span></p><p class="sh-s"><span class="s" data-src="d1314e42">Deccan Herald reports that for Arun Yogiraj’s team at their Mysuru sculpting centre, steatite, a soft metamorphic rock, is the main sculpting stone, though marble and granite are also used.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Varanasi-Soft-Stone-Jali-Work">Varanasi Soft Stone Jali Work</a> <span class="sh-r">· the base</span></p><p class="sh-s"><span class="s" data-src="ccc8e61f">According to the GI application, soapstone has no fixed hardness, because its talc content varies from as little as 30% in architectural grades to as much as 80% in carving grades.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Chisels and hammers</h4><p class="sh-here">In Agra: on the bench, <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a> <span class="sh-r">· the carver’s kit</span></p><p class="sh-s"><span class="s" data-src="9e191521">Odisha’s stone carvers use a few simple tools, mainly hammers and chisels of various shapes and sizes, with local names such as muna, patili, martual, thuk-thuki and nihana.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Mahabalipuram-Stone-Sculpture">Mahabalipuram Stone Sculpture</a> <span class="sh-r">· on granite</span></p><p class="sh-s"><span class="s" data-src="7bf24ce6">The GI application says Mamallapuram’s sculptors still carve the hard granite with hammer and chisel, slow tools without which the delicate features would not surface.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Stone dust</h4><p class="sh-here">In Agra: measured in its marble factories, <a class="kv-figref inline" href="#fig-ppl-dust" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· from dry grinding</span></p><p class="sh-s"><span class="s" data-src="17956ae8">The GI application says grinding without water turns the wheel faster and gives a better cut, called <i>wadh</i>, but releases dust particles that are breathed into the lungs and cause TB.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Varanasi-Soft-Stone-Jali-Work">Varanasi Soft Stone Jali Work</a> <span class="sh-r">· an artisan’s ask</span></p><p class="sh-s"><span class="s" data-src="8059c7a8">An artisan working in a Varanasi stone factory told ANI in March 2022 that workshops need a proper exhaust system so that workers can avoid dust.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Mahabalipuram-Stone-Sculpture">Mahabalipuram Stone Sculpture</a> <span class="sh-r">· the biggest problem</span></p><p class="sh-s"><span class="s" data-src="00b8c02f">Sivonen found stone dust the carvers’ biggest health problem, with many suffering from eye and respiratory problems, and very little protective equipment used in the workshops.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Blue-Pottery-Of-Jaipur">Blue Pottery of Jaipur</a> <span class="sh-r">· from quartz</span></p><p class="sh-s"><span class="s" data-src="ed61723f">Quartz powder made from quartz stone contains 100% free silica, and crushing and grinding it generates much free silica dust, raising the risk of silicosis and silicotuberculosis.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Carnelian</h4><p class="sh-here">In Agra: the flower’s petals, <a class="kv-figref inline" href="#fig-flower-apart" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· made by heat</span></p><p class="sh-s"><span class="s" data-src="ba422cd7">Yellowish-brown, iron-impregnated agate develops the red-orange hue characteristic of carnelian when it is heat-treated.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Lapis lazuli</h4><p class="sh-here">In Agra: among the flower stones, <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· from Badakshan</span></p><p class="sh-s"><span class="s" data-src="9f38fab3">Possehl found Cambay lapidaries using stone from most regions of India and nearby countries, such as lapis lazuli from Badakshan, rose quartz from Tamil Nadu and fuchsite from Karnataka.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Emery</h4><p class="sh-here">In Agra: the wheel of the Saan &amp; Kamaani, <a class="kv-figref inline" href="#fig-cut-bow" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· the wheel’s stone</span></p><p class="sh-s"><span class="s" data-src="dfcf3cf8">Emery stone, corundum or carborundum, from which the emery wheel is made, is called <i>kurund</i> in Hindi and <i>samado</i> in Gujarati.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Inlay set into a groove</h4><p class="sh-here">In Agra: stones set into grooves in the marble, <a class="kv-figref inline" href="#fig-join-lens" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Bidriware">Bidriware</a> <span class="sh-r">· silver in metal</span></p><p class="sh-s"><span class="s" data-src="31b59f80">Engraving to the required depth, locally called <i>khodna</i>, is done with fine pointed chisels struck with a hammer.</span> <span class="s" data-src="1bbc056a">Embedding the silver wire, called <i>bithana</i>, is done by holding the wire on the engraved design with a flat chisel and hammering it in.</span></p></li>
+</ul></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 16 threads</summary><div class="fig-scroll" role="region" aria-label="The threads, as a table" tabindex="0"><table><caption>Each material or method of Agra’s inlay, the other crafts’ pages that name it, and what it is or does there</caption><thead><tr><th scope="col">Material</th><th scope="col">Page</th><th scope="col">What it is or does there</th></tr></thead><tbody>
+<tr><th scope="row">Marble</th><td>Konark Stone Carving</td><td>Odisha carves a soft pink stone instead of hard marble</td></tr>
+<tr><th scope="row">Marble</th><td>Mysuru Stone Carving</td><td>a sculptor relies equally on marble and granite</td></tr>
+<tr><th scope="row">Marble</th><td>Varanasi Soft Stone Jali Work</td><td>used occasionally, beside soapstone and gorara</td></tr>
+<tr><th scope="row">Marble</th><td>Mahabalipuram Stone Sculpture</td><td>the most popular stone for souvenirs, replacing gadapa</td></tr>
+<tr><th scope="row">Soapstone</th><td>Mysuru Stone Carving</td><td>steatite, the main sculpting stone of one centre</td></tr>
+<tr><th scope="row">Soapstone</th><td>Varanasi Soft Stone Jali Work</td><td>talc from 30% to 80%, so no fixed hardness</td></tr>
+<tr><th scope="row">Chisels and hammers</th><td>Konark Stone Carving</td><td>muna, patili, martual, thuk-thuki, nihana</td></tr>
+<tr><th scope="row">Chisels and hammers</th><td>Mahabalipuram Stone Sculpture</td><td>still used on hard granite</td></tr>
+<tr><th scope="row">Stone dust</th><td>Agates of Cambay</td><td>dry grinding releases dust that causes TB</td></tr>
+<tr><th scope="row">Stone dust</th><td>Varanasi Soft Stone Jali Work</td><td>an artisan asks for an exhaust system</td></tr>
+<tr><th scope="row">Stone dust</th><td>Mahabalipuram Stone Sculpture</td><td>the biggest health problem; eyes and breathing</td></tr>
+<tr><th scope="row">Stone dust</th><td>Blue Pottery of Jaipur</td><td>quartz powder, 100% free silica</td></tr>
+<tr><th scope="row">Carnelian</th><td>Agates of Cambay</td><td>iron-bearing agate turned red-orange by heat</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td>Agates of Cambay</td><td>worked at Cambay, from Badakshan</td></tr>
+<tr><th scope="row">Emery</th><td>Agates of Cambay</td><td>the wheel’s stone, kurund or samado</td></tr>
+<tr><th scope="row">Inlay set into a groove</th><td>Bidriware</td><td>a design engraved to depth, then silver wire hammered into it</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
