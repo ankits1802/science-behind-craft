@@ -40,6 +40,7 @@ ITEM_PATHS = frozenset({"details", "stream", "download"})
 STORAGE_ITEMS = "items"
 TEXTS = "texts"
 REASON_MIN_CHARS = 40
+YEAR_MIN, YEAR_MAX = 1000, 2100
 REASON_MAX_CHARS = 400
 
 WAYBACK_SNAPSHOT = re.compile(WAYBACK_SNAPSHOT_PATTERN)
@@ -56,6 +57,8 @@ class ArchiveItem(ContractModel):
     publisher: str | None = None
     collections: tuple[str, ...] = ()
     serial: bool = False
+    creators: tuple[str, ...] = ()
+    year: int | None = Field(default=None, ge=YEAR_MIN, le=YEAR_MAX)
 
 
 @runtime_checkable

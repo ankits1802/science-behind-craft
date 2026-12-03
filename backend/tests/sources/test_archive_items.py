@@ -13,7 +13,7 @@ from app.research.archive_copies import (
     published_kind,
     wayback_original,
 )
-from app.sources.archive_items import ARCHIVE_ITEMS_SERVICE, ArchiveItems
+from app.sources.archive_items import ARCHIVE_ITEMS_SERVICE, ArchiveItems, creator_name
 
 from .recorded import Recorder, Reply, source_http
 
@@ -109,6 +109,8 @@ async def test_the_archive_s_own_record_says_what_an_item_is() -> None:
         title="Memorials of the Jeypore Exhibition 1883",
         publisher="London : W. Griggs",
         collections=("smithsonian",),
+        creators=("Thomas Holbein Hendley",),
+        year=1883,
     )
     assert journal is not None and (journal.publisher, journal.serial) == ("Open Court Publishing Co", True)
     assert await reader.item(MISSING) is None
@@ -117,6 +119,33 @@ async def test_the_archive_s_own_record_says_what_an_item_is() -> None:
         f"/metadata/{JOURNAL}",
         f"/metadata/{MISSING}",
     ]
+
+
+async def test_a_record_s_dates_give_the_work_s_year() -> None:
+    reader, _ = archive_reader()
+    found = [await reader.item(identifier) for identifier in (JOURNAL, RECORDS, UPLOADED)]
+    assert [(item.year, item.creators) for item in found if item is not None] == [
+        (1916, ()),
+        (1881, ()),
+        (1895, ("Thomas Holbein Hendley",)),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("entry", "name"),
+    [
+        ("Hendley, Thomas Holbein, 1847-1917, author", "Thomas Holbein Hendley"),
+        ("Crookes, William, Sir, 1832-1919", "William Crookes"),
+        ("Watt, George, 1851-1930, editor", "George Watt"),
+        ("Thomas Holbein Hendley", "Thomas Holbein Hendley"),
+        ("Geological Survey of India", "Geological Survey of India"),
+        ("1874", None),
+    ],
+)
+def test_a_catalogue_s_creator_entry_is_read_as_the_name_a_citation_gives(
+    entry: str, name: str | None
+) -> None:
+    assert creator_name(entry) == name
 
 
 async def test_a_name_that_is_no_identifier_is_refused_before_the_archive_is_asked() -> None:

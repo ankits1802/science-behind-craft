@@ -22,6 +22,7 @@ The contracts are `docs/contracts/knowledge-writes.md` (the SOURCE gate) and `do
 | A DOI's registry grade and the script that grades held sources again | [decision 0265](0265-a-source-cited-by-its-doi-takes-its-registry-s-grade-wherever-it-is-graded-and-a-held-one-is-graded-again-from-the-same-record.md) |
 | A page's grade by its host, and the reviewed list | [decision 0139](0139-sources-and-providers-reach-outside-services-once.md), item 11 |
 | The rubric a kind of work is graded by | [decision 0110](0110-contributor-supplied-sources.md), item 2 |
+| What amended it | [decision 0268](0268-a-structure-item-rests-on-the-held-fact-that-states-it-a-source-s-address-drops-its-tracking-and-an-archive-item-is-described-by-its-record.md): the item's record also gives a new source its title, creators, year and publisher (item 2) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

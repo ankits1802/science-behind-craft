@@ -272,6 +272,10 @@ callers share one allowance between them.
   the GI record (`GI_RECORD`), or held facts of the page that disagree (`CONFLICT`, by their ids as
   `claim_ids`, with no new fact). A category page (`subject {kind category, slug}`) takes a reaction
   without a stage, a term, an open question or a conflict.
+- When a fact the page already holds states the item (its id from `get_page`'s brief), give that id as
+  `claim_id` and no field, statement or sources: the item rests on that fact, whose quotes must hold
+  every name and colour the item gives, and no second fact is written. A new statement passes the
+  duplicate and novelty gates a fact passes; one that repeats a held fact of the page rests on it.
 - The site draws a craft page's colour key at the head of its chemistry chapter from what you
   propose: each stage's `STAGE_AFTER` with its `colours`, its text naming each one ("red where alum
   was printed"), and its `STAGE_WHY`; each mordant's colour as a fact ("with an alum mordant, madder
@@ -466,7 +470,8 @@ job in order.
   themes, and preview again. It runs every check `propose_page` runs on each part, with the same
   reason and the tool that fixes it, so a part it shows passes them and a part it refuses would be
   refused; only the checks that need a model or a live read of the sources wait for `propose_page`
-  (a fact's gates, a structure item's QUOTES and SOURCE, a section's FAITHFUL judge). A layout
+  (a fact's gates, a structure item's QUOTES, SOURCE, DUPLICATE and NOVELTY, a section's FAITHFUL
+  judge). A layout
   placing a label nothing makes is refused, the components the same bundle failed to make among
   them, and a published layout naming one is reported as a listed layout part: build each in the
   draft or take it out of the layout.

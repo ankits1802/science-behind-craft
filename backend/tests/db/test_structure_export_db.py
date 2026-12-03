@@ -20,12 +20,10 @@ from app.services.curation_approvals import BEHIND_FILE
 from app.services.curation_import import BEHIND, IMPORTED, import_dossier, import_path
 from app.services.dossier_export import export_dossier
 from app.services.structure_proposals import propose_structure
-from app.services.work_grades import DoiRegistries
 
 from ..curation.import_support import AJRAKH, checked
-from ..knowledge_writes.fakes import FakeFetcher
 from ..structure.pages import NAME_QUOTE, PAGE_URL, source
-from .structure_seed import NOW, SITE, fetched
+from .structure_seed import NOW, SITE, gates
 from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
@@ -154,14 +152,8 @@ async def _approved(
             "sources": [source(NAME_QUOTE)],
         }
     )
-    fetcher = FakeFetcher({PAGE_URL: fetched()})
     result = await propose_structure(
-        session,
-        researcher,
-        body,
-        context=("CONTRIBUTION", fetcher, SITE),
-        registries=DoiRegistries(),
-        now=NOW,
+        session, researcher, body, context=("CONTRIBUTION", SITE), adapters=gates(), now=NOW
     )
     assert result.status == "PENDING"
     ref = decisions.ItemRef(STRUCTURE, result.proposal_id)

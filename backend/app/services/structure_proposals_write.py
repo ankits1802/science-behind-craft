@@ -25,6 +25,7 @@ from .curation_keys import DISCIPLINE_CONCEPT_TYPES, ENTITY_CONCEPT_TYPES, craft
 from .curation_terms import write_curated_term_summaries
 from .group_names import keep_proposed_group_name
 from .structure_proposals_claims import ClaimPlan, write_curated_claim
+from .structure_proposals_held import dossier_fact
 from .structure_proposals_owner import (
     StructureOwner,
     owned_claim_ids,
@@ -50,6 +51,7 @@ STALE_STRUCTURE = "stale_structure"
 NO_PAGE = "The page of this proposal is no longer held, so there is no page to write it into."
 NO_CRAFT = "The craft of this proposal is no longer held, so its name has no list to join."
 MOVED_ON = "The page has moved on since this was proposed: {problem}."
+NO_LONGER_HELD = "fact {claim} the item rests on is no longer a held fact of the page's dossier"
 OPEN_SENSITIVITY = "OPEN"
 TERM_TYPE = ENTITY_CONCEPT_TYPES["TERM"]
 
@@ -104,10 +106,28 @@ async def _claimed(
     row, item, key = proposed
     if item.kind == CONFLICT:
         return _Written(claim_id=None, concept_id=None, page=page)
+    if row.claimId is not None:
+        return await _rested(session, owner, page, proposed)
     concept_id, page = await _concept(session, owner, page, (item, key, row.field))
     plan = ClaimPlan(owner=owner, concept_id=concept_id, version=page.version, proposal=row)
     claim_id = await write_curated_claim(session, plan, reviewer)
     return _Written(claim_id=claim_id, concept_id=concept_id, page=page)
+
+
+async def _rested(
+    session: AsyncSession,
+    owner: StructureOwner,
+    page: OwnerPage,
+    proposed: tuple[StructureProposal, Any, str | None],
+) -> _Written:
+    row, item, key = proposed
+    if row.claimId is None or await dossier_fact(session, owner, row.claimId) is None:
+        problem = NO_LONGER_HELD.format(claim=row.claimId)
+        raise Refused(STALE_STRUCTURE, MOVED_ON.format(problem=problem))
+    if item.kind != GLOSSARY_TERM:
+        return _Written(claim_id=row.claimId, concept_id=None, page=page)
+    concept_id, page = await _concept(session, owner, page, (item, key, row.field))
+    return _Written(claim_id=row.claimId, concept_id=concept_id, page=page)
 
 
 async def _concept(

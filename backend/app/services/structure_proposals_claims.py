@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import Refused
 from app.models import Claim, ClaimSource, ReviewEvent, Source, StructureProposal, User
-from app.research.candidate_gates import QUOTES_GATE, SOURCE_GATE, GateOutcome
+from app.research.candidate_gates import GATES, GateOutcome
 from app.research.evidence import canonical_url
 
 from .candidate_writes import record_checks
@@ -38,7 +38,7 @@ PASSED_QUOTE_CHECK = "PASS"
 DIRECT = "DIRECT"
 USER_ACTOR = "USER"
 MARKER = "curation"
-KEPT_GATES = (QUOTES_GATE, SOURCE_GATE)
+KEPT_GATES = GATES
 MOVED_SOURCE = "moved_source"
 CLAIM_LEVEL_REASON = "Proposed with a structure entry: every quote was re-found verbatim in its fetched source by the candidate gates"
 GONE_SOURCE = (

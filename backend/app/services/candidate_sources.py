@@ -30,13 +30,12 @@ from .web_fetches import web_fetch_recorder
 from .work_grades import (
     CitedWork,
     DoiRegistries,
+    archive_described,
     cited_doi,
     doi_registries,
-    item_grade,
     keyed_by,
     matched_work,
     registry_work,
-    with_grade,
     with_match,
     with_work,
 )
@@ -191,8 +190,7 @@ async def _graded(
         return document
     identifier = archive_identifier(cited) or archive_identifier(document.item.url)
     if identifier is not None:
-        grade = await item_grade(registries, identifier)
-        return document if grade is None else with_grade(document, grade)
+        return await archive_described(document, registries, identifier)
     if is_archive_copy(cited) or is_archive_copy(document.item.url):
         return document
     match = await matched_work(registries, _cited_work(document, cited))

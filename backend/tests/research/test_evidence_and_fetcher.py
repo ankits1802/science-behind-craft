@@ -9,8 +9,11 @@ from app.research.evidence import (
     SearchQuery,
     SourceAdapter,
     SourceDocument,
+    canonical_url,
+    untracked_url,
 )
 from app.research.fetcher import FETCH_MAX_BYTES, FetchedPage, Fetcher, FetchRequest
+from app.research.knowledge_writes import ProposedQuote, ProposedSource
 
 from .fixtures import RETRIEVED, evidence_item
 
@@ -42,6 +45,37 @@ def test_sources_dedupe_by_doi_then_canonical_url() -> None:
     item = evidence_item(doi=None, url="https://Example.ORG:443/a/b/?q=1#section-2")
     assert item.source_key == "url:https://example.org/a/b?q=1"
     assert evidence_item(doi=None, url="https://example.org").source_key == "url:https://example.org/"
+
+
+CLEAN_PAPER = "https://www.mdpi.com/2079-6412/11/5/569"
+CHALLENGED_PAPER = f"{CLEAN_PAPER}?__cf_chl_tk=pV3x.1701-0-gaNycGzNCKU&utm_source=newsletter&utm_medium=email"
+
+
+@pytest.mark.parametrize(
+    ("given", "kept"),
+    [
+        (CHALLENGED_PAPER, CLEAN_PAPER),
+        (f"{CLEAN_PAPER}?__cf_chl_rt_tk=Zx9", CLEAN_PAPER),
+        (
+            "https://example.org/paper?id=7&utm_campaign=x&fbclid=IwAR0&gclid=Cj0",
+            "https://example.org/paper?id=7",
+        ),
+        ("https://example.org/view?PHPSESSID=9f2c&page=2&sessionid=ab", "https://example.org/view?page=2"),
+        ("https://example.org/article.do;jsessionid=0A1B2C?id=12", "https://example.org/article.do?id=12"),
+        ("https://example.org/s?q=a+b&%7Euser=1&&x=", "https://example.org/s?q=a+b&%7Euser=1&&x="),
+        ("https://example.org/paper?source=utm#results", "https://example.org/paper?source=utm#results"),
+    ],
+)
+def test_tracking_consent_and_session_parameters_leave_a_source_s_address(given: str, kept: str) -> None:
+    assert untracked_url(given) == kept
+
+
+def test_one_work_behind_a_tracked_address_is_one_source_when_matched_and_stored() -> None:
+    assert canonical_url(CHALLENGED_PAPER) == canonical_url(CLEAN_PAPER) == CLEAN_PAPER
+    tracked, clean = (evidence_item(doi=None, url=url) for url in (CHALLENGED_PAPER, CLEAN_PAPER))
+    assert (tracked.url, tracked.source_key) == (CLEAN_PAPER, clean.source_key)
+    proposed = ProposedSource(url=CHALLENGED_PAPER, title="A coated paper", quotes=[ProposedQuote(text="a")])
+    assert proposed.url == CLEAN_PAPER
 
 
 def test_a_source_document_backs_every_quote() -> None:

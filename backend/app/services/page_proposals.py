@@ -169,9 +169,9 @@ async def _fact(run: _Run, index: int, proposal: FactProposal) -> PartReport:
 async def _structure(run: _Run, index: int, proposal: StructureProposal) -> PartReport:
     await run.tools.spend(STRUCTURE_PROPOSALS)
     await _checked(run, STRUCTURE, index, proposal)
-    context = (run.tools.origin, run.tools.fetcher, run.tools.site)
+    context = (run.tools.origin, run.tools.site)
     result = await propose_structure(
-        run.session, run.user, proposal, context=context, registries=run.tools.gates.registries, now=run.now
+        run.session, run.user, proposal, context=context, adapters=run.tools.gates, now=run.now
     )
     made = refused if result.outcome == STRUCTURE_REFUSED else accepted
     return made(STRUCTURE, index, status=result.status, ident=result.proposal_id, message=result.message)

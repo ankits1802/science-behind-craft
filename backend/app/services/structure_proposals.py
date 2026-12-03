@@ -13,7 +13,6 @@ from app.core.roles import PROFESSOR, ROLE_LABELS, has_rank
 from app.models import StructureProposal as ProposalRow, User
 from app.research.candidate_gates import Candidate
 from app.research.evidence import canonical_url
-from app.research.fetcher import Fetcher
 from app.research.structure_proposals import (
     APPROVED_STATUS,
     CONFLICT,
@@ -33,18 +32,18 @@ from app.research.structure_proposals_values import stated_check
 
 from .candidate_gates import first_gates
 from .candidate_sources import ReadSource, read_source
-from .fact_proposals import role_now
+from .fact_proposals import ProposalAdapters, role_now
 from .fact_task_checks import check_question_task
 from .live_source_store import keep_document
 from .proposal_writes import mark_contributed
 from .structure_proposals_dossier import dossier_problem
+from .structure_proposals_held import gate_check, later_checks, rested_checks, resting_fact, resting_proposal
 from .structure_proposals_owner import StructureOwner, page_or_started, subject_owner
 from .structure_proposals_page import OwnerPage, target_problem
 from .structure_proposals_review import approve_structure
 from .structure_proposals_write import held_claims
 from .supplied_sources_gate import keep_supplied
 from .task_reservations import complete_task, give_back_task
-from .work_grades import DoiRegistries
 
 __all__ = ["CANDIDATE_REF", "curated_subject", "fitting_structure", "propose_structure", "stated_refusal"]
 
@@ -78,6 +77,8 @@ NAME_MESSAGES = {
 class _Checked:
     checks: tuple[StructureCheck, ...]
     read: tuple[ReadSource, ...]
+    proposal: StructureProposal
+    rests_on: uuid.UUID | None = None
 
     @property
     def passed(self) -> bool:
@@ -96,16 +97,16 @@ async def propose_structure(
     user: User,
     proposal: StructureProposal,
     *,
-    context: tuple[str, Fetcher, str],
-    registries: DoiRegistries,
+    context: tuple[str, str],
+    adapters: ProposalAdapters,
     now: datetime,
 ) -> StructureProposalResult:
-    origin, fetcher, site = context
+    origin, site = context
     role = await role_now(session, user.id)
     owner = await fitting_structure(session, proposal)
-    checked = await _checked(session, fetcher, proposal, user.id, registries=registries)
+    checked = await _checked(session, owner, proposal, user.id, adapters)
     kept = await _kept(session, checked.read, user.id) if checked.passed else {}
-    row = _row(proposal, (owner, user.id, origin), checked, kept, now)
+    row = _row((owner, user.id, origin), checked, kept, now)
     session.add(row)
     await session.flush()
     if proposal.task_key is not None:
@@ -123,10 +124,14 @@ async def fitting_structure(session: AsyncSession, proposal: StructureProposal) 
     return owner
 
 
-def stated_refusal(proposal: StructureProposal) -> str | None:
+async def stated_refusal(session: AsyncSession, proposal: StructureProposal) -> str | None:
     if proposal.item.kind == CONFLICT:
         return None
-    stated = stated_check(proposal.item, _quotes(proposal))
+    if proposal.claim_id is not None:
+        fact = await resting_fact(session, await subject_owner(session, proposal.subject), proposal.claim_id)
+        stated = rested_checks(proposal.item, fact).checks[0]
+    else:
+        stated = stated_check(proposal.item, _quotes(proposal))
     if stated.passed:
         return None
     return MESSAGES[REFUSED].format(check=stated.check, reason=stated.reasons[0])
@@ -139,37 +144,54 @@ async def _fitting_owner(session: AsyncSession, proposal: StructureProposal) -> 
     else:
         owner, page = await curated_subject(session, proposal.subject)
         held = await held_claims(session, owner)
-        problem = dossier_problem(proposal) or target_problem(page, proposal.item, held=held)
+        stated = await _stated(session, owner, proposal)
+        problem = dossier_problem(stated) or target_problem(page, proposal.item, held=held)
     if problem is not None:
         raise InvalidInput(problem)
     return owner
 
 
+async def _stated(
+    session: AsyncSession, owner: StructureOwner, proposal: StructureProposal
+) -> StructureProposal:
+    if proposal.claim_id is None:
+        return proposal
+    return resting_proposal(proposal, await resting_fact(session, owner, proposal.claim_id))
+
+
 async def _checked(
     session: AsyncSession,
-    fetcher: Fetcher,
+    owner: StructureOwner,
     proposal: StructureProposal,
     proposer_id: uuid.UUID,
-    *,
-    registries: DoiRegistries,
+    adapters: ProposalAdapters,
 ) -> _Checked:
     if proposal.item.kind == CONFLICT:
-        return _Checked(checks=(), read=())
+        return _Checked(checks=(), read=(), proposal=proposal)
+    if proposal.claim_id is not None:
+        fact = await resting_fact(session, owner, proposal.claim_id)
+        rested = rested_checks(proposal.item, fact)
+        return _Checked(
+            rested.checks, (), resting_proposal(proposal, fact), fact.id if rested.rests_on else None
+        )
     stated = stated_check(proposal.item, _quotes(proposal))
     if not stated.passed:
-        return _Checked(checks=(stated,), read=())
+        return _Checked(checks=(stated,), read=(), proposal=proposal)
     read = tuple(
         [
-            await read_source(session, fetcher, s, registries=registries, proposer_id=proposer_id)
+            await read_source(
+                session, adapters.fetcher, s, registries=adapters.registries, proposer_id=proposer_id
+            )
             for s in proposal.sources
         ]
     )
     candidate = Candidate(ref=CANDIDATE_REF, statement=_gated_statement(proposal), field=proposal.field)
-    outcomes = first_gates(candidate, [source.cited for source in read])
-    gates = [
-        StructureCheck(check=item.gate, passed=item.passed, reasons=list(item.reasons)) for item in outcomes
-    ]
-    return _Checked(checks=(stated, *gates), read=read)
+    first = tuple(gate_check(outcome) for outcome in first_gates(candidate, [s.cited for s in read]))
+    if not all(check.passed for check in first) or proposal.item.kind == GROUP_NAME:
+        return _Checked(checks=(stated, *first), read=read, proposal=proposal)
+    later = await later_checks(session, owner, (candidate, proposal.item), adapters)
+    rests_on = later.rests_on.id if later.rests_on is not None else None
+    return _Checked((stated, *first, *later.checks), read, proposal, rests_on)
 
 
 def _quotes(proposal: StructureProposal) -> list[str]:
@@ -198,13 +220,13 @@ async def _kept(
 
 
 def _row(
-    proposal: StructureProposal,
     owners: tuple[StructureOwner, uuid.UUID, str],
     checked: _Checked,
     kept: Mapping[str, uuid.UUID],
     now: datetime,
 ) -> ProposalRow:
     owner, proposer_id, origin = owners
+    proposal = checked.proposal
     return ProposalRow(
         id=uuid.uuid4(),
         createdAt=now,
@@ -223,7 +245,7 @@ def _row(
         reviewedById=None,
         reviewedAt=None,
         reviewNote=None,
-        claimId=None,
+        claimId=checked.rests_on,
     )
 
 

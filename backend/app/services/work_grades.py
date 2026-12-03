@@ -26,7 +26,7 @@ from app.research.evidence import (
     WorkRegistry,
     canonical_url,
 )
-from app.research.source_titles import junk_title, title_words
+from app.research.source_titles import junk_title, title_words, usable_title
 from app.research.supplied_sources import doi_address
 from app.research.web_trust import web_trust
 from app.sources.archive_items import archive_items
@@ -46,6 +46,7 @@ __all__ = [
     "DoiRegistries",
     "WorkGrade",
     "WorkMatch",
+    "archive_described",
     "cited_doi",
     "copy_grade",
     "doi_registries",
@@ -195,16 +196,38 @@ async def item_grade(registries: DoiRegistries, identifier: str) -> WorkGrade | 
     if registries.items is None:
         return None
     item = await _item(registries.items, identifier)
-    kind = published_kind(item, library_collections()) if item is not None else None
+    return None if item is None else _item_grade(item, registries.items.name)
+
+
+async def archive_described(
+    document: SourceDocument, registries: DoiRegistries, identifier: str
+) -> SourceDocument:
+    reader = registries.items
+    item = None if reader is None else await _item(reader, identifier)
+    if reader is None or item is None:
+        return document
+    described = _described_by_item(document, item)
+    grade = _item_grade(item, reader.name)
+    return described if grade is None else with_grade(described, grade)
+
+
+def _described_by_item(document: SourceDocument, item: ArchiveItem) -> SourceDocument:
+    title = usable_title(item.title)
+    changes = {
+        "authors": list(item.creators),
+        "published": None if item.year is None else f"{item.year:04d}",
+        "publisher": item.publisher,
+    } | ({"title": title} if title is not None else {})
+    return document.model_copy(update={"item": document.item.model_copy(update=changes)})
+
+
+def _item_grade(item: ArchiveItem, found_in: str) -> WorkGrade | None:
+    kind = published_kind(item, library_collections())
     if kind is None:
         return None
     source_type, trust = classify(kind)
     return WorkGrade(
-        trust=trust,
-        found_in=registries.items.name,
-        source_type=source_type,
-        record=identifier,
-        matched=BY_COPY,
+        trust=trust, found_in=found_in, source_type=source_type, record=item.identifier, matched=BY_COPY
     )
 
 

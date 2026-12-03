@@ -10,9 +10,9 @@ from pydantic import Field, field_validator, model_validator
 from app.models.knowledge import QUOTE_MAX_CHARS
 
 from .archive_copies import original_address
-from .base import ContractModel, HttpsUrl, absent
+from .base import ContractModel, absent
 from .candidate_gates import Gate, GateOutcome
-from .evidence import canonical_url, personal_data_in
+from .evidence import SourceUrl, canonical_url, personal_data_in
 from .open_work import TASK_KEY_MAX_CHARS, parse_task_key
 from .open_work_gap_keys import GAP_TASK, is_gap_detail
 from .review_switch import ProposalOutcome
@@ -71,7 +71,7 @@ class ProposedQuote(ContractModel):
 
 
 class ProposedSource(ContractModel):
-    url: HttpsUrl
+    url: SourceUrl
     title: str = Field(min_length=1, max_length=TITLE_MAX_CHARS)
     licence: str | None = Field(default=None, min_length=1, max_length=LICENCE_MAX_CHARS)
     doi: str | None = Field(default=None, min_length=1, max_length=DOI_MAX_CHARS, exclude_if=absent)

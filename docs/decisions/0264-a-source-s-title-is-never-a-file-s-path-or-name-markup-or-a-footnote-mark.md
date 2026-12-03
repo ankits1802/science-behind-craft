@@ -20,6 +20,7 @@ and `docs/contracts/nightly-upkeep.md` (step 1). No migration.
 | The title rule it extends and the repair it adds to | [decision 0149](0149-a-fact-readers-can-see.md), item 8 |
 | The one cleaning every metadata string passes | [decision 0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md), item 1 |
 | The night that re-reads every cited source | [nightly-upkeep.md](../contracts/nightly-upkeep.md), step 1 |
+| What amended it | [decision 0268](0268-a-structure-item-rests-on-the-held-fact-that-states-it-a-source-s-address-drops-its-tracking-and-an-archive-item-is-described-by-its-record.md): an archive full-text page's `Full text of "..."` is read as the title it quotes and counted misread (items 1 and 3) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

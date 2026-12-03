@@ -7,6 +7,7 @@ from pydantic import Field, TypeAdapter, field_validator, model_validator
 
 from .base import ContractModel, PartialDate
 from .blocks import AFTER_COLOURS_MAX, AFTER_TEXT_MAX_CHARS
+from .candidate_gates import GATES
 from .colours import ColourWord
 from .crafts import SLUG_MAX_CHARS
 from .evidence import canonical_url, personal_data_in
@@ -34,6 +35,7 @@ __all__ = [
     "GI_RECORD",
     "GLOSSARY_TERM",
     "GROUP_NAME",
+    "HELD_CHECK",
     "NATIVE_NAME",
     "OPEN_QUESTION",
     "PENDING_STATUS",
@@ -110,7 +112,8 @@ STRUCTURE_STATUSES = ("PENDING", "APPROVED", "REJECTED", "REFUSED")
 PENDING_STATUS, APPROVED_STATUS, REJECTED_STATUS, REFUSED_STATUS = STRUCTURE_STATUSES
 STORED, WRITTEN, REFUSED = "STORED", "WRITTEN", "REFUSED"
 STRUCTURE_OUTCOMES = (STORED, WRITTEN, REFUSED)
-CHECK_KINDS = ("STATED", "QUOTES", "SOURCE")
+HELD_CHECK = "HELD"
+CHECK_KINDS = ("STATED", *GATES, HELD_CHECK)
 CONFLICT_CLAIMS_MIN = 2
 CONFLICT_CLAIMS_MAX = 6
 SPECIES_MAX = 8
@@ -122,6 +125,10 @@ NOTE_MAX_CHARS = 500
 LANGUAGE_MAX_CHARS = 35
 STATEMENT_MIN_CHARS = 20
 CONFLICT_EVIDENCE = "a conflict names the held facts that disagree; it gives no new fact or task"
+HELD_EVIDENCE = (
+    "an item that rests on a held fact names it as claim_id and gives no field, statement, sources or task; "
+    "a conflict or a group name rests on none"
+)
 GROUP_NAME_EVIDENCE = (
     "a group name gives the sources whose quotes state it, and no field, statement or task: it only keeps "
     "the name out of AI pictures and is never shown as a fact"
@@ -295,6 +302,7 @@ class StructureProposal(ContractModel):
     sources: list[StructureSource] = Field(default_factory=list, max_length=PROPOSAL_SOURCES_MAX)
     task_key: str | None = Field(default=None, min_length=1, max_length=TASK_KEY_MAX_CHARS)
     note: str | None = Field(default=None, min_length=1, max_length=NOTE_MAX_CHARS)
+    claim_id: uuid.UUID | None = None
 
     @field_validator("statement")
     @classmethod
@@ -332,6 +340,9 @@ class StructureProposal(ContractModel):
 
 def _evidence_problem(proposal: StructureProposal) -> str | None:
     kind, gives_fact = proposal.item.kind, proposal.statement is not None or proposal.field is not None
+    if proposal.claim_id is not None:
+        given = gives_fact or bool(proposal.sources) or proposal.task_key is not None
+        return HELD_EVIDENCE if given or kind in (CONFLICT, GROUP_NAME) else None
     if kind == CONFLICT:
         given = gives_fact or bool(proposal.sources) or proposal.task_key is not None
         return CONFLICT_EVIDENCE if given else None
