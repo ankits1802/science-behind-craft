@@ -4,6 +4,8 @@ The pictures lane's list for the chapter builders, made on 3 December 2026 from 
 
 83 pictures, 162 files, 15.2 MB.
 
+**Dropped since (lane finish, 3 December 2026):** `sari-sanganeri-style`, `bagru-sari-honolulu-3967-1`, `dress-materials-stacked`, `field-dyestuffs-e786aec4ffd7`, `field-orange-powder-c006db2d7951`, `field-yellow-lumps-08ad881cb11d`, `field-steel-bowl-paste-0971612355f4`, `field-gloves-efc51e2f02a6`, `field-bucket-3c21250fe5a4`, `field-grounding-rod-a595d443d69d` and `field-long-handled-tool-9abe8f980aeb` are no longer in `img/`; each reason is in `.claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/build-finish.md`. Every other picture below is now on the page.
+
 ## Rules that travel with the files
 
 - **Licences.** Every picture is public domain, CC0, CC BY, CC BY-SA, CC BY-NC, CC BY-NC-SA, CC BY-ND, the V&A's non-commercial terms, or a field photograph. KalaVigyan is non-commercial, so NC is allowed (owner, 2026-11-28).
