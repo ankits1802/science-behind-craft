@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { GitCompareArrows, X } from "lucide-react";
 
 import { ListedSources } from "@/components/answer/CitedReading";
@@ -10,6 +9,7 @@ import { DatasetCredit } from "@/components/DatasetCredit";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { buttonLook } from "@/components/ui/button";
 import { IconButton } from "@/components/ui/IconButton";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { compareHref, COMPARE_CRAFTS_MAX } from "@/lib/comparePage";
 import { PLACE_ROLE_LABEL } from "@/lib/craftPlaces";
 import type { DistrictCraft, DistrictCrafts } from "@/lib/districtCraftsContract";
@@ -19,9 +19,9 @@ import { datasetIndex } from "@/lib/regionView";
 function CraftRow({ entry }: { entry: DistrictCraft }) {
   return (
     <li className="grid min-w-0 gap-1 border-t border-rule py-3" data-testid="district-craft">
-      <Link href={entry.craft.path} className="kv-link min-w-0 break-words font-reading text-body">
+      <SiteLink href={entry.craft.path} className="kv-link min-w-0 break-words font-reading text-body">
         {entry.craft.name}
-      </Link>
+      </SiteLink>
       <p className="font-ui text-label text-ink-2">{entry.roles.map((role) => PLACE_ROLE_LABEL[role]).join(" · ")}</p>
       <BasisLine basis={entry.basis} />
     </li>
@@ -54,10 +54,10 @@ function LandStory({ district, reduce }: { district: DistrictCrafts; reduce: boo
 function CompareLink({ href }: { href: string }) {
   return (
     <ActionGroup align="start">
-      <Link href={href} {...buttonLook({ variant: "quiet" })}>
+      <SiteLink href={href} {...buttonLook({ variant: "quiet" })}>
         <GitCompareArrows className="h-4 w-4 shrink-0" aria-hidden />
         Compare these crafts
-      </Link>
+      </SiteLink>
     </ActionGroup>
   );
 }

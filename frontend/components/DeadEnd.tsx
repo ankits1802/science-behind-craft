@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { KeyRound, Lock, SearchX, ServerOff, TriangleAlert, WifiOff } from "lucide-react";
@@ -10,6 +9,7 @@ import { DynamicIslandNav } from "@/components/DynamicIslandNav";
 import { ErrorBrand, ErrorPanel, type ErrorTone } from "@/components/ErrorPanel";
 import { SkipLink } from "@/components/shell/ShellFrame";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { errorCopy, errorKindOf, retryDelaySeconds, type ErrorKind } from "@/lib/errorKind";
 import { signInHref } from "@/lib/sessionReturn";
 
@@ -103,26 +103,26 @@ function errorActions(kind: ErrorKind, ways: Ways): ReactNode {
           <Button type="button" variant="quiet" onClick={ways.goBack}>
             Go back
           </Button>
-          <Link href={ways.home} {...PRIMARY}>
+          <SiteLink href={ways.home} {...PRIMARY}>
             Home
-          </Link>
+          </SiteLink>
         </>
       );
     case "forbidden":
       return ways.requestHref ? (
-        <Link href={ways.requestHref} {...PRIMARY}>
+        <SiteLink href={ways.requestHref} {...PRIMARY}>
           Request access
-        </Link>
+        </SiteLink>
       ) : (
-        <Link href={ways.home} {...PRIMARY}>
+        <SiteLink href={ways.home} {...PRIMARY}>
           Home
-        </Link>
+        </SiteLink>
       );
     case "session":
       return (
-        <Link href={ways.signIn} {...PRIMARY}>
+        <SiteLink href={ways.signIn} {...PRIMARY}>
           Sign in again
-        </Link>
+        </SiteLink>
       );
     case "server":
       return (
@@ -130,9 +130,9 @@ function errorActions(kind: ErrorKind, ways: Ways): ReactNode {
           <Button type="button" variant="primary" onClick={ways.retry}>
             Try again
           </Button>
-          <Link href={ways.home} {...QUIET}>
+          <SiteLink href={ways.home} {...QUIET}>
             Home
-          </Link>
+          </SiteLink>
         </>
       );
     default:

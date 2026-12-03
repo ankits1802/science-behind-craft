@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { BookMarked, ListOrdered, MapPinned } from "lucide-react";
 
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { ClientToolCall, VoiceTurn } from "@/lib/voiceContract";
 import { toolCallSignature } from "@/lib/voiceRules";
 
@@ -38,10 +38,10 @@ function chipFor(call: ClientToolCall, turn: VoiceTurn, context: TurnActionConte
         );
       }
       return (
-        <Link key={key} href={`/crafts/${encodeURIComponent(call.parameters.craftSlug)}?tab=region`} className={CHIP}>
+        <SiteLink key={key} href={`/crafts/${encodeURIComponent(call.parameters.craftSlug)}?tab=region`} className={CHIP}>
           <MapPinned className="h-3.5 w-3.5" aria-hidden />
           Map
-        </Link>
+        </SiteLink>
       );
     case "open_stage": {
       const name = context.stages.get(call.parameters.stageId);

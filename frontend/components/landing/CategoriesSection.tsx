@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { FamilySwatch } from "@/components/crafts/FamilySwatch";
 import type { FamilyBlock } from "@/components/landing/landingCollection";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { shelfSubLine } from "@/lib/atlasCollection";
 import { numberWord } from "@/lib/atlasIndex";
@@ -23,13 +22,13 @@ function Family({ family }: { family: FamilyBlock }) {
   return (
     <li className="grid content-start gap-3 border-t border-ink-1 pt-3.5" data-testid="landing-family">
       <h3 className="m-0">
-        <Link href={family.href} className="group flex items-center gap-3">
+        <SiteLink href={family.href} className="group flex items-center gap-3">
           <FamilySwatch material={family.material} className="h-[42px] w-[34px]" />
           <span className="grid min-w-0 gap-0.5">
             <span className="font-reading text-h3 text-ink-1 group-hover:text-indigo group-hover:underline group-hover:decoration-1 group-hover:underline-offset-3">{family.name}</span>
             <span className="font-ui text-label text-ink-3 [font-variant-numeric:lining-nums_tabular-nums]">{[`${family.count} crafts`, monographs].filter(Boolean).join(" · ")}</span>
           </span>
-        </Link>
+        </SiteLink>
       </h3>
       {family.subFamilies.length ? <p className="font-ui text-label text-ink-3">{shelfSubLine(family.subFamilies)}</p> : null}
       <p>

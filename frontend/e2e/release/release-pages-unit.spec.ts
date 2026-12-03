@@ -1,11 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+import { opensAsDocument } from "@/lib/builtMonographs";
+
+import { builtMonographs } from "../../next.config";
+
 import { KEY_PAGES, auditPaths, expectedStatus, pageProblems, returnsTo, type KeyPage, type PageSeen } from "./keyPages";
 
 const DOCUMENT_PAGE: KeyPage = { name: "Kutch Ajrakh", path: "/crafts/Kutch-Ajrakh", marker: { kind: "document", heading: /Ajrakh/ }, audit: true };
 const MISSING_PAGE: KeyPage = { name: "Missing", path: "/no-such-page-e2e", marker: { kind: "not-found" }, audit: false };
 const ASK_PAGE: KeyPage = { name: "Ask", path: "/ask", marker: { kind: "shell" }, audit: true };
 const LOGIN_PAGE: KeyPage = { name: "Sign in", path: "/login", marker: { kind: "sign-in" }, audit: true };
+const BUILT_PAGE: KeyPage = { name: "Blue Pottery of Jaipur", path: "/crafts/Blue-Pottery-Of-Jaipur", marker: { kind: "built", heading: /Blue Pottery/i }, audit: false };
 
 function seen(overrides: Partial<PageSeen> = {}): PageSeen {
   return {
@@ -33,8 +38,38 @@ test("the key pages cover the landing, atlas, Kutch Ajrakh, three more curated c
   for (const path of ["/", "/crafts", "/crafts/Kutch-Ajrakh", "/crafts/Kasuti-Embroidery", "/crafts/Cane-Bamboo-Craft", "/categories/Textiles-Based-Craft-Category", "/map", "/login", "/ask", "/connect"]) {
     expect(paths).toContain(path);
   }
-  const documents = KEY_PAGES.filter((page) => page.marker.kind === "document" && page.path !== "/crafts/Kutch-Ajrakh" && page.path !== "/crafts/Cane-Bamboo-Craft");
-  expect(documents.length).toBeGreaterThanOrEqual(3);
+  const curated = KEY_PAGES.filter((page) => ["document", "built"].includes(page.marker.kind) && page.path !== "/crafts/Kutch-Ajrakh" && page.path !== "/crafts/Cane-Bamboo-Craft");
+  expect(curated.length).toBeGreaterThanOrEqual(3);
+});
+
+test("a craft served from its built page is checked as built, and generated documents stay checked beside it", () => {
+  const built = builtMonographs().join(",");
+  const crafts = KEY_PAGES.filter((page) => page.path.startsWith("/crafts/"));
+  for (const page of crafts) {
+    if (page.marker.kind === "built" || page.marker.kind === "document") expect(page.marker.kind === "built", page.path).toBe(opensAsDocument(page.path, built));
+  }
+  expect(KEY_PAGES.find((page) => page.path === BUILT_PAGE.path)?.marker).toEqual(BUILT_PAGE.marker);
+  expect(crafts.filter((page) => page.marker.kind === "document" && page.path !== "/crafts/Cane-Bamboo-Craft").length).toBeGreaterThanOrEqual(2);
+});
+
+test("a built monograph that answers 200 and draws its heading, a chapter section and a cited sentence passes", () => {
+  expect(expectedStatus(BUILT_PAGE.marker)).toBe(200);
+  expect(pageProblems(BUILT_PAGE, seen({ finalPath: BUILT_PAGE.path, heading: "Blue Pottery of Jaipur", shape: { heading: "Blue Pottery of Jaipur", chapters: 19, citations: 401 } }))).toEqual([]);
+});
+
+test("a built monograph with the wrong heading, no chapter section, no cited sentence or a 404 fails on each", () => {
+  const problems = pageProblems(BUILT_PAGE, seen({ status: 404, shape: { heading: "Kutch Ajrakh", chapters: 0, citations: 0 } }));
+  expect(problems).toEqual([
+    "the page answered 404; it should answer 200",
+    'the built monograph is headed "Kutch Ajrakh"; it should match /Blue Pottery/i',
+    "the built monograph draws no chapter section",
+    "the built monograph draws no cited sentence"
+  ]);
+  expect(pageProblems(BUILT_PAGE, seen({ shape: { heading: "", chapters: 3, citations: 9 } }))).toEqual(["the built monograph draws no h1"]);
+});
+
+test("a craft page that draws no built monograph says so", () => {
+  expect(pageProblems(BUILT_PAGE, seen({ shape: null }))).toEqual(["the page draws no built monograph"]);
 });
 
 test("a page that should not exist must answer 404 and every other page 200", () => {

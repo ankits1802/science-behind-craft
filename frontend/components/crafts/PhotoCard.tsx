@@ -1,7 +1,6 @@
-import Link from "next/link";
-
 import { PlatePicture } from "@/components/editorial/Plate";
 import { PlateTags } from "@/components/crafts/CollectionPlate";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { AtlasPlate } from "@/lib/atlasCollection";
 import type { CatalogueHero } from "@/lib/craftCatalogueContract";
 import { photoCredit } from "@/lib/editorialText";
@@ -17,7 +16,7 @@ export function heroCredit(hero: CatalogueHero): string {
 
 export function PhotoCard({ plate, hero, big, priority = false, className }: { plate: AtlasPlate; hero: CatalogueHero; big: boolean; priority?: boolean; className?: string }) {
   return (
-    <Link href={plate.href} className={cn("group flex min-w-0 flex-col overflow-hidden rounded-plate border border-rule bg-raised text-ink-1", className)} data-testid="photo-card">
+    <SiteLink href={plate.href} className={cn("group flex min-w-0 flex-col overflow-hidden rounded-plate border border-rule bg-raised text-ink-1", className)} data-testid="photo-card">
       <PlatePicture
         alt={hero.alt}
         sources={pictureSources(hero.url, "lead", hero.width ?? undefined)}
@@ -33,6 +32,6 @@ export function PhotoCard({ plate, hero, big, priority = false, className }: { p
         </span>
         <span className="font-ui text-caption text-ink-3">{heroCredit(hero)}</span>
       </span>
-    </Link>
+    </SiteLink>
   );
 }

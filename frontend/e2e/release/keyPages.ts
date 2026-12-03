@@ -2,6 +2,7 @@ import { ALL_INDIA_CRAFT_SLUG, CATEGORY_FAMILY, CATEGORY_SLUG, COMPARED_CRAFTS, 
 
 export type Marker =
   | { kind: "document"; heading: RegExp }
+  | { kind: "built"; heading: RegExp }
   | { kind: "record"; heading: RegExp }
   | { kind: "hub"; heading: RegExp }
   | { kind: "heading"; heading: RegExp }
@@ -37,7 +38,7 @@ export const KEY_PAGES: readonly KeyPage[] = [
   { name: "Atlas", path: "/crafts", marker: { kind: "heading", heading: /atlas|craft/i }, audit: true },
   { name: "Kutch Ajrakh", path: `/crafts/${CRAFT_SLUG}`, marker: { kind: "document", heading: /Ajrakh/ }, audit: true },
   { name: "Bastar Dhokra", path: "/crafts/Bastar-Dhokra", marker: { kind: "document", heading: /Dhokra/ }, audit: true },
-  { name: "Blue Pottery of Jaipur", path: "/crafts/Blue-Pottery-Of-Jaipur", marker: { kind: "document", heading: /Blue Pottery/i }, audit: false },
+  { name: "Blue Pottery of Jaipur", path: "/crafts/Blue-Pottery-Of-Jaipur", marker: { kind: "built", heading: /Blue Pottery/i }, audit: false },
   { name: "Machilipatnam Kalamkari", path: "/crafts/Machilipatnam-Kalamkari", marker: { kind: "document", heading: /Kalamkari/ }, audit: false },
   { name: "A craft without a monograph", path: `/crafts/${UNCURATED_CRAFT_SLUG}`, marker: { kind: "record", heading: /Kasuti/ }, audit: true },
   { name: "A family", path: `/crafts/${ALL_INDIA_CRAFT_SLUG}`, marker: { kind: "document", heading: /Cane|Bamboo/i }, audit: false },
@@ -70,12 +71,22 @@ function headingProblems(what: string, heading: string, pattern: RegExp): string
   return pattern.test(heading) ? [] : [`${what} is headed "${heading}"; it should match ${pattern}`];
 }
 
-function shapeProblems(marker: Extract<Marker, { kind: "document" | "record" | "hub" }>, shape: DrawnShape | null): string[] {
-  const what = { document: "the monograph", record: "the craft record", hub: "the category hub" }[marker.kind];
+type ShapedMarker = Extract<Marker, { kind: "document" | "built" | "record" | "hub" }>;
+
+const SHAPE_NAMES: Record<ShapedMarker["kind"], string> = { document: "the monograph", built: "the built monograph", record: "the craft record", hub: "the category hub" };
+
+const COUNTED: Partial<Record<ShapedMarker["kind"], { chapters: string; citations: string }>> = {
+  document: { chapters: "the monograph draws no chapter", citations: "the monograph draws no citation" },
+  built: { chapters: "the built monograph draws no chapter section", citations: "the built monograph draws no cited sentence" }
+};
+
+function shapeProblems(marker: ShapedMarker, shape: DrawnShape | null): string[] {
+  const what = SHAPE_NAMES[marker.kind];
   if (!shape) return [`the page draws no ${what.replace(/^the /, "")}`];
   const problems = headingProblems(what, shape.heading, marker.heading);
-  if (marker.kind === "document" && shape.chapters === 0) problems.push("the monograph draws no chapter");
-  if (marker.kind === "document" && shape.citations === 0) problems.push("the monograph draws no citation");
+  const counted = COUNTED[marker.kind];
+  if (counted && shape.chapters === 0) problems.push(counted.chapters);
+  if (counted && shape.citations === 0) problems.push(counted.citations);
   return problems;
 }
 
@@ -90,6 +101,7 @@ function markerProblems(page: KeyPage, seen: PageSeen): string[] {
   const { marker } = page;
   switch (marker.kind) {
     case "document":
+    case "built":
     case "record":
     case "hub":
       return shapeProblems(marker, seen.shape);

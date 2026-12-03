@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -14,6 +13,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ApiError } from "@/lib/api";
 import { ACCESS_STATUS_HEADER, accessRefusalKind, type AccessRefusalKind } from "@/lib/accessRoster";
 import { takeSignInReturn } from "@/lib/sessionReturn";
@@ -49,9 +49,9 @@ function Requested({ email }: { email: string }) {
       <div role="status" data-testid="signup-pending" className="grid gap-6">
         <p className="m-0 font-reading text-body text-ink-1">Open the link we sent to confirm your address and choose a password. An administrator then reviews your request.</p>
         <ActionGroup fill>
-          <Link href="/login" {...buttonLook({ variant: "primary" })}>
+          <SiteLink href="/login" {...buttonLook({ variant: "primary" })}>
             Go to sign in
-          </Link>
+          </SiteLink>
         </ActionGroup>
       </div>
     </AuthShell>
@@ -159,9 +159,9 @@ export default function SignUpPage() {
 
       <AuthLinkLine>
         Already approved?{" "}
-        <Link href="/login" className="kv-link">
+        <SiteLink href="/login" className="kv-link">
           Sign in
-        </Link>
+        </SiteLink>
       </AuthLinkLine>
     </AuthShell>
   );

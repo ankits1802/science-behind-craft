@@ -4,9 +4,11 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 import { getPathMatch } from "next/dist/shared/lib/router/utils/path-match";
+import Link from "next/link";
 
+import { SiteLink } from "@/components/ui/SiteLink";
 import { atlasPlate, hasCuratedCoverage, isMonograph } from "@/lib/atlasCollection";
-import { hasBuiltMonograph } from "@/lib/builtMonographs";
+import { hasBuiltMonograph, opensAsDocument } from "@/lib/builtMonographs";
 import { parseCraftCatalogue, type CatalogueCraft, type CraftCatalogue } from "@/lib/craftCatalogueContract";
 
 import nextConfig, { APPROVED_MONOGRAPHS, BUILT_PAGE_FILE, builtMonographRewrite, builtMonographs } from "../next.config";
@@ -43,6 +45,10 @@ function publicTree(): string {
 
 function catalogue(): CraftCatalogue {
   return parseCraftCatalogue(JSON.parse(readFileSync(join(SHARED, "craft.catalogue.golden.json"), "utf8")));
+}
+
+function linkType(href: string): unknown {
+  return SiteLink({ href, children: "Read" }).type;
 }
 
 function withBuilt<T>(listed: string, read: () => T): T {
@@ -115,4 +121,32 @@ test("the landing's field counts read only crafts with curated coverage, never a
   const source = readFileSync(join(__dirname, "..", "components", "landing", "fieldCoverageServer.ts"), "utf8");
   expect(source).toContain(".filter(hasCuratedCoverage)");
   expect(source).not.toContain("isMonograph");
+});
+
+test("a link to a craft with a built page is a plain anchor that loads the page as a document, and a link to any other craft stays the client router's", () => {
+  withBuilt(`other-craft,${FOLDER}`, () => {
+    for (const href of [`/crafts/${SANGANERI}`, `/crafts/${FOLDER}`, `/crafts/${SANGANERI}#dough`, `/crafts/${SANGANERI}?tab=region`, `/crafts/${SANGANERI}/`]) expect(linkType(href), href).toBe("a");
+    for (const href of ["/crafts/Bagru-Hand-Block-Printing", `/crafts/${SANGANERI}-Revival`, `/crafts/${SANGANERI}/hi`, `/crafts/${SANGANERI}/monograph`, "/crafts", `/categories/${SANGANERI}`, "/ask"]) expect(linkType(href), href).toBe(Link);
+  });
+  withBuilt("", () => expect(linkType(`/crafts/${SANGANERI}`)).toBe(Link));
+});
+
+test("a built craft's plate links to its address through a plain anchor that keeps the link's look", () => {
+  const crafts = catalogue();
+  const plain = crafts.crafts.find((craft) => craft.depth.coverage === null);
+  if (!plain) throw new Error("the golden catalogue holds a craft without coverage");
+  const family = crafts.categories.find((category) => category.id === plain.categoryId) ?? crafts.categories[0];
+  const href = atlasPlate(family, plain).href;
+  const built = withBuilt(plain.slug.toLowerCase(), () => SiteLink({ href, className: "group block", children: plain.displayName }));
+  expect(built.type).toBe("a");
+  expect(built.props).toMatchObject({ href: `/crafts/${encodeURIComponent(plain.slug)}`, className: "group block", children: plain.displayName });
+  expect(withBuilt("", () => SiteLink({ href, className: "group block", children: plain.displayName })).type).toBe(Link);
+});
+
+test("only an address on this site opens as a document; another site's never does", () => {
+  expect(opensAsDocument(`/crafts/${SANGANERI}`, FOLDER)).toBe(true);
+  expect(opensAsDocument(`/crafts/${encodeURIComponent(SANGANERI)}`, FOLDER)).toBe(true);
+  expect(opensAsDocument(`//example.org/crafts/${SANGANERI}`, FOLDER)).toBe(false);
+  expect(opensAsDocument(`https://example.org/crafts/${SANGANERI}`, FOLDER)).toBe(false);
+  expect(opensAsDocument(`crafts/${SANGANERI}`, FOLDER)).toBe(false);
 });

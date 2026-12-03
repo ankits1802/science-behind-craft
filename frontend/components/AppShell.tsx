@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactElement, type ReactNode } from "react";
 import { Lock } from "lucide-react";
@@ -20,6 +19,7 @@ import { AccountGate } from "@/components/shell/AccountGate";
 import { ShellFrame } from "@/components/shell/ShellFrame";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { CONNECT_PATH } from "@/lib/connectClients";
 import { browserOffline } from "@/lib/errorKind";
@@ -83,9 +83,9 @@ function Unreachable({ onRetry }: { onRetry: () => void }) {
 function RouteLocked({ title, message }: { title: string; message: string }) {
   return (
     <ErrorPanel screen="forbidden" tone="notice" icon={<Lock className="h-5 w-5" aria-hidden />} title={title} line={message}>
-      <Link href="/ask" {...buttonLook({ variant: "primary" })}>
+      <SiteLink href="/ask" {...buttonLook({ variant: "primary" })}>
         Home
-      </Link>
+      </SiteLink>
     </ErrorPanel>
   );
 }
@@ -100,13 +100,13 @@ function AdminViewHidden({ route, onEnable }: { route: AdminChromeRoute; onEnabl
           Turn admin view back on
         </Button>
         {route.alternative ? (
-          <Link href={route.alternative.href} {...buttonLook({ variant: "quiet" })}>
+          <SiteLink href={route.alternative.href} {...buttonLook({ variant: "quiet" })}>
             {route.alternative.label}
-          </Link>
+          </SiteLink>
         ) : null}
-        <Link href="/ask" {...buttonLook({ variant: "quiet" })}>
+        <SiteLink href="/ask" {...buttonLook({ variant: "quiet" })}>
           Home
-        </Link>
+        </SiteLink>
       </ActionGroup>
     </section>
   );

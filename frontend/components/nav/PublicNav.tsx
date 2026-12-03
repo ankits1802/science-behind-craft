@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import type { BarLink } from "@/components/nav/Appbar";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export const ATLAS_CATEGORIES_HREF = "/crafts#atlas-index";
 
@@ -26,9 +26,9 @@ export function PublicNavLinks({ links }: { links: readonly BarLink[] }) {
   return (
     <nav className="kv-pnav" aria-label="Reading" data-testid="public-nav">
       {links.map((link) => (
-        <Link key={link.label} href={link.href} className="kv-pnav-link" aria-current={link.current ? "page" : undefined}>
+        <SiteLink key={link.label} href={link.href} className="kv-pnav-link" aria-current={link.current ? "page" : undefined}>
           {link.label}
-        </Link>
+        </SiteLink>
       ))}
     </nav>
   );
