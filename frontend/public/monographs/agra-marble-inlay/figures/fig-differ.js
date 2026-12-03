@@ -4,6 +4,8 @@ BP.figure('fig-differ', function (fig, kit) {
   if (!bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button[data-group]'));
   var cards = Array.prototype.slice.call(fig.querySelectorAll('.dr-card'));
+  var folds = Array.prototype.slice.call(fig.querySelectorAll('.dr-more'));
+  if (window.matchMedia && window.matchMedia('(min-width: 1024px)').matches) folds.forEach(function (fold) { fold.open = true; });
 
   function labelOf(button) {
     return button.firstChild && button.firstChild.nodeType === 3 ? button.firstChild.textContent.trim() : button.textContent.trim();
