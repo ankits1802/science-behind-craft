@@ -1,0 +1,67 @@
+{
+ "type": "FeatureCollection",
+ "name": "ttz-boundary (D4)",
+ "source": {
+  "title": "Rajya Sabha, Two Hundred Sixty Second Report on Effects of Pollution on Taj (July 2015), para 5, describing the TTZ Authority's notification of 17 May 1999",
+  "url": "https://web.archive.org/web/20250804211309id_/https://ttzauthority.com/Admin/uploads/PARLIAMENT%20262%20REPORT.pdf",
+  "lines": "128-131 as read_source numbers them",
+  "read": "2026-12-04",
+  "grade": "C (host)",
+  "quote_as_extracted": "the trapezium (area 10400 sq.km.) bounded between 260 45'N & 770 15'E to 27o 45' N & 770 15'E in the west of the Taj Mahal and in the East of Taj Mahal between 27000'N & 78030'E to 27030'N & 78030'E",
+  "reading": "The PDF's degree signs extract as '0' or 'o' (260 45'N is 26°45'N; 27000'N is 27°00'N; 78030'E is 78°30'E). Read so, the west side runs along 77°15'E from 26°45'N to 27°45'N and the east side along 78°30'E from 27°00'N to 27°30'N. The four corners are the report's; the straight edges between them are a reading, not the notified line. The 1999 notification itself (ttzauthority.com GO-17-05-1999.pdf, Wayback 20250804211220) is a scan with no text layer and was not read."
+ },
+ "licence": "none stated (government report); the coordinates are facts, the polygon is drawn from them",
+ "caption": "Drawn from the corner coordinates a Rajya Sabha committee gives (2015). External boundaries of India as depicted by Survey of India.",
+ "area_stated_km2": 10400,
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "name": "Taj Trapezium Zone (corners as stated)"
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       77.25,
+       26.75
+      ],
+      [
+       77.25,
+       27.75
+      ],
+      [
+       78.5,
+       27.5
+      ],
+      [
+       78.5,
+       27.0
+      ],
+      [
+       77.25,
+       26.75
+      ]
+     ]
+    ]
+   }
+  }
+ ],
+ "districts_named": {
+  "NEERI, as the 1996 judgment quotes it": [
+   "Agra",
+   "Mathura",
+   "Ferozabad",
+   "Bharatpur"
+  ],
+  "district codes from the site's records (place-data.json)": {
+   "Agra": 118,
+   "Mathura": 167,
+   "Firozabad": 143,
+   "Hathras": 163,
+   "Etah": 138,
+   "Bharatpur": 91
+  }
+ }
+}
