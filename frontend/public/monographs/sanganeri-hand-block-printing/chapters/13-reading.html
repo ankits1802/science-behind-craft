@@ -1,0 +1,325 @@
+<section class="kv-ch" id="reading" data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
+<style>
+#reading .rd-block { margin-top: var(--space-2); }
+#reading .htr { padding: var(--space-5) var(--space-4); background: var(--sunk); border-top: 1px solid var(--ink-1); }
+#reading .htr .rd-d { margin-top: var(--space-1); }
+#reading .htr-demo { margin-top: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+#reading .htr-k { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 2px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); }
+#reading .htr-grades { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+#reading .htr-grades li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: var(--space-2); align-items: baseline; }
+#reading .htr-grades .rel { position: relative; top: 1px; }
+#reading .htr-grades b { font: 600 var(--text-label)/1 var(--font-ui); }
+#reading .htr-more { margin-top: var(--space-4); font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+#reading .htr-more a { color: var(--indigo); text-underline-offset: 3px; }
+#reading .rd-h { font: 400 var(--text-h3)/var(--lh-h3) var(--font-headline); color: var(--ink-1); }
+#reading .rd-d { margin-top: var(--space-2); max-width: 60ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#reading .st { border-top: 1px solid var(--ink-1); }
+#reading .st > summary { display: grid; gap: 2px; padding: var(--space-4) 0; cursor: pointer; list-style: none; }
+#reading .st > summary::-webkit-details-marker { display: none; }
+#reading .st > summary .rd-h::after { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-inline-start: 0.6em; border-inline-end: 2px solid var(--indigo); border-block-end: 2px solid var(--indigo); transform: translateY(-0.2em) rotate(45deg); }
+#reading .st[open] > summary .rd-h::after { transform: translateY(0.05em) rotate(-135deg); }
+#reading .st-list { display: grid; gap: var(--space-3); margin: 0 0 var(--space-4); padding-inline-start: 1.4em; font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#reading .st-list li::marker { font: 600 var(--text-label)/1 var(--font-ui); color: var(--ink-3); }
+#reading .st-go { font: 500 var(--text-label)/1.4 var(--font-ui); white-space: nowrap; }
+#reading .asknext { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+#reading .asknext a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-height: 44px; padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); color: var(--ink-1); text-decoration: none; }
+#reading .asknext .aq { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+#reading .asknext .ago { display: inline-flex; align-items: center; gap: 6px; color: var(--indigo); font: 500 var(--text-label)/1 var(--font-ui); }
+#reading .asknext .ago svg { width: 14px; height: 14px; }
+#reading .asknext a:hover .aq { color: var(--indigo-hover); }
+#fig-quiz .qz-list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+@media (min-width: 1024px) { #fig-quiz .qz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+#fig-quiz .qz { min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#fig-quiz .qz-n { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: lining-nums; }
+#fig-quiz .qz-q { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-blank { display: inline-block; width: 4.5em; height: 1em; margin-inline: 2px; vertical-align: -0.15em; border-bottom: 2px solid var(--ink-1); }
+#fig-quiz .qz-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+#fig-quiz .qz-opts button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--chip-h); padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--ground); color: var(--ink-1); font: 500 var(--text-label)/1 var(--font-ui); cursor: pointer; }
+@media (pointer: coarse) { #fig-quiz .qz-opts button { min-height: var(--chip-h-touch); } }
+#fig-quiz .qz-opts button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-quiz .qz-mark:empty { display: none; }
+#fig-quiz .qz-mark { font: 400 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); }
+#fig-quiz .qz-ans { margin-top: var(--space-3); }
+#fig-quiz .qz-ans > summary { display: inline-flex; align-items: center; min-height: 2rem; cursor: pointer; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+#fig-quiz .qz-ans[open] > summary { color: var(--ink-2); text-decoration: none; }
+#fig-quiz .qz-ans p { margin-top: var(--space-2); padding-inline-start: 12px; border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-score { margin-top: var(--space-4); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+@media print { #fig-quiz .qz-ans > summary { display: none; } #fig-quiz .qz-ans::details-content { content-visibility: visible; display: block; } }
+#fig-words .fig-key { margin-bottom: var(--space-4); }
+#fig-words .gl { display: grid; gap: 0 var(--space-6); margin: 0; }
+@media (min-width: 768px) { #fig-words .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-words .gl-e { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-words .gl-e[hidden] { display: none; }
+#fig-words dt { font: 400 1.0625rem/1.35 var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-words dt i { font-style: italic; }
+#fig-words dd { margin: 0; min-width: 0; }
+#fig-words .gl-g { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-words .gl-d { font: 500 var(--text-label)/1.4 var(--font-ui); }
+#fig-words .gl-by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+@media print { #fig-words .fig-key { display: none; } #fig-words .gl-e[hidden] { display: grid; } #reading .st > summary .rd-h::after { content: none; } #reading .st::details-content { content-visibility: visible; display: block; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="reading-h">The page again in twelve sentences, sixteen questions to test it, and the workshop’s words as their sources gloss them</h2>
+<p class="t-lede"><span class="s" data-src="8021a8c8">Alizarin is used because the dye reacts with two mordants at two different locations on the same print, giving two different shades.</span> <span class="s" data-src="8554c29f">In tapai, the alkali of cow dung and the heat of the sun’s rays bleach the ground colour, which alizarin has over-dyed, white again.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<div class="htr" role="group" aria-labelledby="reading-how-h">
+<h3 class="rd-h" id="reading-how-h">How to read this page</h3>
+<p class="rd-d">Every numeral opens a source. Try it on this sentence:</p>
+<p class="htr-demo"><span class="s" data-src="3e760c08">In sun bleaching the cloth is laid flat on a river bed and sprinkled with a mild solution of cow dung and water, again as it dries.</span></p>
+<ol class="htr-keys">
+<li><span class="htr-k" aria-hidden="true">a</span><span>The numerals after a sentence name its sources, numbered as they first appear on the page and the same in every chapter.</span></li>
+<li><span class="htr-k" aria-hidden="true">b</span><span>Press one, and it opens each source’s own words, quoted exactly.</span></li>
+<li><span class="htr-k" aria-hidden="true">c</span><span>Under the quote is where it sits in the source: a page, a line or a section.</span></li>
+<li><span class="htr-k" aria-hidden="true">d</span><div><p>Then its grade, which says what kind of evidence it is. The page classes each work by what it is:</p>
+<ul class="htr-grades">
+<li><span class="rel A" aria-hidden="true"></span><span><b>A</b>, a peer-reviewed journal article or conference paper, a statute or regulation, or a standard;</span></li>
+<li><span class="rel B" aria-hidden="true"></span><span><b>B</b>, a government or intergovernmental record, a university, research-institute or design-school publication, a museum record, a scholarly book or historical primary, or a reference work by a named publisher;</span></li>
+<li><span class="rel C" aria-hidden="true"></span><span><b>C</b>, the general web, Wikipedia and news among it;</span></li>
+<li><span class="rel D" aria-hidden="true"></span><span><b>D</b>, unknown.</span></li>
+</ul></div></li>
+</ol>
+<p class="htr-more">Sentences drawn from another craft’s page, in the kin chapter, are counted apart in the source list. From 1200 px wide the margin beside each passage lists its sources by number. <a href="#sources">Every source, numbered once</a> lists them all, and <a href="#kv-cite">Cite this monograph</a> gives the page’s own citation, as text or BibTeX.</p>
+</div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<details class="st" open>
+<summary><span class="rd-h">The student version</span><span class="rd-d">For a reader of 14 to 17: twelve short sentences, each cited as the page’s are, each leading to the chapter that tells it in full.</span></summary>
+<ol class="st-list">
+<li><span class="s" data-src="cb45edae">The GI application specifies that designs on Sanganeri textiles are necessarily repetitive, and that every piece carries buti, buta or jhar designs or a combination of them.</span> <a class="inline st-go" href="#cloth">The cloth</a></li>
+<li><span class="s" data-src="76c52386">A design uses an outline block called rekh, a second outline block called chirai if required, and a filling block called datai, with as many blocks as colours.</span> <a class="inline st-go" href="#block">The block</a></li>
+<li><span class="s" data-src="bcb661f7">Second in the steps, the washed cloth is treated with harda, myrobalan, to prepare it for printing, a step called peela karna or harda rangai.</span> <a class="inline st-go" href="#making">How it is made</a></li>
+<li><span class="s" data-src="7f178718">The tannic acid of harda forms a black colour with syahi, the ferrous mordant, so syahi printed on harda-treated cloth develops a deep black.</span> <a class="inline st-go" href="#chemistry">The chemistry</a></li>
+<li><span class="s" data-src="b8c767ef">In the alizarin bath the colours obtained with the two mordants are red with alum and black with ferrous.</span> <a class="inline st-go" href="#answer">The answer</a></li>
+<li><span class="s" data-src="0db7cb78">The cloth is sun-bleached because alizarin often over-dyes the ground to an off-white or yellow tinge that makes the print look dull.</span> <a class="inline st-go" href="#chemistry">The chemistry</a></li>
+<li><span class="s" data-src="756e697b">Dabu acts as a mechanical resist that keeps dye from the areas it covers; it is used only for indigo patterns and, being thick and sticky, gives no sharp definition.</span> <a class="inline st-go" href="#chemistry">The chemistry</a></li>
+<li><span class="s" data-src="d6f80df0">Sanganer was famous for its dyed and stamped chintzes, and the waters of the Aman-i-Shah were held to possess peculiar properties favourable to dyeing.</span> <a class="inline st-go" href="#why-sanganer">Why Sanganer</a></li>
+<li><span class="s" data-src="83b3965f">Untreated wastewater from Sanganer’s dyeing and printing units, discharged on land, reaches the Amanishah Nallah through small watercourses.</span> <a class="inline st-go" href="#river">The river and the courts</a></li>
+<li><span class="s" data-src="94222d75">The GI application, citing Chandramani Singh, says reports of 1703 and records of 1727 describe taxes levied on printed fabrics.</span> <a class="inline st-go" href="#history">History and trade</a></li>
+<li><span class="s" data-src="afe409cc">In a 2025 study only half of the Sanganer artisans surveyed knew of the GI, and 96.9% did not use it as a marketing tool.</span> <a class="inline st-go" href="#market">Market and the GI</a></li>
+<li><span class="s" data-src="5c9867b9">The GI application states that the art and skill of Sanganeri printing is limited to the Chhipa community, who learned it from their parents and grandparents.</span> <a class="inline st-go" href="#people">People and voices</a></li>
+</ol>
+</details>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-quiz" data-script="/monographs/sanganeri-hand-block-printing/figures/fig-quiz.js" data-facts="0b36a8d4 1683035f 37a66d9a 4de37203 e56fb467 e8fd65b4 74729582 7e8a1430 062713e9 729e31e1 d8e46253 a0d05271 ebfcfab0 c27e6241 c433c075 f34a673c" aria-labelledby="fig-quiz-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-quiz-t">Check yourself: 16 blanks, each a word from a sentence this page cites</h3>
+<p class="chart-dek">Choose the word that fills each blank. The answer opens beneath it as the cited sentence, with the figure or chapter that tells it.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="qz-list">
+<li class="qz" id="fig-quiz-q1">
+<p class="qz-n">Question 1 of 16</p>
+<p class="qz-q">In dyeing, the alizarin reacts with two mordants at different places on one print, giving red where alum was printed and <span class="qz-blank"><span class="vh">blank</span></span> where ferrous was.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 1"><button type="button" aria-pressed="false"><span class="qz-o">blue</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">black</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">yellow</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="0b36a8d4">In dyeing, the alizarin reacts with two mordants at different places on one print, giving red where alum was printed and black where ferrous was.</span> <a class="kv-figref inline" href="#fig-one-bath" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q2">
+<p class="qz-n">Question 2 of 16</p>
+<p class="qz-q">Seventh, <span class="qz-blank"><span class="vh">blank</span></span> or sun bleaching gives the cloth its white background, and the GI application calls it the most typical part of Sanganeri production.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 2"><button type="button" aria-pressed="false"><span class="qz-o">dhulai</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">khulai</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">tapai</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="1683035f">Seventh, tapai or sun bleaching gives the cloth its white background, and the GI application calls it the most typical part of Sanganeri production.</span> <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q3">
+<p class="qz-n">Question 3 of 16</p>
+<p class="qz-q">Syahi is a fermented solution of iron with jaggery and gum; the black was made by keeping horseshoe iron and jaggery in cold water in a closed mud pot for a <span class="qz-blank"><span class="vh">blank</span></span>.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 3"><button type="button" aria-pressed="false"><span class="qz-o">night</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">fortnight</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">year</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="37a66d9a">Syahi is a fermented solution of iron with jaggery and gum; the black was made by keeping horseshoe iron and jaggery in cold water in a closed mud pot for a fortnight.</span> <a class="kv-figref inline" href="#fig-fortnight-pot" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q4">
+<p class="qz-n">Question 4 of 16</p>
+<p class="qz-q">The harda solution gives the fabric a <span class="qz-blank"><span class="vh">blank</span></span> colour.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 4"><button type="button" aria-pressed="false" data-ok><span class="qz-o">creamish yellow</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">pale sky blue</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">deep red</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="4de37203">The harda solution gives the fabric a creamish yellow colour.</span> <a class="kv-figref inline" href="#fig-kin-steps" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q5">
+<p class="qz-n">Question 5 of 16</p>
+<p class="qz-q">Turners known locally as <span class="qz-blank"><span class="vh">blank</span></span> make the printing blocks from dried wood of shisham, gurjan, mango, teak and ardu.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 5"><button type="button" aria-pressed="false"><span class="qz-o">Khatris</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">Kharadis</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">dhobis</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="e56fb467">Turners known locally as Kharadis make the printing blocks from dried wood of shisham, gurjan, mango, teak and ardu.</span> <a class="kv-figref inline" href="#fig-block-woods" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q6">
+<p class="qz-n">Question 6 of 16</p>
+<p class="qz-q">Tenth comes yellow dyeing: four people hold the cloth at its corners while a <span class="qz-blank"><span class="vh">blank</span></span> rubs on turmeric and pomegranate-rind dye with a loose-woven woollen cloth.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 6"><button type="button" aria-pressed="false"><span class="qz-o">second</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">fifth</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">tenth</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="e8fd65b4">Tenth comes yellow dyeing: four people hold the cloth at its corners while a fifth rubs on turmeric and pomegranate-rind dye with a loose-woven woollen cloth.</span> <a class="kv-figref inline" href="#fig-hands" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q7">
+<p class="qz-n">Question 7 of 16</p>
+<p class="qz-q">The ferrous mordant is usually printed with the outline block because it shows a <span class="qz-blank"><span class="vh">blank</span></span> impression at once, so another printer can place the filler block with begar.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 7"><button type="button" aria-pressed="false"><span class="qz-o">red</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">white</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">black</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="74729582">The ferrous mordant is usually printed with the outline block because it shows a black impression at once, so another printer can place the filler block with begar.</span> <a class="kv-figref inline" href="#fig-three-blocks" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q8">
+<p class="qz-n">Question 8 of 16</p>
+<p class="qz-q">Incredible India states that the word Chippa is derived from chappa, which literally means to <span class="qz-blank"><span class="vh">blank</span></span>.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 8"><button type="button" aria-pressed="false"><span class="qz-o">dye</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">print</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">carve</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="7e8a1430">Incredible India states that the word Chippa is derived from chappa, which literally means to print.</span> <a class="kv-figref inline" href="#fig-names" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q9">
+<p class="qz-n">Question 9 of 16</p>
+<p class="qz-q">A survey of Sanganer’s Chhipa hand-block printers took the town’s 250 printing units as its frame and covered 681 men and <span class="qz-blank"><span class="vh">blank</span></span> women.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 9"><button type="button" aria-pressed="false" data-ok><span class="qz-o">34</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">134</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">340</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="062713e9">A survey of Sanganer’s Chhipa hand-block printers took the town’s 250 printing units as its frame and covered 681 men and 34 women.</span> <a class="kv-figref inline" href="#fig-survey" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q10">
+<p class="qz-n">Question 10 of 16</p>
+<p class="qz-q">Dabu paste is mixed from kali mitti, lime, wheat flour and <span class="qz-blank"><span class="vh">blank</span></span> in ratios that depend on the type needed, and every family keeps its own recipe secret.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 10"><button type="button" aria-pressed="false"><span class="qz-o">salt</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">gum</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">oil</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="729e31e1">Dabu paste is mixed from kali mitti, lime, wheat flour and gum in ratios that depend on the type needed, and every family keeps its own recipe secret.</span> <a class="kv-figref inline" href="#fig-dabu-cracks" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q11">
+<p class="qz-n">Question 11 of 16</p>
+<p class="qz-q">The Imperial Gazetteer placed Sanganer town on the <span class="qz-blank"><span class="vh">blank</span></span> river, 7 miles south of Jaipur city.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 11"><button type="button" aria-pressed="false"><span class="qz-o">Banas</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">Sanjaria</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">Aman-i-Shah</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="d8e46253">The Imperial Gazetteer placed Sanganer town on the Aman-i-Shah river, 7 miles south of Jaipur city.</span> <a class="inline st-go" href="#why-sanganer">Why Sanganer</a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q12">
+<p class="qz-n">Question 12 of 16</p>
+<p class="qz-q">Sanganeri Hand Block Printing appeared in GI Journal number 30, available from 16 September 2009, and received certificate number <span class="qz-blank"><span class="vh">blank</span></span> dated 19 March 2010.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 12"><button type="button" aria-pressed="false" data-ok><span class="qz-o">119</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">147</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">150</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="a0d05271">Sanganeri Hand Block Printing appeared in GI Journal number 30, available from 16 September 2009, and received certificate number 119 dated 19 March 2010.</span> <a class="kv-figref inline" href="#fig-kin-steps" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q13">
+<p class="qz-n">Question 13 of 16</p>
+<p class="qz-q">In 2003 the High Court directed the effluent plant’s cost to be shared 25% by the Central Government, 25% by the State and <span class="qz-blank"><span class="vh">blank</span></span> by the units’ association.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 13"><button type="button" aria-pressed="false"><span class="qz-o">10%</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">25%</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">50%</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="ebfcfab0">In 2003 the High Court directed the effluent plant’s cost to be shared 25% by the Central Government, 25% by the State and 50% by the units’ association.</span> <a class="inline st-go" href="#river">The river and the courts</a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q14">
+<p class="qz-n">Question 14 of 16</p>
+<p class="qz-q">A wrapped garment, probably printed at Sanganer about 1855-1879, bears a black octroi or tax collection stamp; the V&amp;A notes printed cloths were subject to levies until Indian Independence in <span class="qz-blank"><span class="vh">blank</span></span>.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 14"><button type="button" aria-pressed="false"><span class="qz-o">1857</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">1947</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1703</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="c27e6241">A wrapped garment, probably printed at Sanganer about 1855-1879, bears a black octroi or tax collection stamp; the V&amp;A notes printed cloths were subject to levies until Indian Independence in 1947.</span> <a class="inline st-go" href="#history">History and trade</a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q15">
+<p class="qz-n">Question 15 of 16</p>
+<p class="qz-q">To turn the cloth green, the indigo-dyed fabric is printed with dabu to keep some blue areas and then taken to <span class="qz-blank"><span class="vh">blank</span></span> dyeing.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 15"><button type="button" aria-pressed="false" data-ok><span class="qz-o">yellow</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">red</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">black</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="c433c075">To turn the cloth green, the indigo-dyed fabric is printed with dabu to keep some blue areas and then taken to yellow dyeing.</span> <a class="kv-figref inline" href="#fig-green-layers" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q16">
+<p class="qz-n">Question 16 of 16</p>
+<p class="qz-q">In a survey of 80 hand block printing workers using the existing block, 66.3% reported musculoskeletal disorders of the <span class="qz-blank"><span class="vh">blank</span></span>, 61.3% of the shoulders, 53.8% of the elbows and 48.8% of the lower back.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 16"><button type="button" aria-pressed="false"><span class="qz-o">knees</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">wrists or hands</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">eyes</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="f34a673c">In a survey of 80 hand block printing workers using the existing block, 66.3% reported musculoskeletal disorders of the wrists or hands, 61.3% of the shoulders, 53.8% of the elbows and 48.8% of the lower back.</span> <a class="kv-figref inline" href="#fig-body" data-fig-ref></a></p></details>
+</li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 16 answers</summary><div class="fig-scroll" role="region" aria-label="The answers, as a table" tabindex="0"><table><caption>The answers</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Told in</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>black</td><td><a class="kv-figref inline" href="#fig-one-bath" data-fig-ref></a></td></tr>
+<tr><th scope="row">2</th><td>tapai</td><td><a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></td></tr>
+<tr><th scope="row">3</th><td>fortnight</td><td><a class="kv-figref inline" href="#fig-fortnight-pot" data-fig-ref></a></td></tr>
+<tr><th scope="row">4</th><td>creamish yellow</td><td><a class="kv-figref inline" href="#fig-kin-steps" data-fig-ref></a></td></tr>
+<tr><th scope="row">5</th><td>Kharadis</td><td><a class="kv-figref inline" href="#fig-block-woods" data-fig-ref></a></td></tr>
+<tr><th scope="row">6</th><td>fifth</td><td><a class="kv-figref inline" href="#fig-hands" data-fig-ref></a></td></tr>
+<tr><th scope="row">7</th><td>black</td><td><a class="kv-figref inline" href="#fig-three-blocks" data-fig-ref></a></td></tr>
+<tr><th scope="row">8</th><td>print</td><td><a class="kv-figref inline" href="#fig-names" data-fig-ref></a></td></tr>
+<tr><th scope="row">9</th><td>34</td><td><a class="kv-figref inline" href="#fig-survey" data-fig-ref></a></td></tr>
+<tr><th scope="row">10</th><td>gum</td><td><a class="kv-figref inline" href="#fig-dabu-cracks" data-fig-ref></a></td></tr>
+<tr><th scope="row">11</th><td>Aman-i-Shah</td><td><a class="inline st-go" href="#why-sanganer">Why Sanganer</a></td></tr>
+<tr><th scope="row">12</th><td>119</td><td><a class="kv-figref inline" href="#fig-kin-steps" data-fig-ref></a></td></tr>
+<tr><th scope="row">13</th><td>50%</td><td><a class="inline st-go" href="#river">The river and the courts</a></td></tr>
+<tr><th scope="row">14</th><td>1947</td><td><a class="inline st-go" href="#history">History and trade</a></td></tr>
+<tr><th scope="row">15</th><td>yellow</td><td><a class="kv-figref inline" href="#fig-green-layers" data-fig-ref></a></td></tr>
+<tr><th scope="row">16</th><td>wrists or hands</td><td><a class="kv-figref inline" href="#fig-body" data-fig-ref></a></td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-words" data-script="/monographs/sanganeri-hand-block-printing/figures/fig-words.js" data-facts="aec30ec0 1c14a62d 92d9fb1a 9a328631 15efec41 04a70247 e453e1fd a0ddd4f9 a207a83e 6a8af4f7 1881264a bcb661f7 88469532 82c80046 2ce815e3 40cb8eb2 4f95852b 631e3ec3 d69ff912 edfe93ea 35a58e7c 8fb8b402 dd75e869 451b36d3 76c52386 369762cb 2c1a173d a99d9d8d c27e6241 e78e8373 f61cea41 7e8a1430 e56fb467 e11211da 9c6878c6 4e582670" aria-labelledby="fig-words-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-words-t">Words of the workshop: 36 terms, each glossed as its source glosses it</h3>
+<p class="chart-dek">The terms are spelt as the sources spell them, with the other spellings the sources use. Where sources gloss a word differently, <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a> quotes each reading.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show one kind of word"><button type="button" aria-pressed="true" data-kind="all">All <b>36</b></button><button type="button" aria-pressed="false" data-kind="mat">Materials <b>10</b></button><button type="button" aria-pressed="false" data-kind="step">Steps <b>12</b></button><button type="button" aria-pressed="false" data-kind="tool">Blocks, motifs and things <b>9</b></button><button type="button" aria-pressed="false" data-kind="name">People and rivers <b>5</b></button></div>
+<dl class="gl">
+<div class="gl-e" data-kind="mat"><dt><i>begar</i>, beggar</dt><dd><span class="gl-g"><span class="s" data-src="aec30ec0">The alum mordant, which develops a rich red with alizarin.</span></span><span class="gl-by">Jain and Hada, Past and Present of Hand Block…; Syahi Begar, Sanganer Print</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>syahi</i>, syahee</dt><dd><span class="gl-g"><span class="s" data-src="1c14a62d">The fermented iron black of Rajasthan block printing: an iron-acetate solution made by fermenting scrap iron with jaggery and water.</span></span><span class="gl-by">Natural dyes, harda &amp; mordants | Blockprinting.org</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>kasim</i></dt><dd><span class="gl-g"><span class="s" data-src="92d9fb1a">A black dye fermented from jaggery and iron in many Indian printing crafts, Bagru among them.</span></span><span class="gl-by">Fermenting Kasim with Diverse Sugars - A Novel…</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>harda</i>, harde</dt><dd><span class="gl-g"><span class="s" data-src="9a328631">Myrobalan, a strong tannin from the fruit of the chebulic myrobalan, traditionally used in India as a mordant, applied before dyeing.</span></span><span class="gl-by">Indian Block-Printed Textiles: Past and Present</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>geru</i></dt><dd><span class="gl-g"><span class="s" data-src="15efec41">The name a traditional Jaipur painting workshop’s artist gave the red ochres, found to be powdered mixtures containing kaolinite, talc and iron oxides.</span></span><span class="gl-by">Characterization of Indian pigments…</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>dabu</i>, dhabu</dt><dd><span class="gl-g"><span class="s" data-src="04a70247">A paste printed because it acts as a mechanical resist that prevents the penetration of dye on the areas it covers.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>kali mitti</i></dt><dd><span class="gl-g"><span class="s" data-src="e453e1fd">Clay soil, the first ingredient the GI journal lists for Bagru’s dabu paste, with lime, wheat flour and gum.</span></span><span class="gl-by">Geographical Indications Journal No. 37: Bagru…</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt>alizarin</dt><dd><span class="gl-g"><span class="s" data-src="a0ddd4f9">The red dye of the madder bath, 1,2-dihydroxyanthraquinone, with the formula C<sub>14</sub>H<sub>8</sub>O<sub>4</sub>.</span></span><span class="gl-by">Alizarin, NIST Chemistry WebBook (NIST Standard…; Alizarin</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>dhawai</i>, dhawai ka phool</dt><dd><span class="gl-g"><span class="s" data-src="a207a83e">Flowers boiled with the alizarin in specific ratios, to give the required reddish hue and to avoid patches and staining.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt>jaggery, <i>gur</i></dt><dd><span class="gl-g"><span class="s" data-src="6a8af4f7">The unrefined cane sugar fed to the indigo vat and fermented with iron for syahi.</span></span><span class="gl-by">Jaggery</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>hari sarana</i></dt><dd><span class="gl-g"><span class="s" data-src="1881264a">The pre-printing treatment, ending with the cloth spread on the ground to dry; it takes 3-5 days depending on the weather.</span></span><span class="gl-by">D’source, Block Printing - Sanganer</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>peela karna</i>, <i>harda rangai</i></dt><dd><span class="gl-g"><span class="s" data-src="bcb661f7">The second step, in which the washed cloth is treated with harda to prepare it for printing.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>chhapai</i>, chapai</dt><dd><span class="gl-g"><span class="s" data-src="88469532">Printing, carried out over a long table, with the block placed in a tray of colour prepared from the dyes.</span></span><span class="gl-by">Impart, Sanganeri</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>sukhai</i></dt><dd><span class="gl-g"><span class="s" data-src="82c80046">Ageing the printed cloth for at least three to four days so the mordant paste penetrates the fibres.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>khulai</i></dt><dd><span class="gl-g"><span class="s" data-src="2ce815e3">Washing the printed cloth in running water to remove the excess mordant before dyeing.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>rangai</i></dt><dd><span class="gl-g"><span class="s" data-src="40cb8eb2">Dyeing the cloth in large copper vessels heated by wood fire, with the alizarin filled in small cloth bags dipped in the vessel.</span></span><span class="gl-by">Syahi Begar, Sanganer Print; GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>tapai</i></dt><dd><span class="gl-g"><span class="s" data-src="4f95852b">Sun bleaching, done to get the white background of the fabric.</span> <span class="s" data-src="631e3ec3">Gaatha gives the word as meaning ‘to warm’.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>dhabu datai</i></dt><dd><span class="gl-g"><span class="s" data-src="d69ff912">The eighth step, printing a special resist paste of clay, lime, gum and insect-eaten wheat.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>neel rangai</i></dt><dd><span class="gl-g"><span class="s" data-src="edfe93ea">Dyeing the cloth blue in an indigo vat, kept alive by constant additions of indigo, lime and jaggery.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>haldi naspal putai</i></dt><dd><span class="gl-g"><span class="s" data-src="35a58e7c">The yellow dyeing step, using dye extracted from turmeric and pomegranate rinds.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>fitkari rangai</i></dt><dd><span class="gl-g"><span class="s" data-src="8fb8b402">The post mordant: fixing the yellow dye with alum.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="step"><dt><i>dhulai</i></dt><dd><span class="gl-g"><span class="s" data-src="dd75e869">The final washing, to get rid of all the excess dye and resist paste.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>bunta</i>, <i>chhapa</i>, <i>bunti</i></dt><dd><span class="gl-g"><span class="s" data-src="451b36d3">A wooden printing block, of one of various shapes, with its motif engraved on the bottom face and a handle on top over which the printer strikes.</span></span><span class="gl-by">GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>rekh</i>, <i>chirai</i>, <i>datai</i></dt><dd><span class="gl-g"><span class="s" data-src="76c52386">The outline block, a second outline block if required, and the filling block, with as many blocks as colours.</span></span><span class="gl-by">Jain and Hada, Past and Present of Hand Block…</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>buti</i>, <i>buta</i>, <i>jhal</i>, <i>bel</i></dt><dd><span class="gl-g"><span class="s" data-src="369762cb">In the language of the Chhipa printer: small motif, big motif, bunch, and border.</span></span><span class="gl-by">Jain and Hada, Past and Present of Hand Block…</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>bhant</i></dt><dd><span class="gl-g"><span class="s" data-src="2c1a173d">Sanganeri’s small decorative patterns, among them floral patterns, buta, bel and jaali.</span></span><span class="gl-by">Impart, Sanganeri</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>jaal</i></dt><dd><span class="gl-g"><span class="s" data-src="a99d9d8d">A continuous all-over pattern, which was not very popular in Sanganeri prints.</span></span><span class="gl-by">Jain and Hada, Past and Present of Hand Block…</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>tonbri</i>, <i>tamda</i>; <i>potli</i></dt><dd><span class="gl-g"><span class="s" data-src="40cb8eb2">The large copper vessel the cloth is dyed in, heated by wood fire; the small cloth bags of alizarin dipped in it.</span></span><span class="gl-by">Syahi Begar, Sanganer Print; GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt>octroi</dt><dd><span class="gl-g"><span class="s" data-src="c27e6241">The tax collection stamp some printed cloths bear; the V&amp;A notes printed cloths were subject to levies until Indian Independence in 1947.</span></span><span class="gl-by">V&amp;A, Wrapped garment record</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>safa</i>, <i>angochha</i></dt><dd><span class="gl-g"><span class="s" data-src="e78e8373">The turbans and shawls that the syahi begar style of black and red on white served the local community for.</span></span><span class="gl-by">Impart, Sanganeri; Pramod Kumar K.G., Textile traditions</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>ghat</i></dt><dd><span class="gl-g"><span class="s" data-src="f61cea41">A community washing area, where washerwomen, dhobis, wash the fabric at the start of the printing cycle.</span></span><span class="gl-by">India Water Portal, Colourful fabrics lead to…</span></dd></div>
+<div class="gl-e" data-kind="name"><dt>Chhipa, Chippa, Cheepa</dt><dd><span class="gl-g"><span class="s" data-src="7e8a1430">From chappa, which literally means to print, as Incredible India derives the word Chippa.</span></span><span class="gl-by">Incredible India, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="name"><dt>Kharadi, Kharadiye</dt><dd><span class="gl-g"><span class="s" data-src="e56fb467">The turners who make the printing blocks from dried wood of shisham, gurjan, mango, teak and ardu.</span></span><span class="gl-by">Jain and Hada, Past and Present of Hand Block…; GI application, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="name"><dt>Amanishah, Aman-i-Shah</dt><dd><span class="gl-g"><span class="s" data-src="e11211da">The once-thriving Dravyavati River of Jaipur, degraded into what is now commonly known as the Amanishah Nallah.</span></span><span class="gl-by">A Comprehensive Study on Heavy Metal…</span></dd></div>
+<div class="gl-e" data-kind="name"><dt>Saraswati</dt><dd><span class="gl-g"><span class="s" data-src="9c6878c6">The river whose abundant water, Incredible India says, gives Sanganeri fabrics a unique radiance.</span></span><span class="gl-by">Incredible India, Sanganeri Hand Block Printing</span></dd></div>
+<div class="gl-e" data-kind="name"><dt>Dhoondh</dt><dd><span class="gl-g"><span class="s" data-src="4e582670">The river whose banks, the Impart encyclopedia states, proved an asset for Sanganer’s dyers and bleachers.</span></span><span class="gl-by">Impart, Sanganeri</span></dd></div>
+</dl>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<h3 class="rd-h">Ask next</h3>
+<p class="rd-d">Six questions the sources leave open. Each starts a new answer on KalaVigyan, drawn from cited sources as this page is.</p>
+<ul class="asknext">
+<li><a href="/ask?q=In+which+months+is+tapai+done+at+Sanganer%2C+and+does+the+season+change+how+many+days+it+takes%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">In which months is tapai done at Sanganer, and does the season change how many days it takes?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Does+alizarin+held+in+an+aluminium+lake+fade+more+slowly+in+sunlight+than+loose+alizarin+on+cotton%2C+and+by+how+much%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">Does alizarin held in an aluminium lake fade more slowly in sunlight than loose alizarin on cotton, and by how much?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=How+dense+are+teak+and+gurjan%2C+two+of+the+woods+Sanganer%E2%80%99s+printing+blocks+are+made+from%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">How dense are teak and gurjan, two of the woods Sanganer’s printing blocks are made from?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=What+does+dyeing+and+washing+do+to+the+skin+and+lungs+of+Sanganer%E2%80%99s+dyers%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">What does dyeing and washing do to the skin and lungs of Sanganer’s dyers?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Does+Rubia+cordifolia+hold+alizarin%2C+and+which+red+roots+did+Sanganer%E2%80%99s+dyers+use+before+synthetic+alizarin%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">Does Rubia cordifolia hold alizarin, and which red roots did Sanganer’s dyers use before synthetic alizarin?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Why+does+cow+dung+help+the+sun+whiten+the+ground+of+a+Sanganeri+print%3F&amp;craft=Sanganeri-Hand-Block-Printing"><span class="aq">Why does cow dung help the sun whiten the ground of a Sanganeri print?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
