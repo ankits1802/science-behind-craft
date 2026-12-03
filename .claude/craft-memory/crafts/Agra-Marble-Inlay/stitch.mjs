@@ -323,6 +323,8 @@ const BALANCED_TAGS = ["div", "figure", "figcaption", "section", "table", "thead
 
 function balancedElements(html, where) {
   const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+  const bare = body.replace(/<style[\s\S]*?<\/style>/g, "").match(/<(?![a-zA-Z\/!])[^<]{0,30}/);
+  if (bare) fail(`${where}: a raw "<" in text ("${bare[0]}") must be written &lt;, or the sentence scan can stall`);
   for (const tag of BALANCED_TAGS) {
     const opened = (body.match(new RegExp(`<${tag}(?=[\\s>])`, "g")) ?? []).length;
     const closed = (body.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
