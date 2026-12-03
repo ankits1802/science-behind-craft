@@ -24,8 +24,9 @@
 #fig-gi-work .gw-hl .halo { fill: none; stroke: var(--ground); stroke-width: 6; }
 #fig-gi-work .gw-hl .mk { fill: none; stroke: var(--ink-1); stroke-width: 2.4; }
 #fig-gi-work .gw-pin { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--ink-1); background: var(--raised); font: 600 var(--text-label)/1 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
-#fig-gi-work .p1 { inset-inline-start: 51%; inset-block-start: 9%; }
-#fig-gi-work .p2 { inset-inline-start: 22.5%; inset-block-start: 62%; }
+#fig-gi-work .p1 { inset-inline-start: 61%; inset-block-start: 27%; }
+#fig-gi-work .p2 { inset-inline-start: 21%; inset-block-start: 49%; }
+#fig-gi-work .p3 { inset-inline-start: 19%; inset-block-start: 81%; }
 #fig-gi-work .gw-keys { margin-bottom: var(--space-4); }
 #fig-gi-work .gw-keys[hidden] { display: none; }
 #fig-gi-work .gw-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-2); padding-inline-start: var(--space-2); border-inline-start: 2px solid transparent; }
@@ -78,10 +79,8 @@
 #fig-names .arr { fill: none; stroke: var(--ink-2); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
 @media (min-width: 640px) {
 #fig-flower-apart .fa-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-#fig-goods .gd-plates, #fig-paradise .pd-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-goods .gd-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-#fig-paradise .pd-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
-@media (min-width: 768px) { #fig-paradise .pd-rows { display: block; columns: 2; } }
 @media (max-width: 639px) {
 #fig-goods .gd-table thead { display: none; }
 #fig-goods .gd-table, #fig-goods .gd-table tbody, #fig-goods .gd-table tr, #fig-goods .gd-table th, #fig-goods .gd-table td { display: block; width: 100%; }
@@ -92,10 +91,11 @@
 #fig-goods .gd-table .gd-shared th { border-inline-start: 0; padding-inline-start: 0; }
 }
 @media (min-width: 1024px) {
-#fig-gi-work .gw-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--space-7); align-items: start; }
+#fig-gi-work .gw-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-flower-apart .fa-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-join-lens .ln-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 #fig-names .nm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+#fig-paradise .pd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
 }
 @media print { #fig-gi-work .gw-keys, #fig-join-lens .ln-keys, #fig-flower-apart .fa-range { display: none; } }
 </style>
@@ -112,32 +112,31 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-gi-work" data-script="/monographs/agra-marble-inlay/figures/fig-gi-work.js" data-facts="fe227967 b1acb5a4 34e069bd 5c06dcde bae7a480" aria-labelledby="fig-gi-work-t">
+<figure class="kv-fig wide" id="fig-gi-work" data-script="/monographs/agra-marble-inlay/figures/fig-gi-work.js" data-facts="5c06dcde b1acb5a4 34e069bd 20bbed68" aria-labelledby="fig-gi-work-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-gi-work-t">The GI’s definition, read on a table top made in Agra about 1860</h3>
-<p class="chart-dek"><span class="s" data-src="fe227967">The V&amp;A records that about 1860 to 1870 Agra’s craftsmen made small portable artefacts for the many tourists who came to see the Taj Mahal, and also table tops and chess boards inlaid with semi-precious stones.</span></p>
+<h3 class="chart-title" id="fig-gi-work-t">The GI’s definition, read on a table top that copies the Taj Mahal’s flowers</h3>
+<p class="chart-dek"><span class="s" data-src="5c06dcde">The GI application says the stone inlay work of Agra reflects the pietra dura mosaic work of the Taj Mahal and Fatehpur Sikri.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="gw-grid">
 <figure class="plate" id="fig-gi-work-pic">
-<div class="ph gw-ph"><img src="/monographs/agra-marble-inlay/img/va-table-top-lady-canning-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-table-top-lady-canning-500.jpg 500w, /monographs/agra-marble-inlay/img/va-table-top-lady-canning-768.jpg 768w" sizes="(min-width: 1200px) 540px, (min-width: 1024px) 55vw, 100vw" width="768" height="512" alt="A square white marble table top photographed from above on a grey floor. A border runs round its edge: small orange star-shaped flowers, each in a loop of fine black scrolling stem, with clusters of dark green leaves at the corners and the middle of each side, and tiny dark blue dots; the centre is plain white marble. A museum label lies on one corner." loading="lazy" decoding="async"><svg class="gw-hl" viewBox="0 0 768 512" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="hl" data-c="1"><circle class="halo" cx="347" cy="80" r="24"/><circle class="mk" cx="347" cy="80" r="24"/></g><g class="hl" data-c="2"><path class="halo" d="M166 42H584V460H166ZM238 104H516V396H238Z"/><path class="mk" d="M166 42H584V460H166ZM238 104H516V396H238Z"/></g></svg><span class="gw-pin p1" aria-hidden="true">1</span><span class="gw-pin p2" aria-hidden="true">2</span></div>
-<figcaption><p class="cap">A square white marble table top with a border of flowers and leaves in coloured stones, known as Lady Canning’s pattern, made in Agra about 1860 to 1870. V&amp;A 1104-1874.</p><p class="credit" data-credit="va-table-top-lady-canning"></p></figcaption>
+<div class="ph gw-ph"><img src="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg" srcset="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg 500w, /monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-960.jpg 960w" sizes="(min-width: 1200px) 460px, (min-width: 1024px) 45vw, 100vw" width="960" height="960" alt="A round white marble table top seen from above, inlaid in rings: an outer ring of blue, green and orange flowers on fine scrolling stems, a thin ring line, an inner ring of blue flowers with four larger orange ones, and at the centre a small green star among fine stems." loading="lazy" decoding="async"><svg class="gw-hl" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="hl" data-c="1"><circle class="halo" cx="270" cy="168" r="24"/><circle class="mk" cx="270" cy="168" r="24"/></g><g class="hl" data-c="2"><circle class="halo" cx="250" cy="245" r="146"/><circle class="mk" cx="250" cy="245" r="146"/><circle class="halo" cx="250" cy="242" r="20"/><circle class="mk" cx="250" cy="242" r="20"/></g><g class="hl" data-c="3"><circle class="halo" cx="250" cy="245" r="219"/><circle class="mk" cx="250" cy="245" r="219"/></g></svg><span class="gw-pin p1" aria-hidden="true">1</span><span class="gw-pin p2" aria-hidden="true">2</span><span class="gw-pin p3" aria-hidden="true">3</span></div>
+<figcaption><p class="cap">A round marble table top in pietra dura whose flower pattern, its record says, copies the Taj Mahal’s; filed under Agra, July 2008.</p><p class="credit" data-credit="pietra-dura-table-top-taj-pattern"></p></figcaption>
 </figure>
 <div>
-<div class="fig-key gw-keys" role="toolbar" aria-label="Mark a clause on the table top" hidden><button type="button" aria-pressed="false" data-c="1"><b>1</b>Stones in marble</button><button type="button" aria-pressed="false" data-c="2"><b>2</b>Floral patterns</button></div>
+<div class="fig-key gw-keys" role="toolbar" aria-label="Mark a clause on the table top" hidden><button type="button" aria-pressed="false" data-c="1"><b>1</b>Stones in marble</button><button type="button" aria-pressed="false" data-c="2"><b>2</b>Floral and geometric</button><button type="button" aria-pressed="false" data-c="3"><b>3</b>Copied from a piece</button></div>
 <ol class="w-rows gw-list">
 <li data-c="1"><b>1</b><p><span class="s" data-src="b1acb5a4">The GI application states that parchin kari, the inlay of its semi-precious stones in marble, bloodstone among them, is unique to Agra.</span></p></li>
 <li data-c="2"><b>2</b><p><span class="s" data-src="34e069bd">The stones are cut and shaped into delicate pieces and inlaid into the marble base, creating floral, geometric and nature-inspired patterns.</span></p></li>
-<li data-c="3"><b>3</b><p><span class="s" data-src="5c06dcde">The stone inlay work of Agra, the application says, reflects the pietra dura mosaic work of the Taj Mahal and Fatehpur Sikri.</span></p></li>
-<li data-c="4"><b>4</b><p><span class="s" data-src="bae7a480">Its sequence of processes, the application says, was perfected by the artisans in the 17th century and has remained largely unchanged for over 400 years.</span></p></li>
+<li data-c="3"><b>3</b><p><span class="s" data-src="20bbed68">Designs rest on the artisans’ experience, the application says, and are mostly made by traditional techniques such as handmade drawing and imitating the drawing structures of actual pieces on paper sheets.</span></p></li>
 </ol>
 </div>
 </div>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">Clauses 1 and 2 are marked where the museum’s record describes them on this top: coloured semi-precious stones inlaid in white marble, and a border of flowers and leaves. Clauses 3 and 4 speak of the work’s past, which no single object shows.</p>
+<p class="fig-cap">Each clause is marked where this top shows it: one flower of coloured stone set in the white marble; the ring and the central star round which the flowers are laid; and the whole pattern, which the picture’s record says copies the Taj Mahal’s. The stones are not identified from the photograph.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
@@ -297,22 +296,18 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-paradise" data-facts="029a956d c0d8791b 60e013a9 771e38d0 7996925f 2ac7b867" aria-labelledby="fig-paradise-t">
+<figure class="kv-fig wide" id="fig-paradise" data-facts="029a956d c0d8791b 60e013a9 771e38d0 2ac7b867" aria-labelledby="fig-paradise-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-paradise-t">Flowers of paradise on the Taj, and the same pattern cut for a table today</h3>
+<h3 class="chart-title" id="fig-paradise-t">Flowers of paradise: real and invented, red for death and yellow for rebirth</h3>
 <p class="chart-dek"><span class="s" data-src="029a956d">Ebba Koch says flowers were central to the Taj Mahal’s decoration because they symbolised the flora of the Paradise that Mumtaz Mahal would find after her death.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="pd-grid">
-<div class="pd-plates">
+<div>
 <figure class="plate" id="fig-paradise-taj">
 <div class="ph"><img src="/monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-500.jpg" srcset="/monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-500.jpg 500w, /monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 45vw, 100vw" width="960" height="712" alt="A painting of a panel of inlaid marble: three flowering plants stand in a row, each with long green leaves and red and pink flowers whose petals curl back, between a top border of hanging flowers and a bottom border of small red bells on scrolls." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Then: floral decoration in pietra dura on a tomb in the Taj Mahal, as painted in the Wellcome Collection’s picture.</p><p class="credit" data-credit="wellcome-taj-floral-pietra-dura"></p></figcaption>
-</figure>
-<figure class="plate" id="fig-paradise-now">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg" srcset="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg 500w, /monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 45vw, 100vw" width="960" height="960" alt="A round white marble table top seen from above, inlaid in rings: an outer ring of blue, green and orange flowers on fine scrolling stems, an inner ring of blue flowers, and a centre of orange and blue flowers round a small green star." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Now: a round table top in pietra dura whose flower pattern, its record says, copies the Taj Mahal’s; filed under Agra, 2008.</p><p class="credit" data-credit="pietra-dura-table-top-taj-pattern"></p></figcaption>
+<figcaption><p class="cap">Floral decoration in pietra dura on a tomb in the Taj Mahal, as painted in the Wellcome Collection’s picture.</p><p class="credit" data-credit="wellcome-taj-floral-pietra-dura"></p></figcaption>
 </figure>
 </div>
 <div class="w-rows pd-rows">
@@ -320,46 +315,40 @@
 <p><span class="s" data-src="c0d8791b">Some of the Taj Mahal’s flowers are the craftsmen’s inventions, Gems &amp; Gemology says, and others depict real flowers: lilies similar to martagon lilies, tulips, poppy blossoms, buds and calyxes.</span></p>
 <p><span class="s" data-src="60e013a9">Poppies and red lily-like flowers embellish the upper cenotaphs of Mumtaz Mahal and Shah Jahan, poppies being associated with the dead in Islamic thought.</span></p>
 <p><span class="s" data-src="771e38d0">Red and yellow were most likely chosen deliberately as the prevailing colours of the floral motif: red blossoms represent death and blood in Persian poetry, and yellow denotes rebirth.</span></p>
-<p class="w-h pd-then">What came of them</p>
-<p><span class="s" data-src="7996925f">That floral ornament has inspired an entire industry of marble souvenirs and stone-inlaid objects, synonymous with the crafts of Agra.</span></p>
+<p class="w-h pd-then">What Agra cuts today</p>
 <p><span class="s" data-src="2ac7b867">The GI application counts over 2000 designs in Agra stone inlay work.</span></p>
 </div>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">The painting shows a tomb’s panel as its painter saw it; which of its flowers are lilies, tulips or poppies, no source cited here says, so none is named on it.</p>
+<p class="fig-cap">The painting shows a tomb’s panel as its painter saw it; which of its flowers are lilies, tulips or poppies, no source cited here says, so none is named on it. A table top that copies the Taj’s flower pattern today is in <a class="kv-figref inline" href="#fig-gi-work" data-fig-ref></a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-names" data-facts="f8b99ddc 7796af95 41402286 7129567d" aria-labelledby="fig-names-t">
+<figure class="kv-fig wide" id="fig-names" data-facts="f8b99ddc 41402286 7129567d" aria-labelledby="fig-names-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-names-t">One technique, five names, from Florence to Agra</h3>
+<h3 class="chart-title" id="fig-names-t">One technique, four names, from Italian to Agra’s own</h3>
 <p class="chart-dek"><span class="s" data-src="f8b99ddc">Pietra dura, Italian for ‘hard stone’, is a technique of cutting, polishing and inlaying precious and semi-precious stones, generally into hard stone such as marble, to represent an image.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="nm-grid">
-<svg data-fit viewBox="0 0 328 300" role="img" aria-labelledby="fig-names-st fig-names-sd"><title id="fig-names-st">How the technique’s name passed from Florence to India</title><desc id="fig-names-sd">Four names in a chain, each with its place and meaning. Commesso di pietre dure, in Florence, meaning composition of hard stones; often abbreviated to pietra dura, Italian for hard stone; known in India as parchin kari, in Mughal India, meaning driven in; also called pachhikari or parchinkari, the art of inlaying coloured or semi-precious stones into a stone base.</desc>
-<text class="nm" x="164" y="26" text-anchor="middle" lang="it">commesso di pietre dure</text>
-<text class="lab" x="164" y="46" text-anchor="middle">Florence · “composition of hard stones”</text>
-<path class="arr" d="M164 56V84M159 79L164 84L169 79"/>
-<text class="lab ref" x="174" y="74">often abbreviated to</text>
-<text class="nm" x="164" y="106" text-anchor="middle" lang="it">pietra dura</text>
-<text class="lab" x="164" y="126" text-anchor="middle">Italian · “hard stone”</text>
-<path class="arr" d="M164 136V164M159 159L164 164L169 159"/>
-<text class="lab ref" x="174" y="154">known in India as</text>
-<text class="nm" x="164" y="186" text-anchor="middle">parchin kari</text>
-<text class="lab" x="164" y="206" text-anchor="middle">Mughal India · “driven in”</text>
-<path class="arr" d="M164 216V244M159 239L164 244L169 239"/>
-<text class="lab ref" x="174" y="234">also called</text>
-<text class="nm" x="164" y="266" text-anchor="middle">pachhikari · parchinkari</text>
-<text class="lab" x="164" y="286" text-anchor="middle">stones inlaid into a stone base</text>
+<svg data-fit viewBox="0 0 328 222" role="img" aria-labelledby="fig-names-st fig-names-sd"><title id="fig-names-st">How the technique’s name passed into India</title><desc id="fig-names-sd">Three names in a chain, each with its place and meaning. Pietra dura, Italian for hard stone; known in India as parchin kari, in Mughal India, meaning driven in; also called pachhikari or parchinkari, the art of inlaying coloured or semi-precious stones into a stone base.</desc>
+<text class="nm" x="164" y="28" text-anchor="middle" lang="it">pietra dura</text>
+<text class="lab" x="164" y="48" text-anchor="middle">Italian · “hard stone”</text>
+<path class="arr" d="M164 58V86M159 81L164 86L169 81"/>
+<text class="lab ref" x="174" y="76">known in India as</text>
+<text class="nm" x="164" y="108" text-anchor="middle">parchin kari</text>
+<text class="lab" x="164" y="128" text-anchor="middle">Mughal India · “driven in”</text>
+<path class="arr" d="M164 138V166M159 161L164 166L169 161"/>
+<text class="lab ref" x="174" y="156">also called</text>
+<text class="nm" x="164" y="188" text-anchor="middle">pachhikari · parchinkari</text>
+<text class="lab" x="164" y="208" text-anchor="middle">stones inlaid into a stone base</text>
 </svg>
 <div class="w-rows">
-<p><span class="s" data-src="7796af95">Most historians credit the Italians with creating the technique in Florence, Gems &amp; Gemology says, where it was called commesso di pietre dure, ‘composition of hard stones’, often abbreviated to pietra dura.</span></p>
 <p><span class="s" data-src="41402286">In Mughal India the technique, adapted into the local Mughal style, came to be known as parchin kari, literally meaning ‘driven in’.</span></p>
 <p><span class="s" data-src="7129567d">Parchin kari, also called pachhikari or parchinkari, is the art of inlaying coloured or semi-precious stones into a stone base, often in geometric or flower patterns.</span></p>
 <p><span class="s" data-src="f5c8cccb">In India, Gems &amp; Gemology notes, the term parchin kari is used both for the simple form of inlay and for the intricate examples found throughout the Taj Mahal.</span></p>
@@ -367,7 +356,7 @@
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">Each arrow carries the source’s own words for how one name became the next. The names are written in Latin letters as the sources print them.</p>
+<p class="fig-cap">Each arrow carries the source’s own words for how one name became the next. The names are written in Latin letters as the sources print them. Its Florentine name, and who brought the technique to the Mughal court, are in <a class="kv-figref inline" href="#fig-hist-parents" data-fig-ref></a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>

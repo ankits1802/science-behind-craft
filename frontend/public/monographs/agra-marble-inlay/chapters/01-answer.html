@@ -36,6 +36,10 @@
 #fig-hardness .chip.open { fill: var(--raised); }
 #fig-hardness .band { fill: none; stroke: var(--ink-1); stroke-width: 1; }
 #fig-hardness .ref { fill: none; stroke: var(--chart-reference); stroke-width: 1; stroke-dasharray: 3 4; }
+#fig-hardness .link { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#fig-hardness .link.key { stroke: var(--ink-1); stroke-width: 1.8; }
+#fig-hardness .dot { fill: var(--raised); stroke: var(--ink-3); stroke-width: 1; }
+#fig-hardness .dot.key { fill: var(--ink-1); stroke: var(--ink-1); }
 #fig-hardness svg[data-fit] .lab.ref { fill: var(--ink-3); font-style: italic; }
 #fig-hardness svg[data-fit] .lab.q { font-family: var(--font-reading); font-style: italic; }
 #fig-hardness .hd[data-tool] [data-state="over"], #fig-hardness .hd[data-tool] [data-state="unk"] { opacity: 0.22; }
@@ -64,7 +68,7 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-hardness" data-script="/monographs/agra-marble-inlay/figures/fig-hardness.js" data-facts="763a336e 9aac0aa5 9b89970f 2a54db1a 10c151df 17445e6a 62a90be1 0d34bbc1 ed48e60e abe8673e b223ac42 5c7876f3 1dea4c66 8002a791 7ac200e6 f2b5ac95 99637fdd e948191f" aria-labelledby="fig-hardness-t">
+<figure class="kv-fig wide" id="fig-hardness" data-script="/monographs/agra-marble-inlay/figures/fig-hardness.js" data-facts="2710cd05 72122f5f 763a336e 9aac0aa5 9b89970f 2a54db1a 10c151df 17445e6a 62a90be1 0d34bbc1 ed48e60e abe8673e b223ac42 5c7876f3 1dea4c66 8002a791 7ac200e6 f2b5ac95 99637fdd e948191f" aria-labelledby="fig-hardness-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-hardness-t">Harder than its bed: one flower’s stones, its marble and the tools on one scale</h3>
@@ -113,7 +117,7 @@
 <text class="lab" x="182" y="142" text-anchor="middle">groove in the marble</text>
 </svg>
 <div class="hd-rows hd-first">
-<div class="hd-row"><p class="hd-rh">The scale</p><p><span class="s" data-src="763a336e">On Mohs’ scale, talc is 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, sapphire 9 and diamond 10.</span></p><p><span class="s" data-src="1311870e">Each mineral on the list is harder than the one before it, but the steps are not equal: measured, apatite is about three times harder than fluorite, and diamond three times harder than corundum.</span></p></div>
+<div class="hd-row"><p class="hd-rh">The scale</p><p><span class="s" data-src="763a336e">On Mohs’ scale, talc is 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, sapphire 9 and diamond 10.</span></p><p><span class="s" data-src="1311870e">Each mineral on the list is harder than the one before it, but the steps are not equal: measured, apatite is about three times harder than fluorite, and diamond three times harder than corundum.</span></p><p><span class="s" data-src="2710cd05 72122f5f">In depth-sensing indentation tests, talc gave a Meyer hardness of 0.5 GPa and gypsum 1.7, and single crystals of calcite, quartz and corundum gave 2.2, 14 and 27.</span></p></div>
 <div class="hd-row"><p class="hd-rh">Things to test with</p><p><span class="s" data-src="9aac0aa5">On the same scale a fingernail stands at 2.5, copper wire at 3.5, a knife blade or window glass at 5.5, a hardened steel file at 6.5 and a porcelain streak plate at 7.</span></p></div>
 </div>
 </div>
@@ -169,6 +173,54 @@
 <text class="lab" x="54" y="374">malachite, mother of pearl,</text>
 <text class="lab" x="54" y="390">black marble: not yet sourced</text>
 </svg>
+<p class="hd-h hd-sub">The same scale measured: Mohs rank above, indentation hardness below</p>
+<svg data-fit viewBox="0 0 328 160" role="img" aria-labelledby="fig-hardness-it fig-hardness-id"><title id="fig-hardness-it">Mohs ranks against measured indentation hardness</title><desc id="fig-hardness-id">Above, Mohs’ scale from 1 to 10 in equal steps. Below, a scale of measured hardness from 0 to 30 GPa. Lines join each measured mineral’s rank to its value: talc, rank 1, at 0.5 GPa; gypsum, rank 2, at 1.7; calcite, rank 3, at 2.2; quartz, rank 7, at 14; corundum, rank 9, at 27. The first three ranks crowd together near zero, and the step from calcite to quartz spans most of the scale.</desc>
+<path class="axis" d="M20 40H308"/>
+<path class="tick" d="M20 36V40"/>
+<text class="ax" x="20" y="30" text-anchor="middle">1</text>
+<path class="tick" d="M52 36V40"/>
+<text class="ax" x="52" y="30" text-anchor="middle">2</text>
+<path class="tick" d="M84 36V40"/>
+<text class="ax" x="84" y="30" text-anchor="middle">3</text>
+<path class="tick" d="M116 36V40"/>
+<text class="ax" x="116" y="30" text-anchor="middle">4</text>
+<path class="tick" d="M148 36V40"/>
+<text class="ax" x="148" y="30" text-anchor="middle">5</text>
+<path class="tick" d="M180 36V40"/>
+<text class="ax" x="180" y="30" text-anchor="middle">6</text>
+<path class="tick" d="M212 36V40"/>
+<text class="ax" x="212" y="30" text-anchor="middle">7</text>
+<path class="tick" d="M244 36V40"/>
+<text class="ax" x="244" y="30" text-anchor="middle">8</text>
+<path class="tick" d="M276 36V40"/>
+<text class="ax" x="276" y="30" text-anchor="middle">9</text>
+<path class="tick" d="M308 36V40"/>
+<text class="ax" x="308" y="30" text-anchor="middle">10</text>
+<path class="axis" d="M20 104H308"/>
+<path class="tick" d="M20 104V108"/>
+<text class="ax" x="20" y="120" text-anchor="middle">0</text>
+<path class="tick" d="M116 104V108"/>
+<text class="ax" x="116" y="120" text-anchor="middle">10</text>
+<path class="tick" d="M212 104V108"/>
+<text class="ax" x="212" y="120" text-anchor="middle">20</text>
+<path class="tick" d="M308 104V108"/>
+<text class="ax" x="308" y="120" text-anchor="middle">30</text>
+<path class="link faint" d="M20 41L24.8 103"/>
+<circle class="dot faint" cx="20" cy="40" r="3"/><circle class="dot faint" cx="24.8" cy="104" r="3"/>
+<path class="link faint" d="M52 41L36.32 103"/>
+<circle class="dot faint" cx="52" cy="40" r="3"/><circle class="dot faint" cx="36.32" cy="104" r="3"/>
+<path class="link key" d="M84 41L41.12 103"/>
+<circle class="dot key" cx="84" cy="40" r="3"/><circle class="dot key" cx="41.12" cy="104" r="3"/>
+<path class="link key" d="M212 41L154.4 103"/>
+<circle class="dot key" cx="212" cy="40" r="3"/><circle class="dot key" cx="154.4" cy="104" r="3"/>
+<path class="link faint" d="M276 41L279.2 103"/>
+<circle class="dot faint" cx="276" cy="40" r="3"/><circle class="dot faint" cx="279.2" cy="104" r="3"/>
+<text class="lab strong" x="36" y="138">calcite 2.2</text>
+<text class="lab strong" x="154.4" y="138" text-anchor="middle">quartz 14</text>
+<text class="lab" x="322" y="138" text-anchor="end">corundum 27</text>
+<text class="lab" x="20" y="154">talc 0.5, gypsum 1.7</text>
+<text class="ax" x="308" y="154" text-anchor="end">GPa</text>
+</svg>
 <p class="hd-h hd-sub">Grinding hardness, measured against quartz at 100</p>
 <svg data-fit viewBox="0 0 328 152" role="img" aria-labelledby="fig-hardness-gt fig-hardness-gd"><title id="fig-hardness-gt">Five stones by measured grinding hardness</title><desc id="fig-hardness-gd">A horizontal scale from 0 to 180 of grinding hardness, with single-crystal quartz at 100 as the reference. Malachite at 17, lapis lazuli at 32, red jasper at 54, quartz at 100, bloodstone at 167 and chalcedony from 167 to 174. Red jasper and bloodstone, both quartz at 7 on Mohs’ scale, lie far apart here.</desc>
 <path class="axis" d="M16 86H316"/>
@@ -202,42 +254,42 @@
 <div class="hd-rows hd-more">
 <div class="hd-row"><p class="hd-rh">The bed</p><p><span class="s" data-src="9b89970f">Calcite, the primary mineral in marble, has a hardness of 3 on its cleavage and 2.5 on {001}.</span></p></div>
 <div class="hd-row"><p class="hd-rh">The stones</p><p><span class="s" data-src="10c151df">Quartz has a hardness of 7, and agate, onyx, bloodstone, cornelian and jasper are among its cryptocrystalline varieties.</span></p><p><span class="s" data-src="17445e6a 62a90be1">Turquoise stands at 5 to 6, and lapis lazuli, a rock made mainly of the mineral lazurite, at 5 to 5.5.</span></p><p><span class="s" data-src="0d34bbc1">Gem coral stands at 3.5 to 4.</span></p></div>
-<div class="hd-row"><p class="hd-rh">The abrasive</p><p><span class="s" data-src="ed48e60e">Corundum, at 9, is the hardest mineral known next to diamond at 10, and its hardness is what makes it so valuable as an abrasive.</span></p><p><span class="s" data-src="62ff7d51">At the end of the 19th century the mineralogist August Rosiwal proposed a grinding hardness scale, giving how much stones resist abrasion in comparison to quartz.</span></p><p><span class="s" data-src="b18a4f6c">Rosiwal fixed corundum at 1,000 and measured quartz at 117.</span></p></div>
-<div class="hd-row"><p class="hd-rh">Measured by grinding</p><p><span class="s" data-src="b223ac42">Ground under normalised conditions against single-crystal quartz at 100, bloodstone measured 167, red jasper 54 and lapis lazuli 32.</span></p><p><span class="s" data-src="5c7876f3">The lowest values were for carbonate-rich rocks, malachite among them at 17.</span></p><p><span class="s" data-src="1dea4c66">The stones that resisted grinding most, at 167 to 174, were chalcedony, chrysoprase and heliotrope, made mainly of chalcedony’s twisted fibres of microcrystalline quartz.</span></p><p><span class="s" data-src="08b64e02">Red jasper, though only granular quartz, measured remarkably low, and minute hematite on its quartz grain boundaries might ease its abrasion.</span></p><p><span class="s" data-src="c01aeb09">The authors concluded that grinding hardness seems to blend Mohs hardness with fracture surface energy.</span></p></div>
+<div class="hd-row"><p class="hd-rh">The abrasive</p><p><span class="s" data-src="ed48e60e">Corundum, at 9, is the hardest mineral known next to diamond at 10, and its hardness is what makes it so valuable as an abrasive.</span></p><p><span class="s" data-src="62ff7d51">At the end of the 19th century the mineralogist August Rosiwal proposed a grinding hardness scale, giving how much stones resist abrasion in comparison to quartz.</span></p><p><span class="s" data-src="b18a4f6c">Rosiwal fixed corundum at 1,000 and measured quartz at 117.</span></p><p><span class="s" data-src="a6187186">Diamond is the hardest gem material but somewhat friable and liable to chip, and corundum can get badly worn on its edges.</span></p></div>
+<div class="hd-row"><p class="hd-rh">Measured by grinding</p><p><span class="s" data-src="b223ac42">Ground under normalised conditions against single-crystal quartz at 100, bloodstone measured 167, red jasper 54 and lapis lazuli 32.</span></p><p><span class="s" data-src="5c7876f3">The lowest values were for carbonate-rich rocks, malachite among them at 17.</span></p><p><span class="s" data-src="1dea4c66">The stones that resisted grinding most, at 167 to 174, were chalcedony, chrysoprase and heliotrope, made mainly of chalcedony’s twisted fibres of microcrystalline quartz.</span></p><p><span class="s" data-src="08b64e02">Red jasper, though only granular quartz, measured remarkably low, and minute hematite on its quartz grain boundaries might ease its abrasion.</span></p><p><span class="s" data-src="eecf3b32">Scratch hardness does not apply to rocks of complex mineral associations, whose components commonly differ in hardness.</span></p><p><span class="s" data-src="c01aeb09">The authors concluded that grinding hardness seems to blend Mohs hardness with fracture surface energy.</span></p></div>
 </div>
 </div>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">The flower is traced from a table top being inlaid in Agra, photographed in <a class="kv-figref inline" href="#fig-flower-apart" data-fig-ref></a>, with its foreshortening taken out; its stones are named by their colour in that photograph and the GI’s list, not identified from it. The ladder is scratch hardness, an order; the ruler is grinding hardness, a measurement, so a stone can sit high on one and low on the other. The section is not to scale.</p>
+<p class="fig-cap">The flower is traced from a table top being inlaid in Agra, photographed in <a class="kv-figref inline" href="#fig-flower-apart" data-fig-ref></a>, with its foreshortening taken out; its stones are named by their colour in that photograph and the GI’s list, not identified from it. The ladder is scratch hardness, an order; the two rulers below it are measurements, indentation in GPa and grinding against quartz, so a stone can sit high on one and low on another. The section is not to scale.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 26 materials</summary><div class="fig-scroll" role="region" aria-label="The hardness values, as a table" tabindex="0"><table><caption>Hardness of each material, as the sources give it</caption><thead><tr><th scope="col">Material</th><th scope="col">Mohs</th><th scope="col">Grinding, quartz 100</th><th scope="col">On this page</th></tr></thead><tbody>
-<tr><th scope="row">Talc</th><td>1</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Gypsum</th><td>2</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Fingernail</th><td>2.5</td><td></td><td>test material</td></tr>
-<tr><th scope="row">Calcite</th><td>3; 2.5 on {001}</td><td></td><td>Mohs mineral; Makrana marble’s</td></tr>
-<tr><th scope="row">Copper wire</th><td>3.5</td><td></td><td>test material</td></tr>
-<tr><th scope="row">Gem coral</th><td>3.5 to 4</td><td></td><td>inlay stone</td></tr>
-<tr><th scope="row">Fluorite</th><td>4</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Apatite</th><td>5</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Lapis lazuli</th><td>5 to 5.5</td><td>32</td><td>inlay stone</td></tr>
-<tr><th scope="row">Turquoise</th><td>5 to 6</td><td></td><td>inlay stone</td></tr>
-<tr><th scope="row">Knife blade or window glass</th><td>5.5</td><td></td><td>test material</td></tr>
-<tr><th scope="row">Feldspar</th><td>6</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Hardened steel file</th><td>6.5</td><td></td><td>test material; tool line</td></tr>
-<tr><th scope="row">Quartz</th><td>7</td><td>100, single crystal</td><td>Mohs mineral; the reference</td></tr>
-<tr><th scope="row">Porcelain streak plate</th><td>7</td><td></td><td>test material</td></tr>
-<tr><th scope="row">Cornelian, agate, jasper, onyx, bloodstone</th><td>7, as quartz</td><td></td><td>inlay stones</td></tr>
-<tr><th scope="row">Red jasper</th><td></td><td>54</td><td>inlay stone</td></tr>
-<tr><th scope="row">Bloodstone (heliotrope)</th><td></td><td>167</td><td>inlay stone</td></tr>
-<tr><th scope="row">Chalcedony, chrysoprase, heliotrope</th><td></td><td>167 to 174</td><td>most resistant measured</td></tr>
-<tr><th scope="row">Malachite</th><td>not yet sourced</td><td>17</td><td>inlay stone</td></tr>
-<tr><th scope="row">Topaz</th><td>8</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Sapphire</th><td>9</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Corundum</th><td>9</td><td>Rosiwal: 1,000 against quartz at 117</td><td>emery’s abrasive; tool line</td></tr>
-<tr><th scope="row">Diamond</th><td>10</td><td></td><td>Mohs mineral; the chisel’s tip</td></tr>
-<tr><th scope="row">Mother of pearl</th><td>not yet sourced</td><td></td><td>inlay material</td></tr>
-<tr><th scope="row">Black marble</th><td>not yet sourced</td><td></td><td>inlay stone</td></tr>
+<details class="fig-table"><summary>All 26 materials</summary><div class="fig-scroll" role="region" aria-label="The hardness values, as a table" tabindex="0"><table><caption>Hardness of each material, as the sources give it</caption><thead><tr><th scope="col">Material</th><th scope="col">Mohs</th><th scope="col">Indentation, GPa</th><th scope="col">Grinding, quartz 100</th><th scope="col">On this page</th></tr></thead><tbody>
+<tr><th scope="row">Talc</th><td>1</td><td>0.5</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Gypsum</th><td>2</td><td>1.7</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Fingernail</th><td>2.5</td><td></td><td></td><td>test material</td></tr>
+<tr><th scope="row">Calcite</th><td>3; 2.5 on {001}</td><td>2.2</td><td></td><td>Mohs mineral; Makrana marble’s</td></tr>
+<tr><th scope="row">Copper wire</th><td>3.5</td><td></td><td></td><td>test material</td></tr>
+<tr><th scope="row">Gem coral</th><td>3.5 to 4</td><td></td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Fluorite</th><td>4</td><td></td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Apatite</th><td>5</td><td></td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td>5 to 5.5</td><td></td><td>32</td><td>inlay stone</td></tr>
+<tr><th scope="row">Turquoise</th><td>5 to 6</td><td></td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Knife blade or window glass</th><td>5.5</td><td></td><td></td><td>test material</td></tr>
+<tr><th scope="row">Feldspar</th><td>6</td><td></td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Hardened steel file</th><td>6.5</td><td></td><td></td><td>test material; tool line</td></tr>
+<tr><th scope="row">Quartz</th><td>7</td><td>14</td><td>100, single crystal</td><td>Mohs mineral; the reference</td></tr>
+<tr><th scope="row">Porcelain streak plate</th><td>7</td><td></td><td></td><td>test material</td></tr>
+<tr><th scope="row">Cornelian, agate, jasper, onyx, bloodstone</th><td>7, as quartz</td><td></td><td></td><td>inlay stones</td></tr>
+<tr><th scope="row">Red jasper</th><td></td><td></td><td>54</td><td>inlay stone</td></tr>
+<tr><th scope="row">Bloodstone (heliotrope)</th><td></td><td></td><td>167</td><td>inlay stone</td></tr>
+<tr><th scope="row">Chalcedony, chrysoprase, heliotrope</th><td></td><td></td><td>167 to 174</td><td>most resistant measured</td></tr>
+<tr><th scope="row">Malachite</th><td>not yet sourced</td><td></td><td>17</td><td>inlay stone</td></tr>
+<tr><th scope="row">Topaz</th><td>8</td><td></td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Sapphire</th><td>9</td><td></td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Corundum</th><td>9</td><td>27</td><td>Rosiwal: 1,000 against quartz at 117</td><td>emery’s abrasive; tool line</td></tr>
+<tr><th scope="row">Diamond</th><td>10</td><td></td><td></td><td>Mohs mineral; the chisel’s tip</td></tr>
+<tr><th scope="row">Mother of pearl</th><td>not yet sourced</td><td></td><td></td><td>inlay material</td></tr>
+<tr><th scope="row">Black marble</th><td>not yet sourced</td><td></td><td></td><td>inlay stone</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
