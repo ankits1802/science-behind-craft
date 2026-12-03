@@ -6,7 +6,7 @@ BP.figure('fig-oxide-lab', function (fig, kit) {
   var fire = fig.querySelector('[data-fire]');
   var NAME = { cobalt: 'cobalt oxide', copper: 'copper oxide', chromium: 'chrome oxide', manganese: 'manganese', iron: 'iron oxide', cadmium: 'cadmium', none: 'no oxide' };
   var SHORT = { cobalt: 'cobalt', copper: 'copper', chromium: 'chrome', manganese: 'manganese', iron: 'iron', cadmium: 'cadmium', none: 'no oxide' };
-  var RAW = { cobalt: 'black', copper: 'brownish-black', chromium: 'green', manganese: 'black', iron: 'light red', cadmium: 'light yellow', none: 'white, the bare body' };
+  var RAW = { cobalt: 'black', copper: 'black to brownish-black', chromium: 'green', manganese: 'black', iron: 'reddish brown', cadmium: 'light yellow', none: 'white, the bare body' };
   var FIRED = { cobalt: 'deep blue', copper: 'turquoise', chromium: 'green', manganese: 'purple or dark brown, as the sources differ', iron: 'red-brown', cadmium: 'bright yellow', none: 'white' };
   var PART = { ground: 'Ground', border: 'Border', leaves: 'Leaves and stem', petals: 'Petals', rings: 'Rings', buds: 'Buds and centres' };
   var brush = 'cobalt';
