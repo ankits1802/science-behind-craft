@@ -7620,6 +7620,102 @@
         }
       ]
     },
+    "094b347b-b811-4b91-a769-d47074de9714": {
+      "text": "In a 2013 study of eleven groundwater sources at Sanganer, numbered G1 to G11, fluoride measured 1.2, 0.9, 0.8, 1, 1.6, 0.9, 0.8, 1.4, 1.8, 0.8 and 1.4 mg/L.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "All parameters are in mg/L except pH, EC (μmho/cm), SAR (epm), RSC (epm), and RSBC (epm).",
+          "locator": "p. 277, Table 3, note, line 242"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Parameter G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11",
+          "locator": "p. 277, Table 3, header, line 220"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Fluoride 1.2 0.9 0.8 1 1.6 0.9 0.8 1.4 1.8 0.8 1.4",
+          "locator": "p. 277, Table 3, row Fluoride, line 229"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Table 3. Physicochemical quality of groundwater.",
+          "locator": "p. 277, Table 3, line 219"
+        }
+      ]
+    },
+    "828cff11-98d6-4887-a6c8-b665221a4635": {
+      "text": "In a 2013 study of eleven groundwater sources at Sanganer, numbered G1 to G11, iron measured 0.325, 0.746, 0.423, 0.867, 1.784, 1.012, 0.876, 1.160, 1.023, 0.894 and 0.568 mg/L.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "All parameters are in mg/L except pH, EC (μmho/cm), SAR (epm), RSC (epm), and RSBC (epm).",
+          "locator": "p. 277, Table 3, note, line 242"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Iron 0.325 0.746 0.423 0.867 1.784 1.012 0.876 1.160 1.023 0.894 0.568",
+          "locator": "p. 277, Table 3, row Iron, line 237"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Table 3. Physicochemical quality of groundwater.",
+          "locator": "p. 277, Table 3, line 219"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Parameter G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11",
+          "locator": "p. 277, Table 3, header, line 220"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        }
+      ]
+    },
+    "4dc1e76e-a50f-4dc1-83b3-b3d1a362f2b5": {
+      "text": "In a 2013 study of eleven groundwater sources at Sanganer, numbered G1 to G11, nitrate measured 50, 45, 40, 58, 46, 50, 46, 52, 44, 55 and 60 mg/L.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Parameter G1 G2 G3 G4 G5 G6 G7 G8 G9 G10 G11",
+          "locator": "p. 277, Table 3, header, line 220"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "All parameters are in mg/L except pH, EC (μmho/cm), SAR (epm), RSC (epm), and RSBC (epm).",
+          "locator": "p. 277, Table 3, note, line 242"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Nitrate 50 45 40 58 46 50 46 52 44 55 60",
+          "locator": "p. 277, Table 3, row Nitrate, line 228"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Table 3. Physicochemical quality of groundwater.",
+          "locator": "p. 277, Table 3, line 219"
+        }
+      ]
+    },
     "5f8dc22e-ac18-48d1-9957-2fecbe6677ed": {
       "text": "In a 2013 study, sodium was the major cation in the wastewater of Sanganer's dyeing and printing units, found between 280 and 600 mg/L, because it is extensively used in the process.",
       "field": "GEOGRAPHY",
