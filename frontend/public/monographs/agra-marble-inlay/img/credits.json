@@ -908,7 +908,7 @@
       "source": "https://www.metmuseum.org/art/collection/search/910557",
       "via": "The Met Open Access",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "met-taj-view-koodrutoollah-1880": {
       "files": [
@@ -1286,7 +1286,7 @@
       "source": "https://collections.vam.ac.uk/item/O474675",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-box-agra-19th-century": {
       "files": [
@@ -1342,7 +1342,7 @@
       "source": "https://collections.vam.ac.uk/item/O449352",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-frieze-panel-agra-1640": {
       "files": [
@@ -1356,7 +1356,7 @@
       "source": "https://collections.vam.ac.uk/item/O15486",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-inkstand-agra-1850": {
       "files": [
@@ -1370,7 +1370,7 @@
       "source": "https://collections.vam.ac.uk/item/O15400",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-orpheus-panel-delhi": {
       "files": [
@@ -1398,7 +1398,7 @@
       "source": "https://collections.vam.ac.uk/item/O39689",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-table-top-florence-1620": {
       "files": [
@@ -1412,7 +1412,7 @@
       "source": "https://collections.vam.ac.uk/item/O61542",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-table-top-lady-canning": {
       "files": [
@@ -1426,7 +1426,7 @@
       "source": "https://collections.vam.ac.uk/item/O456617",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-tray-agra-1850": {
       "files": [
@@ -1440,7 +1440,7 @@
       "source": "https://collections.vam.ac.uk/item/O82885",
       "via": null,
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "va-woman-polishing-carnelians": {
       "files": [
@@ -1751,6 +1751,48 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": "cropped"
+    },
+    "redoute-lilium-martagon": {
+      "files": [
+        "redoute-lilium-martagon-500.jpg",
+        "redoute-lilium-martagon-960.jpg"
+      ],
+      "shows": "The martagon lily, Lilium martagon, plate 146 of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Lilium_martagon_-_Les_liliac%C3%A9es,_vol._3_-_t._146.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "redoute-fritillaria-imperialis": {
+      "files": [
+        "redoute-fritillaria-imperialis-500.jpg",
+        "redoute-fritillaria-imperialis-960.jpg"
+      ],
+      "shows": "The crown imperial, Fritillaria imperialis, a plate of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fritillaria_imperialis_in_Les_liliacees.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "redoute-tulipa-suaveolens": {
+      "files": [
+        "redoute-tulipa-suaveolens-500.jpg",
+        "redoute-tulipa-suaveolens-960.jpg"
+      ],
+      "shows": "A tulip, Tulipa suaveolens, a plate of Pierre-Joseph Redouté’s Les Liliacées, 1802 to 1816",
+      "author": "Pierre-Joseph Redouté",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Tulipa_suaveolens_in_Les_liliacees.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
     }
   }
 }

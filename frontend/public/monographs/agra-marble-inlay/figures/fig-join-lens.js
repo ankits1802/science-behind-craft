@@ -9,7 +9,7 @@ BP.figure('fig-join-lens', function (fig, kit) {
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var full = stage.getAttribute('data-full');
   var W = 960;
-  var H = 643;
+  var H = 640;
   var dragging = false;
 
   function clamp(value) { return Math.max(0, Math.min(100, value)); }

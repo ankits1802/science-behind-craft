@@ -1,48 +1,76 @@
 <section class="kv-ch" id="market" data-label="Market and the GI" data-rail="Market" aria-labelledby="market-h">
 <style>
 #market .fig-body svg { display: block; margin-inline: auto; }
+#market svg[data-fit] .lab, #market svg[data-fit] .ax { font-size: calc(var(--text-caption) * var(--k, 1.11)); }
 #market .margin .plate { max-width: 20rem; }
 #market .m-key { display: grid; gap: 10px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #market .m-key li { position: relative; padding-inline-start: 14px; border-inline-start: 1px solid var(--rule-strong); }
 #market .m-key .who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); }
-#market .m-sub { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #market .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
 #market .tick { stroke: var(--chart-axis-line); stroke-width: 1; }
-#market .lead { stroke: var(--rule-strong); stroke-width: 1; }
-#fig-mkt-gi .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
-#fig-mkt-gi .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
-#fig-mkt-gi .lab.gone { text-decoration: line-through; fill: var(--ink-3); }
-#fig-mkt-gi .lab.now { fill: var(--ink-1); font-weight: 600; }
-#fig-mkt-gi .rail { stroke: var(--rule-strong); stroke-width: 2.4; stroke-linecap: round; }
-#fig-mkt-gi .valid { stroke: var(--chart-emph); stroke-width: 6; stroke-linecap: butt; }
-#fig-mkt-gi .end { stroke: var(--ink-2); stroke-width: 2; }
+#market .lead { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#market .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#market .lab.price { fill: var(--ink-1); font-weight: 600; }
+#fig-mkt-gi .gi-names { display: grid; gap: 12px; margin-bottom: var(--space-5); }
+#fig-mkt-gi .gi-names li { display: grid; gap: 2px; min-width: 0; }
+#fig-mkt-gi .gi-name { font: 500 var(--text-h4)/1.3 var(--font-reading); color: var(--ink-1); }
+#fig-mkt-gi .gi-name s { text-decoration-line: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--ink-1); color: var(--ink-2); }
+#fig-mkt-gi .gi-name b { font-weight: 600; }
+#fig-mkt-gi .gi-what { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+#fig-mkt-gi .gi-bed { padding-top: 10px; border-top: 1px solid var(--rule); }
+#fig-mkt-gi .rail { stroke: var(--rule-strong); stroke-width: 2.6; stroke-linecap: round; }
+#fig-mkt-gi .valid { stroke: var(--chart-emph); stroke-width: 7; stroke-linecap: butt; }
+#fig-mkt-gi .end { stroke: var(--ink-1); stroke-width: 2; }
 #fig-mkt-gi .ev { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.6; }
 #fig-mkt-gi .ev-k { fill: var(--ink-1); }
-#fig-mkt-gi .fig-body svg { max-width: 620px; }
-#fig-mkt-gi .fig-legend .rail { stroke: var(--rule-strong); stroke-width: 2.4; }
-#fig-mkt-gi .fig-legend .valid { stroke: var(--chart-emph); stroke-width: 6; }
+#fig-mkt-gi .brk { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+#fig-mkt-gi .lab.lane { fill: var(--ink-1); font-weight: 600; }
+#fig-mkt-gi .fig-body svg { max-width: 420px; }
+#fig-mkt-gi .fig-legend .rail { stroke: var(--rule-strong); stroke-width: 2.6; }
+#fig-mkt-gi .fig-legend .valid { stroke: var(--chart-emph); stroke-width: 7; }
 #fig-mkt-gi .fig-legend .ev { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.6; }
 #fig-mkt-gi .fig-legend .ev-k { fill: var(--ink-1); }
-#fig-mkt-gi .fig-legend s { color: var(--ink-3); }
-#fig-mkt-chain .node { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-mkt-chain .link { stroke: var(--ink-2); stroke-width: 1.8; }
-#fig-mkt-chain .head { fill: var(--ink-2); }
-#fig-mkt-chain .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
-#fig-mkt-chain .lab.strong { fill: var(--ink-1); }
-#fig-mkt-chain .lab.press { fill: var(--ink-1); }
-#fig-mkt-chain .tie { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-prices { --mkt-red: color-mix(in srgb, var(--dye-agra-jasper-red) 80%, var(--dye-agra-coral)); --mkt-green: color-mix(in srgb, var(--dye-agra-malachite) 85%, var(--dye-agra-makrana)); --mkt-pink: color-mix(in srgb, var(--dye-agra-coral) 50%, var(--dye-agra-makrana)); --mkt-yellow: color-mix(in srgb, var(--dye-turmeric) 45%, var(--dye-agra-makrana)); }
+#fig-mkt-prices .slab { fill: var(--dye-agra-makrana); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-mkt-prices .rim { fill: none; stroke: var(--dye-agra-black-marble); stroke-width: 0.9; }
+#fig-mkt-prices .grid { stroke: var(--dye-agra-black-marble); stroke-width: 0.6; }
+#fig-mkt-prices .stem { fill: none; stroke: var(--dye-agra-black-marble); stroke-width: 1.3; }
+#fig-mkt-prices .pc { stroke: var(--dye-agra-black-marble); stroke-width: 0.6; }
+#fig-mkt-prices .pc-join { fill: var(--dye-agra-makrana); }
+#fig-mkt-prices .pc-red { fill: var(--mkt-red); }
+#fig-mkt-prices .pc-green { fill: var(--mkt-green); }
+#fig-mkt-prices .pc-pink { fill: var(--mkt-pink); }
+#fig-mkt-prices .pc-yellow { fill: var(--mkt-yellow); }
+#fig-mkt-prices .pc-in { fill: none; stroke: var(--dye-agra-black-marble); stroke-width: 0.5; }
+#fig-mkt-prices .bar { fill: var(--chart-series); }
+#fig-mkt-prices .bar.top { fill: var(--chart-emph); }
+#fig-mkt-prices .fig-body svg { max-width: 460px; }
+#fig-mkt-prices .fig-legend .pc { stroke: var(--dye-agra-black-marble); stroke-width: 0.8; }
+#fig-mkt-prices .fig-legend .pc-red { fill: var(--mkt-red); }
+#fig-mkt-prices .fig-legend .pc-green { fill: var(--mkt-green); }
+#fig-mkt-prices .fig-legend .pc-pink { fill: var(--mkt-pink); }
+#fig-mkt-prices .fig-legend .pc-yellow { fill: var(--mkt-yellow); }
+#fig-mkt-prices .fig-legend .pc-join { fill: var(--dye-agra-makrana); }
+#fig-mkt-prices .fig-legend .bar { fill: var(--chart-series); }
+#fig-mkt-chain .seg.maker { fill: var(--chart-emph); }
+#fig-mkt-chain .seg.rest { fill: var(--chart-series); }
+#fig-mkt-chain .seg.range { fill: url(#fig-mkt-chain-range); stroke: var(--chart-series); stroke-width: 1; }
+#fig-mkt-chain .rg-g { fill: var(--chart-series); fill-opacity: 0.25; }
+#fig-mkt-chain .rg-l { stroke: var(--chart-series); stroke-width: 1.4; }
 #fig-mkt-chain .fig-body svg { max-width: 560px; }
-#fig-mkt-chain .fig-legend .node { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-mkt-chain .fig-legend .tie { stroke: var(--rule-strong); stroke-width: 1.4; }
-#fig-mkt-prices .obj { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
-#fig-mkt-prices .obj-in { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-#fig-mkt-prices .mark { fill: var(--chart-series); }
-#fig-mkt-prices .mark.top { fill: var(--chart-emph); }
-#fig-mkt-prices .lab.price { fill: var(--ink-1); font-weight: 600; }
-#fig-mkt-prices .fig-body svg { max-width: 600px; }
-#fig-mkt-prices .fig-legend .mark { fill: var(--chart-series); }
+#fig-mkt-chain .fig-legend .seg.maker { fill: var(--chart-emph); }
+#fig-mkt-chain .fig-legend .seg.rest { fill: var(--chart-series); }
+#fig-mkt-chain .fig-legend .seg.range { fill: url(#fig-mkt-chain-range); stroke: var(--chart-series); stroke-width: 1; }
+#fig-mkt-reach .share.up { fill: var(--chart-emph); }
+#fig-mkt-reach .share.rest { fill: var(--chart-series); fill-opacity: 0.3; stroke: var(--chart-series); stroke-width: 1; }
+#fig-mkt-reach .over { fill: var(--chart-emph); }
+#fig-mkt-reach .money { fill: var(--chart-series); fill-opacity: 0.2; stroke: var(--chart-series); stroke-width: 1.4; }
+#fig-mkt-reach .money.scheme { fill: var(--chart-emph); fill-opacity: 1; stroke: none; }
+#fig-mkt-reach .vis.all { fill: var(--chart-series); fill-opacity: 0.3; stroke: var(--chart-series); stroke-width: 1; }
+#fig-mkt-reach .vis.fx { fill: var(--chart-emph); }
+#fig-mkt-reach .fig-body svg { max-width: 460px; }
 @media (min-width: 1200px) {
-  #market .m-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #market .m-split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
   #market .m-split > figcaption { grid-column: 1 / -1; }
   #market .m-split > .fig-body { grid-column: 1; }
   #market .m-split > .fig-foot { grid-column: 2; margin-top: 18px; }
@@ -58,8 +86,8 @@
 <h2 class="t-h2" id="market-h">A GI renamed from marble to stone to craft, for a trade that pays its artisans by the piece</h2>
 <p class="t-lede"><span class="s" data-src="28db3a64">The GI application reports a lot of demand for marble inlay at home and in western countries, and says the products cater to an international clientele and the tourist industry.</span> <span class="s" data-src="98b44fd4">Business Standard reported in 2025 that cheap, low-quality, machine-made goods have flooded the market, and that pachchikari, exquisite and so dearer, finds very few takers.</span></p>
 </div>
-<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate whole" id="pic-mkt-box">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-box-agra-1886-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-box-agra-1886-500.jpg 500w, /monographs/agra-marble-inlay/img/va-box-agra-1886-768.jpg 768w" sizes="(min-width: 1200px) 240px, 100vw" width="768" height="576" alt="A shaped white marble box whose lid is inlaid with an orange flower with many pointed petals on a curving stem with dark green leaves, inside a thin black border." loading="lazy" decoding="async"></div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate" id="pic-mkt-box">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-box-agra-1886-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-box-agra-1886-500.jpg 500w, /monographs/agra-marble-inlay/img/va-box-agra-1886-768.jpg 719w" sizes="(min-width: 1200px) 240px, 100vw" width="719" height="492" alt="A shaped white marble box whose lid is inlaid with an orange flower with many pointed petals on a curving stem with dark green leaves, inside a thin black border." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">A white marble box and cover, its cover inlaid with a flower in coloured marbles, Agra, 19th century. V&amp;A IS.116:1-1886.</p><p class="credit" data-credit="va-box-agra-1886"></p></figcaption>
 </figure></aside>
 </div>
@@ -70,42 +98,56 @@
 <h3 class="chart-title" id="fig-mkt-gi-t">Agra Marble Inlay Work, then Agra Stone Inlay Work, registered as Agra Stone Inlay Craft to 2029; its marble bed holds a GI of its own</h3>
 <p class="chart-dek"><span class="s" data-src="05fb6857">The GI registry lists Agra Stone Inlay Craft, application 661, as registered, with certificate 659 dated 27 March 2025 and registration valid up to 29 September 2029.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 326" data-fit role="img" aria-labelledby="fig-mkt-gi-st fig-mkt-gi-sd"><title id="fig-mkt-gi-st">The geographical indications of Agra’s inlay and of Makrana marble, on one ruler of years from 2010 to 2030</title><desc id="fig-mkt-gi-sd">Agra’s inlay. Application 216, Agra Marble Inlay Work, filed on 2 September 2010, its name struck through: the registry lists a withdrawal letter of 1 February 2019. Application 661, filed on 30 September 2019 as Agra Stone Inlay Work, a name struck through; advertised in GI Journal 196 on 26 November 2024; registered as Agra Stone Inlay Craft with certificate 659 on 27 March 2025, the registration drawn bright to its end on 29 September 2029. The marble bed. Application 405, Makrana Marble: Form GI-1 of 9 April 2013 and a certificate of registration of 30 March 2015.</desc>
-<text class="lab k" x="20" y="12">AGRA’S INLAY</text>
-<text class="lab gone" x="20" y="32">216: Agra Marble Inlay Work</text>
-<line class="rail" x1="29.9" y1="44" x2="154.4" y2="44"/>
-<line class="end" x1="154.4" y1="37" x2="154.4" y2="51"/>
-<circle class="ev" cx="29.9" cy="44" r="3.5"/>
-<text class="lab" x="24" y="62">filed 2 Sep 2010</text>
-<text class="lab" x="160" y="62">withdrawal letter</text>
-<text class="lab" x="160" y="76">1 Feb 2019</text>
-<text class="lab gone" x="144" y="100">661: Agra Stone Inlay Work</text>
-<text class="lab now" x="316" y="114" text-anchor="end">Agra Stone Inlay Craft</text>
-<line class="rail" x1="164.3" y1="128" x2="245.4" y2="128"/>
-<line class="valid" x1="245.4" y1="128" x2="312.2" y2="128"/>
-<line class="lead" x1="240.5" y1="131" x2="240.5" y2="164"/>
-<line class="lead" x1="245.4" y1="132" x2="245.4" y2="180"/>
-<line class="lead" x1="312.2" y1="131" x2="312.2" y2="196"/>
-<circle class="ev" cx="164.3" cy="128" r="3.5"/>
-<circle class="ev" cx="240.5" cy="128" r="2.6"/>
-<circle class="ev-k" cx="245.4" cy="128" r="4.2"/>
-<text class="lab" x="166" y="146" text-anchor="end">filed 30 Sep 2019</text>
-<text class="lab" x="236" y="162" text-anchor="end">journal 196, 26 Nov 2024</text>
-<text class="lab" x="241" y="178" text-anchor="end">certificate 659, 27 Mar 2025</text>
-<text class="lab" x="308" y="194" text-anchor="end">valid to 29 Sep 2029</text>
-<text class="lab k" x="20" y="224">THE MARBLE BED, MAKRANA</text>
-<text class="lab now" x="20" y="242">405: Makrana Marble</text>
-<line class="rail" x1="68.4" y1="256" x2="97.6" y2="256"/>
-<circle class="ev" cx="68.4" cy="256" r="3.5"/>
-<circle class="ev-k" cx="97.6" cy="256" r="4.2"/>
-<text class="lab" x="60" y="274">Form GI-1, 9 Apr 2013</text>
-<text class="lab" x="92" y="290">certificate, 30 Mar 2015</text>
-<line class="ax-line" x1="20" y1="306" x2="316" y2="306"/>
-<line class="tick" x1="20" y1="306" x2="20" y2="311"/><line class="tick" x1="94" y1="306" x2="94" y2="311"/><line class="tick" x1="168" y1="306" x2="168" y2="311"/><line class="tick" x1="242" y1="306" x2="242" y2="311"/><line class="tick" x1="316" y1="306" x2="316" y2="311"/>
-<text class="ax" x="20" y="323" text-anchor="start">2010</text><text class="ax" x="94" y="323" text-anchor="middle">2015</text><text class="ax" x="168" y="323" text-anchor="middle">2020</text><text class="ax" x="242" y="323" text-anchor="middle">2025</text><text class="ax" x="316" y="323" text-anchor="end">2030</text>
-</svg></div>
+<div class="fig-body">
+<ol class="gi-names">
+<li><span class="gi-name"><span class="vh">Given up: </span><s>Agra Marble Inlay Work</s></span><span class="gi-what">application 216 · filed 2010 · withdrawn 2019</span></li>
+<li><span class="gi-name"><span class="vh">Given up: </span><s>Agra Stone Inlay Work</s></span><span class="gi-what">application 661 · filed under this name, 2019</span></li>
+<li><span class="gi-name"><b>Agra Stone Inlay Craft</b></span><span class="gi-what">application 661 · registered 2025, valid to 2029</span></li>
+<li class="gi-bed"><span class="gi-name"><b>Makrana Marble</b></span><span class="gi-what">application 405 · the marble bed · registered 2015</span></li>
+</ol>
+<svg viewBox="0 0 328 392" data-fit role="img" aria-labelledby="fig-mkt-gi-st fig-mkt-gi-sd"><title id="fig-mkt-gi-st">The geographical indications of Agra’s inlay and of Makrana marble, as three lanes down one ruler of years from 2010 to 2030</title><desc id="fig-mkt-gi-sd">A ruler of years runs down the page from 2010 to 2030, its years 2016 to 2018 cut out, since no record drawn falls in them. Lane 216, Agra Marble Inlay Work: filed on 2 September 2010, ended by a withdrawal letter of 1 February 2019. Lane 661: filed on 30 September 2019 as Agra Stone Inlay Work; advertised in GI Journal 196 on 26 November 2024; registered as Agra Stone Inlay Craft with certificate 659 on 27 March 2025, its registration drawn as a thick band to 29 September 2029. Lane 405, Makrana Marble, the marble bed: Form GI-1 of 9 April 2013 and a certificate of registration of 30 March 2015.</desc>
+<line class="tick" x1="34" y1="24" x2="40" y2="24"/><text class="ax" x="31" y="28" text-anchor="end">2010</text>
+<line class="tick" x1="34" y1="84" x2="40" y2="84"/><text class="ax" x="31" y="88" text-anchor="end">2015</text>
+<line class="tick" x1="34" y1="141.6" x2="40" y2="141.6"/><text class="ax" x="31" y="145.6" text-anchor="end">2020</text>
+<line class="tick" x1="34" y1="261.6" x2="40" y2="261.6"/><text class="ax" x="31" y="265.6" text-anchor="end">2025</text>
+<line class="tick" x1="34" y1="381.6" x2="40" y2="381.6"/><text class="ax" x="31" y="385.6" text-anchor="end">2030</text>
+<line class="ax-line" x1="40" y1="24" x2="40" y2="96"/><line class="ax-line" x1="40" y1="108" x2="40" y2="381.6"/>
+<path class="brk" d="M34 98L46 94M34 110L46 106"/>
+<text class="lab lane" x="56" y="12" text-anchor="middle">216</text>
+<text class="lab lane" x="80" y="12" text-anchor="middle">661</text>
+<text class="lab lane" x="104" y="12" text-anchor="middle">405</text>
+<line class="rail" x1="56" y1="32" x2="56" y2="119.6"/>
+<line class="end" x1="49" y1="119.6" x2="63" y2="119.6"/>
+<line class="rail" x1="104" y1="63.3" x2="104" y2="87"/>
+<line class="rail" x1="80" y1="135.5" x2="80" y2="267.3"/>
+<line class="valid" x1="80" y1="267.3" x2="80" y2="375.4"/>
+<line class="end" x1="73" y1="375.4" x2="87" y2="375.4"/>
+<circle class="ev" cx="56" cy="32" r="3.8"/>
+<circle class="ev" cx="104" cy="63.3" r="3.8"/>
+<circle class="ev-k" cx="104" cy="87" r="4.6"/>
+<circle class="ev" cx="80" cy="135.5" r="3.8"/>
+<circle class="ev" cx="80" cy="259.2" r="3.8"/>
+<circle class="ev-k" cx="80" cy="267.3" r="4.6"/>
+<path class="lead" d="M62 32L114 32"/>
+<text class="lab" x="120" y="36">216 filed, 2 Sep 2010</text>
+<path class="lead" d="M110 63.3L114 63.3"/>
+<text class="lab" x="120" y="67.3">405 Form GI-1, 9 Apr 2013</text>
+<path class="lead" d="M110 87L114 87"/>
+<text class="lab strong" x="120" y="91">405 certificate, 30 Mar 2015</text>
+<path class="lead" d="M62 119.6L114 119.6"/>
+<text class="lab" x="120" y="123.6">216 withdrawal, 1 Feb 2019</text>
+<path class="lead" d="M86 135.5L114 137.5"/>
+<text class="lab" x="120" y="141.5">661 filed, 30 Sep 2019</text>
+<path class="lead" d="M86 259.2L114 251.2"/>
+<text class="lab" x="120" y="255.2">661 GI Journal 196, 26 Nov 2024</text>
+<path class="lead" d="M86 267.3L114 279.3"/>
+<text class="lab strong" x="120" y="283.3">661 certificate 659, 27 Mar 2025</text>
+<path class="lead" d="M86 375.4L114 375.4"/>
+<text class="lab" x="120" y="379.4">661 valid to 29 Sep 2029</text>
+</svg>
+</div>
 <div class="fig-foot">
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="1" y1="6" x2="21" y2="6" class="rail"/></svg>An application on the register</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="valid"/></svg>Registered and valid</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4" class="ev-k"/></svg>A certificate</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="3.5" class="ev"/></svg>Another dated document</li><li><s>A name</s> given up</li></ul>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="1" y1="6" x2="21" y2="6" class="rail"/></svg>An application on the register</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="valid"/></svg>Registered and valid</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4.5" class="ev-k"/></svg>A certificate</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="3.8" class="ev"/></svg>Another dated document</li></ul>
 <ul class="m-key">
 <li><span class="who">GI registry, application 216</span><span class="s" data-src="e12e3c4a">An earlier application, number 216 for Agra Marble Inlay Work, was filed on 2 September 2010 by the Marble Udyog Hastha Silp Vikas Samithi and later withdrawn.</span></li>
 <li><span class="who">GI registry and GI Journal 196, application 661</span><span class="s" data-src="fe96ae8a">Application 661, for Agra Stone Inlay Work, was filed on 30 September 2019 by the Handicrafts Exporter’s Association.</span> <span class="s" data-src="27363d59">The Textiles Committee of the Ministry of Textiles facilitated it.</span> <span class="s" data-src="e6c93e6a">It was advertised as accepted, for handicraft stone inlay work in classes 19 and 21, in Geographical Indications Journal 196 of 26 November 2024.</span></li>
@@ -137,117 +179,260 @@
 <h3 class="chart-title" id="fig-mkt-prices-t">At Delhi in 1902-1903, Agra’s inlaid plates were priced at Rs. 62 and Rs. 312, a table at Rs. 437, and a chess board at Rs. 1,625</h3>
 <p class="chart-dek"><span class="s" data-src="0afd146e">Watt’s catalogue of the 1902-1903 Delhi exhibition listed an inlaid chess board, its broad border panels rich with pink flowers, at Rs. 1,625.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 210" data-fit role="img" aria-labelledby="fig-mkt-prices-st fig-mkt-prices-sd"><title id="fig-mkt-prices-st">Four inlaid pieces from Agra and their prices in Watt’s catalogue of 1902-1903</title><desc id="fig-mkt-prices-sd">A ruler of rupees from 0 to 1,700. Above it, four pieces drawn in outline, not to scale, each joined to its price: a plate, Rs. 62; a round plate with an undulated rim, Rs. 312; a circular table, Rs. 437; a chess board with broad border panels, Rs. 1,625.</desc>
-<circle class="obj" cx="36" cy="58" r="20"/><circle class="obj-in" cx="36" cy="58" r="14"/>
-<path class="obj" d="M133.0 58.0L132.4 59.3L130.9 60.5L129.8 61.5L129.6 62.7L130.3 64.2L131.0 65.9L130.8 67.3L129.5 68.1L127.7 68.5L126.3 69.0L125.8 70.1L125.8 71.8L125.6 73.6L124.8 74.6L123.2 74.7L121.4 74.2L120.0 74.2L119.1 75.0L118.3 76.7L117.4 78.1L116.1 78.5L114.6 77.7L113.2 76.5L112.0 76.0L110.8 76.5L109.4 77.7L107.9 78.5L106.6 78.1L105.7 76.7L104.9 75.0L104.0 74.2L102.6 74.2L100.8 74.7L99.2 74.6L98.4 73.6L98.2 71.8L98.2 70.1L97.7 69.0L96.3 68.5L94.5 68.1L93.2 67.3L93.0 65.9L93.7 64.2L94.4 62.7L94.2 61.5L93.1 60.5L91.6 59.3L91.0 58.0L91.6 56.7L93.1 55.5L94.2 54.5L94.4 53.3L93.7 51.8L93.0 50.1L93.2 48.7L94.5 47.9L96.3 47.5L97.7 47.0L98.2 45.9L98.2 44.2L98.4 42.4L99.2 41.4L100.8 41.3L102.6 41.8L104.0 41.8L104.9 41.0L105.7 39.3L106.6 37.9L107.9 37.5L109.4 38.3L110.8 39.5L112.0 40.0L113.2 39.5L114.6 38.3L116.1 37.5L117.4 37.9L118.3 39.3L119.1 41.0L120.0 41.8L121.4 41.8L123.2 41.3L124.8 41.4L125.6 42.4L125.8 44.2L125.8 45.9L126.3 47.0L127.7 47.5L129.5 47.9L130.8 48.7L131.0 50.1L130.3 51.8L129.6 53.3L129.8 54.5L130.9 55.5L132.4 56.7L133.0 58.0Z"/><circle class="obj-in" cx="112" cy="58" r="12"/>
-<ellipse class="obj" cx="196" cy="46" rx="24" ry="8"/><line class="obj-in" x1="196" y1="54" x2="196" y2="76"/><ellipse class="obj" cx="196" cy="78" rx="10" ry="3"/>
-<rect class="obj" x="266" y="36" width="44" height="44"/><rect class="obj-in" x="274" y="44" width="28" height="28"/>
-<text class="lab" x="36" y="100" text-anchor="middle">plate</text>
-<text class="lab" x="112" y="100" text-anchor="middle">round plate</text>
-<text class="lab" x="196" y="100" text-anchor="middle">circular table</text>
-<text class="lab" x="288" y="100" text-anchor="middle">chess board</text>
-<line class="lead" x1="36" y1="106" x2="30.8" y2="164"/>
-<line class="lead" x1="112" y1="106" x2="74.3" y2="164"/>
-<line class="lead" x1="196" y1="106" x2="96.1" y2="164"/>
-<line class="lead" x1="288" y1="106" x2="303" y2="164"/>
-<line class="ax-line" x1="20" y1="170" x2="316" y2="170"/>
-<line class="tick" x1="20" y1="170" x2="20" y2="175"/><line class="tick" x1="107.1" y1="170" x2="107.1" y2="175"/><line class="tick" x1="194.1" y1="170" x2="194.1" y2="175"/><line class="tick" x1="281.2" y1="170" x2="281.2" y2="175"/>
-<circle class="mark" cx="30.8" cy="170" r="3.6"/><circle class="mark" cx="74.3" cy="170" r="3.6"/><circle class="mark" cx="96.1" cy="170" r="3.6"/><circle class="mark top" cx="303" cy="170" r="4.2"/>
-<text class="lab price" x="30.8" y="188" text-anchor="middle">62</text><text class="lab price" x="70" y="188" text-anchor="middle">312</text><text class="lab price" x="98" y="188" text-anchor="middle">437</text><text class="lab price" x="303" y="188" text-anchor="middle">1,625</text>
-<text class="ax" x="20" y="204" text-anchor="middle">0</text><text class="ax" x="194.1" y="204" text-anchor="middle">1,000</text><text class="ax" x="316" y="204" text-anchor="end">rupees</text>
+<div class="fig-body"><svg viewBox="0 0 328 392" data-fit role="img" aria-labelledby="fig-mkt-prices-st fig-mkt-prices-sd"><title id="fig-mkt-prices-st">Four inlaid pieces from Agra in Watt’s catalogue of 1902-1903, each drawn from its entry, with its price on one rupee scale</title><desc id="fig-mkt-prices-sd">Each piece is drawn from its catalogue entry, not to scale, beside a bar of its price on a scale of rupees from 0 to 1,700. A plate, made in Agra, its rim set with a wreath of ivy leaves and its centre with a spray of jasmine, its pieces drawn by their joins: Rs. 62. A round plate with an undulated rim and red and green flowers, by Nathu Ram and Sons: Rs. 312. A circular table, the best piece on view, its top set with pale yellow roses and pink buds, by Nathu Ram and Sons: Rs. 437. A chess board whose broad border panels are rich with numerous pink flowers: Rs. 1,625.</desc>
+<circle class="slab" cx="38" cy="44" r="34"/><circle class="rim" cx="38" cy="44" r="28.5"/>
+<path class="pc pc-join" d="M65.6 44L63.2 45.6L63.6 47.8L60.6 46.6L58.2 47.2L59.2 44L58.2 40.8L60.6 41.4L63.6 40.2L63.2 42.4Z"/>
+<path class="pc pc-join" d="M62.9 56L60 56.4L59.4 58.5L57.2 56.1L54.8 55.6L57.1 53.2L57.6 49.9L59.5 51.5L62.7 51.7L61.4 53.5Z"/>
+<path class="pc pc-join" d="M55.2 65.6L52.5 64.7L51 66.4L50.1 63.3L48.1 61.8L51.2 60.6L53.1 57.8L54.1 60L56.9 61.6L55 62.7Z"/>
+<path class="pc pc-join" d="M44.1 70.9L42 68.9L40 69.8L40.5 66.6L39.4 64.4L42.7 64.7L45.6 63L45.6 65.5L47.4 68.1L45.2 68.2Z"/>
+<path class="pc pc-join" d="M31.9 70.9L30.8 68.2L28.6 68.1L30.4 65.5L30.4 63L33.3 64.7L36.6 64.4L35.5 66.6L36 69.8L34 68.9Z"/>
+<path class="pc pc-join" d="M20.8 65.6L21 62.7L19.1 61.6L21.9 60L22.9 57.8L24.8 60.6L27.9 61.8L25.9 63.3L25 66.4L23.5 64.7Z"/>
+<path class="pc pc-join" d="M13.1 56L14.6 53.5L13.3 51.7L16.5 51.5L18.4 49.9L18.9 53.2L21.2 55.6L18.8 56.1L16.6 58.5L16 56.4Z"/>
+<path class="pc pc-join" d="M10.4 44L12.8 42.4L12.4 40.2L15.4 41.4L17.8 40.8L16.8 44L17.8 47.2L15.4 46.6L12.4 47.8L12.8 45.6Z"/>
+<path class="pc pc-join" d="M13.1 32L16 31.6L16.6 29.5L18.8 31.9L21.2 32.4L18.9 34.8L18.4 38.1L16.5 36.5L13.3 36.3L14.6 34.5Z"/>
+<path class="pc pc-join" d="M20.8 22.4L23.5 23.3L25 21.6L25.9 24.7L27.9 26.2L24.8 27.4L22.9 30.2L21.9 28L19.1 26.4L21 25.3Z"/>
+<path class="pc pc-join" d="M31.9 17.1L34 19.1L36 18.2L35.5 21.4L36.6 23.6L33.3 23.3L30.4 25L30.4 22.5L28.6 19.9L30.8 19.8Z"/>
+<path class="pc pc-join" d="M44.1 17.1L45.2 19.8L47.4 19.9L45.6 22.5L45.6 25L42.7 23.3L39.4 23.6L40.5 21.4L40 18.2L42 19.1Z"/>
+<path class="pc pc-join" d="M55.2 22.4L55 25.3L56.9 26.4L54.1 28L53.1 30.2L51.2 27.4L48.1 26.2L50.1 24.7L51 21.6L52.5 23.3Z"/>
+<path class="pc pc-join" d="M62.9 32L61.4 34.5L62.7 36.3L59.5 36.5L57.6 38.1L57.1 34.8L54.8 32.4L57.2 31.9L59.4 29.5L60 31.6Z"/>
+<path class="stem" d="M27 56C32 46 40 42 48 32"/>
+<circle class="pc pc-join" cx="30" cy="50" r="2.6"/>
+<circle class="pc pc-join" cx="36" cy="43" r="2.6"/>
+<circle class="pc pc-join" cx="43" cy="38" r="2.6"/>
+<circle class="pc pc-join" cx="48" cy="32" r="2.6"/>
+<circle class="pc pc-join" cx="39" cy="50" r="2.6"/>
+<circle class="pc pc-join" cx="29" cy="42" r="2.6"/>
+<text class="lab strong" x="84" y="22">Plate</text>
+<text class="lab price" x="320" y="22" text-anchor="end">Rs. 62</text>
+<text class="lab" x="84" y="38">made in Agra</text>
+<rect class="bar" x="84" y="48" width="8.6" height="12"/>
+<path class="slab" d="M72.2 132L71.5 134.2L69.7 136.2L67.9 137.9L66.8 139.7L66.8 141.8L67.6 144.2L68.1 146.8L67.6 149.1L65.9 150.6L63.4 151.5L60.9 152.1L59.1 153.1L58.1 154.9L57.5 157.4L56.6 159.9L55.1 161.6L52.8 162.1L50.2 161.6L47.8 160.8L45.7 160.8L43.9 161.9L42.2 163.7L40.2 165.5L38 166.2L35.8 165.5L33.8 163.7L32.1 161.9L30.3 160.8L28.2 160.8L25.8 161.6L23.2 162.1L20.9 161.6L19.4 159.9L18.5 157.4L17.9 154.9L16.9 153.1L15.1 152.1L12.6 151.5L10.1 150.6L8.4 149.1L7.9 146.8L8.4 144.2L9.2 141.8L9.2 139.7L8.1 137.9L6.3 136.2L4.5 134.2L3.8 132L4.5 129.8L6.3 127.8L8.1 126.1L9.2 124.3L9.2 122.2L8.4 119.8L7.9 117.2L8.4 114.9L10.1 113.4L12.6 112.5L15.1 111.9L16.9 110.9L17.9 109.1L18.5 106.6L19.4 104.1L20.9 102.4L23.2 101.9L25.8 102.4L28.2 103.2L30.3 103.2L32.1 102.1L33.8 100.3L35.8 98.5L38 97.8L40.2 98.5L42.2 100.3L43.9 102.1L45.7 103.2L47.8 103.2L50.2 102.4L52.8 101.9L55.1 102.4L56.6 104.1L57.5 106.6L58.1 109.1L59.1 110.9L60.9 111.9L63.4 112.5L65.9 113.4L67.6 114.9L68.1 117.2L67.6 119.8L66.8 122.2L66.8 124.3L67.9 126.1L69.7 127.8L71.5 129.8Z"/><circle class="rim" cx="38" cy="132" r="25"/>
+<path class="pc pc-red" d="M59.6 132L59.3 132.8L58.5 133.6L57.4 134L56 134.2L54.6 134L53.5 133.6L52.7 132.8L52.4 132L52.7 131.2L53.5 130.4L54.6 130L56 129.8L57.4 130L58.5 130.4L59.3 131.2Z"/>
+<path class="pc pc-red" d="M56 135.6L55.2 135.3L54.4 134.5L54 133.4L53.8 132L54 130.6L54.4 129.5L55.2 128.7L56 128.4L56.8 128.7L57.6 129.5L58 130.6L58.2 132L58 133.4L57.6 134.5L56.8 135.3Z"/>
+<path class="pc pc-green" d="M51.9 143.9L51.5 143.4L51.5 142.6L51.7 141.4L52.3 140.3L53 139.2L53.9 138.4L54.7 138L55.3 138.1L55.7 138.6L55.7 139.4L55.4 140.6L54.9 141.8L54.1 142.8L53.3 143.6L52.5 144Z"/>
+<path class="pc pc-red" d="M48.8 150.7L47.9 150.9L46.9 150.6L45.9 149.8L45.1 148.7L44.6 147.4L44.4 146.2L44.6 145.1L45.2 144.5L46.1 144.3L47.1 144.6L48.1 145.4L48.9 146.5L49.4 147.8L49.6 149L49.4 150Z"/>
+<path class="pc pc-red" d="M43.9 149.4L43.7 148.5L44 147.5L44.8 146.5L45.9 145.7L47.2 145.1L48.4 145L49.5 145.2L50.1 145.8L50.3 146.7L50 147.7L49.2 148.7L48.1 149.5L46.8 150L45.6 150.2L44.5 150Z"/>
+<path class="pc pc-green" d="M34.6 150L34.9 149.4L35.6 148.9L36.7 148.6L38 148.5L39.3 148.6L40.4 148.9L41.1 149.4L41.4 150L41.1 150.6L40.4 151.1L39.3 151.4L38 151.5L36.7 151.4L35.6 151.1L34.9 150.6Z"/>
+<path class="pc pc-red" d="M27.2 150.7L26.6 150L26.4 149L26.6 147.8L27.1 146.5L27.9 145.4L28.9 144.6L29.9 144.3L30.8 144.5L31.4 145.1L31.6 146.2L31.4 147.4L30.9 148.7L30.1 149.8L29.1 150.6L28.1 150.9Z"/>
+<path class="pc pc-red" d="M25.9 145.8L26.5 145.2L27.6 145L28.8 145.1L30.1 145.7L31.2 146.5L32 147.5L32.3 148.5L32.1 149.4L31.5 150L30.4 150.2L29.2 150L27.9 149.5L26.8 148.7L26 147.7L25.7 146.7Z"/>
+<path class="pc pc-green" d="M20.7 138.1L21.3 138L22.1 138.4L23 139.2L23.7 140.3L24.3 141.4L24.5 142.6L24.5 143.4L24.1 143.9L23.5 144L22.7 143.6L21.9 142.8L21.1 141.8L20.6 140.6L20.3 139.4L20.3 138.6Z"/>
+<path class="pc pc-red" d="M16.4 132L16.7 131.2L17.5 130.4L18.6 130L20 129.8L21.4 130L22.5 130.4L23.3 131.2L23.6 132L23.3 132.8L22.5 133.6L21.4 134L20 134.2L18.6 134L17.5 133.6L16.7 132.8Z"/>
+<path class="pc pc-red" d="M20 128.4L20.8 128.7L21.6 129.5L22 130.6L22.2 132L22 133.4L21.6 134.5L20.8 135.3L20 135.6L19.2 135.3L18.4 134.5L18 133.4L17.8 132L18 130.6L18.4 129.5L19.2 128.7Z"/>
+<path class="pc pc-green" d="M24.1 120.1L24.5 120.6L24.5 121.4L24.3 122.6L23.7 123.8L23 124.8L22.1 125.6L21.3 126L20.7 125.9L20.3 125.4L20.3 124.6L20.6 123.4L21.1 122.3L21.9 121.2L22.7 120.4L23.5 120Z"/>
+<path class="pc pc-red" d="M27.2 113.3L28.1 113.1L29.1 113.4L30.1 114.2L30.9 115.3L31.4 116.6L31.6 117.8L31.4 118.9L30.8 119.5L29.9 119.7L28.9 119.4L27.9 118.6L27.1 117.5L26.6 116.2L26.4 115L26.6 114Z"/>
+<path class="pc pc-red" d="M32.1 114.6L32.3 115.5L32 116.5L31.2 117.5L30.1 118.3L28.8 118.9L27.6 119L26.5 118.8L25.9 118.2L25.7 117.3L26 116.3L26.8 115.3L27.9 114.5L29.2 114L30.4 113.8L31.5 114Z"/>
+<path class="pc pc-green" d="M41.4 114L41.1 114.6L40.4 115.1L39.3 115.4L38 115.5L36.7 115.4L35.6 115.1L34.9 114.6L34.6 114L34.9 113.4L35.6 112.9L36.7 112.6L38 112.5L39.3 112.6L40.4 112.9L41.1 113.4Z"/>
+<path class="pc pc-red" d="M48.8 113.3L49.4 114L49.6 115L49.4 116.2L48.9 117.5L48.1 118.6L47.1 119.4L46.1 119.7L45.2 119.5L44.6 118.9L44.4 117.8L44.6 116.6L45.1 115.3L45.9 114.2L46.9 113.4L47.9 113.1Z"/>
+<path class="pc pc-red" d="M50.1 118.2L49.5 118.8L48.4 119L47.2 118.9L45.9 118.3L44.8 117.5L44 116.5L43.7 115.5L43.9 114.6L44.5 114L45.6 113.8L46.8 114L48.1 114.5L49.2 115.3L50 116.3L50.3 117.3Z"/>
+<path class="pc pc-green" d="M55.3 125.9L54.7 126L53.9 125.6L53 124.8L52.3 123.8L51.7 122.6L51.5 121.4L51.5 120.6L51.9 120.1L52.5 120L53.3 120.4L54.1 121.2L54.9 122.3L55.4 123.4L55.7 124.6L55.7 125.4Z"/>
+<path class="pc pc-red" d="M45.6 132L45.3 132.8L44.5 133.6L43.4 134L42 134.2L40.6 134L39.5 133.6L38.7 132.8L38.4 132L38.7 131.2L39.5 130.4L40.6 130L42 129.8L43.4 130L44.5 130.4L45.3 131.2Z"/>
+<path class="pc pc-red" d="M38 139.6L37.2 139.3L36.4 138.5L36 137.4L35.8 136L36 134.6L36.4 133.5L37.2 132.7L38 132.4L38.8 132.7L39.6 133.5L40 134.6L40.2 136L40 137.4L39.6 138.5L38.8 139.3Z"/>
+<path class="pc pc-red" d="M30.4 132L30.7 131.2L31.5 130.4L32.6 130L34 129.8L35.4 130L36.5 130.4L37.3 131.2L37.6 132L37.3 132.8L36.5 133.6L35.4 134L34 134.2L32.6 134L31.5 133.6L30.7 132.8Z"/>
+<path class="pc pc-red" d="M38 124.4L38.8 124.7L39.6 125.5L40 126.6L40.2 128L40 129.4L39.6 130.5L38.8 131.3L38 131.6L37.2 131.3L36.4 130.5L36 129.4L35.8 128L36 126.6L36.4 125.5L37.2 124.7Z"/>
+<path class="pc pc-green" d="M47.6 141.6L47 141.8L46.1 141.6L45.1 141L44 140.1L43.1 139.1L42.5 138L42.3 137.1L42.5 136.5L43.1 136.3L44 136.5L45.1 137.1L46.1 138L47 139.1L47.6 140.1L47.8 141Z"/>
+<path class="pc pc-green" d="M28.4 141.6L28.2 141L28.4 140.1L29 139.1L29.9 138L30.9 137.1L32 136.5L32.9 136.3L33.5 136.5L33.7 137.1L33.5 138L32.9 139.1L32 140.1L30.9 141L29.9 141.6L29 141.8Z"/>
+<path class="pc pc-green" d="M28.4 122.4L29 122.2L29.9 122.4L30.9 123L32 123.9L32.9 124.9L33.5 126L33.7 126.9L33.5 127.5L32.9 127.7L32 127.5L30.9 126.9L29.9 126L29 124.9L28.4 123.9L28.2 123Z"/>
+<path class="pc pc-green" d="M47.6 122.4L47.8 123L47.6 123.9L47 124.9L46.1 126L45.1 126.9L44 127.5L43.1 127.7L42.5 127.5L42.3 126.9L42.5 126L43.1 124.9L44 123.9L45.1 123L46.1 122.4L47 122.2Z"/>
+<text class="lab strong" x="84" y="110">Round plate, undulated rim</text>
+<text class="lab price" x="320" y="110" text-anchor="end">Rs. 312</text>
+<text class="lab" x="84" y="126">Nathu Ram &amp; Sons, Agra</text>
+<rect class="bar" x="84" y="136" width="43.3" height="12"/>
+<path class="slab" d="M34 214L34 244L42 244L42 214Z"/>
+<ellipse class="slab" cx="38" cy="247" rx="15" ry="4.5"/>
+<ellipse class="slab" cx="38" cy="206" rx="34" ry="13"/><ellipse class="rim" cx="38" cy="206" rx="29" ry="10.4"/>
+<circle class="pc pc-yellow" cx="60" cy="206" r="3"/><circle class="pc-in" cx="60" cy="206" r="1.3"/>
+<path class="pc pc-pink" d="M59.8 208.9L59.7 209.8L59.4 210.5L58.9 210.9L58.3 211.1L57.8 210.9L57.3 210.5L56.9 209.8L56.8 208.9L56.9 208.1L57.3 207.4L57.8 206.9L58.3 206.7L58.9 206.9L59.4 207.4L59.7 208.1Z"/>
+<circle class="pc pc-yellow" cx="53.6" cy="211.4" r="3"/><circle class="pc-in" cx="53.6" cy="211.4" r="1.3"/>
+<path class="pc pc-pink" d="M47.9 213L47.8 213.9L47.5 214.6L47 215.1L46.4 215.2L45.8 215.1L45.4 214.6L45 213.9L44.9 213L45 212.2L45.4 211.5L45.8 211L46.4 210.8L47 211L47.5 211.5L47.8 212.2Z"/>
+<circle class="pc pc-yellow" cx="38" cy="213.6" r="3"/><circle class="pc-in" cx="38" cy="213.6" r="1.3"/>
+<path class="pc pc-pink" d="M31.1 213L31 213.9L30.6 214.6L30.2 215.1L29.6 215.2L29 215.1L28.5 214.6L28.2 213.9L28.1 213L28.2 212.2L28.5 211.5L29 211L29.6 210.8L30.2 211L30.6 211.5L31 212.2Z"/>
+<circle class="pc pc-yellow" cx="22.4" cy="211.4" r="3"/><circle class="pc-in" cx="22.4" cy="211.4" r="1.3"/>
+<path class="pc pc-pink" d="M19.2 208.9L19.1 209.8L18.7 210.5L18.2 210.9L17.7 211.1L17.1 210.9L16.6 210.5L16.3 209.8L16.2 208.9L16.3 208.1L16.6 207.4L17.1 206.9L17.7 206.7L18.2 206.9L18.7 207.4L19.1 208.1Z"/>
+<circle class="pc pc-yellow" cx="16" cy="206" r="3"/><circle class="pc-in" cx="16" cy="206" r="1.3"/>
+<path class="pc pc-pink" d="M19.2 203.1L19.1 203.9L18.7 204.6L18.2 205.1L17.7 205.3L17.1 205.1L16.6 204.6L16.3 203.9L16.2 203.1L16.3 202.2L16.6 201.5L17.1 201.1L17.7 200.9L18.2 201.1L18.7 201.5L19.1 202.2Z"/>
+<circle class="pc pc-yellow" cx="22.4" cy="200.6" r="3"/><circle class="pc-in" cx="22.4" cy="200.6" r="1.3"/>
+<path class="pc pc-pink" d="M31.1 199L31 199.8L30.6 200.5L30.2 201L29.6 201.2L29 201L28.5 200.5L28.2 199.8L28.1 199L28.2 198.1L28.5 197.4L29 196.9L29.6 196.8L30.2 196.9L30.6 197.4L31 198.1Z"/>
+<circle class="pc pc-yellow" cx="38" cy="198.4" r="3"/><circle class="pc-in" cx="38" cy="198.4" r="1.3"/>
+<path class="pc pc-pink" d="M47.9 199L47.8 199.8L47.5 200.5L47 201L46.4 201.2L45.8 201L45.4 200.5L45 199.8L44.9 199L45 198.1L45.4 197.4L45.8 196.9L46.4 196.8L47 196.9L47.5 197.4L47.8 198.1Z"/>
+<circle class="pc pc-yellow" cx="53.6" cy="200.6" r="3"/><circle class="pc-in" cx="53.6" cy="200.6" r="1.3"/>
+<path class="pc pc-pink" d="M59.8 203.1L59.7 203.9L59.4 204.6L58.9 205.1L58.3 205.3L57.8 205.1L57.3 204.6L56.9 203.9L56.8 203.1L56.9 202.2L57.3 201.5L57.8 201.1L58.3 200.9L58.9 201.1L59.4 201.5L59.7 202.2Z"/>
+<circle class="pc pc-yellow" cx="38" cy="206" r="3.4"/><circle class="pc-in" cx="38" cy="206" r="1.5"/>
+<text class="lab strong" x="84" y="198">Circular table</text>
+<text class="lab price" x="320" y="198" text-anchor="end">Rs. 437</text>
+<text class="lab" x="84" y="214">Nathu Ram &amp; Sons; the best on view</text>
+<rect class="bar" x="84" y="224" width="60.7" height="12"/>
+<rect class="slab" x="4" y="274" width="68" height="68"/>
+<rect class="rim" x="18" y="288" width="40" height="40"/>
+<line class="grid" x1="23" y1="288" x2="23" y2="328"/><line class="grid" x1="18" y1="293" x2="58" y2="293"/>
+<line class="grid" x1="28" y1="288" x2="28" y2="328"/><line class="grid" x1="18" y1="298" x2="58" y2="298"/>
+<line class="grid" x1="33" y1="288" x2="33" y2="328"/><line class="grid" x1="18" y1="303" x2="58" y2="303"/>
+<line class="grid" x1="38" y1="288" x2="38" y2="328"/><line class="grid" x1="18" y1="308" x2="58" y2="308"/>
+<line class="grid" x1="43" y1="288" x2="43" y2="328"/><line class="grid" x1="18" y1="313" x2="58" y2="313"/>
+<line class="grid" x1="48" y1="288" x2="48" y2="328"/><line class="grid" x1="18" y1="318" x2="58" y2="318"/>
+<line class="grid" x1="53" y1="288" x2="53" y2="328"/><line class="grid" x1="18" y1="323" x2="58" y2="323"/>
+<circle class="pc pc-pink" cx="17" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="17" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="287" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="287" r="2.4"/>
+<circle class="pc pc-pink" cx="24" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="24" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="294" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="294" r="2.4"/>
+<circle class="pc pc-pink" cx="31" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="31" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="301" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="301" r="2.4"/>
+<circle class="pc pc-pink" cx="38" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="38" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="308" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="308" r="2.4"/>
+<circle class="pc pc-pink" cx="45" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="45" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="315" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="315" r="2.4"/>
+<circle class="pc pc-pink" cx="52" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="52" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="322" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="322" r="2.4"/>
+<circle class="pc pc-pink" cx="59" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="59" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="329" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="329" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="281" r="2.4"/>
+<circle class="pc pc-pink" cx="11" cy="335" r="2.4"/>
+<circle class="pc pc-pink" cx="65" cy="335" r="2.4"/>
+<text class="lab strong" x="84" y="286">Chess board</text>
+<text class="lab price" x="320" y="286" text-anchor="end">Rs. 1,625</text>
+<text class="lab" x="84" y="302">broad border panels, pink flowers</text>
+<rect class="bar top" x="84" y="312" width="225.6" height="12"/>
+<line class="ax-line" x1="84" y1="364" x2="320" y2="364"/>
+<line class="tick" x1="84" y1="364" x2="84" y2="369"/><text class="ax" x="84" y="383" text-anchor="middle">0</text>
+<line class="tick" x1="153.4" y1="364" x2="153.4" y2="369"/><text class="ax" x="153.4" y="383" text-anchor="middle">500</text>
+<line class="tick" x1="222.8" y1="364" x2="222.8" y2="369"/><text class="ax" x="222.8" y="383" text-anchor="middle">1,000</text>
+<line class="tick" x1="292.2" y1="364" x2="292.2" y2="369"/><text class="ax" x="292.2" y="383" text-anchor="middle">1,500</text>
+<text class="ax" x="76" y="383" text-anchor="end">Rs.</text>
 </svg></div>
 <div class="fig-foot">
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="3.6" class="mark"/></svg>A price in Watt’s catalogue</li></ul>
-<p class="fig-cap">The pieces are drawn in outline and not to scale; the catalogue gives their prices, not their sizes.</p>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="2" width="20" height="8" class="pc pc-red"/></svg>Red, as the catalogue words it</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="2" width="20" height="8" class="pc pc-green"/></svg>Green</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="2" width="20" height="8" class="pc pc-yellow"/></svg>Pale yellow</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="2" width="20" height="8" class="pc pc-pink"/></svg>Pink</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="2" width="20" height="8" class="pc pc-join"/></svg>Pieces the catalogue names without a colour, drawn by their joins</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="2" width="22" height="8" class="bar"/></svg>The price asked</li></ul>
+<p class="fig-cap">Each piece is drawn from the words of its catalogue entry and not to scale, since the catalogue gives their prices, not their sizes.</p>
 <ul class="m-key">
 <li><span class="who">Watt, Indian Art at Delhi, 1903</span><span class="s" data-src="c7483134">The catalogue listed an Agra-made plate with a wreath and a spray of jasmine at Rs. 62, and a round plate by Nathu Ram &amp; Sons of Agra at Rs. 312.</span> <span class="s" data-src="637331a7">It priced its best inlaid piece on view, a circular table by Nathu Ram &amp; Sons with pale yellow roses and pink buds, at Rs. 437.</span></li>
 </ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 4 prices</summary><div class="fig-scroll" role="region" aria-label="The prices, as a table" tabindex="0"><table><caption>Agra inlay at the Delhi exhibition, 1902-1903</caption><thead><tr><th scope="col">Piece</th><th scope="col">Maker, where given</th><th scope="col">Price</th></tr></thead><tbody>
-<tr><th scope="row">Plate with a wreath and a spray of jasmine</th><td>Agra</td><td>Rs. 62</td></tr>
-<tr><th scope="row">Round plate, red and green flowers</th><td>Nathu Ram &amp; Sons, Agra</td><td>Rs. 312</td></tr>
+<tr><th scope="row">Plate with a wreath of ivy and a spray of jasmine</th><td>Agra</td><td>Rs. 62</td></tr>
+<tr><th scope="row">Round plate with an undulated rim, red and green flowers</th><td>Nathu Ram &amp; Sons, Agra</td><td>Rs. 312</td></tr>
 <tr><th scope="row">Circular table, pale yellow roses and pink buds</th><td>Nathu Ram &amp; Sons, Agra</td><td>Rs. 437</td></tr>
-<tr><th scope="row">Chess board, broad border panels with pink flowers</th><td>Not named</td><td>Rs. 1,625</td></tr>
+<tr><th scope="row">Chess board, broad border panels with pink flowers</th><td></td><td>Rs. 1,625</td></tr>
 </tbody></table></div></details>
 </div>
 </figure></div>
 
-<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-chain" data-facts="4baf630f 9f1cc18e 28db3a64 98b44fd4 45d870eb d070511a 2c7a3c13 1917ffec 4bd5a7f6 239fc778" aria-labelledby="fig-mkt-chain-t">
+<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-chain" data-facts="4bd5a7f6 239fc778" aria-labelledby="fig-mkt-chain-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-mkt-chain-t">From a bench at home to buyers at home and abroad, through contractors, middlemen or exporters, paid by the piece</h3>
+<h3 class="chart-title" id="fig-mkt-chain-t">A plate its maker sells for Rs 500 is sold on for Rs 5,000 to 10,000; a Rs 30,000 piece hardly fetches its makers Rs 1,000</h3>
 <p class="chart-dek"><span class="s" data-src="4baf630f">Seth and Bhatnagar describe Agra’s inlay artisans as mainly home-based workers who receive work from contractors, middlemen or exporters and are paid per piece produced.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 350" data-fit role="img" aria-labelledby="fig-mkt-chain-st fig-mkt-chain-sd"><title id="fig-mkt-chain-st">The chain from Agra’s inlay artisans to their buyers, with the pressures the sources name at each end</title><desc id="fig-mkt-chain-sd">Three boxes joined top to bottom. At home in Agra: inlay artisans, home-based, of whom 25 were asked by Seth and Bhatnagar. Beside them: old techniques, tools and century-old designs, so they cannot compete; government schemes they do not know of, and artisan cards banks do not accept. The link below them reads work given out, paid per piece. Between: contractors, middlemen or exporters. Beside them: a plate distributors buy for Rs 500 and sell for Rs 5,000 to 10,000. Buyers, as the GI names them: at home and in western countries, an international clientele and the tourist industry. Beside the buyers: cheap machine-made goods that have flooded the market, 2025, and the Taj Mahal’s south gate, closed to entry in 2017. The lines are of one weight because no source gives the volumes.</desc>
-<rect class="node" x="0.6" y="8" width="164" height="100"/>
-<text class="lab k" x="10" y="28">AT HOME, IN AGRA</text>
-<text class="lab strong" x="10" y="48">inlay artisans,</text>
-<text class="lab strong" x="10" y="64">home-based</text>
-<text class="lab" x="10" y="88">25 asked by Seth and</text><text class="lab" x="10" y="101">Bhatnagar</text>
-<line class="link" x1="82" y1="108" x2="82" y2="144"/>
-<path class="head" d="M76.5 142L82 150L87.5 142Z"/>
-<text class="lab" x="92" y="124">work given out,</text>
-<text class="lab" x="92" y="138">paid per piece</text>
-<rect class="node" x="0.6" y="150" width="164" height="58"/>
-<text class="lab k" x="10" y="170">BETWEEN</text>
-<text class="lab strong" x="10" y="188">contractors, middlemen</text>
-<text class="lab strong" x="10" y="202">or exporters</text>
-<line class="link" x1="82" y1="208" x2="82" y2="244"/>
-<path class="head" d="M76.5 242L82 250L87.5 242Z"/>
-<rect class="node" x="0.6" y="250" width="164" height="94"/>
-<text class="lab k" x="10" y="270">BUYERS, IN THE GI</text>
-<text class="lab strong" x="10" y="288">at home and in</text>
-<text class="lab strong" x="10" y="302">western countries;</text>
-<text class="lab strong" x="10" y="316">an international</text>
-<text class="lab strong" x="10" y="330">clientele; tourists</text>
-<line class="tie" x1="166" y1="20" x2="176" y2="20"/>
-<text class="lab press" x="180" y="24">old techniques, tools</text>
-<text class="lab press" x="180" y="38">and century-old</text>
-<text class="lab press" x="180" y="52">designs: they cannot</text>
-<text class="lab press" x="180" y="66">compete</text>
-<line class="tie" x1="166" y1="80" x2="176" y2="80"/>
-<text class="lab press" x="180" y="84">schemes they do not</text>
-<text class="lab press" x="180" y="98">know; cards banks</text>
-<text class="lab press" x="180" y="112">do not accept</text>
-<line class="tie" x1="166" y1="164" x2="176" y2="164"/>
-<text class="lab press" x="180" y="168">a plate bought for</text>
-<text class="lab press" x="180" y="182">Rs 500, sold for</text>
-<text class="lab press" x="180" y="196">Rs 5,000–10,000</text>
-<line class="tie" x1="166" y1="262" x2="176" y2="262"/>
-<text class="lab press" x="180" y="266">cheap machine-made</text>
-<text class="lab press" x="180" y="280">goods flood the</text>
-<text class="lab press" x="180" y="294">market, 2025</text>
-<line class="tie" x1="166" y1="310" x2="176" y2="310"/>
-<text class="lab press" x="180" y="314">south gate shut to</text>
-<text class="lab press" x="180" y="328">entry since 2017</text>
+<div class="fig-body"><svg viewBox="0 0 328 238" data-fit role="img" aria-labelledby="fig-mkt-chain-st fig-mkt-chain-sd"><title id="fig-mkt-chain-st">Two pieces split by who is paid, on one scale of rupees from 0 to 30,000</title><desc id="fig-mkt-chain-sd">A finished plate: distributors would buy it from the artisan for Rs 500 and later sell it for between Rs 5,000 and Rs 10,000; the bar is dark to Rs 500, then runs to Rs 5,000, then lighter to Rs 10,000. A piece sold at Rs 30,000 in the emporia: it hardly fetches the artists one thousand rupees; the bar is dark to Rs 1,000 and runs on to Rs 30,000.</desc>
+<defs><pattern id="fig-mkt-chain-range" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="5" height="5" class="rg-g"/><line x1="0" y1="0" x2="0" y2="5" class="rg-l"/></pattern></defs>
+<text class="lab strong" x="4" y="14">A finished plate, as Mudassar showed it</text>
+<rect class="seg rest" x="9.2" y="24" width="46.8" height="26"/>
+<rect class="seg range" x="56" y="24" width="52" height="26"/>
+<rect class="seg maker" x="4" y="24" width="5.2" height="26"/>
+<text class="lab" x="116" y="35">sold on for Rs 5,000</text><text class="lab" x="116" y="49">to Rs 10,000</text>
+<path class="lead" d="M6.6 52V66"/><text class="lab strong" x="4" y="80">Rs 500 to the artisan,</text><text class="lab" x="4" y="94">bought by distributors</text>
+<text class="lab strong" x="4" y="128">A piece in the emporia</text>
+<rect class="seg rest" x="14.4" y="138" width="301.6" height="26"/>
+<rect class="seg maker" x="4" y="138" width="10.4" height="26"/>
+<text class="lab price" x="316" y="128" text-anchor="end">Rs 30,000</text>
+<path class="lead" d="M9.2 166V180"/><text class="lab strong" x="4" y="194">hardly Rs 1,000 to the artists</text>
+<line class="ax-line" x1="4" y1="210" x2="316" y2="210"/>
+<line class="tick" x1="4" y1="210" x2="4" y2="215"/><text class="ax" x="4" y="230" text-anchor="start">Rs 0</text>
+<line class="tick" x1="108" y1="210" x2="108" y2="215"/><text class="ax" x="108" y="230" text-anchor="middle">10,000</text>
+<line class="tick" x1="212" y1="210" x2="212" y2="215"/><text class="ax" x="212" y="230" text-anchor="middle">20,000</text>
+<line class="tick" x1="316" y1="210" x2="316" y2="215"/><text class="ax" x="316" y="230" text-anchor="end">30,000</text>
 </svg></div>
 <div class="fig-foot">
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="1" y="1" width="20" height="10" class="node"/></svg>A link in the chain, as the sources name it</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="2" y1="6" x2="20" y2="6" class="tie"/></svg>A pressure a source names at that link</li></ul>
-<p class="fig-cap">The lines are of one weight because no source gives how many pieces go each way.</p>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="22" height="10" class="seg maker"/></svg>What the maker is paid</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="22" height="10" class="seg rest"/></svg>The rest of the price</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0.5" y="1.5" width="21" height="9" class="seg range"/></svg>The span of a price given as a range</li></ul>
 <ul class="m-key">
-<li><span class="who">Seth and Bhatnagar, 2016</span><span class="s" data-src="9f1cc18e">Their study of Agra district’s inlay artisans collected its data by questionnaires and interviews from 25 inlay artisans in remote and backward areas, chosen by convenient sampling.</span> <span class="s" data-src="d070511a">They write that the artisans still use old traditional techniques, tools and century-old designs they are not ready to change, and so cannot compete.</span> <span class="s" data-src="2c7a3c13">The government launches schemes for handicraft artisans, but these artisans are not aware of them, and those with artisan cards do not know how to use them.</span> <span class="s" data-src="1917ffec">The artisans claim that even government banks do not accept those cards.</span></li>
 <li><span class="who">Deccan Herald</span><span class="s" data-src="4bd5a7f6">The artisan Mudassar showed Deccan Herald a finished plate that distributors would buy for Rs 500 and later sell for between Rs 5,000 and Rs 10,000.</span> <span class="s" data-src="239fc778">The paper reported that inlay pieces sold at Rs 30,000 each in the emporia hardly fetch the artists one thousand rupees.</span></li>
-<li><span class="who">Business Standard, 2025</span><span class="s" data-src="45d870eb">It reported a demand to restore entry through the Taj Mahal’s south gate, closed to entry in 2017, to raise tourist footfall for the shopkeepers and artists there.</span></li>
+<li><span class="who">Seth and Bhatnagar, 2016</span><span class="s" data-src="9f1cc18e">Their study of Agra district’s inlay artisans collected its data by questionnaires and interviews from 25 inlay artisans in remote and backward areas, chosen by convenient sampling.</span> <span class="s" data-src="d070511a">They write that the artisans still use old traditional techniques, tools and century-old designs they are not ready to change, and so cannot compete.</span> <span class="s" data-src="2c7a3c13">The government launches schemes for handicraft artisans, but these artisans are not aware of them, and those with artisan cards do not know how to use them.</span> <span class="s" data-src="1917ffec">The artisans claim that even government banks do not accept those cards.</span></li>
 </ul>
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 3 links</summary><div class="fig-scroll" role="region" aria-label="The chain, as a table" tabindex="0"><table><caption>The chain from artisan to buyer, and what each source says of it</caption><thead><tr><th scope="col">Link</th><th scope="col">Who</th><th scope="col">Pressure named</th><th scope="col">Source</th></tr></thead><tbody>
-<tr><th scope="row">At home, in Agra</th><td>Inlay artisans, home-based, paid per piece</td><td>Old techniques, tools and designs; schemes unknown; cards refused</td><td>Seth and Bhatnagar, 2016</td></tr>
-<tr><th scope="row">Between</th><td>Contractors, middlemen or exporters</td><td>A plate bought for Rs 500, sold for Rs 5,000 to 10,000; pieces at Rs 30,000 in emporia fetch the artists about Rs 1,000</td><td>Seth and Bhatnagar, 2016; Deccan Herald</td></tr>
-<tr><th scope="row">Buyers</th><td>At home and in western countries; an international clientele; the tourist industry</td><td>Cheap machine-made goods, 2025; the Taj’s south gate closed to entry in 2017</td><td>GI application; Business Standard</td></tr>
+<details class="fig-table"><summary>Both pieces</summary><div class="fig-scroll" role="region" aria-label="The prices, as a table" tabindex="0"><table><caption>Two pieces, from maker to sale</caption><thead><tr><th scope="col">Piece</th><th scope="col">Paid to the maker</th><th scope="col">Sold for</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">A finished plate</th><td>Rs 500, by distributors</td><td>Rs 5,000 to Rs 10,000</td><td>Deccan Herald</td></tr>
+<tr><th scope="row">A piece in the emporia</th><td>Hardly Rs 1,000</td><td>Rs 30,000</td><td>Deccan Herald</td></tr>
 </tbody></table></div></details>
 </div>
 </figure></div>
 
 <div class="spread">
-<div class="main prose"><p><span class="s" data-src="f211857d">Asan Khan told The Federal in 2024 that the marble pieces they buy are priced by size: a small elephant-shaped marble fetches Rs 3,000 to 4,000, and a larger marble vase from Rs 10,000 upwards.</span> <span class="s" data-src="7cb55c13">He said their inlaid elephant sculptures fetch no less than Rs 50,000, and that even a one- or two-foot elephant inlaid with 5,000 stones takes nearly three to four months.</span> <span class="s" data-src="cad90632">To tell genuine marble inlay, AIACA’s CraftKatha says real marble is heavy and cool to touch, and from the side one should see thin stone pieces inserted into cavities.</span></p>
-<p><span class="s" data-src="e6701668">ThePrint’s writers say almost 62 per cent of India’s stone craft production comes from Uttar Pradesh, and that Agra alone accounted for more than INR 407 crore of exports between September 2020 and November 2021.</span> <span class="s" data-src="a6336350">Under ODOP, they report, the Financial Assistance Scheme upgraded nine major marble inlay units at a cost of INR 2.6 crore.</span> <span class="s" data-src="081be3b5">Writing in 2025 of Agra’s pachchikari, Business Standard said schemes such as the National Handicrafts Development Programme and PM-VIKAS exist, but implementation gaps limit their impact.</span> <span class="s" data-src="2553222f">The Taj Mahal had the highest foreign footfall of the Archaeological Survey of India’s monuments, 3.97 lakh visitors in 2022-23 and 6.81 lakh in 2023-24.</span> The Taj and Agra’s other monuments, photographed: <a class="kv-figref inline" href="#fig-agra-book" data-fig-ref></a>.</p></div>
-<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate" id="pic-mkt-demonstration">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="638" alt="Visitors stand watching two inlayers who sit on a blue carpet on the floor, one of them at a small wheel, an inlaid octagonal top propped against the wall." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Visitors watching inlayers work on the floor at a marble inlay demonstration, U P Handicrafts Complex, Fatehabad Road, Agra, 14 May 2014.</p><p class="credit" data-credit="agra-inlay-demonstration-floor"></p></figcaption>
-</figure></aside>
+<div class="main prose"><p><span class="s" data-src="f211857d">Asan Khan told The Federal in 2024 that the marble pieces they buy are priced by size: a small elephant-shaped marble fetches Rs 3,000 to 4,000, and a larger marble vase from Rs 10,000 upwards.</span> <span class="s" data-src="7cb55c13">He said their inlaid elephant sculptures fetch no less than Rs 50,000, and that even a one- or two-foot elephant inlaid with 5,000 stones takes nearly three to four months.</span> <span class="s" data-src="cad90632">To tell genuine marble inlay, AIACA’s CraftKatha says real marble is heavy and cool to touch, and from the side one should see thin stone pieces inserted into cavities.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
+
+<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-reach" data-facts="e6701668 11561ba1 a6336350 2553222f a929dc30" aria-labelledby="fig-mkt-reach-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-reach-t">Uttar Pradesh makes almost 62 per cent of India’s stone craft; Agra’s exports passed Rs 407 crore from September 2020 to November 2021; 6.81 lakh foreign visitors came to the Taj in 2023-24</h3>
+<p class="chart-dek"><span class="s" data-src="e6701668">ThePrint’s writers say almost 62 per cent of India’s stone craft production comes from Uttar Pradesh, and that Agra alone accounted for more than INR 407 crore of exports between September 2020 and November 2021.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 484" data-fit role="img" aria-labelledby="fig-mkt-reach-st fig-mkt-reach-sd"><title id="fig-mkt-reach-st">Where Agra’s stone craft goes and who comes to the Taj: Uttar Pradesh’s share, Agra’s exports beside one scheme’s spending, and the Taj’s visitors</title><desc id="fig-mkt-reach-sd">Three panels, each in its own unit. India’s stone craft production as one strip, of which almost 62 per cent, from Uttar Pradesh, is dark; and Agra’s marble inlay of 2020 as another, of which over 50 per cent, the part that reached the global market, is dark, an arrow marking that it was over half. Agra’s exports between September 2020 and November 2021, more than 407 crore rupees, as a square, beside the 2.6 crore rupees of the ODOP Financial Assistance Scheme that upgraded nine major units, as a square of area to the same scale. The Taj Mahal’s visitors on one scale of lakhs: about eight million a year in all, as Gems and Gemology gives it, that is 80 lakh, and its foreign visitors, 3.97 lakh in 2022-23 and 6.81 lakh in 2023-24.</desc>
+<text class="lab k" x="8" y="14">MADE: INDIA’S STONE CRAFT</text>
+<rect class="share up" x="8" y="40" width="193.4" height="24"/><rect class="share rest" x="201.4" y="40" width="118.6" height="24"/>
+<text class="lab strong" x="8" y="34">Uttar Pradesh, almost 62 per cent</text>
+<text class="lab" x="320" y="78" text-anchor="end">the rest of India</text>
+<text class="lab strong" x="8" y="104">Agra’s marble inlay, 2020: over 50 per cent</text><text class="lab" x="8" y="118">reached the global market</text>
+<rect class="share up" x="8" y="124" width="156" height="24"/><rect class="share rest" x="164" y="124" width="156" height="24"/><path class="over" d="M166 128L176 136L166 144Z"/>
+<g transform="translate(0 72)">
+<text class="lab k" x="8" y="110">SOLD ABROAD, AND ONE SCHEME</text>
+<rect class="money" x="8" y="120" width="150" height="150"/>
+<rect class="money scheme" x="174" y="258" width="12" height="12"/>
+<text class="lab strong" x="20" y="144">Agra’s exports,</text><text class="lab" x="20" y="160">Sep 2020 to Nov 2021:</text><text class="lab" x="20" y="176">more than Rs 407 crore</text>
+<text class="lab strong" x="174" y="212">ODOP’s assistance</text><text class="lab" x="174" y="228">to nine units:</text><text class="lab" x="174" y="244">Rs 2.6 crore</text>
+<text class="lab k" x="8" y="298">CAME TO THE TAJ, VISITORS A YEAR</text>
+<rect class="vis all" x="8" y="320" width="312" height="14"/>
+<text class="lab" x="8" y="314">about eight million in all (Gems &amp; Gemology)</text>
+<rect class="vis fx" x="8" y="344" width="15.5" height="14"/>
+<text class="lab" x="29.5" y="355">foreign, 3.97 lakh in 2022-23</text>
+<rect class="vis fx" x="8" y="366" width="26.6" height="14"/>
+<text class="lab" x="40.6" y="377">foreign, 6.81 lakh in 2023-24</text>
+<line class="ax-line" x1="8" y1="392" x2="320" y2="392"/>
+<line class="tick" x1="8" y1="392" x2="8" y2="396"/>
+<line class="tick" x1="86" y1="392" x2="86" y2="396"/>
+<line class="tick" x1="164" y1="392" x2="164" y2="396"/>
+<line class="tick" x1="242" y1="392" x2="242" y2="396"/>
+<line class="tick" x1="320" y1="392" x2="320" y2="396"/>
+<text class="ax" x="8" y="408">0</text><text class="ax" x="164" y="408" text-anchor="middle">40 lakh</text><text class="ax" x="320" y="408" text-anchor="end">80 lakh</text>
+</g></svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="22" height="10" class="share up"/></svg>The share a strip names</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="22" height="10" class="money"/></svg>Rupees, as the area of a square</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="1" width="22" height="10" class="vis fx"/></svg>Foreign visitors to the Taj Mahal</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0.5" y="1.5" width="21" height="9" class="vis all"/></svg>All its visitors, a year</li></ul>
+<p class="fig-cap">Each panel keeps its own unit: shares, rupees, people. The squares’ areas are to one scale; the eight million is the yearly figure Gems &amp; Gemology gives, drawn in lakhs.</p>
+<ul class="m-key">
+<li><span class="who">ThePrint, on ODOP</span><span class="s" data-src="a6336350">Under ODOP, they report, the Financial Assistance Scheme upgraded nine major marble inlay units at a cost of INR 2.6 crore.</span> <span class="s" data-src="081be3b5">Writing in 2025 of Agra’s pachchikari, Business Standard said schemes such as the National Handicrafts Development Programme and PM-VIKAS exist, but implementation gaps limit their impact.</span></li>
+<li><span class="who">Ministry of Tourism, 2024; Business Standard, 2025</span><span class="s" data-src="2553222f">The Taj Mahal had the highest foreign footfall of the Archaeological Survey of India’s monuments, 3.97 lakh visitors in 2022-23 and 6.81 lakh in 2023-24.</span> <span class="s" data-src="45d870eb">Business Standard reported a demand to restore entry through the Taj Mahal’s south gate, closed to entry in 2017, to raise tourist footfall for the shopkeepers and artists there.</span></li>
+</ul>
+<figure class="plate" id="pic-mkt-demonstration">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-inlay-demonstration-floor-960.jpg 960w" sizes="(min-width: 1200px) 380px, 100vw" width="960" height="638" alt="Visitors stand watching two inlayers who sit on a blue carpet on the floor, one of them at a small wheel, an inlaid octagonal top propped against the wall." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Visitors watching inlayers work on the floor at a marble inlay demonstration, U P Handicrafts Complex, Fatehabad Road, Agra, 14 May 2014.</p><p class="credit" data-credit="agra-inlay-demonstration-floor"></p></figcaption>
+</figure>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 7 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>Where Agra’s stone craft goes, and who comes to the Taj</caption><thead><tr><th scope="col">What</th><th scope="col">When</th><th scope="col">Value</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Uttar Pradesh’s share of India’s stone craft production</th><td></td><td>Almost 62 per cent</td><td>ThePrint</td></tr>
+<tr><th scope="row">Agra’s marble inlay that reached the global market</th><td>2020</td><td>Over 50 per cent</td><td>ThePrint</td></tr>
+<tr><th scope="row">Agra’s exports</th><td>September 2020 to November 2021</td><td>More than Rs 407 crore</td><td>ThePrint</td></tr>
+<tr><th scope="row">ODOP’s Financial Assistance Scheme, nine major units upgraded</th><td></td><td>Rs 2.6 crore</td><td>ThePrint</td></tr>
+<tr><th scope="row">The Taj Mahal’s visitors, all</th><td>A year</td><td>About eight million</td><td>Gems &amp; Gemology</td></tr>
+<tr><th scope="row">The Taj Mahal’s foreign visitors</th><td>2022-23</td><td>3.97 lakh</td><td>Ministry of Tourism</td></tr>
+<tr><th scope="row">The Taj Mahal’s foreign visitors</th><td>2023-24</td><td>6.81 lakh</td><td>Ministry of Tourism</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
 
 </div>
 </section>
