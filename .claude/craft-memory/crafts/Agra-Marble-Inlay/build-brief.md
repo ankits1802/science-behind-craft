@@ -5,10 +5,10 @@ Agra Marble Inlay (`Agra-Marble-Inlay`). The page is hand-built, chapter by chap
 ## Before you write
 
 1. Load the skills `kalavigyan-craft-monograph`, `kalavigyan-design`, `kalavigyan-interactives` and `frontend-practices`.
-2. Read `.claude/craft-memory/ground-rules.md` and `.claude/craft-memory/lessons.md`. Lessons 9 to 20 come from Blue Pottery of Jaipur's six review rounds: obey every one (no colour through `<use>`, balanced braces, legends as text, no blank column, pictures first).
+2. Read `.claude/craft-memory/ground-rules.md` and `.claude/craft-memory/lessons.md`. Lessons 9 to 30 come from Blue Pottery of Jaipur and Sanganeri Hand Block Printing: obey every one (no colour through `<use>`, balanced braces, legends as text, no blank column, pictures first).
 3. Read `frontend/public/monographs/agra-marble-inlay/chapters/README.md` and follow it exactly. It is the page's contract: skeleton, citations, figures, scripts, styles, motion, phone, pictures. The worked example it names is in git history (`git show cdaa0478:frontend/public/monographs/agra-marble-inlay/chapters/00-example.html`).
 4. Read only your chapters' sections of `storyboard.md`, plus the `research-*.md` files beside it for the facts your figures need.
-5. Look at Kutch Ajrakh's page (`frontend/public/monographs/kutch-ajrakh/index.html`) for the chapter that answers the same question as yours: how it opens, how its figures carry the fact. Then look at Blue Pottery of Jaipur's live page (`frontend/public/monographs/blue-pottery-of-jaipur/index.html`), the best page live so far. Ajrakh is the floor, never the template; your chapter must beat both.
+5. Look at Kutch Ajrakh's page (`frontend/public/monographs/kutch-ajrakh/index.html`) for the chapter that answers the same question as yours: how it opens, how its figures carry the fact. Then look at Sanganeri Hand Block Printing's live page (`frontend/public/monographs/sanganeri-hand-block-printing/index.html`), the best page live so far, and Blue Pottery of Jaipur's (`frontend/public/monographs/blue-pottery-of-jaipur/index.html`). Ajrakh is the floor, never the template; your chapter must beat all three.
 
 ## Facts
 
@@ -37,7 +37,7 @@ When your chapters are otherwise done:
 
 - **Alone.** Spawn no subagents and no forks: the lead keeps at most five agents running at once.
 
-- **Branch.** Work in your own git worktree, on a branch `craft-lane/bp-<lane>` made from `deploy/craft/Agra-Marble-Inlay`.
+- **Branch.** Work in your own git worktree, on a branch `craft-lane/agr-<lane>` made from `deploy/craft/Agra-Marble-Inlay`.
 - **What you commit.** Only your chapter files (`chapters/NN-key.html`) and your figure scripts (`figures/fig-*.js`). Never commit `frame.html`, `index.html` or `citations.json`, and never another lane's files.
 - **Check before you commit.**
   - Run the stitch script. It must pass with your chapters in place.
@@ -46,7 +46,7 @@ When your chapters are otherwise done:
 - **Hygiene.** No comments anywhere: not in HTML, CSS or JS.
 - **Commit and push.**
   - Commit as `ankits1802 <ankits1802@gmail.com>` with no trailers.
-  - Push with `bash .lead/tools/push.sh deploy craft-lane/bp-<lane>`.
+  - Push with `bash /c/dev/IIT/science-behind-craft/.lead/tools/push.sh deploy craft-lane/agr-<lane>`.
   - Do not open a pull request.
 
 ## Your notes
