@@ -1,0 +1,210 @@
+<section class="kv-ch" id="kin" data-label="Kin crafts" data-rail="Kin crafts" aria-labelledby="kin-h">
+<style>
+#kin .kin-lede .plate .ph { aspect-ratio: 3 / 4; }
+#kin .kin-lede .plate img { height: 100%; object-fit: cover; object-position: 50% 30%; }
+#kin .prose p + p { margin-top: 1.05em; }
+#fig-kin-steps .km-head { display: none; }
+@media (min-width: 1024px) { #fig-kin-steps .km-head { display: grid; grid-template-columns: 8.5rem repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink-1); font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); } }
+#fig-kin-steps .km { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+#fig-kin-steps .km-row { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-top: 1px solid var(--rule); }
+#fig-kin-steps .km-row:first-child { border-top: 2px solid var(--ink-1); }
+@media (min-width: 1024px) { #fig-kin-steps .km-row { grid-template-columns: 8.5rem repeat(3, minmax(0, 1fr)); gap: var(--space-4); } #fig-kin-steps .km-row:first-child { border-top: 0; } }
+#fig-kin-steps .km-l { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-kin-steps .km-c { min-width: 0; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--rule); }
+#fig-kin-steps .km-c:nth-of-type(1) { border-inline-start-color: var(--ink-1); }
+#fig-kin-steps .km-who { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+@media (min-width: 1024px) { #fig-kin-steps .km-who { display: none; } }
+#fig-kin-steps .km-s { margin-top: 2px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-kin-days .kd-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 1024px) { #fig-kin-days .kd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+#fig-kin-days svg { width: 100%; height: auto; }
+#fig-kin-days .gr { stroke: var(--chart-grid); stroke-width: 1; }
+#fig-kin-days .bar { fill: var(--chart-series); }
+#fig-kin-days .bar.em, #fig-kin-days .pt.em { fill: var(--chart-emph); }
+#fig-kin-days .bar.pre { fill: var(--ground); stroke: var(--chart-series); stroke-width: 1.6; }
+#fig-kin-days .pt { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1.5; }
+#fig-kin-days .open { fill: none; stroke: var(--chart-series); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kin-days .kd-list { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-kin-days .kd-list li { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+#fig-kin-days .fig-legend { margin-bottom: var(--space-3); }
+#fig-same-science .ss-list { display: grid; gap: var(--space-5) var(--space-6); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { #fig-same-science .ss-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { #fig-same-science .ss-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#fig-same-science .ss { min-width: 0; border-top: 2px solid var(--ink-1); padding-top: var(--space-3); }
+#fig-same-science .ss-n { font: 600 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+#fig-same-science .ss-h { margin-top: 2px; font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-same-science .ss-here { margin-top: var(--space-2); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-same-science .ss-s { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kin-more { min-width: 0; }
+#kin .kin-d { margin-top: var(--space-2); max-width: 60ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#kin .kin-cards { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { #kin .kin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { #kin .kin-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#kin .kin-card { min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#kin .kin-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kin-n { margin-top: var(--space-2); font: 400 var(--text-h3)/1.2 var(--font-headline); }
+#kin .kin-n a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#kin .kin-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#kin .kin-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread kin-lede">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="kin-h">Bagru prints Sanganer’s steps on a cream ground; Kutch Ajrakh clears its whites with dung and sun on a river bank</h2>
+<p class="t-lede"><span class="s" data-src="83031700">Kamlesh Mathur, quoted in the GI journal, writes that Bagru print does not differ from Sanganeri print except in its off-white or fawn ground, Sanganer’s being white, a difference Raj and Choudhuri also note.</span> <span class="s" data-src="6eec1396">The Rajputana Gazetteer described Bagri, about 18 miles south-west of Jaipur, as carrying on a considerable trade in dyeing and printing cotton stuffs, an imitation of the more celebrated Sanganer work.</span></p>
+<div class="prose">
+<p><span class="s" data-src="64deafc6">Handcrafted Indian Textiles, of 2000, contrasts Bagru prints, rooted in the local folk milieu with a limited design and colour range, with the courtly Sanganer work.</span> <span class="s" data-src="7ba30fd1">IANS places the dabu artisan cluster of Bagru, a village of hand-block printers, 30 kilometres south of Jaipur.</span></p>
+</div>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul>
+<figure class="plate">
+<div class="ph"><img src="/monographs/sanganeri-hand-block-printing/img/bagru-sari-honolulu-3967-1-500.jpg" srcset="/monographs/sanganeri-hand-block-printing/img/bagru-sari-honolulu-3967-1-500.jpg 500w, /monographs/sanganeri-hand-block-printing/img/bagru-sari-honolulu-3967-1-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="2177" alt="A full-length cotton sari hung flat, printed all over in deep red-purple with a small dark lattice, and a narrow border." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Sari, Bagru, Rajasthan, first half of the 20th century. Honolulu Museum of Art 3967.1. Bagru’s cloth, shown beside Sanganer’s steps, never as Sanganer’s.</p><p class="credit" data-credit="bagru-sari-honolulu-3967-1"></p></figcaption>
+</figure>
+</aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-steps" data-facts="6d513a7e e3dc7783 edf2b01c 4de37203 0451cf5c edfa4222 1c14a62d c552eda4 5e2ee059 76c28e36 aec30ec0 a8df033b 9766f581 a207a83e 27da583c 7cff68b8 6983d685 1683035f 973d790a a2695dd4 729e31e1 8e519d5c 9ba109d9 edfe93ea ce32ea1f 1a394c87 2743f258 92cccda1 c29ce3c6 e29ffee7 ff32f1b8 19f73174 9c6878c6 548d7321 728c9180 c755d30c c47fcde4 3616371d f2e2e3e9 a0d05271 3fd4caf5 be537f31" aria-labelledby="fig-kin-steps-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-steps-t">One sequence, three workshops: Sanganer, Bagru and Kutch Ajrakh, step by step, each in its own sources’ words</h3>
+<p class="chart-dek">Read across a row to compare one step; read down a column for one craft. Bagru’s and Ajrakh’s sentences come from their own pages on KalaVigyan, and their sources are counted apart from this page’s.</p>
+</figcaption>
+<div class="fig-body">
+<div class="km-head" aria-hidden="true"><span></span><span>Sanganer</span><span>Bagru</span><span>Kutch Ajrakh</span></div>
+<ol class="km">
+<li class="km-row"><h4 class="km-l">The ground</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="6d513a7e">The GI application specifies a white base colour for Sanganeri hand block printing, and delicate floral motifs.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="e3dc7783">The ground colour of Bagru hand block prints is mostly off-white, or cream.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="edf2b01c">Traditional ajrakh uses four colours, blue, black, red and white, and a piece needs all four to be called ajrakh.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">Harda first</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="4de37203">The harda solution gives the fabric a creamish yellow colour.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="0451cf5c">The harda solution, pila karana, gives the scoured cloth a creamish yellow tint.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="edfa4222">In the step called kasanu, the fabric is dyed using harda, which lends it a yellow tinge.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The iron black</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="1c14a62d">Syahi is an iron-acetate solution made by fermenting scrap iron with jaggery and water, and its iron reacts with tannin on harda-treated cotton to form black.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="c552eda4">Syahi, the ferrous black, is traditionally made by the reaction of old rusted horseshoe nails with jaggery.</span> <span class="s" data-src="5e2ee059">Traditional Bagru prints are dominated by red and black, and the black has a reddish tinge.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="76c28e36">On harde-treated cloth kut turns a deep, fast chocolate-black as the iron in the paste oxidises with the tannic acid.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The red mordant</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="aec30ec0">Begar, the alum mordant, develops a rich red with alizarin, and Jain and Hada write that the red colour was made using alum and geru, a red soil.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="a8df033b">Raj and Choudhuri describe the red outline paste as alum, geru and natural gum mixed with water, with ghee and oil added once foam forms.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="9766f581">Pa, the red mordant paste, is alum suspended in boiled tamarind seed powder and printed on mavi, the parts of the design that must be red.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The red bath</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="a207a83e">Dhawai flowers are boiled with the alizarin in specific ratios, to give the required reddish hue and to avoid patches and staining.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="27da583c">Dyeing is done in large copper vessels called tambri, heated by wood fire, with the alizarin filled in small cloth bags called potali.</span> <span class="s" data-src="7cff68b8">Dhawadi phool, a local flower, is boiled with it to avoid patches and staining.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="6983d685">Stage 10, rang, boils the cloth for 2 to 3 hours with tamarisk galls and madder in the charu pot of the rangchul, then washes and sun-dries it.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">After the red</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="1683035f">Seventh, tapai or sun bleaching gives the cloth its white background, and the GI application calls it the most typical part of Sanganeri production.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="973d790a">Raj and Choudhuri write that abundant water and sunshine are the most essential requirements, and that almost every stage washes the cloth and dries it in sunlight.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="a2695dd4">Natural madder roots hold more complex colour compounds than synthetic alizarin, so madder dyeing often leaves a pinkish tinge on the white areas.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The resist</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="729e31e1">Dabu paste is mixed from kali mitti, lime, wheat flour and gum in ratios that depend on the type needed, and every family keeps its own recipe secret.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="8e519d5c">Bagru is known for its mastery of the resist style called dabu, in which thick black mud paste is printed on the fabric before dyeing.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="9ba109d9">Stage 7, gach, stamps a khor resist of alum, gum arabic, millet flour and red clay, then a resist of lime and gum arabic, dusted against smudging.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The indigo vat</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="edfe93ea">Ninth, neel rangai dyes the cloth blue in an indigo vat, which once started is kept alive by constant additions of indigo, lime and jaggery.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="ce32ea1f">Once an indigo vat is ready for use, it is kept alive by the constant addition of indigo, lime and jaggery.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="1a394c87">In Kutch, natural indigo bought in blocks is ground, soaked and fermented in an underground vat of strong alkaline lime, dates and carbonate of soda.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The yellow</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="2743f258">Eleventh, fitkari rangai fixes the very fugitive turmeric and pomegranate yellow by dipping the cloth in a big copper vessel of water and diluted alum.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="92cccda1">For yellow dyeing, four people hold the dabu-printed cloth while a fifth rubs on dye of turmeric and pomegranate rinds with a loose-woven woollen cloth.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="c29ce3c6">The GI journal lists ajrakh’s raw materials as harda, scrap iron, tamarisk galls, casatoria seeds, sajikhar salt, madder, alizarin, alum, turmeric, dried pomegranate, jaggery, tamarind seed powder and indigo.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The blocks</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="e29ffee7">The V&amp;A’s record, created in 2008, says block printing is still practised in Sanganer with traditional seasoned teak blocks known as chhapas or buntis.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="ff32f1b8">Turners locally known as Kharadiyes make Bagru’s printing blocks from dried wood of shisham, gurjan, mango, teak and ardu.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="19f73174">Ajrakh blocks are wooden because wood absorbs colour evenly; blocks for the first stage of printing are shisham, those for the third and fourth stages teak, and idle blocks are soaked in mustard oil.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The river</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="9c6878c6">Incredible India says abundant water from the river Saraswati gives Sanganeri fabrics a unique radiance and sets them apart from Bagru and Jahota prints.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="548d7321">Mohanty and Mohanty note that printing needs abundant flowing water and a clean sunny bed, and the perennial Sanjaria River with its sandy bed suited this.</span> <span class="s" data-src="728c9180">In 2011 Raj and Choudhuri reported that the Sanjaria river runs dry, though the artisans still thrive in Bagru using their past methods.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="c755d30c">Dhamadka was served by the River Suran until the late 1980s, when the flow ceased because of a dam upstream.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">Who prints</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="c47fcde4">Dhall and Vats wrote in 2014 that some 1500 artisans and about 5000 families depend directly or indirectly on block printing at Sanganer.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="3616371d">The GI journal says Chhipa men and women, settled in Bagru town for the last 300 years, have made hand block printing their profession for more than six generations.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="f2e2e3e9">Ajrakh has become the signature cloth of the Khatri communities of Dhamadka and Ajrakhpur in Kachchh and their most successful product.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The GI</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-s"><span class="s" data-src="a0d05271">Sanganeri Hand Block Printing appeared in GI Journal number 30, available from 16 September 2009, and received certificate number 119 dated 19 March 2010.</span></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="3fd4caf5">Bagru Hand Block Print was registered with certificate number 150, dated 11 May 2011.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="be537f31">The GI Registry issued the certificate of registration for Kutch Ajrakh, application 1050, a Gujarat handicraft, on 22 April 2024.</span></p></div></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 steps, in short</summary><div class="fig-scroll" role="region" aria-label="The three crafts compared, as a table" tabindex="0"><table><caption>Sanganer, Bagru and Kutch Ajrakh, step by step</caption><thead><tr><th scope="col">Step</th><th scope="col">Sanganer</th><th scope="col">Bagru</th><th scope="col">Kutch Ajrakh</th></tr></thead><tbody>
+<tr><th scope="row">Ground</th><td>White</td><td>Off-white or cream</td><td>White among four colours</td></tr>
+<tr><th scope="row">Harda</th><td>Creamish yellow</td><td>Creamish yellow tint</td><td>Yellow tinge</td></tr>
+<tr><th scope="row">Iron black</th><td>Scrap iron, jaggery, water</td><td>Horseshoe nails, jaggery; a reddish-tinged black</td><td>Kut, chocolate-black</td></tr>
+<tr><th scope="row">Red mordant</th><td>Alum and geru</td><td>Alum, geru, gum</td><td>Alum in tamarind seed paste</td></tr>
+<tr><th scope="row">Red bath</th><td>Alizarin with dhawai</td><td>Copper tambri, potali, dhawadi phool</td><td>Madder and tamarisk galls, 2 to 3 hours</td></tr>
+<tr><th scope="row">After the red</th><td>Tapai</td><td>Washed and sun-dried at almost every stage</td><td>A pinkish tinge on the whites from madder</td></tr>
+<tr><th scope="row">Resist</th><td>Dabu of kali mitti, lime, wheat flour, gum</td><td>Dabu of black mud</td><td>Gach and a lime resist</td></tr>
+<tr><th scope="row">Indigo vat</th><td>Indigo, lime, jaggery</td><td>Indigo, lime, jaggery</td><td>Lime, dates, carbonate of soda</td></tr>
+<tr><th scope="row">Yellow</th><td>Fixed with alum</td><td>Rubbed on by five</td><td>Turmeric and pomegranate among raw materials</td></tr>
+<tr><th scope="row">Blocks</th><td>Seasoned teak</td><td>Five woods</td><td>Shisham and teak</td></tr>
+<tr><th scope="row">River</th><td>Saraswati</td><td>Sanjaria, now dry</td><td>Suran, stopped by a dam</td></tr>
+<tr><th scope="row">Who prints</th><td>1500 artisans, 5000 families (2014)</td><td>Chhipas, 300 years</td><td>Khatris</td></tr>
+<tr><th scope="row">GI certificate</th><td>119, 19 March 2010</td><td>150, 11 May 2011</td><td>22 April 2024</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-days" data-facts="37a66d9a bd12e979 294632cc 38564577 e87d81aa e4413868 19e905be 631e3ec3 983f9623 dcc162e2 d21611f7 1881264a 0ebf94a0 f06149e5" aria-labelledby="fig-kin-days-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-days-t">Days in the pot and days in the sun: Sanganer’s iron ferments about a fortnight, and its tapai, at eight to ten days, is the longest whitening after the red drawn here</h3>
+<p class="chart-dek"><span class="s" data-src="983f9623">In Kutch’s tapano, madder-dyed cloth was soaked in camel dung, spread on sandy river banks and kept moist for at least three days so that sun and dung bleached the whites.</span></p>
+</figcaption>
+<div class="fig-body kd-grid">
+<div class="kd"><svg viewBox="0 0 328 302" data-fit role="img" aria-labelledby="fig-kin-days-a-t fig-kin-days-a-d"><title id="fig-kin-days-a-t">Iron and jaggery, fermenting</title><desc id="fig-kin-days-a-d">Days each source gives for its iron black to ferment: Sanganer’s syahi a fortnight; Gaatha’s Sanganeri syahi eight to twelve days; Kutch Ajrakh’s kut ten to fifteen days, or about one week in the hot season and two in the cold; Bagh fifteen to twenty days; Machilipatnam’s kasim three weeks; Madras Presidency’s black three weeks.</desc><text class="lab strong" x="4" y="14">Iron and jaggery, fermenting</text><line class="gr" x1="132" y1="36" x2="132" y2="284"/><text class="ax" x="132" y="30" text-anchor="middle">0</text><line class="gr" x1="163.3" y1="36" x2="163.3" y2="284"/><text class="ax" x="163.3" y="30" text-anchor="middle">4</text><line class="gr" x1="194.7" y1="36" x2="194.7" y2="284"/><text class="ax" x="194.7" y="30" text-anchor="middle">8</text><line class="gr" x1="226" y1="36" x2="226" y2="284"/><text class="ax" x="226" y="30" text-anchor="middle">12</text><line class="gr" x1="257.3" y1="36" x2="257.3" y2="284"/><text class="ax" x="257.3" y="30" text-anchor="middle">16</text><line class="gr" x1="288.7" y1="36" x2="288.7" y2="284"/><text class="ax" x="288.7" y="30" text-anchor="middle">20</text><line class="gr" x1="320" y1="36" x2="320" y2="284"/><text class="ax" x="320" y="30" text-anchor="middle">24</text><text class="ax" x="126" y="30" text-anchor="end">days</text><text class="lab strong" x="4" y="54">Sanganer, syahi</text><text class="ax" x="4" y="68">Jain and Hada</text><circle class="pt em" cx="241.7" cy="55" r="5"/><text class="lab" x="249.7" y="59" text-anchor="start">a fortnight</text><text class="lab strong" x="4" y="88">Sanganer, syahi</text><text class="ax" x="4" y="102">Gaatha</text><rect class="bar em" x="194.7" y="83" width="31.3" height="12" rx="6"/><text class="lab" x="234" y="93" text-anchor="start">8–12</text><text class="lab strong" x="4" y="122">Kutch Ajrakh, kut</text><text class="ax" x="4" y="136">GI journal</text><rect class="bar" x="210.3" y="117" width="39.2" height="12" rx="6"/><text class="lab" x="257.5" y="127" text-anchor="start">10–15</text><text class="lab strong" x="4" y="156">Kutch Ajrakh, kut</text><text class="ax" x="4" y="170">hot or cold season</text><circle class="pt" cx="186.8" cy="157" r="5"/><circle class="pt" cx="241.7" cy="157" r="5"/><text class="lab" x="249.7" y="161" text-anchor="start">7 or 14</text><text class="lab strong" x="4" y="190">Bagh</text><text class="ax" x="4" y="204">black paste</text><rect class="bar" x="249.5" y="185" width="39.2" height="12" rx="6"/><text class="lab" x="241.5" y="195" text-anchor="end">15–20</text><text class="lab strong" x="4" y="224">Machilipatnam</text><text class="ax" x="4" y="238">kasim</text><circle class="pt" cx="296.5" cy="225" r="5"/><text class="lab" x="288.5" y="229" text-anchor="end">3 weeks</text><text class="lab strong" x="4" y="258">Madras Presidency</text><text class="ax" x="4" y="272">Hadaway</text><circle class="pt" cx="296.5" cy="259" r="5"/><text class="lab" x="288.5" y="263" text-anchor="end">3 weeks</text></svg>
+<ul class="kd-list">
+<li><span class="s" data-src="37a66d9a">Syahi was made by keeping horseshoe iron and jaggery in cold water in a closed mud pot for a fortnight.</span></li>
+<li><span class="s" data-src="bd12e979">Gaatha writes that for Sanganeri syahi, scrap iron steeped with gur ferments in the heat of the sun into a runny iron-rich solution after eight to twelve days.</span></li>
+<li><span class="s" data-src="294632cc">The GI journal describes Ajrakh’s kut as a fine paste of jaggery or molasses in which scrap iron and gram flour have fermented for ten to fifteen days.</span> <span class="s" data-src="38564577">It ferments in about one week in the hot season and two weeks in the cold.</span></li>
+<li><span class="s" data-src="e87d81aa">At Bagh, iron sulphate or iron filings are put in an earthen pot with jaggery and water and left for 15 to 20 days.</span></li>
+<li><span class="s" data-src="e4413868">Machilipatnam’s kasim black is made by fermenting rust-free iron pieces with jaggery and water in closed earthen pots for three weeks.</span></li>
+<li><span class="s" data-src="19e905be">Hadaway recorded the Madras Presidency painters’ black as old iron heated red, washed and kept with water and jaggery in a covered earthen pot for three weeks.</span></li>
+</ul></div>
+<div class="kd"><svg viewBox="0 0 328 302" data-fit role="img" aria-labelledby="fig-kin-days-b-t fig-kin-days-b-d"><title id="fig-kin-days-b-t">Dung, water and sun, whitening</title><desc id="fig-kin-days-b-d">Days of whitening with dung and sun. After the red dye: Sanganer’s tapai eight to ten days, by Gaatha; Kutch Ajrakh’s tapano at least three days; Madras Presidency three or four days. Before dyeing: Sanganer’s cow-dung scouring three to six days, and its hari sarana three to five; Bagru’s three to six days; Machilipatnam four or five days.</desc><text class="lab strong" x="4" y="14">Dung, water and sun, whitening</text><line class="gr" x1="132" y1="36" x2="132" y2="284"/><text class="ax" x="132" y="30" text-anchor="middle">0</text><line class="gr" x1="163.3" y1="36" x2="163.3" y2="284"/><text class="ax" x="163.3" y="30" text-anchor="middle">2</text><line class="gr" x1="194.7" y1="36" x2="194.7" y2="284"/><text class="ax" x="194.7" y="30" text-anchor="middle">4</text><line class="gr" x1="226" y1="36" x2="226" y2="284"/><text class="ax" x="226" y="30" text-anchor="middle">6</text><line class="gr" x1="257.3" y1="36" x2="257.3" y2="284"/><text class="ax" x="257.3" y="30" text-anchor="middle">8</text><line class="gr" x1="288.7" y1="36" x2="288.7" y2="284"/><text class="ax" x="288.7" y="30" text-anchor="middle">10</text><line class="gr" x1="320" y1="36" x2="320" y2="284"/><text class="ax" x="320" y="30" text-anchor="middle">12</text><text class="ax" x="126" y="30" text-anchor="end">days</text><text class="lab strong" x="4" y="54">Sanganer, tapai</text><text class="ax" x="4" y="68">after the red, Gaatha</text><rect class="bar em" x="257.3" y="49" width="31.3" height="12" rx="6"/><text class="lab" x="296.7" y="59" text-anchor="start">8–10</text><text class="lab strong" x="4" y="88">Kutch Ajrakh, tapano</text><text class="ax" x="4" y="102">after the madder</text><rect class="bar" x="179" y="83" width="31.3" height="12" rx="6"/><path class="open" d="M210.3 89h25.1m-5 -4l5 4l-5 4"/><text class="lab" x="246.5" y="93" text-anchor="start">at least 3</text><text class="lab strong" x="4" y="122">Madras Presidency</text><text class="ax" x="4" y="136">after the red, Hadaway</text><rect class="bar" x="179" y="117" width="15.7" height="12" rx="6"/><text class="lab" x="202.7" y="127" text-anchor="start">3–4</text><text class="lab strong" x="4" y="156">Sanganer, scouring</text><text class="ax" x="4" y="170">before printing</text><rect class="bar pre" x="179" y="151" width="47" height="12" rx="6"/><text class="lab" x="234" y="161" text-anchor="start">3–6</text><text class="lab strong" x="4" y="190">Sanganer, hari sarana</text><text class="ax" x="4" y="204">before printing</text><rect class="bar pre" x="179" y="185" width="31.3" height="12" rx="6"/><text class="lab" x="218.3" y="195" text-anchor="start">3–5</text><text class="lab strong" x="4" y="224">Bagru, scouring</text><text class="ax" x="4" y="238">before printing</text><rect class="bar pre" x="179" y="219" width="47" height="12" rx="6"/><text class="lab" x="234" y="229" text-anchor="start">3–6</text><text class="lab strong" x="4" y="258">Machilipatnam</text><text class="ax" x="4" y="272">before printing</text><rect class="bar pre" x="194.7" y="253" width="15.7" height="12" rx="6"/><text class="lab" x="218.3" y="263" text-anchor="start">4–5</text></svg>
+<ul class="kd-list">
+<li><span class="s" data-src="631e3ec3">Gaatha writes that in tapai the chhipa sprinkles the spread cloth with water throughout the day and repeats it for eight to ten days.</span></li>
+<li><span class="s" data-src="dcc162e2">Madras Presidency cotton painters, Hadaway recorded, bleached the cloth after the red dye on flat sand beds by a river, kept wet by tiny water channels in the sun, for three or four days after an overnight sheep’s dung soak.</span></li>
+<li><span class="s" data-src="d21611f7">Sanganer’s traditional scouring left the cloth overnight in cow dung and water, then wetted and dried it 5-6 times a day for 3 to 6 days until white.</span> <span class="s" data-src="1881264a">Its pre-printing treatment, hari sarana, ending with the cloth spread on the ground to dry, takes 3-5 days depending on the weather.</span></li>
+<li><span class="s" data-src="0ebf94a0">At Bagru, spread on open ground, the cloth was re-wetted 5-6 times a day until white and bright, which took generally 3 to 6 days in traditional cow-dung scouring.</span></li>
+<li><span class="s" data-src="f06149e5">At Machilipatnam, kora cloth is bleached white without bleaching powder by soaking overnight in buffalo or goat dung solution and washing in flowing water, over four or five days.</span></li>
+</ul></div>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar em" x="1" y="2" width="20" height="8" rx="4"/></svg>Sanganer, after the red dye</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar" x="1" y="2" width="20" height="8" rx="4"/></svg>Another craft, or a parallel the page cites</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar pre" x="1" y="2" width="20" height="8" rx="4"/></svg>Whitening before any dye, to scour the cloth</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="pt" cx="11" cy="6" r="4"/></svg>A single length a source gives</li>
+</ul>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 14 durations</summary><div class="fig-scroll" role="region" aria-label="The durations, as a table" tabindex="0"><table><caption>Days of fermenting and of whitening, by craft and source</caption><thead><tr><th scope="col">Craft and step</th><th scope="col">Source</th><th scope="col">Days</th></tr></thead><tbody>
+<tr><th scope="row">Sanganer, syahi</th><td>Jain and Hada</td><td>a fortnight</td></tr>
+<tr><th scope="row">Sanganer, syahi</th><td>Gaatha</td><td>8–12</td></tr>
+<tr><th scope="row">Kutch Ajrakh, kut</th><td>GI journal</td><td>10–15</td></tr>
+<tr><th scope="row">Kutch Ajrakh, kut</th><td>by season</td><td>about one week hot, two weeks cold</td></tr>
+<tr><th scope="row">Bagh, black paste</th><td>Bagh’s page</td><td>15–20</td></tr>
+<tr><th scope="row">Machilipatnam, kasim</th><td>Machilipatnam’s page</td><td>three weeks</td></tr>
+<tr><th scope="row">Madras Presidency, black</th><td>Hadaway</td><td>three weeks</td></tr>
+<tr><th scope="row">Sanganer, tapai</th><td>Gaatha</td><td>8–10</td></tr>
+<tr><th scope="row">Kutch Ajrakh, tapano</th><td>Ajrakh’s page</td><td>at least 3</td></tr>
+<tr><th scope="row">Madras Presidency, after the red</th><td>Hadaway</td><td>3–4</td></tr>
+<tr><th scope="row">Sanganer, cow-dung scouring</th><td>this page</td><td>3–6</td></tr>
+<tr><th scope="row">Sanganer, hari sarana</th><td>this page</td><td>3–5</td></tr>
+<tr><th scope="row">Bagru, cow-dung scouring</th><td>Bagru’s page</td><td>3–6</td></tr>
+<tr><th scope="row">Machilipatnam, dung bleaching</th><td>Machilipatnam’s page</td><td>4–5</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-same-science" data-facts="5562efad 672cb4a5 2e2b3372 24e38f05 5651e2ea 1a9db6d7 486b3019 4f5ca2b5 4a87a8a4 d4b7610f 5cd2db8f b41f1ba5" aria-labelledby="fig-same-science-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-same-science-t">The same science, named in other crafts’ pages: six mechanisms this page draws, as Bagru, Bagh, Machilipatnam, Dabu and Akola’s sources tell them</h3>
+<p class="chart-dek">Each idea gives the figure here that draws Sanganer’s side, then two sentences from other crafts’ own pages on KalaVigyan. Where a craft does it differently, the second sentence says so.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="ss-list">
+<li class="ss"><p class="ss-n">1</p><h4 class="ss-h">Tannin first, then iron</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-iron-tannin" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5562efad">At Machilipatnam, kasam gives a permanent black on cloth soaked in myrobalan, a tannin-based mordant, but on plain cloth without the myrobalan base the black does not take effect.</span></p><p class="ss-s"><span class="s" data-src="672cb4a5">At Bagh, the yellowish tinge left by the harda treatment is essential for the brightness of the black and the red colours of the alizarin dyes.</span></p></li>
+<li class="ss"><p class="ss-n">2</p><h4 class="ss-h">One bath, two mordants</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-one-bath" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="2e2b3372">At Bagh, alizarin reacts with iron rust to give a bright black and with alum solution to give a bright red.</span></p><p class="ss-s"><span class="s" data-src="24e38f05">In chintz making, areas painted with an alum mordant become red and those with an iron mordant black, reacting with the dyes to give fast colours.</span></p></li>
+<li class="ss"><p class="ss-n">3</p><h4 class="ss-h">A clay resist before the indigo</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-dabu-cracks" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5651e2ea">Raj and Choudhuri give dabu as lime dissolved in water, the natural gum bedhan or wheat flour spoiled by worms, and locally available black clay.</span></p><p class="ss-s"><span class="s" data-src="1a9db6d7">At Akola the paste is immediately covered with sawdust to keep the wet clay from smudging, and sun-dried until hard before dip-dyeing.</span></p></li>
+<li class="ss"><p class="ss-n">4</p><h4 class="ss-h">Green as yellow over blue</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-green-layers" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="486b3019">At Machilipatnam, chocolate is made by mixing red and black in the ratio 3:1, pink by adding water to the red, and green by printing yellow over blue.</span></p><p class="ss-s"><span class="s" data-src="4f5ca2b5">Bagru is known for its green, obtained either by indigo followed by pomegranate-peel and alum rinses, or by potai, a pomegranate, turmeric and sesame oil paste.</span></p></li>
+<li class="ss"><p class="ss-n">5</p><h4 class="ss-h">A white without bleaching powder</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="4a87a8a4">At Machilipatnam no chemical bleaching powder is used, as it is believed to weaken the cloth and to have a deleterious effect on the dyes.</span></p><p class="ss-s"><span class="s" data-src="d4b7610f">At Bagh, sometimes, to save time, the cloth is passed through a drum of water with a little bleaching powder, which obviates washing it three to four times.</span></p></li>
+<li class="ss"><p class="ss-n">6</p><h4 class="ss-h">Alum to hold a fugitive yellow</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-yellow-fix" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5cd2db8f">At Bagru, the turmeric and pomegranate yellow is very fugitive, so it is made fast by post-mordanting with alum, fitkari, in a big copper vessel of diluted alum.</span></p><p class="ss-s"><span class="s" data-src="b41f1ba5">At Machilipatnam, yellow is made by boiling 100 grams of myrobalan flowers in a litre of water until soft, filtering, and adding about 10 grams of alum powder.</span></p></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="wide kin-more">
+<h3 class="t-h3" id="kin-pages">The kin crafts’ own pages</h3>
+<p class="kin-d">Six crafts whose cited sentences meet Sanganer’s in a material or a step, each with the sentence that ties it here.</p>
+<ul class="kin-cards">
+<li class="kin-card"><p class="kin-k">The same steps, on a cream ground</p><p class="kin-n"><a href="/crafts/Bagru-Hand-Block-Print">Bagru Hand Block Print</a></p><p class="kin-s"><span class="s" data-src="733e26c2">Kamlesh Mathur writes that Sanganer print reached Bagru around 1943, seven or eight decades after a printer family from Jahota began printing motifs for Banjara dhotis and turbans.</span></p></li>
+<li class="kin-card"><p class="kin-k">Its whites cleared by dung and sun</p><p class="kin-n"><a href="/crafts/Kutch-Ajrakh">Kutch Ajrakh</a></p><p class="kin-s"><span class="s" data-src="dc7ece8f">Ajrakh is a double-sided block-printed textile worn as caste dress by cattle herders in Kachchh, Thar and Sindh, where Khatri artisans make it.</span></p></li>
+<li class="kin-card"><p class="kin-k">The mud resist, as a craft of its own</p><p class="kin-n"><a href="/crafts/Dabu-Hand-Block-Printing">Dabu Hand Block Printing</a></p><p class="kin-s"><span class="s" data-src="f8e9ed8a">Raj and Choudhuri sum up dabu as printing a specially prepared thick black mud paste onto the fabric and then dyeing it.</span></p></li>
+<li class="kin-card"><p class="kin-k">Red and black on a white base</p><p class="kin-n"><a href="/crafts/Bagh-Prints-Of-Madhya-Pradesh">Bagh Prints of Madhya Pradesh</a></p><p class="kin-s"><span class="s" data-src="efc97a55">Bagh prints are known for fine printing in bright vegetable colours and are recognised by geometric repeating patterns, mainly red and black, predominantly on a white base.</span></p></li>
+<li class="kin-card"><p class="kin-k">Iron black, alum red, a white without powder</p><p class="kin-n"><a href="/crafts/Machilipatnam-Kalamkari">Machilipatnam Kalamkari</a></p><p class="kin-s"><span class="s" data-src="71a93bb1">Machilipatnam’s main colours are black, red, blue, yellow and green, with other colours obtained by combining them.</span></p></li>
+<li class="kin-card"><p class="kin-k">A black-clay resist</p><p class="kin-n"><a href="/crafts/Block-Printing-Of-Akola">Block Printing of Akola</a></p><p class="kin-s"><span class="s" data-src="67e78bd5">At Akola the resist base is black clay, kali mitti.</span></p></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
