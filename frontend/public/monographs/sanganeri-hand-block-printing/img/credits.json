@@ -85,6 +85,20 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
+    "va-wrapped-garment-4497-is": {
+      "files": [
+        "va-wrapped-garment-4497-is-500.jpg",
+        "va-wrapped-garment-4497-is-960.jpg"
+      ],
+      "shows": "Detail of a wrapped garment, fine cotton block printed with flowering sprigs in red and black on a white ground above an end band of large red flowering plants, Sanganer, about 1855 to 1879, V&A 4497(IS)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481213",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
     "sari-sanganeri-style": {
       "files": [
         "sari-sanganeri-style-500.jpg",
@@ -640,6 +654,20 @@
       "licence": "CC0",
       "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
       "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_freshly_harvested_Vasmat_turmeric_fingers.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "pomegranate-fruit-rind": {
+      "files": [
+        "pomegranate-fruit-rind-500.jpg",
+        "pomegranate-fruit-rind-960.jpg"
+      ],
+      "shows": "A whole pomegranate, Punica granatum, beside a piece cut open to show its rind and arils",
+      "author": "Ivar Leidus",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
