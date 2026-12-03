@@ -7,9 +7,9 @@ BP.figure('fig-green-layers', function (fig, kit) {
     var ind = art.getAttribute('data-ind') === 'on';
     var dabu = art.getAttribute('data-dabu') === 'on';
     var yel = art.getAttribute('data-yel') === 'on';
-    var ground = ind && yel ? 'green' : ind ? 'blue' : yel ? 'yellow' : 'undyed';
-    var motifs = !yel && dabu ? 'under the clay crust' : dabu ? (ind ? 'blue' : 'undyed') : ground;
-    return 'Ground ' + ground + ', motifs ' + motifs + '.';
+    var bands = ind && yel ? 'green' : ind ? 'blue' : yel ? 'yellow' : 'undyed';
+    var stripe = !yel && dabu ? 'under the clay crust' : dabu ? (ind ? 'blue' : 'undyed') : bands;
+    return 'Outer bands ' + bands + ', middle stripe ' + stripe + '.';
   }
 
   keys.forEach(function (key, at) {
