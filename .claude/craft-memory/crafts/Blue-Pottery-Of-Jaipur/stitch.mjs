@@ -26,7 +26,8 @@ const SLOTS = ["masthead-picture", "masthead-lede", "data-credits"];
 const GROUPS = ["Government records", "Scholarship", "Museums and references", "Community and press", "Compound records"];
 const RECORDS = { COMPOUND_RECORD: "Compound records", GI_JOURNAL: "Government records", GOVERNMENT_REPORT: "Government records" };
 const WRITINGS = { PAPER: "Scholarship", BOOK: "Scholarship", BOOK_CHAPTER: "Scholarship", DATASET: "Scholarship", ENCYCLOPEDIA: "Museums and references" };
-const RELIABILITY = { A: "A · peer-reviewed journal, statutory record or standard", B: "B · government, university, museum or reference body", C: "C · general web", D: "D · unknown" };
+const RELIABILITY = { A: "A · peer-reviewed article, statute or standard", B: "B · government record, institution, museum, scholarly book or reference", C: "C · general web", D: "D · unknown" };
+const CLASSES = join(CRAFT, "source-classes.json");
 const GRADE_ORDER = ["A", "B", "C", "D"];
 const ARCHIVED = /^https?:\/\/web\.archive\.org\/web\/[^/]+\/(https?:\/\/.+)$/i;
 const HOST_BYLINES = [
@@ -124,6 +125,7 @@ function hostOf(url) {
 }
 
 function kindGroup(source) {
+  if (source.group && GROUPS.includes(source.group)) return source.group;
   if (RECORDS[source.kind]) return RECORDS[source.kind];
   if (WRITINGS[source.kind]) return WRITINGS[source.kind];
   const host = hostOf(source.url);
@@ -177,6 +179,7 @@ function workKey(source) {
 
 function worked(held) {
   const titles = existsSync(TITLES) ? JSON.parse(read(TITLES)) : {};
+  const classes = existsSync(CLASSES) ? JSON.parse(read(CLASSES)) : {};
   const works = existsSync(WORKS) ? JSON.parse(read(WORKS)) : {};
   const ownPage = held.pages[0]?.slug;
   for (const source of Object.values(held.sources)) {
@@ -188,8 +191,18 @@ function worked(held) {
     }
     source.title = plain(decoded(source.title));
     source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
+    const kind = classes[source.url];
+    if (kind) {
+      if (GRADE_ORDER.includes(kind.grade)) source.reliability = kind.grade;
+      if (kind.group) source.group = kind.group;
+      if (kind.kind) source.workKind = kind.kind;
+      if (kind.byline) source.authors = [kind.byline];
+      if ("year" in kind) source.year = kind.year;
+      if (kind.apart) source.apart = true;
+      source.classed = true;
+    }
     const archived = ARCHIVED.exec(source.url ?? "");
-    if (archived && !named?.byline) {
+    if (archived && !named?.byline && !classes[source.url]?.byline) {
       const host = hostOf(source.url);
       const known = HOST_BYLINES.find(([pattern]) => pattern.test(host));
       source.authors = [];
@@ -214,8 +227,10 @@ function worked(held) {
   const canonical = new Map();
   for (const ids of groups.values()) {
     const first = ids.find((id) => held.sources[id].page === ownPage) ?? ids[0];
+    const classed = ids.find((id) => held.sources[id].classed);
+    if (classed && classed !== first) for (const key of ["reliability", "group", "workKind", "apart", "authors", "year"]) if (held.sources[classed][key] !== undefined) held.sources[first][key] = held.sources[classed][key];
     const best = ids.map((id) => held.sources[id].reliability).filter((grade) => GRADE_ORDER.includes(grade)).sort((a, b) => GRADE_ORDER.indexOf(a) - GRADE_ORDER.indexOf(b))[0];
-    if (best) held.sources[first].reliability = best;
+    if (best && !held.sources[first].classed && !classed) held.sources[first].reliability = best;
     for (const id of ids) canonical.set(id, first);
   }
   for (const fact of Object.values(held.facts)) {
@@ -547,13 +562,14 @@ function sourceList(held, numbers, counts, drawnCounts) {
   const ownPage = held.pages[0]?.slug;
   const names = new Map(held.pages.map((page) => [page.slug, page.name]));
   const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
-  const groupOf = (id) => (held.sources[id].page !== ownPage ? `From the ${names.get(held.sources[id].page) ?? held.sources[id].page} monograph, counted apart` : kindGroup(held.sources[id]));
+  const kinPage = held.pages.find((page) => page.slug !== ownPage)?.slug;
+  const groupOf = (id) => (held.sources[id].page !== ownPage || held.sources[id].apart ? `From the ${names.get(held.sources[id].page !== ownPage ? held.sources[id].page : kinPage) ?? held.sources[id].page} monograph, counted apart` : kindGroup(held.sources[id]));
   const titles = [...GROUPS, ...[...new Set(ordered.map(([id]) => groupOf(id)))].filter((title) => !GROUPS.includes(title))];
   return titles.map((title) => {
     const rows = ordered.filter(([id]) => groupOf(id) === title).map(([id, n]) => {
       const source = held.sources[id];
       const by = [byline(source), source.year].filter(Boolean).join(", ");
-      const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${RELIABILITY[source.reliability]}</span>` : "";
+      const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${source.workKind ? `${source.reliability} · ${escaped(source.workKind)}` : RELIABILITY[source.reliability]}</span>` : "";
       const supports = supportLine(counts.get(id) ?? 0, drawnCounts.get(id) ?? 0);
       const from = source.page !== ownPage ? `<span class="mg">From the ${escaped(names.get(source.page) ?? source.page)} monograph</span>` : "";
       const link = source.url ? `<a class="kv-src-link" href="${escaped(source.url)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
@@ -565,7 +581,7 @@ function sourceList(held, numbers, counts, drawnCounts) {
 
 function provenance(held, numbers) {
   const ownPage = held.pages[0]?.slug;
-  const own = [...numbers.keys()].filter((id) => held.sources[id].page === ownPage);
+  const own = [...numbers.keys()].filter((id) => held.sources[id].page === ownPage && !held.sources[id].apart);
   const apart = numbers.size - own.length;
   const total = own.length;
   const tally = GRADES.map((grade) => [grade, own.filter((id) => held.sources[id].reliability === grade).length]).filter(([, count]) => count);
