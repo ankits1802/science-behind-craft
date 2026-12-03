@@ -508,6 +508,10 @@ How the sandbox applies the rules:
   past 8 MiB (`ZSTD_WINDOW_LOG_MAX` 23, RFC 9659's bound for HTTP) is not decoded, and any other
   coding, or more than one, is `CONTENT_TYPE` before the body is read (`fetcher/content_codings`,
   decisions 0185 and 0260).
+- Asked for: a page request sends `Accept: text/html,application/xhtml+xml,application/pdf;q=0.9,text/plain;q=0.8,*/*;q=0.1`,
+  the wildcard below every type the reader reads, so a server that negotiates against a fixed list
+  (InvenioRDM's file API, where a Zenodo DOI's open copy points) answers instead of 406; robots.txt
+  is asked for as `text/plain`. The answer, never the request, decides what is read (decision 0269).
 - Content: `text/html` and `application/xhtml+xml` (reported as `text/html`), `application/pdf`
   and `text/plain`, and a body starting `%PDF-` declared `application/octet-stream` or
   `binary/octet-stream` (as Zenodo serves its files) read as a PDF; anything else `CONTENT_TYPE`. HTML main text by trafilatura after scripts,
