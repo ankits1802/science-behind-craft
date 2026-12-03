@@ -189,5 +189,26 @@
   "title": "Mercury - ToxFAQs",
   "byline": "Agency for Toxic Substances and Disease Registry (ATSDR)",
   "year": 2024
+ },
+ "https://cnmnc.units.it/files/editor/IMA_Master_List_%282026-07%29.pdf": {
+  "title": "The New IMA List of Minerals: A Work in Progress, updated July 2026",
+  "byline": "IMA Commission on New Minerals, Nomenclature and Classification",
+  "year": 2026
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp5.pdf": {
+  "title": "Toxicological Profile for Cadmium, Draft for Public Comment",
+  "byline": "Agency for Toxic Substances and Disease Registry",
+  "year": 2026
+ },
+ "https://www.atsdr.cdc.gov/toxprofiles/tp60.pdf": {
+  "title": "Toxicological Profile for Zinc",
+  "byline": "Agency for Toxic Substances and Disease Registry",
+  "year": 2005
+ },
+ "https://japsonline.com/admin/php/uploads/3977_pdf.pdf": {
+  "title": "Ficus benghalensis: a comprehensive review on pharmacological research, nanotechnological applications, and patents",
+  "byline": "Preeti Singh and others, Journal of Applied Pharmaceutical Science 13(10)",
+  "year": 2023,
+  "href": "https://doi.org/10.7324/japs.2023.134426"
  }
 }
