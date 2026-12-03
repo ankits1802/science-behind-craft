@@ -5,7 +5,7 @@
 #kin .kin-card { display: grid; align-content: start; gap: 6px; padding: var(--space-4); background: var(--raised); border: 1px solid var(--rule-strong); border-radius: var(--radius-card); }
 #kin .kin-sw { width: 64px; height: 40px; margin-bottom: 4px; }
 #kin .kin-mat { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
-#kin .kin-nb { fill: var(--dye-nizamabad-black); }
+#kin .kin-nb { fill: var(--dye-nizamabad-black); stroke: var(--dye-nizamabad-silver); stroke-width: 1; }
 #kin .kin-ag { fill: none; stroke: var(--dye-nizamabad-silver); stroke-width: 2; stroke-linecap: round; }
 #kin .kin-qw { fill: var(--dye-quartz-white); stroke: var(--ink-3); stroke-width: 0.5; }
 #kin .kin-co { fill: none; stroke: var(--dye-cobalt); stroke-width: 3; stroke-linecap: round; }
@@ -13,18 +13,27 @@
 #kin .kin-n { font: 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
 #kin .kin-n a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
 #kin .kin-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
-#kin .kin-s, #kin .ss-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
-#kin .kin-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#kin .kin-key svg { flex: none; }
+#kin .kin-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kin-kl { stroke: var(--dye-nizamabad-silver); stroke-width: 1.5; }
+#kin .kin-key { margin: var(--space-3) 0 0; padding: 0; list-style: none; }
 #kin .kin-more > .t-h3 + .kin-cards { margin-top: var(--space-3); }
-#kin #kin-same { margin-top: var(--space-7); }
-#kin .kin-d { margin-top: var(--space-2); max-width: 66ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
-#kin .ss-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--ink-1); }
-#kin .ss-list > li { display: grid; gap: 4px 18px; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
-#kin .ss-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
-#kin .ss-here { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
-#kin .ss-s b { font-weight: 600; }
-@media (min-width: 768px) { #kin .kin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kin .kin-two { grid-column: 1 / -1; } #kin .ss-list > li { grid-template-columns: 11rem minmax(0, 1fr); } #kin .ss-here { grid-column: 1; grid-row: 2; } #kin .ss-s { grid-column: 2; grid-row: 1 / span 2; } }
+#fig-shared svg { max-width: 640px; margin-inline: auto; }
+#fig-shared .th { fill: none; stroke: var(--chart-series); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-shared .th.emph { stroke: var(--chart-emph); stroke-width: 2.6px; }
+#fig-shared .nd { fill: var(--chart-series); }
+#fig-shared .nd.emph { fill: var(--chart-emph); }
+#fig-shared .sh-list { margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+#fig-shared .sh-m { break-inside: avoid; padding-block: var(--space-3) var(--space-5); border-top: 1px solid var(--ink-1); }
+#fig-shared .sh-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-shared .sh-here { margin-top: 4px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-shared .sh-kin { display: grid; gap: var(--space-3); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+#fig-shared .sh-c { font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-shared .sh-c a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#fig-shared .sh-c a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#fig-shared .sh-r { font-weight: 400; color: var(--ink-2); }
+#fig-shared .sh-s { margin-top: 2px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+@media (min-width: 1024px) { #fig-shared .sh-list { columns: 2; column-gap: var(--space-7); } }
+@media (min-width: 768px) { #kin .kin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kin .kin-two { grid-column: 1 / -1; } }
 @media (min-width: 1200px) { #kin .kin-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } #kin .kin-two { grid-column: auto; } }
 #kin .pairs { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--ink-1); }
 #kin .pair { display: grid; gap: 6px 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
@@ -49,7 +58,8 @@
 #fig-split .sw-j { fill: var(--dye-quartz-white); }
 #fig-split .sw-c { fill: var(--dye-cobalt); }
 #fig-split .sw-t { fill: var(--dye-copper-turquoise); }
-#fig-split .sw-n { fill: var(--dye-nizamabad-black); }
+#fig-split .sw-n { fill: var(--dye-nizamabad-black); stroke: var(--dye-nizamabad-silver); stroke-width: 1.5; }
+#fig-split .sheen { fill: var(--dye-nizamabad-silver); fill-opacity: 0.32; }
 #fig-split .sw-s { fill: var(--dye-nizamabad-silver); }
 #fig-kilns svg { max-width: 600px; margin-inline: auto; }
 #fig-kilns .axis { stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -97,7 +107,7 @@
 <p class="chart-dek"><span class="s" data-src="3d543291">At Nizamabad, Handmade in India, as quoted in Ceramics Technical, attributes the black colour of the pottery to a clay slip and reduction firing.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 232" data-fit role="img" aria-labelledby="fig-split-st fig-split-sd"><title id="fig-split-st">A pot, its left half Jaipur’s and its right half Nizamabad’s</title><desc id="fig-split-sd">The left half is drawn in the white of the quartz body, with grains in it, a band painted in fired cobalt blue and copper turquoise, and a glaze line outside; its labels read glaze, painted oxides and quartz dough. The right half is drawn in the jet black of smoked clay, with a dashed clay slip just outside its outline and grooves on its shoulder filled with a silver inlay; its labels read clay slip, silver inlay, smoked black and mica clay. The shapes are a diagram, not a measured pot.</desc>
+<svg viewBox="0 0 328 232" data-fit role="img" aria-labelledby="fig-split-st fig-split-sd"><title id="fig-split-st">A pot, its left half Jaipur’s and its right half Nizamabad’s</title><desc id="fig-split-sd">The left half is drawn in the white of the quartz body, with grains in it, a band painted in fired cobalt blue and copper turquoise, and a glaze line outside; its labels read glaze, painted oxides and quartz dough. The right half is drawn in the jet black of smoked clay, with a light sheen down its lustrous side, a dashed clay slip just outside its outline and grooves on its shoulder filled with a silver inlay; its labels read clay slip, silver inlay, smoked black and mica clay. The shapes are a diagram, not a measured pot.</desc>
 <defs><clipPath id="fig-split-clip"><path d="M164 16H130C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206H164Z"/></clipPath></defs>
 <path class="half-j" d="M164 16H130C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206H164Z"/>
 <g clip-path="url(#fig-split-clip)">
@@ -107,6 +117,7 @@
 </g>
 <path class="glaze" d="M130 16C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206"/>
 <path class="half-n" d="M164 16H198C198 26 190 28 190 34C216 44 222 56 222 70C228 88 228 108 228 124C228 148 218 162 214 170C206 184 198 192 198 198V206H164Z"/>
+<path class="sheen" d="M206 64C214 88 216 122 212 156C210 166 207 172 203 177C209 150 210 112 203 70Z"/>
 <path class="slip" d="M202 16C202 25 194 29 194 33C220 43 226 56 226 70C232 88 232 108 232 124C232 149 222 164 218 172C210 186 202 193 202 198V206"/>
 <path class="groove" d="M176 62q8 10 16 0q8 10 16 0M184 76q8 10 16 0q8 -10 14 0"/>
 <g class="inlay"><circle cx="184" cy="66" r="1.3"/><circle cx="200" cy="66" r="1.3"/><circle cx="192" cy="80" r="1.3"/><circle cx="208" cy="80" r="1.3"/></g>
@@ -307,6 +318,97 @@
 </figure>
 </div>
 
+<div class="spread">
+<figure class="kv-fig wide" id="fig-shared" data-facts="7078e844 0cd379e5 bcd07913 fb2d41a3 5d3ee0aa f267f88d cec4de57 9b992dee bfcd20d4 4f7b779c 53436a40 2f9e0e27 2deab667 36975e4c a6c4914d 278fbf07 0fed20dd" aria-labelledby="fig-shared-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-shared-t">Seven of the pot’s materials, named on ten other crafts’ pages, five of them in Firozabad’s glass</h3>
+<p class="chart-dek">Each thread joins a material of Jaipur’s pot to another KalaVigyan page whose cited sentences name it. Beneath, each page’s sentence says what the material is or does there, cited as that page cites it.</p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 304" data-fit role="img" aria-labelledby="fig-shared-st fig-shared-sd"><title id="fig-shared-st">Threads from seven materials of Jaipur’s pot to ten other crafts’ pages</title><desc id="fig-shared-sd">Seven materials of Jaipur’s pot on the left, ten other crafts’ pages on the right, joined by 17 threads. Quartz and silica: Agates of Cambay, Nizamabad Black Pottery and Firozabad Glass. Glass: Nizamabad Black Pottery and Firozabad Glass. Cobalt: Firozabad Glass and Konark Stone Carving. Borax and boron: Firozabad Glass and Cane and Bamboo Craft. Lead: Firozabad Glass and Bidriware. Zinc: Nizamabad Black Pottery and Bidriware. Gum: Kutch Ajrakh, Sanganeri Hand Block Printing, Machilipatnam Kalamkari and Orissa Pattachitra. Firozabad Glass’s five threads are emphasised; Nizamabad has three, Bidriware two and every other page one.</desc>
+<path class="th" d="M102 40C153 40 153 40 204 40M102 40C153 40 153 68 204 68M102 82C153 82 153 68 204 68M102 250C153 250 153 68 204 68M102 124C153 124 153 124 204 124M102 166C153 166 153 152 204 152M102 208C153 208 153 180 204 180M102 250C153 250 153 180 204 180M102 292C153 292 153 208 204 208M102 292C153 292 153 236 204 236M102 292C153 292 153 264 204 264M102 292C153 292 153 292 204 292"/>
+<path class="th emph" d="M102 40C153 40 153 96 204 96M102 82C153 82 153 96 204 96M102 124C153 124 153 96 204 96M102 166C153 166 153 96 204 96M102 208C153 208 153 96 204 96"/>
+<g class="nd"><circle cx="102" cy="40" r="4"/><circle cx="102" cy="82" r="4"/><circle cx="102" cy="124" r="4"/><circle cx="102" cy="166" r="4"/><circle cx="102" cy="208" r="4"/><circle cx="102" cy="250" r="4"/><circle cx="102" cy="292" r="4"/><circle cx="204" cy="40" r="4"/><circle cx="204" cy="68" r="4"/><circle cx="204" cy="124" r="4"/><circle cx="204" cy="152" r="4"/><circle cx="204" cy="180" r="4"/><circle cx="204" cy="208" r="4"/><circle cx="204" cy="236" r="4"/><circle cx="204" cy="264" r="4"/><circle cx="204" cy="292" r="4"/></g>
+<circle class="nd emph" cx="204" cy="96" r="5"/>
+<text class="lab strong" x="96" y="16" text-anchor="end">Jaipur’s pot</text>
+<text class="lab strong" x="210" y="16">Another page</text>
+<text class="lab" x="96" y="44" text-anchor="end">Quartz, silica</text>
+<text class="lab" x="96" y="86" text-anchor="end">Glass</text>
+<text class="lab" x="96" y="128" text-anchor="end">Cobalt</text>
+<text class="lab" x="96" y="170" text-anchor="end">Borax, boron</text>
+<text class="lab" x="96" y="212" text-anchor="end">Lead</text>
+<text class="lab" x="96" y="254" text-anchor="end">Zinc</text>
+<text class="lab" x="96" y="296" text-anchor="end">Gum</text>
+<text class="lab" x="210" y="44">Cambay agates</text>
+<text class="lab" x="210" y="72">Nizamabad pottery</text>
+<text class="lab strong" x="210" y="100">Firozabad glass</text>
+<text class="lab" x="210" y="128">Konark carving</text>
+<text class="lab" x="210" y="156">Cane and bamboo</text>
+<text class="lab" x="210" y="184">Bidriware</text>
+<text class="lab" x="210" y="212">Kutch Ajrakh</text>
+<text class="lab" x="210" y="240">Sanganeri prints</text>
+<text class="lab" x="210" y="268">Kalamkari</text>
+<text class="lab" x="210" y="296">Pattachitra</text>
+</svg>
+<ol class="sh-list">
+<li class="sh-m"><h4 class="sh-h">Quartz and silica</h4><p class="sh-here">In Jaipur’s pot: the body, ground quartz, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Agates-Of-Cambay">Agates of Cambay</a> <span class="sh-r">· the stone itself</span></p><p class="sh-s"><span class="s" data-src="7078e844">The GI journal says agate is a microcrystalline quartz in the general category of chalcedony.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· sand for the glass</span></p><p class="sh-s"><span class="s" data-src="0cd379e5">In glassmaking, silica sand is about 96% silicon dioxide, and because silica melts at a very high temperature, soda ash and potash are added as fluxes.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a> <span class="sh-r">· a smoothing stone</span></p><p class="sh-s"><span class="s" data-src="bcd07913">Handmade in India, as quoted in Ceramics Technical, says Nizamabad’s thrown pots are dried and smoothed with ghont, a quartz river stone.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Glass</h4><p class="sh-here">In Jaipur’s pot: glass in the dough, <a class="kv-figref inline" href="#fig-dough-not-clay" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· the ware itself</span></p><p class="sh-s"><span class="s" data-src="5d3ee0aa">The GI journal gives Firozabad’s soda lime silica glass as 33% soda ash, 66% silica sand and 1% chemicals, produced at around 1450 °C.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a> <span class="sh-r">· in the inlay</span></p><p class="sh-s"><span class="s" data-src="fb2d41a3">In the account given to Ceramics Technical, Nizamabad’s inlay is a mixture of glass, zinc and mercury, filled by hand and rubbed in with the nail.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Cobalt</h4><p class="sh-here">In Jaipur’s pot: the outlines, fired blue, <a class="kv-figref inline" href="#fig-cobalt-blue" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· blue in the glass</span></p><p class="sh-s"><span class="s" data-src="f267f88d">TERI explains that in glassmaking, oxides of iron give a greenish-blue colour, selenium oxide gives red and cobalt gives blue.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Konark-Stone-Carving">Konark Stone Carving</a> <span class="sh-r">· in serpentine</span></p><p class="sh-s"><span class="s" data-src="cec4de57">The GI journal gives serpentine’s chemical formula as (Mg, Fe)<sub>3</sub>Si<sub>2</sub>O<sub>5</sub>(OH)<sub>4</sub> and says it is also often rich in other metal ores, including chromium, manganese, cobalt and nickel.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Borax and boron</h4><p class="sh-here">In Jaipur’s pot: borax in every glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· borosilicate glass</span></p><p class="sh-s"><span class="s" data-src="9b992dee">Firozabad’s borosilicate glass, the GI journal says, is 12% boron, 82% silica sand and 6% soda ash, produced at around 1600 °C.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Cane-Bamboo-Craft">Cane and Bamboo Craft</a> <span class="sh-r">· a preservative</span></p><p class="sh-s"><span class="s" data-src="bfcd20d4">Boron salts, usually boric acid mixed with borax, protect bamboo against borers, termites and fungi except soft rot fungi, and at high concentrations retard fire.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Lead</h4><p class="sh-here">In Jaipur’s pot: lead oxide in the glaze, and taken out, <a class="kv-figref inline" href="#fig-lead-out" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Firozabad-Glass">Firozabad Glass</a> <span class="sh-r">· lead glass</span></p><p class="sh-s"><span class="s" data-src="4f7b779c">Firozabad also makes lead or soft glass, with around 24% lead in the raw material, though most of its products are made of soda lime glass.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Bidriware">Bidriware</a> <span class="sh-r">· a pad under the silver</span></p><p class="sh-s"><span class="s" data-src="53436a40">In <i>zar buland</i> work, silver is laid over a lead pad so that the pattern stands up from the surface.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Zinc</h4><p class="sh-here">In Jaipur’s pot: zinc oxide in a glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Bidriware">Bidriware</a> <span class="sh-r">· the alloy</span></p><p class="sh-s"><span class="s" data-src="2deab667">Zinc predominates in bidri alloys, and some of them also hold lead, tin or iron.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a> <span class="sh-r">· in the inlay</span></p><p class="sh-s"><span class="s" data-src="2f9e0e27">In the account given to Ceramics Technical, the zinc settles in the thin openings and the etchings do not lose their shine with time.</span></p></li>
+</ul></li>
+<li class="sh-m"><h4 class="sh-h">Gum</h4><p class="sh-here">In Jaipur’s pot: katira, which binds the dough, <a class="kv-figref inline" href="#fig-dough-binders" data-fig-ref></a></p><ul class="sh-kin">
+<li><p class="sh-c"><a href="/crafts/Kutch-Ajrakh">Kutch Ajrakh</a> <span class="sh-r">· in the resist</span></p><p class="sh-s"><span class="s" data-src="36975e4c">Contemporary ajrakh uses a resist of lime, which is calcium hydroxide, and gum from the babul tree, <i>Acacia nilotica indica</i>.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a> <span class="sh-r">· a thickener</span></p><p class="sh-s"><span class="s" data-src="a6c4914d">Guar gum is a natural galactomannan hydrocolloid used as a printing thickener.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Machilipatnam-Kalamkari">Machilipatnam Kalamkari</a> <span class="sh-r">· in the red mordant</span></p><p class="sh-s"><span class="s" data-src="278fbf07"><i>Karam</i>, the red printing mordant, is babul gum solution mixed with an alum decoction, and its printed parts turn a firm red when boiled with madder and alizarin.</span></p></li>
+<li><p class="sh-c"><a href="/crafts/Orissa-Pattachitra">Orissa Pattachitra</a> <span class="sh-r">· the paint’s binder</span></p><p class="sh-s"><span class="s" data-src="0fed20dd">Gum is used in all the colours to make them sticky and permanent, and lacquering, applied after the painting is finished, is treated as a further binding medium.</span></p></li>
+</ul></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 17 threads</summary><div class="fig-scroll" role="region" aria-label="The threads, as a table" tabindex="0"><table><caption>Each material of Jaipur’s pot, the other crafts’ pages that name it, and what it is or does there</caption><thead><tr><th scope="col">Material</th><th scope="col">Page</th><th scope="col">What it is or does there</th></tr></thead><tbody>
+<tr><th scope="row">Quartz and silica</th><td>Agates of Cambay</td><td>Agate is a microcrystalline quartz</td></tr>
+<tr><th scope="row">Quartz and silica</th><td>Firozabad Glass</td><td>Silica sand, about 96% silicon dioxide</td></tr>
+<tr><th scope="row">Quartz and silica</th><td>Nizamabad Black Pottery</td><td>Ghont, a quartz river stone that smooths the pots</td></tr>
+<tr><th scope="row">Glass</th><td>Firozabad Glass</td><td>Soda lime silica glass: 33% soda ash, 66% silica sand, 1% chemicals, around 1450 °C</td></tr>
+<tr><th scope="row">Glass</th><td>Nizamabad Black Pottery</td><td>In the inlay, with zinc and mercury</td></tr>
+<tr><th scope="row">Cobalt</th><td>Firozabad Glass</td><td>Gives blue to glass</td></tr>
+<tr><th scope="row">Cobalt</th><td>Konark Stone Carving</td><td>Among the metal ores serpentine is often rich in</td></tr>
+<tr><th scope="row">Borax and boron</th><td>Firozabad Glass</td><td>Borosilicate glass: 12% boron, 82% silica sand, 6% soda ash, around 1600 °C</td></tr>
+<tr><th scope="row">Borax and boron</th><td>Cane and Bamboo Craft</td><td>Boric acid with borax, a preservative against borers, termites and fungi</td></tr>
+<tr><th scope="row">Lead</th><td>Firozabad Glass</td><td>Lead or soft glass, around 24% lead in the raw material</td></tr>
+<tr><th scope="row">Lead</th><td>Bidriware</td><td>A lead pad under the silver in zar buland work</td></tr>
+<tr><th scope="row">Zinc</th><td>Bidriware</td><td>The predominant metal of the alloys</td></tr>
+<tr><th scope="row">Zinc</th><td>Nizamabad Black Pottery</td><td>In the inlay, keeping the etchings’ shine</td></tr>
+<tr><th scope="row">Gum</th><td>Kutch Ajrakh</td><td>Babul gum with lime, a resist</td></tr>
+<tr><th scope="row">Gum</th><td>Sanganeri Hand Block Printing</td><td>Guar gum, a printing thickener</td></tr>
+<tr><th scope="row">Gum</th><td>Machilipatnam Kalamkari</td><td>Babul gum with alum, the red mordant karam</td></tr>
+<tr><th scope="row">Gum</th><td>Orissa Pattachitra</td><td>In all the colours, to make them sticky and permanent</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
 
 <div class="spread">
 <div class="wide kin-more">
@@ -316,17 +418,10 @@
 <li class="kin-card"><svg class="kin-sw" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="63" height="39"/><rect class="kin-qw" x="4" y="4" width="56" height="32"/><path class="kin-co" d="M10 28 C18 12 26 12 32 20 S46 28 54 12"/></svg><p class="kin-k">Shares the road, and the market</p><p class="kin-n"><a href="/crafts/Khurja-Pottery">Khurja Pottery</a></p><p class="kin-s"><span class="s" data-src="58828d4d">Bulandshahr’s district administration, describing its district in Uttar Pradesh, lists kitchenware work in Khurja and says Khurja is recognised for ceramic work.</span></p></li>
 <li class="kin-card kin-two"><p class="kin-k">Share the GI drive</p><p class="kin-n"><a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a> · <a href="/crafts/Pokaran-Pottery">Pokaran Pottery</a></p><p class="kin-s"><span class="s" data-src="058d7bce">Elets eGov credits RUDA’s efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer’s hand block prints and Pokaran pottery.</span></p></li>
 </ul>
-<p class="kin-key"><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-nb" x="2" y="2" width="18" height="8"/></svg>Nizamabad’s smoked black, with its silver inlay <svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-qw" x="2" y="2" width="18" height="8"/></svg>Jaipur’s white body with its cobalt, the ware Khurja is tied to</p>
-<h3 class="t-h3" id="kin-same">The same science, in Nizamabad’s monograph</h3>
-<p class="kin-d">Six things this page’s sentences name that Nizamabad Black Pottery’s cited sentences name too. Each gives Nizamabad’s sentence, and the figure here that draws Jaipur’s side.</p>
-<ol class="ss-list">
-<li><p class="ss-h">Quartz</p><p class="ss-here">Here: the body, ground quartz, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="bcd07913">Handmade in India, as quoted in Ceramics Technical, says Nizamabad’s thrown pots are dried and smoothed with ghont, a <b>quartz</b> river stone.</span></p></li>
-<li><p class="ss-h">Glass</p><p class="ss-here">Here: glass in the dough, <a class="kv-figref inline" href="#fig-dough-not-clay" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="fb2d41a3">In the account given to Ceramics Technical, Nizamabad’s inlay is a mixture of <b>glass</b>, zinc and mercury, filled by hand and rubbed in with the nail.</span></p></li>
-<li><p class="ss-h">Zinc</p><p class="ss-here">Here: zinc oxide in the glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="2f9e0e27">In the account given to Ceramics Technical, the <b>zinc</b> settles in the thin openings and the etchings do not lose their shine with time.</span></p></li>
-<li><p class="ss-h">An oxide made in the fire</p><p class="ss-here">Here: oxides that take their colour in the fire, <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="b88239b9">The GI journal says Nizamabad’s dried pottery, polished with vegetable matter, creates a black <b>oxide</b> when fired, which gives its glowing black surface.</span></p></li>
-<li><p class="ss-h">The bhatti</p><p class="ss-here">Here: the domed kiln, <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="abb5d206">Cow dung fuels Nizamabad’s firing, and in one account the oven, or <b>bhatti</b>, is fully covered with cow dung cakes.</span></p></li>
-<li><p class="ss-h">The surahi</p><p class="ss-here">Here: among the School of Art’s revived forms, beside <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="979c8fb3">The GI journal’s statement of uniqueness says <b>surahis</b>, a special kind of water pot, are among the well admired pots of Nizamabad.</span></p></li>
-</ol>
+<ul class="fig-legend kin-key">
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-nb kin-kl" x="1" y="1" width="20" height="10"/><path class="kin-ag" d="M4 6 Q8 3 11 6 T18 6"/></svg>Nizamabad’s smoked black, with its silver inlay</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-qw" x="1" y="1" width="20" height="10"/><path class="kin-co" d="M4 8 C7 3 10 3 11 6 S15 9 18 4"/></svg>Jaipur’s white body with its cobalt, the ware Khurja is tied to</li>
+</ul>
 </div>
 </div>
 
