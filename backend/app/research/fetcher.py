@@ -7,6 +7,7 @@ from pydantic import AwareDatetime, Field, model_validator
 from app.core.errors import FAILURE_KINDS, Refused
 
 from .base import ContractModel, HttpsUrl, PartialDate
+from .evidence import signed_url
 
 __all__ = [
     "FETCHER_FAILURE_STATUS",
@@ -105,6 +106,11 @@ class FetchedPage(ContractModel):
         if self.final_url != expected:
             raise ValueError("final_url is the last redirect, or the requested url when none")
         return self
+
+    @property
+    def source_url(self) -> str:
+        chain = (self.url, *self.redirects, self.final_url)
+        return next((hop for hop in reversed(chain) if not signed_url(hop)), self.url)
 
 
 class FetchRefusalBody(ContractModel):

@@ -26,6 +26,7 @@ already exists and now also holds the fact an item rests on from the moment it i
 | The duplicate and novelty gates a fact passes | [decision 0101](0101-knowledge-architecture-for-every-craft.md), and `knowledge-writes.md`, gates 3 and 4 |
 | A misread title and the night that re-titles it | [decision 0264](0264-a-source-s-title-is-never-a-file-s-path-or-name-markup-or-a-footnote-mark.md) |
 | The archive's record of an item | [decision 0266](0266-a-source-read-through-an-archive-is-graded-as-the-work-it-copies-not-by-the-archive-s-host.md) |
+| A signed address is keyed without its signing parameters, and a page reached through a signed redirect is stored at the address before it (amends item 4) | [decision 0271](0271-a-source-keeps-the-address-before-a-signed-redirect-and-every-signature-of-one-stored-file-is-one-work.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

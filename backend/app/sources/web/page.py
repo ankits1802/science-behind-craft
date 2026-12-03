@@ -69,15 +69,16 @@ class WebPageAdapter(HttpSourceAdapter):
 
 def page_item(adapter: str, url: str, page: FetchedPage) -> EvidenceItem:
     metadata = page.metadata
+    address = page.source_url
     return EvidenceItem(
         id=f"{adapter}:{url}",
         adapter=adapter,
         tier="T4",
-        url=page.final_url,
+        url=address,
         retrieved_at=page.fetched_at,
         licence=metadata.licence,
         publisher=metadata.site_name,
-        trust=web_trust(page.final_url),
+        trust=web_trust(address),
         external_ids={"sha256": page.sha256},
         **_described(page),
     )
@@ -91,7 +92,7 @@ def _described(page: FetchedPage) -> dict[str, Any]:
     metadata = page.metadata
     described: dict[str, Any] = {
         "source_type": PAGE_SOURCE_TYPES[page.content_type],
-        "title": metadata.title or page.final_url,
+        "title": metadata.title or page.source_url,
         "authors": metadata.authors,
         "published": metadata.published,
     }

@@ -38,6 +38,8 @@ __all__ = [
     "canonical_url",
     "personal_data_in",
     "shares_an_author",
+    "signed_url",
+    "unsigned_url",
     "untracked_url",
     "without_personal_data",
 ]
@@ -84,6 +86,10 @@ TRACKING_PARAMS = frozenset(
     }
 )
 SESSION_PATH_PARAM = re.compile(r";jsessionid=[^/?#;]*", re.IGNORECASE)
+SIGNING_MARKS = frozenset({"x-amz-signature", "x-amz-credential", "x-goog-signature", "key-pair-id"})
+SIGNED_PAIR = frozenset({"signature", "expires"})
+SIGNING_PREFIXES = ("x-amz-", "x-goog-")
+SIGNING_PARAMS = frozenset({"signature", "expires", "key-pair-id", "policy"})
 PERSONAL_DATA_PLACEHOLDERS = {
     "email address": "[email]",
     "spoken email address": "[email]",
@@ -102,9 +108,32 @@ def untracked_url(url: str) -> str:
     return urlunsplit((parts.scheme, parts.netloc, path, "&".join(kept), parts.fragment))
 
 
+def signed_url(url: str) -> bool:
+    query = urlsplit(url).query
+    names = {_param_name(pair) for pair in query.split("&")} if query else set()
+    return bool(names & SIGNING_MARKS) or names >= SIGNED_PAIR
+
+
+def unsigned_url(url: str) -> str:
+    if not signed_url(url):
+        return url
+    parts = urlsplit(url)
+    kept = [pair for pair in parts.query.split("&") if not _signing(pair)]
+    return urlunsplit((parts.scheme, parts.netloc, parts.path, "&".join(kept), parts.fragment))
+
+
+def _param_name(pair: str) -> str:
+    return unquote_plus(pair.partition("=")[0]).strip().casefold()
+
+
 def _tracking(pair: str) -> bool:
-    name = unquote_plus(pair.partition("=")[0]).strip().casefold()
+    name = _param_name(pair)
     return name in TRACKING_PARAMS or name.startswith(TRACKING_PREFIXES)
+
+
+def _signing(pair: str) -> bool:
+    name = _param_name(pair)
+    return name in SIGNING_PARAMS or name.startswith(SIGNING_PREFIXES)
 
 
 SourceUrl = Annotated[str, AfterValidator(https_url), AfterValidator(untracked_url)]
@@ -228,7 +257,7 @@ def _name_words(name: str) -> tuple[str, ...]:
 
 
 def canonical_url(url: str) -> str:
-    parts = urlsplit(untracked_url(url))
+    parts = urlsplit(unsigned_url(untracked_url(url)))
     host = (parts.hostname or "").lower()
     port = f":{parts.port}" if parts.port and parts.port != 443 else ""
     path = parts.path.rstrip("/") or "/"

@@ -257,8 +257,8 @@ async def _copy_document(
     opened = item.model_copy(
         update={
             "licence": location.licence,
-            "external_ids": {**item.external_ids, "open_access_url": page.final_url, "sha256": page.sha256},
+            "external_ids": {**item.external_ids, "open_access_url": page.source_url, "sha256": page.sha256},
         }
     )
-    copy = copy_read(opened, location.version, page.final_url)
+    copy = copy_read(opened, location.version, page.source_url)
     return build_document(copy, page.text, "FULL_TEXT", truncated=page.truncated)
