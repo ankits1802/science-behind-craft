@@ -1,0 +1,375 @@
+<section class="kv-ch" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
+<style>
+#fig-differ .fig-key { margin-bottom: var(--space-5); }
+#fig-differ .dr-board { display: grid; gap: var(--space-5); }
+@media (min-width: 1024px) { #fig-differ .dr-board { display: block; columns: 2; column-gap: var(--space-5); } #fig-differ .dr-board > .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } #fig-differ .dr-board.is-laid { display: grid; columns: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 4px; gap: 0 var(--space-5); align-items: start; } #fig-differ .dr-board.is-laid > .dr-card { margin-bottom: 0; grid-column: var(--dr-col, auto); grid-row: var(--dr-row, auto) / span var(--dr-span, 1); } }
+#fig-differ .dr-card { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-inline-start: 2px solid var(--madder); border-radius: var(--radius-card); background: var(--raised); }
+#fig-differ .dr-card[hidden] { display: none; }
+#fig-differ .dr-q { font: 500 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-differ .dr-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-differ .dr-ruler { display: block; width: 100%; max-width: 30rem; height: auto; margin-top: var(--space-4); }
+#fig-differ .dr-ruler + .dr-ruler { margin-top: var(--space-2); }
+#fig-differ .dr-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-differ .dr-bar { fill: var(--chart-series); }
+#fig-differ .dr-pt { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1.5; }
+#fig-differ .dr-hl { stroke: var(--chart-differ); stroke-width: 1.8; }
+#fig-differ .dr-span { opacity: 1; }
+#fig-differ .dr-ruler .lab.strong, #fig-differ .dr-ruler .lab { paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+#fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-differ .dr-read { min-width: 0; }
+#fig-differ .dr-read + .dr-read::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-v { font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-differ .dr-quote { margin: 4px 0 0; font: italic 400 var(--text-label)/1.5 var(--font-reading); color: var(--ink-2); overflow-wrap: anywhere; }
+#fig-differ .dr-quote p::before { content: "\201C"; }
+#fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-by { margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
+#fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-5); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend i { display: inline-block; width: 22px; height: 12px; margin-inline-end: 6px; vertical-align: middle; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
+#fig-differ .dr-legend i.bar { background: var(--chart-series); border: 0; height: 10px; }
+@media print { #fig-differ .fig-key { display: none; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board.is-laid { display: grid; grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: var(--space-5); } #fig-differ .dr-board.is-laid > .dr-card { grid-column: auto; grid-row: auto; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="differ-h">Where the sources differ, both readings stand side by side</h2>
+<p class="t-lede"><span class="s" data-src="81ae4418 a78353ef 7ae94119">The Jaipur Museum Handbook gave clay and felspar as the principal ingredients of the body, the V&amp;A records feldspar and starch for the School of Art’s pieces, and the GI application calls the pottery primarily a ceramic body made of quartz.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-differ.js" data-facts="a254ed53 2e6b307b bf3c2a14 db61a144 f4cf5943 58c49cfa 6dbbd10d d4d26f09 df932c23 e67ffd9c ce64b533 21261e46 9183dbc7 1a65cef5 1646a778 758222f6 f0159f9d 3cb324eb 3088930e 3c970169 79981bb5 abc40ab1 a103c01a 7582ae29 9f669c93 431c9719 4ff7a833 cc96c228 b63aaf9f cce1d3ad 63ee295b 058d7bce" aria-labelledby="fig-differ-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-differ-t">26 questions on which this page’s sources disagree, each with every reading in its source’s words</h3>
+<p class="chart-dek">Each card quotes every reading word for word, names where it stands in its source, and links to the figure that draws it. The page settles none of them.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>26</b></button><button type="button" aria-pressed="false" data-group="matter">Body and dough <b>3</b></button><button type="button" aria-pressed="false" data-group="colour">Colour and glaze <b>5</b></button><button type="button" aria-pressed="false" data-group="making">Making and fire <b>4</b></button><button type="button" aria-pressed="false" data-group="history">History and people <b>9</b></button><button type="button" aria-pressed="false" data-group="market">Market and health <b>4</b></button><button type="button" aria-pressed="false" data-group="land">Land and kin <b>1</b></button></div>
+<div class="dr-board" id="fig-differ-board">
+<article class="dr-card" data-group="matter" id="fig-differ-body" aria-labelledby="fig-differ-body-h">
+<h4 class="dr-q" id="fig-differ-body-h">What is the body made of?</h4>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Clay and felspar</p><blockquote class="dr-quote"><p>The clay and felspar, which are the principal ingredients in its manufacture…</p></blockquote><p class="dr-by">Jaipur Pottery; Notes on Jaipur Pottery, 1916, lines 2155-2156</p></li>
+<li class="dr-read"><p class="dr-v">Feldspar and starch</p><blockquote class="dr-quote"><p>As the pieces were made of a mixture of feldspar and starch they could not be thrown on a wheel but were either raised by hand or in a mould.</p></blockquote><p class="dr-by">Jar (IS.3-1964), line 13</p></li>
+<li class="dr-read"><p class="dr-v">Quartz</p><blockquote class="dr-quote"><p>Blue pottery of Jaipur and its surrounding villages is unique in that primarily it is a ceramic body made of quartz.</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 135-137</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-dough-recipes" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="matter" id="fig-differ-saaji" aria-labelledby="fig-differ-saaji-h">
+<h4 class="dr-q" id="fig-differ-saaji-h">What is <i>saaji</i>?</h4>
+<p class="dr-s"><span class="s" data-src="fd9035ea aa1baa13 9f63ca18 d17e84b4">The statement of case glosses <i>saaji</i> as soda bicarbonate, the head potter’s notes gloss <i>sajjt</i> as borax, D’Source calls <i>saaji</i> the edible salt used in making papads, and one workshop’s dough has rock salt.</span> <span class="s" data-src="d0a871ba">A review of arid-land plants says <i>Haloxylon recurvum</i>, <i>Salsola baryosma</i> and <i>Suaeda fruticosa</i> have been used to produce saji, a mixture of sodium and potassium bicarbonate used extensively in the local papad industry.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Soda bicarbonate</p><blockquote class="dr-quote"><p>Saaji (soda bicarbonate), Multan mitti (Fuller's earth), Kaatira gond (natural resin)</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, lines 157-158</p></li>
+<li class="dr-read"><p class="dr-v">Borax</p><blockquote class="dr-quote"><p>Sajjt (borax) fis ae er Katira (gum)</p></blockquote><p class="dr-by">Jaipur Pottery; Notes on Jaipur Pottery, 1916, lines 2207-2209</p></li>
+<li class="dr-read"><p class="dr-v">The salt of papads</p><blockquote class="dr-quote"><p>Saaji is an edible salt generally used in making papads. It is available in the form of small pieces and costs Rs.50 - Rs.60/Kg. It is also grounded and made into fine powder.</p></blockquote><p class="dr-by">Tools and Raw Materials, 2015, Raw Material, Saaji, paragraph 46</p></li>
+<li class="dr-read"><p class="dr-v">Rock salt</p><blockquote class="dr-quote"><p>The other ingredients are quartz, glass, rock salt, and gum.</p></blockquote><p class="dr-by">Clay Culture: Jaipur Blue Pottery, line 5</p></li>
+<li class="dr-read"><p class="dr-v">Sodium and potassium bicarbonate, from desert plants</p><blockquote class="dr-quote"><p>…have been used for producing 'saji', which is a mixture of sodium and potassium bicarbonate</p></blockquote><p class="dr-by">Diversity and Utilization of Halophytes of Hot Arid…, 2020, Utilization Potential, Industrial products, p. 71, lines 629-632</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="matter" id="fig-differ-katira" aria-labelledby="fig-differ-katira-h">
+<h4 class="dr-q" id="fig-differ-katira-h">Which plant gives <i>katira</i>?</h4>
+<p class="dr-s"><span class="s" data-src="afdbae4c 83ef07e2 bfef711b">The baseline study glosses <i>katira</i> as banyan tree gum, a review obtains gum katira from <i>Cochlospermum religiosum</i>, and a 2025 review in Polymers names the shrub <i>Astragalus gummifer</i> as the source of the gum known as tragacanth gum, gond katira or gum katira.</span> <span class="s" data-src="640c6ada">Gaatha lists both katira gond, bought in big pieces, and tragacanth gond, bought as grains from a grocer’s shop, among the raw materials of blue pottery.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Banyan</p><blockquote class="dr-quote"><p>katira (banyan tree gum), saji (rock salt), and multani (fuller's earth).</p></blockquote><p class="dr-by">Baseline study of selected craft clusters, AIACA, 2010, section 6.1, Preparing the Dough, lines 1718-1719</p></li>
+<li class="dr-read"><p class="dr-v"><i>Cochlospermum religiosum</i></p><blockquote class="dr-quote"><p>Gum katira is a natural plant exudate obtained from the stem bark of Cochlospermum religiosum [16,17].</p></blockquote><p class="dr-by">Recent Progress on Modified Gum Katira Polysaccharidesand…, 2022, Introduction, p. 1, lines 64-65</p></li>
+<li class="dr-read"><p class="dr-v"><i>Astragalus gummifer</i>, as tragacanth</p><blockquote class="dr-quote"><p>Astragalus gummifer (Labill.) [4], a thorny perennial shrub of the family Fabaceae, is the botanical source of the natural polymer known as &#39;Tragacanth Gum&#39;, &#39;Gond Katira&#39;, or &#39;Gum Katira&#39;.</p></blockquote><p class="dr-by">Plant-Based Polysaccharide Gums as Sustainable Bio…, 2025, Introduction, p. 1, lines 57-59</p></li>
+<li class="dr-read"><p class="dr-v">Two gums, bought apart</p><blockquote class="dr-quote"><p>Tragacanth Gond- It is can be obtained from a regular grocer's shop and costs about Rs.150 per kilogram.</p></blockquote><p class="dr-by">Blue Pottery - Craft Archive | Research on Indian…, 2018, Raw materials, paragraph 21</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-dough-binders" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="colour" id="fig-differ-gum" aria-labelledby="fig-differ-gum-h">
+<h4 class="dr-q" id="fig-differ-gum-h">Which gum binds the colours?</h4>
+<p class="dr-s"><span class="s" data-src="bf7d12a0 2cd7fcd0 37b8d58a">The CBSE manual mixes the colours with <i>katira</i>, the baseline study with the gum of babul trees, and two other sources simply with edible gum.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v"><i>Katira</i></p><blockquote class="dr-quote"><p>These colors are mixed with the edible gum (Katira) that act as binding agent and make the colors strong.</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VII, 2023, Colours, lines 646-648</p></li>
+<li class="dr-read"><p class="dr-v">Babul</p><blockquote class="dr-quote"><p>The powder is then mixed with water and gum of babul trees.</p></blockquote><p class="dr-by">Baseline study of selected craft clusters, AIACA, 2010, section 6.1, Preparation of the Colours, lines 1777-1778</p></li>
+<li class="dr-read"><p class="dr-v">Edible gum, unnamed</p><blockquote class="dr-quote"><p>These oxides are combined with edible gum and crushed on the stone before being applied with a brush.</p></blockquote><p class="dr-by">Jaipur Blue Pottery: The No Clay Pottery Mughals Popularised, 2023, line 11</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-pot-layers" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="colour" id="fig-differ-sindoor" aria-labelledby="fig-differ-sindoor-h">
+<h4 class="dr-q" id="fig-differ-sindoor-h">Is the glaze’s <i>sindoor</i> red lead or vermilion?</h4>
+<p class="dr-s"><span class="s" data-src="165ca232 a0c80965">The statement of case glosses its glaze’s <i>sindoor</i> as red lead, while the head potter’s notes and Impart make the glaze with <i>sindhur</i> or vermilion.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Red lead</p><blockquote class="dr-quote"><p>Glaze -,Sindoor (red lead), Suhaga (Borax powder), Crushed glass.</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, lines 158-159</p></li>
+<li class="dr-read"><p class="dr-v">Vermilion</p><blockquote class="dr-quote"><p>This glaze is prepared by melting borax, vermilion and glass at high temperatures.</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 10</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-sindoor" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="colour" id="fig-differ-copper" aria-labelledby="fig-differ-copper-h">
+<h4 class="dr-q" id="fig-differ-copper-h">What colour does copper give?</h4>
+<p class="dr-s"><span class="s" data-src="38f34785 a03bc847 3eed6f17">Ceramics Monthly gives copper for turquoise, The Federal copper oxide for light blue, and the CBSE manual copper oxide for green.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Turquoise</p><blockquote class="dr-quote"><p>copper to create turquoise; chromium to create green; cobalt to create dark blue and black; iron to create brown; cadmium to create yellow; and manganese to create purple.</p></blockquote><p class="dr-by">Clay Culture: Jaipur Blue Pottery, line 11</p></li>
+<li class="dr-read"><p class="dr-v">Light blue</p><blockquote class="dr-quote"><p>copper oxide creates light blue, chrome oxide results in green</p></blockquote><p class="dr-by">Blue Pottery Heritage: The Persian technique that India…, 2025, line 15</p></li>
+<li class="dr-read"><p class="dr-v">Green</p><blockquote class="dr-quote"><p>green derived from copper oxide and white</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, lines 171-172</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-copper-fan" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="colour" id="fig-differ-manganese" aria-labelledby="fig-differ-manganese-h">
+<h4 class="dr-q" id="fig-differ-manganese-h">Purple or dark brown, and from manganese or a stone?</h4>
+<p class="dr-s"><span class="s" data-src="38f34785 a03bc847">Ceramics Monthly lists manganese for purple, while the statement of case lists it for dark brown.</span> <span class="s" data-src="f0fe6eb9">Purple for the pottery was obtained from a stone called saind found in Bharatpur district of present-day Rajasthan.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Manganese, purple</p><blockquote class="dr-quote"><p>manganese to create purple.</p></blockquote><p class="dr-by">Clay Culture: Jaipur Blue Pottery, line 11</p></li>
+<li class="dr-read"><p class="dr-v">Manganese, dark brown</p><blockquote class="dr-quote"><p>Dark brown-Manganese.</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, line 162</p></li>
+<li class="dr-read"><p class="dr-v">Purple from <i>saind</i></p><blockquote class="dr-quote"><p>purple - obtained from a stone known as saind found in Bharatpur district</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 10</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-palette-elements" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="colour" id="fig-differ-jeypoorite" aria-labelledby="fig-differ-jeypoorite-h">
+<h4 class="dr-q" id="fig-differ-jeypoorite-h">Is jeypoorite an oxide of cobalt?</h4>
+<p class="dr-s"><span class="s" data-src="3f7ae37f ab87a774 bfa3d916">Impart calls jeypoorite and seypoorite forms of cobalt oxide, while Mallet records Major Ross defining jeypoorite as a sulph-antimonial arsenide of cobalt, a name implying the absence of oxygen, and Mallet writing that Nicol seems to have given the name syepoorite to a sulphuret of cobalt.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Forms of cobalt oxide</p><blockquote class="dr-quote"><p>…derived from jeypoorite and seypoorite, forms of cobalt oxides that were originally mined in the principality of Khetri (in present-day Rajasthan).</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 10</p></li>
+<li class="dr-read"><p class="dr-v">A sulph-antimonial arsenide</p><blockquote class="dr-quote"><p>he defines Jeypoorite as ‘a sulph-antimonial arsenide of cobalt,’ a name which certainly implies the absence of oxygen.</p></blockquote><p class="dr-by">F. R. Mallet, On Cobaltite and Danaite from the Khetri…, vol. XIV, p. 192</p></li>
+<li class="dr-read"><p class="dr-v">A sulphuret of cobalt</p><blockquote class="dr-quote"><p>this name may be given to a sulphuret of cobalt,</p></blockquote><p class="dr-by">F. R. Mallet, On Cobaltite and Danaite from the Khetri…, vol. XIV, p. 191</p></li>
+</ol>
+
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-chapati" aria-labelledby="fig-differ-chapati-h">
+<h4 class="dr-q" id="fig-differ-chapati-h">How thick is the <i>chapati</i>?</h4>
+<p class="dr-s"><span class="s" data-src="a254ed53 2e6b307b">Outlook Traveller and the CBSE manual roll the dough into a chapati 4 to 5 millimetres thick, and D’Source into a roti about 1 cm thick.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-differ-chapati-a-t"><title id="fig-differ-chapati-a-t">Outlook, CBSE: 4–5 mm; D’Source: about 10 mm</title><defs><pattern id="fig-differ-chapati-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="180.0" y="8" width="90.0" height="50" fill="url(#fig-differ-chapati-a-h)"/><text class="lab" x="8" y="26">Outlook, CBSE</text><rect class="dr-bar" x="180.0" y="17" width="15.0" height="10" rx="1"/><text class="lab strong" x="203.0" y="26">4–5 mm</text><text class="lab" x="8" y="50">D’Source</text><circle class="dr-pt" cx="270.0" cy="46" r="5"/><text class="lab strong" x="262.0" y="50" text-anchor="end">about 10 mm</text><line class="dr-axis" x1="120" y1="68" x2="300" y2="68"/><line class="dr-axis" x1="120.0" y1="68" x2="120.0" y2="72"/><text class="ax" x="120.0" y="85" text-anchor="middle">0</text><line class="dr-axis" x1="180.0" y1="68" x2="180.0" y2="72"/><text class="ax" x="180.0" y="85" text-anchor="middle">4</text><line class="dr-axis" x1="240.0" y1="68" x2="240.0" y2="72"/><text class="ax" x="240.0" y="85" text-anchor="middle">8</text><line class="dr-axis" x1="300.0" y1="68" x2="300.0" y2="72"/><text class="ax" x="300.0" y="85" text-anchor="middle">12 mm</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">4 to 5 mm</p><blockquote class="dr-quote"><p>a round shape like chapatti with an approximate thickness of 4-5 mm.</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, line 338</p></li>
+<li class="dr-read"><p class="dr-v">About 1 cm</p><blockquote class="dr-quote"><p>flattened to a round roti like shape of approximate 1cm thickness</p></blockquote><p class="dr-by">Blue Pottery - Jaipur, Rajasthan: Making Process, line 7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-moulds" aria-labelledby="fig-differ-moulds-h">
+<h4 class="dr-q" id="fig-differ-moulds-h">Plaster moulds, or baked clay?</h4>
+<p class="dr-s"><span class="s" data-src="ae7df742 b9849d54">D’Source makes the moulds of plaster of Paris, while the School of Art head potter’s notes describe moulds of clay, baked before use.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Plaster of Paris</p><blockquote class="dr-quote"><p>Molds are made from Plaster of Paris (POP).</p></blockquote><p class="dr-by">Blue Pottery - Jaipur, Rajasthan: Making Process, line 5</p></li>
+<li class="dr-read"><p class="dr-v">Clay, baked</p><blockquote class="dr-quote"><p>The moulds are made of clay and are baked before use. The soft contents of the mould are emptied on to a slab and dried in the sun.</p></blockquote><p class="dr-by">Jaipur Pottery; Notes on Jaipur Pottery, 1916, lines 2219-2220</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-steps" aria-labelledby="fig-differ-steps-h">
+<h4 class="dr-q" id="fig-differ-steps-h">Nine steps, eleven or twelve?</h4>
+<p class="dr-s"><span class="s" data-src="bf3c2a14 db61a144">The statement of case lists nine major steps and the CBSE manual twelve.</span> <span class="s" data-src="9f669c93">The GI application form says production involves basically eleven steps, but the list it gives names nine, from preparation of dough to firing.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 140" data-fit role="img" aria-labelledby="fig-differ-steps-a-t"><title id="fig-differ-steps-a-t">Statement of case: 9; GI form, as named: 9 named; GI form, as said: 11 said; CBSE manual: 12</title><defs><pattern id="fig-differ-steps-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="255.0" y="8" width="45.0" height="98" fill="url(#fig-differ-steps-a-h)"/><text class="lab" x="8" y="26">Statement of case</text><circle class="dr-pt" cx="255.0" cy="22" r="5"/><text class="lab strong" x="247.0" y="26" text-anchor="end">9</text><text class="lab" x="8" y="50">GI form, as named</text><circle class="dr-pt" cx="255.0" cy="46" r="5"/><text class="lab strong" x="247.0" y="50" text-anchor="end">9 named</text><text class="lab" x="8" y="74">GI form, as said</text><circle class="dr-pt" cx="285.0" cy="70" r="5"/><text class="lab strong" x="277.0" y="74" text-anchor="end">11 said</text><text class="lab" x="8" y="98">CBSE manual</text><circle class="dr-pt" cx="300.0" cy="94" r="5"/><text class="lab strong" x="292.0" y="98" text-anchor="end">12</text><line class="dr-axis" x1="120" y1="116" x2="300" y2="116"/><line class="dr-axis" x1="120.0" y1="116" x2="120.0" y2="120"/><text class="ax" x="120.0" y="133" text-anchor="middle">0</text><line class="dr-axis" x1="165.0" y1="116" x2="165.0" y2="120"/><text class="ax" x="165.0" y="133" text-anchor="middle">3</text><line class="dr-axis" x1="210.0" y1="116" x2="210.0" y2="120"/><text class="ax" x="210.0" y="133" text-anchor="middle">6</text><line class="dr-axis" x1="255.0" y1="116" x2="255.0" y2="120"/><text class="ax" x="255.0" y="133" text-anchor="middle">9</text><line class="dr-axis" x1="300.0" y1="116" x2="300.0" y2="120"/><text class="ax" x="300.0" y="133" text-anchor="middle">12</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Nine</p><blockquote class="dr-quote"><p>involves basically major nine steps. These are Preparation of dough, Glaze making, Bharan nikaalna (Fabrication of the wares), Pendi lagana (addition of the base)</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, lines 163-165</p></li>
+<li class="dr-read"><p class="dr-v">Eleven, naming nine</p><blockquote class="dr-quote"><p>basically eleven steps to name: Preparation of dough Glaze Making Bharan nikaalna (Fabrication of the wares) Pendi lagana (addition of the base)</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 123-127</p></li>
+<li class="dr-read"><p class="dr-v">Twelve</p><blockquote class="dr-quote"><p>The whole process can be divided into following main steps; 1. Making of the Dough 2. Making of the Molds 3. Casting of the Products 4. Scrubbing 5. Finishing 6. Attaching the Base 7. Smoothening 8. Designing 9. Colour Making 10. Painting 11. Glazing 12. Firing</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, lines 297-309</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-step-counts" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-firing" aria-labelledby="fig-differ-firing-h">
+<h4 class="dr-q" id="fig-differ-firing-h">How hot is the firing, and how long?</h4>
+<p class="dr-s"><span class="s" data-src="f4cf5943 58c49cfa 6dbbd10d">One family bakes its pieces at 750 to 850 °C for about five hours, the statement of case fires them at 800 to 850 °C for six hours, and Ceramics Monthly reports one workshop firing for 8 hours to 1000 °C.</span> <span class="s" data-src="d4d26f09 df932c23">D’Source gives the firing as 4 to 5 hours, and Hendley as about six hours.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 116" data-fit role="img" aria-labelledby="fig-differ-firing-a-t"><title id="fig-differ-firing-a-t">One family: 750–850; Statement of case: 800–850; One workshop: 1000</title><defs><pattern id="fig-differ-firing-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="145.7" y="8" width="128.6" height="74" fill="url(#fig-differ-firing-a-h)"/><text class="lab" x="8" y="26">One family</text><rect class="dr-bar" x="145.7" y="17" width="51.4" height="10" rx="1"/><text class="lab strong" x="205.1" y="26">750–850</text><text class="lab" x="8" y="50">Statement of case</text><rect class="dr-bar" x="171.4" y="41" width="25.7" height="10" rx="1"/><text class="lab strong" x="205.1" y="50">800–850</text><text class="lab" x="8" y="74">One workshop</text><circle class="dr-pt" cx="274.3" cy="70" r="5"/><text class="lab strong" x="266.3" y="74" text-anchor="end">1000</text><line class="dr-axis" x1="120" y1="92" x2="300" y2="92"/><line class="dr-axis" x1="120.0" y1="92" x2="120.0" y2="96"/><text class="ax" x="120.0" y="109" text-anchor="middle">700</text><line class="dr-axis" x1="171.4" y1="92" x2="171.4" y2="96"/><text class="ax" x="171.4" y="109" text-anchor="middle">800</text><line class="dr-axis" x1="222.9" y1="92" x2="222.9" y2="96"/><text class="ax" x="222.9" y="109" text-anchor="middle">900</text><line class="dr-axis" x1="274.3" y1="92" x2="274.3" y2="96"/><text class="ax" x="274.3" y="109" text-anchor="middle">1000 °C</text></svg><svg class="dr-ruler" viewBox="0 0 328 164" data-fit role="img" aria-labelledby="fig-differ-firing-b-t"><title id="fig-differ-firing-b-t">D’Source: 4–5 h; One family: about 5 h; Statement of case: 6 h; Hendley: about 6 h; One workshop: 8 h</title><defs><pattern id="fig-differ-firing-b-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="200.0" y="8" width="80.0" height="122" fill="url(#fig-differ-firing-b-h)"/><text class="lab" x="8" y="26">D’Source</text><rect class="dr-bar" x="200.0" y="17" width="20.0" height="10" rx="1"/><text class="lab strong" x="228.0" y="26">4–5 h</text><text class="lab" x="8" y="50">One family</text><circle class="dr-pt" cx="220.0" cy="46" r="5"/><text class="lab strong" x="228.0" y="50">about 5 h</text><text class="lab" x="8" y="74">Statement of case</text><circle class="dr-pt" cx="240.0" cy="70" r="5"/><text class="lab strong" x="248.0" y="74">6 h</text><text class="lab" x="8" y="98">Hendley</text><circle class="dr-pt" cx="240.0" cy="94" r="5"/><text class="lab strong" x="248.0" y="98">about 6 h</text><text class="lab" x="8" y="122">One workshop</text><circle class="dr-pt" cx="280.0" cy="118" r="5"/><text class="lab strong" x="272.0" y="122" text-anchor="end">8 h</text><line class="dr-axis" x1="120" y1="140" x2="300" y2="140"/><line class="dr-axis" x1="120.0" y1="140" x2="120.0" y2="144"/><text class="ax" x="120.0" y="157" text-anchor="middle">0</text><line class="dr-axis" x1="180.0" y1="140" x2="180.0" y2="144"/><text class="ax" x="180.0" y="157" text-anchor="middle">3</text><line class="dr-axis" x1="240.0" y1="140" x2="240.0" y2="144"/><text class="ax" x="240.0" y="157" text-anchor="middle">6</text><line class="dr-axis" x1="300.0" y1="140" x2="300.0" y2="144"/><text class="ax" x="300.0" y="157" text-anchor="middle">9 h</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">750 to 850 °C, about five hours</p><blockquote class="dr-quote"><p>…baked at 750 to 850 degrees Celsius.</p></blockquote><p class="dr-by">On a bullock cart to the world: How this Jaipur man set…, 2023, line 45</p></li>
+<li class="dr-read"><p class="dr-v">800 to 850 °C, six hours</p><blockquote class="dr-quote"><p>the object is baked in a kiln at 800-850° C for six hours.</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, paragraph 10</p></li>
+<li class="dr-read"><p class="dr-v">1000 °C, 8 hours</p><blockquote class="dr-quote"><p>It is fired in oxidation for 8 hours to 1832°F (1000°C).</p></blockquote><p class="dr-by">Clay Culture: Jaipur Blue Pottery, line 14</p></li>
+<li class="dr-read"><p class="dr-v">4 to 5 hours</p><blockquote class="dr-quote"><p>The firing takes place for 4-5 hours and the firing has to be controlled to be gradual because changes in temperature might cause cracks in products.…</p></blockquote><p class="dr-by">Blue Pottery - Jaipur, Rajasthan: Making Process, line 17</p></li>
+<li class="dr-read"><p class="dr-v">About six hours</p><blockquote class="dr-quote"><p>…a process which usually takes about six hours.</p></blockquote><p class="dr-by">Memorials of the Jeypore Exhibition 1883, by Thomas…, Chapter XIV, Pottery, scan page 75</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-firing-clock" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-arrival" aria-labelledby="fig-differ-arrival-h">
+<h4 class="dr-q" id="fig-differ-arrival-h">Which ruler brought the blue to Jaipur?</h4>
+<p class="dr-s"><span class="s" data-src="02e6c630 4e95a305 75a15eb0">The CBSE manual says the art developed only under Sawai Ram Singh I, the GI application says Man Singh I first brought blue and white to Jaipur, and Impart says Ram Singh II introduced it from Delhi and Khurja.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Sawai Ram Singh I</p><blockquote class="dr-quote"><p>…the art could be developed only in the times of Sawai Ram Singh I…</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, lines 133-137</p></li>
+<li class="dr-read"><p class="dr-v">Man Singh I</p><blockquote class="dr-quote"><p>Man Singh I was the first to bring the art of blue and white to Jaipur subsequent to his interactions with the Mughals and through his campaigns in Afghanistan.</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 100-102</p></li>
+<li class="dr-read"><p class="dr-v">Ram Singh II</p><blockquote class="dr-quote"><p>Introduced in Jaipur from Delhi and Khurja by the ruler of Jaipur, Ram Singh II</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 8</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-arrival" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-founder" aria-labelledby="fig-differ-founder-h">
+<h4 class="dr-q" id="fig-differ-founder-h">Who first made it in Jaipur?</h4>
+<p class="dr-s"><span class="s" data-src="ac36d1cd 092b24c1 933379b3 9e9a6286">The statement of case and the CBSE manual trace the craft to two brothers from Achnera near Agra, one family’s story to two forefathers who were potters from Iran or Iraq, Hendley to a first potter from Delhi, and the V&amp;A to a pupil of Bhola, chief artist of Delhi fritware.</span> <span class="s" data-src="bbc44919">A legend in the GI application tells that a potter named Churamani beat the Maharaja’s kite master with a kite string coated in glass dust from his pottery.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Two brothers of Achnera</p><blockquote class="dr-quote"><p>…two brothers from Achnera (near Agra.) who were to father the turquoise blue pottery of Jaipur.</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, lines 77-78</p></li>
+<li class="dr-read"><p class="dr-v">Potters from Iran or Iraq</p><blockquote class="dr-quote"><p>The Maharaja discovered that they were potters from Iran/Iraq and they ended up making pottery for the Maharaja to appease him after ruining his kite.…</p></blockquote><p class="dr-by">Clay Culture: Jaipur Blue Pottery, line 3</p></li>
+<li class="dr-read"><p class="dr-v">A potter from Delhi</p><blockquote class="dr-quote"><p>The first potter in Jeypore came from Delhi and introduced his art. His materials were rather better than those of his relations who remained at Delhi, hence his productions are more perfect and pleasing.</p></blockquote><p class="dr-by">Handbook to the Jeypore Museum, by Thomas Holbein…, Chapter VII, Pottery Room, Case No. 258, p. 76</p></li>
+<li class="dr-read"><p class="dr-v">A pupil of Bhola</p><blockquote class="dr-quote"><p>…after one of the pupils of Bhola, who was a chief artist of Delhi fritware, introduced the technique.</p></blockquote><p class="dr-by">Jar (IS.3-1964), line 5</p></li>
+<li class="dr-read"><p class="dr-v">Churamani</p><blockquote class="dr-quote"><p>Maharaja's kite master was defeated by a potter called Churamani, who had coated his kite string with glass dust of his blue green pottery.…</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 111-114</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-kite" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-school" aria-labelledby="fig-differ-school-h">
+<h4 class="dr-q" id="fig-differ-school-h">When did the School of Art open, and when did it close?</h4>
+<p class="dr-s"><span class="s" data-src="e67ffd9c ce64b533">The GI application, the statement of case and Impart say Maharaja Sawai Ram Singh II set up the school of art in 1866, while the Imperial Gazetteer gives it as opened in 1868.</span> <span class="s" data-src="21261e46 9183dbc7">The CBSE manual says the art school was closed down in 1954, and the GI application that the Government of India closed it in 1957.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-differ-school-a-t"><title id="fig-differ-school-a-t">GI, Impart: opened 1866; Gazetteer: opened 1868</title><defs><pattern id="fig-differ-school-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="160" y="8" width="50" height="50" fill="url(#fig-differ-school-a-h)"/><text class="lab" x="8" y="26">GI, Impart</text><circle class="dr-pt" cx="160" cy="22" r="5"/><text class="lab strong" x="168" y="26">opened 1866</text><text class="lab" x="8" y="50">Gazetteer</text><circle class="dr-pt" cx="210" cy="46" r="5"/><text class="lab strong" x="218" y="50">opened 1868</text><line class="dr-axis" x1="110" y1="68" x2="260" y2="68"/><line class="dr-axis" x1="110" y1="68" x2="110" y2="72"/><text class="ax" x="110" y="85" text-anchor="middle">1864</text><line class="dr-axis" x1="160" y1="68" x2="160" y2="72"/><text class="ax" x="160" y="85" text-anchor="middle">1866</text><line class="dr-axis" x1="210" y1="68" x2="210" y2="72"/><text class="ax" x="210" y="85" text-anchor="middle">1868</text><line class="dr-axis" x1="260" y1="68" x2="260" y2="72"/><text class="ax" x="260" y="85" text-anchor="middle">1870</text></svg><svg class="dr-ruler" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-differ-school-b-t"><title id="fig-differ-school-b-t">CBSE manual: closed 1954; GI application: closed 1957</title><defs><pattern id="fig-differ-school-b-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="170" y="8" width="45" height="50" fill="url(#fig-differ-school-b-h)"/><text class="lab" x="8" y="26">CBSE manual</text><circle class="dr-pt" cx="170" cy="22" r="5"/><text class="lab strong" x="178" y="26">closed 1954</text><text class="lab" x="8" y="50">GI application</text><circle class="dr-pt" cx="215" cy="46" r="5"/><text class="lab strong" x="223" y="50">closed 1957</text><line class="dr-axis" x1="110" y1="68" x2="260" y2="68"/><line class="dr-axis" x1="110" y1="68" x2="110" y2="72"/><text class="ax" x="110" y="85" text-anchor="middle">1950</text><line class="dr-axis" x1="170" y1="68" x2="170" y2="72"/><text class="ax" x="170" y="85" text-anchor="middle">1954</text><line class="dr-axis" x1="215" y1="68" x2="215" y2="72"/><text class="ax" x="215" y="85" text-anchor="middle">1957</text><line class="dr-axis" x1="260" y1="68" x2="260" y2="72"/><text class="ax" x="260" y="85" text-anchor="middle">1960</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Opened 1866</p><blockquote class="dr-quote"><p>…the Jaipur School of Art, founded in 1866.</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 8</p></li>
+<li class="dr-read"><p class="dr-v">Opened 1868</p><blockquote class="dr-quote"><p>The School of Art, opened in 1868, has done much useful work ; drawing, painting, sculpture, wood-carving, pottery, and working in gold and brass are taught, and the daily average attendance in 1904 was 81.…</p></blockquote><p class="dr-by">Imperial Gazetteer of India, new edition, vol. XIII, 1908, p. 401</p></li>
+<li class="dr-read"><p class="dr-v">Closed 1954</p><blockquote class="dr-quote"><p>In 1954 the art school was closed down.</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, lines 158-161</p></li>
+<li class="dr-read"><p class="dr-v">Closed 1957</p><blockquote class="dr-quote"><p>In 1957, when the School that had started in 1866 was suddenly closed by the Government of India, it took a Maharani- Gayatri Devi of Jaipur- to inject a third dose of life…</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 118-121</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-register" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-post" aria-labelledby="fig-differ-post-h">
+<h4 class="dr-q" id="fig-differ-post-h">Which school did Shekhawat head, and from when?</h4>
+<p class="dr-s"><span class="s" data-src="1a65cef5 1646a778 758222f6">Impart describes Kirpal Singh Shekhawat as principal of the Jaipur School of Art, the Deccan Herald says he was persuaded in 1960 to head a craft-revival school sponsored by Rajmata Gayatri Devi, and the CBSE manual makes him the first director of the Sawai Ram Singh Shilp Kala Mandir, set up in 1963.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-differ-post-a-t"><title id="fig-differ-post-a-t">Deccan Herald: 1960; CBSE manual: 1963</title><defs><pattern id="fig-differ-post-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="165.0" y="8" width="67.5" height="50" fill="url(#fig-differ-post-a-h)"/><text class="lab" x="8" y="26">Deccan Herald</text><circle class="dr-pt" cx="165.0" cy="22" r="5"/><text class="lab strong" x="173.0" y="26">1960</text><text class="lab" x="8" y="50">CBSE manual</text><circle class="dr-pt" cx="232.5" cy="46" r="5"/><text class="lab strong" x="240.5" y="50">1963</text><line class="dr-axis" x1="120" y1="68" x2="300" y2="68"/><line class="dr-axis" x1="120.0" y1="68" x2="120.0" y2="72"/><text class="ax" x="120.0" y="85" text-anchor="middle">1958</text><line class="dr-axis" x1="165.0" y1="68" x2="165.0" y2="72"/><text class="ax" x="165.0" y="85" text-anchor="middle">1960</text><line class="dr-axis" x1="210.0" y1="68" x2="210.0" y2="72"/><text class="ax" x="210.0" y="85" text-anchor="middle">1962</text><line class="dr-axis" x1="255.0" y1="68" x2="255.0" y2="72"/><text class="ax" x="255.0" y="85" text-anchor="middle">1964</text><line class="dr-axis" x1="300.0" y1="68" x2="300.0" y2="72"/><text class="ax" x="300.0" y="85" text-anchor="middle">1966</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Principal of the School of Art</p><blockquote class="dr-quote"><p>Kirpal Singh Shekhawat, principal of the Jaipur School of Art, referred to artefacts in the Albert Hall Museum, Jaipur, as well as the decorative tiles that clad cenotaphs around Jaipur, to re-establish the region's blue glaze pottery tradition.…</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 8</p></li>
+<li class="dr-read"><p class="dr-v">Head of a revival school, 1960</p><blockquote class="dr-quote"><p>In 1960, he was persuaded to head a school, sponsored by Rajmata Gayatri Devi, to revive dying crafts.</p></blockquote><p class="dr-by">Colour me bright &amp; blue, 2016, paragraph 13</p></li>
+<li class="dr-read"><p class="dr-v">First director, Shilp Kala Mandir, 1963</p><blockquote class="dr-quote"><p>The school established in 1963 was named Sawai Ram Singh Shilp Kala Mandir and Shri Kripal Singh Shekhawat,a renowned artist of Rajasthan was made the first director of the school…</p></blockquote><p class="dr-by">Blue Pottery, CBSE skill manual, Grade VIII, lines 165-168</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-shekhawat" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-decade" aria-labelledby="fig-differ-decade-h">
+<h4 class="dr-q" id="fig-differ-decade-h">Did Shekhawat’s revival begin in the 1950s or the 1960s?</h4>
+<p class="dr-s"><span class="s" data-src="e7894867 3dc25347">In the 1950s and after, Kamaladevi Chattopadhyay assigned Kripal Singh Shekhawat to research and develop the technique, while the statement of case says the craft received its boost in the 1960s, when he entered the field.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The 1950s and after</p><blockquote class="dr-quote"><p>During the post-Independence era of the 1950s and beyond, the pottery tradition was again revived, with success this time, by two women.</p></blockquote><p class="dr-by">Contributions of Women in the Development of Jaipur Blue…, line 5</p></li>
+<li class="dr-read"><p class="dr-v">The 1960s</p><blockquote class="dr-quote"><p>The craft received a much needed boost in the 1960's as intemationally renowned artist Kripal Singh Shekhawat…</p></blockquote><p class="dr-by">Statement of Case for Blue Pottery of Jaipur in Rajasthan, 2015, lines 95-97</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-revivals" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-firm" aria-labelledby="fig-differ-firm-h">
+<h4 class="dr-q" id="fig-differ-firm-h">When did Ramnarayan Prajapati begin?</h4>
+<p class="dr-s"><span class="s" data-src="2b9e623f 39cbd33e">The Federal says Ramnarayan Prajapati founded his firm on 20 August 1980, while Urvashi Dev Rawal says Ramnarayan Prajapati began making blue pottery in the mid-1980s.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">20 August 1980</p><blockquote class="dr-quote"><p>On August 20, 1980, he founded Ramnarayan Blue Art Potteries as a modest bootstrap venture.…</p></blockquote><p class="dr-by">Blue Pottery Heritage: The Persian technique that India…, 2025, paragraph 11</p></li>
+<li class="dr-read"><p class="dr-v">The mid-1980s</p><blockquote class="dr-quote"><p>When Ramnarayan Prajapati began making Blue Pottery artefacts in the mid-1980s, he had to carry the items on a bullock cart and bus from Kot Jewar to Jaipur, a distance of about 40 km.…</p></blockquote><p class="dr-by">On a bullock cart to the world: How this Jaipur man set…, 2023, paragraph 1</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-teachers" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="market" id="fig-differ-gi" aria-labelledby="fig-differ-gi-h">
+<h4 class="dr-q" id="fig-differ-gi-h">Did the GI come in 2006 or 2008?</h4>
+<p class="dr-s"><span class="s" data-src="f0159f9d 3cb324eb 3088930e">Urvashi Dev Rawal and NABARD date the GI tag to 2006, and Impart to 2008.</span> <span class="s" data-src="3c970169 79981bb5">The registry’s record gives the filing of application 66 as 14 August 2006 and its certificate as 10 July 2008.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 140" data-fit role="img" aria-labelledby="fig-differ-gi-a-t"><title id="fig-differ-gi-a-t">Rawal, NABARD: 2006; Impart: 2008; Registry: filed: 14 Aug 2006; Registry: certificate: 10 Jul 2008</title><defs><pattern id="fig-differ-gi-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="165.0" y="8" width="113.4" height="98" fill="url(#fig-differ-gi-a-h)"/><text class="lab" x="8" y="26">Rawal, NABARD</text><circle class="dr-pt" cx="165.0" cy="22" r="5"/><text class="lab strong" x="173.0" y="26">2006</text><text class="lab" x="8" y="50">Impart</text><circle class="dr-pt" cx="255.0" cy="46" r="5"/><text class="lab strong" x="247.0" y="50" text-anchor="end">2008</text><text class="lab" x="8" y="74">Registry: filed</text><circle class="dr-pt" cx="192.9" cy="70" r="5"/><text class="lab strong" x="200.9" y="74">14 Aug 2006</text><text class="lab" x="8" y="98">Registry: certificate</text><circle class="dr-pt" cx="278.4" cy="94" r="5"/><text class="lab strong" x="270.4" y="98" text-anchor="end">10 Jul 2008</text><line class="dr-axis" x1="120" y1="116" x2="300" y2="116"/><line class="dr-axis" x1="120.0" y1="116" x2="120.0" y2="120"/><text class="ax" x="120.0" y="133" text-anchor="middle">2005</text><line class="dr-axis" x1="165.0" y1="116" x2="165.0" y2="120"/><text class="ax" x="165.0" y="133" text-anchor="middle">2006</text><line class="dr-axis" x1="210.0" y1="116" x2="210.0" y2="120"/><text class="ax" x="210.0" y="133" text-anchor="middle">2007</text><line class="dr-axis" x1="255.0" y1="116" x2="255.0" y2="120"/><text class="ax" x="255.0" y="133" text-anchor="middle">2008</text><line class="dr-axis" x1="300.0" y1="116" x2="300.0" y2="120"/><text class="ax" x="300.0" y="133" text-anchor="middle">2009</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2006</p><blockquote class="dr-quote"><p>it was registered under GI in 2006 with support from NABARD. The organisation also took the initiative to register artisans/producers of this community as authorized users.…</p></blockquote><p class="dr-by">Blue Pottery of Jaipur, line 6</p></li>
+<li class="dr-read"><p class="dr-v">2008</p><blockquote class="dr-quote"><p>Jaipur's blue glaze pottery received a Geographical Indication (GI) tag in 2008, and while the industry remains protected in Jaipur, several other workshops producing similar wares have cropped up in regions such as Chinhat near Lucknow in present-day Uttar Pradesh.…</p></blockquote><p class="dr-by">Blue Glaze Pottery, 2023, line 11</p></li>
+</ol>
+
+</article>
+<article class="dr-card" data-group="market" id="fig-differ-losses" aria-labelledby="fig-differ-losses-h">
+<h4 class="dr-q" id="fig-differ-losses-h">How many pieces are lost in the kiln?</h4>
+<p class="dr-s"><span class="s" data-src="abc40ab1 a103c01a 7582ae29">One artisan family says only half its pieces remain fit for sale after firing, and that for bigger pieces the ratio can go up to 70:30, while The Federal gives a damage ratio of 30-40%.</span></p>
+<svg class="dr-ruler" viewBox="0 0 328 92" data-fit role="img" aria-labelledby="fig-differ-losses-a-t"><title id="fig-differ-losses-a-t">One family: half lost; The Federal: 30–40%</title><defs><pattern id="fig-differ-losses-a-h" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="dr-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><rect class="dr-span" x="174.0" y="8" width="36.0" height="50" fill="url(#fig-differ-losses-a-h)"/><text class="lab" x="8" y="26">One family</text><circle class="dr-pt" cx="210.0" cy="22" r="5"/><text class="lab strong" x="218.0" y="26">half lost</text><text class="lab" x="8" y="50">The Federal</text><rect class="dr-bar" x="174.0" y="41" width="18.0" height="10" rx="1"/><text class="lab strong" x="200.0" y="50">30–40%</text><line class="dr-axis" x1="120" y1="68" x2="300" y2="68"/><line class="dr-axis" x1="120.0" y1="68" x2="120.0" y2="72"/><text class="ax" x="120.0" y="85" text-anchor="middle">0</text><line class="dr-axis" x1="165.0" y1="68" x2="165.0" y2="72"/><text class="ax" x="165.0" y="85" text-anchor="middle">25</text><line class="dr-axis" x1="210.0" y1="68" x2="210.0" y2="72"/><text class="ax" x="210.0" y="85" text-anchor="middle">50</text><line class="dr-axis" x1="255.0" y1="68" x2="255.0" y2="72"/><text class="ax" x="255.0" y="85" text-anchor="middle">75</text><line class="dr-axis" x1="300.0" y1="68" x2="300.0" y2="72"/><text class="ax" x="300.0" y="85" text-anchor="middle">100%</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Half</p><blockquote class="dr-quote"><p>The manufacturing ratio is 50:50, meaning that only half of the items remain fit for sale after being baked in the furnace.</p></blockquote><p class="dr-by">On a bullock cart to the world: How this Jaipur man set…, 2023, line 47</p></li>
+<li class="dr-read"><p class="dr-v">Up to 70:30, bigger pieces</p><blockquote class="dr-quote"><p>For bigger pieces, the ratio can go up to 70:30.</p></blockquote><p class="dr-by">On a bullock cart to the world: How this Jaipur man set…, 2023, paragraph 47</p></li>
+<li class="dr-read"><p class="dr-v">30 to 40%</p><blockquote class="dr-quote"><p>…a high damage ratio of 30-40%.</p></blockquote><p class="dr-by">Blue Pottery Heritage: The Persian technique that India…, 2025, line 18</p></li>
+</ol>
+
+</article>
+<article class="dr-card" data-group="market" id="fig-differ-safety" aria-labelledby="fig-differ-safety-h">
+<h4 class="dr-q" id="fig-differ-safety-h">Sound for daily use, or not for hot food?</h4>
+<p class="dr-s"><span class="s" data-src="2bf03c92 81db30f6 e7d0bd48">The GI application finds the pottery impervious and hygienic for daily use, CGCRI reported water leakage from its high porosity, and the Rough Guide to India, quoted by The Federal, warns against using it for hot food.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Impervious, hygienic</p><blockquote class="dr-quote"><p>Since it does not crack much and is impervious, it is found very suitable and hygienic for daily use.</p></blockquote><p class="dr-by">Form GI-1: application for registration of the…, lines 146-147</p></li>
+<li class="dr-read"><p class="dr-v">Leaking water</p><blockquote class="dr-quote"><p>…water leakage due to higher porosity, fragileness due to lower strength, glaze blackening etc.…</p></blockquote><p class="dr-by">CGCRI gives new life to Jaipur blue pottery - a success…, 2003, line 4</p></li>
+<li class="dr-read"><p class="dr-v">Not for hot food</p><blockquote class="dr-quote"><p>…should be used for hot food, as the glazes are unstable and potentially toxic.</p></blockquote><p class="dr-by">Blue Pottery Heritage: The Persian technique that India…, 2025, line 20</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-lead-out" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="land" id="fig-differ-nizamabad" aria-labelledby="fig-differ-nizamabad-h">
+<h4 class="dr-q" id="fig-differ-nizamabad-h">Nizamabad: hours or days in the kiln?</h4>
+<p class="dr-s"><span class="s" data-src="d01365f2 52e66306">For Nizamabad’s black pottery, Ceramics Technical gives a baking of 750 °C for six to eight hours, while Outlook Traveller describes a firing of about 15 days in the kiln, the aawan.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Six to eight hours</p><blockquote class="dr-quote"><p>It is baked at 750[degrees]C for six to eight hours time.</p></blockquote><p class="dr-by">Etched Black Pottery from Azamgarh, Nizamabad, India:…, 2014, Process of making, line 14</p></li>
+<li class="dr-read"><p class="dr-v">About 15 days</p><blockquote class="dr-quote"><p>…baking the clay pieces for about 15 days in the furnace or kiln or, aawan, as it is locally called, produces about 300 pieces.…</p></blockquote><p class="dr-by">All About The GI-Tagged Nizamabad Black Pottery, 2023, line 7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-kilns" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-delhi-ware" aria-labelledby="fig-differ-delhi-ware-h">
+<h4 class="dr-q" id="fig-differ-delhi-ware-h">Is Jaipur’s ware better than Delhi’s?</h4>
+<p class="dr-s"><span class="s" data-src="431c9719 4ff7a833">The Journal of Indian Art judged Jaipur ware practically the same as Delhi pottery but in some respects an improvement upon it, while Hendley’s Jeypore Museum handbook judged Delhi’s ware the same as Jeypore’s but somewhat more vitreous and less white.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Jaipur’s, in some respects</p><blockquote class="dr-quote"><p>It has already been stated that the Jaipur ware is practically the same as that of Delhi; but it is, in some respects, an improvement upon it.</p></blockquote><p class="dr-by">Jaipur Pottery; Notes on Jaipur Pottery, 1916, lines 2175-2176</p></li>
+<li class="dr-read"><p class="dr-v">Delhi’s more vitreous, less white</p><blockquote class="dr-quote"><p>white semi-translucent pottery with a strong glaze, which is decorated in white and blue. The ware is the same as that made in Jeypore, but is somewhat more vitreous, and less white.</p></blockquote><p class="dr-by">Handbook to the Jeypore Museum, by Thomas…, Chapter VII, Pottery Room, Case No. 258, p. 76</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-delhi" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-revival" aria-labelledby="fig-differ-revival-h">
+<h4 class="dr-q" id="fig-differ-revival-h">What did the School’s revival follow?</h4>
+<p class="dr-s"><span class="s" data-src="cc96c228 b63aaf9f">Hendley’s Memorials say the School’s glazed pottery was an art introduced from Delhi, while the India Ceramics Art Foundation says the 1866 revival took its inspiration from the old blue-and-white quartz fritted tilework on Amber Fort.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">An art from Delhi</p><blockquote class="dr-quote"><p>Glazed pottery, approaching the ancient Egyptian ware, has been manufactured for some years past in the school. The art was introduced from Delhi, and is likely to become a permanent industry at Jeypore, as good materials, within easy reach, are available for making it.</p></blockquote><p class="dr-by">Memorials of the Jeypore Exhibition 1883, by…, Chapter XIV, Pottery, scan page 75</p></li>
+<li class="dr-read"><p class="dr-v">Amber Fort’s tilework</p><blockquote class="dr-quote"><p>The inspiration was the old blue-and-white quartz fritted tilework on Amber Fort, similar to that of Multan, Golconda, Rampur and Delhi.</p></blockquote><p class="dr-by">Lt. Kripal Singh Shekhawat, 1997, paragraph 1</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-road" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-schooling" aria-labelledby="fig-differ-schooling-h">
+<h4 class="dr-q" id="fig-differ-schooling-h">How schooled are the artisans?</h4>
+<p class="dr-s"><span class="s" data-src="cce1d3ad 63ee295b">A 2010 baseline study found most blue pottery artisans uneducated or with a low level of education, while a 2024 survey of 200 found 5.0% illiterate, 30.0% with secondary schooling and 16.0% with an undergraduate degree.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Most with little schooling, 2010</p><blockquote class="dr-quote"><p>Artisans engaged in the Blue Art Pottery clusters are in a disadvantaged position socially. Most of are either uneducated or possess low educational level and have a limited access to basic services.</p></blockquote><p class="dr-by">Baseline study of selected craft clusters, AIACA, 2010, section 6.3, Safety Recommendations, p. 42, lines 2095-2097</p></li>
+<li class="dr-read"><p class="dr-v">5.0% illiterate, 2024</p><blockquote class="dr-quote"><p>Educational attainment analysis showeds that secondary school education was most common at 30.0% (60 artisans), closely followed by higher secondary at 26.5% (53 artisans), while illiteracy remained low at 5.0% (10 artisans), indicating some basic access to schooling.</p></blockquote><p class="dr-by">An Analytical Study of the Problems and…, 2026, Results, Demographic characteristics, p. 3536, lines 178-180</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-two-hundred" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="market" id="fig-differ-gi-who" aria-labelledby="fig-differ-gi-who-h">
+<h4 class="dr-q" id="fig-differ-gi-who-h">Who procured the GI?</h4>
+<p class="dr-s"><span class="s" data-src="3c970169 058d7bce">The registry’s record has the Development Commissioner (Handicrafts) filing the application, while Elets eGov credits RUDA’s efforts with procuring the registration.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The Development Commissioner (Handicrafts)</p><blockquote class="dr-quote"><p>| Application Number | 66 | | Geographical Indications | Blue Pottery of Jaipur | | Status | Registered | | Applicant Name | Development Commissioner (Handicrafts) |</p></blockquote><p class="dr-by">Application Details: Blue Pottery of Jaipur,…, lines 2-5</p></li>
+<li class="dr-read"><p class="dr-v">RUDA</p><blockquote class="dr-quote"><p>With RUDA's efforts, GI registration has been procured for Kota Doria Handloom Fabric, Blue Pottery of Jaipur a,Hand Block Printed Textiles of Sanganer and Pokaran pottery.</p></blockquote><p class="dr-by">RUDA: Promoting Rajasthan Artisans Globally, 2019, paragraph 40</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-gi-rights" data-fig-ref></a></p>
+</article>
+</div>
+<p class="dr-legend"><span><i aria-hidden="true"></i>the span between readings that differ</span><span><i class="bar" aria-hidden="true"></i>a reading, or the range it gives</span></p>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 26 disagreements</summary><div class="fig-scroll" role="region" aria-label="The disagreements, as a table" tabindex="0"><table><caption>Where the sources differ</caption><thead><tr><th scope="col">Question</th><th scope="col">The readings</th><th scope="col">Part of the page</th></tr></thead><tbody>
+<tr><th scope="row">What is the body made of?</th><td>Clay and felspar; Feldspar and starch; Quartz</td><td>Body and dough</td></tr>
+<tr><th scope="row">What is <i>saaji</i>?</th><td>Soda bicarbonate; Borax; The salt of papads; Rock salt; Sodium and potassium bicarbonate, from desert plants</td><td>Body and dough</td></tr>
+<tr><th scope="row">Which plant gives <i>katira</i>?</th><td>Banyan; <i>Cochlospermum religiosum</i>; <i>Astragalus</i>, as tragacanth; Two gums, bought apart</td><td>Body and dough</td></tr>
+<tr><th scope="row">Which gum binds the colours?</th><td><i>Katira</i>; Babul; Edible gum, unnamed</td><td>Colour and glaze</td></tr>
+<tr><th scope="row">Is the glaze’s <i>sindoor</i> red lead or vermilion?</th><td>Red lead; Vermilion</td><td>Colour and glaze</td></tr>
+<tr><th scope="row">What colour does copper give?</th><td>Turquoise; Light blue; Green</td><td>Colour and glaze</td></tr>
+<tr><th scope="row">Purple or dark brown, and from manganese or a stone?</th><td>Manganese, purple; Manganese, dark brown; Purple from <i>saind</i></td><td>Colour and glaze</td></tr>
+<tr><th scope="row">Is jeypoorite an oxide of cobalt?</th><td>Forms of cobalt oxide; A sulph-antimonial arsenide; A sulphuret of cobalt</td><td>Colour and glaze</td></tr>
+<tr><th scope="row">How thick is the <i>chapati</i>?</th><td>4 to 5 mm; About 1 cm</td><td>Making and fire</td></tr>
+<tr><th scope="row">Plaster moulds, or baked clay?</th><td>Plaster of Paris; Clay, baked</td><td>Making and fire</td></tr>
+<tr><th scope="row">Nine steps, eleven or twelve?</th><td>Nine; Eleven, naming nine; Twelve</td><td>Making and fire</td></tr>
+<tr><th scope="row">How hot is the firing, and how long?</th><td>750 to 850 °C, about five hours; 800 to 850 °C, six hours; 1000 °C, 8 hours; 4 to 5 hours; About six hours</td><td>Making and fire</td></tr>
+<tr><th scope="row">Which ruler brought the blue to Jaipur?</th><td>Sawai Ram Singh I; Man Singh I; Ram Singh II</td><td>History and people</td></tr>
+<tr><th scope="row">Who first made it in Jaipur?</th><td>Two brothers of Achnera; Potters from Iran or Iraq; A potter from Delhi; A pupil of Bhola; Churamani</td><td>History and people</td></tr>
+<tr><th scope="row">When did the School of Art open, and when did it close?</th><td>Opened 1866; Opened 1868; Closed 1954; Closed 1957</td><td>History and people</td></tr>
+<tr><th scope="row">Which school did Shekhawat head, and from when?</th><td>Principal of the School of Art; Head of a revival school, 1960; First director, Shilp Kala Mandir, 1963</td><td>History and people</td></tr>
+<tr><th scope="row">Did Shekhawat’s revival begin in the 1950s or the 1960s?</th><td>The 1950s and after; The 1960s</td><td>History and people</td></tr>
+<tr><th scope="row">When did Ramnarayan Prajapati begin?</th><td>20 August 1980; The mid-1980s</td><td>History and people</td></tr>
+<tr><th scope="row">Did the GI come in 2006 or 2008?</th><td>2006; 2008</td><td>Market and health</td></tr>
+<tr><th scope="row">How many pieces are lost in the kiln?</th><td>Half; Up to 70:30, bigger pieces; 30 to 40%</td><td>Market and health</td></tr>
+<tr><th scope="row">Sound for daily use, or not for hot food?</th><td>Impervious, hygienic; Leaking water; Not for hot food</td><td>Market and health</td></tr>
+<tr><th scope="row">Nizamabad: hours or days in the kiln?</th><td>Six to eight hours; About 15 days</td><td>Land and kin</td></tr>
+<tr><th scope="row">Is Jaipur’s ware better than Delhi’s?</th><td>Jaipur’s, in some respects; Delhi’s more vitreous, less white</td><td>History and people</td></tr>
+<tr><th scope="row">What did the School’s revival follow?</th><td>An art from Delhi; Amber Fort’s tilework</td><td>History and people</td></tr>
+<tr><th scope="row">How schooled are the artisans?</th><td>Most with little schooling, 2010; 5.0% illiterate, 2024</td><td>History and people</td></tr>
+<tr><th scope="row">Who procured the GI?</th><td>The Development Commissioner (Handicrafts); RUDA</td><td>Market and health</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+</div>
+</section>

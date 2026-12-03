@@ -1,0 +1,268 @@
+<section class="kv-ch" id="reading" data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
+<style>
+#reading .rd-block { margin-top: var(--space-2); }
+#reading .htr { padding: var(--space-5) var(--space-4); background: var(--sunk); border-top: 1px solid var(--ink-1); }
+#reading .htr .rd-d { margin-top: var(--space-1); }
+#reading .htr-demo { margin-top: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+#reading .htr-k { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 2px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); }
+#reading .htr-grades { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+#reading .htr-grades li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: var(--space-2); align-items: baseline; }
+#reading .htr-grades .rel { position: relative; top: 1px; }
+#reading .htr-grades b { font: 600 var(--text-label)/1 var(--font-ui); }
+#reading .htr-more { margin-top: var(--space-4); font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+#reading .htr-more a { color: var(--indigo); text-underline-offset: 3px; }
+#reading .rd-h { font: 400 var(--text-h3)/var(--lh-h3) var(--font-headline); color: var(--ink-1); }
+#reading .rd-d { margin-top: var(--space-2); max-width: 60ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#reading .st { border-top: 1px solid var(--ink-1); }
+#reading .st > summary { display: grid; gap: 2px; padding: var(--space-4) 0; cursor: pointer; list-style: none; }
+#reading .st > summary::-webkit-details-marker { display: none; }
+#reading .st > summary .rd-h::after { content: ""; display: inline-block; width: 0.45em; height: 0.45em; margin-inline-start: 0.6em; border-inline-end: 2px solid var(--indigo); border-block-end: 2px solid var(--indigo); transform: translateY(-0.2em) rotate(45deg); }
+#reading .st[open] > summary .rd-h::after { transform: translateY(0.05em) rotate(-135deg); }
+#reading .st-list { display: grid; gap: var(--space-3); margin: 0 0 var(--space-4); padding-inline-start: 1.4em; font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#reading .st-list li::marker { font: 600 var(--text-label)/1 var(--font-ui); color: var(--ink-3); }
+#reading .st-go { font: 500 var(--text-label)/1.4 var(--font-ui); white-space: nowrap; }
+#reading .asknext { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+#reading .asknext a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-height: 44px; padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); color: var(--ink-1); text-decoration: none; }
+#reading .asknext .aq { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+#reading .asknext .ago { display: inline-flex; align-items: center; gap: 6px; color: var(--indigo); font: 500 var(--text-label)/1 var(--font-ui); }
+#reading .asknext .ago svg { width: 14px; height: 14px; }
+#reading .asknext a:hover .aq { color: var(--indigo-hover); }
+#fig-quiz .qz-list { display: grid; gap: var(--space-4); margin: 0; padding: 0; list-style: none; counter-reset: none; }
+@media (min-width: 1024px) { #fig-quiz .qz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+#fig-quiz .qz { min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#fig-quiz .qz-n { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: lining-nums; }
+#fig-quiz .qz-q { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-blank { display: inline-block; width: 4.5em; height: 1em; margin-inline: 2px; vertical-align: -0.15em; border-bottom: 2px solid var(--ink-1); }
+#fig-quiz .qz-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-3); }
+#fig-quiz .qz-opts button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--chip-h); padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--ground); color: var(--ink-1); font: 500 var(--text-label)/1 var(--font-ui); cursor: pointer; }
+@media (pointer: coarse) { #fig-quiz .qz-opts button { min-height: var(--chip-h-touch); } }
+#fig-quiz .qz-opts button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-quiz .qz-mark:empty { display: none; }
+#fig-quiz .qz-mark { font: 400 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); }
+#fig-quiz .qz-ans { margin-top: var(--space-3); }
+#fig-quiz .qz-ans > summary { display: inline-flex; align-items: center; min-height: 2rem; cursor: pointer; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+#fig-quiz .qz-ans[open] > summary { color: var(--ink-2); text-decoration: none; }
+#fig-quiz .qz-ans p { margin-top: var(--space-2); padding-inline-start: 12px; border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-score { margin-top: var(--space-4); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+@media print { #fig-quiz .qz-ans > summary { display: none; } #fig-quiz .qz-ans::details-content { content-visibility: visible; display: block; } }
+#fig-words .fig-key { margin-bottom: var(--space-4); }
+#fig-words .gl { display: grid; gap: 0 var(--space-6); margin: 0; }
+@media (min-width: 768px) { #fig-words .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-words .gl-e { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-words .gl-e[hidden] { display: none; }
+#fig-words dt { font: 400 1.0625rem/1.35 var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-words dt i { font-style: italic; }
+#fig-words dd { margin: 0; min-width: 0; }
+#fig-words .gl-g { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-words .gl-d { font: 500 var(--text-label)/1.4 var(--font-ui); }
+#fig-words .gl-by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+@media print { #fig-words .fig-key { display: none; } #fig-words .gl-e[hidden] { display: grid; } #reading .st > summary .rd-h::after { content: none; } #reading .st::details-content { content-visibility: visible; display: block; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="reading-h">Read it again simply, test yourself, and look a word up</h2>
+<p class="t-lede"><span class="s" data-src="7ae94119 6fc032c9">Jaipur’s blue pottery is based on ground quartz, and the absence of clay is what sets it apart.</span> <span class="s" data-src="8b41b564 a7d96aab">Its designs are painted in metal oxides that firing turns into bright colours, and one firing both bakes and glazes it.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<div class="htr" role="group" aria-labelledby="reading-how-h">
+<h3 class="rd-h" id="reading-how-h">How to read this page</h3>
+<p class="rd-d">Every numeral opens a source. Try it on this sentence:</p>
+<p class="htr-demo"><span class="s" data-src="a994d92a">A solid turquoise ground is made by painting the surface not covered with designs with a mixture of copper oxide and gum.</span></p>
+<ol class="htr-keys">
+<li><span class="htr-k" aria-hidden="true">a</span><span>The numerals after a sentence name its sources, numbered as they first appear on the page and the same in every chapter.</span></li>
+<li><span class="htr-k" aria-hidden="true">b</span><span>Press one, and it opens each source’s own words, quoted exactly.</span></li>
+<li><span class="htr-k" aria-hidden="true">c</span><span>Under the quote is where it sits in the source: a page, a line or a section.</span></li>
+<li><span class="htr-k" aria-hidden="true">d</span><div><p>Then its grade, which says what kind of evidence it is. The page classes each work by what it is:</p>
+<ul class="htr-grades">
+<li><span class="rel A" aria-hidden="true"></span><span><b>A</b>, a peer-reviewed journal article or conference paper, a statute or regulation, or a standard;</span></li>
+<li><span class="rel B" aria-hidden="true"></span><span><b>B</b>, a government or intergovernmental record, a university, research-institute or design-school publication, a museum record, a scholarly book or historical primary, or a reference work by a named publisher;</span></li>
+<li><span class="rel C" aria-hidden="true"></span><span><b>C</b>, the general web, Wikipedia and news among it;</span></li>
+<li><span class="rel D" aria-hidden="true"></span><span><b>D</b>, unknown.</span></li>
+</ul></div></li>
+</ol>
+<p class="htr-more">From 1200 px wide the margin beside each passage lists its sources by number. <a href="#sources">Every source, numbered once</a> lists them all, and <a href="#kv-cite">Cite this monograph</a> gives the page’s own citation, as text or BibTeX.</p>
+</div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<details class="st" open>
+<summary><span class="rd-h">The student version</span><span class="rd-d">For a reader of 14 to 17: nine short sentences, each cited as the page’s are, each leading to the chapter that tells it in full.</span></summary>
+<ol class="st-list">
+<li><span class="s" data-src="d17e84b4">In one family workshop the dough is 40 parts quartz and 7 parts glass to 1 part each of gum, rock salt and fuller’s earth.</span> <a class="inline st-go" href="#dough">The dough</a></li>
+<li><span class="s" data-src="20f22ef7">The dough lacks plasticity, so large pieces cannot be pressed on the potter’s wheel; many are made in plaster moulds instead.</span> <a class="inline st-go" href="#dough">The dough</a></li>
+<li><span class="s" data-src="cabbbe10">The mould is packed with dry ash so that the dough takes its exact shape.</span> <a class="inline st-go" href="#making">How it is made</a></li>
+<li><span class="s" data-src="84a05e0e">A vase is made in four parts, a neck and a base turned on the wheel and two halves from moulds, which are joined and smoothed.</span> <a class="inline st-go" href="#making">How it is made</a></li>
+<li><span class="s" data-src="3fe08915">Painters draw the outlines in cobalt oxide with brushes they make from the tails of ground squirrels.</span> <a class="inline st-go" href="#making">How it is made</a></li>
+<li><span class="s" data-src="ab3382a7">In the fire, cobalt oxide becomes deep blue and chromium turns green.</span> <a class="inline st-go" href="#colour">Colour and glaze</a></li>
+<li><span class="s" data-src="c1a4d501">The kiln cools for about three days, because quick changes of temperature crack the ware.</span> <a class="inline st-go" href="#fire">The fire</a></li>
+<li><span class="s" data-src="2854d270">A 2003 CGCRI paper reports taking the lead out of blue pottery and making its body five times stronger.</span> <a class="inline st-go" href="#colour">Colour and glaze</a></li>
+<li><span class="s" data-src="af6642e7 7f4bb5fb">Blue pottery is normally made in household units, where children start with simple work like filling in paint.</span> <a class="inline st-go" href="#people">People and voices</a></li>
+</ol>
+</details>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-quiz" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-quiz.js" data-facts="d17e84b4 20f22ef7 cabbbe10 84a05e0e ab3382a7 a7d96aab a3012896 2854d270 5d47f104 a1bae6b3 ce64b533" aria-labelledby="fig-quiz-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-quiz-t">Check yourself: 11 blanks, each a word from a sentence this page cites</h3>
+<p class="chart-dek">Choose the word that fills each blank. The answer opens beneath it as the cited sentence, with the figure that draws it.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="qz-list">
+<li class="qz" id="fig-quiz-q1">
+<p class="qz-n">Question 1 of 11</p>
+<p class="qz-q">At one Jaipur family workshop the dough is roughly 1 part each of gum, rock salt and <span class="qz-blank"><span class="vh">blank</span></span> to 7 parts glass and 40 parts quartz.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 1"><button type="button" aria-pressed="false"><span class="qz-o">red clay</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">fuller’s earth</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">lime</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="d17e84b4">At one Jaipur family workshop the dough is roughly 1 part each of gum, rock salt and fuller’s earth to 7 parts glass and 40 parts quartz.</span> <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q2">
+<p class="qz-n">Question 2 of 11</p>
+<p class="qz-q">Because the dough lacks plasticity, it cannot be hard-pressed on the <span class="qz-blank"><span class="vh">blank</span></span> to make large products, so many objects are made in plaster moulds.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 2"><button type="button" aria-pressed="false" data-ok><span class="qz-o">wheel</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">slab</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">anvil</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="20f22ef7">Because the dough lacks plasticity, it cannot be hard-pressed on the wheel to make large products, so many objects are made in plaster moulds.</span> <a class="kv-figref inline" href="#fig-not-thrown" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q3">
+<p class="qz-n">Question 3 of 11</p>
+<p class="qz-q">The dough-lined mould is packed with dry <span class="qz-blank"><span class="vh">blank</span></span>, or raakh, so that the dough takes the exact shape of the mould.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 3"><button type="button" aria-pressed="false"><span class="qz-o">sand</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">sawdust</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">ash</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="cabbbe10">The dough-lined mould is packed with dry ash, or raakh, so that the dough takes the exact shape of the mould.</span> <a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q4">
+<p class="qz-n">Question 4 of 11</p>
+<p class="qz-q">A vase is made in <span class="qz-blank"><span class="vh">blank</span></span> parts, a wheel-turned neck, two moulded hemispheres and a wheel-turned base, which are joined and smoothed over.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 4"><button type="button" aria-pressed="false"><span class="qz-o">three</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">six</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">four</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="84a05e0e">A vase is made in four parts, a wheel-turned neck, two moulded hemispheres and a wheel-turned base, which are joined and smoothed over.</span> <a class="kv-figref inline" href="#fig-vase-parts" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q5">
+<p class="qz-n">Question 5 of 11</p>
+<p class="qz-q">On firing, the oxide of cobalt becomes deep blue, chromium turns green, cadmium gives bright yellow and iron oxide becomes <span class="qz-blank"><span class="vh">blank</span></span>.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 5"><button type="button" aria-pressed="false"><span class="qz-o">purple</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">black</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">red-brown</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="ab3382a7">On firing, the oxide of cobalt becomes deep blue, chromium turns green, cadmium gives bright yellow and iron oxide becomes red-brown.</span> <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q6">
+<p class="qz-n">Question 6 of 11</p>
+<p class="qz-q">Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs <span class="qz-blank"><span class="vh">blank</span></span> firings.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 6"><button type="button" aria-pressed="false" data-ok><span class="qz-o">two</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">three</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">four</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="a7d96aab">Blue pottery needs only one firing for both baking and glazing, unlike clay pottery, which needs two firings.</span> <a class="kv-figref inline" href="#fig-one-firing" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q7">
+<p class="qz-n">Question 7 of 11</p>
+<p class="qz-q">The statement of case says <span class="qz-blank"><span class="vh">blank</span></span> per cent of the quartz is left after firing, and this maintains the form of the vessel.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 7"><button type="button" aria-pressed="false"><span class="qz-o">20</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">80</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">50</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="a3012896">The statement of case says 80 per cent of the quartz is left after firing, and this maintains the form of the vessel.</span> <a class="kv-figref inline" href="#fig-grains-held" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q8">
+<p class="qz-n">Question 8 of 11</p>
+<p class="qz-q">A 2003 CGCRI paper reports that its intervention eliminated lead, a toxic material and proven health hazard, from blue pottery and made the body <span class="qz-blank"><span class="vh">blank</span></span> times stronger.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 8"><button type="button" aria-pressed="false"><span class="qz-o">ten</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">two</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">five</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="2854d270">A 2003 CGCRI paper reports that its intervention eliminated lead, a toxic material and proven health hazard, from blue pottery and made the body five times stronger.</span> <a class="kv-figref inline" href="#fig-lead-out" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q9">
+<p class="qz-n">Question 9 of 11</p>
+<p class="qz-q">Ramnarayan Prajapati says Kot Jewar once had 11 units producing blue pottery but now has just <span class="qz-blank"><span class="vh">blank</span></span>, as many people sold their land and closed their businesses when land prices boomed.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 9"><button type="button" aria-pressed="false" data-ok><span class="qz-o">three</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">eight</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">one</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="5d47f104">Ramnarayan Prajapati says Kot Jewar once had 11 units producing blue pottery but now has just three, as many people sold their land and closed their businesses when land prices boomed.</span> <a class="kv-figref inline" href="#fig-voices" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q10">
+<p class="qz-n">Question 10 of 11</p>
+<p class="qz-q">Among 200 blue pottery artisans surveyed in 2024, <span class="qz-blank"><span class="vh">blank</span></span> had learnt the craft through family tradition.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 10"><button type="button" aria-pressed="false"><span class="qz-o">15.0%</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">72.5%</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">2.5%</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="a1bae6b3">Among 200 blue pottery artisans surveyed in 2024, 72.5% had learnt the craft through family tradition, 15.0% through exhibitions, 10.0% from other sources and 2.5% from social media.</span> <a class="kv-figref inline" href="#fig-two-hundred" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q11">
+<p class="qz-n">Question 11 of 11</p>
+<p class="qz-q">The Imperial Gazetteer of India gives the Jaipur School of Art as opened in <span class="qz-blank"><span class="vh">blank</span></span>.</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 11"><button type="button" aria-pressed="false"><span class="qz-o">1866</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1883</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">1868</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><span class="s" data-src="ce64b533">The Imperial Gazetteer of India gives the Jaipur School of Art as opened in 1868, teaching drawing, painting, sculpture, wood-carving, pottery and gold and brass work, with a daily average attendance of 81 in 1904.</span> <a class="kv-figref inline" href="#fig-arrival" data-fig-ref></a></p></details>
+</li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 11 answers</summary><div class="fig-scroll" role="region" aria-label="The answers, as a table" tabindex="0"><table><caption>The answers</caption><thead><tr><th scope="col">Question</th><th scope="col">Answer</th><th scope="col">Drawn in</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>fuller’s earth</td><td><a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></td></tr>
+<tr><th scope="row">2</th><td>wheel</td><td><a class="kv-figref inline" href="#fig-not-thrown" data-fig-ref></a></td></tr>
+<tr><th scope="row">3</th><td>ash</td><td><a class="kv-figref inline" href="#fig-mould-ash" data-fig-ref></a></td></tr>
+<tr><th scope="row">4</th><td>four</td><td><a class="kv-figref inline" href="#fig-vase-parts" data-fig-ref></a></td></tr>
+<tr><th scope="row">5</th><td>red-brown</td><td><a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a></td></tr>
+<tr><th scope="row">6</th><td>two</td><td><a class="kv-figref inline" href="#fig-one-firing" data-fig-ref></a></td></tr>
+<tr><th scope="row">7</th><td>80</td><td><a class="kv-figref inline" href="#fig-grains-held" data-fig-ref></a></td></tr>
+<tr><th scope="row">8</th><td>five</td><td><a class="kv-figref inline" href="#fig-lead-out" data-fig-ref></a></td></tr>
+<tr><th scope="row">9</th><td>three</td><td><a class="kv-figref inline" href="#fig-voices" data-fig-ref></a></td></tr>
+<tr><th scope="row">10</th><td>72.5%</td><td><a class="kv-figref inline" href="#fig-two-hundred" data-fig-ref></a></td></tr>
+<tr><th scope="row">11</th><td>1868</td><td><a class="kv-figref inline" href="#fig-arrival" data-fig-ref></a></td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-words" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-words.js" data-facts="3170e2fc f876284e 10288a1d 45442d48 fd9035ea aa1baa13 941b0fef 556a8591 58762231 ded33f4d 489d9a6b 165ca232 a0c80965" aria-labelledby="fig-words-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-words-t">Words of the workshop: 17 terms, each glossed as its source glosses it</h3>
+<p class="chart-dek">The terms are spelt as each source spells them; where two sources gloss a word differently, both glosses are given and the card in <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a> quotes them.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show one kind of word"><button type="button" aria-pressed="true" data-kind="all">All <b>17</b></button><button type="button" aria-pressed="false" data-kind="mat">Materials <b>9</b></button><button type="button" aria-pressed="false" data-kind="tool">Tools <b>5</b></button><button type="button" aria-pressed="false" data-kind="thing">Things and patterns <b>3</b></button></div>
+<dl class="gl">
+<div class="gl-e" data-kind="tool"><dt><i>bhatti</i></dt><dd><span class="gl-g">the kiln</span><span class="gl-by">The Federal</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>chaak</i></dt><dd><span class="gl-g">the potter’s wheel</span><span class="gl-by">The Federal</span></dd></div>
+<div class="gl-e" data-kind="thing"><dt><i>chini-khana</i></dt><dd><span class="gl-g">where the Mughals housed their collections of Chinese and Persian pottery</span><span class="gl-by">Impart</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt>frit</dt><dd><span class="gl-g">the glaze mixture heated, put into cold water till it splits into splinters, and ground</span><span class="gl-by">D’Source</span></dd></div>
+<div class="gl-e" data-kind="thing"><dt><i>jaali</i></dt><dd><span class="gl-g">a tessellating motif, among the traditional ones</span><span class="gl-by">GI application</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>kaanch</i>, <i>kach</i></dt><dd><span class="gl-g">glass</span><span class="gl-by">statement of case; head potter’s notes</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>katira gond</i>, <i>katira</i></dt><dd><span class="gl-g">an edible gum that acts as an adhesive</span> <a class="inline gl-d" href="#fig-differ-katira">Its plant differs by source</a><span class="gl-by">D’Source; CBSE manual</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>koochi</i></dt><dd><span class="gl-g">a small broom of husk, to brush off the dust left by sanding</span><span class="gl-by">D’Source; Gaatha</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>maida</i></dt><dd><span class="gl-g">refined white wheat flour, used to coat the products and as an adhesive</span><span class="gl-by">D’Source; CBSE manual; Gaatha</span></dd></div>
+<div class="gl-e" data-kind="thing"><dt><i>martaban</i></dt><dd><span class="gl-g">a pickle jar, named after the Burmese fort through which such jars were imported</span><span class="gl-by">V&amp;A</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>multani mitti</i>, <i>Multani matt</i></dt><dd><span class="gl-g">fuller’s earth</span><span class="gl-by">statement of case; head potter’s notes</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>patti</i></dt><dd><span class="gl-g">an iron blade</span><span class="gl-by">The Federal</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>raakh</i></dt><dd><span class="gl-g">burnt wood dust: the dry ash packed into the mould</span><span class="gl-by">D’Source; CBSE manual</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>regmaal</i></dt><dd><span class="gl-g">sandpaper</span><span class="gl-by">The Federal</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>saaji</i>, <i>sajjt</i></dt><dd><span class="gl-g">soda bicarbonate, or borax</span> <a class="inline gl-d" href="#fig-differ-saaji">Sources differ</a><span class="gl-by">statement of case; head potter’s notes</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>sindoor</i>, <i>sindhur</i></dt><dd><span class="gl-g">red lead, or vermilion</span> <a class="inline gl-d" href="#fig-differ-sindoor">Sources differ</a><span class="gl-by">statement of case; head potter’s notes</span></dd></div>
+<div class="gl-e" data-kind="mat"><dt><i>suhaga</i></dt><dd><span class="gl-g">borax powder</span><span class="gl-by">statement of case</span></dd></div>
+</dl>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<h3 class="rd-h">Ask next</h3>
+<p class="rd-d">Six questions the sources leave open. Each starts a new answer on KalaVigyan, drawn from cited sources as this page is.</p>
+<ul class="asknext">
+<li><a href="/ask?q=How+does+the+glass+in+the+dough+bond+the+quartz+grains+when+blue+pottery+is+fired%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">How does the glass in the dough bond the quartz grains when blue pottery is fired?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Why+do+blue+pottery+pieces+turn+black+where+they+touch+in+the+kiln%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">Why do blue pottery pieces turn black where they touch in the kiln?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=What+mineral+was+jeypoorite%2C+and+how+did+Jaipur%E2%80%99s+potters+make+a+blue+from+it%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">What mineral was jeypoorite, and how did Jaipur’s potters make a blue from it?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Which+plant+does+the+katira+gum+in+blue+pottery+dough+come+from%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">Which plant does the katira gum in blue pottery dough come from?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Is+the+saaji+in+blue+pottery+dough+soda%2C+borax+or+salt%2C+and+what+does+it+do+there%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">Is the saaji in blue pottery dough soda, borax or salt, and what does it do there?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Can+lead+from+older+blue+pottery+glazes+pass+into+food%2C+and+how+would+one+test+a+piece%3F&amp;craft=Blue-Pottery-Of-Jaipur"><span class="aq">Can lead from older blue pottery glazes pass into food, and how would one test a piece?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>

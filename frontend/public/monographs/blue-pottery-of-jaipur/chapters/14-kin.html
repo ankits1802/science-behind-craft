@@ -1,0 +1,334 @@
+<section class="kv-ch" id="kin" data-label="Kin crafts" data-rail="Kin crafts" aria-labelledby="kin-h">
+<style>
+#kin .kin-more { border-top: 1px solid var(--ink-1); padding-top: var(--space-4); }
+#kin .kin-cards { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: var(--space-4); }
+#kin .kin-card { display: grid; align-content: start; gap: 6px; padding: var(--space-4); background: var(--raised); border: 1px solid var(--rule-strong); border-radius: var(--radius-card); }
+#kin .kin-sw { width: 64px; height: 40px; margin-bottom: 4px; }
+#kin .kin-mat { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
+#kin .kin-nb { fill: var(--dye-nizamabad-black); }
+#kin .kin-ag { fill: none; stroke: var(--dye-nizamabad-silver); stroke-width: 2; stroke-linecap: round; }
+#kin .kin-qw { fill: var(--dye-quartz-white); stroke: var(--ink-3); stroke-width: 0.5; }
+#kin .kin-co { fill: none; stroke: var(--dye-cobalt); stroke-width: 3; stroke-linecap: round; }
+#kin .kin-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kin-n { font: 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
+#kin .kin-n a { color: var(--indigo); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#kin .kin-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#kin .kin-s, #kin .ss-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kin-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin-top: var(--space-3); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#kin .kin-key svg { flex: none; }
+#kin .kin-more > .t-h3 + .kin-cards { margin-top: var(--space-3); }
+#kin #kin-same { margin-top: var(--space-7); }
+#kin .kin-d { margin-top: var(--space-2); max-width: 66ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#kin .ss-list { list-style: none; margin: var(--space-4) 0 0; padding: 0; display: grid; gap: 0; border-top: 1px solid var(--ink-1); }
+#kin .ss-list > li { display: grid; gap: 4px 18px; padding-block: var(--space-3); border-bottom: 1px solid var(--rule); }
+#kin .ss-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#kin .ss-here { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#kin .ss-s b { font-weight: 600; }
+@media (min-width: 768px) { #kin .kin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } #kin .kin-two { grid-column: 1 / -1; } #kin .ss-list > li { grid-template-columns: 11rem minmax(0, 1fr); } #kin .ss-here { grid-column: 1; grid-row: 2; } #kin .ss-s { grid-column: 2; grid-row: 1 / span 2; } }
+@media (min-width: 1200px) { #kin .kin-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } #kin .kin-two { grid-column: auto; } }
+#kin .pairs { display: grid; gap: 0; margin-top: 18px; border-top: 1px solid var(--ink-1); }
+#kin .pair { display: grid; gap: 6px 18px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+#kin .pair .ph { font: 600 var(--text-label)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .pair .who { display: block; margin-bottom: 2px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#kin .pair .cell { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .pair .ptr { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) { #kin .pair { grid-template-columns: 112px minmax(0, 1fr) minmax(0, 1fr); } }
+#fig-split svg { max-width: 460px; margin-inline: auto; }
+#fig-split .half-j { fill: var(--dye-quartz-white); stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-split .half-n { fill: var(--dye-nizamabad-black); stroke: var(--ink-1); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#fig-split .grain { fill: var(--ink-3); }
+#fig-split .cobalt { fill: var(--dye-cobalt); }
+#fig-split .turq { fill: var(--dye-copper-turquoise); }
+#fig-split .glaze { fill: none; stroke: var(--rule-strong); stroke-width: 3px; vector-effect: non-scaling-stroke; }
+#fig-split .slip { fill: none; stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
+#fig-split .groove { fill: none; stroke: var(--dye-nizamabad-silver); stroke-width: 2px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#fig-split .inlay { fill: var(--dye-nizamabad-silver); }
+#fig-split .split { stroke: var(--ink-1); stroke-width: 1px; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+#fig-split .lead { fill: none; stroke: var(--ink-3); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-split .sw { stroke: var(--ink-2); stroke-width: 1; }
+#fig-split .sw-j { fill: var(--dye-quartz-white); }
+#fig-split .sw-c { fill: var(--dye-cobalt); }
+#fig-split .sw-t { fill: var(--dye-copper-turquoise); }
+#fig-split .sw-n { fill: var(--dye-nizamabad-black); }
+#fig-split .sw-s { fill: var(--dye-nizamabad-silver); }
+#fig-kilns svg { max-width: 600px; margin-inline: auto; }
+#fig-kilns .axis { stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-kilns .grid line { stroke: var(--chart-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-kilns .j { fill: var(--chart-series); }
+#fig-kilns .n { fill: var(--raised); stroke: var(--chart-series); stroke-width: 1.6px; vector-effect: non-scaling-stroke; }
+#fig-kilns .emph.j { fill: var(--chart-emph); }
+#fig-kilns .emph.n { stroke: var(--chart-emph); stroke-width: 2.2px; }
+#fig-kilns .hatch-differ { stroke: var(--chart-differ); stroke-width: 1.2; }
+#fig-kilns .sw-j { fill: var(--chart-series); }
+#fig-kilns .sw-n { fill: var(--raised); stroke: var(--chart-series); stroke-width: 1.6; }
+#fig-centres .ce-wrap { display: grid; gap: var(--space-6); align-items: start; }
+@media (min-width: 1024px) { #fig-centres .ce-wrap { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--space-7); } }
+#fig-centres .ce-m { display: block; width: 100%; max-width: 34rem; height: auto; margin-inline: auto; }
+#fig-centres .ce-grid line { stroke: var(--chart-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-centres .ce-rule { stroke: var(--rule); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-centres .ic path, #fig-centres .ic circle { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fig-centres .lk { fill: var(--chart-series); }
+#fig-centres .lk.emph { fill: var(--chart-emph); }
+#fig-centres .fig-legend { margin-top: var(--space-4); }
+#fig-centres .fig-legend li > svg { height: 14px; }
+#fig-centres .ce-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-centres .ce-today { display: grid; gap: var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; }
+#fig-centres .ce-today > li { padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-centres .ce-n { font: 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
+#fig-centres .ce-t { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="kin-h">Blue painted on quartz at Jaipur, black smoked into clay at Nizamabad</h2>
+<p class="t-lede"><span class="s" data-src="d4266f7a">Nizamabad black pottery is a special kind of clay ware with a dark lustrous body.</span> <span class="s" data-src="64f0cdce">Folkartopedia notes that its black tint comes not from artificial colours or paint but from a number of steps the potter takes.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-split" data-facts="6fc032c9 8b41b564 4b914a89 8e3256e9 3d543291 d2a86279 17e2257a d4266f7a db3b6553" aria-labelledby="fig-split-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-split-t">One pot split down the middle: two bodies, two ways to colour them</h3>
+<p class="chart-dek"><span class="s" data-src="3d543291">At Nizamabad, Handmade in India, as quoted in Ceramics Technical, attributes the black colour of the pottery to a clay slip and reduction firing.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 232" data-fit role="img" aria-labelledby="fig-split-st fig-split-sd"><title id="fig-split-st">A pot, its left half Jaipur’s and its right half Nizamabad’s</title><desc id="fig-split-sd">The left half is drawn in the white of the quartz body, with grains in it, a band painted in fired cobalt blue and copper turquoise, and a glaze line outside; its labels read glaze, painted oxides and quartz dough. The right half is drawn in the jet black of smoked clay, with a dashed clay slip just outside its outline and grooves on its shoulder filled with a silver inlay; its labels read clay slip, silver inlay, smoked black and mica clay. The shapes are a diagram, not a measured pot.</desc>
+<defs><clipPath id="fig-split-clip"><path d="M164 16H130C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206H164Z"/></clipPath></defs>
+<path class="half-j" d="M164 16H130C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206H164Z"/>
+<g clip-path="url(#fig-split-clip)">
+<g class="grain"><circle cx="122" cy="110" r="1.2"/><circle cx="136" cy="118" r="1"/><circle cx="148" cy="106" r="1.3"/><circle cx="114" cy="134" r="1"/><circle cx="128" cy="140" r="1.3"/><circle cx="144" cy="130" r="1"/><circle cx="156" cy="146" r="1.2"/><circle cx="120" cy="156" r="1.1"/><circle cx="138" cy="162" r="1"/><circle cx="152" cy="170" r="1.3"/><circle cx="132" cy="182" r="1.1"/><circle cx="146" cy="190" r="1"/><circle cx="158" cy="122" r="1"/><circle cx="110" cy="118" r="1.1"/><circle cx="150" cy="94" r="1"/><circle cx="126" cy="96" r="1.2"/></g>
+<rect class="cobalt" x="96" y="60" width="68" height="22"/>
+<path class="turq" d="M106 71c6-6 12-6 18 0c-6 6-12 6-18 0zM130 71c6-6 12-6 18 0c-6 6-12 6-18 0zM154 71c6-6 10-6 10 0c0 6-4 6-10 0z"/>
+</g>
+<path class="glaze" d="M130 16C130 26 138 28 138 34C112 44 106 56 106 70C100 88 100 108 100 124C100 148 110 162 114 170C122 184 130 192 130 198V206"/>
+<path class="half-n" d="M164 16H198C198 26 190 28 190 34C216 44 222 56 222 70C228 88 228 108 228 124C228 148 218 162 214 170C206 184 198 192 198 198V206H164Z"/>
+<path class="slip" d="M202 16C202 25 194 29 194 33C220 43 226 56 226 70C232 88 232 108 232 124C232 149 222 164 218 172C210 186 202 193 202 198V206"/>
+<path class="groove" d="M176 62q8 10 16 0q8 10 16 0M184 76q8 10 16 0q8 -10 14 0"/>
+<g class="inlay"><circle cx="184" cy="66" r="1.3"/><circle cx="200" cy="66" r="1.3"/><circle cx="192" cy="80" r="1.3"/><circle cx="208" cy="80" r="1.3"/></g>
+<line class="split" x1="164" y1="8" x2="164" y2="214"/>
+<path class="lead" d="M99 34H134M99 74H106M99 134H118"/>
+<text class="lab" x="96" y="38" text-anchor="end">glaze</text>
+<text class="lab" x="96" y="78" text-anchor="end">painted oxides</text>
+<text class="lab" x="96" y="138" text-anchor="end">quartz dough</text>
+<path class="lead" d="M196 34H233M216 74H233M214 134H233M220 100H233"/>
+<text class="lab" x="236" y="38">clay slip</text>
+<text class="lab" x="236" y="78">silver inlay</text>
+<text class="lab" x="236" y="138">mica clay</text>
+<text class="lab" x="236" y="104">smoked black</text>
+<text class="lab strong" x="132" y="226" text-anchor="middle">Jaipur</text>
+<text class="lab strong" x="196" y="226" text-anchor="middle">Nizamabad</text>
+</svg>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="sw sw-j" x="1" y="1" width="20" height="10"/></svg>Quartz body, white</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="sw sw-c" x="1" y="1" width="20" height="10"/></svg>Cobalt, fired blue</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="sw sw-t" x="1" y="1" width="20" height="10"/></svg>Copper, fired turquoise</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="sw sw-n" x="1" y="1" width="20" height="10"/></svg>Nizamabad clay, smoked jet black</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="sw sw-s" x="1" y="1" width="20" height="10"/></svg>Lead, zinc and mercury in the grooves, a silver finish</li>
+</ul>
+<div class="pairs">
+<div class="pair"><p class="ph">Body</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="7ae94119 6fc032c9">Jaipur’s blue pottery is based on ground quartz, and the absence of clay is what sets it apart.</span> <span class="ptr">Its parts are counted in <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a>.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="4b914a89">The craftsmen work a clay of very fine texture that shapes very well to different forms.</span> <span class="s" data-src="8e3256e9">The clay from the local ponds of Nizamabad is rich in mica.</span></p></div>
+<div class="pair"><p class="ph">The kiln</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="6dbbd10d">Ceramics Monthly reports that one Jaipur workshop fires its wood-fired kiln in oxidation for 8 hours to 1000 °C.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="366c1697">Potters keep oxygen out of the kiln during firing, because oxygen would turn the pottery red instead of black.</span> <span class="s" data-src="01c848d3">Dishes and tea sets meant for use as crockery are double fired, in an open kiln and in a closed kiln.</span></p></div>
+<div class="pair"><p class="ph">Black</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="d97aef30">Once made, a piece cannot be reworked, and the smallest mistake could make it crack up or turn black.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="db3b6553">Smoke given off by the fuel and trapped during the firing imparts the black colour to the pottery.</span></p></div>
+<div class="pair"><p class="ph">Toxic metal</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="d15dd8fb">A baseline study found green glass containing lead oxide still used in many units, and completely phased out only in Kot Jewar, through RUDA’s technical intervention.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="f62b808f">Ram Prajapati said potters stopped making everyday wares such as dinner and tea sets after people said the mercury and zinc in the naqqashi was poisonous.</span></p></div>
+<div class="pair"><p class="ph">GI</p><p class="cell"><span class="who">Jaipur</span><span class="s" data-src="79981bb5">The registry issued certificate number 74 for Blue Pottery of Jaipur.</span></p><p class="cell"><span class="who">Nizamabad</span><span class="s" data-src="8790ecf3">The registry issued certificate number 237 for Nizamabad Black Clay Pottery on 16 November 2015.</span></p></div>
+</div>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 comparisons</summary><div class="fig-scroll" role="region" aria-label="Jaipur and Nizamabad compared, as a table" tabindex="0"><table><caption>Jaipur’s blue pottery and Nizamabad’s black pottery, side by side</caption><thead><tr><th scope="col">What</th><th scope="col">Jaipur</th><th scope="col">Nizamabad</th></tr></thead><tbody>
+<tr><th scope="row">Body</th><td>Ground quartz, without clay</td><td>Fine pond clay, rich in mica</td></tr>
+<tr><th scope="row">Colour</th><td>Metal oxides, turned bright by firing</td><td>A clay slip and reduction firing</td></tr>
+<tr><th scope="row">The kiln</th><td>Oxidation, 8 hours to 1000 °C, in one workshop</td><td>Oxygen kept out; crockery fired twice, in an open kiln and a closed one</td></tr>
+<tr><th scope="row">Black</th><td>A fault: the smallest mistake can turn a piece black</td><td>The aim, jet black from trapped smoke</td></tr>
+<tr><th scope="row">Toxic metal</th><td>Green glass with lead oxide, still in many units, the baseline study found</td><td>Mercury and zinc in the inlay; everyday wares stopped</td></tr>
+<tr><th scope="row">GI certificate</th><td>Number 74</td><td>Number 237, 16 November 2015</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kilns" data-facts="f4cf5943 58c49cfa 6dbbd10d d4d26f09 3570113e c1a4d501 8a9d86ab d01365f2 e939a6b5 52e66306 9a1ab849 8b542c5e" aria-labelledby="fig-kilns-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kilns-t">Jaipur’s kiln cools for days, Nizamabad’s for hours</h3>
+<p class="chart-dek"><span class="s" data-src="9a1ab849">In one Nizamabad potter’s account the oven cools down after 10 to 12 hours, and then the pottery is removed.</span> Jaipur’s cooling, told in the fire chapter, is drawn beside it.</p>
+<details class="differs"><summary>Sources differ on how long Nizamabad fires</summary><div class="differs-body"><span class="s" data-src="d01365f2">Ceramics Technical gives the baking as 750 degrees Celsius for six to eight hours.</span> <span class="s" data-src="52e66306">Outlook Traveller describes a fuel-intensive firing of about 15 days in the kiln, locally called aawan, that produces about 300 pieces.</span></div></details>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 420" data-fit role="img" aria-labelledby="fig-kilns-st fig-kilns-sd"><title id="fig-kilns-st">Two kilns on two scales: peak temperature, and firing, cooling and making time</title><desc id="fig-kilns-sd">Peak temperature: Jaipur 750 to 850 °C for one artisan family, 800 to 850 °C in the statement of case and 1000 °C in one workshop; Nizamabad 750 °C in Ceramics Technical and about 850 °C for the products of a 1998 study. Time, on a scale where each step is ten times longer: Jaipur fires for 4 to 8 hours across four readings, Nizamabad for six to eight hours or, in one account, about 15 days. Jaipur’s kiln cools for 2 to 3 days, or about three; Nizamabad’s oven for 10 to 12 hours. Making takes Jaipur around 15 days and Nizamabad three to five days, whatever the number of pieces.</desc>
+<defs><pattern id="fig-kilns-differ" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="hatch-differ" d="M0 0 V5"/></pattern></defs>
+<g class="grid"><line x1="16" y1="40" x2="16" y2="158"/><line x1="100.6" y1="40" x2="100.6" y2="158"/><line x1="185.1" y1="40" x2="185.1" y2="158"/><line x1="269.7" y1="40" x2="269.7" y2="158"/><line x1="16" y1="230" x2="16" y2="396"/><line x1="126.4" y1="230" x2="126.4" y2="396"/><line x1="168.4" y1="230" x2="168.4" y2="396"/><line x1="278.8" y1="230" x2="278.8" y2="396"/></g>
+<text class="lab strong" x="16" y="18">Peak temperature, °C</text>
+<text class="lab strong" x="16" y="38">Jaipur</text>
+<rect class="j" x="58.3" y="48" width="84.6" height="8" rx="4"/>
+<text class="lab" x="150.9" y="56">one artisan family</text>
+<rect class="j" x="100.6" y="66" width="42.3" height="8" rx="4"/>
+<text class="lab" x="150.9" y="74">statement of case</text>
+<circle class="j" cx="269.7" cy="88" r="5"/>
+<text class="lab" x="260.7" y="92" text-anchor="end">one workshop, Ceramics Monthly</text>
+<text class="lab strong" x="16" y="112">Nizamabad</text>
+<circle class="n" cx="58.3" cy="126" r="5"/>
+<text class="lab" x="67.3" y="130">Ceramics Technical</text>
+<circle class="n" cx="142.9" cy="144" r="5"/>
+<text class="lab" x="151.9" y="148">a 1998 study’s products</text>
+<line class="axis" x1="16" y1="158" x2="312" y2="158"/>
+<text class="ax" x="16" y="174">700</text>
+<text class="ax" x="100.6" y="174" text-anchor="middle">800</text>
+<text class="ax" x="185.1" y="174" text-anchor="middle">900</text>
+<text class="ax" x="269.7" y="174" text-anchor="middle">1000</text>
+<text class="lab strong" x="16" y="206">Time, each step ten times longer</text>
+<text class="lab strong" x="16" y="228">Firing</text>
+<rect class="j" x="82.5" y="238" width="33.2" height="8" rx="4"/>
+<circle class="j" cx="93.2" cy="242" r="4"/>
+<circle class="j" cx="101.9" cy="242" r="4"/>
+<circle class="j" cx="115.7" cy="242" r="4"/>
+<text class="lab" x="125.7" y="246">4 to 8 h, four readings</text>
+<rect x="115.7" y="254" width="182.5" height="12" fill="url(#fig-kilns-differ)"/>
+<rect class="n" x="101.9" y="256" width="13.8" height="8" rx="4"/>
+<circle class="n" cx="298.2" cy="260" r="5"/>
+<text class="lab" x="125.7" y="280">6 to 8 h, or about 15 days</text>
+<text class="lab strong" x="16" y="304">Cooling</text>
+<rect class="j emph" x="201.6" y="314" width="19.4" height="8" rx="4"/>
+<circle class="j emph" cx="221" cy="318" r="4"/>
+<text class="lab" x="193.6" y="322" text-anchor="end">2 to 3 days</text>
+<rect class="n emph" x="126.4" y="332" width="8.7" height="8" rx="4"/>
+<text class="lab" x="145.1" y="340">10 to 12 h</text>
+<text class="lab strong" x="16" y="358">Making, one piece or many</text>
+<circle class="j" cx="298.2" cy="372" r="5"/>
+<text class="lab" x="289.2" y="376" text-anchor="end">about 15 days</text>
+<rect class="n" x="221" y="384" width="24.5" height="8" rx="4"/>
+<text class="lab" x="213" y="392" text-anchor="end">3 to 5 days</text>
+<line class="axis" x1="16" y1="400" x2="312" y2="400"/>
+<text class="ax" x="16" y="416">1 h</text>
+<text class="ax" x="126.4" y="416" text-anchor="middle">10 h</text>
+<text class="ax" x="168.4" y="416" text-anchor="middle">1 day</text>
+<text class="ax" x="278.8" y="416" text-anchor="middle">10 days</text>
+</svg>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="sw-j" cx="11" cy="6" r="4.5"/></svg>Jaipur</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="sw-n" cx="11" cy="6" r="4"/></svg>Nizamabad</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect width="22" height="12" fill="url(#fig-kilns-differ)"/></svg>Sources differ: 6 to 8 hours or about 15 days</li>
+</ul>
+<p class="fig-cap">Time runs on a scale where each step is ten times longer than the one before, so hours and days fit on one line.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 readings</summary><div class="fig-scroll" role="region" aria-label="The firing readings, as a table" tabindex="0"><table><caption>Peak temperature, firing, cooling and making, as each source gives them</caption><thead><tr><th scope="col">Craft</th><th scope="col">What</th><th scope="col">Reading</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Jaipur</th><td>Peak temperature</td><td>750 to 850 °C</td><td>One artisan family, to 30 Stades</td></tr>
+<tr><th scope="row">Jaipur</th><td>Peak temperature</td><td>800 to 850 °C</td><td>Statement of case; Impart</td></tr>
+<tr><th scope="row">Jaipur</th><td>Peak temperature</td><td>1000 °C</td><td>One workshop, Ceramics Monthly</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Peak temperature</td><td>750 °C</td><td>Ceramics Technical</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Peak temperature</td><td>About 850 °C, for the products of a 1998 study</td><td>Prasad and Maiti, 1998</td></tr>
+<tr><th scope="row">Jaipur</th><td>Firing</td><td>4 to 5 hours; about 5; 6; 8 hours</td><td>D’Source; 30 Stades; statement of case; Ceramics Monthly</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Firing</td><td>Six to eight hours</td><td>Ceramics Technical</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Firing</td><td>About 15 days</td><td>Outlook Traveller</td></tr>
+<tr><th scope="row">Jaipur</th><td>Cooling</td><td>2 to 3 days</td><td>D’Source; Ceramics Monthly; CBSE manual</td></tr>
+<tr><th scope="row">Jaipur</th><td>Cooling</td><td>About three days</td><td>Statement of case; Journal of Indian Art; Impart</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Cooling</td><td>10 to 12 hours</td><td>One potter, to Rashmi Pratap</td></tr>
+<tr><th scope="row">Jaipur</th><td>Making a piece or a batch of a hundred</td><td>Around 15 days</td><td>The Federal</td></tr>
+<tr><th scope="row">Nizamabad</th><td>Making an object, whatever the number</td><td>Three to five days</td><td>Ceramics Technical</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-centres" data-facts="7ab95b71 3857a0d3 71341e8b 3da710ec 9e9a6286 ded33f4d 431c9719 75a15eb0 04e3409d 7e879c68 3088930e 943280a2 58828d4d" aria-labelledby="fig-centres-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-centres-t">Six centres tied to Jaipur: Khurja in four ways, from the road the blue came by to pottery passed off as Jaipur’s</h3>
+<p class="chart-dek"><span class="s" data-src="7e879c68">The NIFT documentation says Khurja pottery from Uttar Pradesh, passed off as real or digitally printed blue pottery, sells at almost half the price, directly affecting artisans’ livelihoods.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="ce-wrap">
+<div class="ce-main">
+<svg class="ce-m" viewBox="0 0 328 240" data-fit role="img" aria-labelledby="fig-centres-st fig-centres-sd"><title id="fig-centres-st">Six centres against five kinds of tie the sources draw to Jaipur</title><desc id="fig-centres-sd">A grid of six centres, one to a row, against five kinds of tie, one to a column: on the road the blue took to Jaipur; gave forms or designs; judged the same ware; makes similar ware today; one sold as the other’s. Persia: on the road, and one sold as the other’s, 2 ties. Kashmir: on the road, 1. Delhi: on the road, gave forms, judged the same ware, 3. Khurja: on the road, gave designs, makes similar ware today, one sold as the other’s, 4, its dots emphasised. Chinhat: makes similar ware today, 1. Ancient Egypt: judged the same ware, 1.</desc>
+<g class="ce-grid"><line x1="112" y1="32" x2="112" y2="237"/><line x1="156" y1="32" x2="156" y2="237"/><line x1="200" y1="32" x2="200" y2="237"/><line x1="244" y1="32" x2="244" y2="237"/><line x1="288" y1="32" x2="288" y2="237"/></g>
+<g class="ic" transform="translate(101 9)"><path d="M2 10C6 10 6 4 11 4S16 10 20 10"/><circle cx="2" cy="10" r="1.6"/><circle cx="20" cy="10" r="1.6"/></g>
+<g class="ic" transform="translate(145 9)"><path d="M8 2H14V4C18 5 19 8 19 10S16 12 11 12S3 12 3 10S4 5 8 4Z"/></g>
+<g class="ic" transform="translate(189 9)"><path d="M3 4H19M3 9H19"/></g>
+<g class="ic" transform="translate(233 9)"><path d="M3 12V7Q11 0 19 7V12Z"/><path d="M9 12V9H13V12"/></g>
+<g class="ic" transform="translate(277 9)"><path d="M3 3H12L19 8L12 13H3Z"/><circle cx="7" cy="8" r="1.4"/></g>
+<text class="lab" x="326" y="22" text-anchor="end">ties</text>
+<line class="ce-rule" x1="0" y1="32" x2="328" y2="32"/>
+<text class="lab strong" x="2" y="54">Persia</text><circle class="lk" cx="112" cy="50" r="6"/><circle class="lk" cx="288" cy="50" r="6"/><text class="lab" x="326" y="54" text-anchor="end">2</text>
+<line class="ce-rule" x1="0" y1="67" x2="328" y2="67"/>
+<text class="lab strong" x="2" y="88">Kashmir</text><circle class="lk" cx="112" cy="84" r="6"/><text class="lab" x="326" y="88" text-anchor="end">1</text>
+<line class="ce-rule" x1="0" y1="101" x2="328" y2="101"/>
+<text class="lab strong" x="2" y="122">Delhi</text><circle class="lk" cx="112" cy="118" r="6"/><circle class="lk" cx="156" cy="118" r="6"/><circle class="lk" cx="200" cy="118" r="6"/><text class="lab" x="326" y="122" text-anchor="end">3</text>
+<line class="ce-rule" x1="0" y1="135" x2="328" y2="135"/>
+<text class="lab strong" x="2" y="156">Khurja</text><circle class="lk emph" cx="112" cy="152" r="6"/><circle class="lk emph" cx="156" cy="152" r="6"/><circle class="lk emph" cx="244" cy="152" r="6"/><circle class="lk emph" cx="288" cy="152" r="6"/><text class="lab strong" x="326" y="156" text-anchor="end">4</text>
+<line class="ce-rule" x1="0" y1="169" x2="328" y2="169"/>
+<text class="lab strong" x="2" y="190">Chinhat</text><circle class="lk" cx="244" cy="186" r="6"/><text class="lab" x="326" y="190" text-anchor="end">1</text>
+<line class="ce-rule" x1="0" y1="203" x2="328" y2="203"/>
+<text class="lab strong" x="2" y="224">Ancient Egypt</text><circle class="lk" cx="200" cy="220" r="6"/><text class="lab" x="326" y="224" text-anchor="end">1</text>
+<line class="ce-rule" x1="0" y1="237" x2="328" y2="237"/>
+</svg>
+<ul class="fig-legend">
+<li><svg class="ic" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><path d="M2 10C6 10 6 4 11 4S16 10 20 10"/><circle cx="2" cy="10" r="1.6"/><circle cx="20" cy="10" r="1.6"/></svg>On the road the blue took to Jaipur</li>
+<li><svg class="ic" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><path d="M8 2H14V4C18 5 19 8 19 10S16 12 11 12S3 12 3 10S4 5 8 4Z"/></svg>Gave forms or designs</li>
+<li><svg class="ic" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><path d="M3 4H19M3 9H19"/></svg>Judged the same ware</li>
+<li><svg class="ic" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><path d="M3 12V7Q11 0 19 7V12Z"/><path d="M9 12V9H13V12"/></svg>Makes similar ware today</li>
+<li><svg class="ic" viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><path d="M3 3H12L19 8L12 13H3Z"/><circle cx="7" cy="8" r="1.4"/></svg>One sold as the other’s</li>
+<li><svg viewBox="0 0 22 14" width="22" height="14" aria-hidden="true" focusable="false"><circle class="lk emph" cx="11" cy="7" r="5"/></svg>Khurja, the centre with most ties</li>
+</ul>
+</div>
+<div class="ce-side">
+<p class="ce-h">Made like Jaipur’s today</p>
+<ul class="ce-today">
+<li><p class="ce-n">Chinhat</p><p class="ce-t"><span class="s" data-src="3088930e">Impart says workshops making wares similar to Jaipur’s blue glaze pottery have cropped up elsewhere, such as Chinhat near Lucknow.</span></p></li>
+</ul>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 12 links</summary><div class="fig-scroll" role="region" aria-label="The centres and their links to Jaipur, as a table" tabindex="0"><table><caption>The other blue centres and what the sources say they share with Jaipur</caption><thead><tr><th scope="col">Centre</th><th scope="col">Link</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">Persia</th><td>On the road: the art came from Persia and Afghanistan via the Mughal courts</td><td>Statement of case</td></tr>
+<tr><th scope="row">Persia</th><td>Sold as the other’s: Jaipur vases for sale in Constantinople as Persian ware</td><td>Hendley, Handbook to the Jeypore Museum</td></tr>
+<tr><th scope="row">Kashmir</th><td>On the road: Kashmiri potters, then Delhi, then Jaipur</td><td>Statement of case; Outlook Traveller; Ceramics Monthly</td></tr>
+<tr><th scope="row">Delhi</th><td>On the road: the School’s first potter; a pupil of Bhola</td><td>Journal of Indian Art; V&amp;A</td></tr>
+<tr><th scope="row">Delhi</th><td>Gave forms or designs: martabans copied first in Delhi</td><td>V&amp;A</td></tr>
+<tr><th scope="row">Delhi</th><td>Judged the same ware: practically the same ware</td><td>Journal of Indian Art, 1916</td></tr>
+<tr><th scope="row">Khurja</th><td>On the road: introduced from Delhi and Khurja by Ram Singh II</td><td>Impart</td></tr>
+<tr><th scope="row">Khurja</th><td>Gave forms or designs: designs from Delhi and Khurja workshops</td><td>Impart</td></tr>
+<tr><th scope="row">Khurja</th><td>Makes similar ware today: pottery competing with blue pottery</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">Khurja</th><td>Sold as the other’s: passed off as real blue pottery</td><td>NIFT documentation</td></tr>
+<tr><th scope="row">Chinhat</th><td>Makes similar ware today: workshops making similar wares</td><td>Impart</td></tr>
+<tr><th scope="row">Ancient Egypt</th><td>Judged the same ware: the Ushabti figures’ glaze, really the same</td><td>Journal of Indian Art, 1916</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+
+<div class="spread">
+<div class="wide kin-more">
+<h3 class="t-h3" id="kin-pages">The kin crafts’ own pages</h3>
+<ul class="kin-cards">
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="63" height="39"/><rect class="kin-nb" x="4" y="4" width="56" height="32"/><path class="kin-ag" d="M10 20 Q20 10 32 20 T54 20"/></svg><p class="kin-k">Shares the kiln, and ends black</p><p class="kin-n"><a href="/crafts/Nizamabad-Black-Pottery">Nizamabad Black Pottery</a></p><p class="kin-s"><span class="s" data-src="f12eb825">The pottery features a shiny black surface with engraved silver patterns.</span></p></li>
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 64 40" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="63" height="39"/><rect class="kin-qw" x="4" y="4" width="56" height="32"/><path class="kin-co" d="M10 28 C18 12 26 12 32 20 S46 28 54 12"/></svg><p class="kin-k">Shares the road, and the market</p><p class="kin-n"><a href="/crafts/Khurja-Pottery">Khurja Pottery</a></p><p class="kin-s"><span class="s" data-src="58828d4d">Bulandshahr’s district administration, describing its district in Uttar Pradesh, lists kitchenware work in Khurja and says Khurja is recognised for ceramic work.</span></p></li>
+<li class="kin-card kin-two"><p class="kin-k">Share the GI drive</p><p class="kin-n"><a href="/crafts/Sanganeri-Hand-Block-Printing">Sanganeri Hand Block Printing</a> · <a href="/crafts/Pokaran-Pottery">Pokaran Pottery</a></p><p class="kin-s"><span class="s" data-src="058d7bce">Elets eGov credits RUDA’s efforts with procuring the GI registration of Blue Pottery of Jaipur, along with Kota Doria, Sanganer’s hand block prints and Pokaran pottery.</span></p></li>
+</ul>
+<p class="kin-key"><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-nb" x="2" y="2" width="18" height="8"/></svg>Nizamabad’s smoked black, with its silver inlay <svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="kin-mat" x="0.5" y="0.5" width="21" height="11"/><rect class="kin-qw" x="2" y="2" width="18" height="8"/></svg>Jaipur’s white body with its cobalt, the ware Khurja is tied to</p>
+<h3 class="t-h3" id="kin-same">The same science, in Nizamabad’s monograph</h3>
+<p class="kin-d">Six things this page’s sentences name that Nizamabad Black Pottery’s cited sentences name too. Each gives Nizamabad’s sentence, and the figure here that draws Jaipur’s side.</p>
+<ol class="ss-list">
+<li><p class="ss-h">Quartz</p><p class="ss-here">Here: the body, ground quartz, <a class="kv-figref inline" href="#fig-dough-parts" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="bcd07913">Handmade in India, as quoted in Ceramics Technical, says Nizamabad’s thrown pots are dried and smoothed with ghont, a <b>quartz</b> river stone.</span></p></li>
+<li><p class="ss-h">Glass</p><p class="ss-here">Here: glass in the dough, <a class="kv-figref inline" href="#fig-dough-not-clay" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="fb2d41a3">In the account given to Ceramics Technical, Nizamabad’s inlay is a mixture of <b>glass</b>, zinc and mercury, filled by hand and rubbed in with the nail.</span></p></li>
+<li><p class="ss-h">Zinc</p><p class="ss-here">Here: zinc oxide in the glaze, <a class="kv-figref inline" href="#fig-glaze-recipes" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="2f9e0e27">In the account given to Ceramics Technical, the <b>zinc</b> settles in the thin openings and the etchings do not lose their shine with time.</span></p></li>
+<li><p class="ss-h">An oxide made in the fire</p><p class="ss-here">Here: oxides that take their colour in the fire, <a class="kv-figref inline" href="#fig-oxide-lab" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="b88239b9">The GI journal says Nizamabad’s dried pottery, polished with vegetable matter, creates a black <b>oxide</b> when fired, which gives its glowing black surface.</span></p></li>
+<li><p class="ss-h">The bhatti</p><p class="ss-here">Here: the domed kiln, <a class="kv-figref inline" href="#fig-dome-kiln" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="abb5d206">Cow dung fuels Nizamabad’s firing, and in one account the oven, or <b>bhatti</b>, is fully covered with cow dung cakes.</span></p></li>
+<li><p class="ss-h">The surahi</p><p class="ss-here">Here: among the School of Art’s revived forms, beside <a class="kv-figref inline" href="#fig-pot-range" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="979c8fb3">The GI journal’s statement of uniqueness says <b>surahis</b>, a special kind of water pot, are among the well admired pots of Nizamabad.</span></p></li>
+</ol>
+</div>
+</div>
+
+</div>
+</section>
