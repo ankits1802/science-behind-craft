@@ -1,6 +1,6 @@
 {
  "name": "D3 air over Agra and at the Taj (partial)",
- "note": "Every value here is the value of a proposed fact (key given); the figure cites the fact, never this file. CPCB's own year-by-year station table was not readable in this run (see 'missing').",
+ "note": "Every value here is the value of a proposed fact (key given); the figure cites the fact, never this file. CPCB's own year-by-year station table, 2002-2024, is now in air-cpcb-agra.json (wave 2).",
  "units": "micrograms per cubic metre",
  "series": [
   {
@@ -88,8 +88,12 @@
   }
  ],
  "missing": {
-  "CPCB year-by-year annual means at Agra's four CPCB stations, 2002-2024": "cpcb.nic.in/agradata/AAQM_data-Project_Office_Agra-2002-2024.pdf now redirects to cpcb.gov.in and returns an HTML page; read_source's allowance was spent; a Wayback snapshot exists (20250814152031) but the Internet Archive was offline during this run. Licence to confirm (GODL-India if taken from data.gov.in).",
   "NAAQS 2009 notification text": "CPCB's PDF has an expired certificate and no text layer; static.pib.gov.in/WriteReadData/userfiles/NAAQS.pdf not tried."
  },
- "read": "2026-12-04"
+ "read": "2026-12-04",
+ "cpcb_table": {
+  "file": "air-cpcb-agra.json",
+  "facts": "agr-place2-001 to agr-place2-009",
+  "read": "2026-12-04"
+ }
 }

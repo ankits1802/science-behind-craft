@@ -183,3 +183,77 @@ Notes for other lanes:
 - **G19 (science):** Dastkari Haat Samiti: each family once used an adhesive of its own "secret formula", now mostly replaced by chemical adhesive mixed with white cement (WebFetch only).
 - **G52 and Fig. 46 (repairs):** Watt 1903, p. 76, lines 3618-3623: marble inlaid on red sandstone "well-known in India long before the Taj Mahal", seen at the tombs of "Toghlak Humayun, near Delhi"; "Itmad-ud-Daula's tomb ... was completed in 1620, while the Taj Mahal was not finished until 1648" (a third date for the differ card).
 - **G34 (place):** Business Standard 2025 names Taj Ganj, Nai ka Mandi and Gokulpura as the artisans' localities.
+
+---
+
+# Research lane: people and market (wave 2)
+
+Keys `agr-ppl2-NNN`. Started 2026-12-04 01:13 (local). Closing what wave 1 left: a government or survey count (G53), present prices and wages (G54), Taj visitors (G56), Voysey 1825 (G49), Platts (G71), epoxy and talc hazards (G44, G45), Agra stone workers' dust (G42), artisans' own words (G60). Written as the lane goes.
+
+## Sources (wave 2)
+
+| # | Source | Year | Grade | Licence | Gaps |
+|---|---|---|---|---|---|
+| W1 | Voysey, H., "On the Building Stones and Mosaic of Akberabad or Agra", *Asiatic Researches* vol. XV (Calcutta, 1825), pp. 429-435; archive.org `asiaticresearche151825cal` (djvu text, lines 12355-12502; OCR errors kept verbatim: "T4j", "parposes") | 1825 | A (archive record names its publisher, Calcutta) | public domain | G49, G24 (then), G50 |
+| W2 | Ahmed, Q. R., Sau, S. K., Kar, S. K. and Dhara, P. C., "The Effect of Marble Dust on Different Pulmonary Parameters in Marble Factory Workers", *NJIRM* 2(3): 7-10, doi 10.70284/njirm.v2i3.1913; read at `nicpd.ac.in/ojs-/index.php/njirm/article/download/1913/1734/3442` | 2011 | A | none stated | G42 |
+| W3 | Ministry of Tourism, *India Tourism Data Compendium: Key Highlights 2024*, Tables 23 and 24 (source: ASI); live page 403, read at its Wayback snapshot `web.archive.org/web/2025id_/https://tourism.gov.in/sites/default/files/2025-02/...key%20highlights%202024.pdf` | 2025 | B (as `read_source` grades the snapshot) | none stated | G56 |
+
+| W4 | NIOSH, *Pocket Guide to Chemical Hazards*, "Calcium sulfate" (`cdc.gov/niosh/npg/npgd0095.html`) | 2019 | B | none stated (US government work) | G44 |
+| W5 | ILO and WHO, International Chemical Safety Card 0151, "Diphenylol propane diglycidyl ether" (bisphenol A diglycidyl ether), `chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_version=2&p_card_id=0151` | 1997 | C (host) | all rights reserved | G45 |
+| W6 | Bhagia, L. J. and Sadhu, H. G., "Cost-benefit analysis of installing dust control devices in the agate industry, Khambhat (Gujarat)", *Indian J. Occup. Environ. Med.* 12(3) (2008), doi 10.4103/0019-5278.44694; PMC blocks the reader, read at its Wayback snapshot of PMC2796742 | 2008 | A by DOI (B at the snapshot; the gate decides) | CC BY | G41 (Khambhat's workers, lesson 4) |
+| W7 | UN News (Hindi), "भारत: आगरा में पर्चिनकारी कला के संरक्षण प्रयास", 18 April 2025 (`news.un.org/hi/story/2025/04/1084356`) | 2025 | C | none stated | G65, G71 |
+| W8 | Samaddar, S. and Parthasarathy, A. (NITI Aayog officers, views personal), "Agra's parchinkari — How ODOP is taking Mughal-era marble handicrafts to modern markets", *ThePrint*, 13 March 2022 | 2022 | C | none stated | G53, G65 |
+| W9 | "Smooth marble leaves rough edges", *Deccan Herald* (DHNS; the reader dates it 2026-05-07, "last updated"; the text names 26/11, so it is older: the page's year is not certain) | ? | C | none stated | G60, G54, G42, G24, G69 |
+
+## Facts proposed (wave 2)
+
+### Batch 1 (sent 2026-12-04 01:32, 20 facts; all queued, none refused at submission)
+
+| Key | Proposal id | Source | Field (+) | Gap | Fact, one line | Outcome |
+|---|---|---|---|---|---|---|
+| agr-ppl2-001 | b6df6a9d | W1 | HISTORY (+MAT) | G49 | Voysey: the mosaic's stones are twelve kinds, all but the shelly limestones used in the Taj | queued |
+| agr-ppl2-002 | edbaf4ee | W1 | MATERIALS (+HIST, GEOG) | G49, G24 | lapis lazuli foreign, said from Ceylon and Thibet; the rarest in the mosaic | queued |
+| agr-ppl2-003 | 9629b082 | W1 | MATERIALS (+DES, HIST) | G49 | lapis in the upper border of Momtaza Begam's tomb: deep blue with iron pyrites | queued |
+| agr-ppl2-004 | 2658b8ab | W1 | MATERIALS (+DES, HIST) | G49 | jasper blood-red; heliotrope (bloodstone) used in great profusion | queued |
+| agr-ppl2-005 | 47e1f9af | W1 | MATERIALS (+DES, HIST) | G49 | agates: ribbon, fortification, tubular, moss (mocha), star; red, white, yellow | queued |
+| agr-ppl2-006 | bfb21e57 | W1 | MATERIALS (+GEOG, HIST) | G49, G24 | agates, carnelians, sardes said from the Sone, Nerbaddah, Godaveri; manufacture at Cambay | queued |
+| agr-ppl2-007 | 66d2f1ff | W1 | DESIGN (+MAT, HIST) | G49 | plasma (quartz and chlorite) used to vary the shades of the leaves | queued |
+| agr-ppl2-008 | ff372b2a | W1 | DESIGN (+MAT, HIST) | G49 | clay slate in the borders as a contrast to the white marble; inferior polish | queued |
+| agr-ppl2-009 | cffaa0d6 | W1 | HISTORY (+MAT) | G49 | jade seen only in the Zenana of Jehangir | queued |
+| agr-ppl2-010 | 8385f3b9 | W1 | MATERIALS (+HIST, GEOG) | G49 | yellow marble in Etimad ad Daulah's tombs, solid blocks, said from Guzerat | queued |
+| agr-ppl2-011 | c63ba08d | W1 | HISTORY (+ECON, MAT) | G49, G50 | stones said to be commuted tribute or gifts from tributary powers | queued |
+| agr-ppl2-012 | 61e68496 | W1 | HISTORY (+PROC) | G49 | the labour of shaping and polishing immense, the work's distinguishing feature | queued |
+| agr-ppl2-013 | d8576ac5 | W1 | MATERIALS (+HIST, SOC) | G24 (then) | shelly limestones not imported; procured for the artist from ruined tombs and mesjids | queued |
+| agr-ppl2-014 | 8c2af3f7 | W1 | HISTORY (+MAT) | G49 (Fig. 50) | robberies by the Jhats and substitution of inferior stones | queued |
+| agr-ppl2-015 | 177ddba9 | W2 | HEALTH (+SOC) | G42 | 2011 study: 90 male workers of Agra's marble factories (62 smokers, 28 not), controls from Bareilly | queued |
+| agr-ppl2-016 | 2aecc7be | W2 | HEALTH | G42 | FVC (p<0.001), FEV1 (p<0.01) differ between controls and smoking workers | queued |
+| agr-ppl2-017 | acb5b57c | W2 | HEALTH | G42 | smoking workers' FVC 2.225 L, FEV1 1.798 L against controls' 2.661 and 2.109 | queued |
+| agr-ppl2-018 | f8723ed1 | W2 | HEALTH (+GEOG) | G42 | dust reaches workers off work too: they live near the factories | queued |
+| agr-ppl2-019 | 5804a3f7 | W2 | HEALTH (+SOC) | G42 | most smoke at work; they mainly cut and transport marble plates | queued |
+| agr-ppl2-020 | a7270a81 | W2 | HEALTH | G42 | the authors' advice: a mask or a towel over mouth and nose | queued |
+
+### Batch 2 (sent 2026-12-04 01:38, 20 facts; all queued, none refused at submission)
+
+| Key | Proposal id | Source | Field (+) | Gap | Fact, one line | Outcome |
+|---|---|---|---|---|---|---|
+| agr-ppl2-021 | 32524f2e | W3 | ECONOMICS | G56 | Taj domestic footfall 50.53 lakh (2022-23), 60.99 lakh (2023-24), highest of ASI's | queued |
+| agr-ppl2-022 | e5eea5c4 | W3 | ECONOMICS | G56 | Taj foreign footfall 3.97 lakh (2022-23), 6.81 lakh (2023-24) | queued |
+| agr-ppl2-023 | b0babfb7 | W4 | HEALTH (+MAT) | G44 | calcium sulfate (gypsum the dihydrate): irritates eyes, skin, upper airways; nosebleed | queued |
+| agr-ppl2-024 | 926a8ec1 | W4 | HEALTH (+POL) | G44 | NIOSH REL 10 mg/m3 total, 5 mg/m3 respirable | queued |
+| agr-ppl2-025 | 514dbe5d | W5 | HEALTH (+CHEM) | G45 | BADGE irritates eyes and skin; repeated contact may cause dermatitis and sensitization | queued |
+| agr-ppl2-026 | 49b19413 | W6 | HEALTH | G41 | Khambhat: silicosis 32%, TB 37% of grinders; TB 4% of controls | queued |
+| agr-ppl2-027 | d5ff144c | W6 | HEALTH (+SOC) | G41 | Khambhat: silicosis 8% of family members and neighbours near the grinders | queued |
+| agr-ppl2-028 | fd11d331 | W6 | HEALTH (+PROC) | G41 | a hood, pipes, 0.5 HP suction and bag filter cut dust exposure by 93% | queued |
+| agr-ppl2-029 | 031a2c79 | W7 | POLICY (+SOC) | G65 | UNESCO's project for Taj Ganj's parchinkari artisans, begun early April 2025 | queued |
+| agr-ppl2-030 | 59ec2a80 | W7 | OVERVIEW (+SOC) | G71 | the name in Devanagari, पर्चिनकारी, glossed पत्थरों पर जड़ाई; artisans lack a fair return | queued |
+| agr-ppl2-031 | 744db3e5 | W8 | ECONOMICS (+SOC) | G53 | HEAA estimate: 810 units, 12,000 artisans (2018); 1,150 by 2021 | queued |
+| agr-ppl2-032 | 84b3b3a7 | W8 | POLICY (+ECON) | G65 | 24 April 2020 circular: parchinkari added to Agra's ODOP beside leather goods | queued |
+| agr-ppl2-033 | be963da3 | W8 | POLICY (+ECON) | G65 | ODOP Financial Assistance Scheme upgraded nine major units, INR 2.6 crore | queued |
+| agr-ppl2-034 | 3d8b8888 | W8 | ECONOMICS | G53 | over 50% of Agra's marble inlay reached the global market in 2020 | queued |
+| agr-ppl2-035 | dd2213c0 | W9 | HEALTH (+SOC) | G42, G60 | Mudassar's breathing ailments from stone dust; an inch of dust on his walls | queued |
+| agr-ppl2-036 | 8f825208 | W9 | SOCIETY | G60, G58 | Mudassar: "we absorb the skill as by osmosis!" | queued |
+| agr-ppl2-037 | 3e97e970 | W9 | SOCIETY (+HIST) | G58, G60 | Iqbal Ahmed, Nai ki Mandi, learned from his father Hafiz Ahmed | queued |
+| agr-ppl2-038 | 97d1e779 | W9 | DESIGN (+SOC, BOT) | G69, G60 | flower patterns from Persian or Italian books; once, pressed real flowers | queued |
+| agr-ppl2-039 | e6f83aeb | W9 | ECONOMICS (+SOC) | G54 | pieces at Rs 30,000 in emporia hardly fetch the artists Rs 1,000 (undated) | queued |
+| agr-ppl2-040 | 2fc61224 | W9 | MATERIALS (+GEOG) | G24 (today) | stones with countries: lapis (Afghanistan), malachite (South Africa), turquoise (Iran)... | queued |
+
