@@ -1500,6 +1500,28 @@
         }
       ]
     },
+    "86eb5d5d-9ce7-4566-b5c1-c8c5b5ea2fa4": {
+      "text": "Dilute (5 %) hydrochloric acid makes coarse calcite fizz; dolomite effervesces only when finely powdered, and aragonite and other carbonates effervesce to different degrees.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "f146d125-7dc4-584d-8280-1bf63587c990",
+          "quote": "Dolomite, a closely related carbonate mineral, effervesces when finely powdered but not when coarse. Other carbonate minerals, such as smithsonite (ZnCO3), aragonite (CaCO3), and strontianite (SrCO3), effervesce to different degrees.",
+          "locator": "paragraph 2"
+        },
+        {
+          "sourceId": "f146d125-7dc4-584d-8280-1bf63587c990",
+          "quote": "Drops of dilute acid placed on coarse samples of calcite cause obvious bubbling or fizzing, called effervescence",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "f146d125-7dc4-584d-8280-1bf63587c990",
+          "quote": "the reaction of minerals to dilute (5%) hydrochloric acid (HCl)",
+          "locator": "paragraph 1"
+        }
+      ]
+    },
     "1311870e-1523-4a7c-86da-e0fa159ebc15": {
       "text": "Each Mohs mineral is harder than the one before, but measured hardnesses are not linear: apatite is about three times harder than fluorite, and diamond three times harder than corundum.",
       "field": "CHEMISTRY",
@@ -1509,6 +1531,18 @@
           "sourceId": "e87761de-c889-5a69-b169-93fa79a0598f",
           "quote": "In fact, while each mineral on the list is harder than the one before it, the relative measured hardnesses (vertical axis) are not linear. For example apatite is about three times harder than fluorite and diamond is three times harder than corundum.",
           "locator": "section 2.6, paragraph 10"
+        }
+      ]
+    },
+    "fb692ffc-5b77-451d-9bc4-9a25b2e7cba9": {
+      "text": "From an exhaustive study at the Indian lac institute, the softening range of stick-lac and shellac is taken as 65 to 70 °C, with melting points about 10 degrees higher.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ec151eb0-444b-5208-add9-dd5991d24308",
+          "quote": "From an exhaustive study made at this Institute, the softening range of stick-lac and shellac is taken as 65° to 70°C and the melting points are about 10° higher.",
+          "locator": "Physical properties of lac, Softening and melting points, lines 2535-2537"
         }
       ]
     },
@@ -1697,6 +1731,38 @@
         }
       ]
     },
+    "65f6a085-0cab-414f-a826-299a816b8388": {
+      "text": "In depth-sensing indentation tests, fluorite (Mohs 4) gave a Meyer hardness of 2.1 GPa, apatite (5) 7.0 GPa, orthoclase (6) 9.3 GPa and topaz (8) 23 GPa.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ac71f803-d111-5e28-ba98-556cb3aa32e3",
+          "quote": "Topaz 8 Brazil Single crystalline 6 1.7 0.89 490 23 ± 1.6 #1",
+          "locator": "Table 2, row Topaz (line 864)"
+        },
+        {
+          "sourceId": "ac71f803-d111-5e28-ba98-556cb3aa32e3",
+          "quote": "Fluorite 4 Spain Single crystalline 6 1.5 0.035 37 2.1 ± 0.07 #2",
+          "locator": "Table 2, row Fluorite (line 857)"
+        },
+        {
+          "sourceId": "ac71f803-d111-5e28-ba98-556cb3aa32e3",
+          "quote": "Mineral Mohs Where from?Single crystalline?Thickness m value (nJ) (nJ) Meyer hardness hardness scale (mm) at =0.1 mmat =1 mm (GPa)",
+          "locator": "Table 2, header (lines 852-853)"
+        },
+        {
+          "sourceId": "ac71f803-d111-5e28-ba98-556cb3aa32e3",
+          "quote": "Apatite 5 Madagascar Polycrystalline 6 1.6 0.32 120 7.0 ± 0.49 #1",
+          "locator": "Table 2, row Apatite (line 859)"
+        },
+        {
+          "sourceId": "ac71f803-d111-5e28-ba98-556cb3aa32e3",
+          "quote": "Orthoclase 6 China Single crystalline 3 1.9 0.42 330 9.3 ± 1.5 #1",
+          "locator": "Table 2, row Orthoclase (line 860)"
+        }
+      ]
+    },
     "72122f5f-57db-4839-bbc5-3bb36d1c4a6f": {
       "text": "In depth-sensing indentation tests, polycrystalline talc (Mohs 1) gave a Meyer hardness of 0.5 GPa and a gypsum single crystal (Mohs 2) gave 1.7 GPa.",
       "field": "CHEMISTRY",
@@ -1787,6 +1853,18 @@
           "sourceId": "b4ebc3ee-621a-561d-8996-f1848c90d1c3",
           "quote": "Twodimensional finite-element simulations are used to elucidate microcracking initiation and propagation in calcitic",
           "locator": "p. 1265, Introduction"
+        }
+      ]
+    },
+    "3a79e491-9b79-49cc-ab0d-aaa7848a7daa": {
+      "text": "In malachite's structure, triangular carbonate groups are surrounded by three Cu(O,OH)6 octahedra, which share edges to form chains.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "4a4dd6d5-3f75-5ada-8091-a7d4e0258226",
+          "quote": "Malachite's structure resembles those of other carbonates. Triangular (CO3)2- groups are surrounded by three Cu(O,OH)6 octahedra. The octahedra share edges to form chains.",
+          "locator": "Malachite, paragraph 21"
         }
       ]
     },
@@ -1971,6 +2049,18 @@
           "sourceId": "28bd4eb8-a001-5714-936d-0db91640b155",
           "quote": "That apart, the Calcium Oxide content upon combustion is 50- 56 which is the highest among marbles.",
           "locator": "specification, p. 7"
+        }
+      ]
+    },
+    "8118084d-6fdd-4738-86a3-8a3a43967b83": {
+      "text": "Malachite effervesces in cold dilute hydrochloric acid, unlike most other secondary copper minerals it may be confused with.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "4a4dd6d5-3f75-5ada-8091-a7d4e0258226",
+          "quote": "It may be confused with other secondary copper minerals but effervesces in cold dilute HCl, unlike most of the others.",
+          "locator": "Malachite, paragraph 5"
         }
       ]
     },
@@ -2177,6 +2267,30 @@
           "sourceId": "1cef6d26-ab90-5c5c-893d-8f34ab74c841",
           "quote": "We have demonstrated that polycrystalline materials (e.g. chalcedony) can have a distinctly higher grinding hardness than monocrystalline specimens (e.g. smoky quartz) composed of the same mineral.",
           "locator": "p. 640, Conclusions"
+        }
+      ]
+    },
+    "7233c2f2-80a2-48b3-aede-f60264d41403": {
+      "text": "Rain, a weak natural carbonic acid, reacts with calcium carbonate to form water-soluble calcium bicarbonate that washes off, pitting marble, so marble monuments in humid climates always lose any polished finish.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "c4f0b178-1cd7-5887-a7e5-9db420e7cc73",
+          "quote": "since rain, a weak natural carbonic acid, reacts with calcium carbonate to form water-soluble calcium bicarbonate that is washed off, leading to pitting and engraving of the marble surface. For this reason, marble monuments in humid climates will always lose any polished finish.",
+          "locator": "1. Introduction, p. 29, lines 89-94"
+        }
+      ]
+    },
+    "2c9f6b80-0e21-4710-9e97-9f09bc5f9622": {
+      "text": "Resin acids, with the general formula C19H29COOH, make up to 95 % by weight of rosin, while neutral compounds are present at a few percent.",
+      "field": "CHEMISTRY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "30e78934-e1c7-54fc-b089-9d528373200f",
+          "quote": "Resin acids, with the general formula C19H29COOH, constitute up to 95 wt.% of rosin, while neutral compounds are present in amounts of a few percent.",
+          "locator": "2. Rosin, paragraph 11"
         }
       ]
     },
@@ -2768,6 +2882,23 @@
         }
       ]
     },
+    "bfe9862f-6173-47d2-81a7-b556c8089136": {
+      "text": "In homemade epoxy fills for stone, resin or hardener can migrate out of the fill into the surrounding stone during curing, and a barrier coat has not always prevented staining.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "One serious problem encountered in \"homemade\" formulations of fill materials based on epoxy resin is migration of resin or hardener out of the bulked fill and into the surrounding substrate during curing.",
+          "locator": "Epoxy fills, lines 12-14"
+        },
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "However, several conservators report they found this barrier layer to be insufficient to prevent staining of the substrate (Burke 1996).",
+          "locator": "Epoxy fills, lines 12-14"
+        }
+      ]
+    },
     "e55bbe38-2a63-4681-afe8-afa5290b1122": {
       "text": "In lap shear and impact tests of rosin (colophony) adhesives with beeswax and ochre, compound rosin adhesives performed better than single-component rosin adhesives.",
       "field": "MATERIALS",
@@ -2794,6 +2925,23 @@
           "sourceId": "b4ebc3ee-621a-561d-8996-f1848c90d1c3",
           "quote": "Simple grain boundaries indicate a lower binding energy between them and interlobate or seriate grain boundaries reflect higher binding energy between grains",
           "locator": "p. 1264, Introduction"
+        }
+      ]
+    },
+    "720116d5-737b-4eaa-b8fc-54409aee36c0": {
+      "text": "In stone conservation, some Araldite AY series epoxies have been used extensively for their reasonably good resistance to yellowing and faster cure, while HXTAL NYL-1 yellows least but cures in 48 to 72 hours.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "HXTAL NYL-1 has been shown to be the least likely to yellow (Down 1986), but its extremely slow curing time (48 to 72 hours) makes it difficult to work with.",
+          "locator": "Epoxy fills, lines 9-11"
+        },
+        {
+          "sourceId": "1075a215-59e8-5159-9192-7499ff038ba7",
+          "quote": "Other epoxies have also been used extensively because of their reasonably good resistance to yellowing and their faster cure times. These epoxies include some of the Araldite AY series and Epotek (Down 1986).",
+          "locator": "Epoxy fills, lines 9-11"
         }
       ]
     },
@@ -2869,6 +3017,18 @@
           "sourceId": "e3088cc2-5586-584f-89fa-e2b010a3e483",
           "quote": "lazurite with variable amounts of pyrite (brassy flecks) and white calcite",
           "locator": "p. 2, lines 203-204"
+        }
+      ]
+    },
+    "9076989c-b6d4-4f8f-8970-0f6460823371": {
+      "text": "Lapis lazuli is semitranslucent to opaque with a waxy to vitreous lustre, and its hardness ranges from 5 to 6 on the Mohs scale, depending on its mix of minerals.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "bc0d0f7f-d282-5379-9ce2-5edf7e77a6eb",
+          "quote": "Lapis is semitranslucent to opaque, with a waxy to vitreous luster. It has fair toughness, and its hardness ranges from 5 to 6 on the Mohs scale, depending on the mix of minerals.",
+          "locator": "paragraph 3"
         }
       ]
     },
@@ -2983,6 +3143,18 @@
         }
       ]
     },
+    "824397e9-e647-4636-a82d-9aa45a77bd88": {
+      "text": "Owing to its high melting point, 1,630 °C, soapstone can be used in refractories and fireplaces, and it is also quite useful in sculpturing.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ac5e99e8-ecc0-5553-8f10-0ec7885745f3",
+          "quote": "Due to its high melting point (1,630 0C), soapstone can be used in refractories and fire places. It is also quite useful in sculpturing.",
+          "locator": "30-22-4, lines 149-151"
+        }
+      ]
+    },
     "6fa8edd2-c027-5234-a709-4d2e97b28896": {
       "text": "PBS describes the Taj Mahal's Koranic calligraphy as black marble, its portal frames being inlaid in black marble with Koranic verse.",
       "field": "MATERIALS",
@@ -3036,6 +3208,23 @@
         }
       ]
     },
+    "6eb2beea-d205-4be6-9610-957244d7bb86": {
+      "text": "Pyrophyllite is harder than talc, and owing to its softness and occurrence in lumps it is used extensively in handicraft industries for making various articles.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a5c43f01-1171-5705-8746-adb2359ab49b",
+          "quote": "Owing to its softness and mode of occurrence in lumps, it is used extensively in handicraft industries for making various articles.",
+          "locator": "Uses and specifications, lines 88-91"
+        },
+        {
+          "sourceId": "a5c43f01-1171-5705-8746-adb2359ab49b",
+          "quote": "Pyrophyllite is harder than talc.",
+          "locator": "Uses and specifications, line 80"
+        }
+      ]
+    },
     "10c151df-9227-42dc-a654-7e50a7408ff4": {
       "text": "Quartz, silicon dioxide, has a hardness of 7 Mohs; agate, onyx, bloodstone, cornelian and jasper are among its cryptocrystalline varieties of silica.",
       "field": "MATERIALS",
@@ -3053,6 +3242,35 @@
         }
       ]
     },
+    "d185e6fa-1d1d-4a40-b2d4-18314127a8da": {
+      "text": "Rosin, or colophony, is a solid and brittle mixture of non-volatile conifer tree resin components, ranging in colour from almost colourless through yellow and brown to black.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "30e78934-e1c7-54fc-b089-9d528373200f",
+          "quote": "Rosin, or colophony, is a solid and brittle mixture of non-volatile conifer tree resin components. It can display colors ranging from almost colorless, through shades of yellow and brown to black.",
+          "locator": "2. Rosin, paragraph 10"
+        }
+      ]
+    },
+    "812c7116-82ab-4198-8d01-27a412f50ed8": {
+      "text": "Shellac comes from the hardened secretion of lac insects feeding on resin-bearing trees; in India Kerria lacca is cultured on kusum (Schleichera oleosa), palas (Butea monosperma) and Ziziphus mauritiana.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ec151eb0-444b-5208-add9-dd5991d24308",
+          "quote": "Shellac is derived from the hardened secretion of lac insect Kerria spp. feeding on resiniferous trees and bushes",
+          "locator": "Chapter 1, Lac: a product of plant and insect interaction, lines 237-238"
+        },
+        {
+          "sourceId": "ec151eb0-444b-5208-add9-dd5991d24308",
+          "quote": "In India, lac cultivation is done mainly through culture of Indian lac insect Kerria lacca on hosts, viz. kusum (Schleichera oleosa), palas (Butea monosperma) and her (Ziziphus mauritiana",
+          "locator": "Chapter 1, Lac insects and lac hosts, lines 271-273"
+        }
+      ]
+    },
     "850db42d-6fe3-5679-8ea1-6990d54be0ea": {
       "text": "Stone outlines are traced on the marble with a fine pointed chisel or a lead.",
       "field": "MATERIALS",
@@ -3062,6 +3280,23 @@
           "sourceId": "0a6e478d-f5f9-571c-8ebf-e4936e6c9340",
           "quote": "The contours of these stones are traced with a fine pointed chisel or a lead, to get an outline of each element on the marble.",
           "locator": "para 1"
+        }
+      ]
+    },
+    "62b935b3-7c81-4461-b9f4-1a4529946c94": {
+      "text": "Talc is a hydrous magnesium silicate; steatite is its massive, compact, cryptocrystalline high-grade variety, and soapstone a massive talcose rock of variable talc, usually 50 %, soft and soapy.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "ac5e99e8-ecc0-5553-8f10-0ec7885745f3",
+          "quote": "In trade parlance, talc often includes: (i) the mineral talc in the form of flakes and fibres; (ii) steatite, the massive compact cryptocrystalline variety of high-grade talc; and (iii) soapstone, the massive talcose rock containing variable talc (usually 50%), which is soft and soapy in nature.",
+          "locator": "30-22-2, lines 25-31"
+        },
+        {
+          "sourceId": "ac5e99e8-ecc0-5553-8f10-0ec7885745f3",
+          "quote": "alc is a hydrous magnesium silicate.",
+          "locator": "30-22-2, line 25"
         }
       ]
     },
@@ -3330,6 +3565,30 @@
         }
       ]
     },
+    "804843fc-ea07-4cd7-8cf9-d8684e0629be": {
+      "text": "The residue left after extracting the dye from lac was made into a grinding wheel for jade, a technique still used today.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
+          "quote": "The residue left after extraction of the dye was made into a grinding wheel for jade - the technique is used even today.",
+          "locator": "Chapter 1, Lac: an introduction, lines 214-215"
+        }
+      ]
+    },
+    "db7e1aaa-dc83-4bb7-acdb-16eb804b1194": {
+      "text": "The superb adhesive quality of lac resin made it useful for setting jewels and sword hilts and for repairing broken pottery.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa",
+          "quote": "The superb adhesive quality of the resin made it useful for setting jewels and sword hilts as well as repairing broken pottery.",
+          "locator": "Chapter 1, Lac: an introduction, lines 212-214"
+        }
+      ]
+    },
     "7937ffed-685a-5492-bfea-d9f6f66b9e82": {
       "text": "The tomb of Itimad-ud-Daulah is decorated with floral motifs inlaid with mother-of-pearl and semi-precious stones such as jasper and carnelian.",
       "field": "MATERIALS",
@@ -3380,6 +3639,23 @@
           "sourceId": "e3088cc2-5586-584f-89fa-e2b010a3e483",
           "quote": "Turquoise (hardness: 5-6 Mohs) Hydrous copper aluminum phosphate Specific gravity: 2.6-2.8 Sky blue; greenish blue",
           "locator": "p. 3, lines 266-269"
+        }
+      ]
+    },
+    "81d026aa-0e7d-4be4-8952-46f80a01094d": {
+      "text": "Turquoise is an aggregate of microscopic crystals: closely packed crystals make it less porous and finer, with a waxy lustre when polished, while less dense turquoise polishes to a dull lustre.",
+      "field": "MATERIALS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "6376d66d-d3d8-579d-996d-24b3dfa72137",
+          "quote": "Turquoise owes its texture to its structure and composition. It's an aggregate of microscopic crystals that form a solid mass. If the crystals are packed closely together, the material is less porous, so it has a finer texture.",
+          "locator": "paragraph 8"
+        },
+        {
+          "sourceId": "6376d66d-d3d8-579d-996d-24b3dfa72137",
+          "quote": "Fine-textured turquoise has an attractive, waxy luster when it's polished. Turquoise with a less-dense crystal structure has higher porosity and coarser texture, resulting in a dull luster when it's polished.",
+          "locator": "paragraph 8"
         }
       ]
     },
@@ -3866,6 +4142,23 @@
         }
       ]
     },
+    "2dd5e801-6ed5-493e-a4df-a8be75fb58dc": {
+      "text": "Marble's colours and veins come from mineral impurities: iron oxides and hydroxides, mainly hematite, give pink, red, orange and brown; limonite yellow veins; iron silicates such as chlorite green; graphite black.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "c4f0b178-1cd7-5887-a7e5-9db420e7cc73",
+          "quote": "green veins may be due to the presence of iron silicates, such as chlorite; and black may be the result of traces of graphite derived from organic matter.",
+          "locator": "1. Introduction, p. 28, lines 52-54"
+        },
+        {
+          "sourceId": "c4f0b178-1cd7-5887-a7e5-9db420e7cc73",
+          "quote": "The variation in colors and veins in marble many is due to the abundance of different mineral impurities; iron oxides and hydroxides (mainly hematite) produce pink, red, orange and brown; diopside results in blue; limonite forms of yellow veins;",
+          "locator": "1. Introduction, p. 28, lines 48-52"
+        }
+      ]
+    },
     "12315e79-7634-432c-b2f9-6a5e46642d56": {
       "text": "NEERI's report found the industries in the Taj Trapezium Zone, in the districts of Agra, Mathura, Ferozabad and Bharatpur, to be the main source of pollution damaging the Taj.",
       "field": "GEOGRAPHY",
@@ -3887,6 +4180,23 @@
           "sourceId": "d0e7d305-156f-5dea-ab21-27eb7a63b651",
           "quote": "Nai Ki Mandi and Taj Ganj and areas around Taj mahal in Agra are the main areas known for inlay work on Stone items.",
           "locator": "Application 661, geographical area of production, p. 9"
+        }
+      ]
+    },
+    "fe99f370-4ef8-45b2-88f8-0b3eac094ed6": {
+      "text": "Pyrophyllite, Al2O3.4SiO2.H2O, a hydrous aluminium silicate closely resembling talc, is produced mainly in Mahoba, Hamirpur, Jhansi and Lalitpur districts in Uttar Pradesh, among districts of other states.",
+      "field": "GEOGRAPHY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "a5c43f01-1171-5705-8746-adb2359ab49b",
+          "quote": "Production of pyrophyllite is mainly reported from Chhatarpur, Tikamgarh & Shivpuri districts of Madhya Pradesh; Mahoba, Hamirpur, Jhansi & Lalitpur districts of Uttar Pradesh",
+          "locator": "30-19-2, lines 29-33"
+        },
+        {
+          "sourceId": "a5c43f01-1171-5705-8746-adb2359ab49b",
+          "quote": "Al2O3.4SiO2.H2O) is a hydrous silicate of aluminium. It resembles closely to talc in many physical and optical properties but differs in chemical composition.",
+          "locator": "30-19-2, lines 24-27"
         }
       ]
     },
@@ -4492,6 +4802,23 @@
           "sourceId": "8c99bb4b-1af8-5fb1-a3af-8778c2b1c617",
           "quote": "they used to be done in 1633, when the 17-year construction of the Taj Mahal began-except that the craft is applied to souvenirs rather than mausoleums these days.",
           "locator": "paragraph 2"
+        }
+      ]
+    },
+    "10b59bef-55cd-4d9e-a98c-db2da28e0d81": {
+      "text": "A watercolour done in Lucknow, probably about 1815-20, now in the V&A, shows a woman polishing carnelians with a bow lathe, seated at a wheel.",
+      "field": "HISTORY",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "9e38fc87-663a-5b0f-b77f-c5a692948de5",
+          "quote": "This watercolour belongs to an album of 53 paintings depicting miscellaneous occupations and activities, and was done in Lucknow, probably in c. 1815-20.",
+          "locator": "Summary"
+        },
+        {
+          "sourceId": "9e38fc87-663a-5b0f-b77f-c5a692948de5",
+          "quote": "A woman polishing carnelians using a bow lathe. From an album containing 53 drawings depicting occupations. The woman sits with a wheel, in front of a wall and sloping roof, both topped with thatch.",
+          "locator": "Physical description"
         }
       ]
     },
@@ -7098,6 +7425,31 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "f146d125-7dc4-584d-8280-1bf63587c990": {
+      "title": "3.9: Reaction to Dilute Hydrochloric Acid",
+      "authors": [
+        "Dexter Perkins University"
+      ],
+      "publisher": "Geosciences LibreTexts",
+      "year": 2022,
+      "url": "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/03%3A_Mineral_Properties/3.09%3A_Reaction_to_Dilute_Hydrochloric_Acid",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "ec151eb0-444b-5208-add9-dd5991d24308": {
+      "title": "Processing Chemistry and Applications of Lac",
+      "authors": [
+        "Bangali Baboo",
+        "D. N. Goswami"
+      ],
+      "publisher": "Indian Council of Agricultural Research",
+      "year": 2010,
+      "url": "https://dn760008.eu.archive.org/0/items/processingchemis00unse/processingchemis00unse.pdf",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "9d40479f-8496-52dd-8ac4-f6ac1b26b039": {
       "title": "Indian Bureau of Mines, Indian Minerals Yearbook 2015, Part III: Mineral Reviews, 22. Fuller's Earth (July 2017)",
       "authors": [
@@ -7195,6 +7547,18 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "4a4dd6d5-3f75-5ada-8091-a7d4e0258226": {
+      "title": "14.7.4: Other Carbonate Minerals",
+      "authors": [
+        "Dexter Perkins University"
+      ],
+      "publisher": "Geosciences LibreTexts",
+      "year": 2022,
+      "url": "https://geo.libretexts.org/Bookshelves/Geology/Mineralogy_(Perkins_et_al.)/14%3A_Mineral_Descriptions/14.07%3A_Carbonates_and_Nitrates/14.7.04%3A_Other_Carbonate_Minerals",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
     "09b90499-eb87-598d-a800-3c95f57b06d0": {
       "title": "Mohs Hardness Scale (U.S. National Park Service)",
       "authors": [],
@@ -7282,6 +7646,33 @@
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
+    "c4f0b178-1cd7-5887-a7e5-9db420e7cc73": {
+      "title": "Evaluation of Marble Alteration Processes",
+      "authors": [
+        "User7"
+      ],
+      "publisher": null,
+      "year": 2022,
+      "url": "https://reference-global.com/download/article/10.2478/bsmm-2022-0015.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "30e78934-e1c7-54fc-b089-9d528373200f": {
+      "title": "Advances in Rosin-Based Chemicals: The Latest Recipes, Applications and Future Trends",
+      "authors": [
+        "Szymon Kugler",
+        "Paula Ossowicz",
+        "Kornelia Malarczyk-Matusiak",
+        "Ewa Wierzbicka"
+      ],
+      "publisher": "Molecules",
+      "year": 2019,
+      "url": "https://web.archive.org/web/20250419181448/https://pmc.ncbi.nlm.nih.gov/articles/PMC6539233/",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "8c379996-f540-51c9-bec7-c23203925e5d": {
       "title": "Rajya Sabha, Department-related Parliamentary Standing Committee on Science & Technology, Environment & Forests, Two Hundred Sixty Second Report on Effects of Pollution on Taj (July 2015)",
       "authors": [
@@ -7304,6 +7695,21 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "1075a215-59e8-5159-9192-7499ff038ba7": {
+      "title": "LOSS COMPENSATION METHODS FOR STONE",
+      "authors": [
+        "GRISWOLD",
+        "JOHN",
+        "URICHECK",
+        "SARI"
+      ],
+      "publisher": "Permission-Implied",
+      "year": 1998,
+      "url": "https://cool.culturalheritage.org/jaic/articles/jaic37-01-007_7.html",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "0a6e478d-f5f9-571c-8ebf-e4936e6c9340": {
       "title": "How marble inlay products are made, marble inlay technique - Agra Marble Crafts : Unique Handicraft Products",
       "authors": [
@@ -7316,6 +7722,16 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
+    "bc0d0f7f-d282-5379-9ce2-5edf7e77a6eb": {
+      "title": "Lapis Lazuli Description",
+      "authors": [],
+      "publisher": "Gia",
+      "year": 2026,
+      "url": "https://www.gia.edu/lapis-lazuli-description-v1",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
     "0a3b26a2-7be8-5207-8261-ee1f906533fd": {
       "title": "Frieze Panel | V&A Explore The Collections",
       "authors": [
@@ -7326,6 +7742,30 @@
       "year": 2026,
       "url": "https://collections.vam.ac.uk/item/O15486/frieze-panel",
       "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "ac5e99e8-ecc0-5553-8f10-0ec7885745f3": {
+      "title": "Indian Minerals Yearbook 2020, Part III: Mineral Reviews, 30.22 Talc, Soapstone and Steatite",
+      "authors": [
+        "Indian Minerals"
+      ],
+      "publisher": null,
+      "year": 2021,
+      "url": "https://ibm.gov.in/writereaddata/files/07132021132729Talc%20Soapstone%20Steatite%202020.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "a5c43f01-1171-5705-8746-adb2359ab49b": {
+      "title": "Indian Minerals Yearbook 2022, Part III: Mineral Reviews, 30.19 Pyrophyllite",
+      "authors": [
+        "Indian Minerals"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://ibm.gov.in/writereaddata/files/17127560886616957878fcdpyrophyllite.pdf",
+      "kind": "OTHER",
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
@@ -7350,6 +7790,29 @@
       "url": "https://link.springer.com/article/10.1007/s12371-018-00343-0?error=cookies_not_supported&code=2375a924-f549-46c4-9465-a8437eb1976a",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Agra-Marble-Inlay"
+    },
+    "03e1e5c1-d3f8-5d50-b7c5-a53f5d9853fa": {
+      "title": "Processing Chemistry and Applications of Lac",
+      "authors": [
+        "Bangali Baboo",
+        "D. N. Goswami"
+      ],
+      "publisher": "Indian Council of Agricultural Research",
+      "year": 2010,
+      "url": "https://dn720503.ca.archive.org/0/items/processingchemis00unse/processingchemis00unse.pdf",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
+    "6376d66d-d3d8-579d-996d-24b3dfa72137": {
+      "title": "Turquoise is a prime example of an opaque colored stone that can be marketed both as a gem for jewelry and as an ornamental material.",
+      "authors": [],
+      "publisher": "Gia",
+      "year": 2026,
+      "url": "https://www.gia.edu/turquoise-description",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
     "d41569dd-19f0-593c-a2d4-ca172caadceb": {
@@ -7445,6 +7908,19 @@
       "year": 2020,
       "url": "https://presentations.copernicus.org/EGU2020/EGU2020-12693_presentation.pdf",
       "kind": "OTHER",
+      "reliability": "B",
+      "page": "Agra-Marble-Inlay"
+    },
+    "9e38fc87-663a-5b0f-b77f-c5a692948de5": {
+      "title": "An album containing fifty-three drawings depicting occupations. | Unknown | V&A Explore The Collections",
+      "authors": [
+        "Victoria",
+        "Albert Museum"
+      ],
+      "publisher": "Victoria and Albert Museum: Explore the Collections",
+      "year": 2026,
+      "url": "https://collections.vam.ac.uk/item/O19956/an-album-containing-fifty-three-painting-unknown",
+      "kind": "WEB_PAGE",
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
