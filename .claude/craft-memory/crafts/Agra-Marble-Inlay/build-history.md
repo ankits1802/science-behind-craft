@@ -1,6 +1,6 @@
 # Build lane: history (chapters 10 and 11)
 
-Agra Marble Inlay. Branch `craft-lane/agr-history`, from `deploy/craft/Agra-Marble-Inlay` (9e1c0fac), merged with b93b5db6. Files: `chapters/10-history.html`, `chapters/11-market.html`, `figures/fig-hist-parents.js`. Stitch passes with both chapters in place (83 cited sentences on the page, 9 numbered figures from this lane). `node --check` passes on the script. Facts refreshed with `stitch.mjs --fetch` twice (312, then 387 published facts); quotes read whole from `citations.json`, the same records `get_facts` serves.
+Agra Marble Inlay. Branch `craft-lane/agr-history`, from `deploy/craft/Agra-Marble-Inlay` (9e1c0fac), merged with b93b5db6. Files: `chapters/10-history.html`, `chapters/11-market.html`, `figures/fig-hist-parents.js`. Stitch passes with both chapters in place after `--fetch` (83 cited sentences on the page, 9 numbered figures from this lane); against the branch's committed `citations.json`, which predates the facts cited here, it stops at the first unknown fact, so run `--fetch` before stitching. `node --check` passes on the script. Facts refreshed with `stitch.mjs --fetch` twice (312, then 387 published facts); quotes read whole from `citations.json`, the same records `get_facts` serves.
 
 ## Figures built
 
