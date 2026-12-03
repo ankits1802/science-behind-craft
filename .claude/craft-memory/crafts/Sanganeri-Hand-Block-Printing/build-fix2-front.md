@@ -2,7 +2,7 @@
 
 Lane `fix2-front`, branch `craft-lane/sng-fix2-front`, made from `deploy/craft/Sanganeri-Hand-Block-Printing` at `c26a765f`. Files: `chapters/02-cloth.html`, `chapters/03-block.html`, `chapters/04-making.html`; `figures/fig-three-blocks.js` deleted (Fig. 11 no longer has a control). No new picture and no change to `img/credits.json`.
 
-Stitch passes with the six kin crafts: 873 cited sentences (878 before: five sentences cut or folded, listed below), 127 sources, 82 numbered figures, 27 figure scripts. Every remaining script in these chapters passes `node --check`. No browser was used; every changed drawing was rasterised in scratch with `sharp` (light and dark tokens, Arial for Plex) and looked at.
+Stitch passes with the six kin crafts: 873 cited sentences (878 before: five sentences cut or folded, listed below), 127 sources, 82 numbered figures, 27 figure scripts. After merging the craft branch at 7b9d1ffc (the other round 2 lanes), the stitch still passes: 749 cited sentences, 117 sources, 80 numbered figures. Every remaining script in these chapters passes `node --check`. No browser was used; every changed drawing was rasterised in scratch with `sharp` (light and dark tokens, Arial for Plex) and looked at.
 
 ## The motif, everywhere in these chapters
 
