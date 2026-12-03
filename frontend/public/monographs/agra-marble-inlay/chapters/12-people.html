@@ -30,7 +30,9 @@
 #fig-ppl-line .ln-ld { stroke: var(--ink-3); stroke-width: 1; }
 #fig-ppl-line .ln-end { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1.5; }
 #fig-ppl-line .ln-kz { fill: var(--chart-emph); stroke: var(--ink-1); stroke-width: 1; }
-#fig-ppl-line .vo { margin-top: var(--space-5); padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#fig-ppl-line .vo-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
+#fig-ppl-line .vo-row > * { min-width: 0; }
+#fig-ppl-line .vo { padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
 #fig-ppl-line .vo blockquote { margin: var(--space-3) 0 0; font: italic 400 var(--text-quote, var(--text-body-sm))/1.5 var(--font-reading); color: var(--ink-1); }
 #fig-ppl-line .vo blockquote p::before { content: "\201C"; }
 #fig-ppl-line .vo blockquote p::after { content: "\201D"; }
@@ -49,29 +51,20 @@
 #fig-ppl-body .bd-wheel-in { fill: none; stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 2 3; }
 #fig-ppl-body .bd-f { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; }
 #fig-ppl-body .bd-tip { fill: var(--madder-wash, var(--sunk)); stroke: var(--madder); stroke-width: 1.2; }
-#fig-ppl-dust .du-grid { stroke: var(--chart-grid); stroke-width: 1; }
 #fig-ppl-dust .du-base, #fig-ppl-dust .du-tk { stroke: var(--chart-axis-line); stroke-width: 1; }
-#fig-ppl-dust .du-glass { fill: none; stroke: var(--ink-3); stroke-width: 1.2; }
 #fig-ppl-dust .du-c { fill: var(--chart-series); }
+#fig-ppl-dust .du-rest { fill-opacity: 0.38; stroke: var(--ink-2); stroke-width: 1; }
+#fig-ppl-dust .du-sec { stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-ppl-dust .du-k { margin: 0 0 var(--space-3); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #fig-ppl-dust .du-m { fill: var(--chart-emph); }
-#fig-ppl-dust .du-men { stroke: var(--ink-1); stroke-width: 1.4; }
 #fig-ppl-dust .du-std { fill: var(--chart-band, var(--sunk)); fill-opacity: 0.18; stroke: var(--chart-reference); stroke-width: 1.2; stroke-dasharray: 3 4; }
-#fig-ppl-dust .du-more { fill: var(--chart-series); }
-#fig-ppl-dust .du-cut { fill: none; stroke: var(--chart-series); stroke-width: 1.4; }
-#fig-ppl-dust .du-lim { stroke: var(--chart-reference); stroke-width: 1.6; stroke-dasharray: 3 4; }
-#fig-ppl-dust .du-ldr { fill: none; stroke: var(--ink-3); stroke-width: 1; }
-#fig-ppl-dust .du-gy { margin-top: var(--space-6); }
-#fig-ppl-dust .du-at { stroke: var(--chart-series); stroke-width: 3; }
-#fig-ppl-dust .du-open { stroke: var(--chart-series); stroke-width: 2; stroke-dasharray: 2 4; }
 #fig-ppl-dust .du-notes { margin-top: var(--space-5); }
-#fig-ppl-dust .du-dif { fill: url(#fig-ppl-dust-hatch); stroke: var(--chart-differ); stroke-width: 1.2; }
-#fig-ppl-dust .du-hbg { fill: var(--sunk); }
-#fig-ppl-dust .du-hl { stroke: var(--chart-differ); stroke-width: 2; }
 #fig-ppl-dust .du-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-ppl-dust .du-pair > * { min-width: 0; }
 #fig-ppl-dust .du-key { margin-top: var(--space-3); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
 @media (min-width: 1024px) {
   #people .pp-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+  #fig-ppl-line .vo-row { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
   #fig-ppl-dust .du-pair, #fig-ppl-dust .du-notes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
 }
 </style>
@@ -199,10 +192,10 @@
 <li><span class="pp-who">The Federal, 2024</span><span class="s" data-src="5a46b4a0">Asan Khan, a 43-year-old inlay artisan of Taj Ganj, traces his family’s lineage in the craft back over 300 years, from his grandfather Haji Machin to his father Haji Munna Khan: “We are the 16th generation.”</span> <span class="s" data-src="39432be5">The Khan brothers refused to steer their children into parchin kari, noting that artisans reach peak productivity by 45 and that middlemen and retailers take the profits.</span></li>
 <li><span class="pp-who">Business Standard, 2025</span><span class="s" data-src="a211c875">Mohammed Zubair, 22, from a family of pietra dura artisans in Agra, told Business Standard that most artisans switched professions during the Covid-19 lockdown and were not keen to return, as profit margins were low.</span></li>
 </ol>
-<div class="vo"><p class="pp-k">In his own words</p><blockquote><p><span class="s" data-src="04060003">If we’re given incentives like the handloom sector, Pachchikari would become more popular and mainstream. Right now, there’s no platform where we can showcase the art and hence not many know about the huge gamut of things that it offers. Promotion and promulgation are the only things that could breathe life into this vanishing art.</span></p></blockquote><p class="say">Mohammed Zubair, to Business Standard, September 2025.</p></div>
-<div class="vo"><p class="pp-k">How the skill is learned</p><blockquote><p><span class="s" data-src="a7fa5160">We begin at an early age and the exposure is such that we absorb the skill as by osmosis!</span></p></blockquote><p class="say">Mudassar, an inlay artisan in Agra, to Deccan Herald.</p></div>
 </div>
-</div></div>
+</div>
+<div class="vo-row"><div class="vo"><p class="pp-k">In his own words</p><blockquote><p><span class="s" data-src="04060003">If we’re given incentives like the handloom sector, Pachchikari would become more popular and mainstream. Right now, there’s no platform where we can showcase the art and hence not many know about the huge gamut of things that it offers. Promotion and promulgation are the only things that could breathe life into this vanishing art.</span></p></blockquote><p class="say">Mohammed Zubair, to Business Standard, September 2025.</p></div>
+<div class="vo"><p class="pp-k">How the skill is learned</p><blockquote><p><span class="s" data-src="a7fa5160">We begin at an early age and the exposure is such that we absorb the skill as by osmosis!</span></p></blockquote><p class="say">Mudassar, an inlay artisan in Agra, to Deccan Herald.</p></div></div></div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
@@ -303,85 +296,46 @@
 <div class="spread"><figure class="kv-fig wide" id="fig-ppl-dust" data-facts="fc2d560f d028b5f5 375ad4a5 c8f867d9 1052b1c6 4d4370a7 8bbf4606 6d564b9f b6e77144 5054229a" aria-labelledby="fig-ppl-dust-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-ppl-dust-t">Dust, each reading where it was taken: Agra’s marble factory smokers breathe out less than control smokers; at Khambhat’s agate wheels silica runs above the standards, and a hood with a bag filter cut the dust by 93%</h3>
+<h3 class="chart-title" id="fig-ppl-dust-t">Dust, bench by bench: Agra’s marble factory smokers breathed out less than smokers far from the dust; at Khambhat’s agate wheels, silica in the air ran above the standards</h3>
 <p class="chart-dek"><span class="s" data-src="fc2d560f">In the 2011 study, marble factory workers who smoked had a mean FVC of 2.225 L and FEV1 of 1.798 L, against 2.661 L and 2.109 L among control smokers.</span> <span class="s" data-src="d028b5f5">FVC (p &lt; 0.001) and FEV1 (p &lt; 0.01) differed significantly between the control group and the marble factory workers who smoked.</span></p>
 </figcaption>
 <div class="fig-body"><div class="du-pair">
-<div><svg class="du-svg" viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-ppl-dust-ast fig-ppl-dust-asd"><title id="fig-ppl-dust-ast">Agra’s marble factory workers who smoked breathed out less than control smokers</title><desc id="fig-ppl-dust-asd">Four graduated cylinders on one scale of litres from 0 to 3. Forced vital capacity, FVC: control smokers living in Bareilly, 2.661 litres; marble factory workers in Agra who smoked, 2.225 litres; the difference significant at p less than 0.001. Forced expiratory volume in one second, FEV1: control smokers 2.109 litres; marble factory smokers 1.798 litres; significant at p less than 0.01.</desc>
-<line class="du-grid" x1="52" y1="220" x2="304" y2="220"/><line class="du-grid" x1="52" y1="190" x2="304" y2="190"/><line class="du-grid" x1="52" y1="160" x2="304" y2="160"/><line class="du-grid" x1="52" y1="130" x2="304" y2="130"/><line class="du-grid" x1="52" y1="100" x2="304" y2="100"/><line class="du-grid" x1="52" y1="70" x2="304" y2="70"/>
-<line class="du-base" x1="52" y1="250" x2="304" y2="250"/>
-<text class="ax" x="48" y="254" text-anchor="end">0</text>
-<text class="ax" x="48" y="194" text-anchor="end">1 L</text>
-<text class="ax" x="48" y="134" text-anchor="end">2 L</text>
-<text class="ax" x="48" y="74" text-anchor="end">3 L</text>
-<rect class="du-glass" x="58" y="64" width="48" height="186" rx="3"/><rect class="du-c" x="60" y="90.3" width="44" height="159.7"/><line class="du-men" x1="60" y1="90.3" x2="104" y2="90.3"/><text class="lab strong" x="82" y="56" text-anchor="middle">2.661</text>
-<rect class="du-glass" x="118" y="64" width="48" height="186" rx="3"/><rect class="du-m" x="120" y="116.5" width="44" height="133.5"/><line class="du-men" x1="120" y1="116.5" x2="164" y2="116.5"/><text class="lab strong" x="142" y="56" text-anchor="middle">2.225</text>
-<rect class="du-glass" x="190" y="64" width="48" height="186" rx="3"/><rect class="du-c" x="192" y="123.5" width="44" height="126.5"/><line class="du-men" x1="192" y1="123.5" x2="236" y2="123.5"/><text class="lab strong" x="214" y="56" text-anchor="middle">2.109</text>
-<rect class="du-glass" x="250" y="64" width="48" height="186" rx="3"/><rect class="du-m" x="252" y="142.1" width="44" height="107.9"/><line class="du-men" x1="252" y1="142.1" x2="296" y2="142.1"/><text class="lab strong" x="274" y="56" text-anchor="middle">1.798</text>
-<text class="lab strong" x="112" y="270" text-anchor="middle">FVC</text>
-<text class="lab" x="112" y="286" text-anchor="middle">p &lt; 0.001</text>
-<text class="lab strong" x="244" y="270" text-anchor="middle">FEV1</text>
-<text class="lab" x="244" y="286" text-anchor="middle">p &lt; 0.01</text>
-<rect class="du-c" x="14" y="8" width="14" height="10"/>
-<text class="lab" x="34" y="17">control smokers, Bareilly</text>
-<rect class="du-m" x="14" y="26" width="14" height="10"/>
-<text class="lab" x="34" y="35">marble factory smokers, Agra</text>
-</svg><p class="du-key">FVC is how much air a person can force out after a full breath; FEV1, how much in the first second.</p><svg class="du-svg du-gy" viewBox="0 0 328 128" data-fit role="img" aria-labelledby="fig-ppl-dust-cst fig-ppl-dust-csd"><title id="fig-ppl-dust-cst">NIOSH’s limits for calcium sulfate dust, beside the silica standards, on one scale</title><desc id="fig-ppl-dust-csd">A scale of milligrams per cubic metre of air from 0 to 10. NIOSH’s recommended exposure limits for calcium sulfate dust, of which gypsum is the dihydrate: 5 respirable and 10 total, as time-weighted averages. At the far left, the international standards for silica dust cited for Khambhat, 0.025 to 0.05, a sliver at this scale.</desc>
-<text class="lab k" x="14" y="16">CALCIUM SULFATE (GYPSUM) DUST</text>
-<text class="lab" x="14" y="33">NIOSH’s recommended limits, mg/m³</text>
-<rect class="du-std" x="24.7" y="70" width="0.7" height="26"/>
-<line class="du-lim" x1="164" y1="56" x2="164" y2="96"/>
-<line class="du-lim" x1="304" y1="56" x2="304" y2="96"/>
-<text class="lab strong" x="164" y="52" text-anchor="middle">respirable 5</text>
-<text class="lab strong" x="302" y="52" text-anchor="end">total 10</text>
-<polyline class="du-ldr" points="27.4,76 40,62"/>
-<text class="lab" x="44" y="66">silica standards</text>
-<line class="du-base" x1="24" y1="96" x2="304" y2="96"/>
-<line class="du-tk" x1="24" y1="96" x2="24" y2="101"/><text class="ax" x="24" y="116" text-anchor="middle">0</text><line class="du-tk" x1="80" y1="96" x2="80" y2="101"/><text class="ax" x="80" y="116" text-anchor="middle">2</text><line class="du-tk" x1="136" y1="96" x2="136" y2="101"/><text class="ax" x="136" y="116" text-anchor="middle">4</text><line class="du-tk" x1="192" y1="96" x2="192" y2="101"/><text class="ax" x="192" y="116" text-anchor="middle">6</text><line class="du-tk" x1="248" y1="96" x2="248" y2="101"/><text class="ax" x="248" y="116" text-anchor="middle">8</text><line class="du-tk" x1="304" y1="96" x2="304" y2="101"/><text class="ax" x="304" y="116" text-anchor="middle">10</text>
-</svg></div>
-<div><svg class="du-svg" viewBox="0 0 328 472" data-fit role="img" aria-labelledby="fig-ppl-dust-bst fig-ppl-dust-bsd"><title id="fig-ppl-dust-bst">Khambhat’s agate-stone work: silica dust in the air above the standards, and what studies found in the workers</title><desc id="fig-ppl-dust-bsd">Measured in Khambhat, Gujarat, among agate-stone workers. First, silica dust in milligrams per cubic metre of air on a scale from 0 to 0.12: international standards from 0.025 to 0.05; measured in the work, 0.11 to 0.12. Then seven rows on a scale of per cent: free silica in agate stones, over 60 per cent; silicosis among the workers, from 18 to 69 per cent across different studies, hatched because the studies differ; silicosis in 32 per cent of agate grinders; tuberculosis in 37 per cent of grinders against 4 per cent of controls; silicosis in 8 per cent of family members and neighbours living near the grinding; latent TB infection, 58 per cent of 463 workers tested; and dust exposure cut by 93 per cent by a hood, pipes, a suction motor and a bag filter.</desc>
-<defs><pattern id="fig-ppl-dust-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><rect class="du-hbg" width="6" height="6"/><line class="du-hl" x1="0" y1="0" x2="0" y2="6"/></pattern></defs>
-<text class="lab k" x="14" y="16">MEASURED IN KHAMBHAT, GUJARAT</text>
-<text class="lab" x="14" y="33">agate-stone workers</text>
-<text class="lab strong" x="14" y="62">Silica dust in the air, mg/m³</text>
-<rect class="du-std" x="82.3" y="88" width="58.4" height="12"/>
-<rect class="du-m" x="280.7" y="88" width="23.3" height="12"/>
-<line class="du-base" x1="24" y1="100" x2="304" y2="100"/>
-<line class="du-tk" x1="24" y1="100" x2="24" y2="105"/><text class="ax" x="24" y="134" text-anchor="middle">0</text><line class="du-tk" x1="94" y1="100" x2="94" y2="105"/><text class="ax" x="94" y="134" text-anchor="middle">0.03</text><line class="du-tk" x1="164" y1="100" x2="164" y2="105"/><text class="ax" x="164" y="134" text-anchor="middle">0.06</text><line class="du-tk" x1="234" y1="100" x2="234" y2="105"/><text class="ax" x="234" y="134" text-anchor="middle">0.09</text><line class="du-tk" x1="304" y1="100" x2="304" y2="105"/><text class="ax" x="304" y="134" text-anchor="middle">0.12</text>
-<text class="lab" x="111.5" y="82" text-anchor="middle">international standards</text>
-<text class="lab strong" x="111.5" y="118" text-anchor="middle">0.025–0.05</text>
-<text class="lab" x="304" y="82" text-anchor="end">measured</text>
-<text class="lab strong" x="304" y="118" text-anchor="end">0.11–0.12</text>
-<text class="lab strong" x="14" y="170">In the stone, the grinders and their neighbours</text>
-<text class="lab" x="24" y="192">free silica in agate · over 60%</text>
-<line class="du-at" x1="192" y1="196" x2="192" y2="210"/>
-<line class="du-open" x1="192" y1="203" x2="292.8" y2="203"/>
-<path class="du-more" d="M292.8 198L304 203L292.8 208Z"/>
-<text class="lab" x="24" y="230">silicosis, across studies · 18–69%</text>
-<rect class="du-dif" x="74.4" y="236" width="142.8" height="10"/>
-<text class="lab" x="24" y="268">silicosis in grinders · 32%</text>
-<rect class="du-m" x="24" y="274" width="89.6" height="10"/>
-<text class="lab" x="24" y="306">TB in grinders 37% · in controls 4%</text>
-<rect class="du-m" x="24" y="312" width="103.6" height="8"/>
-<rect class="du-c" x="24" y="322" width="11.2" height="8"/>
-<text class="lab" x="24" y="350">silicosis in family, neighbours · 8%</text>
-<rect class="du-m" x="24" y="356" width="22.4" height="10"/>
-<text class="lab" x="24" y="388">latent TB · 58% of 463 tested</text>
-<rect class="du-m" x="24" y="394" width="162.4" height="10"/>
-<text class="lab" x="24" y="426">dust cut by a hood and bag filter · 93%</text>
-<rect class="du-cut" x="24" y="432" width="260.4" height="10"/>
-<line class="du-base" x1="24" y1="446" x2="304" y2="446"/>
-<line class="du-tk" x1="24" y1="446" x2="24" y2="451"/><text class="ax" x="24" y="464" text-anchor="middle">0%</text><line class="du-tk" x1="94" y1="446" x2="94" y2="451"/><text class="ax" x="94" y="464" text-anchor="middle">25%</text><line class="du-tk" x1="164" y1="446" x2="164" y2="451"/><text class="ax" x="164" y="464" text-anchor="middle">50%</text><line class="du-tk" x1="234" y1="446" x2="234" y2="451"/><text class="ax" x="234" y="464" text-anchor="middle">75%</text><line class="du-tk" x1="304" y1="446" x2="304" y2="451"/><text class="ax" x="304" y="464" text-anchor="middle">100%</text>
-</svg><p class="du-key">Hatched: the studies differ, and the band runs from the lowest rate reported to the highest. Outlined: a cut in exposure, not a share of people.</p></div>
+<div class="du-bench"><p class="du-k">Agra · marble factories, 2011</p><svg class="du-svg" viewBox="0 0 328 204" data-fit role="img" aria-labelledby="fig-ppl-dust-ast fig-ppl-dust-asd"><title id="fig-ppl-dust-ast">Agra’s marble factory workers who smoked breathed out less, and less in the first second, than control smokers living far away</title><desc id="fig-ppl-dust-asd">Two breaths drawn on one ruler of litres from 0 to 3, Agra’s first. Marble factory workers in Agra who smoked: 1.798 litres forced out in the first second, FEV1, of a full forced breath of 2.225 litres, FVC. Control smokers living far away in Bareilly: 2.109 litres in the first second, of a full forced breath of 2.661 litres. The darker part of each breath is the first second; the lighter part is the rest of the breath.</desc>
+<text class="lab strong" x="24" y="18">Marble factory smokers, Agra</text>
+<rect class="du-m" x="24" y="28" width="167.8" height="22" rx="2"/>
+<rect class="du-m du-rest" x="191.8" y="28" width="39.9" height="22"/>
+<line class="du-sec" x1="191.8" y1="24" x2="191.8" y2="54"/>
+<text class="lab" x="236" y="44">2.225 L</text>
+<text class="lab" x="191.8" y="70" text-anchor="middle">1.798 in the first second</text>
+<text class="lab strong" x="24" y="100">Control smokers, Bareilly</text>
+<rect class="du-c" x="24" y="110" width="196.8" height="22" rx="2"/>
+<rect class="du-c du-rest" x="220.8" y="110" width="51.6" height="22"/>
+<line class="du-sec" x1="220.8" y1="106" x2="220.8" y2="136"/>
+<text class="lab" x="276" y="126">2.661 L</text>
+<text class="lab" x="220.8" y="152" text-anchor="middle">2.109 in the first second</text>
+<line class="du-base" x1="24" y1="172" x2="304" y2="172"/>
+<line class="du-tk" x1="24" y1="172" x2="24" y2="177"/><text class="ax" x="24" y="192" text-anchor="middle">0</text><line class="du-tk" x1="117.3" y1="172" x2="117.3" y2="177"/><text class="ax" x="117.3" y="192" text-anchor="middle">1 L</text><line class="du-tk" x1="210.7" y1="172" x2="210.7" y2="177"/><text class="ax" x="210.7" y="192" text-anchor="middle">2 L</text><line class="du-tk" x1="304" y1="172" x2="304" y2="177"/><text class="ax" x="304" y="192" text-anchor="middle">3 L</text>
+</svg><p class="du-key">Each bar is one full forced breath, its FVC; the darker part is the air forced out in its first second, its FEV1.</p></div>
+<div class="du-bench"><p class="du-k">Khambhat · agate grinding, Gujarat</p><svg class="du-svg" viewBox="0 0 328 120" data-fit role="img" aria-labelledby="fig-ppl-dust-bst fig-ppl-dust-bsd"><title id="fig-ppl-dust-bst">At Khambhat’s agate wheels, silica dust in the air ran above the international standards</title><desc id="fig-ppl-dust-bsd">Measured in Khambhat, Gujarat, in agate-stone work, not in Agra: silica dust in milligrams per cubic metre of air, on a scale from 0 to 0.12. The international standards span 0.025 to 0.05; the dust measured in the work, 0.11 to 0.12.</desc>
+<text class="lab strong" x="14" y="16">Silica dust in the air, mg/m³</text>
+<rect class="du-std" x="82.3" y="42" width="58.4" height="14"/>
+<rect class="du-m" x="280.7" y="42" width="23.3" height="14"/>
+<line class="du-base" x1="24" y1="56" x2="304" y2="56"/>
+<line class="du-tk" x1="24" y1="56" x2="24" y2="61"/><text class="ax" x="24" y="76" text-anchor="middle">0</text><line class="du-tk" x1="94" y1="56" x2="94" y2="61"/><text class="ax" x="94" y="76" text-anchor="middle">0.03</text><line class="du-tk" x1="164" y1="56" x2="164" y2="61"/><text class="ax" x="164" y="76" text-anchor="middle">0.06</text><line class="du-tk" x1="234" y1="56" x2="234" y2="61"/><text class="ax" x="234" y="76" text-anchor="middle">0.09</text><line class="du-tk" x1="304" y1="56" x2="304" y2="61"/><text class="ax" x="304" y="76" text-anchor="middle">0.12</text>
+<text class="lab" x="111.5" y="36" text-anchor="middle">international standards</text>
+<text class="lab strong" x="111.5" y="96" text-anchor="middle">0.025–0.05</text>
+<text class="lab" x="304" y="36" text-anchor="end">measured</text>
+<text class="lab strong" x="304" y="96" text-anchor="end">0.11–0.12</text>
+</svg><p class="du-key">Measured at Khambhat’s agate benches, not in Agra. What the studies found in Khambhat’s workers is in the notes beneath.</p></div>
 </div>
 <ul class="pp-list du-notes">
-<li><span class="pp-who">Rupani and colleagues, 2024, on Khambhat</span><span class="s" data-src="375ad4a5">Rupani and colleagues, studying Khambhat’s agate-stone workers, state that agate stones contain over 60% free silica.</span> <span class="s" data-src="c8f867d9">They report silica dust of 0.11 to 0.12 mg/m3 in Khambhat’s agate-stone work, substantially exceeding international standards of 0.025 to 0.05 mg/m3.</span></li>
-<li><span class="pp-who">Rupani and colleagues, 2024, on Khambhat</span><span class="s" data-src="1052b1c6">Studies have reported silicosis prevalence among Khambhat’s agate-stone workers ranging from 18 to 69%.</span> <span class="s" data-src="4d4370a7">Of 463 agate-stone workers tested in Khambhat, 58% were positive for latent TB infection, nearly double the burden of the general population.</span></li>
-<li><span class="pp-who">Bhagia and Sadhu, on Khambhat</span><span class="s" data-src="8bbf4606">A study of Khambhat’s agate industry found silicosis in 32% and tuberculosis in 37% of agate grinders, against tuberculosis in 4% of controls.</span> <span class="s" data-src="6d564b9f">Silicosis was found in 8% of the non-grinders, family members and neighbours living near the agate-grinding facilities.</span></li>
-<li><span class="pp-who">Bhagia and Sadhu, on Khambhat</span><span class="s" data-src="921242a7">In Khambhat’s agate industry, making articles involves baking the stones, chipping, grinding, drilling and polishing, and of all these processes grinding is the most hazardous.</span> <span class="s" data-src="b6e77144">A dust control device for Khambhat’s agate-grinding machines, with a hood, flexible pipes, a 0.5 HP suction motor and a bag filter, reduced dust exposure by 93%.</span></li>
-<li><span class="pp-who">NIOSH, calcium sulfate</span><span class="s" data-src="60a41c1f">NIOSH lists the symptoms of exposure to calcium sulfate, of which gypsum is the dihydrate form, as irritation of the eyes, skin and upper respiratory system, conjunctivitis, rhinitis and nosebleed.</span> <span class="s" data-src="5054229a">Its recommended exposure limit for calcium sulfate dust is 10 mg/m3 total and 5 mg/m3 respirable, as time-weighted averages.</span></li>
-<li><span class="pp-who">Lung India, on Shakarpur in Khambhat</span><span class="s" data-src="792b9130">At a clinic in Shakarpur, Khambhat, where agate polishing units work from houses, 85 of 123 symptomatic patients (69.1%) were confirmed as having silicosis.</span> <span class="s" data-src="19a5ee9a">Because Shakarpur’s agate polishing is a family business at home, family members are also exposed, and a day care centre separates workers’ children from the dust during working hours.</span></li>
-<li><span class="pp-who">IARC, 2024, on talc</span><span class="s" data-src="fadc04f8">On 5 July 2024 the International Agency for Research on Cancer classified talc as probably carcinogenic to humans (Group 2A), on limited evidence in humans for ovarian cancer and sufficient evidence in experimental animals.</span> <span class="s" data-src="11174bfe">IARC notes that occupational exposure to talc occurs in mining, milling or processing it and in making talc-containing products, and that talc contaminated with asbestos may still expose workers to asbestos.</span> The GI’s own words on which of Agra’s softer beds harm the artisan: <a class="kv-figref inline" href="#fig-beds" data-fig-ref></a>.</li>
+<li><span class="pp-who">Agra’s alabaster bed · NIOSH, on calcium sulfate</span><span class="s" data-src="60a41c1f">NIOSH lists the symptoms of exposure to calcium sulfate, of which gypsum is the dihydrate form, as irritation of the eyes, skin and upper respiratory system, conjunctivitis, rhinitis and nosebleed.</span> <span class="s" data-src="5054229a">Its recommended exposure limit for calcium sulfate dust is 10 mg/m3 total and 5 mg/m3 respirable, as time-weighted averages.</span> <span class="s" data-src="53f449b6 e0dd505a">Agra’s stone handicrafts are made partly from alabaster, which the GI application describes as a gypsum-type stone.</span> <a class="kv-figref inline" href="#fig-beds" data-fig-ref></a></li>
+<li><span class="pp-who">Talc · IARC, 2024</span><span class="s" data-src="fadc04f8">On 5 July 2024 the International Agency for Research on Cancer classified talc as probably carcinogenic to humans (Group 2A), on limited evidence in humans for ovarian cancer and sufficient evidence in experimental animals.</span> <span class="s" data-src="11174bfe">IARC notes that occupational exposure to talc occurs in mining, milling or processing it and in making talc-containing products, and that talc contaminated with asbestos may still expose workers to asbestos.</span></li>
+<li><span class="pp-who">Khambhat agate · Rupani and colleagues, 2024</span><span class="s" data-src="375ad4a5">Rupani and colleagues, studying Khambhat’s agate-stone workers, state that agate stones contain over 60% free silica.</span> <span class="s" data-src="c8f867d9">They report silica dust of 0.11 to 0.12 mg/m3 in Khambhat’s agate-stone work, substantially exceeding international standards of 0.025 to 0.05 mg/m3.</span></li>
+<li><span class="pp-who">Khambhat agate · Rupani and colleagues, 2024</span><span class="s" data-src="1052b1c6">Studies have reported silicosis prevalence among Khambhat’s agate-stone workers ranging from 18 to 69%.</span> <span class="s" data-src="4d4370a7">Of 463 agate-stone workers tested in Khambhat, 58% were positive for latent TB infection, nearly double the burden of the general population.</span></li>
+<li><span class="pp-who">Khambhat agate · Bhagia and Sadhu</span><span class="s" data-src="8bbf4606">A study of Khambhat’s agate industry found silicosis in 32% and tuberculosis in 37% of agate grinders, against tuberculosis in 4% of controls.</span> <span class="s" data-src="6d564b9f">Silicosis was found in 8% of the non-grinders, family members and neighbours living near the agate-grinding facilities.</span></li>
+<li><span class="pp-who">Khambhat agate · Bhagia and Sadhu</span><span class="s" data-src="921242a7">In Khambhat’s agate industry, making articles involves baking the stones, chipping, grinding, drilling and polishing, and of all these processes grinding is the most hazardous.</span> <span class="s" data-src="b6e77144">A dust control device for Khambhat’s agate-grinding machines, with a hood, flexible pipes, a 0.5 HP suction motor and a bag filter, reduced dust exposure by 93%.</span></li>
+<li><span class="pp-who">Khambhat agate · Lung India, on Shakarpur</span><span class="s" data-src="792b9130">At a clinic in Shakarpur, Khambhat, where agate polishing units work from houses, 85 of 123 symptomatic patients (69.1%) were confirmed as having silicosis.</span> <span class="s" data-src="19a5ee9a">Because Shakarpur’s agate polishing is a family business at home, family members are also exposed, and a day care centre separates workers’ children from the dust during working hours.</span></li>
 </ul>
 </div>
 <div class="fig-foot">
