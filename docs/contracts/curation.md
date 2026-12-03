@@ -428,7 +428,8 @@ already meets every item; the checker catches some, the critic the rest.
   past it, PDF through
   pypdf (`app.fetcher.pdf.pdf_text`, up to 2,000 pages), plain text as is. A server's wrong
   content type is corrected by sniffing (`%PDF-`, a leading `<`).
-- When the live page refuses (an HTTP error, a failed connection, no extractable text), the
+- When the live page refuses (an HTTP error, a failed connection, no extractable text, a PDF
+  text layer that reads as noise, decision 0272), the
   source's `archivedUrl`, else the latest Wayback Machine capture with status 200 (the CDX
   index), is read in its raw form (`<timestamp>id_`).
 - HTML tables (`tools/curation/tables.py`): trafilatura keeps some tables and drops others (the

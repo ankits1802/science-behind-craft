@@ -9,15 +9,20 @@ from pypdf.errors import LimitReachedError
 from pypdf.generic import DictionaryObject, StreamObject
 
 from app.research.fetcher import PDF_MAX_DECOMPRESSED_BYTES, PDF_MAX_PAGES, FetchRefused, PageMetadata
+from app.research.legible_text import legible_text
 from app.sources.records import partial_date_of
 
 from .metadata_text import metadata_text, metadata_title
 
-__all__ = ["pdf_text"]
+__all__ = ["ILLEGIBLE", "pdf_text"]
 
 FORM_SUBTYPE = "/Form"
 TYPE1_SUBTYPE = "/Type1"
 TYPE1_FONT_FILES = ("/FontFile", "/FontFile3")
+ILLEGIBLE = (
+    "the text layer reads as noise because its fonts map letters to other glyphs, so no quote "
+    "can be matched in it; read another copy of the source or supply its text"
+)
 STREAM_LIMITS = (
     "zlib_maximum_output_length",
     "lzw_maximum_output_length",
@@ -48,7 +53,10 @@ def pdf_text(
     text = "\n\n".join(t for t in texts if t.strip())
     if not text.strip():
         raise FetchRefused(url, "PARSE_FAILED", "the PDF has no text layer")
-    return text, page_count > max_pages, metadata
+    legible = legible_text(text)
+    if legible is None:
+        raise FetchRefused(url, "PARSE_FAILED", ILLEGIBLE)
+    return legible, page_count > max_pages, metadata
 
 
 @dataclass
