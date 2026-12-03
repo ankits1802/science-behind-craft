@@ -323,3 +323,9 @@ Not re-sent (already fixed under another key by the people lane):
 | sng-people-023 | fixed as sng-people-062 | af7d875c-9451-4df0-8063-a97a6285a6db |
 | sng-people-032 | fixed as sng-people-063 | c5af8946-5b13-4b5e-8b16-2a1e86d56293 |
 | sng-people-035 | fixed as sng-people-064 | d767cfbb-a01c-448e-b1f0-186848b8d127 |
+
+## Wave 2 and the gaps lane, settled 2026-12-03
+
+Read from the QueuedProposal table on the box:
+- **Wave 2 (`sng-wave2-*`):** 62 proposals; 51 published, 11 refused (10 NOVELTY, 1 DUPLICATE: the facts are already held, so nothing to re-send).
+- **Gaps lane (`sng-gaps-*`):** 21 proposals; 18 published, 3 refused (2 QUOTES, 1 NOVELTY). The lane re-sent what it could and logged the rest in `research-gaps-2.md`.
