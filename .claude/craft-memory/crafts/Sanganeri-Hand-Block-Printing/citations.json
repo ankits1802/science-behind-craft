@@ -31,6 +31,28 @@
         }
       ]
     },
+    "31fd2a3d-043d-41dc-a9ea-9e2470cf6285": {
+      "text": "A 2013 study warned that the high chloride and sodium in four of the Sanganer groundwater sources it sampled may cause health effects such as congestive heart failure and hypertension.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "When an excess chloride concentration is present with excess sodium, it may cause congestive heart failure and hypertension [21]. In sources G 5 to G 8 , chloride and sodium concentrations are high; therefore, such health effects may occur.",
+          "locator": "p. 279, section 3.4, lines 312-314"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Eleven groundwater samples, collected from various locations of Sanganer",
+          "locator": "Abstract, line 22"
+        }
+      ]
+    },
     "3d5eaaca-4e6e-4824-ae7a-234cef75a484": {
       "text": "A 2025 study of Sanganer printing found its colours cost INR 180 per litre bought in smaller artisanal batches, against INR 40 per litre at mass-production rates.",
       "field": "OVERVIEW",
@@ -77,6 +99,43 @@
         }
       ]
     },
+    "6b6041eb-e77b-4a4d-8a25-64ab4f14707e": {
+      "text": "A rounded block handle 109.35 mm long and 38.9 mm across lowered the RULA arm-and-wrist score from 5 to 3, and wrist or hand complaints from 66.3% to 36.3% of the 80 workers studied.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Wrists/hands 53 66.3 29 36.3 45.3",
+          "locator": "p. 25, Table 2, line 196"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "final grand score for the developed hand block tool was found out to be 3.",
+          "locator": "p. 26, section 5.3, line 220"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "RULA technique resulted as final score of arm and wrists for the existing conditions were found out to be 5.",
+          "locator": "p. 26, section 5.3, lines 218-219"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Data related to musculoskeletal discomfort were collected from 80 workers (age group 18-60 years) using questionnaire.",
+          "locator": "p. 19, abstract, lines 13-14"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Rounded handles minimize compression on the palm.",
+          "locator": "p. 24, line 157"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "The current research team has provided handle length of 109.35 mm and handle diameter of 38.9 mm, using the anthropometric data for worker.",
+          "locator": "p. 24, section 4.4, lines 152-153"
+        }
+      ]
+    },
     "70f2f227-27b3-46f4-872f-4dd7d98ff42c": {
       "text": "A study of Jaipur's block and screen printing in the Indian Textile Journal says almost four-fifths of printing is done on screens, and that screen printing gained recognition in the mid 1970s, taken up mainly by the Khatri community.",
       "field": "OVERVIEW",
@@ -99,6 +158,45 @@
         }
       ]
     },
+    "062713e9-81dd-4a61-a2d0-7d60513274b2": {
+      "text": "A survey of Sanganer's Chhipa hand-block printers took the town's 250 printing units as its frame and covered 681 men and 34 women.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "A total of 250 hand-block printing units were present in Sanganer that formed sampling frame.",
+          "locator": "p. 3, Research Methods, lines 63-64"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        }
+      ]
+    },
+    "3a476141-0326-44ab-a224-983ebe32b9d7": {
+      "text": "A survey of Sanganer's Chhipa printers found many artisans living in the printing unit itself to save the rent of a home.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "There were many artisans who were living in the unit itself to save the rent of home.",
+          "locator": "p. 5, lines 146-147"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        }
+      ]
+    },
     "cc7485df-b670-580a-89d3-3db834c22e46": {
       "text": "Alum paste fixes the red dye only where it was applied.",
       "field": "OVERVIEW",
@@ -108,6 +206,28 @@
           "sourceId": "8a32aea5-44f7-5a50-942b-97534f0e5d8e",
           "quote": "The red printed fabric was block printed with a paste of the mordant alum, which fixes the red dye to the cotton fiber, but only in the areas where it was applied (fig.",
           "locator": "§ \"Indian Block-Printed Textiles: Past and Present\""
+        }
+      ]
+    },
+    "82c07abc-56d4-4ccb-a173-1dd522c015e8": {
+      "text": "Among Chhipa printers surveyed in Sanganer, 48.2% of the men but 88.2% of the women were permanent residents of Jaipur.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Permanent Resident of Jaipur Yes 48.2 (328) 88.2 (30)",
+          "locator": "p. 6, Table 1, lines 156-157"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
         }
       ]
     },
@@ -397,6 +517,38 @@
         }
       ]
     },
+    "c326674c-32ae-4841-b5e5-75f1e3659b54": {
+      "text": "In a 2013 Sanganer study only 3 of eleven groundwater sources had nitrate within the desirable 45 mg/L, the rest lying between that and the permissible 100 mg/L; reduced to nitrite in the body, nitrate can cause methemoglobinemia.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Eleven groundwater samples, collected from various locations of Sanganer",
+          "locator": "Abstract, line 22"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Nitrate concentration in only 3 sources (G 2 , G 3 , and G 9) was within the maximum desirable limit (45 mg/L), while in the remaining sources it was between the maximum desirable limit and maximum permissible",
+          "locator": "p. 279, section 3.4, lines 330-331"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "the condition called methemoglobinemia or blue baby syndrome causes cyanosis",
+          "locator": "p. 280, section 3.4, line 340"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "limit (100 mg/L). Nitrate itself does not show toxic effects, but in human body, when it is reduced to nitrite, it creates various serious unhealthy effects.",
+          "locator": "p. 280, section 3.4, lines 334-335"
+        }
+      ]
+    },
     "50e84b56-3552-4030-aa64-cf7be594593d": {
       "text": "In a 2025 study, printing a standard cotton sari in Sanganer took three skilled kaarigars working from 9 AM to 6 PM for three days, and its labour cost INR 9,000, or INR 1,000 per artisan a day.",
       "field": "OVERVIEW",
@@ -428,6 +580,119 @@
           "sourceId": "154da401-b6ad-579b-b3d6-dd826ad99d3b",
           "quote": "The town of Sanganer, where this piece was made, was (and still is) renowned as a centre for high-quality block-printed cotton cloth which was established to serve the needs of the nearby Jaipur court.",
           "locator": "line 6"
+        }
+      ]
+    },
+    "f34a673c-a95b-4460-864b-a8c04e9f41fa": {
+      "text": "In a survey of 80 hand block printing workers using the existing block, 66.3% reported musculoskeletal disorders of the wrists or hands, 61.3% of the shoulders, 53.8% of the elbows and 48.8% of the lower back.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Data related to musculoskeletal discomfort were collected from 80 workers (age group 18-60 years) using questionnaire.",
+          "locator": "p. 19, abstract, lines 13-14"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Table 2. Prevalence of MSDs among workers for existing and developed tool",
+          "locator": "p. 25, Table 2, line 175"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Lower back 39 48.8 21 26.3 46.2",
+          "locator": "p. 25, Table 2, line 197"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Wrists/hands 53 66.3 29 36.3 45.3",
+          "locator": "p. 25, Table 2, line 196"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Shoulders 49 61.3 32 40.0 34.7",
+          "locator": "p. 25, Table 2, line 193"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "Elbows 43 53.8 28 35.0 34.9",
+          "locator": "p. 25, Table 2, line 195"
+        }
+      ]
+    },
+    "caae7579-672a-48cd-81bb-dd7c61ddbbb1": {
+      "text": "In a survey of Sanganer's Chhipa printers, 79.7% of the men but 58.8% of the women felt adequately compensated, and the author writes that the women were dissatisfied because they were paid less.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Adequately Compensated Yes 79.7 (543) 58.8 (20)",
+          "locator": "p. 6, Table 1, lines 172-173"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "In Sangaeri print industry also the women are dissatisfied because they were paid lesser.",
+          "locator": "p. 5, lines 133-134"
+        }
+      ]
+    },
+    "dd9f4b12-6c34-40b4-a4c5-aeeda4dfccee": {
+      "text": "In a survey published in February 2019, 51.8% of Sanganer's 681 male Chhipa printers earned Rs 5000 to 10000 a month and 38.8% Rs 10001 to 15000, while 26.5% of the 34 women earned below Rs 5000.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Monthly Income Below 5000 .6 (4) 26.5 (9)",
+          "locator": "p. 6, Table 1, lines 175-176"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "5000-10000 51.8 (353) 64.7 (22)",
+          "locator": "p. 6, Table 1, line 177"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Vol. 9 Issue 2, February 2019,",
+          "locator": "p. 1, line 2"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "10001-15000 38.8 (264) 8.8 (3)",
+          "locator": "p. 6, Table 1, line 178"
+        }
+      ]
+    },
+    "d24421f1-7d0d-4686-a7e7-64070bebd13b": {
+      "text": "In hand block textile printing, work is mostly done standing for 30 minutes to 2 hours at a stretch, extending to 8 to 10 hours as required, with high static muscular loads on the forearm.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "The work was mainly light with high static muscular loads on the forearm.",
+          "locator": "p. 21, section 3, line 75"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "In the hand block textile printing industries, activities were mostly carried out for long periods in a standing position from 30 minutes to 2 hours and extended from 8 to 10 hours depending upon requirements.",
+          "locator": "p. 21, section 3, lines 73-75"
         }
       ]
     },
@@ -657,6 +922,55 @@
           "sourceId": "9d2745ce-555e-5613-99d2-8fe95b3ad63f",
           "quote": "Golden Research Thoughts | Volume 3 | Issue 7 | Jan 2014",
           "locator": "p. 1, line 174"
+        }
+      ]
+    },
+    "c940f8f1-24f5-49b1-a3db-aa07d5e30810": {
+      "text": "Of Chhipa printers surveyed in Sanganer, 15.7% of the men and 29.4% of the women had no education, and 41.2% of the women had studied to primary level.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "No Education 15.7 (107) 29.4 (10)",
+          "locator": "p. 6, Table 1, line 165"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Primary 27 (184) 41.2 (14)",
+          "locator": "p. 6, Table 1, line 166"
+        }
+      ]
+    },
+    "59060921-8271-4061-9937-3905b996618e": {
+      "text": "Of the 681 male Chhipa printers surveyed in Sanganer, 84.3% were Hindu and 15.7% Muslim, and all 34 women surveyed were Hindu.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Hindu 84.3 (574) 100 (34) Muslim 15.7 (107) 0.0",
+          "locator": "p. 6, Table 1, lines 154-155"
         }
       ]
     },
@@ -1040,6 +1354,18 @@
         }
       ]
     },
+    "8df09925-7717-44ca-9e0e-5fbd0a1b5aa9": {
+      "text": "The Rajputana Gazetteer listed Sanganer chintz, with cotton, grain, oil-seeds and coarse cloth, among the main exports of Jaipur State carried by the railway.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "Some of the other main articles of export, such as cotton, grain, oil-seeds, coarse cloth, Sanganer chintz, &c., are also carried bytherailway.",
+          "locator": "Jaipur, Trade Routes, p. 154, lines 6949-6951"
+        }
+      ]
+    },
     "872da988-ef48-4ac1-bbf2-5fe11cbf5555": {
       "text": "The Sanganer artisans surveyed for a 2025 study agreed that they were not adequately paid for their work, effort and skill, and none wanted their children to follow in their footsteps.",
       "field": "OVERVIEW",
@@ -1091,6 +1417,23 @@
         }
       ]
     },
+    "e3a987cf-6b1b-49e0-9635-7e6dd1b00b3a": {
+      "text": "The handle of the existing printing block is about 30-50 mm long and 5-10 mm thick, too short, so it compresses the middle of the palm and bends the worker's wrist from neutral.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "The worker's wrist is bent from neutral position during working with existing hand block tool and the main problem was unnecessary compression in the middle of the palm due to short handle length.",
+          "locator": "p. 24, section 4.4, lines 147-148"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "The handle of the existing hand block tool is shorter in length and thickness, being about 30-50 mm and 5-10 mm respectively.",
+          "locator": "p. 24, section 4.4, lines 149-150"
+        }
+      ]
+    },
     "3477a09a-742f-49ab-bf00-e92414a24aea": {
       "text": "The twelve Sanganer market dyes tested for mutagenicity in 2007 were Red 12B, Navy blue, Turqish blue, Grey, Solar brown, Golden top, Black, Parrot green, Sky blue, Khaki, Lemon top and Moongia green.",
       "field": "OVERVIEW",
@@ -1120,6 +1463,65 @@
           "sourceId": "7365bdde-ae11-5767-8d23-04f9e25dcbc3",
           "quote": "Dyes (12) were obtained at random basis from local Sanganer market.",
           "locator": "p. 124, Materials and Methods, lines 82-83"
+        }
+      ]
+    },
+    "9ad4a10d-a65b-4913-992d-1d83c11cff36": {
+      "text": "Two groundwater sources in a 2013 Sanganer study had fluoride above the permissible limit of 1.5 mg/L, and their long-term use may cause dental fluorosis.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "maximum permissible limit (1.5 mg/L). In 2 sources (G 5 and G 9) it is above the maximum permissible limit.",
+          "locator": "p. 280, section 3.4, lines 343-344"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "The long-term use of groundwater from sources G 5 and G 9 may cause dental fluorosis.",
+          "locator": "p. 280, section 3.4, line 347"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Eleven groundwater samples, collected from various locations of Sanganer",
+          "locator": "Abstract, line 22"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        }
+      ]
+    },
+    "3ff45650-8cae-4d71-b65b-1c3a68a91cb6": {
+      "text": "Women join Sanganer's hand-block printing to supplement household income rather than as main earners, a survey found, and 41.2% of its 34 women were 46 or older against 5.9% aged 15 to 25.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Particulars Male (n=681) Female (n=34)",
+          "locator": "p. 6, Table 1, line 152"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Age of the Respondent 15-25 27.5 (187) 5.9 (2)",
+          "locator": "p. 6, Table 1, lines 159-160"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Women enter profession not as a main earner for their family but to supplement the household income.",
+          "locator": "p. 4, lines 105-106"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "46 & Above 26.4 (180) 41.2 (14)",
+          "locator": "p. 6, Table 1, line 163"
         }
       ]
     },
@@ -1409,6 +1811,35 @@
         }
       ]
     },
+    "e89b49e9-ae2c-4512-8250-3838c13eb696": {
+      "text": "Crookes wrote that even as late as the middle of the first quarter of his century, field bleaching and boiling in bran-water were the chief modes of clearing madder-dyed goods.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "Even as late as the middle of the first quarter of this century field bleaching and boiling the goods in bran-water were the chief modes of clearing in use.",
+          "locator": "p. 312, lines 14380-14381"
+        },
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "When madder-dyed goods leave the beck the white portions of the fabric are very much soiled",
+          "locator": "p. 311, lines 14370-14371"
+        }
+      ]
+    },
+    "b4b6d002-783e-4112-97f3-aed2435ff80e": {
+      "text": "Crookes wrote that madder-dyed goods leave the dye beck with their white portions very much soiled and their colours flat and not quite so fast as desirable.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "When madder-dyed goods leave the beck the white portions of the fabric are very much soiled, the colours are flat, without life or brilliancy, and are not quite so fast as is desirable.",
+          "locator": "p. 311, lines 14370-14372"
+        }
+      ]
+    },
     "756e697b-6f70-5014-8497-0f790f75258e": {
       "text": "Dabu acts as a mechanical resist that keeps dye from covered areas; it is used only for indigo patterns and, being thick and sticky, gives no sharp definition.",
       "field": "PROCESS",
@@ -1540,6 +1971,40 @@
         }
       ]
     },
+    "ceb69143-69c5-4a85-83e2-664334271bd6": {
+      "text": "In an ergonomic study, a skilled worker printed 27 metres of fabric a day with the traditional hand block against 35 metres with modified working conditions, and worked 41 minutes without rest against 57.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "a skilled workers can print 35 meters of fabric in a day with modified working condition compared to 27 meters with traditional hand block tool.",
+          "locator": "p. 27, section 5.4, lines 238-239"
+        },
+        {
+          "sourceId": "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc",
+          "quote": "an average worker can work 57 minutes without resting in spite of 41 minutes with conventional conditions.",
+          "locator": "p. 27, section 5.4, lines 235-236"
+        }
+      ]
+    },
+    "f4355076-255f-4cf3-9745-71d4dea70ab9": {
+      "text": "In crofting, Crookes wrote, linen yarn being bleached was spread on grass in the sunlight, and if often wetted with water and turned it became white in a few days.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "White Bieaching Linen Yarn. On the small scale the yarn may be boiled in a lye of soda-ash",
+          "locator": "p. 58, paragraphs 3072-3073"
+        },
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "it must be rinsed, and crofted, or spread on the grass exposed to the sunlight ; and if it is often wetted with water and turned it will become perfe@tly white in a few days.",
+          "locator": "p. 58, paragraphs 3076-3078"
+        }
+      ]
+    },
     "3e760c08-9613-53b7-93ba-d39354fe5fc3": {
       "text": "In sun bleaching the cloth is laid flat on a river bed and sprinkled with a mild solution of cow dung and water, again as it dries.",
       "field": "PROCESS",
@@ -1593,6 +2058,33 @@
         }
       ]
     },
+    "dcc162e2-55d7-4fb5-b91b-a47214c1fa10": {
+      "text": "Madras Presidency cotton painters, Hadaway recorded, bleached cloth on flat sand beds by a river, kept continually wet by tiny water channels in the sun; after the red dye this took three or four days, following an overnight sheep's dung soak.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "cunningly contrived flat beds of sand, for spreading the cloths, are made, and tiny channels for water are led into these so that during the bleaching process the cloth may be kept continually wet, with as little labour as possible.",
+          "locator": "p. 5, lines 325-327"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "bleaching, which is again performed as stated above, takes three or four days, and the cloth is soaked in sheep's dung solution over night, before bleaching is begun.",
+          "locator": "p. 7, lines 392-393"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "In the morning it is taken out and well washed in clean water, preferably by a river, where it can be spread out on sand and kept moistened while being exposed to the sun.",
+          "locator": "p. 5, lines 322-324"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "I have compiled this account of cotton painting and printing in the Madras Presidency.",
+          "locator": "preface, lines 53-54"
+        }
+      ]
+    },
     "edfe93ea-c873-5a7b-908d-5b4e5716d6fc": {
       "text": "Ninth, neel rangai dyes the cloth blue in an indigo vat, which once started is kept alive by constant additions of indigo, lime and jaggery.",
       "field": "PROCESS",
@@ -1607,6 +2099,45 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "Dyeing with blue colour looally oalled *Neel Rangai",
           "locator": "line 367"
+        }
+      ]
+    },
+    "a75e3c74-6061-478e-b339-972e87e6b3d4": {
+      "text": "O'Neill defined clearing in 1869 as the calico printer's operations, after the dyeing, for obtaining the undyed parts of the work a pure clear white.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Clearing. - By this term calico printers understand the operations of obtaining the undyed parts of their work of a pure clear white.",
+          "locator": "entry 'Clearing', lines 6342-6344"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Entered according to Act of Congress, in the year 1869, by",
+          "locator": "title page verso, paragraph 31"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "This name is sufficiently distinct from \"clearing,\" by which is understood processes subsequent to the dyeing.",
+          "locator": "entry 'Cleansing', p. 153, line 6155"
+        }
+      ]
+    },
+    "7b3ffb9d-3407-4209-a975-0d6e0b374f74": {
+      "text": "O'Neill wrote in 1869 that the oldest clearing exposed printed goods to air and moisture on grass, done at night to avoid the injurious influence of strong daylight or sunshine.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Entered according to Act of Congress, in the year 1869, by",
+          "locator": "title page verso, paragraph 31"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "The oldest method of clearing was a modification of the old method of bleaching, namely, exposure of the printed goods to the action of the air and moisture upon grass; this was done at night to avoid the injurious influence of strong daylight or sunshine.",
+          "locator": "entry 'Clearing', lines 6357-6361"
         }
       ]
     },
@@ -2217,6 +2748,74 @@
         }
       ]
     },
+    "4df94999-4c6c-4eaf-97ee-35481bb2e7b2": {
+      "text": "A 2020 surface study found aluminium ions coordinated with alizarin's 1,2-dihydroxyl (catechol) group, instead of its 1-hydroxy-9-keto group.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
+          "quote": "Al3+ were coordinated with 1,2-dihydroxyl (catechol) group, instead of 1-hydroxy-9-keto group.",
+          "locator": "abstract, lines 53-54"
+        },
+        {
+          "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
+          "quote": "Journal of Physical Chemistry C, 2020, 124 (23), pp.12370-12380",
+          "locator": "HAL cover page, lines 19-21"
+        }
+      ]
+    },
+    "b1740538-e69f-4f25-9fa1-f5750eba6d4a": {
+      "text": "A 2023 review states that iron, copper and chromium mordants generally give better lightfastness, whereas tin and aluminium mordants show lower photostability.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "Dyes and Pigments 210 (2023) 110999",
+          "locator": "p. 1, journal line"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "In general, better lightfastness can be achieved with Cr, Cu and Fe salts used as mordants, whereas a lower photostability is observed for Sn and Al salts",
+          "locator": "section 3.2.3 Mordants, p. 9, lines 749-751"
+        }
+      ]
+    },
+    "7d3d64c4-58a8-4aa8-979f-4dc5f30fd3e2": {
+      "text": "A 2023 review states that the light-induced degradation of acidic dyes such as alizarin increases at pH values above their pKa, where the molecules are mostly negatively charged.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "In general, charged molecules are more prone to initiate a photodegradation reaction. Therefore, the photodegradation of acidic dyes, such as carminic acid, alizarin and phycocyanin has been shown to increase at pH values higher than their pKa, where these molecules are mostly negatively charged",
+          "locator": "section 3.1.2 pH, p. 8, lines 623-627"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "Dyes and Pigments 210 (2023) 110999",
+          "locator": "p. 1, journal line"
+        }
+      ]
+    },
+    "cf4f4eef-7c46-4c1a-893b-73cf7ee7fe11": {
+      "text": "A 2025 study found that alkaline conditions accelerate alizarin's photodegradation, because deprotonated alizarin reacts more readily with oxygen through radical pathways.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "Dyes and Pigments, 2025, 244 (113104)",
+          "locator": "HAL cover page, lines 19-21"
+        },
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "Notably, alkaline conditions accelerate degradation, which can be attributed to a radical mechanism involving oxygen radicals. Deprotonation of alizarin enhances its reactivity with oxygen, promoting faster photodegradation through radical pathways.",
+          "locator": "section 4, Conclusion, lines 394-396"
+        }
+      ]
+    },
     "7fb52529-57f7-5718-ba4b-fce5920d8376": {
       "text": "A chintz reconstruction substituted full-spectrum sun lamps for sunlight in repeated dunging-and-bleaching steps.",
       "field": "CHEMISTRY",
@@ -2652,6 +3251,40 @@
         }
       ]
     },
+    "450dddd1-bda5-4984-8bd0-cb86e7e65e04": {
+      "text": "Crookes wrote that a madder lake's colour varies with the oxide: red, rose or pink with alumina; black, violet or lilac with iron; chocolate with both.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "the shade of colour, as well as its kind, varies with the nature of the oxide applied. This is red, rose, or pink coloured, when alumina is used; black, violet, or lilac, with iron, and chocolate, when a mixture of both these is made use of.",
+          "locator": "p. 274, paragraphs 12605-12608"
+        }
+      ]
+    },
+    "bc4128ac-9502-4b07-8af7-e6d3218f5fbc": {
+      "text": "Crookes wrote that a tepid cow-dung bath, through its mineral salts and insoluble organic matter, precipitates the mordant's metallic oxides and keeps detached oxide off the white parts.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "loosened) or dissolved, to the white portions of the pattern.",
+          "locator": "p. 294, line 13588"
+        },
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "Cow-dung contains mineral salts and insoluble organic matter, and by the joint action of these substances it causes the complete saturation of the mordant, the precipitation of the metallic oxides, and prevents the adhesion of any oxide which may become detached",
+          "locator": "p. 294, lines 13585-13587"
+        },
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "tepid bath of cow-dung.",
+          "locator": "p. 294, line 13585"
+        }
+      ]
+    },
     "8db6c91a-2b00-49dd-9237-4ac776e02717": {
       "text": "Crookes wrote that cow-dung, always plentifully mixed with the animal's urine, contains some phosphate of soda and carbonate of ammonia, which probably play an essential part.",
       "field": "CHEMISTRY",
@@ -2783,6 +3416,28 @@
         }
       ]
     },
+    "1777395d-c316-4a42-92e7-fb9aa6c3f3ae": {
+      "text": "Hadaway recorded that in Madras Presidency cotton painting the madder-dyed cloth is dark red where coated with alum and a much paler red elsewhere, and the pale red disappears entirely with bleaching while the darker red remains.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "I have compiled this account of cotton painting and printing in the Madras Presidency.",
+          "locator": "preface, lines 53-54"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "The cloth when taken from the red dye will be found to be a dark red in the parts which were coated with the alum solution, and a much paler red in the other parts. This pale red will disappear entirely with bleaching, while the other and darker red remains permanent.",
+          "locator": "p. 7, lines 389-391"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "The red dye in use in the School of Arts is what is known as \" Bengal madder \" (the root of Rubia cordifolia).",
+          "locator": "p. 6, lines 384-385"
+        }
+      ]
+    },
     "c7d060e8-58f9-5433-a0df-529e521ac0ae": {
       "text": "Harda contains tannic acid, which attracts the mordants that are then applied with the wooden blocks.",
       "field": "CHEMISTRY",
@@ -2792,6 +3447,40 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "Washed fabric is treated with myrobalan (harda) which contains tannic acidTannic acid attrads the morda s, which are applied with hand wood",
           "locator": "line 389"
+        }
+      ]
+    },
+    "1c89b357-7d26-42cb-b241-87e5129ab149": {
+      "text": "Hummel wrote that fixing an iron mordant with tannin saves colouring matter in dark colours, because the dark colour of the iron tannate adds to the colour dyed afterwards.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "Since iron mordants are invariably used for the production of dark, dull, or sad colours",
+          "locator": "chap. XI, p. 180, lines 6195-6196"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "this method of fixing them by means of tannin tends to save colouring matter, because the dark colour of the tannate of iron is added to that of the colour subsequently imparted.",
+          "locator": "chap. XI, p. 180, lines 6196-6199"
+        }
+      ]
+    },
+    "c122891f-3fcb-44b4-b69d-88916b63b1e0": {
+      "text": "Hummel wrote that iron liquor at about 6° Tw. gives a black on calico dyed with alizarin, while weaker liquor, from 4° Tw. down, gives shades of purple or lilac.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "from 4° Tw. (Sp. Gr. 1-02) downwards to a very diluted state, it yields various shades of purple or lilac",
+          "locator": "chap. XI, p. 179, lines 6179-6180"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "Iron liquor at about 6° Tw. (Sp. Gr. 1 -03), properly applied to calico gives a black on dyeing with Alizarin ;",
+          "locator": "chap. XI, p. 179, lines 6177-6178"
         }
       ]
     },
@@ -2834,6 +3523,23 @@
         }
       ]
     },
+    "9b5a01c0-0403-472d-bc05-28b0c9d77019": {
+      "text": "In a 2020 study, ultraviolet light degraded alizarin bound to an aluminium oxide film by oxidising its catechol groups to carbonyl groups.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
+          "quote": "Journal of Physical Chemistry C, 2020, 124 (23), pp.12370-12380",
+          "locator": "HAL cover page, lines 19-21"
+        },
+        {
+          "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
+          "quote": "Exposure under UV light resulted in degradation of Az-Al2Ox film complex by oxidizing catechol groups to carbonyl.",
+          "locator": "abstract, lines 54-56"
+        }
+      ]
+    },
     "47ae82c4-c053-4e08-b73b-6c8b991f0673": {
       "text": "In a 2025 study, cotton dyed with kasim darkened as fermentation progressed, the deepest hue coming on the 11th day for organic cane jaggery liquors.",
       "field": "CHEMISTRY",
@@ -2865,6 +3571,33 @@
           "sourceId": "af6e9c09-6f34-56f8-b4a3-939d6de20300",
           "quote": "fermenting a mixture of jaggery and iron for 15 to 45 days to yield a black dye for printing and painting textiles. This ancient natural dye, called Kasim",
           "locator": "section 1, p. 36, lines 87-89"
+        }
+      ]
+    },
+    "c232584e-9612-467a-866f-d6dfc8228e55": {
+      "text": "In a laboratory test on cotton, curcumin without a mordant rated 2-3 for wash fastness and 2 for light fastness, against 3-4 and 3 on alum-mordanted cotton.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "2-3 3 3-4 4 Light fastness 2 3 4 3-4",
+          "locator": "p. 93, Table 3, lines 617-618"
+        },
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Table 3: Colour fastness of dyed cotton fabric",
+          "locator": "p. 93, Table 3, line 604"
+        },
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Wash fastness 2-3 3-4 4 4-5",
+          "locator": "p. 93, Table 3, line 611"
+        },
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Fastness Property Unmordanted Alum mordant",
+          "locator": "p. 93, Table 3, lines 605-606"
         }
       ]
     },
@@ -3142,6 +3875,28 @@
         }
       ]
     },
+    "b3556329-6079-438a-8d18-f4d61c73a310": {
+      "text": "Indian textile printing blocks are cut about one-third of an inch deep, and holes are often cut through the block so air escapes from the cavities and the dye reaches every part without air bubbles.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The use of wooden blocks to print or stamp designs on cloth, especially cotton, is still quite common in India",
+          "locator": "p. 1, lines 60-61"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "Holes are often cut through the block to allow the air to escape from the cavities formed by cutting out the design. This allows the dye to penetrate all the parts without danger of air bubbles.",
+          "locator": "p. 1, lines 65-68"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The wood is then cut with a crude engraving tool to the depth of about one-third of an inch.",
+          "locator": "p. 1, lines 64-65"
+        }
+      ]
+    },
     "b0e2ad25-9678-515b-99b0-524e5c3c9c21": {
       "text": "Indigo fermentation occurs under anaerobic, high-pH conditions; in the traditional Japanese procedure the fermentation mixture is kept above pH 10.3-10.5 using lime hydrate.",
       "field": "CHEMISTRY",
@@ -3244,6 +3999,18 @@
         }
       ]
     },
+    "8f4e8051-c353-44d2-bc3e-21c125a908f0": {
+      "text": "Iron-tannate dyes can turn browner with age as the dye complex breaks down into brown quinones, iron(III) oxides and yellow ellagic acid.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "7141b588-9021-5825-8bb2-5dda67d2dfc3",
+          "quote": "Additionally, the dyes can become browner with age as the dye complex is broken down and coloured degradation products such as brown quinones and iron(III) oxides, and yellow ellagic acid are formed [6, 7].",
+          "locator": "Background, paragraph 16"
+        }
+      ]
+    },
     "f31a93bc-93fb-526a-82dc-1cf712a6dcf3": {
       "text": "Iron-tannate-dyed cotton had a pH of 4.08 against 6.85 for undyed cotton; pH decreased with accelerated ageing and the longest-aged samples were the most fragile.",
       "field": "CHEMISTRY",
@@ -3322,6 +4089,23 @@
         }
       ]
     },
+    "2ff68de5-c0cc-4cdf-9154-4fd0c120aeb2": {
+      "text": "Light fastness is a dye's resistance to fading by photochemical reactions, and deeper shades generally fade less because the large number of dye molecules inhibits photochemical fading.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "3d12881b-980d-5495-b59e-9d57c1a4ac5a",
+          "quote": "light fastness is the resistance to fading administered by the photochemical reactions. It is the inherent attributes of dye chromogen and cannot be improved significantly with any additional treatments.",
+          "locator": "section 2, lines 360-363"
+        },
+        {
+          "sourceId": "3d12881b-980d-5495-b59e-9d57c1a4ac5a",
+          "quote": "In general, higher depth of shade experience the better light fastness as the photochemical fading is less pronounced inhibited by the large number dye molecules.",
+          "locator": "section 2, lines 363-364"
+        }
+      ]
+    },
     "26fe818b-25d5-538b-99cf-4de9c81838a0": {
       "text": "Light-bleached chromophores are altered to colourless products that may or may not be removed from the immersed paper; aqueous light bleaching can use sunlight.",
       "field": "CHEMISTRY",
@@ -3348,6 +4132,28 @@
           "sourceId": "f9a7ea9b-b7cf-563f-9f90-bdbe55ff2586",
           "quote": "Low-viscous printing paste is responsible for spreading, deep penetration, and flushing of the colour [1].",
           "locator": "PDF p. 1"
+        }
+      ]
+    },
+    "19e905be-0bf7-4cc3-8c43-03dc242ea23a": {
+      "text": "Madras Presidency cotton painters' black, Hadaway recorded, was old iron heated red, washed and kept with water and jaggery in a covered earthen pot for three weeks; a line drawn with it appears first grey and rapidly turns black.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "9927bf53-0064-58f0-8725-c5ae5fa59b02",
+          "quote": "This iron liquor seems to be the only black for outlining in use by any of the cotton painters practising in the Madras Presidency",
+          "locator": "p. 6, lines 364-365"
+        },
+        {
+          "sourceId": "9927bf53-0064-58f0-8725-c5ae5fa59b02",
+          "quote": "Old bits of iron are heated, to a red heat, and, when cold, are washed in water. The bits are then put into an earthen pot with water to which is added a small quantity of jaggery ; the pot is tightly covered and the contents are allowed to remain in it for three weeks.",
+          "locator": "p. 6, lines 358-360"
+        },
+        {
+          "sourceId": "9927bf53-0064-58f0-8725-c5ae5fa59b02",
+          "quote": "The line appears at first grey, but rapidly turns black.",
+          "locator": "p. 6, line 371"
         }
       ]
     },
@@ -3414,6 +4220,45 @@
         }
       ]
     },
+    "2e1f9663-6c8e-47eb-94a0-b9ade3295dcd": {
+      "text": "O'Neill wrote in 1869 that caustic soda could replace dung for black and purple iron mordants but not for red, because alumina dissolves in the alkali and would be entirely removed.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Entered according to Act of Congress, in the year 1869, by",
+          "locator": "title page verso, paragraph 31"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "caustic soda would act as a dung substitute for black and purple mordants, but not for red mordants, because the alumina forming a soluble combination with the alkali would be entirely removed.",
+          "locator": "entry 'Cleansing', p. 155, lines 6260-6262"
+        }
+      ]
+    },
+    "fdb49bc4-5298-4cec-9362-5b2d900c2fb7": {
+      "text": "O'Neill wrote in 1869 that in madder dyeing, though the colouring matter is said to have no affinity for unmordanted calico, the unmordanted parts are always found stained and discoloured.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "discolored to a degree which would much injure the appearance of the print if finished in that state. It is necessary, therefore, to treat the cloth in such a manner as to bleach these parts",
+          "locator": "entry 'Clearing', lines 6353-6355"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Thus in madder dyeing, in logwood dyeing, or in garancine dyeing, though 'the coloring matters employed are said to have no affinity for calico, unless this is mordanted, yet it is always found that the unmordanted parts are stained and",
+          "locator": "entry 'Clearing', lines 6349-6352"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Entered according to Act of Congress, in the year 1869, by",
+          "locator": "title page verso, paragraph 31"
+        }
+      ]
+    },
     "e1560064-f2b7-4bf1-a502-ecd3508f012e": {
       "text": "O'Neill wrote that dung substitutes such as arsenites and silicates neutralise the acid left in the mordant and precipitate more oxide on the cloth than dung does.",
       "field": "CHEMISTRY",
@@ -3462,6 +4307,28 @@
           "sourceId": "8a32aea5-44f7-5a50-942b-97534f0e5d8e",
           "quote": "The darker shade of purple at the center of the leaves was block printed with a paste of iron acetate made of fermented scrap iron, which together with the myrobalan tannin created the corrosive dye that caused fiber loss.",
           "locator": "§ \"Indian Block-Printed Textiles: Past and Present\""
+        }
+      ]
+    },
+    "4295c665-7604-4174-bdd2-3823bcbeec16": {
+      "text": "On cellulose and cotton, the light-induced degradation of dyes more probably follows oxidation, while on protein fibres it more likely follows reduction, a 2023 review states.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "whereas on non-protein substrates (e.g., cellulose, cotton, nylon) oxidation is more probable.",
+          "locator": "section 3.2.1, p. 8, lines 661-663"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "photodegradation of dyes on proteinaceous substrates (e.g., wool, silk, gelatine) is more likely to follow a reduction pathway",
+          "locator": "section 3.2.1, p. 8, lines 659-660"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "Dyes and Pigments 210 (2023) 110999",
+          "locator": "p. 1, journal line"
         }
       ]
     },
@@ -3744,6 +4611,28 @@
         }
       ]
     },
+    "377bf212-1bc7-4077-9823-136d08b6111c": {
+      "text": "Textile fibres swell with absorbed moisture, which lets air penetrate their pores more readily and take part in photochemical reactions, a 2023 review states.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "known to swell due to absorbed moisture, which enables air to penetrate the intermolecular pores more readily and allowing it to participate in the photochemical reactions",
+          "locator": "section 3.2.2 Humidity, p. 9, lines 713-715"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "Additionally, textile fibres are",
+          "locator": "section 3.2.2 Humidity, p. 8, line 709"
+        },
+        {
+          "sourceId": "33f6338e-8dc0-5235-a439-fb51d1ab5cd9",
+          "quote": "Dyes and Pigments 210 (2023) 110999",
+          "locator": "p. 1, journal line"
+        }
+      ]
+    },
     "11e5687f-49ac-513d-be1d-7233d71b3396": {
       "text": "The GI application explains that alkali from the cow dung and heat from the sun's rays together bleach the ground colour white again.",
       "field": "CHEMISTRY",
@@ -3777,6 +4666,23 @@
           "sourceId": "30f3c371-d27f-5a6e-ba07-337d11d27324",
           "quote": "the dyed textiles correlates well with their initial surface pH (Table 3 ), iron content (Table 2 ), and the presence of iron in the structurally important internal areas of the dyed fibres, suggesting that the degradation has occurred by acid hydrolysis and metal-catalysed oxidation,",
           "locator": "§ \"Characterisation of model textiles following accelerated ageing (tensile testing and spectrophotometry)\""
+        }
+      ]
+    },
+    "7c35675f-08c1-46fa-8601-fdca722cf611": {
+      "text": "The blue-black of iron-tannate dyes comes from a charge transfer in the dye complex, which strongly absorbs red light of 600-700 nm, with a maximum at 620 nm at pH 4.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "7141b588-9021-5825-8bb2-5dda67d2dfc3",
+          "quote": "The colour is due to a charge transfer in the iron-tannate dye complex [2] which causes a relatively strong absorption of red light (600-700 nm with an absorption maximum at pH 4 of 620 nm [6]).",
+          "locator": "Results, paragraph 37"
+        },
+        {
+          "sourceId": "7141b588-9021-5825-8bb2-5dda67d2dfc3",
+          "quote": "All of the iron-tannate dyes caused similar mid to dark blue/grey colouration of the substitute textiles (Figure 6).",
+          "locator": "Results, paragraph 37"
         }
       ]
     },
@@ -3941,6 +4847,23 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "is very fugitive and in order to make it fast, post mordanting is done witl alum (fitkari)",
           "locator": "lines 486-489"
+        }
+      ]
+    },
+    "5253681c-8349-4d80-ac02-f0798b3c8c60": {
+      "text": "Unmordanted curcumin on cotton fades in light because its conjugated chromophore photodegrades under UV and visible light, and metal complexation stabilises the chromophore and slows the fading.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "This improvement is attributed to the stabilisation of the curcumin chromophore through metal complexation, which reduces photochemical degradation and slows down colour fading",
+          "locator": "p. 94, Light Fastness, lines 647-651"
+        },
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Light fastness was poor for unmordanted cotton fabric, having a rating of 2 due to the inherent photosensitivity of curcumin, whose conjugated chromophoric system undergoes photo degradation upon exposure to UV and visible light",
+          "locator": "p. 94, Light Fastness, lines 639-643"
         }
       ]
     },
@@ -4129,6 +5052,18 @@
         }
       ]
     },
+    "b07d0358-fb95-4db2-9191-ed72770e423f": {
+      "text": "A 2021 review in Sugar Tech gives 100 g of jaggery as containing about 70-85 g of sucrose and 7-10 g of reducing sugars (glucose and fructose), with a pH of around 5.8-6.4.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "959970f2-e821-57c9-b7b5-3025e8040701",
+          "quote": "Jaggery, made from sugarcane juice, has a pH of around 5.8-6.4 100 g of jaggery contains approximately 70-85 g of sucrose, 7-10 g of reducing sugars (glucose and fructose)",
+          "locator": "Nutritional Components, paragraph 34"
+        }
+      ]
+    },
     "a70d695d-3cfc-4eb3-ac75-05b6161bc5e9": {
       "text": "A 2021 review's table lists the root and stem of Rubia cordifolia, Indian madder, as holding purpurin, alizarin and munjistin, red colourants.",
       "field": "MATERIALS",
@@ -4248,6 +5183,28 @@
         }
       ]
     },
+    "5c3f94c3-5d12-445d-8393-e44f4654a1ce": {
+      "text": "Ardu, Ailanthus excelsa, is grown as a shade and avenue tree in most semi-arid areas of Rajasthan for green leaf fodder, fuelwood and timber, including timber for plywood.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a77a2829-9211-50fd-8dcd-81cc19833bc7",
+          "quote": "as a shade and avenue tree in most of the semi-arid areas of Rajasthan to supply the green leaf fodder, fuelwood and timber.",
+          "locator": "p. 227, lines 37-39"
+        },
+        {
+          "sourceId": "a77a2829-9211-50fd-8dcd-81cc19833bc7",
+          "quote": "supplying green leaf fodder and timber for plywood (Gupta 1980).",
+          "locator": "p. 227, lines 58-59"
+        },
+        {
+          "sourceId": "a77a2829-9211-50fd-8dcd-81cc19833bc7",
+          "quote": "Ardu (Ailanthus excelsa Roxb.) was first described by William Roxburgh in 1795",
+          "locator": "p. 227, lines 25-26"
+        }
+      ]
+    },
     "aec30ec0-95ca-597b-8d8e-63cc2584a861": {
       "text": "Begar, the alum mordant, develops a rich red with alizarin, and Jain and Hada write that the red colour was made using alum and geru, a red soil.",
       "field": "MATERIALS",
@@ -4284,6 +5241,23 @@
           "sourceId": "aa1e909e-9bd5-52bc-b7eb-9a9b4a04cd01",
           "quote": "When environmental conditions are met, the iron-catalyst reaction decomposes the fibre, making it weak and brittle",
           "locator": "PDF p. 1"
+        }
+      ]
+    },
+    "59e94e90-34c1-456d-b5ae-49eb3c877f48": {
+      "text": "Crookes described alum as sulphate of alumina and sulphate of potassa combined with water, and iron as the only impurity in alum likely to cause trouble.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "Iron is the only impurity likely to cause trouble in alum",
+          "locator": "p. 275, paragraphs 12672-12673"
+        },
+        {
+          "sourceId": "24972cb8-f0e4-5b9f-b9c7-81b7c8644230",
+          "quote": "Alum is composed of sulphate of alumina and sulphate of potassa combined with water.",
+          "locator": "p. 275, paragraph 12662"
         }
       ]
     },
@@ -4633,6 +5607,28 @@
         }
       ]
     },
+    "7122c93b-1802-41ad-a442-afd70d052aed": {
+      "text": "Shisham, Dalbergia sissoo, has golden to dark brown heartwood that is durable, tough and resilient, and like teak and rosewood it is counted among the best cabinet and furniture woods in India.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b0a8a508-a67d-5b7b-93c1-001496a957b3",
+          "quote": "Analysis of Wood Anatomical Features of Shisham (Dalbergia sissoo) from Rajasthan",
+          "locator": "p. 1052, title, lines 1-2"
+        },
+        {
+          "sourceId": "b0a8a508-a67d-5b7b-93c1-001496a957b3",
+          "quote": "the heartwood is golden to dark brown and the sapwood is white to brown, which is durable, tough, and resilient.",
+          "locator": "p. 1052, lines 26-28"
+        },
+        {
+          "sourceId": "b0a8a508-a67d-5b7b-93c1-001496a957b3",
+          "quote": "Shisham, like teak and rosewood, is considered one of the best cabinet and furniture wood in India, due to its rich brown color, attractive shape, good grain.",
+          "locator": "p. 1052, lines 65-68"
+        }
+      ]
+    },
     "37a66d9a-afa2-5d43-b0ff-13ddce4b7195": {
       "text": "Syahi is a fermented solution of iron with jaggery and gum; the black was made by keeping horseshoe iron and jaggery in cold water in a closed mud pot for a fortnight.",
       "field": "MATERIALS",
@@ -4814,6 +5810,18 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "Turners locally known as Kharadiyes posses the skill of producing tlesired blocks using dried wood ofplants like *shisham-, *eurjao\", \"6ango\", \"teak\" and \"ardu\"",
           "locator": "lines 48-50"
+        }
+      ]
+    },
+    "e0238126-b385-4383-8ba0-f73875b77184": {
+      "text": "Wood for Indian printing blocks must be firm and fine grained; different woods are used in different parts of India, and teak and ebony are said to be preferred in certain regions.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The wood used must be firm and fine grained. Different woods are used in different parts of India. Teak and ebony, though not the ones most commonly used, are said to be preferred in certain regions.",
+          "locator": "p. 1, lines 68-71"
         }
       ]
     },
@@ -5009,6 +6017,119 @@
         }
       ]
     },
+    "bb8b6c8b-726b-415b-bed1-2104b9e016b2": {
+      "text": "A 2023 joint committee found most industrial wastewater of the Namdev Colony, Jaipur Gate, Paliwal Garden and Khatri Nagar clusters reaching the Dravyavati river near Sanga Setu Puliya, and that of Shikarpura Road reaching the Chandalai dam.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Industrial effluents are being discharged into Dravyavati river, Chandalai and Nevta dams, forming cess pool.",
+          "locator": "order of 12.04.2023, p. 12, para 8"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Major portion of industrial waste water from 04 cluster namely; Namdev Colony, Jaipur Gate, Paliwal Garden and Khatri Nagar reaches to Dravayvati river near Sanga Setu Puliya.",
+          "locator": "order of 12.04.2023, p. 5, Major Observations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Waste water of units of industrial cluster Shikarpura Road reaches to feeder canal of Chandalai dam and ultimately find its way to Chandalai Dam.",
+          "locator": "order of 12.04.2023, p. 5, Major Observations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        }
+      ]
+    },
+    "0902e3cf-c871-43d5-87b2-55064540e644": {
+      "text": "A 2023 joint committee found most textile units around Sanganer dependent on borewells for water, and none had produced Central Ground Water Authority permission to draw groundwater.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "None of the unit has produced/submitted permission from Central Ground Water Authority (CGWA) for drawing ground water so far.",
+          "locator": "order of 12.04.2023, p. 6, Major Observations v"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "order of 12.04.2023, p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Most of the units are dependent on borewell for their water requirement and underground water is the main water source for these industries and no proper record of fresh water consumption is being maintained.",
+          "locator": "order of 12.04.2023, p. 6, Major Observations v"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        }
+      ]
+    },
+    "90e0fa3b-1b1a-43d2-9a9a-c68734d010b4": {
+      "text": "A 2023 joint committee found most wastewater of the Muhana Road and Diggi-Malpura Road clusters reaching the feeder canal of Nevta dam, while that of Brahmano Ki Gwar spreads on land and forms a cesspool.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Major portion of waste water of units of two cluster namely; Muhana Road & Diggi-Malpura Road reaches to feeder canal of Nevta dam.",
+          "locator": "order of 12.04.2023, p. 5, Major Observations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Waste water of units of industrial cluster Brahmano Ki Gwar spread upon land or nearby area and form cesspool.",
+          "locator": "order of 12.04.2023, p. 6, Major Observations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        }
+      ]
+    },
+    "4bd6ef14-d667-489a-a2eb-fd2322108bc7": {
+      "text": "A 2023 report to the National Green Tribunal describes the Dravyavati as a 47.50 km river rising at the Nahargarh Hills north of Jaipur and passing through the city towards the Doondh River south of Jaipur.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Jaipur Development Authority has taken up the project of Rejuvenation of 47.50 Km long Dravyavati River originating from North side of Jaipur City at Nahargarh Hills passes through the densely populated urban area towards Doondh River south of Jaipur.",
+          "locator": "order of 12.04.2023, p. 10, Rejuvenation of Dravyawati project"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        }
+      ]
+    },
     "a8b1caef-16f2-4360-b524-8af978233e57": {
       "text": "A 2024 study found copper above the WHO limit of 0.05 mg/l in well water from Ashawala and Badh Shyopur beside the Dravyavati River, while Sukhdevpura Urf Nohra and Baas Beelwa were below detection.",
       "field": "GEOGRAPHY",
@@ -5155,6 +6276,33 @@
           "sourceId": "a1be430e-3774-5440-a0eb-bd16435f981a",
           "quote": "If you've ever wondered why many hand block printing workshops in Jaipur, Sanganer, and Bagru slow down during the monsoon, the answer lies in the craft itself.",
           "locator": "paragraph 1"
+        }
+      ]
+    },
+    "9db3a95a-2de0-4e83-a5e9-b3ebd5d67ae7": {
+      "text": "A joint committee reported in 2023 that the textile units in and around Sanganer stand in clusters at Paliwal Gardan, Khatri Nagar, Jaipur Gate, Shikarpura Road, Diggi-Malpura Road, Muhana Road, Namdev Colony, Nevta dam and Brahmano Ki Gwar.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "The industrial units are located in and around Sanagner area in clusters i.e. Paliwal Gardan, Khatri Nagar, Jaipur Gate, Shikarpura Road, Diggi-Malpura Road, Muhana Road, Namdev Colony, Nevta dam and Brahmano Ki Gwar.",
+          "locator": "order of 12.04.2023, p. 5, Major Observations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "order of 12.04.2023, p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
         }
       ]
     },
@@ -5377,6 +6525,50 @@
         }
       ]
     },
+    "a1d2e003-d583-4b4d-8460-0eb9f7913e7f": {
+      "text": "In a 2013 study of Sanganer's groundwater, the first four sources lay along the Amanishah Nallah before the Sanganer Road Bridge, and the sixth to ninth sources between the Sanganer Road Bridge and the Tonk Road Bridge.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Sources G 6 to G 9 are situated between the Sanganer Road Bridge and the Tonk Road Bridge.",
+          "locator": "p. 277, section 3.3, line 258"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "constant in the first 4 sources (G 1 to G 4) . These sources are situated along the Amanishah Nallah before the Sanganer Road Bridge.",
+          "locator": "p. 277, section 3.3, lines 254-255"
+        }
+      ]
+    },
+    "f3b231e1-74d8-4122-b928-d6993377d1a2": {
+      "text": "In a 2013 study of Sanganer's groundwater, the source near the small watercourse carrying the dyeing and printing wastewater showed the maximum impact.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Source G 5 , near the small watercourse carrying the dyeing and printing wastewater, has maximum impact.",
+          "locator": "p. 283, Conclusion, lines 477-478"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Eleven groundwater samples, collected from various locations of Sanganer, were found polluted due to percolation of wastewater into the ground.",
+          "locator": "Abstract, lines 22-23"
+        }
+      ]
+    },
     "5f8dc22e-ac18-48d1-9957-2fecbe6677ed": {
       "text": "In a 2013 study, sodium was the major cation in the wastewater of Sanganer's dyeing and printing units, found between 280 and 600 mg/L, because it is extensively used in the process.",
       "field": "GEOGRAPHY",
@@ -5591,6 +6783,23 @@
         }
       ]
     },
+    "3fbc3541-cb75-417c-97a0-2779d89278c2": {
+      "text": "Jaipur's average annual rainfall over 1969-2011 was 633 mm, and a normal year has 58 rainy days.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "Annual total rainfall variation during the period 1969-2011 is shown in Fig. 15 which shows that the average annual rainfall is 633 mm",
+          "locator": "p. 14, lines 237-238"
+        },
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "The normal annual rainy days are 58 days.",
+          "locator": "p. 14, lines 242-243"
+        }
+      ]
+    },
     "f8b9280a-80f5-4afb-a474-6c838aadc76e": {
       "text": "Jaipur's average temperature stays below 20 degrees Celsius from December to February, which are typically mild, dry and pleasant, while its highest recorded temperature is 49.0 degrees Celsius on 23 May 1994.",
       "field": "GEOGRAPHY",
@@ -5600,6 +6809,70 @@
           "sourceId": "b8bbf9b0-119f-5e5d-b85a-1bea65ae9c33",
           "quote": "The highest temperature recorded in the city was 49.0 °C (120.2 °F) on 23 May 1994. The average temperature remains below 20 °C (68 °F) between December and February, which are typically mild, dry, and pleasant.",
           "locator": "paragraph 54"
+        }
+      ]
+    },
+    "b73c0f09-bdf4-44f7-b1d8-c8a209917ba0": {
+      "text": "None of 140 primary treatment plant outlet samples taken from the textile units around Sanganer for a 2023 joint committee met the general standards for discharge into inland surface water.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "140 Numbers of PTP outlet samples were collected by the joint teams/RSPCB official.",
+          "locator": "order of 12.04.2023, p. 7, Major Observations x"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "As per the analysis results none of the units confirming/achieving the general standards for discharge of environmental pollutants for inland surface water prescribed for effluent",
+          "locator": "order of 12.04.2023, p. 7, Major Observations x(c)"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "order of 12.04.2023, p. 5, Major Observations ii"
+        }
+      ]
+    },
+    "7cfefa4b-09c6-41e3-a546-ca198598b529": {
+      "text": "None of 25 surface-water samples from the feeder canals and drains around Sanganer met the general standards for discharge into inland surface water, a 2023 joint committee found.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "25 Numbers of surface water samples were collected from Feeder Canals and drains by the joint teams/RSPCB official.",
+          "locator": "p. 7, Major Observations xii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "and State Board for the abatement of pollution caused by the textile units established in and around Sanganer",
+          "locator": "p. 8, Action taken so far"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "As per the analysis results none of the Feeder Canals and drains samples confirming/achieving the general standards for discharge of environmental pollutants for inland surface water prescribed for effluent",
+          "locator": "p. 7, Major Observations xii"
         }
       ]
     },
@@ -5647,6 +6920,70 @@
         }
       ]
     },
+    "ccc216f0-c880-44cb-b3ac-223063b36f90": {
+      "text": "Since the textile units around Sanganer keep no water or wastewater records, a 2023 joint committee estimated their wastewater from installed plant and machinery at about 24 MLD.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "thus estimated quantity of waste water generation is to be estimated approx. 24 MLD.",
+          "locator": "p. 6, Major Observations iv"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "The water consumption and waste water generation records are not being maintained by the units.",
+          "locator": "p. 6, Major Observations iv"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "approximate quantity of maximum waste water generation is calculated on the basis of installed Plant and machinery by the units",
+          "locator": "p. 6, Major Observations iv"
+        }
+      ]
+    },
+    "eabbc318-f351-4618-84c6-8a85ed6c98cd": {
+      "text": "Sodium made up over 50% of the cations in all eleven groundwater sources of a 2013 Sanganer study, and over 60% in 7 of them, which the authors read as the impact of the sodium-rich wastewater.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "The percentage of sodium in all sources is above 50%. In 7 sources, G 5 to G 11 , it is above 60%, which indicates the impact of the wastewater, which is rich in sodium concentration, on the groundwater.",
+          "locator": "p. 277, section 3.3, lines 262-263"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Percentage sodium is the percentage of sodium concentration against all cationic concentrations",
+          "locator": "p. 281, section 3.5.6, line 426"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Turkish J Eng Env Sci (2013) 37: 272 - 285",
+          "locator": "lines 1-2"
+        },
+        {
+          "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
+          "quote": "Eleven groundwater samples, collected from various locations of Sanganer",
+          "locator": "Abstract, line 22"
+        }
+      ]
+    },
     "a2d1ae34-95dc-4196-8be4-419eb5b2c0f9": {
       "text": "Storm water from Sanganer town and other Jaipur suburbs is collected into the Dravyavati River, which also receives sewage and industrial waste through Nahri ka Nallah, Jawahar Nallah and other streams.",
       "field": "GEOGRAPHY",
@@ -5661,6 +6998,18 @@
           "sourceId": "7765e364-062c-5769-9f43-39c69e3444f4",
           "quote": "One cause of the pollution is the collection of storm water from adjoining areas such as Ambabari, the Walled City of Jaipur, Sanganer town and Pratap Nagar.",
           "locator": "paragraph 3"
+        }
+      ]
+    },
+    "3626fff2-8036-428e-8a5f-4b56df624dba": {
+      "text": "Temperatures of 40 °C or above have been recorded at Jaipur in 8 of the 12 months, from March to October.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "out of 12 months, the highest temperatures have been recorded 40 °C or above during 8 months ( March to October ) which reflects the warmer climate for longer period over the city.",
+          "locator": "p. 11, lines 216-219"
         }
       ]
     },
@@ -5987,6 +7336,94 @@
         }
       ]
     },
+    "ea60a63a-0c68-4865-934a-3ca698769930": {
+      "text": "The India Meteorological Department's observatory at Sanganer airport, Jaipur, has worked since 1948, and its data represent the climate of Jaipur city.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "The meteorological observatory situated at Sanganer airport, Jaipur is functioning since 1948 and the data observed represents the climatic conditions of Jaipur city.",
+          "locator": "p. 5, Data used, lines 101-103"
+        }
+      ]
+    },
+    "c9535104-326c-41fa-bc0f-19304e44ac6a": {
+      "text": "The National Green Tribunal noted in 2023 that Sanganer is listed as a critically polluted area in CPCB's Comprehensive Environmental Pollution Index, with a pollution index of 71 in respect of water.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Sanganer is listed as critically polluted area as per Comprehensive Environmental Pollution Index (CEPI) maintained by CPCB with pollution Index of the area being 71 (in respect of Water).",
+          "locator": "order of 12.04.2023, p. 13, para 10"
+        }
+      ]
+    },
+    "c10ab71c-3052-4e55-8437-dc283f65488c": {
+      "text": "The National Green Tribunal noted in 2023 that only 0.15 MLD of industrial effluent was pumped into the CETP serving the textile units around Sanganer, against its designed capacity of 12.3 MLD.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Only 0.15 MLD of industrial effluents is pumped into CETP against designed capacity of 12.3 MLD.",
+          "locator": "order of 12.04.2023, p. 12, para 8"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area out of which 907 textile units are member units of CETP",
+          "locator": "order of 12.04.2023, p. 5, Major Observations ii"
+        }
+      ]
+    },
+    "11043158-552c-4676-a946-bc4a00636e61": {
+      "text": "The Rajputana Gazetteer describes the river past Sanganer as rising in the hills just north of Jaipur city and falling into the Dhind after about 22 miles, a perennial stream except at the foot of the hills, from which Jaipur drew its drinking water.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "Sanganer, and, aftcr a course of about 22 miles, it falls into the Dhind river. It is a perennial stream, excepting at the foot of the hills from which it rises.",
+          "locator": "Jaipur, Rivers, p. 129, lines 5896-5898"
+        },
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "This rises in the hills immediatcly to the north of Jaipur city,",
+          "locator": "Jaipur, Rivers, p. 129, line 5893"
+        },
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "Jaipur is supplicd with drinking-water from this river.",
+          "locator": "Jaipur, Rivers, p. 129, lines 5899-5900"
+        },
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "and flows southwards past the old town of",
+          "locator": "Jaipur, Rivers, p. 129, line 5894"
+        }
+      ]
+    },
     "32af66d9-9481-447e-b45e-2aee7de4706b": {
       "text": "The annual monsoon precipitation at Jaipur is highly variable, between 300 and 700 mm.",
       "field": "GEOGRAPHY",
@@ -6013,6 +7450,23 @@
           "sourceId": "a1be430e-3774-5440-a0eb-bd16435f981a",
           "quote": "If the fabric does not dry properly, the moisture increases the risk of colours bleeding into one another, affecting the final design.",
           "locator": "paragraph 4"
+        }
+      ]
+    },
+    "a99f7993-f827-478f-98a7-e4a14ad62457": {
+      "text": "The chance of a mainly clear sky at Jaipur is 70 to 80% in winter and the post-monsoon season, with overcast skies only about 7 to 8%, while in July and August the chance of 5-6 oktas of cloud or overcast exceeds 70%.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "Probability of mainly clear sky during winter and post monsoon season is 70 t0 80 %. While the chances of overcast during these seasons are about 7 to 8 % only.",
+          "locator": "p. 9, lines 166-168"
+        },
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "Chances of 5-6 oktas clouds or overcast sky during July and August are more than 70% (figures 8 & 9).",
+          "locator": "p. 9, lines 168-169"
         }
       ]
     },
@@ -6137,6 +7591,33 @@
           "sourceId": "7765e364-062c-5769-9f43-39c69e3444f4",
           "quote": "It originates on the western slope of the Amber hills and flows through Jaipur, north to south over a length of 57.5 km (35.7 mi), making it one of the smallest rivers in India, providing a major source of water to the city. It finally joins the Dhund river, near Santoshpura.",
           "locator": "paragraph 1"
+        }
+      ]
+    },
+    "5c50c1c8-09dc-4f68-93be-d162fedff59a": {
+      "text": "With the CETP not accepting sludge and the units holding no hazardous-waste disposal membership, dried sludge from the textile units around Sanganer was disposed in nearby low-lying areas, a 2023 joint committee found.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Neither CETP is accepting the sludge nor the industries have obtained TSDF membership for safe disposal of Hazardous Waste generated in the primary treatment plants of the textile units hence dried sludge disposed in nearby low laying area.",
+          "locator": "p. 7, Major Observations ix"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
         }
       ]
     },
@@ -6332,6 +7813,33 @@
         }
       ]
     },
+    "7e94f860-b180-4a51-9b00-b4b97a126d67": {
+      "text": "A 2023 joint committee found the textile units around Sanganer operating in non-conforming areas without permission from local bodies, the revenue department or the pollution control board, with only one unit on industrial converted land.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "All these textile industries are being operated in nonconfirming areas i.e. without obtaining any permission from local bodies, revenue department as well as pollution control Board. Only one unit is located on industrial converted land which is also not having valid consent of State Board.",
+          "locator": "p. 5, Major Observations i"
+        }
+      ]
+    },
     "7132809e-73bd-4b36-b477-645d107930e3": {
       "text": "A Jaipur lawyer filed a Public Interest Litigation in 1994 over the pollution of the nallahs at Sanganer, and the High Court took cognizance of it.",
       "field": "HISTORY",
@@ -6341,6 +7849,33 @@
           "sourceId": "bae91b29-a11b-57b4-ac32-5c722605b33b",
           "quote": "This prompted a Jaipur based lawyer to file a Public Interest Litigation (PIL) in 1994. The High Court took cognizance",
           "locator": "paragraph 6"
+        }
+      ]
+    },
+    "0257b7a2-4d68-4599-8e94-c367d14a6eaf": {
+      "text": "A joint committee's final report of February 2023 found that the common effluent treatment plant for the textile units in and around Sanganer, inaugurated in February 2019, was not in operation.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "and State Board for the abatement of pollution caused by the textile units established in and around Sanganer",
+          "locator": "order of 12.04.2023, p. 8, Action taken so far"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "The CETP was inaugurated in Feb, 2019 but not in operation till date.",
+          "locator": "order of 12.04.2023, p. 6, Major Observations vii"
         }
       ]
     },
@@ -6451,6 +7986,23 @@
           "sourceId": "d6177aad-814a-5aef-80d7-9bbbf5bd168b",
           "quote": "The art was patronized by the royal family of Jaipur so exquisite masterpieces were produced for various ceremonial purposes",
           "locator": "lines 60-61"
+        }
+      ]
+    },
+    "ba957888-a580-4ad5-96ce-6a98e6f366c8": {
+      "text": "By 1869 the chief dung substitutes in calico printing were arsenite and arseniate of soda, silicate of soda and phosphate of lime, O'Neill wrote.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "Entered according to Act of Congress, in the year 1869, by",
+          "locator": "title page verso, paragraph 31"
+        },
+        {
+          "sourceId": "ad8cf398-9a3e-505e-aea9-f74672b1cf68",
+          "quote": "The dung substitutes at present in use are chiefly the arsenite and arseniate of soda, the silicate of soda, mixtures of the two, phosphate of lime",
+          "locator": "entry 'Cleansing', p. 155, lines 6256-6258"
         }
       ]
     },
@@ -6646,6 +8198,77 @@
         }
       ]
     },
+    "0c999667-f1cd-4551-bb1a-f9316c162af4": {
+      "text": "In 2023 the National Green Tribunal set up a ten-member joint committee headed by Rajasthan's Chief Secretary to close all non-compliant units and recover compensation, preferably within three months.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "such action plan be executed within shortest possible defined timeframe to prevent further degradation of environment by closing all non-compliant units and evolving mechanism for assessment and recovering compensation preferably within three months.",
+          "locator": "order of 12.04.2023, p. 14, para 13"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "we constitute ten member joint Committee to be headed by Chief Secretary, Rajasthan.",
+          "locator": "order of 12.04.2023, p. 14, para 13"
+        }
+      ]
+    },
+    "4caf170d-0d79-43b8-a8dd-31de74dfb76a": {
+      "text": "In 2023 the only pending case was the Sanganer Kapda Rangai Chhapai Association's writ petition 5965/2022 against the pollution control board, in which an order of May 2022 stopped the disconnection of electricity to 76 units.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "only matter which is still pending is Civil Writ Petition (No. 5965/2022) Sanganer Kapda Rangai Chhapai Association V/s Rajasthan State Pollution Control Board & Ors., wherein order dated 18.05.2022 has been passed against disconnection of electricity of 76 units mentioned in the list.",
+          "locator": "order of 12.04.2023, p. 3, para 6"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        }
+      ]
+    },
+    "5c3dbbf3-f5c9-4fed-9119-3056afeb500c": {
+      "text": "In October 2021 the state pollution control board filed a criminal complaint under the Water Act against Sanganer Enviro Project Development, the plant's operator, over the non-operation of the CETP.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Due to non-operation of CETP by SPV, a criminal complaint under section 43 and 44 of the Water (Prevention & Control of Pollution) Act, 1974 has been filed by the State Board against the Sanganer Enviro Project Development (SPV) and its office bearers on 16.10.2021",
+          "locator": "order of 12.04.2023, p. 9, Court Case filed by the State Board against CETP"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Sanganer Enviro Project Development Vs RSPCB has been filed by the said operator before the District Judge.",
+          "locator": "order of 12.04.2023, p. 3, para 6"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "on 16.10.2021 before the Court of Hon'ble Chief Judicial Magistrate, Jaipur Metropolitan-I (Case No. 554/2021), which is pending.",
+          "locator": "p. 9, Court Case filed by the State Board against CETP, lines 509-513"
+        }
+      ]
+    },
     "d9c65dbf-c7f8-5b2f-acfe-e56ede1e41fc": {
       "text": "In Sanganer fabric printing is done by Hindu Chhipa families, while most Muslim families make handmade paper, according to a book quoted in the GI application.",
       "field": "HISTORY",
@@ -6655,6 +8278,60 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "Fabric printing is done by Hindu Chhipa families while most of the Muslim families make handmade paper.",
           "locator": "lines 257-258"
+        }
+      ]
+    },
+    "b6a2b9d1-11d1-4e82-a9a8-53bc3511a5a0": {
+      "text": "In September 1995 the Rajasthan High Court directed that the Sanganer dyeing and printing industries obtain Pollution Control Board permission within 45 days, or be restrained from operating.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "638df966-efea-56ce-97dc-39710f98c167",
+          "quote": "240 dyeing and printing units were found to be working in Sanganer.",
+          "locator": "paragraph 12"
+        },
+        {
+          "sourceId": "638df966-efea-56ce-97dc-39710f98c167",
+          "quote": "this Court, on 20.9.95, passed an order, directing respondents Nos. 3 and 6, to issue suitable orders to the industries, to obtain permission from the Pollution Control Board, within 45 days from the passing of the said order",
+          "locator": "paragraph 19"
+        },
+        {
+          "sourceId": "638df966-efea-56ce-97dc-39710f98c167",
+          "quote": "in case, the factories set up failed to produce the required permission before the respondents, they should restrain the factories from operating.",
+          "locator": "paragraph 19"
+        },
+        {
+          "sourceId": "638df966-efea-56ce-97dc-39710f98c167",
+          "quote": "Rajasthan High Court - Jaipur Vijay Singh Punia vs Raj. State Board For The Prevention And ... on 7 March, 2003",
+          "locator": "paragraphs 1-2"
+        }
+      ]
+    },
+    "f0c736ba-b9db-4417-8251-1f5bc9efd050": {
+      "text": "In an order on its hearing of 12 April 2023 on textile printing units polluting the Dravyavati River, the National Green Tribunal fixed interim compensation of Rs. 100 crores, to be paid by the State of Rajasthan with liberty to recover it from violating units and erring officers.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "industries engaged in textile printing business in District Jaipur, Rajasthan, adversely affecting the water quality of Dravyavati River",
+          "locator": "order of 12.04.2023, p. 1, para 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "interim compensation of Rs. 100 crores to be paid by the State of Rajasthan by way of deposit in a separate account, with liberty to recover the amount from the violating units and erring officers.",
+          "locator": "order of 12.04.2023, p. 14, para 12"
         }
       ]
     },
@@ -6701,6 +8378,28 @@
           "sourceId": "8dc9d8a1-8b9c-5b4e-b309-cffef5a11d98",
           "quote": "The origin of the Sanganeri Hand Block Printing technique can be traced back to the late 16th and early 17th century, when the artisans of the Chippa community migrated from Gujarat to three areas in Rajasthan- Bagru, Sanganer and Jahota.",
           "locator": "line 2"
+        }
+      ]
+    },
+    "0d60ef4e-c88a-492b-aa35-ba1ed1631e1e": {
+      "text": "Inspections reported to the National Green Tribunal in 2023 found 1255 textile units in and around Sanganer, of which 907 were members of the common effluent treatment plant and 348 were not.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area out of which 907 textile units are member units of CETP and 348 units are non-member units.",
+          "locator": "order of 12.04.2023, p. 5, Major Observations ii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
         }
       ]
     },
@@ -6771,6 +8470,33 @@
           "sourceId": "d6177aad-814a-5aef-80d7-9bbbf5bd168b",
           "quote": "Sanganer printing was on records since the beginning of 18th century as earlier to this no www.fibre2fashion.com record of printing unit of Sanganer can be traced. No such account was mentioned in 16th and 17th century records of the East India Company.",
           "locator": "lines 40-43"
+        }
+      ]
+    },
+    "460b508e-d245-4e14-92a0-540e4733987b": {
+      "text": "Of the 1255 textile units around Sanganer, a 2023 joint committee found only 793 had installed primary effluent treatment plants, and only 310 of those were operational.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Out of the total 1255units only 793 (724 units out of 907 Member units & 69 units out of 348 NonMember units) units installed the PETP/PTP in which 310 (301 PTP in Member units & 9 PTP in Non-Member units) PETP/PTP was found operational.",
+          "locator": "p. 6, Major Observations viii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "1255 units are established in and around Sanganer area",
+          "locator": "p. 5, Major Observations ii"
         }
       ]
     },
@@ -6927,6 +8653,38 @@
         }
       ]
     },
+    "b18a9ba8-75d3-4a07-9f6c-8d566ca069eb": {
+      "text": "The 2023 joint committee recommended that no new units be permitted until adequate treatment facilities operate, that the CETP achieve zero liquid discharge, and that its treated water be recycled to member units.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "No new units shall be permitted till adequate treatment facilities are established being operationalized for existing units.",
+          "locator": "p. 10, Recommendations i"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "the joint Committee filed two interim reports and a final report dated 25.02.2023",
+          "locator": "order of 12.04.2023, p. 3, para 5"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Treated water from CETP shall be recycled to member units.",
+          "locator": "p. 11, Recommendations iii"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "CETP shall be made operational so as to achieve ZLD.",
+          "locator": "p. 11, Recommendations ii"
+        }
+      ]
+    },
     "2e2a87ab-7214-5be4-a4c4-9f73cbc29c45": {
       "text": "The Calico Printers Cooperative Society claimed that the geographical indication had been used continuously for more than 300 years.",
       "field": "HISTORY",
@@ -7034,6 +8792,23 @@
         }
       ]
     },
+    "9859a8c0-67f1-4a18-884e-088eb506622a": {
+      "text": "The GI journal reads the miscellaneous sayings called Phutkar kata as indicating that the Chhippas of Sanganer were already famous in the early decades of the 18th century.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "103ad477-18f5-5256-b546-f4de1c8d1571",
+          "quote": "This would indicate that Chhippas of this town were a lready f amous in early decades of the 18 th century.",
+          "locator": "p. 26, (I) Proof of Origin, lines 285-286"
+        },
+        {
+          "sourceId": "103ad477-18f5-5256-b546-f4de1c8d1571",
+          "quote": "Moreover, the above mentioned text- Phutkar kata or miscellaneous sayings- also tells us that Sanganer was known for its colours.",
+          "locator": "p. 26, (I) Proof of Origin, lines 284-285"
+        }
+      ]
+    },
     "d6e1b3dc-297c-4d31-81ab-ec0ff9ee54a0": {
       "text": "The GI journal says leaves of the Rangkhana records of A.D. 1729, preserved in the Rajasthan State Archives at Bikaner, show the year of manufacturing and stamping.",
       "field": "HISTORY",
@@ -7063,6 +8838,33 @@
         }
       ]
     },
+    "53d4b07e-6b26-4734-a0b0-f42b2fa38ecd": {
+      "text": "The National Green Tribunal noted in 2023 that no improvement had taken place despite Rs. 159 crores spent by the Ministry of Textiles, while a payment dispute kept the CETP from operating.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Plea that on account of dispute between the service provider and the SPV of the industries department, CETP is not being operationalized is against the policy of law",
+          "locator": "order of 12.04.2023, p. 13, para 11"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Date of hearing: 12.04.2023",
+          "locator": "order of 12.04.2023, p. 1"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "Dr. Afroz Ahmad, EM April 12, 2023 Original Application No. 558/2022",
+          "locator": "order of 12.04.2023, signed, lines 735-737"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "We have noted that inspite of spending Rs. 159 crores by the Ministry of Textile, GoI, no improvement has taken place.",
+          "locator": "order of 12.04.2023, p. 13, para 11"
+        }
+      ]
+    },
     "b1474966-a369-40dc-939e-b281f1692910": {
       "text": "The Rajasthan State Pollution Control Board gave the environmental clearance for a common effluent treatment plant at Sanganer in 2014, and in May 2015 the High Court asked the Power and Public Health Engineering Departments to cut electricity and water to the units.",
       "field": "HISTORY",
@@ -7077,6 +8879,50 @@
           "sourceId": "bae91b29-a11b-57b4-ac32-5c722605b33b",
           "quote": "In a fresh directive in May 2015, the High Court has asked the Power Department and the Public Health Engineering Department to snap electricity and water connections to these units",
           "locator": "paragraph 8"
+        }
+      ]
+    },
+    "6eec1396-5151-4f14-8294-2b0a0af77d33": {
+      "text": "The Rajputana Gazetteer described Bagri, about 18 miles south-west of Jaipur, as carrying on a considerable trade in dyeing and printing cotton stuffs, an imitation of the more celebrated Sanganer work.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "A considerable trade is carried on in dyeing and printing cotton stuffs; an imitation of the more celebrated Sanganer work.",
+          "locator": "Jaipur, Principal Towns, Bagru, p. 155, lines 7008-7010"
+        },
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "about 18 miles south-west from Jaipur",
+          "locator": "Jaipur, Principal Towns, Bagru, p. 155, lines 7006-7007"
+        },
+        {
+          "sourceId": "2bbd89b0-4cf6-5164-a480-4918d1737897",
+          "quote": "Bagri is a town of some importance on the Agra and Ajmer",
+          "locator": "Jaipur, Principal Towns, Bagru, p. 155, line 7005"
+        }
+      ]
+    },
+    "93f0cd2f-9f12-463c-83ed-3a1fec2e0704": {
+      "text": "The Tribunal recorded earlier directions on the units' effluent by the High Court in March 2003 in Vijay Singh Punia v. RPCB, the Supreme Court in April 2009 in the Sanganer Kapda Rangai Chhapai Association's appeal, and the High Court in March 2015 in P.N. Mandola's PIL.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "order dated 26-03-2015 in WP (PIL No. 9497/2007), P.N Mandola v. State of Rajasthan and others (High Court of Rajasthan)",
+          "locator": "order of 12.04.2023, p. 2, para 2"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "working of CETP for treatment of effluent of the industries is not adequate inspite of earlier directions of the Rajasthan High Court and Hon'ble Supreme Court inter alia in order dated",
+          "locator": "order of 12.04.2023, p. 2, para 2"
+        },
+        {
+          "sourceId": "22b2799f-ff34-57aa-aabe-a079141f44d6",
+          "quote": "07-03-2003, Vijay Singh Punia v. RPCB & Ors. (CPW 2075/1994) (High Court), order date 30-04-2009, Civil Appeal No. 207/2005, Sanganer Kapda Rangai Chhapai Association, (Hon'ble Supreme Court)",
+          "locator": "order of 12.04.2023, p. 2, para 2"
         }
       ]
     },
@@ -7619,6 +9465,28 @@
         }
       ]
     },
+    "70d2fd41-878b-474a-b2b2-a20773daf696": {
+      "text": "A Sanganer dupatta of the first quarter of the 19th century, white cotton printed in red and black with Nagri letters and floral stripes, has stylized lotus flower butas on its pallava and measures 295 by 149 cm.",
+      "field": "DESIGN",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "103ad477-18f5-5256-b546-f4de1c8d1571",
+          "quote": "Dupatta, cotton, white, printed in red and black, ground-Nagri letters Jh gjhgj in black and floral stripes in two re ds; border has narrow floral stripes;",
+          "locator": "p. 30, lines 431-432"
+        },
+        {
+          "sourceId": "103ad477-18f5-5256-b546-f4de1c8d1571",
+          "quote": "First quarter of 19th century, Sanganer L. 295 X W. 149 cm.",
+          "locator": "p. 30, lines 435-436"
+        },
+        {
+          "sourceId": "103ad477-18f5-5256-b546-f4de1c8d1571",
+          "quote": "pallava-narrow border, st ylized lotus flower butas an single flower butas, all printed in two reds.",
+          "locator": "p. 30, lines 433-434"
+        }
+      ]
+    },
     "c3149f73-90da-4993-9459-b4543f965ec7": {
       "text": "A Sanganer dupatta of the first quarter of the 19th century, white cotton printed in red and black with a benediction to Shiva in Nagri letters, has damaru and dhatura borders and measures 243 by 111.5 cm.",
       "field": "DESIGN",
@@ -7854,6 +9722,23 @@
           "sourceId": "d6177aad-814a-5aef-80d7-9bbbf5bd168b",
           "quote": "The motifs were described in the language of a \"Chhipa\" the printer, as Buti, Buta, Jhal and Bel/Border meaning small motif, big motif, bunch and border.",
           "locator": "lines 76-78"
+        }
+      ]
+    },
+    "bca886a7-0db5-4928-8637-a032e012fe84": {
+      "text": "Indian block-printed borders, as a rule, use no more than two colours, black and some shade of red being the most common.",
+      "field": "DESIGN",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The use of wooden blocks to print or stamp designs on cloth, especially cotton, is still quite common in India",
+          "locator": "p. 1, lines 60-61"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "as a rule, not more than two colors are used, black and some shade of red being the most common.",
+          "locator": "p. 1, lines 93-94"
         }
       ]
     },
@@ -8732,6 +10617,16 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "22b2799f-ff34-57aa-aabe-a079141f44d6": {
+      "title": "Action taken report (pp. 797-847) in Original Application No. 558/2022, Salman Qasmi v. State of Rajasthan, National Green Tribunal, with the Tribunal's orders of 29 August 2022 and 12 April 2023",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/9.%20Action%20taken%20report%20Pg.%20797-847.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "a1be430e-3774-5440-a0eb-bd16435f981a": {
       "title": "Why Is Monsoon a Slow Time for Hand Block Printing?",
       "authors": [
@@ -8785,6 +10680,18 @@
       "url": "https://en.wikipedia.org/wiki/Jaipur",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6": {
+      "title": "Climate of Jaipur, Meteorological Centre Jaipur, India Meteorological Department (Ajit Tyagi, O.P. Singh, S S Singh and Surender Kumar)",
+      "authors": [
+        "Ajit Tyagi O.P. Singh"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://mausam.imd.gov.in/jaipur/docs/climate.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "7fb45f3e-3841-5388-b02d-23dfc843d9eb": {
@@ -8949,6 +10856,16 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "a6afd424-cb4d-5b47-92c4-eb207c4339ad": {
+      "title": "Environmental impact of dyeing and printing industry of Sanganer, Rajasthan (India) (Husain, Husain and Arif, Turkish Journal of Engineering and Environmental Sciences)",
+      "authors": [],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://web.archive.org/web/20220827214855id_/https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "96f3115e-4b73-5eb5-9518-27b1ce809ce1": {
       "title": "Block Printing in Transition: Economic Viability and Artisan Livelihoods in Sanganer, Rajasthan",
       "authors": [
@@ -8973,6 +10890,18 @@
       "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "09e8ebe3-bf54-5f9c-ada3-73fe154e42dc": {
+      "title": "An Ergonomic Approach to Design Hand Block Tool for Textile Printing Handicraft Industry",
+      "authors": [
+        "NnN"
+      ],
+      "publisher": null,
+      "year": 2015,
+      "url": "https://www.wireilla.com/engg/ijmech/papers/4415ijmech02.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "72f1ef08-e455-5848-9b92-9ab893d06758": {
       "title": "Block and screen printing of Jaipur - Indian Textile Journal",
       "authors": [],
@@ -8980,6 +10909,18 @@
       "year": 2016,
       "url": "https://indiantextilejournal.com/block-and-screen-printing-of-jaipur/",
       "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "b185a75e-f9c9-5d71-b703-ce1b5102d9f8": {
+      "title": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+      "authors": [
+        "Alok Mathur"
+      ],
+      "publisher": null,
+      "year": 2019,
+      "url": "https://www.ijmra.us/project%20doc/2019/IJRSS_FEBRUARY2019/IJMRA-14333.pdf",
+      "kind": "OTHER",
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
@@ -9171,16 +11112,6 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
-    "a6afd424-cb4d-5b47-92c4-eb207c4339ad": {
-      "title": "Environmental impact of dyeing and printing industry of Sanganer, Rajasthan (India) (Husain, Husain and Arif, Turkish Journal of Engineering and Environmental Sciences)",
-      "authors": [],
-      "publisher": null,
-      "year": 2014,
-      "url": "https://web.archive.org/web/20220827214855id_/https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf",
-      "kind": "OTHER",
-      "reliability": "C",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
     "9d2745ce-555e-5613-99d2-8fe95b3ad63f": {
       "title": "To Study the Socio Economic Status of the Employees in Cottage Hand Print Industries of Sanganer, Rajasthan (Shilpi Dhall and Nidhi Vats, Golden Research Thoughts 3(7), 2014)",
       "authors": [
@@ -9201,6 +11132,16 @@
       "url": "https://web.archive.org/web/20260430103920id_/https://ncbc.nic.in/Writereaddata/cl/rajasthan.pdf",
       "kind": "OTHER",
       "reliability": "B",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "2bbd89b0-4cf6-5164-a480-4918d1737897": {
+      "title": "The Rajputana Gazetteer, Vol. II (Calcutta, Superintendent of Government Printing)",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://dn721809.ca.archive.org/0/items/wbsl.15419/15419_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "8cfdacdf-0423-5b72-b5a7-4e57a240bef6": {
@@ -9310,6 +11251,36 @@
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "24972cb8-f0e4-5b9f-b9c7-81b7c8644230": {
+      "title": "Full text of \"A practical handbook of dyeing and calico-printing. With eleven page-plates, forty-seven specimens of dyed and printed fabrics, and thirty-eight woodcuts\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/gri_c00033125000912127/gri_c00033125000912127_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "888962c3-14d0-587b-9a25-42f84ebae198": {
+      "title": "Cotton Painting and Printing in the Madras Presidency (W. S. Hadaway, Madras Government Publications)",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://dn790009.ca.archive.org/0/items/dli.csl.8692/8692_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "ad8cf398-9a3e-505e-aea9-f74672b1cf68": {
+      "title": "Full text of \"A dictionary of dyeing and calico printing : containing a brief account of dyeing and printing textile fabrics\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/dictionaryofdyei00oneiiala/dictionaryofdyei00oneiiala_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "cf986c37-7c91-50e3-82ee-d146eaf061ab": {
       "title": "Syahi Begar | Sanganer Print",
       "authors": [
@@ -9330,6 +11301,40 @@
       "publisher": "University of Glasgow",
       "year": 2017,
       "url": "https://theses.gla.ac.uk/8183/1/2017WertzPhD.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "6424008e-275b-5688-b8ce-7d87a8eeaff1": {
+      "title": "New Insights into the Structure and Degradation of Alizarin Lake Pigments: Input of the Surface Study Approach",
+      "authors": [
+        "Guanzheng Zhuang, Silvia Pedetti, Yoan Bourlier, Philippe Jonnard, Christophe Méthivier, Philippe Walter, Claire-Marie Pradier, Maguy Jaber"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://hal.sorbonne-universite.fr/hal-02887434/file/Manucript-Zhuang%20et%20al.%20HAL.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "33f6338e-8dc0-5235-a439-fb51d1ab5cd9": {
+      "title": "Parameters that affect the photodegradation of dyes and pigments in solution and on substrate – An overview (Groeneveld, Kanelli, Ariese and van Bommel, Dyes and Pigments 210, 2023)",
+      "authors": [],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://pure.uva.nl/ws/files/167091119/1-s2.0-S0143720822009214-main.pdf",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "4f2da543-8401-5210-9cc6-e20aaf562676": {
+      "title": "When light betrays colour: the photodegradation of alizarin, a historical dye, in basic media",
+      "authors": [
+        "Linh Thanh Huyen Tran, Fabrice Morlet-Savary, Jacques Lalevée, Maguy Jaber, Romain Berraud-Pache"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://hal.science/hal-05209404/document",
       "kind": "PAPER",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
@@ -9358,18 +11363,6 @@
       "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
-    "4f2da543-8401-5210-9cc6-e20aaf562676": {
-      "title": "When light betrays colour: the photodegradation of alizarin, a historical dye, in basic media",
-      "authors": [
-        "Linh Thanh Huyen Tran, Fabrice Morlet-Savary, Jacques Lalevée, Maguy Jaber, Romain Berraud-Pache"
-      ],
-      "publisher": null,
-      "year": 2026,
-      "url": "https://hal.science/hal-05209404/document",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
     "3cd73bdb-3ed7-5f22-bbb8-510a25dc81ac": {
       "title": "Block Printing - Sanganer: Making Process",
       "authors": [],
@@ -9389,18 +11382,6 @@
       "publisher": "Journal of the American Institute for Conservation 34(3):195-206",
       "year": 1995,
       "url": "https://cool.culturalheritage.org/jaic/articles/jaic34-03-004_2.html",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
-    "6424008e-275b-5688-b8ce-7d87a8eeaff1": {
-      "title": "New Insights into the Structure and Degradation of Alizarin Lake Pigments: Input of the Surface Study Approach",
-      "authors": [
-        "Guanzheng Zhuang, Silvia Pedetti, Yoan Bourlier, Philippe Jonnard, Christophe Méthivier, Philippe Walter, Claire-Marie Pradier, Maguy Jaber"
-      ],
-      "publisher": null,
-      "year": 2026,
-      "url": "https://hal.sorbonne-universite.fr/hal-02887434/file/Manucript-Zhuang%20et%20al.%20HAL.pdf",
       "kind": "PAPER",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
@@ -9476,16 +11457,6 @@
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
-    "24972cb8-f0e4-5b9f-b9c7-81b7c8644230": {
-      "title": "Full text of \"A practical handbook of dyeing and calico-printing. With eleven page-plates, forty-seven specimens of dyed and printed fabrics, and thirty-eight woodcuts\"",
-      "authors": [],
-      "publisher": "archive.org",
-      "year": 2016,
-      "url": "https://archive.org/stream/gri_c00033125000912127/gri_c00033125000912127_djvu.txt",
-      "kind": "BOOK",
-      "reliability": "A",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
     "7200044d-a0fd-53aa-93f2-c3b833b4dfcc": {
       "title": "| Preferred IUPAC name (1E,6E)-1,7-Bis(4-hydroxy-3-methoxyphenyl)hepta-1,6-diene-3,5-dione | |",
       "authors": [],
@@ -9511,6 +11482,55 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "d252659b-025c-57be-8257-32689291013d": {
+      "title": "Full text of \"The dyeing of textile fabrics\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/dyeingoftextilef00humm/dyeingoftextilef00humm_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "eb2cc789-3c42-5db0-bd0c-7623d1c49176": {
+      "title": "Enhancing the dyeing performance of cotton with curcumin: a comparative study of mordant types and application methods",
+      "authors": [
+        "Giwa"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://njt.tran.org.ng/article/enhancing-the-dyeing-performance-of-cotton-with-curcumin-a-comparative-study-of-mordant-types-and-application-methods.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65": {
+      "title": "Full text of \"Block prints from India for textiles\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/gri_33125009718418/gri_33125009718418_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "7141b588-9021-5825-8bb2-5dda67d2dfc3": {
+      "title": "Production and validation of model iron-tannate dyed textiles for use as historic textile substitutes in stabilisation treatment studies - BMC Chemistry",
+      "authors": [
+        "Wilson",
+        "Helen",
+        "Carr",
+        "Chris",
+        "Hacke",
+        "Marei"
+      ],
+      "publisher": "BioMed Central",
+      "year": 2012,
+      "url": "https://web.archive.org/web/20250424025419/https://bmcchem.biomedcentral.com/articles/10.1186/1752-153X-6-44",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "c3c657ac-cbb1-5bbe-b5d9-9841ff2189ff": {
       "title": "| InChI Key | VIFKLIUAPGUEBV-UHFFFAOYSA-N |",
       "authors": [],
@@ -9521,12 +11541,25 @@
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
-    "ad8cf398-9a3e-505e-aea9-f74672b1cf68": {
-      "title": "Full text of \"A dictionary of dyeing and calico printing : containing a brief account of dyeing and printing textile fabrics\"",
+    "3d12881b-980d-5495-b59e-9d57c1a4ac5a": {
+      "title": "Understanding the Fastness Issues of Natural Dyes",
+      "authors": [
+        "M. Abdul Jalil",
+        "M. Mahbubul Bashar"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://api.intechopen.com/chapter/pdf-download/1186249.pdf",
+      "kind": "BOOK_CHAPTER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "9927bf53-0064-58f0-8725-c5ae5fa59b02": {
+      "title": "Cotton Painting and Printing in the Madras Presidency (W. S. Hadaway, Madras Government Publications)",
       "authors": [],
-      "publisher": "archive.org",
-      "year": 2016,
-      "url": "https://archive.org/stream/dictionaryofdyei00oneiiala/dictionaryofdyei00oneiiala_djvu.txt",
+      "publisher": null,
+      "year": null,
+      "url": "https://dn760102.eu.archive.org/0/items/dli.csl.8692/8692_djvu.txt",
       "kind": "BOOK",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
@@ -9642,6 +11675,19 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "959970f2-e821-57c9-b7b5-3025e8040701": {
+      "title": "Value Addition and Fortification in Non-Centrifugal Sugar (Jaggery): A Potential Source of Functional and Nutraceutical Foods",
+      "authors": [
+        "G P Rao",
+        "Priyanka Singh"
+      ],
+      "publisher": "Sugar Tech",
+      "year": 2021,
+      "url": "https://web.archive.org/web/20261114102729/https://pmc.ncbi.nlm.nih.gov/articles/PMC8314846/",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "566efea1-2325-5dcb-a175-3a933deb4696": {
       "title": "Natural Quinone Dyes: A Review on Structure, Extraction Techniques, Analysis and Application Potential",
       "authors": [
@@ -9650,6 +11696,16 @@
       "publisher": null,
       "year": 2021,
       "url": "https://link.springer.com/content/pdf/10.1007/s12649-021-01443-9.pdf?error=cookies_not_supported&code=6aef3bd8-929c-4cca-882e-9fbbd0ac3a77",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "a77a2829-9211-50fd-8dcd-81cc19833bc7": {
+      "title": "Identification of best performing ardu (Ailanthus excelsa) genotypes in semi-arid ecosystems of Rajasthan",
+      "authors": [],
+      "publisher": null,
+      "year": 2010,
+      "url": "https://epubs.icar.org.in/index.php/IJAgS/article/download/244/229",
       "kind": "PAPER",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
@@ -9672,6 +11728,18 @@
       "url": "https://en.wikipedia.org/wiki/Jaggery",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "b0a8a508-a67d-5b7b-93c1-001496a957b3": {
+      "title": "Analysis of Wood Anatomical Features of Shisham (Dalbergia sissoo) from Rajasthan",
+      "authors": [
+        "Vijay Kumar"
+      ],
+      "publisher": null,
+      "year": 2023,
+      "url": "https://indianecologicalsociety.com/wp-content/themes/ecology/volume_pdfs/1692425985.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "0aa663f8-2fc4-5e95-a244-a9540fafac3d": {
@@ -9771,16 +11839,6 @@
       "url": "https://gaatha.org/Craft-of-India/research-rajasthan-sanganeri-block-print/",
       "kind": "WEB_PAGE",
       "reliability": "C",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
-    "22b2799f-ff34-57aa-aabe-a079141f44d6": {
-      "title": "Action taken report (pp. 797-847) in Original Application No. 558/2022, Salman Qasmi v. State of Rajasthan, National Green Tribunal, with the Tribunal's orders of 29 August 2022 and 12 April 2023",
-      "authors": [],
-      "publisher": null,
-      "year": null,
-      "url": "https://www.greentribunal.gov.in/sites/default/files/news_updates/9.%20Action%20taken%20report%20Pg.%20797-847.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "210462d3-73f0-5933-9da5-0aad550bc0b5": {
