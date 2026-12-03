@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
-
 import { EmptyState } from "@/components/EmptyState";
 import { RowFacts } from "@/components/learn/RowFacts";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { formatDate } from "@/lib/format";
 import type { LessonSummary } from "@/lib/lessonContract";
 import { lessonHref, slideCountText } from "@/lib/lessonView";
@@ -28,9 +27,9 @@ function LessonRow({ lesson, busy, onDelete }: { lesson: LessonSummary; busy: bo
     <li className="grid min-w-0 gap-3 border-b border-rule py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6" data-testid="lesson-row">
       <div className="grid min-w-0 gap-1.5">
         <h2 className="min-w-0 font-ui text-h4 [overflow-wrap:anywhere]">
-          <Link href={lessonHref(lesson.id)} className="kv-link font-semibold">
+          <SiteLink href={lessonHref(lesson.id)} className="kv-link font-semibold">
             {lesson.title}
-          </Link>
+          </SiteLink>
         </h2>
         <RowFacts facts={lessonFacts(lesson)} />
       </div>
@@ -51,9 +50,9 @@ export function LessonList({ lessons, busy, onDelete }: { lessons: readonly Less
           title={LESSONS_EMPTY_TITLE}
           body={LESSONS_EMPTY_BODY}
           actions={
-            <Link href={SAVED_PATH} {...buttonLook({ variant: "primary" })}>
+            <SiteLink href={SAVED_PATH} {...buttonLook({ variant: "primary" })}>
               Open saved answers
-            </Link>
+            </SiteLink>
           }
         />
       </div>

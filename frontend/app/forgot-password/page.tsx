@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowLeft, CircleAlert } from "lucide-react";
 
@@ -8,6 +7,7 @@ import { AuthShell } from "@/components/auth/AuthShell";
 import { Field, TextInput } from "@/components/FormControls";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ApiError } from "@/lib/api";
 import { isUnreachable, serverAskedForTime } from "@/lib/failureTriage";
 import { requestForgotPasswordLink, retryAfterWords } from "@/lib/signIn";
@@ -97,10 +97,10 @@ export default function ForgotPasswordPage() {
       </p>
 
       <p className="mt-6 font-ui text-ui">
-        <Link href="/login" className="kv-link inline-flex items-center gap-1.5">
+        <SiteLink href="/login" className="kv-link inline-flex items-center gap-1.5">
           <ArrowLeft aria-hidden className="h-4 w-4 shrink-0 rtl:rotate-180" />
           Back to sign in
-        </Link>
+        </SiteLink>
       </p>
     </AuthShell>
   );

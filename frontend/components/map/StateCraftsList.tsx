@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { SiteLink } from "@/components/ui/SiteLink";
 import { craftHref, isMonograph } from "@/lib/atlasCollection";
 import { ALL_INDIA, type StateCraftList, type StateCrafts } from "@/lib/atlasIndex";
 import { stateAnchor, stateListDek } from "@/lib/mapStates";
@@ -17,9 +16,9 @@ function StateGroup({ group }: { group: StateCraftList }) {
       <ul className="mt-1">
         {group.crafts.map((craft) => (
           <li key={craft.id} className="flex items-baseline justify-between gap-3 border-b border-rule py-1.5">
-            <Link href={craftHref(craft)} className="kv-link min-w-0 font-ui text-ui">
+            <SiteLink href={craftHref(craft)} className="kv-link min-w-0 font-ui text-ui">
               {craft.displayName}
-            </Link>
+            </SiteLink>
             {isMonograph(craft) ? <span className="shrink-0 rounded-plate border border-current px-[5px] py-px font-ui text-caption font-medium text-ink-2">Monograph</span> : null}
           </li>
         ))}

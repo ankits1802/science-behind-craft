@@ -1,7 +1,7 @@
 import Image from "next/image";
-import Link from "next/link";
 
 import { CITATION_PROMISE, CITE_DATASET_LINK, DATASET_PAGE, INSTITUTION_LINE } from "@/components/landing/Footer";
+import { SiteLink } from "@/components/ui/SiteLink";
 
 export type PartnerMark = {
   key: string;
@@ -99,12 +99,12 @@ export function PartnersFooter() {
         </div>
         <p className="kv-partners-promise">
           {CITATION_PROMISE}{" "}
-          <Link href={DATASET_PAGE} className="kv-link font-normal">
+          <SiteLink href={DATASET_PAGE} className="kv-link font-normal">
             {CITE_DATASET_LINK}
-          </Link>{" "}
-          <Link href="/privacy" className="kv-link font-normal">
+          </SiteLink>{" "}
+          <SiteLink href="/privacy" className="kv-link font-normal">
             Privacy
-          </Link>
+          </SiteLink>
         </p>
       </div>
     </footer>

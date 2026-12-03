@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { BadgeCheck, Clock, MinusCircle, type LucideIcon } from "lucide-react";
 
 import { CitedText } from "@/components/answer/ProseBlockView";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { GiStatus, MarketGiBlock, PriceRange } from "@/lib/explainerInsight";
 import { GI_STATUS_LABEL, giFacts, priceMeta } from "@/lib/insightView";
 import { bySentence, type SentenceGroup } from "@/lib/sentenceGroups";
@@ -91,9 +91,9 @@ export function MarketGiView({ block }: { block: MarketGiBlock }) {
     <article className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-4" data-testid="market-gi">
       <header className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1.5">
         <h3 className="min-w-0 break-words font-reading text-h3 text-ink-1">
-          <Link href={block.craft.path} className="kv-link">
+          <SiteLink href={block.craft.path} className="kv-link">
             {block.craft.name}
-          </Link>
+          </SiteLink>
         </h3>
         {block.gi ? <GiStatusBadge status={block.gi.status} /> : null}
       </header>

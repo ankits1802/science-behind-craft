@@ -1,7 +1,7 @@
 import { errors, type Page } from "@playwright/test";
 
 import { clip } from "../production/checks";
-import { DOCUMENT_READ, DOCUMENT_ROOT, HUB_ROOT, RAIL_LINKS, RECORD_ROOT, documentShape, hubShape, recordShape } from "../production/pageShapes";
+import { BUILT_READ, DOCUMENT_READ, DOCUMENT_ROOT, HUB_ROOT, RAIL_LINKS, RECORD_ROOT, builtShape, documentShape, hubShape, recordShape } from "../production/pageShapes";
 
 import type { DrawnShape, KeyPage, PageSeen } from "./keyPages";
 
@@ -40,6 +40,10 @@ async function drawnShape(page: Page, keyPage: KeyPage): Promise<DrawnShape | nu
     case "document": {
       const shape = await page.evaluate(documentShape, DOCUMENT_READ);
       return shape && { heading: shape.heading, chapters: shape.chapters.length, citations: await citations(page, DOCUMENT_ROOT) };
+    }
+    case "built": {
+      const shape = await page.evaluate(builtShape, BUILT_READ);
+      return shape && { heading: shape.heading, chapters: shape.chapters, citations: shape.citedSentences };
     }
     case "record": {
       const shape = await page.evaluate(recordShape, { root: RECORD_ROOT, rail: RAIL_LINKS });

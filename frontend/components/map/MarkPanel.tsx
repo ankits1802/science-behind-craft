@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useId, useRef, type RefObject } from "react";
 import { X } from "lucide-react";
 
@@ -8,6 +7,7 @@ import { countLine, type MapMark } from "@/components/map/markPlacement";
 import { PlaceGroundPanel } from "@/components/map/place-context/PlaceGroundPanel";
 import { AnchoredPopover } from "@/components/ui/AnchoredPopover";
 import { Sheet } from "@/components/ui/Sheet";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { craftHref } from "@/lib/atlasCollection";
 
@@ -38,9 +38,9 @@ export function MarkPanelBody({ mark, headingId, onClose, closeRef }: { mark: Ma
       <ul className="grid max-h-[min(55vh,26rem)] gap-x-5 overflow-y-auto overscroll-contain border-t border-rule pt-2 sm:grid-cols-2" data-testid="map-mark-crafts">
         {mark.crafts.map((craft) => (
           <li key={craft.slug} className="border-b border-rule py-1.5">
-            <Link href={craftHref(craft)} className="kv-link font-ui text-ui">
+            <SiteLink href={craftHref(craft)} className="kv-link font-ui text-ui">
               {craft.name}
-            </Link>
+            </SiteLink>
             {craft.monograph ? <span className="ms-1.5 rounded-plate border border-current px-[5px] py-px font-ui text-caption font-medium text-ink-2">Monograph</span> : null}
           </li>
         ))}

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 import { MessageCircleQuestion } from "lucide-react";
 
@@ -13,6 +12,7 @@ import { LessonPackView } from "@/components/learn/LessonPackView";
 import { PageHeader } from "@/components/PageHeader";
 import { RemoteView } from "@/components/RemotePanels";
 import { buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ApiError } from "@/lib/api";
 import { languageFor, type AnswerLanguage } from "@/lib/answerLanguages";
 import { listedSourceNumbers } from "@/lib/citations";
@@ -48,10 +48,10 @@ function SharedAnswer({ document, languages }: { document: ExplainerVersionDocum
   const state = useMemo(() => explainerStateOf(document), [document]);
   const askHref = useAskHref({ craft: document.explainer.understood.crafts[0]?.slug ?? null });
   const ask = (
-    <Link href={askHref} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="shared-ask">
+    <SiteLink href={askHref} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="shared-ask">
       <MessageCircleQuestion aria-hidden />
       Ask your own question
-    </Link>
+    </SiteLink>
   );
   return (
     <ExplainerView

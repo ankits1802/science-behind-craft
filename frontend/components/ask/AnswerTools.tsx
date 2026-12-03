@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
-
 import { useAuth } from "@/components/AuthProvider";
 import { ExplainerExport } from "@/components/learn/ExplainerExport";
 import { ShareControl } from "@/components/learn/ShareControl";
 import { buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { ExplainerRef } from "@/lib/explainerState";
 import { newLessonHref } from "@/lib/lessonView";
 import { canBuildLessons, canSaveExport } from "@/lib/permissions";
@@ -19,9 +18,9 @@ export function AnswerTools({ explainer }: { explainer: ExplainerRef }) {
       <ExplainerExport explainer={explainer} />
       <ShareControl sharePath={EXPLAINER_SHARE_PATH(explainer.explainerId, explainer.version)} kind="answer" />
       {canBuildLessons(user) ? (
-        <Link href={newLessonHref(explainer)} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="make-lesson">
+        <SiteLink href={newLessonHref(explainer)} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="make-lesson">
           Make a lesson
-        </Link>
+        </SiteLink>
       ) : null}
     </>
   );

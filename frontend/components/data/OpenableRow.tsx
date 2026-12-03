@@ -1,9 +1,9 @@
 "use client";
 
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { HTMLAttributes, MouseEvent, ReactNode } from "react";
 
+import { SiteLink } from "@/components/ui/SiteLink";
 import { ROW_OWN_CLICK_SELECTOR, rowClickIntent } from "@/lib/recordView";
 
 export function useOpenOnClick(href: string | null | undefined, external = false, onOpen?: () => void) {
@@ -99,8 +99,8 @@ export function OpenableCard({
 
 export function OpenableRowLink({ href, children, className = "" }: { href: string; children: ReactNode; className?: string }) {
   return (
-    <Link href={href} className={`rounded-control font-medium text-ink-1 underline-offset-3 hover:text-indigo-hover hover:underline ${className}`.trim()}>
+    <SiteLink href={href} className={`rounded-control font-medium text-ink-1 underline-offset-3 hover:text-indigo-hover hover:underline ${className}`.trim()}>
       {children}
-    </Link>
+    </SiteLink>
   );
 }

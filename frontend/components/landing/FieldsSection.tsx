@@ -1,6 +1,5 @@
-import Link from "next/link";
-
 import { fieldsFinding, type FieldHolding, type FieldHoldings } from "@/components/landing/fieldHoldings";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
 import { DISCIPLINES } from "@/lib/explainerBlockBase";
 import { DISCIPLINE_LABEL } from "@/lib/explainerView";
@@ -42,9 +41,9 @@ function FieldCell({ holding, total, at }: { holding: FieldHolding; total: numbe
       {holding.lead ? (
         <p className="kv-field-lead">
           Most in{" "}
-          <Link href={holding.lead.href} className="kv-link font-normal">
+          <SiteLink href={holding.lead.href} className="kv-link font-normal">
             {holding.lead.name}
-          </Link>
+          </SiteLink>
           {facts ? `, ${facts}` : null}
         </p>
       ) : null}

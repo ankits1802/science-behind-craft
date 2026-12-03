@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -10,6 +9,7 @@ import { PasswordField } from "@/components/auth/PasswordField";
 import { useAuth } from "@/components/AuthProvider";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { ApiError } from "@/lib/api";
 import {
@@ -144,9 +144,9 @@ function SetPasswordForm() {
       <AuthShell title={TITLE} subtitle="This link cannot set a password.">
         <FormAlert>{LINK_REFUSALS[link.reason ?? ""] ?? "This password link is not valid."}</FormAlert>
         <ActionGroup fill className="mt-6">
-          <Link href="/login" {...buttonLook({ variant: "quiet" })}>
+          <SiteLink href="/login" {...buttonLook({ variant: "quiet" })}>
             Back to sign in
-          </Link>
+          </SiteLink>
         </ActionGroup>
       </AuthShell>
     );

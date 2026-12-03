@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -17,6 +16,7 @@ import { GoogleSignInButton } from "@/components/GoogleSignInButton";
 import { TwoStepChallengeForm } from "@/components/TwoStepChallengeForm";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Button } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { useToast } from "@/components/ui/Toast";
 import { ApiError } from "@/lib/api";
 import { ACCESS_STATUS_HEADER, accessRefusalKind, type AccessRefusalKind } from "@/lib/accessRoster";
@@ -53,9 +53,9 @@ function PasswordSignIn({ loading, disabled, onSubmit }: { loading: boolean; dis
       </Field>
       <div className="grid gap-2">
         <PasswordField id="password" label="Password" autoComplete="current-password" revealed={shown} onReveal={() => setShown((value) => !value)} value={password} onChange={setPassword} minLength={8} placeholder="Your password" />
-        <Link href="/forgot-password" className="kv-link justify-self-end font-ui text-ui">
+        <SiteLink href="/forgot-password" className="kv-link justify-self-end font-ui text-ui">
           Forgot your password?
-        </Link>
+        </SiteLink>
       </div>
       <ActionGroup fill className="mt-2">
         <Button type="submit" variant="primary" busy={loading} busyLabel="Signing in" disabled={disabled}>
@@ -211,9 +211,9 @@ export default function LoginPage() {
           />
           <AuthLinkLine>
             New here?{" "}
-            <Link href="/signup" className="kv-link">
+            <SiteLink href="/signup" className="kv-link">
               Request access
-            </Link>
+            </SiteLink>
           </AuthLinkLine>
         </>
       )}

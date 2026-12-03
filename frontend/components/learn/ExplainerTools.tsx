@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Presentation } from "lucide-react";
 
 import { useAuth } from "@/components/AuthProvider";
@@ -10,6 +9,7 @@ import { SaveButton } from "@/components/learn/SaveButton";
 import { ShareControl } from "@/components/learn/ShareControl";
 import { buttonLook } from "@/components/ui/button";
 import { SearchableSelect } from "@/components/ui/SearchableSelect";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { ExplainerRef, SectionView } from "@/lib/explainerState";
 import { versionChanges, versionOptions } from "@/lib/explainerVersions";
 import type { VersionMark } from "@/lib/learningContract";
@@ -32,10 +32,10 @@ export function ExplainerActions({ explainer, user }: { explainer: ExplainerRef;
       <ExplainerExport explainer={explainer} />
       <ShareControl sharePath={EXPLAINER_SHARE_PATH(explainer.explainerId, explainer.version)} kind="answer" />
       {canBuildLessons(user) ? (
-        <Link href={newLessonHref(explainer)} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="make-lesson">
+        <SiteLink href={newLessonHref(explainer)} {...buttonLook({ variant: "quiet", size: "sm" })} data-testid="make-lesson">
           <Presentation aria-hidden />
           Make a lesson
-        </Link>
+        </SiteLink>
       ) : null}
     </>
   );

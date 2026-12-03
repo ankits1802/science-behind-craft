@@ -1,6 +1,5 @@
-import Link from "next/link";
-
 import { RECORD_CELL, RECORD_HEAD_CELL, RECORD_HEAD_ROW, RECORD_NUMBER_CELL, RECORD_ROW, RECORD_TABLE } from "@/components/records/recordTable";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { HIDDEN_REASON_LABELS, HIDDEN_REASONS, type HiddenRow } from "@/lib/hiddenFacts";
 import { formatCount } from "@/lib/usage";
 import { cn } from "@/lib/utils";
@@ -38,9 +37,9 @@ export function HiddenFactsTable({ rows }: { rows: readonly HiddenRow[] }) {
           {rows.map((row) => (
             <tr key={row.craft} className={RECORD_ROW} data-testid="hidden-facts-craft" data-unexplained={row.unexplained > 0 ? "true" : "false"}>
               <th scope="row" className={`${RECORD_CELL} text-start font-normal`}>
-                <Link href={`/crafts/${encodeURIComponent(row.craft)}`} className="kv-link break-all font-code">
+                <SiteLink href={`/crafts/${encodeURIComponent(row.craft)}`} className="kv-link break-all font-code">
                   {row.craft}
-                </Link>
+                </SiteLink>
               </th>
               <CountCell value={row.approved} />
               {HIDDEN_REASONS.map((reason) => (

@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 import { HiddenFactsCard } from "@/components/admin/HiddenFactsCard";
@@ -12,6 +11,7 @@ import { useAuth } from "@/components/AuthProvider";
 import { usePendingAccessCount } from "@/components/hooks/usePendingAccessCount";
 import { PageHeader } from "@/components/PageHeader";
 import { StatusBadge } from "@/components/StatusBadge";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { byCount } from "@/lib/format";
 import { canAccessRoute, canManageAccessRoster, canManageRouting } from "@/lib/permissions";
 
@@ -32,7 +32,7 @@ const TOOLS: HubTool[] = [
 function ToolRow({ tool, waiting }: { tool: HubTool; waiting: number }) {
   return (
     <li className="min-w-0 border-b border-rule">
-      <Link href={tool.href} className="group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 py-5 pe-1 transition-colors duration-state hover:bg-sunk md:px-3">
+      <SiteLink href={tool.href} className="group grid h-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 py-5 pe-1 transition-colors duration-state hover:bg-sunk md:px-3">
         <span className="font-ui text-h4 text-ink-1 underline-offset-3 group-hover:text-indigo-hover group-hover:underline">{tool.title}</span>
         <ArrowRight className="row-span-2 mt-0.5 size-4 text-ink-3 transition-colors duration-state group-hover:text-indigo-hover" aria-hidden />
         <span className="font-ui text-label text-ink-2">{tool.note}</span>
@@ -41,7 +41,7 @@ function ToolRow({ tool, waiting }: { tool: HubTool; waiting: number }) {
             <StatusBadge tone="waiting" label={`${waiting} ${byCount(waiting, "request", "requests")} waiting`} />
           </span>
         ) : null}
-      </Link>
+      </SiteLink>
     </li>
   );
 }

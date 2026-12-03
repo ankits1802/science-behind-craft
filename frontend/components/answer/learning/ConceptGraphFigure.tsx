@@ -1,9 +1,9 @@
 "use client";
 
 import { useMemo, useRef } from "react";
-import Link from "next/link";
 
 import { useSeparatedLabels } from "@/components/answer/learning/useSeparatedLabels";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { CraftLink } from "@/lib/answerShapes";
 import { GRAPH_CENTRE, graphLayout, graphSummary, type GraphPoint } from "@/lib/conceptGraph";
 import type { ConceptNode } from "@/lib/explainerLearning";
@@ -44,9 +44,9 @@ export function ConceptGraphFigure({ node, focus }: { node: ConceptNode; focus: 
           </span>
           {layout.crafts.map((craft, index) => (
             <span key={craft.entry.craft.slug} ref={label(index + 1)} className="absolute flex w-[28%] -translate-x-1/2 -translate-y-1/2 justify-center" style={placed(ring[index])}>
-              <Link href={craft.entry.craft.path} tabIndex={-1} className={cn(NODE, "bg-raised", craft.focus ? "border-ink-1 font-semibold text-ink-1" : null)} data-testid="concept-craft-node" data-focus={craft.focus ? "true" : "false"}>
+              <SiteLink href={craft.entry.craft.path} tabIndex={-1} className={cn(NODE, "bg-raised", craft.focus ? "border-ink-1 font-semibold text-ink-1" : null)} data-testid="concept-craft-node" data-focus={craft.focus ? "true" : "false"}>
                 {craft.entry.craft.name}
-              </Link>
+              </SiteLink>
             </span>
           ))}
           {layout.more ? (

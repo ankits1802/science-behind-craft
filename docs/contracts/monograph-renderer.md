@@ -60,7 +60,7 @@ flowchart LR
 
 | Page | Route | Reads |
 |---|---|---|
-| a craft with a built page | `/crafts/<slug>` | `frontend/public/monographs/<slug-lowercase>/index.html`, as built (decision 0257) |
+| a craft with a built page | `/crafts/<slug>` | `frontend/public/monographs/<slug-lowercase>/index.html`, as built (decision 0257); reached from the app only by a document navigation, since the rewrite answers a client-router (`RSC: 1`) fetch with 404 (decision 0270) |
 | a craft | `/crafts/<slug>` | `GET /api/crafts/{slug}/monograph`, else the record of `GET /api/crafts/{slug}/page` |
 | a craft's cited edition | `/crafts/<slug>/v<N>` | `GET /api/crafts/{slug}/monograph?version=N` |
 | a craft's monograph (alias) | `/crafts/<slug>/monograph` | `GET /api/crafts/{slug}/monograph` |
@@ -91,6 +91,13 @@ reader to sign in and back, any other failure is thrown), titled "Preview: <titl
   editions, languages and `/monograph` alias stay the stored document's. The folder list is
   `NEXT_PUBLIC_BUILT_MONOGRAPHS`, and `isMonograph` counts such a craft for the Monograph badge, the
   shelves and the counts. `/monographs/:path*` stays `noindex`; the craft's address does not.
+  The rewrite serves a document request only: the client router's `RSC: 1` fetch of the address
+  answers 404. So every in-app link is a `components/ui/SiteLink`, the only importer of
+  `next/link` (lint), which draws a plain anchor, with no fetch or prefetch, when
+  `lib/builtMonographs.opensAsDocument` names the address (`/crafts/<slug>` of a listed folder,
+  with any query or hash), and the client router's link otherwise (decision 0270). The post-deploy
+  check reads such a page with the `built` marker (`e2e/release/keyPages.ts`): 200, its `h1`, a
+  `section` and a `.s[data-src]` sentence under `main`, and no `.kv-monograph`.
 - **`/crafts/<slug>/v<N>`**: that version of the document, or a 404.
 - The alias and the category preview keep the document's title and `robots: { index: false,
   follow: false }`. A document off its shape (`parseMonographDocument`, which also holds the
