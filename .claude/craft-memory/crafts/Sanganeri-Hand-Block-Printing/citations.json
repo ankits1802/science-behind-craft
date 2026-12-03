@@ -99,6 +99,28 @@
         }
       ]
     },
+    "20a5005d-b237-4959-8309-3b38d6d01333": {
+      "text": "A government list of National Awardees for 2017, 2018 and 2019 names Smt. Prem Devi Sonava of Sanganer, Jaipur, as a 2018 awardee for hand block printing.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "e8862ac0-0767-552e-8b02-0b045a7b05a0",
+          "quote": "Sanganer, Jaipur, Rajasthan-302029 Hand Block Printing Rajasthan",
+          "locator": "entry 40, line 145"
+        },
+        {
+          "sourceId": "e8862ac0-0767-552e-8b02-0b045a7b05a0",
+          "quote": "Statewise List of National Awardees for 2017, 2018 & 2019",
+          "locator": "line 1"
+        },
+        {
+          "sourceId": "e8862ac0-0767-552e-8b02-0b045a7b05a0",
+          "quote": "40 2018 Smt.Prem Devi Sonava",
+          "locator": "entry 40, line 145"
+        }
+      ]
+    },
     "6b6041eb-e77b-4a4d-8a25-64ab4f14707e": {
       "text": "A rounded block handle 109.35 mm long and 38.9 mm across lowered the RULA arm-and-wrist score from 5 to 3, and wrist or hand complaints from 66.3% to 36.3% of the 80 workers studied.",
       "field": "OVERVIEW",
@@ -2029,6 +2051,28 @@
         }
       ]
     },
+    "a8944357-bcce-4a0b-aa00-9363763c85e1": {
+      "text": "In the Indian block printing Lewis described, the printer squats before cloth laid on a low bench over a pad of several thicknesses of cloth, pressing each block on a blanket-covered frame saturated with colour in a pan beside him.",
+      "field": "PROCESS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The fabric, which must first undergo special preparation, is laid on a low bench on a pad formed of several thicknesses of cloth (see Plate II). The printer squats in front of this, with the dye in a pan or earthen vessel at his side.",
+          "locator": "p. 1, lines 75-78"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "In this vessel is a frame which is covered with one or more thicknesses of heavy cloth or blanket forming a pad which becomes saturated with the color, and on which the blocks are pressed before stamping.",
+          "locator": "p. 1, lines 78-81"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The use of wooden blocks to print or stamp designs on cloth, especially cotton, is still quite common in India",
+          "locator": "p. 1, lines 60-61"
+        }
+      ]
+    },
     "49ce1601-5218-5da8-bd00-54b364f7ded8": {
       "text": "Inside the colour container a frame with layers of jute and cotton fabric spreads the colour evenly and forms a pad for the block impression.",
       "field": "PROCESS",
@@ -3416,6 +3460,28 @@
         }
       ]
     },
+    "614a0289-501a-4392-88dc-874b861830a2": {
+      "text": "Hadaway recorded that Madras Presidency cotton painters boiled their prepared cloth in a bath of powdered Bengal madder until all the colouring matter was absorbed and a clear liquid remained.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "I have compiled this account of cotton painting and printing in the Madras Presidency.",
+          "locator": "preface, lines 53-54"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "The red dye in use in the School of Arts is what is known as \" Bengal madder \" (the root of Rubia cordifolia).",
+          "locator": "p. 6, lines 384-385"
+        },
+        {
+          "sourceId": "888962c3-14d0-587b-9a25-42f84ebae198",
+          "quote": "This is ground into powder and boiled in water until the desired strength is obtained and the prepared cloth is soaked in it arid boiled until all the colouring matter is absorbed and a clear liquid remains.",
+          "locator": "p. 6, lines 385-387"
+        }
+      ]
+    },
     "1777395d-c316-4a42-92e7-fb9aa6c3f3ae": {
       "text": "Hadaway recorded that in Madras Presidency cotton painting the madder-dyed cloth is dark red where coated with alum and a much paler red elsewhere, and the pale red disappears entirely with bleaching while the darker red remains.",
       "field": "CHEMISTRY",
@@ -3598,6 +3664,23 @@
           "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
           "quote": "Fastness Property Unmordanted Alum mordant",
           "locator": "p. 93, Table 3, lines 605-606"
+        }
+      ]
+    },
+    "f2e5b434-0572-479f-9ac4-43cb5450fdb4": {
+      "text": "In a laboratory test, cotton took up 45% of the curcumin from an unmordanted dye bath, against 65% when pre-mordanted with alum.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Table 2: Percentage dye exhaustion of curcumin-dyed cotton fabric",
+          "locator": "p. 93, Table 2, line 575"
+        },
+        {
+          "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
+          "quote": "Mordant Type Pre-mordanting (%) Meta-mordanting (%) Post-mordanting (%) Unmordanted 45 - - Alum 65 60 54",
+          "locator": "p. 93, Table 2, lines 576-578"
         }
       ]
     },
@@ -5183,6 +5266,38 @@
         }
       ]
     },
+    "464b6c51-790f-4a8e-bf2a-4b2eb18bf0ef": {
+      "text": "Ardu, Ailanthus excelsa, has white, soft, light wood weighing about 25 lbs. per cubic foot, Gamble recorded, and it is called Araa in Mewar.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "A large tree. Bark light greyish-brown, fibrous or granular, rough. Wood white, soft.",
+          "locator": "Ailanthus excelsa, p. 132, lines 8355-8356"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "1. A. excelsa, Roxb. Fl. Ind. ii. 450;",
+          "locator": "Simarubeae, Ailanthus excelsa, p. 132, line 8351"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Vern. Araa, Meywar ; Maha nikh, Hmd.,",
+          "locator": "Ailanthus excelsa, p. 132, line 8352"
+        },
+        {
+          "sourceId": "a77a2829-9211-50fd-8dcd-81cc19833bc7",
+          "quote": "Ardu (Ailanthus excelsa Roxb.) was first described by William Roxburgh in 1795",
+          "locator": "p. 227, lines 25-26"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "wood is used for fishing-floats, catamarans (rough raft-like boats used on the Coromandel coast), sword-handles, spear-sheaths. Weight about 25 lbs. per cubic foot.",
+          "locator": "Ailanthus excelsa, p. 132, lines 8360-8362"
+        }
+      ]
+    },
     "5c3f94c3-5d12-445d-8393-e44f4654a1ce": {
       "text": "Ardu, Ailanthus excelsa, is grown as a shade and avenue tree in most semi-arid areas of Rajasthan for green leaf fodder, fuelwood and timber, including timber for plywood.",
       "field": "MATERIALS",
@@ -5328,6 +5443,60 @@
           "sourceId": "d6177aad-814a-5aef-80d7-9bbbf5bd168b",
           "quote": "Fineness remained a key factor to this art, whether the selection of the fine cotton muslin called \"mulmul\" or the selection of motif which had fine lines and soft curves in a highly stylized form.",
           "locator": "lines 131-133"
+        }
+      ]
+    },
+    "fa989e2b-9dab-4a06-b163-6ba402acae90": {
+      "text": "Gamble described sissoo, or shisham, as growing gregariously in forest on the banks of sandy, stony torrential rivers in the sub-Himalayan tract, and as cultivated and self-sown in the rest of India's plains.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "The Sissoo. Vern. Shisham, sissu, sissai, Hind.;",
+          "locator": "Papilionaceae, Dalbergia Sissoo, p. 247, lines 14637-14638"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Sub-Himalayan tract and Himalayan valleys up to 3000 ft., from the Indus",
+          "locator": "Dalbergia Sissoo, p. 247, line 14647"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "gregarious in forest on the banks of sandy, stony torrential rivers",
+          "locator": "Dalbergia Sissoo, p. 247, line 14648"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Cultivated and self-sown in the rest of the plain country of India.",
+          "locator": "Dalbergia Sissoo, p. 247, line 14651"
+        }
+      ]
+    },
+    "267db4f2-26a2-4704-8ddf-64eb77f15c28": {
+      "text": "Gamble wrote that shisham (sissoo) wood is very hard and close-grained, seasons well and does not warp or split, and is probably the finest wood in India for carving.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "The wood is very durable, seasons well, and does not warp or split.",
+          "locator": "Dalbergia Sissoo, p. 249, line 14720"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "The Sissoo. Vern. Shisham, sissu, sissai, Hind.;",
+          "locator": "Papilionaceae, Dalbergia Sissoo, p. 247, lines 14637-14638"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Wood very hard, closegrained ; sapwood small, white : heartwood brown, with darker longitudinal veins.",
+          "locator": "Dalbergia Sissoo, p. 247, line 14641"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "As a furniture-wood and for carving, it is probably the finest wood in India",
+          "locator": "Dalbergia Sissoo, p. 249, lines 14727-14728"
         }
       ]
     },
@@ -5546,6 +5715,28 @@
           "sourceId": "7fef6182-b374-53fc-8eb6-265e56e59d91",
           "quote": "The resist Dabu clay paste is made of a complex mixture of silt, from the dried river-bed, a local natural gum, lime, sugar-cane molasses, and water to form the paste.",
           "locator": "§ \"Craft Revival Trust New Delhi, India\""
+        }
+      ]
+    },
+    "f560a94c-256c-4d18-a432-f87e9ef25b46": {
+      "text": "Mango wood is grey, hard in old trees but coarse-grained and soft in younger ones, and Gamble's specimens weighed 42 lbs. per cubic foot.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Wood grey, in old trees sometimes dark brown with black streaks, and hard ; in younger trees, coarse-grained, soft.",
+          "locator": "Mangifera indica, p. 211, lines 12691-12693"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "Weight 42 lbs. per cubic foot (the specimens) ; 37 (Puckle) ; 42 (Skinner, No.",
+          "locator": "Mangifera indica, p. 212, line 12710"
+        },
+        {
+          "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
+          "quote": "The Mango tree. Vera. Am, Hind.;",
+          "locator": "Anacardiaceae, Mangifera indica, p. 211, line 12685"
         }
       ]
     },
@@ -6371,6 +6562,23 @@
           "sourceId": "b809d293-8290-5e44-aced-71df0e3f1ffb",
           "quote": "The sources for the ions, apart from the rain itself, are feldspar, glimmer and iron-oxide minerals partly grown within the quartzite and partly filling the fractures.",
           "locator": "paragraph 74"
+        }
+      ]
+    },
+    "7a0ff55e-849c-4731-aaf4-2f6125a13fce": {
+      "text": "At Jaipur dry and hot weather prevails from March to May, the summer season, and humidity is lowest in April.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "The lowest humidity is observed in the month of April.",
+          "locator": "p. 8, line 141"
+        },
+        {
+          "sourceId": "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6",
+          "quote": "Dry and hot weather is prevails from March to May months which is called the \" Summer season \".",
+          "locator": "p. 7, lines 133-134"
         }
       ]
     },
@@ -8424,6 +8632,28 @@
           "sourceId": "d6177aad-814a-5aef-80d7-9bbbf5bd168b",
           "quote": "The printers belong to Chhipa community. They were all Hindus and were followers of the renowned Marathi Saint Namdev.",
           "locator": "lines 167-168"
+        }
+      ]
+    },
+    "76089451-5793-4c9e-8904-390a9ff78d11": {
+      "text": "Lewis wrote that in Indian block printing the old native dyes had been largely displaced by aniline colours but were still used in many places, and that black, reds and blues were the most common and permanent colours.",
+      "field": "HISTORY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The old native dyes have been largely displaced by the aniline colors, but are still used in many places, especially since the war.",
+          "locator": "p. 1, lines 73-74"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "Black, reds, and blues are the most common and permanent of the colors used.",
+          "locator": "p. 1, lines 74-75"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The use of wooden blocks to print or stamp designs on cloth, especially cotton, is still quite common in India",
+          "locator": "p. 1, lines 60-61"
         }
       ]
     },
@@ -10649,6 +10879,18 @@
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6": {
+      "title": "Climate of Jaipur, Meteorological Centre Jaipur, India Meteorological Department (Ajit Tyagi, O.P. Singh, S S Singh and Surender Kumar)",
+      "authors": [
+        "Ajit Tyagi O.P. Singh"
+      ],
+      "publisher": null,
+      "year": 2014,
+      "url": "https://mausam.imd.gov.in/jaipur/docs/climate.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "2f4ef860-bd63-51e3-9ad2-13c6d336f998": {
       "title": "Anthropogenic and geogenic influences on peri-urban aquifers in semi-arid regions: insights from a case study in northeast Jaipur, Rajasthan, India - Hydrogeology Journal",
       "authors": [
@@ -10680,18 +10922,6 @@
       "url": "https://en.wikipedia.org/wiki/Jaipur",
       "kind": "WEB_PAGE",
       "reliability": "C",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
-    "ee4aa20c-4ba1-5f63-b928-ab6762f7f3d6": {
-      "title": "Climate of Jaipur, Meteorological Centre Jaipur, India Meteorological Department (Ajit Tyagi, O.P. Singh, S S Singh and Surender Kumar)",
-      "authors": [
-        "Ajit Tyagi O.P. Singh"
-      ],
-      "publisher": null,
-      "year": 2014,
-      "url": "https://mausam.imd.gov.in/jaipur/docs/climate.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "7fb45f3e-3841-5388-b02d-23dfc843d9eb": {
@@ -10887,6 +11117,19 @@
       "year": 2015,
       "url": "https://www.indiawaterportal.org/agriculture/livelihoods/colourful-fabrics-lead-murky-waters",
       "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "e8862ac0-0767-552e-8b02-0b045a7b05a0": {
+      "title": "Statewise List of National Awardees for 2017, 2018 & 2019 (Handicrafts), Press Information Bureau",
+      "authors": [
+        "Award Name",
+        "Address Craft State"
+      ],
+      "publisher": null,
+      "year": 2022,
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/nov/doc20221128137501.pdf",
+      "kind": "OTHER",
       "reliability": "B",
       "page": "Sanganeri-Hand-Block-Printing"
     },
@@ -11261,6 +11504,16 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65": {
+      "title": "Full text of \"Block prints from India for textiles\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/gri_33125009718418/gri_33125009718418_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "888962c3-14d0-587b-9a25-42f84ebae198": {
       "title": "Cotton Painting and Printing in the Madras Presidency (W. S. Hadaway, Madras Government Publications)",
       "authors": [],
@@ -11504,16 +11757,6 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
-    "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65": {
-      "title": "Full text of \"Block prints from India for textiles\"",
-      "authors": [],
-      "publisher": "archive.org",
-      "year": 2016,
-      "url": "https://archive.org/stream/gri_33125009718418/gri_33125009718418_djvu.txt",
-      "kind": "BOOK",
-      "reliability": "A",
-      "page": "Sanganeri-Hand-Block-Printing"
-    },
     "7141b588-9021-5825-8bb2-5dda67d2dfc3": {
       "title": "Production and validation of model iron-tannate dyed textiles for use as historic textile substitutes in stabilisation treatment studies - BMC Chemistry",
       "authors": [
@@ -11697,6 +11940,16 @@
       "year": 2021,
       "url": "https://link.springer.com/content/pdf/10.1007/s12649-021-01443-9.pdf?error=cookies_not_supported&code=6aef3bd8-929c-4cca-882e-9fbbd0ac3a77",
       "kind": "PAPER",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "5a59127c-ad39-5561-8aef-9b8a90c41dc0": {
+      "title": "Full text of \"A manual of Indian timbers; an account of the growth, distribution, and uses of the trees and shrubs of India and Ceylon with descriptions of their wood-structure\"",
+      "authors": [],
+      "publisher": "archive.org",
+      "year": 2016,
+      "url": "https://archive.org/stream/manualofindiant00gamb/manualofindiant00gamb_djvu.txt",
+      "kind": "BOOK",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
