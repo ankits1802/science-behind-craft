@@ -8,20 +8,18 @@
 #answer .c-coral { fill: var(--dye-agra-coral, var(--sunk)); }
 #answer .c-marble { fill: var(--dye-agra-makrana, var(--raised)); }
 #answer .c-mala { fill: var(--dye-agra-malachite, var(--sunk)); }
-#answer .c-mop { fill: var(--dye-agra-mother-of-pearl, var(--sunk)); }
-#answer .c-jasper { fill: var(--dye-agra-jasper-red, var(--sunk)); }
 #fig-hardness .hd { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-hardness .hd > * { min-width: 0; }
 #fig-hardness .hd-h { margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-#fig-hardness .hd-h + svg, #fig-hardness .hd-sub + svg { margin-top: var(--space-2); }
 #fig-hardness .hd-sub { margin-top: var(--space-5); }
 #fig-hardness .hd svg { display: block; width: 100%; max-width: 460px; height: auto; margin-inline: auto; }
 #fig-hardness .hd-keys { margin-block: var(--space-4) var(--space-2); }
 #fig-hardness .hd-keys[hidden] { display: none; }
 #fig-hardness .slab { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1; }
-#fig-hardness .pc { stroke: var(--ink-2); stroke-width: 0.7; stroke-linejoin: round; stroke-opacity: 0.6; }
-#fig-hardness .pc.c-black, #fig-hardness .ch.c-black { stroke: var(--rule-strong); stroke-width: 1; stroke-opacity: 1; }
-#fig-hardness .ch { stroke: var(--ink-2); stroke-width: 0.8; stroke-linejoin: round; }
+#fig-hardness .pc { stroke: var(--dye-agra-black-marble, var(--ink-1)); stroke-width: 0.55; stroke-linejoin: miter; stroke-opacity: 0.85; }
+#fig-hardness .pc.c-black { stroke: var(--rule-strong); stroke-width: 0.8; stroke-opacity: 1; }
+#fig-hardness .ch { stroke: var(--dye-agra-black-marble, var(--ink-1)); stroke-width: 0.6; stroke-linejoin: miter; }
+#fig-hardness .ch.bar { stroke: var(--ink-2); stroke-width: 0.8; }
 #fig-hardness .lead { fill: none; stroke: var(--ink-2); stroke-width: 0.8; }
 #fig-hardness .axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
 #fig-hardness .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
@@ -32,27 +30,21 @@
 #fig-hardness .wheel { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.1; }
 #fig-hardness .hub { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; }
 #fig-hardness .arrow { fill: none; stroke: var(--ink-1); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-#fig-hardness .chip { stroke: var(--ink-2); stroke-width: 0.8; }
-#fig-hardness .chip.open { fill: var(--raised); }
-#fig-hardness .band { fill: none; stroke: var(--ink-1); stroke-width: 1; }
-#fig-hardness .ref { fill: none; stroke: var(--chart-reference); stroke-width: 1; stroke-dasharray: 3 4; }
 #fig-hardness .link { fill: none; stroke: var(--ink-3); stroke-width: 1; }
 #fig-hardness .link.key { stroke: var(--ink-1); stroke-width: 1.8; }
 #fig-hardness .dot { fill: var(--raised); stroke: var(--ink-3); stroke-width: 1; }
 #fig-hardness .dot.key { fill: var(--ink-1); stroke: var(--ink-1); }
-#fig-hardness svg[data-fit] .lab.ref { fill: var(--ink-3); font-style: italic; }
 #fig-hardness svg[data-fit] .lab.q { font-family: var(--font-reading); font-style: italic; }
 #fig-hardness .hd[data-tool] [data-state="over"], #fig-hardness .hd[data-tool] [data-state="unk"] { opacity: 0.22; }
-#fig-hardness .hd-rows { column-gap: var(--space-6); }
-#fig-hardness .hd-first { margin-top: var(--space-5); }
-#fig-hardness .hd-row { min-width: 0; padding-block: var(--space-3); border-top: 1px solid var(--rule); break-inside: avoid; }
-#fig-hardness .hd-rh { margin-bottom: 4px; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
-#fig-hardness .hd-row p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
-#fig-hardness .hd-row p + p { margin-top: var(--space-2); }
-#fig-hardness .hd-row p.hd-rh { font: 600 var(--text-label)/1.3 var(--font-ui); }
+#fig-hardness .hd-none { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-hardness .hd-ind { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-hardness .hd-ind > * { min-width: 0; }
+#fig-hardness .hd-ann p { padding-block: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-hardness [data-state] { transition: opacity var(--dur-state) var(--ease-out); } }
-@media (min-width: 768px) { #fig-hardness .hd-more { columns: 2; } }
-@media (min-width: 1024px) { #fig-hardness .hd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; } #fig-hardness .hd-more { grid-column: 1 / -1; columns: 3; } }
+@media (min-width: 1024px) {
+#fig-hardness .hd { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-hardness .hd-ind { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: center; }
+}
 @media print { #fig-hardness .hd-keys { display: none; } }
 </style>
 <div class="kv-wrap kv-chapter">
@@ -68,62 +60,58 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-hardness" data-script="/monographs/agra-marble-inlay/figures/fig-hardness.js" data-facts="2710cd05 72122f5f 763a336e 9aac0aa5 9b89970f 2a54db1a 10c151df 17445e6a 62a90be1 0d34bbc1 7cefaa30 ed48e60e abe8673e b223ac42 5c7876f3 1dea4c66 8002a791 7ac200e6 f2b5ac95 99637fdd e948191f" aria-labelledby="fig-hardness-t">
+<figure class="kv-fig wide" id="fig-hardness" data-script="/monographs/agra-marble-inlay/figures/fig-hardness.js" data-facts="2710cd05 72122f5f 763a336e 9aac0aa5 9b89970f 2a54db1a 10c151df 17445e6a 62a90be1 0d34bbc1 7cefaa30 ed48e60e abe8673e 8002a791 7ac200e6 f2b5ac95 99637fdd e948191f ce42ae67 16e86e91 1311870e" aria-labelledby="fig-hardness-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-hardness-t">Harder than its bed: one flower’s stones, its marble and the tools on one scale</h3>
-<p class="chart-dek"><span class="s" data-src="ed48e60e">Corundum, at 9, is the hardest mineral known next to diamond at 10, and its hardness is what makes it so valuable as an abrasive.</span> Emery’s make-up and how its grains wear a stone: <a class="kv-figref inline" href="#fig-cut-wear" data-fig-ref></a>.</p>
+<p class="chart-dek"><span class="s" data-src="ed48e60e">Corundum, at 9, is the hardest mineral known next to diamond at 10, and its hardness is what makes it so valuable as an abrasive.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="hd">
 <div class="hd-flower">
-<p class="hd-h">One flower on its marble</p>
-<svg id="fig-hardness-flower" data-fit viewBox="0 0 328 226" role="img" aria-labelledby="fig-hardness-ft fig-hardness-fd"><title id="fig-hardness-ft">One inlaid flower on a slab of Makrana marble</title><desc id="fig-hardness-fd">A flower seen from the side, traced from a table top being inlaid in Agra: a fan of five petals over a cup of two pieces, all cornelian in orange and red, on a calyx of two turquoise pieces and a stem of black marble, set into a white slab of Makrana marble. Each piece is drawn as its own shape. When a tool is chosen, the pieces it is harder than stay bright and the rest fade.</desc>
+<p class="hd-h">One flower, cut in stone and set in its marble</p>
+<svg id="fig-hardness-flower" data-fit viewBox="0 0 328 226" role="img" aria-labelledby="fig-hardness-ft fig-hardness-fd"><title id="fig-hardness-ft">One inlaid flower, ten cut pieces set in a slab of Makrana marble</title><desc id="fig-hardness-fd">A flower traced from a table top being inlaid in Agra, drawn as ten pieces of cut stone, each a crisp closed shape meeting its neighbours at a hairline join, set flush into a white slab of Makrana marble: a fan of five pointed petals over a two-piece cup, all cornelian in orange and red, a calyx of two pointed turquoise pieces and a stem of black marble. When a tool is chosen, the pieces it is harder than stay bright and the rest fade.</desc>
 <rect class="slab" x="6" y="28" width="316" height="160" rx="1"/>
-<path class="pc c-carn" data-k="L" data-lo="7" data-hi="7" d="M120.4 112.4C120.4 112.4 108.8 119.4 103.3 119C97.8 118.7 91 114.2 87.4 110.2C83.9 106.2 82.2 99.9 82.2 94.8C82.2 89.6 84.4 83.8 87.4 79.3C90.5 74.9 96 69.8 100.6 68.3C105.3 66.9 111.4 68.3 115.2 70.5C118.9 72.7 123.1 81.5 123.1 81.5L125.7 94.8L120.4 112.4Z"/>
-<path class="pc c-carn" data-k="UL" data-lo="7" data-hi="7" d="M125.7 94.8L123.1 81.5C123.1 81.5 120.7 69.1 121.8 63.9C122.9 58.8 126.4 53.6 129.7 50.7C133 47.7 138 45.5 141.6 46.3C145.1 47 150.8 55.1 150.8 55.1L153.4 77.1L142.9 92.6L125.7 94.8Z"/>
-<path class="pc c-carnred" data-k="T1" data-lo="7" data-hi="7" d="M142.9 92.6L153.4 77.1L150.8 55.1C150.8 55.1 156.3 44.4 160 41.9C163.8 39.3 169.5 38.6 173.2 39.7C177 40.8 182.5 48.5 182.5 48.5L178.5 74.9L163.3 97L142.9 92.6Z"/>
-<path class="pc c-carnred" data-k="T2" data-lo="7" data-hi="7" d="M163.3 97L178.5 74.9L182.5 48.5C182.5 48.5 189.1 42.6 193 41.9C197 41.1 202.9 41.5 206.2 44.1C209.5 46.6 212.8 57.3 212.8 57.3L203.6 81.5L187.8 94.8L163.3 97Z"/>
-<path class="pc c-carn" data-k="R" data-lo="7" data-hi="7" d="M187.8 94.8L203.6 81.5L212.8 57.3C212.8 57.3 222.5 57.3 227.4 59.5C232.2 61.7 238.1 65.7 241.9 70.5C245.6 75.3 249.4 82.3 249.8 88.2C250.2 94 246.9 102.1 244.5 105.8C242.1 109.5 235.3 110.2 235.3 110.2L214.2 99.2L187.8 94.8Z"/>
-<path class="pc c-carnred" data-k="FL" data-lo="7" data-hi="7" d="M125.7 94.8L142.9 92.6L163.3 97L164 125.6C164 125.6 160.5 131.1 156.1 132.2C151.7 133.4 143.5 135.6 137.6 132.2C131.7 128.9 120.4 112.4 120.4 112.4L125.7 94.8Z"/>
-<path class="pc c-carn" data-k="FR" data-lo="7" data-hi="7" d="M163.3 97L187.8 94.8L214.2 99.2L235.3 110.2C235.3 110.2 236.6 122.7 232.6 127.8C228.7 133 219 138.5 211.5 141.1C204 143.6 194.4 144 187.8 143.3C181.2 142.5 175.9 139.6 171.9 136.7C168 133.7 164 125.6 164 125.6L163.3 97Z"/>
-<path class="pc c-turq" data-k="SL" data-lo="5" data-hi="6" d="M164 125.6C164 125.6 157.2 136.3 153.4 138.9C149.7 141.4 143.8 138.1 141.6 141.1C139.4 144 139.1 151.7 140.2 156.5C141.3 161.3 144.9 167.5 148.2 169.7C151.5 171.9 160 169.7 160 169.7L162 145.5L164 125.6Z"/>
-<path class="pc c-turq" data-k="SR" data-lo="5" data-hi="6" d="M164 125.6L164.8 145.5L166 165.3C166 165.3 173.1 165.7 175.9 163.1C178.6 160.5 181.6 154.3 182.5 149.9C183.4 145.5 183.1 139.2 181.2 136.7C179.2 134.1 173.5 136.3 170.6 134.5C167.7 132.6 164 125.6 164 125.6Z"/>
-<path class="pc c-black" data-k="ST" data-lo="" data-hi="" d="M164 125.6L164.8 145.5L166 165.3L166 174.1L160 174.1L160 169.7L162 145.5L164 125.6Z"/>
+<path class="pc c-carn" data-k="L" data-lo="7" data-hi="7" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/>
+<path class="pc c-carn" data-k="UL" data-lo="7" data-hi="7" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/>
+<path class="pc c-carnred" data-k="T1" data-lo="7" data-hi="7" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/>
+<path class="pc c-carnred" data-k="T2" data-lo="7" data-hi="7" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/>
+<path class="pc c-carn" data-k="R" data-lo="7" data-hi="7" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/>
+<path class="pc c-carnred" data-k="FL" data-lo="7" data-hi="7" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/>
+<path class="pc c-carn" data-k="FR" data-lo="7" data-hi="7" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/>
+<path class="pc c-turq" data-k="SL" data-lo="5" data-hi="6" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/>
+<path class="pc c-turq" data-k="SR" data-lo="5" data-hi="6" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/>
+<path class="pc c-black" data-k="ST" data-lo="" data-hi="" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/>
 <path class="lead" d="M44 21V40"/>
 <text class="lab" x="10" y="16">Makrana marble</text>
-<path class="lead" d="M286 21L238 82"/>
+<path class="lead" d="M286 21L224 96"/>
 <text class="lab" x="318" y="16" text-anchor="end">cornelian</text>
-<path class="lead" d="M268 202L179 152"/>
+<path class="lead" d="M268 202L194 152"/>
 <text class="lab" x="318" y="216" text-anchor="end">turquoise</text>
-<path class="lead" d="M66 202L161 160"/>
+<path class="lead" d="M66 202L163 176"/>
 <text class="lab" x="10" y="216">black marble</text>
 </svg>
-<div class="fig-key hd-keys" role="toolbar" aria-label="Choose a tool" aria-controls="fig-hardness-flower fig-hardness-ladder" hidden><button type="button" aria-pressed="false" data-t="s" data-h="6.5">Steel file <b>6.5</b></button><button type="button" aria-pressed="false" data-t="e" data-h="9">Emery’s corundum <b>9</b></button><button type="button" aria-pressed="false" data-t="d" data-h="10">Diamond tip <b>10</b></button></div>
+<div class="fig-key hd-keys" role="toolbar" aria-label="Choose a tool" aria-controls="fig-hardness-flower fig-hardness-ladder" hidden><button type="button" aria-pressed="false" data-t="s" data-h="6.5">File<span class="vh">, as hardened steel,</span> <b>6.5</b></button><button type="button" aria-pressed="false" data-t="e" data-h="9">Saan &amp; Kamaani<span class="vh">’s emery, corundum,</span> <b>9</b></button><button type="button" aria-pressed="false" data-t="d" data-h="10">Chheeni<span class="vh">, diamond-tipped,</span> <b>10</b></button></div>
 <p class="hd-h hd-sub">Which tool meets which material</p>
-<svg data-fit viewBox="0 0 328 150" role="img" aria-labelledby="fig-hardness-st fig-hardness-sd"><title id="fig-hardness-st">The marble is chiselled; the stone is ground on the emery wheel</title><desc id="fig-hardness-sd">A section through the marble with a groove cut into its top. On the left a chisel points into the groove. Above the groove a thin sliver of cornelian, its right edge touching the rim of an emery wheel, waits to drop into the groove. Not to scale.</desc>
+<svg data-fit viewBox="0 0 328 150" role="img" aria-labelledby="fig-hardness-st fig-hardness-sd"><title id="fig-hardness-st">The chheeni cuts the marble; the stone is ground on the Saan and Kamaani’s emery wheel</title><desc id="fig-hardness-sd">A section through the marble with a groove cut into its top. On the left the chheeni, the flat chisel, points into the groove. Above the groove a thin sliver of cornelian, its right edge touching the rim of the emery wheel of the Saan and Kamaani, waits to drop into the groove. Not to scale.</desc>
 <path class="slab" d="M8 82H150V96H214V82H320V122H8Z"/>
 <path class="groove" d="M150 82V96H214V82"/>
 <path class="tool" d="M96 26L102 20L150 74L151 86L141 80Z"/>
 <rect class="ch c-carn" data-lo="7" data-hi="7" x="156" y="44" width="52" height="11" rx="1.5"/>
 <path class="arrow" d="M182 60V77M178 72L182 77L186 72"/>
 <circle class="wheel" cx="236" cy="50" r="27"/><circle class="hub" cx="236" cy="50" r="5"/>
-<text class="lab" x="10" y="16">chisel</text>
-<path class="lead" d="M58 12L97 22"/>
-<text class="lab" x="318" y="16" text-anchor="end">emery wheel</text>
-<path class="lead" d="M272 20L252 30"/>
+<text class="lab" x="10" y="16">chheeni, the flat chisel</text>
+<path class="lead" d="M72 21L98 24"/>
+<text class="lab" x="318" y="16" text-anchor="end">Saan &amp; Kamaani’s emery wheel</text>
+<path class="lead" d="M262 21L252 29"/>
 <text class="lab" x="182" y="38" text-anchor="middle">stone</text>
 <path class="lead" d="M182 100V128"/>
 <text class="lab" x="182" y="142" text-anchor="middle">groove in the marble</text>
 </svg>
-<div class="hd-rows hd-first">
-<div class="hd-row"><p class="hd-rh">The scale</p><p><span class="s" data-src="763a336e">On Mohs’ scale, talc is 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, sapphire 9 and diamond 10.</span></p><p><span class="s" data-src="1311870e">Each mineral on the list is harder than the one before it, but the steps are not equal: measured, apatite is about three times harder than fluorite, and diamond three times harder than corundum.</span></p><p><span class="s" data-src="2710cd05 72122f5f">In depth-sensing indentation tests, talc gave a Meyer hardness of 0.5 GPa and gypsum 1.7, and single crystals of calcite, quartz and corundum gave 2.2, 14 and 27.</span></p></div>
-<div class="hd-row"><p class="hd-rh">Things to test with</p><p><span class="s" data-src="9aac0aa5">On the same scale a fingernail stands at 2.5, copper wire at 3.5, a knife blade or window glass at 5.5, a hardened steel file at 6.5 and a porcelain streak plate at 7.</span></p><p><span class="s" data-src="59dbd0ac">In the field, hardness can be tested against common objects such as a fingernail, a penny or a nail, and comparing hardness was used as far back as 300 BC, mentioned by Theophrastus.</span></p></div>
-</div>
 </div>
 <div class="hd-scale">
 <p class="hd-h">Scratch hardness, Mohs scale</p>
-<svg id="fig-hardness-ladder" data-fit viewBox="0 0 328 396" role="img" aria-labelledby="fig-hardness-lt fig-hardness-ld"><title id="fig-hardness-lt">The materials and the tools on Mohs’ scale</title><desc id="fig-hardness-ld">A vertical scale from 1 at the bottom to 10 at the top, its rungs named for Mohs’ minerals: talc 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, sapphire 9, diamond 10. Beside it the inlay’s materials: cornelian, agate, jasper, onyx and bloodstone at 7 as quartz; turquoise from 5 to 6; lapis lazuli from 5 to 5.5; coral and malachite from 3.5 to 4; the calcite of Makrana marble from 2.5 to 3, labelled with the GI’s words, one of the hardest materials to work. Dashed lines cross the scale for the tools: a hardened steel file at 6.5, below the quartz stones and above everything else; emery’s corundum at 9; a diamond tip at 10. Below the scale, mother of pearl and black marble, whose Mohs hardness is not yet sourced.</desc>
+<svg id="fig-hardness-ladder" data-fit viewBox="0 0 328 356" role="img" aria-labelledby="fig-hardness-lt fig-hardness-ld"><title id="fig-hardness-lt">The materials and the tools on Mohs’ scale</title><desc id="fig-hardness-ld">A vertical scale from 1 at the bottom to 10 at the top, its rungs named for Mohs’ minerals: talc 1, gypsum 2, calcite 3, fluorite 4, apatite 5, feldspar 6, quartz 7, topaz 8, sapphire 9, diamond 10. Beside it the inlay’s materials: cornelian, agate, jasper, onyx and bloodstone at 7 as quartz; turquoise from 5 to 6; lapis lazuli from 5 to 5.5; coral and malachite from 3.5 to 4; the calcite of Makrana marble from 2.5 to 3, labelled with the GI’s words, one of the hardest materials to work. Dashed lines cross the scale for the GI’s tools: its file, drawn at a hardened steel file’s 6.5, below the quartz stones and above everything else; the Saan and Kamaani’s emery, whose corundum is 9; the chheeni with a diamond tip, 10.</desc>
 <path class="axis" d="M82 26 V348"/>
 <path class="tick" d="M77 340H82"/>
 <text class="lab min" x="58" y="344.3" text-anchor="end">talc</text>
@@ -155,14 +143,14 @@
 <path class="tick" d="M77 34H82"/>
 <text class="lab min" x="58" y="38.3" text-anchor="end">diamond</text>
 <text class="ax" x="70" y="38.3" text-anchor="middle">10</text>
-<g class="tl" data-t="d"><path class="tline" d="M82 34H322"/><text class="lab strong" x="322" y="29" text-anchor="end">diamond tip 10</text></g>
-<g class="tl" data-t="e"><path class="tline" d="M82 68H322"/><text class="lab strong" x="322" y="63" text-anchor="end">emery’s corundum 9</text></g>
-<g class="tl" data-t="s"><path class="tline" d="M82 153H322"/><text class="lab strong" x="322" y="148" text-anchor="end">hardened steel file 6.5</text></g>
-<path class="ch c-carn" data-lo="7" data-hi="7" d="M85.9 139.2L91.2 134.8L94.2 126.7C94.2 126.7 97.5 126.7 99.1 127.4C100.7 128.2 102.7 129.5 103.9 131.1C105.2 132.7 106.4 135 106.6 137C106.7 138.9 105.6 141.6 104.8 142.9C104 144.1 101.7 144.3 101.7 144.3L94.7 140.7L85.9 139.2Z"/>
+<g class="tl" data-t="d"><path class="tline" d="M82 34H322"/><text class="lab strong" x="322" y="29" text-anchor="end">chheeni’s diamond tip 10</text></g>
+<g class="tl" data-t="e"><path class="tline" d="M82 68H322"/><text class="lab strong" x="322" y="63" text-anchor="end">Saan &amp; Kamaani’s emery, corundum 9</text></g>
+<g class="tl" data-t="s"><path class="tline" d="M82 153H322"/><text class="lab strong" x="322" y="148" text-anchor="end">file, as hardened steel 6.5</text></g>
+<path class="ch c-carn" data-lo="7" data-hi="7" transform="translate(96 136) scale(0.42) translate(-210.2 -103.1)" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/>
 <g class="ch-t" data-lo="7" data-hi="7"><text class="lab" x="112" y="113">cornelian, agate, jasper,</text><text class="lab" x="112" y="128">onyx, bloodstone: quartz</text></g>
 <rect class="ch bar c-turq" data-lo="5" data-hi="6" x="92" y="170" width="6" height="34" rx="1"/>
-<path class="ch c-turq" data-lo="5" data-hi="6" d="M100.7 167.9L101.1 175.9L101.5 183.8C101.5 183.8 104.4 184 105.5 182.9C106.6 181.9 107.8 179.4 108.1 177.6C108.5 175.9 108.4 173.4 107.6 172.3C106.8 171.3 104.5 172.2 103.4 171.5C102.2 170.7 100.7 167.9 100.7 167.9Z"/>
-<g class="ch-t" data-lo="5" data-hi="6"><text class="lab" x="114" y="184">turquoise 5–6</text></g>
+<path class="ch c-turq" data-lo="5" data-hi="6" transform="translate(105 177) scale(0.36) translate(-188 -153)" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/>
+<g class="ch-t" data-lo="5" data-hi="6"><text class="lab" x="116" y="184">turquoise 5–6</text></g>
 <rect class="ch bar c-lapis" data-lo="5" data-hi="5.5" x="100" y="187" width="6" height="17" rx="1"/>
 <g class="ch-t" data-lo="5" data-hi="5.5"><text class="lab" x="114" y="205">lapis lazuli 5–5.5</text></g>
 <rect class="ch bar c-coral" data-lo="3.5" data-hi="4" x="92" y="238" width="6" height="17" rx="1"/>
@@ -170,11 +158,12 @@
 <g class="ch-t" data-lo="3.5" data-hi="4"><text class="lab" x="114" y="250.8">coral, malachite 3.5–4</text></g>
 <rect class="ch bar c-marble" data-lo="2.5" data-hi="3" x="92" y="272" width="6" height="17" rx="1"/>
 <g class="ch-t" data-lo="2.5" data-hi="3"><text class="lab" x="106" y="284.8">Makrana marble, calcite 2.5–3</text><text class="lab q" x="106" y="301.5">“one of the hardest materials</text><text class="lab q" x="106" y="316.5">to work”, says the GI</text></g>
-<g class="unk"><rect class="ch c-mop" data-lo="" data-hi="" x="8" y="364" width="10" height="12" rx="1.5"/><rect class="ch c-black" data-lo="" data-hi="" x="22" y="364" width="10" height="12" rx="1.5"/></g>
-<text class="lab" x="40" y="374">mother of pearl, black marble:</text>
-<text class="lab" x="40" y="390">not yet sourced</text>
 </svg>
-<p class="hd-h hd-sub">The same scale measured: Mohs rank above, indentation hardness below</p>
+<p class="hd-none">No source cited here gives a Mohs hardness for the GI’s mother of pearl or black marble, so neither has a rung.</p>
+</div>
+<div class="hd-ind">
+<div>
+<p class="hd-h">The same scale measured: Mohs rank above, indentation hardness below</p>
 <svg data-fit viewBox="0 0 328 160" role="img" aria-labelledby="fig-hardness-it fig-hardness-id"><title id="fig-hardness-it">Mohs ranks against measured indentation hardness</title><desc id="fig-hardness-id">Above, Mohs’ scale from 1 to 10 in equal steps. Below, a scale of measured hardness from 0 to 30 GPa. Lines join each measured mineral’s rank to its value: talc, rank 1, at 0.5 GPa; gypsum, rank 2, at 1.7; calcite, rank 3, at 2.2; quartz, rank 7, at 14; corundum, rank 9, at 27. The first three ranks crowd together near zero, and the step from calcite to quartz spans most of the scale.</desc>
 <path class="axis" d="M20 40H308"/>
 <path class="tick" d="M20 36V40"/>
@@ -222,76 +211,40 @@
 <text class="lab" x="20" y="154">talc 0.5, gypsum 1.7</text>
 <text class="ax" x="308" y="154" text-anchor="end">GPa</text>
 </svg>
-<p class="hd-h hd-sub">Grinding hardness, measured against quartz at 100</p>
-<svg data-fit viewBox="0 0 328 152" role="img" aria-labelledby="fig-hardness-gt fig-hardness-gd"><title id="fig-hardness-gt">Five stones by measured grinding hardness</title><desc id="fig-hardness-gd">A horizontal scale from 0 to 180 of grinding hardness, with single-crystal quartz at 100 as the reference. Malachite at 17, lapis lazuli at 32, red jasper at 54, quartz at 100, bloodstone at 167 and chalcedony from 167 to 174. Red jasper and bloodstone, both quartz at 7 on Mohs’ scale, lie far apart here.</desc>
-<path class="axis" d="M16 86H316"/>
-<path class="tick" d="M16 86V92"/>
-<text class="ax" x="16" y="106" text-anchor="middle">0</text>
-<path class="tick" d="M99.3333 86V92"/>
-<text class="ax" x="99.3333" y="106" text-anchor="middle">50</text>
-<path class="tick" d="M182.667 86V92"/>
-<path class="tick" d="M266 86V92"/>
-<text class="ax" x="266" y="106" text-anchor="middle">150</text>
-<path class="ref" d="M182.667 70V91"/>
-<rect class="band" x="294.333" y="74" width="11.6667" height="24"/>
-<rect class="chip c-mala" x="40.3333" y="80" width="8" height="12" rx="1.5"/>
-<path class="lead" d="M44.3333 38V79"/>
-<text class="lab" x="38.3333" y="34" text-anchor="start">malachite 17</text>
-<rect class="chip c-lapis" x="65.3333" y="80" width="8" height="12" rx="1.5"/>
-<path class="lead" d="M69.3333 93V112"/>
-<text class="lab" x="63.3333" y="124" text-anchor="start">lapis lazuli 32</text>
-<rect class="chip c-jasper" x="102" y="80" width="8" height="12" rx="1.5"/>
-<path class="lead" d="M106 66V79"/>
-<text class="lab" x="100" y="62" text-anchor="start">red jasper 54</text>
-<rect class="chip open" x="178.667" y="80" width="8" height="12" rx="1.5"/>
-<path class="lead" d="M182.667 93V132"/>
-<text class="lab" x="182.667" y="144" text-anchor="middle">quartz, the reference 100</text>
-<rect class="chip open" x="290.333" y="80" width="8" height="12" rx="1.5"/>
-<path class="lead" d="M300.167 50V73"/>
-<text class="lab" x="322" y="30" text-anchor="end">bloodstone 167</text>
-<text class="lab" x="322" y="46" text-anchor="end">chalcedony 167–174</text>
-</svg>
 </div>
-<div class="hd-rows hd-more">
-<div class="hd-row"><p class="hd-rh">The bed</p><p><span class="s" data-src="9b89970f">Calcite, the primary mineral in marble, has a hardness of 3 on its cleavage and 2.5 on {001}.</span></p></div>
-<div class="hd-row"><p class="hd-rh">The stones</p><p><span class="s" data-src="10c151df">Quartz has a hardness of 7, and agate, onyx, bloodstone, cornelian and jasper are among its cryptocrystalline varieties.</span></p><p><span class="s" data-src="17445e6a 62a90be1">Turquoise stands at 5 to 6, and lapis lazuli, a rock made mainly of the mineral lazurite, at 5 to 5.5.</span></p><p><span class="s" data-src="0d34bbc1">Gem coral stands at 3.5 to 4.</span></p><p><span class="s" data-src="7cefaa30">Malachite has a hardness of 3.5 to 4.</span></p></div>
-<div class="hd-row"><p class="hd-rh">The abrasive</p><p><span class="s" data-src="62ff7d51">At the end of the 19th century the mineralogist August Rosiwal proposed a grinding hardness scale, giving how much stones resist abrasion in comparison to quartz.</span></p><p><span class="s" data-src="b18a4f6c">Rosiwal fixed corundum at 1,000 and measured quartz at 117.</span></p><p><span class="s" data-src="7294f217">Rosiwal measured grinding hardness by grinding 2 by 2 cm blocks for 8 minutes on a metal lap with corundum powder of 0.2 mm sieve size, and ranking the weight each lost.</span></p><p><span class="s" data-src="a6187186">Diamond is the hardest gem material but somewhat friable and liable to chip, and corundum can get badly worn on its edges.</span></p><p><span class="s" data-src="95e7f6e8">Synthetic diamonds are polycrystalline aggregates of small grains: the smaller the grains, the more grain boundaries and the harder the material, some reaching a Vickers hardness of up to 200 GPa.</span></p></div>
-<div class="hd-row"><p class="hd-rh">Measured by grinding</p><p><span class="s" data-src="b223ac42">Ground under normalised conditions against single-crystal quartz at 100, bloodstone measured 167, red jasper 54 and lapis lazuli 32.</span></p><p><span class="s" data-src="5c7876f3">The lowest values were for carbonate-rich rocks, malachite among them at 17.</span></p><p><span class="s" data-src="1dea4c66">The stones that resisted grinding most, at 167 to 174, were chalcedony, chrysoprase and heliotrope, made mainly of chalcedony’s twisted fibres of microcrystalline quartz.</span></p><p><span class="s" data-src="d3de16fc">Polycrystalline chalcedony can be distinctly harder to grind than a single crystal of the same mineral; Rosiwal had found chert at 150 against 100 for single-crystal quartz.</span></p><p><span class="s" data-src="08b64e02">Red jasper, though only granular quartz, measured remarkably low, and minute hematite on its quartz grain boundaries might ease its abrasion.</span></p><p><span class="s" data-src="eecf3b32">Scratch hardness does not apply to rocks of complex mineral associations, whose components commonly differ in hardness.</span></p><p><span class="s" data-src="c01aeb09">The authors concluded that grinding hardness seems to blend Mohs hardness with fracture surface energy.</span></p></div>
+<div class="hd-ann">
+<p><span class="s" data-src="1311870e">Each mineral on Mohs’ list is harder than the one before it, but the steps are not equal: measured, apatite is about three times harder than fluorite, and diamond three times harder than corundum.</span></p>
+<p><span class="s" data-src="2710cd05 72122f5f">In depth-sensing indentation tests, talc gave a Meyer hardness of 0.5 GPa and gypsum 1.7, and single crystals of calcite, quartz and corundum gave 2.2, 14 and 27.</span></p>
+</div>
 </div>
 </div>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">The flower is traced from a table top being inlaid in Agra, photographed in <a class="kv-figref inline" href="#fig-flower-apart" data-fig-ref></a>, with its foreshortening taken out; its stones are named by their colour in that photograph and the GI’s list, not identified from it. The ladder is scratch hardness, an order; the two rulers below it are measurements, indentation in GPa and grinding against quartz, so a stone can sit high on one and low on another. The section is not to scale.</p>
+<p class="fig-cap">The flower is traced from a table top being inlaid in Agra, photographed in <a class="kv-figref inline" href="#fig-flower-apart" data-fig-ref></a>, with its foreshortening taken out: ten cut pieces meeting at hairline joins, their stones named by their colour in that photograph and the GI’s list, not identified from it. The tools carry the GI’s names: the chisels chheeni and tanki, the Saan and Kamaani with its emery wheel, and a file. The chisel’s tip is diamond in Outlook Traveller’s account; the file is drawn at the scratch test’s hardened steel file, since the GI does not give its steel. The ladder is scratch hardness, an order; the ruler below it is a measurement, so its steps are unequal. How emery wears a stone, and how hard each stone is to grind: <a class="kv-figref inline" href="#fig-cut-wear" data-fig-ref></a>. The section is not to scale.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 27 materials</summary><div class="fig-scroll" role="region" aria-label="The hardness values, as a table" tabindex="0"><table><caption>Hardness of each material, as the sources give it</caption><thead><tr><th scope="col">Material</th><th scope="col">Mohs</th><th scope="col">Indentation, GPa</th><th scope="col">Grinding, quartz 100</th><th scope="col">On this page</th></tr></thead><tbody>
-<tr><th scope="row">Talc</th><td>1</td><td>0.5</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Gypsum</th><td>2</td><td>1.7</td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Fingernail</th><td>2.5</td><td></td><td></td><td>test material</td></tr>
-<tr><th scope="row">Calcite</th><td>3; 2.5 on {001}</td><td>2.2</td><td></td><td>Mohs mineral; Makrana marble’s</td></tr>
-<tr><th scope="row">Copper wire</th><td>3.5</td><td></td><td></td><td>test material</td></tr>
-<tr><th scope="row">Gem coral</th><td>3.5 to 4</td><td></td><td></td><td>inlay stone</td></tr>
-<tr><th scope="row">Fluorite</th><td>4</td><td></td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Apatite</th><td>5</td><td></td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Lapis lazuli</th><td>5 to 5.5</td><td></td><td>32</td><td>inlay stone</td></tr>
-<tr><th scope="row">Turquoise</th><td>5 to 6</td><td></td><td></td><td>inlay stone</td></tr>
-<tr><th scope="row">Knife blade or window glass</th><td>5.5</td><td></td><td></td><td>test material</td></tr>
-<tr><th scope="row">Feldspar</th><td>6</td><td></td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Hardened steel file</th><td>6.5</td><td></td><td></td><td>test material; tool line</td></tr>
-<tr><th scope="row">Quartz</th><td>7</td><td>14</td><td>100, single crystal</td><td>Mohs mineral; the reference</td></tr>
-<tr><th scope="row">Porcelain streak plate</th><td>7</td><td></td><td></td><td>test material</td></tr>
-<tr><th scope="row">Cornelian, agate, jasper, onyx, bloodstone</th><td>7, as quartz</td><td></td><td></td><td>inlay stones</td></tr>
-<tr><th scope="row">Red jasper</th><td></td><td></td><td>54</td><td>inlay stone</td></tr>
-<tr><th scope="row">Bloodstone (heliotrope)</th><td></td><td></td><td>167</td><td>inlay stone</td></tr>
-<tr><th scope="row">Chalcedony, chrysoprase, heliotrope</th><td></td><td></td><td>167 to 174</td><td>most resistant measured</td></tr>
-<tr><th scope="row">Chert</th><td></td><td></td><td>Rosiwal: 150 against single-crystal quartz at 100</td><td>polycrystalline, not an inlay stone</td></tr>
-<tr><th scope="row">Malachite</th><td>3.5 to 4</td><td></td><td>17</td><td>inlay stone</td></tr>
-<tr><th scope="row">Topaz</th><td>8</td><td></td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Sapphire</th><td>9</td><td></td><td></td><td>Mohs mineral</td></tr>
-<tr><th scope="row">Corundum</th><td>9</td><td>27</td><td>Rosiwal: 1,000 against quartz at 117</td><td>emery’s abrasive; tool line</td></tr>
-<tr><th scope="row">Diamond</th><td>10</td><td></td><td></td><td>Mohs mineral; the chisel’s tip</td></tr>
-<tr><th scope="row">Mother of pearl</th><td>not yet sourced</td><td></td><td></td><td>inlay material</td></tr>
-<tr><th scope="row">Black marble</th><td>not yet sourced</td><td></td><td></td><td>inlay stone</td></tr>
+<details class="fig-table"><summary>All 21 materials and tools</summary><div class="fig-scroll" role="region" aria-label="The hardness values, as a table" tabindex="0"><table><caption>Hardness of each material and tool, as the sources give it</caption><thead><tr><th scope="col">Material</th><th scope="col">Mohs</th><th scope="col">Indentation, GPa</th><th scope="col">On this page</th></tr></thead><tbody>
+<tr><th scope="row">Talc</th><td>1</td><td>0.5</td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Gypsum</th><td>2</td><td>1.7</td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Fingernail</th><td>2.5</td><td></td><td>test material</td></tr>
+<tr><th scope="row">Calcite</th><td>3; 2.5 on {001}</td><td>2.2</td><td>Mohs mineral; Makrana marble’s</td></tr>
+<tr><th scope="row">Copper wire</th><td>3.5</td><td></td><td>test material</td></tr>
+<tr><th scope="row">Gem coral</th><td>3.5 to 4</td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Malachite</th><td>3.5 to 4</td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Fluorite</th><td>4</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Apatite</th><td>5</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Lapis lazuli</th><td>5 to 5.5</td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Turquoise</th><td>5 to 6</td><td></td><td>inlay stone</td></tr>
+<tr><th scope="row">Knife blade or window glass</th><td>5.5</td><td></td><td>test material</td></tr>
+<tr><th scope="row">Feldspar</th><td>6</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Hardened steel file</th><td>6.5</td><td></td><td>test material; drawn for the GI’s file</td></tr>
+<tr><th scope="row">Quartz</th><td>7</td><td>14</td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Porcelain streak plate</th><td>7</td><td></td><td>test material</td></tr>
+<tr><th scope="row">Cornelian, agate, jasper, onyx, bloodstone</th><td>7, as quartz</td><td></td><td>inlay stones</td></tr>
+<tr><th scope="row">Topaz</th><td>8</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Sapphire</th><td>9</td><td></td><td>Mohs mineral</td></tr>
+<tr><th scope="row">Corundum</th><td>9</td><td>27</td><td>the abrasive in the Saan and Kamaani’s emery</td></tr>
+<tr><th scope="row">Diamond</th><td>10</td><td></td><td>Mohs mineral; the chisel’s tip</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
