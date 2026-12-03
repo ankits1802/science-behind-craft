@@ -2,7 +2,9 @@
 
 Lane: science (G01 to G11, G13 to G15, G17, G19 to G23, G70). Started 2026-12-04. Keys `agr-sci-NNN` (the lead's instruction for this wave; the brief's table says `agr-science-NNN`, so the settle pass should read both prefixes).
 
-Status: in progress.
+Status: wave 1 stopped at 68 of 80 proposals (2026-12-04), when the account's hourly source reads (480) ran out; 12 slots are kept for the remaining sources below. All 68 were queued with no refusal at intake; at the last `my_work` (after batch 4) none had cleared the gates (about 160 proposals ahead). Two of the new sources (Earle, Hänni) already show as held, so batch 1 is being stored. Outcomes belong to the lead's settle pass: read every `agr-sci-` key once the queue drains.
+
+Grade watch: Hänni, Brunk and Franz 2021 was read from Gem-A's whole-issue PDF (host grade C) with its DOI given; if the gate records C, ask whether a Crossref-matched DOI lifts it (lesson 18). Earle's *Physical Geology* is C by host (open textbook, no DOI).
 
 ## Sources used
 
@@ -20,6 +22,7 @@ Status: in progress.
 | new | Kozowyk, P. R. B., Langejans, G. H. J. and Poulis, J. A., "Lap Shear and Impact Testing of Ochre and Beeswax in Experimental Middle Stone Age Compound Adhesives", *PLoS ONE* 11(3): e0150436, doi 10.1371/journal.pone.0150436 | 2016 | A | CC BY 4.0 | G19 |
 | new | Nair, A. S., Sekar, M. et al., "Lawsone Unleashed: A Comprehensive Review on Chemistry, Biosynthesis, and Therapeutic Potentials", *Drug Design, Development and Therapy* 18, doi 10.2147/dddt.s463545 | 2024 | A | CC BY-NC 4.0 | G22, G70 |
 | new | Rzepa, H., "Lapis lazuli: the colour of ultramarine", Henry Rzepa's Blog (Imperial College), doi 10.59350/b8k2p-han68 | 2011 | B | CC BY 4.0 | G21 |
+| new | U.S. National Park Service, "Mohs Hardness Scale" (Fundamental Geologic Principles series) | 2023 | B | none stated | G03 |
 
 ## Facts proposed, by gap
 
@@ -85,13 +88,21 @@ Status: in progress.
 | agr-sci-058 | bc5e5f70 | PHYSICS | G03, G06 | Garnet abrasive only 7-7.5 against corundum 9 (Pratt 1901) | queued |
 | agr-sci-059 | a200e8b9 | MATERIALS | G21 | Calcite lower RI than dolomite; dolomite has cloudy iron-oxide inclusions (Smith College) | queued |
 | agr-sci-060 | 511af2b0 | CHEMISTRY | G15 | Calcite soluble in dilute acid, gives off CO2 bubbles (Earle); may be judged a duplicate of 031 | queued |
+| agr-sci-061 | 920c6ae9 | MATERIALS | G01 | Precious (diamond, corundum, beryl, topaz, opal) against semiprecious stones (USGS) | queued |
+| agr-sci-062 | 6dd3444a | MATERIALS | G03, G04 | Corundum is aluminum oxide; diamond is carbon (USGS) | queued |
+| agr-sci-063 | 2fbbe792 | PHYSICS | G02 | Polycrystalline chalcedony harder to grind than single crystals; chert 150 vs quartz 100 (Hänni 2021) | queued |
+| agr-sci-064 | 48f65fc6 | PHYSICS | G11 | Calcite twins under relatively low stress (Smith College) | queued |
+| agr-sci-065 | 21656f27 | PHYSICS | G10 | A Tahitian pearl's aragonite layers 300-325 nm (Fan 2021) | queued |
+| agr-sci-066 | 9de58769 | PHYSICS | G08 | Marble diffuse reflectance 0.83/0.79/0.75, n 1.5 (Jensen 2001) | queued |
+| agr-sci-067 | ab221626 | CHEMISTRY | G14 | Synthetic polymer coatings against gypsum do more harm: absorb SO2, trap water (Ocak 2009) | queued |
+| agr-sci-068 | c75fb7d6 | PHYSICS | G03 | Field tests with fingernail, penny, nail; hardness compared since 300 BC, Theophrastus (NPS) | queued |
 
 ## Figures: what they can now draw
 
 Each line holds once the facts named pass the gates (outcomes pending at writing; see the table). Lesson 4 binds every line: these facts are about minerals, light, heat and glues, and a figure ties them to Agra only through the GI's own list of stones and tools.
 
 - **Fig. 1, the hardness ladder.** Can draw every rung: talc 1, gypsum 2, calcite 3 (marble; 2.5 to 3 by direction, 032), coral 3.5 to 4, pearl (nacre) 2.5 to 4.5, lapis 5 to 5.5, turquoise 5 to 6, jade 6, quartz 7 (agate, onyx, bloodstone, cornelian, jasper as cryptocrystalline silica), corundum 9 (emery's abrasive), diamond 10 (002 to 009, 032, 057). Malachite has no Mohs rung from a mineralogy source: Hänni's table gives a calculated average of 3.8 (018); draw it as "about 3.8, calculated". Tool brackets: fingernail 2.5, copper 3.5, knife blade or glass 5.5, hardened steel file 6.5 (012, C source), so the steel chisel's bracket stops below quartz 7. The second, "measured" ruler: no indentation (Knoop or Vickers) values could be read (Broz 2006 and Knoop 1939 unreadable); instead draw the measured-hardness steps as stated, apatite about 3x fluorite and diamond 3x corundum (013), or switch the second ruler to Rosiwal's grinding hardness (quartz 100, corundum 1,000, chalcedony 174, heliotrope 167, red jasper 54, lapis 32, malachite 17: 015 to 018). That second ruler is the better story: it shows bloodstone harder to grind than quartz and lapis and malachite far softer.
-- **Fig. 9, the acid test.** Calcite fizzes in dilute acid (031, 060); the formulas of calcite (CaCO3, 033), quartz (SiO2, 005), turquoise (005? no: 004, hydrous copper aluminum phosphate), lapis (055). Still missing: a mineralogy source saying malachite and aragonite effervesce and quartz does not; the general equation CaCO3 + 2H+.
+- **Fig. 9, the acid test.** Calcite fizzes in dilute acid (031, 060); the formulas or compositions of calcite (CaCO3, 033), quartz (silicon dioxide, 005), turquoise (hydrous copper aluminum phosphate, 004) and lapis (055). Still missing: a mineralogy source saying malachite and aragonite effervesce and quartz does not; the general equation CaCO3 + 2H+.
 - **Fig. 10, why each stone has its colour.** Lapis: sulphur as the S3- radical anion, absorbing at about 619 nm measured (055, 056). Heliotrope and red jasper carry hematite (041, 043; 019 says hematite coats jasper's grain boundaries). Still missing: copper as malachite's and turquoise's chromophore (turquoise is named a copper phosphate in 004, which states composition, not cause), iron in carnelian, calcite's colourlessness.
 - **Fig. 11, mother of pearl.** Fully drawable: tablets 0.5 um by 10 um with 25 nm conchiolin (037), colour from interference set by aragonite thickness (038), the worked example 350 nm + 25 nm giving 1244.5 nm, red 622.25 nm + blue 414.83 nm = magenta, shifting to orange, yellow, green with angle (039, 040). The computed tilt slider can use these numbers.
 - **Fig. 16, light in marble.** Drawable: measured reduced scattering 2.19/2.62/3.00 per mm and absorption 0.0021/0.0041/0.0071 per mm in R/G/B (028), subsurface scattering in a 40 mm block (029). Missing: G09, which inlay stones are translucent (no diaphaneity source read).
@@ -121,4 +132,16 @@ Each line holds once the facts named pass the gates (outcomes pending at writing
 - **G21 copper and iron chromophores.** Gliozzo 2019 (EMU Notes, CC BY) and Farsang 2023 (Am. Mineral., CC BY) both 403 at GeoScienceWorld. GIA's chalcedony page 404.
 - **G23 the GI's local stones.** Searched "soapstone steatite talc handicraft Agra gorara Banda Lalitpur": nothing names selam, gorara or palewa as minerals. Spence 1940 (NRCan) gives only a landing page.
 
+## Next reads for the 12 slots left in this wave (or wave 2)
+
+- Zăuleț, Ion and Rizescu 2022, "Evaluation of Marble Alteration Processes", doi 10.2478/bsmm-2022-0015 (Sciendo, CC BY, A): G14 black crusts, G15, G17 iron staining.
+- "Tracing the origins of Carnelian ornaments in Northeast Africa", PMC12062086 (A): G21, carnelian's iron colouring.
+- Chawla and Sharma 2022, ShodhKosh, doi 10.29121/shodhkosh.v3.i1.2022.108 (CC BY, A): malachite as basic copper carbonate (G21, G15).
+- Liu 2017, TU Delft thesis, doi 10.4233/uuid:71da5266-8d7a-4143-91de-d2284fb02639 (B): G06, the hardness-ratio rule.
+- Macchia et al. 2022, *Analytica*, doi 10.3390/analytica3040028 (CC BY, A): G17; MDPI answers 403, so read a Wayback copy and give the DOI.
+
 ## Tokens and minutes
+
+About 30 minutes of wall-clock time (first read to last write, 2026-12-04, by the system clock), about 135 tool calls. Tokens were not metered by this agent: the context ended near 200k tokens, most of it cached; the lead's session log has the exact count. Proposals: 68 of 80 (four batches: 20, 20, 20, 8). Source reads: the hourly 480 was spent, which is what stopped the wave.
+
+New sources: 13 works (A 5: Shushakova 2013, Ocak 2009, Fan 2021, Kozowyk 2016, Nair 2024; B 6: USGS *Natural Gemstones*, Pratt 1901, Jensen 2001 as read, Smith College, Rzepa 2011, NPS; C 2 as read: Earle, and Hänni 2021, which may lift to A on its DOI). Short of the lane's target of 30 new works with 20 A; wave 2 should start from the five reads listed above.

@@ -120,6 +120,31 @@ What each figure this lane serves can draw once the facts above publish (every o
 - **Fig. 62 (artisans' words):** one Agra voice in his own words, Mohammed Zubair, 22, Business Standard 2025 (024, 022); Bajpayee's 2009 interviews reported through Seth and Bhatnagar (009). Thin: one quoted speaker.
 - **Fig. 63 (how many hands):** one count: over a thousand pachhikari artists in Tajganj alone (021, Business Standard, Sept. 2025). No government or survey count (G53).
 
-## Gaps not filled
+## Gaps not filled, and what was searched
 
-(filled at the end)
+- **G24 today's stone sources:** no source on where Agra's workshops buy carnelian, lapis, malachite or turquoise today. Searched: the Agra cluster and artisan searches below; Dastkari Haat Samiti's story names only soapstone from Madhya Pradesh and Rajasthan for carving. Wave 2: AIACA, D'source, EPCH.
+- **G28 machines today:** only Business Standard's electricity remark (025). Dastkari Haat Samiti (Google Arts & Culture, 2018, Aloka Hiremath) says inlay uses "a diamond-tipped chisel and stylus, with electric turning wheels" (seen by WebFetch, not yet read by `read_source`; wave 2).
+- **G41:** done for Khambhat (Rupani 2024). Patel and Robbins 2011, Chaudhury 2010, Bhagia and Sadhu 2008, Falk 2019, Saini 2026, Khetan and Babu 2025 not read; IARC 100C and NIOSH's silica REL not read.
+- **G42 Agra workers' health:** only Seth and Bhatnagar's survey (004 to 006). Searched "stone inlay workers Agra occupational health musculoskeletal eye dust survey" (scholarly): quarry, wood dust and Makrana (G43, the place lane's) papers only.
+- **G44 talc and gypsum dust:** NIOSH's talc page fetches only its respirator table; not proposed.
+- **G45 epoxy on the skin:** not reached (wave 2: `lookup` bisphenol A diglycidyl ether, ECHA).
+- **G46 Florence:** the V&A's Gilbert table (LOAN:GILBERT.86, panels from the "Grand Ducal workshops", Florence, 1640-80, 132 x 80 cm, stones listed) found by the V&A API, not yet read by `read_source`; the Galleria dei Lavori's 1588 founding not sourced.
+- **G48 San Diego's 1834 paintings:** the museum's records not found by search; FAMSF 1981.2.6 (c. 1835, 29.1 x 22.1 cm) seen only on an AMICA mirror (C). The V&A's AL.8484 watercolours (ca. 1840) are the alternative.
+- **G49 Voysey 1825:** *Asiatic Researches* vol. 15 is on archive.org (`in.gov.ignca.25094`, 1825); its contents list "On the Building Stones and Mosaic of Akberabad or Agra. By (the late) H. Voysey" (item VII), but the paper's text was not found in characters 0 to 900,000 of the djvu text. Wave 2: the other scan `dli.calcutta.03686`, or the full text's tail.
+- **G53 size of the trade:** one count only (021). The DC (Handicrafts) page `handicrafts.nic.in/.../AgraMarbleInlayWebPage.html` timed out twice; the census DCHB Agra 2011 Part A timed out (its snapshot has no text); EPCH and ODOP not reached. No turnover or export figure.
+- **G54 prices and wages:** only 1902-1903 prices (Watt) and words for piece rates. No present-day price, wage or days per piece beyond the held 40 pieces a week and S1's magnolia (G26, repairs).
+- **G55 copies and tests:** Business Standard (023). AIACA's CraftKatha page (C) gives two buyer's tests ("genuine marble is heavy and cool to the touch"; thin stone pieces visible in their cavities from the side) and "4-8 specialized artisans" and "3-7 days to 2-4 weeks" per piece: seen by WebFetch, `read_source` blocked by the shared read allowance at the time; wave 2.
+- **G56 visitors to the Taj:** tourism.gov.in's *India Tourism Data Compendium* 2024 and 2025 (403; snapshots unparsed or "PdfReadError"), NITI Aayog's review of ticketed monuments (403), a PIB file (24 MB, over the cap). News reports give 6.26 million domestic and 0.645 million foreign visitors in 2024-25 (C, not proposed).
+- **G58 who the inlayers are:** religion, women's work and apprenticeship beyond the held facts remain unsourced; Dastkari Haat Samiti names artisans (Narendar Kumar Verma, Anwar Khan, Mohammad Rais, Vakiluddin) but quotes none.
+- **G60 artisans' words:** one speaker quoted (Mohammed Zubair, Business Standard 2025). Seth and Bhatnagar interviewed 25 artisans but print no quotation.
+- **G61 the GI in full:** the registry's page for 661 renders no document list; the statement of case as published is GI Journal 196 (held, the repairs lane's R10). The registry page also gives "Geographical Area | Uttar Pradesh" and "Goods | Handi Crafts" (repairs lane: held source).
+- **G65 schemes:** Seth and Bhatnagar (007, 008) and Business Standard on NHDP and PM-VIKAS (seen, not proposed). ODOP, AHVY and the TTZ rules for small units not reached.
+- **G69 today's designs:** Watt's Taj-design bowl (046) is the only design-from-monument record; nothing on CAD or pattern books today.
+- **G71 scripts:** "pacchikari" in Hindi and Urdu (017) in Latin letters only. Platts 1884: DSAL refuses robots; archive.org's Part 1 djvu text (5.4 MB) times out.
+
+Notes for other lanes:
+- **G26 (repairs):** S1, p. 2159, lines 98-100: "it needs more than a day to create a small flower. At times, a single magnolia flower may have more than 100 individual pieces and may require about one week to make."
+- **G27 (repairs):** Dastkari Haat Samiti (Google Arts & Culture, 2018): outlined areas "shallow-carved to a depth of 'a couple of millimetres'" (WebFetch only; read before use).
+- **G19 (science):** Dastkari Haat Samiti: each family once used an adhesive of its own "secret formula", now mostly replaced by chemical adhesive mixed with white cement (WebFetch only).
+- **G52 and Fig. 46 (repairs):** Watt 1903, p. 76, lines 3618-3623: marble inlaid on red sandstone "well-known in India long before the Taj Mahal", seen at the tombs of "Toghlak Humayun, near Delhi"; "Itmad-ud-Daula's tomb ... was completed in 1620, while the Taj Mahal was not finished until 1648" (a third date for the differ card).
+- **G34 (place):** Business Standard 2025 names Taj Ganj, Nai ka Mandi and Gokulpura as the artisans' localities.
