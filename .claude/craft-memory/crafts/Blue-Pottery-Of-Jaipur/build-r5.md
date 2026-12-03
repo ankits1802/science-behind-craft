@@ -48,5 +48,5 @@ Figure numbers are round 5's. The stitch passes with every chapter: 449 cited se
 
 ## Spend
 
-- Minutes: about 25 by the machine clock, from branch to push.
+- Minutes: 21 by the machine clock, from branch to push.
 - Tokens: about 150k of context, by estimate; no subagents.
