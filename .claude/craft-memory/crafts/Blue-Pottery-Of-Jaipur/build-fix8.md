@@ -46,4 +46,4 @@ No fact proposed, none added, none cut. Fig. 74's 17 cited sentences and Figs. 2
 
 ## Tokens and minutes
 
-About 25 minutes (22:41 to about 23:06 by the machine's clock). About 200,000 tokens of context, an estimate; the harness does not report it to the lane.
+About 14 minutes (22:41 to 22:55 by the machine's clock). About 150,000 tokens of context, an estimate; the harness does not report it to the lane. The runner branch's head is `e0e08be7`.
