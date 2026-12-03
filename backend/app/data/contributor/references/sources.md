@@ -77,7 +77,11 @@ never shown; pages show only the short quote and its citation.
 ## Recording a source
 
 - **Address**: the canonical page, over https, with no tracking parameters (`utm_*`, `fbclid`,
-  `gclid`), never a search result or a redirect page. Give the DOI when there is one.
+  `gclid`), never a search result or a redirect page. Give the DOI when there is one. Never give a
+  signed download address that expires (one carrying `X-Amz-Signature`, `X-Amz-Credential`,
+  `X-Goog-Signature`, `Key-Pair-Id`, or `Signature` with `Expires`); give the address that leads to
+  it, such as figshare's `https://figshare.com/ndownloader/files/<file id>`. The reader keeps that
+  address when it is redirected to a signed one (decision 0271).
 - **Title, authors, publisher and year** as the source states them, never guessed.
 - **Language**: Indian-language sources are welcome; quote them in their own language and record
   the language code (`gu`, `hi`, `sd`).

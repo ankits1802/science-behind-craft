@@ -194,7 +194,13 @@ class SourceAdapter(Protocol):
   HubSpot's (`mc_cid`, `mc_eid`, `_ga`, `_gl`, `_hsenc`, `_hsmi`) and session ids (`jsessionid`,
   also as a `;jsessionid=` path parameter, `phpsessid`, `sessionid`, `session_id`, `cfid`,
   `cftoken`), names compared case-folded; every other parameter stays byte for byte, in its order
-  (decision 0268).
+  (decision 0268). An address signed for a storage grant (`evidence.signed_url`: it carries
+  `X-Amz-Signature`, `X-Amz-Credential`, `X-Goog-Signature` or `Key-Pair-Id`, or `Signature` with
+  `Expires`) is keyed without its signing parameters (`evidence.unsigned_url`: every `X-Amz-*` and
+  `X-Goog-*`, `Signature`, `Expires`, `Key-Pair-Id` and `Policy`), so every signature of one stored
+  file is one work; an address that is not signed keeps those names. A page read through a redirect
+  to a signed address is stored at the address before it (`FetchedPage.source_url`, below; decision
+  0271).
 - `fetch(item_id)` returns `SourceDocument {item, text, textSha256, truncated, content}`:
   `text` is the cleaned plain text the quotes were taken from, made storable by
   `adapter.build_document` (`research/storable.storable_text`: no NUL, no C0 control but tab,
@@ -441,7 +447,12 @@ in native digits supports the same figure (decision 0023).
   the caps, never loosen them.
 - `FetchedPage {url, finalUrl, redirects[] (at most 3), status 2xx, contentType, bytes,
   sha256 (of the raw body), fetchedAt, text (at most 1,000,000 characters), truncated,
-  metadata}`; `finalUrl` is the last redirect, or `url` when none.
+  metadata}`; `finalUrl` is the last redirect, or `url` when none. `source_url` (a property, not on
+  the wire) is the address a source read from the page is stored at: the last address of the chain
+  (`url`, the redirects, `finalUrl`) that is not signed (`evidence.signed_url`), or `url` when every
+  one is, so a figshare download (`figshare.com/ndownloader/files/<id>`) that redirects to a storage
+  address signed for seconds is stored at the figshare address; `sources/web/page.page_item` (its
+  url, trust and fallback title) and the planner's open-access copy read take it (decision 0271).
   `PageMetadata {title?, authors[], published?, licence?, canonicalUrl?, siteName?, language?}`.
 - `contentType` is `text/html`, `application/pdf` or `text/plain`.
 - Sandbox rules (PLAN 6): https only; every resolved A/AAAA address checked and refused when
