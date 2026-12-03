@@ -257,3 +257,35 @@ Keys `agr-ppl2-NNN`. Started 2026-12-04 01:13 (local). Closing what wave 1 left:
 | agr-ppl2-039 | e6f83aeb | W9 | ECONOMICS (+SOC) | G54 | pieces at Rs 30,000 in emporia hardly fetch the artists Rs 1,000 (undated) | queued |
 | agr-ppl2-040 | 2fc61224 | W9 | MATERIALS (+GEOG) | G24 (today) | stones with countries: lapis (Afghanistan), malachite (South Africa), turquoise (Iran)... | queued |
 
+Sources added for batch 3:
+
+| # | Source | Year | Grade | Licence | Gaps |
+|---|---|---|---|---|---|
+| W10 | [Nevill, H. R.], *Agra: A Gazetteer*, vol. VIII of the District Gazetteers of the United Provinces of Agra and Oudh (Allahabad, Government Press, 1905), archive.org `dli.csl.2960` (djvu text, p. 54, fetched lines about 2405-2426) | 1905 | A (record names its publisher) | public domain | G50, G58, G47 |
+| W11 | Havell, E. B., *A Handbook to Agra and the Taj, Sikandra, Fatehpur-Sikri and the Neighbourhood* (London, Longmans, Green, 1904), archive.org `cu31924024120200` (Cornell copy; the DLI copy names no publisher and grades C) | 1904 | A | public domain | G50, G47, G24 (then), G46 |
+
+### Batch 3 (sent 2026-12-04 01:44, 20 facts; all queued, none refused at submission)
+
+| Key | Proposal id | Source | Field (+) | Gap | Fact, one line | Outcome |
+|---|---|---|---|---|---|---|
+| agr-ppl2-041 | b5e24357 | W10 | HISTORY (+DES) | G50 | stone-inlaying, "often wrongly termed mosaic"; on sandstone under Pathans and Mughals; zenith at Itimad-ud-daula, the fort, the Taj | queued |
+| agr-ppl2-042 | 988128dc | W10 | DESIGN (+HIST) | G69, G50 | designs first geometrical; flowers, butterflies, birds from the early 17th century | queued |
+| agr-ppl2-043 | b022fed1 | W10 | HISTORY (+ECON, DES) | G50 (Fig. 51) | no longer on buildings; tables, bowls, chess-boards, paper-weights; very high prices | queued |
+| agr-ppl2-044 | c52b029d | W10 | MATERIALS (+DES, HIST) | G50 | mother-of-pearl introduced with considerable success | queued |
+| agr-ppl2-045 | f20df290 | W10 | SOCIETY (+ECON, HIST) | G58 | chiefly Hindus; Nathu Ram and sons, Bihari Lai [Lal] and sons; a few Musalmans (sources differ with Direct Create's "predominantly Muslim") | queued |
+| agr-ppl2-046 | d890bd33 | W11 | HISTORY (+SOC) | G47 | mosaic workers from Kanauj and Baghdad; masons from Baghdad, Delhi, Multan | queued |
+| agr-ppl2-047 | 86d2326e | W11 | MATERIALS (+GEOG, HIST) | G24 (then) | Jaipur marble, Panjab jasper, China jade, Tibet turquoise, Ceylon lapis, Arabia coral and cornelian, Panna diamonds, Persia onyx | queued |
+| agr-ppl2-048 | fd123928 | W11 | HISTORY (+DES) | G46 (Fig. 45) | no evidence Austin de Bordeaux designed the pietra dura; "entirely of the Persian school" | queued |
+| agr-ppl2-049 | d2f00f46 | W11 | DESIGN (+HIST) | G69, Fig. 45 | Itmad-ud-daulah: first direct imitation of Persian pottery motifs | queued |
+| agr-ppl2-050 | 0644ea65 | W11 | HISTORY (+DES) | G46 (Fig. 45) | Italians may have shown Florentine pietra dura; workmen "had nothing to learn" | queued |
+| agr-ppl2-051 | 8d2f95e7 | W11 | HISTORY (+PROC) | G51, G28 | ASI museum in the Taj gateway: the stones, the technique, the native workmen's tools | queued |
+| agr-ppl2-052 | eddf9071 | W9 | ECONOMICS (+SOC) | G53 | activist's count: 10,000 inlay artists fifteen years before, hardly 2,000 now (undated) | queued |
+| agr-ppl2-053 | 679adf9f | W9 | SOCIETY | G60 | Iqbal Ahmed: "the pachchikari art will be totally lost" | queued |
+| agr-ppl2-054 | 8196744f | W9 | SOCIETY (+POL) | G60, G65 | Hafiz Ahmed (Resham Katra): rewards and festivals will not redress the wrongs | queued |
+| agr-ppl2-055 | 62a61bea | W9 | ECONOMICS (+SOC) | G54 | a plate bought by distributors at Rs 500, sold at Rs 5,000-10,000 (undated) | queued |
+| agr-ppl2-056 | ff78ff31 | W8 | ECONOMICS | G53 | UP almost 62% of India's stone craft; Agra over INR 407 crore of exports, Sept 2020-Nov 2021 | queued |
+| agr-ppl2-057 | eb905b69 | W2 | HEALTH | G42 | non-smoking workers' FVC also differs (p<0.05), less than smokers' | queued |
+| agr-ppl2-058 | ba7fd5ce | W6 | HEALTH (+PROC) | G41 | Khambhat: baking, chipping, grinding, drilling, polishing; grinding the most hazardous | queued |
+| agr-ppl2-059 | 6ee6654d | W7 | POLICY (+SOC) | G65 | UNESCO project: welfare schemes, English, design, social media, customer service | queued |
+| agr-ppl2-060 | 0dfc681b | W11 | HISTORY (+DES) | G46 (Fig. 52) | Delhi Palace's Florentine panels probably imported complete from Italy | queued |
+
