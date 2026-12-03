@@ -1,0 +1,349 @@
+<section class="kv-ch" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
+<style>
+#fig-differ .fig-key { margin-bottom: var(--space-5); }
+#fig-differ .dr-board { display: grid; gap: var(--space-5); }
+@media (min-width: 1024px) { #fig-differ .dr-board { display: block; column-count: 2; column-gap: var(--space-5); } #fig-differ .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } }
+#fig-differ .dr-card { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-inline-start: 2px solid var(--madder); border-radius: var(--radius-card); background: var(--raised); }
+#fig-differ .dr-card[hidden] { display: none; }
+#fig-differ .dr-card:first-child { border-top: 2px solid var(--madder); }
+#fig-differ .dr-q { font: 500 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-differ .dr-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-differ .dr-ruler { display: block; width: 100%; max-width: 30rem; height: auto; margin-top: var(--space-4); }
+#fig-differ .dr-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-differ .dr-bar { fill: var(--chart-series); }
+#fig-differ .dr-pt { fill: var(--chart-series); stroke: var(--raised); stroke-width: 1.5; }
+#fig-differ .dr-hatch { stroke: var(--chart-differ); stroke-width: 1.25; }
+#fig-differ .dr-seg { stroke: var(--raised); stroke-width: 1; }
+#fig-differ .dr-seg.c { fill: var(--chart-series); }
+#fig-differ .dr-seg.s { fill: var(--chart-series); fill-opacity: 0.5; }
+#fig-differ .dr-seg.u { fill: var(--raised); stroke: var(--chart-series); stroke-width: 1.4; }
+#fig-differ .dr-ruler .lab, #fig-differ .dr-ruler .ax { paint-order: stroke; stroke: var(--raised); stroke-width: 4px; stroke-linejoin: round; }
+#fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-differ .dr-read { min-width: 0; }
+#fig-differ .dr-read + .dr-read::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-v { font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-differ .dr-quote { margin: 4px 0 0; font: italic 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-differ .dr-quote p::before { content: "\201C"; }
+#fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-by { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
+#fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: var(--space-5); font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend li { display: block; position: relative; padding-inline-start: 30px; }
+#fig-differ .dr-legend i { position: absolute; inset-inline-start: 0; top: 0.3em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
+@media print { #fig-differ .fig-key { display: none; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board { display: grid; column-count: auto; grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="differ-h">Where the sources differ, every reading stands in its own words, beginning with the white</h2>
+<p class="t-lede"><span class="s" data-src="8554c29f bc4128ac">The GI application credits the white ground to the alkali of cow dung and the heat of the sun, while Crookes has a cow-dung bath precipitate the mordant’s oxides and keep them off the white parts.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/sanganeri-hand-block-printing/figures/fig-differ.js" data-facts="8554c29f 631e3ec3 bc4128ac dfb1a1a4 11e5687f 8db6c91a 20ec6633 2e1f9663 3e760c08 7b3ffb9d f4355076 dcc162e2 c4727f5f 0e3c101d 4df94999 d9f0ee21 a70d695d 6732e950 1bfffa58 309ad924 f13eadb8 37a66d9a bd12e979 04783749 729e31e1 d69ff912 a40f2468 6d513a7e efc6d13e 96508d2c 76a314a8 e29ffee7 e56fb467 d8e46253 98b0cac4 43ff8191 d6f80df0 9c6878c6 4e582670 e11211da 11043158 4bd6ef14 a0f710ae d6ed51dc 3fbc3541 6b4ef494 ebfcfab0 24059c23 953fc8dc 2e2a87ab 83e3c82e fb3c5d43 416d915f f39ae401 478df306 345de1ff 14e54404 379beae9 70f2f227 d1e6fbcf f62973e5 a0d05271 2c3bd266 bd270b59 9662ac20 0cb467cc d84c25f4 c160124e 04776410 062713e9 c1949b28 d9c65dbf 59060921 5c9867b9 3079e7f1 5944b913 75f68d29 d24421f1 50e84b56 c8d3396e 1c5f82bf" aria-labelledby="fig-differ-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-differ-t">25 questions on which this page’s sources disagree, each with every reading in its source’s words</h3>
+<p class="chart-dek">Each card quotes every reading word for word, as the source prints it, a word the scanned copy garbles set right in square brackets, names where it stands in its source, and links to the figure or chapter that draws it. The page settles none of them. It opens on the white, the step the GI application calls the most typical of Sanganer.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>25</b></button><button type="button" aria-pressed="false" data-group="white">The white <b>3</b></button><button type="button" aria-pressed="false" data-group="chem">Chemistry <b>6</b></button><button type="button" aria-pressed="false" data-group="cloth">Cloth and block <b>2</b></button><button type="button" aria-pressed="false" data-group="place">Place and river <b>5</b></button><button type="button" aria-pressed="false" data-group="history">History and market <b>6</b></button><button type="button" aria-pressed="false" data-group="people">People <b>3</b></button></div>
+<div class="dr-board" id="fig-differ-board">
+<article class="dr-card" data-group="white" id="fig-differ-white" aria-labelledby="fig-differ-white-h">
+<h4 class="dr-q" id="fig-differ-white-h">What makes the ground white?</h4>
+<p class="dr-s"><span class="s" data-src="8554c29f 631e3ec3 bc4128ac dfb1a1a4">The GI application credits tapai’s white to the alkali of cow dung and the heat of the sun’s rays; Gaatha has the chhipa sprinkle the spread cloth through the day for eight to ten days; Crookes has a cow-dung bath precipitate the mordant’s oxides and keep them off the white parts; and Husain and colleagues describe Sanganer cloth passed through bleaching powder.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The dung’s alkali and the sun’s heat</p><blockquote class="dr-quote"><p>The interaction of alkali (of cow dung) and [thermal] heat (sun ray) bleach the ground colour making it look white again.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 436-437</p></li>
+<li class="dr-read"><p class="dr-v">Water, sprinkled through the day in the sun</p><blockquote class="dr-quote"><p>The chhipa sprinkles it with water throughout the day and repeats this process for the next eight to ten days.</p></blockquote><p class="dr-by">Gaatha, Block Print, 2017, paragraph 51</p></li>
+<li class="dr-read"><p class="dr-v">A dung bath that keeps loose mordant off the white</p><blockquote class="dr-quote"><p>Cow-dung contains mineral salts and insoluble organic matter, and by the joint action of these substances it causes the complete saturation of the mordant, the precipitation of the metallic oxides, and prevents the adhesion of any oxide which may become detached</p></blockquote><p class="dr-by">Crookes, A practical handbook of dyeing and calico-printing, 1874, p. 294, lines 13585-13587</p></li>
+<li class="dr-read"><p class="dr-v">Bleaching powder</p><blockquote class="dr-quote"><p>In the process, cloth is first dipped in turkey oil (caustic soda slurry) to remove starch and is then passed through a solution of bleaching powder followed by a washing.</p></blockquote><p class="dr-by">Husain et al., Environmental impact of dyeing and printing industry…, 2013, lines 61-62</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="white" id="fig-differ-dung" aria-labelledby="fig-differ-dung-h">
+<h4 class="dr-q" id="fig-differ-dung-h">What in the dung does the work?</h4>
+<p class="dr-s"><span class="s" data-src="11e5687f 8db6c91a 20ec6633 2e1f9663">The GI application names the dung’s alkali; Crookes names its phosphate of soda and carbonate of ammonia, and records normal dung as neutral or alkaline but a used bath as acid; and O’Neill wrote that caustic soda could replace dung for iron mordants but not for red, because the alumina would be removed.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Its alkali</p><blockquote class="dr-quote"><p>The interaction of alkali (of cow dung) and [thermal] heat (sun ray) bleach the ground colour making it look white again.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 435-437</p></li>
+<li class="dr-read"><p class="dr-v">Phosphate of soda and carbonate of ammonia</p><blockquote class="dr-quote"><p>contains a certain amount of phosphate of soda and of carbonate of ammonia, which probably play an essential part.</p></blockquote><p class="dr-by">Crookes, A practical handbook of dyeing and calico-printing, 1874, p. 295, lines 13591-13592</p></li>
+<li class="dr-read"><p class="dr-v">Neutral or alkaline, until a used bath turns acid</p><blockquote class="dr-quote"><p>The filtrate had a dirty yellow colour, was astringent, and so acid as to colour blue litmus-paper red. Normal dung is either quite neutral or alkaline.</p></blockquote><p class="dr-by">Crookes, A practical handbook of dyeing and calico-printing, 1874, p. 296, lines 13651-13652</p></li>
+<li class="dr-read"><p class="dr-v">Not alkali alone: caustic soda would strip the red</p><blockquote class="dr-quote"><p>caustic soda would act as a dung substitute for black and purple mordants, but not for red mordants, because the alumina forming a soluble combination with the alkali would be entirely removed.</p></blockquote><p class="dr-by">O’Neill, A dictionary of dyeing and calico printing, 1869, entry 'Cleansing', p. 155, lines 6260-6262</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="white" id="fig-differ-sun" aria-labelledby="fig-differ-sun-h">
+<h4 class="dr-q" id="fig-differ-sun-h">In the sun, or out of it?</h4>
+<p class="dr-s"><span class="s" data-src="3e760c08 7b3ffb9d f4355076 dcc162e2">In sun bleaching the cloth is laid flat on a river bed and sprinkled with cow dung and water as it dries; O’Neill wrote that the oldest clearing on grass was done at night, to avoid strong daylight or sunshine; Crookes had linen yarn spread on grass in the sunlight; and Hadaway recorded Madras cloth kept wet on sand beds in the sun.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Sanganer: on a river bed, in the sun</p><blockquote class="dr-quote"><p>In this process the [fabric] is laid flat on a river bed, A mild solution [of cow] dung and water is [sprinkled] over the [fabric]. This process is repeated again when the fabric is drying.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 433-435</p></li>
+<li class="dr-read"><p class="dr-v">Europe’s oldest clearing: on grass, at night</p><blockquote class="dr-quote"><p>The oldest method of clearing was a modification of the old method of bleaching, namely, exposure of the printed goods to the action of the air and moisture upon grass; this was done at night to avoid the injurious influence of strong daylight or sunshine.</p></blockquote><p class="dr-by">O’Neill, A dictionary of dyeing and calico printing, 1869, entry 'Clearing', lines 6357-6361</p></li>
+<li class="dr-read"><p class="dr-v">Crofting: on grass, in the sunlight</p><blockquote class="dr-quote"><p>it must be rinsed, and crofted, or spread on the grass exposed to the sunlight ; and if it is often wetted with water and turned it will become [perfectly] white in a few days.</p></blockquote><p class="dr-by">Crookes, A practical handbook of dyeing and calico-printing, 1874, p. 58, paragraphs 3076-3078</p></li>
+<li class="dr-read"><p class="dr-v">Madras: on wet sand, in the sun</p><blockquote class="dr-quote"><p>In the morning it is taken out and well washed in clean water, preferably by a river, where it can be spread out on sand and kept moistened while being exposed to the sun.</p></blockquote><p class="dr-by">Hadaway, Cotton Painting and Printing in the Madras Presidency, 1917, p. 5, lines 322-324</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-kin-days" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-lake" aria-labelledby="fig-differ-lake-h">
+<h4 class="dr-q" id="fig-differ-lake-h">Where does the aluminium hold alizarin?</h4>
+<p class="dr-s"><span class="s" data-src="c4727f5f 0e3c101d 4df94999">One source has alizarin form six-member chelate rings with aluminium; Wunderlich and Bergerhoff proposed aluminium bound through the two ortho-hydroxyl groups, with calcium completing the structure; and a 2020 surface study found aluminium on the 1,2-dihydroxyl, catechol, group instead of the 1-hydroxy-9-keto group.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Six-member chelate rings</p><blockquote class="dr-quote"><p>The alizarin molecules are capable of forming six-member chelate rings with aluminum ions.</p></blockquote><p class="dr-by">Fiber-Safe Extraction of Red Mordant Dyes from Hair Fibers, 1995, § &quot;2 THE MORDANT-DYE COMPLEX&quot;</p></li>
+<li class="dr-read"><p class="dr-v">Through the ortho-hydroxyls, with calcium</p><blockquote class="dr-quote"><p>Wunderlich and Bergerhoff [35] proposed a different structure in which the Al3+ cations coordinated with two Az molecules through the ortho-hydroxyl groups (α-diol position), forming a five-membered chelate cycle, and calcium ions complete the structure</p></blockquote><p class="dr-by">Zhuang et al., J. Phys. Chem. C, 2020, section 1, lines 113-116</p></li>
+<li class="dr-read"><p class="dr-v">On the catechol, not the 1-hydroxy-9-keto group</p><blockquote class="dr-quote"><p>Al3+ were coordinated with 1,2-dihydroxyl (catechol) group, instead of 1-hydroxy-9-keto group.</p></blockquote><p class="dr-by">Zhuang et al., J. Phys. Chem. C, 2020, abstract, lines 53-54</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-red-lake" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-cordifolia" aria-labelledby="fig-differ-cordifolia-h">
+<h4 class="dr-q" id="fig-differ-cordifolia-h">Does <i>Rubia cordifolia</i> hold alizarin?</h4>
+<p class="dr-s"><span class="s" data-src="d9f0ee21 a70d695d 6732e950">Textiles dyed with <i>Rubia cordifolia</i> contain mostly purpurin, munjistin and pseudopurpurin with little or no alizarin, by one study; a 2021 review lists its root and stem as holding purpurin, alizarin and munjistin; and Ajrakh’s page says its long thin roots give a dye that binds to the alum mordant and develops red.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Little or no alizarin</p><blockquote class="dr-quote"><p>Textiles dyed with R. tinctorum contain primarily alizarin, whereas those dyed with R. cordifolia and R. peregrina contain mostly purpurin, munjistin and pseudopurpurin, but little or no alizarin or 6-hydroxyrubiadin.</p></blockquote><p class="dr-by">Identification of anthraquinone markers for distinguishing Rubia…, 2012, abstract, paragraph 2</p></li>
+<li class="dr-read"><p class="dr-v">Alizarin among its colourants</p><blockquote class="dr-quote"><p>Rubia cordifolia Indian madder Root, stem Purpurin, alizarin, munjistin, Red, red Stem: 45.0 [42]</p></blockquote><p class="dr-by">Natural Quinone Dyes: A Review on Structure, Extraction Techniques…, 2021, Table 2, Anthraquinones, row Rubia cordifolia, lines 292-294</p></li>
+<li class="dr-read"><p class="dr-v">A red that binds the alum, at Ajrakh</p><blockquote class="dr-quote"><p>This dye extracted from these long thin roots links to the alum mordant on the cotton fibres and develops red area of a design, where Pa, Gach pastes have been printed.</p></blockquote><p class="dr-by">Geographical Indications Journal No. 188: Kutch Ajrakh, G.I.…, 2023, Application 1050, method of production, p. 13</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-red-roots" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-root" aria-labelledby="fig-differ-root-h">
+<h4 class="dr-q" id="fig-differ-root-h">Which root gave Sanganer its red?</h4>
+<p class="dr-s"><span class="s" data-src="1bfffa58 309ad924 f13eadb8">The GI application makes the alizarin bath from madder, Rubia tirctoria and Rubia manjista as it spells them, but its dye table gives red from Oldenlandia umbellata, Indian Madar, or synthetic alizarine; and Mukharji wrote in 1888 that al root was extensively used as a dye at Sanganir.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Madder</p><blockquote class="dr-quote"><p>Alizarine Bath: - This is red colouring dye bath prepared by using vegetable dyes like maddar (Rubia [tinctoria], Rubia manjista) which contains [substances] called alizarine and purpurin.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, section 9.3.4 (vi), lines 570-572</p></li>
+<li class="dr-read"><p class="dr-v">Indian Madar, <i>Oldenlandia umbellata</i></p><blockquote class="dr-quote"><p>Red (Alizarine) Oldenlandia umbellata Linn. [Indian] Madar</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, section 9.3.2, dye table, line 525</p></li>
+<li class="dr-read"><p class="dr-v">Al root</p><blockquote class="dr-quote"><p>latter. Al root is extensively used as a dye. There is an export trade in S^ng^nit [sic] calicoes.</p></blockquote><p class="dr-by">Mukharji, Art-manufactures of India, 1888, p. 355, lines 11717-11718</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-red-roots" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-ferment" aria-labelledby="fig-differ-ferment-h">
+<h4 class="dr-q" id="fig-differ-ferment-h">How long does the syahi ferment?</h4>
+<p class="dr-s"><span class="s" data-src="37a66d9a bd12e979">One account keeps horseshoe iron and jaggery in cold water in a closed mud pot for a fortnight, while Gaatha has scrap iron and gur ferment in the heat of the sun in eight to twelve days.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">A fortnight, in cold water</p><blockquote class="dr-quote"><p>Black had a more tedious process where iron pieces in the form of horse shoe and jaggery were placed in a certain proportion in cold water for a fortnight in a closed mud pot.</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 175-177</p></li>
+<li class="dr-read"><p class="dr-v">Eight to twelve days, in the sun</p><blockquote class="dr-quote"><p>One last procedure is required for Sanganeri block-printed textiles</p></blockquote><p class="dr-by">Gaatha, Block Print, 2017, paragraph 51</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-fortnight-pot" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-kin-days" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-alum" aria-labelledby="fig-differ-alum-h">
+<h4 class="dr-q" id="fig-differ-alum-h">Which alum is begar?</h4>
+<p class="dr-s"><span class="s" data-src="1c5f82bf 04783749">The GI application prints the cloth with a ferrous mordant and with aluminium sulphate, while a study of Turkey red dyeing calls alum potassium aluminium sulfate, and adds that aluminium acetate, made as red liquor, was also used.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Aluminium sulphate</p><blockquote class="dr-quote"><p>The fabric is printed with two mordant-ferrous ([a word the scan garbles]) made out of rusted horse shoe nails, and aluminum [sulphate]</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 405-406</p></li>
+<li class="dr-read"><p class="dr-v">Potassium aluminium sulfate</p><blockquote class="dr-quote"><p>This was often accomplished with a solution of alum (potassium aluminium sulfate)</p></blockquote><p class="dr-by">Turkey red dyeing in late-19th century Glasgow: Interpreting the…, 2017, PDF p. 128</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-invisible-alum" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="chem" id="fig-differ-dabu" aria-labelledby="fig-differ-dabu-h">
+<h4 class="dr-q" id="fig-differ-dabu-h">What goes into the dabu: wheat or molasses?</h4>
+<p class="dr-s"><span class="s" data-src="729e31e1 d69ff912 a40f2468">Dabu paste is mixed from kali mitti, lime, wheat flour and gum, and is described as a clay, lime, gum and insect-eaten wheat mixture; a documented dabu paste is instead river-bed silt, a local natural gum, lime, cane molasses and water.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Wheat flour</p><blockquote class="dr-quote"><p>Dabu paste is prepared by mixing [‘Kali mitti’], lime (Bidhan) [wheat] flour and [gum] These are mixed in specific ratio depending upon type [of Dabu] paste [needed].</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 567-569</p></li>
+<li class="dr-read"><p class="dr-v">Insect-eaten wheat</p><blockquote class="dr-quote"><p>The special resist [paste] ([clay-lime]-gum-[insect] eaten [wheat] mixture) technique, a specialty of traditional printing of [Rajasthan] is [commonly] known as 'dhabu</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 439-441</p></li>
+<li class="dr-read"><p class="dr-v">Cane molasses</p><blockquote class="dr-quote"><p>The resist Dabu clay paste is made of a complex mixture of silt, from the dried river-bed, a local natural gum, lime, sugar-cane molasses, and water to form the paste.</p></blockquote><p class="dr-by">Block printing the impermeable clay Dabu, 2009, § &quot;Craft Revival Trust New Delhi, India&quot;</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-dabu-cracks" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="cloth" id="fig-differ-ground" aria-labelledby="fig-differ-ground-h">
+<h4 class="dr-q" id="fig-differ-ground-h">What colour is the ground?</h4>
+<p class="dr-s"><span class="s" data-src="6d513a7e efc6d13e 96508d2c 76a314a8">The GI application specifies a white base colour; D’source describes motifs over sun-bleached white or cream fabric and calls a typical Sanganeri printed cloth yellow, green or blue in its background; and the V&amp;A holds Sanganer cottons of about 1881-1882 on a yellow ground and on a green one.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">White</p><blockquote class="dr-quote"><p>Sanganeri Hand Block Printed textile products have delicate floral motifs.</p></blockquote><p class="dr-by">GI Journal No. 30, 2009, p. 24, (E) Specification, line 190</p></li>
+<li class="dr-read"><p class="dr-v">White or cream; or yellow, green or blue</p><blockquote class="dr-quote"><p>A typical Sanganeri printed cloth has yellow, green or blue background.</p></blockquote><p class="dr-by">D’source, Block Printing - Sanganer, line 1</p></li>
+<li class="dr-read"><p class="dr-v">Yellow, in the V&amp;A</p><blockquote class="dr-quote"><p>Cut length of block printed cotton, yellow ground with all-over design of staggered rows of butis (flowering sprigs) in red and green with white flower centres.</p></blockquote><p class="dr-by">V&amp;A, Textile record, Physical description</p></li>
+<li class="dr-read"><p class="dr-v">Green, in the V&amp;A</p><blockquote class="dr-quote"><p>Length of dyed and printed cloth, possibly a bed cover, printed with red sprigs in gum overprinted with gold powder on a green ground, hemmed with a border of larger sprigs between narrower decorative bands.</p></blockquote><p class="dr-by">V&amp;A, Coverlet record, Physical description</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-gi-clauses" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="cloth" id="fig-differ-wood" aria-labelledby="fig-differ-wood-h">
+<h4 class="dr-q" id="fig-differ-wood-h">Which wood makes a block?</h4>
+<p class="dr-s"><span class="s" data-src="e29ffee7 e56fb467">The V&amp;A’s record names seasoned teak blocks, while turners known as Kharadis make the blocks from dried shisham, gurjan, mango, teak and ardu.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Seasoned teak</p><blockquote class="dr-quote"><p>Block printing is still practiced in Sanganer, using traditional seasoned teak wood blocks, known as chhapas or buntis.</p></blockquote><p class="dr-by">V&amp;A, Textile record, 2008, line 5</p></li>
+<li class="dr-read"><p class="dr-v">Five woods</p><blockquote class="dr-quote"><p>Turners locally known as Kharadiyes posses the skill of producing [desired] blocks using dried wood [of plants] like [&quot;shisham&quot;], [&quot;gurjan&quot;], [&quot;mango&quot;], &quot;teak&quot; and &quot;ardu&quot;</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 48-50</p></li>
+<li class="dr-read"><p class="dr-v">Four woods</p><blockquote class="dr-quote"><p>with the help of a wooden block made of &quot;shisham&quot;, &quot;gurjan&quot;, &quot;mango&quot; and &quot;teak&quot; wood</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 137-138</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-block-woods" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-distance" aria-labelledby="fig-differ-distance-h">
+<h4 class="dr-q" id="fig-differ-distance-h">How far is Sanganer from Jaipur?</h4>
+<p class="dr-s"><span class="s" data-src="d8e46253 98b0cac4 43ff8191">The Imperial Gazetteer placed Sanganer 7 miles south of Jaipur city; another source puts it 15 kilometres south-west of Jaipur, and the GI application 16 kilometres from Jaipur.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">7 miles south</p><blockquote class="dr-quote"><p>on the Aman-i-Shah river, 7 miles south of Jaipur city</p></blockquote><p class="dr-by">The Imperial Gazetteer of India, Vol. XXII, 1908, lines 2388-2389</p></li>
+<li class="dr-read"><p class="dr-v">15 kilometres south-west</p><blockquote class="dr-quote"><p>Sanganer is situated 15 kilometers south west to Jaipur, once considered as outskirts, now it is a part of Jaipur</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 16-17</p></li>
+<li class="dr-read"><p class="dr-v">16 kilometres</p><blockquote class="dr-quote"><p>It is 16 kilometers from Jaipur, the [capital] [of Rajasthan].</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, line 87</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-printers-year" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-names" aria-labelledby="fig-differ-names-h">
+<h4 class="dr-q" id="fig-differ-names-h">What is Sanganer’s river called?</h4>
+<p class="dr-s"><span class="s" data-src="d8e46253 d6f80df0 9c6878c6 4e582670 e11211da">The Imperial Gazetteer names the Aman-i-Shah, Incredible India the Saraswati, the Impart encyclopedia the Dhoondh, and a 2024 study the Dravyavati, degraded into what is now commonly known as the Amanishah Nallah.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Aman-i-Shah</p><blockquote class="dr-quote"><p>The place is famous for its dyed and stamped chintzes, the waters of the Aman-i-Shah being held to possess some peculiar properties favourable to the dyeing process</p></blockquote><p class="dr-by">The Imperial Gazetteer of India, Vol. XXII, 1908, lines 2397-2399</p></li>
+<li class="dr-read"><p class="dr-v">Saraswati</p><blockquote class="dr-quote"><p>What makes Sanganeri prints different from Bagru and Jahota prints is the choice of motifs and the availability of abundant water supply from the river Saraswati, which helps impart a unique radiance to these fabrics.</p></blockquote><p class="dr-by">Incredible India, Sanganeri Hand Block Printing, line 2</p></li>
+<li class="dr-read"><p class="dr-v">Dhoondh</p><blockquote class="dr-quote"><p>The riverbanks of the river Dhoondh also proved to be an asset for the dyers and bleachers.</p></blockquote><p class="dr-by">Impart, Sanganeri, 2022, line 8</p></li>
+<li class="dr-read"><p class="dr-v">Dravyavati, now the Amanishah Nallah</p><blockquote class="dr-quote"><p>Once a thriving river in Jaipur, the Dravyavati River has been severely degraded by rapid industrialization and urbanization in the surrounding area, transforming it into what is now commonly known as the Amanishah Nallah.</p></blockquote><p class="dr-by">A Comprehensive Study on Heavy Metal Contamination in Irrigation…, 2024, p. 2, Introduction</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-printers-year" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-course" aria-labelledby="fig-differ-course-h">
+<h4 class="dr-q" id="fig-differ-course-h">Where does the river end, and how long is it?</h4>
+<p class="dr-s"><span class="s" data-src="11043158 4bd6ef14">The Rajputana Gazetteer has the river past Sanganer fall into the Dhind after about 22 miles, while a 2023 report to the National Green Tribunal describes the Dravyavati as 47.50 km long, passing towards the Doondh River.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">About 22 miles, into the Dhind</p><blockquote class="dr-quote"><p>Sanganer, and, [after] a course of about 22 miles, it falls into the Dhind river. It is a perennial stream, excepting at the foot of the hills from which it rises.</p></blockquote><p class="dr-by">The Rajputana Gazetteer, Vol. II, 1879, Jaipur, Rivers, p. 129, lines 5896-5898</p></li>
+<li class="dr-read"><p class="dr-v">47.50 km, towards the Doondh</p><blockquote class="dr-quote"><p>Jaipur Development Authority has taken up the project of Rejuvenation of 47.50 Km long Dravyavati River originating from North side of Jaipur City at Nahargarh Hills passes through the densely populated urban area towards Doondh River south of Jaipur.</p></blockquote><p class="dr-by">Action taken report, NGT Original Application 558/2022, 2023, order of 12.04.2023, p. 10, Rejuvenation of Dravyawati project</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#river">The river and the courts</a></p>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-rain" aria-labelledby="fig-differ-rain-h">
+<h4 class="dr-q" id="fig-differ-rain-h">How much rain falls on Jaipur in a year?</h4>
+<p class="dr-s"><span class="s" data-src="a0f710ae d6ed51dc 3fbc3541">The Central Ground Water Board gives Jaipur district a normal annual rainfall of 527 mm; another source gives 565 mm, from data of 1977 to 2006; and a third gives 633 mm over 1969-2011.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">527 mm</p><blockquote class="dr-quote"><p>The northern and eastern part of the district falls on the eastern extreme of Great Thar Desert with normal annual rainfall of 527 mm.</p></blockquote><p class="dr-by">CGWB, NAQUIM inception report, Jaipur, 2023, p. 7, Climate and Rainfall</p></li>
+<li class="dr-read"><p class="dr-v">565 mm</p><blockquote class="dr-quote"><p>It is classified as a semiarid area with a long-term average annual rainfall of 565 mm in Jaipur district, based on data from 1977 to 2006 (CGWB 2013).</p></blockquote><p class="dr-by">Frommen et al., Hydrogeology Journal, 2021, paragraph 21</p></li>
+<li class="dr-read"><p class="dr-v">633 mm</p><blockquote class="dr-quote"><p>Annual total rainfall variation during the period 1969-2011 is shown in Fig. 15 which shows that the average annual rainfall is 633 mm</p></blockquote><p class="dr-by">Climate of Jaipur, IMD Meteorological Centre Jaipur, 2014, p. 14, lines 237-238</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-printers-year" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-shares" aria-labelledby="fig-differ-shares-h">
+<h4 class="dr-q" id="fig-differ-shares-h">Who pays for the treatment plant?</h4>
+<p class="dr-s"><span class="s" data-src="6b4ef494 ebfcfab0 24059c23">The GI application set the plant’s funding at 40:30:30 among centre, state and producers; the High Court in 2003 directed 25% from the Central Government, 25% from the State and 50% from the units’ association; and in 2015 the association told the court it was ready to pay 25%, with 25% due from the state government and 50% from the Centre.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">40:30:30</p><blockquote class="dr-quote"><p>contribution from Central Government, State [Government] and Association of [Producers] will be in the ratio of 40:30:30.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 509-511</p></li>
+<li class="dr-read"><p class="dr-v">Half from the units</p><blockquote class="dr-quote"><p>The Rajasthan High Court had directed way back in 2003 that the various parties share the cost of the CETP - 25% by the Central Government, 25% by the State Government and 50% by Textile Unit Owners' Association (Sanganer Rangai Chhapai Association)</p></blockquote><p class="dr-by">India Water Portal, Colourful fabrics lead to murky waters, 2015, line 7</p></li>
+<li class="dr-read"><p class="dr-v">Half from the Centre</p><blockquote class="dr-quote"><p>the association is ready to contribute its share of 25% for the CETP. It said that out of the remaining 75% of the cost, 25% had to be borne by the state government and 50% by the Centre.</p></blockquote><p class="dr-by">Times of India, No court relief for Sanganeer textile units, 2015, line 6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-who-pays" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-age" aria-labelledby="fig-differ-age-h">
+<h4 class="dr-q" id="fig-differ-age-h">How old is Sanganeri printing?</h4>
+<p class="dr-s"><span class="s" data-src="953fc8dc 2e2a87ab 83e3c82e fb3c5d43">NABARD dates the textiles back almost 500 years, and reports and newspapers call the tradition 500 years old; the Calico Printers Cooperative Society claimed use for more than 300 years; Incredible India traces the craft to the late 16th and early 17th century; and no record of a Sanganer printing unit is traced before the early 18th century.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Almost 500 years</p><blockquote class="dr-quote"><p>Sanganeri hand block printed textiles, which date back almost 500 years</p></blockquote><p class="dr-by">GI Product Details: Sanganeri Hand Block Printing, line 2</p></li>
+<li class="dr-read"><p class="dr-v">More than 300 years</p><blockquote class="dr-quote"><p>Calico Printers Cooperative Society Ltd. claim to [represent] the interest of the producers of the goods to which the geographical indication is used continuously since more than 300 years in respect [of the] said goods.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 697-699</p></li>
+<li class="dr-read"><p class="dr-v">Late 16th to early 17th century</p><blockquote class="dr-quote"><p>The origin of the Sanganeri Hand Block Printing technique can be traced back to the late 16th and early 17th century, when the artisans of the Chippa community migrated from Gujarat to three areas in Rajasthan- Bagru, Sanganer and Jahota.</p></blockquote><p class="dr-by">Incredible India, Sanganeri Hand Block Printing, line 2</p></li>
+<li class="dr-read"><p class="dr-v">No record before the early 18th century</p><blockquote class="dr-quote"><p>Sanganer printing was on records since the beginning of 18th century as earlier to this no […] record of printing unit of Sanganer can be traced. No such account was mentioned in 16th and 17th century records of the East India Company.</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 40-43</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#history">History and trade</a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-arrival" aria-labelledby="fig-differ-arrival-h">
+<h4 class="dr-q" id="fig-differ-arrival-h">Who brought the printers to Sanganer?</h4>
+<p class="dr-s"><span class="s" data-src="416d915f f39ae401 478df306 345de1ff">The craft is widely believed to have come with printers driven from Kathiawar by Mughal and Maratha campaigns in mid-seventeenth-century Gujarat; the GI application, citing Chandramani Singh, has Sawai Jai Singh invite printers from Gujarat and presumably craftsmen from Malwa; and D’source writes that he invited printers from Andhra and Gujarat.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Fleeing Kathiawar</p><blockquote class="dr-quote"><p>Successive incursions forced many Gujarati artisans and printers to flee from the Kathiawar region and migrate to places in present-day Rajasthan, including Sanganer where a group of artisans from the Chhipa community took residence and developed it into a bustling centre of cloth printing.</p></blockquote><p class="dr-by">Impart, Sanganeri, 2022, line 7</p></li>
+<li class="dr-read"><p class="dr-v">Invited from Gujarat</p><blockquote class="dr-quote"><p>Archival [sources] [confirm] the oral tradition that Sawai [Jai Singh] invited artists and [craftsmen] from different parts of the country to [settle] at Jaipur, among whom [were] za worters from Swat [sic] and printers [from] Gujarat in general.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 165-168</p></li>
+<li class="dr-read"><p class="dr-v">From Malwa, presumably</p><blockquote class="dr-quote"><p>Presumably he also brought some craftsmen from Malwa because the Sanganer cotton prints show an excellent combination [of both] of these traditions-the fineness [of Malwa] particularly of Sironj, and the lyrical quality of design [from] Gujarat. This conjecture seems possible</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 168-171</p></li>
+<li class="dr-read"><p class="dr-v">Invited from Andhra and Gujarat</p><blockquote class="dr-quote"><p>Maharaja Sawai Jai Singh invited printers from Andhra and Gujarat to settle in this newly developed block printing village.</p></blockquote><p class="dr-by">D’source, Block Printing - Sanganer, line 2</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#history">History and trade</a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-screen" aria-labelledby="fig-differ-screen-h">
+<h4 class="dr-q" id="fig-differ-screen-h">When did screen printing come?</h4>
+<p class="dr-s"><span class="s" data-src="14e54404 379beae9 70f2f227">One source has screen printing come to Sanganer around 1960, another has block printing give way to it in the 1960s, and a study in the Indian Textile Journal has it gain recognition in the mid 1970s.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Around 1960</p><blockquote class="dr-quote"><p>It was around 1960 that screen printing invaded the area. Migrants from Pakistan (Mirpur and Sind) known as &quot;Khatris&quot; engaged in printing settled and took to Screen printing, one of the colony in Sanganer is named as &quot;Khatri nagar</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 184-187</p></li>
+<li class="dr-read"><p class="dr-v">The 1960s</p><blockquote class="dr-quote"><p>This laborious process gave way to screen printing in the 1960s, which tried to piggy back on the reputation of block printing.</p></blockquote><p class="dr-by">India Water Portal, Colourful fabrics lead to murky waters, 2015, paragraph 2</p></li>
+<li class="dr-read"><p class="dr-v">The mid 1970s</p><blockquote class="dr-quote"><p>As an result screen printing gain recognition in mid 1970s, which was capable of producing in large quantities at much lower cost and time than block printing.</p></blockquote><p class="dr-by">Block and screen printing of Jaipur - Indian Textile Journal, 2016, paragraph 8</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-names" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-cloth" aria-labelledby="fig-differ-cloth-h">
+<h4 class="dr-q" id="fig-differ-cloth-h">English cloth, or country cloth?</h4>
+<p class="dr-s"><span class="s" data-src="d1e6fbcf f62973e5">In Watt’s account the Sanganer printers used English bleached cotton, while Mukharji wrote that both English and country cloths were printed at Sanganir, but largely the latter.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">English bleached cotton</p><blockquote class="dr-quote"><p>At the present day the fabric employed by them is English bleached cotton, but instead of being made into shawls, bed-covers, etc., the habit prevails of printing in strips or pieces and allowing the purchaser to make up in any way desired.</p></blockquote><p class="dr-by">Indian Art at Delhi, 1903: Being the Official Catalogue of the Delhi…, 1903, lines 9617-9620</p></li>
+<li class="dr-read"><p class="dr-v">Largely country cloth</p><blockquote class="dr-quote"><p>In Rajputana, Sanganir in Jaipur is famous for its printed fabrics. Both English and country cloths are used for the purposes of printing, but largely the latter.</p></blockquote><p class="dr-by">Mukharji, Art-manufactures of India, 1888, p. 355, lines 11714-11717</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#history">History and trade</a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-gi" aria-labelledby="fig-differ-gi-h">
+<h4 class="dr-q" id="fig-differ-gi-h">When was the GI granted: 2009 or 2010?</h4>
+<p class="dr-s"><span class="s" data-src="a0d05271 2c3bd266 bd270b59">Sanganeri Hand Block Printing appeared in GI Journal 30 from 16 September 2009 and its certificate is dated 19 March 2010; Kathju and Kashyap and NABARD give 2009, and the Impart encyclopedia and Jain and Hada give 2010.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Journal in 2009, certificate in 2010</p><blockquote class="dr-quote"><p>Journal Number | 30 | | Availability Date | 16-09-2009 | | Certificate Number | 119 | | Certificate Date | 19-03-2010 |</p></blockquote><p class="dr-by">Application Details: Sanganeri Hand Block Printing, Application…, lines 12-15</p></li>
+<li class="dr-read"><p class="dr-v">2009</p><blockquote class="dr-quote"><p>In Rajasthan Bagru prints and Sanganer hand block prints received GI in 2011 and 2009 respectively.</p></blockquote><p class="dr-by">Kathju and Kashyap, Lack of Post-Registration Exploitation of GI, 2025, lines 57-58</p></li>
+<li class="dr-read"><p class="dr-v">2010</p><blockquote class="dr-quote"><p>In 2010, it received the Geographical Indication (GI) tag from the Government of India.</p></blockquote><p class="dr-by">Impart, Sanganeri, 2022, line 12</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#market">Market and the GI</a></p>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-units" aria-labelledby="fig-differ-units-h">
+<h4 class="dr-q" id="fig-differ-units-h">How many printing units are there?</h4>
+<p class="dr-s"><span class="s" data-src="9662ac20 0cb467cc d84c25f4 c160124e 04776410 062713e9">The counts differ by date and by counter: 240 dyeing and printing units in a 1991 survey; about 150 block print units and some 300 screen printing units in the Times of India in 2003, and 473 units in 8 clusters in a sub-committee report the same year; 315 printing units in the GI application filed in 2008; around 500 block and screen units in 2014; and 250 hand-block units as a survey’s frame.</span></p>
+<svg class="dr-ruler" viewBox="0 0 300 198" data-fit role="img" aria-labelledby="fig-differ-units-r-t"><title id="fig-differ-units-r-t">Printing units counted at Sanganer, by date and counter</title><defs><pattern id="fig-differ-units-r-h" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="dr-hatch" d="M0 0 V5"/></pattern></defs><rect x="93.2" y="6" width="198.8" height="162" fill="url(#fig-differ-units-r-h)" class="dr-span"/><line class="dr-axis" x1="8" y1="168" x2="292" y2="168"/><line class="dr-axis" x1="8" y1="168" x2="8" y2="172"/><text class="ax" x="8" y="185" text-anchor="middle">0</text><line class="dr-axis" x1="64.8" y1="168" x2="64.8" y2="172"/><text class="ax" x="64.8" y="185" text-anchor="middle">100</text><line class="dr-axis" x1="121.6" y1="168" x2="121.6" y2="172"/><text class="ax" x="121.6" y="185" text-anchor="middle">200</text><line class="dr-axis" x1="178.4" y1="168" x2="178.4" y2="172"/><text class="ax" x="178.4" y="185" text-anchor="middle">300</text><line class="dr-axis" x1="235.2" y1="168" x2="235.2" y2="172"/><text class="ax" x="235.2" y="185" text-anchor="middle">400</text><line class="dr-axis" x1="292" y1="168" x2="292" y2="172"/><text class="ax" x="292" y="185" text-anchor="middle">500</text><text class="ax" x="292" y="197" text-anchor="end">units</text><circle class="dr-pt" cx="144.3" cy="16" r="4.5"/><text class="lab" x="153.3" y="20">1991 survey, 240</text><circle class="dr-pt" cx="93.2" cy="38" r="4.5"/><text class="lab" x="102.2" y="42">2003 block, 150</text><circle class="dr-pt" cx="178.4" cy="60" r="4.5"/><text class="lab" x="187.4" y="64">2003 screen, 300</text><circle class="dr-pt" cx="276.7" cy="82" r="4.5"/><text class="lab" x="267.7" y="86" text-anchor="end">2003 report, 473</text><circle class="dr-pt" cx="186.9" cy="104" r="4.5"/><text class="lab" x="195.9" y="108">2008 GI, 315</text><circle class="dr-pt" cx="292" cy="126" r="4.5"/><text class="lab" x="283" y="130" text-anchor="end">2014, about 500</text><circle class="dr-pt" cx="150" cy="148" r="4.5"/><text class="lab" x="159" y="152">survey frame, 250</text></svg>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">240, in 1991</p><blockquote class="dr-quote"><p>a survey was conducted in September, 1991. According to the survey, 240 dyeing and printing units were found to be working in Sanganer.</p></blockquote><p class="dr-by">Vijay Singh Punia v. RSPCB, Rajasthan High Court, via Indian Kanoon, 2003, paragraph 12</p></li>
+<li class="dr-read"><p class="dr-v">150 block and 300 screen, in 2003</p><blockquote class="dr-quote"><p>As reported by Times of India in 2003 there were about 150 block print units were functioning in Sanganer provide employment to approximately 3,000 families.</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 311-313</p></li>
+<li class="dr-read"><p class="dr-v">473, in 2003</p><blockquote class="dr-quote"><p>Report of ministerial sub-committee forwarded by Registrar, High court&quot; on June 5th 2003 there are 8 clusters identified and 473 units in which around 2 lakh artisans are working directly or indirectly.</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 317-319</p></li>
+<li class="dr-read"><p class="dr-v">315, in 2008</p><blockquote class="dr-quote"><p>At present there are 315 printing units in sanganer and a very [small] number [in nearby] villages.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, line 90</p></li>
+<li class="dr-read"><p class="dr-v">Around 500, in 2014</p><blockquote class="dr-quote"><p>There are at present around 500 block and screen printing units in Sanganer</p></blockquote><p class="dr-by">Dhall and Vats, Golden Research Thoughts, 2014, p. 1, lines 156-157</p></li>
+<li class="dr-read"><p class="dr-v">250, a survey’s frame</p><blockquote class="dr-quote"><p>A total of 250 hand-block printing units were present in Sanganer that formed sampling frame.</p></blockquote><p class="dr-by">Mathur, Socio-economic status of Chhipa, 2019, p. 3, Research Methods, lines 63-64</p></li>
+</ol>
+<p class="dr-fig">Told in the chapter <a class="inline" href="#market">Market and the GI</a></p>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-faith" aria-labelledby="fig-differ-faith-h">
+<h4 class="dr-q" id="fig-differ-faith-h">Are Sanganer’s printers all Hindu?</h4>
+<p class="dr-s"><span class="s" data-src="c1949b28 d9c65dbf 59060921">Jain and Hada write that the Chhipa printers of Sanganer were all Hindus; a book quoted in the GI application has Hindu Chhipa families print while most Muslim families make paper; and a survey of 681 male Chhipa printers found 15.7% Muslim.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">All Hindus</p><blockquote class="dr-quote"><p>The printers belong to Chhipa community. They were all Hindus and were followers of the renowned Marathi Saint Namdev.</p></blockquote><p class="dr-by">Jain and Hada, Past and Present of Hand Block Printing of Sanganer, 2012, lines 167-168</p></li>
+<li class="dr-read"><p class="dr-v">Hindu families print, Muslim families make paper</p><blockquote class="dr-quote"><p>Fabric printing is done by Hindu Chhipa families while most of the Muslim families make handmade paper.</p></blockquote><p class="dr-by">GI application, Sanganeri Hand Block Printing, 2008, lines 257-258</p></li>
+<li class="dr-read"><p class="dr-v">84.3% Hindu, 15.7% Muslim among the men</p><blockquote class="dr-quote"><p>Hindu 84.3 (574) 100 (34) Muslim 15.7 (107) 0.0</p></blockquote><p class="dr-by">Mathur, Socio-economic status of Chhipa, 2019, p. 6, Table 1, lines 154-155</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-survey" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-who" aria-labelledby="fig-differ-who-h">
+<h4 class="dr-q" id="fig-differ-who-h">Is printing only the Chhipas’ work?</h4>
+<p class="dr-s"><span class="s" data-src="5c9867b9 3079e7f1 5944b913">The GI application limits the skill to the Chhipa community; Dhall and Vats wrote in 2014 that people of many communities have joined; and Kathju and Kashyap’s 2025 survey of Bagru and Sanganer found the artisans mostly Khatri or Chhipa.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Only the Chhipas</p><blockquote class="dr-quote"><p>The Art and Skill for production of Sanganeri [Hand] Block Printing is [limited] to a [community] known as Chhipas who [have] acquired this skill from their parents and grandparents through generations.</p></blockquote><p class="dr-by">GI Journal No. 30, 2009, p. 36, (K) Uniqueness, lines 690-692</p></li>
+<li class="dr-read"><p class="dr-v">Many communities now</p><blockquote class="dr-quote"><p>Earlier only chhipa community was restricted to printing but now a days people of many communities and castes have joined this business eg mali ,bhramins .rajput ,jaat, kumhar,muslims.</p></blockquote><p class="dr-by">Dhall and Vats, Golden Research Thoughts, 2014, p. 1, lines 182-184</p></li>
+<li class="dr-read"><p class="dr-v">Mostly Khatri or Chhipa</p><blockquote class="dr-quote"><p>The artisans were mostly from the Khatri or Chhipa community.</p></blockquote><p class="dr-by">Kathju and Kashyap, Lack of Post-Registration Exploitation of GI, 2025, p. 155, line 174</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-names" data-fig-ref></a></p>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-day" aria-labelledby="fig-differ-day-h">
+<h4 class="dr-q" id="fig-differ-day-h">How long is a printer’s day?</h4>
+<p class="dr-s"><span class="s" data-src="75f68d29 d24421f1 50e84b56 c8d3396e">Sanganer artisans surveyed for a 2025 study mostly worked 6 hours a day; hand block printing is mostly done standing for 30 minutes to 2 hours at a stretch, extending to 8 to 10 hours as required; in a 2025 study a standard sari took three kaarigars working from 9 AM to 6 PM for three days; and Dhall and Vats write that the striking of blocks can be heard late at night and before dawn.</span></p>
+
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">6 hours a day</p><blockquote class="dr-quote"><p>with most working 6 hours a day, 6 to 7 days of the week</p></blockquote><p class="dr-by">Block Printing in Transition: Economic Viability and Artisan…, 2025, line 203</p></li>
+<li class="dr-read"><p class="dr-v">8 to 10 hours, standing</p><blockquote class="dr-quote"><p>In the hand block textile printing industries, activities were mostly carried out for long periods in a standing position from 30 minutes to 2 hours and extended from 8 to 10 hours depending upon requirements.</p></blockquote><p class="dr-by">An Ergonomic Approach to Design Hand Block Tool for Textile Printing…, 2015, p. 21, section 3, lines 73-75</p></li>
+<li class="dr-read"><p class="dr-v">9 AM to 6 PM</p><blockquote class="dr-quote"><p>A standard cotton saree production requires a team of three skilled kaarigars (craftsmen), each working from 9 AM to 6 PM over a span of three days.</p></blockquote><p class="dr-by">Block Printing in Transition: Economic Viability and Artisan…, 2025, lines 308-309</p></li>
+<li class="dr-read"><p class="dr-v">Late at night and before dawn</p><blockquote class="dr-quote"><p>One can hear the rhythmic sound of the striking of blocks in the locality late in the night and hours before the dawn</p></blockquote><p class="dr-by">Dhall and Vats, Golden Research Thoughts, 2014, p. 1, lines 190-191</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-body" data-fig-ref></a></p>
+</article>
+</div>
+<ul class="dr-legend"><li><i aria-hidden="true"></i>Hatching between readings, and across a ruler’s span, marks where the sources differ</li></ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+</div>
+</section>
