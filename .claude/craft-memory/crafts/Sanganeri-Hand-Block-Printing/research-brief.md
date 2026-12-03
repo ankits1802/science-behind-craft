@@ -7,7 +7,7 @@ Sanganeri Hand Block Printing (`Sanganeri-Hand-Block-Printing`). The research ph
 1. Load the skill `kalavigyan-craft-pages` and read only its research references: sources and licences, quotes and locators, the sixteen fields, and how `propose_facts`, `get_proposal`, `propose_source` and `propose_structure` work. Never use `propose_page`, `edit_draft` or `compose_component`.
 2. Read `.claude/craft-memory/ground-rules.md` and `.claude/craft-memory/lessons.md`. Lessons 3 and 4 bind every fact:
    - **File each fact under the field a reader looks in.** Community and livelihood go under SOCIETY, a GI's protection under POLICY, a plant's name and parts under BOTANY, and what the craft takes from or leaves in its land under ECOLOGY.
-   - **A fact says nothing beyond its quote.** No added date, cause, number or place. A source about a plant or a mineral that never names blue pottery gives a fact about the plant or the mineral, and the page draws the link only where a craft source states it.
+   - **A fact says nothing beyond its quote.** No added date, cause, number or place. A source about a plant or a mineral that never names Sanganeri printing gives a fact about the plant or the mineral, and the page draws the link only where a craft source states it.
 3. For each gap:
    - Search with `search_sources` (and `lookup` for compounds, places and taxa).
    - Read with `read_source`, checking every quote against the text.
