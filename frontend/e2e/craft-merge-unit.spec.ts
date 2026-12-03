@@ -94,6 +94,19 @@ test("a craft pull request waits while it is a draft, unreviewed, failed, pendin
   }
 });
 
+test("a run cancelled by a newer run of the same check does not hold the merge, and a cancelled check with no passing run does", async () => {
+  const merge = await craftMerge();
+  const ready = readyFacts(merge);
+  const superseded = { ...ready, checks: [...ready.checks, { name: "Craft page gates", status: "completed", conclusion: "cancelled" }, { name: "Craft page screens for its review", status: "completed", conclusion: "cancelled" }, { name: "Craft page screens for its review", status: "completed", conclusion: "success" }] };
+  expect(merge.mergeDecision(superseded)).toEqual({ merge: true, slug: SLUG, reasons: [] });
+  const alone = { ...ready, checks: [...ready.checks, { name: "Craft page screens for its review", status: "completed", conclusion: "cancelled" }] };
+  const decision = merge.mergeDecision(alone);
+  expect(decision.merge).toBe(false);
+  expect(decision.reasons.join(" ")).toContain("cancelled");
+  const failedThenPassed = { ...ready, checks: [...ready.checks, { name: "Smoke in a browser", status: "completed", conclusion: "failure" }] };
+  expect(merge.mergeDecision(failedThenPassed).merge).toBe(false);
+});
+
 test("the merge runs from main on the API alone, and the gates run on the pull request without write access", () => {
   const merging = readFileSync(join(WORKFLOWS, "craft-merge.yml"), "utf8");
   expect(merging).toContain('workflows: [Craft page, Frontend checks, Hygiene]\n    types: [completed]\n    branches: ["craft/**"]\n');
