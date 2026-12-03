@@ -903,7 +903,8 @@
   "reason": "Wikipedia article, continuously revised",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://en.wikipedia.org/wiki/Sodium_nitrite": {
   "kind": "encyclopedia article",
