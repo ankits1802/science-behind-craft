@@ -1,6 +1,20 @@
 {
   "schemaVersion": 1,
   "pictures": {
+    "bagru-woman-printing": {
+      "files": [
+        "bagru-woman-printing-500.jpg",
+        "bagru-woman-printing-960.jpg"
+      ],
+      "shows": "A woman block printing at Bagru village, Jaipur, on lengths of cream cotton with dark printed bands",
+      "author": "Anildiggiwal",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Woman_doing_Block_Printing_at_Bagru_village,_Jaipur,_India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
     "bagru-sari-honolulu-3967-1": {
       "files": [
         "bagru-sari-honolulu-3967-1-500.jpg",
