@@ -1,6 +1,6 @@
 # Sanganeri Hand Block Printing: state
 
-**Phase:** going LIVE (2026-12-03). Review round 3 PASSED (`review.md`, render 47110355945, page abd29535, `Page: 4f0ea7424503624f`): all 17 chapters and all six gates pass, and the page matches or passes Blue Pottery in every role. Rounds: 1 FAIL (76 defects, `review-round1.md`), 2 FAIL (16 of 17 chapters, 49 defects, `review-round2.md`), 3 PASS (15 small defects). The page: 749 cited sentences with the Hindi and Urdu translations, 117 sources (97 own: A36 B48 C13), 80 numbered figures, first load 1.33 MB, 4.10 MB after scrolling.
+**Phase:** LIVE (2026-12-03, PR #293 merged as b0089e1f by Craft merge); a follow-up round fixes round 3's small defects and the open items below. Round 3's review is kept as `review-round3.md`. Review round 3 PASSED (`review.md`, render 47110355945, page abd29535, `Page: 4f0ea7424503624f`): all 17 chapters and all six gates pass, and the page matches or passes Blue Pottery in every role. Rounds: 1 FAIL (76 defects, `review-round1.md`), 2 FAIL (16 of 17 chapters, 49 defects, `review-round2.md`), 3 PASS (15 small defects). The page: 749 cited sentences with the Hindi and Urdu translations, 117 sources (97 own: A36 B48 C13), 80 numbered figures, first load 1.33 MB, 4.10 MB after scrolling.
 
 ## The design
 
