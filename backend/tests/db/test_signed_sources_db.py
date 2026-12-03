@@ -159,6 +159,7 @@ async def test_the_repair_writes_each_unsigned_address_once_and_lists_the_record
     ]
     assert set(await store_addresses(session, reads)) == {PROPOSED, STORAGE_KEYED, SEARCHED}
     assert await store_addresses(session, reads) == []
+    await session.flush()
     stored = await session.execute(
         select(Source.id, Source.url)
         .where(Source.id.in_([*SIGNED_URLS, *UNSIGNED_URLS]))
