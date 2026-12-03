@@ -34,13 +34,11 @@ Write one file, `research-<lane>.md`, beside this brief. Do not run git; the lea
 
 ## Targets
 
-Depth is the point. The page must beat Blue Pottery of Jaipur, the best page live, which holds 449 cited sentences from 83 sources classed by work (20 A, 46 B, 18 C). Prefer grade A and B works: peer-reviewed articles at their DOI, statutes, government records, museum records, scholarly books. A DOI is graded from its registry record (decision 0265), so cite a paper at `https://doi.org/<doi>` where the site's reader can open it.
+Depth is the point. The page must beat Sanganeri Hand Block Printing, the best page live: about 650 cited English sentences from 97 sources of its own, classed by work (36 A, 48 B, 13 C). Prefer grade A and B works: peer-reviewed articles, statutes, court judgments and standards; government and survey records (GSI, IBM, CPCB, ASI, the Supreme Court, the GI Registry); museum records; scholarly books. Never cite Wikipedia or another encyclopaedia for a fact a stronger source states.
+
+The storyboard lane sets each research lane's gaps and targets in `research-gaps.md` and writes them here, in a table:
 
 | Lane | Gaps in `research-gaps.md` | New accepted facts | New distinct sources |
 |---|---|---|---|
-| repairs | A1 to A4 | every repair | 4 or more |
-| process | PROCESS and PHYSICS, CHEMISTRY, MATERIALS and BOTANY (tapai's mechanism first) | 50 or more | 12 or more |
-| place | GEOGRAPHY, GEOLOGY and CLIMATE; ECOLOGY, HEALTH and POLICY; C (datasets) | 35 or more | 10 or more |
-| people | OVERVIEW and DESIGN; HISTORY, ECONOMICS and SOCIETY | 35 or more | 10 or more |
 
 Stop at about 150 turns, or earlier when the lane's gaps are exhausted. Write your file as you go.

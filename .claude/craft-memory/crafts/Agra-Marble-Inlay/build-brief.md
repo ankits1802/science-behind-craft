@@ -58,7 +58,11 @@ Write `.claude/craft-memory/crafts/Agra-Marble-Inlay/build-<lane>.md` in your br
 - the facts still waiting, by proposal key;
 - the tokens and minutes used.
 
-## Rules from Sanganeri's review round 1 (2026-12-03)
+## Rules from Sanganeri's reviews (they bind this page from its first build)
+
+The defect numbers below are Sanganeri's (`.claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/review-round1.md`, `review-round2.md`); read them there. Every rule holds for Agra's page from the first draft, so its round 1 should not repeat them.
+
+### Rules from Sanganeri's review round 1 (2026-12-03)
 
 The reviewer's defects are in `review-round1.md` beside this file, numbered D1 to D76. That review read render 47071347655 of commit 9de85e7f. Since then the chem-deep lane added figures to chapters 1 and 5, so figure numbers after about Fig. 19 have shifted by up to four. Match each defect by its figure's title, not its number.
 
@@ -76,7 +80,7 @@ Answer every defect in your chapters, and write how each was fixed, by number, i
 - **A picture shows what its caption and its chapter claim** (D1, D6, D12, D49).
 - **Pictures.** You may fetch new open-licence pictures into `img/` and add their entries to `img/credits.json` in the existing format. The lead merges credits.json.
 
-## Rules from Sanganeri's review round 2 (2026-12-03)
+### Rules from Sanganeri's review round 2 (2026-12-03)
 
 Round 2's defects are in `review-round2.md` beside this file, D1 to D49, from render 47093342105 of commit 2dc9cdf1. Sixteen of seventeen chapters passed; what is left is mostly finish. Answer every defect in your chapters, by number, in your notes. Round 1's rules still hold.
 
