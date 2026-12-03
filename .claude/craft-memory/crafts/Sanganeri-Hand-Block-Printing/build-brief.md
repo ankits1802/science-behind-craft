@@ -60,7 +60,7 @@ Write `.claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/build-<lane>.md
 
 ## Rules from Sanganeri's review round 1 (2026-12-03)
 
-The reviewer's defects are in `review.md` beside this file, numbered D1 to D76. That review read render 47071347655 of commit 9de85e7f. Since then the chem-deep lane added figures to chapters 1 and 5, so figure numbers after about Fig. 19 have shifted by up to four. Match each defect by its figure's title, not its number.
+The reviewer's defects are in `review-round1.md` beside this file, numbered D1 to D76. That review read render 47071347655 of commit 9de85e7f. Since then the chem-deep lane added figures to chapters 1 and 5, so figure numbers after about Fig. 19 have shifted by up to four. Match each defect by its figure's title, not its number.
 
 Answer every defect in your chapters, and write how each was fixed, by number, in your notes. These rules hold for every chapter:
 
