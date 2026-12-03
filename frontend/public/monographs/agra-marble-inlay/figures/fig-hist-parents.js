@@ -1,12 +1,12 @@
 BP.figure('fig-hist-parents', function (fig, kit) {
   'use strict';
-  var tree = fig.querySelector('.hp-tree');
+  var tree = fig.querySelector('.hp-grid');
   var bar = fig.querySelector('[data-hp-tools]');
   if (!tree || !bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var words = {
-    all: 'Every source shown: ten claims across Italy, Persia and India.',
-    ab: 'Records and papers only: six claims, four for Italy and two for India.'
+    all: 'Every source shown: eleven claims across Italy and Europe, Persia and India.',
+    ab: 'Records and papers only: six claims, four for Italy and Europe and two for India; none for Persia.'
   };
   function choose(button, focus) {
     var only = button.getAttribute('data-only');
