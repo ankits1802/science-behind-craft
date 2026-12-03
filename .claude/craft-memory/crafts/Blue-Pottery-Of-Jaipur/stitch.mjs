@@ -136,9 +136,16 @@ function kindGroup(source) {
 
 async function heldPage(site, slug) {
   const url = `${site}/api/crafts/${encodeURIComponent(slug)}/page`;
-  const answer = await fetch(url, { headers: { accept: "application/json" } });
-  if (!answer.ok) fail(`${url} answered ${answer.status}; the craft's page could not be read`);
-  return answer.json();
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const answer = await fetch(url, { headers: { accept: "application/json" } });
+      if (!answer.ok) fail(`${url} answered ${answer.status}; the craft's page could not be read`);
+      return await answer.json();
+    } catch (error) {
+      if (error instanceof StitchError || attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+    }
+  }
 }
 
 function quoted(citation) {
@@ -169,6 +176,20 @@ async function citations(chosen) {
   return held;
 }
 
+const VOLATILE_PARAM = /^(x-amz-[a-z-]+|utm_[a-z]+|expires|signature|key-pair-id|policy|token|fbclid|gclid)$/i;
+
+function bare(url) {
+  const [path, query = ""] = String(url ?? "").split("#")[0].split("?");
+  const kept = query.split("&").filter((pair) => pair && !VOLATILE_PARAM.test(decodeURIComponent(pair.split("=")[0])));
+  return kept.length ? `${path}?${kept.join("&")}` : path;
+}
+
+function keyed(table, url) {
+  if (table[url]) return table[url];
+  const plain = bare(url);
+  return Object.entries(table).find(([key]) => bare(key) === plain)?.[1];
+}
+
 function decoded(text) {
   return String(text ?? "").replace(/&(?:lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity]);
 }
@@ -183,7 +204,7 @@ function worked(held) {
   const works = existsSync(WORKS) ? JSON.parse(read(WORKS)) : {};
   const ownPage = held.pages[0]?.slug;
   for (const source of Object.values(held.sources)) {
-    const named = titles[source.url];
+    const named = keyed(titles, source.url);
     if (named) {
       source.title = named.title ?? source.title;
       if (named.byline) source.authors = [named.byline];
@@ -191,7 +212,7 @@ function worked(held) {
     }
     source.title = plain(decoded(source.title));
     source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
-    const kind = classes[source.url];
+    const kind = keyed(classes, source.url);
     if (kind) {
       if (GRADE_ORDER.includes(kind.grade)) source.reliability = kind.grade;
       if (kind.group) source.group = kind.group;
@@ -202,13 +223,21 @@ function worked(held) {
       source.classed = true;
     }
     const archived = ARCHIVED.exec(source.url ?? "");
-    if (archived && !named?.byline && !classes[source.url]?.byline) {
+    if (archived && !named?.byline && !keyed(classes, source.url)?.byline) {
       const host = hostOf(source.url);
       const known = HOST_BYLINES.find(([pattern]) => pattern.test(host));
       source.authors = [];
       source.publisher = known ? `${known[1]}, via the Internet Archive` : `${host}, via the Internet Archive`;
     }
     if (source.publisher && BOILERPLATE.test(String(source.publisher).trim())) source.publisher = null;
+    source.href = named?.href ?? kind?.href ?? source.url;
+    if (/[?&](x-amz-signature|signature|expires)=/i.test(source.href ?? "")) console.warn(`warning: ${source.title} links to a signed address that expires; give its stable address as "href" in source-titles.json`);
+  }
+  const hidden = new Set(Object.entries(held.sources).filter(([, source]) => keyed(classes, source.url)?.hide).map(([id]) => id));
+  for (const fact of Object.values(held.facts)) {
+    const kept = fact.citations.filter((citation) => !hidden.has(citation.sourceId));
+    if (kept.length) fact.citations = kept;
+    else if (fact.citations.length) console.warn(`warning: a fact rests only on a source marked hide; it stays cited to it: ${fact.citations.map((citation) => held.sources[citation.sourceId]?.title).join("; ")}`);
   }
   const groups = new Map();
   const grouped = (key, id) => groups.set(key, [...(groups.get(key) ?? []), id]);
@@ -290,6 +319,17 @@ function scopedStyle(css, chapter, ids, where) {
   if (stack.length) fail(`${where}: its style leaves ${stack.length} ${stack.length === 1 ? "block" : "blocks"} open, so every later chapter's rules would fall inside it; check the braces`);
 }
 
+const BALANCED_TAGS = ["div", "figure", "figcaption", "section", "table", "thead", "tbody", "ul", "ol", "dl", "details", "aside", "nav", "header", "footer"];
+
+function balancedElements(html, where) {
+  const body = html.replace(/<script[\s\S]*?<\/script>/g, "").replace(/<svg[\s\S]*?<\/svg>/g, "");
+  for (const tag of BALANCED_TAGS) {
+    const opened = (body.match(new RegExp(`<${tag}(?=[\\s>])`, "g")) ?? []).length;
+    const closed = (body.match(new RegExp(`</${tag}>`, "g")) ?? []).length;
+    if (opened !== closed) fail(`${where}: it opens ${opened} <${tag}> and closes ${closed}, so the page's grid can break after it; balance its elements`);
+  }
+}
+
 function chapterFiles() {
   if (!existsSync(CHAPTERS)) return [];
   return readdirSync(CHAPTERS)
@@ -314,6 +354,7 @@ function chapterParts(file) {
     styles.push(css.trim());
     return "";
   });
+  balancedElements(html, where);
   return { id, html, styles };
 }
 
@@ -408,6 +449,7 @@ function numberedFigures(page) {
 }
 
 const SENTENCE = /<span\s+class="s(?:\s[^"]*)?"[^>]*>/g;
+const TRANSLATED = /[ऀ-ॿ؀-ۿ]/;
 const HAS_SENTENCE = /<span\s+class="s(?:\s[^"]*)?"/;
 
 function sentenceAt(page, match) {
@@ -484,7 +526,7 @@ function citedSentences(page, held, find, numbers) {
     quotes[key] = cited
       .map((citation) => [`g${numbers.get(citation.sourceId)}`, citation.locator ?? "", citation.quote])
       .filter((entry) => !seen.has(`${entry[0]}\u0000${entry[2]}`) && seen.add(`${entry[0]}\u0000${entry[2]}`));
-    for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    if (!TRANSLATED.test(sentence.inner.replace(/<[^>]*>/g, ""))) for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
     const shown = sourceIds.map((id) => numbers.get(id));
     const name = shown.length === 1 ? `Source ${shown[0]}` : `Sources ${shown.join(", ")}`;
     const titles = sourceIds.map((id) => shortTitle(held.sources[id].title)).join("; ");
@@ -562,8 +604,12 @@ function sourceList(held, numbers, counts, drawnCounts) {
   const ownPage = held.pages[0]?.slug;
   const names = new Map(held.pages.map((page) => [page.slug, page.name]));
   const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
-  const kinPage = held.pages.find((page) => page.slug !== ownPage)?.slug;
-  const groupOf = (id) => (held.sources[id].page !== ownPage || held.sources[id].apart ? `From the ${names.get(held.sources[id].page !== ownPage ? held.sources[id].page : kinPage) ?? held.sources[id].page} monograph, counted apart` : kindGroup(held.sources[id]));
+  const groupOf = (id) => {
+    const source = held.sources[id];
+    if (source.page !== ownPage) return `From the ${names.get(source.page) ?? source.page} monograph, counted apart`;
+    if (source.apart) return "From the kin monographs, counted apart";
+    return kindGroup(source);
+  };
   const titles = [...GROUPS, ...[...new Set(ordered.map(([id]) => groupOf(id)))].filter((title) => !GROUPS.includes(title))];
   return titles.map((title) => {
     const rows = ordered.filter(([id]) => groupOf(id) === title).map(([id, n]) => {
@@ -572,7 +618,7 @@ function sourceList(held, numbers, counts, drawnCounts) {
       const grade = GRADES.includes(source.reliability) ? `<span class="relw"><span class="rel ${source.reliability}" aria-hidden="true"></span>${source.workKind ? `${source.reliability} · ${escaped(source.workKind)}` : RELIABILITY[source.reliability]}</span>` : "";
       const supports = supportLine(counts.get(id) ?? 0, drawnCounts.get(id) ?? 0);
       const from = source.page !== ownPage ? `<span class="mg">From the ${escaped(names.get(source.page) ?? source.page)} monograph</span>` : "";
-      const link = source.url ? `<a class="kv-src-link" href="${escaped(source.url)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
+      const link = source.href ? `<a class="kv-src-link" href="${escaped(source.href)}" rel="noopener" target="_blank">Open the source<span class="vh">: ${escaped(shortTitle(source.title))}</span></a>` : "";
       return `<li class="kv-src-li"><button type="button" class="src" data-g="g${n}" aria-pressed="false"><b>${n}</b><span class="src-main"><span class="src-t">${escaped(source.title)}</span><small>${by ? `<span>${escaped(by)}</span>` : ""}${grade}<span>${supports}</span></small>${from}</span></button>${link}</li>`;
     });
     return rows.length ? `<div class="src-group"><h3>${title}</h3><ul>${rows.join("")}</ul></div>` : "";
@@ -599,7 +645,7 @@ function citeData(held, numbers, quotes) {
   for (const [id, n] of numbers) {
     const source = held.sources[id];
     const scope = source.page !== ownPage ? `${names.get(source.page) ?? source.page} monograph` : "";
-    s[`g${n}`] = [n, shortTitle(source.title), source.title, byline(source), source.year, source.reliability, source.url, scope];
+    s[`g${n}`] = [n, shortTitle(source.title), source.title, byline(source), source.year, source.reliability, source.href, scope];
   }
   return JSON.stringify({ s, c: quotes }).replace(/</g, "\\u003c");
 }
@@ -650,7 +696,7 @@ function checkedFigureScripts(page) {
     used.add(`${id}.js`);
   }
   for (const file of existsSync(FIGURES) ? readdirSync(FIGURES) : []) {
-    if (!used.has(file)) fail(`figures/${file} belongs to no figure on the page: give its figure data-script, or delete it`);
+    if (!used.has(file) && !(file.endsWith(".json") && used.has(file.replace(/\.json$/, ".js")))) fail(`figures/${file} belongs to no figure on the page: give its figure data-script, or name its data file for that figure's script, or delete it`);
   }
   return used.size;
 }
