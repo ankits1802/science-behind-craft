@@ -176,6 +176,16 @@ async function citations(chosen) {
   return held;
 }
 
+function bare(url) {
+  return String(url ?? "").split("?")[0].split("#")[0];
+}
+
+function keyed(table, url) {
+  if (table[url]) return table[url];
+  const plain = bare(url);
+  return Object.entries(table).find(([key]) => bare(key) === plain)?.[1];
+}
+
 function decoded(text) {
   return String(text ?? "").replace(/&(?:lt|gt|quot|#39|amp);/g, (entity) => ENTITIES[entity]);
 }
@@ -190,7 +200,7 @@ function worked(held) {
   const works = existsSync(WORKS) ? JSON.parse(read(WORKS)) : {};
   const ownPage = held.pages[0]?.slug;
   for (const source of Object.values(held.sources)) {
-    const named = titles[source.url];
+    const named = keyed(titles, source.url);
     if (named) {
       source.title = named.title ?? source.title;
       if (named.byline) source.authors = [named.byline];
@@ -198,7 +208,7 @@ function worked(held) {
     }
     source.title = plain(decoded(source.title));
     source.authors = source.authors.filter((name) => name && !BOILERPLATE.test(String(name).trim()));
-    const kind = classes[source.url];
+    const kind = keyed(classes, source.url);
     if (kind) {
       if (GRADE_ORDER.includes(kind.grade)) source.reliability = kind.grade;
       if (kind.group) source.group = kind.group;
@@ -209,7 +219,7 @@ function worked(held) {
       source.classed = true;
     }
     const archived = ARCHIVED.exec(source.url ?? "");
-    if (archived && !named?.byline && !classes[source.url]?.byline) {
+    if (archived && !named?.byline && !keyed(classes, source.url)?.byline) {
       const host = hostOf(source.url);
       const known = HOST_BYLINES.find(([pattern]) => pattern.test(host));
       source.authors = [];
@@ -569,8 +579,12 @@ function sourceList(held, numbers, counts, drawnCounts) {
   const ownPage = held.pages[0]?.slug;
   const names = new Map(held.pages.map((page) => [page.slug, page.name]));
   const ordered = [...numbers].sort((a, b) => a[1] - b[1]);
-  const kinPage = held.pages.find((page) => page.slug !== ownPage)?.slug;
-  const groupOf = (id) => (held.sources[id].page !== ownPage || held.sources[id].apart ? `From the ${names.get(held.sources[id].page !== ownPage ? held.sources[id].page : kinPage) ?? held.sources[id].page} monograph, counted apart` : kindGroup(held.sources[id]));
+  const groupOf = (id) => {
+    const source = held.sources[id];
+    if (source.page !== ownPage) return `From the ${names.get(source.page) ?? source.page} monograph, counted apart`;
+    if (source.apart) return "From the kin monographs, counted apart";
+    return kindGroup(source);
+  };
   const titles = [...GROUPS, ...[...new Set(ordered.map(([id]) => groupOf(id)))].filter((title) => !GROUPS.includes(title))];
   return titles.map((title) => {
     const rows = ordered.filter(([id]) => groupOf(id) === title).map(([id, n]) => {
