@@ -54,11 +54,15 @@ async def test_plain_http_hits_are_upgraded_and_only_ids_still_too_long_are_left
 
 
 def fetched(url: str, final_url: str) -> FetchedPage:
+    return followed(url, [final_url] if final_url != url else [])
+
+
+def followed(url: str, redirects: list[str]) -> FetchedPage:
     return FetchedPage.model_validate(
         {
             "url": url,
-            "finalUrl": final_url,
-            "redirects": [final_url] if final_url != url else [],
+            "finalUrl": redirects[-1] if redirects else url,
+            "redirects": redirects,
             "status": 200,
             "contentType": "text/html",
             "bytes": 100,
@@ -84,3 +88,34 @@ def test_a_read_page_takes_the_trust_of_the_host_it_was_read_from(
 ) -> None:
     item = page_item("searxng", asked, fetched(asked, landed))
     assert (item.id, item.url, item.trust) == (f"searxng:{asked}", landed, trust)
+
+
+FIGSHARE_FILE = "https://figshare.com/ndownloader/files/1363105"
+FIGSHARE_ARTICLE = "https://figshare.com/articles/journal_contribution/915340"
+STORED_FILE = (
+    "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf"
+    "?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=kv%2F20261203%2Fauto%2Fs3%2Faws4_request"
+    "&X-Amz-Date=20261203T101500Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature=0f1e"
+)
+CLOUDFRONT = "https://d1.cloudfront.net/kv/7.pdf?Expires=1796294135&Signature=c2Vn&Key-Pair-Id=K2"
+GOOGLE = "https://storage.googleapis.com/kv/7.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Signature=9a"
+EXPIRING_NAME = f"{SITE}papers/7.pdf?expires=2027"
+
+
+@pytest.mark.parametrize(
+    ("asked", "redirects", "kept"),
+    [
+        (FIGSHARE_FILE, [STORED_FILE], FIGSHARE_FILE),
+        (FIGSHARE_ARTICLE, [FIGSHARE_FILE, STORED_FILE], FIGSHARE_FILE),
+        (f"{SITE}paper", [CLOUDFRONT], f"{SITE}paper"),
+        (f"{SITE}paper", [GOOGLE], f"{SITE}paper"),
+        (f"{SITE}paper", [EXPIRING_NAME], EXPIRING_NAME),
+        (f"{SITE}paper", [f"{SITE}moved", GI_RECORD], GI_RECORD),
+    ],
+)
+def test_a_signed_redirect_leaves_a_source_at_the_address_before_it_and_any_other_at_its_end(
+    asked: str, redirects: list[str], kept: str
+) -> None:
+    page = followed(asked, redirects)
+    item = page_item("proposal", asked, page)
+    assert (page.final_url, item.id, item.url, item.title) == (redirects[-1], f"proposal:{asked}", kept, kept)

@@ -981,7 +981,14 @@ fixture or the category page (`docs/contracts/category-page.md`).
   pagesRefreshed, sources [{id, doi, copy, from, to, foundIn, record, matched, storesDoi}]}`
   (`--limit <n>` to read fewer); `--write` stores each grade that differs, and each DOI found that no
   other source holds, with a `source.regraded` audit row and refreshes the pages citing it (decisions
-  0265, 0266, 0267).
+  0265, 0266, 0267); `python -m app.scripts.signed_sources` lists every source held at an address
+  signed for a storage grant (`X-Amz-Signature`, `X-Goog-Signature`, `Key-Pair-Id`, `Signature` with
+  `Expires`) with the unsigned address its proposals or its evidence id gave, or figshare's
+  `ndownloader/files/<id>` for a figshare storage key, and prints `{read, found, written,
+  pagesRefreshed, sources [{id, from, to, foundIn, given}], sharedAddresses [{address, sources}]}`;
+  `--write` stores each address found with a `source.unsigned` audit row and refreshes the pages citing
+  it; each address `sharedAddresses` names is held by more than one record, retired through the review
+  path as decision 0268 says (decision 0271).
 - **Generated retrieval questions** (`eval-questions.yml`): by hand only, from main:
   `gh workflow run eval-questions.yml -R cxacraftecosystem-ui/KalaVigyan --ref main` (`-f cap=<USD>`,
   3 by default). It writes a question for each sampled published fact on the box and keeps the set as

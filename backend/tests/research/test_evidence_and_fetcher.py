@@ -10,6 +10,8 @@ from app.research.evidence import (
     SourceAdapter,
     SourceDocument,
     canonical_url,
+    signed_url,
+    unsigned_url,
     untracked_url,
 )
 from app.research.fetcher import FETCH_MAX_BYTES, FetchedPage, Fetcher, FetchRequest
@@ -76,6 +78,51 @@ def test_one_work_behind_a_tracked_address_is_one_source_when_matched_and_stored
     assert (tracked.url, tracked.source_key) == (CLEAN_PAPER, clean.source_key)
     proposed = ProposedSource(url=CHALLENGED_PAPER, title="A coated paper", quotes=[ProposedQuote(text="a")])
     assert proposed.url == CLEAN_PAPER
+
+
+STORED_FILE = (
+    "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf"
+)
+SIGNED_HEAD = "X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=kv%2F20261203%2Fauto%2Fs3%2Faws4_request"
+SIGNED_TAIL = "X-Amz-Date=20261203T101500Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature="
+
+
+def stored_file(signature: str) -> str:
+    return f"{STORED_FILE}?{SIGNED_HEAD}&{SIGNED_TAIL}{signature}"
+
+
+@pytest.mark.parametrize(
+    ("url", "signed"),
+    [
+        (stored_file("0f1e"), True),
+        ("https://kv.s3.amazonaws.com/a.pdf?X-Amz-Credential=AKIA%2F20261203", True),
+        ("https://d1.cloudfront.net/a.pdf?Expires=1796294135&Signature=c2Vn&Key-Pair-Id=K2", True),
+        ("https://d1.cloudfront.net/a.pdf?Policy=eyJ&Signature=c2Vn&Key-Pair-Id=K2", True),
+        (
+            "https://storage.googleapis.com/kv/a.pdf?X-Goog-Algorithm=GOOG4-RSA-SHA256&X-Goog-Signature=9a",
+            True,
+        ),
+        ("https://figshare.com/ndownloader/files/1363105", False),
+        ("https://example.org/paper?id=7&expires=2027", False),
+        ("https://example.org/paper?signature=on", False),
+        ("https://example.org/x-amz-signature/a.pdf", False),
+    ],
+)
+def test_an_address_is_signed_when_it_carries_a_storage_grant_s_signing_parameters(
+    url: str, signed: bool
+) -> None:
+    assert signed_url(url) is signed
+
+
+def test_every_signature_of_one_stored_file_is_one_work_and_an_unsigned_query_is_kept_whole() -> None:
+    assert canonical_url(stored_file("0f1e")) == canonical_url(stored_file("9a8b")) == STORED_FILE
+    first, second = (evidence_item(doi=None, url=stored_file(signature)) for signature in ("0f1e", "9a8b"))
+    assert first.source_key == second.source_key
+    assert first.url == stored_file("0f1e")
+    kept = "https://kv.s3.amazonaws.com/a.pdf?response-content-disposition=attachment"
+    assert unsigned_url(f"{kept}&X-Amz-Credential=AKIA&X-Amz-Signature=1f") == kept
+    unsigned = "https://example.org/paper?id=7&expires=2027&policy=open"
+    assert unsigned_url(unsigned) == canonical_url(unsigned) == unsigned
 
 
 def test_a_source_document_backs_every_quote() -> None:
