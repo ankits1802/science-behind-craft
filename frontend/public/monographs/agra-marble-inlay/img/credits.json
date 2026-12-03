@@ -348,7 +348,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/99b65d7e-eeba-5402-b316-3fae025fb529",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-angle-grinder-grid-2763cf3d01ff": {
       "files": [
@@ -376,7 +376,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/ac0a724c-3d05-535c-84a7-c500703ec912",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "rotated 180 degrees so that the plate reads the right way up"
     },
     "field-bench-grinder-620745c0e8da": {
       "files": [
@@ -432,7 +432,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/12a4f4c3-f04e-594b-8af0-58aeb371bcf7",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-blade-c53e73be3c07": {
       "files": [
@@ -446,7 +446,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/c53e73be-3c07-5649-a210-63b013988f9d",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-blade-edge-c5e1b32c3ae4": {
       "files": [
@@ -488,7 +488,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/3a69826e-2e20-5b2a-8ee8-626f32895969",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-cutting-disc-grid-6d2fa4f0e937": {
       "files": [
@@ -530,7 +530,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/627a259f-748f-5b58-808c-4970da81e37e",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-flat-hammer-7c976955e9a7": {
       "files": [
@@ -544,7 +544,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/7c976955-e9a7-5972-aa12-1f95d2ff2d7b",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-polishing-wheel-in-use-905553c37177": {
       "files": [
@@ -572,7 +572,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/f79bfc2b-469d-5a53-b9e8-12ec07b26797",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-sculpting-tool-tips-498a55690641": {
       "files": [
@@ -600,7 +600,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/e4ad28b8-46c5-5d9e-b603-fc502b8a1769",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-strip-blade-22f267d29bdd": {
       "files": [
@@ -628,7 +628,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/682506e3-6dd1-5585-af21-e608895b0f14",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "itmad-ud-daulah-inlaid-panels": {
       "files": [
@@ -726,6 +726,20 @@
       "source": "https://commons.wikimedia.org/wiki/File:Lapis_lazuli_(lazuritic_metamorphite)_(Sar-e-Sang_Deposit,_Sakhi_Formation,_Precambrian,_2.4-2.7_Ga_(%3F);_Sar-e-Sang_Mining_District,_Hindu-Kush_Mountains,_Afghanistan)_12.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "lawsonia-inermis-botanical-painting": {
+      "files": [
+        "lawsonia-inermis-botanical-painting-500.jpg",
+        "lawsonia-inermis-botanical-painting-960.jpg"
+      ],
+      "shows": "Henna, Lawsonia inermis, a flowering branch in an Indian botanical painting of the early 1800s, labelled Lawsonia spinosa, from Richard Cresswell's collection",
+      "author": "Sheikh Zainuddin",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Henna_-_Sheikh_Zain_al-din_-_19_1927_2_67.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
       "changes": null
     },
     "makrana-marble-block-on-lorry": {
@@ -1427,6 +1441,20 @@
       "via": null,
       "retrieved": "2026-12-03",
       "changes": null
+    },
+    "va-woman-polishing-carnelians": {
+      "files": [
+        "va-woman-polishing-carnelians-500.jpg",
+        "va-woman-polishing-carnelians-768.jpg"
+      ],
+      "shows": "A woman polishing carnelians at a bow lathe, from an album of 53 paintings of occupations done in Lucknow, probably about 1815 to 1820, V&A AL.7970:13",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O19956",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": "cropped to the painted sheet, without the museum's mount"
     },
     "wellcome-itmad-ud-daulah-gouache": {
       "files": [

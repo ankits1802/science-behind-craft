@@ -6,61 +6,81 @@
 #cut .ct-notes { display: grid; gap: 10px; margin-top: 14px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #cut .ct-notes li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
 #cut .ct-who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
-#cut .ct-data { font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-3); }
+#cut .ct-data { margin-top: 12px; font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-3); }
 #cut .ct-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+#cut .ct-plates > * { min-width: 0; }
 #cut .ct-plates .plate .cap { font-size: var(--text-ui); }
 #cut .ct-key { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 12px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 #cut .ct-key li { position: relative; padding-inline-start: 26px; }
 #cut .ct-key svg { position: absolute; inset-inline-start: 0; top: 0.2em; width: 18px; height: 14px; }
-#fig-cut-bow .fig-body svg { max-width: 520px; }
-#fig-cut-bow .bw-base { fill: var(--rule); stroke: var(--ink-2); stroke-width: 1; }
-#fig-cut-bow .bw-post { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2; }
+#cut .ct-sub { margin-top: 18px; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#cut .fig-key { margin-top: 12px; }
+#cut .inferred { color: var(--turmeric-text); text-decoration: underline dotted; text-underline-offset: 3px; }
+#cut .c-makrana { fill: var(--dye-agra-makrana, var(--raised)); }
+#cut .c-carn { fill: var(--dye-agra-carnelian, var(--sunk)); }
+#cut .c-jasper { fill: var(--dye-agra-jasper-red, var(--sunk)); }
+#cut .c-lapis { fill: var(--dye-agra-lapis, var(--sunk)); }
+#cut .c-green { fill: var(--dye-agra-malachite, var(--sunk)); }
+#fig-cut-bow .fig-body svg { max-width: 560px; }
+#fig-cut-bow .bw-base { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; }
+#fig-cut-bow .bw-post { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1.2; }
 #fig-cut-bow .bw-spindle { stroke: var(--ink-1); stroke-width: 3; stroke-linecap: round; }
 #fig-cut-bow .bw-drum { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; }
-#fig-cut-bow .bw-band { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-cut-bow .bw-wrap { fill: none; stroke: var(--ink-1); stroke-width: 2; }
+#fig-cut-bow .bw-band { fill: none; stroke: var(--ink-1); stroke-width: 1.8; }
 #fig-cut-bow .bw-rod { fill: none; stroke: var(--ink-1); stroke-width: 4; stroke-linecap: round; }
 #fig-cut-bow .bw-wheel { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.4; }
 #fig-cut-bow .bw-hub { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1; }
 #fig-cut-bow .bw-piece { fill: var(--dye-agra-carnelian, var(--ink-2)); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-bow .bw-skin { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.3; stroke-linejoin: round; }
+#fig-cut-bow .bw-line { fill: none; stroke: var(--ink-1); stroke-width: 1.3; stroke-linecap: round; }
+#fig-cut-bow .bw-crease { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-linecap: round; }
 #fig-cut-bow .bw-lead { stroke: var(--ink-3); stroke-width: 1; }
+#fig-cut-bow .bw-stroke { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+#fig-cut-bow .bw-at.ghost .bw-rod { stroke: var(--ink-3); stroke-width: 2; stroke-dasharray: 5 4; }
+#fig-cut-bow .bw-at.ghost .bw-band, #fig-cut-bow .bw-at.ghost .bw-hand { display: none; }
+#fig-cut-bow .ct-plates .plate .ph img { width: 100%; height: auto; }
 #fig-cut-wear .fig-body svg { max-width: 520px; }
+#fig-cut-wear .wr-low { fill: var(--chart-band); }
+#fig-cut-wear .wr-axis, #fig-cut-wear .wr-tick { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-cut-wear .wr-limit { stroke: var(--chart-emph); stroke-width: 2.4; }
+#fig-cut-wear .wr-drop { stroke: var(--chart-grid); stroke-width: 1; stroke-dasharray: 2 3; }
+#fig-cut-wear .wr-pt { stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-wear .wr-ring { fill: none; stroke: var(--chart-emph); stroke-width: 2.4; opacity: 0; }
+#fig-cut-wear [data-pair].on .wr-ring { opacity: 1; }
+#fig-cut-wear .wr-block { stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-wear .wr-gone { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 3 2; }
+#fig-cut-wear .wr-face { stroke: var(--ink-1); stroke-width: 1.4; stroke-dasharray: 5 3; }
+#fig-cut-wear .wr-ref { stroke: var(--chart-reference); stroke-width: 1.4; stroke-dasharray: 3 4; }
+#fig-cut-wear .wr-spot { fill: var(--dye-agra-jasper-red, var(--ink-2)); }
 #fig-cut-wear .wr-matrix { fill: var(--ink-2); stroke: var(--ink-1); stroke-width: 1; }
 #fig-cut-wear .wr-grain { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; }
 #fig-cut-wear .wr-stone { fill: var(--rule); stroke: none; }
 #fig-cut-wear .wr-surf { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-linejoin: round; }
 #fig-cut-wear .wr-crack { fill: none; stroke: var(--ink-1); stroke-width: 1; }
 #fig-cut-wear .wr-chip { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1; }
-#fig-cut-wear .wr-low { fill: var(--chart-band); }
-#fig-cut-wear .wr-axis { stroke: var(--chart-axis-line); stroke-width: 1; }
-#fig-cut-wear .wr-tick { stroke: var(--chart-axis-line); stroke-width: 1; }
-#fig-cut-wear .wr-tick.em { stroke: var(--chart-emph); stroke-width: 2.4; }
-#fig-cut-motor .fig-body svg { max-width: 440px; }
-#fig-cut-motor .wj-screen { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1; }
-#fig-cut-motor .wj-grid { stroke: var(--rule); stroke-width: 0.8; }
-#fig-cut-motor .wj-draw { fill: none; stroke: var(--ink-1); stroke-width: 1.6; stroke-dasharray: 5 2; }
-#fig-cut-motor .wj-arrow { stroke: var(--ink-2); stroke-width: 1.4; }
-#fig-cut-motor .wj-head { fill: var(--ink-2); }
-#fig-cut-motor .wj-slab { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1; }
-#fig-cut-motor .wj-kerf { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-cut-wear .ct-key .p { fill: var(--dye-agra-carnelian, var(--sunk)); stroke: var(--ink-1); }
+#fig-cut-wear .ct-key .m { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-1); }
+#fig-cut-wear .ct-key .b { fill: var(--chart-band); }
+#fig-cut-motor .fig-body svg { max-width: 460px; }
+#fig-cut-motor .wj-slice { fill: var(--dye-agra-carnelian, var(--sunk)); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-cut-motor .wj-grid { stroke: var(--dye-agra-makrana, var(--raised)); stroke-width: 0.6; opacity: 0.5; }
+#fig-cut-motor .wj-cutline { fill: none; stroke: var(--dye-agra-makrana, var(--raised)); stroke-width: 1.1; stroke-dasharray: 3 2.2; stroke-linejoin: round; }
+#fig-cut-motor .wj-kerf { fill: none; stroke: var(--ink-1); stroke-width: 1.9; stroke-linejoin: round; stroke-linecap: round; }
 #fig-cut-motor .wj-nozzle { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-cut-motor .wj-jet { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 2 2; }
-#fig-cut-grits .gr-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-#fig-cut-grits .gr-row h4 { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
-#fig-cut-grits .gr-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
-#fig-cut-grits .gr-pair svg { width: 100%; height: auto; display: block; }
-#fig-cut-grits .gr-w { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-cut-grits .gr-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1; }
-#fig-cut-grits .gr-stone { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1; }
-#fig-cut-grits .gr-block { fill: var(--rule-strong); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-cut-grits .gr-dot { fill: var(--ink-2); }
-#fig-cut-grits .gr-layer { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1; stroke-dasharray: 3 2; }
-#fig-cut-grits .gr-cloth { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-cut-grits .gr-weave { stroke: var(--rule-strong); stroke-width: 0.8; }
-#fig-cut-grits .gr-powder { fill: var(--ink-3); }
+#fig-cut-motor .wj-jet { stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-cut-motor .wj-gap { fill: var(--ground); stroke: none; }
+#fig-cut-motor .wj-lead { stroke: var(--ink-3); stroke-width: 1; }
+#fig-cut-grits .fig-body svg { max-width: 520px; }
+#fig-cut-grits .gr-marble { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1; stroke-linejoin: round; }
+#fig-cut-grits .gr-stone { fill: var(--dye-agra-carnelian, var(--sunk)); stroke: var(--ink-1); stroke-width: 1; stroke-linejoin: round; }
+#fig-cut-grits .gr-glue { fill: var(--ink-1); }
+#fig-cut-grits .gr-face { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-linejoin: round; }
+#fig-cut-grits .gr-ray { fill: none; stroke: var(--chart-emph); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 #fig-cut-glue .fig-body svg { max-width: 460px; }
-#fig-cut-glue .gl-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-glue .gl-marble { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1.2; }
 #fig-cut-glue .gl-stone { fill: var(--dye-agra-carnelian, var(--rule-strong)); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-cut-glue .gl-line { fill: var(--ink-2); stroke: var(--ink-1); stroke-width: 1; }
+#fig-cut-glue .gl-line { fill: var(--ink-1); stroke: none; }
 #fig-cut-glue .gl-lead { stroke: var(--ink-2); stroke-width: 1; }
 #fig-cut-glue .gl-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 14px; }
 #fig-cut-glue .gl-cards button { display: block; width: 100%; min-height: 44px; padding: 10px 12px; text-align: start; border: 1px solid var(--rule-strong); border-radius: var(--radius-control); background: var(--raised); color: var(--ink-1); font: 400 var(--text-body-sm)/1.4 var(--font-reading); cursor: pointer; }
@@ -81,18 +101,15 @@
 #fig-cut-heat .ct-key .a { stroke: var(--chart-emph); stroke-width: 2.4; }
 #fig-cut-heat .ct-key .w { fill: var(--chart-series); opacity: 0.35; }
 #fig-cut-henna .fig-body svg { max-width: 520px; }
-#fig-cut-henna .hn-marble { fill: var(--dye-agra-makrana, var(--ground)); stroke: var(--ink-2); stroke-width: 1.2; }
-#fig-cut-henna .hn-henna { fill: var(--dye-agra-henna, var(--rule-strong)); stroke: none; }
-#fig-cut-henna .hn-scratch { fill: none; stroke: var(--dye-agra-makrana, var(--ground)); stroke-width: 2.4; stroke-linejoin: round; }
+#fig-cut-henna .hn-marble { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-cut-henna .hn-henna { fill: var(--dye-agra-henna, var(--dye-agra-carnelian, var(--rule-strong))); stroke: none; }
+#fig-cut-henna .hn-scratch { fill: none; stroke: var(--dye-agra-makrana, var(--raised)); stroke-width: 1.6; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-cut-henna .hn-groove { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #fig-cut-henna .mol-b { stroke: var(--ink-1); stroke-width: 1.6; stroke-linecap: round; }
 #fig-cut-henna .lab.mol-o { fill: var(--ink-1); font-weight: 600; }
-#fig-cut-henna .hn-leaf { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
-#fig-cut-henna .hn-law { fill: var(--chart-emph); }
-#fig-cut-henna .hn-lead { stroke: var(--ink-2); stroke-width: 1; }
 @media (min-width: 768px) {
   #cut .ct-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  #fig-cut-motor .ct-plates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  #fig-cut-grits .gr-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #fig-cut-motor .ct-plates, #fig-cut-bow .ct-plates { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #fig-cut-glue .gl-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1200px) {
@@ -103,6 +120,15 @@
   #cut .ct-split > .fig-body { grid-column: 1; grid-row: 2 / span 2; }
   #cut .ct-split > .ct-side { grid-column: 2; grid-row: 2; margin-top: 18px; }
   #cut .ct-split > .fig-foot { grid-column: 2; grid-row: 3; }
+  #fig-cut-bow.ct-split > .fig-body { grid-row: 2; }
+  #fig-cut-bow.ct-split > .ct-plates { grid-column: 1 / -1; grid-row: 3; }
+  #fig-cut-bow.ct-split > .fig-foot { grid-column: 1 / -1; grid-row: 4; }
+  #fig-cut-bow.ct-split > .ct-side { margin-top: 0; }
+  #fig-cut-bow .ct-side .plate { max-width: 340px; margin-inline: auto; }
+  #fig-cut-henna .ct-side .plate { max-width: 300px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) #fig-cut-wear .wr-ring { transition: opacity var(--dur-state) var(--ease-out); }
 }
 </style>
 
@@ -113,7 +139,7 @@
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="cut-h">A wheel turned by a bow, a grit harder than the stone, a glue that holds it: how a stone is cut, set and finished</h2>
-<p class="t-lede"><span class="s" data-src="99637fdd">Lapidaries shape the gemstones on a hand-driven tool called Saan &amp; Kamaani, holding tiny pieces in their fingertips against an emery wheel turned by a cane rod with a leather band.</span></p>
+<p class="t-lede"><span class="s" data-src="d04e2883">Gems &amp; Gemology says that in advanced inlays a bow saw coated with abrasives was used to fashion the slivers of gem material.</span></p>
 </div>
 <aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate whole" id="pic-ct-opener">
 <div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-cutting-petals-at-wheel-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="720" alt="Close view of a grinding wheel on a horizontal spindle between two white posts: a yellow cord is wound round a wooden drum on the spindle and runs up to a rod, and coloured chips of stone lie on the floor below." loading="lazy" decoding="async"></div>
@@ -121,58 +147,122 @@
 </figure></aside>
 </div>
 
-<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-bow" data-facts="99637fdd 10b59bef d04e2883 804843fc" aria-labelledby="fig-cut-bow-t">
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-bow" data-script="/monographs/agra-marble-inlay/figures/fig-cut-bow.js" data-facts="99637fdd 10b59bef" aria-labelledby="fig-cut-bow-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cut-bow-t">Saan &amp; Kamaani: a cane rod’s leather band turns the emery wheel, and the fingertips hold the piece to its rim</h3>
+<h3 class="chart-title" id="fig-cut-bow-t">Saan &amp; Kamaani: one hand works the cane rod, whose leather band turns the emery wheel; the fingertips of the other hold the piece to the wheel</h3>
 <p class="chart-dek"><span class="s" data-src="10b59bef">A watercolour done in Lucknow, probably about 1815 to 1820, now in the V&amp;A, shows a woman polishing carnelians with a bow lathe, seated at a wheel.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 222" data-fit role="img" aria-labelledby="fig-cut-bow-st fig-cut-bow-sd"><title id="fig-cut-bow-st">The hand-driven wheel, drawn after the photographs beside it</title><desc id="fig-cut-bow-sd">A horizontal spindle rests on two posts set in a base. A drum on the spindle carries a leather band wound round it; the band’s two ends run up to the ends of a long cane rod held above. At the right end of the spindle stands the emery wheel, seen edge on, and a small piece is held to its rim by the fingertips. Not to scale.</desc>
-<rect class="bw-base" x="16" y="184" width="300" height="14" rx="2"/><rect class="bw-post" x="96" y="112" width="20" height="74" rx="2"/><rect class="bw-post" x="212" y="112" width="20" height="74" rx="2"/><line class="bw-spindle" x1="70" y1="126" x2="268" y2="126"/><rect class="bw-drum" x="134" y="111" width="58" height="30" rx="4"/><path class="bw-band" d="M152 111 L170 141 M162 111 L180 141"/><path class="bw-rod" d="M30 70 Q 150 52 262 74"/><path class="bw-band" d="M34 70 L152 111 M170 141 C 200 150 236 110 258 74"/><ellipse class="bw-wheel" cx="280" cy="126" rx="13" ry="54"/><ellipse class="bw-hub" cx="280" cy="126" rx="4" ry="12"/><path class="bw-piece" d="M292 86 L306 78 L304 94 Z"/><text class="lab" x="30" y="44">cane rod</text><line class="bw-lead" x1="56" y1="49" x2="66" y2="66"/><text class="lab" x="40" y="114">leather band</text><line class="bw-lead" x1="92" y1="104" x2="108" y2="94"/><text class="lab" x="16" y="160">spindle</text><line class="bw-lead" x1="44" y1="150" x2="76" y2="128"/><text class="lab" x="316" y="214" text-anchor="end">emery wheel</text><line class="bw-lead" x1="290" y1="203" x2="284" y2="181"/><text class="lab" x="316" y="44" text-anchor="end">piece held in</text><text class="lab" x="316" y="60" text-anchor="end">the fingertips</text><line class="bw-lead" x1="300" y1="65" x2="300" y2="80"/>
-</svg></div>
+<div class="fig-body"><svg viewBox="0 0 328 236" data-fit role="img" aria-labelledby="fig-cut-bow-st fig-cut-bow-sd"><title id="fig-cut-bow-st">The hand-driven wheel with both hands at work, drawn after the photographs below it</title><desc id="fig-cut-bow-sd">A stone bench with two posts carries a horizontal spindle. A drum on the spindle has the leather band wound round it; the band's two ends are tied to a long cane rod, which the left hand grips at its end. At the right end of the spindle stands the emery wheel, seen edge on, and the fingertips of the right hand, coming from above, hold a small piece of cornelian to its rim. A dashed outline shows the rod at the other end of its stroke. Not to scale.</desc>
+<path class="bw-base" d="M6 204 L322 204 L322 220 L6 220 Z"/><rect class="bw-post" x="98" y="126" width="22" height="78" rx="2"/><rect class="bw-post" x="206" y="126" width="22" height="78" rx="2"/><line class="bw-spindle" x1="64" y1="146" x2="284" y2="146"/><rect class="bw-drum" x="134" y="132" width="56" height="28" rx="5"/><path class="bw-wrap" d="M150 132 L164 160 M162 132 L176 160"/><ellipse class="bw-wheel" cx="262" cy="146" rx="11" ry="56"/><ellipse class="bw-hub" cx="262" cy="146" rx="3.5" ry="10"/>
+<g class="bw-at ghost" data-at="push"><path class="bw-rod" d="M48 110 Q 150 96 248 108"/><path class="bw-band" d="M78 106 L150 132 M176 160 C 200 168 244 136 244 108"/><g class="bw-hand" transform="translate(60 110)"><path class="bw-skin" d="M-10 18 L-22 46 L2 48 L12 20 Z"/><path class="bw-skin" d="M-14 -12 C-18 -4 -18 12 -10 18 C-2 24 12 22 16 14 C20 6 18 -10 10 -16 C2 -22 -10 -20 -14 -12 Z"/><path class="bw-crease" d="M-12 -3 L14 -5 M-12 6 L16 5"/><path class="bw-line" d="M-6 -15 C 0 -21 12 -19 16 -10"/></g></g>
+<g class="bw-at" data-at="draw"><path class="bw-rod" d="M18 110 Q 120 96 218 108"/><path class="bw-band" d="M48 106 L150 132 M176 160 C 196 168 214 136 214 108"/><g class="bw-hand" transform="translate(30 110)"><path class="bw-skin" d="M-10 18 L-22 46 L2 48 L12 20 Z"/><path class="bw-skin" d="M-14 -12 C-18 -4 -18 12 -10 18 C-2 24 12 22 16 14 C20 6 18 -10 10 -16 C2 -22 -10 -20 -14 -12 Z"/><path class="bw-crease" d="M-12 -3 L14 -5 M-12 6 L16 5"/><path class="bw-line" d="M-6 -15 C 0 -21 12 -19 16 -10"/></g></g>
+<path class="bw-stroke" d="M40 80 L92 80 M46 75 L40 80 L46 85 M86 75 L92 80 L86 85"/>
+<path class="bw-piece" d="M268 94 L278 91 L280 101 L269 103 Z"/>
+<path class="bw-skin" d="M300 50 L322 22 L328 30 L328 50 L314 70 Z"/><path class="bw-skin" d="M296 50 C 310 50 318 62 314 76 C 310 88 298 92 290 88 C 284 84 284 70 288 60 C 290 54 292 50 296 50 Z"/><path class="bw-skin" d="M291 77 L276 89 Q 275 93 279 94 L294 83 Z"/><path class="bw-skin" d="M292 90 L280 100 Q 279 104 283 104 L295 95 Z"/><path class="bw-crease" d="M292 66 L304 62 M294 74 L306 72"/>
+<text class="lab" x="66" y="70" text-anchor="middle">the stroke</text>
+<text class="lab" x="122" y="88">cane rod</text><line class="bw-lead" x1="132" y1="92" x2="132" y2="100"/>
+<text class="lab" x="8" y="176">leather band</text><line class="bw-lead" x1="62" y1="166" x2="96" y2="120"/>
+<text class="lab" x="236" y="60" text-anchor="end">piece in the</text><text class="lab" x="236" y="76" text-anchor="end">fingertips</text><line class="bw-lead" x1="240" y1="72" x2="266" y2="94"/>
+<text class="lab" x="320" y="232" text-anchor="end">emery wheel</text><line class="bw-lead" x1="296" y1="222" x2="266" y2="198"/>
+</svg>
+<div class="fig-key" role="toolbar" aria-label="The rod’s stroke" data-bw-tools>
+<button type="button" aria-pressed="true" tabindex="0" data-at="draw">Rod drawn back</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-at="push">Rod pushed</button>
+</div>
+</div>
 <div class="ct-side">
-<ul class="ct-notes">
-<li><span class="ct-who">Gems &amp; Gemology, on the Mughal workshops</span><span class="s" data-src="d04e2883">Gems &amp; Gemology says that in advanced inlays a bow saw coated with abrasives was used to fashion the slivers of gem material.</span></li>
-<li><span class="ct-who">Indian Council of Agricultural Research, on lac</span><span class="s" data-src="804843fc">The residue left after extracting the dye from lac was made into a grinding wheel for jade, a technique still used today.</span> <span class="s" data-src="338e5d8e">Twentieth-century shellac compositions included a heat- and water-resistant adhesive withstanding 130 °C, especially for binding a grinding wheel to its metal mounting on a rotating shaft.</span></li>
-<li><span class="ct-who">Expedition Magazine, on Cambay’s bead drillers</span><span class="s" data-src="f565cf92">A Cambay bead driller turns the bow’s string around the drill shank, which turns in a coconut-shell bearing cupped in his palm, and uses his leg to apply a controlled downward force.</span></li>
-</ul>
+<figure class="plate" id="pic-ct-va-bow-lathe">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-woman-polishing-carnelians-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-woman-polishing-carnelians-500.jpg 345w, /monographs/agra-marble-inlay/img/va-woman-polishing-carnelians-768.jpg 531w" sizes="(min-width: 1200px) 400px, 100vw" width="531" height="768" alt="A painted sheet: a woman in a yellow sari kneels on a mat before a thatched wall, holding a stone to a dark wheel on a low wooden stand while her other hand works a long rod; a small bowl stands beside the stand. A Persian caption runs above and an English one below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A woman polishing carnelians at a bow lathe, from an album of occupations painted in Lucknow, about 1815 to 1820.</p><p class="credit" data-credit="va-woman-polishing-carnelians"></p></figcaption>
+</figure>
+</div>
 <div class="ct-plates">
 <figure class="plate" id="pic-ct-row-of-wheels">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg" srcset="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg 500w, /monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-960.jpg 960w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw" width="960" height="720" alt="Four young men sit in a row at grinding wheels on horizontal spindles fixed in a stone bench; the nearest draws a long rod whose cord is wound round his spindle, and a bowl of water stands beside each wheel." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg" srcset="/monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-500.jpg 500w, /monographs/agra-marble-inlay/img/marble-grinding-near-taj-2006-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="720" alt="Four young men sit in a row at grinding wheels on horizontal spindles fixed in a stone bench; the nearest draws a long rod whose cord is wound round his spindle, and a bowl of water stands beside each wheel." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Workers grinding marble at bow-driven wheels near the entrance to the Taj Mahal, June 2006.</p><p class="credit" data-credit="marble-grinding-near-taj-2006"></p></figcaption>
 </figure>
 <figure class="plate" id="pic-ct-taj-ganj-wheel">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-960.jpg 960w" sizes="(min-width: 1200px) 400px, (min-width: 768px) 45vw, 100vw" width="960" height="1280" alt="A man seated on the floor holds a piece to a grey wheel on a spindle between two stone posts, a long rod across the spindle; inlaid round table tops lean against the wall behind him." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/taj-ganj-craftsman-at-wheel-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="1280" alt="A man seated on the floor holds a piece to a grey wheel on a spindle between two stone posts, a long rod across the spindle; inlaid round table tops lean against the wall behind him." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">A craftsman shaping a piece at a bow-driven wheel in Taj Ganj, Agra, inlaid plates behind him, 8 November 2015.</p><p class="credit" data-credit="taj-ganj-craftsman-at-wheel"></p></figcaption>
 </figure>
-</div>
+<figure class="plate" id="pic-ct-artisan-at-wheel">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-inlay-artisan-at-wheel-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-inlay-artisan-at-wheel-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-inlay-artisan-at-wheel-960.jpg 768w" sizes="(min-width: 768px) 30vw, 100vw" width="768" height="1024" alt="A young man crouches on a workshop floor holding a small piece to the face of a wheel on a spindle, his other hand on a long rod; cut pieces of red stone lie on a paper beside him and a bowl of water stands below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An Agra inlay artisan shaping stone at a small wheel among trays of cut pieces.</p><p class="credit" data-credit="agra-inlay-artisan-at-wheel"></p></figcaption>
+</figure>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 5 parts</summary><div class="fig-scroll" role="region" aria-label="The parts, as a table" tabindex="0"><table><caption>The hand-driven wheel’s parts, as the GI names them</caption><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody>
-<tr><td>cane rod</td><td>carries the leather band</td></tr>
-<tr><td>leather band</td><td>turns the wheel, by hand</td></tr>
-<tr><td>emery wheel</td><td>shapes the piece held to it</td></tr>
-<tr><td>fingertips</td><td>hold the tiny piece to the wheel</td></tr>
-<tr><td>spindle, posts and drum</td><td>drawn from the photographs; the GI does not name them</td></tr>
+<details class="fig-table"><summary>All 5 parts</summary><div class="fig-scroll" role="region" aria-label="The parts, as a table" tabindex="0"><table><caption>The hand-driven wheel’s parts</caption><thead><tr><th scope="col">Part</th><th scope="col">What it does</th></tr></thead><tbody>
+<tr><td>cane rod</td><td>carries the leather band; the GI’s word</td></tr>
+<tr><td>leather band</td><td>turns the wheel, by hand; the GI’s word</td></tr>
+<tr><td>emery wheel</td><td>shapes the piece held to it; the GI’s word</td></tr>
+<tr><td>fingertips</td><td>hold the tiny piece to the wheel; the GI’s word</td></tr>
+<tr><td>bench, posts, spindle and drum</td><td>drawn from the photographs; the GI does not name them</td></tr>
 </tbody></table></div></details>
 </div>
 </figure></div>
 
-<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-wear" data-facts="6d0f097b abe8673e 4800f2a2 2996bd95 c5b839f7" aria-labelledby="fig-cut-wear-t">
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-wear" data-script="/monographs/agra-marble-inlay/figures/fig-cut-wear.js" data-facts="6d0f097b 2710cd05 b223ac42 15f8939b abe8673e 4800f2a2 2996bd95 c5b839f7 54b7fb45" aria-labelledby="fig-cut-wear-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cut-wear-t">What grinds what: the wear rate drops suddenly once the worn stone’s hardness reaches about 0.8 of the abrasive’s</h3>
+<h3 class="chart-title" id="fig-cut-wear-t">What grinds what: emery’s corundum is hard enough for marble and cornelian, a quartz grit is not for cornelian, and the inlay’s stones wear at their own rates</h3>
 <p class="chart-dek"><span class="s" data-src="6d0f097b">In abrasive wear the abrasive’s hardness difference with the wearing material is key; the wear rate suddenly decreases at a material-to-abrasive hardness ratio of around 0.8.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 336" data-fit role="img" aria-labelledby="fig-cut-wear-st fig-cut-wear-sd"><title id="fig-cut-wear-st">Emery in section, one grain at work in two ways, and the hardness ratio at which wear drops</title><desc id="fig-cut-wear-sd">Top: a section through emery, angular corundum grains set in magnetite or hematite. Middle: one grain on a stone’s surface, on the left pushing up a plastic groove with ridges on either side, on the right breaking the surface in brittle fracture, cracks running sideways beneath the groove and chips thrown off. Bottom: a ruler of the worn material’s hardness divided by the abrasive’s, from 0 past 1, marked at 0.8, where the wear rate drops suddenly. Not to scale.</desc>
-<text class="lab k" x="8" y="16">EMERY, IN SECTION</text><rect class="wr-matrix" x="8" y="26" width="312" height="58" rx="2"/><path class="wr-grain" d="M15 42 L20 33 L29 37 L26 47 L19 46 Z"/><path class="wr-grain" d="M39 64 L46 53 L57 59 L54 71 L45 70 Z"/><path class="wr-grain" d="M59 38 L68 25 L81 33 L78 47 L67 46 Z"/><path class="wr-grain" d="M89 60 L94 51 L103 55 L100 65 L93 64 Z"/><path class="wr-grain" d="M113 44 L120 33 L131 39 L128 51 L119 50 Z"/><path class="wr-grain" d="M139 68 L148 55 L161 63 L158 77 L147 76 Z"/><path class="wr-grain" d="M163 40 L168 31 L177 35 L174 45 L167 44 Z"/><path class="wr-grain" d="M187 60 L194 49 L205 55 L202 67 L193 66 Z"/><path class="wr-grain" d="M211 46 L220 33 L233 41 L230 55 L219 54 Z"/><path class="wr-grain" d="M241 66 L246 57 L255 61 L252 71 L245 70 Z"/><path class="wr-grain" d="M261 40 L268 29 L279 35 L276 47 L267 46 Z"/><path class="wr-grain" d="M285 58 L294 45 L307 53 L304 67 L293 66 Z"/><text class="lab" x="8" y="102">corundum grains, the cutting part,</text><text class="lab" x="8" y="118">set in magnetite or hematite</text><text class="lab k" x="8" y="140">ONE GRAIN ON THE STONE</text><path class="wr-surf" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186"/><path class="wr-grain" d="M76 160 L86 146 L100 152 L98 170 L84 176 Z"/><path class="wr-stone" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186 L156 214 L8 214 Z"/><text class="lab" x="82" y="232" text-anchor="middle">a plastic groove</text><path class="wr-surf" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186"/><path class="wr-stone" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186 L320 214 L172 214 Z"/><path class="wr-crack" d="M232 198 L214 206 M250 198 L270 205 M241 198 L241 210"/><path class="wr-chip" d="M264 176 L272 170 L276 178 Z M208 172 L214 166 L218 174 Z"/><path class="wr-grain" d="M232 160 L242 146 L256 152 L254 170 L240 176 Z"/><text class="lab" x="246" y="232" text-anchor="middle">brittle fracture</text><text class="lab k" x="8" y="262">THE HARDNESS RATIO</text><rect class="wr-low" x="213.33" y="270" width="98.67" height="18"/><line class="wr-axis" x1="16" y1="288" x2="312" y2="288"/><line class="wr-tick" x1="16" y1="284" x2="16" y2="293"/><line class="wr-tick em" x1="213.33" y1="266" x2="213.33" y2="293"/><line class="wr-tick" x1="262.67" y1="284" x2="262.67" y2="293"/><text class="ax" x="16" y="308" text-anchor="start">0</text><text class="ax" x="213.33" y="308" text-anchor="middle">0.8</text><text class="ax" x="262.67" y="308" text-anchor="middle">1</text><text class="lab" x="207.33" y="282" text-anchor="end">wear rate higher</text><text class="lab strong" x="219.33" y="282">drops</text><text class="lab" x="8" y="328">worn material’s hardness ÷ the abrasive’s</text>
-</svg></div>
+<div class="fig-body">
+<p class="ct-sub">Four pairs on the hardness ratio</p>
+<svg viewBox="0 0 328 214" data-fit role="img" aria-labelledby="fig-cut-wear-st fig-cut-wear-sd"><title id="fig-cut-wear-st">Four pairs of stone and grit placed on the ratio of the stone’s hardness to the grit’s, with the line at 0.8 above which wear drops suddenly</title><desc id="fig-cut-wear-sd">A vertical scale of the worn stone’s indentation hardness divided by the grit’s, from 0 at the bottom to 1.2 at the top, with a line at 0.8: below it wear is higher, above it the wear rate drops suddenly. Four pairs are placed on it, each ratio computed from indentation hardnesses of 2.2 gigapascals for calcite, 14 for quartz and 27 for corundum: Makrana marble's calcite under emery's corundum, 0.08; marble under a quartz grit, 0.16; cornelian's quartz under emery's corundum, 0.52; cornelian under a quartz grit, 1.0, above the line.</desc>
+<rect class="wr-low" x="40" y="40" width="282" height="52"/>
+<line class="wr-axis" x1="40" y1="40" x2="40" y2="196"/>
+<line class="wr-tick" x1="35" y1="196" x2="40" y2="196"/><text class="ax" x="32" y="200" text-anchor="end">0</text>
+<line class="wr-tick" x1="35" y1="144" x2="40" y2="144"/><text class="ax" x="32" y="148" text-anchor="end">0.4</text>
+<line class="wr-tick" x1="35" y1="40" x2="40" y2="40"/><text class="ax" x="32" y="44" text-anchor="end">1.2</text>
+<line class="wr-limit" x1="36" y1="92" x2="322" y2="92"/><text class="ax" x="32" y="96" text-anchor="end">0.8</text>
+<text class="lab strong" x="318" y="52" text-anchor="end">wear drops suddenly</text>
+<text class="lab" x="318" y="110" text-anchor="end">wear higher</text>
+<text class="lab" x="8" y="20">stone’s hardness ÷ the grit’s</text>
+<line class="wr-drop" x1="40" y1="66" x2="70" y2="66"/><line class="wr-drop" x1="40" y1="128.5" x2="70" y2="128.5"/><line class="wr-drop" x1="40" y1="175.6" x2="70" y2="175.6"/><line class="wr-drop" x1="40" y1="185.5" x2="70" y2="185.5"/>
+<g data-pair="d"><circle class="wr-ring" cx="76" cy="66" r="10"/><circle class="wr-pt c-carn" cx="76" cy="66" r="6"/><text class="lab" x="90" y="70">cornelian, quartz grit: 1.0</text></g>
+<g data-pair="b" class="on"><circle class="wr-ring" cx="76" cy="128.5" r="10"/><circle class="wr-pt c-carn" cx="76" cy="128.5" r="6"/><text class="lab" x="90" y="132.5">cornelian, emery: 0.52</text></g>
+<g data-pair="c"><circle class="wr-ring" cx="76" cy="175.6" r="10"/><circle class="wr-pt c-makrana" cx="76" cy="175.6" r="6"/><text class="lab" x="90" y="170">marble, quartz grit: 0.16</text></g>
+<g data-pair="a"><circle class="wr-ring" cx="76" cy="185.5" r="10"/><circle class="wr-pt c-makrana" cx="76" cy="185.5" r="6"/><text class="lab" x="90" y="196">Makrana marble, emery: 0.08</text></g>
+</svg>
+<div class="fig-key" role="toolbar" aria-label="Choose a pair" data-wr-tools>
+<button type="button" aria-pressed="false" tabindex="-1" data-pair="a" data-say="Makrana marble under emery’s corundum: 2.2 ÷ 27 gigapascals, a ratio of 0.08, far below 0.8.">Marble, emery</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-pair="c" data-say="Marble under a quartz grit: 2.2 ÷ 14 gigapascals, a ratio of 0.16, below 0.8.">Marble, quartz grit</button>
+<button type="button" aria-pressed="true" tabindex="0" data-pair="b" data-say="Cornelian under emery’s corundum: 14 ÷ 27 gigapascals, a ratio of 0.52, below 0.8.">Cornelian, emery</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-pair="d" data-say="Cornelian under a quartz grit: 14 ÷ 14 gigapascals, a ratio of 1.0, above 0.8, where the wear rate drops.">Cornelian, quartz grit</button>
+</div>
+<ul class="ct-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><circle class="p" cx="9" cy="7" r="5"/></svg>cornelian, as quartz, 14 GPa</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><circle class="m" cx="9" cy="7" r="5"/></svg>Makrana marble, as calcite, 2.2 GPa</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="b" x="1" y="2" width="16" height="10"/></svg>above 0.8: wear drops</li>
+</ul>
+<p class="ct-sub">The same grit, the same time: what each stone loses</p>
+<svg viewBox="0 0 328 232" data-fit role="img" aria-labelledby="fig-cut-wear-gt fig-cut-wear-gd"><title id="fig-cut-wear-gt">Three of the inlay’s stones ground alike, with the layer each loses drawn against what quartz loses</title><desc id="fig-cut-wear-gd">Three blocks of stone side by side, their faces level before grinding. A dashed line shows how deep single-crystal quartz, grinding hardness 100, is worn in the same grinding. Bloodstone, grinding hardness 167, loses a layer 0.6 times as deep; red jasper, 54, a layer 1.9 times as deep; lapis lazuli, 32, a layer 3.1 times as deep. The depths are computed as 100 divided by each grinding hardness. Not to scale.</desc>
+<text class="lab" x="24" y="52">the face before grinding</text>
+<line class="wr-face" x1="24" y1="60" x2="320" y2="60"/>
+<line class="wr-ref" x1="24" y1="78" x2="320" y2="78"/>
+<rect class="wr-gone" x="40" y="60" width="64" height="10.8"/><rect class="wr-block c-green" x="40" y="70.8" width="64" height="119.2"/><circle class="wr-spot" cx="54" cy="96" r="2.6"/><circle class="wr-spot" cx="83" cy="88" r="2"/><circle class="wr-spot" cx="70" cy="134" r="3"/><circle class="wr-spot" cx="92" cy="160" r="2.2"/><circle class="wr-spot" cx="52" cy="172" r="2"/>
+<rect class="wr-gone" x="140" y="60" width="64" height="33.3"/><rect class="wr-block c-jasper" x="140" y="93.3" width="64" height="96.7"/>
+<rect class="wr-gone" x="240" y="60" width="64" height="56.3"/><rect class="wr-block c-lapis" x="240" y="116.3" width="64" height="73.7"/>
+<text class="lab" x="72" y="208" text-anchor="middle">bloodstone 167</text><text class="lab" x="72" y="224" text-anchor="middle">×0.6</text>
+<text class="lab" x="172" y="208" text-anchor="middle">red jasper 54</text><text class="lab" x="172" y="224" text-anchor="middle">×1.9</text>
+<text class="lab" x="272" y="208" text-anchor="middle">lapis lazuli 32</text><text class="lab" x="272" y="224" text-anchor="middle">×3.1</text>
+</svg>
+<ul class="ct-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><line class="wr-ref" x1="1" y1="7" x2="17" y2="7"/></svg>what single-crystal quartz loses, grinding hardness 100</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="wr-gone" x="2" y="3" width="14" height="8"/></svg>the layer ground away, as 100 ÷ the stone’s grinding hardness, <span class="inferred">Inferred</span></li>
+</ul>
+</div>
 <div class="ct-side">
+<p class="ct-sub">How a grain of emery wears a stone</p>
+<svg viewBox="0 0 328 244" data-fit role="img" aria-labelledby="fig-cut-wear-et fig-cut-wear-ed"><title id="fig-cut-wear-et">Emery in section, and one grain at work in two ways</title><desc id="fig-cut-wear-ed">Top: a section through emery, angular corundum grains set in magnetite or hematite. Below: one grain on a stone’s surface, on the left pushing up a plastic groove with ridges on either side, on the right breaking the surface in brittle fracture, cracks running sideways beneath the groove and chips thrown off. Not to scale.</desc>
+<text class="lab k" x="8" y="16">EMERY, IN SECTION</text><rect class="wr-matrix" x="8" y="26" width="312" height="58" rx="2"/><path class="wr-grain" d="M15 42 L20 33 L29 37 L26 47 L19 46 Z"/><path class="wr-grain" d="M39 64 L46 53 L57 59 L54 71 L45 70 Z"/><path class="wr-grain" d="M59 38 L68 25 L81 33 L78 47 L67 46 Z"/><path class="wr-grain" d="M89 60 L94 51 L103 55 L100 65 L93 64 Z"/><path class="wr-grain" d="M113 44 L120 33 L131 39 L128 51 L119 50 Z"/><path class="wr-grain" d="M139 68 L148 55 L161 63 L158 77 L147 76 Z"/><path class="wr-grain" d="M163 40 L168 31 L177 35 L174 45 L167 44 Z"/><path class="wr-grain" d="M187 60 L194 49 L205 55 L202 67 L193 66 Z"/><path class="wr-grain" d="M211 46 L220 33 L233 41 L230 55 L219 54 Z"/><path class="wr-grain" d="M241 66 L246 57 L255 61 L252 71 L245 70 Z"/><path class="wr-grain" d="M261 40 L268 29 L279 35 L276 47 L267 46 Z"/><path class="wr-grain" d="M285 58 L294 45 L307 53 L304 67 L293 66 Z"/><text class="lab" x="8" y="102">corundum grains, the cutting part,</text><text class="lab" x="8" y="118">set in magnetite or hematite</text><text class="lab k" x="8" y="140">ONE GRAIN ON THE STONE</text><path class="wr-surf" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186"/><path class="wr-grain" d="M76 160 L86 146 L100 152 L98 170 L84 176 Z"/><path class="wr-stone" d="M8 186 L56 186 L62 180 L68 186 L76 196 L96 196 L104 186 L110 180 L116 186 L156 186 L156 214 L8 214 Z"/><text class="lab" x="82" y="232" text-anchor="middle">a plastic groove</text><path class="wr-surf" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186"/><path class="wr-stone" d="M172 186 L222 186 L230 196 L252 196 L260 186 L320 186 L320 214 L172 214 Z"/><path class="wr-crack" d="M232 198 L214 206 M250 198 L270 205 M241 198 L241 210"/><path class="wr-chip" d="M264 176 L272 170 L276 178 Z M208 172 L214 166 L218 174 Z"/><path class="wr-grain" d="M232 160 L242 146 L256 152 L254 170 L240 176 Z"/><text class="lab" x="246" y="232" text-anchor="middle">brittle fracture</text>
+</svg>
 <ul class="ct-notes">
-<li><span class="ct-who">Emery</span><span class="s" data-src="abe8673e">Emery is a mechanical admixture of corundum and magnetite or hematite; its corundum gives it its abrasive qualities, and its abrasive efficiency varies with the percentage of corundum.</span></li>
-<li><span class="ct-who">Harder abrasives</span><span class="s" data-src="54b7fb45">Garnet, sometimes used as an abrasive, has a hardness of only 7 to 7.5, against corundum’s 9.</span> Corundum beside the inlay’s stones, on one scale: <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a>.</li>
+<li><span class="ct-who">Emery</span><span class="s" data-src="abe8673e">Emery is a mechanical admixture of corundum and magnetite or hematite; its corundum gives it its abrasive qualities, and its abrasive efficiency varies with the percentage of corundum.</span> <span class="s" data-src="54b7fb45">Garnet, sometimes used as an abrasive, has a hardness of only 7 to 7.5, against corundum’s 9.</span></li>
 <li><span class="ct-who">Two ways to wear</span><span class="s" data-src="4800f2a2">Abrasive wear arises either from plastic deformation forming a groove or from brittle fracture, in which lateral cracks beneath a plastic groove produce chips that are removed.</span></li>
 <li><span class="ct-who">The grain’s edge</span><span class="s" data-src="2996bd95">Corundum that persistently breaks regularly loses its cutting efficiency, because it is the irregular fracture that produces the best cutting edge.</span> <span class="s" data-src="c5b839f7">A corundum’s hardness is often misjudged: made into a wheel it may cut less well than another of the same hardness, because their cutting efficiency differs.</span></li>
 </ul>
@@ -180,23 +270,38 @@
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 3 rules</summary><div class="fig-scroll" role="region" aria-label="The rules, as a table" tabindex="0"><table><caption>What the drawing rests on</caption><thead><tr><th scope="col">Panel</th><th scope="col">Stated value or rule</th></tr></thead><tbody>
-<tr><td>Emery</td><td>corundum with magnetite or hematite; more corundum, more efficient</td></tr>
-<tr><td>One grain</td><td>a plastic groove, or brittle fracture with lateral cracks and chips</td></tr>
-<tr><td>The ratio</td><td>wear rate drops suddenly at a hardness ratio of about 0.8</td></tr>
+<details class="fig-table"><summary>All 7 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>The pairs and the stones drawn</caption><thead><tr><th scope="col">What</th><th scope="col">Cited value</th><th scope="col">Drawn</th></tr></thead><tbody>
+<tr><td>Makrana marble under emery</td><td>calcite 2.2 GPa, corundum 27 GPa</td><td>ratio 0.08, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Marble under a quartz grit</td><td>calcite 2.2 GPa, quartz 14 GPa</td><td>ratio 0.16, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Cornelian under emery</td><td>quartz 14 GPa, corundum 27 GPa</td><td>ratio 0.52, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Cornelian under a quartz grit</td><td>quartz 14 GPa, quartz 14 GPa</td><td>ratio 1.0, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Bloodstone (heliotrope)</td><td>grinding hardness 167</td><td>loses 0.6 times quartz’s layer, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Red jasper</td><td>grinding hardness 54</td><td>loses 1.9 times quartz’s layer, <span class="inferred">Inferred</span></td></tr>
+<tr><td>Lapis lazuli</td><td>grinding hardness 32</td><td>loses 3.1 times quartz’s layer, <span class="inferred">Inferred</span></td></tr>
 </tbody></table></div></details>
 </div>
 </figure></div>
 
-<div class="spread"><figure class="kv-fig wide" id="fig-cut-motor" data-facts="f2b5ac95 2a248ca1 2550dff1 09a997ff" aria-labelledby="fig-cut-motor-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-cut-motor" data-facts="2a248ca1 2550dff1 09a997ff" aria-labelledby="fig-cut-motor-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cut-motor-t">From the bow to the motor and the water jet: what powers the cut today</h3>
-<p class="chart-dek"><span class="s" data-src="2550dff1">The GI application reports that water jet cutting is used for intricate work and that some experts produce marble inlay to CAD drawings.</span> The hand-held chisel and wheel against the stones’ hardness: <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a>.</p>
+<h3 class="chart-title" id="fig-cut-motor-t">From the bow to the motor and the water jet: a petal drawn on a computer, cut by a jet of water</h3>
+<p class="chart-dek"><span class="s" data-src="2550dff1">The GI application reports that water jet cutting is used for intricate work and that some experts produce marble inlay to CAD drawings.</span></p>
 </figcaption>
 <div class="fig-body">
-<svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-cut-motor-st fig-cut-motor-sd"><title id="fig-cut-motor-st">A drawing on a screen grid guiding a water jet through a slab</title><desc id="fig-cut-motor-sd">On the left, a computer drawing of one star point on a grid. An arrow leads to a nozzle above a marble slab, its thin jet cutting the same point’s outline through the slab. Not to scale.</desc>
-<text class="lab k" x="8" y="16">FOR INTRICATE WORK</text><rect class="wj-screen" x="8" y="28" width="132" height="104" rx="3"/><line class="wj-grid" x1="20" y1="30" x2="20" y2="130"/><line class="wj-grid" x1="32" y1="30" x2="32" y2="130"/><line class="wj-grid" x1="44" y1="30" x2="44" y2="130"/><line class="wj-grid" x1="56" y1="30" x2="56" y2="130"/><line class="wj-grid" x1="68" y1="30" x2="68" y2="130"/><line class="wj-grid" x1="80" y1="30" x2="80" y2="130"/><line class="wj-grid" x1="92" y1="30" x2="92" y2="130"/><line class="wj-grid" x1="104" y1="30" x2="104" y2="130"/><line class="wj-grid" x1="116" y1="30" x2="116" y2="130"/><line class="wj-grid" x1="128" y1="30" x2="128" y2="130"/><line class="wj-grid" x1="10" y1="40" x2="138" y2="40"/><line class="wj-grid" x1="10" y1="52" x2="138" y2="52"/><line class="wj-grid" x1="10" y1="64" x2="138" y2="64"/><line class="wj-grid" x1="10" y1="76" x2="138" y2="76"/><line class="wj-grid" x1="10" y1="88" x2="138" y2="88"/><line class="wj-grid" x1="10" y1="100" x2="138" y2="100"/><line class="wj-grid" x1="10" y1="112" x2="138" y2="112"/><line class="wj-grid" x1="10" y1="124" x2="138" y2="124"/><path class="wj-draw" d="M74 46 L104 106 L44 106 Z"/><text class="lab" x="74" y="152" text-anchor="middle">a CAD drawing</text><path class="wj-arrow" d="M150 80 L178 80"/><path class="wj-head" d="M178 75 L186 80 L178 85 Z"/><rect class="wj-slab" x="196" y="92" width="124" height="40" rx="2"/><path class="wj-kerf" d="M258 112 L288 128 L228 128 Z"/><rect class="wj-nozzle" x="250" y="34" width="16" height="36" rx="2"/><path class="wj-nozzle" d="M250 70 L266 70 L260 80 L256 80 Z"/><line class="wj-jet" x1="258" y1="80" x2="258" y2="112"/><text class="lab" x="258" y="152" text-anchor="middle">a water jet</text>
+<svg viewBox="0 0 328 190" data-fit role="img" aria-labelledby="fig-cut-motor-st fig-cut-motor-sd"><title id="fig-cut-motor-st">One petal of the flower drawn on a slice of cornelian and a water jet cutting it, in plan and in section</title><desc id="fig-cut-motor-sd">Left, from above: a slice of cornelian with a grid over it and the outline of one petal of the page's flower, dashed where it is still to be cut and solid where the cut has gone. Right, in section: a nozzle above the slice, a thin jet passing through it, the cut running through the slice's whole thickness. Not to scale.</desc>
+<text class="lab k" x="8" y="16">ON THE SLICE</text>
+<rect class="wj-slice" x="16" y="30" width="132" height="124" rx="2"/>
+<line class="wj-grid" x1="38" y1="30" x2="38" y2="154"/><line class="wj-grid" x1="60" y1="30" x2="60" y2="154"/><line class="wj-grid" x1="82" y1="30" x2="82" y2="154"/><line class="wj-grid" x1="104" y1="30" x2="104" y2="154"/><line class="wj-grid" x1="126" y1="30" x2="126" y2="154"/><line class="wj-grid" x1="16" y1="52" x2="148" y2="52"/><line class="wj-grid" x1="16" y1="74" x2="148" y2="74"/><line class="wj-grid" x1="16" y1="96" x2="148" y2="96"/><line class="wj-grid" x1="16" y1="118" x2="148" y2="118"/><line class="wj-grid" x1="16" y1="140" x2="148" y2="140"/>
+<path class="wj-cutline" transform="translate(82 92) scale(1.35) translate(-163.16 -59.07)" d="M142.9 92.6L153.4 77.1L150.8 55.1C150.8 55.1 156.3 44.4 160 41.9C163.8 39.3 169.5 38.6 173.2 39.7C177 40.8 182.5 48.5 182.5 48.5L178.5 74.9L163.3 97L142.9 92.6Z"/><path class="wj-kerf" pathLength="100" stroke-dasharray="62 100" transform="translate(82 92) scale(1.35) translate(-163.16 -59.07)" d="M142.9 92.6L153.4 77.1L150.8 55.1C150.8 55.1 156.3 44.4 160 41.9C163.8 39.3 169.5 38.6 173.2 39.7C177 40.8 182.5 48.5 182.5 48.5L178.5 74.9L163.3 97L142.9 92.6Z"/>
+<text class="lab" x="82" y="172" text-anchor="middle">from the drawing</text>
+<text class="lab k" x="320" y="16" text-anchor="end">IN SECTION</text>
+<rect class="wj-nozzle" x="238" y="28" width="20" height="40" rx="2"/><path class="wj-nozzle" d="M238 68 L258 68 L252 80 L244 80 Z"/>
+<rect class="wj-slice" x="184" y="110" width="128" height="24" rx="1"/><rect class="wj-gap" x="246.4" y="110" width="3.2" height="24"/>
+<line class="wj-jet" x1="248" y1="80" x2="248" y2="152"/>
+<text class="lab" x="320" y="48" text-anchor="end">nozzle</text><line class="wj-lead" x1="278" y1="44" x2="260" y2="44"/>
+<text class="lab" x="320" y="94" text-anchor="end">jet</text><line class="wj-lead" x1="298" y1="90" x2="252" y2="94"/>
+<text class="lab" x="248" y="172" text-anchor="middle">cut through the slice</text>
 </svg>
 <ul class="ct-notes">
 <li><span class="ct-who">The Federal, 2024</span><span class="s" data-src="09a997ff">Rizwan Khan said grinding the stones for an elephant inlaid with 5,000 semi-precious stones took them three months by machine, where manual work would have taken six to nine months.</span></li>
@@ -208,7 +313,7 @@
 <figcaption><p class="cap">A compact electric bench grinder and polishing machine, photographed in Agra.</p><p class="credit" data-credit="field-bench-grinder-620745c0e8da"></p></figcaption>
 </figure>
 <figure class="plate" id="pic-ct-grinder-plate">
-<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg 500w, /monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="540" alt="The dusty black and blue body of an angle grinder, its printed rating plate close up." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg" srcset="/monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-500.jpg 500w, /monographs/agra-marble-inlay/img/field-angle-grinder-label-ac0a724c3d05-960.jpg 960w" sizes="(min-width: 768px) 30vw, 100vw" width="960" height="540" alt="The dusty black and blue body of an angle grinder, its printed rating plate close up and turned to read the right way up." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">The rating plate of the angle grinder in <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a>, close up.</p><p class="credit" data-credit="field-angle-grinder-label-ac0a724c3d05"></p></figcaption>
 </figure>
 <figure class="plate" id="pic-ct-blade-edge">
@@ -221,7 +326,7 @@
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>All 3 powers</summary><div class="fig-scroll" role="region" aria-label="The powers, as a table" tabindex="0"><table><caption>What drives the cut, as the sources name it</caption><thead><tr><th scope="col">Power</th><th scope="col">Named for</th><th scope="col">Source</th></tr></thead><tbody>
-<tr><td>the hand, through a cane rod and band</td><td>shaping the stones</td><td>GI application; Outlook Traveller</td></tr>
+<tr><td>the hand, through a cane rod and band</td><td>shaping the stones</td><td>GI application</td></tr>
 <tr><td>electricity</td><td>modern tools, when the supply holds</td><td>Business Standard</td></tr>
 <tr><td>a water jet, to a CAD drawing</td><td>intricate work</td><td>GI application</td></tr>
 </tbody></table></div></details>
@@ -231,48 +336,44 @@
 <div class="spread"><figure class="kv-fig wide" id="fig-cut-grits" data-facts="63b5ec3e f011cc7e 0920e673" aria-labelledby="fig-cut-grits-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cut-grits-t">The face is finished in two passages of the GI: graded grits, then pigments and wax; a powder on moist muslin, then zinc</h3>
-<p class="chart-dek"><span class="s" data-src="63b5ec3e">Grinding and polishing is a multi-stage process using graded grits of hard stone, followed by continuous rubbing with pigments and wax.</span></p>
+<h3 class="chart-title" id="fig-cut-grits-t">Grit by grit across one join: the stone standing proud is ground flush with its marble, the scratches grow finer, and the polished face reflects light</h3>
+<p class="chart-dek"><span class="s" data-src="0920e673">The GI application says varnish, araldite and wax polish are used for finishing Agra’s stone inlay work.</span></p>
 </figcaption>
-<div class="fig-body">
-<div class="gr-grid">
-<div class="gr-row"><h4>GI application, p. 10</h4>
-<div class="gr-pair">
-<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-a"><title id="fig-cut-grits-a">A block of hard stone grit rubbed across the face of the marble and its inlaid stone</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-block" x="28" y="30" width="94" height="22" rx="2"/><circle class="gr-dot" cx="32" cy="34" r="1.2"/><circle class="gr-dot" cx="69" cy="47" r="1.2"/><circle class="gr-dot" cx="106" cy="45" r="1.2"/><circle class="gr-dot" cx="57" cy="43" r="1.2"/><circle class="gr-dot" cx="94" cy="41" r="1.2"/><circle class="gr-dot" cx="45" cy="39" r="1.2"/><circle class="gr-dot" cx="82" cy="37" r="1.2"/><circle class="gr-dot" cx="33" cy="35" r="1.2"/><circle class="gr-dot" cx="70" cy="48" r="1.2"/><circle class="gr-dot" cx="107" cy="46" r="1.2"/><circle class="gr-dot" cx="58" cy="44" r="1.2"/><circle class="gr-dot" cx="95" cy="42" r="1.2"/><circle class="gr-dot" cx="46" cy="40" r="1.2"/><circle class="gr-dot" cx="83" cy="38" r="1.2"/><circle class="gr-dot" cx="34" cy="36" r="1.2"/><circle class="gr-dot" cx="71" cy="34" r="1.2"/><circle class="gr-dot" cx="108" cy="47" r="1.2"/><circle class="gr-dot" cx="59" cy="45" r="1.2"/><circle class="gr-dot" cx="96" cy="43" r="1.2"/><circle class="gr-dot" cx="47" cy="41" r="1.2"/><circle class="gr-dot" cx="84" cy="39" r="1.2"/><circle class="gr-dot" cx="35" cy="37" r="1.2"/><circle class="gr-dot" cx="72" cy="35" r="1.2"/><circle class="gr-dot" cx="109" cy="48" r="1.2"/><circle class="gr-dot" cx="60" cy="46" r="1.2"/><circle class="gr-dot" cx="97" cy="44" r="1.2"/></svg><p class="gr-w">graded grits of hard stone</p></div>
-<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-b"><title id="fig-cut-grits-b">A thin layer rubbed into the face over the marble and the stone</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-layer" x="6" y="49" width="138" height="5"/></svg><p class="gr-w">pigments and wax, rubbed in continuously</p></div>
-</div></div>
-<div class="gr-row"><h4>GI application, p. 12</h4>
-<div class="gr-pair">
-<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-c"><title id="fig-cut-grits-c">A pad of soft cloth carrying a powder over the face</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><rect class="gr-cloth" x="30" y="26" width="90" height="22" rx="8"/><line class="gr-weave" x1="36" y1="28" x2="36" y2="46"/><line class="gr-weave" x1="42" y1="28" x2="42" y2="46"/><line class="gr-weave" x1="48" y1="28" x2="48" y2="46"/><line class="gr-weave" x1="54" y1="28" x2="54" y2="46"/><line class="gr-weave" x1="60" y1="28" x2="60" y2="46"/><line class="gr-weave" x1="66" y1="28" x2="66" y2="46"/><line class="gr-weave" x1="72" y1="28" x2="72" y2="46"/><line class="gr-weave" x1="78" y1="28" x2="78" y2="46"/><line class="gr-weave" x1="84" y1="28" x2="84" y2="46"/><line class="gr-weave" x1="90" y1="28" x2="90" y2="46"/><line class="gr-weave" x1="96" y1="28" x2="96" y2="46"/><line class="gr-weave" x1="102" y1="28" x2="102" y2="46"/><line class="gr-weave" x1="108" y1="28" x2="108" y2="46"/><line class="gr-weave" x1="114" y1="28" x2="114" y2="46"/><line class="gr-weave" x1="32" y1="31" x2="118" y2="31"/><line class="gr-weave" x1="32" y1="36" x2="118" y2="36"/><line class="gr-weave" x1="32" y1="41" x2="118" y2="41"/><circle class="gr-powder" cx="34" cy="49" r="1.2"/><circle class="gr-powder" cx="71" cy="50" r="1.2"/><circle class="gr-powder" cx="108" cy="51" r="1.2"/><circle class="gr-powder" cx="63" cy="52" r="1.2"/><circle class="gr-powder" cx="100" cy="49" r="1.2"/><circle class="gr-powder" cx="55" cy="50" r="1.2"/><circle class="gr-powder" cx="92" cy="51" r="1.2"/><circle class="gr-powder" cx="47" cy="52" r="1.2"/><circle class="gr-powder" cx="84" cy="49" r="1.2"/><circle class="gr-powder" cx="39" cy="50" r="1.2"/><circle class="gr-powder" cx="76" cy="51" r="1.2"/><circle class="gr-powder" cx="113" cy="52" r="1.2"/><circle class="gr-powder" cx="68" cy="49" r="1.2"/><circle class="gr-powder" cx="105" cy="50" r="1.2"/><circle class="gr-powder" cx="60" cy="51" r="1.2"/><circle class="gr-powder" cx="97" cy="52" r="1.2"/><circle class="gr-powder" cx="52" cy="49" r="1.2"/><circle class="gr-powder" cx="89" cy="50" r="1.2"/></svg><p class="gr-w">a traditional powder on soft, moist muslin</p></div>
-<div><svg viewBox="0 0 150 100" role="img" aria-labelledby="fig-cut-grits-d"><title id="fig-cut-grits-d">A fine powder on the face for the last polish</title><path class="gr-marble" d="M6 54 L56 54 L56 76 L96 76 L96 54 L144 54 L144 94 L6 94 Z"/><rect class="gr-stone" x="56" y="54" width="40" height="22"/><circle class="gr-powder" cx="10" cy="49" r="1.2"/><circle class="gr-powder" cx="47" cy="50" r="1.2"/><circle class="gr-powder" cx="84" cy="51" r="1.2"/><circle class="gr-powder" cx="121" cy="52" r="1.2"/><circle class="gr-powder" cx="28" cy="49" r="1.2"/><circle class="gr-powder" cx="65" cy="50" r="1.2"/><circle class="gr-powder" cx="102" cy="51" r="1.2"/><circle class="gr-powder" cx="139" cy="52" r="1.2"/><circle class="gr-powder" cx="46" cy="49" r="1.2"/><circle class="gr-powder" cx="83" cy="50" r="1.2"/><circle class="gr-powder" cx="120" cy="51" r="1.2"/><circle class="gr-powder" cx="27" cy="52" r="1.2"/><circle class="gr-powder" cx="64" cy="49" r="1.2"/><circle class="gr-powder" cx="101" cy="50" r="1.2"/><circle class="gr-powder" cx="138" cy="51" r="1.2"/><circle class="gr-powder" cx="45" cy="52" r="1.2"/><circle class="gr-powder" cx="82" cy="49" r="1.2"/><circle class="gr-powder" cx="119" cy="50" r="1.2"/><circle class="gr-powder" cx="26" cy="51" r="1.2"/><circle class="gr-powder" cx="63" cy="52" r="1.2"/><circle class="gr-powder" cx="100" cy="49" r="1.2"/><circle class="gr-powder" cx="137" cy="50" r="1.2"/><circle class="gr-powder" cx="44" cy="51" r="1.2"/><circle class="gr-powder" cx="81" cy="52" r="1.2"/><circle class="gr-powder" cx="118" cy="49" r="1.2"/><circle class="gr-powder" cx="25" cy="50" r="1.2"/><circle class="gr-powder" cx="62" cy="51" r="1.2"/><circle class="gr-powder" cx="99" cy="52" r="1.2"/><circle class="gr-powder" cx="136" cy="49" r="1.2"/><circle class="gr-powder" cx="43" cy="50" r="1.2"/><circle class="gr-powder" cx="80" cy="51" r="1.2"/><circle class="gr-powder" cx="117" cy="52" r="1.2"/><circle class="gr-powder" cx="24" cy="49" r="1.2"/><circle class="gr-powder" cx="61" cy="50" r="1.2"/></svg><p class="gr-w">zinc powder, the final polish</p></div>
-</div></div>
-</div>
-<ul class="ct-notes">
-<li><span class="s" data-src="f011cc7e">The piece is hand polished with a traditional polishing powder on a soft, moist muslin cloth, and the final polishing is done with zinc powder.</span></li>
-<li><span class="s" data-src="0920e673">The GI application also names varnish, araldite and wax polish as used for finishing Agra’s stone inlay work.</span></li>
+<div class="fig-body"><svg viewBox="0 0 328 334" data-fit role="img" aria-labelledby="fig-cut-grits-st fig-cut-grits-sd"><title id="fig-cut-grits-st">One join of cornelian and marble in section, at five moments of the finish</title><desc id="fig-cut-grits-sd">Five sections across the same join, top to bottom. 1: the cornelian set on its glue line stands above the marble's face. 2: after a coarse grit the two are flush, the face cut by deep scratches. 3 and 4: after finer grits the scratches are shallower, then shallower still. 5: after the polishing powder and zinc the face is smooth, and a ray of light falling on it is reflected. The scratches are drawn not to scale.</desc>
+<text class="lab" x="8" y="28">1 · set: the stone stands proud</text><path class="gr-marble" d="M8 66 L8 40 L12.8 40 L17.7 40 L22.5 40 L27.4 40 L32.2 40 L37.1 40 L41.9 40 L46.8 40 L51.6 40 L56.5 40 L61.3 40 L66.2 40 L71 40 L75.9 40 L80.7 40 L85.6 40 L90.4 40 L95.3 40 L100.1 40 L105 40 L109.8 40 L114.7 40 L119.5 40 L124.4 40 L129.2 40 L134.1 40 L138.9 40 L143.8 40 L148.6 40 L153.5 40 L158.3 40 L163.2 40 L168 40 L168 56 L300 56 L300 40 L304 40 L308 40 L312 40 L316 40 L320 40 L320 66 Z"/><path class="gr-glue" d="M168 40 L170.5 40 L170.5 53.5 L297.5 53.5 L297.5 40 L300 40 L300 56 L168 56 Z"/><path class="gr-stone" d="M170.5 53.5 L170.5 34 L297.5 34 L297.5 53.5 Z"/><text class="lab" x="8" y="92">2 · a coarse grit</text><path class="gr-marble" d="M8 130 L8 104 L13.9 108.9 L19.9 104.1 L25.8 108.8 L31.7 104.2 L37.6 108.7 L43.6 104.4 L49.5 108.6 L55.4 104.5 L61.3 108.4 L67.3 104.6 L73.2 108.3 L79.1 104.7 L85 108.2 L91 104.9 L96.9 108.1 L102.8 105 L108.7 108 L114.7 105.1 L120.6 107.8 L126.5 105.2 L132.4 107.7 L138.4 105.4 L144.3 107.6 L150.2 105.5 L156.1 107.5 L162.1 105.6 L168 107.3 L168 120 L300 120 L300 107.3 L305 106.5 L310 105.7 L315 108.2 L320 104 L320 130 Z"/><path class="gr-glue" d="M168 107.3 L170.5 107.3 L170.5 117.5 L297.5 117.5 L297.5 104 L300 104 L300 120 L168 120 Z"/><path class="gr-stone" d="M170.5 117.5 L170.5 108.6 L176.3 104.2 L182 109 L187.8 104.2 L193.6 108.7 L199.4 104.5 L205.1 108.3 L210.9 104.9 L216.7 107.9 L222.5 105.3 L228.2 107.5 L234 105.7 L239.8 107.1 L245.5 106 L251.3 106.8 L257.1 106.4 L262.9 106.4 L268.6 106.8 L274.4 106 L280.2 107.2 L286 105.6 L291.7 107.6 L297.5 105.2 L297.5 117.5 Z"/><text class="lab" x="8" y="156">3 · a finer grit</text><path class="gr-marble" d="M8 194 L8 168 L11.5 170.4 L15 168 L18.4 170.4 L21.9 168.1 L25.4 170.3 L28.9 168.1 L32.3 170.3 L35.8 168.1 L39.3 170.3 L42.8 168.1 L46.3 170.2 L49.7 168.2 L53.2 170.2 L56.7 168.2 L60.2 170.2 L63.7 168.2 L67.1 170.1 L70.6 168.3 L74.1 170.1 L77.6 168.3 L81 170.1 L84.5 168.3 L88 170.1 L91.5 168.4 L95 170 L98.4 168.4 L101.9 170 L105.4 168.4 L108.9 170 L112.3 168.4 L115.8 169.9 L119.3 168.5 L122.8 169.9 L126.3 168.5 L129.7 169.9 L133.2 168.5 L136.7 169.8 L140.2 168.6 L143.7 169.8 L147.1 168.6 L150.6 169.8 L154.1 168.6 L157.6 169.8 L161 168.7 L164.5 169.7 L168 168.7 L168 184 L300 184 L300 169.4 L303.3 168.9 L306.7 169.6 L310 168.7 L313.3 169.8 L316.7 168.5 L320 170.1 L320 194 Z"/><path class="gr-glue" d="M168 168.7 L170.5 168.7 L170.5 181.5 L297.5 181.5 L297.5 168 L300 168 L300 184 L168 184 Z"/><path class="gr-stone" d="M170.5 181.5 L170.5 169 L173.9 169.4 L177.4 168.9 L180.8 169.5 L184.2 168.8 L187.7 169.6 L191.1 168.8 L194.5 169.7 L198 168.7 L201.4 169.8 L204.8 168.6 L208.3 169.9 L211.7 168.5 L215.1 170 L218.6 168.4 L222 170.1 L225.4 168.3 L228.9 170.2 L232.3 168.2 L235.7 170.3 L239.1 168.1 L242.6 170.3 L246 168 L249.4 170.4 L252.9 168.1 L256.3 170.3 L259.7 168.2 L263.2 170.2 L266.6 168.3 L270 170.1 L273.5 168.4 L276.9 170 L280.3 168.5 L283.8 169.9 L287.2 168.5 L290.6 169.8 L294.1 168.6 L297.5 169.7 L297.5 181.5 Z"/><text class="lab" x="8" y="220">4 · the finest grit</text><path class="gr-marble" d="M8 258 L8 232 L10 232.9 L12 232 L13.9 232.9 L15.9 232 L17.9 232.8 L19.9 232.1 L21.8 232.8 L23.8 232.1 L25.8 232.8 L27.8 232.1 L29.7 232.8 L31.7 232.1 L33.7 232.8 L35.7 232.2 L37.6 232.7 L39.6 232.2 L41.6 232.7 L43.6 232.2 L45.5 232.7 L47.5 232.2 L49.5 232.7 L51.5 232.2 L53.4 232.6 L55.4 232.3 L57.4 232.6 L59.4 232.3 L61.3 232.6 L63.3 232.3 L65.3 232.6 L67.3 232.3 L69.2 232.6 L71.2 232.4 L73.2 232.5 L75.2 232.4 L77.1 232.5 L79.1 232.4 L81.1 232.5 L83.1 232.4 L85 232.5 L87 232.4 L89 232.4 L91 232.5 L92.9 232.4 L94.9 232.5 L96.9 232.4 L98.9 232.5 L100.8 232.4 L102.8 232.5 L104.8 232.4 L106.8 232.6 L108.7 232.3 L110.7 232.6 L112.7 232.3 L114.7 232.6 L116.6 232.3 L118.6 232.6 L120.6 232.3 L122.6 232.6 L124.5 232.2 L126.5 232.7 L128.5 232.2 L130.5 232.7 L132.4 232.2 L134.4 232.7 L136.4 232.2 L138.4 232.7 L140.3 232.2 L142.3 232.8 L144.3 232.1 L146.3 232.8 L148.2 232.1 L150.2 232.8 L152.2 232.1 L154.2 232.8 L156.1 232.1 L158.1 232.8 L160.1 232 L162.1 232.9 L164 232 L166 232.9 L168 232 L168 248 L300 248 L300 232 L301.8 232.8 L303.6 232.2 L305.5 232.7 L307.3 232.3 L309.1 232.5 L310.9 232.5 L312.7 232.3 L314.5 232.7 L316.4 232.2 L318.2 232.8 L320 232 L320 258 Z"/><path class="gr-glue" d="M168 232 L170.5 232 L170.5 245.5 L297.5 245.5 L297.5 232 L300 232 L300 248 L168 248 Z"/><path class="gr-stone" d="M170.5 245.5 L170.5 232.7 L172.5 232.2 L174.5 232.7 L176.5 232.2 L178.4 232.7 L180.4 232.2 L182.4 232.7 L184.4 232.2 L186.4 232.7 L188.4 232.2 L190.3 232.7 L192.3 232.1 L194.3 232.8 L196.3 232.1 L198.3 232.8 L200.3 232.1 L202.2 232.8 L204.2 232.1 L206.2 232.8 L208.2 232.1 L210.2 232.8 L212.2 232.1 L214.2 232.8 L216.1 232.1 L218.1 232.8 L220.1 232 L222.1 232.9 L224.1 232 L226.1 232.9 L228 232 L230 232.9 L232 232 L234 232.9 L236 232 L238 232.9 L240 232 L241.9 232.9 L243.9 232 L245.9 232.9 L247.9 232 L249.9 232.8 L251.9 232.1 L253.8 232.8 L255.8 232.1 L257.8 232.8 L259.8 232.1 L261.8 232.8 L263.8 232.1 L265.8 232.8 L267.7 232.1 L269.7 232.8 L271.7 232.1 L273.7 232.8 L275.7 232.1 L277.7 232.7 L279.6 232.2 L281.6 232.7 L283.6 232.2 L285.6 232.7 L287.6 232.2 L289.6 232.7 L291.5 232.2 L293.5 232.7 L295.5 232.2 L297.5 232.7 L297.5 245.5 Z"/><text class="lab" x="8" y="288">5 · powder, then zinc: light reflects</text><path class="gr-marble" d="M8 326 L8 300 L12.8 300 L17.7 300 L22.5 300 L27.4 300 L32.2 300 L37.1 300 L41.9 300 L46.8 300 L51.6 300 L56.5 300 L61.3 300 L66.2 300 L71 300 L75.9 300 L80.7 300 L85.6 300 L90.4 300 L95.3 300 L100.1 300 L105 300 L109.8 300 L114.7 300 L119.5 300 L124.4 300 L129.2 300 L134.1 300 L138.9 300 L143.8 300 L148.6 300 L153.5 300 L158.3 300 L163.2 300 L168 300 L168 316 L300 316 L300 300 L304 300 L308 300 L312 300 L316 300 L320 300 L320 326 Z"/><path class="gr-glue" d="M168 300 L170.5 300 L170.5 313.5 L297.5 313.5 L297.5 300 L300 300 L300 316 L168 316 Z"/><path class="gr-stone" d="M170.5 313.5 L170.5 300 L175.4 300 L180.3 300 L185.2 300 L190 300 L194.9 300 L199.8 300 L204.7 300 L209.6 300 L214.5 300 L219.3 300 L224.2 300 L229.1 300 L234 300 L238.9 300 L243.8 300 L248.7 300 L253.5 300 L258.4 300 L263.3 300 L268.2 300 L273.1 300 L278 300 L282.8 300 L287.7 300 L292.6 300 L297.5 300 L297.5 313.5 Z"/><path class="gr-ray" d="M254 270 L284 300 L314 270 M307 270 L314 270 L312 277"/>
+</svg>
+<ul class="ct-key" aria-label="Key">
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="gr-marble" x="1" y="2" width="16" height="10"/></svg>Makrana marble</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="gr-stone" x="1" y="2" width="16" height="10"/></svg>cornelian</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><rect class="gr-glue" x="1" y="5" width="16" height="4"/></svg>glue line</li>
+<li><svg viewBox="0 0 18 14" aria-hidden="true" focusable="false"><path class="gr-ray" d="M1 3 L9 11 L17 3"/></svg>light, reflected</li>
 </ul>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 4 steps</summary><div class="fig-scroll" role="region" aria-label="The steps, as a table" tabindex="0"><table><caption>The finish, in the GI’s two passages</caption><thead><tr><th scope="col">Passage</th><th scope="col">Material on the face</th></tr></thead><tbody>
-<tr><td>p. 10</td><td>graded grits of hard stone</td></tr>
-<tr><td>p. 10</td><td>pigments and wax, rubbed continuously</td></tr>
-<tr><td>p. 12</td><td>a traditional polishing powder on soft, moist muslin</td></tr>
-<tr><td>p. 12</td><td>zinc powder, the final polish</td></tr>
+<details class="fig-table"><summary>All 5 sections</summary><div class="fig-scroll" role="region" aria-label="The sections, as a table" tabindex="0"><table><caption>The face at each step, as drawn</caption><thead><tr><th scope="col">Step</th><th scope="col">On the face, in the GI’s words</th><th scope="col">The section shows</th></tr></thead><tbody>
+<tr><td>1</td><td>stones inlaid with glue and left to dry</td><td>the cornelian above the marble</td></tr>
+<tr><td>2</td><td>graded grits of hard stone, the first</td><td>flush, deep scratches</td></tr>
+<tr><td>3</td><td>graded grits of hard stone, finer</td><td>shallower scratches</td></tr>
+<tr><td>4</td><td>graded grits of hard stone, the finest</td><td>shallower still</td></tr>
+<tr><td>5</td><td>a traditional polishing powder on moist muslin; zinc powder last</td><td>smooth, reflecting light</td></tr>
 </tbody></table></div></details>
 </div>
 </figure></div>
 
 <div class="spread"><div class="wide ct-pair">
-<figure class="kv-fig" id="fig-cut-glue" data-script="/monographs/agra-marble-inlay/figures/fig-cut-glue.js" data-facts="786eb00e aba7d260 fbe2f6dc 91be4bf2 92f7dde2 e55bbe38 db7e1aaa" aria-labelledby="fig-cut-glue-t">
+<figure class="kv-fig" id="fig-cut-glue" data-script="/monographs/agra-marble-inlay/figures/fig-cut-glue.js" data-facts="786eb00e aba7d260 fbe2f6dc" aria-labelledby="fig-cut-glue-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-cut-glue-t">What holds the stone: four accounts of one glue line</h3>
-<p class="chart-dek"><span class="s" data-src="786eb00e">The GI application says the stones are inlaid into the grooves with glue, by traditional methods using charcoal or modern ones using araldite.</span></p>
+<p class="chart-dek"><span class="s" data-src="aba7d260">A design magazine reports that the glue still in use is a paste made from sugar cane, beeswax, honey, lemon juice, marble dust and lentils.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 160" data-fit role="img" aria-labelledby="fig-cut-glue-st fig-cut-glue-sd"><title id="fig-cut-glue-st">One stone in its groove in the marble, in section, with the glue line round it</title><desc id="fig-cut-glue-sd">A block of marble cut with a groove; a stone sits in the groove, and a dark glue line fills the gap below and beside it. The glue’s makings are given in the four accounts listed beside the drawing. Not to scale.</desc>
-<text class="lab k" x="8" y="16">ONE STONE IN ITS GROOVE, IN SECTION</text><path class="gl-marble" d="M8 60 L120 60 L120 112 L208 112 L208 60 L320 60 L320 150 L8 150 Z"/><path class="gl-line" data-gl-line d="M120 60 L120 112 L208 112 L208 60 L200 60 L200 104 L128 104 L128 60 Z"/><rect class="gl-stone" x="128" y="56" width="72" height="48" rx="1"/><text class="lab" x="40" y="104" text-anchor="middle">marble</text><text class="lab" x="164" y="86" text-anchor="middle" data-gl-stone>stone</text><line class="gl-lead" x1="206" y1="108" x2="236" y2="128"/><text class="lab strong" x="240" y="132">glue line</text>
+<div class="fig-body"><svg viewBox="0 0 328 176" data-fit role="img" aria-labelledby="fig-cut-glue-st fig-cut-glue-sd"><title id="fig-cut-glue-st">One stone in its groove in the marble, in section, with the glue line round it</title><desc id="fig-cut-glue-sd">A block of marble cut with a groove; a stone sits in the groove, and a thick dark glue line fills the gap below and beside it. Labels on leaders name the marble, the stone and the glue line. The glue's makings are given in the four accounts listed beside the drawing. Not to scale.</desc>
+<text class="lab k" x="8" y="16">ONE STONE IN ITS GROOVE, IN SECTION</text><path class="gl-marble" d="M8 72 L116 72 L116 132 L212 132 L212 72 L320 72 L320 166 L8 166 Z"/><path class="gl-line" data-gl-line d="M116 72 L116 132 L212 132 L212 72 L202 72 L202 122 L126 122 L126 72 Z"/><rect class="gl-stone" x="126" y="68" width="76" height="54" rx="1"/>
+<text class="lab" x="8" y="48">marble</text><line class="gl-lead" x1="30" y1="54" x2="44" y2="90"/>
+<text class="lab" x="164" y="48" text-anchor="middle">stone</text><line class="gl-lead" x1="164" y1="54" x2="164" y2="82"/>
+<text class="lab strong" x="320" y="48" text-anchor="end">glue line</text><line class="gl-lead" x1="290" y1="54" x2="208" y2="118"/>
 </svg>
 <div class="gl-cards" role="toolbar" aria-label="Accounts of the glue" data-gl-tools>
 <button type="button" aria-pressed="true" tabindex="0" data-gl="0"><b>GI application</b>charcoal, by tradition, or araldite</button>
@@ -281,11 +382,6 @@
 <button type="button" aria-pressed="false" tabindex="-1" data-gl="3"><b>Gems &amp; Gemology</b>“organic glue”</button>
 </div>
 <p class="gl-now" data-gl-now>Shown: the GI application’s account.</p>
-<ul class="ct-notes">
-<li><span class="ct-who">Core77, a design magazine</span><span class="s" data-src="aba7d260">Core77 reports that the glue still in use is a paste made from sugar cane, beeswax, honey, lemon juice, marble dust and lentils.</span> What an acid does to marble’s calcite: <a class="kv-figref inline" href="#fig-acid-drop" data-fig-ref></a>.</li>
-<li><span class="ct-who">What beeswax and resins do in a glue</span><span class="s" data-src="91be4bf2">Beeswax acts as a plasticiser in resin adhesives, and may have been used with resin as an adhesive approximately 40,000 years ago.</span> <span class="s" data-src="92f7dde2">Pine rosin, also known as colophony, is obtained by removing the volatile turpentine portions from pine resin.</span> <span class="s" data-src="d185e6fa">Rosin, or colophony, is a solid and brittle mixture of non-volatile conifer tree resin components, ranging in colour from almost colourless through yellow and brown to black.</span> <span class="s" data-src="2c9f6b80">Resin acids, with the general formula C<sub>19</sub>H<sub>29</sub>COOH, make up to 95 % by weight of rosin, while neutral compounds are present at a few percent.</span> <span class="s" data-src="c5befbdc">In flexural and tensile tests, beeswax was ductile while candelilla and paraffin waxes were brittle.</span> <span class="s" data-src="e55bbe38">In lap shear and impact tests of rosin, or colophony, adhesives with beeswax and ochre, compound rosin adhesives performed better than single-component rosin adhesives.</span></li>
-<li><span class="ct-who">Lac, a resin for setting stones</span><span class="s" data-src="db7e1aaa">The superb adhesive quality of lac resin made it useful for setting jewels and sword hilts and for repairing broken pottery.</span></li>
-</ul>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
@@ -314,10 +410,8 @@
 <ul class="ct-notes">
 <li><span class="s" data-src="18951428">In differential scanning calorimetry, beeswax began to melt at 45.5 °C and its melting peaked at 70 °C; other authors recorded lower peaks near 63 °C.</span></li>
 <li><span class="s" data-src="b4573825">Adding beeswax or fat may let a resin adhesive be softened at a lower temperature, making it easy to remove a dull or broken stone insert.</span></li>
-<li><span class="s" data-src="812c7116">Shellac comes from the hardened secretion of lac insects feeding on resin-bearing trees; in India <i class="bot">Kerria lacca</i> is cultured on kusum (<i class="bot">Schleichera oleosa</i>), palas (<i class="bot">Butea monosperma</i>) and <i class="bot">Ziziphus mauritiana</i>.</span> <span class="s" data-src="b34da8e7">Around 50,000 lac insects are required to produce one kilogram of lac resin.</span></li>
-<li><span class="s" data-src="0c900890">Polyester resins, traditionally used by stonemasons for repairs, became common in restoration after the marble industry adopted them after World War II.</span> <span class="s" data-src="bede7eba">Epoxy fills that incorporate microcrystalline wax with fumed silica as a filler can effectively emulate large-crystal translucent marbles.</span> <span class="s" data-src="bfe9862f">In homemade epoxy fills for stone, resin or hardener can migrate out of the fill into the surrounding stone during curing, and a barrier coat has not always prevented staining.</span></li>
 </ul>
-<p class="ct-data">Agra district’s hottest month: CHELSA V2.1 climatologies, 1981 to 2010 (Karger and others, 2021), CC0 1.0, through KalaVigyan’s district record. Its twelve monthly means are drawn round a calcite grain in <a class="kv-figref inline" href="#fig-year-grain" data-fig-ref></a>.</p>
+<p class="ct-data">Agra district’s hottest month: CHELSA V2.1 climatologies, 1981 to 2010 (Karger and others, 2021), CC0 1.0, through KalaVigyan’s district record.</p>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
@@ -332,27 +426,29 @@
 </figure>
 </div></div>
 
-<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-henna" data-facts="b995ddea 280fa6dc 22d69abc" aria-labelledby="fig-cut-henna-t">
+<div class="spread"><figure class="kv-fig wide ct-split" id="fig-cut-henna" data-facts="b995ddea 22d69abc" aria-labelledby="fig-cut-henna-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cut-henna-t">Henna’s lawsone, 2-hydroxy-1,4-naphthoquinone, is at most 1.5 per cent of the leaf</h3>
+<h3 class="chart-title" id="fig-cut-henna-t">The orange that guides the chisel: henna on the marble, the flower scratched through it, the grooves cut to it; its dye is lawsone, from <i class="bot">Lawsonia inermis</i></h3>
 <p class="chart-dek"><span class="s" data-src="b995ddea">Lawsone, chemically 2-hydroxy-1,4-naphthoquinone, is obtained mainly from <i class="bot">Lawsonia inermis</i>, henna, a plant ubiquitous to North Africa, the Middle East and South Asia.</span></p>
 </figcaption>
-<div class="fig-body"><svg viewBox="0 0 328 248" data-fit role="img" aria-labelledby="fig-cut-henna-st fig-cut-henna-sd"><title id="fig-cut-henna-st">Henna on marble, the lawsone molecule, and lawsone’s share of a henna leaf</title><desc id="fig-cut-henna-sd">Left: a marble chip covered with a layer of henna, a star point’s outline scratched through it to the white stone. Right: lawsone, two fused six-membered rings, one carrying two oxygen atoms double-bonded opposite each other and a hydroxyl group beside one of them. Below: a strip standing for a henna leaf, the lawsone in it drawn as a sliver of 0.5 to 1.5 per cent at its start.</desc>
-<text class="lab k" x="8" y="16">ON THE MARBLE</text><rect class="hn-marble" x="8" y="28" width="140" height="112" rx="2"/><rect class="hn-henna" x="20" y="40" width="116" height="88" rx="1"/><path class="hn-scratch" d="M78 52 L110 112 L46 112 Z"/><text class="lab" x="78" y="160" text-anchor="middle">henna, outline</text><text class="lab" x="78" y="176" text-anchor="middle">scratched through</text><text class="lab k" x="180" y="16">LAWSONE</text>
-<g transform="translate(150 20)"><line class="mol-b" x1="70" y1="60" x2="87.32" y2="70"/><line class="mol-b" x1="87.32" y1="70" x2="87.32" y2="90"/><line class="mol-b" x1="87.32" y1="90" x2="70" y2="100"/><line class="mol-b" x1="70" y1="100" x2="52.68" y2="90"/><line class="mol-b" x1="52.68" y1="90" x2="52.68" y2="70"/><line class="mol-b" x1="52.68" y1="70" x2="70" y2="60"/><line class="mol-b" x1="104.64" y1="60" x2="121.96" y2="70"/><line class="mol-b" x1="121.96" y1="70" x2="121.96" y2="90"/><line class="mol-b" x1="121.96" y1="90" x2="104.64" y2="100"/><line class="mol-b" x1="104.64" y1="100" x2="87.32" y2="90"/><line class="mol-b" x1="68.34" y1="64.96" x2="57.81" y2="71.04"/><line class="mol-b" x1="68.34" y1="95.04" x2="57.81" y2="88.96"/><line class="mol-b" x1="83.86" y1="73.92" x2="83.86" y2="86.08"/><line class="mol-b" x1="118.5" y1="73.92" x2="118.5" y2="86.08"/><line class="mol-b" x1="102.04" y1="60" x2="102.04" y2="49"/><line class="mol-b" x1="107.24" y1="60" x2="107.24" y2="49"/><line class="mol-b" x1="102.04" y1="100" x2="102.04" y2="111"/><line class="mol-b" x1="107.24" y1="100" x2="107.24" y2="111"/><line class="mol-b" x1="121.96" y1="70" x2="131.96" y2="64.5"/><text class="lab mol-o" x="104.64" y="40" text-anchor="middle">O</text><text class="lab mol-o" x="104.64" y="128" text-anchor="middle">O</text><text class="lab mol-o" x="137.96" y="65">OH</text></g>
-<text class="lab" x="252" y="170" text-anchor="middle">2-hydroxy-1,4-</text>
-<text class="lab" x="252" y="186" text-anchor="middle">naphthoquinone</text>
-<rect class="hn-leaf" x="8" y="210" width="312" height="16" rx="2"/>
-<rect class="hn-law" x="9.56" y="210" width="3.12" height="16"/>
-<line class="hn-lead" x1="11" y1="230" x2="24" y2="240"/>
-<text class="lab" x="28" y="244">lawsone, 0.5 to 1.5 per cent of the leaf</text>
-<text class="lab" x="316" y="204" text-anchor="end">a henna leaf, whole</text>
+<div class="fig-body"><svg viewBox="0 0 328 280" data-fit role="img" aria-labelledby="fig-cut-henna-st fig-cut-henna-sd"><title id="fig-cut-henna-st">Henna on marble in three steps on the page’s flower, and the lawsone molecule</title><desc id="fig-cut-henna-sd">Three marble chips side by side. First: the chip covered with an orange layer of henna. Second: the flower's ten pieces scratched through the henna, their outlines showing the white marble. Third: the flower's grooves cut into the marble along the scratched outlines, the henna still round them. Below: lawsone, two fused six-membered rings, one carrying two oxygen atoms double-bonded opposite each other and a hydroxyl group beside one of them.</desc>
+<rect class="hn-marble" x="8" y="22" width="96" height="84" rx="2"/><rect class="hn-henna" x="14" y="28" width="84" height="72" rx="1"/><rect class="hn-marble" x="116" y="22" width="96" height="84" rx="2"/><rect class="hn-henna" x="122" y="28" width="84" height="72" rx="1"/><g transform="translate(164 64) scale(0.52) translate(-166 -106.5)"><path class="hn-scratch" d="M120.4 112.4C120.4 112.4 108.8 119.4 103.3 119C97.8 118.7 91 114.2 87.4 110.2C83.9 106.2 82.2 99.9 82.2 94.8C82.2 89.6 84.4 83.8 87.4 79.3C90.5 74.9 96 69.8 100.6 68.3C105.3 66.9 111.4 68.3 115.2 70.5C118.9 72.7 123.1 81.5 123.1 81.5L125.7 94.8L120.4 112.4Z"/><path class="hn-scratch" d="M125.7 94.8L123.1 81.5C123.1 81.5 120.7 69.1 121.8 63.9C122.9 58.8 126.4 53.6 129.7 50.7C133 47.7 138 45.5 141.6 46.3C145.1 47 150.8 55.1 150.8 55.1L153.4 77.1L142.9 92.6L125.7 94.8Z"/><path class="hn-scratch" d="M142.9 92.6L153.4 77.1L150.8 55.1C150.8 55.1 156.3 44.4 160 41.9C163.8 39.3 169.5 38.6 173.2 39.7C177 40.8 182.5 48.5 182.5 48.5L178.5 74.9L163.3 97L142.9 92.6Z"/><path class="hn-scratch" d="M163.3 97L178.5 74.9L182.5 48.5C182.5 48.5 189.1 42.6 193 41.9C197 41.1 202.9 41.5 206.2 44.1C209.5 46.6 212.8 57.3 212.8 57.3L203.6 81.5L187.8 94.8L163.3 97Z"/><path class="hn-scratch" d="M187.8 94.8L203.6 81.5L212.8 57.3C212.8 57.3 222.5 57.3 227.4 59.5C232.2 61.7 238.1 65.7 241.9 70.5C245.6 75.3 249.4 82.3 249.8 88.2C250.2 94 246.9 102.1 244.5 105.8C242.1 109.5 235.3 110.2 235.3 110.2L214.2 99.2L187.8 94.8Z"/><path class="hn-scratch" d="M125.7 94.8L142.9 92.6L163.3 97L164 125.6C164 125.6 160.5 131.1 156.1 132.2C151.7 133.4 143.5 135.6 137.6 132.2C131.7 128.9 120.4 112.4 120.4 112.4L125.7 94.8Z"/><path class="hn-scratch" d="M163.3 97L187.8 94.8L214.2 99.2L235.3 110.2C235.3 110.2 236.6 122.7 232.6 127.8C228.7 133 219 138.5 211.5 141.1C204 143.6 194.4 144 187.8 143.3C181.2 142.5 175.9 139.6 171.9 136.7C168 133.7 164 125.6 164 125.6L163.3 97Z"/><path class="hn-scratch" d="M164 125.6C164 125.6 157.2 136.3 153.4 138.9C149.7 141.4 143.8 138.1 141.6 141.1C139.4 144 139.1 151.7 140.2 156.5C141.3 161.3 144.9 167.5 148.2 169.7C151.5 171.9 160 169.7 160 169.7L162 145.5L164 125.6Z"/><path class="hn-scratch" d="M164 125.6L164.8 145.5L166 165.3C166 165.3 173.1 165.7 175.9 163.1C178.6 160.5 181.6 154.3 182.5 149.9C183.4 145.5 183.1 139.2 181.2 136.7C179.2 134.1 173.5 136.3 170.6 134.5C167.7 132.6 164 125.6 164 125.6Z"/><path class="hn-scratch" d="M164 125.6L164.8 145.5L166 165.3L166 174.1L160 174.1L160 169.7L162 145.5L164 125.6Z"/></g><rect class="hn-marble" x="224" y="22" width="96" height="84" rx="2"/><rect class="hn-henna" x="230" y="28" width="84" height="72" rx="1"/><g transform="translate(272 64) scale(0.52) translate(-166 -106.5)"><path class="hn-groove" d="M120.4 112.4C120.4 112.4 108.8 119.4 103.3 119C97.8 118.7 91 114.2 87.4 110.2C83.9 106.2 82.2 99.9 82.2 94.8C82.2 89.6 84.4 83.8 87.4 79.3C90.5 74.9 96 69.8 100.6 68.3C105.3 66.9 111.4 68.3 115.2 70.5C118.9 72.7 123.1 81.5 123.1 81.5L125.7 94.8L120.4 112.4Z"/><path class="hn-groove" d="M125.7 94.8L123.1 81.5C123.1 81.5 120.7 69.1 121.8 63.9C122.9 58.8 126.4 53.6 129.7 50.7C133 47.7 138 45.5 141.6 46.3C145.1 47 150.8 55.1 150.8 55.1L153.4 77.1L142.9 92.6L125.7 94.8Z"/><path class="hn-groove" d="M142.9 92.6L153.4 77.1L150.8 55.1C150.8 55.1 156.3 44.4 160 41.9C163.8 39.3 169.5 38.6 173.2 39.7C177 40.8 182.5 48.5 182.5 48.5L178.5 74.9L163.3 97L142.9 92.6Z"/><path class="hn-groove" d="M163.3 97L178.5 74.9L182.5 48.5C182.5 48.5 189.1 42.6 193 41.9C197 41.1 202.9 41.5 206.2 44.1C209.5 46.6 212.8 57.3 212.8 57.3L203.6 81.5L187.8 94.8L163.3 97Z"/><path class="hn-groove" d="M187.8 94.8L203.6 81.5L212.8 57.3C212.8 57.3 222.5 57.3 227.4 59.5C232.2 61.7 238.1 65.7 241.9 70.5C245.6 75.3 249.4 82.3 249.8 88.2C250.2 94 246.9 102.1 244.5 105.8C242.1 109.5 235.3 110.2 235.3 110.2L214.2 99.2L187.8 94.8Z"/><path class="hn-groove" d="M125.7 94.8L142.9 92.6L163.3 97L164 125.6C164 125.6 160.5 131.1 156.1 132.2C151.7 133.4 143.5 135.6 137.6 132.2C131.7 128.9 120.4 112.4 120.4 112.4L125.7 94.8Z"/><path class="hn-groove" d="M163.3 97L187.8 94.8L214.2 99.2L235.3 110.2C235.3 110.2 236.6 122.7 232.6 127.8C228.7 133 219 138.5 211.5 141.1C204 143.6 194.4 144 187.8 143.3C181.2 142.5 175.9 139.6 171.9 136.7C168 133.7 164 125.6 164 125.6L163.3 97Z"/><path class="hn-groove" d="M164 125.6C164 125.6 157.2 136.3 153.4 138.9C149.7 141.4 143.8 138.1 141.6 141.1C139.4 144 139.1 151.7 140.2 156.5C141.3 161.3 144.9 167.5 148.2 169.7C151.5 171.9 160 169.7 160 169.7L162 145.5L164 125.6Z"/><path class="hn-groove" d="M164 125.6L164.8 145.5L166 165.3C166 165.3 173.1 165.7 175.9 163.1C178.6 160.5 181.6 154.3 182.5 149.9C183.4 145.5 183.1 139.2 181.2 136.7C179.2 134.1 173.5 136.3 170.6 134.5C167.7 132.6 164 125.6 164 125.6Z"/><path class="hn-groove" d="M164 125.6L164.8 145.5L166 165.3L166 174.1L160 174.1L160 169.7L162 145.5L164 125.6Z"/></g>
+<text class="lab" x="56" y="124" text-anchor="middle">henna laid on</text>
+<text class="lab" x="164" y="124" text-anchor="middle">scratched</text>
+<text class="lab" x="272" y="124" text-anchor="middle">grooves cut</text>
+<text class="lab k" x="8" y="158">LAWSONE</text>
+<g transform="translate(40 136)"><line class="mol-b" x1="70" y1="60" x2="87.32" y2="70"/><line class="mol-b" x1="87.32" y1="70" x2="87.32" y2="90"/><line class="mol-b" x1="87.32" y1="90" x2="70" y2="100"/><line class="mol-b" x1="70" y1="100" x2="52.68" y2="90"/><line class="mol-b" x1="52.68" y1="90" x2="52.68" y2="70"/><line class="mol-b" x1="52.68" y1="70" x2="70" y2="60"/><line class="mol-b" x1="104.64" y1="60" x2="121.96" y2="70"/><line class="mol-b" x1="121.96" y1="70" x2="121.96" y2="90"/><line class="mol-b" x1="121.96" y1="90" x2="104.64" y2="100"/><line class="mol-b" x1="104.64" y1="100" x2="87.32" y2="90"/><line class="mol-b" x1="68.34" y1="64.96" x2="57.81" y2="71.04"/><line class="mol-b" x1="68.34" y1="95.04" x2="57.81" y2="88.96"/><line class="mol-b" x1="83.86" y1="73.92" x2="83.86" y2="86.08"/><line class="mol-b" x1="118.5" y1="73.92" x2="118.5" y2="86.08"/><line class="mol-b" x1="102.04" y1="60" x2="102.04" y2="49"/><line class="mol-b" x1="107.24" y1="60" x2="107.24" y2="49"/><line class="mol-b" x1="102.04" y1="100" x2="102.04" y2="111"/><line class="mol-b" x1="107.24" y1="100" x2="107.24" y2="111"/><line class="mol-b" x1="121.96" y1="70" x2="131.96" y2="64.5"/><text class="lab mol-o" x="104.64" y="40" text-anchor="middle">O</text><text class="lab mol-o" x="104.64" y="128" text-anchor="middle">O</text><text class="lab mol-o" x="137.96" y="65">OH</text></g>
+<text class="lab" x="216" y="214">2-hydroxy-1,4-</text>
+<text class="lab" x="216" y="230">naphthoquinone</text>
 </svg></div>
 <div class="ct-side">
+<figure class="plate" id="pic-ct-lawsonia">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/lawsonia-inermis-botanical-painting-500.jpg" srcset="/monographs/agra-marble-inlay/img/lawsonia-inermis-botanical-painting-500.jpg 500w, /monographs/agra-marble-inlay/img/lawsonia-inermis-botanical-painting-960.jpg 960w" sizes="(min-width: 1200px) 400px, 100vw" width="960" height="1396" alt="A botanical watercolour of a flowering henna branch: pairs of small green leaves along pink-brown stems, and sprays of tiny white flowers and green buds; it is labelled Lawsonia spinosa, equated with Lawsonia inermis." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Henna, <i class="bot">Lawsonia inermis</i>, in an Indian botanical painting of the early 1800s, labelled <i class="bot">Lawsonia spinosa</i>.</p><p class="credit" data-credit="lawsonia-inermis-botanical-painting"></p></figcaption>
+</figure>
 <ul class="ct-notes">
-<li><span class="s" data-src="280fa6dc">Lawsone was first isolated in the 1950s from the leaves of the henna plant, in which it is present at 0.5 to 1.5 per cent, made via the phenylpropanoid pathway.</span></li>
-<li><span class="s" data-src="56457be8">Henna, a brown-green powder, is traditionally used to colour hair and skin, and has also been used as a dye for textiles such as silk.</span> <span class="s" data-src="67842b55"><i class="bot">Lawsonia inermis</i> is known locally as Henna, Madurang, Mendi, Manghati, Goranti and Madayantika.</span></li>
+<li><span class="s" data-src="280fa6dc">Lawsone was first isolated in the 1950s from the leaves of the henna plant, in which it is present at 0.5 to 1.5 per cent, made via the phenylpropanoid pathway.</span> <span class="s" data-src="67842b55"><i class="bot">Lawsonia inermis</i> is known locally as Henna, Madurang, Mendi, Manghati, Goranti and Madayantika.</span></li>
 </ul>
 </div>
 <div class="fig-foot">
