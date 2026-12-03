@@ -17,6 +17,9 @@ on:
       - "etl/geo/geo_etl/**"
       - "etl/geo/load*.py"
       - "infra/terraform/**"
+      - ".claude/skills/**"
+      - "frontend/public/skills/**"
+      - "frontend/public/monographs/kit/**"
   push:
     branches: [main, "round[0-9]", "round[0-9][0-9]"]
     paths:
@@ -25,6 +28,9 @@ on:
       - "infra/deploy/**"
       - ".github/workflows/backend-checks.yml"
       - ".github/workflows/deploy-backend.yml"
+      - ".claude/skills/**"
+      - "frontend/public/skills/**"
+      - "frontend/public/monographs/kit/**"
   workflow_dispatch:
 
 permissions:
