@@ -1,6 +1,5 @@
-import Link from "next/link";
-
 import { TypographicPlate } from "@/components/editorial/TypographicPlate";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { AtlasPlate } from "@/lib/atlasCollection";
 import type { NativeName } from "@/lib/editorialText";
 import { cn } from "@/lib/utils";
@@ -33,7 +32,7 @@ function PlateStrip({ plate }: { plate: AtlasPlate }) {
 
 export function CollectionPlate({ plate, nativeName = null, lead = false, className }: { plate: AtlasPlate; nativeName?: NativeName | null; lead?: boolean; className?: string }) {
   return (
-    <Link href={plate.href} className={cn("group block min-w-0 rounded-plate", className)} data-testid="collection-plate" data-lead={lead || undefined}>
+    <SiteLink href={plate.href} className={cn("group block min-w-0 rounded-plate", className)} data-testid="collection-plate" data-lead={lead || undefined}>
       <TypographicPlate
         material={plate.material}
         englishName={plate.craft.displayName}
@@ -42,6 +41,6 @@ export function CollectionPlate({ plate, nativeName = null, lead = false, classN
         strip={<PlateStrip plate={plate} />}
         className={cn("h-full", lead ? "sm:min-h-72" : undefined)}
       />
-    </Link>
+    </SiteLink>
   );
 }

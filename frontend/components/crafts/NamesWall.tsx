@@ -1,5 +1,4 @@
-import Link from "next/link";
-
+import { SiteLink } from "@/components/ui/SiteLink";
 import { craftHref } from "@/lib/atlasCollection";
 import { namesByState, type NamedCraft } from "@/lib/atlasNames";
 import { shownNativeName } from "@/lib/editorialText";
@@ -9,12 +8,12 @@ function NameRow({ named }: { named: NamedCraft }) {
   if (!shown) return null;
   return (
     <li>
-      <Link href={craftHref(named)} className="group grid gap-0.5 border-b border-rule pt-2 pb-2.5" data-testid="names-wall-name">
+      <SiteLink href={craftHref(named)} className="group grid gap-0.5 border-b border-rule pt-2 pb-2.5" data-testid="names-wall-name">
         <span lang={shown.lang} data-script={shown.script} dir={shown.dir} className="font-reading text-h3 font-medium [overflow-wrap:normal] [word-break:keep-all]">
           {shown.text}
         </span>
         <span className="font-ui text-label font-normal text-ink-3 group-hover:text-indigo group-hover:underline group-hover:underline-offset-3">{named.englishName}</span>
-      </Link>
+      </SiteLink>
     </li>
   );
 }

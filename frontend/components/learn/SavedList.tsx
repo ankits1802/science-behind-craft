@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-
 import { EmptyState } from "@/components/EmptyState";
 import { RowFacts, type RowFact } from "@/components/learn/RowFacts";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Badge } from "@/components/ui/Badge";
 import { Button, buttonLook } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { languageName } from "@/lib/craftRecord";
 import { DISCIPLINE_LABEL } from "@/lib/explainerView";
 import { formatDate } from "@/lib/format";
@@ -33,9 +32,9 @@ function SavedRow({ item, busy, onRemove }: { item: SavedExplainer; busy: boolea
     <li className="grid min-w-0 gap-3 border-b border-rule py-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-6" data-testid="saved-explainer">
       <div className="grid min-w-0 gap-1.5">
         <h3 className="min-w-0 font-reading text-h3 [overflow-wrap:anywhere]">
-          <Link href={explainerHref(item.explainerId)} className="kv-link font-normal">
+          <SiteLink href={explainerHref(item.explainerId)} className="kv-link font-normal">
             {item.question}
-          </Link>
+          </SiteLink>
         </h3>
         <RowFacts facts={savedFacts(item)} />
         {hasNewerVersion(item) ? (
@@ -62,9 +61,9 @@ export function SavedList({ items, busy, onRemove }: { items: readonly SavedExpl
           title={SAVED_EMPTY_TITLE}
           body={SAVED_EMPTY_BODY}
           actions={
-            <Link href={ASK_PATH} {...buttonLook({ variant: "primary" })}>
+            <SiteLink href={ASK_PATH} {...buttonLook({ variant: "primary" })}>
               Ask a question
-            </Link>
+            </SiteLink>
           }
         />
       </div>

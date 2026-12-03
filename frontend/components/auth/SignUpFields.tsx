@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { Field, FieldBlock, TextInput } from "@/components/FormControls";
 import { Dropdown } from "@/components/ui/Dropdown";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { roleLabel } from "@/lib/permissions";
 import { REQUESTABLE_ROLES } from "@/lib/signUp";
 import type { UserRole } from "@/lib/types";
@@ -52,9 +52,9 @@ export function SignUpPromises({ role, adult, onAdult, agreed, onAgreed }: { rol
       </Pledge>
       <Pledge id="signup-agree" checked={agreed} onChange={onAgreed}>
         <label htmlFor="signup-agree">I agree to the</label>{" "}
-        <Link href="/privacy" target="_blank" rel="noopener noreferrer" className="kv-link">
+        <SiteLink href="/privacy" target="_blank" rel="noopener noreferrer" className="kv-link">
           privacy notice
-        </Link>
+        </SiteLink>
       </Pledge>
     </div>
   );

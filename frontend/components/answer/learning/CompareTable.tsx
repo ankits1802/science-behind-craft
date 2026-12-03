@@ -1,9 +1,8 @@
 "use client";
 
-import Link from "next/link";
-
 import { READING_PROSE } from "@/components/answer/place/figureMarks";
 import { CitedText } from "@/components/answer/ProseBlockView";
+import { SiteLink } from "@/components/ui/SiteLink";
 import type { CraftLink } from "@/lib/answerShapes";
 import { compareLayout, rowTitle, type CompareLayout } from "@/lib/compareView";
 import type { CompareBlock, CompareCell, CompareRow } from "@/lib/explainerLearning";
@@ -18,9 +17,9 @@ function HeadRow({ crafts, layout }: { crafts: readonly CraftLink[]; layout: Com
       </span>
       {crafts.map((craft) => (
         <span key={craft.slug} role="columnheader" className="min-w-0">
-          <Link href={craft.path} className="kv-link min-w-0 break-words font-ui text-h4">
+          <SiteLink href={craft.path} className="kv-link min-w-0 break-words font-ui text-h4">
             {craft.name}
-          </Link>
+          </SiteLink>
         </span>
       ))}
     </div>

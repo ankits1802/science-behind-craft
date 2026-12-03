@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useState } from "react";
 
 import { BrandLockup } from "@/components/BrandMark";
@@ -8,6 +7,7 @@ import { InstitutionFooter } from "@/components/landing/Footer";
 import { Markdown } from "@/components/Markdown";
 import { RetryPanel } from "@/components/RemotePanels";
 import { SkipLink } from "@/components/shell/ShellFrame";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { formatDate } from "@/lib/format";
 import { fetchPrivacyNotice, type PrivacyNotice } from "@/lib/signUp";
@@ -52,9 +52,9 @@ export default function PrivacyPage() {
     <div className="kv-shell">
       <SkipLink />
       <main id="main-content" tabIndex={-1} className="kv-shell-main kv-shell-wrap">
-        <Link href="/" className="mb-10 inline-flex rounded-control" aria-label="KalaVigyan home">
+        <SiteLink href="/" className="mb-10 inline-flex rounded-control" aria-label="KalaVigyan home">
           <BrandLockup />
-        </Link>
+        </SiteLink>
         <article className="mx-auto w-full max-w-[52rem]">
           {notice ? (
             <Notice notice={notice} />

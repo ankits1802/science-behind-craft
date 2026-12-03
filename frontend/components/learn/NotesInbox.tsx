@@ -1,12 +1,11 @@
 "use client";
 
-import Link from "next/link";
-
 import { EmptyState } from "@/components/EmptyState";
 import { RowFacts } from "@/components/learn/RowFacts";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/button";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { formatDate } from "@/lib/format";
 import type { Notification } from "@/lib/learningContract";
 import { explainerHref, newsText, notesCapText, NOTE_TITLE } from "@/lib/savedView";
@@ -27,9 +26,9 @@ function NoteCard({ note, actions }: { note: Notification; actions: NotesActions
         <span className="ms-auto font-ui text-label text-ink-3 tabular-nums">{formatDate(note.createdAt)}</span>
       </div>
       <p className="min-w-0 font-reading text-body-sm [overflow-wrap:anywhere]">
-        <Link href={explainerHref(payload.explainerId)} className="kv-link font-normal">
+        <SiteLink href={explainerHref(payload.explainerId)} className="kv-link font-normal">
           {payload.question}
-        </Link>
+        </SiteLink>
       </p>
       <p className="font-ui text-ui font-normal text-ink-1" data-testid="note-news">
         {newsText(payload.news)}

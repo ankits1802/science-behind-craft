@@ -1,10 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo } from "react";
 
 import { useAuth } from "@/components/AuthProvider";
 import { LegacyScope } from "@/components/monograph/LegacyScope";
+import { SiteLink } from "@/components/ui/SiteLink";
 import { askPagePath, signedOutAskHref } from "@/lib/askEntry";
 import { askNextSpecShape, parseToolSpec } from "@/lib/componentSpecsTools";
 import type { ComponentViewProps } from "@/lib/componentViewContract";
@@ -21,7 +21,7 @@ export function AskNextView({ spec }: ComponentViewProps) {
       <ul className="asknext">
         {askNext.questions.map((question) => (
           <li key={question}>
-            <Link href={askNextHref(Boolean(user), askNext.craft, question)}>
+            <SiteLink href={askNextHref(Boolean(user), askNext.craft, question)}>
               <span className="aq">{question}</span>
               <span className="ago">
                 <span>{askNext.action}</span>
@@ -29,7 +29,7 @@ export function AskNextView({ spec }: ComponentViewProps) {
                   <path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </span>
-            </Link>
+            </SiteLink>
           </li>
         ))}
       </ul>

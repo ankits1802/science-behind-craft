@@ -15,6 +15,13 @@ const config = [
     rules: {
       "@next/next/no-img-element": "off"
     }
+  },
+  {
+    files: ["app/**/*.{ts,tsx}", "components/**/*.{ts,tsx}", "lib/**/*.{ts,tsx}"],
+    ignores: ["components/ui/SiteLink.tsx"],
+    rules: {
+      "no-restricted-imports": ["error", { paths: [{ name: "next/link", message: "Link through SiteLink (components/ui/SiteLink.tsx), which opens a craft's built page as a document (decision 0270)." }] }]
+    }
   }
 ];
 
