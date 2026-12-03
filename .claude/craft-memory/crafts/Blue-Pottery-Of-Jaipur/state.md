@@ -1,6 +1,6 @@
 # Blue Pottery of Jaipur: state
 
-**Phase:** review PASSED in round 6 (2026-12-03, CI run 47005667237, page bc0ea6f7025f55c2); going live through PR #275 and the Craft merge workflow. Six review rounds: 8, 15, 13, 18, 18 and 19 of 19 chapters passing. Final page: 449 cited sentences, 83 sources classed by work (A 20, B 46, C 18) plus 8 kin sources counted apart, 77 numbered figures and 100 figure elements, first load 0.99 MB.
+**Phase:** review PASSED in round 6 (2026-12-03, CI run 47005667237, page bc0ea6f7025f55c2); going live through PR #275 (marked ready 2026-12-03 01:35 UTC) and the Craft merge workflow. Six review rounds: 8, 15, 13, 18, 18 and 19 of 19 chapters passing. Final page: 449 cited sentences, 83 sources classed by work (A 20, B 46, C 18) plus 8 kin sources counted apart, 77 numbered figures and 100 figure elements, first load 0.99 MB.
 
 ## Held at the start
 
