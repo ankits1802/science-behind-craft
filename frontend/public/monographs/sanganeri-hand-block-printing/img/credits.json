@@ -1,353 +1,70 @@
 {
   "schemaVersion": 1,
   "pictures": {
-    "sanganeri-buta-on-white": {
+    "bagru-sari-honolulu-3967-1": {
       "files": [
-        "sanganeri-buta-on-white-500.jpg",
-        "sanganeri-buta-on-white-960.jpg"
+        "bagru-sari-honolulu-3967-1-500.jpg",
+        "bagru-sari-honolulu-3967-1-960.jpg"
       ],
-      "shows": "A Sanganeri buta, a bouquet of flowers and leaves, block printed on a white cotton ground inside a floral border, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/introduction",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganeri-buta-and-border-bedsheet": {
-      "files": [
-        "sanganeri-buta-and-border-bedsheet-500.jpg",
-        "sanganeri-buta-and-border-bedsheet-960.jpg"
-      ],
-      "shows": "A Sanganeri buta and border printed on a bed sheet, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganeri-buti-floral-motif": {
-      "files": [
-        "sanganeri-buti-floral-motif-500.jpg",
-        "sanganeri-buti-floral-motif-960.jpg"
-      ],
-      "shows": "A Sanganeri buti, a small floral motif, printed on white cotton, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganeri-butas-all-over": {
-      "files": [
-        "sanganeri-butas-all-over-500.jpg",
-        "sanganeri-butas-all-over-960.jpg"
-      ],
-      "shows": "Butas printed all over a length of cloth in offset rows, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-waist-cloth-0170-is": {
-      "files": [
-        "va-waist-cloth-0170-is-500.jpg",
-        "va-waist-cloth-0170-is-768.jpg"
-      ],
-      "shows": "Waist cloth or head cover, fine cotton block printed in red and black on a white ground, Sanganer, about 1855 to 1879, V&A 0170(IS)",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481174",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-shawl-ipn-2652": {
-      "files": [
-        "va-shawl-ipn-2652-500.jpg",
-        "va-shawl-ipn-2652-768.jpg"
-      ],
-      "shows": "Shawl or wrapped garment, fine cotton block printed in red and black on a white ground, Sanganer, 1872, V&A IPN.2652",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O455515",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-wrapped-garment-4497-is": {
-      "files": [
-        "va-wrapped-garment-4497-is-500.jpg",
-        "va-wrapped-garment-4497-is-960.jpg"
-      ],
-      "shows": "Detail of a wrapped garment, fine cotton block printed with flowering sprigs in red and black on a white ground above an end band of large red flowering plants, Sanganer, about 1855 to 1879, V&A 4497(IS)",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481213",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "sari-sanganeri-style": {
-      "files": [
-        "sari-sanganeri-style-500.jpg",
-        "sari-sanganeri-style-960.jpg"
-      ],
-      "shows": "A sari printed in Sanganeri style, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/products",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganer-printing-blocks-under-table": {
-      "files": [
-        "sanganer-printing-blocks-under-table-500.jpg",
-        "sanganer-printing-blocks-under-table-960.jpg"
-      ],
-      "shows": "Used printing blocks under the printing table in a small cottage-industry factory, Sanganer, Rajasthan, December 2011",
-      "author": "Eric Parker",
-      "licence": "CC BY-NC 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
-      "source": "https://www.flickr.com/photos/13484951@N00/6789652042",
-      "via": "Flickr",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "master-carver-woodblock-anokhi": {
-      "files": [
-        "master-carver-woodblock-anokhi-500.jpg",
-        "master-carver-woodblock-anokhi-960.jpg"
-      ],
-      "shows": "A master carver holds up a wooden block he is carving for block printing, its design drawn in white, at the Anokhi Museum, Jaipur, December 2019",
-      "author": "Journyes",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
+      "shows": "Sari, block printed cotton, Bagru, Rajasthan, first half of the 20th century, Honolulu Museum of Art 3967.1",
+      "author": "Hiart",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sari_from_India,_Rajasthan,_Bagru,_Honolulu_Museum_of_Art_3967.1.JPG",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-blocks-7c1e6ed1d558": {
+    "besler-1613-crown-imperial": {
       "files": [
-        "field-blocks-7c1e6ed1d558-500.jpg",
-        "field-blocks-7c1e6ed1d558-960.jpg"
+        "besler-1613-crown-imperial-500.jpg"
       ],
-      "shows": "Four carved printing blocks on an A3 one-inch grid, from above",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/7c1e6ed1-d558-5d68-aa16-380fa8bae197",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-block-2e7dd5aa0221": {
-      "files": [
-        "field-block-2e7dd5aa0221-500.jpg",
-        "field-block-2e7dd5aa0221-960.jpg"
-      ],
-      "shows": "A tall carved printing block with two flower heads and leaves, on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/2e7dd5aa-0221-5a2c-9134-484ccd128cdc",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-block-0068408f434d": {
-      "files": [
-        "field-block-0068408f434d-500.jpg",
-        "field-block-0068408f434d-960.jpg"
-      ],
-      "shows": "A carved printing block in the shape of a flower, its face cut in fine lines, on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0068408f-434d-5608-a587-6282a020d445",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-block-103c8307e8b6": {
-      "files": [
-        "field-block-103c8307e8b6-500.jpg",
-        "field-block-103c8307e8b6-960.jpg"
-      ],
-      "shows": "A round carved printing block with a scalloped edge, on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/103c8307-e8b6-5a9c-aa8f-f579edd75e77",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-block-a46b3a740c81": {
-      "files": [
-        "field-block-a46b3a740c81-500.jpg",
-        "field-block-a46b3a740c81-960.jpg"
-      ],
-      "shows": "A square carved printing block with scrolls and lozenges, seen at an angle on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a46b3a74-0c81-508f-b1a6-953bca3267f9",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-block-54246650ded2": {
-      "files": [
-        "field-block-54246650ded2-500.jpg",
-        "field-block-54246650ded2-960.jpg"
-      ],
-      "shows": "A small carved printing block on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/54246650-ded2-5bbe-8daf-610132215326",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-blocks-accef08b70a2": {
-      "files": [
-        "field-blocks-accef08b70a2-500.jpg",
-        "field-blocks-accef08b70a2-960.jpg"
-      ],
-      "shows": "Two carved printing blocks, one a lozenge of scrolls and one a spray of flowers, on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/accef08b-70a2-5d2a-99ac-ea807a33fcef",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-blocks-side-3ab41fb6c745": {
-      "files": [
-        "field-blocks-side-3ab41fb6c745-500.jpg",
-        "field-blocks-side-3ab41fb6c745-960.jpg"
-      ],
-      "shows": "Three carved printing blocks standing on edge on an A3 one-inch grid, showing the depth of their carving",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3ab41fb6-c745-5bbf-8560-a4ab49658b6e",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-tray-76cac8b09843": {
-      "files": [
-        "field-tray-76cac8b09843-500.jpg",
-        "field-tray-76cac8b09843-960.jpg"
-      ],
-      "shows": "A turquoise plastic tray on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi, Khatri Ibrahim Isha",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/76cac8b0-9843-56d0-952f-3ad2205dae87",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-tray-frame-dcf7b2ff626c": {
-      "files": [
-        "field-tray-frame-dcf7b2ff626c-500.jpg",
-        "field-tray-frame-dcf7b2ff626c-960.jpg"
-      ],
-      "shows": "A frame of slats laid side by side, from above on an A3 one-inch grid; its record calls it the tray attachment",
-      "author": "Madan Mohan Choudhry, Khatri Ibrahim Isha",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/dcf7b2ff-626c-5eaf-acba-6f13ba7c6bca",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-tray-frame-side-3faacc397d8e": {
-      "files": [
-        "field-tray-frame-side-3faacc397d8e-500.jpg",
-        "field-tray-frame-side-3faacc397d8e-960.jpg"
-      ],
-      "shows": "The same frame of slats from the side, on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Khatri Ibrahim Isha",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3faacc39-7d8e-5545-b204-2ff77b820164",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-brush-f38fa7b7a041": {
-      "files": [
-        "field-brush-f38fa7b7a041-500.jpg",
-        "field-brush-f38fa7b7a041-960.jpg"
-      ],
-      "shows": "An oval brush with dark bristles on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi, Khatri Ibrahim Isha",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/f38fa7b7-a041-56ae-ab46-a98b0b01dbcf",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "field-scraper-44f9101266e5": {
-      "files": [
-        "field-scraper-44f9101266e5-500.jpg",
-        "field-scraper-44f9101266e5-960.jpg"
-      ],
-      "shows": "A flat rectangular scraper on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/44f91012-66e5-5b8e-8152-c3aea02362bc",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": "cropped"
-    },
-    "saaj-colour-tray": {
-      "files": [
-        "saaj-colour-tray-500.jpg",
-        "saaj-colour-tray-960.jpg"
-      ],
-      "shows": "A colour tray, locally called saaj, on its stand, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
-      "via": "D'source (IDC, IIT Bombay)",
+      "shows": "Corona imperialis, a hand-coloured plate from Hortus Eystettensis, 1613",
+      "author": "Basilius Besler and Raphael Custos",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_268)_-Verna,5,3.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "tray-layers-colour-poured": {
+    "besler-1613-iris": {
       "files": [
-        "tray-layers-colour-poured-500.jpg",
-        "tray-layers-colour-poured-960.jpg"
+        "besler-1613-iris-500.jpg"
       ],
-      "shows": "A jaali, mulmul cloth and woollen cloth placed in a tray with colour poured on them, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
+      "shows": "Irises, a hand-coloured plate from Hortus Eystettensis, 1613",
+      "author": "Basilius Besler and Servatius Raeven",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_386)_-Verna,8,5.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "besler-1613-narcissus": {
+      "files": [
+        "besler-1613-narcissus-500.jpg"
+      ],
+      "shows": "Narcissus, a hand-coloured plate from Hortus Eystettensis, 1613",
+      "author": "Basilius Besler",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_185)_-Verna,3,6.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "besler-1613-tulips": {
+      "files": [
+        "besler-1613-tulips-500.jpg",
+        "besler-1613-tulips-960.jpg"
+      ],
+      "shows": "Tulips, a hand-coloured plate from Basilius Besler's Hortus Eystettensis, 1613",
+      "author": "Basilius Besler",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Besler_H.E._tulipa_1.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
@@ -365,30 +82,30 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "four-blocks-one-motif": {
+    "butea-monosperma-palas-flowers": {
       "files": [
-        "four-blocks-one-motif-500.jpg",
-        "four-blocks-one-motif-960.jpg"
+        "butea-monosperma-palas-flowers-500.jpg",
+        "butea-monosperma-palas-flowers-960.jpg"
       ],
-      "shows": "A set of four wooden blocks used to print a single motif, lying on cloth printed with it, from D'source's documentation \"Sanganer Block Printing\"",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru; photographs by Abhishek Ganeshgudi and Ankana Sen",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/introduction",
-      "via": "D'source (IDC, IIT Bombay)",
+      "shows": "Butea monosperma, palash, orange flowers on a bare branch, Kolkata, 2020",
+      "author": "Apurv013",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Butea_monosperma,_Flame_of_the_forest,_Free_Fire_.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "rekh-of-a-buta": {
+    "cloth-dried-in-sun-drawing": {
       "files": [
-        "rekh-of-a-buta-500.jpg",
-        "rekh-of-a-buta-960.jpg"
+        "cloth-dried-in-sun-drawing-500.jpg",
+        "cloth-dried-in-sun-drawing-960.jpg"
       ],
-      "shows": "The rekh, the outline block, of a buta, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "shows": "A drawing of a man hanging lengths of washed cloth on a line to dry in the sun, from D'source's documentation \"Sanganer Block Printing\"",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
       "licence": "CC BY-NC-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
       "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
@@ -407,62 +124,6 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "two-printers-one-motif": {
-      "files": [
-        "two-printers-one-motif-500.jpg",
-        "two-printers-one-motif-960.jpg"
-      ],
-      "shows": "Two artisans working on one length of cloth, printing different colours of the same motif, from D'source's documentation \"Sanganer Block Printing\"",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru; photographs by Abhishek Ganeshgudi and Ankana Sen",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/introduction",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganer-block-printing-red-buti": {
-      "files": [
-        "sanganer-block-printing-red-buti-500.jpg",
-        "sanganer-block-printing-red-buti-960.jpg"
-      ],
-      "shows": "A printer strikes a block on a long table of white cotton printed all over with small red motifs, Sanganer, December 2011",
-      "author": "Eric Parker",
-      "licence": "CC BY-NC 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
-      "source": "https://www.flickr.com/photos/13484951@N00/6928463943",
-      "via": "Flickr",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanganer-printing-workshop-tables": {
-      "files": [
-        "sanganer-printing-workshop-tables-500.jpg",
-        "sanganer-printing-workshop-tables-960.jpg"
-      ],
-      "shows": "Printers at long tables in a small block-printing business, lengths of cloth with printed borders before them, Sanganer, December 2011",
-      "author": "Eric Parker",
-      "licence": "CC BY-NC 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
-      "source": "https://www.flickr.com/photos/13484951@N00/6777842848",
-      "via": "Flickr",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "outlines-printed-with-rekh": {
-      "files": [
-        "outlines-printed-with-rekh-500.jpg",
-        "outlines-printed-with-rekh-960.jpg"
-      ],
-      "shows": "The outlines printed with the rekh block, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
     "datta-printed-solid": {
       "files": [
         "datta-printed-solid-500.jpg",
@@ -477,17 +138,31 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "sanganer-washing-printed-cloth": {
+    "dravyavati-river-jaipur": {
       "files": [
-        "sanganer-washing-printed-cloth-500.jpg",
-        "sanganer-washing-printed-cloth-960.jpg"
+        "dravyavati-river-jaipur-500.jpg",
+        "dravyavati-river-jaipur-960.jpg"
       ],
-      "shows": "A man washing dyed and printed cloth, red flowers on white, at a tank, Sanganer, December 2011",
-      "author": "Eric Parker",
-      "licence": "CC BY-NC 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
-      "source": "https://www.flickr.com/photos/13484951@N00/6777843006",
-      "via": "Flickr",
+      "shows": "The Dravyavati river at Jaipur, with hills and a white temple beyond and birds overhead, November 2021",
+      "author": "Rod Waddington",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dravyavati_R.,_Jaipur_(51682756716).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "dress-materials-stacked": {
+      "files": [
+        "dress-materials-stacked-500.jpg",
+        "dress-materials-stacked-960.jpg"
+      ],
+      "shows": "Dress materials in different colours and motifs, stacked, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/products",
+      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     },
@@ -533,100 +208,157 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "sanganer-drying-rack": {
+    "field-black-lumps-761b4e7b2ba2": {
       "files": [
-        "sanganer-drying-rack-500.jpg"
+        "field-black-lumps-761b4e7b2ba2-500.jpg",
+        "field-black-lumps-761b4e7b2ba2-960.jpg"
       ],
-      "shows": "A worker on a drying rack above lengths of orange cloth, Sanganer, May 2006",
-      "author": "nevil zaveri",
-      "licence": "CC BY 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
-      "source": "https://www.flickr.com/photos/43109416@N00/339988080",
-      "via": "Flickr",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "field-harda-powder-6a480ff324c0": {
-      "files": [
-        "field-harda-powder-6a480ff324c0-500.jpg",
-        "field-harda-powder-6a480ff324c0-960.jpg"
-      ],
-      "shows": "A plastic sack of pale powder labelled in Devanagari as harda powder",
+      "shows": "Glossy black lumps in a plastic tub",
       "author": "Madan Mohan Choudhry",
       "licence": "IIT Kharagpur field documentation",
       "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/6a480ff3-24c0-5347-b1c0-32b1d104fcb3",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/761b4e7b-2ba2-5233-852d-e4fd02228593",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "haritaki-fruits": {
+    "field-block-0068408f434d": {
       "files": [
-        "haritaki-fruits-500.jpg",
-        "haritaki-fruits-960.jpg"
+        "field-block-0068408f434d-500.jpg",
+        "field-block-0068408f434d-960.jpg"
       ],
-      "shows": "Dried fruits of haritaki, Terminalia chebula, on a plate",
-      "author": "Salil Kumar Mukherjee",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Haritaki_(Terminalia_chebula)_fruits.jpg",
-      "via": "Wikimedia Commons",
+      "shows": "A carved printing block in the shape of a flower, its face cut in fine lines, on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0068408f-434d-5608-a587-6282a020d445",
+      "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
-    "rubia-cordifolia-majith": {
+    "field-block-103c8307e8b6": {
       "files": [
-        "rubia-cordifolia-majith-500.jpg",
-        "rubia-cordifolia-majith-960.jpg"
+        "field-block-103c8307e8b6-500.jpg",
+        "field-block-103c8307e8b6-960.jpg"
       ],
-      "shows": "Rubia cordifolia, majith, a stem with leaves and green fruits",
-      "author": "Dinesh Valke",
-      "licence": "CC BY-SA 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Majith_(Hindi-_मजीठ)_(16201153472).jpg",
-      "via": "Wikimedia Commons",
+      "shows": "A round carved printing block with a scalloped edge, on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/103c8307-e8b6-5a9c-aa8f-f579edd75e77",
+      "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
-    "oldenlandia-umbellata-roxburgh-1795": {
+    "field-block-2e7dd5aa0221": {
       "files": [
-        "oldenlandia-umbellata-roxburgh-1795-500.jpg",
-        "oldenlandia-umbellata-roxburgh-1795-960.jpg"
+        "field-block-2e7dd5aa0221-500.jpg",
+        "field-block-2e7dd5aa0221-960.jpg"
       ],
-      "shows": "Oldenlandia umbellata, a hand-coloured plate showing the plant, its long root and its flower parts, from William Roxburgh's Plants of the Coast of Coromandel, vol. 1, plate 3, 1795",
-      "author": "William Roxburgh (artist unknown)",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Oldenlandia_umbellata_CoromandelCoast_1-003.jpg",
-      "via": "Wikimedia Commons",
+      "shows": "A tall carved printing block with two flower heads and leaves, on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/2e7dd5aa-0221-5a2c-9134-484ccd128cdc",
+      "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
-    "morinda-citrifolia-fruit": {
+    "field-block-54246650ded2": {
       "files": [
-        "morinda-citrifolia-fruit-500.jpg",
-        "morinda-citrifolia-fruit-960.jpg"
+        "field-block-54246650ded2-500.jpg",
+        "field-block-54246650ded2-960.jpg"
       ],
-      "shows": "Indian mulberry, Morinda citrifolia, a fruit among leaves, Kerala, 2019",
-      "author": "Vengolis",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Indian_mulberry_(Morinda_citrifolia)_1583.jpg",
-      "via": "Wikimedia Commons",
+      "shows": "A small carved printing block on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/54246650-ded2-5bbe-8daf-610132215326",
+      "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
-    "woodfordia-fruticosa-dhawai": {
+    "field-block-a46b3a740c81": {
       "files": [
-        "woodfordia-fruticosa-dhawai-500.jpg",
-        "woodfordia-fruticosa-dhawai-960.jpg"
+        "field-block-a46b3a740c81-500.jpg",
+        "field-block-a46b3a740c81-960.jpg"
       ],
-      "shows": "Woodfordia fruticosa, dhawai, a twig with red tubular flowers",
-      "author": "Dinesh Valke",
-      "licence": "CC BY-SA 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dhawai_(Hindi-_धवइ)_(2396497906).jpg",
-      "via": "Wikimedia Commons",
+      "shows": "A square carved printing block with scrolls and lozenges, seen at an angle on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a46b3a74-0c81-508f-b1a6-953bca3267f9",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-blocks-7c1e6ed1d558": {
+      "files": [
+        "field-blocks-7c1e6ed1d558-500.jpg",
+        "field-blocks-7c1e6ed1d558-960.jpg"
+      ],
+      "shows": "Four carved printing blocks on an A3 one-inch grid, from above",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/7c1e6ed1-d558-5d68-aa16-380fa8bae197",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-blocks-accef08b70a2": {
+      "files": [
+        "field-blocks-accef08b70a2-500.jpg",
+        "field-blocks-accef08b70a2-960.jpg"
+      ],
+      "shows": "Two carved printing blocks, one a lozenge of scrolls and one a spray of flowers, on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/accef08b-70a2-5d2a-99ac-ea807a33fcef",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-blocks-side-3ab41fb6c745": {
+      "files": [
+        "field-blocks-side-3ab41fb6c745-500.jpg",
+        "field-blocks-side-3ab41fb6c745-960.jpg"
+      ],
+      "shows": "Three carved printing blocks standing on edge on an A3 one-inch grid, showing the depth of their carving",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3ab41fb6-c745-5bbf-8560-a4ab49658b6e",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-brush-f38fa7b7a041": {
+      "files": [
+        "field-brush-f38fa7b7a041-500.jpg",
+        "field-brush-f38fa7b7a041-960.jpg"
+      ],
+      "shows": "An oval brush with dark bristles on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi, Khatri Ibrahim Isha",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/f38fa7b7-a041-56ae-ab46-a98b0b01dbcf",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-bucket-3c21250fe5a4": {
+      "files": [
+        "field-bucket-3c21250fe5a4-500.jpg",
+        "field-bucket-3c21250fe5a4-960.jpg"
+      ],
+      "shows": "A red bucket holding a dark liquid, on a green sheet",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3c21250f-e5a4-5085-a91e-5087bce5a412",
+      "via": "Field Repository",
       "retrieved": "2026-12-03",
       "changes": null
     },
@@ -640,104 +372,6 @@
       "licence": "IIT Kharagpur field documentation",
       "licenceUrl": null,
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/80d3fe04-f9ab-540d-9db2-b3cfc68ed916",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "turmeric-rhizomes": {
-      "files": [
-        "turmeric-rhizomes-500.jpg",
-        "turmeric-rhizomes-960.jpg"
-      ],
-      "shows": "Freshly harvested turmeric rhizomes, orange where broken, with roots and leaves",
-      "author": "Govind Bhalerao",
-      "licence": "CC0",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_freshly_harvested_Vasmat_turmeric_fingers.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "pomegranate-fruit-rind": {
-      "files": [
-        "pomegranate-fruit-rind-500.jpg",
-        "pomegranate-fruit-rind-960.jpg"
-      ],
-      "shows": "A whole pomegranate, Punica granatum, beside a piece cut open to show its rind and arils",
-      "author": "Ivar Leidus",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "field-yellow-lumps-08ad881cb11d": {
-      "files": [
-        "field-yellow-lumps-08ad881cb11d-500.jpg",
-        "field-yellow-lumps-08ad881cb11d-960.jpg"
-      ],
-      "shows": "Bright yellow-orange lumps in a blue bowl",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/08ad881c-b11d-53f6-83a9-dfd84e75eb05",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "field-dried-rind-c09774b26473": {
-      "files": [
-        "field-dried-rind-c09774b26473-500.jpg",
-        "field-dried-rind-c09774b26473-960.jpg"
-      ],
-      "shows": "Dried brown pieces of rind in a plastic tub",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/c09774b2-6473-54ba-b424-55c9ee3f8b41",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "met-fragment-30-112-25": {
-      "files": [
-        "met-fragment-30-112-25-500.jpg",
-        "met-fragment-30-112-25-960.jpg"
-      ],
-      "shows": "Textile with foliated scrolls, cotton, block printed and mordant dyed, India, 13th to 14th century, found at Fustat, the Met 30.112.25",
-      "author": "The Metropolitan Museum of Art",
-      "licence": "CC0",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "source": "https://www.metmuseum.org/art/collection/search/448519",
-      "via": "The Met Open Access",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "field-dyestuffs-e786aec4ffd7": {
-      "files": [
-        "field-dyestuffs-e786aec4ffd7-500.jpg",
-        "field-dyestuffs-e786aec4ffd7-960.jpg"
-      ],
-      "shows": "Two dried fruits, pale crystals, bark and resinous pieces on a green sheet beside a yellow packet",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e786aec4-ffd7-5a31-a145-d4cf2a6901e7",
-      "via": "Field Repository",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "field-dyestuffs-468b2927384e": {
-      "files": [
-        "field-dyestuffs-468b2927384e-500.jpg",
-        "field-dyestuffs-468b2927384e-960.jpg"
-      ],
-      "shows": "Bark, resinous pieces, sticks, two dried fruits and pale crystals on a green sheet",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/468b2927-384e-5468-ac2f-e0f7024733ba",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
       "changes": null
@@ -756,16 +390,100 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-black-lumps-761b4e7b2ba2": {
+    "field-dried-rind-c09774b26473": {
       "files": [
-        "field-black-lumps-761b4e7b2ba2-500.jpg",
-        "field-black-lumps-761b4e7b2ba2-960.jpg"
+        "field-dried-rind-c09774b26473-500.jpg",
+        "field-dried-rind-c09774b26473-960.jpg"
       ],
-      "shows": "Glossy black lumps in a plastic tub",
+      "shows": "Dried brown pieces of rind in a plastic tub",
       "author": "Madan Mohan Choudhry",
       "licence": "IIT Kharagpur field documentation",
       "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/761b4e7b-2ba2-5233-852d-e4fd02228593",
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/c09774b2-6473-54ba-b424-55c9ee3f8b41",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-dye-recipe-sheet-cb505496e3b9": {
+      "files": [
+        "field-dye-recipe-sheet-cb505496e3b9-500.jpg",
+        "field-dye-recipe-sheet-cb505496e3b9-960.jpg"
+      ],
+      "shows": "A printed page in Hindi with a numbered table of plant materials, the part used, the quantity and the boiling time",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/cb505496-e3b9-559d-92c3-323c00c26aa2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-dyestuffs-468b2927384e": {
+      "files": [
+        "field-dyestuffs-468b2927384e-500.jpg",
+        "field-dyestuffs-468b2927384e-960.jpg"
+      ],
+      "shows": "Bark, resinous pieces, sticks, two dried fruits and pale crystals on a green sheet",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/468b2927-384e-5468-ac2f-e0f7024733ba",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-dyestuffs-e786aec4ffd7": {
+      "files": [
+        "field-dyestuffs-e786aec4ffd7-500.jpg",
+        "field-dyestuffs-e786aec4ffd7-960.jpg"
+      ],
+      "shows": "Two dried fruits, pale crystals, bark and resinous pieces on a green sheet beside a yellow packet",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/e786aec4-ffd7-5a31-a145-d4cf2a6901e7",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-gloves-efc51e2f02a6": {
+      "files": [
+        "field-gloves-efc51e2f02a6-500.jpg",
+        "field-gloves-efc51e2f02a6-960.jpg"
+      ],
+      "shows": "A pair of orange gloves on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/efc51e2f-02a6-5706-8be4-b6cec3ff1bf2",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-harda-powder-6a480ff324c0": {
+      "files": [
+        "field-harda-powder-6a480ff324c0-500.jpg",
+        "field-harda-powder-6a480ff324c0-960.jpg"
+      ],
+      "shows": "A plastic sack of pale powder labelled in Devanagari as harda powder",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/6a480ff3-24c0-5347-b1c0-32b1d104fcb3",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-long-handled-tool-9abe8f980aeb": {
+      "files": [
+        "field-long-handled-tool-9abe8f980aeb-500.jpg",
+        "field-long-handled-tool-9abe8f980aeb-960.jpg"
+      ],
+      "shows": "A long-handled tool with a dome of curved prongs at one end, on an A3 one-inch grid; its record calls it a grounding rod",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9abe8f98-0aeb-5605-9a6f-b223c6ec68cc",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
       "changes": null
@@ -784,30 +502,156 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "butea-monosperma-palas-flowers": {
+    "field-red-powder-0cdcaf8df7f0": {
       "files": [
-        "butea-monosperma-palas-flowers-500.jpg",
-        "butea-monosperma-palas-flowers-960.jpg"
+        "field-red-powder-0cdcaf8df7f0-500.jpg",
+        "field-red-powder-0cdcaf8df7f0-960.jpg"
       ],
-      "shows": "Butea monosperma, palash, orange flowers on a bare branch, Kolkata, 2020",
-      "author": "Apurv013",
-      "licence": "CC0",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Butea_monosperma,_Flame_of_the_forest,_Free_Fire_.jpg",
+      "shows": "Brick-red powder in a plastic tub",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0cdcaf8d-f7f0-5d95-a99b-bbe0139b97d9",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-reddish-sticks-ad9dad855d95": {
+      "files": [
+        "field-reddish-sticks-ad9dad855d95-500.jpg",
+        "field-reddish-sticks-ad9dad855d95-960.jpg"
+      ],
+      "shows": "Short reddish-brown sticks in a plastic tub",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ad9dad85-5d95-5be8-8359-004d16f449df",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-scraper-44f9101266e5": {
+      "files": [
+        "field-scraper-44f9101266e5-500.jpg",
+        "field-scraper-44f9101266e5-960.jpg"
+      ],
+      "shows": "A flat rectangular scraper on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/44f91012-66e5-5b8e-8152-c3aea02362bc",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-steel-bowl-paste-0971612355f4": {
+      "files": [
+        "field-steel-bowl-paste-0971612355f4-500.jpg",
+        "field-steel-bowl-paste-0971612355f4-960.jpg"
+      ],
+      "shows": "A steel bowl of pale grey paste with a ladle, on a green sheet",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/09716123-55f4-5c29-ac62-532cc4be7776",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "field-tray-76cac8b09843": {
+      "files": [
+        "field-tray-76cac8b09843-500.jpg",
+        "field-tray-76cac8b09843-960.jpg"
+      ],
+      "shows": "A turquoise plastic tray on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Karocharla Vamsi, Khatri Ibrahim Isha",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/76cac8b0-9843-56d0-952f-3ad2205dae87",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-tray-frame-dcf7b2ff626c": {
+      "files": [
+        "field-tray-frame-dcf7b2ff626c-500.jpg",
+        "field-tray-frame-dcf7b2ff626c-960.jpg"
+      ],
+      "shows": "A frame of slats laid side by side, from above on an A3 one-inch grid; its record calls it the tray attachment",
+      "author": "Madan Mohan Choudhry, Khatri Ibrahim Isha",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/dcf7b2ff-626c-5eaf-acba-6f13ba7c6bca",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-tray-frame-side-3faacc397d8e": {
+      "files": [
+        "field-tray-frame-side-3faacc397d8e-500.jpg",
+        "field-tray-frame-side-3faacc397d8e-960.jpg"
+      ],
+      "shows": "The same frame of slats from the side, on an A3 one-inch grid",
+      "author": "Madan Mohan Choudhry, Khatri Ibrahim Isha",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3faacc39-7d8e-5545-b204-2ff77b820164",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "field-yellow-lumps-08ad881cb11d": {
+      "files": [
+        "field-yellow-lumps-08ad881cb11d-500.jpg",
+        "field-yellow-lumps-08ad881cb11d-960.jpg"
+      ],
+      "shows": "Bright yellow-orange lumps in a blue bowl",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/08ad881c-b11d-53f6-83a9-dfd84e75eb05",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "four-blocks-one-motif": {
+      "files": [
+        "four-blocks-one-motif-500.jpg",
+        "four-blocks-one-motif-960.jpg"
+      ],
+      "shows": "A set of four wooden blocks used to print a single motif, lying on cloth printed with it, from D'source's documentation \"Sanganer Block Printing\"",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru; photographs by Abhishek Ganeshgudi and Ankana Sen",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "guar-cluster-bean-pods": {
+      "files": [
+        "guar-cluster-bean-pods-500.jpg",
+        "guar-cluster-bean-pods-960.jpg"
+      ],
+      "shows": "A cluster of guar pods, Cyamopsis tetragonoloba, India",
+      "author": "Ton Rulkens",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Cluster_bean_cluster.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "safflower-flowers": {
+    "haritaki-fruits": {
       "files": [
-        "safflower-flowers-500.jpg",
-        "safflower-flowers-960.jpg"
+        "haritaki-fruits-500.jpg",
+        "haritaki-fruits-960.jpg"
       ],
-      "shows": "Safflower, Carthamus tinctorius, a crop in flower, yellow and orange, Nanded, Maharashtra, 2015",
-      "author": "MGB CEE",
+      "shows": "Dried fruits of haritaki, Terminalia chebula, on a plate",
+      "author": "Salil Kumar Mukherjee",
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:करडई_या_गळीत_पिकाची_फुल_Flowers_of_oil_producing_crop_Safflower_(Carthamus_tinctorius).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Haritaki_(Terminalia_chebula)_fruits.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
@@ -840,129 +684,492 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "guar-cluster-bean-pods": {
+    "master-carver-woodblock-anokhi": {
       "files": [
-        "guar-cluster-bean-pods-500.jpg",
-        "guar-cluster-bean-pods-960.jpg"
+        "master-carver-woodblock-anokhi-500.jpg",
+        "master-carver-woodblock-anokhi-960.jpg"
       ],
-      "shows": "A cluster of guar pods, Cyamopsis tetragonoloba, India",
-      "author": "Ton Rulkens",
-      "licence": "CC BY-SA 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Cluster_bean_cluster.jpg",
+      "shows": "A master carver holds up a wooden block he is carving for block printing, its design drawn in white, at the Anokhi Museum, Jaipur, December 2019",
+      "author": "Journyes",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-dye-recipe-sheet-cb505496e3b9": {
+    "met-fragment-30-112-25": {
       "files": [
-        "field-dye-recipe-sheet-cb505496e3b9-500.jpg",
-        "field-dye-recipe-sheet-cb505496e3b9-960.jpg"
+        "met-fragment-30-112-25-500.jpg",
+        "met-fragment-30-112-25-960.jpg"
       ],
-      "shows": "A printed page in Hindi with a numbered table of plant materials, the part used, the quantity and the boiling time",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/cb505496-e3b9-559d-92c3-323c00c26aa2",
-      "via": "Field Repository",
+      "shows": "Textile with foliated scrolls, cotton, block printed and mordant dyed, India, 13th to 14th century, found at Fustat, the Met 30.112.25",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://www.metmuseum.org/art/collection/search/448519",
+      "via": "The Met Open Access",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-reddish-sticks-ad9dad855d95": {
+    "mixing-colour-in-tubs": {
       "files": [
-        "field-reddish-sticks-ad9dad855d95-500.jpg",
-        "field-reddish-sticks-ad9dad855d95-960.jpg"
+        "mixing-colour-in-tubs-500.jpg",
+        "mixing-colour-in-tubs-960.jpg"
       ],
-      "shows": "Short reddish-brown sticks in a plastic tub",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/ad9dad85-5d95-5be8-8359-004d16f449df",
-      "via": "Field Repository",
+      "shows": "Two men mixing printing colour in plastic tubs, from D'source's documentation \"Block Printing - Sanganer\", captioned: making of a color by mixing pigment colors, kerosene etc.",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-red-powder-0cdcaf8df7f0": {
+    "morinda-citrifolia-fruit": {
       "files": [
-        "field-red-powder-0cdcaf8df7f0-500.jpg",
-        "field-red-powder-0cdcaf8df7f0-960.jpg"
+        "morinda-citrifolia-fruit-500.jpg",
+        "morinda-citrifolia-fruit-960.jpg"
       ],
-      "shows": "Brick-red powder in a plastic tub",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/0cdcaf8d-f7f0-5d95-a99b-bbe0139b97d9",
-      "via": "Field Repository",
+      "shows": "Indian mulberry, Morinda citrifolia, a fruit among leaves, Kerala, 2019",
+      "author": "Vengolis",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Indian_mulberry_(Morinda_citrifolia)_1583.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-long-handled-tool-9abe8f980aeb": {
+    "oldenlandia-umbellata-roxburgh-1795": {
       "files": [
-        "field-long-handled-tool-9abe8f980aeb-500.jpg",
-        "field-long-handled-tool-9abe8f980aeb-960.jpg"
+        "oldenlandia-umbellata-roxburgh-1795-500.jpg",
+        "oldenlandia-umbellata-roxburgh-1795-960.jpg"
       ],
-      "shows": "A long-handled tool with a dome of curved prongs at one end, on an A3 one-inch grid; its record calls it a grounding rod",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9abe8f98-0aeb-5605-9a6f-b223c6ec68cc",
-      "via": "Field Repository",
+      "shows": "Oldenlandia umbellata, a hand-coloured plate showing the plant, its long root and its flower parts, from William Roxburgh's Plants of the Coast of Coromandel, vol. 1, plate 3, 1795",
+      "author": "William Roxburgh (artist unknown)",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Oldenlandia_umbellata_CoromandelCoast_1-003.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-steel-bowl-paste-0971612355f4": {
+    "outlines-printed-with-rekh": {
       "files": [
-        "field-steel-bowl-paste-0971612355f4-500.jpg",
-        "field-steel-bowl-paste-0971612355f4-960.jpg"
+        "outlines-printed-with-rekh-500.jpg",
+        "outlines-printed-with-rekh-960.jpg"
       ],
-      "shows": "A steel bowl of pale grey paste with a ladle, on a green sheet",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/09716123-55f4-5c29-ac62-532cc4be7776",
-      "via": "Field Repository",
+      "shows": "The outlines printed with the rekh block, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-bucket-3c21250fe5a4": {
+    "pomegranate-fruit-rind": {
       "files": [
-        "field-bucket-3c21250fe5a4-500.jpg",
-        "field-bucket-3c21250fe5a4-960.jpg"
+        "pomegranate-fruit-rind-500.jpg",
+        "pomegranate-fruit-rind-960.jpg"
       ],
-      "shows": "A red bucket holding a dark liquid, on a green sheet",
-      "author": "Madan Mohan Choudhry, Karocharla Vamsi",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/3c21250f-e5a4-5085-a91e-5087bce5a412",
-      "via": "Field Repository",
+      "shows": "A whole pomegranate, Punica granatum, beside a piece cut open to show its rind and arils",
+      "author": "Ivar Leidus",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pomegranate_fruit_-_whole_and_piece_with_arils.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "field-gloves-efc51e2f02a6": {
+    "printing-outliners-and-fillers": {
       "files": [
-        "field-gloves-efc51e2f02a6-500.jpg",
-        "field-gloves-efc51e2f02a6-960.jpg"
+        "printing-outliners-and-fillers-500.jpg",
+        "printing-outliners-and-fillers-960.jpg"
       ],
-      "shows": "A pair of orange gloves on an A3 one-inch grid",
-      "author": "Madan Mohan Choudhry",
-      "licence": "IIT Kharagpur field documentation",
-      "licenceUrl": null,
-      "source": "https://kalavigyan.vercel.app/api/field-voices/images/efc51e2f-02a6-5706-8be4-b6cec3ff1bf2",
-      "via": "Field Repository",
+      "shows": "A hand pressing a block onto cloth printed with rows of flowers and leaves, from D'source's documentation \"Sanganer Block Printing\", captioned: few blocks work as outliners and few as fillers",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "dravyavati-river-jaipur": {
+    "raghunandan-tangoria-printing": {
       "files": [
-        "dravyavati-river-jaipur-500.jpg",
-        "dravyavati-river-jaipur-960.jpg"
+        "raghunandan-tangoria-printing-500.jpg",
+        "raghunandan-tangoria-printing-960.jpg"
       ],
-      "shows": "The Dravyavati river at Jaipur, with hills and a white temple beyond and birds overhead, November 2021",
-      "author": "Rod Waddington",
+      "shows": "Shri Raghunandan Tangoria, a craftsperson, showing the process of block printing, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/people-and-place",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "redoute-cabbage-rose-cleveland": {
+      "files": [
+        "redoute-cabbage-rose-cleveland-500.jpg",
+        "redoute-cabbage-rose-cleveland-960.jpg"
+      ],
+      "shows": "Cabbage Rose (Rosa centifolia simplex), Henry Joseph Redouté, 1817 to 1824, Cleveland Museum of Art 1959.14",
+      "author": "Henry Joseph Redouté",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redouté_-_Cabbage_Rose_(Rosa_Centifolia_Simplex)_-_1959.14_-_Cleveland_Museum_of_Art.tif",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "rekh-of-a-buta": {
+      "files": [
+        "rekh-of-a-buta-500.jpg",
+        "rekh-of-a-buta-960.jpg"
+      ],
+      "shows": "The rekh, the outline block, of a buta, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "rubia-cordifolia-majith": {
+      "files": [
+        "rubia-cordifolia-majith-500.jpg",
+        "rubia-cordifolia-majith-960.jpg"
+      ],
+      "shows": "Rubia cordifolia, majith, a stem with leaves and green fruits",
+      "author": "Dinesh Valke",
       "licence": "CC BY-SA 2.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Dravyavati_R.,_Jaipur_(51682756716).jpg",
+      "source": "https://commons.wikimedia.org/wiki/File:Majith_(Hindi-_मजीठ)_(16201153472).jpg",
       "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "saaj-colour-tray": {
+      "files": [
+        "saaj-colour-tray-500.jpg",
+        "saaj-colour-tray-960.jpg"
+      ],
+      "shows": "A colour tray, locally called saaj, on its stand, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "safflower-flowers": {
+      "files": [
+        "safflower-flowers-500.jpg",
+        "safflower-flowers-960.jpg"
+      ],
+      "shows": "Safflower, Carthamus tinctorius, a crop in flower, yellow and orange, Nanded, Maharashtra, 2015",
+      "author": "MGB CEE",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:करडई_या_गळीत_पिकाची_फुल_Flowers_of_oil_producing_crop_Safflower_(Carthamus_tinctorius).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganer-block-printing-red-buti": {
+      "files": [
+        "sanganer-block-printing-red-buti-500.jpg",
+        "sanganer-block-printing-red-buti-960.jpg"
+      ],
+      "shows": "A printer strikes a block on a long table of white cotton printed all over with small red motifs, Sanganer, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6928463943",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganer-drying-rack": {
+      "files": [
+        "sanganer-drying-rack-500.jpg"
+      ],
+      "shows": "A worker on a drying rack above lengths of orange cloth, Sanganer, May 2006",
+      "author": "nevil zaveri",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://www.flickr.com/photos/43109416@N00/339988080",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganer-printing-blocks-under-table": {
+      "files": [
+        "sanganer-printing-blocks-under-table-500.jpg",
+        "sanganer-printing-blocks-under-table-960.jpg"
+      ],
+      "shows": "Used printing blocks under the printing table in a small cottage-industry factory, Sanganer, Rajasthan, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6789652042",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganer-printing-workshop-tables": {
+      "files": [
+        "sanganer-printing-workshop-tables-500.jpg",
+        "sanganer-printing-workshop-tables-960.jpg"
+      ],
+      "shows": "Printers at long tables in a small block-printing business, lengths of cloth with printed borders before them, Sanganer, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6777842848",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganer-washing-printed-cloth": {
+      "files": [
+        "sanganer-washing-printed-cloth-500.jpg",
+        "sanganer-washing-printed-cloth-960.jpg"
+      ],
+      "shows": "A man washing dyed and printed cloth, red flowers on white, at a tank, Sanganer, December 2011",
+      "author": "Eric Parker",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0",
+      "source": "https://www.flickr.com/photos/13484951@N00/6777843006",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganeri-buta-and-border-bedsheet": {
+      "files": [
+        "sanganeri-buta-and-border-bedsheet-500.jpg",
+        "sanganeri-buta-and-border-bedsheet-960.jpg"
+      ],
+      "shows": "A Sanganeri buta and border printed on a bed sheet, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganeri-buta-on-white": {
+      "files": [
+        "sanganeri-buta-on-white-500.jpg",
+        "sanganeri-buta-on-white-960.jpg"
+      ],
+      "shows": "A Sanganeri buta, a bouquet of flowers and leaves, block printed on a white cotton ground inside a floral border, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganeri-butas-all-over": {
+      "files": [
+        "sanganeri-butas-all-over-500.jpg",
+        "sanganeri-butas-all-over-960.jpg"
+      ],
+      "shows": "Butas printed all over a length of cloth in offset rows, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanganeri-buti-floral-motif": {
+      "files": [
+        "sanganeri-buti-floral-motif-500.jpg",
+        "sanganeri-buti-floral-motif-960.jpg"
+      ],
+      "shows": "A Sanganeri buti, a small floral motif, printed on white cotton, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/design",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sanjay-chhipa-explaining": {
+      "files": [
+        "sanjay-chhipa-explaining-500.jpg",
+        "sanjay-chhipa-explaining-960.jpg"
+      ],
+      "shows": "Sanjay Chhipa, a craftsperson, explaining the process of block printing, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/people-and-place",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "sari-sanganeri-style": {
+      "files": [
+        "sari-sanganeri-style-500.jpg",
+        "sari-sanganeri-style-960.jpg"
+      ],
+      "shows": "A sari printed in Sanganeri style, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/products",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "screen-printing-sanganer-2009": {
+      "files": [
+        "screen-printing-sanganer-2009-500.jpg",
+        "screen-printing-sanganer-2009-960.jpg"
+      ],
+      "shows": "Two men printing a length of cloth stretched along a table with a screen; the photographer tags it Sanganer, Jaipur, March 2009",
+      "author": "Carol Mitchell",
+      "licence": "CC BY-ND 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nd/2.0",
+      "source": "https://www.flickr.com/photos/99366248@N00/3667895626",
+      "via": "Flickr",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "teak-block-butis-carved": {
+      "files": [
+        "teak-block-butis-carved-500.jpg",
+        "teak-block-butis-carved-960.jpg"
+      ],
+      "shows": "A wooden block with butis carved in its face, seen from below, from D'source's documentation \"Block Printing - Sanganer\", captioned: these blocks are made in teak wood",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "tray-layers-colour-poured": {
+      "files": [
+        "tray-layers-colour-poured-500.jpg",
+        "tray-layers-colour-poured-960.jpg"
+      ],
+      "shows": "A jaali, mulmul cloth and woollen cloth placed in a tray with colour poured on them, from D'source's documentation \"Block Printing - Sanganer\"",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "turmeric-rhizomes": {
+      "files": [
+        "turmeric-rhizomes-500.jpg",
+        "turmeric-rhizomes-960.jpg"
+      ],
+      "shows": "Freshly harvested turmeric rhizomes, orange where broken, with roots and leaves",
+      "author": "Govind Bhalerao",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Close-up_of_freshly_harvested_Vasmat_turmeric_fingers.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "two-printers-one-motif": {
+      "files": [
+        "two-printers-one-motif-500.jpg",
+        "two-printers-one-motif-960.jpg"
+      ],
+      "shows": "Two artisans working on one length of cloth, printing different colours of the same motif, from D'source's documentation \"Sanganer Block Printing\"",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru; photographs by Abhishek Ganeshgudi and Ankana Sen",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/introduction",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-printed-cotton-is-517-1883": {
+      "files": [
+        "va-printed-cotton-is-517-1883-500.jpg",
+        "va-printed-cotton-is-517-1883-768.jpg"
+      ],
+      "shows": "Printed cotton, small dark sprays in offset rows on a white ground, Sanganer, about 1882, V&A IS.517-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481223",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-sanganer-cotton-823-1852": {
+      "files": [
+        "va-sanganer-cotton-823-1852-500.jpg",
+        "va-sanganer-cotton-823-1852-768.jpg"
+      ],
+      "shows": "Part of a length of block-printed cotton with a repeating floral design in red and green on a white ground, Sanganer, about 1850, V&A 823-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O147901",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-sanganer-cotton-823a-1852": {
+      "files": [
+        "va-sanganer-cotton-823a-1852-500.jpg",
+        "va-sanganer-cotton-823a-1852-768.jpg"
+      ],
+      "shows": "A length of block-printed cotton with rows of small flowering plants on a white ground, Sanganer, about 1850, V&A 823A-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O77745",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-shawl-ipn-2652": {
+      "files": [
+        "va-shawl-ipn-2652-500.jpg",
+        "va-shawl-ipn-2652-768.jpg"
+      ],
+      "shows": "Shawl or wrapped garment, fine cotton block printed in red and black on a white ground, Sanganer, 1872, V&A IPN.2652",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O455515",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-shawl-ipn-2652-detail": {
+      "files": [
+        "va-shawl-ipn-2652-detail-500.jpg",
+        "va-shawl-ipn-2652-detail-768.jpg"
+      ],
+      "shows": "Detail of a shawl or wrapped garment, fine cotton block printed in red with rows of stylised plants in black and red on a white ground, with the museum's paper label, Sanganer, 1872, V&A IPN.2652",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O455515",
+      "via": null,
       "retrieved": "2026-12-03",
       "changes": null
     },
@@ -977,6 +1184,76 @@
       "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
       "source": "https://collections.vam.ac.uk/item/O403956",
       "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-waist-cloth-0170-is": {
+      "files": [
+        "va-waist-cloth-0170-is-500.jpg",
+        "va-waist-cloth-0170-is-768.jpg"
+      ],
+      "shows": "Waist cloth or head cover, fine cotton block printed in red and black on a white ground, Sanganer, about 1855 to 1879, V&A 0170(IS)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481174",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-wrapped-garment-4497-is": {
+      "files": [
+        "va-wrapped-garment-4497-is-500.jpg",
+        "va-wrapped-garment-4497-is-960.jpg"
+      ],
+      "shows": "Detail of a wrapped garment, fine cotton block printed with flowering sprigs in red and black on a white ground above an end band of large red flowering plants, Sanganer, about 1855 to 1879, V&A 4497(IS)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481213",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
+    },
+    "va-wrapped-garment-4497-is-end": {
+      "files": [
+        "va-wrapped-garment-4497-is-end-500.jpg",
+        "va-wrapped-garment-4497-is-end-768.jpg"
+      ],
+      "shows": "Wrapped garment, fine cotton block printed with a repeating floral motif in red and black, its ends with bands of a larger floral design in red, Sanganer, about 1855 to 1879, V&A 4497(IS)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481213",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "washing-after-printing-drawing": {
+      "files": [
+        "washing-after-printing-drawing-500.jpg",
+        "washing-after-printing-drawing-960.jpg"
+      ],
+      "shows": "A drawing of printed cloth washed under a tap in a tank and wrung out, from D'source's documentation \"Sanganer Block Printing\", captioned: after the ink dries, it is washed again",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "washing-cloth-tank-drawing": {
+      "files": [
+        "washing-cloth-tank-drawing-500.jpg",
+        "washing-cloth-tank-drawing-960.jpg"
+      ],
+      "shows": "A drawing of a man washing a length of cloth in a tank, from D'source's documentation \"Sanganer Block Printing\", captioned: clothes brought from market are washed off thoroughly for any dirt and starches",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     },
@@ -1008,76 +1285,6 @@
       "retrieved": "2026-12-03",
       "changes": "cropped"
     },
-    "va-sanganer-cotton-823-1852": {
-      "files": [
-        "va-sanganer-cotton-823-1852-500.jpg",
-        "va-sanganer-cotton-823-1852-768.jpg"
-      ],
-      "shows": "Part of a length of block-printed cotton with a repeating floral design in red and green on a white ground, Sanganer, about 1850, V&A 823-1852",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O147901",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-sanganer-cotton-823a-1852": {
-      "files": [
-        "va-sanganer-cotton-823a-1852-500.jpg",
-        "va-sanganer-cotton-823a-1852-768.jpg"
-      ],
-      "shows": "A length of block-printed cotton with rows of small flowering plants on a white ground, Sanganer, about 1850, V&A 823A-1852",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O77745",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "dress-materials-stacked": {
-      "files": [
-        "dress-materials-stacked-500.jpg",
-        "dress-materials-stacked-960.jpg"
-      ],
-      "shows": "Dress materials in different colours and motifs, stacked, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/products",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "raghunandan-tangoria-printing": {
-      "files": [
-        "raghunandan-tangoria-printing-500.jpg",
-        "raghunandan-tangoria-printing-960.jpg"
-      ],
-      "shows": "Shri Raghunandan Tangoria, a craftsperson, showing the process of block printing, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/people-and-place",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "sanjay-chhipa-explaining": {
-      "files": [
-        "sanjay-chhipa-explaining-500.jpg",
-        "sanjay-chhipa-explaining-960.jpg"
-      ],
-      "shows": "Sanjay Chhipa, a craftsperson, explaining the process of block printing, from D'source's documentation \"Block Printing - Sanganer\"",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/people-and-place",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
     "women-artisans-printing": {
       "files": [
         "women-artisans-printing-500.jpg",
@@ -1092,182 +1299,17 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
-    "bagru-sari-honolulu-3967-1": {
+    "woodfordia-fruticosa-dhawai": {
       "files": [
-        "bagru-sari-honolulu-3967-1-500.jpg",
-        "bagru-sari-honolulu-3967-1-960.jpg"
+        "woodfordia-fruticosa-dhawai-500.jpg",
+        "woodfordia-fruticosa-dhawai-960.jpg"
       ],
-      "shows": "Sari, block printed cotton, Bagru, Rajasthan, first half of the 20th century, Honolulu Museum of Art 3967.1",
-      "author": "Hiart",
-      "licence": "CC0",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Sari_from_India,_Rajasthan,_Bagru,_Honolulu_Museum_of_Art_3967.1.JPG",
+      "shows": "Woodfordia fruticosa, dhawai, a twig with red tubular flowers",
+      "author": "Dinesh Valke",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Dhawai_(Hindi-_धवइ)_(2396497906).jpg",
       "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "besler-1613-tulips": {
-      "files": [
-        "besler-1613-tulips-500.jpg",
-        "besler-1613-tulips-960.jpg"
-      ],
-      "shows": "Tulips, a hand-coloured plate from Basilius Besler's Hortus Eystettensis, 1613",
-      "author": "Basilius Besler",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Besler_H.E._tulipa_1.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "besler-1613-crown-imperial": {
-      "files": [
-        "besler-1613-crown-imperial-500.jpg"
-      ],
-      "shows": "Corona imperialis, a hand-coloured plate from Hortus Eystettensis, 1613",
-      "author": "Basilius Besler and Raphael Custos",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_268)_-Verna,5,3.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "besler-1613-narcissus": {
-      "files": [
-        "besler-1613-narcissus-500.jpg"
-      ],
-      "shows": "Narcissus, a hand-coloured plate from Hortus Eystettensis, 1613",
-      "author": "Basilius Besler",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_185)_-Verna,3,6.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "besler-1613-iris": {
-      "files": [
-        "besler-1613-iris-500.jpg"
-      ],
-      "shows": "Irises, a hand-coloured plate from Hortus Eystettensis, 1613",
-      "author": "Basilius Besler and Servatius Raeven",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Hortus_Eystettensis,_1613_(KU_2894-1_386)_-Verna,8,5.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "redoute-cabbage-rose-cleveland": {
-      "files": [
-        "redoute-cabbage-rose-cleveland-500.jpg",
-        "redoute-cabbage-rose-cleveland-960.jpg"
-      ],
-      "shows": "Cabbage Rose (Rosa centifolia simplex), Henry Joseph Redouté, 1817 to 1824, Cleveland Museum of Art 1959.14",
-      "author": "Henry Joseph Redouté",
-      "licence": "CC0",
-      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Henry_Joseph_Redouté_-_Cabbage_Rose_(Rosa_Centifolia_Simplex)_-_1959.14_-_Cleveland_Museum_of_Art.tif",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "screen-printing-sanganer-2009": {
-      "files": [
-        "screen-printing-sanganer-2009-500.jpg",
-        "screen-printing-sanganer-2009-960.jpg"
-      ],
-      "shows": "Two men printing a length of cloth stretched along a table with a screen; the photographer tags it Sanganer, Jaipur, March 2009",
-      "author": "Carol Mitchell",
-      "licence": "CC BY-ND 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nd/2.0",
-      "source": "https://www.flickr.com/photos/99366248@N00/3667895626",
-      "via": "Flickr",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "washing-cloth-tank-drawing": {
-      "files": [
-        "washing-cloth-tank-drawing-500.jpg",
-        "washing-cloth-tank-drawing-960.jpg"
-      ],
-      "shows": "A drawing of a man washing a length of cloth in a tank, from D'source's documentation \"Sanganer Block Printing\", captioned: clothes brought from market are washed off thoroughly for any dirt and starches",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "mixing-colour-in-tubs": {
-      "files": [
-        "mixing-colour-in-tubs-500.jpg",
-        "mixing-colour-in-tubs-960.jpg"
-      ],
-      "shows": "Two men mixing printing colour in plastic tubs, from D'source's documentation \"Block Printing - Sanganer\", captioned: making of a color by mixing pigment colors, kerosene etc.",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "teak-block-butis-carved": {
-      "files": [
-        "teak-block-butis-carved-500.jpg",
-        "teak-block-butis-carved-960.jpg"
-      ],
-      "shows": "A wooden block with butis carved in its face, seen from below, from D'source's documentation \"Block Printing - Sanganer\", captioned: these blocks are made in teak wood",
-      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "printing-outliners-and-fillers": {
-      "files": [
-        "printing-outliners-and-fillers-500.jpg",
-        "printing-outliners-and-fillers-960.jpg"
-      ],
-      "shows": "A hand pressing a block onto cloth printed with rows of flowers and leaves, from D'source's documentation \"Sanganer Block Printing\", captioned: few blocks work as outliners and few as fillers",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "cloth-dried-in-sun-drawing": {
-      "files": [
-        "cloth-dried-in-sun-drawing-500.jpg",
-        "cloth-dried-in-sun-drawing-960.jpg"
-      ],
-      "shows": "A drawing of a man hanging lengths of washed cloth on a line to dry in the sun, from D'source's documentation \"Sanganer Block Printing\"",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "washing-after-printing-drawing": {
-      "files": [
-        "washing-after-printing-drawing-500.jpg",
-        "washing-after-printing-drawing-960.jpg"
-      ],
-      "shows": "A drawing of printed cloth washed under a tap in a tank and wrung out, from D'source's documentation \"Sanganer Block Printing\", captioned: after the ink dries, it is washed again",
-      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
-      "licence": "CC BY-NC-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
-      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
-      "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": null
     }
