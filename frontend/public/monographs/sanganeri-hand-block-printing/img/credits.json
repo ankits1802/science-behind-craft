@@ -1158,6 +1158,90 @@
       "via": "Flickr",
       "retrieved": "2026-12-03",
       "changes": null
+    },
+    "washing-cloth-tank-drawing": {
+      "files": [
+        "washing-cloth-tank-drawing-500.jpg",
+        "washing-cloth-tank-drawing-960.jpg"
+      ],
+      "shows": "A drawing of a man washing a length of cloth in a tank, from D'source's documentation \"Sanganer Block Printing\", captioned: clothes brought from market are washed off thoroughly for any dirt and starches",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "mixing-colour-in-tubs": {
+      "files": [
+        "mixing-colour-in-tubs-500.jpg",
+        "mixing-colour-in-tubs-960.jpg"
+      ],
+      "shows": "Two men mixing printing colour in plastic tubs, from D'source's documentation \"Block Printing - Sanganer\", captioned: making of a color by mixing pigment colors, kerosene etc.",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "teak-block-butis-carved": {
+      "files": [
+        "teak-block-butis-carved-500.jpg",
+        "teak-block-butis-carved-960.jpg"
+      ],
+      "shows": "A wooden block with butis carved in its face, seen from below, from D'source's documentation \"Block Printing - Sanganer\", captioned: these blocks are made in teak wood",
+      "author": "Bibhudutta Baral, Anisha Crasto and Anushree Kumar, NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/block-printing-sanganer/tools-and-raw-materials",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "printing-outliners-and-fillers": {
+      "files": [
+        "printing-outliners-and-fillers-500.jpg",
+        "printing-outliners-and-fillers-960.jpg"
+      ],
+      "shows": "A hand pressing a block onto cloth printed with rows of flowers and leaves, from D'source's documentation \"Sanganer Block Printing\", captioned: few blocks work as outliners and few as fillers",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "cloth-dried-in-sun-drawing": {
+      "files": [
+        "cloth-dried-in-sun-drawing-500.jpg",
+        "cloth-dried-in-sun-drawing-960.jpg"
+      ],
+      "shows": "A drawing of a man hanging lengths of washed cloth on a line to dry in the sun, from D'source's documentation \"Sanganer Block Printing\"",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "washing-after-printing-drawing": {
+      "files": [
+        "washing-after-printing-drawing-500.jpg",
+        "washing-after-printing-drawing-960.jpg"
+      ],
+      "shows": "A drawing of printed cloth washed under a tap in a tank and wrung out, from D'source's documentation \"Sanganer Block Printing\", captioned: after the ink dries, it is washed again",
+      "author": "Bibhudutta Baral, Divyadarshan C. S. and Lija M. G., NID Bengaluru",
+      "licence": "CC BY-NC-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0",
+      "source": "https://www.dsource.in/resource/sanganer-block-printing/making-process",
+      "via": "D'source (IDC, IIT Bombay)",
+      "retrieved": "2026-12-03",
+      "changes": null
     }
   }
 }
