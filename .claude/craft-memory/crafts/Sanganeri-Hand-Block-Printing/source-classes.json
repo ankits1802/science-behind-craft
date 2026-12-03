@@ -162,10 +162,11 @@
   "kind": "encyclopedia article",
   "grade": "C",
   "group": "Museums and references",
-  "reason": "Wikipedia article, continuously revised",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C72480": {
   "kind": "compound record",
@@ -1067,10 +1068,11 @@
   "kind": "encyclopedia article",
   "grade": "C",
   "group": "Museums and references",
-  "reason": "Wikipedia article, continuously revised",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://en.wikipedia.org/wiki/Dravyavati_River": {
   "kind": "encyclopedia article",
@@ -1317,6 +1319,35 @@
   "grade": "C",
   "group": "Community and press",
   "reason": "Wikipedia's article on teak, general web",
+  "apart": false
+ },
+ "https://webbook.nist.gov/cgi/cbook.cgi?ID=C81549": {
+  "kind": "compound record",
+  "grade": "B",
+  "group": "Compound records",
+  "reason": "NIST Chemistry WebBook (Standard Reference Database 69), US National Institute of Standards and Technology",
+  "apart": false
+ },
+ "https://www.etvbharat.com/en/offbeat/ancient-craft-of-hand-block-printing-continues-to-thrive-in-sanganer-enn26061403045": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "ETV Bharat, a news site",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O132496/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "apart": false
+ },
+ "https://gaatha.org/Craft-of-India/akola-dabu-printing-process-history/": {
+  "kind": "craft documentation site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Gaatha, a craft documentation and retail site",
+  "byline": "Gaatha",
   "apart": false
  }
 }
