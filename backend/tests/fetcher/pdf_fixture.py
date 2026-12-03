@@ -73,6 +73,33 @@ def pdf_with_resources(
     return _assembled(objects, None)
 
 
+TYPE1_PROGRAM_HEAD = (
+    "%!PS-AdobeFont-1.0: KVPrint\n/Encoding 256 array\n0 1 255 {1 index exch /.notdef put} for\n"
+)
+TYPE1_PROGRAM_TAIL = "readonly def\ncurrentfile eexec\n"
+DESCRIPTOR_ENTRIES = (
+    "/Type /FontDescriptor /FontName /KVPrint /Flags 32 /FontBBox [0 0 1000 1000] /ItalicAngle 0 "
+    "/Ascent 700 /Descent -200 /CapHeight 700 /StemV 80 /FontFile 7 0 R"
+)
+
+
+def pdf_with_differences(drawn: str, *, differences: dict[int, str], built_in: dict[int, str]) -> bytes:
+    named = " ".join(f"{code} /{glyph}" for code, glyph in differences.items())
+    encoding = f"<< /Type /Encoding /BaseEncoding /WinAnsiEncoding /Differences [{named}] >>"
+    program = TYPE1_PROGRAM_HEAD + "".join(f"dup {code} /{glyph} put\n" for code, glyph in built_in.items())
+    font_file = (program + TYPE1_PROGRAM_TAIL).encode("latin-1")
+    objects: dict[int, bytes] = {
+        1: b"<< /Type /Catalog /Pages 2 0 R >>",
+        2: b"<< /Type /Pages /Kids [4 0 R] /Count 1 >>",
+        3: f"<< /Type /Font /Subtype /Type1 /BaseFont /KVPrint /Encoding {encoding} /FontDescriptor 6 0 R >>".encode(),
+        4: f"{PAGE_HEAD} >> /Contents 5 0 R >>".encode(),
+        5: _stream(f"BT /F1 12 Tf 72 720 Td ({_escaped(drawn)}) Tj ET".encode("latin-1")),
+        6: f"<< {DESCRIPTOR_ENTRIES} >>".encode(),
+        7: _stream(font_file, f"/Length1 {len(font_file)} /Length2 0 /Length3 0"),
+    }
+    return _assembled(objects, None)
+
+
 def _stream(data: bytes, entries: str = "") -> bytes:
     head = f"<< {entries} /Length {len(data)} >>" if entries else f"<< /Length {len(data)} >>"
     return head.encode() + b"\nstream\n" + data + b"\nendstream"
