@@ -210,6 +210,7 @@
     },
     "field-black-lumps-761b4e7b2ba2": {
       "files": [
+        "field-black-lumps-761b4e7b2ba2-360.jpg",
         "field-black-lumps-761b4e7b2ba2-500.jpg",
         "field-black-lumps-761b4e7b2ba2-960.jpg"
       ],
@@ -220,7 +221,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/761b4e7b-2ba2-5233-852d-e4fd02228593",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-block-0068408f434d": {
       "files": [
@@ -350,6 +351,7 @@
     },
     "field-bucket-3c21250fe5a4": {
       "files": [
+        "field-bucket-3c21250fe5a4-360.jpg",
         "field-bucket-3c21250fe5a4-500.jpg",
         "field-bucket-3c21250fe5a4-960.jpg"
       ],
@@ -360,10 +362,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/3c21250f-e5a4-5085-a91e-5087bce5a412",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-dried-flowers-80d3fe04f9ab": {
       "files": [
+        "field-dried-flowers-80d3fe04f9ab-360.jpg",
         "field-dried-flowers-80d3fe04f9ab-500.jpg",
         "field-dried-flowers-80d3fe04f9ab-960.jpg"
       ],
@@ -374,10 +377,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/80d3fe04-f9ab-540d-9db2-b3cfc68ed916",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-dried-pieces-574d8cd105d8": {
       "files": [
+        "field-dried-pieces-574d8cd105d8-360.jpg",
         "field-dried-pieces-574d8cd105d8-500.jpg",
         "field-dried-pieces-574d8cd105d8-960.jpg"
       ],
@@ -388,10 +392,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/574d8cd1-05d8-5d74-a94f-311447fdba0b",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-dried-rind-c09774b26473": {
       "files": [
+        "field-dried-rind-c09774b26473-360.jpg",
         "field-dried-rind-c09774b26473-500.jpg",
         "field-dried-rind-c09774b26473-960.jpg"
       ],
@@ -402,10 +407,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/c09774b2-6473-54ba-b424-55c9ee3f8b41",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-dye-recipe-sheet-cb505496e3b9": {
       "files": [
+        "field-dye-recipe-sheet-cb505496e3b9-360.jpg",
         "field-dye-recipe-sheet-cb505496e3b9-500.jpg",
         "field-dye-recipe-sheet-cb505496e3b9-960.jpg"
       ],
@@ -420,6 +426,7 @@
     },
     "field-dyestuffs-468b2927384e": {
       "files": [
+        "field-dyestuffs-468b2927384e-360.jpg",
         "field-dyestuffs-468b2927384e-500.jpg",
         "field-dyestuffs-468b2927384e-960.jpg"
       ],
@@ -430,10 +437,26 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/468b2927-384e-5468-ac2f-e0f7024733ba",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
+    },
+    "field-dyestuffs-9b050a92b082": {
+      "files": [
+        "field-dyestuffs-9b050a92b082-360.jpg",
+        "field-dyestuffs-9b050a92b082-500.jpg",
+        "field-dyestuffs-9b050a92b082-960.jpg"
+      ],
+      "shows": "Two wrinkled brown fruits, one split along its side, beside clear crystals and amber resin on a green sheet",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/9b050a92-b082-5c6b-92a7-84ca8cf1def3",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
     },
     "field-dyestuffs-e786aec4ffd7": {
       "files": [
+        "field-dyestuffs-e786aec4ffd7-360.jpg",
         "field-dyestuffs-e786aec4ffd7-500.jpg",
         "field-dyestuffs-e786aec4ffd7-960.jpg"
       ],
@@ -444,10 +467,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/e786aec4-ffd7-5a31-a145-d4cf2a6901e7",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-gloves-efc51e2f02a6": {
       "files": [
+        "field-gloves-efc51e2f02a6-360.jpg",
         "field-gloves-efc51e2f02a6-500.jpg",
         "field-gloves-efc51e2f02a6-960.jpg"
       ],
@@ -458,7 +482,22 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/efc51e2f-02a6-5706-8be4-b6cec3ff1bf2",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
+    },
+    "field-grounding-rod-a595d443d69d": {
+      "files": [
+        "field-grounding-rod-a595d443d69d-360.jpg",
+        "field-grounding-rod-a595d443d69d-500.jpg",
+        "field-grounding-rod-a595d443d69d-960.jpg"
+      ],
+      "shows": "A long rod with a ribbed dome at one end lying beside an A3 sheet ruled in inches; its record calls it a grounding rod",
+      "author": "Madan Mohan Choudhry",
+      "licence": "IIT Kharagpur field documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/api/field-voices/images/a595d443-d69d-558e-8421-199e0fbdf95d",
+      "via": "Field Repository",
+      "retrieved": "2026-12-03",
+      "changes": "cropped"
     },
     "field-harda-powder-6a480ff324c0": {
       "files": [
@@ -476,20 +515,22 @@
     },
     "field-long-handled-tool-9abe8f980aeb": {
       "files": [
+        "field-long-handled-tool-9abe8f980aeb-360.jpg",
         "field-long-handled-tool-9abe8f980aeb-500.jpg",
         "field-long-handled-tool-9abe8f980aeb-960.jpg"
       ],
-      "shows": "A long-handled tool with a dome of curved prongs at one end, on an A3 one-inch grid; its record calls it a grounding rod",
+      "shows": "A long rod with a ribbed dome at one end, on an A3 sheet ruled in inches; its record calls it a grounding rod",
       "author": "Madan Mohan Choudhry",
       "licence": "IIT Kharagpur field documentation",
       "licenceUrl": null,
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/9abe8f98-0aeb-5605-9a6f-b223c6ec68cc",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-orange-powder-c006db2d7951": {
       "files": [
+        "field-orange-powder-c006db2d7951-360.jpg",
         "field-orange-powder-c006db2d7951-500.jpg",
         "field-orange-powder-c006db2d7951-960.jpg"
       ],
@@ -500,10 +541,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/c006db2d-7951-54b5-a613-658fc27454fd",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-red-powder-0cdcaf8df7f0": {
       "files": [
+        "field-red-powder-0cdcaf8df7f0-360.jpg",
         "field-red-powder-0cdcaf8df7f0-500.jpg",
         "field-red-powder-0cdcaf8df7f0-960.jpg"
       ],
@@ -514,10 +556,11 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/0cdcaf8d-f7f0-5d95-a99b-bbe0139b97d9",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-reddish-sticks-ad9dad855d95": {
       "files": [
+        "field-reddish-sticks-ad9dad855d95-360.jpg",
         "field-reddish-sticks-ad9dad855d95-500.jpg",
         "field-reddish-sticks-ad9dad855d95-960.jpg"
       ],
@@ -528,7 +571,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/ad9dad85-5d95-5be8-8359-004d16f449df",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-scraper-44f9101266e5": {
       "files": [
@@ -546,17 +589,18 @@
     },
     "field-steel-bowl-paste-0971612355f4": {
       "files": [
+        "field-steel-bowl-paste-0971612355f4-360.jpg",
         "field-steel-bowl-paste-0971612355f4-500.jpg",
         "field-steel-bowl-paste-0971612355f4-960.jpg"
       ],
-      "shows": "A steel bowl of pale grey paste with a ladle, on a green sheet",
+      "shows": "A steel bowl of pale grey paste with a ladle, on a green sheet; its record calls them a steel bowl and ladle",
       "author": "Madan Mohan Choudhry",
       "licence": "IIT Kharagpur field documentation",
       "licenceUrl": null,
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/09716123-55f4-5c29-ac62-532cc4be7776",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "field-tray-76cac8b09843": {
       "files": [
@@ -602,6 +646,7 @@
     },
     "field-yellow-lumps-08ad881cb11d": {
       "files": [
+        "field-yellow-lumps-08ad881cb11d-360.jpg",
         "field-yellow-lumps-08ad881cb11d-500.jpg",
         "field-yellow-lumps-08ad881cb11d-960.jpg"
       ],
@@ -612,7 +657,7 @@
       "source": "https://kalavigyan.vercel.app/api/field-voices/images/08ad881c-b11d-53f6-83a9-dfd84e75eb05",
       "via": "Field Repository",
       "retrieved": "2026-12-03",
-      "changes": null
+      "changes": "cropped"
     },
     "four-blocks-one-motif": {
       "files": [
@@ -1103,6 +1148,76 @@
       "retrieved": "2026-12-03",
       "changes": null
     },
+    "va-complete-length-is-534-1883": {
+      "files": [
+        "va-complete-length-is-534-1883-500.jpg",
+        "va-complete-length-is-534-1883-768.jpg"
+      ],
+      "shows": "Complete length of cotton printed with floral sprigs in red, yellow and white on a dark green ground, Sanganer, about 1881 to 1882, V&A IS.534-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481202",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-coverlet-gold-is-537-1883": {
+      "files": [
+        "va-coverlet-gold-is-537-1883-500.jpg",
+        "va-coverlet-gold-is-537-1883-768.jpg"
+      ],
+      "shows": "Coverlet printed with red sprigs in gum overprinted with gold powder on a green ground, Sanganer, about 1881 to 1882, V&A IS.537-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O472209",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-coverlet-sprigs-is-536-1883": {
+      "files": [
+        "va-coverlet-sprigs-is-536-1883-500.jpg",
+        "va-coverlet-sprigs-is-536-1883-768.jpg"
+      ],
+      "shows": "Part of a coverlet block printed with an all-over flowering sprig design in green and red, Sanganer, about 1881 to 1882, V&A IS.536-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481215",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-floral-spray-is-519-1883": {
+      "files": [
+        "va-floral-spray-is-519-1883-500.jpg",
+        "va-floral-spray-is-519-1883-768.jpg"
+      ],
+      "shows": "Part of a complete length of block printed cotton with an all-over floral spray design and borders of scrolling plants, Sanganer, about 1881 to 1882, V&A IS.519-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481762",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-fragments-824-1852": {
+      "files": [
+        "va-fragments-824-1852-500.jpg",
+        "va-fragments-824-1852-768.jpg"
+      ],
+      "shows": "Fragments of white cotton block printed with single stems of small purple flowers, probably Sanganer, about 1850, purchased from the Great Exhibition of 1851, V&A 824-1852",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O472211",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
     "va-printed-cotton-is-517-1883": {
       "files": [
         "va-printed-cotton-is-517-1883-500.jpg",
@@ -1169,6 +1284,20 @@
       "licence": "V&A non-commercial terms",
       "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
       "source": "https://collections.vam.ac.uk/item/O455515",
+      "via": null,
+      "retrieved": "2026-12-03",
+      "changes": null
+    },
+    "va-sprigs-dark-ground-is-530-1883": {
+      "files": [
+        "va-sprigs-dark-ground-is-530-1883-500.jpg",
+        "va-sprigs-dark-ground-is-530-1883-768.jpg"
+      ],
+      "shows": "Cotton block printed with small sprigs of red and yellow flowers on a dark green or blue ground, Sanganer, about 1880, V&A IS.530-1883",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O481203",
       "via": null,
       "retrieved": "2026-12-03",
       "changes": null
@@ -1310,90 +1439,6 @@
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
       "source": "https://commons.wikimedia.org/wiki/File:Dhawai_(Hindi-_धवइ)_(2396497906).jpg",
       "via": "Wikimedia Commons",
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-fragments-824-1852": {
-      "files": [
-        "va-fragments-824-1852-500.jpg",
-        "va-fragments-824-1852-768.jpg"
-      ],
-      "shows": "Fragments of white cotton block printed with single stems of small purple flowers, probably Sanganer, about 1850, purchased from the Great Exhibition of 1851, V&A 824-1852",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O472211",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-sprigs-dark-ground-is-530-1883": {
-      "files": [
-        "va-sprigs-dark-ground-is-530-1883-500.jpg",
-        "va-sprigs-dark-ground-is-530-1883-768.jpg"
-      ],
-      "shows": "Cotton block printed with small sprigs of red and yellow flowers on a dark green or blue ground, Sanganer, about 1880, V&A IS.530-1883",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481203",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-complete-length-is-534-1883": {
-      "files": [
-        "va-complete-length-is-534-1883-500.jpg",
-        "va-complete-length-is-534-1883-768.jpg"
-      ],
-      "shows": "Complete length of cotton printed with floral sprigs in red, yellow and white on a dark green ground, Sanganer, about 1881 to 1882, V&A IS.534-1883",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481202",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-coverlet-gold-is-537-1883": {
-      "files": [
-        "va-coverlet-gold-is-537-1883-500.jpg",
-        "va-coverlet-gold-is-537-1883-768.jpg"
-      ],
-      "shows": "Coverlet printed with red sprigs in gum overprinted with gold powder on a green ground, Sanganer, about 1881 to 1882, V&A IS.537-1883",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O472209",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-floral-spray-is-519-1883": {
-      "files": [
-        "va-floral-spray-is-519-1883-500.jpg",
-        "va-floral-spray-is-519-1883-768.jpg"
-      ],
-      "shows": "Part of a complete length of block printed cotton with an all-over floral spray design and borders of scrolling plants, Sanganer, about 1881 to 1882, V&A IS.519-1883",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481762",
-      "via": null,
-      "retrieved": "2026-12-03",
-      "changes": null
-    },
-    "va-coverlet-sprigs-is-536-1883": {
-      "files": [
-        "va-coverlet-sprigs-is-536-1883-500.jpg",
-        "va-coverlet-sprigs-is-536-1883-768.jpg"
-      ],
-      "shows": "Part of a coverlet block printed with an all-over flowering sprig design in green and red, Sanganer, about 1881 to 1882, V&A IS.536-1883",
-      "author": "© Victoria and Albert Museum, London",
-      "licence": "V&A non-commercial terms",
-      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
-      "source": "https://collections.vam.ac.uk/item/O481215",
-      "via": null,
       "retrieved": "2026-12-03",
       "changes": null
     }
