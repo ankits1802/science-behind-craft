@@ -3640,6 +3640,28 @@
         }
       ]
     },
+    "cf3708b6-3bb9-47bc-a030-28cb5733cafa": {
+      "text": "Hummel showed that alizarin added to a dilute aluminium sulphate solution, partly neutralised with sodium carbonate, soon gives a red insoluble precipitate, especially with a calcium salt present, the colouring matter apparently combining with the aluminium.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "A red-coloured body is very soon produced in the form of an insoluble precipitate, especially if a calcium salt be also present. It would appear in this case that the colouring matter enters into chemical combination with the aluminium,",
+          "locator": "chap. X, p. 148, paragraphs 5074-5077"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "add now t6 the still clear solution a little alizarin, and shake the mixture vigorously, or heat it a little.",
+          "locator": "chap. X, p. 148, paragraphs 5073-5074"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "Make a dilute solution of aluminium sulphate, and render it somewhat basic and more sensitive by neutralising a portion of its sulphuric acid with sodium carbonate",
+          "locator": "chap. X, p. 148, paragraphs 5070-5073"
+        }
+      ]
+    },
     "3d37d656-94f2-49e1-affe-52dd76490b2d": {
       "text": "Hummel wrote that calico printers' dunging, hot solutions of cow dung, arsenate or phosphate of soda, silicate of soda or chalk, fixed the remaining mordant, kept unprinted parts from being mordanted and soiled, and removed the thickening.",
       "field": "CHEMISTRY",
@@ -3705,6 +3727,23 @@
           "sourceId": "a0b18008-6ccb-5d32-862d-b11c75ff799f",
           "quote": "In the process, cloth is first dipped in turkey oil (caustic soda slurry) to remove starch and is then passed through a solution of bleaching powder followed by a washing.",
           "locator": "lines 61-62"
+        }
+      ]
+    },
+    "74ebbddf-bee5-4760-843f-4c14a0dd1888": {
+      "text": "In 1994 Wunderlich and colleagues obtained an X-ray structure of a dimeric alizarin complex, [{Al(L)2(μ-OH)(μ-Ca)}2] with L = aliz2-, in which aluminium occupies both phenolate (1,2) positions and Ca2+ ions bond the two monomers.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "in 1994, Wunderlich et al. obtained an X-ray structure of a dimeric complex [{Al(L)2(μ-OH)(μ-Ca)}2], L = aliz2-, where the aluminum atom occupies both phenolate (1,2) positions [26].",
+          "locator": "section 1, paragraph 9"
+        },
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "The two monomers are bonded by the Ca2+ ions, which coordinate to a pair of alizarinates through oxygens in positions C1 and C9",
+          "locator": "section 1, paragraph 9"
         }
       ]
     },
@@ -3776,6 +3815,65 @@
           "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
           "quote": "Exposure under UV light resulted in degradation of Az-Al2Ox film complex by oxidizing catechol groups to carbonyl.",
           "locator": "abstract, lines 54-56"
+        }
+      ]
+    },
+    "e964720e-dea2-4fb6-b9ed-b5fb7bfe402c": {
+      "text": "In a 2021 study, alizarin bound through its catechol to zinc oxide nanoparticles and spun into nylon showed a colour change, measured as ΔE* in a lightfastness test, 2.6-fold better than nylon dyed directly with alizarin.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "binding onto the ZnO NPs occurred predominantly via the catechol moiety of alizarin.",
+          "locator": "abstract, line 22"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "Cite This: Langmuir 2021, 37, 1446-1455",
+          "locator": "p. 1446, line 5"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "Evaluation of the lightfastness of the DNP-dyed nylon fibers revealed that the changes in color quantified via the distance metric ΔE* of alizarin when embedded in a hybrid material were 2.6-fold better compared to nylon fibers that were directly dyed with alizarin.",
+          "locator": "abstract, lines 24-26"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "We observed that the DNPs displayed a significantly improved thermal stability and photostability compared to the dye itself.",
+          "locator": "introduction, lines 106-108"
+        }
+      ]
+    },
+    "4d3f550b-ba1d-4b6c-9133-cfb6ee3db3b8": {
+      "text": "In a 2025 study under a xenon lamp simulating daylight, alizarin at pH 12 degraded by about 80% over five hours, against 35% under UVA light and 40% under visible light.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "But under visible light, alizarin red S degrades much faster (90%) than alizarin (40%).",
+          "locator": "section 3.3, lines 314-315"
+        },
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "Under the xenon lamp, which simulates daylight, the relative concentration of alizarin decreases sharply over time",
+          "locator": "section 3.3, lines 301-302"
+        },
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "Dyes and Pigments, 2025, 244 (113104)",
+          "locator": "HAL cover page, lines 19-21"
+        },
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "about 80% degradation for both alizarin and alizarin red under xenon light, 35% under UVA light",
+          "locator": "section 3.3, lines 312-313"
+        },
+        {
+          "sourceId": "4f2da543-8401-5210-9cc6-e20aaf562676",
+          "quote": "Figure 3. Photodegradation kinetics of alizarin at pH=12 under different light sources and for an increasing exposure time from 0h to 5h.",
+          "locator": "section 3.3, line 297"
         }
       ]
     },
@@ -3854,6 +3952,38 @@
           "sourceId": "eb2cc789-3c42-5db0-bd0c-7623d1c49176",
           "quote": "Mordant Type Pre-mordanting (%) Meta-mordanting (%) Post-mordanting (%) Unmordanted 45 - - Alum 65 60 54",
           "locator": "p. 93, Table 2, lines 576-578"
+        }
+      ]
+    },
+    "d3a8f6d5-a653-422e-ad1f-ee08f6544ee6": {
+      "text": "In a lightfastness test over 200 hours, nylon fibres dyed directly with alizarin turned yellow and lost 44% of their colour intensity, ΔE* 15.74, while fibres holding alizarin bound to zinc oxide kept their colour, losing 16%, ΔE* 6.06.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "For the alizarin dyed fibers, ΔE* was 15.74, whereas it was 6.06 for the alizarin DNP-dyed fibers.",
+          "locator": "p. 1452, lines 556-557"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "Figure 8. Lightfastness test of alizarin and alizarin-ZnO DNPs containing fibers (1 w% in nylon) exposed to 0.68 W/m2 irradiation at 50 °C.",
+          "locator": "p. 1452, Figure 8 caption, line 573"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "the alizarin-stained fibers turned yellow, whereas the fibers stained with alizarin DNPs retained their color.",
+          "locator": "p. 1452, lines 536-537"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "Although the alizarin-dyed fibers lost more of their color intensity over the course of 200 h (ΔL* 44%), the fibers that were dyed with alizarin DNPs were much less affected (ΔL* 16%).",
+          "locator": "p. 1452, lines 539-542"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "Evaluation of the lightfastness of the DNP-dyed nylon fibers revealed that the changes in color quantified via the distance metric ΔE* of alizarin when embedded in a hybrid material were 2.6-fold better compared to nylon fibers that were directly dyed with alizarin.",
+          "locator": "abstract, lines 24-26"
         }
       ]
     },
@@ -4323,6 +4453,18 @@
         }
       ]
     },
+    "1ee9729a-c623-4d3b-8977-c8e23cc8cdb2": {
+      "text": "Kiel and Heertjes stated that Ca2Al3Az4, a formula given for the calcium–aluminium lake of alizarin (Turkey red), with Az an alizarin molecule minus two hydroxylic hydrogen atoms, was wrong.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "6424008e-275b-5688-b8ce-7d87a8eeaff1",
+          "quote": "Kiel and Heertjes stated that the formula of the calcium-aluminum lake of Az (Turkey Red), i.e., Ca2Al3Az4 (where Az represents an alizarin molecule minus two hydroxylic hydrogen atoms), was wrong.",
+          "locator": "section 1, lines 89-91"
+        }
+      ]
+    },
     "50e31a09-c235-4a3f-a3af-1cc09f3a1b19": {
       "text": "Leucoindigo, the white indigo that reduction makes of indigo in the vat, has the molecular formula C16H12N2O2.",
       "field": "CHEMISTRY",
@@ -4473,6 +4615,28 @@
           "sourceId": "8a32aea5-44f7-5a50-942b-97534f0e5d8e",
           "quote": "Myrobalan (Harde), a strong tannin from the fruit of Chebulic Myrobalan , a flowering evergreen tree, has traditionally been used as a mordant in India (fig.",
           "locator": "§ \"Indian Block-Printed Textiles: Past and Present\""
+        }
+      ]
+    },
+    "a453e1ae-2ffa-4dd7-8f99-290ade274d13": {
+      "text": "Nylon fibres spun with alizarin were yellow, while those spun with alizarin bound through its catechol to zinc oxide nanoparticles were purple, the two differing on the blue-yellow b* axis at 13 against -7.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "The fibers spun from alizarin were yellow, whereas those of the alizarin DNPs were purple.",
+          "locator": "p. 1452, lines 526-527"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "significant differences on the blue-yellow horizontal (b*) axis (13 vs -7, respectively)",
+          "locator": "p. 1452, lines 531-532"
+        },
+        {
+          "sourceId": "90b9dd61-9a38-59cf-8d89-2082026d9291",
+          "quote": "binding onto the ZnO NPs occurred predominantly via the catechol moiety of alizarin.",
+          "locator": "abstract, line 22"
         }
       ]
     },
@@ -4779,6 +4943,38 @@
           "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
           "quote": "FTIR showed Al3+ coordinated to oxygens in C1 and C9, and that in lake 2 the -OH groups in C2 are protonated, being responsible for its low solubility.",
           "locator": "abstract, lines 43-44"
+        }
+      ]
+    },
+    "c207a8cd-eafb-4b11-8b52-fd061b69f664": {
+      "text": "Silva and colleagues found that an alizarin lake made by the literature route, possibly an oligomeric network {[Al(Aliz2-)2(μ-OH)]Na4}n with one resonance at 25.9 ppm, which Soubayrol assigned to octahedral aluminium, does not represent a medieval red lake pigment.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "Lake 1 was synthesized according to literature and compared with lake 2, a reproduction of an artist's pigment.",
+          "locator": "abstract"
+        },
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "Based on this evidence, this work proves that lake 1 does not represent a medieval red lake pigment",
+          "locator": "section 4, Conclusions"
+        },
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "It is possible that in the solid state, lake 1 is formed by an oligomeric network of formula {[Al(Aliz2-)2(μ-OH)]Na4}n.",
+          "locator": "section 3.4"
+        },
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "Lake 1 shows one resonance at 25.9 ppm",
+          "locator": "section 3.4"
+        },
+        {
+          "sourceId": "8d46e29f-627c-5666-ad6b-10c367f01e2d",
+          "quote": "assigned by Soubayrol et al. [27] to an octahedral aluminum",
+          "locator": "section 3.4"
         }
       ]
     },
@@ -5697,6 +5893,33 @@
         }
       ]
     },
+    "80e531e8-355a-4a54-a775-b81e387caaa9": {
+      "text": "Gamble also gives gurjun as the Bengali name of Dipterocarpus alatus, with reddish grey, moderately hard heartwood weighing 50 lbs per cubic foot in his specimen and 38 by Brandis, used for house-building and canoes but not durable.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "wood is used for house-building and canoes, but is not durable.",
+          "locator": "p. 33, line 4318"
+        },
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "Sapwood white ; heartwood reddish grey, moderately hard, smooth, mottled.",
+          "locator": "p. 33, lines 4311-4312"
+        },
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "5. D. alatus, Roxb. Fl. Ind. ii. 614; Hook. Fl. Ind. i. 298; Kurz i. 116. Vern. Gurjun, Beng.; Kanyin, kanyin-pyoo, Burm.",
+          "locator": "p. 33, lines 4309-4310"
+        },
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "Weight: Brandis in Burma List, 1862, No. 11, gives 38lbs.; our specimen gives 50lbs.; Bennett, No. 9, Andaman woods, (Kanyin), gives Weight 49 ibs.",
+          "locator": "p. 33, lines 4316-4317"
+        }
+      ]
+    },
     "fa989e2b-9dab-4a06-b163-6ba402acae90": {
       "text": "Gamble described sissoo, or shisham, as growing gregariously in forest on the banks of sandy, stony torrential rivers in the sub-Himalayan tract, and as cultivated and self-sown in the rest of India's plains.",
       "field": "MATERIALS",
@@ -5721,6 +5944,28 @@
           "sourceId": "5a59127c-ad39-5561-8aef-9b8a90c41dc0",
           "quote": "Cultivated and self-sown in the rest of the plain country of India.",
           "locator": "Dalbergia Sissoo, p. 247, line 14651"
+        }
+      ]
+    },
+    "d8bfa6c8-26af-44fb-bfd5-909175453e91": {
+      "text": "Gamble names Dipterocarpus turbinatus the Gurjun-Oil Tree, vernacular gurjun in Bengali, with rough, moderately hard wood weighing 45 lbs per cubic foot by Skinner, 55 by Kurz and 50 on average in his own specimens.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "1. D. turbinatus, Gaertn. f. ; Hook. Fl. Ind. i. 295; Roxb. Fl. Ind. i.612; Kurzi.114. The Gurjun-Oil Tree. Vern. Gurjun, tiliyagurjun, Beng.",
+          "locator": "p. 31, Dipterocarpus, lines 4248-4250"
+        },
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "A lofty evergreen tree. Wood rough, moderately hard; heartwood reddish grey.",
+          "locator": "p. 32, lines 4252-4253"
+        },
+        {
+          "sourceId": "52674f14-5fc3-5690-98f4-9edc03d1acda",
+          "quote": "Skinner, No. \"64, gives the weight at 45 lbs. and P = 762; Kurz gives 55 Ibs. for the weight, while our specimens average 50 lbs. per cubic foot.",
+          "locator": "p. 32, lines 4258-4259"
         }
       ]
     },
@@ -6114,6 +6359,18 @@
           "sourceId": "0aa663f8-2fc4-5e95-a244-a9540fafac3d",
           "quote": "The tannin compounds in CF are predominantly hydrolyzable tannins, which can be divided into three main types based on structural characteristics: gallotannins, ellagitannins, and chebulic ellagitannins.",
           "locator": "§ \"3.1. Tannins\""
+        }
+      ]
+    },
+    "1eca07ba-af3b-43d1-b238-cbc06649f681": {
+      "text": "Teak wood is hard with porous rings, and its density varies with moisture content, being 660 kg/m3 at 15% moisture content.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "22f6d536-ee9b-56b0-99c0-e74ae82d6b0a",
+          "quote": "Wood texture is hard and rings are porous. The density varies according to moisture content: at 15% moisture content it is 660 kg/m3.",
+          "locator": "paragraph 31"
         }
       ]
     },
@@ -26168,12 +26425,24 @@
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "d252659b-025c-57be-8257-32689291013d": {
-      "title": "Full text of \"The dyeing of textile fabrics\"",
+      "title": "The dyeing of textile fabrics",
       "authors": [],
       "publisher": "archive.org",
       "year": 2016,
       "url": "https://archive.org/stream/dyeingoftextilef00humm/dyeingoftextilef00humm_djvu.txt",
       "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "90b9dd61-9a38-59cf-8d89-2082026d9291": {
+      "title": "Alizarin Grafting onto Ultrasmall ZnO Nanoparticles: Mode of Binding, Stability, and Colorant Studies",
+      "authors": [
+        "Michel P. de Haan, Naveen Balakrishnan, Andriy R. Kuzmyn, Guanna Li, Hendra M. Willemen, Gunnar Seide, Goverdina C. H. Derksen, Bauke Albada, and Han Zuilhof"
+      ],
+      "publisher": null,
+      "year": 2021,
+      "url": "https://edepot.wur.nl/541587",
+      "kind": "PAPER",
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
@@ -26395,6 +26664,18 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "52674f14-5fc3-5690-98f4-9edc03d1acda": {
+      "title": "A manual of Indian timbers: an account of the structure, growth, distribution, and qualities of Indian woods",
+      "authors": [
+        "James Sykes Gamble"
+      ],
+      "publisher": "Calcutta Office of the Superintendent of Govt. Printing",
+      "year": 1881,
+      "url": "https://archive.org/stream/manualofindianti00gambuoft/manualofindianti00gambuoft_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "7dc3b6b1-501b-50af-90ce-3beb86399d87": {
       "title": "Gum arabic - Wikipedia",
       "authors": [],
@@ -26437,6 +26718,16 @@
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643145/",
       "kind": "GOVERNMENT_REPORT",
       "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "22f6d536-ee9b-56b0-99c0-e74ae82d6b0a": {
+      "title": "| Teak foliage and fruits | |",
+      "authors": [],
+      "publisher": "en.wikipedia.org",
+      "year": 2023,
+      "url": "https://en.wikipedia.org/wiki/Teak",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
     },
     "ef17e85e-b599-5009-a1fb-47c9cd3c732f": {

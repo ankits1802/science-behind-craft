@@ -1,1 +1,1306 @@
-{}
+{
+  "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/147": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "GI Registry's public record of application 147, Intellectual Property India",
+    "apart": false
+  },
+  "https://www.origin-gi.com/wp-content/uploads/2017/01/102-sanganeri-hand-block-printing.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Form GI-1 with statement of case filed with the GI Registry by the Calico Printers Co-operative Society, Sanganer; copy hosted by oriGIn",
+    "apart": false
+  },
+  "https://static.fibre2fashion.com/articleresources/PdfFiles/68/6741.pdf": {
+    "kind": "magazine article",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Article in Textile Review, a trade magazine, republished by Fibre2Fashion",
+    "apart": false
+  },
+  "https://archive.org/download/cu31924010093056/cu31924010093056.pdf": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Official catalogue of the Delhi Exhibition, 1902-1903 (Calcutta: Superintendent of Government Printing, 1903)",
+    "apart": false
+  },
+  "https://www.dsource.in/resource/block-printing-sanganer/design": {
+    "kind": "design-school publication",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "D'Source craft documentation, IDC School of Design, IIT Bombay",
+    "apart": false
+  },
+  "https://www.dsource.in/resource/block-printing-sanganer/introduction": {
+    "kind": "design-school publication",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "D'Source craft documentation, IDC School of Design, IIT Bombay",
+    "apart": false
+  },
+  "https://dsource.in/resource/block-printing-sanganer/making-process": {
+    "kind": "design-school publication",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "D'Source craft documentation, IDC School of Design, IIT Bombay",
+    "apart": false
+  },
+  "https://imp-art.org/articles/sanganeri/": {
+    "kind": "reference work",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Impart Encyclopedia of Art, MAP Academy",
+    "apart": false
+  },
+  "https://imp-art.org/articles/indigo/": {
+    "kind": "reference work",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Impart Encyclopedia of Art, MAP Academy",
+    "apart": false
+  },
+  "https://imp-art.org/articles/dabu/": {
+    "kind": "reference work",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Impart Encyclopedia of Art, MAP Academy",
+    "apart": true
+  },
+  "https://imp-art.org/articles/ajrakh/": {
+    "kind": "reference work",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Impart Encyclopedia of Art, MAP Academy",
+    "apart": true
+  },
+  "https://mapacademy.io/article/bagh-print/": {
+    "kind": "reference work",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Impart Encyclopedia of Art, MAP Academy",
+    "apart": true
+  },
+  "https://www.india-seminar.com/2014/660/660_pramod_kumar_gk.htm": {
+    "kind": "magazine article",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Essay in Seminar 660 (2014), a monthly symposium magazine",
+    "year": 2014,
+    "apart": false
+  },
+  "https://gaatha.com/syahi-begar/": {
+    "kind": "craft documentation site",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Gaatha, a craft documentation and retail site",
+    "byline": "Gaatha",
+    "year": 2015,
+    "apart": false
+  },
+  "https://iisjoa.org/sites/default/files/iisjoa/April%202025/Paper%2012.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "IIS University Journal of Arts 14(2), peer-reviewed",
+    "byline": "Gauri Kathju and Radha Kashyap",
+    "apart": false
+  },
+  "https://web.archive.org/web/20250813224018id_/https://iisjoa.org/sites/default/files/iisjoa/April%202025/Paper%2012.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "IIS University Journal of Arts 14(2), peer-reviewed",
+    "byline": "Gauri Kathju and Radha Kashyap",
+    "apart": false
+  },
+  "https://www.nabard.org/gi/GIProductDetails.aspx?Id=64": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "GI page of NABARD, the government-owned development bank",
+    "apart": false
+  },
+  "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs/pdf/Journal_30.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Geographical Indications Journal No. 30, the GI Registry's official journal, publishing application 147",
+    "byline": "Geographical Indications Registry, Government of India",
+    "year": 2009,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Iron_gall_ink": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O147901/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Aluminium_sulfate": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Alizarin": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C72480": {
+    "kind": "compound record",
+    "grade": "B",
+    "group": "Compound records",
+    "reason": "NIST Chemistry WebBook (Standard Reference Database 69), US National Institute of Standards and Technology",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Indigo_dye": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C482893": {
+    "kind": "compound record",
+    "grade": "B",
+    "group": "Compound records",
+    "reason": "NIST Chemistry WebBook (Standard Reference Database 69), US National Institute of Standards and Technology",
+    "year": null,
+    "apart": false
+  },
+  "https://www.frontiersin.org/journals/microbiology/articles/10.3389/fmicb.2018.02196/full": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Frontiers in Microbiology 9, peer-reviewed",
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O77745/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Turkish Journal of Engineering and Environmental Sciences 37, peer-reviewed",
+    "apart": false
+  },
+  "https://web.archive.org/web/20220827214855id_/https://aj.tubitak.gov.tr/engineering/issues/muh-13-37-3/muh-37-3-5-1310-8.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Turkish Journal of Engineering and Environmental Sciences 37, peer-reviewed",
+    "apart": false
+  },
+  "https://doi.org/10.1007/s13659-017-0119-9": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Natural Products and Bioprospecting 7, peer-reviewed",
+    "byline": "Mohd Yusuf, Mohd Shabbir and Faqeer Mohammad",
+    "apart": false
+  },
+  "https://www.metmuseum.org/perspectives/indian-block-printed-textiles": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Essay published by The Metropolitan Museum of Art, 15 November 2016",
+    "byline": "Yael Rosenfield, The Metropolitan Museum of Art",
+    "year": 2016,
+    "apart": false
+  },
+  "https://web.archive.org/web/20241109164722id_/https://www.metmuseum.org/perspectives/indian-block-printed-textiles": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Essay published by The Metropolitan Museum of Art, 15 November 2016",
+    "byline": "Yael Rosenfield, The Metropolitan Museum of Art",
+    "year": 2016,
+    "apart": false
+  },
+  "https://www.downtoearth.org.in/amp/story/environment/dyeing-cotton-fabrics-is-an-ancient-indian-art-30445": {
+    "kind": "magazine article",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Down To Earth, an environment magazine",
+    "apart": false
+  },
+  "https://www.indiawaterportal.org/agriculture/livelihoods/colourful-fabrics-lead-murky-waters": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "India Water Portal, a water news and knowledge site",
+    "year": 2015,
+    "apart": false
+  },
+  "https://archive.org/download/in.ernet.dli.2015.215842/2015.215842.The-Imperial_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Imperial Gazetteer of India, new edition, vol. XXII (1908)",
+    "byline": "Published under the authority of His Majesty's Secretary of State for India in Council (Oxford: Clarendon Press)",
+    "year": 1908,
+    "apart": false
+  },
+  "https://www.csmonitor.com/Arts-Culture/Arts/2012/0223/India-reinvents-its-vibrant-colors": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "The Christian Science Monitor, newspaper",
+    "year": 2012,
+    "apart": false
+  },
+  "https://www.incredibleindia.gov.in/en/rajasthan/sanganeri-hand-block-printing": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Incredible India page of the Ministry of Tourism, Government of India",
+    "apart": false
+  },
+  "https://www.asianage.com/india/all-india/280517/dravyavati-the-river-that-disappeared.html": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "The Asian Age, newspaper, 28 May 2017",
+    "year": 2017,
+    "apart": false
+  },
+  "https://indiaenvironmentportal.org.in/news-clippings/no-court-relief-for-sanganeer-textile-units": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "The Times of India report, clipped on India Environment Portal",
+    "apart": false
+  },
+  "https://jeb.co.in/journal_issues/200701_jan07/paper_22.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Journal of Environmental Biology 28(1), peer-reviewed",
+    "apart": false
+  },
+  "https://www.greentribunal.gov.in/sites/default/files/news_updates/9.%20Action%20taken%20report%20Pg.%20797-847.pdf": {
+    "kind": "tribunal record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Action taken report in the National Green Tribunal's case record, OA 558/2022, with the Tribunal's orders of 2022 and 2023",
+    "byline": "National Green Tribunal, Principal Bench, case record",
+    "apart": false
+  },
+  "https://www.nilamind.com/blogs/blogs/why-monsoon-is-a-slow-time-for-hand-block-printing": {
+    "kind": "shop blog",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Blog of Nilam India, a clothing brand",
+    "apart": false
+  },
+  "https://indiankanoon.org/doc/1968630/": {
+    "kind": "court judgment",
+    "grade": "A",
+    "group": "Government records",
+    "reason": "Judgment of the Rajasthan High Court, 7 March 2003, read on Indian Kanoon",
+    "byline": "Rajasthan High Court, Jaipur Bench",
+    "year": 2003,
+    "apart": false
+  },
+  "https://mausam.imd.gov.in/jaipur/docs/climate.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Climatological booklet of the Meteorological Centre Jaipur, India Meteorological Department",
+    "byline": "Ajit Tyagi, O. P. Singh, S. S. Singh and Surender Kumar, India Meteorological Department",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=eeae69b7-885e-4634-98be-ba8b6d9d8e12": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=98ba16e9-7eb0-4a85-b29a-33b54f8b2084": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=632120f2-d45d-4a2b-b43e-6a0299539751": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=d3d7647f-ac7a-4ebd-b0f5-7614284ea6ce": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=eb9f0b83-d44d-46c9-9ffb-64c4f7c571c6": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s10040-021-02301-7?error=cookies_not_supported&code=1e3d151e-8c98-4375-8397-2190cb40f6ee": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Hydrogeology Journal 29, peer-reviewed",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Jaipur": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://web.archive.org/web/20240124163024id_/https://cgwb.gov.in/cgwbpnm/public/uploads/documents/16856874981667278916file.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "NAQUIM 2.0 inception report, Central Ground Water Board (archived copy)",
+    "byline": "Central Ground Water Board, Western Region, Jaipur",
+    "apart": false
+  },
+  "https://web.archive.org/web/20250611053931id_/https://www.cgwb.gov.in/cgwbpnm/public/uploads/documents/17086006391939785364file.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "State Ground Water Quality Report 2022, Rajasthan, Central Ground Water Board (archived copy)",
+    "byline": "Central Ground Water Board, Western Region, Jaipur",
+    "apart": false
+  },
+  "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs%5CGIR%5C2023%5CJournal_188%5CJournal+188.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Geographical Indications Journal No. 188, the GI Registry's official journal (Kutch Ajrakh)",
+    "apart": true
+  },
+  "https://artsandculture.google.com/story/WAWhhiXYIwIA8A": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Online exhibit by the Crafts Museum, New Delhi, on Google Arts & Culture",
+    "apart": true
+  },
+  "https://irep.ntu.ac.uk/id/eprint/29181/1/PubSub6671_Edwards.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Textile History 47, peer-reviewed; Nottingham Trent University's repository copy",
+    "apart": true
+  },
+  "https://ipindia.nic.in/girindia/journal/Journal_75.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Geographical Indications Journal No. 75, the GI Registry's official journal (Bagh Prints)",
+    "apart": true
+  },
+  "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/183": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "GI Registry's public record of application 183 (Bagru Hand Block Print)",
+    "apart": true
+  },
+  "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs/pdf/Journal_37.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Geographical Indications Journal No. 37, the GI Registry's official journal (Bagru Hand Block Print)",
+    "apart": true
+  },
+  "https://www.bindugopalrao.com/dabu-printing/": {
+    "kind": "magazine article",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Magazine feature by a freelance writer, first in Apparel magazine, on her own site",
+    "apart": true
+  },
+  "https://www.ulm.edu/employee/joydeep/Files/Vegetable%20dyes_pg-118.pdf": {
+    "kind": "conference abstract",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Abstracts of a national workshop and seminar at Silpa-Sadana, Visva-Bharati, 2011",
+    "byline": "Jasminder Kaur; Sambaditya Raj and Prabir Kumar Choudhuri",
+    "apart": true
+  },
+  "https://www.ulm.edu/~joydeep/Files/Vegetable%20dyes_pg-118.pdf": {
+    "kind": "conference abstract",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Abstracts of a national workshop and seminar at Silpa-Sadana, Visva-Bharati, 2011",
+    "byline": "Jasminder Kaur; Sambaditya Raj and Prabir Kumar Choudhuri",
+    "apart": true
+  },
+  "https://koreascience.or.kr/article/JAKO201016637927166.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "The International Journal of Costume Culture, peer-reviewed",
+    "apart": true
+  },
+  "https://doi.org/10.47814/ijssrr.v8i8.2842": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Social Science Research and Review 8(8), peer-reviewed",
+    "apart": false
+  },
+  "https://ijssrr.com/journal/article/download/2842/2010": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Social Science Research and Review 8(8), peer-reviewed",
+    "apart": false
+  },
+  "https://ijssrr.com/journal/article/view/2842": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Social Science Research and Review 8(8), peer-reviewed",
+    "apart": false
+  },
+  "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2022/nov/doc20221128137501.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "List of national awardees for handicrafts released through the Press Information Bureau, Government of India",
+    "byline": "Ministry of Textiles, via the Press Information Bureau",
+    "apart": false
+  },
+  "https://www.wireilla.com/engg/ijmech/papers/4415ijmech02.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Recent Advances in Mechanical Engineering (IJMECH) 4(4)",
+    "byline": "M. L. Meena, G. S. Dangayach and A. Bhardwaj",
+    "apart": false
+  },
+  "https://indiantextilejournal.com/block-and-screen-printing-of-jaipur/": {
+    "kind": "magazine article",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Indian Textile Journal, a trade magazine",
+    "apart": false
+  },
+  "https://www.ijmra.us/project%20doc/2019/IJRSS_FEBRUARY2019/IJMRA-14333.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Research in Social Sciences 9(2), which states double-blind peer review",
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O472037/chintz-unknown": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071640Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=0802874c36396446a8ae88836a17340970c5d9fa051c1164945006de87327465": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+    "byline": "Shilpi Dhall and Nidhi Vats",
+    "year": 2014,
+    "apart": false
+  },
+  "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071614Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=7d216a1134b4ac6dd2a17396417b540bc500993a47e9208bccfbc4970081579e": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+    "byline": "Shilpi Dhall and Nidhi Vats",
+    "year": 2014,
+    "apart": false
+  },
+  "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071542Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=16efcd65782d57cc7fcca0e8dc63aaee7a9708cd33bfcce240dcca171a18d39c": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+    "byline": "Shilpi Dhall and Nidhi Vats",
+    "year": 2014,
+    "apart": false
+  },
+  "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071656Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=e821e240c9f1726c466e48a51078f8dbde4dfffbc0a419e2bcf636ae1b103e1b": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+    "byline": "Shilpi Dhall and Nidhi Vats",
+    "year": 2014,
+    "apart": false
+  },
+  "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071626Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=57f6467f2c32fc1e5a534c63ae075670155708a06568dbee5d874315868a9c2d": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+    "byline": "Shilpi Dhall and Nidhi Vats",
+    "year": 2014,
+    "apart": false
+  },
+  "https://epch.in/sites/default/files/electionofcoa/EPCH-Annual-Report-2025-26.pdf": {
+    "kind": "council report",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Annual report of the Export Promotion Council for Handicrafts, the apex export body for handicrafts under the Ministry of Textiles",
+    "byline": "Export Promotion Council for Handicrafts",
+    "apart": false
+  },
+  "https://bmcchem.biomedcentral.com/articles/10.1186/1752-153X-6-44": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Chemistry Central Journal 6, peer-reviewed",
+    "byline": "Helen Wilson, Chris Carr and Marei Hacke, Chemistry Central Journal 6",
+    "apart": false
+  },
+  "https://web.archive.org/web/20250424025419/https://bmcchem.biomedcentral.com/articles/10.1186/1752-153X-6-44": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Chemistry Central Journal 6, peer-reviewed",
+    "byline": "Helen Wilson, Chris Carr and Marei Hacke, Chemistry Central Journal 6",
+    "apart": false
+  },
+  "https://www.tobunken.go.jp/ccr/pdf/63/6302.pdf": {
+    "kind": "research-institute journal",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Article in Science for Conservation (Hozon Kagaku) 63, the journal of the Tokyo National Research Institute for Cultural Properties",
+    "apart": false
+  },
+  "https://archive.org/stream/artmanufactureso00mukhuoft/artmanufactureso00mukhuoft_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Mukharji's Art-Manufactures of India (Calcutta, 1888), a published book",
+    "byline": "T. N. Mukharji, Calcutta",
+    "year": 1888,
+    "apart": false
+  },
+  "https://web.archive.org/web/20260430103920id_/https://ncbc.nic.in/Writereaddata/cl/rajasthan.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Central list of OBCs for Rajasthan, National Commission for Backward Classes (archived copy)",
+    "byline": "National Commission for Backward Classes",
+    "apart": false
+  },
+  "https://dn721809.ca.archive.org/0/items/wbsl.15419/15419_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "The Rajputana Gazetteer, vol. II (Calcutta: Superintendent of Government Printing, 1879)",
+    "byline": "Superintendent of Government Printing, Calcutta",
+    "year": 1879,
+    "apart": false
+  },
+  "https://artsandculture.google.com/asset/qAHdern7Ol5QrQ": {
+    "kind": "NGO craft archive",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Captioned photograph from the Craft Revival Trust, a craft non-profit, on Google Arts & Culture",
+    "apart": false
+  },
+  "https://artsandculture.google.com/asset/hAHlNy5fiW14NQ": {
+    "kind": "NGO craft archive",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Captioned photograph from the Craft Revival Trust, a craft non-profit, on Google Arts & Culture",
+    "apart": true
+  },
+  "https://eprints.gla.ac.uk/285903/1/285903.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Heritage Science 10, peer-reviewed; the University of Glasgow's repository copy",
+    "apart": false
+  },
+  "https://doi.org/10.1007/s11356-024-32174-8": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Environmental Science and Pollution Research, peer-reviewed",
+    "apart": false
+  },
+  "https://cool.culturalheritage.org/jaic/articles/jaic31-03-003_1.html": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Journal of the American Institute for Conservation 31, peer-reviewed",
+    "apart": false
+  },
+  "https://archive.org/stream/gri_c00033125000912127/gri_c00033125000912127_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Crookes's A Practical Handbook of Dyeing and Calico-Printing (London: Longmans, Green, 1874), a published book",
+    "byline": "William Crookes, London, Longmans, Green",
+    "year": 1874,
+    "apart": false
+  },
+  "https://archive.org/stream/gri_33125009718418/gri_33125009718418_djvu.txt": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Lewis's Block Prints from India for Textiles, Field Museum of Natural History, Anthropology Design Series 1 (Chicago, 1924)",
+    "byline": "Albert Buell Lewis, Field Museum of Natural History, Chicago",
+    "year": 1924,
+    "apart": false
+  },
+  "https://dn790009.ca.archive.org/0/items/dli.csl.8692/8692_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Hadaway's Cotton Painting and Printing in the Madras Presidency (Madras: Government Publications, 1917), a published book",
+    "byline": "W. S. Hadaway, Madras",
+    "year": 1917,
+    "apart": false
+  },
+  "https://ia801801.us.archive.org/13/items/dli.csl.8692/8692_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Hadaway's Cotton Painting and Printing in the Madras Presidency (Madras: Government Publications, 1917), a published book",
+    "byline": "W. S. Hadaway, Madras",
+    "year": 1917,
+    "apart": false
+  },
+  "https://dn760102.eu.archive.org/0/items/dli.csl.8692/8692_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Hadaway's Cotton Painting and Printing in the Madras Presidency (Madras: Government Publications, 1917), a published book",
+    "byline": "W. S. Hadaway, Madras",
+    "year": 1917,
+    "apart": false
+  },
+  "https://archive.org/stream/dictionaryofdyei00oneiiala/dictionaryofdyei00oneiiala_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "O'Neill's A Dictionary of Dyeing and Calico Printing (Philadelphia: H. C. Baird, 1869), a published book",
+    "byline": "Charles O'Neill, with A. A. Fesquet, Philadelphia, H. C. Baird",
+    "year": 1869,
+    "apart": false
+  },
+  "https://theses.gla.ac.uk/8183/1/2017WertzPhD.pdf": {
+    "kind": "thesis",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "PhD thesis, University of Glasgow",
+    "apart": false
+  },
+  "https://hal.sorbonne-universite.fr/hal-02887434/file/Manucript-Zhuang%20et%20al.%20HAL.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Journal of Physical Chemistry C 124, peer-reviewed; the authors' manuscript on HAL",
+    "year": 2020,
+    "apart": false
+  },
+  "https://pure.uva.nl/ws/files/167091119/1-s2.0-S0143720822009214-main.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Dyes and Pigments 210, peer-reviewed; the University of Amsterdam's repository copy",
+    "byline": "Iris Groeneveld, Maria Kanelli, Freek Ariese and Maarten R. van Bommel",
+    "year": 2023,
+    "apart": false
+  },
+  "https://hal.science/hal-05209404/document": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Dyes and Pigments 244, peer-reviewed; the authors' copy on HAL",
+    "year": 2025,
+    "apart": false
+  },
+  "https://www.winterthur.org/charting-chintz-making-the-fabric/": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Essay published by Winterthur Museum, Garden and Library",
+    "apart": false
+  },
+  "https://cool.culturalheritage.org/jaic/articles/jaic34-03-004_2.html": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Journal of the American Institute for Conservation 34, peer-reviewed",
+    "apart": false
+  },
+  "https://www.mdpi.com/2079-6447/2/4/31": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Colorants 2, MDPI, peer-reviewed",
+    "byline": "Leonel C. Silva and others",
+    "apart": false
+  },
+  "https://mdpi-res.com/d_attachment/molecules/molecules-27-04547/article_deploy/molecules-27-04547.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Molecules 27, MDPI, peer-reviewed",
+    "apart": false
+  },
+  "https://arxiv.org/abs/1412.2842": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "arXiv preprint of the paper published in The European Physical Journal E 38 (2015), peer-reviewed",
+    "apart": false
+  },
+  "https://dergipark.org.tr/en/download/article-file/4246551": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Tekstil ve Mühendis (Journal of Textiles and Engineer) 32(137), received and accepted as its first page records",
+    "apart": false
+  },
+  "https://web.archive.org/web/20251021080807/https://bioresourcesbioprocessing.springeropen.com/articles/10.1186/s40643-016-0105-9": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Bioresources and Bioprocessing 3, peer-reviewed (archived copy)",
+    "byline": "Kartikey Kumar Gupta, Kamal Rai Aneja and Deepanshu Rana, Bioresources and Bioprocessing 3",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Curcumin": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://epubl.ktu.edu/object/elaba:158662716/158662716.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Heliyon 9, peer-reviewed",
+    "apart": false
+  },
+  "https://archive.org/stream/dyeingoftextilef00humm/dyeingoftextilef00humm_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Hummel's The Dyeing of Textile Fabrics (London: Cassell, 1886), a published book",
+    "byline": "J. J. Hummel, London, Cassell",
+    "year": 1886,
+    "apart": false
+  },
+  "https://edepot.wur.nl/541587": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Langmuir 37, peer-reviewed; Wageningen University's repository copy",
+    "apart": false
+  },
+  "https://njt.tran.org.ng/article/enhancing-the-dyeing-performance-of-cotton-with-curcumin-a-comparative-study-of-mordant-types-and-application-methods.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Nigerian Journal of Textiles 11",
+    "byline": "S. P. Ukanah and others",
+    "year": 2025,
+    "apart": false
+  },
+  "https://sielc.com/leucoindigo": {
+    "kind": "vendor compound page",
+    "grade": "C",
+    "group": "Compound records",
+    "reason": "Compound page of SIELC Technologies, a chromatography supplier",
+    "apart": false
+  },
+  "https://api.intechopen.com/chapter/pdf-download/1186249.pdf": {
+    "kind": "book chapter",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Chapter in Dye Chemistry: Exploring Colour From Nature to Lab, an edited scholarly book, IntechOpen",
+    "byline": "Tarikul Islam and others",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Punicalagin": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Alum": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Potassium_alum": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Purpurin_(dye)": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Sodium_nitrite": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://blockprinting.org/guides/natural-dyes-and-mordants-for-block-printing/": {
+    "kind": "practitioner site",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Guide on a block printer's own site",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Tannic_acid": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://eprints.ugd.edu.mk/8773/1/ENZYMATIC%20DESIZING%20OF%20COTTON%2C%20A%20REVIEW%2C%20Mojsov%20Kiro.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "International Journal of Management, IT and Engineering 4(1), recorded as peer-reviewed by its university repository",
+    "apart": false
+  },
+  "https://ajpsonline.com/AbstractView.aspx?PID=2021-11-3-1": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Asian Journal of Research in Pharmaceutical Sciences 11(3)",
+    "apart": false
+  },
+  "https://web.archive.org/web/20261114102729/https://pmc.ncbi.nlm.nih.gov/articles/PMC8314846/": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Sugar Tech 23, peer-reviewed (archived copy)",
+    "byline": "G. P. Rao and Priyanka Singh, Sugar Tech",
+    "apart": false
+  },
+  "https://link.springer.com/content/pdf/10.1007/s12649-021-01443-9.pdf?error=cookies_not_supported&code=6aef3bd8-929c-4cca-882e-9fbbd0ac3a77": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Waste and Biomass Valorization 12, peer-reviewed",
+    "byline": "Benson Dulo and others",
+    "apart": false
+  },
+  "https://archive.org/stream/manualofindiant00gamb/manualofindiant00gamb_djvu.txt": {
+    "kind": "historical primary",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "Gamble's A Manual of Indian Timbers, new edition (London: Sampson Low, Marston, 1902), a published book",
+    "byline": "J. S. Gamble, London, Sampson Low, Marston",
+    "year": 1902,
+    "apart": false
+  },
+  "https://epubs.icar.org.in/index.php/IJAgS/article/download/244/229": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Indian Journal of Agricultural Sciences 80(3), ICAR, peer-reviewed",
+    "byline": "H. S. Jat, J. S. Mann, S. C. Sharma and Roop Chand",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Gum_arabic": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Jaggery": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://indianecologicalsociety.com/wp-content/themes/ecology/volume_pdfs/1692425985.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Indian Journal of Ecology 50(4)",
+    "byline": "Shishpal Choudhary, Kanica Upadhyay, Amol Vasishth and Chandramohan Singh",
+    "apart": false
+  },
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC11643145/": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Molecules 29, MDPI, peer-reviewed",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Terminalia_chebula": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s00604-012-0868-4?error=cookies_not_supported&code=2ae187c4-a22c-4ae2-b1a2-f7c8c35ee39c": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Microchimica Acta 179, peer-reviewed",
+    "byline": "Chika Mouri and Richard Laursen",
+    "apart": false
+  },
+  "https://jmce.a2zjournals.com/index.php/mce/article/download/64/50": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Journal of Mechanical and Construction Engineering 4(2)",
+    "byline": "Babusha Mittal and Priti Kaushik",
+    "apart": false
+  },
+  "https://link.springer.com/article/10.1007/s44274-026-00633-3?error=cookies_not_supported&code=8cd167ef-5987-4b78-88d0-7f959c47e734": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Discover Environment 4, Springer Nature, peer-reviewed",
+    "apart": false
+  },
+  "https://gaatha.org/Craft-of-India/research-rajasthan-sanganeri-block-print/": {
+    "kind": "craft documentation site",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Gaatha's craft archive, a craft documentation and retail site",
+    "byline": "Gaatha",
+    "apart": false
+  },
+  "https://www.nature.com/articles/s40494-025-01729-4?error=cookies_not_supported&code=9ea2aada-31f3-4fe2-9328-9a08b827a9d0": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "npj Heritage Science 13, peer-reviewed",
+    "apart": false
+  },
+  "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0209874&type=printable": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "PLOS ONE 13, peer-reviewed",
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Ochre": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Dravyavati_River": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481213/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://ipindia.gov.in/page-content/geographical-indications-act-1999": {
+    "kind": "statute",
+    "grade": "A",
+    "group": "Government records",
+    "reason": "Act of Parliament, Government of India",
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481762/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481215/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://en.wikipedia.org/wiki/Sanganer": {
+    "kind": "encyclopedia article",
+    "grade": "C",
+    "group": "Museums and references",
+    "reason": "Wikipedia article, continuously revised",
+    "byline": "Wikipedia contributors",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.penn.museum/collections/object/110497": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Penn Museum catalogue record",
+    "byline": "Penn Museum, University of Pennsylvania",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481203/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481184/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O472209/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.penn.museum/collections/object/125119": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Penn Museum catalogue record",
+    "byline": "Penn Museum, University of Pennsylvania",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O455515/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481174/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O472211/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481223/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://collections.vam.ac.uk/item/O481202/": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": false
+  },
+  "https://www.morungexpress.com/life-dedicated-rajasthans-traditional-dabu-print": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "The Morung Express, newspaper, carrying an IANSlife feature",
+    "apart": true
+  },
+  "https://publications.mingei.org/blue-gold/essays/essay-4-fra-sc/": {
+    "kind": "museum publication",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Essay in Blue Gold, the Mingei International Museum's 2024 exhibition publication",
+    "apart": true
+  },
+  "https://nopr.niscpr.res.in/bitstream/123456789/578/1/IJTK%207%281%29%20%282008%29%2093-97.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Indian Journal of Traditional Knowledge 7(1), CSIR, peer-reviewed",
+    "apart": true
+  },
+  "https://www.ipindia.gov.in/storage/uploads/docs-operator/aa9ef4c8-ae0e-4717-9181-52b6a9479b82.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "GI registration list, Intellectual Property India",
+    "apart": true
+  },
+  "https://search.ipindia.gov.in/GIRPublic/Application/Details/1050": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "GI Registry's public record of application 1050 (Kutch Ajrakh)",
+    "apart": true
+  },
+  "https://e-space.mmu.ac.uk/305091/1/Ruth%20Clifford%20MA%20by%20Research%20May%202012.pdf": {
+    "kind": "thesis",
+    "grade": "B",
+    "group": "Scholarship",
+    "reason": "MA by Research thesis, Manchester Metropolitan University",
+    "apart": true
+  },
+  "https://30stades.com/2020/07/01/how-khatris-are-training-tribals-to-keep-alive-500-year-old-hand-block-bagh-printing-technique-in-madhya-pradesh": {
+    "kind": "news feature",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "30 Stades, business news site",
+    "apart": true
+  },
+  "https://ipindia.nic.in/girindia/journal/Supplementary_Journal_1.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Geographical Indications Journal, Supplementary 1 (2008), the GI Registry's official journal (Machilipatnam Kalamkari)",
+    "apart": true
+  },
+  "https://censusindia.gov.in/nada/index.php/catalog/31725/download/34906/22311_1961_SEL.pdf": {
+    "kind": "government record",
+    "grade": "B",
+    "group": "Government records",
+    "reason": "Census of India 1961, Andhra Pradesh, selected crafts volume, Office of the Registrar General",
+    "apart": true
+  },
+  "https://www.socialresearchfoundation.com/upoadreserchpapers/6/339/2004210531181%20smita%20jain.pdf": {
+    "kind": "journal article",
+    "grade": "A",
+    "group": "Scholarship",
+    "reason": "Innovation The Research Concept 4(11), December 2019, a journal of the Social Research Foundation",
+    "apart": true
+  },
+  "https://gaatha.com/bagh-block-printing/": {
+    "kind": "craft documentation site",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Gaatha, a craft documentation and retail site",
+    "apart": true
+  },
+  "https://collections.vam.ac.uk/item/O78277/bed-curtain-unknown": {
+    "kind": "museum record",
+    "grade": "B",
+    "group": "Museums and references",
+    "reason": "Victoria and Albert Museum catalogue record",
+    "year": null,
+    "apart": true
+  },
+  "https://www.aiacaonline.org/craftkatha-pop-up/dabu-print": {
+    "kind": "practitioner site",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Craft page of the All India Artisans and Craftworkers Welfare Association",
+    "apart": true
+  },
+  "https://enrouteindianhistory.com/mud-in-textiles-the-art-of-block-printing-in-rajasthan/": {
+    "kind": "blog",
+    "grade": "C",
+    "group": "Community and press",
+    "reason": "Enroute Indian History, a history blog",
+    "byline": "Anoushka Jain",
+    "apart": true
+  }
+}
