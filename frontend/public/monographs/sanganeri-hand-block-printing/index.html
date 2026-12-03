@@ -3390,7 +3390,8 @@ body.kv-has-player #toasts { bottom: 112px; }
 #fig-story .sp-post { fill: none; stroke: var(--earth-4); stroke-width: 7; stroke-linecap: round; }
 #fig-story .sp-pin { fill: none; stroke: var(--ink-2); stroke-width: 2; stroke-linecap: round; }
 @media print { #fig-words .fig-key { display: none; } #fig-words .gl-e[hidden] { display: grid; } #reading .st > summary .rd-h::after { content: none; } #reading .st::details-content { content-visibility: visible; display: block; } #reading .lg-seg { display: none; } #reading .tr { display: block; } #reading .tr > .l-hi { display: none; } #reading .tr > .l-ur { display: none; } #reading:has(#reading-lang-hi:checked) .tr > .l-en { display: none; } #reading:has(#reading-lang-ur:checked) .tr > .l-en { display: none; } #reading:has(#reading-lang-hi:checked) .tr > .l-hi { display: block; } #reading:has(#reading-lang-ur:checked) .tr > .l-ur { display: block; } #fig-story .sp-list { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-story .sp { break-inside: avoid; } }
-#fig-field-recipe .rc-grid { display: grid; gap: var(--space-5) var(--space-6); align-items: start; }
+#fig-field-recipe .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); align-items: start; }
+#fig-field-recipe .rc-grid > * { min-width: 0; }
 @media (min-width: 1024px) { #fig-field-recipe .rc-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); } }
 #fig-field-recipe .rc-photo .ph { background: var(--sunk); aspect-ratio: 3 / 4; }
 #fig-field-recipe .rc-photo img { width: 100%; height: 100%; object-fit: contain; }
