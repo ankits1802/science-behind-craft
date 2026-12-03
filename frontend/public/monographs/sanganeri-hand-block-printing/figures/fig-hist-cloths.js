@@ -11,6 +11,6 @@ BP.figure('fig-hist-cloths', function (fig, kit) {
       if (on) drawing.setAttribute('data-on', 'seal');
       else drawing.removeAttribute('data-on');
     });
-    kit.say(on ? 'Cloths dated by their octroi seals: the head-dress of 1799 and the dupattas of 1853 and 1906.' : 'Every dated cloth shown.');
+    kit.say(on ? 'Cloths dated by their octroi seals: the head-dress and a dupatta of 1799, and the dupattas of 1853 and 1906.' : 'All thirteen dated cloths shown.');
   });
 });
