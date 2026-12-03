@@ -98,6 +98,18 @@ Round 2's defects are in `review-round2.md` beside this file, D1 to D49, from re
 - **Phone layouts (D22, D39, D42).** At 360 px, a two-column row of label and text becomes the label above the text at full width. A wide table becomes one card per row.
 - **No blank column, labels of 12 px or more, readable in dark mode** (D10, D11, D13, D16, D17, D21, D26, D28, D44).
 
+## Rules from Agra's review round 1 (2026-12-04)
+
+Round 1's defects are in `review-round1.md` beside this file, D1 to D60, from render 47209203207 of commit 5196dd54. The review numbers chapters with the masthead as 01, so its chapter NN is file NN-1. Answer every defect in your chapters, by number, in your notes. Sanganeri's rules above still hold, and round 1 found these broken again:
+
+- **No placeholders.** A material is drawn in its colour token, or shown in its photograph. Never an outline, an empty box, a beige oval or uncoloured words (D9, D13, D14, D32). If no fact gives its colour, use a photograph from `img/`.
+- **Draw the mechanism, not a stock chart.** No bar or range chart where the storyboard designed a drawing (D16, D17, D18, D28, D30, D48, D49, D52). If the facts cannot carry the designed form, choose another drawing they can carry, and say why in your notes. Never a stock chart.
+- **The page's motif is the traced flower** (`fig-` in chapter 1), cut in crisp stone pieces that meet at thin joins (D1, D23). Never a star, a poppy or clip art.
+- **No pointer cells and no padding.** A cell or aside that only names another figure, or a fact that does not explain Agra's work, goes (D24, D33).
+- **Pictures fit their frames.** No letterboxing or grey bands (D12, D44, D46). No unreadable margin thumbnails (D22, D36).
+- **No blank column at 1440, and labels of 12 px or more at 360** (D6, D8, D26, D27, D36, D40, D45, D54).
+- **Every chapter has an opener picture** where the storyboard gives one (D15).
+
 ## Fix lanes
 
 - Each fix lane works on `craft-lane/agr-fix-<lane>` from `deploy/craft/Agra-Marble-Inlay`, touching only its own chapters' files and their figure scripts, plus `img/`.
