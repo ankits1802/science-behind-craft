@@ -1,6 +1,6 @@
 # Sanganeri Hand Block Printing: state
 
-**Phase:** review (2026-12-03). Round 1 FAILED with 76 defects (`review-round1.md`); six fix lanes answered them (`build-fix-*.md`), merged at 2dc9cdf1 (878 cited sentences with the Hindi and Urdu translations, 127 own sources, 82 numbered figures). Round 2 render: run 47093342105. **Branch:** `craft/Sanganeri-Hand-Block-Printing`, claimed 2026-12-03 by the lead's session on the owner's word. Stitch: `node .claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/stitch.mjs --fetch --with Bagru-Hand-Block-Print --with Kutch-Ajrakh --with Machilipatnam-Kalamkari --with Bagh-Prints-Of-Madhya-Pradesh --with Dabu-Hand-Block-Printing --with Block-Printing-Of-Akola`. Render: `gh workflow run "Craft page" --ref craft/Sanganeri-Hand-Block-Printing -f slug=Sanganeri-Hand-Block-Printing`.
+**Phase:** going LIVE (2026-12-03). Review round 3 PASSED (`review.md`, render 47110355945, page abd29535, `Page: 4f0ea7424503624f`): all 17 chapters and all six gates pass, and the page matches or passes Blue Pottery in every role. Rounds: 1 FAIL (76 defects, `review-round1.md`), 2 FAIL (16 of 17 chapters, 49 defects, `review-round2.md`), 3 PASS (15 small defects). The page: 749 cited sentences with the Hindi and Urdu translations, 117 sources (97 own: A36 B48 C13), 80 numbered figures, first load 1.33 MB, 4.10 MB after scrolling.
 
 ## The design
 
@@ -49,3 +49,20 @@
 
 Reported for retraction (research-repairs.md): `3ec568cd`, `daccd00a`, `53b936f9`, `9de0da7e`, `8a41cd5f`. Duplicates made by the structure bug (decision 0268 fixes it going forward): cite `8554c29f`, never `3ccc072e` or `607560f0`; cite `0b36a8d4`, never `5f9bbd70`; `0efd0885` repeats `4de37203`.
 | 2026-12-03 | lead's session | chem-deep, classification, review 1, six fix lanes | about 3,700,000 in subagent context | 30 to 75 each | 76 defects answered |
+| 2026-12-03 | lead's session | review 2, five round 2 lanes, review 3 | about 3,000,000 in subagent context | 25 to 75 each | PASS |
+
+## Open after go-live (review round 3's small defects)
+
+These are in `review.md`, D1 to D15. None stops a reader. A follow-up run fixes them through a fresh review, because the verdict holds only for the page digest above.
+
+- **D6:** the chemistry runs about 42,300 px at 360; fold Fig. 26 into Fig. 27.
+- **D15:** Jain and Hada, Gaatha and India Water Portal still support 91 sentences between them. No GI text, court order or paper states those facts.
+- **D9:** Fig. 68 retells history and market facts row by row.
+- **D13:** two differ cards link Fig. 40 instead of the map, Fig. 37.
+- **D7:** a V&A photograph in Fig. 53 is squeezed at desktop width.
+- The rest: blank stretches (D4, D10, D12), facts told twice (D5, D8, D11).
+
+Also open:
+- the Hindi and Urdu wait for a reader's review;
+- story panels from the team's comic pictures;
+- tapai's months and Chitroli are found in no source.
