@@ -219,6 +219,50 @@
         }
       ]
     },
+    "05e80fb7-70a0-4854-91f6-22b955dce6d7": {
+      "text": "A survey of Sanganer's Chhipa printers found the units so small that each employee knows the employer, with no hierarchy, and that both sides invite each other at major festivals and family functions.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "These units are very small, and each employee know who the employer is and how to approach them.",
+          "locator": "p. 7, lines 210-211"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "absence of hierarchy in the units there were good employee and employer relationship. In major festivals and family functions both sides invite each other that gives a feeling of extended family.",
+          "locator": "p. 8, lines 216-217"
+        }
+      ]
+    },
+    "aa0ecb27-9404-42dd-9657-ebaed51b47a3": {
+      "text": "About three fourths of the male Chhipa printers surveyed in Sanganer had one more family member working in hand block printing.",
+      "field": "OVERVIEW",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Family Members in the Industry None 0.1 (1) 0.0 One 75.2 (512) 47.1 (16)",
+          "locator": "p. 7, Table 1, lines 188-190"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "About three fourth of the male Chhipa artisans reported that they have one more family member who was involved in the same profession of hand block printing.",
+          "locator": "p. 8, lines 221-222"
+        },
+        {
+          "sourceId": "b185a75e-f9c9-5d71-b703-ce1b5102d9f8",
+          "quote": "Socio-economic status of Chhipa: The Handblock Printers of Sanganer",
+          "locator": "p. 1, title, line 10"
+        }
+      ]
+    },
     "cc7485df-b670-580a-89d3-3db834c22e46": {
       "text": "Alum paste fixes the red dye only where it was applied.",
       "field": "OVERVIEW",
@@ -3504,6 +3548,23 @@
         }
       ]
     },
+    "40944f3d-6f7f-4bf1-a05b-4a6f97a3d7cd": {
+      "text": "Hadaway recorded that printers at Wallajah once made their iron black with jaggery, babul seeds with their skins, and alum, left for only eight days, against three weeks for the usual iron liquor.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "2626c773-4afc-5312-8da0-1b6500429c2f",
+          "quote": "the pot is tightly covered and the contents are allowed to remain in it for three weeks.",
+          "locator": "p. 6, lines 359-360"
+        },
+        {
+          "sourceId": "2626c773-4afc-5312-8da0-1b6500429c2f",
+          "quote": "The receipt for this solution as used by the printers at one time at Wallajah included, besides the jaggery, babul seeds with the outer cover or skin, and alum, but this solution was only allowed to remain for eight days.",
+          "locator": "p. 6, lines 362-364"
+        }
+      ]
+    },
     "c7d060e8-58f9-5433-a0df-529e521ac0ae": {
       "text": "Harda contains tannic acid, which attracts the mordants that are then applied with the wooden blocks.",
       "field": "CHEMISTRY",
@@ -3513,6 +3574,28 @@
           "sourceId": "5cab4b58-4ff3-5cc0-98d7-2e9403d34332",
           "quote": "Washed fabric is treated with myrobalan (harda) which contains tannic acidTannic acid attrads the morda s, which are applied with hand wood",
           "locator": "line 389"
+        }
+      ]
+    },
+    "3d37d656-94f2-49e1-affe-52dd76490b2d": {
+      "text": "Hummel wrote that calico printers' dunging, hot solutions of cow dung, arsenate or phosphate of soda, silicate of soda or chalk, fixed the remaining mordant, kept unprinted parts from being mordanted and soiled, and removed the thickening.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "subsequently soiled, by reason of soluble mordant coming ofl\" the printed parts; and, lastly, to remove the thickening.",
+          "locator": "chap. XI, p. 170, paragraphs 5862-5864"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "The object of this cleansing operation is threefold : first, to fix more completely on the fibre that portion of the mordant which has escaped the action of the ageing process; secondly, to prevent the unprinted (unmordanted) portions of the cloth from becoming mordanted, and thus",
+          "locator": "chap. XI, p. 170, paragraphs 5857-5861"
+        },
+        {
+          "sourceId": "d252659b-025c-57be-8257-32689291013d",
+          "quote": "The next operation is that of \" cleansing,\" or \" dunging,\" in which the pieces are passed in the open width, for two minutes, through hot solutions containing one or more of the following ingredients : cowdung, arsenate of soda, phosphate of soda, silicate of soda, chalk, ttc.",
+          "locator": "chap. XI, aluminium mordants, p. 170, paragraphs 5853-5856"
         }
       ]
     },
@@ -5975,6 +6058,23 @@
         }
       ]
     },
+    "8527c2aa-143a-4095-98f9-4e3f0fac7d0d": {
+      "text": "The handle of an Indian printing block is usually part of the same piece of wood, though occasionally cut from a separate piece and pegged on, Lewis wrote.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The use of wooden blocks to print or stamp designs on cloth, especially cotton, is still quite common in India",
+          "locator": "p. 1, lines 60-61"
+        },
+        {
+          "sourceId": "1b37a85c-d069-5dec-9fa8-2f7f94ca7d65",
+          "quote": "The handle is part of the same piece of wood, as is usually the case, though occasionally it is cut out of a separate piece and pegged on.",
+          "locator": "Fig. 2 caption, lines 126-128"
+        }
+      ]
+    },
     "ac97df34-4876-5a55-ba4f-e78ed0588689": {
       "text": "The resist used for indigo is a mud paste.",
       "field": "MATERIALS",
@@ -6813,6 +6913,23 @@
           "sourceId": "a6afd424-cb4d-5b47-92c4-eb207c4339ad",
           "quote": "Eleven groundwater samples, collected from various locations of Sanganer, were found polluted due to percolation of wastewater into the ground.",
           "locator": "Abstract, lines 21-23"
+        }
+      ]
+    },
+    "15efec41-e2a6-4e10-8edc-71dce85b3e13": {
+      "text": "In a traditional Jaipur painting workshop, the red ochres the artist called geru were found to be powdered mixtures containing kaolinite, talc and iron oxides, some also with calcite and quartz.",
+      "field": "GEOGRAPHY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "6cd7cdd7-dd52-5d08-8dd7-519f70250ab0",
+          "quote": "This included powdered mixtures containing kaolinite, talc, iron oxides (MCH.14), and in some cases calcite and quartz (MCH.17 and MCH.38). The artist used the name geru to describe red ochers.",
+          "locator": "Results, Geru and Ramraj, paragraph 64"
+        },
+        {
+          "sourceId": "6cd7cdd7-dd52-5d08-8dd7-519f70250ab0",
+          "quote": "Characterization of Indian pigments: investigating the color palette of a traditional Jaipuri workshop",
+          "locator": "title"
         }
       ]
     },
@@ -11735,6 +11852,16 @@
       "reliability": "A",
       "page": "Sanganeri-Hand-Block-Printing"
     },
+    "2626c773-4afc-5312-8da0-1b6500429c2f": {
+      "title": "Cotton Painting and Printing in the Madras Presidency (W. S. Hadaway, Madras Government Publications)",
+      "authors": [],
+      "publisher": null,
+      "year": null,
+      "url": "https://ia801801.us.archive.org/13/items/dli.csl.8692/8692_djvu.txt",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
     "d252659b-025c-57be-8257-32689291013d": {
       "title": "Full text of \"The dyeing of textile fabrics\"",
       "authors": [],
@@ -12090,6 +12217,27 @@
       "publisher": "Craft Archive | Research on Indian Handicrafts & Handloom - Indian Craft online",
       "year": 2017,
       "url": "https://gaatha.org/Craft-of-India/research-rajasthan-sanganeri-block-print/",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Sanganeri-Hand-Block-Printing"
+    },
+    "6cd7cdd7-dd52-5d08-8dd7-519f70250ab0": {
+      "title": "Characterization of Indian pigments: investigating the color palette of a traditional Jaipuri workshop - npj Heritage Science",
+      "authors": [
+        "Chari",
+        "Celia S",
+        "Eremin",
+        "Katherine",
+        "Jain",
+        "Anjali",
+        "Kim",
+        "Jinah",
+        "Newman",
+        "Richard"
+      ],
+      "publisher": "Nature",
+      "year": 2025,
+      "url": "https://www.nature.com/articles/s40494-025-01729-4?error=cookies_not_supported&code=9ea2aada-31f3-4fe2-9328-9a08b827a9d0",
       "kind": "WEB_PAGE",
       "reliability": "C",
       "page": "Sanganeri-Hand-Block-Printing"
