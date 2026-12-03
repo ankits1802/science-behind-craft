@@ -1,6 +1,6 @@
 # Blue Pottery of Jaipur: state
 
-**Phase:** review. Round 0 (from the chapter files, during GitHub's Actions outage) DONE at a609fb11: 544 cited sentences, 138 sources, 85 numbered figures, 202 figure elements. Round 1 (CI render, gates, reviewer agent) next. Stitch with `node .claude/craft-memory/crafts/Blue-Pottery-Of-Jaipur/stitch.mjs --fetch --with Nizamabad-Black-Pottery`. Draft PR #275. When the PR's runs do not start, render with `gh workflow run "Craft page" --ref craft/Blue-Pottery-Of-Jaipur -f slug=Blue-Pottery-Of-Jaipur` (once PR #280 is on main).
+**Phase:** review PASSED in round 6 (2026-12-03, CI run 47005667237, page bc0ea6f7025f55c2); going live through PR #275 and the Craft merge workflow. Six review rounds: 8, 15, 13, 18, 18 and 19 of 19 chapters passing. Final page: 449 cited sentences, 83 sources classed by work (A 20, B 46, C 18) plus 8 kin sources counted apart, 77 numbered figures and 100 figure elements, first load 0.99 MB.
 
 ## Held at the start
 
@@ -29,3 +29,16 @@
 
 - **The fact queue is the research bottleneck** (2026-12-02). Five lanes sent about 400 proposals in 30 minutes. The contribution worker checks 4 at once, at about one a minute, so the queue took hours to drain. Next time, send research in smaller waves, or run fewer lanes, and never have lanes poll it: one settle pass after it drains.
 - **The page reader fails on text with a lone surrogate** (2026-12-02, kv-fetcher, `backend/app/fetcher/sandbox.py` line 74). `FetchedPage(text=...)` fails pydantic's `string_unicode` check on a Rajasthan government PDF. The fetch errors instead of cleaning the text. A fix lane should replace lone surrogates before the model is built.
+
+## Open after go-live (round 6's minor defects; none blocks a chapter)
+
+- Wikipedia and CAMEO still carry the raw pastes' colours and two health rows (D4, D8): find primary or official sources.
+- No language switch: no reviewed native-script name is held (D12).
+- The shared-science atlas draws on one kin monograph only (D11).
+- In dark mode, black swatches read as empty boxes (D9).
+- After scrolling the page weighs 6.7 MB against Ajrakh's 4.6 MB (D15): lighter pictures.
+- The rest of round 6's list is in `review.md`.
+
+## Site fixes this run shipped
+
+Decisions 0263 (reader: lone surrogates, lists in table cells), 0264 (titles never file paths or markup), 0265 (a DOI graded by its registry), 0266 (archive copies graded as their works), 0267 (a held source matched to its registry record); the parity hang; the craft render on demand; the review artifact trimmed. Regrades written on the box: 1 + 25 + 23 sources.
