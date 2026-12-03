@@ -58,11 +58,26 @@ Write `.claude/craft-memory/crafts/Sanganeri-Hand-Block-Printing/build-<lane>.md
 - the facts still waiting, by proposal key;
 - the tokens and minutes used.
 
-## Rules from review round 1 (2026-12-03)
+## Rules from Sanganeri's review round 1 (2026-12-03)
 
-The reviewer's defects are in `review.md` beside this file, numbered D1 to D86. Answer every defect in your chapters, and write how each was fixed, by number, in your notes. Two rules hold for every chapter:
+The reviewer's defects are in `review.md` beside this file, numbered D1 to D76. That review read render 47071347655 of commit 9de85e7f. Since then the chem-deep lane added figures to chapters 1 and 5, so figure numbers after about Fig. 19 have shifted by up to four. Match each defect by its figure's title, not its number.
 
-- **No blank column (D86).** At 1440 px the main column must never stand empty beside a margin. A margin holds notes and at most one small picture per spread. Set other pictures beside the figure they illustrate, as plates in the column or in a `.wide` row.
-- **Every figure shows something of its own (D85).** A figure made of pointers ("told in Fig. N") is folded into the figure it points to, or given its own reading.
+Answer every defect in your chapters, and write how each was fixed, by number, in your notes. These rules hold for every chapter:
 
-A material colour is drawn in its `--dye-*` token wherever a published fact names it. The frame holds the tokens; an outlined empty box is only for a colour no fact names. Every 3D figure has a drawn SVG still at first paint that stands alone if WebGL fails, as it may in CI.
+- **No blank column.** At 1440 px the main column never stands empty beside a margin or beside a tall figure (D2, D8, D21, D51, D52, D68). A margin holds notes and at most one small picture per spread.
+- **Every figure shows something of its own.** No pointer rows or cells ("told in Fig. N", "Pictured with Fig. N") (D27, D46). Fold them into the figure they point to, or give them their own reading.
+- **No icon tables.** No grids of identical glyphs, cubes, bowls, sachets, stamps or dots standing for things (D15, D26, D41, D52, D58). Draw the material itself, use a photograph from `img/`, or put the fact in a sentence.
+- **Readable at rest.** Labels are 12 px or more at 360 px (D9, D16, D31, D47, D67). No label sits on a fill or a rule so that it reads as struck through (D35, D36, D37, D43): put it in a light label box or on a leader.
+- **A fact told once.** Draw each fact in one figure; elsewhere, link to it (D25, D39, D44, D53).
+- **No encyclopaedia carries a fact** (D24, D75). Re-source every fact your chapters take from Wikipedia or another general-web page:
+  - to PubChem, NIST, a journal, a reference work or a government record;
+  - propose the new fact with `propose_facts` (a batch of up to 20, keys `sng-fix-<lane>-NNN`; the queue checks about 4 a minute, so send early) and cite it once published (`my_work`);
+  - or cut the sentence if it adds nothing to the cloth.
+- **A picture shows what its caption and its chapter claim** (D1, D6, D12, D49).
+- **Pictures.** You may fetch new open-licence pictures into `img/` and add their entries to `img/credits.json` in the existing format. The lead merges credits.json.
+
+## Fix lanes
+
+- Each fix lane works on `craft-lane/sng-fix-<lane>` from `deploy/craft/Sanganeri-Hand-Block-Printing`, touching only its own chapters' files and their figure scripts, plus `img/`.
+- It writes `build-fix-<lane>.md`.
+- The stitch command, with the six kin crafts, is in `state.md`.
