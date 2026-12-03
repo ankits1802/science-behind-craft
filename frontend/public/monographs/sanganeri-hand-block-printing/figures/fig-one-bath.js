@@ -27,8 +27,8 @@ BP.figure('fig-one-bath', function (fig, kit) {
     var sunWidth = LEFT + WIDTH - x;
     labelBath.setAttribute('x', (LEFT + bathWidth / 2).toFixed(1));
     labelSun.setAttribute('x', (x + sunWidth / 2).toFixed(1));
-    labelBath.style.visibility = bathWidth < 96 ? 'hidden' : '';
-    labelSun.style.visibility = sunWidth < 80 ? 'hidden' : '';
+    labelBath.style.visibility = bathWidth < 120 ? 'hidden' : '';
+    labelSun.style.visibility = sunWidth < 104 ? 'hidden' : '';
   }
 
   function show(state) {

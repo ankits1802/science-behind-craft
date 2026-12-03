@@ -162,10 +162,11 @@
   "kind": "encyclopedia article",
   "grade": "C",
   "group": "Museums and references",
-  "reason": "Wikipedia article, continuously revised",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://webbook.nist.gov/cgi/cbook.cgi?ID=C72480": {
   "kind": "compound record",
@@ -538,51 +539,6 @@
   "year": null,
   "apart": false
  },
- "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071640Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=0802874c36396446a8ae88836a17340970c5d9fa051c1164945006de87327465": {
-  "kind": "journal article",
-  "grade": "A",
-  "group": "Scholarship",
-  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
-  "byline": "Shilpi Dhall and Nidhi Vats",
-  "year": 2014,
-  "apart": false
- },
- "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071614Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=7d216a1134b4ac6dd2a17396417b540bc500993a47e9208bccfbc4970081579e": {
-  "kind": "journal article",
-  "grade": "A",
-  "group": "Scholarship",
-  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
-  "byline": "Shilpi Dhall and Nidhi Vats",
-  "year": 2014,
-  "apart": false
- },
- "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071542Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=16efcd65782d57cc7fcca0e8dc63aaee7a9708cd33bfcce240dcca171a18d39c": {
-  "kind": "journal article",
-  "grade": "A",
-  "group": "Scholarship",
-  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
-  "byline": "Shilpi Dhall and Nidhi Vats",
-  "year": 2014,
-  "apart": false
- },
- "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071656Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=e821e240c9f1726c466e48a51078f8dbde4dfffbc0a419e2bcf636ae1b103e1b": {
-  "kind": "journal article",
-  "grade": "A",
-  "group": "Scholarship",
-  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
-  "byline": "Shilpi Dhall and Nidhi Vats",
-  "year": 2014,
-  "apart": false
- },
- "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ff06dacca0bd4b78c42274ace031d878/20261203/auto/s3/aws4_request&X-Amz-Date=20261203T071626Z&X-Amz-Expires=10&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%223283.pdf%22&response-content-type=application%2Fpdf&X-Amz-Signature=57f6467f2c32fc1e5a534c63ae075670155708a06568dbee5d874315868a9c2d": {
-  "kind": "journal article",
-  "grade": "A",
-  "group": "Scholarship",
-  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
-  "byline": "Shilpi Dhall and Nidhi Vats",
-  "year": 2014,
-  "apart": false
- },
  "https://epch.in/sites/default/files/electionofcoa/EPCH-Annual-Report-2025-26.pdf": {
   "kind": "council report",
   "grade": "B",
@@ -902,7 +858,8 @@
   "reason": "Wikipedia article, continuously revised",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://en.wikipedia.org/wiki/Sodium_nitrite": {
   "kind": "encyclopedia article",
@@ -1067,10 +1024,11 @@
   "kind": "encyclopedia article",
   "grade": "C",
   "group": "Museums and references",
-  "reason": "Wikipedia article, continuously revised",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
   "byline": "Wikipedia contributors",
   "year": null,
-  "apart": false
+  "apart": false,
+  "hide": true
  },
  "https://en.wikipedia.org/wiki/Dravyavati_River": {
   "kind": "encyclopedia article",
@@ -1317,6 +1275,44 @@
   "grade": "C",
   "group": "Community and press",
   "reason": "Wikipedia's article on teak, general web",
+  "apart": false
+ },
+ "https://webbook.nist.gov/cgi/cbook.cgi?ID=C81549": {
+  "kind": "compound record",
+  "grade": "B",
+  "group": "Compound records",
+  "reason": "NIST Chemistry WebBook (Standard Reference Database 69), US National Institute of Standards and Technology",
+  "apart": false
+ },
+ "https://www.etvbharat.com/en/offbeat/ancient-craft-of-hand-block-printing-continues-to-thrive-in-sanganer-enn26061403045": {
+  "kind": "news feature",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "ETV Bharat, a news site",
+  "apart": false
+ },
+ "https://collections.vam.ac.uk/item/O132496/": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Victoria and Albert Museum catalogue record",
+  "apart": false
+ },
+ "https://gaatha.org/Craft-of-India/akola-dabu-printing-process-history/": {
+  "kind": "craft documentation site",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Gaatha, a craft documentation and retail site",
+  "byline": "Gaatha",
+  "apart": false
+ },
+ "https://ndownloader.figshare.com/files/1363105": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Golden Research Thoughts 3(7), January 2014, which states double-blind peer review; copy on figshare",
+  "byline": "Shilpi Dhall and Nidhi Vats",
+  "year": 2014,
   "apart": false
  }
 }
