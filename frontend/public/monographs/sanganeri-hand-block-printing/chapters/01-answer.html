@@ -16,7 +16,8 @@
 #fig-one-bath .rek { fill: none; stroke: var(--dye-syahi, var(--dye-kut)); stroke-width: 0.62; stroke-linejoin: round; stroke-linecap: round; }
 #fig-one-bath .dot { fill: var(--dye-syahi, var(--dye-kut)); }
 #fig-one-bath .band-rule { fill: none; stroke: var(--dye-syahi, var(--dye-kut)); stroke-width: 1.4; }
-#fig-one-bath .ob-front { fill: none; stroke: var(--ink-1); stroke-width: 1.1; stroke-dasharray: 3 2.5; }
+#fig-one-bath .ob-front .fl { fill: none; stroke: var(--ink-1); stroke-width: 1.1; stroke-dasharray: 3 2.5; }
+#fig-one-bath .ob-front .halo { fill: none; stroke: var(--ground); stroke-width: 3.4; }
 #fig-one-bath .ob-edge { fill: none; stroke: var(--ink-2); stroke-width: 1; }
 #fig-one-bath .ln { fill: none; stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
 #fig-one-bath .ln.thin { stroke-width: 0.9; }
@@ -137,7 +138,7 @@
 <rect x="4" y="80" width="320" height="90" fill="url(#fig-one-bath-butis)"/>
 <path class="band-rule" d="M4 174.5H324M4 209.5H324"/>
 <rect x="4" y="177" width="320" height="30" fill="url(#fig-one-bath-butas)"/>
-<path class="ob-front" transform="translate(188 0)" d="M1.7 70L4.25 76L2.8 82L1.1 88L1.74 94L1.37 100L-2.17 106L-4.72 112L-3.04 118L-0.5 124L-0.55 130L-0.49 136L2.47 142L4.88 148L3.02 154L-0.22 160L-0.69 166L-0.35 172L-2.56 178L-4.72 184L-2.77 190L1 196L1.89 202L1.09 208L2.42 214L4.24 220L2.32 226"/>
+<g class="ob-front" transform="translate(188 0)"><path class="halo" d="M1.7 70L4.25 76L2.8 82L1.1 88L1.74 94L1.37 100L-2.17 106L-4.72 112L-3.04 118L-0.5 124L-0.55 130L-0.49 136L2.47 142L4.88 148L3.02 154L-0.22 160L-0.69 166L-0.35 172L-2.56 178L-4.72 184L-2.77 190L1 196L1.89 202L1.09 208L2.42 214L4.24 220L2.32 226"/><path class="fl" d="M1.7 70L4.25 76L2.8 82L1.1 88L1.74 94L1.37 100L-2.17 106L-4.72 112L-3.04 118L-0.5 124L-0.55 130L-0.49 136L2.47 142L4.88 148L3.02 154L-0.22 160L-0.69 166L-0.35 172L-2.56 178L-4.72 184L-2.77 190L1 196L1.89 202L1.09 208L2.42 214L4.24 220L2.32 226"/></g>
 </g>
 <rect class="ob-edge" x="4" y="78" width="320" height="140"/>
 <text class="lab strong ob-l-bath" x="96" y="236" text-anchor="middle">Out of the bath</text>
