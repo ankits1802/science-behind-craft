@@ -2,7 +2,7 @@
 
 Lane `fix-hist`, branch `craft-lane/sng-fix-hist`, made from `deploy/craft/Sanganeri-Hand-Block-Printing` at `99f42162` and merged with it again after the front, chem and tail lanes landed (`26453a23`). Files: `chapters/08-history.html`, `chapters/09-market.html`, `figures/fig-hist-cloths.js`, and `img/` (six new V&A files, six entries in `img/credits.json`). Both figure scripts pass `node --check`.
 
-Stitch passes with the six kin crafts: 729 cited sentences, 129 sources, 82 numbered figures, 29 figure scripts. No browser was used. Every changed SVG was rasterised in scratch with `sharp` (light tokens approximated, Arial for Plex) and fixed for collisions: the dated cloths at 960 and 328, the age ruler, the GI clock and the complaints' two axes.
+Stitch passes with the six kin crafts: 757 cited sentences, 127 sources, 80 numbered figures and 28 figure scripts, after merging the place lane (`0cbabd81`). No browser was used. Every changed SVG was rasterised in scratch with `sharp` (light tokens approximated, Arial for Plex) and fixed for collisions: the dated cloths at 960 and 328, the age ruler, the GI clock and the complaints' two axes.
 
 ## Defects answered (review chapter 09 is `08-history`, chapter 10 is `09-market`)
 
