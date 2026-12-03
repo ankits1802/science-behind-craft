@@ -136,9 +136,16 @@ function kindGroup(source) {
 
 async function heldPage(site, slug) {
   const url = `${site}/api/crafts/${encodeURIComponent(slug)}/page`;
-  const answer = await fetch(url, { headers: { accept: "application/json" } });
-  if (!answer.ok) fail(`${url} answered ${answer.status}; the craft's page could not be read`);
-  return answer.json();
+  for (let attempt = 1; ; attempt += 1) {
+    try {
+      const answer = await fetch(url, { headers: { accept: "application/json" } });
+      if (!answer.ok) fail(`${url} answered ${answer.status}; the craft's page could not be read`);
+      return await answer.json();
+    } catch (error) {
+      if (error instanceof StitchError || attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, 2000 * attempt));
+    }
+  }
 }
 
 function quoted(citation) {
