@@ -1,0 +1,477 @@
+<section class="kv-ch" id="history" data-label="History" data-rail="History" aria-labelledby="history-h">
+<style>
+#history .kick { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#history .fig-body svg { display: block; margin-inline: auto; }
+#history .h-key { display: grid; gap: 10px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#history .h-key li { position: relative; padding-inline-start: 14px; border-inline-start: 1px solid var(--rule-strong); }
+#history .h-key .who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); }
+#history .margin .plate { max-width: 20rem; }
+#history .ax-line { stroke: var(--chart-axis-line); stroke-width: 1; }
+#history .tick { stroke: var(--chart-axis-line); stroke-width: 1; }
+#history .lead { stroke: var(--rule-strong); stroke-width: 1; }
+#history .hl-tag { display: inline-block; margin-bottom: 4px; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#fig-hist-parents .hp-tools { margin-top: 18px; }
+#fig-hist-parents .hp-tree { margin-top: 0; }
+#fig-hist-parents .hp-cols { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-5); border-inline-start: 1px solid var(--ink-3); padding-inline-start: 22px; padding-bottom: var(--space-5); }
+#fig-hist-parents .hp-col { min-width: 0; }
+#fig-hist-parents .hp-land { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-hist-parents .hp-list { display: grid; gap: 12px; margin-top: 10px; }
+#fig-hist-parents .hp-list li { position: relative; min-width: 0; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-hist-parents .hp-who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); }
+#fig-hist-parents .hp-claim::before { content: ""; position: absolute; inset-inline-start: -22px; top: 0.7em; width: 18px; border-top: 2px solid var(--chart-series); }
+#fig-hist-parents .hp-claim.hp-hyp::before { border-top-style: dashed; }
+#fig-hist-parents .hp-ctx { color: var(--ink-2); }
+#fig-hist-parents .hp-ctx::before { content: ""; position: absolute; inset-inline-start: -26px; top: 0.55em; width: 7px; height: 7px; border-radius: 50%; background: var(--ground); border: 1px solid var(--ink-3); }
+#fig-hist-parents .hp-bus { display: none; }
+#fig-hist-parents .hp-child { position: relative; padding: 12px 14px; border: 1px solid var(--ink-1); background: var(--ground); font: 500 var(--text-body-sm)/1.4 var(--font-reading); color: var(--ink-1); }
+#fig-hist-parents .hp-child span { display: block; margin-top: 2px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums; }
+#fig-hist-parents .hp-tree[data-only="ab"] [data-grade="c"] { opacity: 0.28; }
+#fig-hist-parents .hp-foot { display: grid; gap: var(--space-5); align-items: start; }
+#fig-hist-parents .hp-col .plate { max-width: 280px; margin-top: var(--space-5); }
+#fig-hist-parents .hp-next { margin-top: var(--space-5); }
+#fig-hist-parents .fig-legend .ln { stroke: var(--chart-series); stroke-width: 2; }
+#fig-hist-parents .fig-legend .ln.hyp { stroke-dasharray: 4 3; }
+#fig-hist-parents .fig-legend .dot { fill: var(--ground); stroke: var(--ink-3); stroke-width: 1; }
+#fig-hist-tombs .reign { fill: var(--chart-band); }
+#fig-hist-tombs .bar { fill: var(--chart-series); }
+#fig-hist-tombs .bar.ext { fill: var(--chart-series); fill-opacity: 0.35; }
+#fig-hist-tombs .start { fill: var(--ground); stroke: var(--chart-series); stroke-width: 2; }
+#fig-hist-tombs .differ { fill: url(#fig-hist-tombs-hatch); }
+#fig-hist-tombs .hatch-l { stroke: var(--chart-differ); stroke-width: 1.2; }
+#fig-hist-tombs .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#fig-hist-tombs .fig-body svg { max-width: 600px; }
+#fig-hist-tombs .fig-legend .bar { fill: var(--chart-series); }
+#fig-hist-tombs .fig-legend .bar.ext { fill-opacity: 0.35; }
+#fig-hist-tombs .fig-legend .start { fill: var(--ground); stroke: var(--chart-series); stroke-width: 2; }
+#fig-hist-tombs .fig-legend .hatch-k { fill: none; stroke: var(--chart-differ); stroke-width: 1.2; }
+#fig-hist-tombs .fig-legend .reign { fill: var(--chart-band); }
+#fig-hist-hands .sea { fill: var(--map-water); }
+#fig-hist-hands .land-f { fill: var(--map-land-foreign); stroke: var(--map-coast); stroke-width: 0.6; stroke-linejoin: round; }
+#fig-hist-hands .land-i { fill: var(--map-land); stroke: var(--map-border-intl); stroke-width: 0.9; stroke-linejoin: round; }
+#fig-hist-hands .state { fill: none; stroke: var(--map-border-state); stroke-width: 0.5; }
+#fig-hist-hands .route { fill: none; stroke: var(--chart-series); stroke-width: 2.2; stroke-linecap: round; }
+#fig-hist-hands .route.near { stroke: var(--chart-emph); }
+#fig-hist-hands .origin { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-hist-hands .place { fill: var(--ground); stroke: var(--terracotta); stroke-width: 2.6; }
+#fig-hist-hands .edge { fill: none; stroke: var(--chart-series); stroke-width: 2.2; }
+#fig-hist-hands .lab { paint-order: stroke; stroke: var(--map-label-halo); stroke-width: 3px; stroke-linejoin: round; }
+#fig-hist-hands .lab.place-l { fill: var(--ink-1); font-weight: 600; }
+#fig-hist-hands .fig-body svg { max-width: 600px; }
+#fig-hist-hands .fig-legend .route { fill: none; stroke: var(--chart-series); stroke-width: 2.2; }
+#fig-hist-hands .fig-legend .route.near { stroke: var(--chart-emph); }
+#fig-hist-hands .fig-legend .place { fill: var(--ground); stroke: var(--terracotta); stroke-width: 2.2; }
+#fig-hist-hands .fig-legend .origin { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-hist-hands .hh-legend { margin-top: var(--space-3); padding: 14px 16px; border-inline-start: 2px dashed var(--ink-2); }
+#fig-hist-hands .hh-legend p { font: italic 400 var(--text-quote)/1.5 var(--font-reading); color: var(--ink-2); }
+#fig-hist-stones .lk { fill: none; stroke: var(--chart-series); stroke-width: 1.6; }
+#fig-hist-stones .lk.hyp { stroke-dasharray: 4 3; }
+#fig-hist-stones .lk.dif { stroke: var(--chart-differ); }
+#fig-hist-stones .fig-body svg { max-width: 560px; }
+#fig-hist-stones .fig-legend .lk { fill: none; stroke: var(--chart-series); stroke-width: 2; }
+#fig-hist-stones .fig-legend .lk.hyp { stroke-dasharray: 4 3; }
+#fig-hist-stones .fig-legend .lk.dif { stroke: var(--chart-differ); }
+#fig-hist-buyers .hb-rail { position: relative; display: grid; gap: var(--space-5); }
+#fig-hist-buyers .hb-rail::before { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 5px; border-inline-start: 1px solid var(--ink-3); }
+#fig-hist-buyers .hb-row { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-inline-start: 26px; min-width: 0; }
+#fig-hist-buyers .hb-when { position: relative; font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-hist-buyers .hb-when::before { content: ""; position: absolute; inset-inline-start: -25px; top: 0.3em; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-1); }
+#fig-hist-buyers .hb-era .hb-when::before { background: var(--sunk); border: 1px solid var(--ink-1); box-sizing: border-box; }
+#fig-hist-buyers .hb-txt { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-hist-buyers .hb-era .hb-txt { color: var(--ink-2); }
+#fig-hist-buyers .hb-card { min-width: 0; }
+#fig-hist-buyers .hb-card .plate { max-width: 340px; }
+#fig-hist-buyers .hb-card .plate.tall { max-width: 200px; }
+#fig-hist-buyers .hb-card .plate.slim { max-width: 150px; }
+#fig-hist-buyers .hb-card .plate .cap { font-size: var(--text-ui); }
+#fig-hist-schools .hs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-hist-schools .hs-col { min-width: 0; display: grid; gap: var(--space-4); align-content: start; }
+#fig-hist-schools .hs-col > h4 { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); padding-bottom: 6px; border-bottom: 1px solid var(--ink-1); }
+#fig-hist-schools .hs-pair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-hist-schools .hs-pair > .plate { min-width: 0; max-width: 340px; }
+#fig-hist-schools .hs-pair .cap { font-size: var(--text-ui); }
+#fig-hist-schools .hs-note { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#pic-hist-florence { --r: 1.022; }
+#pic-hist-cabinet { --r: 0.825; }
+#pic-hist-frieze { --r: 1.333; }
+#pic-hist-colonnade { --r: 0.75; }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-hist-parents .hp-list li { transition: opacity var(--dur-state) var(--ease-out); } }
+@media (min-width: 768px) {
+  #fig-hist-buyers .hb-rail::before { inset-inline-start: 50%; }
+  #fig-hist-buyers .hb-row { grid-template-columns: minmax(0, 1fr) 7.5rem minmax(0, 1fr); column-gap: var(--space-4); padding-inline-start: 0; align-items: start; }
+  #fig-hist-buyers .hb-when { grid-column: 2; grid-row: 1; justify-self: center; text-align: center; padding: 4px 8px; background: var(--sunk); }
+  #fig-hist-buyers .hb-when::before { display: none; }
+  #fig-hist-buyers .hb-made { grid-column: 1; grid-row: 1; justify-self: end; text-align: end; }
+  #fig-hist-buyers .hb-made .plate { margin-inline-start: auto; }
+  #fig-hist-buyers .hb-drawn { grid-column: 3; grid-row: 1; }
+  #fig-hist-buyers .hb-era .hb-txt { grid-column: 1 / -1; grid-row: 2; max-width: 60ch; justify-self: center; text-align: center; padding: 10px 14px; background: var(--sunk); }
+  #fig-hist-buyers .hb-made .hl-tag, #fig-hist-buyers .hb-made .cap { text-align: end; }
+  #fig-hist-schools .hs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); }
+}
+@media (min-width: 1024px) {
+  #fig-hist-parents .hp-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; border-inline-start: 0; padding-inline-start: 0; padding-bottom: 0; }
+  #fig-hist-parents .hp-col { border-inline-start: 1px solid var(--ink-3); padding-inline-start: 22px; padding-bottom: var(--space-5); }
+  #fig-hist-parents .hp-bus { display: block; height: 0; width: calc(50% + 14px); border-top: 1px solid var(--ink-3); }
+  #fig-hist-parents .hp-child { margin-top: 18px; }
+  #fig-hist-parents .hp-child::before { content: ""; position: absolute; top: -19px; height: 18px; inset-inline-start: calc(25% + 7px); border-inline-start: 1px solid var(--ink-3); }
+}
+@media (min-width: 1200px) {
+  #history .h-split { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #history .h-split > figcaption { grid-column: 1 / -1; }
+  #history .h-split > .fig-body { grid-column: 1; }
+  #history .h-split > .fig-foot { grid-column: 2; margin-top: 18px; }
+  #fig-hist-schools .hs-pair { display: flex; gap: var(--space-3); align-items: flex-start; }
+  #fig-hist-schools .hs-pair > .plate { flex: var(--r) var(--r) 0; max-width: none; }
+}
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="history-h">Whose technique it was, the sources dispute; its road from emperors’ tombs to travellers’ tables they agree on</h2>
+<p class="t-lede"><span class="s" data-src="ed8a1a72">Agra’s marble inlay flourished and reached its peak under the Mughals, especially after the Taj Mahal was built.</span> <span class="s" data-src="bae7a480">The GI application says the artisans perfected its sequence of processes in the 17th century, and that it has remained largely unchanged for over 400 years.</span></p>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate whole" id="pic-hist-detail-1850">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-drawing-taj-pietra-dura-detail-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-drawing-taj-pietra-dura-detail-500.jpg 375w, /monographs/agra-marble-inlay/img/va-drawing-taj-pietra-dura-detail-768.jpg 576w" sizes="(min-width: 1200px) 240px, 100vw" width="576" height="768" alt="A watercolour of an inlaid panel: a flowering plant with orange lily-like flowers and green leaves rising from a striped bulb, framed by a dark cusped border on cream ground." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">One of sixteen details of the pietra dura of the Taj Mahal mounted on one sheet: watercolour, possibly Delhi or Agra, about 1850. V&amp;A 291:1-1871.</p><p class="credit" data-credit="va-drawing-taj-pietra-dura-detail"></p></figcaption>
+</figure></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-hist-parents" data-script="/monographs/agra-marble-inlay/figures/fig-hist-parents.js" data-facts="e6c072df bf6acadd 863778bb 7796af95 e3a22d46 95ecb969 36e75d77 d3d10f8b b510545f 0d75e092 c9def5c9 acb33fef df0caecf aed940b5 0745f8be" aria-labelledby="fig-hist-parents-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-parents-t">Ten claims to the technique’s parents; the records and the paper alone still name both Italy and India</h3>
+<p class="chart-dek"><span class="s" data-src="e6c072df">Cindrić writes that, drawing on the rougher polychrome inlay of earlier centuries, pacchikari reached its apex under the patronage of the emperor Shah Jahan (r. 1628-58).</span></p>
+</figcaption>
+<div class="hp-tools">
+<div class="seg" role="toolbar" aria-label="Which sources the tree shows" data-hp-tools>
+<button type="button" aria-pressed="true" data-only="all">All sources</button><button type="button" aria-pressed="false" data-only="ab" tabindex="-1">Records and papers</button>
+</div>
+</div>
+<div class="fig-body">
+<div class="hp-tree" data-only="all">
+<div class="hp-cols">
+<div class="hp-col">
+<p class="hp-land">Italy and Europe</p>
+<ul class="hp-list">
+<li class="hp-ctx" data-grade="a"><span class="hp-who">Gems &amp; Gemology, 2019</span><span class="s" data-src="bf6acadd">Gems &amp; Gemology says one style of stone inlay emerged in ancient Greece as early as the fifth century BCE, and evolved into slices of carnelian, agates, lapis lazuli and jasper set into marble to create the effect of a painting.</span></li>
+<li class="hp-ctx" data-grade="a"><span class="hp-who">V&amp;A, table top 449-1869</span><span class="s" data-src="863778bb">The V&amp;A says the ancient Roman technique of inlaying coloured stones was revived in Rome in the 1550s.</span></li>
+<li class="hp-ctx" data-grade="a"><span class="hp-who">Gems &amp; Gemology, 2019</span><span class="s" data-src="7796af95">Most historians, Gems &amp; Gemology says, credit the Italians with creating pietra dura in Florence, where it was called commesso di pietre dure, ‘composition of hard stones’.</span></li>
+<li class="hp-claim" data-grade="a"><span class="hp-who">Gems &amp; Gemology, 2019</span><span class="s" data-src="e3a22d46">The Mughals had received gifts of decorative objects with inlay from Italy and had acquired an appreciation for the art.</span></li>
+<li class="hp-claim" data-grade="b"><span class="hp-who">V&amp;A, frieze panel 1534-1855</span><span class="s" data-src="95ecb969">The V&amp;A states that pietra dura was introduced from Italy to the Mughal empire during the reign of Jahangir (r. 1605-1627) and reinterpreted by Indian craftsmen.</span></li>
+<li class="hp-claim hp-hyp" data-grade="c"><span class="hp-who">PBS, The Story of India</span><span class="s" data-src="36e75d77">PBS says the western technique adapted for the Taj Mahal’s inlaid flowers is believed to have been imported to the Mughal court during Jahangir’s reign.</span></li>
+<li class="hp-claim" data-grade="a"><span class="hp-who">Gems &amp; Gemology, 2019</span><span class="s" data-src="d3d10f8b">Gems &amp; Gemology states that European artists brought the technique with them to India to work on the Taj Mahal.</span></li>
+<li class="hp-claim" data-grade="a"><span class="hp-who">Watt, Indian Art at Delhi, 1903</span><span class="s" data-src="b510545f">Watt reported that other writers had long held the Taj’s inlay to be Florentine pietra dura, introduced into India by Austin de Bordeaux.</span></li>
+<li class="hp-claim hp-hyp" data-grade="c"><span class="hp-who">In Perpetual Bloom, 2023</span><span class="s" data-src="0d75e092">Some scholars believe Italian artisans taught local artisans in Mughal workshops, while others think local artisans skilled in softer-stone inlay might have learnt it themselves.</span></li>
+</ul>
+</div>
+<div class="hp-col hp-col-2">
+<p class="hp-land">Persia</p>
+<ul class="hp-list">
+<li class="hp-claim" data-grade="c"><span class="hp-who">Outlook Traveller</span><span class="s" data-src="c9def5c9">Outlook Traveller reports that Shah Jahan brought pietra dura to India in the 17th century, with experts from Persia, when he commissioned the Taj Mahal.</span></li>
+</ul>
+<p class="hp-land hp-next">India</p>
+<ul class="hp-list">
+<li class="hp-claim" data-grade="a"><span class="hp-who">Gems &amp; Gemology, 2019</span><span class="s" data-src="acb33fef">Gems &amp; Gemology also states that parchin kari developed independently in India and entered the monuments of the Mughal empire during the sixteenth century.</span></li>
+<li class="hp-claim hp-hyp" data-grade="a"><span class="hp-who">Watt, Indian Art at Delhi, 1903</span><span class="s" data-src="b510545f">Sir George Birdwood, Watt wrote, upheld it from the nature of its designs as in all probability an indigenous art.</span></li>
+<li class="hp-claim hp-hyp" data-grade="c"><span class="hp-who">Live History India</span><span class="s" data-src="df0caecf">Live History India writes that Humayun, the second Mughal emperor, is credited with introducing inlay as a significant feature of Mughal architecture.</span></li>
+<li class="hp-ctx" data-grade="c"><span class="hp-who">Live History India</span><span class="s" data-src="aed940b5">It counts the Qila-i-Kuhna Mosque in Delhi’s Purana Qila, of 1540, among the earliest examples of inlay work in India, its mihrab adorned with gold and semi-precious stones.</span></li>
+</ul>
+<figure class="plate whole" id="pic-hist-orpheus">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/va-orpheus-panel-delhi-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-orpheus-panel-delhi-500.jpg 375w, /monographs/agra-marble-inlay/img/va-orpheus-panel-delhi-768.jpg 576w" sizes="(min-width: 1024px) 280px, 100vw" width="576" height="768" alt="A watercolour of an arched panel: a seated man in European dress plays a violin under a tree, with a lion, a dog, a deer and a hare around him, inside a yellow and black border." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap"><span class="s" data-src="0745f8be">An Italian or Italian-inspired pietra dura tablet of Orpheus, dated 1648, is set into the back wall of Shah Jahan’s throne in the Diwan-i-Aam of Delhi’s Red Fort, with 318 other inlay panels.</span> Here in a watercolour of about 1845, V&amp;A 292D-1871.</p><p class="credit" data-credit="va-orpheus-panel-delhi"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="hp-bus" aria-hidden="true"></div>
+<p class="hp-child">Parchin kari at the Mughal court<span>its apex under Shah Jahan, r. 1628-58, in Cindrić’s account</span></p>
+</div>
+</div>
+<div class="fig-foot">
+<div class="hp-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="ln"/></svg>A line of descent the source states</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="ln hyp"/></svg>A belief, a credit or a guess the source reports</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="3.5" class="dot"/></svg>Where a source places the technique, or an object that dates it</li></ul>
+<p class="fig-cap">Each claim hangs from the land it names. The records and the paper are the V&amp;A’s two records, Watt’s official catalogue of 1903 and Gems &amp; Gemology; the other four sources are web articles and a broadcaster’s gallery, and the switch above dims them.</p>
+
+</div>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 15 entries</summary><div class="fig-scroll" role="region" aria-label="The claims, as a table" tabindex="0"><table><caption>Each claim to the technique’s parents, by its source</caption><thead><tr><th scope="col">Land</th><th scope="col">Source</th><th scope="col">What it says</th><th scope="col">Drawn as</th></tr></thead><tbody>
+<tr><th scope="row">Italy and Europe</th><td>Gems &amp; Gemology, 2019</td><td>Stone inlay in ancient Greece from the 5th century BCE</td><td>Place</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>V&amp;A, 449-1869</td><td>The Roman technique revived in Rome in the 1550s</td><td>Place</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>Gems &amp; Gemology, 2019</td><td>Most historians credit Florence: commesso di pietre dure</td><td>Place</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>Gems &amp; Gemology, 2019</td><td>Gifts of inlaid objects from Italy to the Mughals</td><td>Stated</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>V&amp;A, 1534-1855</td><td>Introduced from Italy under Jahangir, 1605-1627</td><td>Stated</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>PBS</td><td>Believed imported under Jahangir</td><td>Belief</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>Gems &amp; Gemology, 2019</td><td>European artists came to work on the Taj Mahal</td><td>Stated</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>Watt, 1903</td><td>Other writers: Florentine, introduced by Austin de Bordeaux</td><td>Stated</td></tr>
+<tr><th scope="row">India</th><td>Watt, 1903</td><td>Birdwood: in all probability indigenous</td><td>Belief</td></tr>
+<tr><th scope="row">Italy and Europe; India</th><td>In Perpetual Bloom, 2023</td><td>Italians taught local artisans, or local artisans learnt it themselves</td><td>Belief</td></tr>
+<tr><th scope="row">Italy and Europe</th><td>In Perpetual Bloom, 2023</td><td>The Orpheus tablet, 1648, Delhi</td><td>Object</td></tr>
+<tr><th scope="row">Persia</th><td>Outlook Traveller</td><td>Brought by Shah Jahan with experts from Persia</td><td>Stated</td></tr>
+<tr><th scope="row">India</th><td>Gems &amp; Gemology, 2019</td><td>Developed independently in India, 16th century</td><td>Stated</td></tr>
+<tr><th scope="row">India</th><td>Live History India</td><td>Humayun credited with introducing inlay</td><td>Credit</td></tr>
+<tr><th scope="row">India</th><td>Live History India</td><td>Qila-i-Kuhna Mosque, 1540, among the earliest</td><td>Object</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="22bc1b0f">In Agra, the tomb of Itimad-ud-Daulah marks a transitional phase in Mughal architecture, from the red sandstone of Akbar towards the style of Shah Jahan’s reign.</span> <span class="s" data-src="f42e22ab">It is considered the first Mughal structure in India built entirely of white marble.</span> <span class="s" data-src="b2b1cb0a">Archnet says its pietra dura of semiprecious stones was the first attempt to imitate Persian pottery decoration and tile work, though marble inlay had been practised for many years.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide h-split" id="fig-hist-tombs" data-facts="6eceb241 8396daa5 ebdc66bb a4e31ecd e232a0ab ec77412d 95ecb969 e6c072df" aria-labelledby="fig-hist-tombs-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-tombs-t">Two tombs, six readings: the Taj Mahal begun in 1630, 1631, 1632 or 1633, as each source counts</h3>
+<p class="chart-dek"><span class="s" data-src="bb8a5f96">When the Taj Mahal was built, Gems &amp; Gemology says, parchin kari was used only in the tombs of the emperor’s family, and one of the complex’s four tombs has a cenotaph so decorated.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 278" data-fit role="img" aria-labelledby="fig-hist-tombs-st fig-hist-tombs-sd"><title id="fig-hist-tombs-st">The building years of the tomb of Itimad-ud-Daulah and the Taj Mahal, as each source gives them</title><desc id="fig-hist-tombs-sd">A ruler of years from 1600 to 1660, with the reigns of Jahangir, 1605 to 1627, and Shah Jahan, 1628 to 1658, shaded behind. Tomb of Itimad-ud-Daulah: Archnet, 1622 to 1628; Live History India, 1621 to 1627; the years between their starts and between their ends are hatched as sources that differ. Taj Mahal: Archnet, begun 1630, no end given; UNESCO’s short description, 1631 to 1648; UNESCO’s synthesis and Gems and Gemology, 1632 to 1648 for the mausoleum and to 1653 for the whole complex; a design magazine, a 17-year construction begun in 1633. The years 1630 to 1633, where the four starts differ, are hatched.</desc>
+<defs><pattern id="fig-hist-tombs-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line x1="0" y1="0" x2="0" y2="5" class="hatch-l"/></pattern></defs>
+<rect class="reign" x="48.3" y="22" width="107.1" height="232"/>
+<rect class="reign" x="160.3" y="22" width="146" height="232"/>
+<text class="lab" x="101.9" y="15" text-anchor="middle">Jahangir 1605-27</text>
+<text class="lab" x="233.3" y="15" text-anchor="middle">Shah Jahan 1628-58</text>
+<text class="lab strong" x="24" y="44">Tomb of Itimad-ud-Daulah</text>
+<rect class="differ" x="126.2" y="68" width="4.9" height="8"/><rect class="differ" x="126.2" y="96" width="4.9" height="8"/>
+<rect class="differ" x="155.4" y="68" width="4.9" height="8"/><rect class="differ" x="155.4" y="96" width="4.9" height="8"/>
+<text class="lab" x="24" y="63">Archnet: 1622-1628</text>
+<rect class="bar" x="131.1" y="68" width="29.2" height="8"/>
+<text class="lab" x="24" y="91">Live History India: 1621-1627</text>
+<rect class="bar" x="126.2" y="96" width="29.2" height="8"/>
+<text class="lab strong" x="24" y="128">Taj Mahal</text>
+<rect class="differ" x="170" y="151" width="14.6" height="8"/><rect class="differ" x="170" y="180" width="14.6" height="8"/><rect class="differ" x="170" y="208" width="14.6" height="8"/><rect class="differ" x="170" y="236" width="14.6" height="8"/>
+<text class="lab" x="24" y="147">Archnet: begun 1630</text>
+<circle class="start" cx="170" cy="155" r="4"/>
+<text class="lab" x="24" y="175">UNESCO, short description: 1631-1648</text>
+<rect class="bar" x="174.9" y="180" width="82.7" height="8"/>
+<text class="lab" x="24" y="203">UNESCO and Gems &amp; Gemology: 1632-1648</text>
+<rect class="bar" x="179.7" y="208" width="77.9" height="8"/>
+<rect class="bar ext" x="257.6" y="208" width="24.3" height="8"/>
+<text class="lab" x="285" y="216">1653</text>
+<text class="lab" x="24" y="231">A design magazine: 17 years from 1633</text>
+<rect class="bar" x="184.6" y="236" width="82.7" height="8"/>
+<line class="ax-line" x1="24" y1="254" x2="316" y2="254"/>
+<line class="tick" x1="24" y1="254" x2="24" y2="259"/><line class="tick" x1="72.7" y1="254" x2="72.7" y2="257"/><line class="tick" x1="121.3" y1="254" x2="121.3" y2="259"/><line class="tick" x1="170" y1="254" x2="170" y2="257"/><line class="tick" x1="218.7" y1="254" x2="218.7" y2="259"/><line class="tick" x1="267.3" y1="254" x2="267.3" y2="257"/><line class="tick" x1="316" y1="254" x2="316" y2="259"/>
+<text class="ax" x="24" y="272" text-anchor="middle">1600</text><text class="ax" x="121.3" y="272" text-anchor="middle">1620</text><text class="ax" x="218.7" y="272" text-anchor="middle">1640</text><text class="ax" x="316" y="272" text-anchor="end">1660</text>
+</svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="2" width="22" height="8" class="bar"/></svg>Building years a source gives</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="2" width="22" height="8" class="bar ext"/></svg>The whole complex, after the mausoleum</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4" class="start"/></svg>A start year with no end given</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="2" y1="12" x2="10" y2="0" class="hatch-k"/><line x1="10" y1="12" x2="18" y2="0" class="hatch-k"/></svg>Years where the sources differ</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect x="0" y="0" width="22" height="12" class="reign"/></svg>Reigns, as the V&amp;A and Cindrić date them</li></ul>
+<p class="fig-cap">Each reading is its own bar, drawn from its source’s years and never averaged. The design magazine gives a start and a length, so its bar runs 17 years from 1633.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 readings</summary><div class="fig-scroll" role="region" aria-label="The readings, as a table" tabindex="0"><table><caption>The building years of two tombs, by source</caption><thead><tr><th scope="col">Building</th><th scope="col">Source</th><th scope="col">Begun</th><th scope="col">Finished</th></tr></thead><tbody>
+<tr><th scope="row">Itimad-ud-Daulah</th><td>Archnet</td><td>1622</td><td>1628</td></tr>
+<tr><th scope="row">Itimad-ud-Daulah</th><td>Live History India</td><td>1621</td><td>1627</td></tr>
+<tr><th scope="row">Taj Mahal</th><td>Archnet</td><td>1630</td><td>Not given</td></tr>
+<tr><th scope="row">Taj Mahal</th><td>UNESCO, short description</td><td>1631</td><td>1648</td></tr>
+<tr><th scope="row">Taj Mahal</th><td>UNESCO, synthesis; Gems &amp; Gemology</td><td>1632</td><td>1648, the mausoleum; 1653, the whole complex</td></tr>
+<tr><th scope="row">Taj Mahal</th><td>Core77, a design magazine</td><td>1633</td><td>A 17-year construction</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread">
+<div class="main prose"><details class="differs"><summary>Sources differ on when the two tombs were built</summary><div class="differs-body"><p><span class="s" data-src="6eceb241">Archnet dates the tomb of Itimad-ud-Daulah to 1622-1628.</span> <span class="s" data-src="8396daa5">Live History India dates it to 1621-1627 CE.</span> <span class="s" data-src="ebdc66bb">Archnet’s record of that tomb dates the beginning of the Taj Mahal’s construction to 1630.</span> <span class="s" data-src="a4e31ecd">UNESCO’s short description says the Taj Mahal was built in Agra between 1631 and 1648 by order of Shah Jahan.</span> <span class="s" data-src="e232a0ab">Gems &amp; Gemology and UNESCO’s synthesis start its construction in 1632; the mausoleum was completed in 1648 and the whole complex in 1653.</span> <span class="s" data-src="ec77412d">A design magazine’s account of Agra inlay dates the beginning of the Taj Mahal’s 17-year construction to 1633.</span> <span class="s" data-src="4e30efea">The GI application says Agra’s stone inlays are made exactly as they were in 1633, except that the craft is now applied to souvenirs rather than mausoleums.</span></p></div></details></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="e276e973">More than 20,000 craftsmen and workers are believed to have been employed in building the Taj Mahal.</span> <span class="s" data-src="06b7d156">Gems &amp; Gemology, citing Ebba Koch, names its bricklayers raj, its stonecutters sangtarash, paid for each linear yard of stone they cut, and its stone carvers munabbatkar.</span> <span class="s" data-src="e4a2c671">The parchinkari craftsmen of Agra are believed to be descendants of the craftsmen who built the Taj Mahal.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide h-split" id="fig-hist-hands" data-facts="3ef62ad1 c55b9542" aria-labelledby="fig-hist-hands-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-hands-t">Hands for the Taj, called from Central Asia and Iran; its inlayers, the records say, mostly from Kannauj</h3>
+<p class="chart-dek"><span class="s" data-src="3ef62ad1">Inlayers, stone-cutters, carvers and calligraphers for the Taj Mahal were requisitioned from across the empire and from Central Asia and Iran.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 283" data-fit role="img" aria-labelledby="fig-hist-hands-st fig-hist-hands-sd"><title id="fig-hist-hands-st">Where the Taj Mahal’s craftsmen were called from</title><desc id="fig-hist-hands-sd">A map of northern India and its neighbours to the north-west, with India in the outline of the Survey of India. Agra is marked as the place. Two routes run to Agra from beyond the frame: one from Iran, entering at the west edge, and one from Central Asia, entering at the north-west. A short route runs to Agra from Kannauj, east of it, the town the records name for most of the inlayers.</desc>
+<rect class="sea" x="0" y="0" width="328" height="282.6"/><path class="land-f" d="M133.7 18.1L132.2 18.3L130.8 18.2L128.5 18.4L127 18.6L124.4 19.1L122.1 19L120.4 19.5L118.4 20.3L115.7 20.9L114.8 22.3L113.2 22.8L111.1 24.4L109.2 25L109.2 26.5L106.7 25.6L105.8 26.8L104.4 28.4L103.2 29.7L101.8 30.7L100.4 31.5L99.6 32.9L100.6 33.9L102.3 34.7L103.4 36.3L104.3 37.7L105 39.4L104.9 40.9L106.1 41.8L106.1 43.2L105.7 45.1L105.5 46.6L106.8 47.9L105.3 49.8L104.9 51.4L104.1 52.6L102 53.4L101 54.9L100.1 56L98.3 57.4L98 59.4L96.4 59.9L97.3 62L98.9 63L98.5 64.7L98.6 66.6L98 68.4L96.3 69.2L94.9 69.9L91.7 70.1L89.7 70.4L87.9 70.1L85.9 69.7L81.7 68.5L79.9 68.8L79.2 70.3L80.1 71.9L81 73.7L82.6 74.3L83.7 75.3L84 77.4L85 79L86 80.3L83.5 83.5L81.8 84.6L79.8 85.5L78.1 85L76.8 85.6L74.7 85.8L73.4 87.2L73.7 89.1L72.7 90.5L72.6 92L72.6 93.6L71.8 94.8L70.1 96L69.7 97.4L70.3 99.1L70.2 100.6L70.1 102.5L70.4 104.2L70.9 105.6L69.7 107L68 109.5L66.3 111.1L64.8 111.4L63.2 111.9L61.6 109.9L60.3 108.7L58.9 108L57.3 108.7L58.8 109L56.3 109.1L54.7 109L53.3 107.9L52.2 109.3L50.7 110.8L48.8 111.3L47.4 112.6L45.7 113.4L44.2 113.2L44.6 115.1L46.7 115.4L47 116.8L44.7 117.8L43 118.3L40.7 118.9L39 118.9L37.2 118.4L35.8 118.4L35.4 117L34 117.2L31.7 118.8L30.2 121.2L28.5 123L26.1 123.6L24.1 129.7L24.4 131.2L25 132.6L24.7 135L24.7 136.4L23.7 138.4L24 140L25.3 141.2L24.3 142.4L23 143.3L5.2 148.6L1.8 148.1L0 148.1L0 19.4L1 17.7L0.9 15L1.7 13.6L4.5 12.2L12.3 11.7L13.6 10.5L14.3 9.1L14.4 7.6L15.4 6.6L17 6L21.3 8.2L22.5 9.3L24 9.7L26 9.8L28 9.5L30.1 9.8L33.4 9.5L34.8 9.2L36.9 9.9L38.3 11.4L39.1 12.6L41.4 12.1L42.8 11.1L44.2 12L46 11.9L47.4 12.6L47.5 14.3L48.9 14.9L50.2 16.2L51.3 17.3L52.7 16.4L54.1 15.6L55.1 14.4L56.5 14.2L58 13.2L59.3 12.6L60.8 11.7L62.5 11.1L64 10.2L65.7 10.1L66.8 11.5L68.1 13L70 14.1L71.6 13.4L73 12L72.2 10.1L72 8.2L73.8 6.5L76.5 5.8L78.6 5.7L80 5L81.5 5.9L83.6 6.5L84.9 5L86 3.5L85.6 1.9L84.4 0.7L102 0L106.2 0L106.1 1.5L105.3 3.4L105 4.8L104.9 7.4L104.7 10.1L103.9 12.1L103.7 13.7L104.1 15.8L104.3 17.2L105.1 18.6L105.5 20.1L106.4 21.2L107.8 21.7L109.3 21.6L114.4 18.3L115.8 17L118 16L119.7 16L122.5 15.5L123.4 14L124.1 12.7L125.2 11.7L126.6 11.1L128.9 10.4L130.4 8.7L132.1 7.8L133.6 7.9L135.3 7.4L137.1 8.1L139.4 8.4L138.9 10.3L137.5 10.7L138.6 12.1L140.1 11.9L141.7 11.3L144 10.5L145.7 10.1L146.7 8.8L148.1 8.4L149.6 9.1L151.4 9.3L152.9 9.2L155.4 10.1L156.5 11.6L154.7 10.9L153.2 11.4L150.7 12L149.7 13L150.6 14.5L151.5 15.6L151.7 17L150.4 16.4L149 16.7L147.6 17.6L145.5 18.1L144.7 19.3L143.3 19.6L141 18.6L138.8 18.2L135.7 18.1ZM138.9 20.8L141.3 21.1L138.8 21.1L137 21.4L135.5 21.1L133.3 20.7L134.8 20.5L136.5 20.8L138.3 21.2Z"/><path class="land-f" d="M328 178L327.3 176.4L326.3 174.9L325.9 173.4L324.3 172.3L323.4 171.2L322 171.5L320.6 170.9L318.8 170.8L317.2 171L315.3 170.5L313.8 170.3L313.8 168.2L314.9 166.8L315.1 165.4L313.4 164.6L311.9 165.7L309.9 166.3L308.6 165.4L306.9 164.1L304.9 163L303.7 161.7L302.7 160.6L300.8 160L300.8 157.7L299.8 156.6L299.7 154.7L298.3 153.6L296.8 153.5L295.4 153.2L294 154L292.2 154.5L290.8 155.3L289.5 153.5L288.4 152.3L287.3 150.8L285.9 149.8L285.7 148.3L284.7 147.3L283.2 147.2L281.4 146.4L279.3 146.4L278 145L276.9 144L274.8 141.8L273.2 141L271.7 140.3L270.3 139.7L268.6 139.2L268.8 137.2L267.7 135.8L267.2 134.4L265.5 134.1L264 133.8L260.8 133.1L259.4 133.6L257.6 133.8L256.7 135.7L256.5 137.3L255.3 138.1L254.5 139.5L252.5 140.1L251.7 138.3L250.7 137.1L248.9 135.6L247.5 135L246.5 133.7L244.7 132.6L242 131.9L240.5 131L239 130.7L238.4 129.4L238.1 128L237.1 127L235.8 125.9L234.5 125.2L233.3 123.9L231.6 123.4L230 123.6L228.3 123.8L227.3 122.7L225.9 121.5L225 120.4L224.3 118.7L223.6 117.3L222.8 116.1L221.4 114.9L220.5 116.4L219.2 118L217.5 117.8L216.1 117.5L216 115.9L215.4 114.3L216.9 112.1L215.9 111.1L215.2 109.8L214.9 108.4L215.6 106.5L214.6 104.5L213.1 102.4L211.8 101.1L211.3 98.3L210.9 96.6L210.4 95.1L211.7 94.4L214.6 94.1L215.7 93L216.8 93.9L216.7 96L218.2 97.4L219.3 98.3L220.7 97.8L221.7 96.3L223.5 95.5L224.9 94.2L226.3 94.4L228.1 93.3L228.8 91.4L227.6 90.6L227.4 89.2L226.4 88.1L225.1 87.5L225.7 86L226.3 84.2L224.9 83.7L223.5 82.9L221.9 83.5L220.7 82.2L219.5 81.3L218.5 79.7L218.2 77.1L218.8 75.5L219.8 73.9L218.3 71.1L218.4 69.5L220.1 68.7L221.6 68.7L226 68.7L227.5 67.2L227.5 65.8L228 63.2L228 61.6L229.8 61.3L230.9 59.7L232.5 59L233.1 57.6L234.8 57.3L236.2 56.8L236.5 55.4L237.2 53.4L238 50.2L238.2 48.8L239.1 47.4L239.2 46L239.7 44.5L240.3 42.9L239.7 41.4L238.2 41.7L237.3 43L235.1 41.7L234.9 40.3L233.2 41.3L231 40.2L230 38.4L229 37.1L227.7 36.5L226.6 35.6L225.2 34.5L223.6 35L222.4 36.9L220.6 36.7L217.6 36.5L216.2 36.5L213.4 38L211.6 38.4L210 39.3L208.6 40.3L207.2 41.7L205.9 42.3L204.5 41.9L203.6 43.1L201.3 43L199.6 43.8L197.4 43.4L195.3 43.1L194.4 42L196.1 42.4L196.4 41L194.6 39.1L192.7 39.3L190.7 38.7L188.4 37.6L186.5 36.5L185.1 34.6L185.7 33.1L184.9 31.5L183.4 30.7L181.2 30.2L179.8 28.6L177.7 28.4L176.1 26.6L173.7 26.2L171.8 23L170.6 21.8L168.5 20.7L166.8 20.7L165.2 21.3L164.4 18.5L161.6 17.3L160.1 16.5L158.3 16.6L157.1 17.7L155.7 16.4L154.3 16.1L151.6 16L150.6 14.5L149.1 13.7L150.2 12.8L152.3 11.7L154.3 10.7L155.3 12.1L156.9 11.9L159.7 10.5L161.1 8.9L159.4 7.2L157.8 6.2L156.8 4.7L157.6 3.2L157 1.5L156.9 0L328 0Z"/><path class="land-f" d="M252.1 139.1L253.3 140L255.1 139.2L256 138L256.8 136.1L257 134.3L258.4 134.5L259.9 133.5L262.7 134L264.7 134.1L267.2 134.4L267.7 135.8L268.8 137.2L268.6 139.2L270.3 139.7L271.7 140.3L273.2 141L274.8 141.8L275.9 143.2L277 144.3L278.4 145.6L280.3 145.9L282.3 147.2L284.3 147.1L285.7 148.3L285.9 149.8L287.3 150L287.9 151.8L289.4 153.3L289.8 154.8L291.6 155.4L292.9 154L295.2 153.5L296.7 153.1L298.3 153.6L299.6 154.5L299.3 156L300.6 157.5L300.4 159.2L301.6 160.4L303 160.9L303.9 162.6L305.7 163.4L307.7 164.4L308.8 165.5L310.7 166.3L312.6 165.4L314.3 165.1L314.9 166.8L313.8 168.2L313.8 170.3L315.3 170.5L316.6 171.2L318.4 171.2L319.9 171L321.3 171.1L323 170.5L324.3 172.3L325.7 173.1L326.3 174.9L327.3 176.4L327.4 177.9L328 200.3L326.1 201.5L324.7 201.2L323.3 200.1L323.2 198L321.8 196.7L319.5 197.8L318 198.5L315.5 198.4L314.8 196.6L313.4 196.8L311.8 195.9L310.2 194.4L308.8 194.1L307 193.6L307 191.4L306.7 189L301.6 187.4L300.7 186.3L298.9 185.2L297.5 186.2L296 186.1L295.6 187.5L294 187.6L291.9 186.4L289.2 185.7L287.7 186L287.3 187.6L285.8 188.1L284.3 186.4L282 186.2L279.8 185.4L278 185.3L277.2 183.9L276.9 182L274.6 182.1L273.2 182.2L271.6 181.1L268.6 178.9L267.1 178L265.2 178.6L262.4 177.9L260.4 176.6L258.2 175.1L257.2 173.6L255.8 174.1L255 172.9L254.2 171.7L253.7 170.1L251 169.2L249.2 168.2L248.1 167.3L246.6 166.3L245.4 165.2L244 164.7L243.6 166.2L242 165.3L240.3 164.9L239.4 163.8L237.7 162.7L236 161.4L235.8 159.6L236.9 158.3L237 156.8L238 155.7L238.7 154.3L239.6 152.9L238.6 150.9L239.4 149.6L240.3 148.4L241.2 147.3L240.8 145.8L241.1 144.4L242.5 143.8L243.5 142.6L244.1 141.2L245.5 140.6L246.6 139.7L248.2 138.1L249 136.4L250.9 136.6L251.7 138.3Z"/><path class="land-f" d="M78 244.5L76.4 244L75.2 242.6L70.6 242.3L68.5 242.8L67 242.3L65.6 242.8L65 241.5L63.9 242.7L63.1 241.2L62 247.7L57.5 247.6L55.9 247.6L54.8 249L53.6 249.8L53 251.6L52.1 250.5L51.6 249.1L51.2 251L49.9 250.3L48.7 248.8L48.3 250.2L46.5 249.8L45.2 250.5L45.4 248.2L44.9 249.7L43.8 248.8L43.2 247.5L43.6 246.1L42.2 245.8L40.7 245.5L40 243.7L39.7 242L41 240.9L39.6 240.5L39.2 238.7L38.3 237.1L37.7 235.8L38.5 234.4L37.6 232.8L35.8 232.6L33.6 231.9L32 231.9L30.5 232.3L30.5 230.8L30.8 228.8L31 227.1L31.1 225.2L30 224.2L28.7 223L28.5 221.1L27.4 219.5L26 218.7L24 218.4L22.4 219.5L21.5 220.8L23.3 220.5L24.8 219.4L26.5 220.7L27.7 221.6L25.6 221L23.9 220.9L22.5 221.3L20.1 221.6L17.8 221.8L16.4 222.5L15 223.1L12.1 222.5L10.5 222.7L9.1 222.8L7.4 223.9L5.3 223.6L2.9 223.4L0.7 223.5L0 148.1L1.8 148.1L4.4 148.5L23 143.3L24.3 142.4L25.3 141.2L24 140L23.7 138.4L24.7 136.4L24.7 135L25 132.6L24.4 131.2L24.1 129.7L25.7 124L28.1 123.2L29.9 121.6L30.8 119.1L32.9 117.7L34.5 117L35.8 117.8L37.2 118.4L39 118.9L40.7 118.9L42.1 118.4L43.6 118.1L46.1 116.9L47.3 115.6L45.4 115.6L44.5 114.4L45.7 113.4L47.4 112.6L48.4 111.6L50.1 111.4L51.5 110.4L52.8 108.2L54.7 109L56.3 109.1L57.9 109.7L59.3 109.2L57.9 109.1L58.9 108L60.3 108.7L61.6 109.9L62.8 111.6L64.8 111.4L66.3 111.1L68 109.5L69.7 107L70.8 106L70.4 104.2L70.1 102.5L70.2 100.6L70.3 99.1L69.7 97.4L70.1 96L71.5 95L72.6 93.6L72.6 92L72.7 90.5L73.7 89.1L73.4 87.2L74.7 85.8L76.1 85.6L77.5 85.1L79.1 85.5L80.9 84.8L82.4 83.6L86.1 81.4L85.2 79.4L84 78.1L84.3 76.3L83.4 74.3L81.8 73.9L80.6 72.8L79.7 71L79.7 69L81.1 68.5L85 69.6L86.7 70.1L89.2 70.4L91.7 70.1L93.8 70.1L95.2 69.2L96.7 68.8L98 67.4L98.7 66L99 63.4L97.8 62.4L96.6 61L96.8 59.4L98.2 58.6L99.3 56.5L101 54.9L102 53.4L104.1 52.6L104.9 51.4L105.3 49.8L106.7 48.5L105.5 46.6L105.7 45.1L106.6 43.9L106.1 41.8L104.9 40.9L105 39.4L104.3 37.7L103.4 36.3L102.5 35L101 34.3L99.6 33.3L100.4 31.5L101.8 30.7L103.2 29.7L104.4 28.4L105.4 27.4L106.3 25.8L107.9 26.3L108.9 25.2L110.5 24.9L112.4 23.6L113.9 22.4L114.8 21.3L117.1 20.6L119.4 20.3L121.1 19.2L123.1 18.9L125.8 19L127.7 18.8L130.8 18.2L132.2 18.3L133.7 18.1L135.7 18.1L137.7 17.8L139.1 17.7L141.3 19.5L141.7 21.1L140.2 21.2L138.5 21.5L137 21.4L135.6 21.1L134 20.8L131.2 21.5L129.3 21.6L129.6 23L129 24.3L127.8 25.5L126.4 25.9L126 27.3L124.7 28.2L123.3 29.2L121.9 29.3L121.2 30.7L121 32.3L121.8 33.5L120.8 35.3L122.6 36L124.7 36.3L127.4 35.6L128.9 35.7L130.3 36.5L130 38.3L131.5 39.4L132.7 40.5L134.1 41L135.5 41.6L137.5 41.5L139.5 41.8L140.2 43.6L138.8 45.1L139.1 46.7L140.8 47.3L142.2 47.7L143.9 48.6L145.4 49.5L145 51L144.4 52.8L143.6 54L142.3 54.8L140.8 55.2L138.9 56.1L138.1 57.5L137.9 59L136.1 59.5L134.8 60.2L134.7 61.6L135.4 64.3L135.7 65.7L135.9 68L137 70.7L136.9 72.8L137.4 74.4L137 75.8L137.9 77.4L137.8 79L137 80.3L137.3 81.7L137.6 83.1L138 84.6L139.2 85.6L140.5 86.5L141.9 86.2L143.1 87.4L148.2 89.9L149.5 90.6L151.2 91.2L152.7 90.1L154.1 89.9L153.5 92.1L153.6 93.5L153.4 95.1L154.4 96.3L156.1 96.1L157.7 96.5L159.1 96.2L160.4 97L161.8 97.5L163.1 98.3L164.3 99.6L163.8 101.3L163.2 102.6L161.8 102.9L160.3 103.8L158.6 104.3L157 104.7L155.9 105.6L154.1 106.1L152.1 108L151.5 109.6L152 111.6L152.7 113.3L153.3 115.1L151.7 117.4L151.3 119.5L152.7 120.2L154 121.3L152.6 121.9L151.4 123.6L150 124.1L148.3 125.3L147.5 126.6L146.2 128.6L145 129.6L144.4 131L142.7 132.8L141.4 134L142.6 135.6L142.7 137L140 139.5L136.5 140.5L133.9 141.7L132.2 148L128.8 154.6L127.7 155.9L127 157.7L118.4 162.3L117 164.1L115.6 168.9L114.3 170.6L112.5 172.1L111.3 173.8L110.9 176.7L107.3 178.1L105.7 178.6L104.3 178.8L101.8 178.8L99.4 179.4L95.8 181.3L94.4 181.6L92.4 180.9L91.2 178.7L90.1 176.3L88.7 175.6L87 176.1L86 177.2L83.7 179.4L82 183.7L80.9 184.7L80 185.9L77.7 188.5L75.3 190.6L74.3 193.1L73.8 196.6L74.1 198.1L76.5 199.1L78.1 200.5L82.5 200.7L83.8 201.3L84.4 202.7L84.3 204.2L84.3 207L83.9 208.4L83.1 209.8L83.2 212.6L84.2 214.1L85.2 215.1L85.8 216.6L87.2 216.9L88.9 216.9L90.6 216.3L91.9 217.1L92 219L91.9 221.7L92.8 223.1L93.4 224.6L94.6 225.7L96 230.1L97.1 232.7L97.6 234.2L96.7 235.7L96.4 237.2L96.7 238.8L98.2 239.3L97 240.6L95 241.6L96 240.6L94.6 241.6L93.5 242.8L95.1 242.2L93.7 243.1L91.9 243.1L90.4 242.6L90 240.4L88 239.9L86.8 240.8L85.4 241.1L83.9 241.9L82.7 243.6L81.2 244.4L78.1 244.5ZM82 244L83.4 241.6L82.4 243.4Z"/><path class="land-f" d="M153.4 9L151.4 9.3L149.6 9.1L148.1 8.4L146.7 8.8L145.7 10.1L144 10.5L142.5 10.9L140.7 11.4L139.3 11.9L137.3 11.9L138.4 10.6L139.3 9L137.1 8.1L135.3 7.4L133.6 7.9L132.1 7.8L130.4 8.7L129.2 10.2L127.8 10.5L126.3 11.5L124.6 12.1L123.4 14L122.5 15.5L120.3 15.8L118.7 15.9L116.4 16.6L115.3 17.6L109.9 21.3L108.5 21.7L107.1 21.6L105.9 20.7L105.3 18.9L104.3 17.2L104.1 15.8L103.7 13.7L103.9 12.1L104.7 10.1L104.5 8.7L104.7 5.9L105.3 3.4L105.9 1.8L106.2 0L156.9 0L157 1.5L158.1 2.4L156.9 4.4L157.3 5.8L159.2 7L160.2 8.2L159.8 9.6L157.6 11.1L155.8 10.5ZM48.2 6.6L49.6 4.6L51.6 2.5L52.6 0L84.1 0L85.3 1.3L86 3.5L85.3 5L84 6.4L82.3 6.2L80.9 5.8L78.9 5.5L76.5 5.8L74.4 5.6L72.8 7.2L72 9.2L72.7 11.2L72.5 12.8L71.2 13.8L68.1 13L66.8 11.5L65.7 10.1L64.5 11L62.5 11.1L60.9 11.2L59.3 12.6L58 13.2L56.5 14.2L55.1 14.4L55.1 15.8L53.7 15.7L51.7 17.2L50.2 16.2L48.9 14.9L47.5 14.3L47.4 12.6L48.1 10.6L47.7 8.5Z"/><path class="land-f" d="M26.8 10.2L25 10.1L23.2 9.3L21.3 8.2L17.8 7L16.3 5.7L14.9 6.7L14.2 8.4L14.2 9.9L12.9 11.4L5.6 11.9L1.7 13.6L0.9 15L1.2 16.4L0 19.4L0 0L29.5 0L28.5 1.2L27.9 2.8L28.1 4.2L27.7 6.1L28.4 7.7L27.6 9.3Z"/><path class="land-f" d="M46.6 11.8L45.2 11.5L43.8 11.9L42.1 11.7L40.3 12.3L38.6 11.7L37.3 11L35.5 9.2L33.4 9.5L31.3 9.5L29.1 9.5L27.6 9.3L28.4 8L27.6 6.7L28 4.9L27.9 2.8L28.5 1.2L29.5 0L52.6 0L52 1.7L50.5 3.9L48.8 5.6L47.8 7.7L48 9.9L47.8 11.9Z"/><path class="land-i" d="M203.6 42.7L205.1 41.5L207.2 41.7L207.6 40.3L208.6 38.7L211.1 38.5L213.1 38L214.2 37.1L217.1 36.1L218 34.2L220.6 35.3L224.4 35.1L225.5 34L227 34.3L227.2 36L229 35.6L229 37.1L230 38.4L231 40.2L232.8 40.4L234.9 40.3L235.1 41.7L236.5 44L238.4 42.5L239.7 41.4L241.1 42.1L242 44L240 45.2L240.1 46.8L239 48.4L238.9 51.7L238.8 53.5L237.1 55.5L235.2 56.9L232.3 58.2L232.7 59.8L231.3 60.9L229.8 61.3L228 61.2L229.1 63.6L229.6 65.1L227.8 65.9L226.6 67.5L226.4 69.3L223.1 68.9L221.7 69.5L220.1 68.7L218.5 69.8L219.7 72.5L220.6 73.7L221.6 75.8L218.8 76.1L219.3 80.3L220.6 81.4L221.4 82.7L222.5 83.8L224.4 83.2L226.5 83.7L225.7 86L225.8 88.2L227.5 89.2L227.6 90.6L228.8 91.4L228.6 92.8L227.2 94.1L226.6 95.6L225.3 94.8L224 95.7L222.2 96.3L221.7 98.3L219.7 98.9L218.5 97.7L216.8 96.3L216.5 94.8L216.2 93.2L214.6 93.3L212.9 93.9L211.3 94.7L212.1 97L212.3 98.5L212.3 100L213.4 101.3L214.5 102.6L216.1 104.8L216.1 107.8L216.4 110.5L217.9 111.8L216.7 113L217.1 114.7L216.4 116.1L217.9 117.4L219.3 116.1L220.5 115L222.8 115.5L223.8 116.7L224.8 118.7L226.6 120.7L226.8 122.2L228.7 123.4L230.4 123.3L231.8 122.5L233.5 123.1L234.5 124.7L237.3 126.5L238.9 127L238.6 128.6L239 130.1L240.5 130.4L242 131.1L243.9 132.4L246.9 133.3L248 134.7L249.6 135L251.5 136L250 137.1L247.3 139.5L246 141.2L244.1 143L242.3 143.8L241.2 144.9L242.1 146.8L241.4 148.2L240 149.7L239.9 151.2L240.5 152.6L240.2 154.5L239.2 156.1L237.8 156.3L237.7 158L236.5 159.7L236.8 161.3L238.9 162.5L240.5 163.5L242.6 164.8L243.6 166.2L243.4 164.1L245.9 164.5L247.4 165.9L248.9 167.2L250.7 167.8L252.3 169.1L254.3 169.5L255.9 172.4L257.9 173.1L258.4 174.5L260.6 175.9L264.6 178.5L265.9 177.2L267.5 177.3L269.6 178.7L273.3 181.7L277.3 180.9L278.1 183.3L277.7 184.8L280.7 184.8L282.3 185.7L284.7 185.7L286 186.9L287.3 187.6L288.1 186.4L291.3 185.4L295 187.5L296.2 185.7L297.6 186L298.7 185L300.4 185.4L301.7 186.9L306.8 187.7L307.8 189.9L307.6 192L308.9 193.7L310.4 193.6L312 194.4L313.5 195.7L315.5 196L315.9 198L317.7 198.3L318.9 197.4L321.5 196.2L323.7 196.9L323.9 199.9L325.2 200.8L327.2 200.6L328 282.6L120.4 282.6L120.8 280L122.4 278.8L124.1 279.5L124.9 278.2L123.2 277.7L121.4 277.3L120 276.8L117.5 278.6L116.9 280L115.8 281.3L114.6 280.4L114.5 281.8L112.9 282.2L69 282.6L65.6 278.4L65.2 277L66 275.2L67.3 274L67.2 275.7L69.2 275.1L68.6 277L70.4 277.8L72.8 277.6L74.1 276L75 277.1L76.4 275.7L77.4 274.2L78.2 276.2L79.1 274.6L80.6 274.5L81.6 273.5L83.3 272.9L85.2 270.9L86.5 269.1L88 268.6L89.1 266.4L89.9 264.9L90.9 263.9L92.4 262.4L93.9 261.8L95.6 262.5L96.8 261.7L98.7 260.8L100.6 261.8L105 261.6L108 262.4L106.6 261.8L104.6 261.5L104.2 259.8L103 261L100.3 261.1L103.1 258.6L100.8 259L102.6 257.2L101 257.4L101.2 255.7L100.2 254.6L98.9 253.8L97.6 250.6L98.4 248.7L100.8 247.7L101 246.3L100.5 244.9L98.8 244.9L99.4 243.1L97.3 242.2L95.9 242L94 243.1L91.9 243.1L90.4 242.6L93.8 242.8L95.3 242.2L96.1 240.5L98.9 239.9L97.1 238.9L97.1 237.4L97.2 235.7L98.5 234.8L96.1 230.3L95.3 226.6L93.2 224.3L91.9 222.2L92.1 220L91.8 216.8L89.8 217.1L87.6 217.3L85.8 216.6L83.2 212.6L82.9 210L83.8 208.7L84.3 207L84.3 201.7L82.5 200.8L79.9 201.4L74.1 198.3L74.1 193.5L75.3 190.5L79.5 186.6L80.6 184.9L82 183.7L83.7 179.4L87.4 175.8L89.4 175.3L92 177.4L92.1 179L93 180.5L95 181.2L100.1 178.9L102.9 178.2L107.3 178.2L110.9 176.7L111.3 173.8L112.5 172.1L114.4 170.4L115.6 168.9L117 164.1L118.4 162.3L123.7 159.1L127 157.7L127.9 155.5L132.2 148L134 141.4L137 140.1L140.2 139.2L142.8 136.9L141.4 134L142.7 132.9L143.5 131.3L144.8 130.1L146.2 128.6L147.6 127.4L148.2 125.3L149.7 124.3L150.9 123.5L151.9 121.8L153.4 121.8L153.8 120.3L152 121.2L151.4 118.2L151.7 116.1L153.3 115.1L152.2 113.8L151.6 111.8L150.5 109.8L151.8 107.9L152.9 106.9L154.1 106L155.7 105.7L156.8 103.9L158.6 104.3L160 103.8L161.9 102.7L163.4 102.1L164.5 100.7L163.6 99.6L161.7 97.7L159.9 96.3L158.3 96.9L156.7 96.1L154.4 96.4L153.4 95.2L153.9 93.1L154.1 89.9L153 91L151.6 91.6L150.3 91L148.6 91.1L145.3 88.9L142.7 88.1L140.7 86.9L139.3 86.1L137.6 85.3L138.1 83.4L136.5 80.5L137.5 79.1L137.2 76.4L137.2 74.2L137 71.3L135.7 69.3L135.4 67.1L135.5 65.6L135.2 64.2L133.8 62.6L134.7 59.3L136.8 58.9L138.2 57.8L138.7 56.4L140.7 54.6L142.9 53.9L144.5 51.2L145.2 49.3L143.7 49L141.9 47.8L140.1 47.3L138.6 46.2L138.6 44.5L140.2 42.6L134.2 41.4L132.1 40.6L129.9 38.9L129.7 36.6L127.4 36.7L124.9 36.3L122.8 37L121.2 36.5L121.1 33.6L120.4 32.2L120.9 29.7L122.6 29.2L124.1 28.5L125.1 27.4L126.2 25.7L127.5 24.7L128.7 23.7L128.9 21.7L130.5 20.8L132.6 21.3L134.6 21L136.7 20.9L138.2 21.5L141.4 21.3L140.1 19.6L138.7 18.9L137.9 17.6L139.4 17.6L140.8 17.3L142.2 18.2L143.9 19.1L145.9 17.5L148 17.4L149.6 16.4L151.4 16.8L152.7 15.2L154 14.5L156.1 14.9L156.8 17.1L158.5 16.2L160.4 15.9L162.2 16.7L164.8 16.8L165.1 20L166.8 21L169.8 20.4L173.2 23.1L174 25.2L176.7 26.8L177.9 27.6L179.4 27.4L180.7 28.3L182.7 30.7L184.9 31.5L186.4 32.9L185.1 34.6L186.5 36.5L188.4 37.6L191.2 37.4L192.8 38.6L194.3 39.1L195.6 39.8L196.4 41L196.1 42.4L194.4 42L195.3 43.1L197.6 42.8L199.1 43.3L200.7 43.2L201.9 42.3L203.4 43.3ZM58.6 251.7L57.8 250.4L58.6 251.7ZM58 252L57.7 250.4L58 252ZM98.2 257.9L99.8 257.9L98 258.1ZM87.9 240.1L89.5 239.9L88 240.3ZM64.8 247.1L62.4 247L65.2 246.9ZM85.1 265L83.6 265L84.4 263.7L85.1 265ZM86.4 263.7L86 265.6L85.8 264ZM64.4 242.3L66 242.5L67.4 241.8L69.1 242.5L71 241.8L73.9 242.1L75.4 241.7L77.5 244L82 244L83.5 241.5L84.9 241.2L83.3 243.2L83.3 244.9L83.1 247.5L84.3 248.5L85.9 248.5L89.2 248.3L91.3 247.8L94.1 248.8L95.7 249.4L94.9 251L96.1 252L97.3 253.6L98.3 254.9L98.5 256.5L97 257.1L95.3 258.2L94.1 259.2L94.1 260.7L92.4 261.3L89.3 261.8L87.9 261.4L86.4 261.1L85.4 262.5L83.5 264.9L80.6 266.6L78.6 267.5L77.2 269.2L75.9 268.4L74.9 269.4L73.2 268.4L71.6 268L69.2 267.7L62.5 263.4L60.5 261.7L62.4 263.2L61.3 262.1L60.7 260.8L62.2 259.3L60.4 258.3L59.1 256.7L58.3 255.1L58.7 253.5L59.4 252L60.9 250.6L62.2 250L64.6 250.2L66.4 251.4L66.4 249.2L68.1 246.6L69.2 245.1L67.5 244.8L66.2 244L65.2 242.8Z"/><path class="state" d="M286.9 245.2L286.1 246.7L285 248.4L281.1 249.3L279.5 248L278 246.8L276.6 244.8L277.9 244.1L278.3 240.9L277.8 239.5L277.5 237.9L278.8 237.3L278.3 235.6L276.7 234.6L274.7 235.5L273.3 235.1L272.8 236.5L271 236.3L270.5 234.9L270.3 233.4L269.1 232.6L266.7 232L264.9 231.2L265 229.2L263.2 229.2L261.6 228.6L260.2 227.9L260.6 226.4L258.9 226L259 227.5L257.3 227.4L256.1 226.3L254.9 227.5L254.2 229.4L253.2 231.3L252.3 230.2L250.6 230.4L248.1 230.6L248.4 228.7L249 227.2L247.6 226.7L247.6 228.3L246.1 228.4L245 227.5L243.6 227.6L244.1 229.2L242.6 229.6L242.5 227.9L241.7 229.1L239.8 228.8L241 227.7L242.3 226.1L241 224.3L240.4 223L239.7 221.7L238.2 222.6L236.7 223.3L235.6 224.2L234.3 225.2L233.5 226.6L231.7 226.8L229.8 226.8L228.2 227L226.7 226.9L227.1 225.4L225.9 224.1L224.4 223.8L225.6 224.6L224.6 225.9L224 227.2L222.2 227.3L221.6 225.9L220.5 225L218.4 226.5L218.4 224.7L219.9 224.3L219 223.1L217.9 225.2L216.9 224L217.8 222.9L219.5 222.2L219.3 220.7L218.4 219.4L218.1 221L216.6 220.9L216.3 222.3L215 221.4L213.9 222.4L213 223.9L211.5 224.2L213.7 224.7L214.1 226.5L214.9 228.4L214.5 230L216.7 231.8L216.8 234.5L216.4 236.4L217.8 236L219.5 237.3L218.9 238.9L219.8 240.9L218.9 242.3L217.5 243.6L216.5 242.4L215.1 242.8L214.1 241.5L213 240.5L211.4 242L209.9 241.2L208.9 239.1L208.3 237.8L209.1 236.1L208.3 233.7L207.4 231.7L209.9 229.4L210 227.7L211.7 227.1L210.9 225.9L210.2 224.3L209.4 222.9L210.3 221.2L211.3 219.8L213.9 219.4L215.8 218.5L217.3 218.2L217.1 216.7L217.2 215L218.3 213.7L219.3 212.5L219.4 211L220.4 210L220.3 208.5L220.5 207.1L221.8 206L221.7 204.2L221.3 202.7L220.1 201.2L220.3 199.5L218.9 198.9L217.4 198L216 197.7L214.5 197.8L212.8 197.6L211.5 196.8L210.3 196L208.9 197L207.5 196.8L206.4 197.8L206.2 199.5L204.8 199.1L203.3 199.8L202.1 200.9L200.9 201.9L197.7 204.2L196.1 204.3L194.7 205.2L193.6 206.7L191.5 207.4L189.9 208.4L187.9 209.8L186.4 211.7L185 213.3L183.6 213.8L182 215.2L181.3 216.6L181.8 219L182.6 220.7L183.2 222.3L184.8 223L187.2 223.3L188.5 224.3L189.9 224L192.6 223.8L193.9 221.7L195.1 222.9L195.2 224.4L196 225.9L195.7 227.3L194.2 227.8L192.1 227.3L190.7 228.3L188.9 228.4L187.5 228.5L187.3 230L188.1 231.3L186.7 232.2L187.2 233.8L188.7 233.5L189.9 234.4L190.5 236.9L189.9 238.2L188.1 238.5L187.3 237.3L187.1 238.7L187.1 240.4L187.3 242.2L188.6 243.5L187.9 244.8L186.4 245L184.8 244L184.7 242L183.4 242.8L182.1 244.2L181.3 243L179.5 242.8L177.7 243.1L177.2 241.7L176.3 242.9L176 245.5L174.6 245.9L173.4 246.7L173.7 248.3L172.3 249.2L170.6 249.7L169.5 248.8L169.7 250.4L167.6 250.7L165.7 248.5L166.6 246.6L169 246.7L170.4 247.2L171.5 246L170.2 244.5L171.4 242.9L170.4 241.7L169.8 240.1L170.8 238.6L172.6 238.9L172.5 237.3L171.4 236.4L171.4 234L169.1 234.2L167.6 234.4L165.6 235L162.7 234.3L161.4 233.7L162.5 232.6L165.2 231.6L163.6 231.5L162.7 230.2L164 228.9L162.1 228.7L160.4 229.8L160.4 231.4L159.1 232L157.4 231.4L156.4 229.9L156.4 232.1L157.3 233.4L158.9 234L158 235.4L155.5 233.2L155.1 235.3L154.7 236.9L154.1 238.4L155.8 238.7L155.2 241L154.7 242.5L156.6 242.7L157.1 245.1L158.3 246.6L157.3 248.2L157.3 249.8L157.7 251.2L157.1 252.7L156.3 255L154.9 255.5L153.3 256.6L152 257.3L151.4 258.9L153.1 260.3L154.7 260.8L152.6 262.3L151 263.3L149.2 262.8L148.1 263.8L146.9 261.5L145.1 261.7L145.3 260.1L143.8 259.6L142.8 258.2L141.5 258.9L140.6 256.9L138.9 257.5L137.5 256.8L137.6 255.4L137.9 253.8L136.6 253.2L135.1 252.3L134.2 251L133.4 249.3L134.2 247.3L133.4 245.6L131.6 247L131.1 245.6L129.8 244.8L128.8 243.6L129.7 242.2L130.5 241L129 240L129.5 238.4L127.7 238.5L127 240L125.5 240.4L123.7 240.6L122.9 238.8L121.3 238.5L120.1 239.6L119 238.5L117.9 237L116.2 236.6L117.6 236.4L116 235.6L114.3 235.7L113.4 234.4L112.2 235.3L110.4 234.9L109.4 235.9L107.1 235.7L104.4 235L102.8 235.9L101.4 236.1L98.5 234.8M286.9 245.2L287.7 243.6L288.1 241.9L288.8 240.5L288 239.3L289.6 237.7L292.9 238.1L295.2 237.6L297.3 235.6L298.6 237.5L300 237.9L301.5 237.3L301.8 239.1L303.2 240.1L304.3 241L306 240.2L307.4 240.1L309.3 238.1L310.9 238.8L311.1 240.4L313.1 239.7L315.3 239.6L316.4 238.3L318.6 237.6L320.2 237.3L321.5 236.4L322.9 236.7L322.6 234.9L323.5 233.2L326 232.7L327.1 234L328.8 233.2L330 234.6L329.9 236.2M329.2 254.7L328.8 256.2L326 256.4L326.5 257.8L325.2 260L326.2 261.3L328.7 262.2M286.9 245.2L288.5 245.5L289.7 246.6L290.2 248.1L290.6 249.5L292 249.7L293.3 252L293.4 253.5L296.2 254.7L297.4 253.5L297.6 255.1L296.8 256.7L297.3 258.5L298 260.4L297.7 262L299.2 263.3L299.5 265.4L301.1 265.3L303 265.2L303.1 267L302.1 268.3L300.8 269.4L299.5 271.3L298 271.9L297.4 273.2L297.9 274.8L296 276.2L293.5 278.3L291.5 279L290.5 280.8L290.4 282.4L291.1 284.1M186.9 127L187.1 125.6L185.8 124.1L184.4 123.2L183.4 121.8L183.3 120.4L183.9 118.9L182.5 118.1L181.4 117.1L179.8 114.8L179.5 116.4L178.3 117.3L176.8 117.2L176.6 115.3L174.9 111.9L173 108.2L172.6 105.7L170.9 105L168.8 103.5L169 102L168.1 100.6L170.5 99.7L171.6 98.5L173 97.9L171.5 95.8L169.9 96.8L167.2 98.5L166.7 100L166.1 98.7L164 98.7M186.9 127L186.4 128.6L185.3 127.5L186.5 126.5M289.5 237.7L289.9 236.3L289.3 234.6L287.9 233.1L287.3 231.6L287.4 230.1L287.1 228.4L287.5 227L288 225.5L289.3 224.1L291 223.5L292.5 222.7L294.2 222L295.3 220.1L297.5 218.4L298.4 216.9L300.3 216.8L301.8 217.4L302.4 216L303.5 216.9L304.9 217.3L305.8 216.2L306.8 215.2L305.7 214.3L303.8 213.4L302.7 212.2L300.4 211.5L298.8 209.8L297.6 209L297.4 207.5L299.1 206.9L300.1 205.9L298.4 204.7L297.5 203.5L295.8 203.5L296.8 202.5L298.6 200.8L301.5 200.8L303.7 200.3L302.3 199.3L300.9 198.4L301.1 196.3L299.4 196.3L298.1 195.7L297.9 194L297.2 192.5L297.1 190.5L295.7 189.1L294.7 188M198.3 133.3L195.9 133.2L194.9 132.2L192.9 131.8L191.7 130.9L191.9 128.1L190.8 127.2L189.4 126.7L188.7 125.3L186.7 123.9M198.3 133.3L200 133.7L202.4 135.5L204.2 136.1L202.7 138.4L201.3 139.5L200.7 141.2L201.3 144.2L201.9 145.7L204.1 145.6L204.5 147.3L206.1 147.1L207.5 145.9L208.8 145.1L210 144L211.4 144.6L212.7 145.3L213 146.8L214.3 148.3L217.1 149.9L219.3 150.4L217.9 152.1L215.9 152.8L217.2 154L218.8 155L220.3 156.2L222.1 155.8L222.9 157.4L224.9 158.8L226.6 159.3L228.2 160.6L230.3 160.5L231.7 160.4L233.3 160.7L234.3 161.7L234.9 163.1L236.6 162M198.3 133.3L200 132.4L202 131.4L200.8 129.8L200.9 128.3L200.2 126.8L201.1 125.7L201.9 124L201.9 122.3L203.3 120L205.3 119.9L207.3 118.6L209.2 117.9L210.9 117.7L212.3 119.1L214.2 118.6L216.6 119.3L218.4 120.8L220.3 120.7L219.6 119.3M198.4 133.7L197.7 135.5L196.7 137.2L195.6 138.4L194.6 139.4L192.8 141.8L192.1 143.1L191.3 144.7L191.4 146.8L190.9 149L191.7 150.5L191.4 152.1L191.7 154L191.7 156.1L192 157.6L192.4 159.3L192.9 161.3L193.9 163.1L194.3 164.6L194 166L195.1 167.1L196.1 168.3L197.2 169.4L197 171.5L197.9 172.7L197.1 174.3L197.8 176.1L196.5 178.2L194.8 178.5L193.8 179.5L192.1 179.8L190.1 179.1L190.7 180.6L189.1 182.1L187.7 181.3L188.2 179.4L188.5 177.8L188.3 176.1L189 173.5L187.8 172.7L186.3 173.3L184.6 174.4L183.1 176L181 175.2L181.8 173.8L179.9 173.6L178.5 172.8L179.6 173.7L179.3 175.4L178 174.7L176.7 175.6L176.6 177.7L177.5 178.9L176 179.1L174.1 178.9L173.1 177.5L174 176.3L174.1 174.9L174.1 173.2L175.5 173.3L174.9 172L173.8 170.7L172.7 169.3L171.2 168.7L169.9 167.6L168.9 166.4L167.3 165.1L166.8 162.7L166.6 161.1L165.9 159.5L166.6 158.1L165.4 157.1L164.3 155.7L164.7 154.3L163.6 153L162.3 154.1L160.5 153.9L158.6 153.4L157.7 151.7L156.3 151L154.9 151.9L153.3 151.6L151.9 150.7L152.8 148.9L152.7 144.8L150.6 144.9L151.9 142.7L151.4 141.3L153.2 142.1L154.1 140.8L155.7 140.5L157 141.5L158.5 142.7L160 141.9L160.4 143.4L161.9 143.4L162.3 144.8L161.2 146.3L162.2 147.5L163.8 146.2L164.9 144.6L166.6 144.4L168.3 144.9L169.7 143.7L171.5 143.7L172.6 144.8L174.4 144.7L175.5 143.8L177.1 143.2L176.9 141.8L177.6 140.1L178.1 138.6L179.6 138.3L180.5 137L181.1 138.6L183.9 137.7L183.2 135.9L184.5 135L185.6 134.1L185.9 132.5L187.6 133.1L187.9 131.7L188 129.9L187.5 128.3M297.4 273.2L299.4 274.2L300.3 275.9L301.7 276.5L303.8 276.3L305.5 275L306.9 274.8L308.8 275.1L310.8 274.6L313.6 274L314 275.7L314.4 277.4L313.4 279.3L312.4 281L314 280.7L315.3 281.7L317.4 280.5L318.7 279.7L321 281L322.6 280.9L324.1 281.3L325.5 281.2L324.4 282.7L326.4 282.9L328.1 280.5L327.6 278.2L328.7 277.1L328.4 275.7L327.3 274.3L328.4 273.3L329.8 273.9M151.3 284.1L150 283L148.6 283L146.2 283.9M171.4 95.8L173 93.4L172.8 91.6L170.9 89.1L172.8 88.8L175.3 87.9L178.2 86.4L180.2 83.8L182.7 83.4L185.5 83.9L186.2 82.5L186.6 84.3L188.4 86.6L190.1 87.1L191.7 87.5L192.5 88.8L194 89.8L195.6 89.2L197.1 89.1L198.7 88.1L199.9 87.3L201.9 88.7L202.8 90.2L203.8 92L205.1 93.9L206.5 93.1L208.6 92.9L209.6 91.7L211 92.5L209.6 94.8L209.2 96.5L211.1 95.5M148.1 263.8L148.8 265.2L149.3 266.6L150.5 267.4L149 271.3L147.3 271.1L146.4 272.6L144.1 272.8L144.4 274.3L145.7 274.9L147.1 274.9L146.7 276.3L145.2 276.7L144.6 278.3L145.3 279.7L146 281.1L144.6 282.3L145.5 283.4M248.4 284.5L249.6 280.6L250.9 281.7L251.3 280.2L251.3 278.7L252.8 277.4L252.7 274.8L254.1 273.9L255.8 274L257.3 274.7L258.5 273.9L259.7 273.1L261.2 272.5L261.5 271.1L262.9 270.7L263.2 269L263 267L264.3 266.3L265.6 265.6L265.2 264.1L266.9 263.4L268.3 263L268.6 260.8L269.4 259.1L268 257.7L266.2 257.4L265.8 255.9L263.9 255.7L262.5 254.7L261.2 255.4L259.9 254.4L260.5 253L261.7 252L261 250.6L260.3 249.1L261.9 249.1L263.2 250.4L264.7 250L266.5 249.5L269 250.3L270.4 250.2L272.5 250.6L274.1 250.9L275.5 250.2L276.7 249.3L278 248.5M142.8 136.9L142.8 138.3L141.7 139.5L141.6 140.9L151.3 141.4M193.8 179.5L194.1 181.1L194.3 182.9L194.6 184.4L196.2 185.6L197.2 187L198.3 188L199.5 189.5L198.6 191.6L197.2 192.1L198.1 193.2L199.7 193.4L201.2 193.6L199.7 194.4L198.4 195.1L197 195.5L195.5 196.7L196.6 197.7L197.4 196.5L198.8 196.6L200.5 196L202.5 195.3L204 195.6L205.4 196L206.7 195.1L208.3 194.7L208.2 196.7M194.7 166.8L193.2 167.4L192.1 168.7L191.1 167.6L189.5 166.3L188 166.8L186.9 165.8L188.4 165L188.9 163.5L188.7 161.4L190.7 160.3L192.1 160.7M185.9 82.7L185.1 81.2L183.7 79.4L181.8 77.9L180.4 77.5L179.5 76.4L177.5 77.3L178.4 75.3L178.1 73.8L176.8 72.8L175.9 71.3L174.5 70.7L172.6 69.9L171.2 69.8L170.5 68.3L168.9 66.8L167.7 65.8L166.2 65.2L164.8 64.2L164.6 62.8L163.7 61.5L164.2 59.8L162.5 58.6L162.2 57L162.6 55.6L160.8 54.2L159.7 53L158.9 54.2L157.4 55.4L155.5 54.2L153.7 53.7L152.5 52.9L152.2 51.2L150.9 49.5L149.1 50.3L147.3 50.8L145.6 49.9M225.6 227L226.8 228.2L225.7 227.3"/>
+<path class="route" d="M0 104.9Q112 112 199.5 186.5"/>
+<path class="route" d="M50.8 0Q118 98 200.5 185"/>
+<path class="route near" d="M230.6 192.8L209.4 190.9"/>
+<circle class="origin" cx="234.4" cy="193.2" r="3.6"/>
+<circle class="place" cx="205.1" cy="190.5" r="5"/>
+<text class="lab place-l" x="196" y="210" text-anchor="end">Agra</text>
+<text class="lab" x="241" y="190">Kannauj</text>
+<text class="lab" x="4" y="96">Iran, beyond the frame</text>
+<text class="lab" x="58" y="14">Central Asia, beyond the frame</text>
+</svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="route"/></svg>Called from a land beyond the frame</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="route near"/></svg>The inlayers’ town, in the records</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle cx="11" cy="6" r="4" class="place"/></svg>Agra</li></ul>
+<ul class="h-key"><li><span class="who">Gems &amp; Gemology, citing Havell</span><span class="s" data-src="c55b9542">Records indicate that the parchin kari craftsmen were mostly from Kannauj, and were Hindus, not Muslims.</span></li></ul>
+<p class="fig-cap">The routes show only where the hands came from, not the roads they took. External boundaries of India as depicted by Survey of India; the neighbours from Natural Earth; Agra and Kannauj placed from Wikidata.</p>
+<div class="hh-legend"><p class="hl-tag">A legend, as it is told</p><p><span class="s" data-src="bbc715a3">It is said that the most skilled workers on the Taj Mahal had one hand cut off after it was finished, so they could never repeat the work.</span></p></div>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 3 routes</summary><div class="fig-scroll" role="region" aria-label="The routes, as a table" tabindex="0"><table><caption>Where the Taj Mahal’s craftsmen came from, by source</caption><thead><tr><th scope="col">From</th><th scope="col">Who</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><th scope="row">The whole of the empire</th><td>Masons, stone-cutters, inlayers, carvers, calligraphers</td><td>UNESCO</td></tr>
+<tr><th scope="row">Central Asia and Iran</th><td>Masons, stone-cutters, inlayers, carvers, calligraphers</td><td>UNESCO; Core77 names Persia and Turkey</td></tr>
+<tr><th scope="row">Kannauj</th><td>Most of the parchin kari craftsmen</td><td>Gems &amp; Gemology, citing Havell</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="0bb19a4b">Of the many gems in the Taj Mahal’s parchin kari, carnelian is the most significant in Islamic culture.</span> <span class="s" data-src="34ad3f9b">Gems &amp; Gemology counts more than two dozen Koranic quotations on the Great Gate, the mausoleum and the mosque, work made more intricate because the onyx had to be carved to fit the letters.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide h-split" id="fig-hist-stones" data-facts="c3542292 0bb19a4b 8920db4d 1dfb9919 3f3c9f53 12942a0a 6fa8edd2" aria-labelledby="fig-hist-stones-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-stones-t">Why these stones? Of the reasons given for the Taj’s materials, three are stated and three are guesses</h3>
+<p class="chart-dek"><span class="s" data-src="c3542292">Gems &amp; Gemology says Voysey first described the Taj Mahal’s inlaid stones in detail in 1825, and that Moin-Ud-Din, a general superintendent in Agra, expanded his list in 1905 with a 120-page study that included an itemized table.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 308" data-fit role="img" aria-labelledby="fig-hist-stones-st fig-hist-stones-sd"><title id="fig-hist-stones-st">The Taj Mahal’s stones joined to the reasons sources give for them</title><desc id="fig-hist-stones-sd">Fourteen materials on the left are joined to six reasons on the right. Carnelian: the most significant in Islamic culture, stated. Jade and chlorite: green, the Prophet’s favourite colour, a likely reason. Agate and jasper: protection against the evil eye, stated. Bloodstone: said to bring rain to Shah Jahan’s gardens, a reported belief. Green plasma jasper, yellow limestone, variegated limestone, yellow marble, striped marble and clay slate: perhaps chosen for purely aesthetic reasons. Black onyx and black marble: the Koranic inscriptions, the two stones named by different sources.</desc>
+<text class="ax" x="136" y="10" text-anchor="end">STONE</text>
+<text class="ax" x="196" y="10">REASON GIVEN</text>
+<path class="lk" d="M142 28L190 28"/>
+<path class="lk hyp" d="M142 54L190 62"/><path class="lk hyp" d="M142 71L190 62"/>
+<path class="lk" d="M142 97L190 106"/><path class="lk" d="M142 114L190 106"/>
+<path class="lk hyp" d="M142 140L190 140"/>
+<path class="lk hyp" d="M142 166L190 208"/><path class="lk hyp" d="M142 183L190 208"/><path class="lk hyp" d="M142 200L190 208"/><path class="lk hyp" d="M142 217L190 208"/><path class="lk hyp" d="M142 234L190 208"/><path class="lk hyp" d="M142 251L190 208"/>
+<path class="lk dif" d="M142 277L190 285"/><path class="lk dif" d="M142 294L190 285"/>
+<text class="lab strong" x="136" y="32" text-anchor="end">carnelian</text>
+<text class="lab" x="136" y="58" text-anchor="end">jade</text>
+<text class="lab" x="136" y="75" text-anchor="end">chlorite</text>
+<text class="lab" x="136" y="101" text-anchor="end">agate</text>
+<text class="lab" x="136" y="118" text-anchor="end">jasper</text>
+<text class="lab" x="136" y="144" text-anchor="end">bloodstone</text>
+<text class="lab" x="136" y="170" text-anchor="end">green plasma jasper</text>
+<text class="lab" x="136" y="187" text-anchor="end">yellow limestone</text>
+<text class="lab" x="136" y="204" text-anchor="end">variegated limestone</text>
+<text class="lab" x="136" y="221" text-anchor="end">yellow marble</text>
+<text class="lab" x="136" y="238" text-anchor="end">striped marble</text>
+<text class="lab" x="136" y="255" text-anchor="end">clay slate</text>
+<text class="lab" x="136" y="281" text-anchor="end">black onyx</text>
+<text class="lab" x="136" y="298" text-anchor="end">black marble</text>
+<text class="lab strong" x="196" y="26">most significant in</text><text class="lab strong" x="196" y="40">Islamic culture</text>
+<text class="lab" x="196" y="60">green, the Prophet’s</text><text class="lab" x="196" y="74">favourite colour</text>
+<text class="lab" x="196" y="110">against the evil eye</text>
+<text class="lab" x="196" y="138">said to bring rain</text><text class="lab" x="196" y="152">to the gardens</text>
+<text class="lab" x="196" y="206">purely aesthetic</text><text class="lab" x="196" y="220">reasons</text>
+<text class="lab" x="196" y="283">the Koranic</text><text class="lab" x="196" y="297">inscriptions</text>
+</svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="lk"/></svg>The source states the reason</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="lk hyp"/></svg>The source hedges: likely, said to, might have</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line x1="0" y1="6" x2="22" y2="6" class="lk dif"/></svg>Sources differ on the stone</li></ul>
+<ul class="h-key">
+<li><span class="s" data-src="8920db4d">Jade and chlorite were likely used because green was the Prophet Muhammad’s favourite colour.</span></li>
+<li><span class="s" data-src="1dfb9919">Gems &amp; Gemology says agate and jasper, both chalcedonies, were used as protection against the evil eye, and that bloodstone was said to have the power to bring rain, a benefit to Shah Jahan’s gardens.</span></li>
+<li><span class="s" data-src="3f3c9f53">Green plasma jasper, yellow and variegated limestone, yellow and striped marble and clay slate might have been chosen for purely aesthetic reasons.</span></li>
+<li><span class="s" data-src="12942a0a">The Koranic inscriptions, those on both cenotaphs among them, are inlaid in black onyx.</span> <span class="s" data-src="6fa8edd2">PBS describes the calligraphy as black marble, the portal frames inlaid in black marble with Koranic verse.</span></li>
+</ul>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 14 materials</summary><div class="fig-scroll" role="region" aria-label="The materials, as a table" tabindex="0"><table><caption>The Taj Mahal’s materials and the reasons given for them</caption><thead><tr><th scope="col">Material</th><th scope="col">Reason given</th><th scope="col">How the source says it</th></tr></thead><tbody>
+<tr><th scope="row">Carnelian</th><td>Most significant in Islamic culture</td><td>Stated</td></tr>
+<tr><th scope="row">Jade</th><td>Green, the Prophet’s favourite colour</td><td>Likely</td></tr>
+<tr><th scope="row">Chlorite</th><td>Green, the Prophet’s favourite colour</td><td>Likely</td></tr>
+<tr><th scope="row">Agate</th><td>Protection against the evil eye</td><td>Stated</td></tr>
+<tr><th scope="row">Jasper</th><td>Protection against the evil eye</td><td>Stated</td></tr>
+<tr><th scope="row">Bloodstone</th><td>Power to bring rain</td><td>Said to</td></tr>
+<tr><th scope="row">Green plasma jasper</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Yellow limestone</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Variegated limestone</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Yellow marble</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Striped marble</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Clay slate</th><td>Purely aesthetic</td><td>Might have</td></tr>
+<tr><th scope="row">Black onyx</th><td>The Koranic inscriptions</td><td>Stated, Gems &amp; Gemology</td></tr>
+<tr><th scope="row">Black marble</th><td>The Koranic inscriptions</td><td>Stated, PBS</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread">
+<div class="main prose"><details class="differs"><summary>Sources differ on how many stones the Taj holds</summary><div class="differs-body"><p><span class="s" data-src="210336e5">Gems &amp; Gemology counts over 40 different gem materials referenced in the literature for the Taj Mahal’s inlay.</span> <span class="s" data-src="cdfceceb">A web page on its designs counts 28 types of precious and semi-precious stone inlaid into its white marble.</span></p></div></details>
+<p><span class="s" data-src="604fcd37">For a time before Lord Curzon’s restoration of the Taj Mahal was completed in 1908, security was not stringent, and some stones of its pietra dura were stolen.</span> <span class="s" data-src="7e514006">Fixing the Taj garden’s inlaid flowers, the ASI found that almost any piece, however well fitted and however good the mortar, could be picked out with a pen-knife, so its engineer secured each flower with two small copper pins.</span> <span class="s" data-src="b79493e2">Gems &amp; Gemology, after Koch, records Hajii Nizamuddin Naqshbandi, a follower of the Naqshbandi Sufis, who did stone restoration at the Taj Mahal for more than 40 years until his death in 2005.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-hist-buyers" data-facts="8cc096b0 de34f05e 9da916fd a24c1ff1 4714bb13 fe227967 735a3789 5ccd4063 a427a7ce 7996925f" aria-labelledby="fig-hist-buyers-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-buyers-t">From a frieze to an inkstand: what Agra made as its buyers changed from the court to travellers, and how the Taj’s inlay was pictured for them</h3>
+<p class="chart-dek"><span class="s" data-src="8cc096b0">Cindrić describes a major turn in Agra from the 1840s to the 1940s: the patterns of the Taj Mahal’s pacchikari adapted into new compositions on small objects that circulated in India and England.</span></p>
+</figcaption>
+<div class="fig-body">
+<ol class="hb-rail">
+<li class="hb-row"><p class="hb-when">Early 17th century</p><div class="hb-card hb-made"><p class="hl-tag">Made in Agra</p><p class="hb-txt"><span class="s" data-src="de34f05e">The V&amp;A holds a fragment of an early 17th-century frieze from Agra in white marble inlaid with coloured stones, 325 mm high and 315 mm wide.</span></p></div></li>
+<li class="hb-row hb-era"><p class="hb-when">18th century</p><p class="hb-txt"><span class="s" data-src="9da916fd">As Mughal power declined in the 18th century and royal patronage waned, Live History India says, parchin kari artisans began making tabletops and jewellery boxes for European buyers.</span></p></li>
+<li class="hb-row"><p class="hb-when">About 1810 to 1820</p><div class="hb-card hb-drawn"><p class="hl-tag">Drawn in Agra</p><figure class="plate" id="pic-hist-screen"><div class="ph"><img src="/monographs/agra-marble-inlay/img/met-taj-screen-elevation-500.jpg" srcset="/monographs/agra-marble-inlay/img/met-taj-screen-elevation-500.jpg 500w, /monographs/agra-marble-inlay/img/met-taj-screen-elevation-960.jpg 960w" sizes="(min-width: 768px) 340px, 100vw" width="960" height="719" alt="A watercolour elevation of a pierced marble screen with an arched doorway, its frames picked out with small red flowers, against a dark ground." loading="lazy" decoding="async"></div><figcaption><p class="cap">The north side of the marble screen round the cenotaphs in the Taj Mahal: watercolour, Agra, about 1810 to 1820. The Met 2024.210.</p><p class="credit" data-credit="met-taj-screen-elevation"></p></figcaption></figure></div></li>
+<li class="hb-row"><p class="hb-when">About 1816 to 1822</p><div class="hb-card hb-drawn"><p class="hl-tag">Drawn in Delhi or Calcutta</p><figure class="plate whole slim" id="pic-hist-cenotaph"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-drawing-shah-jahan-cenotaph-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-drawing-shah-jahan-cenotaph-500.jpg 134w, /monographs/agra-marble-inlay/img/va-drawing-shah-jahan-cenotaph-768.jpg 206w" sizes="150px" width="206" height="768" alt="A long narrow watercolour of a cenotaph’s top: a roundel of red flowers at one end, then scrolling stems with red and blue flowers and a flowering plant, inside a floral border on cream ground." loading="lazy" decoding="async"></div><figcaption><p class="cap"><span class="s" data-src="735a3789">Cindrić calls the cenotaphs of Shah Jahan and Mumtaz Mahal inside the Taj Mahal one of the finest examples of pacchikari made by artisans at the Mughal court.</span> The top of Shah Jahan’s, in a watercolour of about 1816 to 1822, V&amp;A IM.177-1920.</p><p class="credit" data-credit="va-drawing-shah-jahan-cenotaph"></p></figcaption></figure></div></li>
+<li class="hb-row hb-era"><p class="hb-when">After the British conquest</p><p class="hb-txt"><span class="s" data-src="a24c1ff1">After the British conquest of Agra, Outlook Traveller says, travellers wanted memorabilia of the city, inlay souvenirs found willing buyers, and a whole industry came to life.</span> <span class="s" data-src="4714bb13">In the colonial period, Cindrić writes, growing interest in Mughal architecture brought new patronage from British customers living in and travelling to Agra.</span></p></li>
+<li class="hb-row"><p class="hb-when">About 1850</p><div class="hb-card hb-made"><p class="hl-tag">Made in Agra</p><figure class="plate whole" id="pic-hist-inkstand"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-inkstand-agra-1850-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-inkstand-agra-1850-500.jpg 500w, /monographs/agra-marble-inlay/img/va-inkstand-agra-1850-768.jpg 768w" sizes="(min-width: 768px) 340px, 100vw" width="768" height="562" alt="A white marble inkstand with three lidded pots between two pen trays, every surface inlaid with small coloured flowers and leafy scrolls." loading="lazy" decoding="async"></div><figcaption><p class="cap">An inkstand with three lidded inkpots, marble inlaid with semi-precious stones, Agra, about 1850. V&amp;A 951 to E-1852.</p><p class="credit" data-credit="va-inkstand-agra-1850"></p></figcaption></figure></div></li>
+<li class="hb-row"><p class="hb-when">About 1850 to 1870</p><div class="hb-card hb-made"><p class="hl-tag">Made in Agra</p><figure class="plate whole" id="pic-hist-tray"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-tray-agra-1850-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-tray-agra-1850-500.jpg 500w, /monographs/agra-marble-inlay/img/va-tray-agra-1850-768.jpg 768w" sizes="(min-width: 768px) 340px, 100vw" width="768" height="576" alt="A rectangular white marble tray with a wavy rim, its border a running scroll of small red, blue and yellow flowers, a posy of flowers inlaid in its centre." loading="lazy" decoding="async"></div><figcaption><p class="cap">A marble tray carved and inlaid with semi-precious stones in a floral design, Agra, about 1850 to 1870. V&amp;A 1098-1874.</p><p class="credit" data-credit="va-tray-agra-1850"></p></figcaption></figure></div></li>
+<li class="hb-row hb-era"><p class="hb-when">1860s</p><p class="hb-txt"><span class="s" data-src="fe227967">The V&amp;A records that around 1860-70 Agra craftsmen made small portable artefacts for the many tourists visiting the Taj Mahal, and also inlaid table tops and chess boards.</span></p></li>
+<li class="hb-row"><p class="hb-when">About 1860 to 1870</p><div class="hb-card hb-made"><p class="hl-tag">Made in Agra</p><figure class="plate whole" id="pic-hist-canning"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-table-top-lady-canning-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-table-top-lady-canning-500.jpg 500w, /monographs/agra-marble-inlay/img/va-table-top-lady-canning-768.jpg 768w" sizes="(min-width: 768px) 340px, 100vw" width="768" height="512" alt="A square white marble table top with a border of orange star-shaped flowers and dark leaves on thin curling stems, the centre left plain." loading="lazy" decoding="async"></div><figcaption><p class="cap"><span class="s" data-src="5ccd4063">The V&amp;A’s Agra table top of about 1860-70 is a square of white marble 62 cm by 62 cm and 2 cm deep, inlaid with a border of flowers and leaves in coloured stones known as ‘Lady Canning’s pattern’.</span> <span class="s" data-src="3dc336a1">The V&amp;A says the pattern is clearly inspired by the inlaid marble of the imperial monuments of Agra and Delhi built for Shah Jahan.</span></p><p class="credit" data-credit="va-table-top-lady-canning"></p></figcaption></figure></div><div class="hb-card hb-drawn"><p class="hl-tag">Photographed</p><figure class="plate" id="pic-hist-interior"><div class="ph"><img src="/monographs/agra-marble-inlay/img/met-taj-interior-1860s-500.jpg" srcset="/monographs/agra-marble-inlay/img/met-taj-interior-1860s-500.jpg 500w, /monographs/agra-marble-inlay/img/met-taj-interior-1860s-960.jpg 960w" sizes="(min-width: 768px) 340px, 100vw" width="960" height="750" alt="A sepia photograph of the pierced marble screen round the cenotaphs inside the Taj Mahal, seen through its open doorway." loading="lazy" decoding="async"></div><figcaption><p class="cap">The screen round the cenotaphs inside the Taj Mahal: albumen silver print, 1860s to 1870s. The Met.</p><p class="credit" data-credit="met-taj-interior-1860s"></p></figcaption></figure></div></li>
+<li class="hb-row"><p class="hb-when">About 1880</p><div class="hb-card hb-made"><p class="hl-tag">Made in Agra</p><figure class="plate whole tall" id="pic-hist-panel-1880"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-panel-agra-1880-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-panel-agra-1880-500.jpg 247w, /monographs/agra-marble-inlay/img/va-panel-agra-1880-768.jpg 379w" sizes="200px" width="379" height="768" alt="A tall narrow marble panel inlaid with a column of yellow and black flowers and stars inside a dark geometric border." loading="lazy" decoding="async"></div><figcaption><p class="cap">A panel of marble inlaid with yellow and black marble and carnelian, Agra, about 1880. V&amp;A IS.1093-1883.</p><p class="credit" data-credit="va-panel-agra-1880"></p></figcaption></figure></div></li>
+<li class="hb-row"><p class="hb-when">1902-1903</p><div class="hb-card hb-made"><p class="hl-tag">Shown at Delhi</p><p class="hb-txt"><span class="s" data-src="a427a7ce">At the 1902-1903 Delhi exhibition a bowl made at Percy Brown’s suggestion from designs in the Taj won the silver medal; its maker was Behari Lall and Son of Agra.</span></p></div></li>
+<li class="hb-row hb-era"><p class="hb-when">Today</p><p class="hb-txt"><span class="s" data-src="7996925f">The Taj Mahal’s floral ornament has inspired an entire industry of marble souvenirs and stone-inlaid objects, synonymous with the crafts of Agra.</span></p></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Made in Agra on one side, the Taj’s inlay drawn or photographed on the other, each at the date its museum gives; between them, the sources’ accounts of who was buying. Not to scale.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 objects and accounts</summary><div class="fig-scroll" role="region" aria-label="The objects, as a table" tabindex="0"><table><caption>What Agra made and how the Taj’s inlay was pictured, by date</caption><thead><tr><th scope="col">Date</th><th scope="col">Object or account</th><th scope="col">Made, pictured or told</th></tr></thead><tbody>
+<tr><th scope="row">Early 17th century</th><td>Frieze fragment, 325 by 315 mm, V&amp;A</td><td>Made in Agra</td></tr>
+<tr><th scope="row">18th century</th><td>Tabletops and jewellery boxes for European buyers</td><td>Told, Live History India</td></tr>
+<tr><th scope="row">About 1810 to 1820</th><td>Elevation of the screen round the cenotaphs, the Met</td><td>Drawn in Agra</td></tr>
+<tr><th scope="row">About 1816 to 1822</th><td>Top of Shah Jahan’s cenotaph, V&amp;A</td><td>Drawn, Delhi or Calcutta</td></tr>
+<tr><th scope="row">About 1850</th><td>Inkstand, V&amp;A</td><td>Made in Agra</td></tr>
+<tr><th scope="row">About 1850 to 1870</th><td>Tray, V&amp;A</td><td>Made in Agra</td></tr>
+<tr><th scope="row">About 1860 to 1870</th><td>Small artefacts for tourists; table tops and chess boards</td><td>Told, V&amp;A</td></tr>
+<tr><th scope="row">About 1860 to 1870</th><td>Table top, 62 by 62 by 2 cm, V&amp;A</td><td>Made in Agra</td></tr>
+<tr><th scope="row">1860s to 1870s</th><td>The screen round the cenotaphs, the Met</td><td>Photographed</td></tr>
+<tr><th scope="row">About 1880</th><td>Panel, V&amp;A</td><td>Made in Agra</td></tr>
+<tr><th scope="row">1902-1903</th><td>Bowl from designs in the Taj, by Behari Lall and Son, silver medal</td><td>Shown at Delhi</td></tr>
+<tr><th scope="row">Today</th><td>An industry of marble souvenirs and inlaid objects</td><td>Told, In Perpetual Bloom</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-hist-schools" data-facts="9a1d86f9 7b27724d af7d7087 f57d5aa5 919b8dde" aria-labelledby="fig-hist-schools-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-schools-t">Florence about 1620, Agra about 1640: two schools of hard stone, side by side</h3>
+<p class="chart-dek"><span class="s" data-src="9a1d86f9">Koch judges that the complexity, subtlety and elegance of the work of Shah Jahan’s lapidaries far surpasses that of the Italian artists.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="hs-grid">
+<div class="hs-col">
+<h4>Florence</h4>
+<div class="hs-pair">
+<figure class="plate whole" id="pic-hist-florence"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-table-top-florence-1620-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-table-top-florence-1620-500.jpg 500w, /monographs/agra-marble-inlay/img/va-table-top-florence-1620-768.jpg 768w" sizes="(min-width: 768px) 260px, 50vw" width="768" height="751" alt="A square table top of black stone inlaid with blue lapis cartouches, vases of flowers, birds and gilded strapwork round a central octagon." loading="lazy" decoding="async"></div><figcaption><p class="cap"><span class="s" data-src="af7d7087">The V&amp;A’s Florentine table top of about 1620 was made by inlaying semi-precious stones into a black marble veneer, its blue lapis lazuli coming from what is now Afghanistan.</span> V&amp;A 449-1869.</p><p class="credit" data-credit="va-table-top-florence-1620"></p></figcaption></figure>
+<figure class="plate" id="pic-hist-cabinet"><div class="ph"><img src="/monographs/agra-marble-inlay/img/rijks-cabinet-pietre-dure-1660-500.jpg" srcset="/monographs/agra-marble-inlay/img/rijks-cabinet-pietre-dure-1660-500.jpg 500w, /monographs/agra-marble-inlay/img/rijks-cabinet-pietre-dure-1660-960.jpg 960w" sizes="(min-width: 768px) 220px, 45vw" width="960" height="1164" alt="A tall cabinet with gilt mounts set with stone plaques of birds, fruit and flowers on black grounds and ovals of blue lapis lazuli." loading="lazy" decoding="async"></div><figcaption><p class="cap">A cabinet with Florentine pietre dure plaques of birds, fruit and flowers, 1660 to about 1670. Rijksmuseum.</p><p class="credit" data-credit="rijks-cabinet-pietre-dure-1660"></p></figcaption></figure>
+</div>
+<p class="hs-note"><span class="s" data-src="f57d5aa5">The V&amp;A says Florentine pietra dura from the early 17th century was set in black Belgian marble, pietra di paragone, polished to a brilliant black that threw the colours of the marbles and hardstones into relief.</span> <span class="s" data-src="7b27724d">Gems &amp; Gemology says that in 1588 the Grand Duke Ferdinand established the first state factory for pietra dura, the Opificio delle Pietre Dure, in Florence’s Uffizi Galleries.</span></p>
+</div>
+<div class="hs-col">
+<h4>Agra</h4>
+<div class="hs-pair">
+<figure class="plate whole" id="pic-hist-frieze"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-frieze-panel-agra-1640-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-frieze-panel-agra-1640-500.jpg 500w, /monographs/agra-marble-inlay/img/va-frieze-panel-agra-1640-768.jpg 768w" sizes="(min-width: 768px) 280px, 55vw" width="768" height="576" alt="A long white marble frieze inlaid with a running scroll of black stems enclosing red and green flowers, on a black ground." loading="lazy" decoding="async"></div><figcaption><p class="cap"><span class="s" data-src="919b8dde">The V&amp;A’s white marble panel inlaid with carnelian and other hardstones was probably made in Agra in about 1640, and was bought by the South Kensington Museum in 1855.</span></p><p class="credit" data-credit="va-frieze-panel-agra-1640"></p></figcaption></figure>
+<figure class="plate whole" id="pic-hist-colonnade"><div class="ph"><img src="/monographs/agra-marble-inlay/img/va-agra-colonnade-detail-500.jpg" srcset="/monographs/agra-marble-inlay/img/va-agra-colonnade-detail-500.jpg 375w, /monographs/agra-marble-inlay/img/va-agra-colonnade-detail-768.jpg 576w" sizes="(min-width: 768px) 200px, 40vw" width="576" height="768" alt="Close view of white marble set with black scrolling stems, yellow flowers and a red stone, in yellow borders; some pieces are missing and leave empty grooves." loading="lazy" decoding="async"></div><figcaption><p class="cap">A detail of the Agra Colonnade, carved white marble inlaid with coloured stones, Agra, 1630 to 1640. V&amp;A IS.167-1886.</p><p class="credit" data-credit="va-agra-colonnade-detail"></p></figcaption></figure>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Each object as its museum records it, shown whole and not to scale.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 objects</summary><div class="fig-scroll" role="region" aria-label="The objects, as a table" tabindex="0"><table><caption>The objects compared</caption><thead><tr><th scope="col">Object</th><th scope="col">Place</th><th scope="col">Date</th><th scope="col">Record</th></tr></thead><tbody>
+<tr><th scope="row">Table top</th><td>Florence</td><td>About 1620</td><td>V&amp;A 449-1869</td></tr>
+<tr><th scope="row">Cabinet with plaques</th><td>Florence, the plaques</td><td>1660 to about 1670</td><td>Rijksmuseum</td></tr>
+<tr><th scope="row">Frieze panel</th><td>Agra, probably</td><td>About 1640</td><td>V&amp;A 1534-1855</td></tr>
+<tr><th scope="row">Colonnade, detail</th><td>Agra</td><td>1630 to 1640</td><td>V&amp;A IS.167-1886</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
