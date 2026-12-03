@@ -671,7 +671,7 @@ function checkedFigureScripts(page) {
     used.add(`${id}.js`);
   }
   for (const file of existsSync(FIGURES) ? readdirSync(FIGURES) : []) {
-    if (!used.has(file)) fail(`figures/${file} belongs to no figure on the page: give its figure data-script, or delete it`);
+    if (!used.has(file) && !(file.endsWith(".json") && used.has(file.replace(/\.json$/, ".js")))) fail(`figures/${file} belongs to no figure on the page: give its figure data-script, or name its data file for that figure's script, or delete it`);
   }
   return used.size;
 }
