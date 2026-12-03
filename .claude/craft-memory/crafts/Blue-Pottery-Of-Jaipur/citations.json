@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "https://kalavigyan.vercel.app",
-  "read": "2026-12-02",
+  "read": "2026-12-03",
   "pages": [
     {
       "slug": "Blue-Pottery-Of-Jaipur",
@@ -4726,6 +4726,18 @@
           "sourceId": "c0950d13-13b9-59af-bea4-f833f3b40834",
           "quote": "the coat of product should not be too thick or thin, and it should be evenly coated. Too thick will give matte finish and when it is too thin it will leave the pores exposed.",
           "locator": "line 15"
+        }
+      ]
+    },
+    "bfef711b-88b4-4d0a-a9f1-2863fd3cff87": {
+      "text": "A 2025 review in Polymers names Astragalus gummifer, a thorny perennial shrub of the family Fabaceae, as the botanical source of the natural polymer known as tragacanth gum, gond katira or gum katira.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "9548eb01-24d1-5ff1-a04a-f217f066c67d",
+          "quote": "Astragalus gummifer (Labill.) [4], a thorny perennial shrub of the family Fabaceae, is the botanical source of the natural polymer known as 'Tragacanth Gum', 'Gond Katira', or 'Gum Katira'.",
+          "locator": "Introduction, p. 1, lines 57-59"
         }
       ]
     },
@@ -11843,6 +11855,21 @@
       "url": "https://ceramicartsnetwork.org/ceramics-monthly/ceramics-monthly-article/techno-file--bisque-firing",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "9548eb01-24d1-5ff1-a04a-f217f066c67d": {
+      "title": "Plant-Based Polysaccharide Gums as Sustainable Bio-Polymers: Focus on Tragacanth Gum and Its Emerging Applications",
+      "authors": [
+        "Shivani Dogra",
+        "Dhananjay Yadav",
+        "Bhupendra Koul",
+        "Muhammad Fazle Rabbee"
+      ],
+      "publisher": "MDPI",
+      "year": 2025,
+      "url": "https://www.mdpi.com/2073-4360/17/23/3163",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "b2428fe2-3d0b-5713-b6c5-89e3249d4be5": {
