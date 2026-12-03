@@ -22,7 +22,7 @@
 #fig-hands .hs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-5); margin: 0; padding: 0; list-style: none; }
 #fig-hands .hs { min-width: 0; display: flex; flex-direction: column; }
 @media (min-width: 640px) { #fig-hands .hs-grid { display: block; column-count: 2; column-gap: var(--space-5); } #fig-hands .hs { display: block; break-inside: avoid; margin-bottom: var(--space-6); } }
-@media (min-width: 1200px) { #fig-hands .hs-grid { column-count: 3; } }
+@media (min-width: 1200px) { #fig-hands .hs-grid { display: grid; column-count: auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; } #fig-hands .hs { margin-bottom: 0; } }
 @media print { #fig-hands .hs-grid { display: grid; column-count: auto; } }
 #fig-hands .hs .plate, #fig-hands .hs-fig { margin: 0; }
 #fig-hands .hs .plate .ph { aspect-ratio: 3 / 2; overflow: hidden; }
@@ -176,10 +176,10 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-names" data-facts="7e8a1430 b2d7b77e c1949b28 d9c65dbf 78aac933 3079e7f1" aria-labelledby="fig-names-t">
+<figure class="kv-fig wide" id="fig-names" data-facts="7e8a1430 b2d7b77e c1949b28 d9c65dbf 3079e7f1" aria-labelledby="fig-names-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-names-t">Chhipa, Khatri, Kharadi: three names, and the work each carries</h3>
+<h3 class="chart-title" id="fig-names-t">Chhipa and Kharadi: two names, and the work each carries</h3>
 <p class="chart-dek">Each name is set as its sources spell it, with its root, its place in the state’s own list where one is held, and the work it names. Where another figure already tells a row, the row links to it. No Devanagari is shown: no reviewed source on this page prints these names in it.</p>
 </figcaption>
 <div class="fig-body">
@@ -196,23 +196,15 @@
 <div><dt>In the state’s list</dt><dd><span class="s" data-src="b2d7b77e">The Central List of Other Backward Classes for Rajasthan includes Chhippa (Chhipi), Nama and Bhavsar as entry 8, under a resolution dated 19 October 1994.</span></dd></div>
 <div><dt>Faith</dt><dd><span class="s" data-src="c1949b28">Jain and Hada write that the Chhipa printers of Sanganer were all Hindus and followers of the renowned Marathi saint Namdev.</span></dd></div>
 <div><dt>Since</dt><dd class="nm-ref">When their printing grew at Sanganer: <a class="kv-figref inline" href="#fig-hist-age" data-fig-ref></a>.</dd></div>
-<div><dt>Neighbours</dt><dd><span class="s" data-src="d9c65dbf">A book quoted in the GI application says fabric printing in Sanganer is done by Hindu Chhipa families, while most Muslim families make handmade paper.</span></dd></div>
+<div><dt>Neighbours</dt><dd><span class="s" data-src="d9c65dbf">A book quoted in the GI application says fabric printing in Sanganer is done by Hindu Chhipa families, while most Muslim families make handmade paper.</span></dd></div><div><dt>Khatris</dt><dd class="nm-ref">The screen printers: when they came, <a class="kv-figref inline" href="#fig-hist-arrivals" data-fig-ref></a>; how much is printed on screens, <a class="kv-figref inline" href="#fig-hist-screen" data-fig-ref></a>.</dd></div>
 </dl>
 </section>
-<section class="nm" aria-labelledby="fig-names-khatri">
-<h4 class="nm-name" id="fig-names-khatri">Khatri</h4>
-<p class="nm-sp">the screen printers</p>
-<dl class="nm-dl">
-<div><dt>Arrival</dt><dd class="nm-ref">When they came, and from where: <a class="kv-figref inline" href="#fig-hist-arrivals" data-fig-ref></a>.</dd></div>
-<div><dt>The screens</dt><dd class="nm-ref">How much of Jaipur’s printing is done on screens: <a class="kv-figref inline" href="#fig-hist-screen" data-fig-ref></a>.</dd></div>
-<div><dt>Today</dt><dd class="nm-ref">Who a 2025 survey of the units met: <a class="inline" href="#market">Market and the GI</a>.</dd></div>
-</dl>
-</section>
+
 <section class="nm" aria-labelledby="fig-names-kharadi">
 <h4 class="nm-name" id="fig-names-kharadi">Kharadi</h4>
 <p class="nm-sp">also Kharadiye, kharaudi: the turners who make the blocks</p>
 <dl class="nm-dl">
-<div><dt>Their craft</dt><dd><span class="s" data-src="78aac933">Ritu Kumar, quoted in the GI application, wrote that Sanganer’s block-makers were among the most innovative and creative of the royal craftsmen, and understood how to produce texture on cloth.</span></dd></div>
+<div><dt>Their craft</dt><dd class="nm-ref">What Ritu Kumar wrote of the block-makers opens the block chapter: <a class="inline" href="#block">The block</a>.</dd></div>
 <div><dt>Arrival</dt><dd class="nm-ref">When the carvers came, and how many units they work in: <a class="kv-figref inline" href="#fig-hist-arrivals" data-fig-ref></a>.</dd></div>
 </dl>
 <div class="nm-joined">
