@@ -475,6 +475,79 @@
         }
       ]
     },
+    "4931ed63-74e4-4b05-ade8-5e65910e40cf": {
+      "text": "ATSDR classes mercuric sulfide as an inorganic mercury compound, and its ToxFAQs say mercury can affect the nervous system and kidneys, and that animals that ate inorganic mercury compounds in their diets showed nervous system effects or kidney damage.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "5cbc2e4d-d714-5173-8878-48740693bc15",
+          "quote": "Characteristic Elemental Inorganic Inorganic Chemical name Mercury Mercuric (II) chloride Mercuric (II) sulfide",
+          "locator": "Table 4-1, lines 16-18"
+        },
+        {
+          "sourceId": "42881081-bcc7-5457-9b21-e84067e11ab6",
+          "quote": "Mercury can affect the nervous system and kidneys.",
+          "locator": "page 1, sidebar, lines 41-44"
+        },
+        {
+          "sourceId": "42881081-bcc7-5457-9b21-e84067e11ab6",
+          "quote": "Animals that breathed elemental mercury vapor or ate organic or inorganic mercury compounds in their diets showed nervous system effects and/or kidney damage.",
+          "locator": "page 1, lines 35-38"
+        }
+      ]
+    },
+    "51246db6-31c9-4ec7-a03a-45d376d46a2e": {
+      "text": "ATSDR's 2026 draft toxicological profile for cadmium finds respiratory effects a known effect for humans after inhalation, and says the forms of cadmium have similar effects by that route, with quantitative differences particularly for less soluble pigments such as cadmium sulfide.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a31f4790-1d78-57f4-b23a-7bb7ca697b12",
+          "quote": "Respiratory effects are a known effect for humans following inhalation exposure.",
+          "locator": "Chapter 1, Relevance to Public Health, section 1.2"
+        },
+        {
+          "sourceId": "a31f4790-1d78-57f4-b23a-7bb7ca697b12",
+          "quote": "In general, the different forms of cadmium have similar toxicological effects by the inhalation route, although quantitative differences may exist from different absorption and distribution characteristics, particularly for the less soluble cadmium pigments such as cadmium sulfide",
+          "locator": "Chapter 2, Health Effects"
+        }
+      ]
+    },
+    "c85c6ec1-47ca-4f1c-9121-767a8142077f": {
+      "text": "ATSDR's draft cadmium profile names enamel and pottery glazes with cadmium-based pigments among the sources of food contamination.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a31f4790-1d78-57f4-b23a-7bb7ca697b12",
+          "quote": "enamel and pottery glazes with cadmium-based pigments; and stabilizers used in food-contact plastics are also sources of food contamination",
+          "locator": "Chapter 5, Potential for Human Exposure"
+        }
+      ]
+    },
+    "09af307a-0901-46b1-a77f-2afaf0f28f38": {
+      "text": "ATSDR's toxicological profile for zinc says the effect most commonly reported after inhaling zinc oxide is metal fume fever, with chest pain, cough, dyspnea, nausea and chills, appearing a few hours after exposure and reversible 1 to 4 days after it stops.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "65bbde9c-8894-517e-8a15-dd7428c5c043",
+          "quote": "Symptoms generally appear a few hours after exposure, and are reversible 1-4 days following cessation of exposure.",
+          "locator": "Chapter 2, Relevance to Public Health"
+        },
+        {
+          "sourceId": "65bbde9c-8894-517e-8a15-dd7428c5c043",
+          "quote": "inhalation of zinc oxide, and to a lesser extent zinc metal and many other zinc compounds, the most commonly reported effect is the development of \"metal fume fever.\"",
+          "locator": "Chapter 2, Relevance to Public Health"
+        },
+        {
+          "sourceId": "65bbde9c-8894-517e-8a15-dd7428c5c043",
+          "quote": "Metal fume fever is characterized by chest pain, cough, dyspnea, reduced lung volumes, nausea, chills, malaise, and leukocytosis.",
+          "locator": "Chapter 2, Relevance to Public Health"
+        }
+      ]
+    },
     "0aa288de-ea7f-492e-8690-b073136a795a": {
       "text": "About 17% of the women workers in a 2010 blue pottery study suffered cuts in the palms and hands because they crush the glass.",
       "field": "OVERVIEW",
@@ -1083,6 +1156,23 @@
           "sourceId": "325bb7e9-0d44-5a91-bb97-47024cf3958a",
           "quote": "With most artisans, the knowledge of how to create this 45 step pottery has been passed down through generations since its revival in the 1960s.",
           "locator": "Motivation, p. 25, lines 599-601"
+        }
+      ]
+    },
+    "550a72d4-7cc3-4a31-bb33-9858098b6db0": {
+      "text": "For oral exposure, ATSDR's draft cadmium profile says poorly soluble cadmium pigments may be absorbed to a lesser extent than soluble cadmium ion.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "a31f4790-1d78-57f4-b23a-7bb7ca697b12",
+          "quote": "poorly soluble cadmium pigments may be absorbed to a lesser extent than soluble cadmium ion",
+          "locator": "Chapter 1, Relevance to Public Health, section 1.2"
+        },
+        {
+          "sourceId": "a31f4790-1d78-57f4-b23a-7bb7ca697b12",
+          "quote": "For oral exposure, most experimental studies have used soluble cadmium, which exists as the Cd+2",
+          "locator": "Chapter 1, Relevance to Public Health, section 1.2"
         }
       ]
     },
@@ -2351,6 +2441,33 @@
           "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
           "quote": "The blue pottery products are quite light weight. The surface shines but the shine is less glossy.",
           "locator": "lines 51-53"
+        }
+      ]
+    },
+    "ae139859-03cb-4375-abc6-9933467355b4": {
+      "text": "The International Chemical Safety Card for lead tetroxide, Pb3O4, says it may have effects on the blood, bone marrow, central and peripheral nervous systems and kidneys, and that it causes toxicity to human reproduction or development.",
+      "field": "OVERVIEW",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "Causes toxicity to human reproduction or development.",
+          "locator": "Effects of long-term or repeated exposure, paragraph 27"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "The substance may have effects on the blood, bone marrow, central nervous system, peripheral nervous system and kidneys.",
+          "locator": "Effects of long-term or repeated exposure, paragraph 27"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "Formula: Pb3O4 Molecular mass: 685.6",
+          "locator": "Physical and chemical information, paragraph 24"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "LEAD TETROXIDE | ICSC: 1002 (October 2001)",
+          "locator": "paragraph 1"
         }
       ]
     },
@@ -4765,6 +4882,28 @@
         }
       ]
     },
+    "a6aacecf-e81c-4dbc-9780-63f848520d5e": {
+      "text": "A 2023 review names the banyan tree Ficus benghalensis and says that Ficus species typically contain a latex-like gummy substance in their vasculatures.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "3fcb322b-d0de-5bc8-9858-3ebfe12af5d6",
+          "quote": "They typically contain a latex-like gummy substance in their vasculatures",
+          "locator": "Introduction, p. 60, of Ficus species"
+        },
+        {
+          "sourceId": "3fcb322b-d0de-5bc8-9858-3ebfe12af5d6",
+          "quote": "Figure 1. Ficus benghalensis leaves, fruits, aerial roots, and stem bark.",
+          "locator": "Figure 1, p. 60"
+        },
+        {
+          "sourceId": "3fcb322b-d0de-5bc8-9858-3ebfe12af5d6",
+          "quote": "pharmacological actions of F. benghalensis (Banyan tree), one of India's most sacred medicinal trees",
+          "locator": "Abstract"
+        }
+      ]
+    },
     "bfef711b-88b4-4d0a-a9f1-2863fd3cff87": {
       "text": "A 2025 review in Polymers names Astragalus gummifer, a thorny perennial shrub of the family Fabaceae, as the botanical source of the natural polymer known as tragacanth gum, gond katira or gum katira.",
       "field": "MATERIALS",
@@ -4835,6 +4974,48 @@
           "sourceId": "5bcb9535-63ae-5283-97c6-88e579c7a38e",
           "quote": "Color Steel-grey to black solid; black to brownish-black amorphous or crystalline powder or granules",
           "locator": "Table 4-2, lines 5745-5747"
+        }
+      ]
+    },
+    "ba94899a-0d5a-4542-ac28-ce67dac06510": {
+      "text": "ATSDR's Toxicological Profile for Lead lists red lead and minium among the names of lead tetroxide, Pb3O4, and gives it as a bright red heavy powder or red tetrahedral crystals.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "74ea510f-d44c-5815-94b1-28c49c1fdb6a",
+          "quote": "Red; Minium; Plumboplumbic oxide; Red Lead; Red Lead oxide",
+          "locator": "Table 4-1, Synonyms, lines 118-121"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "LEAD TETROXIDE | ICSC: 1002 (October 2001)",
+          "locator": "paragraph 1"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "Formula: Pb3O4 Molecular mass: 685.6",
+          "locator": "Physical and chemical information, paragraph 24"
+        },
+        {
+          "sourceId": "74ea510f-d44c-5815-94b1-28c49c1fdb6a",
+          "quote": "Lead tetraoxide; Lead tetroxide; Lead oxide red",
+          "locator": "Table 4-1, Synonyms, lines 107-110"
+        },
+        {
+          "sourceId": "74ea510f-d44c-5815-94b1-28c49c1fdb6a",
+          "quote": "Lead(II) nitrate Lead(II) oxide Lead(II,II,IV) oxide",
+          "locator": "Table 4-2, header, line 343"
+        },
+        {
+          "sourceId": "74ea510f-d44c-5815-94b1-28c49c1fdb6a",
+          "quote": "Bright red heavy powdera; red tetrahedral crystalsb",
+          "locator": "Table 4-2, Color, lines 349-352"
+        },
+        {
+          "sourceId": "abeb0614-c74c-58df-bc7c-4b1d4bda6190",
+          "quote": "RED CRYSTALS OR POWDER.",
+          "locator": "Physical and chemical information, paragraph 24"
         }
       ]
     },
@@ -4988,6 +5169,16 @@
           "locator": "Applications, paragraphs 6-8"
         },
         {
+          "sourceId": "7c2cfd5d-12ad-5e90-9b01-f1c593baab8d",
+          "quote": "Chemical name Cadmium sulfate Cadmium sulfide",
+          "locator": "Table 4-2, line 124"
+        },
+        {
+          "sourceId": "7c2cfd5d-12ad-5e90-9b01-f1c593baab8d",
+          "quote": "Color Colorlessc Light yellow or orangeb; brownc",
+          "locator": "Table 4-2, Color, line 126"
+        },
+        {
           "sourceId": "cac3de41-e291-5b7b-89a2-fe5092e6d7f8",
           "quote": "A permanent, yellow pigment composed of cadmium sulfide.",
           "locator": "Description, paragraph 3"
@@ -5000,9 +5191,24 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "8ef4dadb-6240-5df2-8641-f14c4eda1db0",
+          "quote": "Molecular weight 266.45 223.84 151.99 146.97",
+          "locator": "Table 4-2, line 310"
+        },
+        {
+          "sourceId": "8ef4dadb-6240-5df2-8641-f14c4eda1db0",
+          "quote": "Ferrochromite (Chromium[III]) Chromium(III) oxide Chromium(III) phosphate",
+          "locator": "Table 4-2, header"
+        },
+        {
           "sourceId": "7f87bf80-b32d-54d3-b386-1dbbc5cea15d",
           "quote": "| Appearance | light to dark green, fine crystals |",
           "locator": "infobox, Properties"
+        },
+        {
+          "sourceId": "8ef4dadb-6240-5df2-8641-f14c4eda1db0",
+          "quote": "Color Violet Brown-black Green Gray-brown to blackd",
+          "locator": "Table 4-2, Color, line 311"
         },
         {
           "sourceId": "7f87bf80-b32d-54d3-b386-1dbbc5cea15d",
@@ -5591,9 +5797,19 @@
       "page": "Blue-Pottery-Of-Jaipur",
       "citations": [
         {
+          "sourceId": "4bc4dfb4-7347-5504-b557-76bfd2c0bb58",
+          "quote": "Table 4-2. Physical and Chemical Properties of Manganese and Compoundsa",
+          "locator": "Table 4-2, line 156"
+        },
+        {
           "sourceId": "c3fee42a-197b-5263-9803-4ab9b6cb52c3",
           "quote": "A dense, black powder that occurs in nature as the mineral pyrolusite.",
           "locator": "Description, paragraph 3"
+        },
+        {
+          "sourceId": "4bc4dfb4-7347-5504-b557-76bfd2c0bb58",
+          "quote": "Color Brownish-blackb Black Purple",
+          "locator": "Table 4-2, Color, line 160"
         },
         {
           "sourceId": "c3fee42a-197b-5263-9803-4ab9b6cb52c3",
@@ -5604,6 +5820,11 @@
           "sourceId": "c3fee42a-197b-5263-9803-4ab9b6cb52c3",
           "quote": "Manganese dioxide is used to make amethyst glass and to counteract the yellowish green color of iron oxide in glass.",
           "locator": "Description, paragraph 3"
+        },
+        {
+          "sourceId": "4bc4dfb4-7347-5504-b557-76bfd2c0bb58",
+          "quote": "Property oxide Manganese dioxide permanganate",
+          "locator": "Table 4-2, header, line 158"
         }
       ]
     },
@@ -5732,6 +5953,28 @@
           "sourceId": "56a6e5aa-d015-5404-97bc-941e42c2d528",
           "quote": "There is no red clay used in the base as is the case in those that are practiced in Khurja and Ramour in UP.",
           "locator": "lines 148-150"
+        }
+      ]
+    },
+    "1577930f-c935-4018-8bfb-efd8b93f8687": {
+      "text": "The International Chemical Safety Card for ferric oxide, Fe2O3, describes it as reddish brown to black crystals or powder.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "fe125709-cdd8-5ca7-82e9-d723acafe481",
+          "quote": "REDDISH BROWN-TO-BLACK CRYSTALS OR POWDER.",
+          "locator": "Physical and chemical information, paragraph 22"
+        },
+        {
+          "sourceId": "fe125709-cdd8-5ca7-82e9-d723acafe481",
+          "quote": "Formula: Fe2O3 Molecular mass: 159.7",
+          "locator": "Physical and chemical information, paragraph 22"
+        },
+        {
+          "sourceId": "fe125709-cdd8-5ca7-82e9-d723acafe481",
+          "quote": "FERRIC OXIDE | ICSC: 1577 (October 2004)",
+          "locator": "paragraph 1"
         }
       ]
     },
@@ -5877,6 +6120,40 @@
           "sourceId": "5d5bd1b6-2a6e-5c46-be9c-1167216d6b5d",
           "quote": "'glass' used to produce the stonepaste contained some Pb and Sn, which probably indicates the use of glaze material instead of glass as a \"binder\" between the quartz particles",
           "locator": "section 4, line 121"
+        }
+      ]
+    },
+    "5377521c-eab8-4893-97c3-d99a952768d5": {
+      "text": "The halophyte review describes Salsola baryosma, a saji plant, as a much-branched spreading shrub with slender, twiggy stems and bright reddish new shoots, whose minute, fleshy, scale-like leaves appear in clusters of small balls.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "The leaves which are triangular and scale-like appear in clusters of small balls. They are minute, alternate, sub-orbicular and fleshy.",
+          "locator": "Table 1, Salsola baryosma, Botanical description"
+        },
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "It is low to high growing, much branched spreading shrub. The stem is slender and twiggy, new shoots are bright and reddish.",
+          "locator": "Table 1, Salsola baryosma, Botanical description"
+        }
+      ]
+    },
+    "9cb94d4d-cfc5-46c5-83e0-71549b745b5a": {
+      "text": "The halophyte review describes Suaeda fruticosa, a saji plant, as a silvery green, erect, much-branched shrub that turns black when dried, with blue-green leaves 5-15 mm long, linear-oblong or obovate.",
+      "field": "MATERIALS",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "The leaves are blue-green, short petioled, glaucous, variable in size and shape (5-15 mm long and 2-6 mm wide), linear- oblong or obovate.",
+          "locator": "Table 1, Suaeda fruticosa, Botanical description"
+        },
+        {
+          "sourceId": "9267fa0a-f8d8-5933-ab51-1a69a95b13e4",
+          "quote": "Silvery green, erect, much-branched shrub and turns black when dried.",
+          "locator": "Table 1, Suaeda fruticosa, Botanical description"
         }
       ]
     },
@@ -6685,6 +6962,28 @@
         }
       ]
     },
+    "5fab3b42-0741-4942-aee0-f3c4c0edc9b0": {
+      "text": "Mallet separated about 40 grains of cubic crystals from the sehta sent from the Khetri mines and found that their characters and crystalline form left no doubt of the mineral being cobaltite, a result analysis bore out.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "4905a94f-ed5e-5857-a298-168c374465a2",
+          "quote": "'sehta,' of which Major Jacob sent over 10 lbs. weight from the mines at",
+          "locator": "vol. XIV, p. 193"
+        },
+        {
+          "sourceId": "4905a94f-ed5e-5857-a298-168c374465a2",
+          "quote": "characters, together with the crystalline form, &c., leave no doubt of the mineral being cobaltite', a result bourne out by analysis",
+          "locator": "vol. XIV, p. 195"
+        },
+        {
+          "sourceId": "4905a94f-ed5e-5857-a298-168c374465a2",
+          "quote": "Altogether I collected about 40 grains of the cubic mineral",
+          "locator": "vol. XIV, p. 194"
+        }
+      ]
+    },
     "bfa3d916-dd06-4c9f-ab10-2f7efda97436": {
       "text": "Mallet wrote that the name Syepoorite seems to have been given by Nicol, whose manual of mineralogy (1849) proposed it for a sulphuret of cobalt.",
       "field": "GEOGRAPHY",
@@ -6946,6 +7245,45 @@
           "sourceId": "f66e94f6-93e5-54fe-9188-224db8c7e797",
           "quote": "| Class | 21 | | Goods | Handicraft | | Geographical Area | Rajasthan |",
           "locator": "lines 8-10"
+        }
+      ]
+    },
+    "8b4a542b-0eb3-48e1-801d-b2184c20c3a9": {
+      "text": "The IMA's list of minerals gives cobaltite the formula CoAsS and marks it grandfathered, a status for minerals discovered before the birth of the IMA and generally considered valid species.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "34796be7-06d5-5e3b-992e-58e57be0f167",
+          "quote": "Cobaltite CoAsS G 1832 unknown",
+          "locator": "row Cobaltite"
+        },
+        {
+          "sourceId": "34796be7-06d5-5e3b-992e-58e57be0f167",
+          "quote": "G = grandfathered (it applies to minerals discovered before the birth of IMA, and generally considered as valid species)",
+          "locator": "p. 1, Explanation of column headings"
+        }
+      ]
+    },
+    "2ca5bf1c-7d81-431e-a1b6-7b6f88fb469a": {
+      "text": "The IMA's list of minerals, updated July 2026, lists jaipurite with the formula CoS, the year 1880 and the country India, and marks it questionable, a status for poorly characterized minerals whose validity could be doubtful.",
+      "field": "GEOGRAPHY",
+      "page": "Blue-Pottery-Of-Jaipur",
+      "citations": [
+        {
+          "sourceId": "34796be7-06d5-5e3b-992e-58e57be0f167",
+          "quote": "The New IMA List of Minerals - A Work in Progress - Updated: July 2026",
+          "locator": "p. 1, heading"
+        },
+        {
+          "sourceId": "34796be7-06d5-5e3b-992e-58e57be0f167",
+          "quote": "Jaipurite CoS Q 1880 India",
+          "locator": "row Jaipurite"
+        },
+        {
+          "sourceId": "34796be7-06d5-5e3b-992e-58e57be0f167",
+          "quote": "Q = questionable (it applies to poorly characterized minerals, whose validity could be doubtful)",
+          "locator": "p. 1, Explanation of column headings"
         }
       ]
     },
@@ -41983,6 +42321,38 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "74ea510f-d44c-5815-94b1-28c49c1fdb6a": {
+      "title": "Toxicological Profile for Lead",
+      "authors": [
+        "ATSDR"
+      ],
+      "publisher": null,
+      "year": 2020,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp13-c4.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "abeb0614-c74c-58df-bc7c-4b1d4bda6190": {
+      "title": "ICSC 1002: Lead tetroxide, International Chemical Safety Cards, ILO and WHO",
+      "authors": [],
+      "publisher": "chemicalsafety.ilo.org",
+      "year": 2021,
+      "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1002",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "fe125709-cdd8-5ca7-82e9-d723acafe481": {
+      "title": "ICSC 1577: Ferric oxide, International Chemical Safety Cards, ILO and WHO",
+      "authors": [],
+      "publisher": "chemicalsafety.ilo.org",
+      "year": 2021,
+      "url": "https://chemicalsafety.ilo.org/dyn/icsc/showcard.display?p_card_id=1577",
+      "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "f08d88ea-a22a-5b95-b76d-feb21827aec4": {
       "title": "Prosopis cineraria - A Multipurpose Tree for Arid Areas",
       "authors": [],
@@ -41990,6 +42360,16 @@
       "year": 2026,
       "url": "https://winrock.org/prosopis-cineraria-a-multipurpose-tree-for-arid-areas/",
       "kind": "WEB_PAGE",
+      "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "34796be7-06d5-5e3b-992e-58e57be0f167": {
+      "title": "IMA Master List 26.xls",
+      "authors": [],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://cnmnc.units.it/files/editor/IMA_Master_List_%282026-07%29.pdf",
+      "kind": "OTHER",
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
@@ -42149,6 +42529,54 @@
       "url": "https://www.aiacaonline.org/craftkatha-pop-up/blue-pottery/",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "5cbc2e4d-d714-5173-8878-48740693bc15": {
+      "title": "Toxicological Profile for Mercury",
+      "authors": [
+        "Agency for Toxic Substances and Disease Registry (ATSDR)"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp46-c4.pdf",
+      "kind": "BOOK",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "42881081-bcc7-5457-9b21-e84067e11ab6": {
+      "title": "What is mercury?",
+      "authors": [
+        "Agency for Toxic Substances and Disease Registry (ATSDR)"
+      ],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://www.atsdr.cdc.gov/toxfaqs/tfacts46.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "a31f4790-1d78-57f4-b23a-7bb7ca697b12": {
+      "title": "Toxicological Profile for Cadmium, Draft for Public Comment",
+      "authors": [
+        "Agency for Toxic Substances and Disease Registry | ATSDR"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp5.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "65bbde9c-8894-517e-8a15-dd7428c5c043": {
+      "title": "ATSDR Zinc Tox Profile",
+      "authors": [
+        "ATSDR"
+      ],
+      "publisher": null,
+      "year": 2005,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp60.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "cac3de41-e291-5b7b-89a2-fe5092e6d7f8": {
@@ -42782,6 +43210,16 @@
       "reliability": "C",
       "page": "Blue-Pottery-Of-Jaipur"
     },
+    "3fcb322b-d0de-5bc8-9858-3ebfe12af5d6": {
+      "title": "Ficus benghalensis - A comprehensive review on pharmacological research, nanotechnological applications, and patents",
+      "authors": [],
+      "publisher": null,
+      "year": 2023,
+      "url": "https://japsonline.com/admin/php/uploads/3977_pdf.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
     "9548eb01-24d1-5ff1-a04a-f217f066c67d": {
       "title": "Plant-Based Polysaccharide Gums as Sustainable Bio-Polymers: Focus on Tragacanth Gum and Its Emerging Applications",
       "authors": [
@@ -42835,18 +43273,6 @@
       "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
-    "5cbc2e4d-d714-5173-8878-48740693bc15": {
-      "title": "Toxicological Profile for Mercury",
-      "authors": [
-        "Agency for Toxic Substances and Disease Registry (ATSDR)"
-      ],
-      "publisher": null,
-      "year": 2024,
-      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp46-c4.pdf",
-      "kind": "BOOK",
-      "reliability": "A",
-      "page": "Blue-Pottery-Of-Jaipur"
-    },
     "3f40586e-4d48-5181-a424-9a1306d3d0d9": {
       "title": "Vachellia nilotica - Wikipedia",
       "authors": [],
@@ -42865,6 +43291,30 @@
       "url": "https://web.archive.org/web/20251116191557/https://cameo.mfa.org/wiki/Copper_oxide_black",
       "kind": "WEB_PAGE",
       "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "7c2cfd5d-12ad-5e90-9b01-f1c593baab8d": {
+      "title": "Toxicological Profile for Cadmium, Draft for Public Comment",
+      "authors": [
+        "Agency for Toxic Substances and Disease Registry | ATSDR"
+      ],
+      "publisher": null,
+      "year": 2026,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp5-c4.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "8ef4dadb-6240-5df2-8641-f14c4eda1db0": {
+      "title": "Toxicological Profile for Chromium",
+      "authors": [
+        "ATSDR"
+      ],
+      "publisher": null,
+      "year": 2012,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp7-c4.pdf",
+      "kind": "BOOK",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "7f87bf80-b32d-54d3-b386-1dbbc5cea15d": {
@@ -43026,6 +43476,18 @@
       "url": "https://en.wikipedia.org/wiki/Maida_flour",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Blue-Pottery-Of-Jaipur"
+    },
+    "4bc4dfb4-7347-5504-b557-76bfd2c0bb58": {
+      "title": "Toxicological Profile for Manganese",
+      "authors": [
+        "ATSDR"
+      ],
+      "publisher": null,
+      "year": 2012,
+      "url": "https://www.atsdr.cdc.gov/toxprofiles/tp151-c4.pdf",
+      "kind": "BOOK",
+      "reliability": "A",
       "page": "Blue-Pottery-Of-Jaipur"
     },
     "c3fee42a-197b-5263-9803-4ab9b6cb52c3": {
