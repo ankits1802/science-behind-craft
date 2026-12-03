@@ -1,0 +1,121 @@
+<section class="kv-ch" id="field" data-label="Field photographs" data-rail="Field" aria-labelledby="field-h">
+<style>
+#fig-field-recipe .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5) var(--space-6); align-items: start; }
+#fig-field-recipe .rc-grid > * { min-width: 0; }
+@media (min-width: 1024px) { #fig-field-recipe .rc-grid { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr); } }
+#fig-field-recipe .rc-photo .ph { background: var(--sunk); aspect-ratio: 3 / 4; }
+#fig-field-recipe .rc-photo img { width: 100%; height: 100%; object-fit: contain; }
+#fig-field-recipe .plate .cap { font-size: var(--text-label); line-height: 1.45; }
+#fig-field-recipe .rc-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-field-recipe .rc-head { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--rule); }
+#fig-field-recipe .rc-head p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-field-recipe .rc-head [lang="hi"] { color: var(--ink-2); }
+#fig-field-recipe .rc-tab table { width: 100%; min-width: 30rem; border-collapse: collapse; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-field-recipe .rc-tab caption { text-align: start; padding-bottom: var(--space-2); font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-field-recipe .rc-tab th, #fig-field-recipe .rc-tab td { padding: var(--space-2) var(--space-2) var(--space-2) 0; border-top: 1px solid var(--rule); vertical-align: top; text-align: start; }
+#fig-field-recipe .rc-tab thead th { border-top: 0; border-bottom: 2px solid var(--ink-1); font: 600 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-2); }
+#fig-field-recipe .rc-tab tbody th { font-weight: 600; color: var(--ink-3); width: 2.25rem; }
+#fig-field-recipe .rc-tab .num { text-align: end; width: 3.5rem; }
+#fig-field-recipe .rc-tab .dv, #fig-field-recipe .rc-tab .en { display: block; }
+#fig-field-recipe .rc-tab .dv { font: 400 var(--text-body-sm)/1.45 var(--font-reading); color: var(--ink-1); }
+#fig-field-recipe .rc-tab .en { margin-top: 2px; color: var(--ink-2); }
+#fig-field-recipe .rc-match th, #fig-field-recipe .rc-match td { background: var(--sunk); }
+#fig-field-recipe .rc-kit { width: 112px; margin-top: var(--space-2); }
+#fig-field-recipe .rc-kit .ph { aspect-ratio: 1; }
+#fig-field-recipe .rc-kit img { width: 100%; height: 100%; object-fit: cover; }
+#fig-field-recipe .rc-kit figcaption { margin-top: var(--space-1); }
+#fig-field-recipe .rc-kit .cap { font: italic 400 var(--text-caption)/1.4 var(--font-reading); }
+#fig-field-recipe .rc-note { margin-top: var(--space-4); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); max-width: 70ch; }
+#fig-field-recipe .rc-rest { margin-top: var(--space-7); padding-top: var(--space-4); border-top: 1px solid var(--ink-1); }
+#fig-field-recipe .rc-h { font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#field .fl-credit { margin-top: var(--space-4); padding-top: 7px; border-top: 1px solid var(--rule); font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#field .fl-also { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#fig-field-recipe .rc-tab table { min-width: 0; }
+#fig-field-recipe .rc-tab thead { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+#fig-field-recipe .rc-tab tbody { display: block; }
+#fig-field-recipe .rc-tab tbody tr { display: grid; grid-template-columns: 2rem repeat(3, minmax(0, 1fr)); gap: var(--space-2) var(--space-3); padding-block: var(--space-3); border-top: 1px solid var(--rule); }
+#fig-field-recipe .rc-tab tbody tr > * { display: block; padding: 0; border-top: 0; width: auto; text-align: start; }
+#fig-field-recipe .rc-tab tbody th { grid-row: 1 / span 2; }
+#fig-field-recipe .rc-tab tbody td.num { text-align: start; width: auto; }
+#fig-field-recipe .rc-tab tbody td:nth-of-type(1) { grid-column: 2 / -1; }
+#fig-field-recipe .rc-tab td[data-l]::before { content: attr(data-l); display: block; margin-bottom: 2px; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-field-recipe .rc-match { background: var(--sunk); }
+#fig-field-recipe .rc-kit { width: 100%; max-width: 112px; }
+@media (min-width: 640px) { #fig-field-recipe .rc-tab table { min-width: 30rem; } #fig-field-recipe .rc-tab thead { position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal; } #fig-field-recipe .rc-tab tbody { display: table-row-group; } #fig-field-recipe .rc-tab tbody tr { display: table-row; padding: 0; border-top: 0; } #fig-field-recipe .rc-tab tbody tr > * { display: table-cell; padding: var(--space-2) var(--space-2) var(--space-2) 0; border-top: 1px solid var(--rule); } #fig-field-recipe .rc-tab tbody th { width: 2.25rem; } #fig-field-recipe .rc-tab tbody td.num { text-align: end; width: 3.5rem; } #fig-field-recipe .rc-tab td[data-l]::before { content: none; } #fig-field-recipe .rc-match { background: none; } #fig-field-recipe .rc-kit { width: 112px; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="field-h">What the field team photographed in Jaipur: a dyestuff kit with its printed recipe of fourteen plants, read and translated</h2>
+<p class="t-lede"><span class="s" data-src="76089451">Lewis wrote that in Indian block printing the old native dyes had been largely displaced by aniline colours but were still used in many places, and that black, reds and blues were the most common and permanent colours.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-field-recipe" aria-labelledby="fig-field-recipe-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-field-recipe-t">A dyestuff kit and its printed card: fourteen plant materials, from two grams of harsingar flowers for half an hour to a night’s soak of sapan wood, and two of the kit’s tubs set beside their rows</h3>
+<p class="chart-dek">IIT Kharagpur’s field team photographed the kit in Jaipur on 20 June 2026, its records labelled only as field media for Sanganeri hand block printing. The card is a page of a printed booklet in Hindi, its title and publisher out of frame: KalaVigyan read its text from the photograph and translated it, a transcription, not a cited fact. The records name none of the kit’s tubs. The rind beside row 6 and the twigs beside row 10 are set there by KalaVigyan, matched by eye against the card’s material and part, not by the team’s label; the sack labelled harda is in <a class="kv-figref inline" href="#fig-iron-tannin" data-fig-ref></a>.</p>
+</figcaption>
+<div class="fig-body">
+<div class="rc-grid">
+<div class="rc-left">
+<figure class="plate rc-photo">
+<div class="ph"><img src="/monographs/sanganeri-hand-block-printing/img/field-dye-recipe-sheet-cb505496e3b9-360.jpg" srcset="/monographs/sanganeri-hand-block-printing/img/field-dye-recipe-sheet-cb505496e3b9-360.jpg 360w, /monographs/sanganeri-hand-block-printing/img/field-dye-recipe-sheet-cb505496e3b9-500.jpg 500w, /monographs/sanganeri-hand-block-printing/img/field-dye-recipe-sheet-cb505496e3b9-960.jpg 960w" sizes="(min-width: 1200px) 360px, (min-width: 1024px) 36vw, 100vw" width="960" height="1280" alt="Page 4 of a printed booklet in Hindi: two lines of headings, a paragraph, and a ruled table of fourteen numbered plant materials with the part used, grams per litre and time." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The card as photographed, numbered 4 at its foot.</p></figcaption>
+</figure>
+<div class="rc-head">
+<p class="rc-k">The text above the table</p>
+<p><span lang="hi" data-script="Deva">क. वनस्पति पदार्थों से रंग निकालना। ख. कपड़े को रंगना</span></p>
+<p>A. Taking the colour out of plant materials. B. Dyeing the cloth.</p>
+<p><span lang="hi" data-script="Deva">क. वनस्पति पदार्थों से रंग निकालना : रंग निकालने के लिए वनस्पति पदार्थों को सादा पानी में 30 मिनट से लेकर 90 मिनट तक जमा किया गया है। ठंडे होने पर रंगीन पानी को छान लिया गया है अलग-अलग वनस्पतियों से रंग निकालने की विधि निम्न प्रकार है।</span></p>
+<p>A. Taking the colour out of plant materials: to take out the colour, the plant materials have been kept in plain water for 30 to 90 minutes. When cool, the coloured water has been strained. The method of taking the colour from each plant is as follows.</p>
+</div>
+</div>
+<div class="rc-read">
+<div class="rc-tab fig-scroll" role="region" aria-label="The recipe table, transcribed and translated" tabindex="0">
+<table><caption>The table, line by line: the sheet’s Hindi above, our English below; rows 6 and 10 hold the kit’s matches by eye</caption>
+<thead><tr><th scope="col"><span class="dv"><span lang="hi" data-script="Deva">क्र. सं.</span></span><span class="en">No.</span></th><th scope="col"><span class="dv"><span lang="hi" data-script="Deva">वनस्पति का स्थानीय नाम</span></span><span class="en">Local name of the plant</span></th><th scope="col"><span class="dv"><span lang="hi" data-script="Deva">उपयोग में लिए गये पौधे के अंग का नाम</span></span><span class="en">Part of the plant used</span></th><th scope="col" class="num"><span class="dv"><span lang="hi" data-script="Deva">मात्रा ग्राम/लीटर</span></span><span class="en">Grams a litre</span></th><th scope="col"><span class="dv"><span lang="hi" data-script="Deva">समय</span></span><span class="en">Time</span></th></tr></thead>
+<tbody>
+<tr><th scope="row">1.</th><td><span class="dv"><span lang="hi" data-script="Deva">हर श्रृंगार</span></span><span class="en"><i>harsingar</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">फूल</span></span><span class="en">flower</span></td><td class="num" data-l="g a litre">02</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">30 मिनट</span></span><span class="en">30 minutes</span></td></tr>
+<tr><th scope="row">2.</th><td><span class="dv"><span lang="hi" data-script="Deva">कुसुम</span></span><span class="en"><i>kusum</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">फूल</span></span><span class="en">flower</span></td><td class="num" data-l="g a litre">20</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">30 मिनट</span></span><span class="en">30 minutes</span></td></tr>
+<tr><th scope="row">3.</th><td><span class="dv"><span lang="hi" data-script="Deva">केसुंला</span></span><span class="en"><i>kesula</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">फूल</span></span><span class="en">flower</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">1 घंटा</span></span><span class="en">1 hour</span></td></tr>
+<tr><th scope="row">4.</th><td><span class="dv"><span lang="hi" data-script="Deva">मेहन्दी</span></span><span class="en"><i>mehndi</i>, henna</span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">पत्ती</span></span><span class="en">leaf</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">45 मिनट</span></span><span class="en">45 minutes</span></td></tr>
+<tr><th scope="row">5.</th><td><span class="dv"><span lang="hi" data-script="Deva">हरडा</span></span><span class="en"><i>harda</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">फूल</span></span><span class="en">flower, as printed</span></td><td class="num" data-l="g a litre">20</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">30 मिनट</span></span><span class="en">30 minutes</span></td></tr>
+<tr class="rc-match"><th scope="row">6.</th><td><span class="dv"><span lang="hi" data-script="Deva">अनार</span></span><span class="en"><i>anar</i>, pomegranate</span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">फल का छिलका</span></span><span class="en">rind of the fruit</span><figure class="plate rc-kit" id="fig-field-recipe-rind"><div class="ph"><img src="/monographs/sanganeri-hand-block-printing/img/field-dried-rind-c09774b26473-360.jpg" srcset="/monographs/sanganeri-hand-block-printing/img/field-dried-rind-c09774b26473-360.jpg 360w, /monographs/sanganeri-hand-block-printing/img/field-dried-rind-c09774b26473-500.jpg 500w, /monographs/sanganeri-hand-block-printing/img/field-dried-rind-c09774b26473-960.jpg 960w" sizes="112px" width="960" height="1280" alt="Dried, curled brown pieces of thick rind in a plastic tub, one with a dry crown at its end." loading="lazy" decoding="async"></div><figcaption><p class="cap">In the kit: thick dried rind. Set beside this row by eye, not by the team’s label.</p></figcaption></figure></td><td class="num" data-l="g a litre">20</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">1 घंटा</span></span><span class="en">1 hour</span></td></tr>
+<tr><th scope="row">7.</th><td><span class="dv"><span lang="hi" data-script="Deva">मेहन्दी</span></span><span class="en"><i>mehndi</i>, henna</span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">बीज</span></span><span class="en">seed</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">45 मिनट</span></span><span class="en">45 minutes</span></td></tr>
+<tr><th scope="row">8.</th><td><span class="dv"><span lang="hi" data-script="Deva">प्याज</span></span><span class="en"><i>pyaj</i>, onion</span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">छिलका</span></span><span class="en">skin</span></td><td class="num" data-l="g a litre">20</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">1 घंटा</span></span><span class="en">1 hour</span></td></tr>
+<tr><th scope="row">9.</th><td><span class="dv"><span lang="hi" data-script="Deva">चाय</span></span><span class="en"><i>chai</i>, tea</span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">पत्ती</span></span><span class="en">leaf</span></td><td class="num" data-l="g a litre">10</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">30 मिनट</span></span><span class="en">30 minutes</span></td></tr>
+<tr class="rc-match"><th scope="row">10.</th><td><span class="dv"><span lang="hi" data-script="Deva">मजीठ</span></span><span class="en"><i>majith</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">टेहनी</span></span><span class="en">twig</span><figure class="plate rc-kit" id="fig-field-recipe-twigs"><div class="ph"><img src="/monographs/sanganeri-hand-block-printing/img/field-reddish-sticks-ad9dad855d95-360.jpg" srcset="/monographs/sanganeri-hand-block-printing/img/field-reddish-sticks-ad9dad855d95-360.jpg 360w, /monographs/sanganeri-hand-block-printing/img/field-reddish-sticks-ad9dad855d95-500.jpg 500w, /monographs/sanganeri-hand-block-printing/img/field-reddish-sticks-ad9dad855d95-960.jpg 960w" sizes="112px" width="960" height="1280" alt="Short reddish-brown twigs, some forked, heaped in a plastic tub." loading="lazy" decoding="async"></div><figcaption><p class="cap">In the kit: short reddish twigs. Set beside this row by eye, not by the team’s label.</p></figcaption></figure></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">2 घंटा</span></span><span class="en">2 hours</span></td></tr>
+<tr><th scope="row">11.</th><td><span class="dv"><span lang="hi" data-script="Deva">सपन</span></span><span class="en"><i>sapan</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">अन्दर का भाग</span></span><span class="en">the inner part</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">एक रात पानी में भिगो कर, अगले दिन डेढ़ घंटे तक उबालना</span></span><span class="en">soaked a night in water, then boiled an hour and a half the next day</span></td></tr>
+<tr><th scope="row">12.</th><td><span class="dv"><span lang="hi" data-script="Deva">बबूल</span></span><span class="en"><i>babul</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">छाल</span></span><span class="en">bark</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">एक रात पानी में भिगो कर, अगले दिन एक घंटे तक उबालना</span></span><span class="en">soaked a night in water, then boiled an hour the next day</span></td></tr>
+<tr><th scope="row">13.</th><td><span class="dv"><span lang="hi" data-script="Deva">कत्था</span></span><span class="en"><i>kattha</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">गोंद</span></span><span class="en">gum</span></td><td class="num" data-l="g a litre">03</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">10 मिनट</span></span><span class="en">10 minutes</span></td></tr>
+<tr><th scope="row">14.</th><td><span class="dv"><span lang="hi" data-script="Deva">रतनजोत</span></span><span class="en"><i>ratanjot</i></span></td><td data-l="Part"><span class="dv"><span lang="hi" data-script="Deva">लकड़ी</span></span><span class="en">wood</span></td><td class="num" data-l="g a litre">40</td><td data-l="Time"><span class="dv"><span lang="hi" data-script="Deva">1 घंटा</span></span><span class="en">1 hour</span></td></tr>
+</tbody></table>
+</div>
+<p class="rc-note">Read from the photograph. The names are the sheet’s local names, romanised by KalaVigyan and glossed in English only where the word is an everyday one; the sheet gives no botanical names, so none is added. Row 5 prints <i>harda</i> with flowers as its part, and the paragraph says the materials were kept in water where the time column and rows 11 and 12 speak of boiling; both are transcribed as printed. The upper edge of the page is cut off in the photograph.</p>
+</div>
+</div>
+<div class="rc-rest">
+<h4 class="rc-h">What else the kit holds</h4>
+<p class="rc-note">Dried flowers in a bowl, wrinkled brown fruits, bark, amber resin, clear crystals, curled pale pieces, an orange-red and a brick-red powder, and yellow-orange and glossy black lumps. The team’s records name none of them, and none visibly matches a row of the card, so KalaVigyan names none of them and pictures only the two that do.</p>
+<p class="fl-credit">Photos of the card, the rind and the twigs: Madan Mohan Choudhry, via Field Repository. Each is also credited in the list of pictures.</p>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main prose"><p class="fl-also">On 19 June 2026, the day of the blocks in <a class="kv-figref inline" href="#fig-block-drawer" data-fig-ref></a> and the tray in <a class="kv-figref inline" href="#fig-tray-strike" data-fig-ref></a>, the team also photographed a grounding rod, a pair of gloves, a steel bowl of paste and a bucket on the same inch grids; none of them bears on how the cloth is printed or dyed.</p></div>
+</div>
+
+</div>
+</section>

@@ -1,0 +1,345 @@
+<section class="kv-ch" id="kin" data-label="Kin crafts" data-rail="Kin crafts" aria-labelledby="kin-h">
+<style>
+#kin .kin-lede .plate .ph { aspect-ratio: 4 / 3; }
+#kin .kin-lede .plate img { height: 100%; object-fit: cover; object-position: 50% 50%; }
+#kin .prose p + p { margin-top: 1.05em; }
+#fig-kin-steps .km-head { display: none; }
+@media (min-width: 1024px) { #fig-kin-steps .km-head { display: grid; grid-template-columns: 8.5rem repeat(3, minmax(0, 1fr)); gap: var(--space-4); padding-bottom: var(--space-2); border-bottom: 2px solid var(--ink-1); font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); } }
+#fig-kin-steps .km { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+#fig-kin-steps .km-row { display: grid; gap: var(--space-2); padding-block: var(--space-4); border-top: 1px solid var(--rule); }
+#fig-kin-steps .km-row:first-child { border-top: 2px solid var(--ink-1); }
+@media (min-width: 1024px) { #fig-kin-steps .km-row { grid-template-columns: 8.5rem repeat(3, minmax(0, 1fr)); gap: var(--space-4); } #fig-kin-steps .km-row:first-child { border-top: 0; } }
+#fig-kin-steps .km-l { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); }
+#fig-kin-steps .km-c { min-width: 0; padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--rule); }
+#fig-kin-steps .km-c:nth-of-type(1) { border-inline-start-color: var(--ink-1); }
+#fig-kin-steps .km-who { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+@media (min-width: 1024px) { #fig-kin-steps .km-who { display: none; } }
+#fig-kin-steps .km-s { margin-top: 2px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-kin-days .kd-grid { display: grid; gap: var(--space-6); }
+@media (min-width: 1024px) { #fig-kin-days .kd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; } }
+#fig-kin-days svg { width: 100%; height: auto; }
+#fig-kin-days .gr { stroke: var(--chart-grid); stroke-width: 1; }
+#fig-kin-days .bar { fill: var(--chart-series); }
+#fig-kin-days .bar.em, #fig-kin-days .pt.em { fill: var(--chart-emph); }
+#fig-kin-days .bar.pre { fill: var(--ground); stroke: var(--chart-series); stroke-width: 1.6; }
+#fig-kin-days .pt { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1.5; }
+#fig-kin-days .open { fill: none; stroke: var(--chart-series); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kin-days .kd-list { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-kin-days .kd-list li { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+#fig-kin-days .fig-legend { margin-bottom: var(--space-3); }
+#fig-same-science .ss-list { display: grid; gap: var(--space-5) var(--space-6); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 768px) { #fig-same-science .ss-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1200px) { #fig-same-science .ss-list { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#fig-same-science .ss { min-width: 0; border-top: 2px solid var(--ink-1); padding-top: var(--space-3); }
+#fig-same-science .ss-n { font: 600 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+#fig-same-science .ss-h { margin-top: 2px; font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-same-science .ss-here { margin-top: var(--space-2); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-same-science .ss-s { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kin-more { min-width: 0; }
+#kin .kin-d { margin-top: var(--space-2); max-width: 60ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#kin .kin-cards { display: grid; gap: var(--space-4); margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+@media (min-width: 1024px) { #kin .kin-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#kin .kin-card { min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#kin .kin-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kin-n { margin-top: var(--space-2); font: 400 var(--text-h3)/1.2 var(--font-headline); }
+#kin .kin-n a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#kin .kin-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#kin .kin-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-kin-buti .kb-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5) var(--space-4); margin: 0; padding: 0; list-style: none; }
+@media (min-width: 1024px) { #fig-kin-buti .kb-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-5); } }
+#fig-kin-buti .kb { min-width: 0; }
+#fig-kin-buti .kb svg { display: block; width: 100%; max-width: 220px; height: auto; }
+#fig-kin-buti .kb-n { margin-top: var(--space-3); font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-kin-buti .kb-n a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#fig-kin-buti .kb-n a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#fig-kin-buti .kb-w { margin-top: 2px; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-kin-buti .kb-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .g-white { fill: var(--dye-cloth); }
+#kin .g-cream { fill: var(--dye-harda-cream); }
+#kin .g-indigo { fill: var(--dye-indigo); }
+#kin .g-mud { fill: var(--dye-kali-mitti); }
+#kin .f-red { fill: var(--dye-begar-red); }
+#kin .f-black { fill: var(--dye-syahi); }
+#kin .f-madder { fill: var(--dye-madder); }
+#kin .f-kut { fill: var(--dye-kut); }
+#kin .f-kasim { fill: var(--dye-kasim-charcoal); }
+#kin .f-alizarin { fill: var(--dye-alizarin-red); }
+#kin .f-turmeric { fill: var(--dye-turmeric); }
+#kin .mult { mix-blend-mode: multiply; }
+#kin .h-cream { fill: var(--dye-harda-cream); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .h-ajrakh { fill: var(--dye-harda); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .l-black { stroke: var(--dye-syahi); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
+#kin .l-white { stroke: var(--dye-lime); stroke-width: 2.2; vector-effect: non-scaling-stroke; }
+#kin .nf { fill: none; }
+#fig-kin-buti .kb-rk { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+#fig-kin-buti .kb-rk.k { stroke: var(--dye-syahi); }
+#fig-kin-buti .kb-rk.w { stroke: var(--dye-lime); }
+#kin .f-lime { fill: var(--dye-lime); }
+#kin .edge { fill: none; stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#fig-kin-steps .km-sw { display: block; width: 100%; max-width: 160px; height: auto; margin-block: var(--space-2) var(--space-1); }
+#fig-kin-steps .km-dr { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-3); }
+#fig-kin-steps .km-go { margin-top: 2px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-kin-steps .km-nm { display: block; color: var(--ink-1); font-weight: 600; }
+#kin .sw-syahi { fill: var(--dye-syahi); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .sw-kut { fill: var(--dye-kut); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .sw-begar { fill: var(--dye-begar-red); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .sw-aliz { fill: var(--dye-alizarin-red); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .sw-madder { fill: var(--dye-madder); stroke: var(--ink-2); stroke-width: 1; vector-effect: non-scaling-stroke; }
+#kin .kin-sw { display: block; width: 100%; max-width: 200px; height: auto; margin-bottom: var(--space-3); }
+#fig-body .bo-grid { display: grid; gap: var(--space-5) var(--space-6); align-items: start; }
+@media (min-width: 1024px) { #fig-body .bo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-body .bo-a { grid-row: span 2; } }
+#fig-body svg { width: 100%; height: auto; }
+#fig-body .bo-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-body .flr { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-body .tbl { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; }
+#fig-body .tbl-l { stroke: var(--ink-2); stroke-width: 2; }
+#fig-body .clothline { fill: var(--dye-cloth); stroke: var(--ink-2); stroke-width: 0.6; }
+#fig-body .blk { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1; }
+#fig-body .hdl { fill: var(--ink-2); stroke: var(--ink-1); stroke-width: 0.8; }
+#fig-body .hdl-max { fill: none; stroke: var(--ink-1); stroke-width: 0.8; stroke-dasharray: 2 2; }
+#fig-body .hdl-new { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-body .bd { fill: none; stroke: var(--ink-1); stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+#fig-body .hd { fill: var(--raised); stroke: var(--ink-1); stroke-width: 2; }
+#fig-body .fist { fill: var(--ink-1); }
+#fig-body .ldr { fill: none; stroke: var(--ink-3); stroke-width: 0.8; stroke-dasharray: 2 2; }
+#fig-body .rg-bg { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 4; }
+#fig-body .rg { fill: none; stroke: var(--chart-series); stroke-width: 4; }
+#fig-body .rg.em { stroke: var(--chart-emph); }
+#fig-body .cl-strip { fill: var(--dye-cloth); stroke: var(--ink-2); stroke-width: 0.8; }
+#fig-body .cl-strip.new { stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-body .tm-strip { fill: var(--chart-series); }
+#fig-body .tm-strip.new { fill: var(--chart-emph); }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread kin-lede">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="kin-h">Bagru prints Sanganer’s steps on a cream ground; Kutch Ajrakh clears its whites with dung and sun on a river bank</h2>
+<p class="t-lede"><span class="s" data-src="6eec1396">The Rajputana Gazetteer described Bagri, about 18 miles south-west of Jaipur, as carrying on a considerable trade in dyeing and printing cotton stuffs, an imitation of the more celebrated Sanganer work.</span></p>
+<div class="prose">
+<p><span class="s" data-src="64deafc6">Handcrafted Indian Textiles, of 2000, contrasts Bagru prints, rooted in the local folk milieu with a limited design and colour range, with the courtly Sanganer work.</span> <span class="s" data-src="7ba30fd1">IANS places the dabu artisan cluster of Bagru, a village of hand-block printers, 30 kilometres south of Jaipur.</span></p>
+</div>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul>
+<figure class="plate">
+<div class="ph"><img src="/monographs/sanganeri-hand-block-printing/img/bagru-woman-printing-500.jpg" srcset="/monographs/sanganeri-hand-block-printing/img/bagru-woman-printing-500.jpg 500w, /monographs/sanganeri-hand-block-printing/img/bagru-woman-printing-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="718" alt="A woman in a sari strikes a block on a long table of cream cotton printed with dark bands, in a whitewashed Bagru workshop." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Block printing at Bagru village, Jaipur: the lengths on the tables are cream. Bagru’s workshop, shown beside Sanganer’s steps, never as Sanganer’s.</p><p class="credit" data-credit="bagru-woman-printing"></p></figcaption>
+</figure>
+</aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-buti" data-facts="e20651c4 e3dc7783 5e2ee059 efc97a55 832b539e 9aa50f92" aria-labelledby="fig-kin-buti-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-buti-t">One buti, four grounds: white at Sanganer, cream at Bagru, white with red and black in turn at Bagh, indigo at Kutch Ajrakh</h3>
+<p class="chart-dek"><span class="s" data-src="83031700">Kamlesh Mathur, quoted in the GI journal, writes that Bagru print does not differ from Sanganeri print except in its off-white or fawn ground, Sanganer’s being white, a difference Raj and Choudhuri also note.</span></p>
+</figcaption>
+<div class="fig-body">
+<ul class="kb-row">
+<li class="kb"><svg viewBox="0 0 160 160" role="img" aria-labelledby="fig-kin-buti-sanganer-t fig-kin-buti-sanganer-d"><title id="fig-kin-buti-sanganer-t">Sanganer: white ground</title><desc id="fig-kin-buti-sanganer-d">The buti traced from the V&amp;A cloth 4497(IS) on a white ground: a black stem, arms and leaves, and ten red flower cups.</desc><rect class="g-white" x="4" y="4" width="152" height="152"/><g transform="translate(27.04 -48.354) scale(0.245)"><path class="f-red" fill-rule="evenodd" d="M129 287 Q170 298 211 287 Q212.6 337 170 337 Q127.4 337 129 287ZM162.5 302L167.5 302L159.4 328L154.4 328ZM172.5 302L177.5 302L185.6 328L180.6 328ZM273 263 Q300 273.1 327 263 Q328.1 309 300 309 Q271.9 309 273 263ZM292.5 276.8L297.5 276.8L293.9 300.7L288.9 300.7ZM302.5 276.8L307.5 276.8L311.1 300.7L306.1 300.7ZM43 329 Q72 336.5 101 329 Q102.2 363 72 363 Q41.8 363 43 329ZM64.5 339.2L69.5 339.2L65.2 356.9L60.2 356.9ZM74.5 339.2L79.5 339.2L83.8 356.9L78.8 356.9ZM312 323 Q342 330.9 372 323 Q373.2 359 342 359 Q310.8 359 312 323ZM334.5 333.8L339.5 333.8L334.9 352.5L329.9 352.5ZM344.5 333.8L349.5 333.8L354.1 352.5L349.1 352.5ZM56 390 Q110 401.4 164 390 Q166.2 442 110 442 Q53.8 442 56 390ZM102.5 405.6L107.5 405.6L95.2 432.6L90.2 432.6ZM112.5 405.6L117.5 405.6L129.8 432.6L124.8 432.6ZM258 393 Q312 404.4 366 393 Q368.2 445 312 445 Q255.8 445 258 393ZM304.5 408.6L309.5 408.6L297.2 435.6L292.2 435.6ZM314.5 408.6L319.5 408.6L331.8 435.6L326.8 435.6ZM157 472 Q216 482.6 275 472 Q277.4 520 216 520 Q154.6 520 157 472ZM208.5 486.4L213.5 486.4L199.6 511.4L194.6 511.4ZM218.5 486.4L223.5 486.4L237.4 511.4L232.4 511.4ZM37 530 Q96 541.9 155 530 Q157.4 584 96 584 Q34.6 584 37 530ZM88.5 546.2L93.5 546.2L79.6 574.3L74.6 574.3ZM98.5 546.2L103.5 546.2L117.4 574.3L112.4 574.3ZM278 520 Q336 531.9 394 520 Q396.3 574 336 574 Q275.7 574 278 520ZM328.5 536.2L333.5 536.2L319.9 564.3L314.9 564.3ZM338.5 536.2L343.5 536.2L357.1 564.3L352.1 564.3ZM158 597 Q216 607.6 274 597 Q276.3 645 216 645 Q155.7 645 158 597ZM208.5 611.4L213.5 611.4L199.9 636.4L194.9 636.4ZM218.5 611.4L223.5 611.4L237.1 636.4L232.1 636.4Z"/><path class="kb-rk k" stroke-width="24" d="M216 334 V648M194 262 Q232 238 274 268M210 352 C176 344 136 340 108 352 Q92 360 98 378M222 350 C256 340 288 334 312 342 Q326 350 320 366M206 500 C164 470 112 462 76 470 Q58 476 60 494M226 500 C270 470 326 462 364 468 Q382 474 380 492M216 642 C180 650 130 666 96 690 Q84 700 90 712M216 652 C192 680 164 702 142 724M216 642 C252 650 300 658 330 662 Q346 666 344 680M216 652 C246 680 280 700 304 714M216 646 V782"/><path class="f-black" d="M144 268a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM186 794a26 15 0 1 0 52 0a26 15 0 1 0 -52 0Z"/></g><rect class="edge" x="4" y="4" width="152" height="152"/></svg><p class="kb-n">Sanganer</p><p class="kb-w">white ground</p><p class="kb-s"><span class="s" data-src="e20651c4">The GI application describes the Sanganeri safa as having a white background, black outline and red underline, usually 8 metres long and 0.9 metres wide, printed on a fine fabric.</span></p></li>
+<li class="kb"><svg viewBox="0 0 160 160" role="img" aria-labelledby="fig-kin-buti-bagru-t fig-kin-buti-bagru-d"><title id="fig-kin-buti-bagru-t">Bagru: off-white or cream ground</title><desc id="fig-kin-buti-bagru-d">The same traced buti on a cream ground, black and red. The black’s reddish tinge is named in words, not drawn.</desc><rect class="g-cream" x="4" y="4" width="152" height="152"/><g transform="translate(27.04 -48.354) scale(0.245)"><path class="f-red" fill-rule="evenodd" d="M129 287 Q170 298 211 287 Q212.6 337 170 337 Q127.4 337 129 287ZM162.5 302L167.5 302L159.4 328L154.4 328ZM172.5 302L177.5 302L185.6 328L180.6 328ZM273 263 Q300 273.1 327 263 Q328.1 309 300 309 Q271.9 309 273 263ZM292.5 276.8L297.5 276.8L293.9 300.7L288.9 300.7ZM302.5 276.8L307.5 276.8L311.1 300.7L306.1 300.7ZM43 329 Q72 336.5 101 329 Q102.2 363 72 363 Q41.8 363 43 329ZM64.5 339.2L69.5 339.2L65.2 356.9L60.2 356.9ZM74.5 339.2L79.5 339.2L83.8 356.9L78.8 356.9ZM312 323 Q342 330.9 372 323 Q373.2 359 342 359 Q310.8 359 312 323ZM334.5 333.8L339.5 333.8L334.9 352.5L329.9 352.5ZM344.5 333.8L349.5 333.8L354.1 352.5L349.1 352.5ZM56 390 Q110 401.4 164 390 Q166.2 442 110 442 Q53.8 442 56 390ZM102.5 405.6L107.5 405.6L95.2 432.6L90.2 432.6ZM112.5 405.6L117.5 405.6L129.8 432.6L124.8 432.6ZM258 393 Q312 404.4 366 393 Q368.2 445 312 445 Q255.8 445 258 393ZM304.5 408.6L309.5 408.6L297.2 435.6L292.2 435.6ZM314.5 408.6L319.5 408.6L331.8 435.6L326.8 435.6ZM157 472 Q216 482.6 275 472 Q277.4 520 216 520 Q154.6 520 157 472ZM208.5 486.4L213.5 486.4L199.6 511.4L194.6 511.4ZM218.5 486.4L223.5 486.4L237.4 511.4L232.4 511.4ZM37 530 Q96 541.9 155 530 Q157.4 584 96 584 Q34.6 584 37 530ZM88.5 546.2L93.5 546.2L79.6 574.3L74.6 574.3ZM98.5 546.2L103.5 546.2L117.4 574.3L112.4 574.3ZM278 520 Q336 531.9 394 520 Q396.3 574 336 574 Q275.7 574 278 520ZM328.5 536.2L333.5 536.2L319.9 564.3L314.9 564.3ZM338.5 536.2L343.5 536.2L357.1 564.3L352.1 564.3ZM158 597 Q216 607.6 274 597 Q276.3 645 216 645 Q155.7 645 158 597ZM208.5 611.4L213.5 611.4L199.9 636.4L194.9 636.4ZM218.5 611.4L223.5 611.4L237.1 636.4L232.1 636.4Z"/><path class="kb-rk k" stroke-width="24" d="M216 334 V648M194 262 Q232 238 274 268M210 352 C176 344 136 340 108 352 Q92 360 98 378M222 350 C256 340 288 334 312 342 Q326 350 320 366M206 500 C164 470 112 462 76 470 Q58 476 60 494M226 500 C270 470 326 462 364 468 Q382 474 380 492M216 642 C180 650 130 666 96 690 Q84 700 90 712M216 652 C192 680 164 702 142 724M216 642 C252 650 300 658 330 662 Q346 666 344 680M216 652 C246 680 280 700 304 714M216 646 V782"/><path class="f-black" d="M144 268a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM186 794a26 15 0 1 0 52 0a26 15 0 1 0 -52 0Z"/></g><rect class="edge" x="4" y="4" width="152" height="152"/></svg><p class="kb-n"><a href="/crafts/Bagru-Hand-Block-Print">Bagru</a></p><p class="kb-w">off-white or cream ground</p><p class="kb-s"><span class="s" data-src="e3dc7783">The ground colour of Bagru hand block prints is mostly off-white, or cream.</span> <span class="s" data-src="5e2ee059">Traditional Bagru prints are dominated by two colours, red and black, and the black of Bagru prints has a reddish tinge.</span></p></li>
+<li class="kb"><svg viewBox="0 0 160 160" role="img" aria-labelledby="fig-kin-buti-bagh-t fig-kin-buti-bagh-d"><title id="fig-kin-buti-bagh-t">Bagh: white base, red and black alternately</title><desc id="fig-kin-buti-bagh-d">The same traced buti on a white ground, its flower cups red and black in turn.</desc><rect class="g-white" x="4" y="4" width="152" height="152"/><g transform="translate(27.04 -48.354) scale(0.245)"><path class="f-red" fill-rule="evenodd" d="M129 287 Q170 298 211 287 Q212.6 337 170 337 Q127.4 337 129 287ZM162.5 302L167.5 302L159.4 328L154.4 328ZM172.5 302L177.5 302L185.6 328L180.6 328ZM43 329 Q72 336.5 101 329 Q102.2 363 72 363 Q41.8 363 43 329ZM64.5 339.2L69.5 339.2L65.2 356.9L60.2 356.9ZM74.5 339.2L79.5 339.2L83.8 356.9L78.8 356.9ZM56 390 Q110 401.4 164 390 Q166.2 442 110 442 Q53.8 442 56 390ZM102.5 405.6L107.5 405.6L95.2 432.6L90.2 432.6ZM112.5 405.6L117.5 405.6L129.8 432.6L124.8 432.6ZM157 472 Q216 482.6 275 472 Q277.4 520 216 520 Q154.6 520 157 472ZM208.5 486.4L213.5 486.4L199.6 511.4L194.6 511.4ZM218.5 486.4L223.5 486.4L237.4 511.4L232.4 511.4ZM278 520 Q336 531.9 394 520 Q396.3 574 336 574 Q275.7 574 278 520ZM328.5 536.2L333.5 536.2L319.9 564.3L314.9 564.3ZM338.5 536.2L343.5 536.2L357.1 564.3L352.1 564.3Z"/><path class="f-black" fill-rule="evenodd" d="M273 263 Q300 273.1 327 263 Q328.1 309 300 309 Q271.9 309 273 263ZM292.5 276.8L297.5 276.8L293.9 300.7L288.9 300.7ZM302.5 276.8L307.5 276.8L311.1 300.7L306.1 300.7ZM312 323 Q342 330.9 372 323 Q373.2 359 342 359 Q310.8 359 312 323ZM334.5 333.8L339.5 333.8L334.9 352.5L329.9 352.5ZM344.5 333.8L349.5 333.8L354.1 352.5L349.1 352.5ZM258 393 Q312 404.4 366 393 Q368.2 445 312 445 Q255.8 445 258 393ZM304.5 408.6L309.5 408.6L297.2 435.6L292.2 435.6ZM314.5 408.6L319.5 408.6L331.8 435.6L326.8 435.6ZM37 530 Q96 541.9 155 530 Q157.4 584 96 584 Q34.6 584 37 530ZM88.5 546.2L93.5 546.2L79.6 574.3L74.6 574.3ZM98.5 546.2L103.5 546.2L117.4 574.3L112.4 574.3ZM158 597 Q216 607.6 274 597 Q276.3 645 216 645 Q155.7 645 158 597ZM208.5 611.4L213.5 611.4L199.9 636.4L194.9 636.4ZM218.5 611.4L223.5 611.4L237.1 636.4L232.1 636.4Z"/><path class="kb-rk k" stroke-width="24" d="M216 334 V648M194 262 Q232 238 274 268M210 352 C176 344 136 340 108 352 Q92 360 98 378M222 350 C256 340 288 334 312 342 Q326 350 320 366M206 500 C164 470 112 462 76 470 Q58 476 60 494M226 500 C270 470 326 462 364 468 Q382 474 380 492M216 642 C180 650 130 666 96 690 Q84 700 90 712M216 652 C192 680 164 702 142 724M216 642 C252 650 300 658 330 662 Q346 666 344 680M216 652 C246 680 280 700 304 714M216 646 V782"/><path class="f-black" d="M144 268a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM186 794a26 15 0 1 0 52 0a26 15 0 1 0 -52 0Z"/></g><rect class="edge" x="4" y="4" width="152" height="152"/></svg><p class="kb-n"><a href="/crafts/Bagh-Prints-Of-Madhya-Pradesh">Bagh</a></p><p class="kb-w">white base, red and black alternately</p><p class="kb-s"><span class="s" data-src="efc97a55">Bagh prints are known for fine printing in bright vegetable colours and are recognised by geometric repeating patterns, mainly red and black, predominantly on a white base.</span> <span class="s" data-src="832b539e">Bagh layouts are dramatic in their use of black and red alternately on a white background.</span></p></li>
+<li class="kb"><svg viewBox="0 0 160 160" role="img" aria-labelledby="fig-kin-buti-ajrakh-t fig-kin-buti-ajrakh-d"><title id="fig-kin-buti-ajrakh-t">Kutch Ajrakh: indigo ground</title><desc id="fig-kin-buti-ajrakh-d">The same traced buti on an indigo ground: madder-red flower cups on a white stem, arms and leaves.</desc><rect class="g-indigo" x="4" y="4" width="152" height="152"/><g transform="translate(27.04 -48.354) scale(0.245)"><path class="f-madder" fill-rule="evenodd" d="M129 287 Q170 298 211 287 Q212.6 337 170 337 Q127.4 337 129 287ZM162.5 302L167.5 302L159.4 328L154.4 328ZM172.5 302L177.5 302L185.6 328L180.6 328ZM273 263 Q300 273.1 327 263 Q328.1 309 300 309 Q271.9 309 273 263ZM292.5 276.8L297.5 276.8L293.9 300.7L288.9 300.7ZM302.5 276.8L307.5 276.8L311.1 300.7L306.1 300.7ZM43 329 Q72 336.5 101 329 Q102.2 363 72 363 Q41.8 363 43 329ZM64.5 339.2L69.5 339.2L65.2 356.9L60.2 356.9ZM74.5 339.2L79.5 339.2L83.8 356.9L78.8 356.9ZM312 323 Q342 330.9 372 323 Q373.2 359 342 359 Q310.8 359 312 323ZM334.5 333.8L339.5 333.8L334.9 352.5L329.9 352.5ZM344.5 333.8L349.5 333.8L354.1 352.5L349.1 352.5ZM56 390 Q110 401.4 164 390 Q166.2 442 110 442 Q53.8 442 56 390ZM102.5 405.6L107.5 405.6L95.2 432.6L90.2 432.6ZM112.5 405.6L117.5 405.6L129.8 432.6L124.8 432.6ZM258 393 Q312 404.4 366 393 Q368.2 445 312 445 Q255.8 445 258 393ZM304.5 408.6L309.5 408.6L297.2 435.6L292.2 435.6ZM314.5 408.6L319.5 408.6L331.8 435.6L326.8 435.6ZM157 472 Q216 482.6 275 472 Q277.4 520 216 520 Q154.6 520 157 472ZM208.5 486.4L213.5 486.4L199.6 511.4L194.6 511.4ZM218.5 486.4L223.5 486.4L237.4 511.4L232.4 511.4ZM37 530 Q96 541.9 155 530 Q157.4 584 96 584 Q34.6 584 37 530ZM88.5 546.2L93.5 546.2L79.6 574.3L74.6 574.3ZM98.5 546.2L103.5 546.2L117.4 574.3L112.4 574.3ZM278 520 Q336 531.9 394 520 Q396.3 574 336 574 Q275.7 574 278 520ZM328.5 536.2L333.5 536.2L319.9 564.3L314.9 564.3ZM338.5 536.2L343.5 536.2L357.1 564.3L352.1 564.3ZM158 597 Q216 607.6 274 597 Q276.3 645 216 645 Q155.7 645 158 597ZM208.5 611.4L213.5 611.4L199.9 636.4L194.9 636.4ZM218.5 611.4L223.5 611.4L237.1 636.4L232.1 636.4Z"/><path class="kb-rk w" stroke-width="24" d="M216 334 V648M194 262 Q232 238 274 268M210 352 C176 344 136 340 108 352 Q92 360 98 378M222 350 C256 340 288 334 312 342 Q326 350 320 366M206 500 C164 470 112 462 76 470 Q58 476 60 494M226 500 C270 470 326 462 364 468 Q382 474 380 492M216 642 C180 650 130 666 96 690 Q84 700 90 712M216 652 C192 680 164 702 142 724M216 642 C252 650 300 658 330 662 Q346 666 344 680M216 652 C246 680 280 700 304 714M216 646 V782"/><path class="f-lime" d="M144 268a16 16 0 1 0 32 0a16 16 0 1 0 -32 0ZM186 794a26 15 0 1 0 52 0a26 15 0 1 0 -52 0Z"/></g><rect class="edge" x="4" y="4" width="152" height="152"/></svg><p class="kb-n"><a href="/crafts/Kutch-Ajrakh">Kutch Ajrakh</a></p><p class="kb-w">indigo ground</p><p class="kb-s"><span class="s" data-src="9aa50f92">A 2006 ajrakh shawl in the V&amp;A has repeating red, white and black star-like patterns on indigo, made of two 90 cm panels sewn together.</span> <span class="s" data-src="dc7ece8f">Ajrakh is a double-sided block-printed textile worn as caste dress by cattle herders in Kachchh, Thar and Sindh, where Khatri artisans make it.</span></p></li>
+</ul>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="g-white" x="0.5" y="0.5" width="21" height="11"/></svg>White cotton</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="g-cream" x="0.5" y="0.5" width="21" height="11"/></svg>Cream: Bagru’s ground, drawn in the creamish yellow its GI journal gives harda-treated cloth</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="f-red" x="0.5" y="0.5" width="21" height="11"/></svg>Red, on the alum</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="f-black" x="0.5" y="0.5" width="21" height="11"/></svg>Black, on the iron</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="g-indigo" x="0.5" y="0.5" width="21" height="11"/></svg>Indigo</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="f-madder" x="0.5" y="0.5" width="21" height="11"/></svg>Ajrakh’s madder red</li></ul>
+<p class="fig-cap">One buti, the same shape in all four, so only the colours change: the sprig traced from the V&amp;A cloth 4497(IS) in <a class="kv-figref inline" href="#fig-chem-one-bath" data-fig-ref></a>, drawn not to scale. The four grounds and colours are those each craft’s sentence names; the shape is Sanganer’s, not a motif the other three print.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 grounds</summary><div class="fig-scroll" role="region" aria-label="The four grounds, as a table" tabindex="0"><table><caption>The ground and colours each craft’s sources name</caption><thead><tr><th scope="col">Craft</th><th scope="col">Ground</th><th scope="col">Colours of the print</th></tr></thead><tbody><tr><th scope="row">Sanganer</th><td>White</td><td>Black outline, red</td></tr><tr><th scope="row">Bagru</th><td>Off-white or cream</td><td>Red and black; the black with a reddish tinge</td></tr><tr><th scope="row">Bagh</th><td>White</td><td>Black and red alternately</td></tr><tr><th scope="row">Kutch Ajrakh</th><td>Indigo</td><td>Red, white and black</td></tr></tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-steps" data-facts="4de37203 0451cf5c edfa4222 c552eda4 76c28e36 aec30ec0 a207a83e 27da583c 7cff68b8 6983d685 973d790a a2695dd4 8e519d5c 9ba109d9 ce32ea1f 1a394c87 548d7321 728c9180 c755d30c" aria-labelledby="fig-kin-steps-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-steps-t">Where Bagru and Kutch Ajrakh part from Sanganer, step by step: the harda, the black and the red drawn, the rest in each craft’s own sources’ words</h3>
+<p class="chart-dek">Read across a row to compare one step. Sanganer’s own step is told in its chapter, and its cell links there; Bagru’s and Ajrakh’s sentences come from their own pages on KalaVigyan, and their sources are counted apart from this page’s.</p>
+</figcaption>
+<div class="fig-body">
+<div class="km-head" aria-hidden="true"><span></span><span>Sanganer</span><span>Bagru</span><span>Kutch Ajrakh</span></div>
+<ol class="km">
+<li class="km-row"><h4 class="km-l">Harda first<span class="km-dr">drawn in the colour each names</span></h4><div class="km-c"><p class="km-who">Sanganer</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="h-cream" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-go"><span class="km-nm">Harda, creamish yellow</span> <a class="kv-figref inline" href="#fig-iron-tannin" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="h-cream" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="0451cf5c">The harda solution, pila karana, gives the scoured cloth a creamish yellow tint.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="h-ajrakh" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="edfa4222">In the step called kasanu, the fabric is dyed using harda, which lends it a yellow tinge.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The iron black<span class="km-dr">drawn in the black each names</span></h4><div class="km-c"><p class="km-who">Sanganer</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-syahi" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-go"><span class="km-nm">Syahi</span> <a class="kv-figref inline" href="#fig-fortnight-pot" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-syahi" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="c552eda4">Syahi, the ferrous black, is traditionally made by the reaction of old rusted horseshoe nails with jaggery.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-kut" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="76c28e36">On harde-treated cloth kut turns a deep, fast chocolate-black as the iron in the paste oxidises with the tannic acid.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The red bath<span class="km-dr">drawn in the red each names</span></h4><div class="km-c"><p class="km-who">Sanganer</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-begar" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-go"><span class="km-nm">Begar red, with dhawai</span> <a class="kv-figref inline" href="#fig-dhawai" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-aliz" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="27da583c">Dyeing is done in large copper vessels called tambri, heated by wood fire, with the alizarin filled in small cloth bags called potali.</span> <span class="s" data-src="7cff68b8">Dhawadi phool, a local flower, is boiled with it to avoid patches and staining.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><svg class="km-sw" viewBox="0 0 120 28" aria-hidden="true" focusable="false"><rect class="sw-madder" x="0.5" y="0.5" width="119" height="27"/></svg><p class="km-s"><span class="s" data-src="6983d685">Stage 10, rang, boils the cloth for 2 to 3 hours with tamarisk galls and madder in the charu pot of the rangchul, then washes and sun-dries it.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">After the red</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-go"><span class="km-nm">Tapai</span> <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="973d790a">Raj and Choudhuri write that abundant water and sunshine are the most essential requirements, and that almost every stage washes the cloth and dries it in sunlight.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="a2695dd4">Natural madder roots hold more complex colour compounds than synthetic alizarin, so madder dyeing often leaves a pinkish tinge on the white areas.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The resist</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-go"><span class="km-nm">Dabu</span> <a class="kv-figref inline" href="#fig-dabu-recipes" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="8e519d5c">Bagru is known for its mastery of the resist style called dabu, in which thick black mud paste is printed on the fabric before dyeing.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="9ba109d9">Stage 7, gach, stamps a khor resist of alum, gum arabic, millet flour and red clay, then a resist of lime and gum arabic, dusted against smudging.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The indigo vat</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-go"><span class="km-nm">Neel rangai</span> <a class="kv-figref inline" href="#fig-pleated-tank" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="ce32ea1f">Once an indigo vat is ready for use, it is kept alive by the constant addition of indigo, lime and jaggery.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="1a394c87">In Kutch, natural indigo bought in blocks is ground, soaked and fermented in an underground vat of strong alkaline lime, dates and carbonate of soda.</span></p></div></li>
+<li class="km-row"><h4 class="km-l">The river</h4><div class="km-c"><p class="km-who">Sanganer</p><p class="km-go"><span class="km-nm">The Dravyavati and its water</span> <a class="kv-figref inline" href="#fig-why-here" data-fig-ref></a></p></div><div class="km-c"><p class="km-who">Bagru</p><p class="km-s"><span class="s" data-src="548d7321">Mohanty and Mohanty note that printing needs abundant flowing water and a clean sunny bed, and the perennial Sanjaria River with its sandy bed suited this.</span> <span class="s" data-src="728c9180">In 2011 Raj and Choudhuri reported that the Sanjaria river runs dry, though the artisans still thrive in Bagru using their past methods.</span></p></div><div class="km-c"><p class="km-who">Kutch Ajrakh</p><p class="km-s"><span class="s" data-src="c755d30c">Dhamadka was served by the River Suran until the late 1980s, when the flow ceased because of a dam upstream.</span></p></div></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 7 steps, in short</summary><div class="fig-scroll" role="region" aria-label="The three crafts compared, as a table" tabindex="0"><table><caption>Sanganer, Bagru and Kutch Ajrakh, step by step</caption><thead><tr><th scope="col">Step</th><th scope="col">Sanganer</th><th scope="col">Bagru</th><th scope="col">Kutch Ajrakh</th></tr></thead><tbody>
+<tr><th scope="row">Harda</th><td>Creamish yellow</td><td>Creamish yellow tint</td><td>Yellow tinge</td></tr>
+<tr><th scope="row">Iron black</th><td>Syahi</td><td>Horseshoe nails, jaggery; a reddish-tinged black</td><td>Kut, chocolate-black</td></tr>
+<tr><th scope="row">Red bath</th><td>Alizarin with dhawai</td><td>Copper tambri, potali, dhawadi phool</td><td>Madder and tamarisk galls, 2 to 3 hours</td></tr>
+<tr><th scope="row">After the red</th><td>Tapai</td><td>Washed and sun-dried at almost every stage</td><td>A pinkish tinge on the whites from madder</td></tr>
+<tr><th scope="row">Resist</th><td>Dabu</td><td>Dabu of black mud</td><td>Gach and a lime resist</td></tr>
+<tr><th scope="row">Indigo vat</th><td>Neel rangai</td><td>Indigo, lime, jaggery</td><td>Lime, dates, carbonate of soda</td></tr>
+<tr><th scope="row">River</th><td>The Dravyavati</td><td>Sanjaria, now dry</td><td>Suran, stopped by a dam</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-kin-days" data-facts="37a66d9a bd12e979 294632cc 38564577 e87d81aa e4413868 19e905be 631e3ec3 983f9623 dcc162e2 d21611f7 1881264a 0ebf94a0 f06149e5" aria-labelledby="fig-kin-days-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-kin-days-t">Days in the pot and days in the sun: Sanganer’s iron ferments about a fortnight, and its tapai, at eight to ten days, is the longest whitening after the red drawn here</h3>
+<p class="chart-dek"><span class="s" data-src="983f9623">In Kutch’s tapano, madder-dyed cloth was soaked in camel dung, spread on sandy river banks and kept moist for at least three days so that sun and dung bleached the whites.</span></p>
+</figcaption>
+<div class="fig-body kd-grid">
+<div class="kd"><svg viewBox="0 0 328 302" data-fit role="img" aria-labelledby="fig-kin-days-a-t fig-kin-days-a-d"><title id="fig-kin-days-a-t">Iron and jaggery, fermenting</title><desc id="fig-kin-days-a-d">Days each source gives for its iron black to ferment: Sanganer’s syahi a fortnight; Gaatha’s Sanganeri syahi eight to twelve days; Kutch Ajrakh’s kut ten to fifteen days, or about one week in the hot season and two in the cold; Bagh fifteen to twenty days; Machilipatnam’s kasim three weeks; Madras Presidency’s black three weeks.</desc><text class="lab strong" x="4" y="14">Iron and jaggery, fermenting</text><line class="gr" x1="132" y1="36" x2="132" y2="284"/><text class="ax" x="132" y="30" text-anchor="middle">0</text><line class="gr" x1="163.3" y1="36" x2="163.3" y2="284"/><text class="ax" x="163.3" y="30" text-anchor="middle">4</text><line class="gr" x1="194.7" y1="36" x2="194.7" y2="284"/><text class="ax" x="194.7" y="30" text-anchor="middle">8</text><line class="gr" x1="226" y1="36" x2="226" y2="284"/><text class="ax" x="226" y="30" text-anchor="middle">12</text><line class="gr" x1="257.3" y1="36" x2="257.3" y2="284"/><text class="ax" x="257.3" y="30" text-anchor="middle">16</text><line class="gr" x1="288.7" y1="36" x2="288.7" y2="284"/><text class="ax" x="288.7" y="30" text-anchor="middle">20</text><line class="gr" x1="320" y1="36" x2="320" y2="284"/><text class="ax" x="320" y="30" text-anchor="middle">24</text><text class="ax" x="126" y="30" text-anchor="end">days</text><text class="lab strong" x="4" y="54">Sanganer, syahi</text><text class="ax" x="4" y="68">Jain and Hada</text><circle class="pt em" cx="241.7" cy="55" r="5"/><text class="lab" x="249.7" y="59" text-anchor="start">a fortnight</text><text class="lab strong" x="4" y="88">Sanganer, syahi</text><text class="ax" x="4" y="102">Gaatha</text><rect class="bar em" x="194.7" y="83" width="31.3" height="12" rx="6"/><text class="lab" x="234" y="93" text-anchor="start">8–12</text><text class="lab strong" x="4" y="122">Kutch Ajrakh, kut</text><text class="ax" x="4" y="136">GI journal</text><rect class="bar" x="210.3" y="117" width="39.2" height="12" rx="6"/><text class="lab" x="257.5" y="127" text-anchor="start">10–15</text><text class="lab strong" x="4" y="156">Kutch Ajrakh, kut</text><text class="ax" x="4" y="170">hot or cold season</text><circle class="pt" cx="186.8" cy="157" r="5"/><circle class="pt" cx="241.7" cy="157" r="5"/><text class="lab" x="249.7" y="161" text-anchor="start">7 or 14</text><text class="lab strong" x="4" y="190">Bagh</text><text class="ax" x="4" y="204">black paste</text><rect class="bar" x="249.5" y="185" width="39.2" height="12" rx="6"/><text class="lab" x="241.5" y="195" text-anchor="end">15–20</text><text class="lab strong" x="4" y="224">Machilipatnam</text><text class="ax" x="4" y="238">kasim</text><circle class="pt" cx="296.5" cy="225" r="5"/><text class="lab" x="288.5" y="229" text-anchor="end">3 weeks</text><text class="lab strong" x="4" y="258">Madras Presidency</text><text class="ax" x="4" y="272">Hadaway</text><circle class="pt" cx="296.5" cy="259" r="5"/><text class="lab" x="288.5" y="263" text-anchor="end">3 weeks</text></svg>
+<ul class="kd-list">
+<li><span class="s" data-src="37a66d9a">Syahi was made by keeping horseshoe iron and jaggery in cold water in a closed mud pot for a fortnight.</span></li>
+<li><span class="s" data-src="bd12e979">Gaatha writes that for Sanganeri syahi, scrap iron steeped with gur ferments in the heat of the sun into a runny iron-rich solution after eight to twelve days.</span></li>
+<li><span class="s" data-src="294632cc">The GI journal describes Ajrakh’s kut as a fine paste of jaggery or molasses in which scrap iron and gram flour have fermented for ten to fifteen days.</span> <span class="s" data-src="38564577">It ferments in about one week in the hot season and two weeks in the cold.</span></li>
+<li><span class="s" data-src="e87d81aa">At Bagh, iron sulphate or iron filings are put in an earthen pot with jaggery and water and left for 15 to 20 days.</span></li>
+<li><span class="s" data-src="e4413868">Machilipatnam’s kasim black is made by fermenting rust-free iron pieces with jaggery and water in closed earthen pots for three weeks.</span></li>
+<li><span class="s" data-src="19e905be">Hadaway recorded the Madras Presidency painters’ black as old iron heated red, washed and kept with water and jaggery in a covered earthen pot for three weeks.</span></li>
+</ul></div>
+<div class="kd"><svg viewBox="0 0 328 302" data-fit role="img" aria-labelledby="fig-kin-days-b-t fig-kin-days-b-d"><title id="fig-kin-days-b-t">Dung, water and sun, whitening</title><desc id="fig-kin-days-b-d">Days of whitening with dung and sun. After the red dye: Sanganer’s tapai eight to ten days, by Gaatha; Kutch Ajrakh’s tapano at least three days; Madras Presidency three or four days. Before dyeing: Sanganer’s cow-dung scouring three to six days, and its hari sarana three to five; Bagru’s three to six days; Machilipatnam four or five days.</desc><text class="lab strong" x="4" y="14">Dung, water and sun, whitening</text><line class="gr" x1="132" y1="36" x2="132" y2="284"/><text class="ax" x="132" y="30" text-anchor="middle">0</text><line class="gr" x1="163.3" y1="36" x2="163.3" y2="284"/><text class="ax" x="163.3" y="30" text-anchor="middle">2</text><line class="gr" x1="194.7" y1="36" x2="194.7" y2="284"/><text class="ax" x="194.7" y="30" text-anchor="middle">4</text><line class="gr" x1="226" y1="36" x2="226" y2="284"/><text class="ax" x="226" y="30" text-anchor="middle">6</text><line class="gr" x1="257.3" y1="36" x2="257.3" y2="284"/><text class="ax" x="257.3" y="30" text-anchor="middle">8</text><line class="gr" x1="288.7" y1="36" x2="288.7" y2="284"/><text class="ax" x="288.7" y="30" text-anchor="middle">10</text><line class="gr" x1="320" y1="36" x2="320" y2="284"/><text class="ax" x="320" y="30" text-anchor="middle">12</text><text class="ax" x="126" y="30" text-anchor="end">days</text><text class="lab strong" x="4" y="54">Sanganer, tapai</text><text class="ax" x="4" y="68">after the red, Gaatha</text><rect class="bar em" x="257.3" y="49" width="31.3" height="12" rx="6"/><text class="lab" x="296.7" y="59" text-anchor="start">8–10</text><text class="lab strong" x="4" y="88">Kutch Ajrakh, tapano</text><text class="ax" x="4" y="102">after the madder</text><rect class="bar" x="179" y="83" width="31.3" height="12" rx="6"/><path class="open" d="M210.3 89h25.1m-5 -4l5 4l-5 4"/><text class="lab" x="246.5" y="93" text-anchor="start">at least 3</text><text class="lab strong" x="4" y="122">Madras Presidency</text><text class="ax" x="4" y="136">after the red, Hadaway</text><rect class="bar" x="179" y="117" width="15.7" height="12" rx="6"/><text class="lab" x="202.7" y="127" text-anchor="start">3–4</text><text class="lab strong" x="4" y="156">Sanganer, scouring</text><text class="ax" x="4" y="170">before printing</text><rect class="bar pre" x="179" y="151" width="47" height="12" rx="6"/><text class="lab" x="234" y="161" text-anchor="start">3–6</text><text class="lab strong" x="4" y="190">Sanganer, hari sarana</text><text class="ax" x="4" y="204">before printing</text><rect class="bar pre" x="179" y="185" width="31.3" height="12" rx="6"/><text class="lab" x="218.3" y="195" text-anchor="start">3–5</text><text class="lab strong" x="4" y="224">Bagru, scouring</text><text class="ax" x="4" y="238">before printing</text><rect class="bar pre" x="179" y="219" width="47" height="12" rx="6"/><text class="lab" x="234" y="229" text-anchor="start">3–6</text><text class="lab strong" x="4" y="258">Machilipatnam</text><text class="ax" x="4" y="272">before printing</text><rect class="bar pre" x="194.7" y="253" width="15.7" height="12" rx="6"/><text class="lab" x="218.3" y="263" text-anchor="start">4–5</text></svg>
+<ul class="kd-list">
+<li><span class="s" data-src="631e3ec3">Gaatha writes that in tapai the chhipa sprinkles the spread cloth with water throughout the day and repeats it for eight to ten days.</span></li>
+<li><span class="s" data-src="dcc162e2">Madras Presidency cotton painters, Hadaway recorded, bleached the cloth after the red dye on flat sand beds by a river, kept wet by tiny water channels in the sun, for three or four days after an overnight sheep’s dung soak.</span></li>
+<li><span class="s" data-src="d21611f7">Sanganer’s traditional scouring left the cloth overnight in cow dung and water, then wetted and dried it 5-6 times a day for 3 to 6 days until white.</span> <span class="s" data-src="1881264a">Its pre-printing treatment, hari sarana, ending with the cloth spread on the ground to dry, takes 3-5 days depending on the weather.</span></li>
+<li><span class="s" data-src="0ebf94a0">At Bagru, spread on open ground, the cloth was re-wetted 5-6 times a day until white and bright, which took generally 3 to 6 days in traditional cow-dung scouring.</span></li>
+<li><span class="s" data-src="f06149e5">At Machilipatnam, kora cloth is bleached white without bleaching powder by soaking overnight in buffalo or goat dung solution and washing in flowing water, over four or five days.</span></li>
+</ul></div>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar em" x="1" y="2" width="20" height="8" rx="4"/></svg>Sanganer, after the red dye</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar" x="1" y="2" width="20" height="8" rx="4"/></svg>Another craft, or a parallel the page cites</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><rect class="bar pre" x="1" y="2" width="20" height="8" rx="4"/></svg>Whitening before any dye, to scour the cloth</li>
+<li><svg viewBox="0 0 22 12" width="22" height="12" aria-hidden="true" focusable="false"><circle class="pt" cx="11" cy="6" r="4"/></svg>A single length a source gives</li>
+</ul>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 14 durations</summary><div class="fig-scroll" role="region" aria-label="The durations, as a table" tabindex="0"><table><caption>Days of fermenting and of whitening, by craft and source</caption><thead><tr><th scope="col">Craft and step</th><th scope="col">Source</th><th scope="col">Days</th></tr></thead><tbody>
+<tr><th scope="row">Sanganer, syahi</th><td>Jain and Hada</td><td>a fortnight</td></tr>
+<tr><th scope="row">Sanganer, syahi</th><td>Gaatha</td><td>8–12</td></tr>
+<tr><th scope="row">Kutch Ajrakh, kut</th><td>GI journal</td><td>10–15</td></tr>
+<tr><th scope="row">Kutch Ajrakh, kut</th><td>by season</td><td>about one week hot, two weeks cold</td></tr>
+<tr><th scope="row">Bagh, black paste</th><td>Bagh’s page</td><td>15–20</td></tr>
+<tr><th scope="row">Machilipatnam, kasim</th><td>Machilipatnam’s page</td><td>three weeks</td></tr>
+<tr><th scope="row">Madras Presidency, black</th><td>Hadaway</td><td>three weeks</td></tr>
+<tr><th scope="row">Sanganer, tapai</th><td>Gaatha</td><td>8–10</td></tr>
+<tr><th scope="row">Kutch Ajrakh, tapano</th><td>Ajrakh’s page</td><td>at least 3</td></tr>
+<tr><th scope="row">Madras Presidency, after the red</th><td>Hadaway</td><td>3–4</td></tr>
+<tr><th scope="row">Sanganer, cow-dung scouring</th><td>this page</td><td>3–6</td></tr>
+<tr><th scope="row">Sanganer, hari sarana</th><td>this page</td><td>3–5</td></tr>
+<tr><th scope="row">Bagru, cow-dung scouring</th><td>Bagru’s page</td><td>3–6</td></tr>
+<tr><th scope="row">Machilipatnam, dung bleaching</th><td>Machilipatnam’s page</td><td>4–5</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-same-science" data-facts="5562efad 672cb4a5 2e2b3372 24e38f05 5651e2ea 1a9db6d7 486b3019 4f5ca2b5 4a87a8a4 d4b7610f 5cd2db8f b41f1ba5" aria-labelledby="fig-same-science-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-same-science-t">The same science, named in other crafts’ pages: six mechanisms this page draws, as Bagru, Bagh, Machilipatnam, Dabu and Akola’s sources tell them</h3>
+<p class="chart-dek">Each idea gives the figure here that draws Sanganer’s side, then two sentences from other crafts’ own pages on KalaVigyan. Where a craft does it differently, the second sentence says so.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="ss-list">
+<li class="ss"><p class="ss-n">1</p><h4 class="ss-h">Tannin first, then iron</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-iron-tannin" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5562efad">At Machilipatnam, kasam gives a permanent black on cloth soaked in myrobalan, a tannin-based mordant, but on plain cloth without the myrobalan base the black does not take effect.</span></p><p class="ss-s"><span class="s" data-src="672cb4a5">At Bagh, the yellowish tinge left by the harda treatment is essential for the brightness of the black and the red colours of the alizarin dyes.</span></p></li>
+<li class="ss"><p class="ss-n">2</p><h4 class="ss-h">One bath, two mordants</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-one-bath" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="2e2b3372">At Bagh, alizarin reacts with iron rust to give a bright black and with alum solution to give a bright red.</span></p><p class="ss-s"><span class="s" data-src="24e38f05">In chintz making, areas painted with an alum mordant become red and those with an iron mordant black, reacting with the dyes to give fast colours.</span></p></li>
+<li class="ss"><p class="ss-n">3</p><h4 class="ss-h">A clay resist before the indigo</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-dabu-cracks" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5651e2ea">Raj and Choudhuri give dabu as lime dissolved in water, the natural gum bedhan or wheat flour spoiled by worms, and locally available black clay.</span></p><p class="ss-s"><span class="s" data-src="1a9db6d7">At Akola the paste is immediately covered with sawdust to keep the wet clay from smudging, and sun-dried until hard before dip-dyeing.</span></p></li>
+<li class="ss"><p class="ss-n">4</p><h4 class="ss-h">Green as yellow over blue</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-green-layers" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="486b3019">At Machilipatnam, chocolate is made by mixing red and black in the ratio 3:1, pink by adding water to the red, and green by printing yellow over blue.</span></p><p class="ss-s"><span class="s" data-src="4f5ca2b5">Bagru is known for its green, obtained either by indigo followed by pomegranate-peel and alum rinses, or by potai, a pomegranate, turmeric and sesame oil paste.</span></p></li>
+<li class="ss"><p class="ss-n">5</p><h4 class="ss-h">A white without bleaching powder</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-sun-bleach" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="4a87a8a4">At Machilipatnam no chemical bleaching powder is used, as it is believed to weaken the cloth and to have a deleterious effect on the dyes.</span></p><p class="ss-s"><span class="s" data-src="d4b7610f">At Bagh, sometimes, to save time, the cloth is passed through a drum of water with a little bleaching powder, which obviates washing it three to four times.</span></p></li>
+<li class="ss"><p class="ss-n">6</p><h4 class="ss-h">Alum to hold a fugitive yellow</h4><p class="ss-here">Here: <a class="kv-figref inline" href="#fig-yellow-fix" data-fig-ref></a></p><p class="ss-s"><span class="s" data-src="5cd2db8f">At Bagru, the turmeric and pomegranate yellow is very fugitive, so it is made fast by post-mordanting with alum, fitkari, in a big copper vessel of diluted alum.</span></p><p class="ss-s"><span class="s" data-src="b41f1ba5">At Machilipatnam, yellow is made by boiling 100 grams of myrobalan flowers in a litre of water until soft, filtering, and adding about 10 grams of alum powder.</span></p></li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-body" data-facts="d24421f1 f34a673c e3a987cf 6b6041eb ceb69143" aria-labelledby="fig-body-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-body-t">What block printing asks of any printer’s body: 66.3% of 80 hand block printers studied reported wrist or hand disorders, and a longer, rounded handle brought that to 36.3%</h3>
+<p class="chart-dek"><span class="s" data-src="d24421f1">In hand block textile printing, work is mostly done standing for 30 minutes to 2 hours at a stretch, extending to 8 to 10 hours as required, with high static muscular loads on the forearm.</span></p>
+</figcaption>
+<div class="fig-body bo-grid">
+<div class="bo-a"><svg viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-body-a-t fig-body-a-d"><title id="fig-body-a-t">A printer standing at the table, fist on the block, with the four sore places marked</title><desc id="fig-body-a-d">A printer stands at a padded table and presses a block with the fist. Rings mark the share of 80 workers reporting disorders in each place: wrists or hands 66.3%, shoulders 61.3%, elbows 53.8%, lower back 48.8%.</desc>
+<line class="flr" x1="4" y1="288" x2="324" y2="288"/>
+<rect class="tbl" x="190" y="150" width="134" height="8"/>
+<line class="tbl-l" x1="198" y1="158" x2="198" y2="288"/><line class="tbl-l" x1="316" y1="158" x2="316" y2="288"/>
+<rect class="clothline" x="190" y="146" width="134" height="4"/>
+<rect class="blk" x="220" y="132" width="34" height="14"/>
+<rect class="hdl" x="233" y="122" width="8" height="10"/>
+<path class="bd" d="M134 186 L128 238 L124 286 M134 186 L146 238 L150 286 M134 186 L142 116 M142 116 L174 150 L232 124"/>
+<circle class="hd" cx="148" cy="92" r="14"/>
+<circle class="fist" cx="236" cy="121" r="7"/>
+<path class="ldr" d="M142 116 L104 104 M134 186 L104 178 M174 150 L222 206 M236 121 L262 86"/>
+<circle class="rg-bg" cx="92" cy="104" r="12"/><path class="rg" d="M92 92 A12 12 0 1 1 84.2 113.1"/><circle class="rg-bg" cx="92" cy="178" r="12"/><path class="rg" d="M92 166 A12 12 0 0 1 92.9 190"/><circle class="rg-bg" cx="232" cy="214" r="12"/><path class="rg" d="M232 202 A12 12 0 1 1 229.2 225.7"/><circle class="rg-bg" cx="274" cy="78" r="12"/><path class="rg em" d="M274 66 A12 12 0 1 1 263.7 84.2"/>
+<text class="lab strong" x="76" y="100" text-anchor="end">shoulders</text><text class="lab" x="76" y="114" text-anchor="end">61.3%</text>
+<text class="lab strong" x="76" y="174" text-anchor="end">lower back</text><text class="lab" x="76" y="188" text-anchor="end">48.8%</text>
+<text class="lab strong" x="250" y="210">elbows</text><text class="lab" x="250" y="224">53.8%</text>
+<text class="lab strong" x="256" y="44" text-anchor="end">wrists or hands</text><text class="lab" x="256" y="58" text-anchor="end">66.3%</text>
+</svg><p class="bo-s"><span class="s" data-src="f34a673c">In a survey of 80 hand block printing workers using the existing block, 66.3% reported musculoskeletal disorders of the wrists or hands, 61.3% of the shoulders, 53.8% of the elbows and 48.8% of the lower back.</span></p></div>
+<div class="bo-b"><svg viewBox="0 0 328 200" data-fit role="img" aria-labelledby="fig-body-b-t fig-body-b-d"><title id="fig-body-b-t">The existing handle and the rounded handle, side by side at one scale</title><desc id="fig-body-b-d">At one scale, the existing handle is drawn as a range from 30 by 5 to 50 by 10 millimetres; the rounded handle is 109.35 millimetres long and 38.9 millimetres across. With it, wrist or hand complaints fell from 66.3% to 36.3% and the RULA arm and wrist score from 5 to 3.</desc>
+<text class="lab strong" x="4" y="14">The handle, at one scale</text>
+<line class="flr" x1="4" y1="158" x2="186" y2="158"/>
+<rect class="blk" x="20" y="146" width="58" height="12"/><rect class="hdl-max" x="43.5" y="91" width="11" height="55"/><rect class="hdl" x="46.3" y="113" width="5.5" height="33"/>
+<rect class="blk" x="104" y="146" width="80" height="12"/><rect class="hdl-new" x="122.6" y="25.7" width="42.8" height="120.3" rx="21.4"/>
+<text class="lab" x="18" y="172">existing</text><text class="lab" x="110" y="172">rounded</text>
+<text class="lab strong" x="196" y="54">wrists or hands</text><text class="lab" x="196" y="68">66.3% → 36.3%</text>
+<text class="lab strong" x="196" y="96">RULA arm and wrist</text><text class="lab" x="196" y="110">score 5 → 3</text>
+<text class="ax" x="4" y="190">30–50 × 5–10 mm</text><text class="ax" x="110" y="190">109.35 × 38.9 mm</text>
+</svg><p class="bo-s"><span class="s" data-src="e3a987cf">The handle of the existing block is about 30-50 mm long and 5-10 mm thick, too short, so it compresses the middle of the palm and bends the worker’s wrist from neutral.</span> <span class="s" data-src="6b6041eb">A rounded handle 109.35 mm long and 38.9 mm across lowered the RULA arm-and-wrist score from 5 to 3, and wrist or hand complaints from 66.3% to 36.3% of the 80 workers studied.</span></p></div>
+<div class="bo-c"><svg viewBox="0 0 328 150" data-fit role="img" aria-labelledby="fig-body-c-t fig-body-c-d"><title id="fig-body-c-t">A day’s cloth and the time between rests, with the traditional block and with modified conditions</title><desc id="fig-body-c-d">Two strips of cloth at one scale: 27 metres printed in a day with the traditional block, 35 metres with modified working conditions. Two time strips: 41 minutes without rest, against 57.</desc>
+<text class="lab strong" x="4" y="14">Metres printed in a day</text>
+<rect class="cl-strip" x="4" y="22" width="231.4" height="12"/><text class="lab" x="239.4" y="32">27 m</text>
+<rect class="cl-strip new" x="4" y="40" width="300" height="12"/><text class="lab" x="4" y="66">35 m with modified working conditions</text>
+<text class="lab strong" x="4" y="94">Minutes of work without rest</text>
+<rect class="tm-strip" x="4" y="102" width="215.8" height="8"/><text class="lab" x="223.8" y="110">41</text>
+<rect class="tm-strip new" x="4" y="116" width="300" height="8"/><text class="lab" x="4" y="142">57 with modified conditions</text>
+</svg><p class="bo-s"><span class="s" data-src="ceb69143">In the same ergonomic study, a skilled worker printed 27 metres of fabric a day with the traditional hand block against 35 metres with modified working conditions, and worked 41 minutes without rest against 57.</span></p></div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The study’s printers are hand block printers of no town it names, so it stands here, with the craft’s kin, and not with Sanganer’s own people. The body is drawn standing at the table, as the study describes the work.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 10 values</summary><div class="fig-scroll" role="region" aria-label="The study’s values, as a table" tabindex="0"><table><caption>One ergonomic study of hand block printing</caption><thead><tr><th scope="col">Measure</th><th scope="col">Existing block</th><th scope="col">Rounded handle or modified conditions</th></tr></thead><tbody>
+<tr><th scope="row">Wrists or hands, share of 80 reporting</th><td>66.3%</td><td>36.3%</td></tr>
+<tr><th scope="row">Shoulders</th><td>61.3%</td><td></td></tr>
+<tr><th scope="row">Elbows</th><td>53.8%</td><td></td></tr>
+<tr><th scope="row">Lower back</th><td>48.8%</td><td></td></tr>
+<tr><th scope="row">Handle length</th><td>30–50 mm</td><td>109.35 mm</td></tr>
+<tr><th scope="row">Handle thickness or diameter</th><td>5–10 mm</td><td>38.9 mm</td></tr>
+<tr><th scope="row">RULA arm and wrist score</th><td>5</td><td>3</td></tr>
+<tr><th scope="row">Metres printed a day</th><td>27</td><td>35</td></tr>
+<tr><th scope="row">Minutes without rest</th><td>41</td><td>57</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="wide kin-more">
+<h3 class="t-h3" id="kin-pages">The kin crafts’ own pages</h3>
+<p class="kin-d">Three more crafts whose cited sentences meet Sanganer’s in a material or a step, each with its colours and the sentence that ties it here; Bagru, Bagh and Kutch Ajrakh lead to their pages from the buti above.</p>
+<ul class="kin-cards">
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 160 48" role="img" aria-labelledby="kin-sw-dabu"><title id="kin-sw-dabu">Thick black mud paste printed on white cotton</title><rect class="g-white" x="1" y="1" width="158" height="46"/><path class="g-mud" d="M18 14Q34 6 52 12Q70 18 88 10Q108 4 126 12Q142 18 146 28Q140 40 120 38Q100 34 84 40Q64 46 46 38Q26 34 16 30Q8 22 18 14Z"/><rect class="edge" x="1" y="1" width="158" height="46"/></svg><p class="kin-k">The mud resist, as a craft of its own</p><p class="kin-n"><a href="/crafts/Dabu-Hand-Block-Printing">Dabu Hand Block Printing</a></p><p class="kin-s"><span class="s" data-src="f8e9ed8a">Raj and Choudhuri sum up dabu as printing a specially prepared thick black mud paste onto the fabric and then dyeing it.</span></p></li>
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 160 48" role="img" aria-labelledby="kin-sw-mach"><title id="kin-sw-mach">Five colours: black, red, blue, yellow and green</title><rect class="f-kasim" x="1" y="1" width="31.6" height="46"/><rect class="f-alizarin" x="32.6" y="1" width="31.6" height="46"/><rect class="g-indigo" x="64.2" y="1" width="31.6" height="46"/><rect class="f-turmeric" x="95.80000000000001" y="1" width="31.6" height="46"/><rect class="g-indigo" x="127.4" y="1" width="31.6" height="46"/><rect class="f-turmeric mult" x="127.4" y="1" width="31.6" height="46"/><rect class="edge" x="1" y="1" width="158" height="46"/></svg><p class="kin-k">Iron black, alum red, a white without powder</p><p class="kin-n"><a href="/crafts/Machilipatnam-Kalamkari">Machilipatnam Kalamkari</a></p><p class="kin-s"><span class="s" data-src="71a93bb1">Machilipatnam’s main colours are black, red, blue, yellow and green, with other colours obtained by combining them.</span></p></li>
+<li class="kin-card"><svg class="kin-sw" viewBox="0 0 160 48" role="img" aria-labelledby="kin-sw-akola"><title id="kin-sw-akola">Red alizarin and indigo</title><rect class="f-alizarin" x="1" y="1" width="79" height="46"/><rect class="g-indigo" x="80" y="1" width="79" height="46"/><rect class="edge" x="1" y="1" width="158" height="46"/></svg><p class="kin-k">A black-clay resist</p><p class="kin-n"><a href="/crafts/Block-Printing-Of-Akola">Block Printing of Akola</a></p><p class="kin-s"><span class="s" data-src="67e78bd5">At Akola the resist base is black clay, kali mitti.</span> <span class="s" data-src="2e02d611">Lal Titri, the print known as Akola’s, was printed in red, alizarin, and indigo.</span></p></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
