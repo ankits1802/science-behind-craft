@@ -5,15 +5,15 @@ Udayagiri Wooden Cutlery (`Udayagiri-Wooden-Cutlery`). The page is hand-built, c
 ## Before you write
 
 1. Load the skills `kalavigyan-craft-monograph`, `kalavigyan-design`, `kalavigyan-interactives` and `frontend-practices`.
-2. Read `.claude/craft-memory/ground-rules.md` and `.claude/craft-memory/lessons.md`. Lessons 9 to 30 come from Blue Pottery of Jaipur and Sanganeri Hand Block Printing: obey every one (no colour through `<use>`, balanced braces, legends as text, no blank column, pictures first).
+2. Read `.claude/craft-memory/ground-rules.md` and `.claude/craft-memory/lessons.md`. Lessons 9 to 38 come from Blue Pottery of Jaipur, Sanganeri Hand Block Printing and Agra Marble Inlay: obey every one (no colour through `<use>`, balanced braces, legends as text, no blank column, pictures first, no raw `<` in text, archive link text kept short, fixed ink on light material in dark mode).
 3. Read `frontend/public/monographs/udayagiri-wooden-cutlery/chapters/README.md` and follow it exactly. It is the page's contract: skeleton, citations, figures, scripts, styles, motion, phone, pictures. The worked example it names is in git history (`git show cdaa0478:frontend/public/monographs/udayagiri-wooden-cutlery/chapters/00-example.html`).
 4. Read only your chapters' sections of `storyboard.md`, plus the `research-*.md` files beside it for the facts your figures need.
-5. Look at Kutch Ajrakh's page (`frontend/public/monographs/kutch-ajrakh/index.html`) for the chapter that answers the same question as yours: how it opens, how its figures carry the fact. Then look at Sanganeri Hand Block Printing's live page (`frontend/public/monographs/sanganeri-hand-block-printing/index.html`), the best page live so far, and Blue Pottery of Jaipur's (`frontend/public/monographs/blue-pottery-of-jaipur/index.html`). Ajrakh is the floor, never the template; your chapter must beat all three.
+5. Look at Kutch Ajrakh's page (`frontend/public/monographs/kutch-ajrakh/index.html`) for the chapter that answers the same question as yours: how it opens, how its figures carry the fact. Then look at Agra Marble Inlay's live page (`frontend/public/monographs/agra-marble-inlay/index.html`), the best page live so far, and Sanganeri Hand Block Printing's. Ajrakh is the floor, never the template; your chapter must beat all three.
 
 ## Facts
 
 - Cite only published facts. Refresh `citations.json` with `node .claude/craft-memory/crafts/Udayagiri-Wooden-Cutlery/stitch.mjs --fetch` in your worktree, and read each fact whole with `get_facts` (KalaVigyan MCP; load it with ToolSearch) before you write its sentence.
-- About 300 of the research lanes' facts are still in the gates' queue. Build every figure from what is published now. Where a figure needs a fact that is still queued, build the figure from what is held, and list the missing fact (its proposal key from the research file) in your notes. The lead adds it when it lands. Never cite an unpublished fact, and never draw a value that no published fact states.
+- Some of the research lanes' facts may still be in the gates' queue. Build every figure from what is published now. Where a figure needs a fact that is still queued, build the figure from what is held, and list the missing fact (its proposal key from the research file) in your notes. The lead adds it when it lands. Never cite an unpublished fact, and never draw a value that no published fact states.
 - Every sentence says nothing beyond its facts (lesson 4). Every value drawn is a cited value.
 
 ## The bar for each figure
@@ -26,12 +26,31 @@ Udayagiri Wooden Cutlery (`Udayagiri-Wooden-Cutlery`). The page is hand-built, c
 
 ## Pictures
 
-The pictures lane fetches every picture into `img/` with its credit and lists them in `frontend/public/monographs/udayagiri-wooden-cutlery/pictures.md` by slot (P1 to P22). You never write `img/` or `img/credits.json`.
+Every picture is in `img/` with its credit, and `pictures.md` lists each one by subject. The storyboard's slots P1 to P26 map to them as below. A slot with no picture is left out, and your notes say so. Never draw a stand-in that looks like a photograph.
 
-When your chapters are otherwise done:
-1. Merge `deploy/craft/Udayagiri-Wooden-Cutlery` into your lane branch.
-2. Place the plates for your slots as `pictures.md` gives them.
-3. If your slot is not there yet, leave it out and say so in your notes.
+**The Centre's 21 workshop photographs** (`workshop-*`) are the only photographs of real Udayagiri cutlery. The credit line names each piece's maker, as the Drive does.
+
+| Slot | Use |
+|---|---|
+| P1 masthead | `workshop-filigree-cutout-handle-wooden-spoon-1dep8t` (the lead's masthead) |
+| P2, P6: Fig. 2, Fig. 4, the range | `workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg` (knife, fork, two spoons), with the dishes: `boat-dish`, `boat-shaped`, `circular`, `fish-shaped`, `four-petal`, `square-rounded`, `teardrop` |
+| P3: the traced handle | `workshop-filigree-cutout-handle-wooden-spoon-1dep8t`. The open lane traces its pierced handle once (lesson 23) in Fig. 1's SVG. Every other drawn handle on the page copies those paths from `chapters/01-answer.html`; never a stock lattice. |
+| P4: Figs. 3, 7, handles by pattern | `floral-crown-filigree` (two views), `geometric-openwork-lattice`, `heart-openwork-jali` (fork and spoon), `openwork-lattice-flat-handle`, `paisley-openwork-serrated`, `diamond-cutout-serrated`, `spiral-handle`. Name a pattern (amini, khajuri, kangura, Dargah ki jaali) on a photograph only where a cited fact ties that name to that look; otherwise caption the piece by its maker and form. |
+| P5, P16: GI Journal 93's logo and map | Only if the research lanes fetched the page image into `img/`; otherwise drawn from the cited text. |
+| P7 to P10: the trees, herbarium, wood surfaces, micrographs | the pictures lane's devadari (Erythroxylum), bikki (Gardenia) and grain sections |
+| P11, P12, P13, P21, P22: field shots (jute block, carver, split blank, portrait, tools) | None held. The figure carries the step in drawing. Its note says plainly that no photograph is held. |
+| P14, P15, P17, P24: hills, fort, mosque, forest | the pictures lane's hill, fort, mosque and map sections |
+| P19: museum spoons | the V&A Persian spoons (768 px at most, five years) and any object the people lane found |
+
+Dark mode: wood, like Agra's marble, stays light in a photograph. A drawing of a wood surface keeps its own ink on its own light ground (lesson 37).
+
+When your chapters are otherwise done, merge `deploy/craft/Udayagiri-Wooden-Cutlery` into your lane branch and place your pictures.
+
+## The Centre's supplied sources
+
+`supplied-sources.md` lists the Centre's nine documents. Their facts are cited like any other.
+- An artisan's words are quoted as craft knowledge, and credited to "an Udayagiri artisan at the Centre's 2026 workshop".
+- A piece's photograph credits its maker by name.
 
 ## Where you work
 
