@@ -187,3 +187,138 @@ One `my_work` read at 18:13 UTC: all 20 of batch 3 QUEUED (about 200 ahead; the 
 ## Tokens and minutes
 
 About 55 minutes (17:30 to 18:26 UTC). About 230k tokens of context at the end and about 50k output tokens (estimate). Source reads on the account: about 40 (`read_source` and `lookup`), 8 searches; local downloads (registry, archive.org, V&A and Met APIs, the compendium) cost no reads.
+
+## Wave 2 (2026-12-04, from about 18:30 UTC; Opus)
+
+Gaps: the dargah and the Persian and Nawabi lineage; awards; museum spoons; exports and earnings; census; the producers list; health. Keys `uday-ppl-086` onwards. `get_page` brief read before each batch; nothing sent restates a held fact as the brief stood (Boswell's two inscriptions, wave 1's `-051` and `-052`, appeared as published `d72adc4e` and `ad2c131b` only in the brief read after batch 6 went).
+
+### Sources added in wave 2
+
+| Source | Address (cite as) | Year | Site grade | Page class | Licence |
+|---|---|---|---|---|---|
+| *Gazetteer of the Nellore District, brought up to 1938* (Madras District Gazetteers; Government of Madras 1942, AES facsimile 2004), pp. 64, 76, 79-80, 170, 248-249, 293-294, 369 (supplied, ARCHIVE: transcribed from the page images; supplied `1ed1557a`) | `archive.org/details/governmentofmadr00unse` | 1942 | C (supplied) | A (government gazetteer) | public domain |
+| Butterworth and Venugopaul Chetty 1905, *A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District*, Part III, pp. 1370-1371, 1381-1382, 1385 and the plate facing 1385 (supplied `a14d0209`) | `archive.org/details/india.history.resource.93083` | 1905 | C (supplied) | A (government epigraphy) | public domain |
+| The same, Part I, p. 211 and the plate facing it (supplied `32758828`) | `archive.org/details/india.history.resource.93080` | 1905 | C | A | public domain |
+| Boswell 1873, pp. 421-422 (Anamasamudrapett; supplied `4097d120` under the page address, so the wave-1 text of pp. 424-425 at the item address is untouched) | `archive.org/details/india.history.resource.476/page/n440/mode/2up` | 1873 | C | A (same work as wave 1's Boswell) | public domain |
+| Boswell 1873, p. 202 (Local Festivals; supplied `39ddf440`) | `archive.org/details/india.history.resource.476/page/n221/mode/2up` | 1873 | C | A (same work) | public domain |
+| SPSR Nellore district, "Wooden Cutlery, Udayagiri", ODOP section, paragraphs 59-89 | `spsnellore.ap.gov.in/?p=46240` (probably the same page as held `1b97206f`, another address) | 2018 (updated 2024) | B | B | none stated |
+| The Hans India 2022, "List of YSR awards-2022 released" | `thehansindia.com/andhra-pradesh/list-of-ysr-awards-2022-released-765454` | 2022 | C | C | none stated |
+| Mpositive.in 2022, "Who is Shaik Gousia Begum? Why has she been selected for YSR award?" | `mpositive.in/?p=64600` | 2022 | C | C | none stated |
+| Truong Thi and Vu Van 2025, occupational accidents in a woodcraft village in Vietnam, *IJOSH* 15(1) | doi 10.3126/ijosh.v15i1.66573 | 2025 | A | A | CC BY-NC |
+| Occupational dermatoses among cottage industry workers of Kashmir Valley, *Indian Dermatology Online Journal* | doi 10.4103/2229-5178.206122 | 2017 | A | A | CC BY-NC-SA |
+| SPSR Nellore district, "Rahmatabad Dargah, A.S.Peta" | `spsnellore.ap.gov.in/rahmatabad-dargah-a-s-peta/` | 2018 | B | B | none stated |
+| The Hans India 2017, "Stage set for GI tag for Udayagiri cutlery" (P V Prasad) | `thehansindia.com/posts/index/Andhra-Pradesh/2017-03-18/...287638` | 2017 | C | C | none stated |
+| Morbidity patterns among wood workers in the unorganised sector, *IJCMPH* | doi 10.18203/2394-6040.ijcmph20191852 | 2019 | A | A (weak journal) | none stated |
+| Rajesh and Saheb 2026, AP tourism and handicrafts, tourist survey (n = 220), *IJFMR* 8(1) (KalaVigyan already held it; its record's author is wrong, "Akash Mehta") | doi 10.36948/ijfmr.2026.v08i01.87770 | 2026 | A | C (predatory-leaning journal) | CC BY-SA |
+
+**New distinct works in wave 2: 12** (the 1938 gazetteer; Butterworth Parts I and III, two works or one as `source-works.json` decides; two district pages, the ODOP one perhaps the held page at another address; Hans India 2017 and 2022; Mpositive; three health papers; IJFMR). Boswell's new page addresses are wave 1's work. By the page's classes: A 6 (gazetteer, Butterworth x2, Vietnam, Kashmir, IJCMPH), B 2 (district pages), C 4 (Hans India x2, Mpositive, IJFMR). Reads used: about 25 `read_source`, 0 `search_sources`; the archive.org texts, images and APIs (V&A, Met, Smithsonian, Rijksmuseum, OpenAlex) were fetched locally and cost no reads.
+
+Boswell's three supplied texts are one work; `source-works.json` should number them once. Every supplied work is graded C by the site (not in Crossref or OpenAlex); `source-classes.json` should class the gazetteer and Butterworth as A.
+
+### Batch 6 (sent 18:52 UTC, 20 facts; the dargah, the inscriptions and the jagir)
+
+| Key | Proposal | Field | Fact | Gap | Outcome |
+|---|---|---|---|---|---|
+| uday-ppl-086 | 9e94c0c1 | HISTORY | 1938 gazetteer: Muhammadan village carpenters in Udayagiri make wooden sandals, spoons, fancy boxes; wood from the Sitaramapuram forests | G70, Fig. 49 | queued |
+| uday-ppl-087 | 7f17fe44 | HISTORY | Golkonda 1640-1688; mosques and tombs with Persian and Arabic inscriptions | G55, Fig. 49 | queued |
+| uday-ppl-088 | 618464d7 | SOCIETY | Muhammedan settlers: Arabs, Persians, Mughals, Pathans | G79 | queued |
+| uday-ppl-089 | a77ce536 | SOCIETY | about 5% speak Hindustani; Muhammadans about 7% (district) | G79 | queued |
+| uday-ppl-090 | 1f62977d | HISTORY | jaghir sequestered 1838 (sources differ: GI 1839) | Fig. 49 | queued |
+| uday-ppl-091 | b65ab79e | HISTORY | jaghir of 63 villages granted 1720 to Bidr-ud-din-Khan as Killedar | Fig. 49 | queued |
+| uday-ppl-092 | 9a9458a0 | SOCIETY | Anamasamudrampeta mosque, ten villages; nine-day Urus of Khajah Rahmatulla | G56, Fig. 51 | queued |
+| uday-ppl-093 | 07c89d1a | SOCIETY | July Urus draws pilgrims from Hyderabad, Cuddapah, Kurnool; Hindus make offerings | G56, Fig. 51 | queued |
+| uday-ppl-094 | 25227476 | HISTORY | fort's rampart and gateways conserved by the Archaeological Department (1938) | G56 | queued |
+| uday-ppl-095 | 975a32b0 | HISTORY | big-mosque inscription: Ghazi Ali took the fort, began the mosque, AH 1052, AD 1642-43 | G55, Fig. 50 | queued |
+| uday-ppl-096 | f055b6d3 | HISTORY | garden inscription dated 1661-62 (Butterworth; Boswell 1660: sources differ) | G55, Fig. 50 | queued |
+| uday-ppl-097 | c54737be | HISTORY | little-mosque inscription 1660-61, Husain Khan (may meet `ad2c131b` as sources differ or a duplicate) | G55, Fig. 50 | queued |
+| uday-ppl-098 | bcd44c41 | HISTORY | Annamasamudrampeta mosque inscription: AH 1176, AD 1762-63, alluding to Rahmat-ul-lah | G56, Fig. 51 | queued |
+| uday-ppl-099 | e6b3863b | HISTORY | Boswell: Khaja Ramtulla Sahib's mosque and mausoleum, about 120 years before 1873 | G56, Fig. 51 | queued |
+| uday-ppl-100 | 62852443 | HISTORY | its inam: eight villages, six from the Jaghiredar of Udayagiri, two from the Nawab of the Carnatic (sources differ: 1938 says ten) | G56, Fig. 51 | queued |
+| uday-ppl-101 | d5cd2336 | SOCIETY | the Urusu around the founder's death anniversary in Bala Malad (July) | G56 | queued |
+| uday-ppl-102 | 7c25ff92 | SOCIETY | Boswell p. 202: Urus at Rahmatabad, 22nd-28th of the third month, Khaju Rahmtollah Nabi Rossulden | G56 | queued |
+| uday-ppl-103 | 55d34cbf | HISTORY | Boswell: hilltop mosque supposed built by Mir Jumla, first Fouzdar | G55 | queued |
+| uday-ppl-104 | 0421f492 | HISTORY | Boswell: the jaghiredars from Mustaffer Ali to Syed Abbas Ali Khan; confiscated by the British for treason | Fig. 49 | queued |
+| uday-ppl-105 | 1af24cb6 | HISTORY | Boswell: two more mosques in the village, built by the jaghiredar's ancestors | G55 | queued |
+
+### Batch 7 (sent 18:56 UTC, 20 facts; ODOP, awards, the artisans' words, health)
+
+| Key | Proposal | Field | Fact | Gap | Outcome |
+|---|---|---|---|---|---|
+| uday-ppl-106 | 6b76b792 | POLICY | Rs 10 lakh grant for machinery, 19 Aug 2022 (ODOP) | G72, G74 | queued |
+| uday-ppl-107 | 860ce9e4 | POLICY | trainings: 15 (USTTAD, May 2022), 30 (SAMMARTH), 20 (SHE, Dec 2021) | G74, G77 | queued |
+| uday-ppl-108 | f8cea889 | POLICY | institutional support incl. EPCH, NIFT, APHDC, NABARD | G66, G73 | queued |
+| uday-ppl-109 | 575d39a0 | ECONOMICS | APHDC training and sales support; Udayagiri Welfare Society gives work and loans help | G73, G65 | queued |
+| uday-ppl-110 | 630b81f1 | POLICY | no quality labs or certification for the cutlery | G72 | queued |
+| uday-ppl-111 | 162ef2c7 | POLICY | second GI in Nellore after Venkatagiri saris 2009 | G60 | queued |
+| uday-ppl-112 | 220a5312 | POLICY | APTDPC and APHDC applied jointly, March 2015 | G60 | queued |
+| uday-ppl-113 | f0ebe401 | HISTORY | district ODOP page: "more than 200 year old" (sources differ: 150) | G70, Fig. 49 | queued |
+| uday-ppl-114 | ddb79fbb | SOCIETY | Dr YSR Achievement-2022 award to Sk Gousia Begum (sources differ: ppl-068 says 2021) | G57, Fig. 52 | queued |
+| uday-ppl-115 | 4d4e1e39 | SOCIETY | State Award in 2005 (press) | G57, Fig. 52 | queued |
+| uday-ppl-116 | 7af3de01 | SOCIETY | artisan: a State Award, and made a master teacher because of it | G57, Fig. 62 | queued |
+| uday-ppl-117 | 9bd293de | HISTORY | Bashir learnt from Dadasahib, a carpenter, over 100 years ago (sources differ: Qazi Miyan) | G57, Fig. 52 | queued |
+| uday-ppl-118 | 194a5d12 | ECONOMICS | Lepakshi stalls in Hyderabad and AP; son sells at exhibitions abroad | G65, G66 | queued |
+| uday-ppl-119 | 9a534465 | ECONOMICS | neem the most expensive of the five woods | G66, Fig. 58 | queued |
+| uday-ppl-120 | 5507ba14 | ECONOMICS | coconut-oiled piece sells at the same price | Fig. 58 | queued |
+| uday-ppl-121 | d423ac07 | HEALTH | waist pain when bending to saw | G69b, Fig. 64 | queued |
+| uday-ppl-122 | cf0a66b8 | HEALTH | a tool hits the leg and pierces it | G69b, Fig. 64 | queued |
+| uday-ppl-123 | afa5a17a | HEALTH | the artisans' health claim to customers: BP, sugar, body heat | G69 | queued |
+| uday-ppl-124 | 87d3ca33 | HEALTH | Vietnam woodcraft village: 98.7% had an accident; hands and feet 87.3% | G69b, Fig. 64 | queued |
+| uday-ppl-125 | 4113ac90 | HEALTH | Kashmir: wood carvers' palm callosities from holding tools | G69b, Fig. 64 | queued |
+
+### Batch 8 (sent 19:04 UTC, 12 facts; the dargah's own record, health, channels)
+
+| Key | Proposal | Field | Fact | Gap | Outcome |
+|---|---|---|---|---|---|
+| uday-ppl-126 | eefc7098 | HEALTH | Kashmir: brown staining of wood carvers' hands from wood dust | G69 | queued |
+| uday-ppl-127 | dc8c86c2 | HEALTH | 105 unorganised-sector wood workers: MSK pain 52%, skin 57%, eyes 57.14%, ears 32.38% | G69, G69b | queued |
+| uday-ppl-128 | eaf782da | HISTORY | artisans (Hans India 2017): Muslim community made the cutlery under Nawabs and Jagirs in the 18th and 19th century | G70, Fig. 49 | queued |
+| uday-ppl-129 | e7a290e6 | ECONOMICS | artisans supply Lepakshi and private traders (Hans India 2017) | G65 | queued |
+| uday-ppl-130 | d7e04c35 | SOCIETY | Rahmatabad Dargah, A.S. Peta: mazar of Khwaja Rahmatullah Nayabe Rasool; 53 km from Nellore | G56, Fig. 51 | queued |
+| uday-ppl-131 | de451bfe | HISTORY | his death 26 Rabi ul Awwal 1195 AH, 22 Mar 1781, at Udgir; buried at Rahmatabad | G56, Fig. 51 | queued |
+| uday-ppl-132 | f073a37a | HISTORY | from Nandyal to Udgir Hill Fort; settled Ana Samandar 1748, later Rahmatabad | G56, Fig. 51 | queued |
+| uday-ppl-133 | 2e5d0d67 | HISTORY | Madina Masjid: makeshift 1748, made grand 1762; stone from Madina inscription | G56, Fig. 51 | queued |
+| uday-ppl-134 | 63d8ea22 | SOCIETY | Ammajan, daughter of the Nawab of Kurnool, built the dome; buried beside him | G56 | queued |
+| uday-ppl-135 | e1336246 | HISTORY | born in Belgaum; father migrated from Tauran | G56 | queued |
+| uday-ppl-136 | 6227a567 | ECONOMICS | tourist survey (n = 220): 43.6% know Udayagiri cutlery, 89.5% Kondapalli | G65, Fig. 57 | queued |
+| uday-ppl-137 | 1c4b8d26 | POLICY | PM Mudra Yojana support (district) | G74 | queued |
+
+**Wave 2: 52 proposals sent (`uday-ppl-086` to `-137`), 0 refused at intake.** One `my_work` read at 19:20 UTC: all of batch 8 QUEUED with about 200 ahead (shared with the place lane, whose `uday-place-123` to `-130` sit beside them); batches 6 and 7 are past the 20 it lists. The lead's settle pass reads the outcomes. Risks to watch: `-097` may meet `ad2c131b` (Boswell's second inscription) as a duplicate rather than as sources differ; `-119` (neem the dearest wood) may meet `350dcab7`, whose line may already call neem expensive; `-114` and wave 1's `-068` disagree on the award's year (2022 against 2021), which should be kept as sources differ.
+
+### What the figures can now draw (wave 2)
+
+- **Fig. 49 (How old?)**: the first dated record of the craft itself: the 1938 gazetteer's Muhammadan village carpenters making wooden spoons in Udayagiri with Sitaramapuram wood (`-086`). Age claims to set beside it: "more than 200 years" (district ODOP page, `-113`) against "around 150" (`6ce5469c`); "18th and 19th century" under Nawabs and Jagirs (artisans, `-128`); "more than a hundred years ago" Bashir learnt from Dadasahib (`-117`). The political frame: Golkonda 1640-1688 (`-087`), the jaghir granted 1720 (`-091`), sequestered 1838 (`-090`; the GI says 1839, Boswell says confiscated by the British: three sources differ).
+- **Fig. 50 (Persian inscriptions)**: now three Udayagiri Hill inscriptions with dates: big mosque AH 1052, 1642-43, Ghazi Ali (`-095`); little mosque 1660-61, Husain Khan (`-097`); the garden stone near the Forest Bungalow 1661-62, Saiyid Muzaffar and Shaikh Hasan (`-096`; Boswell gives 1660 and "Sheik Hussein": sources differ). **Facsimile found (P18)**: Butterworth's plate of Udayagiri No. 39, the big-mosque inscription, public domain (1905): `archive.org/details/india.history.resource.93083/page/n397`. Hilltop mosque attributed to Mir Jumla (`-103`).
+- **Fig. 51 (the dargah)**: drawable now. The GI's saint "Rahamathulla Nayab Rasool" (`999a603e`, Sandal festival 26 Rabi-ul-Aval) is the district's Khwaja Rahmatullah Nayabe Rasool of Rahmatabad, A.S. Peta (`-130`), who died on 26 Rabi ul Awwal 1195 AH (1781) "at Udgir" and was buried at Rahmatabad (`-131`). The page may show the two names and dates side by side; it must not itself equate "Udgir" with Udayagiri (no source here does). Timeline: settled 1748 (`-132`), mosque 1748 and 1762 (`-133`), inscription AH 1176, 1762-63 (`-098`), mausoleum and five minarets (Boswell, `-099`), inam of eight villages, six from the Jaghiredar of Udayagiri (`-100`; ten villages in 1938, `-092`), Urus (`-093`, `-101`, `-102`). Second plate: Butterworth's Atmakur No. 9, the A.S. Peta mosque inscription: `archive.org/details/india.history.resource.93080/page/n275`. **No record of the dargah's jaali was found** (the "Dargah ki jaali" motif stays unexplained).
+- **Fig. 52 (the line of hands)**: State Award 2005 (`-115`), Dr YSR Achievement-2022 (`-114`; 2021 in `-068`), an artisan's State Award and master-teacher role (`-116`), Bashir and Dadasahib (`-117`). No national or Shilp Guru award to an Udayagiri carver was found.
+- **Fig. 57 (bench to buyer)**: Lepakshi and private traders (`-129`), Lepakshi stalls and exhibitions abroad (`-118`), APHDC and the Udayagiri Welfare Society (`-109`), EPCH among the supporting bodies (`-108`), tourist familiarity 43.6% (`-136`), Rs 10 lakh machinery grant (`-106`), trainings (`-107`), no quality labs (`-110`).
+- **Fig. 58 (price)**: only relative prices: neem the dearest wood (`-119`), oiled pieces at no extra price (`-120`). Still no per-piece price list or earning in my sources (Lepakshi's product pages carry retail prices: the making lane's G64).
+- **Fig. 63 (dust) and Fig. 64 (hands and blades)**: add the Vietnam woodcraft village (98.7% had an accident; hands and feet 87.3%, `-124`), Kashmir callosities and brown-stained hands (`-125`, `-126`), the 105 wood workers (`-127`), the artisans' waist pain at the saw (`-121`) and the tool that pierces the leg (`-122`), and their health claim for the wood (`-123`, to set against the science).
+
+### Museum objects found (G59; none proposed)
+
+No south Indian carved wooden spoon or ladle with a full object record was found. Searched: V&A API (spoon/ladle with wood, India, Madras, Andhra, South India, Mysore, Travancore), Met v1.1 (spoon, ladle, India), Smithsonian Open Access (spoon/ladle with India, Madras, Andhra, Nellore, Hyderabad, Mysore), Rijksmuseum data API (lepel, spoon, India), Science Museum Group (API failed). The British Museum's collection refuses automated reading (Cloudflare 403); not searched.
+
+| Object | Record | Picture | Use |
+|---|---|---|---|
+| Salad fork, boxwood, Madras, 19th c., V&A 01110(IS) (wave 1, `-060`) | `collections.vam.ac.uk/item/O472721/` | V&A terms (768 px) | the only Presidency piece |
+| Spoon, carved pear wood, V&A 01113(IS), no place given | `collections.vam.ac.uk/item/O472720/` | V&A terms | not citable as Indian |
+| Spoon, sandalwood, carved and pierced, Iran, 19th c., V&A 01137(IS) | `collections.vam.ac.uk/item/O471981/` | V&A terms | a Persian pierced spoon to compare, never as Udayagiri's |
+| Carved wooden spoon, India, "Hindu", NMNH E329681-0, accessioned 1925, no image | `n2t.net/ark:/65665/382bf5753-c345-4339-bac3-8377a1a0e648` | none | no region |
+| Spoon "used for lustration in temple", painted wood, "Indian?", 1801-1900, Science Museum A635723 | `collection.sciencemuseumgroup.org.uk/objects/co126154` | CC BY-NC-SA | uncertain place |
+| Met 444838, steel spoon, India | (wave 1) | CC0 | not wood |
+| Rijksmuseum BK-1976-20-A/B, silver spoon and fork, Batavia 1671 | `id.rijksmuseum.nl/20032353` | CC0 | irrelevant |
+
+### Gaps not filled (wave 2)
+
+- **Awards from official lists**: no DC Handicrafts National Award or Shilp Guru list names an Udayagiri carver (web searches; the DC Handicrafts compendium counts Andhra Pradesh's awardees only: Padma Shri 2, Shilp Guru 5, National 27, Merit 9, not proposed). No AP government order for the YSR awards was found; press only.
+- **Exports and earnings for Udayagiri**: no value, volume or per-artisan earning in any source read (EPCH has no page on the craft; the district names EPCH as a supporter only). The Lok Sabha ODOP answer of 2025 (`commerce.gov.in/.../LSUSQ-No.-351.pdf`) answered 404.
+- **Census**: the 2011 figures for Udayagiri @ Kondayapalem (15,870 people, 3,814 households) appear only on aggregator sites; the District Census Handbook was not read. The 1938 gazetteer gives 1931 populations for nearby villages but none for Udayagiri itself. No new artisan count in the Centre's report or the GI file beyond what is held.
+- **The producers list**: Annexure C states no total; its 41 handwritten entries are a count by eye, so no fact (the brief's rule).
+- **The 1915 Madras District Gazetteer by Stuart**: not found on archive.org; the 1915 "Nellore District Vol. II" (`dli.ernet.17197`) is the statistical volume and says nothing of the craft. The 1938 gazetteer was used instead.
+- **AP state archaeology**: no current protected-monument record for Udayagiri fort found; only the 1938 conservation note (`-094`).
+- **Health papers refused by the fetcher** (403): West Bengal carpenters' MSDs (10.4103/bjhs.bjhs_48_22), Pethapur wood-block carvers (10.29121/shodhkosh.v4.i2.2023.605), German woodworkers' dermatitis (10.1111/cod.70041). Supplying them needs the owner's copy.
+- **Left for other lanes**: the 1938 gazetteer's Udayagiri taluk economy (tangedu bark, timber for cart poles from the Veligondas, p. 369) and the fort's description (pp. 369-370) for the place lane; Lepakshi's product prices for the making lane (G64).
+
+### Tokens and minutes (wave 2)
+
+About 50 minutes (18:30 to 19:20 UTC). About 210k tokens of context at the end and about 45k output tokens (estimate). Source reads on the account: about 25 (`read_source`), 0 `search_sources`; 5 `supply_source` calls; local downloads cost no reads.
