@@ -1201,6 +1201,20 @@
       "via": "Internet Archive",
       "retrieved": "2026-12-05",
       "changes": "cropped"
+    },
+    "va-madras-boxwood-salad-fork": {
+      "files": [
+        "va-madras-boxwood-salad-fork-500.jpg",
+        "va-madras-boxwood-salad-fork-768.jpg"
+      ],
+      "shows": "Salad fork and spoon of boxwood, Madras, 19th century, hinged like scissors with ring handles, labelled 01110 and inked 4307 (V&A 01110(IS)); for comparison, not Udayagiri work",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O472721/",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": null
     }
   }
 }
