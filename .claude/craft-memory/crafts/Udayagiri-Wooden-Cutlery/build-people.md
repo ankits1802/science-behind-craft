@@ -75,9 +75,9 @@ Searched with `find_crafts` and found **no facts** on: Kondapalli Bommallu, Etik
 - `3b9cd5ff` (the cooperative) was removed from chapter 13 because the history lane's `12-market.html` cites it.
 - `619063ca` (no work April to June) is the water lane's; chapter 13 does not use it.
 - The history lane's Fig. 52 holds the trainee counts. Fig. 61 holds every other count.
-- **Links to add once the chapters merge**, written now as text or a section anchor because the stitch refuses a figure link to an id not yet on the page:
-  - Fig. 72's caption should link "the chapter on what is inside the wood" to `#fig-cl-weigh`. That figure carries Udayagiri's own Gamble weights: *Wrightia tinctoria* 40–50 is the same tree as Channapatna's hale.
-  - Fig. 73's "In Udayagiri" lines link to `#water` and `#surface`. They could point at the water lane's seasoning figure and the surface lane's finish figure instead.
+- **Links added after merging the craft branch** (b63158fe: chapters 3, 4, 5, 8, 9 and 10 in place; the stitch passes with 12 chapters, 326 sentences, 49 numbered figures, and no fact of chapters 13 or 15 is cited in any of them):
+  - Fig. 72's caption links to `#fig-cl-weigh`, which carries Udayagiri's own Gamble weights. *Wrightia tinctoria* 40–50 is the same tree as Channapatna's hale.
+  - Fig. 73's "In Udayagiri" lines link to `#fig-water-calendar` (seasoning), `#fig-water-shrink` (swelling), `#fig-surface-finishes` (a safe finish), `#fig-mk-bench`, `#fig-mk-pierce`, `#fig-mk-hands` and chapter 13's own figures.
 - **`eedf40e7` and `146983d1` may disagree.** `eedf40e7` (in `06-making.html`, Fig. `fig-mk-hands`) says women do not go near the sanding and drilling machines. `146983d1` (chapter 13's dust figure) says the women go to the paper machine in uniform. The two transcripts may mean different machines. The differ lane should decide whether this is a Sources-differ card.
 - **Junk source titles for `source-titles.json`** (lesson 17):
   - the Vietnam paper behind `c8367aa8` shows as "Type of the Paper (Article" by "Original Article" (doi 10.3126/ijosh.v15i1.66573);
@@ -93,7 +93,7 @@ Searched with `find_crafts` and found **no facts** on: Kondapalli Bommallu, Etik
   - Every health number is from a study elsewhere: IARC; woodworkers in Tamil Nadu and Mumbai; a 2026 study of 100 wood-carving artisans that names no place; Kashmir; Vietnam.
   - Agra drew Agra's own marble-factory smokers. Here, only the carvers' own words are Udayagiri's.
 - **The counts rest on the press.** Five of the seven counts are newspapers or a tourism page; only the GI (the self-help groups) and the artisan's 380 and 20 are primary.
-- **Fig. 72 cannot compare Udayagiri's woods with its kin on one drawing** without retelling chapter 4's weights (told once). It relies on a link the integration lane must add. Channapatna, the nearest kin and the same tree, carries no weight of its own.
+- **Fig. 72 does not draw Udayagiri's woods beside its kin** on one drawing, because that would retell chapter 4's weights (told once). It links to them instead, on the same unit and scale. Channapatna, the nearest kin and the same tree, carries no weight of its own.
 - **Static figures.** Five of the seven are complete at rest with no control. Only the body figure has a toolbar. Agra's lineage and dust figures were also static, but its trades figure drew a time bar the reader could compare.
 - **Ajrakh's people chapter had no health figures; this one has three.** Against Agra, which had two, this chapter has the hand and the posture scale as new forms. It beats Ajrakh and is level with Agra in kind, short of Agra in primary evidence.
 
