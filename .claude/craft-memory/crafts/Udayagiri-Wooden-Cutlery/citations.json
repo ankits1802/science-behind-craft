@@ -199,6 +199,55 @@
         }
       ]
     },
+    "42c9d7b7-6bc0-4ad4-955a-4c2165439fe8": {
+      "text": "Among fatigue indicators, the Centre's report lists a stronger grip than usual, slower motif work and increased breakage late in a session, the last to be recorded in a failure log by time of day.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Increased breakage late in session | Fatigue-related error or material change | Failure log by time of day",
+          "locator": "§7.14, table of fatigue indicators, row 4"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Stronger grip than usual | Reduced fine control and higher strain | Artisan self-report and video",
+          "locator": "§7.14, table of fatigue indicators, row 1"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Fatigue indicator | Possible consequence | Documentation",
+          "locator": "§7.14, table of fatigue indicators, header"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Slower motif work | Visual or hand fatigue | Time and perceived exertion",
+          "locator": "§7.14, table of fatigue indicators, row 3"
+        }
+      ]
+    },
+    "952e5d6a-5fec-4f06-822b-e068e403650c": {
+      "text": "Among the Centre's report's criteria for any technology in the craft are artisan control, with direct override retained; identity, with no unapproved displacement of nakshi and identity-bearing skill; and inclusion, tested so that women, older artisans and apprentices can use it safely.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Identity | Does it preserve nakshi, variation and process meaning? | No unapproved displacement of identity-bearing skill",
+          "locator": "§12.17, assessment-criteria table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Inclusion | Can women, older artisans and apprentices use it safely? | Test across user groups",
+          "locator": "§12.17, assessment-criteria table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisan control | Can the artisan modify, stop or reject the operation? | Direct override retained",
+          "locator": "§12.17, assessment-criteria table"
+        }
+      ]
+    },
     "ea66015c-6df2-4bfd-a751-686210fbdfc9": {
       "text": "An Udayagiri artisan at the Centre's 2026 workshop said they received a State Award, and that because of it they were also made a master teacher in the scheme.",
       "field": "OVERVIEW",
@@ -690,6 +739,18 @@
         }
       ]
     },
+    "c3e76b7c-d82d-4bfa-855a-75bfa7c4b967": {
+      "text": "Because the craft now includes substantial participation by women, the Centre's report says tool and workstation design should avoid assuming one standard male body size or grip strength.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The craft now includes substantial participation by women, and IIT documentation includes women artisans in tool demonstrations and production (IIT Data). Tool and workstation design should therefore avoid assuming one standard male body size or grip strength.",
+          "locator": "§7.15, paragraph 1"
+        }
+      ]
+    },
     "b6a1af98-efd9-4efe-940d-77c809d836ca": {
       "text": "Boswell wrote in 1873 that an annual Urus at Rahmatabad, a hamlet of Anasaumudrum in Atmakur taluq, honoured Khaju Rahmtollah Nabi Rossulden from the 22nd to the 28th of the third month, drawing Mussulmans from 30 or 40 miles.",
       "field": "OVERVIEW",
@@ -750,6 +811,47 @@
           "sourceId": "42a7b1b7-2994-5a2e-8a2a-52ce0c259ff3",
           "quote": "No. of Artisans: 65886 Major Crafts: 37 Exports for FY 2024-25: 134.7 Cr No. of Clusters: 29",
           "locator": "p. 73, Andhra Pradesh, Handicraft Snapshot"
+        }
+      ]
+    },
+    "d5fc9398-73ae-4fb9-9ca9-427c6435d43c": {
+      "text": "For a hand entering the cutting path, the Centre's report proposes repositioning the workpiece, support or guide, and never cutting toward an unprotected hand.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand enters cutting path | Reposition workpiece, support or guide; never cut toward an unprotected hand",
+          "locator": "§7.11, table of machine and tool hazards, row 'Hand enters cutting path'"
+        }
+      ]
+    },
+    "bdda713b-1ef3-42b8-87c8-03d5d5facd4d": {
+      "text": "For drilling, the Centre's report suggests eye protection, and respiratory protection if dust is significant, and cautions that gloves may create an entanglement risk near rotating tools.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Drilling | Eye protection; respiratory protection if dust is significant | Gloves may create entanglement risk near rotating tools",
+          "locator": "§7.13, table of PPE by task, row 'Drilling'"
+        }
+      ]
+    },
+    "ce732fd7-6195-4d8c-ba19-0d5084b06700": {
+      "text": "For repairs, the Centre's report says no adhesive, filler or coating should be used without suitability evidence, and that food-contact repair materials require independent suitability evidence.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Repair must not conceal unsafe structural weakness, and food-contact repair materials require independent suitability evidence.",
+          "locator": "§9.16, Key Findings, seventh point"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Food-contact caution | No adhesive, filler or coating should be used without suitability evidence",
+          "locator": "§9.12, table of repair principles, row 'Food-contact caution'"
         }
       ]
     },
@@ -1115,6 +1217,23 @@
         }
       ]
     },
+    "2f7d04fb-a3b5-4025-ab1c-dad64433446d": {
+      "text": "Noting the carvers' training from government-associated experts in modern files and equipment, the Centre's report treats training as part of the technology itself: equipment without instruction, maintenance and safety practice, it says, cannot be treated as a successful intervention.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Training is therefore part of the technology itself: equipment without instruction, maintenance and safety practice cannot be treated as a successful intervention.",
+          "locator": "§6.10"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisans received approximately six months of training from government-associated experts in modern files and equipment (IIT Data).",
+          "locator": "§6.10"
+        }
+      ]
+    },
     "eab53eba-3cc8-467e-bbf6-255a369117e7": {
       "text": "ODOP products, Andhra Pradesh's among them, are promoted through domestic and international exhibitions and e-commerce onboarding to the Government eMarketplace's ODOP Bazaar, the Lok Sabha was told in July 2026.",
       "field": "OVERVIEW",
@@ -1183,6 +1302,442 @@
         }
       ]
     },
+    "c9715ada-ee62-463d-9906-0c292c31e041": {
+      "text": "The Centre's report advises against calling Udayagiri pieces food-safe or certified, for want of a traceable certificate or use-specific validation, or antimicrobial, a property that is species- and method-dependent and not tested here.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Food-safe / certified | No traceable certificate or use-specific validation",
+          "locator": "§14.15, public-claim restrictions table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Antimicrobial | Species- and method-dependent; not tested here",
+          "locator": "§14.15, public-claim restrictions table"
+        }
+      ]
+    },
+    "d6dd7684-441c-4711-a32b-0205ce6a8265": {
+      "text": "The Centre's report argues that fine craft work needs frequent changes in viewing angle and hand position, so it proposes adjustable support rather than imposing a rigid industrial posture.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The aim should not be to impose a rigid industrial posture. Fine craft work requires frequent changes in viewing angle and hand position. A better approach is to provide adjustable support so that the artisan can vary posture without losing control.",
+          "locator": "§7.3, paragraph 3"
+        }
+      ]
+    },
+    "bac0c2f8-acd0-4b72-a81f-4130459e9bd2": {
+      "text": "The Centre's report holds that the craft's integrity is not the absence of machines but the continuity of material knowledge, process logic, local terminology, motif vocabulary, handmade variation, artisan decision-making and geographical identity.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Craft integrity is not identical to the absence of machines. It lies in the continuity of material knowledge, process logic, local terminology, motif vocabulary, handmade variation, artisan decision-making and geographical identity.",
+          "locator": "§12.3, What Constitutes Craft Integrity"
+        }
+      ]
+    },
+    "5eba3185-d353-4b80-b4ff-56595ac8b003": {
+      "text": "The Centre's report lists among its immediate gaps the number and distribution of active artisans, seasonal variation, validated local tool names, standardised product-use categories and the regulatory interpretation for reusable wooden utensils.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The immediate gaps are the number and distribution of active artisans; sample access; botanical identity; source traceability; baseline dimensions and moisture; seasonal variation; validated local tool names; standardised product-use categories; available laboratory methods;",
+          "locator": "§13.27, Evidence Gaps"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "regulatory interpretation for reusable wooden utensils",
+          "locator": "§13.27, Evidence Gaps"
+        }
+      ]
+    },
+    "b2e3f78b-01f6-4f38-a64e-604880cf283f": {
+      "text": "The Centre's report lists risks of inappropriate mechanisation for the craft, among them loss of handmade variation, displacement of nakshi skill, faster over-removal with more rejects, idle equipment from imported parts, and machine-made work marketed as handmade damaging trust and the GI's reputation.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Over-standardisation | Loss of handmade variation and artisan authorship",
+          "locator": "§12.22, risk table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Faster over-removal | Higher reject rate and thinner products",
+          "locator": "§12.22, risk table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Dependence on imported parts | Idle equipment and economic loss",
+          "locator": "§12.22, risk table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Automation of nakshi | Displacement of identity-bearing skill",
+          "locator": "§12.22, risk table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Marketing machine-made work as handmade | Damage to trust and GI reputation",
+          "locator": "§12.22, risk table"
+        }
+      ]
+    },
+    "9bdd40cb-16ab-4fa2-8d6f-5aae47c4bf79": {
+      "text": "The Centre's report names forward bending for close visual inspection as a likely load on the neck, with fatigue and sustained awkward posture, though the angle and duration have not been measured.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Neck | Forward bending for close visual inspection | Neck fatigue and sustained awkward posture | Likely from close work; angle and duration not measured",
+          "locator": "§7.2, table of body regions, row 'Neck'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Body region | Likely craft exposure | Potential effect | Evidence status",
+          "locator": "§7.2, table of body regions, header"
+        }
+      ]
+    },
+    "1c108c66-3714-481f-a732-301d64190bc5": {
+      "text": "The Centre's report names low seating, forward trunk bending and unsupported posture as possible loads on the lower back, with fatigue and discomfort, and says the actual workstations must be documented.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Body region | Likely craft exposure | Potential effect | Evidence status",
+          "locator": "§7.2, table of body regions, header"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Lower back | Low seating, forward trunk bending, unsupported posture | Back fatigue and discomfort | Possible; actual workstations must be documented",
+          "locator": "§7.2, table of body regions, row 'Lower back'"
+        }
+      ]
+    },
+    "3620ea05-fe84-4252-9ddb-0bcb0b49b9b9": {
+      "text": "The Centre's report names pinch grip, pressure on small tools and holding narrow blanks as likely loads on the fingers and thumb, with potential fatigue, contact stress, cuts or loss of control; symptom data are still required.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Fingers and thumb | Pinch grip, pressure on small tools, holding narrow blanks | Fatigue, contact stress, cuts or loss of control | Task-based interpretation; direct symptom data required",
+          "locator": "§7.2, table of body regions, row 'Fingers and thumb'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Body region | Likely craft exposure | Potential effect | Evidence status",
+          "locator": "§7.2, table of body regions, header"
+        }
+      ]
+    },
+    "87c17909-7fc3-4b92-9a16-6c0c8b43b0a8": {
+      "text": "The Centre's report names repeated filing, carving, drilling and sanding as likely loads on the wrist and forearm, with potential tendon strain, awkward deviation and vibration exposure; artisan measurement is still required.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wrist and forearm | Repeated filing, carving, drilling and sanding | Tendon strain, awkward deviation, vibration exposure | Supported by general ergonomics; artisan measurement required",
+          "locator": "§7.2, table of body regions, row 'Wrist and forearm'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Body region | Likely craft exposure | Potential effect | Evidence status",
+          "locator": "§7.2, table of body regions, header"
+        }
+      ]
+    },
+    "6fc1cb00-ed57-48e4-9225-ee817a9ce5d9": {
+      "text": "The Centre's report names staining, odour retention and flavour transfer as open questions for the cutlery, especially with spices, pickles, oil-rich food or long storage, and says tasting panels should not meet unverified pieces before material safety is established.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sensory evaluation should be designed carefully and should not expose participants to unverified products before material safety has been established.",
+          "locator": "§10.12, Staining, Odour and Flavour Transfer"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Performance claims should therefore consider staining, odour retention and possible flavour transfer, especially for spices, pickles, oil-rich food or prolonged storage.",
+          "locator": "§10.12, Staining, Odour and Flavour Transfer"
+        }
+      ]
+    },
+    "d33ff90c-7c54-4230-8356-b9316512fad8": {
+      "text": "The Centre's report notes that its material does not establish whether each Udayagiri kitchen utensil is meant for direct cooking, long contact with a hot pan or only serving, and that suitability for serving hot food does not establish suitability for cooking.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current IIT material identifies kitchen utensils but does not establish whether every product is intended for direct cooking, prolonged contact with a hot pan or only serving (IIT Data).",
+          "locator": "§10.13, Heat Resistance and Cooking Claims"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The suitability of a wood for serving hot food does not automatically establish suitability for sustained cooking contact.",
+          "locator": "§10.13, Heat Resistance and Cooking Claims"
+        }
+      ]
+    },
+    "49b406d0-2c1f-4593-b098-e47941dcefee": {
+      "text": "The Centre's report on Udayagiri cutlery finds that its work combines forceful shaping, repetitive filing and sanding, precision grip, close visual demand and selected powered-tool use.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Udayagiri work combines forceful shaping, repetitive filing and sanding, precision grip, close visual demand and selected powered-tool use.",
+          "locator": "§7.17, Key Findings, first point"
+        }
+      ]
+    },
+    "b1233867-dcb9-4b13-b052-7fd3b91dae89": {
+      "text": "The Centre's report places blade or abrasive contact at cutting and paper finishing, entanglement at rotating or abrasive machines, wood dust at drilling, sanding and machine finishing, and flying particles at drilling and powered finishing, with guarding, fitted clothing, source extraction and eye protection among the priority controls.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wood dust | Drilling, sanding and machine finishing | Source extraction, ventilation, cleaning and suitable masks",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blade or abrasive contact | Cutting and paper finishing | Guarding, stable support, safe operating procedure",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Flying particles | Drilling and powered finishing | Eye protection and screens where appropriate",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hazard | Relevant stage | Priority control",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Entanglement | Rotating or abrasive machines | Fitted clothing, hair covering, exclusion of loose fabric",
+          "locator": "§6.14, table"
+        }
+      ]
+    },
+    "fd36df81-872f-4711-9c46-d43d49075ed5": {
+      "text": "The Centre's report proposes an ergonomic study of the carvers that documents exposure rather than diagnosing disorders, with a simple 0-10 effort rating, an anonymous body map, dust screening by stage and lux measurement for task lighting.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Discomfort | Anonymous body map | Pattern requiring further referral or study",
+          "locator": "§13.13, assessment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Lighting | Lux measurement and shadow record | Task-lighting specification",
+          "locator": "§13.13, assessment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The ergonomic study should document actual exposure rather than diagnose disorders.",
+          "locator": "§13.13, Ergonomic and Safety Assessment"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Perceived exertion | Simple 0-10 rating | Task-specific effort",
+          "locator": "§13.13, assessment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Dust | Stage observation and particulate screening | Priority control stages",
+          "locator": "§13.13, assessment table"
+        }
+      ]
+    },
+    "0461b15d-d68c-4b2c-b394-8dec71986ad0": {
+      "text": "The Centre's report proposes controlling dust first at source: local exhaust for machine cutting, point extraction for electric drilling, integrated extraction for machine finishing and a bench collection tray for hand filing.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand filing | Bench collection tray and ventilation | Avoid blowing dust toward the face",
+          "locator": "§7.8, table of dust controls, row 'Hand filing'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Machine cutting | Local exhaust or chip collection | Guarding and regular housekeeping",
+          "locator": "§7.8, table of dust controls, row 'Machine cutting'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Dust should be controlled first at source through extraction, collection and low-dust methods; personal protection is the final layer.",
+          "locator": "§7.8, paragraph 3"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Machine finishing | Integrated extraction and enclosure where feasible | Suitable respiratory and eye protection",
+          "locator": "§7.8, table of dust controls, row 'Machine finishing'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electric drilling | Point extraction or portable collector | Backing support and eye protection",
+          "locator": "§7.8, table of dust controls, row 'Electric drilling'"
+        }
+      ]
+    },
+    "108fd0a5-1735-4f34-bac4-92dfb559b38f": {
+      "text": "The Centre's report proposes documenting the craft with photography, video, 3D scanning, process timing, tool inventories, moisture records and motif metadata, under attribution and access controls rather than as an unrestricted pattern library, warning that leaked digital patterns invite unattributed copying.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Documentation should therefore include attribution and access controls rather than create an unrestricted pattern library",
+          "locator": "§12.14, Digital Documentation Without Process Replacement"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "High-resolution photography, video, 3D scanning, process timing, tool inventories, moisture records and motif metadata can strengthen documentation, training and research.",
+          "locator": "§12.14, Digital Documentation Without Process Replacement"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Digital pattern leakage | Unattributed copying and market dilution",
+          "locator": "§12.22, risk table"
+        }
+      ]
+    },
+    "14cf73ec-45af-4efa-9836-0c739b919f02": {
+      "text": "The Centre's report proposes ownership models for new tools: individual ownership for low-cost hand tools and measuring aids, a shared cluster facility for cutting, extraction or specialised machinery, and a women's or producer-group tool bank for shared inclusive access.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Individual artisan ownership | Low-cost hand tools and measuring aids | Unequal access and maintenance",
+          "locator": "§12.20, adoption-model table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Women’s or producer-group tool bank | Shared inclusive access | Clear ownership and repair rules",
+          "locator": "§12.20, adoption-model table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Shared cluster facility | Cutting, extraction or specialised machinery | Scheduling, governance and operator control",
+          "locator": "§12.20, adoption-model table"
+        }
+      ]
+    },
+    "a277eae5-2d75-4f85-b33b-66126a1fdb2e": {
+      "text": "The Centre's report proposes that a food-contact piece be withdrawn when it develops deep cracks, persistent mould or odour, loose splinters, severe warping, an unstable finish or damage that prevents effective cleaning.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A food-contact product should no longer be used when it develops deep cracks, persistent mould or odour, loose splinters, severe warping, an unstable finish or damage that prevents effective cleaning.",
+          "locator": "§10.15, Product Life and Withdrawal Criteria"
+        }
+      ]
+    },
+    "216bee5e-6114-4316-aa3e-b1a9e3e1cdfe": {
+      "text": "The Centre's report proposes that food-contact testing of Udayagiri pieces begin only after their wood and finish are identified, and include a validated microbial study and accredited testing for the migration of extractives or finish.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Chemical migration | Accredited use-appropriate testing | Extractives or finish transfer",
+          "locator": "§13.14, food-contact test table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Food-contact testing should begin only after wood and finish identity are established.",
+          "locator": "§13.14, Food-Contact and Product-Performance Experiments"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Microbial study | Validated inoculation and cleaning method | Species- and surface-specific survival",
+          "locator": "§13.14, food-contact test table"
+        }
+      ]
+    },
+    "f9a78711-a236-4a83-a9ee-9c5ec5783c00": {
+      "text": "The Centre's report proposes that mechanisation in the craft begin with safety and ergonomics: stable stock support, guards, dust extraction, adjustable work height, improved handles, sharp tools and low-vibration equipment.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Mechanisation should therefore begin with safety and ergonomics: stable stock support, guards, dust extraction, adjustable work height, improved handles, sharp tools and low-vibration equipment.",
+          "locator": "§12.6, Safety and Ergonomic Improvement"
+        }
+      ]
+    },
+    "a553ade8-9046-4ce5-83f4-5581d52b6f81": {
+      "text": "The Centre's report proposes that the experiments be co-designed with the artisans, with consent given separately for interview, photography, video, sample collection, publication, digital archive and commercial use, and findings shared back with the artisans.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The experiments should be co-designed with artisans and should not extract knowledge without attribution or benefit. Consent should distinguish interview, photography, video, sample collection, publication, digital archive and possible commercial application.",
+          "locator": "§13.20, Ethics and Artisan Rights"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Results return | Accessible findings shared with artisans",
+          "locator": "§13.20, ethics table"
+        }
+      ]
+    },
+    "44044c91-0f84-401d-ac88-2f4aff10d8f6": {
+      "text": "The Centre's report reads the fitted kurtas, caps, masks and protective glasses worn at the paper machine as responses to entanglement and dust risks, and says they should be retained and expanded through machine-specific risk assessment rather than reduced to a general list of personal protective equipment.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "These practices respond to entanglement and dust risks. They should be retained and expanded through machine-specific risk assessment rather than reduced to a general list of personal protective equipment.",
+          "locator": "§6.14"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT documentation records fitted kurtas or uniforms instead of loose dupattas, along with caps, masks and protective glasses during paper-machine use (IIT Data).",
+          "locator": "§6.14"
+        }
+      ]
+    },
+    "3b5ee6af-cc5c-4f0e-ba90-cefd0d720d0a": {
+      "text": "The Centre's report records masks in its workshop's safety practice, but says the masks' type, fit and consistency of use, and actual dust exposure, are unknown.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Masks are recorded in IIT workshop safety practice (IIT Data), but mask type, fit, consistency of use and actual dust exposure are unknown.",
+          "locator": "§7.8, paragraph 3"
+        }
+      ]
+    },
     "2d9279cf-2d07-472e-b506-40529170e323": {
       "text": "The Centre's report says Udayagiri replaced hand work with machines only at selected labour-intensive stages, a change reportedly driven by pain, fatigue and the need for faster production.",
       "field": "OVERVIEW",
@@ -1197,6 +1752,210 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "The transition was reportedly driven by pain, fatigue and the need for faster production.",
           "locator": "section 6.10"
+        }
+      ]
+    },
+    "756ac011-c385-4e84-acde-754e6ec0fdd1": {
+      "text": "The Centre's report says an Udayagiri apprentice may use templates, video and measurements as aids but must still learn material selection, grain response, force control, correction and completion judgement.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "An apprentice may use templates, video and measurements as aids, but must still learn material selection, grain response, force control, correction and completion judgement.",
+          "locator": "§12.15, Apprenticeship and Technology"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Technology should therefore support learning by doing rather than reduce apprentices to machine operators",
+          "locator": "§12.15, Apprenticeship and Technology"
+        }
+      ]
+    },
+    "42922038-c9c5-4339-a905-97df5b2d4e98": {
+      "text": "The Centre's report says fatigue can alter grip force, tool path, drilling placement, symmetry and completion judgement, and that in a subtractive craft a small fatigue-related error may permanently damage the product.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Physical fatigue is not only a health issue. It can alter grip force, tool path, drilling placement, symmetry and completion judgement. In a subtractive craft, a small fatigue-related error may permanently damage the product.",
+          "locator": "§7.14, paragraph 1"
+        }
+      ]
+    },
+    "f0fbb514-e503-4e34-8c05-6706e2edf18a": {
+      "text": "The Centre's report says fine perforation, motif cutting and final cleaning require close visual discrimination, and that inadequate lighting may make the artisan bend the neck further or bring the face closer.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Fine perforation, motif cutting and final cleaning require close visual discrimination. Inadequate lighting may cause the artisan to bend the neck further, bring the face closer to the work or increase the chance of tool-placement errors.",
+          "locator": "§7.7, paragraph 1"
+        }
+      ]
+    },
+    "8b40a6ad-7049-4ebc-81e1-dd52ccaa2d47": {
+      "text": "The Centre's report says housekeeping should separate reusable offcuts, larger shavings, fine dust, used abrasives and oily cloths, and that coconut- or neem-oil cloths should be stored and disposed of safely.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Housekeeping should distinguish reusable offcuts, larger shavings, fine dust, used abrasives and oily cloths. Coconut- or neem-oil cloths should be stored and disposed of safely, especially if any other drying oils or solvent-based finishes are later introduced.",
+          "locator": "§7.12, paragraph 2"
+        }
+      ]
+    },
+    "0ff11413-d596-400e-82a9-a01f8311130a": {
+      "text": "The Centre's report says its documentation confirms electric cutting, drilling and powered abrasive machines but gives no noise measurements, so noise should first be measured during representative operation.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Noise should first be measured during representative operation.",
+          "locator": "§7.9, paragraph 2"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electric cutting, drilling and powered abrasive machines may produce harmful or fatiguing noise. The IIT documentation confirms these machines but does not provide noise measurements (IIT Data).",
+          "locator": "§7.9, paragraph 1"
+        }
+      ]
+    },
+    "391c243d-1e3e-4635-9ff9-4ee7f7ec8105": {
+      "text": "The Centre's report says no vibration exposure has yet been measured in Udayagiri, so it treats vibration from powered drills and finishing machines as a potential risk, not as hand-arm vibration syndrome.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "No vibration exposure has yet been measured in Udayagiri. The report should therefore identify vibration as a potential risk rather than claim that artisans have hand-arm vibration syndrome.",
+          "locator": "§7.10, paragraph 2"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Powered drills and finishing machines may transmit vibration through the tool or workpiece.",
+          "locator": "§7.10, paragraph 1"
+        }
+      ]
+    },
+    "5ab12b85-fa53-49e8-aa36-af5a511eb11b": {
+      "text": "The Centre's report says some craft knowledge belongs to the community, not one person: shared terms, motif identities, expectations of finish, acceptable variation and the boundary between Udayagiri work and generic wooden products.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Some craft knowledge belongs not to one individual but to the community: shared terms, motif identities, expectations of finish, acceptable variation and the boundary between Udayagiri work and generic wooden products.",
+          "locator": "§8.9"
+        }
+      ]
+    },
+    "22d5d878-4387-453f-a01b-da4866a88638": {
+      "text": "The Centre's report says the Udayagiri craft already contains an emerging safety framework, but that the duration, consistency and effectiveness of its protection have not yet been measured.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "These practices show that the craft already contains an emerging safety framework, but the duration, consistency and effectiveness of protection have not yet been measured.",
+          "locator": "§7.1, paragraph 2"
+        }
+      ]
+    },
+    "2a43207b-40a6-482a-8ee3-4267627b3828": {
+      "text": "The Centre's report says the move from the rope-operated barma to electric drilling reduced repetitive manual effort and increased speed, but introduced rotational speed, electric power, dust and point-of-operation hazards.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The earlier piercing method used a rope-operated manual tool called barma. Electric drilling is now used for making initial holes in pierced designs (IIT Data).",
+          "locator": "§6.7"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "This transition reduces repetitive manual effort and increases speed, but it also introduces rotational speed, electric power, dust and point-of-operation hazards.",
+          "locator": "§6.7"
+        }
+      ]
+    },
+    "55cf4b18-7912-4b54-a9fa-1d98a44dd808": {
+      "text": "The Centre's report sets questions by exposure: for pickles or acidic preparations, extractive migration, colour change and surface damage; for stirring or serving hot food, heat distortion, cracking and finish stability; for a comb, smoothness, oil transfer and irritation.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Acidic or salty food | Pickles or acidic preparations | Extractive migration, colour change and surface damage",
+          "locator": "§10.4, exposure-category table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Cooking or heat exposure | Stirring or serving hot food | Heat distortion, cracking and finish stability",
+          "locator": "§10.4, exposure-category table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Skin or hair contact | Comb | Smoothness, oil transfer and irritation",
+          "locator": "§10.4, exposure-category table"
+        }
+      ]
+    },
+    "06ed85a8-43cb-4db9-966a-759848e3e590": {
+      "text": "The Centre's report warns against treating the neem oil reported on some Udayagiri combs as a food-contact finish without specific evidence, and lists the combs' open questions: oil transfer, odour, skin sensitivity, staining, dust adhesion and how long the protection lasts.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "For combs, relevant performance questions include oil transfer, odour, skin sensitivity, staining, dust adhesion and the duration of the protective effect.",
+          "locator": "§10.8, Neem Oil and Non-Food Products"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Neem oil should not be generalised as a food-contact treatment without specific evidence.",
+          "locator": "§10.8, Neem Oil and Non-Food Products"
+        }
+      ]
+    },
+    "e428ca9d-3487-4f4e-9fa5-a18ecceffa97": {
+      "text": "The Centre's report's hazard table for the workshop also lists electrical faults in powered tools, unexpected start-up of fixed machines, noise from cutting and finishing machines, hand-arm vibration from powered hand tools, and slips and trips on dust and offcuts, with grounding, an accessible stop, measured noise exposure, limited vibration exposure and housekeeping as priority controls.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Unexpected start-up | Fixed machines | Accessible stop / disconnect and controlled maintenance",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hazard | Relevant stage | Priority control",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electrical fault | Powered tools | Grounding, sound cords, dry environment and inspection",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand-arm vibration | Powered hand tools | Limit exposure, maintain tools and assess vibration",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Noise | Cutting and finishing machines | Measure exposure; reduce at source; hearing protection if needed",
+          "locator": "§6.14, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Slips and trips | Dust and offcuts | Housekeeping and clear work zones",
+          "locator": "§6.14, table"
         }
       ]
     },
@@ -1542,6 +2301,40 @@
         }
       ]
     },
+    "e3ae9465-b843-4606-bf34-ef407770429b": {
+      "text": "To reduce force, the Centre's report proposes sharp tools, better maintenance and suitable handles, without altering the cutting character unless the artisans approve.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Reduce force | Sharp tools, better maintenance and suitable handles | Do not alter cutting character without artisan approval",
+          "locator": "§7.16, table of priorities, row 'Reduce force'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Priority | Possible intervention | Craft-preservation condition",
+          "locator": "§7.16, table of priorities, header"
+        }
+      ]
+    },
+    "11c5e84b-b681-4a28-aaf1-b4886cc479a4": {
+      "text": "To reduce unsupported gripping, the Centre's report proposes padded rests, jigs or low vices, on the condition that they allow rotation and protect thin motifs.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Reduce unsupported gripping | Padded rests, jigs or low vices | Must allow rotation and protect thin motifs",
+          "locator": "§7.16, table of priorities, row 'Reduce unsupported gripping'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Priority | Possible intervention | Craft-preservation condition",
+          "locator": "§7.16, table of priorities, header"
+        }
+      ]
+    },
     "aaf26b67-193e-48c5-af49-acff2e1035be": {
       "text": "Udayagiri artisans said in 2026 that they buy their wood rather than climb the hill for it: regular suppliers bring two or three 5-metre pieces for about 300.",
       "field": "OVERVIEW",
@@ -1716,6 +2509,23 @@
         }
       ]
     },
+    "af8332d0-f5be-426c-89eb-0951b522bfcb": {
+      "text": "After nakshi cutting, the Centre's report records, files and fine tools remove residual fibres, smooth the edges of openings, correct small irregularities and blend the carved pattern with the surrounding surface, but over-finishing can blur the motif, thin the bridges or erase crisp hand-carved detail.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Over-finishing can blur the motif, thin the bridges or erase crisp hand-carved detail.",
+          "locator": "§5.12"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "After nakshi cutting, files and fine tools remove residual fibres, smooth opening edges, correct small irregularities and blend the carved pattern with the surrounding surface (IIT Data).",
+          "locator": "§5.12"
+        }
+      ]
+    },
     "5e83fa74-6c62-48f5-89ff-eca3a180b0ed": {
       "text": "After soaking, an Udayagiri artisan said, the wood is left another four days to dry, inside the house or in the factory's shade.",
       "field": "PROCESS",
@@ -1747,6 +2557,123 @@
           "sourceId": "0ff56dc1-ef3a-5b81-a680-d9086eafbb1b",
           "quote": "Files (Rough and Fine) |  | Used to remove the \"rough\" texture from the wood after initial carving to make it smooth and \"white\".",
           "locator": "tool table, Files (Rough and Fine)"
+        }
+      ]
+    },
+    "1127d8e7-0e95-4c9d-a8f6-e0b3cdf017d6": {
+      "text": "Among low-cost quality tools, the Centre's report proposes a vernier calliper for thickness, prongs and bridge width, a digital scale for water uptake and drying, and a moisture meter to compare preparation stages.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Digital scale | Track water uptake and drying change | Weight depends on species and product size",
+          "locator": "§9.15, table of low-cost tools, row 'Digital scale'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Low-cost measurement should accompany, not replace, artisan diagnosis.",
+          "locator": "§9.16, Key Findings, last point"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Vernier calliper | Measure thickness, prongs and bridge width | Thresholds require artisan validation",
+          "locator": "§9.15, table of low-cost tools, row 'Vernier calliper'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Moisture meter | Compare preparation stages | Species calibration and local variation matter",
+          "locator": "§9.15, table of low-cost tools, row 'Moisture meter'"
+        }
+      ]
+    },
+    "8f1a690a-8248-4dd6-842c-14d91c0b7e58": {
+      "text": "Among repair principles it proposes but artisans have not confirmed, the Centre's report puts safety before salvage and forbids concealing a major defect to sell the object as first quality.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Visibility and honesty | Do not conceal a major defect and sell the object as first quality",
+          "locator": "§9.12, table of repair principles, row 'Visibility and honesty'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Proposed repair and disposition framework. It is not a confirmed artisan rule and requires field validation.",
+          "locator": "§9.11, Figure 8 caption"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Safety before salvage | Do not repair an object whose structural weakness may endanger use",
+          "locator": "§9.12, table of repair principles, row 'Safety before salvage'"
+        }
+      ]
+    },
+    "0ef8af40-1c28-4231-851b-3767af908cff": {
+      "text": "Among surface defects, the Centre's report lists machine burn or local darkening, from excess friction, pressure or a worn abrasive, with surface damage and possible odour.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Machine burn or local darkening | Excess friction, pressure or worn abrasive | Surface damage and possible odour",
+          "locator": "§9.8, table of surface defects, row 'Machine burn or local darkening'"
+        }
+      ]
+    },
+    "c7b86c6b-c6e6-40a6-bc1b-bb3afd437b94": {
+      "text": "Among surface defects, the Centre's report lists rounded nakshi detail from excess sanding, a loss of design clarity, and rough pierced openings from drill exit tear or incomplete filing, a touch and hygiene concern.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Rounded nakshi detail | Excess sanding | Loss of design clarity",
+          "locator": "§9.8, table of surface defects, row 'Rounded nakshi detail'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Rough pierced opening | Drill exit tear or incomplete filing | Touch and hygiene concern",
+          "locator": "§9.8, table of surface defects, row 'Rough pierced opening'"
+        }
+      ]
+    },
+    "f049d1dc-804e-4192-bcb6-8182ef36595a": {
+      "text": "Among the failures the Centre's report lists, with corrective responses still to be documented, a blank too thin from incorrect sizing or over-removal at cutting or shaping is redirected to a smaller product or rejected, and an asymmetrical spoon bowl from unequal removal in rough carving is recarved within its allowance.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure | Likely stage | Possible cause | Corrective response to document",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blank too thin | Cutting or shaping | Incorrect sizing or over-removal | Redirect to smaller product or reject",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Asymmetrical spoon bowl | Rough carving | Unequal removal | Recarve within allowance",
+          "locator": "§5.20, table"
+        }
+      ]
+    },
+    "d4e9e29c-7c85-4595-964e-42f6eecc28a8": {
+      "text": "An Udayagiri artisan at the Centre's workshop called the baria essential, saying the work cannot be done without it, and the Centre's report records it as the tool of primary shaping and the major controlled removal of wood.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The baria is described by the artisan as the most essential tool: without it the work cannot proceed (IIT Data). It is used in primary shaping and major controlled removal of wood.",
+          "locator": "§6.4"
+        },
+        {
+          "sourceId": "9b81b43c-2100-54e3-b5b9-e4cff3476b67",
+          "quote": "Sir, not this, but this 'baria' is essential. Without this, work cannot be done.",
+          "locator": "Part 1"
         }
       ]
     },
@@ -1974,6 +2901,38 @@
         }
       ]
     },
+    "0c255be4-1787-4bb8-be78-89056abe7833": {
+      "text": "Below its first five, the Centre's report ranks wet-dry surface cycles, a coconut-oil and washing study, dust, posture and effort screening, a yield, water and energy baseline, and reversible workpiece-support trials.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "10 | Reversible workpiece-support trials | Appropriate mechanisation without identity loss",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "6 | Wet-dry surface and roughness cycles | Relevant to actual utensil use",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "8 | Dust, posture and effort screening | Immediate artisan well-being relevance",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "7 | Coconut-oil application and washing study | Current food-use practice",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "9 | Yield, water and energy baseline | Required for sustainability claims",
+          "locator": "§13.23, priority table"
+        }
+      ]
+    },
     "45e83ad4-b6a2-4254-9939-3e7ba00fc8cd": {
       "text": "Brown's Telugu-English dictionary defines bāḍisa as a carpenter's adze, sutti as a small hammer and rampamu as a saw.",
       "field": "PROCESS",
@@ -2042,6 +3001,30 @@
         }
       ]
     },
+    "c5e9b4e3-aa42-4413-a732-220d3008e84e": {
+      "text": "For a misplaced hole from a marking or alignment error, the Centre's report proposes comparing it with the design before enlargement and modifying the pattern only with artisan approval.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Misplaced hole | Marking or alignment error | Compare with design before enlargement | Modify pattern only with artisan approval",
+          "locator": "§9.7, table of piercing and nakshi failures, row 'Misplaced hole'"
+        }
+      ]
+    },
+    "0911cc4d-47c3-4f99-a583-2ff950325d58": {
+      "text": "For a motif blurred by over-filing or over-sanding, the Centre's report proposes comparing it with an earlier image or template and re-cutting only if sufficient thickness remains.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blurred motif | Over-filing or over-sanding | Compare with earlier image or template | Re-cut only if sufficient thickness remains",
+          "locator": "§9.7, table of piercing and nakshi failures, row 'Blurred motif'"
+        }
+      ]
+    },
     "b2f41077-20f6-4827-aafa-954f6ecea6bd": {
       "text": "For a six-inch order, an artisan said, the piece is kept slightly bigger, at six and a half inches, checked with a scale, and worked down to exactly six.",
       "field": "PROCESS",
@@ -2061,6 +3044,72 @@
           "sourceId": "d0421c0c-1bc9-5b9f-ab08-41cd0ec72b47",
           "quote": "We check the size like this with a scale.",
           "locator": "Recording_11-part18"
+        }
+      ]
+    },
+    "38882732-0a1a-4217-b25e-c455594584fe": {
+      "text": "For an exit tear at a drill hole, possibly from an unsupported reverse face, the bit's condition or feed pressure, the Centre's report proposes inspecting both sides immediately after drilling.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure | Possible cause | Immediate check | Possible disposition",
+          "locator": "§9.7, table of piercing and nakshi failures, header"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Exit tear at drill hole | Unsupported reverse face, bit condition or feed pressure | Inspect both sides immediately after drilling | Refine only if sufficient material remains",
+          "locator": "§9.7, table of piercing and nakshi failures, row 'Exit tear at drill hole'"
+        }
+      ]
+    },
+    "c3cb4600-605a-4152-b6c3-0f6a9385631f": {
+      "text": "For files, the Centre's report names clogging, worn teeth and missing handles as maintenance issues to record, with a file card or brush, a labelled rack and replacement handles as possible low-cost provision; for the barma and drill, bit wear, chuck condition, cord and switch; and for the paper machine, abrasive wear, its guard, dust outlet and wiring.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Tool group | Maintenance issue to record | Possible low-cost provision",
+          "locator": "§6.13, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Barma / drill | Bit wear, chuck condition, cord and switch | Bit set, chuck key control, electrical inspection",
+          "locator": "§6.13, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Files | Clogging, worn teeth, missing handles | File card / brush, labelled rack, replacement handles",
+          "locator": "§6.13, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Paper machine | Abrasive wear, guard, dust outlet, wiring | Scheduled inspection and compatible abrasives",
+          "locator": "§6.13, table"
+        }
+      ]
+    },
+    "4ac954d9-1fd3-4802-bd80-c182aba44782": {
+      "text": "For the baria, ulli and barsha, the Centre's report names edge dullness, handle looseness and ferrule splitting as maintenance issues to record, with a sharpening stone, handle blanks and rings or ferrules as possible low-cost provision, and for the knife tools tip damage, edge geometry and unsafe storage, with a fine stone, blade guards and a dedicated holder.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Tool group | Maintenance issue to record | Possible low-cost provision",
+          "locator": "§6.13, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Baria / ulli / barsha | Edge dullness, handle looseness, ferrule splitting | Sharpening stone, handle blanks, rings / ferrules",
+          "locator": "§6.13, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Knife tools | Tip damage, edge geometry, unsafe storage | Fine stone, blade guards, dedicated holder",
+          "locator": "§6.13, table"
         }
       ]
     },
@@ -2090,6 +3139,106 @@
           "sourceId": "6054749c-686c-5e7d-84cc-6d443407b30e",
           "quote": "The carving is done on the handle; holes are drilled according to the pattern of the design and files are used for finishing.",
           "locator": "p. 8"
+        }
+      ]
+    },
+    "81b733da-c81d-4654-9cef-712cce9c2f00": {
+      "text": "In rough carving, the Centre's report records, the carver develops the spoon bowl, bowl interior, handle profile, fork form or other working surfaces, leaving tool marks and uneven transitions, and the skill demand is high because the maker must visualise the final object within the blank and stop before the form becomes too thin.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Skill demand is high because the maker must visualise the final object within the blank and stop before the form becomes too thin.",
+          "locator": "§5.6"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The product remains rough, with tool marks and uneven transitions expected.",
+          "locator": "§5.6"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The artisan develops the spoon bowl, bowl interior, handle profile, fork form or other working surfaces.",
+          "locator": "§5.6"
+        }
+      ]
+    },
+    "50120a05-0f57-4f9f-bfe0-f9d93d2f1cfd": {
+      "text": "In the Centre's proposed inspection sequence, after drilling the hole's placement, any exit tear and the bridge condition are checked by magnified visual inspection.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "After drilling | Placement, exit tear and bridge condition | Magnified visual inspection",
+          "locator": "§9.13, table of the inspection sequence, row 'After drilling'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Inspection point | What to inspect | Method",
+          "locator": "§9.13, table of the inspection sequence, header"
+        }
+      ]
+    },
+    "2313da22-b8b1-44f2-bfe4-d97b9bfd9bcc": {
+      "text": "In the Centre's proposed inspection sequence, after soaking or conditioning a piece is checked for crack, distortion, softness and readiness by the artisan's cue plus moisture or weight.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "After soaking / conditioning | Crack, distortion, softness and readiness | Artisan cue plus moisture/weight",
+          "locator": "§9.13, table of the inspection sequence, row 'After soaking / conditioning'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Inspection point | What to inspect | Method",
+          "locator": "§9.13, table of the inspection sequence, header"
+        }
+      ]
+    },
+    "cc61c433-8074-4b74-9c67-73794ef7064a": {
+      "text": "In the Centre's report's failure table, unequal fork prongs come from inaccurate spacing at marking or shaping and are refined or downgraded, and a blurred motif comes from excess abrasion in cleaning or sanding and is recut if material remains, both responses still to be documented.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blurred motif | Cleaning or sanding | Excess abrasion | Recut if material remains",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Unequal fork prongs | Marking or shaping | Inaccurate spacing | Refine or downgrade",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure | Likely stage | Possible cause | Corrective response to document",
+          "locator": "§5.20, table"
+        }
+      ]
+    },
+    "384bb098-8864-4ec5-86fb-0353138e75e7": {
+      "text": "In the Centre's report's table of how earlier stages affect later ones, unsuitable wood may crack, tear or fail to hold detail throughout the process, and a blank sized wrongly at cutting is hard to correct in the functional form and grain orientation.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Earlier stage | Later stage affected | Why it matters",
+          "locator": "§5.17, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blank cutting | Functional form and grain orientation | Incorrect sizing is hard to correct",
+          "locator": "§5.17, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wood selection | Entire process | Unsuitable wood may crack, tear or fail to hold detail",
+          "locator": "§5.17, table"
         }
       ]
     },
@@ -2192,6 +3341,274 @@
         }
       ]
     },
+    "952a0b9f-0eeb-4668-bc11-1dc8fe992dd7": {
+      "text": "The Centre's report also lists workpiece support, which influences stability and exit tearing, the repetition and duration of actions, which influence fatigue and cumulative exposure, powered speed, which influences removal, heat and control, and dust and chips, which influence visibility, health and housekeeping, as variables of tool and wood to document.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Workpiece support | Influences stability and exit tearing | Photograph holding and support",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Repetition and duration | Influence fatigue and cumulative exposure | Time and count repeated actions",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Dust and chips | Influence visibility, health and housekeeping | Observe source control and cleaning",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Variable | Effect on operation | Documentation need",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Powered speed | Influences removal, heat and control | Record machine settings where available",
+          "locator": "§6.11, table"
+        }
+      ]
+    },
+    "db038807-9b6c-4565-944b-844358ba545c": {
+      "text": "The Centre's report also proposes a straightedge to check warp, reference samples of accepted and rejected surfaces that represent artisan-approved quality, and a simple defect log that needs a non-punitive culture.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Simple defect log | Record frequency and stage | Requires consistent use and non-punitive culture",
+          "locator": "§9.15, table of low-cost tools, row 'Simple defect log'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Straightedge and flat surface | Check warp and alignment | Product shape may be intentionally curved",
+          "locator": "§9.15, table of low-cost tools, row 'Straightedge and flat surface'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Reference samples | Compare accepted and rejected surfaces | Must represent artisan-approved quality",
+          "locator": "§9.15, table of low-cost tools, row 'Reference samples'"
+        }
+      ]
+    },
+    "245baa63-16cc-4cb5-891d-cebad57f5f63": {
+      "text": "The Centre's report argues that the boundary that matters for Udayagiri is not handmade against machine-made, and proposes that appropriate technology reduce strain and unsafe labour, improve consistency in preparation that bears no identity, preserve the artisan's control over design and final quality, retain characteristic variation, and stay affordable, repairable and locally usable.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Appropriate technology should reduce strain and unsafe labour, improve consistency in non-identity-bearing preparation, preserve artisan control over design and final quality, retain characteristic variation, and remain affordable, repairable and locally usable.",
+          "locator": "§5.22"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The relevant boundary is not handmade versus machine-made.",
+          "locator": "§5.22"
+        }
+      ]
+    },
+    "643642cf-2961-48cd-9c1e-7c447ab2b374": {
+      "text": "The Centre's report calls nakshi cutting an identity-bearing stage with very high skill demand, in which the carver controls the blade's entry angle, direction, depth, pressure and curvature, its relation to the grain and its distance from the drilled openings.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "This is an identity-bearing stage with very high skill demand.",
+          "locator": "§5.11"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The artisan controls blade entry angle, direction, depth, pressure, curvature, relation to grain and distance from drilled openings.",
+          "locator": "§5.11"
+        }
+      ]
+    },
+    "897eb7ea-79fd-4368-aca9-88bdabf4ff32": {
+      "text": "The Centre's report calls primary shaping subtractive and largely irreversible, and says machining terms such as torn, fuzzy and raised grain are useful descriptors but should not replace artisan terminology.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Primary shaping is subtractive and largely irreversible.",
+          "locator": "§9.6"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Established machining terminology distinguishes torn grain, fuzzy grain, raised grain and chip marks; these terms are useful scientific descriptors but should not replace artisan terminology",
+          "locator": "§9.6"
+        }
+      ]
+    },
+    "a6b66b44-b22b-4ebe-9c17-78ff567abbea": {
+      "text": "The Centre's report describes primary shaping as turning a rectangular or irregular blank into the product's first recognisable outline, the tool edge concentrating force over a small area to cut fibres, and warns that removing too much may reduce strength, bowl depth or the allowance left for ornament.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The tool edge concentrates force over a small area, cutting fibres; excessive removal may reduce strength, bowl depth or the allowance for ornament.",
+          "locator": "§5.5"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Primary shaping transforms a rectangular or irregular blank into the first recognisable product outline.",
+          "locator": "§5.5"
+        }
+      ]
+    },
+    "5c6d323e-a696-4140-965f-b37552edaa53": {
+      "text": "The Centre's report finds no complete tool-maintenance protocol in its documentation and proposes a basic one, still to be validated against actual artisan practice: inspection for looseness and cracks, cleaning off dust and resinous deposits, sharpening or dressing, tightening or replacing handles, protection from moisture and organised storage.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current documentation does not provide a complete maintenance protocol.",
+          "locator": "§6.13"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A basic craft-specific system should include inspection for looseness and cracks, cleaning of dust and resinous deposits, sharpening or dressing, tightening or replacement of handles, protection from moisture and organised storage.",
+          "locator": "§6.13"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The cycle must be validated against actual artisan practice.",
+          "locator": "§6.13"
+        }
+      ]
+    },
+    "fd1c31c2-7b5d-4cc4-b260-c23b3b051b83": {
+      "text": "The Centre's report finds no evidence that CNC routing, laser cutting or digital pattern production is used in Udayagiri, and holds that using them to reproduce nakshi or whole products could alter authorship, texture, skill transmission, work distribution and GI identity.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Using them to reproduce nakshi or complete products could alter authorship, texture, skill transmission, work distribution and GI identity.",
+          "locator": "§12.13, Digital Design, CNC and Laser Technologies"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A technologically clean reproduction is not automatically an authentic Udayagiri product.",
+          "locator": "§12.13, Digital Design, CNC and Laser Technologies"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current IIT evidence does not establish the use of CNC routing, laser cutting or digital pattern production in Udayagiri (IIT Data).",
+          "locator": "§12.13, Digital Design, CNC and Laser Technologies"
+        }
+      ]
+    },
+    "4d0e3c3a-8ce7-4ae0-be80-381a730e8454": {
+      "text": "The Centre's report finds no formal grain-reading rule documented, but suggests artisans may anticipate weakness in thin handles, fork prongs and pierced bridges through visual and tactile cues during cutting and carving.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The present IIT documentation does not explicitly describe a formal grain-reading rule, but artisans may be anticipating weakness through visual and tactile cues during cutting and carving",
+          "locator": "§8.4"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The survival of thin handles, fork prongs and pierced bridges depends partly on grain direction and local defects.",
+          "locator": "§8.4"
+        }
+      ]
+    },
+    "29807304-23ac-4b0e-beda-a29a6b3db1c6": {
+      "text": "The Centre's report finds no formal repair system for finished Udayagiri pieces: minor roughness may be sanded away, but cracks, loose splinters, contaminated food-contact surfaces and broken narrow bridges may make repair inappropriate.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current IIT sources do not establish a formal repair system for completed products. Minor roughness may be corrected through sanding, but cracks, loose splinters, contaminated food-contact surfaces and broken narrow bridges may make repair inappropriate.",
+          "locator": "§11.12, Repair, Reuse and Product Life Extension"
+        }
+      ]
+    },
+    "9e44b5f2-5955-47b8-86b2-3aa57e3f373a": {
+      "text": "The Centre's report holds that Udayagiri's tools become effective only through the carver's choice of grip, direction, pressure, angle, rhythm and stopping point, so that the same blade can cut cleanly, tear fibres or split a narrow section depending on the wood's condition and how force is applied.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The tools of Udayagiri Wooden Cutlery do not operate independently of artisan knowledge. A tool becomes effective only through the maker’s choice of grip, direction, pressure, angle, rhythm and stopping point.",
+          "locator": "§6.1"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The same blade can cut cleanly, tear fibres or split a narrow section depending on wood condition and the manner in which force is applied.",
+          "locator": "§6.1"
+        }
+      ]
+    },
+    "1ff592ce-b950-4897-b5e7-d588b6ef6200": {
+      "text": "The Centre's report judges a piece complete on functional, visual, structural and tactile counts: usable depth, comfortable handling, well-formed prongs and safe edges; clear nakshi, regular openings and no unintended marks; intact bridges, sufficient thickness and no warping; and smooth surfaces with clean pierced openings.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Structural completion includes intact bridges, sufficient thickness and lack of warping. Tactile completion includes smooth surfaces and clean pierced openings.",
+          "locator": "§5.16"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Completion has functional, visual, structural and tactile dimensions.",
+          "locator": "§5.16"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Functional completion includes usable depth, comfortable handling, adequately formed prongs and safe edges. Visual completion includes clear nakshi, regular openings and absence of unintended marks.",
+          "locator": "§5.16"
+        }
+      ]
+    },
+    "4a333655-ada0-47c2-91ec-1be73c8824f9": {
+      "text": "The Centre's report lists as not yet studied the artisans' views on acceptable and unacceptable mechanisation, machine specifications, the cluster's access to electricity and repair services, comparative productivity and rejection rates, and how mechanised processes are read within the GI framework.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "interpretations of mechanised processes within the GI framework; the effects of templates on product variation; governance mechanisms for digital patterns",
+          "locator": "§12.25, Evidence Gaps"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "perspectives on acceptable and unacceptable forms of mechanisation; detailed machine specifications and operating parameters; tool dimensions, materials, and maintenance practices; cluster-level access to electricity and repair services; comparative data on productivity and rejection rates",
+          "locator": "§12.25, Evidence Gaps"
+        }
+      ]
+    },
+    "2fd2d721-77a4-4864-a49a-bb5d9da75fe9": {
+      "text": "The Centre's report lists what shapes a drilled hole in the piercing stage, namely placement, angle, pressure, bit size, grain, moisture and the support beneath the workpiece, and notes that the machine supplies rotational power while the artisan controls the hole's position and prevents damage to narrow sections.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Placement, angle, pressure, bit size, grain, moisture and support beneath the workpiece influence the result.",
+          "locator": "§5.9"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The machine supplies rotational power, but the artisan controls the hole position and prevents damage to narrow sections.",
+          "locator": "§5.9"
+        }
+      ]
+    },
     "0cc1b2e6-d219-4c73-ab73-03d4f7f5077c": {
       "text": "The Centre's report names sandpaper as the last hand-finishing material and says its abrasive grade and sequence have not yet been recorded.",
       "field": "PROCESS",
@@ -2201,6 +3618,635 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "Sandpaper remains the last hand-finishing material (IIT Data). Its abrasive grade and sequence have not yet been recorded.",
           "locator": "section 6.9"
+        }
+      ]
+    },
+    "53a5f022-4af4-451e-9df2-2cea5a3e35c9": {
+      "text": "The Centre's report names the craft's practices still to be validated: local wood identity, the eight-to-ten-day resting period, four-day soaking, readiness judgement, grain orientation, tool force, drilling and finishing parameters, food-contact performance, ergonomic exposure, sustainability and mechanisation.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "local wood identity, the eight-to-ten-day resting period, four-day soaking, readiness judgement, grain orientation, tool force, drilling and finishing parameters, food-contact performance, ergonomic exposure, sustainability and appropriate mechanisation",
+          "locator": "§13.1, Purpose of the Validation Programme"
+        }
+      ]
+    },
+    "5bf399a2-4070-4f8f-8340-e7a166b3bea9": {
+      "text": "The Centre's report observes that cutting the blank fixes the piece's overall length, the thickness of its handle and functional zone, its grain orientation, its carving allowance, where its defects lie and how much wood goes to offcuts.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "This stage establishes overall length, handle and functional-zone thickness, grain orientation, carving allowance, defect location and offcut volume.",
+          "locator": "§5.4"
+        }
+      ]
+    },
+    "6685b0ba-501d-4008-8ec4-a24690b5e000": {
+      "text": "The Centre's report proposes a failure archive of failed and downgraded pieces, each labelled with wood name, product, artisan, stage, date, symptom, likely cause, action and final decision.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Each retained object should be labelled with wood name, product, artisan, stage, date, symptom, likely cause, action and final decision.",
+          "locator": "§9.14, paragraph 1"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failed and downgraded pieces should not disappear from documentation.",
+          "locator": "§9.14, paragraph 1"
+        }
+      ]
+    },
+    "3018e8ff-c786-48b7-bf93-a84ebf03c3df": {
+      "text": "The Centre's report proposes a low-cost pin-type moisture meter to correlate readings with the artisans' judgement, not replace it, through a paired record of readiness description, moisture reading, wood type, stage and later carving behaviour.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A pin-type moisture meter was proposed in earlier sections as a low-cost instrument. It should be used to correlate readings with artisan judgement, not to replace the artisan’s experience before the relationship is established.",
+          "locator": "§12.11, Moisture Measurement as an Assistive Tool"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The useful output is a paired record: local readiness description, moisture reading, wood type, stage and subsequent carving behaviour.",
+          "locator": "§12.11, Moisture Measurement as an Assistive Tool"
+        }
+      ]
+    },
+    "ebd42e36-6db8-43c6-ba1b-bc79c7c4c916": {
+      "text": "The Centre's report proposes improving the carvers' existing hand tools, their handle fit, edge, weight, balance and maintenance, before introducing new machines, and measuring the neem handles, iron rings and files before any standard specification.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT Data records neem handles, iron rings on some handles and the importance of files introduced through training. These should be measured and compared before standard specifications are proposed.",
+          "locator": "§12.7, Tool Improvement Before New Machines"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The first technological intervention should often be improvement of existing hand tools rather than introduction of a new machine. Handle fit, edge quality, weight, balance, material, reinforcement and maintenance can alter effort and control.",
+          "locator": "§12.7, Tool Improvement Before New Machines"
+        }
+      ]
+    },
+    "e27d538d-5d96-449b-b3a4-825655207343": {
+      "text": "The Centre's report proposes pairing each touch test of a finished surface with an instrumental record: fingertip smoothness with surface microscopy or roughness comparison, touch and light-through inspection of openings with a macro photograph, and repeat touch after a wet-dry cycle with a before-and-after record.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Opening cleanliness | Touch and light-through inspection | Macro photograph",
+          "locator": "§10.3, surface-criterion table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Smoothness | Hand or fingertip assessment | Surface microscopy or roughness comparison",
+          "locator": "§10.3, surface-criterion table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Raised grain after washing | Repeat touch after wet-dry cycle | Before-and-after surface record",
+          "locator": "§10.3, surface-criterion table"
+        }
+      ]
+    },
+    "d8238178-ae09-4736-8ecc-56d8ae45b388": {
+      "text": "The Centre's report proposes quality gates through the making, so that a defective blank is redirected before time goes into nakshi and a weak pierced bridge is found before final sanding; thresholds need artisan validation.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A defective blank should be redirected before time is invested in nakshi; a weak pierced bridge should be identified before final sanding.",
+          "locator": "§9.3"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Proposed quality gates from raw wood to final use. The exact acceptance thresholds require artisan validation.",
+          "locator": "§9.3, Figure 3 caption"
+        }
+      ]
+    },
+    "74c3fa5c-5dda-49be-aa82-e76a62f87516": {
+      "text": "The Centre's report proposes sampling several artisans, women artisans and apprentices among them, separate wood batches, contrasting seasons, and finishes from untreated to coconut-oil and neem-oil treated, since one sample from one artisan cannot represent the craft.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Season | Repeat critical moisture observations in contrasting seasons",
+          "locator": "§13.6, sampling table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisans | Include experienced artisans, women artisans and, where feasible, apprentices",
+          "locator": "§13.6, sampling table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Finishes | Untreated, coconut-oil treated, neem-oil treated and identified decorative coatings",
+          "locator": "§13.6, sampling table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Samples should be drawn from several artisans, multiple batches and the principal local wood categories. One sample from one artisan cannot represent the entire craft.",
+          "locator": "§13.6, Sampling Strategy"
+        }
+      ]
+    },
+    "2dfb7988-e782-4fd6-abd1-893c2b2eada9": {
+      "text": "The Centre's report proposes that any new tool enter the craft through a reversible, documented trial against the recorded current method, ending in a decision to adopt, revise, restrict or reject, with the old method kept until the new is evaluated for safety, quality, livelihoods and cultural consequences.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Decision | Adopt, revise, restrict or reject",
+          "locator": "§12.18, trial-stage table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The previous method should not disappear until the new method has been evaluated for safety, quality, livelihoods and cultural consequences.",
+          "locator": "§12.23, Safeguarding-Oriented Innovation"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Technology should be introduced through a reversible, documented trial. The existing method must be recorded first so that change can be evaluated against a real baseline.",
+          "locator": "§12.18, Co-Design and Field Trial Protocol"
+        }
+      ]
+    },
+    "9f8022f3-a328-4bbc-8126-fe2b63c0f2af": {
+      "text": "The Centre's report proposes that no experiment replace the carvers' four-day soaking or local preparation with an industrial process before testing, and that each record the current method before introducing a test or instrument.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisan-first baseline | Record the current method before introducing a test or instrument",
+          "locator": "§13.3, principles table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "No silent standardisation | Do not replace four-day soaking or local preparation with an industrial process before testing",
+          "locator": "§13.3, principles table"
+        }
+      ]
+    },
+    "859fa8bb-557b-47a2-8923-b21ba68ff8f0": {
+      "text": "The Centre's report proposes trials of a moisture meter, an abrasive control guide and task lighting, among others, each against the current method as the control, with the artisans keeping the authority to accept, revise, restrict or reject the change.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current method is the control condition; artisans retain the authority to accept, revise, restrict or reject the intervention.",
+          "locator": "§13.17, Appropriate-Mechanisation Trials"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Task lighting | Current lighting | Neck posture, accuracy and preference",
+          "locator": "§13.17, trial table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Moisture meter | Artisan judgement alone | Correlation without displacement",
+          "locator": "§13.17, trial table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Abrasive control guide | Current machine use | Detail preservation and over-removal",
+          "locator": "§13.17, trial table"
+        }
+      ]
+    },
+    "6e945366-785e-4350-9544-589d85433903": {
+      "text": "The Centre's report ranks its proposed experiments from botanical identification of all local woods, through the moisture and four-day soaking study and readiness paired with moisture readings, to grain against bridge and handle strength and a drilling exit-tear study.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "2 | Moisture and four-day soaking study | Central documented process claim",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "3 | Artisan readiness paired with moisture readings | Connects tacit and instrumental knowledge",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "5 | Drilling support and exit-tear study | Low-cost quality and safety improvement",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "4 | Grain orientation and bridge / handle strength | Directly linked to breakage and design",
+          "locator": "§13.23, priority table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "1 | Botanical identification of all local woods | Foundation for every later claim",
+          "locator": "§13.23, priority table"
+        }
+      ]
+    },
+    "a898e4a5-a239-423b-aa3c-13782954d14b": {
+      "text": "The Centre's report rates each operation's identity load: log handling and large cutting low to medium, drilling initial holes medium, primary shaping and final sanding and touch high, and opening refinement and nakshi cutting very high.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Drilling initial holes | Medium | Machine assistance already established",
+          "locator": "§12.4, identity-load table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Opening refinement | Very high | Preserve hand control unless artisans validate a tool",
+          "locator": "§12.4, identity-load table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Log handling and large cutting | Low to medium | Strong candidate for safe assistance",
+          "locator": "§12.4, identity-load table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Primary shaping | High | Assistance should remain reversible and artisan-controlled",
+          "locator": "§12.4, identity-load table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Final sanding and touch | High | Hand-led completion remains important",
+          "locator": "§12.4, identity-load table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Nakshi cutting | Very high | Do not automate without evidence and community approval",
+          "locator": "§12.4, identity-load table"
+        }
+      ]
+    },
+    "9784b842-f15c-42b1-8783-440474cd4a49": {
+      "text": "The Centre's report reads the carvers' neem handles and iron rings as a local logic of force transmission and reinforcement: the handle transmits force, sets wrist posture, affects grip stability and moderates shock, and the fit between blade and handle is safety-critical, since looseness can reduce accuracy or let the metal move unexpectedly.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The fit between blade and handle is safety-critical. Looseness can reduce accuracy or allow the metal component to move unexpectedly.",
+          "locator": "§6.5"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Neem handles and iron rings show an existing local logic of force transmission and reinforcement (IIT Data).",
+          "locator": "§6.16, Key Findings"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The handle is not merely a support for the blade. It transmits force, determines wrist posture, affects grip stability and moderates shock.",
+          "locator": "§6.5"
+        }
+      ]
+    },
+    "f08051da-3db0-4d0e-ab74-e4b8d446708a": {
+      "text": "The Centre's report records machines at large timber cutting, electric drilling and paper-machine surface finishing, standing in for heavy sizing, manual piercing and prolonged rubbing, while material judgement, primary form control, fine opening refinement, nakshi cutting, secondary cleaning and final tactile judgement remain strongly hand-led.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Material judgement, primary form control, fine opening refinement, nakshi cutting, secondary cleaning and final tactile judgement remain strongly hand-led.",
+          "locator": "§5.22"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The cutting machine substitutes for heavy sizing, the electric drill substitutes for manual piercing, the paper-finishing machine substitutes for prolonged rubbing, and expanded file sets improve precision (IIT Data).",
+          "locator": "§6.10"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Documented assistance includes large timber cutting, electric drilling and paper-machine surface finishing (IIT Data).",
+          "locator": "§5.22"
+        }
+      ]
+    },
+    "69923c09-2655-4fa4-8908-61855b7d54d9": {
+      "text": "The Centre's report records that the local distinction between the ulli and the barsha is incompletely documented, and that the nethi, reported for fine refinement of openings, still needs its Telugu form, shape and exact function verified.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "nethi | Reported for fine opening refinement | Verify Telugu form, tool shape and exact function",
+          "locator": "§14.8, unresolved-terminology table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "ulli / barsha | Carving or shaping tools; exact local differentiation incomplete | Retain both and document use",
+          "locator": "§14.8, unresolved-terminology table"
+        }
+      ]
+    },
+    "8520fb63-cff9-4986-92d8-f574342639aa": {
+      "text": "The Centre's report records that the paper-finishing machine removes raised fibres by powered abrasion, with reported benefits of reduced effort, faster cleaning and improved productivity, and lists its risks as excessive removal, loss of detail, heat, finger contact, dust, vibration and entanglement.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "It removes raised fibres through powered abrasion. Reported benefits include reduced effort, faster cleaning and improved productivity.",
+          "locator": "§5.13"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Risks include excessive removal, loss of detail, heat, finger contact, dust, vibration and entanglement.",
+          "locator": "§5.13"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A paper-finishing machine is described as a comparatively recent addition that makes surface preparation faster and less physically demanding (IIT Data).",
+          "locator": "§5.13"
+        }
+      ]
+    },
+    "dfe726bb-66de-42ca-adbb-864841ba3519": {
+      "text": "The Centre's report records which tool serves which stage: the baria for initial shaping, ulli or barsha for carving, files for cleaning and refinement, the traditional barma and the electric drill for piercing, a knife tool for nakshi, the paper-finishing machine for surface preparation and sandpaper for final finishing.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "a knife tool for nakshi; the paper-finishing machine for surface preparation; and sandpaper for final finishing (IIT Data).",
+          "locator": "§5.1"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT documentation identifies baria as indispensable for initial shaping; ulli or barsha for carving; files for cleaning and refinement; the traditional barma and electric drill for piercing;",
+          "locator": "§5.1"
+        }
+      ]
+    },
+    "a9459264-06ef-4af1-a59f-c16ec534a3e6": {
+      "text": "The Centre's report says Udayagiri artisans judge continuously whether a wood is suitable, whether it is ready after soaking, how much force a tool can carry, when a pierced bridge is too thin, and when a product is complete.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisans must judge whether a wood is suitable, whether it is ready after soaking, how much force a tool can safely carry, when a pierced bridge has become too thin, whether a surface is smooth enough and when a product is complete. These decisions occur continuously during work (IIT Data).",
+          "locator": "§8.1, paragraph 1"
+        }
+      ]
+    },
+    "20e0ac57-cc64-44e5-b501-a4f08bf28a2f": {
+      "text": "The Centre's report says enlarging the drilled holes with small files turns a circular or rough opening into a controlled ornamental form, lets its corners and curves be developed, removes torn fibres and regulates the thickness of the bridges between openings.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "This changes a circular or rough opening into a controlled ornamental form, allows corners and curves to be developed, removes torn fibres and regulates the thickness of bridges between openings.",
+          "locator": "§5.10"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The drilled holes are enlarged and shaped with small files and related tools (IIT Data).",
+          "locator": "§5.10"
+        }
+      ]
+    },
+    "ceecb24f-b22e-4869-9696-d9a245b047dd": {
+      "text": "The Centre's report says final hand sanding reaches the edges, curves, pierced openings and transitions that cannot safely be taken to the machine, and that the artisan may judge completion through touch, the absence of splinters, the motif's clarity, even edges, balance and visible tool marks.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The artisan may judge completion through touch, splinter absence, motif clarity, edge uniformity, balance and visible tool marks.",
+          "locator": "§5.14"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand sanding reaches edges, curves, pierced openings and transitions that cannot safely be taken to the machine.",
+          "locator": "§5.14"
+        }
+      ]
+    },
+    "b5b43a6f-17d5-4049-a231-0b7dfed58e3a": {
+      "text": "The Centre's report says the dimensions, material and method of fitting of the ring or ferrule that restrains splitting near a handle's socket should be recorded, and that handle diameter, length, surface texture and balance should be measured before any ergonomic redesign is proposed.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Handle diameter, length, surface texture and balance should also be measured before ergonomic redesign is proposed.",
+          "locator": "§6.5"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A ring or ferrule can restrain splitting near the socket, but its dimensions, material and method of fitting should be recorded.",
+          "locator": "§6.5"
+        }
+      ]
+    },
+    "2de97874-f111-4b9d-a0e6-9150b8e0e69f": {
+      "text": "The Centre's report says the force thresholds at which softened wood tears or breaks are not measured, but the sequence of tools indicates stage-specific regulation of pressure and control.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT Data records that excessive pressure can tear or break softened wood and that different tools are used for shaping, piercing, nakshi and cleaning. The exact force thresholds are not measured, but the sequence indicates stage-specific regulation of pressure and control.",
+          "locator": "§8.5, paragraph 2"
+        }
+      ]
+    },
+    "07101f7f-c474-4f22-875b-fd4b55dfb16a": {
+      "text": "The Centre's report separates labour-saving from skill-replacing technology, warning that power sanding can erase nakshi edges, that template or automatic drilling may fix motif spacing without the artisan's control, and that CNC or laser cutting may remove the hand processes that carry identity and skill.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Labour-saving technology removes unnecessary physical burden while preserving the decision that gives the task meaning. Skill-replacing technology transfers the decision itself to a machine or external operator.",
+          "locator": "§12.5, Labour-Saving Versus Skill-Replacing Technology"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electric drill | Creates the initial opening rapidly | Template or automatic drilling may fix motif spacing without artisan control",
+          "locator": "§12.5, examples table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "CNC or laser cutting | Potential repeatability | May remove the hand processes that carry identity and skill",
+          "locator": "§12.5, examples table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Power sanding | Removes broad roughness | Can erase nakshi edges and standardise handmade surfaces",
+          "locator": "§12.5, examples table"
+        }
+      ]
+    },
+    "8675ac7e-023d-4775-a704-1f82805950b6": {
+      "text": "The Centre's report sets decision rules for its trials: where quality improves but identity is reduced, restrict or reject the change; where evidence varies strongly by artisan, keep ranges and individual practice rather than one standard; where food-contact evidence is incomplete, issue no safety claim.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Evidence varies strongly by artisan | Preserve ranges and individual practice; do not force one standard",
+          "locator": "§13.24, decision-rule table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Food-contact evidence is incomplete | Do not issue safety claim",
+          "locator": "§13.24, decision-rule table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Quality improves but identity is reduced | Restrict or reject intervention",
+          "locator": "§13.24, decision-rule table"
+        }
+      ]
+    },
+    "56191567-2ea1-4feb-90a0-233f67c18497": {
+      "text": "The Centre's report suggests the artisan may notice dullness through increased effort, a changed sound, rougher chips, tearing or an inability to hold a line, and proposes recording these signs before any formal sharpening schedule, with maintenance that preserves each tool's geometry rather than imposing a generic bevel.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Maintenance guidance should preserve tool geometry rather than impose a generic bevel that may alter the way the tool is used.",
+          "locator": "§6.12"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The artisan may identify dullness through increased effort, changed sound, rougher chips, tearing or inability to maintain a line. These indicators should be recorded before introducing formal sharpening schedules.",
+          "locator": "§6.12"
+        }
+      ]
+    },
+    "e4ae4f60-28f4-4936-ae85-01703b5d4e42": {
+      "text": "The Centre's report suggests the cues for judging soaked wood ready may include weight, coolness, surface colour, flexibility, resistance to a blade, sound or the quality of the first cut, but calls them hypotheses until artisans identify them.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Possible cues may include weight, coolness, surface colour, flexibility, resistance to a blade, sound or the quality of the first cut. These cues are hypotheses until artisans identify them directly.",
+          "locator": "§8.3"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT interviews state that artisans use experience rather than instruments to judge when soaked wood is ready for carving (IIT Data).",
+          "locator": "§8.3"
+        }
+      ]
+    },
+    "158febfc-84d6-488f-8c45-f98cb1df8fe2": {
+      "text": "The Centre's report suggests timing may itself be tacit: the artisan may know when to move from heavy shaping to fine work, when to stop drilling and when the wood has dried too far.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Timing itself may be tacit. The artisan may know when to move from heavy shaping to fine work, when to stop drilling, how long to file one opening and when the wood has dried too far for a particular operation.",
+          "locator": "§8.7, paragraph 2"
+        }
+      ]
+    },
+    "f3f0d787-3ed7-4b7e-a4be-a6f12d883e15": {
+      "text": "The Centre's report treats the electric drill as part of the process, to be improved for bit size, chuck, speed, alignment, support, dust, noise, vibration and training, and asks that the traditional barma still be documented as an earlier tool principle that may stay useful where electricity, repair or delicate control are concerns.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The traditional barma should still be documented because it records an earlier tool principle and may remain useful where electricity, repair or delicate control are concerns.",
+          "locator": "§12.9, Electric Drilling"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electric drilling is already integrated into the process (IIT Data). It should therefore be improved rather than discussed as an external innovation. Relevant issues include bit size, chuck condition, speed, alignment, support, dust, noise, vibration and training.",
+          "locator": "§12.9, Electric Drilling"
+        }
+      ]
+    },
+    "415ec04b-8cbe-4c9d-9dd2-880a64baaafa": {
+      "text": "The Centre's report warns that a powered cut made in the wrong place can waste wood or make a weak blank more rapidly than a manual error, so the cutting-machine operator must still decide the blank's orientation, thickness allowance, defect avoidance and safe support.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A powered cut made at the wrong location can increase waste or create a weak blank more rapidly than a manual error.",
+          "locator": "§6.3"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The operator must determine blank orientation, thickness allowance, defect avoidance and safe support.",
+          "locator": "§6.3"
+        }
+      ]
+    },
+    "39662d33-bbdd-4d92-b8ec-2ed65619b201": {
+      "text": "The Centre's report would limit destructive strength testing to authorised samples, never routine on saleable pieces, and suggests visual inspection, dimensional recording, tapping and weight comparison, once validated for the product and wood.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Visual inspection, dimensional recording, tapping, weight comparison and controlled proof procedures may support quality assessment, but must be validated for the actual product and wood.",
+          "locator": "§9.9, paragraph 2"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Destructive strength testing should be limited to authorised samples and should not be applied routinely to saleable artisan products.",
+          "locator": "§9.9, paragraph 2"
+        }
+      ]
+    },
+    "8a48cc09-0a14-451a-9c23-9722712a71ce": {
+      "text": "The Centre's report's tool inventory classes the hand saw as earlier and continuing auxiliary use, the cutting machine and the electric drill as introduced mechanised aids, and the rope-operated barma as the earlier traditional method of piercing.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Barma | Manual rope-operated piercing | Earlier traditional method | IIT Data",
+          "locator": "§6.2, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Cutting machine | Sizing large timber and preparing blanks | Introduced mechanised aid | IIT Data",
+          "locator": "§6.2, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Electric drill | Initial holes for pierced designs | Introduced mechanised aid | IIT Data",
+          "locator": "§6.2, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Tool | Principal function | Technological status | Source",
+          "locator": "§6.2, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand saw | Manual cutting of timber or blanks | Earlier / continuing auxiliary use | IIT Data",
+          "locator": "§6.2, table"
         }
       ]
     },
@@ -2504,6 +4550,35 @@
         }
       ]
     },
+    "e27e770e-5645-4766-8199-c7b802de6fac": {
+      "text": "When a nakshi line runs with the grain, the blade following the fibre beyond the intended line, the Centre's report proposes stopping to inspect the direction and correcting only if motif and strength remain intact.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Nakshi line runs with grain | Blade follows fibre beyond intended line | Stop and inspect direction | Correct if motif and strength remain intact",
+          "locator": "§9.7, table of piercing and nakshi failures, row 'Nakshi line runs with grain'"
+        }
+      ]
+    },
+    "4df73f55-e74e-4141-a1f0-cddd139c750a": {
+      "text": "When a tool meets sudden resistance, the Centre's report gives as possible artisan responses changing direction, sharpening the tool or reducing the cut.",
+      "field": "PROCESS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Feedback cue | Possible artisan response",
+          "locator": "§8.5, table of feedback cues, header"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sudden resistance | Change direction, sharpen tool or reduce cut",
+          "locator": "§8.5, table of feedback cues, row 1"
+        }
+      ]
+    },
     "b45bc1b3-7fb3-4b9f-a244-80410b949ec1": {
       "text": "When one piece of wood is to give two sets, an artisan said, a slightly thicker part is kept for the spoon and a slightly thinner one for the fork.",
       "field": "PROCESS",
@@ -2661,6 +4736,50 @@
           "sourceId": "85461766-1a5e-5b88-aee9-e13828571080",
           "quote": "End coatings, on either the log or freshly sawn (green) lumber, are an effective preventative measure.",
           "locator": "p. 13-12, Drying Defects, Fracture or Distortion"
+        }
+      ]
+    },
+    "bff091f7-fc67-4217-b9c9-30de341a90c4": {
+      "text": "For nakshi cutting, the Centre's report notes that cutting with the grain may give a clean incision but can also make the blade follow a fibre, while cutting across the grain needs more control and may tear.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Cutting with grain may produce a clean incision but can also make the blade follow a fibre; cutting across grain requires more control and may tear.",
+          "locator": "§5.11"
+        }
+      ]
+    },
+    "016a0691-ca55-4187-8f88-109844fd82f9": {
+      "text": "For the later steps, the Centre's report gives the main change as controlled abrasion in filing, fine incision and material removal in nakshi cutting, reduction of surface roughness in sanding, and surface penetration and conditioning in oil application.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Oil application | Surface penetration and conditioning",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Filing | Controlled abrasion",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sanding | Reduction of surface roughness",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Nakshi cutting | Fine incision and material removal",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "5.18 Physical and Chemical Changes",
+          "locator": "§5.18"
         }
       ]
     },
@@ -3057,6 +5176,345 @@
         }
       ]
     },
+    "591e149f-8049-446f-ada1-d94fb672c7b0": {
+      "text": "The Centre's report gives the main change each early step makes in the wood: drying brings moisture loss and possible shrinkage, soaking water uptake and swelling, cutting the separation of fibres, and shaping a reduction of volume.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Drying | Moisture loss and possible shrinkage",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Soaking | Water uptake and swelling",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "5.18 Physical and Chemical Changes",
+          "locator": "§5.18"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Cutting | Separation of fibres",
+          "locator": "§5.18, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Shaping | Reduction of volume",
+          "locator": "§5.18, table"
+        }
+      ]
+    },
+    "7ead2c3e-8e26-43b9-b452-4163dab228ed": {
+      "text": "The Centre's report names thin handles, fork prongs, spoon-bowl junctions and the bridges between pierced openings as the cutlery's likely weakest features in use, and asks which motif spacing keeps a pierced bridge robust.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The most vulnerable features are likely to include thin handles, fork prongs, spoon-bowl junctions and bridges between pierced openings.",
+          "locator": "§10.14, Mechanical Performance in Use"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Pierced bridge | Tension, bending and accidental impact | Which motif spacing remains robust?",
+          "locator": "§10.14, product-feature table"
+        }
+      ]
+    },
+    "988b89cc-2522-4b3b-b502-355685a9c86d": {
+      "text": "The Centre's report observes that filing out the openings is slower than drilling but gives greater local control, and that excess lateral force on the file may snap narrow sections.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Abrasion is slower than drilling but offers greater local control. Excess lateral force may snap narrow sections.",
+          "locator": "§5.10"
+        }
+      ]
+    },
+    "68915653-0a2b-4ee1-b473-f57a8d93dcd1": {
+      "text": "The Centre's report places tear-out at shaping or carving, attributes it to grain, moisture, a blunt edge or the direction of cut, and lists changing direction, filing or redesign as the corrective responses still to be documented.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure | Likely stage | Possible cause | Corrective response to document",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Tear-out | Shaping or carving | Grain, moisture, blunt edge or direction | Change direction, file or redesign",
+          "locator": "§5.20, table"
+        }
+      ]
+    },
+    "dcd721b5-377a-4d15-8afb-e69efb615d2f": {
+      "text": "The Centre's report proposes cutting experimental offcuts parallel, oblique and across the grain to compare failure and tool response, and comparing backed with unsupported drilling and nakshi lines cut along and across the grain.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Experimental offcuts can be cut parallel, oblique and across grain to compare failure and tool response.",
+          "locator": "§13.11, Grain Orientation and Structural Experiments"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Drill exit | Backing versus unsupported drilling",
+          "locator": "§13.11, structural-test table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Nakshi line | Controlled cutting along and across grain",
+          "locator": "§13.11, structural-test table"
+        }
+      ]
+    },
+    "fb603e0d-6b9b-408e-b636-d53ca8aa3a62": {
+      "text": "The Centre's report proposes examining bowls, spoon bowls, fork prongs and pierced handles separately for water, because a thin pierced handle may dry fast yet stay mechanically vulnerable while a thick bowl may hold moisture longer.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Bowls, spoon bowls, fork prongs and pierced handles should be examined separately because geometry controls both absorption and deformation. A thin pierced handle may dry rapidly but remain mechanically vulnerable; a thick bowl may retain moisture longer.",
+          "locator": "§10.11, Water Absorption, Swelling and Warping"
+        }
+      ]
+    },
+    "d0214fb0-3361-4ae2-83c0-80dfe612f3ab": {
+      "text": "The Centre's report proposes pairing readiness words with measurements: 'too wet', 'ready' or 'too dry' with a moisture reading and sample mass, 'wood feels light enough' with mass loss, and 'sound is correct' with a standardised tap recording.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sound is correct | Standardised tap recording",
+          "locator": "§13.9, paired-record table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wood feels light enough | Mass loss",
+          "locator": "§13.9, paired-record table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "It is the relationship between the artisan’s readiness judgement and subsequent carving behaviour.",
+          "locator": "§13.9, Pairing Artisan Readiness with Instrumental Measurement"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "‘Too wet’, ‘ready’ or ‘too dry’ | Moisture reading and sample mass",
+          "locator": "§13.9, paired-record table"
+        }
+      ]
+    },
+    "0988f5e7-1bb0-4d44-9d42-f61c5c16b309": {
+      "text": "The Centre's report proposes recording mass, moisture, dimensions and visible checks on days 0, 4, 8 and 10 of the resting, and comparing soaks of 0, 1, 2 and 4 days for water uptake, swelling and softness, to ask whether four days is a useful working point.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Initial resting | Day 0, 4, 8, 10 and later where feasible | Mass, moisture, dimensions, visible checks | What changes during the reported resting period?",
+          "locator": "§13.8, moisture-experiment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Soaking duration | 0, 1, 2, 4 and selected longer duration | Water uptake, swelling, moisture and softness rating | Is four days a useful working point?",
+          "locator": "§13.8, moisture-experiment table"
+        }
+      ]
+    },
+    "a6781028-b310-4eec-8910-99c87b956f63": {
+      "text": "The Centre's report proposes recording, beside each tool stage, the wood's moisture, which changes stiffness, cutting resistance and fibre response; the edge's sharpness and sharpening interval, which bear on force, surface quality and slipping; representative tool angles, which govern penetration and fibre separation; and the artisans' account of applied force, which governs removal rate and breakage.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Tool angle | Influences penetration and fibre separation | Video and measure representative angles",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Variable | Effect on operation | Documentation need",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Edge sharpness | Influences force, surface quality and slipping | Record sharpening interval and edge condition",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wood moisture | Changes stiffness, cutting resistance and fibre response | Record moisture alongside tool stage",
+          "locator": "§6.11, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Applied force | Influences removal rate and breakage | Pair artisan description with later force measurement",
+          "locator": "§6.11, table"
+        }
+      ]
+    },
+    "593b2b67-f40c-4a82-a93a-bf9b8d8104c6": {
+      "text": "The Centre's report proposes testing the pieces in use by bending long handles with their grain orientation recorded, bending or breaking fork prongs, and loading pierced bridges by bridge width and grain.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Fork prongs | Local bending or fracture test",
+          "locator": "§13.11, structural-test table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Pierced bridge | Load and breakage comparison by bridge width and grain",
+          "locator": "§13.11, structural-test table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Long handle | Bending test with grain orientation recorded",
+          "locator": "§13.11, structural-test table"
+        }
+      ]
+    },
+    "675575d9-2162-4bc3-95d2-0a8aaac5188e": {
+      "text": "The Centre's report proposes testing whether one soaking time suits thin, medium and thick blanks, whether the verified local woods need different preparation, and, on small offcuts only, why the carvers avoid direct sun and fans.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blank thickness | Thin, medium and thick authorised samples | Moisture profile and uptake rate | Does one duration suit all product sizes?",
+          "locator": "§13.8, moisture-experiment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Species comparison | Verified local woods | Uptake, drying and carving response | Do woods require different preparation?",
+          "locator": "§13.8, moisture-experiment table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sun / strong airflow control | Small offcuts only, ethically approved | Checking, warping and moisture gradient | Why are direct sun and fan avoided?",
+          "locator": "§13.8, moisture-experiment table"
+        }
+      ]
+    },
+    "09466ea4-c6fc-4146-91f2-ce1cf5dd6555": {
+      "text": "The Centre's report says a file's profile decides which contours it can reach and its coarseness the speed and surface quality, while pressure that is too high may remove excess material, thin a pierced bridge or round a crisp edge, and clogged or worn files increase effort and reduce control.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Pressure that is too high may remove excess material, thin a pierced bridge or round a crisp edge. Clogged or worn files can increase effort and reduce control.",
+          "locator": "§6.6"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Profile determines access: flat, round, half-round and narrow files can serve different contours. Coarseness influences speed and surface quality.",
+          "locator": "§6.6"
+        }
+      ]
+    },
+    "d4f52123-3a91-43ff-89fd-baf8e75a8b45": {
+      "text": "The Centre's report says rapid or uneven moisture change can produce checks, splits, distortion and warp, but the specific frequency and thresholds for Udayagiri woods remain unmeasured.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "General drying science confirms that rapid or uneven moisture change can produce checks, splits, distortion and warp, but the specific frequency and thresholds for Udayagiri woods remain unmeasured",
+          "locator": "§9.5"
+        }
+      ]
+    },
+    "c992fcb1-34cc-4e1e-942b-edcbca1a8e33": {
+      "text": "The Centre's report says the baria, ulli and barsha act by concentrating hand or impact force at a cutting edge, their performance depending on edge sharpness, bevel geometry, handle fit, wood moisture, grain direction and support, but that the exact edge geometry of Udayagiri's tools has not yet been measured and should not be inferred from generic chisels.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Ulli or barsha and related tools assist in developing the rough form. These tools act by concentrating hand or impact force at a cutting edge.",
+          "locator": "§6.4"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "However, the exact edge geometry of Udayagiri tools has not yet been measured and should not be inferred from generic chisels.",
+          "locator": "§6.4"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Their performance depends on edge sharpness, bevel geometry, handle fit, wood moisture, grain direction and support.",
+          "locator": "§6.4"
+        }
+      ]
+    },
+    "94bcdc57-3fdb-4850-94ed-865cf808cff3": {
+      "text": "The Centre's report suggests that changes in the sound of carving, filing and tapping may indicate harder grain, a loose handle, a thin section or different moisture, hypotheses until artisans identify sound as a cue.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Repeated carving, filing and tapping produce rhythm and sound. Changes in sound may indicate contact with harder grain, a loose handle, a thin section or a different moisture condition.",
+          "locator": "§8.7, paragraph 1"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "These possibilities remain hypotheses until artisans identify sound as a cue.",
+          "locator": "§8.7, paragraph 1"
+        }
+      ]
+    },
+    "84b5fa1c-40f4-4381-8dc6-d1d51bd1a426": {
+      "text": "The Centre's report traces a broken pierced bridge to spacing, pressure or weak grain during drilling or filing, to be met by repair, a modified design or rejection, and a rough opening to torn fibres or incomplete cleaning, met with a fine file and sanding; it gives both responses as still to be documented.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Broken pierced bridge | Drilling or filing | Spacing, pressure or weak grain | Repair, modify design or reject",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Rough opening | Drilling or filing | Torn fibres or incomplete cleaning | Fine file and sand",
+          "locator": "§5.20, table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure | Likely stage | Possible cause | Corrective response to document",
+          "locator": "§5.20, table"
+        }
+      ]
+    },
+    "d2ecfd1e-d169-4996-af51-dc68a94a5f17": {
+      "text": "The Centre's report warns that in piercing, fibres left unsupported may tear on the exit side, and closely spaced holes and thin blanks increase the risk of splitting, and says bit diameter, speed setting, workpiece support, drilling direction and failure frequency should be documented before any specification or redesign.",
+      "field": "CHEMISTRY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Exit-side tearing may occur when fibres are unsupported. Closely spaced holes and thin blanks increase the risk of splitting.",
+          "locator": "§6.7"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Bit diameter, speed setting, workpiece support, drilling direction and failure frequency should be documented before any specification or redesign is finalised.",
+          "locator": "§6.7"
+        }
+      ]
+    },
     "7463bc73-c9b1-45be-b82e-2f377a6bc1b9": {
       "text": "The finer the abrasive grain, that is the higher the grit number, the shallower the grooves sanding leaves on wood and the lower the roughness of the sanded surface.",
       "field": "CHEMISTRY",
@@ -3328,6 +5786,28 @@
           "sourceId": "bbc3c6c4-de08-5b47-bc4a-fcdcefe420bb",
           "quote": "Just like how we peel this, it will come out clean.",
           "locator": "Part 7"
+        }
+      ]
+    },
+    "a144211d-c3bc-4bf5-9ec5-e7c1648ccbeb": {
+      "text": "As possible mechanisms of preparation failures, the Centre's report links persistent softness to excess moisture or a species-specific response, and excessive hardness during work to wood dried beyond its useful working condition.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Persistent softness | Excess moisture or species-specific response",
+          "locator": "§9.5, table of drying failures, row 'Persistent softness'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Excessive hardness during work | Material dried beyond useful working condition",
+          "locator": "§9.5, table of drying failures, row 'Excessive hardness during work'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Failure symptom | Possible mechanism",
+          "locator": "§9.5, table of drying failures, header"
         }
       ]
     },
@@ -3956,6 +6436,92 @@
         }
       ]
     },
+    "1cbb399a-d21d-47ff-9c5c-e89bfdd2192a": {
+      "text": "The Centre's report makes botanical identification its first laboratory priority, proposing for each wood its local name with Telugu spelling and pronunciation, a visual record of bark, log, end grain and side grain, its wood anatomy and a check against an authenticated collection, with nardi, nardeki, nadi and devadari reconciled.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Name reconciliation | Compare nardi, nardeki, nadi, devadari and other variants",
+          "locator": "§13.7, identification table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Visual record | Bark, log, end grain, side grain and product",
+          "locator": "§13.7, identification table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Botanical identification is the first laboratory priority because all later interpretation of moisture, strength, food contact, durability and sustainability depends on verified species.",
+          "locator": "§13.7, Botanical and Wood-Anatomical Identification"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Botanical verification | Consult authenticated collection, botanist or forestry expert",
+          "locator": "§13.7, identification table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Wood anatomy | Examine macro- and microscopic features",
+          "locator": "§13.7, identification table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Field naming | Record local name, Telugu spelling and pronunciation",
+          "locator": "§13.7, identification table"
+        }
+      ]
+    },
+    "58e9e445-fec4-4cee-a554-2ba3a0364953": {
+      "text": "The Centre's report proposes a coconut-oil study comparing untreated wood, oil as the artisans apply it, a controlled quantity and re-oiling, and testing any alternative finish only after material identity and artisan approval.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Alternative finish, if proposed | Test only after material identity and artisan approval",
+          "locator": "§13.15, finish-comparison table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Controlled oil quantity | Defined application level",
+          "locator": "§13.15, finish-comparison table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Artisan-applied coconut oil | Actual practice recorded exactly",
+          "locator": "§13.15, finish-comparison table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Re-oiling | Effect of validated maintenance interval",
+          "locator": "§13.15, finish-comparison table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Untreated wood | Baseline surface and water response",
+          "locator": "§13.15, finish-comparison table"
+        }
+      ]
+    },
+    "18c7b527-4c2e-44fb-a690-4e66152e6a8b": {
+      "text": "The Centre's report proposes measuring density and hardness once the woods are identified and conditioned, to test the carvers' own classes of wood as soft, hard, strong, durable, premium or easy to carve, with an edge-retention trial for sharpening frequency.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Edge retention trial | Compare tool wear on woods | Sharpening frequency",
+          "locator": "§13.10, test table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Density and hardness should be measured after species identification and conditioning. The aim is to test local classifications such as soft, hard, strong, durable, premium or easy to carve.",
+          "locator": "§13.10, Density, Hardness and Cutting Resistance"
+        }
+      ]
+    },
     "05ca44c5-4087-4e13-9724-a74263d22586": {
       "text": "The Centre's report reasons that long Udayagiri handles are likely to be stronger when the grain follows the length of the piece, and that fork prongs, narrow borders and the bridges between pierced openings are vulnerable because so little wood is left in them.",
       "field": "MATERIALS",
@@ -3965,6 +6531,35 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "Long handles are likely to be stronger when grain follows the length of the object. Fork prongs, narrow borders and bridges between pierced openings are vulnerable because their remaining cross-sections are small.",
           "locator": "section 3.5, Grain and Directional Behaviour"
+        }
+      ]
+    },
+    "05082276-6c99-459a-9f79-67843ae0435d": {
+      "text": "The Centre's report records that the form of the coconut oil used on the cutlery, refined, unrefined or virgin, has not been recorded, and that the quantity, method, absorption time and maintenance interval are also unknown.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Its actual form—refined, unrefined or virgin—has not been recorded. The quantity, method, absorption time and maintenance interval are also unknown.",
+          "locator": "§10.7, Coconut Oil as a Surface Treatment"
+        }
+      ]
+    },
+    "8e9642e7-5001-42b1-b0b6-934e06832633": {
+      "text": "The Centre's report records that the pigments, binders, solvents, varnishes or commercial formulations used to colour or polish Udayagiri's toys and decorative pieces are not identified, and so advises making no non-toxic claim for the toys.",
+      "field": "MATERIALS",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Non-toxic toy | Coatings not identified or tested | Do not make safety claim",
+          "locator": "§14.15, public-claim restrictions table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The exact pigments, binders, solvents, varnishes or commercial formulations are not identified.",
+          "locator": "§10.9, Colour and Polish on Toys and Decorative Products"
         }
       ]
     },
@@ -4977,6 +7572,111 @@
         }
       ]
     },
+    "e9b81c74-3c52-4995-9c0c-574afa2fa294": {
+      "text": "The Centre's report calls Udayagiri pieces only conditionally biodegradable, depending on finish and disposal, and says a natural unfinished utensil, an oil-treated piece and a painted toy should not be given the same disposal guidance.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Biodegradable | Conditionally true; depends on finish and disposal",
+          "locator": "§11.16, claim-status table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A natural unfinished utensil, an oil-treated product and a painted toy should not be assigned the same disposal guidance.",
+          "locator": "§11.13, End-of-Life"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Open burning of painted or chemically coated waste should be avoided.",
+          "locator": "§11.13, End-of-Life"
+        }
+      ]
+    },
+    "1bd9600e-64c6-4148-aa8d-12cbd0de9d8a": {
+      "text": "The Centre's report calls Udayagiri production subtractive, with sawing, carving, drilling, filing and sanding all removing wood, so that its sustainability depends partly on the share of a log that becomes durable products; it says the waste should be measured rather than described as zero waste.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "These should be measured rather than described generally as zero waste.",
+          "locator": "§11.6, Material Efficiency and Yield"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Udayagiri production is subtractive: sawing, carving, drilling, filing and sanding remove material. Sustainability therefore depends partly on the percentage of a log that becomes durable products and on how offcuts and residues are used.",
+          "locator": "§11.6, Material Efficiency and Yield"
+        }
+      ]
+    },
+    "53cd3b4e-2af5-4926-81c3-08bc43ede7bd": {
+      "text": "The Centre's report holds that Udayagiri cutlery's environmental value cannot be shown by saying only that it is made of wood or by hand, since it depends on where the wood comes from, legal harvest and transport, the species' availability, material efficiency, energy and water, product life and livelihoods.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sustainability depends on where the wood comes from, whether harvesting and transport are legal, whether the species remain available, how efficiently the material is used, how much energy and water are consumed, how long products remain in use, and whether the craft sustains dignified livelihoods.",
+          "locator": "§11.1, Sustainability as a Whole-System Question"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The environmental value of Udayagiri Wooden Cutlery cannot be established by stating only that the products are made from wood or by hand.",
+          "locator": "§11.1, Sustainability as a Whole-System Question"
+        }
+      ]
+    },
+    "1757acc6-2882-4b38-abc2-95156be9a269": {
+      "text": "The Centre's report judges the claim that hand production has low environmental impact incomplete without energy, transport and material-yield data, and says hand work should not be called energy-free, since timber transport, machines, lighting, tool-making, sharpening and distribution use energy.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand work may reduce electricity use at some stages, but it should not be described as energy-free. Timber transport, machine operation, lighting, tool manufacture, sharpening and product distribution also require energy.",
+          "locator": "§11.9, Energy Use"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Hand production has low environmental impact | Substantial hand work is documented | Incomplete without energy, transport and material-yield data",
+          "locator": "§11.2, evidence-status table"
+        }
+      ]
+    },
+    "9c71f457-1242-463b-a1a4-781393f2237b": {
+      "text": "The Centre's report maps possible routes for the craft's residues, each needing verification: large offcuts into smaller spoons, toys, handles or samples; small sound pieces into motif trials, teaching or repair parts; shavings into fuel, compost or packing; sawdust into fuel, composites or disposal.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Shavings | Fuel, composting, packing or other use",
+          "locator": "§11.6, material-stream table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Sawdust | Collection, fuel, composite use or disposal",
+          "locator": "§11.6, material-stream table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Large offcuts | Smaller spoons, toys, handles or samples",
+          "locator": "§11.6, material-stream table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Material-flow and circularity pathway. Each reuse route requires verification.",
+          "locator": "§11.6, Figure 3 caption"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Small sound pieces | Motif trials, teaching or repair components",
+          "locator": "§11.6, material-stream table"
+        }
+      ]
+    },
     "58a9cec6-2caa-46aa-9158-0caec3432f19": {
       "text": "The Centre's report on Udayagiri cutlery says traceability should connect each batch of timber to a supplier, location, date, species or local name, quantity and legal document.",
       "field": "GEOGRAPHY",
@@ -4986,6 +7686,67 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "Traceability should connect each batch of timber to a supplier, location, date, species or local name, quantity and legal document.",
           "locator": "section 11.4, Source Traceability"
+        }
+      ]
+    },
+    "ffcb1278-e6b7-4f76-b39c-aca3cc3e6006": {
+      "text": "The Centre's report proposes measuring the craft's annual wood input by batch and wood, its yield as input mass or volume against product output, the destination of offcuts, shavings, dust and rejects, machine power and operating time, and packaging and transport.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Waste | Offcuts, shavings, dust, rejects and destination",
+          "locator": "§13.16, sustainability-indicator table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Packaging and transport | Material, weight, distance and mode",
+          "locator": "§13.16, sustainability-indicator table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Material demand | Annual input by batch and wood",
+          "locator": "§13.16, sustainability-indicator table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Energy | Machine power and operating time",
+          "locator": "§13.16, sustainability-indicator table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Yield | Input mass or volume versus product output",
+          "locator": "§13.16, sustainability-indicator table"
+        }
+      ]
+    },
+    "f9046adf-ad75-48f8-be4e-4968c4a27dd4": {
+      "text": "The Centre's report proposes that the craft's environmental assessment include tool life, replaceable parts, repairability, local sharpening and spare parts, warning that a low-cost machine that cannot be repaired locally may create waste and disrupt production.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The environmental assessment should include tool life, replaceable components, repairability, local sharpening and availability of spare parts. A low-cost machine that cannot be repaired locally may create waste and production disruption.",
+          "locator": "§11.10, Tools, Maintenance and Resource Efficiency"
+        }
+      ]
+    },
+    "38c8df43-43e5-44f6-b7ea-5fc8e41c0b43": {
+      "text": "The Centre's report records that its sources do not give the soaking's container volume, number of blanks, discharge route or change in water quality, and proposes measuring the litres per soaking batch and their discharge.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The current sources do not record container volume, number of blanks, replacement frequency, discharge route or water-quality change.",
+          "locator": "§11.8, Water Use"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Water | Litres per soaking batch and discharge",
+          "locator": "§13.16, sustainability-indicator table"
         }
       ]
     },
@@ -5015,6 +7776,35 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "The local names nardi, devadari, bikki chakka, kaldi chakka, palabarki and related variants remain botanically unverified.",
           "locator": "section 11.3, Botanical Identification as a Sustainability Requirement"
+        }
+      ]
+    },
+    "a86ff01d-1e39-49e3-99e8-d9956ae484a7": {
+      "text": "The Centre's report says the service life of Udayagiri products has not yet been measured, and that artisan estimates and customer impressions should be recorded as testimony, not as verified service life.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A durable wooden product may remain in use longer and reduce replacement demand, but longevity has not yet been measured for Udayagiri products. Artisan estimates and customer impressions should be recorded as testimony, not converted into verified service life.",
+          "locator": "§11.11, Product Durability"
+        }
+      ]
+    },
+    "b971a5a3-5e0b-48c7-86b4-dc6c24ab8833": {
+      "text": "The Centre's report warns that not every residue of the craft suits compost, animal contact, fuel or food use, because species, finishes, adhesives, oils and dust matter, and that a rejected food piece should be downgraded to non-food use only if safe and suitable.",
+      "field": "GEOGRAPHY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Rejected food products | Downgrade to non-food use only if safe and suitable",
+          "locator": "§11.6, material-stream table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Not every wood residue is automatically suitable for compost, animal contact, fuel or food-related use. Species identity, finishes, adhesives, oils and dust exposure must be considered.",
+          "locator": "§11.7, Waste Hierarchy"
         }
       ]
     },
@@ -6362,6 +9152,45 @@
         }
       ]
     },
+    "97655009-7a37-400a-9d4c-7ef6a505bbd0": {
+      "text": "The Centre's report says FSSAI's packaging regulations give only a general food-grade principle that does not constitute approval of Udayagiri products, and that the regulatory pathway for reusable handcrafted wooden utensils should be clarified with FSSAI, BIS or an accredited laboratory once species, finish and use claims are defined.",
+      "field": "HISTORY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The applicable regulatory pathway for reusable handcrafted wooden utensils should be clarified with FSSAI, BIS or an accredited laboratory after the actual wood species, finish and use claims are defined.",
+          "locator": "§10.6, Indian Regulatory Context"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "This provides a relevant general principle but does not constitute approval of Udayagiri products.",
+          "locator": "§10.6, Indian Regulatory Context"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "should be of food-grade quality and suitable for the intended conditions of use",
+          "locator": "§10.6, Indian Regulatory Context"
+        }
+      ]
+    },
+    "4d5109c5-419f-4b85-aba0-75af01c96bd3": {
+      "text": "The Centre's report says the GI protects Udayagiri Wooden Cutlery's geographical identity but does not certify its environmental sustainability, though it could support traceability, collective standards, authorised-user recognition and value retention if tied to a documented material and production protocol.",
+      "field": "HISTORY",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "It can nevertheless support traceability, collective standards, authorised-user recognition and value retention if linked to a documented material and production protocol.",
+          "locator": "§11.15, GI, Identity and Sustainability"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The GI registration protects the geographical identity of Udayagiri Wooden Cutlery, but GI status does not automatically certify environmental sustainability.",
+          "locator": "§11.15, GI, Identity and Sustainability"
+        }
+      ]
+    },
     "453c7fef-16a6-4782-a954-f417e8e40b7c": {
       "text": "The Centre's toolkit report proposes for Udayagiri a spoon-carving hook knife set, a mini rotary die grinder, a safety kit, an electric jigsaw, a measuring tape, sanding paper, a polymer mallet and a G-clamp, estimated at ₹12,200 in all.",
       "field": "HISTORY",
@@ -7607,6 +10436,23 @@
         }
       ]
     },
+    "12690ece-5738-4c97-88fe-31db74a58be4": {
+      "text": "In the Centre's proposed grading, a downgraded product is usable but below the highest grade, by a cluster or producer-group rule, and a rejected product is unsafe, structurally weak, unusable or identity-destroying.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Downgraded product | Usable object below highest finish or design grade | Cluster or producer-group rule",
+          "locator": "§9.10, table of variation and defect, row 'Downgraded product'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Rejected product | Unsafe, structurally weak, unusable or identity-destroying defect | Artisan or authorised quality group",
+          "locator": "§9.10, table of variation and defect, row 'Rejected product'"
+        }
+      ]
+    },
     "aa3b14cb-6dc2-4cc7-8296-a24c1e4f7cd9": {
       "text": "Lepakshi Handicrafts' catalogue also named Udayagiri pieces the Sadha Nakshi, Sadha Bingi Dandi, Alta Palta, Isthar Spoon and Kali Spoon.",
       "field": "DESIGN",
@@ -7743,6 +10589,91 @@
           "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
           "quote": "The IIT interviews additionally record kitchen utensils, bowls, glasses, spoons, combs, toys and decorative products as part of the current repertoire (IIT Data).",
           "locator": "section 2.1"
+        }
+      ]
+    },
+    "16140b7d-246a-4d47-822f-a3f342d62ccf": {
+      "text": "The Centre's report finds that its documentation separates piercing from nakshi cutting but does not fully record how the design is transferred to the wood: the marking material, template use, symmetry checks and scaling method remain evidence gaps, though the marked design controls the spacing of openings and the wood left between holes.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The marking material, template use, symmetry checks and scaling method remain evidence gaps.",
+          "locator": "§5.8"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "IIT documentation establishes piercing and nakshi cutting as separate stages, but does not fully document design transfer (IIT Data).",
+          "locator": "§5.8"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The marked design controls opening spacing and the amount of wood remaining between holes.",
+          "locator": "§5.8"
+        }
+      ]
+    },
+    "0d122973-cc8d-4733-af96-2c063d97eca4": {
+      "text": "The Centre's report says a repair should not erase the artisan's design or falsely imitate another hand, and that the defect, cause hypothesis, method and final grade should be recorded.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Preserve authorship | Repair should not erase the artisan’s design or falsely imitate another hand",
+          "locator": "§9.12, table of repair principles, row 'Preserve authorship'"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Document the decision | Record defect, cause hypothesis, method and final grade",
+          "locator": "§9.12, table of repair principles, row 'Document the decision'"
+        }
+      ]
+    },
+    "60e039b8-70c4-4fe8-815e-e62e9fa8752d": {
+      "text": "The Centre's report says a small asymmetry may be acceptable, while a weak pierced bridge, a splintered edge or loss of motif clarity may be rejected.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "A small asymmetry may be acceptable, while a weak pierced bridge, splintered edge or loss of motif clarity may be rejected.",
+          "locator": "§8.10"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "The distinction between handmade variation and technical failure is itself a form of knowledge.",
+          "locator": "§8.10"
+        }
+      ]
+    },
+    "1fcf614b-0494-4f37-8fa3-a9028d2150d6": {
+      "text": "The Centre's report says quality should not be reduced to mechanical uniformity: for Udayagiri products it includes function, structural survival, tactile finish, visual clarity, handmade character, material appropriateness and the recognised craft language.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Quality should not be reduced to mechanical uniformity. For Udayagiri products, it includes functional performance, structural survival, tactile finish, visual clarity, handmade character, material appropriateness and continuity with the recognised craft language.",
+          "locator": "§9.2"
+        }
+      ]
+    },
+    "c84654c2-23ea-4a6a-83ee-661ecc9bc8c3": {
+      "text": "The Centre's report says templates may help the carvers with repeat sizing, costing, training and orders but can turn a flexible handmade form into a fixed industrial outline, and proposes blank-size guides given as ranges, not one compulsory size.",
+      "field": "DESIGN",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Blank-size guide | Reduces avoidable waste | Provide ranges, not one compulsory size",
+          "locator": "§12.12, template table"
+        },
+        {
+          "sourceId": "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4",
+          "quote": "Templates may support repeat sizing, costing, training or customer orders. However, a template can also turn a flexible handmade form into a fixed industrial outline.",
+          "locator": "§12.12, Templates and Standardisation"
         }
       ]
     },
@@ -36890,6 +39821,18 @@
     }
   },
   "sources": {
+    "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4": {
+      "title": "Science Behind the Craft: Udayagiri Wooden Cutlery",
+      "authors": [
+        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+      ],
+      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
+      "year": 2026,
+      "url": "https://drive.google.com/file/d/1sy2-zVqDFB_niMr1tNOPCA7xI6ZFUYpT/view",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
     "cc9c9861-5624-5d80-99c5-08810e7377f6": {
       "title": "Bose, A. K., Kadam, D. D. and Anusha, C. P. (2019) An epidemiological study to evaluate morbidity patterns among wood workers belonging to unorganized sector. International Journal of Community Medicine and Public Health 6(5): 2246-2251",
       "authors": [
@@ -36913,69 +39856,6 @@
       "url": "https://www.ovid.com/jnls/ijnc/fulltext/10.4103/jncd.jncd_42_25~prevalence-and-determinants-of-chronic-obstructive-pulmonary",
       "kind": "PAPER",
       "reliability": "A",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "12e903c3-e4d9-5b43-9580-fde8826ade08": {
-      "title": "Type of the Paper (Article",
-      "authors": [
-        "Original Article"
-      ],
-      "publisher": null,
-      "year": 2025,
-      "url": "https://www.nepjol.info/index.php/IJOSH/article/download/66573/58095",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "fb5241cb-a9ed-595f-bc65-998e7ff47de0": {
-      "title": "Report of the First Craft Toolkit Workshop (Srishti O Anusandhan): Wood Carving Traditions of India, 25 March to 2 April 2026",
-      "authors": [
-        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
-      ],
-      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
-      "year": 2026,
-      "url": "https://drive.google.com/file/d/1RGmn9QGENe2Y2XnsITQGOzBcRTV4hYZB/view",
-      "kind": "OTHER",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "d0421c0c-1bc9-5b9f-ab08-41cd0ec72b47": {
-      "title": "Interview transcript: Udayagiri wooden cutlery, materials and process, First Craft Toolkit Workshop, IIT Kharagpur, 2026",
-      "authors": [
-        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
-      ],
-      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
-      "year": 2026,
-      "url": "https://drive.google.com/file/d/1Vq7KskHfEoTKWuo1TRrp4yWTG87Q3SlO/view",
-      "kind": "OTHER",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "635eb9b8-11f5-53ac-a7de-b569ec2d97ba": {
-      "title": "Wood Cutting Board Finishes and Their Effect on Bacterial Growth",
-      "authors": [
-        "Sarath Mercedes Vega Gutierrez",
-        "Patricia T. Vega Gutierrez",
-        "Joy G. Waite-Cusic",
-        "Seri C. Robinson"
-      ],
-      "publisher": "Coatings 13(4): 752, MDPI",
-      "year": 2023,
-      "url": "https://doi.org/10.3390/coatings13040752",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "1341f668-d5d8-522f-b0d0-41eece042adf": {
-      "title": "Interview transcript: Andhra Pradesh (Udayagiri) artisan on challenges and innovation, First Craft Toolkit Workshop, IIT Kharagpur, 2026",
-      "authors": [
-        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
-      ],
-      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
-      "year": 2026,
-      "url": "https://drive.google.com/file/d/1kVYpAZVKxMn5nzVj137APiBK7VK0TTw0/view",
-      "kind": "OTHER",
-      "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "16eadbb0-b61f-53b8-8e5a-be5fe5366a20": {
@@ -37090,6 +39970,18 @@
       "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
+    "d0421c0c-1bc9-5b9f-ab08-41cd0ec72b47": {
+      "title": "Interview transcript: Udayagiri wooden cutlery, materials and process, First Craft Toolkit Workshop, IIT Kharagpur, 2026",
+      "authors": [
+        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+      ],
+      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
+      "year": 2026,
+      "url": "https://drive.google.com/file/d/1Vq7KskHfEoTKWuo1TRrp4yWTG87Q3SlO/view",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
     "e3e9741a-e463-5fee-90b5-cca86bcc3bb8": {
       "title": "Craft Name: Udayagiri Cutlery",
       "authors": [],
@@ -37097,50 +39989,6 @@
       "year": 2025,
       "url": "https://www.aiacaonline.org/craftkatha-pop-up/udayagiri-cutlery/",
       "kind": "WEB_PAGE",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "b059a769-c559-5925-b473-72920c2c397c": {
-      "title": "Udayagiri Wooden Cutlery in Andhra Pradesh | Incredible India",
-      "authors": [],
-      "publisher": "Incredible India",
-      "year": 2015,
-      "url": "https://www.incredibleindia.gov.in/en/andhra-pradesh/udayagiri-wooden-cutlery",
-      "kind": "WEB_PAGE",
-      "reliability": "B",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "6054749c-686c-5e7d-84cc-6d443407b30e": {
-      "title": "Geographical Indications Journal No. 93: Udayagiri Wooden Cutlery, G.I. Application Number 522",
-      "authors": [],
-      "publisher": "Geographical Indications Registry, Government of India",
-      "year": 2016,
-      "url": "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs/pdf/Journal_93.pdf",
-      "kind": "GI_JOURNAL",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "40f69626-cfa6-5f54-8566-3d0f2449f628": {
-      "title": "Toolkit Recommendation: 1st Handicraft Workshop",
-      "authors": [
-        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
-      ],
-      "publisher": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur; Office of the Development Commissioner (Handicrafts)",
-      "year": 2026,
-      "url": "https://drive.google.com/file/d/1tMRqFmXf-GBvKhhLkVjF9FLjkoLkdd3T/view",
-      "kind": "GOVERNMENT_REPORT",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "a81ff698-ae5e-5a44-a9f2-dfaf2a689f30": {
-      "title": "A Telugu-English Dictionary",
-      "authors": [
-        "Charles Philip Brown"
-      ],
-      "publisher": "Promoting Christian Knowledge, Madras",
-      "year": 1903,
-      "url": "https://dsal.uchicago.edu/dictionaries/brown",
-      "kind": "BOOK",
       "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
@@ -37180,50 +40028,6 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
-    "bc805f41-bdb9-5ff5-906a-52f0f2259592": {
-      "title": "Hygroscopic property of Neem (Azadirachta indica A. Juss): an experimental determination of the shrinkage characteristics",
-      "authors": [],
-      "publisher": null,
-      "year": 2007,
-      "url": "https://cosmos.gnest.org/sites/default/files/Journal%20Papers/152-158_404_AKPAN_9-2.pdf",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "bdf0a795-e802-5574-82ba-93c4f2a13b22": {
-      "title": "Mechanical Properties of Wood",
-      "authors": [
-        "Senalik"
-      ],
-      "publisher": null,
-      "year": 2021,
-      "url": "https://web.archive.org/web/20260404104216id_/https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "670d77f6-7331-5990-9d26-ecacbd2c49fb": {
-      "title": "Machinability of Kempili (Lithocarpus Ewyckii (Koth.) Rehd.) and Ubar (Syzygium Sp.) Wood from Borneo Forest",
-      "authors": [],
-      "publisher": null,
-      "year": 2024,
-      "url": "https://hrcak.srce.hr/file/464127",
-      "kind": "PAPER",
-      "reliability": "A",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
-    "696ac8b1-8b38-52f5-a1c5-1dd44949d3f4": {
-      "title": "Science Behind the Craft: Udayagiri Wooden Cutlery",
-      "authors": [
-        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
-      ],
-      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
-      "year": 2026,
-      "url": "https://drive.google.com/file/d/1sy2-zVqDFB_niMr1tNOPCA7xI6ZFUYpT/view",
-      "kind": "OTHER",
-      "reliability": "C",
-      "page": "Udayagiri-Wooden-Cutlery"
-    },
     "1b97206f-5c37-5cff-9a3d-1c881215cb39": {
       "title": "Wooden Cutlery, Udayagiri",
       "authors": [],
@@ -37259,16 +40063,14 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
-    "edc2f797-d989-5a71-bb51-b67b17103a61": {
-      "title": "Gupta and Muthana 1953, The essential oil from the wood of Erythroxylon monogynum Roxb., Part I, Journal of the Indian Institute of Science",
-      "authors": [
-        "Received March"
-      ],
-      "publisher": null,
-      "year": 2013,
-      "url": "https://journal.iisc.ac.in/index.php/iisc/article/download/2789/2836",
-      "kind": "OTHER",
-      "reliability": "B",
+    "6054749c-686c-5e7d-84cc-6d443407b30e": {
+      "title": "Geographical Indications Journal No. 93: Udayagiri Wooden Cutlery, G.I. Application Number 522",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, Government of India",
+      "year": 2016,
+      "url": "https://search.ipindia.gov.in/IPOJournal/Journal/ViewJournal?FileName=ipo-docs%5CIPIndia_Docs/pdf/Journal_93.pdf",
+      "kind": "GI_JOURNAL",
+      "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "d4848966-c62a-5917-8588-27ba26ae9636": {
@@ -37332,16 +40134,16 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
-    "ce0bdf25-61da-529a-adc4-2d43ae51e1b7": {
-      "title": "India State of Forest Report 2023, Volume 2 (State and UT chapters): Andhra Pradesh",
+    "edc2f797-d989-5a71-bb51-b67b17103a61": {
+      "title": "Gupta and Muthana 1953, The essential oil from the wood of Erythroxylon monogynum Roxb., Part I, Journal of the Indian Institute of Science",
       "authors": [
-        "Forest Survey of India"
+        "Received March"
       ],
-      "publisher": "Forest Survey of India, Ministry of Environment, Forest and Climate Change, Dehradun",
-      "year": 2024,
-      "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
-      "kind": "GOVERNMENT_REPORT",
-      "reliability": "C",
+      "publisher": null,
+      "year": 2013,
+      "url": "https://journal.iisc.ac.in/index.php/iisc/article/download/2789/2836",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "00fed166-5d46-52f8-b962-ca3373428787": {
@@ -37434,6 +40236,18 @@
       "year": 1905,
       "url": "https://archive.org/details/india.history.resource.93083",
       "kind": "BOOK",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "40f69626-cfa6-5f54-8566-3d0f2449f628": {
+      "title": "Toolkit Recommendation: 1st Handicraft Workshop",
+      "authors": [
+        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+      ],
+      "publisher": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur; Office of the Development Commissioner (Handicrafts)",
+      "year": 2026,
+      "url": "https://drive.google.com/file/d/1tMRqFmXf-GBvKhhLkVjF9FLjkoLkdd3T/view",
+      "kind": "GOVERNMENT_REPORT",
       "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
@@ -37574,6 +40388,16 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
+    "670d77f6-7331-5990-9d26-ecacbd2c49fb": {
+      "title": "Machinability of Kempili (Lithocarpus Ewyckii (Koth.) Rehd.) and Ubar (Syzygium Sp.) Wood from Borneo Forest",
+      "authors": [],
+      "publisher": null,
+      "year": 2024,
+      "url": "https://hrcak.srce.hr/file/464127",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
     "4065ee5c-7f43-5f17-aa48-a9e846baef37": {
       "title": "Stage set for GI tag for Udayagiri cutlery",
       "authors": [
@@ -37645,6 +40469,16 @@
       "url": "https://dn720209.ca.archive.org/0/items/silvicultureofin02trouuoft/silvicultureofin02trouuoft_djvu.txt",
       "kind": "PAPER",
       "reliability": "A",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "b059a769-c559-5925-b473-72920c2c397c": {
+      "title": "Udayagiri Wooden Cutlery in Andhra Pradesh | Incredible India",
+      "authors": [],
+      "publisher": "Incredible India",
+      "year": 2015,
+      "url": "https://www.incredibleindia.gov.in/en/andhra-pradesh/udayagiri-wooden-cutlery",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "d1a73824-141f-5421-9bdc-606a1bb09d0f": {
@@ -37742,6 +40576,45 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
+    "ce0bdf25-61da-529a-adc4-2d43ae51e1b7": {
+      "title": "India State of Forest Report 2023, Volume 2 (State and UT chapters): Andhra Pradesh",
+      "authors": [
+        "Forest Survey of India"
+      ],
+      "publisher": "Forest Survey of India, Ministry of Environment, Forest and Climate Change, Dehradun",
+      "year": 2024,
+      "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "12e903c3-e4d9-5b43-9580-fde8826ade08": {
+      "title": "Type of the Paper (Article",
+      "authors": [
+        "Original Article"
+      ],
+      "publisher": null,
+      "year": 2025,
+      "url": "https://www.nepjol.info/index.php/IJOSH/article/download/66573/58095",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "635eb9b8-11f5-53ac-a7de-b569ec2d97ba": {
+      "title": "Wood Cutting Board Finishes and Their Effect on Bacterial Growth",
+      "authors": [
+        "Sarath Mercedes Vega Gutierrez",
+        "Patricia T. Vega Gutierrez",
+        "Joy G. Waite-Cusic",
+        "Seri C. Robinson"
+      ],
+      "publisher": "Coatings 13(4): 752, MDPI",
+      "year": 2023,
+      "url": "https://doi.org/10.3390/coatings13040752",
+      "kind": "PAPER",
+      "reliability": "A",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
     "2f8f705f-0221-5fcf-a0d0-79abbb41abc1": {
       "title": "Form O-3, Notice of expiration of last registration, Registered Geographical Indication No. 522, Udayagiri Wooden Cutlery (No. GIR/Renewal/2024-25/805)",
       "authors": [
@@ -37778,6 +40651,30 @@
       "url": "https://jidmis.org/index.php/jidmis/article/view/4026",
       "kind": "PAPER",
       "reliability": "A",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "1341f668-d5d8-522f-b0d0-41eece042adf": {
+      "title": "Interview transcript: Andhra Pradesh (Udayagiri) artisan on challenges and innovation, First Craft Toolkit Workshop, IIT Kharagpur, 2026",
+      "authors": [
+        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+      ],
+      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
+      "year": 2026,
+      "url": "https://drive.google.com/file/d/1kVYpAZVKxMn5nzVj137APiBK7VK0TTw0/view",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "fb5241cb-a9ed-595f-bc65-998e7ff47de0": {
+      "title": "Report of the First Craft Toolkit Workshop (Srishti O Anusandhan): Wood Carving Traditions of India, 25 March to 2 April 2026",
+      "authors": [
+        "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur"
+      ],
+      "publisher": "IIT Kharagpur, Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform",
+      "year": 2026,
+      "url": "https://drive.google.com/file/d/1RGmn9QGENe2Y2XnsITQGOzBcRTV4hYZB/view",
+      "kind": "OTHER",
+      "reliability": "C",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "ecad6062-225b-514e-a0b7-de1b1418e030": {
@@ -37987,6 +40884,18 @@
       "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
+    "a81ff698-ae5e-5a44-a9f2-dfaf2a689f30": {
+      "title": "A Telugu-English Dictionary",
+      "authors": [
+        "Charles Philip Brown"
+      ],
+      "publisher": "Promoting Christian Knowledge, Madras",
+      "year": 1903,
+      "url": "https://dsal.uchicago.edu/dictionaries/brown",
+      "kind": "BOOK",
+      "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
     "ccfbfb8a-648f-5d0c-bfc4-c000787eb2f6": {
       "title": "A Dictionary of Urdu, Classical Hindi, and English",
       "authors": [
@@ -38009,6 +40918,18 @@
       "url": "https://www.thehansindia.com/featured/sunday-hans/hungry-for-revival-the-story-of-udayagiri-wooden-cutlery-774776",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "bdf0a795-e802-5574-82ba-93c4f2a13b22": {
+      "title": "Mechanical Properties of Wood",
+      "authors": [
+        "Senalik"
+      ],
+      "publisher": null,
+      "year": 2021,
+      "url": "https://web.archive.org/web/20260404104216id_/https://www.fpl.fs.usda.gov/documnts/fplgtr/fplgtr282/chapter_05_fpl_gtr282.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "85461766-1a5e-5b88-aee9-e13828571080": {
@@ -38035,6 +40956,16 @@
       "url": "https://bsi.gov.in/uploads/userfiles/file/Rare%20Books/Indian%20Woods%20Vol.%202.pdf",
       "kind": "BOOK",
       "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "bc805f41-bdb9-5ff5-906a-52f0f2259592": {
+      "title": "Hygroscopic property of Neem (Azadirachta indica A. Juss): an experimental determination of the shrinkage characteristics",
+      "authors": [],
+      "publisher": null,
+      "year": 2007,
+      "url": "https://cosmos.gnest.org/sites/default/files/Journal%20Papers/152-158_404_AKPAN_9-2.pdf",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "6ab2832d-d748-5095-a72f-1e3fd8cde8c5": {
