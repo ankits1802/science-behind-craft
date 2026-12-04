@@ -1,0 +1,322 @@
+{
+ "title": "Existing toolkit of Udayagiri wooden cutlery, with dimensions and costs",
+ "source": {
+  "work": "Toolkit Recommendation: 1st Handicraft Workshop (Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, with the Office of the DC (Handicrafts)), 2026",
+  "cite_as": "https://drive.google.com/file/d/1tMRqFmXf-GBvKhhLkVjF9FLjkoLkdd3T/view",
+  "slides": "8 and 9 (existing toolkit), 10 (market cost comparison), 6 and 7 (comparison with the DCH standard list)",
+  "note": "Read from the table cells of 033.pptx; the lead's supplied text (033.body.txt) lacks the tables, so the making lane supplied them as passages (wave 2). Values verbatim; the deck states the data came from interviews and telephonic interactions with workshop artisans, and that recommended tools were not verified experimentally."
+ },
+ "units": {
+  "dimensions": "cm, length x breadth x height as the deck gives them",
+  "cost": "INR, approximate range paid by artisans"
+ },
+ "columns": [
+  "no",
+  "tool",
+  "local_name",
+  "function",
+  "material",
+  "dimensions_cm",
+  "artisan_cost_inr",
+  "market_price_2026",
+  "remark"
+ ],
+ "rows": [
+  {
+   "no": 1,
+   "tool": "Hand held Drilling Machine",
+   "local_name": "---",
+   "function": "General wood drilling",
+   "material": "Metal, Plastic casing",
+   "dimensions_cm": [
+    28,
+    12,
+    18
+   ],
+   "artisan_cost_inr": [
+    2200,
+    3500
+   ],
+   "market_price_2026": "₹2,945",
+   "remark": "Most of the udayagiri artisans do not have the access to a drill machine due to its higher cost"
+  },
+  {
+   "no": 2,
+   "tool": "Hand saw",
+   "local_name": "Aari",
+   "function": "Wood cutting",
+   "material": "Metal blade, Wood handle",
+   "dimensions_cm": [
+    40,
+    3,
+    10
+   ],
+   "artisan_cost_inr": [
+    300,
+    600
+   ],
+   "market_price_2026": "₹339",
+   "remark": null
+  },
+  {
+   "no": 3,
+   "tool": "Sand Paper",
+   "local_name": "---",
+   "function": "120 Grit, for smoothing",
+   "material": "Abrasive Paper",
+   "dimensions_cm": [
+    28,
+    23,
+    0.1
+   ],
+   "artisan_cost_inr": [
+    15,
+    30
+   ],
+   "market_price_2026": "NA",
+   "remark": "cost per sheet"
+  },
+  {
+   "no": 4,
+   "tool": "File",
+   "local_name": "Mukkanam Saman",
+   "function": "Strengthen handle & make edges",
+   "material": "Carbon Steel, Plastic handle",
+   "dimensions_cm": [
+    30,
+    2.5,
+    2.5
+   ],
+   "artisan_cost_inr": [
+    200,
+    400
+   ],
+   "market_price_2026": "₹353",
+   "remark": null
+  },
+  {
+   "no": 5,
+   "tool": "File",
+   "local_name": "Nai Churi Ka Saaman",
+   "function": "Mainly design work on handles",
+   "material": "Carbon Steel, Plastic handle",
+   "dimensions_cm": [
+    25,
+    2.0,
+    2.0
+   ],
+   "artisan_cost_inr": [
+    150,
+    350
+   ],
+   "market_price_2026": "₹353",
+   "remark": null
+  },
+  {
+   "no": 6,
+   "tool": "File",
+   "local_name": "Golkari",
+   "function": "Create sharpening edges",
+   "material": "Carbon Steel, Plastic handle",
+   "dimensions_cm": [
+    25,
+    2.0,
+    2.0
+   ],
+   "artisan_cost_inr": [
+    150,
+    350
+   ],
+   "market_price_2026": "₹300",
+   "remark": null
+  },
+  {
+   "no": 7,
+   "tool": "Pointed Chisel",
+   "local_name": "Churi",
+   "function": "For making designs",
+   "material": "Carbon Steel, Wooden handle",
+   "dimensions_cm": [
+    22,
+    1.8,
+    1.8
+   ],
+   "artisan_cost_inr": [
+    180,
+    350
+   ],
+   "market_price_2026": "₹659",
+   "remark": null
+  },
+  {
+   "no": 8,
+   "tool": "Thin Pointer",
+   "local_name": "Gol Kaari",
+   "function": "Enlarge holes",
+   "material": "Carbon Steel, Wooden handle",
+   "dimensions_cm": [
+    15,
+    1.2,
+    1.2
+   ],
+   "artisan_cost_inr": [
+    80,
+    150
+   ],
+   "market_price_2026": "NA",
+   "remark": null
+  },
+  {
+   "no": 9,
+   "tool": "Flat File",
+   "local_name": "Raice Saman",
+   "function": "For fine finishing",
+   "material": "Carbon Steel",
+   "dimensions_cm": [
+    28,
+    2.2,
+    0.6
+   ],
+   "artisan_cost_inr": [
+    200,
+    400
+   ],
+   "market_price_2026": "₹114",
+   "remark": "slide 10 gives the artisans' cost as ₹90 - ₹100: the deck differs from itself"
+  },
+  {
+   "no": 10,
+   "tool": "Rasp",
+   "local_name": "Bagra Saman",
+   "function": "For rough shaping",
+   "material": "Carbon Steel, Plastic handle",
+   "dimensions_cm": [
+    30,
+    2.8,
+    2.8
+   ],
+   "artisan_cost_inr": [
+    250,
+    500
+   ],
+   "market_price_2026": "₹353",
+   "remark": null
+  },
+  {
+   "no": 11,
+   "tool": "Hook Chisel",
+   "local_name": "Wanki",
+   "function": "Carving/scooping spoon bowls",
+   "material": "Carbon Steel, Wooden handle",
+   "dimensions_cm": [
+    20,
+    2.5,
+    2.5
+   ],
+   "artisan_cost_inr": [
+    300,
+    700
+   ],
+   "market_price_2026": "₹598",
+   "remark": null
+  },
+  {
+   "no": 12,
+   "tool": "Gouge Chisel",
+   "local_name": "Ulli",
+   "function": "Emptying & hollowing wood",
+   "material": "Carbon Steel, Wooden handle",
+   "dimensions_cm": [
+    22,
+    2.0,
+    2.0
+   ],
+   "artisan_cost_inr": [
+    250,
+    500
+   ],
+   "market_price_2026": "₹442",
+   "remark": null
+  },
+  {
+   "no": 13,
+   "tool": "Basula",
+   "local_name": "Barcha",
+   "function": "Initial wood shaping & roughing",
+   "material": "Wrought iron, Wooden handle",
+   "dimensions_cm": [
+    32,
+    14,
+    5.0
+   ],
+   "artisan_cost_inr": [
+    600,
+    1200
+   ],
+   "market_price_2026": "₹5,265",
+   "remark": null
+  }
+ ],
+ "totals": {
+  "artisan_cost_inr": [
+   4675,
+   8730
+  ],
+  "market_price_inr": 11721
+ },
+ "comparison_with_DCH_standard": {
+  "tools_listed_AP": 11,
+  "tools_listed_DCH": 20,
+  "common_categories": 5,
+  "AP_specific": 6,
+  "AP_specific_tools": [
+   "Nai Churi Ka Saaman (file)",
+   "Golkaari (curved/shaping file)",
+   "Churi (pointed chisel, marking)",
+   "Gol Kaari (thin pointer/awl, hole-starting/piercing)",
+   "Bagra Saman (rasp, coarse shaping)",
+   "Basula/Barcha (traditional adze/chopping tool)"
+  ]
+ },
+ "recommended_toolkit": {
+  "items": [
+   [
+    "Spoon Carving Hook Knife Set",
+    4500
+   ],
+   [
+    "Mini Rotary die grinder kit",
+    2000
+   ],
+   [
+    "Essential Artisan Safety Kit",
+    600
+   ],
+   [
+    "Laser Guided Electric Jigsaw",
+    3000
+   ],
+   [
+    "FREEMANS Steel Measuring Tape (5m x 19mm)",
+    182
+   ],
+   [
+    "Sanding Paper / Emery Paper",
+    300
+   ],
+   [
+    "Non-Marring Polymer Mallet (STANLEY)",
+    400
+   ],
+   [
+    "PAHAL Heavy Duty G-Clamp (12 Inch)",
+    1800
+   ]
+  ],
+  "estimated_total_inr": 12200,
+  "range_inr": [
+   11335,
+   13584
+  ]
+ }
+}

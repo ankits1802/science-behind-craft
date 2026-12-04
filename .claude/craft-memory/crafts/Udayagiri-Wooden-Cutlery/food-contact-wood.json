@@ -1,0 +1,18 @@
+{
+  "title": "Wood against plastic food-contact surfaces: the measured results the sources state (Fig. 38)",
+  "written": "2026-12-04, wood lane wave 2",
+  "rules": [
+    "Values as each abstract states them; none of these studies tested Udayagiri's woods or spoons, and the page must not say they did.",
+    "Ak and others give reductions, not counts over time: the time slider can show only the 12-hour point and the 3 to 10 minute absorption."
+  ],
+  "rows": [
+    {"study": "Ak, Cliver and Kaspar 1994", "doi": "10.4315/0362-028X-57.1.16", "grade": "A", "surface": "nine hardwoods against four plastics and hard rubber", "result": "clean wood absorbed the inoculum within 3-10 min; after 12 h at room temperature and high humidity, bacteria recovered from wood reduced by at least 98%, often more than 99.9%; plastic: readily recovered for minutes to hours, multiplied overnight", "fact_keys": ["uday-wood-125", "uday-wood-126"]},
+    {"study": "Ak, Cliver and Kaspar 1994b", "doi": "10.4315/0362-028X-57.1.23", "grade": "A", "result": "knife-scarred plastic difficult to clean by hand; fat-coated wood held recoverable bacteria 12 h; hot water and detergent removed them", "fact_keys": ["uday-wood-128", "uday-wood-129"]},
+    {"study": "Miller, Brown and Call 1996", "doi": "10.4315/0362-028X-59.8.854", "grade": "A", "result": "no significant difference between wooden and polyethylene boards; washing with any cleaner, even water, removed most bacteria; only white ash extract killed E. coli O157:H7 in 24 h", "fact_keys": ["uday-wood-130", "uday-wood-131"]},
+    {"study": "Boucher, Chamberlain and Adams 1998", "doi": "10.4315/0362-028x-61.1.26", "grade": "A", "result": "counterpoint: wood at least 4 mm thick with pores around 16 microns protected stressed Campylobacter jejuni from death", "fact_keys": ["uday-wood-132"]},
+    {"study": "Cliver 2006", "pubmed": "16640304", "grade": "A", "result": "juices drawn in by capillary action; bacteria in pores not killed at once but do not return; one epidemiological study: plastic boards hazardous, wooden not", "fact_keys": ["uday-wood-133", "uday-wood-134"]},
+    {"study": "Vega Gutierrez and others 2023", "doi": "10.3390/coatings13040752", "grade": "A", "result": "oil-coated wood (hardening or non-hardening) held significantly more recoverable bacteria than uncoated; no difference between oils", "fact_keys": ["uday-wood-153", "uday-wood-154"]},
+    {"study": "Bischoff, Alter and Schoenknecht 2025", "doi": "10.1016/j.jfp.2025.100576", "grade": "A", "surface": "sugar maple against HDPE", "inoculum_log10_cfu_per_cm2": 4.7, "result_log10_cfu_per_cm2": "E. coli on maple at the detection limit of 1.7 after 2 h without cleaning; HDPE higher detection rates overall", "fact_keys": ["uday-wood-135"]}
+  ],
+  "rule_in_india": {"instrument": "Food Safety and Standards (Packaging) Regulations, 2018, regulations 2(1)(b) and 3(2)", "url": "https://fssai.gov.in/docs/food-law/regulations/Compendium_Packaging_(VI).pdf", "states": "material in contact with food in preparation, storing, sale or service must be food grade; no wood-specific provision found", "fact_key": "uday-wood-136"}
+}

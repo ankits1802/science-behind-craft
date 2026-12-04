@@ -206,3 +206,121 @@ One `my_work` read after batches 3 and 6 each: it lists only the account's lates
 ## Cost
 
 About 38 minutes (17:40 to 18:18 UTC). About 65 source reads on the shared account (read_source texts plus each checked quote, one lookup), 2 supplied sources, 5 `search_sources` calls; most reading was done locally with curl first, outside the allowance. Tokens: about 260k context at the end, about 40k output (estimate).
+
+## Wave 2
+
+2026-12-04 from about 18:26 UTC (the machine's clock read 2026-12-05 local). Keys `uday-place-091` onwards and the `b` resends; batches of at most 20; no polling. Rules for this wave: climate only from `/api/map/districts/515` (no climate facts proposed); a fact the NOVELTY gate called "too general" is re-sent only when a source ties it to the craft.
+
+### Batch W2-1, sent 18:54 UTC (20; queue positions 186 to 205)
+
+| Key | Proposal | Field | Fact | Source (grade) | Outcome |
+|---|---|---|---|---|---|
+| `uday-place-026b` | `9cdc8b82` | POLICY | the Act came into force from 15.04.1967 ("Act No. 1" dropped; the date as printed) | AP Forest Act, CRDA copy | |
+| `uday-place-027b` | `91f15481` | POLICY | "timber" includes trees fallen or felled, all wood cut up or sawn (title quote added for "1967") | AP Forest Act | |
+| `uday-place-028b` | `8a0cda67` | POLICY | timber is forest produce, in a forest or not (title quote added for "1967") | AP Forest Act | |
+| `uday-place-091` | `18e6bf2c` | GEOGRAPHY | 2011: Udayagiri one of 18 mandals of the Kavali division; 46 mandals in 3 divisions | DCHB 2011 Part XII-A (supplied `f2fc5e39`; site C, page B) | |
+| `uday-place-092` | `09901b5b` | GEOGRAPHY | the mandal headquarters 96 km from Nellore, 80 km from Kavali | DCHB 2011, p. 164 | |
+| `uday-place-093` | `8030860e` | HISTORY | anciently Kondayapalem; the Census lists "Udayagiri @ Kondayapalem" | DCHB 2011, pp. 164, 202 | |
+| `uday-place-094` | `67239111` | GEOGRAPHY | the hill about 938 m above sea level (**sources differ**: Boswell `-047` 2,000 and 3,000 ft; the GI's 1,000 ft) | DCHB 2011, p. 164 | |
+| `uday-place-095` | `61685d66` | HISTORY | fort inaccessible on most sides; jungle track on the east face, path up the northern ravine | DCHB 2011, p. 165 | |
+| `uday-place-096` | `bc0951a2` | HISTORY | said to be a town eight miles across under Krishnadevaraya, later a village of ruined temples | DCHB 2011, p. 165 | |
+| `uday-place-097` | `1941e83b` | HISTORY | two mosques on the hill built by Muslim rulers | DCHB 2011, p. 165 | |
+| `uday-place-098` | `3adcb194` | GEOGRAPHY | "Tapaka", a dripping spring at about 2,000 ft on the hill, drops falling 20 ft | DCHB 2011, p. 165 | |
+| `uday-place-099` | `8ac4dad4` | HISTORY | a Vijayanagara viceregal centre; capital of Kampana-I in the 1330s | DCHB 2011, p. 4 | |
+| `uday-place-100` | `847e1e02` | HISTORY | the Udayagiri Rajya: nearly all Nellore and part of YSR; its governor "Lord of the Eastern Ocean" | DCHB 2011, pp. 4–5 | |
+| `uday-place-101` | `8eceac30` | HISTORY | 1838: the Jagir of Udayagiri sequestered (Kurnool conspiracy) | DCHB 2011, p. 13 | |
+| `uday-place-102` | `b4c78af7` | ECOLOGY | Velikonda Range region, 1,300 sq km incl. parts of Udayagiri: reserved forest, dense scrub, dry deciduous jungle | DCHB 2011, p. 24 | |
+| `uday-place-103` | `1fce38b5` | GEOLOGY | those hills: ancient crystalline Upper Pre-Cambrian rocks; Ustalfs-Tropepts soils | DCHB 2011, p. 24 | |
+| `uday-place-104` | `34eacbf3` | GEOGRAPHY | Udayagiri–Atmakur region, 2,550 sq km: plain sloping SE; Pillaperu, Baggeru; scattered reserved forests | DCHB 2011, p. 24 | |
+| `uday-place-105` | `eb6860fb` | SOCIETY | mandal 36378 people (2011), all rural; 33413 in 2001; +8.87 % | DCHB 2011, Table 1, p. 67 | |
+| `uday-place-106` | `61f8b6f3` | SOCIETY | Udayagiri @ Kondayapalem: 15870 people, 3814 households, 4268 ha (2011) | DCHB 2011, p. 202 | |
+| `uday-place-107` | `a671f25f` | ECOLOGY | land use as on 2009: 1688 of the village's 4268 ha forest; the mandal 5776 ha | DCHB 2011, p. 210 | |
+
+### Batch W2-2, sent 18:56 UTC (16; queue positions 218 to 233)
+
+| Key | Proposal | Field | Fact | Source (grade) | Outcome |
+|---|---|---|---|---|---|
+| `uday-place-108` | `0a927f43` | GEOGRAPHY | from 4 April 2022 (G.O.Ms.No.190, 2 April 2022) Udayagiri is one of the 9 mandals of the Atmakur division | AP Gazette Extraordinary No. 489, 3 April 2022, archive.org (site C; A as a gazette) | |
+| `uday-place-109` | `7a75525e` | GEOGRAPHY | the same notification brought Kandukuru division's 7 mandals in from Prakasam | AP Gazette No. 489 | |
+| `uday-place-110` | `afc057fb` | POLICY | **G44 settled:** the hill fort with ancient buildings, Udayagiri, is No. 116 on the ASI's Centrally Protected Monuments list (Amaravati Circle) | ASI list, Wayback copy of 5 Dec 2023 (B; live page refused by robots) | |
+| `uday-place-111` | `c6b658fb` | POLICY | the Krishna temple in Donka (No. 117) and the Ranganayakula temple (No. 118) also protected | ASI list (B) | |
+| `uday-place-112` | `f3095851` | ECOLOGY | ISFR 2023: VDF 22.19, MDF 474.56, OF 663.76, total 1,160.51 km2, 11.27 % of 10,299.69 km2 | ISFR 2023 Vol. 2 (supplied `d4478f17`; site C, page B) | |
+| `uday-place-113` | `026a4387` | ECOLOGY | ISFR 2023: +17.77 km2 on the 2021 raster-based assessment; scrub 671.83 km2 | ISFR 2023 Vol. 2 | |
+| `uday-place-114` | `e0d783c7` | POLICY | 15 Aug 2026: central craft wood bank at Dhavaleswaram; six cluster banks, Udayagiri among them | GKToday (C) | |
+| `uday-place-115` | `7ca63a58` | POLICY | wood-bank timber carries QR codes: origin, forest cover, species, age | GKToday (C) | |
+| `uday-place-116` | `519f0605` | POLICY | Transit Rules 1970: no forest produce moved without a Rule 5 permit; tied by the Centre's report (s. 11.4) | Transit Rules, LatestLaws copy (supplied `58a61d2b`, robots refuse; C) + report 031 | |
+| `uday-place-117` | `8e15e018` | POLICY | timber over 25 cm girth and 1 m long, unless sawn, moves only with a Government transit mark | Transit Rules rule 4 + report 031 | |
+| `uday-place-118` | `f482ed77` | ECOLOGY | report: trace each batch of timber to supplier, place, date, species or local name, quantity, legal document | report 031, s. 11.4 (own recommendation) | |
+| `uday-place-119` | `d6af3f5d` | ECOLOGY | report: without scientific identification, demand cannot be linked to inventory, status, growth, plantation, law | report 031, s. 11.3 | |
+| `uday-place-120` | `f6a56016` | ECOLOGY | **G51:** neem, one of the carvers' five woods, coppices well and suckers from the root, especially in dry places | Troup 1921 vol. 1 p. 180 (DLI copy, C; A as a book) + transcript 003 | |
+| `uday-place-121` | `e0ff1667` | HISTORY | the Vallabhacharya temple on the hill, with its koneru | DCHB 2011, p. 165 | |
+| `uday-place-122` | `6f07d4d4` | GEOLOGY | water table from under 10 m amsl on the coast to 166 m in Udayagiri mandal (G41) | District Survey Report 2018, DMG/APSAC (B) | |
+| `uday-place-123` | `edd34ebd` | GEOLOGY | a Dharwar belt 25 km wide runs from north of Udayagiri to south of Gudur | District Survey Report 2018 (B) | |
+
+### Batch W2-3, sent 19:00 UTC (7; queue positions 217 to 223)
+
+| Key | Proposal | Field | Fact | Source (grade) | Outcome |
+|---|---|---|---|---|---|
+| `uday-place-124` | `7c952e2e` | ECOLOGY | ISFR 2021: VDF 27.00, MDF 629.90, OF 812.03, total 1,468.93 sq km, 11.23 % of 13,076 | ISFR 2021 Vol. II, Table 13.1.3, p. 258 (supplied `4a26330e`; scan transcribed; site C, page B) | |
+| `uday-place-125` | `4e84f17b` | ECOLOGY | ISFR 2021: +127.27 sq km on 2019; scrub 787.18 | ISFR 2021 Vol. II | |
+| `uday-place-126` | `1ea359b3` | HISTORY | 1382: Harihara-II's son, the later Devaraya-I, his representative in Udayagiri province | DCHB 2011, p. 5 | |
+| `uday-place-127` | `6c69849c` | HISTORY | 1386: the Siddheswara temple and a holy tank built at Udayagiri | DCHB 2011, p. 5 | |
+| `uday-place-128` | `c6674c2d` | HISTORY | the Udayagiri Rajya's neighbours: Kondavidu (N), Chandragiri (S), Penukonda (W) | DCHB 2011, p. 5 | |
+| `uday-place-129` | `8b90ae88` | HISTORY | the Krishna temple: Pallava type, greatness to the eleventh century; mantapam of carved pillars | DCHB 2011, p. 165 | |
+| `uday-place-130` | `a8891d32` | HISTORY | the Ranganayaka temple: Chola type, eastern gate unfinished; its image said moved to Nellore | DCHB 2011, p. 165 | |
+
+**Wave 2 totals:** 43 proposals (3 `b` resends and `uday-place-091` to `-130`), all queued, none refused at intake. By field: HISTORY 13, ECOLOGY 9, POLICY 9, GEOGRAPHY 7, GEOLOGY 3, SOCIETY 2 (several carry second fields). No CLIMATE fact (climate only from the district API). Outcomes are for the lead's settle pass; no `get_proposal` or `my_work` read was made in this wave.
+
+### Wave 1 refusals: what was done
+
+- **Re-sent with the quote fixed:** `-026` as `-026b` (the date as printed, 15.04.1967; "Act No. 1" dropped), `-027b` and `-028b` (a quote of the Act's title added for "1967").
+- **Not re-sent; context the NOVELTY gate will not hold** (no source read ties them to the craft): `-010` the Pennar, about 112 km in the district; `-013` one of nine coastal districts, the southernmost; `-021` the sanctuary's declaration (G.O.Ms. No. 106, 15.09.1997); `-024` the 2018 draft eco-sensitive zone, 2–5 km, 775.59 sq km; `-032` protected-forest rules on cutting, sale and free grant of timber; `-033` s. 20 felling and lopping offences in reserved forests. The sanctuary stays on the page only through facts already held or through a source that ties it to the wood, and none does (below).
+- **The Transit Rules** went in as new facts (`-116`, `-117`), each carrying the Centre's report (s. 11.4) as the source that ties the rules to the carvers' timber, as the brief allowed.
+
+## Wave 2 sources
+
+| Source | Address | Year | Grade (site; page's class) | Licence | Facts |
+|---|---|---|---|---|---|
+| Census of India 2011, Andhra Pradesh, Series-29, Part XII-A, DCHB Sri Potti Sriramulu Nellore, Village and Town Directory (Directorate of Census Operations) | censusindia.gov.in/nada/index.php/catalog/150 (**supplied** `f2fc5e39`, 28.5 MB PDF; prose verbatim, three tables transcribed with headings) | 2014 | C by the site; B as a Census record | none stated | 091–107, 121, 126–130 |
+| Andhra Pradesh Gazette, Part I Extraordinary No. 489, 3 April 2022, G.O.Ms.No.190, Revenue (Lands-IV), final notification for SPSR Nellore | archive.org/download/in.gazette.andhra.2022-04-03.11982/11982.pdf | 2022 | C by the site (archive.org); A as a gazette | none stated | 108, 109 |
+| ASI, "Alphabetical List of Monuments – Andhra Pradesh" (Centrally Protected Monuments, Amaravati Circle) | web.archive.org/web/20231205054618/https://asi.nic.in/alphabetical-list-of-monuments-andhra-pradesh/ (live page: robots refuse) | 2023 copy | B | none stated | 110, 111 |
+| FSI, India State of Forest Report 2023, Vol. 2, Andhra Pradesh | fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf (**supplied** `d4478f17`; fetcher times out) | 2024 | C by the site; B as FSI's | none stated | 112, 113 |
+| FSI, India State of Forest Report 2021, Vol. II, ch. 13, 13.1 Andhra Pradesh | fsi.nic.in/isfr-2021/chapter-13.pdf (**supplied** `4a26330e`; 279 MB scan, no text layer, row transcribed by eye and checked by its sums) | 2021 | C by the site; B as FSI's | none stated | 124, 125 |
+| GKToday, "Andhra Pradesh Opens Craft Wood Banks" | gktoday.in/andhra-pradesh-opens-craft-wood-banks/ | 2026 | C | none stated | 114, 115 |
+| Andhra Pradesh Forest Produce Transit Rules, 1970 (LatestLaws copy) | latestlaws.com/mobile/app/bare-acts/85023 (**supplied** `58a61d2b`; robots refuse) | 1970 | C by the site; A as a statute | none stated | 116, 117 |
+| District Survey Report, SPS Nellore (Department of Mines and Geology, AP; prepared by APSAC) | apsac.ap.gov.in/wp-content/uploads/2025/09/DSR-Reports/nellore.pdf | 2018 | B | none stated | 122, 123 |
+| Troup, *The Silviculture of Indian Trees*, vol. 1 (Clarendon Press) | archive.org/download/in.ernet.dli.2015.220881/2015.220881.The-Silviculture_djvu.txt | 1921 | C by the site (DLI copy); A as a book | public domain | 120 |
+| Held from wave 1: the AP Forest Act (CRDA copy); the Centre's report 031; transcript 003 | as above | | | | 026b–028b, 116–120 |
+
+**New distinct sources this wave: 9.** By the page's classes 3 A (gazette, Transit Rules, Troup vol. 1), 5 B (DCHB, ASI, ISFR 2023, ISFR 2021, DSR), 1 C (GKToday). Lane total after two waves: 25 new sources, about 9 A.
+
+## Wave 2 datasets
+
+- **D6 `census-udayagiri.json`** (new, beside this file): Census 2011 for Udayagiri mandal (sub-district 05154) and all 17 of its villages, copied by script from the Census's PCA workbook (`DDW_PCA2819_2011_MDDS with UI.xlsx`, NADA catalog 6741) and the DCHB Part XII-A village directory (area, households, population, and land use as on 2009 read by word position; every village's nine land-use classes sum to its area). Udayagiri is a census **village**, "Udayagiri @ Kondayapalem" (591640): 15,870 people, 3,814 households, 4,268 ha, 1,688 ha of it forest; the mandal 36,378 people, all rural, 5,776 ha forest. **Durgampalli is not a census village** of the mandal (all 17 listed). The JSON also holds household-industry workers (village: 75 main, 43 men and 32 women; 28 marginal, 23 of them women): a hand-off to the people lane, not proposed (the gate cannot read the workbook; the DCHB Part B would carry it as text).
+- **D4 `isfr-nellore.json`** (new): SPSR Nellore's forest cover in ISFR 2019 (read by script), 2021 (transcribed from the scan, checked: classes sum to the total, and 2019 + change = 2021) and 2023 (read by script). Very dense / moderately dense / open / total / scrub, km2: 2019 27.00 / 628.59 / 686.07 / 1,341.66 / 689.47; 2021 27.00 / 629.90 / 812.03 / 1,468.93 / 787.18; 2023 22.19 / 474.56 / 663.76 / 1,160.51 / 671.83. **Boundary warning in the file:** 2019 and 2021 are the old district (13,076 km2); 2023 is the district restructured on 4 April 2022 (10,299.69 km2), so 2023 is not a step in the same series.
+- **D3 `sanctuary-osm.geojson`** (new): the Sri Penusila Narasimha WLS outline from OpenStreetMap (way 671119721, version 5, 28 May 2025; ODbL, "© OpenStreetMap contributors"), copied by script. Computed (Inferred, not sourced): about 1,086 km2 (the sources say 1,030.85 and 1,137.70), lying wholly south of Udayagiri; its nearest vertex is about 29 km from the town. OSM does not say what the outline was digitised from; WDPA was not fetched (Protected Planet needs a token). **No source read says the carvers' wood comes from the sanctuary or near it**; their own accounts name the fort hill at Udayagiri (`-055`, `-056`).
+
+## What each figure can now draw (wave 2 additions)
+
+- **Fig. 39 (the hills behind the town):** the district before and after 4 April 2022: Udayagiri in the Kavali division in 2011 (`-091`), in the Atmakur division since 2022 (`-108`), Kandukuru's 7 mandals joining from Prakasam (`-109`); the sanctuary outline from D3, about 29 km south at its nearest (Inferred, to be marked so); the hill's height as **sources differ** (938 m in the DCHB `-094`; 2,000 and 3,000 ft in Boswell `-047`; 1,000 ft in the GI file); the Velikonda Range and Udayagiri–Atmakur regions (`-102` to `-104`); the water table at 166 m amsl in the mandal (`-122`); the Dharwar belt north of Udayagiri (`-123`). Still cannot: Durgampalli's position; which boundary the site's Kaggle shape draws.
+- **Fig. 40 (the forest, town to ridge):** dry deciduous reserved forest and scrub on the Velikondas (`-102`); 1,688 of the village's 4,268 ha forest (`-107`, D6). Still no vegetation survey of the Udayagiri hill itself.
+- **Fig. 41 (how much forest):** now three reports (D4; `-034`, `-035`, `-124`, `-125`, `-112`, `-113`), with the 2022 boundary change drawn as a break, not a trend.
+- **Fig. 43 (the wood bank):** the 15 August 2026 launch with Udayagiri among six cluster banks (`-114`), QR-coded timber (`-115`), neem's coppice and root-sucker regrowth (`-120`). Still no species list, tree count, site or harvest rule for Udayagiri's own bank beyond held `sb-036`.
+- **Fig. 44 (forest to bench):** the Act (`-026b` to `-028b`), the Transit Rules' permit and transit mark (`-116`, `-117`), the report's traceability and identification requirements (`-118`, `-119`).
+- **Fig. 47 (the fort):** **centrally protected, ASI No. 116** (`-110`), with two temples (`-111`); the routes up (`-095`), mosques (`-097`), the Vallabhacharya temple and koneru (`-121`), Tapaka spring (`-098`), the Vijayanagara Rajya (`-099`, `-100`, `-126` to `-128`), the 1838 sequestration of the jagir (`-101`), the town of eight miles (`-096`), the Krishna and Ranganayaka temples (`-129`, `-130`).
+
+## Gaps still open after wave 2, and what was searched
+
+- **G46** Velikonda vegetation: one scholarly search ("Udayagiri hills Nellore flora vegetation Velikonda") found nothing on these hills.
+- **G49:** settled to 2022 by the gazette. A December 2025 reorganisation (press: Kandukur back to Prakasam; a 2026 eGazette notice moving Gudur mandal into SPSR Nellore) is press-only; not proposed. The district site's menu still lists Kandukur and Atmakur divisions. Udayagiri stays in the Atmakur division (`-003`).
+- **G50:** only press (GKToday, Deccan Chronicle `sb-036`, `sb-037`); no government release on Udayagiri's bank found. The Centre's report and transcripts never mention a wood bank. Press also reports Ankudu Karra (*Wrightia tinctoria*) planting under MGNREGA for Etikoppaka and Kondapalli toymakers: not tied to Udayagiri, a note for the wood lane.
+- **G51:** neem only (`-120`). Troup's *Wrightia* coppice notes stay untied: no source ties *Wrightia* to Udayagiri's woods.
+- **G52:** the forest department's own copy of the Transit Rules is script-only; the LatestLaws copy was supplied.
+- **G53** degrees-minutes-seconds: not searched (too general for the NOVELTY gate without a craft tie).
+- **G54:** the 1915 and 1987 gazetteers were not found on archive.org (only the 1906 Statistical Appendix, not read).
+- **D3:** WDPA's official polygon not fetched; OSM's used, provenance unknown.
+- **Climate:** nothing proposed; the district API is the only climate source.
+
+## Wave 2 cost
+
+About 40 minutes (18:26 to 19:05 UTC). About 25 reads on the shared account (read_source texts and quote checks, one scholarly search) plus 4 supplied sources; the bulky documents (DCHB 28.5 MB, ISFR 2021 279 MB, ISFR 2023 15 MB, the PCA workbook, the gazette, the ASI list) were read locally with curl and scripts, outside the allowance. Tokens: about 200k context at the end, about 40k output (estimate).
