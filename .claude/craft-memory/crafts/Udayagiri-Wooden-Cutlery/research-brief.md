@@ -43,12 +43,6 @@ The storyboard lane sets each research lane's gaps and targets in `research-gaps
 
 Stop at about 150 turns, or earlier when the lane's gaps are exhausted. Write your file as you go.
 
-## Staging while the site cannot publish (2026-12-04)
+## Staging (retired 2026-12-04, about 17:10 UTC)
 
-The site's embedding service has failed since 3 December, so every `propose_facts` call fails at its gates for now. Until the lead says it is restored:
-- **Do not call `propose_facts`.** Read and check quotes with `read_source` as usual, because the reader still works.
-- **Stage each fact** as one JSON line in `staged-<lane>.jsonl` beside this brief:
-  `{"key": "uday-<lane>-NNN", "craft": "Udayagiri-Wooden-Cutlery", "field": "...", "statement": "...", "quote": "...", "locator": "...", "url": "...", "gap": "G.."}`
-  - The quote is verbatim from the text `read_source` showed, at most 300 characters.
-  - The statement says nothing beyond the quote (lesson 4).
-- **The lead sends the staged lines** in batches of 20 once the gates publish again. Any refusal is settled then.
+The site's embedding service is restored and facts publish again. Propose facts with `propose_facts` as the method says. Any `staged-*.jsonl` file still holding lines is sent by its lane or by the lead.

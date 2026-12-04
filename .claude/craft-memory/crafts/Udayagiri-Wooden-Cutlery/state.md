@@ -6,7 +6,7 @@ The bar: Kutch Ajrakh is the floor; the page must beat Agra Marble Inlay, the be
 
 Held at the start: **nothing**. 0 published facts, 0 sources, 0 field photographs. Every field is empty.
 
-Blocker: the site's embedding route (Gemini) has answered 402 since about 20:50 UTC on 3 December. A probe on 4 December at 16:55 UTC still failed, so no fact can be published. Research lanes stage their facts in `staged-*.jsonl` for the lead to send once the owner restores Gemini billing (`research-brief.md`, "Staging").
+Blocker (resolved 2026-12-04 about 17:10 UTC, when the owner paid Gemini; the probe returned a 1536-dimension vector): the site's embedding route had answered 402 since about 20:50 UTC on 3 December. A probe on 4 December at 16:55 UTC still failed, so no fact can be published. Research lanes stage their facts in `staged-*.jsonl` for the lead to send once the owner restores Gemini billing (`research-brief.md`, "Staging").
 
 | Date | Machine or account | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|---|
