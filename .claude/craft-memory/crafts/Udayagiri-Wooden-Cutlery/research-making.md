@@ -221,3 +221,155 @@ New distinct works this lane brought in: **2** (S1 at A by class, S2 at C). The 
 ## Cost
 
 About 25 minutes (17:45 to 18:10 UTC). About 160k tokens of context at the end and about 40k output tokens (estimate). Source reads: about 12 `read_source` and quote checks, 5 `search_sources`; local reads of the supplied texts on disk, the registry's journal and reply (already in the scratchpad), and Platts from the Internet Archive.
+
+## Wave 2 (2026-12-04, from about 18:24 UTC)
+
+Brief for this wave: keys `uday-make-101` onwards, at most 70 proposals, batches of at most 20, `get_page` brief before each batch, never poll. Go deeper than wave 1: quantities, the sequence within a step, and the why. Gaps: pattern meanings (G63), piece sizes (G64), the GI emblem (G84), tool marks (G34), design-school documentation (G80), time and output.
+
+### Sources added in wave 2
+
+| KalaVigyan source | Title | Year | Site grade | Page class | Licence | How |
+|---|---|---|---|---|---|---|
+| supplied `6cb489af` (this lane) | Toolkit Recommendation: 1st Handicraft Workshop (the Centre and the Office of the DC Handicrafts), slides 3 and 6 to 12 | 2026 | C | B (the Centre's report) | none stated | `supply_source` OWN_COPY: the lead's text of 033 (`033.body.txt`) **lacks the deck's tables**, which hold the Udayagiri tool list with sizes, materials and costs. Read from the table cells of `033.pptx`, cells joined by " \| ". Cite at the Drive url. |
+| supplied `65722ca0` (this lane) | Platts, *A Dictionary of Urdu, Classical Hindi, and English* (W. H. Allen, 1884), 11 entries | 1884 | C | B (scholarly book) | public domain | `supply_source` BLOCKED_SITE from the Digital Dictionaries of South Asia (robots refuse the reader; the Internet Archive text is truncated by the reader at about 21,000 lines, before these entries). Cite at `https://dsal.uchicago.edu/dictionaries/platts`, locators "p. 855, kungura" and so on. |
+
+Dataset saved: `toolkit-udayagiri.json` (beside this file): the thirteen tools of the existing kit with local name, function, material, size (cm), artisans' cost and 2026 market price; the comparison with the DCH standard list (11 against 20, 5 common, 6 Andhra-specific); the Centre's recommended kit (8 items, ₹12,200). For the bench figure (Fig. 26) and the tool chapter. The deck's slide 10 gives the flat file at ₹90 to 100 where slide 9 gives ₹200 to 400: the deck differs from itself; no fact cites that price.
+
+### Batch W2-1 (sent 18:42 UTC; 19 queued at positions 116 to 134; 1 refused as malformed)
+
+`get_page` brief read first (225 facts held). None of these restate a held fact; `-115` differs from the held "two to eight days" (`c8d2596a`), `-109` (120 grit) differs from `-119` (grade not recorded): both sources differ, both the Centre's.
+
+| Key | Proposal | Field | Fact | Source | Outcome |
+|---|---|---|---|---|---|
+| `uday-make-101` | `0218d605` | PROCESS | basula (barcha), adze, wrought iron, 32 × 14 × 5 cm, initial shaping, ₹600 to 1,200 | 033 slides 7, 9 | queued |
+| `uday-make-102` | `b9cfa5c8` | PROCESS | hook chisel (wanki), 20 × 2.5 × 2.5 cm, scooping spoon bowls, ₹300 to 700 | 033 slide 9 | queued |
+| `uday-make-103` | `a511f43b` | PROCESS | gouge (ulli), 22 × 2 × 2 cm, emptying and hollowing, ₹250 to 500 | 033 slide 9 | queued |
+| `uday-make-104` | `69bf0562` | PROCESS | gol kaari, thin pointer or awl, 15 × 1.2 × 1.2 cm, starts, pierces, enlarges holes, ₹80 to 150 | 033 slides 7, 9 | queued |
+| `uday-make-105` | `bf9bf366` | PROCESS | churi, pointed chisel, 22 × 1.8 × 1.8 cm, marking tool for designs, ₹180 to 350 | 033 slides 7, 9 | queued |
+| `uday-make-106` | `3911f4ce` | PROCESS | rasp (bagra saman) 30 cm for rough shaping; flat file (raice saman) 28 cm for fine finishing | 033 slide 9 | queued |
+| `uday-make-107` | `1a721681` | PROCESS | files nai churi ka saaman (design work on handles) and golkari (curved shaping file), 25 × 2 × 2 cm | 033 slides 7, 9 | queued |
+| `uday-make-108` | `f4ddd6f2` | PROCESS | file mukkanam saman, 30 × 2.5 × 2.5 cm, strengthen handle, make edges, ₹200 to 400 | 033 slide 8 | queued |
+| `uday-make-109` | `04c03401` | PROCESS | sandpaper 120 grit, ₹15 to 30 a sheet (G34, Fig. 7) | 033 slides 8, 10 | queued |
+| `uday-make-110` | `0cdbee49` | ECONOMICS | hand drill ₹2,200 to 3,500; most artisans have no access to one for its cost | 033 slide 8 | queued |
+| `uday-make-111` | `ee0c59d6` | ECONOMICS | existing kit ₹4,675 to 8,730 at artisans' prices, ₹11,721 at market | 033 slide 10 | queued |
+| `uday-make-112` | `9b599e38` | POLICY | against the DCH standard: 11 tools to 20, 5 common, 6 Andhra-specific | 033 slides 6, 7 | queued |
+| `uday-make-113` | — | POLICY | the recommended kit, ₹12,200 | 033 slides 11, 12 | **refused, malformed** (one source named twice; over 6 quotes): re-sent as `-113b` |
+| `uday-make-114` | `3894f18e` | POLICY | findings rest on interviews; recommended tools not verified experimentally | 033 slide 3 | queued |
+| `uday-make-115` | `51bdb341` | PROCESS | about ten days for spoons; bowls need thicker timber and longer (sources differ with `c8d2596a`) | 031 s. 5.21 | queued |
+| `uday-make-116` | `37c121f8` | PROCESS | paper-finishing machine much reduced smoothing; pierced and nakshi areas by hand | 031 s. 6.9 | queued |
+| `uday-make-117` | `b43c081e` | PROCESS | files at three points: after rough shaping, refining openings, after nakshi | 031 s. 6.6 | queued |
+| `uday-make-118` | `a62d92a9` | HEALTH | machines only at selected labour-intensive stages, driven by pain, fatigue, speed | 031 s. 6.10 | queued |
+| `uday-make-119` | `df151632` | PROCESS | sandpaper the last hand-finishing material; grade and sequence not recorded | 031 s. 6.9 | queued |
+| `uday-make-120` | `aebbb3dc` | DESIGN | names of patterns established; their visual structure not | 031 s. 2.5 | queued |
+
+### Batch W2-2 (sent 18:44 UTC; all 18 queued at positions 142 to 159)
+
+`get_page` brief read first (232 held). Dropped before sending because now held: the rainy-season extra drying day (`45088510`, another lane's). Transcripts attributed to "an Udayagiri artisan"; no personal details.
+
+| Key | Proposal | Field | Fact | Source | Outcome |
+|---|---|---|---|---|---|
+| `uday-make-113b` | `ddd7a263` | POLICY | the Centre's recommended kit of eight items, ₹12,200 (re-send of `-113`, five quotes) | 033 slides 11, 12 | queued |
+| `uday-make-121` | `58effd7c` | ECONOMICS | two or three pieces of wood 5 m long for 300 (no currency in the transcript; the question was the cost) | 003 R11 p4 | queued |
+| `uday-make-122` | `ec882fd5` | PROCESS | batches: in 10 days perhaps 50 pieces, one person 100 | 003 R11 p9 | queued |
+| `uday-make-123` | `0bbc5fbf` | PROCESS | four neem combs a day, or two spoons | 003 R11 p26 | queued |
+| `uday-make-124` | `05262a21` | SOCIETY | about six hours a day at the factory, from 10 in the morning | 003 R11 p26 | queued |
+| `uday-make-125` | `6c772324` | PROCESS | raw wood grows fungus; that is why it is dried (the why) | 003 R11 p23 | queued |
+| `uday-make-126` | `5d6cc7b0` | PROCESS | all work finished before the hot season: dried, carved, put away in covers (Fig. 24) | 003 R21 p7, p8 | queued |
+| `uday-make-127` | `76f1c96a` | MATERIALS | once dried, a piece keeps 10 years | 003 R21 p8 | queued |
+| `uday-make-128` | `4b8538f4` | HEALTH | learners carve sitting on a big mat, never standing | 003 R21 p7 | queued |
+| `uday-make-129` | `8151fd5b` | MATERIALS | tool iron of two kinds; a tool of poor iron breaks | 004 P23 | queued |
+| `uday-make-130` | `a3440ae7` | ECONOMICS | the dearest tool, from a bar of good iron, about ₹1,000 | 004 P24 | queued |
+| `uday-make-131` | `9f9358fb` | PROCESS | handle wood dried near the house first: dried stays firm, raw tears when struck (the why) | 004 P8 | queued |
+| `uday-make-132` | `4501c8da` | POLICY | after six months' training, Handicrafts gave a whole tool set in one bag, with a small saw | 004 P13 | queued |
+| `uday-make-133` | `313d529e` | HEALTH | the trainer warned that old-fashioned tools bring pain in the hands | 004 P12 | queued |
+| `uday-make-134` | `6cb61186` | PROCESS | after soaking, in order: bagda, 'nice' (smoothing), golkari and knife (design), sandpaper (sequence within a step) | 002 P3 | queued |
+| `uday-make-135` | `f19184c1` | ECONOMICS | a good artisan's work is better and earns more; a lesser one's less | 002 P10 | queued |
+| `uday-make-136` | `55fdbf30` | PROCESS | shaped, finished a little with the ulli, rounded and dug out before four days in water | 002 P2 | queued |
+| `uday-make-137` | `5c1598c5` | DESIGN | new masters hold workshops and show new models, which the carvers make | 003 R11 p21 | queued |
+
+Found held after batch W2-2 was sent (another lane's, sent earlier): `29d50727` (dried wood keeps ten years; no insects) and `2d0fe7bc` (no colour or polish; finished with paper; dried). So `uday-make-127` will likely be refused as a duplicate, and `-125` (fungus) may be. The settle pass should not re-send them.
+
+### Batch W2-3 (sent 18:47 UTC; all 17 queued at positions 164 to 180)
+
+`get_page` brief read first (239 held). New sources: Platts (supplied `65722ca0`), Adamčík and others 2025 (A, CC BY), Supriadi and others 2024 (A, CC BY), Lepakshi's archived product pages (B, ten addresses, one work), NIFT Annual Report 2016-17 (B). All quotes of the two papers were checked first with `read_source` (11 of 11 passed); the Lepakshi quotes against the archived pages (the gate passed `wc_8`).
+
+| Key | Proposal | Field | Fact | Source | Outcome |
+|---|---|---|---|---|---|
+| `uday-make-138` | `794f0b9b` | DESIGN | kungura or kangura: ornamental cordon, band, groove, serrature, niched battlement, parapet, salient and re-entrant carving (G63, Fig. 3) | Platts p. 855 | queued |
+| `uday-make-139` | `f1e68510` | DESIGN | khajūr: the date-tree; khajūr-ćhaṛī, silk with waving marks like old leaf traces on the trunk | Platts p. 872 | queued |
+| `uday-make-140` | `6e5a16bb` | DESIGN | khajūrī = khajūrā: plaited, matted, twisted, twined | Platts p. 872 | queued |
+| `uday-make-141` | `391b4a2f` | DESIGN | jālī: network, net, lattice, grating, trellis-work, lace | Platts p. 372 | queued |
+| `uday-make-142` | `65ec54b2` | DESIGN | dargāh: portal, threshold, court, mosque, saint's shrine or tomb | Platts p. 513 | queued |
+| `uday-make-143` | `8715b1ae` | DESIGN | naqsh: painting, drawing, carving, engraving; naqshī: ornamented with designs (the stage called nakshi) | Platts pp. 1145, 1146 | queued |
+| `uday-make-144` | `79e695de` | PROCESS | barmā: gimlet or borer worked with a string; auger, drill (G82) | Platts p. 148 | queued |
+| `uday-make-145` | `6658e35b` | DESIGN | sāda: plain, unadorned, white, simple, smooth (Lepakshi's "Sadha" pieces) | Platts p. 623 | queued |
+| `uday-make-146` | `5068dba6` | DESIGN | Lepakshi named pieces Kajoor Spoon, Kadhi Kajoor Spoon, Kajoor Stick, Second Amini, Second Amini Fork (amini and khajuri as product names) | Lepakshi wc_8, 9, 5, 4, 10 (Wayback 2017) | queued |
+| `uday-make-147` | `051a3459` | DESIGN | and Sadha Nakshi, Sadha Bingi Dandi, Alta Palta, Isthar Spoon, Kali Spoon | Lepakshi wc_1, 13, 7, 3, 17 | queued |
+| `uday-make-148` | `7d8b2605` | PHYSICS | sanding scratches grooves that follow the grains' path (G34, Fig. 7) | Adamčík 2025 s. 1.2 | queued |
+| `uday-make-149` | `6a8a93ff` | PHYSICS | finer grit, shallower grooves, lower roughness | Adamčík 2025 s. 1.2 | queued |
+| `uday-make-150` | `215882aa` | PHYSICS | harder wood resists scratching; shallower grooves (neem against nardi, by the page's join only) | Adamčík 2025 s. 3 | queued |
+| `uday-make-151` | `97b514cc` | PHYSICS | ASTM D1666 inspects bored holes for fuzzy grain, crushing, smoothness, tear cut; sanded surfaces for fuzzy grain, scratches | Supriadi 2024 Table 1 | queued |
+| `uday-make-152` | `0394a1d3` | PHYSICS | fuzzy grain the main boring defect; drying 14 to 10 % moisture cut it 23 and 55 % | Supriadi 2024 s. 3.3 | queued |
+| `uday-make-153` | `8ba32b60` | PHYSICS | in sanding the only defect was fuzzy grain, from torn fibres | Supriadi 2024 s. 3.5 | queued |
+| `uday-make-154` | `00ad3a1a` | DESIGN | NIFT AR 2016-17: G. Chiranjeevi Reddy (Hyderabad) executed "USTTAD, Phase-1", documentation and presentation on Udayagiri crafts (G80) | NIFT AR 2016-17 p. 72 | queued |
+
+### Batch W2-4 (sent 18:52 UTC; all 8 queued at positions 183 to 190)
+
+`get_page` brief read first (263 held). New source: Brown, *A Telugu-English Dictionary* (1903), supplied `75768443` (BLOCKED_SITE from DSAL; cite `https://dsal.uchicago.edu/dictionaries/brown`; site C, page class B; public domain).
+
+| Key | Proposal | Field | Fact | Source | Outcome |
+|---|---|---|---|---|---|
+| `uday-make-155` | `c97571f5` | PROCESS | uli: a chisel; gōruli (gōru uli): a gouge or round-bladed chisel (G82; the held "goruli", `802082af`) | Brown pp. 170, 394 | queued |
+| `uday-make-156` | `16b44cd9` | PROCESS | bāḍisa: a carpenter's adze (the GI says "axe"); sutti: a small hammer; rampamu: a saw | Brown pp. 881, 1347, 1066 | queued |
+| `uday-make-157` | `116e3f1c` | MATERIALS | chekka: wood; a bit, piece, chip or plank of wood (the "chakka" of kaldi chakka, bikki chakka, by the page's join only) | Brown p. 427 | queued |
+| `uday-make-158` | `e6fc7fee` | PROCESS | vanki: an arrow, a dagger, a sort of hook (the toolkit's "hook chisel (wanki)"); katti: a knife, a sword | Brown pp. 1123, 237 | queued |
+| `uday-make-159` | `ca283360` | ECOLOGY | sources do not quantify yield, stage waste, offcut reuse, sawdust, losses to cracking | 031 s. 4.14 | queued |
+| `uday-make-160` | `a74d65c2` | DESIGN | criteria for handmade variation against failure not yet available; to be asked of artisans | 031 s. 2.7 | queued |
+| `uday-make-161` | `30883f78` | DESIGN | marking, drilling, nakshi, fine refinement distinct stages; no single design-transfer method established | 031 s. 2.8 | queued |
+| `uday-make-162` | `78f62be2` | HEALTH | workshop images: close handwork, piece held near the body and repositioned | 031 s. 7.3 | queued |
+
+**Wave 2 closes at 63 proposals** (62 facts queued, 1 malformed and re-sent), keys `uday-make-101` to `-162` and `-113b`, plus 3 supplied sources. No outcome read: the queue was about 190 deep and every batch is still queued. The settle pass reads them.
+
+**Likely duplicates, found in the brief after sending** (other lanes sent the same transcript passages minutes earlier; do not re-send): `-127` (ten years, held `29d50727`), `-128` (sitting, held `a4f16623`), `-133` (trainer's warning of hand pain, held `4b0f5f4d`), `-137` (new models from workshops, held `6c80eac4`); perhaps `-125` (fungus, against `2d0fe7bc`). Three lanes are quoting the same four transcripts: the lead may want to give the transcripts to one lane in wave 3.
+
+### Sources used in wave 2 (complete)
+
+| Source | Title | Year | Site grade | Page class | Licence | Facts |
+|---|---|---|---|---|---|---|
+| supplied `6cb489af` (this lane; merged into the lead's record of the same Drive file) | Toolkit Recommendation: 1st Handicraft Workshop (033), slides 3, 6 to 12 | 2026 | C | B | none stated | 15 (`-101` to `-114`, `-113b`) |
+| supplied `d38a6994` (lead) | Science Behind the Craft (031) | 2026 | C | B | none | 10 |
+| supplied (lead) | Transcripts 002, 003, 004 | 2026 | C | B | none | 17 |
+| supplied `65722ca0` (this lane) | Platts, *Dictionary of Urdu, Classical Hindi, and English* | 1884 | C | B | public domain | 8 |
+| supplied `75768443` (this lane) | Brown, *A Telugu-English Dictionary*, 2nd ed. | 1903 | C | B | public domain | 4 |
+| doi 10.1007/s00107-025-02260-w | Adamčík and others, "Surface roughness of thermally modified and unmodified selected wood species after sanding", *Eur. J. Wood Wood Prod.* 83:105 | 2025 | A | A | CC BY | 3 |
+| doi 10.5552/drvind.2024.0152 | Supriadi, Yuniarti and Fahriansyah, "Machinability of Kempili and Ubar wood from Borneo Forest", *Drvna industrija* 75(3) | 2024 | A | A | CC BY | 3 |
+| Wayback 2017 copies of `lepakshihandicrafts.gov.in/products/wooden-cutlery/wc_*.html` (10 addresses) | Lepakshi Handicrafts (APHDC) product pages | 2017 capture | B | B | none stated | 2 |
+| `nift.ac.in/.../NIFT English AR 2016-17 web.pdf` | NIFT Annual Report 2016-17 | 2017 | B | B | none stated | 1 |
+
+New distinct works this wave: **6** (Platts, Brown, Adamčík 2025, Supriadi 2024, Lepakshi's catalogue, NIFT AR 2016-17), of them **2 A** by DOI and 4 B by the page's classes. 033 was already the lead's source; this lane added its tables.
+
+### Figures this wave serves
+
+- **Fig. 3 (the patterns):** the meanings now have a dictionary: kangura (battlement, serrature, salient and re-entrant carving: `-138`), khajūr and khajūrī (the date-tree; plaited, twined: `-139`, `-140`), jālī (lattice, trellis: `-141`), dargāh (a saint's shrine: `-142`). Lepakshi's product names show amini and khajuri as names of pieces (`-146`), with Sadha Nakshi, Alta Palta and others (`-147`); sāda is "plain" (`-145`), naqsh "carving, engraving" (`-143`). The Centre says the names are known but not their visual structure (`-120`). Still no photograph naming a pattern (G62). **amini:** Platts' amīnī is "the office of an amīn; trust, guardianship" (p. 83, in the supplied text): no ornamental sense, so not proposed; the page should say the name's meaning is not found.
+- **Fig. 4 (pieces at their sizes):** still one size only (six and a half inches for a six-inch order, `b2f41077`). No official dimension found (below).
+- **Fig. 5 (emblem):** no change. G84 open.
+- **Fig. 6 (names of the work):** Telugu meanings from Brown for uli, gōruli, bāḍisa, sutti, rampamu, chekka, vanki, katti (`-155` to `-158`); Urdu barmā (`-144`), naqsh (`-143`). Scripts (Telugu and Urdu spellings) are in the supplied dictionary texts and the quotes carry the Telugu script.
+- **Fig. 7 (drilled or sawn) and tool marks (G34):** sanding leaves grooves along the grains' path (`-148`), finer grit shallower (`-149`), harder wood shallower (`-150`); ASTM D1666's defects for bored holes and sanded faces (`-151`); fuzzy grain dominant in boring and reduced by drying (`-152`); in sanding, fuzzy grain from torn fibres (`-153`); Udayagiri's paper is 120 grit (`-109`) though the Centre's report says the grade is unrecorded (`-119`). **Still missing:** what a file leaves, and any source comparing drilled-and-filed openings with fret-sawn ones.
+- **Fig. 26 (the bench):** the whole existing kit with sizes, materials and costs (`-101` to `-110`, dataset `toolkit-udayagiri.json`); the comparison with the DCH standard (`-112`); the recommended kit (`-113b`, `-114`). The deck's own photographs and vector drawings of each tool are in `033.pptx` slides 8 and 9 (IIT Data; the Centre's to license).
+- **Fig. 25 (a spoon through every stage):** the order within the decoration step from an artisan (`-134`); the bowl dug out before soaking (`-136`); files at three points (`-117`); the paper machine and hand control (`-116`).
+- **Fig. 29 (by hand) and time:** ten days for spoons, longer for bowls (`-115`, against two to eight days, `c8d2596a`); four combs or two spoons a day (`-123`); batches of 50 to 100 in ten days (`-122`); six hours a day (`-124`); machines only at labour-heavy stages, for pain and speed (`-118`). No source gives hours per piece.
+- **Fig. 24 (Udayagiri's year):** everything finished before the hot season and stored in covers (`-126`).
+- **Figs. 63, 64 (body):** workshop images of close handwork (`-162`).
+
+### Still missing after wave 2, with what was searched
+
+- **G64 sizes:** no official dimensions. Lepakshi's live product pages are gone (404, and the site now loads its catalogue by script); its 2017 pages (Wayback) give names but no sizes or prices. iTokri's pages give sizes (20.5 × 4 cm, 35 g; 28 × 8 cm; 13.5 × 4.5 cm) but the reader gets two lines of script; India Handmade (the DC Handicrafts store) lists a "Hot spoon" at 11.5 × 4 × 2 inches, ₹400, but answers 404 and the Wayback CDX was offline when tried. Next: Wayback copies of `indiahandmade.com` Udayagiri listings (grade B as a government store), or the field team's measurements.
+- **G84 emblem:** the journal file at the registry address now answers "Could not find file"; no description in any text read. G85 open.
+- **G80:** NIFT AR 2016-17 found (`-154`); the USTTAD Phase-1 documentation itself not found. AR 2023-24 is over the reader's 16 MB cap. D'Source, NID, IICD, Craft Revival Trust: nothing (web searches, `search_sources` web). AIACA's CraftKatha page repeats held facts (C).
+- **G34 filing marks:** none found. Laina and others 2017 (Maderas, the work the Centre's report cites as "Sandak et al. 2017") and Gurău 2022 (Forests) are A but their hosts refuse the reader (robots, 403); Vitosytė 2015 redirects to http.
+- **Telugu dictionary for the pattern names:** the names are Urdu; Gwynn not tried. Brown's Internet Archive OCR of Telugu script is unusable; DSAL's text is clean.
+- **Toolkit 032:** holds no Udayagiri-specific table (checked); 033's tables are now supplied.
+
+### Cost (wave 2)
+
+About 32 minutes (18:24 to 18:56 UTC). About 200k tokens of context at the end and about 35k output tokens (estimate). Source reads: about 25 `read_source` texts and 13 quote checks, 5 `search_sources`; local reads of the supplied texts and the 033 deck; DSAL (Platts, Brown), the Internet Archive (Platts) and Wayback (Lepakshi) fetched locally with curl.

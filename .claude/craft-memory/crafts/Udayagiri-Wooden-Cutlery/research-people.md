@@ -187,3 +187,74 @@ One `my_work` read at 18:13 UTC: all 20 of batch 3 QUEUED (about 200 ahead; the 
 ## Tokens and minutes
 
 About 55 minutes (17:30 to 18:26 UTC). About 230k tokens of context at the end and about 50k output tokens (estimate). Source reads on the account: about 40 (`read_source` and `lookup`), 8 searches; local downloads (registry, archive.org, V&A and Met APIs, the compendium) cost no reads.
+
+## Wave 2 (2026-12-04, from about 18:30 UTC; Opus)
+
+Gaps: the dargah and the Persian and Nawabi lineage; awards; museum spoons; exports and earnings; census; the producers list; health. Keys `uday-ppl-086` onwards. `get_page` brief read before each batch; nothing sent restates a held fact (the brief showed Boswell's two inscriptions, ppl-051 and 052, published as `d72adc4e` and `ad2c131b` before batch 1 went).
+
+### Sources added in wave 2
+
+| Source | Address (cite as) | Year | Site grade | Page class | Licence |
+|---|---|---|---|---|---|
+| *Gazetteer of the Nellore District, brought up to 1938* (Madras District Gazetteers; Government of Madras 1942, AES facsimile 2004), pp. 64, 76, 79-80, 170, 248-249, 293-294, 369 (supplied, ARCHIVE: transcribed from the page images; supplied `1ed1557a`) | `archive.org/details/governmentofmadr00unse` | 1942 | C (supplied) | A (government gazetteer) | public domain |
+| Butterworth and Venugopaul Chetty 1905, *A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District*, Part III, pp. 1370-1371, 1381-1382, 1385 and the plate facing 1385 (supplied `a14d0209`) | `archive.org/details/india.history.resource.93083` | 1905 | C (supplied) | A (government epigraphy) | public domain |
+| The same, Part I, p. 211 and the plate facing it (supplied `32758828`) | `archive.org/details/india.history.resource.93080` | 1905 | C | A | public domain |
+| Boswell 1873, pp. 421-422 (Anamasamudrapett; supplied `4097d120` under the page address, so the wave-1 text of pp. 424-425 at the item address is untouched) | `archive.org/details/india.history.resource.476/page/n440/mode/2up` | 1873 | C | A (same work as wave 1's Boswell) | public domain |
+| Boswell 1873, p. 202 (Local Festivals; supplied `39ddf440`) | `archive.org/details/india.history.resource.476/page/n221/mode/2up` | 1873 | C | A (same work) | public domain |
+| SPSR Nellore district, "Wooden Cutlery, Udayagiri", ODOP section, paragraphs 59-89 | `spsnellore.ap.gov.in/?p=46240` (probably the same page as held `1b97206f`, another address) | 2018 (updated 2024) | B | B | none stated |
+| The Hans India 2022, "List of YSR awards-2022 released" | `thehansindia.com/andhra-pradesh/list-of-ysr-awards-2022-released-765454` | 2022 | C | C | none stated |
+| Mpositive.in 2022, "Who is Shaik Gousia Begum? Why has she been selected for YSR award?" | `mpositive.in/?p=64600` | 2022 | C | C | none stated |
+| Truong Thi and Vu Van 2025, occupational accidents in a woodcraft village in Vietnam, *IJOSH* 15(1) | doi 10.3126/ijosh.v15i1.66573 | 2025 | A | A | CC BY-NC |
+| Occupational dermatoses among cottage industry workers of Kashmir Valley, *Indian Dermatology Online Journal* | doi 10.4103/2229-5178.206122 | 2017 | A | A | CC BY-NC-SA |
+
+Boswell's three supplied texts are one work; `source-works.json` should number them once. Every supplied work is graded C by the site (not in Crossref or OpenAlex); `source-classes.json` should class the gazetteer and Butterworth as A.
+
+### Batch 6 (sent 18:52 UTC, 20 facts; the dargah, the inscriptions and the jagir)
+
+| Key | Proposal | Field | Fact | Gap | Outcome |
+|---|---|---|---|---|---|
+| uday-ppl-086 | 9e94c0c1 | HISTORY | 1938 gazetteer: Muhammadan village carpenters in Udayagiri make wooden sandals, spoons, fancy boxes; wood from the Sitaramapuram forests | G70, Fig. 49 | queued |
+| uday-ppl-087 | 7f17fe44 | HISTORY | Golkonda 1640-1688; mosques and tombs with Persian and Arabic inscriptions | G55, Fig. 49 | queued |
+| uday-ppl-088 | 618464d7 | SOCIETY | Muhammedan settlers: Arabs, Persians, Mughals, Pathans | G79 | queued |
+| uday-ppl-089 | a77ce536 | SOCIETY | about 5% speak Hindustani; Muhammadans about 7% (district) | G79 | queued |
+| uday-ppl-090 | 1f62977d | HISTORY | jaghir sequestered 1838 (sources differ: GI 1839) | Fig. 49 | queued |
+| uday-ppl-091 | b65ab79e | HISTORY | jaghir of 63 villages granted 1720 to Bidr-ud-din-Khan as Killedar | Fig. 49 | queued |
+| uday-ppl-092 | 9a9458a0 | SOCIETY | Anamasamudrampeta mosque, ten villages; nine-day Urus of Khajah Rahmatulla | G56, Fig. 51 | queued |
+| uday-ppl-093 | 07c89d1a | SOCIETY | July Urus draws pilgrims from Hyderabad, Cuddapah, Kurnool; Hindus make offerings | G56, Fig. 51 | queued |
+| uday-ppl-094 | 25227476 | HISTORY | fort's rampart and gateways conserved by the Archaeological Department (1938) | G56 | queued |
+| uday-ppl-095 | 975a32b0 | HISTORY | big-mosque inscription: Ghazi Ali took the fort, began the mosque, AH 1052, AD 1642-43 | G55, Fig. 50 | queued |
+| uday-ppl-096 | f055b6d3 | HISTORY | garden inscription dated 1661-62 (Butterworth; Boswell 1660: sources differ) | G55, Fig. 50 | queued |
+| uday-ppl-097 | c54737be | HISTORY | little-mosque inscription 1660-61, Husain Khan (may meet `ad2c131b` as sources differ or a duplicate) | G55, Fig. 50 | queued |
+| uday-ppl-098 | bcd44c41 | HISTORY | Annamasamudrampeta mosque inscription: AH 1176, AD 1762-63, alluding to Rahmat-ul-lah | G56, Fig. 51 | queued |
+| uday-ppl-099 | e6b3863b | HISTORY | Boswell: Khaja Ramtulla Sahib's mosque and mausoleum, about 120 years before 1873 | G56, Fig. 51 | queued |
+| uday-ppl-100 | 62852443 | HISTORY | its inam: eight villages, six from the Jaghiredar of Udayagiri, two from the Nawab of the Carnatic (sources differ: 1938 says ten) | G56, Fig. 51 | queued |
+| uday-ppl-101 | d5cd2336 | SOCIETY | the Urusu around the founder's death anniversary in Bala Malad (July) | G56 | queued |
+| uday-ppl-102 | 7c25ff92 | SOCIETY | Boswell p. 202: Urus at Rahmatabad, 22nd-28th of the third month, Khaju Rahmtollah Nabi Rossulden | G56 | queued |
+| uday-ppl-103 | 55d34cbf | HISTORY | Boswell: hilltop mosque supposed built by Mir Jumla, first Fouzdar | G55 | queued |
+| uday-ppl-104 | 0421f492 | HISTORY | Boswell: the jaghiredars from Mustaffer Ali to Syed Abbas Ali Khan; confiscated by the British for treason | Fig. 49 | queued |
+| uday-ppl-105 | 1af24cb6 | HISTORY | Boswell: two more mosques in the village, built by the jaghiredar's ancestors | G55 | queued |
+
+### Batch 7 (sent 18:56 UTC, 20 facts; ODOP, awards, the artisans' words, health)
+
+| Key | Proposal | Field | Fact | Gap | Outcome |
+|---|---|---|---|---|---|
+| uday-ppl-106 | 6b76b792 | POLICY | Rs 10 lakh grant for machinery, 19 Aug 2022 (ODOP) | G72, G74 | queued |
+| uday-ppl-107 | 860ce9e4 | POLICY | trainings: 15 (USTTAD, May 2022), 30 (SAMMARTH), 20 (SHE, Dec 2021) | G74, G77 | queued |
+| uday-ppl-108 | f8cea889 | POLICY | institutional support incl. EPCH, NIFT, APHDC, NABARD | G66, G73 | queued |
+| uday-ppl-109 | 575d39a0 | ECONOMICS | APHDC training and sales support; Udayagiri Welfare Society gives work and loans help | G73, G65 | queued |
+| uday-ppl-110 | 630b81f1 | POLICY | no quality labs or certification for the cutlery | G72 | queued |
+| uday-ppl-111 | 162ef2c7 | POLICY | second GI in Nellore after Venkatagiri saris 2009 | G60 | queued |
+| uday-ppl-112 | 220a5312 | POLICY | APTDPC and APHDC applied jointly, March 2015 | G60 | queued |
+| uday-ppl-113 | f0ebe401 | HISTORY | district ODOP page: "more than 200 year old" (sources differ: 150) | G70, Fig. 49 | queued |
+| uday-ppl-114 | ddb79fbb | SOCIETY | Dr YSR Achievement-2022 award to Sk Gousia Begum (sources differ: ppl-068 says 2021) | G57, Fig. 52 | queued |
+| uday-ppl-115 | 4d4e1e39 | SOCIETY | State Award in 2005 (press) | G57, Fig. 52 | queued |
+| uday-ppl-116 | 7af3de01 | SOCIETY | artisan: a State Award, and made a master teacher because of it | G57, Fig. 62 | queued |
+| uday-ppl-117 | 9bd293de | HISTORY | Bashir learnt from Dadasahib, a carpenter, over 100 years ago (sources differ: Qazi Miyan) | G57, Fig. 52 | queued |
+| uday-ppl-118 | 194a5d12 | ECONOMICS | Lepakshi stalls in Hyderabad and AP; son sells at exhibitions abroad | G65, G66 | queued |
+| uday-ppl-119 | 9a534465 | ECONOMICS | neem the most expensive of the five woods | G66, Fig. 58 | queued |
+| uday-ppl-120 | 5507ba14 | ECONOMICS | coconut-oiled piece sells at the same price | Fig. 58 | queued |
+| uday-ppl-121 | d423ac07 | HEALTH | waist pain when bending to saw | G69b, Fig. 64 | queued |
+| uday-ppl-122 | cf0a66b8 | HEALTH | a tool hits the leg and pierces it | G69b, Fig. 64 | queued |
+| uday-ppl-123 | afa5a17a | HEALTH | the artisans' health claim to customers: BP, sugar, body heat | G69 | queued |
+| uday-ppl-124 | 87d3ca33 | HEALTH | Vietnam woodcraft village: 98.7% had an accident; hands and feet 87.3% | G69b, Fig. 64 | queued |
+| uday-ppl-125 | 4113ac90 | HEALTH | Kashmir: wood carvers' palm callosities from holding tools | G69b, Fig. 64 | queued |

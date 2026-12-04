@@ -1,0 +1,47 @@
+{
+  "title": "Udayagiri Wooden Cutlery: density, growth, shrinkage and strength of the candidate woods, as the sources give them",
+  "written": "2026-12-04, wood lane wave 2",
+  "rules": [
+    "Every value is as its source prints it, in its own unit. Nothing is interpolated or averaged across sources.",
+    "Gamble's weights are lb per cubic foot of a seasoned specimen; 1 lb/ft3 = 16.018 kg/m3 if a figure converts, and the conversion must be labelled as the page's own.",
+    "Indian Woods' specific gravity is air-dry unless marked 'oven-dry weight, green volume' (its Appendix I basis).",
+    "No source ties nardi, kaldi/kalvi, korandi or Billa Nardi to any row here (open question ce3b3769)."
+  ],
+  "sources": {
+    "gamble1902": {"cite": "Gamble, J. S. 1902, A Manual of Indian Timbers, new edition, Sampson Low, London", "doi": "10.5962/bhl.title.44593", "grade": "A", "held_as": "supplied 59071def (pp. 116-117, 143-146, 415-416, 484, 486-487) and 7fa75bc3 (pp. 479-480)"},
+    "indianwoods2": {"cite": "Ghosh, Ramesh Rao and Purkayastha 1963, Indian Woods vol. II, Forest Research Institute, Dehra Dun", "url": "https://bsi.gov.in/uploads/userfiles/file/Rare%20Books/Indian%20Woods%20Vol.%202.pdf", "grade": "C on the site (B by the page's classes)", "held_as": "supplied 9d825848", "caveat": "text layer is OCR; Appendix I values read from the rendered text layer, not a page scan"},
+    "akpan2007": {"cite": "Akpan, M. 2007, Hygroscopic property of neem: shrinkage characteristics, Global NEST Journal 9(2): 152-158", "doi": "10.30955/gnj.000404", "grade": "A"},
+    "hassan2019": {"cite": "Hassan and Tippner 2019, Acoustic properties of neem wood, BioResources 14(2): 2919-2930", "doi": "10.15376/biores.14.2.2919-2930", "grade": "A"}
+  },
+  "rows": [
+    {"species": "Wrightia tinctoria", "local_names_in_sources": ["pala-parki (Gamble, Tel.)", "reppala (Veligonda survey)"], "property": "weight", "value": "40 (Wallich) to 50", "unit": "lb/ft3", "source": "gamble1902", "page": "486-487", "fact_key": "uday-sb (held 33eeb30e)"},
+    {"species": "Wrightia tinctoria", "property": "growth", "value": 7, "unit": "rings per inch of radius", "source": "gamble1902", "page": "486-487", "fact_key": "held 746f4d3e"},
+    {"species": "Gardenia latifolia", "local_names_in_sources": ["bikki, pedda bikki (Gamble, Tel.)"], "property": "weight", "value": 51, "unit": "lb/ft3", "source": "gamble1902", "page": "415-416", "fact_key": "held 932d4198"},
+    {"species": "Gardenia latifolia", "property": "growth", "value": 8, "unit": "rings per inch of radius", "source": "gamble1902", "page": "415-416", "fact_key": "held 932d4198"},
+    {"species": "Erythroxylum monogynum", "local_names_in_sources": ["devadari (Veligonda survey; Gupta and Muthana)", "devadaru (Indian Woods, Tel.; Gamble, Tam.)"], "property": "weight", "value": 63, "unit": "lb/ft3", "source": "gamble1902", "page": "116-117", "fact_key": "held 3b0fba27"},
+    {"species": "Erythroxylum monogynum", "property": "specific gravity, air-dry", "value": "0.88-1.15", "unit": "", "source": "indianwoods2", "page": "5", "fact_key": "uday-wood-113"},
+    {"species": "Erythroxylum monogynum", "property": "specific gravity, air-dry, by specimen", "value": {"North Arcot": 0.88, "Madura": 1.06, "Mysore": 1.09, "Cuddapah 3896": 1.15, "Cuddapah 4067": 0.98}, "unit": "", "source": "indianwoods2", "page": "6", "fact_key": "uday-wood-114"},
+    {"species": "Carissa spinarum", "local_names_in_sources": ["wakoilu, kalikai (Gamble, Tel.)"], "property": "weight", "value": 56, "unit": "lb/ft3", "note": "Saharanpur Siwaliks specimen O 4938", "source": "gamble1902", "page": "480", "fact_key": "uday-wood-109"},
+    {"species": "Carissa spinarum", "property": "growth", "value": "8 to 15", "unit": "rings per inch of radius", "source": "gamble1902", "page": "480", "fact_key": "uday-wood-109"},
+    {"species": "Carissa carandas", "local_names_in_sources": ["kalivi, kalli, kalikai (Gamble, Tel.)", "korinda (Gamble, Hind.)", "vaka (Veligonda survey)"], "property": "weight", "value": null, "unit": "", "note": "Gamble gives no weight", "source": "gamble1902", "page": "479-480"},
+    {"species": "Azadirachta indica (neem)", "property": "weight", "value": "50 to 52", "unit": "lb/ft3", "source": "gamble1902", "page": "143-146", "fact_key": "uday-wood-054"},
+    {"species": "Azadirachta indica (neem)", "property": "growth", "value": 5, "unit": "rings per inch of radius", "source": "gamble1902", "page": "143-146", "fact_key": "uday-wood-054"},
+    {"species": "Azadirachta indica (neem)", "property": "specific gravity, air-dry", "value": "0.72 to 0.83", "unit": "", "source": "indianwoods2", "page": "102", "fact_key": "uday-wood-120"},
+    {"species": "Azadirachta indica (neem)", "property": "specific gravity, oven-dry weight on green volume", "value": 0.693, "unit": "", "note": "Uttar Pradesh sample", "source": "indianwoods2", "page": "330", "fact_key": "uday-wood-118"},
+    {"species": "Azadirachta indica (neem)", "property": "weight at 12% moisture", "value": 833, "unit": "kg/m3", "source": "indianwoods2", "page": "330", "fact_key": "uday-wood-118"},
+    {"species": "Azadirachta indica (neem)", "property": "shrinkage green to oven-dry", "value": {"radial": 4.5, "tangential": 6.2, "volumetric": 11.6}, "unit": "per cent", "source": "indianwoods2", "page": "330", "fact_key": "uday-wood-118"},
+    {"species": "Azadirachta indica (neem)", "property": "shrinkage", "value": {"tangential": 12.74, "radial": 6.26, "longitudinal": 1.15, "volumetric": 19.12}, "unit": "per cent", "note": "north-eastern Nigeria, 135 specimens; differs from Indian Woods: show both, never average", "source": "akpan2007", "page": "152 (abstract)", "fact_key": "uday-wood-143"},
+    {"species": "Azadirachta indica (neem)", "property": "shrinkage coefficient", "value": {"tangential": 0.00674, "radial": 0.00339, "longitudinal": 0.00061}, "unit": "per 1 per cent moisture change", "source": "akpan2007", "page": "152 (abstract)", "fact_key": "uday-wood-144"},
+    {"species": "Azadirachta indica (neem)", "property": "density", "value": {"min": 629, "max": 732, "mean": 672}, "unit": "kg/m3", "note": "trees irrigated with treated wastewater", "source": "hassan2019", "page": "Results", "fact_key": "uday-wood-145"},
+    {"species": "Azadirachta indica (neem)", "property": "static bending, modulus of rupture", "value": {"green": 728.7, "air-dry": 913.9}, "unit": "kg/cm2", "source": "indianwoods2", "page": "331", "fact_key": "uday-wood-119"},
+    {"species": "Azadirachta indica (neem)", "property": "modulus of elasticity", "value": {"green": 85200, "air-dry": 98600}, "unit": "kg/cm2", "source": "indianwoods2", "page": "331", "fact_key": "uday-wood-119"},
+    {"species": "Azadirachta indica (neem)", "property": "compression parallel to grain, max. crushing stress", "value": {"green": 400.0, "air-dry": 480.8}, "unit": "kg/cm2", "source": "indianwoods2", "page": "331", "fact_key": "uday-wood-119"},
+    {"species": "Azadirachta indica (neem)", "property": "impact bending, max. drop of a 22.68 kg hammer", "value": {"green": 124, "air-dry": 104}, "unit": "cm", "source": "indianwoods2", "page": "331", "fact_key": "not proposed"}
+  ],
+  "missing": [
+    "Janka or side hardness for every candidate (Indian Woods vol. II has no hardness column; volumes for Apocynaceae and Rubiaceae not found online)",
+    "Shrinkage and strength for Wrightia tinctoria, Gardenia, Erythroxylum monogynum and Carissa",
+    "Global Wood Density Database (Zanne and others 2009, Dryad doi 10.5061/dryad.234): Dryad refused download (401, 403)",
+    "Pearson and Brown 1932: no online copy found; quoted only through Indian Woods for neem's seasoning"
+  ]
+}
