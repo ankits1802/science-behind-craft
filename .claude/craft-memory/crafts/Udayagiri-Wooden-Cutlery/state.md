@@ -22,3 +22,31 @@ Blocker (resolved 2026-12-04 about 17:10 UTC, when the owner paid Gemini; the pr
 - **Frame.** It holds slots 01 to 16, and 17-differ inside Sources.
 - **Wave 2.** Four lanes, at most 300 proposals, keys continuing.
 - **Next.** The settle pass, once the queue drains; then the build lanes.
+
+## 2026-12-04, about 21:00 UTC: all seventeen chapters built
+
+**Builders** (eight lanes, notes in `build-*.md`):
+- open: masthead, 1, 2;
+- wood: 3, 4;
+- making: 6, 7;
+- water: 5, 8;
+- place: 9, 10;
+- history: 11, 12;
+- people: 13, 15;
+- tail: 14, 16, 17.
+
+**The stitch command, with the five kin crafts:**
+```
+node .claude/craft-memory/crafts/Udayagiri-Wooden-Cutlery/stitch.mjs --fetch --strict --with Channapatna-Toys-Dolls --with Sanganeri-Hand-Block-Printing --with Bagru-Hand-Block-Print --with Kutch-Ajrakh --with Agra-Marble-Inlay
+```
+It gives 543 cited sentences, 117 sources and 70 numbered figures.
+
+**Settle pass.** 37 QUOTES refusals were resent: 29 published, and 8 refused again on NOVELTY or DUPLICATE. See `research-settled.md`.
+
+**Source classes.** All 107 own sources are classed, titled and grouped by work (`source-classes.json`, `source-titles.json`, `source-works.json`): A 31, B 63, C 13.
+
+**The gate's limit.** It refuses general wood science and the plastic rules as "too general to teach a reader anything about this craft". The wood chapters tell only what sources tie to these woods or this craft.
+
+**Wave 3 is running:** three lanes mining the Centre's report, sections 5 to 14 (keys `uday-rpa`, `uday-rpb`, `uday-rpc`).
+
+**Next:** integration, then review round 1.
