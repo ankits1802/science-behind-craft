@@ -346,7 +346,7 @@ function chapterParts(file) {
   if (closeOf(file.html, 0, "section") !== file.html.length) fail(`${where} must hold one <section class="kv-ch" ...> and nothing around it`);
   const tag = opening(file.html, 0);
   const id = attribute(tag, "id");
-  if (!/\bkv-ch\b/.test(attribute(tag, "class") ?? "")) fail(`${where}: its section needs class="kv-ch"`);
+  if (!/(^|\s)(kv-ch|kv-part)(\s|$)/.test(attribute(tag, "class") ?? "")) fail(`${where}: its section needs class="kv-ch", or class="kv-part" for a part set inside the frame`);
   if (!id || !/^[a-z][a-z0-9-]*$/.test(id)) fail(`${where}: its section needs an id in lower case with hyphens`);
   if (!attribute(tag, "data-label") || !attribute(tag, "data-rail")) fail(`${where}: its section needs data-label (the menu's title) and data-rail (the rail's short label)`);
   const ids = new Set([...file.html.matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]));
