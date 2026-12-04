@@ -110,6 +110,17 @@ Round 1's defects are in `review-round1.md` beside this file, D1 to D60, from re
 - **No blank column at 1440, and labels of 12 px or more at 360** (D6, D8, D26, D27, D36, D40, D45, D54).
 - **Every chapter has an opener picture** where the storyboard gives one (D15).
 
+## Rules from Agra's review round 2 (2026-12-04)
+
+Round 2's defects are in `review-round2.md` beside this file, D1 to D28, from render 47229349742 of commit e297b735. 17 of 18 chapters passed; chapter 7, abrasive, bow and glue, failed. The review numbers chapters with the masthead as 01, so its chapter NN is file NN-1.
+
+- **Marble is white in both themes, and what is drawn on it keeps its own ink (D3).** A drawing set on white Makrana marble keeps the marble white in dark mode. So its lines, labels, grooves and glue on the marble must use fixed dark material colours (`--dye-agra-soot`, `--dye-agra-black-marble`, the stone tokens), never theme ink (`--ink-*`), which turns light in dark mode and vanishes on the white.
+- **No blank column at 1440 (D8, D11, D13, D16, D18, D20, D21, D24):** a drawing narrower than its panel is widened, or its notes are set beside it.
+- **Draw at a size the point can be seen (D7, D10, D12, D15, D28):** the groove, the glue and a scratch are drawn large enough to read at rest.
+- **No stock forms the storyboard ruled out (D26).**
+- **Hands are drawn as hands, with fingers, from the field photographs (D17, D27).**
+- **No new facts can be published until the site's embedding service is restored.** Fix from published facts only.
+
 ## Fix lanes
 
 - Each fix lane works on `craft-lane/agr-fix-<lane>` from `deploy/craft/Agra-Marble-Inlay`, touching only its own chapters' files and their figure scripts, plus `img/`.
