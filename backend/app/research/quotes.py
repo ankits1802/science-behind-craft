@@ -12,6 +12,7 @@ from .stated_figures import (
 from .storable import storable_text
 
 __all__ = [
+    "FORMULA",
     "QUOTE_MIN_CHARS",
     "QUOTE_OVERLAP_MIN",
     "content_stem",

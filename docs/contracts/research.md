@@ -540,7 +540,11 @@ How the sandbox applies the rules:
   form objects, fonts' Unicode maps and Type 1 font files; no single stream past it either);
   parsing runs in two spawned worker processes (`fetcher/parsing`), a worker killed when the time
   limit fires and replaced, and replaced after 200 parses;
-  encrypted, broken or text-less documents, and pages with no main text, are `PARSE_FAILED`.
+  encrypted, broken or text-less documents, and pages with no main text, are `PARSE_FAILED`; so is a
+  PDF whose text layer reads as noise (`research/legible_text.legible_text`, decision 0272), its detail
+  saying its fonts map letters to other glyphs, after a symbol font's codes U+F020 to U+F0FF are read as
+  their Windows-1252 characters where that makes it text. A font's `/Differences` name its glyphs over
+  the encoding built into its program (pypdf 7.2.0).
 
 ### Retrieved text is untrusted (`research/untrusted.py`)
 

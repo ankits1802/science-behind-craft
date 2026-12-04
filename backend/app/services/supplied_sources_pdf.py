@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 from app.core.errors import InvalidInput
 from app.providers.vision_calls import VisionImage
 from app.research.fetcher import PDF_MAX_DECOMPRESSED_BYTES
+from app.research.legible_text import legible_text
 
 if TYPE_CHECKING:
     from pypdf import PageObject, PdfReader
@@ -16,6 +17,7 @@ if TYPE_CHECKING:
 __all__ = [
     "FILE_BYTES_MAX",
     "FILE_TYPES",
+    "ILLEGIBLE",
     "PDF",
     "PDF_PAGES_MAX",
     "SCAN_BATCH",
@@ -38,6 +40,10 @@ PDF_MAGIC = b"%PDF-"
 EXTRACTIONS = asyncio.Semaphore(2)
 NOT_A_PDF = "The file is not a PDF; upload the PDF itself, or supply the text with upload text."
 NO_TEXT = "The PDF has no text layer to read; supply its passages as text instead."
+ILLEGIBLE = (
+    "The PDF's text layer reads as noise because its fonts map letters to other glyphs; "
+    "supply its passages as text instead."
+)
 NO_TEXT_READ = "No text could be read from the PDF's scanned pages; supply its passages as text instead."
 UNREADABLE = "The PDF could not be read ({kind}); supply its passages as text instead."
 ENCRYPTED = "The PDF is encrypted; supply an unlocked copy or its passages as text."
@@ -56,7 +62,7 @@ async def file_text(data: bytes, kind: str, *, scans: ScanReader | None = None) 
         reader = await asyncio.to_thread(_opened, data)
         text = await asyncio.to_thread(_pdf_text, reader)
         if text.strip():
-            return text
+            return _legible(text)
         if scans is None:
             raise InvalidInput(NO_TEXT)
         return await _scanned_text(reader, scans)
@@ -68,6 +74,13 @@ def _plain(data: bytes) -> str:
     except UnicodeDecodeError:
         raise InvalidInput(NOT_UTF8) from None
     return text.replace("\x00", "").strip()
+
+
+def _legible(text: str) -> str:
+    legible = legible_text(text)
+    if legible is None:
+        raise InvalidInput(ILLEGIBLE)
+    return legible
 
 
 def _opened(data: bytes) -> PdfReader:

@@ -774,7 +774,8 @@ as ISBN-13), `access {how (SUBSCRIPTION, INSTITUTION, OWN_COPY, ARCHIVE or BLOCK
   bytes; only its SHA-256 is kept), valid 30 minutes, at `PUT /api/knowledge/supplied-sources/slots/
   {token}` (no session, counted as an anonymous read): a PDF (read with pypdf in a worker thread, two at
   a time, the first 1,000 pages within the fetcher's 100 MB decompression guard, refused when
-  encrypted; a PDF with no text layer is read page by page through the vision route, each page's
+  encrypted, and refused when its text layer reads as noise, as the fetcher's is (decision 0272); a PDF
+  with no text layer is read page by page through the vision route, each page's
   largest picture at most 2,000 pixels a side, four at a time, by the transcribing prompt of
   `providers/scan_reading`, as the supplier's spend; decision 0260) or UTF-8 text, at most 100 MB, cut
   to 1,000,000 characters. The slot is single

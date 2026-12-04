@@ -27,6 +27,7 @@ sources, rows 4, 9, 15, 19, 25, 26, 27, 30, 31, 47, 48, 49, 57, 60, 74 and 76). 
 | Compared crafts researched (row 60) | [0064](0064-quiz-compare-and-shared-science.md) item 3 |
 | Brotli and zstd (row 74) | [0185](0185-a-code-bound-to-its-approver-robots-rules-without-backtracking-and-a-cap-on-inflated-bodies.md) |
 | Listen and hypotheses (row 76) | [0140](0140-voice-and-listen-kept-true.md) item 1 |
+| A supplied PDF whose text layer reads as noise is refused (row 27, later) | [0272](0272-a-pdf-whose-text-layer-reads-as-noise-is-refused-and-a-symbol-font-s-codes-are-read-as-its-letters.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
