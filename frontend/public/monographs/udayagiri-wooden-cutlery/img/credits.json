@@ -29,6 +29,20 @@
       "retrieved": "2026-12-05",
       "changes": "cropped and turned a quarter turn"
     },
+    "carissa-spinarum-fibre-pits-micrograph": {
+      "files": [
+        "carissa-spinarum-fibre-pits-micrograph-500.jpg",
+        "carissa-spinarum-fibre-pits-micrograph-960.jpg"
+      ],
+      "shows": "Fibre pits in both radial and tangential walls of Carissa spinarum wood, under the microscope, with 20 µm scale bars",
+      "author": "TifNefertari",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:63_Fibre_pits_common_in_both_radial_and_tangential_walls_Carissa_spinarum_1822.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
     "end-grain-growth-rings": {
       "files": [
         "end-grain-growth-rings-500.jpg",
@@ -57,6 +71,33 @@
       "retrieved": "2026-12-04",
       "changes": null
     },
+    "erythroxylum-monogynum-cross-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-cross-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-cross-section-micrograph-960.jpg"
+      ],
+      "shows": "Transverse section of Erythroxylum monogynum stem heartwood under the microscope, with the article labels Di (discontinuous line), Ty (tyloses) and DGS (dry gum substance) and a 0.1 mm scale bar (Figure 4 of Sundharamoorthy and others, 2023)",
+      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": "Pharmacognosy Research",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the lower part of the figure, resized"
+    },
+    "erythroxylum-monogynum-end-grain": {
+      "files": [
+        "erythroxylum-monogynum-end-grain-500.jpg"
+      ],
+      "shows": "The end grain of Erythroxylum monogynum heartwood seen whole, its pores as pale specks and its annual rings as darker bands (Figure 3 of Sundharamoorthy and others, 2023)",
+      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": "Pharmacognosy Research",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to a square without the article labels, resized"
+    },
     "erythroxylum-monogynum-foliage": {
       "files": [
         "erythroxylum-monogynum-foliage-500.jpg",
@@ -84,6 +125,20 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": null
+    },
+    "erythroxylum-monogynum-heartwood-pieces": {
+      "files": [
+        "erythroxylum-monogynum-heartwood-pieces-500.jpg",
+        "erythroxylum-monogynum-heartwood-pieces-960.jpg"
+      ],
+      "shows": "Dried stem heartwood of Erythroxylum monogynum from the Jawadhu hills, Vellore district, Tamil Nadu: four split pieces beside a millimetre scale (Figure 2 of Sundharamoorthy and others, 2023)",
+      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": "Pharmacognosy Research",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the article PDF, resized"
     },
     "erythroxylum-monogynum-leafy-twigs": {
       "files": [
@@ -141,6 +196,20 @@
       "retrieved": "2026-12-04",
       "changes": null
     },
+    "erythroxylum-monogynum-radial-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-radial-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-radial-section-micrograph-960.jpg"
+      ],
+      "shows": "Radial longitudinal section of Erythroxylum monogynum heartwood under the microscope, a ray crossing the fibres and vessels, with the article labels and a 0.1 mm scale bar (Figure 6A of Sundharamoorthy and others, 2023)",
+      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": "Pharmacognosy Research",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to panel A, resized"
+    },
     "erythroxylum-monogynum-shrub": {
       "files": [
         "erythroxylum-monogynum-shrub-500.jpg",
@@ -168,6 +237,33 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": null
+    },
+    "erythroxylum-monogynum-tangential-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-tangential-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-tangential-section-micrograph-960.jpg"
+      ],
+      "shows": "Tangential longitudinal section of Erythroxylum monogynum heartwood under the microscope, with the article labels for vessels, fibres, rays, tyloses and crystals and a 0.1 mm scale bar (Figure 5A of Sundharamoorthy and others, 2023)",
+      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": "Pharmacognosy Research",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to panel A, resized"
+    },
+    "film-block-blank-and-rough-spoon": {
+      "files": [
+        "film-block-blank-and-rough-spoon-500.jpg"
+      ],
+      "shows": "A block, a sawn blank and a carved spoon with holes drilled in its handle, from the Udayagiri carvers’ demonstration",
+      "author": "Still from the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform’s film of the First Craft Toolkit Workshop (Srishti O Anusandhan), IIT Kharagpur, 2026; Udayagiri artisans at work",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped from the still film-sequence-block-to-spoon to its left three pieces"
     },
     "film-cleaning-hands": {
       "files": [
@@ -1300,6 +1396,20 @@
       "retrieved": "2026-12-04",
       "changes": "resized"
     },
+    "workshop-geometric-lattice-fork-handle-detail-162wk9": {
+      "files": [
+        "workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg",
+        "workshop-geometric-lattice-fork-handle-detail-162wk9-960.jpg"
+      ],
+      "shows": "Detail of the pierced handle of the Geometric Openwork Lattice Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
+      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
+    },
     "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9": {
       "files": [
         "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg",
@@ -1355,6 +1465,20 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-04",
       "changes": "resized"
+    },
+    "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x": {
+      "files": [
+        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg",
+        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-960.jpg"
+      ],
+      "shows": "Detail of the pierced handle of the Heart Openwork Jali Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
+      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
     },
     "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk": {
       "files": [
@@ -1426,33 +1550,19 @@
       "retrieved": "2026-12-04",
       "changes": "resized"
     },
-    "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x": {
+    "wrightia-tinctoria-in-flower-nellore": {
       "files": [
-        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg",
-        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-960.jpg"
+        "wrightia-tinctoria-in-flower-nellore-500.jpg",
+        "wrightia-tinctoria-in-flower-nellore-960.jpg"
       ],
-      "shows": "Detail of the pierced handle of the Heart Openwork Jali Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026",
-      "licence": "IIT Kharagpur project documentation, published by the Centre",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
-      "via": "the Centre's project Drive",
+      "shows": "Wrightia tinctoria in flower, photographed at Narasimha Konda near Nellore; the photographer gives its Telugu names as tella pala and reppala",
+      "author": "Lalithamba from India",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wrightia_tinctoria_(Roxb.)R.Br._-_Flickr_-_lalithamba.jpg",
+      "via": "Wikimedia Commons",
       "retrieved": "2026-12-05",
-      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
-    },
-    "workshop-geometric-lattice-fork-handle-detail-162wk9": {
-      "files": [
-        "workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg",
-        "workshop-geometric-lattice-fork-handle-detail-162wk9-960.jpg"
-      ],
-      "shows": "Detail of the pierced handle of the Geometric Openwork Lattice Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026",
-      "licence": "IIT Kharagpur project documentation, published by the Centre",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-05",
-      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
+      "changes": "cropped to remove the watermark line at the foot"
     }
   }
 }
