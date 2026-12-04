@@ -4,6 +4,17 @@ BP.figure('fig-ppl-body', function (fig, kit) {
   if (!bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var parts = Array.prototype.slice.call(fig.querySelectorAll('svg [data-r]'));
+  var SAID = {
+    eyes: 'Eyes: close sight for fine work, and poor light bends the neck further. Named in the Centre’s report; not measured.',
+    mouth: 'Nose and mouth: the paper machine’s dust, and coughing, in an artisan’s words. The masks’ fit is unknown.',
+    ears: 'Ears: the noise of the powered machines. Named in the Centre’s report; never measured.',
+    neck: 'Neck: forward bending for close inspection. Named in the Centre’s report; angle and duration not measured.',
+    cloth: 'Loose cloth: a saree caught by the paper machine, in an artisan’s words; the women now wear a uniform kurta.',
+    back: 'Lower back: low seating and forward bending, named in the report; learners are taught to sit on a big mat, an artisan said.',
+    wrists: 'Wrists and forearms: repeated filing, carving, drilling and sanding, and vibration. Named in the report; not measured.',
+    fingers: 'Fingers and thumb: pinch grip and narrow blanks, named in the report; the tools cut everyone at first, an artisan said.',
+    legs: 'Legs: a tool can strike the leg and pierce it, an artisan said.'
+  };
   var shown = '';
 
   function mark(region) {
@@ -22,9 +33,7 @@ BP.figure('fig-ppl-body', function (fig, kit) {
       var next = shown === region ? '' : region;
       mark(next);
       focusable(button);
-      var share = button.querySelector('b') ? button.querySelector('b').textContent : '';
-      var name = button.textContent.replace(share, '').trim();
-      kit.say(next ? name + ': ' + share + ' of the 100 artisans reported symptoms there. Marked on the carver.' : 'No part of the body marked.');
+      kit.say(next ? SAID[next] : 'No place marked.');
     });
   });
 
