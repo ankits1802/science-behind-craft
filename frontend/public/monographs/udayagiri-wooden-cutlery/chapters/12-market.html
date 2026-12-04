@@ -1,0 +1,268 @@
+<section class="kv-ch" id="market" data-label="Market and the GI" data-rail="Market" aria-labelledby="market-h">
+<style>
+#market .fig-body svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+#market .lead { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#market .m-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#market .m-key li { position: relative; min-width: 0; padding-inline-start: 14px; border-inline-start: 1px solid var(--rule-strong); }
+#market .m-key .who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+#market .fig-legend { margin-bottom: var(--space-4); }
+#market .m-note { margin-top: var(--space-3); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-mkt-file .fig-body svg { max-width: 420px; }
+#fig-mkt-file .mf-rail { stroke: var(--rule-strong); stroke-width: 2.6; stroke-linecap: round; }
+#fig-mkt-file .mf-tick { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-mkt-file .mf-brk { fill: none; stroke: var(--ink-2); stroke-width: 1.4; }
+#fig-mkt-file .mf-win { fill: var(--chart-series); fill-opacity: 0.45; }
+#fig-mkt-file .mf-ev { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mkt-file .mf-ev.k { fill: var(--ink-1); }
+#fig-mkt-file .mf-rail.dash { stroke-dasharray: 2 5; stroke-width: 2; }
+#fig-mkt-file .mf-valid { fill: var(--chart-emph); }
+#fig-mkt-file .mf-valid-l { stroke: var(--chart-emph); stroke-width: 2; stroke-dasharray: 4 3; }
+#fig-mkt-file .mf-arr { fill: var(--chart-emph); }
+#fig-mkt-file .mf-x { stroke: var(--ink-1); stroke-width: 2; }
+#fig-mkt-file .fig-legend .mf-valid { fill: var(--chart-emph); }
+#fig-mkt-file .fig-legend .mf-rail { stroke: var(--rule-strong); stroke-width: 2.6; }
+#fig-mkt-file .fig-legend .mf-win { fill: var(--chart-series); fill-opacity: 0.45; }
+#fig-mkt-file .fig-legend .mf-ev { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mkt-file .fig-legend .mf-ev.k { fill: var(--ink-1); }
+#fig-mkt-asked .ma-rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; counter-reset: none; }
+#fig-mkt-asked .ma-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-3); padding-block: var(--space-4); border-top: 1px solid var(--ink-1); }
+#fig-mkt-asked .ma-row > * { min-width: 0; }
+#fig-mkt-asked .ma-h { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+#fig-mkt-asked .ma-n { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding-inline: 6px; border: 1px solid var(--ink-1); border-radius: 11px; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); letter-spacing: 0; }
+#fig-mkt-asked .ma-q p, #fig-mkt-asked .ma-a p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-mkt-asked .ma-a p + p { margin-top: var(--space-2); }
+#fig-mkt-asked .ma-a { padding-inline-start: var(--space-4); border-inline-start: 2px solid var(--ink-1); }
+#fig-mkt-asked .ma-a.none { border-inline-start: 2px dashed var(--rule-strong); }
+#fig-mkt-asked .ma-a.none p { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-mkt-ring .fig-body svg { max-width: 460px; }
+#fig-mkt-ring .mr-f.a { fill: var(--sunk); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-ring .mr-f.b { fill: var(--ground); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-ring .mr-core { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.6; }
+#fig-mkt-reach .fig-body svg { max-width: 440px; }
+#fig-mkt-reach .rc-trunk { fill: url(#fig-mkt-reach-nm); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-reach .rc-x { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-reach .rc-node { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.8; }
+#fig-mkt-reach .rc-node.big { fill: var(--ink-1); }
+#fig-mkt-reach .rc-br { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-mkt-reach .rc-zone { stroke: var(--rule); stroke-width: 1; }
+#fig-mkt-reach .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#fig-mkt-reach .rc-uae { fill: var(--chart-emph); }
+#fig-mkt-reach .rc-s { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1; }
+#fig-mkt-reach .rc-rest { fill: var(--sunk); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-reach .rc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-mkt-reach .rc-grid > * { min-width: 0; }
+#fig-mkt-reach .rc-state { padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-mkt-reach .rc-state h4 { margin-bottom: var(--space-3); font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-mkt-reach .rc-state svg { max-width: 460px; margin-bottom: var(--space-4); }
+#fig-mkt-reach .fig-legend .rc-trunk { fill: url(#fig-mkt-reach-nm); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-reach .fig-legend .rc-x { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-mkt-price .fig-body svg { max-width: 460px; }
+#fig-mkt-price .pr-axis, #fig-mkt-price .pr-grid { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-mkt-price .pr-u { fill: var(--chart-emph); }
+#fig-mkt-price .pr-c { fill: var(--chart-series); }
+#fig-mkt-price .pr-w { fill: var(--chart-series); fill-opacity: 0.35; stroke: var(--chart-series); stroke-width: 1; }
+#fig-mkt-price .pr-cut { stroke: var(--ground); stroke-width: 2; }
+@media (min-width: 1024px) {
+  #fig-mkt-asked .ma-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-6); }
+}
+@media (min-width: 1200px) {
+  #market .m-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #market .m-split > figcaption { grid-column: 1 / -1; }
+  #market .m-split > .fig-body { grid-column: 1; }
+  #market .m-split > .fig-foot { grid-column: 2; margin-top: 0; }
+  #fig-mkt-reach .rc-grid { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); column-gap: var(--space-6); }
+}
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="market-h">Registered in 2017 and renewed to 2035, after a registry that asked for the science of its woods; sold through fairs, offices and agencies, against Chinese spatulas at ₹50</h2>
+<p class="t-lede"><span class="s" data-src="dabb6df4">The district calls Udayagiri wooden cutlery’s Geographical Indication tag the second in Nellore district, after the Venkatagiri saris in 2009.</span> <span class="s" data-src="e62373ab">Under the One District One Product initiative, the Collector and District Magistrate of SPS Nellore released Rs.10.00 Lakhs as grant in aid on 19th Aug 2022, through the District Minorities Welfare Department, for machinery to improve the production and quality of Udayagiri Wooden Cutlery.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-file" data-facts="adc1d442 54e31595 b165eaf7 55fe1fa0 64ee8d1c 4eb457a5 1f291c42 a051b6c1 303b6e97 c066871a afd12fa1 3132c3d1" aria-labelledby="fig-mkt-file-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-file-t">Filed on 6 March 2015, certified on 27 April 2017 and renewed in December 2025: the registration of GI 522 runs to 5 March 2035</h3>
+<p class="chart-dek"><span class="s" data-src="adc1d442">The registry records Udayagiri Wooden Cutlery’s certificate as number 288, dated 27-04-2017, with the registration valid up to 05-03-2035.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 614" data-fit role="img" aria-labelledby="fig-mkt-file-st fig-mkt-file-sd"><title id="fig-mkt-file-st">The registry’s file on GI 522, on a rail of months from March 2015 to May 2017 and from November 2024 to January 2026, with its registration drawn as a band to 2035</title><desc id="fig-mkt-file-sd">A rail of months runs down the page. 6 March 2015: five documents filed, Form GI-1 among them. 5 May and 16 June 2015: formality checks. 9 July 2015: the applicant’s reply to the checks. 22 September 2015: the examination report, with two months to reply drawn as a shaded stretch. Then more than a year of rail with nothing on it to 25 November 2016: the applicant’s reply and the amended application in Class 20; and 30 November 2016: Geographical Indications Journal 93 advertises it as accepted in Class 08. 27 April 2017: certificate 288, dated 29 April in the registry’s document list; from here a thick band beside the rail marks the registration. The rail breaks to November 2024. 26 November 2024: a notice that the registration would expire on 5 March 2025 and could be renewed for ten years for Rs 3,000. 5 March 2025: the date set for it to expire, a line across the rail. 18 December 2025: renewal details. The band runs on, beyond the rail, to valid to 5 March 2035.</desc><line class="mf-tick" x1="31" y1="150" x2="36" y2="150"/><text class="ax" x="28" y="154" text-anchor="end">2016</text><line class="mf-tick" x1="31" y1="294" x2="36" y2="294"/><text class="ax" x="28" y="298" text-anchor="end">2017</text><line class="mf-tick" x1="31" y1="408" x2="36" y2="408"/><text class="ax" x="28" y="412" text-anchor="end">2025</text><line class="mf-tick" x1="31" y1="552" x2="36" y2="552"/><text class="ax" x="28" y="556" text-anchor="end">2026</text><line class="mf-rail" x1="40" y1="30" x2="40" y2="348"/><path class="mf-brk" d="M33 356L53 351M33 363L53 358"/><line class="mf-rail" x1="40" y1="376" x2="40" y2="552"/><line class="mf-rail dash" x1="40" y1="552" x2="40" y2="598"/><rect class="mf-win" x="33" y="110.3" width="14" height="24"/><rect class="mf-valid" x="47" y="340.3" width="6" height="7.7"/><rect class="mf-valid" x="47" y="376" width="6" height="176"/><line class="mf-valid-l" x1="50" y1="552" x2="50" y2="592"/><path class="mf-arr" d="M45 590L50 598L55 590Z"/><circle class="mf-ev" cx="40" cy="32" r="4.5"/><path class="lead" d="M58 32L58 24.8H63"/><text class="lab strong" x="66" y="28.8">6 Mar 2015 · filed</text><text class="lab" x="66" y="42.8">five documents, Form GI-1 among them</text><circle class="mf-ev" cx="40" cy="55.6" r="4.5"/><circle class="mf-ev" cx="40" cy="71.9" r="4.5"/><path class="lead" d="M58 71.9L58 56.8"/><path class="lead" d="M58 55.6L58 56.8H63"/><text class="lab strong" x="66" y="60.8">5 May and 16 Jun 2015</text><text class="lab" x="66" y="74.8">formality checks</text><circle class="mf-ev" cx="40" cy="81.2" r="4.5"/><path class="lead" d="M58 81.2L58 88.8H63"/><text class="lab strong" x="66" y="92.8">9 Jul 2015 · reply to the checks</text><circle class="mf-ev" cx="40" cy="110.3" r="4.5"/><path class="lead" d="M58 110.3L58 106.8H63"/><text class="lab strong" x="66" y="110.8">22 Sep 2015 · examination</text><text class="lab" x="66" y="124.8">report: two months to reply</text><circle class="mf-ev" cx="40" cy="279.5" r="4.5"/><path class="lead" d="M58 279.5L58 257.4H63"/><text class="lab strong" x="66" y="261.4">25 Nov 2016 · the reply, and</text><text class="lab" x="66" y="275.4">the amended application</text><text class="lab strong" x="66" y="289.4">in Class 20</text><circle class="mf-ev" cx="40" cy="281.4" r="4.5"/><path class="lead" d="M58 281.4L58 303.4H63"/><text class="lab strong" x="66" y="307.4">30 Nov 2016 · Journal 93</text><text class="lab" x="66" y="321.4">advertises it as accepted,</text><text class="lab strong" x="66" y="335.4">in Class 08</text><circle class="mf-ev k" cx="40" cy="340.3" r="5.5"/><path class="lead" d="M58 340.3L58 349.4H63"/><text class="lab strong" x="66" y="353.4">27 Apr 2017 · certificate 288</text><text class="lab" x="66" y="367.4">29 Apr in the document list</text><circle class="mf-ev" cx="40" cy="393.9" r="4.5"/><path class="lead" d="M58 393.9L58 393.7H63"/><text class="lab strong" x="66" y="397.7">26 Nov 2024 · notice:</text><text class="lab" x="66" y="411.7">the registration ends on</text><text class="lab" x="66" y="425.7">5 Mar 2025; Rs 3,000 renews</text><text class="lab" x="66" y="439.7">it for ten years</text><line class="mf-x" x1="33" y1="433.6" x2="57" y2="433.6"/><path class="lead" d="M58 433.6L58 453.7H63"/><text class="lab strong" x="66" y="457.7">5 Mar 2025 · the date set</text><text class="lab" x="66" y="471.7">for it to expire</text><circle class="mf-ev" cx="40" cy="546.7" r="4.5"/><path class="lead" d="M58 546.7L58 542.7H63"/><text class="lab strong" x="66" y="546.7">18 Dec 2025 · renewal details</text><path class="lead" d="M58 598L58 594H63"/><text class="lab strong" x="66" y="598">valid to 5 Mar 2035</text></svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line class="mf-rail" x1="1" y1="6" x2="21" y2="6"/></svg>The file, month by month</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="mf-win" x="1" y="2" width="20" height="8"/></svg>The two months given to reply</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="mf-valid" x="1" y="3" width="20" height="6"/></svg>Registered and valid</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="mf-ev" cx="11" cy="6" r="4"/></svg>A dated document</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="mf-ev k" cx="11" cy="6" r="4.5"/></svg>The certificate</li></ul>
+<ul class="m-key">
+<li><span class="who">Document list, 6 Mar 2015</span><span class="s" data-src="54e31595">The registry’s document list for GI 522 holds five documents dated 06-03-2015: Form GI-1, an authorisation letter or Form GI-10(B), an affidavit, an additional representation and a GI receipt.</span></li>
+<li><span class="who">Examination report, 22 Sep 2015</span><span class="s" data-src="1f291c42">The examination report gave the applicant two months to amend or resubmit the GI application, observe or seek a hearing, failing which the application would be dismissed.</span></li>
+<li><span class="who">Reply, 25 Nov 2016</span><span class="s" data-src="a051b6c1">The applicant’s reply to the GI examination report of 22 September 2015 is dated 25 November 2016 and was filed for the Andhra Pradesh Handicrafts Development Corporation.</span> <span class="s" data-src="303b6e97">The amended GI application of the same date was made in Class 20 for hand-crafted wooden cutlery, in the name of the Andhra Pradesh Handicrafts Development Corporation Limited (Lepakshi).</span></li>
+<li><span class="who">Notice, 26 Nov 2024</span><span class="s" data-src="3132c3d1">The registry’s notice dated November 26, 2024 said the registration of Geographical Indication No: 522 would expire on 05.03.2025 and could be renewed for a further ten years on Form GI 4A with a fee of Rs. 3,000/-.</span></li>
+</ul>
+<details class="differs"><summary>Sources differ: Class 08 or Class 20, and the certificate’s day</summary><div class="differs-body"><p><span class="s" data-src="c066871a">Geographical Indications Journal 93 advertised Udayagiri Wooden Cutlery’s application 522 as accepted, in respect of handcrafted cutlery falling in Class 08.</span> <span class="s" data-src="afd12fa1">The registry’s record lists it as goods of class 20, a handicraft, published in Geographical Indications Journal 93 with an availability date of 30-11-2016.</span> <span class="s" data-src="64ee8d1c">The registry’s document list dates the applicant’s reply to the formality check report 09-07-2015, the certificate of registration 29-04-2017, and the renewal details 18-12-2025.</span></p></div></details>
+<p class="m-note">What the checks and the examination asked, and what came back: <a class="kv-figref inline" href="#fig-mkt-asked" data-fig-ref></a>.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 dated records</summary><div class="fig-scroll" role="region" aria-label="The records, as a table" tabindex="0"><table><caption>The file on GI 522, record by record</caption><thead><tr><th scope="col">Date</th><th scope="col">Record</th></tr></thead><tbody>
+<tr><th scope="row">6 Mar 2015</th><td>Five documents filed: Form GI-1, an authorisation letter or Form GI-10(B), an affidavit, an additional representation, a GI receipt</td></tr>
+<tr><th scope="row">5 May 2015</th><td>Formality check report No. 69</td></tr>
+<tr><th scope="row">16 Jun 2015</th><td>Formality check report No. 115</td></tr>
+<tr><th scope="row">9 Jul 2015</th><td>The applicant’s reply to the formality check report</td></tr>
+<tr><th scope="row">22 Sep 2015</th><td>Examination report: its requirements, and two months to reply</td></tr>
+<tr><th scope="row">25 Nov 2016</th><td>Reply to the examination report, for APHDC</td></tr>
+<tr><th scope="row">25 Nov 2016</th><td>Amended application, Class 20, in the name of APHDC (Lepakshi)</td></tr>
+<tr><th scope="row">30 Nov 2016</th><td>Geographical Indications Journal 93: advertised as accepted, Class 08; the registry’s record gives class 20</td></tr>
+<tr><th scope="row">27 Apr 2017</th><td>Certificate 288 (29 Apr 2017 in the document list)</td></tr>
+<tr><th scope="row">26 Nov 2024</th><td>Notice: the registration would expire on 5 Mar 2025, renewable for ten years for Rs 3,000</td></tr>
+<tr><th scope="row">5 Mar 2025</th><td>The date set for the registration to expire</td></tr>
+<tr><th scope="row">18 Dec 2025</th><td>Renewal details</td></tr>
+<tr><th scope="row">5 Mar 2035</th><td>Registration valid up to</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-mkt-asked" data-facts="641b1bcf b165eaf7 55fe1fa0 c8d1c94a c9f9375a 1e3cde4e 4eb457a5 75b41b3b" aria-labelledby="fig-mkt-asked-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-asked-t">The registry asked whom the applicant spoke for, and for proof of origin, a logo, a map, producers, an undertaking and the science of the woods; the parts of the reply read here answer with three articles, the forest and an undertaking</h3>
+<p class="chart-dek"><span class="s" data-src="641b1bcf">The GI examination report recorded that the Committee acknowledged the reputation of Udayagiri Wooden Cutlery, and that the application would proceed once its requirements were met.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="ma-rows">
+<div class="ma-row">
+<div class="ma-q"><p class="ma-h"><span class="ma-n">1</span>Formality check, 5 May and 16 Jun 2015</p><p><span class="s" data-src="b165eaf7">The GI registry’s formality check report on application 522, referenced 05th May 2015 and 16th June 2015, asked how the applicant represents the producers’ interest and how the Andhra Pradesh Handicraft Development Corporation Limited qualifies as an applicant under Section 11.</span></p></div>
+<div class="ma-a none"><p class="ma-h">On this page</p><p>The applicant, the users and the inspectors round the name: <a class="kv-figref inline" href="#fig-mkt-ring" data-fig-ref></a>.</p></div>
+</div>
+<div class="ma-row">
+<div class="ma-q"><p class="ma-h"><span class="ma-n">4</span>Formality check, 5 May and 16 Jun 2015</p><p><span class="s" data-src="55fe1fa0">The GI registry’s formality check of June 2015 asked for documentary proof of the product’s origin, such as gazetteers, published books and records, with the use of the name Udayagiri Wooden Cutlery.</span></p></div>
+<div class="ma-a none"><p class="ma-h">On this page</p><p>Udayagiri’s spoons in Gamble’s manual and the claimed ages: <a class="kv-figref inline" href="#fig-hist-ages" data-fig-ref></a>.</p></div>
+</div>
+<div class="ma-row">
+<div class="ma-q"><p class="ma-h"><span class="ma-n">2, 3</span>Examination report, 22 Sep 2015</p><p><span class="s" data-src="c8d1c94a">The GI examination report asked for the characterization of the raw materials used, and for how they differ from other products in scientific behaviour, with their mineralogical or chemical difference.</span></p></div>
+<div class="ma-a"><p class="ma-h">Reply, 25 Nov 2016</p><p><span class="s" data-src="c9f9375a">To the registry’s request to characterize the raw materials, the applicant pointed to three articles: a timber identification manual for Kerala, Uttar Pradesh and Rajasthan, a paper on environmental friendliness in handicrafts, and a tree-diversity survey of northern Andhra Pradesh.</span></p><p><span class="s" data-src="1e3cde4e">In its reply, the applicant said Udayagiri cutlery is made of woods available only in the nearby forest, and that the art is passed down hereditarily from the artisans’ forefathers.</span></p><p class="ma-h">On this page: the trees and their names, <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a>; <a href="#cells">inside the wood</a>; <a href="#water">water in the wood</a></p></div>
+</div>
+<div class="ma-row">
+<div class="ma-q"><p class="ma-h"><span class="ma-n">1, 4, 5, 6</span>Examination report, 22 Sep 2015</p><p><span class="s" data-src="4eb457a5">The GI examination report of 2015 also asked for a logo, a map of the production area giving its longitude and latitude, a list of producers, and an undertaking to abide by environmental legislation.</span></p></div>
+<div class="ma-a"><p class="ma-h">Reply, 25 Nov 2016</p><p><span class="s" data-src="75b41b3b">Representing Udayagiri’s artisans, the Andhra Pradesh Handicrafts Development Corporation undertook to the GI registry to abide by present and future laws, including mines, forestry, mineral and environmental legislation.</span></p><p class="ma-h">On this page: the GI’s coordinates, <a class="kv-figref inline" href="#fig-place-coord" data-fig-ref></a>; <a href="#people">the people</a></p></div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 requirements</summary><div class="fig-scroll" role="region" aria-label="The requirements, as a table" tabindex="0"><table><caption>What the registry asked, item by item, and the reply on file</caption><thead><tr><th scope="col">Item</th><th scope="col">Asked</th><th scope="col">In the parts of the reply of 25 Nov 2016 read here</th></tr></thead><tbody>
+<tr><th scope="row">Formality check, 1 and 1(a)</th><td>How the applicant represents the producers’ interest, and how APHDC qualifies under Section 11</td><td>–</td></tr>
+<tr><th scope="row">Formality check, 4</th><td>Proof of origin: gazetteers, published books and records, with the name</td><td>–</td></tr>
+<tr><th scope="row">Examination, 1</th><td>A logo</td><td>–</td></tr>
+<tr><th scope="row">Examination, 2</th><td>The characterization of the raw materials</td><td>Three articles</td></tr>
+<tr><th scope="row">Examination, 3</th><td>The source of the raw material, and its scientific, mineralogical or chemical difference</td><td>Woods of the nearby forest only; a hereditary art</td></tr>
+<tr><th scope="row">Examination, 4</th><td>A map giving longitude and latitude</td><td>–</td></tr>
+<tr><th scope="row">Examination, 5</th><td>A list of producers</td><td>–</td></tr>
+<tr><th scope="row">Examination, 6</th><td>An undertaking to abide by environmental legislation</td><td>APHDC’s undertaking</td></tr>
+<tr><th scope="row">Examination, 7</th><td>The Committee acknowledged the reputation</td><td>not a requirement</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-ring" data-facts="5163687d f641c522 ef258603 b36e1429 5127b98f c4805267 3b9cd5ff ec1352d8" aria-labelledby="fig-mkt-ring-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-ring-t">Round the name: a state corporation applied, two users are authorised, ten members are proposed to inspect, and the artisans inspect their own work</h3>
+<p class="chart-dek"><span class="s" data-src="5163687d">Udayagiri’s GI application was made by the Andhra Pradesh Handicrafts Development Corporation Limited, a state government undertaking, and facilitated by the Andhra Pradesh Technology Development &amp; Promotion Centre (APTDC).</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 282" data-fit role="img" aria-labelledby="fig-mkt-ring-st fig-mkt-ring-sd"><title id="fig-mkt-ring-st">The name and those the GI’s records place round it, as four frames nested round the registered name</title><desc id="fig-mkt-ring-sd">At the centre, the registered name, Udayagiri Wooden Cutlery, GI 522. Round it four frames, in the order the records give the roles: 1, the applicant, the Andhra Pradesh Handicrafts Development Corporation (Lepakshi), facilitated by the Andhra Pradesh Technology Development and Promotion Centre; 2, the authorised users, TRIFED’s regional office in Hyderabad and a second user numbered AU/58912/GI/522/2; 3, the proposed inspection body of ten members; 4, the producers, whose artisans and chief artisans inspect the work, and their cooperative society. The nesting shows the roles, not a ranking any source states.</desc><rect class="mr-f a" x="2" y="2" width="324" height="278" rx="3"/><text class="lab strong" x="12" y="20">4 · Producers and their cooperative</text><text class="lab" x="12" y="34">artisans and chief artisans inspect the work</text><rect class="mr-f b" x="16" y="44" width="296" height="222" rx="3"/><text class="lab strong" x="26" y="62">3 · Proposed inspection body</text><text class="lab" x="26" y="76">ten members</text><rect class="mr-f a" x="30" y="86" width="268" height="166" rx="3"/><text class="lab strong" x="40" y="104">2 · Authorised users</text><text class="lab" x="40" y="118">TRIFED Hyderabad · AU/58912/GI/522/2</text><rect class="mr-f b" x="44" y="128" width="240" height="110" rx="3"/><text class="lab strong" x="54" y="146">1 · Applicant: APHDC (Lepakshi)</text><text class="lab" x="54" y="160">facilitated by APTDC</text><rect class="mr-core" x="58" y="170" width="212" height="54" rx="3"/><text class="lab strong" x="164" y="192" text-anchor="middle">Udayagiri Wooden Cutlery</text><text class="lab" x="164" y="206" text-anchor="middle">GI 522, registered</text></svg></div>
+<div class="fig-foot">
+<ul class="m-key">
+<li><span class="who">1 · Lepakshi Handicrafts</span><span class="s" data-src="ef258603">Lepakshi Handicrafts states that the Andhra Pradesh Handicrafts Development Corporation was established in 1981 by the Government of Andhra Pradesh, and is named after the historic Lepakshi temple.</span></li>
+<li><span class="who">2 · GI registry, authorised users</span><span class="s" data-src="b36e1429">TRIFED’s Regional Office in Hyderabad, of the Ministry of Tribal Affairs, is a registered authorised user of the Udayagiri Wooden Cutlery GI, and the registry lists a second authorised user, AU/58912/GI/522/2.</span></li>
+<li><span class="who">3 · GI application</span><span class="s" data-src="5127b98f">Udayagiri’s GI application proposes a ten-member inspection body, with members from APHDC, the cutlery cooperative, the Chaitanya Jyothi Society and the Development Commissioner of Handicrafts, and producers including a national awardee and a senior artisan.</span></li>
+<li><span class="who">4 · GI application</span><span class="s" data-src="c4805267">Under the GI’s internal quality control, Udayagiri cutlery is inspected by the artisans themselves as the best judges of their products, and the chief artisans inspect its quality.</span> <span class="s" data-src="3b9cd5ff">The artisans have formed a society, the Udayagiri Cutlery Mutual Aided Cooperative Society.</span> <span class="s" data-src="ec1352d8">The district’s ODOP page says no quality assurance labs, certification labs, processing units or quality infrastructure are available for Udayagiri Wooden Cutlery.</span></li>
+</ul>
+<details class="differs"><summary>Sources differ: one applicant, or two</summary><div class="differs-body"><p><span class="s" data-src="f641c522">The district says the AP Technology Development and Promotion Centre and the AP Handicrafts Development Corporation jointly applied for the cutlery’s GI tag on behalf of the craftsmen in March 2015.</span></p></div></details>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 4 roles</summary><div class="fig-scroll" role="region" aria-label="The roles, as a table" tabindex="0"><table><caption>Who the GI’s records place round the name</caption><thead><tr><th scope="col">Role</th><th scope="col">Holder</th><th scope="col">Record</th></tr></thead><tbody>
+<tr><th scope="row">1 · Applicant</th><td>Andhra Pradesh Handicrafts Development Corporation Limited (Lepakshi), facilitated by APTDC</td><td>GI Journal 93</td></tr>
+<tr><th scope="row">2 · Authorised users</th><td>TRIFED Regional Office, Hyderabad; AU/58912/GI/522/2</td><td>GI registry</td></tr>
+<tr><th scope="row">3 · Inspection body, proposed</th><td>Ten members: APHDC, the cooperative, the Chaitanya Jyothi Society, the Development Commissioner of Handicrafts, a national awardee and a senior artisan among them</td><td>GI Journal 93</td></tr>
+<tr><th scope="row">4 · Producers</th><td>The artisans and chief artisans; the Udayagiri Cutlery Mutual Aided Cooperative Society</td><td>GI Journal 93</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="038f265b">Under One District One Product, a DPIIT initiative to select, brand and promote at least one product per district, Udayagiri Wooden Cutlery is SPSR Nellore’s primary product, the Lok Sabha was told on 21 July 2026.</span> <span class="s" data-src="33843d15">The Deccan Chronicle reports it selected as the first-priority product under the Centre’s One District One Product initiative.</span> <span class="s" data-src="5f713eba">An Udayagiri artisan said the Handicrafts office and Lepakshi support the artisans well in their district, and that fairs are offered first to Udayagiri.</span></p><p><span class="s" data-src="076d330a">The district names the departments giving the cutlery’s artisans institutional support, among them Minorities Welfare, Industries, NABARD, APHDC, NIFT Hyderabad, the National Design Corporation and the Export Promotion Council for Handicraft.</span> <span class="s" data-src="29cc27d4">It says the Government of India gives the artisans financial support under the Pradhana Mantri Mudra Yojana.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-mkt-reach" data-facts="7313e719 4db7a042 813fdc52 ea21a3a6 c2dafb16 b81f2b15 7d48f116 654184bc 547a2878 eab53eba b691221b 19f396c3 c228bff9" aria-labelledby="fig-mkt-reach-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-reach-t">From one bench to fairs across India and buyers in three countries; how much goes each way, no source measures</h3>
+<p class="chart-dek"><span class="s" data-src="7313e719">Udayagiri cutlery’s exports are largely routed through third-party agencies, which restricts the artisans’ direct access to international buyers.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="rc-grid">
+<div><svg viewBox="0 0 328 440" data-fit role="img" aria-labelledby="fig-mkt-reach-st fig-mkt-reach-sd"><title id="fig-mkt-reach-st">The routes from the bench to the buyer, drawn as one line with its stops, from the town to abroad</title><desc id="fig-mkt-reach-sd">One line runs down from the bench at Udayagiri, cross-hatched along its length because no source measures how much of the work goes each way. Its stops: the artisans’ own marketing, with visiting cards and orders of 100 pieces. In Andhra Pradesh: the Handicrafts head office in Tirupati, which sends the work on, even to Delhi; Lepakshi, the state corporation, with emporiums in New Delhi and Kolkata, an online platform and exhibitions for One District One Product. In India: fairs and exhibitions across the country, a fair in Surat and calls from Lucknow; online, where sellers need GST, with Amazon and Flipkart planned and the GeM ODOP Bazaar. Abroad: third-party agencies, and France, Italy and the UAE.</desc><defs><pattern id="fig-mkt-reach-nm" width="6" height="6" patternUnits="userSpaceOnUse"><path class="rc-x" d="M0 0L6 6M6 0L0 6"/></pattern></defs><rect class="rc-trunk" x="16" y="30" width="8" height="376"/><circle class="rc-node big" cx="20" cy="30" r="9"/><path class="rc-br" d="M29 30H36"/><text class="lab strong" x="40" y="34">the bench, Udayagiri</text><circle class="rc-node" cx="20" cy="66" r="6"/><path class="rc-br" d="M26 66H36"/><text class="lab strong" x="40" y="70">their own marketing</text><text class="lab" x="40" y="84">visiting cards; orders of 100 pieces</text><line class="rc-zone" x1="36" y1="96" x2="326" y2="96"/><text class="lab k" x="40" y="110">Andhra Pradesh</text><circle class="rc-node" cx="20" cy="130" r="6"/><path class="rc-br" d="M26 130H36"/><text class="lab strong" x="40" y="134">Handicrafts head office, Tirupati</text><text class="lab" x="40" y="148">sends the work on, even to Delhi</text><circle class="rc-node" cx="20" cy="178" r="6"/><path class="rc-br" d="M26 178H36"/><text class="lab strong" x="40" y="182">Lepakshi (APHDC)</text><text class="lab" x="40" y="196">emporiums in New Delhi and Kolkata;</text><text class="lab" x="40" y="210">an online platform; ODOP exhibitions</text><line class="rc-zone" x1="36" y1="228" x2="326" y2="228"/><text class="lab k" x="40" y="242">India</text><circle class="rc-node" cx="20" cy="262" r="6"/><path class="rc-br" d="M26 262H36"/><text class="lab strong" x="40" y="266">fairs and exhibitions</text><text class="lab" x="40" y="280">across the country; a fair in Surat;</text><text class="lab" x="40" y="294">calls from Lucknow</text><circle class="rc-node" cx="20" cy="322" r="6"/><path class="rc-br" d="M26 322H36"/><text class="lab strong" x="40" y="326">online</text><text class="lab" x="40" y="340">needs GST; Amazon and Flipkart planned;</text><text class="lab" x="40" y="354">the GeM ODOP Bazaar</text><line class="rc-zone" x1="36" y1="372" x2="326" y2="372"/><text class="lab k" x="40" y="386">Abroad</text><circle class="rc-node" cx="20" cy="406" r="6"/><path class="rc-br" d="M26 406H36"/><text class="lab strong" x="40" y="410">third-party agencies</text><text class="lab" x="40" y="424">France, Italy and the UAE</text></svg>
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="rc-trunk" x="1" y="2" width="20" height="8"/></svg>A route whose share no source measures</li></ul></div>
+<div>
+<ul class="m-key">
+<li><span class="who">Their own marketing</span><span class="s" data-src="4db7a042">An Udayagiri artisan said they market their work by explaining it and giving customers a visiting card, and customers who like the wood then order, for example 100 pieces.</span></li>
+<li><span class="who">Tirupati</span><span class="s" data-src="813fdc52">An Udayagiri artisan said the artisans cannot move forward without the support of Handicrafts, whose head office in Tirupati registers them as Udayagiri Wooden Cutlery and sends their work everywhere, even to Delhi.</span></li>
+<li><span class="who">Lepakshi</span><span class="s" data-src="c2dafb16">The Hans India reported that Udayagiri’s cutlery artisans were providing stock to Lepakshi and to private traders in the state.</span> <span class="s" data-src="ea21a3a6">Lepakshi Handicrafts says it has partnerships with over 5,000 artisans across Andhra Pradesh, emporiums in cities including New Delhi and Kolkata, and an online platform.</span> <span class="s" data-src="b81f2b15">In July 2026 the Commerce ministry told the Lok Sabha that the A.P. Handicrafts Development Corporation organises district and state exhibitions and training programmes to promote and market ODOP products.</span></li>
+<li><span class="who">Fairs and exhibitions</span><span class="s" data-src="547a2878">Ghousia Begum told The Hans India that the artisans sell their products and secure orders at exhibitions across the country, and plan tie-ups with Amazon and Flipkart using the GI tag.</span> <span class="s" data-src="7d48f116">An Udayagiri artisan said people who see their work in photographs call them from Lucknow and elsewhere, inviting them to fairs of three or ten days, such as one in Surat.</span> The cities of its fairs, by their distance from Udayagiri: <a class="kv-figref inline" href="#fig-place-far" data-fig-ref></a>.</li>
+<li><span class="who">Online</span><span class="s" data-src="654184bc">To sell online, the artisan said, they must get GST, because without GST no one buys their work even if they want to.</span> <span class="s" data-src="eab53eba">ODOP products, Andhra Pradesh’s among them, are promoted through domestic and international exhibitions and e-commerce onboarding to the Government eMarketplace’s ODOP Bazaar, the Lok Sabha was told in July 2026.</span></li>
+<li><span class="who">Abroad</span><span class="s" data-src="b691221b">The GI tag opened export opportunities for Udayagiri wooden cutlery to countries such as France, Italy and the UAE.</span></li>
+</ul>
+<div class="rc-state">
+<h4>Andhra Pradesh’s handicraft exports, 2024-25</h4>
+<svg viewBox="0 0 328 74" data-fit role="img" aria-labelledby="fig-mkt-reach-bt fig-mkt-reach-bd"><title id="fig-mkt-reach-bt">Andhra Pradesh’s handicraft exports in 2024-25 by destination, as one bar of 100 per cent</title><desc id="fig-mkt-reach-bd">One bar, the whole of the state’s handicraft exports of Rs 134.7 crore in 2024-25: the UAE 16.2 per cent, Germany 14.1 per cent and Sweden 10.1 per cent, then the other destinations together.</desc><rect class="rc-uae" x="4" y="34" width="51.8" height="16"/><path class="lead" d="M5 17V34"/><text class="lab" x="8" y="14">UAE 16.2%</text><rect class="rc-s" x="55.8" y="34" width="45.1" height="16"/><path class="lead" d="M56.8 31V34"/><text class="lab" x="59.8" y="28">Germany 14.1%</text><rect class="rc-s" x="101" y="34" width="32.3" height="16"/><path class="lead" d="M102 17V34"/><text class="lab" x="105" y="14">Sweden 10.1%</text><rect class="rc-rest" x="133.3" y="34" width="190.7" height="16"/><text class="lab" x="137.3" y="66">other destinations</text></svg>
+<ul class="m-key">
+<li><span class="who">DC Handicrafts, State Compendium 2025</span><span class="s" data-src="19f396c3">DC Handicrafts’ State Compendium 2025 records Andhra Pradesh’s handicraft exports in FY 2024-25 at Rs 134.7 crore, in a state of 65,886 artisans and 29 clusters.</span> <span class="s" data-src="c228bff9">In FY 2024-25 the UAE took 16.2%, Germany 14.1% and Sweden 10.1% of Andhra Pradesh’s handicraft exports, and Nellore is listed among the state’s major export districts.</span></li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 7 routes and the state’s 3 largest buyers</summary><div class="fig-scroll" role="region" aria-label="The routes, as a table" tabindex="0"><table><caption>The routes from the bench, and Andhra Pradesh’s export shares</caption><thead><tr><th scope="col">Route</th><th scope="col">Where it reaches</th><th scope="col">Share</th></tr></thead><tbody>
+<tr><th scope="row">Their own marketing</th><td>Customers with a visiting card; orders of 100 pieces</td><td>not measured</td></tr>
+<tr><th scope="row">Handicrafts, Tirupati</th><td>Everywhere, even Delhi</td><td>not measured</td></tr>
+<tr><th scope="row">Lepakshi (APHDC)</th><td>Emporiums in New Delhi and Kolkata; an online platform; ODOP exhibitions</td><td>not measured</td></tr>
+<tr><th scope="row">Fairs and exhibitions</th><td>Across the country; a fair in Surat; calls from Lucknow</td><td>not measured</td></tr>
+<tr><th scope="row">Online</th><td>Needs GST; Amazon and Flipkart planned; the GeM ODOP Bazaar</td><td>not measured</td></tr>
+<tr><th scope="row">Third-party agencies</th><td>France, Italy and the UAE</td><td>not measured</td></tr>
+<tr><th scope="row">The state, all crafts</th><td>The UAE, Germany, Sweden</td><td>16.2%, 14.1%, 10.1% of Rs 134.7 crore</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide m-split" id="fig-mkt-price" data-facts="a3bd3cea b9ee03e3" aria-labelledby="fig-mkt-price-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-mkt-price-t">An Udayagiri spatula sells for 150 and a Chinese one for ₹50</h3>
+<p class="chart-dek"><span class="s" data-src="a3bd3cea">An Udayagiri artisan interviewed at the Centre’s 2026 workshop said customers find Chinese items cheaper: the artisans sell a spatula for 150, while Chinese ones sell for ₹50.</span></p>
+</figcaption>
+<div class="fig-body"><svg viewBox="0 0 328 130" data-fit role="img" aria-labelledby="fig-mkt-price-st fig-mkt-price-sd"><title id="fig-mkt-price-st">Two spatulas on one scale of rupees: Udayagiri’s at 150, a Chinese one at ₹50</title><desc id="fig-mkt-price-sd">Two bars on one scale of rupees from 0 to 150. A spatula from Udayagiri, 150, its bar cut into lengths of 50; a Chinese spatula, ₹50, the length of one of them.</desc><line class="pr-grid" x1="16" y1="104" x2="16" y2="108"/><text class="ax" x="16" y="122" text-anchor="start">0</text><line class="pr-grid" x1="106" y1="104" x2="106" y2="108"/><text class="ax" x="106" y="122" text-anchor="middle">50</text><line class="pr-grid" x1="196" y1="104" x2="196" y2="108"/><text class="ax" x="196" y="122" text-anchor="middle">100</text><line class="pr-grid" x1="286" y1="104" x2="286" y2="108"/><text class="ax" x="286" y="122" text-anchor="middle">150</text><line class="pr-axis" x1="16" y1="104" x2="304" y2="104"/><text class="lab strong" x="16" y="20">a spatula, Udayagiri</text><rect class="pr-u" x="16" y="28" width="270" height="20"/><path class="pr-cut" d="M106 28V48M196 28V48"/><text class="lab strong" x="292" y="43">150</text><text class="lab strong" x="16" y="68">a spatula, Chinese</text><rect class="pr-c" x="16" y="76" width="90" height="20"/><text class="lab strong" x="112" y="91">₹50</text></svg></div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="pr-u" x="1" y="2" width="20" height="8"/></svg>Udayagiri’s spatula, in lengths of 50</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="pr-c" x="1" y="2" width="20" height="8"/></svg>A Chinese spatula</li></ul>
+<ul class="m-key">
+<li><span class="who">District page, 2018</span><span class="s" data-src="e0381c4b">In modern times the rise of plastic and mechanisation substantially reduced the popularity of Udayagiri wooden cutlery.</span></li>
+<li><span class="who">Centre’s workshop, 2026</span><span class="s" data-src="b9ee03e3">Another artisan said a piece given a shining coconut-oil finish sells at the same price as one without it.</span></li>
+<li><span class="who">Centre’s workshop, 2026</span><span class="s" data-src="6c80eac4">An Udayagiri artisan said customers do not buy the old designs, and that visiting masters give workshops showing new models, which the carvers then make.</span></li>
+</ul>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>Both prices</summary><div class="fig-scroll" role="region" aria-label="The prices, as a table" tabindex="0"><table><caption>The prices an artisan gave in 2026, in rupees</caption><thead><tr><th scope="col">What</th><th scope="col">Price</th></tr></thead><tbody>
+<tr><th scope="row">A spatula from Udayagiri</th><td>150</td></tr>
+<tr><th scope="row">A Chinese spatula</th><td>₹50</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
