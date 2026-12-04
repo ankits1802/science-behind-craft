@@ -351,6 +351,32 @@
       "retrieved": "2026-12-05",
       "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
     },
+    "film-drilled-and-finished-spoon-crop": {
+      "files": [
+        "film-drilled-and-finished-spoon-crop-500.jpg"
+      ],
+      "shows": "A spoon drilled but not yet pierced beside a finished pierced spoon, from the film's sequence from block to spoon",
+      "author": "Still from the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform's film of the First Craft Toolkit Workshop (Srishti O Anusandhan), IIT Kharagpur, 2026; Udayagiri artisans at work",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a still from the film, cropped to the two right-hand spoons of the sequence from block to spoon, levels and colour corrected, resized"
+    },
+    "film-tools-files-crop": {
+      "files": [
+        "film-tools-files-crop-500.jpg"
+      ],
+      "shows": "Three slim files and a slim pointed tool from the Udayagiri carver's tools laid out on a cloth",
+      "author": "Still from the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform's film of the First Craft Toolkit Workshop (Srishti O Anusandhan), IIT Kharagpur, 2026; Udayagiri artisans at work",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a still from the film, cropped to the files at the left of the tools laid out, levels and colour corrected, resized"
+    },
     "gardenia-gummifera-flower": {
       "files": [
         "gardenia-gummifera-flower-500.jpg",

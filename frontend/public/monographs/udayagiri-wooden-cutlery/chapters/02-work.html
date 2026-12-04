@@ -4,6 +4,7 @@
 #work .w-rows > p, #work .w-rows > li { padding-block: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #work .w-h { margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #work .fig-body .plate figcaption { margin-top: var(--space-2); }
+#work .w-credit { margin-top: var(--space-2); font: 400 var(--text-caption)/var(--lh-caption) var(--font-ui); color: var(--ink-2); }
 #work .w-wood { fill: var(--dye-uday-white-wood, var(--raised)); }
 #work .w-waste { fill: var(--dye-uday-white-wood, var(--raised)); fill-opacity: 0.4; }
 #work .w-gr { fill: none; stroke: var(--dye-uday-grain, var(--ink-3)); stroke-width: 0.5; stroke-opacity: 0.6; }
@@ -12,6 +13,14 @@
 #work .w-block { fill: none; stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 4 3; vector-effect: non-scaling-stroke; }
 #work .w-dim { fill: none; stroke: var(--ink-1); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #work .w-axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#work .tr-wood { fill: var(--dye-uday-white-wood, var(--raised)); }
+#work .tr-edge { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#work .tr-open { fill: var(--dye-uday-cut, var(--ink-1)); }
+#work .tr-line { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1.4px; vector-effect: non-scaling-stroke; }
+#work .tr-band { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#work .tr-cut { fill: none; stroke: var(--ink-2); stroke-width: 1px; stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+#work .tr-zoom { fill: none; stroke: var(--ink-3); stroke-width: 1px; stroke-dasharray: 2 3; vector-effect: non-scaling-stroke; }
+#work .tr-num { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #fig-gi-set .gs-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
 #fig-gi-set .gs-grid > * { min-width: 0; }
 #fig-gi-set .gs-ph { position: relative; }
@@ -29,17 +38,20 @@
 #fig-gi-set .gs-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-2); padding-inline-start: var(--space-2); border-inline-start: 2px solid transparent; }
 #fig-gi-set .gs-list li.on { border-inline-start-color: var(--ink-1); }
 #fig-gi-set .gs-list b { font: 600 var(--text-label)/1.6 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
-#fig-gi-set .gs-list li > div > p + p { margin-top: var(--space-2); }
-#fig-patterns .pt-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
-#fig-patterns .pt-grid > * { min-width: 0; }
-#fig-patterns .pt-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-patterns .pt-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-patterns .pt-top > * { min-width: 0; }
+#fig-patterns #fig-patterns-film { max-width: 440px; width: 100%; margin-inline: auto; }
+#fig-patterns .pt-trace svg { display: block; width: 100%; max-width: 460px; height: auto; margin-inline: auto; }
+#fig-patterns .pt-key { display: grid; gap: var(--space-2); margin-top: var(--space-3); }
+#fig-patterns .pt-key li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: var(--space-2); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-patterns .pt-key li b { display: grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink-1); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; }
+#fig-patterns .pt-names { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-6); }
 #fig-patterns .pt-names > div { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
 #fig-patterns .pt-words { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block: var(--space-2) var(--space-3); }
 #fig-patterns .pt-words li { font: italic 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
-#fig-patterns .pt-names p.pt-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
-#fig-patterns .pt-names p.pt-s + p.pt-s { margin-top: var(--space-2); }
-#fig-patterns .pt-why { margin-bottom: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--ink-1); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
-#fig-patterns .pt-book { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-patterns .pt-s { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-patterns .pt-s + .pt-s { margin-top: var(--space-2); }
+#fig-patterns .pt-book { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-6); }
 #fig-patterns .pt-book .plate { min-width: 0; }
 #fig-patterns .pt-ph { position: relative; aspect-ratio: 3.2 / 1; overflow: hidden; }
 #fig-patterns .pt-ph img { position: absolute; max-width: none; height: auto; }
@@ -53,9 +65,13 @@
 #fig-range .rg-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-range .rg-grid > * { min-width: 0; }
 #fig-range .rg-six svg { display: block; width: 100%; max-width: 640px; height: auto; margin-inline: auto; }
-#fig-range .rg-gal { columns: 2; column-gap: var(--space-4); }
-#fig-range .rg-gal .plate { break-inside: avoid; margin-bottom: var(--space-4); }
+#fig-range .rg-gal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-4); }
+#fig-range .rg-gal > * { min-width: 0; }
+#fig-range .rg-gal .ph { aspect-ratio: 4 / 3; background: var(--raised); border-radius: var(--radius-plate); overflow: hidden; }
+#fig-range .rg-gal .ph img { width: 100%; height: 100%; object-fit: contain; }
 #fig-range .rg-gal .cap { font-size: var(--text-label); }
+#fig-range .rg-note { padding: var(--space-3); border: 1px dashed var(--rule-strong); border-radius: var(--radius-plate); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-range .rg-note b { display: block; margin-bottom: var(--space-1); font-weight: 600; }
 #fig-bench .bn-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-bench .bn-grid > * { min-width: 0; }
 #fig-bench .bn-plate { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -64,44 +80,49 @@
 #fig-bench .bn-g { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #fig-bench .bn-row.two .bn-g { color: var(--ink-1); }
 #fig-bench .bn-n { display: flex; flex-wrap: wrap; gap: 4px 18px; }
-#fig-bench .bn-n li { display: inline-flex; align-items: baseline; gap: 6px; font: italic 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
+#fig-bench .bn-n li { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 6px; font: italic 400 var(--text-h3)/1.25 var(--font-headline); color: var(--ink-1); }
 #fig-bench .bn-n li b { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding-inline: 4px; border: 1px solid var(--ink-2); border-radius: 11px; font: normal 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-bench .alt { font: normal 400 var(--text-label)/1.3 var(--font-ui); color: var(--ink-2); }
 #fig-bench .bn-n li.en { font-style: normal; font-family: var(--font-reading); }
 #fig-bench .bn-row.none .bn-n li { color: var(--ink-2); }
+#fig-bench .bn-new { margin-top: var(--space-5); }
 #fig-bench .bn-new p { padding-block: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-bench .bn-new p.w-h { padding-block: 0; border-top: 0; font: 600 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); }
 #fig-bench .bn-new .bn-w { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-block: var(--space-2) var(--space-1); }
 #fig-bench .bn-new .bn-w li { font: italic 400 var(--text-body)/1.3 var(--font-headline); color: var(--ink-1); }
-#fig-lens .ln-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-lens .ln-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-lens .ln-grid > * { min-width: 0; }
-#fig-lens .ln-ph { position: relative; aspect-ratio: 3.2 / 1; }
+#fig-lens .ln-ph { position: relative; aspect-ratio: 3.2 / 1; overflow: hidden; }
 #fig-lens .ln-ph img { position: absolute; width: 100%; max-width: none; inset-inline-start: 0; inset-block-start: -70%; }
 #fig-lens .ln-ring { position: absolute; width: 16.7%; height: 40%; translate: -50% -50%; border: 2px solid var(--ink-1); box-shadow: 0 0 0 2px var(--ground); border-radius: 2px; }
 #fig-lens .ln-ring b { position: absolute; inset-block-start: 2px; inset-inline-start: 2px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; border: 1px solid var(--ink-1); background: var(--raised); font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); }
-#fig-lens .r1 { inset-inline-start: 54.2%; inset-block-start: 43.3%; }
-#fig-lens .r2 { inset-inline-start: 65.6%; inset-block-start: 36.7%; }
-#fig-lens .r3 { inset-inline-start: 82.3%; inset-block-start: 33.3%; }
-#fig-lens .ln-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-lens .r1 { inset-inline-start: 50.85%; inset-block-start: 43.9%; }
+#fig-lens .r2 { inset-inline-start: 68.85%; inset-block-start: 39.1%; }
+#fig-lens .r3 { inset-inline-start: 88.35%; inset-block-start: 35.5%; }
+#fig-lens .ln-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
 #fig-lens .ln-views li { min-width: 0; }
 #fig-lens .ln-v { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background-color: var(--sunk); background-image: url("/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"); background-repeat: no-repeat; background-size: 600% auto; }
-#fig-lens .v1 { background-position: 55% 46.7%; }
-#fig-lens .v2 { background-position: 68.75% 43.3%; }
-#fig-lens .v3 { background-position: 88.75% 41.7%; }
-#fig-lens .ln-k { margin-top: var(--space-2); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
-#fig-lens .ln-k b { font-weight: 600; color: var(--ink-1); }
+#fig-lens .v1 { background-position: 51% 47%; }
+#fig-lens .v2 { background-position: 72.6% 44.6%; }
+#fig-lens .v3 { background-position: 96% 42.8%; }
+#fig-lens .ln-k { margin-top: var(--space-2); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-lens .ln-k b { font-weight: 600; }
+#fig-lens .ln-seen { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @media (min-width: 640px) {
-#fig-patterns .pt-book { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-#fig-range .rg-gal { columns: 3; }
+#fig-patterns .pt-book { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 #fig-lens .ln-views { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (min-width: 1024px) {
 #fig-gi-set .gs-grid { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
-#fig-patterns .pt-names { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); }
+#fig-patterns .pt-top { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); column-gap: var(--space-7); align-items: start; }
+#fig-patterns .pt-names { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); margin-top: var(--space-5); }
 #fig-range .rg-six { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
 #fig-range .rg-six > .w-h { grid-column: 1; }
 #fig-range .rg-six > svg { grid-column: 1; }
 #fig-range .rg-six > .w-rows { grid-column: 2; grid-row: 1 / span 2; }
-#fig-range .rg-gal { columns: 4; }
-#fig-bench .bn-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-range .rg-gal { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+#fig-bench .bn-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+#fig-lens .ln-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
 }
 @media print { #fig-gi-set .gs-keys { display: none; } }
 </style>
@@ -111,57 +132,113 @@
 <div class="rail"><span class="numeral" data-ch-no></span></div>
 <div class="main">
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
-<h2 class="t-h2" id="work-h">Spoons, forks and knives of one forest’s wood, each with a carved handle</h2>
-<p class="t-lede"><span class="s" data-src="e8c87621">Udayagiri pieces are recognised by their Persian motifs of vines and floral designs.</span> <span class="s" data-src="1ad69dd5">An Udayagiri artisan told the Centre that its carvers prepare about 200 designs.</span></p>
+<h2 class="t-h2" id="work-h">Spoons, forks and knives, each with a pierced handle</h2>
+<p class="t-lede"><span class="s" data-src="95f157ed">The GI specification gives Udayagiri’s main product range as wooden cutlery, spoons, forks and salad bowls, made in various sizes and designs.</span> <span class="s" data-src="26de051f">Experienced carvers make designs from their own ideas, an artisan said, while for new learners a border is drawn on the piece with a pencil.</span></p>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-gi-set" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-gi-set.js" data-facts="95f157ed 53f663cf 93980e88 344ebff4 9ec93075" aria-labelledby="fig-gi-set-t">
+<figure class="kv-fig wide" id="fig-gi-set" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-gi-set.js" data-facts="53f663cf 93980e88 344ebff4 089f864a" aria-labelledby="fig-gi-set-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-gi-set-t">The GI’s words, read on one maker’s set of four pieces</h3>
-<p class="chart-dek"><span class="s" data-src="95f157ed">The GI specification gives Udayagiri’s main product range as wooden cutlery, spoons, forks and salad bowls, made in various sizes and designs.</span></p>
+<p class="chart-dek"><span class="s" data-src="53f663cf">Udayagiri’s GI specification says the cutlery is made of woods locally available in the forest in and around Udayagiri: nardi, devadari, bikki chakka, kaldi chakka and palabarki.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="gs-grid">
 <figure class="plate" id="fig-gi-set-pic">
 <div class="ph gs-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-960.jpg 960w" sizes="(min-width: 1200px) 490px, (min-width: 1024px) 48vw, 100vw" width="960" height="720" alt="Four pale wooden pieces laid one above another on a wood-grained table: a knife with a serrated edge and a notched handle, a fork with a twisted handle ending in a small cut-out, a flat spatula-like piece with a twisted handle and a small heart cut through its end, and a spoon with two small holes near the end of its handle." loading="lazy" decoding="async"><svg class="gs-hl" viewBox="0 0 500 375" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="hl" data-c="1"><rect class="halo" x="104" y="30" width="312" height="328" rx="16"/><rect class="mk" x="104" y="30" width="312" height="328" rx="16"/></g><g class="hl" data-c="2"><ellipse class="halo" cx="258" cy="62" rx="154" ry="26"/><ellipse class="mk" cx="258" cy="62" rx="154" ry="26"/><ellipse class="halo" cx="240" cy="318" rx="122" ry="30"/><ellipse class="mk" cx="240" cy="318" rx="122" ry="30"/></g><g class="hl" data-c="3"><circle class="halo" cx="351" cy="131" r="16"/><circle class="mk" cx="351" cy="131" r="16"/><circle class="halo" cx="345" cy="243" r="15"/><circle class="mk" cx="345" cy="243" r="15"/><circle class="halo" cx="345" cy="296" r="14"/><circle class="mk" cx="345" cy="296" r="14"/></g></svg><span class="gs-pin p1" aria-hidden="true">1</span><span class="gs-pin p2" aria-hidden="true">2</span><span class="gs-pin p3" aria-hidden="true">3</span></div>
-<figcaption><p class="cap">A knife, a fork, a flat serving piece and a spoon, made as one set by Smt. Shaik Rahimummisa of Udayagiri for the Centre’s workshop, 2026.</p><p class="credit" data-credit="workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg"></p></figcaption>
+<figcaption><p class="cap">A knife, a fork, a flat serving piece and a spoon, made as one set by Smt. Shaik Rahimummisa of Udayagiri for the Centre’s workshop, 2026.</p></figcaption>
 </figure>
 <div>
-<div class="fig-key gs-keys" role="toolbar" aria-label="Mark a clause on the set" hidden><button type="button" aria-pressed="false" data-c="1"><b>1</b>Woods of the forest</button><button type="button" aria-pressed="false" data-c="2"><b>2</b>Small pieces</button><button type="button" aria-pressed="false" data-c="3"><b>3</b>Drilled cut-outs</button></div>
+<div class="fig-key gs-keys" role="toolbar" aria-label="Mark a clause on the set" hidden><button type="button" aria-pressed="false" data-c="1"><b>1</b>The woods</button><button type="button" aria-pressed="false" data-c="2"><b>2</b>Small pieces</button><button type="button" aria-pressed="false" data-c="3"><b>3</b>Carved handles</button></div>
 <ol class="w-rows gs-list">
-<li data-c="1"><b>1</b><div><p><span class="s" data-src="53f663cf">Udayagiri’s GI specification says the cutlery is made of woods locally available in the forest in and around Udayagiri: nardi, devadari, bikki chakka, kaldi chakka and palabarki.</span></p><p><span class="s" data-src="93980e88">The GI application names nardi, spelt Naridi there, as the most commonly used wood, because it is very soft and easy to handle.</span></p></div></li>
+<li data-c="1"><b>1</b><div><p><span class="s" data-src="93980e88">The GI application names nardi, spelt Naridi there, as the most commonly used wood, because it is very soft and easy to handle.</span></p></div></li>
 <li data-c="2"><b>2</b><div><p><span class="s" data-src="344ebff4">The GI application lists paper knives among Udayagiri’s common products, with forks, spoons and bowls, the smaller items made of nardi and bikki wood.</span></p></div></li>
-<li data-c="3"><b>3</b><div><p><span class="s" data-src="9ec93075">The GI application says Udayagiri’s cut-out patterns, though they would appear to be made with a fret saw, are done entirely by “drilling and filling”, as it spells it.</span></p></div></li>
+<li data-c="3"><b>3</b><div><p><span class="s" data-src="089f864a">The carving is done on the handle, the GI application says: holes are drilled according to the pattern of the design, and files are used for finishing.</span></p></div></li>
 </ol>
 </div>
 </div>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">Each clause is marked where this set shows the kind of thing it names: the four pieces as a whole for the woods; the knife and the spoon for the small pieces; the three small cut-outs at the ends of the handles for the drilled patterns. The photograph’s record does not name the woods of these pieces, so none is identified here.</p>
+<p class="fig-cap">Each clause is marked where this set shows the kind of thing it names: the four pieces for the woods, the knife and the spoon for the small pieces, the ends of the handles for the carving. The photograph’s record does not name these pieces’ woods, so none is identified here. Whether the drilled cut-outs only look sawn is looked at under a lens in <a class="kv-figref inline" href="#fig-lens" data-fig-ref></a>.</p>
+<p class="w-credit">Photographs: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at its First Craft Toolkit Workshop (Srishti O Anusandhan), 2026, of pieces by the makers named; IIT Kharagpur project documentation, published by the Centre. Each is listed under <a href="#credits-h">Pictures</a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-patterns" data-facts="0dbbc60a 74033904 26de051f ad34326f b4b88b83" aria-labelledby="fig-patterns-t">
+<figure class="kv-fig wide" id="fig-patterns" data-facts="b4b88b83 0dbbc60a 74033904 ad34326f 089f864a" aria-labelledby="fig-patterns-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-patterns-t">Two lists of pattern names, and six pierced handles no source names</h3>
-<p class="chart-dek"><span class="s" data-src="0dbbc60a">Udayagiri’s carving patterns include amini, khajuri, kangura and Dargah ki jaali.</span></p>
+<h3 class="chart-title" id="fig-patterns-t">One lattice taken apart: the drill holes, the openings and the unit that repeats</h3>
+<p class="chart-dek"><span class="s" data-src="b4b88b83">The Centre’s report says the sources establish the names of Udayagiri’s patterns but not the visual structure of each, nor whether a name refers to a single motif, a border or a larger composition.</span></p>
 </figcaption>
 <div class="fig-body">
-<div class="pt-grid">
+<div class="pt-top">
+<figure class="plate" id="fig-patterns-film">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-drilled-and-finished-spoon-crop-500.jpg" width="500" height="560" alt="Two pale wooden spoons side by side on a flowered cloth. The left spoon’s flat handle has three round holes drilled down its middle, the top one drawn out to a point above it. The right spoon’s handle is pierced down its middle with a repeating arrow-like lattice, between edges cut with round notches and slanting cuts." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A spoon drilled but not yet pierced, beside a finished spoon: two pieces from the sequence from block to spoon in the Centre’s film of its 2026 workshop.</p></figcaption>
+</figure>
+<div class="pt-trace">
+<p class="w-h">The two handles, traced at one scale</p>
+<svg id="fig-patterns-trace" data-fit viewBox="0 0 328 288" role="img" aria-labelledby="fig-patterns-tt fig-patterns-td"><title id="fig-patterns-tt">The drilled spoon’s handle and the finished spoon’s lattice, traced from the film still, and one unit of the lattice enlarged</title><desc id="fig-patterns-td">Three drawings traced from the film still. Left, the drilled spoon’s handle: three round holes down its middle, the top one drawn out to a point above it. Middle, the finished spoon’s handle at the same scale: down its middle a lattice that repeats three times in the frame, each unit a triangle pointing to the bowl, two small wedges either side of a thin line, and a triangle pointing away, all on one line, with a round notch and a slanting cut in each edge beside each unit. The drilled spoon’s holes stand about as far apart as the finished spoon’s units. Right, one unit three times larger, its parts numbered 1 to 3.</desc>
+<text class="lab strong" x="57.1" y="16" text-anchor="middle">drilled</text>
+<text class="lab strong" x="165.9" y="16" text-anchor="middle">finished</text>
+<text class="lab strong" x="272" y="16" text-anchor="middle">one unit, larger</text>
+<path class="tr-wood" d="M16.5 30L92.8 30L97.8 172.5L100.3 280L14 280L14 85Z"/>
+<path class="tr-edge" d="M16.5 30L14 85L14 280M100.3 280L97.8 172.5L92.8 30"/>
+<path class="tr-open" d="M50.6 83L53.5 72.5L57.4 83A5.6 5.6 0 1 1 50.6 83Z"/>
+<circle class="tr-open" cx="55.9" cy="168.1" r="5.6"/>
+<circle class="tr-open" cx="59" cy="258.8" r="5.6"/>
+<path class="tr-wood" d="M124 62.5L124 86L125.5 86.3L126.8 87.2L127.7 88.5L128 90L127.7 91.5L126.8 92.8L125.5 93.7L124 94L124 117.5L134 128.8L124 123.8L124 154.8L125.5 155.1L126.8 155.9L127.7 157.2L128 158.8L127.7 160.3L126.8 161.6L125.5 162.4L124 162.8L124 191.3L134 202.5L124 197.5L124 228.5L125.5 228.8L126.8 229.7L127.7 231L128 232.5L127.7 234L126.8 235.3L125.5 236.2L124 236.5L124 265L134 276.3L124 271.3L124 280L207.8 280L207.8 239L206.2 238.7L204.9 237.8L204.1 236.5L203.7 235L204.1 233.5L204.9 232.2L206.2 231.3L207.8 231L207.8 200L197.8 205L207.8 193.8L207.8 165.3L206.2 164.9L204.9 164.1L204.1 162.8L203.7 161.3L204.1 159.7L204.9 158.4L206.2 157.6L207.8 157.3L207.8 126.3L197.8 131.3L207.8 120L207.8 96.5L206.2 96.2L204.9 95.3L204.1 94L203.7 92.5L204.1 91L204.9 89.7L206.2 88.8L207.8 88.5L207.8 62.5Z"/>
+<clipPath id="fig-patterns-tc"><path d="M124 62.5L124 86L125.5 86.3L126.8 87.2L127.7 88.5L128 90L127.7 91.5L126.8 92.8L125.5 93.7L124 94L124 117.5L134 128.8L124 123.8L124 154.8L125.5 155.1L126.8 155.9L127.7 157.2L128 158.8L127.7 160.3L126.8 161.6L125.5 162.4L124 162.8L124 191.3L134 202.5L124 197.5L124 228.5L125.5 228.8L126.8 229.7L127.7 231L128 232.5L127.7 234L126.8 235.3L125.5 236.2L124 236.5L124 265L134 276.3L124 271.3L124 280L207.8 280L207.8 239L206.2 238.7L204.9 237.8L204.1 236.5L203.7 235L204.1 233.5L204.9 232.2L206.2 231.3L207.8 231L207.8 200L197.8 205L207.8 193.8L207.8 165.3L206.2 164.9L204.9 164.1L204.1 162.8L203.7 161.3L204.1 159.7L204.9 158.4L206.2 157.6L207.8 157.3L207.8 126.3L197.8 131.3L207.8 120L207.8 96.5L206.2 96.2L204.9 95.3L204.1 94L203.7 92.5L204.1 91L204.9 89.7L206.2 88.8L207.8 88.5L207.8 62.5Z"/></clipPath>
+<g clip-path="url(#fig-patterns-tc)">
+<path class="tr-open" d="M168.4 71.7L176.2 85.7L160.5 85.7Z"/>
+<path class="tr-open" d="M158 99.2L166.9 106.1L158 113Z"/>
+<path class="tr-open" d="M178.7 99.2L169.9 106.1L178.7 113Z"/>
+<path class="tr-open" d="M161.4 124.2L175.4 124.2L168.4 138Z"/>
+<path class="tr-line" d="M168.4 85.7V124.2"/>
+<path class="tr-open" d="M168.4 158.6L176.2 172.6L160.5 172.6Z"/>
+<path class="tr-open" d="M158 186.1L166.9 193L158 199.9Z"/>
+<path class="tr-open" d="M178.7 186.1L169.9 193L178.7 199.9Z"/>
+<path class="tr-open" d="M161.4 211.1L175.4 211.1L168.4 224.9Z"/>
+<path class="tr-line" d="M168.4 172.6V211.1"/>
+<path class="tr-open" d="M168.4 245.5L176.2 259.5L160.5 259.5Z"/>
+<path class="tr-open" d="M158 273L166.9 279.9L158 286.8Z"/>
+<path class="tr-open" d="M178.7 273L169.9 279.9L178.7 286.8Z"/>
+<path class="tr-open" d="M161.4 298L175.4 298L168.4 311.8Z"/>
+<path class="tr-line" d="M168.4 259.5V298"/>
+</g>
+<path class="tr-edge" d="M124 62.5L124 86L125.5 86.3L126.8 87.2L127.7 88.5L128 90L127.7 91.5L126.8 92.8L125.5 93.7L124 94L124 117.5L134 128.8L124 123.8L124 154.8L125.5 155.1L126.8 155.9L127.7 157.2L128 158.8L127.7 160.3L126.8 161.6L125.5 162.4L124 162.8L124 191.3L134 202.5L124 197.5L124 228.5L125.5 228.8L126.8 229.7L127.7 231L128 232.5L127.7 234L126.8 235.3L125.5 236.2L124 236.5L124 265L134 276.3L124 271.3L124 280M207.8 62.5L207.8 88.5L206.2 88.8L204.9 89.7L204.1 91L203.7 92.5L204.1 94L204.9 95.3L206.2 96.2L207.8 96.5L207.8 120L197.8 131.3L207.8 126.3L207.8 157.3L206.2 157.6L204.9 158.4L204.1 159.7L203.7 161.3L204.1 162.8L204.9 164.1L206.2 164.9L207.8 165.3L207.8 193.8L197.8 205L207.8 200L207.8 231L206.2 231.3L204.9 232.2L204.1 233.5L203.7 235L204.1 236.5L204.9 237.8L206.2 238.7L207.8 239L207.8 280"/>
+<path class="tr-band" d="M124 62.5H207.8"/>
+<path class="tr-cut" d="M14 280H100.3M124 280H207.8M16.5 30H92.8"/>
+<path class="tr-zoom" d="M207.8 71.7L246 62M207.8 138L246 221"/>
+<path class="tr-wood" d="M246 50H298V233H246Z"/>
+<path class="tr-open" d="M272 62L290.9 95.6L253.1 95.6Z"/>
+<path class="tr-open" d="M247.1 128L268.4 144.5L247.1 161Z"/>
+<path class="tr-open" d="M296.9 128L275.6 144.5L296.9 161Z"/>
+<path class="tr-open" d="M255.2 188L288.8 188L272 221Z"/>
+<path class="tr-line" d="M272 95.6V188"/>
+<circle class="tr-num" cx="232" cy="78.8" r="8"/><text class="lab strong" x="232" y="83.1" text-anchor="middle">1</text>
+<circle class="tr-num" cx="232" cy="144.8" r="8"/><text class="lab strong" x="232" y="149.1" text-anchor="middle">2</text>
+<circle class="tr-num" cx="232" cy="204.8" r="8"/><text class="lab strong" x="232" y="209.1" text-anchor="middle">3</text>
+</svg>
+<ol class="pt-key">
+<li><b>1</b><span>a triangle pointing towards the bowl</span></li>
+<li><b>2</b><span>two small wedges either side of a thin line, which runs the length of the unit</span></li>
+<li><b>3</b><span>a triangle pointing away from the bowl</span></li>
+</ol>
+</div>
+</div>
 <div class="pt-names">
 <div>
 <p class="w-h">The district’s names</p>
 <ul class="pt-words"><li>amini</li><li>khajuri</li><li>kangura</li><li>Dargah ki jaali</li></ul>
-<p class="pt-s"><span class="s" data-src="26de051f">Experienced Udayagiri carvers make designs from their own ideas, an artisan said, while for new learners a border is drawn on the piece with a pencil.</span></p>
+<p class="pt-s"><span class="s" data-src="0dbbc60a">Udayagiri’s carving patterns include amini, khajuri, kangura and Dargah ki jaali.</span></p>
 </div>
 <div>
 <p class="w-h">An artisan’s names, 2026</p>
@@ -170,21 +247,18 @@
 <p class="pt-s"><span class="s" data-src="ad34326f">For new learners, the artisan said, printed paper designs are attached to the wooden pieces so that they can look at them while they work.</span></p>
 </div>
 </div>
-<div>
-<p class="pt-why"><span class="s" data-src="b4b88b83">The Centre’s report says the sources establish the names of Udayagiri’s patterns but not the visual structure of each, nor whether a name refers to a single motif, a border or a larger composition.</span></p>
 <div class="pt-book">
-<figure class="plate" id="fig-patterns-smumk"><div class="ph pt-ph c-smumk"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The flat handle of a wooden fork, pierced with long curved slits that meet round a lens shape, and a pointed leaf-shaped end." loading="lazy" decoding="async"></div><figcaption><p class="cap">Curved slits round a lens: a serving fork by Smt. Shaik Rahimummisa.</p><p class="credit" data-credit="workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk"></p></figcaption></figure>
-<figure class="plate" id="fig-patterns-pziuk"><div class="ph pt-ph c-pziuk"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The flat handle of a wooden serving spoon pierced with a row of three cross-shaped openings, each made of arrow-like points round a small centre, with notches cut along both edges." loading="lazy" decoding="async"></div><figcaption><p class="cap">Three pierced crosses in a row: a serving spoon by Smt. Shaik Aliya.</p><p class="credit" data-credit="workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk"></p></figcaption></figure>
-<figure class="plate" id="fig-patterns-wk9"><div class="ph pt-ph c-wk9"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A long tapering fork handle pierced along its whole length with a band of small openings: diamonds, crosses, curls and arrow points between notched edges." loading="lazy" decoding="async"></div><figcaption><p class="cap">A band of diamonds, crosses and curls: a serving fork by Smt. Shaik Rahimummisa.</p><p class="credit" data-credit="workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9"></p></figcaption></figure>
-<figure class="plate" id="fig-patterns-bgb08"><div class="ph pt-ph c-bgb08"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The end of a fork handle swelling into a scalloped crown pierced with hearts, diamonds, curls and small round holes." loading="lazy" decoding="async"></div><figcaption><p class="cap">A scalloped end of hearts, diamonds and curls: a serving fork by Smt. Shaik Rahimummisa.</p><p class="credit" data-credit="workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08"></p></figcaption></figure>
-<figure class="plate" id="fig-patterns-fa8ur"><div class="ph pt-ph c-fa8ur"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A fork handle widening to a pointed end, pierced with three diamond-and-arrow openings in a row, its edges cut into small teeth." loading="lazy" decoding="async"></div><figcaption><p class="cap">Diamonds and arrows between toothed edges: a serving fork by Smt. Shaik Rahimummisa.</p><p class="credit" data-credit="workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur"></p></figcaption></figure>
-<figure class="plate" id="fig-patterns-wn77k"><div class="ph pt-ph c-wn77k"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A spoon handle carved as a twist along its length, ending in a leaf shape pierced by one arrow-like opening." loading="lazy" decoding="async"></div><figcaption><p class="cap">A twisted handle with one pierced leaf: a serving spoon by Smt. Shaik Aliya.</p><p class="credit" data-credit="workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k"></p></figcaption></figure>
-</div>
-</div>
+<figure class="plate" id="fig-patterns-smumk"><div class="ph pt-ph c-smumk"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The flat handle of a wooden fork, pierced with long curved slits that meet round a lens shape, and a pointed leaf-shaped end." loading="lazy" decoding="async"></div><figcaption><p class="cap">Curved slits round a lens: a serving fork by Smt. Shaik Rahimummisa.</p></figcaption></figure>
+<figure class="plate" id="fig-patterns-pziuk"><div class="ph pt-ph c-pziuk"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The flat handle of a wooden serving spoon pierced with a row of three cross-shaped openings, each made of arrow-like points round a small centre, with notches cut along both edges." loading="lazy" decoding="async"></div><figcaption><p class="cap">Three pierced crosses in a row: a serving spoon by Smt. Shaik Aliya.</p></figcaption></figure>
+<figure class="plate" id="fig-patterns-wk9"><div class="ph pt-ph c-wk9"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A long tapering fork handle pierced along its whole length with a band of small openings: diamonds, crosses, curls and arrow points between notched edges." loading="lazy" decoding="async"></div><figcaption><p class="cap">A band of diamonds, crosses and curls: a serving fork by Smt. Shaik Rahimummisa.</p></figcaption></figure>
+<figure class="plate" id="fig-patterns-bgb08"><div class="ph pt-ph c-bgb08"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="The end of a fork handle swelling into a scalloped crown pierced with hearts, diamonds, curls and small round holes." loading="lazy" decoding="async"></div><figcaption><p class="cap">A scalloped end of hearts, diamonds and curls: a serving fork by Smt. Shaik Rahimummisa.</p></figcaption></figure>
+<figure class="plate" id="fig-patterns-fa8ur"><div class="ph pt-ph c-fa8ur"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A fork handle widening to a pointed end, pierced with three diamond-and-arrow openings in a row, its edges cut into small teeth." loading="lazy" decoding="async"></div><figcaption><p class="cap">Diamonds and arrows between toothed edges: a serving fork by Smt. Shaik Rahimummisa.</p></figcaption></figure>
+<figure class="plate" id="fig-patterns-wn77k"><div class="ph pt-ph c-wn77k"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-960.jpg 960w" sizes="(min-width: 1200px) 800px, (min-width: 640px) 90vw, 170vw" width="960" height="720" alt="A spoon handle carved as a twist along its length, ending in a leaf shape pierced by one arrow-like opening." loading="lazy" decoding="async"></div><figcaption><p class="cap">A twisted handle with one pierced leaf: a serving spoon by Smt. Shaik Aliya.</p></figcaption></figure>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">The two lists come from different sources and do not match; the six handles, all made for the Centre’s 2026 workshop, are captioned by what they show and who made them, not by a pattern’s name. The traced handle of <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a> is a seventh. The names are written in Latin letters as the sources print them.</p>
+<p class="fig-cap">What is known: the names, from the district and from one artisan, in two lists that do not match. What is not: which shape any name means, so no handle here carries one. The tracing is drawn from the film still, its shapes simplified to straight edges. The drilled and the finished spoon are two pieces, and the still does not say they share a design, though the drilled spoon’s holes stand about as far apart as the finished spoon’s units. The six handles at the foot, from the Centre’s workshop, are captioned by what they show and who made them. The names are written in Latin letters as the sources print them.</p>
+<p class="w-credit">Photographs and film still: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at its First Craft Toolkit Workshop (Srishti O Anusandhan), 2026, the photographs of pieces by the makers named; IIT Kharagpur project documentation, published by the Centre. Each is listed under <a href="#credits-h">Pictures</a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
@@ -248,18 +322,20 @@
 </div>
 </div>
 <div class="rg-gal">
-<figure class="plate" id="fig-range-1orguo"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1280" alt="A small plain wooden spoon with an oval bowl and a slim handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A plain teaspoon by Smt. Shaik Aliya.</p><p class="credit" data-credit="workshop-classic-smooth-wooden-teaspoon-1orguo"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1rz6rc"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1280" alt="A curved wooden butter knife with a pointed blade and a fluted handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A curved butter knife with a fluted handle, by Smt. Shaik Aliya.</p><p class="credit" data-credit="workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1pxes"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="720" alt="A long flat wooden cooking spoon with a round bowl and a plain flat handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A cooking spoon with a long flat handle, by Smt. Shaik Rahimummisa.</p><p class="credit" data-credit="workshop-flat-long-handle-wooden-cooking-spoon-1px_es"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1hnkv1"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="540" alt="A long boat-shaped wooden dish on a dark table outdoors, each pointed end carved into a handle with cut-outs." loading="lazy" decoding="async"></div><figcaption><p class="cap">A boat dish with cut-out handles, by Smt. Shaik Ghousiya Begum.</p><p class="credit" data-credit="workshop-boat-dish-with-carved-cutout-handles-1hnkv1"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1l19p3"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="540" alt="A shallow, reddish-brown wooden dish shaped like a boat, pointed at both ends." loading="lazy" decoding="async"></div><figcaption><p class="cap">A boat-shaped serving dish, by Smt. Shaik Ghousiya Begum.</p><p class="credit" data-credit="workshop-boat-shaped-wooden-serving-dish-1l19p3"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1u4166"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="540" alt="A round, shallow, reddish-brown wooden platter with a raised rim." loading="lazy" decoding="async"></div><figcaption><p class="cap">A round serving platter, by Smt. Shaik Ghousiya Begum.</p><p class="credit" data-credit="workshop-circular-wooden-serving-platter-1u4166"></p></figcaption></figure>
-<figure class="plate" id="fig-range-1wftso"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="540" alt="A small reddish-brown wooden dish shaped as a four-petalled flower, each petal a separate hollow." loading="lazy" decoding="async"></div><figcaption><p class="cap">A four-petalled snack dish, by Smt. Shaik Ghousiya Begum.</p><p class="credit" data-credit="workshop-four-petal-flower-wooden-snack-dish-1wftso"></p></figcaption></figure>
+<figure class="plate" id="fig-range-1orguo"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-classic-smooth-wooden-teaspoon-1orguo-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="1280" alt="A small plain wooden spoon with an oval bowl and a slim handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A plain teaspoon by Smt. Shaik Aliya.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1rz6rc"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="1280" alt="A curved wooden butter knife with a pointed blade and a fluted handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A curved butter knife with a fluted handle, by Smt. Shaik Aliya.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1pxes"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-flat-long-handle-wooden-cooking-spoon-1px_es-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="720" alt="A long flat wooden cooking spoon with a round bowl and a plain flat handle with a small hole near its end, on a wood-grained table." loading="lazy" decoding="async"></div><figcaption><p class="cap">A cooking spoon with a long flat handle, by Smt. Shaik Rahimummisa.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1hnkv1"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-boat-dish-with-carved-cutout-handles-1hnkv1-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="540" alt="A long boat-shaped wooden dish on a dark table outdoors, each pointed end carved into a handle with cut-outs." loading="lazy" decoding="async"></div><figcaption><p class="cap">A boat dish with cut-out handles, by Smt. Shaik Ghousiya Begum.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1l19p3"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-boat-shaped-wooden-serving-dish-1l19p3-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="540" alt="A shallow, reddish-brown wooden dish shaped like a boat, pointed at both ends." loading="lazy" decoding="async"></div><figcaption><p class="cap">A boat-shaped serving dish, by Smt. Shaik Ghousiya Begum.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1u4166"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-circular-wooden-serving-platter-1u4166-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="540" alt="A round, shallow, reddish-brown wooden platter with a raised rim." loading="lazy" decoding="async"></div><figcaption><p class="cap">A round serving platter, by Smt. Shaik Ghousiya Begum.</p></figcaption></figure>
+<figure class="plate" id="fig-range-1wftso"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-four-petal-flower-wooden-snack-dish-1wftso-960.jpg 960w" sizes="(min-width: 1200px) 220px, (min-width: 1024px) 22vw, 50vw" width="960" height="540" alt="A small reddish-brown wooden dish shaped as a four-petalled flower, each petal a separate hollow." loading="lazy" decoding="async"></div><figcaption><p class="cap">A four-petalled snack dish, by Smt. Shaik Ghousiya Begum.</p></figcaption></figure>
+<p class="rg-note"><b>Not to one scale</b>No record gives these seven pieces’ sizes and no ruler lies beside them, so each is framed alone, filling its frame. Only the six-inch order above is drawn to scale.</p>
 </div>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">The spoon in the ruler drawing is the outline traced for <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a>, drawn at the order’s six inches to show the allowance; its own length is not recorded. The seven photographed pieces were made by three Udayagiri women for the Centre’s 2026 workshop, and are shown at no common scale: no record gives their sizes. Two more of their pieces open the making and market chapters.</p>
+<p class="fig-cap">The spoon in the ruler drawing is the outline traced for <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a>, drawn at the order’s six inches to show the allowance; its own length is not recorded. The seven photographed pieces were made by three Udayagiri women for the Centre’s 2026 workshop. Two more of their pieces open the making and market chapters.</p>
+<p class="w-credit">Photographs: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at its First Craft Toolkit Workshop (Srishti O Anusandhan), 2026, of pieces by the makers named; IIT Kharagpur project documentation, published by the Centre. Each is listed under <a href="#credits-h">Pictures</a>.</p>
 <p class="src-line" data-src-line></p>
 <details class="fig-table"><summary>Both sizes</summary><div class="fig-scroll" role="region" aria-label="The six-inch order, as a table" tabindex="0"><table><caption>A six-inch order, as an artisan told the Centre</caption><thead><tr><th scope="col">Stage</th><th scope="col">Length</th><th scope="col">Checked with</th></tr></thead><tbody>
 <tr><th scope="row">The piece as first kept</th><td>6½ in</td><td>a scale</td></tr>
@@ -270,14 +346,27 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-bench" data-facts="d1c99545 fba6f49b f3769a5f 49cfaada" aria-labelledby="fig-bench-t">
+<figure class="kv-fig wide" id="fig-bench" data-facts="d1c99545 fba6f49b 1adf3c68 d7087d29 750dce12 b07e27b2 f3769a5f 91747c2b 49cfaada 69923c09" aria-labelledby="fig-bench-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-bench-t">The GI’s twelve tools by meaning: two names for a hammer, three files, two words it does not explain</h3>
+<h3 class="chart-title" id="fig-bench-t">The GI’s twelve tools by name, and the tools on the cloth</h3>
 <p class="chart-dek"><span class="s" data-src="d1c99545">The carvers’ tools include the rampam (saw), sutti (hammer), badisa (axe), gor uli (chisel), and the gol kaadi and mukhonam akurai, pointed and triangular files.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="bn-grid">
+<div>
+<figure class="plate" id="fig-bench-film">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-tools-files-crop-500.jpg" width="500" height="315" alt="Three slim files with long thin handles lie side by side on a red flowered cloth, beside a slim pointed tool with a rough wooden handle bound at its neck, and the end of a loose wooden handle." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Files and a pointed tool, from the tools laid out on a cloth in the Centre’s film of its 2026 workshop. As seen here: three slim files with long handles, and a slim pointed tool with a wooden handle. The film does not name them.</p></figcaption>
+</figure>
+<div class="bn-new">
+<p class="w-h">The same bench in 2026, in the artisans’ words</p>
+<ul class="bn-w"><li>bacha</li><li>ulli</li><li>van</li><li>bagda</li><li>nice <span class="alt">the tool that leaves the surface smooth</span></li></ul>
+<p><span class="s" data-src="f3769a5f">Asked about the tools, an Udayagiri artisan named the bacha, ulli, van, bagda and nice tools, a drilling machine, a round stick and a knife tool.</span></p>
+<ul class="bn-w"><li>nethi</li></ul>
+<p><span class="s" data-src="49cfaada">The small files, called nethi, replaced some of the harder hand-hitting work and come in flat, round and half-round shapes to clean and refine fine lines.</span> <span class="s" data-src="69923c09">The Centre’s report records that the local distinction between the ulli and the barsha is incompletely documented, and that the nethi still needs its Telugu form, shape and exact function verified.</span></p>
+</div>
+</div>
 <div>
 <p class="w-h">The GI application’s list, numbered as it numbers them, grouped by its own glosses</p>
 <div class="bn-plate">
@@ -285,50 +374,56 @@
 <div class="bn-row two"><p class="bn-g">hammer, two names</p><ul class="bn-n"><li><b>2</b>sutti</li><li><b>9</b>lakidi ka guttam</li></ul></div>
 <div class="bn-row"><p class="bn-g">axe</p><ul class="bn-n"><li><b>3</b>badisa</li></ul></div>
 <div class="bn-row"><p class="bn-g">chisel</p><ul class="bn-n"><li><b>4</b>gor uli</li></ul></div>
-<div class="bn-row two"><p class="bn-g">file, pointed file, triangular file</p><ul class="bn-n"><li><b>5</b>churi ka samaan</li><li><b>6</b>gol kaadi</li><li><b>7</b>mukhonam akurai</li></ul></div>
+<div class="bn-row two"><p class="bn-g">file, pointed file, triangular file</p><ul class="bn-n"><li><b>5</b>churi ka samaan <span class="alt">(nai churi ka saaman)</span></li><li><b>6</b>gol kaadi <span class="alt">(gol kaari)</span></li><li><b>7</b>mukhonam akurai <span class="alt">(mukkanam saman)</span></li></ul></div>
 <div class="bn-row"><p class="bn-g">listed in English</p><ul class="bn-n"><li class="en"><b>8</b>drill</li><li class="en"><b>12</b>nail</li></ul></div>
-<div class="bn-row none"><p class="bn-g">not explained</p><ul class="bn-n"><li><b>10</b>nimma dabba</li><li><b>11</b>vanki</li></ul></div>
-</div>
+<div class="bn-row none"><p class="bn-g">not glossed by the GI</p><ul class="bn-n"><li><b>10</b>nimma dabba</li><li><b>11</b>vanki <span class="alt">(wanki)</span></li></ul></div>
 </div>
 <div class="bn-new">
-<p class="w-h">The same bench in 2026, in the artisans’ words</p>
-<p><span class="s" data-src="fba6f49b">Udayagiri’s GI application lists among the craft’s tools the churi ka samaan (file), a drill, the lakidi ka guttam (hammer), the nimma dabba, the vanki and a nail.</span></p>
-<ul class="bn-w"><li>bacha</li><li>ulli</li><li>van</li><li>bagda</li><li>nice</li></ul>
-<p><span class="s" data-src="f3769a5f">Asked about the tools, an Udayagiri artisan named the bacha, ulli, van, bagda and nice tools, a drilling machine, a round stick and a knife tool.</span></p>
-<ul class="bn-w"><li>nethi</li></ul>
-<p><span class="s" data-src="49cfaada">The small files, called nethi, replaced some of the harder hand-hitting work and come in flat, round and half-round shapes to clean and refine fine lines.</span> <span class="s" data-src="69923c09">The Centre’s report records that the local distinction between the ulli and the barsha is incompletely documented, and that the nethi, reported for fine refinement of openings, still needs its Telugu form, shape and exact function verified.</span></p>
+<p><span class="s" data-src="fba6f49b">The GI application’s list goes on with the churi ka samaan (file), a drill, the lakidi ka guttam (hammer), the nimma dabba, the vanki and a nail.</span></p>
+</div>
 </div>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">Each name keeps the number the GI application gives it on its page 9, and sits under the meaning the application gives it. The 2026 words are as the artisans spoke them in the Centre’s recordings; no source cited here glosses them, so none is matched to the GI’s list. The names are written in Latin letters as the sources print them.</p>
+<p class="fig-cap">Each name keeps the GI Journal’s spelling and the number it gives on its page 9; the spelling in brackets is the one the Centre’s 2026 toolkit report prints, given once. The toolkit report’s glosses do not always match the GI’s: its gol kaari is a thin pointer for holes, where the GI’s gol kaadi is a pointed file, and its wanki is a hook chisel for spoon bowls. What each tool does, stage by stage, is told in the <a href="#making">making chapter</a>. The gloss of nice is the artisan’s own, from the Centre’s recording. The names are written in Latin letters as the sources print them.</p>
+<p class="w-credit">Still: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, from its film of the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026; IIT Kharagpur project documentation, published by the Centre. Listed under <a href="#credits-h">Pictures</a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-lens" data-facts="69d7fbdb" aria-labelledby="fig-lens-t">
+<figure class="kv-fig wide" id="fig-lens" data-facts="9ec93075" aria-labelledby="fig-lens-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-lens-t">Drilled or sawn? One handle’s openings, closer</h3>
-<p class="chart-dek"><span class="s" data-src="69d7fbdb">In genuine Udayagiri cutlery slight imperfections and variations are expected, with a natural, smooth polish, often hand-filed or machine-smoothed.</span></p>
+<p class="chart-dek"><span class="s" data-src="9ec93075">The GI application says Udayagiri’s cut-out patterns, though they would appear to be made with a fret saw, are done entirely by drilling and filling.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="ln-grid">
+<div>
 <figure class="plate" id="fig-lens-pic">
 <div class="ph ln-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg 960w" sizes="(min-width: 1200px) 930px, 100vw" width="960" height="720" alt="A long wooden serving spoon lying across a wood-grained table, bowl at the left. Its flat handle is pierced with two straight slits that end in round holes, two curved slits forming a heart round a small diamond, a second heart and diamond, and an arrow near the pointed tip; small notches are cut along its edges." loading="lazy" decoding="async"><span class="ln-ring r1" aria-hidden="true"><b>1</b></span><span class="ln-ring r2" aria-hidden="true"><b>2</b></span><span class="ln-ring r3" aria-hidden="true"><b>3</b></span></div>
-<figcaption><p class="cap">A serving spoon by Smt. Shaik Aliya of Udayagiri, made for the Centre’s workshop, 2026. The frames mark where the three views below look.</p><p class="credit" data-credit="workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x"></p></figcaption>
+<figcaption><p class="cap">A serving spoon by Smt. Shaik Aliya of Udayagiri, made for the Centre’s workshop, 2026. The frames mark where the three views below look.</p></figcaption>
 </figure>
 <ul class="ln-views">
-<li><div class="ln-v v1" role="img" aria-label="Close view 1: two straight slits through the handle, each ending in a small round hole."></div><p class="ln-k"><b>1</b> Two straight slits, each ending in a round hole</p></li>
-<li><div class="ln-v v2" role="img" aria-label="Close view 2: curved slits bending round a small diamond opening, their tips rounded."></div><p class="ln-k"><b>2</b> Curved slits round a diamond, their tips rounded</p></li>
-<li><div class="ln-v v3" role="img" aria-label="Close view 3: the second heart and diamond, with the file-smoothed walls of the openings and a dark spot in the wood beside them."></div><p class="ln-k"><b>3</b> The second heart, its walls smoothed, and a dark spot in the wood</p></li>
+<li><div class="ln-v v1" role="img" aria-label="Close view 1: two straight slits through the handle, each ending in a round hole wider than the slit."></div><p class="ln-k"><b>1</b> Each straight slit ends in a round hole, wider than the slit</p></li>
+<li><div class="ln-v v2" role="img" aria-label="Close view 2: curved slits bending round a small diamond opening, their ends rounded or pointed."></div><p class="ln-k"><b>2</b> Curved slits round a diamond, their ends rounded or pointed, never square</p></li>
+<li><div class="ln-v v3" role="img" aria-label="Close view 3: near the tip, an arrow-shaped opening, a thin slit with a pointed head, beside curved slits and a dark spot in the wood."></div><p class="ln-k"><b>3</b> An arrow at the tip, a slit with a pointed head, beside a dark spot in the wood</p></li>
 </ul>
+</div>
+<div>
+<figure class="plate" id="fig-lens-film">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-cutting-nakshi-close-960.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-cutting-nakshi-close-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-cutting-nakshi-close-960.jpg 960w" sizes="(min-width: 1200px) 360px, (min-width: 1024px) 34vw, 100vw" width="960" height="486" alt="A woman’s hands at work: she holds a short thin blade like a pen and cuts into the pale flat handle of a spoon, which lies on a rough wooden block; a nail stands up from the block, and shavings lie around it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Cutting the design, in the Centre’s film of its 2026 workshop: a short blade held like a pen, the handle laid on a block.</p></figcaption>
+</figure>
+<p class="ln-seen">What the eye sees in these pictures, observed for this page and not taken from a source: the slits end in round holes or in rounded or pointed tips, never in a square corner, and no straight cut runs from one opening to the next, as a saw entering from outside would leave; in the film the design is cut with a short hand-held blade, and no saw is in view.</p>
+</div>
 </div>
 </div>
 <div class="fig-foot">
-<p class="fig-cap">Each close view is a sixth of the photograph’s width, enlarged. The GI’s statement that these openings are drilled and filed, not sawn, is in <a class="kv-figref inline" href="#fig-gi-set" data-fig-ref></a>; no source cited here describes the marks that drilling or filing leave, so the views are described, not read as proof. The dark spot is not identified.</p>
+<p class="fig-cap">Each close view is a sixth of the photograph’s width, enlarged. No source cited here describes the marks that drilling, filing or sawing leave in wood, so the views are described, not read as proof that these openings were drilled. The dark spot in view 3 is not identified.</p>
+<p class="w-credit">Photographs and film still: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at its First Craft Toolkit Workshop (Srishti O Anusandhan), 2026, the photographs of pieces by the makers named; IIT Kharagpur project documentation, published by the Centre. Each is listed under <a href="#credits-h">Pictures</a>.</p>
 <p class="src-line" data-src-line></p>
 </div>
 </figure>
