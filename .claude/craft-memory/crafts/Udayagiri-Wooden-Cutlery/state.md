@@ -10,3 +10,4 @@ Blocker (resolved 2026-12-04 about 17:10 UTC, when the owner paid Gemini; the pr
 
 | Date | Machine or account | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|---|
+| 2026-12-04 | storyboard lane (Opus, the lead's session) | storyboard | about 200k context, 55k output (estimate) | 32 | `storyboard.md` (17 chapters, 84 figures, 73 bespoke), `research-gaps.md` (G01 to G88, S1 to S6, D1 to D6), the Targets table; 60 facts proposed `uday-sb-001` to `-060` (first read: 18 of the last 20 published, `-041` re-sent as `-041b`, `-048` dropped) |
