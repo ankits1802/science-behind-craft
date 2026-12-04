@@ -1,0 +1,422 @@
+<section class="kv-ch" id="work" data-label="The work" data-rail="The work" aria-labelledby="work-h">
+<style>
+#work .c-carn { fill: var(--dye-agra-carnelian, var(--sunk)); }
+#work .c-carnred { fill: var(--dye-agra-carnelian-red, var(--sunk)); }
+#work .c-turq { fill: var(--dye-agra-turquoise, var(--sunk)); }
+#work .c-black { fill: var(--dye-agra-black-marble, var(--sunk)); }
+#work .sw { display: inline-block; width: 14px; height: 14px; margin-inline-end: 6px; vertical-align: -2px; border: 1px solid var(--ink-2); border-radius: 2px; }
+#work .sw.c-carn { background: var(--dye-agra-carnelian, var(--sunk)); }
+#work .sw.c-carnred { background: var(--dye-agra-carnelian-red, var(--sunk)); }
+#work .sw.c-turq { background: var(--dye-agra-turquoise, var(--sunk)); }
+#work .sw.c-black { background: var(--dye-agra-black-marble, var(--sunk)); border-color: var(--rule-strong); }
+#work .w-rows { display: grid; gap: 0; align-content: start; }
+#work .w-rows > p, #work .w-rows > li { padding-block: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#work .w-h { margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#work .fig-body .plate figcaption { margin-top: var(--space-2); }
+#fig-flower-apart .fa-notes { margin-top: var(--space-4); }
+#fig-paradise .pd-then { margin-top: var(--space-4); }
+#fig-gi-work .gw-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-gi-work .gw-grid > * { min-width: 0; }
+#fig-gi-work .gw-ph { position: relative; }
+#fig-gi-work .gw-hl { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#fig-gi-work .gw-hl .hl { opacity: 0; }
+#fig-gi-work .gw-hl .hl.on { opacity: 1; }
+#fig-gi-work .gw-hl .halo { fill: none; stroke: var(--ground); stroke-width: 6; }
+#fig-gi-work .gw-hl .mk { fill: none; stroke: var(--ink-1); stroke-width: 2.4; }
+#fig-gi-work .gw-pin { position: absolute; display: grid; place-items: center; width: 26px; height: 26px; translate: -50% -50%; border-radius: 50%; border: 1px solid var(--ink-1); background: var(--raised); font: 600 var(--text-label)/1 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-gi-work .p1 { inset-inline-start: 61%; inset-block-start: 27%; }
+#fig-gi-work .p2 { inset-inline-start: 21%; inset-block-start: 49%; }
+#fig-gi-work .p3 { inset-inline-start: 19%; inset-block-start: 81%; }
+#fig-gi-work .gw-keys { margin-bottom: var(--space-4); }
+#fig-gi-work .gw-keys[hidden] { display: none; }
+#fig-gi-work .gw-list li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-2); padding-inline-start: var(--space-2); border-inline-start: 2px solid transparent; }
+#fig-gi-work .gw-list li.on { border-inline-start-color: var(--ink-1); }
+#fig-gi-work .gw-list b { font: 600 var(--text-label)/1.6 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-flower-apart .fa-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-flower-apart .fa-grid > * { min-width: 0; }
+#fig-flower-apart svg { display: block; width: 100%; max-width: 480px; height: auto; margin-inline: auto; }
+#fig-flower-apart .slab { fill: var(--dye-agra-makrana, var(--raised)); stroke: var(--ink-2); stroke-width: 1; }
+#fig-flower-apart .gv { fill: var(--dye-agra-soot); fill-opacity: 0.16; stroke: var(--dye-agra-soot); stroke-width: 0.6; stroke-dasharray: 2 1.5; stroke-linejoin: miter; }
+#fig-flower-apart .pc { stroke: var(--dye-agra-black-marble, var(--ink-1)); stroke-width: 0.5; stroke-linejoin: miter; stroke-opacity: 0.85; }
+#fig-flower-apart .pc.c-black { stroke: var(--rule-strong); stroke-width: 0.8; stroke-opacity: 1; }
+#fig-flower-apart .nb { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 0.9; }
+#fig-flower-apart svg[data-fit] .lab.strong { fill: var(--dye-agra-soot); }
+#fig-flower-apart .fa-range { display: grid; gap: 4px; margin-top: var(--space-3); font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--ink-2); }
+#fig-flower-apart .fa-range[hidden] { display: none; }
+#fig-flower-apart .fa-range input { width: 100%; min-height: 44px; margin: 0; accent-color: var(--indigo); }
+#fig-flower-apart .fa-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px var(--space-5); margin-top: var(--space-4); font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-1); counter-reset: fa; }
+#fig-flower-apart .fa-list li { counter-increment: fa; min-width: 0; }
+#fig-flower-apart .fa-list li::before { content: counter(fa) " "; display: inline-block; min-width: 1.6em; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; }
+#fig-join-lens .ln-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-join-lens .ln-grid > * { min-width: 0; }
+#fig-join-lens .ln-ph { position: relative; cursor: crosshair; }
+#fig-join-lens .ln-ring { position: absolute; inset-inline-start: 66.67%; inset-block-start: 55.94%; width: 25%; height: 37.5%; translate: -50% -50%; border: 2px solid var(--ink-1); outline: 2px solid var(--ground); pointer-events: none; }
+#fig-join-lens .ln-keys { margin-top: var(--space-4); }
+#fig-join-lens .ln-keys[hidden] { display: none; }
+#fig-join-lens .ln-views { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); }
+#fig-join-lens .ln-notes { margin-top: var(--space-4); }
+#fig-join-lens .ln-views li { min-width: 0; }
+#fig-join-lens .ln-view { aspect-ratio: 1 / 1; border: 1px solid var(--rule-strong); border-radius: var(--radius-plate); background-color: var(--sunk); background-image: url("/monographs/agra-marble-inlay/img/taj-inlay-border-corner-960.jpg"); background-repeat: no-repeat; }
+#fig-join-lens .ln-view[data-z="4"] { background-size: 400% auto; background-position: 72.22% 59.5%; }
+#fig-join-lens .ln-view[data-z="8"] { background-size: 800% auto; background-position: 69.05% 57.31%; }
+#fig-join-lens .ln-view[data-z="12"] { background-size: 1200% auto; background-position: 68.18% 56.79%; }
+#fig-join-lens .ln-k { margin-top: 6px; font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-3); }
+#fig-goods .gd-plates { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-goods .gd-plates > * { min-width: 0; }
+#fig-goods .gd-table { width: 100%; margin-top: var(--space-5); border-collapse: collapse; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-goods .gd-table th, #fig-goods .gd-table td { padding: 8px 10px 8px 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
+#fig-goods .gd-table thead th { font-weight: 600; color: var(--ink-2); border-bottom-color: var(--ink-1); }
+#fig-goods .gd-table tbody th { font: 600 var(--text-label)/1.45 var(--font-ui); }
+#fig-goods .gd-table .gd-shared th { border-inline-start: 2px solid var(--ink-1); padding-inline-start: var(--space-2); }
+#fig-goods .gd-table td i { font-family: var(--font-reading); font-size: var(--text-body-sm); }
+#fig-goods .gd-table .gd-none { color: var(--ink-3); }
+#fig-goods .gd-rows { margin-top: var(--space-4); }
+#fig-goods .gd-h { margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-goods .gd-scale svg { display: block; width: 100%; max-width: 560px; height: auto; margin-inline: auto; }
+#fig-goods .el { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-goods .el-line { fill: none; stroke: var(--dye-agra-soot); stroke-width: 0.9; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fig-goods .el-eye { fill: var(--dye-agra-soot); }
+#fig-goods .el-tail-o { fill: none; stroke: var(--dye-agra-soot); stroke-width: 3.2; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fig-goods .el-tail { fill: none; stroke: var(--dye-agra-makrana); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fig-goods .el-in { stroke: var(--dye-agra-black-marble); stroke-width: 0.4; stroke-opacity: 0.85; vector-effect: non-scaling-stroke; }
+#fig-goods .ground { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#fig-goods .ruler { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-paradise .pd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-paradise .pd-grid > * { min-width: 0; }
+#fig-paradise .pd-grid .plate + .plate { margin-top: var(--space-5); }
+#fig-paradise .pd-taxa { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-5); }
+#fig-paradise .pd-taxa > * { min-width: 0; }
+#fig-paradise .pd-taxa .plate + .plate { margin-top: 0; }
+#fig-paradise .pd-taxa .cap { font: 400 var(--text-caption)/1.35 var(--font-ui); color: var(--ink-2); }
+#fig-paradise .pd-taxa .cap i { font-family: var(--font-reading); font-size: var(--text-label); color: var(--ink-1); }
+#fig-paradise .pd-rows > p { break-inside: avoid; }
+#fig-names .nm-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-names .nm-card { position: relative; min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#fig-names .nm { font: italic 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#fig-names .nm-meta { margin-top: var(--space-2); font: 500 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+#fig-names .nm-meta b { font-weight: 600; color: var(--ink-1); }
+#fig-names .nm-link { margin-top: var(--space-2); font: italic 400 var(--text-label)/1.4 var(--font-reading); color: var(--ink-3); }
+#fig-names .nm-card > p.nm-s { margin-top: var(--space-3); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-names .nm-card + .nm-card::before { content: "↓"; position: absolute; inset-block-start: calc(-1 * var(--space-6)); inset-inline-start: 0; font: 400 var(--text-h3)/1 var(--font-ui); color: var(--ink-2); }
+@media (min-width: 640px) {
+#fig-flower-apart .fa-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-goods .gd-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#fig-goods .gd-scale { grid-column: 1 / -1; }
+}
+@media (max-width: 639px) {
+#fig-goods .gd-table thead { display: none; }
+#fig-goods .gd-table, #fig-goods .gd-table tbody, #fig-goods .gd-table tr, #fig-goods .gd-table th, #fig-goods .gd-table td { display: block; width: 100%; }
+#fig-goods .gd-table tr { padding-block: var(--space-2); border-bottom: 1px solid var(--rule); }
+#fig-goods .gd-table th, #fig-goods .gd-table td { padding: 2px 0; border: 0; }
+#fig-goods .gd-table td[data-by]::before { content: attr(data-by) ": "; color: var(--ink-3); }
+#fig-goods .gd-table td.gd-none { display: none; }
+#fig-goods .gd-table .gd-shared th { border-inline-start: 0; padding-inline-start: 0; }
+}
+@media (min-width: 768px) {
+#fig-names .nm-row { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-7); }
+#fig-names .nm-card + .nm-card::before { content: "→"; inset-block-start: var(--space-3); inset-inline-start: calc(-1 * var(--space-6)); }
+}
+@media (min-width: 1024px) {
+#fig-gi-work .gw-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+#fig-flower-apart .fa-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+#fig-join-lens .ln-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+#fig-paradise .pd-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-7); align-items: start; }
+#fig-goods .gd-plates { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.35fr); gap: var(--space-6); align-items: start; }
+#fig-goods .gd-scale { grid-column: auto; }
+}
+@media print { #fig-gi-work .gw-keys, #fig-join-lens .ln-keys, #fig-flower-apart .fa-range { display: none; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="work-h">What the GI calls Agra stone inlay, what it is made into, and how fine work is judged</h2>
+<p class="t-lede"><span class="s" data-src="d93b9b3c">The GI application says stone inlay, also known as parchin kari, is known as the most attractive and popular form of art in Agra.</span> <span class="s" data-src="37398927">Its craftsmen make tiny replicas of the Taj Mahal, but the application places their real skill in carving intricate floral and geometrical lattices.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-gi-work" data-script="/monographs/agra-marble-inlay/figures/fig-gi-work.js" data-facts="5c06dcde b1acb5a4 34e069bd 20bbed68" aria-labelledby="fig-gi-work-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-gi-work-t">The GI’s definition, read on a table top that copies the Taj Mahal’s flowers</h3>
+<p class="chart-dek"><span class="s" data-src="5c06dcde">The GI application says the stone inlay work of Agra reflects the pietra dura mosaic work of the Taj Mahal and Fatehpur Sikri.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="gw-grid">
+<figure class="plate" id="fig-gi-work-pic">
+<div class="ph gw-ph"><img src="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg" srcset="/monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-500.jpg 500w, /monographs/agra-marble-inlay/img/pietra-dura-table-top-taj-pattern-960.jpg 960w" sizes="(min-width: 1200px) 460px, (min-width: 1024px) 45vw, 100vw" width="960" height="960" alt="A round white marble table top seen from above, inlaid in rings: an outer ring of blue, green and orange flowers on fine scrolling stems, a thin ring line, an inner ring of blue flowers with four larger orange ones, and at the centre a small green star among fine stems." loading="lazy" decoding="async"><svg class="gw-hl" viewBox="0 0 500 500" preserveAspectRatio="none" aria-hidden="true" focusable="false"><g class="hl" data-c="1"><circle class="halo" cx="270" cy="168" r="24"/><circle class="mk" cx="270" cy="168" r="24"/></g><g class="hl" data-c="2"><circle class="halo" cx="250" cy="245" r="146"/><circle class="mk" cx="250" cy="245" r="146"/><circle class="halo" cx="250" cy="242" r="20"/><circle class="mk" cx="250" cy="242" r="20"/></g><g class="hl" data-c="3"><circle class="halo" cx="250" cy="245" r="219"/><circle class="mk" cx="250" cy="245" r="219"/></g></svg><span class="gw-pin p1" aria-hidden="true">1</span><span class="gw-pin p2" aria-hidden="true">2</span><span class="gw-pin p3" aria-hidden="true">3</span></div>
+<figcaption><p class="cap">A round marble table top in pietra dura whose flower pattern, its record says, copies the Taj Mahal’s; filed under Agra, July 2008.</p><p class="credit" data-credit="pietra-dura-table-top-taj-pattern"></p></figcaption>
+</figure>
+<div>
+<div class="fig-key gw-keys" role="toolbar" aria-label="Mark a clause on the table top" hidden><button type="button" aria-pressed="false" data-c="1"><b>1</b>Stones in marble</button><button type="button" aria-pressed="false" data-c="2"><b>2</b>Floral and geometric</button><button type="button" aria-pressed="false" data-c="3"><b>3</b>Copied from a piece</button></div>
+<ol class="w-rows gw-list">
+<li data-c="1"><b>1</b><p><span class="s" data-src="b1acb5a4">The GI application states that parchin kari, the inlay of its semi-precious stones in marble, bloodstone among them, is unique to Agra.</span></p></li>
+<li data-c="2"><b>2</b><p><span class="s" data-src="34e069bd">The stones are cut and shaped into delicate pieces and inlaid into the marble base, creating floral, geometric and nature-inspired patterns.</span></p></li>
+<li data-c="3"><b>3</b><p><span class="s" data-src="20bbed68">Designs rest on the artisans’ experience, the application says, and are mostly made by traditional techniques such as handmade drawing and imitating the drawing structures of actual pieces on paper sheets.</span></p></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Each clause is marked where this top shows it: one flower of coloured stone set in the white marble; the ring and the central star round which the flowers are laid; and the whole pattern, which the picture’s record says copies the Taj Mahal’s. The stones are not identified from the photograph.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-flower-apart" data-script="/monographs/agra-marble-inlay/figures/fig-flower-apart.js" data-facts="5e0d9efc 5d8f2ca5 7ac200e6" aria-labelledby="fig-flower-apart-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-flower-apart-t">A flower, taken apart: ten cut pieces, each with its own groove</h3>
+<p class="chart-dek"><span class="s" data-src="5e0d9efc">Often even a single motif, such as a flower or a leaf, is made of different pieces of stone put together.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="fa-grid">
+<div>
+<svg id="fig-flower-apart-svg" data-fit viewBox="0 0 328 300" role="img" aria-labelledby="fig-flower-apart-st fig-flower-apart-sd"><title id="fig-flower-apart-st">The traced flower lifted out of its marble, piece by piece</title><desc id="fig-flower-apart-sd">The flower of Fig. 1, its ten cut pieces lifted out of a white marble slab, each along its own line away from the flower’s centre, each numbered. Under each lifted piece its empty groove stays cut in the marble, crisp-edged, so piece and groove can be matched: five pointed petals and two cup pieces of cornelian in orange and red, two pointed calyx pieces of turquoise and one stem of black marble.</desc>
+<rect class="slab" x="4" y="4" width="320" height="292" rx="1"/>
+<g transform="translate(-16.94 26.6) scale(1.105)">
+<path class="gv" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/>
+<path class="gv" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/>
+<path class="gv" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/>
+<path class="gv" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/>
+<path class="gv" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/>
+<path class="gv" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/>
+<path class="gv" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/>
+<path class="gv" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/>
+<path class="gv" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/>
+<path class="gv" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/>
+</g>
+<g class="pz" data-ox="-59.07" data-oy="-18.85" transform="translate(-36.65 -11.69)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carn" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/></g><circle class="nb" cx="114.89" cy="140.53" r="8.5"/><text class="lab strong" x="114.89" y="144.73" text-anchor="middle">1</text></g>
+<g class="pz" data-ox="-37.5" data-oy="-49.37" transform="translate(-23.27 -30.64)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carn" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/></g><circle class="nb" cx="133.34" cy="113.34" r="8.5"/><text class="lab strong" x="133.34" y="117.54" text-anchor="middle">2</text></g>
+<g class="pz" data-ox="0" data-oy="-62" transform="translate(0 -38.47)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carnred" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/></g><circle class="nb" cx="166.49" cy="100.97" r="8.5"/><text class="lab strong" x="166.49" y="105.17" text-anchor="middle">3</text></g>
+<g class="pz" data-ox="37.5" data-oy="-49.37" transform="translate(23.27 -30.64)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carnred" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/></g><circle class="nb" cx="199.64" cy="113.34" r="8.5"/><text class="lab strong" x="199.64" y="117.54" text-anchor="middle">4</text></g>
+<g class="pz" data-ox="59.07" data-oy="-18.85" transform="translate(36.65 -11.69)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carn" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/></g><circle class="nb" cx="218.09" cy="140.53" r="8.5"/><text class="lab strong" x="218.09" y="144.73" text-anchor="middle">5</text></g>
+<g class="pz" data-ox="-60" data-oy="12" transform="translate(-37.23 7.45)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carnred" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/></g><circle class="nb" cx="149.91" cy="167.93" r="8.5"/><text class="lab strong" x="149.91" y="172.13" text-anchor="middle">6</text></g>
+<g class="pz" data-ox="60" data-oy="12" transform="translate(37.23 7.45)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-carn" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/></g><circle class="nb" cx="183.06" cy="167.93" r="8.5"/><text class="lab strong" x="183.06" y="172.13" text-anchor="middle">7</text></g>
+<g class="pz" data-ox="-34" data-oy="52" transform="translate(-21.1 32.27)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-turq" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/></g><circle class="nb" cx="147.93" cy="198.76" r="8.5"/><text class="lab strong" x="147.93" y="202.96" text-anchor="middle">8</text></g>
+<g class="pz" data-ox="34" data-oy="52" transform="translate(21.1 32.27)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-turq" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/></g><circle class="nb" cx="185.05" cy="198.76" r="8.5"/><text class="lab strong" x="185.05" y="202.96" text-anchor="middle">9</text></g>
+<g class="pz" data-ox="0" data-oy="62" transform="translate(0 38.47)"><g transform="translate(-16.94 26.6) scale(1.105)"><path class="pc c-black" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/></g><circle class="nb" cx="166.49" cy="221.08" r="8.5"/><text class="lab strong" x="166.49" y="225.28" text-anchor="middle">10</text></g>
+</svg>
+<label class="fa-range" for="fig-flower-apart-r" hidden>Set the pieces back in their grooves<input id="fig-flower-apart-r" type="range" min="0" max="100" value="27" step="1"></label>
+<ol class="fa-list">
+<li><span class="sw c-carn"></span>left petal, cornelian</li>
+<li><span class="sw c-carn"></span>upper left petal, cornelian</li>
+<li><span class="sw c-carnred"></span>top petal, cornelian</li>
+<li><span class="sw c-carnred"></span>upper right petal, cornelian</li>
+<li><span class="sw c-carn"></span>right petal, cornelian</li>
+<li><span class="sw c-carnred"></span>cup, left, cornelian</li>
+<li><span class="sw c-carn"></span>cup, right, cornelian</li>
+<li><span class="sw c-turq"></span>calyx, left, turquoise</li>
+<li><span class="sw c-turq"></span>calyx, right, turquoise</li>
+<li><span class="sw c-black"></span>stem, black marble</li>
+</ol>
+</div>
+<div>
+<figure class="plate" id="fig-flower-apart-pic">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-artisan-setting-stones-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-artisan-setting-stones-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-artisan-setting-stones-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 1024px) 45vw, 100vw" width="960" height="640" alt="An artisan’s hand scratches outlines with a fine tool on a marble table top coated orange. Flowers already set in it: blue many-petalled flowers, small turquoise stars, a large star of red, green and blue pieces, and, at the upper left and right, flowers of orange and red pieces on small blue-green calyxes." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An Agra artisan setting small cut stones into a flower pattern. The flower traced for this page is the orange and red one at the upper left.</p><p class="credit" data-credit="agra-artisan-setting-stones"></p></figcaption>
+</figure>
+<div class="w-rows fa-notes">
+<p><span class="s" data-src="5d8f2ca5">The GI application says each part of the design is shaped individually, which makes the work time consuming.</span></p>
+<p><span class="s" data-src="0f5ef5be">At the cooperative a design magazine’s writer visited, the artisan cut delicate shapes, some only a few millimetres in size, from thin sheets of stone with only a human-powered grindstone.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">Ten pieces are drawn, as many as the photograph shows apart, each a closed cut shape whose edges are its groove’s. The stones are named by their colour in the photograph and the GI’s list, not identified from it. Not to scale.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-join-lens" data-script="/monographs/agra-marble-inlay/figures/fig-join-lens.js" data-facts="135aa2f9 fbe2f6dc 1e102bac b98424d8" aria-labelledby="fig-join-lens-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-join-lens-t">As if it grew out of the marble: the joins on a Taj border, under a lens</h3>
+<p class="chart-dek"><span class="s" data-src="135aa2f9">Outlook Traveller says the mark of a fine piece of inlay work is that the precious stone seems to have grown out of the marble.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="ln-grid">
+<div>
+<figure class="plate" id="fig-join-lens-pic">
+<div class="ph ln-ph" data-full="/monographs/agra-marble-inlay/img/taj-inlay-border-corner-960.jpg"><img src="/monographs/agra-marble-inlay/img/taj-inlay-border-corner-500.jpg" srcset="/monographs/agra-marble-inlay/img/taj-inlay-border-corner-500.jpg 500w, /monographs/agra-marble-inlay/img/taj-inlay-border-corner-960.jpg 960w" sizes="(min-width: 1200px) 460px, (min-width: 1024px) 45vw, 100vw" width="960" height="640" alt="The corner of an inlaid border on the Taj Mahal, close: black stone scrolls loop over white marble, holding red flowers of several separate petals, dark leaves and small red buds, inside a frame of black and yellow bands; fine cracks cross the marble." loading="lazy" decoding="async"><span class="ln-ring" aria-hidden="true"></span></div>
+<figcaption><p class="cap">The corner of an inlaid border on the Taj Mahal, seen close. The frame marks where the lens looks.</p><p class="credit" data-credit="taj-inlay-border-corner"></p></figcaption>
+</figure>
+<div class="fig-key ln-keys" role="toolbar" aria-label="Put the lens on a join" aria-controls="fig-join-lens-views" hidden><button type="button" aria-pressed="true" data-x="640" data-y="358">Petal to petal</button><button type="button" aria-pressed="false" data-x="684" data-y="380">Petal to marble</button><button type="button" aria-pressed="false" data-x="682" data-y="72">Band to band</button><button type="button" aria-pressed="false" data-x="806" data-y="164">Bud to scroll</button></div>
+</div>
+<div>
+<ul class="ln-views" id="fig-join-lens-views">
+<li><div class="ln-view" data-z="4"></div><p class="ln-k">a quarter of the photograph’s width</p></li>
+<li><div class="ln-view" data-z="8"></div><p class="ln-k">an eighth</p></li>
+<li><div class="ln-view" data-z="12"></div><p class="ln-k">a twelfth, near the photograph’s own pixels</p></li>
+</ul>
+<div class="w-rows ln-notes">
+<p><span class="s" data-src="fbe2f6dc">Gems &amp; Gemology says the stones were grooved so that they would fit together, making the contact between them almost invisible, and that the technique is still used today.</span></p>
+<p><span class="s" data-src="1e102bac">Each individually ground shape must fit precisely, without any gaps, a design magazine reports.</span></p>
+<p><span class="s" data-src="b98424d8">On the borders of the Taj Mahal’s frames, UNESCO notes, the hues and shades of the stones make the leaves and flowers appear almost real.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+<p class="fig-cap">At rest the lens sits where two of a flower’s petals meet: each petal is its own piece, and the join between them shows as a thin pale line. The other joins are a petal’s cut edge against the marble, two pieces of the black band end to end, and a red bud’s stem against a black scroll. The lens only enlarges the photograph, and carries no scale. Press a join above, or press the photograph where the lens should look.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-goods" data-facts="c8590876 9db0f7dc f423b8f4 7cb55c13" aria-labelledby="fig-goods-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-goods-t">What Agra makes, in each source’s own words: four goods named twice, the rest once</h3>
+<p class="chart-dek"><span class="s" data-src="c8590876">Inlay is made into table tops, plates, chess boards, coasters, flower vases, decorative elephants and replicas of the Taj Mahal.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="gd-plates">
+<figure class="plate" id="fig-goods-coasters">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-parchinkari-coaster-set-960.jpg 960w" sizes="(min-width: 1200px) 270px, (min-width: 640px) 45vw, 100vw" width="960" height="720" alt="Round white marble coasters, one leaning against a round marble box that holds the rest, each inlaid with a ring of small orange flowers, a band of blue and turquoise chequers and a central flower of green and orange." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The GI’s coaster set: white marble parchinkari coasters from Agra in their round box.</p><p class="credit" data-credit="agra-parchinkari-coaster-set"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-goods-workshop">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg" srcset="/monographs/agra-marble-inlay/img/agra-marble-workshop-2019-500.jpg 500w, /monographs/agra-marble-inlay/img/agra-marble-workshop-2019-960.jpg 960w" sizes="(min-width: 1200px) 270px, (min-width: 640px) 45vw, 100vw" width="960" height="638" alt="Two craftsmen in a workshop: one bends over a small piece in his hands, the other sits at a bow-driven wheel. In front of them a round white table top inlaid with coloured flowers and an octagonal top with dishes of cut stone; more inlaid tops lean against the wall." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Table tops at the workshop: two craftsmen in Agra, an inlaid round table top and dishes of cut stone in front of them, 2019.</p><p class="credit" data-credit="agra-marble-workshop-2019"></p></figcaption>
+</figure>
+<div class="gd-scale">
+<p class="gd-h">An elephant of today, at both its sizes</p>
+<svg viewBox="0 0 328 188" data-fit role="img" aria-labelledby="fig-goods-st fig-goods-sd"><title id="fig-goods-st">An inlaid elephant of today at one scale, at both sizes its maker gives: two feet and one foot high</title><desc id="fig-goods-sd">Drawn at one scale, a centimetre to 2.2 units. An inlaid white marble elephant of today, seen from the side, drawn twice, at two feet and at one foot high, the two sizes its maker gives, with a ruler at the left marking one foot and two feet; its maker gives 5,000 stones. Its saddle cloth carries the page’s traced flower in cornelian, turquoise and black marble. The elephant is drawn, not photographed.</desc><g transform="translate(26.863 1.967) scale(1.49)"><path class="el-tail-o" d="M18 42C12 50 11 60 12 68"/><path class="el-tail" d="M18 42C12 50 11 60 12 68"/><path class="el el-far" d="M80 70H93V94.5C93 97 91.5 98 89 98H84C81.5 98 80 97 80 94.5ZM33 70H46V94.5C46 97 44.5 98 42 98H37C34.5 98 33 97 33 94.5Z"/><path class="el" d="M18 40C18 22 36 12 58 12C70 12 80 14 86 18C92 8 112 6 120 18C126 28 125 40 121 50C118 60 117 72 119 82C120 89 124 92 129 91L129 95C122 97 115 93 113 84C111 74 111 64 109 58C107 56 104 56 102 58C100 60 99 64 99 68L99 94.5C99 97 97.5 98 95 98L90 98C87.5 98 86 97 86 94.5L86 74C72 76 54 76 42 74L42 94.5C42 97 40.5 98 38 98L32 98C29.5 98 28 97 28 94.5L28 76C22 70 18 58 18 40Z"/><path class="el" d="M46 16C58 12 72 12 82 16L84 46C70 52 56 52 45 46Z"/><path class="el-line" d="M49 19C59 16 70 16 79 19L80.5 43C69 48 57 48 48 43Z"/><g transform="translate(64.5 31) scale(0.21) translate(-166 -110)"><path class="el-in c-carn" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/><path class="el-in c-carn" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/><path class="el-in c-carnred" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/><path class="el-in c-carnred" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/><path class="el-in c-carn" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/><path class="el-in c-carnred" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/><path class="el-in c-carn" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/><path class="el-in c-turq" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/><path class="el-in c-turq" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/><path class="el-in c-black" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/></g><path class="el" d="M86 20C76 26 76 46 86 54C96 58 106 50 106 40C106 28 98 20 86 20Z"/><path class="el" d="M107 59C110 66 117 69 124 66L123 63C117 65 112 63 109 58Z"/><circle class="el-eye" cx="114" cy="29" r="1.7"/><g transform="translate(113 18.5) scale(0.075) translate(-166 -110)"><path class="el-in c-carn" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/><path class="el-in c-carn" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/><path class="el-in c-carnred" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/><path class="el-in c-carnred" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/><path class="el-in c-carn" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/><path class="el-in c-carnred" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/><path class="el-in c-carn" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/><path class="el-in c-turq" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/><path class="el-in c-turq" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/><path class="el-in c-black" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/></g><circle class="el-in c-carn" cx="92.5" cy="82" r="2.2"/><circle class="el-in c-turq" cx="92.5" cy="90" r="2.2"/><circle class="el-in c-carn" cx="35" cy="82" r="2.2"/><circle class="el-in c-turq" cx="35" cy="90" r="2.2"/></g><g transform="translate(223.432 74.983) scale(0.745)"><path class="el-tail-o" d="M18 42C12 50 11 60 12 68"/><path class="el-tail" d="M18 42C12 50 11 60 12 68"/><path class="el el-far" d="M80 70H93V94.5C93 97 91.5 98 89 98H84C81.5 98 80 97 80 94.5ZM33 70H46V94.5C46 97 44.5 98 42 98H37C34.5 98 33 97 33 94.5Z"/><path class="el" d="M18 40C18 22 36 12 58 12C70 12 80 14 86 18C92 8 112 6 120 18C126 28 125 40 121 50C118 60 117 72 119 82C120 89 124 92 129 91L129 95C122 97 115 93 113 84C111 74 111 64 109 58C107 56 104 56 102 58C100 60 99 64 99 68L99 94.5C99 97 97.5 98 95 98L90 98C87.5 98 86 97 86 94.5L86 74C72 76 54 76 42 74L42 94.5C42 97 40.5 98 38 98L32 98C29.5 98 28 97 28 94.5L28 76C22 70 18 58 18 40Z"/><path class="el" d="M46 16C58 12 72 12 82 16L84 46C70 52 56 52 45 46Z"/><path class="el-line" d="M49 19C59 16 70 16 79 19L80.5 43C69 48 57 48 48 43Z"/><g transform="translate(64.5 31) scale(0.21) translate(-166 -110)"><path class="el-in c-carn" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/><path class="el-in c-carn" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/><path class="el-in c-carnred" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/><path class="el-in c-carnred" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/><path class="el-in c-carn" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/><path class="el-in c-carnred" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/><path class="el-in c-carn" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/><path class="el-in c-turq" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/><path class="el-in c-turq" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/><path class="el-in c-black" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/></g><path class="el" d="M86 20C76 26 76 46 86 54C96 58 106 50 106 40C106 28 98 20 86 20Z"/><path class="el" d="M107 59C110 66 117 69 124 66L123 63C117 65 112 63 109 58Z"/><circle class="el-eye" cx="114" cy="29" r="1.7"/><g transform="translate(113 18.5) scale(0.075) translate(-166 -110)"><path class="el-in c-carn" d="M132.1 119.6L121.1 118.9C103.9 116.5 97.7 104.7 97.8 95.8C103.6 89.1 112.8 82 121.9 87.5L145.5 106Q136.9 110.8 132.1 119.6Z"/><path class="el-in c-carn" d="M145.5 106L121.9 87.5C110.4 77 113.7 63.5 119.5 55.6C128.9 52.8 142 52.2 146.8 63L160.1 103.9Q152.5 102.7 145.5 106Z"/><path class="el-in c-carnred" d="M160.1 103.9L146.8 63C143.6 48.4 155.5 39.2 166 36C176.5 39.2 188.4 48.4 185.2 63L171.9 103.9Q166 102.7 160.1 103.9Z"/><path class="el-in c-carnred" d="M171.9 103.9L185.2 63C190 52.2 203.1 52.8 212.5 55.6C218.3 63.5 221.6 77 210.1 87.5L186.5 106Q179.5 102.7 171.9 103.9Z"/><path class="el-in c-carn" d="M186.5 106L210.1 87.5C219.2 82 228.4 89.1 234.2 95.8C234.3 104.7 228.1 116.5 210.9 118.9L199.9 119.6Q195.1 110.8 186.5 106Z"/><path class="el-in c-carnred" d="M166 103.3Q163.1 103.3 160.1 103.9Q152.5 102.7 145.5 106Q136.9 110.8 132.1 119.6Q133.5 128 135 143.5Q147 153.5 163.6 152L166 152L166 103.3Z"/><path class="el-in c-carn" d="M166 103.3L166 152L168.4 152Q185 153.5 197 143.5Q198.5 128 199.9 119.6Q195.1 110.8 186.5 106Q179.5 102.7 171.9 103.9Q168.9 103.3 166 103.3Z"/><path class="el-in c-turq" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/><path class="el-in c-turq" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/><path class="el-in c-black" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/></g><circle class="el-in c-carn" cx="92.5" cy="82" r="2.2"/><circle class="el-in c-turq" cx="92.5" cy="90" r="2.2"/><circle class="el-in c-carn" cx="35" cy="82" r="2.2"/><circle class="el-in c-turq" cx="35" cy="90" r="2.2"/></g><path class="ground" d="M4 148H324"/><path class="ruler" d="M34 148V13.888M31 13.888H37M31 80.944H37"/><text class="ax" x="28" y="17.888" text-anchor="end">2 ft</text><text class="ax" x="28" y="84.944" text-anchor="end">1 ft</text><text class="lab strong" x="44" y="166">Elephant, today</text><text class="lab" x="44" y="181">5,000 stones, one foot or two</text></svg>
+</div>
+</div>
+<table class="gd-table">
+<caption class="vh">The goods each source names, in its own words</caption>
+<thead><tr><th scope="col">Good</th><th scope="col">GI application 661</th><th scope="col">Gems &amp; Gemology</th><th scope="col">Outlook Traveller</th></tr></thead>
+<tbody>
+<tr class="gd-shared"><th scope="row">Table tops</th><td class="gd-none"><span class="vh">not listed</span></td><td data-by="Gems &amp; Gemology"><i>tables</i></td><td data-by="Outlook Traveller"><i>table tops</i></td></tr>
+<tr class="gd-shared"><th scope="row">Coasters</th><td data-by="GI application"><i>Coaster Set</i></td><td class="gd-none"><span class="vh">not listed</span></td><td data-by="Outlook Traveller"><i>coasters</i></td></tr>
+<tr class="gd-shared"><th scope="row">Chess boards</th><td data-by="GI application"><i>Chess Board</i>; <i>Chessboards and Backgammon Boards</i></td><td class="gd-none"><span class="vh">not listed</span></td><td data-by="Outlook Traveller"><i>chess boards</i></td></tr>
+<tr class="gd-shared"><th scope="row">Tiles</th><td data-by="GI application"><i>Bathroom Tiles and Border Tiles</i></td><td data-by="Gems &amp; Gemology"><i>tiles</i></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Vases and cups</th><td data-by="GI application"><i>Flower Vase</i>; <i>Vases and Wine Cups</i></td><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Plates</th><td data-by="GI application"><i>Inlay Plate</i></td><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Desk things</th><td data-by="GI application"><i>Pen Stand</i>; <i>Pen Holder</i>; <i>Pen Holders, Card Holders</i>; <i>Ashtrays and Paperweights</i></td><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Figures</th><td data-by="GI application"><i>Decorative Elephant</i>; <i>Elephant Statues</i>; <i>Animal Gifts</i>; <i>Taj Replica</i></td><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Votive holders</th><td data-by="GI application"><i>Votive Holder</i></td><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Plaques and other pieces</th><td class="gd-none"><span class="vh">not listed</span></td><td data-by="Gems &amp; Gemology"><i>plaques</i>; <i>other decorative items</i></td><td class="gd-none"><span class="vh">not listed</span></td></tr>
+<tr><th scope="row">Cabinets</th><td class="gd-none"><span class="vh">not listed</span></td><td class="gd-none"><span class="vh">not listed</span></td><td data-by="Outlook Traveller"><i>cabinets</i></td></tr>
+</tbody>
+</table>
+<div class="w-rows gd-rows">
+<p><span class="s" data-src="9db0f7dc">The GI application’s list also includes backgammon boards, card holders, ashtrays, paperweights, wine cups, and bathroom and border tiles.</span></p>
+<p><span class="s" data-src="f423b8f4">It says marble inlay is used to make detailed elephants, the elephant being a symbol of prosperity in Indian culture.</span></p>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Each word in the table is the source’s own, from the passages cited above; a rule at the left marks the goods two sources name. None of the three lists, and neither photograph’s record, gives a size. The drawing sets an elephant of today at one scale, seen from the side, at both sizes its maker gives, taken as its height; no photograph of one is held, so it is drawn, its inlay in the page’s traced flower. Agra’s dated pieces, a frieze of the early 1600s, a table top of about 1860–70 and the Khan family’s eight-foot top, are drawn at one scale in <a class="kv-figref inline" href="#fig-hist-buyers" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-paradise" data-facts="029a956d c0d8791b 60e013a9 771e38d0 2ac7b867 3cf3785a c265ead8 b5ce2763 a841bc77" aria-labelledby="fig-paradise-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-paradise-t">Flowers of paradise: real and invented, red for death and yellow for rebirth</h3>
+<p class="chart-dek"><span class="s" data-src="029a956d">Ebba Koch says flowers were central to the Taj Mahal’s decoration because they symbolised the flora of the Paradise that Mumtaz Mahal would find after her death.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="pd-grid">
+<div>
+<figure class="plate" id="fig-paradise-taj">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-500.jpg" srcset="/monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-500.jpg 500w, /monographs/agra-marble-inlay/img/wellcome-taj-floral-pietra-dura-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 1024px) 45vw, 100vw" width="960" height="712" alt="A painting of a panel of inlaid marble: three flowering plants stand in a row, each with long green leaves and red and pink flowers whose petals curl back, between a top border of hanging flowers and a bottom border of small red bells on scrolls." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Floral decoration in pietra dura on a tomb in the Taj Mahal, as painted in the Wellcome Collection’s picture.</p><p class="credit" data-credit="wellcome-taj-floral-pietra-dura"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-paradise-entrance">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/taj-semi-precious-inlay-entrance-500.jpg" srcset="/monographs/agra-marble-inlay/img/taj-semi-precious-inlay-entrance-500.jpg 500w, /monographs/agra-marble-inlay/img/taj-semi-precious-inlay-entrance-960.jpg 960w" sizes="(min-width: 1200px) 440px, (min-width: 1024px) 45vw, 100vw" width="960" height="640" alt="Red flowers and dark green leaves of inlaid stone on white marble, beside a border of small flowers running along the wall, lit from the side." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Semi-precious stones inlaid into the white marble at the Taj Mahal’s entrance, left-hand side, 2017.</p><p class="credit" data-credit="taj-semi-precious-inlay-entrance"></p></figcaption>
+</figure>
+<div class="pd-taxa">
+<figure class="plate" id="fig-paradise-martagon">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/redoute-lilium-martagon-500.jpg" srcset="/monographs/agra-marble-inlay/img/redoute-lilium-martagon-500.jpg 500w, /monographs/agra-marble-inlay/img/redoute-lilium-martagon-960.jpg 960w" sizes="(min-width: 1200px) 145px, (min-width: 1024px) 15vw, 31vw" width="960" height="1500" alt="A hand-coloured botanical plate of a martagon lily: a tall stem with whorls of green leaves and nodding pink-purple flowers whose spotted petals curl back." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap"><i class="bot">Lilium martagon</i></p><p class="credit" data-credit="redoute-lilium-martagon"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-paradise-crown">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/redoute-fritillaria-imperialis-500.jpg" srcset="/monographs/agra-marble-inlay/img/redoute-fritillaria-imperialis-500.jpg 500w, /monographs/agra-marble-inlay/img/redoute-fritillaria-imperialis-960.jpg 960w" sizes="(min-width: 1200px) 145px, (min-width: 1024px) 15vw, 31vw" width="960" height="1426" alt="A hand-coloured botanical plate of a crown imperial: a ring of red-orange bell flowers hangs under a crown of narrow green leaves at the top of a tall stem, with a rosette of long leaves at its foot." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap"><i class="bot">Fritillaria imperialis</i></p><p class="credit" data-credit="redoute-fritillaria-imperialis"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-paradise-tulip">
+<div class="ph"><img src="/monographs/agra-marble-inlay/img/redoute-tulipa-suaveolens-500.jpg" srcset="/monographs/agra-marble-inlay/img/redoute-tulipa-suaveolens-500.jpg 500w, /monographs/agra-marble-inlay/img/redoute-tulipa-suaveolens-960.jpg 960w" sizes="(min-width: 1200px) 145px, (min-width: 1024px) 15vw, 31vw" width="960" height="1422" alt="A hand-coloured botanical plate of a tulip: a single red and yellow cup-shaped flower on a short stem between broad grey-green leaves, with its bulb drawn below." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap"><i class="bot">Tulipa</i>, here <i class="bot">T. suaveolens</i></p><p class="credit" data-credit="redoute-tulipa-suaveolens"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="w-rows pd-rows">
+<p class="w-h">What the flowers are</p>
+<p><span class="s" data-src="c0d8791b">Some of the Taj Mahal’s flowers are the craftsmen’s inventions, Gems &amp; Gemology says, and others depict real flowers: lilies similar to martagon lilies, tulips, poppy blossoms, buds and calyxes.</span></p>
+<p><span class="s" data-src="60e013a9">Poppies and red lily-like flowers embellish the upper cenotaphs of Mumtaz Mahal and Shah Jahan, poppies being associated with the dead in Islamic thought.</span></p>
+<p><span class="s" data-src="771e38d0">Red and yellow were most likely chosen deliberately as the prevailing colours of the floral motif: red blossoms represent death and blood in Persian poetry, and yellow denotes rebirth.</span></p>
+<p class="w-h pd-then">The flowers by taxon</p>
+<p><span class="s" data-src="3cf3785a">Giraldo-Cañas recognised 46 plant species, representing 42 genera and 29 families, in the Taj Mahal’s plant iconography, and four morphological styles.</span></p>
+<p><span class="s" data-src="c265ead8">He assigns flowers in the pietra dura of the mausoleum to <i class="bot">Lilium martagon</i>, which he lists as introduced from Asia Minor and Mongolia.</span> <span class="s" data-src="b5ce2763">Others he assigns to <i class="bot">Fritillaria imperialis</i>, native of Turkey, Iran, Afghanistan and Kashmir, and to <i class="bot">Tulipa</i> sp., introduced from Eurasia.</span> <span class="s" data-src="a841bc77">He lists two more as native: <i class="bot">Coelogyne</i> sp., the angel orchid, and <i class="bot">Anemone rivularis</i>.</span></p>
+<p><span class="s" data-src="2b75e424">Watt wrote that the tulip, iris and Imperial lily could hardly have been familiar to the stone-workers of Agra and Delhi, yet became so engrafted in the art that they were inlaid with life-like accuracy.</span></p>
+<p><span class="s" data-src="1fa04a73">The Agra gazetteer says the inlay’s original designs were geometrical, and that forms of flowers, butterflies and birds began to be introduced as early as the beginning of the seventeenth century.</span></p>
+<p class="w-h pd-then">What Agra cuts today</p>
+<p><span class="s" data-src="2ac7b867">The GI application counts over 2000 designs in Agra stone inlay work.</span></p>
+<p><span class="s" data-src="fb9cc988">Iqbal Ahmed said his workshop takes flower patterns from Persian or Italian books, and that in the past they pressed real flowers in books and used the flattened flowers as designs.</span></p>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The painting shows a tomb’s panel as its painter saw it; which of its flowers are lilies, tulips or poppies, no source cited here says, so none is named on it. Beneath it, plates from Redouté’s Les Liliacées, 1802 to 1816, of three of the plants Giraldo-Cañas names; they show the plants, not the Taj’s stones. He names the Taj’s tulip only to its genus, so the plate is one tulip of many. A table top that copies the Taj’s flower pattern today is in <a class="kv-figref inline" href="#fig-gi-work" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-names" data-facts="f8b99ddc 41402286 7129567d f5c8cccb 863778bb 95ecb969 2d6abedb 8a7f9bbe" aria-labelledby="fig-names-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-names-t">One technique, three names, from Italian to Agra’s own</h3>
+<p class="chart-dek"><span class="s" data-src="f5c8cccb">In India, Gems &amp; Gemology notes, the term parchin kari is used both for the simple form of inlay and for the intricate examples found throughout the Taj Mahal.</span></p>
+</figcaption>
+<div class="fig-body">
+<ol class="nm-row">
+<li class="nm-card">
+<p class="nm" lang="it">pietra dura</p>
+<p class="nm-meta"><b>Italian</b> · “hard stone” · revived in Rome in the 1550s</p>
+<p class="nm-s"><span class="s" data-src="f8b99ddc">Pietra dura, Italian for ‘hard stone’, is a technique of cutting, polishing and inlaying precious and semi-precious stones, generally into hard stone such as marble, to represent an image.</span></p>
+</li>
+<li class="nm-card">
+<p class="nm-link">known in India as</p>
+<p class="nm">parchin kari</p>
+<p class="nm-meta"><b>Mughal India</b> · “driven in” · the technique came under Jahangir, 1605 to 1627</p>
+<p class="nm-s"><span class="s" data-src="41402286">In Mughal India the technique, adapted into the local Mughal style, came to be known as parchin kari, literally meaning ‘driven in’.</span></p>
+</li>
+<li class="nm-card">
+<p class="nm-link">also called</p>
+<p class="nm">pachhikari · parchinkari</p>
+<p class="nm-meta"><b>Agra today</b> · parchinkari in Uttar Pradesh’s ODOP circular, 2020 · pachhikari for Taj Ganj’s artists, 2025</p>
+<p class="nm-s"><span class="s" data-src="7129567d">Parchin kari, also called pachhikari or parchinkari, is the art of inlaying coloured or semi-precious stones into a stone base, often in geometric or flower patterns.</span></p>
+</li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Read across: each name with its language or place, its meaning where a source gives one, and a dated use from the sources. The names are written in Latin letters as the sources print them. Its Florentine name, and who brought the technique to the Mughal court, are in <a class="kv-figref inline" href="#fig-hist-parents" data-fig-ref></a>.</p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+</div>
+</section>

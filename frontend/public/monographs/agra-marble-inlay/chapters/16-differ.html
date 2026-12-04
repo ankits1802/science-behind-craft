@@ -1,0 +1,499 @@
+<section class="kv-ch" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
+<style>
+#fig-differ .fig-key { margin-bottom: var(--space-5); }
+#fig-differ .dr-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-differ .dr-board > * { min-width: 0; }
+@media (min-width: 1024px) { #fig-differ .dr-board { display: block; column-count: 2; column-gap: var(--space-5); } #fig-differ .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } }
+#fig-differ .dr-card { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-inline-start: 2px solid var(--madder); border-radius: var(--radius-card); background: var(--raised); }
+#fig-differ .dr-card[hidden] { display: none; }
+#fig-differ .dr-card:first-child { border-top: 2px solid var(--madder); }
+#fig-differ .dr-q { font: 500 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-differ .dr-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-differ .dr-read { min-width: 0; }
+#fig-differ .dr-read + .dr-read::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-v { font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-differ .dr-quote { margin: 4px 0 0; font: italic 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-differ .dr-quote p + p { margin-top: 4px; }
+#fig-differ .dr-quote p::before { content: "\201C"; }
+#fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-by { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
+#fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-rest .dr-read:first-child::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-rest { margin-top: 0; }
+#fig-differ .dr-more { margin-top: var(--space-3); }
+#fig-differ .dr-more > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-block: var(--space-2); border-top: 1px solid var(--rule); font: 500 var(--text-ui)/1.3 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }
+#fig-differ .dr-more > summary::-webkit-details-marker { display: none; }
+#fig-differ .dr-more > summary::before { content: ""; flex: none; width: 8px; height: 8px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(-45deg); }
+#fig-differ .dr-more[open] > summary::before { transform: rotate(45deg); }
+#fig-differ .dr-more > summary:hover { color: var(--indigo-hover); }
+@supports selector(::details-content) { @media (min-width: 1024px) { #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } } }
+#fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: var(--space-5) 0 0; padding: 0; list-style: none; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend li { display: block; position: relative; padding-inline-start: 30px; }
+#fig-differ .dr-legend i { position: absolute; inset-inline-start: 0; top: 0.3em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
+@media print { #fig-differ .fig-key { display: none; } #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board { display: grid; column-count: auto; grid-template-columns: minmax(0, 1fr); } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="differ-h">Where the sources differ, each reading in its own words, beginning with whether marble is hard</h2>
+<p class="t-lede"><span class="s" data-src="0275c9d0 9b89970f">The Makrana GI calls its marble harder than the marbles of Greece and Italy, while on the scratch scale calcite, marble’s primary mineral, stands at 3.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/agra-marble-inlay/figures/fig-differ.js" data-facts="8002a791 0275c9d0 9b89970f 2710cd05 65f6a085 b223ac42 08b64e02 c01aeb09 62a90be1 9076989c e185d938 695887b9 62cd75de a89dde1f 3993227a 22d69abc fd8c4422 a640c825 094cf715 786eb00e aba7d260 fbe2f6dc 94289d1d 7e514006 99637fdd 89af04fa 2550dff1 2a248ca1 d04e2883 4e30efea bae7a480 d246e660 d070511a c3cae0b4 a09b9c9e 8b09b080 30a27cb5 a08964cc b9736c19 2b259cc4 47836519 cdfceceb 210336e5 12942a0a 6fa8edd2 4ff1a120 f04fddf1 72fef154 7a7ac3b4 6f35e59c 6af90441 0f9d3887 b0281261 27b8859b 1d78f13c 9d282686 7002c5bb 516d51c6 14e85d7e 12d9a03a e016525b 12f6cffe 7166726c d558b3de 03dd367d 4aa03b59 307ef845 59325467 2471791d a929dc30 7fe884d7 4ad5969a 34d0a592 12315e79 d64cfcd0 a72cb7a3 822000e1 4cc274a2 6a1ac7d6 3792147f ddbbd958 2f1799ac 6d0e4dca 0f40cf11 9d42b3cd b06e4f03 ebdc66bb a4e31ecd e232a0ab ec77412d 8396daa5 6eceb241 d3d10f8b 95ecb969 c9def5c9 48ad2e40 acb33fef b510545f bf6acadd 863778bb 7796af95 aed940b5 df0caecf 2ecf0f1c afc6be1b c55b9542 47ed8329 3ef62ad1 3b8958f0 e4a2c671 26c07a6c f49df01b 8a7f9bbe 53d7a8a7 8178037a 3c02ffd9 98b44fd4 28db3a64 11561ba1 b1acb5a4 44e15787 3a632646 f8b99ddc 41402286 7129567d f5c8cccb" aria-labelledby="fig-differ-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-differ-t">34 questions on which this page’s sources disagree, each with every reading in its source’s words</h3>
+<p class="chart-dek">Each card quotes every reading word for word, a word the copy garbles set right in square brackets, names where it stands in its source, and links to the figure or chapter that draws it. The page settles none of them. It opens on hardness, the question the whole craft turns on.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>34</b></button><button type="button" aria-pressed="false" data-group="science">Hardness and grain <b>4</b></button><button type="button" aria-pressed="false" data-group="making">How it is made <b>5</b></button><button type="button" aria-pressed="false" data-group="stones">Stones and marble <b>5</b></button><button type="button" aria-pressed="false" data-group="makrana">Makrana <b>5</b></button><button type="button" aria-pressed="false" data-group="air">Marble and air <b>5</b></button><button type="button" aria-pressed="false" data-group="history">History <b>6</b></button><button type="button" aria-pressed="false" data-group="people">People and names <b>4</b></button></div>
+<div class="dr-board" id="fig-differ-board">
+<article class="dr-card" data-group="science" id="fig-differ-hard" aria-labelledby="fig-differ-hard-h">
+<h4 class="dr-q" id="fig-differ-hard-h">Is marble a hard stone?</h4>
+<p class="dr-s"><span class="s" data-src="8002a791 0275c9d0 9b89970f">The GI application for Agra’s inlay calls Indian marble one of the hardest materials to work, and the Makrana GI calls its marble harder than the marbles of Greece and Italy yet easy to work for having no free silica; on the scratch scale calcite, marble’s primary mineral, stands at 3 on its cleavage.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">One of the hardest materials to work</p><blockquote class="dr-quote"><p>As the Indian marble is one of the hardest materials to work, it is not an easy process. This work on stone is a combination of carving, inlaying, engraving and sculpture.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, description, p. 8</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Harder than Greek and Italian marble, and easy to work</p><blockquote class="dr-quote"><p>Makrana Marble is on the whole harder than marbles imported from Greece and Italy and is consequently more resistant to abrasion.</p><p>It is also very easy to work with as it has no free silica which may be hard on tools or interfere with polishing.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, description, hardness, p. 8</p></li>
+<li class="dr-read"><p class="dr-v">Calcite: 3 on its cleavage, 2.5 on another face</p><blockquote class="dr-quote"><p>Occurs in almost all rock types. It is the primary mineral in both marble and limestone.</p><p>Hardness[:] 3 on cleavage, 2.5 on {001}</p></blockquote><p class="dr-by">Smith College Geosciences, Calcite, Occurrence row; Hardness row</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="science" id="fig-differ-steps" aria-labelledby="fig-differ-steps-h">
+<h4 class="dr-q" id="fig-differ-steps-h">Do the scale’s steps measure how hard a stone is?</h4>
+<p class="dr-s"><span class="s" data-src="2710cd05 65f6a085 b223ac42 08b64e02 c01aeb09">By indentation, calcite, 3 on the Mohs scale, gave 2.2 GPa and fluorite, 4 on it, gave 2.1; ground against quartz at 100, bloodstone gave 167 and red jasper, which contains only granular quartz, 54; and Hänni, Brunk and Franz attribute grinding hardness to a blend of Mohs hardness and fracture surface energy, the scale’s steps not being proportional.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Fluorite, a rank above calcite, measured just below it</p><blockquote class="dr-quote"><p>Mineral Mohs Where from?Single crystalline?Thickness m value (nJ) (nJ) Meyer hardness hardness scale (mm) at =0.1 mmat =1 mm (GPa)</p><p>Calcite 3 USA Single crystalline 1* 1.9 0.068 51 2.2 ± 0.15 #2</p><p>Fluorite 4 Spain Single crystalline 6 1.5 0.035 37 2.1 ± 0.07 #2</p></blockquote><p class="dr-by">Masuda, Loop energy: the hardness of minerals from depth-sensing indentation, Table 2, header (lines 852-853); Table 2, row Calcite (line 856); Table 2, row Fluorite (line 857)</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Bloodstone 167, red jasper 54, against quartz at 100</p><blockquote class="dr-quote"><p>25 different ornamental stone materials were ground under normalised conditions to measure their grinding hardness (GH) relative to single-crystal quartz (GH 100).</p><p>Heliotrope 2.63 1.23 0.47 167 7.0</p><p>Jasper, red 2.68 3.87 1.44 54 7.0</p></blockquote><p class="dr-by">Hänni, Brunk and Franz, The Journal of Gemmology, 2021, p. 632, abstract; p. 638, Table II, row Heliotrope; p. 638, Table II, row Jasper, red</p></li>
+<li class="dr-read"><p class="dr-v">Jasper’s low grinding hardness is remarkable</p><blockquote class="dr-quote"><p>The relatively low grinding hardness of jasper (GH 54), which contains only granular quartz with traces of impurities, is remarkable. A coating effect of minute amounts of hematite on the quartz grain boundaries might facilitate the abrasion of jasper.</p></blockquote><p class="dr-by">Hänni, Brunk and Franz, The Journal of Gemmology, 2021, p. 640, Discussion</p></li>
+<li class="dr-read"><p class="dr-v">A blend of Mohs hardness and fracture energy</p><blockquote class="dr-quote"><p>The practical use of hardness pencils has contributed to this scale's broad acceptance, although the differences between hardness levels are not proportional.</p><p>It seems, however, that grinding hardness can be attributed to a blend of Mohs hardness and fracture surface energy.</p></blockquote><p class="dr-by">Hänni, Brunk and Franz, The Journal of Gemmology, 2021, p. 632; p. 641, Conclusions</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="science" id="fig-differ-lapis" aria-labelledby="fig-differ-lapis-h">
+<h4 class="dr-q" id="fig-differ-lapis-h">How hard is lapis lazuli?</h4>
+<p class="dr-s"><span class="s" data-src="62a90be1 9076989c">The U.S. Geological Survey gives lapis lazuli a hardness of 5 to 5.5 on the Mohs scale, and the GIA 5 to 6, depending on its mix of minerals.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">5 to 5.5</p><blockquote class="dr-quote"><p>Lapis lazuli (hardness: 5-5.5 Mohs) A rock composed mainly of the mineral</p><p>lazurite with variable amounts of pyrite (brassy flecks) and white calcite</p></blockquote><p class="dr-by">U.S. Geological Survey, Gemstones, 2011, p. 2, lines 200-201; p. 2, lines 203-204</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">5 to 6, by its mix of minerals</p><blockquote class="dr-quote"><p>Lapis is semitranslucent to opaque, with a waxy to vitreous luster. It has fair toughness, and its hardness ranges from 5 to 6 on the Mohs scale, depending on the mix of minerals.</p></blockquote><p class="dr-by">GIA, Lapis lazuli description, paragraph 3</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hardness" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="science" id="fig-differ-grain" aria-labelledby="fig-differ-grain-h">
+<h4 class="dr-q" id="fig-differ-grain-h">Is Makrana’s grain coarse or fine?</h4>
+<p class="dr-s"><span class="s" data-src="e185d938 695887b9 62cd75de">The Makrana GI credits the coarseness of the marble’s grain for its resistance to weathering, while the Geological Survey of India calls it fine grained, and Garg and colleagues describe a crystalline, granoblastic, compact and interlocking texture.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Coarse, and so it weathers well</p><blockquote class="dr-quote"><p>In short, it can be said that the coarseness of grain Makrana Marble makes it resistant to weathering.</p><p>Its translucence gives it delicate softness, which could never be obtained in finer grained marble.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, description of the goods, p. 9</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Fine grained</p><blockquote class="dr-quote"><p>It is fine grained and exhibits stable, well distributed colours, pleasing and attractive designs and patterns. White and Albeta varieties of Makrana marble are preferred over other marbles for monumental and sculpture work.</p></blockquote><p class="dr-by">Natani, Geological Survey of India, Makrana mining area, Introduction, p. 1</p></li>
+<li class="dr-read"><p class="dr-v">Compact and interlocking</p><blockquote class="dr-quote"><p>Its crystalline granoblastic, compact and interlocking texture renders it less porous and enhances its resistance and durability.</p></blockquote><p class="dr-by">Garg and others, Geoheritage, 2019, abstract</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-grains" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-order" aria-labelledby="fig-differ-order-h">
+<h4 class="dr-q" id="fig-differ-order-h">Stone first, or groove first?</h4>
+<p class="dr-s"><span class="s" data-src="a89dde1f 3993227a 22d69abc fd8c4422">In the GI application craftsmen trace the design onto the base stone with a sharp tool; in Gems &amp; Gemology a master artist first draws the pattern in henna dye; Core77 has the pieces fitted first, then laid on a henna-painted plate and their outlines scratched in; and Dastkari Haat Samiti has the assembled pieces placed on a surface coloured with red earth or a washable dye, their outline marked with a diamond-tipped stylus.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The design traced on the base first</p><blockquote class="dr-quote"><p>Craftsmen trace the design onto the base stone using a sharp tool.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, tracing, p. 11</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">The pattern drawn in henna first</p><blockquote class="dr-quote"><p>A master artist known as the parchinkar would first draw the pattern in henna dye on the marble's surface.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen</p></li>
+<li class="dr-read"><p class="dr-v">The pieces fitted first, then their outlines scratched in</p><blockquote class="dr-quote"><p>Once a perfect fit has been achieved, the marble plate, into which the ornamental pattern will be integrated, is covered with a layer of henna paint.</p><p>The single pieces that make the inlay pattern are laid out on the marble plate and their outlines scratched into the surface. The orange color serves as an orientation when carving out the individual grooves, into which the semiprecious stone pieces will be glued.</p></blockquote><p class="dr-by">Core77, Ancient Crafts: The Stone Inlays of the Taj Mahal, paragraph 6; paragraph 7</p></li>
+<li class="dr-read"><p class="dr-v">The pieces laid on red earth, then their outline marked</p><blockquote class="dr-quote"><p>When the design elements for a product are ready, they are lightly stuck together using an adhesive, and placed on the surface of the object in their required positions.</p><p>This surface has been coloured with red earth or a washable dye that helps the artisan mark out the area of the design.</p><p>The craftsman now marks out the design outline using a diamond tipped stylus.</p></blockquote><p class="dr-by">Dastkari Haat Samiti, Stone Crafts of Agra, 2018, paragraph 44; paragraph 45</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-order" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-template" aria-labelledby="fig-differ-template-h">
+<h4 class="dr-q" id="fig-differ-template-h">A brass template for every piece, or none?</h4>
+<p class="dr-s"><span class="s" data-src="a640c825 094cf715">The GI application has the whole drawing traced on a brass sheet and cut into templates of every component, and Direct Create has the craftsman match the shapes to a brass template, while Dastkari Haat Samiti writes that no pattern or guide is used in cutting the individual bits, each cut by hand on an electric turning wheel.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Templates of every component</p><blockquote class="dr-quote"><p>The entire drawing is traced on a brass sheet, which is cut out accurately by a specialist to make templates of every component of the design.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, method of production, p. 9</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Shapes matched to a brass template</p><blockquote class="dr-quote"><p>The craftsman matches the shapes to a brass template.</p></blockquote><p class="dr-by">Direct Create, Pacchikari: Stone Inlay from Agra, paragraph 3</p></li>
+<li class="dr-read"><p class="dr-v">No pattern or guide for the individual bits</p><blockquote class="dr-quote"><p>Each of these pieces is individually cut by hand on an electric turning wheel. While a trace or die cut may be used to map out the entire design or the outline of a large motif, no pattern or guide is used in cutting the individual bits of stone that go into making the motifs.</p></blockquote><p class="dr-by">Dastkari Haat Samiti, Stone Crafts of Agra, 2018, paragraph 38</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-template" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-glue" aria-labelledby="fig-differ-glue-h">
+<h4 class="dr-q" id="fig-differ-glue-h">What holds the stones in?</h4>
+<p class="dr-s"><span class="s" data-src="786eb00e aba7d260 fbe2f6dc 94289d1d 7e514006">The GI application names charcoal in the traditional way and araldite in the modern; Global InCH has each stone fixed with burning charcoal; Core77 a paste of sugar cane, beeswax, honey, lemon juice, marble dust and lentils; Gems &amp; Gemology an organic glue; Outlook Traveller’s artisans call the recipe a trade secret; and the Archaeological Survey of India, fixing the Taj garden’s inlaid flowers, found that however good the mortar almost any piece could be picked out with a pen-knife.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Charcoal, or araldite</p><blockquote class="dr-quote"><p>Once the grooves are cut, the stones are inlayed into the base stone using glue. Traditional methods like charcoal or modern methods like araldite are being used.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, inlay of stones, p. 11</p></li>
+</ol>
+<details class="dr-more"><summary>5 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Burning charcoal</p><blockquote class="dr-quote"><p>The stone is then pressed into place and fixed with a burning charcoal.</p></blockquote><p class="dr-by">Global InCH, Pacchikari, Stone Inlay of Agra, paragraph 4</p></li>
+<li class="dr-read"><p class="dr-v">A paste of cane, wax, honey, lemon, marble dust and lentils</p><blockquote class="dr-quote"><p>the glue in use is still a paste made from sugar cane, bees wax, honey, lemon juice, marble dust and lentils.</p></blockquote><p class="dr-by">Core77, Ancient Crafts: The Stone Inlays of the Taj Mahal, paragraph 8</p></li>
+<li class="dr-read"><p class="dr-v">An organic glue</p><blockquote class="dr-quote"><p>Then the artist would carve out a space in the marble and fill it with thin polished pieces of gem materials, affixing them with organic glue.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen</p></li>
+<li class="dr-read"><p class="dr-v">A trade secret</p><blockquote class="dr-quote"><p>held in place using an adhesive (the exact recipe for which is hard to figure out. It[’s] a trade secret, the artisans claim)</p></blockquote><p class="dr-by">Outlook Traveller, Parchin Kari: Mughals’ Gem-studded Legacy in Agra, paragraph 5</p></li>
+<li class="dr-read"><p class="dr-v">Whatever the mortar, a pen-knife lifts the piece</p><blockquote class="dr-quote"><p>fixing these inlaid flowers it was found that, however well a piece [was] fitted, and however good the mortar, almost any piece could be picked out by working round the [joint] with the point of a pen-knife , so, in order to make the work quite sound, the</p><p>engineer adopted the plan of securing each [flower] by two small copper pins.</p></blockquote><p class="dr-by">Archaeological Survey of India, Annual Report 1903-4, 1906, p. 14, paragraphs 1053-1055; p. 14, paragraph 1056</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-cut-glue" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-tools" aria-labelledby="fig-differ-tools-h">
+<h4 class="dr-q" id="fig-differ-tools-h">A bow, a motor or a water jet?</h4>
+<p class="dr-s"><span class="s" data-src="99637fdd 89af04fa 2550dff1 2a248ca1 d04e2883">The GI application has lapidaries shape the stones on the hand-driven saan and kamaani, names country-made machines for cutting, grinding, buffing and polishing, and reports water jet cutting and inlay made to CAD drawings; Business Standard reported unreliable electricity forcing artisans back to slower manual methods; and Gems &amp; Gemology describes a bow saw coated with abrasives for the slivers of advanced inlays.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">A hand-driven wheel</p><blockquote class="dr-quote"><p>This begins with lapidary artists who shape the selected gem stones on a hand driven tool known as &quot;Saan &amp; Kamaani&quot;.</p><p>tiny pieces of gemstones are held in the fingertips and touched with emery wheel, which is rotated by hand with great precision using a cane rod attached with a leather band.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, uniqueness, p. 12</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Country-made machines, and the chisel still</p><blockquote class="dr-quote"><p>Artisans operating with country-made machines for cutting, grinding, buffing and polishing of stone. In spite of the use of these simple machines, it requires a very skillful manipulation of chisel and hammer to bring out curvilinear patterns and designs.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, machine and tools, p. 10</p></li>
+<li class="dr-read"><p class="dr-v">Water jets and CAD drawings</p><blockquote class="dr-quote"><p>Latest water jet cutting technology is used to get intricate and detailed work. There are experts who can produce marble inlay work to CAD or Printing Drawings.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, modern tools, p. 11</p></li>
+<li class="dr-read"><p class="dr-v">Back to the hand when the power fails</p><blockquote class="dr-quote"><p>Despite receiving a GI tag, the Pachchikari art struggles for recognition, and artisans face difficulties like inconsistent electricity for powering modern tools, forcing them to rely on slower manual methods.</p></blockquote><p class="dr-by">Business Standard, 2025, paragraph 11</p></li>
+<li class="dr-read"><p class="dr-v">A bow saw coated with abrasives</p><blockquote class="dr-quote"><p>In advanced inlays, slivers of different gem materials were artfully placed in the space with a view toward creating colors and shapes of the desired geometric patterns or floral designs. A bow saw coated with abrasives was used to fashion the slivers (figure 19).</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-cut-bow" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-cut-motor" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-unchanged" aria-labelledby="fig-differ-unchanged-h">
+<h4 class="dr-q" id="fig-differ-unchanged-h">Unchanged since the seventeenth century?</h4>
+<p class="dr-s"><span class="s" data-src="4e30efea bae7a480 d246e660 d070511a c3cae0b4">The GI application says Agra’s stone inlays are made exactly as in 1633, applied now to souvenirs rather than mausoleums, and that the sequence perfected in the 17th century has remained largely unchanged for over 400 years, as Latif had found Agra’s workmen turning out inlay as minute and delicate as in the Mughal emperors’ days; but Seth and Bhatnagar write that the old techniques, tools and designs are the very reason the artisans cannot compete, and Rizwan Khan said a machine cuts a 3-inch stone in at least an hour, against 8 to 12 hours by hand.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Made exactly as in 1633</p><blockquote class="dr-quote"><p>Agra stone inlays -pietra dura or parchin kari are made exactly the same way that they used to be done in 1633, except that the craft is applied to souvenirs rather than mausoleums these days.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, proof of origin, p. 9</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Largely unchanged for over 400 years</p><blockquote class="dr-quote"><p>The sequence of processes that culminates in the realization of a masterpiece of marble stone was perfected by the artisans in the 17th century, and has remained largely unchanged for over 400 years.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, uniqueness, p. 12</p></li>
+<li class="dr-read"><p class="dr-v">As minute as in the Mughals’ days</p><blockquote class="dr-quote"><p>Up to this day the workmen in Agra turn out as minute and delicate inlay work and carving in stone as in the days of the Moghal Emperors. European visitors regard the stone-work of Agra as its chief speciality.</p></blockquote><p class="dr-by">Latif, Agra, historical and descriptive, 1896, Agra District, manufactures, lines 11673-11676</p></li>
+<li class="dr-read"><p class="dr-v">Old ways the very reason they cannot compete</p><blockquote class="dr-quote"><p>The artisans are still using old, traditional techniques and tools for production and this is the very reason they are not able to compete. Another important reason is that they are still using century old designs and are not ready to change those.</p></blockquote><p class="dr-by">Seth and Bhatnagar, 2016, p. 2161, lines 152-154</p></li>
+<li class="dr-read"><p class="dr-v">An hour by machine, 8 to 12 by hand</p><blockquote class="dr-quote"><p>&quot;Cutting a 3-inch stone solely by machine demands a minimum of an hour, sometimes more. However, when handled manually, the laborious task extends to an exhaustive 8 to 12 hours, contingent on the desired size of the resultant pieces.&quot;</p></blockquote><p class="dr-by">The Federal, Parchin Kari, 2024, paragraph 17</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-cut-motor" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-mkt-chain" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="stones" id="fig-differ-origins" aria-labelledby="fig-differ-origins-h">
+<h4 class="dr-q" id="fig-differ-origins-h">Where did the stones come from?</h4>
+<p class="dr-s"><span class="s" data-src="a09b9c9e 8b09b080 30a27cb5 a08964cc b9736c19 2b259cc4">Voysey had the agates and carnelians from the Sone, Nerbaddah and Godaveri rivers and the lapis lazuli said to come from Ceylon and Tibet; Latif’s summary of the Taj’s materials has lapis lazuli from Ceylon and turquoises from Tibet; Gems &amp; Gemology has lapis mined in Afghanistan and turquoise from Persia; the V&amp;A’s Agra panel of about 1640 has lapis from Afghanistan and carnelian and agate from the Indian subcontinent; and Deccan Herald lists lapis from Afghanistan, malachite from South Africa, turquoise from Iran and coral from Italy and Japan.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Agates from Indian rivers; lapis from Ceylon and Tibet</p><blockquote class="dr-quote"><p>The Sone, the Nerbaddah and Godaveri rivers are said to produce them in abundance. The great manufacture is at Cambay.</p><p>The Lapis Lazuli I am inclined to think is a foreign stone. I have not hitherto found it in India. It is said to come from Ceylon and from Thibet.</p></blockquote><p class="dr-by">Voysey, On the Building Stones and Mosaic of Akberabad or Agra, 1825, p. 432, lines 12442-12443; p. 432, lines 12429-12431</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Lapis from Ceylon, turquoise from Tibet, by the square yard</p><blockquote class="dr-quote"><p>Crystal from China, one square yard Rs. 570 ; jasper from the Punjab ; cornelian from Baghd[a]d; turquoises from Thibet; agate from Yamau; lapis lazuli from Ceylon; the square yard cost Rs. 1,166; coral from Arabia and the Red Sea</p></blockquote><p class="dr-by">Latif, Agra, historical and descriptive, 1896, p. 117</p></li>
+<li class="dr-read"><p class="dr-v">Lapis from Afghanistan, turquoise from Persia</p><blockquote class="dr-quote"><p>Lapis lazuli was mined in Afghanistan. Turquoise originated from Persia, and Iran remains an important source of the gem to this day. Rubies, sapphire, and rock crystal quartz were shipped in from Ceylon (Sri Lanka) and Pegu.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Types of Gem Materials (paragraph 63)</p></li>
+<li class="dr-read"><p class="dr-v">Lapis from Afghanistan, carnelian from the subcontinent</p><blockquote class="dr-quote"><p>The stonemasons here inlaid white marble from the Makrana mines in Rajasthan with a range of semi-precious stones, including nephrite jade from Kashgar and Khotan, lapis lazuli from Afghanistan, and stones such as carnelian, heliotrope and agate from various regions in the Indian subcontinent.</p></blockquote><p class="dr-by">V&amp;A, frieze panel, Agra, about 1640, Summary</p></li>
+<li class="dr-read"><p class="dr-v">Malachite from South Africa, coral from Italy and Japan</p><blockquote class="dr-quote"><p>beautiful floral and geometric patterns are created using various semi-precious stones like Lapis Lazuli (Afghanistan), Malachite (South Africa), Turquoise (Iran), Coral (Italy, Japan), Tiger Eye (India, Germany), Red Onyx (Germany), Blood Stone (Italy), Jasper (Japan) and many other stones.</p></blockquote><p class="dr-by">Deccan Herald, Smooth marble leaves rough edges, paragraph 2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-stone-roads" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="stones" id="fig-differ-kinds" aria-labelledby="fig-differ-kinds-h">
+<h4 class="dr-q" id="fig-differ-kinds-h">How many kinds of stone are in the Taj?</h4>
+<p class="dr-s"><span class="s" data-src="47836519 cdfceceb 210336e5">Voysey counted twelve kinds of stone in the mosaic of the Taj and Agra’s other buildings, Outlook Traveller says the Taj is ornamented with 28, and Gems &amp; Gemology that over 40 gem materials have been referenced in the literature.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Twelve kinds</p><blockquote class="dr-quote"><p>The stones used in the mosaic of the T[aj], and of the other buildings, are of twelve kinds, including the different species of Calcedony</p><p>The whole of these with the exception of the shelly limestones, are used in the Mosaic of the Taj.</p></blockquote><p class="dr-by">Voysey, On the Building Stones and Mosaic of Akberabad or Agra, 1825, p. 431, lines 12412-12413; p. 432, lines 12427-12428</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">28 stones</p><blockquote class="dr-quote"><p>Ornamented with 28 precious and semi-precious stones from India, Sri Lanka, Afghanistan, China, Tibet, and Arabia, artisans chose every piece with the utmost deliberation.</p></blockquote><p class="dr-by">Outlook Traveller, Up Close and Personal: The Designs on the Taj Mahal, 2022, paragraph 2</p></li>
+<li class="dr-read"><p class="dr-v">Over 40 gem materials</p><blockquote class="dr-quote"><p>Voysey (1825) offered the first detailed description of the inlaid stones used in the parchin kari of the Taj Mahal. Over 40 different gem materials used for inlay have been referenced in the literature.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Types of Gem Materials</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-stones" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="stones" id="fig-differ-script" aria-labelledby="fig-differ-script-h">
+<h4 class="dr-q" id="fig-differ-script-h">Is the Taj’s script onyx or black marble?</h4>
+<p class="dr-s"><span class="s" data-src="12942a0a 6fa8edd2">Gems &amp; Gemology, Core77 and Live History India say the Taj’s Koranic inscriptions are inlaid in black onyx, while PBS calls the calligraphy black marble.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Black onyx</p><blockquote class="dr-quote"><p>Words from the Koran are similarly inlaid throughout the complex using black onyx.</p><p>Both cenotaphs feature inscriptions of black onyx inlay.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Islamic Inscriptions; Symbolic Significance of the Designs</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Onyx, in Core77</p><blockquote class="dr-quote"><p>The stone used for the black arabic script is onyx.</p></blockquote><p class="dr-by">Core77, Ancient Crafts: The Stone Inlays of the Taj Mahal, paragraph 12</p></li>
+<li class="dr-read"><p class="dr-v">Black marble</p><blockquote class="dr-quote"><p>is bordered by a rectangular frame that is inlaid in black marble with inscriptions of Koranic verse.</p><p>it is profusely decorated with colorful floral motifs and black marble calligraphy of inscriptions from the Koran.</p></blockquote><p class="dr-by">PBS, The Story of India gallery: Taj Mahal, Pishtaq; Taj Mahal</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-stones" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="stones" id="fig-differ-taj-marble" aria-labelledby="fig-differ-taj-marble-h">
+<h4 class="dr-q" id="fig-differ-taj-marble-h">Where did the Taj’s marble come from?</h4>
+<p class="dr-s"><span class="s" data-src="4ff1a120 f04fddf1 72fef154 7a7ac3b4">Havell gives Jaipur as the source of the Taj’s marble, while three firmans of Shah Jahan in the Bikaner Archives confirm Makrana’s quarries in the Ajmer province, Gems &amp; Gemology has the veneer brought from Makrana by oxcart, and the Makrana GI names its own marble.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Jaipur</p><blockquote class="dr-quote"><p>Every part of India and Central Asia contributed the materials; Jaipur, the marble; Fatehpur Sikri, the red sandstone ; the Panjab, jasper ; China, the jade and crystal; Tibet, turquoises; Ceylon, lapis lazuli and sapphires ; Arabia, coral and cornelian ;</p></blockquote><p class="dr-by">Havell, A handbook to Agra and the Taj, 1904, p. 74, lines 1971-1976</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Makrana, in the Ajmer province</p><blockquote class="dr-quote"><p>The three &quot;Imperial Firmans&quot; issued by Emperor Shah Jahan addressed to Mirza Raja Jaisingh of Amer regarding marble supply from Makrana for the Taj Mahal are archived in the Bikaner Archives, Rajasthan</p><p>These documents confirm that the marble used in the Taj Mahal came from Makrana quarries in the Ajmer province during the Mughal period</p></blockquote><p class="dr-by">Kaur, Selected historical quarries of India, 2026, section 3.1, p. 5, lines 178-180; section 3.1, p. 5, lines 180-181</p></li>
+<li class="dr-read"><p class="dr-v">Makrana, by oxcart</p><blockquote class="dr-quote"><p>a veneer of marble that was brought in from the Makrana quarries in Rajasthan in western India</p><p>The stones were cut into blocks and transported by oxcart to Agra.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Source of the Building Stones and Construction Materials (paragraph 66)</p></li>
+<li class="dr-read"><p class="dr-v">Makrana marble</p><blockquote class="dr-quote"><p>The marble used in its construction is Makrana Marble.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, proof of origin, p. 9</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-route" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="stones" id="fig-differ-rajasthan" aria-labelledby="fig-differ-rajasthan-h">
+<h4 class="dr-q" id="fig-differ-rajasthan-h">How much of India’s marble is Rajasthan’s?</h4>
+<p class="dr-s"><span class="s" data-src="6f35e59c 6af90441 0f9d3887">The Makrana GI says 90 per cent of India’s marble is from Rajasthan, while the Indian Bureau of Mines puts about 63 per cent of the country’s marble resources there, and about 95 per cent of its processing capacity.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">90 per cent of the marble</p><blockquote class="dr-quote"><p>In India, 90% of marble is from Rajasthan.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, specification, p. 6</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About 63 per cent of the resources</p><blockquote class="dr-quote"><p>resources reveal that about 63% resources are in Rajasthan, 21% in Jammu &amp; Kashmir, 6% in Gujarat and 4% in Chhattisgarh.</p></blockquote><p class="dr-by">Indian Bureau of Mines, Indian Minerals Yearbook 2022, Marble, p. 30-2</p></li>
+<li class="dr-read"><p class="dr-v">About 95 per cent of the processing</p><blockquote class="dr-quote"><p>Rajasthan has about 95% processing capacity in the country.</p></blockquote><p class="dr-by">Indian Bureau of Mines, Indian Minerals Yearbook 2014, Marble, p. 35-6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-pit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="makrana" id="fig-differ-output" aria-labelledby="fig-differ-output-h">
+<h4 class="dr-q" id="fig-differ-output-h">How much marble does Makrana yield a year?</h4>
+<p class="dr-s"><span class="s" data-src="b0281261 27b8859b">One GI journal entry gives the Makrana region’s production as about 6.5 million tonnes a year, and elsewhere as about 6.5 lakh tons.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">About 6.5 million tonnes</p><blockquote class="dr-quote"><p>Present rate of production of marble from the Makrana region is about 6.5 million tones per annum.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, method of production, p. 9</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About 6.5 lakh tons</p><blockquote class="dr-quote"><p>The annual production is about 6.5 lakh tons.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, uniqueness, p. 11</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-reserve" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="makrana" id="fig-differ-reserve" aria-labelledby="fig-differ-reserve-h">
+<h4 class="dr-q" id="fig-differ-reserve-h">How much marble is left?</h4>
+<p class="dr-s"><span class="s" data-src="1d78f13c 9d282686">The same GI journal entry estimates the reserves at 55 million tonnes in one passage and more than 5.5 million tons of deposit in another.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">55 million tonnes</p><blockquote class="dr-quote"><p>The total marble reserves in the existing mining area and those areas which have been explored by the state Government have been estimated to be 55 million tones.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, method of production, p. 9</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">More than 5.5 million tons</p><blockquote class="dr-quote"><p>There are about more than 5.5 million tons of deposit presently available.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, uniqueness, p. 11</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-reserve" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="makrana" id="fig-differ-bands" aria-labelledby="fig-differ-bands-h">
+<h4 class="dr-q" id="fig-differ-bands-h">How many bands, over what length?</h4>
+<p class="dr-s"><span class="s" data-src="7002c5bb 516d51c6 14e85d7e 12d9a03a">The Geological Survey of India delineates five prominent marble bands, with a cluster of mines about 13 km along the strike; the Makrana GI describes six bands over 20 km; and Gems &amp; Gemology has the quarries stretching more than 22 km.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Five bands; mines over about 13 km</p><blockquote class="dr-quote"><p>Five prominent marble bands have been delineated in the area from geocoded satellite imagery of February 1998.</p><p>During the study period (1997-98) cluster of 800 mines/quarry licenses were reported in the area (Verbal communication DMG, Makrana) extending from Matabhar in the north to Bilu-Mored in the south (approximately 13 km) along the strike</p></blockquote><p class="dr-by">Natani, Geological Survey of India, Makrana mining area, Geomorphological and geological set-up</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Six bands over 20 km</p><blockquote class="dr-quote"><p>There are six different [bands] extending over 20 Km.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, method of production, p. 9</p></li>
+<li class="dr-read"><p class="dr-v">Quarries over more than 22 km</p><blockquote class="dr-quote"><p>These quarries are famous for their milky white marble. Stretching more than 22 km, they were open-pit mines using traditional labor-intensive methods of excavation.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Source of the Building Stones and Construction Materials</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-bands" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="makrana" id="fig-differ-quarries" aria-labelledby="fig-differ-quarries-h">
+<h4 class="dr-q" id="fig-differ-quarries-h">How many quarries are worked?</h4>
+<p class="dr-s"><span class="s" data-src="e016525b 12f6cffe 7166726c d558b3de">Erskine’s account of 1908 has twenty-six quarries worked; Bhadra and colleagues found about 550 operational in 2003 and a 2017 satellite image shows 745; the Makrana GI of 2014 counts about 900 mines; and Kaur wrote in 2026 of around 800.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Twenty-six, in 1908</p><blockquote class="dr-quote"><p>There are now twenty-six quarries being worked, which give employment to about 100 labourers daily, mostly of the Silawat caste of Muhammadans</p></blockquote><p class="dr-by">Kaur, Selected historical quarries of India, 2026, section 3.1, p. 6, lines 215-216 (Erskine 1908)</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About 550, then 745</p><blockquote class="dr-quote"><p>Bhadra et al. (2007) identifying about 550 operational quarries as of 2003, while a 2017 satellite image shows 745 functional sites</p></blockquote><p class="dr-by">Kaur, Selected historical quarries of India, 2026, section 3.1, p. 4, lines 165-166</p></li>
+<li class="dr-read"><p class="dr-v">About 900</p><blockquote class="dr-quote"><p>There are about 900 mines operating in the area of production. More than One Lakh persons are employed in the industry as a whole, which in turn comprises of mine operation, factory operation, trading establishments and handicraft show rooms.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, uniqueness, involvement of human element, p. 11</p></li>
+<li class="dr-read"><p class="dr-v">Around 800</p><blockquote class="dr-quote"><p>town currently hosts around 800 odd quarries, ranging from small manual operations to larger semimechanical ones, employing mainly unskilled to semi-skilled workers</p></blockquote><p class="dr-by">Kaur, Selected historical quarries of India, 2026, section 3.1, p. 4, line 162</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-pit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="makrana" id="fig-differ-depth" aria-labelledby="fig-differ-depth-h">
+<h4 class="dr-q" id="fig-differ-depth-h">How deep do the quarries go?</h4>
+<p class="dr-s"><span class="s" data-src="03dd367d 4aa03b59">Erskine’s account of 1908 gives the quarries as 30 to 75 feet deep, with a yearly out-turn of about 900 or 1000 tons; the Makrana GI gives them as 20 to 75 metres deep.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">30 to 75 feet</p><blockquote class="dr-quote"><p>The quarries vary in depth from 30 to 75 feet and the yearly out-turn averages about 900 or 1000 tons.</p></blockquote><p class="dr-by">Kaur, Selected historical quarries of India, 2026, section 3.1, p. 6, lines 212-213 (Erskine 1908)</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">20 to 75 metres</p><blockquote class="dr-quote"><p>Makrana Marble is quarried from the quarries in the said region whose depth vary from 20 to 75 mtr.</p></blockquote><p class="dr-by">GI Journal 64, Makrana Marble, 2014, method of production, p. 9</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mak-pit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="air" id="fig-differ-stain" aria-labelledby="fig-differ-stain-h">
+<h4 class="dr-q" id="fig-differ-stain-h">What turns the Taj’s marble yellow and brown?</h4>
+<p class="dr-s"><span class="s" data-src="307ef845 59325467 2471791d a929dc30 7fe884d7">UNESCO’s experts blamed suspended particulate matter and dust fall for the yellow; Bergin and colleagues found deposited light-absorbing dust and black and brown carbon responsible; X-ray diffraction cited by NEERI found soot and quartz the major constituents of the black coating; Gems &amp; Gemology adds the wear of eight million visitors a year; and the ASI called the deposits only a surface phenomenon, easily cleaned.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Particulate matter and dust fall</p><blockquote class="dr-quote"><p>The experts from UNESCO [20] submitted the report stating that the Suspended Particulate Matters (SPM) level and dust fall on the surface of the structure are responsible for causing the yellow colour on the Taj Mahal marble.</p></blockquote><p class="dr-by">The Role of the Supreme Court of India in the Preservation of the Taj Mahal, 2025, p. 792, lines 203-206</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Dust and black and brown carbon</p><blockquote class="dr-quote"><p>Results indicate that deposited light absorbing dust and carbonaceous particles (both BC and BrC from the combustion of fossil fuels and biomass) are responsible for the surface discoloration of the Taj Mahal.</p></blockquote><p class="dr-by">Bergin and others, The discoloration of the Taj Mahal, abstract</p></li>
+<li class="dr-read"><p class="dr-v">Soot and quartz</p><blockquote class="dr-quote"><p>X-ray diffraction studies indicated that soot [and] quartz (Silicon Dioxide) are the major constituents of the black coating at Taj Mahal</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 8</p></li>
+<li class="dr-read"><p class="dr-v">Pollution and visitors’ wear</p><blockquote class="dr-quote"><p>This world wonder also faces deterioration from exposure to air pollution and wear from its eight million visitors every year. The result is a general yellowing of the buildings.</p><p>the Archaeological Survey of India reported in January 2018 that the Taj Mahal was in danger of losing its attractive marble gloss due to air pollution in Agra</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, The Taj Mahal Today and Its Conservation (paragraph 82)</p></li>
+<li class="dr-read"><p class="dr-v">Only a surface, easily cleaned</p><blockquote class="dr-quote"><p>Deposition of Black carbon and Brown carbon along with dust may interfere with the refractive index of the clean polished marble surface due to their light absorbing properties but this is only a surface phenomenon and may be easily cleaned with regular intervention.</p></blockquote><p class="dr-by">Rajya Sabha standing committee report, 2015, para 51</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-air-crust" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-air-deposit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="air" id="fig-differ-sources" aria-labelledby="fig-differ-sources-h">
+<h4 class="dr-q" id="fig-differ-sources-h">Where does the Taj’s pollution come from?</h4>
+<p class="dr-s"><span class="s" data-src="4ad5969a 34d0a592 12315e79 d64cfcd0 a72cb7a3">The Varadharajan Committee of 1978 named coal users, two power plants, about 250 foundries and a railway shunting yard; the petitioner named the foundries, chemical industries and the Mathura refinery; NEERI the industries of the Taj Trapezium; the World Monuments Fund residential fuel, diesel trains and buses and back-up generators; and a source apportionment study biomass burning, for nearly 40 per cent of the organic matter deposited on the Taj.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Coal: power plants, foundries, a shunting yard</p><blockquote class="dr-quote"><p>Environmental Impact of Mathura Refinery&quot; (Varadharajan Committee) published by the Government of India in 1978 has been annexed along with the writ petition.</p><p>There is substantial level of pollution of sulphur dioxide and particulate matter in the Agra region. The possible sources are all coal users consisting of two Power Plants, a number of small industries mainly foundries (approximately 250) and a Railway Shunting Yard.</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 3</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Foundries, chemicals and the refinery</p><blockquote class="dr-quote"><p>According to the petitioner, the foundries, chemical/hazardous industries and the refinery at Mathura are the major sources of damage to The Taj.</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 2</p></li>
+<li class="dr-read"><p class="dr-v">The industries of the trapezium</p><blockquote class="dr-quote"><p>The NEERI in its report has found as a fact that the industries in the TTZ (districts of Agra, mathura, Ferozabad and Bharatpur) are the main source of pollution causing damage to the Taj.</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 21</p></li>
+<li class="dr-read"><p class="dr-v">Homes, diesel and generators</p><blockquote class="dr-quote"><p>The densest pollution near the Taj Mahal is caused by residential fuel combustion, diesel trains and buses, and back-up generators.</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 2</p></li>
+<li class="dr-read"><p class="dr-v">Biomass burning</p><blockquote class="dr-quote"><p>A recent source apportionment study of fine particulate matter (PM2.5, whose particles are less than 2.5 μm in aerodynamic diameter) at the Taj Mahal found that biomass burning accounts for nearly 40% of all organic matter (OM) deposition to its surface [1].</p></blockquote><p class="dr-by">Lal and others, Environmental Research Letters, 2016, Introduction, paragraph 1</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-air-ttz" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-air-deposit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="air" id="fig-differ-acid" aria-labelledby="fig-differ-acid-h">
+<h4 class="dr-q" id="fig-differ-acid-h">Is the danger acid gas, or dust?</h4>
+<p class="dr-s"><span class="s" data-src="822000e1 4cc274a2 6a1ac7d6 3792147f">The petition said sulphur dioxide forms acid rain that corrodes the white marble; a Rajya Sabha committee was told in 2015 that sulphur dioxide and nitrogen dioxide at the Taj were within limits; and in 2024 CPCB’s Taj station recorded 4 µg/m3 of sulphur dioxide against a standard of 20, and 150 µg/m3 of PM10 against 60.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Acid rain from sulphur dioxide</p><blockquote class="dr-quote"><p>The sulphurdioxide emitted by the Mathura Refinery and the industries when combined with Oxygen - with the aid of moisture - in the atmosphere forms sulphuric acid called &quot;Acid rain&quot; which has a corroding effect on the gleaming white marble.</p></blockquote><p class="dr-by">M.C. Mehta v. Union of India, Supreme Court judgment of 30 December 1996, p. 2</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">The gases within limits</p><blockquote class="dr-quote"><p>The Ambient Air Quality Monitoring at Taj Mahal has indicated that the annual average concentration of gaseous pollution (SO2 &amp; NO2) are within prescribed limit.</p></blockquote><p class="dr-by">Rajya Sabha standing committee report, 2015, para 15</p></li>
+<li class="dr-read"><p class="dr-v">Gas low, particles high, in 2024</p><blockquote class="dr-quote"><p>Taj mahal Monitoring station (Code-01)</p><p>Years↓ SO2 NO2 PM2.5 PM10 SPM SO2 NO2 PM2.5 PM10 SPM</p><p>2024 4 14 101 150 235 4 18 103 159 279</p><p>Annual average Standard as per 2009 notification: SO2: 20μg/m3, NO2: 30μg/m3, PM10: 60μg/m3 , PM2.5: 40μg/m3</p></blockquote><p class="dr-by">CPCB, annual averages at four Agra stations, 2002-2024, line 6; line 10; line 35; line 70</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-air-coupons" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="air" id="fig-differ-coat" aria-labelledby="fig-differ-coat-h">
+<h4 class="dr-q" id="fig-differ-coat-h">Does a coating protect marble?</h4>
+<p class="dr-s"><span class="s" data-src="ddbbd958 2f1799ac 6d0e4dca">The ASI told a Rajya Sabha committee that a preservative coat may not protect marble, a hard stone of very low porosity; one study found synthetic polymer coatings more harmful than none, for absorbing sulphur dioxide and trapping water vapour, while calcium oxalate and oleate layers gave marble significant protection in sheltered places.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">A coat may not work on so dense a stone</p><blockquote class="dr-quote"><p>Since Marble is a hard stone having very low porosity, a preservative coat may not be effective to protect the surface from the adverse effects of possible impact of air pollutants.</p></blockquote><p class="dr-by">Rajya Sabha standing committee report, 2015, para 51</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Polymer coats do more harm</p><blockquote class="dr-quote"><p>The most common method used to inhibit gypsum formation was coating of stone surfaces by synthetic polymers</p><p>However, such coatings have been found even more harmful than those uncoated ones due to high absorption of SO2 gas and the entrapment of water vapor by polymers</p></blockquote><p class="dr-by">Ocak and others, Protection of marble surfaces, 2009, p. 213, Introduction</p></li>
+<li class="dr-read"><p class="dr-v">Oxalate and oleate layers protect</p><blockquote class="dr-quote"><p>oxalate and oleate anions produced less reactive calcium oxalate and calcium oleate substrate and provided significant protection to marble exposed commonly in sheltered places</p></blockquote><p class="dr-by">Ocak and others, Protection of marble surfaces, 2009, p. 214, Introduction</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-air-pack" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="air" id="fig-differ-ttz" aria-labelledby="fig-differ-ttz-h">
+<h4 class="dr-q" id="fig-differ-ttz-h">When was the Taj Trapezium made?</h4>
+<p class="dr-s"><span class="s" data-src="0f40cf11 9d42b3cd b06e4f03">A Rajya Sabha committee reported that the Ministry of Environment declared the Taj Trapezium Zone in 1983; Gems &amp; Gemology dates its enactment by the Supreme Court to 1996; and its pollution authority was created by notification on 17 May 1999.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Declared in 1983</p><blockquote class="dr-quote"><p>Ministry of Environment, Forest &amp; Climate Change, Government of India declared Agra-Mathura region as air pollution protected area namely the Taj Trapezium Zone (TTZ) in the year 1983.</p></blockquote><p class="dr-by">Rajya Sabha standing committee report, 2015, para 5</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Enacted by the court in 1996</p><blockquote class="dr-quote"><p>Governmental protection began in 1996, when the Supreme Court of India enacted the Taj Trapezium Zone, a 10,400 square km area surrounding the Taj Mahal complex.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, The Taj Mahal Today and Its Conservation (paragraph 85)</p></li>
+<li class="dr-read"><p class="dr-v">Its authority, 1999</p><blockquote class="dr-quote"><p>for protection and improvement of the environment in the TTZ, was created vide notification dated May 17, 1999 under the Chairmanship of Commissioner, Agra Division</p></blockquote><p class="dr-by">Rajya Sabha standing committee report, 2015, para 5</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-air-ttz" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-taj-start" aria-labelledby="fig-differ-taj-start-h">
+<h4 class="dr-q" id="fig-differ-taj-start-h">When was the Taj Mahal begun?</h4>
+<p class="dr-s"><span class="s" data-src="ebdc66bb a4e31ecd e232a0ab ec77412d">Archnet dates the start to 1630, UNESCO’s short description builds the Taj between 1631 and 1648, Gems &amp; Gemology and UNESCO’s synthesis begin it in 1632, and Core77 in 1633.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">1630</p><blockquote class="dr-quote"><p>Many of the design elements foreshadow the Taj Mahal, the construction of which began in 1630.</p></blockquote><p class="dr-by">Archnet, Mausoleum of I’timad al-Daula, description, paragraph 2</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1631</p><blockquote class="dr-quote"><p>An immense mausoleum of white marble, built in Agra between 1631 and 1648 by order of the Mughal emperor Shah Jahan in memory of his favourite wife</p></blockquote><p class="dr-by">UNESCO, Taj Mahal, World Heritage List 252, short description</p></li>
+<li class="dr-read"><p class="dr-v">1632</p><blockquote class="dr-quote"><p>Begun in 1632, the entire complex was not completed until 1653</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Introduction, paragraph 3</p></li>
+<li class="dr-read"><p class="dr-v">1632, in UNESCO’s synthesis</p><blockquote class="dr-quote"><p>It was built by Mughal Emperor Shah Jahan in memory of his wife Mumtaz Mahal with construction starting in 1632 AD and completed in 1648 AD, with the mosque, the guest house and the main gateway on the south, the outer courtyard and its cloisters were added subsequently and completed in 1653 AD.</p></blockquote><p class="dr-by">UNESCO, Taj Mahal, World Heritage List 252, Brief synthesis, paragraph 1</p></li>
+<li class="dr-read"><p class="dr-v">1633</p><blockquote class="dr-quote"><p>they used to be done in 1633, when the 17-year construction of the Taj Mahal began-except that the craft is applied to souvenirs rather than mausoleums these days.</p></blockquote><p class="dr-by">Core77, Ancient Crafts: The Stone Inlays of the Taj Mahal, paragraph 2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-tombs" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-itimad" aria-labelledby="fig-differ-itimad-h">
+<h4 class="dr-q" id="fig-differ-itimad-h">When was Itimad-ud-Daulah’s tomb built?</h4>
+<p class="dr-s"><span class="s" data-src="8396daa5 6eceb241">Live History India dates the tomb to 1621-1627, and Archnet to 1622-1628.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">1621-1627</p><blockquote class="dr-quote"><p>Before the Taj Mahal, the tomb of Itmad-ud-Daula in Agra (1621-1627 CE) marked a turning point in Mughal architecture.</p></blockquote><p class="dr-by">Live History India, Parchin Kari: A Legacy Carved in Stone, The Jewel Box of Mughal India</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1622-1628</p><blockquote class="dr-quote"><p>Events 1622-1628/1035-37 AH</p><p>His daughter, Nur Jahan, later married the Emperor and commissioned the mausoleum to honor the memory of her father upon his death in 1622.</p></blockquote><p class="dr-by">Archnet, Mausoleum of I’timad al-Daula, Events; description, paragraph 1</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-tombs" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-brought" aria-labelledby="fig-differ-brought-h">
+<h4 class="dr-q" id="fig-differ-brought-h">Who brought the technique to India?</h4>
+<p class="dr-s"><span class="s" data-src="d3d10f8b 95ecb969 c9def5c9 48ad2e40 acb33fef b510545f">Gems &amp; Gemology says European artists brought it to work on the Taj, and the V&amp;A that it came from Italy under Jahangir; Outlook Traveller has Shah Jahan bring experts from Persia; Havell found no evidence for the belief that the French goldsmith Austin de Bordeaux designed the Taj’s pietra dura, which he held entirely of the Persian school; and Gems &amp; Gemology also says parchin kari developed independently in India, as Birdwood had held its inlaid work in all probability an indigenous art.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">European artists</p><blockquote class="dr-quote"><p>European artists brought the technique with them to India to work on the Taj Mahal.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen</p></li>
+</ol>
+<details class="dr-more"><summary>5 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">From Italy, under Jahangir</p><blockquote class="dr-quote"><p>It is inlaid with coloured stones in the technique known as pietra dura, introduced from Italy to the Mughal empire during the reign of Jahangir (r. 1605-1627) and reinterpreted by Indian craftsmen.</p></blockquote><p class="dr-by">V&amp;A, frieze panel, Agra, about 1640, Summary</p></li>
+<li class="dr-read"><p class="dr-v">Experts from Persia, under Shah Jahan</p><blockquote class="dr-quote"><p>The art of Pietra Dura, as it was called in Italy, was brought to India in the 17th century by the Mughal emperor Shah Jahan when he commissioned the Taj Mahal and brought experts from Persia</p></blockquote><p class="dr-by">Outlook Traveller, Parchin Kari: Mughals’ Gem-studded Legacy in Agra, paragraph 4</p></li>
+<li class="dr-read"><p class="dr-v">Not the Frenchman: the Persian school</p><blockquote class="dr-quote"><p>Austin de Bordeaux, a French goldsmith, who was employed by Shah Jahan in making the celebrated Peacock throne</p><p>there is no evidence worthy of consideration to support the common AngloIndian belief that he designed or superintended the pietra dura, or inlaid marble decoration of the building, which is entirely of the Persian school.</p></blockquote><p class="dr-by">Havell, A handbook to Agra and the Taj, 1904, p. 75, lines 1991-1993; p. 75, lines 1994-1997</p></li>
+<li class="dr-read"><p class="dr-v">Developed independently in India</p><blockquote class="dr-quote"><p>The tradition of fine stone inlay, or parchin kari, developed independently in India and began to be incorporated into the monuments of the Mughal empire during the sixteenth century.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, History of the Families that Performed the Inlay</p></li>
+<li class="dr-read"><p class="dr-v">An indigenous art, against Florence</p><blockquote class="dr-quote"><p>From the nature of the designs employed. Sir George Birdwood has ably upheld that the Inlaid work of the T[aj] of Agra and the other great Indo-Saracenic monuments of India is in [all] probability an indigenous art.</p><p>It has for many years been contended by other writers that it was purely and simply Florentine pietra dura introduced into India by Austin de Bordeaux.</p></blockquote><p class="dr-by">Watt, Indian art at Delhi, 1903, p. 76, lines 3597-3600; p. 76, lines 3600-3602</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-parents" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-pietra" aria-labelledby="fig-differ-pietra-h">
+<h4 class="dr-q" id="fig-differ-pietra-h">Where did pietra dura itself begin?</h4>
+<p class="dr-s"><span class="s" data-src="bf6acadd 863778bb 7796af95">Gems &amp; Gemology traces one style of stone inlay to ancient Greece as early as the fifth century BCE, the V&amp;A has the Roman technique revived in Rome in the 1550s, and most historians, Gems &amp; Gemology says, credit the Italians in Florence.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Ancient Greece</p><blockquote class="dr-quote"><p>One style of stone inlay emerged in ancient Greece as early as the fifth century BCE (Dunbabin, 2006).</p><p>This evolved into the use of small slices of opaque and semitransparent gems such as carnelian and other agates, lapis lazuli, and jasper that were cut and set into a base material such as marble to create the effect of a painting.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Box A: History of Pietra Dura (paragraph 73)</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Rome, revived in the 1550s</p><blockquote class="dr-quote"><p>The technique of creating inlays from coloured stones was practised by the ancient Romans and revived in the 1550s in Rome, where recent archaeological excavations meant that there were abundant supplies of antique marbles to be found.</p></blockquote><p class="dr-by">V&amp;A, table top 449-1869, summary</p></li>
+<li class="dr-read"><p class="dr-v">Florence</p><blockquote class="dr-quote"><p>Most historians credit the Italians with creating this technique in Florence, where it was called commesso di pietre dure (&quot;composition of hard stones&quot;) and often abbreviated to pietra dura</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-parents" data-fig-ref></a> and <a class="kv-figref inline" href="#fig-hist-schools" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-india" aria-labelledby="fig-differ-india-h">
+<h4 class="dr-q" id="fig-differ-india-h">When did inlay reach India’s buildings?</h4>
+<p class="dr-s"><span class="s" data-src="aed940b5 df0caecf 2ecf0f1c afc6be1b">Live History India points to the Qila-i-Kuhna mosque of 1540 as one of India’s earliest inlays, credits Humayun with making inlay a feature of Mughal architecture and has the craft arrive in the 16th century, while the Agra gazetteer has inlay on sandstone long practised under the Pathans and Mughals.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Delhi, 1540, under Humayun</p><blockquote class="dr-quote"><p>The Qila-i-Kuhna Mosque in Delhi's Purana Qila (1540 CE) showcases one of the earliest examples of inlay work in India, with its mihrab adorned with gold and semi-precious stones.</p><p>Humayun, the second Mughal emperor, is credited with introducing inlay as a significant feature of Mughal architecture.</p><p>In the 16th century, this craft journeyed to India, where it underwent a remarkable transformation under Mughal patronage, becoming the uniquely Indian art of parchin kari.</p></blockquote><p class="dr-by">Live History India, Parchin Kari: A Legacy Carved in Stone, From Rome to the Mughal Courts</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Long before, on sandstone</p><blockquote class="dr-quote"><p>[The other] distinctive craft is that of stone-inlaying, often wrongly termed mosaic. Work of this nature on sandstone had long been practised under the Pathans and Mughals, but it reached its zenith in the marvellous inlaid marbles of Itimad-ud-daula, the fort and the Taj Mahal.</p></blockquote><p class="dr-by">Nevill, Agra: a gazetteer of the district, 1905, p. 54, Manufactures: Inlaying</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-parents" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-hands" aria-labelledby="fig-differ-hands-h">
+<h4 class="dr-q" id="fig-differ-hands-h">Whose hands made the Taj’s inlay, and Agra’s since?</h4>
+<p class="dr-s"><span class="s" data-src="c55b9542 47ed8329 3ef62ad1 3b8958f0 e4a2c671">Gems &amp; Gemology, after Havell, says the parchin kari craftsmen were mostly Hindus from Kannauj, while Havell’s own list brings the mosaic workers from Kanauj and Baghdad and UNESCO has inlayers requisitioned from the whole empire, Central Asia and Iran; the Agra gazetteer found the craft chiefly in Hindu hands with a few Musalmans, and Direct Create calls today’s craftsmen predominantly Muslim and said to descend from the Taj’s.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Hindus from Kannauj</p><blockquote class="dr-quote"><p>Records indicate that the parchin kari craftsmen were mostly from Kannauj and were not Muslim but Hindus (Havell, 2003).</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, History of the Families that Performed the Inlay</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">From Kanauj and Baghdad</p><blockquote class="dr-quote"><p>The master-builders came from many different parts ; the chief masons from Baghdad, Delhi, and Multan ; the dome builders from Asiatic Turkey and from Samarkand; the mosaic workers from Kanauj and from Baghdad</p></blockquote><p class="dr-by">Havell, A handbook to Agra and the Taj, 1904, p. 74, lines 1967-1971</p></li>
+<li class="dr-read"><p class="dr-v">From the empire, Central Asia and Iran</p><blockquote class="dr-quote"><p>For its construction, masons, stone-cutters, inlayers, carvers, painters, calligraphers, dome builders and other artisans were requisitioned from the whole of the empire and also from the Central Asia and Iran.</p></blockquote><p class="dr-by">UNESCO, Taj Mahal, World Heritage List 252, Brief synthesis, paragraph 1</p></li>
+<li class="dr-read"><p class="dr-v">Chiefly Hindus, a few Musalmans, in 1905</p><blockquote class="dr-quote"><p>The craft is chiefly in the hands of Hindus, the best known, firms being Nathu Ram and sons, and Bihari Lai and sons ; but a few Musalmans still carry on the business.</p></blockquote><p class="dr-by">Nevill, Agra: a gazetteer of the district, 1905, p. 54, Manufactures: Inlaying, lines 2423-2426</p></li>
+<li class="dr-read"><p class="dr-v">Predominantly Muslim, today</p><blockquote class="dr-quote"><p>The craftsmen who are predominantly Muslim, are said to be descendants of those same craftsmen.</p></blockquote><p class="dr-by">Direct Create, Pacchikari: Stone Inlay from Agra, paragraph 5</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-hands" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-count" aria-labelledby="fig-differ-count-h">
+<h4 class="dr-q" id="fig-differ-count-h">How many inlay artisans work in Agra?</h4>
+<p class="dr-s"><span class="s" data-src="26c07a6c f49df01b 8a7f9bbe 53d7a8a7">An activist told Deccan Herald that about 10,000 inlay artists worked in Agra fifteen years earlier and hardly 2,000 then; the Handicrafts Exporters Association counted 12,000 artisans in about 810 units in 2018; Business Standard reported over a thousand in the Tajganj area alone; and Rizwan Khan told The Federal in 2024 that a mere 12,000 remain, in about 300 families of 5 to 6 artisans each.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Hardly 2,000, from 10,000</p><blockquote class="dr-quote"><p>According to Syed Ikhtiyar Jafri, an activist from Mirza Ghalib Research Institute, Agra, &quot;Fifteen years ago there were around 10,000 marble inlay artists working in Agra but today there are hardly 2,000.&quot;</p></blockquote><p class="dr-by">Deccan Herald, Smooth marble leaves rough edges, paragraph 7</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where the page tells it</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">12,000 across the value chain, in 2018</p><blockquote class="dr-quote"><p>In 2018, there were approximately 810 registered functional units in the district employing 12,000 artisans across the parchinkari value chain, according to an estimate by the Handicrafts Exporters Association of Agra.</p></blockquote><p class="dr-by">ThePrint, Agra’s parchinkari, 2022, paragraph 10</p></li>
+<li class="dr-read"><p class="dr-v">Over a thousand in Tajganj</p><blockquote class="dr-quote"><p>Currently, there are over a thousand Pachhikari artists in the Tajganj area itself. They are all highly skilled but earn a meagre sum for all their hard work.</p></blockquote><p class="dr-by">Business Standard, 2025, paragraph 16</p></li>
+<li class="dr-read"><p class="dr-v">A mere 12,000, in about 300 families</p><blockquote class="dr-quote"><p>Presently, the practice of Parchin Kari persists only in Uttar Pradesh's Agra, where a mere 12,000 artisans remain. Within this dwindling community, there are about 300 families, each comprising 5 to 6 artisans</p></blockquote><p class="dr-by">The Federal, Parchin Kari, 2024, paragraph 20</p></li>
+</ol>
+<p class="dr-fig">Set in context in the chapter <a class="inline" href="#people">The people and their health</a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-fading" aria-labelledby="fig-differ-fading-h">
+<h4 class="dr-q" id="fig-differ-fading-h">Is the trade fading, or growing?</h4>
+<p class="dr-s"><span class="s" data-src="8178037a 3c02ffd9 98b44fd4 28db3a64 11561ba1">Live History India says many young artisans abandon the trade, and Seth and Bhatnagar that artisans’ children are not ready to continue it; Business Standard found cheap machine-made goods flooding the market; but the GI application reports a lot of demand at home and in western countries, and ThePrint that over half of Agra’s inlay reached the global market in 2020.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The young leave</p><blockquote class="dr-quote"><p>The labor-intensive nature of parchin kari and the lack of lucrative opportunities have led many young artisans to abandon the trade.</p></blockquote><p class="dr-by">Live History India, Parchin Kari: A Legacy Carved in Stone, The Decline of a Glorious Craft</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">The children will not continue</p><blockquote class="dr-quote"><p>Bajpayee (2009) mentioned after taking interview of Inlay artisans of Agra that the children of these artisans are not ready to continue this art; they are more inclined to pursue other trades, though their family is into this trade for more than 400 years.</p></blockquote><p class="dr-by">Seth and Bhatnagar, 2016, p. 2160, lines 131-133</p></li>
+<li class="dr-read"><p class="dr-v">Undercut by machine-made goods</p><blockquote class="dr-quote"><p>Cheap, low-quality, machine made goods have flooded the market and the Pachchikari craft, which is exquisite and hence dearer, has been finding very few takers.</p></blockquote><p class="dr-by">Business Standard, 2025, paragraph 15</p></li>
+<li class="dr-read"><p class="dr-v">A lot of demand</p><blockquote class="dr-quote"><p>There is a lot of demand for the marble inlay products in domestic as well as in western countries.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, uniqueness, p. 13</p></li>
+<li class="dr-read"><p class="dr-v">Over half sold abroad</p><blockquote class="dr-quote"><p>Over 50 per cent of the marble inlay work produced in Agra reached the global market in 2020</p></blockquote><p class="dr-by">ThePrint, Agra’s parchinkari, 2022, paragraph 14</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mkt-chain" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-agra-only" aria-labelledby="fig-differ-agra-only-h">
+<h4 class="dr-q" id="fig-differ-agra-only-h">Is the work Agra’s alone?</h4>
+<p class="dr-s"><span class="s" data-src="b1acb5a4 44e15787 3a632646">The GI application calls the inlay of its stones in marble unique to Agra; Live History India and Outlook Traveller find it practised around Fatehpur Sikri too; and AIACA’s CraftKatha gives marble inlay’s region as Agra, Jaipur and Makrana.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Unique to Agra</p><blockquote class="dr-quote"><p>Parchin kari or the stone of semi-precious stones - agate, turquoise, cornelian, jasper, bloodstone, mother of pearl, malachite and lapis lazuli in marble is unique to Agra.</p></blockquote><p class="dr-by">GI Journal 196, Agra Stone Inlay Work, 2024, Application 661, uniqueness, p. 12</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Agra and Fatehpur Sikri</p><blockquote class="dr-quote"><p>Today, marble inlay is still practiced in Agra, particularly in the areas around the Taj Mahal and Fatehpur Sikri.</p></blockquote><p class="dr-by">Live History India, Parchin Kari: A Legacy Carved in Stone, The Decline of a Glorious Craft</p></li>
+<li class="dr-read"><p class="dr-v">Agra, Jaipur and Makrana</p><blockquote class="dr-quote"><p>Craft Name: Marble Inlay (Pachchikari / Parchinkari) Region: Agra, Jaipur, Makrana</p></blockquote><p class="dr-by">AIACA, CraftKatha: Marble Inlay, 2025, paragraphs 1-2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-gi-work" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-names" aria-labelledby="fig-differ-names-h">
+<h4 class="dr-q" id="fig-differ-names-h">What is the work called?</h4>
+<p class="dr-s"><span class="s" data-src="f8b99ddc 41402286 7129567d f5c8cccb">Pietra dura is Italian for hard stone and the work is known in India as parchin kari, driven in; Outlook Traveller also calls it pachhikari; and Gems &amp; Gemology says parchin kari covers both the simple inlay and the Taj’s intricate work.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Pietra dura, hard stone</p><blockquote class="dr-quote"><p>This stonework is generally referred to as pietra dura (&quot;hard stone&quot; in Italian) and known as parchin kari in India.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Introduction, paragraph 2</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Parchin kari, driven in</p><blockquote class="dr-quote"><p>which had been adapted into the local Mughal style and came to be known as parchin kari, literally meaning 'driven in'.</p></blockquote><p class="dr-by">Chauhan, In Perpetual Bloom, Impart, 2023, paragraph 4</p></li>
+<li class="dr-read"><p class="dr-v">Pachhikari</p><blockquote class="dr-quote"><p>One of them is Parchin Kari or Pachhikari. Parchin Kari is the art of inlaying coloured or semi-precious stones into a stone base, often in geometric or flower patterns.</p></blockquote><p class="dr-by">Outlook Traveller, Parchin Kari: Mughals’ Gem-studded Legacy in Agra, paragraphs 2-3</p></li>
+<li class="dr-read"><p class="dr-v">Simple and intricate alike</p><blockquote class="dr-quote"><p>In India the term parchin kari is used both for the simple form of inlay as well as the intricate examples found throughout the Taj Mahal.</p></blockquote><p class="dr-by">Dirlam, Rogers and Weldon, Gems &amp; Gemology, 2019, Expertise of the Craftsmen (paragraph 70)</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-names" data-fig-ref></a></p></details>
+</article>
+</div>
+<ul class="dr-legend"><li><i></i>Between two readings: the sources differ</li></ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+</div>
+</section>

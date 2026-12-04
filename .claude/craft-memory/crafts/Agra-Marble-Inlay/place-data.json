@@ -1,0 +1,1859 @@
+{
+ "what": "District values the Agra Marble Inlay figures draw (Figs. 18, 19, 34, 39), copied from the site's own district records, never typed in.",
+ "source": "https://d89rsltpszebp.cloudfront.net/api/map/districts/{lgd}",
+ "fetched": "2026-12-04",
+ "boundaryCaption": "External boundaries of India as depicted by Survey of India. District boundaries are indicative.",
+ "datasets": {
+  "DR_DISTRICT_SHAPES": {
+   "title": "Indian district boundaries, matched to LGD codes",
+   "publisher": "Indian districts GeoJSON on Kaggle",
+   "edition": "2026",
+   "period": "2026",
+   "licence": "For reference only",
+   "citation": null,
+   "doi": null,
+   "url": "https://www.kaggle.com/datasets/adityaradha007/indian-districts-geojson",
+   "readOn": "2026-11-18",
+   "redistributable": false
+  },
+  "CHELSA_2_1_1981_2010": {
+   "title": "CHELSA V2.1 climatologies 1981-2010",
+   "publisher": "Swiss Federal Institute for Forest, Snow and Landscape Research WSL, via EnviDat",
+   "edition": "V2.1",
+   "period": "1981-2010",
+   "licence": "CC0 1.0",
+   "citation": "Karger, D. N., Conrad, O., Bohner, J., et al. (2021). Climatologies at high resolution for the earth's land surface areas. EnviDat. https://doi.org/10.16904/envidat.228",
+   "doi": "10.16904/envidat.228",
+   "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/",
+   "readOn": "2026-11-18",
+   "redistributable": true
+  },
+  "CHIRPS_3_0": {
+   "title": "Climate Hazards Center InfraRed Precipitation with Stations v3.0",
+   "publisher": "Climate Hazards Center, UC Santa Barbara",
+   "edition": "3.0",
+   "period": "1981-2025",
+   "licence": "CC BY 4.0",
+   "citation": "Climate Hazards Center InfraRed Precipitation with Stations version 3 (CHIRPS3) Data Repository (2025). https://doi.org/10.15780/G2JQ0P",
+   "doi": "10.15780/G2JQ0P",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+   "readOn": "2026-11-18",
+   "redistributable": true
+  },
+  "COPERNICUS_DEM_GLO90": {
+   "title": "Copernicus DEM GLO-90",
+   "publisher": "European Space Agency, Copernicus Programme",
+   "edition": "2021_1 (AWS Open Data COG)",
+   "period": "2011-2015 acquisitions",
+   "licence": "Copernicus DEM licence (GLO-90 free worldwide)",
+   "citation": "European Space Agency (2024). Copernicus Global Digital Elevation Model. https://doi.org/10.5270/ESA-c5d3d65",
+   "doi": "10.5270/ESA-c5d3d65",
+   "url": "https://copernicus-dem-90m.s3.amazonaws.com/",
+   "readOn": "2026-11-16",
+   "redistributable": true
+  },
+  "GHCN_CAMS_T2M": {
+   "title": "GHCN CAMS gridded monthly land surface air temperature",
+   "publisher": "NOAA Climate Prediction Center, distributed by NOAA Physical Sciences Laboratory",
+   "edition": "air.mon.mean.nc, file version 3.01",
+   "period": "1981-2025",
+   "licence": "Public domain (U.S. Government work on a federal server)",
+   "citation": "Fan, Y., van den Dool, H. (2008). A global monthly land surface air temperature analysis for 1948-present. Journal of Geophysical Research 113, D01103. https://doi.org/10.1029/2007JD008470",
+   "doi": "10.1029/2007JD008470",
+   "url": "https://downloads.psl.noaa.gov/Datasets/ghcncams/air.mon.mean.nc",
+   "readOn": "2026-11-18",
+   "redistributable": true
+  },
+  "HYDRORIVERS_1_0": {
+   "title": "HydroRIVERS v1.0 (Asia)",
+   "publisher": "WWF HydroSHEDS",
+   "edition": "v10",
+   "period": "static",
+   "licence": "HydroSHEDS v1 License Agreement: free for non-commercial and commercial use; distributed only inside derived products, never on its own; attribution required",
+   "citation": "Lehner, B., Grill, G. (2013). Global river hydrography and network routing: baseline data and new approaches to study the world's large river systems. Hydrological Processes 27(15), 2171-2186. https://doi.org/10.1002/hyp.9740",
+   "doi": "10.1002/hyp.9740",
+   "url": "https://data.hydrosheds.org/file/HydroRIVERS/HydroRIVERS_v10_as_shp.zip",
+   "readOn": "2026-11-23",
+   "redistributable": true
+  },
+  "SOILGRIDS_2_0": {
+   "title": "SoilGrids 2.0",
+   "publisher": "ISRIC World Soil Information",
+   "edition": "2.0",
+   "period": "modelled, 2020 release",
+   "licence": "CC BY 4.0",
+   "citation": "Poggio, L., de Sousa, L. M., Batjes, N. H., et al. (2021). SoilGrids 2.0: producing soil information for the globe with quantified spatial uncertainty. SOIL 7, 217-240. https://doi.org/10.5194/soil-7-217-2021",
+   "doi": "10.5194/soil-7-217-2021",
+   "url": "https://files.isric.org/soilgrids/latest/data/",
+   "readOn": "2026-11-16",
+   "redistributable": true
+  }
+ },
+ "districts": {
+  "118": {
+   "name": "Agra",
+   "state": "Uttar Pradesh",
+   "bytes": 237665,
+   "sha256": "6a40b23b5e2eef290f2e65f8451137a389f7716f1d8eebd2cb263e10a86cc823",
+   "crafts": [
+    "Agra-Marble-Inlay"
+   ],
+   "climate": {
+    "chelsa_monthly_mean_temperature_normal": [
+     {
+      "period": "1981-2010-01",
+      "value": 14.202281,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 17.766901,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 23.629264,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 29.752297,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 33.510661,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 33.932163,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 30.71381,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 29.385776,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 28.910865,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 26.016064,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 20.47599,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 15.604781,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_monthly_mean_temperature_p10": [
+     {
+      "period": "1981-2010-01",
+      "value": 13.95,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 17.450001,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 23.35,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 29.549999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 33.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 33.75,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 30.549999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 29.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 28.75,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 25.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 20.35,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 15.45,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_monthly_mean_temperature_p90": [
+     {
+      "period": "1981-2010-01",
+      "value": 14.45,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 18.049999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 23.950001,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 30.049999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 33.849998,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 34.150002,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 30.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 29.450001,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 29.049999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 26.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 20.65,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 15.75,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_max_temperature_warmest_month": [
+     {
+      "period": "1981-2010",
+      "value": 40.055503,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_min_temperature_coldest_month": [
+     {
+      "period": "1981-2010",
+      "value": 8.124652,
+      "unit": "degC"
+     }
+    ],
+    "chirps_monthly_precipitation_normal": [
+     {
+      "period": "1981-2025-01",
+      "value": 11.759887,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-02",
+      "value": 9.164106,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-03",
+      "value": 13.039721,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-04",
+      "value": 4.485705,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-05",
+      "value": 14.046497,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-06",
+      "value": 62.815036,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-07",
+      "value": 246.517179,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-08",
+      "value": 292.472956,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-09",
+      "value": 165.066696,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-10",
+      "value": 30.905968,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-11",
+      "value": 3.325153,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-12",
+      "value": 3.51565,
+      "unit": "mm/month"
+     }
+    ],
+    "chirps_annual_precipitation_normal": [
+     {
+      "period": "1981-2025",
+      "value": 857.11268,
+      "unit": "mm/year"
+     }
+    ],
+    "chirps_annual_precipitation_series": [
+     {
+      "period": "1981",
+      "value": 738.319061,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1982",
+      "value": 822.593861,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1983",
+      "value": 966.395531,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1984",
+      "value": 665.170761,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1985",
+      "value": 1169.618433,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1986",
+      "value": 574.377176,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1987",
+      "value": 478.003389,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1988",
+      "value": 911.200077,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1989",
+      "value": 699.951555,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1990",
+      "value": 992.384578,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1991",
+      "value": 714.185018,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1992",
+      "value": 743.487869,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1993",
+      "value": 1007.829705,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1994",
+      "value": 957.083718,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1995",
+      "value": 906.600038,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1996",
+      "value": 1147.448675,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1997",
+      "value": 882.524112,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1998",
+      "value": 1063.906768,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1999",
+      "value": 814.463909,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2000",
+      "value": 754.601143,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2001",
+      "value": 697.645136,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2002",
+      "value": 542.223027,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2003",
+      "value": 898.824114,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2004",
+      "value": 658.713607,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2005",
+      "value": 673.38325,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2006",
+      "value": 613.490064,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2007",
+      "value": 780.525051,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2008",
+      "value": 1190.909155,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2009",
+      "value": 582.717436,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2010",
+      "value": 1050.578638,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2011",
+      "value": 982.598249,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2012",
+      "value": 1008.491839,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2013",
+      "value": 1029.58308,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2014",
+      "value": 601.079509,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2015",
+      "value": 765.468472,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2016",
+      "value": 867.966349,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2017",
+      "value": 711.798298,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2018",
+      "value": 1100.402514,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2019",
+      "value": 931.210065,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2020",
+      "value": 731.061327,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2021",
+      "value": 957.946669,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2022",
+      "value": 882.829865,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2023",
+      "value": 761.266027,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2024",
+      "value": 1274.965859,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2025",
+      "value": 1264.247625,
+      "unit": "mm/year"
+     }
+    ],
+    "chirps_annual_precipitation_trend_per_decade": [
+     {
+      "period": "1981-2025",
+      "value": 32.599982,
+      "unit": "mm/year per decade"
+     }
+    ],
+    "chirps_monsoon_share_jjas": [
+     {
+      "period": "1981-2025",
+      "value": 0.894713,
+      "unit": "fraction of annual"
+     }
+    ],
+    "ghcn_cams_annual_mean_temperature_series": [
+     {
+      "period": "1981",
+      "value": 27.186196,
+      "unit": "degC"
+     },
+     {
+      "period": "1982",
+      "value": 26.690208,
+      "unit": "degC"
+     },
+     {
+      "period": "1983",
+      "value": 26.083397,
+      "unit": "degC"
+     },
+     {
+      "period": "1984",
+      "value": 26.781648,
+      "unit": "degC"
+     },
+     {
+      "period": "1985",
+      "value": 27.04894,
+      "unit": "degC"
+     },
+     {
+      "period": "1986",
+      "value": 26.479511,
+      "unit": "degC"
+     },
+     {
+      "period": "1987",
+      "value": 27.558088,
+      "unit": "degC"
+     },
+     {
+      "period": "1988",
+      "value": 27.317978,
+      "unit": "degC"
+     },
+     {
+      "period": "1989",
+      "value": 26.593399,
+      "unit": "degC"
+     },
+     {
+      "period": "1990",
+      "value": 26.706269,
+      "unit": "degC"
+     },
+     {
+      "period": "1991",
+      "value": 26.903992,
+      "unit": "degC"
+     },
+     {
+      "period": "1992",
+      "value": 26.882012,
+      "unit": "degC"
+     },
+     {
+      "period": "1993",
+      "value": 27.0658,
+      "unit": "degC"
+     },
+     {
+      "period": "1994",
+      "value": 26.936705,
+      "unit": "degC"
+     },
+     {
+      "period": "1995",
+      "value": 27.136207,
+      "unit": "degC"
+     },
+     {
+      "period": "1996",
+      "value": 27.083999,
+      "unit": "degC"
+     },
+     {
+      "period": "1997",
+      "value": 26.003308,
+      "unit": "degC"
+     },
+     {
+      "period": "1998",
+      "value": 27.068298,
+      "unit": "degC"
+     },
+     {
+      "period": "1999",
+      "value": 27.460014,
+      "unit": "degC"
+     },
+     {
+      "period": "2000",
+      "value": 27.423944,
+      "unit": "degC"
+     },
+     {
+      "period": "2001",
+      "value": 27.308347,
+      "unit": "degC"
+     },
+     {
+      "period": "2002",
+      "value": 28.021213,
+      "unit": "degC"
+     },
+     {
+      "period": "2003",
+      "value": 27.296361,
+      "unit": "degC"
+     },
+     {
+      "period": "2004",
+      "value": 27.823074,
+      "unit": "degC"
+     },
+     {
+      "period": "2005",
+      "value": 27.262832,
+      "unit": "degC"
+     },
+     {
+      "period": "2006",
+      "value": 27.986078,
+      "unit": "degC"
+     },
+     {
+      "period": "2007",
+      "value": 27.467024,
+      "unit": "degC"
+     },
+     {
+      "period": "2008",
+      "value": 27.245032,
+      "unit": "degC"
+     },
+     {
+      "period": "2009",
+      "value": 28.188006,
+      "unit": "degC"
+     },
+     {
+      "period": "2010",
+      "value": 28.223562,
+      "unit": "degC"
+     },
+     {
+      "period": "2011",
+      "value": 27.271826,
+      "unit": "degC"
+     },
+     {
+      "period": "2012",
+      "value": 27.240796,
+      "unit": "degC"
+     },
+     {
+      "period": "2013",
+      "value": 26.917725,
+      "unit": "degC"
+     },
+     {
+      "period": "2014",
+      "value": 27.294941,
+      "unit": "degC"
+     },
+     {
+      "period": "2015",
+      "value": 27.714951,
+      "unit": "degC"
+     },
+     {
+      "period": "2016",
+      "value": 28.202666,
+      "unit": "degC"
+     },
+     {
+      "period": "2017",
+      "value": 27.884637,
+      "unit": "degC"
+     },
+     {
+      "period": "2018",
+      "value": 27.589731,
+      "unit": "degC"
+     },
+     {
+      "period": "2019",
+      "value": 27.236917,
+      "unit": "degC"
+     },
+     {
+      "period": "2020",
+      "value": 27.186373,
+      "unit": "degC"
+     },
+     {
+      "period": "2021",
+      "value": 27.457672,
+      "unit": "degC"
+     },
+     {
+      "period": "2022",
+      "value": 27.695648,
+      "unit": "degC"
+     },
+     {
+      "period": "2023",
+      "value": 27.1789,
+      "unit": "degC"
+     },
+     {
+      "period": "2024",
+      "value": 27.715052,
+      "unit": "degC"
+     },
+     {
+      "period": "2025",
+      "value": 27.399199,
+      "unit": "degC"
+     }
+    ],
+    "ghcn_cams_annual_mean_temperature_normal": [
+     {
+      "period": "1981-2025",
+      "value": 27.271522,
+      "unit": "degC"
+     }
+    ],
+    "ghcn_cams_trend_per_decade": [
+     {
+      "period": "1981-2025",
+      "value": 0.199489,
+      "unit": "degC per decade"
+     }
+    ],
+    "ghcn_cams_trend_p_value": [
+     {
+      "period": "1981-2025",
+      "value": 0.000112,
+      "unit": "p-value"
+     }
+    ]
+   },
+   "terrain": [
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MEAN",
+     "value": 164.913607,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_P10",
+     "value": 149.025513,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_P90",
+     "value": 173.919632,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MIN",
+     "value": 108.0,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MAX",
+     "value": 297.871765,
+     "unit": "m"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_MEAN",
+     "value": 0.69763,
+     "unit": "degree"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_P10",
+     "value": 0.079179,
+     "unit": "degree"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_P90",
+     "value": 1.72887,
+     "unit": "degree"
+    }
+   ],
+   "water": [
+    {
+     "variable": "distance_centroid_to_major_river",
+     "stat": "DISTANCE",
+     "value": 16.967507,
+     "unit": "km"
+    },
+    {
+     "variable": "major_river_length",
+     "stat": "TOTAL",
+     "value": 193.462183,
+     "unit": "km"
+    },
+    {
+     "variable": "max_discharge",
+     "stat": "DISTRICT_MAX",
+     "value": 652.198,
+     "unit": "m3/s"
+    },
+    {
+     "variable": "max_strahler_order",
+     "stat": "DISTRICT_MAX",
+     "value": 7.0,
+     "unit": "Strahler order"
+    },
+    {
+     "variable": "river_density",
+     "stat": "DENSITY",
+     "value": 0.241862,
+     "unit": "km/km2"
+    },
+    {
+     "variable": "river_length",
+     "stat": "TOTAL",
+     "value": 945.993958,
+     "unit": "km"
+    }
+   ],
+   "region_story_river": {
+    "mainRiv": 41067217,
+    "name_in_record": "Mashi",
+    "steps_cite_craft": [
+     "32daad3b",
+     "43ff8191",
+     "5d839663",
+     "8fcaa43f",
+     "98b0cac4",
+     "9c6878c6",
+     "d8e46253",
+     "edfd7fe9"
+    ]
+   }
+  },
+  "110": {
+   "name": "Nagaur",
+   "state": "Rajasthan",
+   "bytes": 204070,
+   "sha256": "99a63dc57f3be6e6d7348a67588527f8b377f036722cb2f8d5adad5987ee54ab",
+   "crafts": [],
+   "climate": {
+    "chelsa_monthly_mean_temperature_normal": [
+     {
+      "period": "1981-2010-01",
+      "value": 15.125228,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 18.450072,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 24.503541,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 30.203288,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 33.802711,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 33.72311,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 30.600677,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 29.134513,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 29.450336,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 27.05789,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 21.321827,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 16.406804,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_monthly_mean_temperature_p10": [
+     {
+      "period": "1981-2010-01",
+      "value": 14.65,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 18.15,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 24.15,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 29.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 33.349998,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 33.150002,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 29.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 28.35,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 28.65,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 26.450001,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 20.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 15.95,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_monthly_mean_temperature_p90": [
+     {
+      "period": "1981-2010-01",
+      "value": 15.65,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-02",
+      "value": 18.950001,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-03",
+      "value": 25.049999,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-04",
+      "value": 30.75,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-05",
+      "value": 34.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-06",
+      "value": 34.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-07",
+      "value": 31.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-08",
+      "value": 29.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-09",
+      "value": 30.25,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-10",
+      "value": 27.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-11",
+      "value": 21.85,
+      "unit": "degC"
+     },
+     {
+      "period": "1981-2010-12",
+      "value": 16.950001,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_max_temperature_warmest_month": [
+     {
+      "period": "1981-2010",
+      "value": 39.842601,
+      "unit": "degC"
+     }
+    ],
+    "chelsa_min_temperature_coldest_month": [
+     {
+      "period": "1981-2010",
+      "value": 8.189914,
+      "unit": "degC"
+     }
+    ],
+    "chirps_monthly_precipitation_normal": [
+     {
+      "period": "1981-2025-01",
+      "value": 4.210641,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-02",
+      "value": 5.943339,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-03",
+      "value": 2.617021,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-04",
+      "value": 5.689296,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-05",
+      "value": 18.713775,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-06",
+      "value": 42.285701,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-07",
+      "value": 161.180829,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-08",
+      "value": 130.005301,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-09",
+      "value": 60.042186,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-10",
+      "value": 8.082137,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-11",
+      "value": 1.718084,
+      "unit": "mm/month"
+     },
+     {
+      "period": "1981-2025-12",
+      "value": 0.875708,
+      "unit": "mm/month"
+     }
+    ],
+    "chirps_annual_precipitation_normal": [
+     {
+      "period": "1981-2025",
+      "value": 441.375126,
+      "unit": "mm/year"
+     }
+    ],
+    "chirps_annual_precipitation_series": [
+     {
+      "period": "1981",
+      "value": 472.228741,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1982",
+      "value": 446.027775,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1983",
+      "value": 590.6579,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1984",
+      "value": 270.582368,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1985",
+      "value": 342.479222,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1986",
+      "value": 457.588913,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1987",
+      "value": 188.933024,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1988",
+      "value": 525.384063,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1989",
+      "value": 262.188868,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1990",
+      "value": 404.784962,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1991",
+      "value": 226.942615,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1992",
+      "value": 478.226004,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1993",
+      "value": 427.39407,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1994",
+      "value": 503.40525,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1995",
+      "value": 531.880365,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1996",
+      "value": 682.036985,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1997",
+      "value": 464.643345,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1998",
+      "value": 503.364546,
+      "unit": "mm/year"
+     },
+     {
+      "period": "1999",
+      "value": 249.338263,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2000",
+      "value": 315.450818,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2001",
+      "value": 359.681416,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2002",
+      "value": 124.851119,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2003",
+      "value": 398.623679,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2004",
+      "value": 307.517028,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2005",
+      "value": 387.731836,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2006",
+      "value": 264.368941,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2007",
+      "value": 342.517927,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2008",
+      "value": 401.570649,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2009",
+      "value": 308.497746,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2010",
+      "value": 615.405963,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2011",
+      "value": 427.766676,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2012",
+      "value": 686.148232,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2013",
+      "value": 548.10277,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2014",
+      "value": 409.17847,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2015",
+      "value": 418.967156,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2016",
+      "value": 532.479804,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2017",
+      "value": 418.227375,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2018",
+      "value": 484.029256,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2019",
+      "value": 695.369714,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2020",
+      "value": 457.545106,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2021",
+      "value": 473.316061,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2022",
+      "value": 457.02855,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2023",
+      "value": 630.151041,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2024",
+      "value": 613.714191,
+      "unit": "mm/year"
+     },
+     {
+      "period": "2025",
+      "value": 755.551858,
+      "unit": "mm/year"
+     }
+    ],
+    "chirps_annual_precipitation_trend_per_decade": [
+     {
+      "period": "1981-2025",
+      "value": 42.343508,
+      "unit": "mm/year per decade"
+     }
+    ],
+    "chirps_monsoon_share_jjas": [
+     {
+      "period": "1981-2025",
+      "value": 0.891586,
+      "unit": "fraction of annual"
+     }
+    ],
+    "ghcn_cams_annual_mean_temperature_series": [
+     {
+      "period": "1981",
+      "value": 25.718894,
+      "unit": "degC"
+     },
+     {
+      "period": "1982",
+      "value": 25.086352,
+      "unit": "degC"
+     },
+     {
+      "period": "1983",
+      "value": 24.645497,
+      "unit": "degC"
+     },
+     {
+      "period": "1984",
+      "value": 25.249837,
+      "unit": "degC"
+     },
+     {
+      "period": "1985",
+      "value": 25.672626,
+      "unit": "degC"
+     },
+     {
+      "period": "1986",
+      "value": 25.159063,
+      "unit": "degC"
+     },
+     {
+      "period": "1987",
+      "value": 26.229194,
+      "unit": "degC"
+     },
+     {
+      "period": "1988",
+      "value": 26.102404,
+      "unit": "degC"
+     },
+     {
+      "period": "1989",
+      "value": 25.267769,
+      "unit": "degC"
+     },
+     {
+      "period": "1990",
+      "value": 25.421888,
+      "unit": "degC"
+     },
+     {
+      "period": "1991",
+      "value": 25.598391,
+      "unit": "degC"
+     },
+     {
+      "period": "1992",
+      "value": 25.348865,
+      "unit": "degC"
+     },
+     {
+      "period": "1993",
+      "value": 26.058517,
+      "unit": "degC"
+     },
+     {
+      "period": "1994",
+      "value": 25.617592,
+      "unit": "degC"
+     },
+     {
+      "period": "1995",
+      "value": 25.793478,
+      "unit": "degC"
+     },
+     {
+      "period": "1996",
+      "value": 25.540305,
+      "unit": "degC"
+     },
+     {
+      "period": "1997",
+      "value": 24.55207,
+      "unit": "degC"
+     },
+     {
+      "period": "1998",
+      "value": 25.984527,
+      "unit": "degC"
+     },
+     {
+      "period": "1999",
+      "value": 26.219854,
+      "unit": "degC"
+     },
+     {
+      "period": "2000",
+      "value": 26.129876,
+      "unit": "degC"
+     },
+     {
+      "period": "2001",
+      "value": 25.723999,
+      "unit": "degC"
+     },
+     {
+      "period": "2002",
+      "value": 26.613342,
+      "unit": "degC"
+     },
+     {
+      "period": "2003",
+      "value": 25.603124,
+      "unit": "degC"
+     },
+     {
+      "period": "2004",
+      "value": 26.482703,
+      "unit": "degC"
+     },
+     {
+      "period": "2005",
+      "value": 25.411333,
+      "unit": "degC"
+     },
+     {
+      "period": "2006",
+      "value": 26.135004,
+      "unit": "degC"
+     },
+     {
+      "period": "2007",
+      "value": 25.87298,
+      "unit": "degC"
+     },
+     {
+      "period": "2008",
+      "value": 25.628046,
+      "unit": "degC"
+     },
+     {
+      "period": "2009",
+      "value": 26.651164,
+      "unit": "degC"
+     },
+     {
+      "period": "2010",
+      "value": 26.534395,
+      "unit": "degC"
+     },
+     {
+      "period": "2011",
+      "value": 25.822456,
+      "unit": "degC"
+     },
+     {
+      "period": "2012",
+      "value": 25.492662,
+      "unit": "degC"
+     },
+     {
+      "period": "2013",
+      "value": 25.711393,
+      "unit": "degC"
+     },
+     {
+      "period": "2014",
+      "value": 25.768245,
+      "unit": "degC"
+     },
+     {
+      "period": "2015",
+      "value": 25.903357,
+      "unit": "degC"
+     },
+     {
+      "period": "2016",
+      "value": 26.499741,
+      "unit": "degC"
+     },
+     {
+      "period": "2017",
+      "value": 26.037843,
+      "unit": "degC"
+     },
+     {
+      "period": "2018",
+      "value": 26.304474,
+      "unit": "degC"
+     },
+     {
+      "period": "2019",
+      "value": 25.570702,
+      "unit": "degC"
+     },
+     {
+      "period": "2020",
+      "value": 25.672433,
+      "unit": "degC"
+     },
+     {
+      "period": "2021",
+      "value": 25.995647,
+      "unit": "degC"
+     },
+     {
+      "period": "2022",
+      "value": 26.094068,
+      "unit": "degC"
+     },
+     {
+      "period": "2023",
+      "value": 25.511302,
+      "unit": "degC"
+     },
+     {
+      "period": "2024",
+      "value": 26.127606,
+      "unit": "degC"
+     },
+     {
+      "period": "2025",
+      "value": 25.934326,
+      "unit": "degC"
+     }
+    ],
+    "ghcn_cams_annual_mean_temperature_normal": [
+     {
+      "period": "1981-2025",
+      "value": 25.788874,
+      "unit": "degC"
+     }
+    ],
+    "ghcn_cams_trend_per_decade": [
+     {
+      "period": "1981-2025",
+      "value": 0.143111,
+      "unit": "degC per decade"
+     }
+    ],
+    "ghcn_cams_trend_p_value": [
+     {
+      "period": "1981-2025",
+      "value": 0.008502,
+      "unit": "p-value"
+     }
+    ]
+   },
+   "terrain": [
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MEAN",
+     "value": 344.48203,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_P10",
+     "value": 298.164764,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_P90",
+     "value": 419.499146,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MIN",
+     "value": 257.599792,
+     "unit": "m"
+    },
+    {
+     "variable": "elevation",
+     "stat": "DISTRICT_MAX",
+     "value": 808.515381,
+     "unit": "m"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_MEAN",
+     "value": 0.77064,
+     "unit": "degree"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_P10",
+     "value": 0.103723,
+     "unit": "degree"
+    },
+    {
+     "variable": "slope",
+     "stat": "DISTRICT_P90",
+     "value": 1.534287,
+     "unit": "degree"
+    }
+   ],
+   "water": [
+    {
+     "variable": "distance_centroid_to_major_river",
+     "stat": "DISTANCE",
+     "value": 239.360116,
+     "unit": "km"
+    },
+    {
+     "variable": "major_river_length",
+     "stat": "TOTAL",
+     "value": 0.0,
+     "unit": "km"
+    },
+    {
+     "variable": "max_discharge",
+     "stat": "DISTRICT_MAX",
+     "value": 7.959,
+     "unit": "m3/s"
+    },
+    {
+     "variable": "max_strahler_order",
+     "stat": "DISTRICT_MAX",
+     "value": 5.0,
+     "unit": "Strahler order"
+    },
+    {
+     "variable": "river_density",
+     "stat": "DENSITY",
+     "value": 0.24339,
+     "unit": "km/km2"
+    },
+    {
+     "variable": "river_length",
+     "stat": "TOTAL",
+     "value": 4176.059311,
+     "unit": "km"
+    }
+   ]
+  },
+  "91": {
+   "name": "Bharatpur",
+   "state": "Rajasthan",
+   "bytes": 240778,
+   "sha256": "c058e70044f9273bffe74969c39775ad060d91e478abe40477371642fb1ebc97",
+   "crafts": [
+    "Blue-Pottery-Of-Jaipur"
+   ]
+  },
+  "138": {
+   "name": "Etah",
+   "state": "Uttar Pradesh",
+   "bytes": 226393,
+   "sha256": "eac73a7fb587e5e6f5587376321b75c2cd57f20ccfe52d99e7be9ddae1c95d01",
+   "crafts": []
+  },
+  "143": {
+   "name": "Firozabad",
+   "state": "Uttar Pradesh",
+   "bytes": 234533,
+   "sha256": "1de45eda041b1f0c2d8451bb175893d0ffb430e199807afcf82560d9476eb9d1",
+   "crafts": [
+    "Firozabad-Glass"
+   ]
+  },
+  "163": {
+   "name": "Hathras",
+   "state": "Uttar Pradesh",
+   "bytes": 226379,
+   "sha256": "c666afa44e11d431c535ab57e6a2e40b3853f163fd264c0c0e46dd73dff748a2",
+   "crafts": []
+  },
+  "167": {
+   "name": "Mathura",
+   "state": "Uttar Pradesh",
+   "bytes": 226403,
+   "sha256": "cf8dc4deb05214852960abf14dbc79b4c954a21e2745c522c4ae991d769e8c4c",
+   "crafts": []
+  }
+ }
+}
