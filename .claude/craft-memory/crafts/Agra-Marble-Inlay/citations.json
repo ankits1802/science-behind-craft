@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "site": "https://kalavigyan.vercel.app",
-  "read": "2026-12-03",
+  "read": "2026-12-04",
   "pages": [
     {
       "slug": "Agra-Marble-Inlay",
@@ -6518,24 +6518,9 @@
           "locator": "slide: Taj Mahal"
         },
         {
-          "sourceId": "49fe92cc-2666-5d96-9c77-6582f51f0f22",
-          "quote": "Makrana marble has been recently designated as a Global Heritage Stone Resource (GHSR) by IUGS. Makrana marble is the first GHSR from India and in fact the first from the whole of Asia to join the list of 22 designated GHSR's from around the globe.",
-          "locator": "abstract, line 3"
-        },
-        {
           "sourceId": "2711febd-898a-5709-b592-9bed66dd0946",
           "quote": "Makrana marble is the first stone resource from India and Asia to get the GHSR status.",
           "locator": "standfirst"
-        },
-        {
-          "sourceId": "40dfc78d-6fae-58c2-ba76-09b5a7288035",
-          "quote": "Makrana marble has been recently designated as a Global Heritage Stone Resource (GHSR) by IUGS (Gurmeet Kaur et al., 2020; Garg et al., 2019)",
-          "locator": "slide: Taj Mahal, lines 14-16"
-        },
-        {
-          "sourceId": "40dfc78d-6fae-58c2-ba76-09b5a7288035",
-          "quote": "Makrana marble is the first GHSR from India and in fact the first from the whole of Asia to join the list of 22 designated GHSR's from around the globe",
-          "locator": "slide: Taj Mahal, lines 17-19"
         }
       ]
     },
@@ -9515,11 +9500,6 @@
           "sourceId": "a9635c88-a7a8-5a3a-91cf-8c9d4cdeecb8",
           "quote": "On the marble screen that covers the cenotaphs of Mumtaz Mahal and Shah Jahan, detailed inlay work with semi-precious stones pays homage to the simplistic opulence that marked the Mughal era.",
           "locator": "paragraph 6"
-        },
-        {
-          "sourceId": "009de4e1-e887-59a2-a4c3-fe076fa8acae",
-          "quote": "The exquisite octagonal marble lattice screen encircling both cenotaphs is a piece of superb workmanship. It is highly polished and richly decorated with inlay work.",
-          "locator": "Brief synthesis (paragraph 33)"
         },
         {
           "sourceId": "3283537c-6fbb-5b58-96d4-7c580271cb8e",
@@ -32009,30 +31989,6 @@
       "reliability": "C",
       "page": "Agra-Marble-Inlay"
     },
-    "49fe92cc-2666-5d96-9c77-6582f51f0f22": {
-      "title": "Inlaid natural stones in Makrana Marble Taj Mausoleum of India",
-      "authors": [
-        "Gurmeet Kaur"
-      ],
-      "publisher": "1",
-      "year": 2020,
-      "url": "https://meetingorganizer.copernicus.org/EGU2020/EGU2020-12693.html",
-      "kind": "PAPER",
-      "reliability": "B",
-      "page": "Agra-Marble-Inlay"
-    },
-    "40dfc78d-6fae-58c2-ba76-09b5a7288035": {
-      "title": "Inlaid natural stones in Makrana Marble Taj Mausoleum of India",
-      "authors": [
-        "Gurmeet Kaur"
-      ],
-      "publisher": "European Geosciences Union General Assembly 2020",
-      "year": 2020,
-      "url": "https://presentations.copernicus.org/EGU2020/EGU2020-12693_presentation.pdf",
-      "kind": "OTHER",
-      "reliability": "B",
-      "page": "Agra-Marble-Inlay"
-    },
     "9e38fc87-663a-5b0f-b77f-c5a692948de5": {
       "title": "An album containing fifty-three drawings depicting occupations. | Unknown | V&A Explore The Collections",
       "authors": [
@@ -32231,14 +32187,16 @@
       "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
-    "009de4e1-e887-59a2-a4c3-fe076fa8acae": {
-      "title": "Taj Mahal (World Heritage List 252)",
-      "authors": [],
-      "publisher": "UNESCO World Heritage Centre",
-      "year": null,
-      "url": "https://whc.unesco.org/en/list/252/",
-      "kind": "WEB_PAGE",
-      "reliability": "A",
+    "40dfc78d-6fae-58c2-ba76-09b5a7288035": {
+      "title": "Inlaid natural stones in Makrana Marble Taj Mausoleum of India",
+      "authors": [
+        "Gurmeet Kaur"
+      ],
+      "publisher": "European Geosciences Union General Assembly 2020",
+      "year": 2020,
+      "url": "https://presentations.copernicus.org/EGU2020/EGU2020-12693_presentation.pdf",
+      "kind": "OTHER",
+      "reliability": "B",
       "page": "Agra-Marble-Inlay"
     },
     "109f125a-9e64-5e51-a644-d0070d289d58": {
