@@ -29,20 +29,6 @@
       "retrieved": "2026-12-05",
       "changes": null
     },
-    "end-grain-oak-checks": {
-      "files": [
-        "end-grain-oak-checks-500.jpg",
-        "end-grain-oak-checks-960.jpg"
-      ],
-      "shows": "End grain of an old oak tree, split by radial checks, near Malvern Common, England",
-      "author": "Bob Embleton",
-      "licence": "CC BY-SA 2.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
-      "source": "https://commons.wikimedia.org/wiki/File:End_Grain_-_geograph.org.uk_-_1179147.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-04",
-      "changes": null
-    },
     "erythroxylum-monogynum-cross-section-micrograph": {
       "files": [
         "erythroxylum-monogynum-cross-section-micrograph-500.jpg",
@@ -293,6 +279,19 @@
       "retrieved": "2026-12-05",
       "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
     },
+    "film-drilled-and-finished-spoon-crop": {
+      "files": [
+        "film-drilled-and-finished-spoon-crop-500.jpg"
+      ],
+      "shows": "A spoon drilled but not yet pierced beside a finished pierced spoon, from the film's sequence from block to spoon",
+      "author": "Still from the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform's film of the First Craft Toolkit Workshop (Srishti O Anusandhan), IIT Kharagpur, 2026; Udayagiri artisans at work",
+      "licence": "IIT Kharagpur project documentation, published by the Centre",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a still from the film, cropped to the two right-hand spoons of the sequence from block to spoon, levels and colour corrected, resized"
+    },
     "film-drilling": {
       "files": [
         "film-drilling-500.jpg",
@@ -418,19 +417,6 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-05",
       "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
-    },
-    "film-drilled-and-finished-spoon-crop": {
-      "files": [
-        "film-drilled-and-finished-spoon-crop-500.jpg"
-      ],
-      "shows": "A spoon drilled but not yet pierced beside a finished pierced spoon, from the film's sequence from block to spoon",
-      "author": "Still from the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform's film of the First Craft Toolkit Workshop (Srishti O Anusandhan), IIT Kharagpur, 2026; Udayagiri artisans at work",
-      "licence": "IIT Kharagpur project documentation, published by the Centre",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-05",
-      "changes": "a still from the film, cropped to the two right-hand spoons of the sequence from block to spoon, levels and colour corrected, resized"
     },
     "film-tools-files-crop": {
       "files": [
@@ -693,19 +679,6 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:Legislative_Assembly_constituencies_of_Andhra_Pradesh_(123-Udayagiri_highlighted).png",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-04",
-      "changes": null
-    },
-    "map-udayagiri-mandal-in-nellore": {
-      "files": [
-        "map-udayagiri-mandal-in-nellore-500.jpg"
-      ],
-      "shows": "Map of the mandals of Nellore district as they were before 2022, Udayagiri mandal shaded",
-      "author": "వైజాసత్య",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Nellore_mandals_Udayagiri_pre_2022.png",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": null

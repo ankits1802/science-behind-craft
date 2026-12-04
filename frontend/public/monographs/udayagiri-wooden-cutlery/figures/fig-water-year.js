@@ -4,24 +4,17 @@ BP.figure('fig-water-year', function (fig, kit) {
   var bar = fig.querySelector('.yr-key');
   if (!stage || !bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
-  var lit = Array.prototype.slice.call(fig.querySelectorAll('[data-m]')).filter(function (el) { return el.tagName !== 'BUTTON'; });
-  var points = Array.prototype.slice.call(fig.querySelectorAll('.yr-pt'));
+  var lit = Array.prototype.slice.call(fig.querySelectorAll('svg [data-m]'));
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
   function show(button) {
-    var on = button && button.getAttribute('aria-pressed') !== 'true';
+    var on = button.getAttribute('aria-pressed') !== 'true';
     var m = on ? button.getAttribute('data-m') : null;
     buttons.forEach(function (other) {
       other.setAttribute('aria-pressed', String(on && other === button));
-      if (button) other.tabIndex = other === button ? 0 : -1;
+      other.tabIndex = other === button ? 0 : -1;
     });
     lit.forEach(function (el) { el.classList.toggle('is-on', m !== null && el.getAttribute('data-m') === m); });
-    var lo = on ? button.getAttribute('data-lo') : null;
-    var hi = on ? button.getAttribute('data-hi') : null;
-    points.forEach(function (pt) {
-      var v = pt.getAttribute('data-rh');
-      pt.classList.toggle('is-on', on && (v === lo || v === hi));
-    });
     if (on) stage.setAttribute('data-on', m); else stage.removeAttribute('data-on');
     kit.say(on ? button.getAttribute('data-say') : 'Every month shown.');
   }
