@@ -1,6 +1,6 @@
 # Agra Marble Inlay: state
 
-**Phase:** going LIVE (2026-12-04). Review round 3 PASSED (`review.md` = `review-round3.md`, render 47242860833, page 1deb042b, `Page: 54211e68d30e0330`): all 18 chapters and all six gates pass, and it beats Ajrakh and Sanganeri on science, new ideas and research. Rounds: 1 FAIL (60 defects), 2 FAIL (17 of 18, 28 defects), 3 PASS (12 minor). The page: 771 cited sentences with Hindi and Urdu, 116 sources (98 own), 65 numbered figures, first load 1.59 MB, 4.41 MB after scrolling.
+**Phase:** LIVE (2026-12-04, PR #300 merged as 32a6c053 by Craft merge; Vercel READY; /crafts/Agra-Marble-Inlay serves the built page). Review round 3 PASSED (`review.md` = `review-round3.md`, render 47242860833, page 1deb042b, `Page: 54211e68d30e0330`): all 18 chapters and all six gates pass, and it beats Ajrakh and Sanganeri on science, new ideas and research. Rounds: 1 FAIL (60 defects), 2 FAIL (17 of 18, 28 defects), 3 PASS (12 minor). The page: 771 cited sentences with Hindi and Urdu, 116 sources (98 own), 65 numbered figures, first load 1.59 MB, 4.41 MB after scrolling.
 
 The bar: Kutch Ajrakh is the floor. The page must beat Sanganeri Hand Block Printing, the best page live, and Blue Pottery of Jaipur.
 
