@@ -1160,6 +1160,34 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-04",
       "changes": "resized"
+    },
+    "butterworth-udayagiri-39-big-mosque-inscription": {
+      "files": [
+        "butterworth-udayagiri-39-big-mosque-inscription-500.jpg",
+        "butterworth-udayagiri-39-big-mosque-inscription-960.jpg"
+      ],
+      "shows": "Plate Udayagiri No. 39, facing p. 1385 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part III (1905): an impression of the Persian inscription from the big mosque on Udayagiri Hill, turned to read its plate label",
+      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/india.history.resource.93083/page/n397",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped and turned a quarter turn"
+    },
+    "butterworth-atmakur-9-annamasamudrampeta-inscription": {
+      "files": [
+        "butterworth-atmakur-9-annamasamudrampeta-inscription-500.jpg",
+        "butterworth-atmakur-9-annamasamudrampeta-inscription-960.jpg"
+      ],
+      "shows": "Plate Atmakur No. 9, facing p. 211 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part I (1905): an impression of the Persian inscription from the mosque at Annamasamudrampeta",
+      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/india.history.resource.93080/page/n275",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
     }
   }
 }
