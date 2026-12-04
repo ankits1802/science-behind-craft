@@ -48,7 +48,7 @@
 #fig-mak-bands .bd-face { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; }
 #fig-mak-bands .bd-strat { stroke: none; }
 #fig-mak-bands .bd-strata { fill: none; stroke: var(--ink-3); stroke-width: 0.8; stroke-dasharray: 3 2; }
-#fig-mak-bands .bd-band { fill: var(--dye-agra-makrana); stroke: var(--ink-1); stroke-width: 1; stroke-linejoin: round; }
+#fig-mak-bands .bd-band { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 1; stroke-linejoin: round; }
 #fig-mak-bands .bd-bed-o { fill: none; stroke: var(--ink-1); stroke-width: 12; stroke-linejoin: round; }
 #fig-mak-bands .bd-bed { fill: none; stroke: var(--dye-agra-makrana); stroke-width: 10; stroke-linejoin: round; }
 #fig-mak-bands .bd-ghost { fill: none; stroke: var(--ink-2); stroke-width: 1.4; stroke-dasharray: 4 3; }
@@ -74,7 +74,7 @@
 #fig-mak-pit .pt-ground { fill: none; stroke: var(--ink-1); stroke-width: 1.8; }
 #fig-mak-pit .pt-lbox { fill: var(--raised); stroke: var(--rule-strong); stroke-width: 0.8; }
 #fig-mak-pit .pt-crane { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-linejoin: round; }
-#fig-mak-pit .pt-block { fill: var(--dye-agra-makrana); stroke: var(--ink-1); stroke-width: 1; }
+#fig-mak-pit .pt-block { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 1; }
 #fig-mak-pit .pt-bucket { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.2; }
 #fig-mak-pit [data-on] .pt-p { opacity: 0.35; }
 #fig-mak-pit [data-on="1908"] .pt-p[data-p="1908"], #fig-mak-pit [data-on="1998"] .pt-p[data-p="1998"], #fig-mak-pit [data-on="2014"] .pt-p[data-p="2014"] { opacity: 1; }
@@ -84,12 +84,13 @@
 #fig-mak-pit .mk-ledger .n { font: 400 var(--text-stat)/1 var(--font-headline); color: var(--ink-1); font-variant-numeric: lining-nums; }
 #fig-mak-pit .mk-ledger .w { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
 @media (min-width: 640px) { #fig-mak-pit .mk-ledger li { grid-template-columns: 5.5rem 6.5rem minmax(0, 1fr); column-gap: var(--space-4); align-items: baseline; } }
-#fig-mak-reserve .rs-slab { fill: var(--dye-agra-makrana); stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-mak-reserve .rs-cut { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
+@media (min-width: 1024px) { #fig-mak-pit .mk-ledger li { grid-template-columns: 6.5rem minmax(0, 1fr); align-items: start; row-gap: 2px; } #fig-mak-pit .mk-ledger .yr { grid-column: 1; grid-row: 1; } #fig-mak-pit .mk-ledger .n { grid-column: 1; grid-row: 2; } #fig-mak-pit .mk-ledger .w { grid-column: 2; grid-row: 1 / span 2; } #fig-mak-pit .draw .fig-legend { margin-top: var(--space-4); } }
+#fig-mak-reserve .rs-slab { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 1.2; }
+#fig-mak-reserve .rs-cut { fill: none; stroke: var(--dye-agra-soot); stroke-width: 1.4; }
 #fig-mak-reserve .rs-cut.rs-small { stroke-width: 0.6; display: none; }
 #fig-mak-reserve .rs-over { fill: none; stroke: var(--ink-1); stroke-width: 1.2; stroke-dasharray: 4 3; }
 #fig-mak-reserve .rs-more { fill: none; stroke: var(--ink-1); stroke-width: 1.2; }
-#fig-mak-reserve .rs-out { fill: var(--dye-agra-makrana); stroke: var(--ink-1); stroke-width: 1.2; }
+#fig-mak-reserve .rs-out { fill: var(--dye-agra-makrana); stroke: var(--dye-agra-soot); stroke-width: 1.2; }
 #fig-mak-reserve .rs-raj { fill: var(--chart-series); }
 #fig-mak-reserve .rs-axis { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
 #fig-mak-reserve .rs-infw { color: var(--turmeric-text); text-decoration: underline dotted var(--turmeric-text); text-underline-offset: 3px; }
@@ -238,7 +239,7 @@
 <p class="chart-dek"><span class="s" data-src="03dd367d">Erskine’s account of 1908, as Kaur quotes it, gives the quarries as 30 to 75 feet deep, with a yearly out-turn of about 900 or 1000 tons.</span></p>
 </figcaption>
 <div class="fig-body"><div class="row2" data-stage><div class="draw"><svg viewBox="0 0 328 324" data-fit role="img" aria-labelledby="fig-mak-pit-st fig-mak-pit-sd"><title id="fig-mak-pit-st">Two quarry pits in section on one depth scale, 1908 and 2014</title><desc id="fig-mak-pit-sd">A section through the ground with a depth scale in metres on the left and in feet on the right. On the left, the quarries of 1908: a pit whose floor lies between 30 feet, dashed, and 75 feet, solid. On the right, the quarries of 2014: a pit with steep walls whose floor lies between 20 metres, dashed, and 75 metres, solid. A crane stands over the 2014 pit with a block on its hook, as the GI journal of 2014 says the blocks are lifted out; between the pits a rope and bucket, the method the Geological Survey of India found in 1997-98. The pits are to scale in depth; the crane and the rope and bucket are not.</desc><rect class="pt-sky" x="0" y="0" width="328" height="46"/><rect class="pt-rock" x="30" y="46" width="262" height="272"/><path class="pt-grid" d="M30 80H292"/><path class="pt-grid" d="M30 114H292"/><path class="pt-grid" d="M30 148H292"/><path class="pt-grid" d="M30 182H292"/><path class="pt-grid" d="M30 216H292"/><path class="pt-grid" d="M30 250H292"/><path class="pt-grid" d="M30 284H292"/><path class="pt-grid" d="M30 318H292"/><path class="pt-axis" d="M30 46V318"/><path class="pt-axis" d="M25 46H30"/><text class="ax" x="23" y="50" text-anchor="end">0</text><path class="pt-axis" d="M25 114H30"/><text class="ax" x="23" y="118" text-anchor="end">20</text><path class="pt-axis" d="M25 182H30"/><text class="ax" x="23" y="186" text-anchor="end">40</text><path class="pt-axis" d="M25 250H30"/><text class="ax" x="23" y="254" text-anchor="end">60</text><path class="pt-axis" d="M25 301H30"/><text class="ax" x="23" y="305" text-anchor="end">75</text><text class="ax" x="4" y="38">metres</text><path class="pt-axis" d="M292 46V318"/><path class="pt-axis" d="M292 46H297"/><text class="ax" x="299" y="50">0</text><path class="pt-axis" d="M292 97.8H297"/><text class="ax" x="299" y="101.8">50</text><path class="pt-axis" d="M292 149.6H297"/><text class="ax" x="299" y="153.6">100</text><path class="pt-axis" d="M292 201.4H297"/><text class="ax" x="299" y="205.4">150</text><path class="pt-axis" d="M292 253.3H297"/><text class="ax" x="299" y="257.3">200</text><path class="pt-axis" d="M292 305.1H297"/><text class="ax" x="299" y="309.1">250</text><text class="ax" x="324" y="38" text-anchor="end">feet</text><g class="pt-p" data-p="1908"><path class="pt-pit" d="M44 46L50 123.7H114L108 46Z"/><path class="pt-floor" d="M45 77.1H111"/><path class="pt-deep" d="M50 123.7H114"/><rect class="pt-lbox" x="36" y="131.7" width="88" height="34" rx="2"/><text class="lab strong" x="80" y="145.7" text-anchor="middle">1908</text><text class="lab" x="80" y="160.7" text-anchor="middle">30 to 75 feet</text></g><g class="pt-p" data-p="2014"><path class="pt-pit" d="M142 46L164 301H270L248 46Z"/><path class="pt-floor" d="M148 114H254"/><path class="pt-deep" d="M164 301H270"/><rect class="pt-lbox" x="152" y="164" width="104" height="34" rx="2"/><text class="lab strong" x="204" y="178" text-anchor="middle">2014</text><text class="lab" x="204" y="193" text-anchor="middle">20 to 75 metres</text></g><g class="pt-p" data-p="2014"><path class="pt-crane" d="M262 46V8M262 8L178 20M262 14L178 20M196 18V76"/><rect class="pt-block" x="188" y="76" width="16" height="11"/><text class="lab" x="270" y="20">crane</text></g><g class="pt-p" data-p="1998"><path class="pt-crane" d="M124 46L134 14L144 46M134 14V68"/><path class="pt-bucket" d="M129 68H139L137 78H131Z"/><text class="lab" x="110" y="12" text-anchor="end">rope and bucket</text></g><path class="pt-ground" d="M0 46H328"/></svg>
-<div class="fig-key" role="toolbar" aria-label="Light one year" hidden><button type="button" aria-pressed="false" data-p="1908">1908</button><button type="button" aria-pressed="false" data-p="1998">1997-98</button><button type="button" aria-pressed="false" data-p="2014">2014</button></div></div>
+<div class="fig-key" role="toolbar" aria-label="Light one year" hidden><button type="button" aria-pressed="false" data-p="1908">1908</button><button type="button" aria-pressed="false" data-p="1998">1997-98</button><button type="button" aria-pressed="false" data-p="2014">2014</button></div><ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="pt-floor" d="M1 6H21"/></svg>The shallowest depth the source gives</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="pt-deep" d="M1 6H21"/></svg>The deepest</li></ul></div>
 <div class="side"><div><h4>Counted six times, each a different thing</h4>
 <ol class="mk-ledger">
 <li data-p="1908"><span class="yr">1908</span><span class="n">26</span><span class="w"><span class="s" data-src="e016525b">Erskine counted twenty-six quarries being worked, giving employment to about 100 labourers daily, mostly of the Silawat caste.</span></span></li>
@@ -248,7 +249,6 @@
 <li><span class="yr">2026</span><span class="n">800</span><span class="w"><span class="s" data-src="d558b3de">Kaur counts around 800 quarries, from small manual operations to larger semi-mechanical ones, employing mainly unskilled to semi-skilled workers.</span></span></li>
 </ol></div></div>
 </div>
-<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="pt-floor" d="M1 6H21"/></svg>The shallowest depth the source gives</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="pt-deep" d="M1 6H21"/></svg>The deepest</li></ul>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
