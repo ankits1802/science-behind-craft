@@ -1160,6 +1160,34 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-04",
       "changes": "resized"
+    },
+    "kin-channapatna-turner-at-lathe": {
+      "files": [
+        "kin-channapatna-turner-at-lathe-500.jpg",
+        "kin-channapatna-turner-at-lathe-960.jpg"
+      ],
+      "shows": "Channapatna artist making a toy: a turner holds a tool to wood turning on a lathe, with lacquered beads and wood shavings on the bench, Channapatna, Karnataka, 26 October 2017",
+      "author": "KartikMistry",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "kin-woodblock-carver-jaipur": {
+      "files": [
+        "kin-woodblock-carver-jaipur-500.jpg",
+        "kin-woodblock-carver-jaipur-960.jpg"
+      ],
+      "shows": "A master carver shows the wooden block he is carving for hand block printing, its flowers half cut, a seated carver and finished blocks behind, at the Anokhi Museum in Jaipur, Rajasthan, December 2019",
+      "author": "Journyes",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": null
     }
   }
 }
