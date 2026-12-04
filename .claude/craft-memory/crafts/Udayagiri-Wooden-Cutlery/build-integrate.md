@@ -1,6 +1,6 @@
 # Build lane "integrate": seventeen chapters made one page
 
-Branch `craft-lane/uday-integrate`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at 48646d32, merged with the craft branch at f171f0bc (`uncited-facts.json`) and again at 3f194450 (the three wave-3 logs). Built 2026-12-05, 02:15 to about 02:55 local. The stitch passes with `--fetch --strict` and the five kin crafts as `state.md` gives them: **741 cited sentences** (543 before), 118 sources, 71 numbered figures, 128 figure elements, 24 scripts. `citations.json` holds 632 published Udayagiri facts; every one is cited or drawn except the six listed under "Left uncited".
+Branch `craft-lane/uday-integrate`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at 48646d32, merged with the craft branch at f171f0bc (`uncited-facts.json`) and again at 3f194450 (the three wave-3 logs). Built 2026-12-05, 02:15 to 02:47 local. The stitch passes with `--fetch --strict` and the five kin crafts as `state.md` gives them: **741 cited sentences** (543 before), 118 sources, 71 numbered figures, 128 figure elements, 24 scripts. `citations.json` holds 632 published Udayagiri facts; every one is cited or drawn except the six listed under "Left uncited".
 
 Method: the screenshots of render 266e9fd5 (1440 light, 360 dark) were read chapter by chapter; repeats were found by fact id across the stitched chapters (sentences and `data-facts`), then settled by keeping each fact where its figure tells it best. Every new sentence was written from the fact's whole text and quotes in `citations.json`, the same public record `get_facts` serves.
 
@@ -80,4 +80,4 @@ Left as they are, and why: the masthead restates the craft as an abstract; chapt
 
 ## Tokens and minutes
 
-About 40 minutes (02:15 to about 02:55 local). About 450k tokens of context read, of which roughly 150k were screenshots, and about 70k output tokens (estimate). No KalaVigyan calls and no proposals; fact texts were read from `citations.json`. Two Commons and three Openverse searches.
+About 32 minutes (02:15 to 02:47 local). About 450k tokens of context read, of which roughly 150k were screenshots, and about 70k output tokens (estimate). No KalaVigyan calls and no proposals; fact texts were read from `citations.json`. Two Commons and three Openverse searches.
