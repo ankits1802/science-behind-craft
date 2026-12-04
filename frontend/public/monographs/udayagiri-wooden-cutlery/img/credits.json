@@ -1,20 +1,6 @@
 {
   "schemaVersion": 1,
   "pictures": {
-    "butterworth-atmakur-9-annamasamudrampeta-inscription": {
-      "files": [
-        "butterworth-atmakur-9-annamasamudrampeta-inscription-500.jpg",
-        "butterworth-atmakur-9-annamasamudrampeta-inscription-960.jpg"
-      ],
-      "shows": "Plate Atmakur No. 9, facing p. 211 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part I (1905): an impression of the Persian inscription from the mosque at Annamasamudrampeta",
-      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
-      "licence": "Public domain",
-      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
-      "source": "https://archive.org/details/india.history.resource.93080/page/n275",
-      "via": "Internet Archive",
-      "retrieved": "2026-12-05",
-      "changes": "cropped"
-    },
     "butterworth-udayagiri-39-big-mosque-inscription": {
       "files": [
         "butterworth-udayagiri-39-big-mosque-inscription-500.jpg",
@@ -863,20 +849,6 @@
       "retrieved": "2026-12-04",
       "changes": null
     },
-    "udayagiri-fort-carved-pillar-figure": {
-      "files": [
-        "udayagiri-fort-carved-pillar-figure-500.jpg",
-        "udayagiri-fort-carved-pillar-figure-960.jpg"
-      ],
-      "shows": "A female figure reaching up to a branch, carved in relief on a stone pillar at the Udayagiri fort site, 23 July 2025",
-      "author": "Shagil Muzhappilangad",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_51_53_621000.jpeg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-04",
-      "changes": null
-    },
     "udayagiri-fort-dressed-stone-wall": {
       "files": [
         "udayagiri-fort-dressed-stone-wall-500.jpg",
@@ -1069,20 +1041,6 @@
       "licence": "CC BY-SA 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
       "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_44_49_914000.jpeg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-04",
-      "changes": null
-    },
-    "udayagiri-paruveta-mandapam": {
-      "files": [
-        "udayagiri-paruveta-mandapam-500.jpg",
-        "udayagiri-paruveta-mandapam-960.jpg"
-      ],
-      "shows": "The pillared hall of the Paruveta Mandapam, Udayagiri, Nellore district, April 2012",
-      "author": "YVSREDDY",
-      "licence": "CC BY-SA 3.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Paruveta_Mandapam%2C_Udayagiri_(3).jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
       "changes": null
