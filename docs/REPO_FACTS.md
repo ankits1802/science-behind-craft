@@ -120,7 +120,7 @@ Tables: `AccessRoster`, `AdminDistrict`, `AdminState`, `AlertDigestSend`, `Allow
 
 | Python suite | Files | Tests |
 | --- | ---: | ---: |
-| Backend, without a database | 917 | 6884 |
+| Backend, without a database | 919 | 6898 |
 | Backend, on Postgres | 255 | 1203 |
 | Tools | 37 | 309 |
 | Craft data ETL | 7 | 51 |
@@ -137,7 +137,7 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | What | Count |
 | --- | ---: |
-| Decision records (`docs/decisions/`) | 266 |
+| Decision records (`docs/decisions/`) | 267 |
 | Contracts (`docs/contracts/`) | 40 |
 | Workflows (`.github/workflows/`) | 32 |
 | Curated craft dossiers | 32 |
@@ -147,8 +147,8 @@ A Python test is a `test_` function in a `test_` file; a frontend test is a `tes
 
 | Area | Files | Lines |
 | --- | ---: | ---: |
-| `backend/app` | 1697 | 240,770 |
-| `backend/tests` | 1360 | 180,860 |
+| `backend/app` | 1698 | 240,892 |
+| `backend/tests` | 1363 | 181,075 |
 | `backend/migrations` | 105 | 12,644 |
 | `frontend/app` | 120 | 10,472 |
 | `frontend/components` | 731 | 49,423 |

@@ -7,7 +7,9 @@ from PIL import Image
 
 from app.core.errors import InvalidInput
 from app.providers.vision_calls import VisionImage
-from app.services.supplied_sources_pdf import SCAN_SIDE_MAX, file_text
+from app.services.supplied_sources_pdf import ILLEGIBLE, SCAN_SIDE_MAX, file_text
+
+from ..legibility_samples import GARBLED_CALCITE
 
 SENTENCE = "Alum is printed before the madder bath so the red fixes only there."
 
@@ -22,6 +24,18 @@ def pdf_of(text: str) -> bytes:
 
 async def test_a_pdf_gives_its_text_layer() -> None:
     assert SENTENCE in " ".join((await file_text(pdf_of(SENTENCE), "pdf")).split())
+
+
+async def test_a_pdf_whose_text_layer_reads_as_noise_is_refused_even_with_a_scan_reader() -> None:
+    garbled = pdf_of(chr(10).join(line for line in GARBLED_CALCITE.splitlines() if line.isascii()))
+
+    async def scans(pictures: Sequence[VisionImage]) -> list[str]:
+        raise AssertionError("a text layer is never sent to the scan reader")
+
+    for reader in (None, scans):
+        with pytest.raises(InvalidInput) as refused:
+            await file_text(garbled, "pdf", scans=reader)
+        assert str(refused.value) == ILLEGIBLE
 
 
 async def test_a_file_that_is_not_a_pdf_is_refused() -> None:
