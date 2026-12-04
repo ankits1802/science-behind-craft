@@ -3,7 +3,7 @@ BP.figure('fig-what-if', function (fig, kit) {
   var top = fig.querySelector('[data-top]');
   var keys = Array.prototype.slice.call(fig.querySelectorAll('[data-switches] button'));
   var reset = fig.querySelector('[data-reset]');
-  var rows = Array.prototype.slice.call(fig.querySelectorAll('.outcomes li'));
+  var rows = Array.prototype.slice.call(fig.querySelectorAll('.outcomes > li[data-k]'));
   var SAID = {
     "steel": "Shaped with steel: the cornelian petal stays an uncut blank over its empty groove.",
     "gap": "A gap in the fit: a dark line shows round every piece.",
