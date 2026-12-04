@@ -121,4 +121,4 @@ The brief makes chapter 14 their home, so those lanes' copies should go when the
 
 ## Tokens and minutes
 
-About 75 minutes (03:48 to about 05:05 local, 5 December 2026). About 420k tokens of context read, of which about 60k were screenshots and rasters, and about 70k output tokens (estimate). No KalaVigyan calls and no proposals: every fact was read whole, with its quotes, from `citations.json`, the same public record `get_facts` serves. Opus, one lane, no subagents.
+About 30 minutes (03:48 to 04:18 local, 5 December 2026). About 330k tokens of context read, of which about 50k were screenshots and rasters, and about 60k output tokens (estimate). No KalaVigyan calls and no proposals: every fact was read whole, with its quotes, from `citations.json`, the same public record `get_facts` serves. Opus, one lane, no subagents.
