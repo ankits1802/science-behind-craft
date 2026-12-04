@@ -11,3 +11,14 @@ Blocker (resolved 2026-12-04 about 17:10 UTC, when the owner paid Gemini; the pr
 | Date | Machine or account | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|---|
 | 2026-12-04 | storyboard lane (Opus, the lead's session) | storyboard | about 200k context, 55k output (estimate) | 32 | `storyboard.md` (17 chapters, 84 figures, 73 bespoke), `research-gaps.md` (G01 to G88, S1 to S6, D1 to D6), the Targets table; 60 facts proposed `uday-sb-001` to `-060` (first read: 18 of the last 20 published, `-041` re-sent as `-041b`, `-048` dropped) |
+
+## 2026-12-04, about 19:15 UTC: research wave 1 done, wave 2 running
+
+- **Wave 1.** Four lanes sent about 435 proposals: storyboard 61, making 100, wood 100, place 90, people 85, and 51 new sources. At 18:55 UTC, 152 were published, 208 queued and 41 refused: 31 NOVELTY, mostly already held, with six place facts "too general"; 4 DUPLICATE; and 6 QUOTES.
+- **QUOTES resends.**
+  - The place lane resends `uday-place-026`, `-027` and `-028` in wave 2.
+  - The settle pass resends `uday-sb-002`, `-003` and `-004`, whose numbers or quotes are under 20 characters.
+- **Supplied sources.** The Centre's nine documents are listed in `supplied-sources.md`. The 21 workshop photographs are in img/.
+- **Frame.** It holds slots 01 to 16, and 17-differ inside Sources.
+- **Wave 2.** Four lanes, at most 300 proposals, keys continuing.
+- **Next.** The settle pass, once the queue drains; then the build lanes.
