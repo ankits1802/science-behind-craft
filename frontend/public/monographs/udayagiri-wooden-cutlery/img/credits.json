@@ -1,6 +1,34 @@
 {
   "schemaVersion": 1,
   "pictures": {
+    "butterworth-atmakur-9-annamasamudrampeta-inscription": {
+      "files": [
+        "butterworth-atmakur-9-annamasamudrampeta-inscription-500.jpg",
+        "butterworth-atmakur-9-annamasamudrampeta-inscription-960.jpg"
+      ],
+      "shows": "Plate Atmakur No. 9, facing p. 211 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part I (1905): an impression of the Persian inscription from the mosque at Annamasamudrampeta",
+      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/india.history.resource.93080/page/n275",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "butterworth-udayagiri-39-big-mosque-inscription": {
+      "files": [
+        "butterworth-udayagiri-39-big-mosque-inscription-500.jpg",
+        "butterworth-udayagiri-39-big-mosque-inscription-960.jpg"
+      ],
+      "shows": "Plate Udayagiri No. 39, facing p. 1385 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part III (1905): an impression of the Persian inscription from the big mosque on Udayagiri Hill, turned to read its plate label",
+      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/india.history.resource.93083/page/n397",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped and turned a quarter turn"
+    },
     "end-grain-growth-rings": {
       "files": [
         "end-grain-growth-rings-500.jpg",
@@ -321,6 +349,34 @@
       "source": "https://commons.wikimedia.org/wiki/File:Culleraire.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "kin-channapatna-turner-at-lathe": {
+      "files": [
+        "kin-channapatna-turner-at-lathe-500.jpg",
+        "kin-channapatna-turner-at-lathe-960.jpg"
+      ],
+      "shows": "Channapatna artist making a toy: a turner holds a tool to wood turning on a lathe, with lacquered beads and wood shavings on the bench, Channapatna, Karnataka, 26 October 2017",
+      "author": "KartikMistry",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "kin-woodblock-carver-jaipur": {
+      "files": [
+        "kin-woodblock-carver-jaipur-500.jpg",
+        "kin-woodblock-carver-jaipur-960.jpg"
+      ],
+      "shows": "A master carver shows the wooden block he is carving for hand block printing, its flowers half cut, a seated carver and finished blocks behind, at the Anokhi Museum in Jaipur, Rajasthan, December 2019",
+      "author": "Journyes",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
       "changes": null
     },
     "map-nellore-district-1873": {
@@ -839,6 +895,20 @@
       "retrieved": "2026-12-04",
       "changes": null
     },
+    "va-madras-boxwood-salad-fork": {
+      "files": [
+        "va-madras-boxwood-salad-fork-500.jpg",
+        "va-madras-boxwood-salad-fork-768.jpg"
+      ],
+      "shows": "Salad fork and spoon of boxwood, Madras, 19th century, hinged like scissors with ring handles, labelled 01110 and inked 4307 (V&A 01110(IS)); for comparison, not Udayagiri work",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O472721/",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
     "va-persia-large-perforated-spoon": {
       "files": [
         "va-persia-large-perforated-spoon-500.jpg",
@@ -1173,34 +1243,6 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-04",
       "changes": "resized"
-    },
-    "kin-channapatna-turner-at-lathe": {
-      "files": [
-        "kin-channapatna-turner-at-lathe-500.jpg",
-        "kin-channapatna-turner-at-lathe-960.jpg"
-      ],
-      "shows": "Channapatna artist making a toy: a turner holds a tool to wood turning on a lathe, with lacquered beads and wood shavings on the bench, Channapatna, Karnataka, 26 October 2017",
-      "author": "KartikMistry",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-05",
-      "changes": null
-    },
-    "kin-woodblock-carver-jaipur": {
-      "files": [
-        "kin-woodblock-carver-jaipur-500.jpg",
-        "kin-woodblock-carver-jaipur-960.jpg"
-      ],
-      "shows": "A master carver shows the wooden block he is carving for hand block printing, its flowers half cut, a seated carver and finished blocks behind, at the Anokhi Museum in Jaipur, Rajasthan, December 2019",
-      "author": "Journyes",
-      "licence": "CC BY-SA 4.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
-      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-05",
-      "changes": null
     }
   }
 }
