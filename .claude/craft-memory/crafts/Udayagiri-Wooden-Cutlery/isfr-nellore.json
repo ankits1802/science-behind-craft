@@ -1,0 +1,73 @@
+{
+ "dataset": "Forest cover of Sri Potti Sriramulu Nellore district in three India State of Forest Reports (Forest Survey of India)",
+ "read_on": "2026-12-04",
+ "units": "km2; pct_of_area is per cent of the district's area as each report gives it",
+ "boundary_warning": "ISFR 2019 and 2021 use the district before 4 April 2022 (geographical area 13,076 km2). ISFR 2023 uses the district as restructured from 4 April 2022 by G.O.Ms.No.190 (calculated area by Survey of India 10,299.69 km2): its schedule lists 38 mandals in the Kandukuru, Kavali, Atmakur and Nellore divisions, the Kandukuru division's 7 mandals from Prakasam district, and no Gudur division (uday-place-108, -109). The 2023 values are not comparable with 2019 and 2021 as a time series; 2023's own change column is against a 2021 raster-based re-assessment, not against 2021's printed table.",
+ "reports": [
+  {
+   "report": "ISFR 2019",
+   "table": "Vol. II, Andhra Pradesh, Table 11.1.4 District-wise Forest Cover in Andhra Pradesh",
+   "url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-andhra-pradesh.pdf",
+   "method": "read by script from the PDF's text layer, page index 3",
+   "line_as_read": "Sri Potti Sriramulu Nellore 13,076 27.00 628.59 686.07 1,341.66 10.26 10.66 689.47",
+   "change_against": "ISFR 2017",
+   "area_km2": 13076.0,
+   "very_dense_km2": 27.0,
+   "mod_dense_km2": 628.59,
+   "open_km2": 686.07,
+   "total_km2": 1341.66,
+   "pct_of_area": 10.26,
+   "change_km2": 10.66,
+   "scrub_km2": 689.47,
+   "facts": [
+    "uday-place-034",
+    "uday-place-035"
+   ],
+   "check_classes_sum_to_total": true
+  },
+  {
+   "report": "ISFR 2021",
+   "table": "Vol. II, 13.1 Andhra Pradesh, Table 13.1.3 District- wise Forest Cover in Andhra Pradesh (in sq km), p. 258",
+   "url": "https://fsi.nic.in/isfr-2021/chapter-13.pdf",
+   "method": "the PDF (279 MB) is scanned with no text layer; the row was transcribed by eye from a 170 dpi render of page index 5 and checked: VDF + MDF + OF = total (27.00 + 629.90 + 812.03 = 1,468.93) and 2019 total + change = 2021 total (1,341.66 + 127.27 = 1,468.93)",
+   "change_against": "ISFR 2019 assessment",
+   "area_km2": 13076,
+   "very_dense_km2": 27.0,
+   "mod_dense_km2": 629.9,
+   "open_km2": 812.03,
+   "total_km2": 1468.93,
+   "pct_of_area": 11.23,
+   "change_km2": 127.27,
+   "scrub_km2": 787.18,
+   "facts": [
+    "uday-place-124",
+    "uday-place-125"
+   ],
+   "supplied_source": "see research-place.md",
+   "check_classes_sum_to_total": true
+  },
+  {
+   "report": "ISFR 2023",
+   "table": "Vol. 2, Andhra Pradesh, Table 10.1.3 District- wise Forest Cover in Andhra Pradesh, p. 3",
+   "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+   "method": "read by script from the PDF's text layer by word position, page index 38",
+   "line_as_read": "Sri Potti Sriramulu",
+   "change_against": "2021 raster-based assessment (area figure calculated without normalization factor)",
+   "area_km2": 10299.69,
+   "very_dense_km2": 22.19,
+   "mod_dense_km2": 474.56,
+   "open_km2": 663.76,
+   "total_km2": 1160.51,
+   "pct_of_area": 11.27,
+   "change_km2": 17.77,
+   "scrub_km2": 671.83,
+   "facts": [
+    "uday-place-112",
+    "uday-place-113"
+   ],
+   "supplied_source": "d4478f17-d34d-491e-8b94-97bd85399a04",
+   "check_classes_sum_to_total": true
+  }
+ ],
+ "licence": "Government of India publications; no licence stated. Cite: Forest Survey of India, India State of Forest Report 2019, 2021, 2023, Dehradun."
+}
