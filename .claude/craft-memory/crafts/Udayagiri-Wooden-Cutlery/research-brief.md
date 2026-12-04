@@ -40,6 +40,19 @@ The storyboard lane sets each research lane's gaps and targets in `research-gaps
 
 | Lane | Gaps in `research-gaps.md` | New accepted facts | New distinct sources |
 |---|---|---|---|
+| **wood science** (the trees' identities, density, anatomy, hardness, water, shrinkage, equilibrium moisture, anisotropy, splitting, surfaces, finishes, food safety) | G01 to G04, G09 to G31, G33, G35, G35b, G36 to G38 | 200 | 38, of them 25 or more A |
+| **place and forest** (the district and its 2022 boundary, the rock, climate facts and humidity, the Velikonda hills and the sanctuary, forest types and cover, the wood bank, timber law, the fort and its gazetteers) | G39 to G54; datasets D1 to D6 | 140 | 26, of them 10 or more A |
+| **people, market and the GI** (the inscriptions and the dargah, the lineage, authorised users, the GI file and its examination, museum spoons, channels, exports and earnings, the producers list, wood dust and hands, dating the craft, kin woods, ODOP, APHDC, the cluster, the plastic ban, SHGs, the census) | G55 to G61, G65 to G79 | 170 | 28, of them 8 or more A |
+| **making and design** (the GI journal's own text first, about 45 facts; blocks and prices; press facts re-sourced; the NIFT study; how a blank is laid in the grain; drill and file marks; the patterns and their meanings; sizes and prices of the pieces; design-school documentation; words and scripts; the GI plates' licences; the field kit and picture licences) | G05 to G08, G32, G34, G62 to G64, G80 to G88; repairs R1 to R3 | 130 | 18 |
+| **All** | 88 gaps and 3 repairs; no gap is in two lanes | **640**, to about 700 with the storyboard lane's 60 proposals (Agra: about 690 facts, 640 English sentences) | **110**, to about 123 own works, 40 or more A, at most 15 C (Agra: 98 to 101, 34 A) |
+
+**These targets need more than one wave.** The cap above is 80 proposals per lane. At the acceptance Agra's lanes saw, one wave of four lanes gives about 270 accepted facts and two waves about 540, short of 640. The targets assume two waves per lane plus a third for the wood-science and people lanes, or a cap raised to 100 per wave: **the lead's approval is needed**, as it was for Agra. Without it the page cannot beat Agra on research. The account's source budget (lesson 35: 480 reads an hour) also binds four lanes at once: about 120 reads a lane an hour.
+
+**Where each lane starts.**
+- Wood science: G01 to G04 with a readable copy of Gamble (S4), then G10, G20, G21, G30 and G31, which Fig. 1 and chapter 5 wait on.
+- Place and forest: G49, the district's 2022 boundary. The rename to Sri Potti Sriramulu Nellore was on 4 June 2008, by the district's own site (proposal `uday-sb-047`), not in 2022. Then G45 to G47.
+- People, market and the GI: G60, G61 and G67 from the registry's documents (`research-gaps.md` section 2 gives the download form), then G57 and G75.
+- Making and design: G05, the GI journal's own text (S1), with repair R2 for sentences that restate a proposed fact.
 
 Stop at about 150 turns, or earlier when the lane's gaps are exhausted. Write your file as you go.
 
