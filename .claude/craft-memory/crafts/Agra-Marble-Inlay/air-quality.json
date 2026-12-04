@@ -1,0 +1,99 @@
+{
+ "name": "D3 air over Agra and at the Taj (partial)",
+ "note": "Every value here is the value of a proposed fact (key given); the figure cites the fact, never this file. CPCB's own year-by-year station table, 2002-2024, is now in air-cpcb-agra.json (wave 2).",
+ "units": "micrograms per cubic metre",
+ "series": [
+  {
+   "what": "SPM at the Taj Mahal, monthly means",
+   "period": "1981-1985",
+   "value": "above 200 in every month except the monsoon months",
+   "fact": "agr-place-020",
+   "source": "Supreme Court, M.C. Mehta v. Union of India, 30 Dec 1996, p. 23 (a report quoted in the judgment)",
+   "url": "https://api.sci.gov.in/jonew/judis/14555.pdf"
+  },
+  {
+   "what": "SPM at the Taj Mahal, monthly mean",
+   "period": "1987",
+   "value": 380,
+   "approx": true,
+   "fact": "agr-place-021",
+   "source": "same, pp. 23-24"
+  },
+  {
+   "what": "SPM at the Taj Mahal, monthly mean",
+   "period": "1991",
+   "value": 620,
+   "fact": "agr-place-021",
+   "source": "same, p. 24"
+  },
+  {
+   "what": "SPM at the Taj Mahal, monthly mean",
+   "period": "1993",
+   "value": 425,
+   "approx": true,
+   "fact": "agr-place-021",
+   "source": "same, p. 24"
+  },
+  {
+   "what": "PM10, Agra, annual mean (range 30.2 to 365.9)",
+   "period": "2022",
+   "value": 198.5,
+   "fact": "agr-place-077",
+   "source": "Kushwaha, Saxena and Kumar 2025, Sci. Rep., doi 10.1038/s41598-025-09137-1",
+   "licence": "CC BY-NC-ND 4.0"
+  },
+  {
+   "what": "PM10, Agra, post-monsoon mean (Oct-Nov)",
+   "period": "2022",
+   "value": 253.1,
+   "fact": "agr-place-076",
+   "source": "same"
+  },
+  {
+   "what": "PM10, Agra, winter mean (Dec-Feb)",
+   "period": "2022",
+   "value": 220.4,
+   "fact": "agr-place-076",
+   "source": "same"
+  },
+  {
+   "what": "PM10, Agra, summer mean (Mar-Jun)",
+   "period": "2022",
+   "value": 209.9,
+   "fact": "agr-place-076",
+   "source": "same"
+  },
+  {
+   "what": "PM10, Agra, monsoon mean (Jul-Sep)",
+   "period": "2022",
+   "value": 85.0,
+   "fact": "agr-place-076, agr-place-078",
+   "source": "same"
+  }
+ ],
+ "standards": [
+  {
+   "what": "NAAQS PM10 annual limit, India",
+   "value": 60,
+   "fact": "agr-place-077",
+   "source": "Kushwaha et al. 2025, quoting the NAAQS"
+  }
+ ],
+ "qualitative": [
+  {
+   "what": "annual SO2 and NO2 at the Taj within the prescribed limit",
+   "period": "2015",
+   "fact": "agr-place-050",
+   "source": "Rajya Sabha 262nd report, para 15"
+  }
+ ],
+ "missing": {
+  "NAAQS 2009 notification text": "CPCB's PDF has an expired certificate and no text layer; static.pib.gov.in/WriteReadData/userfiles/NAAQS.pdf not tried."
+ },
+ "read": "2026-12-04",
+ "cpcb_table": {
+  "file": "air-cpcb-agra.json",
+  "facts": "agr-place2-001 to agr-place2-009",
+  "read": "2026-12-04"
+ }
+}
