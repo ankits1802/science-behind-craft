@@ -1,6 +1,6 @@
 # Fix lane "front2": review round 2, D1 to D10
 
-Branch `craft-lane/agr-fix2-front`, from `deploy/craft/Agra-Marble-Inlay` at f32beffb, with 53f78924 (the mid2 and making fixes) merged in. Files: `chapters/01-answer.html`, `02-work.html`, `03-stones.html`, `04-marble.html`; fifteen new crops in `img/` and their entries in `img/credits.json`. No figure script changed (`node --check` passes on the six these chapters load). No fact proposed: the embedding service is down, so every fix rests on published facts. The stitch passes with the seven kin crafts (771 cited sentences, 116 sources, 65 numbered figures). No browser: every changed drawing was rasterised with `sharp` from its SVG at 328 to 960 units wide, light and dark, with the page's tokens substituted, and looked at.
+Branch `craft-lane/agr-fix2-front`, from `deploy/craft/Agra-Marble-Inlay` at f32beffb, with 0609d30a (the mid2, making and tail fixes) merged in. Files: `chapters/01-answer.html`, `02-work.html`, `03-stones.html`, `04-marble.html`; fifteen new crops in `img/` and their entries in `img/credits.json`. No figure script changed (`node --check` passes on the six these chapters load). No fact proposed: the embedding service is down, so every fix rests on published facts. The stitch passes with the seven kin crafts (771 cited sentences, 116 sources, 65 numbered figures). No browser: every changed drawing was rasterised with `sharp` from its SVG at 328 to 960 units wide, light and dark, with the page's tokens substituted, and looked at.
 
 ## Defects, by number
 
@@ -56,4 +56,4 @@ No sentence was added or dropped. Two moved: 19b09fde and 578d5bb8 (Fig. 11, und
 
 ## Tokens and minutes
 
-About 35 minutes (06:07 to 06:42 local, 2026-12-04). Tokens not metered by this agent: roughly 0.25 million of context, most of it the skills, the four chapters and the rendered checks.
+About 37 minutes (06:07 to 06:44 local, 2026-12-04). Tokens not metered by this agent: roughly 0.25 million of context, most of it the skills, the four chapters and the rendered checks.
