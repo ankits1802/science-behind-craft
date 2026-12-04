@@ -1,6 +1,6 @@
 # Fix lane "front", review round 1: masthead, chapter 1 (answer), chapter 2 (work)
 
-Branch `craft-lane/uday-fix-front`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at 1f5a6424, merged with the craft branch at 5f08dc8e (the people lane). Built 2026-12-05, 03:47 to about 04:40 local.
+Branch `craft-lane/uday-fix-front`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at 1f5a6424, merged with the craft branch at 5f08dc8e (the people lane). Built 2026-12-05, 03:47 to 04:21 local.
 
 Files: `chapters/masthead-lede.html`, `chapters/01-answer.html`, `chapters/02-work.html`, `figures/fig-grain-turn.js`, new `figures/fig-mast-act.js`, two new pictures in `img/` with their `credits.json` entries. `masthead-picture.html` and `fig-gi-set.js` are unchanged.
 
@@ -89,4 +89,4 @@ Checks: the stitch with `--fetch --strict` and the five kin crafts passes; `node
 
 ## Tokens and minutes
 
-About 53 minutes (03:47 to about 04:40 local). About 330k tokens of context read, of which about 45k were images, and about 60k output tokens (estimate). Two `get_facts` calls (38 facts read whole) and no proposals.
+About 34 minutes (03:47 to 04:21 local). About 330k tokens of context read, of which about 45k were images, and about 60k output tokens (estimate). Two `get_facts` calls (38 facts read whole) and no proposals.
