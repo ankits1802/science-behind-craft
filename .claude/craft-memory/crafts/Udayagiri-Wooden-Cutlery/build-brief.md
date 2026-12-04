@@ -126,3 +126,68 @@ Read `.claude/craft-memory/crafts/Agra-Marble-Inlay/review-round1.md` and `revie
 - Each fix lane works on `craft-lane/uday-fix-<lane>` from `deploy/craft/Udayagiri-Wooden-Cutlery`, touching only its own chapters' files and their figure scripts, plus `img/`.
 - It writes `build-fix-<lane>.md`.
 - The stitch command, with the six kin crafts, is in `state.md`.
+
+## Rules from Udayagiri's review round 1 (2026-12-05)
+
+`review-round1.md` beside this file holds D1 to D79, from render 47427145431 of commit d2ea88ea. Nine of eighteen chapters failed, and the page does not yet beat Agra. Answer every defect in your chapters by number in your notes. The page-wide defects bind every lane in its own chapters:
+
+- **A fact told once (D72).**
+  - **The home.** A fact lives in the one figure that draws it best. Anywhere else, link to that figure with a short phrase; never repeat its sentence. Before you keep a sentence, search the stitched `index.html` for each fact id you cite, and remove your copy if its home is another chapter.
+  - **The GI's clauses** stay in Fig. 2.
+  - **"Drilled, not sawn"** lives in Fig. 6.
+  - **The soak accounts** live in Fig. 15.
+  - **What-if, quiz, story and glossary.** They name the consequence or the word in a phrase, and link the figure. Never a cited sentence copied whole.
+- **The report's proposals (D73).** The Centre's report is a source of findings, not a wall of proposals. In each chapter, cut every run of "the report proposes, suggests or would record" to at most one open-questions card: one heading, three to five short items, each cited. Keep its findings as findings.
+- **No disclaiming photograph (D74).** A picture that is "not one of Udayagiri's woods" is cut, or replaced by one of the woods themselves. InsideWood images are allowed with credit: NC is fine, and the images come through `search_sources` or the site's picture tools.
+- **No stock drawing (D75).** Replace clip-art (a beaker, balances, icon tools, lollipop trees, a mannequin, a glove-hand, flat story panels) with a photograph from `img/`, a drawing traced from one, or the fact in type.
+- **Labels of 12 px or more at 360 (D76, D77, D79).** An SVG figure must not be scaled down to the phone's width.
+  - **How:** lay it out again for 360. Either give it a second, narrow SVG shown under a media query, with labels at a size that renders at 12 px or more, or move its labels into HTML beside the drawing.
+  - **Check:** rasterise each figure at 328 px wide with `sharp`, and look at the PNG with the Read tool before you commit.
+  - **At 1440,** no label is under 12 px.
+- **Headings (D78).**
+  - A chapter title is at most two lines at 1440.
+  - A figure title is one line, two at most.
+  - No pointer sentences ("...: Fig. N") in running text: link inside the sentence that needs it.
+- **Blank columns.** Check the blank stretches the review names by position, and close them.
+
+### New pictures: the Centre's film
+
+`pictures.md` lists 13 stills (`film-*`) from the Centre's 2026 workshop film. They show Udayagiri artisans at work:
+- primary shaping with the baria;
+- the tools laid out;
+- rough carving;
+- cleaning the rough surface;
+- drilling;
+- cutting the nakshi;
+- secondary cleaning;
+- final hand finishing;
+- a sequence from block to blank to drilled spoon to finished spoon;
+- the exhibition.
+
+They answer D30, D31 and D59. Credit them as the film; name no artisan.
+
+**Which lane uses which still:**
+- **The making lane:** most of them.
+- **The front lane:**
+  - `film-sequence-block-to-spoon`, for Fig. 3's drill points;
+  - `film-cutting-nakshi-close`, for Fig. 6.
+- **The people lane:**
+  - `film-primary-shaping-baria` or `film-cleaning-rough-surface`, as chapter 13's opener;
+  - hands in its figures.
+
+### Tool names (D11)
+
+Fig. 5 and Fig. 22 spell each tool the GI Journal's way, with the interviews' spelling in brackets once.
+
+### Strength against grain angle (D3, D4, D37)
+
+**The held facts:**
+- along the grain, 100;
+- 81 and 55 per cent at the two held slopes (`5ee0fe6a`);
+- a tenth across (`0e5ebcf1`).
+
+The gate refused the general formula as too general, so no curve between these points is held.
+
+**What may be drawn:**
+- Draw only the four cited points. A dial steps between them, and says plainly that no value between them is drawn.
+- Draw the bridges' vulnerability from the report's held facts. Bridges between pierced openings are weak because their cross-sections are small, and cuts across the grain make local weak points. Mark the weakest across-grain bridge as where the handle would fail, labelled as the drawing's reading of those facts, not a measured stress.
