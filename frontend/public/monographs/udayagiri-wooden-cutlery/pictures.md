@@ -189,3 +189,27 @@ The only photographs of real Udayagiri cutlery the page holds: pieces made by th
 - `workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k`: Spiral Handle Serving Spoon with Leaf Finial, Udayagiri wooden cutlery made by Smt. Shaik Aliya
 - `workshop-square-rounded-wooden-dish-detail-1_tkcz`: Square Rounded Wooden Dish Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
 - `workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j`: Teardrop Wooden Cutlery Scoop Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+
+## Stills from the Centre's workshop film: Udayagiri artisans at work (13)
+
+The page's only photographs of the making, the tools and the makers' hands. They are stills from the Udayagiri segment (3:00 to 3:40) of the Centre's film of its 2026 workshop, "Demonstration", in the project Drive, copied on the owner's word. Each still's on-screen stage caption is cropped off, and its words are in `shows`. Frames showing a child were left out. Credit them as the Centre's film. Name no artisan, since the film does not.
+
+Use them for:
+- the making chapter (Figs. 21 to 25);
+- the tools (Fig. 22, instead of drawn icons);
+- the people chapter's opener (hands at work);
+- the pattern figure. `film-sequence-block-to-spoon` shows the drill holes made before the lattice is cut.
+
+- `film-cleaning-hands`: Hands cleaning the rough surface of a spoon, close
+- `film-cleaning-rough-surface`: An Udayagiri artisan cleaning the rough surface of a spoon, seated at the work
+- `film-cutting-nakshi`: Cutting the nakshi design: a knife works the pierced handle against a wooden block
+- `film-cutting-nakshi-close`: Cutting the nakshi design, close: the handle held on the block, the knife in the opening
+- `film-drilling`: Drilling for design work
+- `film-exhibition`: Udayagiri pieces laid out by the artisans at the Centre's workshop exhibition
+- `film-final-finishing`: Final hand finishing of a pierced spoon
+- `film-primary-shaping-baria`: An Udayagiri artisan shaping a block with the baria (primary shaping of the wood)
+- `film-primary-shaping-hands`: Hands shaping a block with the baria, close (primary shaping of the wood)
+- `film-rough-carving`: Rough carving: the bowl of a spoon hollowed with a chisel (rough carving and development of form)
+- `film-secondary-cleaning`: Secondary cleaning and surface refinement of a pierced handle
+- `film-sequence-block-to-spoon`: The process in sequence: a block, a sawn blank, a rough-carved spoon and a finished pierced spoon
+- `film-tools`: The Udayagiri carver's tools laid out on a cloth
