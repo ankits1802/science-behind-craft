@@ -25,7 +25,8 @@
 #fig-hardness .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
 #fig-hardness .tline { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
 #fig-hardness .tl.on .tline { stroke: var(--ink-1); stroke-width: 2.2; stroke-dasharray: none; }
-#fig-hardness .groove { fill: none; stroke: var(--ink-1); stroke-width: 1.4; stroke-linejoin: round; }
+#fig-hardness .groove { fill: none; stroke: var(--dye-agra-soot); stroke-width: 1.4; stroke-linejoin: round; }
+#fig-hardness .lead-m { fill: none; stroke: var(--dye-agra-soot); stroke-width: 0.8; }
 #fig-hardness .tool { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.1; stroke-linejoin: round; }
 #fig-hardness .wheel { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.1; }
 #fig-hardness .hub { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1; }
@@ -36,7 +37,10 @@
 #fig-hardness .dot.key { fill: var(--ink-1); stroke: var(--ink-1); }
 #fig-hardness svg[data-fit] .lab.q { font-family: var(--font-reading); font-style: italic; }
 #fig-hardness .hd[data-tool] [data-state="over"], #fig-hardness .hd[data-tool] [data-state="unk"] { opacity: 0.22; }
-#fig-hardness .hd-none { margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-hardness .hd-none { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: var(--space-3); align-items: center; margin-top: var(--space-3); padding-top: var(--space-2); border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-hardness .hd-none svg { display: block; width: 64px; height: 22px; margin: 0; }
+#fig-hardness .hd-none .nc { stroke: var(--ink-2); stroke-width: 1; }
+#answer .c-mop { fill: var(--dye-agra-mother-of-pearl, var(--sunk)); }
 #fig-hardness .hd-ind { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 #fig-hardness .hd-ind > * { min-width: 0; }
 #fig-hardness .hd-ann p { padding-block: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
@@ -82,13 +86,13 @@
 <path class="pc c-turq" data-k="SL" data-lo="5" data-hi="6" d="M135 143.5Q147 153.5 163.6 152L162.7 167Q147 165 125 139L135 143.5Z"/>
 <path class="pc c-turq" data-k="SR" data-lo="5" data-hi="6" d="M197 143.5L207 139Q185 165 169.3 167L168.4 152Q185 153.5 197 143.5Z"/>
 <path class="pc c-black" data-k="ST" data-lo="" data-hi="" d="M163.6 152L168.4 152L169.3 167L170.2 183L161.8 183L162.7 167Z"/>
-<path class="lead" d="M44 21V40"/>
+<path class="lead" d="M44 21V28"/><path class="lead-m" d="M44 28V40"/>
 <text class="lab" x="10" y="16">Makrana marble</text>
-<path class="lead" d="M286 21L224 96"/>
+<path class="lead" d="M286 21L280.2 28"/><path class="lead-m" d="M280.2 28L224 96"/>
 <text class="lab" x="318" y="16" text-anchor="end">cornelian</text>
-<path class="lead" d="M268 202L194 152"/>
+<path class="lead" d="M268 202L247.3 188"/><path class="lead-m" d="M247.3 188L194 152"/>
 <text class="lab" x="318" y="216" text-anchor="end">turquoise</text>
-<path class="lead" d="M66 202L163 176"/>
+<path class="lead" d="M66 202L118.2 188"/><path class="lead-m" d="M118.2 188L163 176"/>
 <text class="lab" x="10" y="216">black marble</text>
 </svg>
 <div class="fig-key hd-keys" role="toolbar" aria-label="Choose a tool" aria-controls="fig-hardness-flower fig-hardness-ladder" hidden><button type="button" aria-pressed="false" data-t="s" data-h="6.5">File<span class="vh">, as hardened steel,</span> <b>6.5</b></button><button type="button" aria-pressed="false" data-t="e" data-h="9">Saan &amp; Kamaani<span class="vh">’s emery, corundum,</span> <b>9</b></button><button type="button" aria-pressed="false" data-t="d" data-h="10">Chheeni<span class="vh">, diamond-tipped,</span> <b>10</b></button></div>
@@ -106,7 +110,7 @@
 <text class="lab" x="318" y="28" text-anchor="end">emery wheel</text>
 <path class="lead" d="M290 33L258 34"/>
 <text class="lab" x="182" y="38" text-anchor="middle">stone</text>
-<path class="lead" d="M182 100V128"/>
+<path class="lead-m" d="M182 100V122"/><path class="lead" d="M182 122V128"/>
 <text class="lab" x="182" y="142" text-anchor="middle">groove in the marble</text>
 </svg>
 </div>
@@ -160,7 +164,7 @@
 <rect class="ch bar c-marble" data-lo="2.5" data-hi="3" x="92" y="272" width="6" height="17" rx="1"/>
 <g class="ch-t" data-lo="2.5" data-hi="3"><text class="lab" x="106" y="284.8">Makrana marble, calcite 2.5–3</text><text class="lab q" x="106" y="301.5">“one of the hardest materials</text><text class="lab q" x="106" y="316.5">to work”, says the GI</text></g>
 </svg>
-<p class="hd-none">No source cited here gives a Mohs hardness for the GI’s mother of pearl or black marble, so neither has a rung.</p>
+<div class="hd-none"><svg viewBox="0 0 64 22" aria-hidden="true" focusable="false"><rect class="nc c-mop" x="1" y="1" width="28" height="20" rx="2" data-lo="" data-hi=""/><rect class="nc c-black" x="35" y="1" width="28" height="20" rx="2" data-lo="" data-hi=""/></svg><p>Mother of pearl and black marble, two of the GI’s materials, stand off the ladder: no source cited here gives either a Mohs hardness, so neither has a rung.</p></div>
 </div>
 <div class="hd-ind">
 <div>
