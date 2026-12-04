@@ -56,4 +56,4 @@ No sentence was added or dropped. Two moved: 19b09fde and 578d5bb8 (Fig. 11, und
 
 ## Tokens and minutes
 
-About 37 minutes (06:07 to 06:44 local, 2026-12-04). Tokens not metered by this agent: roughly 0.25 million of context, most of it the skills, the four chapters and the rendered checks.
+About 34 minutes (06:07 to 06:41 local, 2026-12-04). Tokens not metered by this agent: roughly 0.25 million of context, most of it the skills, the four chapters and the rendered checks.
