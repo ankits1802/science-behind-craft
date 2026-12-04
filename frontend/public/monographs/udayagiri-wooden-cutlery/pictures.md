@@ -163,3 +163,29 @@ Each entry gives the file's name, the true pixel size of each file, what it show
 - V&A spoons O305117, O305115 and O472720: near-duplicates of the Iranian spoons kept.
 - Near-duplicates among YVSREDDY's 40 Udayagiri Fort photographs (2012) and Shagil Muzhappilangad's 2025 series of about 60.
 - *Gardenia resinifera* pictures: the Telugu name a source gives for it is "konda manga", not bikki.
+
+## The Centre's workshop photographs of finished pieces (21)
+
+The only photographs of real Udayagiri cutlery the page holds: pieces made by three Udayagiri artisans for the Centre's First Craft Toolkit Workshop (2026), photographed by the Centre and copied from its project Drive on the owner's word. Credit each maker by name, as the Drive does. Use them across the page: the masthead, Fig. 1's traced pierced handle, the products chapter, the piercing figures and the people chapter's makers.
+
+- `workshop-boat-dish-with-carved-cutout-handles-1hnkv1`: Boat Dish with Carved Cutout Handles, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-boat-shaped-wooden-serving-dish-1l19p3`: Boat Shaped Wooden Serving Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-circular-wooden-serving-platter-1u4166`: Circular Wooden Serving Platter, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-classic-smooth-wooden-teaspoon-1orguo`: Classic Smooth Wooden Teaspoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc`: Curved Wooden Butter Knife with Fluted Handle, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur`: Diamond Cutout Serrated Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-filigree-cutout-handle-wooden-spoon-1dep8t`: Filigree Cutout Handle Wooden Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-fish-shaped-carved-wooden-dish-19uujb`: Fish Shaped Carved Wooden Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-flat-long-handle-wooden-cooking-spoon-1px_es`: Flat Long Handle Wooden Cooking Spoon, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08`: Floral Crown Filigree Cutout Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp`: Floral Crown Filigree Cutout Wooden Serving Fork (Angle), Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-four-petal-flower-wooden-snack-dish-1wftso`: Four Petal Flower Wooden Snack Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9`: Geometric Openwork Lattice Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg`: Handcrafted 4-Piece Wooden Cutlery Set, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk`: Heart Openwork Jali Flat Handle Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa
+- `workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x`: Heart Openwork Jali Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk`: Openwork Lattice Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg`: Paisley Openwork Serrated Handle Wooden Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k`: Spiral Handle Serving Spoon with Leaf Finial, Udayagiri wooden cutlery made by Smt. Shaik Aliya
+- `workshop-square-rounded-wooden-dish-detail-1_tkcz`: Square Rounded Wooden Dish Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
+- `workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j`: Teardrop Wooden Cutlery Scoop Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum
