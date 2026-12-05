@@ -28,7 +28,9 @@
 #cells .fig-legend { margin-block-start: var(--space-4); }
 #cells .plate .cap { font-size: var(--text-label); line-height: 1.4; }
 #cells .plate .ph img { width: 100%; height: 100%; object-fit: cover; }
-#cells .margin .cl-open .ph { aspect-ratio: 1 / 1; }
+#cells .cl-open { margin-block-start: var(--space-5); }
+#cells .cl-open .ph { aspect-ratio: 1 / 1; max-width: 320px; }
+@media (min-width: 640px) { #cells .cl-open { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-4); align-items: end; } }
 @media (min-width: 1024px) {
   #cells .split { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); align-items: start; }
 }
@@ -40,6 +42,27 @@
 #fig-cl-block .pins { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #fig-cl-block .pin-h { fill: none; stroke: var(--dye-uday-white-wood); stroke-width: 9; }
 #fig-cl-block .pin-l { fill: none; stroke: var(--dye-uday-cut); stroke-width: 4; }
+#fig-cl-block .ph { position: relative; }
+#fig-cl-block .ld-h { fill: none; stroke: var(--dye-uday-sapwood); stroke-width: 4px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#fig-cl-block .ld { fill: none; stroke: var(--dye-uday-cut); stroke-width: 1.5px; vector-effect: non-scaling-stroke; stroke-linecap: round; }
+#fig-cl-block .ld-d { fill: var(--dye-uday-cut); stroke: var(--dye-uday-sapwood); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+#fig-cl-block .mg { position: absolute; transform: translate(-50%, -50%); padding: 3px 5px; font: 500 var(--text-caption)/1 var(--font-ui); color: var(--dye-uday-cut); background: var(--dye-uday-sapwood); border: 1px solid var(--dye-uday-cut); border-radius: 2px; white-space: nowrap; pointer-events: none; }
+#fig-cl-block .ts .m1 { left: 55.1%; top: 45.2%; }
+#fig-cl-block .ts .m2 { left: 89.6%; top: 48.5%; }
+#fig-cl-block .ts .m3 { left: 69.2%; top: 62.1%; }
+#fig-cl-block .ts .m4 { left: 37.2%; top: 18.3%; }
+#fig-cl-block .ts .m5 { left: 79.3%; top: 89%; }
+#fig-cl-block .rl .m1 { left: 26.6%; top: 39.3%; }
+#fig-cl-block .rl .m2 { left: 93.3%; top: 41%; }
+#fig-cl-block .rl .m3 { left: 74.5%; top: 68.1%; }
+#fig-cl-block .rl .m5 { left: 49.4%; top: 76%; }
+#fig-cl-block .tl .m1 { left: 68%; top: 12.8%; }
+#fig-cl-block .tl .m2 { left: 75.8%; top: 27.1%; }
+#fig-cl-block .tl .m3 { left: 72.4%; top: 60.5%; }
+#fig-cl-block .tl .m4 { left: 88.5%; top: 52.6%; }
+#fig-cl-block .tl .m5 { left: 67.6%; top: 92.5%; }
+#fig-cl-block .faces .credit { grid-column: 1 / -1; }
+@media (min-width: 768px) { #fig-cl-block .ts .mg { padding: 6px 9px; } }
 @media (min-width: 768px) {
   #fig-cl-block .faces { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
   #fig-cl-block .faces .ts { grid-row: span 2; }
@@ -71,11 +94,12 @@
 <h2 class="t-h2" id="cells-h">Inside the wood: pores, rays and rings</h2>
 <p class="t-lede"><span class="s" data-src="ba0b34f2">Hardwoods have vessel elements, which softwoods lack, and on a cross-section these vessels appear as large openings called pores.</span></p>
 <div class="prose"><p><span class="s" data-src="50e6eafd">Cut across, the heartwood of Erythroxylum monogynum shows in each annual ring a dark, narrow line of latewood and a light, wide zone of earlywood, and it is dark brown, later turning slightly reddish-brown.</span></p></div>
-</div>
-<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate cl-open" id="pic-cl-open">
+<figure class="plate cl-open" id="pic-cl-open">
 <div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-end-grain-500.jpg" width="320" height="320" alt="Close up, the end grain of a reddish-brown wood: thousands of tiny pale specks crowded across it, and wavy darker bands running from side to side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The end grain of devadari’s tree, Erythroxylum monogynum, from the Jawadhu hills: the pale specks are its pores, the darker wavy bands its rings.</p><p class="credit" data-credit="erythroxylum-monogynum-end-grain"></p></figcaption>
-</figure></aside>
+<figcaption><p class="cap">The end grain of devadari’s tree, Erythroxylum monogynum, from the Jawadhu hills: the pale specks are its pores, the darker wavy bands its rings.</p><p class="credit">Photo: <a href="https://doi.org/10.5530/097484900201" rel="noopener" target="_blank">Sundharamoorthy and others, Pharmacognosy Research, 2023</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, cropped</p></figcaption>
+</figure>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
 <div class="spread">
@@ -88,7 +112,7 @@
 <div class="fig-body">
 <div class="split">
 <div>
-<p class="fig-note">A block, to name the faces; the three sections below are cut from heartwood of the tree, each with a bar of 0.1 mm.</p>
+<p class="fig-note">A block, to name the faces; the three sections below are cut from heartwood of the tree, each with a bar of 0.1 mm. The labels on them are the page’s own; the article’s letter labels are painted out.</p>
 <svg viewBox="0 0 300 236" data-fit role="img" aria-labelledby="fig-cl-block-st fig-cl-block-sd" class="blk"><title id="fig-cl-block-st">A block of wood and its three faces</title><desc id="fig-cl-block-sd">A block drawn in perspective, the grain running from front to back. Its front face is the end grain, the cross-section, crossed by the growth rings as arcs. Its top is the radial face, where the rings show as straight stripes along the grain. Its right side is the tangential face, where the rings show as broad nested arches. A key to the three micrographs beside it, not drawn to scale.</desc><defs><clipPath id="fig-cl-block-cf"><path d="M12 92H132V182H12Z"/></clipPath><clipPath id="fig-cl-block-ct"><path d="M12 92L88 44H208L132 92Z"/></clipPath><clipPath id="fig-cl-block-cr"><path d="M132 92L208 44V134L132 182Z"/></clipPath></defs><path class="w-face" d="M12 92H132V182H12Z"/><g clip-path="url(#fig-cl-block-cf)"><circle class="rg" cx="-34" cy="226" r="70"/><circle class="rg" cx="-34" cy="226" r="86"/><circle class="rg" cx="-34" cy="226" r="102"/><circle class="rg" cx="-34" cy="226" r="118"/><circle class="rg" cx="-34" cy="226" r="134"/><circle class="rg" cx="-34" cy="226" r="150"/><circle class="rg" cx="-34" cy="226" r="166"/><circle class="rg" cx="-34" cy="226" r="182"/><circle class="rg" cx="-34" cy="226" r="198"/><circle class="rg" cx="-34" cy="226" r="214"/><circle class="rg" cx="-34" cy="226" r="230"/><circle class="rg" cx="-34" cy="226" r="246"/></g><path class="w-face" d="M12 92L88 44H208L132 92Z"/><g clip-path="url(#fig-cl-block-ct)"><path class="rg" d="M18 92L94 44"/><path class="rg" d="M30 92L106 44"/><path class="rg" d="M44 92L120 44"/><path class="rg" d="M60 92L136 44"/><path class="rg" d="M78 92L154 44"/><path class="rg" d="M98 92L174 44"/><path class="rg" d="M120 92L196 44"/></g><path class="w-face" d="M132 92L208 44V134L132 182Z"/><g clip-path="url(#fig-cl-block-cr)"><path class="rg" d="M132 95.6L138.3 92.2L144.7 88.8L151 85.4L157.3 82.1L163.7 78.8L170 75.6L176.3 72.4L182.7 69.3L189 66.3L195.3 63.4L201.7 60.8L208 58.8L208 65.2L201.7 71.2L195.3 76.6L189 81.7L182.7 86.7L176.3 91.6L170 96.4L163.7 101.2L157.3 105.9L151 110.6L144.7 115.2L138.3 119.8L132 124.4"/><path class="rg" d="M132 111.8L138.3 108.4L144.7 105L151 101.6L157.3 98.3L163.7 95L170 91.8L176.3 88.6L182.7 85.5L189 82.5L195.3 79.6L201.7 77L208 75L208 81.4L201.7 87.4L195.3 92.8L189 97.9L182.7 102.9L176.3 107.8L170 112.6L163.7 117.4L157.3 122.1L151 126.8L144.7 131.4L138.3 136L132 140.6"/><path class="rg" d="M132 128L138.3 124.6L144.7 121.2L151 117.8L157.3 114.5L163.7 111.2L170 108L176.3 104.8L182.7 101.7L189 98.7L195.3 95.8L201.7 93.2L208 91.2L208 97.6L201.7 103.6L195.3 109L189 114.1L182.7 119.1L176.3 124L170 128.8L163.7 133.6L157.3 138.3L151 143L144.7 147.6L138.3 152.2L132 156.8"/><path class="rg" d="M132 144.2L138.3 140.8L144.7 137.4L151 134L157.3 130.7L163.7 127.4L170 124.2L176.3 121L182.7 117.9L189 114.9L195.3 112L201.7 109.4L208 107.4L208 113.8L201.7 119.8L195.3 125.2L189 130.3L182.7 135.3L176.3 140.2L170 145L163.7 149.8L157.3 154.5L151 159.2L144.7 163.8L138.3 168.4L132 173"/></g><path class="face-edge" d="M12 92H132V182H12Z"/><path class="face-edge" d="M12 92L88 44H208L132 92Z"/><path class="face-edge" d="M132 92L208 44V134L132 182Z"/><path class="arw" d="M150 214L196 185"/><path class="arw" d="M187 184L197 184L193 193"/><text class="lab" x="202" y="196">along the grain</text><path class="lead" d="M72 182V200"/><text class="lab strong" x="12" y="214">1 end grain,</text><text class="lab" x="12" y="228">the cross-section</text><path class="lead" d="M120 66L120 22"/><text class="lab strong" x="96" y="16">2 radial face</text><path class="lead" d="M190 100H218"/><text class="lab strong" x="222" y="96">3 tangential</text><text class="lab strong" x="222" y="110">face</text></svg>
 </div>
 <div class="rows">
@@ -98,17 +122,18 @@
 </div>
 <div class="faces">
 <figure class="plate ts" id="fig-cl-block-ts">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 640px, (min-width: 768px) 60vw, 100vw" width="960" height="755" alt="A stained cross-section under the microscope: pale round and oval openings of different sizes, many stacked in short columns running up the picture, in a red-brown mass of small thick-walled cells crossed by thin dark lines." loading="lazy" decoding="async"><svg class="pins" viewBox="0 0 960 755" aria-hidden="true" focusable="false"><rect class="pin-h" x="318" y="166" width="78" height="264" rx="36"/><rect class="pin-l" x="318" y="166" width="78" height="264" rx="36"/></svg></div>
-<figcaption><p class="cap">1 End grain, the cross-section: the pale openings are the vessels, and the light outline holds one of their radial groups. Ty marks a vessel filled by a tylosis, DGS a dry gum, Di a discontinuous line, in the article’s own labels.</p><p class="credit" data-credit="erythroxylum-monogynum-cross-section-micrograph"></p></figcaption>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-cross-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 640px, (min-width: 768px) 60vw, 100vw" width="960" height="755" alt="A stained cross-section under the microscope: pale round and oval openings of different sizes, many stacked in short columns running up the picture, in a red-brown mass of small thick-walled cells crossed by thin dark lines." loading="lazy" decoding="async"><svg class="pins" viewBox="0 0 960 755" aria-hidden="true" focusable="false"><rect class="pin-h" x="318" y="166" width="78" height="264" rx="36"/><rect class="pin-l" x="318" y="166" width="78" height="264" rx="36"/><path class="ld-h" d="M529 341L432 300M860 366L772 370M664 469L582 463M357 138V166M729 712H794M729 702V722M794 702V722"/><path class="ld" d="M529 341L432 300M860 366L772 370M664 469L582 463M357 138V166M729 712H794M729 702V722M794 702V722"/><circle class="ld-d" cx="432" cy="300" r="5"/><circle class="ld-d" cx="772" cy="370" r="5"/><circle class="ld-d" cx="582" cy="463" r="5"/></svg><span class="mg m1">vessel</span><span class="mg m2">tylosis</span><span class="mg m3">dry gum</span><span class="mg m4">radial group</span><span class="mg m5">0.1 mm</span></div>
+<figcaption><p class="cap">1 End grain, the cross-section: the pale openings are the vessels, and the light outline holds one of their radial groups; some vessels are filled by a tylosis or by dry gum.</p></figcaption>
 </figure>
 <figure class="plate rl" id="fig-cl-block-rl">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 768px) 30vw, 100vw" width="960" height="703" alt="A stained radial section under the microscope: long pale cells running up and down, crossed by a broad band of small brick-like cells running from side to side." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">2 Radial face: a ray crosses the long fibres and vessels as a band of brick-like cells.</p><p class="credit" data-credit="erythroxylum-monogynum-radial-section-micrograph"></p></figcaption>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-radial-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 768px) 30vw, 100vw" width="960" height="703" alt="A stained radial section under the microscope: long pale cells running up and down, crossed by a broad band of small brick-like cells running from side to side." loading="lazy" decoding="async"><svg class="pins" viewBox="0 0 960 703" aria-hidden="true" focusable="false"><path class="ld-h" d="M255 276L198 280M896 288L800 288M715 479L660 480M440 577H508M440 569V585M508 569V585"/><path class="ld" d="M255 276L198 280M896 288L800 288M715 479L660 480M440 577H508M440 569V585M508 569V585"/><circle class="ld-d" cx="198" cy="280" r="7"/><circle class="ld-d" cx="800" cy="288" r="7"/><circle class="ld-d" cx="660" cy="480" r="7"/></svg><span class="mg m1">fibres</span><span class="mg m2">ray</span><span class="mg m3">vessel</span><span class="mg m5">0.1 mm</span></div>
+<figcaption><p class="cap">2 Radial face: a ray crosses the long fibres and vessels as a band of brick-like cells.</p></figcaption>
 </figure>
 <figure class="plate tl" id="fig-cl-block-tl">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 768px) 30vw, 100vw" width="960" height="641" alt="A stained tangential section under the microscope: long pale fibres running up and down, with many short, narrow spindles of small dark cells between them, and two wide vessels, one plugged." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">3 Tangential face: the rays, seen end on, are the short spindles of dark cells (Xr); Ve marks a vessel and Ty a tylosis.</p><p class="credit" data-credit="erythroxylum-monogynum-tangential-section-micrograph"></p></figcaption>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-tangential-section-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 768px) 30vw, 100vw" width="960" height="641" alt="A stained tangential section under the microscope: long pale fibres running up and down, with many short, narrow spindles of small dark cells between them, and two wide vessels, one plugged." loading="lazy" decoding="async"><svg class="pins" viewBox="0 0 960 641" aria-hidden="true" focusable="false"><path class="ld-h" d="M653 82L612 82M728 174L692 175M695 388L652 390M850 337L806 345M609 630H689M609 620V640M689 620V640"/><path class="ld" d="M653 82L612 82M728 174L692 175M695 388L652 390M850 337L806 345M609 630H689M609 620V640M689 620V640"/><circle class="ld-d" cx="612" cy="82" r="7"/><circle class="ld-d" cx="692" cy="175" r="7"/><circle class="ld-d" cx="652" cy="390" r="7"/><circle class="ld-d" cx="806" cy="345" r="7"/></svg><span class="mg m1">vessel</span><span class="mg m2">fibres</span><span class="mg m3">ray</span><span class="mg m4">tylosis</span><span class="mg m5">0.1 mm</span></div>
+<figcaption><p class="cap">3 Tangential face: the rays, seen end on, are the short spindles of dark cells between the fibres; one vessel is plugged by a tylosis.</p></figcaption>
 </figure>
+<p class="credit">Micrographs: <a href="https://doi.org/10.5530/097484900201" rel="noopener" target="_blank">Sundharamoorthy and others, Pharmacognosy Research, 2023</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, cropped, the article’s letter labels painted out</p>
 </div>
 </div>
 <div class="fig-foot">
