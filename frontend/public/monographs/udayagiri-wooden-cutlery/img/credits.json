@@ -1,0 +1,1861 @@
+{
+  "schemaVersion": 1,
+  "pictures": {
+    "butterworth-udayagiri-39-big-mosque-inscription": {
+      "files": [
+        "butterworth-udayagiri-39-big-mosque-inscription-500.jpg",
+        "butterworth-udayagiri-39-big-mosque-inscription-960.jpg"
+      ],
+      "shows": "Plate Udayagiri No. 39, facing p. 1385 of Butterworth and Venugopaul Chetty, A Collection of the Inscriptions on Copper-Plates and Stones in the Nellore District, Part III (1905): an impression of the Persian inscription from the big mosque on Udayagiri Hill, turned to read its plate label",
+      "author": "Alan Butterworth and V. Venugopaul Chetty (compilers), Government Press, Madras, 1905",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/india.history.resource.93083/page/n397",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped and turned a quarter turn"
+    },
+    "carissa-spinarum-fibre-pits-micrograph": {
+      "files": [
+        "carissa-spinarum-fibre-pits-micrograph-500.jpg",
+        "carissa-spinarum-fibre-pits-micrograph-960.jpg"
+      ],
+      "shows": "Fibre pits in both radial and tangential walls of Carissa spinarum wood, under the microscope, with 20 µm scale bars",
+      "author": "TifNefertari",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:63_Fibre_pits_common_in_both_radial_and_tangential_walls_Carissa_spinarum_1822.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": "labels painted out"
+    },
+    "carissa-spinarum-wood-specimen": {
+      "files": [
+        "carissa-spinarum-wood-specimen-500.jpg",
+        "carissa-spinarum-wood-specimen-960.jpg"
+      ],
+      "shows": "A reference board of Carissa spinarum wood from Djibouti (then the Côte française des Somalis) in the CIRAD wood collection: grey, streaked with orange-brown",
+      "author": "CIRAD, Programme Bois, wood collection (CTFT 2545)",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Collection_de_bois_de_la_Xyloth%C3%A8que_du_Cirad._Bois_de_la_Collection_de_r%C3%A9f%C3%A9rence._Carissa_spinarum_L._-_btv1b10113362s.jpg",
+      "via": "Wikimedia Commons, from the Bibliothèque nationale de France, Gallica",
+      "retrieved": "2026-12-05",
+      "changes": "cropped below the collection’s stamp to a square"
+    },
+    "erythroxylum-monogynum-cross-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-cross-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-cross-section-micrograph-960.jpg"
+      ],
+      "shows": "Erythroxylum monogynum heartwood in cross-section, magnified (the article’s Figure 4)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped, labels painted out"
+    },
+    "erythroxylum-monogynum-end-grain": {
+      "files": [
+        "erythroxylum-monogynum-end-grain-500.jpg"
+      ],
+      "shows": "The end grain of Erythroxylum monogynum heartwood (the article’s Figure 3)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "erythroxylum-monogynum-foliage": {
+      "files": [
+        "erythroxylum-monogynum-foliage-500.jpg",
+        "erythroxylum-monogynum-foliage-960.jpg"
+      ],
+      "shows": "Leaves of Erythroxylum monogynum (red cedar) at Kambalakonda, Visakhapatnam",
+      "author": "Adityamadhav83",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:(Erythroxylum_monogynum)_Red_cedar_foliage_at_Kambalakonda_01.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-fruit": {
+      "files": [
+        "erythroxylum-monogynum-fruit-500.jpg",
+        "erythroxylum-monogynum-fruit-960.jpg"
+      ],
+      "shows": "A red fruit of Erythroxylum monogynum (red cedar) among its leaves at Kambalakonda, Visakhapatnam",
+      "author": "Adityamadhav83",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Red_cedar_fruit_(Erythroxylum_monogynum)_at_Kambalakonda.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-heartwood-pieces": {
+      "files": [
+        "erythroxylum-monogynum-heartwood-pieces-500.jpg",
+        "erythroxylum-monogynum-heartwood-pieces-960.jpg"
+      ],
+      "shows": "Split heartwood of Erythroxylum monogynum beside a millimetre scale (the article’s Figure 2)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "erythroxylum-monogynum-leafy-twigs": {
+      "files": [
+        "erythroxylum-monogynum-leafy-twigs-500.jpg",
+        "erythroxylum-monogynum-leafy-twigs-960.jpg"
+      ],
+      "shows": "Leafy twigs of Erythroxylum monogynum",
+      "author": "Forestowlet",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Erythroxylum_monogynum02.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-plate-alwis": {
+      "files": [
+        "erythroxylum-monogynum-plate-alwis-500.jpg",
+        "erythroxylum-monogynum-plate-alwis-960.jpg"
+      ],
+      "shows": "Botanical drawing of Erythroxylum monogynum by Alwis, a branch with flowers, fruit and dissections, 1873",
+      "author": "Alwis",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Erythroxylum_monogynum_Alwis.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-plate-roxburgh": {
+      "files": [
+        "erythroxylum-monogynum-plate-roxburgh-500.jpg",
+        "erythroxylum-monogynum-plate-roxburgh-960.jpg"
+      ],
+      "shows": "Plate of Erythroxylum monogynum from William Roxburgh's Plants of the Coast of Coromandel (1795-1819), a small-leaved flowering twig",
+      "author": "Biodiversity Heritage Library",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:18th_century_illustration_flora_of_the_coast_of_Coromandel_Coast_India_Plants_Fruits_Flowers.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-plate-wight": {
+      "files": [
+        "erythroxylum-monogynum-plate-wight-500.jpg",
+        "erythroxylum-monogynum-plate-wight-960.jpg"
+      ],
+      "shows": "Hand-coloured plate of Erythroxylum monogynum from Robert Wight's Illustrations of Indian Botany, volume 1: a flowering branch with fruit and dissections",
+      "author": "Robert Wight",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Illustrations_of_Indian_Botany%2C_Vol._1_(page_267_crop).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-radial-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-radial-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-radial-section-micrograph-960.jpg"
+      ],
+      "shows": "Erythroxylum monogynum heartwood in radial section, magnified (the article’s Figure 6A)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped, labels painted out"
+    },
+    "erythroxylum-monogynum-shrub": {
+      "files": [
+        "erythroxylum-monogynum-shrub-500.jpg",
+        "erythroxylum-monogynum-shrub-960.jpg"
+      ],
+      "shows": "Erythroxylum monogynum growing as a bushy shrub at Mundanthurai, Tirunelveli",
+      "author": "Yercaud-elango",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Erythroxylum_monogynum-1-mundanthurai-tirunelveli-India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-stem-and-flower": {
+      "files": [
+        "erythroxylum-monogynum-stem-and-flower-500.jpg",
+        "erythroxylum-monogynum-stem-and-flower-960.jpg"
+      ],
+      "shows": "A slender stem of Erythroxylum monogynum with a small flower",
+      "author": "Forestowlet",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Erythroxylum_monogynum01.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "erythroxylum-monogynum-tangential-section-micrograph": {
+      "files": [
+        "erythroxylum-monogynum-tangential-section-micrograph-500.jpg",
+        "erythroxylum-monogynum-tangential-section-micrograph-960.jpg"
+      ],
+      "shows": "Erythroxylum monogynum heartwood in tangential section, magnified (the article’s Figure 5A)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.5530/097484900201",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped, labels painted out"
+    },
+    "film-block-blank-and-rough-spoon": {
+      "files": [
+        "film-block-blank-and-rough-spoon-500.jpg"
+      ],
+      "shows": "A block, a sawn blank and a drilled, rough-carved spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-cleaning-hands": {
+      "files": [
+        "film-cleaning-hands-500.jpg",
+        "film-cleaning-hands-960.jpg"
+      ],
+      "shows": "Hands cleaning a spoon’s rough surface, close",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-cleaning-rough-surface": {
+      "files": [
+        "film-cleaning-rough-surface-500.jpg",
+        "film-cleaning-rough-surface-960.jpg"
+      ],
+      "shows": "An Udayagiri artisan cleaning a spoon’s rough surface",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-cutting-nakshi": {
+      "files": [
+        "film-cutting-nakshi-500.jpg",
+        "film-cutting-nakshi-960.jpg"
+      ],
+      "shows": "Cutting the nakshi: a knife in the pierced handle",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-cutting-nakshi-close": {
+      "files": [
+        "film-cutting-nakshi-close-500.jpg",
+        "film-cutting-nakshi-close-960.jpg"
+      ],
+      "shows": "Cutting the nakshi, close: the knife in an opening",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-drilled-and-finished-spoon-crop": {
+      "files": [
+        "film-drilled-and-finished-spoon-crop-500.jpg"
+      ],
+      "shows": "A drilled spoon beside a finished pierced spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-drilling": {
+      "files": [
+        "film-drilling-500.jpg",
+        "film-drilling-960.jpg"
+      ],
+      "shows": "The film’s stage “drilling for design work”",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-exhibition": {
+      "files": [
+        "film-exhibition-500.jpg",
+        "film-exhibition-960.jpg"
+      ],
+      "shows": "Udayagiri pieces laid out at the Centre’s workshop exhibition",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-final-finishing": {
+      "files": [
+        "film-final-finishing-500.jpg",
+        "film-final-finishing-960.jpg"
+      ],
+      "shows": "Final hand finishing of a pierced spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-primary-shaping-baria": {
+      "files": [
+        "film-primary-shaping-baria-500.jpg",
+        "film-primary-shaping-baria-960.jpg"
+      ],
+      "shows": "An Udayagiri artisan shaping a block with the baria",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-primary-shaping-hands": {
+      "files": [
+        "film-primary-shaping-hands-500.jpg",
+        "film-primary-shaping-hands-960.jpg"
+      ],
+      "shows": "Hands shaping a block with the baria, close",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-rough-carving": {
+      "files": [
+        "film-rough-carving-500.jpg",
+        "film-rough-carving-960.jpg"
+      ],
+      "shows": "Rough carving: a spoon’s bowl hollowed with a chisel",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-secondary-cleaning": {
+      "files": [
+        "film-secondary-cleaning-500.jpg",
+        "film-secondary-cleaning-960.jpg"
+      ],
+      "shows": "Secondary cleaning of a pierced handle",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-sequence-block-to-spoon": {
+      "files": [
+        "film-sequence-block-to-spoon-500.jpg",
+        "film-sequence-block-to-spoon-960.jpg"
+      ],
+      "shows": "Block, blank, rough-carved spoon and finished pierced spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-tools": {
+      "files": [
+        "film-tools-500.jpg",
+        "film-tools-960.jpg"
+      ],
+      "shows": "The carver’s tools laid out on a cloth",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "gardenia-gummifera-flower": {
+      "files": [
+        "gardenia-gummifera-flower-500.jpg",
+        "gardenia-gummifera-flower-960.jpg"
+      ],
+      "shows": "A white flower of Gardenia gummifera among its leaves",
+      "author": "Vinayaraj",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_gummifera_05.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-fruits-cut": {
+      "files": [
+        "gardenia-gummifera-fruits-cut-500.jpg",
+        "gardenia-gummifera-fruits-cut-960.jpg"
+      ],
+      "shows": "Fruits of Gardenia gummifera on a dish, one cut open",
+      "author": "రవిచంద్ర",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Fruits_of_Gardenia_gummifera.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-fruits-on-branch": {
+      "files": [
+        "gardenia-gummifera-fruits-on-branch-500.jpg",
+        "gardenia-gummifera-fruits-on-branch-960.jpg"
+      ],
+      "shows": "Green fruits on the branches of a Gardenia gummifera tree",
+      "author": "Forestowlet",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_gummifera_012.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-leaves": {
+      "files": [
+        "gardenia-gummifera-leaves-500.jpg",
+        "gardenia-gummifera-leaves-960.jpg"
+      ],
+      "shows": "Glossy leaves of Gardenia gummifera",
+      "author": "Wiethase",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_gummifera%2C_leafes.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-pollen": {
+      "files": [
+        "gardenia-gummifera-pollen-500.jpg",
+        "gardenia-gummifera-pollen-960.jpg"
+      ],
+      "shows": "Pollen grains of Gardenia gummifera under a microscope",
+      "author": "Edurafi2",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pollen_grains_of_Gardenia_Gummifera.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-trees": {
+      "files": [
+        "gardenia-gummifera-trees-500.jpg",
+        "gardenia-gummifera-trees-960.jpg"
+      ],
+      "shows": "Small bushy trees of Gardenia gummifera",
+      "author": "Forestowlet",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_gummifera_014.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-gummifera-twig": {
+      "files": [
+        "gardenia-gummifera-twig-500.jpg",
+        "gardenia-gummifera-twig-960.jpg"
+      ],
+      "shows": "A twig of Gardenia gummifera with leaves and a flower",
+      "author": "Dinesh Valke from Thane, India",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_gummifera_(2253210744).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-latifolia-plate-roxburgh": {
+      "files": [
+        "gardenia-latifolia-plate-roxburgh-500.jpg",
+        "gardenia-latifolia-plate-roxburgh-960.jpg"
+      ],
+      "shows": "Plate of Gardenia latifolia from William Roxburgh's Plants of the Coast of Coromandel, volume 2, plate 134, 1798: a flowering branch with fruit",
+      "author": "Roxburgh, W.",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_latifolia_Roxburgh_1798_2-134.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-latifolia-plate-wight": {
+      "files": [
+        "gardenia-latifolia-plate-wight-500.jpg",
+        "gardenia-latifolia-plate-wight-960.jpg"
+      ],
+      "shows": "Plate 759 of Robert Wight's Icones plantarum Indiae Orientalis, volume 3, 1846: Gardenia latifolia with flower and fruit",
+      "author": "Robert Wight (1796-1872)",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_latifolia00.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "gardenia-latifolia-trunks": {
+      "files": [
+        "gardenia-latifolia-trunks-500.jpg",
+        "gardenia-latifolia-trunks-960.jpg"
+      ],
+      "shows": "The pale trunks and bark of Gardenia latifolia trees at Turahalli, Bangalore, 30 November 2014",
+      "author": "Forestowlet",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Gardenia_latifolia_04.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "grain-direction-across-rings": {
+      "files": [
+        "grain-direction-across-rings-500.jpg",
+        "grain-direction-across-rings-960.jpg"
+      ],
+      "shows": "Diagram: arrows crossing the growth rings, as seen on end grain",
+      "author": "Dprojects",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_Grain_Direction_-left-.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "grain-direction-along": {
+      "files": [
+        "grain-direction-along-500.jpg",
+        "grain-direction-along-960.jpg"
+      ],
+      "shows": "Diagram: arrows running along the grain of a piece of wood",
+      "author": "Dprojects",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wood_Grain_Direction_-long-.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "hook-knife-for-spoons-sweden": {
+      "files": [
+        "hook-knife-for-spoons-sweden-500.jpg",
+        "hook-knife-for-spoons-sweden-960.jpg"
+      ],
+      "shows": "A hook knife for hollowing spoons, made in Sweden (for comparison, not an Udayagiri tool)",
+      "author": "Acomasga",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Culleraire.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "kin-channapatna-turner-at-lathe": {
+      "files": [
+        "kin-channapatna-turner-at-lathe-500.jpg",
+        "kin-channapatna-turner-at-lathe-960.jpg"
+      ],
+      "shows": "Channapatna artist making a toy: a turner holds a tool to wood turning on a lathe, with lacquered beads and wood shavings on the bench, Channapatna, Karnataka, 26 October 2017",
+      "author": "KartikMistry",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the lathe, the hands and the beads"
+    },
+    "kin-woodblock-carver-jaipur": {
+      "files": [
+        "kin-woodblock-carver-jaipur-500.jpg",
+        "kin-woodblock-carver-jaipur-960.jpg"
+      ],
+      "shows": "A master carver shows the wooden block he is carving for hand block printing, its flowers half cut, a seated carver and finished blocks behind, at the Anokhi Museum in Jaipur, Rajasthan, December 2019",
+      "author": "Journyes",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Master_artist_carves_a_woodblock_for_textile_printing.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "map-nellore-district-1873": {
+      "files": [
+        "map-nellore-district-1873-500.jpg",
+        "map-nellore-district-1873-960.jpg"
+      ],
+      "shows": "Map of the District of Nellore and Ongole from J. A. C. Boswell's Manual of the Nellore District, 1873, its hill ranges drawn along the west",
+      "author": "J. A. C. Boswell (compiler), A Manual of the Nellore District, 1873",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://commons.wikimedia.org/wiki/File:District_of_Nellore_and_Ongole_map_(page_497_crop).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "map-nellore-district-in-andhra": {
+      "files": [
+        "map-nellore-district-in-andhra-500.jpg",
+        "map-nellore-district-in-andhra-960.jpg"
+      ],
+      "shows": "Map of Andhra Pradesh with Nellore district shaded, and an inset of India",
+      "author": "Adityamadhav83",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Nellore_district_in_Andhra_Pradesh.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "map-udayagiri-assembly-constituency": {
+      "files": [
+        "map-udayagiri-assembly-constituency-500.jpg",
+        "map-udayagiri-assembly-constituency-960.jpg"
+      ],
+      "shows": "Map of Andhra Pradesh's assembly constituencies with Udayagiri (constituency 123) highlighted",
+      "author": "MPGuy2824",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Legislative_Assembly_constituencies_of_Andhra_Pradesh_(123-Udayagiri_highlighted).png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "quartersawn-diagram": {
+      "files": [
+        "quartersawn-diagram-500.jpg",
+        "quartersawn-diagram-960.jpg"
+      ],
+      "shows": "Diagram of a log's growth rings with saw cuts across them, labelled quartersawn",
+      "author": "Jhbdel",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Flatsawn.svg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "slope-of-grain-diagram": {
+      "files": [
+        "slope-of-grain-diagram-500.jpg"
+      ],
+      "shows": "Diagram of slope of grain: the angle between a board's long edge and the direction of its fibres",
+      "author": "Beentree",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Slope_of_grain_on_board_beentree.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "slope-of-grain-log": {
+      "files": [
+        "slope-of-grain-log-500.jpg",
+        "slope-of-grain-log-960.jpg"
+      ],
+      "shows": "A fallen log whose surface shows the fibres running at a slope to its length",
+      "author": "Beentree",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Slope_of_grain_2_beentree.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "spiral-grain-log": {
+      "files": [
+        "spiral-grain-log-500.jpg",
+        "spiral-grain-log-960.jpg"
+      ],
+      "shows": "A weathered log with its grain twisted in a spiral, Shenandoah, Virginia",
+      "author": "Henrysz",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Spiral_Wood_Grain_Shenandoah.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "spoon-carving-with-knife-europe": {
+      "files": [
+        "spoon-carving-with-knife-europe-500.jpg",
+        "spoon-carving-with-knife-europe-960.jpg"
+      ],
+      "shows": "A wooden spoon being carved by hand with a knife; the record names no place (for comparison, not Udayagiri work)",
+      "author": "Schnitzexpertin",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:L%C3%B6ffel_schnitzen.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "spoon-maker-wares-belgorod": {
+      "files": [
+        "spoon-maker-wares-belgorod-500.jpg",
+        "spoon-maker-wares-belgorod-960.jpg"
+      ],
+      "shows": "Carved wooden spoons, ladles and bowls by the spoon-maker Nikolai Rakityansky at a festival in Belgorod, Russia, 2013 (for comparison, not Udayagiri work)",
+      "author": "Лобачев Владимир (Lobachev Vladimir)",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:%D0%9B%D0%BE%D0%B6%D0%BA%D0%B0%D1%80%D1%8C_%D0%A0%D0%B0%D0%BA%D0%B8%D1%82%D1%8F%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_12.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-chinna-masjid-arcade": {
+      "files": [
+        "udayagiri-chinna-masjid-arcade-500.jpg",
+        "udayagiri-chinna-masjid-arcade-960.jpg"
+      ],
+      "shows": "The arcaded front and corner towers of the Chinna Masjid, Udayagiri, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chinna_Masjid%2C_Udayagiri_(6).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-chinna-masjid-arches": {
+      "files": [
+        "udayagiri-chinna-masjid-arches-500.jpg",
+        "udayagiri-chinna-masjid-arches-960.jpg"
+      ],
+      "shows": "Pointed arches of the Chinna Masjid, Udayagiri, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Chinna_Masjid%2C_Udayagiri_(3).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-battlements": {
+      "files": [
+        "udayagiri-fort-battlements-500.jpg",
+        "udayagiri-fort-battlements-960.jpg"
+      ],
+      "shows": "The battlemented wall of the Udayagiri fort among trees, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(3).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-building-with-windows": {
+      "files": [
+        "udayagiri-fort-building-with-windows-500.jpg",
+        "udayagiri-fort-building-with-windows-960.jpg"
+      ],
+      "shows": "A roofless stone building with small windows inside the Udayagiri fort, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(9).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-dressed-stone-wall": {
+      "files": [
+        "udayagiri-fort-dressed-stone-wall-500.jpg",
+        "udayagiri-fort-dressed-stone-wall-960.jpg"
+      ],
+      "shows": "A wall of large dressed stone blocks at the Udayagiri fort site, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_49_20_560000.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-gateway-tower": {
+      "files": [
+        "udayagiri-fort-gateway-tower-500.jpg",
+        "udayagiri-fort-gateway-tower-960.jpg"
+      ],
+      "shows": "A stepped gateway tower over a paved path at the Udayagiri fort site, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_46_06_203000.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-hilltop-walls": {
+      "files": [
+        "udayagiri-fort-hilltop-walls-500.jpg",
+        "udayagiri-fort-hilltop-walls-960.jpg"
+      ],
+      "shows": "The Udayagiri fort's walls on the hilltop beyond trees and grassland, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(40).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-lalithamba": {
+      "files": [
+        "udayagiri-fort-lalithamba-500.jpg",
+        "udayagiri-fort-lalithamba-960.jpg"
+      ],
+      "shows": "The Udayagiri fort, Nellore district, Andhra Pradesh",
+      "author": "lalithamba",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://www.flickr.com/photos/45835639@N04/10377562673",
+      "via": "Flickr",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-round-bastion": {
+      "files": [
+        "udayagiri-fort-round-bastion-500.jpg",
+        "udayagiri-fort-round-bastion-960.jpg"
+      ],
+      "shows": "A round bastion of the Udayagiri fort with openings in its wall, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(26).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-ruins-in-forest": {
+      "files": [
+        "udayagiri-fort-ruins-in-forest-500.jpg",
+        "udayagiri-fort-ruins-in-forest-960.jpg"
+      ],
+      "shows": "Ruins of the Udayagiri fort on a forested hillside, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(29).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-ruins-on-hill": {
+      "files": [
+        "udayagiri-fort-ruins-on-hill-500.jpg",
+        "udayagiri-fort-ruins-on-hill-960.jpg"
+      ],
+      "shows": "The ruined walls of the Udayagiri fort, an ASI-protected monument, along a hill ridge above dense scrub, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(16).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-stone-gateway": {
+      "files": [
+        "udayagiri-fort-stone-gateway-500.jpg",
+        "udayagiri-fort-stone-gateway-960.jpg"
+      ],
+      "shows": "A stone gateway with carved and moulded courses at the Udayagiri fort site, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_09_11_09_602000.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-stone-steps": {
+      "files": [
+        "udayagiri-fort-stone-steps-500.jpg",
+        "udayagiri-fort-stone-steps-960.jpg"
+      ],
+      "shows": "Stone steps beside a fort wall at Udayagiri, overgrown with scrub, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(32).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-fort-view-over-plain": {
+      "files": [
+        "udayagiri-fort-view-over-plain-500.jpg",
+        "udayagiri-fort-view-over-plain-960.jpg"
+      ],
+      "shows": "The fort wall on the cliff edge at Udayagiri, with the plain far below, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Udayagiri_Fort_(8).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-hill-at-sunset": {
+      "files": [
+        "udayagiri-hill-at-sunset-500.jpg",
+        "udayagiri-hill-at-sunset-960.jpg"
+      ],
+      "shows": "The sun setting exactly on top of a hill near Udayagiri, over scrub country, 26 December 2018",
+      "author": "రహ్మానుద్దీన్",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset_at_a_hill_near_Udayagiri_26dec2018.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-hill-cliffs-and-forest": {
+      "files": [
+        "udayagiri-hill-cliffs-and-forest-500.jpg",
+        "udayagiri-hill-cliffs-and-forest-960.jpg"
+      ],
+      "shows": "The hill of the Udayagiri fort: a sheer rock face above slopes covered in scrub and trees, Sri Potti Sriramulu Nellore district, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-hill-from-below": {
+      "files": [
+        "udayagiri-hill-from-below-500.jpg",
+        "udayagiri-hill-from-below-960.jpg"
+      ],
+      "shows": "The Udayagiri fort's hill seen from below: cliffs over wooded slopes under monsoon cloud, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_45_12_545000.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-hill-two-peaks": {
+      "files": [
+        "udayagiri-hill-two-peaks-500.jpg",
+        "udayagiri-hill-two-peaks-960.jpg"
+      ],
+      "shows": "The Udayagiri hills under cloud, their slopes wooded to the foot of the cliffs, 23 July 2025",
+      "author": "Shagil Muzhappilangad",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Udayagiri_Fort_-_Sri_Potti_Sriramulu_Nellore_District%2C_Andhra_Pradesh%2C_India_08_44_49_914000.jpeg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-paruveta-mandapam-relief": {
+      "files": [
+        "udayagiri-paruveta-mandapam-relief-500.jpg",
+        "udayagiri-paruveta-mandapam-relief-960.jpg"
+      ],
+      "shows": "A relief carved on a stone beam of the Paruveta Mandapam, Udayagiri, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Paruveta_Mandapam%2C_Udayagiri_(7).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "udayagiri-pedda-masjid": {
+      "files": [
+        "udayagiri-pedda-masjid-500.jpg",
+        "udayagiri-pedda-masjid-960.jpg"
+      ],
+      "shows": "The Pedda Masjid, Udayagiri, Nellore district, April 2012",
+      "author": "YVSREDDY",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Pedda_Masjid%2C_Udayagiri_(1).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "va-iran-pair-of-wooden-spoons": {
+      "files": [
+        "va-iran-pair-of-wooden-spoons-500.jpg",
+        "va-iran-pair-of-wooden-spoons-768.jpg"
+      ],
+      "shows": "Pair of wooden spoons from Iran, 1850-1869, with ribbed boat-shaped bowls and openwork floral handles, bought at the Paris Exhibition of 1867 (V&A 930-1869; for comparison, not Udayagiri work)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O321800/",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "va-iran-sherbet-spoon-pearwood": {
+      "files": [
+        "va-iran-sherbet-spoon-pearwood-500.jpg",
+        "va-iran-sherbet-spoon-pearwood-768.jpg"
+      ],
+      "shows": "Sherbet spoon from Iran, 1850-69: seven parts of finely carved pear wood, its handle pierced and carved in relief with floral sprays and arabesques (V&A 932A/1-1869; for comparison, not Udayagiri work)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O305116/",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "va-iran-spoon-pierced-rosette": {
+      "files": [
+        "va-iran-spoon-pierced-rosette-500.jpg",
+        "va-iran-spoon-pierced-rosette-768.jpg"
+      ],
+      "shows": "Carved wooden spoon from Iran, 1850-1874: seven pieces of pearwood glued together, the handle and rosette pierced in geometric registers around a floral motif (V&A 1287-1874; for comparison, not Udayagiri work)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O305114/",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "va-iran-wooden-spoon-openwork-handle": {
+      "files": [
+        "va-iran-wooden-spoon-openwork-handle-500.jpg",
+        "va-iran-wooden-spoon-openwork-handle-768.jpg"
+      ],
+      "shows": "Wooden spoon from Iran, 1850-1869: a boat-shaped ribbed bowl on a long handle carved in openwork floral patterning, bought at the Paris Exhibition of 1867 (V&A 929-1869; for comparison, not Udayagiri work)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O321792/",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "va-madras-boxwood-salad-fork": {
+      "files": [
+        "va-madras-boxwood-salad-fork-500.jpg",
+        "va-madras-boxwood-salad-fork-768.jpg"
+      ],
+      "shows": "Salad fork and spoon of boxwood, Madras, 19th century, hinged like scissors with ring handles, labelled 01110 and inked 4307 (V&A 01110(IS)); for comparison, not Udayagiri work",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O472721/",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "va-persia-large-perforated-spoon": {
+      "files": [
+        "va-persia-large-perforated-spoon-500.jpg",
+        "va-persia-large-perforated-spoon-768.jpg"
+      ],
+      "shows": "Large carved spoon of perforated wood, 19th century, recorded in 1880 as from Persia, 46 cm long (V&A 01137(IS); for comparison, not Udayagiri work)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O471981/",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-boat-dish-with-carved-cutout-handles-1hnkv1": {
+      "files": [
+        "workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg",
+        "workshop-boat-dish-with-carved-cutout-handles-1hnkv1-960.jpg"
+      ],
+      "shows": "Boat dish with carved cutout handles",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1hNKV1EfOQN8xfI3e2wQK7K0p0fprTYND/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-boat-shaped-wooden-serving-dish-1l19p3": {
+      "files": [
+        "workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg",
+        "workshop-boat-shaped-wooden-serving-dish-1l19p3-960.jpg"
+      ],
+      "shows": "Boat-shaped serving dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1L19P3uyvlUF5kp-oOdJKWjjqfIvXnVIR/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-circular-wooden-serving-platter-1u4166": {
+      "files": [
+        "workshop-circular-wooden-serving-platter-1u4166-500.jpg",
+        "workshop-circular-wooden-serving-platter-1u4166-960.jpg"
+      ],
+      "shows": "Circular serving platter",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1u41661vjUw6KhgUKt4QESXIDguqNGy2i/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-classic-smooth-wooden-teaspoon-1orguo": {
+      "files": [
+        "workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg",
+        "workshop-classic-smooth-wooden-teaspoon-1orguo-960.jpg"
+      ],
+      "shows": "Classic smooth teaspoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1OrGuOboGv_Bt430xCFD0Y7wSM0vACvkY/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc": {
+      "files": [
+        "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg",
+        "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-960.jpg"
+      ],
+      "shows": "Curved butter knife with a fluted handle",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rZ6rCOFlit-BL7JnDOhN_357r01hi_6v/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur": {
+      "files": [
+        "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg",
+        "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-960.jpg"
+      ],
+      "shows": "Diamond cutout serrated serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1fa8urRDB2XXcRJTszYrkrghIMuXsw_v2/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-filigree-cutout-handle-wooden-spoon-1dep8t": {
+      "files": [
+        "workshop-filigree-cutout-handle-wooden-spoon-1dep8t-500.jpg",
+        "workshop-filigree-cutout-handle-wooden-spoon-1dep8t-960.jpg"
+      ],
+      "shows": "Filigree cutout handle spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1dEp8T1PEWYj6vZ7hUY0wFI7u1yzNRUoo/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-fish-shaped-carved-wooden-dish-19uujb": {
+      "files": [
+        "workshop-fish-shaped-carved-wooden-dish-19uujb-500.jpg",
+        "workshop-fish-shaped-carved-wooden-dish-19uujb-960.jpg"
+      ],
+      "shows": "Fish-shaped carved dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/19uUJB5X18DJjqwgysl18beTgngkYA4Oe/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-flat-long-handle-wooden-cooking-spoon-1px_es": {
+      "files": [
+        "workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg",
+        "workshop-flat-long-handle-wooden-cooking-spoon-1px_es-960.jpg"
+      ],
+      "shows": "Flat long-handled cooking spoon",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1PX_es5U8plMoSebhZhSTwz4emlAVa-Tb/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08": {
+      "files": [
+        "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg",
+        "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-960.jpg"
+      ],
+      "shows": "Floral crown filigree cutout serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1bgb08wBiHZ15YRivCm9t7yfqM_2IiMh7/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp": {
+      "files": [
+        "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp-500.jpg",
+        "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp-960.jpg"
+      ],
+      "shows": "Floral crown filigree cutout serving fork, at an angle",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1OkwypJKU9Pc1SAxujX0YQLxqd4iIg4ii/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-fork-handle-openings-detail-1okwyp": {
+      "files": [
+        "workshop-fork-handle-openings-detail-1okwyp-500.jpg"
+      ],
+      "shows": "The pierced handle of a floral crown serving fork, close",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1OkwypJKU9Pc1SAxujX0YQLxqd4iIg4ii/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": "cropped"
+    },
+    "workshop-four-petal-flower-wooden-snack-dish-1wftso": {
+      "files": [
+        "workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg",
+        "workshop-four-petal-flower-wooden-snack-dish-1wftso-960.jpg"
+      ],
+      "shows": "Four-petal flower snack dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1WFtSOYtaeSb7AIEfjqIb0Xx5RQMoOCF-/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-geometric-lattice-fork-handle-detail-162wk9": {
+      "files": [
+        "workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg",
+        "workshop-geometric-lattice-fork-handle-detail-162wk9-960.jpg"
+      ],
+      "shows": "The pierced handle of a geometric lattice serving fork, close",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9": {
+      "files": [
+        "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg",
+        "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-960.jpg"
+      ],
+      "shows": "Geometric openwork lattice serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg": {
+      "files": [
+        "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-500.jpg",
+        "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-960.jpg"
+      ],
+      "shows": "Four-piece cutlery set",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/11XxWgBNBZxyEnPi3U1oVaOPwXAcK-4fr/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk": {
+      "files": [
+        "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg",
+        "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-960.jpg"
+      ],
+      "shows": "Heart openwork jali flat-handled serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1SMUmKoqWdqozhihD0pVTWplB_H4qI5Wj/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x": {
+      "files": [
+        "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-500.jpg",
+        "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"
+      ],
+      "shows": "Heart openwork jali flat-handled serving spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x": {
+      "files": [
+        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg",
+        "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-960.jpg"
+      ],
+      "shows": "The pierced handle of a heart openwork jali serving spoon, close",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk": {
+      "files": [
+        "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg",
+        "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-960.jpg"
+      ],
+      "shows": "Openwork lattice flat-handled serving spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1PzIUkZ8JtRVtYUOlSfs658R79sPJz_OB/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg": {
+      "files": [
+        "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg-500.jpg",
+        "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg-960.jpg"
+      ],
+      "shows": "Paisley openwork serrated-handle spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/19IGbGZYqcZlwPRcG4zSR_NLfIuHumhXN/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k": {
+      "files": [
+        "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg",
+        "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-960.jpg"
+      ],
+      "shows": "Spiral-handled serving spoon with a leaf finial",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1WN77kx476t4X1NgXbQs7Z2ubC798wAGr/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-square-rounded-wooden-dish-detail-1_tkcz": {
+      "files": [
+        "workshop-square-rounded-wooden-dish-detail-1_tkcz-500.jpg",
+        "workshop-square-rounded-wooden-dish-detail-1_tkcz-960.jpg"
+      ],
+      "shows": "Square rounded dish, detail",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1_Tkczv6LJLSk-J5BaGPDVu9kitqykEZ-/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j": {
+      "files": [
+        "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j-500.jpg",
+        "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j-960.jpg"
+      ],
+      "shows": "Teardrop scoop, detail",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1hlV9JnPm-U3eWAWN_5HjYPc94K5MNZ0l/view",
+      "via": null,
+      "retrieved": "2026-12-04",
+      "changes": null
+    },
+    "wrightia-tinctoria-in-flower-nellore": {
+      "files": [
+        "wrightia-tinctoria-in-flower-nellore-500.jpg",
+        "wrightia-tinctoria-in-flower-nellore-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria in flower, photographed at Narasimha Konda near Nellore; the photographer gives its Telugu names as tella pala and reppala",
+      "author": "Lalithamba from India",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Wrightia_tinctoria_(Roxb.)R.Br._-_Flickr_-_lalithamba.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to remove the watermark line at the foot"
+    },
+    "film-story-shaping-block": {
+      "files": [
+        "film-story-shaping-block-500.jpg",
+        "film-story-shaping-block-960.jpg"
+      ],
+      "shows": "Primary shaping: a block worked with a blade and a mallet",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-story-gouge-in-bowl": {
+      "files": [
+        "film-story-gouge-in-bowl-500.jpg",
+        "film-story-gouge-in-bowl-960.jpg"
+      ],
+      "shows": "Rough carving: a spoon’s bowl hollowed with a gouge",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-story-drilling-detail": {
+      "files": [
+        "film-story-drilling-detail-500.jpg"
+      ],
+      "shows": "The film’s stage “drilling for design work”: a blade in the openings of a flat blank",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-story-nakshi-on-nail": {
+      "files": [
+        "film-story-nakshi-on-nail-500.jpg",
+        "film-story-nakshi-on-nail-960.jpg"
+      ],
+      "shows": "Cutting the nakshi: a knife in a pierced handle, braced on a nail",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-story-finishing-handle": {
+      "files": [
+        "film-story-finishing-handle-500.jpg",
+        "film-story-finishing-handle-960.jpg"
+      ],
+      "shows": "Final hand finishing: a pierced handle held against the block",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "film-story-pieces-for-sale": {
+      "files": [
+        "film-story-pieces-for-sale-500.jpg",
+        "film-story-pieces-for-sale-960.jpg"
+      ],
+      "shows": "Pierced forks, spoons, combs and dishes at the workshop exhibition",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": null,
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "kew-udayagiri-carved-spoons-carissa-carandas": {
+      "files": [
+        "kew-udayagiri-carved-spoons-carissa-carandas-500.jpg",
+        "kew-udayagiri-carved-spoons-carissa-carandas-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 49583, catalogued as Carissa carandas, from Udayagiri, Nellore District: three carved spoons with pierced, scrolled handles",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428992046",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "wrightia-tinctoria-turned-lidded-pieces-kew": {
+      "files": [
+        "wrightia-tinctoria-turned-lidded-pieces-kew-500.jpg",
+        "wrightia-tinctoria-turned-lidded-pieces-kew-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 50105, Wrightia tinctoria, from Ajmere: two turned lidded pieces of pale wood",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428996113",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "wrightia-tinctoria-stem-section-kew": {
+      "files": [
+        "wrightia-tinctoria-stem-section-kew-500.jpg",
+        "wrightia-tinctoria-stem-section-kew-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 50216, Wrightia tinctoria, India: a cut piece, pale wood inside dark bark, with its label and a 3 cm scale",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428996436",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "wrightia-tinctoria-end-grain-1932": {
+      "files": [
+        "wrightia-tinctoria-end-grain-1932-500.jpg",
+        "wrightia-tinctoria-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 235, Wrightia tinctoria: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n295",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-lucida-end-grain-1932": {
+      "files": [
+        "gardenia-lucida-end-grain-1932-500.jpg",
+        "gardenia-lucida-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 210, Gardenia lucida: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n157",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-gummifera-end-grain-1932": {
+      "files": [
+        "gardenia-gummifera-end-grain-1932-500.jpg",
+        "gardenia-gummifera-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 211, Gardenia gummifera: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n161",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-latifolia-end-grain-1932": {
+      "files": [
+        "gardenia-latifolia-end-grain-1932-500.jpg",
+        "gardenia-latifolia-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 212, Gardenia latifolia: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n165",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "neem-end-grain-1932": {
+      "files": [
+        "neem-end-grain-1932-500.jpg",
+        "neem-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 87, Azadirachta indica, neem: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. I, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8690/page/n451",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "wrightia-tinctoria-cross-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-cross-section-insidewood-500.jpg",
+        "wrightia-tinctoria-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the cross-section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14855",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "wrightia-tinctoria-tangential-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-tangential-section-insidewood-500.jpg",
+        "wrightia-tinctoria-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the tangential section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14856",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "wrightia-tinctoria-radial-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-radial-section-insidewood-500.jpg",
+        "wrightia-tinctoria-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the radial section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14857",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-cross-section-insidewood": {
+      "files": [
+        "neem-cross-section-insidewood-500.jpg",
+        "neem-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the cross-section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18147",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-tangential-section-insidewood": {
+      "files": [
+        "neem-tangential-section-insidewood-500.jpg",
+        "neem-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the tangential section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18148",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-radial-section-insidewood": {
+      "files": [
+        "neem-radial-section-insidewood-500.jpg",
+        "neem-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the radial section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18149",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-cross-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-cross-section-insidewood-500.jpg",
+        "eugenia-jambolana-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the cross-section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19648",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-tangential-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-tangential-section-insidewood-500.jpg",
+        "eugenia-jambolana-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the tangential section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19649",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-radial-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-radial-section-insidewood-500.jpg",
+        "eugenia-jambolana-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the radial section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19650",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-cross-section-insidewood": {
+      "files": [
+        "carissa-spinarum-cross-section-insidewood-500.jpg",
+        "carissa-spinarum-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the cross-section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78706",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-tangential-section-insidewood": {
+      "files": [
+        "carissa-spinarum-tangential-section-insidewood-500.jpg",
+        "carissa-spinarum-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the tangential section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78708",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-radial-section-insidewood": {
+      "files": [
+        "carissa-spinarum-radial-section-insidewood-500.jpg",
+        "carissa-spinarum-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the radial section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78707",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "gardenia-turgida-end-grain-insidewood": {
+      "files": [
+        "gardenia-turgida-end-grain-insidewood-500.jpg",
+        "gardenia-turgida-end-grain-insidewood-960.jpg"
+      ],
+      "shows": "Ceriscoides turgida, which InsideWood also lists as Gardenia turgida, wood: the end grain, cross-section, lens ×1.5 (InsideWood, specimen LIGNUM AM-LA 075, image IMG00495); photographed by Raimund Aichbauer, International Wood Collectors Society",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=88034",
+      "retrieved": "2026-12-05",
+      "changes": "cropped, made grey",
+      "photographer": "Raimund Aichbauer, International Wood Collectors Society",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    }
+  }
+}

@@ -1,0 +1,545 @@
+<section class="kv-ch" id="reading" data-label="Reading tools" data-rail="Reading" aria-labelledby="reading-h">
+<style>
+#reading .rd-block { margin-top: var(--space-2); }
+#reading .htr { padding: var(--space-5) var(--space-4); background: var(--sunk); border-top: 1px solid var(--ink-1); }
+#reading .htr .rd-d { margin-top: var(--space-1); }
+#reading .htr-demo { margin-top: var(--space-4); padding-inline-start: var(--space-3); border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys { display: grid; gap: var(--space-2); margin: var(--space-4) 0 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#reading .htr-keys li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: var(--space-3); align-items: start; }
+#reading .htr-k { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; margin-top: 2px; border: 1px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); }
+#reading .htr-grades { display: grid; gap: var(--space-1); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+#reading .htr-grades li { display: grid; grid-template-columns: 12px minmax(0, 1fr); gap: var(--space-2); align-items: baseline; }
+#reading .htr-grades .rel { position: relative; top: 1px; }
+#reading .htr-grades b { font: 600 var(--text-label)/1 var(--font-ui); }
+#reading .htr-more { margin-top: var(--space-4); font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+#reading .htr-more a { color: var(--indigo); text-underline-offset: 3px; }
+#reading .rd-h { font: 400 var(--text-h3)/var(--lh-h3) var(--font-headline); color: var(--ink-1); }
+#reading .rd-d { margin-top: var(--space-2); max-width: 60ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#reading .asknext { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; border-top: 1px solid var(--rule); }
+#reading .asknext a { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: var(--space-4); min-height: 44px; padding: var(--space-3) 0; border-bottom: 1px solid var(--rule); color: var(--ink-1); text-decoration: none; }
+#reading .asknext .aq { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
+#reading .asknext .ago { display: inline-flex; align-items: center; gap: 6px; color: var(--indigo); font: 500 var(--text-label)/1 var(--font-ui); }
+#reading .asknext .ago svg { width: 14px; height: 14px; }
+#reading .asknext a:hover .aq { color: var(--indigo-hover); }
+#fig-lang .tl-bar { display: inline-flex; max-width: 100%; margin: 0 0 var(--space-3); border: 1px solid var(--rule-strong); border-radius: var(--radius-control); overflow: hidden; background: var(--raised); }
+#fig-lang .tl-bar[hidden] { display: none; }
+#fig-lang .tl-bar button { display: inline-flex; align-items: center; min-height: var(--segment-h); padding: 0 1rem; border: 0; border-inline-start: 1px solid var(--rule); background: transparent; color: var(--ink-2); font: 500 var(--text-ui)/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
+#fig-lang .tl-bar button:first-child { border-inline-start: 0; }
+#fig-lang .tl-bar button:hover { color: var(--ink-1); background: var(--sunk); }
+#fig-lang .tl-bar button[aria-pressed="true"] { background: var(--indigo); color: var(--on-indigo); }
+#fig-lang .tl-bar button:focus-visible { outline: 2px solid var(--indigo); outline-offset: -4px; }
+#fig-lang .tl-bar button[aria-pressed="true"]:focus-visible { outline-color: var(--on-indigo); }
+#fig-lang .tl-note { max-width: 70ch; margin: 0 0 var(--space-5); font: 400 var(--text-label)/1.55 var(--font-ui); color: var(--ink-2); }
+#fig-lang .tl-panel { padding-top: var(--space-4); border-top: 2px solid var(--ink-1); }
+#fig-lang .tl-panel + .tl-panel { margin-top: var(--space-6); }
+#fig-lang[data-tl-on] .tl-panel + .tl-panel { margin-top: 0; }
+#fig-lang[data-tl-on] .tl-lang { display: none; }
+#fig-lang .tl-lang { margin-bottom: var(--space-3); font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-lang .tl-panel[data-tl="en"] { font-family: var(--font-reading); }
+#fig-lang .tl-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-lang .tl-col { min-width: 0; }
+#fig-lang .tl-h { margin: var(--space-5) 0 0; font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-lang .tl-col > .tl-h:first-child { margin-top: 0; }
+#fig-lang .tl-h a { margin-inline-start: var(--space-2); font-weight: 500; color: var(--indigo); text-underline-offset: 3px; }
+#fig-lang .tl-p, #fig-lang .tl-list, #fig-lang .tl-words dd { margin-top: var(--space-2); font-size: var(--text-body-sm); line-height: var(--script-leading, var(--lh-body-sm)); color: var(--ink-1); }
+#fig-lang .tl-d a { color: var(--indigo); text-underline-offset: 3px; }
+#fig-lang .tl-go { color: var(--indigo); text-underline-offset: 3px; white-space: nowrap; }
+#fig-lang .tl-go:hover { color: var(--indigo-hover); }
+#fig-lang .tl-d { margin-top: var(--space-1); font-size: var(--text-label); line-height: var(--script-leading, 1.5); color: var(--ink-2); }
+#fig-lang .tl-list { display: grid; gap: var(--space-2); padding-inline-start: 1.4em; }
+#fig-lang .tl-words { display: grid; gap: var(--space-3); margin: var(--space-2) 0 0; }
+#fig-lang .tl-words div { padding-top: var(--space-2); border-top: 1px solid var(--rule); }
+#fig-lang .tl-words dt { font-size: var(--text-body-sm); font-weight: 600; line-height: var(--script-leading, 1.4); color: var(--ink-1); }
+#fig-lang .tl-words dd { margin-inline-start: 0; margin-top: 2px; }
+#fig-lang .tl-en, #fig-lang .kv-figref { font-family: var(--font-reading); }
+#fig-lang .tl-h .tl-en { font-family: var(--font-ui); }
+#fig-lang .tl-panel[data-tl="ur"] .tl-p, #fig-lang .tl-panel[data-tl="ur"] .tl-list, #fig-lang .tl-panel[data-tl="ur"] .tl-words dd { font-size: calc(var(--text-body-sm) * 1.05); }
+#fig-story .sp-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: var(--space-2) 0 0; padding: 0; list-style: none; }
+#fig-story .sp { min-width: 0; }
+#fig-story .sp-f { display: flex; flex-direction: column; height: 100%; margin: 0; border: 2px solid var(--ink-1); border-radius: var(--radius-plate); background: var(--raised); overflow: hidden; }
+#fig-story .sp-ph { aspect-ratio: 4 / 3; background: var(--sunk); }
+#fig-story .sp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#fig-story .sp-cap { flex: 1 0 auto; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--space-3); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-story .sp-n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: 1px; border: 1.5px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums; }
+#fig-story .sp-credits { display: grid; gap: var(--space-1); margin-top: var(--space-4); }
+#fig-story .sp-credits p { margin: 0; font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-2); }
+#fig-quiz .qz-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
+#fig-quiz .qz { display: flex; flex-direction: column; min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
+#fig-quiz .qz-n { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: lining-nums; }
+#fig-quiz .qz-q { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-quiz .qz-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
+#fig-quiz .qz-opts button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--chip-h); padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--ground); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; text-align: start; }
+#fig-quiz .qz-opts button:hover { border-color: var(--ink-1); }
+#fig-quiz .qz-opts button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-quiz .qz-mark:empty { display: none; }
+#fig-quiz .qz-mark { font: 400 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); }
+#fig-quiz .qz-ans { margin-top: var(--space-3); }
+#fig-quiz .qz-ans > summary { display: inline-flex; align-items: center; min-height: 2rem; cursor: pointer; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+#fig-quiz .qz-ans[open] > summary { color: var(--ink-2); text-decoration: none; }
+#fig-quiz .qz-ans p { margin-top: var(--space-2); padding-inline-start: 12px; border-inline-start: 2px solid var(--turmeric); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-words .fig-key { margin-bottom: var(--space-4); }
+#fig-words .gl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); margin: 0; }
+#fig-words .gl-e { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-1); padding-block: var(--space-3); border-top: 1px solid var(--rule); min-width: 0; }
+#fig-words .gl-e[hidden] { display: none; }
+#fig-words dt { font: 400 1.0625rem/1.35 var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-words dt i { font-style: italic; }
+#fig-words .gl-te { display: block; margin-top: 2px; font-size: calc(1rem * var(--script-scale, 1.08)); line-height: var(--script-leading, 1.75); color: var(--ink-1); }
+#fig-words dd { margin: 0; min-width: 0; }
+#fig-words .gl-g { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-words .gl-pic { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-3); align-items: start; margin: var(--space-3) 0 0; }
+#fig-words .gl-pic .ph { width: 72px; height: 72px; }
+#fig-words .gl-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#fig-words .gl-pic figcaption { margin: 0; min-width: 0; }
+#fig-words .gl-pic .cap { font: italic 400 var(--text-caption)/1.4 var(--font-reading); color: var(--ink-2); }
+#fig-words .gl-pic .credit { margin-top: 4px; padding-top: 4px; }
+#fig-words .gl-by + .gl-g { display: block; margin-top: var(--space-2); }
+#fig-words .gl-te span + span::before { content: " · "; color: var(--ink-3); }
+#fig-words .gl-by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-quiz .qz-ans b { font-weight: 600; }
+@media (pointer: coarse) { #fig-lang .tl-bar button { min-height: var(--segment-h-touch); } #fig-quiz .qz-opts button { min-height: var(--chip-h-touch); } }
+@media (forced-colors: active) { #fig-lang .tl-bar button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
+@media (min-width: 640px) { #fig-story .sp-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5); } #fig-story .sp-wide { grid-column: 1 / -1; } #fig-story .sp-wide .sp-ph { aspect-ratio: 2 / 1; } #fig-words .gl-e { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--space-3); } }
+@media (min-width: 768px) { #fig-words .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { #fig-quiz .qz-list { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; } #fig-quiz .qz-list > .qz:last-child:nth-child(odd) { grid-column: 1 / -1; } #fig-lang .tl-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-7); } }
+@media print { #fig-words .fig-key { display: none; } #fig-words .gl-e[hidden] { display: grid; } #fig-quiz .qz-ans > summary { display: none; } #fig-quiz .qz-ans::details-content { content-visibility: visible; display: block; } #fig-lang .tl-bar { display: none; } #fig-lang .tl-panel[hidden] { display: block; } #fig-lang[data-tl-on] .tl-lang { display: block; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="reading-h">The page in Telugu and Urdu, retold for a student</h2>
+<p class="t-lede"><span class="s" data-src="8c3462b7">An Udayagiri artisan at the Centre’s workshop said the artisans speak Hindi and Telugu without difficulty, and that in states whose languages they do not know, such as Karnataka and Tamil Nadu, they speak Hindi.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<div class="htr" role="group" aria-labelledby="reading-how-h">
+<h3 class="rd-h" id="reading-how-h">How to read this page</h3>
+<p class="rd-d">Every numeral opens a source. Try it on this sentence:</p>
+<p class="htr-demo"><span class="s" data-src="edbaec5a">Pearson and Brown, quoted in Indian Woods, say neem timber seasons well, better than its somewhat coarse grain would suggest, even when converted from green logs.</span></p>
+<ol class="htr-keys">
+<li><span class="htr-k" aria-hidden="true">a</span><span>The numerals after a sentence name its sources, numbered as they first appear on the page and the same in every chapter.</span></li>
+<li><span class="htr-k" aria-hidden="true">b</span><span>Press one, and it opens each source’s own words, quoted exactly.</span></li>
+<li><span class="htr-k" aria-hidden="true">c</span><span>Under the quote is where it sits in the source: a page, a line, a slide or a section.</span></li>
+<li><span class="htr-k" aria-hidden="true">d</span><div><p>Then its grade, which says what kind of evidence it is. The page classes each work by what it is:</p>
+<ul class="htr-grades">
+<li><span class="rel A" aria-hidden="true"></span><span><b>A</b>, a peer-reviewed journal article or conference paper, a statute or regulation, or a standard;</span></li>
+<li><span class="rel B" aria-hidden="true"></span><span><b>B</b>, a government or intergovernmental record, a university, research-institute or design-school publication, a museum record, a scholarly book or historical primary, or a reference work by a named publisher;</span></li>
+<li><span class="rel C" aria-hidden="true"></span><span><b>C</b>, the general web, the press among it;</span></li>
+<li><span class="rel D" aria-hidden="true"></span><span><b>D</b>, unknown.</span></li>
+</ul></div></li>
+</ol>
+<p class="htr-more">The words of Udayagiri’s artisans come from the Centre’s 2026 workshop, quoted as its transcripts record them. From 1200 px wide the margin beside each passage lists its sources by number. <a href="#sources">Every source, numbered once</a> lists them all.</p>
+</div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-lang" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-lang.js" data-facts="82f85416 ddd0f010 e8c87621 1ad69dd5 af628651 e01f300e 3e258d84 9275ca62 9ca15924 aee29703 089f864a 05ca44c5 0e5ebcf1 a39e29f2 9e0368ad 0c0b43b5 ffee10e8 c8d2596a 7ead2c3e 0f12b21d 2b3f6fcb 767c6912 8f93d95d adc1d442 69e7062d 53a5f022 a3ca10d5 63cf8a3d 1e5eb2ea ba0fdc1e 3d5bb3dd ce3b3769 45e83ad4 d1c99545" aria-labelledby="fig-lang-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-lang-t">The answer, two chapters’ openings and a student version, in Telugu and Urdu</h3>
+<p class="chart-dek">Choose a language. In Telugu and Urdu every numeral stays, and each still opens its source’s own words, in English.</p>
+</figcaption>
+<div class="fig-body">
+<div class="tl-bar" role="toolbar" aria-label="Language of the passages" hidden><button type="button" data-tl="en" aria-pressed="true">English</button><button type="button" data-tl="te" aria-pressed="false"><span class="ui" lang="te" data-script="Telu">తెలుగు</span></button><button type="button" data-tl="ur" aria-pressed="false"><span class="ui" lang="ur" data-script="Aran" dir="rtl">اردو</span></button></div>
+<p class="tl-note"><span lang="te" data-script="Telu">తెలుగు</span> and <bdi lang="ur" data-script="Aran" dir="rtl">اردو</bdi> are KalaVigyan’s machine translation of the English, sentence by sentence, checked by a second reading, not yet by a person who reads the language. Telugu, because the carvers speak it, as this chapter’s first sentence says; Urdu, because it is the language whose dictionary glosses their pattern words, <a class="kv-figref inline" href="#fig-words" data-fig-ref></a>. The craft’s name, the names of people, places and works, every number and every citation stay as they are in English, and quotes stay in English. Telugu script is given for a craft word only where Brown’s Telugu-English dictionary prints it; no reviewed source on this page prints the craft’s words in Nastaliq, so in Urdu they stay in Latin letters.</p>
+<div class="tl-panel" data-tl="en" lang="en" dir="ltr">
+<p class="tl-lang ui">English</p>
+<div class="tl-cols">
+<div class="tl-col">
+<h4 class="tl-h">The answer and two chapters’ openings, in English</h4>
+<p class="tl-d">In English these are the page as written: <a href="#opening">the answer</a> at its top, and the openings of <a href="#answer">chapter 1</a> and of <a href="#forest">the forest’s chapter</a>. Choose <span lang="te" data-script="Telu">తెలుగు</span> or <bdi lang="ur" data-script="Aran" dir="rtl">اردو</bdi> to read all three, and the student version, in that language.</p>
+<h4 class="tl-h">The student version</h4>
+<p class="tl-d">For a reader of 14 to 17: the answer in six plain sentences, then one sentence for each chapter, then four words that can mislead. Each sentence is cited as the page’s are.</p>
+<h4 class="tl-h">The answer, simply</h4>
+<ol class="tl-list">
+<li><span class="s" data-src="82f85416 ddd0f010">In Udayagiri, carvers make spoons, forks, knives and bowls, meant for use as much as for show, from wood brought from the Durgampalli hills nearby.</span></li>
+<li><span class="s" data-src="089f864a">The pattern goes on the handle: holes are drilled to the design, and files finish them.</span> <a class="kv-figref inline" href="#fig-gi-set" data-fig-ref></a></li>
+<li><span class="s" data-src="05ca44c5">A long handle is likely to be stronger with its grain running along it; the thin strips of wood between its holes are its weak spots, because so little wood is left there.</span> <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a></li>
+<li><span class="s" data-src="0e5ebcf1">In bending tests, wood is weaker the more its grain slopes, until, straight across the grain, it keeps about a tenth of its strength along it.</span> <a class="kv-figref inline" href="#fig-gr-bend" data-fig-ref></a></li>
+<li><span class="s" data-src="9e0368ad">Soaking softens the wood, an artisan explained, so that it breaks, cracks and bends less while it is shaped.</span> <a class="kv-figref inline" href="#fig-water-soak" data-fig-ref></a></li>
+<li><span class="s" data-src="af628651">Men once did this work; now mostly women do.</span></li>
+</ol>
+<h4 class="tl-h">Words that can mislead</h4>
+<dl class="tl-words">
+<div><dt><i>devadari</i></dt><dd><span class="s" data-src="1e5eb2ea">A local name for the tree botanists call <i class="bot">Erythroxylum monogynum</i>, or bastard sandal; it is not the deodar.</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></dd></div>
+<div><dt>soft</dt><dd><span class="s" data-src="ba0fdc1e 3d5bb3dd">Devadari is among the soft woods the carvers use, yet Indian Woods calls the wood of <i class="bot">Erythroxylum monogynum</i> very hard.</span> <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a></dd></div>
+<div><dt><i>nardi</i></dt><dd><span class="s" data-src="ce3b3769">The GI application lists nardi and the other woods without their botanical names.</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></dd></div>
+<div><dt><i>badisa</i></dt><dd><span class="s" data-src="45e83ad4 d1c99545">Brown’s Telugu-English dictionary calls the badisa a carpenter’s adze; the GI’s list of tools calls it an axe.</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></dd></div>
+</dl>
+</div>
+<div class="tl-col">
+<h4 class="tl-h">Then one sentence for each chapter</h4>
+<ol class="tl-list" start="7">
+<li><span class="s" data-src="0c0b43b5">The carvers turn down other woods, artisans said, because those crack, stay stringy and are soon eaten by insects; their own wood is white and clean when peeled.</span> <a class="tl-go" href="#woods">Woods</a></li>
+<li><span class="s" data-src="ffee10e8">The stuff every wood is made of is about one and a half times as heavy as water, yet most dry wood floats, because the hollows in its cells, and its pores, take up part of it.</span> <a class="tl-go" href="#cells">Cells</a></li>
+<li><span class="s" data-src="c8d2596a">One piece takes two to eight days to make, by one or two artisans.</span> <a class="tl-go" href="#making">Making</a></li>
+<li><span class="s" data-src="7ead2c3e">The Centre’s report names the places of a piece likely to be weakest in use: thin handles, a fork’s prongs, the join of a spoon’s bowl and handle, and the bridges between the holes.</span> <a class="tl-go" href="#grain">Grain</a></li>
+<li><span class="s" data-src="0f12b21d">A finished piece gets no colour and no polish, one artisan said: it is finished with paper and kept in a cover so that dust does not fall on it.</span> <a class="tl-go" href="#surface">Surface</a></li>
+<li><span class="s" data-src="2b3f6fcb">For a craft wood bank, trees of the woods the craft needs are grown on two acres, and their branches and parts of their trunks are cut so that the trees grow back.</span> <a class="tl-go" href="#forest">Forest</a></li>
+<li><span class="s" data-src="767c6912">The GI application places Udayagiri 100 km west of Nellore city, 270 km from Chennai and 460 km from Hyderabad.</span> <a class="tl-go" href="#place">Place</a></li>
+<li><span class="s" data-src="8f93d95d">Gamble wrote that spoons and combs are made of the wood of two kinds of <i class="bot">Carissa</i>, especially at Udayagiri in Nellore.</span> <a class="tl-go" href="#history">History</a></li>
+<li><span class="s" data-src="adc1d442">The craft’s registration as a geographical indication, certificate number 288, is valid until 5 March 2035.</span> <a class="tl-go" href="#market">Market</a></li>
+<li><span class="s" data-src="69e7062d">At the Centre’s 2026 workshop, an artisan said the work is done by 380 women and 20 men.</span> <a class="tl-go" href="#people">People</a></li>
+<li><span class="s" data-src="53a5f022">The Centre’s report lists the carvers’ ways that still need testing, among them the four-day soak, which way the grain runs, and the drilling.</span> <a class="tl-go" href="#what-if">What if</a></li>
+<li><span class="s" data-src="a3ca10d5 63cf8a3d">Channapatna’s toys are made mostly from ivory wood, <i class="bot">Wrightia tinctoria</i>, and Gamble gives pala-parki among that tree’s Telugu names.</span> <a class="tl-go" href="#kin">Kin</a></li>
+</ol>
+</div>
+</div>
+</div>
+<div class="tl-panel" data-tl="te" lang="te" data-script="Telu" dir="ltr">
+<p class="tl-lang ui"><span class="ui" lang="te" data-script="Telu">తెలుగు</span></p>
+<div class="tl-cols">
+<div class="tl-col">
+<h4 class="tl-h">జవాబు, పేజీ మొదలయ్యే విధంగా</h4>
+<p class="tl-p"><span class="s" data-src="82f85416 ddd0f010"><span class="tl-en" lang="en" dir="ltr">Udayagiri wooden cutlery</span> అంటే చక్కగా చెక్కిన చెంచాలు, ఫోర్కులు, కత్తులు, గిన్నెలు; ఇవి అలంకారానికి ఎంత తగినవో వాడుకకూ అంతే తగినవి, పట్టణానికి దగ్గరలోని <span class="tl-en" lang="en" dir="ltr">Durgampalli</span> కొండల చెక్కతో తయారవుతాయి.</span> <span class="s" data-src="e8c87621">దీని వస్తువులు తీగలు, పూల నమూనాలు ఉన్న పర్షియన్ అలంకార రూపాలతో గుర్తింపు పొందుతాయి.</span> <span class="s" data-src="1ad69dd5">ఇక్కడి చెక్కడం పనివారు సుమారు 200 నమూనాలు సిద్ధం చేస్తారని <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> కళాకారులలో ఒకరు కేంద్రానికి చెప్పారు.</span> <span class="s" data-src="af628651">ఒకప్పుడు ఇది పురుషుల చేతివృత్తి; ఇప్పుడు దీని రూపకల్పన, తయారీ ఎక్కువగా స్త్రీలే చేస్తున్నారు.</span> <span class="s" data-src="e01f300e">ఇది దరఖాస్తు సంఖ్య 522 కింద నమోదైన భౌగోళిక సూచిక.</span></p>
+<h4 class="tl-h">మొదటి అధ్యాయం, అది మొదలయ్యే విధంగా<a href="#answer">అధ్యాయం చదవండి</a></h4>
+<p class="tl-p"><span class="s" data-src="05ca44c5">పొడవైన <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> పిడిలో చెక్క నార దాని పొడవు వెంబడి సాగితే అది బలంగా ఉండే అవకాశం ఎక్కువని, దాని తొలిచిన రంధ్రాల మధ్య వంతెనల్లో చాలా తక్కువ చెక్క మిగులుతుంది కాబట్టి అవి దుర్బలంగా ఉంటాయని కేంద్రం నివేదిక తర్కిస్తుంది.</span> <span class="s" data-src="0e5ebcf1">వాలు నార ఉన్న చెక్కపై వంచే పరీక్షలు అనుసరించే వక్రరేఖపై, నారకు అడ్డంగా ఉండే బలం నార వెంబడి ఉండే బలంలో పదో వంతు.</span> <span class="s" data-src="a39e29f2">చెక్క గీత ఎంత దూరం సాగుతుందో దాన్ని బట్టి చెక్కడం పనివారు చెక్కను కోస్తారని, వంపు ఉన్న వస్తువు చేయడానికి కొంచెం వంగిన ముక్కను వాడతారని కళాకారులలో ఒకరు చెప్పారు.</span></p>
+<h4 class="tl-h">అడవి, దాని అధ్యాయం మొదలయ్యే విధంగా<a href="#forest">అధ్యాయం చదవండి</a></h4>
+<p class="tl-p"><span class="s" data-src="3e258d84">కట్లరీకి వాడే చెక్కలు <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> కోట ప్రాంతంలో దొరుకుతాయని <span class="tl-en" lang="en" dir="ltr">GI</span> దరఖాస్తు చెబుతుంది; <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> అడవిని నాణ్యమైన చెక్కల భాండాగారం అని పేర్కొంటుంది.</span> <span class="s" data-src="9275ca62"><span class="tl-en" lang="en" dir="ltr">Rapur</span> తాలూకా అడవి <span class="tl-en" lang="en" dir="ltr">Atmakur</span>, <span class="tl-en" lang="en" dir="ltr">Udayagiri</span>, <span class="tl-en" lang="en" dir="ltr">Kanigiri</span> గుండా ఉత్తరానికి విస్తరించి ఉందని, <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> తాలూకా వాయువ్యంలో విడిగా ఉన్న ఒక కొండల వరుసకూ <span class="tl-en" lang="en" dir="ltr">Veligonda</span> కొండలకూ మధ్య ప్రాంతం చాలా అడవిగా, అనారోగ్యకరంగా ఉంటుందని 1873 నాటి <span class="tl-en" lang="en" dir="ltr">Boswell’s Manual</span> చెబుతుంది.</span></p>
+<p class="tl-p"><span class="s" data-src="9ca15924"><span class="tl-en" lang="en" dir="ltr">Udayagiri</span> దుర్గం తన మాతృ శ్రేణికి సుమారు ఎనిమిది మైళ్ల దూరంలో ఉన్నా, ప్రాథమికంగా పడమటి కొండల రాళ్లకున్న నిర్మాణం, స్వభావమే గల రాళ్లతో ఏర్పడిందని 1873లో <span class="tl-en" lang="en" dir="ltr">Boswell</span> రాశారు.</span> <span class="s" data-src="aee29703"><span class="tl-en" lang="en" dir="ltr">Udayagiri</span> కొండలు పచ్చని వృక్షసంపదతో, జలపాతాలతో నిండి ఉంటాయని జిల్లా చెబుతుంది; అక్కడ ఔషధ మొక్కలు ఎక్కువగా ఉండటంతో చాలామంది వాటిని <span class="tl-en" lang="en" dir="ltr">Sanjeeva</span> కొండలు అంటారు.</span></p>
+<h4 class="tl-h">విద్యార్థుల కోసం</h4>
+<p class="tl-d">14 నుంచి 17 ఏళ్ల పాఠకుల కోసం: జవాబు ఆరు సరళమైన వాక్యాల్లో, తర్వాత ప్రతి అధ్యాయానికి ఒక వాక్యం, చివరగా తప్పుదారి పట్టించగల నాలుగు మాటలు. ప్రతి వాక్యానికీ పేజీలోని వాక్యాల లాగే ఆధారాలు ఉన్నాయి.</p>
+<h4 class="tl-h">జవాబు, సరళంగా</h4>
+<ol class="tl-list">
+<li><span class="s" data-src="82f85416 ddd0f010"><span class="tl-en" lang="en" dir="ltr">Udayagiri</span> పట్టణంలో చెక్కడం పనివారు దగ్గరలోని <span class="tl-en" lang="en" dir="ltr">Durgampalli</span> కొండల చెక్కతో చెంచాలు, ఫోర్కులు, కత్తులు, గిన్నెలు చేస్తారు; అవి వాడుకకూ పనికొస్తాయి, అందంగానూ ఉంటాయి.</span></li>
+<li><span class="s" data-src="089f864a">నమూనాను పిడి మీద చెక్కుతారు: డిజైన్‌కు తగినట్టు రంధ్రాలు వేసి, తర్వాత ఆకురాళ్లతో వాటిని తీర్చిదిద్దుతారు.</span> <a class="kv-figref inline" href="#fig-gi-set" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="05ca44c5">పొడవైన పిడిలో చెక్క నార దాని పొడవు వెంబడి ఉంటే అది బలంగా ఉండే అవకాశం ఎక్కువ; రంధ్రాల మధ్య మిగిలే సన్నని చెక్క వంతెనలే దాని బలహీనమైన చోట్లు.</span> <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="0e5ebcf1">వంచి చూసే పరీక్షల్లో, నార ఎంత ఏటవాలుగా ఉంటే చెక్క అంత బలహీనమవుతుంది; నార పూర్తిగా అడ్డంగా ఉన్నప్పుడు, నార వెంబడి ఉండే బలంలో సుమారు పదో వంతు మాత్రమే ఉంటుంది.</span> <a class="kv-figref inline" href="#fig-gr-bend" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="9e0368ad">చెక్కను నానబెడితే అది మెత్తబడుతుందని, దాంతో ఆకారం ఇచ్చేటప్పుడు అది విరగడం, పగలడం, వంగడం తగ్గుతాయని కళాకారులలో ఒకరు వివరించారు.</span> <a class="kv-figref inline" href="#fig-water-soak" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="af628651">ఒకప్పుడు ఈ పని మగవారు చేసేవారు; ఇప్పుడు ఎక్కువగా స్త్రీలు చేస్తున్నారు.</span></li>
+</ol>
+</div>
+<div class="tl-col">
+<h4 class="tl-h">తర్వాత ప్రతి అధ్యాయానికి ఒక వాక్యం</h4>
+<ol class="tl-list" start="7">
+<li><span class="s" data-src="0c0b43b5">ఇతర చెక్కలు పగులుతాయని, పీచుగా ఉండిపోతాయని, వాటిని పురుగులు త్వరగా తినేస్తాయని, అందుకే చెక్కడం పనివారు వాటిని వద్దంటారని కళాకారులు చెప్పారు; వారి సొంత చెక్క తొక్క తీస్తే తెల్లగా, శుభ్రంగా వస్తుంది.</span> <a class="tl-go" href="#woods">చెక్కలు</a></li>
+<li><span class="s" data-src="ffee10e8">ఏ చెట్టు చెక్క అయినా, అది తయారైన పదార్థం నీటి కంటే సుమారు ఒకటిన్నర రెట్లు బరువైనది; అయినా ఎండిన చెక్క చాలావరకు నీటిపై తేలుతుంది, ఎందుకంటే దాని కణాల్లోని ఖాళీలు, రంధ్రాలు దానిలో కొంత భాగాన్ని ఆక్రమిస్తాయి.</span> <a class="tl-go" href="#cells">కణాలు</a></li>
+<li><span class="s" data-src="c8d2596a">ఒక వస్తువు తయారవడానికి రెండు నుంచి ఎనిమిది రోజులు పడుతుంది; దాన్ని ఒకరు లేదా ఇద్దరు కళాకారులు చేస్తారు.</span> <a class="tl-go" href="#making">తయారీ</a></li>
+<li><span class="s" data-src="7ead2c3e">వాడుకలో ఒక వస్తువులో అత్యంత బలహీనంగా ఉండగల చోట్లను కేంద్రం నివేదిక పేర్కొంటుంది: సన్నని పిడులు, ఫోర్కు పళ్లు, చెంచా గిన్నె పిడిని కలిసే చోటు, రంధ్రాల మధ్య వంతెనలు.</span> <a class="tl-go" href="#grain">నార</a></li>
+<li><span class="s" data-src="0f12b21d">పూర్తయిన వస్తువుకు రంగు గానీ పాలిష్ గానీ వేయరని కళాకారులలో ఒకరు చెప్పారు: దాన్ని కాగితంతో తీర్చిదిద్ది, దుమ్ము పడకుండా ఒక కవరులో ఉంచుతారు.</span> <a class="tl-go" href="#surface">ఉపరితలం</a></li>
+<li><span class="s" data-src="2b3f6fcb">చేతివృత్తి కోసం ఒక చెక్క బ్యాంకుగా, అవసరమైన రకాల చెక్కనిచ్చే చెట్లను రెండు ఎకరాల్లో పెంచుతారు; చెట్లు మళ్లీ పెరిగేలా వాటి కొమ్మలనూ కాండాల్లో కొంత భాగాన్నీ కోస్తారు.</span> <a class="tl-go" href="#forest">అడవి</a></li>
+<li><span class="s" data-src="767c6912"><span class="tl-en" lang="en" dir="ltr">GI</span> దరఖాస్తు ప్రకారం <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> <span class="tl-en" lang="en" dir="ltr">Nellore</span> నగరానికి <span class="tl-en" lang="en" dir="ltr">100 km</span> పడమరగా, <span class="tl-en" lang="en" dir="ltr">Chennai</span> నుంచి <span class="tl-en" lang="en" dir="ltr">270 km</span>, <span class="tl-en" lang="en" dir="ltr">Hyderabad</span> నుంచి <span class="tl-en" lang="en" dir="ltr">460 km</span> దూరంలో ఉంది.</span> <a class="tl-go" href="#place">ప్రదేశం</a></li>
+<li><span class="s" data-src="8f93d95d">చెంచాలు, దువ్వెనలు రెండు రకాల <span class="tl-en" lang="en" dir="ltr"><i class="bot">Carissa</i></span> చెక్కతో తయారవుతాయని, ముఖ్యంగా <span class="tl-en" lang="en" dir="ltr">Nellore</span>లోని <span class="tl-en" lang="en" dir="ltr">Udayagiri</span>లో అని <span class="tl-en" lang="en" dir="ltr">Gamble</span> రాశారు.</span> <a class="tl-go" href="#history">చరిత్ర</a></li>
+<li><span class="s" data-src="adc1d442">భౌగోళిక సూచికగా ఈ చేతివృత్తి నమోదు, ధ్రువపత్రం సంఖ్య 288, <span class="tl-en" lang="en" dir="ltr">5 March 2035</span> వరకు చెల్లుతుంది.</span> <a class="tl-go" href="#market">మార్కెట్</a></li>
+<li><span class="s" data-src="69e7062d">కేంద్రం 2026 వర్క్‌షాప్‌లో, ఈ పనిని 380 మంది స్త్రీలు, 20 మంది పురుషులు చేస్తున్నారని కళాకారులలో ఒకరు చెప్పారు.</span> <a class="tl-go" href="#people">ప్రజలు</a></li>
+<li><span class="s" data-src="53a5f022">ఇంకా పరీక్షించాల్సిన చెక్కడం పనివారి పద్ధతులను కేంద్రం నివేదిక పేర్కొంటుంది; వాటిలో నాలుగు రోజుల నానబెట్టడం, నార ఏ వైపు సాగుతుందన్నది, రంధ్రాలు వేయడం ఉన్నాయి.</span> <a class="tl-go" href="#what-if">ఒకటి మారిస్తే</a></li>
+<li><span class="s" data-src="a3ca10d5 63cf8a3d"><span class="tl-en" lang="en" dir="ltr">Channapatna</span> బొమ్మలు ఎక్కువగా <span class="tl-en" lang="en" dir="ltr">ivory wood</span> అనే <span class="tl-en" lang="en" dir="ltr"><i class="bot">Wrightia tinctoria</i></span> చెక్కతో తయారవుతాయి; ఆ చెట్టు తెలుగు పేర్లలో ఒకటిగా <span class="tl-en" lang="en" dir="ltr">pala-parki</span>ని <span class="tl-en" lang="en" dir="ltr">Gamble</span> ఇస్తారు.</span> <a class="tl-go" href="#kin">బంధు వృత్తులు</a></li>
+</ol>
+<h4 class="tl-h">తప్పుదారి పట్టించగల మాటలు</h4>
+<dl class="tl-words">
+<div><dt><span class="tl-en" lang="en" dir="ltr"><i>devadari</i></span></dt><dd><span class="s" data-src="1e5eb2ea"><span class="tl-en" lang="en" dir="ltr">devadari</span> అంటే <span class="tl-en" lang="en" dir="ltr"><i class="bot">Erythroxylum monogynum</i></span> అనే చెట్టు; దీన్ని ఇంగ్లీషులో <span class="tl-en" lang="en" dir="ltr">bastard sandal</span> అంటారు; ఇది <span class="tl-en" lang="en" dir="ltr">deodar</span> కాదు.</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt>మెత్తని, <span class="tl-en" lang="en" dir="ltr">soft</span></dt><dd><span class="s" data-src="ba0fdc1e 3d5bb3dd">చెక్కడం పనివారు వాడే మెత్తని చెక్కల్లో <span class="tl-en" lang="en" dir="ltr">devadari</span> ఒకటి; అయినా <span class="tl-en" lang="en" dir="ltr">Indian Woods</span> అనే గ్రంథం <span class="tl-en" lang="en" dir="ltr"><i class="bot">Erythroxylum monogynum</i></span> చెక్కను చాలా గట్టిదని చెబుతుంది.</span> <a class="kv-figref inline" href="#fig-differ" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt><span class="tl-en" lang="en" dir="ltr"><i>nardi</i></span></dt><dd><span class="s" data-src="ce3b3769"><span class="tl-en" lang="en" dir="ltr">GI</span> దరఖాస్తు <span class="tl-en" lang="en" dir="ltr">nardi</span> చెక్కనూ మిగతా చెక్కలనూ వాటి వృక్షశాస్త్ర పేర్లు లేకుండానే పేర్కొంటుంది.</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt>బాడిస, <span class="tl-en" lang="en" dir="ltr"><i>badisa</i></span></dt><dd><span class="s" data-src="45e83ad4 d1c99545"><span class="tl-en" lang="en" dir="ltr">Brown</span> తెలుగు-ఇంగ్లీషు నిఘంటువు బాడిసకు ‘<span class="tl-en" lang="en" dir="ltr">a carpenter’s adze</span>’ అని అర్థం ఇస్తుంది; <span class="tl-en" lang="en" dir="ltr">GI</span> పనిముట్ల జాబితా దాన్ని ‘<span class="tl-en" lang="en" dir="ltr">axe</span>’ అంటుంది.</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref dir="ltr"></a></dd></div>
+</dl>
+</div>
+</div>
+</div>
+<div class="tl-panel" data-tl="ur" lang="ur" data-script="Aran" dir="rtl">
+<p class="tl-lang ui"><span class="ui" lang="ur" data-script="Aran" dir="rtl">اردو</span></p>
+<div class="tl-cols">
+<div class="tl-col">
+<h4 class="tl-h">جواب، جیسے صفحہ شروع ہوتا ہے</h4>
+<p class="tl-p"><span class="s" data-src="82f85416 ddd0f010"><span class="tl-en" lang="en" dir="ltr">Udayagiri wooden cutlery</span> باریکی سے تراشے گئے چمچوں، کانٹوں، چھریوں اور پیالوں پر مشتمل ہے، جو جتنی کارآمد ہے اتنی ہی آرائشی بھی، اور قصبے کے قریب <span class="tl-en" lang="en" dir="ltr">Durgampalli</span> کی پہاڑیوں کی لکڑی سے بنتی ہے۔</span> <span class="s" data-src="e8c87621">اس کی چیزیں بیلوں اور پھولوں والے فارسی نقوش سے پہچانی جاتی ہیں۔</span> <span class="s" data-src="1ad69dd5"><span class="tl-en" lang="en" dir="ltr">Udayagiri</span> کے ایک کاریگر نے مرکز کو بتایا کہ یہاں لکڑی تراشنے والے تقریباً 200 ڈیزائن تیار کرتے ہیں۔</span> <span class="s" data-src="af628651">کبھی یہ مردوں کا ہنر تھا؛ اب اس کی ڈیزائننگ اور تیاری زیادہ تر عورتیں کرتی ہیں۔</span> <span class="s" data-src="e01f300e">یہ درخواست نمبر 522 کے تحت رجسٹرڈ جغرافیائی نشان ہے۔</span></p>
+<h4 class="tl-h">پہلا باب، جیسے وہ شروع ہوتا ہے<a href="#answer">باب پڑھیے</a></h4>
+<p class="tl-p"><span class="s" data-src="05ca44c5">مرکز کی رپورٹ کا استدلال ہے کہ <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> کا لمبا دستہ غالباً تب زیادہ مضبوط ہوتا ہے جب لکڑی کا ریشہ اس کی لمبائی کے ساتھ چلے، اور اس کے چھیدے گئے سوراخوں کے درمیان کے پل نازک ہیں کیونکہ ان میں بہت کم لکڑی بچتی ہے۔</span> <span class="s" data-src="0e5ebcf1">ترچھے ریشے والی لکڑی پر موڑنے کی آزمائشیں جس منحنی خط پر چلتی ہیں، اس پر ریشے کے آر پار کی مضبوطی ریشے کے ساتھ کی مضبوطی کا دسواں حصہ ہے۔</span> <span class="s" data-src="a39e29f2">ایک کاریگر نے بتایا کہ تراشنے والے لکڑی کو اس حساب سے کاٹتے ہیں کہ اس کی لکیر کتنی دور تک جاتی ہے، اور خم دار چیز بنانے کے لیے ہلکا سا مڑا ہوا ٹکڑا استعمال کرتے ہیں۔</span></p>
+<h4 class="tl-h">جنگل، جیسے اس کا باب شروع ہوتا ہے<a href="#forest">باب پڑھیے</a></h4>
+<p class="tl-p"><span class="s" data-src="3e258d84"><span class="tl-en" lang="en" dir="ltr">GI</span> درخواست کہتی ہے کہ کٹلری میں استعمال ہونے والی لکڑیاں <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> قلعے کے علاقے میں ملتی ہیں، اور <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> کے جنگل کو عمدہ لکڑی کا ذخیرہ کہتی ہے۔</span> <span class="s" data-src="9275ca62">1873 کا <span class="tl-en" lang="en" dir="ltr">Boswell’s Manual</span> کہتا ہے کہ <span class="tl-en" lang="en" dir="ltr">Rapur</span> تعلقے کا جنگل <span class="tl-en" lang="en" dir="ltr">Atmakur</span>، <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> اور <span class="tl-en" lang="en" dir="ltr">Kanigiri</span> سے ہوتا ہوا شمال کی طرف پھیلا ہوا ہے، اور <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> تعلقے کے شمال مغرب میں پہاڑیوں کے ایک الگ سلسلے اور <span class="tl-en" lang="en" dir="ltr">Veligonda</span> پہاڑیوں کے درمیان کا علاقہ بہت جنگلی اور غیر صحت بخش ہے۔</span></p>
+<p class="tl-p"><span class="s" data-src="9ca15924"><span class="tl-en" lang="en" dir="ltr">Boswell</span> نے 1873 میں لکھا کہ <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> کی پہاڑی (<span class="tl-en" lang="en" dir="ltr">droog</span>) اپنے اصل سلسلے سے تقریباً آٹھ میل دور ہونے کے باوجود بنیادی طور پر انہی چٹانوں سے بنی ہے جن کی ساخت اور نوعیت مغربی پہاڑیوں کی چٹانوں جیسی ہے۔</span> <span class="s" data-src="aee29703">ضلع کے مطابق <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> کی پہاڑیاں سرسبز نباتات اور آبشاروں سے ڈھکی ہیں، اور وہاں بہت سے طبی پودوں کی وجہ سے کئی لوگ انہیں <span class="tl-en" lang="en" dir="ltr">Sanjeeva</span> پہاڑیاں کہتے ہیں۔</span></p>
+<h4 class="tl-h">طالب علموں کے لیے</h4>
+<p class="tl-d">14 سے 17 برس کے قاری کے لیے: جواب چھ سادہ جملوں میں، پھر ہر باب کے لیے ایک جملہ، آخر میں چار الفاظ جو دھوکا دے سکتے ہیں۔ ہر جملے کے حوالے صفحے کے جملوں کی طرح دیے گئے ہیں۔</p>
+<h4 class="tl-h">جواب، سادہ لفظوں میں</h4>
+<ol class="tl-list">
+<li><span class="s" data-src="82f85416 ddd0f010"><span class="tl-en" lang="en" dir="ltr">Udayagiri</span> میں لکڑی تراشنے والے قریب کی <span class="tl-en" lang="en" dir="ltr">Durgampalli</span> پہاڑیوں کی لکڑی سے چمچ، کانٹے، چھریاں اور پیالے بناتے ہیں، جو کام کے بھی ہیں اور خوبصورت بھی۔</span></li>
+<li><span class="s" data-src="089f864a">نقش دستے پر بنتا ہے: ڈیزائن کے مطابق سوراخ کیے جاتے ہیں، پھر ریتیاں انہیں سنوارتی ہیں۔</span> <a class="kv-figref inline" href="#fig-gi-set" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="05ca44c5">لمبا دستہ غالباً تب زیادہ مضبوط ہوتا ہے جب لکڑی کا ریشہ اس کی لمبائی کے ساتھ چلے، اور سوراخوں کے درمیان بچ جانے والے لکڑی کے پتلے پل اس کی کمزور جگہیں ہیں۔</span> <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="0e5ebcf1">موڑنے کی آزمائشوں میں ریشہ جتنا ترچھا ہو، لکڑی اتنی ہی کمزور ہوتی ہے، یہاں تک کہ ریشے کے بالکل آر پار اس میں ریشے کے ساتھ والی مضبوطی کا تقریباً دسواں حصہ رہ جاتا ہے۔</span> <a class="kv-figref inline" href="#fig-gr-bend" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="9e0368ad">ایک کاریگر نے سمجھایا کہ بھگونے سے لکڑی نرم ہو جاتی ہے، اس لیے شکل دیتے وقت وہ کم ٹوٹتی، کم چٹختی اور کم مڑتی ہے۔</span> <a class="kv-figref inline" href="#fig-water-soak" data-fig-ref dir="ltr"></a></li>
+<li><span class="s" data-src="af628651">کبھی یہ کام مرد کرتے تھے؛ اب زیادہ تر عورتیں کرتی ہیں۔</span></li>
+</ol>
+</div>
+<div class="tl-col">
+<h4 class="tl-h">پھر ہر باب کے لیے ایک جملہ</h4>
+<ol class="tl-list" start="7">
+<li><span class="s" data-src="0c0b43b5">کاریگروں نے بتایا کہ دوسری لکڑیاں چٹخ جاتی ہیں، ریشے دار رہتی ہیں اور انہیں کیڑے جلد کھا جاتے ہیں، اس لیے تراشنے والے انہیں نہیں لیتے؛ ان کی اپنی لکڑی چھیلنے پر سفید اور صاف نکلتی ہے۔</span> <a class="tl-go" href="#woods">لکڑیاں</a></li>
+<li><span class="s" data-src="ffee10e8">ہر لکڑی جس مادّے سے بنی ہے وہ پانی سے تقریباً ڈیڑھ گنا بھاری ہے، پھر بھی زیادہ تر سوکھی لکڑی تیرتی ہے، کیونکہ اس کے خلیوں کے اندر کی خالی جگہیں اور اس کے مسام اس کا کچھ حصہ گھیر لیتے ہیں۔</span> <a class="tl-go" href="#cells">خلیے</a></li>
+<li><span class="s" data-src="c8d2596a">ایک چیز بنانے میں دو سے آٹھ دن لگتے ہیں، اور اسے ایک یا دو کاریگر بناتے ہیں۔</span> <a class="tl-go" href="#making">تیاری</a></li>
+<li><span class="s" data-src="7ead2c3e">مرکز کی رپورٹ وہ جگہیں بتاتی ہے جو استعمال میں کسی چیز کی غالباً سب سے کمزور جگہیں ہیں: پتلے دستے، کانٹے کے دندانے، چمچ کے پیالے اور دستے کا جوڑ، اور سوراخوں کے درمیان کے پل۔</span> <a class="tl-go" href="#grain">ریشہ</a></li>
+<li><span class="s" data-src="0f12b21d">ایک کاریگر نے بتایا کہ تیار چیز پر نہ رنگ لگتا ہے نہ پالش: اسے کاغذ سے سنوارا جاتا ہے اور ایک غلاف میں رکھا جاتا ہے تاکہ اس پر دھول نہ پڑے۔</span> <a class="tl-go" href="#surface">سطح</a></li>
+<li><span class="s" data-src="2b3f6fcb">دستکاری کے لیے لکڑی کے ایک بینک میں ضرورت کی لکڑی دینے والے درخت دو ایکڑ پر اگائے جاتے ہیں، اور ان کی شاخیں اور تنوں کے کچھ حصے اس طرح کاٹے جاتے ہیں کہ درخت پھر سے اگ آئیں۔</span> <a class="tl-go" href="#forest">جنگل</a></li>
+<li><span class="s" data-src="767c6912"><span class="tl-en" lang="en" dir="ltr">GI</span> درخواست کے مطابق <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> <span class="tl-en" lang="en" dir="ltr">Nellore</span> شہر سے <span class="tl-en" lang="en" dir="ltr">100 km</span> مغرب میں، <span class="tl-en" lang="en" dir="ltr">Chennai</span> سے <span class="tl-en" lang="en" dir="ltr">270 km</span> اور <span class="tl-en" lang="en" dir="ltr">Hyderabad</span> سے <span class="tl-en" lang="en" dir="ltr">460 km</span> دور ہے۔</span> <a class="tl-go" href="#place">مقام</a></li>
+<li><span class="s" data-src="8f93d95d"><span class="tl-en" lang="en" dir="ltr">Gamble</span> نے لکھا کہ چمچ اور کنگھیاں <span class="tl-en" lang="en" dir="ltr"><i class="bot">Carissa</i></span> کی دو قسموں کی لکڑی سے بنتی ہیں، خاص طور پر <span class="tl-en" lang="en" dir="ltr">Nellore</span> میں <span class="tl-en" lang="en" dir="ltr">Udayagiri</span> میں۔</span> <a class="tl-go" href="#history">تاریخ</a></li>
+<li><span class="s" data-src="adc1d442">جغرافیائی نشان کے طور پر اس ہنر کا اندراج، سرٹیفکیٹ نمبر 288، <span class="tl-en" lang="en" dir="ltr">5 March 2035</span> تک نافذ ہے۔</span> <a class="tl-go" href="#market">بازار</a></li>
+<li><span class="s" data-src="69e7062d">مرکز کی 2026 کی ورکشاپ میں ایک کاریگر نے بتایا کہ یہ کام 380 عورتیں اور 20 مرد کرتے ہیں۔</span> <a class="tl-go" href="#people">لوگ</a></li>
+<li><span class="s" data-src="53a5f022">مرکز کی رپورٹ تراشنے والوں کے وہ طریقے گنواتی ہے جنہیں ابھی پرکھنا باقی ہے، ان میں چار دن کا بھگونا، ریشے کا رخ اور سوراخ کرنا شامل ہیں۔</span> <a class="tl-go" href="#what-if">ایک تبدیلی</a></li>
+<li><span class="s" data-src="a3ca10d5 63cf8a3d"><span class="tl-en" lang="en" dir="ltr">Channapatna</span> کے کھلونے زیادہ تر <span class="tl-en" lang="en" dir="ltr">ivory wood</span>، یعنی <span class="tl-en" lang="en" dir="ltr"><i class="bot">Wrightia tinctoria</i></span>، سے بنتے ہیں، اور <span class="tl-en" lang="en" dir="ltr">Gamble</span> اس درخت کے تیلگو ناموں میں <span class="tl-en" lang="en" dir="ltr">pala-parki</span> بھی دیتا ہے۔</span> <a class="tl-go" href="#kin">رشتہ دار ہنر</a></li>
+</ol>
+<h4 class="tl-h">الفاظ جو دھوکا دے سکتے ہیں</h4>
+<dl class="tl-words">
+<div><dt><span class="tl-en" lang="en" dir="ltr"><i>devadari</i></span></dt><dd><span class="s" data-src="1e5eb2ea"><span class="tl-en" lang="en" dir="ltr">devadari</span> درخت <span class="tl-en" lang="en" dir="ltr"><i class="bot">Erythroxylum monogynum</i></span> ہے، جسے انگریزی میں <span class="tl-en" lang="en" dir="ltr">bastard sandal</span> کہتے ہیں؛ یہ <span class="tl-en" lang="en" dir="ltr">deodar</span> نہیں ہے۔</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt>نرم، <span class="tl-en" lang="en" dir="ltr">soft</span></dt><dd><span class="s" data-src="ba0fdc1e 3d5bb3dd"><span class="tl-en" lang="en" dir="ltr">devadari</span> ان نرم لکڑیوں میں سے ہے جو تراشنے والے استعمال کرتے ہیں، پھر بھی <span class="tl-en" lang="en" dir="ltr">Indian Woods</span> نامی کتاب <span class="tl-en" lang="en" dir="ltr"><i class="bot">Erythroxylum monogynum</i></span> کی لکڑی کو بہت سخت کہتی ہے۔</span> <a class="kv-figref inline" href="#fig-differ" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt><span class="tl-en" lang="en" dir="ltr"><i>nardi</i></span></dt><dd><span class="s" data-src="ce3b3769"><span class="tl-en" lang="en" dir="ltr">GI</span> درخواست <span class="tl-en" lang="en" dir="ltr">nardi</span> اور باقی لکڑیوں کو ان کے نباتاتی ناموں کے بغیر درج کرتی ہے۔</span> <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref dir="ltr"></a></dd></div>
+<div><dt><span class="tl-en" lang="en" dir="ltr"><i>badisa</i></span></dt><dd><span class="s" data-src="45e83ad4 d1c99545"><span class="tl-en" lang="en" dir="ltr">Brown</span> کی تیلگو-انگریزی لغت <span class="tl-en" lang="en" dir="ltr">badisa</span> کو ‘<span class="tl-en" lang="en" dir="ltr">a carpenter’s adze</span>’ کہتی ہے؛ <span class="tl-en" lang="en" dir="ltr">GI</span> کی اوزاروں کی فہرست اسے ‘<span class="tl-en" lang="en" dir="ltr">axe</span>’ کہتی ہے۔</span> <a class="kv-figref inline" href="#fig-bench" data-fig-ref dir="ltr"></a></dd></div>
+</dl>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-words" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-words.js" data-facts="93980e88 1e5eb2ea 74ccaef0 bafba8b5 63cf8a3d 71354c7b ca9618f6 28b355c2 72bca3d5 45e83ad4 d1c99545 8d457450 4ef920b8 b07e27b2 04194255 b11820ce 39b2b273 750dce12 1adf3c68 d7087d29 00ea8246 49cfaada 3a0b8f71 0dbbc60a 68806714 f859879b b5ad903b aa3b14cb f0e59d3d 74033904 0a1bb0ff" aria-labelledby="fig-words-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-words-t">Words of the bench: 30 terms, each glossed in its source’s words</h3>
+<p class="chart-dek">Each word is glossed in a phrase from its source, named beneath it, with the figure that tells more. Telugu script is given only where Brown’s Telugu-English dictionary prints the word. Where sources disagree over a word, <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a> quotes each reading.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show one kind of word"><button type="button" aria-pressed="true" data-kind="all">All <b>30</b></button><button type="button" aria-pressed="false" data-kind="wood">Woods <b>7</b></button><button type="button" aria-pressed="false" data-kind="tool">Tools <b>15</b></button><button type="button" aria-pressed="false" data-kind="pat">Patterns and pieces <b>8</b></button></div>
+<dl class="gl">
+<div class="gl-e" data-kind="wood"><dt><i>nardi</i>, <i>naridi</i></dt><dd><span class="gl-g"><span class="s" data-src="93980e88">the wood most used, being very soft and easy to handle</span></span><span class="gl-by">GI application · <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="wood"><dt><i>devadari</i>, <i>devdari</i></dt><dd><span class="gl-g"><span class="s" data-src="1e5eb2ea"><i class="bot">Erythroxylum monogynum</i>, the bastard sandal; not the deodar</span></span><span class="gl-by">Gupta and Muthana, 1953 · <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></span><figure class="plate gl-pic" id="fig-words-erythroxylum-monogynum-foliage"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-foliage-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-foliage-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-foliage-960.jpg 960w" sizes="72px" width="500" height="500" alt="Leaves of Erythroxylum monogynum on a branch." loading="lazy" decoding="async"></div><figcaption><p class="cap">Erythroxylum monogynum, the tree the Veligonda survey calls devadari, in leaf.</p><p class="credit" data-credit="erythroxylum-monogynum-foliage"></p></figcaption></figure></dd></div>
+<div class="gl-e" data-kind="wood"><dt><i>bikki</i>, <i>bikki chakka</i></dt><dd><span class="gl-g"><span class="s" data-src="74ccaef0"><i class="bot">Gardenia gummifera</i>; <i>erribikki</i>, <i class="bot">Gardenia resinifera</i></span></span><span class="gl-by">a survey of the Veligonda hills · <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></span><figure class="plate gl-pic" id="fig-words-gardenia-gummifera-flower"><div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-flower-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-flower-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-flower-960.jpg 960w" sizes="72px" width="500" height="500" alt="A white flower of Gardenia gummifera among its leaves." loading="lazy" decoding="async"></div><figcaption><p class="cap">Gardenia gummifera, the survey’s bikki, in flower.</p><p class="credit" data-credit="gardenia-gummifera-flower"></p></figcaption></figure></dd></div>
+<div class="gl-e" data-kind="wood"><dt><i>kaldi chakka</i>, <i>kalvi chakka</i></dt><dd><span class="gl-g"><span class="s" data-src="bafba8b5">a wood costly and in demand</span></span><span class="gl-by">GI application · <a class="kv-figref inline" href="#fig-wd-scent" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="wood"><dt><i>palabarki</i>, <i>pala-parki</i></dt><dd><span class="gl-g"><span class="s" data-src="63cf8a3d">a Telugu name of <i class="bot">Wrightia tinctoria</i></span></span><span class="gl-by">Gamble · <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="wood"><dt><i>korandi</i></dt><dd><span class="gl-g"><span class="s" data-src="71354c7b">one of six woods of the fort area</span></span><span class="gl-by">GI application · <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="wood"><dt>neem, <i>vempa</i>, <i>yepa</i></dt><dd><span class="gl-g"><span class="s" data-src="ca9618f6"><i class="bot">Azadirachta indica</i>, the neem or margosa tree; in Telugu <i>yapa</i>, <i>yepa</i>, <i>taruka</i>, <i>vempa</i></span></span><span class="gl-by">Gamble · <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>uli</i>, <i>ulli</i>; <i>gor uli</i>, <i>goruli</i><span class="gl-te"><span lang="te" data-script="Telu">ఉలి</span><span lang="te" data-script="Telu">గోరులి</span></span></dt><dd><span class="gl-g"><span class="s" data-src="28b355c2">a chisel; <i>gōruli</i>, a gouge or round-bladed chisel</span></span><span class="gl-by">Brown’s Telugu-English dictionary</span><span class="gl-g"><span class="s" data-src="72bca3d5">the <i>ulli</i>, a gouge for emptying and hollowing wood</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>rampam</i>, <i>rampamu</i><span class="gl-te"><span lang="te" data-script="Telu">రంపము</span></span></dt><dd><span class="gl-g"><span class="s" data-src="45e83ad4">a saw</span></span><span class="gl-by">Brown’s Telugu-English dictionary</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>sutti</i><span class="gl-te"><span lang="te" data-script="Telu">సుత్తి</span></span></dt><dd><span class="gl-g"><span class="s" data-src="45e83ad4">a small hammer</span></span><span class="gl-by">Brown’s Telugu-English dictionary</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>badisa</i>, <i>bāḍisa</i><span class="gl-te"><span lang="te" data-script="Telu">బాడిస</span></span></dt><dd><span class="gl-g"><span class="s" data-src="45e83ad4 d1c99545">a carpenter’s adze in Brown’s dictionary; an axe in the GI’s list of tools</span></span><span class="gl-by">Brown; GI application · <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>basula</i>, <i>barcha</i></dt><dd><span class="gl-g"><span class="s" data-src="8d457450">an adze of wrought iron, for the first shaping and roughing</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>vanki</i>, <i>wanki</i></dt><dd><span class="gl-g"><span class="s" data-src="4ef920b8 b07e27b2">an arrow, a dagger or a sort of hook, in Brown; the hook chisel that scoops spoon bowls, in the toolkit</span></span><span class="gl-by">Brown; the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>katti</i>, <i>kathi</i><span class="gl-te"><span lang="te" data-script="Telu">కత్తి</span></span></dt><dd><span class="gl-g"><span class="s" data-src="4ef920b8">a knife or a sword</span></span><span class="gl-by">Brown’s Telugu-English dictionary</span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>barma</i></dt><dd><span class="gl-g"><span class="s" data-src="04194255 b11820ce">a gimlet or borer worked with a string, in Platts; the rope-worked drill an electric one has replaced</span></span><span class="gl-by">Platts; the Centre’s report and toolkit documentation · <a class="kv-figref inline" href="#fig-mk-stages" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>churi</i></dt><dd><span class="gl-g"><span class="s" data-src="39b2b273">a pointed chisel of carbon steel, for marking designs</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>nai churi ka saaman</i>, <i>golkari</i></dt><dd><span class="gl-g"><span class="s" data-src="750dce12">a file for design work on handles; a curved shaping file</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>gol kaari</i></dt><dd><span class="gl-g"><span class="s" data-src="1adf3c68">a thin pointer or awl, to start, pierce and enlarge holes</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>mukkanam saman</i></dt><dd><span class="gl-g"><span class="s" data-src="d7087d29">a file to strengthen the handle and make edges</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>bagra saman</i>, <i>raice saman</i></dt><dd><span class="gl-g"><span class="s" data-src="00ea8246">a rasp for rough shaping; a flat file for fine finishing</span></span><span class="gl-by">the Centre’s toolkit report · <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt><i>nethi</i></dt><dd><span class="gl-g"><span class="s" data-src="49cfaada">small files, flat, round and half-round, for fine lines</span></span><span class="gl-by">the toolkit documentation · <a class="kv-figref inline" href="#fig-bench" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool"><dt>paper finishing machine</dt><dd><span class="gl-g"><span class="s" data-src="3a0b8f71">for the larger pieces; the small ones are filed</span></span><span class="gl-by">GI application · <a class="kv-figref inline" href="#fig-surface-passes" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>amini</i>, <i>khajuri</i>, <i>kangura</i>, <i>Dargah ki jaali</i></dt><dd><span class="gl-g"><span class="s" data-src="0dbbc60a">carving patterns</span></span><span class="gl-by">the district’s page on the craft · <a class="kv-figref inline" href="#fig-patterns" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>kangura</i>, <i>kungura</i></dt><dd><span class="gl-g"><span class="s" data-src="68806714">an ornamental band, groove or serrature; a niched battlement; salient and re-entrant moulding</span></span><span class="gl-by">Platts’ Urdu dictionary</span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>naqsh</i>, <i>nakshi</i></dt><dd><span class="gl-g"><span class="s" data-src="f859879b">painting, drawing, designing, a carving; <i>naqshī</i>, ornamented with designs</span></span><span class="gl-by">Platts’ Urdu dictionary</span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>sāda</i>, <i>sadha</i></dt><dd><span class="gl-g"><span class="s" data-src="b5ad903b">plain, unadorned, simple and smooth</span></span><span class="gl-by">Platts’ Urdu dictionary</span></dd></div>
+<div class="gl-e" data-kind="pat"><dt>Sadha Nakshi, Alta Palta, Isthar, Kali</dt><dd><span class="gl-g"><span class="s" data-src="aa3b14cb">spoons and a ladle named in a seller’s catalogue</span></span><span class="gl-by">Lepakshi Handicrafts</span></dd></div>
+<div class="gl-e" data-kind="pat"><dt>Kajoor, Second Amini</dt><dd><span class="gl-g"><span class="s" data-src="f0e59d3d">spoons, a stick and a fork named in the same catalogue</span></span><span class="gl-by">Lepakshi Handicrafts</span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>kuppa</i>, <i>gilaja</i>, <i>khatre</i>, <i>spana</i></dt><dd><span class="gl-g"><span class="s" data-src="74033904">names of designs, with five or six kinds of <i>khatre</i></span></span><span class="gl-by">an artisan, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-patterns" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="pat"><dt><i>palli</i>, <i>pallis</i></dt><dd><span class="gl-g"><span class="s" data-src="0a1bb0ff">the smaller spoons</span></span><span class="gl-by">GI application; Incredible India · <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></span></dd></div>
+</dl>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-story" aria-labelledby="fig-story-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-story-t">From the hill to the table, in seven steps</h3>
+<p class="chart-dek">Seven photographs: the hill, then six details from the Centre’s 2026 workshop film of Udayagiri hands at work. Each step links to the figure that tells it.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="sp-list">
+<li class="sp sp-wide"><figure class="sp-f" id="fig-story-p1"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/udayagiri-hill-from-below-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/udayagiri-hill-from-below-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/udayagiri-hill-from-below-960.jpg 960w" sizes="(min-width: 1200px) 1000px, 100vw" width="960" height="540" alt="Cliffs of red-brown rock over steep wooded slopes, under grey monsoon cloud." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">1</span><p><span class="vh">Step 1 of 7. </span>The fort’s hill at Udayagiri, wooded to the foot of its cliffs <a class="kv-figref inline" href="#fig-forest-hills" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p2"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-shaping-block-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-shaping-block-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-story-shaping-block-960.jpg 960w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="960" height="720" alt="One hand raises a small hatchet over a rough, pale block of wood that the other hand holds on a patterned mat." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">2</span><p><span class="vh">Step 2 of 7. </span>Primary shaping of the wood: the block roughed out <a class="kv-figref inline" href="#fig-mk-stages" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p3"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-gouge-in-bowl-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-gouge-in-bowl-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-story-gouge-in-bowl-960.jpg 960w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="960" height="720" alt="A gouge, held in the right hand, scoops the inside of a pale spoon bowl resting on a scored wooden block." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">3</span><p><span class="vh">Step 3 of 7. </span>Rough carving: the bowl hollowed with a gouge <a class="kv-figref inline" href="#fig-mk-bench" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p4"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-drilling-detail-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-drilling-detail-500.jpg 500w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="500" height="375" alt="Close on an artisan’s hands, bangles at the wrist: they hold a flat, pale blank pierced with its first small openings over a patterned mat, a slim steel tool with a yellow handle at the fingers; behind, another pair of hands carves a spoon." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">4</span><p><span class="vh">Step 4 of 7. </span>The film’s stage “drilling for design work”: a blade opening out the drilled holes of a flat blank <a class="kv-figref inline" href="#fig-mk-pierce" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p5"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-nakshi-on-nail-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-nakshi-on-nail-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-story-nakshi-on-nail-960.jpg 960w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="960" height="720" alt="A knife held like a pencil cuts into a thin pierced handle, which the other hand braces against a nail standing in the wooden block." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">5</span><p><span class="vh">Step 5 of 7. </span>Cutting the nakshi, the handle braced on a nail <a class="kv-figref inline" href="#fig-mk-nail" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p6"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-finishing-handle-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-finishing-handle-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-story-finishing-handle-960.jpg 960w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="960" height="720" alt="Fingers hold a spoon handle pierced with a lattice of pointed openings over the scored top of the work block." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">6</span><p><span class="vh">Step 6 of 7. </span>Final hand finishing of a pierced handle <a class="kv-figref inline" href="#fig-surface-passes" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p7"><div class="sp-ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-story-pieces-for-sale-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-story-pieces-for-sale-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-story-pieces-for-sale-960.jpg 960w" sizes="(min-width: 1200px) 500px, (min-width: 640px) 46vw, 100vw" width="960" height="720" alt="Rows of pale pierced forks and spoons, combs in plastic sleeves and small dishes laid out on a red cloth." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">7</span><p><span class="vh">Step 7 of 7. </span>Pieces laid out by the artisans at the Centre’s 2026 workshop <a class="kv-figref inline" href="#fig-mkt-reach" data-fig-ref></a></p></figcaption></figure></li>
+</ol>
+<div class="sp-credits"><p>Step 1:</p><p class="credit" data-credit="udayagiri-hill-from-below"></p><p class="credit">Steps 2 to 7. Stills: the Centre’s 2026 workshop film, IIT Kharagpur</p></div>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-quiz" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-quiz.js" data-facts="5ee0fe6a 05ca44c5 9ec93075 1e5eb2ea 7dd391eb ffee10e8 3d5bb3dd b19524a4 6191fa2d 1759e943 5709dcc4 564006e8 c7228b65 7463bc73 c9f67f3b 2b3f6fcb 767c6912 3a4ae52d c0716fe6 adc1d442 a3bd3cea 5aab1a5e a3ca10d5" aria-labelledby="fig-quiz-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-quiz-t">Check yourself: 23 questions on this page</h3>
+<p class="chart-dek">Choose an answer. Its word opens beneath it, with the figure that tells it and cites its sources.</p>
+</figcaption>
+<div class="fig-body">
+<ol class="qz-list">
+<li class="qz" id="fig-quiz-q1">
+<p class="qz-n">Question 1 of 23</p>
+<p class="qz-q">When the grain slopes 1 in 10, what share of a straight-grained member’s bending strength is left?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 1"><button type="button" aria-pressed="false"><span class="qz-o">55</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">81</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">95</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">10</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>81 per cent</b>, in the Wood Handbook’s table <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q2">
+<p class="qz-n">Question 2 of 23</p>
+<p class="qz-q">A long handle is likely to be strongest when its grain follows its …</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 2"><button type="button" aria-pressed="false"><span class="qz-o">width</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">thickness</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">length</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">bowl</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Length</b>; the bridges between the openings are the weak places <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q3">
+<p class="qz-n">Question 3 of 23</p>
+<p class="qz-q">The pierced patterns look as if they were cut with which tool?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 3"><button type="button" aria-pressed="false" data-ok><span class="qz-o">fret saw</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">lathe</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">laser</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">chisel</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>A fret saw</b>; how they are made instead <a class="kv-figref inline" href="#fig-lens" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q4">
+<p class="qz-n">Question 4 of 23</p>
+<p class="qz-q">Devadari’s tree, Erythroxylum monogynum, has which English name?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 4"><button type="button" aria-pressed="false"><span class="qz-o">margosa</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">bastard sandal</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">boxwood</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">red sanders</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Bastard sandal</b>, not the deodar <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q5">
+<p class="qz-n">Question 5 of 23</p>
+<p class="qz-q">Which wood do the carvers find too hard for designs?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 5"><button type="button" aria-pressed="false"><span class="qz-o">nardi</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">bikki</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">neem</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">palabarki</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Neem</b>; its pieces are made plain <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q6">
+<p class="qz-n">Question 6 of 23</p>
+<p class="qz-q">The wood substance itself: what is its specific gravity?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 6"><button type="button" aria-pressed="false"><span class="qz-o">0.5</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1.0</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">1.5</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">2.6</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>About 1.5</b>, heavier than water <a class="kv-figref inline" href="#fig-cl-sink" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q7">
+<p class="qz-n">Question 7 of 23</p>
+<p class="qz-q">Indian Woods gives devadari’s tree an air-dry specific gravity from 0.88 up to …</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 7"><button type="button" aria-pressed="false"><span class="qz-o">0.52</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">0.72</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">1.15</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">2.5</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>1.15</b>, from 0.88 <a class="kv-figref inline" href="#fig-cl-sink" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q8">
+<p class="qz-n">Question 8 of 23</p>
+<p class="qz-q">Cell walls full of water, cavities empty: what is that point called?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 8"><button type="button" aria-pressed="false" data-ok><span class="qz-o">fibre saturation point</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">equilibrium moisture content</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">specific gravity</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">grain raise</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>The <b>fibre saturation point</b> <a class="kv-figref inline" href="#fig-water-cells" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q9">
+<p class="qz-n">Question 9 of 23</p>
+<p class="qz-q">Across the growth rings, how much does wood shrink, against along them?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 9"><button type="button" aria-pressed="false"><span class="qz-o">twice</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">half</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">a tenth</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">the same</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>About <b>half</b> as much <a class="kv-figref inline" href="#fig-water-shrink" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q10">
+<p class="qz-n">Question 10 of 23</p>
+<p class="qz-q">With April and May, in which month do the carvers order no wood?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 10"><button type="button" aria-pressed="false" data-ok><span class="qz-o">June</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">July</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">December</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">January</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>June</b> <a class="kv-figref inline" href="#fig-water-year" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q11">
+<p class="qz-n">Question 11 of 23</p>
+<p class="qz-q">How much of the work is done by hand, in one artisan’s count?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 11"><button type="button" aria-pressed="false"><span class="qz-o">50</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">70</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">90</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">10</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>90 per cent</b> <a class="kv-figref inline" href="#fig-mk-hands" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q12">
+<p class="qz-n">Question 12 of 23</p>
+<p class="qz-q">What holds the work while a carver files, where industry would use a vice?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 12"><button type="button" aria-pressed="false"><span class="qz-o">stone</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">nail</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">clamp</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">knee</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>A <b>nail</b> <a class="kv-figref inline" href="#fig-mk-nail" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q13">
+<p class="qz-n">Question 13 of 23</p>
+<p class="qz-q">Across the grain, wood’s stiffness can fall to how little of its stiffness along it?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 13"><button type="button" aria-pressed="false"><span class="qz-o">one-half</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">one-fifth</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">one-twentieth</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">one-thousandth</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>As little as <b>one-twentieth</b> <a class="kv-figref inline" href="#fig-gr-bend" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q14">
+<p class="qz-n">Question 14 of 23</p>
+<p class="qz-q">A higher grit number leaves which grooves on the wood?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 14"><button type="button" aria-pressed="false"><span class="qz-o">deeper</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">shallower</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">wider</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">longer</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Shallower</b> ones, and a smoother surface <a class="kv-figref inline" href="#fig-surface-passes" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q15">
+<p class="qz-n">Question 15 of 23</p>
+<p class="qz-q">In 12 hours on wood, by at least how many per cent did the bacteria fall?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 15"><button type="button" aria-pressed="false"><span class="qz-o">25</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">50</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">75</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">98</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>At least <b>98 per cent</b> <a class="kv-figref inline" href="#fig-surface-kitchen" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q16">
+<p class="qz-n">Question 16 of 23</p>
+<p class="qz-q">In a wood bank, branches and part of the trunk are cut so that the trees …</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 16"><button type="button" aria-pressed="false" data-ok><span class="qz-o">regenerate</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">are felled</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">dry out</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">bear fruit</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>Grow back: they <b>regenerate</b> <a class="kv-figref inline" href="#fig-forest-bank" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q17">
+<p class="qz-n">Question 17 of 23</p>
+<p class="qz-q">How far is Udayagiri from Nellore city, in the GI application, in km?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 17"><button type="button" aria-pressed="false" data-ok><span class="qz-o">100</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">270</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">460</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">938</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>100 km</b> <a class="kv-figref inline" href="#fig-place-far" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q18">
+<p class="qz-n">Question 18 of 23</p>
+<p class="qz-q">When, in Butterworth’s reading, did Ghazi Ali begin the big mosque on the hill?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 18"><button type="button" aria-pressed="false" data-ok><span class="qz-o">1642-43</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1660-61</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1762-63</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">1838</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>AD <b>1642-43</b> <a class="kv-figref inline" href="#fig-hist-stones" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q19">
+<p class="qz-n">Question 19 of 23</p>
+<p class="qz-q">The V&amp;A registered its Madras boxwood piece as a salad fork and …</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 19"><button type="button" aria-pressed="false"><span class="qz-o">knife</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">spoon</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">ladle</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">comb</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Spoon</b> <a class="kv-figref inline" href="#fig-hist-spoons" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q20">
+<p class="qz-n">Question 20 of 23</p>
+<p class="qz-q">What number does Udayagiri Wooden Cutlery’s GI certificate bear?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 20"><button type="button" aria-pressed="false"><span class="qz-o">93</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">288</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">522</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">20</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>288</b> <a class="kv-figref inline" href="#fig-mkt-file" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q21">
+<p class="qz-n">Question 21 of 23</p>
+<p class="qz-q">An artisan’s spatula sells for 150; for how much does a Chinese one sell, in rupees?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 21"><button type="button" aria-pressed="false"><span class="qz-o">15</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">50</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">150</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">500</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>₹50</b> <a class="kv-figref inline" href="#fig-mkt-price" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q22">
+<p class="qz-n">Question 22 of 23</p>
+<p class="qz-q">In which IARC group is wood dust?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 22"><button type="button" aria-pressed="false" data-ok><span class="qz-o">1</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">2A</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">2B</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">3</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p>Group <b>1</b>, carcinogenic to humans <a class="kv-figref inline" href="#fig-ppl-dust" data-fig-ref></a></p></details>
+</li>
+<li class="qz" id="fig-quiz-q23">
+<p class="qz-n">Question 23 of 23</p>
+<p class="qz-q">Channapatna’s toys, on a kin page, are made mainly from which wood?</p>
+<div class="qz-opts" role="toolbar" aria-label="Choices for question 23"><button type="button" aria-pressed="false"><span class="qz-o">neem</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false" data-ok><span class="qz-o">ivory</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">teak</span><span class="qz-mark" aria-hidden="true"></span></button><button type="button" aria-pressed="false"><span class="qz-o">sandal</span><span class="qz-mark" aria-hidden="true"></span></button></div>
+<details class="qz-ans"><summary>Show the answer</summary><p><b>Ivory wood</b>, Wrightia tinctoria <a class="kv-figref inline" href="#fig-kin-woods" data-fig-ref></a></p></details>
+</li>
+</ol>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<div class="main rd-block">
+<h3 class="rd-h">Ask next</h3>
+<p class="rd-d">Six questions the sources leave open. Each starts a new answer on KalaVigyan, drawn from cited sources as this page is.</p>
+<ul class="asknext">
+<li><a href="/ask?q=Which+tree+is+nardi%2C+the+wood+Udayagiri%E2%80%99s+carvers+use+most%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">Which tree is nardi, the wood Udayagiri’s carvers use most?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Does+winding+Udayagiri%E2%80%99s+blocks+in+jute+under+a+stone+make+the+wood+softer%2C+or+only+slow+its+drying%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">Does winding Udayagiri’s blocks in jute under a stone make the wood softer, or only slow its drying?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Which+way+does+the+grain+run+in+an+Udayagiri+spoon%E2%80%99s+handle%2C+and+do+its+bridges+break+when+it+runs+across%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">Which way does the grain run in an Udayagiri spoon’s handle, and do its bridges break when it runs across?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=What+grits+follow+the+120-grit+paper+on+an+Udayagiri+spoon%2C+and+how+smooth+do+they+leave+the+wood%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">What grits follow the 120-grit paper on an Udayagiri spoon, and how smooth do they leave the wood?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=How+much+wood+dust+do+the+paper+machines+at+Udayagiri+raise%2C+and+how+much+of+it+is+fine+enough+to+breathe%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">How much wood dust do the paper machines at Udayagiri raise, and how much of it is fine enough to breathe?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+<li><a href="/ask?q=Is+coconut+oil+a+safe+finish+for+an+Udayagiri+spoon+that+holds+food+every+day%3F&amp;craft=Udayagiri-Wooden-Cutlery"><span class="aq">Is coconut oil a safe finish for an Udayagiri spoon that holds food every day?</span><span class="ago"><span>Ask</span><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" focusable="false"><path d="M2.5 8 H13 M9 4 L13 8 L9 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+</ul>
+</div>
+</div>
+
+</div>
+</section>
