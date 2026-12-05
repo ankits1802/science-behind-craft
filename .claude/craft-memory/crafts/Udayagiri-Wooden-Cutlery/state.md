@@ -1,6 +1,6 @@
 # Udayagiri Wooden Cutlery: state
 
-**Phase:** going live (2026-12-05): review round 3 PASSES (Page 80648971de4dc19d). **Branch:** `craft/Udayagiri-Wooden-Cutlery`, claimed 2026-12-04 by the lead's session on the owner's word ("Go ahead and completely design, research, and furnish the page for the Udayagiri wooden cutlery, fix all the shortfalls and everything, go with your recommendations"). Worktree `C:/dev/IIT/kv-uday`. Stitch: `node .claude/craft-memory/crafts/Udayagiri-Wooden-Cutlery/stitch.mjs --fetch`. Render: `gh workflow run "Craft page" --ref craft/Udayagiri-Wooden-Cutlery -f slug=Udayagiri-Wooden-Cutlery`.
+**Phase:** going live (2026-12-05): review round 5 PASSES (Page 58f54472a1beea15).
 
 The bar: Kutch Ajrakh is the floor; the page must beat Agra Marble Inlay, the best page live, and Sanganeri.
 
@@ -79,3 +79,7 @@ It gives 543 cited sentences, 117 sources and 70 numbered figures.
   - 13 InsideWood micrographs, used with the owner's permission.
 
   The owner accepts the page's weight after scrolling, about 3.3 MB ("we do not need to shrink, this is good enough"). The gate measures first load, about 1.2 MB. Review round 4 follows.
+- **Rounds 4 and 5.** Round 4 PASSED (render 47500916523) with seven small defects, fixed before release at the owner's wish. Round 5 PASSES (render 47507413882, commit 1aa97b55, Page 58f54472a1beea15).
+  - All 18 chapters pass, with 83 figures, 656 cited sentences and 120 sources (101 of its own).
+  - It beats Agra, and more firmly than in round 4.
+  - **Left open:** round 5's D1 (dark-mode key swatches in Figs. 35 and 36) and D2 (about 250 px blank under Fig. 25 at 1440); and the Telugu and Urdu, which no person who reads them has checked.

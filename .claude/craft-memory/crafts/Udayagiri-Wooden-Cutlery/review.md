@@ -1,269 +1,338 @@
-# Review, round 3
+# Review, round 5
 
-Render: 47484409927, page 4f5519ab.
+Render: 47507413882, page 1aa97b55.
 
-Read from every screenshot of this page: 1440 light, 360 light and 360 dark, all 18 chapter ids, 120 files. The 360 light files were read at native size, 1440 and 360 dark at half size. Native and 2–3× crops were taken wherever a label, a colour, a gap or a collision was in question. Ajrakh's and Agra Marble Inlay's renders from the same run were read for every chapter role. Blank stretches at 1440 were found by a scan of both halves of the main column (runs of 250 px or more in one half while the other holds content) and confirmed by eye. Screen positions are file and y in pixels. The source code was not read.
+I read every screenshot of this page, all 18 chapter ids:
+- 1440 light: 29 files, 124,514 px, read at 0.55 scale in 2,000 px slices with the outer margins trimmed;
+- 360 light and 360 dark: 47 files each, read side by side, chapter by chapter, at 0.5 scale.
 
-Standard, as in rounds 1 and 2: a chapter passes only if a reader learns as much, as clearly, and is as moved to look and work the figures as in its Ajrakh counterpart, and it holds level with its Agra counterpart (the storyboard's table "Ajrakh and the best pages, by role"). A blank stretch that Agra's own pages show at a similar size is not by itself a failing defect.
+I took native crops wherever a label, a colour, a gap or a dark-mode fill was in question:
+- round 4's defect sites: Figs. 8, 11, 12, 32 and 40, and the three stretches named in round 4's D7;
+- also Figs. 1, 7, 9, 15, 28, 35, 36, 44, 54 and 63.
+
+I read Ajrakh's and Agra Marble Inlay's chapters from the same run:
+- Ajrakh whole at 1440 (0.42 scale) and at 360 (contact sheets);
+- Agra's opening, answer, stones, marble, making, what-if, reading and disputes at 1440 (0.38 scale), its other chapters as 0.3-scale overviews, and its opening, stones, marble, what-if and reading at 360.
+
+I ran two scans:
+- **Blank stretches at 1440.** Same scan as rounds 3 and 4: runs of 250 px or more in one half of the main column while the other half holds content, then checked by eye. I also ran it at 150 px, to see what is left below the threshold.
+- **Dark-mode marks.** I compared the light and dark 360 renders pixel by pixel. The scan flags any mark that keeps the same colour in both themes and sits on the near-black panel in dark mode, which is how a swatch or mark goes missing. I checked every hit by eye.
+
+Positions are given as file and y in pixels. I did not read the source code.
+
+The standard is that of rounds 1 to 4. A chapter passes only if a reader learns as much, as clearly, and is as moved to look and work the figures as in its Ajrakh counterpart. It must also hold level with its Agra counterpart, as paired in the storyboard's table "Ajrakh and the best pages, by role".
 
 ## Chapters
 
 ### 01 Opening (masthead) — PASS
 Against Ajrakh's masthead and short answer, and Agra's opening.
-- No new defect. "The answer, part by part" now has twelve rows, the woods, cells, water, making, grain and surface among them.
-- better: it opens on the craft's own object, a field photograph of Smt. Shaik Aliya's pierced spoon. Beside it are five cited sentences, the index, and Save, Cite this answer and Listen. At 1440 the two columns end level. Ajrakh opens on a Commons cloth, and Agra's masthead has no index.
+- No new defect.
+- Better:
+  - It opens on the craft's own object, Smt. Shaik Aliya's pierced spoon, photographed full height beside five cited sentences.
+  - Twelve index rows follow, with Save, Cite this answer and Listen.
+  - The masthead reads "Drawn from 101 sources, and 19 from kin monographs counted apart" (A31, B56, C14).
+  - Ajrakh opens on a Commons cloth held up by two men. Agra opens on a Commons box and has no index.
 
 ### 02 Chapter 1, A handle full of holes, and the grain that decides where it would break — PASS
-Against Ajrakh's Fig. 1 (four dips, the reaction balanced atom by atom) and Agra's Fig. 1 (the flower on the hardness ladder, corrected by a measured ruler).
-- D1 Fig. 1 colours each bridge with a bar drawn across its width, from opening to opening ("each bar spans one at its narrowest"). In "Grain along the handle", the red (weak) bars therefore lie along the grain lines and the blue (strong) bars cross them; in "Grain across the handle" the red bars stand parallel to the vertical grain. A reader who takes a bar for the bridge, as the drawing invites, reads the colours backwards: a strip lying along the grain looks weak. That is the reverse of the page's answer and of Fig. 26's stick. The enlarged inset and the dial's sentence ("a bridge that runs along the handle keeps 10%") put it right, but only for a reader who stops to work it out. The same holds at 1440, at 360 and in dark mode. Draw each bridge's colour along its length, as a stroke on its centreline or a tint of its wood, and keep "at its narrowest" as a small tick. This is the most serious defect on the page.
-- D2 The same results are told more than once.
-  - Fig. 1's table and Fig. 27's text both give the counts (13 keep half or more and 17 a fifth or less along the grain; 5 and 29 across) and the 23 per cent at 30°.
-  - The weakest bridge's "about 10 per cent" appears four times: in Fig. 1's table, in Fig. 1's inset, in Fig. 27's text and in Fig. 28's key.
-  - Keep the counts in Fig. 1, and let Fig. 27 show the curve and the table's two slopes.
-- D3 The table's last row, "the ringed bridge keeps 10% | 10%", says the weakest bridge is just as weak whichever way the grain runs. Nothing beside it says why the along-grain handle is still the safer one. A reader can take the row to mean the grain makes no difference to the first break. Add one line on what the counts mean for the handle: the along-grain handle has fewer weak bridges, and its weakest sits among the small holes at the tip.
-- better: every one of the 44 bridges is now computed from the Wood Handbook's curve for sloping grain (Q/P = 0.1, n = 1.5), marked Inferred, and coloured on the handle traced from the masthead spoon.
-  - The dial turns continuously and is marked at 1 in 10 (77%), 1 in 5 (54%), 30° (23%), 60° (12%) and across (10%). The storyboard's surprise, that most of the strength is gone by 30°, is now on the figure.
-  - The weakest bridge is drawn enlarged and broken, with its fibres at 79° to its length.
-  - Neither Ajrakh's Fig. 1 nor Agra's puts the reader's own hand on a direction of the material, on the craft's own object.
+Against Ajrakh's Fig. 1 (four dips, the reaction balanced) and Agra's Fig. 1 (the flower on the hardness ladder, corrected by a measured ruler).
+- No new defect.
+- Better: Fig. 1 answers the chapter's question at a glance, at 1440, at 360 and in dark mode.
+  - Each of the 44 bridges carries a band of its computed strength laid along its own length.
+  - In "Grain along the handle" the bands along the handle are blue. In "Grain across the handle" they are red.
+  - The ringed weakest bridge is enlarged and drawn broken.
+  - The dial falls from 100% along to 10% across.
+  - The table counts 13 and 5 bridges keeping half or more.
+- The two columns end level at 1440. No earlier page puts the material's direction in the reader's hand, on the craft's own object.
 
 ### 03 Chapter 2, Spoons, forks and knives, each with a pierced handle — PASS
 Against Ajrakh's cloth chapter and Agra's work chapter (GI clauses on a table top, a flower taken apart, the lens, products at their sizes).
-- D4 In Fig. 3's key, the "1–3" glyph of "the unit that repeats" breaks out of its circle at 360: "1–" sits inside and "3" falls below it (03-work y≈2895). At 1440 it is cramped. Use "1 to 3" beside the circle, or a box like the ones on the tracing.
-- better: Fig. 3 now takes Smt. Shaik Aliya's own handle apart.
-  - It shows one drill point per opening, then each hole opened out, then the stacked three-opening unit boxed three times.
-  - Beside it are the film's drilled-not-pierced spoon and six named makers' handles.
-  - Fig. 5 keeps to the GI's twelve names, its numbering and its spellings. The glosses, sizes and prices live in Fig. 21 alone.
+- No new defect.
+- Better:
+  - Fig. 2 reads the GI's three clauses on one maker's set of four pieces.
+  - Fig. 3 takes Smt. Shaik Aliya's handle apart into drill points, openings and the repeating unit, with the dashed-frame key whole at 360.
+  - Fig. 4 keeps the six-inch order at six and a half on a ruler, beside seven named makers' pieces.
+  - Fig. 5 lists the GI's twelve tools beside the artisans' own words.
+  - Fig. 6's three close views test "drilling and filling" against what the eye sees.
 
 ### 04 Chapter 3, Five woods, many names: which trees are they? — PASS
 Against Ajrakh's material cards and Agra's stones chapter (nine stones photographed, the acid test).
-- No new defect.
-- better: Fig. 7 still draws the identification problem itself, each link styled by its evidence, which no earlier page has done.
-  - Fig. 8 now shows devadari's tree as split heartwood beside a millimetre scale, and Carissa spinarum as a CIRAD reference board. It says plainly that no open photograph of the wood of Wrightia, the Gardenias or neem was found.
-  - In Fig. 9, devadari and palabarki now stand "Off the arrow".
+- No new defect. Round 4's D1 is fixed.
+  - At 1440 the note "No photograph of the wood of the Gardenias or of neem…" now sits directly under the two Kew photographs (objects 50105 and 50216).
+  - "The carvers' own" and "Devadari's tree" have risen into the old gap, beside the long Wrightia card.
+  - The scan finds no stretch in Fig. 8.
+- Better:
+  - Fig. 7 draws the identification problem as links styled by their evidence. Lushington's Nellore-district names are terracotta, and like names elsewhere are dashed or crossed. Gamble's 1902 sentence and Kew's object 49583, three pierced Udayagiri spoons catalogued as *Carissa carandas*, are photographed.
+  - Fig. 8 shows the carvers' own blank and spoon, devadari's split heartwood, Carissa as a reference board, and Wrightia turned and cut across.
+  - Fig. 9 places the softer and harder woods in the sources' words, with neem and devadari off the arrow.
+  - Agra photographed nine stones it never had to identify. This chapter draws the uncertainty of its own materials and resolves part of it with a museum object.
 
 ### 05 Chapter 4, Inside the wood: pores, rays and rings — PASS
-Against Agra's marble chapter (a thin section, grains drawn to the analyses, light through the stone).
-- D5 Fig. 11's Carissa micrograph keeps its source's own labels, "Radial walls" and "Tangential walls". They are about 5 px tall at 360 and 7 px at 1440, unreadable (05-cells y≈3460 at 360). Paint them out as Fig. 10's tags were, or set the page's own two labels on leaders.
-- better: Fig. 10's three faces of devadari's tree now carry the page's own labels on leaders (radial group, vessel, tylosis, dry gum, fibres, ray, 0.1 mm), with the article's letter tags painted out. Fig. 12 still floats or sinks six specimens at their cited specific gravities. The chapter's opener now sits in the column.
+Against Agra's marble chapter (calcite against dolomite as a hundred grains, the drop that stays on top, light through the stone).
+- No new defect. Round 4's D2, D3 and D4 are fixed.
+- Fig. 11 now teaches at rest. Gamble's words sit in label boxes on leaders on the Carissa and Wrightia sections, three faces each:
+  - cross-sections: "small pore" and "very fine ray" for Carissa, and "pores in short radial lines" and "extremely fine ray" for Wrightia;
+  - tangential faces: "very numerous rays, end on" and "extremely fine rays, end on";
+  - radial faces: "medullary ray".
+- The lead says plainly that no ring is clear in the Carissa field, so Gamble's line of pores at each ring is not pinned.
+- Eugenia and neem stay unlabelled, with the reason given. The boxes keep their pale fill in dark mode.
+- Fig. 12's header now reads "Three Gardenias, and neem and Wrightia beside them", as the title does. *Gardenia turgida* sits apart in its own row, "Set apart: a fourth Gardenia at ×1.5, not to compare".
+- At 1440 the Gardenias, Neem and Wrightia cards now stand in one row under the plates.
+- Better:
+  - Fig. 10 labels devadari's tree's three faces in the page's own words.
+  - Fig. 12 lets the reader see that the three Gardenia plates look alike, under Pearson and Brown's sentence that a hand lens cannot tell them apart.
+  - Fig. 13 sinks three of six devadari specimens.
+  - Fig. 14 sets Gamble's rings and weights against Pearson and Brown's, strip against strip.
+  - This now matches Agra's marble chapter in depth, on a harder subject: a wood that resists identification.
 
 ### 06 Chapter 5, Water in the wood: soaked to be carved, never dry after — PASS
 Against Agra's marble in Agra's year (Ajrakh has no chapter in this role).
-- No new defect. Fig. 19's spoon is still a key drawn the same every month; see round 2's D12.
-- better: Fig. 14 lays four accounts of the rest, soak and dry on one ruler of days, and its drawing now ends level with its cards at 1440. Fig. 18 puts the jute question as untested, beside a free block and an end-coated one. Fig. 19 sets the carvers' months without wood and the cyclone months on the same ring as the wood's moisture.
+- No new defect. Fig. 20's spoon is still a key drawn the same every month (round 2's D12, part still open).
+- Better:
+  - Fig. 15 sets the artisans' eight days, four in water and four to dry, on one ruler of days, with the other three accounts hatched from day 7 to 10.
+  - Fig. 16 draws free and bound water in the cells.
+  - Fig. 17 sets neem's two measured shrinkages side by side.
+  - Fig. 19 sets out the jute question as untested.
+  - Fig. 20 reads the Handbook's table at 32.2 °C on the district's months, with the months without wood and the cyclone months on the same ring.
 
 ### 07 Chapter 6, Sawn to a blank, carved to a spoon, drilled and filed into a lattice — PASS
-Against Ajrakh's stage player and Agra's making (ten stages on one table top, three orders aligned, nine tools on a one-inch grid).
-- No new defect.
-- better: every stage of Fig. 20 has a film still of Udayagiri hands beside the same spoon drawn at that stage, and four accounts of the order are aligned.
-  - Fig. 21 now draws each tool at one scale on a centimetre grid, traced from the film still to the toolkit report's sizes, with each price on one rupee scale.
-  - Fig. 22's still now spans the panel, with the nail ringed.
-  - Fig. 23 takes one lozenge from marked outline to filed opening.
+Against Ajrakh's stage player and Agra's making (a divider's star, ten stages on one table top, three orders aligned).
+- D2 (minor). At 1440, Fig. 25's table panel ends about 250 px above the text column beside it.
+  - Where: 07-making-2 y≈2559–2808, left half, beside the last three paragraphs (Zakeer Shaikh's zigzag machine, the report on selected stages, Ravi Shankar's files).
+  - It is the longest one-sided stretch left on the page, and it falls just under the 250 px threshold.
+  - Fix: set the last paragraph under the table, or let the table panel run the column's height.
+- Better:
+  - Fig. 21 sets every stage beside a film still of Udayagiri hands, with four accounts of the order aligned.
+  - Fig. 22 draws the tools at one scale on a centimetre grid, with each price on one rupee scale.
+  - Fig. 23 rings the nail in the still.
+  - Fig. 24 takes one lozenge from marked outline to filed opening.
+  - Fig. 25 sets machine against hand, stage by stage.
+  - Fig. 26 draws the laser's 374.4 kJ against five pieces.
 
 ### 08 Chapter 7, Strong along the grain, weak across it, and where a spoon would split — PASS
-Against Ajrakh's chemistry (four reaction players, balanced) and Agra's chapter 7 (the bow lathe, the abrasive-wear ratio curve, the glue's thermometer).
-- No new defect of its own; see D2.
-- At 1440, two blank stretches of round 2 remain smaller; see round 2's D17 and D40. Agra shows stretches of the same size.
-- better: Fig. 27 now sets all 44 bridges on the curve the bending tests follow.
-  - Beside them are the table's two measured slopes: 81 and 55 per cent measured, against 77 and 54 computed.
-  - A toggle moves the bridges along the curve when the grain is turned.
-  - This is the storyboard's Hankinson figure on the craft's own lattice, the equal of Agra's ratio curve.
-  - Fig. 29 now draws the goruli's blade pressed into end grain, with a split running out along a ray ahead of it, citing the fracture study.
-  - Fig. 26 relates stiffness to strength, Fig. 28 numbers the four weak places, and Figs. 30 and 31 remain clear.
+Against Ajrakh's chemistry (four reaction players, balanced) and Agra's chapter 7 (the bow lathe, the abrasive-wear curve, the glue's thermometer).
+- No new defect. Round 4's D5 is fixed.
+  - In dark mode, Fig. 32's spoon laid over the knot is now pale wood along its bowl and stem, as in light mode.
+  - Only the handle end, where the grain bends round the knot, carries the grey of the legend's swatch (08-grain-2 y≈970–1060 at 360). "Lay the spoon clear" now reads the same in both themes.
+- Better:
+  - Fig. 27 bends two sticks, one twentieth as stiff across the grain.
+  - Fig. 28 sets all 44 bridges on the bending curve beside the table's two measured slopes.
+  - Fig. 29 numbers the four weak places.
+  - Fig. 30 runs a split out along a ray ahead of the goruli.
+  - Fig. 31 shows the knife following a fibre.
+  - This holds level with Agra's wear-ratio curve, on the craft's own lattice.
 
 ### 09 Chapter 8, No varnish: the bare wood touches the food — PASS
 Against Agra's grit-by-grit figure (Ajrakh has no chapter in this role).
-- No new defect.
-- better: no earlier page has had a chapter on a finish that is absent, or on food contact.
-  - Fig. 32 now ends level at 1440.
-  - Fig. 33 is three rows of crushed and raised cells, with the Bornean bars gone.
-  - Fig. 34 sets bare wood, two oils, wax and varnish in section, with the sources' words beside them and no proposals inside.
-  - Fig. 35's 98 per cent is told once.
+- D1 (dark mode). The legend swatches "Microbes" in Fig. 35 and "Bacteria" in Fig. 36 nearly vanish in dark mode.
+  - Each is a fixed dark-brown bar (about #3A2A1E) on the near-black panel, at a contrast of about 1.4 to 1.
+  - Where: 09-surface y≈4217 and 09-surface-2 y≈704, at 360.
+  - In the drawings themselves the microbes sit on pale wood or pale plastic and stay visible, so the figures still say what they mean. Only the key loses its entry.
+  - Fix: give both swatches a light keyline in dark mode, or the light microbe ink, as Fig. 40's swatches now have (lesson 37).
+- Better: no earlier page has a chapter on a finish that is absent, or on food contact.
+  - Fig. 33 places files and paper on the traced spoon.
+  - Fig. 34 draws crushed cells springing back.
+  - Fig. 35 sets bare wood, two oils, wax and varnish in section.
+  - Fig. 36 gives the cutting-board trials, with "Udayagiri's own test" set honestly as uncertified.
 
 ### 10 Chapter 9, A dry forest on the hills behind the town — PASS
 Against Ajrakh's Why Kachchh and Agra's Makrana.
-- No new defect.
-- better: the hills are photographed, and the transect places each candidate tree in its forest. The forest is drawn as squares at true area, and blocks are drawn to scale with three blanks along a two-foot block. The chapter shows the 2026 wood bank, and Fig. 41's law of moving timber now ends level with its cards.
+- No new defect. Round 4's D6 is fixed.
+  - In dark mode, Fig. 40's swatches "A 6½-inch blank, as in Fig. 4" and "The traced 6-inch spoon" now carry light keylines and read clearly (10-forest-2 y≈4190–4230 at 360).
+- Better:
+  - The hills are photographed.
+  - Fig. 37 maps the range and the sanctuary on relief.
+  - Fig. 38's transect places each candidate tree in its forest by its sources' words.
+  - Fig. 39 draws the forest as squares at true area.
+  - Fig. 40 lays three 6½-inch blanks along a two-foot block.
+  - Fig. 41 draws the wood bank's regrowth.
+  - Fig. 42 draws the law of moving timber.
 
 ### 11 Chapter 10, Why Udayagiri: a hill town far from any city — PASS
 Against Ajrakh's Why Kachchh and Agra's Why Agra.
-- No new defect.
-- better: Fig. 43 reads the GI's impossible coordinates two ways and lands each on the map, an idea new to the site. Fig. 44 sets four heights given by the sources against the elevation model, and the geology card is gone.
+- No new defect. The stretch beside Fig. 44's key (round 4's D7) is gone.
+  - The right column now carries the ruler, the key and "The printed line, read two ways", the GI's printed figures read as decimals and as minutes and seconds.
+- Better:
+  - Fig. 43 sets one mandal in a division redrawn in 2022.
+  - Fig. 44 reads the GI's impossible coordinates two ways and lands each on the map.
+  - Fig. 45 sets four given heights against the elevation model.
+  - Fig. 46 puts the GI's distances on one ruler.
 
 ### 12 Chapter 11, Claimed for centuries, recorded from 1902 — PASS
 Against Ajrakh's timeline map and Agra's family tree, tombs and routes.
 - No new defect.
-- better:
-  - Fig. 46 sets seventeen claimed ages against the dated records.
-  - Fig. 47 shows the Persian stones in facsimile with three readers' dates, its columns now level.
-  - Fig. 48's hourglass runs from many carvers to one, then to hundreds of women.
-  - Fig. 49 sets the V&A's Madras fork and Iranian pierced spoons beside the traced Udayagiri spoon.
+- Better:
+  - Fig. 47 sets seventeen claimed ages against the dated records, Gamble's 1902 sentence on the spoons and the 1938 gazetteer among them.
+  - Fig. 48 shows the Persian stone in facsimile, with three readers' dates.
+  - Fig. 49's hourglass runs from many carvers to one, then to hundreds of women.
+  - Fig. 50 sets the V&A's Madras fork and Iranian pierced spoons beside the traced Udayagiri spoon.
 
 ### 13 Chapter 12, A name registered to 2035, and the roads to its buyers — PASS
 Against Ajrakh's two bars, GI card and timeline, and Agra's two indications on one object and a plate's price.
-- No new defect.
-- better:
-  - Fig. 50's year labels are whole at 360 and in dark mode.
-  - Fig. 51 sets each demand of the registry against the reply, with the unanswered demands hatched.
-  - Fig. 52's nested roles now end level.
-  - Fig. 53 hatches the route shares no source measures, and Fig. 54 prices one spatula on a rupee ruler.
-  - The opener's blank column is now filled by "What the state gives the craft".
+- No new defect. The stretch under Fig. 54's Ghousia Begum cards (round 4's D7) is gone.
+  - A new card, "The state, every craft together, 2024–25", ends the left column level with the right.
+- Better:
+  - Fig. 51 is the life of GI 522, month by month.
+  - Fig. 52 sets each demand of the registry against the reply, with the unanswered ones hatched.
+  - Fig. 53 nests the roles round the name.
+  - Fig. 54 hatches every route share that no source measures.
+  - Fig. 55 prices one spatula on a rupee ruler.
 
 ### 14 Chapter 13, The women at the bench, and what the work asks of the body — PASS
 Against Ajrakh's people chapter (a dot chart, the Khatris' words) and Agra's (two trades drawn from photographs, the lineage, fingertips at the wheel).
 - No new defect.
-- better: an Udayagiri woman is at work in the opener, and three makers' cuts are seen close.
-  - Fig. 56 follows a newcomer from an ID card to two spoons a day.
-  - Fig. 57 sets seven counts on one scale.
-  - Fig. 58 now leads with the artisans' own words (the saree caught by the machine, the tool through the leg, the dust in the eyes, the insurance that closed) and gives the report's loads one line each.
-  - Fig. 59 draws each number once.
-  - Every figure now ends level at 1440.
+- Better:
+  - Fig. 56 shows three named makers' cuts close.
+  - Fig. 57 follows a newcomer from an ID card to two spoons a day.
+  - Fig. 58 sets seven counts on one scale.
+  - Fig. 59 marks the bench's loads on a carver traced from the film, and leads with the artisans' own words.
+  - Fig. 60 hatches every reading that Udayagiri lacks.
 
 ### 15 Chapter 14, Change one thing about one spoon, and see where it fails — PASS
 Against Ajrakh's what-if lab and Agra's one table top with seven changes.
 - No new defect.
-- better: twenty choices in six rows combine on one standing spoon, its grain across and cracked at rest.
-  - Each change is drawn large, with one line from the report.
-  - The oil's shine, the linseed's beads and the smell of standing water now read at 360.
-  - The chapter closes on "What nobody has measured", one question from each chapter, in place of seven alike boxes.
+- Better:
+  - Twenty choices in six rows combine on one standing spoon, its grain across and cracked at rest.
+  - Each change is drawn large, with one line from the report. The drawings read as well in dark mode as in light.
+  - The chapter closes on "What nobody has measured", one question from each chapter.
+  - Agra has seven changes, Ajrakh three.
 
 ### 16 Chapter 15, The same wood on other benches — PASS
 Against Ajrakh's kin cards and atlas, and Agra's one ladder across five pages.
 - No new defect.
-- better: Fig. 61 now sets Udayagiri's candidate woods on Gamble's one scale with the kin pages' woods, and ends level with its cards. The chapter finds that Channapatna's ivory wood is Wrightia tinctoria, a kinship by tree. Its opener now sits in the column.
+- Better:
+  - Fig. 62 sets Udayagiri's candidate woods on Gamble's one scale with the kin pages' woods, and finds Channapatna's hale in *Wrightia tinctoria*.
+  - Fig. 63 threads nine of the cutlery's questions to five other pages' cited sentences. Its labels are about 11 px at 360.
 
 ### 17 Chapter 16, The page in Telugu and Urdu, retold for a student — PASS
-Against Ajrakh's reading tools (Listen, three questions, Hindi and Urdu, an illustrated six-panel story) and Agra's (Hindi and Urdu, a student version of eighteen sentences, sixteen questions, eight drawn panels).
-- D6 Fig. 65, panel 4, is captioned "Drilling for design work: holes drilled to the pattern, then filed open", but it shows a blade working a handle already pierced. No drill and no hole being drilled is in view (17-reading-2 y≈580–900 at 1440). Use a film still of the drilling machine at work, or caption the still for what it shows.
-- D7 Fig. 63 says its Telugu and Urdu are KalaVigyan's machine translation, "checked by a second reading, not yet by a person who reads the language". The page's claim to be the first page in Telugu rests on text no Telugu reader has checked. Have one read it, and say so when they have.
-- better: Fig. 65's seven panels are all pictures now: the hill, then six stills of Udayagiri hands, with no empty card and no caption fragment.
-  - The student version gives six plain sentences of answer, then one for each chapter, then four words that mislead: eighteen sentences, as Agra's.
-  - There are 23 questions, against Ajrakh's 3 and Agra's 16, and thirty terms glossed from Brown's and Platts' dictionaries.
+Against Ajrakh's reading tools (Listen, three questions, Hindi and Urdu, an illustrated six-panel story) and Agra's (Hindi and Urdu, eighteen student sentences, sixteen questions, eight drawn panels).
+- No new defect. The stretch beside the last of Fig. 67's questions (round 4's D7) is gone: question 23 is now a full-width card.
+- Round 3's D7 stands, for the third round. Fig. 64 still says its Telugu and Urdu are machine translation "checked by a second reading, not yet by a person who reads the language". Nothing on the page can fix it.
+- Better:
+  - Fig. 65 glosses thirty terms from Brown's and Platts' dictionaries.
+  - Fig. 66 runs from the hill to the table in seven photographs of the craft's own hands, where Agra has drawn panels.
+  - Fig. 67 asks 23 questions, against Ajrakh's 3 and Agra's 16.
 
 ### 18 Chapter 17, Every source, numbered once — PASS
 Against Ajrakh's "Experts differ" and Agra's 34 disputes.
-- No new defect. The Pictures list still repeats the long credit; see round 2's D39.
-- better: 31 disputes sit in five groups with filters, and each reading is in its source's own words. The board's two columns now end level at 1440. The list groups the sources by kind, giving each its grade and the number of sentences and figures it supports.
+- No new defect.
+- Better:
+  - Fig. 68 holds 33 disputes in five groups, each reading in its source's own words. It opens on "Is the carvers' wood soft?"
+  - The list gives each source its grade and its count of sentences and figures.
+  - The Pictures list credits every piece and still in one line.
 
-## Round 2's defects
+## Round 4's defects
 
-Numbers in this section are round 2's. Figure numbers are this render's.
+Numbers in this section are round 4's.
 
-- D1 Fixed: the index has rows for the woods, cells, water, making, grain and surface.
-- D2 Fixed: "no strength held" is gone. The key reads "Each bar's colour: its strength, computed".
-- D3 Fixed: all 44 bridges are computed and coloured, and the dial runs continuously. The bars' orientation is new D1.
-- D4 Fixed: the broken bridge is drawn enlarged beside the handles.
-- D5 Fixed: Fig. 1's two columns end level at 1440.
-- D6 Fixed: Fig. 5 keeps the GI's list, and the glosses are in Fig. 21 alone.
-- D7 Fixed: Fig. 3 traces Smt. Shaik Aliya's handle, with its drill points and repeating unit.
-- D8 Fixed: two candidate woods are photographed as wood, and the page says no open photograph of the other three was found.
-- D9 Fixed: devadari and palabarki stand "Off the arrow".
-- D10 Fixed: Fig. 7's lead no longer lists the woods.
-- D11 Fixed in Fig. 10. Fig. 11's two source labels are new D5.
-- D12 Partly fixed: Fig. 19 says plainly that its spoon is a key drawn the same each month, because no source gives the carvers' woods' swelling per per cent of moisture. The storyboard's spoon swelling into the October rains is still not drawn.
-- D13 Fixed: Fig. 14 ends level.
-- D14 Fixed: Fig. 22's still spans the panel.
-- D15 Fixed: the tools stand at one scale on a centimetre grid, traced from the film and drawn to the report's sizes. The page says no photograph on a grid is held.
-- D16 Fixed: Fig. 27 draws the curve with every bridge on it.
-- D17 Partly fixed: Fig. 27 is now a full plot, but at 1440 the column under it stands about 280 px blank beside its text and sources (08-grain y≈1900–2180).
-- D18 Fixed: Fig. 29 draws the goruli in end grain, with a split running ahead of it along a ray.
-- D19 Fixed: Fig. 32 ends level.
-- D20 Fixed: the Bornean bars are gone.
-- D21 Fixed: Fig. 34 carries no proposals.
-- D22 Fixed: the 98 per cent is told once.
-- D23 Fixed: Fig. 41 ends level with its cards.
-- D24 Fixed: the rock card is gone.
-- D25 Fixed: Fig. 47's columns end level.
-- D26 Fixed: Fig. 50's year labels are whole at 360, light and dark.
-- D27 Fixed: "₹10 lakh on 19 August 2022" and "₹150 against ₹50".
-- D28 Fixed: Fig. 52 ends level.
-- D29 Fixed: Fig. 59 draws each number once.
-- D30 Fixed: Fig. 58 leads with the artisans' words.
-- D31 Fixed: the people chapter's figures end level at 1440.
-- D32 Fixed: each what-if panel carries one line from the report.
-- D33 Fixed: the coconut-oil shine, linseed beads and standing-water smell read at rest.
-- D34 Fixed: Udayagiri's woods are on Fig. 61's scale, and the chart ends level.
-- D35 Fixed: Fig. 65 has no empty panel and no pointer panel.
-- D36 Fixed: no burned-in caption fragment remains.
-- D37 Fixed: the student version is eighteen sentences and four words.
-- D38 Fixed: the board's columns end level.
-- D39 Partly fixed: in the chapters each still now carries a one-line credit. The Pictures list at the end still repeats the 40-to-60-word credit for about thirty stills and workshop photographs (18-sources-7, -8).
-- D40 Partly fixed: the openers of chapters 4, 8, 12 and 15 now fill the column. Chapter 7's opener still leaves about 260 px of the main column blank beside its margin photograph (08-grain y≈480–744 at 1440), about the size of Agra's own openers.
-- D41 Fixed: after scrolling the page weighs 2,860,851 bytes, under the 3,000,000 budget on both counts.
-- D42 Fixed: one "What nobody has measured" card closes chapter 14, and each chapter points to it in one line.
+- D1 Fixed: the note now sits directly under Fig. 8's two Kew photographs, and two cards have risen into the gap. The scan finds no stretch in Fig. 8 at 1440.
+- D2 Fixed: Gamble's words are pinned on leaders on the Carissa and Wrightia micrographs, on all three faces.
+  - The unpinned ring line and the unlabelled Eugenia and neem are each explained in the figure.
+  - This holds at 1440, at 360 and in dark mode.
+- D3 Fixed: Fig. 12's header says "Three Gardenias", as its title does, and *G. turgida* at ×1.5 stands apart in its own row marked "not to compare".
+- D4 Fixed: at 1440, Fig. 12's three cards stand in one row. No stretch is left beside them.
+- D5 Fixed: in dark mode Fig. 32's spoon keeps its pale wood fill, and only the handle end over the bent grain is greyed.
+- D6 Fixed: in dark mode Fig. 40's two dotted swatches carry light keylines and read clearly.
+- D7 Fixed: all three stretches are gone, beside Fig. 44's key, under Fig. 54's cards and beside Fig. 67's last question. At 1440 the scan now finds no stretch of 250 px or more anywhere on the page.
 
-Totals: 38 fixed, 4 partly fixed, none still there.
+Totals for round 4's defects: 7 fixed, 0 partly fixed, 0 open.
+
+Older items still open, neither of which the page alone can close:
+- Round 3's D7: a Telugu reader is still needed for Fig. 64.
+- Round 2's D12, the part still open: Fig. 20's spoon cannot swell, for want of a cited shrinkage rate for the carvers' woods.
 
 ## The whole page
 
-Page-wide:
-- D8 The page draws on 94 sources of its own, two fewer than in round 2. Agra has 101, and the storyboard's own target was 110 or more. The shortfall shows where the page is thinnest:
-  - three of the five woods have no specimen photograph;
-  - the identifications rest on name-matching;
-  - Fig. 19's spoon cannot swell for want of a cited shrinkage rate.
-  - This does not keep any chapter from passing, but it is the plainest gap between this page and Agra's research.
+**Layout at 1440.**
+- No one-sided stretch of 250 px or more remains.
+- Below that threshold the scan finds eleven, from 155 to 249 px. The longest is D2. The other ten, by file and y:
+  - 03-work 2163; 04-woods 2925; 05-cells 337; 07-making 1785; 07-making-2 130;
+  - 10-forest 3282; 12-history 2342; 13-market 2026 and 3001; 16-kin 4027.
+  - Those seen by eye sit beside a source line and its button, the end of a figure panel, or one row of Fig. 52's two-column table. None reads as a hole in the page.
+- Agra's render, scanned the same way, shows twelve stretches of 250 px or more, the longest 766 px (17-differ-3 y≈5059–5825).
 
-**Dark mode** holds. The pale woods stay pale, and the grain and lines keep their fixed ink. The bridge colours of Figs. 1 and 27 keep their ramp, with light outlines on the dots. The kin chart's black dots turn white, and the maps, year ring, what-if spoons and photographs keep their frames. No defect was seen that is only in dark mode.
+**Dark mode** holds, except D1:
+- The pale woods stay pale, and the grain lines keep their fixed ink.
+- Fig. 1's and Fig. 28's ramps keep their hues.
+- Fig. 11's label boxes keep their fill, and the plates sit on their frames.
+- Figs. 32 and 40 are now right.
+- The maps, the year ring, the what-if spoons and the photographs read as in light mode.
+- The pixel scan found no other fixed dark mark lost on the dark panel. Every other hit lies on pale wood or is a photograph.
 
-**Layout at 1440.** The scan finds five one-sided stretches of 250 px or more:
-- two in chapter 7 (round 2's D17 and D40);
-- one of about 250 px beside Fig. 11;
-- the last row of Fig. 66's 23 questions;
-- the page's end.
-Agra's render, scanned the same way, has sixteen. Round 2's worst three stretches (D19, D23, D38) are gone.
+**Phone.** At 360 nothing breaks:
+- Every figure is whole, and every grid stays in the column.
+- The dial, the toggles and the 23 question cards are full-size targets.
+- Fig. 7's tree labels and Fig. 63's thread labels are about 11 px, cap height about 8 px. That is the same as round 4, readable, and should go no smaller.
 
-**Opening.** The masthead beats Ajrakh's, as in round 2. Chapter 1 now answers its own question on the craft's own object:
-- every bridge carries a computed strength;
-- the dial falls continuously as the grain turns;
-- by 30° most of the strength is gone;
-- the weakest bridge is drawn broken.
-That matches Ajrakh's balanced reaction and Agra's corrected ladder in completeness, and it is worked by the reader's hand. The bars' orientation (D1) is the one thing that can make a quick reader read it backwards, and it should be fixed next.
+**Opening.** The masthead and chapter 1 beat Ajrakh's:
+- The page opens on the craft's own spoon.
+- Chapter 1 answers its question on that spoon, read correctly at a glance: every bridge is coloured along its length by its computed strength, the dial falls as the grain turns, and the weakest bridge is drawn broken.
+- Ajrakh's balanced reaction and Agra's corrected ladder are complete answers too, but neither is worked by the reader's hand on the object itself.
 
-**Flow.** The order follows the wood, and it reads well:
-- trees, cells and water, then making, grain and surface, then forest, place, history, market and people.
-- The middle no longer drags. The report's proposals are gathered into one card, and the what-if's report cards are one line each.
-- Chapters 9 to 13 remain the strongest run, and chapter 7 now carries its share.
+**Flow.** The order follows the wood:
+- trees, cells and water;
+- then making, grain and surface;
+- then forest, place, history, market and people.
 
-**New ideas.** Yes, several that no earlier KalaVigyan page had:
-- the identification problem drawn as links styled by their evidence (Fig. 7);
-- a material's direction made the answer: sloping-grain strength computed for every bridge of the craft's own lattice, with a dial the reader turns (Figs. 1 and 27);
-- the jute question set out as untested (Fig. 18);
-- an impossible register coordinate read two ways (Fig. 43);
-- the registry's demands against the replies (Fig. 51);
-- the first reading of a page in Telugu, subject to D7.
+Chapter 4 now reads in one line: Fig. 10 names the faces, Fig. 11 pins Gamble's words on two woods, and Fig. 12 shows why a lens cannot settle the rest. Chapters 9 to 13 remain the strongest run.
+
+**New ideas.** Yes. No earlier KalaVigyan page had any of these:
+- a material's direction made the answer: sloping-grain strength computed for every bridge of the craft's own lattice, drawn along each bridge, with a dial the reader turns (Figs. 1 and 28);
+- the identification problem drawn as links styled by their evidence, with district-recorded names and a museum's catalogued object of the craft (Fig. 7);
+- a nineteenth-century forester's words pinned on modern micrographs, wood by wood (Fig. 11);
+- woods shown side by side to explain why a hand lens cannot tell them apart (Fig. 12);
+- the jute question set out as untested (Fig. 19);
+- an impossible register coordinate read two ways (Fig. 44);
+- the registry's demands against the replies (Fig. 52);
+- the first reading of a page in Telugu, subject to round 3's D7.
 
 **Against the bar.**
 - *Ajrakh:* it beats Ajrakh clearly:
-  - 82 figures against 56;
-  - 619 cited sentences against 348;
-  - 94 sources of its own against 68;
+  - 83 figures against 56;
+  - 656 cited sentences against 348;
+  - 101 sources of its own against 44 (68 with Ajrakh's kin sources);
   - the craft's own objects, makers and hands photographed;
-  - a reading in Telugu and Urdu.
-- *Agra Marble Inlay:* it now beats Agra, narrowly.
+  - a third language.
+- *Agra Marble Inlay:* it beats Agra, more firmly than in round 4.
+  - It is level in sources of its own: 101 each. Agra has more of grade A (36 against 31).
   - It is ahead in:
-    - its central science, now drawn whole on its own object;
-    - its own imagery (named makers' pieces, a film still for every stage);
+    - figures (83 against 80);
+    - its central science, drawn whole on its own object and read correctly at a glance;
+    - its own imagery: named makers' pieces, a film still for every stage, a museum's catalogued Udayagiri spoons;
+    - the evidence for its materials, now with labelled micrographs;
     - its new ideas;
-    - the range of its what-if;
+    - the range of its what-if (20 choices against 7);
     - its 23 questions and its third language;
-    - a far cleaner layout at 1440.
+    - a cleaner layout at 1440: no stretch of 250 px or more, against Agra's 12.
   - It is behind in:
-    - sources of its own (94 against 101; D8);
-    - photographs of its materials (two of five woods, against nine stones);
-    - tools photographed on a grid (drawn here from a still).
-- *Sanganeri Hand Block Printing:* no Sanganeri render was in this review's set, so this page is not shown to beat it.
+    - tools photographed on a grid (drawn here from a still);
+    - board photographs of two of its candidate woods (the Gardenias and neem appear only as end grain);
+    - drawn story panels (photographs here);
+    - a translation no reader of the language has checked.
+- *Sanganeri Hand Block Printing:* no Sanganeri render is in this review's set, so this page is not shown to beat it. By the storyboard's figures:
+  - it is ahead in sources of its own (101 against 97);
+  - it is level in cited sentences (656 against about 650);
+  - it is behind in figure count (83 against 92).
 
 **Gates.** All pass as reported:
-- figures: 82, against Ajrakh's 56;
-- citations: 619 of 619 cited, 0 unresolved, 113 sources;
+- figures: 83, against Ajrakh's 56;
+- citations: 656 of 656 cited, 0 unresolved, 120 sources;
 - console: 0 errors;
-- overflow: none (the gate does not look inside an SVG; checked by eye at 360, only D4 found);
+- overflow: none. The gate does not look inside an SVG; checked by eye at 360, no label is clipped.
 - accessibility: passed in all four audited variants;
-- weight: 1,222,238 bytes on first load and 2,860,851 after scrolling, both under the 3,000,000 budget.
+- weight: 1,200,276 bytes on first load, under the 3,000,000 budget.
+  - After scrolling the page weighs 3,349,817 bytes.
+  - The owner has accepted the after-scroll weight, and the gate passes on first load.
 
-All 18 chapter ids pass, every gate passes, and the page brings ideas no earlier page had. Eight new defects are listed, none of them failing on its own. Fix D1 first, as it touches the page's answer; D2, D3, D6 and D7 should follow in the same round.
+**Summary.**
+- All 18 chapter ids pass, every gate passes, and the page brings ideas no earlier page had.
+- All seven of round 4's defects are fixed.
+- Two new defects are listed, both small, and neither keeps a chapter from passing:
+  - D1, Figs. 35 and 36's dark-mode legend swatches, should go first, since it is the one place where dark mode drops an entry from a key;
+  - D2, the 250 px under Fig. 25's table at 1440, can follow in the same lane.
+- Round 3's D7 still needs a Telugu reader.
 
 ## Verdict
 
 Verdict: PASS
 
-Page: 80648971de4dc19d
+Page: 58f54472a1beea15
