@@ -101,7 +101,9 @@
 #fig-lens .r3 { inset-inline-start: 88.35%; inset-block-start: 35.5%; }
 #fig-lens .ln-views { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin-top: var(--space-4); }
 #fig-lens .ln-views li { min-width: 0; }
-#fig-lens .ln-v { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background-color: var(--sunk); background-image: url("/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"); background-repeat: no-repeat; background-size: 600% auto; }
+#fig-lens .ln-v { aspect-ratio: 4 / 3; border-radius: var(--radius-plate); background-color: var(--sunk); background-repeat: no-repeat; background-size: 600% auto; }
+#fig-lens.ln-near .ln-v { background-image: url("/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"); }
+@media print { #fig-lens .ln-v { background-image: url("/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"); } }
 #fig-lens .v1 { background-position: 51% 47%; }
 #fig-lens .v2 { background-position: 72.6% 44.6%; }
 #fig-lens .v3 { background-position: 96% 42.8%; }
@@ -393,7 +395,7 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-lens" data-facts="9ec93075" aria-labelledby="fig-lens-t">
+<figure class="kv-fig wide" id="fig-lens" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-lens.js" data-facts="9ec93075" aria-labelledby="fig-lens-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-lens-t">Drilled or sawn? One handle’s openings, closer</h3>
