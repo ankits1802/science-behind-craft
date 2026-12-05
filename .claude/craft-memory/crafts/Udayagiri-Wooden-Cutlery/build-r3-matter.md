@@ -110,7 +110,7 @@ Branch `craft-lane/uday-r3-matter`, from `deploy/craft/Udayagiri-Wooden-Cutlery`
 
 ## Tokens and minutes
 
-About 35 minutes (10:29 to 11:04 local, 5 December 2026). About 300k tokens of context, roughly 60k of them screenshots and rasters, and about 45k output tokens (estimate). Opus, one lane, no subagents.
+About 32 minutes (10:29 to 11:01 local, 5 December 2026). About 300k tokens of context, roughly 60k of them screenshots and rasters, and about 45k output tokens (estimate). Opus, one lane, no subagents.
 
 KalaVigyan calls:
 - one `read_source` and one quote check of the Wood Handbook's chapter 4;
