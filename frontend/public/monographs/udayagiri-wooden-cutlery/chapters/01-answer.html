@@ -3,20 +3,21 @@
 .kv-mast:has(+ #answer) .kv-mast-lede { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: 10px; }
 .kv-mast:has(+ #answer) .kv-mast-lede > .t-lede { flex: 1 1 100%; }
 .kv-mast:has(+ #answer) .mast-parts { flex: 1 1 100%; margin-top: var(--space-6); }
-.kv-mast:has(+ #answer) .mast-parts ol { display: grid; margin-top: var(--space-2); }
+.kv-mast:has(+ #answer) .mast-parts ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); margin-top: var(--space-2); }
 .kv-mast:has(+ #answer) .mast-parts li { border-top: 1px solid var(--rule); }
-.kv-mast:has(+ #answer) .mast-parts li:last-child { border-bottom: 1px solid var(--rule); }
+.kv-mast:has(+ #answer) .mast-parts li { min-width: 0; }
+.kv-mast:has(+ #answer) .mast-parts li:nth-last-child(-n+2) { border-bottom: 1px solid var(--rule); }
 .kv-mast:has(+ #answer) .mast-parts a { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; min-height: 44px; padding-block: 10px; color: var(--ink-1); text-decoration: none; }
 .kv-mast:has(+ #answer) .mast-parts a:hover .mp-t { text-decoration: underline; text-underline-offset: 3px; }
 .kv-mast:has(+ #answer) .mp-k { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 .kv-mast:has(+ #answer) .mp-t { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); }
 .kv-mast:has(+ #answer) .mast-act { margin: 20px 0 0; }
 .kv-mast:has(+ #answer) .mast-act [aria-pressed="true"] { border-color: var(--indigo); background: var(--indigo-wash); color: var(--indigo-hover); }
-@media (min-width: 640px) { .kv-mast:has(+ #answer) .mast-parts a { grid-template-columns: 6.5rem minmax(0, 1fr); gap: var(--space-3); align-items: baseline; } }
 #answer .gt-wood { fill: var(--dye-uday-white-wood, var(--raised)); }
 #answer .gt-waste { fill: var(--dye-uday-white-wood, var(--raised)); fill-opacity: 0.4; }
 #answer .gt-gr { fill: none; stroke: var(--dye-uday-grain, var(--ink-3)); stroke-width: 0.24; }
 #answer .gt-gr.f { stroke-opacity: 0.45; }
+#answer .gt-gr.i { stroke-width: 0.14; }
 #answer .uh { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1.3px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #answer .uh-hole { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #answer .gt-break { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
@@ -24,17 +25,31 @@
 #answer .lead { fill: none; stroke: var(--ink-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #answer .lead-m { fill: none; stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #answer .tip { fill: var(--dye-uday-cut, var(--ink-1)); }
-#answer .br { fill: none; stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-#answer .br.b-al { stroke: var(--dye-cobalt); }
-#answer .br.b-mid { stroke: var(--dye-uday-carissa-grey); stroke-width: 2.2px; }
-#answer .br.b-ac { stroke: var(--dye-madder); stroke-width: 3.6px; }
+#answer .q1 { color: var(--dye-madder); }
+#answer .q2 { color: color-mix(in oklab, var(--dye-cobalt) 11%, var(--dye-madder)); }
+#answer .q3 { color: color-mix(in oklab, var(--dye-cobalt) 22%, var(--dye-madder)); }
+#answer .q4 { color: color-mix(in oklab, var(--dye-cobalt) 33%, var(--dye-madder)); }
+#answer .q5 { color: color-mix(in oklab, var(--dye-cobalt) 44%, var(--dye-madder)); }
+#answer .q6 { color: color-mix(in oklab, var(--dye-cobalt) 56%, var(--dye-madder)); }
+#answer .q7 { color: color-mix(in oklab, var(--dye-cobalt) 67%, var(--dye-madder)); }
+#answer .q8 { color: color-mix(in oklab, var(--dye-cobalt) 78%, var(--dye-madder)); }
+#answer .q9 { color: color-mix(in oklab, var(--dye-cobalt) 89%, var(--dye-madder)); }
+#answer .q10 { color: var(--dye-cobalt); }
+#answer .br { fill: none; stroke: currentColor; stroke-width: 3px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#answer .br.q1 { stroke-width: 3.6px; }
+#answer .qs { fill: currentColor; }
+#answer .qa { fill: none; stroke: currentColor; stroke-width: 10px; vector-effect: non-scaling-stroke; }
+#answer .qa-u { fill: none; stroke: var(--dye-cloth); stroke-width: 14px; vector-effect: non-scaling-stroke; }
+#answer .gt-rbg { fill: var(--dye-cloth); }
 #answer .gt-ring-h { fill: none; stroke: var(--dye-uday-white-wood); stroke-width: 5px; vector-effect: non-scaling-stroke; }
-#answer .gt-ring { fill: none; stroke: var(--dye-madder); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-#answer .gt-crack { fill: none; stroke: var(--dye-uday-cut); stroke-width: 1.6px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#answer .gt-ring { fill: none; stroke: var(--dye-uday-cut); stroke-width: 2px; vector-effect: non-scaling-stroke; }
+#answer .gi-out { fill: var(--sunk); stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#answer .gi-hole { fill: var(--sunk); stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#answer .gi-crack-h { fill: none; stroke: var(--dye-uday-white-wood); stroke-width: 7px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#answer .gi-crack { fill: none; stroke: var(--dye-madder); stroke-width: 3px; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#answer .gi-frame { fill: none; stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #answer .gt-axis { fill: none; stroke: var(--chart-grid); stroke-width: 1px; vector-effect: non-scaling-stroke; }
-#answer .gt-arc { fill: none; stroke: var(--chart-axis-line); stroke-width: 2px; vector-effect: non-scaling-stroke; }
-#answer .gt-arc.no { stroke-width: 1.5px; stroke-dasharray: 3 4; }
-#answer .gt-tick { fill: var(--ink-1); }
+#answer .gt-tickl { fill: none; stroke: var(--chart-axis-line); stroke-width: 1px; vector-effect: non-scaling-stroke; }
 #answer .gt-hub { fill: var(--ink-1); }
 #answer .gt-needle { fill: none; stroke: var(--ink-1); stroke-width: 2.5px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 #fig-grain-turn .gt { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
@@ -42,19 +57,30 @@
 #fig-grain-turn .gt-h { margin-bottom: var(--space-2); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #fig-grain-turn .gt svg { display: block; width: 100%; height: auto; }
 #fig-grain-turn .gt-whole svg { max-width: 760px; margin-inline: auto; }
-#fig-grain-turn .gt-pair svg { max-width: 560px; margin-inline: auto; }
-#fig-grain-turn .gt-key { display: grid; gap: var(--space-3); margin-bottom: var(--space-6); }
-#fig-grain-turn .gt-key li { display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: var(--space-3); align-items: start; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
-#fig-grain-turn .gt-key li svg { width: 30px; height: auto; margin-top: 3px; }
-#fig-grain-turn .gt-key b { font-weight: 600; }
-#fig-grain-turn .gt-key .n { display: block; color: var(--ink-2); font-variant-numeric: lining-nums tabular-nums; }
+#fig-grain-turn .gt-pair svg, #fig-grain-turn .gt-inset svg { max-width: 560px; margin-inline: auto; }
+#fig-grain-turn .gt-ramp { max-width: 420px; }
+#fig-grain-turn .gt-rn { margin-top: var(--space-2); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-1); }
+#fig-grain-turn .gt-count { width: 100%; margin-top: var(--space-4); border-collapse: collapse; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums tabular-nums; }
+#fig-grain-turn .gt-count caption { margin-bottom: var(--space-2); text-align: start; font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-grain-turn .gt-count th, #fig-grain-turn .gt-count td { padding: 6px 4px; border-top: 1px solid var(--rule); text-align: start; vertical-align: baseline; }
+#fig-grain-turn .gt-count thead th { font-weight: 600; color: var(--ink-2); }
+#fig-grain-turn .gt-count tbody th { font-weight: 400; }
+#fig-grain-turn .gt-count td { font-weight: 600; white-space: nowrap; }
+#fig-grain-turn .gt-dial { margin-top: var(--space-6); }
 #fig-grain-turn .gt-dial svg { max-width: 420px; }
-#fig-grain-turn .gt-keys { margin-top: var(--space-3); }
-#fig-grain-turn .gt-keys[hidden] { display: none; }
-#fig-grain-turn .gt-note, #fig-grain-turn .gt-ann p { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-grain-turn .gt-read { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-grain-turn .gt-ctl { margin-top: var(--space-3); }
+#fig-grain-turn .gt-ctl[hidden] { display: none; }
+#fig-grain-turn .gt-lab { display: block; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-grain-turn .gt-range { display: block; width: 100%; max-width: 420px; min-height: 44px; margin-block: var(--space-1); accent-color: var(--indigo); }
+#fig-grain-turn .inferred { color: var(--turmeric-text); text-decoration: underline dotted; text-underline-offset: 3px; font: 600 var(--text-caption)/1 var(--font-ui); letter-spacing: 0.04em; }
+#fig-grain-turn .gt-note { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @media (min-width: 1024px) {
 #fig-grain-turn .gt { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
 #fig-grain-turn .gt-whole { grid-column: 1 / -1; }
+#fig-grain-turn .gt-pair { grid-column: 1; grid-row: 2; }
+#fig-grain-turn .gt-inset { grid-column: 1; grid-row: 3; }
+#fig-grain-turn .gt-side { grid-column: 2; grid-row: 2 / span 2; }
 }
 </style>
 <div class="kv-wrap kv-chapter">
@@ -70,10 +96,10 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-grain-turn" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-grain-turn.js" data-facts="5ee0fe6a 0e5ebcf1 05ca44c5 91eb6efc 802082af" aria-labelledby="fig-grain-turn-t">
+<figure class="kv-fig wide" id="fig-grain-turn" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-grain-turn.js" data-facts="0e5ebcf1 05ca44c5 91eb6efc" aria-labelledby="fig-grain-turn-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-grain-turn-t">Where a pierced handle would break: the grain under every bridge</h3>
+<h3 class="chart-title" id="fig-grain-turn-t">Where a pierced handle would break: every bridge’s strength, by its grain</h3>
 <p class="chart-dek"><span class="s" data-src="91eb6efc">The Centre’s report says its documentation does not state how Udayagiri’s artisans orient the grain, though wood is weaker in some directions across the grain than along it.</span></p>
 </figcaption>
 <div class="fig-body">
@@ -130,8 +156,8 @@
 </svg>
 </div>
 <div class="gt-pair">
-<p class="gt-h">The pierced end, enlarged: 44 bridges, each by its angle to the grain</p>
-<svg id="fig-grain-turn-pair" data-fit viewBox="0 0 328 384" role="img" aria-labelledby="fig-grain-turn-pt fig-grain-turn-pd"><title id="fig-grain-turn-pt">The pierced end twice, grain along and grain across, every bridge coloured by its angle to the grain</title><desc id="fig-grain-turn-pd">The pierced end of the traced spoon, enlarged and drawn twice: above, with the grain along the handle; below, with the grain turned across it. In each, a short bar spans every bridge of wood at its narrowest, between two openings or between an opening and the edge, 44 in all, coloured by the bridge’s angle to the grain: blue where the fibres run along the bridge, within a slope of 1 in 5; grey where they slope through it at an angle for which no strength is held; dark red where they cross it, within a slope of 1 in 5 of across. Above, 12 bridges are blue, 28 grey and 4 dark red. Below, 4 are blue, 28 grey and 12 dark red: the 12 that ran with the fibres now cross them. Below, the narrowest border between an opening and the edge with its fibres across it, on the upper edge near the first openings, is ringed and drawn cracked along the grain, by the drawing’s reading of where the handle would fail first.</desc>
+<p class="gt-h">The pierced end, enlarged: 44 bridges, each coloured by its computed strength</p>
+<svg id="fig-grain-turn-pair" data-fit viewBox="0 0 328 364" role="img" aria-labelledby="fig-grain-turn-pt fig-grain-turn-pd"><title id="fig-grain-turn-pt">The pierced end twice, grain along and grain across, every bridge coloured by its strength computed from the curve</title><desc id="fig-grain-turn-pd">The pierced end of the traced spoon, enlarged and drawn twice: above, with the grain along the handle; below, with the grain turned across it. In each, a short bar spans every bridge of wood at its narrowest, between two openings or between an opening and the edge, 44 in all. Each bar is coloured by the bridge’s bending strength as a share of the strength along the grain, computed from the curve that bending tests with sloping grain follow, for the angle between the bridge and the grain: blue near the full strength, through violet, to dark red at a tenth. Above, 13 bridges keep half their strength or more and 17 keep a fifth or less. Below, 5 keep half or more and 29 a fifth or less: the bridges that run along the handle, strong above, are at a tenth below. In each drawing a ring marks the bridge whose computed strength times its width is least, the drawing’s reading of where the handle would break first: above, a short bridge among the small holes near the tip; below, the narrowest bridge of the handle, between two openings near the first pair.</desc>
 <defs>
 <pattern id="fig-grain-turn-ap" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><path class="gt-gr" d="M0 0.75H1.5"/></pattern>
 <pattern id="fig-grain-turn-apf" width="1.5" height="1.5" patternUnits="userSpaceOnUse"><path class="gt-gr f" d="M0 0.75H1.5"/></pattern>
@@ -172,57 +198,56 @@
 <path class="gt-break" d="M150 -10.4V-0.6L148.4 0.6L151.6 2.2L150 3.4V12.6"/>
 </g>
 <g class="gt-bars">
-<path class="br b-mid" data-ax="19.3" d="M55.4 118.9L53.3 124.8"/>
-<path class="br b-mid" data-ax="-28.4" d="M55.8 75.9L50.7 66.5"/>
-<path class="br b-al" data-ax="-7.9" d="M63 102.6L61.1 89.4"/>
-<path class="br b-mid" data-ax="-31.8" d="M73.5 82L75.9 85.8"/>
-<path class="br b-al" data-ax="-4.7" d="M74.9 102L74.1 91.7"/>
-<path class="br b-al" data-ax="8" d="M83.9 83.3L85.9 69.3"/>
-<path class="br b-mid" data-ax="-27.9" d="M84.3 87.9L90.6 99.6"/>
-<path class="br b-mid" data-ax="61.4" d="M86.8 101.9L90.4 100"/>
-<path class="br b-mid" data-ax="-68.8" d="M87.5 85.2L91.8 86.9"/>
-<path class="br b-mid" data-ax="-18.7" d="M95.9 83.7L90.7 68.5"/>
-<path class="br b-al" data-ax="10.8" d="M107 84.2L107.4 82.5"/>
-<path class="br b-al" data-ax="-6.3" d="M107.8 94.3L107.1 88"/>
-<path class="br b-al" data-ax="-5.3" d="M112.8 109.9L114.1 124.7"/>
-<path class="br b-al" data-ax="-5.5" d="M116.2 70.8L115.4 63.3"/>
-<path class="br b-mid" data-ax="-53" d="M119.4 106.1L132.6 116.1"/>
-<path class="br b-mid" data-ax="64.3" d="M123.4 75.2L136.1 69.1"/>
-<path class="br b-al" data-ax="10.4" d="M152.1 138.6L150.1 149.3"/>
-<path class="br b-mid" data-ax="-13.7" d="M153.8 40.4L152.1 33.2"/>
-<path class="br b-mid" data-ax="-69" d="M165.5 98.6L179.6 104"/>
-<path class="br b-mid" data-ax="-75.3" d="M167.8 85L178.3 87.8"/>
-<path class="br b-al" data-ax="-6" d="M197.9 104.6L197.2 98.3"/>
-<path class="br b-mid" data-ax="15.3" d="M199.7 81.2L202 72.8"/>
-<path class="br b-mid" data-ax="-61.7" d="M204 72.4L218.1 80"/>
-<path class="br b-mid" data-ax="67.7" d="M204.8 103.8L218.5 98.2"/>
-<path class="br b-mid" data-ax="50.8" d="M211.9 86.3L218.4 81"/>
-<path class="br b-al" data-ax="9.2" d="M223.4 45.3L225 35.5"/>
-<path class="br b-mid" data-ax="-34" d="M228.6 131.6L232.1 136.8"/>
-<path class="br b-mid" data-ax="12.8" d="M230.6 80.4L234.2 64.7"/>
-<path class="br b-mid" data-ax="-17.2" d="M233.5 114.1L229 99.4"/>
-<path class="br b-ac" data-ax="79.1" d="M247.6 64.4L252.7 63.4"/>
-<path class="br b-mid" data-ax="-75.3" d="M248 87L258.7 89.8"/>
-<path class="br b-mid" data-ax="-78" d="M249.4 114.1L255.1 115.4"/>
-<path class="br b-mid" data-ax="13.4" d="M258.1 49.3L260 41.5"/>
-<path class="br b-mid" data-ax="-16.6" d="M266 123.5L268.2 131"/>
-<path class="br b-ac" data-ax="85.4" d="M269.2 90.6L276.4 90.1"/>
-<path class="br b-mid" data-ax="11.4" d="M280.1 84.9L280.6 82.3"/>
-<path class="br b-al" data-ax="-4.3" d="M282.5 100.3L281.9 92.2"/>
-<path class="br b-mid" data-ax="-13.3" d="M282.7 108.8L285.9 122.4"/>
-<path class="br b-ac" data-ax="82.6" d="M283.8 89.8L287 89.4"/>
-<path class="br b-mid" data-ax="-30.3" d="M284.4 81.5L288.2 87.9"/>
-<path class="br b-ac" data-ax="-85.6" d="M286.4 104.7L292.2 105.2"/>
-<path class="br b-al" data-ax="2.3" d="M295 92L294.7 100.5"/>
-<path class="br b-mid" data-ax="-69.9" d="M298.8 109.1L305.9 111.7"/>
-<path class="br b-mid" data-ax="60.1" d="M299.6 88.5L310.3 82.3"/>
+<path class="br q6" data-ax="19.3" d="M55.4 118.9L53.3 124.8"/>
+<path class="br q4" data-ax="-28.4" d="M55.8 75.9L50.7 66.5"/>
+<path class="br q8" data-ax="-7.9" d="M63 102.6L61.1 89.4"/>
+<path class="br q4" data-ax="-31.8" d="M73.5 82L75.9 85.8"/>
+<path class="br q9" data-ax="-4.7" d="M74.9 102L74.1 91.7"/>
+<path class="br q8" data-ax="8" d="M83.9 83.3L85.9 69.3"/>
+<path class="br q4" data-ax="-27.9" d="M84.3 87.9L90.6 99.6"/>
+<path class="br q1" data-ax="61.4" d="M86.8 101.9L90.4 100"/>
+<path class="br q1" data-ax="-68.8" d="M87.5 85.2L91.8 86.9"/>
+<path class="br q6" data-ax="-18.7" d="M95.9 83.7L90.7 68.5"/>
+<path class="br q8" data-ax="10.8" d="M107 84.2L107.4 82.5"/>
+<path class="br q9" data-ax="-6.3" d="M107.8 94.3L107.1 88"/>
+<path class="br q9" data-ax="-5.3" d="M112.8 109.9L114.1 124.7"/>
+<path class="br q9" data-ax="-5.5" d="M116.2 70.8L115.4 63.3"/>
+<path class="br q2" data-ax="-53" d="M119.4 106.1L132.6 116.1"/>
+<path class="br q1" data-ax="64.3" d="M123.4 75.2L136.1 69.1"/>
+<path class="br q8" data-ax="10.4" d="M152.1 138.6L150.1 149.3"/>
+<path class="br q7" data-ax="-13.7" d="M153.8 40.4L152.1 33.2"/>
+<path class="br q1" data-ax="-69" d="M165.5 98.6L179.6 104"/>
+<path class="br q1" data-ax="-75.3" d="M167.8 85L178.3 87.8"/>
+<path class="br q9" data-ax="-6" d="M197.9 104.6L197.2 98.3"/>
+<path class="br q7" data-ax="15.3" d="M199.7 81.2L202 72.8"/>
+<path class="br q1" data-ax="-61.7" d="M204 72.4L218.1 80"/>
+<path class="br q1" data-ax="67.7" d="M204.8 103.8L218.5 98.2"/>
+<path class="br q2" data-ax="50.8" d="M211.9 86.3L218.4 81"/>
+<path class="br q8" data-ax="9.2" d="M223.4 45.3L225 35.5"/>
+<path class="br q4" data-ax="-34" d="M228.6 131.6L232.1 136.8"/>
+<path class="br q7" data-ax="12.8" d="M230.6 80.4L234.2 64.7"/>
+<path class="br q6" data-ax="-17.2" d="M233.5 114.1L229 99.4"/>
+<path class="br q1" data-ax="79.1" d="M247.6 64.4L252.7 63.4"/>
+<path class="br q1" data-ax="-75.3" d="M248 87L258.7 89.8"/>
+<path class="br q1" data-ax="-78" d="M249.4 114.1L255.1 115.4"/>
+<path class="br q7" data-ax="13.4" d="M258.1 49.3L260 41.5"/>
+<path class="br q7" data-ax="-16.6" d="M266 123.5L268.2 131"/>
+<path class="br q1" data-ax="85.4" d="M269.2 90.6L276.4 90.1"/>
+<path class="br q8" data-ax="11.4" d="M280.1 84.9L280.6 82.3"/>
+<path class="br q9" data-ax="-4.3" d="M282.5 100.3L281.9 92.2"/>
+<path class="br q7" data-ax="-13.3" d="M282.7 108.8L285.9 122.4"/>
+<path class="br q1" data-ax="82.6" d="M283.8 89.8L287 89.4"/>
+<path class="br q4" data-ax="-30.3" d="M284.4 81.5L288.2 87.9"/>
+<path class="br q1" data-ax="-85.6" d="M286.4 104.7L292.2 105.2"/>
+<path class="br q10" data-ax="2.3" d="M295 92L294.7 100.5"/>
+<path class="br q1" data-ax="-69.9" d="M298.8 109.1L305.9 111.7"/>
+<path class="br q1" data-ax="60.1" d="M299.6 88.5L310.3 82.3"/>
 </g>
+<g class="gt-fail" data-gt="ring-a"><circle class="gt-ring-h" cx="285.4" cy="89.6" r="7.5"/><circle class="gt-ring" cx="285.4" cy="89.6" r="7.5"/></g>
 <path class="lead" d="M114.1 126.7V166"/><circle class="tip" cx="114.1" cy="124.7" r="1.6"/>
 <text class="lab" x="119.1" y="176">one bridge, at its narrowest</text>
-<text class="lab strong" x="6" y="204" data-gt="name">Grain across the handle</text>
-<text class="lab gt-weak" x="6" y="222">the narrowest border, its fibres across it,</text>
-<text class="lab gt-weak" x="6" y="238">drawn broken: the drawing’s reading</text>
-<g transform="translate(-338 312) scale(2.36)">
+<text class="lab strong" x="6" y="218" data-gt="name">Grain across the handle</text>
+<g transform="translate(-338 300) scale(2.36)">
 <rect class="gt-waste" x="145.8" y="-29.2" width="133.9" height="54.3"/>
 <rect fill="url(#fig-grain-turn-bpf)" x="145.8" y="-29.2" width="133.9" height="54.3"/>
 <rect class="gt-wood" clip-path="url(#fig-grain-turn-hc)" x="145.8" y="-29.2" width="133.9" height="54.3"/>
@@ -254,101 +279,177 @@
 <path class="gt-break" d="M150 -10.4V-0.6L148.4 0.6L151.6 2.2L150 3.4V12.6"/>
 </g>
 <g class="gt-bars gt-turn">
-<path class="br b-mid" data-ax="19.3" d="M55.4 334.9L53.3 340.8"/>
-<path class="br b-mid" data-ax="-28.4" d="M55.8 291.9L50.7 282.5"/>
-<path class="br b-ac" data-ax="-7.9" d="M63 318.6L61.1 305.4"/>
-<path class="br b-mid" data-ax="-31.8" d="M73.5 298L75.9 301.8"/>
-<path class="br b-ac" data-ax="-4.7" d="M74.9 318L74.1 307.7"/>
-<path class="br b-ac" data-ax="8" d="M83.9 299.3L85.9 285.3"/>
-<path class="br b-mid" data-ax="-27.9" d="M84.3 303.9L90.6 315.6"/>
-<path class="br b-mid" data-ax="61.4" d="M86.8 317.9L90.4 316"/>
-<path class="br b-mid" data-ax="-68.8" d="M87.5 301.2L91.8 302.9"/>
-<path class="br b-mid" data-ax="-18.7" d="M95.9 299.7L90.7 284.5"/>
-<path class="br b-ac" data-ax="10.8" d="M107 300.2L107.4 298.5"/>
-<path class="br b-ac" data-ax="-6.3" d="M107.8 310.3L107.1 304"/>
-<path class="br b-ac" data-ax="-5.3" d="M112.8 325.9L114.1 340.7"/>
-<path class="br b-ac" data-ax="-5.5" d="M116.2 286.8L115.4 279.3"/>
-<path class="br b-mid" data-ax="-53" d="M119.4 322.1L132.6 332.1"/>
-<path class="br b-mid" data-ax="64.3" d="M123.4 291.2L136.1 285.1"/>
-<path class="br b-ac" data-ax="10.4" d="M152.1 354.6L150.1 365.3"/>
-<path class="br b-mid" data-ax="-13.7" d="M153.8 256.4L152.1 249.2"/>
-<path class="br b-mid" data-ax="-69" d="M165.5 314.6L179.6 320"/>
-<path class="br b-mid" data-ax="-75.3" d="M167.8 301L178.3 303.8"/>
-<path class="br b-ac" data-ax="-6" d="M197.9 320.6L197.2 314.3"/>
-<path class="br b-mid" data-ax="15.3" d="M199.7 297.2L202 288.8"/>
-<path class="br b-mid" data-ax="-61.7" d="M204 288.4L218.1 296"/>
-<path class="br b-mid" data-ax="67.7" d="M204.8 319.8L218.5 314.2"/>
-<path class="br b-mid" data-ax="50.8" d="M211.9 302.3L218.4 297"/>
-<path class="br b-ac" data-ax="9.2" d="M223.4 261.3L225 251.5"/>
-<path class="br b-mid" data-ax="-34" d="M228.6 347.6L232.1 352.8"/>
-<path class="br b-mid" data-ax="12.8" d="M230.6 296.4L234.2 280.7"/>
-<path class="br b-mid" data-ax="-17.2" d="M233.5 330.1L229 315.4"/>
-<path class="br b-al" data-ax="79.1" d="M247.6 280.4L252.7 279.4"/>
-<path class="br b-mid" data-ax="-75.3" d="M248 303L258.7 305.8"/>
-<path class="br b-mid" data-ax="-78" d="M249.4 330.1L255.1 331.4"/>
-<path class="br b-mid" data-ax="13.4" d="M258.1 265.3L260 257.5"/>
-<path class="br b-mid" data-ax="-16.6" d="M266 339.5L268.2 347"/>
-<path class="br b-al" data-ax="85.4" d="M269.2 306.6L276.4 306.1"/>
-<path class="br b-mid" data-ax="11.4" d="M280.1 300.9L280.6 298.3"/>
-<path class="br b-ac" data-ax="-4.3" d="M282.5 316.3L281.9 308.2"/>
-<path class="br b-mid" data-ax="-13.3" d="M282.7 324.8L285.9 338.4"/>
-<path class="br b-al" data-ax="82.6" d="M283.8 305.8L287 305.4"/>
-<path class="br b-mid" data-ax="-30.3" d="M284.4 297.5L288.2 303.9"/>
-<path class="br b-al" data-ax="-85.6" d="M286.4 320.7L292.2 321.2"/>
-<path class="br b-ac" data-ax="2.3" d="M295 308L294.7 316.5"/>
-<path class="br b-mid" data-ax="-69.9" d="M298.8 325.1L305.9 327.7"/>
-<path class="br b-mid" data-ax="60.1" d="M299.6 304.5L310.3 298.3"/>
+<path class="br q1" data-ax="19.3" d="M55.4 322.9L53.3 328.8"/>
+<path class="br q1" data-ax="-28.4" d="M55.8 279.9L50.7 270.5"/>
+<path class="br q1" data-ax="-7.9" d="M63 306.6L61.1 293.4"/>
+<path class="br q1" data-ax="-31.8" d="M73.5 286L75.9 289.8"/>
+<path class="br q1" data-ax="-4.7" d="M74.9 306L74.1 295.7"/>
+<path class="br q1" data-ax="8" d="M83.9 287.3L85.9 273.3"/>
+<path class="br q1" data-ax="-27.9" d="M84.3 291.9L90.6 303.6"/>
+<path class="br q4" data-ax="61.4" d="M86.8 305.9L90.4 304"/>
+<path class="br q5" data-ax="-68.8" d="M87.5 289.2L91.8 290.9"/>
+<path class="br q1" data-ax="-18.7" d="M95.9 287.7L90.7 272.5"/>
+<path class="br q1" data-ax="10.8" d="M107 288.2L107.4 286.5"/>
+<path class="br q1" data-ax="-6.3" d="M107.8 298.3L107.1 292"/>
+<path class="br q1" data-ax="-5.3" d="M112.8 313.9L114.1 328.7"/>
+<path class="br q1" data-ax="-5.5" d="M116.2 274.8L115.4 267.3"/>
+<path class="br q3" data-ax="-53" d="M119.4 310.1L132.6 320.1"/>
+<path class="br q5" data-ax="64.3" d="M123.4 279.2L136.1 273.1"/>
+<path class="br q1" data-ax="10.4" d="M152.1 342.6L150.1 353.3"/>
+<path class="br q1" data-ax="-13.7" d="M153.8 244.4L152.1 237.2"/>
+<path class="br q5" data-ax="-69" d="M165.5 302.6L179.6 308"/>
+<path class="br q7" data-ax="-75.3" d="M167.8 289L178.3 291.8"/>
+<path class="br q1" data-ax="-6" d="M197.9 308.6L197.2 302.3"/>
+<path class="br q1" data-ax="15.3" d="M199.7 285.2L202 276.8"/>
+<path class="br q4" data-ax="-61.7" d="M204 276.4L218.1 284"/>
+<path class="br q5" data-ax="67.7" d="M204.8 307.8L218.5 302.2"/>
+<path class="br q3" data-ax="50.8" d="M211.9 290.3L218.4 285"/>
+<path class="br q1" data-ax="9.2" d="M223.4 249.3L225 239.5"/>
+<path class="br q2" data-ax="-34" d="M228.6 335.6L232.1 340.8"/>
+<path class="br q1" data-ax="12.8" d="M230.6 284.4L234.2 268.7"/>
+<path class="br q1" data-ax="-17.2" d="M233.5 318.1L229 303.4"/>
+<path class="br q8" data-ax="79.1" d="M247.6 268.4L252.7 267.4"/>
+<path class="br q7" data-ax="-75.3" d="M248 291L258.7 293.8"/>
+<path class="br q8" data-ax="-78" d="M249.4 318.1L255.1 319.4"/>
+<path class="br q1" data-ax="13.4" d="M258.1 253.3L260 245.5"/>
+<path class="br q1" data-ax="-16.6" d="M266 327.5L268.2 335"/>
+<path class="br q9" data-ax="85.4" d="M269.2 294.6L276.4 294.1"/>
+<path class="br q1" data-ax="11.4" d="M280.1 288.9L280.6 286.3"/>
+<path class="br q1" data-ax="-4.3" d="M282.5 304.3L281.9 296.2"/>
+<path class="br q1" data-ax="-13.3" d="M282.7 312.8L285.9 326.4"/>
+<path class="br q8" data-ax="82.6" d="M283.8 293.8L287 293.4"/>
+<path class="br q1" data-ax="-30.3" d="M284.4 285.5L288.2 291.9"/>
+<path class="br q9" data-ax="-85.6" d="M286.4 308.7L292.2 309.2"/>
+<path class="br q1" data-ax="2.3" d="M295 296L294.7 304.5"/>
+<path class="br q6" data-ax="-69.9" d="M298.8 313.1L305.9 315.7"/>
+<path class="br q4" data-ax="60.1" d="M299.6 292.5L310.3 286.3"/>
 </g>
-<g class="gt-fail">
-<circle class="gt-ring-h" cx="115.8" cy="283.1" r="8"/>
-<circle class="gt-ring" cx="115.8" cy="283.1" r="8"/>
-<path class="gt-crack" d="M116.4 288.7L117.5 285.1L114.4 283.8L117.0 281.9L114.4 280.5L115.6 277.4"/>
-<path class="lead" d="M115.8 244V273.6"/>
-</g>
+<g class="gt-fail" data-gt="ring-b"><circle class="gt-ring-h" cx="107.2" cy="287.4" r="7.5"/><circle class="gt-ring" cx="107.2" cy="287.4" r="7.5"/></g>
 </svg>
+</div>
+<div class="gt-inset">
+<p class="gt-h">The ringed bridge below, enlarged further</p>
+<svg id="fig-grain-turn-inset" data-fit viewBox="0 0 328 144" role="img" aria-labelledby="fig-grain-turn-it fig-grain-turn-id"><title id="fig-grain-turn-it">The weakest bridge of the lower handle, enlarged, drawn broken along its fibres</title><desc id="fig-grain-turn-id">A close view of the lower handle round its ringed bridge: the openings on either side of it, the wood between them and the grain lines running through the wood. With the grain across the handle the fibres cross this bridge from one opening to the other, and the bridge is drawn cracked through along them: the drawing’s reading of where the handle would break first, not a measured break.</desc>
+<defs><clipPath id="fig-grain-turn-iw"><rect x="0" y="0" width="328" height="144" rx="4"/></clipPath><pattern id="fig-grain-turn-ip" width="1.5" height="1.5" patternUnits="userSpaceOnUse" patternTransform="rotate(90 213 -2)"><path class="gt-gr i" d="M0 0.75H1.5"/></pattern></defs>
+<g clip-path="url(#fig-grain-turn-iw)">
+<g data-gt="lens" transform="translate(164 72) scale(9) translate(-188.64 5.36)">
+<rect class="gt-wood" x="140" y="-40" width="150" height="80"/>
+<rect fill="url(#fig-grain-turn-ip)" x="140" y="-40" width="150" height="80"/>
+<path class="gi-out" fill-rule="evenodd" d="M100 -60H320V60H100ZM150 -10.4C150.5 -10.4 151.2 -10.5 152.8 -10.8C154.4 -11.1 158.1 -12 159.6 -12.1C161.2 -12.2 161.2 -11.1 162.1 -11.2C162.9 -11.3 163.7 -12.1 164.7 -12.5C165.7 -13 166.9 -13.5 168 -13.8C169.1 -14.1 170.3 -14.4 171.3 -14.4C172.3 -14.3 173.3 -14 174.3 -13.7C175.2 -13.3 176.3 -12.9 177.2 -12.5C178.1 -12.1 178.8 -11.4 179.6 -11.3C180.5 -11.2 181.4 -11.6 182.4 -11.9C183.4 -12.1 184.5 -12.7 185.5 -12.9C186.5 -13.2 187.5 -13.3 188.5 -13.5C189.6 -13.6 190.9 -13.6 191.8 -13.8C192.7 -13.9 193.5 -14 194.1 -14.4C194.7 -14.7 195.1 -15.4 195.5 -16C195.8 -16.7 196.1 -17.5 196.4 -18.2C196.7 -18.9 196.7 -19.3 197.2 -20.2C197.8 -21 198.6 -22.5 199.4 -23.3C200.3 -24.1 201 -24.6 202.1 -25.1C203.1 -25.6 204.4 -25.8 205.6 -26.1C206.9 -26.4 208.4 -26.9 209.7 -26.9C211 -26.9 212 -26.4 213.2 -26.1C214.3 -25.9 215.4 -25.4 216.4 -25.4C217.3 -25.5 218.1 -26 218.9 -26.3C219.8 -26.5 220.5 -26.7 221.5 -26.9C222.4 -27 223.6 -27.3 224.8 -27.1C225.9 -27 227.2 -26.3 228.2 -25.9C229.2 -25.6 229.8 -25.1 230.6 -25C231.5 -24.9 232.1 -25.5 233.2 -25.6C234.3 -25.7 235.9 -25.9 237.2 -25.8C238.4 -25.7 239.7 -25.5 240.7 -25.1C241.6 -24.7 242.2 -24.1 243.1 -23.7C243.9 -23.3 244.9 -22.9 245.8 -22.8C246.6 -22.6 247.2 -22.5 248 -22.6C248.8 -22.7 249.6 -23.1 250.5 -23.2C251.5 -23.3 252.7 -23.3 253.8 -23C254.9 -22.7 256 -21.9 256.9 -21.3C257.9 -20.7 258.5 -19.8 259.3 -19.4C260.1 -18.9 260.8 -18.7 261.8 -18.5C262.7 -18.2 264.2 -18 265.2 -17.7C266.2 -17.5 267.1 -17.3 267.9 -16.8C268.8 -16.3 269.6 -15.7 270.3 -14.9C271 -14.1 271.4 -12.9 271.8 -11.8C272.3 -10.7 272.4 -9.5 272.9 -8.5C273.4 -7.5 274.2 -6.7 274.7 -5.8C275.2 -5 275.7 -4.2 275.8 -3.3C275.9 -2.3 275.8 -1 275.6 0C275.4 1 275 2 274.6 2.9C274.2 3.9 273.7 4.8 273.2 5.8C272.7 6.9 272.4 8.2 271.7 9C271.1 9.8 270.3 10.5 269.1 10.8C268 11.2 266.1 10.8 264.8 11.1C263.6 11.3 262.6 12 261.5 12.6C260.4 13.1 259.3 13.9 258.1 14.4C257 14.8 256 15.2 254.5 15.4C253.1 15.6 251.1 15.5 249.5 15.6C247.9 15.6 246.3 15.5 245 15.8C243.7 16 242.9 16.6 241.9 17.1C241 17.6 240.3 18.2 239.3 18.7C238.3 19.1 237 19.8 236 19.9C234.9 20.1 233.7 19.6 232.7 19.7C231.7 19.8 230.9 20.2 230.1 20.6C229.4 20.9 229.2 21.3 228.3 21.7C227.5 22.1 226.3 22.6 225 22.7C223.7 22.9 222.1 22.9 220.7 22.7C219.3 22.5 217.7 21.7 216.5 21.7C215.4 21.7 215.1 22.5 214 22.8C212.9 23 211.4 23.1 209.9 23C208.4 22.9 206.5 22.6 205 22.2C203.5 21.8 201.8 21.1 200.8 20.6C199.9 20.2 199.7 19.9 199.2 19.3C198.7 18.6 198.2 17.6 197.8 16.7C197.4 15.8 197.2 14.8 196.7 14.1C196.3 13.4 195.9 12.9 195.3 12.5C194.8 12.2 193.8 12.2 193.4 12.1C192.9 12.1 193.3 12.1 192.6 12.1C192 12.1 190.4 12.3 189.3 12.4C188.3 12.4 187.3 12.6 186.3 12.4C185.3 12.3 184.3 11.6 183.4 11.5C182.5 11.4 181.7 11.6 180.9 11.8C180 12.1 179.3 12.6 178.3 12.9C177.3 13.2 176.2 13.6 175 13.7C173.8 13.8 172.3 13.8 171.2 13.7C170.1 13.6 169.3 13.3 168.3 13C167.2 12.7 166 12.2 165.1 12C164.1 11.9 163.4 12.2 162.5 12.4C161.7 12.5 161 12.9 160 13C158.9 13.1 157.9 13 156.2 13C154.6 12.9 151 12.6 150 12.6"/>
+<path class="gi-hole" d="M164.8 7.8C164.8 7.3 164.8 6.4 165 5.8C165.2 5.2 165.6 4.5 166.1 4.1C166.6 3.7 167.3 3.4 167.9 3.2C168.5 3 169.3 2.9 169.9 2.8C170.6 2.8 171.3 2.8 171.9 2.7C172.6 2.7 173.3 2.6 174 2.6C174.6 2.6 175.3 2.5 176 2.5C176.6 2.4 177.3 2.4 178 2.4C178.6 2.4 179.8 2.3 180 2.5C180.2 2.7 179.6 3.1 179.2 3.4C178.7 3.8 177.8 4.2 177.1 4.6C176.4 5 175.7 5.4 175 5.9C174.3 6.4 173.6 7.1 172.9 7.5C172.2 8 171.5 8.5 170.8 8.9C170.1 9.3 169.4 9.7 168.7 9.8C168 9.9 167.3 9.8 166.7 9.7C166.2 9.5 165.8 9.1 165.5 8.8C165.2 8.5 164.9 8.3 164.8 7.8ZM165.4 -5.2C165.3 -5.8 165.4 -6.4 165.6 -7C165.8 -7.5 166.2 -8.1 166.7 -8.4C167.1 -8.7 167.8 -8.8 168.4 -8.8C169.1 -8.8 169.8 -8.6 170.4 -8.4C171 -8.2 171.5 -7.7 172.1 -7.5C172.7 -7.3 173.4 -7.4 173.8 -7.2C174.3 -7 174.9 -6.7 174.8 -6.4C174.7 -6 173.7 -5.6 173.2 -5.2C172.7 -4.8 172.2 -4.2 171.6 -3.8C171 -3.4 170.4 -3.1 169.8 -2.9C169.2 -2.8 168.6 -2.7 168 -2.8C167.5 -2.9 166.8 -3.2 166.3 -3.7C165.9 -4.1 165.6 -4.7 165.4 -5.2ZM173.7 -1.9C173.5 -2.1 173.9 -2.9 174.3 -3.4C174.7 -3.9 175.5 -4.4 176.2 -4.8C176.8 -5.1 177.6 -5.3 178.2 -5.4C178.9 -5.4 179.9 -5.2 180.2 -5C180.5 -4.8 180.3 -4.4 179.9 -4C179.5 -3.7 178.5 -3.2 177.8 -2.9C177.1 -2.6 176.4 -2.2 175.8 -2C175.1 -1.9 174 -1.7 173.7 -1.9ZM181.5 1.6C181.4 1.8 182.4 2 183 2.4C183.5 2.9 184.2 3.6 184.9 4.1C185.6 4.5 186.3 4.9 187.1 5.2C187.8 5.5 188.5 5.8 189.3 5.9C190 6 190.9 5.9 191.5 5.8C192.2 5.6 192.9 5.3 193.3 4.9C193.8 4.4 194.2 3.8 194.5 3.2C194.7 2.6 194.8 1.8 194.6 1.2C194.4 0.6 194 0.2 193.4 -0.1C192.9 -0.5 192 -0.7 191.2 -0.8C190.5 -0.9 189.6 -0.8 188.9 -0.7C188.3 -0.5 187.7 -0.3 187.2 0C186.6 0.2 186.2 0.6 185.8 0.9C185.5 1.1 185.4 1.5 185 1.6C184.7 1.6 184.1 1.2 183.6 1.2C183 1.2 181.6 1.4 181.5 1.6ZM182.1 -3.6C182 -3.9 182.5 -4.5 183 -4.8C183.4 -5.1 184.2 -5.4 185 -5.4C185.8 -5.5 186.8 -5.4 187.5 -5.3C188.2 -5.1 189 -4.9 189.5 -4.6C189.9 -4.4 190.5 -4 190.4 -3.8C190.3 -3.6 189.3 -3.6 188.6 -3.4C187.9 -3.3 186.9 -3.2 186.1 -3.1C185.3 -3 184.5 -2.9 183.8 -3C183.2 -3.1 182.3 -3.3 182.1 -3.6ZM186.6 -6.8C186.5 -7.2 187.2 -7.8 187.7 -8C188.1 -8.3 188.9 -8.2 189.2 -8.4C189.6 -8.6 189.5 -9.1 189.8 -9.4C190.1 -9.7 190.6 -10.1 191.1 -10.3C191.6 -10.5 192.3 -10.7 192.9 -10.7C193.4 -10.7 193.9 -10.4 194.3 -10.1C194.8 -9.8 195.3 -9.3 195.5 -8.8C195.7 -8.2 195.6 -7.5 195.4 -7C195.2 -6.5 194.8 -6.1 194.3 -5.8C193.8 -5.5 193.2 -5.3 192.5 -5.2C191.8 -5.1 190.7 -5.2 190 -5.4C189.3 -5.5 188.6 -5.7 188 -6C187.5 -6.2 186.7 -6.5 186.6 -6.8ZM199.4 8.5C199.7 8.3 201.1 8.9 202.1 9.2C203 9.5 204 9.8 205 10.2C206 10.5 207.1 10.7 208 11.1C208.9 11.5 209.8 11.9 210.4 12.5C211 13.1 211.7 14.1 211.7 14.8C211.8 15.6 211.4 16.5 210.8 17C210.3 17.6 209.3 18.1 208.5 18.1C207.8 18.2 206.9 17.8 206.3 17.5C205.7 17.2 205.1 16.6 204.6 16.1C204.1 15.7 203.7 15.4 203.2 14.8C202.7 14.2 202.1 13.4 201.6 12.7C201.1 12 200.6 11.3 200.2 10.6C199.9 9.9 199.1 8.8 199.4 8.5ZM202.2 -1.1C202.5 -1.7 204 -2.9 204.9 -3.6C205.9 -4.4 207.2 -5.2 208.1 -5.7C208.9 -6.1 209.2 -6.4 209.9 -6.3C210.5 -6.3 211.1 -5.7 211.8 -5.4C212.5 -5.2 214.1 -5.1 214.3 -4.8C214.5 -4.4 213.5 -3.9 212.9 -3.4C212.4 -2.9 211.2 -2.2 211.1 -1.7C210.9 -1.2 211.8 -0.8 212.2 -0.4C212.6 0 213.5 0.5 213.4 0.9C213.3 1.4 212.4 2.1 211.6 2.3C210.7 2.5 209.3 2.5 208.3 2.3C207.3 2.2 206.1 2 205.3 1.7C204.5 1.3 203.9 1 203.4 0.5C202.9 0.1 202 -0.4 202.2 -1.1ZM200.9 -11.4C200.7 -11.7 201.4 -13.1 201.8 -13.9C202.3 -14.7 202.9 -15.5 203.5 -16.3C204.1 -17 204.9 -17.5 205.4 -18.1C205.9 -18.8 206.2 -19.4 206.5 -20.1C206.8 -20.7 206.6 -21.5 206.9 -22C207.2 -22.6 207.8 -23.2 208.2 -23.5C208.7 -23.7 209.3 -23.6 209.7 -23.4C210.1 -23.1 210.5 -22.5 210.6 -21.8C210.7 -21.1 210.6 -19.9 210.4 -19.1C210.3 -18.2 210 -17.5 209.5 -16.9C209.1 -16.2 208.4 -15.6 207.7 -15C206.9 -14.4 205.8 -13.9 205.1 -13.4C204.3 -12.9 203.7 -12.4 203 -12C202.3 -11.7 201.1 -11.1 200.9 -11.4ZM223.2 15.3C222.7 14.9 222 12.8 221.5 11.5C220.9 10.1 220.3 8.8 220 7.4C219.7 6 218.9 3.7 219.5 3.1C220.1 2.5 222.4 3.8 223.7 3.9C225.1 3.9 226.4 3.7 227.5 3.6C228.6 3.5 229.8 2.7 230 3.3C230.2 3.8 229.3 5.5 228.8 6.9C228.2 8.4 227.4 10.6 226.7 11.8C226 13.1 225.4 13.9 224.8 14.4C224.2 15 223.8 15.8 223.2 15.3ZM218.7 -3.2C218.6 -4 220.5 -4.5 221.6 -5.1C222.6 -5.6 223.9 -6.4 225.2 -6.6C226.5 -6.7 228.1 -6.2 229.4 -5.8C230.7 -5.4 232.7 -4.7 233 -4.1C233.3 -3.4 231.8 -2.5 231.1 -1.9C230.5 -1.3 229.8 -0.8 229 -0.3C228.2 0.2 227.5 1 226.4 1C225.3 1 223.5 0.5 222.2 -0.2C221 -1 218.8 -2.4 218.7 -3.2ZM221.1 -9.6C220.7 -10.1 220.9 -12.4 221.1 -13.6C221.3 -14.8 221.7 -16 222.1 -16.8C222.5 -17.6 222.9 -18.5 223.4 -18.5C224 -18.4 224.7 -17.3 225.3 -16.6C226 -15.8 226.7 -14.8 227.4 -13.9C228 -13.1 228.9 -12 229.2 -11.3C229.6 -10.6 229.9 -9.9 229.4 -9.8C228.9 -9.7 227.2 -10.4 226.2 -10.5C225.2 -10.7 224.3 -10.8 223.4 -10.7C222.6 -10.5 221.5 -9.1 221.1 -9.6ZM235.3 14.6C235 14.1 235 13.1 235.2 12.4C235.4 11.7 235.7 11 236.3 10.4C236.9 9.9 238 9.3 238.9 8.9C239.8 8.4 240.7 8.1 241.8 7.8C242.8 7.5 243.9 7.3 245 7.3C246.2 7.2 248.4 7.1 248.8 7.5C249.2 7.9 248 9.1 247.4 9.9C246.7 10.7 245.9 11.6 245 12.3C244.1 12.9 242.8 13.3 241.9 13.8C241 14.3 240.3 15.1 239.5 15.4C238.7 15.7 237.7 15.9 237 15.7C236.3 15.6 235.6 15.2 235.3 14.6ZM235.9 1.1C235.5 0.7 236.4 -0.3 236.8 -1C237.2 -1.8 238.2 -2.5 238.2 -3.2C238.2 -3.9 237.3 -4.4 236.8 -5.1C236.4 -5.7 235.3 -6.6 235.7 -6.9C236.1 -7.2 238.2 -7.1 239.5 -6.9C240.7 -6.7 242.2 -6.3 243.4 -5.9C244.6 -5.5 246 -4.7 246.8 -4.4C247.6 -4.1 248.5 -4.2 248.3 -3.8C248.1 -3.4 246.6 -2.7 245.7 -2C244.7 -1.3 243.8 -0.3 242.7 0.3C241.7 0.9 240.5 1.5 239.4 1.6C238.3 1.8 236.4 1.6 235.9 1.1ZM235.2 -18.2C235.2 -19 235.7 -20.3 236.1 -20.9C236.6 -21.4 237.3 -21.6 237.9 -21.5C238.5 -21.4 238.9 -20.6 239.6 -20.2C240.3 -19.7 241.4 -19.3 242.2 -18.7C243.1 -18.2 244.1 -17.5 244.9 -16.8C245.7 -16.1 246.4 -15.3 247 -14.7C247.5 -14 248.4 -13.4 248.1 -13.1C247.8 -12.8 246.2 -12.7 245.1 -12.8C244 -12.9 242.7 -13.2 241.6 -13.5C240.6 -13.8 239.6 -14 238.7 -14.5C237.8 -14.9 236.9 -15.5 236.3 -16.1C235.7 -16.7 235.2 -17.4 235.2 -18.2ZM251.3 8.2C251.2 8.3 252.7 8.5 253.2 8.8C253.8 9.1 254.2 9.7 254.6 10.1C255.1 10.6 255.4 11.7 255.8 11.7C256.1 11.7 256.7 10.8 256.6 10.3C256.6 9.8 256 9.1 255.5 8.7C255 8.3 254.2 7.9 253.5 7.8C252.8 7.7 251.3 8 251.3 8.2ZM250.6 -13.2C250.2 -13.3 250.2 -14.8 250.3 -15.7C250.4 -16.6 250.9 -17.7 251.2 -18.4C251.6 -19.1 252.2 -19.9 252.6 -19.8C253 -19.7 253.4 -18.8 253.5 -18C253.5 -17.2 253.5 -15.8 253 -15C252.5 -14.2 251.1 -13.1 250.6 -13.2ZM253.1 -1.2C252.8 -1.6 252.7 -2.6 253 -3C253.3 -3.4 254.2 -3.8 254.8 -3.9C255.4 -3.9 256.4 -3.6 256.8 -3.3C257.2 -2.9 257.4 -2.1 257.2 -1.7C256.9 -1.3 255.8 -0.9 255.1 -0.9C254.4 -0.8 253.5 -0.9 253.1 -1.2ZM262.5 5.4C262.1 5.2 261.9 4.4 261.8 3.8C261.8 3.3 261.9 2.4 262.2 2.1C262.5 1.8 263.3 1.7 263.7 2C264.1 2.2 264.5 3 264.6 3.5C264.6 4 264.3 4.7 264 5C263.6 5.3 262.8 5.6 262.5 5.4ZM260.7 -1.7C260.2 -2 260.3 -3 260.5 -3.5C260.7 -4 261.4 -4.7 261.9 -4.7C262.3 -4.7 263.1 -4 263.3 -3.6C263.5 -3.1 263.6 -2.1 263.2 -1.8C262.7 -1.5 261.1 -1.5 260.7 -1.7ZM261.9 -5.9C261.5 -6.2 261.4 -7.5 261.6 -8.2C261.8 -8.9 262.4 -9.8 263 -9.9C263.5 -10 264.4 -9.3 264.6 -8.7C264.8 -8.2 264.7 -7 264.2 -6.5C263.8 -6 262.4 -5.6 261.9 -5.9ZM265.2 -2.2C264.9 -2.4 264.7 -2.9 265 -3.2C265.3 -3.5 266.3 -3.8 267.1 -3.8C267.8 -3.9 269 -3.9 269.6 -3.7C270.1 -3.5 270.4 -2.9 270.2 -2.6C270.1 -2.3 269.3 -1.8 268.7 -1.7C268.1 -1.6 267.3 -1.8 266.7 -1.9C266.1 -1.9 265.5 -2 265.2 -2.2ZM267.6 6.5C267.3 6.1 267 4.9 267 4.2C267.1 3.4 267.3 2.2 267.7 2C268.1 1.7 269 2.1 269.4 2.6C269.8 3.1 270 4.3 270 4.9C270 5.5 269.6 6.1 269.2 6.3C268.8 6.6 268 6.8 267.6 6.5Z"/>
+<path class="gi-crack-h" data-gt="crack-h" d="M188.43 -4.46L188.72 -4.71L188.36 -5.11L188.86 -5.31L188.50 -5.71L189.00 -5.91L188.85 -6.26"/>
+<path class="gi-crack" data-gt="crack" d="M188.43 -4.46L188.72 -4.71L188.36 -5.11L188.86 -5.31L188.50 -5.71L189.00 -5.91L188.85 -6.26"/>
+</g>
+</g>
+<rect class="gi-frame" x="0.5" y="0.5" width="327" height="143" rx="4"/>
+</svg>
+<p class="gt-read" data-gt="lens-read">This bridge keeps about 10% of the strength along the grain, its fibres at 79° to its length: drawn broken.</p>
 </div>
 <div class="gt-side">
-<p class="gt-h">The bridges’ colours</p>
-<ul class="gt-key">
-<li><svg viewBox="0 0 30 14" aria-hidden="true" focusable="false"><rect class="gt-wood" x="0" y="0" width="30" height="14" rx="2"/><path class="br b-al" d="M6 7H24"/></svg><span><b>Fibres along the bridge:</b> the grain within a slope of 1 in 5 of its length <span class="n"><span data-n="top-b-al">12</span> above, <span data-n="b-al">4</span> below</span></span></li>
-<li><svg viewBox="0 0 30 14" aria-hidden="true" focusable="false"><rect class="gt-wood" x="0" y="0" width="30" height="14" rx="2"/><path class="br b-mid" d="M6 7H24"/></svg><span><b>Fibres sloping through it:</b> angles at which no strength is held <span class="n"><span data-n="top-b-mid">28</span> above, <span data-n="b-mid">28</span> below</span></span></li>
-<li><svg viewBox="0 0 30 14" aria-hidden="true" focusable="false"><rect class="gt-wood" x="0" y="0" width="30" height="14" rx="2"/><path class="br b-ac" d="M6 7H24"/></svg><span><b>Fibres across it:</b> the grain within a slope of 1 in 5 of across, so the openings on either side cut every fibre short <span class="n"><span data-n="top-b-ac">4</span> above, <span data-n="b-ac">12</span> below</span></span></li>
-</ul>
+<p class="gt-h">Each bar’s colour: its strength, computed</p>
+<svg class="gt-ramp" data-fit viewBox="0 0 328 40" role="img" aria-labelledby="fig-grain-turn-rt"><title id="fig-grain-turn-rt">The colour scale, in ten steps: dark red for a tenth of the strength along the grain, through violet at a quarter, to blue for a half and more, and full blue for the full strength</title><rect class="gt-rbg" x="6" y="2" width="316" height="18" rx="2"/><rect class="qs q1" x="8.0" y="4" width="31.2" height="14"/><rect class="qs q2" x="39.2" y="4" width="31.2" height="14"/><rect class="qs q3" x="70.4" y="4" width="31.2" height="14"/><rect class="qs q4" x="101.6" y="4" width="31.2" height="14"/><rect class="qs q5" x="132.8" y="4" width="31.2" height="14"/><rect class="qs q6" x="164.0" y="4" width="31.2" height="14"/><rect class="qs q7" x="195.2" y="4" width="31.2" height="14"/><rect class="qs q8" x="226.4" y="4" width="31.2" height="14"/><rect class="qs q9" x="257.6" y="4" width="31.2" height="14"/><rect class="qs q10" x="288.8" y="4" width="31.2" height="14"/><path class="gt-tickl" d="M8 18V24M70.4 18V24M132.8 18V24M226.4 18V24M320 18V24"/><text class="lab" x="8" y="36">10%</text><text class="lab" x="70.4" y="36" text-anchor="middle">15%</text><text class="lab" x="132.8" y="36" text-anchor="middle">25%</text><text class="lab" x="226.4" y="36" text-anchor="middle">50%</text><text class="lab" x="320" y="36" text-anchor="end">100%</text></svg>
+<p class="gt-rn"><span class="inferred">Inferred</span> A bridge’s bending strength as a share of the strength along the grain, from the curve below, for the angle between the bridge and the grain measured on the drawing.</p>
+<table class="gt-count"><caption>The 44 bridges, counted by that strength</caption><thead><tr><th scope="col"><span class="vh">Bridges</span></th><th scope="col">Above, along</th><th scope="col" data-gt="col">Below, across</th></tr></thead><tbody>
+<tr><th scope="row">keep half or more</th><td>13</td><td data-n="half">5</td></tr>
+<tr><th scope="row">keep a fifth or less</th><td>17</td><td data-n="fifth">29</td></tr>
+<tr><th scope="row">the ringed bridge keeps</th><td>10%</td><td data-n="ring">10%</td></tr>
+</tbody></table>
+<p class="gt-rn">A ring marks the bridge whose computed strength, times its width on the drawing, is least: the drawing’s reading of the report’s point that little wood is left in a bridge, not a measured stress.</p>
 <div class="gt-dial">
 <p class="gt-h">Turn the grain under the lower handle</p>
-<svg id="fig-grain-turn-dial" data-fit viewBox="0 0 328 182" role="img" aria-labelledby="fig-grain-turn-dt fig-grain-turn-dd"><title id="fig-grain-turn-dt">The grain’s angle to the handle, with the four bending strengths the sources give</title><desc id="fig-grain-turn-dd">A quarter-circle dial for the grain’s angle to the handle’s length, from along at the right to across at the top. Four points are marked: along, 100 per cent of the bending strength of straight grain; a slope of 1 in 10, 81 per cent; a slope of 1 in 5, 55 per cent; across, a tenth, 10 per cent. The three sloped points crowd into the first eighth of the turn. The rest of the arc, from 1 in 5 to across, is dashed: no value is held there. A needle points across, the grain of the lower drawing.</desc>
+<svg id="fig-grain-turn-dial" data-fit viewBox="0 0 328 182" role="img" aria-labelledby="fig-grain-turn-dt fig-grain-turn-dd"><title id="fig-grain-turn-dt">The grain’s angle to the handle, and the strength the curve gives at each angle</title><desc id="fig-grain-turn-dd">A quarter-circle dial for the grain’s angle to the handle’s length, from along at the right to across at the top. Its arc is coloured by the strength the curve gives a bridge running along the handle at each angle: 100 per cent along; 77 per cent at a slope of 1 in 10; 54 per cent at 1 in 5; 23 per cent at 30 degrees; 12 per cent at 60 degrees; 10 per cent across. Most of the fall comes in the first third of the turn. A needle points across, the grain of the lower drawing.</desc>
 <path class="gt-axis" d="M44 156H172M44 156V28"/>
-<path class="gt-arc" d="M172 156A128 128 0 0 0 169.51 130.9"/>
-<path class="gt-arc no" d="M169.51 130.9A128 128 0 0 0 44 28"/>
-<path class="gt-needle" data-gt="needle" d="M44 156L44 44"/>
+<path class="qa-u" d="M172 156A128 128 0 0 0 44 28"/>
+<path class="qa q10" d="M172.00 156.00A128 128 0 0 0 171.51 144.84"/>
+<path class="qa q8" d="M171.51 144.84A128 128 0 0 0 170.06 133.77"/>
+<path class="qa q8" d="M170.06 133.77A128 128 0 0 0 167.64 122.87"/>
+<path class="qa q6" d="M167.64 122.87A128 128 0 0 0 164.28 112.22"/>
+<path class="qa q5" d="M164.28 112.22A128 128 0 0 0 160.01 101.90"/>
+<path class="qa q5" d="M160.01 101.90A128 128 0 0 0 154.85 92.00"/>
+<path class="qa q4" d="M154.85 92.00A128 128 0 0 0 148.85 82.58"/>
+<path class="qa q3" d="M148.85 82.58A128 128 0 0 0 142.05 73.72"/>
+<path class="qa q3" d="M142.05 73.72A128 128 0 0 0 134.51 65.49"/>
+<path class="qa q2" d="M134.51 65.49A128 128 0 0 0 126.28 57.95"/>
+<path class="qa q2" d="M126.28 57.95A128 128 0 0 0 117.42 51.15"/>
+<path class="qa q1" d="M117.42 51.15A128 128 0 0 0 108.00 45.15"/>
+<path class="qa q1" d="M108.00 45.15A128 128 0 0 0 98.10 39.99"/>
+<path class="qa q1" d="M98.10 39.99A128 128 0 0 0 87.78 35.72"/>
+<path class="qa q1" d="M87.78 35.72A128 128 0 0 0 77.13 32.36"/>
+<path class="qa q1" d="M77.13 32.36A128 128 0 0 0 66.23 29.94"/>
+<path class="qa q1" d="M66.23 29.94A128 128 0 0 0 55.16 28.49"/>
+<path class="qa q1" d="M55.16 28.49A128 128 0 0 0 44.00 28.00"/>
+<path class="gt-tickl" d="M176.00 156.00L181.00 156.00M175.35 142.87L180.32 142.37M173.44 130.11L178.34 129.13M158.32 90.00L162.65 87.50M110.00 41.68L112.50 37.35M44.00 24.00L44.00 19.00"/>
+<path class="gt-needle" data-gt="needle" d="M44 156L44.00 44.00"/>
 <circle class="gt-hub" cx="44" cy="156" r="3.5"/>
-<circle class="gt-tick" cx="172" cy="156" r="3"/><circle class="gt-tick" cx="171.36" cy="143.26" r="3"/><circle class="gt-tick" cx="169.51" cy="130.9" r="3"/><circle class="gt-tick" cx="44" cy="28" r="3"/>
-<path class="lead" d="M175.36 143.26L182 141.26M173.51 130.9L182 124.9"/>
-<text class="lab strong" x="182" y="160">along · 100%</text>
-<text class="lab strong" x="186" y="145.3">1 in 10 · 81%</text>
-<text class="lab strong" x="186" y="128.9">1 in 5 · 55%</text>
-<text class="lab strong" x="54" y="26">across · 10%</text>
-<text class="lab" x="142.51" y="59.489999999999995">no value held</text>
+<path class="lead" d="M181 141.5L188 141.5M178.5 128.6L188 125.5"/>
+<text class="lab strong" x="186" y="160">along · 100%</text>
+<text class="lab strong" x="191" y="145.5">1 in 10 · 77%</text>
+<text class="lab strong" x="191" y="129.5">1 in 5 · 54%</text>
+<text class="lab strong" x="168" y="86">30° · 23%</text>
+<text class="lab strong" x="116" y="36">60° · 12%</text>
+<text class="lab strong" x="54" y="20">across · 10%</text>
 <text class="lab" x="44" y="178">the handle’s length</text>
 </svg>
-<div class="fig-key gt-keys" role="toolbar" aria-label="Turn the grain under the lower handle" aria-controls="fig-grain-turn-pair" hidden><button type="button" aria-pressed="false" data-a="0" data-name="Grain along the handle" data-value="straight grain, the reference for bending strength">Along</button><button type="button" aria-pressed="false" data-a="-5.71" data-name="Grain sloping 1 in 10" data-value="81 per cent of the bending strength of straight grain">1 in 10</button><button type="button" aria-pressed="false" data-a="-11.31" data-name="Grain sloping 1 in 5" data-value="55 per cent of the bending strength of straight grain">1 in 5</button><button type="button" aria-pressed="true" data-a="90" data-name="Grain across the handle" data-value="a tenth of the strength along it">Across</button></div>
-<p class="gt-note">The needle is the grain under the lower handle. The dial stops only at the four slopes the sources give, and no value between them is drawn. A slope of 1 in 10 rises one unit across the member for every ten along it.</p>
+<p class="gt-read" data-gt="read">Grain across the handle: a bridge that runs along the handle keeps 10% of its strength along the grain.</p>
+<div class="gt-ctl" hidden>
+<label class="gt-lab" for="fig-grain-turn-range">Grain angle under the lower handle, in degrees from along</label>
+<input class="gt-range" type="range" id="fig-grain-turn-range" min="0" max="90" step="1" value="90" aria-controls="fig-grain-turn-pair fig-grain-turn-inset">
+<div class="fig-key gt-keys" role="toolbar" aria-label="Set the grain to a marked angle" aria-controls="fig-grain-turn-pair"><button type="button" aria-pressed="false" data-a="0" data-name="Grain along the handle">Along</button><button type="button" aria-pressed="false" data-a="5.71" data-name="Grain sloping 1 in 10">1 in 10</button><button type="button" aria-pressed="false" data-a="11.31" data-name="Grain sloping 1 in 5">1 in 5</button><button type="button" aria-pressed="false" data-a="30" data-name="Grain at 30° to the handle">30°</button><button type="button" aria-pressed="true" data-a="90" data-name="Grain across the handle">Across</button></div>
 </div>
-<div class="gt-ann">
-<p><span class="s" data-src="802082af">The basic shape is carved with a chisel called the goruli, with care, because the soft wood can break easily.</span></p>
 </div>
+<p class="gt-note">Each strength is computed from the Wood Handbook’s curve for bending with sloping grain, with Q/P = 0.1 and n = 1.5: N/P = 0.1 ÷ (sin<sup>1.5</sup>θ + 0.1 cos<sup>1.5</sup>θ), θ the angle between bridge and grain. <a class="kv-figref inline" href="#fig-gr-bridges" data-fig-ref></a> sets every bridge on that curve, beside the two slopes the Handbook’s table measured.</p>
 </div>
 </div>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
-<p class="fig-cap">The spoon is traced by hand from the masthead photograph of Smt. Shaik Aliya’s spoon, its slight tilt taken out: its outline and twenty-three openings. A bridge is the wood left between two openings, or between an opening and the edge; each bar spans one at its narrowest, found on the trace, and takes its colour from its angle to the drawn grain. The grain is drawn, not traced: in the photograph the wood’s streaks run along the handle, but no source cited here records this spoon’s grain. The broken border is this drawing’s reading of the report’s reasoning, that wood left thin is vulnerable, and of the tenth across the grain: a place, not a measured stress. The strengths are for a member in bending, the Wood Handbook’s measure; none was measured on Udayagiri wood. Not to scale.</p>
+<p class="fig-cap">The spoon is traced by hand from the masthead photograph of Smt. Shaik Aliya’s spoon, its slight tilt taken out: its outline and twenty-three openings. A bridge is the wood left between two openings, or between an opening and the edge; each bar spans one at its narrowest, found on the trace. Every strength and colour is computed, marked Inferred: the curve is for a member in bending, the Wood Handbook’s measure, and none was measured on Udayagiri wood. The grain is drawn, not traced: in the photograph the wood’s streaks run along the handle, but no source cited here records this spoon’s grain. The broken bridge is this drawing’s reading, a place and not a measured stress. Not to scale.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 4 grain slopes</summary><div class="fig-scroll" role="region" aria-label="Bending strength by slope of grain, as a table" tabindex="0"><table><caption>Bending strength by slope of grain, against a straight-grained member</caption><thead><tr><th scope="col">Grain in the member</th><th scope="col">Bending strength</th><th scope="col">From the Wood Handbook</th></tr></thead><tbody>
-<tr><th scope="row">Straight, along its length</th><td>100%, the reference</td><td>table 5-12, its reference</td></tr>
-<tr><th scope="row">Sloping 1 in 10</th><td>81%</td><td>table 5-12</td></tr>
-<tr><th scope="row">Sloping 1 in 5</th><td>55%</td><td>table 5-12</td></tr>
-<tr><th scope="row">Across the grain</th><td>a tenth (Q/P = 0.1)</td><td>the curve bending tests follow, figure 5-4</td></tr>
+<details class="fig-table"><summary>All 44 bridges</summary><div class="fig-scroll" role="region" aria-label="The bridges, as a table" tabindex="0"><table><caption>Each bridge’s angle to the handle and width, measured on the drawing, and its bending strength computed from the curve as a share of the strength along the grain</caption><thead><tr><th scope="col">Bridge, from the cut end</th><th scope="col">Angle to the handle</th><th scope="col">Width, tracing units</th><th scope="col">Strength, grain along</th><th scope="col">Strength, grain across</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>19°</td><td>2.7</td><td>35%</td><td>11%</td></tr>
+<tr><th scope="row">2</th><td>28°</td><td>4.5</td><td>24%</td><td>12%</td></tr>
+<tr><th scope="row">3</th><td>8°</td><td>5.7</td><td>67%</td><td>10%</td></tr>
+<tr><th scope="row">4</th><td>32°</td><td>1.9</td><td>22%</td><td>12%</td></tr>
+<tr><th scope="row">5</th><td>5°</td><td>4.4</td><td>81%</td><td>10%</td></tr>
+<tr><th scope="row">6</th><td>8°</td><td>6.0</td><td>66%</td><td>10%</td></tr>
+<tr><th scope="row">7</th><td>28°</td><td>5.6</td><td>25%</td><td>12%</td></tr>
+<tr><th scope="row">8</th><td>61°</td><td>1.7</td><td>12%</td><td>24%</td></tr>
+<tr><th scope="row">9</th><td>69°</td><td>2.0</td><td>11%</td><td>33%</td></tr>
+<tr><th scope="row">10</th><td>19°</td><td>6.8</td><td>37%</td><td>11%</td></tr>
+<tr><th scope="row">11</th><td>11°</td><td>0.7</td><td>56%</td><td>10%</td></tr>
+<tr><th scope="row">12</th><td>6°</td><td>2.7</td><td>74%</td><td>10%</td></tr>
+<tr><th scope="row">13</th><td>5°</td><td>6.3</td><td>78%</td><td>10%</td></tr>
+<tr><th scope="row">14</th><td>6°</td><td>3.2</td><td>78%</td><td>10%</td></tr>
+<tr><th scope="row">15</th><td>53°</td><td>7.0</td><td>13%</td><td>19%</td></tr>
+<tr><th scope="row">16</th><td>64°</td><td>6.0</td><td>11%</td><td>27%</td></tr>
+<tr><th scope="row">17</th><td>10°</td><td>4.6</td><td>57%</td><td>10%</td></tr>
+<tr><th scope="row">18</th><td>14°</td><td>3.1</td><td>47%</td><td>10%</td></tr>
+<tr><th scope="row">19</th><td>69°</td><td>6.4</td><td>11%</td><td>33%</td></tr>
+<tr><th scope="row">20</th><td>75°</td><td>4.6</td><td>10%</td><td>45%</td></tr>
+<tr><th scope="row">21</th><td>6°</td><td>2.7</td><td>75%</td><td>10%</td></tr>
+<tr><th scope="row">22</th><td>15°</td><td>3.7</td><td>43%</td><td>10%</td></tr>
+<tr><th scope="row">23</th><td>62°</td><td>6.8</td><td>12%</td><td>24%</td></tr>
+<tr><th scope="row">24</th><td>68°</td><td>6.3</td><td>11%</td><td>31%</td></tr>
+<tr><th scope="row">25</th><td>51°</td><td>3.6</td><td>14%</td><td>18%</td></tr>
+<tr><th scope="row">26</th><td>9°</td><td>4.2</td><td>62%</td><td>10%</td></tr>
+<tr><th scope="row">27</th><td>34°</td><td>2.7</td><td>20%</td><td>13%</td></tr>
+<tr><th scope="row">28</th><td>13°</td><td>6.8</td><td>50%</td><td>10%</td></tr>
+<tr><th scope="row">29</th><td>17°</td><td>6.5</td><td>39%</td><td>11%</td></tr>
+<tr><th scope="row">30</th><td>79°</td><td>2.2</td><td>10%</td><td>56%</td></tr>
+<tr><th scope="row">31</th><td>75°</td><td>4.7</td><td>10%</td><td>45%</td></tr>
+<tr><th scope="row">32</th><td>78°</td><td>2.5</td><td>10%</td><td>52%</td></tr>
+<tr><th scope="row">33</th><td>13°</td><td>3.4</td><td>48%</td><td>10%</td></tr>
+<tr><th scope="row">34</th><td>17°</td><td>3.3</td><td>41%</td><td>10%</td></tr>
+<tr><th scope="row">35</th><td>85°</td><td>3.1</td><td>10%</td><td>82%</td></tr>
+<tr><th scope="row">36</th><td>11°</td><td>1.1</td><td>54%</td><td>10%</td></tr>
+<tr><th scope="row">37</th><td>4°</td><td>3.4</td><td>83%</td><td>10%</td></tr>
+<tr><th scope="row">38</th><td>13°</td><td>5.9</td><td>48%</td><td>10%</td></tr>
+<tr><th scope="row">39</th><td>83°</td><td>1.4</td><td>10%</td><td>69%</td></tr>
+<tr><th scope="row">40</th><td>30°</td><td>3.2</td><td>23%</td><td>12%</td></tr>
+<tr><th scope="row">41</th><td>86°</td><td>2.5</td><td>10%</td><td>83%</td></tr>
+<tr><th scope="row">42</th><td>2°</td><td>3.6</td><td>93%</td><td>10%</td></tr>
+<tr><th scope="row">43</th><td>70°</td><td>3.2</td><td>11%</td><td>34%</td></tr>
+<tr><th scope="row">44</th><td>60°</td><td>5.2</td><td>12%</td><td>23%</td></tr>
 </tbody></table></div></details>
 </div>
 </figure>
