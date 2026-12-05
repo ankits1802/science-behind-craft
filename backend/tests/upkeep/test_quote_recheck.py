@@ -4,6 +4,7 @@ from typing import Any
 import pytest
 
 from app.core.errors import ExternalFailure
+from app.research.supplied_sources import PASSAGE_SEPARATOR
 from app.services import upkeep_quotes
 from app.services.upkeep_quotes import (
     QUOTE_SOURCES_PER_NIGHT,
@@ -26,6 +27,9 @@ GONE_URL = "https://crafts.example.org/ajrakh/missing"
 ROBOTS_URL = "https://crafts.example.org/ajrakh/private"
 PDF_URL = "https://ibm.gov.in/writereaddata/files/171015789265eef0449c986Cobalt_2022.pdf"
 SAVED_PATH = chr(92).join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
+CENSUS_URL = "https://censusindia.gov.in/nada/index.php/catalog/1234"
+CENSUS = "The census counts 212 households of block printers in Dhamadka."
+SUPPLIED_TEXT = PASSAGE_SEPARATOR.join([PAGE, CENSUS])
 
 
 def test_a_quote_found_in_the_fetched_text_passes_and_one_missing_fails() -> None:
@@ -112,6 +116,7 @@ async def test_each_source_records_its_fetch_outcome_and_its_quotes(recorded: Re
         "fetched": 1,
         "refused": 1,
         "unreachable": 1,
+        "supplied": 0,
         "quotesPassed": 1,
         "quotesFailed": 1,
         "quotesUndecided": 0,
@@ -173,3 +178,62 @@ async def test_an_address_that_is_not_a_fetchable_url_is_refused_without_a_fetch
     check = await check_source(fetcher, DueSource(uuid.UUID(int=13), "https://", ()))
     assert fetcher.asked == []
     assert (check.outcome, check.problem) == ("REFUSED", "BAD_URL")
+
+
+def supplied_due(n: int, *quotes: CitedQuote) -> DueSource:
+    return DueSource(uuid.UUID(int=n), CENSUS_URL, quotes, SUPPLIED_TEXT)
+
+
+async def test_a_supplied_source_s_quotes_pass_in_its_supplied_text_and_nothing_is_fetched() -> None:
+    fetcher = ScriptedFetcher({})
+    quotes = (CitedQuote(KEPT, "212 households of block printers"), CitedQuote(LOST, "binds the madder"))
+    check = await check_source(fetcher, supplied_due(15, *quotes))
+    assert fetcher.asked == []
+    assert (check.outcome, check.verdicts, check.undecided) == ("SUPPLIED", {KEPT: "PASS", LOST: "PASS"}, 0)
+
+
+async def test_a_quote_absent_from_the_supplied_text_fails() -> None:
+    due = supplied_due(16, CitedQuote(KEPT, "in Dhamadka"), CitedQuote(LOST, "fixes the indigo blue"))
+    check = await check_source(ScriptedFetcher({}), due)
+    assert check.verdicts == {KEPT: "PASS", LOST: "FAIL"}
+
+
+def nightly(monkeypatch: pytest.MonkeyPatch, due: list[DueSource]) -> None:
+    async def sources_due(session: Any, *, now: Any, limit: int) -> list[DueSource]:
+        return due[:limit]
+
+    monkeypatch.setattr(upkeep_quotes, "sources_due", sources_due)
+
+
+async def test_a_night_reads_a_supplied_source_in_its_text_and_fetches_only_the_others(
+    recorded: Recorded, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fetched = uuid.UUID(int=4)
+    nightly(
+        monkeypatch,
+        [
+            supplied_due(17, CitedQuote(KEPT, "212 households"), CitedQuote(LOST, "fixes the indigo blue")),
+            DueSource(uuid.UUID(int=10), PAGE_URL, (CitedQuote(fetched, "binds the madder red"),)),
+        ],
+    )
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE)})
+    report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert fetcher.asked == [PAGE_URL]
+    outcomes = [(source_id, outcome) for source_id, outcome, _ in recorded.fetches]
+    assert outcomes == [(uuid.UUID(int=17), "SUPPLIED"), (uuid.UUID(int=10), "FETCHED")]
+    assert recorded.verdicts == {KEPT: "PASS", LOST: "FAIL", fetched: "PASS"}
+    counts = report.as_dict()
+    named = ("supplied", "fetched", "quotesPassed", "quotesFailed")
+    assert [counts[name] for name in named] == [1, 1, 2, 1]
+
+
+async def test_a_supplied_source_does_not_hide_a_night_when_the_fetcher_is_away(
+    recorded: Recorded, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    urls = [PAGE_URL, GONE_URL, ROBOTS_URL]
+    fetched = [DueSource(uuid.UUID(int=30 + n), url, ()) for n, url in enumerate(urls)]
+    nightly(monkeypatch, [supplied_due(18), *fetched])
+    fetcher = ScriptedFetcher(dict.fromkeys(urls, fetcher_away()))
+    report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert report.fetcher_unavailable is True
+    assert (recorded.fetches, recorded.verdicts, recorded.commits) == ([], {}, 0)

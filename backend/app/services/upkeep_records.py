@@ -10,9 +10,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import SourceUpkeep
 from app.models.source_upkeep import FETCH_OUTCOMES, PROBLEM_COLUMN_CHARS
 
-__all__ = ["FAILED", "record_archive", "record_archive_try", "record_fetch"]
+__all__ = ["FAILED", "SUPPLIED", "record_archive", "record_archive_try", "record_fetch"]
 
 FAILED = "FAILED"
+SUPPLIED = "SUPPLIED"
 
 
 async def record_fetch(

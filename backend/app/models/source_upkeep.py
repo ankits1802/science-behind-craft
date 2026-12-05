@@ -9,7 +9,7 @@ from .base import Base, created_at, one_of, updated_at
 
 __all__ = ["FETCH_OUTCOMES", "PROBLEM_COLUMN_CHARS", "SourceUpkeep"]
 
-FETCH_OUTCOMES = ("FETCHED", "REFUSED", "FAILED")
+FETCH_OUTCOMES = ("FETCHED", "REFUSED", "FAILED", "SUPPLIED")
 OUTCOME_COLUMN_CHARS = 16
 PROBLEM_COLUMN_CHARS = 300
 
