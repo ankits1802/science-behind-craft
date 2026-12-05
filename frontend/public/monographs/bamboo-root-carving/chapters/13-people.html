@@ -1,0 +1,413 @@
+<section class="kv-ch" id="people" data-label="The carvers, in their words and at the floor" data-rail="People" aria-labelledby="people-h">
+<style>
+#people .pp-k { margin: 0 0 var(--space-3); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#people .pp-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#people .pp-list > li { min-width: 0; padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
+#people .pp-list + .pp-k, #people .pp-list + p + .pp-k, #people .pp-quote + .pp-k { margin-top: var(--space-5); }
+#people .pp-who { display: block; margin-bottom: 2px; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#people .pp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#people .pp-grid > * { min-width: 0; }
+#people .pp-draw svg { display: block; width: 100%; height: auto; max-width: 460px; margin-inline: auto; }
+#people .pp-quote { margin: 0; padding-inline-start: 14px; border-inline-start: 2px solid var(--ink-1); }
+#people .pp-quote p { margin: 0; font: italic 400 var(--text-lede)/1.35 var(--font-reading); color: var(--ink-1); }
+#people .pp-quote p + p { margin-top: var(--space-2); }
+#people .pp-by { margin-top: 6px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#people .pp-note { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#people .pp-note a, #people .fig-cap a.inline { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+#people .pp-note a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+#people .credit { font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-ppl-makers .mk-row + .mk-row { margin-top: var(--space-6); }
+#fig-ppl-makers .mk-name { margin: 0 0 var(--space-4); padding-bottom: var(--space-2); border-bottom: 1px solid var(--ink-1); font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-ppl-makers .mk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-ppl-makers .mk-grid > * { min-width: 0; }
+#fig-ppl-makers .plate img { width: 100%; height: auto; }
+#fig-ppl-words .wd-keys { margin-bottom: var(--space-5); align-items: center; }
+#fig-ppl-words .wd-keys[hidden] { display: none; }
+#fig-ppl-words .wd-kl { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-ppl-words .wd-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-ppl-words .wd-cols > * { min-width: 0; }
+#fig-ppl-words .wd-gh { margin: 0; padding-bottom: var(--space-2); border-bottom: 1px solid var(--ink-1); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-ppl-words .wd-v { margin-top: var(--space-4); padding: 4px 0 4px 14px; border-inline-start: 1px solid var(--rule-strong); }
+#fig-ppl-words .wd-v.on { background: var(--turmeric-wash); }
+#fig-ppl-words .wd-q { margin: 0; }
+#fig-ppl-words .wd-q p { margin: 0; font: italic 400 var(--text-lede)/1.35 var(--font-reading); color: var(--ink-1); }
+#fig-ppl-words .wd-q p + p { margin-top: var(--space-2); }
+#fig-ppl-words .wd-by { margin-top: 6px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-ppl-words .wd-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+#fig-ppl-body .bd-track { fill: var(--raised); stroke: var(--chart-grid); stroke-width: 1; }
+#fig-ppl-body .bd-bar { fill: var(--chart-series); }
+#fig-ppl-body .bd-grid { stroke: var(--chart-grid); stroke-width: 1; stroke-dasharray: 3 4; }
+#fig-ppl-body .bd-sep { stroke: var(--rule); stroke-width: 1; }
+#fig-ppl-body .bd-none { fill: url(#fig-ppl-body-none); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-body .bd-hatch { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-body .bd-me { fill: var(--chart-emph); }
+#fig-ppl-body .bd-as { fill: var(--chart-series); }
+#fig-ppl-body .bd-na { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-ppl-body svg .lab.me { fill: var(--ink-1); font-weight: 600; }
+#fig-ppl-body .bd-leg { margin-top: var(--space-4); }
+#fig-ppl-body .bd-words { margin-top: var(--space-6); }
+#fig-ppl-counts .ct-grid { stroke: var(--chart-grid); stroke-width: 1; }
+#fig-ppl-counts .ct-dot { fill: var(--chart-series); stroke: var(--sunk); stroke-width: 1.5; }
+#fig-ppl-counts .ct-open { fill: var(--sunk); stroke: var(--chart-series); stroke-width: 2; }
+#fig-ppl-counts .ct-span { stroke: var(--chart-series); stroke-width: 10; stroke-linecap: round; }
+#fig-ppl-counts .ct-differ { fill: url(#fig-ppl-counts-differ); stroke: var(--chart-differ); stroke-width: 1; }
+#fig-ppl-counts .ct-hd { fill: none; stroke: var(--chart-differ); stroke-width: 1.2; }
+#fig-ppl-counts .ct-none { fill: url(#fig-ppl-counts-none); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-counts .ct-hn { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-counts svg .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#fig-ppl-counts .ct-leg { margin-top: var(--space-4); }
+#fig-ppl-counts details.differs blockquote { margin: 0; }
+#fig-ppl-counts details.differs blockquote + .pp-by { margin-bottom: var(--space-3); }
+@media (min-width: 640px) {
+  #fig-ppl-makers .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-4); }
+}
+@media (min-width: 1024px) {
+  #people .pp-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
+  #fig-ppl-words .wd-cols { display: block; columns: 2; column-gap: var(--space-7); }
+  #fig-ppl-words .wd-group { padding-bottom: var(--space-5); }
+  #fig-ppl-words .wd-v { break-inside: avoid; }
+  #fig-ppl-words .wd-gh { break-after: avoid; }
+}
+@media print { #fig-ppl-words .wd-keys { display: none; } }
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="people-h">The carvers, in their own words and at the floor</h2>
+<p class="t-lede"><span class="s" data-src="30c9f96d">A study of Tripura’s traditional bamboo craft, which interviewed traditional bamboo artisans of Belonia subdivision and Agartala, found almost all of them below the poverty line, though they are excellent artisans.</span> <span class="s" data-src="65d82e9a">NABARD’s field studies of Tripura’s handicraft clusters found a lack of interest among the young generation, and call for ways to draw it in by making the craft a prospective source of income.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-makers" aria-labelledby="fig-ppl-makers-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-makers-t">Two carvers, three faces each, seen close at the eyes</h3>
+<p class="chart-dek">The Centre photographed ten pieces by two Tripura carvers at its 2026 workshop and credits each piece to the man who made it. Here three faces by each are cropped close at the eyes, the part a carver cuts near the end and most slowly, as <a class="kv-figref inline" href="#fig-mk-steps" data-fig-ref></a> tells.</p>
+</figcaption>
+<div class="fig-body">
+<div class="mk-row">
+<p class="mk-name">Shri Arjun Das</p>
+<div class="mk-grid">
+<figure class="plate" id="pic-ppl-durga-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-goddess-durga-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-goddess-durga-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-goddess-durga-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on a pale carved face: two open eyes with carved lids and pupils under one arched line of brow, a round bindi raised between the brows, the surface finely flecked with dark points." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Durga: open eyes under one arched brow, a raised bindi between them.</p></figcaption>
+</figure>
+<figure class="plate" id="pic-ppl-hanuman-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-lord-hanuman-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-lord-hanuman-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-lord-hanuman-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on a carved face with a band of crown across the top: a long mark runs down the brow between heavy brows, and each eye is cut with a lid and a round iris ringed by a groove." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Hanuman: each iris cut as a ring, a long mark down the brow below the crown.</p></figcaption>
+</figure>
+<figure class="plate" id="pic-ppl-shiva-snake-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-lord-shiva-snake-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-lord-shiva-snake-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-lord-shiva-snake-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on a smooth pale face with lowered eyes, heavy lids curving down to the outer corners, three stepped lines and an upright eye-shaped mark cut in relief on the brow, a crack running down from it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Shiva with the snake: lowered lids, three lines and a third eye raised on the brow.</p></figcaption>
+</figure>
+</div>
+</div>
+<div class="mk-row">
+<p class="mk-name">Shri Kartik Shil</p>
+<div class="mk-grid">
+<figure class="plate" id="pic-ppl-shiva-parvati-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-shiva-parvati-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-shiva-parvati-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-shiva-parvati-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on a pale face with closed eyes: each lid is a long curved ridge with a fine line beneath it, the brows arch above, and a small leaf-shaped mark is cut in the middle of the brow." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Shiva and Parvati, the upper face: eyes closed, each lid one long curved ridge.</p></figcaption>
+</figure>
+<figure class="plate" id="pic-ppl-mask-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-headdress-mask-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-headdress-mask-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-headdress-mask-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on a golden, polished length of bamboo culm carved as a face: two deep, slanting hollows scooped for the eyes under curved brows, the ridge of a long nose between them, fine lines running down the culm." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The headdress mask: the eyes scooped deep into a polished culm.</p></figcaption>
+</figure>
+<figure class="plate" id="pic-ppl-elder-eyes">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-tribal-elder-eyes-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-tribal-elder-eyes-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-tribal-elder-eyes-detail-960.jpg 960w" sizes="(min-width: 1200px) 300px, (min-width: 640px) 31vw, 100vw" width="960" height="600" alt="Close on an old man's carved face: deep lines cross the forehead, the eyes are narrow under heavy lids, a large ear at one side, and a dark stain runs down beside the temple." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The tribal elder: narrow eyes under a forehead cut with lines.</p></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">Each is a detail cropped from the Centre’s photograph of the whole piece; all ten pieces stand together, traced, in <a class="kv-figref inline" href="#fig-work-pieces" data-fig-ref></a>.</p>
+<p class="credit">Photographs: the Centre, IIT Kharagpur, 2026; pieces by Shri Arjun Das and Shri Kartik Shil</p>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-words" data-script="/monographs/bamboo-root-carving/figures/fig-ppl-words.js" aria-labelledby="fig-ppl-words-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-words-t">Respect and travel, but the stomach first: the work in a carver’s words</h3>
+<p class="chart-dek">Each voice is a Tripura bamboo root carver’s at the Centre’s 2026 workshop, in the words the Centre’s transcript records, with the part of the interview it comes from; beneath it is the sentence this page cites.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key wd-keys" role="toolbar" aria-label="Listen to a voice" hidden><span class="wd-kl" aria-hidden="true">Listen</span><button type="button" aria-pressed="false" data-v="respect"><span class="vh">Listen: </span>Respect</button><button type="button" aria-pressed="false" data-v="travel"><span class="vh">Listen: </span>Travel</button><button type="button" aria-pressed="false" data-v="stomach"><span class="vh">Listen: </span>The stomach</button><button type="button" aria-pressed="false" data-v="heart"><span class="vh">Listen: </span>From the heart</button><button type="button" aria-pressed="false" data-v="spread"><span class="vh">Listen: </span>Spread it</button><button type="button" aria-pressed="false" data-v="roots"><span class="vh">Listen: </span>Fewer roots</button></div>
+<div class="wd-cols">
+<div class="wd-group">
+<h4 class="wd-gh">What the work gives</h4>
+<div class="wd-v" data-voice="respect" data-name="Respect">
+<blockquote class="wd-q"><p>Whether money is earned or not, the respect is the best thing you get.</p><p>There are many employed people in our village, they do jobs, they also do high-level jobs, but the respect we get, they don't even get that much.</p></blockquote>
+<p class="wd-by">Transcript, challenges and innovation, Part 19</p>
+<p class="wd-s"><span class="s" data-src="004828c7">Whether money is earned or not, a carver says, the respect the work earns is the best thing it gives, and villagers in high-level jobs do not get as much.</span></p>
+</div>
+<div class="wd-v" data-voice="travel" data-name="Travel">
+<blockquote class="wd-q"><p>But how will a person travel around, or go abroad, or go outside Tripura to other states?</p><p>Others cannot do this. But this happens for us. We can travel.</p></blockquote>
+<p class="wd-by">Transcript, challenges and innovation, Part 19 and Part 20</p>
+<p class="wd-s"><span class="s" data-src="bcf677df">The work lets the carvers travel outside Tripura to other states, he says, which others cannot do.</span></p>
+</div>
+</div>
+<div class="wd-group">
+<h4 class="wd-gh">What it costs</h4>
+<div class="wd-v" data-voice="stomach" data-name="The stomach">
+<blockquote class="wd-q"><p>Our main concern is the stomach. Stomach, stomach, we have no support.</p><p>We try to run it the way it has been running before. Why? Because it's easy. Making this means, of course, if made today, the product will be sold tomorrow.</p></blockquote>
+<p class="wd-by">Transcript, two carvers on their work, Part 20</p>
+<p class="wd-s"><span class="s" data-src="25dc8607">With no support behind them, a carver says, the carvers’ main concern is the stomach, so they make what has run before, because what is made today sells tomorrow.</span></p>
+</div>
+</div>
+<div class="wd-group">
+<h4 class="wd-gh">What would change it</h4>
+<div class="wd-v" data-voice="heart" data-name="From the heart">
+<blockquote class="wd-q"><p>If we had a support behind us, suppose there's a salary of 15000 rupees per month. Now just to work, to work from the heart, what would be good to do, what would bring the product to the customer's attention? Then we would get new ideas.</p></blockquote>
+<p class="wd-by">Transcript, two carvers on their work, Part 20</p>
+<p class="wd-s"><span class="s" data-src="03007684">With a support behind them, such as a salary of 15000 rupees a month, he says, the carvers could work from the heart and would get new ideas.</span></p>
+</div>
+<div class="wd-v" data-voice="spread" data-name="Spread it">
+<blockquote class="wd-q"><p>It can be, this will have to be spread by the government's help.</p><p>Advertisements must be given.</p><p>Then we have to be taken to different places, we need to be introduced to those places, so that we can learn many things from there.</p></blockquote>
+<p class="wd-by">Transcript, challenges and innovation, Part 16</p>
+<p class="wd-s"><span class="s" data-src="2c2a8a1c">The craft must be spread with the government’s help, a carver says: advertisements must be given, and the carvers taken to different places and introduced there.</span></p>
+</div>
+</div>
+<div class="wd-group">
+<h4 class="wd-gh">What is running out</h4>
+<div class="wd-v" data-voice="roots" data-name="Fewer roots">
+<blockquote class="wd-q"><p>Therefore, working with bamboo roots is less now. I work more with bamboo now.</p><p>Earlier I used to make statues out of bamboo roots, now I do different kinds of work with bamboo, it happens like that.</p></blockquote>
+<p class="wd-by">Transcript, challenges and innovation, Part 7 and Part 8</p>
+<p class="wd-s"><span class="s" data-src="f13c87d4">With fewer roots, a carver says, he now works more with bamboo: earlier he made statues out of bamboo roots, now different kinds of work with bamboo.</span></p>
+</div>
+<div class="wd-v" data-voice="fear">
+<blockquote class="wd-q"><p>the artisan fears the bamboo craft could die out due to the rubber plantations</p></blockquote>
+<p class="wd-by">The Centre’s interview notes, materials and how a root is chosen, Part 18: the note-taker’s words</p>
+<p class="wd-s"><span class="s" data-src="fa3b1e63">The Centre’s notes record that a carver fears the bamboo craft could die out because of the rubber plantations.</span></p>
+</div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-cap">The transcripts are the Centre’s English renderings of the interviews. Only what the carvers say of their craft is quoted here.</p>
+<p class="fig-status" data-fig-status role="status" aria-live="polite"></p>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-body" data-facts="27cdc26c a002513a ff8be5a2 716ba396 87867cfb c71584ff" aria-labelledby="fig-ppl-body-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-body-t">Head to foot: a carver’s aches beside what two studies found</h3>
+<p class="chart-dek"><span class="s" data-src="27cdc26c">Carving is very hard on the body, a carver says: the neck and waist ache from sitting on the floor, and without a table he must hold the piece pressed with his feet.</span></p>
+</figcaption>
+<div class="fig-body"><div class="pp-grid">
+<div class="pp-draw">
+<svg viewBox="0 0 328 637" data-fit role="img" aria-labelledby="fig-ppl-body-st fig-ppl-body-sd"><title id="fig-ppl-body-st">The body from head to foot, each part with what a Tripura carver, NABARD’s Tripura field studies, Assam’s bamboo and cane weavers and a study of wood carvers record of it</title><desc id="fig-ppl-body-sd">Ten parts of the body in order from head to foot. Beside each, a bar gives the share of 100 wood carvers in a 2026 study with symptoms there; beneath it, marks for what the others say. Eyes: no share in the wood carvers’ study; a Tripura carver says miniatures strain them. Neck: 65 per cent; the Tripura carver says it aches from sitting on the floor; the Assam weavers report higher discomfort. Shoulders: 85 per cent. Upper back: 60 per cent; NABARD finds back pain from working posture. Elbows: 50 per cent. Wrists and hands: 80 per cent; the Assam weavers report higher discomfort in the wrists and forearms, most in the palm below the little finger and the last finger joints, the right hand more than the left. Lower back and waist: 85 per cent; the carver says the waist aches; the Assam weavers report higher discomfort; NABARD finds back pain. Hips: 45 per cent; the Assam weavers report higher discomfort in the hip or buttock. Knees: 40 per cent; higher discomfort in Assam. Ankles and feet: 30 per cent; the carver holds the piece pressed with his feet.</desc>
+<defs><pattern id="fig-ppl-body-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="bd-hatch" d="M0 0L6 6M6 0L0 6"/></pattern></defs>
+<text class="lab strong" x="0" y="18">Head to foot</text>
+<text class="lab" x="150" y="18">100 wood carvers:</text>
+<text class="lab" x="150" y="35">share with symptoms</text>
+<text class="ax" x="150" y="53">0</text><text class="ax" x="290" y="53" text-anchor="end">100%</text>
+<line class="bd-sep" x1="0" y1="61" x2="328" y2="61"/>
+<text class="lab strong" x="0" y="83">Eyes</text>
+<rect class="bd-none" x="150" y="72" width="140" height="11"/>
+<circle class="bd-me" cx="6" cy="96.5" r="4.5"/>
+<text class="lab me" x="16" y="101">strained by miniatures</text>
+<line class="bd-sep" x1="0" y1="111" x2="328" y2="111"/>
+<text class="lab strong" x="0" y="133">Neck</text>
+<rect class="bd-track" x="150" y="122" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="122" width="91" height="11"/>
+<text class="lab strong" x="296" y="133">65%</text>
+<circle class="bd-me" cx="6" cy="146.5" r="4.5"/>
+<text class="lab me" x="16" y="151">aches from sitting on the floor</text>
+<rect class="bd-as" x="2" y="160.5" width="8" height="8"/>
+<text class="lab" x="16" y="169">higher discomfort</text>
+<line class="bd-sep" x1="0" y1="179" x2="328" y2="179"/>
+<text class="lab strong" x="0" y="201">Shoulders</text>
+<rect class="bd-track" x="150" y="190" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="190" width="119" height="11"/>
+<text class="lab strong" x="296" y="201">85%</text>
+<line class="bd-sep" x1="0" y1="211" x2="328" y2="211"/>
+<text class="lab strong" x="0" y="233">Upper back</text>
+<rect class="bd-track" x="150" y="222" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="222" width="84" height="11"/>
+<text class="lab strong" x="296" y="233">60%</text>
+<path class="bd-na" d="M6 241L10.5 246.5L6 252L1.5 246.5Z"/>
+<text class="lab" x="16" y="251">back pain, from working posture</text>
+<line class="bd-sep" x1="0" y1="261" x2="328" y2="261"/>
+<text class="lab strong" x="0" y="283">Elbows</text>
+<rect class="bd-track" x="150" y="272" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="272" width="70" height="11"/>
+<text class="lab strong" x="296" y="283">50%</text>
+<line class="bd-sep" x1="0" y1="293" x2="328" y2="293"/>
+<text class="lab strong" x="0" y="315">Wrists and hands</text>
+<rect class="bd-track" x="150" y="304" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="304" width="112" height="11"/>
+<text class="lab strong" x="296" y="315">80%</text>
+<rect class="bd-as" x="2" y="324.5" width="8" height="8"/>
+<text class="lab" x="16" y="333">wrists and forearms higher;</text>
+<text class="lab" x="16" y="351">most in the palm below the little</text>
+<text class="lab" x="16" y="369">finger and the last finger joints,</text>
+<text class="lab" x="16" y="387">the right hand more than the left</text>
+<line class="bd-sep" x1="0" y1="397" x2="328" y2="397"/>
+<text class="lab strong" x="0" y="419">Lower back, waist</text>
+<rect class="bd-track" x="150" y="408" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="408" width="119" height="11"/>
+<text class="lab strong" x="296" y="419">85%</text>
+<circle class="bd-me" cx="6" cy="432.5" r="4.5"/>
+<text class="lab me" x="16" y="437">the waist aches</text>
+<rect class="bd-as" x="2" y="446.5" width="8" height="8"/>
+<text class="lab" x="16" y="455">higher discomfort</text>
+<path class="bd-na" d="M6 463L10.5 468.5L6 474L1.5 468.5Z"/>
+<text class="lab" x="16" y="473">back pain, from working posture</text>
+<line class="bd-sep" x1="0" y1="483" x2="328" y2="483"/>
+<text class="lab strong" x="0" y="505">Hips</text>
+<rect class="bd-track" x="150" y="494" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="494" width="63" height="11"/>
+<text class="lab strong" x="296" y="505">45%</text>
+<rect class="bd-as" x="2" y="514.5" width="8" height="8"/>
+<text class="lab" x="16" y="523">hip or buttock: higher discomfort</text>
+<line class="bd-sep" x1="0" y1="533" x2="328" y2="533"/>
+<text class="lab strong" x="0" y="555">Knees</text>
+<rect class="bd-track" x="150" y="544" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="544" width="56" height="11"/>
+<text class="lab strong" x="296" y="555">40%</text>
+<rect class="bd-as" x="2" y="564.5" width="8" height="8"/>
+<text class="lab" x="16" y="573">higher discomfort</text>
+<line class="bd-sep" x1="0" y1="583" x2="328" y2="583"/>
+<text class="lab strong" x="0" y="605">Ankles and feet</text>
+<rect class="bd-track" x="150" y="594" width="140" height="11"/>
+<rect class="bd-bar" x="150" y="594" width="42" height="11"/>
+<text class="lab strong" x="296" y="605">30%</text>
+<circle class="bd-me" cx="6" cy="618.5" r="4.5"/>
+<text class="lab me" x="16" y="623">the piece is held pressed with them</text>
+<line class="bd-sep" x1="0" y1="633" x2="328" y2="633"/>
+<line class="bd-grid" x1="220" y1="61" x2="220" y2="633"/>
+</svg>
+<ul class="fig-legend bd-leg">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="bd-me" cx="11" cy="6" r="4.5"/></svg>A Tripura carver, in his words</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="bd-na" d="M11 1L16 6L11 11L6 6Z"/></svg>NABARD’s field studies of Tripura’s clusters</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="bd-as" x="7" y="2" width="8" height="8"/></svg>260 bamboo and cane weavers, Barpeta, Assam</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="bd-bar" x="1" y="2" width="20" height="8"/></svg>100 wood carvers, a 2026 study: share with symptoms</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="bd-none" x="1" y="1" width="20" height="10"/></svg>not among the study’s parts</li>
+</ul>
+<div class="bd-words">
+<p class="pp-k">In a carver’s words</p>
+<blockquote class="pp-quote"><p>Yes, it is very hard on the body, especially the neck and waist get painful from sitting on the floor.</p><p>Otherwise, we have to hold it with our feet to work.</p></blockquote>
+<p class="pp-by">Transcript, a carver on tools, Part 8</p>
+</div>
+</div>
+<div>
+<p class="pp-k">Found in Tripura’s clusters</p>
+<ul class="pp-list">
+<li><span class="pp-who">NABARD, roadmap for Tripura’s handicrafts</span><span class="s" data-src="ff8be5a2">NABARD’s field studies of Tripura’s handicraft clusters found that most artisans use age-old traditional tools, which in the long run bring back pain and musculoskeletal disorders through incorrect working posture.</span></li>
+</ul>
+<p class="pp-k">Measured among Assam’s bamboo and cane weavers</p>
+<ul class="pp-list">
+<li><span class="pp-who">Goswami and Mishra, 2026</span><span class="s" data-src="716ba396">A study of 260 bamboo and cane weaving craftsmen in Assam’s Barpeta craft cluster found comparatively higher perceived musculoskeletal discomfort in the wrists, forearms, neck, lower back, knees and hip or buttock regions.</span> <span class="s" data-src="6ab381f8">It found floor-based working particularly associated with prolonged static and constrained postures.</span></li>
+<li><span class="pp-who">Four ways to sit</span><span class="s" data-src="14892b58">The study identified four workspace sitting arrangements: floor sitting, a wooden low stool called Pidha, a bench, and a bamboo stool called Murha.</span></li>
+<li><span class="pp-who">The hands</span><span class="s" data-src="87867cfb">A second study of the same craftsmen found the most hand discomfort in the hypothenar eminence and the distal interphalangeal joints, and more in the right hand than the left.</span> <span class="s" data-src="b5692405">Bamboo weaving caused slightly higher strain than cane weaving.</span> <span class="s" data-src="bfbd004c">Age and work experience were significant determinants of hand discomfort, the craftsmen’s average experience being 15.42 years.</span></li>
+<li><span class="pp-who">What the study recommends</span><span class="s" data-src="309038a5">To reduce postural strain, the study recommended adjustable work surfaces, scheduled micro-breaks, task rotation, stretching and mobility exercises, and foot support.</span></li>
+</ul>
+<p class="pp-k">Counted among wood carvers</p>
+<ul class="pp-list">
+<li><span class="pp-who">A study of 100 artisans, 2026</span><span class="s" data-src="c71584ff">A 2026 study of 100 wood-carving artisans found musculoskeletal symptoms most often in the lower back and shoulders, 85% each, then the wrists and hands, 80%, and the neck, 65%.</span></li>
+</ul>
+<p class="pp-note">The eyes’ strain is told with the sizes of the pieces, in <a class="kv-figref inline" href="#fig-work-sizes" data-fig-ref></a>. What no one has yet measured at Tripura’s benches stands with each chapter’s open question in <a class="inline" href="#not-measured">What nobody has measured</a>.</p>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">The body’s parts are set in order from head to foot, not drawn. The bars are the wood carvers’ study’s shares; the marks say only where the others place a load, never how much. The vice the carvers ask for is in <a class="kv-figref inline" href="#fig-mkt-wish" data-fig-ref></a>; in the kin chapter a carver in Hoi An, Vietnam, works with his root held in <a class="inline" href="#pic-kin-hoi-an">a vice</a>.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 10 parts</summary><div class="fig-scroll" role="region" aria-label="The parts of the body, as a table" tabindex="0"><table><caption>Where the work loads the body, and who says so</caption><thead><tr><th scope="col">Part</th><th scope="col">100 wood carvers with symptoms</th><th scope="col">A Tripura carver</th><th scope="col">NABARD, Tripura</th><th scope="col">260 weavers, Assam</th></tr></thead><tbody>
+<tr><td>Eyes</td><td>not among its parts</td><td>miniatures strain them</td><td></td><td></td></tr>
+<tr><td>Neck</td><td>65%</td><td>aches from sitting on the floor</td><td></td><td>higher discomfort</td></tr>
+<tr><td>Shoulders</td><td>85%</td><td></td><td></td><td></td></tr>
+<tr><td>Upper back</td><td>60%</td><td></td><td>back pain</td><td></td></tr>
+<tr><td>Elbows</td><td>50%</td><td></td><td></td><td></td></tr>
+<tr><td>Wrists and hands</td><td>80%</td><td></td><td></td><td>higher in wrists and forearms; most in the hypothenar eminence and distal interphalangeal joints; right hand more</td></tr>
+<tr><td>Lower back, waist</td><td>85%</td><td>the waist aches</td><td>back pain</td><td>higher discomfort</td></tr>
+<tr><td>Hips</td><td>45%</td><td></td><td></td><td>hip or buttock: higher discomfort</td></tr>
+<tr><td>Knees</td><td>40%</td><td></td><td></td><td>higher discomfort</td></tr>
+<tr><td>Ankles and feet</td><td>30%</td><td>the piece is held pressed with them</td><td></td><td></td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-counts" data-facts="206907c1 2e79a603 e766d499 447bf495 d3aca05e" aria-labelledby="fig-ppl-counts-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-counts-t">How many carve? Five counts of Tripura’s artisans, none of its root carvers</h3>
+<p class="chart-dek">Each mark sits at the number its record gives, on one scale, labelled with what it counts and who counted it.</p>
+</figcaption>
+<div class="fig-body"><div class="pp-grid">
+<div class="pp-draw">
+<svg viewBox="0 0 328 497" data-fit role="img" aria-labelledby="fig-ppl-counts-st fig-ppl-counts-sd"><title id="fig-ppl-counts-st">Five counts of Tripura’s artisans on one scale from 0 to 150,000, grouped by what each counts</title><desc id="fig-ppl-counts-sd">One horizontal scale from 0 to 150,000 people. Tripura’s handicraft artisans, three readings: about 10,000 skilled artisans in the Tripura Bamboo Craft GI application of 2024, a dot at 10,000; 21,105 in DC Handicrafts’ State Compendium of 2025, a dot; around 30,000 to 35,000 in NABARD’s roadmap, a short bar; the span from 10,000 to 35,000 is hatched where the readings differ. Artisans making bamboo products: about 1.49 lakh, that is 149,000, reported by Mongabay India in 2024, a dot near the end of the scale. One scheme’s expected reach: 10,138 artisans expected under DC Handicrafts’ CHCDS of 2020-21 to 2024-25, an open dot. Bamboo root carvers: no source cited here counts them, a cross-hatched row.</desc>
+<defs><pattern id="fig-ppl-counts-differ" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><path class="ct-hd" d="M0 0V6"/></pattern><pattern id="fig-ppl-counts-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="ct-hn" d="M0 0L6 6M6 0L0 6"/></pattern></defs>
+<text class="ax" x="12" y="16">0</text><text class="ax" x="108" y="16" text-anchor="middle">50,000</text><text class="ax" x="204" y="16" text-anchor="middle">100,000</text><text class="ax" x="300" y="16" text-anchor="end">150,000</text>
+<line class="ct-grid" x1="12" y1="24" x2="12" y2="491"/><line class="ct-grid" x1="108" y1="24" x2="108" y2="491"/><line class="ct-grid" x1="204" y1="24" x2="204" y2="491"/><line class="ct-grid" x1="300" y1="24" x2="300" y2="491"/>
+<text class="lab k" x="0" y="48">HANDICRAFT ARTISANS</text>
+<text class="lab strong" x="0" y="70">about 10,000 skilled artisans</text>
+<text class="lab" x="0" y="87">Tripura Bamboo Craft GI application, 2024</text>
+<circle class="ct-dot" cx="31.2" cy="98" r="5"/>
+<text class="lab strong" x="0" y="131">21,105 handicraft artisans</text>
+<text class="lab" x="0" y="148">DC Handicrafts, State Compendium, 2025</text>
+<circle class="ct-dot" cx="52.5" cy="159" r="5"/>
+<text class="lab strong" x="0" y="192">around 30,000 to 35,000 artisans</text>
+<text class="lab" x="0" y="209">NABARD’s roadmap for Tripura’s handicrafts</text>
+<line class="ct-span" x1="69.6" y1="220" x2="79.2" y2="220"/>
+<rect class="ct-differ" x="31.2" y="237" width="48" height="10"/>
+<text class="lab" x="87.2" y="246">the three readings differ</text>
+<text class="lab k" x="0" y="273">BAMBOO ARTISANS</text>
+<text class="lab strong" x="0" y="295">about 1.49 lakh artisans</text>
+<text class="lab" x="0" y="312">Mongabay India, 2024</text>
+<circle class="ct-dot" cx="298.1" cy="323" r="5"/>
+<text class="lab k" x="0" y="358">A SCHEME’S REACH</text>
+<text class="lab strong" x="0" y="380">10,138 artisans, expected</text>
+<text class="lab" x="0" y="397">DC Handicrafts’ CHCDS, 2020-21 to 2024-25</text>
+<circle class="ct-open" cx="31.5" cy="408" r="5"/>
+<text class="lab k" x="0" y="443">ROOT CARVERS</text>
+<text class="lab strong" x="0" y="465">no source cited here counts them</text>
+<rect class="ct-none" x="12" y="475" width="288" height="12"/>
+</svg>
+<ul class="fig-legend ct-leg">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="ct-dot" cx="11" cy="6" r="5"/></svg>a count</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><line class="ct-span" x1="6" y1="6" x2="16" y2="6"/></svg>a range, in one source</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="ct-open" cx="11" cy="6" r="4.5"/></svg>artisans a scheme expects to reach</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="ct-differ" x="1" y="1" width="20" height="10"/></svg>sources differ: the span</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="ct-none" x="1" y="1" width="20" height="10"/></svg>no count in the sources cited</li>
+</ul>
+</div>
+<div>
+<p class="pp-k">Tripura’s handicraft artisans</p>
+<p class="pp-note"><span class="s" data-src="206907c1 2e79a603 e766d499">Three records count Tripura’s handicraft artisans differently: the Tripura Bamboo Craft GI application says presently about 10,000 skilled artisans, DC Handicrafts’ State Compendium 2025 counts 21,105, and NABARD’s roadmap estimates around 30,000 to 35,000.</span></p>
+<details class="differs" open><summary>Sources differ: three counts</summary><div class="differs-body">
+<blockquote><p>Today the magnificent skill of artisans has been directed to produce of a wide range of more than 200 exquisite products. Presently, about 10,000 skilled artisans are engaged in production of various handicrafts in the state.</p></blockquote><p class="pp-by">Tripura Bamboo Craft GI application 1197, Annexure-04, p. 1, paragraph 2</p>
+<blockquote><p>No. of Artisans: 21105 Exports for FY 2025: 0.2 Cr</p></blockquote><p class="pp-by">DC Handicrafts, State Compendium Handicrafts 2025, p. 123, Tripura, Handicraft Snapshot</p>
+<blockquote><p>The sector is estimated to employ around 30,000 to 35,000 artisans</p></blockquote><p class="pp-by">NABARD, Roadmap to Rejuvenate the Handicraft Industry in Tripura, p. 15, Present status of Handicraft Sector in Tripura</p>
+</div></details>
+<p class="pp-k">Artisans making bamboo products</p>
+<ul class="pp-list">
+<li><span class="pp-who">Mongabay India, 2024</span><span class="s" data-src="447bf495">Mongabay India reports that approximately 1.49 lakh artisans in Tripura are actively involved in making products of bamboo, which tribal and rural communities there use extensively.</span></li>
+</ul>
+<p class="pp-k">One scheme’s expected reach</p>
+<p class="pp-note">The cluster scheme’s expected 10,138 artisans, wood and root carving among its crafts, stand with its years and its cost in Tripura’s dated record, <a class="kv-figref inline" href="#fig-hist-record" data-fig-ref></a>.</p>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">The counts are of different things: skilled artisans across the state’s handicrafts, all handicraft artisans, the sector’s workforce, artisans making anything of bamboo, and a scheme’s hoped-for reach. None counts those who carve bamboo roots.</p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 counts</summary><div class="fig-scroll" role="region" aria-label="The counts, as a table" tabindex="0"><table><caption>Counts of Tripura’s artisans, by what each counts</caption><thead><tr><th scope="col">Counts</th><th scope="col">Number</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>Skilled artisans producing various handicrafts in the state</td><td>about 10,000</td><td>Tripura Bamboo Craft GI application, 2024</td></tr>
+<tr><td>Handicraft artisans in Tripura</td><td>21,105</td><td>DC Handicrafts, State Compendium, 2025</td></tr>
+<tr><td>Artisans the handicraft sector is estimated to employ</td><td>around 30,000 to 35,000</td><td>NABARD’s roadmap for Tripura’s handicrafts</td></tr>
+<tr><td>Artisans making products of bamboo</td><td>approximately 1.49 lakh</td><td>Mongabay India, 2024</td></tr>
+<tr><td>Artisans a cluster scheme expects to reach, wood and root carving among its crafts</td><td>10,138</td><td>DC Handicrafts’ CHCDS, 2020-21 to 2024-25</td></tr>
+<tr><td>Bamboo root carvers</td><td>no count in the sources cited</td><td></td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
