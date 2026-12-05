@@ -15,6 +15,7 @@ from app.sources.records import AUTHORS_MAX, https_or_none, partial_date_of
 from .metadata_text import metadata_text, metadata_title
 from .pdf import pdf_text
 from .table_cells import flow_list_rows
+from .table_rows import table_rows, with_table_rows
 
 __all__ = [
     "HTML_TYPES",
@@ -74,6 +75,7 @@ def _html(url: str, body: bytes, *, max_chars: int) -> Extracted:
         if tree is None:
             raise ValueError("no document")
         _drop_hidden(tree)
+        rows = table_rows(tree)
         flow_list_rows(tree)
         document = trafilatura.bare_extraction(
             tree,
@@ -90,7 +92,8 @@ def _html(url: str, body: bytes, *, max_chars: int) -> Extracted:
     if document is None or not (document.text or "").strip():
         raise FetchRefused(url, "PARSE_FAILED", "no main text found")
     metadata = _html_metadata(document, tree.get("lang"))
-    return _capped(document.text, metadata, truncated=False, max_chars=max_chars)
+    text = with_table_rows(clean_untrusted_text(document.text), rows)
+    return _capped(text, metadata, truncated=False, max_chars=max_chars)
 
 
 def _drop_hidden(tree: lxml_html.HtmlElement) -> None:

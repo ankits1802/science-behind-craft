@@ -26,6 +26,7 @@ Date: 2026-11-19. Status: accepted (owner direction, 2026-11-19).
 | A code not yet exchanged ends with its approver's sessions, as a connection does | [decision 0185](0185-a-code-bound-to-its-approver-robots-rules-without-backtracking-and-a-cap-on-inflated-bodies.md) |
 | A registered component of one's own withdrawn or replaced, and a trusted account's whole page held for one confirmation (items 8 and 12) | [decision 0193](0193-components-withdrawn-replaced-or-borrowed-and-pages-held-for-one-confirmation.md) |
 | The SOURCE gate grades a source cited by its DOI by its registry's record first (item 15) | [decision 0265](0265-a-source-cited-by-its-doi-takes-its-registry-s-grade-wherever-it-is-graded-and-a-held-one-is-graded-again-from-the-same-record.md) |
+| The nightly re-check reads the gate's text, folds an escaped pipe and fails no source whole on one reading (items 5 and 11) | [decision 0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

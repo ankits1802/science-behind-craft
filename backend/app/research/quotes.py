@@ -21,10 +21,12 @@ __all__ = [
     "figures_in",
     "fold_digits",
     "formulas_in",
+    "match_key",
     "normalise_quote_lines",
     "normalise_quote_text",
     "numbers_in",
     "occurs_in_key",
+    "quote_found",
     "quote_key",
     "quote_occurs",
     "quote_overlap",
@@ -39,6 +41,8 @@ QUOTE_OVERLAP_MIN = 0.5
 STEM_CHARS = 4
 
 SOFT_HYPHEN = chr(0x00AD)
+PIPE = "|"
+ESCAPED_PIPE = "\\" + PIPE
 DASH_CODEPOINTS = (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2212)
 SINGLE_QUOTE_CODEPOINTS = (0x2018, 0x2019, 0x201A, 0x201B)
 DOUBLE_QUOTE_CODEPOINTS = (0x201C, 0x201D, 0x201E, 0x201F)
@@ -126,7 +130,15 @@ def normalise_quote_text(text: str) -> str:
 
 
 def quote_key(text: str) -> str:
-    return WORD_HYPHEN.sub("", normalise_quote_text(text))
+    return WORD_HYPHEN.sub("", normalise_quote_text(text).replace(ESCAPED_PIPE, PIPE))
+
+
+def match_key(text: str) -> str:
+    return quote_key(text.casefold())
+
+
+def quote_found(quote: str, key: str) -> bool:
+    return occurs_in_key(quote.casefold(), key)
 
 
 def quote_occurs(quote: str, text: str) -> bool:
@@ -134,19 +146,17 @@ def quote_occurs(quote: str, text: str) -> bool:
 
 
 def occurs_in_key(quote: str, key: str) -> bool:
-    pattern = _needle_pattern(quote)
-    return pattern is not None and pattern.search(key) is not None
+    needle = quote_key(quote)
+    start = key.find(needle) if needle else -1
+    return start >= 0 and _bounded(needle).search(key, start) is not None
 
 
 def spans_in_key(quote: str, key: str) -> list[tuple[int, int]]:
-    pattern = _needle_pattern(quote)
-    return [] if pattern is None else [found.span() for found in pattern.finditer(key)]
-
-
-def _needle_pattern(quote: str) -> re.Pattern[str] | None:
     needle = quote_key(quote)
-    if not needle:
-        return None
+    return [found.span() for found in _bounded(needle).finditer(key)] if needle else []
+
+
+def _bounded(needle: str) -> re.Pattern[str]:
     opening = OPEN_BOUNDARY if needle[0].isalnum() else ""
     closing = CLOSE_BOUNDARY if needle[-1].isalnum() else ""
     return re.compile(opening + re.escape(needle) + closing)

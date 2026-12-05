@@ -6,9 +6,13 @@ from app.providers.base import ProviderError
 from app.research.fetcher import FetchRefused
 from app.research.quotes import (
     figures_in,
+    match_key,
     normalise_quote_text,
+    quote_found,
+    quote_key,
     quote_occurs,
     quote_overlap,
+    spans_in_key,
     trivial_quote,
     unsupported_figures,
 )
@@ -41,6 +45,23 @@ def test_a_quote_starts_and_ends_on_whole_words_and_whole_numbers() -> None:
     assert quote_occurs("over 1.5 hours", hot)
     assert quote_occurs("1500 °C over", hot)
     assert quote_occurs("with 11 workers.", hot)
+
+
+def test_a_quote_is_found_where_it_stands_whole_after_a_place_where_it_stands_inside_a_number() -> None:
+    page = "About 150 families print here, and 50 families dye."
+    assert quote_occurs("50 families dye", page)
+    assert quote_occurs("50 families", page)
+    assert quote_found("50 FAMILIES", match_key(page))
+    assert spans_in_key("50 families", quote_key(page)) == [(35, 46)]
+
+
+def test_a_pipe_the_extraction_escaped_inside_a_cell_reads_as_a_pipe() -> None:
+    row = "| Place | India \\| Rajasthan \\| Bagru |"
+    assert quote_occurs("India | Rajasthan | Bagru", row)
+    assert quote_found("place | india | rajasthan | bagru", match_key(row))
+    assert quote_occurs("India \\| Rajasthan", "| Place | India | Rajasthan | Bagru |")
+    assert quote_key(row) == "| Place | India | Rajasthan | Bagru |"
+    assert not quote_occurs("India / Rajasthan", row)
 
 
 def test_a_quote_shorter_than_twenty_characters_after_folding_is_trivial() -> None:

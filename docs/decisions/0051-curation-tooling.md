@@ -10,6 +10,7 @@ Date: 2026-11-17. Status: accepted.
 |---|---|
 | The contracts it names | [curation.md](../contracts/curation.md) |
 | The tool reads cells as the fetcher does and leaves a row holding a list to it | [decision 0263](0263-a-lone-surrogate-reads-as-the-replacement-character-and-a-table-row-holding-a-list-is-read-line-by-line.md) |
+| The table rows move into the fetcher's extraction, and the case-folded matcher into `research/quotes`, which reads an escaped pipe as a pipe (item 3) | [decision 0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

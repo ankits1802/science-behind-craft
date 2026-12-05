@@ -530,7 +530,12 @@ How the sandbox applies the rules:
   list (`ul`, `ol`, `dl`) in a cell, and no table inside it, which trafilatura's precision mode
   would drop, is first written out of its table as lines, each cell's items, paragraphs and other
   blocks one to a line, the rows around it staying tables (`fetcher/table_cells.flow_list_rows`,
-  decision 0263); metadata from the page
+  decision 0263); every data table of the page (no table inside it, at least two rows with two or
+  more filled cells, no cell over 1,000 characters), read before that step with hidden elements
+  dropped, adds each row the main text does not already hold after the text as one line,
+  `| cell | cell |`, a row with a list in a cell left to the step above (`fetcher/table_rows`,
+  decision 0273), so trafilatura's dropped tables (a GI registry page's application or document
+  table) are read, and the live gate, the nightly upkeep and curation read one text; metadata from the page
   head, its licence link and `<html lang>`. A title, from the head or a PDF's `/Title`, is made once
   (`fetcher/metadata_text.metadata_title`): unescaped once, its tags and footnote marks dropped
   and an Internet Archive full-text page's `Full text of "<title>"` read as the title it quotes
