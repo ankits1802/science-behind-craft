@@ -5,7 +5,7 @@ BP.figure('fig-grain-turn', function (fig, kit) {
   if (!ctl || !range) return;
   var bar = fig.querySelector('.gt-keys');
   var buttons = bar ? Array.prototype.slice.call(bar.querySelectorAll('button')) : [];
-  var patterns = ['#fig-grain-turn-bp', '#fig-grain-turn-bpf', '#fig-grain-turn-ip'].map(function (sel) { return fig.querySelector(sel); });
+  var patterns = ['#fig-grain-turn-bp', '#fig-grain-turn-bpf', '#fig-grain-turn-bl', '#fig-grain-turn-ip'].map(function (sel) { return fig.querySelector(sel); });
   var name = fig.querySelector('[data-gt="name"]');
   var needle = fig.querySelector('[data-gt="needle"]');
   var ring = Array.prototype.slice.call(fig.querySelectorAll('[data-gt="ring-b"] circle'));
@@ -14,7 +14,7 @@ BP.figure('fig-grain-turn', function (fig, kit) {
   var read = fig.querySelector('[data-gt="read"]');
   var lensRead = fig.querySelector('[data-gt="lens-read"]');
   var col = fig.querySelector('[data-gt="col"]');
-  var counts = { half: fig.querySelector('[data-n="half"]'), fifth: fig.querySelector('[data-n="fifth"]'), ring: fig.querySelector('[data-n="ring"]') };
+  var counts = { half: fig.querySelector('[data-n="half"]'), fifth: fig.querySelector('[data-n="fifth"]') };
   var bounds = [0.125, 0.15, 0.2, 0.25, 0.33, 0.4, 0.5, 0.7, 0.85];
   var hub = { x: 44, y: 156, r: 112 };
   var lower = { dx: 338, dy: 300, s: 2.36, rows: 204 };
@@ -22,7 +22,7 @@ BP.figure('fig-grain-turn', function (fig, kit) {
   var marks = [{ a: 0, label: 'Grain along the handle', col: 'along' }, { a: 5.71, label: 'Grain sloping 1 in 10', col: '1 in 10' }, { a: 11.31, label: 'Grain sloping 1 in 5', col: '1 in 5' }, { a: 90, label: 'Grain across the handle', col: 'across' }];
 
   var bridges = Array.prototype.slice.call(fig.querySelectorAll('.gt-turn .br')).map(function (path) {
-    var n = (path.getAttribute('d').match(/-?[\d.]+/g) || []).map(parseFloat);
+    var n = (path.getAttribute('data-w') || '').split(' ').map(parseFloat);
     return { path: path, ax: parseFloat(path.getAttribute('data-ax')), x1: n[0], y1: n[1], x2: n[2], y2: n[3], w: Math.sqrt(Math.pow(n[2] - n[0], 2) + Math.pow(n[3] - n[1], 2)) / lower.s };
   });
 
@@ -97,7 +97,6 @@ BP.figure('fig-grain-turn', function (fig, kit) {
     if (col) col.textContent = 'Below, ' + mark.col;
     if (counts.half) counts.half.textContent = String(half);
     if (counts.fifth) counts.fifth.textContent = String(fifth);
-    if (counts.ring) counts.ring.textContent = pct(worst.s) + '%';
     if (read) read.textContent = mark.label + ': a bridge that runs along the handle keeps ' + pct(along) + '% of its strength along the grain.';
     if (lensRead) lensRead.textContent = 'This bridge keeps about ' + pct(worst.s) + '% of the strength along the grain, its fibres at ' + Math.round(folded(worst.b.ax, grain)) + '° to its length: drawn broken.';
     if (needle) {
