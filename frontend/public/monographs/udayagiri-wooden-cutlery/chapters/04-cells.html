@@ -29,19 +29,27 @@
 #cells .plate .cap { font-size: var(--text-label); line-height: 1.4; }
 #cells .plate .ph img { width: 100%; height: 100%; object-fit: cover; }
 #cells .cl-open { margin-block-start: var(--space-5); }
-#fig-cl-pores .rows .plate { margin-block: var(--space-3); max-width: 320px; }
-#fig-cl-pores .rows .plate .ph { aspect-ratio: 3 / 2; }
-#fig-cl-lens .lens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+#fig-cl-pores .four { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); margin-block-end: var(--space-5); }
+#fig-cl-pores .four > * { min-width: 0; }
+#fig-cl-pores .four .ph { aspect-ratio: 1 / 1; }
+#fig-cl-lens .lens { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
 #fig-cl-lens .lens > * { min-width: 0; }
+#fig-cl-lens .g4, #fig-cl-lens .cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); align-items: start; }
+#fig-cl-lens .g4 > *, #fig-cl-lens .cmp > * { min-width: 0; }
+#fig-cl-lens .cmp { padding-block-start: var(--space-4); border-block-start: 1px dashed var(--rule-strong); }
 #fig-cl-lens .ph { aspect-ratio: 3 / 2; }
-#fig-cl-lens .panel-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-block-end: var(--space-3); padding-block-start: var(--space-3); border-block-start: 2px solid var(--ink-2); }
-#fig-cl-lens .credit { margin-block: var(--space-3) var(--space-4); font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
-#fig-cl-lens .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
+#fig-cl-lens .panel-h, #fig-cl-pores .panel-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-block-end: var(--space-3); padding-block-start: var(--space-3); border-block-start: 2px solid var(--ink-2); }
+#fig-cl-lens .credit, #fig-cl-pores .credit { margin-block: var(--space-3) var(--space-4); font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-cl-lens .rows, #fig-cl-pores .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 var(--space-6); }
+#fig-cl-lens .rows p + h4 { margin-block-start: var(--space-3); }
 @media (min-width: 768px) {
-  #fig-cl-lens .lens { grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1fr); }
-  #fig-cl-lens .cmp { padding-inline-start: var(--space-4); border-inline-start: 1px dashed var(--rule-strong); }
-  #fig-cl-lens .rows { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
+  #fig-cl-pores .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #fig-cl-lens .lens { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: var(--space-3); }
+  #fig-cl-lens .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #fig-cl-lens .cmp { padding-block-start: 0; border-block-start: 0; padding-inline-start: var(--space-3); border-inline-start: 1px dashed var(--rule-strong); }
+  #fig-cl-lens .rows { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 }
+@media (min-width: 1024px) { #fig-cl-pores .rows { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #cells .cl-open .ph { aspect-ratio: 1 / 1; max-width: 320px; }
 @media (min-width: 640px) { #cells .cl-open { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: var(--space-4); align-items: end; } }
 @media (min-width: 1024px) {
@@ -80,13 +88,6 @@
   #fig-cl-block .faces { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
   #fig-cl-block .faces .ts { grid-row: span 2; }
 }
-#fig-cl-pores .split .ph { aspect-ratio: 3 / 2; }
-#fig-cl-pores .mg { position: absolute; transform: translate(-50%, -50%); padding: 3px 5px; font: 500 var(--text-caption)/1 var(--font-ui); color: var(--dye-uday-cut); background: var(--dye-uday-sapwood); border: 1px solid var(--dye-uday-cut); border-radius: 2px; white-space: nowrap; pointer-events: none; }
-#fig-cl-pores .m1 { inset-inline-start: 23%; inset-block-start: 12%; }
-#fig-cl-pores .m2 { inset-inline-start: 73%; inset-block-start: 12%; }
-#fig-cl-pores .m3 { inset-inline-end: 51.5%; inset-block-start: 90%; transform: translateY(-50%); }
-#fig-cl-pores .m4 { inset-inline-end: 1.5%; inset-block-start: 90%; transform: translateY(-50%); }
-@media (min-width: 1024px) { #fig-cl-pores .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 #fig-cl-sink .water { fill: var(--map-water); }
 #fig-cl-sink .tank { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
 #fig-cl-sink .surf { fill: none; stroke: var(--map-water-label); stroke-width: 1.6; }
@@ -171,25 +172,76 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-cl-pores" aria-labelledby="fig-cl-pores-t">
+<figure class="kv-fig wide" id="fig-cl-pores" data-facts="6faf29f2 14293010 8b9db881" aria-labelledby="fig-cl-pores-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-cl-pores-t">Carissa under the microscope, Wrightia under the lens</h3>
+<h3 class="chart-title" id="fig-cl-pores-t">Four candidate woods under the microscope, side by side</h3>
 <p class="chart-dek"><span class="s" data-src="6faf29f2">In Gamble’s description of Carissa spinarum wood, the annual rings are marked by an interrupted line of small pores, the other pores are small and very small and rather scanty, and the medullary rays are very fine and very numerous.</span></p>
 </figcaption>
 <div class="fig-body">
-<div class="split">
-<figure class="plate" id="fig-cl-pores-csp">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-fibre-pits-micrograph-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-fibre-pits-micrograph-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-fibre-pits-micrograph-960.jpg 960w" sizes="(min-width: 1200px) 400px, (min-width: 1024px) 40vw, 100vw" width="960" height="640" alt="Two stained views of wood under the microscope, side by side: long violet and pink fibres running up and down, dotted with tiny pits; on the right a narrow column of rounded cells between them." loading="lazy" decoding="async"><span class="mg m1" aria-hidden="true">radial walls</span><span class="mg m2" aria-hidden="true">tangential walls</span><span class="mg m3" aria-hidden="true">20 µm</span><span class="mg m4" aria-hidden="true">20 µm</span></div>
-<figcaption><p class="cap">The wood of Carissa spinarum, magnified: its fibres, their walls dotted with small pits, seen in radial walls (left) and tangential walls (right), where a narrow ray of rounded cells runs between them. Bars of 20 µm. The labels are the page’s own; the photograph’s are painted out.</p><p class="credit" data-credit="carissa-spinarum-fibre-pits-micrograph"></p></figcaption>
+<p class="fig-note">Sections of reference specimens from InsideWood, one face to a row, the faces named as on the block in <a class="kv-figref inline" href="#fig-cl-block" data-fig-ref></a>. Wrightia, Eugenia jambolana and neem were photographed at one lens, ×10; Carissa at ×5.</p>
+<p class="panel-h">Cross-sections</p>
+<div class="four">
+<figure class="plate" id="fig-cl-pores-csp-x">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-cross-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-cross-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-cross-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Carissa spinarum wood cut across, magnified, in grey: many small round pale openings scattered evenly through a dense mass of tiny cells." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Carissa spinarum, cross-section, lens ×5</p></figcaption>
 </figure>
-<div class="rows">
-<div><h4><i>Carissa carandas</i></h4><p><span class="s" data-src="14293010">Gamble describes the wood of Carissa carandas as white, with an irregular, streaked greyish- or orange-yellow heartwood, hard, smooth and close-grained, with small, irregularly distributed pores.</span></p></div>
-<div><h4><i>Wrightia tinctoria</i></h4><p><span class="s" data-src="8b9db881">In Gamble’s description, Wrightia tinctoria wood has scanty, very small pores in short radial lines and extremely fine, numerous medullary rays.</span></p><figure class="plate" id="fig-cl-pores-wti">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 50vw, 100vw" width="960" height="640" alt="The end grain of a pale wood, magnified: tiny dark pores scattered evenly, many in short rows running up the picture, with fine lines of rays between them." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The end grain of Wrightia tinctoria at ten times, Pearson and Brown’s plate 235: the dark specks are its pores, many in short radial rows.</p><p class="credit" data-credit="wrightia-tinctoria-end-grain-1932"></p></figcaption>
-</figure><p><span class="s" data-src="78cf7d6a">Pearson and Brown write that the two commercial Indian species of Wrightia cannot be identified with certainty at low magnifications of 10 times.</span></p></div>
+<figure class="plate" id="fig-cl-pores-wti-x">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-cross-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-cross-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-cross-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Wrightia tinctoria wood cut across, magnified, in grey: pale round openings, single or in short rows running up the picture, among small thick-walled cells." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria, cross-section, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-eja-x">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-cross-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-cross-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-cross-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Eugenia jambolana wood cut across, magnified, in grey: large pale round and oval openings, some in pairs, in a mass of small cells with dark lines running up the picture." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Eugenia jambolana, cross-section, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-aza-x">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/neem-cross-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/neem-cross-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/neem-cross-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Neem wood cut across, magnified, in grey: a few very large round openings, some holding dark lumps, among small cells crossed by lines running up the picture." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Neem, cross-section, lens ×10</p></figcaption>
+</figure>
 </div>
+<p class="panel-h">Tangential faces</p>
+<div class="four">
+<figure class="plate" id="fig-cl-pores-csp-t">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-tangential-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-tangential-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-tangential-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Carissa spinarum wood cut along the grain, magnified, in grey: long fibres running up and down, with many narrow columns of small rounded cells between them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Carissa spinarum, tangential face, lens ×5</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-wti-t">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-tangential-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-tangential-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-tangential-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Wrightia tinctoria wood cut along the grain, magnified, in grey: long cells running up and down, with narrow spindles of small cells between them and a pale channel at the left." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria, tangential face, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-eja-t">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-tangential-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-tangential-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-tangential-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Eugenia jambolana wood cut along the grain, magnified, in grey: long fibres beside narrow columns of small dark-edged cells, and two wide pale channels." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Eugenia jambolana, tangential face, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-aza-t">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/neem-tangential-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/neem-tangential-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/neem-tangential-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Neem wood cut along the grain, magnified, in grey: fibres in wavy bundles running up and down, spindles of small cells between them, and a wide pale channel holding dark lumps." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Neem, tangential face, lens ×10</p></figcaption>
+</figure>
+</div>
+<p class="panel-h">Radial faces</p>
+<div class="four">
+<figure class="plate" id="fig-cl-pores-csp-r">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-radial-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-radial-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-radial-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Carissa spinarum wood split along a radius, magnified, in grey: long fibres running up and down, crossed by thin bands of small cells running side to side, and two pale channels." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Carissa spinarum, radial face, lens ×5</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-wti-r">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-radial-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-radial-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-radial-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Wrightia tinctoria wood split along a radius, magnified, in grey: long cells running up and down, crossed by broad bands of brick-like cells running side to side, with a pale channel in the middle." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria, radial face, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-eja-r">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-radial-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-radial-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/eugenia-jambolana-radial-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Eugenia jambolana wood split along a radius, magnified, in grey: a band of large square cells, many with dark contents, crossing long cells, beside wide pale channels." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Eugenia jambolana, radial face, lens ×10</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-pores-aza-r">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/neem-radial-section-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/neem-radial-section-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/neem-radial-section-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 260px, (min-width: 768px) 25vw, 50vw" width="960" height="960" alt="Neem wood split along a radius, magnified, in grey: long fibres crossed by bands of brick-like cells, a few with dark dots, and a pale channel running up the middle." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Neem, radial face, lens ×10</p></figcaption>
+</figure>
+</div>
+<p class="credit">Micrographs: <a href="https://insidewood.lib.ncsu.edu/" rel="noopener" target="_blank">InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/</a>, used with permission; slides photographed by Stéphanie Bodin, Senckenberg (Carissa), and Jugo Ilic, CSIRO (the rest); cropped square and made grey</p>
+<div class="rows">
+<div><h4><i>Carissa carandas</i></h4><p><span class="s" data-src="14293010">Gamble describes the wood of Carissa carandas as white, with an irregular, streaked greyish- or orange-yellow heartwood, hard, smooth and close-grained, with small, irregularly distributed pores.</span></p><p class="none">InsideWood holds no section of it.</p></div>
+<div><h4><i>Wrightia tinctoria</i></h4><p><span class="s" data-src="8b9db881">In Gamble’s description, Wrightia tinctoria wood has scanty, very small pores in short radial lines and extremely fine, numerous medullary rays.</span></p></div>
+<div><h4><i>Eugenia jambolana</i> and neem</h4><p class="none">No source this page holds describes the pores and rays of either wood, so their sections are shown without a reading. Neem at a hand lens is in <a class="kv-figref inline" href="#fig-cl-lens" data-fig-ref></a>.</p></div>
 </div>
 </div>
 <div class="fig-foot">
@@ -200,37 +252,49 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-cl-lens" data-facts="5b569b8e 50a02c82 2cc9eaee" aria-labelledby="fig-cl-lens-t">
+<figure class="kv-fig wide" id="fig-cl-lens" data-facts="5b569b8e 50a02c82 2cc9eaee 78cf7d6a" aria-labelledby="fig-cl-lens-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-cl-lens-t">At a hand lens’s ten times, three Gardenias look alike</h3>
 <p class="chart-dek"><span class="s" data-src="5b569b8e">Pearson and Brown write that the Indian Gardenia woods cannot be identified with a hand lens.</span></p>
 </figcaption>
 <div class="fig-body">
-<p class="fig-note">Each picture is the end grain of a specimen, cut across and photographed at ten times for Pearson and Brown’s plates, at one scale. The dark specks are pores, the pale lines running up each picture are rays, and a band across is a growth ring.</p>
-<p class="panel-h">Three Gardenias, and neem beside them</p>
+<p class="fig-note">Each picture is the end grain of a specimen, cut across. Five were photographed at ten times for Pearson and Brown’s plates, at one scale; Gardenia turgida’s was photographed for InsideWood at a lens of ×1.5. The dark specks are pores, the pale lines running up each picture are rays, and a band across is a growth ring.</p>
+<p class="panel-h">Four Gardenias, and neem and Wrightia beside them</p>
 <div class="lens">
+<div class="g4">
 <figure class="plate" id="fig-cl-lens-glu">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 230px, (min-width: 768px) 25vw, 50vw" width="960" height="640" alt="The end grain of Gardenia lucida, magnified: very fine, even dark specks crowded across it, crossed by faint wavy bands." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-lucida-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of Gardenia lucida, magnified: very fine, even dark specks crowded across it, crossed by faint wavy bands." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Gardenia lucida</p></figcaption>
 </figure>
 <figure class="plate" id="fig-cl-lens-ggu">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 230px, (min-width: 768px) 25vw, 50vw" width="960" height="640" alt="The end grain of Gardenia gummifera, magnified: very fine, even dark specks crowded across it, with no clear bands." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of Gardenia gummifera, magnified: very fine, even dark specks crowded across it, with no clear bands." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Gardenia gummifera</p></figcaption>
 </figure>
 <figure class="plate" id="fig-cl-lens-gla">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 230px, (min-width: 768px) 25vw, 50vw" width="960" height="640" alt="The end grain of Gardenia latifolia, magnified: very fine, even dark specks, with a pale curved band low across it." loading="lazy" decoding="async"></div>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-latifolia-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of Gardenia latifolia, magnified: very fine, even dark specks, with a pale curved band low across it." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Gardenia latifolia</p></figcaption>
 </figure>
-<figure class="plate cmp" id="fig-cl-lens-aza">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 230px, (min-width: 768px) 25vw, 50vw" width="960" height="640" alt="The end grain of neem, magnified: larger, rounder dark pores scattered across it, and dark wavy lines running across in bands." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Neem, for comparison</p></figcaption>
+<figure class="plate" id="fig-cl-lens-gtu">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-turgida-end-grain-insidewood-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-turgida-end-grain-insidewood-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-turgida-end-grain-insidewood-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of Gardenia turgida, magnified, in grey: fine dark specks scattered evenly across a pale surface, fine lines running up it, and a dark crack at the right." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Gardenia turgida, cross-section, lens ×1.5</p></figcaption>
 </figure>
 </div>
-<p class="credit">Plates: <a href="https://archive.org/details/dli.csl.8721" rel="noopener" target="_blank">Pearson and Brown, Commercial Timbers of India, vol. II</a> and <a href="https://archive.org/details/dli.csl.8690" rel="noopener" target="_blank">vol. I</a>, Calcutta, 1932, <a href="https://creativecommons.org/publicdomain/mark/1.0" rel="noopener" target="_blank">public domain</a>, via the Internet Archive, cropped to the photograph and made grey</p>
+<div class="cmp">
+<figure class="plate" id="fig-cl-lens-aza">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/neem-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of neem, magnified: larger, rounder dark pores scattered across it, and dark wavy lines running across in bands." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Neem</p></figcaption>
+</figure>
+<figure class="plate" id="fig-cl-lens-wti">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-end-grain-1932-960.jpg 960w" sizes="(min-width: 1200px) 180px, (min-width: 768px) 17vw, 50vw" width="960" height="640" alt="The end grain of a pale wood, magnified: tiny dark pores scattered evenly, many in short rows running up the picture, with fine lines of rays between them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria</p></figcaption>
+</figure>
+</div>
+</div>
+<p class="credit">Plates: <a href="https://archive.org/details/dli.csl.8721" rel="noopener" target="_blank">Pearson and Brown, Commercial Timbers of India, vol. II</a> and <a href="https://archive.org/details/dli.csl.8690" rel="noopener" target="_blank">vol. I</a>, Calcutta, 1932, <a href="https://creativecommons.org/publicdomain/mark/1.0" rel="noopener" target="_blank">public domain</a>, via the Internet Archive, cropped to the photograph and made grey. Gardenia turgida: <a href="https://insidewood.lib.ncsu.edu/" rel="noopener" target="_blank">InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/</a>, used with permission, photographed by Raimund Aichbauer, International Wood Collectors Society; cropped and made grey</p>
 <div class="rows">
 <div><h4>The Gardenias</h4><p><span class="s" data-src="50a02c82">Trotter calls the gardenias exceptionally fine turnery woods that can be brought to a beautifully smooth natural finish, well known as carving woods and probably the best turnery woods in India.</span></p></div>
-<div><h4>Neem</h4><p><span class="s" data-src="2cc9eaee">Pearson and Brown write that Azadirachta indica timber has been confused with that of Melia azedarach, which can be readily distinguished as one of the few ring-porous woods of India.</span></p></div>
+<div><h4>Neem</h4><p><span class="s" data-src="2cc9eaee">Pearson and Brown write that Azadirachta indica timber has been confused with that of Melia azedarach, which can be readily distinguished as one of the few ring-porous woods of India.</span></p><h4><i>Wrightia</i></h4><p><span class="s" data-src="78cf7d6a">Pearson and Brown write that the two commercial Indian species of Wrightia cannot be identified with certainty at low magnifications of 10 times.</span></p></div>
 </div>
 </div>
 <div class="fig-foot">
