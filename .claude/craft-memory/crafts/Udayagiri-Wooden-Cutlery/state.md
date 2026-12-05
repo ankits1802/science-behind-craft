@@ -71,3 +71,11 @@ It gives 543 cited sentences, 117 sources and 70 numbered figures.
 - **Site bug found during the rounds:** the nightly quote re-check failed supplied sources' quotes. 70 were repaired on the box, and the code fix is PR #302.
 
 - **2026-12-05, about 08:00 UTC:** PR #303 is open. Its first CI run failed only the lockfile audit (two advisories published overnight, cross-spawn and minimatch). The fix merged to main in #302, and this commit reruns the checks on a new head, with the page unchanged.
+- **2026-12-05, follow-up folded into PR #303.** The owner asked why the follow-up should wait, so #303 was made a draft and the follow-up merged into it:
+  - round 3's D1 to D6 fixed;
+  - 32 new facts, with Lushington's 1915 Nellore names and Pearson and Brown 1932;
+  - Kew's catalogued Udayagiri spoons;
+  - the 1932 end-grain plates;
+  - 13 InsideWood micrographs, used with the owner's permission.
+
+  The owner accepts the page's weight after scrolling, about 3.3 MB ("we do not need to shrink, this is good enough"). The gate measures first load, about 1.2 MB. Review round 4 follows.
