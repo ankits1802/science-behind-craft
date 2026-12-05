@@ -237,3 +237,34 @@ async def test_a_supplied_source_does_not_hide_a_night_when_the_fetcher_is_away(
     report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
     assert report.fetcher_unavailable is True
     assert (recorded.fetches, recorded.verdicts, recorded.commits) == ([], {}, 0)
+
+
+SHELL_PAGE = "Just a moment while we check your browser."
+NOT_JUDGED = "no quote found; not judged on one reading"
+
+
+async def test_a_page_that_holds_none_of_a_source_s_quotes_judges_none_of_them() -> None:
+    quotes = (CitedQuote(KEPT, "binds the madder red"), CitedQuote(LOST, "fixes the indigo blue"))
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, SHELL_PAGE)})
+    check = await check_source(fetcher, DueSource(uuid.UUID(int=19), PAGE_URL, quotes))
+    assert (check.outcome, check.problem, check.verdicts) == ("FETCHED", NOT_JUDGED, {})
+    assert (check.undecided, check.title) == (2, None)
+
+
+async def test_a_lone_quote_missing_from_its_page_still_fails() -> None:
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, SHELL_PAGE)})
+    check = await check_source(fetcher, DueSource(uuid.UUID(int=20), PAGE_URL, (CitedQuote(LOST, "indigo"),)))
+    assert (check.outcome, check.problem, check.verdicts) == ("FETCHED", None, {LOST: "FAIL"})
+
+
+async def test_a_night_writes_no_verdict_for_a_page_that_holds_none_of_its_source_s_quotes(
+    recorded: Recorded, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    quotes = (CitedQuote(KEPT, "212 households"), CitedQuote(LOST, "fixes the indigo blue"))
+    nightly(monkeypatch, [DueSource(uuid.UUID(int=21), PAGE_URL, quotes)])
+    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE)})
+    report = await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
+    assert recorded.fetches == [(uuid.UUID(int=21), "FETCHED", NOT_JUDGED)]
+    assert recorded.verdicts == {}
+    counts = report.as_dict()
+    assert [counts[name] for name in ("fetched", "quotesFailed", "quotesUndecided")] == [1, 0, 2]

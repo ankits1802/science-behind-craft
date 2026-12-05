@@ -1,6 +1,7 @@
 import uuid
-from collections.abc import AsyncIterator
+from collections.abc import AsyncIterator, Sequence
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import httpx
 import pytest
@@ -19,7 +20,10 @@ from app.models import (
     User,
 )
 from app.research.craft_page import CRAFT_PAGE_SCHEMA_VERSION
+from app.research.retrieval import SHOWN_CLAIM_STATUSES
+from app.services import failed_quotes
 from app.services.craft_page_stamp import page_stamp
+from app.services.failed_quotes import recheck_failed_quotes
 from app.services.source_titles import RETITLED
 from app.services.static_pages import static_pages
 from app.services.upkeep_archive import archive_sources, sources_at_risk
@@ -129,6 +133,40 @@ async def test_a_recheck_records_each_quote_and_the_source_s_fetch(session: Asyn
         "not_found 404",
     )
     assert kept[source_id(3)].checkedAt == LATELY
+
+
+async def quote_checks(session: AsyncSession, n: int) -> dict[uuid.UUID, str]:
+    rows = await session.execute(
+        select(ClaimSource.id, ClaimSource.quoteCheck).where(ClaimSource.sourceId == source_id(n))
+    )
+    return dict(rows.all())
+
+
+async def test_the_one_off_recheck_passes_only_the_failing_quotes_now_found_and_lifts_their_hold(
+    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    claim_id = await session.scalar(select(ClaimSource.claimId).where(ClaimSource.id == claim_source_id(10)))
+    await session.execute(update(Claim).where(Claim.id == claim_id).values(status=SHOWN_CLAIM_STATUSES[0]))
+    await session.execute(
+        update(ClaimSource).where(ClaimSource.sourceId == source_id(1)).values(quoteCheck="FAIL")
+    )
+    refreshed: list[uuid.UUID] = []
+
+    async def refresh_claim_pages(session: Any, claim_ids: Sequence[uuid.UUID]) -> bool:
+        refreshed.extend(claim_ids)
+        return True
+
+    monkeypatch.setattr(failed_quotes, "refresh_claim_pages", refresh_claim_pages)
+    fetcher = ScriptedFetcher({f"{SITE}/harde": fetched_page(f"{SITE}/harde", TEXT)})
+    dry = await recheck_failed_quotes(session, fetcher, now=NOW, write=False)
+    harde = [source.as_dict() for source in dry.sources if source.url == f"{SITE}/harde"]
+    assert harde == [
+        {"url": f"{SITE}/harde", "failing": 2, "found": 1, "outcome": "FETCHED", "problem": None}
+    ]
+    assert await quote_checks(session, 1) == {claim_source_id(10): "FAIL", claim_source_id(11): "FAIL"}
+    written = await recheck_failed_quotes(session, fetcher, now=NOW, write=True)
+    assert await quote_checks(session, 1) == {claim_source_id(10): "PASS", claim_source_id(11): "FAIL"}
+    assert claim_id in written.lifted and claim_id in refreshed
 
 
 async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession) -> None:

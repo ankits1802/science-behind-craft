@@ -19,9 +19,9 @@ from app.curation.check_file import (
 )
 from app.curation.dossier import Dossier, parse_dossier
 from app.curation.files import check_path
-from app.curation.matching import match_key, quote_found
 from app.curation.parts import Source
 from app.curation.problems import schema_problems
+from app.research.quotes import match_key, quote_found
 from pydantic import ValidationError
 
 from .output import relative_label, utf8_console, write_text_atomically

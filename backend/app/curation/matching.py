@@ -2,17 +2,9 @@ from __future__ import annotations
 
 from collections.abc import Iterable
 
-from app.research.quotes import normalise_quote_text, occurs_in_key, quote_key
+from app.research.quotes import match_key, normalise_quote_text, quote_found
 
-__all__ = ["match_key", "quote_chars", "quote_found", "stated_in"]
-
-
-def match_key(text: str) -> str:
-    return quote_key(text.casefold())
-
-
-def quote_found(quote: str, key: str) -> bool:
-    return occurs_in_key(quote.casefold(), key)
+__all__ = ["quote_chars", "stated_in"]
 
 
 def stated_in(words: str, texts: Iterable[str]) -> bool:

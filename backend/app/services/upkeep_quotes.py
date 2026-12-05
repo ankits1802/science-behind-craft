@@ -12,9 +12,9 @@ from sqlalchemy import ColumnElement, and_, exists, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
-from app.curation.matching import match_key, quote_found
 from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
+from app.research.quotes import match_key, quote_found
 
 from .candidate_sources import read_title
 from .source_titles import retitle_misread
@@ -22,8 +22,11 @@ from .supplied_sources_gate import supplied_texts
 from .upkeep_records import FAILED, SUPPLIED, record_fetch
 
 __all__ = [
+    "FAIL",
     "FAILING_RECHECK_AFTER",
     "FETCHER_OUTAGE_MIN",
+    "NO_QUOTE_FOUND",
+    "PASS",
     "QUOTE_RECHECK_AFTER",
     "QUOTE_SOURCES_PER_NIGHT",
     "CitedQuote",
@@ -31,6 +34,7 @@ __all__ = [
     "QuotesReport",
     "SourceCheck",
     "check_source",
+    "fails_every_quote",
     "quote_verdicts",
     "recheck_quotes",
     "sources_due",
@@ -45,6 +49,7 @@ PASS = "PASS"
 FAIL = "FAIL"
 BAD_URL = "BAD_URL"
 UNAVAILABLE = "unavailable"
+NO_QUOTE_FOUND = "no quote found; not judged on one reading"
 
 
 @dataclass(frozen=True)
@@ -108,6 +113,11 @@ def quote_verdicts(text: str, *, truncated: bool, quotes: Sequence[CitedQuote]) 
     return verdicts
 
 
+def fails_every_quote(verdicts: dict[uuid.UUID, str], quotes: Sequence[CitedQuote]) -> bool:
+    failed = sum(1 for verdict in verdicts.values() if verdict == FAIL)
+    return len(quotes) > 1 and failed == len(quotes)
+
+
 async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
     if due.supplied is not None:
         verdicts = quote_verdicts(due.supplied, truncated=False, quotes=due.quotes)
@@ -123,6 +133,8 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
         unreachable = failure.kind == UNAVAILABLE and failure.status is None
         return SourceCheck(due.source_id, "FAILED", problem, unreachable=unreachable)
     verdicts = quote_verdicts(page.text, truncated=page.truncated, quotes=due.quotes)
+    if fails_every_quote(verdicts, due.quotes):
+        return SourceCheck(due.source_id, "FETCHED", NO_QUOTE_FOUND, undecided=len(due.quotes))
     return SourceCheck(
         due.source_id,
         "FETCHED",
