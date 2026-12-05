@@ -15,6 +15,7 @@ Date: 2026-11-16. Status: accepted.
 | A page request ends its `Accept` with `*/*;q=0.1`, so a server that negotiates its answer still hands over an open file (amends item 7) | [decision 0269](0269-the-reader-asks-for-any-type-last-so-a-repository-that-negotiates-its-answer-hands-over-an-open-file.md) |
 | A read page's item carries the last address of its chain that is not signed for a storage grant, not a signed final address (amends item 10) | [decision 0271](0271-a-source-keeps-the-address-before-a-signed-redirect-and-every-signature-of-one-stored-file-is-one-work.md) |
 | A PDF whose text layer reads as noise is refused, and a symbol font's codes are read as its letters | [decision 0272](0272-a-pdf-whose-text-layer-reads-as-noise-is-refused-and-a-symbol-font-s-codes-are-read-as-its-letters.md) |
+| The extraction adds the rows of every data table its main text drops, one line each, so the gate, the upkeep and curation read one text | [decision 0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

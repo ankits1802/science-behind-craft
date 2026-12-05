@@ -110,8 +110,10 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
 
 1. **QUOTES.** Every source is fetched by our fetcher (`research/fetcher.Fetcher`, the same one
    live research uses) and every quote must be found verbatim in the fetched text
-   (`research/quotes.quote_occurs`: NFKC, typographic dashes and quotes, line-break hyphens and
-   whitespace folded) and be at least 20 characters. Every number or formula in the statement
+   (`research/quotes.quote_occurs`: NFKC, typographic dashes and quotes, line-break hyphens,
+   whitespace and a pipe escaped inside a table cell, `\|`, folded) and be at least 20 characters;
+   the fetched text holds the rows of every data table the main extraction drops, written
+   `| cell | cell |` after it, as the curated dossiers were checked (decision 0273). Every number or formula in the statement
    must appear in one of its quotes, except a cited source's own publication year, or its full
    date written day.month.year, which the statement may give without a quote holding it
    (`candidate_gates.publication_figures`; decision 0149). A page that is refused (robots, size, type), missing or

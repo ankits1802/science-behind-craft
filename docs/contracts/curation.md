@@ -415,7 +415,7 @@ already meets every item; the checker catches some, the critic the rest.
     disciplines filled first.
 15. **Leave `index.json` alone**: run `check.py` on your own dossier; the lead writes the index.
 
-## Reading and matching (`tools/curation/reading.py`, `curation/matching.py`)
+## Reading and matching (`tools/curation/reading.py`, `research/quotes.py`)
 
 `fetch.py` and `verify.py` read a source with the same function (`reading.source_text`):
 
@@ -432,22 +432,24 @@ already meets every item; the checker catches some, the critic the rest.
   text layer that reads as noise, decision 0272), the
   source's `archivedUrl`, else the latest Wayback Machine capture with status 200 (the CDX
   index), is read in its raw form (`<timestamp>id_`).
-- HTML tables (`tools/curation/tables.py`): trafilatura keeps some tables and drops others (the
-  GI registry's application table on some pages, its document table on others). Every data
-  table on the page, with hidden elements dropped as above, is read row by row: a table with no
-  table inside it, at least two rows with two or more filled cells, and no cell over 1,000
-  characters. Each row the extracted text does not already hold is added after it as one line,
-  cells separated by ` | ` as the extraction writes the tables it keeps (`| Status | Pre
-  Examination |`), within the same cap. A cell reads as the fetcher reads it
-  (`app.fetcher.table_cells.cell_lines`), and a row with a list in a cell is left out, since the
-  extraction writes it as lines of its own (decision 0263). A page without such a table reads
-  exactly as before.
+- HTML tables, read by the fetcher's extraction itself (`app.fetcher.table_rows`, decision 0273,
+  which moved them there from `tools/curation/tables.py` so the live gate and the nightly upkeep
+  read the same text): trafilatura keeps some tables and drops others (the GI registry's
+  application table on some pages, its document table on others). Every data table on the page,
+  with hidden elements dropped as above, is read row by row: a table with no table inside it, at
+  least two rows with two or more filled cells, and no cell over 1,000 characters. Each row the
+  extracted text does not already hold is added after it as one line, cells separated by ` | `
+  as the extraction writes the tables it keeps (`| Status | Pre Examination |`), within the same
+  cap. A cell reads as the fetcher reads it (`app.fetcher.table_cells.cell_lines`), and a row with
+  a list in a cell is left out, since the extraction writes it as lines of its own (decision
+  0263). A page without such a table reads exactly as before.
 - The text is normalised once (`research/quotes.normalise_quote_lines`): Unicode NFKC, soft
   hyphens removed, hyphenated line breaks joined, curly quotes and dashes folded to ASCII,
   whitespace collapsed inside each line, blank lines dropped. `fetch.py` prints these lines
   numbered, so the curator copies quotes from exactly what the verifier sees.
 - A quote passes when, case-folded, it occurs in the case-folded text with whitespace and
-  line breaks collapsed and hyphens between letters ignored (`research/quotes.quote_key`),
+  line breaks collapsed, hyphens between letters ignored and a pipe the extraction escaped inside
+  a cell (`\|`) read as `|` (`research/quotes.match_key`, `quote_found`; decision 0273),
   starting and ending on a word boundary and never inside a number (`50` does not occur in
   `150`). Case is folded for matching only; the dossier keeps the quote as copied.
 

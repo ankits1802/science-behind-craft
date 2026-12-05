@@ -7,8 +7,9 @@ from itertools import combinations
 
 from rapidfuzz import fuzz
 
+from app.research.quotes import match_key
+
 from .limits import NEAR_DUPLICATE_MIN_SCORE
-from .matching import match_key
 
 __all__ = ["DuplicatePair", "duplicate_key", "near_duplicates"]
 
