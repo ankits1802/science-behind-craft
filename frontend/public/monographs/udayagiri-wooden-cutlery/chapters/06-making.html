@@ -145,6 +145,7 @@
 #fig-mk-hands .hd-stat b { font: var(--text-stat)/1 var(--font-headline); font-variant-numeric: lining-nums; color: var(--ink-1); }
 #fig-mk-hands .hd-stat span { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-mk-hands .hd-notes { display: grid; gap: 10px; margin-top: 16px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-mk-hands .hd-under { margin-top: 10px; }
 #fig-mk-hands .hd-notes li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
 #fig-mk-laser .fig-body svg { max-width: 600px; margin-inline: auto; }
 #fig-mk-laser .lz-ac { fill: var(--chart-emph); }
@@ -173,11 +174,12 @@
   #fig-mk-bench .tl-side .tools { grid-template-columns: minmax(0, 1fr); }
 }
 @media (min-width: 1200px) {
-  #fig-mk-hands { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #fig-mk-hands { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--space-6); align-items: start; }
   #fig-mk-hands > figcaption { grid-column: 1 / -1; }
   #fig-mk-hands > .fig-body { grid-column: 1; grid-row: 2; }
-  #fig-mk-hands > .hd-side { grid-column: 2; grid-row: 2; }
-  #fig-mk-hands > .fig-foot { grid-column: 1 / -1; grid-row: 3; }
+  #fig-mk-hands > .hd-side { grid-column: 2; grid-row: 2 / span 2; }
+  #fig-mk-hands > .hd-under { grid-column: 1; grid-row: 3; margin-top: 16px; }
+  #fig-mk-hands > .fig-foot { grid-column: 1 / -1; grid-row: 4; }
   #fig-mk-laser { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
   #fig-mk-laser > figcaption { grid-column: 2; grid-row: 1; }
   #fig-mk-laser > .fig-body { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; }
@@ -382,9 +384,11 @@
 <li><span class="s" data-src="eedf40e7">An Udayagiri artisan said women do not go near the drilling and sanding machines, and do not cut: male carpenters do the cutting, and the women do the designs.</span></li>
 <li><span class="s" data-src="cb0c4e86">An artisan said a zigzag machine, like one brought from Hyderabad to a workshop, would let carvers cut four or five pieces a day instead of two, though cleaning the design stays handwork.</span></li>
 <li><span class="s" data-src="2d9279cf">The Centre’s report says Udayagiri replaced hand work with machines only at selected labour-intensive stages, a change reportedly driven by pain, fatigue and the need for faster production.</span></li>
-<li><span class="s" data-src="8ed66180">The Centre’s toolkit documentation says a workshop by Ravi Shankar about 10 years earlier introduced Udayagiri’s artisans to files, which made the work faster and less physically straining.</span></li>
 </ul>
 </div>
+<ul class="hd-notes hd-under">
+<li><span class="s" data-src="8ed66180">The Centre’s toolkit documentation says a workshop by Ravi Shankar about 10 years earlier introduced Udayagiri’s artisans to files, which made the work faster and less physically straining.</span></li>
+</ul>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>

@@ -2216,6 +2216,23 @@
         }
       ]
     },
+    "f7fee886-fd4f-43fb-a3ca-89c6a3554e1b": {
+      "text": "The chemicals that pass from wood to food are likely species-specific in type and dose, and some species are unfit for food contact because of physical weaknesses or toxic, bioactive constituents.",
+      "field": "OVERVIEW",
+      "page": "Udayagiri-Wooden-Cutlery",
+      "citations": [
+        {
+          "sourceId": "18aa5a64-b897-579e-bf84-e4cd6ae2c11b",
+          "quote": "The type and the dose of chemical constituents transferred from wood to food are likely species-specific",
+          "locator": "Background, paragraph 1"
+        },
+        {
+          "sourceId": "18aa5a64-b897-579e-bf84-e4cd6ae2c11b",
+          "quote": "But other species have no value for food contact purposes partly due to their intrinsic physical and mechanical liabilities and/or to the toxico-bioactive properties of its phytoconstituents",
+          "locator": "Background, paragraph 2"
+        }
+      ]
+    },
     "bbbfc8f9-c3a9-4a14-a3f7-02c0eb93af71": {
       "text": "The craft faces inadequate marketing facilities, limited production capacity and difficulty in securing quality timber.",
       "field": "OVERVIEW",
@@ -12368,6 +12385,18 @@
         }
       ]
     },
+    "c00c4f80-959a-56ec-a58f-02606ae5efc8": {
+      "text": "The GI registry record gives Karnataka as the geographical area of Channapatna Toys & Dolls, registered in class 28 as a handicraft.",
+      "field": "GEOGRAPHY",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "| Class | 28 | | Goods | Handicraft | | Geographical Area | Karnataka |",
+          "locator": "lines 85-87"
+        }
+      ]
+    },
     "b0e97f42-21f6-567a-8c9b-12b2e366a250": {
       "text": "A 2018 life-cycle assessment found locally made Channapatna toys less toxic, lower in energy use and lower in environmental impact than PVC toys.",
       "field": "ECOLOGY",
@@ -12650,6 +12679,18 @@
           "sourceId": "d9448d25-e5f0-5a31-a323-570a9446e8e3",
           "quote": "All India Handicrafts Board, New Delhi, has opened an advanced training center for lacquer ware artisans at Channapatna.",
           "locator": "p. 11, lines 351-354"
+        }
+      ]
+    },
+    "318012f7-8246-52b1-b276-33a95ee603d5": {
+      "text": "As early as 1892, hereditary artists called Chitragars were engaged in wood-turnery, the basis of lacquerware artistry.",
+      "field": "HISTORY",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "70c2c6a9-b4c2-5d80-af92-af215af1d579",
+          "quote": "As early as 1892, hereditary artists called Chitragars were engaged in wood-turnery which is the basis of lacquerware artistry.",
+          "locator": "line 43"
         }
       ]
     },
@@ -13011,6 +13052,18 @@
         }
       ]
     },
+    "d0a6a1b2-9f86-59b1-b280-b2555751984c": {
+      "text": "The lacquerware industry is also called the toy industry of Channapatna because, early in the 20th century, it made only a few small toys and dolls.",
+      "field": "HISTORY",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "70c2c6a9-b4c2-5d80-af92-af215af1d579",
+          "quote": "This industry is also known as the toy industry of Channapatna because, in the beginning of the 20th century the craft was restricted to the production of a few small toys and dolls.",
+          "locator": "section 3.3, line 17"
+        }
+      ]
+    },
     "4c326b4e-041f-5ac3-bccb-e9b9fa8e2afd": {
       "text": "The sustained introduction of electrically run power lathes in the 1940s boosted the production capacities of the artisans.",
       "field": "HISTORY",
@@ -13231,6 +13284,23 @@
         }
       ]
     },
+    "cbfc9d61-0fd4-5225-9e39-4833db50fded": {
+      "text": "Channapatna Toys & Dolls is registered as a geographical indication under application number 23, filed by the Karnataka State Handicrafts Development Corporation on 7 February 2005.",
+      "field": "ECONOMICS",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "| Application Number | 23 | | Geographical Indications | Channapatna Toys & Dolls | | Status | Registered | | Applicant Name | Karnataka State Handicrafts Development Corporation Limited |",
+          "locator": "lines 79-82"
+        },
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "Date of Filing | 07-02-2005 |",
+          "locator": "line 84"
+        }
+      ]
+    },
     "a4e67712-88d7-5fe6-aafc-3174a38b82c5": {
       "text": "Down To Earth's writers describe a gender division of labour in which men cut the wood and carve the toys while women polish and paint them.",
       "field": "ECONOMICS",
@@ -13282,6 +13352,11 @@
       "field": "ECONOMICS",
       "page": "Channapatna-Toys-Dolls",
       "citations": [
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "Date of Filing | 07-02-2005 |",
+          "locator": "line 84"
+        },
         {
           "sourceId": "d9448d25-e5f0-5a31-a323-570a9446e8e3",
           "quote": "At present 868 number of artisans (lacquer ware ) are registered with KSHDC at Channapatna",
@@ -13443,6 +13518,11 @@
           "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
           "quote": "| 78 | AU/72906/GI/23/78 |",
           "locator": "line 78"
+        },
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "| Sl.No. | Authorized User No | Authorized User Name | Authorized User Address | Status |",
+          "locator": "line 118"
         }
       ]
     },
@@ -13496,6 +13576,30 @@
           "sourceId": "b1d243df-ddf4-5bfe-855d-bd78c66ff0fb",
           "quote": "As of 2021, around two thousand artisans were engaged in the industry.",
           "locator": "line 19"
+        }
+      ]
+    },
+    "47a4d274-bb60-5609-9409-90617fd2ea01": {
+      "text": "The registration of Channapatna Toys & Dolls as a geographical indication is valid up to 6 February 2035.",
+      "field": "ECONOMICS",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "Registration Valid Upto | 06-02-2035 |",
+          "locator": "line 93"
+        }
+      ]
+    },
+    "b6a55f8c-9e30-5f36-8259-cea752da06f5": {
+      "text": "The registry record lists Geographical Indications Journal number 10 for the application and certificate number 22, dated 30 January 2006.",
+      "field": "ECONOMICS",
+      "page": "Channapatna-Toys-Dolls",
+      "citations": [
+        {
+          "sourceId": "60bdc38a-27f7-598d-b677-19835d04d4ff",
+          "quote": "| Journal Number | 10 | | Availability Date | 21-10-2005 | | Certificate Number | 22 | | Certificate Date | 30-01-2006 |",
+          "locator": "lines 89-92"
         }
       ]
     },
@@ -18114,6 +18218,18 @@
         }
       ]
     },
+    "a5761723-d8b3-5547-aa5c-919a865593de": {
+      "text": "Indigo is not soluble in water whereas leucoindigo is; indigo is transformed to leucoindigo by indigo-reducing bacteria.",
+      "field": "CHEMISTRY",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "48309f78-3f0e-511e-a874-703135c913a6",
+          "quote": "Indigo is transformed to leucoindigo by the action of indigo-reducing bacteria (indigo → leucoindigo) ( Figure 1 ). Although indigo is not soluble in water, leucoindigo is soluble in water.",
+          "locator": "§ \"Introduction\""
+        }
+      ]
+    },
     "84e0cfb0-4a8a-5e08-8475-6cfca77831d5": {
       "text": "Indigo is reduced to soluble 'indigo white' for dyeing and fixed to the fibre by air oxidation.",
       "field": "CHEMISTRY",
@@ -19070,6 +19186,11 @@
       "page": "Sanganeri-Hand-Block-Printing",
       "citations": [
         {
+          "sourceId": "48309f78-3f0e-511e-a874-703135c913a6",
+          "quote": "Therefore, the fermentation procedure has been replaced with chemical reduction using sodium dithionite (Na 2 S 2 O 2 ).",
+          "locator": "§ \"Introduction\""
+        },
+        {
           "sourceId": "96fcec75-0cb1-5e32-8e43-f1f1ca5c940c",
           "quote": "Therefore, the fermentation procedure has been replaced with chemical reduction using sodium dithionite (Na2S2O2).",
           "locator": "Introduction, lines 162-163"
@@ -20003,6 +20124,18 @@
         }
       ]
     },
+    "a026f5b6-201b-563f-bdb1-1615e9b71645": {
+      "text": "In the traditional Japanese procedure, the indigo fermentation mixture is maintained above pH 10.3-10.5 by adding lime hydrate.",
+      "field": "MATERIALS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "48309f78-3f0e-511e-a874-703135c913a6",
+          "quote": "The resulting indigo-reduced fermentation mixture is maintained at a pH greater than 10.3-10.5 by adding lime hydrate (Ca(OH) 2 ) and is stirred once daily.",
+          "locator": "§ \"Traditional Procedures for Indigo Dyeing in Japan\""
+        }
+      ]
+    },
     "f9616dca-d17d-52c6-b3e7-6537ea5bc6ee": {
       "text": "Indian red dyes are from the Rubiaceae (Morinda citrifolia/Al, Rubia cordifolia/munjeet, chay root) and differ chemically from Rubia tinctorum; synthetic alizarin is now common.",
       "field": "MATERIALS",
@@ -20059,6 +20192,11 @@
       "field": "MATERIALS",
       "page": "Sanganeri-Hand-Block-Printing",
       "citations": [
+        {
+          "sourceId": "48309f78-3f0e-511e-a874-703135c913a6",
+          "quote": "Indigo is reduced by the action of indigo-reducing bacteria and is transformed to leucoindigo. Indigo extraction from indigo-containing leaves is quite an effective method for enrichment of indigo dye.",
+          "locator": "§ \"Introduction\""
+        },
         {
           "sourceId": "48309f78-3f0e-511e-a874-703135c913a6",
           "quote": "Although indigo is not soluble in water, leucoindigo is soluble in water.",
@@ -24382,8 +24520,35 @@
       "citations": [
         {
           "sourceId": "75f7f28a-8e42-599b-9678-c47a46243460",
+          "quote": "147 - GI - Renewal Letter - 22-04-2022",
+          "locator": "line 275"
+        },
+        {
+          "sourceId": "75f7f28a-8e42-599b-9678-c47a46243460",
+          "quote": "147 - GI - Renewal Details - 08-01-2019",
+          "locator": "line 276"
+        },
+        {
+          "sourceId": "75f7f28a-8e42-599b-9678-c47a46243460",
           "quote": "Registration Valid Upto | 01-12-2028",
           "locator": "line 16"
+        },
+        {
+          "sourceId": "75f7f28a-8e42-599b-9678-c47a46243460",
+          "quote": "147 - GI - Renewal Notice - 19-01-2018",
+          "locator": "line 277"
+        }
+      ]
+    },
+    "1fac1254-3647-531d-b434-7d24aeee602a": {
+      "text": "The GI registry's document list for application 147 includes a certificate of registration dated 19 March 2009.",
+      "field": "ECONOMICS",
+      "page": "Sanganeri-Hand-Block-Printing",
+      "citations": [
+        {
+          "sourceId": "75f7f28a-8e42-599b-9678-c47a46243460",
+          "quote": "147 - Certificate of Registration - 19-03-2009",
+          "locator": "line 287"
         }
       ]
     },
@@ -26885,6 +27050,16 @@
         },
         {
           "sourceId": "650eb314-9569-5659-805d-fecb99b845a6",
+          "quote": "| Provenience | India | Rajasthan | Bagru |",
+          "locator": "object record 88-16-37"
+        },
+        {
+          "sourceId": "650eb314-9569-5659-805d-fecb99b845a6",
+          "quote": "| Technique | Block Printed | Mud Resist | Resist Dyed | Mordant Dyed | Woven |",
+          "locator": "object record 88-16-37"
+        },
+        {
+          "sourceId": "650eb314-9569-5659-805d-fecb99b845a6",
           "quote": "| Date Made | Mid to Late 19th Century |",
           "locator": "object record 88-16-37"
         }
@@ -27626,6 +27801,11 @@
           "sourceId": "5cd34a17-7a73-5064-8483-aa2498fbac5f",
           "quote": "| Registration Valid Upto | 09-08-2029 |",
           "locator": "application details table"
+        },
+        {
+          "sourceId": "5cd34a17-7a73-5064-8483-aa2498fbac5f",
+          "quote": "| 1 | 183 - GI - Renewal Letter - 22-04-2022 | 22-04-2022 | |",
+          "locator": "document details table"
         }
       ]
     },
@@ -39777,6 +39957,28 @@
         }
       ]
     },
+    "9f2fbdcd-f2b6-59c8-b8a2-2ccfe3f6c328": {
+      "text": "Makrana Marble is itself a registered geographical indication, application 405, filed on 9 April 2013, with certificate 233 dated 30 March 2015.",
+      "field": "ECONOMICS",
+      "page": "Agra-Marble-Inlay",
+      "citations": [
+        {
+          "sourceId": "5c71de5a-248b-54f1-9914-2ef0783b7ef8",
+          "quote": "| Application Number | 405 | | Geographical Indications | Makrana Marble | | Status | Registered |",
+          "locator": "application details"
+        },
+        {
+          "sourceId": "5c71de5a-248b-54f1-9914-2ef0783b7ef8",
+          "quote": "| Certificate Number | 233 | | Certificate Date | 30-03-2015 |",
+          "locator": "application details"
+        },
+        {
+          "sourceId": "5c71de5a-248b-54f1-9914-2ef0783b7ef8",
+          "quote": "| Date of Filing | 09-04-2013 |",
+          "locator": "application details"
+        }
+      ]
+    },
     "aa51dc34-6291-5f22-9116-7357a7b1c18a": {
       "text": "Makrana marble is used in buildings, monuments, sculpture and handicrafts and finds a market in Agra among many other Indian cities.",
       "field": "ECONOMICS",
@@ -41562,6 +41764,21 @@
       "url": "https://www.outlooktraveller.com/experiences/shopping/all-about-the-gi-tagged-udayagiri-wood-cutlery",
       "kind": "WEB_PAGE",
       "reliability": "C",
+      "page": "Udayagiri-Wooden-Cutlery"
+    },
+    "18aa5a64-b897-579e-bf84-e4cd6ae2c11b": {
+      "title": "Assessment of local wood species used for the manufacture of cookware and the perception of chemical benefits and chemical hazards associated with their use in Kumasi, Ghana",
+      "authors": [
+        "John Kenneth Mensah",
+        "Evans Adei",
+        "Dina Adei",
+        "Gwendolyn Owusu Ansah"
+      ],
+      "publisher": "Journal of Ethnobiology and Ethnomedicine",
+      "year": 2012,
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3579740/",
+      "kind": "PAPER",
+      "reliability": "A",
       "page": "Udayagiri-Wooden-Cutlery"
     },
     "63bc363e-f1fe-5719-9d92-463fd0ecf12b": {
@@ -45011,6 +45228,16 @@
       "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
+    "5c71de5a-248b-54f1-9914-2ef0783b7ef8": {
+      "title": "GI Registry public record of Application 405 (Makrana Marble)",
+      "authors": [],
+      "publisher": "Geographical Indications Registry, IP India",
+      "year": null,
+      "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/405",
+      "kind": "GOVERNMENT_REPORT",
+      "reliability": "A",
+      "page": "Agra-Marble-Inlay"
+    },
     "21be9041-eb52-5612-b573-be81a0870260": {
       "title": "Cost–benefit analysis of installing dust control devices in the agate industry, Khambhat (Gujarat)",
       "authors": [
@@ -46284,16 +46511,6 @@
       "url": "https://dn790002.ca.archive.org/0/items/in.ernet.dli.2015.207529/2015.207529.Archaeological-Survey_djvu.txt",
       "kind": "WEB_PAGE",
       "reliability": "C",
-      "page": "Agra-Marble-Inlay"
-    },
-    "5c71de5a-248b-54f1-9914-2ef0783b7ef8": {
-      "title": "GI Registry public record of Application 405 (Makrana Marble)",
-      "authors": [],
-      "publisher": "Geographical Indications Registry, IP India",
-      "year": null,
-      "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/405",
-      "kind": "GOVERNMENT_REPORT",
-      "reliability": "A",
       "page": "Agra-Marble-Inlay"
     },
     "2da609d1-4e96-5acf-8aa7-249d8d9434db": {
