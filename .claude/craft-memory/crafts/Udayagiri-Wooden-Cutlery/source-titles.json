@@ -25,5 +25,20 @@
  },
  "https://en.wikipedia.org/wiki/Alum": {
   "title": "Alum (Wikipedia)"
+ },
+ "https://archive.org/stream/dli.csl.8721/8721_djvu.txt": {
+  "title": "Commercial Timbers of India, vol. II"
+ },
+ "https://archive.org/stream/dli.csl.8690/8690_djvu.txt": {
+  "title": "Commercial Timbers of India, vol. I"
+ },
+ "https://archive.org/details/in.ernet.dli.2015.175026": {
+  "title": "The Common Commercial Timbers of India and their Uses"
+ },
+ "https://link.springer.com/article/10.1007/s13196-026-00420-w": {
+  "title": "Microwave drying of Wrightia tinctoria and its impact on physicomechanical properties and microstructures"
+ },
+ "https://doi.org/10.15468/c3dx8a": {
+  "title": "Kew Economic Botany Collection, object 49583: Carissa carandas, India, Nellore District, Udayagiri"
  }
 }

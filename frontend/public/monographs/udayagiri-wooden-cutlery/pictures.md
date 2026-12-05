@@ -207,3 +207,16 @@ Removed from `img/` and `credits.json`, so no longer held:
 - `carissa-spinarum-wood-specimen`: A reference board of Carissa spinarum wood from Djibouti (then the Côte française des Somalis) in the CIRAD wood collection: grey, streaked with orange-brown (03-woods)
 - `film-story-drilling-detail`: Drilling for design work, as the film names the stage: hands hold a flat blank pierced with its first openings, a detail from the film (16-reading)
 - `film-story-gouge-in-bowl`: Rough carving: the bowl of a spoon hollowed with a gouge, a detail from the film (16-reading)
+
+## Added in round 4 (the woods lane, 2026-12-05)
+
+Eight pictures for review round 3's D8: the craft's own pieces in a museum, and the woods the page had not photographed. Each is placed once.
+
+- **`kew-udayagiri-carved-spoons-carissa-carandas`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Kew Economic Botany Collection object 49583, catalogued as Carissa carandas, from Udayagiri, Nellore District: three carved spoons with pierced, scrolled handles. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428992046). Changes: cropped. Placed: chapter 3, Fig. 7 (`fig-wd-names`), beside the Carissa links.
+- **`wrightia-tinctoria-turned-lidded-pieces-kew`** (`-500.jpg` 500×500, `-960.jpg` 920×920, the crop's native width). Kew EBC object 50105, Wrightia tinctoria, from Ajmere: two turned lidded pieces of pale wood. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428996113). Changes: cropped. Placed: chapter 3, Fig. 8 (`fig-wd-scent`).
+- **`wrightia-tinctoria-stem-section-kew`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Kew EBC object 50216, Wrightia tinctoria, India: a cut piece, pale wood inside dark bark, with its label ("Kala Kora, India") and a 3 cm scale. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428996436). Placed: chapter 3, Fig. 8 (`fig-wd-scent`).
+- **`wrightia-tinctoria-end-grain-1932`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Pearson and Brown, Commercial Timbers of India, vol. II (1932), plate 235: the end grain at ten times. Public domain, via the Internet Archive (dli.csl.8721, page n295). Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 11 (`fig-cl-pores`).
+- **`gardenia-lucida-end-grain-1932`**, **`gardenia-gummifera-end-grain-1932`**, **`gardenia-latifolia-end-grain-1932`** (each `-500.jpg` 500×333, `-960.jpg` 960×640). The same volume's plates 210, 211 and 212 (pages n157, n161, n165): each Gardenia's end grain at ten times. Public domain, via the Internet Archive. Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 12 (`fig-cl-lens`).
+- **`neem-end-grain-1932`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Pearson and Brown, vol. I (1932), plate 87, Azadirachta indica: the end grain at ten times. Public domain, via the Internet Archive (dli.csl.8690, page n451). Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 12 (`fig-cl-lens`).
+
+The plates are cut from the photograph alone: the scans' Central Secretariat Library emblem and "CSL" mark, the plate captions and the distribution maps below them are left out. Each was median-filtered lightly before resizing, to keep the 500 px files near 20 KB; the 110× photomicrographs on the facing pages were not taken.

@@ -5,11 +5,11 @@ BP.figure('fig-wd-names', function (fig, kit) {
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var marked = Array.prototype.slice.call(fig.querySelectorAll('svg [data-n], .rows > [data-n]'));
   var told = {
-    dev: 'devadari: a survey of the Veligonda hills and a paper on its oil give devadari as the local name of Erythroxylum monogynum; Gamble’s Kannada bili devdari is another tree, Dysoxylum glandulosum.',
-    bik: 'bikki: the Veligonda survey gives bikki as the local name of Gardenia gummifera; three more Gardenias carry the word in Gamble’s lists.',
-    pal: 'palabarki: like names in Gamble’s lists and the Veligonda survey for Wrightia tinctoria, Wrightia tomentosa and Holarrhena.',
+    dev: 'devadari: Lushington’s list records Dēvadāru in Nellore district for Erythroxylum monogynum, which a survey of the Veligonda hills calls devadari; Gamble’s bili devdari and the list’s Dēvadāru and Dēvadāruvu are also names of other trees.',
+    bik: 'bikki: Lushington’s list records Bikki in Nellore district for three Gardenias, G. latifolia, G. gummifera and G. lucida; Gamble’s yerra bikki is also G. turgida.',
+    pal: 'palabarki: Lushington’s list records Pālabaraṉki in Nellore district for Wrightia tinctoria; like names in Gamble’s lists go to Wrightia tomentosa and Holarrhena.',
     neem: 'neem: Gamble’s neem tree, Azadirachta indica, vepa in the Veligonda survey.',
-    open: 'nardi, Billa Nardi, kaldi or kalvi, korandi and nadi: no botanical name is given; Gamble names Carissa carandas and Carissa spinarum as the woods of Udayagiri’s spoons.'
+    open: 'nardi, Billa Nardi, kaldi or kalvi, korandi and nadi: no botanical name is given. Naradi in Nellore is Eugenia jambolana, Kaḷivi is Carissa, Korinda in Cuddapah is Pterolobium indicum: like names only. Gamble and Kew’s object 49583 name Carissa for Udayagiri’s spoons.'
   };
   var shown = '';
 
