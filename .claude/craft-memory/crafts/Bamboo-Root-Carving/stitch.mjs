@@ -451,7 +451,9 @@ function numberedFigures(page) {
 }
 
 const SENTENCE = /<span\s+class="s(?:\s[^"]*)?"[^>]*>/g;
-const TRANSLATED = /[ऀ-ॿ؀-ۿఀ-౿]/;
+const TRANSLATED = /[ऀ-ॿঀ-৿؀-ۿఀ-౿]/g;
+const LATIN = /[A-Za-z]/g;
+const isTranslated = (text) => (text.match(TRANSLATED) ?? []).length > (text.match(LATIN) ?? []).length;
 const HAS_SENTENCE = /<span\s+class="s(?:\s[^"]*)?"/;
 
 function sentenceAt(page, match) {
@@ -536,7 +538,7 @@ function citedSentences(page, held, find, numbers) {
     quotes[key] = cited
       .map((citation) => [`g${numbers.get(citation.sourceId)}`, citation.locator ?? "", citation.quote])
       .filter((entry) => !seen.has(`${entry[0]}\u0000${entry[2]}`) && seen.add(`${entry[0]}\u0000${entry[2]}`));
-    if (!TRANSLATED.test(sentence.inner.replace(/<[^>]*>/g, ""))) for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
+    if (!isTranslated(sentence.inner.replace(/<[^>]*>/g, ""))) for (const id of sourceIds) counts.set(id, (counts.get(id) ?? 0) + 1);
     const shown = sourceIds.map((id) => numbers.get(id));
     const name = shown.length === 1 ? `Source ${shown[0]}` : `Sources ${shown.join(", ")}`;
     const titles = sourceIds.map((id) => shortTitle(held.sources[id].title)).join("; ");
