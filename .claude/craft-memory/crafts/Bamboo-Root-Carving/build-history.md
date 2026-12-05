@@ -1,6 +1,6 @@
 # Build lane: history (11-history, 12-market)
 
-Bamboo Root Carving of Tripura. Lane run 2026-12-06, 03:52 to about 05:05 IST, one agent, no subagents. Branch `craft-lane/brc-history`, worktree `C:/dev/IIT/kvb-history`, merged with `deploy/craft/Bamboo-Root-Carving` at 72867c06 (chapters 3 and 4 and the source classes).
+Bamboo Root Carving of Tripura. Lane run 2026-12-06, 03:52 to 04:22 by the machine clock, one agent, no subagents. Branch `craft-lane/brc-history`, worktree `C:/dev/IIT/kvb-history`, merged with `deploy/craft/Bamboo-Root-Carving` at 72867c06 (chapters 3 and 4 and the source classes).
 
 Files: `chapters/11-history.html` (section `history`), `chapters/12-market.html` (section `market`), `figures/fig-hist-record.js`, `img/kutum-katam-abanindranath-bichitra-bhavan-500.jpg` and `-960.jpg` with their `img/credits.json` entry.
 
@@ -68,4 +68,4 @@ Eight figures and three plates. **Checked at 328 and 1440, light and dark**: eve
 
 ## Tokens and minutes
 
-About 75 minutes of wall time (03:52 to about 05:05 IST). Tokens: about 230,000 of context at the end; cumulative input across turns several million, mostly cached; output about 60,000. Three `get_proposal` reads (p2-042 to p2-044); every quote read from `citations.json` after `--fetch`. Commons API: 3 calls (one refused for rate).
+About 30 minutes of wall time by the machine clock (03:52 to 04:22). Tokens: about 230,000 of context at the end; cumulative input across turns several million, mostly cached; output about 60,000. Three `get_proposal` reads (p2-042 to p2-044); every quote read from `citations.json` after `--fetch`. Commons API: 3 calls (one refused for rate).
