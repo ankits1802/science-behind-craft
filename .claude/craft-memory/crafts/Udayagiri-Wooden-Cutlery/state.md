@@ -1,6 +1,6 @@
 # Udayagiri Wooden Cutlery: state
 
-**Phase:** going live (2026-12-05): review round 5 PASSES (Page 58f54472a1beea15).
+**Phase:** LIVE (2026-12-05): PR #303 merged as 14141f8c; the Vercel production build is Ready and the live page checked (18 chapters, 656 citations).
 
 The bar: Kutch Ajrakh is the floor; the page must beat Agra Marble Inlay, the best page live, and Sanganeri.
 
@@ -83,3 +83,14 @@ It gives 543 cited sentences, 117 sources and 70 numbered figures.
   - All 18 chapters pass, with 83 figures, 656 cited sentences and 120 sources (101 of its own).
   - It beats Agra, and more firmly than in round 4.
   - **Left open:** round 5's D1 (dark-mode key swatches in Figs. 35 and 36) and D2 (about 250 px blank under Fig. 25 at 1440); and the Telugu and Urdu, which no person who reads them has checked.
+
+## 2026-12-05: LIVE
+
+PR #303 merged as 14141f8c. The Vercel production build is Ready. https://kalavigyan.vercel.app/crafts/Udayagiri-Wooden-Cutlery serves the built page: 18 chapter sections, 157 figure elements, 656 citations.
+
+**Open, for a later follow-up:**
+- Round 5's D1, dark-mode key swatches in Figs. 35 and 36.
+- Round 5's D2, about 250 px blank under Fig. 25 at 1440.
+- The Telugu and Urdu, checked by no person who reads them.
+- Fact `f7fee886` (which woods suit food contact) is shown again since the quote re-check, and may return to chapter 8.
+- Fig. 19's spoon cannot swell: no shrinkage rate is held for the carvers' woods except neem.
