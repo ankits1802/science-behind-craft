@@ -7,7 +7,17 @@ import pytest
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, Claim, ClaimSource, Craft, CraftPageSnapshot, Source, SourceUpkeep
+from app.models import (
+    AuditLog,
+    Claim,
+    ClaimSource,
+    Craft,
+    CraftPageSnapshot,
+    Source,
+    SourceUpkeep,
+    SuppliedSource,
+    User,
+)
 from app.research.craft_page import CRAFT_PAGE_SCHEMA_VERSION
 from app.services.craft_page_stamp import page_stamp
 from app.services.source_titles import RETITLED
@@ -30,6 +40,12 @@ CRAFT = uuid.UUID("5e1f0000-0000-4000-8000-000000000001")
 CONCEPT_SUBJECT = uuid.UUID("5e1f0000-0000-4000-8000-000000000002")
 TEXT = "Harde, the fruit of Terminalia chebula, gives the cloth its first yellow."
 SAVED_PATH = chr(92).join(["C:", "Users", "USER", "OneDrive", "Desktop", ""])
+CENSUS_URL = f"{SITE}/census"
+SUPPLIED_TEXTS = (
+    "Printers in Dhamadka dip the cloth in the indigo vat four times before it dries in the sun.",
+    "The census counts 212 households of block printers in Dhamadka.",
+)
+UNLINKED_TEXT = "The dyer fixes the indigo blue with lime."
 
 
 def source_id(n: int) -> uuid.UUID:
@@ -121,6 +137,51 @@ async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession)
     await recheck_quotes(session, fetcher, now=NOW + timedelta(days=31), limit=100_000)
     kept = await session.get(SourceUpkeep, source_id(2), populate_existing=True)
     assert kept is not None and (kept.outcome, kept.failures) == ("FAILED", 2)
+
+
+def supplied(user_id: uuid.UUID, text: str, linked: list[uuid.UUID]) -> SuppliedSource:
+    return SuppliedSource(
+        userId=user_id,
+        state="READY",
+        citeUrl=CENSUS_URL,
+        title="District census handbook",
+        identity={"url": CENSUS_URL, "title": "District census handbook"},
+        accessKind="BLOCKED_SITE",
+        accessedOn=NOW.date(),
+        grade="A",
+        gradeReason="supplied for the upkeep test",
+        text=text,
+        textSha256="a" * 64,
+        characters=len(text),
+        sourceIds=linked,
+    )
+
+
+async def test_a_supplied_source_is_checked_in_its_supplied_texts_and_never_fetched(
+    session: AsyncSession,
+) -> None:
+    quotes = ["four times before it dries", "212 households of block printers", "fixes the indigo blue"]
+    await cited(session, 6, list(quotes), url=CENSUS_URL)
+    user = User(id=uuid.uuid4(), name="Upkeep supplier", email=f"{uuid.uuid4().hex[:12]}@example.org")
+    session.add(user)
+    await session.flush()
+    linked = [supplied(user.id, text, [source_id(6)]) for text in SUPPLIED_TEXTS]
+    session.add_all([*linked, supplied(user.id, UNLINKED_TEXT, [])])
+    await session.flush()
+    fetcher = ScriptedFetcher({})
+    await recheck_quotes(session, fetcher, now=NOW, limit=100_000)
+    assert CENSUS_URL not in fetcher.asked
+    checks = dict(
+        (
+            await session.execute(
+                select(ClaimSource.id, ClaimSource.quoteCheck).where(ClaimSource.sourceId == source_id(6))
+            )
+        ).all()
+    )
+    assert checks == {claim_source_id(60): "PASS", claim_source_id(61): "PASS", claim_source_id(62): "FAIL"}
+    kept = await session.get(SourceUpkeep, source_id(6))
+    assert kept is not None
+    assert (kept.outcome, kept.failures, kept.problem, kept.checkedAt) == ("SUPPLIED", 0, None, NOW)
 
 
 async def test_a_misread_title_heals_from_its_page_or_its_own_words_and_a_short_title_stays(
