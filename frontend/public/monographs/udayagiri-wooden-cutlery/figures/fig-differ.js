@@ -16,20 +16,61 @@ BP.figure('fig-differ', function (fig, kit) {
     cards.forEach(function (card) { card.style.gridColumn = ''; card.style.gridRow = ''; });
   }
 
+  function greedy(spans, order) {
+    var heights = [0, 0];
+    var cols = [];
+    order.forEach(function (i) {
+      var col = heights[0] <= heights[1] ? 0 : 1;
+      cols[i] = col;
+      heights[col] += spans[i];
+    });
+    return { cols: cols, diff: Math.abs(heights[0] - heights[1]) };
+  }
+
+  function balanced(spans, order) {
+    var total = 0;
+    order.forEach(function (i) { total += spans[i]; });
+    var half = Math.floor(total / 2);
+    var reach = new Uint8Array(half + 1);
+    var from = new Int16Array(half + 1);
+    reach[0] = 1;
+    order.forEach(function (i) {
+      var w = spans[i];
+      for (var s = half; s >= w; s -= 1) {
+        if (!reach[s] && reach[s - w]) { reach[s] = 1; from[s] = i; }
+      }
+    });
+    var best = half;
+    while (best > 0 && !reach[best]) best -= 1;
+    var picked = {};
+    for (var s = best; s > 0; s -= spans[from[s]]) picked[from[s]] = true;
+    var leftPicked = !!picked[order[0]];
+    var cols = [];
+    order.forEach(function (i) { cols[i] = !!picked[i] === leftPicked ? 0 : 1; });
+    return { cols: cols, diff: total - 2 * best };
+  }
+
   function stack() {
     if (!isWide()) { unstack(); return; }
     board.classList.add('dr-mason');
     cards.forEach(function (card) { card.style.gridColumn = ''; card.style.gridRow = ''; });
     var gap = parseFloat(getComputedStyle(board).columnGap) || 24;
-    var heights = [0, 0];
     var spans = cards.map(function (card) {
       return card.hasAttribute('hidden') ? 0 : Math.ceil(card.getBoundingClientRect().height + gap);
     });
-    cards.forEach(function (card, index) {
-      if (!spans[index]) return;
-      var col = heights[0] <= heights[1] ? 0 : 1;
-      card.style.gridColumn = String(col + 1);
-      card.style.gridRow = (heights[col] + 1) + ' / span ' + spans[index];
+    var order = [];
+    spans.forEach(function (span, index) { if (span) order.push(index); });
+    if (!order.length) return;
+    var plan = greedy(spans, order);
+    if (plan.diff > gap * 2) {
+      var even = balanced(spans, order);
+      if (even.diff < plan.diff) plan = even;
+    }
+    var heights = [0, 0];
+    order.forEach(function (index) {
+      var col = plan.cols[index];
+      cards[index].style.gridColumn = String(col + 1);
+      cards[index].style.gridRow = (heights[col] + 1) + ' / span ' + spans[index];
       heights[col] += spans[index];
     });
   }
@@ -91,6 +132,16 @@ BP.figure('fig-differ', function (fig, kit) {
       var width = Math.round(entries[0].contentRect.width);
       if (width !== lastWidth) { lastWidth = width; later(); }
     }).observe(board);
+    var tall = new Map();
+    var watch = new ResizeObserver(function (entries) {
+      var moved = false;
+      entries.forEach(function (entry) {
+        var height = Math.round(entry.contentRect.height);
+        if (tall.get(entry.target) !== height) { tall.set(entry.target, height); moved = true; }
+      });
+      if (moved) later();
+    });
+    cards.forEach(function (card) { watch.observe(card); });
   }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(later);
   window.addEventListener('beforeprint', unstack);
