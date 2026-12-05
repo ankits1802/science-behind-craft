@@ -22,3 +22,11 @@ The only photographs of the craft's own work. They show the pieces made by two T
 - `workshop-traditional-bamboo-face-wall-mask-1zusfz`: Traditional Bamboo Face Wall Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura
 - `workshop-traditional-bamboo-headdress-face-mask-15da4m`: Traditional Bamboo Headdress Face Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura
 - `workshop-tribal-elder-with-upward-root-hair-bust-1umpkz`: Tribal Elder with Upward Root Hair Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura
+
+## The Centre's toolkit documentation: the carver's tools (6)
+
+Photographs from the Centre's toolkit documentation of the Tripura carvers, taken at its 2026 workshop: the full kit laid out with handwritten Bengali labels, and five groups of tools. They are the page's only photographs of the tools; use them for the bench and the making chapter. Each tool's name is the label written beside it, read only where a held fact names it.
+
+- `toolkit-kit-laid-out`: the full kit, labelled
+- `toolkit-flat-chisels`, `toolkit-gouges-labelled`, `toolkit-chisels-labelled`, `toolkit-fine-tools-labelled`, `toolkit-hammer`
+
