@@ -1,6 +1,6 @@
 # Udayagiri Wooden Cutlery: state
 
-**Phase:** storyboard (2026-12-04). **Branch:** `craft/Udayagiri-Wooden-Cutlery`, claimed 2026-12-04 by the lead's session on the owner's word ("Go ahead and completely design, research, and furnish the page for the Udayagiri wooden cutlery, fix all the shortfalls and everything, go with your recommendations"). Worktree `C:/dev/IIT/kv-uday`. Stitch: `node .claude/craft-memory/crafts/Udayagiri-Wooden-Cutlery/stitch.mjs --fetch`. Render: `gh workflow run "Craft page" --ref craft/Udayagiri-Wooden-Cutlery -f slug=Udayagiri-Wooden-Cutlery`.
+**Phase:** going live (2026-12-05): review round 3 PASSES (Page 80648971de4dc19d). **Branch:** `craft/Udayagiri-Wooden-Cutlery`, claimed 2026-12-04 by the lead's session on the owner's word ("Go ahead and completely design, research, and furnish the page for the Udayagiri wooden cutlery, fix all the shortfalls and everything, go with your recommendations"). Worktree `C:/dev/IIT/kv-uday`. Stitch: `node .claude/craft-memory/crafts/Udayagiri-Wooden-Cutlery/stitch.mjs --fetch`. Render: `gh workflow run "Craft page" --ref craft/Udayagiri-Wooden-Cutlery -f slug=Udayagiri-Wooden-Cutlery`.
 
 The bar: Kutch Ajrakh is the floor; the page must beat Agra Marble Inlay, the best page live, and Sanganeri.
 
@@ -50,3 +50,22 @@ It gives 543 cited sentences, 117 sources and 70 numbered figures.
 **Wave 3 is running:** three lanes mining the Centre's report, sections 5 to 14 (keys `uday-rpa`, `uday-rpb`, `uday-rpc`).
 
 **Next:** integration, then review round 1.
+
+## 2026-12-05: review rounds 1 to 3; round 3 PASSES
+
+- **Round 1:** FAIL, D1 to D79. Answered by seven fix lanes and integration round 2.
+- **Round 2:** FAIL, D1 to D42. 16 of 18 chapters passed; chapters 1 and 7 failed for one cause, strength drawn for 16 of 44 bridges. The cause was the lead's wrong brief: the curve was held as fact `0e5ebcf1`. Five round-3 lanes answered it.
+- **Round 3:** PASS (render 47484409927, commit 4f5519ab).
+  - All 18 chapters pass, with 82 figures, 619 cited sentences and 113 sources (94 of its own).
+  - It beats Ajrakh clearly, and Agra narrowly.
+  - Page 80648971de4dc19d.
+- **Open for a follow-up round:** round 3's D1 to D8.
+  - **D1, first:** Fig. 1's bars run across each bridge, so the weak bars lie along the grain in the along-grain handle.
+  - **D2:** results told twice.
+  - **D3:** the 10% row.
+  - **D4:** Fig. 3's "1–3" glyph.
+  - **D5:** Fig. 11's micrograph labels.
+  - **D6:** the story's drilling panel shows a blade.
+  - **D7:** Telugu and Urdu not read by a person.
+  - **D8:** 94 own sources, against Agra's 101.
+- **Site bug found during the rounds:** the nightly quote re-check failed supplied sources' quotes. 70 were repaired on the box, and the code fix is PR #302.
