@@ -906,5 +906,74 @@
   "group": "Community and press",
   "reason": "Newspaper report",
   "apart": false
+ },
+ "https://archive.org/stream/dli.csl.8721/8721_djvu.txt": {
+  "kind": "reference work",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II (Central Publication Branch, Calcutta, 1932), the standard account of India’s timbers, their structure and properties",
+  "byline": "R. S. Pearson and H. P. Brown",
+  "year": 1932,
+  "href": "https://archive.org/details/dli.csl.8721",
+  "apart": false
+ },
+ "https://archive.org/stream/dli.csl.8690/8690_djvu.txt": {
+  "kind": "reference work",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. I (Central Publication Branch, Calcutta, 1932)",
+  "byline": "R. S. Pearson and H. P. Brown",
+  "year": 1932,
+  "href": "https://archive.org/details/dli.csl.8690",
+  "apart": false
+ },
+ "https://archive.org/details/in.ernet.dli.2015.175026": {
+  "kind": "reference work",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "H. Trotter’s handbook of India’s commercial timbers and their uses, revised edition",
+  "byline": "H. Trotter",
+  "year": 1941,
+  "href": "https://archive.org/details/in.ernet.dli.2015.175026",
+  "apart": false
+ },
+ "https://link.springer.com/article/10.1007/s13196-026-00420-w": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of the Indian Academy of Wood Science, peer-reviewed; its abstract read",
+  "byline": "Sharma, Mishra, Sethy and Kumar",
+  "year": 2026,
+  "href": "https://doi.org/10.1007/s13196-026-00420-w",
+  "apart": false
+ },
+ "https://archive.org/stream/dli.csl.7870/7870_djvu.txt": {
+  "kind": "reference work",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "J. S. Gamble, Flora of the Presidency of Madras, Parts V and VI",
+  "byline": "J. S. Gamble",
+  "year": 1923,
+  "href": "https://archive.org/details/dli.csl.7870",
+  "apart": false
+ },
+ "https://doi.org/10.5962/bhl.title.41437": {
+  "kind": "reference work",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "A. W. Lushington, Vernacular List of Trees, Shrubs and Woody Climbers in the Madras Presidency (Government Press, Madras, 1915), local names by district",
+  "byline": "A. W. Lushington",
+  "year": 1915,
+  "href": "https://doi.org/10.5962/bhl.title.41437",
+  "apart": false
+ },
+ "https://doi.org/10.15468/c3dx8a": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "The Royal Botanic Gardens, Kew, Economic Botany Collection’s object record, published through GBIF",
+  "byline": "Royal Botanic Gardens, Kew",
+  "href": "https://www.gbif.org/occurrence/2428992046",
+  "apart": false
  }
 }

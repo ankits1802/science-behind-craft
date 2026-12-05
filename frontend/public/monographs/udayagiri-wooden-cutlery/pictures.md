@@ -93,7 +93,7 @@ Each entry gives the file's name, the true pixel size of each file, what it show
 
 ### 6. Two more candidate woods: Carissa and Wrightia (2)
 
-- **`carissa-spinarum-fibre-pits-micrograph`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Fibre pits in both radial and tangential walls of Carissa spinarum wood, under the microscope, with 20 µm scale bars. CC BY-SA 4.0, TifNefertari, via Wikimedia Commons. Placed: chapter 4 (Inside the wood), Fig. 11 (`fig-cl-pores`).
+- **`carissa-spinarum-fibre-pits-micrograph`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Fibre pits in both radial and tangential walls of Carissa spinarum wood, under the microscope, with 20 µm scale bars. CC BY-SA 4.0, TifNefertari, via Wikimedia Commons. Not placed since round 4's InsideWood lane: Fig. 11 now shows the same specimen's (JWGw 1822) three sections from InsideWood, and the caption it needed described anatomy no held fact states.
 - **`wrightia-tinctoria-in-flower-nellore`** (`-500.jpg` 500×354, `-960.jpg` 960×680). Wrightia tinctoria in flower, photographed at Narasimha Konda near Nellore; the photographer gives its Telugu names as tella pala and reppala. CC BY 2.0, Lalithamba from India, via Wikimedia Commons. Changes: cropped to remove the watermark line at the foot. Placed: chapter 3 (Five woods, many names), as its picture `pic-wd-open` beside the text.
 
 ### 7. Wood science: grain direction, slope of grain, sawing (6)
@@ -207,3 +207,28 @@ Removed from `img/` and `credits.json`, so no longer held:
 - `carissa-spinarum-wood-specimen`: A reference board of Carissa spinarum wood from Djibouti (then the Côte française des Somalis) in the CIRAD wood collection: grey, streaked with orange-brown (03-woods)
 - `film-story-drilling-detail`: Drilling for design work, as the film names the stage: hands hold a flat blank pierced with its first openings, a detail from the film (16-reading)
 - `film-story-gouge-in-bowl`: Rough carving: the bowl of a spoon hollowed with a gouge, a detail from the film (16-reading)
+
+## Added in round 4 (the woods lane, 2026-12-05)
+
+Eight pictures for review round 3's D8: the craft's own pieces in a museum, and the woods the page had not photographed. Each is placed once.
+
+- **`kew-udayagiri-carved-spoons-carissa-carandas`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Kew Economic Botany Collection object 49583, catalogued as Carissa carandas, from Udayagiri, Nellore District: three carved spoons with pierced, scrolled handles. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428992046). Changes: cropped. Placed: chapter 3, Fig. 7 (`fig-wd-names`), beside the Carissa links.
+- **`wrightia-tinctoria-turned-lidded-pieces-kew`** (`-500.jpg` 500×500, `-960.jpg` 920×920, the crop's native width). Kew EBC object 50105, Wrightia tinctoria, from Ajmere: two turned lidded pieces of pale wood. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428996113). Changes: cropped. Placed: chapter 3, Fig. 8 (`fig-wd-scent`).
+- **`wrightia-tinctoria-stem-section-kew`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Kew EBC object 50216, Wrightia tinctoria, India: a cut piece, pale wood inside dark bark, with its label ("Kala Kora, India") and a 3 cm scale. CC BY 4.0, Royal Botanic Gardens, Kew, via GBIF (occurrence 2428996436). Placed: chapter 3, Fig. 8 (`fig-wd-scent`).
+- **`wrightia-tinctoria-end-grain-1932`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Pearson and Brown, Commercial Timbers of India, vol. II (1932), plate 235: the end grain at ten times. Public domain, via the Internet Archive (dli.csl.8721, page n295). Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 12 (`fig-cl-lens`), beside neem's plate (moved from Fig. 11 by the InsideWood lane).
+- **`gardenia-lucida-end-grain-1932`**, **`gardenia-gummifera-end-grain-1932`**, **`gardenia-latifolia-end-grain-1932`** (each `-500.jpg` 500×333, `-960.jpg` 960×640). The same volume's plates 210, 211 and 212 (pages n157, n161, n165): each Gardenia's end grain at ten times. Public domain, via the Internet Archive. Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 12 (`fig-cl-lens`).
+- **`neem-end-grain-1932`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Pearson and Brown, vol. I (1932), plate 87, Azadirachta indica: the end grain at ten times. Public domain, via the Internet Archive (dli.csl.8690, page n451). Changes: cropped to the photograph, made grey. Placed: chapter 4, Fig. 12 (`fig-cl-lens`).
+
+The plates are cut from the photograph alone: the scans' Central Secretariat Library emblem and "CSL" mark, the plate captions and the distribution maps below them are left out. Each was median-filtered lightly before resizing, to keep the 500 px files near 20 KB; the 110× photomicrographs on the facing pages were not taken.
+
+## Added in round 4 (the InsideWood lane, 2026-12-05)
+
+Thirteen micrographs from InsideWood (https://insidewood.lib.ncsu.edu/), used with the permission the owner obtained from InsideWood ("use insidewoods photographs, I got permission from them"). Each credit names InsideWood, NC State University Libraries, the citation InsideWood asks for ("InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/") and, as its Citing Us page asks, the photographer and their institution. Each was cropped (square for the sections), made grey, median-filtered at radius 3 before resizing and written with mozjpeg at quality 62. Captions name the species, the section and InsideWood's recorded lens, and nothing else. Each is placed once.
+
+- **`carissa-spinarum-cross-section-insidewood`**, **`carissa-spinarum-tangential-section-insidewood`**, **`carissa-spinarum-radial-section-insidewood`** (each `-500.jpg` 500×500, `-960.jpg` 960×960). Carissa spinarum, specimen JWGw 1822, lens ×5; photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut. InsideWood images 78706, 78708, 78707. The burned-in 100 µm bar is cropped out. Placed: chapter 4, Fig. 11 (`fig-cl-pores`).
+- **`wrightia-tinctoria-cross-section-insidewood`**, **`-tangential-section-`**, **`-radial-section-`** (each 500×500 and 960×960). Wrightia tinctoria, specimen FPAw 11352, lens ×10; Jugo Ilic, CSIRO. Images 14855, 14856, 14857. Placed: Fig. 11.
+- **`eugenia-jambolana-cross-section-insidewood`**, **`-tangential-section-`**, **`-radial-section-`** (each 500×500 and 960×960). Syzygium cumini, which InsideWood also lists as Eugenia jambolana (Lushington's Naradi), specimen FPAw 27077, lens ×10; Jugo Ilic, CSIRO. Images 19648, 19649, 19650. Placed: Fig. 11.
+- **`neem-cross-section-insidewood`**, **`neem-tangential-section-insidewood`**, **`neem-radial-section-insidewood`** (each 500×500 and 960×960). Azadirachta indica, specimen FPAw d.132, lens ×10; Jugo Ilic, CSIRO. Images 18147, 18148, 18149. Placed: Fig. 11.
+- **`gardenia-turgida-end-grain-insidewood`** (`-500.jpg` 500×333, `-960.jpg` 960×640). Ceriscoides turgida, which InsideWood also lists as Gardenia turgida (Gamble's yerra bikki), specimen LIGNUM AM-LA 075, the end grain at lens ×1.5; photographed by Raimund Aichbauer, International Wood Collectors Society. Image 88034, cropped below the bark. Placed: chapter 4, Fig. 12 (`fig-cl-lens`), beside the three Gardenias' plates.
+
+Not held by InsideWood: Erythroxylum monogynum and Carissa carandas (no description); Gardenia latifolia, G. gummifera and G. resinifera (G. lucida) are described there with no image.
