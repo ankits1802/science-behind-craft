@@ -40,6 +40,24 @@ When your chapters are otherwise done, merge `deploy/craft/Bamboo-Root-Carving` 
 - An artisan's words are quoted as craft knowledge, credited to "a Tripura bamboo root carver at the Centre's 2026 workshop". Never quote personal details: family, deaths, money of a named person.
 - A piece's photograph credits its maker by name.
 
+## The lanes and their chapters
+
+| Lane | Chapters |
+|---|---|
+| open | masthead, 01-answer, 02-work |
+| matter | 03-barak, 04-inside |
+| age | 05-age, 06-harvest |
+| form | 07-form, 08-making |
+| keeping | 09-keeping |
+| land | 10-land |
+| history | 11-history, 12-market |
+| people | 13-people, 15-kin |
+| tail | 14-what-if, 16-reading, 17-differ (a part set inside Sources, class `kv-part`) |
+
+**The traced figure.** The open lane traces one piece from its photograph into SVG, once (lesson 23): the head whose fine roots are its hair, `workshop-tribal-elder-with-upward-root-hair-bust-1umpkz`, or the one the storyboard's Fig. 1 names. Every later drawing of a piece copies those paths from `chapters/01-answer.html`.
+
+**Stitch command:** `node .claude/craft-memory/crafts/Bamboo-Root-Carving/stitch.mjs --fetch --strict`. The people lane adds the kin crafts' `--with` flags and writes the full command into its notes.
+
 ## Where you work
 
 - **Alone.** Spawn no subagents and no forks: the lead keeps at most five agents running at once.
