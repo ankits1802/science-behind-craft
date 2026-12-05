@@ -175,9 +175,6 @@ Each entry gives the file's name, the true pixel size of each file, what it show
 ## Cut from the page in fix round 1
 
 Removed from `img/` and `credits.json`, so no longer held:
-- `wood-samples-sixteen`, `sapwood-and-heartwood-board`, `end-grain-growth-rings` and `end-grain-oak-checks`: stock photographs that disclaimed their own subject (review round 1, D74);
-- `map-udayagiri-mandal-in-nellore`: the low-resolution pre-2022 mandal map (D49);
-- `udayagiri-fort-carved-pillar-figure`, `udayagiri-paruveta-mandapam` and `butterworth-atmakur-9-annamasamudrampeta-inscription`: placed beside the temple history and the saint's biography that chapter 11 cut (D52, D53).
 
 ## Gaps: subjects with no picture
 
@@ -204,3 +201,9 @@ Removed from `img/` and `credits.json`, so no longer held:
 - Near-duplicates among YVSREDDY's 40 Udayagiri Fort photographs (2012) and Shagil Muzhappilangad's 2025 series of about 60.
 - *Gardenia resinifera* pictures: the Telugu name a source gives for it is "konda manga", not bikki.
 - Commons `62 Fibres with distinctly bordered pits` (TifNefertari): the sister of the *Carissa* micrograph kept.
+
+## Added in review round 3
+
+- `carissa-spinarum-wood-specimen`: A reference board of Carissa spinarum wood from Djibouti (then the Côte française des Somalis) in the CIRAD wood collection: grey, streaked with orange-brown (03-woods)
+- `film-story-drilling-detail`: Drilling for design work, as the film names the stage: hands hold a flat blank pierced with its first openings, a detail from the film (16-reading)
+- `film-story-gouge-in-bowl`: Rough carving: the bowl of a spoon hollowed with a gouge, a detail from the film (16-reading)
