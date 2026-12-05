@@ -1562,6 +1562,118 @@
       "via": null,
       "retrieved": "2026-12-05",
       "changes": "cropped"
+    },
+    "kew-udayagiri-carved-spoons-carissa-carandas": {
+      "files": [
+        "kew-udayagiri-carved-spoons-carissa-carandas-500.jpg",
+        "kew-udayagiri-carved-spoons-carissa-carandas-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 49583, catalogued as Carissa carandas, from Udayagiri, Nellore District: three carved spoons with pierced, scrolled handles",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428992046",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "wrightia-tinctoria-turned-lidded-pieces-kew": {
+      "files": [
+        "wrightia-tinctoria-turned-lidded-pieces-kew-500.jpg",
+        "wrightia-tinctoria-turned-lidded-pieces-kew-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 50105, Wrightia tinctoria, from Ajmere: two turned lidded pieces of pale wood",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428996113",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": "cropped"
+    },
+    "wrightia-tinctoria-stem-section-kew": {
+      "files": [
+        "wrightia-tinctoria-stem-section-kew-500.jpg",
+        "wrightia-tinctoria-stem-section-kew-960.jpg"
+      ],
+      "shows": "Kew Economic Botany Collection object 50216, Wrightia tinctoria, India: a cut piece, pale wood inside dark bark, with its label and a 3 cm scale",
+      "author": "Royal Botanic Gardens, Kew",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.gbif.org/occurrence/2428996436",
+      "via": "GBIF",
+      "retrieved": "2026-12-05",
+      "changes": null
+    },
+    "wrightia-tinctoria-end-grain-1932": {
+      "files": [
+        "wrightia-tinctoria-end-grain-1932-500.jpg",
+        "wrightia-tinctoria-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 235, Wrightia tinctoria: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n295",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-lucida-end-grain-1932": {
+      "files": [
+        "gardenia-lucida-end-grain-1932-500.jpg",
+        "gardenia-lucida-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 210, Gardenia lucida: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n157",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-gummifera-end-grain-1932": {
+      "files": [
+        "gardenia-gummifera-end-grain-1932-500.jpg",
+        "gardenia-gummifera-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 211, Gardenia gummifera: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n161",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "gardenia-latifolia-end-grain-1932": {
+      "files": [
+        "gardenia-latifolia-end-grain-1932-500.jpg",
+        "gardenia-latifolia-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 212, Gardenia latifolia: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. II, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8721/page/n165",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
+    },
+    "neem-end-grain-1932": {
+      "files": [
+        "neem-end-grain-1932-500.jpg",
+        "neem-end-grain-1932-960.jpg"
+      ],
+      "shows": "Plate 87, Azadirachta indica, neem: the end grain at ten times",
+      "author": "R. S. Pearson and H. P. Brown, Commercial Timbers of India, vol. I, Calcutta, 1932",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0",
+      "source": "https://archive.org/details/dli.csl.8690/page/n451",
+      "via": "Internet Archive",
+      "retrieved": "2026-12-05",
+      "changes": "cropped to the photograph, made grey"
     }
   }
 }
