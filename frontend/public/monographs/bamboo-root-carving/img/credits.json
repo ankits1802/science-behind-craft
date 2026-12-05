@@ -1,226 +1,941 @@
 {
-  "toolkit-chisels-labelled": {
-    "files": [
-      "toolkit-chisels-labelled-500.jpg",
-      "toolkit-chisels-labelled-960.jpg"
-    ],
-    "shows": "Chisels and gouges from a Tripura bamboo root carver's kit, each labelled by hand",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "toolkit-fine-tools-labelled": {
-    "files": [
-      "toolkit-fine-tools-labelled-500.jpg",
-      "toolkit-fine-tools-labelled-960.jpg"
-    ],
-    "shows": "Fine carving tools from a Tripura bamboo root carver's kit, each labelled by hand",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "toolkit-flat-chisels": {
-    "files": [
-      "toolkit-flat-chisels-500.jpg",
-      "toolkit-flat-chisels-960.jpg"
-    ],
-    "shows": "Flat chisels from a Tripura bamboo root carver's kit",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "toolkit-gouges-labelled": {
-    "files": [
-      "toolkit-gouges-labelled-500.jpg",
-      "toolkit-gouges-labelled-960.jpg"
-    ],
-    "shows": "Gouges from a Tripura bamboo root carver's kit, each labelled by hand",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "toolkit-hammer": {
-    "files": [
-      "toolkit-hammer-500.jpg",
-      "toolkit-hammer-960.jpg"
-    ],
-    "shows": "The hammer from a Tripura bamboo root carver's kit",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "toolkit-kit-laid-out": {
-    "files": [
-      "toolkit-kit-laid-out-500.jpg",
-      "toolkit-kit-laid-out-960.jpg"
-    ],
-    "shows": "A Tripura bamboo root carver's full kit laid out on paper, each tool labelled by hand in Bengali",
-    "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "taken from the documentation, resized"
-  },
-  "workshop-goddess-durga-face-bamboo-root-carving-18xt6e": {
-    "files": [
-      "workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg",
-      "workshop-goddess-durga-face-bamboo-root-carving-18xt6e-960.jpg"
-    ],
-    "shows": "Goddess Durga Face Bamboo Root Carving, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
-    "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-lord-hanuman-bamboo-root-bust-1rk8xi": {
-    "files": [
-      "workshop-lord-hanuman-bamboo-root-bust-1rk8xi-500.jpg",
-      "workshop-lord-hanuman-bamboo-root-bust-1rk8xi-960.jpg"
-    ],
-    "shows": "Lord Hanuman Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
-    "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1rK8XIJ4ZKmb9i-n-1TdQG1sS-FXsJx8l/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj": {
-    "files": [
-      "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj-500.jpg",
-      "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj-960.jpg"
-    ],
-    "shows": "Lord Krishna Playing Flute Bamboo Root Carving, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
-    "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1iAtFjz6QQo4-RPtzkIt5pDyi0v3_-2le/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-lord-shiva-bamboo-root-bust-1cvlzx": {
-    "files": [
-      "workshop-lord-shiva-bamboo-root-bust-1cvlzx-500.jpg",
-      "workshop-lord-shiva-bamboo-root-bust-1cvlzx-960.jpg"
-    ],
-    "shows": "Lord Shiva Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
-    "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b": {
-    "files": [
-      "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b-500.jpg",
-      "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b-960.jpg"
-    ],
-    "shows": "Lord Shiva with Snake on Jata Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
-    "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1d146BJ6AF1aeZX3EzU72-0h0eT-K7R8C/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr": {
-    "files": [
-      "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr-500.jpg",
-      "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr-960.jpg"
-    ],
-    "shows": "Radha Krishna Polished Bamboo Root Idol, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-    "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/18vmcRgPaBPRrc6vCQdJHz9vJVR3klSeh/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm": {
-    "files": [
-      "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm-500.jpg",
-      "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm-960.jpg"
-    ],
-    "shows": "Shiva Parvati Dual Face Bamboo Root Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-    "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-traditional-bamboo-face-wall-mask-1zusfz": {
-    "files": [
-      "workshop-traditional-bamboo-face-wall-mask-1zusfz-500.jpg",
-      "workshop-traditional-bamboo-face-wall-mask-1zusfz-960.jpg"
-    ],
-    "shows": "Traditional Bamboo Face Wall Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-    "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1ZuSFzH8JoETPe8E5W2NBoLFQB_zFKJBr/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-traditional-bamboo-headdress-face-mask-15da4m": {
-    "files": [
-      "workshop-traditional-bamboo-headdress-face-mask-15da4m-500.jpg",
-      "workshop-traditional-bamboo-headdress-face-mask-15da4m-960.jpg"
-    ],
-    "shows": "Traditional Bamboo Headdress Face Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-    "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/15DA4M-2gIgQp2Eq8DUVGZzdF-Ql9JzXs/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
-  },
-  "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz": {
-    "files": [
-      "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-500.jpg",
-      "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-960.jpg"
-    ],
-    "shows": "Tribal Elder with Upward Root Hair Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-    "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-    "licence": "IIT Kharagpur project documentation",
-    "licenceUrl": null,
-    "source": "https://drive.google.com/file/d/1UMpKznXhcyW81ER4s53T49sJ9lYlGgTp/view",
-    "via": "the Centre's project Drive",
-    "retrieved": "2026-12-05",
-    "changes": "resized"
+  "schemaVersion": 1,
+  "pictures": {
+    "agartala-bamboo-cane-institute": {
+      "files": [
+        "agartala-bamboo-cane-institute-500.jpg",
+        "agartala-bamboo-cane-institute-960.jpg"
+      ],
+      "shows": "The Minister of State for Textiles visiting the Bamboo and Cane Development Institute at Lichubagan, Agartala, 8 April 2016",
+      "author": "Ministry of Textiles, Government of India (PIB)",
+      "licence": "GODL-India",
+      "licenceUrl": "https://www.data.gov.in/Godl",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Minister_of_State_for_Textiles_(Independent_Charge),_Shri_Santosh_Kumar_visiting_the_Bamboo_and_Cane_Development_Institute,_at_Lichubagan,_in_Agartala_(1).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "agartala-ujjayanta-palace": {
+      "files": [
+        "agartala-ujjayanta-palace-500.jpg",
+        "agartala-ujjayanta-palace-960.jpg"
+      ],
+      "shows": "The left facade of Ujjayanta Palace, Agartala, the state museum of Tripura and former royal palace, 18 February 2025",
+      "author": "Kingshuk Mondal",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Left_Facade_of_Ujjayanta_Palace,_Agartala,_Tripura_02.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-culm-base-roots-philippines": {
+      "files": [
+        "bamboo-culm-base-roots-philippines-500.jpg",
+        "bamboo-culm-base-roots-philippines-960.jpg"
+      ],
+      "shows": "Bamboo root, tagged Philippines, 30 December 2006 (species not recorded)",
+      "author": "paulshaffner",
+      "licence": "CC BY 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/",
+      "source": "https://www.flickr.com/photos/16863429@N00/339770088",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-cut-culm-root-ring-sarasota": {
+      "files": [
+        "bamboo-cut-culm-root-ring-sarasota-500.jpg",
+        "bamboo-cut-culm-root-ring-sarasota-960.jpg"
+      ],
+      "shows": "Bamboo roots, tagged botanical gardens, Sarasota, Florida, 8 May 2006 (species not recorded)",
+      "author": "Kai Schreiber",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/50457550@N00/161518119",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-root-mass-ucla": {
+      "files": [
+        "bamboo-root-mass-ucla-500.jpg",
+        "bamboo-root-mass-ucla-960.jpg"
+      ],
+      "shows": "Bamboo Root 23: a bamboo root, tagged UCLA, 2007 (species and place not recorded)",
+      "author": "38°",
+      "licence": "CC BY-NC 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/2.0/",
+      "source": "https://www.flickr.com/photos/28956333@N00/16574548577",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-roots-at-shoot-base": {
+      "files": [
+        "bamboo-roots-at-shoot-base-500.jpg",
+        "bamboo-roots-at-shoot-base-960.jpg"
+      ],
+      "shows": "Bamboo roots at the base of a shoot, in water, 13 April 2010 (species and place not recorded)",
+      "author": "Ishikawa Ken",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/21518596@N00/4520595150",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-vascular-bundle-sem": {
+      "files": [
+        "bamboo-vascular-bundle-sem-500.jpg",
+        "bamboo-vascular-bundle-sem-960.jpg"
+      ],
+      "shows": "Scanning electron micrograph of the transverse section of a pyrolysed bamboo cane, with a 100 µm scale bar, 9 November 2015 (species not recorded)",
+      "author": "Giulio Scocchi",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Spooky_Bamboo.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "bamboo-white-rot-hyphae": {
+      "files": [
+        "bamboo-white-rot-hyphae-500.jpg"
+      ],
+      "shows": "White rot hyphae penetrating a fibre lumen of the bamboo Gigantochloa scortechinii, cross-section, x618 (Hamid et al. 2012, International Journal of Forestry Research)",
+      "author": "Norul Hisham Hamid, Othman Sulaiman, Azmy Mohammad, Norasikin Ahmad Ludin",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:White-rot-hyphae-penetration-in-fibre-lumen-cross-section-618x.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "barak-bamboo-clump-assam": {
+      "files": [
+        "barak-bamboo-clump-assam-500.jpg",
+        "barak-bamboo-clump-assam-960.jpg"
+      ],
+      "shows": "A clump of bhaluka bamboo, Bambusa balcooa, in a forest of Assam, 11 January 2021 (barak bamboo, Assam)",
+      "author": "দিব্য দত্ত (Dibya Dutta)",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bambusa_balcooa_(Assam).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "barak-bamboo-clump-west-bengal": {
+      "files": [
+        "barak-bamboo-clump-west-bengal-500.jpg",
+        "barak-bamboo-clump-west-bengal-960.jpg"
+      ],
+      "shows": "A bamboo recorded as Bambusa balcooa at Bally, West Bengal, 29 March 2021 (identification not yet confirmed)",
+      "author": "Prosenjit Dawn",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/189229279",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "barak-bamboo-culm-micrographs-jiyas-2023": {
+      "files": [
+        "barak-bamboo-culm-micrographs-jiyas-2023-500.jpg",
+        "barak-bamboo-culm-micrographs-jiyas-2023-960.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, from the radially outer portion (left) to the centre (right) (Jiyas et al. 2023, Scientific Reports, Fig. 5a, d and g)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panels a, d and g cut out and set side by side"
+    },
+    "barak-bamboo-culm-section-jiyas-2023": {
+      "files": [
+        "barak-bamboo-culm-section-jiyas-2023-500.jpg",
+        "barak-bamboo-culm-section-jiyas-2023-960.jpg"
+      ],
+      "shows": "Bambusa balcooa from the Bambusetum of JNTBGRI, Kerala: (a) the plant, (b) a culm section, (c, d) the top of the culm's cross-section, showing the fibre orientation (Jiyas et al. 2023, Scientific Reports, Fig. 3)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "barak-bamboo-culm-sikkim": {
+      "files": [
+        "barak-bamboo-culm-sikkim-500.jpg",
+        "barak-bamboo-culm-sikkim-960.jpg"
+      ],
+      "shows": "Bambusa balcooa at Namchi, Sikkim, 25 August 2010, a research-grade record (barak bamboo, Sikkim)",
+      "author": "Matt Saunders",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/305474154",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "barak-bamboo-gamble-1896-plate-39": {
+      "files": [
+        "barak-bamboo-gamble-1896-plate-39-500.jpg",
+        "barak-bamboo-gamble-1896-plate-39-960.jpg"
+      ],
+      "shows": "Bambusa balcooa Roxb., Plate 39 of J. S. Gamble, The Bambuseae of British India, Annals of the Royal Botanic Garden, Calcutta, vol. 7 (1896): leaf-branch, part of flower-panicle, culm-sheaths, leaf-sheath, spikelet and its parts, drawn from Calcutta Botanic Garden specimens and, for the panicle, Mann's Goalpara specimens",
+      "author": "J. S. Gamble, Annals of the Royal Botanic Garden, Calcutta, 1896",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://archive.org/details/mobot31753002133202/page/n200",
+      "via": "Internet Archive (Missouri Botanical Garden copy)",
+      "retrieved": "2026-12-06",
+      "changes": "contrast raised"
+    },
+    "barak-bamboo-herbarium-auckland": {
+      "files": [
+        "barak-bamboo-herbarium-auckland-500.jpg",
+        "barak-bamboo-herbarium-auckland-960.jpg"
+      ],
+      "shows": "Herbarium sheet of Bambusa balcooa Roxb., Auckland War Memorial Museum AK339903",
+      "author": "R. O. Gardner, Auckland Museum",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bambusa_._balcooa_Roxb._(AM_AK339903).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "dinoderus-bamboos-tunnelled-stebbing-1914": {
+      "files": [
+        "dinoderus-bamboos-tunnelled-stebbing-1914-500.jpg",
+        "dinoderus-bamboos-tunnelled-stebbing-1914-960.jpg"
+      ],
+      "shows": "Bamboos tunnelled into by the bamboo-borer, Dinoderus minutus: Plate II of E. P. Stebbing, Indian Forest Insects of Economic Importance: Coleoptera (1914)",
+      "author": "E. P. Stebbing (1914), Internet Archive Book Images",
+      "licence": "No known copyright restrictions",
+      "licenceUrl": "https://www.flickr.com/commons/usage/",
+      "source": "https://commons.wikimedia.org/wiki/File:Indian_forest_insects_of_economic_importance._Coleoptera_(1914)_(14596267600).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "dinoderus-minutus-dorsal-zookeys": {
+      "files": [
+        "dinoderus-minutus-dorsal-zookeys-500.jpg",
+        "dinoderus-minutus-dorsal-zookeys-960.jpg"
+      ],
+      "shows": "Dinoderus minutus, dorsal view (Sittichaya et al. 2009, ZooKeys 26)",
+      "author": "Wisut Sittichaya, Roger A. Beaver, Lan-Yu Liu, Aran Ngampongsai",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dinoderus_minutus_(dorsal_view).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "dinoderus-minutus-helmore": {
+      "files": [
+        "dinoderus-minutus-helmore-500.jpg",
+        "dinoderus-minutus-helmore-960.jpg"
+      ],
+      "shows": "Dinoderus minutus (Coleoptera: Bostrichidae), drawn by Des Helmore",
+      "author": "Desmond W. Helmore, Manaaki Whenua – Landcare Research",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:COLE_Bostrichidae_Dinoderus_minutus.png",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": "flattened onto white"
+    },
+    "kin-bengal-bamboo-root-face-1": {
+      "files": [
+        "kin-bengal-bamboo-root-face-1-500.jpg",
+        "kin-bengal-bamboo-root-face-1-960.jpg"
+      ],
+      "shows": "Bamboo root carving art, 2 December 2023 (filed under Art of West Bengal)",
+      "author": "Salil Kumar Mukherjee",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_root_carving_art.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "kin-bengal-bamboo-root-face-2": {
+      "files": [
+        "kin-bengal-bamboo-root-face-2-500.jpg",
+        "kin-bengal-bamboo-root-face-2-960.jpg"
+      ],
+      "shows": "Bamboo root carving art, 2 December 2023 (filed under Art of West Bengal)",
+      "author": "Salil Kumar Mukherjee",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_root_carving_art_2.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "kin-durga-bamboo-root-india": {
+      "files": [
+        "kin-durga-bamboo-root-india-500.jpg",
+        "kin-durga-bamboo-root-india-960.jpg"
+      ],
+      "shows": "The goddess Durga carved from the root of bamboo, from India, 19 December 2008 (no place in India recorded)",
+      "author": "Niharb",
+      "licence": "CC BY-NC-ND 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-nd/2.0/",
+      "source": "https://www.flickr.com/photos/9802284@N03/3186490095",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "kin-hoi-an-bamboo-root-carver": {
+      "files": [
+        "kin-hoi-an-bamboo-root-carver-500.jpg",
+        "kin-hoi-an-bamboo-root-carver-960.jpg"
+      ],
+      "shows": "Bamboo roots carving, shot in Hoi An, Vietnam, 21 May 2014 (for comparison)",
+      "author": "Eye - the world through my I",
+      "licence": "CC BY-NC-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc-sa/2.0/",
+      "source": "https://www.flickr.com/photos/35080823@N03/14233852002",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "kin-yercaud-bamboo-root-face": {
+      "files": [
+        "kin-yercaud-bamboo-root-face-500.jpg",
+        "kin-yercaud-bamboo-root-face-960.jpg"
+      ],
+      "shows": "Bamboo roots made as a female face, Regent Hill, Yercaud, Salem, Tamil Nadu, 3 March 2015",
+      "author": "Yercaud-elango",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_root-1-The_regent_hill-yercaud-salem-India.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "leptomorph-rhizome-phyllostachys": {
+      "files": [
+        "leptomorph-rhizome-phyllostachys-500.jpg",
+        "leptomorph-rhizome-phyllostachys-960.jpg"
+      ],
+      "shows": "The rhizome of Phyllostachys bambusoides, dug out and rinsed, with a culm at its centre, 19 July 2011 (a running bamboo, for comparison)",
+      "author": "Armin Kübelbeck",
+      "licence": "CC BY-SA 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_Rhizome_02.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "muli-culm-tura-meghalaya": {
+      "files": [
+        "muli-culm-tura-meghalaya-500.jpg",
+        "muli-culm-tura-meghalaya-960.jpg"
+      ],
+      "shows": "A culm recorded as Melocanna baccifera in Tura Division, Meghalaya, 24 August 2026 (identification not yet confirmed)",
+      "author": "Khushi Choudhary",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/394096564",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "muli-florets-koshy-2022": {
+      "files": [
+        "muli-florets-koshy-2022-500.jpg",
+        "muli-florets-koshy-2022-960.jpg"
+      ],
+      "shows": "Melocanna baccifera florets: (A) male, (B) female, (C) bisexual, showing protogyny, in the Bambusetum of JNTBGRI, Kerala (Koshy et al. 2022, PLOS ONE, Fig. 1A-C)",
+      "author": "Koshy K. C., Gopakumar B., Sebastian A., Nair A. S., Johnson A. J., Govindan B., Baby S.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1371/journal.pone.0277341",
+      "via": "PLOS ONE",
+      "retrieved": "2026-12-06",
+      "changes": "cropped to panels A to C"
+    },
+    "muli-fruit-brandis-1906-fig-199": {
+      "files": [
+        "muli-fruit-brandis-1906-fig-199-500.jpg",
+        "muli-fruit-brandis-1906-fig-199-960.jpg"
+      ],
+      "shows": "Melocanna bambusoides Trin.: the fruit and, on the right, the germinating fruit, half natural size (Fig. 199 of Dietrich Brandis, Indian Trees, 1906, p. 682)",
+      "author": "Dietrich Brandis, Indian Trees (1906)",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://archive.org/details/CUbiodiversity690553/page/n712",
+      "via": "Internet Archive (Cornell University Library copy)",
+      "retrieved": "2026-12-06",
+      "changes": "cropped to the figure"
+    },
+    "muli-fruits-koshy-2022": {
+      "files": [
+        "muli-fruits-koshy-2022-500.jpg",
+        "muli-fruits-koshy-2022-960.jpg"
+      ],
+      "shows": "Melocanna baccifera fruits on a clump in the Bambusetum of JNTBGRI, Kerala, whose clumps came from north-east and north-west India (Koshy et al. 2022, PLOS ONE, Fig. 3A)",
+      "author": "Koshy K. C., Gopakumar B., Sebastian A., Nair A. S., Johnson A. J., Govindan B., Baby S.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1371/journal.pone.0277341",
+      "via": "PLOS ONE",
+      "retrieved": "2026-12-06",
+      "changes": "cropped to panel A"
+    },
+    "muli-gamble-1896-plate-105": {
+      "files": [
+        "muli-gamble-1896-plate-105-500.jpg",
+        "muli-gamble-1896-plate-105-960.jpg"
+      ],
+      "shows": "Melocanna bambusoides Trin., Plate 105 of J. S. Gamble, The Bambuseae of British India (1896): leaf-branch with flowers, part of flower-panicle, culm-sheath, spikelet and its parts, and the caryopsis (8, 9); drawn by M. Idrees, lithograph by K. P. Dass",
+      "author": "J. S. Gamble, Annals of the Royal Botanic Garden, Calcutta, 1896",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://archive.org/details/mobot31753002133202/page/n266",
+      "via": "Internet Archive (Missouri Botanical Garden copy)",
+      "retrieved": "2026-12-06",
+      "changes": "contrast raised"
+    },
+    "muli-shoots-kannur": {
+      "files": [
+        "muli-shoots-kannur-500.jpg",
+        "muli-shoots-kannur-960.jpg"
+      ],
+      "shows": "Running bamboo, Melocanna baccifera, Kannur, Kerala, 12 January 2025 (muli, planted in Kerala)",
+      "author": "George Muttathil Pulikurumba",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:റണ്ണിംഗ്_ബാംബൂ_(Melocanna_baccifera).jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "muli-stand-aizawl-mizoram": {
+      "files": [
+        "muli-stand-aizawl-mizoram-500.jpg",
+        "muli-stand-aizawl-mizoram-960.jpg"
+      ],
+      "shows": "A bamboo stand recorded as Melocanna baccifera at Aizawl, Mizoram, 27 April 2025 (identification not yet confirmed)",
+      "author": "Angom",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/274928601",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-dai-bamboo-root-rice-pot": {
+      "files": [
+        "museum-dai-bamboo-root-rice-pot-500.jpg",
+        "museum-dai-bamboo-root-rice-pot-960.jpg"
+      ],
+      "shows": "A Dai bamboo-root rice pot, Yunnan Nationalities Museum, Kunming, Yunnan, China (for comparison)",
+      "author": "Daderot",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Tools_and_utensils_in_the_Yunnan_Nationalities_Museum_-_DSC03617.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-dongfang-shuo-spurlock": {
+      "files": [
+        "museum-dongfang-shuo-spurlock-500.jpg",
+        "museum-dongfang-shuo-spurlock-960.jpg"
+      ],
+      "shows": "Dongfang Shuo, Jiading School, China, Qing dynasty, Kangxi period, early 1700s, bamboo root, Spurlock Museum, University of Illinois (for comparison)",
+      "author": "Daderot",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Dongfang_Shuo,_Jiading_School,_China,_Qing_dynasty,_Kangxi_Period,_early_1700s,_bamboo_root_-_Spurlock_Museum,_UIUC_-_DSC05951.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-met-root-carving": {
+      "files": [
+        "museum-met-root-carving-500.jpg",
+        "museum-met-root-carving-960.jpg"
+      ],
+      "shows": "Root carving, bamboo, China, 19th century, Metropolitan Museum of Art 2015.500.6.1, gift of Florence and Herbert Irving (for comparison)",
+      "author": "The Metropolitan Museum of Art",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Root_carving_MET_DP701726.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-mountain-procession-asian-art": {
+      "files": [
+        "museum-mountain-procession-asian-art-500.jpg",
+        "museum-mountain-procession-asian-art-960.jpg"
+      ],
+      "shows": "Mountain scene (procession), China, Qing dynasty, 1644-1911, bamboo root, Asian Art Museum of San Francisco (for comparison)",
+      "author": "Daderot",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Mountain_scene_(procession),_China,_Qing_dynasty,_1644-1911_AD,_bamboo_root_-_Asian_Art_Museum_of_San_Francisco_-_DSC01561.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-rejoicing-monk-louvre": {
+      "files": [
+        "museum-rejoicing-monk-louvre-500.jpg",
+        "museum-rejoicing-monk-louvre-960.jpg"
+      ],
+      "shows": "Rejoicing monk, early 19th century, Hou Sonyin, Jiading school, China (?), bamboo root, Louvre TH 347 (for comparison)",
+      "author": "Ted1968",
+      "licence": "CC0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Rejoicing_monk_-_early_19th_century_-_Hou_Sonyin_-_Jiading_school_-_China_-_Louvre_-_TH_347.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "museum-shoki-bamboo-root-peabody": {
+      "files": [
+        "museum-shoki-bamboo-root-peabody-500.jpg",
+        "museum-shoki-bamboo-root-peabody-960.jpg"
+      ],
+      "shows": "Shoki the Demon Queller, carved bamboo root, Japan, 1800s, Peabody Essex Museum, Salem, Massachusetts (for comparison)",
+      "author": "Daderot",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Shoki_the_Demon_Queller,_Japan,_1800s_AD,_carved_bamboo_root_-_Peabody_Essex_Museum_-_DSC07492.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "rhizome-forms-eb1911": {
+      "files": [
+        "rhizome-forms-eb1911-500.jpg"
+      ],
+      "shows": "Rhizome of bamboo: A, B, C, D, successive series of axes, the last bearing aerial culms, much reduced (Encyclopaedia Britannica, 11th edition, 1911, Grasses, Fig. 1)",
+      "author": "Encyclopaedia Britannica (1911)",
+      "licence": "Public domain",
+      "licenceUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:EB1911_-_Grasses_Fig._1.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "toolkit-chisels-labelled": {
+      "files": [
+        "toolkit-chisels-labelled-500.jpg",
+        "toolkit-chisels-labelled-960.jpg"
+      ],
+      "shows": "Chisels and gouges from a Tripura bamboo root carver's kit, each labelled by hand",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "toolkit-fine-tools-labelled": {
+      "files": [
+        "toolkit-fine-tools-labelled-500.jpg",
+        "toolkit-fine-tools-labelled-960.jpg"
+      ],
+      "shows": "Fine carving tools from a Tripura bamboo root carver's kit, each labelled by hand",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "toolkit-flat-chisels": {
+      "files": [
+        "toolkit-flat-chisels-500.jpg",
+        "toolkit-flat-chisels-960.jpg"
+      ],
+      "shows": "Flat chisels from a Tripura bamboo root carver's kit",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "toolkit-gouges-labelled": {
+      "files": [
+        "toolkit-gouges-labelled-500.jpg",
+        "toolkit-gouges-labelled-960.jpg"
+      ],
+      "shows": "Gouges from a Tripura bamboo root carver's kit, each labelled by hand",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "toolkit-hammer": {
+      "files": [
+        "toolkit-hammer-500.jpg",
+        "toolkit-hammer-960.jpg"
+      ],
+      "shows": "The hammer from a Tripura bamboo root carver's kit",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "toolkit-kit-laid-out": {
+      "files": [
+        "toolkit-kit-laid-out-500.jpg",
+        "toolkit-kit-laid-out-960.jpg"
+      ],
+      "shows": "A Tripura bamboo root carver's full kit laid out on paper, each tool labelled by hand in Bengali",
+      "author": "Photograph from the Centre's toolkit documentation, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "taken from the documentation, resized"
+    },
+    "tripura-bailing": {
+      "files": [
+        "tripura-bailing-500.jpg",
+        "tripura-bailing-960.jpg"
+      ],
+      "shows": "A Bailing from Tripura, 22 September 2018",
+      "author": "Tibra44",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bailing.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-bridge-labancherra": {
+      "files": [
+        "tripura-bamboo-bridge-labancherra-500.jpg",
+        "tripura-bamboo-bridge-labancherra-960.jpg"
+      ],
+      "shows": "A bamboo bridge at Labancherra, Manu, Dhalai district, Tripura, which connects interior tribal habitations to the motorable road, 6 January 2015",
+      "author": "Piyushozarde",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bamboo_bridge_at_Labancherra_Manu_Dhalai_Tripura_India.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-clump-kanchanpur": {
+      "files": [
+        "tripura-bamboo-clump-kanchanpur-500.jpg",
+        "tripura-bamboo-clump-kanchanpur-960.jpg"
+      ],
+      "shows": "A bamboo clump recorded as Bambusa vulgaris at Paschim Lalchari, Kanchanpur, Tripura (a casual record, no date given)",
+      "author": "Razhene Khao",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/324332132",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-clump-tepania": {
+      "files": [
+        "tripura-bamboo-clump-tepania-500.jpg",
+        "tripura-bamboo-clump-tepania-960.jpg"
+      ],
+      "shows": "A bamboo clump (Bambusoideae, identification not yet confirmed) at Tepania Eco Park, Tripura, 15 May 2022",
+      "author": "Karthik Thrikkadeeri",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://www.inaturalist.org/observations/124515631",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-clumps-lembucherra": {
+      "files": [
+        "tripura-bamboo-clumps-lembucherra-500.jpg",
+        "tripura-bamboo-clumps-lembucherra-960.jpg"
+      ],
+      "shows": "Bamboo clumps recorded as Bambusa vulgaris at Lembucherra, Tripura, 12 September 2026 (identification not yet confirmed)",
+      "author": "Prabhat Chakma",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/399443877",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-handicraft": {
+      "files": [
+        "tripura-bamboo-handicraft-500.jpg",
+        "tripura-bamboo-handicraft-960.jpg"
+      ],
+      "shows": "A handicraft made of bamboo from Tripura, 16 March 2024",
+      "author": "Sumasa",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:ত্রিপুরার_বাঁশের_কারুশিল্প_Bamboo_Handicraft_of_Tripura.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-root-idol": {
+      "files": [
+        "tripura-bamboo-root-idol-500.jpg",
+        "tripura-bamboo-root-idol-960.jpg"
+      ],
+      "shows": "Idol made from bamboo root, a handicraft of Tripura, 20 March 2024",
+      "author": "Sumasa",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:বাঁশের_গোড়া_দিয়ে_বানানো_মূর্তি_Idol_made_from_Bamboo_Root.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bamboo-shoots-lembucherra": {
+      "files": [
+        "tripura-bamboo-shoots-lembucherra-500.jpg",
+        "tripura-bamboo-shoots-lembucherra-960.jpg"
+      ],
+      "shows": "A bamboo recorded as Bambusa vulgaris at Lembucherra, Tripura, 8 September 2026 (identification not yet confirmed)",
+      "author": "Partha Debnath",
+      "licence": "CC BY-NC 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-nc/4.0/",
+      "source": "https://www.inaturalist.org/observations/398296895",
+      "via": "iNaturalist",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-bilaihampara-village-khowai": {
+      "files": [
+        "tripura-bilaihampara-village-khowai-500.jpg",
+        "tripura-bilaihampara-village-khowai-960.jpg"
+      ],
+      "shows": "A remote tribal village, Bilaihampara, in Mungiakami RD Block, Khowai district, Tripura, 31 October 2019",
+      "author": "Sooryanarayanifs",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Bilaihampra_Village_in_Tripura_01.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-jampui-hills": {
+      "files": [
+        "tripura-jampui-hills-500.jpg",
+        "tripura-jampui-hills-960.jpg"
+      ],
+      "shows": "A cloud train just after a brief bit of rain, Jampui Hills, Tripura, 4 June 2019",
+      "author": "Barunghosh",
+      "licence": "CC BY-SA 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Jampui_4.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-riang-bamboo-house": {
+      "files": [
+        "tripura-riang-bamboo-house-500.jpg",
+        "tripura-riang-bamboo-house-960.jpg"
+      ],
+      "shows": "Traditional Riang house, made from bamboo, in Tripura",
+      "author": "GoiMonitor",
+      "licence": "CC BY-SA 2.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+      "source": "https://www.flickr.com/photos/93773012@N05/15533410137",
+      "via": "Flickr",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "tripura-tableau-bamboo-2021": {
+      "files": [
+        "tripura-tableau-bamboo-2021-500.jpg",
+        "tripura-tableau-bamboo-2021-960.jpg"
+      ],
+      "shows": "Tripura's tableau, Eco-friendly Bamboo Products and Tribal Life, at the 72nd Republic Day Parade, New Delhi, 26 January 2021",
+      "author": "Press Information Bureau, Government of India",
+      "licence": "GODL-India",
+      "licenceUrl": "https://www.data.gov.in/Godl",
+      "source": "https://commons.wikimedia.org/wiki/File:Tripura_tableau_depicting_“Eco-friendly_Bamboo_Products_and_Tribal_Life”_during_the_72nd_Republic_Day_Parade_at_Rajpath,_New_Delhi,_on_January_26,_2021.jpg",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "va-assam-tea-basket-model": {
+      "files": [
+        "va-assam-tea-basket-model-500.jpg",
+        "va-assam-tea-basket-model-768.jpg"
+      ],
+      "shows": "Model of a basket used largely for tea-leaf plucking in Assam, woven with strips of split bamboo, made at Jorhat, Sibsagar district, Assam, 1900-1920 (V&A IM.34-1920)",
+      "author": "© Victoria and Albert Museum, London",
+      "licence": "V&A non-commercial terms",
+      "licenceUrl": "https://www.vam.ac.uk/info/va-websites-terms-conditions",
+      "source": "https://collections.vam.ac.uk/item/O449672/",
+      "via": null,
+      "retrieved": "2026-12-06",
+      "changes": null
+    },
+    "workshop-goddess-durga-face-bamboo-root-carving-18xt6e": {
+      "files": [
+        "workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg",
+        "workshop-goddess-durga-face-bamboo-root-carving-18xt6e-960.jpg"
+      ],
+      "shows": "Goddess Durga Face Bamboo Root Carving, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-lord-hanuman-bamboo-root-bust-1rk8xi": {
+      "files": [
+        "workshop-lord-hanuman-bamboo-root-bust-1rk8xi-500.jpg",
+        "workshop-lord-hanuman-bamboo-root-bust-1rk8xi-960.jpg"
+      ],
+      "shows": "Lord Hanuman Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rK8XIJ4ZKmb9i-n-1TdQG1sS-FXsJx8l/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj": {
+      "files": [
+        "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj-500.jpg",
+        "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj-960.jpg"
+      ],
+      "shows": "Lord Krishna Playing Flute Bamboo Root Carving, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1iAtFjz6QQo4-RPtzkIt5pDyi0v3_-2le/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-lord-shiva-bamboo-root-bust-1cvlzx": {
+      "files": [
+        "workshop-lord-shiva-bamboo-root-bust-1cvlzx-500.jpg",
+        "workshop-lord-shiva-bamboo-root-bust-1cvlzx-960.jpg"
+      ],
+      "shows": "Lord Shiva Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b": {
+      "files": [
+        "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b-500.jpg",
+        "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b-960.jpg"
+      ],
+      "shows": "Lord Shiva with Snake on Jata Bamboo Root Bust, a bamboo root carving by Shri Arjun Das, Agartala, Tripura",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1d146BJ6AF1aeZX3EzU72-0h0eT-K7R8C/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr": {
+      "files": [
+        "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr-500.jpg",
+        "workshop-radha-krishna-polished-bamboo-root-idol-18vmcr-960.jpg"
+      ],
+      "shows": "Radha Krishna Polished Bamboo Root Idol, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/18vmcRgPaBPRrc6vCQdJHz9vJVR3klSeh/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm": {
+      "files": [
+        "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm-500.jpg",
+        "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm-960.jpg"
+      ],
+      "shows": "Shiva Parvati Dual Face Bamboo Root Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-traditional-bamboo-face-wall-mask-1zusfz": {
+      "files": [
+        "workshop-traditional-bamboo-face-wall-mask-1zusfz-500.jpg",
+        "workshop-traditional-bamboo-face-wall-mask-1zusfz-960.jpg"
+      ],
+      "shows": "Traditional Bamboo Face Wall Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1ZuSFzH8JoETPe8E5W2NBoLFQB_zFKJBr/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-traditional-bamboo-headdress-face-mask-15da4m": {
+      "files": [
+        "workshop-traditional-bamboo-headdress-face-mask-15da4m-500.jpg",
+        "workshop-traditional-bamboo-headdress-face-mask-15da4m-960.jpg"
+      ],
+      "shows": "Traditional Bamboo Headdress Face Mask, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/15DA4M-2gIgQp2Eq8DUVGZzdF-Ql9JzXs/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    },
+    "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz": {
+      "files": [
+        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-500.jpg",
+        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-960.jpg"
+      ],
+      "shows": "Tribal Elder with Upward Root Hair Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1UMpKznXhcyW81ER4s53T49sJ9lYlGgTp/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "resized"
+    }
   }
 }
