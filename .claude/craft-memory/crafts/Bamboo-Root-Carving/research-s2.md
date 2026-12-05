@@ -141,32 +141,36 @@ Each fixed from its refusal. **Lesson for the skill:** the QUOTES gate reads eve
 
 If an original (051-054, 073) published after all, its b key will be refused as a duplicate; keep the one that published.
 
-## Outcomes read once (about 22:32 UTC; the shared queue then held about 40 ahead)
+## Outcomes (read at about 22:32, 22:40 and 22:44 UTC)
 
-- **Sent:** 73 proposals (brc-s2-001 to 073), no re-sends. 17 of the 90 allowed are left for the settle pass.
-- **Published (30), all PROVISIONAL, approved at once:**
+- **Sent:** 81 proposals: brc-s2-001 to 073 and eight re-sends (044b, 050b-055b, 073b). 9 of the 90 allowed are left for the settle pass.
+- **Published (68), all PROVISIONAL, approved at once:**
   - batch 1 (17): 001 `cbf63c9e`, 002 `a67c6687`, 003 `a6544d46`, 004 `6369c0b1`, 006 `f8cfddc2`, 007 `76853f0e`, 008 `73715bce`, 010 `fecb77fe`, 012 `b01f9621`, 013 `29d8b678`, 014 `516e39a1`, 015 `8dc8d083`, 016 `f86d9b15`, 017 `629ecb28`, 018 `302a40b2`, 019 `125008fb`, 020 `843993fa`;
-  - batch 2 (13): 021 `30046ff3`, 022 `c32c3e1b`, 023 `6d26b340`, 024 `9b927c37`, 025 `cf6018ae`, 026 `647734d7`, 027 `6f872a9e`, 028 `0859de35`, 029 `b058e2ba`, 030 `c9aa0c27`, 031 `808c9b82`, 032 `ac3f858b`, 034 `4c2bd000`.
-- **Refused (3), all NOVELTY, not re-sent** (the refusals show no fix):
-  - 005: starch drawing borers and stain fungi "adds nothing new" to held starch and season facts;
-  - 009: immature culms' starch and incomplete lignification; held facts already say immature bamboo cracks and decays (the lignification point alone might pass if the settle pass wants it);
-  - 011: fungal stains cannot be removed; judged a restatement of the held decay facts.
-- **Retrying:** 033 (*B. vulgaris*): "www.ukm.my broke the connection" on try 1; requeued by the gate. 032 from the same host published, so it should pass. If it ends FAILED, re-send it with the same key.
-- **Still queued at the read:** 035-040 and all of batches 3-5 (041-073). The lead's settle pass reads them.
+  - batch 2 (19): 021 `30046ff3`, 022 `c32c3e1b`, 023 `6d26b340`, 024 `9b927c37`, 025 `cf6018ae`, 026 `647734d7`, 027 `6f872a9e`, 028 `0859de35`, 029 `b058e2ba`, 030 `c9aa0c27`, 031 `808c9b82`, 032 `ac3f858b`, 034 `4c2bd000`, 035 `31238f09`, 036 `31fae4c3`, 037 `ce209401`, 038 `bdc0eba0`, 039 `4f39e9db`, 040 `668f9001`;
+  - batch 3 (11): 041 `367659ef`, 042 `99282ccf`, 043 `03ac54e1`, 045 `53eb4e6c`, 046 `a1618ffa`, 047 `618df1a3`, 056 `c7f44e6b`, 057 `9426323a`, 058 `deb4ff12`, 059 `0a8bab7d`, 060 `cef6a071`;
+  - batch 4 (11): 061 `272f2535`, 062 `87554487`, 063 `a574c213`, 064 `f1264b62`, 065 `14a47da7`, 066 `1a3ac938`, 067 `8a8b9e6a`, 068 `81f5a0f8`, 070 `3f958d26`, 071 `842d9c2f`, 072 `3ac6bd02`;
+  - re-sends (7 of 8 published): 044b `44ab4b0e`, 050b `5132b0c8`, 051b `fd02e2ca`, 052b `bd480389`, 053b `2df70425`, 054b `66ab213a`, 055b `f12fd5d9`.
+- **Refused by NOVELTY (7), not re-sent** (no refusal shows a fix):
+  - 005: starch drawing borers and stain fungi, already held;
+  - 009: immature culms' starch and incomplete lignification (the lignification point alone might pass);
+  - 011: fungal stains cannot be removed;
+  - 048: forest land converted to rubber, biodiversity concern;
+  - 049: rubber planted on a massive scale over the last decade;
+  - 069: the bamboo year follows the monsoon;
+  - 073b: once 050b published Tripura's -95.31 km2 change, the gate judged the RFA decrease of 116.90 km2 already stated. Its quotes passed; the "largest decrease of any state" point is lost unless the settle pass wants it.
+- **Refused by QUOTES and re-sent fixed:** 044 ("2019" in no quote), 050 ("2023, 2" in no quote), 073 ("2023" in no quote); 051-055 carried the same faults and were re-sent with them. 051 was read and confirmed ("2023 ... in none of its quotes"); 052-055 were not read one by one.
+- **Not settled at the last read:** 033 (*B. vulgaris*): "www.ukm.my broke the connection" on three tries; the archive copy is a captcha page. If it ends FAILED, re-send it with the same key once ukm.my answers.
 
 ### For the settle pass
 
-- **The three FSI supplied sources** (F21, F23a, F23b) were checked with `read_source`'s quotes before sending: every quote of 041-054, 067 and 073 passed against the supplied text.
-- **Watch 064:** its long quote spans a page break of the two-column PDF and was not pre-checked whole (its tail passed). If QUOTES refuses it, re-send with only the pre-checked tail, "as in Tripura rubber plantation is not encouraged in forested areas", and the statement cut to that claim.
-- **039** has no year in its quote (the UNI text says "Dec 4"; the year is only in the address). If refused for a missing year, drop it.
-- **038** may be refused as not about the craft (a CHT market piece); it is the only source found that ties Baishakh to mid April beside bamboo.
 - **Sources differ** (for the differ board): barak fibre wall 3.2 um (023) against 6.90 um (held `04f9eb17`); Runkel ratio 0.69-1.05 in branch fibres (015) against 3.83 in culm fibres (held); culm yield 1200-1600 a hectare (029) against 1,200-1,700 (held `6ba01358`); culm height (5-)17.5(-30) m (026) against 16-25 m (held `6fde458f`); green moisture 97-146% (024) against 86.51-41.99% (held `061e16a9`); rubber "not encouraged in forested areas" (064) against FSI's 482.22 km2 of rubber inside the RFA (047).
+- **039** published with no year in its words (the UNI text says only "Dec 4"); its address dates it 2006-12-04.
 
 ## Gap 5: the forbidden months
 
 - **The carvers' own words are already held**, as fact `c84bf7c4` (PROCESS, with CLIMATE and BOTANY): interview notes 004, Part 4, "It is best not to cut the bamboo during the months of Boishakh and Joistho (summer/early monsoon) because the bamboo contains too much water from the rain, making it soft and prone to fungal infections." No other transcript (001-006, 017) names a month for digging or carving; 001 names Poush only as the winter month of a fair. Nothing new was proposed for the craft's own fact.
-- **Month spans:** the only source found that ties a Bengali month to the Gregorian calendar in a bamboo context is The Daily Star's CHT bamboo-shoot piece: shoots reach the hill markets "during the Bangla month of Baishakh in mid April" (brc-s2-038). No source names Joistho's span with bamboo. Fig. 25 can print "Baishakh, from mid April" only if 038 publishes; Joistho's span stays unprinted.
-- **What explains the carvers' rule** (proposed or published): felling in the monsoon growth season takes culms with more starch and moisture and damages the emerging shoots (010, published `fecb77fe`); winter is dormancy, with less starch, fewer borers and steadier moisture (008, published `73715bce`); the bamboo year follows the monsoon (069); barak's shoots come up in the rains and reach full length in 2-3 months (018, published `302a40b2`).
+- **Month spans:** the only source found that ties a Bengali month to the Gregorian calendar in a bamboo context is The Daily Star's CHT bamboo-shoot piece: shoots reach the hill markets "during the Bangla month of Baishakh in mid April" (brc-s2-038). No source names Joistho's span with bamboo. 038 published (`bdc0eba0`), so Fig. 25 can print "Baishakh, from mid April" beside the carvers' rule; Joistho's span stays unprinted.
+- **What explains the carvers' rule** (proposed or published): felling in the monsoon growth season takes culms with more starch and moisture and damages the emerging shoots (010, published `fecb77fe`); winter is dormancy, with less starch, fewer borers and steadier moisture (008, published `73715bce`); barak's shoots come up in the rains and reach full length in 2-3 months (018, published `302a40b2`).
 
 ## What each figure can now draw (once the queued facts publish)
 
@@ -207,6 +211,6 @@ If an original (051-054, 073) published after all, its b key will be refused as 
 
 ## Spend
 
-- Time: 21:45 to about 22:40 UTC, about 55 minutes, a few of them waiting on FSI's slow server (about 115 KB/s) for the chapter and volume downloads.
-- Reads: about 110 source reads (about 45 `read_source` texts and about 65 quote checks), 6 `search_sources`, 10 web searches, 3 `supply_source` (two PDF uploads, one set of passages), 6 `get_page` briefs, 4 `get_proposal`. Well within half the shared 480 an hour.
+- Time: 21:45 to about 22:45 UTC, about 60 minutes, a few of them waiting on FSI's slow server (about 115 KB/s) for the chapter and volume downloads.
+- Reads: about 110 source reads (about 45 `read_source` texts and about 65 quote checks), 6 `search_sources`, 10 web searches, 3 `supply_source` (two PDF uploads, one set of passages), 8 `get_page` briefs, 10 `get_proposal`, 3 `my_work`. Well within half the shared 480 an hour.
 - Tokens: about 0.8 M of context including cached reads (estimate; the harness gives no exact count). The six briefs were saved to files and diffed with a script, not read into context.

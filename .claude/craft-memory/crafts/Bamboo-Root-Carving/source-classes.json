@@ -1,0 +1,611 @@
+{
+ "https://arccarticles.s3.amazonaws.com/OnlinePublish/Final-article-attachemnt-with-doi-D-5588-6089603e9087340b9bdcbbb1.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://arthistoriography.wordpress.com/wp-content/uploads/2011/02/media_152497_en.pdf": {
+  "kind": "scholarly essay",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Journal of Art Historiography, essay",
+  "apart": false,
+  "byline": "Debashish Banerji",
+  "year": 2010
+ },
+ "https://bioresources.cnr.ncsu.edu/BioRes_06/BioRes_06_4_5062_Sharma_DUR_Anatom_Morph_Chem_Bamusa_Eucalyptus_2140.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false,
+  "href": "https://doi.org/10.15376/biores.6.4.5062-5073",
+  "year": 2011
+ },
+ "https://bioresources.cnr.ncsu.edu/resources/eco-friendly-preservation-of-bamboo-species-traditional-to-modern-techniques/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://bioresources.cnr.ncsu.edu/resources/monopodial-and-sympodial-bamboos-grown-in-tropic-and-sub-tropic-countries-a-review/": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://bn.wikipedia.org/wiki/কুটুম-কাটাম": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://censusindia.gov.in/nada/index.php/catalog/30605/download/33786/29010_1981_HSR.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Census of India 1981, Handicraft Survey Report on cane and bamboo",
+  "apart": false,
+  "byline": "Census of India"
+ },
+ "https://databank.nedfi.com/sites/default/files/2025-09/State%20Focus%20Paper%20Tripura%2C%202024-25.pdf": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "NEDFi's State Focus Paper for Tripura",
+  "apart": false,
+  "byline": "NEDFi"
+ },
+ "https://dergipark.org.tr/tr/download/article-file/1117489": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://drive.google.com/file/d/112MOwyXCI1p2ukEH_Y0EDGMQFL_TxyLo/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1AUc6nqsoRftN_RG78JWqR7YuCSYDovec/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1Eddj9O93qAzthvDmiBDXaGAv4xtn0KiJ/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1Pr8A5YaWr89UR4OQX34dZ3stfnL_zPAL/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1Uty46LY_3Fm1JzsZuaAeU89MRnsDuT-N/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1rhYn-2Awu8M3QPQ_uaO_zihfiCotV3mv/view": {
+  "kind": "institution report",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "The Centre's toolkit documentation of the Tripura carvers, from its 2026 workshop",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://drive.google.com/file/d/1x4vPdeRzvEuB74gcxWwDHbxETtqqt_uR/view": {
+  "kind": "interview transcript",
+  "grade": "B",
+  "group": "Community and press",
+  "reason": "A recorded interview with the Tripura carvers at the Centre's 2026 workshop, in its English transcript; the carvers' own words",
+  "apart": false,
+  "byline": "Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur",
+  "year": 2026
+ },
+ "https://en.wikipedia.org/wiki/Agartala": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Wikipedia article, continuously revised; shown only where no stronger source states the fact",
+  "apart": false,
+  "byline": "Wikipedia contributors"
+ },
+ "https://forest.tripura.gov.in/forest-tripura": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://fsi.nic.in/isfr-2021/chapter-8.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "India State of Forest Report, Forest Survey of India",
+  "apart": false,
+  "byline": "Forest Survey of India"
+ },
+ "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "India State of Forest Report, Forest Survey of India",
+  "apart": false,
+  "byline": "Forest Survey of India"
+ },
+ "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "India State of Forest Report, Forest Survey of India",
+  "apart": false,
+  "byline": "Forest Survey of India"
+ },
+ "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "India State of Forest Report, Forest Survey of India",
+  "apart": false,
+  "byline": "Forest Survey of India"
+ },
+ "https://gaatha.com/bamboo-work-tripura/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://ica.tripura.gov.in/sites/default/files/1260-24%20Eng%20PR%20%23%20World%20Bamboo%20Day%20celebrated%20at%20Pragna%20Bhawan.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://ica.tripura.gov.in/sites/default/files/5745_21.pdf": {
+  "kind": "statutes and rules",
+  "grade": "A",
+  "group": "Courts and law",
+  "reason": "Notification amending the Tripura Forest Transit Rules, published by the Government of Tripura",
+  "apart": false,
+  "byline": "Government of Tripura",
+  "year": 2021
+ },
+ "https://ignca.gov.in/divisionss/janapada-sampada/northeastern-regional-centre/bamboo-and-cane-culture-of-tripura/": {
+  "kind": "institution web page",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Indira Gandhi National Centre for the Arts, its North-Eastern Regional Centre",
+  "apart": false,
+  "byline": "IGNCA"
+ },
+ "https://ijcsrr.org/wp-content/uploads/2021/03/02-02-2021.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://india.mongabay.com/2024/02/crafting-a-sustainable-future-for-artisans-using-bamboo/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://indian.handicrafts.gov.in/frontend/pdf/State-Compendium-Handicrafts-2025.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "State Compendium of Handicrafts, Office of the Development Commissioner (Handicrafts)",
+  "apart": false,
+  "byline": "Development Commissioner (Handicrafts)",
+  "year": 2025
+ },
+ "https://indianjournals.com/article/rjss-8-1-006": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://industries.tripura.gov.in/bamboo": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://industries.tripura.gov.in/overview-rubber": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://jbronline.org/archive/index.php/br/article/download/11/40/91": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://journals.plos.org/plosone/article/file?id=10.1371/journal.pone.0277341&type=printable": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://link.springer.com/content/pdf/10.1557/jmr.2019.117.pdf?error=cookies_not_supported&code=41b67c88-ac92-4bcd-8622-74b7aa4d737d": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://moef.gov.in/uploads/2017/09/TRIPURA.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://mpcb.mizoram.gov.in/uploads/attachments/28acbbfe2d9bc96ce087a63b72f32ffe/pages-108-soer-mizoram-2005.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Mizoram Pollution Control Board"
+ },
+ "https://nectar.dst.gov.in/sites/default/files/Publications/bamboo_craft_culm_containers.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Training manual of the National Mission on Bamboo Applications",
+  "apart": false,
+  "byline": "National Mission on Bamboo Applications"
+ },
+ "https://prosea-bamboos.linnaeus.naturalis.nl/linnaeus_ng/app/views/species/taxon.php?id=95636": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Plant Resources of South-East Asia (PROSEA), Bamboos, via Naturalis",
+  "apart": false,
+  "byline": "PROSEA"
+ },
+ "https://prsindia.org/files/bills_acts/bills_parliament/2017/Ordiance%20Summary-%20Indian%20Forest%20(A)%20Ordinance,%202017.pdf": {
+  "kind": "legislative summary",
+  "grade": "B",
+  "group": "Courts and law",
+  "reason": "PRS Legislative Research's summary of the Indian Forest (Amendment) Ordinance, 2017",
+  "apart": false,
+  "byline": "PRS Legislative Research",
+  "year": 2017
+ },
+ "https://public-pages-files-2025.frontiersin.org/journals/nutrition/articles/10.3389/fnut.2025.1654510/pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Annexure-1-Specification-and-Description-of-the-Product-18-03-2024": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Annexure-2-Historical-Background-and-Origin-18-03-2024": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Annexure-4-Method-of-Production-18-03-2024": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Examination-Report-15-07-2026": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Form-GI-1-18-03-2024": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Reply-to-Examination-Report-10-11-2026": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "The GI Registry's record of application 1197, Tripura Bamboo Craft (at examination)",
+  "apart": false,
+  "byline": "Geographical Indications Registry"
+ },
+ "https://tripura.gov.in/sites/default/files/Advertisement_Handloom_28_05_2019.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://tripura.gov.in/sites/default/files/Economic_Review.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://tripura.gov.in/sites/default/files/Tender_02_12_2019.pdf": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://web.archive.org/web/20221123040458/https://www.cabidigitallibrary.org/doi/10.1079/cabicompendium.19035": {
+  "kind": "reference work",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "CABI Compendium datasheet",
+  "apart": false,
+  "byline": "CABI"
+ },
+ "https://web.archive.org/web/20240222073951/https://tbm.org.in/craftsmen-of-tripura/": {
+  "kind": "government record",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "A state government publication",
+  "apart": false,
+  "byline": "Government of Tripura"
+ },
+ "https://web.archive.org/web/20250505050326/https://www.indianforester.co.in/index.php/indianforester/article/view/153621": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "The Indian Forester, peer-reviewed",
+  "apart": false
+ },
+ "https://web.archive.org/web/20251028001440id_/https://nectar.dst.gov.in/sites/default/files/Publications/cultivating_bamboo.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Training manual of the National Mission on Bamboo Applications",
+  "apart": false,
+  "byline": "National Mission on Bamboo Applications"
+ },
+ "https://web.archive.org/web/20251028005327id_/https://nectar.dst.gov.in/sites/default/files/Publications/preservation_book.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Training manual of the National Mission on Bamboo Applications",
+  "apart": false,
+  "byline": "National Mission on Bamboo Applications"
+ },
+ "https://web.archive.org/web/20260717180647/https://www.afs-journal.org/articles/forest/full_html/2010/06/f09293/f09293.html": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Annals of Forest Science, peer-reviewed",
+  "apart": false
+ },
+ "https://www.allresearchjournal.com/archives/2022/vol8issue3/PartD/8-3-73-487.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.downtoearth.org.in/coverage/mautak-will-flower-10279": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://www.efd.gov.et/wp-content/uploads/2016/01/Bamboo-Species-Introduced-in-Ethiopia...book_-1.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Ethiopian Forest Development's bamboo species account",
+  "apart": false,
+  "byline": "Ethiopian Forest Development"
+ },
+ "https://www.etvbharat.com/bengali/west-bengal/state/paschim-medinipur/handcraft-kutum-katum-kept-alive-by-shoilpik-in-jhargram/wb20230225205404537537395": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://www.extensionjournal.com/uploads/archives/9-10-31-557.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.ijcmas.com/6-9-2017/R.%20Thirunirai%20Selvan,%20et%20al.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.ijcmas.com/9-6-2020/Animesh%20Sil,%20et%20al.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.ijsr.net/archive/v6i1/ART20163989.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.ijssr.com/papers/volume-2/issue-6/ijssr30752/ijssr30752.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.nabard.org/hindi/auth/writereaddata/tender/0506251509pub_1402251031411368.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "NABARD's roadmap for Tripura's handicraft industry",
+  "apart": false,
+  "byline": "NABARD"
+ },
+ "https://www.nature.com/articles/srep26135.pdf?error=cookies_not_supported&code=8c857e03-8086-4171-a2c4-e35c7a67f946": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal article",
+  "apart": false
+ },
+ "https://www.ngmaindia.gov.in/virtual-tour-of-abanindranath-tagore.asp": {
+  "kind": "museum record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "National Gallery of Modern Art, New Delhi",
+  "apart": false,
+  "byline": "NGMA"
+ },
+ "https://www.oneindia.com/2006/12/04/muli-bamboo-flowering-frightens-people-in-tripura-1165288445.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://www.proxxon.com/en/micromot/28644.php": {
+  "kind": "maker's product page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "The maker's page for the carving machine the carvers name",
+  "apart": false
+ },
+ "https://www.spaceandculture.in/index.php/spaceandculture/article/download/344/266": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Space and Culture, India, peer-reviewed",
+  "apart": false,
+  "year": 2019,
+  "href": "https://www.spaceandculture.in/index.php/spaceandculture/article/view/344"
+ },
+ "https://www.spaceandculture.in/index.php/spaceandculture/article/view/344": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Space and Culture, India, peer-reviewed",
+  "apart": false,
+  "year": 2019,
+  "href": "https://www.spaceandculture.in/index.php/spaceandculture/article/view/344"
+ },
+ "https://www.thedailystar.net/video-stories/chakma-cooking-101-bamboo-shoots-1290535": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://www.thehitavada.com/Encyc/2024/10/25/BCDI-imparts-training-to-more-than-15-thousand-artisans.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Press or craft-story site; shown where no stronger source states the fact",
+  "apart": false
+ },
+ "https://www.ukm.my/jsm/english_journals/vol39num4_2010/vol39num4_2010pg571-579.html": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Sains Malaysiana, peer-reviewed",
+  "apart": false
+ },
+ "https://www.ukm.my/jsm/english_journals/vol44num1_2015/vol44num1_2015p17-23.html": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Sains Malaysiana, peer-reviewed",
+  "apart": false
+ },
+ "https://www.worldbamboo.net/_files/ugd/9191d7_bb510d3212c94758882fda726eb9ebaf.pdf": {
+  "kind": "conference paper",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Paper of the World Bamboo Congress",
+  "apart": false,
+  "byline": "Kant, Srivastava and Biswas"
+ }
+}
