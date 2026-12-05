@@ -7,9 +7,9 @@ BP.figure('fig-land-bamboo', function (fig, kit) {
   var words = {
     "1": "Count 1, the Forest Survey's 1991 study: bamboo forests, 938 km².",
     "2": "Count 2, the Forest Department's bamboo brakes: 1,230.04 km² dry, 397.09 km² secondary moist.",
-    "3": "Count 3, the forest-type map: secondary moist bamboo brakes, 7.55% of the forest cover, about 583 km².",
+    "3": "Count 3, the Forest Survey's 2023 forest-type map: secondary moist bamboo brakes, 583.60 km².",
     "4": "Count 4, Down To Earth: over 2,397 km² of bamboo.",
-    "5": "Count 5, the Forest Survey, 2019: 3,783 km² of bamboo-bearing area inside the recorded forest."
+    "5": "Count 5, the Forest Survey's bamboo-bearing area inside the recorded forest: 3,783 km² in 2019, 4,201 in 2021, 4,466 in 2023."
   };
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
