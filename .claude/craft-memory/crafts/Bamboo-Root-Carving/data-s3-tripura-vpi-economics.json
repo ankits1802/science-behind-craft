@@ -1,0 +1,74 @@
+{
+ "id": "data-s3-tripura-vpi-economics",
+ "lane": "s3",
+ "sources": [
+  {
+   "code": "SOP",
+   "title": "Standard Operating Procedure: Fabrication of low-cost and user-friendly VPI bamboo treatment plant (NMHS project; PI Pawan K. Kaushik, Centre for Forest-based Livelihoods & Extension, Agartala)",
+   "url": "https://nmhs.org.in/w/pdf/List_of_SOPs_25_July_2022/36.SOP_Bamboo_Treatment_Plant_Dr.Pawan.K.Kaushik/SOP_Bamboo_Treatment_Plant.pdf",
+   "grade_at_url": "C"
+  },
+  {
+   "code": "EM",
+   "title": "How this bamboo treatment plant is creating employment in Tripura (EastMojo, 2020-06-18)",
+   "url": "https://eastmojo.com/news/2020/06/18/how-this-bamboo-treatment-plant-is-creating-employment-in-tripura/",
+   "grade_at_url": "C"
+  }
+ ],
+ "per_rotation": {
+  "locator": "SOP lines 71-92; EM paragraphs 8, 10",
+  "chemical_concentration_percent": 8,
+  "max_culm_length_ft": 11,
+  "rotation": "within three hours (SOP); around 2-3 hours by species (EM)",
+  "culm_length_ft": 10,
+  "rows": [
+   {
+    "species": "Muli (Melocanna baccifera)",
+    "culms": 70,
+    "invest_rs": 1300,
+    "net_profit_rs": 600
+   },
+   {
+    "species": "Kanak kaich",
+    "culms": 60,
+    "invest_rs": 1580,
+    "net_profit_rs": 520
+   },
+   {
+    "species": "Mirtinga (Bambusa tulda)",
+    "culms": 35,
+    "invest_rs": 1375,
+    "net_profit_rs": 375
+   },
+   {
+    "species": "Barak (Bambusa balcooa)",
+    "culms": 25,
+    "invest_rs": 3000,
+    "net_profit_rs": 1500
+   },
+   {
+    "species": "Betu/Bom (Bambusa cacharensis)",
+    "culms": 30,
+    "invest_rs": 2300,
+    "net_profit_rs": 700
+   }
+  ],
+  "facts": [
+   "brc-s3-037",
+   "brc-s3-039"
+  ]
+ },
+ "plant_cost": {
+  "locator": "SOP line 9; EM paragraphs 3-4, 7",
+  "improved_version_lakh_rs": 1.27,
+  "commercial_quote_lakh_rs": "5 to 6",
+  "sites": [
+   "Gandhigram (FRC-LE headquarters)",
+   "Barkathali, West Tripura",
+   "Machmara, North Tripura"
+  ],
+  "facts": [
+   "brc-s3-038"
+  ]
+ }
+}
