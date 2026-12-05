@@ -1,0 +1,207 @@
+<section class="kv-ch" id="history" data-label="History: an old trade, a young craft" data-rail="History" aria-labelledby="history-h">
+<style>
+#history .fig-body svg { display: block; width: 100%; height: auto; margin-inline: auto; }
+#history .h-k { margin-bottom: var(--space-3); padding-top: var(--space-3); border-top: 1px solid var(--ink-1); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#history .h-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#history .h-key > li { position: relative; min-width: 0; padding-inline-start: 14px; border-inline-start: 1px solid var(--rule-strong); }
+#history .h-key .who { display: block; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.04em; color: var(--ink-3); font-variant-numeric: lining-nums tabular-nums; }
+#history .h-key + .h-k, #history .h-key + .differs + .h-k { margin-top: var(--space-5); }
+#history .h-also { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
+#history .h-also a { color: var(--indigo); text-underline-offset: 2px; }
+#history .fig-legend { margin-bottom: var(--space-4); }
+#history .h-split > * { min-width: 0; }
+#fig-hist-record .fig-body svg { max-width: 430px; }
+#fig-hist-record .hr-axis, #fig-hist-record .hr-tick { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-hist-record .hr-brk { fill: none; stroke: var(--chart-axis-line); stroke-width: 1.2; }
+#fig-hist-record .hr-lane { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 1 3; }
+#fig-hist-record .hr-un { fill: url(#fig-hist-record-x); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-hist-record .hr-unbox { fill: var(--raised); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-hist-record .hr-o .hr-dot { fill: var(--chart-series); stroke: var(--ground); stroke-width: 1; }
+#fig-hist-record .hr-o .hr-span { fill: var(--chart-series); }
+#fig-hist-record .hr-r .hr-dot { fill: var(--chart-emph); stroke: var(--ground); stroke-width: 1; }
+#fig-hist-record .hr-r .hr-span { fill: var(--chart-emph); }
+#fig-hist-record .hr-r .hr-span.alt { fill: url(#fig-hist-record-d); stroke: var(--chart-emph); stroke-width: 1; }
+#fig-hist-record .hr-dh { stroke: var(--chart-differ); stroke-width: 1.6; }
+#fig-hist-record .hr-xh { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-hist-record .hr-lead { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
+#fig-hist-record.only-root .hr-o { opacity: 0.16; }
+#fig-hist-record .fig-legend .hr-dot.o { fill: var(--chart-series); }
+#fig-hist-record .fig-legend .hr-dot.r { fill: var(--chart-emph); }
+#fig-hist-record .fig-legend .hr-span.alt { fill: url(#fig-hist-record-dl); stroke: var(--chart-emph); stroke-width: 1; }
+#fig-hist-record .fig-legend .hr-dl { stroke: var(--chart-differ); stroke-width: 1.4; }
+#fig-hist-record .fig-legend .hr-un { fill: url(#fig-hist-record-xl); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-hist-record .fig-legend .hr-xl { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-hist-record .hr-keys { margin-bottom: var(--space-4); }
+#fig-hist-record .hr-keys[hidden] { display: none; }
+#fig-hist-kutum .hk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-hist-kutum .hk-grid > * { min-width: 0; }
+#fig-hist-kutum .plate .cap { font-size: var(--text-label); }
+#fig-hist-learn .fig-body svg { max-width: 420px; }
+#fig-hist-learn .lr-line { stroke: var(--ink-2); stroke-width: 3; stroke-linecap: round; }
+#fig-hist-learn .lr-node { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1.4; }
+#fig-hist-learn .lr-seg { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1.2; stroke-linejoin: round; }
+#fig-hist-learn .lr-neck { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 7; stroke-linecap: round; }
+#fig-hist-learn .lr-root { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 1; stroke-linecap: round; }
+#fig-hist-learn .lr-num { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1.2; }
+#fig-hist-learn .lab.lr-n { fill: var(--dye-brc-cut); }
+#fig-hist-learn .lr-lead { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
+#fig-hist-learn .lr-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-5); }
+#fig-hist-learn .lr-cols > * { min-width: 0; }
+#fig-hist-learn .h-key .who b { display: inline-block; min-width: 1.4em; color: var(--ink-1); }
+@media (prefers-reduced-motion: no-preference) {
+  :root:not([data-reduced-motion="true"]) #fig-hist-record .hr-o { transition: opacity var(--dur-state) var(--ease-out); }
+}
+@media (min-width: 1200px) {
+  #fig-hist-kutum .hk-grid > .h-key { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
+}
+@media (min-width: 1200px) {
+  #history .h-split { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: var(--space-6); align-items: start; }
+  #history .h-split > figcaption { grid-column: 1 / -1; }
+  #history .h-split > .fig-body { grid-column: 1; }
+  #history .h-split > .fig-foot { grid-column: 2; margin-top: 18px; }
+  #fig-hist-learn.h-split > .fig-foot { grid-row: 2 / span 2; }
+}
+@media print { #fig-hist-record .hr-keys { display: none; } #fig-hist-record.only-root .hr-o { opacity: 1; } }
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="history-h">An old bamboo trade, and a root craft no record dates</h2>
+<p class="t-lede"><span class="s" data-src="b3a46027">The historical background filed with Tripura’s GI application says the state’s ancient rulers were great patrons of the bamboo and cane craft, and that the craft suffered a setback with the downfall of royal patronage.</span> <span class="s" data-src="cb6706d8">It calls Agartala’s cane and bamboo crafts, as they exist today, of only recent origin, reoriented by the State Government and by the refugees who settled after the partition.</span></p>
+</div>
+<aside class="margin note keep" aria-label="Sources in this passage"><ul data-notes></ul><figure class="plate" id="pic-hist-ujjayanta">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/agartala-ujjayanta-palace-500.jpg" srcset="/monographs/bamboo-root-carving/img/agartala-ujjayanta-palace-500.jpg 500w, /monographs/bamboo-root-carving/img/agartala-ujjayanta-palace-960.jpg 960w" sizes="(min-width: 1200px) 240px, 100vw" width="960" height="640" alt="A white palace with domed towers and arched windows under a blue sky, a lawn and a long dark cannon before it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Ujjayanta Palace, Agartala, once the royal palace and now the state museum of Tripura, February 2025.</p><p class="credit" data-credit="agartala-ujjayanta-palace"></p></figcaption>
+</figure></aside>
+</div>
+
+<div class="spread">
+<div class="main prose"><p><span class="s" data-src="9691a12c">The Census of India’s handicraft survey of Tripura’s cane and bamboo craft says it was at first the sole monopoly of the tribal people, and that after partition and the State’s merger with India other people were drawn to it.</span> <span class="s" data-src="bda7e547">In its selected villages the survey found many migrants, most of them come from nearby Bangladesh because of the partition, some of whom had practised the craft before.</span> <span class="s" data-src="31473791">Cane was used before, for furniture, a carver at the Centre’s workshop says, but it is not used now.</span></p></div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide h-split" id="fig-hist-record" data-script="/monographs/bamboo-root-carving/figures/fig-hist-record.js" data-facts="b3a46027 cb6706d8 9691a12c bda7e547 e8162c9e b54e1204 1a0c6ec6 8f58e57b 6df8dcda 6c475ad7 a4ede0f3 e5b5b289 a66c8f80 9db9405e 7ee83305 f7628dd7 3f9ca1b2 d3aca05e 6f8b9133 082c4caa 456760eb" aria-labelledby="fig-hist-record-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-record-t">Tripura’s root carving is dated only from 2004; no source dates its beginning</h3>
+<p class="chart-dek"><span class="s" data-src="7ee83305">Gaatha’s craft documentation calls the carving of bamboo roots the most recent product innovation in bamboo, and says many new statues and sculpted narratives are depicted in bamboo root carvings.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key hr-keys" role="toolbar" aria-label="Show every record, or root carving and its carvers only" hidden><button type="button" aria-pressed="true" data-v="all">Every record</button><button type="button" aria-pressed="false" data-v="root">Root carving and its carvers</button></div>
+<svg viewBox="0 0 328 860" data-fit role="img" aria-labelledby="fig-hist-record-st fig-hist-record-sd"><title id="fig-hist-record-st">What the record holds, on one ruler of years from 1930 to 2026, in three lanes: Bengal, Tripura’s bamboo and cane bodies and honours, and root carving</title><desc id="fig-hist-record-sd">A box at the top holds what no source dates: royal patrons and then a setback; the craft at first the tribal people’s alone; after the partition, refugees and migrants from nearby Bangladesh. Below it a ruler of years runs down from 1930 to 2026; years before 2000 are drawn at a sixth of the scale of those after. Lane a, Bengal: Gauranga Das born at Comilla in 1932; Abanindranath’s Katum Kutum of found roots, 1940 to 1950. Lane b, Tripura’s bodies and honours: Gauranga Das’s National Award in 1966, the first from Tripura for cane and bamboo; BCDI founded at Agartala in 1974, and THHDC starting there in September 1974; the Tripura Bamboo Mission from August 2007; a Shilp Guru in 2008; NCDPD running BCDI from 2010; a second Shilp Guru in 2014; GI application 1197 filed in March 2024; 18 artisans felicitated on World Bamboo Day, September 2024; and, marked as naming root carving, a cluster scheme of 2020-21 to 2024-25 covering wood and root carving. Lane c, root carving: carved roots 20 to 22 years old in 2026, so from 2004 to 2006; an NGO furniture course in 2005 or 2006; a five-day design training in 2011; Gaatha’s documentation of 2013 calling root carving the most recent product innovation; the bamboo masks from 2015; the flower vase from 2018 or 2019, or the end of 2021, hatched because the carver gives both; and the GI reply of September 2026 naming chisels for root carving.</desc><defs><pattern id="fig-hist-record-x" width="8" height="8" patternUnits="userSpaceOnUse"><path class="hr-xh" d="M0 8L8 0M0 0L8 8"/></pattern><pattern id="fig-hist-record-d" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="hr-dh" x1="0" y1="0" x2="0" y2="6"/></pattern></defs><g class="hr-undated"><rect class="hr-unbox" x="4" y="6" width="320" height="104"/><rect class="hr-un" x="4" y="6" width="12" height="104"/><text class="lab strong" x="26" y="26">No year given</text><text class="lab" x="26" y="46">Royal patrons, then a setback</text><text class="lab" x="26" y="64">At first the tribal people’s alone</text><text class="lab" x="26" y="82">After the partition: refugees, and</text><text class="lab" x="26" y="98">migrants from nearby Bangladesh</text></g><text class="lab" x="52" y="140" text-anchor="middle">a</text><text class="lab" x="63" y="140" text-anchor="middle">b</text><text class="lab" x="74" y="140" text-anchor="middle">c</text><line class="hr-axis" x1="40" y1="148" x2="40" y2="817"/><line class="hr-tick" x1="35" y1="148" x2="40" y2="148"/><text class="ax" x="31" y="152.5" text-anchor="end">1930</text><line class="hr-tick" x1="35" y1="178" x2="40" y2="178"/><text class="ax" x="31" y="182.5" text-anchor="end">1940</text><line class="hr-tick" x1="35" y1="208" x2="40" y2="208"/><text class="ax" x="31" y="212.5" text-anchor="end">1950</text><line class="hr-tick" x1="35" y1="238" x2="40" y2="238"/><text class="ax" x="31" y="242.5" text-anchor="end">1960</text><line class="hr-tick" x1="35" y1="268" x2="40" y2="268"/><text class="ax" x="31" y="272.5" text-anchor="end">1970</text><line class="hr-tick" x1="35" y1="298" x2="40" y2="298"/><text class="ax" x="31" y="302.5" text-anchor="end">1980</text><line class="hr-tick" x1="35" y1="328" x2="40" y2="328"/><text class="ax" x="31" y="332.5" text-anchor="end">1990</text><line class="hr-tick" x1="35" y1="358" x2="40" y2="358"/><text class="ax" x="31" y="362.5" text-anchor="end">2000</text><line class="hr-tick" x1="35" y1="443" x2="40" y2="443"/><text class="ax" x="31" y="447.5" text-anchor="end">2005</text><line class="hr-tick" x1="35" y1="528" x2="40" y2="528"/><text class="ax" x="31" y="532.5" text-anchor="end">2010</text><line class="hr-tick" x1="35" y1="613" x2="40" y2="613"/><text class="ax" x="31" y="617.5" text-anchor="end">2015</text><line class="hr-tick" x1="35" y1="698" x2="40" y2="698"/><text class="ax" x="31" y="702.5" text-anchor="end">2020</text><line class="hr-tick" x1="35" y1="783" x2="40" y2="783"/><text class="ax" x="31" y="787.5" text-anchor="end">2025</text><path class="hr-brk" d="M34 363L46 359M34 368L46 364"/><line class="hr-lane" x1="52" y1="148" x2="52" y2="817"/><line class="hr-lane" x1="63" y1="148" x2="63" y2="817"/><line class="hr-lane" x1="74" y1="148" x2="74" y2="817"/><g class="hr-o"><circle class="hr-dot" cx="52" cy="154" r="3.6"/></g><g class="hr-r"><rect class="hr-span" x="49" y="178" width="6" height="30"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="256" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="280" r="3.6"/></g><g class="hr-r"><rect class="hr-span" x="71" y="426" width="6" height="34"/></g><g class="hr-r"><circle class="hr-dot" cx="74" cy="451.5" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="487.2" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="494" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="528" r="3.6"/></g><g class="hr-r"><circle class="hr-dot" cx="74" cy="545" r="3.6"/></g><g class="hr-r"><circle class="hr-dot" cx="74" cy="579" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="596" r="3.6"/></g><g class="hr-r"><circle class="hr-dot" cx="74" cy="613" r="3.6"/></g><g class="hr-r"><rect class="hr-span alt" x="71" y="664" width="6" height="66.3"/></g><g class="hr-r"><rect class="hr-span" x="60" y="702.3" width="6" height="85"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="769.4" r="3.6"/></g><g class="hr-o"><circle class="hr-dot" cx="63" cy="777.9" r="3.6"/></g><g class="hr-r"><circle class="hr-dot" cx="74" cy="811.9" r="3.6"/></g><g class="hr-o"><path class="hr-lead" d="M56 154L86 153H90"/><text class="lab" x="92" y="152.6">1932 · Gauranga Das born at</text><text class="lab" x="92" y="167">Comilla, undivided Bengal</text></g><g class="hr-r"><path class="hr-lead" d="M56 193L86 192H90"/><text class="lab strong" x="92" y="191.6">1940–50 · Abanindranath’s Katum</text><text class="lab strong" x="92" y="206">Kutum, from found roots, Kolkata</text></g><g class="hr-o"><path class="hr-lead" d="M67 256L86 255H90"/><text class="lab" x="92" y="254.6">1966 · Gauranga Das: Tripura’s</text><text class="lab" x="92" y="269">first National Award, cane and bamboo</text></g><g class="hr-o"><path class="hr-lead" d="M67 280L86 288.8H90"/><text class="lab" x="92" y="288.4">1974 · BCDI founded at Agartala;</text><text class="lab" x="92" y="302.8">THHDC starts there in September</text></g><g class="hr-r"><path class="hr-lead" d="M78 443L86 442H90"/><text class="lab strong" x="92" y="441.6">carved roots 20–22 years old</text><text class="lab strong" x="92" y="456">in 2026, by the carvers’ count</text></g><g class="hr-r"><path class="hr-lead" d="M78 451.5L86 475.8H90"/><text class="lab strong" x="92" y="475.4">2005 or 2006 · an NGO’s</text><text class="lab strong" x="92" y="489.8">furniture course, 72 days</text></g><g class="hr-o"><path class="hr-lead" d="M67 487.2L86 502.4H90"/><text class="lab" x="92" y="509.2">2007 · Tripura Bamboo Mission</text></g><g class="hr-o"><path class="hr-lead" d="M67 494L86 529H90"/><text class="lab" x="92" y="528.6">2008 · a Shilp Guru in bamboo</text><text class="lab" x="92" y="543">and cane</text></g><g class="hr-o"><path class="hr-lead" d="M67 528L86 555.6H90"/><text class="lab" x="92" y="562.4">2010 · NCDPD takes on BCDI</text></g><g class="hr-r"><path class="hr-lead" d="M78 545L86 575H90"/><text class="lab strong" x="92" y="581.8">2011 · a five-day design training</text></g><g class="hr-r"><path class="hr-lead" d="M78 579L86 601.6H90"/><text class="lab strong" x="92" y="601.2">2013 · Gaatha: “the most recent</text><text class="lab strong" x="92" y="615.6">product innovation”</text></g><g class="hr-o"><path class="hr-lead" d="M67 596L86 628.2H90"/><text class="lab" x="92" y="635">2014 · a second Shilp Guru</text></g><g class="hr-r"><path class="hr-lead" d="M78 613L86 647.6H90"/><text class="lab strong" x="92" y="654.4">2015 · the bamboo masks begin</text></g><g class="hr-r"><path class="hr-lead" d="M78 697.2L86 696.2H90"/><text class="lab strong" x="92" y="695.8">2018–19, or the end of 2021 ·</text><text class="lab strong" x="92" y="710.2">the flower vase</text></g><g class="hr-r"><path class="hr-lead" d="M67 744.8L86 743.8H90"/><text class="lab strong" x="92" y="743.4">2020–21 to 2024–25 · a cluster</text><text class="lab strong" x="92" y="757.8">scheme covers “root carving”</text></g><g class="hr-o"><path class="hr-lead" d="M67 769.4L86 770.4H90"/><text class="lab" x="92" y="777.1">March 2024 · GI 1197 filed</text></g><g class="hr-o"><path class="hr-lead" d="M67 777.9L86 796.9H90"/><text class="lab" x="92" y="796.5">September 2024 · 18 artisans</text><text class="lab" x="92" y="810.9">felicitated, World Bamboo Day</text></g><g class="hr-r"><path class="hr-lead" d="M78 811.9L86 830.7H90"/><text class="lab strong" x="92" y="830.3">September 2026 · the GI reply</text><text class="lab strong" x="92" y="844.7">names chisels for root carving</text></g></svg>
+</div>
+<div class="fig-foot">
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><defs><pattern id="fig-hist-record-xl" width="6" height="6" patternUnits="userSpaceOnUse"><path class="hr-xl" d="M0 6L6 0M0 0L6 6"/></pattern></defs><rect class="hr-un" x="1" y="1" width="20" height="10"/></svg>No year given</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="hr-dot o" cx="11" cy="6" r="4"/></svg>A dated record, a to b</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="hr-dot r" cx="11" cy="6" r="4"/></svg>A date of carved roots or their carvers</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><defs><pattern id="fig-hist-record-dl" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(135)"><line class="hr-dl" x1="0" y1="0" x2="0" y2="5"/></pattern></defs><rect class="hr-span alt" x="1" y="2" width="20" height="8"/></svg>The source gives two dates</li></ul>
+<p class="h-k">Lanes</p>
+<p class="h-also">a, Bengal: Abanindranath’s found roots are in <a class="kv-figref inline" href="#fig-hist-kutum" data-fig-ref></a>, and Gauranga Das’s line from his father in <a class="kv-figref inline" href="#fig-hist-learn" data-fig-ref></a>. b, Tripura’s bamboo and cane bodies and honours. c, carved roots and their carvers.</p>
+<p class="h-k">b · Bodies and honours</p>
+<ul class="h-key">
+<li><span class="who">1974 · BCDI</span><span class="s" data-src="1a0c6ec6">The Development Commissioner (Handicrafts), Ministry of Textiles, established the Bamboo and Cane Development Institute, BCDI, at Agartala in 1974.</span></li>
+<li><span class="who">September 1974 · THHDC</span><span class="s" data-src="8f58e57b">The census records that the Tripura Handloom and Handicraft Development Corporation started functioning at Agartala in September 1974, to supply raw materials and designs to artisans and arrange the marketing of their products.</span></li>
+<li><span class="who">August 2007 · Tripura Bamboo Mission</span><span class="s" data-src="a4ede0f3">The state government launched the Tripura Bamboo Mission in PPP mode in August 2007, for bamboo plantations, bamboo handicrafts, bamboo incense sticks and bamboo industrial applications.</span></li>
+<li><span class="who">2008 and 2014 · Shilp Gurus</span><span class="s" data-src="e5b5b289">The Tripura Bamboo Mission records two bamboo and cane craftsmen awarded Shilp Guru: Mantu Chandra Das in 2008, who began at BCDI as a craftsman, and Subhrendu Bikash Roy in 2014.</span></li>
+<li><span class="who">2010 · NCDPD</span><span class="s" data-src="a66c8f80">A 2015 paper reports that the National Centre for Design &amp; Product Development, a society of the Development Commissioner (Handicrafts), has run BCDI since 2010.</span></li>
+<li><span class="who">September 2024 · World Bamboo Day</span><span class="s" data-src="082c4caa">On World Bamboo Day, 18 September 2024, at Pragna Bhawan in Agartala, 18 emerging entrepreneurs and artisans were felicitated for contributions that included bamboo handicrafts.</span></li>
+<li><span class="who">No year given</span><span class="s" data-src="a8050e1c">The Tripura Bamboo Mission lists Swapan Kumar Debnath as a skilled bamboo artisan known for fine carving in bamboo, in the form of idols of various gods and goddesses.</span></li>
+</ul>
+<details class="differs"><summary>Sources differ: who founded BCDI, and what its name stands for</summary><div class="differs-body"><p><span class="s" data-src="40b42c70">The IGNCA says the All India Handicrafts Board established a Bamboo and Cane Development Institute, which researched the chemical treatment of bamboo and gave an advanced course in bamboo work, seasoning, preservation and craft design.</span> <span class="s" data-src="54758bf2">A carver at the Centre’s workshop gives BCDI’s full form as Bamboo Crafts Development Corporation of India, an office inside the DC office.</span></p></div></details>
+<p class="h-k">c · Carved roots and their carvers</p>
+<ul class="h-key">
+<li><span class="who">2018 or 2019, or the end of 2021 · the vase</span><span class="s" data-src="3f9ca1b2">A carver at the Centre’s workshop says he started the flower vase he now makes around 2018 or 19, or, after Corona, around the end of 21, and that it still sells.</span></li>
+<li><span class="who">2020-21 to 2024-25 · a cluster scheme</span><span class="s" data-src="d3aca05e">DC Handicrafts’ Comprehensive Handicrafts Cluster Development Scheme in Tripura, among its interventions of 2020-21 to 2024-25, covers crafts including wood and root carving, at 18.01 crore for an expected 10,138 artisans.</span></li>
+</ul>
+<p class="h-also">Also on the rail, each told where it is drawn: the carvers’ oldest pieces, in <a class="kv-figref inline" href="#fig-keep-shelf" data-fig-ref></a>; the courses of 2005 or 2006 and 2011, in <a class="kv-figref inline" href="#fig-hist-learn" data-fig-ref></a>; the masks of 2015, in <a class="kv-figref inline" href="#fig-work-masks" data-fig-ref></a>; the GI’s dates, in <a class="kv-figref inline" href="#fig-mkt-gi" data-fig-ref></a>.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 23 records</summary><div class="fig-scroll" role="region" aria-label="The records, as a table" tabindex="0"><table><caption>What the record holds, as drawn</caption><thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Lane</th></tr></thead><tbody>
+<tr><th scope="row">No year</th><td>Ancient rulers great patrons; a setback when royal patronage fell</td><td>Undated</td></tr>
+<tr><th scope="row">No year</th><td>At first the sole monopoly of tribal people</td><td>Undated</td></tr>
+<tr><th scope="row">No year</th><td>After the partition: refugees, and migrants from nearby Bangladesh</td><td>Undated</td></tr>
+<tr><th scope="row">No year</th><td>Swapan Kumar Debnath, fine carving of idols in bamboo</td><td>b</td></tr>
+<tr><th scope="row">1932</th><td>Gauranga Das born at Comilla</td><td>a</td></tr>
+<tr><th scope="row">1940–1950</th><td>Abanindranath’s Katum Kutum</td><td>a</td></tr>
+<tr><th scope="row">1966</th><td>Gauranga Das, Tripura’s first National Award for cane and bamboo</td><td>b</td></tr>
+<tr><th scope="row">1974</th><td>BCDI founded at Agartala</td><td>b</td></tr>
+<tr><th scope="row">September 1974</th><td>THHDC starts at Agartala</td><td>b</td></tr>
+<tr><th scope="row">2004–2006</th><td>Carved roots 20 to 22 years old in 2026</td><td>c</td></tr>
+<tr><th scope="row">2005 or 2006</th><td>An NGO’s furniture course, 72 days</td><td>c</td></tr>
+<tr><th scope="row">August 2007</th><td>Tripura Bamboo Mission begins</td><td>b</td></tr>
+<tr><th scope="row">2008</th><td>Shilp Guru, Mantu Chandra Das</td><td>b</td></tr>
+<tr><th scope="row">2010</th><td>NCDPD runs BCDI</td><td>b</td></tr>
+<tr><th scope="row">2011</th><td>A five-day design training</td><td>c</td></tr>
+<tr><th scope="row">2013</th><td>Gaatha: root carving the most recent product innovation</td><td>c</td></tr>
+<tr><th scope="row">2014</th><td>Shilp Guru, Subhrendu Bikash Roy</td><td>b</td></tr>
+<tr><th scope="row">2015</th><td>The bamboo masks begin</td><td>c</td></tr>
+<tr><th scope="row">2018–19, or end of 2021</th><td>The flower vase</td><td>c</td></tr>
+<tr><th scope="row">2020-21 to 2024-25</th><td>A cluster scheme covering wood and root carving</td><td>b, marked as naming root carving</td></tr>
+<tr><th scope="row">18 March 2024</th><td>GI application 1197 filed</td><td>b</td></tr>
+<tr><th scope="row">18 September 2024</th><td>World Bamboo Day: 18 felicitated</td><td>b</td></tr>
+<tr><th scope="row">14 September 2026</th><td>The GI reply names chisels for root carving</td><td>c</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-hist-kutum" data-facts="77bd9b84 d6d8f4b7 b07e8f02 b54e1204 3c055830 f86d6c3a 8e094e7b" aria-labelledby="fig-hist-kutum-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-kutum-t">Katum Kutum: roots kept as they were found, Kolkata, 1940 to 1950</h3>
+<p class="chart-dek"><span class="s" data-src="77bd9b84">From 1940 onwards, Abanindranath Tagore made playful, small sculptures from found objects such as roots, branches and twigs, with minimal intervention, and called them Kutum Katum.</span></p>
+</figcaption>
+<div class="fig-body hk-grid">
+<figure class="plate" id="pic-hist-kutum">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/kutum-katam-abanindranath-bichitra-bhavan-500.jpg" srcset="/monographs/bamboo-root-carving/img/kutum-katam-abanindranath-bichitra-bhavan-500.jpg 500w, /monographs/bamboo-root-carving/img/kutum-katam-abanindranath-bichitra-bhavan-960.jpg 960w" sizes="(min-width: 1200px) 930px, 100vw" width="960" height="565" alt="Fifteen small pale figures of root and branch lying in a glass showcase: birds, a bust, standing figures, a red-painted piece, beside a Bengali label." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Abanindranath’s Kutum Katam in a showcase at Bichitra Bhavan, Jorasanko Thakur Bari, Kolkata, August 2015; its label counts fifteen.</p><p class="credit" data-credit="kutum-katam-abanindranath-bichitra-bhavan"></p></figcaption>
+</figure>
+<ul class="h-key">
+<li><span class="who">Made from</span><span class="s" data-src="d6d8f4b7">Kutum-katam sculptures are made mainly from tree bark, branches, roots, bamboo knots and other discarded trifles.</span></li>
+<li><span class="who">With</span><span class="s" data-src="b07e8f02">Bengali Wikipedia says Abanindranath shaped discarded wood with a few tools, a small saw, a chisel, a pencil-cutting knife and a toy hammer, and so made ducks, cranes, birds, boats and many-faced dolls.</span></li>
+<li><span class="who">When</span><span class="s" data-src="b54e1204">Debashish Banerji dates these found-wood toys, or relatives-in-wood, to 1940-50, small sculptures of the last ten years of the artist’s life, when he had all but stopped painting.</span></li>
+<li><span class="who">Why</span><span class="s" data-src="3c055830">In them, Banerji writes, Abanindranath established a relation with disintegrating natural and artificial discarded objects through a recognition of resemblance and a bestowal of relational meaning.</span></li>
+<li><span class="who">With whom</span><span class="s" data-src="f86d6c3a">Children who visited him in his rented house in Calcutta or at Santiniketan expanded the world of the artist and his toy-friends, Banerji writes.</span></li>
+<li><span class="who">Jhargram, West Bengal</span><span class="s" data-src="8e094e7b">In Khoyab village of Jhargram, ETV Bharat reports, dry tree roots, coconut shells, palm seeds and branches are shaped into animals and people without changing their natural form, an idea taken from Abanindranath’s Kutum-Katum.</span></li>
+<li><span class="who">Agartala</span>A Tripura carver who came to Katum Kutum through a book speaks of it in <a class="kv-figref inline" href="#fig-form-two" data-fig-ref></a>.</li>
+</ul>
+</div>
+<div class="fig-foot">
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide h-split" id="fig-hist-learn" data-facts="0dc097fd 3dd70a26 6c475ad7 6b7e0815 9db9405e e8162c9e ecc81012 ff0ad357" aria-labelledby="fig-hist-learn-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-hist-learn-t">Not from a father: one carver’s rhizome of teachers and courses</h3>
+<p class="chart-dek"><span class="s" data-src="0dc097fd">A carver at the Centre’s workshop says this craft is not a traditional family profession: he is the first in his lineage, learned by observing, took three months of training from a teacher, and built his own experience.</span></p>
+</figcaption>
+<div class="fig-body">
+<svg viewBox="0 0 328 450" data-fit role="img" aria-labelledby="fig-hist-learn-st fig-hist-learn-sd"><title id="fig-hist-learn-st">Two ways of learning the craft: a straight line, and a rhizome of five segments</title><desc id="fig-hist-learn-sd">At the top, the record’s way is one straight line with three nodes: A, father to son at Comilla; B, apprenticeship in the family, as the census found; C, BCDI’s six-month courses. Below, one root carver’s way is a bamboo rhizome of five swollen segments in the root’s colour, each growing from the one before: 1, a master who travelled; 2, watching, and three months with a teacher; 3, an NGO course in 2005 or 2006; 4, a design training of five days in 2011; 5, his own experience. Only 3 and 4 are dated, so the order of the rest is not given. Not to scale.</desc><text class="lab strong" x="8" y="20">The record’s way</text><line class="lr-line" x1="20" y1="56" x2="308" y2="56"/><circle class="lr-node" cx="62" cy="56" r="10"/><text class="lab strong lr-k" x="62" y="60.5" text-anchor="middle">A</text><text class="lab" x="62" y="88" text-anchor="middle">father to son,</text><text class="lab" x="62" y="102.4" text-anchor="middle">Comilla</text><circle class="lr-node" cx="164" cy="56" r="10"/><text class="lab strong lr-k" x="164" y="60.5" text-anchor="middle">B</text><text class="lab" x="164" y="88" text-anchor="middle">in the family,</text><text class="lab" x="164" y="102.4" text-anchor="middle">the census</text><circle class="lr-node" cx="266" cy="56" r="10"/><text class="lab strong lr-k" x="266" y="60.5" text-anchor="middle">C</text><text class="lab" x="266" y="88" text-anchor="middle">BCDI, six-</text><text class="lab" x="266" y="102.4" text-anchor="middle">month courses</text><text class="lab strong" x="8" y="128">One root carver’s way</text><path class="lr-neck" d="M84 180Q96 208 100 228M108 236Q97 265 94 286M86 294Q99 323 104 344M112 352Q101 381 98 402"/><path class="lr-root" d="M55.2 185.2q-2.5 4.5 -5 9M62.6 183.1q-0.5 7 -1 14M70 181q1.5 5.5 3 11M77.4 178.9q-2 8 -4 16M84.8 176.8q0 6.5 0 13M107.1 231.6q1 8 2 16M114.6 234.3q-2.5 6.5 -5 13M122 237q-0.5 5 -1 10M129.4 239.7q1.5 7.5 3 15M136.9 242.4q-2 6 -4 12M56.2 298.9q-1 7.5 -2 15M64.1 297q1 6 2 12M72 295q-2.5 4.5 -5 9M79.9 293q-0.5 7 -1 14M87.8 291.1q1.5 5.5 3 11M111.4 348.3q2.5 7 5 14M118.7 350.6q-1 5.5 -2 11M126 353q1 8 2 16M133.3 355.4q-2.5 6.5 -5 13M140.6 357.7q-0.5 5 -1 10M58.9 413.4q0.5 6.5 1 13M67.4 412.2q2.5 5 5 10M76 411q-1 7.5 -2 15M84.6 409.8q1 6 2 12M93.1 408.6q-2.5 4.5 -5 9"/><path class="lr-seg" d="M39.2 182.8C57 192.7 90.4 181.2 100.8 165.2C83.5 157.1 49.1 165 39.2 182.8ZM91 218.7C99.8 237.8 134.6 248.4 153 241.3C143.5 224 110.1 209.7 91 218.7ZM39 296.2C57.5 307 93.3 296.1 105 279.8C87 270.9 50.2 278 39 296.2ZM95.6 336.1C104.8 354.2 138.9 363.3 156.4 355.9C146.6 339.6 113.7 326.9 95.6 336.1ZM40.4 409C58.6 422.7 97.6 415.1 111.6 399C93.7 387.4 54.2 390.8 40.4 409Z"/><circle class="lr-num" cx="70" cy="174" r="10"/><text class="lab strong lr-n" x="70" y="178.5" text-anchor="middle">1</text><circle class="lr-num" cx="122" cy="230" r="10"/><text class="lab strong lr-n" x="122" y="234.5" text-anchor="middle">2</text><circle class="lr-num" cx="72" cy="288" r="10"/><text class="lab strong lr-n" x="72" y="292.5" text-anchor="middle">3</text><circle class="lr-num" cx="126" cy="346" r="10"/><text class="lab strong lr-n" x="126" y="350.5" text-anchor="middle">4</text><circle class="lr-num" cx="76" cy="404" r="10"/><text class="lab strong lr-n" x="76" y="408.5" text-anchor="middle">5</text><path class="lr-lead" d="M82 174L178 170H184"/><text class="lab" x="188" y="170">a master who</text><text class="lab" x="188" y="184.4">travelled</text><path class="lr-lead" d="M134 230L178 226H184"/><text class="lab" x="188" y="226">watching; three</text><text class="lab" x="188" y="240.4">months, a teacher</text><path class="lr-lead" d="M84 288L178 284H184"/><text class="lab" x="188" y="284">NGO course,</text><text class="lab" x="188" y="298.4">2005 or 2006</text><path class="lr-lead" d="M138 346L178 342H184"/><text class="lab" x="188" y="342">design training,</text><text class="lab" x="188" y="356.4">2011, five days</text><path class="lr-lead" d="M88 404L178 400H184"/><text class="lab" x="188" y="400">his own</text><text class="lab" x="188" y="414.4">experience</text></svg>
+</div>
+<div class="fig-foot">
+<div class="lr-cols">
+<div>
+<p class="h-k">One root carver’s way</p>
+<ul class="h-key">
+<li><span class="who"><b>1</b> The master</span><span class="s" data-src="3dd70a26">He chose the work, he says, because the master he went to learn from sent goods outside and travelled, and he hoped he too could travel, see things and earn a bit of a name.</span></li>
+<li><span class="who"><b>3</b> End of 2005 or 2006 · a furniture course</span><span class="s" data-src="6c475ad7">Around the end of 2005 or 2006 he did a furniture training with a non-governmental organisation.</span> <span class="s" data-src="6b7e0815">It was a 72-day class of about 20 to 25 people, besides four or five tribal people.</span></li>
+<li><span class="who"><b>4</b> 2011 · five days of design</span><span class="s" data-src="9db9405e">The carvers had one five-day design training in Tripura, in 2011, which showed computer-based design and how and where to shape and cut bamboo at the base.</span></li>
+</ul>
+<p class="h-also">Segments 2 and 5 are the sentence above the drawing; only 3 and 4 carry dates, so the order of the rest is not given. His first chisel is in <a class="kv-figref inline" href="#fig-mk-life" data-fig-ref></a>, and the training he would choose now, drawing, in <a class="kv-figref inline" href="#fig-form-marks" data-fig-ref></a>.</p>
+</div>
+<div>
+<p class="h-k">The record’s way</p>
+<ul class="h-key">
+<li><span class="who"><b>A</b> Comilla, 1932 to 1966</span><span class="s" data-src="e8162c9e">The Tripura Bamboo Mission records that Gauranga Das, born at Comilla in 1932 and trained by his father, a Comilla master craftsman, was in 1966 the first Tripura artisan to win the National Award for cane and bamboo handicraft.</span></li>
+<li><span class="who"><b>B</b> The census</span><span class="s" data-src="ecc81012">The census found training in Tripura’s cane and bamboo craft given mostly by apprenticeship in the family or by a relative or acquaintance, while the Government of Tripura started training centres at Agartala, Kailasahar and Nutanbazar.</span></li>
+<li><span class="who"><b>C</b> BCDI, to 2015</span><span class="s" data-src="ff0ad357">A 2015 paper from BCDI reports six-month trainings in fine bamboo and cane handicrafts since the institute’s inception, two batches a year: 73 batches and 2158 trainees in all.</span></li>
+</ul>
+</div>
+</div>
+<p class="src-line" data-src-line></p>
+</div>
+</figure></div>
+
+</div>
+</section>
