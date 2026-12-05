@@ -1,0 +1,329 @@
+<section class="kv-ch" id="barak" data-label="Barak, the carvers’ bamboo" data-rail="Barak" aria-labelledby="barak-h">
+<style>
+#barak { --br-root: var(--dye-brc-root); --br-ink: var(--dye-brc-cut); --br-culm: var(--dye-brc-culm, color-mix(in srgb, var(--dye-sem-green) 35%, var(--dye-mud))); }
+#barak .br-open { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-top: var(--space-5); align-items: start; }
+#barak .br-open > * { min-width: 0; }
+#barak .br-open .plate .ph { max-width: 260px; }
+#barak .br-open-text p + p { margin-top: var(--space-stack); }
+@media (min-width: 640px) { #barak .br-open { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); column-gap: var(--space-6); } #barak .br-open-pic { grid-column: 1; grid-row: 1; } #barak .br-open-text { grid-column: 2; grid-row: 1; } #barak .br-open .plate .ph { max-width: none; } }
+#barak .br-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); align-items: start; }
+#barak .br-row > * { min-width: 0; }
+#barak .br-draw { margin-inline: calc(-1 * var(--space-4)); }
+#barak .br-draw svg { display: block; width: 100%; height: auto; }
+@media (min-width: 640px) { #barak .br-draw { margin-inline: auto; width: 100%; max-width: 480px; } }
+@media (min-width: 1200px) { #barak .br-row { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); column-gap: var(--space-6); } #barak .br-draw { margin-inline: 0; } }
+#barak .br-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
+#barak .br-side h4 { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--ink-1); }
+#barak .br-side p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#barak .br-side p + p { margin-top: 10px; }
+#barak .br-note { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-3); }
+#barak .br-note a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+#barak .br-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+#barak .br-key li { position: relative; padding-inline-start: 32px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#barak .br-key li > b:first-child { position: absolute; inset-inline-start: 0; top: 1px; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink-1); border-radius: 50%; background: var(--raised); font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums; }
+#barak .br-key li i.bot { color: var(--ink-2); }
+#barak .br-key .lbl { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); }
+#barak .br-key a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
+#barak .fig-key, #barak .br-tools { margin-top: var(--space-4); }
+#barak .br-tools .kv-btn { min-height: var(--control-h-sm); }
+#barak svg .br-mk circle { fill: var(--raised); stroke: var(--ink-1); stroke-width: 1; }
+#barak svg .m-root { fill: var(--br-root); }
+#barak svg .m-culm { fill: var(--br-culm); }
+#barak svg .m-edge { fill: none; stroke: var(--br-ink); stroke-width: 1.1; stroke-linejoin: round; }
+#barak svg .m-node { fill: none; stroke: var(--br-ink); stroke-width: 0.8; stroke-opacity: 0.7; }
+#barak svg .m-skin { fill: none; stroke: var(--br-culm); stroke-width: 2.4; }
+#barak svg .m-lab { fill: var(--br-ink); }
+#barak svg .m-dim { fill: none; stroke: var(--br-ink); stroke-width: 1; }
+#barak svg .m-root-line { fill: none; stroke: var(--br-ink); stroke-width: 0.8; stroke-opacity: 0.75; stroke-linecap: round; }
+#barak svg .ghost { fill: none; stroke: var(--ink-2); stroke-width: 1.3; stroke-dasharray: 5 3; }
+#barak svg .ghost.thin { stroke-width: 1; stroke-dasharray: 2 3; }
+#barak svg .dim { fill: none; stroke: var(--ink-1); stroke-width: 1; }
+#barak svg .tick { fill: none; stroke: var(--chart-axis-line); stroke-width: 1; }
+#barak svg .soil { fill: none; stroke: var(--ink-3); stroke-width: 1; stroke-dasharray: 6 7; stroke-opacity: 0.55; }
+#barak svg .ground { fill: none; stroke: var(--ink-1); stroke-width: 1.4; }
+#barak svg .band { fill: var(--chart-band); fill-opacity: 0.18; }
+#barak svg .bar { fill: var(--chart-series); }
+#barak svg .bar-l { fill: var(--chart-series); fill-opacity: 0.45; }
+#barak svg .emph { fill: var(--chart-emph); }
+#barak svg .lead { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#barak svg .comp { fill: var(--chart-band); fill-opacity: 0.18; stroke: var(--ink-2); stroke-width: 1; stroke-dasharray: 4 3; }
+#barak svg .dead { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.1; stroke-dasharray: 3 2; }
+#barak svg .flower { fill: none; stroke: var(--ink-2); stroke-width: 1; stroke-linecap: round; }
+#fig-barak-wall .br-sizer { position: relative; overflow-x: auto; }
+#fig-barak-wall .br-sizer[data-true] .br-draw { max-width: none; width: max-content; margin-inline: 0; }
+#fig-barak-wall .br-sizer[data-true] svg { width: 328mm; max-width: none; }
+#fig-barak-names .nm-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-barak-names .nm-grid > * { min-width: 0; }
+#fig-barak-names .nm-plate .ph { max-width: 300px; }
+#fig-barak-names .nm-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); padding-top: var(--space-3); margin-bottom: var(--space-3); border-top: 2px solid var(--ink-2); }
+#fig-barak-names .nm-sp { font: italic 400 var(--text-h3)/1.2 var(--font-reading); color: var(--ink-1); margin-bottom: var(--space-3); }
+#fig-barak-names .nm-list { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--rule); }
+#fig-barak-names .nm-list > li { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; padding-block: 9px; border-bottom: 1px solid var(--rule); }
+#fig-barak-names .nm-list .nm { font: italic 400 var(--text-body)/1.2 var(--font-reading); color: var(--ink-1); }
+#fig-barak-names .nm-list .where { font: 400 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); }
+#fig-barak-names .nm-list .here { padding-inline-start: 10px; border-inline-start: 2px solid var(--ink-1); }
+#fig-barak-names .nm-list .here .nm { font-weight: 500; }
+#fig-barak-names .tri { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-4); border-top: 1px solid var(--rule); }
+#fig-barak-names .tri > li { min-width: 0; padding-block: 8px; border-bottom: 1px solid var(--rule); }
+#fig-barak-names .tri .nm { display: block; font: italic 400 var(--text-body)/1.2 var(--font-reading); color: var(--ink-1); }
+#fig-barak-names .tri .bot { display: block; font: italic 400 var(--text-label)/1.35 var(--font-reading); color: var(--ink-2); }
+#fig-barak-names .tri .tag { display: block; margin-top: 3px; font: 500 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-3); }
+#fig-barak-names .tri .here { padding-inline-start: 10px; border-inline-start: 2px solid var(--ink-1); }
+#fig-barak-names .tri .here .nm { font-weight: 500; }
+#fig-barak-names .nm-text p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); margin-top: var(--space-4); }
+@media (min-width: 768px) { #fig-barak-names .nm-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-4); } }
+@media (min-width: 1024px) { #fig-barak-names .nm-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-7); } }
+#fig-barak-names .nm-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+@media (min-width: 640px) { #fig-barak-names .nm-top { grid-template-columns: minmax(0, 170px) minmax(0, 1fr); } }
+#fig-barak-clump .br-st[data-show="1"] .g2, #fig-barak-clump .br-st[data-show="1"] .g3, #fig-barak-clump .br-st[data-show="2"] .g3 { display: none; }
+#fig-barak-clump .c1-tall { display: none; }
+#fig-barak-clump .br-st[data-show="1"] .c1-tall, #fig-barak-clump .br-st[data-show="2"] .c1-tall, #fig-barak-clump .br-st[data-show="3"] .c1-tall { display: inline; }
+#fig-barak-clump .br-st[data-show="1"] .c1-cut, #fig-barak-clump .br-st[data-show="2"] .c1-cut, #fig-barak-clump .br-st[data-show="3"] .c1-cut { display: none; }
+#fig-barak-clump .eb .ph { max-width: 240px; }
+#fig-barak-rise .ri-right { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); min-width: 0; }
+@media (min-width: 1200px) { #fig-barak-rise .br-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } #fig-barak-rise .br-draw { max-width: none; } }
+#fig-barak-flower .fl-differ { margin-top: 6px; }
+</style>
+<div class="kv-wrap kv-chapter">
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="barak-h">Barak, the thick-walled bamboo</h2>
+<div class="br-open">
+<div class="br-open-text">
+<p class="t-lede"><span class="s" data-src="39fba173">The carvers mostly work with the roots of barak bamboo, a carver told the Centre, which they collect themselves or have dug for them from local village bamboo gardens.</span></p>
+<p><span class="s" data-src="a9a1c7cd">Yet a study of Tripura’s bamboo crafts found that its artisans use almost every species of bamboo for their craft except barak, <i class="bot">Bambusa balcooa</i>, and muli, <i class="bot">Melocanna baccifera</i>.</span></p>
+</div>
+<div class="br-open-pic">
+<figure class="plate" id="pic-barak-clump">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-clump-assam-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-clump-assam-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-clump-assam-960.jpg 960w" sizes="(min-width: 640px) 220px, 260px" width="960" height="1280" alt="A dense clump of tall, straight bamboo culms in a forest. Their bases crowd together at the ground, wrapped in loose, papery brown sheaths, with fallen sheaths heaped round them." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Barak, here called bhaluka, in a forest of Assam: the culm bases crowd at the ground in their papery sheaths.</p><p class="credit" data-credit="barak-bamboo-clump-assam"></p></figcaption>
+</figure>
+</div>
+</div>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-barak-wall" data-script="/monographs/bamboo-root-carving/figures/fig-barak-wall.js" data-facts="6fde458f 5ccfad09 e3d1e17c" aria-labelledby="fig-barak-wall-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-barak-wall-t">Barak’s wall is a third of its width; mritinga’s is thin</h3>
+<p class="chart-dek"><span class="s" data-src="f9adbba2">The carvers choose barak, a carver told the Centre, because its thickness lets them carve any kind of idol, and they can tell it by its distinct shape and thickness.</span></p>
+</figcaption>
+<div class="fig-body"><div class="br-row">
+<div><div class="br-sizer"><div class="br-draw"><svg viewBox="0 0 328 328" data-fit role="img" aria-labelledby="fig-barak-wall-st fig-barak-wall-sd"><title id="fig-barak-wall-st">Barak's culm wall against mritinga's, drawn to one scale</title><desc id="fig-barak-wall-sd">Top left, a cross-section of barak's culm at its widest, 15 cm across: a thick pale wall round a hollow a third of the width, so that wall, hollow and wall each measure about 5 centimetres. Top right, two dashed circles, 10 and 5 centimetres across, give mritinga's culm, which its source calls thin-walled without giving the wall's thickness. Below right, barak at its narrowest, 7 centimetres across, its walls about 2.3 centimetres. A ruler of 15 centimetres runs along the bottom. The wall thicknesses are computed from the stated hollow.</desc>
+<path class="m-root" fill-rule="evenodd" d="M5 80a75 75 0 1 0 150 0a75 75 0 1 0 -150 0ZM55 80a25 25 0 1 0 50 0a25 25 0 1 0 -50 0Z"/><circle class="m-skin" cx="80" cy="80" r="73.7"/><circle class="m-edge" cx="80" cy="80" r="75"/><circle class="m-edge" cx="80" cy="80" r="25"/>
+<path class="m-dim" d="M5 80H55M5 76V84M55 76V84"/><path class="m-dim" d="M105 80H155M105 76V84M155 76V84"/><path class="dim" d="M55 80H105M55 76V84M105 76V84"/>
+<text class="lab m-lab" x="30" y="72" text-anchor="middle">5 cm</text><text class="lab m-lab" x="130" y="72" text-anchor="middle">5 cm</text><text class="lab strong" x="80" y="72" text-anchor="middle">5 cm</text>
+<text class="lab m-lab" x="30" y="94" text-anchor="middle">wall</text><text class="lab m-lab" x="130" y="94" text-anchor="middle">wall</text><text class="lab" x="80" y="94" text-anchor="middle">hollow</text>
+<text class="lab strong" x="5" y="174">Barak at its widest: 15 cm</text><text class="lab" x="5" y="189">the hollow a third of the width,</text><text class="lab" x="5" y="204">so each wall about 5 cm (computed)</text>
+<circle class="ghost" cx="255" cy="58" r="50"/><circle class="ghost thin" cx="255" cy="58" r="25"/>
+<text class="lab" x="255" y="22" text-anchor="middle">10 cm</text><text class="lab" x="255" y="62" text-anchor="middle">5 cm</text>
+<text class="lab strong" x="255" y="126" text-anchor="middle">Mritinga: 5 to 10 cm</text><text class="lab" x="255" y="141" text-anchor="middle">thin-walled; no</text><text class="lab" x="255" y="156" text-anchor="middle">thickness given</text>
+<path class="m-root" fill-rule="evenodd" d="M220 222a35 35 0 1 0 70 0a35 35 0 1 0 -70 0ZM243.33 222a11.67 11.67 0 1 0 23.33 0a11.67 11.67 0 1 0 -23.33 0Z"/><circle class="m-skin" cx="255" cy="222" r="33.7"/><circle class="m-edge" cx="255" cy="222" r="35"/><circle class="m-edge" cx="255" cy="222" r="11.67"/>
+<text class="lab strong" x="255" y="274" text-anchor="middle">Barak, narrowest: 7 cm</text><text class="lab" x="255" y="289" text-anchor="middle">walls about 2.3 cm,</text><text class="lab" x="255" y="304" text-anchor="middle">computed</text>
+<path class="tick" d="M12 306H162"/><path class="tick" d="M12 306V312"/><path class="tick" d="M22 306V309"/><path class="tick" d="M32 306V309"/><path class="tick" d="M42 306V309"/><path class="tick" d="M52 306V309"/><path class="tick" d="M62 306V312"/><path class="tick" d="M72 306V309"/><path class="tick" d="M82 306V309"/><path class="tick" d="M92 306V309"/><path class="tick" d="M102 306V309"/><path class="tick" d="M112 306V312"/><path class="tick" d="M122 306V309"/><path class="tick" d="M132 306V309"/><path class="tick" d="M142 306V309"/><path class="tick" d="M152 306V309"/><path class="tick" d="M162 306V312"/><text class="ax" x="12" y="324" text-anchor="middle">0</text><text class="ax" x="62" y="324" text-anchor="middle">5</text><text class="ax" x="112" y="324" text-anchor="middle">10</text><text class="ax" x="162" y="324" text-anchor="middle">15 cm</text>
+</svg></div></div>
+<div class="br-tools" hidden><button type="button" class="kv-btn sm" aria-pressed="false" data-true-size>Show at true size</button></div></div>
+<div class="br-side">
+<div><h4>Thick against thin</h4>
+<p><span class="s" data-src="6fde458f">Barak is a tropical clumping bamboo, native to India and Indo-China, that grows 16 to 25 m tall, with culms 7 to 15 cm across.</span></p>
+<p><span class="s" data-src="5ccfad09">Its culms are greyish green and thick-walled: the hollow is about a third of the culm’s width, the nodes are thickened under a whitish ring, and the internodes run 20 to 40 cm.</span></p>
+<p><span class="s" data-src="e3d1e17c">Mritinga, <i class="bot">Bambusa tulda</i>, called Jati, Mirtinga or Wati in Arunachal Pradesh, has thin-walled culms about 5 to 10 cm across.</span></p>
+<p><span class="s" data-src="ac858481">Muli, <i class="bot">Melocanna baccifera</i>, known in Bengali as muli bash, has a thin wall and a small diameter.</span></p></div>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="m-root" x="1" y="1" width="20" height="10"/><rect class="m-edge" x="1" y="1" width="20" height="10"/></svg>barak’s wall, cut across; its skin greyish green</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="ghost" d="M1 6H21"/></svg>mritinga’s culm: outline only, as its wall is not measured</li></ul>
+<p class="br-note">One scale for every ring. Barak’s walls are computed from its stated hollow, a third of the width. Muli is not drawn: its source gives no size.</p>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 values</summary><div class="fig-scroll" role="region" aria-label="The culms' sizes, as a table" tabindex="0"><table><caption>Culm sizes of three bamboos</caption><thead><tr><th scope="col">Bamboo</th><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Barak</th><td>Culm diameter</td><td>7 to 15 cm</td></tr>
+<tr><th scope="row">Barak</th><td>Hollow</td><td>about one third of the culm’s diameter</td></tr>
+<tr><th scope="row">Barak, 15 cm culm</th><td>Each wall</td><td>about 5 cm, computed</td></tr>
+<tr><th scope="row">Barak, 7 cm culm</th><td>Each wall</td><td>about 2.3 cm, computed</td></tr>
+<tr><th scope="row">Mritinga</th><td>Culm diameter</td><td>about 5 to 10 cm, thin-walled</td></tr>
+<tr><th scope="row">Muli</th><td>Culm</td><td>thin wall, small diameter; no figure given</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-barak-names" data-facts="981ac09c 4f854924 91bbce7b 3a72c656 0a268a6a" aria-labelledby="fig-barak-names-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-barak-names-t">One bamboo by many names, and Tripura’s bamboos by theirs</h3>
+<p class="chart-dek"><span class="s" data-src="981ac09c">Barak’s Indian names include Bhaluka in Assam, Balku bans in West Bengal, Boro bans in North Bengal, Wamnah and Beru in Meghalaya and Barak in Tripura, and it is also known as Female Bamboo.</span></p>
+</figcaption>
+<div class="fig-body"><div class="nm-grid">
+<div>
+<p class="nm-h">One species, seven names</p>
+<div class="nm-top">
+<figure class="plate nm-plate" id="pic-barak-gamble">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-gamble-1896-plate-39-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-gamble-1896-plate-39-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-gamble-1896-plate-39-960.jpg 960w" sizes="(min-width: 640px) 170px, 300px" width="960" height="1289" alt="A botanical lithograph on cream paper: a long leafy branch, a flowering spike with tufted spikelets, two large culm-sheaths with pointed blades, and small drawings of the flower's parts along the bottom." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap"><i class="bot">Bambusa balcooa</i> as J. S. Gamble drew it in 1896: leaf-branch, flower-panicle, culm-sheaths and spikelets.</p><p class="credit" data-credit="barak-bamboo-gamble-1896-plate-39"></p></figcaption>
+</figure>
+<div>
+<p class="nm-sp">Bambusa balcooa Roxb.</p>
+<ul class="nm-list"><li class="here"><span class="nm">Barak</span><span class="where">Tripura</span></li><li><span class="nm">Bhaluka</span><span class="where">Assam; also Northeast India and Bangladesh</span></li><li><span class="nm">Boro bans, Boro-bans</span><span class="where">North Bengal; also Northeast India and Bangladesh</span></li><li><span class="nm">Balku bans</span><span class="where">West Bengal</span></li><li><span class="nm">Wamnah, Beru</span><span class="where">Meghalaya</span></li><li><span class="nm">Haraut</span><span class="where">Supaul, Bihar</span></li><li><span class="nm">Female Bamboo</span><span class="where">its English name</span></li></ul>
+<div class="nm-text"><p><span class="s" data-src="4f854924">A study of barak for building calls it Bhaluka or Boro-bans in Northeast India and Bangladesh.</span></p></div>
+</div>
+</div>
+</div>
+<div>
+<p class="nm-h">One state, ten bamboos named</p>
+<ul class="tri"><li class="here"><span class="nm">Barak</span><i class="bot">Bambusa balcooa</i><span class="tag">the carvers’ bamboo; one of three used most</span></li><li><span class="nm">Bari</span><i class="bot">Bambusa polymorpha</i><span class="tag">one of three used most</span></li><li><span class="nm">Mritinga</span><i class="bot">Bambusa tulda</i><span class="tag">dominant</span></li><li><span class="nm">Muli</span><i class="bot">Melocanna baccifera</i><span class="tag">dominant; the most used</span></li><li><span class="nm">Kai</span><i class="bot">Bambusa nutans</i></li><li><span class="nm">Paora</span><i class="bot">Bambusa teres</i></li><li><span class="nm">Rupai</span><i class="bot">Dendrocalamus longispathus</i></li><li><span class="nm">Dolu</span><i class="bot">Neohuzeaua dullooa</i></li><li><span class="nm">Makal</span><i class="bot">Bambusa pallida</i></li><li><span class="nm">Pecha</span><i class="bot">Dendrocalamus hamiltonii</i></li></ul>
+<div class="nm-text"><p><span class="s" data-src="3a72c656">Tripura’s State Action Plan on Climate Change reports 19 bamboo species in the state, primarily the ten named here, with barak first.</span></p>
+<p><span class="s" data-src="0a268a6a">A Down To Earth report counts 26 species in Tripura, muli and mritinga dominating, and says muli, bari and barak make up around 80 per cent of the bamboo used.</span></p></div>
+<details class="differs"><summary>Sources differ: 19, 21 or 26 species?</summary><div class="differs-body"><p><span class="s" data-src="f351fe95">Tripura’s Industries and Commerce Department says the state is home to 21 species of bamboo out of the 130 found in India.</span></p></div></details>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 17 names</summary><div class="fig-scroll" role="region" aria-label="The names, as a table" tabindex="0"><table><caption>Barak's names, and Tripura's named bamboos</caption><thead><tr><th scope="col">Name</th><th scope="col">Where, or what</th></tr></thead><tbody>
+<tr><th scope="row">Barak</th><td>Bambusa balcooa: Tripura</td></tr>
+<tr><th scope="row">Bhaluka</th><td>Bambusa balcooa: Assam; also Northeast India and Bangladesh</td></tr>
+<tr><th scope="row">Boro bans, Boro-bans</th><td>Bambusa balcooa: North Bengal; also Northeast India and Bangladesh</td></tr>
+<tr><th scope="row">Balku bans</th><td>Bambusa balcooa: West Bengal</td></tr>
+<tr><th scope="row">Wamnah, Beru</th><td>Bambusa balcooa: Meghalaya</td></tr>
+<tr><th scope="row">Haraut</th><td>Bambusa balcooa: Supaul, Bihar</td></tr>
+<tr><th scope="row">Female Bamboo</th><td>Bambusa balcooa: its English name</td></tr>
+<tr><th scope="row">Barak</th><td><i>Bambusa balcooa</i>, Tripura: the carvers’ bamboo; one of three used most</td></tr>
+<tr><th scope="row">Bari</th><td><i>Bambusa polymorpha</i>, Tripura: one of three used most</td></tr>
+<tr><th scope="row">Mritinga</th><td><i>Bambusa tulda</i>, Tripura: dominant</td></tr>
+<tr><th scope="row">Muli</th><td><i>Melocanna baccifera</i>, Tripura: dominant; the most used</td></tr>
+<tr><th scope="row">Kai</th><td><i>Bambusa nutans</i>, Tripura</td></tr>
+<tr><th scope="row">Paora</th><td><i>Bambusa teres</i>, Tripura</td></tr>
+<tr><th scope="row">Rupai</th><td><i>Dendrocalamus longispathus</i>, Tripura</td></tr>
+<tr><th scope="row">Dolu</th><td><i>Neohuzeaua dullooa</i>, Tripura</td></tr>
+<tr><th scope="row">Makal</th><td><i>Bambusa pallida</i>, Tripura</td></tr>
+<tr><th scope="row">Pecha</th><td><i>Dendrocalamus hamiltonii</i>, Tripura</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-barak-clump" data-script="/monographs/bamboo-root-carving/figures/fig-barak-clump.js" data-facts="acaf99e9 6fb56279 77d2dc8f" aria-labelledby="fig-barak-clump-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-barak-clump-t">A clump in section: each new culm grows from a bud on the last rhizome</h3>
+<p class="chart-dek"><span class="s" data-src="d69924ca">A sympodial bamboo’s rhizome, such as mritinga’s, extends under the soil only up to 5.2 m, which is why sympodial bamboos are called clumping bamboos.</span></p>
+</figcaption>
+<div class="fig-body"><div class="br-row">
+<div><div class="br-draw br-st"><svg class="br-st-svg" viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-barak-clump-st fig-barak-clump-sd"><title id="fig-barak-clump-st">A clump in section: each culm on its own rhizome</title><desc id="fig-barak-clump-sd">A section through the ground. Below the ground line, three curved, swollen rhizomes in a row, each thicker than the culm it carries, their internodes solid. Each new rhizome joins the one before it by a short neck, narrow at the old rhizome. The oldest, on the left, carries only a cut stump of its culm: the culm has been cut and sold and its rhizome left in the soil. The middle one carries a tall culm, the youngest a new shoot in its sheaths, and a bud waits on its flank. Fine roots hang below all three. An inset at top right shows a rhizome from above with six buds on either side and a seventh drawn dashed. Numbered markers 1 to 7 match the key.</desc>
+<path class="soil" d="M0 128H328M0 142H328M0 156H328M0 170H328M0 184H328M0 198H328M0 212H328M0 226H328M0 240H328M0 254H328M0 268H328M0 282H328M0 296H328"/>
+<g class="g1"><path class="m-root" d="M12.95 243.4L15.37 244.87L17.88 246.17L20.48 247.31L23.16 248.25L25.92 249L28.76 249.52L31.66 249.82L34.6 249.88L37.56 249.7L40.53 249.26L43.48 248.58L46.39 247.65L49.24 246.49L52.02 245.1L54.72 243.5L57.31 241.69L59.81 239.68L62.19 237.49L64.46 235.13L66.61 232.6L68.65 229.91L70.56 227.08L72.35 224.09L74.03 220.97L75.54 217.7L76.94 214.3L78.22 210.78L79.4 207.14L80.48 203.38L81.47 199.52L82.35 195.54L83.15 191.45L83.85 187.25L84.46 182.94L84.97 178.51L85.39 173.98L85.72 169.33L85.96 164.58L86.1 159.72L86.14 154.74L86.09 149.66L85.94 144.47L85.7 139.17L85.35 133.76L84.91 128.24L84.36 122.62L83.71 116.89L82.96 111.05L61.04 112.95L61.19 118.49L61.25 123.9L61.22 129.17L61.1 134.31L60.91 139.3L60.63 144.16L60.27 148.88L59.84 153.46L59.34 157.9L58.76 162.19L58.12 166.33L57.42 170.33L56.66 174.19L55.83 177.89L54.96 181.44L54.04 184.85L53.07 188.1L52.06 191.19L51.01 194.13L49.94 196.92L48.83 199.55L47.72 202.03L46.59 204.35L45.47 206.53L44.4 208.58L43.35 210.5L42.32 212.28L41.3 213.93L40.31 215.45L39.35 216.86L38.41 218.16L37.5 219.35L36.62 220.45L35.75 221.47L34.9 222.41L34.05 223.28L33.19 224.1L32.31 224.87L31.39 225.58L30.42 226.25L29.37 226.86L28.23 227.41L26.99 227.88L25.63 228.26L24.16 228.54L22.57 228.7L20.86 228.73L19.05 228.6Z"/><path class="m-node" d="M28.76 249.52L28.23 227.41M46.39 247.65L34.05 223.28M62.19 237.49L39.35 216.86M74.03 220.97L45.47 206.53M81.47 199.52L52.06 191.19M85.39 173.98L57.42 170.33M85.94 144.47L60.63 144.16"/><path class="m-edge" d="M12.95 243.4L15.37 244.87L17.88 246.17L20.48 247.31L23.16 248.25L25.92 249L28.76 249.52L31.66 249.82L34.6 249.88L37.56 249.7L40.53 249.26L43.48 248.58L46.39 247.65L49.24 246.49L52.02 245.1L54.72 243.5L57.31 241.69L59.81 239.68L62.19 237.49L64.46 235.13L66.61 232.6L68.65 229.91L70.56 227.08L72.35 224.09L74.03 220.97L75.54 217.7L76.94 214.3L78.22 210.78L79.4 207.14L80.48 203.38L81.47 199.52L82.35 195.54L83.15 191.45L83.85 187.25L84.46 182.94L84.97 178.51L85.39 173.98L85.72 169.33L85.96 164.58L86.1 159.72L86.14 154.74L86.09 149.66L85.94 144.47L85.7 139.17L85.35 133.76L84.91 128.24L84.36 122.62L83.71 116.89L82.96 111.05L61.04 112.95L61.19 118.49L61.25 123.9L61.22 129.17L61.1 134.31L60.91 139.3L60.63 144.16L60.27 148.88L59.84 153.46L59.34 157.9L58.76 162.19L58.12 166.33L57.42 170.33L56.66 174.19L55.83 177.89L54.96 181.44L54.04 184.85L53.07 188.1L52.06 191.19L51.01 194.13L49.94 196.92L48.83 199.55L47.72 202.03L46.59 204.35L45.47 206.53L44.4 208.58L43.35 210.5L42.32 212.28L41.3 213.93L40.31 215.45L39.35 216.86L38.41 218.16L37.5 219.35L36.62 220.45L35.75 221.47L34.9 222.41L34.05 223.28L33.19 224.1L32.31 224.87L31.39 225.58L30.42 226.25L29.37 226.86L28.23 227.41L26.99 227.88L25.63 228.26L24.16 228.54L22.57 228.7L20.86 228.73L19.05 228.6Z"/><path class="m-root-line" d="M23.16 248.25Q24.39 259.08 28.6 269.91M31.66 249.82Q32.86 259.23 27.12 268.63M40.53 249.26Q34.25 258.75 35.9 268.24M49.24 246.49Q43.55 256.87 42.44 267.25M57.31 241.69Q59.44 253.76 61.2 265.84M64.46 235.13Q65.99 249.8 67.95 264.47M70.56 227.08Q68.49 242 73.88 256.92M75.54 217.7Q66.29 232.6 66.32 247.5M79.4 207.14Q84.86 217.89 88.8 228.64M82.35 195.54Q88.03 204.88 85.22 214.22"/>
+<g class="c1-tall"><path class="m-culm" d="M61 112V4H83V112Z"/><path class="m-node" d="M61 86H83M61 60H83M61 34H83M61 8H83"/><path class="m-edge" d="M61 112V4M83 4V112"/></g><g class="c1-cut"><path class="m-culm" d="M61 112V96H83V112Z"/><path class="m-node" d="M61 104H83"/><path class="m-edge" d="M61 112V96M83 96V112"/><ellipse class="m-root" cx="72" cy="96" rx="11" ry="3.6"/><ellipse class="m-edge" cx="72" cy="96" rx="11" ry="3.6"/><ellipse class="m-edge" cx="72" cy="96" rx="4.4" ry="1.4"/><g class="br-mk"><circle cx="46" cy="96" r="9"/><text class="lab strong" x="46" y="100" text-anchor="middle">6</text></g></g><g class="br-mk"><circle cx="40" cy="216" r="9"/><text class="lab strong" x="40" y="220" text-anchor="middle">7</text></g></g>
+<g class="g2"><path class="m-root" d="M73.15 215.92L76.21 218.24L79.27 220.55L82.34 222.87L85.41 225.18L88.48 227.51L91.57 229.83L94.66 232.17L97.76 234.5L100.87 236.85L103.99 239.2L107.13 241.56L110.28 243.93L117.72 232.07L114.21 230.26L110.72 228.47L107.24 226.68L103.78 224.9L100.32 223.13L96.88 221.36L93.44 219.6L90.01 217.84L86.59 216.09L83.17 214.34L79.75 212.59L76.33 210.84Z"/><path class="m-edge" d="M73.15 215.92L76.21 218.24L79.27 220.55L82.34 222.87L85.41 225.18L88.48 227.51L91.57 229.83L94.66 232.17L97.76 234.5L100.87 236.85L103.99 239.2L107.13 241.56L110.28 243.93L117.72 232.07L114.21 230.26L110.72 228.47L107.24 226.68L103.78 224.9L100.32 223.13L96.88 221.36L93.44 219.6L90.01 217.84L86.59 216.09L83.17 214.34L79.75 212.59L76.33 210.84Z"/><path class="m-root" d="M109.24 244.43L111.3 245.86L113.48 247.12L115.79 248.2L118.22 249.09L120.75 249.77L123.38 250.21L126.07 250.42L128.81 250.37L131.57 250.07L134.33 249.52L137.05 248.73L139.74 247.71L142.36 246.46L144.9 245L147.37 243.33L149.74 241.48L152.01 239.44L154.19 237.24L156.26 234.87L158.23 232.34L160.08 229.65L161.83 226.83L163.48 223.86L165.01 220.75L166.39 217.49L167.67 214.11L168.85 210.6L169.93 206.98L170.93 203.25L171.84 199.4L172.67 195.43L173.41 191.36L174.06 187.17L174.63 182.87L175.11 178.45L175.5 173.93L175.8 169.3L176.01 164.55L176.14 159.69L176.17 154.72L176.11 149.65L175.95 144.46L175.7 139.16L175.35 133.75L174.91 128.24L174.36 122.62L173.71 116.89L172.96 111.05L151.04 112.95L151.19 118.49L151.25 123.9L151.22 129.18L151.11 134.31L150.91 139.32L150.64 144.18L150.29 148.91L149.87 153.5L149.37 157.95L148.81 162.26L148.19 166.42L147.5 170.44L146.76 174.32L145.96 178.06L145.12 181.65L144.22 185.09L143.29 188.38L142.31 191.53L141.3 194.52L140.27 197.37L139.21 200.06L138.14 202.6L137.06 205L135.99 207.25L134.98 209.38L133.98 211.38L133.01 213.25L132.07 214.98L131.16 216.6L130.28 218.09L129.44 219.47L128.63 220.74L127.86 221.92L127.13 223L126.43 223.99L125.76 224.92L125.11 225.78L124.47 226.59L123.82 227.35L123.15 228.08L122.43 228.76L121.65 229.4L120.79 229.98L119.82 230.5L118.74 230.94L117.53 231.28L116.21 231.49L114.76 231.57Z"/><path class="m-node" d="M123.38 250.21L121.65 229.4M139.74 247.71L125.76 224.92M154.19 237.24L130.28 218.09M165.01 220.75L135.99 207.25M171.84 199.4L142.31 191.53M175.5 173.93L147.5 170.44M175.95 144.46L150.64 144.18"/><path class="m-edge" d="M109.24 244.43L111.3 245.86L113.48 247.12L115.79 248.2L118.22 249.09L120.75 249.77L123.38 250.21L126.07 250.42L128.81 250.37L131.57 250.07L134.33 249.52L137.05 248.73L139.74 247.71L142.36 246.46L144.9 245L147.37 243.33L149.74 241.48L152.01 239.44L154.19 237.24L156.26 234.87L158.23 232.34L160.08 229.65L161.83 226.83L163.48 223.86L165.01 220.75L166.39 217.49L167.67 214.11L168.85 210.6L169.93 206.98L170.93 203.25L171.84 199.4L172.67 195.43L173.41 191.36L174.06 187.17L174.63 182.87L175.11 178.45L175.5 173.93L175.8 169.3L176.01 164.55L176.14 159.69L176.17 154.72L176.11 149.65L175.95 144.46L175.7 139.16L175.35 133.75L174.91 128.24L174.36 122.62L173.71 116.89L172.96 111.05L151.04 112.95L151.19 118.49L151.25 123.9L151.22 129.18L151.11 134.31L150.91 139.32L150.64 144.18L150.29 148.91L149.87 153.5L149.37 157.95L148.81 162.26L148.19 166.42L147.5 170.44L146.76 174.32L145.96 178.06L145.12 181.65L144.22 185.09L143.29 188.38L142.31 191.53L141.3 194.52L140.27 197.37L139.21 200.06L138.14 202.6L137.06 205L135.99 207.25L134.98 209.38L133.98 211.38L133.01 213.25L132.07 214.98L131.16 216.6L130.28 218.09L129.44 219.47L128.63 220.74L127.86 221.92L127.13 223L126.43 223.99L125.76 224.92L125.11 225.78L124.47 226.59L123.82 227.35L123.15 228.08L122.43 228.76L121.65 229.4L120.79 229.98L119.82 230.5L118.74 230.94L117.53 231.28L116.21 231.49L114.76 231.57Z"/><path class="m-root-line" d="M118.22 249.09Q120.56 260.17 121.54 271.26M126.07 250.42Q126.09 263.72 119.73 277.02M134.33 249.52Q128.8 260.53 129.11 271.55M142.36 246.46Q147.21 262.85 152.29 279.24M149.74 241.48Q144.4 250.77 143.9 260.05M156.26 234.87Q161.12 245.49 162.76 256.12M161.83 226.83Q166.49 236.68 172.74 246.54M166.39 217.49Q165.8 230.07 157.29 242.66M169.93 206.98Q173.85 222.35 172.4 237.71M172.67 195.43Q176.02 205.54 182.74 215.65"/><path class="m-culm" d="M151 112V4H173V112Z"/><path class="m-node" d="M151 86H173M151 60H173M151 34H173M151 8H173"/><path class="m-edge" d="M151 112V4M173 4V112"/><g class="br-mk"><circle cx="150" cy="214" r="9"/><text class="lab strong" x="150" y="218" text-anchor="middle">1</text></g><g class="br-mk"><circle cx="100" cy="252" r="9"/><text class="lab strong" x="100" y="256" text-anchor="middle">2</text></g><g class="br-mk"><circle cx="162" cy="60" r="9"/><text class="lab strong" x="162" y="64" text-anchor="middle">3</text></g><g class="br-mk"><circle cx="150" cy="282" r="9"/><text class="lab strong" x="150" y="286" text-anchor="middle">5</text></g></g>
+<g class="g3"><path class="m-root" d="M163.83 215.76L166.87 218.02L169.92 220.27L172.97 222.53L176.02 224.79L179.08 227.05L182.15 229.31L185.22 231.58L188.31 233.86L191.4 236.15L194.5 238.44L197.62 240.74L200.76 243.05L207.24 232.95L203.84 231.06L200.45 229.18L197.07 227.31L193.71 225.45L190.36 223.59L187.01 221.74L183.68 219.9L180.35 218.05L177.02 216.22L173.7 214.38L170.39 212.55L167.07 210.72Z"/><path class="m-edge" d="M163.83 215.76L166.87 218.02L169.92 220.27L172.97 222.53L176.02 224.79L179.08 227.05L182.15 229.31L185.22 231.58L188.31 233.86L191.4 236.15L194.5 238.44L197.62 240.74L200.76 243.05L207.24 232.95L203.84 231.06L200.45 229.18L197.07 227.31L193.71 225.45L190.36 223.59L187.01 221.74L183.68 219.9L180.35 218.05L177.02 216.22L173.7 214.38L170.39 212.55L167.07 210.72Z"/><path class="m-root" d="M199.64 243.51L201.62 244.84L203.71 246.02L205.9 247.04L208.2 247.87L210.59 248.5L213.06 248.93L215.6 249.12L218.18 249.08L220.78 248.81L223.38 248.29L225.96 247.55L228.49 246.57L230.97 245.38L233.39 243.99L235.72 242.39L237.97 240.61L240.12 238.66L242.18 236.53L244.15 234.25L246.01 231.81L247.78 229.22L249.44 226.48L251.01 223.6L252.47 220.59L253.81 217.43L255.05 214.14L256.2 210.73L257.27 207.2L258.27 203.54L259.18 199.77L260.01 195.88L260.77 191.87L261.46 187.74L262.06 183.49L262.59 179.12L263.04 174.63L263.41 170.02L263.7 165.29L263.91 160.44L264.04 155.47L264.08 150.38L264.05 145.17L263.92 139.84L263.71 134.38L263.41 128.81L263.03 123.11L262.55 117.3L261.98 111.36L242.02 112.64L242.11 118.32L242.12 123.86L242.06 129.27L241.91 134.53L241.69 139.65L241.4 144.62L241.04 149.45L240.61 154.14L240.12 158.68L239.56 163.08L238.95 167.33L238.28 171.43L237.55 175.38L236.77 179.19L235.95 182.85L235.08 186.35L234.17 189.71L233.22 192.91L232.24 195.96L231.23 198.85L230.19 201.6L229.14 204.18L228.08 206.62L227.03 208.91L226.01 211.07L225.01 213.09L224.03 214.98L223.07 216.73L222.14 218.35L221.23 219.85L220.36 221.23L219.52 222.5L218.71 223.66L217.93 224.73L217.17 225.71L216.44 226.62L215.72 227.45L215 228.23L214.27 228.96L213.51 229.64L212.69 230.27L211.81 230.85L210.84 231.36L209.76 231.8L208.58 232.15L207.29 232.4L205.88 232.51L204.36 232.49Z"/><path class="m-node" d="M213.06 248.93L211.81 230.85M228.49 246.57L216.44 226.62M242.18 236.53L221.23 219.85M252.47 220.59L227.03 208.91M259.18 199.77L233.22 192.91M263.04 174.63L238.28 171.43M264.05 145.17L241.4 144.62"/><path class="m-edge" d="M199.64 243.51L201.62 244.84L203.71 246.02L205.9 247.04L208.2 247.87L210.59 248.5L213.06 248.93L215.6 249.12L218.18 249.08L220.78 248.81L223.38 248.29L225.96 247.55L228.49 246.57L230.97 245.38L233.39 243.99L235.72 242.39L237.97 240.61L240.12 238.66L242.18 236.53L244.15 234.25L246.01 231.81L247.78 229.22L249.44 226.48L251.01 223.6L252.47 220.59L253.81 217.43L255.05 214.14L256.2 210.73L257.27 207.2L258.27 203.54L259.18 199.77L260.01 195.88L260.77 191.87L261.46 187.74L262.06 183.49L262.59 179.12L263.04 174.63L263.41 170.02L263.7 165.29L263.91 160.44L264.04 155.47L264.08 150.38L264.05 145.17L263.92 139.84L263.71 134.38L263.41 128.81L263.03 123.11L262.55 117.3L261.98 111.36L242.02 112.64L242.11 118.32L242.12 123.86L242.06 129.27L241.91 134.53L241.69 139.65L241.4 144.62L241.04 149.45L240.61 154.14L240.12 158.68L239.56 163.08L238.95 167.33L238.28 171.43L237.55 175.38L236.77 179.19L235.95 182.85L235.08 186.35L234.17 189.71L233.22 192.91L232.24 195.96L231.23 198.85L230.19 201.6L229.14 204.18L228.08 206.62L227.03 208.91L226.01 211.07L225.01 213.09L224.03 214.98L223.07 216.73L222.14 218.35L221.23 219.85L220.36 221.23L219.52 222.5L218.71 223.66L217.93 224.73L217.17 225.71L216.44 226.62L215.72 227.45L215 228.23L214.27 228.96L213.51 229.64L212.69 230.27L211.81 230.85L210.84 231.36L209.76 231.8L208.58 232.15L207.29 232.4L205.88 232.51L204.36 232.49Z"/><path class="m-root-line" d="M208.2 247.87Q203.3 257.52 205.32 267.16M215.6 249.12Q217.37 256.22 223.39 263.31M223.38 248.29Q221.26 258.36 222.54 268.43M230.97 245.38Q225.49 258.64 228.5 271.9M237.97 240.61Q243.32 253.03 249.58 265.45M244.15 234.25Q249.78 247.85 247.93 261.45M249.44 226.48Q245.94 237.63 250.54 248.79M253.81 217.43Q261.28 227.51 260.74 237.59M257.27 207.2Q252.56 217.69 254.66 228.19M260.01 195.88Q266.16 211.37 262.83 226.86"/><path class="m-culm" d="M242 112C244 96 248 82 252 66C256 82 260 96 262 112Z"/><path class="m-node" d="M243 104L256 90M245 96L257 80M248 86L256 72"/><path class="m-edge" d="M242 112C244 96 248 82 252 66C256 82 260 96 262 112"/><ellipse class="m-root" cx="257.23" cy="199.26" rx="5" ry="3.4" transform="rotate(-60 257.23 199.26)"/><ellipse class="m-edge" cx="257.23" cy="199.26" rx="5" ry="3.4" transform="rotate(-60 257.23 199.26)"/><g class="br-mk"><circle cx="277.23" cy="199.26" r="9"/><text class="lab strong" x="277.23" y="203.26" text-anchor="middle">4</text></g></g>
+<path class="ground" d="M0 112H328"/>
+<text class="lab" x="322" y="106" text-anchor="end">ground</text>
+<rect x="200" y="6" width="122" height="54" rx="2" fill="none" class="dim"/><ellipse class="m-root" cx="261" cy="33" rx="40" ry="10"/><ellipse class="m-edge" cx="261" cy="33" rx="40" ry="10"/><ellipse class="m-root" cx="231" cy="20" rx="3.4" ry="2.4" transform="rotate(0 231 20)"/><ellipse class="m-edge" cx="231" cy="20" rx="3.4" ry="2.4" transform="rotate(0 231 20)"/><ellipse class="m-root" cx="231" cy="46" rx="3.4" ry="2.4" transform="rotate(0 231 46)"/><ellipse class="m-edge" cx="231" cy="46" rx="3.4" ry="2.4" transform="rotate(0 231 46)"/><ellipse class="m-root" cx="241" cy="20" rx="3.4" ry="2.4" transform="rotate(0 241 20)"/><ellipse class="m-edge" cx="241" cy="20" rx="3.4" ry="2.4" transform="rotate(0 241 20)"/><ellipse class="m-root" cx="241" cy="46" rx="3.4" ry="2.4" transform="rotate(0 241 46)"/><ellipse class="m-edge" cx="241" cy="46" rx="3.4" ry="2.4" transform="rotate(0 241 46)"/><ellipse class="m-root" cx="251" cy="20" rx="3.4" ry="2.4" transform="rotate(0 251 20)"/><ellipse class="m-edge" cx="251" cy="20" rx="3.4" ry="2.4" transform="rotate(0 251 20)"/><ellipse class="m-root" cx="251" cy="46" rx="3.4" ry="2.4" transform="rotate(0 251 46)"/><ellipse class="m-edge" cx="251" cy="46" rx="3.4" ry="2.4" transform="rotate(0 251 46)"/><ellipse class="m-root" cx="261" cy="20" rx="3.4" ry="2.4" transform="rotate(0 261 20)"/><ellipse class="m-edge" cx="261" cy="20" rx="3.4" ry="2.4" transform="rotate(0 261 20)"/><ellipse class="m-root" cx="261" cy="46" rx="3.4" ry="2.4" transform="rotate(0 261 46)"/><ellipse class="m-edge" cx="261" cy="46" rx="3.4" ry="2.4" transform="rotate(0 261 46)"/><ellipse class="m-root" cx="271" cy="20" rx="3.4" ry="2.4" transform="rotate(0 271 20)"/><ellipse class="m-edge" cx="271" cy="20" rx="3.4" ry="2.4" transform="rotate(0 271 20)"/><ellipse class="m-root" cx="271" cy="46" rx="3.4" ry="2.4" transform="rotate(0 271 46)"/><ellipse class="m-edge" cx="271" cy="46" rx="3.4" ry="2.4" transform="rotate(0 271 46)"/><ellipse class="m-root" cx="281" cy="20" rx="3.4" ry="2.4" transform="rotate(0 281 20)"/><ellipse class="m-edge" cx="281" cy="20" rx="3.4" ry="2.4" transform="rotate(0 281 20)"/><ellipse class="m-root" cx="281" cy="46" rx="3.4" ry="2.4" transform="rotate(0 281 46)"/><ellipse class="m-edge" cx="281" cy="46" rx="3.4" ry="2.4" transform="rotate(0 281 46)"/><ellipse class="ghost thin" cx="291" cy="20" rx="3.4" ry="2.4"/><ellipse class="ghost thin" cx="291" cy="46" rx="3.4" ry="2.4"/><g class="br-mk"><circle cx="212" cy="72" r="9"/><text class="lab strong" x="212" y="76" text-anchor="middle">4</text></g>
+</svg></div>
+<div class="fig-key" role="toolbar" aria-label="Grow the clump" hidden><button type="button" aria-pressed="false" data-c="1">One culm</button><button type="button" aria-pressed="false" data-c="2">A bud grows</button><button type="button" aria-pressed="false" data-c="3">A new shoot</button><button type="button" aria-pressed="false" data-c="4">Cut and sold</button></div></div>
+<div class="br-side">
+<ol class="br-key"><li><b>1</b><span class="lbl">Rhizome proper.</span> <span class="s" data-src="acaf99e9">A sympodial bamboo’s rhizome is usually curved, its internodes broad, long, solid and asymmetrical, and its greatest thickness somewhat more than its culm’s.</span></li><li><b>2</b><span class="lbl">Neck.</span> <span class="s" data-src="6fb56279">The rhizome has two parts, the rhizome proper and the neck: the neck is shorter, shaped like an upturned cone, and joins the new rhizome to the mother rhizome.</span></li><li><b>3</b><span class="lbl">Culm</span></li><li><b>4</b><span class="lbl">Buds.</span> <span class="s" data-src="77d2dc8f">Such a rhizome, as in mritinga, has 6 to 7 large lateral buds on either side, and each bud grows into a new bamboo with a short neck.</span></li><li><b>5</b><span class="lbl">Roots</span></li><li><b>6</b><span class="lbl">Cut and sold.</span> The culm taken; its root left in the soil, <a href="#harvest">to be dug later</a>.</li><li><b>7</b><span class="lbl">The mother root.</span> New bamboo has grown from it: <a href="#age">the carvers’ sign of a ready root</a>.</li></ol>
+<p class="br-note">Drawn from a review’s account of sympodial rhizomes, such as mritinga’s; no source measures barak’s own. Not to scale.</p>
+<figure class="plate eb" id="pic-barak-eb1911">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/rhizome-forms-eb1911-500.jpg" width="433" height="277" alt="An old engraving of a bamboo's underground stems: thick, ringed, curving pieces joined end to end, branching, two of them turning up into tall jointed culms with tufts of roots at their joints." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The same branching in the Encyclopaedia Britannica of 1911: A to D, successive series of axes, the last bearing culms.</p><p class="credit" data-credit="rhizome-forms-eb1911"></p></figcaption>
+</figure>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 values</summary><div class="fig-scroll" role="region" aria-label="The rhizome's parts, as a table" tabindex="0"><table><caption>A sympodial rhizome, part by part</caption><thead><tr><th scope="col">Part</th><th scope="col">What the review gives</th></tr></thead><tbody>
+<tr><th scope="row">Rhizome proper</th><td>usually curved; internodes broad, long, solid, asymmetrical</td></tr>
+<tr><th scope="row">Thickness</th><td>somewhat greater than the culm’s</td></tr>
+<tr><th scope="row">Neck</th><td>shorter than the rhizome proper, obconical; joins new rhizome to mother</td></tr>
+<tr><th scope="row">Buds</th><td>6 to 7 large lateral buds on either side</td></tr>
+<tr><th scope="row">New bamboo</th><td>grows from a bud, with a short neck</td></tr>
+<tr><th scope="row">Spread, mritinga</th><td>up to 5.2 m under the soil</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-barak-rise" data-facts="6fde458f 9d2f86a3 209dddfd e8aae328" aria-labelledby="fig-barak-rise-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-barak-rise-t">A culm reaches full height in its first year, and grows no taller</h3>
+<p class="chart-dek"><span class="s" data-src="9d7a96e3">Most bamboo culms reach their full height within one year and grow no further in the years after.</span></p>
+</figcaption>
+<div class="fig-body"><div class="br-row">
+<div class="br-draw"><svg viewBox="0 0 328 300" data-fit role="img" aria-labelledby="fig-barak-rise-st fig-barak-rise-sd"><title id="fig-barak-rise-st">A culm at full height in its first year, and one day's rise</title><desc id="fig-barak-rise-sd">Left, a scale of height from 0 to 25 metres, with barak's range of 16 to 25 metres shaded. One culm is drawn three times, in its first, second and third years, each time at the same full height. A sliver at the top of the first marks one day's rise at 77 centimetres. Right, one day's rise drawn larger against a scale of 0 to 80 centimetres: 30 centimetres in one source and 77 in another.</desc>
+<path class="tick" d="M40 262V12"/><path class="tick" d="M36 262H40"/><text class="ax" x="33" y="266" text-anchor="end">0</text><path class="tick" d="M36 212H40"/><text class="ax" x="33" y="216" text-anchor="end">5</text><path class="tick" d="M36 162H40"/><text class="ax" x="33" y="166" text-anchor="end">10</text><path class="tick" d="M36 112H40"/><text class="ax" x="33" y="116" text-anchor="end">15</text><path class="tick" d="M36 62H40"/><text class="ax" x="33" y="66" text-anchor="end">20</text><path class="tick" d="M36 12H40"/><text class="ax" x="33" y="16" text-anchor="end">25 m</text><rect class="band" x="44" y="12" width="170" height="90"/><text class="lab strong" x="182" y="30">barak:</text><text class="lab" x="182" y="45">16 to 25 m</text><rect class="m-culm" x="66" y="12" width="8" height="250"/><path class="m-node" d="M66 248H74M66 234H74M66 220H74M66 206H74M66 192H74M66 178H74M66 164H74M66 150H74M66 136H74M66 122H74M66 108H74M66 94H74M66 80H74M66 66H74M66 52H74M66 38H74M66 24H74"/><path class="m-edge" d="M66 262V12H74V262"/><rect class="m-culm" x="116" y="12" width="8" height="250"/><path class="m-node" d="M116 248H124M116 234H124M116 220H124M116 206H124M116 192H124M116 178H124M116 164H124M116 150H124M116 136H124M116 122H124M116 108H124M116 94H124M116 80H124M116 66H124M116 52H124M116 38H124M116 24H124"/><path class="m-edge" d="M116 262V12H124V262"/><rect class="m-culm" x="166" y="12" width="8" height="250"/><path class="m-node" d="M166 248H174M166 234H174M166 220H174M166 206H174M166 192H174M166 178H174M166 164H174M166 150H174M166 136H174M166 122H174M166 108H174M166 94H174M166 80H174M166 66H174M166 52H174M166 38H174M166 24H174"/><path class="m-edge" d="M166 262V12H174V262"/><rect class="emph" x="66" y="12" width="8" height="7.7"/><path class="ground" d="M40 262H212"/><text class="lab" x="70" y="278" text-anchor="middle">year 1</text><text class="lab" x="120" y="278" text-anchor="middle">year 2</text><text class="lab" x="170" y="278" text-anchor="middle">year 3</text><text class="lab" x="120" y="293" text-anchor="middle">the same culm</text><path class="tick" d="M244 262V62"/><path class="tick" d="M240 262H244"/><text class="ax" x="237" y="266" text-anchor="end">0</text><path class="tick" d="M240 212H244"/><text class="ax" x="237" y="216" text-anchor="end">20</text><path class="tick" d="M240 162H244"/><text class="ax" x="237" y="166" text-anchor="end">40</text><path class="tick" d="M240 112H244"/><text class="ax" x="237" y="116" text-anchor="end">60</text><path class="tick" d="M240 62H244"/><text class="ax" x="237" y="66" text-anchor="end">80 cm</text><rect class="bar-l" x="254" y="187" width="24" height="75"/><rect class="bar" x="290" y="69.5" width="24" height="192.5"/><text class="lab strong" x="266" y="181" text-anchor="middle">30</text><text class="lab strong" x="302" y="63.5" text-anchor="middle">77</text><path class="ground" d="M246 262H322"/><text class="lab" x="284" y="278" text-anchor="middle">one day</text><text class="lab" x="284" y="293" text-anchor="middle">at most</text><path class="lead" d="M75 16C140 4 220 4 290 51.5"/>
+</svg></div>
+<div class="ri-right"><div class="br-draw"><svg viewBox="0 0 328 136" data-fit role="img" aria-labelledby="fig-barak-rise-st2 fig-barak-rise-sd2"><title id="fig-barak-rise-st2">How long a shoot takes to sprout and grow</title><desc id="fig-barak-rise-sd2">Two rows on a scale of days. Clumping, sympodial bamboos: on average 105.8 days sprouting, then 102.6 days growing. Running, monopodial bamboos: 32.7 days sprouting, then 33.2 days growing.</desc>
+<text class="lab strong" x="20" y="12">Clumping bamboos, on average</text>
+<rect class="bar-l" x="20" y="18" width="137.54" height="16"/><rect class="bar" x="157.54" y="18" width="133.38" height="16"/>
+<text class="lab" x="20" y="48">sprouting 105.8 days</text><text class="lab" x="161.54" y="48">growing 102.6</text>
+<text class="lab strong" x="20" y="72">Running bamboos</text>
+<rect class="bar-l" x="20" y="78" width="42.51" height="16"/><rect class="bar" x="62.51" y="78" width="43.16" height="16"/>
+<text class="lab" x="111" y="91">32.7, then 33.2</text>
+<path class="tick" d="M20 114H319"/><path class="tick" d="M20 114V118"/><text class="ax" x="20" y="131" text-anchor="middle">0</text><path class="tick" d="M85 114V118"/><text class="ax" x="85" y="131" text-anchor="middle">50</text><path class="tick" d="M150 114V118"/><text class="ax" x="150" y="131" text-anchor="middle">100</text><path class="tick" d="M215 114V118"/><text class="ax" x="215" y="131" text-anchor="middle">150</text><path class="tick" d="M280 114V118"/><text class="ax" x="280" y="131" text-anchor="middle">200 days</text>
+</svg></div>
+<div class="br-side">
+<div><h4>How fast</h4>
+<p><span class="s" data-src="9d2f86a3">Barak can grow up to 30 cm a day, a study of it for building says.</span></p>
+<details class="differs"><summary>Sources differ: 30 or 77 cm a day?</summary><div class="differs-body"><p><span class="s" data-src="209dddfd">Records cited in a review give barak a growth rate of 77 cm a day, faster than the 44 cm a day recorded for <i class="bot">Bambusa vulgaris</i>.</span></p></div></details>
+<p><span class="s" data-src="e8aae328">Clumping, sympodial bamboos take far longer to sprout and to grow than running ones: on average 105.8 and 102.6 days, against 32.7 and 33.2.</span></p></div>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="band" x="1" y="1" width="20" height="10"/></svg>barak’s height, 16 to 25 m</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="emph" x="1" y="1" width="20" height="10"/></svg>one day’s rise, 77 cm, on the same scale</li></ul>
+<p class="br-note"><a href="#age">How the carvers judge a root’s age</a></p>
+</div>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 8 values</summary><div class="fig-scroll" role="region" aria-label="Growth values, as a table" tabindex="0"><table><caption>How tall, how fast, how long</caption><thead><tr><th scope="col">Measure</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Barak’s height</th><td>16 to 25 m</td></tr>
+<tr><th scope="row">Barak’s growth, one study</th><td>up to 30 cm a day</td></tr>
+<tr><th scope="row">Barak’s growth, records in a review</th><td>77 cm a day</td></tr>
+<tr><th scope="row"><i>Bambusa vulgaris</i>, the same records</th><td>44 cm a day</td></tr>
+<tr><th scope="row">Sympodial bamboos, sprouting</th><td>105.8 days on average</td></tr>
+<tr><th scope="row">Sympodial bamboos, growth</th><td>102.6 days on average</td></tr>
+<tr><th scope="row">Monopodial bamboos, sprouting</th><td>32.7 days on average</td></tr>
+<tr><th scope="row">Monopodial bamboos, growth</th><td>33.2 days on average</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-barak-flower" data-facts="65f09b58 0d58c356" aria-labelledby="fig-barak-flower-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-barak-flower-t">Barak flowers once in 35 to 45 years, and the clump lives on</h3>
+<p class="chart-dek"><span class="s" data-src="65f09b58">Barak’s gregarious flowering and seed-setting usually come every 35 to 45 years, and its flowering was last reported between 1983 and 1988.</span></p>
+</figcaption>
+<div class="fig-body"><div class="br-row">
+<div class="br-draw"><svg viewBox="0 0 328 252" data-fit role="img" aria-labelledby="fig-barak-flower-st fig-barak-flower-sd"><title id="fig-barak-flower-st">When barak flowers, and what the clump does</title><desc id="fig-barak-flower-sd">Top, a line of years from 1975 to 2040. A solid bar marks 1983 to 1988, when barak's flowering was last reported. A dashed, lightly shaded bar marks 2018 to 2033, which is 35 to 45 years after it, computed. Below, a clump at Supaul in Bihar: two culms drawn pale and dashed with flower spikes have died; three green culms go on growing; young shoots rise at the foot of both kinds. Markers 1 to 3 match the key.</desc>
+<path class="tick" d="M14 70H313"/><path class="tick" d="M37 70V75"/><text class="ax" x="37" y="89" text-anchor="middle">1980</text><path class="tick" d="M83 70V75"/><text class="ax" x="83" y="89" text-anchor="middle">1990</text><path class="tick" d="M129 70V75"/><text class="ax" x="129" y="89" text-anchor="middle">2000</text><path class="tick" d="M175 70V75"/><text class="ax" x="175" y="89" text-anchor="middle">2010</text><path class="tick" d="M221 70V75"/><text class="ax" x="221" y="89" text-anchor="middle">2020</text><path class="tick" d="M267 70V75"/><text class="ax" x="267" y="89" text-anchor="middle">2030</text><path class="tick" d="M313 70V75"/><text class="ax" x="313" y="89" text-anchor="middle">2040</text><rect class="bar" x="50.8" y="58" width="23" height="12"/><rect class="comp" x="211.8" y="58" width="69" height="12"/><text class="lab strong" x="50.8" y="22">flowering last</text><text class="lab" x="50.8" y="37">reported, 1983–88</text><path class="lead" d="M62.3 42V56"/><text class="lab strong" x="280.8" y="22" text-anchor="end">35 to 45 years on:</text><text class="lab" x="280.8" y="37" text-anchor="end">2018–2033, computed</text><path class="lead" d="M246.3 42V56"/><text class="lab strong" x="14" y="112">At Supaul, Bihar</text><rect class="dead" x="114" y="118" width="8" height="118"/><path class="flower" d="M122 132l9 -6M122 132l11 1M114 138l-9 -6M114 138l-11 1M122 148l9 -6M122 148l11 1M114 154l-9 -6M114 154l-11 1M122 164l9 -6M122 164l11 1M114 170l-9 -6M114 170l-11 1M122 180l9 -6M122 180l11 1M114 186l-9 -6M114 186l-11 1M122 196l9 -6M122 196l11 1M114 202l-9 -6M114 202l-11 1"/><rect class="m-culm" x="142" y="112" width="8" height="124"/><path class="m-node" d="M142 220H150M142 204H150M142 188H150M142 172H150M142 156H150M142 140H150M142 124H150"/><path class="m-edge" d="M142 236V112H150V236"/><rect class="dead" x="170" y="122" width="8" height="114"/><path class="flower" d="M178 136l9 -6M178 136l11 1M170 142l-9 -6M170 142l-11 1M178 152l9 -6M178 152l11 1M170 158l-9 -6M170 158l-11 1M178 168l9 -6M178 168l11 1M170 174l-9 -6M170 174l-11 1M178 184l9 -6M178 184l11 1M170 190l-9 -6M170 190l-11 1M178 200l9 -6M178 200l11 1M170 206l-9 -6M170 206l-11 1"/><rect class="m-culm" x="198" y="116" width="8" height="120"/><path class="m-node" d="M198 220H206M198 204H206M198 188H206M198 172H206M198 156H206M198 140H206M198 124H206"/><path class="m-edge" d="M198 236V116H206V236"/><rect class="m-culm" x="86" y="126" width="8" height="110"/><path class="m-node" d="M86 220H94M86 204H94M86 188H94M86 172H94M86 156H94M86 140H94"/><path class="m-edge" d="M86 236V126H94V236"/><path class="m-culm" d="M126 236C128 223 131 215.2 132 210C133 215.2 136 223 138 236Z"/><path class="m-edge" d="M126 236C128 223 131 215.2 132 210C133 215.2 136 223 138 236"/><path class="m-culm" d="M182 236C184 225 187 218.4 188 214C189 218.4 192 225 194 236Z"/><path class="m-edge" d="M182 236C184 225 187 218.4 188 214C189 218.4 192 225 194 236"/><path class="m-culm" d="M212 236C214 227 217 221.6 218 218C219 221.6 222 227 224 236Z"/><path class="m-edge" d="M212 236C214 227 217 221.6 218 218C219 221.6 222 227 224 236"/><path class="ground" d="M60 236H250"/><g class="br-mk"><circle cx="118" cy="106" r="9"/><text class="lab strong" x="118" y="110" text-anchor="middle">1</text></g><g class="br-mk"><circle cx="146" cy="100" r="9"/><text class="lab strong" x="146" y="104" text-anchor="middle">2</text></g><g class="br-mk"><circle cx="240" cy="216" r="9"/><text class="lab strong" x="240" y="220" text-anchor="middle">3</text></g><path class="lead" d="M231 218L222 222"/>
+</svg></div>
+<div class="br-side">
+<ol class="br-key">
+<li><b>1</b><span class="lbl">Flowered.</span> <span class="s" data-src="0d58c356">In the flowering barak clump at Supaul, only the flowering culms died, without setting seed; the other culms kept growing, and young shoots came up from both flowered and unflowered culms.</span></li>
+<li><b>2</b><span class="lbl">Not flowered.</span> Kept growing.</li>
+<li><b>3</b><span class="lbl">Shoots.</span> From the foot of both.</li>
+</ol>
+<div><p><span class="s" data-src="91bbce7b">A survey of north-eastern Bihar recorded unusual, sporadic flowering of barak, called Haraut bamboo there, at three places in Supaul district.</span></p>
+<p><span class="s" data-src="32e724ae">William Roxburgh first saw barak flower sporadically in India, in Purnea district of north-eastern Bihar; the next report, from Supaul, came about 150 years later.</span></p>
+<details class="differs fl-differ"><summary>Sources differ: does barak set seed?</summary><div class="differs-body"><p><span class="s" data-src="d6ee899d">A study of barak for building says it has to be propagated vegetatively, because of its sterility and its flowering cycles of 35 to 45 years.</span></p></div></details></div>
+<ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="bar" x="1" y="1" width="20" height="10"/></svg>flowering last reported</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="comp" x="1" y="1" width="20" height="10"/></svg>35 to 45 years on, the page’s arithmetic, not a source’s forecast</li></ul>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 5 values</summary><div class="fig-scroll" role="region" aria-label="Flowering records, as a table" tabindex="0"><table><caption>Barak's flowering</caption><thead><tr><th scope="col">Record</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><th scope="row">Gregarious flowering, usually every</th><td>35 to 45 years</td></tr>
+<tr><th scope="row">Last reported</th><td>1983 to 1988</td></tr>
+<tr><th scope="row">35 to 45 years after</th><td>2018 to 2033, computed</td></tr>
+<tr><th scope="row">Supaul, Bihar</th><td>three localities; flowering culms died without seed</td></tr>
+<tr><th scope="row">Roxburgh, Purnea, to Supaul</th><td>about 150 years between reports</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+</div>
+</section>
