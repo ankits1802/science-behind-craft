@@ -191,3 +191,41 @@ The gate refused the general formula as too general, so no curve between these p
 **What may be drawn:**
 - Draw only the four cited points. A dial steps between them, and says plainly that no value between them is drawn.
 - Draw the bridges' vulnerability from the report's held facts. Bridges between pierced openings are weak because their cross-sections are small, and cuts across the grain make local weak points. Mark the weakest across-grain bridge as where the handle would fail, labelled as the drawing's reading of those facts, not a measured stress.
+
+## Rules from Udayagiri's review round 2 (2026-12-05)
+
+`review-round2.md` beside this file holds new defects D1 to D42, from render 47476080154 of commit 5b8abff2. 16 of 18 chapters pass. Chapters 1 and 7 fail, for one root cause. Answer every defect in your chapters by number in your notes. Do not undo what round 1's fixes achieved: the review lists them as fixed.
+
+### A correction: the strength curve IS held (D3, D16)
+
+The round-1 rule "Strength against grain angle" was wrong about this. Fact `0e5ebcf1` is published, and it holds the curve:
+- the Wood Handbook's equation 5-2, the Hankinson-type formula, quoted with N, P, Q and n defined;
+- the statement that modulus of rupture with sloping grain falls very close to the curve for Q/P = 0.1 and n = 1.5.
+
+So compute N/P = 0.1 / (sin^1.5 θ + 0.1 cos^1.5 θ) for any angle θ.
+- **Cite it.** Every computed value cites `0e5ebcf1`, and the figure says plainly that the values are computed from that curve.
+- **Colour.** Colour all 44 bridges by their computed strength.
+- **The dial and the curve.** Let the dial run continuously. Draw the curve with each bridge placed on it.
+- **The table's two points.** `5ee0fe6a`'s 81 and 55 per cent are the table's measured points; mark them on the curve as the table's.
+- **The legend.** Never write "no strength held" for any angle.
+
+### One card for what nobody has measured (D42)
+
+The seven open-questions boxes, in chapters 5, 6, 7, 8, 9, 13 and 14, and the proposals inside Figs. 20, 31, 33 and 57, become one card: "What nobody has measured".
+- **Where.** It closes chapter 14, id `#not-measured`, built by the lane that owns chapter 14.
+- **Its rows.** One row per chapter, cited, each the chapter's most important open question.
+- **Every other lane** removes its chapter's box and proposal paragraphs. It leaves at most one sentence that links `#not-measured`.
+
+### Credits (D39)
+
+`img/credits.json` now gives short credits for the film stills and the workshop photographs. In the chapters, a figure's credit line for these is one line:
+- the film: "Stills: the Centre's 2026 workshop film, IIT Kharagpur";
+- the workshop: "Photographs: the Centre, IIT Kharagpur, 2026; pieces by …" with the makers.
+
+### Blank openers (D40)
+
+Five chapter openers leave the column blank beside their margin photograph: chapters 4, 7, 8, 12 and 15. Bring the opener's text up beside the picture, or set the picture in the column, as Agra's openers do. Agra's leave about 100 px.
+
+### Facts that vanished overnight
+
+The nightly quote re-check wrongly failed the supplied sources' quotes, and the lead has repaired 70 of them. If a fact you cite has gone from `citations.json` after `--fetch`, tell the lead; do not delete the sentence.
