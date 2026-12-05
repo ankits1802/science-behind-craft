@@ -7,8 +7,7 @@ BP.figure('fig-surface-raise', function (fig, kit) {
   var words = {
     "r1": "Planed: the earlywood cells at the surface are crushed flat.",
     "r2": "Wetted, then dry: the crushed cells spring back and stand up as bumps; the grain has risen.",
-    "r3": "Sanded after the grain was raised: the bumps are cut off and the surface is smooth.",
-    "fuzz": "Bored: fuzzy grain was the main defect, and drying from 14 to 10 per cent moisture cut it by about 23 and 55 per cent in two woods."
+    "r3": "Sanded after the grain was raised: the bumps are cut off and the surface is smooth."
   };
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
