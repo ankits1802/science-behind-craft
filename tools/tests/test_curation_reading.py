@@ -4,8 +4,10 @@ import json
 
 import httpx
 import pytest
+from app.fetcher.extract import extract
 from app.research.fetcher import FetchRefused
-from curation_support import SOURCES, FakeHttp, fetched, pdf_with_text
+from app.research.quotes import normalise_quote_lines
+from curation_support import REPO, SOURCES, FakeHttp, fetched, pdf_with_text
 
 from curation.fetching import rendered
 from curation.polite import FetchFailed, PoliteHttp
@@ -14,6 +16,8 @@ from curation.wayback import latest_snapshot, latest_snapshot_query, raw_snapsho
 
 LIVE = "https://example.org/test/resist"
 SNAPSHOT = "https://web.archive.org/web/20250101000000id_/https://example.org/test/resist"
+REGISTRY_PAGE = REPO / "backend" / "tests" / "fetcher" / "fixtures" / "registry-details.html"
+LAST_DOCUMENT_ROW = "| 4 | 9001 - Form GI-1 of the resist print - 15-10-2025 | 15-10-2025 | |"
 ARTICLE_LINES = [
     "The resist paste of lime and gum is pressed onto the cloth with a carved block, and the printed areas "
     "stay pale when the cloth goes into the indigo vat.",
@@ -185,3 +189,11 @@ def test_a_long_plain_text_source_is_read_past_the_live_fetcher_s_cap() -> None:
     _, text, truncated = source_text(fetched(LIVE, body))
     assert len(text) > 290_000 and not truncated
     assert TEXT_MAX_CHARS > len(text) > 200_000
+
+
+def test_curation_reads_a_page_s_table_rows_as_the_fetcher_reads_them() -> None:
+    body = REGISTRY_PAGE.read_bytes()
+    _, text, truncated = source_text(fetched(LIVE, body, "text/html"))
+    lines = text.split("\n")
+    assert lines == normalise_quote_lines(extract(LIVE, "text/html", body, "utf-8").text)
+    assert (lines[-1], truncated) == (LAST_DOCUMENT_ROW, False)

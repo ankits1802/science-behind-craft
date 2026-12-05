@@ -20,11 +20,13 @@ fact, or a unit of a delivered component.
 - Every number, formula, name, colour, cause and comparison the fact states is in one of its
   quotes.
 - Every local name in a fact appears in a quote, spelt as the quote spells it.
-- Tables are read: quote the row as it stands (`Date of Filing | 15-10-2025`).
+- Tables are read: quote the row as it stands (`Date of Filing | 15-10-2025`). A table the page's
+  main text leaves out is read too, each row after the text as `| cell | cell |`.
 - A source's error stays as the source wrote it (the page checklist, rule 22).
 - The gates fetch every source themselves and refuse a quote they cannot find in the fetched text.
-  Typographic quotes and dashes, line-break hyphens and spacing are folded before matching; nothing
-  else is, so never correct, shorten or translate a quote.
+  Typographic quotes and dashes, line-break hyphens, spacing and a pipe escaped inside a table cell
+  (`\|`, read as `|`) are folded before matching; nothing else is, so never correct, shorten or
+  translate a quote.
 - A source the contributor supplied is read from the supplied text instead: quote it exactly as
   supplied, with the locator of its passage.
 - Take a quote from what `read_source` returns: its passages are the fetched text after that same

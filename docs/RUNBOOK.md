@@ -988,7 +988,16 @@ fixture or the category page (`docs/contracts/category-page.md`).
   pagesRefreshed, sources [{id, from, to, foundIn, given}], sharedAddresses [{address, sources}]}`;
   `--write` stores each address found with a `source.unsigned` audit row and refreshes the pages citing
   it; each address `sharedAddresses` names is held by more than one record, retired through the review
-  path as decision 0268 says (decision 0271).
+  path as decision 0268 says (decision 0271);
+  `python -m app.scripts.recheck_failed_quotes` re-reads every source holding a `ClaimSource` with
+  `quoteCheck = FAIL` and a quote, through the fetcher (its supplied text for a supplied source),
+  with the matcher and table rows of decision 0273, and prints `{write, sources, failing, found,
+  written, claimsLifted, pagesRefreshed, bySource [{url, failing, found, outcome, problem}]}`;
+  `--write` sets `PASS` and `checkedAt` on each failing quote now found, leaves every other row as
+  it was, and refreshes the pages of the claims whose hold that lifts (`claimsLifted`, their ids).
+  Run it once after the release that carries decision 0273:
+  `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_failed_quotes"`,
+  then again with `--write` added after the `bySource` list is read.
 - **Generated retrieval questions** (`eval-questions.yml`): by hand only, from main:
   `gh workflow run eval-questions.yml -R cxacraftecosystem-ui/KalaVigyan --ref main` (`-f cap=<USD>`,
   3 by default). It writes a question for each sampled published fact on the box and keeps the set as

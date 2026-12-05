@@ -12,8 +12,8 @@ moved are refreshed on the CDN; a night that changed nothing sends nothing. Answ
 constant, so a night's work and its load on other sites are known in advance.
 Operators and the engineers who add a step read it.
 
-Last reviewed: 2026-12-03 (step 1's titles, decision 0264; step 3d, decision 0150; Refresh pages now,
-decision 0170).
+Last reviewed: 2026-12-05 (step 1's reader, matcher and one-reading rule, decision 0273; step 1's titles,
+decision 0264; step 3d, decision 0150; Refresh pages now, decision 0170).
 
 | For | Read |
 |---|---|
@@ -23,6 +23,7 @@ decision 0170).
 | How a fact repaired by a new source returns to its pages | [knowledge-writes.md](knowledge-writes.md), Source proposals and Pages follow their facts |
 | Why answers leave a held fact out | [decision 0121](../decisions/0121-quote-visibility.md) |
 | Why the re-check also re-titles a source whose title is a file's path or name, markup or a footnote mark | [decision 0264](../decisions/0264-a-source-s-title-is-never-a-file-s-path-or-name-markup-or-a-footnote-mark.md) |
+| Why the re-check reads table rows, folds an escaped pipe and fails no source whole on one reading | [decision 0273](../decisions/0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | The box, the deploy hook and the secrets | [RUNBOOK.md](../RUNBOOK.md), Nightly upkeep and page builds |
 
 ```mermaid
@@ -82,11 +83,19 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
 - **Which sources:** every source with an `https://` address cited by at least one claim, never
   checked first, then the longest unchecked; a source checked within 30 days waits.
 - **How:** the page is fetched through the fetcher (`sources/fetcher_client.py`, the same limits
-  as live research) and each stored quote is looked for in its text with the curation matcher
-  (`curation/matching.py`, built on `research/quotes.py`): case, typographic dashes and quotes,
-  soft hyphens and line breaks are folded.
+  as live research, and the same text: a data table the main extraction drops is read row by row,
+  `fetcher/table_rows`, as the curated dossiers were checked, decision 0273) and each stored quote
+  is looked for in its text with the case-folded matcher (`research/quotes.match_key` and
+  `quote_found`): case, typographic dashes and quotes, soft hyphens, line breaks and a pipe the
+  extraction escaped inside a cell (`\|`) are folded.
 - **Verdicts:** found is `PASS`; not found in a complete text is `FAIL`; not found in a text the
   fetcher cut short (`truncated`) is left as it was. Both set `checkedAt`.
+- **One reading fails no source whole** (decision 0273): when a complete page holds none of the
+  quotes of a source that has more than one, it is most likely a shell (a challenge page, a page
+  that answered 200 without its content), so no verdict is written that night, the source records
+  `FETCHED` with the problem `no quote found; not judged on one reading`, its quotes count in
+  `quotesUndecided`, and no title is read from that page. A source with one quote, or one with at
+  least one quote found, is judged as above.
 - **A supplied source** is never fetched. When a `READY` `SuppliedSource` links it (its `sourceIds`
   holds the source's id, written by `supplied_sources_gate.keep_supplied`), its quotes are looked for
   in the text supplied, every linked row's text joined with `PASSAGE_SEPARATOR` in the order they

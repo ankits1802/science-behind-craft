@@ -17,6 +17,7 @@ are `docs/contracts/research.md` (the fetcher service; retrieved text is untrust
 | The fetcher sandbox and its extraction | [decision 0007](0007-web-search-and-fetcher.md) |
 | The curation tool's table rows | [decision 0051](0051-curation-tooling.md), item 3 |
 | A metadata title is also made once, unescaped and without tags or footnote marks, and refused when it is a file's path or name (amends item 1) | [decision 0264](0264-a-source-s-title-is-never-a-file-s-path-or-name-markup-or-a-footnote-mark.md) |
+| The rows of a table trafilatura drops are added by the fetcher itself, so the upkeep reads the rows item 3 speaks of | [decision 0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
