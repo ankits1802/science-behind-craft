@@ -1,0 +1,39 @@
+BP.figure('fig-keep-borer', function (fig, kit) {
+  'use strict';
+  var stage = fig.querySelector('[data-stage]');
+  var bar = fig.querySelector('.fig-key[role="toolbar"]');
+  if (!stage || !bar) return;
+  var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
+  var words = {
+    "in": "Ways in: the cut end, a crack and a wound; the damaged part turns to powder.",
+    "ad": "Adults: horizontal tunnels, along the fibrovascular tissue.",
+    "la": "Larvae: longitudinal tunnels; a larva is about 3 to 4 mm long and C-shaped.",
+    "food": "Starch: stored in the parenchyma, the cells that make and store food."
+  };
+  bar.hidden = false;
+  buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
+  function choose(button) {
+    var key = button.getAttribute('data-c');
+    var on = button.getAttribute('aria-pressed') !== 'true';
+    buttons.forEach(function (other) {
+      other.setAttribute('aria-pressed', String(on && other === button));
+      other.tabIndex = other === button ? 0 : -1;
+    });
+    if (on) stage.setAttribute('data-on', key); else stage.removeAttribute('data-on');
+    kit.say(on ? words[key] : "Every part shown.");
+  }
+  buttons.forEach(function (button, index) {
+    button.addEventListener('click', function () { choose(button); });
+    button.addEventListener('keydown', function (event) {
+      var next = null;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = buttons[(index + 1) % buttons.length];
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = buttons[(index + buttons.length - 1) % buttons.length];
+      else if (event.key === 'Home') next = buttons[0];
+      else if (event.key === 'End') next = buttons[buttons.length - 1];
+      if (!next) return;
+      event.preventDefault();
+      buttons.forEach(function (other) { other.tabIndex = other === next ? 0 : -1; });
+      next.focus();
+    });
+  });
+});
