@@ -7,7 +7,7 @@ BP.figure('fig-water-calendar', function (fig, kit) {
   var words = {
     "art": "Artisans at the workshop: eight days’ rest, then shaping, four days in water changed each morning, four days drying in shade, and a day more in heavy rain.",
     "gi": "The GI application: nearly one week in a dry environment, then the wood is cut into blocks.",
-    "dist": "The district’s account: about ten days in a dry place, then soaking, drying again and a binding of jute under a stone.",
+    "dist": "The district’s account: about ten days in a dry place, then soaking and drying again.",
     "ctr": "The Centre’s telephone interview: eight to ten days of rest, then cutting, shaping and about four days in water."
   };
   bar.hidden = false;
