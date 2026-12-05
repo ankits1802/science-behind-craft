@@ -104,4 +104,4 @@ Published but not used: `66ab213a` (the 2023 forest types) and `9426323a` (74.34
 
 ## Tokens and minutes
 
-About 50 minutes, 03:50 to 04:40 local, 6 December 2026, one session, no subagents. Context reached about 210,000 tokens and output was about 70,000 tokens (both estimates). Cumulative input across calls, mostly cached, was of the order of 12 million. The lead should take the exact figure from the session's usage.
+About 45 minutes, 03:50 to 04:35 local, 6 December 2026, one session, no subagents. Context reached about 210,000 tokens and output was about 70,000 tokens (both estimates). Cumulative input across calls, mostly cached, was of the order of 12 million. The lead should take the exact figure from the session's usage.
