@@ -1674,6 +1674,188 @@
       "via": "Internet Archive",
       "retrieved": "2026-12-05",
       "changes": "cropped to the photograph, made grey"
+    },
+    "wrightia-tinctoria-cross-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-cross-section-insidewood-500.jpg",
+        "wrightia-tinctoria-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the cross-section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14855",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "wrightia-tinctoria-tangential-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-tangential-section-insidewood-500.jpg",
+        "wrightia-tinctoria-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the tangential section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14856",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "wrightia-tinctoria-radial-section-insidewood": {
+      "files": [
+        "wrightia-tinctoria-radial-section-insidewood-500.jpg",
+        "wrightia-tinctoria-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Wrightia tinctoria wood, the radial section, lens ×10 (InsideWood, specimen FPAw 11352, image 1407(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=14857",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-cross-section-insidewood": {
+      "files": [
+        "neem-cross-section-insidewood-500.jpg",
+        "neem-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the cross-section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18147",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-tangential-section-insidewood": {
+      "files": [
+        "neem-tangential-section-insidewood-500.jpg",
+        "neem-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the tangential section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18148",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "neem-radial-section-insidewood": {
+      "files": [
+        "neem-radial-section-insidewood-500.jpg",
+        "neem-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Azadirachta indica, neem, wood: the radial section, lens ×10 (InsideWood, specimen FPAw d.132, image 2226(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=18149",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-cross-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-cross-section-insidewood-500.jpg",
+        "eugenia-jambolana-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the cross-section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(a)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19648",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-tangential-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-tangential-section-insidewood-500.jpg",
+        "eugenia-jambolana-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the tangential section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(b)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19649",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "eugenia-jambolana-radial-section-insidewood": {
+      "files": [
+        "eugenia-jambolana-radial-section-insidewood-500.jpg",
+        "eugenia-jambolana-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Syzygium cumini, which InsideWood also lists as Eugenia jambolana, wood: the radial section, lens ×10 (InsideWood, specimen FPAw 27077, image 2475(c)); slide photographed by Jugo Ilic, CSIRO",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=19650",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Jugo Ilic, CSIRO",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-cross-section-insidewood": {
+      "files": [
+        "carissa-spinarum-cross-section-insidewood-500.jpg",
+        "carissa-spinarum-cross-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the cross-section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78706",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-tangential-section-insidewood": {
+      "files": [
+        "carissa-spinarum-tangential-section-insidewood-500.jpg",
+        "carissa-spinarum-tangential-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the tangential section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78708",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "carissa-spinarum-radial-section-insidewood": {
+      "files": [
+        "carissa-spinarum-radial-section-insidewood-500.jpg",
+        "carissa-spinarum-radial-section-insidewood-960.jpg"
+      ],
+      "shows": "Carissa spinarum wood, the radial section, lens ×5 (InsideWood, specimen JWGw 1822); slide photographed by Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=78707",
+      "retrieved": "2026-12-05",
+      "changes": "cropped square, made grey",
+      "photographer": "Stéphanie Bodin, Senckenberg Forschungsinstitut",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "gardenia-turgida-end-grain-insidewood": {
+      "files": [
+        "gardenia-turgida-end-grain-insidewood-500.jpg",
+        "gardenia-turgida-end-grain-insidewood-960.jpg"
+      ],
+      "shows": "Ceriscoides turgida, which InsideWood also lists as Gardenia turgida, wood: the end grain, cross-section, lens ×1.5 (InsideWood, specimen LIGNUM AM-LA 075, image IMG00495); photographed by Raimund Aichbauer, International Wood Collectors Society",
+      "author": "InsideWood, NC State University Libraries",
+      "licence": "used with permission",
+      "source": "https://insidewood.lib.ncsu.edu/browser#id=88034",
+      "retrieved": "2026-12-05",
+      "changes": "cropped, made grey",
+      "photographer": "Raimund Aichbauer, International Wood Collectors Society",
+      "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
     }
   }
 }
