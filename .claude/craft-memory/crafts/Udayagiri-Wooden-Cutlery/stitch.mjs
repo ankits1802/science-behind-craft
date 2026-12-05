@@ -451,7 +451,7 @@ function numberedFigures(page) {
 }
 
 const SENTENCE = /<span\s+class="s(?:\s[^"]*)?"[^>]*>/g;
-const TRANSLATED = /[ऀ-ॿ؀-ۿ]/;
+const TRANSLATED = /[ऀ-ॿ؀-ۿఀ-౿]/;
 const HAS_SENTENCE = /<span\s+class="s(?:\s[^"]*)?"/;
 
 function sentenceAt(page, match) {
