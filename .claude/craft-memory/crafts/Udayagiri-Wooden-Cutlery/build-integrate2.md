@@ -103,4 +103,4 @@ Rewritten from `img/credits.json` and the stitched page: **111 pictures, 216 fil
 
 ## Tokens and minutes
 
-About 35 minutes (09:06 to about 09:40 local). About 330k tokens of context read, of which about 5k was one raster, and about 45k output tokens (estimate). No KalaVigyan calls and no proposals. Opus, one lane, no subagents.
+About 21 minutes by the machine's clock (09:06 to 09:27 local). About 330k tokens of context read, of which about 5k was one raster, and about 45k output tokens (estimate). No KalaVigyan calls and no proposals. Opus, one lane, no subagents.
