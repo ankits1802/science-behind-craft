@@ -66,15 +66,11 @@ BP.figure('fig-gr-bridges', function (fig, kit) {
 
   function show(button) {
     var grain = parseFloat(button.getAttribute('data-g'));
-    var half = 0;
-    var fifth = 0;
     var worst = null;
     place(grain).forEach(function (it) {
       it.d.el.setAttribute('cx', it.px.toFixed(1));
       it.d.el.setAttribute('cy', it.py.toFixed(1));
       it.d.el.setAttribute('class', 'bd q' + step(it.s));
-      if (it.s >= 0.5) half += 1;
-      if (it.s <= 0.2) fifth += 1;
       if (!worst || it.s * it.d.w < worst.s * worst.d.w) worst = it;
     });
     if (ring && worst) {
@@ -86,7 +82,7 @@ BP.figure('fig-gr-bridges', function (fig, kit) {
       other.setAttribute('aria-pressed', String(on));
       other.tabIndex = on ? 0 : -1;
     });
-    return button.textContent + ': ' + half + ' bridges keep half their strength or more and ' + fifth + ' a fifth or less; the ringed one keeps about ' + Math.round(worst.s * 100) + ' per cent.';
+    return button.textContent + ': each bridge moves along the curve to its angle to the grain, and the ring to the weakest for its width.';
   }
 
   buttons.forEach(function (button, i) {
