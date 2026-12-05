@@ -625,7 +625,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:Channapatna_artist_making_toy.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-05",
-      "changes": null
+      "changes": "cropped to the lathe, the hands and the beads"
     },
     "kin-woodblock-carver-jaipur": {
       "files": [
@@ -1493,19 +1493,32 @@
       "retrieved": "2026-12-05",
       "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
     },
-    "film-story-hollowing-bowl": {
+    "film-story-gouge-in-bowl": {
       "files": [
-        "film-story-hollowing-bowl-500.jpg",
-        "film-story-hollowing-bowl-960.jpg"
+        "film-story-gouge-in-bowl-500.jpg",
+        "film-story-gouge-in-bowl-960.jpg"
       ],
       "shows": "Rough carving: the bowl of a spoon hollowed with a gouge, a detail from the film",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
+      "author": "Still from the Centre’s 2026 workshop film, IIT Kharagpur",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": "the Centre’s project Drive",
       "retrieved": "2026-12-05",
-      "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
+      "changes": "a detail, cropped clear of the film’s burned-in caption"
+    },
+    "film-story-drilling-detail": {
+      "files": [
+        "film-story-drilling-detail-500.jpg"
+      ],
+      "shows": "Drilling for design work, as the film names the stage: hands hold a flat blank pierced with its first openings, a detail from the film",
+      "author": "Still from the Centre’s 2026 workshop film, IIT Kharagpur",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-05",
+      "changes": "a detail of the still film-drilling, cropped to the hands and the blank"
     },
     "film-story-nakshi-on-nail": {
       "files": [
