@@ -1,6 +1,6 @@
 # Fix lane "r4-fix": review round 3's D1 to D6, and round 2's D17, D39 and D40
 
-Branch `craft-lane/uday-r4-fix`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at e9ffa585. Built 2026-12-05, 11:45 to about 12:15 local.
+Branch `craft-lane/uday-r4-fix`, from `deploy/craft/Udayagiri-Wooden-Cutlery` at e9ffa585. Built 2026-12-05, 11:45 to 12:08 local.
 
 Files: `chapters/01-answer.html`, `02-work.html`, `04-cells.html`, `07-grain.html`, `16-reading.html`, `figures/fig-grain-turn.js`, `figures/fig-gr-bridges.js`, `img/credits.json`, and both sizes of `img/carissa-spinarum-fibre-pits-micrograph`. `index.html` and `citations.json` are not committed.
 
@@ -87,4 +87,4 @@ Checks:
 
 ## Tokens and minutes
 
-About 30 minutes, 11:45 to about 12:15 local. About 230k tokens of context read, about 15k of them images, and about 45k output tokens (an estimate). No KalaVigyan calls and no proposals.
+About 23 minutes, 11:45 to 12:08 local. About 230k tokens of context read, about 15k of them images, and about 45k output tokens (an estimate). No KalaVigyan calls and no proposals.
