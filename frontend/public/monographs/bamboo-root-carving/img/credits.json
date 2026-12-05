@@ -936,6 +936,32 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-05",
       "changes": "resized"
+    },
+    "workshop-lord-shiva-bust-necklace-lens": {
+      "files": [
+        "workshop-lord-shiva-bust-necklace-lens-500.jpg"
+      ],
+      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the carved necklace, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
+    "workshop-lord-shiva-bust-cheek-lens": {
+      "files": [
+        "workshop-lord-shiva-bust-cheek-lens-500.jpg"
+      ],
+      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the left cheek, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
     }
   }
 }
