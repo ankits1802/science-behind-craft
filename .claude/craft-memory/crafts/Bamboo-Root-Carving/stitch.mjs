@@ -163,6 +163,13 @@ function heldCitations(pages, site) {
       facts[claim.id] ??= { text: claim.text, field: claim.discipline ?? null, page: slug, citations: (claim.citations ?? []).filter((citation) => citation.quote).map(quoted) };
     }
   }
+  const own = pages[0]?.slug;
+  const citedBy = {};
+  for (const fact of Object.values(facts)) for (const citation of fact.citations) (citedBy[citation.sourceId] ??= []).push(fact.page);
+  for (const [id, source] of Object.entries(sources)) {
+    const by = citedBy[id];
+    if (by?.length) source.page = by.includes(own) ? own : by[0];
+  }
   return { schemaVersion: 1, site, read: new Date().toISOString().slice(0, 10), pages: pages.map(({ slug, page }) => ({ slug, name: page.craft?.name ?? slug })), facts, sources };
 }
 
