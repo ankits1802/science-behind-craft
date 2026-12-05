@@ -1,0 +1,43 @@
+# Build lane "tail": chapters 14 (what if), 16 (reading tools) and 17 (the differ board)
+
+Branch `craft-lane/uday-tail`, from `deploy/craft/Udayagiri-Wooden-Cutlery`, merged with it again after chapters 5, 8 to 13 and 15 landed. The page stitches whole with the kin crafts (`stitch.mjs --strict --with Channapatna-Toys-Dolls --with Sanganeri-Hand-Block-Printing --with Bagru-Hand-Block-Print --with Kutch-Ajrakh --with Agra-Marble-Inlay`): 543 cited sentences, 117 sources, 70 numbered figures.
+
+## Figures built (11)
+
+| Id | Form | Facts drawn |
+|---|---|---|
+| `fig-what-if` | The lab. The spoon traced in `01-answer.html` (its outline and 23 openings copied path for path), stood upright, with six rows of choices (wood, grain, first drying, soak, finish, tool; 20 choices in all), combinable. Each change draws its own mark where it acts (ragged openings and a broken bridge for neem; a crack, fibres and bore holes for a refused wood; grain turned across with cracks through the neck and three bridges; a knot hole with bent grain and checks; fungus stippled; end splits and checks; a crack; smell; an oil shine; water drops on a cured oil; a chipped, peeling film; deeper grooves; dust; a piece broken from the rim) and a numbered marker and label. Rests on the grain turned across. Script `fig-what-if.js`: one toolbar per row, arrow keys, `aria-pressed`, a status that names the change and counts the changes drawn, and a reset to the spoon as made. Legend and a table of all 20 choices. | 7dd391eb 0c0b43b5 0e5ebcf1 fd00dc7a 36bc9742 2d0fe7bc 1759e943 c0895270 40f63b8a e9e59e85 4cae5ac6 b9ee03e3 027c38c1 61cdf9c6 32e566ea 7463bc73 b2996eb6 15c0404c 802082af |
+| `fig-wi-wood` | Small multiples: the whole spoon three times (nardi as made, neem, a refused wood), each choice with what it draws and its cited sentence. | 93980e88 7dd391eb 0c0b43b5 |
+| `fig-wi-grain` | The same, along, across, through a knot. | 05ca44c5 0e5ebcf1 fd00dc7a 36bc9742 |
+| `fig-wi-dry` | The same, rested, carved raw, brought in April to June. | f0393cd8 2d0fe7bc 1759e943 c0895270 |
+| `fig-wi-soak` | The same, four days in fresh water, not soaked, water left unchanged. | 9e0368ad 40f63b8a e9e59e85 |
+| `fig-wi-finish` | The bowl four ways, two by two: paper only, coconut oil, linseed oil, varnish. | 0f12b21d 4cae5ac6 b9ee03e3 027c38c1 61cdf9c6 32e566ea |
+| `fig-wi-tool` | The bowl four ways: files and 120 grit, a coarser paper, the paper machine, the gouge in haste. | 2588d958 7463bc73 b2996eb6 15c0404c 802082af |
+| `fig-words` | The glossary, 30 terms (7 woods, 15 tools, 8 patterns and pieces), each glossed in a cited sentence in its source's words, with a filter by kind (`fig-words.js`, Agra's). Telugu script for six words exactly as Brown's Telugu-English dictionary prints them (ఉలి, గోరులి, రంపము, సుత్తి, బాడిస, కత్తి); no source on the page prints any term in Urdu script, so none is given. 72 px plates of Erythroxylum monogynum (devadari) and Gardenia gummifera (bikki), captioned as the survey names them. | 30 facts; the dictionary entries (45e83ad4, 28b355c2, 4ef920b8, 04194255, 68806714, f859879b, b5ad903b), the toolkit's 72bca3d5 and 750dce12, Gamble's 8dd43026 and Lepakshi's aa3b14cb, f0e59d3d are told nowhere else on the page |
+| `fig-story` | One spoon's making in eight panels drawn in code (no generated or photographic picture): the wood from the hill, eight days at rest, the shape dug with the ulli, four days in water changed each morning, four days drying in the shade, drilled then filed open (the traced handle twice: drill holes at each opening's centre, then the openings), paper and a cover, the table. Squares count the days the sentences give. | aaf26b67 67f63b32 96e7e9fe e9e59e85 5e83fa74 b11820ce 0f12b21d 0a1bb0ff |
+| `fig-quiz` | Check yourself: 23 blanks, each from a cited sentence on the page, from every chapter but the what-if (chapters 1 to 13 and the kin chapter); the answer opens as the cited sentence with a link to the figure that tells it (`fig-quiz.js`, Agra's). | 23 facts |
+| `fig-differ` | The differ board, a fragment inside Sources before the source list: 32 cards in five groups (the woods 6, water and making 6, place and timber 5, history and the GI 9, people and names 6), each a cited sentence stating the disagreement and every reading quoted verbatim from `citations.json`, with its locator, the Sources-differ hatch between readings, and a link to the figure that draws it (`fig-differ.js`, Agra's). Opens on whether the wood is soft. | 82 facts |
+
+The board covers the brief's list: the botanical names (Gamble's Carissa against the Veligonda survey's Erythroxylum and Gardenia, card `trees`); the number of woods (five, six with korandi, five with neem, card `count`); the rest and the soak (card `rest`: nearly a week, about ten days, eight to ten, eight; four days in water); the dates (card `age`: many centuries, Quli Qutub Shah, around 150, more than 200, at least five centuries, 40 to 50 years, the 18th and 19th century, and Gamble's 1902 manual naming the carved spoons; card `source`: the 1938 gazetteer's carpenters and the forests of Sitaramapuram; card `back`: the late 1980s or 1999); the pattern names (card `patterns`). Others: soft or hard, nardi's use, neem's carving, the sandalwood claim, drying and softness (the jute), neem's shrinkage, the grit, days per piece, a finish or none, free or bought timber, the hill's height, the distance to Nellore, the sanctuary's area, the jagir's end, the garden and mosque inscriptions, eight villages or ten, class 08 or 20, the certificate's date, the applicant, the YSR award year, women trained, the name's spelling, how many carve, Basheer's teacher.
+
+## Sentences cited
+
+117: 21 in chapter 14 (its lede and 20 choices), 64 in chapter 16 (lede, the demonstration sentence, 31 glosses, 8 panels, 23 answers), 32 in the differ board. Ledes: chapter 14 opens on fa7311e4 (a tool of bad iron breaks completely), chapter 16 on b09ea536 (the artisans' own recording of how they start the work); both are told nowhere else.
+
+## Where these chapters fall short, said plainly
+
+- **No student version and no translation.** Agra's reading chapter gives the page again in Hindi and Urdu, machine-translated and checked; this one has no Telugu or Urdu student version. Telugu appears only in six glossary terms, from Brown's dictionary.
+- **Facts told twice.** The what-if's 20 sentences, the story's eight captions and the quiz's 23 answers retell facts other chapters draw; each links to the figure that tells it, as Agra's what-if, story and quiz did. The differ board quotes facts drawn elsewhere by design. Where an unused fact fitted (the two ledes, the demonstration, 13 glossary entries, the soak's ulli step), it was used instead.
+- **What the what-if infers.** Every change has a cited consequence, but where the mark sits on the spoon is the drawing's choice: the cracks across the neck under turned grain (the Centre's report names the bridges, not the neck), the single crack of an unsoaked piece, the place of the end splits, the smell drawn as rising lines. No source gives a colour for a refused wood or for fungus, so the first keeps nardi's colour and the second is stippled; both captions say so. With the grain turned across, the drying and soak cracks are still drawn along the length.
+- **The story is drawn, not painted.** Eight coded panels, no comic; the team may replace them with Gemini or ChatGPT panels (ground rule 6).
+- **The differ board as a fragment.** The stitch accepts only a `kv-ch` section. The fragment is a `<section class="kv-part kv-ch-part" id="differ" data-label data-rail>`: the class passes the stitch's check (`\bkv-ch\b`), but its class does not start with `kv-ch`, so it is not numbered, not in the rail or menu, and not one of the kit's `section.kv-ch` chapters. This leans on a gap in the check; the lead should make the stitch accept a fragment for a `17-differ` slot and drop the trick.
+- **Not seen in a browser.** No local browser. The SVGs were rasterised with sharp (librsvg) under the page's resolved tokens to check placement; the HTML layout, the 360 px phone view and dark mode await the CI render.
+- **Facts read.** The what-if, reading, story and quiz facts were read whole with `get_facts`; the differ board's 82 facts were read whole from `citations.json`, the same public record, and their quotes are taken from it verbatim by the generator.
+
+## Facts waiting
+
+None for these chapters. No proposal was sent.
+
+## Tokens and minutes
+
+About 45 minutes of wall time (01:08 to about 01:53 IST, 5 December 2026); about 350k tokens of context read (mostly cached) and about 85k tokens written. Opus, one lane, no subagents.

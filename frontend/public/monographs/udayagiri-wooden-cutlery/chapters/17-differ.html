@@ -1,0 +1,456 @@
+<section class="kv-part kv-ch-part" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
+<style>
+#fig-differ .fig-key { margin-bottom: var(--space-5); }
+#fig-differ .dr-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-differ .dr-board > * { min-width: 0; }
+#fig-differ .dr-card { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-inline-start: 2px solid var(--madder); border-radius: var(--radius-card); background: var(--raised); }
+#fig-differ .dr-card[hidden] { display: none; }
+#fig-differ .dr-card:first-child { border-top: 2px solid var(--madder); }
+#fig-differ .dr-q { font: 500 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-differ .dr-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-differ .dr-read { min-width: 0; }
+#fig-differ .dr-read + .dr-read::before, #fig-differ .dr-rest .dr-read:first-child::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-v { font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-differ .dr-quote { margin: 4px 0 0; font: italic 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-differ .dr-quote p + p { margin-top: 4px; }
+#fig-differ .dr-quote p::before { content: "\201C"; }
+#fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-by { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
+#fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-rest { margin-top: 0; }
+#fig-differ .dr-more { margin-top: var(--space-3); }
+#fig-differ .dr-more > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-block: var(--space-2); border-top: 1px solid var(--rule); font: 500 var(--text-ui)/1.3 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }
+#fig-differ .dr-more > summary::-webkit-details-marker { display: none; }
+#fig-differ .dr-more > summary::before { content: ""; flex: none; width: 8px; height: 8px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(-45deg); }
+#fig-differ .dr-more[open] > summary::before { transform: rotate(45deg); }
+#fig-differ .dr-more > summary:hover { color: var(--indigo-hover); }
+#fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: var(--space-5) 0 0; padding: 0; list-style: none; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend li { display: block; position: relative; padding-inline-start: 30px; }
+#fig-differ .dr-legend i { position: absolute; inset-inline-start: 0; top: 0.3em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
+#differ { margin-top: var(--space-8); }
+#differ .df-h { padding-top: var(--space-6); border-top: 1px solid var(--ink-1); font: 500 var(--text-h3)/var(--lh-h3) var(--font-reading); letter-spacing: var(--track-h3); color: var(--ink-1); }
+#differ .df-d { margin-top: var(--space-2); max-width: 62ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
+@media (min-width: 1024px) { #fig-differ .dr-board { display: block; column-count: 2; column-gap: var(--space-5); } #fig-differ .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } #fig-differ .dr-board.dr-mason { display: grid; column-count: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: 1px; column-gap: var(--space-5); row-gap: 0; align-items: start; } #fig-differ .dr-mason .dr-card { margin-bottom: 0; } }
+@supports selector(::details-content) { @media (min-width: 1024px) { #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } } }
+@media print { #fig-differ .dr-board.dr-mason { display: block; } #fig-differ .dr-mason .dr-card { margin-bottom: var(--space-5); } #fig-differ .fig-key { display: none; } #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board { display: grid; column-count: auto; } }
+</style>
+<div class="spread">
+<div class="main">
+<h3 class="df-h" id="differ-h">Where the sources differ</h3>
+<p class="df-d">First, the places where this page’s sources disagree, 33 of them in five groups. Each card quotes every reading in its source’s words and names where it stands in that source; the page settles none of them. The numbered list of every source follows the board.</p>
+</div>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-differ.js" data-facts="ba0fdc1e 3b0fba27 84403b21 8f93d95d c3adb509 74ccaef0 ce3b3769 53f663cf 71354c7b 350dcab7 53cf0223 2dd42260 7dd391eb 963d2ce6 8ee52fe7 34d9c7a8 fe5ee5a6 c1c59736 f0393cd8 67f63b32 395886b4 cca11159 0f86de5f d092f14a 2588d958 0cc1b2e6 c8d2596a 84bd99d0 0f12b21d 4cae5ac6 09300246 3e258d84 908e777f 202e8548 aaf26b67 8d186e03 c03afb59 e332fbc1 767c6912 0feaa494 e9b5ca2f 53aa6944 d7f83ca6 e7a6b856 39aad43b 6ce5469c 553a3ef0 060d9a92 1b766126 4753140a 1fd6f837 669874a6 61832e66 d72adc4e 4f846b1b ad2c131b 61915a03 c066871a 303b6e97 afd12fa1 adc1d442 64ee8d1c 5163687d f641c522 69abfc45 cc1e8884 8fdea15a 9874a809 4f7a76a1 795cd25e 38d032f1 ba5e843c bbe02f61 1d29eb93 69e7062d 768d5907 0dbbc60a 74033904 f0e59d3d b4b88b83 950e39fd a175366d ee31477e a7e7d304 746f4d3e 932d4198 4e79250f e2fd417d 3e2e246b b43601ba f3f5298d" aria-labelledby="fig-differ-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-differ-t">33 questions on which the sources disagree, each reading in its source’s words</h3>
+<p class="chart-dek">Each card quotes every reading word for word and names where it stands in its source, and links to the figure that draws it where one does. It opens on softness, the word the whole craft turns on.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>33</b></button><button type="button" aria-pressed="false" data-group="wood">The woods <b>8</b></button><button type="button" aria-pressed="false" data-group="making">Water and making <b>6</b></button><button type="button" aria-pressed="false" data-group="place">Place and timber <b>5</b></button><button type="button" aria-pressed="false" data-group="history">History and the GI <b>8</b></button><button type="button" aria-pressed="false" data-group="people">People and names <b>6</b></button></div>
+<div class="dr-board" id="fig-differ-board">
+<article class="dr-card" data-group="wood" id="fig-differ-soft" aria-labelledby="fig-differ-soft-h">
+<h4 class="dr-q" id="fig-differ-soft-h">Is the carvers’ wood soft?</h4>
+<p class="dr-s"><span class="s" data-src="ba0fdc1e 3b0fba27 84403b21">The district calls the carvers’ woods soft, used to make the carving easy, while Gamble calls the wood of Erythroxylum monogynum strong and hard at about 63 lb a cubic foot, and Gardenia wood hard, but cutting easily.</span> <span class="s" data-src="3e2e246b">Pearson and Brown found Gardenia lucida distinctly hard to saw, especially across the grain, though on a high-speed lathe it finishes to a beautiful smooth surface.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Soft wood, to make the carving easy</p><blockquote class="dr-quote"><p>To make the carving easy and more intricate, soft wood like nardi, devadari, bikki chakka, kaldi chakka, and palabarki is used.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 12</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Strong and hard, about 63 lb a cubic foot</p><blockquote class="dr-quote"><p>The wood is little used, but is strong and hard and pretty. Its weight is about 63 ' lbs. per cubic foot.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, on Erythroxylum monogynum, lines 7505-7507</p></li>
+<li class="dr-read"><p class="dr-v">Hard, but cuts easily</p><blockquote class="dr-quote"><p>Wood creamy-white, smooth, close-grained, hard, but cuts easily.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, on Gardenia, p. 415, Gardenia (genus)</p></li>
+<li class="dr-read"><p class="dr-v">Distinctly hard to saw</p><blockquote class="dr-quote"><p>Distinctly hard to saw, especially across the grain; machines well and, when turned on a high-speed lathe, finishes to a beautiful smooth surface, the shavings coming off in long fine strips.</p></blockquote><p class="dr-by">Pearson and Brown, Commercial Timbers of India, vol. II, 1932, Gardenia lucida, Working Qualities</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-trees" aria-labelledby="fig-differ-trees-h">
+<h4 class="dr-q" id="fig-differ-trees-h">Which trees are the carvers’ woods?</h4>
+<p class="dr-s"><span class="s" data-src="8f93d95d c3adb509 74ccaef0 ce3b3769">Gamble writes that the carved spoons of Udayagiri are made of the wood of Carissa carandas and Carissa spinarum, while a survey of the Veligonda hills names devadari as Erythroxylum monogynum and bikki as Gardenia gummifera, and the GI application lists the woods without botanical names.</span> <span class="s" data-src="b43601ba f3f5298d">Lushington’s list records Bikki, in Nellore district among others, as a Telugu name of Gardenia lucida, Gardenia gummifera and Gardenia latifolia, and Kew’s Economic Botany Collection catalogues object 49583, from Udayagiri in Nellore District, as Carissa carandas.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Carissa carandas, with C. spinarum</p><blockquote class="dr-quote"><p>The wood is used as fuel, and spoons and combs are made of it, especially at Udayagiri in Nellore, equally with that of C. spinarum, which is similar.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 480, C. Carandas, uses</p></li>
+</ol>
+<details class="dr-more"><summary>5 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Carissa spinarum, with C. carandas</p><blockquote class="dr-quote"><p>The wood is used, with that of C. Carandas, for turning articles such as the carved spoons of Udayagiri in Nellore; it closely resembles boxwood and is made into combs.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 480, C. spinarum, uses and growth</p></li>
+<li class="dr-read"><p class="dr-v">Devadari is Erythroxylum monogynum, bikki Gardenia gummifera</p><blockquote class="dr-quote"><p>94 | Erythroxylum monogynum Roxb. | Devadari | Erythroxylaceae | Shrub</p><p>98 | Gardenia gummifera.L.f. | Bikki | Rubiaceae | Tree</p></blockquote><p class="dr-by">Bhasha and Reddy, Plant Science Today, 2017, Table 1, p. 7, row 94; Table 1, p. 7, row 98</p></li>
+<li class="dr-read"><p class="dr-v">Local names, no botanical names</p><blockquote class="dr-quote"><p>The GI specification confirms the locally named woods but does not provide botanical names (Geographical Indications Registry, 2016).</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 3.2</p></li>
+<li class="dr-read"><p class="dr-v">Bikki is three Gardenias, in Nellore district</p><blockquote class="dr-quote"><p>Bikki (Bs/S/110) (NEL) (CPT). 1504 Gardenia lucida. Bikki (KNL) (W. 111) (Bs/S/110) (NEL) (CPT). 1505 Gardenia gummifera. Bikki (Ell/FA) (Gbl. 416) (Bs/S/110, NEL, CPT) (KSN) (Ver. 610) (McL. 263, 291) (W. 13, 83, 99. 123). 1506 Gardenia latifolia.</p></blockquote><p class="dr-by">Lushington, Vernacular List of Trees, Shrubs and Woody Climbers in the Madras Presidency, vol. II-A, 1915, Telugu index, leaf n935</p></li>
+<li class="dr-read"><p class="dr-v">Carissa carandas, in a museum’s catalogue</p><blockquote class="dr-quote"><p>scientificName: Carissa carandas L.; family: Apocynaceae; country: India; locality: India, Nellore District, Udayagiri</p></blockquote><p class="dr-by">Royal Botanic Gardens, Kew, Economic Botany Collection, object 49583, its GBIF record</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-count" aria-labelledby="fig-differ-count-h">
+<h4 class="dr-q" id="fig-differ-count-h">Five woods, or six?</h4>
+<p class="dr-s"><span class="s" data-src="53f663cf 71354c7b 350dcab7">The GI specification names five woods, its account of procurement six, adding korandi, and the Centre’s interviews five, with neem among them.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Five: nardi, devadari, bikki, kaldi, palabarki</p><blockquote class="dr-quote"><p>Udayagiri Cutlery is made of wood which are locally available in the forest in &amp; around Udayagiri i.e., Nardi, Devadari, Bikki Chakka, Kaldi Chakka and Palabarki.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 6, p. 6</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Six, with korandi</p><blockquote class="dr-quote"><p>There are mainly six types of wood are available in the Udayagiri fort area. They are Nardi, Bikki, Kaldi/Kalvi, Korandi, Palabarki and Devadari.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 9, p. 9, Procurement of wood</p></li>
+<li class="dr-read"><p class="dr-v">Five, with neem</p><blockquote class="dr-quote"><p>The IIT interviews identify devdari, nardeki, neem, nadi and palabarkhi as locally recognised woods. Neem, devdari and nardeki are described by the artisan as strong and durable, while nadi and neem are regarded as relatively expensive and palabarkhi as more economical (IIT Data).</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 2.2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-names" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-nardi" aria-labelledby="fig-differ-nardi-h">
+<h4 class="dr-q" id="fig-differ-nardi-h">What is nardi for?</h4>
+<p class="dr-s"><span class="s" data-src="53cf0223 2dd42260">The district says nardi and bikki chakka, the softer woods, are the most used for small cutlery pieces, while Outlook Traveller says nardi is used only for decorative items.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Small cutlery pieces</p><blockquote class="dr-quote"><p>Out of these, nardi and bikki chakka wood are the most commonly used for small cutlery pieces since these woods are softer.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 12</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Only decorative items</p><blockquote class="dr-quote"><p>The softest wood, nardi, is only used for decorative items, while the hard kaldi wood is used for making items of daily use.</p></blockquote><p class="dr-by">Jain, Outlook Traveller, 2024, paragraph 6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-neem" aria-labelledby="fig-differ-neem-h">
+<h4 class="dr-q" id="fig-differ-neem-h">Can neem be carved?</h4>
+<p class="dr-s"><span class="s" data-src="7dd391eb 963d2ce6">Artisans told the Centre that neem is too hard for designs, which break on it, while Indian Woods calls neem wood suitable for carving.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Too hard for designs</p><blockquote class="dr-quote"><p>This is a hard wood. You can't make designs on it. Can't make designs. It will break while making designs.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11-part25</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Suitable for carving</p><blockquote class="dr-quote"><p>Working qualities--It does not appear to be difficult to saw and work. Pearson and Brown state that in this respect it is comparable to teak. It can be turned on a lathe and can be brought to a fair finish. The wood is suitable for carving but is not amenable to good polish.</p></blockquote><p class="dr-by">Ghosh, Rao and Purkayastha, Indian Woods, vol. II, 1963, p. 103, A. indica, Working qualities</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-carvers" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-sandal" aria-labelledby="fig-differ-sandal-h">
+<h4 class="dr-q" id="fig-differ-sandal-h">Was devadari’s tree passed off as sandalwood?</h4>
+<p class="dr-s"><span class="s" data-src="8ee52fe7 34d9c7a8">Gamble had never heard of Beddome’s claim that the wood of Erythroxylon monogynum was used as a substitute for sandalwood, while Indian Woods says it is sometimes used to adulterate sandalwood.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Never heard of such a use</p><blockquote class="dr-quote"><p>Beddome says, &quot;The wood is used as a substitute for sandalwood&quot; (a curious statement, as I never heard of such a use, and the wood is very unlike sandalwood either in colour, weight or scent)</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 117, Erythroxylon monogynum, remarks</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Sometimes used to adulterate sandalwood</p><blockquote class="dr-quote"><p>except E. monogynum which is sometimes used for adulterating sandalwood.</p></blockquote><p class="dr-by">Ghosh, Rao and Purkayastha, Indian Woods, vol. II, 1963, p. 6, Erythroxylum, Uses</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-scent" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-split" aria-labelledby="fig-differ-split-h">
+<h4 class="dr-q" id="fig-differ-split-h">Does Gardenia wood split?</h4>
+<p class="dr-s"><span class="s" data-src="950e39fd a175366d">Gamble says Gardenia latifolia wood neither warps nor splits, while Pearson and Brown write that it is liable to form end-splits if left in the log.</span> <span class="s" data-src="ee31477e a7e7d304">Pearson and Brown add that Gardenia woods develop fine end-splits while seasoning, and Trotter writes that their small logs might be sawn in half soon after felling, as boxwood logs are, to prevent end-splitting.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Neither warps nor splits</p><blockquote class="dr-quote"><p>Wood light yellowish-brown, close- and even-grained, hard, handsomely mottled, neither warps nor splits.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 416, Gardenia latifolia</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">End-splits, if left in the log</p><blockquote class="dr-quote"><p>Liable to form end-splits if left in the log. V. K. Maitland writes that it seasons slowly and that the ends should be protected if left in the log.</p></blockquote><p class="dr-by">Pearson and Brown, Commercial Timbers of India, vol. II, 1932, Gardenia latifolia, Seasoning</p></li>
+<li class="dr-read"><p class="dr-v">Fine end-splits, like other Gardenias</p><blockquote class="dr-quote"><p>Like other Gardenia woods, it is liable to develop fine end-splits while seasoning. To overcome this difficulty the trees should be felled soon after the monsoon, so as to give the logs as long as possible to season before the hot weather sets in.</p></blockquote><p class="dr-by">Pearson and Brown, Commercial Timbers of India, vol. II, 1932, Gardenia lucida, Seasoning</p></li>
+<li class="dr-read"><p class="dr-v">Saw the small logs in half</p><blockquote class="dr-quote"><p>Boxwood suffers from the same liability to end-splitting, and it is customary to saw boxwood logs longitudinally in half soon after felling.</p><p>This helps considerably to prevent end-splitting, and the same practice might be tried with advantage with Gardenia woods, since the logs of these species are small and of the same type as boxwood.</p></blockquote><p class="dr-by">Trotter, The Common Commercial Timbers of India and their Uses, 1941, p. 103, Gardenia species, Seasoning</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-wd-scent" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="wood" id="fig-differ-rings" aria-labelledby="fig-differ-rings-h">
+<h4 class="dr-q" id="fig-differ-rings-h">How many rings to an inch?</h4>
+<p class="dr-s"><span class="s" data-src="746f4d3e 932d4198 4e79250f e2fd417d">Gamble records about 7 rings per inch of radius for Wrightia tinctoria and 8 for Gardenia latifolia, while Pearson and Brown count 9 to 12 and 12 to 24 growth rings per inch in the two woods.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">About 7, and 8</p><blockquote class="dr-quote"><p>Growth moderate, about 7 rings per inch of radius.</p><p>Growth moderate, 8 rings per inch of radius. Weight 51 lbs. per cubic foot.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 487, Wrightia tinctoria; p. 416, Gardenia latifolia</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">9 to 12, and 12 to 24</p><blockquote class="dr-quote"><p>delimited by a somewhat darker zone of denser fibrous tissue in the outer portion, 9-12 per inch.</p><p>followed by more porous tissue in the springwood of the next ring, 12-24 per inch.</p></blockquote><p class="dr-by">Pearson and Brown, Commercial Timbers of India, vol. II, 1932, Wrightia tinctoria and Gardenia latifolia, Structure of the Wood, growth rings</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-cl-weigh" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-rest" aria-labelledby="fig-differ-rest-h">
+<h4 class="dr-q" id="fig-differ-rest-h">How long does the wood rest before it is cut?</h4>
+<p class="dr-s"><span class="s" data-src="fe5ee5a6 c1c59736 f0393cd8 67f63b32">The first rest lasts nearly one week in the GI application, about ten days in the district’s account, eight to ten days in the Centre’s telephone interview and eight days by the artisans’ count.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Nearly one week</p><blockquote class="dr-quote"><p>After procuring, they are kept aside in a dry environment for nearly one week. After that, the procured wooden blocks are cut into many blocks of desired sizes.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 9, p. 9, Seasoning of wood</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About ten days</p><blockquote class="dr-quote"><p>The large wooden blocks are kept in a dry place for about ten days for drying. They are then soaked in water again and redried.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 20</p></li>
+<li class="dr-read"><p class="dr-v">Eight to ten days, then about four in water</p><blockquote class="dr-quote"><p>The telephonic interview records approximately eight to ten days of initial resting, followed by mechanical cutting, preliminary shaping, approximately four days of immersion in water, and indoor carving away from direct sunlight and strong fan-generated airflow (IIT Data).</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 4.2</p></li>
+<li class="dr-read"><p class="dr-v">Eight days</p><blockquote class="dr-quote"><p>First, we bring the wood. After bringing it, we keep it there for eight days.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11-part7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-water-calendar" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-jute" aria-labelledby="fig-differ-jute-h">
+<h4 class="dr-q" id="fig-differ-jute-h">Does drying make the wood softer?</h4>
+<p class="dr-s"><span class="s" data-src="395886b4 cca11159">The district says the jute binding helps the wood become drier and softer, while Indian Woods’ tests found neem stronger and stiffer air-dry than green.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Drier, softer and more suitable for carving</p><blockquote class="dr-quote"><p>These smaller blocks are completely wound with jute string which is kept in place with a heavy stone on top of it. This helps the wood to become drier, softer and more suitable for carving.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 21</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Stronger and stiffer air-dry than green</p><blockquote class="dr-quote"><p>Static bending, modulus of rupture kg. per cm.2: green 728.7, air-dry 913.9. Modulus of elasticity kg. per cm.2: green 85,200, air-dry 98,600.</p><p>Compression parallel to grain, max. crushing stress kg./cm.2: green 400.0, air-dry 480.8.</p></blockquote><p class="dr-by">Ghosh, Rao and Purkayastha, Indian Woods, vol. II, 1963, on neem, p. 331, Appendix I, row 7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-water-jute" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-shrink" aria-labelledby="fig-differ-shrink-h">
+<h4 class="dr-q" id="fig-differ-shrink-h">How much does neem shrink?</h4>
+<p class="dr-s"><span class="s" data-src="0f86de5f d092f14a">Indian Woods’ tests found neem from Uttar Pradesh shrinking 6.2 per cent tangentially and 11.6 in volume, a study in north-eastern Nigeria 12.74 and 19.12.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">6.2 per cent tangentially, 11.6 in volume</p><blockquote class="dr-quote"><p>Row 7: Azadirachta indica, Uttar Pradesh, specific gravity 0.693, weight 833 kg., shrinkage radial 4.5, tangential 6.2, volumetric 11.6.</p></blockquote><p class="dr-by">Ghosh, Rao and Purkayastha, Indian Woods, vol. II, 1963, p. 330, Appendix I, row 7</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">12.74 per cent tangentially, 19.12 in volume</p><blockquote class="dr-quote"><p>Results showed that the tree species has an average tangential linear shrinkage of 12.74%, radial linear shrinkage of 6.26%, longitudinal linear shrinkage of 1.15%, and volumetric shrinkage of 19.12%.</p></blockquote><p class="dr-by">Hygroscopic property of Neem, 2007, abstract</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-water-shrink" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-grit" aria-labelledby="fig-differ-grit-h">
+<h4 class="dr-q" id="fig-differ-grit-h">Which sandpaper?</h4>
+<p class="dr-s"><span class="s" data-src="2588d958 0cc1b2e6">The Centre’s toolkit report gives the kit’s sandpaper as 120 grit, while its report on the craft says the paper’s grade and sequence have not yet been recorded.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">120 grit, for smoothing</p><blockquote class="dr-quote"><p>3 | Sand Paper (---) | 120 Grit, for smoothing | | NA | Abrasive Paper | 28 × 23 × 0.1 cm | ₹15 - 30/sh</p></blockquote><p class="dr-by">The Centre, Toolkit Recommendation, 2026, slide 8</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Grade and sequence not yet recorded</p><blockquote class="dr-quote"><p>Sandpaper remains the last hand-finishing material (IIT Data). Its abrasive grade and sequence have not yet been recorded.</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 6.9</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-surface-passes" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-days" aria-labelledby="fig-differ-days-h">
+<h4 class="dr-q" id="fig-differ-days-h">How long does one piece take?</h4>
+<p class="dr-s"><span class="s" data-src="c8d2596a 84bd99d0">One craft record gives an item two to eight days, by one or two artisans, while the Centre’s interview reports about ten days for smaller products such as spoons.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Two to eight days</p><blockquote class="dr-quote"><p>An Udayagiri cutlery item takes 2-8 days, created by 1-2 artisans</p></blockquote><p class="dr-by">Craft record, Udayagiri Cutlery, 2025, paragraph 14</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About ten days for a spoon</p><blockquote class="dr-quote"><p>The IIT interview reports approximately ten days for smaller products such as spoons, while larger bowls require thicker timber and longer processing</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 5.21</p></li>
+</ol>
+</details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-finish" aria-labelledby="fig-differ-finish-h">
+<h4 class="dr-q" id="fig-differ-finish-h">Does anything go on the finished piece?</h4>
+<p class="dr-s"><span class="s" data-src="0f12b21d 4cae5ac6">One artisan said finished pieces get no colour or polish, only paper, while another said coconut oil goes on when a customer wants a shine.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Nothing: paper only</p><blockquote class="dr-quote"><p>We don't even add color to it. We don't apply anything to it. Just polished and kept it. Not even polish. We finish it with this paper and keep it.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11-part23</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Coconut oil, for a shine</p><blockquote class="dr-quote"><p>If someone wants that finishing, that shining one, then apply coconut oil.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Part 4</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-surface-finishes" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-source" aria-labelledby="fig-differ-source-h">
+<h4 class="dr-q" id="fig-differ-source-h">Where does the wood come from?</h4>
+<p class="dr-s"><span class="s" data-src="09300246 3e258d84 908e777f">The gazetteer brought up to 1938 finds wood suitable for the carvers’ wood-carving in the forests of Sitaramapuram, the GI application finds the woods in the Udayagiri fort area, and artisans said in 2026 that they buy their wood from the fort at Udayagiri.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The forests of Sitaramapuram</p><blockquote class="dr-quote"><p>In Udayagiri, some Muhammadan families who are village carpenters make wooden sandals, spoons and fancy boxes. They are skilful in wood-carving for which suitable wood is available in the forests of Sitaramapuram.</p></blockquote><p class="dr-by">Gazetteer of the Nellore District, brought up to 1938, p. 170, p. 170, Miscellaneous industries</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">The Udayagiri fort area</p><blockquote class="dr-quote"><p>The types of wood which are being used for the cutlery are available in the Udayagiri fort area. The forest of Udayagiri is a repository for fine quality of wood.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 7</p></li>
+<li class="dr-read"><p class="dr-v">Bought from the fort at Udayagiri</p><blockquote class="dr-quote"><p>This wood... there is a fort in our Udaygiri. We buy it from that fort and make things.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11, part 3</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-forest-law" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-timber" aria-labelledby="fig-differ-timber-h">
+<h4 class="dr-q" id="fig-differ-timber-h">Free timber, or bought?</h4>
+<p class="dr-s"><span class="s" data-src="202e8548 aaf26b67">The Deccan Chronicle reports that the forest department gives the craft its timber free of cost, while artisans said in 2026 that they buy their wood from regular suppliers.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Free of cost, from the forest department</p><blockquote class="dr-quote"><p>Though the forest department provides timber free of cost, the handicraft cluster has to bear transportation and labour expenses.</p></blockquote><p class="dr-by">Rajasekhar, Deccan Chronicle, 2026, paragraph 15</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Bought, two or three 5-metre pieces for about 300</p><blockquote class="dr-quote"><p>No, we do not bring it, we buy it. Climbing that hill is a bit difficult, we do not bring wood from there.</p><p>It has a 5-meter piece of wood. There are two-three woods of 5 meters. Those one, two, three woods, he brings and gives for 300 like that.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11-part4 (line 4)</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-forest-law" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-hill" aria-labelledby="fig-differ-hill-h">
+<h4 class="dr-q" id="fig-differ-hill-h">How high is the hill?</h4>
+<p class="dr-s"><span class="s" data-src="8d186e03 c03afb59 e332fbc1">The GI application gives the hill 1,000 feet, Boswell 2,000 feet in one passage and 3,000 in another, and the Census handbook about 938 metres.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">1,000 feet</p><blockquote class="dr-quote"><p>The entire city and the surrounding hill of 1000 feet height were encircled with walls.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 7, p. 7</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About 2,000 feet</p><blockquote class="dr-quote"><p>The Udayagiri Droog is an exception, rising to about 2,000 feet.</p></blockquote><p class="dr-by">Boswell, Manual of the Nellore District, 1873, p. 2, Part I, General description, p. 2</p></li>
+<li class="dr-read"><p class="dr-v">3,000 feet</p><blockquote class="dr-quote"><p>amongst these Udayagiri droog stands conspicuous. It rises to a height of 3,000 feet;</p></blockquote><p class="dr-by">Boswell, Manual of the Nellore District, 1873, p. 46, Part I, Geology, p. 46</p></li>
+<li class="dr-read"><p class="dr-v">About 938 metres</p><blockquote class="dr-quote"><p>It lies at the foot of the Udayagiri hill which is about 938 meters above the sea level.</p></blockquote><p class="dr-by">Census of India 2011, District Census Handbook, SPSR Nellore, p. 164, Brief description of places, 12. Udayagiri, p. 164</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-place-hill" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-far" aria-labelledby="fig-differ-far-h">
+<h4 class="dr-q" id="fig-differ-far-h">How far is Nellore?</h4>
+<p class="dr-s"><span class="s" data-src="767c6912 0feaa494 e9b5ca2f">The GI application puts Udayagiri 100 km west of Nellore city, the Census handbook 96 km from Nellore, and the Deccan Chronicle nearly 100 km from the district headquarters.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">100 km</p><blockquote class="dr-quote"><p>Udayagiri is situated 100 KM towards west from the Nellore city. It is 460 KM from Hyderabad and 270 KM from Chennai.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 7, p. 7</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">96 km</p><blockquote class="dr-quote"><p>Udayagiri village the Mandal headquarters is situated at a distance of 96 km. from Nellore and 80 km. from Kavali.</p></blockquote><p class="dr-by">Census of India 2011, District Census Handbook, SPSR Nellore, p. 164, Brief description of places, 12. Udayagiri, p. 164</p></li>
+<li class="dr-read"><p class="dr-v">Nearly 100 km</p><blockquote class="dr-quote"><p>the existing handicraft cluster at Udayagiri is located nearly 100km from the district headquarters, making it difficult for customers and exporters to access the products.</p></blockquote><p class="dr-by">Rajasekhar, Deccan Chronicle, 2026, paragraph 12</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-place-far" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="place" id="fig-differ-sanctuary" aria-labelledby="fig-differ-sanctuary-h">
+<h4 class="dr-q" id="fig-differ-sanctuary-h">How big is the sanctuary in the hills?</h4>
+<p class="dr-s"><span class="s" data-src="53aa6944 d7f83ca6">The draft notification gives the Penusila Narasimha Wildlife Sanctuary 1,030.85 sq km, an ethnobotanical study 1,137.70 sq km.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">1,030.85 sq km</p><blockquote class="dr-quote"><p>WHEREAS, the Penusila Narasimha Wildlife Sanctuary spreading over an area of 1030.85 Sq. kms is located in two revenue districts (SPSR Nellore and Kadapa) in the State of Andhra Pradesh.</p></blockquote><p class="dr-by">Draft notification, S.O. 36(E), 2018, S.O. 36(E), Draft Notification, first recital</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1,137.70 sq km</p><blockquote class="dr-quote"><p>It extents an area of 113770.48 hactres (1137.70Sq.Km)</p></blockquote><p class="dr-by">Ethnobotanical study of the sanctuary, 2017, II. Study area, p. 241</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-forest-hills" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-age" aria-labelledby="fig-differ-age-h">
+<h4 class="dr-q" id="fig-differ-age-h">How old is the craft?</h4>
+<p class="dr-s"><span class="s" data-src="e7a6b856 39aad43b 6ce5469c 553a3ef0 060d9a92 1b766126 4753140a c3adb509">The GI application says cutlery has been made at Udayagiri for many centuries and that the craft is said to have begun under the Quli Qutub Shah dynasty; the district gives it around 150 years on one page and more than 200 on another; Gulf News at least five centuries; The Hans India 40 to 50 years of practice by local Muslim artisans, and artisans told it of cutlery made under the Nawabs and Jagirs in the 18th and 19th century; and Gamble’s timber manual names the carved spoons of Udayagiri.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Many centuries</p><blockquote class="dr-quote"><p>Wooden cutlery is which has been making in Udayagiri for many centuries.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 10, p. 10, Uniqueness</p></li>
+</ol>
+<details class="dr-more"><summary>7 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">From the Quli Qutub Shah dynasty</p><blockquote class="dr-quote"><p>This craft is said to have originated during the Quli Qutub Shah dynasty, and passed on to generations over time. After 120 years it came back into attention in late 1980s.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 8, p. 8</p></li>
+<li class="dr-read"><p class="dr-v">Around 150 years</p><blockquote class="dr-quote"><p>The craft is around 150 years old and has been passed on from artisan to artisan over generations.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 9, paragraph 9</p></li>
+<li class="dr-read"><p class="dr-v">More than 200 years</p><blockquote class="dr-quote"><p>The more than 200 year old craft of Udayagiri Wooden Cutlery is shining bright as a beacon in this age</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 84, paragraph 84</p></li>
+<li class="dr-read"><p class="dr-v">At least five centuries</p><blockquote class="dr-quote"><p>Udayagiri's unique craft of wooden cutlery is one such tradition that traces its roots back to at least five centuries</p></blockquote><p class="dr-by">Gulf News, 2023, paragraph 6</p></li>
+<li class="dr-read"><p class="dr-v">40 to 50 years</p><blockquote class="dr-quote"><p>The craft has been practised by local artisans of Muslim community for the last 40-50 years and there has been no recognition for the craft.</p></blockquote><p class="dr-by">The Hans India, 2023, paragraph 2</p></li>
+<li class="dr-read"><p class="dr-v">The 18th and 19th century</p><blockquote class="dr-quote"><p>During the rule of Nawabs and Jagirs in 18th and 19th century, people from Muslim community used to prepare the cutlery based on the available wood in and around the forest of Udayagiri.</p></blockquote><p class="dr-by">Prasad, The Hans India, 2017, paragraph 4</p></li>
+<li class="dr-read"><p class="dr-v">Carved spoons of Udayagiri, in print</p><blockquote class="dr-quote"><p>The wood is used, with that of C. Carandas, for turning articles such as the carved spoons of Udayagiri in Nellore; it closely resembles boxwood and is made into combs.</p></blockquote><p class="dr-by">Gamble, A Manual of Indian Timbers, 1902, p. 480, C. spinarum, uses and growth</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-ages" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-back" aria-labelledby="fig-differ-back-h">
+<h4 class="dr-q" id="fig-differ-back-h">When did the craft come back?</h4>
+<p class="dr-s"><span class="s" data-src="39aad43b 1fd6f837">The GI application says the craft came back into attention after 120 years in the late 1980s, while a NIFT Hyderabad study, citing Kumar and others, says in 1999.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The late 1980s</p><blockquote class="dr-quote"><p>This craft is said to have originated during the Quli Qutub Shah dynasty, and passed on to generations over time. After 120 years it came back into attention in late 1980s.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 8, p. 8</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1999</p><blockquote class="dr-quote"><p>According to Kumar, et al., (2011) after 120 years it came back into attention in 1999.</p></blockquote><p class="dr-by">Reddy and Raipally, NIFT Hyderabad, 2014, pp. 6-7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-ages" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-jagir" aria-labelledby="fig-differ-jagir-h">
+<h4 class="dr-q" id="fig-differ-jagir-h">When did the jagir end?</h4>
+<p class="dr-s"><span class="s" data-src="669874a6 61832e66">The Census handbook dates the sequestration of the Jagir of Udayagiri to 1838, while the GI application says Mustafa Ali Khan’s descendants held it till 1839.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">1838</p><blockquote class="dr-quote"><p>the only event of any political importance being the sequestration in 1838 of the Jagir of Udayagiri, owing to its title holder's participation in a conspiracy, engineered by the Nawab of Kurnool against the ruling power.</p></blockquote><p class="dr-by">Census of India 2011, District Census Handbook, SPSR Nellore, p. 13, Brief History of the District, p. 13</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1839</p><blockquote class="dr-quote"><p>Later it came under the rule of Nawabs of Arcot, who granted the title of Jagir to Mustafa Ali Khan. His descendants controlled it till 1839, until they were deported by Nawabs again to Chengalpet for their treason.</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 7, p. 7</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-ages" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-garden" aria-labelledby="fig-differ-garden-h">
+<h4 class="dr-q" id="fig-differ-garden-h">When was the garden on the hill laid out?</h4>
+<p class="dr-s"><span class="s" data-src="d72adc4e 4f846b1b">Boswell’s translation of a Persian inscription dates the garden on Udayagiri Droog to Hijri 1070, AD 1660, and Butterworth’s to 1661-62.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">AD 1660</p><blockquote class="dr-quote"><p>garden was planted by the favor of the Almighty in the year 1070 of the Hijira (A.D, 1660).</p></blockquote><p class="dr-by">Boswell, Manual of the Nellore District, 1873, p. 425, p. 425</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">AD 1661-62</p><blockquote class="dr-quote"><p>6. A thousand and sixty and ten and two from the prophet's hijrat (1661-62 A.D.).</p></blockquote><p class="dr-by">Butterworth and Venugopaul Chetty, Inscriptions, 1905, p. 1371, p. 1371, Udayagiri (26), translation, line 6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-stones" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-mosque" aria-labelledby="fig-differ-mosque-h">
+<h4 class="dr-q" id="fig-differ-mosque-h">When was the mosque on the temple’s site built?</h4>
+<p class="dr-s"><span class="s" data-src="ad2c131b 61915a03">Boswell’s translation dates the mosque raised where a Hindu temple was pulled down to AD 1661, Butterworth’s, from the little mosque, to 1660-61.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">AD 1661</p><blockquote class="dr-quote"><p>In the year 1871 of the Hijira (A.D. 1661), a Hindu temple was pulled down, and on its ruins this mosque was set up.</p></blockquote><p class="dr-by">Boswell, Manual of the Nellore District, 1873, p. 425, p. 425</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">AD 1660-61</p><blockquote class="dr-quote"><p>UDAYAGIRI (36). (A.D. 1660-61.) [Udayagiri Hill. Persian. From the little mosque.]</p></blockquote><p class="dr-by">Butterworth and Venugopaul Chetty, Inscriptions, 1905, p. 1381, p. 1381, Udayagiri (36)</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-stones" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-class" aria-labelledby="fig-differ-class-h">
+<h4 class="dr-q" id="fig-differ-class-h">Class 08 or class 20?</h4>
+<p class="dr-s"><span class="s" data-src="c066871a 303b6e97 afd12fa1">Journal 93 advertised application 522 as accepted in Class 08, while the amended application of 25 November 2016 was made in Class 20, and the registry’s record lists the goods in class 20.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Class 08</p><blockquote class="dr-quote"><p>Register of Udayagiri Wooden Cutlery under Application No: 522 in respect of Cutlery (Handcrafted) falling in Class 08 is hereby advertised as accepted</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 6, p. 6</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Class 20</p><blockquote class="dr-quote"><p>Along with the Statement of Case in Class 20 (Schedule 4) Hand crafted --Wooden Cutlery, in the name(s) of Andhra Pradesh Handicrafts Development Corporation Limited, (Lepakshi), A State Government Undertaking</p></blockquote><p class="dr-by">Reply to the Examination Report, Annexure E, 2016, Annexure E, amended application, p. 7</p></li>
+<li class="dr-read"><p class="dr-v">Class 20, a handicraft</p><blockquote class="dr-quote"><p>| Class | 20 | | Goods | Handicraft |</p></blockquote><p class="dr-by">GI Registry, application 522, details, paragraphs 8-9</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mkt-file" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-cert" aria-labelledby="fig-differ-cert-h">
+<h4 class="dr-q" id="fig-differ-cert-h">Certified on 27 or 29 April 2017?</h4>
+<p class="dr-s"><span class="s" data-src="adc1d442 64ee8d1c">The registry records the certificate as number 288, dated 27-04-2017, while its document list dates the certificate of registration 29-04-2017.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">27 April 2017</p><blockquote class="dr-quote"><p>| Certificate Date | 27-04-2017 |</p></blockquote><p class="dr-by">GI Registry, application 522, details, paragraph 15</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">29 April 2017</p><blockquote class="dr-quote"><p>| 3 | 522 - Certificate of Registration - 29-04-2017 | 29-04-2017 |</p></blockquote><p class="dr-by">GI Registry, application 522, document list, Document Details, row 3</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mkt-file" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="history" id="fig-differ-applicant" aria-labelledby="fig-differ-applicant-h">
+<h4 class="dr-q" id="fig-differ-applicant-h">Who applied for the GI?</h4>
+<p class="dr-s"><span class="s" data-src="5163687d f641c522">The GI application names the Andhra Pradesh Handicrafts Development Corporation as its applicant, facilitated by the Andhra Pradesh Technology Development and Promotion Centre, while the district says the two applied jointly.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">The corporation, facilitated by APTDC</p><blockquote class="dr-quote"><p>Application is made by Andhra Pradesh Handicrafts Development Corporation Limited, A State Government Undertaking</p><p>Facilitated by: Andhra Pradesh Technology Development &amp; Promotion Centre, (APTDC)</p></blockquote><p class="dr-by">GI Journal 93, Udayagiri Wooden Cutlery, 2016, p. 6, p. 6</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">The two jointly</p><blockquote class="dr-quote"><p>The AP Technology Development and Promotion Centre and AP Handicrafts Development Corporation jointly applied for the GI tag on behalf of the craftsmen in March 2015.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 81</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mkt-ring" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-award" aria-labelledby="fig-differ-award-h">
+<h4 class="dr-q" id="fig-differ-award-h">The YSR award: 2021 or 2022?</h4>
+<p class="dr-s"><span class="s" data-src="69abfc45 cc1e8884">The Hans India reported that Shaik Ghousia Begum received the Dr YSR Achievement Award 2021, and also that the screening committee named Sk Gousia Begum among the Dr YSR Achievement-2022 awardees.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2021</p><blockquote class="dr-quote"><p>its master craftswoman Shaik Ghousia Begum of Udayagiri bagged the Dr YSR Achievement Award 2021 for her exceptional skills in producing wooden cutlery.</p></blockquote><p class="dr-by">The Hans India, 2023, paragraph 4</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">2022</p><blockquote class="dr-quote"><p>The high-power screening committee on Dr YSR Life Time Achievement and Dr YSR Achievement-2022 awards announced the list of awardees at the Secretariat on Friday.</p><p>YSR Achievement awardees include Sk Gousia Begum for Udayagiri wodden cutlery.</p></blockquote><p class="dr-by">The Hans India, 2022, paragraph 1; paragraph 2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-line" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-trained" aria-labelledby="fig-differ-trained-h">
+<h4 class="dr-q" id="fig-differ-trained-h">How many has she trained?</h4>
+<p class="dr-s"><span class="s" data-src="8fdea15a 9874a809 4f7a76a1">The district says Chousia Begum trained more than 90 women, the Deccan Chronicle that Shaik Ghousia Begum has trained more than 120 artisans, mostly women, and Gulf News quotes her as saying they have trained more than 400 women.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">More than 90 women</p><blockquote class="dr-quote"><p>State award winner Chousia Begum is one of the few artisans, who seeing the endangered future of her ancestral craft, took the initiative to revive it by training 90+ women in the artform.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 31</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">More than 120 artisans</p><blockquote class="dr-quote"><p>Having trained more than 120 artisans, mostly women</p></blockquote><p class="dr-by">Rajasekhar, Deccan Chronicle, 2026, paragraph 8</p></li>
+<li class="dr-read"><p class="dr-v">More than 400 women</p><blockquote class="dr-quote"><p>So far we have trained more than 400 women from the town.</p></blockquote><p class="dr-by">Gulf News, 2023, paragraph 15</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-line" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-spell" aria-labelledby="fig-differ-spell-h">
+<h4 class="dr-q" id="fig-differ-spell-h">Chousia, Ghousia or Gousia?</h4>
+<p class="dr-s"><span class="s" data-src="8fdea15a 795cd25e cc1e8884">The district spells the master craftswoman’s name Chousia Begum, Gulf News Ghousia Begum, and The Hans India Gousia Begum.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Chousia</p><blockquote class="dr-quote"><p>State award winner Chousia Begum is one of the few artisans, who seeing the endangered future of her ancestral craft, took the initiative to revive it by training 90+ women in the artform.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 31</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Ghousia</p><blockquote class="dr-quote"><p>Going against the established norm, Shaikh Abdul Basheer, handed the hammer and chisel to his daughter Ghousia Begum and this turned out to be a masterstroke.</p></blockquote><p class="dr-by">Gulf News, 2023, paragraph 12</p></li>
+<li class="dr-read"><p class="dr-v">Gousia</p><blockquote class="dr-quote"><p>YSR Achievement awardees include Sk Gousia Begum for Udayagiri wodden cutlery.</p></blockquote><p class="dr-by">The Hans India, 2022, paragraph 2</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-line" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-carve" aria-labelledby="fig-differ-carve-h">
+<h4 class="dr-q" id="fig-differ-carve-h">How many carve?</h4>
+<p class="dr-s"><span class="s" data-src="38d032f1 ba5e843c bbe02f61 1d29eb93 69e7062d">Incredible India counts over a hundred families, The Hans India 200-odd families and about 400 artisans, Outlook Traveller about 400 families, and an artisan in 2026 said the work is done by 380 women and 20 men.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Over a hundred families</p><blockquote class="dr-quote"><p>Today, over a hundred families are engaged in the production of Udayagiri's gorgeous wooden cutlery. Women have dominated the sector for many years now</p></blockquote><p class="dr-by">Incredible India, 2015, paragraph 3</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">200-odd families</p><blockquote class="dr-quote"><p>There are 200-odd families that depend on this craft but have not been able to gain profits due to lacking technical and marketing skills and mainly due to lack of support in widening the marketing network.</p></blockquote><p class="dr-by">The Hans India, 2023, paragraph 5</p></li>
+<li class="dr-read"><p class="dr-v">About 400 artisans</p><blockquote class="dr-quote"><p>says there are about 400 artisans involved in making the cutlery in Udayagiri</p></blockquote><p class="dr-by">The Hans India, 2023, paragraph 6</p></li>
+<li class="dr-read"><p class="dr-v">About 400 families</p><blockquote class="dr-quote"><p>About 400 families in Udayagiri practice this craft.</p></blockquote><p class="dr-by">Jain, Outlook Traveller, 2024, paragraph 9</p></li>
+<li class="dr-read"><p class="dr-v">380 women and 20 men</p><blockquote class="dr-quote"><p>So how many women are there to help you in all this? We have 380 ladies. 380 ladies, and how many gents are there? There are 20 people.</p></blockquote><p class="dr-by">The Centre, interview transcript, Toolkit Workshop, 2026, Recording_11-part9 (line 9)</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-ppl-counts" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-teacher" aria-labelledby="fig-differ-teacher-h">
+<h4 class="dr-q" id="fig-differ-teacher-h">From whom did Basheer learn?</h4>
+<p class="dr-s"><span class="s" data-src="795cd25e 768d5907">Gulf News quotes Shaikh Abdul Basheer as the town’s only practitioner after his teacher Qazi Miyan died, while a profile says he learnt the art from Dadasahib, a carpenter, more than a hundred years ago.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Qazi Miyan</p><blockquote class="dr-quote"><p>After my teacher Qazi Miyan died I was the only person practising this craft in the town</p></blockquote><p class="dr-by">Gulf News, 2023, paragraph 13</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Dadasahib, a carpenter</p><blockquote class="dr-quote"><p>More than a hundred years ago Sheikh Abdul Bashir was impressed by the softwood cutlery art of Dadasahib, a carpenter. Sheikh Abdul learnt the art and sold his products locally.</p></blockquote><p class="dr-by">Profile of Shaik Gousia Begum, 2022, paragraph 6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-line" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="people" id="fig-differ-patterns" aria-labelledby="fig-differ-patterns-h">
+<h4 class="dr-q" id="fig-differ-patterns-h">What are the patterns called?</h4>
+<p class="dr-s"><span class="s" data-src="0dbbc60a 74033904 f0e59d3d b4b88b83">The district names the patterns amini, khajuri, kangura and Dargah ki jaali, an artisan named designs called kuppa, gilaja, khatre, spana and cone, Lepakshi’s catalogue named pieces Kajoor and Second Amini, and the Centre’s report says the sources establish the names but not what each looks like.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Amini, khajuri, kangura, Dargah ki jaali</p><blockquote class="dr-quote"><p>Some carving patterns are amini, khajuri, kangura and, perhaps the most beautiful, Dargah ki jaali.</p></blockquote><p class="dr-by">District of SPSR Nellore, Wooden Cutlery, Udayagiri, 2018, paragraph 26</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Kuppa, gilaja, khatre, spana, cone</p><blockquote class="dr-quote"><p>So we make these different designs on a piece of wood. We make 'kuppa', 'gilaja', 'khatre', 'spana', 'cone', we do different things like that, and there are many designs in it.</p></blockquote><p class="dr-by">The Centre, interview transcript, 2026, Part 1</p></li>
+<li class="dr-read"><p class="dr-v">Kajoor, Second Amini</p><blockquote class="dr-quote"><p>The Kajoor Spoon is a shining example of Udayagiri Cutlery.</p><p>Second Amini is a cherished example of the fine wooden cutlery made here.</p></blockquote><p class="dr-by">Lepakshi Handicrafts, catalogue, Quick Overview</p></li>
+<li class="dr-read"><p class="dr-v">Names, but not their look</p><blockquote class="dr-quote"><p>The available sources establish the names but do not adequately explain the exact visual structure of each pattern, whether the names refer to individual motifs, borders or larger compositions</p></blockquote><p class="dr-by">The Centre, Science Behind the Craft: Udayagiri Wooden Cutlery, 2026, section 2.5</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-patterns" data-fig-ref></a></p></details>
+</article>
+</div>
+<ul class="dr-legend"><li><i></i>Between two readings: the sources differ</li></ul>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+</section>

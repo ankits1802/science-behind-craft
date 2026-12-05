@@ -1,0 +1,348 @@
+<section class="kv-ch" id="woods" data-label="Five woods, many names" data-rail="Woods" aria-labelledby="woods-h">
+<style>
+#woods svg[data-fit] .lab.it { font-family: var(--font-reading); font-style: italic; fill: var(--ink-1); }
+#woods svg[data-fit] .lab.nm { font-size: calc(var(--text-label) * var(--k, 1)); }
+#woods svg[data-fit] .lab.sub { fill: var(--ink-2); }
+#woods .panel-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-block-end: var(--space-3); }
+#woods .fig-note { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); margin-block-end: var(--space-4); max-width: 62ch; }
+#woods .rows { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+#woods .rows > div { min-width: 0; padding-block: var(--space-3); border-block-start: 1px solid var(--rule); }
+#woods .rows h4 { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); margin-block-end: 4px; }
+#woods .rows h4 i { font-family: var(--font-reading); font-weight: 400; font-size: var(--text-body-sm); }
+#woods .rows p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#woods .rows p + p, #woods .rows p + details, #woods .rows p + ul { margin-block-start: var(--space-2); }
+#woods .split { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#woods .split > * { min-width: 0; }
+#woods .fig-key { margin-block-end: var(--space-4); }
+#woods .fig-key[hidden] { display: none; }
+#woods .fig-legend { margin-block-start: var(--space-4); }
+#woods .plate .cap { font-size: var(--text-label); line-height: 1.4; }
+#woods .plate .ph img { width: 100%; height: 100%; object-fit: cover; }
+#woods .wd-open .ph { aspect-ratio: 3 / 2; }
+@media (min-width: 1024px) {
+  #woods .split { grid-template-columns: minmax(0, 440px) minmax(0, 1fr); align-items: start; }
+}
+#fig-wd-names .split svg { display: block; width: 100%; max-width: 440px; height: auto; margin-inline: auto; }
+#fig-wd-names .fig-legend .ln { stroke-width: 1.4; }
+#fig-wd-names .ln { fill: none; stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-wd-names .ln.lst { stroke: var(--ink-2); stroke-width: 1.2; stroke-dasharray: 4 3; }
+#fig-wd-names .ln.trap { stroke: var(--ink-3); stroke-width: 1.2; stroke-dasharray: 2 3; }
+#fig-wd-names .ln.nel { stroke: var(--terracotta); stroke-width: 2.4; }
+#fig-wd-names .xm { fill: none; stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-wd-names .dot { fill: var(--ink-1); }
+#fig-wd-names .br { fill: none; stroke: var(--ink-2); stroke-width: 1.2; }
+#fig-wd-names .plates-h { margin-block-start: var(--space-6); }
+#fig-wd-names .rows.vel { margin-block-start: var(--space-6); }
+#fig-wd-names .plates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+#fig-wd-names .plates .kew { grid-column: 1 / -1; }
+@media (min-width: 640px) { #fig-wd-names .plates { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-wd-names .plates .kew { grid-column: auto; } }
+#fig-wd-names .plates .ph { aspect-ratio: 4 / 3; }
+#fig-wd-names[data-pick] svg [data-n]:not(.on) { opacity: 0.18; }
+#fig-wd-names[data-pick] .rows > [data-n]:not(.on) { opacity: 0.5; }
+@media (prefers-reduced-motion: no-preference) { :root:not([data-reduced-motion="true"]) #fig-wd-names svg [data-n], :root:not([data-reduced-motion="true"]) #fig-wd-names .rows > [data-n] { transition: opacity var(--dur-state) var(--ease-out); } }
+#fig-wd-scent .specimens { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-block-end: var(--space-6); }
+#fig-wd-scent .specimens > * { min-width: 0; }
+#fig-wd-scent .specimens .ph { aspect-ratio: 1 / 1; }
+#fig-wd-scent .gamble { list-style: none; margin: 0; margin-block-start: var(--space-2); padding: 0; }
+#fig-wd-scent .gamble li { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); padding-block: var(--space-2); border-block-start: 1px dashed var(--rule); }
+#fig-wd-scent .gamble li:first-child { border-block-start: 0; padding-block-start: 0; }
+#fig-wd-scent .gamble b { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); display: block; }
+#fig-wd-scent .specimens .credit { font-size: var(--text-caption); }
+#fig-wd-scent .wti { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); margin-block-end: var(--space-6); }
+#fig-wd-scent .wti > * { min-width: 0; }
+#fig-wd-scent .wti .ph { aspect-ratio: 1 / 1; }
+#fig-wd-scent .wti .credit { font-size: var(--text-caption); }
+#fig-wd-scent .wti-card h4 { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-1); margin-block-end: var(--space-2); }
+#fig-wd-scent .wti-card h4 i { font-family: var(--font-reading); font-weight: 400; font-size: var(--text-body-sm); }
+#fig-wd-scent .wti-card p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-wd-scent .wti-card p + p { margin-block-start: var(--space-2); }
+#fig-wd-scent .gamble details { margin-block-start: var(--space-2); }
+#fig-wd-scent .wti-more { min-width: 0; }
+#fig-wd-scent .wti-more .sp-none { margin: 0 0 var(--space-3); }
+@media (min-width: 640px) { #fig-wd-scent .wti { grid-template-columns: repeat(2, minmax(0, 1fr)); } #fig-wd-scent .wti-card, #fig-wd-scent .wti-more { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { #fig-wd-scent .wti { grid-template-columns: repeat(3, minmax(0, 1fr)); } #fig-wd-scent .wti-card { grid-column: 3; grid-row: 1 / span 2; } #fig-wd-scent .wti-more { grid-column: 1 / span 2; grid-row: 2; align-self: start; } }
+#fig-wd-scent .sp-none { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); margin-block: calc(-1 * var(--space-3)) var(--space-6); max-width: 62ch; }
+@media (min-width: 640px) { #fig-wd-scent .specimens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  #fig-wd-scent .rows { display: block; columns: 2; column-gap: var(--space-8); }
+  #fig-wd-scent .rows > div { break-inside: avoid; }
+  #fig-wd-scent .rows > .cand { break-inside: auto; }
+  #fig-wd-scent .cand h4, #fig-wd-scent .gamble b { break-after: avoid; }
+  #fig-wd-scent .gamble details { break-inside: avoid; }
+  #fig-wd-scent .wti-more .rows { display: grid; columns: auto; }
+}
+#fig-wd-carvers .sc { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+#fig-wd-carvers .sc > * { min-width: 0; }
+#fig-wd-carvers .sc-h { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-2); margin-block-end: var(--space-3); }
+#fig-wd-carvers .sc-five { border: 1.5px solid var(--ink-2); border-radius: var(--radius-plate); padding: var(--space-4); background: var(--ground); }
+#fig-wd-carvers .sc-axis { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--ink-2); margin-block-end: var(--space-3); }
+#fig-wd-carvers .sc-axis svg { display: block; width: 100%; height: 12px; }
+#fig-wd-carvers .sc-axis path { fill: none; stroke: var(--ink-1); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+#fig-wd-carvers .sc-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); align-items: start; }
+#fig-wd-carvers .sc-cols > div { min-width: 0; display: grid; gap: var(--space-3); }
+#fig-wd-carvers .sc-wood { background: var(--raised); border: 1px solid var(--rule-strong); border-radius: var(--radius-plate); padding: var(--space-3); min-width: 0; }
+#fig-wd-carvers .sc-wood .w { font: italic 400 var(--text-body-sm)/1.3 var(--font-reading); color: var(--ink-1); margin-block-end: var(--space-1); }
+#fig-wd-carvers .sc-wood .t { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
+#fig-wd-carvers .sc-wood .t + .t { margin-block-start: var(--space-2); }
+#fig-wd-carvers .sc-wood .t.dif { padding-inline-start: 12px; border-inline-start: 6px solid transparent; border-image: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.5px, transparent 1.5px 4px) 6; color: var(--ink-2); }
+#fig-wd-carvers .sc-un { border: 1.5px dashed var(--ink-3); border-radius: var(--radius-plate); padding: var(--space-3); }
+#fig-wd-carvers .sc-un .w { font: italic 400 var(--text-body-sm)/1.3 var(--font-reading); color: var(--ink-1); }
+#fig-wd-carvers .sc-un .t { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-wd-carvers .sc-out { display: grid; gap: var(--space-3); align-content: start; border-block-start: 1px solid var(--rule-strong); padding-block-start: var(--space-4); }
+#fig-wd-carvers .sc-out .sc-h { margin-block-end: 0; }
+#fig-wd-carvers .lg-dif { position: absolute; inset-inline-start: 0; inset-block-start: 0.35em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--chart-differ); }
+@media (min-width: 640px) {
+  #fig-wd-carvers .sc { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
+  #fig-wd-carvers .sc-out { border-block-start: 0; border-inline-start: 1px solid var(--rule-strong); padding-block-start: 0; padding-inline-start: var(--space-4); }
+}
+@media (min-width: 1024px) {
+  #fig-wd-carvers .split { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+}
+</style>
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="woods-h">Five woods, many names: which trees are they?</h2>
+<p class="t-lede"><span class="s" data-src="0c0b43b5">Other woods, artisans said, crack, stay fibrous and are soon eaten by insects, so the carvers refuse them, while their own wood comes out white and clean when peeled.</span></p>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread">
+<div class="wide wd-open">
+<figure class="plate" id="pic-wd-open">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-in-flower-nellore-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-in-flower-nellore-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-in-flower-nellore-960.jpg 960w" sizes="(min-width: 1200px) 960px, 100vw" width="960" height="680" alt="A branch of Wrightia tinctoria: broad, glossy green leaves and clusters of white star-shaped flowers with fringed centres, against a forest floor of red earth." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria in flower at Narasimha Konda, near Nellore. Its photographer records its Telugu names as tella pala and reppala.</p><p class="credit" data-credit="wrightia-tinctoria-in-flower-nellore"></p></figcaption>
+</figure>
+</div>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-wd-names" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-wd-names.js" data-facts="ce3b3769 71354c7b 350dcab7 74ccaef0 15a18d6d 1e5eb2ea e4fbda78 6f8a135f d52b8760 8b4d9b4e 3e91a79c 0b9352bf 0a8b4feb 63cf8a3d e430c4a3 7a71b460 ca9618f6 8f93d95d 390e5f65 9950197e 2b6c9579 cb139ac9 b43601ba 79831958 bdddf4d9 33db4a1e 7c90253e f3f5298d" aria-labelledby="fig-wd-names-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-wd-names-t">One name, many trees</h3>
+<p class="chart-dek"><span class="s" data-src="ce3b3769">The GI application lists the carvers’ woods without botanical names, while Gamble names the wood of Carissa as the wood of Udayagiri’s carved spoons.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show one name and its trees" hidden>
+<button type="button" aria-pressed="false" data-n="dev">devadari</button>
+<button type="button" aria-pressed="false" data-n="bik">bikki</button>
+<button type="button" aria-pressed="false" data-n="pal">palabarki</button>
+<button type="button" aria-pressed="false" data-n="neem">neem</button>
+<button type="button" aria-pressed="false" data-n="open">nardi, kaldi, korandi, nadi</button>
+</div>
+<p class="fig-note">Left, the carvers’ names; right, each tree a source links to a name, with the names its sources give it. A line’s style says what the link rests on: a terracotta line is a name recorded in Nellore district itself. No line rests on the carvers’ own wood examined by a botanist.</p>
+<div class="split">
+<div>
+<svg viewBox="0 0 320 996" data-fit role="img" aria-labelledby="fig-wd-names-st fig-wd-names-sd"><title id="fig-wd-names-st">The carvers’ wood names joined to the trees their sources name</title><desc id="fig-wd-names-sd">Devadari is joined by a terracotta line to Erythroxylum monogynum, whose Telugu name Lushington’s list records as Dēvadāru in Nellore district, whose local name a survey gives as devadari and whose Telugu and Tamil names include devadaru; by a crossed dotted line to Dysoxylum glandulosum, whose Kannada name in Gamble is bili devdari, another tree; and by a crossed dotted line to three more trees, Polyalthia longifolia, Pinus longifolia and Cedrus libani, the deodar, which the list names Dēvadāru or Dēvadāruvu. Bikki is joined by terracotta lines to three Gardenias, each recorded as Bikki in Nellore district: G. latifolia, also Koṇḍabikki in Nellore, and bikki and pedda bikki in Gamble; G. gummifera, bikki locally and manchi bikki in Gamble; G. lucida, also called G. resinifera, yerra bikki in Gamble and locally erribikki; and by a dashed line to G. turgida, yerra bikki in Gamble. Palabarki is joined by a terracotta line to Wrightia tinctoria, recorded as Pālabaraṉki in Nellore district, pala-parki and repala in Gamble and locally reppala; and by dashed lines to Wrightia tomentosa, tella pal and the Koya pala-perbi, and Holarrhena, pala. Neem is joined by a solid line to Azadirachta indica, the neem tree, vempa in Telugu and vepa locally. Nardi is joined by a terracotta line to Eugenia jambolana, recorded as Naradi in Nellore district, and by a dashed line to Elaeodendron glaucum, Naraddi. Kaldi or kalvi is joined by dashed lines to Carissa spinarum, Kaḷivi in Cuddapah district and wakoilu, and to Carissa carandas, Kaḷivi, Vākalvi and Kalivi, vaka locally. Korandi is joined by dashed lines to Carissa carandas, korinda in Hindi, and to Pterolobium indicum, recorded as Korinda in Cuddapah district. Carissa carandas is the name Kew’s object 49583, from Udayagiri, is catalogued under, and the two Carissas are the woods Gamble names for Udayagiri’s spoons. Billa Nardi and nadi have no line. The GI gives none of the carvers’ names a botanical name.</desc><g data-n="dev"><path class="ln nel" d="M92 76C122 76 120 18 150 18"/></g><g data-n="dev"><path class="ln trap" d="M92 76C122 76 120 90 150 90"/><path class="xm" d="M117 79L125 87M125 79L117 87"/></g><g data-n="dev"><path class="ln trap" d="M92 76C122 76 120 134 150 134"/><path class="xm" d="M117 101L125 109M125 101L117 109"/></g><g data-n="bik"><path class="ln nel" d="M92 321C122 321 120 206 150 206"/></g><g data-n="bik"><path class="ln nel" d="M92 321C122 321 120 278 150 278"/></g><g data-n="bik"><path class="ln nel" d="M92 321C122 321 120 350 150 350"/></g><g data-n="bik"><path class="ln lst" d="M92 321C122 321 120 436 150 436"/></g><g data-n="pal"><path class="ln nel" d="M92 545C122 545 120 480 150 480"/></g><g data-n="pal"><path class="ln lst" d="M92 545C122 545 120 552 150 552"/></g><g data-n="pal"><path class="ln lst" d="M92 545C122 545 120 610 150 610"/></g><g data-n="neem"><path class="ln src" d="M92 654C122 654 120 654 150 654"/></g><g data-n="open"><path class="ln nel" d="M92 734C122 734 120 712 150 712"/></g><g data-n="open"><path class="ln lst" d="M92 734C122 734 120 756 150 756"/></g><g data-n="open"><path class="ln lst" d="M92 822C122 822 120 844 150 844"/></g><g data-n="open"><path class="ln lst" d="M92 822C122 822 120 800 150 800"/></g><g data-n="open"><path class="ln lst" d="M92 901C122 901 120 844 150 844"/></g><g data-n="open"><path class="ln lst" d="M92 901C122 901 120 958 150 958"/></g><g data-n="dev"><circle class="dot" cx="150" cy="18" r="3"/><text class="lab it tx" x="158" y="22">Erythroxylum monogynum</text><text class="lab sub" x="158" y="36">Dēvadāru, Nellore</text><text class="lab sub" x="158" y="50">devadari, local name</text><text class="lab sub" x="158" y="64">devadaru, Telugu, Tamil</text></g><g data-n="dev"><circle class="dot" cx="150" cy="90" r="3"/><text class="lab it tx" x="158" y="94">Dysoxylum glandulosum</text><text class="lab sub" x="158" y="108">bili devdari, Kannada</text></g><g data-n="dev"><circle class="dot" cx="150" cy="134" r="3"/><text class="lab it tx" x="158" y="138">Polyalthia longifolia</text><text class="lab it tx" x="158" y="152">Pinus longifolia</text><text class="lab it tx" x="158" y="166">Cedrus libani, deodar</text><text class="lab sub" x="158" y="180">Dēvadāru, Dēvadāruvu</text></g><g data-n="bik"><circle class="dot" cx="150" cy="206" r="3"/><text class="lab it tx" x="158" y="210">Gardenia latifolia</text><text class="lab sub" x="158" y="224">Bikki, Nellore</text><text class="lab sub" x="158" y="238">Koṇḍabikki, Nellore</text><text class="lab sub" x="158" y="252">bikki, pedda bikki</text></g><g data-n="bik"><circle class="dot" cx="150" cy="278" r="3"/><text class="lab it tx" x="158" y="282">Gardenia gummifera</text><text class="lab sub" x="158" y="296">Bikki, Nellore</text><text class="lab sub" x="158" y="310">bikki, local name</text><text class="lab sub" x="158" y="324">manchi bikki</text></g><g data-n="bik"><circle class="dot" cx="150" cy="350" r="3"/><text class="lab it tx" x="158" y="354">Gardenia lucida</text><text class="lab it tx" x="158" y="368">(G. resinifera)</text><text class="lab sub" x="158" y="382">Bikki, Nellore</text><text class="lab sub" x="158" y="396">yerra bikki</text><text class="lab sub" x="158" y="410">erribikki, local name</text></g><g data-n="bik"><circle class="dot" cx="150" cy="436" r="3"/><text class="lab it tx" x="158" y="440">Gardenia turgida</text><text class="lab sub" x="158" y="454">yerra bikki</text></g><g data-n="pal"><circle class="dot" cx="150" cy="480" r="3"/><text class="lab it tx" x="158" y="484">Wrightia tinctoria</text><text class="lab sub" x="158" y="498">Pālabaraṉki, Nellore</text><text class="lab sub" x="158" y="512">pala-parki, repala</text><text class="lab sub" x="158" y="526">reppala, local name</text></g><g data-n="pal"><circle class="dot" cx="150" cy="552" r="3"/><text class="lab it tx" x="158" y="556">Wrightia tomentosa</text><text class="lab sub" x="158" y="570">tella pal</text><text class="lab sub" x="158" y="584">pala-perbi, Koya</text></g><g data-n="pal"><circle class="dot" cx="150" cy="610" r="3"/><text class="lab it tx" x="158" y="614">Holarrhena</text><text class="lab sub" x="158" y="628">pala, Telugu and local</text></g><g data-n="neem"><circle class="dot" cx="150" cy="654" r="3"/><text class="lab it tx" x="158" y="658">Azadirachta indica</text><text class="lab sub" x="158" y="672">the neem tree; vempa</text><text class="lab sub" x="158" y="686">vepa, local name</text></g><g data-n="open"><circle class="dot" cx="150" cy="712" r="3"/><text class="lab it tx" x="158" y="716">Eugenia jambolana</text><text class="lab sub" x="158" y="730">Naradi, Nellore</text></g><g data-n="open"><circle class="dot" cx="150" cy="756" r="3"/><text class="lab it tx" x="158" y="760">Elaeodendron glaucum</text><text class="lab sub" x="158" y="774">Naraddi</text></g><g data-n="open"><circle class="dot" cx="150" cy="800" r="3"/><text class="lab it tx" x="158" y="804">Carissa spinarum</text><text class="lab sub" x="158" y="818">Kaḷivi, Cuddapah; wakoilu</text></g><g data-n="open"><circle class="dot" cx="150" cy="844" r="3"/><text class="lab it tx" x="158" y="848">Carissa carandas</text><text class="lab sub" x="158" y="862">Kaḷivi, Vākalvi, Kalivi</text><text class="lab sub" x="158" y="876">korinda, Hindi</text><text class="lab sub" x="158" y="890">vaka, local name</text><text class="lab sub" x="158" y="904">Kew 49583, from Udayagiri</text><text class="lab sub" x="158" y="918">both: Gamble’s wood</text><text class="lab sub" x="158" y="932">for Udayagiri’s spoons</text></g><g data-n="open"><circle class="dot" cx="150" cy="958" r="3"/><text class="lab it tx" x="158" y="962">Pterolobium indicum</text><text class="lab sub" x="158" y="976">Korinda, Cuddapah</text></g><g data-n="dev"><text class="lab it nm" x="84" y="80" text-anchor="end">devadari</text><circle class="dot" cx="92" cy="76" r="3"/></g><g data-n="bik"><text class="lab it nm" x="84" y="325" text-anchor="end">bikki</text><circle class="dot" cx="92" cy="321" r="3"/></g><g data-n="pal"><text class="lab it nm" x="84" y="549" text-anchor="end">palabarki</text><circle class="dot" cx="92" cy="545" r="3"/></g><g data-n="neem"><text class="lab it nm" x="84" y="658" text-anchor="end">neem</text><circle class="dot" cx="92" cy="654" r="3"/></g><g data-n="open"><text class="lab it nm" x="84" y="738" text-anchor="end">nardi</text><circle class="dot" cx="92" cy="734" r="3"/></g><g data-n="open"><text class="lab it nm" x="84" y="782" text-anchor="end">Billa Nardi</text></g><g data-n="open"><text class="lab it nm" x="84" y="826" text-anchor="end">kaldi, kalvi</text><circle class="dot" cx="92" cy="822" r="3"/></g><g data-n="open"><text class="lab it nm" x="84" y="905" text-anchor="end">korandi</text><circle class="dot" cx="92" cy="901" r="3"/></g><g data-n="open"><text class="lab it nm" x="84" y="949" text-anchor="end">nadi</text></g><g data-n="open"><text class="lab sub" x="84" y="967" text-anchor="end">no botanical</text><text class="lab sub" x="84" y="981" text-anchor="end">name given</text></g></svg>
+<ul class="fig-legend">
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="ln nel" d="M1 6H21"/></svg>the name, or a like one, recorded for the tree in Nellore district, in Lushington’s list</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="ln" d="M1 6H21"/></svg>a source gives the name for the tree</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="ln lst" d="M1 6H21"/></svg>a like name in Gamble’s or Lushington’s lists for the tree, with no district or another</li>
+<li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="ln trap" d="M1 6H21"/><path class="xm" d="M8 2L14 10M14 2L8 10"/></svg>a like name, for another tree</li>
+</ul>
+</div>
+<div class="rows">
+<div data-n="dev"><h4><i>devadari</i>, <i>devdari</i></h4><p><span class="s" data-src="1e5eb2ea">Devadari is the local name of the tree Erythroxylum monogynum, the bastard sandal, which is distinct from the deodar.</span> <span class="s" data-src="e4fbda78">The Forest Research Institute’s Indian Woods lists adivi gerenta, devadaru, gadara, gadiri, gathara and pagadapu-katta as its Telugu names.</span> <span class="s" data-src="6f8a135f">Gamble gives devadaru as its Tamil and devadarum as its Kannada name, and adivi gerenta, gadara, gathara and gadiri as its Telugu names.</span> <span class="s" data-src="d52b8760">His bili devdari is a Kannada name of another tree, Dysoxylum glandulosum, a very large tree of the evergreen forests of North Kanara.</span></p><p><span class="s" data-src="2b6c9579">Lushington’s Vernacular List records Dēvadāru, in Nellore district among others, and Dēvadāri, in Kurnool and Cuddapah districts, as Telugu names of Erythroxylon monogynum.</span> <span class="s" data-src="cb139ac9">The same list also gives Dēvadāru as a Telugu name of Polyalthia longifolia and of Pinus longifolia, and Dēvadāruvu as one of Cedrus Libani, the deodar.</span></p></div>
+<div data-n="bik"><h4><i>bikki</i>, <i>bikki chakka</i></h4><p><span class="s" data-src="8b4d9b4e 3e91a79c 0b9352bf 0a8b4feb">Gamble lists bikki and pedda bikki among the Telugu names of Gardenia latifolia, manchi bikki among those of G. gummifera, and yerra bikki among those of G. lucida, which he also calls G. resinifera, and of G. turgida.</span></p><p><span class="s" data-src="b43601ba">Lushington’s list records Bikki, in Nellore district among others, as a Telugu name of Gardenia lucida, Gardenia gummifera and Gardenia latifolia, and Koṇḍabikki, also in Nellore, of Gardenia latifolia.</span></p></div>
+<div data-n="pal"><h4><i>palabarki</i>, <i>palabarkhi</i></h4><p><span class="s" data-src="63cf8a3d">Gamble’s Manual of Indian Timbers lists pala-parki among the Telugu names of Wrightia tinctoria.</span> <span class="s" data-src="e430c4a3">He gives tella pal and koila-mukri as Telugu names, and pala-perbi as a Koya name, of Wrightia tomentosa, whose wood serves for turning and carving like W. tinctoria’s.</span> <span class="s" data-src="7a71b460">Pala and kodaga are his Telugu names for Holarrhena, whose white, soft wood was largely used for carvings, toys, spoons, forks and plates among them, in Saharanpur and Bijnor.</span></p><p><span class="s" data-src="79831958">Lushington’s list records Pālabaraṉki, in Nellore district, as a Telugu name of Wrightia tinctoria.</span></p></div>
+<div data-n="neem"><h4><i>neem</i></h4><p><span class="s" data-src="ca9618f6">Gamble names the neem or margosa tree Melia indica, also Azadirachta indica, and lists yapa, yepa, taruka and vempa as its Telugu names.</span></p></div>
+<div data-n="open"><h4><i>nardi</i>, <i>Billa Nardi</i>; <i>kaldi</i>, <i>kalvi</i>; <i>korandi</i>; <i>nadi</i></h4><p><span class="s" data-src="8f93d95d">Gamble writes that spoons and combs are made of the wood of Carissa carandas, especially at Udayagiri in Nellore, equally with the similar wood of Carissa spinarum.</span> <span class="s" data-src="f3f5298d">Kew’s Economic Botany Collection holds object 49583, from Udayagiri in Nellore District, India, catalogued as Carissa carandas.</span> <span class="s" data-src="259308d9">Gamble’s Flora of the Presidency of Madras records Carissa hirsuta from dry hilly country of the Deccan and Carnatic up to 3,000 ft, listing Nellore among its localities.</span></p><p><span class="s" data-src="390e5f65">He lists Kalivi, kalli and kalikai as Telugu names of Carissa carandas, and korinda among its Hindi names.</span> <span class="s" data-src="9950197e">He gives wakoilu and kalikai as the Telugu names of Carissa spinarum, a small thorny evergreen shrub, also named C. diffusa by Roxburgh.</span></p><p><span class="s" data-src="33db4a1e">Lushington’s list gives Kaḷivi as a Telugu name of both Carissa Carandas and Carissa spinarum, the latter recorded in Cuddapah district, and Vākalvi as one of Carissa Carandas.</span> <span class="s" data-src="7c90253e">It records Korinda, in Cuddapah district, as a Telugu name of Pterolobium indicum.</span> <span class="s" data-src="bdddf4d9">Its Naradi, in Nellore district, is a Telugu name of Eugenia Jambolana, and its Naraddi one of Elæodendron glaucum.</span></p></div>
+</div>
+</div>
+<div class="rows vel">
+<div data-n="dev bik pal neem open"><h4>In the Veligonda hills</h4><p><span class="s" data-src="74ccaef0">An ethnobotanical survey of the Veligonda hills, which separate Nellore district from Kadapa and Kurnool, records devadari as the local name of Erythroxylum monogynum, bikki as that of Gardenia gummifera and erribikki as that of Gardenia resinifera.</span> <span class="s" data-src="15a18d6d">The same survey records vaka as the local name of Carissa carandas, reppala as that of Wrightia tinctoria, pala among the names of Holarrhena antidysenterica, and vepa for neem.</span></p></div>
+</div>
+<p class="panel-h plates-h">The trees the Veligonda survey names devadari and bikki, and Kew’s object 49583</p>
+<div class="plates">
+<figure class="plate" id="fig-wd-names-ery">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-plate-wight-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-plate-wight-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-plate-wight-960.jpg 960w" sizes="(min-width: 1200px) 480px, 50vw" width="960" height="1303" alt="A hand-coloured botanical plate: an upright leafy branch of Erythroxylum monogynum with small pale flowers and red fruit, with magnified flowers, stamens and a cut fruit around it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Erythroxylum monogynum in Robert Wight’s hand-coloured plate: a flowering branch, its fruit and dissections.</p><p class="credit" data-credit="erythroxylum-monogynum-plate-wight"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-wd-names-ggu">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-trees-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-trees-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/gardenia-gummifera-trees-960.jpg 960w" sizes="(min-width: 1200px) 480px, 50vw" width="960" height="720" alt="Small bushy trees of Gardenia gummifera, dense with glossy leaves, beside a path of red earth." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Small bushy trees of Gardenia gummifera. The photograph’s record names no place.</p><p class="credit" data-credit="gardenia-gummifera-trees"></p></figcaption>
+</figure>
+<figure class="plate kew" id="fig-wd-names-kew">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/kew-udayagiri-carved-spoons-carissa-carandas-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/kew-udayagiri-carved-spoons-carissa-carandas-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/kew-udayagiri-carved-spoons-carissa-carandas-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="960" height="640" alt="Three carved wooden spoons in a honey-brown wood lying on a white ground, two with deep oval bowls; each handle is pierced and carved into scrolls along its length and at its tip." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Kew’s object 49583, which its record gives as Carissa carandas from Udayagiri, Nellore District: three carved spoons, their handles pierced and scrolled.</p><p class="credit" data-credit="kew-udayagiri-carved-spoons-carissa-carandas"></p></figcaption>
+</figure>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 18 links</summary><div class="fig-scroll" role="region" aria-label="The links between names and trees, as a table" tabindex="0"><table><caption>Names and the trees their sources link to them</caption>
+<thead><tr><th scope="col">Name</th><th scope="col">Tree</th><th scope="col">The link</th></tr></thead>
+<tbody>
+<tr><td>devadari</td><td><i>Erythroxylum monogynum</i></td><td>Dēvadāru in Nellore district, Dēvadāri in Kurnool and Cuddapah (Lushington); local name devadari (a survey of the Veligonda hills; a paper on its oil); Telugu devadaru (Indian Woods); Tamil devadaru, Kannada devadarum (Gamble)</td></tr>
+<tr><td>devadari</td><td><i>Dysoxylum glandulosum</i></td><td>Gamble’s Kannada bili devdari: another tree, in North Kanara</td></tr>
+<tr><td>devadari</td><td><i>Polyalthia longifolia</i>, <i>Pinus longifolia</i>, <i>Cedrus libani</i></td><td>Lushington’s Dēvadāru and Dēvadāruvu: other trees</td></tr>
+<tr><td>bikki</td><td><i>Gardenia latifolia</i></td><td>Bikki and Koṇḍabikki in Nellore district (Lushington); Gamble’s Telugu bikki, pedda bikki</td></tr>
+<tr><td>bikki</td><td><i>Gardenia gummifera</i></td><td>Bikki in Nellore district (Lushington); local name bikki (the Veligonda survey); Gamble’s Telugu manchi bikki</td></tr>
+<tr><td>bikki</td><td><i>Gardenia lucida</i>, or <i>G. resinifera</i></td><td>Bikki in Nellore district (Lushington); Gamble’s Telugu yerra bikki; local name erribikki (the Veligonda survey)</td></tr>
+<tr><td>bikki</td><td><i>Gardenia turgida</i></td><td>Gamble’s Telugu yerra bikki</td></tr>
+<tr><td>palabarki</td><td><i>Wrightia tinctoria</i></td><td>Pālabaraṉki in Nellore district (Lushington); Gamble’s Telugu pala-parki, repala; local name reppala (the Veligonda survey)</td></tr>
+<tr><td>palabarki</td><td><i>Wrightia tomentosa</i></td><td>Gamble’s Telugu tella pal, Koya pala-perbi</td></tr>
+<tr><td>palabarki</td><td><i>Holarrhena</i></td><td>Gamble’s Telugu pala; pala among its local names (the Veligonda survey)</td></tr>
+<tr><td>neem</td><td><i>Azadirachta indica</i></td><td>Gamble: the neem tree, Telugu yapa, yepa, taruka, vempa; local name vepa (the Veligonda survey)</td></tr>
+<tr><td>nardi</td><td><i>Eugenia jambolana</i></td><td>Naradi in Nellore district (Lushington): a like spelling</td></tr>
+<tr><td>nardi</td><td><i>Elaeodendron glaucum</i></td><td>Lushington’s Naraddi, no district given</td></tr>
+<tr><td>kaldi, kalvi</td><td><i>Carissa spinarum</i></td><td>Kaḷivi in Cuddapah district (Lushington); Gamble: the wood of Udayagiri’s spoons, with <i>C. carandas</i></td></tr>
+<tr><td>kaldi, kalvi</td><td><i>Carissa carandas</i></td><td>Kaḷivi, Vākalvi (Lushington); Kalivi (Gamble); Gamble: the wood of Udayagiri’s spoons; Kew’s object 49583, from Udayagiri, catalogued under it</td></tr>
+<tr><td>korandi</td><td><i>Carissa carandas</i></td><td>Gamble’s Hindi korinda</td></tr>
+<tr><td>korandi</td><td><i>Pterolobium indicum</i></td><td>Korinda in Cuddapah district (Lushington)</td></tr>
+<tr><td>Billa Nardi, nadi</td><td>none</td><td>no like name held</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-wd-scent" data-facts="bafba8b5 dd06f81b cf3cb1ff 111529ae" aria-labelledby="fig-wd-scent-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-wd-scent-t">The carvers’ wood is pale; devadari’s tree is red within</h3>
+<p class="chart-dek"><span class="s" data-src="bafba8b5">The GI application’s raw materials list devadari in two colours, and note that kaldi chakka, or kalvi chakka, is costly and in demand.</span></p>
+</figcaption>
+<div class="fig-body">
+<div class="specimens">
+<figure class="plate" id="fig-wd-scent-block">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-block-blank-and-rough-spoon-500.jpg" width="500" height="486" alt="On a patterned cloth, a pale rectangular block of wood, a pale blank sawn to a spoon’s outline, and a pale carved spoon with three holes drilled down its handle." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The carvers’ own wood: a block, a sawn blank and a carved spoon with holes drilled in its handle, all pale, from their demonstration at the Centre’s 2026 workshop. The film does not name the tree.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
+</figure>
+<figure class="plate" id="fig-wd-scent-ery">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-960.jpg 846w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="846" height="919" alt="Four long split pieces of orange-brown to reddish-brown wood, streaked along their length, beside millimetre rulers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Devadari’s tree, Erythroxylum monogynum: four split pieces of its heartwood from the Jawadhu hills of Tamil Nadu, beside a millimetre scale.</p><p class="credit">Photo: <a href="https://doi.org/10.5530/097484900201" rel="noopener" target="_blank">Sundharamoorthy and others, Pharmacognosy Research, 2023</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, resized</p></figcaption>
+</figure>
+<figure class="plate" id="fig-wd-scent-csp">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="960" height="960" alt="A planed board of greyish wood, streaked lengthwise with bands of orange-brown." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Carissa spinarum, the spoon wood Gamble names: a reference board from Djibouti in CIRAD’s wood collection, grey and streaked with orange-brown.</p><p class="credit" data-credit="carissa-spinarum-wood-specimen"></p></figcaption>
+</figure>
+</div>
+<div class="wti">
+<figure class="plate" id="fig-wd-scent-wtp">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-turned-lidded-pieces-kew-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-turned-lidded-pieces-kew-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-turned-lidded-pieces-kew-960.jpg 920w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="920" height="920" alt="Two small turned containers of a pale, creamy wood, each with a pointed lid: one egg-shaped on a narrow foot, one round on a stem." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria worked: two turned lidded pieces from Ajmere in Kew’s Economic Botany Collection, object 50105.</p><p class="credit" data-credit="wrightia-tinctoria-turned-lidded-pieces-kew"></p></figcaption>
+</figure>
+<figure class="plate" id="fig-wd-scent-wts">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-stem-section-kew-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-stem-section-kew-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/wrightia-tinctoria-stem-section-kew-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="960" height="640" alt="A short cut piece of a woody stem, its cut face pale cream inside a thin dark bark, beside a handwritten label reading Wrightia tinctoria, a museum tag, a colour chart and a 3 cm scale bar." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Wrightia tinctoria cut across: pale wood inside dark bark, Kew’s object 50216, labelled Kala Kora, India, beside a 3 cm scale.</p><p class="credit" data-credit="wrightia-tinctoria-stem-section-kew"></p></figcaption>
+</figure>
+<div class="wti-card">
+<h4><i>Wrightia tinctoria</i>, in its foresters’ words</h4>
+<p><span class="s" data-src="71a61503">Gamble describes the wood of Wrightia tinctoria as white, moderately hard and even-grained.</span> <span class="s" data-src="d7ac3224">It is of good quality for carving and turning, he writes, and Kurz said it resembles ivory.</span></p>
+<p><span class="s" data-src="f6b46d50">Pearson and Brown record Wrightia tinctoria wood as used for turnery in the Bombay and Madras Presidencies, and commonly for carving, as frames, spoons with carved handles, small boxes, combs and screens.</span> <span class="s" data-src="64fc5df1">Cups of it in the Wood Museum at Dehra Dun, they write, are of the thinness of fine china and show no signs of faults or splits.</span></p>
+<p><span class="s" data-src="e22870e8">They write that it is not a difficult timber to season and can be seasoned in the round, but its small logs should be protected from the direct sun and from dry, hot winds.</span> <span class="s" data-src="0b587468">They describe the commercial Indian Wrightia woods as not durable under moist conditions and subject to grey fungal stain.</span></p>
+<p><span class="s" data-src="c87ed423">Sharma and others call Wrightia tinctoria an important raw material for India’s toy and handicraft clusters, and say traditional air seasoning often leaves it inadequately dried, as artisans rely on small, regularly dried batches.</span></p>
+</div>
+<div class="wti-more">
+<p class="sp-none">No photograph of the wood of the Gardenias or of neem as a board or a worked piece was found. Their end grain at ten times is in <a class="kv-figref inline" href="#fig-cl-lens" data-fig-ref></a>, and neem’s wood under the microscope in <a class="kv-figref inline" href="#fig-cl-pores" data-fig-ref></a>.</p>
+<div class="rows">
+<div><h4>The carvers’ own</h4><p><span class="s" data-src="cf3cb1ff">Asked why Udayagiri’s spoons are very light in colour and its plates and combs browner, an artisan at the Centre’s 2026 workshop said the comb was of neem and the spoon of what the transcript records as Nedi wood.</span> <span class="s" data-src="111529ae">Udayagiri’s carvers tell their woods apart by colour, artisans told the Centre: neem wood, for one, is black with slight spots on it.</span></p></div>
+<div><h4>Devadari’s tree</h4><p><span class="s" data-src="dd06f81b">The wood of Erythroxylum monogynum has white sapwood and a dark reddish-brown heartwood with a pleasant resinous smell, and it takes a beautiful polish.</span></p></div>
+</div>
+</div>
+</div>
+<div class="rows">
+<div><h4>Its scent, distilled</h4><p><span class="s" data-src="727250f8">Steam distillation of devadari wood from two places in Mysore State gave a greenish oil, at 0.166 and 0.085 per cent yield.</span> <span class="s" data-src="887d6cc8">About 40 per cent of the essential oil of devadari wood was alpha-pinene, and about half was a diterpene hydrocarbon.</span></p></div>
+<div><h4>A false sandalwood?</h4><p><span class="s" data-src="8ee52fe7">Beddome wrote that Erythroxylon monogynum wood was used as a substitute for sandalwood, but Gamble had never heard of such a use and found the wood very unlike sandalwood in colour, weight and scent.</span></p>
+<details class="differs"><summary>Sources differ: is it passed off as sandalwood?</summary><div class="differs-body"><p><span class="s" data-src="34d9c7a8">Indian Woods says Erythroxylum monogynum timber is sometimes used to adulterate sandalwood, and suggests it for turnery articles and as wood for knife handles and small tool handles.</span></p></div></details></div>
+<div><h4>A tar for boats</h4><p><span class="s" data-src="200ae35e">Beddome reported a reddish-brown wood tar obtained from Erythroxylon monogynum and used to preserve the wood of native boats, though Gamble says it did not seem to be much extracted.</span></p></div>
+<div class="cand"><h4>The other candidates, in their foresters’ words</h4>
+<ul class="gamble">
+<li><b>Gardenia</b><span class="s" data-src="84403b21">Gamble describes Gardenia wood as creamy-white, smooth, close-grained and hard but cutting easily, with the characters of boxwood.</span> <span class="s" data-src="6ea377cd">Gamble describes Gardenia lucida wood as yellowish-white, close-grained and hard, with no heartwood, and says it is useful for turning and made into combs.</span> <span class="s" data-src="950e39fd">Gamble describes Gardenia latifolia wood as light yellowish-brown, close- and even-grained, hard and handsomely mottled, and says it neither warps nor splits.</span> <span class="s" data-src="d2e2014f">Pearson and Brown record Gardenia gummifera wood as used locally for combs, and as a good-class turnery wood for penholders, rulers, handles and small articles.</span> <span class="s" data-src="a751609a">Its specimens kept for over 40 years in the Forest Research Institute’s Wood Museum are sound, they note, bearing out H. F. Mooney’s opinion that the wood is fairly durable.</span>
+<details class="differs"><summary>Sources differ: does Gardenia wood split?</summary><div class="differs-body"><p><span class="s" data-src="a175366d">Pearson and Brown write that Gardenia latifolia is liable to form end-splits if left in the log; Maitland found it seasons slowly, and Nicholson and Mooney recommend green conversion, reported to season it well.</span> <span class="s" data-src="ee31477e">Gardenia lucida, they write, like other Gardenia woods, develops fine end-splits while seasoning, so its trees should be felled soon after the monsoon to season as long as possible before the hot weather.</span> <span class="s" data-src="360bacee">They advise storing it under cover, protected from dry winds, and possibly smearing log ends with tar or cow-dung and earth and leaving the bark on, to retard seasoning.</span> <span class="s" data-src="a7e7d304">Trotter writes that boxwood logs are customarily sawn longitudinally in half soon after felling to prevent end-splitting, and that the same practice might be tried with advantage with the small logs of Gardenia woods.</span></p></div></details>
+<details class="differs"><summary>Sources differ: does it cut easily?</summary><div class="differs-body"><p><span class="s" data-src="3e2e246b">Pearson and Brown found Gardenia lucida distinctly hard to saw, especially across the grain, but on a high-speed lathe it finishes to a beautiful smooth surface, the shavings coming off in long fine strips.</span></p></div></details></li>
+<li><b>Carissa spinarum</b><span class="s" data-src="4c96f094">Gamble describes the wood of Carissa spinarum as hard, smooth and close-grained, with white sapwood and an irregular, streaked heartwood that is grey, brown, orange-brown or even black.</span></li>
+<li><b>Neem</b><span class="s" data-src="d6c9dd1b">Gamble describes neem wood as hard and close-grained, with grey sapwood and red heartwood, scented and much resembling mahogany.</span></li>
+</ul></div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 colours</summary><div class="fig-scroll" role="region" aria-label="The woods and their colours, as a table" tabindex="0"><table><caption>The candidate woods and their colours, in their sources’ words</caption>
+<thead><tr><th scope="col">Wood</th><th scope="col">Colour</th><th scope="col">Source</th></tr></thead>
+<tbody>
+<tr><td>the carvers’ spoons</td><td>very light; combs and plates browner</td><td>an artisan, to the Centre</td></tr>
+<tr><td>devadari</td><td>two colours</td><td>the GI application</td></tr>
+<tr><td><i>Erythroxylum monogynum</i></td><td>sapwood white; heartwood dark reddish-brown</td><td>Gamble 1902</td></tr>
+<tr><td><i>Wrightia tinctoria</i></td><td>white; resembles ivory (Kurz)</td><td>Gamble 1902</td></tr>
+<tr><td><i>Gardenia</i>, the genus</td><td>creamy-white</td><td>Gamble 1902</td></tr>
+<tr><td><i>Gardenia lucida</i></td><td>yellowish-white; no heartwood</td><td>Gamble 1902</td></tr>
+<tr><td><i>Gardenia latifolia</i></td><td>light yellowish-brown, handsomely mottled</td><td>Gamble 1902</td></tr>
+<tr><td><i>Carissa spinarum</i></td><td>sapwood white; heartwood grey, brown, orange-brown or even black, streaked</td><td>Gamble 1902</td></tr>
+<tr><td>neem</td><td>sapwood grey, heartwood red (Gamble 1902); black, with slight spots (the artisans)</td><td>Gamble 1902; the artisans, to the Centre</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-wd-carvers" data-facts="53cf0223 0a1bb0ff 2dd42260 7dd391eb ba0fdc1e" aria-labelledby="fig-wd-carvers-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-wd-carvers-t">The softest woods make the small spoons; neem stays plain</h3>
+<p class="chart-dek"><span class="s" data-src="7dd391eb">Artisans told the Centre that neem wood is too hard for designs, which break or come out rough, so neem pieces are made plain, while the soft nardi takes any design.</span></p>
+</figcaption>
+<div class="fig-body">
+<p class="fig-note">The order is the sources’ words, not a measurement. Under each wood, what its sources say it makes.</p>
+<div class="split">
+<div>
+<p class="vh" id="fig-wd-carvers-st">The carvers’ woods by softness, in their sources’ words. On an arrow from softer to harder, nardi and bikki stand at the softer end: both make the pallis, the smaller spoons, and small pieces, and nardi takes any design, though Outlook Traveller says nardi makes only decorative items. Kaldi stands at the harder end and makes the bigger spoons and forks for curry and rice; Outlook Traveller says it makes items of daily use. Off the arrow: devadari and palabarki, named among the soft woods but not placed between the others, and neem, too hard for designs and made into plain pieces.</p>
+<div class="sc" role="img" aria-labelledby="fig-wd-carvers-st">
+<div class="sc-five">
+<p class="sc-h">Placed by the sources, softer to harder</p>
+<div class="sc-axis"><span>softer</span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 6H98"/><path d="M92 1L99 6L92 11"/></svg><span>harder</span></div>
+<div class="sc-cols">
+<div>
+<div class="sc-wood"><p class="w">nardi</p><p class="t">the pallis, the smaller spoons, and small pieces</p><p class="t">takes any design</p><p class="t dif">decorative items only, says Outlook Traveller</p></div>
+<div class="sc-wood"><p class="w">bikki</p><p class="t">the pallis and small pieces</p></div>
+</div>
+<div>
+<div class="sc-wood"><p class="w">kaldi</p><p class="t">the bigger spoons and forks for curry and rice</p><p class="t dif">items of daily use, says Outlook Traveller</p></div>
+</div>
+</div>
+</div>
+<div class="sc-out">
+<p class="sc-h">Off the arrow</p>
+<div class="sc-un"><p class="w">devadari, palabarki</p><p class="t">named among the soft woods, but not placed between the others</p></div>
+<div class="sc-wood"><p class="w">neem</p><p class="t">too hard for designs: made plain</p></div>
+</div>
+</div>
+<ul class="fig-legend">
+<li><span class="lg-dif" aria-hidden="true"></span>sources differ: one source’s other account</li>
+</ul>
+</div>
+<div class="rows">
+<div><details class="differs"><summary>Sources differ: what nardi makes</summary><div class="differs-body"><p><span class="s" data-src="2dd42260">Outlook Traveller says nardi, the softest wood, is used only for decorative items, while the hard kaldi wood makes items of daily use.</span></p></div></details></div>
+<div><h4>Can neem be carved?</h4><details class="differs"><summary>Sources differ: Indian Woods on neem</summary><div class="differs-body"><p><span class="s" data-src="963d2ce6">Indian Woods says neem wood is not difficult to saw and work, comparable to teak by Pearson and Brown, turns on a lathe to a fair finish, and is suitable for carving but does not take a good polish.</span></p></div></details></div>
+<div><h4>Hard, yet not hard to work</h4><p><span class="s" data-src="353412d3">Indian Woods says Erythroxylum monogynum wood is usually interlocked-grained, fine to very fine and even-textured with an oily feel, is not difficult to work with tools, can be brought to a very smooth surface and takes a beautiful polish.</span></p></div>
+<div><h4>Strong, dear or cheap</h4><p><span class="s" data-src="350dcab7">In the Centre’s interviews an artisan called neem, devdari and nardeki strong and durable, nadi and neem relatively expensive, and palabarkhi more economical.</span> <span class="s" data-src="8dd43026">Gamble too calls neem wood durable: it was used for carts, in ship-building and for agricultural implements and, in South India, for furniture believed to keep off moths and other insects.</span></p></div>
+</div>
+</div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 6 woods</summary><div class="fig-scroll" role="region" aria-label="The carvers’ words for their woods, as a table" tabindex="0"><table><caption>The carvers’ woods in their sources’ words</caption>
+<thead><tr><th scope="col">Wood</th><th scope="col">Soft or hard</th><th scope="col">What it makes</th></tr></thead>
+<tbody>
+<tr><td>nardi</td><td>softer, with bikki; the softest (Outlook Traveller)</td><td>the pallis and small pieces; takes any design; only decorative items (Outlook Traveller)</td></tr>
+<tr><td>bikki</td><td>softer, with nardi</td><td>the pallis and small pieces</td></tr>
+<tr><td>kaldi</td><td>harder; hard (Outlook Traveller)</td><td>bigger spoons and forks for curry and rice; items of daily use (Outlook Traveller)</td></tr>
+<tr><td>devadari</td><td>named among the soft woods</td><td>not given</td></tr>
+<tr><td>palabarki</td><td>named among the soft woods</td><td>not given</td></tr>
+<tr><td>neem</td><td>too hard for designs</td><td>plain pieces</td></tr>
+</tbody></table></div></details>
+</div>
+</figure>
+</div>
+
+</div>
+</section>

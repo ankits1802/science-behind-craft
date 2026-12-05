@@ -1,0 +1,457 @@
+<section class="kv-ch" id="people" data-label="The women at the bench" data-rail="People" aria-labelledby="people-h">
+<style>
+#people .fig-body svg { display: block; margin-inline: auto; max-width: 460px; }
+#people .lab { paint-order: stroke; stroke: var(--sunk); stroke-width: 3px; stroke-linejoin: round; }
+#people .lab.k { font-weight: 600; letter-spacing: 0.08em; fill: var(--ink-3); }
+#people .sp { fill: var(--dye-uday-white-wood, var(--raised)); stroke: var(--dye-uday-cut, var(--ink-1)); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#people .pp-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#people .pp-grid > * { min-width: 0; }
+#people .pp-k { margin: 0 0 var(--space-3); font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#people .pp-list { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#people .pp-list > li { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); }
+#people .pp-list + .pp-k { margin-top: var(--space-5); }
+#people .pp-who { display: block; margin-bottom: 2px; font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+#people .fig-cap { margin-top: var(--space-3); }
+#people .pic-native .ph { width: fit-content; max-width: 100%; }
+#people .pic-native img { width: auto; max-width: 100%; }
+#pic-ppl-baria { margin-top: var(--space-6); }
+#pic-ppl-baria img { width: 100%; height: auto; }
+#fig-ppl-makers .mk-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
+#fig-ppl-makers .mk-grid > * { min-width: 0; }
+#fig-ppl-makers .mk-name { margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 1px solid var(--ink-1); font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-ppl-makers .plate img { width: 100%; height: auto; }
+#fig-ppl-makers .pic-native img { width: auto; }
+#fig-ppl-makers .mk-pair { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: flex-end; }
+#fig-ppl-makers .mk-pair > .plate { flex: 1 1 140px; min-width: 0; margin: 0; }
+#fig-ppl-path .pp-grid svg { max-width: 520px; }
+#fig-ppl-path .pa-route { fill: none; stroke: var(--ink-3); stroke-width: 2; }
+#fig-ppl-path .pa-st { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-ppl-path .pa-st.big { stroke-width: 3; }
+#fig-ppl-path .pa-n { fill: var(--ink-1); font-weight: 600; }
+#fig-ppl-path .pa-bar { fill: var(--chart-emph); }
+#fig-ppl-path .pa-bar.end { fill-opacity: 0.35; stroke: var(--chart-emph); stroke-width: 1; }
+#fig-ppl-path .pa-visit { fill: none; stroke: var(--chart-series); stroke-width: 1.5; }
+#fig-ppl-path .pa-axl { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-ppl-counts .pp-grid svg { max-width: 500px; }
+#fig-ppl-counts .ct-grid { stroke: var(--chart-grid); stroke-width: 1; }
+#fig-ppl-counts .ct-dot { fill: var(--chart-series); stroke: var(--sunk); stroke-width: 1.5; }
+#fig-ppl-counts .ct-more { fill: none; stroke: var(--chart-series); stroke-width: 1.5; }
+#fig-ppl-counts .ct-tip { fill: var(--chart-series); }
+#fig-ppl-counts .ct-w { fill: var(--chart-emph); }
+#fig-ppl-counts .ct-m { fill: var(--chart-emph); fill-opacity: 0.35; stroke: var(--chart-emph); stroke-width: 1; }
+#fig-ppl-counts .ct-cap { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1.5; stroke-dasharray: 3 2; }
+#fig-ppl-counts .ct-band { fill: var(--chart-series); }
+#fig-ppl-counts .ct-sep { stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-body .bd-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-ppl-body .bd-grid > * { min-width: 0; }
+#fig-ppl-body .bd-card { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-ppl-body .bd-card p { margin: 0; }
+#fig-ppl-body .bd-card p + p { margin-top: var(--space-2); }
+#fig-ppl-body .bd-text { display: grid; gap: var(--space-4); align-content: start; }
+#fig-ppl-body .bd-text .pp-k { margin: var(--space-2) 0 0; }
+#fig-ppl-body .bd-lines { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-ppl-body .bd-lines > li { padding-inline-start: 12px; border-inline-start: 1px dashed var(--rule-strong); }
+#fig-ppl-body .bd-lines .pp-who { display: inline; margin: 0 6px 0 0; }
+#fig-ppl-body .bd-nm { padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-ppl-body .bd-st { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
+#fig-ppl-body .bd-st svg { width: 14px; height: 14px; flex: none; }
+#fig-ppl-body .bd-mat { fill: var(--sunk); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-garment { fill: var(--rule); stroke: var(--ink-2); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-scarf { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-face { fill: var(--sunk); stroke: var(--ink-2); stroke-width: 1.2px; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-glass { fill: none; stroke: var(--ink-1); stroke-width: 1.4px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-line { fill: none; stroke: var(--ink-2); stroke-width: 1.2px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-hand { fill: var(--raised); stroke: var(--ink-2); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-spoon { fill: var(--dye-uday-white-wood); stroke: var(--dye-uday-cut); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#fig-ppl-body .bd-ld { fill: none; stroke: var(--ink-3); stroke-width: 1; }
+#fig-ppl-body .bd-hatch { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-body .bd-ring { fill: url(#fig-ppl-body-none); stroke: var(--ink-1); stroke-width: 1.5; }
+#fig-ppl-body .bd-ringbg { fill: var(--raised); }
+#fig-ppl-body .bd-dot { fill: var(--madder); stroke: var(--raised); stroke-width: 1.5; }
+#fig-ppl-body [data-r].on .bd-ring { stroke-width: 3; }
+#fig-ppl-body [data-r].on .lab { text-decoration: underline; }
+#fig-ppl-body .bd-keys { margin-top: var(--space-4); }
+#fig-ppl-body .bd-keys[hidden] { display: none; }
+#fig-ppl-body .bd-leg { margin-top: var(--space-4); }
+#fig-ppl-body .bd-still { margin-top: var(--space-5); }
+#fig-ppl-body .bd-still img { width: 100%; height: auto; }
+#fig-ppl-dust .pp-grid svg { max-width: 420px; }
+#fig-ppl-dust .du-axl { stroke: var(--chart-axis-line); stroke-width: 1; }
+#fig-ppl-dust .du-grid { stroke: var(--chart-grid); stroke-width: 1; }
+#fig-ppl-dust .du-ref { stroke: var(--chart-reference); stroke-width: 1.4; stroke-dasharray: 3 4; }
+#fig-ppl-dust .du-arrow { stroke: var(--chart-series); stroke-width: 3; }
+#fig-ppl-dust .du-tip { fill: var(--chart-series); }
+#fig-ppl-dust .du-none { fill: url(#fig-ppl-dust-none); stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-dust .du-hatch { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
+#fig-ppl-dust .du-bar { fill: var(--chart-series); }
+#fig-ppl-dust .du-sep { stroke: var(--rule-strong); stroke-width: 1; }
+@media (min-width: 768px) {
+  #fig-ppl-makers .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); }
+}
+@media (min-width: 1024px) {
+  #people .pp-grid, #fig-ppl-body .bd-grid, #fig-ppl-body .bd-text, #people .pp-grid .pp-list, #fig-ppl-body .bd-lines { display: block; }
+  #people .pp-grid, #fig-ppl-body .bd-grid { columns: 2; column-gap: var(--space-7); }
+  #people .pp-grid > svg { margin-bottom: var(--space-5); }
+  #people .pp-grid .pp-list > li + li, #fig-ppl-body .bd-text > * + *, #fig-ppl-body .bd-lines > li + li { margin-top: var(--space-3); }
+  #people .pp-grid > svg, #fig-ppl-body .bd-draw, #people .pp-list > li, #fig-ppl-body .bd-card, #fig-ppl-body .bd-lines > li { break-inside: avoid; }
+  #people .pp-k { break-after: avoid; }
+  #fig-ppl-body .bd-draw { margin-bottom: var(--space-5); }
+}
+@media print { #fig-ppl-body .bd-keys { display: none; } }
+</style>
+
+<div class="kv-wrap kv-chapter">
+
+<div class="spread">
+<div class="rail"><span class="numeral" data-ch-no></span></div>
+<div class="main">
+<p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
+<h2 class="t-h2" id="people-h">The women at the bench, and what the work asks of the body</h2>
+<p class="t-lede"><span class="s" data-src="38cc3ceb">According to the GI application, Udayagiri’s people made the craft their occupation and started production in bulk, and it became a hereditary occupation involving the whole family.</span> <span class="s" data-src="69e7062d">An Udayagiri artisan interviewed at the Centre’s 2026 workshop said the work is done by 380 women and 20 men.</span></p>
+<figure class="plate" id="pic-ppl-baria">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="486" alt="A woman in glasses and an embroidered headscarf sits on the floor, one hand steadying a block of wood stood upright on a low block, the other swinging a short-handled adze against it." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">An Udayagiri artisan shapes a block with the baria, the first shaping of the wood, at the Centre’s 2026 workshop.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
+</figure>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-makers" aria-labelledby="fig-ppl-makers-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-makers-t">Three makers, each seen close in her own work</h3>
+<p class="chart-dek">The Centre photographed the pieces of three Udayagiri makers at its 2026 workshop and credits each piece to the woman who made it. Here each is seen close enough to read her cuts.</p>
+</figcaption>
+<div class="fig-body"><div class="mk-grid">
+<div>
+<p class="mk-name">Smt. Shaik Aliya</p>
+<figure class="plate" id="pic-ppl-aliya">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-960.jpg 960w" sizes="(min-width: 768px) 33vw, 100vw" width="960" height="279" alt="The flat handle of a pale wooden spoon seen close: curling slits and diamond openings cut through it, several slits ending in small round holes, and notches along both edges." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The pierced handle of her heart openwork serving spoon: curling slits, some ending in round holes, diamond openings, and notches cut along its edges.</p></figcaption>
+</figure>
+</div>
+<div>
+<p class="mk-name">Smt. Shaik Rahimummisa</p>
+<figure class="plate" id="pic-ppl-rahimummisa">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/workshop-geometric-lattice-fork-handle-detail-162wk9-960.jpg 960w" sizes="(min-width: 768px) 33vw, 100vw" width="960" height="266" alt="The flat handle of a pale wooden serving fork seen close, its grain running along it: a row of small arrow, hook and diamond openings cut through it, and notches along both edges." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The pierced handle of her geometric openwork serving fork: a row of small arrow, hook and diamond openings, the grain running along the handle.</p></figcaption>
+</figure>
+</div>
+<div>
+<p class="mk-name">Smt. Shaik Ghousiya Begum</p>
+<div class="mk-pair">
+<figure class="plate pic-native" id="pic-ppl-square-dish">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-square-rounded-wooden-dish-detail-1_tkcz-500.jpg" width="100" height="122" alt="A small square wooden dish with rounded corners, seen close, its pale wood smooth and unpainted." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A square dish with rounded corners.</p></figcaption>
+</figure>
+<figure class="plate pic-native" id="pic-ppl-teardrop-scoop">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j-500.jpg" width="133" height="191" alt="A small teardrop-shaped wooden scoop seen close, pale and smooth, its bowl hollowed." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">A teardrop-shaped scoop, its bowl hollowed.</p></figcaption>
+</figure>
+</div>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">The two handles are details cropped from the Centre’s full photographs of the whole pieces; the two dish details are shown at the size the Centre’s Drive holds them, never enlarged.</p>
+<p class="credit">Photographs: the Centre, IIT Kharagpur, 2026; pieces by Smt. Shaik Aliya, Smt. Shaik Rahimummisa and Smt. Shaik Ghousiya Begum</p>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-path" data-facts="ff2eeb78 741de0eb ac782f9a 528e9634 4b0f5f4d f3fd178d ff9b03ba ea66015c 47d020f7" aria-labelledby="fig-ppl-path-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-path-t">From an ID card to a day at the bench: how a newcomer learns</h3>
+<p class="chart-dek"><span class="s" data-src="741de0eb">An Udayagiri artisan said a newcomer first draws with paper and pencil for three or four days, then watches the carving for four or five days before a tool is put in her hands.</span></p>
+</figcaption>
+<div class="fig-body"><div class="pp-grid">
+<svg viewBox="0 0 328 514" data-fit role="img" aria-labelledby="fig-ppl-path-st fig-ppl-path-sd"><title id="fig-ppl-path-st">The path into the craft, station by station, with the days each early step takes</title><desc id="fig-ppl-path-sd">A route of eight stations drawn top to bottom. 1, an ID card sent to the Tirupati office. 2, a training scheme from the DCH office in Tirupati when 20 or 30 girls want to learn. 3, drawing with paper and pencil, a bar of 3 days with a lighter end to 4. 4, watching the carving, a bar of 4 days with a lighter end to 5. Beside the route, for comparison, visiting NIFT Hyderabad students, an outlined bar of 10 days, all on one scale of days from 0 to 10. 5, a tool put in her hands. 6, six months of training, then a whole tool set in one bag. 7, a day at the bench, from 10 in the morning for about six hours, two spoons a day, drawn as two copies of the traced spoon. 8, a master teacher in the scheme, after a State Award.</desc>
+<path class="pa-route" d="M24 30V486"/>
+<circle class="pa-st" cx="24" cy="30" r="9"/><text class="ax pa-n" x="24" y="34" text-anchor="middle">1</text>
+<text class="lab strong" x="44" y="34">An ID card</text>
+<text class="lab" x="44" y="50">sent to the Tirupati office</text>
+<circle class="pa-st" cx="24" cy="86" r="9"/><text class="ax pa-n" x="24" y="90" text-anchor="middle">2</text>
+<text class="lab strong" x="44" y="90">A training scheme</text>
+<text class="lab" x="44" y="106">for 20 or 30 girls, from DCH Tirupati</text>
+<circle class="pa-st" cx="24" cy="142" r="9"/><text class="ax pa-n" x="24" y="146" text-anchor="middle">3</text>
+<text class="lab strong" x="44" y="146">Draws with paper and pencil</text>
+<rect class="pa-bar" x="44" y="154" width="78" height="10"/>
+<rect class="pa-bar end" x="122" y="154" width="26" height="10"/>
+<text class="lab" x="154" y="164">3 or 4 days</text>
+<circle class="pa-st" cx="24" cy="196" r="9"/><text class="ax pa-n" x="24" y="200" text-anchor="middle">4</text>
+<text class="lab strong" x="44" y="200">Watches the carving</text>
+<rect class="pa-bar" x="44" y="208" width="104" height="10"/>
+<rect class="pa-bar end" x="148" y="208" width="26" height="10"/>
+<text class="lab" x="180" y="218">4 or 5 days</text>
+<text class="lab" x="44" y="244">NIFT Hyderabad students: 10 days</text>
+<rect class="pa-visit" x="44" y="252" width="260" height="8"/>
+<line class="pa-axl" x1="44" y1="280" x2="304" y2="280"/>
+<line class="pa-axl" x1="44" y1="276" x2="44" y2="284"/><line class="pa-axl" x1="70" y1="278" x2="70" y2="282"/><line class="pa-axl" x1="96" y1="278" x2="96" y2="282"/><line class="pa-axl" x1="122" y1="278" x2="122" y2="282"/><line class="pa-axl" x1="148" y1="278" x2="148" y2="282"/><line class="pa-axl" x1="174" y1="276" x2="174" y2="284"/><line class="pa-axl" x1="200" y1="278" x2="200" y2="282"/><line class="pa-axl" x1="226" y1="278" x2="226" y2="282"/><line class="pa-axl" x1="252" y1="278" x2="252" y2="282"/><line class="pa-axl" x1="278" y1="278" x2="278" y2="282"/><line class="pa-axl" x1="304" y1="276" x2="304" y2="284"/>
+<text class="ax" x="44" y="297" text-anchor="middle">0</text>
+<text class="ax" x="174" y="297" text-anchor="middle">5</text>
+<text class="ax" x="304" y="297" text-anchor="end">10 days</text>
+<circle class="pa-st big" cx="24" cy="326" r="10"/><text class="ax pa-n" x="24" y="330" text-anchor="middle">5</text>
+<text class="lab strong" x="44" y="330">A tool in her hands</text>
+<circle class="pa-st" cx="24" cy="370" r="9"/><text class="ax pa-n" x="24" y="374" text-anchor="middle">6</text>
+<text class="lab strong" x="44" y="374">Six months’ training</text>
+<text class="lab" x="44" y="390">then a whole tool set in one bag</text>
+<circle class="pa-st" cx="24" cy="422" r="9"/><text class="ax pa-n" x="24" y="426" text-anchor="middle">7</text>
+<text class="lab strong" x="44" y="426">A day at the bench</text>
+<text class="lab" x="44" y="442">from 10 a.m., for about six hours</text>
+<path class="sp" fill-rule="evenodd" transform="translate(48 460) scale(0.24)" d="M0 0C0.1 -1.3 0.1 -2.3 0.5 -3.7C0.9 -5.2 1.5 -7 2.3 -8.6C3.1 -10.2 3.8 -11.9 5.1 -13.4C6.5 -15 8.5 -16.9 10.5 -18.1C12.4 -19.3 14.8 -20 16.9 -20.7C19 -21.3 21.1 -21.8 23.2 -22C25.3 -22.3 27.4 -22.3 29.5 -22.4C31.6 -22.4 33.7 -22.5 35.8 -22.5C37.9 -22.4 40 -22.3 42 -22.1C44.1 -21.8 46.2 -21.5 48.2 -21.1C50.3 -20.8 52.4 -20.4 54.4 -20C56.5 -19.6 58.5 -19.2 60.6 -18.6C62.6 -18 64.7 -17 66.7 -16.2C68.7 -15.4 71 -14.6 72.8 -13.8C74.6 -12.9 76 -11.9 77.6 -11.2C79.3 -10.5 80.9 -10.1 82.6 -9.6C84.2 -9.2 85 -8.9 87.5 -8.6C90 -8.2 93.7 -7.9 97.5 -7.7C101.2 -7.4 106.8 -7.2 109.9 -7.1C113.1 -7 113 -7.1 116.2 -7.2C119.4 -7.3 125.7 -7.6 129.3 -7.8C132.9 -8.1 134.8 -8.5 137.6 -8.8C140.4 -9.1 143.4 -9.4 145.9 -9.7C148.5 -10.1 150.5 -10.4 152.8 -10.8C155.1 -11.2 158.1 -12 159.6 -12.1C161.2 -12.2 161.2 -11.1 162.1 -11.2C162.9 -11.3 163.7 -12.1 164.7 -12.5C165.7 -13 166.9 -13.5 168 -13.8C169.1 -14.1 170.3 -14.4 171.3 -14.4C172.3 -14.3 173.3 -14 174.3 -13.7C175.2 -13.3 176.3 -12.9 177.2 -12.5C178.1 -12.1 178.8 -11.4 179.6 -11.3C180.5 -11.2 181.4 -11.6 182.4 -11.9C183.4 -12.1 184.5 -12.7 185.5 -12.9C186.5 -13.2 187.5 -13.3 188.5 -13.5C189.6 -13.6 190.9 -13.6 191.8 -13.8C192.7 -13.9 193.5 -14 194.1 -14.4C194.7 -14.7 195.1 -15.4 195.5 -16C195.8 -16.7 196.1 -17.5 196.4 -18.2C196.7 -18.9 196.7 -19.3 197.2 -20.2C197.8 -21 198.6 -22.5 199.4 -23.3C200.3 -24.1 201 -24.6 202.1 -25.1C203.1 -25.6 204.4 -25.8 205.6 -26.1C206.9 -26.4 208.4 -26.9 209.7 -26.9C211 -26.9 212 -26.4 213.2 -26.1C214.3 -25.9 215.4 -25.4 216.4 -25.4C217.3 -25.5 218.1 -26 218.9 -26.3C219.8 -26.5 220.5 -26.7 221.5 -26.9C222.4 -27 223.6 -27.3 224.8 -27.1C225.9 -27 227.2 -26.3 228.2 -25.9C229.2 -25.6 229.8 -25.1 230.6 -25C231.5 -24.9 232.1 -25.5 233.2 -25.6C234.3 -25.7 235.9 -25.9 237.2 -25.8C238.4 -25.7 239.7 -25.5 240.7 -25.1C241.6 -24.7 242.2 -24.1 243.1 -23.7C243.9 -23.3 244.9 -22.9 245.8 -22.8C246.6 -22.6 247.2 -22.5 248 -22.6C248.8 -22.7 249.6 -23.1 250.5 -23.2C251.5 -23.3 252.7 -23.3 253.8 -23C254.9 -22.7 256 -21.9 256.9 -21.3C257.9 -20.7 258.5 -19.8 259.3 -19.4C260.1 -18.9 260.8 -18.7 261.8 -18.5C262.7 -18.2 264.2 -18 265.2 -17.7C266.2 -17.5 267.1 -17.3 267.9 -16.8C268.8 -16.3 269.6 -15.7 270.3 -14.9C271 -14.1 271.4 -12.9 271.8 -11.8C272.3 -10.7 272.4 -9.5 272.9 -8.5C273.4 -7.5 274.2 -6.7 274.7 -5.8C275.2 -5 275.7 -4.2 275.8 -3.3C275.9 -2.3 275.8 -1 275.6 0C275.4 1 275 2 274.6 2.9C274.2 3.9 273.7 4.8 273.2 5.8C272.7 6.9 272.4 8.2 271.7 9C271.1 9.8 270.3 10.5 269.1 10.8C268 11.2 266.1 10.8 264.8 11.1C263.6 11.3 262.6 12 261.5 12.6C260.4 13.1 259.3 13.9 258.1 14.4C257 14.8 256 15.2 254.5 15.4C253.1 15.6 251.1 15.5 249.5 15.6C247.9 15.6 246.3 15.5 245 15.8C243.7 16 242.9 16.6 241.9 17.1C241 17.6 240.3 18.2 239.3 18.7C238.3 19.1 237 19.8 236 19.9C234.9 20.1 233.7 19.6 232.7 19.7C231.7 19.8 230.9 20.2 230.1 20.6C229.4 20.9 229.2 21.3 228.3 21.7C227.5 22.1 226.3 22.6 225 22.7C223.7 22.9 222.1 22.9 220.7 22.7C219.3 22.5 217.7 21.7 216.5 21.7C215.4 21.7 215.1 22.5 214 22.8C212.9 23 211.4 23.1 209.9 23C208.4 22.9 206.5 22.6 205 22.2C203.5 21.8 201.8 21.1 200.8 20.6C199.9 20.2 199.7 19.9 199.2 19.3C198.7 18.6 198.2 17.6 197.8 16.7C197.4 15.8 197.2 14.8 196.7 14.1C196.3 13.4 195.9 12.9 195.3 12.5C194.8 12.2 193.8 12.2 193.4 12.1C192.9 12.1 193.3 12.1 192.6 12.1C192 12.1 190.4 12.3 189.3 12.4C188.3 12.4 187.3 12.6 186.3 12.4C185.3 12.3 184.3 11.6 183.4 11.5C182.5 11.4 181.7 11.6 180.9 11.8C180 12.1 179.3 12.6 178.3 12.9C177.3 13.2 176.2 13.6 175 13.7C173.8 13.8 172.3 13.8 171.2 13.7C170.1 13.6 169.3 13.3 168.3 13C167.2 12.7 166 12.2 165.1 12C164.1 11.9 163.4 12.2 162.5 12.4C161.7 12.5 161 12.9 160 13C158.9 13.1 158.5 13.1 156.2 13C153.9 12.9 149.6 12.6 146.3 12.3C142.9 12.1 139.3 11.7 136.3 11.4C133.3 11.1 130.6 10.9 128.1 10.6C125.6 10.4 123.5 10.2 121.4 9.9C119.2 9.7 117.2 9.2 115.2 9C113.1 8.9 111 9.1 108.9 9.1C106.8 9.2 104.7 9.1 102.6 9.2C100.5 9.4 98.2 9.8 96.3 10.1C94.4 10.3 92.9 10.5 91.2 11C89.5 11.4 87.8 12.1 86.1 12.6C84.4 13.2 82.7 13.6 81 14.1C79.3 14.6 77.6 15.1 75.9 15.7C74.2 16.4 72.7 17.1 70.7 17.9C68.8 18.7 66.4 19.7 64.3 20.5C62.2 21.3 60 22 57.9 22.6C55.8 23.2 53.6 23.7 51.5 24.2C49.4 24.6 47.3 24.9 45.2 25.3C43.1 25.6 41 25.9 38.9 26.1C36.8 26.3 34.7 26.4 32.6 26.4C30.5 26.5 28.4 26.5 26.3 26.3C24.3 26.1 22.2 25.7 20.1 25.4C18.1 25 16 24.9 13.9 24.2C11.9 23.5 9.7 22.6 7.9 21.3C6.1 20 4.3 18.4 3.2 16.5C2.1 14.6 1.6 12.1 1.1 10.1C0.6 8.1 0.2 5.9 0 4.3C-0.2 2.6 -0.1 1.3 0 0ZM164.8 7.8C164.8 7.3 164.8 6.4 165 5.8C165.2 5.2 165.6 4.5 166.1 4.1C166.6 3.7 167.3 3.4 167.9 3.2C168.5 3 169.3 2.9 169.9 2.8C170.6 2.8 171.3 2.8 171.9 2.7C172.6 2.7 173.3 2.6 174 2.6C174.6 2.6 175.3 2.5 176 2.5C176.6 2.4 177.3 2.4 178 2.4C178.6 2.4 179.8 2.3 180 2.5C180.2 2.7 179.6 3.1 179.2 3.4C178.7 3.8 177.8 4.2 177.1 4.6C176.4 5 175.7 5.4 175 5.9C174.3 6.4 173.6 7.1 172.9 7.5C172.2 8 171.5 8.5 170.8 8.9C170.1 9.3 169.4 9.7 168.7 9.8C168 9.9 167.3 9.8 166.7 9.7C166.2 9.5 165.8 9.1 165.5 8.8C165.2 8.5 164.9 8.3 164.8 7.8ZM165.4 -5.2C165.3 -5.8 165.4 -6.4 165.6 -7C165.8 -7.5 166.2 -8.1 166.7 -8.4C167.1 -8.7 167.8 -8.8 168.4 -8.8C169.1 -8.8 169.8 -8.6 170.4 -8.4C171 -8.2 171.5 -7.7 172.1 -7.5C172.7 -7.3 173.4 -7.4 173.8 -7.2C174.3 -7 174.9 -6.7 174.8 -6.4C174.7 -6 173.7 -5.6 173.2 -5.2C172.7 -4.8 172.2 -4.2 171.6 -3.8C171 -3.4 170.4 -3.1 169.8 -2.9C169.2 -2.8 168.6 -2.7 168 -2.8C167.5 -2.9 166.8 -3.2 166.3 -3.7C165.9 -4.1 165.6 -4.7 165.4 -5.2ZM173.7 -1.9C173.5 -2.1 173.9 -2.9 174.3 -3.4C174.7 -3.9 175.5 -4.4 176.2 -4.8C176.8 -5.1 177.6 -5.3 178.2 -5.4C178.9 -5.4 179.9 -5.2 180.2 -5C180.5 -4.8 180.3 -4.4 179.9 -4C179.5 -3.7 178.5 -3.2 177.8 -2.9C177.1 -2.6 176.4 -2.2 175.8 -2C175.1 -1.9 174 -1.7 173.7 -1.9ZM181.5 1.6C181.4 1.8 182.4 2 183 2.4C183.5 2.9 184.2 3.6 184.9 4.1C185.6 4.5 186.3 4.9 187.1 5.2C187.8 5.5 188.5 5.8 189.3 5.9C190 6 190.9 5.9 191.5 5.8C192.2 5.6 192.9 5.3 193.3 4.9C193.8 4.4 194.2 3.8 194.5 3.2C194.7 2.6 194.8 1.8 194.6 1.2C194.4 0.6 194 0.2 193.4 -0.1C192.9 -0.5 192 -0.7 191.2 -0.8C190.5 -0.9 189.6 -0.8 188.9 -0.7C188.3 -0.5 187.7 -0.3 187.2 0C186.6 0.2 186.2 0.6 185.8 0.9C185.5 1.1 185.4 1.5 185 1.6C184.7 1.6 184.1 1.2 183.6 1.2C183 1.2 181.6 1.4 181.5 1.6ZM182.1 -3.6C182 -3.9 182.5 -4.5 183 -4.8C183.4 -5.1 184.2 -5.4 185 -5.4C185.8 -5.5 186.8 -5.4 187.5 -5.3C188.2 -5.1 189 -4.9 189.5 -4.6C189.9 -4.4 190.5 -4 190.4 -3.8C190.3 -3.6 189.3 -3.6 188.6 -3.4C187.9 -3.3 186.9 -3.2 186.1 -3.1C185.3 -3 184.5 -2.9 183.8 -3C183.2 -3.1 182.3 -3.3 182.1 -3.6ZM186.6 -6.8C186.5 -7.2 187.2 -7.8 187.7 -8C188.1 -8.3 188.9 -8.2 189.2 -8.4C189.6 -8.6 189.5 -9.1 189.8 -9.4C190.1 -9.7 190.6 -10.1 191.1 -10.3C191.6 -10.5 192.3 -10.7 192.9 -10.7C193.4 -10.7 193.9 -10.4 194.3 -10.1C194.8 -9.8 195.3 -9.3 195.5 -8.8C195.7 -8.2 195.6 -7.5 195.4 -7C195.2 -6.5 194.8 -6.1 194.3 -5.8C193.8 -5.5 193.2 -5.3 192.5 -5.2C191.8 -5.1 190.7 -5.2 190 -5.4C189.3 -5.5 188.6 -5.7 188 -6C187.5 -6.2 186.7 -6.5 186.6 -6.8ZM199.4 8.5C199.7 8.3 201.1 8.9 202.1 9.2C203 9.5 204 9.8 205 10.2C206 10.5 207.1 10.7 208 11.1C208.9 11.5 209.8 11.9 210.4 12.5C211 13.1 211.7 14.1 211.7 14.8C211.8 15.6 211.4 16.5 210.8 17C210.3 17.6 209.3 18.1 208.5 18.1C207.8 18.2 206.9 17.8 206.3 17.5C205.7 17.2 205.1 16.6 204.6 16.1C204.1 15.7 203.7 15.4 203.2 14.8C202.7 14.2 202.1 13.4 201.6 12.7C201.1 12 200.6 11.3 200.2 10.6C199.9 9.9 199.1 8.8 199.4 8.5ZM202.2 -1.1C202.5 -1.7 204 -2.9 204.9 -3.6C205.9 -4.4 207.2 -5.2 208.1 -5.7C208.9 -6.1 209.2 -6.4 209.9 -6.3C210.5 -6.3 211.1 -5.7 211.8 -5.4C212.5 -5.2 214.1 -5.1 214.3 -4.8C214.5 -4.4 213.5 -3.9 212.9 -3.4C212.4 -2.9 211.2 -2.2 211.1 -1.7C210.9 -1.2 211.8 -0.8 212.2 -0.4C212.6 0 213.5 0.5 213.4 0.9C213.3 1.4 212.4 2.1 211.6 2.3C210.7 2.5 209.3 2.5 208.3 2.3C207.3 2.2 206.1 2 205.3 1.7C204.5 1.3 203.9 1 203.4 0.5C202.9 0.1 202 -0.4 202.2 -1.1ZM200.9 -11.4C200.7 -11.7 201.4 -13.1 201.8 -13.9C202.3 -14.7 202.9 -15.5 203.5 -16.3C204.1 -17 204.9 -17.5 205.4 -18.1C205.9 -18.8 206.2 -19.4 206.5 -20.1C206.8 -20.7 206.6 -21.5 206.9 -22C207.2 -22.6 207.8 -23.2 208.2 -23.5C208.7 -23.7 209.3 -23.6 209.7 -23.4C210.1 -23.1 210.5 -22.5 210.6 -21.8C210.7 -21.1 210.6 -19.9 210.4 -19.1C210.3 -18.2 210 -17.5 209.5 -16.9C209.1 -16.2 208.4 -15.6 207.7 -15C206.9 -14.4 205.8 -13.9 205.1 -13.4C204.3 -12.9 203.7 -12.4 203 -12C202.3 -11.7 201.1 -11.1 200.9 -11.4ZM223.2 15.3C222.7 14.9 222 12.8 221.5 11.5C220.9 10.1 220.3 8.8 220 7.4C219.7 6 218.9 3.7 219.5 3.1C220.1 2.5 222.4 3.8 223.7 3.9C225.1 3.9 226.4 3.7 227.5 3.6C228.6 3.5 229.8 2.7 230 3.3C230.2 3.8 229.3 5.5 228.8 6.9C228.2 8.4 227.4 10.6 226.7 11.8C226 13.1 225.4 13.9 224.8 14.4C224.2 15 223.8 15.8 223.2 15.3ZM218.7 -3.2C218.6 -4 220.5 -4.5 221.6 -5.1C222.6 -5.6 223.9 -6.4 225.2 -6.6C226.5 -6.7 228.1 -6.2 229.4 -5.8C230.7 -5.4 232.7 -4.7 233 -4.1C233.3 -3.4 231.8 -2.5 231.1 -1.9C230.5 -1.3 229.8 -0.8 229 -0.3C228.2 0.2 227.5 1 226.4 1C225.3 1 223.5 0.5 222.2 -0.2C221 -1 218.8 -2.4 218.7 -3.2ZM221.1 -9.6C220.7 -10.1 220.9 -12.4 221.1 -13.6C221.3 -14.8 221.7 -16 222.1 -16.8C222.5 -17.6 222.9 -18.5 223.4 -18.5C224 -18.4 224.7 -17.3 225.3 -16.6C226 -15.8 226.7 -14.8 227.4 -13.9C228 -13.1 228.9 -12 229.2 -11.3C229.6 -10.6 229.9 -9.9 229.4 -9.8C228.9 -9.7 227.2 -10.4 226.2 -10.5C225.2 -10.7 224.3 -10.8 223.4 -10.7C222.6 -10.5 221.5 -9.1 221.1 -9.6ZM235.3 14.6C235 14.1 235 13.1 235.2 12.4C235.4 11.7 235.7 11 236.3 10.4C236.9 9.9 238 9.3 238.9 8.9C239.8 8.4 240.7 8.1 241.8 7.8C242.8 7.5 243.9 7.3 245 7.3C246.2 7.2 248.4 7.1 248.8 7.5C249.2 7.9 248 9.1 247.4 9.9C246.7 10.7 245.9 11.6 245 12.3C244.1 12.9 242.8 13.3 241.9 13.8C241 14.3 240.3 15.1 239.5 15.4C238.7 15.7 237.7 15.9 237 15.7C236.3 15.6 235.6 15.2 235.3 14.6ZM235.9 1.1C235.5 0.7 236.4 -0.3 236.8 -1C237.2 -1.8 238.2 -2.5 238.2 -3.2C238.2 -3.9 237.3 -4.4 236.8 -5.1C236.4 -5.7 235.3 -6.6 235.7 -6.9C236.1 -7.2 238.2 -7.1 239.5 -6.9C240.7 -6.7 242.2 -6.3 243.4 -5.9C244.6 -5.5 246 -4.7 246.8 -4.4C247.6 -4.1 248.5 -4.2 248.3 -3.8C248.1 -3.4 246.6 -2.7 245.7 -2C244.7 -1.3 243.8 -0.3 242.7 0.3C241.7 0.9 240.5 1.5 239.4 1.6C238.3 1.8 236.4 1.6 235.9 1.1ZM235.2 -18.2C235.2 -19 235.7 -20.3 236.1 -20.9C236.6 -21.4 237.3 -21.6 237.9 -21.5C238.5 -21.4 238.9 -20.6 239.6 -20.2C240.3 -19.7 241.4 -19.3 242.2 -18.7C243.1 -18.2 244.1 -17.5 244.9 -16.8C245.7 -16.1 246.4 -15.3 247 -14.7C247.5 -14 248.4 -13.4 248.1 -13.1C247.8 -12.8 246.2 -12.7 245.1 -12.8C244 -12.9 242.7 -13.2 241.6 -13.5C240.6 -13.8 239.6 -14 238.7 -14.5C237.8 -14.9 236.9 -15.5 236.3 -16.1C235.7 -16.7 235.2 -17.4 235.2 -18.2ZM251.3 8.2C251.2 8.3 252.7 8.5 253.2 8.8C253.8 9.1 254.2 9.7 254.6 10.1C255.1 10.6 255.4 11.7 255.8 11.7C256.1 11.7 256.7 10.8 256.6 10.3C256.6 9.8 256 9.1 255.5 8.7C255 8.3 254.2 7.9 253.5 7.8C252.8 7.7 251.3 8 251.3 8.2ZM250.6 -13.2C250.2 -13.3 250.2 -14.8 250.3 -15.7C250.4 -16.6 250.9 -17.7 251.2 -18.4C251.6 -19.1 252.2 -19.9 252.6 -19.8C253 -19.7 253.4 -18.8 253.5 -18C253.5 -17.2 253.5 -15.8 253 -15C252.5 -14.2 251.1 -13.1 250.6 -13.2ZM253.1 -1.2C252.8 -1.6 252.7 -2.6 253 -3C253.3 -3.4 254.2 -3.8 254.8 -3.9C255.4 -3.9 256.4 -3.6 256.8 -3.3C257.2 -2.9 257.4 -2.1 257.2 -1.7C256.9 -1.3 255.8 -0.9 255.1 -0.9C254.4 -0.8 253.5 -0.9 253.1 -1.2ZM262.5 5.4C262.1 5.2 261.9 4.4 261.8 3.8C261.8 3.3 261.9 2.4 262.2 2.1C262.5 1.8 263.3 1.7 263.7 2C264.1 2.2 264.5 3 264.6 3.5C264.6 4 264.3 4.7 264 5C263.6 5.3 262.8 5.6 262.5 5.4ZM260.7 -1.7C260.2 -2 260.3 -3 260.5 -3.5C260.7 -4 261.4 -4.7 261.9 -4.7C262.3 -4.7 263.1 -4 263.3 -3.6C263.5 -3.1 263.6 -2.1 263.2 -1.8C262.7 -1.5 261.1 -1.5 260.7 -1.7ZM261.9 -5.9C261.5 -6.2 261.4 -7.5 261.6 -8.2C261.8 -8.9 262.4 -9.8 263 -9.9C263.5 -10 264.4 -9.3 264.6 -8.7C264.8 -8.2 264.7 -7 264.2 -6.5C263.8 -6 262.4 -5.6 261.9 -5.9ZM265.2 -2.2C264.9 -2.4 264.7 -2.9 265 -3.2C265.3 -3.5 266.3 -3.8 267.1 -3.8C267.8 -3.9 269 -3.9 269.6 -3.7C270.1 -3.5 270.4 -2.9 270.2 -2.6C270.1 -2.3 269.3 -1.8 268.7 -1.7C268.1 -1.6 267.3 -1.8 266.7 -1.9C266.1 -1.9 265.5 -2 265.2 -2.2ZM267.6 6.5C267.3 6.1 267 4.9 267 4.2C267.1 3.4 267.3 2.2 267.7 2C268.1 1.7 269 2.1 269.4 2.6C269.8 3.1 270 4.3 270 4.9C270 5.5 269.6 6.1 269.2 6.3C268.8 6.6 268 6.8 267.6 6.5Z"/>
+<path class="sp" fill-rule="evenodd" transform="translate(126 460) scale(0.24)" d="M0 0C0.1 -1.3 0.1 -2.3 0.5 -3.7C0.9 -5.2 1.5 -7 2.3 -8.6C3.1 -10.2 3.8 -11.9 5.1 -13.4C6.5 -15 8.5 -16.9 10.5 -18.1C12.4 -19.3 14.8 -20 16.9 -20.7C19 -21.3 21.1 -21.8 23.2 -22C25.3 -22.3 27.4 -22.3 29.5 -22.4C31.6 -22.4 33.7 -22.5 35.8 -22.5C37.9 -22.4 40 -22.3 42 -22.1C44.1 -21.8 46.2 -21.5 48.2 -21.1C50.3 -20.8 52.4 -20.4 54.4 -20C56.5 -19.6 58.5 -19.2 60.6 -18.6C62.6 -18 64.7 -17 66.7 -16.2C68.7 -15.4 71 -14.6 72.8 -13.8C74.6 -12.9 76 -11.9 77.6 -11.2C79.3 -10.5 80.9 -10.1 82.6 -9.6C84.2 -9.2 85 -8.9 87.5 -8.6C90 -8.2 93.7 -7.9 97.5 -7.7C101.2 -7.4 106.8 -7.2 109.9 -7.1C113.1 -7 113 -7.1 116.2 -7.2C119.4 -7.3 125.7 -7.6 129.3 -7.8C132.9 -8.1 134.8 -8.5 137.6 -8.8C140.4 -9.1 143.4 -9.4 145.9 -9.7C148.5 -10.1 150.5 -10.4 152.8 -10.8C155.1 -11.2 158.1 -12 159.6 -12.1C161.2 -12.2 161.2 -11.1 162.1 -11.2C162.9 -11.3 163.7 -12.1 164.7 -12.5C165.7 -13 166.9 -13.5 168 -13.8C169.1 -14.1 170.3 -14.4 171.3 -14.4C172.3 -14.3 173.3 -14 174.3 -13.7C175.2 -13.3 176.3 -12.9 177.2 -12.5C178.1 -12.1 178.8 -11.4 179.6 -11.3C180.5 -11.2 181.4 -11.6 182.4 -11.9C183.4 -12.1 184.5 -12.7 185.5 -12.9C186.5 -13.2 187.5 -13.3 188.5 -13.5C189.6 -13.6 190.9 -13.6 191.8 -13.8C192.7 -13.9 193.5 -14 194.1 -14.4C194.7 -14.7 195.1 -15.4 195.5 -16C195.8 -16.7 196.1 -17.5 196.4 -18.2C196.7 -18.9 196.7 -19.3 197.2 -20.2C197.8 -21 198.6 -22.5 199.4 -23.3C200.3 -24.1 201 -24.6 202.1 -25.1C203.1 -25.6 204.4 -25.8 205.6 -26.1C206.9 -26.4 208.4 -26.9 209.7 -26.9C211 -26.9 212 -26.4 213.2 -26.1C214.3 -25.9 215.4 -25.4 216.4 -25.4C217.3 -25.5 218.1 -26 218.9 -26.3C219.8 -26.5 220.5 -26.7 221.5 -26.9C222.4 -27 223.6 -27.3 224.8 -27.1C225.9 -27 227.2 -26.3 228.2 -25.9C229.2 -25.6 229.8 -25.1 230.6 -25C231.5 -24.9 232.1 -25.5 233.2 -25.6C234.3 -25.7 235.9 -25.9 237.2 -25.8C238.4 -25.7 239.7 -25.5 240.7 -25.1C241.6 -24.7 242.2 -24.1 243.1 -23.7C243.9 -23.3 244.9 -22.9 245.8 -22.8C246.6 -22.6 247.2 -22.5 248 -22.6C248.8 -22.7 249.6 -23.1 250.5 -23.2C251.5 -23.3 252.7 -23.3 253.8 -23C254.9 -22.7 256 -21.9 256.9 -21.3C257.9 -20.7 258.5 -19.8 259.3 -19.4C260.1 -18.9 260.8 -18.7 261.8 -18.5C262.7 -18.2 264.2 -18 265.2 -17.7C266.2 -17.5 267.1 -17.3 267.9 -16.8C268.8 -16.3 269.6 -15.7 270.3 -14.9C271 -14.1 271.4 -12.9 271.8 -11.8C272.3 -10.7 272.4 -9.5 272.9 -8.5C273.4 -7.5 274.2 -6.7 274.7 -5.8C275.2 -5 275.7 -4.2 275.8 -3.3C275.9 -2.3 275.8 -1 275.6 0C275.4 1 275 2 274.6 2.9C274.2 3.9 273.7 4.8 273.2 5.8C272.7 6.9 272.4 8.2 271.7 9C271.1 9.8 270.3 10.5 269.1 10.8C268 11.2 266.1 10.8 264.8 11.1C263.6 11.3 262.6 12 261.5 12.6C260.4 13.1 259.3 13.9 258.1 14.4C257 14.8 256 15.2 254.5 15.4C253.1 15.6 251.1 15.5 249.5 15.6C247.9 15.6 246.3 15.5 245 15.8C243.7 16 242.9 16.6 241.9 17.1C241 17.6 240.3 18.2 239.3 18.7C238.3 19.1 237 19.8 236 19.9C234.9 20.1 233.7 19.6 232.7 19.7C231.7 19.8 230.9 20.2 230.1 20.6C229.4 20.9 229.2 21.3 228.3 21.7C227.5 22.1 226.3 22.6 225 22.7C223.7 22.9 222.1 22.9 220.7 22.7C219.3 22.5 217.7 21.7 216.5 21.7C215.4 21.7 215.1 22.5 214 22.8C212.9 23 211.4 23.1 209.9 23C208.4 22.9 206.5 22.6 205 22.2C203.5 21.8 201.8 21.1 200.8 20.6C199.9 20.2 199.7 19.9 199.2 19.3C198.7 18.6 198.2 17.6 197.8 16.7C197.4 15.8 197.2 14.8 196.7 14.1C196.3 13.4 195.9 12.9 195.3 12.5C194.8 12.2 193.8 12.2 193.4 12.1C192.9 12.1 193.3 12.1 192.6 12.1C192 12.1 190.4 12.3 189.3 12.4C188.3 12.4 187.3 12.6 186.3 12.4C185.3 12.3 184.3 11.6 183.4 11.5C182.5 11.4 181.7 11.6 180.9 11.8C180 12.1 179.3 12.6 178.3 12.9C177.3 13.2 176.2 13.6 175 13.7C173.8 13.8 172.3 13.8 171.2 13.7C170.1 13.6 169.3 13.3 168.3 13C167.2 12.7 166 12.2 165.1 12C164.1 11.9 163.4 12.2 162.5 12.4C161.7 12.5 161 12.9 160 13C158.9 13.1 158.5 13.1 156.2 13C153.9 12.9 149.6 12.6 146.3 12.3C142.9 12.1 139.3 11.7 136.3 11.4C133.3 11.1 130.6 10.9 128.1 10.6C125.6 10.4 123.5 10.2 121.4 9.9C119.2 9.7 117.2 9.2 115.2 9C113.1 8.9 111 9.1 108.9 9.1C106.8 9.2 104.7 9.1 102.6 9.2C100.5 9.4 98.2 9.8 96.3 10.1C94.4 10.3 92.9 10.5 91.2 11C89.5 11.4 87.8 12.1 86.1 12.6C84.4 13.2 82.7 13.6 81 14.1C79.3 14.6 77.6 15.1 75.9 15.7C74.2 16.4 72.7 17.1 70.7 17.9C68.8 18.7 66.4 19.7 64.3 20.5C62.2 21.3 60 22 57.9 22.6C55.8 23.2 53.6 23.7 51.5 24.2C49.4 24.6 47.3 24.9 45.2 25.3C43.1 25.6 41 25.9 38.9 26.1C36.8 26.3 34.7 26.4 32.6 26.4C30.5 26.5 28.4 26.5 26.3 26.3C24.3 26.1 22.2 25.7 20.1 25.4C18.1 25 16 24.9 13.9 24.2C11.9 23.5 9.7 22.6 7.9 21.3C6.1 20 4.3 18.4 3.2 16.5C2.1 14.6 1.6 12.1 1.1 10.1C0.6 8.1 0.2 5.9 0 4.3C-0.2 2.6 -0.1 1.3 0 0ZM164.8 7.8C164.8 7.3 164.8 6.4 165 5.8C165.2 5.2 165.6 4.5 166.1 4.1C166.6 3.7 167.3 3.4 167.9 3.2C168.5 3 169.3 2.9 169.9 2.8C170.6 2.8 171.3 2.8 171.9 2.7C172.6 2.7 173.3 2.6 174 2.6C174.6 2.6 175.3 2.5 176 2.5C176.6 2.4 177.3 2.4 178 2.4C178.6 2.4 179.8 2.3 180 2.5C180.2 2.7 179.6 3.1 179.2 3.4C178.7 3.8 177.8 4.2 177.1 4.6C176.4 5 175.7 5.4 175 5.9C174.3 6.4 173.6 7.1 172.9 7.5C172.2 8 171.5 8.5 170.8 8.9C170.1 9.3 169.4 9.7 168.7 9.8C168 9.9 167.3 9.8 166.7 9.7C166.2 9.5 165.8 9.1 165.5 8.8C165.2 8.5 164.9 8.3 164.8 7.8ZM165.4 -5.2C165.3 -5.8 165.4 -6.4 165.6 -7C165.8 -7.5 166.2 -8.1 166.7 -8.4C167.1 -8.7 167.8 -8.8 168.4 -8.8C169.1 -8.8 169.8 -8.6 170.4 -8.4C171 -8.2 171.5 -7.7 172.1 -7.5C172.7 -7.3 173.4 -7.4 173.8 -7.2C174.3 -7 174.9 -6.7 174.8 -6.4C174.7 -6 173.7 -5.6 173.2 -5.2C172.7 -4.8 172.2 -4.2 171.6 -3.8C171 -3.4 170.4 -3.1 169.8 -2.9C169.2 -2.8 168.6 -2.7 168 -2.8C167.5 -2.9 166.8 -3.2 166.3 -3.7C165.9 -4.1 165.6 -4.7 165.4 -5.2ZM173.7 -1.9C173.5 -2.1 173.9 -2.9 174.3 -3.4C174.7 -3.9 175.5 -4.4 176.2 -4.8C176.8 -5.1 177.6 -5.3 178.2 -5.4C178.9 -5.4 179.9 -5.2 180.2 -5C180.5 -4.8 180.3 -4.4 179.9 -4C179.5 -3.7 178.5 -3.2 177.8 -2.9C177.1 -2.6 176.4 -2.2 175.8 -2C175.1 -1.9 174 -1.7 173.7 -1.9ZM181.5 1.6C181.4 1.8 182.4 2 183 2.4C183.5 2.9 184.2 3.6 184.9 4.1C185.6 4.5 186.3 4.9 187.1 5.2C187.8 5.5 188.5 5.8 189.3 5.9C190 6 190.9 5.9 191.5 5.8C192.2 5.6 192.9 5.3 193.3 4.9C193.8 4.4 194.2 3.8 194.5 3.2C194.7 2.6 194.8 1.8 194.6 1.2C194.4 0.6 194 0.2 193.4 -0.1C192.9 -0.5 192 -0.7 191.2 -0.8C190.5 -0.9 189.6 -0.8 188.9 -0.7C188.3 -0.5 187.7 -0.3 187.2 0C186.6 0.2 186.2 0.6 185.8 0.9C185.5 1.1 185.4 1.5 185 1.6C184.7 1.6 184.1 1.2 183.6 1.2C183 1.2 181.6 1.4 181.5 1.6ZM182.1 -3.6C182 -3.9 182.5 -4.5 183 -4.8C183.4 -5.1 184.2 -5.4 185 -5.4C185.8 -5.5 186.8 -5.4 187.5 -5.3C188.2 -5.1 189 -4.9 189.5 -4.6C189.9 -4.4 190.5 -4 190.4 -3.8C190.3 -3.6 189.3 -3.6 188.6 -3.4C187.9 -3.3 186.9 -3.2 186.1 -3.1C185.3 -3 184.5 -2.9 183.8 -3C183.2 -3.1 182.3 -3.3 182.1 -3.6ZM186.6 -6.8C186.5 -7.2 187.2 -7.8 187.7 -8C188.1 -8.3 188.9 -8.2 189.2 -8.4C189.6 -8.6 189.5 -9.1 189.8 -9.4C190.1 -9.7 190.6 -10.1 191.1 -10.3C191.6 -10.5 192.3 -10.7 192.9 -10.7C193.4 -10.7 193.9 -10.4 194.3 -10.1C194.8 -9.8 195.3 -9.3 195.5 -8.8C195.7 -8.2 195.6 -7.5 195.4 -7C195.2 -6.5 194.8 -6.1 194.3 -5.8C193.8 -5.5 193.2 -5.3 192.5 -5.2C191.8 -5.1 190.7 -5.2 190 -5.4C189.3 -5.5 188.6 -5.7 188 -6C187.5 -6.2 186.7 -6.5 186.6 -6.8ZM199.4 8.5C199.7 8.3 201.1 8.9 202.1 9.2C203 9.5 204 9.8 205 10.2C206 10.5 207.1 10.7 208 11.1C208.9 11.5 209.8 11.9 210.4 12.5C211 13.1 211.7 14.1 211.7 14.8C211.8 15.6 211.4 16.5 210.8 17C210.3 17.6 209.3 18.1 208.5 18.1C207.8 18.2 206.9 17.8 206.3 17.5C205.7 17.2 205.1 16.6 204.6 16.1C204.1 15.7 203.7 15.4 203.2 14.8C202.7 14.2 202.1 13.4 201.6 12.7C201.1 12 200.6 11.3 200.2 10.6C199.9 9.9 199.1 8.8 199.4 8.5ZM202.2 -1.1C202.5 -1.7 204 -2.9 204.9 -3.6C205.9 -4.4 207.2 -5.2 208.1 -5.7C208.9 -6.1 209.2 -6.4 209.9 -6.3C210.5 -6.3 211.1 -5.7 211.8 -5.4C212.5 -5.2 214.1 -5.1 214.3 -4.8C214.5 -4.4 213.5 -3.9 212.9 -3.4C212.4 -2.9 211.2 -2.2 211.1 -1.7C210.9 -1.2 211.8 -0.8 212.2 -0.4C212.6 0 213.5 0.5 213.4 0.9C213.3 1.4 212.4 2.1 211.6 2.3C210.7 2.5 209.3 2.5 208.3 2.3C207.3 2.2 206.1 2 205.3 1.7C204.5 1.3 203.9 1 203.4 0.5C202.9 0.1 202 -0.4 202.2 -1.1ZM200.9 -11.4C200.7 -11.7 201.4 -13.1 201.8 -13.9C202.3 -14.7 202.9 -15.5 203.5 -16.3C204.1 -17 204.9 -17.5 205.4 -18.1C205.9 -18.8 206.2 -19.4 206.5 -20.1C206.8 -20.7 206.6 -21.5 206.9 -22C207.2 -22.6 207.8 -23.2 208.2 -23.5C208.7 -23.7 209.3 -23.6 209.7 -23.4C210.1 -23.1 210.5 -22.5 210.6 -21.8C210.7 -21.1 210.6 -19.9 210.4 -19.1C210.3 -18.2 210 -17.5 209.5 -16.9C209.1 -16.2 208.4 -15.6 207.7 -15C206.9 -14.4 205.8 -13.9 205.1 -13.4C204.3 -12.9 203.7 -12.4 203 -12C202.3 -11.7 201.1 -11.1 200.9 -11.4ZM223.2 15.3C222.7 14.9 222 12.8 221.5 11.5C220.9 10.1 220.3 8.8 220 7.4C219.7 6 218.9 3.7 219.5 3.1C220.1 2.5 222.4 3.8 223.7 3.9C225.1 3.9 226.4 3.7 227.5 3.6C228.6 3.5 229.8 2.7 230 3.3C230.2 3.8 229.3 5.5 228.8 6.9C228.2 8.4 227.4 10.6 226.7 11.8C226 13.1 225.4 13.9 224.8 14.4C224.2 15 223.8 15.8 223.2 15.3ZM218.7 -3.2C218.6 -4 220.5 -4.5 221.6 -5.1C222.6 -5.6 223.9 -6.4 225.2 -6.6C226.5 -6.7 228.1 -6.2 229.4 -5.8C230.7 -5.4 232.7 -4.7 233 -4.1C233.3 -3.4 231.8 -2.5 231.1 -1.9C230.5 -1.3 229.8 -0.8 229 -0.3C228.2 0.2 227.5 1 226.4 1C225.3 1 223.5 0.5 222.2 -0.2C221 -1 218.8 -2.4 218.7 -3.2ZM221.1 -9.6C220.7 -10.1 220.9 -12.4 221.1 -13.6C221.3 -14.8 221.7 -16 222.1 -16.8C222.5 -17.6 222.9 -18.5 223.4 -18.5C224 -18.4 224.7 -17.3 225.3 -16.6C226 -15.8 226.7 -14.8 227.4 -13.9C228 -13.1 228.9 -12 229.2 -11.3C229.6 -10.6 229.9 -9.9 229.4 -9.8C228.9 -9.7 227.2 -10.4 226.2 -10.5C225.2 -10.7 224.3 -10.8 223.4 -10.7C222.6 -10.5 221.5 -9.1 221.1 -9.6ZM235.3 14.6C235 14.1 235 13.1 235.2 12.4C235.4 11.7 235.7 11 236.3 10.4C236.9 9.9 238 9.3 238.9 8.9C239.8 8.4 240.7 8.1 241.8 7.8C242.8 7.5 243.9 7.3 245 7.3C246.2 7.2 248.4 7.1 248.8 7.5C249.2 7.9 248 9.1 247.4 9.9C246.7 10.7 245.9 11.6 245 12.3C244.1 12.9 242.8 13.3 241.9 13.8C241 14.3 240.3 15.1 239.5 15.4C238.7 15.7 237.7 15.9 237 15.7C236.3 15.6 235.6 15.2 235.3 14.6ZM235.9 1.1C235.5 0.7 236.4 -0.3 236.8 -1C237.2 -1.8 238.2 -2.5 238.2 -3.2C238.2 -3.9 237.3 -4.4 236.8 -5.1C236.4 -5.7 235.3 -6.6 235.7 -6.9C236.1 -7.2 238.2 -7.1 239.5 -6.9C240.7 -6.7 242.2 -6.3 243.4 -5.9C244.6 -5.5 246 -4.7 246.8 -4.4C247.6 -4.1 248.5 -4.2 248.3 -3.8C248.1 -3.4 246.6 -2.7 245.7 -2C244.7 -1.3 243.8 -0.3 242.7 0.3C241.7 0.9 240.5 1.5 239.4 1.6C238.3 1.8 236.4 1.6 235.9 1.1ZM235.2 -18.2C235.2 -19 235.7 -20.3 236.1 -20.9C236.6 -21.4 237.3 -21.6 237.9 -21.5C238.5 -21.4 238.9 -20.6 239.6 -20.2C240.3 -19.7 241.4 -19.3 242.2 -18.7C243.1 -18.2 244.1 -17.5 244.9 -16.8C245.7 -16.1 246.4 -15.3 247 -14.7C247.5 -14 248.4 -13.4 248.1 -13.1C247.8 -12.8 246.2 -12.7 245.1 -12.8C244 -12.9 242.7 -13.2 241.6 -13.5C240.6 -13.8 239.6 -14 238.7 -14.5C237.8 -14.9 236.9 -15.5 236.3 -16.1C235.7 -16.7 235.2 -17.4 235.2 -18.2ZM251.3 8.2C251.2 8.3 252.7 8.5 253.2 8.8C253.8 9.1 254.2 9.7 254.6 10.1C255.1 10.6 255.4 11.7 255.8 11.7C256.1 11.7 256.7 10.8 256.6 10.3C256.6 9.8 256 9.1 255.5 8.7C255 8.3 254.2 7.9 253.5 7.8C252.8 7.7 251.3 8 251.3 8.2ZM250.6 -13.2C250.2 -13.3 250.2 -14.8 250.3 -15.7C250.4 -16.6 250.9 -17.7 251.2 -18.4C251.6 -19.1 252.2 -19.9 252.6 -19.8C253 -19.7 253.4 -18.8 253.5 -18C253.5 -17.2 253.5 -15.8 253 -15C252.5 -14.2 251.1 -13.1 250.6 -13.2ZM253.1 -1.2C252.8 -1.6 252.7 -2.6 253 -3C253.3 -3.4 254.2 -3.8 254.8 -3.9C255.4 -3.9 256.4 -3.6 256.8 -3.3C257.2 -2.9 257.4 -2.1 257.2 -1.7C256.9 -1.3 255.8 -0.9 255.1 -0.9C254.4 -0.8 253.5 -0.9 253.1 -1.2ZM262.5 5.4C262.1 5.2 261.9 4.4 261.8 3.8C261.8 3.3 261.9 2.4 262.2 2.1C262.5 1.8 263.3 1.7 263.7 2C264.1 2.2 264.5 3 264.6 3.5C264.6 4 264.3 4.7 264 5C263.6 5.3 262.8 5.6 262.5 5.4ZM260.7 -1.7C260.2 -2 260.3 -3 260.5 -3.5C260.7 -4 261.4 -4.7 261.9 -4.7C262.3 -4.7 263.1 -4 263.3 -3.6C263.5 -3.1 263.6 -2.1 263.2 -1.8C262.7 -1.5 261.1 -1.5 260.7 -1.7ZM261.9 -5.9C261.5 -6.2 261.4 -7.5 261.6 -8.2C261.8 -8.9 262.4 -9.8 263 -9.9C263.5 -10 264.4 -9.3 264.6 -8.7C264.8 -8.2 264.7 -7 264.2 -6.5C263.8 -6 262.4 -5.6 261.9 -5.9ZM265.2 -2.2C264.9 -2.4 264.7 -2.9 265 -3.2C265.3 -3.5 266.3 -3.8 267.1 -3.8C267.8 -3.9 269 -3.9 269.6 -3.7C270.1 -3.5 270.4 -2.9 270.2 -2.6C270.1 -2.3 269.3 -1.8 268.7 -1.7C268.1 -1.6 267.3 -1.8 266.7 -1.9C266.1 -1.9 265.5 -2 265.2 -2.2ZM267.6 6.5C267.3 6.1 267 4.9 267 4.2C267.1 3.4 267.3 2.2 267.7 2C268.1 1.7 269 2.1 269.4 2.6C269.8 3.1 270 4.3 270 4.9C270 5.5 269.6 6.1 269.2 6.3C268.8 6.6 268 6.8 267.6 6.5Z"/>
+<text class="lab" x="200" y="464">two spoons a day</text>
+<circle class="pa-st" cx="24" cy="486" r="9"/><text class="ax pa-n" x="24" y="490" text-anchor="middle">8</text>
+<text class="lab strong" x="44" y="490">A master teacher</text>
+<text class="lab" x="44" y="506">in the scheme, after a State Award</text>
+</svg>
+<div>
+<p class="pp-k">In the carvers’ words</p>
+<ul class="pp-list">
+<li><span class="pp-who">Stations 1 and 2</span><span class="s" data-src="ff2eeb78">An Udayagiri artisan said a new artisan first gets an ID card sent to the Tirupati office, and when 20 or 30 girls want to learn, the DCH office in Tirupati gives them a training scheme.</span></li>
+<li><span class="pp-who">Visitors</span><span class="s" data-src="ac782f9a">An Udayagiri artisan said students from the NIFT college in Hyderabad come to Udayagiri, where the artisans explain and show the work and train them daily for 10 days.</span></li>
+<li><span class="pp-who">Station 5</span><span class="s" data-src="756ac011">The Centre’s report says an apprentice may use templates, video and measurements as aids, but must still learn to choose the material, how its grain responds, how to control force, how to correct a mistake and when a piece is complete.</span></li>
+<li><span class="pp-who">Station 6</span><span class="s" data-src="528e9634">Udayagiri’s artisans received six months of training from government-affiliated experts on how to use modern tool sets and files, the Centre’s toolkit documentation records.</span> <span class="s" data-src="4b0f5f4d">An artisan said the government trainer warned that old-fashioned tools would bring pain to their hands, and that the handicrafts office then gave them a whole tool set.</span> <span class="s" data-src="47d020f7">Another said the set came after the six months of training, all in one bag, a small saw among its tools.</span></li>
+<li><span class="pp-who">Station 7</span><span class="s" data-src="f3fd178d">An Udayagiri artisan told the Centre that the carvers work about six hours a day at the factory, starting at 10 in the morning.</span> <span class="s" data-src="ff9b03ba">A carver makes four neem combs in a day, or two spoons, the same artisan said.</span> <span class="s" data-src="f81f09c7">The carvers work in batches rather than one or two pieces a day: in 10 days perhaps 50 pieces, and one person 100, an artisan told the Centre.</span></li>
+<li><span class="pp-who">Station 8</span><span class="s" data-src="ea66015c">An Udayagiri artisan at the Centre’s 2026 workshop said they received a State Award, and that because of it they were also made a master teacher in the scheme.</span></li>
+</ul>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">The bars share one scale of days; a lighter end marks the second of the two numbers an artisan gave. The six months, the working day and the teacher’s role are stations without a bar, because they run past the scale. The spoons copy the traced handle of <a class="kv-figref inline" href="#fig-grain-turn" data-fig-ref></a>, not to scale.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 8 stations</summary><div class="fig-scroll" role="region" aria-label="The stations, as a table" tabindex="0"><table><caption>The path into the craft, as the artisans and the Centre’s documents give it</caption><thead><tr><th scope="col">Station</th><th scope="col">What happens</th><th scope="col">How long</th></tr></thead><tbody>
+<tr><td>1</td><td>An ID card is sent to the Tirupati office</td><td>not given</td></tr>
+<tr><td>2</td><td>The DCH office in Tirupati gives a training scheme for 20 or 30 girls</td><td>not given</td></tr>
+<tr><td>3</td><td>Draws with paper and pencil</td><td>3 or 4 days</td></tr>
+<tr><td>4</td><td>Watches the carving</td><td>4 or 5 days</td></tr>
+<tr><td>For comparison</td><td>NIFT Hyderabad students trained at Udayagiri</td><td>10 days</td></tr>
+<tr><td>5</td><td>A tool is put in her hands</td><td></td></tr>
+<tr><td>6</td><td>Training in modern tool sets and files, then a tool set in one bag</td><td>six months</td></tr>
+<tr><td>7</td><td>A day at the factory: two spoons, or four neem combs</td><td>about six hours, from 10 a.m.</td></tr>
+<tr><td>8</td><td>A master teacher in the scheme, after a State Award</td><td></td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-counts" data-facts="38d032f1 ba5e843c 1d29eb93 69e7062d bbe02f61 9f8f645f 038a4b24" aria-labelledby="fig-ppl-counts-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-counts-t">How many carve? Seven counts, each of something different</h3>
+<p class="chart-dek"><span class="s" data-src="5eba3185">The Centre’s report lists the number and distribution of active artisans among its immediate gaps.</span></p>
+</figcaption>
+<div class="fig-body"><div class="pp-grid">
+<svg viewBox="0 0 328 400" data-fit role="img" aria-labelledby="fig-ppl-counts-st fig-ppl-counts-sd"><title id="fig-ppl-counts-st">Seven counts on one scale, grouped by what each counts</title><desc id="fig-ppl-counts-sd">One horizontal scale from 0 to 400 people or families. Families: Incredible India, over a hundred, a dot at 100 with an arrow onward; The Hans India in 2023, 200-odd, a dot at 200; Outlook Traveller in 2024, about 400, a dot at 400. People at the work: the Centre’s 2026 workshop, a bar of 380 women and a short lighter bar of 20 men, ending at 400; The Hans India in 2023, about 400 artisans, a dot at 400; Deccan Chronicle in 2026, a cluster built for around 300 artisans, a dashed open diamond at 300. One self-help group: the GI application, 15 to 20 members, a short bar from 15 to 20, in each of about seven groups.</desc>
+<line class="ct-grid" x1="16" y1="30" x2="16" y2="394"/><line class="ct-grid" x1="82" y1="30" x2="82" y2="394"/><line class="ct-grid" x1="148" y1="30" x2="148" y2="394"/><line class="ct-grid" x1="214" y1="30" x2="214" y2="394"/><line class="ct-grid" x1="280" y1="30" x2="280" y2="394"/>
+<text class="ax" x="16" y="22" text-anchor="middle">0</text><text class="ax" x="82" y="22" text-anchor="middle">100</text><text class="ax" x="148" y="22" text-anchor="middle">200</text><text class="ax" x="214" y="22" text-anchor="middle">300</text><text class="ax" x="280" y="22" text-anchor="middle">400</text>
+<text class="lab k" x="16" y="50">FAMILIES</text>
+<text class="lab" x="16" y="72">Incredible India: over a hundred</text>
+<circle class="ct-dot" cx="82" cy="84" r="5"/><path class="ct-more" d="M88 84H104"/><path class="ct-tip" d="M104 80L111 84L104 88Z"/>
+<text class="lab" x="16" y="106">The Hans India, 2023: 200-odd</text>
+<circle class="ct-dot" cx="148" cy="118" r="5"/>
+<text class="lab" x="16" y="140">Outlook Traveller, 2024: about 400</text>
+<circle class="ct-dot" cx="280" cy="152" r="5"/>
+<line class="ct-sep" x1="16" y1="170" x2="312" y2="170"/>
+<text class="lab k" x="16" y="190">PEOPLE AT THE WORK</text>
+<text class="lab" x="16" y="212">The Centre’s workshop, 2026: 380 + 20</text>
+<rect class="ct-w" x="16" y="219" width="250.8" height="10"/>
+<rect class="ct-m" x="266.8" y="219" width="13.2" height="10"/>
+<text class="lab" x="20" y="244">women</text><text class="lab" x="312" y="244" text-anchor="end">men</text>
+<text class="lab" x="16" y="266">The Hans India, 2023: about 400</text>
+<circle class="ct-dot" cx="280" cy="278" r="5"/>
+<text class="lab" x="16" y="300">Deccan Chronicle, 2026: built for 300</text>
+<path class="ct-cap" d="M214 304L220 312L214 320L208 312Z"/>
+<line class="ct-sep" x1="16" y1="330" x2="312" y2="330"/>
+<text class="lab k" x="16" y="350">ONE SELF-HELP GROUP</text>
+<text class="lab" x="16" y="372">GI application, 2016: 15 to 20 members</text>
+<rect class="ct-band" x="25.9" y="380" width="3.3" height="10"/>
+<text class="lab" x="40" y="390">in each of around seven groups</text>
+</svg>
+<div>
+<p class="pp-k">Families</p>
+<ul class="pp-list">
+<li><span class="pp-who">Incredible India</span><span class="s" data-src="38d032f1">Over a hundred families make Udayagiri’s wooden cutlery, and women have dominated the work for many years.</span></li>
+<li><span class="pp-who">The Hans India, 2023</span><span class="s" data-src="ba5e843c">The Hans India reports that 200-odd families depend on the craft but have not made profits, lacking technical and marketing skills and support to widen their marketing network.</span></li>
+<li><span class="pp-who">Outlook Traveller, 2024</span><span class="s" data-src="1d29eb93">Outlook Traveller reports that about 400 families in Udayagiri practise the craft.</span></li>
+</ul>
+<p class="pp-k">People at the work</p>
+<ul class="pp-list">
+<li><span class="pp-who">The Hans India, 2023</span><span class="s" data-src="bbe02f61">The Hans India was told that about 400 artisans are involved in making the cutlery in Udayagiri.</span></li>
+<li><span class="pp-who">Deccan Chronicle, 2026</span><span class="s" data-src="9f8f645f">The government has established a handicrafts cluster at Udayagiri with facilities meant to support around 300 artisans.</span></li>
+</ul>
+<p class="pp-k">The women’s groups</p>
+<ul class="pp-list">
+<li><span class="pp-who">GI application, 2016</span><span class="s" data-src="038a4b24">The GI application says Udayagiri’s women have formed around seven self-help groups, Sazida, Asifa, Irfan, Arif, Sujana, Bhavana and Shakir, each with around 15 to 20 members.</span></li>
+</ul>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">Each mark sits at the number its source gives, labelled with the source and the year of its record. An arrow marks “over”; the dashed diamond is the cluster’s planned capacity, not a head count. The artisan’s 380 women and 20 men, told at the head of this chapter, are drawn end to end.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 7 counts</summary><div class="fig-scroll" role="region" aria-label="The counts, as a table" tabindex="0"><table><caption>Counts of the craft’s people, by what each counts</caption><thead><tr><th scope="col">Counts</th><th scope="col">Number</th><th scope="col">Source</th></tr></thead><tbody>
+<tr><td>Families</td><td>over a hundred</td><td>Incredible India</td></tr>
+<tr><td>Families</td><td>200-odd</td><td>The Hans India, 2023</td></tr>
+<tr><td>Families</td><td>about 400</td><td>Outlook Traveller, 2024</td></tr>
+<tr><td>People at the work</td><td>380 women and 20 men</td><td>an artisan at the Centre’s workshop, 2026</td></tr>
+<tr><td>Artisans</td><td>about 400</td><td>The Hans India, 2023</td></tr>
+<tr><td>Artisans the cluster is built for</td><td>around 300</td><td>Deccan Chronicle, 2026</td></tr>
+<tr><td>Members of one self-help group</td><td>around 15 to 20, in around seven groups</td><td>GI application, 2016</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-body" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-ppl-body.js" data-facts="f0fbb514 b2996eb6 0ff11413 9bdd40cb 146983d1 1c108c66 a4f16623 87c17909 3620ea05 ee18548b" aria-labelledby="fig-ppl-body-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-body-t">The bench’s own loads, marked on a carver traced from the Centre’s film</h3>
+<p class="chart-dek"><span class="s" data-src="d3f6d5cb">The Centre’s workshop images show close, visually demanding handwork, with the piece held near the body and repeatedly repositioned.</span></p>
+</figcaption>
+<div class="fig-body"><div class="bd-grid">
+<div class="bd-draw">
+<svg viewBox="0 0 328 252" data-fit role="img" aria-labelledby="fig-ppl-body-st fig-ppl-body-sd"><title id="fig-ppl-body-st">An Udayagiri carver seated on a mat, traced from the Centre’s film, with nine places where the work loads the body</title><desc id="fig-ppl-body-sd">A woman in glasses and a headscarf, traced from a still of the Centre’s film, sits cross-legged on a mat and holds a rough-carved spoon close to her body in both hands, her head bowed over it. Nine places are marked. A hatched ring marks a load the Centre’s report names but no one has measured: the eyes, the ears, the neck, the lower back, the wrists and forearms, and the fingers and thumb. A solid red dot marks what the artisans themselves said: the nose and mouth, for the dust of the paper machine; loose cloth, caught by that machine; the lower back, for how learners are taught to sit; the fingers, which the tools cut at first; and the legs, which a tool can strike.</desc>
+<defs><pattern id="fig-ppl-body-none" width="4" height="4" patternUnits="userSpaceOnUse"><path class="bd-hatch" d="M0 0L4 4M4 0L0 4"/></pattern></defs>
+<g transform="translate(164 14) scale(0.55) translate(-430 -72)">
+<path class="bd-mat" d="M226 480H634V492H226Z"/>
+<path class="bd-garment" d="M362 232C347 258 342 298 349 334C324 344 291 352 264 371C245 386 236 413 236 444L236 486L624 486C624 456 617 420 609 392C606 364 607 300 604 252C600 230 588 214 572 204L440 176Z"/>
+<path class="bd-line" d="M262 430C300 412 360 404 420 410M470 452C520 446 570 448 612 458"/>
+<path class="bd-scarf" d="M505 72C532 72 552 88 560 112C566 138 567 166 576 186C592 200 602 216 607 242C611 290 609 380 604 446C594 450 580 450 572 446C571 410 572 370 570 344C548 338 528 332 500 332C474 336 446 334 418 330C400 326 390 312 383 296C372 270 365 242 369 214C374 196 392 180 422 166C440 158 448 150 450 128C454 100 470 80 505 72Z"/>
+<path class="bd-face" d="M505 106C530 106 546 128 546 160C546 196 531 226 506 228C482 226 467 196 467 160C467 128 482 106 505 106Z"/>
+<path class="bd-glass" d="M463 158C470 155 490 155 498 159C499 168 497 177 492 180C484 182 471 182 466 178C462 172 462 164 463 158ZM506 160C514 157 534 157 541 161C542 170 540 179 535 182C527 184 514 184 509 180C505 174 505 166 506 160ZM498 162L506 163"/>
+<path class="bd-line" d="M350 334C366 342 392 352 432 362 M606 352C598 370 572 380 528 388"/>
+<path class="bd-spoon" d="M386 398C410 394 440 392 462 393C468 386 482 385 492 390C500 396 498 406 488 410C478 413 466 410 461 404C440 405 410 405 386 403Z"/>
+<path class="bd-hand" d="M432 340C442 326 462 322 474 330C482 340 482 356 476 368C470 378 456 386 442 382C430 376 424 360 432 340Z"/>
+<path class="bd-hand" d="M470 372C484 362 506 360 520 368C530 378 530 396 522 408C512 418 494 422 480 416C468 408 462 390 470 372Z"/>
+<path class="bd-line" d="M440 344C450 339 462 339 472 343M437 356C449 351 462 351 475 355M474 386C487 381 501 381 514 385M473 398C486 393 501 393 516 397"/>
+</g>
+<g data-r="eyes"><path class="bd-ld" d="M34 56L179.4 67.9"/><circle class="bd-ringbg" cx="179.4" cy="67.9" r="5.5"/><circle class="bd-ring" cx="179.4" cy="67.9" r="5.5"/><text class="lab strong" x="4" y="60">eyes</text></g>
+<g data-r="mouth"><path class="bd-ld" d="M269 80L204.7 88.3"/><circle class="bd-ringbg" cx="204.7" cy="88.3" r="5.5"/><circle class="bd-ring" cx="204.7" cy="88.3" r="5.5"/><circle class="bd-dot" cx="204.7" cy="88.3" r="3.2"/><text class="lab strong" x="324" y="84" text-anchor="end">nose and</text><text class="lab strong" x="324" y="98" text-anchor="end">mouth</text></g>
+<g data-r="ears"><path class="bd-ld" d="M294 48L238.8 56.9"/><circle class="bd-ringbg" cx="238.8" cy="56.9" r="5.5"/><circle class="bd-ring" cx="238.8" cy="56.9" r="5.5"/><text class="lab strong" x="324" y="52" text-anchor="end">ears</text></g>
+<g data-r="neck"><path class="bd-ld" d="M294 116L205.3 106.4"/><circle class="bd-ringbg" cx="205.3" cy="106.4" r="5.5"/><circle class="bd-ring" cx="205.3" cy="106.4" r="5.5"/><text class="lab strong" x="324" y="120" text-anchor="end">neck</text></g>
+<g data-r="cloth"><path class="bd-ld" d="M250 146L256.4 139.4"/><circle class="bd-dot" cx="256.4" cy="139.4" r="3.2"/><text class="lab strong" x="324" y="150" text-anchor="end">loose cloth</text></g>
+<g data-r="back"><path class="bd-ld" d="M72 136L132.1 139.4"/><circle class="bd-ringbg" cx="132.1" cy="139.4" r="5.5"/><circle class="bd-ring" cx="132.1" cy="139.4" r="5.5"/><circle class="bd-dot" cx="132.1" cy="139.4" r="3.2"/><text class="lab strong" x="4" y="140">lower back</text></g>
+<g data-r="wrists"><path class="bd-ld" d="M72 172L158.5 173.5"/><circle class="bd-ringbg" cx="158.5" cy="173.5" r="5.5"/><circle class="bd-ring" cx="158.5" cy="173.5" r="5.5"/><text class="lab strong" x="4" y="176">wrists and</text><text class="lab strong" x="4" y="190">forearms</text></g>
+<g data-r="fingers"><path class="bd-ld" d="M262 180L187.1 161.4"/><circle class="bd-ringbg" cx="187.1" cy="161.4" r="5.5"/><circle class="bd-ring" cx="187.1" cy="161.4" r="5.5"/><circle class="bd-dot" cx="187.1" cy="161.4" r="3.2"/><text class="lab strong" x="324" y="184" text-anchor="end">fingers</text><text class="lab strong" x="324" y="198" text-anchor="end">and thumb</text></g>
+<g data-r="legs"><path class="bd-ld" d="M34 222L109 216.4"/><circle class="bd-dot" cx="109" cy="216.4" r="3.2"/><text class="lab strong" x="4" y="226">legs</text></g>
+</svg>
+<ul class="fig-legend bd-leg">
+<li><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="bd-ringbg" cx="7" cy="7" r="5.5"/><circle class="bd-ring" cx="7" cy="7" r="5.5"/></svg>Named in the Centre’s report; not measured at Udayagiri</li>
+<li><svg viewBox="0 0 14 14" aria-hidden="true" focusable="false"><circle class="bd-dot" cx="7" cy="7" r="4"/></svg>Told by Udayagiri’s artisans</li>
+</ul>
+<div class="fig-key bd-keys" role="toolbar" aria-label="Find a place on the body" hidden><button type="button" aria-pressed="false" data-r="eyes">Eyes</button><button type="button" aria-pressed="false" data-r="mouth">Nose and mouth</button><button type="button" aria-pressed="false" data-r="ears">Ears</button><button type="button" aria-pressed="false" data-r="neck">Neck</button><button type="button" aria-pressed="false" data-r="cloth">Loose cloth</button><button type="button" aria-pressed="false" data-r="back">Lower back</button><button type="button" aria-pressed="false" data-r="wrists">Wrists and forearms</button><button type="button" aria-pressed="false" data-r="fingers">Fingers and thumb</button><button type="button" aria-pressed="false" data-r="legs">Legs</button></div>
+<figure class="plate bd-still" id="pic-ppl-seated-carver">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-960.jpg 960w" sizes="(min-width: 1024px) 480px, 100vw" width="960" height="486" alt="A woman in glasses and a patterned headscarf sits cross-legged on a rug, head bowed, working at a pale rough-carved spoon held in both hands in her lap; finished pieces lie on the rug beside her." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The still the drawing is traced from: an Udayagiri artisan cleaning the rough surface of a spoon, seated at the work.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
+</figure>
+</div>
+<div class="bd-text">
+<p class="pp-k">In the artisans’ words</p>
+<div class="bd-card"><p class="pp-who">Loose cloth</p><p><span class="s" data-src="146983d1">Since a worker’s saree was caught and pulled by the paper machine, an artisan said, the women go to it in a uniform kurta, with a cap on the head and a mask, never a loose dupatta.</span> <span class="s" data-src="bea9a04a">An Udayagiri artisan said the paper machines in their factory came from the Central Government through the Tirupati head office, which brought five or six machines for them.</span></p></div>
+<div class="bd-card"><p class="pp-who">Legs</p><p><span class="s" data-src="ee18548b">An Udayagiri artisan said that sometimes, while working, a tool hits the leg and pierces it.</span> <span class="s" data-src="bc678a5f">The carvers once had an insurance scheme for their work that paid for illness and surgery, an artisan said, but it has been closed and they now have no insurance.</span></p></div>
+<div class="bd-card"><p class="pp-who">Nose and mouth</p><p><span class="s" data-src="b2996eb6">An Udayagiri artisan said wood dust from the paper machine goes into the eyes, nose and mouth and brings coughing, so the women wear glasses and a mask.</span></p></div>
+<div class="bd-card"><p class="pp-who">Fingers and thumb</p><p><span class="s" data-src="09a4da9b">An Udayagiri artisan said the tools cut everyone at first, nervous new workers most, and that carvers should talk less and keep their eyes fixed on the work.</span></p></div>
+<div class="bd-card"><p class="pp-who">Lower back</p><p><span class="s" data-src="a4f16623">An Udayagiri artisan said learners are taught how to sit and hold the tools, because the work cannot be done standing, and sitting on a big mat is good.</span></p></div>
+<p class="pp-k">Named in the Centre’s report</p>
+<ul class="bd-lines">
+<li><span class="pp-who">The work</span><span class="s" data-src="49b406d0">Udayagiri’s work combines forceful shaping, repetitive filing and sanding, a precision grip, close sight and some powered tools.</span></li>
+<li><span class="pp-who">Eyes</span><span class="s" data-src="f0fbb514">Fine piercing, motif cutting and final cleaning need close sight, and poor light may bring the face closer.</span></li>
+<li><span class="pp-who">Neck</span><span class="s" data-src="9bdd40cb">Bending forward to look closely is a likely load on the neck.</span></li>
+<li><span class="pp-who">Lower back</span><span class="s" data-src="1c108c66">Low seats, forward bending and no support may load the lower back.</span></li>
+<li><span class="pp-who">Wrists and forearms</span><span class="s" data-src="87c17909">Repeated filing, carving, drilling and sanding are likely loads on the wrist and forearm.</span></li>
+<li><span class="pp-who">Fingers and thumb</span><span class="s" data-src="3620ea05">A pinch grip on small tools and narrow blanks is a likely load on the fingers and thumb.</span></li>
+<li><span class="pp-who">Ears</span><span class="s" data-src="0ff11413">The electric cutting, drilling and abrasive machines are documented, but not their noise.</span></li>
+</ul>
+<p class="bd-nm">What no one has measured at the bench stands with each chapter’s open question in <a href="#not-measured">What nobody has measured</a>.</p>
+</div></div></div>
+<div class="fig-foot">
+<p class="fig-cap">Traced from the Centre’s film, simplified and not to scale; the places are marked where the report or the artisans put each load, never where a measurement was taken, since none was.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 9 places</summary><div class="fig-scroll" role="region" aria-label="The places, as a table" tabindex="0"><table><caption>Where the work loads the body at Udayagiri, and who says so</caption><thead><tr><th scope="col">Place</th><th scope="col">Load</th><th scope="col">Who says so</th><th scope="col">Measured at Udayagiri</th></tr></thead><tbody>
+<tr><td>Eyes</td><td>Close sight for fine work; poor light</td><td>the Centre’s report</td><td>no</td></tr>
+<tr><td>Nose and mouth</td><td>Dust from the paper machine; coughing</td><td>an artisan; the report on masks</td><td>no</td></tr>
+<tr><td>Ears</td><td>Noise of the powered machines</td><td>the Centre’s report</td><td>no</td></tr>
+<tr><td>Neck</td><td>Forward bending for close inspection</td><td>the Centre’s report</td><td>no</td></tr>
+<tr><td>Loose cloth</td><td>Caught by the paper machine</td><td>an artisan</td><td>not a measure</td></tr>
+<tr><td>Lower back</td><td>Low seating, forward bending, no support</td><td>the report; an artisan on sitting</td><td>no</td></tr>
+<tr><td>Wrists and forearms</td><td>Repeated filing, carving, drilling, sanding; vibration</td><td>the Centre’s report</td><td>no</td></tr>
+<tr><td>Fingers and thumb</td><td>Pinch grip, small tools, narrow blanks; cuts</td><td>the report; an artisan</td><td>no</td></tr>
+<tr><td>Legs</td><td>A tool strikes and pierces the leg</td><td>an artisan</td><td>not a measure</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+<div class="spread"><figure class="kv-fig wide" id="fig-ppl-dust" data-facts="15c0404c 4d559ebf c71584ff e8e4d087 c58555f0 c8367aa8" aria-labelledby="fig-ppl-dust-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-ppl-dust-t">Measured only elsewhere: wood dust, lungs, aches and accidents, each with its place</h3>
+<p class="chart-dek">Each number is drawn once, on the scales, labelled with the place its study measured; the list beside them says who was studied. The hatched rows are Udayagiri’s: for its benches no source gives a reading.</p>
+</figcaption>
+<div class="fig-body"><div class="pp-grid">
+<svg viewBox="0 0 328 642" data-fit role="img" aria-labelledby="fig-ppl-dust-st fig-ppl-dust-sd"><title id="fig-ppl-dust-st">Numbers measured in other places’ workshops, each labelled with its place, beside Udayagiri’s missing readings</title><desc id="fig-ppl-dust-sd">Above, wood dust in the air on a scale from 0 to 10 milligrams per cubic metre: IARC reports machine sanding in furniture and cabinet making frequently above 5, drawn as an arrow from 5 onward; Udayagiri’s paper machine is a cross-hatched band, with no reading. Below, shares of the workers studied, on a scale from 0 to 100 per cent. Woodworkers in Tamil Nadu, 2024: COPD 10.5 per cent, lung function impaired 40. A 2026 study of 100 wood-carving artisans that names no place: symptoms in the lower back 85 per cent, shoulders 85, wrists and hands 80, neck 65, and 90 per cent of postures scored 5 to 7 on the RULA scale. Wood workers in Mumbai, 2019: musculoskeletal pain 52 per cent. La Xuyen woodcraft village in Vietnam, 2022: 98.7 per cent had had an occupational accident, and hand and foot injuries were 87.3 per cent of the injuries. Last, Udayagiri, a cross-hatched band: no reading for any of these.</desc>
+<defs><pattern id="fig-ppl-dust-none" width="6" height="6" patternUnits="userSpaceOnUse"><path class="du-hatch" d="M0 0L6 6M6 0L0 6"/></pattern></defs>
+<text class="lab k" x="16" y="16">WOOD DUST IN THE AIR, MG PER M³</text>
+<text class="lab strong" x="16" y="40">IARC: machine sanding in furniture</text>
+<text class="lab" x="16" y="55">and cabinet making, frequently above 5</text>
+<line class="du-arrow" x1="164" y1="66" x2="292" y2="66"/><path class="du-tip" d="M292 60L302 66L292 72Z"/>
+<text class="lab strong" x="16" y="94">Udayagiri’s paper machine: no reading</text>
+<rect class="du-none" x="16" y="101" width="296" height="10"/>
+<line class="du-ref" x1="164" y1="58" x2="164" y2="74"/><line class="du-ref" x1="164" y1="98" x2="164" y2="116"/>
+<line class="du-axl" x1="16" y1="120" x2="312" y2="120"/><line class="du-axl" x1="16" y1="120" x2="16" y2="125"/><line class="du-axl" x1="164" y1="120" x2="164" y2="125"/><line class="du-axl" x1="312" y1="120" x2="312" y2="125"/>
+<text class="ax" x="16" y="138" text-anchor="middle">0</text><text class="ax" x="164" y="138" text-anchor="middle">5</text><text class="ax" x="312" y="138" text-anchor="end">10 mg/m³</text>
+<line class="du-sep" x1="8" y1="152" x2="320" y2="152"/>
+<text class="lab k" x="16" y="172">SHARE OF THE WORKERS STUDIED</text>
+<text class="lab strong" x="16" y="196">Tamil Nadu woodworkers, 2024</text>
+<text class="lab" x="16" y="216">COPD 10.5%</text><rect class="du-bar" x="16" y="221" width="31.1" height="8"/>
+<text class="lab" x="16" y="246">lung function impaired 40%</text><rect class="du-bar" x="16" y="251" width="118.4" height="8"/>
+<text class="lab strong" x="16" y="280">100 wood-carving artisans, 2026, no place named</text>
+<text class="lab" x="16" y="300">lower back 85%</text><rect class="du-bar" x="16" y="305" width="251.6" height="8"/>
+<text class="lab" x="16" y="330">shoulders 85%</text><rect class="du-bar" x="16" y="335" width="251.6" height="8"/>
+<text class="lab" x="16" y="360">wrists and hands 80%</text><rect class="du-bar" x="16" y="365" width="236.8" height="8"/>
+<text class="lab" x="16" y="390">neck 65%</text><rect class="du-bar" x="16" y="395" width="192.4" height="8"/>
+<text class="lab" x="16" y="420">postures scored 5 to 7 on RULA 90%</text><rect class="du-bar" x="16" y="425" width="266.4" height="8"/>
+<text class="lab strong" x="16" y="454">Wood workers in Mumbai, 2019</text>
+<text class="lab" x="16" y="474">musculoskeletal pain 52%</text><rect class="du-bar" x="16" y="479" width="153.9" height="8"/>
+<text class="lab strong" x="16" y="508">La Xuyen woodcraft village, Vietnam, 2022</text>
+<text class="lab" x="16" y="528">had an occupational accident 98.7%</text><rect class="du-bar" x="16" y="533" width="292.2" height="8"/>
+<text class="lab" x="16" y="558">injuries to hands and feet 87.3%</text><rect class="du-bar" x="16" y="563" width="258.4" height="8"/>
+<text class="lab strong" x="16" y="592">Udayagiri: no reading for any of these</text>
+<rect class="du-none" x="16" y="598" width="296" height="10"/>
+<line class="du-axl" x1="16" y1="616" x2="312" y2="616"/><line class="du-axl" x1="16" y1="616" x2="16" y2="621"/><line class="du-axl" x1="164" y1="616" x2="164" y2="621"/><line class="du-axl" x1="312" y1="616" x2="312" y2="621"/>
+<text class="ax" x="16" y="634" text-anchor="middle">0</text><text class="ax" x="164" y="634" text-anchor="middle">50</text><text class="ax" x="312" y="634" text-anchor="end">100%</text>
+</svg>
+<div>
+<ul class="pp-list">
+<li><span class="pp-who">IARC, 2012</span><span class="s" data-src="5aab1a5e">IARC classifies wood dust as carcinogenic to humans (Group 1), finding sufficient evidence that it causes cancer of the nasal cavity, the paranasal sinuses and the nasopharynx.</span> <span class="s" data-src="15c0404c">It reports the highest wood dust exposures in furniture and cabinet making, especially during machine sanding.</span></li>
+<li><span class="pp-who">Tamil Nadu, 2024</span><span class="s" data-src="4d559ebf">A 2024 study in two districts of Tamil Nadu found COPD and impaired lung function among woodworkers, wood carvers among them.</span> <span class="s" data-src="3c0e17f2">There, ten years or more of occupational exposure to wood dust significantly increased the woodworkers’ odds of developing COPD.</span></li>
+<li><span class="pp-who">No place named, 2026</span><span class="s" data-src="c71584ff">A 2026 study of 100 wood-carving artisans found musculoskeletal symptoms most often in the lower back and shoulders, then the wrists and hands and the neck.</span> <span class="s" data-src="e8e4d087">In that study, the postures were scored on RULA while the artisans cut, carved, turned, finished and polished.</span></li>
+<li><span class="pp-who">Mumbai, 2019</span><span class="s" data-src="c58555f0">In a study of 105 wood workers in the unorganised sector in Mumbai, all men and predominantly Muslims of lower socioeconomic status, the morbidities reported besides musculoskeletal pain were skin problems (57%), eye problems (57.14%) and ear problems (32.38%).</span></li>
+<li><span class="pp-who">Kashmir</span><span class="s" data-src="ef242693">A survey of Kashmir’s cottage industry workers found callosities in 371, 65 of them in wood carving, and wood carvers had callosities over the palmar third to fifth metacarpophalangeal joints, possibly from holding instruments.</span> <span class="s" data-src="70445966">The same survey attributed brown staining of the hands in woodcarving and willow wicker work to the dust produced in working the wood.</span></li>
+<li><span class="pp-who">La Xuyen, Vietnam, 2022</span><span class="s" data-src="c8367aa8">In a survey from June to August 2022 of 385 workers in La Xuyen woodcraft village in Vietnam, most had had an occupational accident, and hand and foot injuries were the most common type.</span></li>
+</ul>
+</div>
+</div></div>
+<div class="fig-foot">
+<p class="fig-cap">The cross-hatch marks a reading no source gives. Kashmir’s count of callosities is a number of workers, not a share, so it is told in words beside the drawing, not on its scale.</p>
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+<details class="fig-table"><summary>All 13 values</summary><div class="fig-scroll" role="region" aria-label="The values, as a table" tabindex="0"><table><caption>Measures of wood dust and workers’ health, each with the place its study measured</caption><thead><tr><th scope="col">Place</th><th scope="col">What was measured</th><th scope="col">Value</th></tr></thead><tbody>
+<tr><td>IARC: furniture and cabinet making</td><td>Wood dust in the air during machine sanding</td><td>frequently above 5 mg/m³</td></tr>
+<tr><td>Udayagiri: the paper machine</td><td>Wood dust in the air</td><td>no reading</td></tr>
+<tr><td>Tamil Nadu, 2024</td><td>COPD among woodworkers</td><td>10.5%</td></tr>
+<tr><td>Tamil Nadu, 2024</td><td>Lung function impairment</td><td>84 participants, 40%</td></tr>
+<tr><td>100 wood-carving artisans, 2026, no place named</td><td>Symptoms, lower back</td><td>85%</td></tr>
+<tr><td>100 wood-carving artisans, 2026, no place named</td><td>Symptoms, shoulders</td><td>85%</td></tr>
+<tr><td>100 wood-carving artisans, 2026, no place named</td><td>Symptoms, wrists and hands</td><td>80%</td></tr>
+<tr><td>100 wood-carving artisans, 2026, no place named</td><td>Symptoms, neck</td><td>65%</td></tr>
+<tr><td>100 wood-carving artisans, 2026, no place named</td><td>Postures scored 5 to 7 on RULA</td><td>90%</td></tr>
+<tr><td>Mumbai, 2019</td><td>Musculoskeletal pain</td><td>52%</td></tr>
+<tr><td>La Xuyen, Vietnam, 2022</td><td>At least one occupational accident</td><td>98.7%</td></tr>
+<tr><td>La Xuyen, Vietnam, 2022</td><td>Hand and foot injuries, of the injuries</td><td>87.3%</td></tr>
+<tr><td>Udayagiri</td><td>Any of these</td><td>no reading</td></tr>
+</tbody></table></div></details>
+</div>
+</figure></div>
+
+</div>
+</section>
