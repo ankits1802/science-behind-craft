@@ -47,6 +47,12 @@
 #fig-ppl-body .bd-card { padding-inline-start: 12px; border-inline-start: 1px solid var(--rule-strong); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-ppl-body .bd-card p { margin: 0; }
 #fig-ppl-body .bd-card p + p { margin-top: var(--space-2); }
+#fig-ppl-body .bd-text { display: grid; gap: var(--space-4); align-content: start; }
+#fig-ppl-body .bd-text .pp-k { margin: var(--space-2) 0 0; }
+#fig-ppl-body .bd-lines { display: grid; gap: var(--space-3); margin: 0; padding: 0; list-style: none; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-ppl-body .bd-lines > li { padding-inline-start: 12px; border-inline-start: 1px dashed var(--rule-strong); }
+#fig-ppl-body .bd-lines .pp-who { display: inline; margin: 0 6px 0 0; }
+#fig-ppl-body .bd-nm { padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
 #fig-ppl-body .bd-st { display: inline-flex; align-items: center; gap: 6px; margin-inline-start: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0; text-transform: none; color: var(--ink-2); }
 #fig-ppl-body .bd-st svg { width: 14px; height: 14px; flex: none; }
 #fig-ppl-body .bd-mat { fill: var(--sunk); stroke: var(--rule-strong); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -79,15 +85,17 @@
 #fig-ppl-dust .du-hatch { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
 #fig-ppl-dust .du-bar { fill: var(--chart-series); }
 #fig-ppl-dust .du-sep { stroke: var(--rule-strong); stroke-width: 1; }
-#people .pp-open { padding: var(--space-5); background: var(--raised); border: 1px solid var(--rule-strong); }
-#people .pp-open-h { margin: 0 0 var(--space-4); font: 600 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
 @media (min-width: 768px) {
   #fig-ppl-makers .mk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--space-6); }
 }
 @media (min-width: 1024px) {
-  #people .pp-grid { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
-  #fig-ppl-body .bd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-7); align-items: start; }
-  #fig-ppl-body .bd-draw { grid-column: 1; grid-row: 1 / span 6; }
+  #people .pp-grid, #fig-ppl-body .bd-grid, #fig-ppl-body .bd-text, #people .pp-grid .pp-list, #fig-ppl-body .bd-lines { display: block; }
+  #people .pp-grid, #fig-ppl-body .bd-grid { columns: 2; column-gap: var(--space-7); }
+  #people .pp-grid > svg { margin-bottom: var(--space-5); }
+  #people .pp-grid .pp-list > li + li, #fig-ppl-body .bd-text > * + *, #fig-ppl-body .bd-lines > li + li { margin-top: var(--space-3); }
+  #people .pp-grid > svg, #fig-ppl-body .bd-draw, #people .pp-list > li, #fig-ppl-body .bd-card, #fig-ppl-body .bd-lines > li { break-inside: avoid; }
+  #people .pp-k { break-after: avoid; }
+  #fig-ppl-body .bd-draw { margin-bottom: var(--space-5); }
 }
 @media print { #fig-ppl-body .bd-keys { display: none; } }
 </style>
@@ -102,7 +110,7 @@
 <p class="t-lede"><span class="s" data-src="38cc3ceb">According to the GI application, Udayagiri’s people made the craft their occupation and started production in bulk, and it became a hereditary occupation involving the whole family.</span> <span class="s" data-src="69e7062d">An Udayagiri artisan interviewed at the Centre’s 2026 workshop said the work is done by 380 women and 20 men.</span></p>
 <figure class="plate" id="pic-ppl-baria">
 <div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-primary-shaping-baria-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="486" alt="A woman in glasses and an embroidered headscarf sits on the floor, one hand steadying a block of wood stood upright on a low block, the other swinging a short-handled adze against it." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">An Udayagiri artisan shapes a block with the baria, the first shaping of the wood, at the Centre’s 2026 workshop.</p><p class="credit" data-credit="film-primary-shaping-baria"></p></figcaption>
+<figcaption><p class="cap">An Udayagiri artisan shapes a block with the baria, the first shaping of the wood, at the Centre’s 2026 workshop.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
 </figure>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
@@ -145,7 +153,7 @@
 </div></div>
 <div class="fig-foot">
 <p class="fig-cap">The two handles are details cropped from the Centre’s full photographs of the whole pieces; the two dish details are shown at the size the Centre’s Drive holds them, never enlarged.</p>
-<p class="credit">Photographs: the Centre of Excellence for Unified AI-Enabled Craft Ecosystem Platform, IIT Kharagpur, at the First Craft Toolkit Workshop (Srishti O Anusandhan), 2026, each piece credited to its maker; IIT Kharagpur project documentation, published by the Centre. Each picture’s full credit and link are in the Pictures list.</p>
+<p class="credit">Photographs: the Centre, IIT Kharagpur, 2026; pieces by Smt. Shaik Aliya, Smt. Shaik Rahimummisa and Smt. Shaik Ghousiya Begum</p>
 </div>
 </figure></div>
 
@@ -333,20 +341,28 @@
 <div class="fig-key bd-keys" role="toolbar" aria-label="Find a place on the body" hidden><button type="button" aria-pressed="false" data-r="eyes">Eyes</button><button type="button" aria-pressed="false" data-r="mouth">Nose and mouth</button><button type="button" aria-pressed="false" data-r="ears">Ears</button><button type="button" aria-pressed="false" data-r="neck">Neck</button><button type="button" aria-pressed="false" data-r="cloth">Loose cloth</button><button type="button" aria-pressed="false" data-r="back">Lower back</button><button type="button" aria-pressed="false" data-r="wrists">Wrists and forearms</button><button type="button" aria-pressed="false" data-r="fingers">Fingers and thumb</button><button type="button" aria-pressed="false" data-r="legs">Legs</button></div>
 <figure class="plate bd-still" id="pic-ppl-seated-carver">
 <div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/film-cleaning-rough-surface-960.jpg 960w" sizes="(min-width: 1024px) 480px, 100vw" width="960" height="486" alt="A woman in glasses and a patterned headscarf sits cross-legged on a rug, head bowed, working at a pale rough-carved spoon held in both hands in her lap; finished pieces lie on the rug beside her." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The still the drawing is traced from: an Udayagiri artisan cleaning the rough surface of a spoon, seated at the work.</p><p class="credit" data-credit="film-cleaning-rough-surface"></p></figcaption>
+<figcaption><p class="cap">The still the drawing is traced from: an Udayagiri artisan cleaning the rough surface of a spoon, seated at the work.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
 </figure>
 </div>
-<div class="bd-card"><p class="pp-who">The work</p><p><span class="s" data-src="49b406d0">The Centre’s report finds that Udayagiri’s work combines forceful shaping, repetitive filing and sanding, precision grip, close visual demand and selected powered-tool use.</span> <span class="s" data-src="42922038">Fatigue, it adds, can change grip force, tool path, where a hole is drilled, symmetry and the judgement of when a piece is done, and in a craft that only takes wood away, a small error from fatigue may spoil the piece for good.</span></p></div>
-<div class="bd-card"><p class="pp-who">Eyes</p><p><span class="s" data-src="f0fbb514">The report says fine perforation, motif cutting and final cleaning need close visual discrimination, and that inadequate lighting may make the artisan bend the neck further or bring the face closer.</span></p></div>
-<div class="bd-card"><p class="pp-who">Neck</p><p><span class="s" data-src="9bdd40cb">It names forward bending for close visual inspection as a likely load on the neck, with fatigue and sustained awkward posture, though the angle and duration have not been measured.</span></p></div>
-<div class="bd-card"><p class="pp-who">Lower back</p><p><span class="s" data-src="1c108c66">It names low seating, forward trunk bending and unsupported posture as possible loads on the lower back, and says the actual workstations must be documented.</span></p><p><span class="s" data-src="a4f16623">An Udayagiri artisan said learners are taught how to sit and hold the tools, because the work cannot be done standing, and sitting on a big mat is good.</span></p></div>
-<div class="bd-card"><p class="pp-who">Wrists and forearms</p><p><span class="s" data-src="87c17909">Repeated filing, carving, drilling and sanding are likely loads on the wrist and forearm, the report says, with potential tendon strain, awkward deviation and vibration exposure; artisan measurement is still required.</span></p><p><span class="s" data-src="391c243d">No vibration exposure has yet been measured in Udayagiri, so the report treats vibration from powered drills and finishing machines as a potential risk, not as hand-arm vibration syndrome.</span></p></div>
-<div class="bd-card"><p class="pp-who">Fingers and thumb</p><p><span class="s" data-src="3620ea05">Pinch grip, pressure on small tools and holding narrow blanks are likely loads on the fingers and thumb, with potential fatigue, contact stress, cuts or loss of control; symptom data are still required.</span></p><p><span class="s" data-src="09a4da9b">An Udayagiri artisan said the tools cut everyone at first, nervous new workers most, and that carvers should talk less and keep their eyes fixed on the work.</span></p></div>
-<div class="bd-card"><p class="pp-who">Nose and mouth</p><p><span class="s" data-src="b2996eb6">An Udayagiri artisan said wood dust from the paper machine goes into the eyes, nose and mouth and brings coughing, so the women wear glasses and a mask.</span></p><p><span class="s" data-src="3b5ee6af">The Centre’s report records masks in its workshop’s safety practice, but says the masks’ type, fit and consistency of use, and actual dust exposure, are unknown.</span></p></div>
-<div class="bd-card"><p class="pp-who">Ears</p><p><span class="s" data-src="0ff11413">The report says its documentation confirms electric cutting, drilling and powered abrasive machines but gives no noise measurements, so noise should first be measured during representative operation.</span></p></div>
-<div class="bd-card"><p class="pp-who">Loose cloth</p><p><span class="s" data-src="bea9a04a">An Udayagiri artisan said the paper machines in their factory came from the Central Government through the Tirupati head office, which brought five or six machines for them.</span> <span class="s" data-src="146983d1">Since a worker’s saree was caught and pulled by the paper machine, an artisan said, the women go to it in a uniform kurta, with a cap on the head and a mask, never a loose dupatta.</span></p></div>
+<div class="bd-text">
+<p class="pp-k">In the artisans’ words</p>
+<div class="bd-card"><p class="pp-who">Loose cloth</p><p><span class="s" data-src="146983d1">Since a worker’s saree was caught and pulled by the paper machine, an artisan said, the women go to it in a uniform kurta, with a cap on the head and a mask, never a loose dupatta.</span> <span class="s" data-src="bea9a04a">An Udayagiri artisan said the paper machines in their factory came from the Central Government through the Tirupati head office, which brought five or six machines for them.</span></p></div>
 <div class="bd-card"><p class="pp-who">Legs</p><p><span class="s" data-src="ee18548b">An Udayagiri artisan said that sometimes, while working, a tool hits the leg and pierces it.</span> <span class="s" data-src="bc678a5f">The carvers once had an insurance scheme for their work that paid for illness and surgery, an artisan said, but it has been closed and they now have no insurance.</span></p></div>
-</div></div>
+<div class="bd-card"><p class="pp-who">Nose and mouth</p><p><span class="s" data-src="b2996eb6">An Udayagiri artisan said wood dust from the paper machine goes into the eyes, nose and mouth and brings coughing, so the women wear glasses and a mask.</span></p></div>
+<div class="bd-card"><p class="pp-who">Fingers and thumb</p><p><span class="s" data-src="09a4da9b">An Udayagiri artisan said the tools cut everyone at first, nervous new workers most, and that carvers should talk less and keep their eyes fixed on the work.</span></p></div>
+<div class="bd-card"><p class="pp-who">Lower back</p><p><span class="s" data-src="a4f16623">An Udayagiri artisan said learners are taught how to sit and hold the tools, because the work cannot be done standing, and sitting on a big mat is good.</span></p></div>
+<p class="pp-k">Named in the Centre’s report</p>
+<ul class="bd-lines">
+<li><span class="pp-who">The work</span><span class="s" data-src="49b406d0">Udayagiri’s work combines forceful shaping, repetitive filing and sanding, a precision grip, close sight and some powered tools.</span></li>
+<li><span class="pp-who">Eyes</span><span class="s" data-src="f0fbb514">Fine piercing, motif cutting and final cleaning need close sight, and poor light may bring the face closer.</span></li>
+<li><span class="pp-who">Neck</span><span class="s" data-src="9bdd40cb">Bending forward to look closely is a likely load on the neck.</span></li>
+<li><span class="pp-who">Lower back</span><span class="s" data-src="1c108c66">Low seats, forward bending and no support may load the lower back.</span></li>
+<li><span class="pp-who">Wrists and forearms</span><span class="s" data-src="87c17909">Repeated filing, carving, drilling and sanding are likely loads on the wrist and forearm.</span></li>
+<li><span class="pp-who">Fingers and thumb</span><span class="s" data-src="3620ea05">A pinch grip on small tools and narrow blanks is a likely load on the fingers and thumb.</span></li>
+<li><span class="pp-who">Ears</span><span class="s" data-src="0ff11413">The electric cutting, drilling and abrasive machines are documented, but not their noise.</span></li>
+</ul>
+<p class="bd-nm">What no one has measured at the bench stands with each chapter’s open question in <a href="#not-measured">What nobody has measured</a>.</p>
+</div></div></div>
 <div class="fig-foot">
 <p class="fig-cap">Traced from the Centre’s film, simplified and not to scale; the places are marked where the report or the artisans put each load, never where a measurement was taken, since none was.</p>
 <p class="fig-status" data-fig-status role="status"></p>
@@ -369,7 +385,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-ppl-dust-t">Measured only elsewhere: wood dust, lungs, aches and accidents, each with its place</h3>
-<p class="chart-dek">Each number is drawn once, labelled with the place its study measured. The hatched rows are Udayagiri’s: for its benches no source gives a reading.</p>
+<p class="chart-dek">Each number is drawn once, on the scales, labelled with the place its study measured; the list beside them says who was studied. The hatched rows are Udayagiri’s: for its benches no source gives a reading.</p>
 </figcaption>
 <div class="fig-body"><div class="pp-grid">
 <svg viewBox="0 0 328 642" data-fit role="img" aria-labelledby="fig-ppl-dust-st fig-ppl-dust-sd"><title id="fig-ppl-dust-st">Numbers measured in other places’ workshops, each labelled with its place, beside Udayagiri’s missing readings</title><desc id="fig-ppl-dust-sd">Above, wood dust in the air on a scale from 0 to 10 milligrams per cubic metre: IARC reports machine sanding in furniture and cabinet making frequently above 5, drawn as an arrow from 5 onward; Udayagiri’s paper machine is a cross-hatched band, with no reading. Below, shares of the workers studied, on a scale from 0 to 100 per cent. Woodworkers in Tamil Nadu, 2024: COPD 10.5 per cent, lung function impaired 40. A 2026 study of 100 wood-carving artisans that names no place: symptoms in the lower back 85 per cent, shoulders 85, wrists and hands 80, neck 65, and 90 per cent of postures scored 5 to 7 on the RULA scale. Wood workers in Mumbai, 2019: musculoskeletal pain 52 per cent. La Xuyen woodcraft village in Vietnam, 2022: 98.7 per cent had had an occupational accident, and hand and foot injuries were 87.3 per cent of the injuries. Last, Udayagiri, a cross-hatched band: no reading for any of these.</desc>
@@ -406,12 +422,12 @@
 </svg>
 <div>
 <ul class="pp-list">
-<li><span class="pp-who">IARC, 2012</span><span class="s" data-src="5aab1a5e">IARC classifies wood dust as carcinogenic to humans (Group 1), finding sufficient evidence that it causes cancer of the nasal cavity, the paranasal sinuses and the nasopharynx.</span> <span class="s" data-src="15c0404c">It reports the highest wood dust exposures in furniture and cabinet making, especially during machine sanding, with dust levels frequently above 5 mg/m<sup>3</sup>.</span></li>
-<li><span class="pp-who">Tamil Nadu, 2024</span><span class="s" data-src="4d559ebf">A 2024 study of woodworkers, wood carvers among them, in two districts of Tamil Nadu found COPD in 10.5% and lung function impairment in 84 (40%) of the participants.</span> <span class="s" data-src="3c0e17f2">There, ten years or more of occupational exposure to wood dust significantly increased the woodworkers’ odds of developing COPD.</span></li>
-<li><span class="pp-who">No place named, 2026</span><span class="s" data-src="c71584ff">A 2026 study of 100 wood-carving artisans found musculoskeletal symptoms most often in the lower back and shoulders (85% each), then the wrists and hands (80%) and the neck (65%).</span> <span class="s" data-src="e8e4d087">In that study, 90% of the postures assessed while cutting, carving, turning, finishing and polishing had RULA scores of 5 to 7.</span></li>
-<li><span class="pp-who">Mumbai, 2019</span><span class="s" data-src="c58555f0">In a study of 105 wood workers in the unorganised sector in Mumbai, all men and predominantly Muslims of lower socioeconomic status, the morbidities reported were musculoskeletal pain (52%), skin problems (57%), eye problems (57.14%) and ear problems (32.38%).</span></li>
+<li><span class="pp-who">IARC, 2012</span><span class="s" data-src="5aab1a5e">IARC classifies wood dust as carcinogenic to humans (Group 1), finding sufficient evidence that it causes cancer of the nasal cavity, the paranasal sinuses and the nasopharynx.</span> <span class="s" data-src="15c0404c">It reports the highest wood dust exposures in furniture and cabinet making, especially during machine sanding.</span></li>
+<li><span class="pp-who">Tamil Nadu, 2024</span><span class="s" data-src="4d559ebf">A 2024 study in two districts of Tamil Nadu found COPD and impaired lung function among woodworkers, wood carvers among them.</span> <span class="s" data-src="3c0e17f2">There, ten years or more of occupational exposure to wood dust significantly increased the woodworkers’ odds of developing COPD.</span></li>
+<li><span class="pp-who">No place named, 2026</span><span class="s" data-src="c71584ff">A 2026 study of 100 wood-carving artisans found musculoskeletal symptoms most often in the lower back and shoulders, then the wrists and hands and the neck.</span> <span class="s" data-src="e8e4d087">In that study, the postures were scored on RULA while the artisans cut, carved, turned, finished and polished.</span></li>
+<li><span class="pp-who">Mumbai, 2019</span><span class="s" data-src="c58555f0">In a study of 105 wood workers in the unorganised sector in Mumbai, all men and predominantly Muslims of lower socioeconomic status, the morbidities reported besides musculoskeletal pain were skin problems (57%), eye problems (57.14%) and ear problems (32.38%).</span></li>
 <li><span class="pp-who">Kashmir</span><span class="s" data-src="ef242693">A survey of Kashmir’s cottage industry workers found callosities in 371, 65 of them in wood carving, and wood carvers had callosities over the palmar third to fifth metacarpophalangeal joints, possibly from holding instruments.</span> <span class="s" data-src="70445966">The same survey attributed brown staining of the hands in woodcarving and willow wicker work to the dust produced in working the wood.</span></li>
-<li><span class="pp-who">La Xuyen, Vietnam, 2022</span><span class="s" data-src="c8367aa8">In a survey from June to August 2022 of 385 workers in La Xuyen woodcraft village in Vietnam, 98.7% had had at least one occupational accident, and hand and foot injuries were the most common type, accounting for 87.3%.</span></li>
+<li><span class="pp-who">La Xuyen, Vietnam, 2022</span><span class="s" data-src="c8367aa8">In a survey from June to August 2022 of 385 workers in La Xuyen woodcraft village in Vietnam, most had had an occupational accident, and hand and foot injuries were the most common type.</span></li>
 </ul>
 </div>
 </div></div>
@@ -436,22 +452,6 @@
 </tbody></table></div></details>
 </div>
 </figure></div>
-
-<div class="spread">
-<div class="main">
-<div class="pp-open">
-<h3 class="pp-open-h">Open questions at the bench</h3>
-<ul class="pp-list">
-<li><span class="s" data-src="22d5d878">The Centre’s report says the craft already has an emerging safety framework, but that how long, how consistently and how well it protects has not yet been measured.</span></li>
-<li><span class="s" data-src="fd36df81">It proposes an ergonomic study that documents exposure rather than diagnosing disorders, with a 0-10 effort rating, an anonymous body map, dust screening by stage and lux measurement for task lighting.</span></li>
-<li><span class="s" data-src="42c9d7b7">Among signs of fatigue it lists a stronger grip than usual, slower motif work and more breakage late in a session, the last to be recorded in a failure log by time of day.</span></li>
-<li><span class="s" data-src="c3e76b7c">Because women now take a substantial part in the craft, it says tools and workstations should not assume one standard male body size or grip strength.</span></li>
-<li><span class="s" data-src="a553ade8">It asks that the experiments be co-designed with the artisans, with consent given separately for each use, from interview to commercial use, and the findings shared back with them.</span></li>
-</ul>
-</div>
-</div>
-<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
-</div>
 
 </div>
 </section>
