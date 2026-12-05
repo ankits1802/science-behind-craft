@@ -1,0 +1,198 @@
+{
+ "dataset": "D2 (wave 2): Tripura's bamboo-bearing area and forest cover by assessment",
+ "title": "Tripura: bamboo-bearing area inside the recorded forest area (RFA), ISFR 2019, 2021 and 2023, with density classes, culms, green weight and 2023 forest cover",
+ "figures": [
+  48,
+  50
+ ],
+ "gap": "G21",
+ "noReading": "Values not found are null and must be drawn as no reading, never zero.",
+ "bambooBearingAreaInRFA_sqkm": {
+  "series": {
+   "ISFR 2019": 3783,
+   "ISFR 2021": 4201,
+   "ISFR 2023": 4466
+  },
+  "rows": [
+   {
+    "assessment": "ISFR 2019",
+    "value": 3783,
+    "source": "FSI ISFR 2019 Vol. II, section 11.27 (see data-d2-tripura-forest-bamboo.json)",
+    "alsoIn": "ISFR 2021 Table 8.3, 'as per ISFR 2019' column (p. 179)",
+    "facts": [
+     "brc-pf-001",
+     "brc-s2-041"
+    ]
+   },
+   {
+    "assessment": "ISFR 2021",
+    "value": 4201,
+    "changeFromPrevious": 418,
+    "source": {
+     "url": "https://fsi.nic.in/isfr-2021/chapter-8.pdf",
+     "title": "India State of Forest Report 2021, Volume I, Chapter 8: Bamboo Resources of the Country",
+     "publisher": "Forest Survey of India",
+     "suppliedSourceId": "d4048950-c1bc-4363-8991-1277835c7277",
+     "supplied": "passages transcribed from the page images (the PDF has no text layer)",
+     "gradeOnSite": "C (supplied)",
+     "readOn": "2026-12-05"
+    },
+    "page": "p. 179, Table 8.3 'State/UT wise Distribution of Bamboo area in Recorded Forest Area (in sq km)', row 25",
+    "facts": [
+     "brc-s2-041"
+    ]
+   },
+   {
+    "assessment": "ISFR 2023",
+    "value": 4466,
+    "changeFromPrevious": 265,
+    "changePercent": 6.31,
+    "source": {
+     "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+     "title": "India State of Forest Report 2023, Volume I",
+     "publisher": "Forest Survey of India",
+     "suppliedSourceId": "c9d1866d-e3f1-4bdd-bd4c-7f07c93e4e9e",
+     "supplied": "whole PDF uploaded (20 MB, over the reader's cap)",
+     "gradeOnSite": "C (supplied)",
+     "readOn": "2026-12-05"
+    },
+    "page": "p. 166, table 'State/UTs wise Distribution of Bamboo Area in RFA (km2)', row 25 (supplied text line 7367)",
+    "facts": [
+     "brc-s2-045"
+    ]
+   }
+  ],
+  "note": "A news summary of ISFR 2021 (nezine) gave Tripura a loss of 818 sq km; the report's own Table 8.3 gives a gain of 418. Use the table."
+ },
+ "isfr2021_tripura": {
+  "source": {
+   "url": "https://fsi.nic.in/isfr-2021/chapter-8.pdf",
+   "title": "India State of Forest Report 2021, Volume I, Chapter 8: Bamboo Resources of the Country",
+   "publisher": "Forest Survey of India",
+   "suppliedSourceId": "d4048950-c1bc-4363-8991-1277835c7277",
+   "supplied": "passages transcribed from the page images (the PDF has no text layer)",
+   "gradeOnSite": "C (supplied)",
+   "readOn": "2026-12-05"
+  },
+  "densityClasses_sqkm": {
+   "page": "pp. 180-181, Table 8.4, row 25",
+   "pureBamboo": 94,
+   "dense": 669,
+   "scattered": 3318,
+   "clumpsCompletelyHacked": 13,
+   "regenerationCrop": 107,
+   "sum": 4201,
+   "facts": [
+    "brc-s2-042"
+   ]
+  },
+  "culms_million": {
+   "page": "pp. 181-182, Table 8.5, row 25",
+   "green": 1311,
+   "dry": 185,
+   "decayed": 66,
+   "total2021": 1562,
+   "total2019": 1110,
+   "change": 452,
+   "facts": [
+    "brc-s2-043"
+   ]
+  },
+  "equivalentGreenWeight_thousandTonnes": {
+   "page": "p. 183, Table 8.6, row 25",
+   "greenSound": 9193,
+   "drySound": 3220,
+   "total2021": 12413,
+   "total2019": 6295,
+   "change": 6118,
+   "facts": [
+    "brc-s2-044"
+   ]
+  }
+ },
+ "isfr2023_tripura": {
+  "source": {
+   "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+   "title": "India State of Forest Report 2023, Volume II",
+   "publisher": "Forest Survey of India",
+   "suppliedSourceId": "2a7a4db9-3a7c-4f65-aab0-2358a1b3941a",
+   "supplied": "whole PDF uploaded (the site's reader had returned 3 lines)",
+   "gradeOnSite": "C (supplied)",
+   "readOn": "2026-12-05"
+  },
+  "forestCover_km2": {
+   "page": "p. 289, Table 10.26.2 and Table 10.26.3 (supplied text lines 13115-13152)",
+   "veryDense": 614.43,
+   "moderatelyDense": 4929.99,
+   "open": 2040.35,
+   "total": 7584.77,
+   "percentOfArea": 72.33,
+   "scrub": 173.27,
+   "changeWrt2021RasterBased": -95.31,
+   "facts": [
+    "brc-s2-050"
+   ]
+  },
+  "westTripuraDistrict_km2": {
+   "page": "p. 289, Table 10.26.3, West Tripura row (line 13151)",
+   "area": 924.66,
+   "veryDense": 46.03,
+   "moderatelyDense": 303.79,
+   "open": 233.71,
+   "total": 583.53,
+   "percentOfArea": 63.11,
+   "changeWrt2021RasterBased": -6.28,
+   "scrub": 12.45,
+   "note": "Tripura now has 8 districts; West Tripura's area differs from ISFR 2019's 2,993 sq km",
+   "facts": [
+    "brc-s2-053"
+   ]
+  },
+  "forestTypes_km2": {
+   "page": "p. 294, Table 10.26.11 (lines 13328-13336)",
+   "Cachar semi-evergreen forest": 1.09,
+   "Pioneer Euphorbiaceous scrub": 2141.12,
+   "Secondary moist bamboo brakes": 583.6,
+   "East Himalayan lower bhabar sal": 195.35,
+   "East Himalayan moist mixed deciduous forest": 3020.86,
+   "TOF/Plantation": 1816.02,
+   "total (forest cover and scrub)": 7758.04,
+   "bambooBrakesPercentOfMapped": 7.52,
+   "facts": [
+    "brc-s2-051",
+    "brc-s2-054"
+   ]
+  },
+  "topTreeSpeciesInRFA": {
+   "page": "p. 295, Table 10.26.14 (lines 13370-13375)",
+   "unitTrees": "thousand trees",
+   "unitVolume": "million m3",
+   "rows": {
+    "Hevea brasiliensis": [
+     46562,
+     6.66
+    ],
+    "Tectona grandis": [
+     8814,
+     2.56
+    ],
+    "Schima wallichii": [
+     4322,
+     1.49
+    ]
+   },
+   "facts": [
+    "brc-s2-052"
+   ]
+  },
+  "forestCoverInsideRFA_km2": {
+   "page": "p. 291, Table 10.26.6 (line 13245)",
+   "veryDense": 393.77,
+   "moderatelyDense": 3719.84,
+   "open": 1242.58,
+   "total": 5356.19
+  }
+ },
+ "isfr2021_forestCover_km2": "see data-d2-tripura-forest-bamboo.json (Economic Review copy of ISFR 2021 Table 9.1; fact brc-pf-004b)",
+ "stillMissing": "The ISFR 2023 culm count and green weight for Tripura were not found in Volume I or II; ISFR 2023 reports bamboo by area only. No open map layer of the bamboo-bearing area was found."
+}

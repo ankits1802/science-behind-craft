@@ -1,0 +1,175 @@
+{
+ "dataset": "D3 (wave 2): Tripura's area under rubber, year by year",
+ "title": "Tripura: total area under rubber plantation, 1963-64 and 1972-73 to 2015-16, with later dated points",
+ "figures": [
+  50
+ ],
+ "gap": "G24",
+ "unit": "ha",
+ "noReading": "Years with no value are absent, never zero. 1964-65 to 1971-72 have no data (the source says continuous data are not available).",
+ "series": {
+  "source": {
+   "url": "https://www.spaceandculture.in/index.php/spaceandculture/article/download/344/266",
+   "doi": "10.20896/saci.v6i5.344",
+   "title": "Expansion of Area under Rubber Plantation and its Distribution in Tripura, India",
+   "authors": [
+    "Raju Debbarma",
+    "Subrata Purkayastha"
+   ],
+   "journal": "Space and Culture, India 6(5)",
+   "year": 2019,
+   "licence": "CC BY 4.0",
+   "gradeOnSite": "C at this PDF address (A by DOI)",
+   "underlyingSource": "Figure 2's own credit: Rubber Board, 2016; Centre for Development Studies (CDS), n.d.",
+   "readOn": "2026-12-05"
+  },
+  "page": "p. 61, Figure 2 'Total Area under Rubber Plantation in Tripura (1972-73 to 2015-16)', data labels on the bars; 1963-64 from the text on p. 61",
+  "method": "Values are the figure's printed data labels, read from the PDF's text layer in order. Checked against the text: yearly gains give 84 ha in 1974-75 (the text's lowest), 6,918 ha in 2008-09 and 7,767 ha in 2014-15 (the text's two peaks), and decade gains of 4,475, 13,672, 10,603 and 32,378 ha (the text's decades).",
+  "values": {
+   "1963-64": 8,
+   "1972-73": 103,
+   "1973-74": 223,
+   "1974-75": 307,
+   "1975-76": 417,
+   "1976-77": 574,
+   "1977-78": 878,
+   "1978-79": 1306,
+   "1979-80": 1989,
+   "1980-81": 2746,
+   "1981-82": 3590,
+   "1982-83": 4578,
+   "1983-84": 5338,
+   "1984-85": 6545,
+   "1985-86": 7742,
+   "1986-87": 10085,
+   "1987-88": 12670,
+   "1988-89": 14326,
+   "1989-90": 16620,
+   "1990-91": 17320,
+   "1991-92": 17860,
+   "1992-93": 18250,
+   "1993-94": 18670,
+   "1994-95": 19252,
+   "1995-96": 20761,
+   "1996-97": 21982,
+   "1997-98": 22582,
+   "1998-99": 24120,
+   "1999-00": 25380,
+   "2000-01": 26495,
+   "2001-02": 27947,
+   "2002-03": 28853,
+   "2003-04": 30770,
+   "2004-05": 32065,
+   "2005-06": 34189,
+   "2006-07": 35760,
+   "2007-08": 39670,
+   "2008-09": 46588,
+   "2009-10": 51292,
+   "2010-11": 53669,
+   "2011-12": 57621,
+   "2012-13": 61231,
+   "2013-14": 62529,
+   "2014-15": 70296,
+   "2015-16": 74335
+  },
+  "yearlyGainComputed": {
+   "1973-74": 120,
+   "1974-75": 84,
+   "1975-76": 110,
+   "1976-77": 157,
+   "1977-78": 304,
+   "1978-79": 428,
+   "1979-80": 683,
+   "1980-81": 757,
+   "1981-82": 844,
+   "1982-83": 988,
+   "1983-84": 760,
+   "1984-85": 1207,
+   "1985-86": 1197,
+   "1986-87": 2343,
+   "1987-88": 2585,
+   "1988-89": 1656,
+   "1989-90": 2294,
+   "1990-91": 700,
+   "1991-92": 540,
+   "1992-93": 390,
+   "1993-94": 420,
+   "1994-95": 582,
+   "1995-96": 1509,
+   "1996-97": 1221,
+   "1997-98": 600,
+   "1998-99": 1538,
+   "1999-00": 1260,
+   "2000-01": 1115,
+   "2001-02": 1452,
+   "2002-03": 906,
+   "2003-04": 1917,
+   "2004-05": 1295,
+   "2005-06": 2124,
+   "2006-07": 1571,
+   "2007-08": 3910,
+   "2008-09": 6918,
+   "2009-10": 4704,
+   "2010-11": 2377,
+   "2011-12": 3952,
+   "2012-13": 3610,
+   "2013-14": 1298,
+   "2014-15": 7767,
+   "2015-16": 4039
+  },
+  "facts": [
+   "brc-s2-055",
+   "brc-s2-056",
+   "brc-s2-057",
+   "brc-s2-058",
+   "brc-s2-059",
+   "brc-s2-060"
+  ]
+ },
+ "laterPoints": [
+  {
+   "date": "2019-20",
+   "value": "11.90% of the state's geographical area; 16.17% of its total forest area; South Tripura 355.27 km2; 482.22 km2 inside the RFA (8.88% of the RFA)",
+   "unit": "share and km2",
+   "source": {
+    "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-1_2023.pdf",
+    "title": "India State of Forest Report 2023, Volume I",
+    "publisher": "Forest Survey of India",
+    "suppliedSourceId": "c9d1866d-e3f1-4bdd-bd4c-7f07c93e4e9e",
+    "gradeOnSite": "C (supplied)"
+   },
+   "page": "p. 54, box 'Rubber Plantation in Tripura' (supplied text lines 3410-3419)",
+   "facts": [
+    "brc-s2-046",
+    "brc-s2-047"
+   ]
+  },
+  {
+   "date": "2020-21 and 2022-23",
+   "note": "86,891.71 ha and 89,264 ha (NABARD State Focus Paper), already in data-d3-tripura-rubber.json",
+   "facts": [
+    "brc-pf-056"
+   ]
+  },
+  {
+   "date": "31 March 2023",
+   "note": "97,171.93 ha (Economic Review 2022-23), already in data-d3-tripura-rubber.json; sources differ with the NABARD 2022-23 figure",
+   "facts": [
+    "brc-pf-013"
+   ]
+  }
+ ],
+ "ceiling": {
+  "value": "1 lakh ha (100,000 ha) at most can be brought under rubber, per ICAR's LBSS & LUP",
+  "source": {
+   "url": "https://industries.tripura.gov.in/overview-rubber",
+   "title": "Rubber: overview, Industries and Commerce Department, Government of Tripura"
+  },
+  "page": "paragraph 7",
+  "facts": [
+   "brc-s2-040"
+  ],
+  "alsoStatedBy": "Debbarma and Purkayastha p. 63: 100 thousand ha earmarked; 74.34% (74,335 ha) under rubber (brc-s2-057)"
+ },
+ "stillMissing": "No yearly values for 2016-17 to 2019-20 or 2021-22; the Rubber Board's state tables were not readable. The NEDFI databank's 2005-06 to 2021-22 table is behind a paywall."
+}
