@@ -37,7 +37,7 @@ BP.figure('fig-quiz', function (fig, kit) {
         });
         answered[index] = ok;
         if (answer) answer.open = true;
-        var said = ok ? 'Question ' + (index + 1) + ': ' + textOf(button) + ' is right.' : 'Question ' + (index + 1) + ': not ' + textOf(button) + '; the word is ' + (correct ? textOf(correct) : '') + '.';
+        var said = ok ? 'Question ' + (index + 1) + ': ' + textOf(button) + ' is right.' : 'Question ' + (index + 1) + ': not ' + textOf(button) + '; the answer is ' + (correct ? textOf(correct) : '') + '.';
         kit.say(said + ' ' + tally());
       });
       button.addEventListener('keydown', function (event) {
