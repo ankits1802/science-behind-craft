@@ -124,6 +124,23 @@ Grades are the site's (the gate's) at the address cited; the page's own class is
 |---|---|---|---|---|
 | brc-s2-073 | 81b84ebb-08ff-4263-b2a7-68071fafc167 | ECOLOGY | 3, 4 | ISFR 2023: Tripura's forest cover inside the RFA fell most of any state, 116.90 km2; overall loss 95.31 km2 (F23a) |
 
+### Batch 6: re-sends (sent 22:36 UTC, 8 facts, queued at positions 0-7)
+
+Each fixed from its refusal. **Lesson for the skill:** the QUOTES gate reads every number token in the statement, including a year in a report's name ("ISFR 2023") and the "2" of "km2"; a quote must hold each. "ISFR2019" (no space) in a table header does not count as "2019". The FSI facts that passed (041-043, 045-047) had the year and "(km2)" in a quote.
+
+| Key | Proposal id | Re-sends | Fix |
+|---|---|---|---|
+| brc-s2-044b | 468f0083-41dc-4124-902b-9dcd103ddc5f | 044 | refused: "2019 ... in none of its quotes" (the header reads "ISFR2019"); statement now says "as per ISFR2019" |
+| brc-s2-050b | 189e5401-0599-409e-a4e6-0d16a1666241 | 050 | refused: "2023, 2 ... in none of its quotes"; added the running head "India State of Forest Report 2023 (Volume 2)" and "Table 10.26.2 Forest Cover of Tripura (km2)" |
+| brc-s2-051b | 0612165b-4b77-4891-8d3f-4f01c8d80976 | 051 | same fault as 050 (not read; pre-empted): running head and the table title with "(km2)" |
+| brc-s2-052b | 00d33b6c-af3a-438d-960d-d435d2e5c61b | 052 | same: running head for 2023 |
+| brc-s2-053b | 91784505-172f-4bae-958d-6c732f64e39d | 053 | same: running head and "Table 10.26.3 District- wise Forest Cover in Tripura (km2)" |
+| brc-s2-054b | 65056971-0324-4c95-b6d1-ff5cb2d5eacb | 054 | same: running head and the table title with "(km2)" |
+| brc-s2-055b | c4fd64f2-f061-44e7-81cf-164bffdb90b4 | 055 | "1972-73" was in no quote (the line-broken "197273"); added Figure 2's caption, which holds it |
+| brc-s2-073b | 253221ec-bf7d-445a-9515-03914ade2243 | 073 | "2023" in no quote (pre-empted); added the running head "India State of Forest Report 2023 (Volume 1)" |
+
+If an original (051-054, 073) published after all, its b key will be refused as a duplicate; keep the one that published.
+
 ## Outcomes read once (about 22:32 UTC; the shared queue then held about 40 ahead)
 
 - **Sent:** 73 proposals (brc-s2-001 to 073), no re-sends. 17 of the 90 allowed are left for the settle pass.
