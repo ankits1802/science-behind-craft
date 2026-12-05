@@ -29,19 +29,33 @@
       "retrieved": "2026-12-05",
       "changes": null
     },
+    "carissa-spinarum-wood-specimen": {
+      "files": [
+        "carissa-spinarum-wood-specimen-500.jpg",
+        "carissa-spinarum-wood-specimen-960.jpg"
+      ],
+      "shows": "A reference board of Carissa spinarum wood from Djibouti (then the Côte française des Somalis) in the CIRAD wood collection: grey, streaked with orange-brown",
+      "author": "CIRAD, Programme Bois, wood collection (CTFT 2545)",
+      "licence": "Public domain",
+      "licenceUrl": null,
+      "source": "https://commons.wikimedia.org/wiki/File:Collection_de_bois_de_la_Xyloth%C3%A8que_du_Cirad._Bois_de_la_Collection_de_r%C3%A9f%C3%A9rence._Carissa_spinarum_L._-_btv1b10113362s.jpg",
+      "via": "Wikimedia Commons, from the Bibliothèque nationale de France, Gallica",
+      "retrieved": "2026-12-05",
+      "changes": "cropped below the collection’s stamp to a square"
+    },
     "erythroxylum-monogynum-cross-section-micrograph": {
       "files": [
         "erythroxylum-monogynum-cross-section-micrograph-500.jpg",
         "erythroxylum-monogynum-cross-section-micrograph-960.jpg"
       ],
-      "shows": "Transverse section of Erythroxylum monogynum stem heartwood under the microscope, with the article labels Di (discontinuous line), Ty (tyloses) and DGS (dry gum substance) and a 0.1 mm scale bar (Figure 4 of Sundharamoorthy and others, 2023)",
+      "shows": "Transverse section of Erythroxylum monogynum stem heartwood under the microscope, its vessels in radial groups, some filled by tyloses or dry gum (Figure 4 of Sundharamoorthy and others, 2023)",
       "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
       "via": "Pharmacognosy Research",
       "retrieved": "2026-12-05",
-      "changes": "cropped to the lower part of the figure, resized"
+      "changes": "cropped to the lower part of the figure, the article’s letter labels, arrows and scale-bar lettering painted out, resized"
     },
     "erythroxylum-monogynum-end-grain": {
       "files": [
@@ -159,14 +173,14 @@
         "erythroxylum-monogynum-radial-section-micrograph-500.jpg",
         "erythroxylum-monogynum-radial-section-micrograph-960.jpg"
       ],
-      "shows": "Radial longitudinal section of Erythroxylum monogynum heartwood under the microscope, a ray crossing the fibres and vessels, with the article labels and a 0.1 mm scale bar (Figure 6A of Sundharamoorthy and others, 2023)",
+      "shows": "Radial longitudinal section of Erythroxylum monogynum heartwood under the microscope, a ray crossing the fibres and vessels (Figure 6A of Sundharamoorthy and others, 2023)",
       "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
       "via": "Pharmacognosy Research",
       "retrieved": "2026-12-05",
-      "changes": "cropped to panel A, resized"
+      "changes": "cropped to panel A, the article’s letter labels, arrows, panel letter and scale-bar lettering painted out, resized"
     },
     "erythroxylum-monogynum-shrub": {
       "files": [
@@ -201,14 +215,14 @@
         "erythroxylum-monogynum-tangential-section-micrograph-500.jpg",
         "erythroxylum-monogynum-tangential-section-micrograph-960.jpg"
       ],
-      "shows": "Tangential longitudinal section of Erythroxylum monogynum heartwood under the microscope, with the article labels for vessels, fibres, rays, tyloses and crystals and a 0.1 mm scale bar (Figure 5A of Sundharamoorthy and others, 2023)",
+      "shows": "Tangential longitudinal section of Erythroxylum monogynum heartwood under the microscope: fibres, vessels, rays seen end on and a tylosis (Figure 5A of Sundharamoorthy and others, 2023)",
       "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
       "via": "Pharmacognosy Research",
       "retrieved": "2026-12-05",
-      "changes": "cropped to panel A, resized"
+      "changes": "cropped to panel A, the article’s letter labels, arrows, panel letter and scale-bar lettering painted out, resized"
     },
     "film-block-blank-and-rough-spoon": {
       "files": [

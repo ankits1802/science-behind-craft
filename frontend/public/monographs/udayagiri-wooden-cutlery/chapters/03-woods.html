@@ -47,7 +47,9 @@
 #fig-wd-scent .gamble li { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); padding-block: var(--space-2); border-block-start: 1px dashed var(--rule); }
 #fig-wd-scent .gamble li:first-child { border-block-start: 0; padding-block-start: 0; }
 #fig-wd-scent .gamble b { font: 600 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); display: block; }
-@media (min-width: 640px) { #fig-wd-scent .specimens { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+#fig-wd-scent .specimens .credit { font-size: var(--text-caption); }
+#fig-wd-scent .sp-none { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); margin-block: calc(-1 * var(--space-3)) var(--space-6); max-width: 62ch; }
+@media (min-width: 640px) { #fig-wd-scent .specimens { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1024px) {
   #fig-wd-scent .rows { display: block; columns: 2; column-gap: var(--space-8); }
   #fig-wd-scent .rows > div { break-inside: avoid; }
@@ -66,10 +68,11 @@
 #fig-wd-carvers .sc-wood .t { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-1); }
 #fig-wd-carvers .sc-wood .t + .t { margin-block-start: var(--space-2); }
 #fig-wd-carvers .sc-wood .t.dif { padding-inline-start: 12px; border-inline-start: 6px solid transparent; border-image: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.5px, transparent 1.5px 4px) 6; color: var(--ink-2); }
-#fig-wd-carvers .sc-un { margin-block-start: var(--space-3); border: 1.5px dashed var(--ink-3); border-radius: var(--radius-plate); padding: var(--space-3); }
+#fig-wd-carvers .sc-un { border: 1.5px dashed var(--ink-3); border-radius: var(--radius-plate); padding: var(--space-3); }
 #fig-wd-carvers .sc-un .w { font: italic 400 var(--text-body-sm)/1.3 var(--font-reading); color: var(--ink-1); }
 #fig-wd-carvers .sc-un .t { font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
-#fig-wd-carvers .sc-out { border-block-start: 1px solid var(--rule-strong); padding-block-start: var(--space-4); }
+#fig-wd-carvers .sc-out { display: grid; gap: var(--space-3); align-content: start; border-block-start: 1px solid var(--rule-strong); padding-block-start: var(--space-4); }
+#fig-wd-carvers .sc-out .sc-h { margin-block-end: 0; }
 #fig-wd-carvers .lg-dif { position: absolute; inset-inline-start: 0; inset-block-start: 0.35em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.5px, transparent 1.5px 4px); border: 1px solid var(--chart-differ); }
 @media (min-width: 640px) {
   #fig-wd-carvers .sc { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); align-items: start; }
@@ -105,7 +108,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-wd-names-t">One name, many trees</h3>
-<p class="chart-dek"><span class="s" data-src="ce3b3769">The GI application lists nardi, bikki, kaldi or kalvi, korandi, palabarki and devadari without botanical names, while Gamble names the wood of Carissa as the wood of Udayagiri’s carved spoons.</span></p>
+<p class="chart-dek"><span class="s" data-src="ce3b3769">The GI application lists the carvers’ woods without botanical names, while Gamble names the wood of Carissa as the wood of Udayagiri’s carved spoons.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="fig-key" role="toolbar" aria-label="Show one name and its trees" hidden>
@@ -185,13 +188,18 @@
 <div class="specimens">
 <figure class="plate" id="fig-wd-scent-block">
 <div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/film-block-blank-and-rough-spoon-500.jpg" width="500" height="486" alt="On a patterned cloth, a pale rectangular block of wood, a pale blank sawn to a spoon’s outline, and a pale carved spoon with three holes drilled down its handle." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">The carvers’ own wood: a block, a sawn blank and a carved spoon with holes drilled in its handle, all pale, from their demonstration at the Centre’s 2026 workshop. The film does not name the tree.</p><p class="credit" data-credit="film-block-blank-and-rough-spoon"></p></figcaption>
+<figcaption><p class="cap">The carvers’ own wood: a block, a sawn blank and a carved spoon with holes drilled in its handle, all pale, from their demonstration at the Centre’s 2026 workshop. The film does not name the tree.</p><p class="credit">Still: the Centre’s 2026 workshop film, IIT Kharagpur</p></figcaption>
 </figure>
 <figure class="plate" id="fig-wd-scent-ery">
-<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-960.jpg 846w" sizes="(min-width: 1200px) 480px, (min-width: 640px) 50vw, 100vw" width="846" height="919" alt="Four long split pieces of orange-brown to reddish-brown wood, streaked along their length, beside millimetre rulers." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">Devadari’s tree, Erythroxylum monogynum: four split pieces of its heartwood from the Jawadhu hills of Tamil Nadu, beside a millimetre scale.</p><p class="credit" data-credit="erythroxylum-monogynum-heartwood-pieces"></p></figcaption>
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/erythroxylum-monogynum-heartwood-pieces-960.jpg 846w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="846" height="919" alt="Four long split pieces of orange-brown to reddish-brown wood, streaked along their length, beside millimetre rulers." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Devadari’s tree, Erythroxylum monogynum: four split pieces of its heartwood from the Jawadhu hills of Tamil Nadu, beside a millimetre scale.</p><p class="credit">Photo: <a href="https://doi.org/10.5530/097484900201" rel="noopener" target="_blank">Sundharamoorthy and others, Pharmacognosy Research, 2023</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener" target="_blank">CC BY 4.0</a>, resized</p></figcaption>
+</figure>
+<figure class="plate" id="fig-wd-scent-csp">
+<div class="ph"><img src="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-500.jpg" srcset="/monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-500.jpg 500w, /monographs/udayagiri-wooden-cutlery/img/carissa-spinarum-wood-specimen-960.jpg 960w" sizes="(min-width: 1200px) 320px, (min-width: 640px) 33vw, 100vw" width="960" height="960" alt="A planed board of greyish wood, streaked lengthwise with bands of orange-brown." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">Carissa spinarum, the spoon wood Gamble names: a reference board from Djibouti in CIRAD’s wood collection, grey and streaked with orange-brown.</p><p class="credit" data-credit="carissa-spinarum-wood-specimen"></p></figcaption>
 </figure>
 </div>
+<p class="sp-none">No open-licence photograph of the wood of Wrightia tinctoria, of the Gardenias or of neem was found; Gamble’s words for them are below.</p>
 <div class="rows">
 <div><h4>The carvers’ own</h4><p><span class="s" data-src="cf3cb1ff">Asked why Udayagiri’s spoons are very light in colour and its plates and combs browner, an artisan at the Centre’s 2026 workshop said the comb was of neem and the spoon of what the transcript records as Nedi wood.</span> <span class="s" data-src="111529ae">Udayagiri’s carvers tell their woods apart by colour, artisans told the Centre: neem wood, for one, is black with slight spots on it.</span></p></div>
 <div><h4>Devadari’s tree</h4><p><span class="s" data-src="dd06f81b">The wood of Erythroxylum monogynum has white sapwood and a dark reddish-brown heartwood with a pleasant resinous smell, and it takes a beautiful polish.</span></p></div>
@@ -239,10 +247,10 @@
 <p class="fig-note">The order is the sources’ words, not a measurement. Under each wood, what its sources say it makes.</p>
 <div class="split">
 <div>
-<p class="vh" id="fig-wd-carvers-st">The carvers’ woods by softness, in their sources’ words. Five woods are named soft. Among them nardi and bikki stand at the softer end: both make the pallis, the smaller spoons, and small pieces, and nardi takes any design, though Outlook Traveller says nardi makes only decorative items. Kaldi stands at the harder end and makes the bigger spoons and forks for curry and rice; Outlook Traveller says it makes items of daily use. Devadari and palabarki are named soft but not placed between them. Apart from the five, neem is too hard for designs and is made into plain pieces.</p>
+<p class="vh" id="fig-wd-carvers-st">The carvers’ woods by softness, in their sources’ words. On an arrow from softer to harder, nardi and bikki stand at the softer end: both make the pallis, the smaller spoons, and small pieces, and nardi takes any design, though Outlook Traveller says nardi makes only decorative items. Kaldi stands at the harder end and makes the bigger spoons and forks for curry and rice; Outlook Traveller says it makes items of daily use. Off the arrow: devadari and palabarki, named among the soft woods but not placed between the others, and neem, too hard for designs and made into plain pieces.</p>
 <div class="sc" role="img" aria-labelledby="fig-wd-carvers-st">
 <div class="sc-five">
-<p class="sc-h">The five woods named soft</p>
+<p class="sc-h">Placed by the sources, softer to harder</p>
 <div class="sc-axis"><span>softer</span><svg viewBox="0 0 100 12" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M0 6H98"/><path d="M92 1L99 6L92 11"/></svg><span>harder</span></div>
 <div class="sc-cols">
 <div>
@@ -253,10 +261,10 @@
 <div class="sc-wood"><p class="w">kaldi</p><p class="t">the bigger spoons and forks for curry and rice</p><p class="t dif">items of daily use, says Outlook Traveller</p></div>
 </div>
 </div>
-<div class="sc-un"><p class="w">devadari, palabarki</p><p class="t">named soft, but not placed between the others</p></div>
 </div>
 <div class="sc-out">
-<p class="sc-h">Apart from the five</p>
+<p class="sc-h">Off the arrow</p>
+<div class="sc-un"><p class="w">devadari, palabarki</p><p class="t">named among the soft woods, but not placed between the others</p></div>
 <div class="sc-wood"><p class="w">neem</p><p class="t">too hard for designs: made plain</p></div>
 </div>
 </div>

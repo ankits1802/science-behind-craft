@@ -5,7 +5,7 @@ BP.figure('fig-surface-kitchen', function (fig, kit) {
   if (!stage || !bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var words = {
-    "wood": "Wood: the drop is drawn in within minutes, and after 12 hours at least 98 per cent fewer bacteria are recovered.",
+    "wood": "Wood: the drop is drawn in within minutes, and after 12 hours far fewer bacteria are recovered.",
     "plastic": "Plastic: the bacteria stay on the surface, readily recovered for minutes to hours, and multiply if held overnight."
   };
   bar.hidden = false;
