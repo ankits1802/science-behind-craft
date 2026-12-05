@@ -40,3 +40,21 @@ Each lesson is a rule the next craft needs, with the day it was learned. Add new
 36. **Parallel builders need an integration lane before the first review** (2026-12-04). Seven lanes left facts told twice, figures linking to ids they could not know, waiting facts that had since landed, and pictures unused. One lane that reads every lane's notes and makes them one page saves a review round.
 37. **On a material that stays white in dark mode, the drawing keeps its own ink** (2026-12-04). Marble stays white in both themes, so theme ink (`--ink-*`) turned light on it and vanished, and empty grooves turned black. Lines, labels, grooves and glue drawn on white stone use fixed material colours.
 38. **Check a lane's claims in the markup** (2026-12-04). A lane reported cards of about 300 px; the page showed 136. Before the next render, measure what a lane says it changed.
+39. **A supplied source's quotes are checked in its supplied text, never at its address** (2026-12-05). The nightly upkeep re-fetched each supplied source's address, failed every quote there, and so hid 35 Udayagiri facts in one night. A census catalogue, an archive item page or a GI registry document link cannot be read live; that is why their words were supplied. PR #302 fixed it with the upkeep outcome `SUPPLIED`. If facts vanish from `citations.json` after `--fetch`, look at their `ClaimSource.quoteCheck` before cutting any sentence.
+40. **The gate, the upkeep and curation read through one reader** (2026-12-05, PR #304, decision 0273).
+    - Data-table rows are now part of the fetcher's text, so GI registry details tables are read, and the gate admits table-row quotes.
+    - A single reading that holds none of a multi-quote source's quotes judges nothing.
+    - The one-off re-check, `python -m app.scripts.recheck_failed_quotes`, runs dry by default and writes with `--write`. It took the site's failed quotes from 308 to 10.
+41. **Before telling lanes that a fact is not held, search `citations.json`** (2026-12-05). The lead's brief said no strength curve was held, so the signature figure drew strength for 16 of its 44 bridges. But fact `0e5ebcf1` held the Wood Handbook's curve, and chapters 1 and 7 failed review round 2 for that alone. The refused fact was a different one, the tensile range.
+42. **The Centre's own documentation is a primary source, and its film the best pictures of the making** (2026-12-05).
+    - **Reports and transcripts:** supply them with `supply_source` and its text upload slot, and cite each at its Drive address. Quote craft knowledge only, never personal details.
+    - **The workshop film:** take stills from its 4K frames (with `imageio-ffmpeg`'s bundled ffmpeg).
+      - Crop off the burned-in stage captions.
+      - Leave out every frame that shows a child.
+      - Credit the Centre's film, and name no artisan the film does not name.
+43. **Craft merge refuses any failed check left on the head commit** (2026-12-05). A rerun reuses the old merge commit, so a lockfile advisory published overnight kept failing. Push a commit that changes only the craft's state; every check then runs fresh, and the page and its digest stay the same. Mark the pull request a draft while more work is folded into it.
+44. **When lanes delete pictures, a union merge of `credits.json` keeps their entries** (2026-12-05). The stitch then refuses the page. After merging, drop every entry whose files are gone.
+45. **Fold the follow-up into the release while the pull request is unmerged** (the owner, 2026-12-05: "why is the follow up not being done before that"). One release, and no known defect goes live. Draft the pull request, merge the follow-up, render, review, take the new digest, then mark it ready.
+46. **The gate holds facts about the craft, not about the world** (2026-12-05). It refused general wood science, the plastic rules and general formulas as "too general to teach a reader anything about this craft". Aim research at sources that name the craft's own woods, place or people. The craft's own institution reports pass by construction.
+47. **InsideWood's micrographs may be used** (the owner obtained permission, 2026-12-05). Credit each "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/", used with permission. A wood craft's cells chapter should use them from its first build.
+
