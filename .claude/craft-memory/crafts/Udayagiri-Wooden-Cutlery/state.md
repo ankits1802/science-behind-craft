@@ -69,3 +69,5 @@ It gives 543 cited sentences, 117 sources and 70 numbered figures.
   - **D7:** Telugu and Urdu not read by a person.
   - **D8:** 94 own sources, against Agra's 101.
 - **Site bug found during the rounds:** the nightly quote re-check failed supplied sources' quotes. 70 were repaired on the box, and the code fix is PR #302.
+
+- **2026-12-05, about 08:00 UTC:** PR #303 is open. Its first CI run failed only the lockfile audit (two advisories published overnight, cross-spawn and minimatch). The fix merged to main in #302, and this commit reruns the checks on a new head, with the page unchanged.
