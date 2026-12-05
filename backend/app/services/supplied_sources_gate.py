@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from collections import defaultdict
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, time
@@ -30,6 +31,7 @@ __all__ = [
     "keep_supplied",
     "supplied_read",
     "supplied_rows",
+    "supplied_texts",
 ]
 
 SUPPLIED_ADAPTER = "supplied"
@@ -72,6 +74,22 @@ async def supplied_read(
     return SuppliedRead(
         document=build_document(_item(newest), text, FULL_TEXT), note=supplied_note(newest.id, access)
     )
+
+
+async def supplied_texts(session: AsyncSession, source_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, str]:
+    if not source_ids:
+        return {}
+    wanted = set(source_ids)
+    rows = await session.execute(
+        select(SuppliedSource.sourceIds, SuppliedSource.text)
+        .where(SuppliedSource.state == READY, SuppliedSource.sourceIds.overlap(list(wanted)))
+        .order_by(SuppliedSource.createdAt, SuppliedSource.id)
+    )
+    texts: dict[uuid.UUID, list[str]] = defaultdict(list)
+    for linked, text in rows.all():
+        for source_id in wanted.intersection(linked):
+            texts[source_id].append(text or "")
+    return {source_id: PASSAGE_SEPARATOR.join(parts) for source_id, parts in texts.items()}
 
 
 async def keep_supplied(session: AsyncSession, document: SourceDocument) -> uuid.UUID:

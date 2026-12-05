@@ -18,7 +18,8 @@ from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
 
 from .candidate_sources import read_title
 from .source_titles import retitle_misread
-from .upkeep_records import FAILED, record_fetch
+from .supplied_sources_gate import supplied_texts
+from .upkeep_records import FAILED, SUPPLIED, record_fetch
 
 __all__ = [
     "FAILING_RECHECK_AFTER",
@@ -57,6 +58,7 @@ class DueSource:
     source_id: uuid.UUID
     url: str
     quotes: tuple[CitedQuote, ...]
+    supplied: str | None = None
 
 
 @dataclass(frozen=True)
@@ -83,6 +85,7 @@ class QuotesReport:
             "fetched": self._count("FETCHED"),
             "refused": self._count("REFUSED"),
             "unreachable": self._count("FAILED"),
+            "supplied": self._count(SUPPLIED),
             "quotesPassed": verdicts.count(PASS),
             "quotesFailed": verdicts.count(FAIL),
             "quotesUndecided": sum(check.undecided for check in self.checks),
@@ -106,6 +109,9 @@ def quote_verdicts(text: str, *, truncated: bool, quotes: Sequence[CitedQuote]) 
 
 
 async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
+    if due.supplied is not None:
+        verdicts = quote_verdicts(due.supplied, truncated=False, quotes=due.quotes)
+        return SourceCheck(due.source_id, SUPPLIED, verdicts=verdicts)
     try:
         page = await fetcher.fetch(FetchRequest(url=due.url))
     except FetchRefused as refused:
@@ -127,7 +133,8 @@ async def check_source(fetcher: Fetcher, due: DueSource) -> SourceCheck:
 
 
 def fetcher_down(checks: Sequence[SourceCheck]) -> bool:
-    return len(checks) >= FETCHER_OUTAGE_MIN and all(check.unreachable for check in checks)
+    fetched = [check for check in checks if check.outcome != SUPPLIED]
+    return len(fetched) >= FETCHER_OUTAGE_MIN and all(check.unreachable for check in fetched)
 
 
 async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> list[DueSource]:
@@ -143,8 +150,9 @@ async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> li
         .limit(limit)
     )
     rows = (await session.execute(statement)).all()
-    quotes = await _quotes_of(session, [row.id for row in rows])
-    return [DueSource(row.id, row.url, tuple(quotes.get(row.id, ()))) for row in rows]
+    ids = [row.id for row in rows]
+    quotes, supplied = await _quotes_of(session, ids), await supplied_texts(session, ids)
+    return [DueSource(row.id, row.url, tuple(quotes.get(row.id, ())), supplied.get(row.id)) for row in rows]
 
 
 def _due(now: datetime) -> ColumnElement[bool]:

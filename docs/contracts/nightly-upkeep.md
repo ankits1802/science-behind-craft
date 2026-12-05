@@ -87,6 +87,15 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
   soft hyphens and line breaks are folded.
 - **Verdicts:** found is `PASS`; not found in a complete text is `FAIL`; not found in a text the
   fetcher cut short (`truncated`) is left as it was. Both set `checkedAt`.
+- **A supplied source** is never fetched. When a `READY` `SuppliedSource` links it (its `sourceIds`
+  holds the source's id, written by `supplied_sources_gate.keep_supplied`), its quotes are looked for
+  in the text supplied, every linked row's text joined with `PASSAGE_SEPARATOR` in the order they
+  were supplied (`supplied_sources_gate.supplied_texts`), with the same matcher; the text is
+  complete, so a quote not found in it is `FAIL`. Its address is often one the fetcher cannot read
+  or reads only as a shell (a census catalogue, an archive.org item page, a GI registry page), which
+  is why its words were supplied, so a fetch would fail every quote the QUOTES gate verified at
+  intake. The source records `SUPPLIED`, `failures` returns to 0, and no title is read from a page.
+  A supplied source neither counts towards nor masks a night when the fetcher is away.
 - **A fetch that fails** changes no quote. A refusal (robots, content type, size, an address the
   fetcher will not read) records `REFUSED` and its reason; a failure (gone, unreachable, rate
   limited) records `FAILED` with its kind and status and adds one to `failures`, which returns to
@@ -320,8 +329,8 @@ night. Neither changes `ok`.
 `python -m app.scripts.nightly_upkeep` prints one JSON object and exits 1 when `ok` is false:
 
 ```
-{ok, quotes {sourcesChecked, fetched, refused, unreachable, quotesPassed, quotesFailed, quotesUndecided,
-         fetcherUnavailable, sourcesRetitled},
+{ok, quotes {sourcesChecked, fetched, refused, unreachable, supplied, quotesPassed, quotesFailed,
+         quotesUndecided, fetcherUnavailable, sourcesRetitled},
  healing {claimsHeld, claimsLifted, heldNow, corroborate, sourcesRotten, archivesAttached, pagesRefreshed},
  archive {archived, archiveFailed},
  orphans {orphansFound, orphansRemoved, orphansReported, orphans[{id, name, type, craftId}]},
