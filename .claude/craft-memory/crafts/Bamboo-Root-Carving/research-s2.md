@@ -141,25 +141,25 @@ Each fixed from its refusal. **Lesson for the skill:** the QUOTES gate reads eve
 
 If an original (051-054, 073) published after all, its b key will be refused as a duplicate; keep the one that published.
 
-## Outcomes (read at about 22:32 and again at 22:40 UTC)
+## Outcomes (read at about 22:32, 22:40 and 22:44 UTC)
 
 - **Sent:** 81 proposals: brc-s2-001 to 073 and eight re-sends (044b, 050b-055b, 073b). 9 of the 90 allowed are left for the settle pass.
-- **Published (62), all PROVISIONAL, approved at once:**
+- **Published (68), all PROVISIONAL, approved at once:**
   - batch 1 (17): 001 `cbf63c9e`, 002 `a67c6687`, 003 `a6544d46`, 004 `6369c0b1`, 006 `f8cfddc2`, 007 `76853f0e`, 008 `73715bce`, 010 `fecb77fe`, 012 `b01f9621`, 013 `29d8b678`, 014 `516e39a1`, 015 `8dc8d083`, 016 `f86d9b15`, 017 `629ecb28`, 018 `302a40b2`, 019 `125008fb`, 020 `843993fa`;
   - batch 2 (19): 021 `30046ff3`, 022 `c32c3e1b`, 023 `6d26b340`, 024 `9b927c37`, 025 `cf6018ae`, 026 `647734d7`, 027 `6f872a9e`, 028 `0859de35`, 029 `b058e2ba`, 030 `c9aa0c27`, 031 `808c9b82`, 032 `ac3f858b`, 034 `4c2bd000`, 035 `31238f09`, 036 `31fae4c3`, 037 `ce209401`, 038 `bdc0eba0`, 039 `4f39e9db`, 040 `668f9001`;
   - batch 3 (11): 041 `367659ef`, 042 `99282ccf`, 043 `03ac54e1`, 045 `53eb4e6c`, 046 `a1618ffa`, 047 `618df1a3`, 056 `c7f44e6b`, 057 `9426323a`, 058 `deb4ff12`, 059 `0a8bab7d`, 060 `cef6a071`;
   - batch 4 (11): 061 `272f2535`, 062 `87554487`, 063 `a574c213`, 064 `f1264b62`, 065 `14a47da7`, 066 `1a3ac938`, 067 `8a8b9e6a`, 068 `81f5a0f8`, 070 `3f958d26`, 071 `842d9c2f`, 072 `3ac6bd02`;
-  - re-sends: 044b `44ab4b0e`, 050b `5132b0c8`.
-- **Refused by NOVELTY (6), not re-sent** (no refusal shows a fix):
+  - re-sends (7 of 8 published): 044b `44ab4b0e`, 050b `5132b0c8`, 051b `fd02e2ca`, 052b `bd480389`, 053b `2df70425`, 054b `66ab213a`, 055b `f12fd5d9`.
+- **Refused by NOVELTY (7), not re-sent** (no refusal shows a fix):
   - 005: starch drawing borers and stain fungi, already held;
   - 009: immature culms' starch and incomplete lignification (the lignification point alone might pass);
   - 011: fungal stains cannot be removed;
   - 048: forest land converted to rubber, biodiversity concern;
   - 049: rubber planted on a massive scale over the last decade;
-  - 069: the bamboo year follows the monsoon.
+  - 069: the bamboo year follows the monsoon;
+  - 073b: once 050b published Tripura's -95.31 km2 change, the gate judged the RFA decrease of 116.90 km2 already stated. Its quotes passed; the "largest decrease of any state" point is lost unless the settle pass wants it.
 - **Refused by QUOTES and re-sent fixed:** 044 ("2019" in no quote), 050 ("2023, 2" in no quote), 073 ("2023" in no quote); 051-055 carried the same faults and were re-sent with them. 051 was read and confirmed ("2023 ... in none of its quotes"); 052-055 were not read one by one.
 - **Not settled at the last read:** 033 (*B. vulgaris*): "www.ukm.my broke the connection" on three tries; the archive copy is a captcha page. If it ends FAILED, re-send it with the same key once ukm.my answers.
-- **Still queued at the last read (22:40):** 051b, 052b, 053b, 054b, 055b and 073b. The lead's settle pass reads them; each b key that publishes replaces its refused original.
 
 ### For the settle pass
 
