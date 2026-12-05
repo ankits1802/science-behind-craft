@@ -1,0 +1,26 @@
+{
+ "id": "data-s3-tripura-forest-revenue",
+ "lane": "s3",
+ "source": {
+  "title": "Economic Review of Tripura 2014-15",
+  "publisher": "Directorate of Economics and Statistics, Government of Tripura (data: Forest Department, Tripura)",
+  "url": "https://tripura.gov.in/sites/default/files/ECONOMIC_REVIEW_2014-15%28WORD%29_FILE.pdf",
+  "grade_at_url": "B",
+  "locator": "ch. 9, Table 9.3, lines 4282-4297"
+ },
+ "unit": "Rs. in lakhs",
+ "note": "Values as printed. The table has no row for 2012-13. The source does not say why bamboo revenue fell; do not add a cause. Held fact 3900d6f9 gives 2022-23 bamboo revenue as Rs. 0.274346 crore (Economic Review 2022-23).",
+ "columns": ["timber", "firewood", "bamboo", "other", "total"],
+ "rows": [
+  {"year": "2006-07", "values": [187.51, 18.47, 160.15, 248.51, 614.64]},
+  {"year": "2007-08", "values": [177.85, 16.12, 142.14, 207.19, 543.30]},
+  {"year": "2008-09", "values": [178.16, 21.96, 122.97, 239.90, 562.99]},
+  {"year": "2009-10", "values": [205.85, 16.96, 107.81, 298.66, 629.28]},
+  {"year": "2010-11", "values": [204.83, 17.14, 88.55, 431.96, 742.48]},
+  {"year": "2011-12", "values": [195.42, 15.62, 74.89, 405.55, 691.48]},
+  {"year": "2013-14", "values": [161.43, 10.37, 51.81, 545.90, 769.51]},
+  {"year": "2014-15", "values": [213.83, 9.65, 51.78, 402.71, 677.97]}
+ ],
+ "facts": ["brc-s3-085 (2006-07 and 2014-15 only)"],
+ "related": {"flowering_statement": "brc-s3-084", "sepahijala_flora": "brc-s3-086"}
+}

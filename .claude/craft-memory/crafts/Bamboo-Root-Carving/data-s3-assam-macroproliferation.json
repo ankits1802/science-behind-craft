@@ -1,0 +1,135 @@
+{
+ "id": "data-s3-assam-macroproliferation",
+ "lane": "s3",
+ "source": {
+  "title": "An investigation into macro-proliferation of some selected bamboo species of Assam",
+  "authors": [
+   "R. M. Dubey",
+   "P. S. Das",
+   "Reeta Choudhury"
+  ],
+  "journal": "Indian Forester (March 2008), pp. 367-373",
+  "site": "Silviculture Division, Basistha, Assam; cuttings placed April 2004",
+  "url": "https://indianforester.co.in/index.php/indianforester/article/download/721/646/697",
+  "grade_at_url": "C"
+ },
+ "table1_days_after_planting": {
+  "locator": "Table 1, lines 207-219",
+  "columns": [
+   "sprouting_days",
+   "root_formation_days",
+   "new_propagules_ready_days",
+   "mean_height_m_after_30_days"
+  ],
+  "rows": [
+   {
+    "species": "Bambusa vulgaris",
+    "values": [
+     7,
+     30,
+     45,
+     1.51
+    ]
+   },
+   {
+    "species": "Bambusa bambos",
+    "values": [
+     8,
+     36,
+     50,
+     1.25
+    ]
+   },
+   {
+    "species": "Bambusa balcooa",
+    "values": [
+     7,
+     34,
+     50,
+     1.51
+    ]
+   },
+   {
+    "species": "Bambusa nutans",
+    "values": [
+     8,
+     40,
+     60,
+     1.32
+    ]
+   },
+   {
+    "species": "Bambusa tulda",
+    "values": [
+     9,
+     51,
+     60,
+     1.05
+    ]
+   },
+   {
+    "species": "Dendrocalamus hamiltonii",
+    "values": [
+     8,
+     48,
+     60,
+     1.25
+    ]
+   }
+  ],
+  "facts": [
+   "brc-s3-021"
+  ]
+ },
+ "nodes_producing_propagules_percent": {
+  "locator": "lines 246-253",
+  "B_vulgaris": 100,
+  "B_balcooa": 90,
+  "B_bambos": 90,
+  "D_hamiltonii": 85,
+  "B_tulda": 80,
+  "B_nutans": 80,
+  "facts": [
+   "brc-s3-022"
+  ]
+ },
+ "propagules_per_node_after_4_multiplications": {
+  "locator": "lines 296-303",
+  "B_vulgaris": 180,
+  "B_bambos": 165,
+  "B_balcooa": 160,
+  "D_hamiltonii": 159,
+  "B_nutans": 149,
+  "B_tulda": 60,
+  "facts": [
+   "brc-s3-022"
+  ]
+ },
+ "B_balcooa_stages": {
+  "locator": "Table 2, lines 367-387",
+  "separation_dates": [
+   "26/06/04",
+   "26/08/04",
+   "21/10/04",
+   "26/12/04",
+   "26/03/05"
+  ],
+  "avg_propagules_per_cutting_by_stage": [
+   1.46,
+   2.48,
+   2.92,
+   3.84
+  ],
+  "projected_avg_per_node": [
+   2.16,
+   4.68,
+   13.6,
+   41.0,
+   160.12
+  ],
+  "note": "the 4th stage (January-March) gave the most propagules per cutting, 3.84",
+  "facts": [
+   "brc-s3-023"
+  ]
+ }
+}
