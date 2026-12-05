@@ -27,7 +27,7 @@
       "source": "https://commons.wikimedia.org/wiki/File:63_Fibre_pits_common_in_both_radial_and_tangential_walls_Carissa_spinarum_1822.jpg",
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-05",
-      "changes": null
+      "changes": "labels painted out"
     },
     "carissa-spinarum-wood-specimen": {
       "files": [
@@ -48,27 +48,27 @@
         "erythroxylum-monogynum-cross-section-micrograph-500.jpg",
         "erythroxylum-monogynum-cross-section-micrograph-960.jpg"
       ],
-      "shows": "Transverse section of Erythroxylum monogynum stem heartwood under the microscope, its vessels in radial groups, some filled by tyloses or dry gum (Figure 4 of Sundharamoorthy and others, 2023)",
-      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "shows": "Erythroxylum monogynum heartwood in cross-section, magnified (the article’s Figure 4)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
-      "via": "Pharmacognosy Research",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "cropped to the lower part of the figure, the article’s letter labels, arrows and scale-bar lettering painted out, resized"
+      "changes": "cropped, labels painted out"
     },
     "erythroxylum-monogynum-end-grain": {
       "files": [
         "erythroxylum-monogynum-end-grain-500.jpg"
       ],
-      "shows": "The end grain of Erythroxylum monogynum heartwood seen whole, its pores as pale specks and its annual rings as darker bands (Figure 3 of Sundharamoorthy and others, 2023)",
-      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "shows": "The end grain of Erythroxylum monogynum heartwood (the article’s Figure 3)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
-      "via": "Pharmacognosy Research",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "cropped to a square without the article labels, resized"
+      "changes": "cropped"
     },
     "erythroxylum-monogynum-foliage": {
       "files": [
@@ -103,14 +103,14 @@
         "erythroxylum-monogynum-heartwood-pieces-500.jpg",
         "erythroxylum-monogynum-heartwood-pieces-960.jpg"
       ],
-      "shows": "Dried stem heartwood of Erythroxylum monogynum from the Jawadhu hills, Vellore district, Tamil Nadu: four split pieces beside a millimetre scale (Figure 2 of Sundharamoorthy and others, 2023)",
-      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "shows": "Split heartwood of Erythroxylum monogynum beside a millimetre scale (the article’s Figure 2)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
-      "via": "Pharmacognosy Research",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "taken from the article PDF, resized"
+      "changes": null
     },
     "erythroxylum-monogynum-leafy-twigs": {
       "files": [
@@ -173,14 +173,14 @@
         "erythroxylum-monogynum-radial-section-micrograph-500.jpg",
         "erythroxylum-monogynum-radial-section-micrograph-960.jpg"
       ],
-      "shows": "Radial longitudinal section of Erythroxylum monogynum heartwood under the microscope, a ray crossing the fibres and vessels (Figure 6A of Sundharamoorthy and others, 2023)",
-      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "shows": "Erythroxylum monogynum heartwood in radial section, magnified (the article’s Figure 6A)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
-      "via": "Pharmacognosy Research",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "cropped to panel A, the article’s letter labels, arrows, panel letter and scale-bar lettering painted out, resized"
+      "changes": "cropped, labels painted out"
     },
     "erythroxylum-monogynum-shrub": {
       "files": [
@@ -215,124 +215,124 @@
         "erythroxylum-monogynum-tangential-section-micrograph-500.jpg",
         "erythroxylum-monogynum-tangential-section-micrograph-960.jpg"
       ],
-      "shows": "Tangential longitudinal section of Erythroxylum monogynum heartwood under the microscope: fibres, vessels, rays seen end on and a tylosis (Figure 5A of Sundharamoorthy and others, 2023)",
-      "author": "Susikumar Sundharamoorthy, Sunil Kumar Koppala Narayana, Madhavaraj Vellaiyan, Shakila Ramachandran, Thangavel Sekar and Raju Ilavarasan, Pharmacognosy Research 15(1), 2023",
+      "shows": "Erythroxylum monogynum heartwood in tangential section, magnified (the article’s Figure 5A)",
+      "author": "Sundharamoorthy and others, Pharmacognosy Research 15(1), 2023",
       "licence": "CC BY 4.0",
       "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
       "source": "https://doi.org/10.5530/097484900201",
-      "via": "Pharmacognosy Research",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "cropped to panel A, the article’s letter labels, arrows, panel letter and scale-bar lettering painted out, resized"
+      "changes": "cropped, labels painted out"
     },
     "film-block-blank-and-rough-spoon": {
       "files": [
         "film-block-blank-and-rough-spoon-500.jpg"
       ],
-      "shows": "A block, a sawn blank and a carved spoon with holes drilled in its handle, from the Udayagiri carvers’ demonstration",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "A block, a sawn blank and a drilled, rough-carved spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre’s project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "cropped from the still film-sequence-block-to-spoon to its left three pieces"
+      "changes": "cropped"
     },
     "film-cleaning-hands": {
       "files": [
         "film-cleaning-hands-500.jpg",
         "film-cleaning-hands-960.jpg"
       ],
-      "shows": "Hands cleaning the rough surface of a spoon, close",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Hands cleaning a spoon’s rough surface, close",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-cleaning-rough-surface": {
       "files": [
         "film-cleaning-rough-surface-500.jpg",
         "film-cleaning-rough-surface-960.jpg"
       ],
-      "shows": "An Udayagiri artisan cleaning the rough surface of a spoon, seated at the work",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "An Udayagiri artisan cleaning a spoon’s rough surface",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-cutting-nakshi": {
       "files": [
         "film-cutting-nakshi-500.jpg",
         "film-cutting-nakshi-960.jpg"
       ],
-      "shows": "Cutting the nakshi design: a knife works the pierced handle against a wooden block",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Cutting the nakshi: a knife in the pierced handle",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-cutting-nakshi-close": {
       "files": [
         "film-cutting-nakshi-close-500.jpg",
         "film-cutting-nakshi-close-960.jpg"
       ],
-      "shows": "Cutting the nakshi design, close: the handle held on the block, the knife in the opening",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Cutting the nakshi, close: the knife in an opening",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-drilled-and-finished-spoon-crop": {
       "files": [
         "film-drilled-and-finished-spoon-crop-500.jpg"
       ],
-      "shows": "A spoon drilled but not yet pierced beside a finished pierced spoon, from the film's sequence from block to spoon",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "A drilled spoon beside a finished pierced spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, cropped to the two right-hand spoons of the sequence from block to spoon, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-drilling": {
       "files": [
         "film-drilling-500.jpg",
         "film-drilling-960.jpg"
       ],
-      "shows": "Drilling for design work",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The film’s stage “drilling for design work”",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-exhibition": {
       "files": [
         "film-exhibition-500.jpg",
         "film-exhibition-960.jpg"
       ],
-      "shows": "Udayagiri pieces laid out by the artisans at the Centre's workshop exhibition",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Udayagiri pieces laid out at the Centre’s workshop exhibition",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-final-finishing": {
       "files": [
@@ -340,97 +340,97 @@
         "film-final-finishing-960.jpg"
       ],
       "shows": "Final hand finishing of a pierced spoon",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-primary-shaping-baria": {
       "files": [
         "film-primary-shaping-baria-500.jpg",
         "film-primary-shaping-baria-960.jpg"
       ],
-      "shows": "An Udayagiri artisan shaping a block with the baria (primary shaping of the wood)",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "An Udayagiri artisan shaping a block with the baria",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-primary-shaping-hands": {
       "files": [
         "film-primary-shaping-hands-500.jpg",
         "film-primary-shaping-hands-960.jpg"
       ],
-      "shows": "Hands shaping a block with the baria, close (primary shaping of the wood)",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Hands shaping a block with the baria, close",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-rough-carving": {
       "files": [
         "film-rough-carving-500.jpg",
         "film-rough-carving-960.jpg"
       ],
-      "shows": "Rough carving: the bowl of a spoon hollowed with a chisel (rough carving and development of form)",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Rough carving: a spoon’s bowl hollowed with a chisel",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-secondary-cleaning": {
       "files": [
         "film-secondary-cleaning-500.jpg",
         "film-secondary-cleaning-960.jpg"
       ],
-      "shows": "Secondary cleaning and surface refinement of a pierced handle",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Secondary cleaning of a pierced handle",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-sequence-block-to-spoon": {
       "files": [
         "film-sequence-block-to-spoon-500.jpg",
         "film-sequence-block-to-spoon-960.jpg"
       ],
-      "shows": "The process in sequence: a block, a sawn blank, a rough-carved spoon and a finished pierced spoon",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Block, blank, rough-carved spoon and finished pierced spoon",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-tools": {
       "files": [
         "film-tools-500.jpg",
         "film-tools-960.jpg"
       ],
-      "shows": "The Udayagiri carver's tools laid out on a cloth",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The carver’s tools laid out on a cloth",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a still from the film, its burned-in stage caption cropped off, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "gardenia-gummifera-flower": {
       "files": [
@@ -1136,165 +1136,165 @@
         "workshop-boat-dish-with-carved-cutout-handles-1hnkv1-500.jpg",
         "workshop-boat-dish-with-carved-cutout-handles-1hnkv1-960.jpg"
       ],
-      "shows": "Boat Dish with Carved Cutout Handles, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Boat dish with carved cutout handles",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1hNKV1EfOQN8xfI3e2wQK7K0p0fprTYND/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-boat-shaped-wooden-serving-dish-1l19p3": {
       "files": [
         "workshop-boat-shaped-wooden-serving-dish-1l19p3-500.jpg",
         "workshop-boat-shaped-wooden-serving-dish-1l19p3-960.jpg"
       ],
-      "shows": "Boat Shaped Wooden Serving Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Boat-shaped serving dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1L19P3uyvlUF5kp-oOdJKWjjqfIvXnVIR/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-circular-wooden-serving-platter-1u4166": {
       "files": [
         "workshop-circular-wooden-serving-platter-1u4166-500.jpg",
         "workshop-circular-wooden-serving-platter-1u4166-960.jpg"
       ],
-      "shows": "Circular Wooden Serving Platter, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Circular serving platter",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1u41661vjUw6KhgUKt4QESXIDguqNGy2i/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-classic-smooth-wooden-teaspoon-1orguo": {
       "files": [
         "workshop-classic-smooth-wooden-teaspoon-1orguo-500.jpg",
         "workshop-classic-smooth-wooden-teaspoon-1orguo-960.jpg"
       ],
-      "shows": "Classic Smooth Wooden Teaspoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Classic smooth teaspoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1OrGuOboGv_Bt430xCFD0Y7wSM0vACvkY/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc": {
       "files": [
         "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-500.jpg",
         "workshop-curved-wooden-butter-knife-with-fluted-handle-1rz6rc-960.jpg"
       ],
-      "shows": "Curved Wooden Butter Knife with Fluted Handle, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Curved butter knife with a fluted handle",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1rZ6rCOFlit-BL7JnDOhN_357r01hi_6v/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur": {
       "files": [
         "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-500.jpg",
         "workshop-diamond-cutout-serrated-wooden-serving-fork-1fa8ur-960.jpg"
       ],
-      "shows": "Diamond Cutout Serrated Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Diamond cutout serrated serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1fa8urRDB2XXcRJTszYrkrghIMuXsw_v2/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-filigree-cutout-handle-wooden-spoon-1dep8t": {
       "files": [
         "workshop-filigree-cutout-handle-wooden-spoon-1dep8t-500.jpg",
         "workshop-filigree-cutout-handle-wooden-spoon-1dep8t-960.jpg"
       ],
-      "shows": "Filigree Cutout Handle Wooden Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Filigree cutout handle spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1dEp8T1PEWYj6vZ7hUY0wFI7u1yzNRUoo/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-fish-shaped-carved-wooden-dish-19uujb": {
       "files": [
         "workshop-fish-shaped-carved-wooden-dish-19uujb-500.jpg",
         "workshop-fish-shaped-carved-wooden-dish-19uujb-960.jpg"
       ],
-      "shows": "Fish Shaped Carved Wooden Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Fish-shaped carved dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/19uUJB5X18DJjqwgysl18beTgngkYA4Oe/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-flat-long-handle-wooden-cooking-spoon-1px_es": {
       "files": [
         "workshop-flat-long-handle-wooden-cooking-spoon-1px_es-500.jpg",
         "workshop-flat-long-handle-wooden-cooking-spoon-1px_es-960.jpg"
       ],
-      "shows": "Flat Long Handle Wooden Cooking Spoon, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Flat long-handled cooking spoon",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1PX_es5U8plMoSebhZhSTwz4emlAVa-Tb/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08": {
       "files": [
         "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-500.jpg",
         "workshop-floral-crown-filigree-cutout-wooden-serving-fork-1bgb08-960.jpg"
       ],
-      "shows": "Floral Crown Filigree Cutout Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Floral crown filigree cutout serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1bgb08wBiHZ15YRivCm9t7yfqM_2IiMh7/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp": {
       "files": [
         "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp-500.jpg",
         "workshop-floral-crown-filigree-cutout-wooden-serving-fork-angle-1okwyp-960.jpg"
       ],
-      "shows": "Floral Crown Filigree Cutout Wooden Serving Fork (Angle), Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Floral crown filigree cutout serving fork, at an angle",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1OkwypJKU9Pc1SAxujX0YQLxqd4iIg4ii/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-fork-handle-openings-detail-1okwyp": {
       "files": [
         "workshop-fork-handle-openings-detail-1okwyp-500.jpg"
       ],
-      "shows": "The pierced handle of a floral crown filigree cutout wooden serving fork, close: Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The pierced handle of a floral crown serving fork, close",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1OkwypJKU9Pc1SAxujX0YQLxqd4iIg4ii/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
       "changes": "cropped"
     },
@@ -1303,168 +1303,168 @@
         "workshop-four-petal-flower-wooden-snack-dish-1wftso-500.jpg",
         "workshop-four-petal-flower-wooden-snack-dish-1wftso-960.jpg"
       ],
-      "shows": "Four Petal Flower Wooden Snack Dish, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Four-petal flower snack dish",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1WFtSOYtaeSb7AIEfjqIb0Xx5RQMoOCF-/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-geometric-lattice-fork-handle-detail-162wk9": {
       "files": [
         "workshop-geometric-lattice-fork-handle-detail-162wk9-500.jpg",
         "workshop-geometric-lattice-fork-handle-detail-162wk9-960.jpg"
       ],
-      "shows": "Detail of the pierced handle of the Geometric Openwork Lattice Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The pierced handle of a geometric lattice serving fork, close",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
+      "changes": "cropped"
     },
     "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9": {
       "files": [
         "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-500.jpg",
         "workshop-geometric-openwork-lattice-wooden-serving-fork-162wk9-960.jpg"
       ],
-      "shows": "Geometric Openwork Lattice Wooden Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Geometric openwork lattice serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/162wK9DQI4nAFYFBBbsSyxYuc5a3OenQD/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg": {
       "files": [
         "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-500.jpg",
         "workshop-handcrafted-4-piece-wooden-cutlery-set-11xxwg-960.jpg"
       ],
-      "shows": "Handcrafted 4-Piece Wooden Cutlery Set, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Four-piece cutlery set",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/11XxWgBNBZxyEnPi3U1oVaOPwXAcK-4fr/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk": {
       "files": [
         "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-500.jpg",
         "workshop-heart-openwork-jali-flat-handle-serving-fork-1smumk-960.jpg"
       ],
-      "shows": "Heart Openwork Jali Flat Handle Serving Fork, Udayagiri wooden cutlery made by Smt. Shaik Rahimummisa",
-      "author": "Piece by Smt. Shaik Rahimummisa; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Heart openwork jali flat-handled serving fork",
+      "author": "Smt. Shaik Rahimummisa’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1SMUmKoqWdqozhihD0pVTWplB_H4qI5Wj/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x": {
       "files": [
         "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-500.jpg",
         "workshop-heart-openwork-jali-flat-handle-serving-spoon-1llm0x-960.jpg"
       ],
-      "shows": "Heart Openwork Jali Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Heart openwork jali flat-handled serving spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x": {
       "files": [
         "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-500.jpg",
         "workshop-heart-openwork-jali-spoon-handle-detail-1llm0x-960.jpg"
       ],
-      "shows": "Detail of the pierced handle of the Heart Openwork Jali Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The pierced handle of a heart openwork jali serving spoon, close",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1lLm0XOLIIjkSyJZRPFoSCCSgCnHDWGXZ/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail cropped from the full-resolution photograph of the whole piece, resized"
+      "changes": "cropped"
     },
     "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk": {
       "files": [
         "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-500.jpg",
         "workshop-openwork-lattice-flat-handle-serving-spoon-1pziuk-960.jpg"
       ],
-      "shows": "Openwork Lattice Flat Handle Serving Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Openwork lattice flat-handled serving spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1PzIUkZ8JtRVtYUOlSfs658R79sPJz_OB/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg": {
       "files": [
         "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg-500.jpg",
         "workshop-paisley-openwork-serrated-handle-wooden-spoon-19igbg-960.jpg"
       ],
-      "shows": "Paisley Openwork Serrated Handle Wooden Spoon, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Paisley openwork serrated-handle spoon",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/19IGbGZYqcZlwPRcG4zSR_NLfIuHumhXN/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k": {
       "files": [
         "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-500.jpg",
         "workshop-spiral-handle-serving-spoon-with-leaf-finial-1wn77k-960.jpg"
       ],
-      "shows": "Spiral Handle Serving Spoon with Leaf Finial, Udayagiri wooden cutlery made by Smt. Shaik Aliya",
-      "author": "Piece by Smt. Shaik Aliya; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Spiral-handled serving spoon with a leaf finial",
+      "author": "Smt. Shaik Aliya’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1WN77kx476t4X1NgXbQs7Z2ubC798wAGr/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-square-rounded-wooden-dish-detail-1_tkcz": {
       "files": [
         "workshop-square-rounded-wooden-dish-detail-1_tkcz-500.jpg",
         "workshop-square-rounded-wooden-dish-detail-1_tkcz-960.jpg"
       ],
-      "shows": "Square Rounded Wooden Dish Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Square rounded dish, detail",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1_Tkczv6LJLSk-J5BaGPDVu9kitqykEZ-/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j": {
       "files": [
         "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j-500.jpg",
         "workshop-teardrop-wooden-cutlery-scoop-detail-1hlv9j-960.jpg"
       ],
-      "shows": "Teardrop Wooden Cutlery Scoop Detail, Udayagiri wooden cutlery made by Smt. Shaik Ghousiya Begum",
-      "author": "Piece by Smt. Shaik Ghousiya Begum; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Teardrop scoop, detail",
+      "author": "Smt. Shaik Ghousiya Begum’s piece, the Centre’s 2026 workshop",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1hlV9JnPm-U3eWAWN_5HjYPc94K5MNZ0l/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-04",
-      "changes": "resized"
+      "changes": null
     },
     "wrightia-tinctoria-in-flower-nellore": {
       "files": [
@@ -1485,83 +1485,83 @@
         "film-story-shaping-block-500.jpg",
         "film-story-shaping-block-960.jpg"
       ],
-      "shows": "Primary shaping of the wood: a block held on the mat and worked with a blade struck by a mallet, a detail from the film",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Primary shaping: a block worked with a blade and a mallet",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-story-gouge-in-bowl": {
       "files": [
         "film-story-gouge-in-bowl-500.jpg",
         "film-story-gouge-in-bowl-960.jpg"
       ],
-      "shows": "Rough carving: the bowl of a spoon hollowed with a gouge, a detail from the film",
-      "author": "Still from the Centre’s 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Rough carving: a spoon’s bowl hollowed with a gouge",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre’s project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail, cropped clear of the film’s burned-in caption"
+      "changes": "cropped"
     },
     "film-story-drilling-detail": {
       "files": [
         "film-story-drilling-detail-500.jpg"
       ],
-      "shows": "Drilling for design work, as the film names the stage: hands hold a flat blank pierced with its first openings, a detail from the film",
-      "author": "Still from the Centre’s 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "The film’s stage “drilling for design work”: a blade in the openings of a flat blank",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre’s project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail of the still film-drilling, cropped to the hands and the blank"
+      "changes": "cropped"
     },
     "film-story-nakshi-on-nail": {
       "files": [
         "film-story-nakshi-on-nail-500.jpg",
         "film-story-nakshi-on-nail-960.jpg"
       ],
-      "shows": "Cutting the nakshi: a knife in a pierced handle, braced on a nail driven into the block, a detail from the film",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Cutting the nakshi: a knife in a pierced handle, braced on a nail",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-story-finishing-handle": {
       "files": [
         "film-story-finishing-handle-500.jpg",
         "film-story-finishing-handle-960.jpg"
       ],
-      "shows": "Final hand finishing: a pierced handle held against the block, a detail from the film",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Final hand finishing: a pierced handle held against the block",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
+      "changes": "cropped"
     },
     "film-story-pieces-for-sale": {
       "files": [
         "film-story-pieces-for-sale-500.jpg",
         "film-story-pieces-for-sale-960.jpg"
       ],
-      "shows": "Pierced forks, spoons, combs and dishes laid out by the Udayagiri artisans at the Centre's workshop exhibition, a detail from the film",
-      "author": "Still from the Centre's 2026 workshop film, IIT Kharagpur",
-      "licence": "IIT Kharagpur project documentation",
+      "shows": "Pierced forks, spoons, combs and dishes at the workshop exhibition",
+      "author": "The Centre’s 2026 workshop film",
+      "licence": "IIT Kharagpur",
       "licenceUrl": null,
       "source": "https://drive.google.com/file/d/1Mabzbexmp2jbhV1Be_p3wvJfFrquK1Gz/view",
-      "via": "the Centre's project Drive",
+      "via": null,
       "retrieved": "2026-12-05",
-      "changes": "a detail of a frame from the film, cropped clear of its burned-in stage caption, levels and colour corrected, resized"
+      "changes": "cropped"
     }
   }
 }
