@@ -112,6 +112,19 @@
       "retrieved": "2026-12-06",
       "changes": null
     },
+    "barak-bamboo-bundle-jiyas-2023": {
+      "files": [
+        "barak-bamboo-bundle-jiyas-2023-500.jpg"
+      ],
+      "shows": "One vascular bundle of a Bambusa balcooa culm under an optical stereo microscope, enlarged from the middle of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5d, top left)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from panel d and enlarged"
+    },
     "barak-bamboo-clump-assam": {
       "files": [
         "barak-bamboo-clump-assam-500.jpg",
@@ -209,6 +222,45 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-06",
       "changes": null
+    },
+    "barak-bamboo-wall-centre-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-centre-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, the centre of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5g)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel g cut out, its letter cropped off"
+    },
+    "barak-bamboo-wall-middle-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-middle-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, between the outer portion and the centre of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5d)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel d cut out, its letter cropped off"
+    },
+    "barak-bamboo-wall-outer-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-outer-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, the radially outer portion of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5a)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel a cut out, its letter cropped off"
     },
     "dinoderus-bamboos-tunnelled-stebbing-1914": {
       "files": [
@@ -321,6 +373,20 @@
       "via": "Wikimedia Commons",
       "retrieved": "2026-12-06",
       "changes": null
+    },
+    "kutum-katam-abanindranath-bichitra-bhavan": {
+      "files": [
+        "kutum-katam-abanindranath-bichitra-bhavan-500.jpg",
+        "kutum-katam-abanindranath-bichitra-bhavan-960.jpg"
+      ],
+      "shows": "Kutum Katam by Abanindranath Tagore, in a showcase at Bichitra Bhavan, Jorasanko Thakur Bari, Kolkata, 4 August 2015",
+      "author": "Biswarup Ganguly",
+      "licence": "CC BY 3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+      "source": "https://commons.wikimedia.org/wiki/File:Kutum_Katam_by_Abanindranath_Tagore_-_Bichitra_Bhavan_-_Jorasanko_Thakur_Bari_-_Kolkata_2015-08-04_1729.JPG",
+      "via": "Wikimedia Commons",
+      "retrieved": "2026-12-06",
+      "changes": "cropped"
     },
     "leptomorph-rhizome-phyllostachys": {
       "files": [
@@ -797,6 +863,33 @@
       "retrieved": "2026-12-06",
       "changes": null
     },
+    "workshop-face-wall-mask-swatch": {
+      "files": [
+        "workshop-face-wall-mask-swatch-240.jpg"
+      ],
+      "shows": "Traditional Bamboo Face Wall Mask by Shri Kartik Shil, Agartala, Tripura: a patch of the culm face below the eyes",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1ZuSFzH8JoETPe8E5W2NBoLFQB_zFKJBr/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped: the 140 by 140 pixels at x 420, y 1100 of the 960 by 1707 copy"
+    },
+    "workshop-goddess-durga-eyes-detail": {
+      "files": [
+        "workshop-goddess-durga-eyes-detail-500.jpg",
+        "workshop-goddess-durga-eyes-detail-960.jpg"
+      ],
+      "shows": "Goddess Durga Face Bamboo Root Carving by Shri Arjun Das, Agartala, Tripura: the eyes and the bindi, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
     "workshop-goddess-durga-face-bamboo-root-carving-18xt6e": {
       "files": [
         "workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg",
@@ -811,6 +904,33 @@
       "retrieved": "2026-12-05",
       "changes": "resized"
     },
+    "workshop-goddess-durga-neck-swatch": {
+      "files": [
+        "workshop-goddess-durga-neck-swatch-240.jpg"
+      ],
+      "shows": "Goddess Durga Face Bamboo Root Carving by Shri Arjun Das, Agartala, Tripura: a patch of the neck",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped: the 120 by 120 pixels at x 400, y 1250 of the 960 by 1707 copy"
+    },
+    "workshop-headdress-mask-eyes-detail": {
+      "files": [
+        "workshop-headdress-mask-eyes-detail-500.jpg",
+        "workshop-headdress-mask-eyes-detail-960.jpg"
+      ],
+      "shows": "Traditional Bamboo Headdress Face Mask by Shri Kartik Shil, Agartala, Tripura: the eyes cut into the culm, close",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/15DA4M-2gIgQp2Eq8DUVGZzdF-Ql9JzXs/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
     "workshop-lord-hanuman-bamboo-root-bust-1rk8xi": {
       "files": [
         "workshop-lord-hanuman-bamboo-root-bust-1rk8xi-500.jpg",
@@ -824,6 +944,20 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-05",
       "changes": "resized"
+    },
+    "workshop-lord-hanuman-eyes-detail": {
+      "files": [
+        "workshop-lord-hanuman-eyes-detail-500.jpg",
+        "workshop-lord-hanuman-eyes-detail-960.jpg"
+      ],
+      "shows": "Lord Hanuman Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the eyes and the mark on the brow, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1rK8XIJ4ZKmb9i-n-1TdQG1sS-FXsJx8l/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
     },
     "workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj": {
       "files": [
@@ -853,6 +987,46 @@
       "retrieved": "2026-12-05",
       "changes": "resized"
     },
+    "workshop-lord-shiva-bust-cheek-lens": {
+      "files": [
+        "workshop-lord-shiva-bust-cheek-lens-500.jpg"
+      ],
+      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the left cheek, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
+    "workshop-lord-shiva-bust-necklace-lens": {
+      "files": [
+        "workshop-lord-shiva-bust-necklace-lens-500.jpg"
+      ],
+      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the carved necklace, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
+    "workshop-lord-shiva-snake-eyes-detail": {
+      "files": [
+        "workshop-lord-shiva-snake-eyes-detail-500.jpg",
+        "workshop-lord-shiva-snake-eyes-detail-960.jpg"
+      ],
+      "shows": "Lord Shiva with Snake on Jata Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the lowered eyes and the marks on the brow, close",
+      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1d146BJ6AF1aeZX3EzU72-0h0eT-K7R8C/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
     "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b": {
       "files": [
         "workshop-lord-shiva-with-snake-on-jata-bamboo-root-bust-1d146b-500.jpg",
@@ -881,6 +1055,19 @@
       "retrieved": "2026-12-05",
       "changes": "resized"
     },
+    "workshop-radha-krishna-swatch": {
+      "files": [
+        "workshop-radha-krishna-swatch-240.jpg"
+      ],
+      "shows": "Radha Krishna Polished Bamboo Root Idol by Shri Kartik Shil, Agartala, Tripura: a patch of the carved figures",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/18vmcRgPaBPRrc6vCQdJHz9vJVR3klSeh/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped: the 140 by 140 pixels at x 380, y 820 of the 960 by 1707 copy"
+    },
     "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm": {
       "files": [
         "workshop-shiva-parvati-dual-face-bamboo-root-bust-1wkjxm-500.jpg",
@@ -894,6 +1081,33 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-05",
       "changes": "resized"
+    },
+    "workshop-shiva-parvati-eyes-detail": {
+      "files": [
+        "workshop-shiva-parvati-eyes-detail-500.jpg",
+        "workshop-shiva-parvati-eyes-detail-960.jpg"
+      ],
+      "shows": "Shiva Parvati Dual Face Bamboo Root Bust by Shri Kartik Shil, Agartala, Tripura: the closed eyes of the upper face, close",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
+      "via": "the Centre’s project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from the full-resolution original"
+    },
+    "workshop-shiva-parvati-swatch": {
+      "files": [
+        "workshop-shiva-parvati-swatch-240.jpg"
+      ],
+      "shows": "Shiva Parvati Dual Face Bamboo Root Bust by Shri Kartik Shil, Agartala, Tripura: a patch of the upper face beside the eye",
+      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
+      "via": "the Centre's project Drive",
+      "retrieved": "2026-12-06",
+      "changes": "cropped: the 140 by 140 pixels at x 380, y 680 of the 960 by 1707 copy"
     },
     "workshop-traditional-bamboo-face-wall-mask-1zusfz": {
       "files": [
@@ -923,130 +1137,6 @@
       "retrieved": "2026-12-05",
       "changes": "resized"
     },
-    "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz": {
-      "files": [
-        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-500.jpg",
-        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-960.jpg"
-      ],
-      "shows": "Tribal Elder with Upward Root Hair Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
-      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1UMpKznXhcyW81ER4s53T49sJ9lYlGgTp/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-05",
-      "changes": "resized"
-    },
-    "kutum-katam-abanindranath-bichitra-bhavan": {
-      "files": [
-        "kutum-katam-abanindranath-bichitra-bhavan-500.jpg",
-        "kutum-katam-abanindranath-bichitra-bhavan-960.jpg"
-      ],
-      "shows": "Kutum Katam by Abanindranath Tagore, in a showcase at Bichitra Bhavan, Jorasanko Thakur Bari, Kolkata, 4 August 2015",
-      "author": "Biswarup Ganguly",
-      "licence": "CC BY 3.0",
-      "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
-      "source": "https://commons.wikimedia.org/wiki/File:Kutum_Katam_by_Abanindranath_Tagore_-_Bichitra_Bhavan_-_Jorasanko_Thakur_Bari_-_Kolkata_2015-08-04_1729.JPG",
-      "via": "Wikimedia Commons",
-      "retrieved": "2026-12-06",
-      "changes": "cropped"
-    },
-    "workshop-lord-shiva-bust-necklace-lens": {
-      "files": [
-        "workshop-lord-shiva-bust-necklace-lens-500.jpg"
-      ],
-      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the carved necklace, close",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-lord-shiva-bust-cheek-lens": {
-      "files": [
-        "workshop-lord-shiva-bust-cheek-lens-500.jpg"
-      ],
-      "shows": "Lord Shiva Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the left cheek, close",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1cvlzXj8Gu2PRHQpmaeGWrYShrpbC9_iB/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-goddess-durga-eyes-detail": {
-      "files": [
-        "workshop-goddess-durga-eyes-detail-500.jpg",
-        "workshop-goddess-durga-eyes-detail-960.jpg"
-      ],
-      "shows": "Goddess Durga Face Bamboo Root Carving by Shri Arjun Das, Agartala, Tripura: the eyes and the bindi, close",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-lord-hanuman-eyes-detail": {
-      "files": [
-        "workshop-lord-hanuman-eyes-detail-500.jpg",
-        "workshop-lord-hanuman-eyes-detail-960.jpg"
-      ],
-      "shows": "Lord Hanuman Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the eyes and the mark on the brow, close",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1rK8XIJ4ZKmb9i-n-1TdQG1sS-FXsJx8l/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-lord-shiva-snake-eyes-detail": {
-      "files": [
-        "workshop-lord-shiva-snake-eyes-detail-500.jpg",
-        "workshop-lord-shiva-snake-eyes-detail-960.jpg"
-      ],
-      "shows": "Lord Shiva with Snake on Jata Bamboo Root Bust by Shri Arjun Das, Agartala, Tripura: the lowered eyes and the marks on the brow, close",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1d146BJ6AF1aeZX3EzU72-0h0eT-K7R8C/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-shiva-parvati-eyes-detail": {
-      "files": [
-        "workshop-shiva-parvati-eyes-detail-500.jpg",
-        "workshop-shiva-parvati-eyes-detail-960.jpg"
-      ],
-      "shows": "Shiva Parvati Dual Face Bamboo Root Bust by Shri Kartik Shil, Agartala, Tripura: the closed eyes of the upper face, close",
-      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
-    "workshop-headdress-mask-eyes-detail": {
-      "files": [
-        "workshop-headdress-mask-eyes-detail-500.jpg",
-        "workshop-headdress-mask-eyes-detail-960.jpg"
-      ],
-      "shows": "Traditional Bamboo Headdress Face Mask by Shri Kartik Shil, Agartala, Tripura: the eyes cut into the culm, close",
-      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/15DA4M-2gIgQp2Eq8DUVGZzdF-Ql9JzXs/view",
-      "via": "the Centre’s project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped from the full-resolution original"
-    },
     "workshop-tribal-elder-eyes-detail": {
       "files": [
         "workshop-tribal-elder-eyes-detail-500.jpg",
@@ -1061,57 +1151,19 @@
       "retrieved": "2026-12-06",
       "changes": "cropped from the full-resolution original"
     },
-    "workshop-shiva-parvati-swatch": {
+    "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz": {
       "files": [
-        "workshop-shiva-parvati-swatch-240.jpg"
+        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-500.jpg",
+        "workshop-tribal-elder-with-upward-root-hair-bust-1umpkz-960.jpg"
       ],
-      "shows": "Shiva Parvati Dual Face Bamboo Root Bust by Shri Kartik Shil, Agartala, Tripura: a patch of the upper face beside the eye",
+      "shows": "Tribal Elder with Upward Root Hair Bust, a bamboo root carving by Shri Kartik Shil, Agartala, Tripura",
       "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1WKjXm8A4EroMNfIUAvxXRLA_Pb8gw4qd/view",
+      "source": "https://drive.google.com/file/d/1UMpKznXhcyW81ER4s53T49sJ9lYlGgTp/view",
       "via": "the Centre's project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped: the 140 by 140 pixels at x 380, y 680 of the 960 by 1707 copy"
-    },
-    "workshop-goddess-durga-neck-swatch": {
-      "files": [
-        "workshop-goddess-durga-neck-swatch-240.jpg"
-      ],
-      "shows": "Goddess Durga Face Bamboo Root Carving by Shri Arjun Das, Agartala, Tripura: a patch of the neck",
-      "author": "Piece by Shri Arjun Das; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/18XT6ELpaNifDld9GtOgfYFRXveYs82Mq/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped: the 120 by 120 pixels at x 400, y 1250 of the 960 by 1707 copy"
-    },
-    "workshop-face-wall-mask-swatch": {
-      "files": [
-        "workshop-face-wall-mask-swatch-240.jpg"
-      ],
-      "shows": "Traditional Bamboo Face Wall Mask by Shri Kartik Shil, Agartala, Tripura: a patch of the culm face below the eyes",
-      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/1ZuSFzH8JoETPe8E5W2NBoLFQB_zFKJBr/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped: the 140 by 140 pixels at x 420, y 1100 of the 960 by 1707 copy"
-    },
-    "workshop-radha-krishna-swatch": {
-      "files": [
-        "workshop-radha-krishna-swatch-240.jpg"
-      ],
-      "shows": "Radha Krishna Polished Bamboo Root Idol by Shri Kartik Shil, Agartala, Tripura: a patch of the carved figures",
-      "author": "Piece by Shri Kartik Shil; photograph by the Centre, IIT Kharagpur, 2026 workshop",
-      "licence": "IIT Kharagpur project documentation",
-      "licenceUrl": null,
-      "source": "https://drive.google.com/file/d/18vmcRgPaBPRrc6vCQdJHz9vJVR3klSeh/view",
-      "via": "the Centre's project Drive",
-      "retrieved": "2026-12-06",
-      "changes": "cropped: the 140 by 140 pixels at x 380, y 820 of the 960 by 1707 copy"
+      "retrieved": "2026-12-05",
+      "changes": "resized"
     }
   }
 }
