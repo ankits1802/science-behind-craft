@@ -104,3 +104,31 @@ All 11 were proposed and published at once:
 ## Cost
 
 About 2 h 10 min of wall time (10:32 to about 12:45). Tokens: about 600 thousand of context read, mostly the chapters' markup, the review, the skills, the source reads and the rasters.
+
+## Second pass (after the lead's check render, brc-ck3)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` at 4ce1420b, which holds all six lanes. Each of the seven one-sided blanks at 1440 was cropped from `brc-ck3/page/1440-light-reduced/` and read. Each was closed by moving cited text that already existed from the longer column to the shorter one. No text was added.
+
+| Blank | Figure | Cause | Fix | Estimated difference now |
+|---|---|---|---|---|
+| `06-age.png` y 2222–2658, 436 px, left | Fig. 20 `#fig-age-years` | The first pass moved the young-shoot note into the side column | "The young shoot" goes back under the drawing; "Counting with paint" stays beside it | Side column about 40 px longer |
+| `06-age.png` y 3684–3966, 282 px, right | Fig. 21 `#fig-age-dense` | Both *Bambusa* wall sentences were under the drawing | The *B. vulgaris* sentence moves to the end of the side column; the *B. rigida* one stays under the drawing, headed "Thicker walls with age, in other Bambusa" | About 70 px |
+| `04-barak.png` y 4995–5292, 297 px, left | Fig. 10 `#fig-barak-roots`, the trench row | — | "Roots that crowd a field" moves under the trench drawing and its legend | About 80 px |
+| `04-barak.png` y 5781–6030, 249 px, left | Fig. 10, the cutting row | — | The planting-out sentences move under the cutting grid | About 30 px |
+| `05-inside.png` y 2814–3100, 286 px, left | `#fig-inside-cells` | — | The cellulose and water sentences move under the drawing, headed "Cellulose and water, in Kerala" | About 30 px |
+| `05-inside.png` y 3855–4147, 292 px, left | `#fig-inside-strong` | — | "The bundles" moves under the drawing | Under 50 px |
+| `05-inside.png` y 5440–5646, 206 px, left | `#fig-inside-wall` | — | The density and vessel sentences move under the drawing, headed "Denser outward, wider vessels inward" | Drawing side about 140 px longer |
+
+Every difference is estimated from the markup. Only the next render can confirm that no run reaches 200 px.
+
+**At 360.** The ck3 screenshots of chapters 3 and 5 were read in light, and the new figure in dark.
+- Every chip is 44 px: Figs. 9, 18, 20 and 21.
+- No label is under 12 px.
+- No collisions were seen.
+
+**Checks.**
+- The stitch passes, strict, with the six kin crafts: 678 cited sentences, 133 sources, 70 figures.
+- `node --check` passes on every script of chapters 3 to 5.
+- Every SVG in chapters 3 to 5 was rasterised at 296 and 470, light and dark. No SVG changed in this pass.
+
+**Line endings.** The first pass left CRLF in the working tree. The committed files were LF all along, and this pass writes LF.
