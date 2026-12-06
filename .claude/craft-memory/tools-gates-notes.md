@@ -38,7 +38,7 @@ Findings of the same kind are grouped where a builder fixes them together: label
 }
 ```
 
-(The values above show the shape; they are not measured.) A check whose variant was not rendered, or whose measuring threw, reads `"measured": false, "count": null` with a `reason`; the gates are untouched. `findings` lists at most 100; `count` counts all. In quick mode the figures gate has no Ajrakh bar: `"ajrakh": null`.
+(The values above show the shape; they are not measured. Every finding also carries `variant`.) A check whose variant was not rendered, or whose measuring threw, reads `"measured": false, "count": null` with a `reason`; the gates are untouched. `findings` lists at most 100; `count` counts all. In quick mode the figures gate has no Ajrakh bar: `"ajrakh": null`.
 
 `checks.passed` is true when every check was measured and found nothing. The checks are advisory: `passed` at the top is unchanged unless the runner is given `--strict-checks`, when `checks.passed` joins it (an unmeasured check then fails, closed). The runner prints the checks after the gates, three findings each.
 
@@ -71,13 +71,25 @@ On this machine the active `gh` account is not the one with rights to dispatch; 
 - **Craft page** on a craft pull request (the full render): the `Craft page gates` job's conclusion is unchanged by the checks, and the `bar` job still reads Ajrakh's gates.
 - Worth one manual dispatch once merged: the quick render on `craft/Bamboo-Root-Carving` after it merges main, to compare the counts with review round 3 (4 half-column blanks and 3 inside figures; 0 labels under 12 px; strokes fading in dark in 8 figures; 4 facts told twice; short chips).
 
+## First measurements (CI, this branch)
+
+Quick render of Udayagiri Wooden Cutlery, the best live page (runs 47628572345 and 47629874889):
+
+- The render step took 4 min 10 s for the three variants; a full render of a page takes about 25 min. The screens artifact was 154 MB; `craft-page-review-gates` alone is a few kB, so a lane that only needs the checks downloads that one.
+- `blankColumns` 0. The reviewer's pixel scan of the same page counted 19 half-column stretches, but its one real blank (round 3: about 286 px, 08-grain.png y 1143–1429) runs from under one figure's controls across the gap and rule into the next figure, so no single row of a figure holds it; within that figure the two columns end about 46 px apart. No row of any figure or opener on the page has a column ending 200 px early.
+- `smallLabels` 1: four 10.8 px numerals in `fig-gr-weak`'s SVG.
+- `smallTargets` 24 groups: the kit's chips are 34 px tall (40 px for some buttons) with a mouse, and 44 px on touch; `smallOnTouch` 2 (the quiz numbers, 38 px wide, and the water calendar's months, 40 px wide).
+- `darkStrokes` 96 groups, 56 of them fading only in dark. Two kinds stand out: dark-brown line work (`rgb(58, 42, 30)`, a material token that does not change in dark) on the dark ground, about 1.4:1 against 11.3:1 in light; and ink-token lines that turn light in dark while the wood fill under them stays light, about 1.1:1. The first run, before own-filled shapes were judged at their edge, gave 128; most of the 32 it dropped were holes outlined in their own colour on light wood.
+- `toldTwice` 0.
+- First Frontend checks run on the branch (47628575776): typecheck, lint, every unit spec (the new ones included), the build and the browser smoke passed. A second (47630221251) covers the touch measure and the own-fill rule.
+
 ## Guidance for the skill (for the guides lane to fold in)
 
 - After every build round, a builder with no browser starts the quick render on their lane branch, waits for it and reads `checks` before asking for review. Fix every finding, or say in the build notes why one is by design. The reviewer reads the same `checks` and need not rescan by eye what they already list.
 - Each finding names the figure (`region`), the screenshot and the y (`shot`, `shotY`). Open that screenshot at that y before fixing.
 - `blankColumns`: balance the row (move a note under the shorter column, let a drawing span both columns, or stack them) rather than padding; a column that ends 200 px early at 1440 is a defect wherever it is.
 - `smallLabels`: at 360, an SVG label's rendered size is its font size times the drawing's scale. A 12 px label in a 600-unit-wide viewBox drawn 328 px wide renders at 6.6 px. Size labels for the phone (a `--k` scale, a second layout, or HTML labels beside the drawing).
-- `smallTargets`: every chip, toggle, tab and slider in a figure is at least 44 × 44 px at 360; `min-height: 44px` on the control itself, not on an invisible pseudo-element, because the check reads the box.
+- `smallTargets`: every chip, toggle, tab and slider in a figure is at least 44 × 44 px at 360; `min-height: 44px` on the control itself, not on an invisible pseudo-element, because the check reads the box. The screenshots are taken with a mouse, where the kit's chips are 34 px; on touch the kit lifts them to 44 px, and `touch` and `smallOnTouch` show that. Which of the two the reviewer holds a page to is the lead's call (round 3 of Bamboo Root Carving held it to the screenshot). Until it is decided, a control sized 44 px without a media query satisfies both.
 - `darkStrokes`: thin line work (under 2 px) needs 3:1 against its figure's background in dark. Draw it with a token that lightens in dark, or thicken it. `fadesInDark: true` marks the strokes that are fine in light and vanish in dark: fix those first.
 - `toldTwice`: cite each fact in one chapter; elsewhere link to the figure that tells it. The reading tools and the sources are exempt.
 - The checks are advisory. A lead can make them gates for a round with `--strict-checks`.
