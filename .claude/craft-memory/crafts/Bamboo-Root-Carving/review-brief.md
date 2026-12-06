@@ -69,3 +69,9 @@ Verdict: FAIL
 The verdict line is exactly `Verdict: PASS` or `Verdict: FAIL`, alone on its line with nothing after it; the release check reads it literally. Write PASS only if every chapter passes, every gate passes and the page brings an idea no earlier page had. Never write the other verdict's words anywhere else in the file. Leave out the `Page:` digest line; the lead adds it at go-live.
 
 Number every defect (D1, D2 and so on) so the fix lanes can answer each one.
+
+## What the builders cannot fix (from round 2)
+
+- **No photograph of the making or the makers is held.** The Centre's workshop film has no Tripura segment, and no field photograph of the carvers, their hands at work or the dig has been taken. Udayagiri's stills came from its film. Do not fail a chapter for that absence alone: judge the drawings that stand in for the work, against Ajrakh's and Udayagiri's figures, and check that the page says the gap plainly in one line. Any drawing that looks like a photograph is a defect.
+- **The after-scroll weight** over 3 MB is accepted by the owner; judge first load only.
+- **Round 1's defects.** Read `review-round1.md`, not the builders' notes. For each of D1 to D71, check the screenshots and say whether it is fixed; any that is not becomes a numbered defect of this round.
