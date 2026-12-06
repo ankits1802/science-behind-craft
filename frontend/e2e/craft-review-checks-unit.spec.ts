@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 type Colour = number[];
 type Cell = { left: number; right: number; top: number; bottom: number; inkTop: number | null; inkBottom: number | null };
 type Container = { region: string; chapter: string; container: string; cells: Cell[] };
-type Stroke = { region: string; chapter: string; key: string; svg: number; element: string; width: number; stroke: Colour; grounds: (Colour | null)[]; sampled: boolean; x: number; y: number };
+type Stroke = { region: string; chapter: string; key: string; svg: number; element: string; width: number; stroke: Colour; fill: Colour | null; grounds: (Colour | null)[]; sampled: boolean; x: number; y: number };
 type Strokes = { svgs: { backdrop: Colour[] }[]; strokes: Stroke[] };
 type Sentence = { facts: string[]; chapter: string | null; region: string | null; text: string; y: number };
 type Finding = Record<string, unknown>;
@@ -13,7 +13,8 @@ type Colours = { contrastRatio: (a: Colour, b: Colour) => number; over: (top: Co
 type Findings = {
   blankColumns: (containers: Container[], run: number, width: number) => Finding[];
   smallLabels: (labels: Finding[], minimum: number) => Finding[];
-  smallTargets: (targets: Finding[], minimum: number) => Finding[];
+  smallTargets: (targets: Finding[], minimum: number, touched: Finding[] | null) => Finding[];
+  smallOnTouch: (findings: Finding[], minimum: number) => number;
   fadingStrokes: (dark: Strokes, light: Strokes | null, minimum: number, share: number) => Finding[];
   toldTwice: (sentences: Sentence[], exempt: string[]) => Finding[];
 };
@@ -78,20 +79,22 @@ test("labels under 12 px are found after rounding to a tenth, grouped by figure,
   ]);
 });
 
-test("tap targets under 44 px either way are found, grouped by figure, element and role with their smallest sides", async () => {
-  const { smallTargets } = await runner<Findings>("review-check-findings.mjs");
-  const target = (width: number, height: number, element = "button.chip") => ({ region: "fig-a", chapter: "barak", element, role: "radio", label: "Boishakh", width, height, x: 5, y: 6 });
-  const found = smallTargets([target(44, 44, "button.big"), target(80, 33), target(90, 34), target(85, 33), target(43.94, 50, "button.thin")], 44);
+test("tap targets under 44 px either way are found, grouped by figure, element and role with their smallest sides, beside their size on touch", async () => {
+  const { smallTargets, smallOnTouch } = await runner<Findings>("review-check-findings.mjs");
+  const target = (key: number, width: number, height: number, element = "button.chip") => ({ region: "fig-a", chapter: "barak", key: `fig-a:${key}`, element, role: "radio", label: "Boishakh", width, height, x: 5, y: 6 });
+  const onTouch = [target(1, 80, 44), target(2, 90, 44.2), target(3, 85, 44)];
+  const found = smallTargets([target(0, 44, 44, "button.big"), target(1, 80, 33), target(2, 90, 34), target(3, 85, 33), target(4, 43.94, 50, "button.thin")], 44, onTouch);
   expect(found).toEqual([
-    { region: "fig-a", chapter: "barak", element: "button.chip", role: "radio", controls: 3, width: 80, height: 33, label: "Boishakh", x: 5, y: 6 },
-    { region: "fig-a", chapter: "barak", element: "button.thin", role: "radio", controls: 1, width: 43.9, height: 50, label: "Boishakh", x: 5, y: 6 }
+    { region: "fig-a", chapter: "barak", element: "button.chip", role: "radio", controls: 3, width: 80, height: 33, touch: { width: 80, height: 44 }, label: "Boishakh", x: 5, y: 6 },
+    { region: "fig-a", chapter: "barak", element: "button.thin", role: "radio", controls: 1, width: 43.9, height: 50, touch: null, label: "Boishakh", x: 5, y: 6 }
   ]);
+  expect(smallOnTouch(found, 44)).toBe(1);
 });
 
-test("a thin stroke under 3:1 in dark is found unless it lies on a fill it shows against, and is marked when it fades only in dark", async () => {
+test("a thin stroke under 3:1 in dark is found unless it lies on a fill it shows against or outlines a fill that shows, and is marked when it fades only in dark", async () => {
   const { fadingStrokes } = await runner<Findings>("review-check-findings.mjs");
   const root = [230, 218, 198, 1];
-  const stroke = (key: string, element: string, colour: Colour, grounds: (Colour | null)[]): Stroke => ({ region: "fig-a", chapter: "barak", key, svg: 0, element, width: 0.8, stroke: colour, grounds, sampled: true, x: 1, y: 2 });
+  const stroke = (key: string, element: string, colour: Colour, grounds: (Colour | null)[], fill: Colour | null = null): Stroke => ({ region: "fig-a", chapter: "barak", key, svg: 0, element, width: 0.8, stroke: colour, fill, grounds, sampled: true, x: 1, y: 2 });
   const dark: Strokes = {
     svgs: [{ backdrop: [[20, 20, 20, 1]] }],
     strokes: [
@@ -99,19 +102,23 @@ test("a thin stroke under 3:1 in dark is found unless it lies on a fill it shows
       stroke("0:2", "path.feature", [51, 51, 51, 1], [root]),
       stroke("0:3", "path.light", [255, 255, 255, 1], [null, null, null, null, null]),
       stroke("0:4", "path.crossing", [51, 51, 51, 1], [root, root, root, null, null]),
-      stroke("0:5", "path.dipping", [51, 51, 51, 1], [root, root, root, root, null])
+      stroke("0:5", "path.dipping", [51, 51, 51, 1], [root, root, root, root, null]),
+      stroke("0:6", "circle.hole-on-wood", [58, 42, 30, 1], [root, root, root, root, root], [58, 42, 30, 1]),
+      stroke("0:7", "circle.hole-on-ground", [58, 42, 30, 1], [null, null, null, null, null], [58, 42, 30, 1]),
+      stroke("0:8", "rect.wood", [58, 42, 30, 1], [null, null, null, null, null], root)
     ]
   };
   const light: Strokes = { svgs: [{ backdrop: [[255, 255, 255, 1]] }], strokes: [stroke("0:1", "path.hair", [51, 51, 51, 1], [null, null, null, null, null])] };
   const found = fadingStrokes(dark, light, 3, 0.4);
-  expect(found.map((finding) => finding.element)).toEqual(["path.hair", "path.crossing"]);
+  expect(found.map((finding) => finding.element)).toEqual(["path.hair", "circle.hole-on-ground", "path.crossing"]);
   expect(found[0]).toMatchObject({ region: "fig-a", stroke: "rgb(51, 51, 51)", on: "background", contrast: 1.46, light: 12.63, fadesInDark: true, elements: 1 });
-  expect(found[1]).toMatchObject({ on: "background", contrast: 1.46, light: null, fadesInDark: false });
+  expect(found[1]).toMatchObject({ on: "background", contrast: 1.34, light: null, fadesInDark: false });
+  expect(found[2]).toMatchObject({ on: "background", contrast: 1.46, light: null, fadesInDark: false });
 });
 
 test("a translucent stroke is laid over its ground before its contrast is taken, and an unsampled one is labelled assumed", async () => {
   const { fadingStrokes } = await runner<Findings>("review-check-findings.mjs");
-  const dark: Strokes = { svgs: [{ backdrop: [[0, 0, 0, 1]] }], strokes: [{ region: "fig-b", chapter: "cells", key: "0:0", svg: 0, element: "use", width: 1, stroke: [255, 255, 255, 0.1], grounds: [], sampled: false, x: 0, y: 0 }] };
+  const dark: Strokes = { svgs: [{ backdrop: [[0, 0, 0, 1]] }], strokes: [{ region: "fig-b", chapter: "cells", key: "0:0", svg: 0, element: "use", width: 1, stroke: [255, 255, 255, 0.1], fill: null, grounds: [], sampled: false, x: 0, y: 0 }] };
   expect(fadingStrokes(dark, null, 3, 0.4)).toMatchObject([{ region: "fig-b", on: "background, assumed", contrast: 1.2, light: null, fadesInDark: false }]);
 });
 

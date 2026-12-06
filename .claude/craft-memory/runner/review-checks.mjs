@@ -1,4 +1,4 @@
-import { blankColumns, fadingStrokes, smallLabels, smallTargets, toldTwice } from "./review-check-findings.mjs";
+import { blankColumns, fadingStrokes, smallLabels, smallOnTouch, smallTargets, toldTwice } from "./review-check-findings.mjs";
 import { pageColumns } from "./review-column-measure.mjs";
 import { REFERENCE_VARIANT, WEIGHT_VARIANT } from "./review-gates.mjs";
 import { chapterBox } from "./review-measure.mjs";
@@ -35,6 +35,23 @@ const MEASURED_AT = {
 };
 export const CHECK_VARIANTS = Object.keys(MEASURED_AT);
 
+function nextFrames() {
+  return new Promise((drawn) => requestAnimationFrame(() => requestAnimationFrame(drawn)));
+}
+
+async function measuredOnTouch(page, collector) {
+  const session = await page.context().newCDPSession(page);
+  try {
+    await session.send("Emulation.setTouchEmulationEnabled", { enabled: true, maxTouchPoints: 1 });
+    await page.evaluate(nextFrames);
+    return await page.evaluate(collector[0], collector[1]);
+  } finally {
+    await session.send("Emulation.setTouchEmulationEnabled", { enabled: false });
+    await page.evaluate(nextFrames);
+    await session.detach();
+  }
+}
+
 async function chapterBoxes(page, chapters) {
   const boxes = [];
   for (const chapter of chapters) {
@@ -51,22 +68,27 @@ export async function measureChecks(page, variantKey, chapters) {
     await page.evaluate(pageRegions, REGIONS);
     const measures = { chapters: await chapterBoxes(page, chapters) };
     for (const name of wanted) measures[name] = await page.evaluate(COLLECTORS[name][0], COLLECTORS[name][1]);
+    if (wanted.includes("targets")) measures.touch = await measuredOnTouch(page, COLLECTORS.targets).then((targets) => ({ targets }), (error) => ({ targets: null, failed: error.message.split("\n")[0] }));
     return measures;
   } catch (error) {
     return { failed: `the checks could not be measured at ${variantKey}: ${error.message.split("\n")[0]}` };
   }
 }
 
-function located(boxes) {
-  return (finding) => ({ ...finding, ...shotAt(finding.top ?? finding.y, boxes) });
+function located(boxes, variant) {
+  return (finding) => ({ ...finding, variant, ...shotAt(finding.top ?? finding.y, boxes) });
 }
 
 function check(measures, variant, limits, find, tally = () => ({})) {
   const unmeasured = (reason) => ({ measured: false, reason, variant, ...limits, count: null, ...tally(null), findings: [] });
   if (measures === null) return unmeasured(`the ${variant} render was not measured`);
   if (measures.failed !== undefined) return unmeasured(measures.failed);
-  const findings = find(measures, located(measures.chapters));
+  const findings = find(measures, located(measures.chapters, variant));
   return { measured: true, variant, ...limits, count: findings.length, ...tally(findings), findings: findings.slice(0, CHECK_LISTED) };
+}
+
+function stillSmallOnTouch(findings) {
+  return { smallOnTouch: findings === null ? null : smallOnTouch(findings, TARGET_MIN_PX) };
 }
 
 function fadesInDark(findings) {
@@ -85,7 +107,7 @@ export function checked(renders, strict) {
   const checks = {
     blankColumns: check(wide, REFERENCE_VARIANT, { runPx: BLANK_RUN_PX, widthPx: BLANK_WIDTH_PX }, (measures, locate) => blankColumns(measures.columns, BLANK_RUN_PX, BLANK_WIDTH_PX).map(locate)),
     smallLabels: check(phone, WEIGHT_VARIANT, { minimumPx: LABEL_MIN_PX }, (measures, locate) => smallLabels(measures.labels, LABEL_MIN_PX).map(locate)),
-    smallTargets: check(phone, WEIGHT_VARIANT, { minimumPx: TARGET_MIN_PX }, (measures, locate) => smallTargets(measures.targets, TARGET_MIN_PX).map(locate)),
+    smallTargets: check(phone, WEIGHT_VARIANT, { minimumPx: TARGET_MIN_PX, touchFailed: phone?.touch?.failed ?? null }, (measures, locate) => smallTargets(measures.targets, TARGET_MIN_PX, measures.touch?.targets ?? null).map(locate), stillSmallOnTouch),
     darkStrokes: check(dark, DARK_VARIANT, { comparedWith: WEIGHT_VARIANT, thinnerThanPx: STROKE_THIN_PX, minimumContrast: STROKE_MIN_CONTRAST }, (measures, locate) => fadingStrokes(measures.strokes, usableLight, STROKE_MIN_CONTRAST, STROKE_FADING_SHARE).map(locate), fadesInDark),
     toldTwice: check(wide, REFERENCE_VARIANT, { exempt: TOLD_EXEMPT }, (measures, locate) => toldTwice(measures.facts, TOLD_EXEMPT).map((finding) => ({ ...finding, places: finding.places.map(locate) })))
   };
@@ -96,7 +118,7 @@ const SHOWN_PER_CHECK = 3;
 const DESCRIBED = {
   blankColumns: [`one-sided blanks of ${BLANK_RUN_PX} px or more at 1440`, (found) => `${found.region}: column ${found.column} of ${found.columns} ${found.edge === "end" ? "ends" : "starts"} ${found.run} px ${found.edge === "end" ? "early" : "late"}`],
   smallLabels: [`labels under ${LABEL_MIN_PX} px at 360`, (found) => `${found.region}: ${found.size} px "${found.sample}" (${found.texts})`],
-  smallTargets: [`tap targets under ${TARGET_MIN_PX} px at 360`, (found) => `${found.region}: ${found.element} ${found.width} x ${found.height} px (${found.controls})`],
+  smallTargets: [`tap targets under ${TARGET_MIN_PX} px at 360`, (found) => `${found.region}: ${found.element} ${found.width} x ${found.height} px${found.touch === null ? "" : `, ${found.touch.width} x ${found.touch.height} on touch`} (${found.controls})`],
   darkStrokes: [`strokes under ${STROKE_THIN_PX} px and ${STROKE_MIN_CONTRAST}:1 in 360 dark`, (found) => `${found.region}: ${found.element} at ${found.contrast}:1${found.light === null ? "" : `, ${found.light}:1 in light`} (${found.elements})`],
   toldTwice: ["facts told in more than one chapter", (found) => `${found.fact} in ${found.chapters.join(", ")}`]
 };
@@ -111,7 +133,7 @@ export function checkLines(checks) {
   const lines = Object.entries(DESCRIBED).flatMap(([name, [title, describe]]) => {
     const one = checks[name];
     if (!one.measured) return [`  ${title}: not measured, ${one.reason}`];
-    const extra = name === "darkStrokes" ? `, ${one.fadesInDark} of them only in dark` : "";
+    const extra = { darkStrokes: `, ${one.fadesInDark} of them only in dark`, smallTargets: `, ${one.smallOnTouch} of them still small on touch` }[name] ?? "";
     return [`  ${title}: ${one.count}${extra}`, ...one.findings.slice(0, SHOWN_PER_CHECK).map((found) => `    ${describe(found)}${where(found)}`)];
   });
   return [head, ...lines];

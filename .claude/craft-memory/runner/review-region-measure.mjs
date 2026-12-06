@@ -58,13 +58,13 @@ export function pageTargets({ mark, targets, citation }) {
   };
   const found = [];
   for (const region of document.querySelectorAll(`[${mark.kind}="figure"], [${mark.kind}="controls"]`)) {
-    for (const element of region.querySelectorAll(targets)) {
+    for (const [at, element] of [...region.querySelectorAll(targets)].entries()) {
       if (element.closest(`[${mark.region}]`) !== region || element.matches(citation) || (element.localName === "a" && !chip(element))) continue;
       const box = element.getBoundingClientRect();
       if (box.width === 0 || box.height === 0 || !element.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const role = element.getAttribute("role") ?? (element.localName === "input" ? `input ${element.type}` : element.localName);
       const label = (element.getAttribute("aria-label") || element.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40);
-      found.push({ region: region.getAttribute(mark.region), chapter: region.getAttribute(mark.chapter), element: named(element), role, label, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10, x: Math.round(box.left + window.scrollX), y: Math.round(box.top + window.scrollY) });
+      found.push({ region: region.getAttribute(mark.region), chapter: region.getAttribute(mark.chapter), key: `${region.getAttribute(mark.region)}:${at}`, element: named(element), role, label, width: Math.round(box.width * 10) / 10, height: Math.round(box.height * 10) / 10, x: Math.round(box.left + window.scrollX), y: Math.round(box.top + window.scrollY) });
     }
   }
   return found;

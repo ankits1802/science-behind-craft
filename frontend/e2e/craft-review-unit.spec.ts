@@ -37,7 +37,8 @@ const CHECKED_EXTRA = [
   "</div></figure>",
   '<figure id="fig-small"><svg width="200" height="60" viewBox="0 0 200 60" role="img" aria-label="A faint rule and a small label">',
   '<line x1="10" y1="50" x2="190" y2="50" stroke="#333333" stroke-width="1"></line><text x="10" y="20" font-size="9" fill="currentColor">tiny</text></svg>',
-  '<button type="button" style="box-sizing:border-box;width:30px;height:30px;padding:0">A</button></figure>',
+  '<style>.grow{box-sizing:border-box;min-width:60px;min-height:34px}@media (pointer: coarse){.grow{min-height:44px}}</style>',
+  '<button type="button" style="box-sizing:border-box;width:30px;height:30px;padding:0">A</button><button type="button" class="grow">B</button></figure>',
   `<section class="kv-ch" id="told-one"><p><span class="s" data-src="f-twice f-once">Told once here.${CITE}</span></p></section>`,
   `<section class="kv-ch" id="told-two"><p><span class="s" data-src="f-twice">Told again here.${CITE}</span></p></section>`,
   `<section class="kv-ch" id="reading"><p><span class="s" data-src="f-once">Cited again by the reading tools.${CITE}</span></p></section>`
@@ -161,7 +162,8 @@ test.describe("the self-review renderer", () => {
     expect(checks?.advisory).toBe(true);
     expect(checks?.blankColumns.findings, JSON.stringify(checks?.blankColumns)).toContainEqual(expect.objectContaining({ region: "fig-blank", column: 1, columns: 2, edge: "end" }));
     expect(checks?.smallLabels.findings, JSON.stringify(checks?.smallLabels)).toContainEqual(expect.objectContaining({ region: "fig-small", size: 9, svg: true }));
-    expect(checks?.smallTargets.findings, JSON.stringify(checks?.smallTargets)).toContainEqual(expect.objectContaining({ region: "fig-small", width: 30, height: 30 }));
+    expect(checks?.smallTargets.findings, JSON.stringify(checks?.smallTargets)).toContainEqual(expect.objectContaining({ region: "fig-small", element: "button", width: 30, height: 30, touch: { width: 30, height: 30 } }));
+    expect(checks?.smallTargets.findings, JSON.stringify(checks?.smallTargets)).toContainEqual(expect.objectContaining({ region: "fig-small", element: "button.grow", width: 60, height: 34, touch: { width: 60, height: 44 } }));
     expect(checks?.darkStrokes.findings, JSON.stringify(checks?.darkStrokes)).toContainEqual(expect.objectContaining({ region: "fig-small", element: "line", on: "background", fadesInDark: true }));
     expect(checks?.toldTwice.findings, JSON.stringify(checks?.toldTwice)).toEqual([expect.objectContaining({ fact: "f-twice", chapters: ["told-one", "told-two"] })]);
     expect(run.output).toContain("Checks (advisory");

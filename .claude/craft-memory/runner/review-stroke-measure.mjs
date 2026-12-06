@@ -88,10 +88,11 @@ export function pageStrokes({ mark, thinner, samples, shapes, unpainted }) {
       for (const [shapeAt, element] of elements.entries()) {
         const thin = strokeOf(element, svg);
         if (thin === null) continue;
-        const points = fills[shapeAt] === null ? pointsOf(element) : [];
-        const grounds = fills[shapeAt] === null ? points.map((point) => fillAt(point, fills, shapeAt)) : [fills[shapeAt].colour];
+        const points = pointsOf(element);
+        const grounds = points.map((point) => fillAt(point, fills, shapeAt));
         const box = element.getBoundingClientRect();
-        strokes.push({ region: region.getAttribute(mark.region), chapter: region.getAttribute(mark.chapter), key: `${svgAt}:${shapeAt}`, svg: svgIndex, element: named(element), ...thin, grounds, sampled: fills[shapeAt] !== null || points.length > 0, x: Math.round(box.left + window.scrollX), y: Math.round(box.top + window.scrollY) });
+        const fill = fills[shapeAt]?.colour ?? null;
+        strokes.push({ region: region.getAttribute(mark.region), chapter: region.getAttribute(mark.chapter), key: `${svgAt}:${shapeAt}`, svg: svgIndex, element: named(element), ...thin, fill, grounds, sampled: points.length > 0, x: Math.round(box.left + window.scrollX), y: Math.round(box.top + window.scrollY) });
       }
     }
   }
