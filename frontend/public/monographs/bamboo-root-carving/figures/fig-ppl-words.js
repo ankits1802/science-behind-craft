@@ -36,7 +36,9 @@ BP.figure('fig-ppl-words', function (fig, kit) {
     var words = voice && voice.querySelector('.wd-q');
     if (!words) return;
     stop(false);
-    var utterance = new window.SpeechSynthesisUtterance(words.textContent.replace(/\s+/g, ' ').trim());
+    var clean = words.cloneNode(true);
+    Array.prototype.forEach.call(clean.querySelectorAll('button, .vh'), function (node) { node.parentNode.removeChild(node); });
+    var utterance = new window.SpeechSynthesisUtterance(clean.textContent.replace(/\s+/g, ' ').trim());
     utterance.lang = 'en-IN';
     utterance.onend = function () {
       if (playing !== button) return;
