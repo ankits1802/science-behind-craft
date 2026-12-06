@@ -100,3 +100,18 @@ At 296 px and at the 1440 width, light and dark, with sharp:
 ## Cost
 
 About 75 minutes of wall-clock time. I cannot read the token count from inside the session; I estimate about 2.5 million tokens, most of them cached reads.
+
+## Second pass (after the joined branch, check render brc-ck3)
+
+I fast-forwarded to `deploy/craft/Bamboo-Root-Carving` (4ce1420b, all six lanes). The stitch passes `--strict` with the six kin crafts: 678 cited sentences and 133 sources.
+
+- **The blank at 1440: `15-what-if.png` y 1216–1456, 240 px, left.** I cropped it from the render. It sat under Fig. 63's head, where the controls column ran longer than the drawing. I closed it by rebalancing, with no new text:
+  - The legend (`wi-leg`) moves from below the lab into the drawing's column, under the note of what the head shows.
+  - From 1024 px the head fills its column (`svg.big` max-width 100%, about 490 px against 440). It gains about 75 px of height, and the legend about 90 px in that column.
+  - By estimate, what is left of the gap is under 80 px.
+- **At 360, light and dark, in `13-market*`, `14-people*` and `15-what-if*`.**
+  - **Chips.** Measured on the render, Fig. 51's toggles and Fig. 61's listen chips are 44 px from border to border. Fig. 63's switches have the same rule and look the same.
+  - **Labels.** None is under a 9 px cap; Fig. 62's axis and its "1 · 2 · 16 · 21,105" row are clear.
+  - **Dark mode.** The line work reads throughout: Fig. 59's node bands, the torn stubs and the snapped root in the what-if tiles, the culms and dots of the ages figure, and the roads.
+  - **Collisions.** One near-collision: the ages figure's "15" and "20 years" stood about 8 px apart. The axis now reads 0, 5, 10, 15, 20, and its unit, "age, in years", is on its own line below (viewBox 262 to 280).
+- **Rasters.** With sharp, at 296 and at the 1440 width (440 and 490), light and dark: the ages figure and Fig. 63's head.
