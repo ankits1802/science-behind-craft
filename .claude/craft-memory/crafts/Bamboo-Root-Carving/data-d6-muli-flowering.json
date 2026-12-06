@@ -1,0 +1,101 @@
+{
+ "dataset": "D6",
+ "title": "Muli (Melocanna baccifera) and Rawthing (Bambusa tulda) flowering records, and the 2004-08 event",
+ "figures": [
+  51
+ ],
+ "gap": "G29",
+ "records": [
+  {
+   "species": "Melocanna baccifera (Mautak; Muli in Tripura)",
+   "place": "Mizoram",
+   "years": [
+    1815,
+    1863,
+    1911,
+    1959
+   ],
+   "nextExpected": 2007,
+   "interval": "48-50 years",
+   "source": {
+    "url": "https://mpcb.mizoram.gov.in/uploads/attachments/28acbbfe2d9bc96ce087a63b72f32ffe/pages-108-soer-mizoram-2005.pdf",
+    "title": "State of Environment Report, Mizoram 2005",
+    "publisher": "Mizoram Pollution Control Board",
+    "gradeOnSite": "B"
+   },
+   "page": "lines 2414-2421",
+   "facts": [
+    "brc-pf-026"
+   ]
+  },
+  {
+   "species": "Bambusa tulda (Rawthing; Mritinga in Tripura)",
+   "place": "Mizoram",
+   "years": [
+    1739,
+    1785,
+    1833,
+    1881,
+    1929,
+    1977
+   ],
+   "nextExpected": 2025,
+   "source": {
+    "url": "https://mpcb.mizoram.gov.in/uploads/attachments/28acbbfe2d9bc96ce087a63b72f32ffe/pages-108-soer-mizoram-2005.pdf",
+    "title": "State of Environment Report, Mizoram 2005",
+    "publisher": "Mizoram Pollution Control Board",
+    "gradeOnSite": "B"
+   },
+   "page": "lines 2418-2421",
+   "facts": [
+    "brc-pf-027"
+   ]
+  },
+  {
+   "species": "Melocanna baccifera",
+   "place": "Mizoram, Tripura, Manipur, Meghalaya, Assam",
+   "years": "2004-'08",
+   "areaMillionHa": 1.76,
+   "floweredAndDied": "about 26 mt",
+   "source": {
+    "doi": "10.1038/srep26135",
+    "url": "https://www.nature.com/articles/srep26135.pdf",
+    "page": "p. 1, lines 32-34"
+   },
+   "facts": [
+    "brc-pf-023"
+   ]
+  },
+  {
+   "species": "Melocanna baccifera",
+   "place": "Tripura",
+   "years": "2002-2007 (mast seeding)",
+   "fruitPrice": "INR 0.50 to 1.00 per fruit",
+   "source": {
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9668177/",
+    "doi": "10.1371/journal.pone.0277341",
+    "page": "Discussion, lines 95-97"
+   },
+   "facts": [
+    "brc-pf-028"
+   ]
+  },
+  {
+   "event": "flowering-induced famine",
+   "year": 1959,
+   "deaths": "10,000 to 15,000 throughout north east India",
+   "source": {
+    "doi": "10.1038/srep26135",
+    "page": "p. 2, lines 54-56"
+   },
+   "facts": [
+    "brc-pf-025"
+   ]
+  }
+ ],
+ "intervalsDiffer": {
+  "40 to 44 years": "Namasudra et al. 2021 (doi 10.47191/ijcsrr/v4-i3-02), brc-pf-021",
+  "45 to 50 years": "Govindan et al. 2016 (doi 10.1038/srep26135), not proposed",
+  "48-50 years": "Mizoram SoER 2005, brc-pf-026"
+ }
+}

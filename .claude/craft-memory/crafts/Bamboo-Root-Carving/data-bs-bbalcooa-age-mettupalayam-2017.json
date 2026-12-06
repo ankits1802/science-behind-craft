@@ -1,0 +1,46 @@
+{
+  "title": "Seven bamboos at one to five years of age (Forest College and Research Institute, Mettupalayam): moisture, bulk and basic density, solubilities, ash, lignin and holocellulose",
+  "source": {
+    "title": "Physio-Chemical Properties of Bamboo Genetic Resources at Various Age Gradations",
+    "authors": ["R. Thirunirai Selvan", "K. T. Parthiban", "S. Umesh Khanna"],
+    "journal": "International Journal of Current Microbiology and Applied Sciences 6(9): 1671-1681",
+    "year": 2017,
+    "doi": "10.20546/ijcmas.2017.609.205",
+    "url": "https://www.ijcmas.com/6-9-2017/R.%20Thirunirai%20Selvan,%20et%20al.pdf",
+    "licence": "CC BY-NC-SA (per the DOI record)",
+    "grade": "A by DOI; C at the PDF's host",
+    "read": "2026-12-05"
+  },
+  "facts": ["brc-bs-053", "brc-bs-054", "brc-bs-055", "brc-bs-056", "brc-bs-057"],
+  "figures": [21, 22, 23, 24, 17],
+  "ages_years": [1, 2, 3, 4, 5],
+  "species_order": ["Bambusa vulgaris var. vulgaris", "Bambusa vulgaris var. striata", "Bambusa balcooa", "Bambusa tulda", "Bambusa polymorpha", "Dendrocalamus strictus", "Bambusa bambos"],
+  "table1_physical": {"locator": "p. 1674, Table 1", "columns": ["moisture_percent_as_received x5", "bulk_density_OD_kg_m3 x5", "basic_density_OD_kg_m3 x5"],
+    "rows": {
+      "Bambusa vulgaris var. vulgaris": [[49.13, 40.07, 39.73, 31.43, 31.10], [154.00, 161.00, 173.00, 182.00, 190.00], [410.50, 426.40, 441.80, 453.10, 460.00]],
+      "Bambusa vulgaris var. striata": [[29.68, 29.43, 27.82, 26.47, 24.35], [148.00, 153.00, 168.00, 174.00, 180.00], [390.00, 410.00, 435.00, 445.00, 450.00]],
+      "Bambusa balcooa": [[56.86, 51.46, 48.35, 46.78, 45.01], [179.00, 186.00, 195.00, 207.00, 218.00], [428.00, 442.00, 466.00, 472.00, 480.90]],
+      "Bambusa tulda": [[42.93, 39.65, 36.58, 34.23, 31.40], [186.00, 194.00, 206.00, 212.00, 225.00], [431.20, 446.80, 468.20, 475.10, 482.00]],
+      "Bambusa polymorpha": [[68.14, 62.48, 56.85, 51.78, 36.14], [136.00, 148.00, 163.00, 179.00, 190.00], [416.70, 428.40, 441.60, 453.90, 465.10]],
+      "Dendrocalamus strictus": [[49.02, 48.76, 38.60, 37.37, 31.11], [181.00, 189.00, 196.00, 203.00, 210.00], [432.30, 448.70, 458.00, 469.40, 480.00]],
+      "Bambusa bambos": [[56.19, 49.64, 41.34, 36.71, 32.48], [172.00, 180.00, 191.00, 204.00, 212.00], [422.20, 438.80, 450.75, 462.10, 480.60]]}},
+  "table2_solubility": {"locator": "p. 1674, Table 2", "columns": ["alcohol_benzene_extractive_percent x5", "hot_water_solubility_percent x5", "naoh_1pct_solubility_percent x5"],
+    "rows": {
+      "Bambusa vulgaris var. vulgaris": [[0.24, 1.01, 1.57, 2.28, 2.44], [7.95, 7.12, 6.2, 5.48, 4.1], [30.2, 28.5, 26.8, 25.6, 23.2]],
+      "Bambusa vulgaris var. striata": [[1.05, 2.87, 3.12, 3.9, 4.22], [8.92, 6.91, 5.26, 3.62, 1.87], [35.64, 34.92, 34.24, 33.71, 33.13]],
+      "Bambusa balcooa": [[0.81, 0.97, 1.4, 1.5, 2.46], [6.84, 5.45, 4.59, 2.68, 2.13], [28.46, 27.12, 25.94, 23.76, 23.12]],
+      "Bambusa tulda": [[1.17, 1.2, 1.4, 1.4, 2.47], [3.35, 3.22, 3.1, 2.65, 1.3], [25.48, 24.24, 23.61, 22.75, 21.8]],
+      "Bambusa polymorpha": [[0.64, 1.22, 1.61, 2.27, 2.82], [9.82, 8.94, 8.34, 7.48, 6.88], [23.74, 22.45, 21.74, 20.46, 18.39]],
+      "Dendrocalamus strictus": [[0.31, 0.77, 0.85, 0.85, 1.22], [9.75, 8.75, 7.25, 6.6, 4.45], [32.7, 29.41, 26.48, 24.3, 23.5]],
+      "Bambusa bambos": [[0.55, 1.28, 1.35, 1.7, 1.78], [9.2, 8.14, 6.8, 5.46, 4.82], [24.33, 23.48, 22.35, 22.15, 21.54]]}},
+  "table3_chemistry": {"locator": "p. 1674, Table 3", "columns": ["ash_percent x5", "acid_insoluble_lignin_percent x5", "holocellulose_ash_corrected_percent x5"],
+    "rows": {
+      "Bambusa vulgaris var. vulgaris": [[3.40, 3.00, 2.80, 2.60, 2.50], [21.60, 22.80, 24.10, 25.00, 25.80], [65.60, 66.40, 67.10, 67.20, 68.00]],
+      "Bambusa vulgaris var. striata": [[3.60, 3.20, 2.80, 2.60, 2.20], [21.20, 22.10, 23.10, 23.60, 25.40], [66.20, 67.70, 68.10, 68.70, 69.20]],
+      "Bambusa balcooa": [[3.80, 3.50, 3.20, 2.80, 1.40], [20.60, 22.10, 22.60, 23.50, 24.80], [66.40, 67.80, 68.20, 68.90, 69.60]],
+      "Bambusa tulda": [[3.20, 1.80, 1.80, 1.80, 1.40], [21.40, 23.40, 24.10, 24.60, 26.10], [65.50, 66.60, 67.10, 67.80, 68.40]],
+      "Bambusa polymorpha": [[2.84, 2.10, 1.75, 1.67, 1.62], [23.46, 24.80, 25.85, 26.43, 27.08], [64.10, 64.80, 65.40, 66.10, 66.70]],
+      "Dendrocalamus strictus": [[4.20, 3.80, 3.40, 2.50, 2.00], [21.80, 23.00, 24.20, 25.90, 28.20], [64.40, 64.90, 65.40, 66.20, 67.00]],
+      "Bambusa bambos": [[2.86, 2.10, 1.90, 1.60, 1.45], [22.20, 24.30, 25.70, 26.60, 27.50], [64.20, 64.80, 65.40, 66.60, 67.00]]}},
+  "note": "Figure 23 (equal blocks weighed by age) can use the basic density row for Bambusa balcooa; label the weights computed (volume x cited density). The paper states density rises with age probably from thicker lamellated fibre walls and parenchyma cells (p. 1679); it gives no fibre wall thickness by age, so Figure 22 cannot draw walls from this source."
+}

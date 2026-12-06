@@ -1,0 +1,118 @@
+{
+ "dataset": "D5",
+ "title": "The Bengali months and their Gregorian spans",
+ "figures": [
+  25
+ ],
+ "gap": "G26",
+ "source": {
+  "url": "https://en.wikipedia.org/wiki/Bengali_calendars",
+  "title": "Bengali calendar (Wikipedia)",
+  "readOn": "2026-12-05",
+  "gradeOnSite": "C"
+ },
+ "page": "month table, paragraphs 124-137; paragraph 153 (New Year holiday in Tripura on 15 April)",
+ "note": "The carvers' 'Boishakh' and 'Joistho' are this table's Boishakh and Jyoishtho. The Indian Bengali calendar is lunisolar (paragraph 122); the Bangladesh start dates (2019-) are not India's: in Tripura Poila Boishakh is observed on 15 April (paragraph 153). Draw the ring from the Gregorian span column; never invent day boundaries.",
+ "tripuraNewYear": "15 April",
+ "months": [
+  {
+   "bengali": "বৈশাখ",
+   "roman": "Boishakh",
+   "gregorian": "April-May",
+   "startBangladesh2019": "14 April",
+   "daysIndia": "30/31",
+   "season": "Grishshô (Summer)"
+  },
+  {
+   "bengali": "জ্যৈষ্ঠ",
+   "roman": "Jyoishţho",
+   "gregorian": "May-June",
+   "startBangladesh2019": "15 May",
+   "daysIndia": "31/32",
+   "season": null
+  },
+  {
+   "bengali": "আষাঢ়",
+   "roman": "Ashaŗh",
+   "gregorian": "June-July",
+   "startBangladesh2019": "15 June",
+   "daysIndia": "31/32",
+   "season": "Bôrsha (Wet season/Monsoon)"
+  },
+  {
+   "bengali": "শ্রাবণ",
+   "roman": "Shrabon",
+   "gregorian": "July-August",
+   "startBangladesh2019": "16 July",
+   "daysIndia": "31/32",
+   "season": null
+  },
+  {
+   "bengali": "ভাদ্র",
+   "roman": "Bhadro",
+   "gregorian": "August-September",
+   "startBangladesh2019": "16 August",
+   "daysIndia": "31/32",
+   "season": "Shôrôd (Autumn)"
+  },
+  {
+   "bengali": "আশ্বিন",
+   "roman": "Ashshin",
+   "gregorian": "September-October",
+   "startBangladesh2019": "16 September",
+   "daysIndia": "30/31",
+   "season": null
+  },
+  {
+   "bengali": "কার্তিক",
+   "roman": "Kartik",
+   "gregorian": "October-November",
+   "startBangladesh2019": "17 October",
+   "daysIndia": "29/30",
+   "season": "Hemonto (Dry season)"
+  },
+  {
+   "bengali": "অগ্রহায়ণ",
+   "roman": "Ôgrohayon",
+   "gregorian": "November-December",
+   "startBangladesh2019": "16 November",
+   "daysIndia": "29/30",
+   "season": null
+  },
+  {
+   "bengali": "পৌষ",
+   "roman": "Poush",
+   "gregorian": "December-January",
+   "startBangladesh2019": "16 December",
+   "daysIndia": "29/30",
+   "season": "Sheet (Winter)"
+  },
+  {
+   "bengali": "মাঘ",
+   "roman": "Magh",
+   "gregorian": "January-February",
+   "startBangladesh2019": "15 January",
+   "daysIndia": "29/30",
+   "season": null
+  },
+  {
+   "bengali": "ফাল্গুন/ ফাগুন",
+   "roman": "Falgun/ Fagun",
+   "gregorian": "February-March",
+   "startBangladesh2019": "14 February",
+   "daysIndia": "29/30",
+   "season": "Bôsôntô (Spring)"
+  },
+  {
+   "bengali": "চৈত্র",
+   "roman": "Choitro",
+   "gregorian": "March-April",
+   "startBangladesh2019": "15 March",
+   "daysIndia": "30/31",
+   "season": null
+  }
+ ],
+ "facts": [
+  "brc-pf-038"
+ ]
+}

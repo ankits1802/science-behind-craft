@@ -1,0 +1,39 @@
+{
+  "title": "Bambusa tulda culms felled monthly in Jorhat district, Assam, January to December 2013: total soluble sugars, starch, moisture and powder-post beetle holes, by culm portion",
+  "source": {
+    "title": "Analysis of Carbohydrate, Moisture Content and Specific Gravity of Bambusa tulda with Special Reference to its Harvesting Season",
+    "journal": "International Journal of Science and Research (IJSR) 6(1), January 2017, pp. 279-283",
+    "doi": "10.21275/art20163989",
+    "url": "https://doi.org/10.21275/art20163989",
+    "licence": "CC BY",
+    "grade": "A",
+    "read": "2026-12-05"
+  },
+  "method": "Three mature 3-4-year-old culms felled each month; basal, middle and top portions; anthrone method; beetle attack counted as holes in segments stacked under cover (p. 279).",
+  "facts": ["brc-bs-015", "brc-bs-017", "brc-bs-019", "brc-bs-020"],
+  "figures": [25, 42],
+  "note": "The text (p. 280) gives June 1.87% and May 1.76% as the highest average starch; Table 2's Average column gives June 3.65 and May 3.34. Both are the source's; fact brc-bs-015 quotes the text. Table 4's specific gravity (0.54 to 2.25) is left out: values above 1.5 are implausible for bamboo, and the page should not draw them.",
+  "columns": ["month", "basal", "middle", "top", "average"],
+  "tables": {
+    "total_soluble_sugars_percent": {"locator": "p. 280, Table 1", "rows": [
+      ["January", 0.87, 0.69, 0.56, 0.70], ["February", 1.29, 1.11, 0.75, 1.05], ["March", 1.48, 1.35, 0.82, 1.21],
+      ["April", 1.53, 2.02, 1.27, 1.61], ["May", 4.77, 3.35, 3.02, 3.71], ["June", 5.30, 4.68, 2.18, 4.05],
+      ["July", 1.11, 1.47, 1.38, 1.32], ["August", 1.38, 1.11, 1.68, 1.39], ["September", 1.04, 0.92, 0.73, 0.90],
+      ["October", 0.82, 0.69, 0.43, 0.65], ["November", 0.92, 0.79, 0.68, 0.80], ["December", 0.81, 0.74, 0.61, 0.72]]},
+    "starch_percent": {"locator": "p. 280, Table 2", "rows": [
+      ["January", 0.78, 0.62, 0.59, 0.66], ["February", 1.16, 1.00, 0.47, 0.88], ["March", 1.33, 1.22, 1.07, 1.20],
+      ["April", 2.12, 1.82, 1.15, 1.69], ["May", 4.30, 3.02, 2.71, 3.34], ["June", 4.77, 4.21, 1.96, 3.65],
+      ["July", 2.93, 2.09, 1.24, 2.09], ["August", 1.24, 1.00, 1.86, 1.37], ["September", 0.94, 0.83, 0.85, 0.87],
+      ["October", 0.73, 0.63, 0.54, 0.63], ["November", 0.83, 0.71, 0.57, 0.70], ["December", 0.73, 0.66, 0.77, 0.72]]},
+    "moisture_content_percent": {"locator": "p. 280, Table 3", "rows": [
+      ["January", 32.47, 31.47, 28.90, 30.94], ["February", 32.43, 31.00, 29.30, 30.91], ["March", 31.70, 30.23, 24.90, 28.94],
+      ["April", 30.07, 27.43, 29.70, 29.07], ["May", 28.73, 28.67, 30.07, 29.16], ["June", 36.96, 34.04, 32.36, 34.45],
+      ["July", 44.67, 38.67, 33.23, 38.86], ["August", 36.00, 32.53, 30.21, 32.91], ["September", 31.73, 28.60, 23.33, 27.89],
+      ["October", 32.03, 28.67, 20.80, 27.17], ["November", 29.03, 24.63, 21.90, 25.19], ["December", 29.70, 26.87, 24.27, 26.94]]},
+    "powder_post_beetle_holes": {"locator": "p. 281, Table 5", "rows": [
+      ["January", 0.76, 0.85, 1.08, 0.90], ["February", 1.31, 1.22, 1.43, 1.32], ["March", 1.74, 2.52, 1.97, 2.08],
+      ["April", 2.85, 1.89, 2.42, 2.39], ["May", 11.05, 8.56, 7.24, 8.95], ["June", 4.32, 6.13, 3.41, 4.62],
+      ["July", 4.56, 5.87, 3.74, 4.72], ["August", 7.41, 5.95, 4.58, 5.98], ["September", 6.23, 5.44, 2.82, 4.83],
+      ["October", 3.11, 1.27, 3.95, 2.78], ["November", 2.73, 1.73, 1.14, 1.87], ["December", 0.23, 0.64, 0.28, 0.38]]}
+  }
+}
