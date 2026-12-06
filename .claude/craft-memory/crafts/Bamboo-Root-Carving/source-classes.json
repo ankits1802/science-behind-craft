@@ -998,5 +998,113 @@
   "byline": "Li Zhang and Cees de Bont, FormAkademisk 16(4)",
   "href": "https://doi.org/10.7577/formakademisk.5451",
   "year": 2023
+ },
+ "https://www.nature.com/articles/s41598-024-78089-9.pdf?error=cookies_not_supported&code=00796c33-7829-4999-9811-29d79722ca6c": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports, peer-reviewed",
+  "apart": false,
+  "byline": "Arun Jyoti Nath and others, Scientific Reports",
+  "href": "https://doi.org/10.1038/s41598-024-78089-9"
+ },
+ "https://organiser.org/2025/10/25/322557/bharat/bamboo-of-tripura-turning-green-into-gold/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Organiser, weekly magazine",
+  "apart": false,
+  "byline": "Organiser"
+ },
+ "https://organiser.org/2026/11/10/425515/bharat/tripura-land-of-bamboo-how-manikya-dynasty-is-making-this-natural-resource-into-a-symbol-of-royalty/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Organiser, weekly magazine",
+  "apart": false,
+  "byline": "Organiser"
+ },
+ "https://www.livemint.com/Leisure/dPbZrnlKoBOVMxqJveXTxL/Bamboo-craft-from-Tripura-auctioned-at-Christies.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Mint, newspaper",
+  "apart": false,
+  "byline": "Komal Sharma, Mint"
+ },
+ "https://artsandculture.google.com/story/1AUBwNo5RAivLw": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Google Arts & Culture story",
+  "apart": false,
+  "byline": "Google Arts & Culture"
+ },
+ "https://artsandculture.google.com/story/WAWhhiXYIwIA8A": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Google Arts & Culture story",
+  "apart": false,
+  "byline": "Google Arts & Culture"
+ },
+ "https://artsandculture.google.com/story/XwVh5nRLhsZKaw": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Google Arts & Culture story",
+  "apart": false,
+  "byline": "Google Arts & Culture"
+ },
+ "https://ijcrt.org/fulltext.php?paper=IJCRT2601433": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "International Journal of Creative Research Thoughts, a journal article",
+  "apart": false,
+  "byline": "Usha Rani Tripura, International Journal of Creative Research Thoughts"
+ },
+ "https://bioresources.cnr.ncsu.edu/wp-content/uploads/2016/06/BioRes_09_4_6408_Li_CDCW_Large-span_Bamboo_Fiber_Composites_5822.pdf": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "BioResources, peer-reviewed",
+  "apart": false,
+  "byline": "Haidong Li, Fuming Chen, Haitao Cheng, Jianchao Deng, Ge Wang and Fengbo Sun, BioResources 9(4)",
+  "year": 2014
+ },
+ "https://assets-eu.researchsquare.com/files/rs-10025799/v1_covered_c99bf5b9-d7d8-4f81-93db-b0905125c239.pdf?c=1791820949": {
+  "kind": "preprint",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Research Square preprint, not yet peer-reviewed",
+  "apart": false,
+  "byline": "Rui Ma and others, Research Square preprint"
+ },
+ "https://web.archive.org/web/20251002173537/https://www.mdpi.com/2079-6412/15/10/1148": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Coatings (MDPI), peer-reviewed; read at its archived copy",
+  "apart": false,
+  "byline": "Mengqi Hong, Dietrich Buck, Ziyi Yuan, Changshun Xu and Zhaolong Zhu, Coatings 15(10)",
+  "href": "https://doi.org/10.3390/coatings15101148"
+ },
+ "https://web.archive.org/web/20251018173956/https://www.mdpi.com/1999-4907/16/1/66": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Forests (MDPI), peer-reviewed; read at its archived copy",
+  "apart": false,
+  "byline": "Jian Zhang, Yunhao Cui, Haibin Yang, Liuting Wang and Jun Qian, Forests 16(1)",
+  "href": "https://doi.org/10.3390/f16010066"
+ },
+ "https://globalinch.org/craft/root-carving-of-tripura/": {
+  "kind": "encyclopedia article",
+  "grade": "C",
+  "group": "Museums and references",
+  "reason": "Global InCH, an online encyclopedia of crafts",
+  "apart": false,
+  "byline": "Global InCH"
  }
 }
