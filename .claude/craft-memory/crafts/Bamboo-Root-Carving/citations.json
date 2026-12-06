@@ -8183,6 +8183,28 @@
         }
       ]
     },
+    "70647fe6-bd49-4162-8a2f-8786f4524591": {
+      "text": "Banerji writes that, in the theory of creation Abanindranath explicated in his lectures on art at Calcutta University, the work of art emerged through the interplay of artist and medium, not from a solitary genius projecting his fantasies on a dead medium.",
+      "field": "HISTORY",
+      "page": "Bamboo-Root-Carving",
+      "citations": [
+        {
+          "sourceId": "856b1602-3cf3-545c-94fe-93b2cf664594",
+          "quote": "along with this art went a theory of creation which he explicated in",
+          "locator": "line 1002"
+        },
+        {
+          "sourceId": "856b1602-3cf3-545c-94fe-93b2cf664594",
+          "quote": "the artist was not a solitary genius who projected his fantasies on some dead medium, but the work of art emerged through the interplay of artist and medium,",
+          "locator": "line 1004"
+        },
+        {
+          "sourceId": "856b1602-3cf3-545c-94fe-93b2cf664594",
+          "quote": "some of his lectures on art at the Calcutta University. according to this theory,",
+          "locator": "line 1003"
+        }
+      ]
+    },
     "b07e8f02-6414-4c8a-868f-299569a2804b": {
       "text": "Bengali Wikipedia says Abanindranath shaped discarded wood with a few tools, a small saw, a chisel, a pencil-cutting knife and a toy hammer, and so made ducks, cranes, birds, boats and many-faced dolls.",
       "field": "HISTORY",
@@ -41369,6 +41391,18 @@
       "reliability": "C",
       "page": "Bamboo-Root-Carving"
     },
+    "856b1602-3cf3-545c-94fe-93b2cf664594": {
+      "title": "Banerji_The Alternate Nation of Abanindranath Tagore",
+      "authors": [
+        "ABANINDRATH TAGORE"
+      ],
+      "publisher": null,
+      "year": 2010,
+      "url": "https://arthistoriography.wordpress.com/wp-content/uploads/2011/02/media_152497_en.pdf",
+      "kind": "OTHER",
+      "reliability": "C",
+      "page": "Bamboo-Root-Carving"
+    },
     "3dde5c1d-3b40-5936-91ff-82d8bdc4d16e": {
       "title": "Forest of Tripura | Forest Department",
       "authors": [],
@@ -41416,18 +41450,6 @@
       "year": 2026,
       "url": "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1197?document=Reply-to-Examination-Report-10-11-2026",
       "kind": "GOVERNMENT_REPORT",
-      "reliability": "C",
-      "page": "Bamboo-Root-Carving"
-    },
-    "856b1602-3cf3-545c-94fe-93b2cf664594": {
-      "title": "Banerji_The Alternate Nation of Abanindranath Tagore",
-      "authors": [
-        "ABANINDRATH TAGORE"
-      ],
-      "publisher": null,
-      "year": 2010,
-      "url": "https://arthistoriography.wordpress.com/wp-content/uploads/2011/02/media_152497_en.pdf",
-      "kind": "OTHER",
       "reliability": "C",
       "page": "Bamboo-Root-Carving"
     },
