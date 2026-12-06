@@ -225,3 +225,30 @@ Five chapter openers leave the column blank beside their margin photograph: chap
 - The moisture values live in Fig. 35 (`#fig-keep-wet`).
 - The figure 10,138 lives in Fig. 57 (`#fig-ppl-counts`).
 - The finishing order lives in Fig. 28 (`#fig-mk-steps`), told once. The toolkit and the carver differ on where the 320 grit falls; that disagreement goes on the differ board (Fig. 65).
+
+## Round 3's review (2026-12-06)
+
+`review-round3.md` beside this file holds D1 to D41, from render 47604876361 of commit eac0591c. The gates come from the re-render, 47607161069.
+- Seventeen of eighteen sections pass; chapter 8 fails.
+- What still stands between the page and Udayagiri:
+  - chapter 8 at both widths;
+  - three blanks inside figures;
+  - line work lost in dark mode;
+  - a few facts told twice;
+  - research volume: 549 cited sentences against Udayagiri's 656, and 85 works of its own against 101.
+- Each lane answers its chapters' defects by number in `build-r3-<lane>.md`.
+
+**Line work in dark mode (D1, D3, D11, D16, D18, D27, D30).** Thin strokes in `--dye-brc-cut` vanish on the dark panel. The frame now has `--dye-brc-line`: the same ink in light mode, a pale root colour (#D9C3A5) in dark. Every stroke that lies on the panel, not on the light root material, uses it: root hairs, halos, dashes, cracks, outlines and ticks. Strokes drawn on the light material keep `--dye-brc-cut`.
+
+**Tap targets of 44 px at 360 (D39).** Every chip, toggle and button in your figures is at least 44 px tall at 360, with its text clear of its border.
+
+**Research volume (D41).** The owner's rule is that each new page brings richer research than the best page live. The page's target is 660 or more cited sentences and 101 or more works of its own.
+- Each lane adds research to its own chapters: facts that bear on this craft, drawn into figures (labels, states, data tables, cards), never walls.
+- Lane targets:
+  - open: +15;
+  - matter: +25;
+  - making: +25;
+  - keeping: +30;
+  - people: +15;
+  - tail: +10 and new works.
+- New works count: prefer a new published source over another fact from a source already held.

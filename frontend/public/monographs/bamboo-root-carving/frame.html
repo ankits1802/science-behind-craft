@@ -1370,7 +1370,12 @@
   --dye-brc-culm: #8A8C76;
   --dye-brc-root-young: #E6DAC6;
   --dye-brc-root-mature: #A8876A;
+  --dye-brc-line: #3A2A1E;
 }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --dye-brc-line: #D9C3A5; }
+}
+:root[data-theme="dark"] { --dye-brc-line: #D9C3A5; }
 </style>
 <style id="kv-frame">
 *, *::before, *::after { box-sizing: border-box; }
