@@ -15,6 +15,18 @@
 #fig-kin-roots .kr-grid > li { min-width: 0; }
 #fig-kin-roots .plate .ph { aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; }
 #fig-kin-roots .kr-grid > li.kr-wide { grid-column: span 2; }
+#fig-kin-roots .kr-grid > li.kr-big { grid-column: span 2; }
+#fig-kin-roots .kr-big .plate .ph { aspect-ratio: auto; }
+#fig-kin-roots .kr-big .plate img { height: auto; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) #fig-kin-roots .plate img { filter: brightness(0.72) contrast(1.05); } }
+:root[data-theme="dark"] #fig-kin-roots .plate img { filter: brightness(0.72) contrast(1.05); }
+#kin .kn-places { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6) var(--space-6); margin: 0; padding: 0; list-style: none; }
+#kin .kn-pl { min-width: 0; padding-top: var(--space-3); border-top: 1px solid var(--ink-1); }
+#kin .kn-k { margin: 0; font: 600 var(--text-label)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#kin .kn-t { margin: var(--space-1) 0 0; font: 400 var(--text-h3)/1.2 var(--font-headline); color: var(--ink-1); }
+#kin .kn-s { margin: var(--space-2) 0 0; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#kin .kn-here { margin-top: var(--space-2); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#kin .kn-here a { color: var(--indigo); text-underline-offset: 3px; }
 #fig-kin-roots .kr-wide .plate .ph { aspect-ratio: 960 / 709; }
 #fig-kin-roots .plate img { width: 100%; height: 100%; object-fit: contain; }
 #fig-kin-roots .plate .cap { font: italic 400 var(--text-label)/1.45 var(--font-reading); }
@@ -35,6 +47,11 @@
 #fig-kin-shared .sh-here { margin-top: 4px; font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
 #fig-kin-shared .sh-s { margin: 4px 0 0; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @media (min-width: 640px) {
+  #kin .kn-places { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #kin .kn-places > .kn-wide { grid-column: 1 / -1; }
+  #fig-kin-roots .kr-grid > li.kr-big { grid-column: auto; }
+  #fig-kin-roots .kr-big .plate .ph { aspect-ratio: 3 / 4; }
+  #fig-kin-roots .kr-big .plate img { height: 100%; }
   #kin .kn-open { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--space-5); align-items: start; }
   #fig-kin-roots .kr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -61,18 +78,30 @@
 <figcaption><p class="cap">Root carving in Hoi An, Vietnam, 2014: a carver works a bamboo root clamped in a vice; below, the laughing face he has cut in it, the roots left as its beard. The only photograph on this page of hands at work on a bamboo root.</p><p class="credit" data-credit="kin-hoi-an-bamboo-root-carver"></p></figcaption>
 </figure>
 <div class="kn-side">
-<h3>Japan</h3>
-<p><span class="s" data-src="a2a8ab1d">The Victoria and Albert Museum holds a Japanese ink stone case inrō of carved bamboo root, decorated all over with flowering lotus, standing herons and a crab.</span> <span class="s" data-src="b64373da">The Metropolitan Museum of Art holds an Edo-period Japanese netsuke carved from bamboo root, a seal in the form of a seated pug-dog 3.8 cm high.</span></p>
-<h3>Bengal</h3>
-<p>Abanindranath Tagore’s found-root figures, kutum katam, and the Jhargram village that keeps them up are told with Tripura’s history, in <a class="kv-figref inline" href="#fig-hist-kutum" data-fig-ref></a>.</p>
-<h3>Other benches</h3>
-<p><span class="s" data-src="6317066d">On the Uttarakhand Ringal Craft page, ringal weavers are locally known as Rudiya or Rudia, while the artisans who make articles from thick bamboo are called Baruree.</span> <span class="s" data-src="12e752ae">The Tripura Bamboo Mission divides the state’s bamboo handicraft sector into five subsectors, among them bamboo furniture, baskets, loom-mat products and turning products.</span></p>
+<h3>Hoi An, Vietnam</h3>
+<p><span class="s" data-src="fb33d363">A Hoi An carver traces his bamboo-root carving to a 1999 flood of the Hoai River, which carried uprooted bamboo to his doorstep; the first root he carved gave a crude but expressive human face.</span> <span class="s" data-src="cd44e08c">He began learning wood carving at 16, and says bamboo roots are a far greater challenge, because wood has grain and structure and bamboo roots do not.</span> <span class="s" data-src="1dca4b69">Once he has recognised the figure, he shapes its outline with large chisels and refines wrinkles, eyes and beards with smaller tools, and a face emerges in less than half an hour.</span></p>
+<p><span class="s" data-src="dbef7bd4">He says the ribbed, rough bamboo root suits portraits of Buddhist deities and historical figures, among them Luohan, Maitreya Buddha and Tran Hung Dao.</span> <span class="s" data-src="731b09bc">The bamboo must be harvested carefully, he says, avoiding the periods when new shoots emerge, because roots taken at the wrong time are more vulnerable to insects.</span> <span class="s" data-src="e9663f0a">His pieces sell for about VND200,000 to VND500,000, while rare or unusually shaped roots can sell for up to ten times as much.</span></p>
 </div>
 </div>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
 </div>
 
+
+<div class="spread">
+<div class="main">
+<ul class="kn-places">
+<li class="kn-pl"><p class="kn-k">China</p><h3 class="kn-t">Jiading, its carvers and the rhizome</h3><p class="kn-s"><span class="s" data-src="77af2343">In the mid-Ming and Qing dynasties Chinese bamboo carvings turned from practical tools into stationery with artistic value, in genres such as the Jinling in Nanjing and the Jiading in Shanghai, and high relief, the earliest and the Ming carvers’ most used technique, was invented by Zhu He, founder of the Jiading genre.</span> <span class="s" data-src="73912877">Feng Xilu of Jiading and his two brothers, Xijue and Xizhang, were particularly skilled in bamboo root carving, and in 1703 Xilu and Xizhang were summoned to the court in the Forbidden City in Beijing.</span> <span class="s" data-src="3cde33b1">Two of the Shanghai Museum’s bamboo-root carvings are cut from the rhizome: Feng Xilu’s lion from a thumb-size bamboo rhizome, and Deng Fujia’s brush washer from one piece of the bulky underground stem near the bamboo root.</span></p><p class="kn-here">In Tripura: the rhizome, <a href="#fig-words-rhizome">in the glossary</a></p></li>
+<li class="kn-pl"><p class="kn-k">China</p><h3 class="kn-t">Huizhou, a root brush holder and a long training</h3><p class="kn-s"><span class="s" data-src="f8e6e5cd">Jianhua Hong, a National Intangible Cultural Heritage inheritor of Huizhou bamboo carving who has worked at the craft since he was 16, has a bamboo root carving brush holder, Sage Boating, in the National Museum of China.</span> <span class="s" data-src="c1895976">In Huizhou, learning bamboo carving takes three to five years, and the craft still passes mainly from master to disciple and within families.</span></p><p class="kn-here">In Tripura: how the carvers learned, <a class="kv-figref inline" href="#fig-hist-learn" data-fig-ref></a></p></li>
+<li class="kn-pl"><p class="kn-k">Japan</p><h3 class="kn-t">An inrō and a netsuke of bamboo root</h3><p class="kn-s"><span class="s" data-src="a2a8ab1d">The Victoria and Albert Museum holds a Japanese ink stone case inrō of carved bamboo root, decorated all over with flowering lotus, standing herons and a crab.</span> <span class="s" data-src="b64373da">The Metropolitan Museum of Art holds an Edo-period Japanese netsuke carved from bamboo root, a seal in the form of a seated pug-dog 3.8 cm high.</span></p></li>
+<li class="kn-pl"><p class="kn-k">Assam</p><h3 class="kn-t">Barak in Assam, and carved handles</h3><p class="kn-s"><span class="s" data-src="0d1cae7b">In Sivasagar district of Assam, the Nath-Yogi community makes 31 of its traditional bamboo items from Bambusa tulda and only 3 from Bambusa balcooa.</span> <span class="s" data-src="d3f5d22e">In Assam, the designs on bamboo umbrella handles, flowers, creepers, leaves, plants and rings, are scooped out with a sharp, pointed blade called narain, and the women of the artisan families do all the design work.</span> <span class="s" data-src="b5692405">A study of hand discomfort among 260 bamboo and cane weaving craftsmen in Assam found that bamboo weaving caused slightly higher strain than cane weaving.</span></p><p class="kn-here">In Tripura: barak, for its thick wall, <a class="kv-figref inline" href="#fig-barak-wall" data-fig-ref></a></p></li>
+<li class="kn-pl"><p class="kn-k">Bengal</p><h3 class="kn-t">Dried bamboo roots, and a road to Tripura</h3><p class="kn-s"><span class="s" data-src="aa440dd1">Gostho Baishya, a mask maker who learnt the craft from the late Gopal Baishya, a leading artist of Dakshin Dinajpur, carves whole bamboo pieces and makes products out of dried bamboo roots.</span> <span class="s" data-src="a0d15aa7">Purno Chandra Das, a bamboo craftsman who learnt from Dhirendra Nath Roy of Bardhaman, began in 1996 and was trained under DC Handicrafts in Tripura.</span></p><p class="kn-here">Abanindranath Tagore’s found-root figures, kutum katam, and the Jhargram village that keeps them up are told with Tripura’s history, in <a class="kv-figref inline" href="#fig-hist-kutum" data-fig-ref></a></p></li>
+<li class="kn-pl"><p class="kn-k">Odisha</p><h3 class="kn-t">Sundargarh’s falcons of three gnarls</h3><p class="kn-s"><span class="s" data-src="a94cc574">In Sundargarh, Odisha, each fully grown bamboo root has more than five gnarls, The Indian Tribal reports, and the artisans dig them out, hack them off and dry them in the shade for a month until the moisture has evaporated.</span> <span class="s" data-src="47f8bc26">There, a small falcon one to 1.5 feet tall is crafted from three bamboo root gnarls and sells for Rs. 400 or more, while a larger falcon nearly three feet tall, from three bigger gnarls, is priced at Rs. 1,500 and above.</span></p><p class="kn-here">In Tripura: soaked or dried, <a href="#fig-differ-soak">on the board of disagreements</a></p></li>
+<li class="kn-pl kn-wide"><p class="kn-k">Other benches</p><h3 class="kn-t">The same grass, cut for other work</h3><p class="kn-s"><span class="s" data-src="6317066d">On the Uttarakhand Ringal Craft page, ringal weavers are locally known as Rudiya or Rudia, while the artisans who make articles from thick bamboo are called Baruree.</span> <span class="s" data-src="12e752ae">The Tripura Bamboo Mission divides the state’s bamboo handicraft sector into five subsectors, among them bamboo furniture, baskets, loom-mat products and turning products.</span> <span class="s" data-src="3827bbac">An overview of the North-East’s bamboo industries says Tripura previously supplied 90% of the bamboo sticks required by India’s Agarbatti industry, giving employment to rural artisans, especially women.</span></p></li>
+</ul>
+</div>
+<aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
+</div>
 <div class="spread"><figure class="kv-fig wide" id="fig-kin-roots" aria-labelledby="fig-kin-roots-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
@@ -83,8 +112,8 @@
 <div class="kn-group">
 <p class="kn-gh">The roots kept, as hair, halo or beard</p>
 <ul class="kr-grid kr-six">
-<li><figure class="plate" id="pic-kin-shoki">
-<div class="ph"><img src="/monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-500.jpg" srcset="/monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-500.jpg 500w, /monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1240" alt="In a museum case, a fierce small face with bulging eyes and a pointed cap, set in a great spray of fine brown roots that stand out all round it like flames." loading="lazy" decoding="async"></div>
+<li class="kr-big"><figure class="plate" id="pic-kin-shoki">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-500.jpg" srcset="/monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-500.jpg 500w, /monographs/bamboo-root-carving/img/museum-shoki-bamboo-root-peabody-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 100vw" width="960" height="1240" alt="In a museum case, a fierce small face with bulging eyes and a pointed cap, set in a great spray of fine brown roots that stand out all round it like flames." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Shoki the Demon Queller, Japan, 1800s, the roots a blazing halo. Peabody Essex Museum, Salem.</p><p class="credit" data-credit="museum-shoki-bamboo-root-peabody"></p></figcaption>
 </figure></li>
 <li><figure class="plate" id="pic-kin-bengal-mane">
@@ -95,8 +124,8 @@
 <div class="ph"><img src="/monographs/bamboo-root-carving/img/kin-bengal-bamboo-root-face-2-500.jpg" srcset="/monographs/bamboo-root-carving/img/kin-bengal-bamboo-root-face-2-500.jpg 500w, /monographs/bamboo-root-carving/img/kin-bengal-bamboo-root-face-2-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1574" alt="A carved elder's face with a deeply lined brow and a hooked nose; the roots above form a flat cap and those below a long beard." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">An elder, the roots his cap and beard, filed under the art of West Bengal, 2023.</p><p class="credit" data-credit="kin-bengal-bamboo-root-face-2"></p></figcaption>
 </figure></li>
-<li><figure class="plate" id="pic-kin-yercaud">
-<div class="ph"><img src="/monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-500.jpg" srcset="/monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-500.jpg 500w, /monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1279" alt="Against a grey wall, a carved woman's face on a long neck, a tuft of fine roots standing up from her head as hair." loading="lazy" decoding="async"></div>
+<li class="kr-big"><figure class="plate" id="pic-kin-yercaud">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-500.jpg" srcset="/monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-500.jpg 500w, /monographs/bamboo-root-carving/img/kin-yercaud-bamboo-root-face-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 100vw" width="960" height="1279" alt="Against a grey wall, a carved woman's face on a long neck, a tuft of fine roots standing up from her head as hair." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap">Bamboo roots made as a woman’s face, Regent Hill, Yercaud, Tamil Nadu, 2015.</p><p class="credit" data-credit="kin-yercaud-bamboo-root-face"></p></figcaption>
 </figure></li>
 <li class="kr-wide"><figure class="plate whole" id="pic-kin-durga">
@@ -108,8 +137,8 @@
 <div class="kn-group">
 <p class="kn-gh">The roots cut away: a scene, a figure, a vessel</p>
 <ul class="kr-grid">
-<li><figure class="plate" id="pic-kin-met">
-<div class="ph"><img src="/monographs/bamboo-root-carving/img/museum-met-root-carving-500.jpg" srcset="/monographs/bamboo-root-carving/img/museum-met-root-carving-500.jpg 500w, /monographs/bamboo-root-carving/img/museum-met-root-carving-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 50vw" width="960" height="1280" alt="A brown, rounded block of bamboo root carved deep with a rocky scene: small figures seated under trees, cut into its swollen side." loading="lazy" decoding="async"></div>
+<li class="kr-big"><figure class="plate" id="pic-kin-met">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/museum-met-root-carving-500.jpg" srcset="/monographs/bamboo-root-carving/img/museum-met-root-carving-500.jpg 500w, /monographs/bamboo-root-carving/img/museum-met-root-carving-960.jpg 960w" sizes="(min-width: 1024px) 180px, (min-width: 640px) 30vw, 100vw" width="960" height="1280" alt="A brown, rounded block of bamboo root carved deep with a rocky scene: small figures seated under trees, cut into its swollen side." loading="lazy" decoding="async"></div>
 <figcaption><p class="cap"><span class="s" data-src="0ed31e0e">The Metropolitan Museum of Art holds a 19th-century bamboo root carving from Qing-dynasty China, Chess playing in an immortal realm, 19.7 cm high.</span></p><p class="credit" data-credit="museum-met-root-carving"></p></figcaption>
 </figure></li>
 <li><figure class="plate" id="pic-kin-procession">
