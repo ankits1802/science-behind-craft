@@ -8,7 +8,7 @@ Stitch command (passes, `--strict`):
 node .claude/craft-memory/crafts/Bamboo-Root-Carving/stitch.mjs --fetch --strict --with Cane-Bamboo-Craft --with Bareilly-Cane-Bamboo-Craft --with Uttarakhand-Ringal-Craft --with Udayagiri-Wooden-Cutlery --with Channapatna-Toys-Dolls --with Sanganeri-Hand-Block-Printing
 ```
 
-The page went from 549 to 560 cited sentences and from 102 to 104 sources (two new works: Mint, 2017, and Organiser, 2026). Fifteen new cited sentences were added in my chapters; four of my old ones went because their facts have homes elsewhere (D26 and the page-wide check below).
+The page went from 549 to 562 cited sentences and from 102 to 104 sources (two new works: Mint, 2017, and Organiser, 2026). Seventeen new cited sentences were added in my chapters; four of my old ones went because their facts have homes elsewhere (D26 and the page-wide check below).
 
 ## Defects, by number
 
@@ -34,12 +34,14 @@ The page went from 549 to 560 cited sentences and from 102 to 104 sources (two n
   - "Dug carelessly" now says "Goes wrong: the root is ruined", like the other cards.
 - **D39.** Every chip and toggle in my chapters is now at least 44 px tall at any width (`#market`, `#people`, `#what-if` `.fig-key button { min-height: 44px }`). That covers Fig. 51's two toggles, Fig. 58's listen chips and all of Fig. 60's switches.
 - **D41, research.** Fifteen new cited sentences, all drawn into figures or their notes:
-  - eight in `#fig-ppl-start`;
+  - eight in `#fig-ppl-start`, plus the Christie's sale below;
   - three in Fig. 52, the roads: the Ganesha at home (`68e8145e`), the bamboo parks' tourists (`550ea193`, a new road, so the figure now has twenty), and the Mission's website and Amazon (`8ac2820c`);
   - one in Fig. 53: no machine is used to carve the idols (`8db20a6e`);
   - one in Fig. 59: a new row, more than 1.5 lakh who depend on bamboo (`e28ec2dc`);
-  - two in "At the floor": the Assam study's four ways of sitting (`14892b58`) and its recommendations (`309038a5`), both held but uncited until now.
-- **D7, from the making lane.** Not added. At the end of my run the making lane had pushed no branch (`deploy/craft-lane/brc-r3-making` does not exist) and had no notes in its worktree. The "Out of the ground" row of `#not-measured` is unchanged, and the lead adds the line when it lands.
+  - two in "At the floor": the Assam study's four ways of sitting (`14892b58`) and its recommendations (`309038a5`), both held but uncited until now;
+  - the Christie's sale of a Truss-Me stand (`9b47da88`, Mint), after the NID note in `#fig-ppl-start`;
+  - the Jorhat monthly series (`c566a7cd`) on the not-measured card (D7).
+- **D7, from the making lane.** Added. The making lane's notes (in its worktree; its branch was not yet pushed) give the line; its fact `c566a7cd` is published and was cited nowhere. The "Out of the ground" row of `#not-measured` now asks how barak's water and starch change by month, says in plain text that no study has measured them, links the carvers' two months without cutting to `#fig-harvest-year` rather than citing `c84bf7c4` a second time, and cites `c566a7cd`: the one monthly series near Tripura, *Bambusa tulda* at Jorhat, with starch highest in June and May and lowest in October.
 - **Across the page, in my chapters.**
   - **Labels.** Every SVG label I added or moved uses `--text-label` times `--k`, which is 13 px at any width.
   - **Collisions.** None in any raster.
@@ -88,12 +90,10 @@ At 296 px and at the 1440 width, light and dark, with sharp:
 | 015 | published | `8ac2820c` | the Mission's website and Amazon (Organiser) |
 | 016 | published | `8db20a6e` | tools for jewellery, no machine for idols (005); only the no-machine clause is cited, since `7ba17a16` holds the rest |
 | 017, 018 | refused, quotes | | Christie's again: a quote under 20 characters |
-| 019 | queued at my last look | | Christie's, quotes fixed; not cited |
+| 019 | published | `9b47da88` | Christie's, quotes fixed; cited in `#fig-ppl-start` |
 
 ## Still open
 
-- **D7.** Waits on the making lane.
-- **Christie's.** If `brc-r3-people-019` publishes, it belongs after the NID note in `#fig-ppl-start`'s "The young".
 - **No count of root carvers, and no output or earnings.** No source gives how many carve roots in Tripura, how many pieces a carver finishes in a month, or what a year of the craft earns. The not-measured row asks it.
 - **Only the first of the four ages is a root carver's.** The Mission's three are cane and bamboo craftspeople, and the dek says so.
 
