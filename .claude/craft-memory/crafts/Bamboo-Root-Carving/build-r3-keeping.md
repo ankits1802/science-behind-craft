@@ -104,3 +104,17 @@ The page's source count went from 105 to 108 after folding.
 ## Spent
 
 About 30 minutes of wall clock by the machine's clock (10:32 to about 11:05), and about 300,000 tokens, most of them cached context.
+
+## Second pass (after the lead's check render, brc-ck3)
+
+I fast-forwarded to `deploy/craft/Bamboo-Root-Carving` (all six lanes) first. The stitch passes `--fetch --strict` with the six kin crafts: 678 cited sentences, 133 sources, 70 figures. `node --check` passes on every keeping and history script. Figs. 35 and 48 were rasterised at 296 px and at their 1440 widths, light and dark, and read.
+
+- **The blank in `10-keeping.png`, y 1569–1839, 270 px on the left.** The right column of Fig. 35 (`#fig-keep-wet`) ran past the drawing. Its note on the habits' rail moves from the side to under the drawing and its chips, as `.kp-note.kp-under`. It is padded to the gutter below 640 px. No text was added.
+  - From the screenshot: the left gains about 125 px and the right loses as much, so the two columns now differ by about 20 px.
+- **The blank in `12-history.png`, y 2575–2776, 201 px on the right.** The rail panel of Fig. 48 ran past its side keys. The key "No year given · a new craft" moves from the full-width foot into the side's "c · Carved roots and their carvers" list, and its separate heading is dropped. No text was added.
+  - From the screenshot: the side gains about 160 px, so it is about 40 px short of the rail. The foot's second column loses about 217 px, so it is about 130 px short of the first.
+- **At 360, light and dark,** in the CI render:
+  - Chips: the borders scan 44 px tall in Figs. 35 and 36, and the other chips measure the same.
+  - Labels: every SVG label is `.lab` or `.ax` at 13 px.
+  - Collisions: none in Figs. 35 to 39, 42, 43, the jhum figure, muli or the rail. The rail's 2004–2011 run is tight at 360 but clear: lines 15 px apart and groups about 19.
+- About 20 minutes and 80,000 tokens more.
