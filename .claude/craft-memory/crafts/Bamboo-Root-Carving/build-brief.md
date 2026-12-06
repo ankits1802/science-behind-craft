@@ -175,3 +175,17 @@ Open questions and proposals never become a box in every chapter. They go on one
 
 Five chapter openers leave the column blank beside their margin photograph: chapters 4, 7, 8, 12 and 15. Bring the opener's text up beside the picture, or set the picture in the column, as Agra's openers do. Agra's leave about 100 px.
 
+
+## Round 1's review (2026-12-06)
+
+`review-round1.md` beside this file holds D1 to D71, from render 47586920224 of commit 3dc1a683. Ten chapters pass and eight fail. Each fix lane answers its chapters' defects by number in `build-r1-<lane>.md`, and the page-wide D64 to D71 in its own chapters:
+- labels of 12 px at 360;
+- no collisions;
+- no blank stretch of 250 px or more at 1440 (Udayagiri has none);
+- drawn forms, not stock charts;
+- one fact, one home;
+- no walls of side research: what does not bear on the craft goes, and the rest goes into figures;
+- the storyboard's dropped new ideas, where a lane owns them (D70);
+- dark mode.
+
+**No person is pictured.** No photograph of a carver or of hands at work is held, and the Centre's film has no Tripura segment. Never draw a stand-in that looks like a photograph. A figure drawn from cited facts, a posture or a grip, is allowed, labelled as a drawing.
