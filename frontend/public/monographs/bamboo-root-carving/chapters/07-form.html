@@ -12,6 +12,7 @@
 #form .fg-gap { margin-top: var(--space-5); }
 #form .fg-note { font: 400 var(--text-label)/1.5 var(--font-ui); color: var(--ink-2); }
 #form .lab { font-size: calc(var(--text-label) * var(--k, 1)); }
+#form .plate .credit { font-size: var(--text-label); }
 #fig-form-place .fp-pap, #fig-form-waste .fw-pap { fill: none; stroke: var(--dye-brc-cut); stroke-width: 0.7px; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 #fig-form-waste .fw-sr { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1.2px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #fig-form-waste .fw-face { fill: var(--dye-brc-root-sunned); stroke: var(--dye-brc-cut); stroke-width: 1px; vector-effect: non-scaling-stroke; }
@@ -45,8 +46,10 @@
 #fig-form-place .fp-key { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 #fig-form-place .fp-key button { justify-content: center; }
 #fig-form-place .fp-key button.wide { grid-column: 1 / -1; }
-#fig-form-marks .fm-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-3); align-items: start; }
-#fig-form-marks .fm-pair > * { min-width: 0; }
+#fig-form-marks .fm-two { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-items: start; }
+#fig-form-marks .fm-two > * { min-width: 0; }
+#fig-form-marks .fm-sheet { max-width: 240px; }
+#fig-form-marks .fg-grid > .plate { max-width: 280px; }
 #fig-form-marks .plate { margin: 0; }
 #fig-form-marks .ph svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #fig-form-marks .fm-on { fill: none; stroke: var(--brc-pencil); stroke-width: 4; stroke-linecap: round; }
@@ -111,7 +114,10 @@
 @media (min-width: 1024px) {
   #fig-form-place .fg-grid { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); column-gap: var(--space-7); }
   #fig-form-place .fp-draw svg { max-width: 420px; }
-  #fig-form-marks .fg-grid { grid-template-columns: minmax(0, 400px) minmax(0, 1fr); column-gap: var(--space-6); }
+  #fig-form-marks .fg-grid { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); column-gap: var(--space-6); }
+  #fig-form-marks .fg-grid > .plate { max-width: none; }
+  #fig-form-marks .fm-two { grid-template-columns: minmax(0, 260px) minmax(0, 1fr); column-gap: var(--space-5); }
+  #fig-form-marks .fm-sheet { max-width: none; }
   #fig-form-two .fg-grid { grid-template-columns: minmax(0, 280px) minmax(0, 1fr); column-gap: var(--space-6); }
   #fig-form-waste .fg-grid { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); column-gap: var(--space-6); }
 }
@@ -164,23 +170,23 @@
 </figcaption>
 <div class="fig-body">
 <div class="fg-grid" data-sheet="on">
-<div class="fm-pair">
 <figure class="plate" id="pic-form-durga">
-<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-960.jpg 960w" sizes="(min-width: 1024px) 280px, 45vw" width="960" height="1707" alt="A carved bamboo root bust of the goddess Durga, pale and finely freckled, her face calm with a dot on the brow, a ring of fine roots kept as a tall crown of hair round the head, and a collar with two discs on the column below." loading="lazy" decoding="async"><svg class="fm-over" viewBox="0 0 500 889" aria-hidden="true" focusable="false"><path class="fm-halo" d="M156 352Q217 300 282 352"/><path class="fm-halo" d="M166 410Q183 404 200 410"/><path class="fm-halo" d="M239 409Q256 403 273 409"/><path class="fm-halo" d="M190 482Q215 476 241 482"/><path class="fm-halo" d="M174 521H286"/><path class="fm-halo" d="M172 553H288"/><path class="fm-halo" d="M170 562L165 640L168 700L170 760"/><path class="fm-halo" d="M290 562L300 640L305 700L309 760"/><path class="fm-on" d="M156 352Q217 300 282 352"/><path class="fm-on" d="M166 410Q183 404 200 410"/><path class="fm-on" d="M239 409Q256 403 273 409"/><path class="fm-on" d="M190 482Q215 476 241 482"/><path class="fm-on" d="M174 521H286"/><path class="fm-on" d="M172 553H288"/><path class="fm-on" d="M170 562L165 640L168 700L170 760"/><path class="fm-on" d="M290 562L300 640L305 700L309 760"/></svg></div>
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-goddess-durga-face-bamboo-root-carving-18xt6e-960.jpg 960w" sizes="(min-width: 1024px) 300px, 280px" width="960" height="1707" alt="A carved bamboo root bust of the goddess Durga, pale and finely freckled, her face calm with a dot on the brow, a ring of fine roots kept as a tall crown of hair round the head, and a collar with two discs on the column below." loading="lazy" decoding="async"><svg class="fm-over" viewBox="0 0 500 889" aria-hidden="true" focusable="false"><path class="fm-halo" d="M156 352Q217 300 282 352"/><path class="fm-halo" d="M166 410Q183 404 200 410"/><path class="fm-halo" d="M239 409Q256 403 273 409"/><path class="fm-halo" d="M190 482Q215 476 241 482"/><path class="fm-halo" d="M174 521H286"/><path class="fm-halo" d="M172 553H288"/><path class="fm-halo" d="M170 562L165 640L168 700L170 760"/><path class="fm-halo" d="M290 562L300 640L305 700L309 760"/><path class="fm-on" d="M156 352Q217 300 282 352"/><path class="fm-on" d="M166 410Q183 404 200 410"/><path class="fm-on" d="M239 409Q256 403 273 409"/><path class="fm-on" d="M190 482Q215 476 241 482"/><path class="fm-on" d="M174 521H286"/><path class="fm-on" d="M172 553H288"/><path class="fm-on" d="M170 562L165 640L168 700L170 760"/><path class="fm-on" d="M290 562L300 640L305 700L309 760"/></svg></div>
 <figcaption><p class="cap">Durga, by Shri Arjun Das, with the marks laid where its features lie.</p><p class="credit">Photograph: the Centre, IIT Kharagpur, 2026; piece by Shri Arjun Das</p></figcaption>
 </figure>
-<figure class="fm-sheet"><svg viewBox="93 284 274 488" role="img" aria-labelledby="fig-form-marks-st"><title id="fig-form-marks-st">The marks alone on a sheet: a curve for the forehead, a short stroke for each eye, one for the mouth, two straight neck lines, and the two sides of the body below.</title><rect class="fm-paper" x="95" y="286" width="270" height="484" rx="2"/><path class="fm-s ghost" d="M217 316C232 316 247 318 256 322C265 326 276 339 282 352C288 365 289 379 290 392C291 405 290 420 289 433C288 446 286 452 283 462C280 472 278 488 270 494C262 500 254 507 245 510C236 513 226 516 217 516C208 516 198 515 190 512C182 509 173 503 168 495C163 487 159 472 156 462C153 452 150 446 150 433C150 420 149 405 150 392C151 379 151 365 156 352C161 339 168 328 178 322C188 316 202 316 217 316Z"/><path class="fm-s" d="M156 352Q217 300 282 352"/><path class="fm-s" d="M166 410Q183 404 200 410"/><path class="fm-s" d="M239 409Q256 403 273 409"/><path class="fm-s" d="M190 482Q215 476 241 482"/><path class="fm-s" d="M174 521H286"/><path class="fm-s" d="M172 553H288"/><path class="fm-s" d="M170 562L165 640L168 700L170 760"/><path class="fm-s" d="M290 562L300 640L305 700L309 760"/></svg><figcaption>The same marks alone, on the root’s colour; the face to come is dashed.</figcaption></figure>
-</div>
 <div class="fm-side">
 <div class="seg" role="toolbar" aria-label="The marks"><button type="button" data-sheet="on" aria-pressed="true" tabindex="0">Marks on the piece</button><button type="button" data-sheet="off" aria-pressed="false" tabindex="-1">The piece alone</button></div>
-<ul class="fm-legend">
+<div class="fm-two">
+<figure class="fm-sheet"><svg viewBox="93 284 274 488" role="img" aria-labelledby="fig-form-marks-st"><title id="fig-form-marks-st">The marks alone on a sheet: a curve for the forehead, a short stroke for each eye, one for the mouth, two straight neck lines, and the two sides of the body below.</title><rect class="fm-paper" x="95" y="286" width="270" height="484" rx="2"/><path class="fm-s ghost" d="M217 316C232 316 247 318 256 322C265 326 276 339 282 352C288 365 289 379 290 392C291 405 290 420 289 433C288 446 286 452 283 462C280 472 278 488 270 494C262 500 254 507 245 510C236 513 226 516 217 516C208 516 198 515 190 512C182 509 173 503 168 495C163 487 159 472 156 462C153 452 150 446 150 433C150 420 149 405 150 392C151 379 151 365 156 352C161 339 168 328 178 322C188 316 202 316 217 316Z"/><path class="fm-s" d="M156 352Q217 300 282 352"/><path class="fm-s" d="M166 410Q183 404 200 410"/><path class="fm-s" d="M239 409Q256 403 273 409"/><path class="fm-s" d="M190 482Q215 476 241 482"/><path class="fm-s" d="M174 521H286"/><path class="fm-s" d="M172 553H288"/><path class="fm-s" d="M170 562L165 640L168 700L170 760"/><path class="fm-s" d="M290 562L300 640L305 700L309 760"/></svg><figcaption>The same marks alone, on the root’s colour; the face to come is dashed.</figcaption></figure>
+<div><ul class="fm-legend">
 <li><svg viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M2 12Q17 0 32 12"/></svg><span>Forehead: one curve where the fine roots stop</span></li>
 <li><svg viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M2 9Q8 5 14 9M20 9Q26 5 32 9"/></svg><span>Eyes: a short stroke each</span></li>
 <li><svg viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M6 8Q17 5 28 8"/></svg><span>Mouth: one stroke</span></li>
 <li><svg viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M2 4H32M2 11H32"/></svg><span>Neck: one line above, one below (<a class="kv-figref inline" href="#fig-form-place" data-fig-ref></a>)</span></li>
 <li><svg viewBox="0 0 34 14" aria-hidden="true" focusable="false"><path d="M8 1L6 13M26 1L28 13"/></svg><span>Body outline: its two sides</span></li>
 </ul>
-<p class="fg-note fg-gap">The marks are drawn where the finished features lie in the photograph.</p>
+<p class="fg-note fg-gap">The marks are drawn where the finished features lie in the photograph.</p></div>
+</div>
 </div>
 </div>
 </div>
