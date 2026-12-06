@@ -3,7 +3,7 @@ BP.figure('fig-age-dense', function (fig, kit) {
   var bar = fig.querySelector('.fig-key[role="toolbar"]');
   if (!bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
-  var values = ["Basic density 428.00 kg/m³, lignin 20.60%, holocellulose 66.40%.", "Basic density 442.00 kg/m³, lignin 22.10%, holocellulose 67.80%.", "Basic density 466.00 kg/m³, lignin 22.60%, holocellulose 68.20%.", "Basic density 472.00 kg/m³, lignin 23.50%, holocellulose 68.90%.", "Basic density 480.90 kg/m³, lignin 24.80%, holocellulose 69.60%."];
+  var values = ["Dry wood 428 grams in the litre, from a basic density of 428.00 kg/m³; water 56.86%, hot-water solubles 6.84%, ash 3.80%.", "Dry wood 442 grams; water 51.46%, hot-water solubles 5.45%, ash 3.50%.", "Dry wood 466 grams; water 48.35%, hot-water solubles 4.59%, ash 3.20%: the toolkit’s minimum age.", "Dry wood 472 grams; water 46.78%, hot-water solubles 2.68%, ash 2.80%.", "Dry wood 480.9 grams; water 45.01%, hot-water solubles 2.13%, ash 1.40%."];
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
   function choose(button) {
