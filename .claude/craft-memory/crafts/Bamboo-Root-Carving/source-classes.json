@@ -4,7 +4,9 @@
   "grade": "A",
   "group": "Scholarship",
   "reason": "Journal article",
-  "apart": false
+  "apart": false,
+  "byline": "D. Laishram, C. L. Sharma and M. Sharma, Agricultural Science Digest",
+  "href": "https://doi.org/10.18805/ag.D-5588"
  },
  "https://arthistoriography.wordpress.com/wp-content/uploads/2011/02/media_152497_en.pdf": {
   "kind": "scholarly essay",
@@ -274,8 +276,10 @@
   "kind": "journal article",
   "grade": "A",
   "group": "Scholarship",
-  "reason": "Journal article",
-  "apart": false
+  "reason": "RASSA Journal of Science for Society, peer-reviewed",
+  "apart": false,
+  "byline": "Poripurna Goswami and Urvashi Mishra, RASSA Journal of Science for Society",
+  "href": "https://doi.org/10.5958/2583-3715.2026.00006.7"
  },
  "https://industries.tripura.gov.in/bamboo": {
   "kind": "government record",
@@ -511,7 +515,9 @@
   "grade": "A",
   "group": "Scholarship",
   "reason": "The Indian Forester, peer-reviewed",
-  "apart": false
+  "apart": false,
+  "byline": "Sanjib Kumar, R. S. C. Jayaraj, Satyam Bordoloi, Sunil Kumar Sharan, Shashi Kumari and Jay Lakshmi, Indian Forester 147(7)",
+  "href": "https://doi.org/10.36808/if/2021/v147i7/153621"
  },
  "https://web.archive.org/web/20251028001440id_/https://nectar.dst.gov.in/sites/default/files/Publications/cultivating_bamboo.pdf": {
   "kind": "government report",
@@ -622,7 +628,9 @@
   "grade": "A",
   "group": "Scholarship",
   "reason": "Journal article",
-  "apart": false
+  "apart": false,
+  "byline": "Manoj Kumar Das and Amit Choudhury, International Journal of Social Science Research 2(6)",
+  "href": "https://doi.org/10.70558/ijssr.2025.v2.i6.30752"
  },
  "https://www.nabard.org/hindi/auth/writereaddata/tender/0506251509pub_1402251031411368.pdf": {
   "kind": "government report",
@@ -759,5 +767,236 @@
   "apart": false,
   "byline": "Kant, Srivastava and Biswas",
   "year": 2015
+ },
+ "https://www.landesmuseum.li/files/ef76adec-da17-3caa-62efff66a0d8022c": {
+  "kind": "museum exhibition record",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Liechtensteinisches Landesmuseum, special exhibition of the Shanghai Museum",
+  "apart": false,
+  "byline": "Liechtensteinisches Landesmuseum, Vaduz",
+  "year": 2022
+ },
+ "https://ignca.gov.in/divisionss/janapada-sampada/northeastern-regional-centre/bamboo-and-cane-culture-of-assam/": {
+  "kind": "institution web page",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Indira Gandhi National Centre for the Arts, its North-Eastern Regional Centre",
+  "apart": false,
+  "byline": "IGNCA"
+ },
+ "https://ethnobotanyjournal.org/index.php/era/article/download/6651/2106/66119": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Ethnobotany Research and Applications, peer-reviewed",
+  "apart": false,
+  "byline": "Uttam Nath, Toshinungla Ao, Shamikhu Changmai and Nijwm Basumatary, Ethnobotany Research and Applications 30",
+  "href": "https://doi.org/10.32859/era.30.65.1-13",
+  "year": 2025
+ },
+ "https://bambooinfo.in/species/db/bambusa-balcooa.asp": {
+  "kind": "research-institute publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Kerala Forest Research Institute, its bambooinfo species database",
+  "apart": false,
+  "byline": "Kerala Forest Research Institute"
+ },
+ "https://web.archive.org/web/20220715223823/https://jtfs.frim.gov.my/jtfs/article/view/523": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Tropical Forest Science, peer-reviewed; read at its archived abstract",
+  "apart": false,
+  "byline": "Journal of Tropical Forest Science",
+  "href": "https://jtfs.frim.gov.my/jtfs/article/view/523",
+  "year": null
+ },
+ "https://folklibrary.com/craft/bamboo-works/artist/h": {
+  "kind": "institution web page",
+  "grade": "B",
+  "group": "Museums and references",
+  "reason": "Folk Library, a craft archive listing artists by district",
+  "apart": false,
+  "byline": "Folk Library"
+ },
+ "https://vietnam.vnanet.vn/english/tin-tuc/unique-bamboo-root-sculptures-243911.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Vietnam Pictorial, a magazine of the Vietnam News Agency",
+  "apart": false,
+  "byline": "Vietnam Pictorial, Vietnam News Agency",
+  "year": 2020
+ },
+ "https://news.tuoitre.vn/in-vietnams-hoi-an-an-artisan-gives-bamboo-roots-a-human-face-103260115163712768.htm": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Tuoi Tre News, newspaper",
+  "apart": false,
+  "byline": "Tuoi Tre News"
+ },
+ "https://theindiantribal.com/2026/02/05/odisha-sundargarh-artisans-revive-rare-bamboo-root-craft-carve-out-eco-friendly-designs/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "The Indian Tribal, news site",
+  "apart": false,
+  "byline": "The Indian Tribal"
+ },
+ "https://indianforester.co.in/index.php/indianforester/article/download/721/646/697": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "The Indian Forester, peer-reviewed",
+  "apart": false,
+  "byline": "R. M. Dubey, P. S. Das and Reeta Choudhury, Indian Forester",
+  "year": 2008
+ },
+ "https://www.nature.com/articles/s41598-023-45523-3?error=cookies_not_supported&code=cdae2c72-3770-4314-adc8-d90067da3dae": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports, peer-reviewed",
+  "apart": false,
+  "byline": "N. Jiyas and others, Scientific Reports 13",
+  "href": "https://doi.org/10.1038/s41598-023-45523-3",
+  "year": 2023
+ },
+ "https://www.nature.com/articles/s41598-023-45523-3?error=cookies_not_supported&code=038a15c2-12cf-4670-b531-609e5c0707ce": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports, peer-reviewed",
+  "apart": false,
+  "byline": "N. Jiyas and others, Scientific Reports 13",
+  "href": "https://doi.org/10.1038/s41598-023-45523-3",
+  "year": 2023
+ },
+ "https://www.nature.com/articles/s41598-023-45523-3?error=cookies_not_supported&code=b2142b93-0746-4113-9d15-af8f8ca7c924": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Scientific Reports, peer-reviewed",
+  "apart": false,
+  "byline": "N. Jiyas and others, Scientific Reports 13",
+  "href": "https://doi.org/10.1038/s41598-023-45523-3",
+  "year": 2023
+ },
+ "https://revistas.ucm.es/index.php/ARIS/article/download/84344/4564456566128": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Arte, Individuo y Sociedad, peer-reviewed, CC BY",
+  "apart": false,
+  "byline": "Xue Gong and Bianca de Divitiis, Arte, Individuo y Sociedad 35(3)",
+  "href": "https://doi.org/10.5209/aris.84344",
+  "year": 2023
+ },
+ "https://web.archive.org/web/20260103112431/https://www.degruyterbrill.com/document/doi/10.1515/hf-2025-0110/html": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Holzforschung, peer-reviewed; read at its archived copy",
+  "apart": false,
+  "byline": "Na Su, Yihua Li, Yiwen Chen, Lisheng Chen, Haocheng Xu and Wenyu Su, Holzforschung",
+  "href": "https://doi.org/10.1515/hf-2025-0110",
+  "year": 2025
+ },
+ "https://revistas.ucm.es/index.php/ARIS/es/article/download/84344/4564456566128": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Arte, Individuo y Sociedad, peer-reviewed, CC BY",
+  "apart": false,
+  "byline": "Xue Gong and Bianca de Divitiis, Arte, Individuo y Sociedad 35(3)",
+  "href": "https://doi.org/10.5209/aris.84344",
+  "year": 2023
+ },
+ "https://www.chakrabartihandicrafts.com/root-figure.html": {
+  "kind": "maker's product page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A manufacturer and retailer in Agartala, its product page",
+  "apart": false,
+  "byline": "chakrabartihandicrafts.com"
+ },
+ "https://www.indiamart.com/proddetail/bamboo-root-art-2855752699373.html": {
+  "kind": "maker's product page",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "A seller’s listing on a trade directory",
+  "apart": false,
+  "byline": "indiamart.com"
+ },
+ "https://artsandculture.google.com/story/3gXhtpHs127LLA": {
+  "kind": "web article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Google Arts & Culture story",
+  "apart": false,
+  "byline": "Google Arts & Culture"
+ },
+ "https://eastmojo.com/news/2020/06/18/how-this-bamboo-treatment-plant-is-creating-employment-in-tripura/": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "EastMojo, news site",
+  "apart": false,
+  "byline": "Chandan Panday, EastMojo"
+ },
+ "https://www.oneindia.com/2007/03/10/bamboo-cultivation-expands-despte-flowering-jitendra-1173518096.html": {
+  "kind": "news or magazine article",
+  "grade": "C",
+  "group": "Community and press",
+  "reason": "Oneindia, news site",
+  "apart": false,
+  "byline": "Oneindia"
+ },
+ "https://bamboo-cane.kfri.res.in/ebooks/Ebook-04.pdf": {
+  "kind": "research-institute publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "INBAR and ICFRE review, hosted by KFRI",
+  "apart": false,
+  "byline": "Satish Kumar, K. S. Shukla, Indra Dev and P. B. Dobriyal; INBAR and ICFRE",
+  "year": 2012
+ },
+ "https://jtfs.frim.gov.my/jtfs/article/view/772": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "Journal of Tropical Forest Science, peer-reviewed",
+  "apart": false,
+  "byline": "Md. Kamruzzaman, Soumen Saha, A. Bose and Nazrul Islam, Journal of Tropical Forest Science"
+ },
+ "https://www.icfre.org/UserFiles/File/rfri/rpap12.htm": {
+  "kind": "research-institute publication",
+  "grade": "B",
+  "group": "Scholarship",
+  "reason": "Rain Forest Research Institute (ICFRE), research paper summary",
+  "apart": false,
+  "byline": "Rajib Kumar Borah, Division of Forest Protection, Rain Forest Research Institute",
+  "year": 2002
+ },
+ "https://tripura.gov.in/sites/default/files/ECONOMIC_REVIEW_2014-15%28WORD%29_FILE.pdf": {
+  "kind": "government report",
+  "grade": "B",
+  "group": "Government records",
+  "reason": "Directorate of Economics & Statistics, Government of Tripura",
+  "apart": false,
+  "byline": "Directorate of Economics & Statistics, Planning (Statistics) Department, Government of Tripura"
+ },
+ "https://journals.oslomet.no/index.php/formakademisk/article/download/5451/4706": {
+  "kind": "journal article",
+  "grade": "A",
+  "group": "Scholarship",
+  "reason": "FormAkademisk, peer-reviewed",
+  "apart": false,
+  "byline": "Li Zhang and Cees de Bont, FormAkademisk 16(4)",
+  "href": "https://doi.org/10.7577/formakademisk.5451",
+  "year": 2023
  }
 }
