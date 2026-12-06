@@ -1,0 +1,12 @@
+.fig-dn { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: var(--space-5); }
+.fig-dn > * { min-width: 0; }
+.fig-drawing { justify-self: center; width: 100%; max-width: var(--fig-drawing-max, 100%); break-inside: avoid; }
+.fig-drawing > canvas { display: block; width: 100%; height: auto; }
+.fig-notes { columns: 2 18rem; column-gap: var(--space-6); column-rule: 1px solid var(--rule); orphans: 2; widows: 2; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+.fig-notes > * + * { margin-top: var(--space-4); }
+.fig-notes h4 { padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--ink-1); font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); break-after: avoid; }
+.fig-notes p + p, .fig-notes p + ul, .fig-notes ul + p { margin-top: 10px; }
+.fig-notes .keep { break-inside: avoid; }
+.fig-notes a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.fig-notes a:hover { color: var(--indigo-hover); text-decoration-thickness: 2px; }
+@media (max-width: 639px) { .kv-btn.sm, .seg button, .fig-table > summary, .fig-key button { min-height: var(--target); } }
