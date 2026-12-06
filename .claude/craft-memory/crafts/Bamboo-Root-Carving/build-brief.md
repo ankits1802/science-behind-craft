@@ -189,3 +189,39 @@ Five chapter openers leave the column blank beside their margin photograph: chap
 - dark mode.
 
 **No person is pictured.** No photograph of a carver or of hands at work is held, and the Centre's film has no Tripura segment. Never draw a stand-in that looks like a photograph. A figure drawn from cited facts, a posture or a grip, is allowed, labelled as a drawing.
+
+## Round 2's review (2026-12-06)
+
+`review-round2.md` beside this file holds D1 to D91, from render 47594596018 of commit b51f93d3.
+- Seven chapters fail: 2, 5, 6, 9, 13, 14 and 17.
+- Each lane answers its chapters' defects by number in `build-r2-<lane>.md`, and the page-wide D84 to D91 in its own chapters.
+
+**Research where the review calls a chapter thin (D91).**
+- Udayagiri's counterparts hold about 25 cited sentences for the work, 30 for the water, 45 for the market and 45 for the people.
+- Find the craft's own record. Start with the Centre's seven documents: the transcripts 001 to 006 and the toolkit 017 in `C:/dev/IIT/tdl/text/`, listed in `supplied-sources.md` with their Drive addresses. Then go to published sources.
+- Propose through the MCP as `research-brief.md` says, and cite a fact only once it is published.
+- New facts go into figures, not walls.
+
+**The carvers' lives.**
+- Craft knowledge from the transcripts is cited to "a Tripura bamboo root carver at the Centre's 2026 workshop": years at the bench, pieces made, prices, apprentices, who else carves.
+- Never cite a named person's family, health, deaths or money.
+
+**Labels 12 px at 360, measured.** Cap height must be 9 px or more on the 296 px raster. A label at 11 px is now a defect (D84).
+
+**Prose never retells a figure's labels (D88).** When a figure labels its numbers, the paragraph beside it goes, and the citations move onto the labels.
+
+**Blank columns (D86).**
+- `blank-scan-round2.txt` beside this file lists the one-sided blank stretches of 200 px or more at 1440, by screenshot file and y.
+- The screenshots are in `/c/Users/anujk/AppData/Local/Temp/claude/0b349d0e1b22b378/b27331b6-af38-43bf-af58-b1e7d19004b2/scratchpad/brc-rv2/page/1440-light-reduced/` and the scanner is `/c/Users/anujk/AppData/Local/Temp/claude/0b349d0e1b22b378/b27331b6-af38-43bf-af58-b1e7d19004b2/scratchpad/brc-tools/blankscan.py`. Run it as `python -I blankscan.py <folder> 200` on any render.
+- Udayagiri has no real stretch of 250 px or more.
+- A short lead beside a tall margin picture leaves a blank. Bring the picture into the column, or give the lead more of its craft's facts.
+
+**The missing photograph (D41).** Say it once under chapter 8's lead and once in Fig. 55's caption, and nowhere else.
+
+**Dark mode (D22, D38, D48).** Every fill reads at 3:1 or more against the dark panel. Every plate and every white-ground photograph sits on the dimmed frame.
+
+**Homes fixed in this round.**
+- The dao, the washing and the drying live in Fig. 23 (`#fig-harvest-wait`).
+- The moisture values live in Fig. 35 (`#fig-keep-wet`).
+- The figure 10,138 lives in Fig. 57 (`#fig-ppl-counts`).
+- The finishing order lives in Fig. 28 (`#fig-mk-steps`), told once. The toolkit and the carver differ on where the 320 grit falls; that disagreement goes on the differ board (Fig. 65).
