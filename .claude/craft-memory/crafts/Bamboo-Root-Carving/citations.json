@@ -9283,6 +9283,45 @@
         }
       ]
     },
+    "0ed31e0e-c304-4281-ae72-9f8ceaa65315": {
+      "text": "The Metropolitan Museum of Art holds a 19th-century bamboo root carving from Qing-dynasty China, Chess playing in an immortal realm, 19.7 cm high.",
+      "field": "HISTORY",
+      "page": "Bamboo-Root-Carving",
+      "citations": [
+        {
+          "sourceId": "7554e08a-8e67-5041-9726-6ba7c2aec7b7",
+          "quote": "Title: Chess playing in an immortal realm Period: Qing dynasty (1644-1911) Date: 19th century Culture: China Medium: Bamboo root carving",
+          "locator": "paragraphs 4-8"
+        },
+        {
+          "sourceId": "7554e08a-8e67-5041-9726-6ba7c2aec7b7",
+          "quote": "Dimensions: H. 7 3/4 in. (19.7 cm)",
+          "locator": "paragraph 9"
+        }
+      ]
+    },
+    "b64373da-2397-4784-9521-50a31119b3eb": {
+      "text": "The Metropolitan Museum of Art holds an Edo-period Japanese netsuke carved from bamboo root, a seal in the form of a seated pug-dog 3.8 cm high.",
+      "field": "HISTORY",
+      "page": "Bamboo-Root-Carving",
+      "citations": [
+        {
+          "sourceId": "390eb668-5883-5613-926a-4a866860716b",
+          "quote": "Dimensions: H. 1 1/2 in. (3.8 cm)",
+          "locator": "paragraph 8"
+        },
+        {
+          "sourceId": "390eb668-5883-5613-926a-4a866860716b",
+          "quote": "Period: Edo period (1615-1868) - Culture: Japan - Medium: Bamboo root",
+          "locator": "paragraphs 5-7"
+        },
+        {
+          "sourceId": "390eb668-5883-5613-926a-4a866860716b",
+          "quote": "Title: Netsuke: Seal in the Form of a Seated Pug-Dog",
+          "locator": "paragraph 4"
+        }
+      ]
+    },
     "8e61d33d-f65e-449c-af3a-71a4cc485dc8": {
       "text": "The Tripura Bamboo Craft GI application cites J. E. Webster's Eastern Bengal District Gazetteer of Tippera, 1910, as recording over 3000 carpenters in the district who make furniture or fittings for houses from fine bamboo.",
       "field": "HISTORY",
@@ -42146,6 +42185,16 @@
       "reliability": "B",
       "page": "Bamboo-Root-Carving"
     },
+    "7554e08a-8e67-5041-9726-6ba7c2aec7b7": {
+      "title": "Chess playing in an immortal realm | China | Qing dynasty (1644–1911) | The Metropolitan Museum of Art",
+      "authors": [],
+      "publisher": "The Metropolitan Museum of Art",
+      "year": 2000,
+      "url": "https://web.archive.org/web/20240716180705/https://www.metmuseum.org/art/collection/search/39858",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
+      "page": "Bamboo-Root-Carving"
+    },
     "cf7e64fe-fca2-538e-9521-0cdfd1798363": {
       "title": "Tripura Bamboo Craft, GI Application No. 1197: Reply to the Examination Report (dated 14 Sep 2026, received 10 Nov 2026)",
       "authors": [
@@ -42795,6 +42844,16 @@
       "url": "https://prsindia.org/files/bills_acts/bills_parliament/2017/Ordiance%20Summary-%20Indian%20Forest%20(A)%20Ordinance,%202017.pdf",
       "kind": "OTHER",
       "reliability": "C",
+      "page": "Bamboo-Root-Carving"
+    },
+    "390eb668-5883-5613-926a-4a866860716b": {
+      "title": "Netsuke: Seal in the Form of a Seated Pug-Dog - Japan - Edo period (1615–1868) - The Metropolitan Museum of Art",
+      "authors": [],
+      "publisher": "web.archive.org",
+      "year": 2000,
+      "url": "https://web.archive.org/web/20260309211113/https://www.metmuseum.org/art/collection/search/75614",
+      "kind": "WEB_PAGE",
+      "reliability": "B",
       "page": "Bamboo-Root-Carving"
     },
     "ab87cf7b-868a-5367-a88b-d36b9429e958": {
