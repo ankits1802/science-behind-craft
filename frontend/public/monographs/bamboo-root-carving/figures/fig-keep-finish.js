@@ -5,11 +5,10 @@ BP.figure('fig-keep-finish', function (fig, kit) {
   if (!stage || !bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var words = {
-    "s1": "Step 1, as carved: a rough surface.",
-    "s2": "Step 2, 150 grit: the roughness removed, the pores still open.",
-    "s3": "Step 3, Fevicol and water, dried in the sun: the surface strengthened, the pores sealed.",
-    "s4": "Step 4, 320 grit and the final finishing: a smooth surface.",
-    "s5": "Step 5, varnish, if wanted: shine and gloss; washed, the moisture stays out."
+    "s1": "As carved: a rough surface.",
+    "s2": "Sanded: the roughness removed, the pores still open.",
+    "s3": "Sealed with Fevicol and water, dried in the sun: the surface strengthened, the pores sealed.",
+    "s5": "Varnished, if wanted: shine and gloss; washed, the moisture stays out."
   };
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
@@ -21,7 +20,7 @@ BP.figure('fig-keep-finish', function (fig, kit) {
       other.tabIndex = other === button ? 0 : -1;
     });
     if (on) stage.setAttribute('data-on', key); else stage.removeAttribute('data-on');
-    kit.say(on ? words[key] : "All five steps shown.");
+    kit.say(on ? words[key] : "All four states shown.");
   }
   buttons.forEach(function (button, index) {
     button.addEventListener('click', function () { choose(button); });
