@@ -1,0 +1,251 @@
+{
+ "dataset": "D3",
+ "title": "Tripura: area under rubber (partial; no year-by-year series found)",
+ "figures": [
+  50
+ ],
+ "gap": "G24",
+ "unit": "ha",
+ "status": "PARTIAL: dated points only (1963, 1967, 1976, 1983, 2014-15, 2020-21, 2022-23, 31 March 2023); no continuous annual series was readable. The two 2022-23/2023 areas differ by source; draw both, labelled.",
+ "points": [
+  {
+   "date": "1963",
+   "event": "rubber plantation introduced in Tripura (sources differ: early fifties per Roy et al. 2022)",
+   "source": {
+    "url": "https://spaceandculture.in/index.php/spaceandculture/article/view/344",
+    "title": "Expansion of Area under Rubber Plantation and its Distribution in Tripura, India",
+    "page": "Abstract"
+   },
+   "facts": [
+    "brc-pf-015",
+    "brc-pf-016"
+   ]
+  },
+  {
+   "date": "1967",
+   "event": "Rubber Board one-man office at Agartala",
+   "source": {
+    "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+    "title": "Economic Review of Tripura 2022-23",
+    "publisher": "Government of Tripura",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "line 6322",
+   "facts": [
+    "brc-pf-039"
+   ]
+  },
+  {
+   "date": "1976",
+   "event": "TFDPC set up to expand rubber mostly in denuded forest land",
+   "source": {
+    "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+    "title": "Economic Review of Tripura 2022-23",
+    "publisher": "Government of Tripura",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "lines 6324-6325",
+   "facts": [
+    "brc-pf-017"
+   ]
+  },
+  {
+   "date": "1983",
+   "event": "TRPC set up to rehabilitate tribal families on rubber plantations",
+   "facts": [
+    "brc-pf-040"
+   ]
+  },
+  {
+   "date": "2014-15",
+   "areaHa": 70295,
+   "note": "against a target of 1,00,000 ha",
+   "source": {
+    "url": "https://www.allresearchjournal.com/archives/2022/vol8issue3/PartD/8-3-73-487.pdf",
+    "doi": "10.22271/allresearch.2022.v8.i3d.9573",
+    "page": "pp. 258-259, lines 200-210 (citing Chakraborty 2018)"
+   },
+   "facts": [
+    "brc-pf-055"
+   ]
+  },
+  {
+   "date": "2020-21",
+   "areaHa": 86891.71,
+   "productionMt": 90711.54,
+   "source": {
+    "url": "https://databank.nedfi.com/sites/default/files/2025-09/State%20Focus%20Paper%20Tripura%2C%202024-25.pdf",
+    "title": "State Focus Paper: Tripura 2024-25 (NABARD, NEDFI databank copy)",
+    "gradeOnSite": "C",
+    "readOn": "2026-12-05"
+   },
+   "page": "lines 241-242",
+   "facts": [
+    "brc-pf-056"
+   ]
+  },
+  {
+   "date": "2022-23",
+   "areaHa": 89264,
+   "productionMt": 93371,
+   "source": {
+    "url": "https://databank.nedfi.com/sites/default/files/2025-09/State%20Focus%20Paper%20Tripura%2C%202024-25.pdf",
+    "title": "State Focus Paper: Tripura 2024-25 (NABARD, NEDFI databank copy)",
+    "gradeOnSite": "C",
+    "readOn": "2026-12-05"
+   },
+   "page": "lines 4489-4490",
+   "facts": [
+    "brc-pf-056"
+   ],
+   "note": "sources differ: the Economic Review gives 97,171.93 ha as on 31 March 2023 (brc-pf-013)"
+  },
+  {
+   "date": "2023-03-31",
+   "areaHa": 97171.93,
+   "yieldingHa": 78084.13,
+   "productionMt": 102989.36,
+   "source": {
+    "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+    "title": "Economic Review of Tripura 2022-23",
+    "publisher": "Government of Tripura",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "section 1.3, lines 6374-6377",
+   "facts": [
+    "brc-pf-013"
+   ]
+  }
+ ],
+ "byDistrict2022_23": {
+  "source": {
+   "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+   "title": "Economic Review of Tripura 2022-23",
+   "publisher": "Government of Tripura",
+   "readOn": "2026-12-05",
+   "gradeOnSite": "B"
+  },
+  "page": "Table 9.19, lines 6380-6392 (Source: Forest Department, Tripura)",
+  "columns": [
+   "immatureHa",
+   "matureHa",
+   "totalHa",
+   "productionMt",
+   "productivityKgHa"
+  ],
+  "rows": {
+   "North Tripura": [
+    2096.92,
+    8708.4,
+    10805.32,
+    10336.87,
+    1187.0
+   ],
+   "Unakoti": [
+    1190.88,
+    3454.04,
+    4644.92,
+    4072.31,
+    1179.0
+   ],
+   "Dhalai": [
+    3894.57,
+    5112.48,
+    9007.05,
+    5950.92,
+    1164.0
+   ],
+   "Khowai": [
+    390.84,
+    5134.88,
+    5525.72,
+    6526.43,
+    1271.0
+   ],
+   "West Tripura": [
+    3388.2,
+    13684.86,
+    17073.06,
+    17585.05,
+    1285.0
+   ],
+   "Sepahijala": [
+    2325.84,
+    16569.18,
+    18895.02,
+    23229.99,
+    1402.0
+   ],
+   "Gomati": [
+    2072.6,
+    11480.81,
+    13553.41,
+    18908.9,
+    1647.0
+   ],
+   "South Tripura": [
+    3727.95,
+    13939.48,
+    17667.43,
+    16378.89,
+    1175.0
+   ],
+   "Total": [
+    19087.8,
+    78084.13,
+    97171.93,
+    102989.36,
+    1318.95
+   ]
+  },
+  "facts": [
+   "brc-pf-014"
+  ]
+ },
+ "ownership2023": {
+  "source": {
+   "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+   "title": "Economic Review of Tripura 2022-23",
+   "publisher": "Government of Tripura",
+   "readOn": "2026-12-05",
+   "gradeOnSite": "B"
+  },
+  "page": "Table 9.18, lines 6310-6319 (Source: Rubber board)",
+  "unit": "ha",
+  "rows": {
+   "TFDPC": {
+    "forestEstate": 7018,
+    "individual": 2120,
+    "total": 9138
+   },
+   "Estates": {
+    "forestEstate": 347,
+    "individual": 0,
+    "total": 347
+   },
+   "TRPC": {
+    "forestEstate": 0,
+    "individual": 10852,
+    "total": 10852
+   },
+   "ADC/TDD": {
+    "forestEstate": 0,
+    "individual": 6315,
+    "total": 6315
+   },
+   "Rubber Board": {
+    "forestEstate": 0,
+    "individual": 70519,
+    "total": 70519
+   },
+   "Total": {
+    "forestEstate": 7365,
+    "individual": 89807,
+    "total": 97172
+   }
+  }
+ }
+}

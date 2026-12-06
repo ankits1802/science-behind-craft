@@ -1,0 +1,26 @@
+{
+  "title": "Bambusa balcooa, mature culms from Lamsang, Imphal West, Manipur: morphology, and moisture, water absorption, specific gravity and shrinkage by height",
+  "source": {
+    "title": "Evaluation of Physical Properties of Some Selected Bambusa Species of Manipur",
+    "authors": ["D. Laishram", "C. L. Sharma", "Madhubala Sharma"],
+    "journal": "Agricultural Science Digest",
+    "year": 2022,
+    "doi": "10.18805/ag.d-5588",
+    "url": "https://doi.org/10.18805/ag.d-5588",
+    "licence": "CC BY",
+    "grade": "A",
+    "read": "2026-12-05"
+  },
+  "method": "Five mature culms per species, harvested 30 cm above ground; bottom, middle and top thirds; IS 6874 (2008) for moisture, specific gravity and shrinkage; ASTM D 1034-72 for water absorption.",
+  "facts": ["brc-bs-009", "brc-bs-010", "brc-bs-011", "brc-bs-012", "brc-bs-014"],
+  "figures": [7, 15, 23, 41],
+  "morphology": {"locator": "Table 2, B. balcooa row", "height_m": 8.38, "height_sd": 0.38, "internodes": 22.20, "internodes_sd": 0.84, "internode_length_cm": 37.76, "internode_length_sd": 10.01, "girth_cm": 18.62, "girth_sd": 3.49, "wall_thickness_mm": 5.89, "wall_thickness_sd": 1.55},
+  "by_height": {"locator": "Table 3, B. balcooa rows",
+    "columns": ["position", "moisture_content_percent", "water_absorption_percent", "specific_gravity", "shrinkage_longitudinal_percent", "shrinkage_radial_percent", "shrinkage_tangential_percent", "shrinkage_volumetric_percent"],
+    "rows": [
+      ["bottom", 86.51, 84.60, 0.59, 1.72, 4.88, 3.35, 10.20],
+      ["middle", 67.85, 70.90, 0.60, 1.06, 5.57, 3.14, 9.98],
+      ["top", 41.99, 42.76, 0.67, 2.31, 5.95, 3.59, 11.40],
+      ["average", 65.45, 66.09, 0.62, 1.70, 5.47, 3.36, 10.53]]},
+  "tr_ratio": {"value": 0.61, "locator": "Results and discussion, lines 267-268", "note": "lowest of the eight species"}
+}

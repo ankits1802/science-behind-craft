@@ -1,0 +1,951 @@
+{
+ "dataset": "D1",
+ "title": "West Tripura district: monthly rainfall and temperature normals, yearly series, terrain",
+ "figures": [
+  25
+ ],
+ "gap": "G26",
+ "place": {
+  "districtLgd": 272,
+  "name": "West Tripura",
+  "state": "Tripura",
+  "lgdFrom": "KalaVigyan lookup (kind entity, 'West Tripura district') subjects: PLACE lgd:272, record Q1947570"
+ },
+ "source": {
+  "url": "https://d89rsltpszebp.cloudfront.net/api/map/districts/272",
+  "page": "KalaVigyan district panel, land.facets CLIMATE and TERRAIN",
+  "readOn": "2026-12-05",
+  "sha256OfResponse": "54aa219d9c8e4dd81b22ff6eb1f1ad5fa26c95c8c651de6f7fa4bc77bdd73955"
+ },
+ "datasets": {
+  "CHELSA_2_1_1981_2010": {
+   "code": "CHELSA_2_1_1981_2010",
+   "title": "CHELSA V2.1 climatologies 1981-2010",
+   "publisher": "Swiss Federal Institute for Forest, Snow and Landscape Research WSL, via EnviDat",
+   "edition": "V2.1",
+   "period": "1981-2010",
+   "nativeResolution": "30 arc-seconds (about 1 km)",
+   "licence": "CC0 1.0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "attribution": "CHELSA V2.1, Karger et al.",
+   "citation": "Karger, D. N., Conrad, O., Bohner, J., et al. (2021). Climatologies at high resolution for the earth's land surface areas. EnviDat. https://doi.org/10.16904/envidat.228",
+   "url": "https://os.zhdk.cloud.switch.ch/chelsav2/GLOBAL/climatologies/1981-2010/",
+   "version": "2.1",
+   "crs": "EPSG:4326",
+   "redistributable": true,
+   "doi": "10.16904/envidat.228",
+   "landingUrl": "https://www.envidat.ch/dataset/chelsa-climatologies",
+   "readOn": "2026-11-18"
+  },
+  "CHIRPS_3_0": {
+   "code": "CHIRPS_3_0",
+   "title": "Climate Hazards Center InfraRed Precipitation with Stations v3.0",
+   "publisher": "Climate Hazards Center, UC Santa Barbara",
+   "edition": "3.0",
+   "period": "1981-2025",
+   "nativeResolution": "0.05 degree",
+   "licence": "CC BY 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "attribution": "Climate Hazards Center, UC Santa Barbara (CHIRPS3)",
+   "citation": "Climate Hazards Center InfraRed Precipitation with Stations version 3 (CHIRPS3) Data Repository (2025). https://doi.org/10.15780/G2JQ0P",
+   "url": "https://data.chc.ucsb.edu/products/CHIRPS/v3.0/",
+   "version": "3.0",
+   "crs": "EPSG:4326",
+   "redistributable": true,
+   "doi": "10.15780/G2JQ0P",
+   "landingUrl": "https://www.chc.ucsb.edu/data/chirps3",
+   "readOn": "2026-11-18"
+  },
+  "COPERNICUS_DEM_GLO90": {
+   "code": "COPERNICUS_DEM_GLO90",
+   "title": "Copernicus DEM GLO-90",
+   "publisher": "European Space Agency, Copernicus Programme",
+   "edition": "2021_1 (AWS Open Data COG)",
+   "period": "2011-2015 acquisitions",
+   "nativeResolution": "3 arc-seconds (about 90 m)",
+   "licence": "Copernicus DEM licence (GLO-90 free worldwide)",
+   "licenceUrl": "https://registry.opendata.aws/copernicus-dem/",
+   "attribution": "Produced using Copernicus WorldDEM-90 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved",
+   "citation": "European Space Agency (2024). Copernicus Global Digital Elevation Model. https://doi.org/10.5270/ESA-c5d3d65",
+   "url": "https://copernicus-dem-90m.s3.amazonaws.com/",
+   "version": "2021_1",
+   "crs": "EPSG:4326 (EGM2008 heights)",
+   "redistributable": true,
+   "doi": "10.5270/ESA-c5d3d65",
+   "landingUrl": "https://registry.opendata.aws/copernicus-dem/",
+   "readOn": "2026-11-16"
+  },
+  "GHCN_CAMS_T2M": {
+   "code": "GHCN_CAMS_T2M",
+   "title": "GHCN CAMS gridded monthly land surface air temperature",
+   "publisher": "NOAA Climate Prediction Center, distributed by NOAA Physical Sciences Laboratory",
+   "edition": "air.mon.mean.nc, file version 3.01",
+   "period": "1981-2025",
+   "nativeResolution": "0.5 degree",
+   "licence": "Public domain (U.S. Government work on a federal server)",
+   "licenceUrl": "https://psl.noaa.gov/data/help/",
+   "attribution": "GHCN_CAMS Gridded 2m Temperature (Land) data provided by the NOAA PSL, Boulder, Colorado, USA",
+   "citation": "Fan, Y., van den Dool, H. (2008). A global monthly land surface air temperature analysis for 1948-present. Journal of Geophysical Research 113, D01103. https://doi.org/10.1029/2007JD008470",
+   "url": "https://downloads.psl.noaa.gov/Datasets/ghcncams/air.mon.mean.nc",
+   "version": "3.01",
+   "crs": "EPSG:4326",
+   "redistributable": true,
+   "doi": "10.1029/2007JD008470",
+   "landingUrl": "https://psl.noaa.gov/data/gridded/data.ghcncams.html",
+   "readOn": "2026-11-18"
+  }
+ },
+ "monthlyPrecipitationNormal": [
+  {
+   "month": "01",
+   "value": 11.710225,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "02",
+   "value": 29.392409,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "03",
+   "value": 72.008497,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "04",
+   "value": 182.586006,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "05",
+   "value": 414.248044,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "06",
+   "value": 434.241715,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "07",
+   "value": 380.078037,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "08",
+   "value": 333.342609,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "09",
+   "value": 255.090136,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "10",
+   "value": 174.249931,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "11",
+   "value": 49.312971,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  },
+  {
+   "month": "12",
+   "value": 8.441931,
+   "unit": "mm/month",
+   "period": "1981-2025"
+  }
+ ],
+ "monthlyPrecipitationMeta": {
+  "datasetCode": "CHIRPS_3_0",
+  "variable": "monthly_precipitation",
+  "period": "1981-2025-01",
+  "stat": "NORMAL",
+  "value": 11.710225,
+  "unit": "mm/month",
+  "resolution": "0.05 degree",
+  "method": "exactextract coverage weight area_spherical_km2 on the native 0.05 degree grid; negative values treated as no data; normals are the mean of yearly district means",
+  "aggregation": "DISTRICT"
+ },
+ "monthlyMeanTemperatureNormal": [
+  {
+   "month": "01",
+   "value": 17.876532,
+   "unit": "degC",
+   "p10": 17.549999,
+   "p90": 18.049999
+  },
+  {
+   "month": "02",
+   "value": 21.022008,
+   "unit": "degC",
+   "p10": 20.65,
+   "p90": 21.25
+  },
+  {
+   "month": "03",
+   "value": 25.126695,
+   "unit": "degC",
+   "p10": 24.65,
+   "p90": 25.35
+  },
+  {
+   "month": "04",
+   "value": 27.075985,
+   "unit": "degC",
+   "p10": 26.65,
+   "p90": 27.35
+  },
+  {
+   "month": "05",
+   "value": 27.72681,
+   "unit": "degC",
+   "p10": 27.35,
+   "p90": 27.950001
+  },
+  {
+   "month": "06",
+   "value": 27.937475,
+   "unit": "degC",
+   "p10": 27.65,
+   "p90": 28.15
+  },
+  {
+   "month": "07",
+   "value": 27.75369,
+   "unit": "degC",
+   "p10": 27.450001,
+   "p90": 28.049999
+  },
+  {
+   "month": "08",
+   "value": 28.004136,
+   "unit": "degC",
+   "p10": 27.65,
+   "p90": 28.25
+  },
+  {
+   "month": "09",
+   "value": 27.596533,
+   "unit": "degC",
+   "p10": 27.25,
+   "p90": 27.85
+  },
+  {
+   "month": "10",
+   "value": 26.451395,
+   "unit": "degC",
+   "p10": 26.049999,
+   "p90": 26.65
+  },
+  {
+   "month": "11",
+   "value": 22.978752,
+   "unit": "degC",
+   "p10": 22.549999,
+   "p90": 23.25
+  },
+  {
+   "month": "12",
+   "value": 19.046464,
+   "unit": "degC",
+   "p10": 18.75,
+   "p90": 19.25
+  }
+ ],
+ "monthlyTemperatureMeta": {
+  "datasetCode": "CHELSA_2_1_1981_2010",
+  "variable": "mean_temperature",
+  "period": "1981-2010-01",
+  "stat": "NORMAL",
+  "value": 17.876532,
+  "unit": "degC",
+  "resolution": "30 arc-seconds (about 1 km)",
+  "method": "Averaged over each district on the 1 km grid, each cell weighted by the share of it inside the district; the 10th and 90th percentiles are across the district's cells",
+  "aggregation": "DISTRICT"
+ },
+ "annualPrecipitationByYear": [
+  {
+   "year": "1981",
+   "value": 2288.402114,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1982",
+   "value": 2249.744739,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1983",
+   "value": 2877.669845,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1984",
+   "value": 3378.38174,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1985",
+   "value": 2192.413041,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1986",
+   "value": 2356.986672,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1987",
+   "value": 2031.698064,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1988",
+   "value": 2671.377043,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1989",
+   "value": 1940.642589,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1990",
+   "value": 2542.629656,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1991",
+   "value": 2846.82534,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1992",
+   "value": 1545.67658,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1993",
+   "value": 2968.920211,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1994",
+   "value": 1670.659304,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1995",
+   "value": 2261.481216,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1996",
+   "value": 1983.620177,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1997",
+   "value": 2280.382177,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1998",
+   "value": 2167.383055,
+   "unit": "mm/year"
+  },
+  {
+   "year": "1999",
+   "value": 2425.288841,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2000",
+   "value": 2491.426382,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2001",
+   "value": 2416.862906,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2002",
+   "value": 2385.693126,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2003",
+   "value": 2102.89658,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2004",
+   "value": 2742.36927,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2005",
+   "value": 2148.215042,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2006",
+   "value": 2198.041931,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2007",
+   "value": 2755.638704,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2008",
+   "value": 1880.361358,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2009",
+   "value": 2100.837087,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2010",
+   "value": 2235.608473,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2011",
+   "value": 1930.821575,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2012",
+   "value": 2109.921743,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2013",
+   "value": 2173.32913,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2014",
+   "value": 1882.243056,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2015",
+   "value": 2401.476857,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2016",
+   "value": 2401.700482,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2017",
+   "value": 3396.143745,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2018",
+   "value": 2363.070981,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2019",
+   "value": 2552.739844,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2020",
+   "value": 2466.874145,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2021",
+   "value": 2204.590086,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2022",
+   "value": 2108.162796,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2023",
+   "value": 2135.622732,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2024",
+   "value": 2898.042332,
+   "unit": "mm/year"
+  },
+  {
+   "year": "2025",
+   "value": 2355.544018,
+   "unit": "mm/year"
+  }
+ ],
+ "annualMeanTemperatureByYear": [
+  {
+   "year": "1981",
+   "value": 24.664692,
+   "unit": "degC"
+  },
+  {
+   "year": "1982",
+   "value": 24.597109,
+   "unit": "degC"
+  },
+  {
+   "year": "1983",
+   "value": 24.75425,
+   "unit": "degC"
+  },
+  {
+   "year": "1984",
+   "value": 24.663733,
+   "unit": "degC"
+  },
+  {
+   "year": "1985",
+   "value": 24.853755,
+   "unit": "degC"
+  },
+  {
+   "year": "1986",
+   "value": 24.691652,
+   "unit": "degC"
+  },
+  {
+   "year": "1987",
+   "value": 25.204426,
+   "unit": "degC"
+  },
+  {
+   "year": "1988",
+   "value": 25.380336,
+   "unit": "degC"
+  },
+  {
+   "year": "1989",
+   "value": 24.95728,
+   "unit": "degC"
+  },
+  {
+   "year": "1990",
+   "value": 24.736422,
+   "unit": "degC"
+  },
+  {
+   "year": "1991",
+   "value": 24.815632,
+   "unit": "degC"
+  },
+  {
+   "year": "1992",
+   "value": 24.85346,
+   "unit": "degC"
+  },
+  {
+   "year": "1993",
+   "value": 24.687478,
+   "unit": "degC"
+  },
+  {
+   "year": "1994",
+   "value": 24.961931,
+   "unit": "degC"
+  },
+  {
+   "year": "1995",
+   "value": 25.229756,
+   "unit": "degC"
+  },
+  {
+   "year": "1996",
+   "value": 25.207184,
+   "unit": "degC"
+  },
+  {
+   "year": "1997",
+   "value": 24.575787,
+   "unit": "degC"
+  },
+  {
+   "year": "1998",
+   "value": 25.35394,
+   "unit": "degC"
+  },
+  {
+   "year": "1999",
+   "value": 25.562406,
+   "unit": "degC"
+  },
+  {
+   "year": "2000",
+   "value": 25.044091,
+   "unit": "degC"
+  },
+  {
+   "year": "2001",
+   "value": 26.105698,
+   "unit": "degC"
+  },
+  {
+   "year": "2002",
+   "value": 25.897296,
+   "unit": "degC"
+  },
+  {
+   "year": "2003",
+   "value": 25.643914,
+   "unit": "degC"
+  },
+  {
+   "year": "2004",
+   "value": 25.691363,
+   "unit": "degC"
+  },
+  {
+   "year": "2005",
+   "value": 26.308604,
+   "unit": "degC"
+  },
+  {
+   "year": "2006",
+   "value": 26.415029,
+   "unit": "degC"
+  },
+  {
+   "year": "2007",
+   "value": 25.921622,
+   "unit": "degC"
+  },
+  {
+   "year": "2008",
+   "value": 25.951767,
+   "unit": "degC"
+  },
+  {
+   "year": "2009",
+   "value": 26.627199,
+   "unit": "degC"
+  },
+  {
+   "year": "2010",
+   "value": 26.590846,
+   "unit": "degC"
+  },
+  {
+   "year": "2011",
+   "value": 25.821834,
+   "unit": "degC"
+  },
+  {
+   "year": "2012",
+   "value": 25.725915,
+   "unit": "degC"
+  },
+  {
+   "year": "2013",
+   "value": 26.149465,
+   "unit": "degC"
+  },
+  {
+   "year": "2014",
+   "value": 25.818107,
+   "unit": "degC"
+  },
+  {
+   "year": "2015",
+   "value": 25.737865,
+   "unit": "degC"
+  },
+  {
+   "year": "2016",
+   "value": 25.86905,
+   "unit": "degC"
+  },
+  {
+   "year": "2017",
+   "value": 25.671351,
+   "unit": "degC"
+  },
+  {
+   "year": "2018",
+   "value": 25.059001,
+   "unit": "degC"
+  },
+  {
+   "year": "2019",
+   "value": 26.224406,
+   "unit": "degC"
+  },
+  {
+   "year": "2020",
+   "value": 26.764565,
+   "unit": "degC"
+  },
+  {
+   "year": "2021",
+   "value": 27.142912,
+   "unit": "degC"
+  },
+  {
+   "year": "2022",
+   "value": 27.104934,
+   "unit": "degC"
+  },
+  {
+   "year": "2023",
+   "value": 27.337902,
+   "unit": "degC"
+  },
+  {
+   "year": "2024",
+   "value": 26.884947,
+   "unit": "degC"
+  },
+  {
+   "year": "2025",
+   "value": 27.089185,
+   "unit": "degC"
+  }
+ ],
+ "summary": {
+  "annual_precipitation.NORMAL": {
+   "datasetCode": "CHIRPS_3_0",
+   "variable": "annual_precipitation",
+   "period": "1981-2025",
+   "stat": "NORMAL",
+   "value": 2344.853706,
+   "unit": "mm/year",
+   "resolution": "0.05 degree",
+   "method": "exactextract coverage weight area_spherical_km2 on the native 0.05 degree grid; negative values treated as no data; normals are the mean of yearly district means",
+   "aggregation": "DISTRICT"
+  },
+  "annual_precipitation.TREND_PER_DECADE": {
+   "datasetCode": "CHIRPS_3_0",
+   "variable": "annual_precipitation",
+   "period": "1981-2025",
+   "stat": "TREND_PER_DECADE",
+   "value": -11.927117,
+   "unit": "mm/year per decade",
+   "resolution": "0.05 degree",
+   "method": "Theil-Sen slope (median of the slopes between every pair of years) of the yearly district means, times ten for a decade; two-sided Mann-Kendall test, normal approximation with the tie-corrected variance and continuity correction; written only for a complete series of at least 30 years",
+   "aggregation": "DISTRICT"
+  },
+  "annual_precipitation.TREND_P_VALUE": {
+   "datasetCode": "CHIRPS_3_0",
+   "variable": "annual_precipitation",
+   "period": "1981-2025",
+   "stat": "TREND_P_VALUE",
+   "value": 0.821984,
+   "unit": "p-value",
+   "resolution": "0.05 degree",
+   "method": "Theil-Sen slope (median of the slopes between every pair of years) of the yearly district means, times ten for a decade; two-sided Mann-Kendall test, normal approximation with the tie-corrected variance and continuity correction; written only for a complete series of at least 30 years",
+   "aggregation": "DISTRICT"
+  },
+  "annual_precipitation_cv.NORMAL": {
+   "datasetCode": "CHIRPS_3_0",
+   "variable": "annual_precipitation_cv",
+   "period": "1981-2025",
+   "stat": "NORMAL",
+   "value": 0.162529,
+   "unit": "fraction",
+   "resolution": "0.05 degree",
+   "method": "exactextract coverage weight area_spherical_km2 on the native 0.05 degree grid; negative values treated as no data; normals are the mean of yearly district means",
+   "aggregation": "DISTRICT"
+  },
+  "monsoon_share_jjas.NORMAL": {
+   "datasetCode": "CHIRPS_3_0",
+   "variable": "monsoon_share_jjas",
+   "period": "1981-2025",
+   "stat": "NORMAL",
+   "value": 0.598265,
+   "unit": "fraction of annual",
+   "resolution": "0.05 degree",
+   "method": "exactextract coverage weight area_spherical_km2 on the native 0.05 degree grid; negative values treated as no data; normals are the mean of yearly district means",
+   "aggregation": "DISTRICT"
+  },
+  "annual_mean_temperature.NORMAL": {
+   "datasetCode": "GHCN_CAMS_T2M",
+   "variable": "annual_mean_temperature",
+   "period": "1981-2025",
+   "stat": "NORMAL",
+   "value": 25.652224,
+   "unit": "degC",
+   "resolution": "0.5 degree",
+   "method": "annual mean of the twelve monthly means of each 0.5 degree cell, a cell missing any month left out of that year; Kelvin less 273.15; exactextract coverage weight area_spherical_km2 on the native grid; normals are the mean of yearly district means",
+   "aggregation": "DISTRICT"
+  },
+  "annual_mean_temperature.TREND_PER_DECADE": {
+   "datasetCode": "GHCN_CAMS_T2M",
+   "variable": "annual_mean_temperature",
+   "period": "1981-2025",
+   "stat": "TREND_PER_DECADE",
+   "value": 0.515565,
+   "unit": "degC per decade",
+   "resolution": "0.5 degree",
+   "method": "Theil-Sen slope (median of the slopes between every pair of years) of the yearly district means, times ten for a decade; two-sided Mann-Kendall test, normal approximation with the tie-corrected variance and continuity correction; written only for a complete series of at least 30 years",
+   "aggregation": "DISTRICT"
+  },
+  "annual_mean_temperature.TREND_P_VALUE": {
+   "datasetCode": "GHCN_CAMS_T2M",
+   "variable": "annual_mean_temperature",
+   "period": "1981-2025",
+   "stat": "TREND_P_VALUE",
+   "value": 0.0,
+   "unit": "p-value",
+   "resolution": "0.5 degree",
+   "method": "Theil-Sen slope (median of the slopes between every pair of years) of the yearly district means, times ten for a decade; two-sided Mann-Kendall test, normal approximation with the tie-corrected variance and continuity correction; written only for a complete series of at least 30 years",
+   "aggregation": "DISTRICT"
+  },
+  "max_temperature_warmest_month.NORMAL": {
+   "datasetCode": "CHELSA_2_1_1981_2010",
+   "variable": "max_temperature_warmest_month",
+   "period": "1981-2010",
+   "stat": "NORMAL",
+   "value": 31.618003,
+   "unit": "degC",
+   "resolution": "30 arc-seconds (about 1 km)",
+   "method": "Averaged over each district on the 1 km grid, each cell weighted by the share of it inside the district; the 10th and 90th percentiles are across the district's cells",
+   "aggregation": "DISTRICT"
+  },
+  "min_temperature_coldest_month.NORMAL": {
+   "datasetCode": "CHELSA_2_1_1981_2010",
+   "variable": "min_temperature_coldest_month",
+   "period": "1981-2010",
+   "stat": "NORMAL",
+   "value": 11.968317,
+   "unit": "degC",
+   "resolution": "30 arc-seconds (about 1 km)",
+   "method": "Averaged over each district on the 1 km grid, each cell weighted by the share of it inside the district; the 10th and 90th percentiles are across the district's cells",
+   "aggregation": "DISTRICT"
+  },
+  "precipitation_seasonality.NORMAL": {
+   "datasetCode": "CHELSA_2_1_1981_2010",
+   "variable": "precipitation_seasonality",
+   "period": "1981-2010",
+   "stat": "NORMAL",
+   "value": 77.948662,
+   "unit": "coefficient of variation %",
+   "resolution": "30 arc-seconds (about 1 km)",
+   "method": "Averaged over each district on the 1 km grid, each cell weighted by the share of it inside the district; the 10th and 90th percentiles are across the district's cells",
+   "aggregation": "DISTRICT"
+  }
+ },
+ "terrain": [
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "elevation",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_MEAN",
+   "value": 50.978468,
+   "unit": "m",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "elevation",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_P10",
+   "value": 16.951994,
+   "unit": "m",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "elevation",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_P90",
+   "value": 106.689743,
+   "unit": "m",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "elevation",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_MIN",
+   "value": 5.199398,
+   "unit": "m",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "elevation",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_MAX",
+   "value": 252.065659,
+   "unit": "m",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "slope",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_MEAN",
+   "value": 2.911046,
+   "unit": "degree",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "slope",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_P10",
+   "value": 0.586375,
+   "unit": "degree",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  },
+  {
+   "datasetCode": "COPERNICUS_DEM_GLO90",
+   "variable": "slope",
+   "period": "2011-2015 acquisitions",
+   "stat": "DISTRICT_P90",
+   "value": 5.803567,
+   "unit": "degree",
+   "resolution": "3 arc-seconds (about 90 m)",
+   "method": "exactextract coverage weight area_spherical_km2 at 3 arc-seconds (about 90 m); slope from central differences with latitude-dependent metres per degree; missing ocean tiles are no data",
+   "aggregation": "DISTRICT"
+  }
+ ],
+ "notes": [
+  "Values are the site's own district statistics, unrounded as served; round only in the figure, to the dataset's precision (whole degC on maps).",
+  "The district panel's land.blocks[0] region story for lgd 272 is the Mashi river of Rajasthan (Ajmer, Jaipur, Tonk): a site defect, not Tripura's; do not draw it."
+ ]
+}

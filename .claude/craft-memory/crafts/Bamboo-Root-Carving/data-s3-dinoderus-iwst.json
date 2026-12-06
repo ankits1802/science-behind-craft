@@ -1,0 +1,224 @@
+{
+ "id": "data-s3-dinoderus-iwst",
+ "lane": "s3",
+ "source": {
+  "title": "Susceptibility of bamboo species in India to the attack of powder post beetle, Dinoderus minutus, and prophylactic and curative measures for their management",
+  "authors": [
+   "O. K. Remadevi",
+   "T. G. Revathi",
+   "S. H. Jain",
+   "S. C. Joshi"
+  ],
+  "publisher": "Institute of Wood Science & Technology, Bangalore (World Bamboo Congress presentation)",
+  "url": "https://www.worldbamboo.net/_files/ugd/9191d7_22649eb672234ab099a83f83322e2257.pdf",
+  "grade_at_url": "C"
+ },
+ "note": "Values as printed. The assays released 10 adult D. minutus per box, or inoculated early larvae, on 5 cm stakes from the bottom, middle and top of the culm, and weighed the powder formed monthly up to 6 months; the slides do not print the unit of the durability values.",
+ "natural_durability_adult_release": {
+  "locator": "lines 262-283",
+  "columns": [
+   "bottom",
+   "middle",
+   "top",
+   "mean"
+  ],
+  "rows": [
+   {
+    "species": "Bambusa balcooa",
+    "values": [
+     6.075,
+     5.55,
+     7.95,
+     6.525
+    ],
+    "group": "a"
+   },
+   {
+    "species": "Bambusa pallida",
+    "values": [
+     6.2,
+     5.325,
+     8.25,
+     6.5917
+    ],
+    "group": "a"
+   },
+   {
+    "species": "Dendrocalamus stocksii",
+    "values": [
+     7.45,
+     6.975,
+     9.125,
+     7.85
+    ],
+    "group": "b"
+   },
+   {
+    "species": "Dendrocalamus strictus",
+    "values": [
+     7.575,
+     7.05,
+     8.925,
+     7.85
+    ],
+    "group": "b"
+   }
+  ],
+  "grand_mean_by_position": {
+   "bottom": 6.825,
+   "middle": 6.225,
+   "top": 8.5625
+  },
+  "facts": [
+   "brc-s3-028"
+  ]
+ },
+ "natural_durability_second_table": {
+  "locator": "lines 284-302 (printed before the heading 'Natural durability test against borers ( larval release)')",
+  "rows": [
+   {
+    "species": "Bambusa balcooa",
+    "values": [
+     6.65,
+     6.1,
+     9.125,
+     7.2917
+    ],
+    "group": "b"
+   },
+   {
+    "species": "Bambusa pallida",
+    "values": [
+     6.475,
+     5.875,
+     8.1,
+     6.8167
+    ],
+    "group": "a"
+   },
+   {
+    "species": "Dendrocalamus stocksii",
+    "values": [
+     8.275,
+     7.15,
+     9.475,
+     8.3
+    ],
+    "group": "d"
+   },
+   {
+    "species": "Dendrocalamus strictus",
+    "values": [
+     7.5,
+     6.8,
+     8.95,
+     7.75
+    ],
+    "group": "c"
+   }
+  ],
+  "grand_mean_by_position": {
+   "bottom": 7.225,
+   "middle": 6.4812,
+   "top": 8.9125
+  }
+ },
+ "progeny_within_6_months": {
+  "locator": "lines 308-310",
+  "rows": [
+   {
+    "species": "Bambusa balcooa",
+    "mean": 32.5
+   },
+   {
+    "species": "Bambusa pallida",
+    "mean": 43.0
+   },
+   {
+    "species": "Dendrocalamus stocksii",
+    "mean": 44.5
+   },
+   {
+    "species": "Dendrocalamus strictus",
+    "mean": 45.5
+   }
+  ],
+  "facts": [
+   "brc-s3-029"
+  ]
+ },
+ "life_cycle": {
+  "locator": "lines 169-178",
+  "adult_length_mm": "2.5-3.5",
+  "egg": "3-7 days",
+  "larva": "4 weeks",
+  "pupa": "8 days",
+  "beetle": "few weeks",
+  "facts": [
+   "brc-s3-030"
+  ]
+ },
+ "plant_extract_powder_by_position": {
+  "locator": "lines 575-586",
+  "rows": [
+   {
+    "treatment": "1% bark",
+    "bottom": 2.25625,
+    "middle": 2.0797,
+    "top": 1.9047
+   },
+   {
+    "treatment": "2% bark",
+    "bottom": 1.49375,
+    "middle": 1.57345,
+    "top": 1.5
+   },
+   {
+    "treatment": "1% leaf",
+    "bottom": 2.46405,
+    "middle": 2.46405,
+    "top": 2.8641
+   },
+   {
+    "treatment": "2% leaf",
+    "bottom": 1.97345,
+    "middle": 1.85155,
+    "top": 1.76875
+   },
+   {
+    "treatment": "4% bark / leaf",
+    "bottom": 0,
+    "middle": 0,
+    "top": 0
+   },
+   {
+    "treatment": "6% C. collinus complex",
+    "bottom": 0,
+    "middle": 0,
+    "top": 0
+   },
+   {
+    "treatment": "6% Prosopis juliflora complex",
+    "bottom": 0,
+    "middle": 0,
+    "top": 0
+   }
+  ],
+  "facts": [
+   "brc-s3-031"
+  ]
+ },
+ "phosphine": {
+  "locator": "lines 633-639",
+  "dosages_mg_per_L": [
+   0.5,
+   1.0,
+   1.5
+  ],
+  "exposure_h": 96,
+  "kill": "100% of all life stages",
+  "facts": [
+   "brc-s3-056"
+  ]
+ }
+}

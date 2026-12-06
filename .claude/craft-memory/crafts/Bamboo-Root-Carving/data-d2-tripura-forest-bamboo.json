@@ -1,0 +1,207 @@
+{
+ "dataset": "D2",
+ "title": "Tripura: forest cover by canopy class and bamboo-bearing area, by assessment",
+ "figures": [
+  48,
+  50
+ ],
+ "gap": "G21",
+ "unit": "sq km",
+ "noReading": "Values not found are null and must be drawn as no reading, never zero.",
+ "assessments": [
+  {
+   "assessment": "ISFR 2019 (satellite data Oct-Dec 2017)",
+   "source": {
+    "url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf",
+    "title": "India State of Forest Report 2019, Volume II, section 11.27: Tripura",
+    "publisher": "Forest Survey of India",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "section 11.27.2, lines 49-52; Table 11.27.2",
+   "forestCover": {
+    "veryDense": 653.51,
+    "moderatelyDense": 5236.19,
+    "open": 1835.89,
+    "total": 7725.59,
+    "percentOfGA": 73.68,
+    "scrub": 28.79
+   },
+   "bambooBearingAreaInsideRFA": 3783,
+   "bambooPage": "section 11.27.9, Table 11.27.18, line 344",
+   "bambooCulmsMillions": 1110,
+   "bambooGreenWeightThousandTonnes": 6295,
+   "secondaryMoistBambooBrakesPercentOfForestCover": 7.55,
+   "forestTypePage": "Table 11.27.9, line 237",
+   "facts": [
+    "brc-pf-001",
+    "brc-pf-002",
+    "brc-pf-003",
+    "brc-pf-031"
+   ]
+  },
+  {
+   "assessment": "ISFR 2021",
+   "source": {
+    "url": "https://tripura.gov.in/sites/default/files/Economic_Review.pdf",
+    "title": "Economic Review of Tripura 2022-23",
+    "publisher": "Government of Tripura",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "chapter 9, Key Highlights lines 5659-5663; Table 9.1 lines 5850-5855 (Source ISFR-2021)",
+   "forestCover": {
+    "veryDense": 646.76,
+    "moderatelyDense": 5211.76,
+    "open": 1863.0,
+    "total": 7721.52,
+    "percentOfGA": 73.64,
+    "scrub": 33.22
+   },
+   "bambooBearingAreaInsideRFA": null,
+   "note": "ISFR 2021 Tripura chapter not machine-readable (the NEDFI copy has no text layer; FSI's chapter-2 PDF is over the reader's 16 MB cap); the 2021 bamboo-bearing area was not found",
+   "facts": [
+    "brc-pf-004"
+   ]
+  },
+  {
+   "assessment": "ISFR 2023",
+   "source": {
+    "url": "https://fsi.nic.in/uploads/isfr2023/isfr_book_eng-vol-2_2023.pdf",
+    "note": "held on the site but its text has 3 lines; Vol I is over the 16 MB cap"
+   },
+   "forestCover": null,
+   "bambooBearingAreaInsideRFA": null,
+   "facts": []
+  },
+  {
+   "assessment": "FSI 1991 strata, as tabulated in Tripura's State Action Plan on Climate Change",
+   "source": {
+    "url": "https://moef.gov.in/uploads/2017/09/TRIPURA.pdf",
+    "title": "State Action Plan on Climate Change: Tripura",
+    "publisher": "Government of Tripura (hosted by MoEFCC)",
+    "readOn": "2026-12-05",
+    "gradeOnSite": "B"
+   },
+   "page": "p. 108, lines 7229-7273",
+   "strataKm2": {
+    "hardwoodMisc": 1829,
+    "hardwoodMixedWithBamboo": 484,
+    "bambooForests": 938,
+    "plantations": 2221,
+    "shiftingCultivation": 840,
+    "total": 6292
+   },
+   "strataPercentOfGA": {
+    "hardwoodMisc": 17.43,
+    "hardwoodMixedWithBamboo": 4.61,
+    "bambooForests": 8.94,
+    "plantations": 21.17,
+    "shiftingCultivation": 7.81,
+    "total": 59.98
+   },
+   "facts": [
+    "brc-pf-029"
+   ]
+  }
+ ],
+ "forestTypesForestDept": {
+  "source": {
+   "url": "https://forest.tripura.gov.in/forest-tripura",
+   "title": "Forest Resources of Tripura",
+   "publisher": "Forest Department, Government of Tripura",
+   "readOn": "2026-12-05",
+   "gradeOnSite": "B"
+  },
+  "page": "Types of forest table, paragraphs 48-57",
+  "unit": "km2",
+  "rows": {
+   "East Himalayan Lower Bhabar Sal": 87.77,
+   "Cachar Tropical Evergreen Forests": 150.94,
+   "Moist Mixed Deciduous Forests": 550.28,
+   "Low Alluvial Savannah Woodland": 1316.82,
+   "Moist Mixed Deciduous Forests, Dry Bamboo Brakes": 1230.04,
+   "Secondary Moist Bamboo Brakes": 397.09,
+   "Total": 3732.94
+  },
+  "facts": [
+   "brc-pf-030"
+  ]
+ },
+ "districtForestCover2019": {
+  "source": {
+   "url": "https://fsi.nic.in/isfr19/vol2/isfr-2019-vol-ii-tripura.pdf",
+   "title": "India State of Forest Report 2019, Volume II, section 11.27: Tripura",
+   "publisher": "Forest Survey of India",
+   "readOn": "2026-12-05",
+   "gradeOnSite": "B"
+  },
+  "page": "Table 11.27.4, lines 110-117",
+  "unit": "sq km",
+  "columns": [
+   "GA",
+   "VDF",
+   "MDF",
+   "OF",
+   "total",
+   "percentGA",
+   "changeWrt2017",
+   "scrub"
+  ],
+  "rows": {
+   "Dhalai": [
+    2400,
+    115.94,
+    1465.81,
+    401.95,
+    1983.7,
+    82.65,
+    3.7,
+    1.9
+   ],
+   "North Tripura": [
+    2036,
+    49.98,
+    1053.25,
+    376.96,
+    1480.19,
+    72.7,
+    2.19,
+    17.66
+   ],
+   "South Tripura": [
+    3057,
+    239.41,
+    1578.03,
+    454.76,
+    2272.2,
+    74.32,
+    -4.8,
+    0.1
+   ],
+   "West Tripura": [
+    2993,
+    248.18,
+    1139.1,
+    602.22,
+    1989.5,
+    66.47,
+    -1.5,
+    9.13
+   ],
+   "Grand Total": [
+    10486,
+    653.51,
+    5236.19,
+    1835.89,
+    7725.59,
+    73.68,
+    -0.41,
+    28.79
+   ]
+  },
+  "facts": [
+   "brc-pf-033"
+  ]
+ }
+}

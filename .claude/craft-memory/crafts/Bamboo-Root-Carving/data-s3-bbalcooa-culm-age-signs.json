@@ -1,0 +1,59 @@
+{
+ "id": "data-s3-bbalcooa-culm-age-signs",
+ "lane": "s3",
+ "source": {
+  "title": "Bambusa balcooa Roxb: A farmer's species of choice in Assam",
+  "author": "Ritashree Khanikar, Rain Forest Research Institute, Jorhat",
+  "journal": "International Journal of Advanced Scientific Research and Management 5(9): 122-125 (2020), after Banik 2000",
+  "doi": "10.36282/ijasrm/5.9.2020.1755",
+  "url": "https://ijasrm.com/wp-content/uploads/2020/09/IJASRM_V5S9_1755_122_125.pdf",
+  "grade_at_url": "C"
+ },
+ "locator": "p. 124, Culm age determination and harvesting, lines 243-273",
+ "years": [
+  {
+   "age": 1,
+   "signs": [
+    "culm sheath present at 2-3 basal nodes",
+    "branching buds break; thick stout branches",
+    "brown to whitish pubescent ring on the basal 6-9 nodes",
+    "prominent, ridged nodes"
+   ]
+  },
+  {
+   "age": 2,
+   "signs": [
+    "culm sheaths usually absent, or on 1-2 basal nodes",
+    "buds at 4-5 basal nodes develop thick stout branches",
+    "axillary branches up to 5-6 basal nodes turn into curved thorn-like structures",
+    "basal 3-4 nodes have a brown to whitish ring with adventitious roots"
+   ]
+  },
+  {
+   "age": 3,
+   "signs": [
+    "culm sheaths absent",
+    "buds on the basal 3-5 culm nodes die",
+    "a ring of dead adventitious roots may be seen at the basal nodes (the PDF prints '23 nodes', a lost hyphen)"
+   ]
+  },
+  {
+   "age": 4,
+   "signs": [
+    "culm sheaths absent; fewer leaves",
+    "axillary and secondary branches turn into curved thorn-like structures",
+    "basal nodes stout and thick"
+   ]
+  }
+ ],
+ "harvest": {
+  "culm_age_years": "3-4",
+  "culm_season": "non rainy season",
+  "shoots": "within 3 weeks of emergence, about 25-35 cm long"
+ },
+ "facts": [
+  "brc-s3-042",
+  "brc-s3-043",
+  "brc-s3-044"
+ ]
+}

@@ -1,0 +1,27 @@
+12-history.png               y  2055- 2576   521px  blank left   other-ink 0.45
+06-age.png                   y  1918- 2371   453px  blank left   other-ink 0.47
+04-barak-2.png               y   300-  749   449px  blank right  other-ink 0.51
+05-inside.png                y  2815- 3245   430px  blank left   other-ink 0.47
+04-barak.png                 y  5139- 5535   396px  blank left   other-ink 0.49
+05-inside.png                y  1491- 1880   389px  blank right  other-ink 0.34
+06-age.png                   y  3610- 3995   385px  blank left   other-ink 0.51
+18-sources-3.png             y  5663- 5999   336px  blank right  other-ink 0.2
+04-barak.png                 y  4012- 4340   328px  blank right  other-ink 0.45
+10-keeping.png               y   510-  829   319px  blank right  other-ink 0.52
+13-market.png                y  2763- 3071   308px  blank left   other-ink 0.45
+05-inside.png                y  5459- 5765   306px  blank left   other-ink 0.44
+07-harvest.png               y   396-  701   305px  blank right  other-ink 0.53
+11-land.png                  y  1931- 2234   303px  blank left   other-ink 0.63
+04-barak.png                 y  2588- 2876   288px  blank left   other-ink 0.4
+13-market.png                y   390-  657   267px  blank left   other-ink 0.48
+18-sources-3.png             y  3356- 3622   266px  blank left   other-ink 0.38
+04-barak.png                 y   421-  686   265px  blank right  other-ink 0.48
+05-inside.png                y  4000- 4265   265px  blank left   other-ink 0.45
+08-form.png                  y  1770- 2016   246px  blank right  other-ink 1.0
+17-reading-2.png             y   718-  961   243px  blank right  other-ink 0.32
+08-form.png                  y  2902- 3141   239px  blank right  other-ink 0.54
+10-keeping.png               y  5827- 6066   239px  blank right  other-ink 0.4
+09-making.png                y  5859- 6091   232px  blank right  other-ink 0.25
+12-history.png               y  3647- 3848   201px  blank right  other-ink 0.49
+02-answer.png                y  1549- 1749   200px  blank right  other-ink 0.41
+count 26 >=250: 19
