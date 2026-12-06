@@ -1,6 +1,6 @@
 # Bamboo Root Carving (Tripura): state
 
-**Phase:** review PASS (round 5, 2026-12-06), going live through Craft merge in one release with Udayagiri's follow-up (#306). PR #307. **Branch:** `craft/Bamboo-Root-Carving`, claimed 2026-12-05 by the lead's session on the owner's word ("Go ahead with the Tripura one"; "completely design, research, and furnish the page ... fix all the shortfalls and everything, go with your recommendations"; "ship it once it is done"). Worktree `C:/dev/IIT/kv-brc`.
+**Phase:** LIVE (2026-12-06), through #307 with Udayagiri's follow-up #306 in one release; the Vercel production build is READY and `/crafts/Bamboo-Root-Carving` serves the page. **Branch:** `craft/Bamboo-Root-Carving`, deleted after merge. Claimed 2026-12-05 on the owner's word ("Go ahead with the Tripura one"; "ship it once it is done").
 
 **Stitch:** `node .claude/craft-memory/crafts/Bamboo-Root-Carving/stitch.mjs --fetch --strict`. **Render:** `gh workflow run "Craft page" --ref craft/Bamboo-Root-Carving -f slug=Bamboo-Root-Carving`.
 
