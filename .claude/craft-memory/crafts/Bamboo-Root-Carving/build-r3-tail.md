@@ -110,3 +110,47 @@ Held facts first cited here: `fb33d363` (Tuoi Tre), `b5692405` (RJSS), `3827bbac
 ## Spend
 
 About 75 minutes, and roughly 600k tokens.
+
+## Second pass (the lead's, after all six lanes merged)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` at 4ce1420b.
+
+### Chapter 16's opener at 1440
+
+The opener left 278 px of the right side blank beside its short lede (`brc-ck3` render, `17-reading.png` y 258–536). The "How to read this page" box starts below it.
+- **The fix:** the opener's margin now holds a held picture that no figure placed: `tripura-bamboo-bridge-labancherra`, a bamboo footbridge at Labancherra, Dhalai district, Tripura (CC BY-SA 4.0, Piyushozarde, via Wikimedia Commons). It is the only picture placed in the margin (`pic-reading-bridge`).
+- **Size:** 240 px wide and 320 px tall, under the one source note. It fills the margin to about the depth of the lede and the box's top.
+- **Text:** only its caption; no sentence was added.
+- **Phones:** the margin is not `keep`, so below 1200 px the plate is not shown and not loaded.
+- `pictures.md` marks it placed, and the held list drops to 15.
+
+### My chapters at 360, light and dark, in the `brc-ck3` render
+
+That render was made before this lane merged, so it shows my chapters as round 3 left them.
+- **Labels:**
+  - the kin graph's labels measure about 13 px in both themes;
+  - the Bengali panel's small headings, the lowest text in my chapters, measure 9 px from matra to baseline;
+  - the glossary's source lines are 13 px.
+  - None is under 12 px.
+- **Collisions:** none in the kin graph, the Bengali panel, the glossary, the story or the quiz.
+- **Chips under 44 px:** the render still shows the old ones:
+  - the board's filters and the glossary's filters at 34 px;
+  - the language bar at 40 px.
+
+  This lane's first commit made all three 44 px at every width (`--target`), and the quiz's "Show the answer" too.
+- **Tables wider than their card:** the render still shows the old shrinkage and 1991 tables. In the first commit:
+  - the shrinkage table and the three tables by age are turned on their side;
+  - row headers wrap below 640 px;
+  - every board table has a scroll shadow.
+
+  The widest board table is now estimated at about 240 px, inside the card's 261 px.
+
+### Checks
+
+- The stitch passes, strict, with the six kin crafts: 678 cited sentences, 133 sources, 70 numbered figures.
+- `node --check` passes on `fig-lang.js`, `fig-quiz.js`, `fig-words.js` and `fig-differ.js`.
+- The kin graph's two SVGs were rasterised with sharp, in light and dark, and read: the narrow one at 296 px and the wide one at 1200 px. Neither changed, and both read cleanly.
+
+### Spend
+
+About 15 minutes and 60k tokens.
