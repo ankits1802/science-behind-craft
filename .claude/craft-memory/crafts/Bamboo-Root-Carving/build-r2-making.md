@@ -96,3 +96,21 @@ Sources read or searched: KFRI's *Bambusa balcooa* monograph (bambooinfo.in), PR
 ## Cost
 
 About 45 minutes of wall clock (08:07 to about 08:52 by the shell's clock), roughly 800k tokens of context read, 12 proposals, about 25 source reads and searches, no subagents.
+
+## Second pass (after the six lanes were joined)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` at 32990e84, and read the check render in `brc-ck2/page/`.
+
+- **Blank stretch, 09-making y 5725–5957 (232 px, right).**
+  - The stretch ran from Fig. 30's source line, past its "All 3 widths" button on the left, to Fig. 31's dek.
+  - From 1200 px the button now sits in the right column under the source line, so the right half is inked again at about y 5760–5800.
+  - The stretch left from the button to Fig. 31's dek is about 155 px. That is estimated, not rendered.
+- **Cap heights at 360, measured on the screenshots** (dark-pixel extent per glyph):
+  - Fig. 23: "D" of "Dug" 9 px, "1" of "1 hour" 9 px.
+  - Fig. 21: "K" of "Kartik" about 9 px, "C" of "°C" 9 px; the temperature digits read 9 px at 4× zoom.
+  - Fig. 30: ascenders 10 px, x-height 7 px, so the cap is about 9 px.
+  - Figs. 32 and 33 are set the same way, at 13 px.
+  - None is under 9 px, so no size changed.
+- **Collisions at 360:** none. In Fig. 21, light and dark, every ring of labels stands apart: the Bengali months, rain values, Gregorian months and temperatures. "434 mm" clears the wait arrow, and "Ogrohayon" clears the dividers. Fig. 33's "arm", "body" and the crack stand apart.
+- **The new root:** Fig. 22's four panels and Fig. 28's steps 1 to 5 draw the open lane's retraced root (with `rr-pap`), as the 360 render shows.
+- **Checks:** the stitch passes with the six kin crafts (550 cited sentences, 104 sources, 67 numbered figures), `node --check` passes, and sharp rasters of the ring, Fig. 30 and step 3 are clean.
