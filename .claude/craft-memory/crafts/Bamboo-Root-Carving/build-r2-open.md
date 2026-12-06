@@ -108,3 +108,31 @@ Branch `craft-lane/brc-r2-open`, from `deploy/craft/Bamboo-Root-Carving` at 7bed
 ## Cost
 
 About 45 minutes by the wall clock and roughly 0.4 M tokens of context in one session, with no subagents.
+
+## Second pass (after the joined branch, check render brc-ck2)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` at 32990e84, which holds all six lanes. No other lane had touched my files.
+
+- **The blank stretch at `08-form` y 1685 to 2014 (329 px, right half): Fig. 25.**
+  - Cause: the picture pair ran past the key column.
+  - Fix: the photograph has its own left column, 300 px. The right column holds the switch, then the marks-alone sheet (260 px) beside the key and note.
+  - Estimate at 1440: about 640 px left against 580 right.
+  - At the phone width the photograph is at most 280 px wide and the sheet at most 240 px.
+- **Labels at 360, measured on the check render with a connected-glyph scan and 4x crops:**
+  - SVG digits and caps (Fig. 5's ruler, Fig. 1's markers and boxes, Fig. 6's swatch labels, Fig. 2's names and makers): 9 to 10 px.
+  - Credit lines and kickers at `--text-caption`: caps of 8 px (for example "Tracings…" under Fig. 5).
+  - Fix: set to `--text-label` (13 px). This covers chapter 2's kickers, the "Read from the photographs" heads and the credits, Fig. 1's credit and plate credit, the masthead index kicker and plate credit, and chapter 7's plate credits.
+- **A collision in Fig. 5 at 360:**
+  - Marker 1 sat on the elder's dashed outline.
+  - The three markers now stand left of the ruler, between its labels, at r 9.
+  - The scale is now 33 units to the inch, and the two tracings moved right, clear of the brackets.
+  - Checked at 296 px, light and dark.
+- **Fig. 2's Radha-Krishna** is traced again from its photograph:
+  - the fringed oval panel;
+  - the straight rays behind the heads;
+  - Krishna's tall crown, head and flute;
+  - Radha's head;
+  - both bodies to the feet, the pleats and the stand.
+
+  It is checked by overlay on the photograph, and replaces the two plain shapes.
+- The stitch passes strict with the six kin crafts (550 cited sentences on the joined page), `node --check` passes, and the rasters are checked.
