@@ -84,3 +84,15 @@ No key 002 was sent.
 ## Cost
 
 About 95 minutes of wall clock, roughly 1.4 M tokens of context read, 20 proposals (15 published, 5 refused), about 22 source reads and searches, no subagents.
+
+## Second pass (after the six lanes were joined)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` at 4ce1420b, and read the CI render in `brc-ck3/page/` (360 light and dark, 1440 light). Figure numbers below are that render's: the kit is Fig. 30, the chisel's life Fig. 33.
+
+- **Fig. 30 at 360, from the screenshot: the crop had failed.** The frame's `.plate img { width: 100%; height: auto; }` beat the kit's `height: 100%`, so each sheet showed whole at its own height inside a taller box, and the markers set for the cropped box fell below the photograph: 4 of plain, 9 of rock and 14 to 17 of khail sat on the empty ground, 7 of 17 off a chisel. At 1440 the same happened. Fixed: the image is now absolutely placed to fill its `aspect-ratio` box (`#fig-mk-kit .kt-crop img { position: absolute; inset: 0; height: 100%; object-fit: cover; }`), so the box shows the chisels' end and every marker lands where the 328 px simulation put it. Not re-rendered.
+- **The label strips, from the screenshot: legible** at 360 in light and dark. Every row's Bengali and English reads, the numbers 1 to 17 sit beside their rows, the dimmed paper in dark mode keeps the ink clear.
+- **Fig. 33 at 1440, from the screenshot:** the three chisels span the panel; the four stage cards sit two by two below, their drawings about 400 px wide; the largest gap beside a card is under "Sharpened", about 140 px.
+- **The blank at 09-making.png y 4225–4430 (205 px, right):** the kit's dek and its chip row. Closed by rebalancing: the dek's second sentence, which retold the figure's own caption ("numbered on its sheet, named as its label…"), is cut, and from 1024 px the five chips share the panel's width in a grid, so the row is inked to the right edge.
+- **Checks at 360, light and dark, from the screenshots:** every chip in my chapters measures about 44 px (Figs. 22's months, 24, 30 and 32); "Ogrohayon" sits clear inside its chip, three months to a row; no collision in the step cards, the reasons drawings, the strips or the ring. The reasons drawings' labels measure a cap height of about 9 px on the 360 render (cropped at 3×).
+- **Checks run:** the stitch, strict, with the six kin crafts, passes (678 cited sentences, 133 sources, 70 numbered figures on the joined page); `node --check` on all four of my scripts; sharp rasters of Fig. 29's reasons drawings (`r3mk/ras/v-steps-why.png`), Fig. 33 at 990 and Fig. 32's edges, light and dark.
+- About 15 minutes more.

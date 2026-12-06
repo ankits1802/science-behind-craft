@@ -78,13 +78,15 @@
 #fig-mk-steps .mw-tip { fill: var(--ink-2); }
 #fig-mk-steps svg[data-fit] .lab { fill: var(--ink-1); }
 #fig-mk-kit .kt-bar { margin-bottom: var(--space-5); }
+@media (min-width: 1024px) { #fig-mk-kit .kt-bar { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); } #fig-mk-kit .kt-bar button { justify-content: center; } }
 #fig-mk-kit .kt-sheets { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-mk-kit .kt-sheet { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); min-width: 0; padding-top: var(--space-4); border-top: 1px solid var(--ink-1); }
 #fig-mk-kit .kt-sheet > * { min-width: 0; }
 #fig-mk-kit[data-fam="plain"] .kt-sheet:not([data-fam="plain"]), #fig-mk-kit[data-fam="rock"] .kt-sheet:not([data-fam="rock"]), #fig-mk-kit[data-fam="khail"] .kt-sheet:not([data-fam="khail"]), #fig-mk-kit[data-fam="strike"] .kt-sheet:not([data-fam="strike"]) { display: none; }
 #fig-mk-kit .kt-fam { font: 500 var(--text-h3)/1.25 var(--font-reading); color: var(--ink-1); }
 #fig-mk-kit .ph .bdg { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; box-shadow: 0 0 0 2px var(--ground); }
-#fig-mk-kit .kt-crop img { object-position: 0 50%; }
+#fig-mk-kit .kt-crop { position: relative; }
+#fig-mk-kit .kt-crop img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
 #fig-mk-kit [data-fam="plain"] .kt-crop { aspect-ratio: 860 / 376; }
 #fig-mk-kit [data-fam="rock"] .kt-crop { aspect-ratio: 1085 / 575; }
 #fig-mk-kit [data-fam="khail"] .kt-crop { aspect-ratio: 740 / 699; }
@@ -282,7 +284,7 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-mk-kit-t">The kit, chisel by chisel, as the carvers labelled it</h3>
-<p class="chart-dek"><span class="s" data-src="ce7ce17d">In the carvers’ own words their tools are mostly hand tools: flat chisels, file chisels such as a half-inch one, a round chisel used for filing, and rock chisels in three or four varieties.</span> Each tool is numbered on its sheet, named as its handwritten label names it, and given its use as the toolkit’s table gives it.</p>
+<p class="chart-dek"><span class="s" data-src="ce7ce17d">In the carvers’ own words their tools are mostly hand tools: flat chisels, file chisels such as a half-inch one, a round chisel used for filing, and rock chisels in three or four varieties.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="fig-key kt-bar" role="toolbar" aria-label="Show one family"><button type="button" data-fam="all" aria-pressed="true" tabindex="0">All</button><button type="button" data-fam="plain" aria-pressed="false" tabindex="-1">Plain</button><button type="button" data-fam="rock" aria-pressed="false" tabindex="-1">Rock</button><button type="button" data-fam="khail" aria-pressed="false" tabindex="-1">Khail</button><button type="button" data-fam="strike" aria-pressed="false" tabindex="-1">Hammer</button></div>
