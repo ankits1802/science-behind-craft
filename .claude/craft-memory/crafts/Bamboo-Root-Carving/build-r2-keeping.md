@@ -98,3 +98,29 @@ Branch `craft-lane/brc-r2-keeping`, from `deploy/craft/Bamboo-Root-Carving` at 7
 ## Spent
 
 About 1 hour 55 minutes, and about 400,000 tokens, most of them cached context.
+
+## Second pass (after the lead's check render, brc-ck2)
+
+Merged `deploy/craft/Bamboo-Root-Carving` (all six lanes) fast-forward first. The stitch passes strict with the six kin crafts (550 cited sentences, 103 sources, 67 figures), and `node --check` passes on every keeping and history script.
+
+- **The Gaatha fact (7ee83305) is cut** from chapter 11: from Fig. 48's lead, its 2013 rail mark, its table row and its desc. No published fact more strongly sourced states the same; the other candidate (globalinch) is also grade C web. In its place Fig. 48's lead cites the Census of India's handicraft survey (e7e4abe4, new to the page): the Design Extension Centre, started in 1961-62, the oldest agency developing the craft. It is drawn as a lane-b mark at 1961-62, with a table row. The table still has 23 records.
+- **Label cap heights, measured** on the 360 light screenshots by a row scan of the glyph ink:
+  - Fig. 35, "Measured on barak" and "150%": 9 px.
+  - Fig. 48, "1966 · a National Award": 9 px.
+
+  All my SVG labels are 13 px, so all measure 9 px. The HTML labels set at 12 px are raised to 13 px:
+  - `.h-k` and `.who` in chapter 11;
+  - `.ld-seen b`, `.ld-data b`, `.ld-n` and `.ld-cap` in chapter 10;
+  - `.kp-n` in chapter 9.
+
+  The unused `.ld-kb` is removed.
+- **Collisions:**
+  - Fig. 48's year labels were clipped at the left edge at 360 ("L930"). Its viewBox now starts at x −12.
+  - Fig. 43's "Tripura's top" touched "5 to 252 m". The two labels are now 21 units apart.
+
+  The rasters at 296 show no other touching labels in Figs. 35 to 50.
+- **Dark mode:**
+  - The plates sit on the dimmed frame: Stebbing, the SEM card and the beetle (checked in the 360 dark screenshot).
+  - The rubber shapes in Figs. 45 and 46 were 1.9 to 2.8:1 at 45 and 55 per cent opacity. They are now solid chart-series, 5.8:1 in light and 6.1:1 in dark.
+  - Fig. 35's fungal band, a madder wash, now has a madder outline, so its edge reads at better than 3:1.
+- About 35 minutes and 120,000 tokens more.
