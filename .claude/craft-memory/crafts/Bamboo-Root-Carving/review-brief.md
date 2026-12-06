@@ -74,4 +74,6 @@ Number every defect (D1, D2 and so on) so the fix lanes can answer each one.
 
 - **No photograph of the making or the makers is held.** The Centre's workshop film has no Tripura segment, and no field photograph of the carvers, their hands at work or the dig has been taken. Udayagiri's stills came from its film. Do not fail a chapter for that absence alone: judge the drawings that stand in for the work, against Ajrakh's and Udayagiri's figures, and check that the page says the gap plainly in one line. Any drawing that looks like a photograph is a defect.
 - **The after-scroll weight** over 3 MB is accepted by the owner; judge first load only.
-- **Round 1's defects.** Read `review-round1.md`, not the builders' notes. For each of D1 to D71, check the screenshots and say whether it is fixed; any that is not becomes a numbered defect of this round.
+- **A reader of Bengali.** The Bengali is a machine translation, and only the owner can arrange a person to check it. Check that the page says so plainly, and that it does not claim more. A machine translation the page discloses honestly is not a defect.
+- **The sources' list columns.** The list of sources and the credits are set in columns of uneven length, so the last column ends early. That is not a blank figure column.
+- **The last round's defects.** Read the last round's review (`review-round<N-1>.md`), not the builders' notes. For each of its defects, check the screenshots and say whether it is fixed; any that is not becomes a numbered defect of this round.
