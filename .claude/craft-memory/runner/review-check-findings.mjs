@@ -70,15 +70,24 @@ export function smallLabels(labels, minimum) {
   return groups.sort((a, b) => a.size - b.size);
 }
 
-export function smallTargets(targets, minimum) {
+function smaller(first, second) {
+  return first === null || second === null ? null : { width: Math.min(first.width, second.width), height: Math.min(first.height, second.height) };
+}
+
+export function smallTargets(targets, minimum, touched = null) {
+  const onTouch = new Map((touched ?? []).map((target) => [target.key, { width: tenths(target.width), height: tenths(target.height) }]));
   const small = targets.filter((target) => tenths(target.width) < minimum || tenths(target.height) < minimum);
   const groups = grouped(
     small,
     (target) => `${target.region}|${target.element}|${target.role}`,
-    (target) => ({ region: target.region, chapter: target.chapter, element: target.element, role: target.role, controls: 1, width: tenths(target.width), height: tenths(target.height), label: target.label, x: target.x, y: target.y }),
-    (group, target) => ({ ...group, controls: group.controls + 1, width: Math.min(group.width, tenths(target.width)), height: Math.min(group.height, tenths(target.height)) })
+    (target) => ({ region: target.region, chapter: target.chapter, element: target.element, role: target.role, controls: 1, width: tenths(target.width), height: tenths(target.height), touch: onTouch.get(target.key) ?? null, label: target.label, x: target.x, y: target.y }),
+    (group, target) => ({ ...group, controls: group.controls + 1, width: Math.min(group.width, tenths(target.width)), height: Math.min(group.height, tenths(target.height)), touch: smaller(group.touch, onTouch.get(target.key) ?? null) })
   );
   return groups.sort((a, b) => Math.min(a.width, a.height) - Math.min(b.width, b.height));
+}
+
+export function smallOnTouch(findings, minimum) {
+  return findings.filter((finding) => finding.touch === null || finding.touch.width < minimum || finding.touch.height < minimum).length;
 }
 
 export function strokeContrasts(stroke, svgs) {
@@ -86,24 +95,26 @@ export function strokeContrasts(stroke, svgs) {
   const grounds = stroke.grounds.length > 0 ? stroke.grounds : [null];
   return grounds.map((ground) => {
     const under = ground === null ? base : over(ground, base);
-    return { on: ground === null ? "background" : "fill", contrast: contrastRatio(over(stroke.stroke, under), under) };
+    const contrast = contrastRatio(over(stroke.stroke, under), under);
+    const edge = stroke.fill === null ? contrast : Math.max(contrast, contrastRatio(over(stroke.fill, under), under));
+    return { on: ground === null ? "background" : "fill", contrast, edge };
   });
 }
 
 function fading(stroke, svgs, minimum, share) {
   const samples = strokeContrasts(stroke, svgs);
-  const low = [...samples.keys()].filter((at) => samples[at].contrast < minimum);
+  const low = [...samples.keys()].filter((at) => samples[at].edge < minimum);
   if (low.length === 0 || low.length < share * samples.length) return null;
   const onFill = low.filter((at) => samples[at].on === "fill").length;
   const on = !stroke.sampled ? "background, assumed" : onFill > low.length / 2 ? "fill" : "background";
-  return { contrast: Math.min(...low.map((at) => samples[at].contrast)), on, low };
+  return { contrast: Math.min(...low.map((at) => samples[at].edge)), on, low };
 }
 
 function lightContrast(stroke, svgs, low) {
   if (stroke === undefined) return null;
   const samples = strokeContrasts(stroke, svgs);
   const same = low.every((at) => at < samples.length) ? low.map((at) => samples[at]) : samples;
-  return Math.min(...same.map((sample) => sample.contrast));
+  return Math.min(...same.map((sample) => sample.edge));
 }
 
 export function fadingStrokes(dark, light, minimum, share) {
