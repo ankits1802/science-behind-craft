@@ -55,4 +55,4 @@ Proposed with keys `brc-r3-open-NNN`.
 
 ## Cost
 
-About 40 minutes of wall time (10:31 to 11:10) and about 450 thousand tokens.
+About 32 minutes of wall time (10:31 to 11:03) and about 450 thousand tokens.
