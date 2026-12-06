@@ -1,6 +1,6 @@
 # Bamboo Root Carving (Tripura): state
 
-**Phase:** storyboard (2026-12-05). **Branch:** `craft/Bamboo-Root-Carving`, claimed 2026-12-05 by the lead's session on the owner's word ("Go ahead with the Tripura one"; "completely design, research, and furnish the page ... fix all the shortfalls and everything, go with your recommendations"; "ship it once it is done"). Worktree `C:/dev/IIT/kv-brc`.
+**Phase:** review PASS (round 5, 2026-12-06), going live through Craft merge in one release with Udayagiri's follow-up (#306). PR #307. **Branch:** `craft/Bamboo-Root-Carving`, claimed 2026-12-05 by the lead's session on the owner's word ("Go ahead with the Tripura one"; "completely design, research, and furnish the page ... fix all the shortfalls and everything, go with your recommendations"; "ship it once it is done"). Worktree `C:/dev/IIT/kv-brc`.
 
 **Stitch:** `node .claude/craft-memory/crafts/Bamboo-Root-Carving/stitch.mjs --fetch --strict`. **Render:** `gh workflow run "Craft page" --ref craft/Bamboo-Root-Carving -f slug=Bamboo-Root-Carving`.
 
@@ -24,3 +24,51 @@ Udayagiri Wooden Cutlery, live 2026-12-05: 83 figures, 656 cited sentences, 120 
 6. Source classes.
 7. Review rounds until PASS. Fold any follow-up into the open PR (lesson 45).
 8. Release, with Udayagiri's small follow-up: round 5's D1 and D2, and fact `f7fee886`'s card.
+
+## Reviews
+
+| Round | Chapters failing | Defects |
+|---|---|---|
+| 1 | 8 | 71 |
+| 2 | 7 | 91 |
+| 3 | 1 | 41 |
+| 4 | PASS | 17 minor |
+| 5 | PASS | 17 minor, after the clearest of round 4's were folded in |
+
+`review.md` is round 5 with `Page: 597a529c5fa60571`.
+
+At go-live the page holds:
+- 669 cited sentences;
+- 133 sources, 116 of them works of its own;
+- 83 figures (70 numbered);
+- 37 disputes.
+
+All six gates pass. Round 4 judged it beats Udayagiri as a whole.
+
+## Accepted at go-live: round 5's minor defects
+
+The lead accepted these rather than run another round, since each fold risks new blanks (round 5's D15 came from one). They are the first work of any follow-up.
+
+- **Blanks of 214 to 330 px at 1440:**
+  - Fig. 12;
+  - Figs. 15 and 16;
+  - Fig. 19 beside Fig. 18;
+  - Fig. 23 and Fig. 24;
+  - Fig. 29's steps 10 and 11;
+  - the honours columns;
+  - Huizhou beside Jiading;
+  - the reading opener;
+  - Fig. 2's "Who asks for what" (D15).
+- **At 360:** Fig. 49's rail labels "1959" and "2004-08" stand 3 px apart.
+- **Told twice:**
+  - the winter dormancy, in Figs. 22 and 36;
+  - the card's "Roots elsewhere" and "The carvers" rows;
+  - the what-if's "The eyes cut in haste".
+- **Gaps no published source closes:**
+  - the Bengali month spans, still from Wikipedia;
+  - muli's flowering, with no tie to barak or the carvers;
+  - the root carvers' earnings, pieces a month, households and apprentices;
+  - root carving in Assam.
+- **The owner's to arrange:**
+  - a reader of Bengali for the machine translation;
+  - the Centre's field photographs of the carvers at work.
