@@ -1060,6 +1060,58 @@
       "via": "the Centre’s project Drive",
       "retrieved": "2026-12-06",
       "changes": "cropped from the full-resolution original"
+    },
+    "barak-bamboo-wall-outer-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-outer-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, the radially outer portion of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5a)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel a cut out, its letter cropped off"
+    },
+    "barak-bamboo-wall-middle-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-middle-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, between the outer portion and the centre of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5d)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel d cut out, its letter cropped off"
+    },
+    "barak-bamboo-wall-centre-jiyas-2023": {
+      "files": [
+        "barak-bamboo-wall-centre-jiyas-2023-500.jpg"
+      ],
+      "shows": "Bambusa balcooa culm cross-section under an optical stereo microscope, the centre of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5g)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "panel g cut out, its letter cropped off"
+    },
+    "barak-bamboo-bundle-jiyas-2023": {
+      "files": [
+        "barak-bamboo-bundle-jiyas-2023-500.jpg"
+      ],
+      "shows": "One vascular bundle of a Bambusa balcooa culm under an optical stereo microscope, enlarged from the middle of the wall (Jiyas et al. 2023, Scientific Reports, Fig. 5d, top left)",
+      "author": "Jiyas N., Sasidharan I., Bindu Kumar K., Gopakumar B., Dan M., Sabulal B.",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://doi.org/10.1038/s41598-023-45523-3",
+      "via": "Scientific Reports",
+      "retrieved": "2026-12-06",
+      "changes": "cropped from panel d and enlarged"
     }
   }
 }

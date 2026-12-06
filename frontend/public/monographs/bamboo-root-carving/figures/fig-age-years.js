@@ -4,15 +4,12 @@ BP.figure('fig-age-years', function (fig, kit) {
   if (!bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var words = [
-    'One band: its first year, in which the culm reaches its full height and girth within 80 to 110 days.',
-    'Two bands: its second year.',
-    'Three bands: its third year.',
-    'Four bands: its fourth year, in which the culm matures, at peak strength.',
-    'Five bands: its fifth year.',
-    'Six bands: past its fifth year, when the culm becomes increasingly brittle and weak.'
+    'Year 1: sheaths on the two or three lowest nodes, and a downy ring on the lowest six to nine.',
+    'Year 2: the sheaths gone, thorn-like hooks at the five or six lowest nodes, and a ring of adventitious roots on the three or four lowest.',
+    'Year 3: the buds on the three to five lowest nodes dead, and a ring of dead adventitious roots.'
   ];
   bar.hidden = false;
-  buttons.forEach(function (button, index) { button.tabIndex = index === 3 ? 0 : -1; });
+  buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
   function choose(button) {
     var year = button.getAttribute('data-c');
     var on = button.getAttribute('aria-pressed') !== 'true';
@@ -20,8 +17,8 @@ BP.figure('fig-age-years', function (fig, kit) {
       other.setAttribute('aria-pressed', String(on && other === button));
       other.tabIndex = other === button ? 0 : -1;
     });
-    fig.setAttribute('data-n', on ? year : '4');
-    kit.say(on ? words[Number(year) - 1] : 'Four bands: its fourth year, as drawn at rest.');
+    if (on) fig.setAttribute('data-y', year); else fig.removeAttribute('data-y');
+    kit.say(on ? words[Number(year) - 1] : 'All three years shown.');
   }
   buttons.forEach(function (button, index) {
     button.addEventListener('click', function () { choose(button); });

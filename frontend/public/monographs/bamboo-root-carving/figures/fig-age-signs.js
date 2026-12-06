@@ -3,7 +3,7 @@ BP.figure('fig-age-signs', function (fig, kit) {
   var bar = fig.querySelector('.fig-key[role="toolbar"]');
   if (!bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
-  var rows = Array.prototype.slice.call(fig.querySelectorAll('.ag-cmp tbody tr'));
+  var rows = Array.prototype.slice.call(fig.querySelectorAll('.ag-key li[data-k]'));
   var words = {
     c: 'Colour: whitish when young, darker when ready.',
     s: 'Surface: fibrous when young; smooth, with no outer roughness, when ready.',
@@ -20,7 +20,7 @@ BP.figure('fig-age-signs', function (fig, kit) {
       other.tabIndex = other === button ? 0 : -1;
     });
     if (on) fig.setAttribute('data-on', key); else fig.removeAttribute('data-on');
-    rows.forEach(function (row) { row.classList.toggle('on', on && row.getAttribute('data-k') === key); });
+    rows.forEach(function (row) { row.classList.toggle('on', on && row.getAttribute('data-k').split(' ').indexOf(key) >= 0); });
     kit.say(on ? words[key] : 'All four signs shown.');
   }
   buttons.forEach(function (button, index) {
