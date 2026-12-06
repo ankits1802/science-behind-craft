@@ -10,5 +10,7 @@ The shared memory of the custom craft-page builds. It lives in the repository so
 | `crafts/<Slug>/state.md` | One craft's phase, progress, blockers and the usage of each run | The machine holding the craft's `craft/<Slug>` branch |
 | `crafts/<Slug>/storyboard.md`, `research-gaps.md`, `research.md`, `review.md` | One craft's design, research and review | The same machine |
 | `runner/` | The nightly runner script and its setup | The lead |
+| `template/` | What a new page starts from besides the best live page's frame and stitch: the chapter contract `chapters/README.md`, and `frame-additions.css` for its frame | The lead |
+| `tools/` | Scripts the phases use: `chapter-counts.mjs` counts a stitched page's cited sentences, works and figures by chapter, for the storyboard's targets | The lead |
 
 A craft's files are committed on its own `craft/<Slug>` branch and reach `main` by auto-merge when its own review passes and CI is green. The shared files (`ground-rules.md`, `lessons.md`, `queue.md`) change on `main`.

@@ -28,6 +28,7 @@ function target(role, slug, options, origin) {
 }
 
 export function referenceSlugs(options, best) {
+  if (options.quick) return [];
   if (options.gatesOnly || best === AJRAKH || best === options.slug) return [AJRAKH];
   return [AJRAKH, best];
 }

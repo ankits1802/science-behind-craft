@@ -26,8 +26,8 @@ function grouped(renders, entriesOf, keyOf) {
 
 export function figuresGate(page, ajrakh) {
   const shown = at(page, REFERENCE_VARIANT)?.figures ?? 0;
-  const bar = at(ajrakh, REFERENCE_VARIANT)?.figures ?? 0;
-  return { pass: shown > 0 && shown >= bar, page: shown, ajrakh: bar, variant: REFERENCE_VARIANT };
+  const bar = ajrakh.length === 0 ? null : (at(ajrakh, REFERENCE_VARIANT)?.figures ?? 0);
+  return { pass: shown > 0 && shown >= (bar ?? 0), page: shown, ajrakh: bar, variant: REFERENCE_VARIANT };
 }
 
 export function citationsGate(page) {

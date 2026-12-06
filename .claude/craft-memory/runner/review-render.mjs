@@ -1,8 +1,10 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
 
+import { measureChecks } from "./review-checks.mjs";
 import { AXE_TAGS } from "./review-gates.mjs";
-import { pageChapters, pageCitations, pageFigures, pageOverflow } from "./review-measure.mjs";
+import { chapterBox, pageChapters, pageCitations, pageFigures, pageOverflow } from "./review-measure.mjs";
+import { SLICE_PX, shotFile } from "./review-shots.mjs";
 
 export const SIZES = [
   { width: 360, height: 800 },
@@ -20,7 +22,6 @@ export const VARIANTS = SIZES.flatMap((size) =>
 const LOAD_MS = 90_000;
 const IDLE_MS = 10_000;
 const SCROLL_PAUSE_MS = 60;
-const SLICE_PX = 6000;
 const ABORTED = "net::ERR_ABORTED";
 const SANDBOX_WEBRTC = "Unrecognized Content-Security-Policy directive 'webrtc'.";
 const SANDBOX_FRAME = "about:srcdoc";
@@ -71,23 +72,15 @@ async function measured(page) {
   };
 }
 
-function chapterBox(id) {
-  const element = document.getElementById(id);
-  if (!element) return null;
-  const box = element.getBoundingClientRect();
-  return { top: box.top + window.scrollY, height: box.height, width: document.documentElement.clientWidth };
-}
-
 async function shoot(page, chapters, folder) {
   mkdirSync(folder, { recursive: true });
   let shots = 0;
   for (const [at, chapter] of chapters.entries()) {
     const box = await page.evaluate(chapterBox, chapter.id);
     if (box === null || box.height < 1) continue;
-    const name = `${String(at + 1).padStart(2, "0")}-${chapter.id.replace(/[^A-Za-z0-9-]+/g, "-")}`;
     for (let part = 0; part * SLICE_PX < box.height; part += 1) {
       const clip = { x: 0, y: box.top + part * SLICE_PX, width: box.width, height: Math.min(SLICE_PX, box.height - part * SLICE_PX) };
-      await page.screenshot({ path: join(folder, part === 0 ? `${name}.png` : `${name}-${part + 1}.png`), fullPage: true, clip });
+      await page.screenshot({ path: join(folder, shotFile(at, chapter.id, part)), fullPage: true, clip });
       shots += 1;
     }
   }
@@ -107,13 +100,14 @@ async function visit(session, target, variant, page) {
   await scrollThrough(page);
   await settle(page);
   const found = await measured(page);
+  const checks = session.checks ? await measureChecks(page, variant.key, found.chapters) : null;
   const shots = session.shots ? await shoot(page, found.chapters, join(session.out, target.role, variant.key)) : 0;
   const axe = session.audit && variant.motion === "reduce" ? await audit(page, session.kit.AxeBuilder) : null;
-  return { ...found, axe, shots, errors: [...new Set(watched.errors)], bytes: { firstLoad, full: await watched.bytes() } };
+  return { ...found, checks, axe, shots, errors: [...new Set(watched.errors)], bytes: { firstLoad, full: await watched.bytes() } };
 }
 
 function unloaded(error) {
-  return { figures: 0, chapters: [], citations: null, overflow: null, axe: null, shots: 0, errors: [`the page could not be rendered: ${error.message.split("\n")[0]}`], bytes: null };
+  return { figures: 0, chapters: [], citations: null, overflow: null, checks: null, axe: null, shots: 0, errors: [`the page could not be rendered: ${error.message.split("\n")[0]}`], bytes: null };
 }
 
 export async function renderVariant(session, target, variant) {

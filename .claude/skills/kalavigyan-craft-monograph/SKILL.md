@@ -36,31 +36,38 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 4. **Run every phase in one run; one craft a night is the aim.** Resume from the saved phase if a limit cut the last run. Each phase's output lives in the craft's memory folder and is committed to its branch.
    1. **Storyboard.** Write `storyboard.md`:
       - the craft's own story;
-      - chapters at Ajrakh's scale;
+      - chapters at Ajrakh's scale, each paired with its counterpart in Ajrakh and in the best live page (the table "Ajrakh and the best pages, by role");
       - for every figure: its one fact or quantity, the facts or dataset behind it, a form designed for it (SVG, canvas, three.js, a short film, a lab the reader works, a specimen, a cross-section, a map), what the reader does with it, how it reads at 360 px and on paper, and why this form beats a stock chart;
+      - **the homes:** for each central fact, the one figure that tells it; anywhere else it is a phrase and a link;
+      - **the targets:** for each chapter, a number of cited sentences and of works, at or above its counterpart in the best live page. Count that page with `node .claude/craft-memory/tools/chapter-counts.mjs <its Slug>`; a chapter with no counterpart takes the best page's median chapter. The page's totals beat the best page's;
       - a short "wow" list.
 
-      Also write `research-gaps.md`. Use `get_page` (brief, coverage) and `list_field_photos` through the KalaVigyan MCP to see what is held.
-   2. **Research.** Fill the gaps through the KalaVigyan MCP:
+      Also write `research-gaps.md`, each gap naming its chapter and the figure it feeds. Use `get_page` (brief, coverage) and `list_field_photos` through the KalaVigyan MCP to see what is held.
+   2. **Research to target.** Fill each chapter's target through the KalaVigyan MCP, with facts that bear on this craft: its own materials, place, people and record (lesson 46). A fact about the world in general is refused by the gate, and on the page it becomes a wall.
       - `search_sources` and `read_source` with quote checks;
       - `propose_facts`, then `get_proposal` until DONE;
       - `propose_structure` for stage, native and botanical entries, naming a fact the page already holds as `claim_id` instead of restating it (decision 0268);
       - climate and geography values from the site's own district data (`/api/map/districts/{lgd}`), never typed in.
 
-      Log every source and fact id in `research.md`. Target Ajrakh's depth.
+      Log every source and fact id in `research-<lane>.md`, each fact with its chapter and its home figure. After the settle pass, write each chapter's published facts and new works beside its targets in the storyboard.
+
+      **The build starts only when every chapter is at target:** its published facts reach its sentences and its works reach its works, or its shortfall is listed in `research-gaps.md` as a named gap with what was searched. A chapter short of target with no named gap goes back to research, not to a builder (lesson 48).
    3. **Build.** Write the page into `frontend/public/monographs/<slug-lowercase>/`:
-      - use Ajrakh's page as the shell: its head, design tokens, kit script, masthead, rail, margin notes, source groups and reading tools;
-      - write each chapter to its own file in `chapters/`; parallel subagents may each write one chapter;
-      - stitch the chapters into `index.html`;
+      - start from the best live page's `frame.html` and `stitch.mjs` (lesson 9), renamed. Add `.claude/craft-memory/template/frame-additions.css` to the frame as `<style id="kv-frame-additions">`, right after `<style id="kv-frame">`, and the page's line token `--dye-<abbr>-line` to `kv-page-tokens` (lesson 52);
+      - copy `.claude/craft-memory/template/chapters/README.md` into `chapters/`, replacing `{Craft}`, `{Slug}`, `{slug}` and `{abbr}`. It is the page's contract, with the drawing-and-notes layout `.fig-dn` and a worked example;
+      - write each chapter to its own file in `chapters/`; parallel lanes may each write their chapters, each following the builder's rules and the check loop below;
+      - each fact goes into its home figure: a label, a state, a note, a data table. Never a wall of side research; what does not bear on the craft is left out;
+      - stitch the chapters into `index.html`; an integration lane makes the lanes' work one page and carries out their cross-lane fixes (lessons 36, 56);
       - every figure is bespoke code over cited facts;
       - every sentence carries its citation as Ajrakh's do, its quote taken from `get_facts`, never typed by hand;
       - pictures go in `img/` with their licence, author and source. Search widely: museum collections (CC0 ones such as the Met, Cooper Hewitt, the Rijksmuseum and LACMA, and non-commercial ones such as the British Museum and the V&A, since KalaVigyan is non-commercial), Commons, Flickr and Openverse, the GI journal, reports. NC licences are fine with their credit; show an ND picture whole, never cropped. Field photographs sit beside these, never instead of them.
    4. **Review: the AI reviews its own page; no person does.** Loop until it passes, up to four rounds this run:
+      - **Checks first.** Every lane runs the check loop on its own branch and clears its chapters' checks. Then the lead merges the lanes, stitches, and runs the quick render on the craft branch. A reviewer is called only when every hard gate passes and the `checks` in `gates.json` are clear, or each one left is named in `state.md` with the reason.
       - Run `node .claude/craft-memory/runner/review.mjs <Slug>`. It renders this page, Ajrakh's and the best live page at 360 and 1440 px, light and dark, with reduced motion on and off, into the gitignored `review/` folder. It writes `gates.json`: at least as many figures as Ajrakh, every citation resolving, no console errors, no sideways overflow, no serious accessibility violations, and a first load under 3 MB. Ajrakh's own file fails accessibility and weight, so a page built from its shell must fix both.
       - Every hard gate must pass.
       - A machine with no browser renders in CI instead: the craft pull request's `Craft page` workflow keeps the gates (`craft-page-review-gates`) and the reviewer's screens (`craft-page-review`). When the pull request's runs do not start, start it by hand: `gh workflow run "Craft page" --ref craft/<Slug> -f slug=<Slug>`.
-      - Spawn a reviewer subagent with fresh context. Give it only the screenshots of this page, of Ajrakh and of the best custom page live so far (`queue.md` names it), chapter by chapter, plus the storyboard and this skill's bar. It returns `review.md`: for each chapter, a pass or fail against Ajrakh's chapter and the best live page's, and every concrete defect (a stock-looking figure, an empty or cramped figure, a fact told twice, thin research, weak opening).
-      - The builder fixes every defect, and you render and review again.
+      - Spawn a reviewer subagent with fresh context. Give it only the screenshots of this page, of Ajrakh and of the best custom page live so far (`queue.md` names it), chapter by chapter, plus the gates, the storyboard, this skill's bar and the last round's review. Never give it a lane's notes or an account of what changed: a lane's notes are not a review (lesson 55). It returns `review.md`: for each chapter, a pass or fail against Ajrakh's chapter and the best live page's, and every concrete defect (a stock-looking figure, an empty or cramped figure, a fact told twice, thin research, weak opening), and for each of the last round's defects whether the screens show it fixed.
+      - Each defect goes to the lane that owns its file. The lanes fix, run the check loop again, and you render and review again.
       - The review passes only when every chapter passes, every gate is green, and the page brings at least one idea no earlier page had. If four rounds do not pass, save the defects in `state.md`; the next run starts from them.
    5. **Go live.** When the review passes:
       - write `Verdict: PASS` and the `Page: <digest>` line that `review.mjs --verdict` prints into `review.md`;
@@ -73,7 +80,36 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 5. **Before the run ends** (budget spent, usage limit near, or phase done):
    - Commit and push the craft's files and memory.
    - Update `state.md`: the phase, what is done, what is next, what blocked, and the tokens and minutes this run used.
-   - Add any lesson that the next craft needs to `.claude/craft-memory/lessons.md`, in a separate small pull request to `main`.
+   - Add any lesson that the next craft needs to `.claude/craft-memory/lessons.md`, in a separate small pull request to `main`. Write each rule a builder must follow into this skill or the template in the same pull request, not into the craft's build brief, where the next craft relearns it (lesson 60).
+
+## The builder's rules
+
+Every lane follows these from its first draft, with the page's `chapters/README.md` and every lesson. Bamboo Root Carving's reviews found them broken round after round.
+
+- **One fact, one home.** Cite only published facts, each read whole with `get_facts`. A fact lives in the figure the storyboard names; elsewhere it is a phrase and a link. Search the stitched page for each fact id before you keep a sentence. What-if cards, the quiz, the retelling and the differ board name a consequence and link the home (lessons 24, 51).
+- **Figures, not walls.** A fact goes into its figure as a label, a state, a note or a table row. Prose never retells a figure's labels (lesson 57).
+- **No blank column.** A drawing with its notes uses `.fig-dn`: the drawing across the figure, the notes under it in columns that balance. Never a drawing in one column beside its notes in another (lesson 49).
+- **Readable at 360.** Labels measure a cap height of 9 px or more in the 360 screens (lesson 54). Every control is at least 44 px tall below 640 px, whatever the pointer (lesson 53). A picture whose labels are its point shows them whole (lesson 58).
+- **Dark mode.** A stroke on the panel uses the page's line token, and a stroke on a light material keeps its fixed ink. Every fill reads at 3:1 or more against the dark panel (lessons 37, 52).
+- **The storyboard's form.** Build the figure the storyboard designed. A better form, or one you cannot build, goes in your notes with the reason (lesson 59).
+- **Your files only.** A fix in another lane's file goes in your notes under "For other lanes", by the lane and file that own it. The lead or the integration lane hands it on (lesson 56).
+
+## The builder's check loop
+
+A lane checks its own chapters in CI, as the reviewer will see them, before it hands back. No local browser.
+
+1. Stitch with `--strict`, and commit the stitched `index.html` with your chapters on your lane branch: the render reads the committed page. The lead stitches again after merging, so a conflict in `index.html` is settled by stitching, never by hand.
+2. Push, start the quick render on your branch, wait for it, and fetch its screens. The new run is listed a few seconds after the dispatch; check that its id is not the last run's.
+   ```
+   gh workflow run "Craft page" --ref <lane branch> -f slug=<Slug> -f quick=true
+   gh run list --workflow "Craft page" --branch <lane branch> --limit 1 --json databaseId -q ".[0].databaseId"
+   gh run watch <run id>
+   gh run download <run id> -n craft-page-review -D <a scratch folder>
+   ```
+3. Read `gates.json`: every hard gate, then the measured `checks` in your chapters: blank columns at 1440, labels under 12 px at 360, tap targets under 44 px, thin strokes under 3:1 in dark mode, and facts told twice.
+4. Look at your chapters' screens in `page/1440-light-reduced/`, `page/360-light-reduced/` and `page/360-dark-reduced/`, at twice their size, for what no check measures: collisions, a picture that does not show its caption, a stock form.
+5. Fix and render again until your chapters clear the checks. A check you cannot clear, or judge wrong, goes in your notes with the reason; never report it cleared.
+6. Write the run id and what it cleared in your notes. The lead reads the render, not the notes (lesson 38).
 
 ## Budget and stopping
 
@@ -85,7 +121,7 @@ Each run takes one craft forward as far as its budget allows. It leaves the craf
 ## Many machines at once
 
 - One craft, one branch, one folder. Two machines never write the same craft's files, so their work cannot collide.
-- Shared things change only through the lead's pull requests: this skill, `ground-rules.md`, Ajrakh's shell, the kit, the design system and shared family figures. A craft's run may propose such a change in its notes; it never edits one.
+- Shared things change only through the lead's pull requests: this skill, `ground-rules.md`, `.claude/craft-memory/template/` and `tools/`, Ajrakh's shell, the kit, the design system and shared family figures. A craft's run may propose such a change in its notes; it never edits one.
 - Facts go through the KalaVigyan gates whoever proposes them, so concurrent research is safe. Search before proposing, and a duplicate is refused rather than stored twice.
 - Each contributor runs under their own Claude account and their own KalaVigyan account. Usage limits are per account.
 

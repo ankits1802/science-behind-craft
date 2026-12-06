@@ -3,6 +3,7 @@ import { createRequire } from "node:module";
 import { join } from "node:path";
 
 import { pageDigest } from "./page-digest.mjs";
+import { CHECK_VARIANTS, checkLines, checked } from "./review-checks.mjs";
 import { REFERENCE_VARIANT, judged, verdictOf } from "./review-gates.mjs";
 import { FRONTEND, UsageError, reviewOptions } from "./review-options.mjs";
 import { PAGE_FILE, pageFolder, readText, reviewTargets } from "./review-pages.mjs";
@@ -24,6 +25,7 @@ function browserKit() {
 }
 
 function variantsFor(role, options) {
+  if (options.quick) return VARIANTS.filter((variant) => CHECK_VARIANTS.includes(variant.key));
   if (role === "page" || !options.gatesOnly) return VARIANTS;
   return VARIANTS.filter((variant) => variant.key === REFERENCE_VARIANT);
 }
@@ -38,7 +40,7 @@ async function rendered(options, kit, origin) {
   try {
     const found = {};
     for (const target of reviewTargets(options, origin)) {
-      const session = { browser, kit, out: options.out, shots: !options.gatesOnly, audit: target.role === "page" };
+      const session = { browser, kit, out: options.out, shots: !options.gatesOnly, audit: target.role === "page", checks: target.role === "page" };
       found[target.role] = { ...target, renders: await renderTarget(session, target, variantsFor(target.role, options)) };
     }
     return found;
@@ -67,8 +69,10 @@ async function review(argv) {
   const found = await rendered(options, kit, server.origin).finally(server.close);
   const page = pageDigest(folder);
   const { gates, passed } = judged(found.page.renders, found.ajrakh?.renders ?? []);
+  const checks = checked(found.page.renders, options.strictChecks);
   const verdict = options.verdict ? verdictOf(readText(options.review), page) : null;
-  const report = { schemaVersion: SCHEMA_VERSION, craft: options.slug, page, passed: passed && (verdict?.pass ?? true), gatesOnly: options.gatesOnly, gates, verdict, pages: pagesSeen(found) };
+  const held = passed && (verdict?.pass ?? true) && (checks.advisory || checks.passed);
+  const report = { schemaVersion: SCHEMA_VERSION, craft: options.slug, page, passed: held, gatesOnly: options.gatesOnly, quick: options.quick, gates, checks, verdict, pages: pagesSeen(found) };
   writeFileSync(join(options.out, GATES_FILE), `${JSON.stringify(report, null, 2)}\n`);
   return { report, out: options.out };
 }
@@ -76,7 +80,7 @@ async function review(argv) {
 function told({ report, out }) {
   const gates = Object.entries(report.gates).map(([name, gate]) => `${gate.pass ? "pass" : "FAIL"}  ${name}`);
   const verdict = report.verdict === null ? [] : [`${report.verdict.pass ? "pass" : "FAIL"}  verdict: ${report.verdict.reason}`];
-  return [`${report.craft}: ${report.passed ? "every gate passes" : "a gate fails"}`, ...gates, ...verdict, `Page: ${report.page}`, `Gates and screenshots: ${out}`].join("\n");
+  return [`${report.craft}: ${report.passed ? "every gate passes" : "a gate fails"}`, ...gates, ...verdict, ...checkLines(report.checks), `Page: ${report.page}`, `Gates and screenshots: ${out}`].join("\n");
 }
 
 review(process.argv.slice(2)).then(
