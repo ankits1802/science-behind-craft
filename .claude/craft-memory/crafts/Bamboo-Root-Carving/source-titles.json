@@ -13,5 +13,38 @@
  },
  "https://en.wikipedia.org/wiki/Alum": {
   "title": "Alum (Wikipedia)"
+ },
+ "https://www.ijcmas.com/6-9-2017/R.%20Thirunirai%20Selvan,%20et%20al.pdf": {
+  "byline": "R. Thirunirai Selvan, K. T. Parthiban and S. Umesh Khanna, Int. J. Curr. Microbiol. App. Sci. 6(9)"
+ },
+ "https://ijcsrr.org/wp-content/uploads/2021/03/02-02-2021.pdf": {
+  "title": "A Review on Melocanna baccifera",
+  "byline": "Uma Namasudra, Biplab De, Debabrata Bhaumik and Sankar Sarkar, IJCSRR"
+ },
+ "https://www.wireilla.com/engg/ijmech/papers/4415ijmech02.pdf": {
+  "byline": "M. L. Meena, G. S. Dangayach and A. Bhardwaj, MNIT Jaipur, IJMECH"
+ },
+ "https://arthistoriography.wordpress.com/wp-content/uploads/2011/02/media_152497_en.pdf": {
+  "title": "The Alternate Nation of Abanindranath Tagore"
+ },
+ "https://jtfs.frim.gov.my/jtfs/article/view/772": {
+  "title": "Effects of age and height on physical and mechanical properties of bamboo",
+  "byline": "Md. Kamruzzaman, Soumen Saha, A. Bose and Nazrul Islam, Journal of Tropical Forest Science"
+ },
+ "https://link.springer.com/content/pdf/10.1557/jmr.2019.117.pdf?error=cookies_not_supported&code=41b67c88-ac92-4bcd-8622-74b7aa4d737d": {
+  "byline": "Felipe Luis Palombini and others, Journal of Materials Research 35(8)",
+  "href": "https://doi.org/10.1557/jmr.2019.117"
+ },
+ "https://jbronline.org/archive/index.php/br/article/download/11/40/91": {
+  "byline": "Nirmal Dhyani, Dwarika Prasad Khali and Rakesh Rawat, Journal of Bamboo and Rattan 25(1)"
+ },
+ "https://collections.vam.ac.uk/item/O458253/": {
+  "title": "Inrō, by Tōrei (V&A, O458253)"
+ },
+ "https://web.archive.org/web/20240716180705/https://www.metmuseum.org/art/collection/search/39858": {
+  "title": "Chess playing in an immortal realm (The Met, 2015.500.6.1)"
+ },
+ "https://web.archive.org/web/20260309211113/https://www.metmuseum.org/art/collection/search/75614": {
+  "title": "Netsuke: Seal in the Form of a Seated Pug-Dog (The Met, 1990.328.24)"
  }
 }

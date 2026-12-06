@@ -34,7 +34,7 @@
 #fig-lang .tl-panel + .tl-panel { margin-top: var(--space-6); }
 #fig-lang[data-tl-on] .tl-panel + .tl-panel { margin-top: 0; }
 #fig-lang[data-tl-on] .tl-lang { display: none; }
-#fig-lang .tl-lang { margin-bottom: var(--space-3); font: 600 var(--text-caption)/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+#fig-lang .tl-lang { margin-bottom: var(--space-3); font: 600 var(--text-label)/1.4 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
 #fig-lang .tl-panel[data-tl="en"] { font-family: var(--font-reading); }
 #fig-lang .tl-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-6); }
 #fig-lang .tl-col { min-width: 0; }
@@ -60,18 +60,17 @@
 #fig-story .sp-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
 #fig-story .sp-cap { flex: 1 0 auto; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: var(--space-3); align-items: start; padding: var(--space-3); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-story .sp-n { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; margin-top: 1px; border: 1.5px solid var(--ink-2); border-radius: 50%; font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); font-variant-numeric: lining-nums; }
-#fig-story .sp-credits { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--space-1) var(--space-3); margin-top: var(--space-4); }
-#fig-story .sp-credits p { margin: 0; font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-2); }
+#fig-story .sp-cap .credit { margin: var(--space-2) 0 0; font: 400 var(--text-caption)/1.5 var(--font-ui); color: var(--ink-2); overflow-wrap: anywhere; }
 #fig-quiz .qz-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); margin: 0; padding: 0; list-style: none; }
 #fig-quiz .qz { display: flex; flex-direction: column; min-width: 0; padding: var(--space-4); border: 1px solid var(--rule); border-top: 2px solid var(--ink-1); border-radius: var(--radius-card); background: var(--raised); }
-#fig-quiz .qz-n { font: 600 var(--text-caption)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: lining-nums; }
+#fig-quiz .qz-n { font: 600 var(--text-label)/1.3 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); font-variant-numeric: lining-nums; }
 #fig-quiz .qz-q { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #fig-quiz .qz-opts { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: auto; padding-top: var(--space-3); }
-#fig-quiz .qz-opts button { display: inline-flex; align-items: center; gap: 8px; min-height: var(--chip-h); padding: 0 14px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--ground); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; text-align: start; }
+#fig-quiz .qz-opts button { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 16px; border: 1px solid var(--rule-strong); border-radius: var(--radius-pill); background: var(--ground); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; text-align: start; }
 #fig-quiz .qz-opts button:hover { border-color: var(--ink-1); }
 #fig-quiz .qz-opts button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
 #fig-quiz .qz-mark:empty { display: none; }
-#fig-quiz .qz-mark { font: 400 var(--text-caption)/1 var(--font-ui); color: var(--ink-2); }
+#fig-quiz .qz-mark { font: 400 var(--text-label)/1 var(--font-ui); color: var(--ink-2); }
 #fig-quiz .qz-ans { margin-top: var(--space-3); }
 #fig-quiz .qz-ans > summary { display: inline-flex; align-items: center; min-height: 2rem; cursor: pointer; font: 500 var(--text-label)/1.3 var(--font-ui); color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
 #fig-quiz .qz-ans[open] > summary { color: var(--ink-2); text-decoration: none; }
@@ -93,9 +92,9 @@
 #fig-words .gl-pic .credit { margin-top: 4px; padding-top: 4px; }
 #fig-words .gl-by + .gl-g { display: block; margin-top: var(--space-2); }
 #fig-words .gl-bn span + span::before { content: " · "; color: var(--ink-3); }
-#fig-words .gl-by { display: block; margin-top: 2px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-words .gl-by { display: block; margin-top: 2px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
 #fig-quiz .qz-ans b { font-weight: 600; }
-@media (pointer: coarse) { #fig-lang .tl-bar button { min-height: var(--segment-h-touch); } #fig-quiz .qz-opts button { min-height: var(--chip-h-touch); } }
+@media (pointer: coarse) { #fig-lang .tl-bar button { min-height: var(--segment-h-touch); } }
 @media (forced-colors: active) { #fig-lang .tl-bar button[aria-pressed="true"] { forced-color-adjust: none; background: Highlight; color: HighlightText; } }
 @media (min-width: 640px) { #fig-story .sp-list { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); } #fig-story .sp:not(.sp-wide) .sp-ph { aspect-ratio: 3 / 4; } #fig-story .sp-wide { grid-column: 1 / -1; } #fig-story .sp-wide .sp-ph { aspect-ratio: 2 / 1; } #fig-words .gl-e { grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: var(--space-3); } }
 @media (min-width: 768px) { #fig-words .gl { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -124,7 +123,7 @@
 <div class="htr" role="group" aria-labelledby="reading-how-h">
 <h3 class="rd-h" id="reading-how-h">How to read this page</h3>
 <p class="rd-d">Every numeral opens a source. Try it on this sentence:</p>
-<p class="htr-demo"><span class="s" data-src="d0917363">On bamboo, a study of varnishes found polyurethane gave the hardest coat, cellulosic varnish the highest gloss, and water-based varnish the least change of colour.</span></p>
+<p class="htr-demo"><span class="s" data-src="c989243d">The Centre’s toolkit says the roots are either collected from forests or bamboo gardens, or purchased.</span></p>
 <ol class="htr-keys">
 <li><span class="htr-k" aria-hidden="true">a</span><span>The numerals after a sentence name its sources, numbered as they first appear on the page and the same in every chapter.</span></li>
 <li><span class="htr-k" aria-hidden="true">b</span><span>Press one, and it opens each source’s own words, quoted exactly.</span></li>
@@ -144,15 +143,15 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-lang" data-script="/monographs/bamboo-root-carving/figures/fig-lang.js" data-facts="f8e26923 f6067161 f9adbba2 21da047e aa40dda1 5728ddd6 1f0fc0a4 29324471 4c2bd000 d9e48d58 04752786 5d978ef4 c84bf7c4 19598dd6 0578cc48 6df8dcda 4eb320ad 0dc097fd 0cd4981f 004828c7 81f5a0f8 1ea98426 0f138b87 427330cf 5eb7cc65 39fba173 3a7c2eb3 fea2b549 10e9e07e c50c93d4" aria-labelledby="fig-lang-t">
+<figure class="kv-fig wide" id="fig-lang" data-script="/monographs/bamboo-root-carving/figures/fig-lang.js" data-facts="f8e26923 f6067161 f9adbba2 21da047e aa40dda1 5728ddd6 1f0fc0a4 29324471 4c2bd000 d9e48d58 04752786 5d978ef4 c84bf7c4 19598dd6 0578cc48 6df8dcda 4eb320ad 0dc097fd 0cd4981f 004828c7 1ea98426 0f138b87 5eb7cc65 39fba173 3a7c2eb3 fea2b549 10e9e07e c50c93d4" aria-labelledby="fig-lang-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-lang-t">The answer, chapter 1’s opening and a student version, in Bengali</h3>
-<p class="chart-dek">Choose a language. In Bengali every numeral stays, and each still opens its source’s own words, in English.</p>
+<p class="chart-dek">The figure opens in Bengali; choose English to read the student version as written. In Bengali every numeral stays, and each still opens its source’s own words, in English.</p>
 </figcaption>
 <div class="fig-body">
-<div class="tl-bar" role="toolbar" aria-label="Language of the passages" hidden><button type="button" data-tl="en" aria-pressed="true">English</button><button type="button" data-tl="bn" aria-pressed="false"><span class="ui" lang="bn" data-script="Beng">বাংলা</span></button></div>
-<p class="tl-note"><span lang="bn" data-script="Beng">বাংলা</span> is KalaVigyan’s machine translation of the English, sentence by sentence, checked by a second reading, not yet by a person who reads the language. Bengali, because it is the language of the toolkit’s hammer and of the months in which the carvers will not cut. The craft’s name, the names of people, places, months and works, every number and every citation stay as they are in English, and quotes stay in English. Bengali script is given for a craft word only where a source on this page prints it, so barak, battal and the chisels’ names stay in Latin letters.</p>
+<div class="tl-bar" role="toolbar" aria-label="Language of the passages" hidden><button type="button" data-tl="en" aria-pressed="false">English</button><button type="button" data-tl="bn" aria-pressed="true"><span class="ui" lang="bn" data-script="Beng">বাংলা</span></button></div>
+<p class="tl-note">The Bengali here is KalaVigyan’s machine translation of the English, sentence by sentence. It has not yet been checked by a reader of Bengali. Bengali, because it is the language of the toolkit’s hammer and of the months in which the carvers will not cut. The craft’s name, the names of people, places, months and works, every number and every citation stay as they are in English, and quotes stay in English. Bengali script is given for a craft word only where a source on this page prints it, so barak, battal and the chisels’ names stay in Latin letters.</p>
 <div class="tl-panel" data-tl="en" lang="en" dir="ltr">
 <p class="tl-lang ui">English</p>
 <div class="tl-cols">
@@ -160,7 +159,7 @@
 <h4 class="tl-h">The answer and one chapter’s opening, in English</h4>
 <p class="tl-d">In English these are the page as written: <a href="#opening">the answer</a> at its top, and the opening of <a href="#answer">chapter 1</a>. Choose <span lang="bn" data-script="Beng">বাংলা</span> to read both, and the student version, in Bengali.</p>
 <h4 class="tl-h">The student version</h4>
-<p class="tl-d">For a reader of 14 to 17: the answer in six plain sentences, then one sentence for each chapter, then four words that can mislead. Each sentence is cited as the page’s are.</p>
+<p class="tl-d">For a reader of 14 to 17: the answer in six plain sentences, then one sentence for each chapter, then two words that can mislead. Each sentence is cited as the page’s are.</p>
 <h4 class="tl-h">The answer, simply</h4>
 <ol class="tl-list">
 <li><span class="s" data-src="f8e26923">Around Agartala, in Tripura, carvers turn bamboo roots, often thought of as waste, into sculptures.</span></li>
@@ -172,11 +171,10 @@
 </ol>
 <h4 class="tl-h">Words that can mislead</h4>
 <dl class="tl-words">
-<div><dt>root</dt><dd><span class="s" data-src="81f5a0f8">In botany the bamboo’s underground stem is the rhizome; roots grow from it at its nodes, and its buds turn into new rhizomes and then culms.</span> <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></dd></div>
 <div><dt>raw</dt><dd><span class="s" data-src="1ea98426 0f138b87">The toolkit calls young bamboo raw, whitish and fibrous; a carver also calls a root raw when it comes wet out of the earth.</span> <a class="kv-figref inline" href="#fig-age-signs" data-fig-ref></a></dd></div>
-<div><dt><i>Rock Battal</i></dt><dd><span class="s" data-src="427330cf">The Rock Battal is the toolkit’s rough chisel, which removes excess material and shapes curves and volumes.</span> <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></dd></div>
 <div><dt>tree</dt><dd><span class="s" data-src="5eb7cc65">Taking bamboo out of the forest law’s definition of a tree frees bamboo grown outside forests from needing permission to be felled or carried, PRS summarised.</span> <a class="kv-figref inline" href="#fig-mkt-law" data-fig-ref></a></dd></div>
 </dl>
+<p class="tl-d">Root and <i>Rock Battal</i> are in the glossary: <a href="#fig-words-rhizome">rhizome</a> and <a href="#fig-words-rock">Rock Battal</a>.</p>
 </div>
 <div class="tl-col">
 <h4 class="tl-h">Then one sentence for each chapter</h4>
@@ -206,7 +204,7 @@
 <h4 class="tl-h">প্রথম অধ্যায়, যেভাবে তা শুরু হয়<a href="#answer">অধ্যায়টি পড়ুন</a></h4>
 <p class="tl-p"><span class="s" data-src="10e9e07e c50c93d4"><span class="tl-en" lang="en" dir="ltr">Tripura</span>-র বাঁশশিল্পের <span class="tl-en" lang="en" dir="ltr">GI</span> আবেদনপত্র, রাজ্যের বাঁশশিল্প নিয়ে একটি গবেষণার মতোই, বাঁশের শিকড়ের শোপিসকে তালিকায় রেখেছে: কাণ্ডসহ বাঁশের শিকড়, নানা ধরনের বাটালি দিয়ে খোদাই করা; আবেদনপত্রটি এর সঙ্গে যোগ করে রাইজোমের শিল্পবস্তু, অর্থাৎ বাঁশের রাইজোম, তার নিজের গড়ন অনুযায়ী আকার দেওয়া।</span> <span class="s" data-src="f6067161">ওপরের বাঁশ কেটে বিক্রি হয়ে গেলে, কারিগরেরা বেলচা, কোদাল আর কুড়ুল দিয়ে মাটি থেকে বাকি থাকা শিকড়টি খুঁড়ে তোলেন।</span></p>
 <h4 class="tl-h">ছাত্রছাত্রীদের জন্য</h4>
-<p class="tl-d">14 থেকে 17 বছরের পাঠকের জন্য: জবাব ছয়টি সহজ বাক্যে, তারপর প্রতিটি অধ্যায়ের জন্য একটি বাক্য, শেষে চারটি শব্দ, যা ভুল বোঝাতে পারে। পাতার বাক্যের মতোই প্রতিটি বাক্যের সূত্র দেওয়া আছে।</p>
+<p class="tl-d">14 থেকে 17 বছরের পাঠকের জন্য: জবাব ছয়টি সহজ বাক্যে, তারপর প্রতিটি অধ্যায়ের জন্য একটি বাক্য, শেষে দুটি শব্দ, যা ভুল বোঝাতে পারে। পাতার বাক্যের মতোই প্রতিটি বাক্যের সূত্র দেওয়া আছে।</p>
 <h4 class="tl-h">জবাব, সহজ করে</h4>
 <ol class="tl-list">
 <li><span class="s" data-src="f8e26923"><span class="tl-en" lang="en" dir="ltr">Tripura</span>-র <span class="tl-en" lang="en" dir="ltr">Agartala</span>-র আশেপাশে কারিগরেরা বাঁশের শিকড়, যাকে প্রায়ই বর্জ্য ভাবা হয়, তা দিয়ে ভাস্কর্য গড়েন।</span></li>
@@ -218,11 +216,10 @@
 </ol>
 <h4 class="tl-h">যে শব্দগুলো ভুল বোঝাতে পারে</h4>
 <dl class="tl-words">
-<div><dt>শিকড় (<span class="tl-en" lang="en" dir="ltr">root</span>)</dt><dd><span class="s" data-src="81f5a0f8">উদ্ভিদবিদ্যায় বাঁশের মাটির নিচের অংশের নাম রাইজোম: তার গাঁট থেকে শিকড় বেরোয়, আর তার কুঁড়ি থেকে নতুন রাইজোম, পরে কাণ্ড জন্মায়।</span> <a class="kv-figref inline" href="#fig-answer" data-fig-ref dir="ltr"></a></dd></div>
 <div><dt>কাঁচা (<span class="tl-en" lang="en" dir="ltr">raw</span>)</dt><dd><span class="s" data-src="1ea98426 0f138b87"><span class="tl-en" lang="en" dir="ltr">toolkit</span> কম বয়সের বাঁশকে কাঁচা বলে: সাদাটে আর আঁশযুক্ত; এক কারিগর মাটি থেকে সদ্য তোলা ভেজা শিকড়কেও কাঁচা বলেন।</span> <a class="kv-figref inline" href="#fig-age-signs" data-fig-ref dir="ltr"></a></dd></div>
-<div><dt><span class="tl-en" lang="en" dir="ltr">Rock Battal</span></dt><dd><span class="s" data-src="427330cf"><span class="tl-en" lang="en" dir="ltr">Rock Battal</span> হলো <span class="tl-en" lang="en" dir="ltr">toolkit</span>-এর অমসৃণ খোদাইয়ের বাটালি, যা বাড়তি অংশ সরায় আর বাঁক ও আয়তন গড়ে।</span> <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref dir="ltr"></a></dd></div>
 <div><dt>গাছ (<span class="tl-en" lang="en" dir="ltr">tree</span>)</dt><dd><span class="s" data-src="5eb7cc65">বন আইনে গাছের সংজ্ঞা থেকে বাঁশকে বাদ দিলে বনের বাইরে জন্মানো বাঁশ কাটতে বা নিয়ে যেতে আর অনুমতি লাগে না, <span class="tl-en" lang="en" dir="ltr">PRS</span> এমনই সারসংক্ষেপ করেছে।</span> <a class="kv-figref inline" href="#fig-mkt-law" data-fig-ref dir="ltr"></a></dd></div>
 </dl>
+<p class="tl-d">শিকড় (<span class="tl-en" lang="en" dir="ltr">root</span>) আর <span class="tl-en" lang="en" dir="ltr">Rock Battal</span> শব্দকোষে আছে: <a href="#fig-words-rhizome" lang="en" dir="ltr">rhizome</a>, <a href="#fig-words-rock" lang="en" dir="ltr">Rock Battal</a>।</p>
 </div>
 <div class="tl-col">
 <h4 class="tl-h">তারপর প্রতিটি অধ্যায়ের জন্য একটি বাক্য</h4>
@@ -252,18 +249,18 @@
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-words" data-script="/monographs/bamboo-root-carving/figures/fig-words.js" data-facts="4c2bd000 981ac09c 81f5a0f8 6fb56279 9d7a96e3 d69924ca 04752786 d9e48d58 aa300d55 e89d4d65 be9efd47 0578cc48 6137e001 427330cf ef595275 dcb17a74 53653eda c363ca52 01a9e587 9b06e749 c84bf7c4 1ea98426 1f0fc0a4 b97ce856 00938c0c 77bd9b84 1a0c6ec6 17a2527e" aria-labelledby="fig-words-t">
+<figure class="kv-fig wide" id="fig-words" data-script="/monographs/bamboo-root-carving/figures/fig-words.js" data-facts="4c2bd000 981ac09c 81f5a0f8 6fb56279 9d7a96e3 d69924ca 04752786 d9e48d58 aa300d55 e89d4d65 be9efd47 0578cc48 6137e001 427330cf ef595275 dcb17a74 53653eda c363ca52 01a9e587 9b06e749 c84bf7c4 1ea98426 1f0fc0a4 b97ce856 00938c0c b54e1204 1a0c6ec6 17a2527e" aria-labelledby="fig-words-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-words-t">Words of the root and the bench: 30 terms, each glossed in its source’s words</h3>
-<p class="chart-dek">Each word is glossed in a phrase from its source, named beneath it, with the figure that tells more. Bengali script is given only where a source prints the word: the toolkit’s hammer, and Abanindranath’s found figures. Where sources disagree over a word, <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a> quotes each reading.</p>
+<p class="chart-dek">Each word is glossed in a phrase from its source, named beneath it, with the figure that tells more. Bengali script is given only where a source prints the word: the toolkit’s hammer. Where sources disagree over a word, <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a> quotes each reading.</p>
 </figcaption>
 <div class="fig-body">
 <div class="fig-key" role="toolbar" aria-label="Show one kind of word"><button type="button" aria-pressed="true" data-kind="all">All <b>30</b></button><button type="button" aria-pressed="false" data-kind="plant">The plant <b>11</b></button><button type="button" aria-pressed="false" data-kind="tool">Tools <b>11</b></button><button type="button" aria-pressed="false" data-kind="work">Work, keeping and places <b>8</b></button></div>
 <dl class="gl">
 <div class="gl-e" data-kind="plant"><dt><i>barak</i>, <i>bari</i>, <i>miritinga</i>, <i>muli</i></dt><dd><span class="gl-g"><span class="s" data-src="4c2bd000">Tripura’s names for <i class="bot">Bambusa balcooa</i>, <i class="bot">B. polymorpha</i>, <i class="bot">B. tulda</i> and <i class="bot">Melocanna baccifera</i></span></span><span class="gl-by">a National Mission on Bamboo Applications manual · <a class="kv-figref inline" href="#fig-barak-names" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="plant"><dt><i>bhaluka</i>, <i>balku bans</i>, <i>boro bans</i></dt><dd><span class="gl-g"><span class="s" data-src="981ac09c">barak’s names in Assam, West Bengal and North Bengal; also female bamboo</span></span><span class="gl-by">a profile of the species · <a class="kv-figref inline" href="#fig-barak-names" data-fig-ref></a></span></dd></div>
-<div class="gl-e" data-kind="plant"><dt>rhizome</dt><dd><span class="gl-g"><span class="s" data-src="81f5a0f8">the underground portion of the bamboo, its structural foundation and a food reserve</span></span><span class="gl-by">a bamboo cultivation manual · <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="plant" id="fig-words-rhizome"><dt>rhizome</dt><dd><span class="gl-g"><span class="s" data-src="81f5a0f8">the underground portion of the bamboo, its structural foundation and a food reserve</span></span><span class="gl-by">a bamboo cultivation manual · <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="plant"><dt>rhizome neck</dt><dd><span class="gl-g"><span class="s" data-src="6fb56279">the shorter, obconical part that joins a new rhizome to its mother rhizome</span></span><span class="gl-by">a review of bamboos grown in the tropics · <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="plant"><dt>culm</dt><dd><span class="gl-g"><span class="s" data-src="9d7a96e3">the bamboo’s stem, which mostly reaches its full height within one year and grows no taller</span></span><span class="gl-by">the same review · <a class="kv-figref inline" href="#fig-barak-rise" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="plant"><dt>sympodial, clumping</dt><dd><span class="gl-g"><span class="s" data-src="d69924ca">a bamboo whose rhizome extends only up to 5.2 m under the soil, so it grows in a clump</span></span><span class="gl-by">the same review · <a class="kv-figref inline" href="#fig-barak-clump" data-fig-ref></a></span></dd></div>
@@ -275,7 +272,7 @@
 <div class="gl-e" data-kind="tool"><dt><i>battal</i></dt><dd><span class="gl-g"><span class="s" data-src="be9efd47">the toolkit’s word for its chisels, from the Ek inch Plain Battal to the Ek Suta Khail Battal</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt>plain, khail, rag</dt><dd><span class="gl-g"><span class="s" data-src="0578cc48">three types of chisel, which a carver also calls flat, gouge and rough</span></span><span class="gl-by">a carver, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt><i>Plain Battal</i></dt><dd><span class="gl-g"><span class="s" data-src="6137e001">the chisel that defines the sculpture’s major planes, such as the face, torso and base</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-steps" data-fig-ref></a></span></dd></div>
-<div class="gl-e" data-kind="tool"><dt><i>Rock Battal</i></dt><dd><span class="gl-g"><span class="s" data-src="427330cf">rough chisels that remove excess material and shape curves and volumes</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="tool" id="fig-words-rock"><dt><i>Rock Battal</i></dt><dd><span class="gl-g"><span class="s" data-src="427330cf">rough chisels that remove excess material and shape curves and volumes</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt><i>Khail Battal</i>, half and full</dt><dd><span class="gl-g"><span class="s" data-src="ef595275">the half khail for fine curved detailing and controlled grooves, the full khail for very fine curved finishing</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-edges" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt><i>suta</i></dt><dd><span class="gl-g"><span class="s" data-src="dcb17a74">a thread: there are chisels of two-thread and three-thread types</span></span><span class="gl-by">a carver, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-mk-inch" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt>three-by-four inch</dt><dd><span class="gl-g"><span class="s" data-src="dcb17a74">a chisel one-fourth less than one inch</span></span><span class="gl-by">a carver, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-mk-inch" data-fig-ref></a></span></dd></div>
@@ -284,11 +281,11 @@
 <div class="gl-e" data-kind="tool"><dt><i>Selet Pathar</i>, <i>San Pathar</i></dt><dd><span class="gl-g"><span class="s" data-src="01a9e587">stones for sharpening tools or smoothing edges, and for sharpening and refining tool edges</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-mk-life" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="tool"><dt><i>dao</i></dt><dd><span class="gl-g"><span class="s" data-src="9b06e749">a machete, which cuts off a root’s thick side roots</span></span><span class="gl-by">a carver, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>Boishakh, Joistho</dt><dd><span class="gl-g"><span class="s" data-src="c84bf7c4">the summer and early monsoon months, in which bamboo is best not cut</span></span><span class="gl-by">a carver, at the Centre’s workshop · <a class="kv-figref inline" href="#fig-harvest-year" data-fig-ref></a></span></dd></div>
-<div class="gl-e" data-kind="work"><dt>mature, raw</dt><dd><span class="gl-g"><span class="s" data-src="1ea98426">mature bamboo darker, smooth, heavier and denser; raw bamboo whitish and fibrous</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-age-signs" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="work"><dt>mature</dt><dd><span class="gl-g"><span class="s" data-src="1ea98426">bamboo that is darker, smooth, heavier and denser</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-age-signs" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>Fevicol</dt><dd><span class="gl-g"><span class="s" data-src="1f0fc0a4">a glue, diluted with water to strengthen the surface and seal its pores before varnishing</span></span><span class="gl-by">the Centre’s toolkit documentation · <a class="kv-figref inline" href="#fig-keep-finish" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>bamboo filling</dt><dd><span class="gl-g"><span class="s" data-src="b97ce856">a mixture of bamboo dust and glue, among the craft’s raw materials</span></span><span class="gl-by">the Tripura Bamboo Craft GI application · <a class="kv-figref inline" href="#fig-mk-mend" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>bamboo borer</dt><dd><span class="gl-g"><span class="s" data-src="00938c0c"><i class="bot">Dinoderus minutus</i>, which enters felled culms through wounds, cracks and cut ends</span></span><span class="gl-by">CABI’s datasheet · <a class="kv-figref inline" href="#fig-keep-borer" data-fig-ref></a></span></dd></div>
-<div class="gl-e" data-kind="work"><dt>Kutum Katum<span class="gl-bn"><span lang="bn" data-script="Beng">কুটুম কাটাম</span></span></dt><dd><span class="gl-g"><span class="s" data-src="77bd9b84">small sculptures Abanindranath Tagore made from found roots, branches and twigs, with minimal intervention</span></span><span class="gl-by">the National Gallery of Modern Art; Bengali Wikipedia prints the name · <a class="kv-figref inline" href="#fig-hist-kutum" data-fig-ref></a></span></dd></div>
+<div class="gl-e" data-kind="work"><dt>Kutum Katum</dt><dd><span class="gl-g"><span class="s" data-src="b54e1204">Abanindranath’s found-wood toys, his relatives-in-wood of 1940 to 1950, small sculptures from the last ten years of his life</span></span><span class="gl-by">Debashish Banerji’s essay · <a class="kv-figref inline" href="#fig-hist-kutum" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>BCDI</dt><dd><span class="gl-g"><span class="s" data-src="1a0c6ec6">the Bamboo and Cane Development Institute, set up at Agartala in 1974 by the Development Commissioner (Handicrafts)</span></span><span class="gl-by">the Development Commissioner (Handicrafts) · <a class="kv-figref inline" href="#fig-differ" data-fig-ref></a></span></dd></div>
 <div class="gl-e" data-kind="work"><dt>Purbasha</dt><dd><span class="gl-g"><span class="s" data-src="17a2527e">the brand of the Tripura Handloom and Handicrafts Development Corporation, a Government of Tripura enterprise</span></span><span class="gl-by">THHDC · <a class="kv-figref inline" href="#fig-mkt-one" data-fig-ref></a></span></dd></div>
 </dl>
@@ -305,16 +302,15 @@
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
 <h3 class="chart-title" id="fig-story-t">From the clump to the carved head, in four photographs</h3>
-<p class="chart-dek">Four photographs, each of the step it names: a barak clump, a young culm, a culm’s rooted foot and a finished head from Tripura. The dug rhizome is in <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a>. No photograph of a Tripura root being dug or carved is held, so those steps are shown by the plant and the piece. Each step links to the figure that tells it.</p>
+<p class="chart-dek">Four photographs, each of the step it names: a clump recorded as barak, a young barak culm, the rooted foot of an unnamed bamboo, and a finished head from Tripura. The dug rhizome is in <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a>. No photograph of a Tripura root being dug or carved is held, so those steps are shown by the plant and the piece. Each step links to the figure that tells it.</p>
 </figcaption>
 <div class="fig-body">
 <ol class="sp-list">
-<li class="sp sp-wide"><figure class="sp-f" id="fig-story-p1"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-960.jpg 960w" sizes="(min-width: 1200px) 1000px, 100vw" width="960" height="1707" alt="A dense clump of tall bamboo culms, ground to crown, with dry leaves on the ground." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">1</span><p><span class="vh">Step 1 of 4. </span>A clump recorded as barak, at Bally, West Bengal: the plant whose base is carved <a class="kv-figref inline" href="#fig-barak-clump" data-fig-ref></a></p></figcaption></figure></li>
-<li class="sp"><figure class="sp-f" id="fig-story-p2"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-960.jpg 960w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="960" height="1280" alt="A young bamboo culm wrapped in brown, mottled sheaths, among green leaves." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">2</span><p><span class="vh">Step 2 of 4. </span>A young barak culm in its sheaths, Namchi, Sikkim: the carvers wait until new shoots have leafed <a class="kv-figref inline" href="#fig-harvest-year" data-fig-ref></a></p></figcaption></figure></li>
-<li class="sp"><figure class="sp-f" id="fig-story-p3"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-500.jpg" srcset="/monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-500.jpg 500w, /monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-960.jpg 681w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="681" height="1024" alt="The thick, pale base of a bamboo culm, its lowest nodes skirted with dense brown roots." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">3</span><p><span class="vh">Step 3 of 4. </span>Roots crowd a culm’s lowest nodes, at its foot: the part left in the ground once the culm is cut and sold <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></p></figcaption></figure></li>
-<li class="sp"><figure class="sp-f" id="fig-story-p5"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-500.jpg" srcset="/monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-500.jpg 500w, /monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-960.jpg 960w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="960" height="1280" alt="A carved head with an open mouth, in bamboo root, its fine roots standing up as hair above a carved neck." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">4</span><p><span class="vh">Step 4 of 4. </span>A carved head from Tripura, its roots kept as hair <a class="kv-figref inline" href="#fig-work-pieces" data-fig-ref></a></p></figcaption></figure></li>
+<li class="sp sp-wide"><figure class="sp-f" id="fig-story-p1"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-clump-west-bengal-960.jpg 960w" sizes="(min-width: 1200px) 1000px, 100vw" width="960" height="1707" alt="A dense clump of tall bamboo culms, ground to crown, with dry leaves on the ground." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">1</span><div><p><span class="vh">Step 1 of 4. </span>A clump recorded as barak at Bally, West Bengal, its identification not yet confirmed: the plant whose base is carved <a class="kv-figref inline" href="#fig-barak-clump" data-fig-ref></a></p><p class="credit" data-credit="barak-bamboo-clump-west-bengal"></p></div></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p2"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-500.jpg" srcset="/monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-500.jpg 500w, /monographs/bamboo-root-carving/img/barak-bamboo-culm-sikkim-960.jpg 960w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="960" height="1280" alt="A young bamboo culm wrapped in brown, mottled sheaths, among green leaves." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">2</span><div><p><span class="vh">Step 2 of 4. </span>A young barak culm in its sheaths, Namchi, Sikkim: the carvers wait until new shoots have leafed <a class="kv-figref inline" href="#fig-harvest-year" data-fig-ref></a></p><p class="credit" data-credit="barak-bamboo-culm-sikkim"></p></div></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p3"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-500.jpg" srcset="/monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-500.jpg 500w, /monographs/bamboo-root-carving/img/bamboo-culm-base-roots-philippines-960.jpg 681w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="681" height="1024" alt="The thick, pale base of a bamboo culm, its lowest nodes skirted with dense brown roots." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">3</span><div><p><span class="vh">Step 3 of 4. </span>An unnamed bamboo from the Philippines, its species not recorded: roots crowd the lowest nodes of a culm’s foot, the part a Tripura carver digs once the culm above is cut and sold <a class="kv-figref inline" href="#fig-answer" data-fig-ref></a></p><p class="credit" data-credit="bamboo-culm-base-roots-philippines"></p></div></figcaption></figure></li>
+<li class="sp"><figure class="sp-f" id="fig-story-p5"><div class="sp-ph"><img src="/monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-500.jpg" srcset="/monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-500.jpg 500w, /monographs/bamboo-root-carving/img/tripura-bamboo-root-idol-960.jpg 960w" sizes="(min-width: 1200px) 330px, (min-width: 640px) 31vw, 100vw" width="960" height="1280" alt="A carved head with an open mouth, in bamboo root, its fine roots standing up as hair above a carved neck." loading="lazy" decoding="async"></div><figcaption class="sp-cap"><span class="sp-n" aria-hidden="true">4</span><div><p><span class="vh">Step 4 of 4. </span>A carved head from Tripura, its roots kept as hair <a class="kv-figref inline" href="#fig-work-pieces" data-fig-ref></a></p><p class="credit" data-credit="tripura-bamboo-root-idol"></p></div></figcaption></figure></li>
 </ol>
-<div class="sp-credits"><p>Step 1:</p><p class="credit" data-credit="barak-bamboo-clump-west-bengal"></p><p>Step 2:</p><p class="credit" data-credit="barak-bamboo-culm-sikkim"></p><p>Step 3:</p><p class="credit" data-credit="bamboo-culm-base-roots-philippines"></p><p>Step 4:</p><p class="credit" data-credit="tripura-bamboo-root-idol"></p></div>
 </div>
 </figure>
 </div>
