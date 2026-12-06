@@ -1,0 +1,510 @@
+<section class="kv-part kv-ch-part" id="differ" data-label="Where the sources differ" data-rail="Differ" aria-labelledby="differ-h">
+<style>
+#fig-differ .fig-key { margin-bottom: var(--space-5); }
+#fig-differ .fig-key button { min-height: var(--target); padding: 8px 14px; line-height: 1.25; text-align: start; }
+#fig-differ .fig-scroll { overflow-x: auto; background: linear-gradient(to right, var(--raised) 30%, transparent) left center / 32px 100% no-repeat local, linear-gradient(to left, var(--raised) 30%, transparent) right center / 32px 100% no-repeat local, radial-gradient(farthest-side at 0 50%, color-mix(in srgb, var(--ink-1) 22%, transparent), transparent) left center / 12px 100% no-repeat scroll, radial-gradient(farthest-side at 100% 50%, color-mix(in srgb, var(--ink-1) 22%, transparent), transparent) right center / 12px 100% no-repeat scroll; }
+#fig-differ .dr-board { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-5); }
+#fig-differ .dr-board > * { min-width: 0; }
+#fig-differ .dr-card { min-width: 0; padding: var(--space-5) var(--space-4) var(--space-4); border: 1px solid var(--rule); border-inline-start: 2px solid var(--madder); border-radius: var(--radius-card); background: var(--raised); }
+#fig-differ .dr-card[hidden] { display: none; }
+#fig-differ .dr-card:first-child { border-top: 2px solid var(--madder); }
+#fig-differ .dr-q { font: 500 var(--text-h4)/1.3 var(--font-ui); color: var(--ink-1); }
+#fig-differ .dr-s { margin-top: var(--space-2); font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#fig-differ .dr-reads { display: grid; gap: 0; margin: var(--space-4) 0 0; padding: 0; list-style: none; }
+#fig-differ .dr-read { min-width: 0; }
+#fig-differ .dr-read + .dr-read::before, #fig-differ .dr-rest .dr-read:first-child::before { content: ""; display: block; height: 8px; margin-block: var(--space-3); background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); }
+#fig-differ .dr-v { font: 400 1.125rem/1.3 var(--font-headline); color: var(--ink-1); }
+#fig-differ .dr-quote { margin: 4px 0 0; font: italic 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); overflow-wrap: anywhere; }
+#fig-differ .dr-quote p + p { margin-top: 4px; }
+#fig-differ .dr-quote p::before { content: "\201C"; }
+#fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-t { width: 100%; margin-top: 6px; border-collapse: collapse; font: normal 400 var(--text-label)/1.35 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#fig-differ .dr-t caption { caption-side: top; text-align: start; padding-bottom: 4px; font: italic 400 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-t th, #fig-differ .dr-t td { padding: 4px 8px 4px 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: bottom; }
+#fig-differ .dr-t thead th { font-weight: 500; color: var(--ink-2); }
+#fig-differ .dr-t tbody th { font-weight: 400; white-space: normal; min-width: 4.5em; }
+#fig-differ .dr-t td { white-space: nowrap; }
+#fig-differ .dr-t { overflow-wrap: normal; }
+#fig-differ .dr-by { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
+#fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-rest { margin-top: 0; }
+#fig-differ .dr-more { margin-top: var(--space-3); }
+#fig-differ .dr-more > summary { display: flex; align-items: center; gap: var(--space-2); min-height: 44px; padding-block: var(--space-2); border-top: 1px solid var(--rule); font: 500 var(--text-ui)/1.3 var(--font-ui); color: var(--indigo); cursor: pointer; list-style: none; }
+#fig-differ .dr-more > summary::-webkit-details-marker { display: none; }
+#fig-differ .dr-more > summary::before { content: ""; flex: none; width: 8px; height: 8px; border-inline-end: 1.5px solid currentColor; border-block-end: 1.5px solid currentColor; transform: rotate(-45deg); }
+#fig-differ .dr-more[open] > summary::before { transform: rotate(45deg); }
+#fig-differ .dr-more > summary:hover { color: var(--indigo-hover); }
+#fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: var(--space-5) 0 0; padding: 0; list-style: none; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-also { margin-top: var(--space-3); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-legend li { display: block; position: relative; padding-inline-start: 30px; }
+#fig-differ .dr-legend i { position: absolute; inset-inline-start: 0; top: 0.3em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
+#differ { margin-top: var(--space-8); }
+#differ .df-lead { max-width: 62ch; margin-top: var(--space-3); font: 400 var(--text-body)/var(--lh-body) var(--font-reading); color: var(--ink-1); }
+#differ .df-h { padding-top: var(--space-6); border-top: 1px solid var(--ink-1); font: 500 var(--text-h3)/var(--lh-h3) var(--font-reading); letter-spacing: var(--track-h3); color: var(--ink-1); }
+@media (min-width: 640px) { #fig-differ .dr-t tbody th { white-space: nowrap; } }
+@media (min-width: 1024px) { #fig-differ .dr-board { display: block; column-count: 2; column-gap: var(--space-5); } #fig-differ .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } #fig-differ .dr-board.dr-mason { display: grid; column-count: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: 1px; column-gap: var(--space-5); row-gap: 0; align-items: start; } #fig-differ .dr-mason .dr-card { margin-bottom: 0; } }
+@supports selector(::details-content) { @media (min-width: 1024px) { #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } } }
+@media print { #fig-differ .dr-board.dr-mason { display: block; } #fig-differ .dr-mason .dr-card { margin-bottom: var(--space-5); } #fig-differ .fig-key { display: none; } #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board { display: grid; column-count: auto; } }
+</style>
+<div class="spread">
+<div class="main">
+<h3 class="df-h" id="differ-h">Where the sources differ</h3>
+<p class="df-lead">Thirty-seven times on this page, two or more published sources give different readings of one thing: a size, an age, a season, a count or an order of work. Each card sets the readings out in their sources’ own words and settles none; most link the figure that draws the question.</p>
+</div>
+</div>
+
+<div class="spread">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/bamboo-root-carving/figures/fig-differ.js" data-facts="c84bf7c4 a133e8b1 fa743463 fecb77fe c32c3e1b edb24549 6369c0b1 21da047e 302a40b2 31fae4c3 5d978ef4 b1605a31 2a396b72 2d4f9fd6 647734d7 6fde458f 30046ff3 9d2f86a3 209dddfd 3a72c656 f351fe95 0a268a6a a9a1c7cd f9adbba2 a07aa38c ac858481 04f9eb17 6d26b340 9b927c37 49046b2e 061e16a9 699f326a 516e39a1 a6ecceb5 65f09b58 ea5c4ae8 8430d898 c1056024 cd7d7516 60855105 d8436eeb 234b6f97 63a3cb1e f61c1ab0 5dca8ddf 125008fb 3ea4eaa7 303163d4 afddb179 6c7d1194 57f18a9b 1c097bdd 48118722 a367e5b8 6fdc3f3f 0578cc48 ce7ce17d be9efd47 39fba173 f6067161 d6fef5df 03b2ca4e 9b06e749 c4950504 ca9576b7 249fb3da 9c25de4f 1f0fc0a4 5728ddd6 c9aa0c27 89d6f9e5 4d754200 18184945 843993fa a260d190 3fca25b4 cf6018ae 94119c7f 8877ec4a 8ef4134a 0e3d7ebb 943e11ed 53eb4e6c ec81f586 f39ab424 54d32f59 3ebad910 54758bf2 1a0c6ec6 40b42c70 f8e26923 456760eb cb6706d8 b3a46027 0dc097fd c21b5fbe 658a0375 02f19fd1 e9f609ee f2acd721 24c25af5" aria-labelledby="fig-differ-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-differ-t">37 questions on which the sources disagree, in four groups</h3>
+<p class="chart-dek">Choose a part of the page to see only its disagreements. The board opens on when to cut, the rule the carvers’ year turns on.</p>
+</figcaption>
+<div class="fig-body">
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>37</b></button><button type="button" aria-pressed="false" data-group="age">Age and season <b>5</b></button><button type="button" aria-pressed="false" data-group="plant">The plant <b>17</b></button><button type="button" aria-pressed="false" data-group="making">Making and keeping <b>10</b></button><button type="button" aria-pressed="false" data-group="record">Land, people and record <b>5</b></button></div>
+<div class="dr-board" id="fig-differ-board">
+<article class="dr-card" data-group="age" id="fig-differ-season" aria-labelledby="fig-differ-season-h">
+<h4 class="dr-q" id="fig-differ-season-h">When should bamboo be cut?</h4>
+<p class="dr-s"><span class="s" data-src="c84bf7c4 a133e8b1 fa743463">A carver says bamboo is best not cut in Boishakh and Joistho, when it holds too much rainwater; a preservation review says to harvest during or after the rainy season, because dry-season starch invites fungi; and the Jorhat study of Bambusa tulda says October to January.</span> <span class="s" data-src="fecb77fe c32c3e1b">A preservation manual warns against felling in the growth season, which normally coincides with the monsoon, and PROSEA says mature barak culms are generally harvested in the dry season.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Not in Boishakh and Joistho</p><blockquote class="dr-quote"><p>They wait until the new shoots have grown and developed leaves, which indicates that the older bamboo is fully matured and ready.</p><p>It is best not to cut the bamboo during the months of Boishakh and Joistho (summer/early monsoon) because the bamboo contains too much water from the rain, making it soft and prone to fungal infections.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 4</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">During or after the rains</p><blockquote class="dr-quote"><p>Durability is affected by the seasons. During the dry seasons, susceptibility to attack by fungi is greater because of the increased starch content. Thus, the right time to harvest is during or after the rainy season.</p></blockquote><p class="dr-by">Eco-friendly preservation of bamboo species: Traditional to modern…, 2026, p. 10607, Good harvesting practices</p></li>
+<li class="dr-read"><p class="dr-v">October to January</p><blockquote class="dr-quote"><p>Harvesting of bamboo may be done from October onwards till January as carbohydrates and moisture contents are least during these months.</p><p>From the analysis of carbohydrates and moisture contents it was found that amount of sugar, starch and moisture contents decreases during winter season and the corresponding powder post beetle attack on the harvested bamboo culms were also found to be deceased during this period.</p></blockquote><p class="dr-by">Analysis of Carbohydrate, Moisture Content and Specific Gravity of…, 2017, p. 282, Conclusions</p></li>
+<li class="dr-read"><p class="dr-v">Not in the monsoon’s growth season</p><blockquote class="dr-quote"><p>Felling in the growth season: In this period, normally coinciding with the monsoon, starch content and moisture is higher. Also, new shoots emerge at this time, and felling operations can damage or destroy shoots.</p></blockquote><p class="dr-by">Preservation of Bamboo: training manual (National Mission on Bamboo…, 2009, lines 494-497, Good harvesting practices: avoid</p></li>
+<li class="dr-read"><p class="dr-v">Mature culms in the dry season</p><blockquote class="dr-quote"><p>Mature culms (yellowish) are generally harvested during the dry season by cutting them close to the ground level. Young shoots are usually harvested during the rainy season.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Harvesting, paragraph 29</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-harvest-year" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="age" id="fig-differ-damp" aria-labelledby="fig-differ-damp-h">
+<h4 class="dr-q" id="fig-differ-damp-h">Do heat and damp matter?</h4>
+<p class="dr-s"><span class="s" data-src="edb24549 6369c0b1">Asked about extreme heat and moisture, a carver said they cause no trouble, only the season for cutting does, while a preservation manual gives 40 to 80 per cent moisture and 25 to 35 °C as ideal for fungi.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">No trouble, but a season for cutting</p><blockquote class="dr-quote"><p>When asked if extreme temperatures or moisture cause issues, the artisan notes that it does not, but there is a specific season for cutting.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 3</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Fungi thrive at 40 to 80 per cent, 25 to 35 °C</p><blockquote class="dr-quote"><p>Moisture content: Fungi thrive in humid environments. A moisture level of 40 to 80% is ideal for rapid growth. Dry bamboo with moisture below 20% does not promote fungal growth.</p><p>Temperature: Between 25 C to 35 C is ideal for fungal growth.</p></blockquote><p class="dr-by">Preservation of Bamboo: training manual (National Mission on Bamboo…, 2009, lines 430-432, Factors aiding biological degradation; line 439, Factors aiding biological degradation</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-keep-sun" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="age" id="fig-differ-mature" aria-labelledby="fig-differ-mature-h">
+<h4 class="dr-q" id="fig-differ-mature-h">When is a culm mature?</h4>
+<p class="dr-s"><span class="s" data-src="21da047e 302a40b2 31fae4c3">The carvers take bamboo of at least 3 years; PROSEA says a barak culm becomes mature in 3 to 4 years; a bamboo manual says a culm matures in its fourth year, when it reaches peak strength.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">At least 3 years</p><blockquote class="dr-quote"><p>The artisan ensures the bamboo is mature (minimum 3 years old).</p><p>Immature bamboo is avoided as it may crack, decay, or get damaged by insects.</p></blockquote><p class="dr-by">Tripura Bamboo Root Carving: toolkit documentation, First Craft…, 2026, Process, step 1</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">In 3 to 4 years</p><blockquote class="dr-quote"><p>The shoots of B. balcooa emerge above the ground during the rainy season and reach full culm length within 2-3 months. The lateral branches develop simultaneously with the elongation of the culm. A culm becomes mature in 3-4 years.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Growth and development, paragraph 16</p></li>
+<li class="dr-read"><p class="dr-v">In its fourth year</p><blockquote class="dr-quote"><p>The culm emerges from the ground as a shoot. It then grows fast and turns woody, reaching its full height and girth within 80-110 days. The culm matures in its forth year, by which time it also reaches its peak strength. After the fifth year it becomes increasingly brittle and weak.</p></blockquote><p class="dr-by">Cultivating Bamboo: training manual (National Mission on Bamboo…, 2018, lines 271-274, The bamboo plant: culm</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-years" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="age" id="fig-differ-ripe" aria-labelledby="fig-differ-ripe-h">
+<h4 class="dr-q" id="fig-differ-ripe-h">What shows a root is mature?</h4>
+<p class="dr-s"><span class="s" data-src="5d978ef4 b1605a31">Asked how a root shows it is mature, the carvers look for thick roots on both sides where new shoots come up, while one also says its roots become thinner and its colour changes.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Thick roots on both sides</p><blockquote class="dr-quote"><p>To check if a bamboo root is mature, the artisan looks for thick roots on both sides where new bamboo shoots emerge.</p><p>If all the roots have sprouted and new bamboo has grown, then it is matured.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a root…, 2026, Part 2</p><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on choosing a root</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Thinner roots, a changed colour</p><blockquote class="dr-quote"><p>Many signs—roots become thinner, color changes, and when cut, mature bamboo gives a smooth finish.</p><p>We can tell by looking if the bamboo is mature. If mature, it has a different color and no outer roughness.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on maturity; Speaker 2, on choosing raw material</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-signs" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="age" id="fig-differ-firstcut" aria-labelledby="fig-differ-firstcut-h">
+<h4 class="dr-q" id="fig-differ-firstcut-h">When can a new clump first be cut?</h4>
+<p class="dr-s"><span class="s" data-src="2a396b72 2d4f9fd6">PROSEA advises starting to harvest a planted barak clump about 6 years after planting, while an Assam account says offsets give a first harvest in four to five years and seedlings in seven.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">About 6 years after planting</p><blockquote class="dr-quote"><p>It seems advisable to start harvesting mature culms about 6 years after planting; selective cutting may encourage new culms to develop.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Growth and development, paragraph 16</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">4 to 5 years from offsets, 7 from seed</p><blockquote class="dr-quote"><p>Multiplication of bamboo from offsets takes four to five years to get yield first harvest. But when multiplication is raised through seedlings then it takes seven years to get the first yield.</p></blockquote><p class="dr-by">Bambusa balcooa Roxb: A farmer's species of choice in Assam (Ritashree…, 2020, p. 124, Agroforestry with B balcooa</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-rise" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-size" aria-labelledby="fig-differ-size-h">
+<h4 class="dr-q" id="fig-differ-size-h">How big does barak grow?</h4>
+<p class="dr-s"><span class="s" data-src="647734d7 6fde458f 30046ff3">PROSEA gives barak’s culms (5-)17.5(-30) m tall and 2.5 to 10 cm across near the base, a materials study 16 to 25 m and 7 to 15 cm, and a Bangladesh trial culms levelling off at about 23 m and 8 cm.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">(5-)17.5(-30) m, 2.5 to 10 cm across</p><blockquote class="dr-quote"><p>A densely tufted, sympodial bamboo. Culm erect with pendulous tip, (5-)17.5(-30) m tall, 2.5-10 cm in diameter near the base, wall more than 2 cm thick, dirty silvery-brown pubescent;</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Description, paragraph 14</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">16 to 25 m, 7 to 15 cm</p><blockquote class="dr-quote"><p>Bambusa balcooa, a tropical clumping bamboo native to India and Indo-China, grows 16-25 m tall with culm diameters of 7-15 cm</p></blockquote><p class="dr-by">Physical and mechanical properties of Bambusa balcooa scrimbers…, 2026, p. 23, Introduction</p></li>
+<li class="dr-read"><p class="dr-v">About 23 m, about 8 cm</p><blockquote class="dr-quote"><p>The average culm length increased almost linearly from 2.5 m in the first year to about 23 m in the 7th year and remained constant at about 22 m in the following years.</p><p>The average culm diameter increased linearly from 1.5 cm in the first year to a constant maximum of about 8 cm from the 7th year onwards.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Growth and development, paragraph 16</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-wall" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-growth" aria-labelledby="fig-differ-growth-h">
+<h4 class="dr-q" id="fig-differ-growth-h">How fast does a barak shoot grow?</h4>
+<p class="dr-s"><span class="s" data-src="9d2f86a3 209dddfd">A materials study gives growth rates of up to 30 cm a day; records cited in a review give it 77 cm a day.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Up to 30 cm a day</p><blockquote class="dr-quote"><p>Bambusa balcooa, a tropical clumping bamboo native to India and Indo-China, grows 16-25 m tall with culm diameters of 7-15 cm, thriving in climates up to 600-700 m altitude, with rainfall tolerance of 700-4,500 mm and temperatures from -4°C to 35°C, and achieving growth rates up to 30 cm/day</p></blockquote><p class="dr-by">Physical and mechanical properties of Bambusa balcooa scrimbers…, 2026, p. 23, Introduction</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">77 cm a day</p><blockquote class="dr-quote"><p>The growth rate of B. balcooa, D. gigantus, and B. vulgaris are recorded as 77 cm/day, 58 cm/day, and 44 cm/day, respectively (Osmastos 1918; Banik 1993).</p></blockquote><p class="dr-by">Monopodial and sympodial bamboos grown in tropic and sub-tropic…, 2026, p. 7, Sprout and growth</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-rise" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-species" aria-labelledby="fig-differ-species-h">
+<h4 class="dr-q" id="fig-differ-species-h">How many bamboos grow in Tripura?</h4>
+<p class="dr-s"><span class="s" data-src="3a72c656 f351fe95 0a268a6a">Tripura’s climate action plan reports 19 bamboo species in the state, its Industries and Commerce Department 21, and a Down To Earth report 26.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">19 species</p><blockquote class="dr-quote"><p>A total of 19 species of bamboo are reported in the state primarily Barak (Bambusa balcooa), Bari (Bambusa polymorpha), Mritinga</p></blockquote><p class="dr-by">State Action Plan on Climate Change: Tripura, 2011, p. 116, lines 7775-7778</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">21 species</p><blockquote class="dr-quote"><p>Endowed with rich and diverse resources of bamboo with traditional usage Tripura is home to 21 species of bamboo out of 130 species available in India.</p></blockquote><p class="dr-by">Bamboo &amp; Bamboo Handicrafts/ other Products, 2022, paragraph 2</p></li>
+<li class="dr-read"><p class="dr-v">26 species</p><blockquote class="dr-quote"><p>26 species grow in the state. Two species dominate: Melocanna baccifera (muli) and Bambusa tulda (mritinga). Muli is the most used. Around 80 per cent of bamboo utilised in the state comprises 3 species: muli, bari (Bambusa polymorpha) and barak (Bambusa balcooa).</p></blockquote><p class="dr-by">Mautak will flower, 2012, section on Tripura, paragraph 52</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-names" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-craftuse" aria-labelledby="fig-differ-craftuse-h">
+<h4 class="dr-q" id="fig-differ-craftuse-h">Is barak a craft bamboo in Tripura?</h4>
+<p class="dr-s"><span class="s" data-src="a9a1c7cd f9adbba2">A study of Tripura’s bamboo crafts found almost every species used for craft except Bambusa balcooa and muli, while the root carvers say they choose barak because its thickness lets them carve any idol.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Every bamboo but barak and muli</p><blockquote class="dr-quote"><p>Almost all species of bamboo are used by the artisans for craft/handicraft making in the study areas and other places of Tripura except Bambusa balcooa and Melocana baccifera.</p></blockquote><p class="dr-by">Traditional Bamboo Craft of Tripura: Its Diversification and…, 2020, Results and Discussion, paragraph 3</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Barak, for its thickness</p><blockquote class="dr-quote"><p>They specifically choose Barak bamboo because its thickness allows them to carve any kind of idol.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 8</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-wall" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-muli" aria-labelledby="fig-differ-muli-h">
+<h4 class="dr-q" id="fig-differ-muli-h">How often does muli flower?</h4>
+<p class="dr-s"><span class="s" data-src="a07aa38c ac858481">Mizoram’s State of Environment report gives bamboo flowering there an interval of 48 to 50 years and muli’s flowerings as 1815, 1863, 1911 and 1959; a review of muli gives 40 to 44 years.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">48 to 50 years</p><blockquote class="dr-quote"><p>Bamboo flowering occurs at a periodic interval of 48-50 years in Mizoram. Past experience says that famine follows bamboo flowering.</p><p>As per record the Mautak flowered in 1815, 1863, 1911 and 1959. The next expected flowering cycle is in 2007.</p></blockquote><p class="dr-by">State of Environment Report: Mizoram 2005, 2014, lines 2414-2416; lines 2418-2419</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">40 to 44 years</p><blockquote class="dr-quote"><p>In Bengali, it is known as Muli bash. It contains thin wall, diameter is small. It flowers at the intervals of 40 to 44 years</p></blockquote><p class="dr-by">A Review on Melocanna Baccifera, 2021, p. 154, Introduction, line 36</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-mautam" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-fibre" aria-labelledby="fig-differ-fibre-h">
+<h4 class="dr-q" id="fig-differ-fibre-h">How thick is a barak fibre’s wall?</h4>
+<p class="dr-s"><span class="s" data-src="04f9eb17 6d26b340">A 2011 study gives barak’s fibres a wall 6.90 micrometres thick round a lumen 3.60 across, while PROSEA gives a wall of 3.2 and a lumen of 17.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Walls of about 7 µm, lumens of about 3.5</p><blockquote class="dr-quote"><p>Lumen diameter and cell wall thickness showed variations from 3.31 to 3.84 μm and 6.75 to 7.16 μm, respectively (Table 2).</p></blockquote><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5068, paragraph 1</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Wall 3.2 µm, lumen 17</p><blockquote class="dr-quote"><p>Fibres in the culm of B. balcooa have the following average dimensions: length 2-21 mm, diameter 24 μm, lumen diameter 17 μm, wall thickness 3.2 μm.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Properties, paragraph 12</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-inside-cells" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-fibrelen" aria-labelledby="fig-differ-fibrelen-h">
+<h4 class="dr-q" id="fig-differ-fibrelen-h">Is a root’s fibre as long as a culm’s?</h4>
+<p class="dr-s"><span class="s" data-src="39616f01 f2acd721 24c25af5">A 2011 study gives barak’s culm fibres a weighted length of 2.18 mm, the longest of five Indian bamboos, while a study of five bamboo rhizomes widely used as raw materials for handicrafts finds their fibres about 600 to 900 µm long, much shorter than the 1,500 to 4,500 µm usual in culms, their vascular bundles significantly smaller than in mature moso culms, and their wall-to-lumen ratio around 1.3 to 2.0, slightly higher than moso bamboo’s 0.5 to 1.5.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2.18 mm in barak’s culm</p><blockquote class="dr-quote"><p>The highest fiber length (weighted) was found in the case of B. balcooa</p><p>Particulars B. tuda D. hamiltonii B. balcooa M. baccifera B. aurandacea Fibrous cells Fiber Length (weight weighted) (L = 0.20 - 4.0), mm 1.89 1.91 2.18 1.91 2.01</p></blockquote><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa t…, 2011, p. 5068, paragraph 1; p. 5068, Table 2, fibre length row</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About 600 to 900 µm in five rhizomes</p><blockquote class="dr-quote"><p>These species are widely utilized as raw materials for handicrafts.</p><p>It is clear that the average fiber length of the five bamboo rhizomes is approximately between 600 and 900 μm, and the fiber width is around 15 μm, indicating that the fiber widths of the five bamboo rhizomes are similar.</p><p>In contrast, the fiber length of bamboo rhizomes is much shorter than that of typical bamboo culms (usually 1,500-4,500 μm), but the fiber width is similar to that of bamboo culms (10-30 μm) (Liese and Köhl 2015).</p></blockquote><p class="dr-by">Study on the anatomical structure and chemical characteristics of sev…, 2025, paragraph 6, Introduction; paragraph 37, Results, fibre morphology</p></li>
+<li class="dr-read"><p class="dr-v">Smaller bundles; wall-to-lumen 1.3 to 2.0</p><blockquote class="dr-quote"><p>Additionally, as shown in Figure 3g-l, the vascular bundles in the bamboo rhizomes are significantly smaller than those in mature moso bamboo culms.</p><p>Additionally, the wall-to-lumen ratio in Figure 5c, which is the ratio of the fiber cell wall thickness to the lumen diameter, is a key indicator of bamboo hardness, density, and strength.</p><p>The wall-to-lumen ratio of the five bamboo rhizomes is around 1.3-2.0 (Figure 5c), slightly higher than that of Moso bamboo (0.5-1.5) and Ci bamboo (0.5-1.2) (Kamthai and Vaivudh 2012).</p></blockquote><p class="dr-by">Study on the anatomical structure and chemical characteristics of sev…, 2025, paragraph 31, Results, vascular bundles; paragraph 38, Results, fibre morphology</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-inside-cells" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-wet" aria-labelledby="fig-differ-wet-h">
+<h4 class="dr-q" id="fig-differ-wet-h">How wet is a green barak culm?</h4>
+<p class="dr-s"><span class="s" data-src="9b927c37 49046b2e 061e16a9">PROSEA gives green culms of two to five years 97 to 146 per cent moisture, a study at Mettupalayam 56.86 per cent at one year falling to 45.01 at five, and one in Manipur 86.51 at a culm’s foot and 41.99 at its top.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">97 to 146 per cent</p><blockquote class="dr-quote"><p>The moisture content of 2-5-year-old green culms ranges from 97% to 146%. Specific gravity of 2-5-year-old culms ranges from 0.46-0.69 (green culms) and 0.73-0.82 (oven-dried culms).</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Properties, paragraph 12</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">56.86 to 45.01 per cent, by age</p><blockquote class="dr-quote"><div class="fig-scroll" role="region" aria-label="Moisture (%) as received" tabindex="0"><table class="dr-t"><caption>Moisture (%) as received</caption><thead><tr><td></td><th scope="col"><i>Bambusa balcooa</i></th></tr></thead><tbody><tr><th scope="row">1</th><td>56.86</td></tr><tr><th scope="row">2</th><td>51.46</td></tr><tr><th scope="row">3</th><td>48.35</td></tr><tr><th scope="row">4</th><td>46.78</td></tr><tr><th scope="row">5</th><td>45.01</td></tr></tbody></table></div></blockquote><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1674, Table 1, header; p. 1674, Table 1, Bambusa balcooa row</p></li>
+<li class="dr-read"><p class="dr-v">86.51 at the foot, 41.99 at the top</p><blockquote class="dr-quote"><p>Larger vascular bundles with higher percentage of parenchyma are generally present at the bottom and middle positions of culms. This results in the highest moisture content and water absorption at these heights.</p><div class="fig-scroll" role="region" aria-label="B. balcooa, Mean±SD" tabindex="0"><table class="dr-t"><caption><i>B. balcooa</i>, Mean±SD</caption><thead><tr><th scope="col">Height position</th><th scope="col">Moisture content %</th></tr></thead><tbody><tr><th scope="row">Bottom</th><td>86.51±3.06</td></tr><tr><th scope="row">Top</th><td>41.99±1.66</td></tr></tbody></table></div></blockquote><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Table 3, header; Table 3, B. balcooa bottom row; Table 3, B. balcooa top row</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-inside-wall" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-chem" aria-labelledby="fig-differ-chem-h">
+<h4 class="dr-q" id="fig-differ-chem-h">How much lignin and cellulose is in barak?</h4>
+<p class="dr-s"><span class="s" data-src="699f326a 516e39a1 a6ecceb5">One study gives barak 20.60 per cent lignin at one year and 24.80 at five, with 66.40 to 69.60 per cent holocellulose; a survey of wild barak in West Bengal 17.97 to 27.93 per cent lignin by place; and a 2011 study 74.9 per cent holocellulose.</span> <span class="s" data-src="e9f609ee">A Kerala study gives barak’s fibres 60.98 per cent cellulose, against 75.05 and 72.93 per cent in two Pseudoxytenanthera bamboos from the same garden.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Lignin 20.60 to 24.80, by age</p><blockquote class="dr-quote"><p>The lowest value was observed in the age gradations of Bambusa balcooa viz., one (20.60 %), two (22.10 %), three (22.60 %), four (23.50 %) and five-year-old (24.80 %) (Table 3).</p><p>the age gradations of Bambusa balcooa has the higher holocellulose content viz., one (66.40 %), two (67.80 %), three (68.20 %), four (68.90 %) and five-year-old (69.60 %)</p></blockquote><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1673, Chemical properties, lignin; p. 1673, Chemical properties, holocellulose</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Lignin 17.97 to 27.93, by place</p><blockquote class="dr-quote"><p>Lignin contents were relatively higher in accessions of locations 5 (27.93% dw), 6 (27.60% dw) and 7 (27.83% dw) of B. balcooa (Fig. 3) and lowest in accessions of locations 4 (17.97% dw) and 3 (20.23% dw).</p><p>The α-cellulose content was highest in accessions of locations 3 (66.25% dw) and 4 (64.53% dw) and lowest in accessions of location 2 (51.72% dw).</p></blockquote><p class="dr-by">Screening of superior fiber-quality-traits among wild accessions of…, 2010, section 3.3, paragraph 73</p></li>
+<li class="dr-read"><p class="dr-v">Holocellulose 74.9</p><blockquote class="dr-quote"><p>B. balcooa and M. baccifera contained higher holocellulose and α-cellulose contents compared to other bamboo</p><div class="fig-scroll" role="region" aria-label="Particulars, as weight %" tabindex="0"><table class="dr-t"><caption>Particulars, as weight %</caption><thead><tr><td></td><th scope="col"><i>B. balcooa</i></th><th scope="col"><i>M. baccifera</i></th></tr></thead><tbody><tr><th scope="row">Holocellulose</th><td>74.9</td><td>74.1</td></tr><tr><th scope="row">α-cellulose</th><td>47.2</td><td>47.0</td></tr></tbody></table></div></blockquote><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5062, abstract; p. 5065, Table 1, holocellulose and alpha-cellulose rows</p></li>
+<li class="dr-read"><p class="dr-v">Cellulose 60.98 per cent</p><blockquote class="dr-quote"><p>Three bamboo species, namely Bambusa balcooa (BB), Pseudoxytenanthera ritchiei (BR) and Pseudoxytenanthera stocksii (BS), have been selected for an extensive study.</p><p>The two varieties BR and BS possessed very high cellulose content of 75.05% and 72.93% respectively compared to the common variety BB (60.98%).</p></blockquote><p class="dr-by">Mechanical superiority of Pseudoxytenanthera bamboo for sustainable e…, 2023, Materials, paragraph 9; Results, paragraph 62</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-dense" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-flower" aria-labelledby="fig-differ-flower-h">
+<h4 class="dr-q" id="fig-differ-flower-h">How often does barak flower?</h4>
+<p class="dr-s"><span class="s" data-src="65f09b58 ea5c4ae8 8430d898">An Ethiopian forestry book says barak flowers together every 35 to 45 years, last between 1983 and 1988, while a KFRI monograph says it flowers once in its life, at around 55 to 60 years or after more than 90, and counts no gregarious flowering in India among its advantages.</span> <span class="s" data-src="c21b5fbe 658a0375">KFRI’s species database gives barak a flowering cycle of 35 to 45 years, with flowering reported in Uttar Pradesh in 1986, Manipur in 1987-1988 and Bangladesh in 1983-85, while a study from the Barak Valley of southern Assam says its flowering is rarely reported and found no seed set when it flowered there.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Together, every 35 to 45 years</p><blockquote class="dr-quote"><p>Flowering and fruiting: Gregarious flowering and seed-setting usually occurs every 35-45 years, flowering was last reported between 1983-1988.</p></blockquote><p class="dr-by">Bamboo Species Introduced in Ethiopia, 2016, p. 25, section 2.2.2, Flowering and fruiting</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Once in a life of 55 to 60 years or more</p><blockquote class="dr-quote"><p>B. balcooa has long flowering cycle of only once during its life time around</p><p>55-60 years or even &gt;90 years (Banik, 1985) and the clump dies without seed</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: A multi-utility bamboo for domestication (Syam…, 2021, 5, line 216; 5, line 217</p></li>
+<li class="dr-read"><p class="dr-v">No gregarious flowering in India</p><blockquote class="dr-quote"><p>• Minimal pest problems and no gregarious flowering in India.</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: A multi-utility bamboo for domestication (Syam…, 2021, 15a, line 997</p></li>
+<li class="dr-read"><p class="dr-v">A cycle of 35 to 45 years</p><blockquote class="dr-quote"><p>Flowering Cycle: 35 - 45 Years</p><p>Flowering Reported: Uttar pradesh (1986), Manipur (1987-1988), Bangladesh (1983 - 85)</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: bamboo species database (bambooinfo), paragraph 9; paragraph 17</p></li>
+<li class="dr-read"><p class="dr-v">Rarely reported, and no seed in the Barak Valley</p><blockquote class="dr-quote"><p>Bambusa balcooa is one of the priority bamboo species in home gardens of north-east India. Flowering of this bamboo is rarely reported. The species flowered during recent years in Barak Valley of southern Assam, India.</p><p>The study revealed that insufficient separation of palea and lemma, non-exposure of essential whorls, low pollen viability and reduced stigma receptivity prevented seed set.</p></blockquote><p class="dr-by">Floral biology and pollen sterility in relation to seed set in Bambusa…, Abstract, paragraph 5</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-flower" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-chromo" aria-labelledby="fig-differ-chromo-h">
+<h4 class="dr-q" id="fig-differ-chromo-h">How many chromosomes has barak?</h4>
+<p class="dr-s"><span class="s" data-src="c1056024 cd7d7516">A KFRI monograph gives barak 2n = 72 chromosomes, from a study reported from Tripura, while an Assam account gives 2n = 70, aneuploid.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2n = 72</p><blockquote class="dr-quote"><p>The species has chromosome number 2n = 72 with karyotype formula</p><p>2Asm + 42Bnm + 28Csm (Chakraborty and Sinha, 2010).</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: A multi-utility bamboo for domestication (Syam…, 2021, 4. Morphology, line 203; 4. Morphology, line 204</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">2n = 70, aneuploid</p><blockquote class="dr-quote"><p>Chromosome number: 2n= 70,aneuploid (Sobita Devi &amp; Sharma 1993).</p></blockquote><p class="dr-by">Bambusa balcooa Roxb: A farmer's species of choice in Assam (Ritashree…, 2020, p. 122, Taxonomic classification</p></li>
+</ol>
+</details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-wall" aria-labelledby="fig-differ-wall-h">
+<h4 class="dr-q" id="fig-differ-wall-h">How thick is barak’s wall?</h4>
+<p class="dr-s"><span class="s" data-src="60855105 d8436eeb 234b6f97">An Assam account gives barak’s wall about 3.5 cm thick at the base, a KFRI monograph 2.5 to 3.0 cm, and a Manipur study of five mature culms an average of 5.89 mm.</span> <span class="s" data-src="02f19fd1">KFRI’s species database calls barak thick-walled, its wall up to 2.5 cm.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">About 3.5 cm at the base</p><blockquote class="dr-quote"><p>Walls are about ± 3.5 cm thick at basal portion.</p></blockquote><p class="dr-by">Bambusa balcooa Roxb: A farmer's species of choice in Assam (Ritashree…, 2020, p. 122, Morphology</p></li>
+</ol>
+<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">2.5 to 3.0 cm</p><blockquote class="dr-quote"><p>Culm wall Culms wall thickness varies from 2.5-3.0cm</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: A multi-utility bamboo for domestication (Syam…, 2021, Table 1, line 233</p></li>
+<li class="dr-read"><p class="dr-v">5.89 mm, in five culms</p><blockquote class="dr-quote"><p>Five matured culms of each species were harvested at 30cm above the ground level.</p></blockquote><div class="fig-scroll" role="region" aria-label="The source&#x27;s table" tabindex="0"><table class="dr-t"><thead><tr><th scope="col">Species Name</th><th scope="col">Height(m)</th><th scope="col">Culm wall thickness(mm)</th></tr></thead><tbody><tr><th scope="row">B. balcooa</th><td>8.38±0.38</td><td>5.89±1.55</td></tr></tbody></table></div><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Materials and methods, lines 129-130; Table 2, lines 270-271</p></li>
+<li class="dr-read"><p class="dr-v">Up to 2.5 cm</p><blockquote class="dr-quote"><p>Wall thickness: Thick-walled, up to 2.5 cm</p></blockquote><p class="dr-by">Bambusa balcooa Roxb.: bamboo species database (bambooinfo), paragraph 6</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-wall" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-dense" aria-labelledby="fig-differ-dense-h">
+<h4 class="dr-q" id="fig-differ-dense-h">How dense is barak?</h4>
+<p class="dr-s"><span class="s" data-src="63a3cb1e f61c1ab0 5dca8ddf">At Mettupalayam barak’s basic density rose with age from 428 to 480.9 kg per cubic metre; in Khulna it gave 595, the lowest of four bamboos; and in Manipur its specific gravity ran from 0.59 at the bottom of the culm to 0.67 at the top.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">428 to 481 kg/m³, rising with age</p><blockquote class="dr-quote"><p>age gradations of Bambusa balcooa viz., one (428.00 kg m-3), two (442.00 kg m-3), three (466.00 kg m-3), four (472.00 kg m-3) and five-year-old (480.90 kg m-3)</p></blockquote><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1673, Physical properties</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">595 kg/m³, the lowest of four</p><blockquote class="dr-quote"><p>Highest density of 870 kg m-3 was found in the bottom portion of 4-year-old B. salarkhanii while B. balcooa produced the lowest density (595 kg m-3) bamboo</p></blockquote><p class="dr-by">Effects of age and height on physical and mechanical properties of…, 2008, p. 213, Density</p></li>
+<li class="dr-read"><p class="dr-v">Specific gravity 0.59 to 0.67</p><blockquote class="dr-quote"><p>The reason for the increase of the specific gravity at top height position is due to decrease in the culm wall thickness which results in compactness of highly thick walled sclerenchymatous fibrous tissue with less percentage of parenchyma</p></blockquote><div class="fig-scroll" role="region" aria-label="The source&#x27;s table" tabindex="0"><table class="dr-t"><thead><tr><th scope="col">Height position</th><th scope="col">Specific gravity</th></tr></thead><tbody><tr><th scope="row">Bottom</th><td>0.59±0.03c</td></tr><tr><th scope="row">Top</th><td>0.67±0.02a</td></tr></tbody></table></div><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Results and discussion, lines 206-210; Table 3, B. balcooa bottom row; Table 3, B. balcooa top row</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-dense" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-spread" aria-labelledby="fig-differ-spread-h">
+<h4 class="dr-q" id="fig-differ-spread-h">How fast does a barak clump spread?</h4>
+<p class="dr-s"><span class="s" data-src="125008fb 3ea4eaa7">In a Bangladesh trial barak’s clumps grew from 9.5 cm across after one year to 80 cm after five and 130 cm after ten, while in humid-zone plantations clumps of 2 years measured 82.75 cm and clumps of 12 years 132.67 cm.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">80 cm at 5 years, 130 at 10</p><blockquote class="dr-quote"><p>From an experiment on culm production and clump expansion in Bangladesh, in which planted offsets were left undisturbed during 10 years, it appeared that the average clump diameter increased from 9.5 cm one year after planting to 80 cm after 5 years and 130 cm after 10 years.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Growth and development, paragraph 16</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">82.75 cm at 2 years, 132.67 at 12</p><div class="fig-scroll" role="region" aria-label="Table 7. Clump and Culm characteristics of B. balcooa in humid zones" tabindex="0"><table class="dr-t"><caption>Table 7. Clump and Culm characteristics of B. balcooa in humid zones</caption><thead><tr><th scope="col">Age</th><th scope="col">Clump diameter (cm)</th><th scope="col">Clump height (m)</th></tr></thead><tbody><tr><th scope="row">2</th><td>82.75 ±0.72</td><td>8.55 ± 0.31</td></tr><tr><th scope="row">12</th><td>132.67 ± 1.78</td><td>18.03 ± 0.36</td></tr></tbody></table></div><p class="dr-by">Bambusa balcooa Roxb.: A multi-utility bamboo for domestication (Syam…, 2021, Table 7, line 591; Table 7, lines 566-570; Table 7, line 578; Table 7, line 590</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-barak-clump" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-rainneed" aria-labelledby="fig-differ-rainneed-h">
+<h4 class="dr-q" id="fig-differ-rainneed-h">How much rain does barak need?</h4>
+<p class="dr-s"><span class="s" data-src="303163d4 afddb179">A study of barak scrimbers gives the bamboo a rainfall tolerance of 700 to 4,500 mm, while an Ethiopian forestry book says it grows where 2,500 to 3,000 mm fall a year.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Tolerates 700 to 4,500 mm</p><blockquote class="dr-quote"><p>Bambusa balcooa, a tropical clumping bamboo native to India and Indo-China, grows 16-25 m tall with culm diameters of 7-15 cm, thriving in climates up to 600-700 m altitude, with rainfall tolerance of 700-4,500 mm and temperatures from -4°C to 35°C</p></blockquote><p class="dr-by">Physical and mechanical properties of Bambusa balcooa scrimbers bonded…, 2026, p. 23, Introduction</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Grows in 2,500 to 3,000 mm</p><blockquote class="dr-quote"><p>Distribution: Originated from Northeast India. It is native to Assam, lower Bengal and Biha. It grows up to an altitude of 700 m in tropical monsoon climates with an annual rainfall of 2,500 - 3,000 mm.</p></blockquote><p class="dr-by">Bamboo Species Introduced in Ethiopia, 2016, p. 25, section 2.2.2, Distribution</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-fit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-ash" aria-labelledby="fig-differ-ash-h">
+<h4 class="dr-q" id="fig-differ-ash-h">How much ash is in barak?</h4>
+<p class="dr-s"><span class="s" data-src="6c7d1194 57f18a9b">A 2011 study measured 2.0 per cent ash in barak’s culm, while a Mettupalayam study found its ash falling with age from 3.80 per cent at one year to 1.40 at five.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2.0 per cent</p><div class="fig-scroll" role="region" aria-label="The source&#x27;s table" tabindex="0"><table class="dr-t"><thead><tr><th scope="col">Particulars, as weight %</th><th scope="col">B. balcooa</th></tr></thead><tbody><tr><th scope="row">Ash</th><td>2.0</td></tr></tbody></table></div><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5065, Table 1, header and ash row</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">3.80 per cent at one year, 1.40 at five</p><blockquote class="dr-quote"><p>Ash content is the indication of silica and foreign materials presence in chips.</p></blockquote><div class="fig-scroll" role="region" aria-label="Ash content (%)" tabindex="0"><table class="dr-t"><caption>Ash content (%)</caption><thead><tr><td></td><th scope="col">Bambusa balcooa</th></tr></thead><tbody><tr><th scope="row">1</th><td>3.80</td></tr><tr><th scope="row">2</th><td>3.50</td></tr><tr><th scope="row">3</th><td>3.20</td></tr><tr><th scope="row">4</th><td>2.80</td></tr><tr><th scope="row">5</th><td>1.40</td></tr></tbody></table></div><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1673, Chemical properties; p. 1674, Table 3, header; p. 1674, Table 3, Bambusa balcooa row</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-dense" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="plant" id="fig-differ-hotwater" aria-labelledby="fig-differ-hotwater-h">
+<h4 class="dr-q" id="fig-differ-hotwater-h">How much of barak dissolves in hot water?</h4>
+<p class="dr-s"><span class="s" data-src="1c097bdd 48118722">A 2011 study found 7.0 per cent of barak’s culm soluble in hot water, which also takes out its starches, while the Mettupalayam study found 6.84 per cent at one year falling to 2.13 at five.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">7.0 per cent</p><blockquote class="dr-quote"><p>The cold-water soluble treatment removes a part of extraneous components, such as inorganic compounds, tannins, gums, sugars, and colored matter present in wood and pulp, whereas the hot-water procedure removes, in addition, starches.</p></blockquote><div class="fig-scroll" role="region" aria-label="The source&#x27;s table" tabindex="0"><table class="dr-t"><thead><tr><th scope="col">Particulars, as weight %</th><th scope="col">B. balcooa</th></tr></thead><tbody><tr><th scope="row">Hot water soluble</th><td>7.0</td></tr></tbody></table></div><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5065, paragraph above Table 1; p. 5065, Table 1, header; p. 5065, Table 1, water-soluble rows</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">6.84 per cent at one year, 2.13 at five</p><blockquote class="dr-quote"><p>Hot water solubility was found to be maximum in one-year-old Bamboo species and minimum in five-year-old Bamboo species.</p></blockquote><div class="fig-scroll" role="region" aria-label="Hot water solubility (%)" tabindex="0"><table class="dr-t"><caption>Hot water solubility (%)</caption><thead><tr><td></td><th scope="col">Bambusa balcooa</th></tr></thead><tbody><tr><th scope="row">1</th><td>6.84</td></tr><tr><th scope="row">2</th><td>5.45</td></tr><tr><th scope="row">3</th><td>4.59</td></tr><tr><th scope="row">4</th><td>2.68</td></tr><tr><th scope="row">5</th><td>2.13</td></tr></tbody></table></div><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1673, Chemical properties; p. 1674, Table 2, header; p. 1674, Table 2, Bambusa balcooa row</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-dense" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-pencil" aria-labelledby="fig-differ-pencil-h">
+<h4 class="dr-q" id="fig-differ-pencil-h">When does the pencil go on?</h4>
+<p class="dr-s"><span class="s" data-src="a367e5b8 6fdc3f3f">One account has the carver mark lines for the neck with a file chisel and cut the neck before planing; another planes the surface first and only then draws lightly with a pencil.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Neck marked and cut, then planed</p><blockquote class="dr-quote"><p>First, we use a chisel… there is a file chisel… with that we mark lines—one above and one below, just under the neck area.</p><p>With this, the neck area has to be cut, if we are making a head, the neck area needs cutting. Then the flat chisel, it's called a plain chisel, with this it has to be flattened.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on the process; Interview transcript: a Tripura bamboo root carver on tools, First…, 2026, Part 2</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Planed, then drawn</p><blockquote class="dr-quote"><p>Then step by step, using chisels, we make it plane. After that, we draw lightly with a pencil.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on the process from the beginning</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-steps" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-chisels" aria-labelledby="fig-differ-chisels-h">
+<h4 class="dr-q" id="fig-differ-chisels-h">What are the chisels called?</h4>
+<p class="dr-s"><span class="s" data-src="0578cc48 ce7ce17d be9efd47">The carvers name three chisels plain, khail and rag, or flat, gouge and rough; another account lists flat chisels, file chisels, a round chisel and rock chisels; the toolkit writes Plain, Rock and Khail Battal.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Plain, khail and rag; flat, gouge and rough</p><blockquote class="dr-quote"><p>To execute the craft, they use hammers and three specific types of chisels: plain, khail, and rag.</p><p>Like hammers, different types of chisels, and by different types I mean flat chisels, gouge chisels, rough chisels, we work with these.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 19; Interview transcript: a Tripura bamboo root carver on tools, First…, 2026, Part 1</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">File, round and rock chisels</p><blockquote class="dr-quote"><p>Also file chisels like half-inch.</p><p>Round chisel. It’s used for filing.</p><p>There are different types of rock chisels too—three or four varieties.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on tools; Speaker 3, on tools</p></li>
+<li class="dr-read"><p class="dr-v">Plain, Half Khail and Khail Battal</p><blockquote class="dr-quote"><p>Ek inch Plain Battal | Used to remove larger flat sections of material and level surfaces.</p><p>Ek Suta Khail Battal | Used for fine groove detailing.</p><p>Ek inch Half Khail | Used to carve semi-circular grooves.</p></blockquote><p class="dr-by">Tripura Bamboo Root Carving: toolkit documentation, First Craft…, 2026, Table of tools</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-source" aria-labelledby="fig-differ-source-h">
+<h4 class="dr-q" id="fig-differ-source-h">Where do the roots come from?</h4>
+<p class="dr-s"><span class="s" data-src="39fba173 f6067161 d6fef5df">The carvers dig their roots, or have them dug, from village bamboo gardens once the bamboo above is cut and sold, while NABARD’s roadmap says roots are often collected from fallen bamboo plants.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Village bamboo gardens</p><blockquote class="dr-quote"><p>they mostly work with Barak bamboo roots. They source it from local village bamboo gardens, either collecting it themselves or having others dig it up for them.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 1</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Dug once the bamboo is sold</p><blockquote class="dr-quote"><p>after the upper bamboo is cut and sold, the artisans use spades, hoes, and axes to dig the remaining root out of the soil.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 11</p></li>
+<li class="dr-read"><p class="dr-v">Fallen bamboo plants</p><blockquote class="dr-quote"><p>Selection: Bamboo roots are selected for their interesting shapes and textures. The roots are often collected from fallen bamboo plants.</p></blockquote><p class="dr-by">Roadmap to Rejuvenate the Handicraft Industry in Tripura, p. 26, Bamboo Root Carving, Process</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-harvest-wait" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-soak" aria-labelledby="fig-differ-soak-h">
+<h4 class="dr-q" id="fig-differ-soak-h">Is a root soaked, or dried, before carving?</h4>
+<p class="dr-s"><span class="s" data-src="03b2ca4e 9b06e749">NABARD’s roadmap says roots are cleaned and sometimes soaked to soften them for carving, while a carver says a washed root dries for two to three hours before the design is begun.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Sometimes soaked to soften</p><blockquote class="dr-quote"><p>Preparation: The roots are cleaned and sometimes soaked to soften them for carving.</p></blockquote><p class="dr-by">Roadmap to Rejuvenate the Handicraft Industry in Tripura, p. 26, Bamboo Root Carving, Process</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Washed, then dried two to three hours</p><blockquote class="dr-quote"><p>they first use a machete (dao) to cut off the thick side roots and clean it up. After this rough trimming, they wash it, which takes about two to three hours to dry before they can start working on the design.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a…, 2026, Part 5</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-harvest-wait" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-finish" aria-labelledby="fig-differ-finish-h">
+<h4 class="dr-q" id="fig-differ-finish-h">What finishes a carving?</h4>
+<p class="dr-s"><span class="s" data-src="c4950504 ca9576b7 249fb3da">A carver calls varnish optional, for its shine and so a piece can be washed; NABARD names sanding, polish and sometimes natural oils or varnishes; and the craft’s GI application describes a clear polymer finish, brushed on.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Varnished, or left natural</p><blockquote class="dr-quote"><p>Without varnish, it remains natural. Some people prefer natural, some prefer shiny varnished finish.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on varnish</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Polish, oils or varnish</p><blockquote class="dr-quote"><p>Finishing: The carved items are sanded, polished, and sometimes treated with natural oils or varnishes to enhance their appearance and longevity.</p></blockquote><p class="dr-by">Roadmap to Rejuvenate the Handicraft Industry in Tripura, p. 26, Bamboo Root Carving, Process</p></li>
+<li class="dr-read"><p class="dr-v">A clear polymer finish</p><blockquote class="dr-quote"><p>Clear Polymer Finish: This gives a very polished and glossy natural look to the bamboo product. It is applied to the outer surface with a brush.</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application 1197: Annexure-04, Method of…, 2024, p. 3, Application of Protective and Decorative Finishes</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-keep-finish" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-grit" aria-labelledby="fig-differ-grit-h">
+<h4 class="dr-q" id="fig-differ-grit-h">Where does the 320 grit come?</h4>
+<p class="dr-s"><span class="s" data-src="9c25de4f 1f0fc0a4 5728ddd6">The toolkit sands in two stages, 150 grit and then 320, and coats the piece with Fevicol and water before varnishing, while a carver sands at 150, coats the piece, dries it in the sun and only then sands at 320.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">150, then 320, then the coat</p><blockquote class="dr-quote"><p>First sanding (150 grit) → removes roughness</p><p>Second sanding (320 grit) → smooth finishing</p><p>A mixture of Fevicol (glue) + water is applied:</p><p>Strengthens surface Seals pores The sculpture is then sun-dried.</p></blockquote><p class="dr-by">Tripura Bamboo Root Carving: toolkit documentation, First Craft Toolkit…, 2026, Process, step 9; Process, step 10</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">150, the coat, the sun, then 320</p><blockquote class="dr-quote"><p>After sanding with 150-number sandpaper, we mix Fevicol with water and apply it on the sculpture.</p><p>Then we dry it in sunlight. After drying, we sand again with 320 sandpaper. Then finishing is done. After that, varnish is applied.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, the process, First…, 2026, Speaker 2, on polishing</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-steps" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-water" aria-labelledby="fig-differ-water-h">
+<h4 class="dr-q" id="fig-differ-water-h">How long in water, against the borer?</h4>
+<p class="dr-s"><span class="s" data-src="c9aa0c27 89d6f9e5 4d754200">PROSEA says barak culms are traditionally kept two months in stagnant water against powder-post beetles, a review says fresh poles are kept about three months in water, and CABI warns that immersion suits only low-starch bamboos, takes long and blackens culms.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Two months</p><blockquote class="dr-quote"><p>The natural durability of B. balcooa is poor.</p><p>After cutting, the culms are debranched and traditionally are immersed for 2 months in stagnant water to protect them against powder-post beetles.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Handling after harvest, paragraph 33</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">About three months</p><blockquote class="dr-quote"><p>Submerging the bamboo culms in running or stagnant water helps the villagers to preserve the bamboo. As the culms are lighter than water, weight is put on the culms to submerge them completely in water. The fresh poles are stored for about 3 months in stagnant or flowing water.</p></blockquote><p class="dr-by">Eco-friendly preservation of bamboo species: Traditional to modern…, 2026, p. 10607, Water leaching methods</p></li>
+<li class="dr-read"><p class="dr-v">Only for low-starch bamboos</p><blockquote class="dr-quote"><p>The traditional and simplest method is to immerse felled culms in water. This method may only be effective in preventing damage from bostrychid beetles.</p><p>It is also only suitable for those bamboos with a low starch content. This method takes a long time and culms treated in this way tend to blacken (Xu Tiansen, 1983).</p></blockquote><p class="dr-by">Dinoderus minutus (bamboo borer) | CABI Compendium, 2019, Prevention and control, paragraph 211</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-keep-treat" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-shrink" aria-labelledby="fig-differ-shrink-h">
+<h4 class="dr-q" id="fig-differ-shrink-h">How much does barak shrink as it dries?</h4>
+<p class="dr-s"><span class="s" data-src="18184945 843993fa a260d190">A Manipur study found barak a low-shrinkage bamboo, 5.47 per cent radially and 10.53 in volume; PROSEA gives mature green culms 7 to 24 per cent in wall thickness; and a Bangladesh study found barak’s wall shrank the most of four bamboos.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Low: 5.47 per cent radially</p><blockquote class="dr-quote"><p>According to this classification, B. balcooa, B. kingiana, B. nutans, B. ventricosa are low shrinkage bamboo</p></blockquote><div class="fig-scroll" role="region" aria-label="Shrinkage (%)" tabindex="0"><table class="dr-t"><caption>Shrinkage (%)</caption><thead><tr><td></td><th scope="col">Average</th></tr></thead><tbody><tr><th scope="row">Longitudinal</th><td>1.70±0.60b</td></tr><tr><th scope="row">Radial</th><td>5.47±1.60a</td></tr><tr><th scope="row">Tangential</th><td>3.36±0.98 a</td></tr><tr><th scope="row">Volumetric</th><td>10.53±1.91 a</td></tr></tbody></table></div><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Results and discussion, lines 263-265; Table 3, header; Table 3, B. balcooa top and average rows</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">7 to 24 per cent in wall thickness</p><blockquote class="dr-quote"><p>Mature culms (3 year or older) suffer very little or no collapse on air drying. After being dried to about 12% moisture content, the average shrinkage of mature green culms ranges 7-24% for wall thickness and 2-11% for diameter.</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Properties, paragraph 12</p></li>
+<li class="dr-read"><p class="dr-v">The most of four bamboos</p><blockquote class="dr-quote"><p>The proportion of shrinkage in wall thickness was highest in B. balcooa while lowest in M. baccifera.</p><p>Highest shrinkage value of 9% in culm diameter was shown by B. salarkhanii and B. balcooa while lowest of 2% was shown by M. baccifera.</p></blockquote><p class="dr-by">Effects of age and height on physical and mechanical properties of…, 2008, p. 214, Shrinkage in wall thickness; p. 215, Shrinkage in culm diameter</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-keep-shrink" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-strength" aria-labelledby="fig-differ-strength-h">
+<h4 class="dr-q" id="fig-differ-strength-h">How strong is barak in bending?</h4>
+<p class="dr-s"><span class="s" data-src="3fca25b4 cf6018ae 94119c7f">A study of barak scrimbers gives the culms a modulus of rupture of 62.4 to 92.6 N/mm², PROSEA 42.8 to 89.0 green and 52.9 to 99.0 air dried, and a Bangladesh study found barak the lowest of four bamboos, at 1400 kg/cm².</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">62.4 to 92.6 N/mm²</p><blockquote class="dr-quote"><p>Its thick-walled culms, yielding 1,200-1,700 culms/ha, offer compressive strength of 39.4-57.3 N/mm2, modulus of rupture of 62.4-92.6 N/mm2, and modulus of elasticity of 7.2-12.7 kN/mm2</p></blockquote><p class="dr-by">Physical and mechanical properties of Bambusa balcooa scrimbers bonded…, 2026, p. 23, Introduction</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">42.8 to 99.0 N/mm², green to air dried</p><blockquote class="dr-quote"><p>For 3-5 year-old green and air-dried culms the following mechanical properties have been reported: modulus of elasticity 5800-11,600 N/mm2 (green), 7100-13,700 N/mm2 (air dried); modulus of rupture 42.8-89.0 N/mm2 (green), 52.9-99.0 N/mm2 (air dried);</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Properties, paragraph 12</p></li>
+<li class="dr-read"><p class="dr-v">1400 kg/cm², the lowest of four</p><blockquote class="dr-quote"><p>The highest modulus of rupture (2400 kg cm-2) was found in M. baccifera while the lowest (1400 kg cm-2), B. balcooa</p></blockquote><p class="dr-by">Effects of age and height on physical and mechanical properties of…, 2008, p. 216, Modulus of rupture</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-inside-strong" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="making" id="fig-differ-tools" aria-labelledby="fig-differ-tools-h">
+<h4 class="dr-q" id="fig-differ-tools-h">How old are the carvers’ tools?</h4>
+<p class="dr-s"><span class="s" data-src="8877ec4a 8ef4134a">One account gives some tools as 15 to 20 years old and none a hundred; another counts chisels of 20 or 21 years, and two of 30.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">15 to 20 years</p><blockquote class="dr-quote"><p>Some tools are almost 15 to 20 years old.</p><p>are there any from 100 years ago? No, there is nothing like that.</p></blockquote><p class="dr-by">Interview transcript: a Tripura bamboo root carver on tools, First…, 2026, Part 1</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">20 or 21 years, and two of 30</p><blockquote class="dr-quote"><p>That is almost 20, 21 years old. And he has one, not one, two chisels. They are 30 years old.</p></blockquote><p class="dr-by">Interview transcript: a Tripura bamboo root carver on tools, First…, 2026, Part 4</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-mk-life" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="record" id="fig-differ-area" aria-labelledby="fig-differ-area-h">
+<h4 class="dr-q" id="fig-differ-area-h">How much of Tripura is bamboo?</h4>
+<p class="dr-s"><span class="s" data-src="0e3d7ebb 943e11ed 53eb4e6c">A 1991 Forest Survey study counted 938 km² of bamboo forests, a Down To Earth report over 2,397 km² of bamboo in the forest, and ISFR 2023 a bamboo-bearing area of 4,466 km² in the recorded forest.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">938 km² of bamboo forest, 1991</p><blockquote class="dr-quote"><p>The study carried out by Forest Survey of India (FSI,1991) has shown the average number of stems and volume per hectare</p><div class="fig-scroll" role="region" aria-label="FSI, 1991" tabindex="0"><table class="dr-t"><caption>FSI, 1991</caption><thead><tr><th scope="col">Stratum</th><th scope="col">Area (km²)</th><th scope="col">Forest area (% of Geo. Area)</th></tr></thead><tbody><tr><th scope="row">Bamboo forests</th><td>938</td><td>8.94</td></tr><tr><th scope="row">Hardwood (misc) mixed with bamboo</th><td>484</td><td>4.61</td></tr></tbody></table></div></blockquote><p class="dr-by">State Action Plan on Climate Change: Tripura, 2011, p. 108, lines 7229-7232; p. 108, table row 3, line 7267</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Over 2,397 km²</p><blockquote class="dr-quote"><p>Much of the forest in 'the interior' is bamboo-dominant. That's not surprising. Forests comprise 54.76 per cent of Tripura's 10, 491 sq km land mass. Of this forest area -- 5,447.84 sq km -- bamboo occupies over 2,397 sq km.</p></blockquote><p class="dr-by">Mautak will flower, 2012, section on Tripura, paragraph 52</p></li>
+<li class="dr-read"><p class="dr-v">4,466 km² bearing bamboo, 2023</p><blockquote class="dr-quote"><div class="fig-scroll" role="region" aria-label="State/UTs wise Distribution of Bamboo Area in RFA (km²)" tabindex="0"><table class="dr-t"><caption>State/UTs wise Distribution of Bamboo Area in RFA (km²)</caption><thead><tr><td></td><th scope="col">Bamboo bearing area as per ISFR 2023</th><th scope="col">Change in area with respect to ISFR 2021</th></tr></thead><tbody><tr><th scope="row">Tripura</th><td>4,466</td><td>265</td></tr></tbody></table></div></blockquote><p class="dr-by">India State of Forest Report 2023, Volume I, 2024, p. 166, Bamboo Bearing Area; p. 166, row 25</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-bamboo" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="record" id="fig-differ-rain" aria-labelledby="fig-differ-rain-h">
+<h4 class="dr-q" id="fig-differ-rain-h">How much rain falls on Tripura?</h4>
+<p class="dr-s"><span class="s" data-src="ec81f586 f39ab424">The Forest Survey of India gives Tripura 2,250 to 2,500 mm of rain a year, while the craft’s GI application gives an average ranging from 1,979.6 to 2,745.9 mm.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">2,250 to 2,500 mm</p><blockquote class="dr-quote"><p>Tripura has a Humid Climate and the annual rainfall ranges between 2,250 mm to 2,500 mm and the annual temperature varies from 7°C to 36°C.</p></blockquote><p class="dr-by">India State of Forest Report 2019, Volume II, section 11.27: Tripura, section 11.27.1 Introduction, lines 9-10</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">1,979.6 to 2,745.9 mm</p><blockquote class="dr-quote"><p>Rainfall: The average annual rainfall ranged from 1,979.6 to 2,745.9 mm (77.94 to 108.11 in). During winter, temperatures range from 13 to 27 °C (55 to 81 °F), while in the summer they fall between 24 and 36 °C (75 and 97 °F).</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application 1197: Annexure-03, Geographical…, 2024, p. 1, Rainfall</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-fit" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="record" id="fig-differ-rubber" aria-labelledby="fig-differ-rubber-h">
+<h4 class="dr-q" id="fig-differ-rubber-h">How much of Tripura is rubber?</h4>
+<p class="dr-s"><span class="s" data-src="54d32f59 3ebad910">Tripura’s Economic Review puts the area under rubber at 97,171.93 ha on 31 March 2023, and NABARD’s State Focus Paper at 89,264 ha in 2022-23.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">97,171.93 ha</p><blockquote class="dr-quote"><p>Total area under rubber in Tripura as on 31st March, 2023 is estimated to be 97,171.93 ha out of which 78,084.13 ha is in yielding stage.</p></blockquote><p class="dr-by">Economic Review of Tripura 2022-23, 2024, chapter 9 B, section 1.3 Area &amp; Production, lines 6374-6375</p></li>
+</ol>
+<details class="dr-more"><summary>1 more reading, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">89,264 ha</p><blockquote class="dr-quote"><p>The production of rubber in 2022-23 was 93,371 MT in the State. The total area under rubber as in 2022-23 was 89,264 hectares.</p></blockquote><p class="dr-by">State Focus Paper: Tripura 2024-25, 2024, lines 4489-4490</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-rubber" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="record" id="fig-differ-bcdi" aria-labelledby="fig-differ-bcdi-h">
+<h4 class="dr-q" id="fig-differ-bcdi-h">What is BCDI?</h4>
+<p class="dr-s"><span class="s" data-src="54758bf2 1a0c6ec6 40b42c70">A carver gives BCDI as the Bamboo Crafts Development Corporation of India, an office inside the DC office; a paper names the Bamboo and Cane Development Institute, set up at Agartala in 1974 by the Development Commissioner (Handicrafts); and the IGNCA says the All India Handicrafts Board established it.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">Bamboo Crafts Development Corporation of India</p><blockquote class="dr-quote"><p>BCDI full form Bamboo Crafts Development Corporation of India.</p><p>He was in BCDI. At the DC office. There is an office inside the DC office. BCDI.</p></blockquote><p class="dr-by">Interview transcript: Tripura bamboo root carving, challenges and…, 2026, Part 12; Part 11</p></li>
+</ol>
+<details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Bamboo and Cane Development Institute, 1974</p><blockquote class="dr-quote"><p>Development Commissioner (Handicrafts), Ministry of Textiles, Govt. of India established Bamboo and Cane Development Institute (BCDI) in 1974 at Agartala, Tripura.</p><p>Established in 1974 by Government of India, BCDI holds the distinction of being the oldest institute in the country dedicated to bamboo craft.</p></blockquote><p class="dr-by">Kant, Srivastava and Biswas, The Role of Bamboo and Cane Development…, Abstract, p. 1; BCDI imparts training to more than 15 thousand artisans, 2024, paragraph 5</p></li>
+<li class="dr-read"><p class="dr-v">Established by the All India Handicrafts Board</p><blockquote class="dr-quote"><p>The State Department of Industries runs a Design Extension Centre at Agartala and the All India Handicrafts Board had established a Bamboo and Cane Development Institute, which has taken up research in the chemical treatment of bamboo.</p></blockquote><p class="dr-by">Bamboo And Cane Culture Of Tripura, 2015, paragraph 4</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-record" data-fig-ref></a></p></details>
+</article>
+<article class="dr-card" data-group="record" id="fig-differ-age" aria-labelledby="fig-differ-age-h">
+<h4 class="dr-q" id="fig-differ-age-h">How old is the craft?</h4>
+<p class="dr-s"><span class="s" data-src="f8e26923 456760eb">The Centre’s toolkit calls bamboo root carving a traditional handicraft, and the craft’s GI reply lists chisels for root carving among its traditional tools.</span> <span class="s" data-src="cb6706d8 b3a46027 0dc097fd">But the GI’s history calls Agartala’s cane and bamboo crafts of only recent origin, while saying Tripura’s ancient rulers were great patrons of the craft, and a carver says it is not a traditional family profession: he is the first in his lineage.</span></p>
+<ol class="dr-reads">
+<li class="dr-read"><p class="dr-v">A traditional handicraft</p><blockquote class="dr-quote"><p>Bamboo root carving is a distinctive form of traditional handicraft practiced in parts of Tripura, particularly around Agartala.</p></blockquote><p class="dr-by">Tripura Bamboo Root Carving: toolkit documentation, First Craft Toolkit…, 2026, Introduction</p></li>
+</ol>
+<details class="dr-more"><summary>4 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
+<li class="dr-read"><p class="dr-v">Traditional tools</p><blockquote class="dr-quote"><p>Traditional tools include the chaku (knife), takkal (broad-bladed knife), haath dao or dao (bill-hook knif'e) fbr cutting, splitting and shaping, files. chisels for root carving, and simple measuring aids.</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application No. 1197: Reply to the Examination…, 2026, p. 32</p></li>
+<li class="dr-read"><p class="dr-v">Of only recent origin</p><blockquote class="dr-quote"><p>The cane and bamboo crafts, as it exists today in Agartala, is of only recent origin. The craft is reoriented through the concentrated efforts of the State Government and the refugees who settled down after the partition.</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application No. 1197: Annexure-2, Historical…, 2024, p. 3</p></li>
+<li class="dr-read"><p class="dr-v">Patronised by ancient rulers</p><blockquote class="dr-quote"><p>However, with the downfall of the royal patronage, the industry suffered a set back</p><p>The ancient rulers of Tripura were great patrons of this craft.</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application No. 1197: Annexure-2, Historical…, 2024, p. 3</p></li>
+<li class="dr-read"><p class="dr-v">The first in his lineage</p><blockquote class="dr-quote"><p>this specific craft is not a traditional family profession; they are the first in their lineage to start doing it.</p></blockquote><p class="dr-by">Interview notes: Tripura bamboo root carving, materials and how a root…, 2026, Part 9</p></li>
+</ol>
+<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-hist-record" data-fig-ref></a></p></details>
+</article>
+</div>
+<ul class="dr-legend"><li><i></i>Between two readings: the sources differ</li></ul>
+<p class="dr-also">The three records that count Tripura’s handicraft artisans differ too; each is drawn, with its source, in <a class="kv-figref inline" href="#fig-ppl-counts" data-fig-ref></a>.</p>
+</div>
+<div class="fig-foot">
+<p class="fig-status" data-fig-status role="status"></p>
+<p class="src-line" data-src-line></p>
+</div>
+</figure>
+</div>
+</section>

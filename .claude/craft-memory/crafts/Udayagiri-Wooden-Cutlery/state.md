@@ -94,3 +94,10 @@ PR #303 merged as 14141f8c. The Vercel production build is Ready. https://kalavi
 - The Telugu and Urdu, checked by no person who reads them.
 - Fact `f7fee886` (which woods suit food contact) is shown again since the quote re-check, and may return to chapter 8.
 - Fig. 19's spoon cannot swell: no shrinkage rate is held for the carvers' woods except neem.
+
+- **2026-12-06, follow-up lane (branch `craft/Udayagiri-Wooden-Cutlery`).** Three fixes:
+  - **Round 5's D1.** The "Microbes" key in Fig. 35 and the "Bacteria" key in Fig. 36 now lie on a pale wood chip with a light sapwood keyline, as Fig. 40's swatches do.
+  - **Round 5's D2.** From 1200 px, Fig. 25's last note (Ravi Shankar's files, `8ed66180`) sits under the drawing, and the side notes span both rows. At 1440 the columns now end within a few px of each other, by estimate; the 328 order is unchanged.
+  - **The food-contact card.** "Which wood" (`f7fee886`) is back in Fig. 36, between "The verdict" and "Udayagiri's own test". Its text matches the fact word for word.
+  - **Stitch.** `--fetch --strict` with the five kin crafts passes: 657 cited sentences, 121 sources, 68 numbered figures, 157 figure elements.
+  - **Still open:** the Telugu and Urdu; Fig. 19's spoon.
