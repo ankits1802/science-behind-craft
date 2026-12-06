@@ -80,3 +80,20 @@ Refused, and why:
 ## Cost
 
 About 45 minutes of wall-clock time (08:07 to about 08:50). I cannot read the token count from inside the session; I estimate about 1.5 million tokens, most of them cached reads.
+
+## Second pass (after the joined branch, check render brc-ck2)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` (32990e84, all six lanes), then:
+
+- **Blank stretches.** I cropped each one from the 1440 render and read it.
+  - **`13-market.png` y 3928–4229, left (roads, Fig. 52 there).** The right column ran about 300 px longer, so the "Abroad" note (`121cb6c0`) moved to the left column under "Tripura's melas". The right group is now "India and online". I also shortened the marketing-centre note (see the overlap below). By the old error the estimate is now level within about 20 px.
+  - **`13-market.png` y 5185–5390, right (the wish figure).** "Refused" under the drawing made the left about 200 px longer. The right column gains one cited note under "Asked for", "The electric carver" (`7facc2da`: Proxxon's MSG, three bimetal inserts, 11,000 rpm). That is the tool the carvers name.
+  - **`14-people.png` y 2922–3180, right (the life figure).** Station 10 (2007) moved from the left notes to the right, so the right now holds stations 1 to 10 and the left 11 and 12. The estimate is now within about 40 px.
+- **`#not-measured`.**
+  - **History.** The row now cites `cb6706d8` (the GI background: a craft of only recent origin) and `0dc097fd` (the first in his lineage), and links the disputes card `#fig-differ-age`. The stitch counts that card as no numbered figure, so it is a plain link.
+  - **The carvers.** The row cites `d3aca05e` (the cluster scheme counts wood and root carving among its crafts; no number retold) and links Fig. `#fig-ppl-counts`.
+  - **The answer.** The row no longer quotes the rhizome sentence; it links the glossary's `#fig-words-rhizome`, also a plain link for the same reason.
+  - Facts `7b5d2ad6`, `1564611d` and `81f5a0f8` are no longer cited in chapter 14.
+- **Overlap `f63e9d79` / `6644a39a`.** `f63e9d79` ("eight heads, then 16") is cited in chapter 2. The roads note on `6644a39a` now says only that the marketing centre, given more heads than it could keep, sent the carver to Purbasha. "Eight, then 16" is told once, in chapter 2.
+- **Labels at 360.** On the check render, every SVG label in my figures measures a 9 to 10 px cap: the life drawing's "The first head" T and "Statues" S, and the voices' byline T at 9 px. Three apparatus lines in my chapters were still 12 px (8 px cap): source lines, picture credits and "Fig. N". Each chapter now sets them to `--text-label`, scoped to `#market`, `#people` and `#what-if`. The what-if's lab drawing now sets its labels to 13 px as well. Not one of these figures has a collision in the render or in the new sharp rasters.
+- **Counts.** Chapter 12 has 46 cited sentences, chapter 13 has 41 and chapter 14 has 19; the page has 551. The stitch passes `--strict` with the six kin crafts, `node --check` passes on the three scripts, and nothing in the rasters overlaps.
