@@ -43,7 +43,7 @@ gh run watch "$run" --exit-status
 gh run download "$run" -n craft-page-review -D "review-$run"
 ```
 
-The screenshots are in `review-$run/page/<variant>/`, one file per chapter, `NN-<chapter id>.png`, with `-2`, `-3` for each further 6000 px. Read the checks:
+To read only the checks, download `craft-page-review-gates` instead: a few kB against about 150 MB of screenshots. The screenshots are in `review-$run/page/<variant>/`, one file per chapter, `NN-<chapter id>.png`, with `-2`, `-3` for each further 6000 px. Read the checks:
 
 ```
 node -e "const c = require('./review-$run/gates.json').checks; for (const [name, check] of Object.entries(c)) if (check && typeof check === 'object') console.log(name, check.count, JSON.stringify(check.findings.slice(0, 5)))"
