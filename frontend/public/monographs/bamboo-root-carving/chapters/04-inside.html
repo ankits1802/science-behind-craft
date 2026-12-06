@@ -11,8 +11,8 @@
 @media (min-width: 1200px) { #inside .in-row { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); column-gap: var(--space-6); } #inside .in-draw { margin-inline: 0; } }
 #inside .in-side { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); align-content: start; }
 #inside .in-side h4 { font: 600 var(--text-label)/1.3 var(--font-ui); color: var(--ink-1); padding-bottom: 6px; margin-bottom: 8px; border-bottom: 1px solid var(--ink-1); }
-#inside .in-side p { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
-#inside .in-side p + p { margin-top: 10px; }
+#inside .in-side p:not(.cap):not(.credit) { font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
+#inside .in-side p:not(.cap):not(.credit) + p:not(.cap):not(.credit) { margin-top: 10px; }
 #inside .in-note { font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-3); }
 #inside .in-note a, #inside .in-side a { color: var(--indigo); text-decoration: underline; text-underline-offset: 3px; }
 #inside .fig-key { margin-top: var(--space-4); }
@@ -61,7 +61,7 @@
 #fig-inside-wall .wl-strip .ph img { width: 100%; height: auto; }
 #fig-inside-wall .wl-tags { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: 6px; font: 600 var(--text-caption)/1.3 var(--font-ui); color: var(--ink-2); text-align: center; }
 #fig-inside-wall .wl-tags span { padding-top: 4px; border-top: 2px solid var(--ink-2); }
-@media (min-width: 1200px) { #fig-inside-node .in-row { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
+@media (min-width: 1200px) { #fig-inside-node .in-row { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } }
 #inside .in-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
 #inside .in-key li { position: relative; padding-inline-start: 32px; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 #inside .in-key li > b:first-child { position: absolute; inset-inline-start: 0; top: 1px; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 1px solid var(--ink-1); border-radius: 50%; background: var(--raised); font: 600 var(--text-caption)/1 var(--font-ui); color: var(--ink-1); font-variant-numeric: lining-nums; }
@@ -188,11 +188,10 @@
 <div class="in-side">
 <div><h4>The bundles</h4>
 <p><span class="s" data-src="67028805">In clumping bamboos with pachymorph rhizomes, <i class="bot">Bambusa</i> among them, the culm’s bundles are of type III, with one fibre strand inside the central strand, joined in the lowest internodes mostly by type IV, with fibre strands outside and inside it.</span></p>
-<p><span class="s" data-src="b01f9621">Barak’s own bundles have one or two protoxylem elements, two large metaxylem vessels and phloem, with two isolated fibre caps: the double broken-waist type, often combined with the broken-waist type.</span></p>
-<p class="in-note">Why the carvers strike their chisels with a hammer: <a class="kv-figref inline" href="#fig-mk-kit" data-fig-ref></a>.</p></div>
+<p><span class="s" data-src="b01f9621">Barak’s own bundles have one or two protoxylem elements, two large metaxylem vessels and phloem, with two isolated fibre caps: the double broken-waist type, often combined with the broken-waist type.</span></p><p><span class="s" data-src="9aa3c51c">Among bamboos grown in Malaysia, <i class="bot">Bambusa vulgaris</i> and <i class="bot">B. blumeana</i> have type IV bundles, a type found mostly in thick-walled bamboos of large diameter.</span></p></div>
 <div><h4>The strength</h4>
 <p><span class="s" data-src="3fca25b4">Barak’s thick-walled culms have a compressive strength of 39.4 to 57.3 N/mm², a modulus of rupture of 62.4 to 92.6 N/mm² and a modulus of elasticity of 7.2 to 12.7 kN/mm².</span></p>
-<details class="differs"><summary>Sources differ: how strong?</summary><div class="differs-body"><p><span class="s" data-src="cf6018ae">For culms 3 to 5 years old, PROSEA reports a modulus of rupture of 42.8 to 89.0 N/mm² green and 52.9 to 99.0 air dried, and a compression strength along the grain of 24.2 to 42.7 N/mm² green and 29.8 to 65.2 air dried.</span></p></div></details>
+<details class="differs"><summary>Sources differ: how strong?</summary><div class="differs-body"><p><span class="s" data-src="cf6018ae">For culms 3 to 5 years old, PROSEA reports a modulus of rupture of 42.8 to 89.0 N/mm² green and 52.9 to 99.0 air dried, and a compression strength along the grain of 24.2 to 42.7 N/mm² green and 29.8 to 65.2 air dried.</span></p><p><span class="s" data-src="94119c7f">In oven-dried split specimens, barak had the lowest modulus of rupture of four bamboos, 1400 kg per cm², against 2400 kg per cm² in <i class="bot">Melocanna baccifera</i>.</span></p></div></details>
 <p><span class="s" data-src="c1d7f5a6">A Forest Research Institute study chose barak for durable structural uses because of its culm diameter, its higher density and its superior mechanical strength.</span></p></div>
 <p class="in-note">The loads on 1 cm² are computed: a strength in N/mm² over 100 mm² gives kN, so 39.4 to 57.3 N/mm² is 3.94 to 5.73 kN, about the weight of 400 to 580 kg. Measured on culms: no source the page holds tests the root.</p>
 </div>
@@ -237,12 +236,11 @@
 <div class="in-side">
 <div><h4>Up the culm</h4>
 <p><span class="s" data-src="061e16a9">In the same culms moisture fell from 86.51% at the bottom to 41.99% at the top; the study links the wet base to larger vascular bundles with more parenchyma.</span></p>
-<details class="differs"><summary>Sources differ: how wet is a green culm?</summary><div class="differs-body"><p><span class="s" data-src="9b927c37">PROSEA gives green barak culms 2 to 5 years old 97% to 146% moisture, and a specific gravity of 0.46 to 0.69 green and 0.73 to 0.82 oven-dried.</span></p></div></details></div>
+<details class="differs"><summary>Sources differ: how wet is a green culm?</summary><div class="differs-body"><p><span class="s" data-src="9b927c37">PROSEA gives green barak culms 2 to 5 years old 97% to 146% moisture, and a specific gravity of 0.46 to 0.69 green and 0.73 to 0.82 oven-dried.</span></p><p><span class="s" data-src="3dd51786">Green bamboo may hold up to 150 per cent moisture, from 155 per cent in the innermost layers of the wall to 70 at the periphery, lowest in the dry season and highest in the rains.</span></p><p><span class="s" data-src="861715cd">Another study found barak’s moisture substantially higher than that of <i class="bot">B. tulda</i>, <i class="bot">B. salarkhanii</i> and <i class="bot">Melocanna baccifera</i>, from 133 to 119 per cent at the bottom of the culm, 122 to 108 in the middle and 109 to 99 at the top.</span></p></div></details></div>
 <div><h4>Across the wall</h4>
-<p><span class="s" data-src="29d8b678">In barak’s internodes the bundles lie in parenchyma whose cells are small in the outer wall, larger towards the inside, and smaller again near the hollow.</span></p>
+<p><span class="s" data-src="29d8b678">In barak’s internodes the bundles lie in parenchyma whose cells are small in the outer wall, larger towards the inside, and smaller again near the hollow.</span></p><p><span class="s" data-src="26795e32">Bamboo’s density, 500 to 800 kg per cubic metre, rises from the innermost layers of the wall to the periphery, by 20 to 25 per cent in thick-walled bamboos such as <i class="bot">Dendrocalamus strictus</i>.</span> <span class="s" data-src="5e0337e9">Its strength rises from the inner to the outer layers by more than 100 per cent: bending strength from 950 to 2535 kg/cm², and tensile strength from 1480 to 1620 to 3100 to 3300 kg/cm².</span></p>
 <p><span class="s" data-src="9f4fae2d">In <i class="bot">Bambusa rigida</i> grown in Sichuan, the bundles of the culm wall are of type III in its middle zone and of types I and II in its inner and outer zones.</span></p>
-<p><span class="s" data-src="61eb75d3">Its metaxylem vessels are slightly elliptical, and they widen significantly from the outer part of the wall towards the inner, at every age.</span></p>
-<p class="in-note">More bundles towards the skin: <a class="kv-figref inline" href="#fig-inside-cut" data-fig-ref></a>.</p></div>
+<p><span class="s" data-src="61eb75d3">Its metaxylem vessels are slightly elliptical, and they widen significantly from the outer part of the wall towards the inner, at every age.</span></p></div>
 <ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><rect class="bar" x="1" y="1" width="20" height="10"/></svg>the reading, out of 100% or 1.0</li></ul>
 </div>
 </div>
@@ -278,8 +276,8 @@
 <div class="in-side">
 <ol class="in-key">
 <li><b>1</b><span class="lbl">The diaphragm:</span> solid across the hollow, its bundles crosswise</li>
-<li><b>2</b><span class="lbl">The wall between nodes:</span> bundles lengthwise, <a class="kv-figref inline" href="#fig-inside-cut" data-fig-ref></a></li>
-<li><b>3</b><span class="lbl">The node outside:</span> thickened under a whitish ring, <a class="kv-figref inline" href="#fig-barak-wall" data-fig-ref></a></li>
+<li><b>2</b><span class="lbl">The wall between nodes:</span> bundles lengthwise, the same that show as dots and dashes on <a href="#fig-inside-cut">the carved Shiva</a></li>
+<li><b>3</b><span class="lbl">The node outside:</span> thickened under a whitish ring, as <a href="#fig-barak-wall">barak’s culm</a> is described</li>
 </ol>
 <p class="in-note">Drawn from the sources’ words, not from a section of barak: no open photograph of a barak node cut lengthwise was found. Not to scale.</p>
 </div>
