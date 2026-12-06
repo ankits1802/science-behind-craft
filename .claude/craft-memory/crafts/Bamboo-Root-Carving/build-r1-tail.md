@@ -2,7 +2,7 @@
 
 Branch `craft-lane/brc-r1-tail`, from `deploy/craft/Bamboo-Root-Carving` at ba5abb11. Chapters 12-market, 13-people, 14-what-if, 15-kin, 16-reading, 17-differ; scripts `fig-mkt-one.js` (new), `fig-ppl-words.js`.
 
-Stitch (passes, `--fetch --strict` with the six kin crafts): 564 cited sentences, 106 sources, 66 numbered figures, 31 scripts. Every script passes `node --check`. Every changed SVG was rasterised with sharp at 296 px (and 1000 px for Fig. 57's new figure), light and dark, and looked at.
+Stitch (passes, `--fetch --strict` with the six kin crafts): 563 cited sentences, 106 sources, 66 numbered figures, 31 scripts. Every script passes `node --check`. Every changed SVG was rasterised with sharp at 296 px (and 1000 px for Fig. 57's new figure), light and dark, and looked at.
 
 ## Defects, by number
 
@@ -31,10 +31,17 @@ Stitch (passes, `--fetch --strict` with the six kin crafts): 564 cited sentences
   - Added the lead's `b88e52d0` as a voice, "Drawing", under "What would change it".
 - **D54.**
   - Fig. 59's bar chart of 100 wood carvers is cut. "At the floor" is now a prose passage: the carver's own words as a cited block quote (27cdc26c), then NABARD, the Assam study and the wood-carver study in four sentences.
-  - Fig. 60 keeps its drawing. Its restating side sentence (206907c1 2e79a603 e766d499) is cut, and the records' words are in a closed `details`.
+  - Fig. 60 is redrawn (the lead's follow-up). Each count is Tripura's own outline, from `#fig-land-bamboo`, scaled about its centroid so that its area is true to its number against the whole outline's 1.49 lakh: "true in area, not in place", as the land chapter's rubber copies are. It draws:
+    - the 1.49 lakh as the place, hatched;
+    - NABARD's 30,000 to 35,000 as a shaded ring;
+    - 21,105 and about 10,000 as solid outlines;
+    - the scheme's 10,138 dashed, almost on the 10,000;
+    - the root carvers as a cross-hatched "no source counts them".
+
+    Each count is told once, in its label. The side sentences (206907c1 2e79a603 e766d499, and Mongabay's 447bf495) and the quote stack are cut; the facts stay in `data-facts`. The figure is rendered with sharp at 296 and 460 px, light and dark, every label 12 px.
   - The sources board's card "How many make Tripura's crafts?" is removed; a line under the board links to `#fig-ppl-counts`. The board is now 22 cards.
   - The Organiser turnover (61505ad0, C) is cut.
-- **D55.** Fig. 58's blank right column: closed by the balanced columns. Fig. 60 is one column at 1024 and up, so its drawing has no empty column beside it.
+- **D55.** Fig. 58’s blank right column: closed by the balanced columns. Fig. 60 is now one centred drawing, with no side column.
 - **D56.**
   - "Varnished" draws its gloss as streaks along the brow, nose, cheek, chin and neck, not as white blobs.
   - "On bare soil" and "A borer gets in" now show the whole face: viewBoxes `38 176 140 196` and `50 176 120 186`.
@@ -73,8 +80,8 @@ Stitch (passes, `--fetch --strict` with the six kin crafts): 564 cited sentences
 
   No stronger held source states the same facts, so they stay. The only C fact cut is 61505ad0.
 - **D64, D65.** Every new or redrawn SVG is 328 wide with 12 px labels, checked at 296 px. Fig. 63's page names moved 6 units left so "Cane & bamboo" no longer clips at 296.
-- **D66.** Closed the blanks the review names in my chapters: Fig. 58, Fig. 64 and Fig. 54. Fig. 60 is now one column. The ch. 12 splits are estimated within about 150 px; that was not measured, because no browser was used.
-- **D67.** In my chapters, the box tree and the bar chart are gone. Fig. 60's dot scale remains; there was not time to redraw it.
+- **D66.** Closed the blanks the review names in my chapters: Fig. 58, Fig. 64 and Fig. 54. Fig. 60 is now one centred drawing. The ch. 12 splits are estimated within about 150 px; that was not measured, because no browser was used.
+- **D67.** In my chapters, the box tree, the bar chart and Fig. 60’s dot scale are gone; Fig. 60 is now the state’s outline at true area.
 - **D68.** No fact in chapters 12 to 15 is cited by another chapter, except b88e52d0, whose chapter 7 copy the root lane cut. The reading chapter's student and Bengali versions retell by design.
 - **D69.** Chapter 12 lost its walls: the roads box tree, the census and emporium extras and the registry paragraphs.
 - **D71.** New drawings use fixed material colours on root and culm. Labels and lines use theme tokens; they were checked in dark at 296.
@@ -82,9 +89,8 @@ Stitch (passes, `--fetch --strict` with the six kin crafts): 564 cited sentences
 
 ## Not fully answered
 
-- Cited sentences fell from 597 to 564. The cuts were walls, restatements and proposals (D51, D53, D54, D58, D59). This widens the gap to Udayagiri's 656.
+- Cited sentences fell from 597 to 563. The cuts were walls, restatements and proposals (D51, D53, D54, D58, D59). This widens the gap to Udayagiri's 656.
 - The differ board is now 22 cards, against Udayagiri's 33.
-- Fig. 60 is still a dot scale (D67).
 - No photograph of the carvers at work is held. That is the Centre's gap.
 - Chapter 12's opener keeps the tableau in the margin. The 1440 blank stretches were not measured, because no browser was used.
 
@@ -94,4 +100,4 @@ None. Every fact cited here is published.
 
 ## Spend
 
-About 2 hours 10 minutes, against a 90-minute budget, and about 400k tokens.
+About 2 hours 30 minutes, against a 90-minute budget, and about 450k tokens, the Fig. 60 follow-up included.
