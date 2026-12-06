@@ -5,13 +5,13 @@ BP.figure('fig-keep-wet', function (fig, kit) {
   if (!stage || !bar) return;
   var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
   var words = {
-    w1: 'Habit 1: the root comes out of the ground raw and wet; barak’s rhizome holds 56.72 per cent, inside the band where fungi grow fastest.',
-    w2: 'Habit 2: trimmed and washed, the root dries two to three hours before the design is begun.',
-    w3: 'Habit 3: worked in the sun, the carver says, the raw root takes no fungus.',
-    w4: 'Habit 4: washed and kept indoors, a raw root can wait six months to two years.',
+    w1: 'Habit 1: the root comes out of the ground raw and wet; measured, barak’s roots hold 45.60 per cent and its rhizome 56.72, inside the band where fungi grow fastest.',
+    w2: 'Habit 2: washed and dried before the design is begun. No study has weighed a root here.',
+    w3: 'Habit 3: worked in the sun, the carver says, the raw root takes no fungus. No study has weighed a root here.',
+    w4: 'Habit 4: washed and kept indoors until it is carved. No study has weighed a root here.',
     w5: 'Habit 5: a coat of Fevicol and water seals the pores, and the piece dries in the sun.',
     w6: 'Habit 6: varnish, if wanted, lets the piece be washed without moisture seeping in.',
-    w7: 'Habit 7: kept from sun and rain, carved roots have lasted 20 to 22 years.'
+    w7: 'Habit 7: kept off sun and rain, the carved piece lasts for years.'
   };
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
