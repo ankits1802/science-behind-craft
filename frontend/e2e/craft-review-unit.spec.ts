@@ -7,13 +7,17 @@ import { expect, test } from "@playwright/test";
 
 type Gate = { pass: boolean } & Record<string, unknown>;
 type GateName = "figures" | "citations" | "console" | "overflow" | "accessibility" | "weight";
-type Gates = { passed: boolean; page: string; gates: Record<GateName, Gate>; verdict: { pass: boolean; reason: string } | null };
+type CheckFinding = Record<string, unknown>;
+type Check = { measured: boolean; count: number | null; findings: CheckFinding[] };
+type Checks = { advisory: boolean; passed: boolean; blankColumns: Check; smallLabels: Check; smallTargets: Check; darkStrokes: Check; toldTwice: Check };
+type Gates = { passed: boolean; page: string; quick: boolean; gates: Record<GateName, Gate>; checks: Checks; verdict: { pass: boolean; reason: string } | null };
 type Reviewed = { status: number | null; gates: Gates | null; out: string; output: string };
 type Fixture = { chapters?: string[]; extra?: string; cites?: Record<string, unknown> };
 
 const REPO = join(__dirname, "..", "..");
 const REVIEW = join(REPO, ".claude", "craft-memory", "runner", "review.mjs");
 const REVIEW_MS = 240_000;
+const QUICK_VARIANTS = ["1440-light-reduced", "360-dark-reduced", "360-light-reduced"];
 const VARIANTS = ["1440-dark-moving", "1440-dark-reduced", "1440-light-moving", "1440-light-reduced", "360-dark-moving", "360-dark-reduced", "360-light-moving", "360-light-reduced"];
 const STYLE = [
   "body{margin:0;font:16px/1.5 sans-serif;color:#1a1a1a;background:#fff}",
@@ -24,6 +28,20 @@ const STYLE = [
 
 const SANDBOX_POLICY = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; webrtc 'block'";
 const SANDBOXED_FIGURE = `<iframe title="A sandboxed figure" sandbox="allow-scripts" srcdoc="<meta http-equiv=&quot;Content-Security-Policy&quot; content=&quot;${SANDBOX_POLICY}&quot;><p>A figure.</p>"></iframe>`;
+
+const CITE = '<button class="kcite" type="button" data-c="q-one" data-g="g1" aria-label="Source 1">1</button>';
+const CHECKED_EXTRA = [
+  '<figure id="fig-blank"><div style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px">',
+  "<p>One short line beside a tall drawing.</p>",
+  '<svg width="300" height="400" viewBox="0 0 300 400" role="img" aria-label="A tall bar"><rect width="300" height="400" fill="#2b4c7e"></rect></svg>',
+  "</div></figure>",
+  '<figure id="fig-small"><svg width="200" height="60" viewBox="0 0 200 60" role="img" aria-label="A faint rule and a small label">',
+  '<line x1="10" y1="50" x2="190" y2="50" stroke="#333333" stroke-width="1"></line><text x="10" y="20" font-size="9" fill="currentColor">tiny</text></svg>',
+  '<button type="button" style="box-sizing:border-box;width:30px;height:30px;padding:0">A</button></figure>',
+  `<section class="kv-ch" id="told-one"><p><span class="s" data-src="f-twice f-once">Told once here.${CITE}</span></p></section>`,
+  `<section class="kv-ch" id="told-two"><p><span class="s" data-src="f-twice">Told again here.${CITE}</span></p></section>`,
+  `<section class="kv-ch" id="reading"><p><span class="s" data-src="f-once">Cited again by the reading tools.${CITE}</span></p></section>`
+].join("");
 
 function chapter(id: string): string {
   const cite = `<button class="kcite" type="button" data-c="q-${id}" data-g="g1" aria-label="Source 1">1</button>`;
@@ -51,6 +69,7 @@ function publicRoot(): string {
   page("reviewed-craft", fixturePage("Reviewed Craft"));
   page("noisy-craft", fixturePage("Noisy Craft", { extra: '<script>console.error("the figure could not be drawn")</script>' }));
   page("wide-craft", fixturePage("Wide Craft", { extra: '<div style="width:900px;height:8px"></div>' }));
+  page("checked-craft", fixturePage("Checked Craft", { extra: CHECKED_EXTRA }));
   page("thin-craft", fixturePage("Thin Craft", { chapters: ["one"], cites: { s: { g1: [1, "A source"] }, c: { "q-one": [["g9", "p. 1", "A quote."]] } } }));
   return root;
 }
@@ -128,6 +147,28 @@ test.describe("the self-review renderer", () => {
     const stale = reviewed(root, "Reviewed-Craft", "--gates-only", "--verdict", "--review", review);
     expect(stale.status, stale.output).toBe(1);
     expect(stale.gates?.verdict?.reason).toContain("does not name this page");
+  });
+
+  test("a quick render draws the page alone in three looks and measures each check, advisory unless strict", () => {
+    const run = reviewed(root, "Checked-Craft", "--quick");
+    expect(run.status, run.output).toBeLessThan(2);
+    expect(readdirSync(join(run.out, "page")).sort()).toEqual(QUICK_VARIANTS);
+    expect(existsSync(join(run.out, "ajrakh"))).toBe(false);
+    expect(run.gates?.quick).toBe(true);
+    expect(run.gates?.gates.figures).toMatchObject({ ajrakh: null });
+    expect(run.gates?.passed).toBe(Object.values(run.gates?.gates ?? {}).every((gate) => gate.pass));
+    const checks = run.gates?.checks;
+    expect(checks?.advisory).toBe(true);
+    expect(checks?.blankColumns.findings, JSON.stringify(checks?.blankColumns)).toContainEqual(expect.objectContaining({ region: "fig-blank", column: 1, columns: 2, edge: "end" }));
+    expect(checks?.smallLabels.findings, JSON.stringify(checks?.smallLabels)).toContainEqual(expect.objectContaining({ region: "fig-small", size: 9, svg: true }));
+    expect(checks?.smallTargets.findings, JSON.stringify(checks?.smallTargets)).toContainEqual(expect.objectContaining({ region: "fig-small", width: 30, height: 30 }));
+    expect(checks?.darkStrokes.findings, JSON.stringify(checks?.darkStrokes)).toContainEqual(expect.objectContaining({ region: "fig-small", element: "line", on: "background", fadesInDark: true }));
+    expect(checks?.toldTwice.findings, JSON.stringify(checks?.toldTwice)).toEqual([expect.objectContaining({ fact: "f-twice", chapters: ["told-one", "told-two"] })]);
+    expect(run.output).toContain("Checks (advisory");
+    const strict = reviewed(root, "Checked-Craft", "--quick", "--gates-only", "--strict-checks");
+    expect(strict.status, strict.output).toBe(1);
+    expect(strict.gates?.passed).toBe(false);
+    expect(strict.gates?.checks.advisory).toBe(false);
   });
 
   test("refuses a craft with no built page and a name that is not a slug", () => {
