@@ -48,7 +48,7 @@
 #fig-inside-cut .pin-l { fill: none; stroke: var(--dye-brc-cut); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 #fig-inside-cut .pin-n { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 2px; vector-effect: non-scaling-stroke; }
 #fig-inside-cut .pin-t { fill: var(--dye-brc-cut); font: 600 40px var(--font-ui); }
-#fig-inside-cut .ct-lens .ph { border-radius: 50%; aspect-ratio: 1 / 1; border: 3px solid var(--dye-brc-cut); }
+#fig-inside-cut .ct-lens .ph { border-radius: 50%; aspect-ratio: 1 / 1; border: 3px solid var(--dye-brc-line); }
 #fig-inside-cut .ct-lens .ph img { width: 100%; height: 100%; object-fit: cover; }
 #fig-inside-cut .ct-lens .cap b { font-style: normal; font-family: var(--font-ui); font-weight: 600; }
 #fig-inside-cut .ct-credit { grid-column: 1 / -1; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); }
@@ -83,6 +83,7 @@
 #fig-inside-wall .wl-p .ph { position: relative; }
 #fig-inside-wall .wl-p .ph img { display: block; width: 100%; height: auto; }
 #fig-inside-wall .wl-tag { position: absolute; inset-block-start: 8px; inset-inline-start: 8px; padding: 2px 8px; font: 600 var(--text-label)/1.4 var(--font-ui); color: var(--dye-brc-cut); background: var(--dye-brc-root); border: 1px solid var(--dye-brc-cut); border-radius: 2px; }
+#fig-inside-wall .wl-says { margin-block: calc(-1 * var(--space-2)) var(--space-5); max-width: 66ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-1); }
 @media (min-width: 768px) { #fig-inside-wall .wl-panels { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1200px) { #fig-inside-node .in-row { grid-template-columns: minmax(0, 300px) minmax(0, 1fr); } }
 #inside .in-key { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
@@ -165,6 +166,7 @@
 <div class="in-side">
 <div><h4>One bundle, labelled</h4><p><span class="s" data-src="b01f9621">Barak’s own bundles have one or two protoxylem elements, two large metaxylem vessels and phloem, with two isolated fibre caps: the double broken-waist type, often combined with the broken-waist type.</span></p></div>
 <div><h4>Measured in barak</h4>
+<p><span class="s" data-src="e9f609ee">Barak’s fibres held 60.98 per cent cellulose, against 75.05 and 72.93 per cent in two <i class="bot">Pseudoxytenanthera</i> bamboos from the same Kerala garden.</span> <span class="s" data-src="be752195">They also took up more water than those two, which the study traces to more surface pores under the electron microscope and a higher pore volume.</span></p>
 <p><span class="s" data-src="86c52218">Barak’s fibres have a Runkel ratio, twice the wall thickness over the lumen, of 3.83; fibres with a ratio below 1.0 count as thin-walled.</span></p>
 <details class="differs"><summary>Sources differ: how thick is the fibre’s wall?</summary><div class="differs-body"><p><span class="s" data-src="8dc8d083">In fibres from the branch internodes of adult barak culms in West Bengal, the Runkel ratio ran from 0.69 to 1.05 between places, the fibres varying with their habitat.</span></p></div></details></div>
 <figure class="plate ce-bdl" id="pic-inside-bundle">
@@ -210,7 +212,7 @@
 </svg></div>
 <div class="in-side">
 <div><h4>The bundles</h4>
-<p><span class="s" data-src="67028805">In clumping bamboos with pachymorph rhizomes, <i class="bot">Bambusa</i> among them, the culm’s bundles are of type III, with one fibre strand inside the central strand, joined in the lowest internodes mostly by type IV, with fibre strands outside and inside it.</span></p>
+<p><span class="s" data-src="67028805">In clumping bamboos with pachymorph rhizomes, <i class="bot">Bambusa</i> among them, the culm’s bundles are of type III, with one fibre strand inside the central strand, joined in the lowest internodes mostly by type IV, with fibre strands outside and inside it.</span></p><p><span class="s" data-src="9aa3c51c">Type IV is found mostly in thick-walled bamboos of large diameter, and among bamboos grown in Malaysia <i class="bot">Bambusa vulgaris</i> and <i class="bot">B. blumeana</i> have it.</span> <span class="s" data-src="9f4fae2d">In <i class="bot">Bambusa rigida</i>, grown in Sichuan, one culm wall holds more than one type: type III in its middle zone, types I and II in its inner and outer zones.</span></p>
 </div>
 <div><h4>The strength</h4>
 <p><span class="s" data-src="3fca25b4">Barak’s thick-walled culms have a compressive strength of 39.4 to 57.3 N/mm², a modulus of rupture of 62.4 to 92.6 N/mm² and a modulus of elasticity of 7.2 to 12.7 kN/mm².</span></p>
@@ -246,6 +248,7 @@
 <figure class="plate wl-p" id="pic-inside-wall-middle"><div class="ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-wall-middle-jiyas-2023-500.jpg" width="500" height="404" alt="A brown, grainy cut surface with a few grey striped patches, each beside one or two pale round openings, set well apart." loading="lazy" decoding="async"><span class="wl-tag">Middle</span></div><figcaption><p class="cap">Between: fewer patches, each a bundle round its pale vessels, the one at top left labelled in <a class="kv-figref inline" href="#fig-inside-cells" data-fig-ref></a>.</p><p class="credit" data-credit="barak-bamboo-wall-middle-jiyas-2023"></p></figcaption></figure>
 <figure class="plate wl-p" id="pic-inside-wall-centre"><div class="ph"><img src="/monographs/bamboo-root-carving/img/barak-bamboo-wall-centre-jiyas-2023-500.jpg" width="500" height="404" alt="A brown, grainy cut surface, mostly empty ground, with a single bundle of grey patches round two pale openings in the middle." loading="lazy" decoding="async"><span class="wl-tag">Centre</span></div><figcaption><p class="cap">Towards the hollow: fewer still, far apart in the brown ground.</p><p class="credit" data-credit="barak-bamboo-wall-centre-jiyas-2023"></p></figcaption></figure>
 </div>
+<p class="wl-says"><span class="s" data-src="f73e3e98">These are barak culms from a Kerala botanic garden’s bambusetum: cut across, the fibres pack closely towards the outer culm, and under the microscope the culm grows denser outward while its ground matrix predominates towards the centre.</span></p>
 <div class="in-row">
 <div class="in-draw"><svg viewBox="0 0 328 340" data-fit role="img" aria-labelledby="fig-inside-wall-st fig-inside-wall-sd"><title id="fig-inside-wall-st">Barak's culm, its top and bottom cut across</title><desc id="fig-inside-wall-sd">Left, a culm drawn upright, its base at the ground. Leaders run from near its top and near its base to two cross-sections drawn larger on the right. The top section has a thinner wall, packed with small bundles: specific gravity 0.67, moisture 41.99 per cent. The bottom section is wider, with a thicker wall and fewer, larger bundles in more ground tissue: specific gravity 0.59, moisture 86.51 per cent. Not to scale.</desc>
 <path class="m-culm" d="M30 10H54V306H30Z"/><path class="m-node" d="M30 46H54M30 82H54M30 118H54M30 154H54M30 190H54M30 226H54M30 262H54M30 298H54"/><path class="m-edge" d="M30 306V10M54 10V306"/><path class="ground" d="M10 306H90"/><text class="lab" x="12" y="326">ground</text>
@@ -259,7 +262,7 @@
 <div><h4>Up the culm</h4>
 <details class="differs"><summary>Sources differ: how wet is a green culm?</summary><div class="differs-body"><p><span class="s" data-src="9b927c37">PROSEA gives green barak culms 2 to 5 years old 97% to 146% moisture, and a specific gravity of 0.46 to 0.69 green and 0.73 to 0.82 oven-dried.</span></p><p><span class="s" data-src="3dd51786">Green bamboo may hold up to 150 per cent moisture, from 155 per cent in the innermost layers of the wall to 70 at the periphery, lowest in the dry season and highest in the rains.</span></p><p><span class="s" data-src="861715cd">Another study found barak’s moisture substantially higher than that of <i class="bot">B. tulda</i>, <i class="bot">B. salarkhanii</i> and <i class="bot">Melocanna baccifera</i>, from 133 to 119 per cent at the bottom of the culm, 122 to 108 in the middle and 109 to 99 at the top.</span></p></div></details></div>
 <div><h4>Across the wall</h4>
-<p><span class="s" data-src="29d8b678">In barak’s internodes the bundles lie in parenchyma whose cells are small in the outer wall, larger towards the inside, and smaller again near the hollow.</span></p><p><span class="s" data-src="5e0337e9">A bamboo’s strength rises from the inner to the outer layers of the wall by more than 100 per cent: bending strength from 950 kg/cm² inside to 2535 outside, and tensile strength from 1480–1620 kg/cm² inside to 3100–3300 outside.</span> <span class="s" data-src="614d39fd">The inner part of the wall also deteriorates faster than the outer, harder portion, and the lower part of a culm is considered more durable.</span></p></div>
+<p><span class="s" data-src="29d8b678">In barak’s internodes the bundles lie in parenchyma whose cells are small in the outer wall, larger towards the inside, and smaller again near the hollow.</span></p><p><span class="s" data-src="5e0337e9">A bamboo’s strength rises from the inner to the outer layers of the wall by more than 100 per cent: bending strength from 950 kg/cm² inside to 2535 outside, and tensile strength from 1480–1620 kg/cm² inside to 3100–3300 outside.</span> <span class="s" data-src="614d39fd">The inner part of the wall also deteriorates faster than the outer, harder portion, and the lower part of a culm is considered more durable.</span></p><p><span class="s" data-src="26795e32">A bamboo’s density, 500 to 800 kg a cubic metre, depends on how much fibre sheathes its bundles and where, and rises from the innermost layers to the periphery, by 20 to 25 per cent in thick-walled bamboos such as <i class="bot">Dendrocalamus strictus</i>.</span> <span class="s" data-src="61eb75d3">The vessels run the other way: in <i class="bot">Bambusa rigida</i> the metaxylem vessels widen significantly from the outer wall towards the inner at every age.</span></p></div>
 <p class="in-note">The readings are the study’s, for mature culms from Manipur; the sections are drawn from its words, not to scale.</p>
 </div>
 </div>
