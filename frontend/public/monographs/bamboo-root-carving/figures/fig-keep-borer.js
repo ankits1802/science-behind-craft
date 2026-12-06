@@ -8,7 +8,7 @@ BP.figure('fig-keep-borer', function (fig, kit) {
     "in": "Ways in: the cut end, a crack and a wound; the damaged part turns to powder.",
     "ad": "Adults: horizontal tunnels, along the fibrovascular tissue.",
     "la": "Larvae: longitudinal tunnels; a larva is about 3 to 4 mm long and C-shaped.",
-    "food": "Starch: stored in the parenchyma, the cells that make and store food."
+    "food": "Starch, drawn as grains in the cells: hot water takes it from barak's culm."
   };
   bar.hidden = false;
   buttons.forEach(function (button, index) { button.tabIndex = index === 0 ? 0 : -1; });
