@@ -1,48 +1,43 @@
 BP.figure('fig-answer', function (fig, kit) {
   'use strict';
-  var bar = fig.querySelector('.an-keys');
-  if (!bar) return;
-  var buttons = Array.prototype.slice.call(bar.querySelectorAll('button'));
-  var rows = Array.prototype.slice.call(fig.querySelectorAll('.an-parts > li'));
-  var shown = '';
+  var wrap = fig.querySelector('.an-slide');
+  var range = fig.querySelector('.an-range');
+  var root = fig.querySelector('#fig-answer-root');
+  if (!wrap || !range || !root) return;
+  var dug = Array.prototype.slice.call(fig.querySelectorAll('.an-m0'));
+  var set = Array.prototype.slice.call(fig.querySelectorAll('.an-m1'));
+  var A = { x: 164, y: 128, r: 0, s: 0.333 };
+  var B = { x: 170, y: 410, r: 90, s: 0.323 };
+  var last = '';
 
-  function light(part) {
-    shown = part;
-    if (part) fig.setAttribute('data-zone', part);
-    else fig.removeAttribute('data-zone');
-    rows.forEach(function (li) { li.classList.toggle('on', li.getAttribute('data-part') === part); });
-    buttons.forEach(function (button) { button.setAttribute('aria-pressed', String(button.getAttribute('data-part') === part)); });
+  function mix(a, b, t) { return a + (b - a) * t; }
+
+  function words(t) {
+    if (t <= 0.02) return 'As dug: the root as photographed, its parts numbered as on the head.';
+    if (t >= 0.98) return 'On the head: the root mass stands up as hair, the swollen rhizome is the face, the cut end the neck.';
+    return 'Turning: ' + Math.round(t * 90) + ' degrees of a quarter turn.';
   }
 
-  function focusable(target) {
-    buttons.forEach(function (button) { button.tabIndex = button === target ? 0 : -1; });
+  function draw(t) {
+    var x = mix(A.x, B.x, t);
+    var y = mix(A.y, B.y, t);
+    var r = mix(A.r, B.r, t);
+    var s = mix(A.s, B.s, t);
+    root.setAttribute('transform', 'translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + r.toFixed(1) + ') scale(' + s.toFixed(3) + ') translate(-480 -360)');
+    root.style.opacity = String(mix(1, 0.72, t).toFixed(2));
+    dug.forEach(function (g) { g.style.opacity = t > 0.05 ? '0' : '1'; });
+    set.forEach(function (g) { g.style.opacity = t > 0.05 && t < 0.98 ? '0.35' : '1'; });
+    var label = t <= 0.02 ? 'As dug' : t >= 0.98 ? 'On the head' : Math.round(t * 100) + ' per cent of the way';
+    range.setAttribute('aria-valuetext', label);
+    return words(t);
   }
 
-  buttons.forEach(function (button) {
-    button.addEventListener('click', function () {
-      var part = button.getAttribute('data-part');
-      var next = shown === part ? '' : part;
-      light(next);
-      focusable(button);
-      kit.say(next ? button.getAttribute('data-say') : 'All three parts shown.');
-    });
+  range.addEventListener('input', function () {
+    var said = draw(Number(range.value) / 100);
+    var key = said.slice(0, 8);
+    if (key !== last) { last = key; kit.say(said); }
   });
 
-  bar.addEventListener('keydown', function (event) {
-    var at = buttons.indexOf(document.activeElement);
-    if (at < 0) return;
-    var to = at;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') to = (at + 1) % buttons.length;
-    else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') to = (at - 1 + buttons.length) % buttons.length;
-    else if (event.key === 'Home') to = 0;
-    else if (event.key === 'End') to = buttons.length - 1;
-    else if (event.key === 'Escape') { light(''); kit.say('All three parts shown.'); return; }
-    else return;
-    event.preventDefault();
-    focusable(buttons[to]);
-    buttons[to].focus();
-  });
-
-  focusable(buttons[0]);
-  bar.hidden = false;
+  draw(0);
+  wrap.hidden = false;
 });
