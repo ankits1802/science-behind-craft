@@ -21,12 +21,12 @@
 #fig-mkt-one .oc-ground { stroke: var(--ink-2); stroke-width: 1.2; }
 #fig-mkt-one .oc-culm { fill: none; stroke: var(--dye-brc-culm); stroke-width: 3; stroke-linecap: round; }
 #fig-mkt-one .oc-node { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-#fig-mkt-one .oc-cut { fill: var(--dye-brc-root-young); stroke: var(--dye-brc-cut); stroke-width: 0.8; }
-#fig-mkt-one .oc-rhiz { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1; }
+#fig-mkt-one .oc-cut { fill: var(--dye-brc-root-young); stroke: var(--dye-brc-line); stroke-width: 0.8; }
+#fig-mkt-one .oc-rhiz { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 1; }
 #fig-mkt-one .oc-root { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 1.1; stroke-linecap: round; }
 #fig-mkt-one .oc-lead { fill: none; stroke: var(--ink-3); stroke-width: 0.8; }
 #fig-mkt-one .oc-div { stroke: var(--rule-strong); stroke-width: 1; stroke-dasharray: 3 4; }
-#fig-mkt-one .oc-tube, #fig-mkt-one .oc-pc { fill: var(--dye-brc-culm); stroke: var(--dye-brc-cut); stroke-width: 1; }
+#fig-mkt-one .oc-tube, #fig-mkt-one .oc-pc { fill: var(--dye-brc-culm); stroke: var(--dye-brc-line); stroke-width: 1; }
 #fig-mkt-one .oc-nodev { fill: none; stroke: var(--dye-brc-cut); stroke-width: 1.6; }
 #fig-mkt-one .oc-snip { fill: none; stroke: var(--ink-1); stroke-width: 1; stroke-dasharray: 2 2; }
 #fig-mkt-one .oc-cp { fill: none; stroke: var(--ink-2); stroke-width: 1.1; stroke-dasharray: 3 2; }
@@ -35,7 +35,7 @@
 #fig-mkt-one .oc-first { display: none; }
 #fig-mkt-one[data-state="first"] .oc-first { display: inline; }
 #fig-mkt-one[data-state="first"] .oc-copy, #fig-mkt-one[data-state="first"] .oc-fall { display: none; }
-#market .rt-body { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#market .rt-body { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #market .rt-mass, #market .rt-stub { fill: var(--dye-brc-root); stroke: none; }
 #market .rt-r, #market .rt-feat, #market .rt-grain, #market .rt-line, #market .rt-knot { fill: none; stroke: var(--dye-brc-cut); stroke-linecap: round; stroke-linejoin: round; stroke-width: 0.6px; vector-effect: non-scaling-stroke; }
 #market .rt-r2, #market .rt-grain { stroke-opacity: 0.55; }
@@ -43,7 +43,7 @@
 #market .rt-spike { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 0.8px; vector-effect: non-scaling-stroke; }
 #fig-mkt-wish .fig-body svg { max-width: 440px; }
 #fig-mkt-wish .ws-floor { fill: none; stroke: var(--ink-1); stroke-width: 1.6; }
-#fig-mkt-wish .ws-block, #fig-mkt-wish .ws-mask { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1.2; stroke-linejoin: round; }
+#fig-mkt-wish .ws-block, #fig-mkt-wish .ws-mask { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 1.2; stroke-linejoin: round; }
 #fig-mkt-wish .ws-r { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 1.4; stroke-linecap: round; }
 #fig-mkt-wish .ws-feat { fill: none; stroke: var(--dye-brc-cut); stroke-width: 1; stroke-linecap: round; }
 #fig-mkt-wish .ws-ham { fill: var(--sunk); stroke: var(--ink-1); stroke-width: 1.2; stroke-linejoin: round; }
@@ -56,7 +56,7 @@
 #fig-mkt-law .lw-ground { stroke: var(--ink-2); stroke-width: 1.2; }
 #fig-mkt-law .lw-culm { fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; }
 #fig-mkt-law .lw-node { fill: none; stroke: var(--ink-2); stroke-width: 1; }
-#fig-mkt-law .lw-rhiz { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 1; }
+#fig-mkt-law .lw-rhiz { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 1; }
 #fig-mkt-law .lw-root { fill: none; stroke: var(--dye-brc-root-dry); stroke-width: 1; stroke-linecap: round; }
 #fig-mkt-law .lw-flow { fill: none; stroke: var(--chart-series); stroke-width: 2.4; stroke-linecap: round; }
 #fig-mkt-law .lw-out { stroke-dasharray: 6 4; }
@@ -72,8 +72,10 @@
 #market svg[data-fit] .lab, #market svg[data-fit] .ax { font-size: calc(var(--text-label) * var(--k, 1)); }
 #market .m-open { margin: var(--space-5) 0 0; }
 #market .m-open img { display: block; width: 100%; height: auto; }
-#market .wp-roots, #market .wp-body { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-#market .wp-hair, #market .wp-feat, #market .wp-fig { fill: none; stroke: var(--dye-brc-cut); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#market .fig-key button { min-height: 44px; padding-block: 8px; line-height: 1.2; }
+#market .wp-roots, #market .wp-body { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 0.8px; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+#market .wp-hair { fill: none; stroke: var(--dye-brc-line); stroke-linecap: round; vector-effect: non-scaling-stroke; }
+#market .wp-feat, #market .wp-fig { fill: none; stroke: var(--dye-brc-cut); stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
 #market .wp-hair { stroke-width: 0.6px; }
 #market .wp-feat { stroke-width: 0.8px; }
 #market .wp-fig { stroke-width: 0.7px; }
@@ -82,7 +84,7 @@
 #fig-mkt-roads .rd-draw svg { max-width: 340px; }
 #fig-mkt-roads .rd-road { fill: none; stroke: var(--ink-1); stroke-width: 3; stroke-linecap: round; }
 #fig-mkt-roads .rd-far { stroke-width: 2; stroke-dasharray: 5 5; }
-#fig-mkt-roads .rd-bench { fill: var(--dye-brc-root); stroke: var(--dye-brc-cut); stroke-width: 2; }
+#fig-mkt-roads .rd-bench { fill: var(--dye-brc-root); stroke: var(--dye-brc-line); stroke-width: 2; }
 #fig-mkt-roads .rd-d { fill: var(--ink-1); stroke: var(--ground); stroke-width: 1.5; }
 #fig-mkt-roads .rd-o { fill: var(--ground); stroke: var(--ink-1); stroke-width: 1.8; }
 #fig-mkt-roads .rd-band { fill: none; stroke: var(--rule-strong); stroke-width: 1; }
@@ -108,9 +110,9 @@
 <p class="chapter-no in-main">Chapter <span data-ch-no></span></p>
 <h2 class="t-h2" id="market-h">One root, one piece, and a name not yet registered</h2>
 <p class="t-lede"><span class="s" data-src="121eb54f">One root gives only one piece while one bamboo gives many, the carvers at the Centre’s workshop say, and with roots hard to find they sometimes carve regular bamboo trunks instead.</span> <span class="s" data-src="8edde172">NABARD’s roadmap for Tripura’s handicrafts finds that carved bamboo root items may be undervalued compared with more conventional art forms, though the carving is labour-intensive and needs a high level of skill.</span></p>
-<figure class="plate m-open" id="pic-mkt-krishna-roots">
-<div class="ph"><img src="/monographs/bamboo-root-carving/img/workshop-krishna-crown-roots-detail-500.jpg" srcset="/monographs/bamboo-root-carving/img/workshop-krishna-crown-roots-detail-500.jpg 500w, /monographs/bamboo-root-carving/img/workshop-krishna-crown-roots-detail-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="540" alt="Close on a pale carved Krishna: his spiked crown and face, the flute held across at the lips, all set inside an oval of the root, whose own dry roots stand out round its rim like a fringe." loading="lazy" decoding="async"></div>
-<figcaption><p class="cap">One root, one piece: a Krishna inside the fringe of its root’s own roots, by Shri Arjun Das, the piece whose price <a class="kv-figref inline" href="#fig-mkt-one" data-fig-ref></a> gives.</p><p class="credit" data-credit="workshop-krishna-crown-roots-detail"></p></figcaption>
+<figure class="plate m-open" id="pic-mkt-culm-work">
+<div class="ph"><img src="/monographs/bamboo-root-carving/img/tripura-bamboo-handicraft-figures-500.jpg" srcset="/monographs/bamboo-root-carving/img/tripura-bamboo-handicraft-figures-500.jpg 500w, /monographs/bamboo-root-carving/img/tripura-bamboo-handicraft-figures-960.jpg 960w" sizes="(min-width: 1200px) 680px, 100vw" width="960" height="720" alt="A framed wall hanging: a mat of fine, level bamboo splints with a painted scene of three figures on a strip of grass, a woman in a sari with her hands raised to her hair, a man with a drum, and a man kneeling before him." loading="lazy" decoding="async"></div>
+<figcaption><p class="cap">The culm’s side of the market: a framed hanging from Tripura, its three figures painted on a mat of bamboo splints. <a class="kv-figref inline" href="#fig-mkt-one" data-fig-ref></a> sets the culm’s many pieces against the root’s one.</p><p class="credit" data-credit="tripura-bamboo-handicraft-figures"></p></figcaption>
 </figure>
 </div>
 <aside class="margin note" aria-label="Sources in this passage"><ul data-notes></ul></aside>
@@ -124,7 +126,7 @@
 </figcaption>
 <div class="fig-body">
 <div class="fig-key oc-keys" role="toolbar" aria-label="Copy the culm’s pieces" hidden><button type="button" aria-pressed="false" data-state="first">Before it is copied</button><button type="button" aria-pressed="true" data-state="copied">Once copied</button></div>
-<svg viewBox="0 0 328 484" data-fit role="img" aria-labelledby="fig-mkt-one-st fig-mkt-one-sd"><title id="fig-mkt-one-st">One bamboo clump: its culm cut into many pieces that others copy, its root carved into one piece that is not copied</title><desc id="fig-mkt-one-sd">A bamboo clump drawn in section: culms above the ground, one of them cut; below the ground the swollen base and its roots. On the left, the culm: drawn lying down and cut at its nodes into four pieces, because one bamboo gives many; beneath them eight dashed pieces, the copies others soon make; and the rate of things made in bamboo, 150 rupees falling to 80 once they are copied, things that expire after a few days. On the right, the root: one carved piece, Shri Arjun Das’s Krishna standing with his flute inside an oval of the root’s own roots, traced from its photograph, alone because one root gives only one piece; it is not duplicated. Beneath it, a Krishna carved in bamboo root is priced at 4,000, 5,000 or 6,000 rupees. Not to scale.</desc>
+<svg viewBox="0 0 328 494" data-fit role="img" aria-labelledby="fig-mkt-one-st fig-mkt-one-sd"><title id="fig-mkt-one-st">One bamboo clump: its culm cut into many pieces that others copy, its root carved into one piece that is not copied</title><desc id="fig-mkt-one-sd">A bamboo clump drawn in section: culms above the ground, one of them cut; below the ground the swollen base and its roots. On the left, the culm: drawn lying down and cut at its nodes into four pieces, because one bamboo gives many; beneath them eight dashed pieces, the copies others soon make; and the rate of things made in bamboo, 150 rupees falling to 80 once they are copied, things that expire after a few days. On the right, the root: one carved piece, Shri Arjun Das’s Krishna standing with his flute inside an oval of the root’s own roots, traced from its photograph, alone because one root gives only one piece; it is not duplicated. Beneath it, a Krishna carved in bamboo root is priced at 4,000, 5,000 or 6,000 rupees. Not to scale.</desc>
 <defs><pattern id="fig-mkt-one-earth" width="12" height="8" patternUnits="userSpaceOnUse"><line class="oc-strata" x1="0" y1="4" x2="12" y2="4"/></pattern></defs>
 <rect class="oc-earth" x="4" y="100" width="320" height="48"/><line class="oc-ground" x1="4" y1="100" x2="324" y2="100"/>
 <path class="oc-root" d="M124 122q-2 9 -3 18M132 122q0 9 0 18M140 122q2 9 3 18M148 122q-2 9 -3 18M156 122q0 9 0 18M164 122q2 9 3 18M172 122q-2 9 -3 18M180 122q0 9 0 18M188 122q2 9 3 18M196 122q-2 9 -3 18M204 122q0 9 0 18"/>
@@ -132,7 +134,7 @@
 <path class="oc-culm" d="M140 100L128 30M152 100L140 24M176 100L188 26M188 100L200 34M164 100L164 60"/><path class="oc-node" d="M134.6 86h6M132.2 72h6M129.8 58h6M127.4 44h6M146.8 86h6M144.6 72h6M142.4 58h6M140.2 44h6M175.3 86h6M177.5 72h6M179.8 58h6M182.1 44h6M187.5 86h6M190.1 72h6M192.6 58h6M195.2 44h6M161 86h6M161 72h6"/><ellipse class="oc-cut" cx="164" cy="59" rx="4.5" ry="2"/>
 <text class="lab strong" x="8" y="18">the culm, above</text><path class="oc-lead" d="M60 24Q100 26 125 46"/>
 <text class="lab strong" x="320" y="18" text-anchor="end">the root, below</text><path class="oc-lead" d="M268 24Q232 40 216 70Q210 92 206 108"/>
-<line class="oc-div" x1="164" y1="158" x2="164" y2="476"/>
+<line class="oc-div" x1="164" y1="158" x2="164" y2="488"/>
 <text class="lab strong" x="8" y="174">one culm,</text><text class="lab strong" x="8" y="190">cut into many</text>
 <text class="lab strong" x="320" y="174" text-anchor="end">one root,</text><text class="lab strong" x="320" y="190" text-anchor="end">one piece</text>
 <rect class="oc-tube" x="10" y="200" width="140" height="12" rx="2"/><path class="oc-nodev" d="M45 199v14M80 199v14M115 199v14"/><path class="oc-snip" d="M45 194v24M80 194v24M115 194v24"/>
@@ -143,8 +145,8 @@
 <text class="lab strong oc-first" x="8" y="366">150 rupees</text>
 <g class="oc-fall"><text class="lab strong" x="8" y="366">150</text><path class="oc-arrow" d="M38 362H60"/><path class="oc-head" d="M58 358L66 362L58 366Z"/><text class="lab strong" x="70" y="366">80 rupees</text><text class="lab" x="8" y="384">once copied; they</text><text class="lab" x="8" y="400">expire after a few days</text></g>
 <g class="kr-trace" transform="translate(158 161.7) scale(0.33)" data-trace="workshop-lord-krishna-playing-flute-bamboo-root-carving-1iatfj"><path class="wp-roots" d="M165 742L150 700L115 620L105 520L108 400L118 300L140 210L170 150L220 118L280 125L330 160L370 230L400 320L410 420L400 520L375 610L335 690L320 742Z"/><path class="wp-hair" d="M350 206l13 -20M179 164l0 -21M125 370l-16 -14M356 631l13 17M161 696l-9 19M265 141l-2 -17M394 488l21 3M133 319l-9 -12M106 495l-14 -1M388 455l23 -5M341 224l6 -14M219 153l-6 -19M358 219l10 -14M390 354l10 -10M158 192l-2 -20M118 314l-8 -12M178 180l-6 -14M339 680l10 16M213 137l-5 -14M345 189l3 -22M402 367l10 -7M153 204l-4 -18M398 375l11 -11M331 672l3 19M142 669l-11 12M323 723l6 18M317 716l1 18M160 207l-9 -21M320 739l7 20M341 207l9 -14M140 648l-11 19M389 369l21 -10M142 638l-10 12M201 703l-8 21M147 262l-14 -18M137 299l-13 -12M386 499l12 5M162 697l-5 17M365 255l7 -16M123 372l-13 -17M136 294l-14 -19M119 509l-18 8M129 373l-20 -11M137 274l-9 -18M361 274l6 -15M165 688l-3 19M128 268l-9 -22M295 160l4 -19M181 169l-7 -20M208 141l-1 -14M276 145l-2 -18M139 266l-8 -21M387 416l16 -9M398 486l14 3M133 603l-7 12M111 513l-15 4M125 471l-20 1M128 283l-9 -15M291 136l0 -22M381 561l22 8M117 313l-14 -11M313 182l4 -18M366 611l12 13M394 396l20 -13M161 172l-2 -20M396 529l13 3M391 410l22 -7M270 151l2 -21M135 332l-16 -13M110 450l-15 1M372 602l14 16M332 688l6 13M124 636l-11 11M400 478l16 -3M350 245l4 -21M126 304l-11 -17M136 332l-9 -18M136 320l-15 -18M396 347l18 -11M289 156l1 -19M324 168l6 -16M379 306l13 -11M161 705l-3 13M386 511l22 0M170 174l-7 -13M137 236l-5 -20M138 643l-11 10M253 128l-2 -15M405 394l12 -7M143 240l-10 -16M319 189l2 -18M154 709l-2 15M136 321l-7 -11M381 306l8 -14M396 521l15 4M119 461l-17 0M346 216l12 -18M166 185l-2 -22M117 374l-16 -15M316 692l4 21M116 478l-20 2M246 128l5 -22M111 370l-19 -9M396 416l21 -3M264 141l0 -19M325 198l5 -20M389 421l16 -11M142 225l-8 -20M142 242l-7 -13M327 676l8 13M158 205l-7 -12M146 679l-7 18M401 348l11 -14M389 347l18 -12M121 585l-13 9M363 231l3 -13M408 439l19 -2M376 607l16 11M338 213l6 -12M307 149l5 -22M331 194l4 -11M132 270l-8 -11M141 637l-14 15M272 131l-3 -21M127 605l-10 12M146 654l-8 10M163 214l-6 -14M120 307l-10 -9M392 530l14 8M161 690l-6 17M398 395l16 -11M387 332l12 -13M372 271l9 -12M127 385l-17 -10M127 537l-14 7M115 372l-20 -10M307 145l3 -17M166 688l-8 19M218 131l-6 -22M168 685l-5 14M321 156l6 -19"/><path class="wp-body" d="M175 700L135 600L125 500L128 400L140 300L165 220L205 165L260 155L310 180L350 250L378 340L385 440L375 540L350 630L310 700Z"/><path class="wp-body" d="M165 742L170 705L315 705L320 742Z"/><path class="wp-fig" d="M252 395L282 395L300 420L303 470L292 505L286 560L292 610L288 660L280 684L258 684L246 650L236 600L222 560L214 505L210 470L222 425L240 405Z"/><path class="wp-fig" d="M205 430L216 440L212 545L190 548L195 480Z"/><path class="wp-feat" d="M267 285L275 300L288 290L288 306L305 303L298 318L314 322L301 333L314 344L298 348L305 363L288 360L288 376L275 366L267 381L259 366L246 376L246 360L229 363L236 348L220 344L233 333L220 322L236 318L229 303L246 306L246 290L259 300ZM251 379a16 16 0 1 0 32 0a16 16 0 1 0 -32 0M176 404L254 396"/></g>
-<text class="lab strong" x="172" y="418">not duplicated</text>
-<text class="lab" x="172" y="440">a root Krishna:</text><text class="lab" x="172" y="456">4,000, 5,000 or</text><text class="lab" x="172" y="472">6,000 rupees</text>
+<text class="lab strong" x="172" y="430">not duplicated</text>
+<text class="lab" x="172" y="452">a root Krishna:</text><text class="lab" x="172" y="468">4,000, 5,000 or</text><text class="lab" x="172" y="484">6,000 rupees</text>
 </svg>
 </div>
 <div class="fig-foot">
@@ -172,33 +174,31 @@
 </figure></div>
 
 
-<div class="spread"><figure class="kv-fig wide" id="fig-mkt-roads" data-facts="e69f0ddb 2020837f 783ba331 8f58e57b 583031b9 cc9af6f5 c55f7bf4 32d1d436 31b29eb1 57e59dc7 51e4af33 08b0cc86 b24b2a0a a28321b8 ca9e0345 121cb6c0 2a75e2e6 63467263" aria-labelledby="fig-mkt-roads-t">
+<div class="spread"><figure class="kv-fig wide" id="fig-mkt-roads" data-facts="550ea193 8ac2820c e69f0ddb 2020837f 783ba331 8f58e57b 583031b9 cc9af6f5 c55f7bf4 32d1d436 31b29eb1 57e59dc7 08b0cc86 b24b2a0a a28321b8 ca9e0345 121cb6c0 2a75e2e6 63467263" aria-labelledby="fig-mkt-roads-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-mkt-roads-t">From one bench to its buyers: nineteen roads, and no source measures any road’s share</h3>
+<h3 class="chart-title" id="fig-mkt-roads-t">From one bench to its buyers: twenty roads, and no source measures any road’s share</h3>
 <p class="chart-dek"><span class="s" data-src="08b0cc86">NABARD’s roadmap for Tripura’s handicrafts names emporiums such as Purbasha that buy handicrafts from artisans and sell them in local, national and international markets.</span></p>
 </figcaption>
 <div class="fig-body">
 <div class="rd-cols">
 <div class="rd-left">
-<div class="rd-draw"><svg viewBox="0 0 328 946" data-fit role="img" aria-labelledby="fig-mkt-roads-st fig-mkt-roads-sd"><title id="fig-mkt-roads-st">The roads a Tripura root carving takes from the carver’s bench to its buyers, nearest first</title><desc id="fig-mkt-roads-sd">One road runs down from the carver’s bench, where customers order their own subjects, rarely, a Durga Puja club orders an idol made by 10 to 12 people, and small masks sell to anyone. It passes Orpuni, near the carver’s home: the marketing centre, which keeps only a few pieces, the carver’s own shop from 2007, and the Pithapuli fair. Then Agartala, 11 to 12 kilometres and a 3 kilometre walk: Purbasha, THHDC from 1974, the Marketing Service Extension Centre from 1981, and an Agartala maker and seller of root figures who lists a 10-inch figure at 800 rupees. Then Tripura’s melas: hats and melas such as the Baisakhi mela, and the Saras and Bashi Melas. Beyond the road’s scale, drawn dashed: THHDC’s emporia in New Delhi, Kolkata and Guwahati, the 2nd North East Expo in New Delhi in 2006, the census’s chief centres of Calcutta, Delhi and Bombay, international markets through emporiums, orders from Thailand, Greece, Hong Kong, Japan and Germany for one maker of bamboo animals, online orders, and an online marketplace where an Agartala trader established in 2009 lists hand-carved root art. A filled dot is a road where the carver sells direct; a ring is one with a buyer or agency between. No source gives any road’s share of sales.</desc><path class="rd-road" d="M20 33V574"/><path class="rd-road rd-far" d="M20 574V910"/><circle class="rd-bench" cx="20" cy="24" r="9"/><text class="lab strong" x="36" y="28">the carver’s bench</text><text class="lab" x="36" y="46">customers’ own subjects, to order: rare</text><text class="lab" x="36" y="64">a Durga Puja club’s idol, 10 to 12 at work</text><text class="lab" x="36" y="82">small masks, which anyone can buy</text><path class="rd-band" d="M36 102H324"/><text class="lab strong rd-bh" x="36" y="118">Orpuni, near his home</text><circle class="rd-o" cx="20" cy="141.5" r="5.5"/><text class="lab strong" x="36" y="146">the marketing centre</text><text class="lab" x="36" y="162">keeps a few; makers leave pieces there</text><circle class="rd-d" cx="20" cy="183.5" r="5.5"/><text class="lab strong" x="36" y="188">his own shop, from 2007</text><text class="lab" x="36" y="204">face to face with his first teacher’s</text><circle class="rd-d" cx="20" cy="225.5" r="5.5"/><text class="lab strong" x="36" y="230">the Pithapuli fair</text><text class="lab" x="36" y="246">in another seller’s stall</text><path class="rd-band" d="M36 262H324"/><text class="lab strong rd-bh" x="36" y="278">Agartala · 11–12 km, then a 3 km walk</text><circle class="rd-o" cx="20" cy="301.5" r="5.5"/><text class="lab strong" x="36" y="306">Purbasha</text><text class="lab" x="36" y="322">buys from artisans, sells on</text><circle class="rd-o" cx="20" cy="343.5" r="5.5"/><text class="lab strong" x="36" y="348">THHDC, from 1974</text><text class="lab" x="36" y="364">bought makers’ whole output</text><circle class="rd-o" cx="20" cy="385.5" r="5.5"/><text class="lab strong" x="36" y="390">Marketing Service Extension Centre</text><text class="lab" x="36" y="406">from 1981</text><circle class="rd-o" cx="20" cy="427.5" r="5.5"/><text class="lab strong" x="36" y="432">an Agartala maker and seller</text><text class="lab" x="36" y="448">a 10-inch figure, 800 rupees</text><path class="rd-band" d="M36 464H324"/><text class="lab strong rd-bh" x="36" y="480">Tripura’s melas</text><circle class="rd-d" cx="20" cy="503.5" r="5.5"/><text class="lab strong" x="36" y="508">hats and melas, the Baisakhi mela</text><text class="lab" x="36" y="524">in or outside the village</text><circle class="rd-d" cx="20" cy="545.5" r="5.5"/><text class="lab strong" x="36" y="550">the Saras and Bashi Melas</text><text class="lab" x="36" y="566">a prize, four or five times</text><path class="rd-band" d="M36 582H324"/><text class="lab strong rd-bh" x="36" y="598">India · beyond the road’s scale</text><circle class="rd-o" cx="20" cy="621.5" r="5.5"/><text class="lab strong" x="36" y="626">THHDC’s emporia</text><text class="lab" x="36" y="642">New Delhi, Kolkata, Guwahati</text><circle class="rd-o" cx="20" cy="663.5" r="5.5"/><text class="lab strong" x="36" y="668">the North East Expo, New Delhi</text><text class="lab" x="36" y="684">a bamboo maker’s start, 2006</text><circle class="rd-o" cx="20" cy="705.5" r="5.5"/><text class="lab strong" x="36" y="710">the census’s chief centres</text><text class="lab" x="36" y="726">Calcutta, Delhi, Bombay</text><path class="rd-band" d="M36 742H324"/><text class="lab strong rd-bh" x="36" y="758">Abroad and online</text><circle class="rd-o" cx="20" cy="781.5" r="5.5"/><text class="lab strong" x="36" y="786">international markets</text><text class="lab" x="36" y="802">through emporiums such as Purbasha</text><circle class="rd-d" cx="20" cy="823.5" r="5.5"/><text class="lab strong" x="36" y="828">orders from five countries</text><text class="lab" x="36" y="844">for a maker of bamboo animals</text><circle class="rd-o" cx="20" cy="865.5" r="5.5"/><text class="lab strong" x="36" y="870">online orders</text><text class="lab" x="36" y="886">from the state, firms and NGOs</text><circle class="rd-o" cx="20" cy="907.5" r="5.5"/><text class="lab strong" x="36" y="912">an online marketplace</text><text class="lab" x="36" y="928">an Agartala trader, from 2009</text></svg></div>
+<div class="rd-draw"><svg viewBox="0 0 328 988" data-fit role="img" aria-labelledby="fig-mkt-roads-st fig-mkt-roads-sd"><title id="fig-mkt-roads-st">The roads a Tripura root carving takes from the carver’s bench to its buyers, nearest first</title><desc id="fig-mkt-roads-sd">One road runs down from the carver’s bench, where customers order their own subjects, rarely, a Durga Puja club orders an idol made by 10 to 12 people, and small masks sell to anyone. It passes Orpuni, near the carver’s home: the marketing centre, which keeps only a few pieces, the carver’s own shop from 2007, and the Pithapuli fair. Then Agartala, 11 to 12 kilometres and a 3 kilometre walk: Purbasha, THHDC from 1974, the Marketing Service Extension Centre from 1981, and an Agartala maker and seller of root figures who lists a 10-inch figure at 800 rupees. Then Tripura’s melas and bamboo parks: hats and melas such as the Baisakhi mela, the Saras and Bashi Melas, and the bamboo parks at Katlamara and Mungiakami, where tourists buy. Beyond the road’s scale, drawn dashed: THHDC’s emporia in New Delhi, Kolkata and Guwahati, the 2nd North East Expo in New Delhi in 2006, the census’s chief centres of Calcutta, Delhi and Bombay, international markets through emporiums, orders from Thailand, Greece, Hong Kong, Japan and Germany for one maker of bamboo animals, online orders, among them through the Tripura Bamboo Mission’s website and Amazon, and an online marketplace where an Agartala trader established in 2009 lists hand-carved root art. A filled dot is a road where the carver sells direct; a ring is one with a buyer or agency between. No source gives any road’s share of sales.</desc><path class="rd-road" d="M20 33V616"/><path class="rd-road rd-far" d="M20 616V952"/><circle class="rd-bench" cx="20" cy="24" r="9"/><text class="lab strong" x="36" y="28">the carver’s bench</text><text class="lab" x="36" y="46">customers’ own subjects, to order: rare</text><text class="lab" x="36" y="64">a Durga Puja club’s idol, 10 to 12 at work</text><text class="lab" x="36" y="82">small masks, which anyone can buy</text><path class="rd-band" d="M36 102H324"/><text class="lab strong rd-bh" x="36" y="118">Orpuni, near his home</text><circle class="rd-o" cx="20" cy="141.5" r="5.5"/><text class="lab strong" x="36" y="146">the marketing centre</text><text class="lab" x="36" y="162">keeps a few; makers leave pieces there</text><circle class="rd-d" cx="20" cy="183.5" r="5.5"/><text class="lab strong" x="36" y="188">his own shop, from 2007</text><text class="lab" x="36" y="204">face to face with his first teacher’s</text><circle class="rd-d" cx="20" cy="225.5" r="5.5"/><text class="lab strong" x="36" y="230">the Pithapuli fair</text><text class="lab" x="36" y="246">in another seller’s stall</text><path class="rd-band" d="M36 262H324"/><text class="lab strong rd-bh" x="36" y="278">Agartala · 11–12 km, then a 3 km walk</text><circle class="rd-o" cx="20" cy="301.5" r="5.5"/><text class="lab strong" x="36" y="306">Purbasha</text><text class="lab" x="36" y="322">buys from artisans, sells on</text><circle class="rd-o" cx="20" cy="343.5" r="5.5"/><text class="lab strong" x="36" y="348">THHDC, from 1974</text><text class="lab" x="36" y="364">bought makers’ whole output</text><circle class="rd-o" cx="20" cy="385.5" r="5.5"/><text class="lab strong" x="36" y="390">Marketing Service Extension Centre</text><text class="lab" x="36" y="406">from 1981</text><circle class="rd-o" cx="20" cy="427.5" r="5.5"/><text class="lab strong" x="36" y="432">an Agartala maker and seller</text><text class="lab" x="36" y="448">a 10-inch figure, 800 rupees</text><path class="rd-band" d="M36 464H324"/><text class="lab strong rd-bh" x="36" y="480">Tripura’s melas and bamboo parks</text><circle class="rd-d" cx="20" cy="503.5" r="5.5"/><text class="lab strong" x="36" y="508">hats and melas, the Baisakhi mela</text><text class="lab" x="36" y="524">in or outside the village</text><circle class="rd-d" cx="20" cy="545.5" r="5.5"/><text class="lab strong" x="36" y="550">the Saras and Bashi Melas</text><text class="lab" x="36" y="566">a prize, four or five times</text><circle class="rd-d" cx="20" cy="587.5" r="5.5"/><text class="lab strong" x="36" y="592">the bamboo parks, to tourists</text><text class="lab" x="36" y="608">Katlamara and Mungiakami</text><path class="rd-band" d="M36 624H324"/><text class="lab strong rd-bh" x="36" y="640">India · beyond the road’s scale</text><circle class="rd-o" cx="20" cy="663.5" r="5.5"/><text class="lab strong" x="36" y="668">THHDC’s emporia</text><text class="lab" x="36" y="684">New Delhi, Kolkata, Guwahati</text><circle class="rd-o" cx="20" cy="705.5" r="5.5"/><text class="lab strong" x="36" y="710">the North East Expo, New Delhi</text><text class="lab" x="36" y="726">a bamboo maker’s start, 2006</text><circle class="rd-o" cx="20" cy="747.5" r="5.5"/><text class="lab strong" x="36" y="752">the census’s chief centres</text><text class="lab" x="36" y="768">Calcutta, Delhi, Bombay</text><path class="rd-band" d="M36 784H324"/><text class="lab strong rd-bh" x="36" y="800">Abroad and online</text><circle class="rd-o" cx="20" cy="823.5" r="5.5"/><text class="lab strong" x="36" y="828">international markets</text><text class="lab" x="36" y="844">through emporiums such as Purbasha</text><circle class="rd-d" cx="20" cy="865.5" r="5.5"/><text class="lab strong" x="36" y="870">orders from five countries</text><text class="lab" x="36" y="886">for a maker of bamboo animals</text><circle class="rd-o" cx="20" cy="907.5" r="5.5"/><text class="lab strong" x="36" y="912">online orders</text><text class="lab" x="36" y="928">the state, firms, NGOs; Amazon</text><circle class="rd-o" cx="20" cy="949.5" r="5.5"/><text class="lab strong" x="36" y="954">an online marketplace</text><text class="lab" x="36" y="970">an Agartala trader, from 2009</text></svg></div>
 <ul class="fig-legend"><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="rd-d" cx="11" cy="6" r="5"/></svg>The carver sells direct</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><circle class="rd-o" cx="11" cy="6" r="4.5"/></svg>A buyer or agency stands between</li><li><svg viewBox="0 0 22 12" aria-hidden="true" focusable="false"><path class="rd-road rd-far" d="M1 6H21"/></svg>Beyond the road’s scale</li></ul>
 <p class="m-k">At the bench</p>
 <ul class="m-key">
 <li><span class="who">Orders</span><span class="s" data-src="5bd87398">Customers sometimes order their own subjects, such as a minister’s portrait, a girl holding a pot, a rhinoceros or a girl with a stone, a carver says, but such orders are rare.</span></li>
 <li><span class="who">A Durga Puja club</span><span class="s" data-src="57e59dc7">A big Durga Puja club may want a tree-root idol one year and a leaf idol the next, with 10 to 12 people working together on it.</span></li>
-<li><span class="who">Small masks</span><span class="s" data-src="51e4af33">Buyers who saw the small masks carved from side pieces asked for them, a carver says, and their demand is high because everyone can buy them.</span></li>
+<li><span class="who">Small masks</span>The small masks cut from a root’s side pieces, which buyers ask for and anyone can buy, are drawn where the root goes in <a class="kv-figref inline" href="#fig-form-waste" data-fig-ref></a>.</li>
+<li><span class="who">A Ganesha at home</span><span class="s" data-src="68e8145e">A small Ganesha made from bamboo root is still thought very auspicious in many Tripuri households, Organiser wrote, it being said that the root holds Ganapati’s power because bamboo never fully dies but grows again after cutting.</span></li>
 <li><span class="who">Who buys most</span><span class="s" data-src="9c11dcb5">Dastkari Haat Samiti’s documentation says the local population is the largest customer of Tripura’s bamboo products, and that the state has only recently begun to reach out to faraway markets.</span></li>
 </ul>
-<p class="m-k">Tripura’s melas</p>
+<p class="m-k">Tripura’s melas and bamboo parks</p>
 <ul class="m-key">
 <li><span class="who">Hats and melas</span><span class="s" data-src="31b29eb1">The census found Tripura’s cane and bamboo craftsmen selling their produce at hats and melas in or outside the village, such as the Baisakhi mela of the Bengali New Year’s Day, where many items are sold.</span></li>
 <li><span class="who">Saras and Bashi Melas</span><span class="s" data-src="32d1d436">A carver says he has received the best innovative prize at the Saras Mela and the Bashi Mela four or five times.</span></li>
+<li><span class="who">Tourists</span><span class="s" data-src="550ea193">With the Bamboo Park at Katlamara and the Bamboo Village in Mungiakami, tourists now buy bamboo souvenirs, Organiser wrote in 2026, and the money for a Rs. 2,000 bamboo lamp goes directly to a local artisan.</span></li>
 <li><span class="who">Sold direct</span><span class="s" data-src="52f0b9f2">The same survey found the margin of profit highest, at 16 to 25 per cent, when articles were sold direct to the consumers.</span></li>
-</ul>
-<p class="m-k">Abroad</p>
-<ul class="m-key">
-<li><span class="who">Abroad</span><span class="s" data-src="121cb6c0">Suresh Chandra Das, a maker of bamboo animals, received many orders from countries such as Thailand, Greece, Hong Kong, Japan and Germany, the Mission records.</span></li>
 </ul>
 </div>
 <div class="rd-right">
@@ -225,7 +225,12 @@
 <li><span class="who">An expo</span><span class="s" data-src="ca9e0345">The Tripura Bamboo Mission records that the bamboo decorative products of Atanu Das of Agartala, who trained at the Bamboo and Cane Development Institute, were first well received at the 2nd North East Expo in New Delhi in 2006.</span></li>
 <li><span class="who">Chief centres</span><span class="s" data-src="c55f7bf4">The census found Agartala the chief centre of trade in Tripura’s cane and bamboo products within the State, and Calcutta, Delhi and Bombay the chief centres outside it.</span></li>
 <li><span class="who">Online</span><span class="s" data-src="b24b2a0a">With online marketing, Dastkari Haat Samiti records, the state government, small enterprises and NGOs have started marketing Tripura’s bamboo products to customers who order them on their computers.</span></li>
+<li><span class="who">A website and Amazon</span><span class="s" data-src="8ac2820c">Training with the National and Tripura Bamboo Missions taught Tripura’s artisans modern design, online marketing and packaging, Organiser wrote, so that a chair reaches a buyer in Bangalore through the Mission’s website and Amazon.</span></li>
 <li><span class="who">A marketplace</span><span class="s" data-src="63467263">On the IndiaMART marketplace, a trader and retailer of Agartala, established in 2009, lists hand-carved art made from bamboo root.</span></li>
+</ul>
+<p class="m-k">Abroad</p>
+<ul class="m-key">
+<li><span class="who">Abroad</span><span class="s" data-src="121cb6c0">Suresh Chandra Das, a maker of bamboo animals, received many orders from countries such as Thailand, Greece, Hong Kong, Japan and Germany, the Mission records.</span></li>
 </ul>
 </div>
 </div>
@@ -233,7 +238,7 @@
 <div class="fig-foot">
 <p class="fig-cap">The roads are ordered by distance from the bench, nearest first; only the way to Purbasha is measured. Not to scale.</p>
 <p class="src-line" data-src-line></p>
-<details class="fig-table"><summary>All 19 roads</summary><div class="fig-scroll" role="region" aria-label="The roads, as a table" tabindex="0"><table><caption>Each road from the bench to a buyer, nearest first</caption><thead><tr><th scope="col">Road</th><th scope="col">Where</th><th scope="col">Sold</th></tr></thead><tbody>
+<details class="fig-table"><summary>All 20 roads</summary><div class="fig-scroll" role="region" aria-label="The roads, as a table" tabindex="0"><table><caption>Each road from the bench to a buyer, nearest first</caption><thead><tr><th scope="col">Road</th><th scope="col">Where</th><th scope="col">Sold</th></tr></thead><tbody>
 <tr><th scope="row">Customers’ own orders</th><td>At the bench</td><td>Direct</td></tr>
 <tr><th scope="row">A Durga Puja club</th><td>At the bench</td><td>Direct</td></tr>
 <tr><th scope="row">Small masks, to anyone</th><td>At the bench</td><td>Direct</td></tr>
@@ -246,12 +251,13 @@
 <tr><th scope="row">A maker and seller, 800 rupees for a 10-inch figure</th><td>Agartala</td><td>Between</td></tr>
 <tr><th scope="row">Hats and melas, the Baisakhi mela</th><td>Tripura</td><td>Direct</td></tr>
 <tr><th scope="row">The Saras and Bashi Melas</th><td>Tripura</td><td>Direct</td></tr>
+<tr><th scope="row">The bamboo parks at Katlamara and Mungiakami, to tourists</th><td>Tripura</td><td>Direct</td></tr>
 <tr><th scope="row">THHDC’s emporia: New Delhi, Kolkata, Guwahati</th><td>India</td><td>Between</td></tr>
 <tr><th scope="row">The 2nd North East Expo, New Delhi, 2006</th><td>India</td><td>Between</td></tr>
 <tr><th scope="row">The census’s chief centres: Calcutta, Delhi, Bombay</th><td>India</td><td>Between</td></tr>
 <tr><th scope="row">International markets, through emporiums</th><td>Abroad</td><td>Between</td></tr>
 <tr><th scope="row">Orders from Thailand, Greece, Hong Kong, Japan and Germany</th><td>Abroad</td><td>Direct</td></tr>
-<tr><th scope="row">Online orders</th><td>Online</td><td>Between</td></tr>
+<tr><th scope="row">Online orders, from the state, firms and NGOs; the Mission’s website and Amazon</th><td>Online</td><td>Between</td></tr>
 <tr><th scope="row">An online marketplace, an Agartala trader from 2009</th><td>Online</td><td>Between</td></tr>
 </tbody></table></div></details>
 </div>
@@ -299,7 +305,7 @@
 </ul>
 <p class="m-k">Given so far</p>
 <ul class="m-key">
-<li><span class="who">Once each</span><span class="s" data-src="5c5d43a5">Support has come as tools given once by CB and once by the office of the Development Commissioner Handicrafts, and a small machine from the BCDI office, the carvers say.</span> <span class="s" data-src="7ba17a16">Tools another organisation gave six or seven months before were not for carving, a carver says, but for other work, such as jewellery finishing, fitting, casting and making holes.</span></li>
+<li><span class="who">Once each</span><span class="s" data-src="5c5d43a5">Support has come as tools given once by CB and once by the office of the Development Commissioner Handicrafts, and a small machine from the BCDI office, the carvers say.</span> <span class="s" data-src="7ba17a16">Tools another organisation gave six or seven months before were not for carving, a carver says, but for other work, such as jewellery finishing, fitting, casting and making holes.</span> <span class="s" data-src="8db20a6e">No machine is used to carve the idols, the same carver says.</span></li>
 </ul>
 <p class="src-line" data-src-line></p>
 </div>
