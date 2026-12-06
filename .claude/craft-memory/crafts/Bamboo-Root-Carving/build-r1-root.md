@@ -27,17 +27,32 @@ The page calls it "a dug bamboo rhizome, furred with roots"; its species and pla
 - **Fig. 2.** Its dek is now plain apparatus text (`29324471` is the masthead's), so the fact is told once.
 - **D27.** Fig. 26 (`#fig-form-size`) is removed. Fig. 24 gains "Smaller root" and "Larger root": the root and the face scale together and every test keeps holding, while "Smaller face" or "Larger face" can break them. `19598dd6` moved into Fig. 24. `2a850734` (measurements of his own body) leaves the page.
 - **D28.** Fig. 24 now places the face on the raw root: the tracing from Fig. 1, turned 62 degrees so the cut end points down. Three tests, judged in script: on the rhizome, roots kept (clear of the roots lying across it), neck above the cut end. At rest the carvers' placing holds all three.
-- **D29, partly.** Fig. 25's training sentence (`b88e52d0`) is cut. `13-people` does not cite it: the people lane should take `b88e52d0` if it wants it. **Open:** Fig. 28's side roots are still the two horn arcs, and its outcomes still small drawings. Not redrawn for lack of time; the fix is to copy two `fig-answer-root-hair` strands as the side roots and set each outcome as a labelled drawing at least 60 px wide.
+- **D29.**
+  - Fig. 25's training sentence (`b88e52d0`) is cut. `13-people` does not cite it: the people lane should take `b88e52d0` if it wants it.
+  - Fig. 28 is redrawn on a 328-wide viewBox with `data-fit`.
+    - **The root.** At the top is the dug root from Fig. 1, as photographed. Two of its strands are drawn as the thick side roots: the first and sixth paths of the under-body group. Each has a dashed line where the dao cuts it, and clods of soil cling below.
+    - **Five outcomes.** Arrows lead to five drawn outcomes, each 80 to 100 px wide at 360 and named in a 12 px label: 1 side roots, the same two strands with soil; 2 bulk, a pile of chips; 3 the piece, the Durga outline; 4 small masks, an offcut with a face marked; 5 dust, a heap.
+    - **Checked.** The arrows to 4 and 5 run through the gaps between the first row's cells. I checked it in rasters at 328 (light) and 380 (dark).
 - **D60.** The dug-root photograph is placed once, in Fig. 1.
 - **D64, D65.** Labels in Figs. 1, 5 and 24 are 12 px or more at 360 (`data-fit`, or moved to HTML). I checked them in rasters at 328 px. No collisions show at 328.
-- **D66.** Fig. 1's two columns now carry the photograph, lens and parts against the drawing. Figs. 3, 4 and 6 are two equal columns. Fig. 5 is one full-width drawing, and Fig. 24's drawing column is 420 px against its rules. I could not measure the blank stretches without a browser; the lead's render will show them.
+- **D66.** Estimated at 1440 without a browser.
+  - **How.** The figure body is about 980 px wide: 1020 px wide spread less padding. Drawing heights come from the rasterised SVGs at their 1440 widths. Text runs at 17 px with a 27.5 px line, about 7.6 px a character, at each column's width.
+  - **Fig. 1.** Before the change: left column (photograph 374 + caption 95, lens 300, parts 365, gaps) about 1,230 px against the drawing and slider at about 890 px, so the left side ran about 340 px longer. Fixed: the three parts now run full width in three columns under both. Left is now about 820 px against about 890.
+  - **Fig. 24.** The drawing (420 px wide, 496 tall) stood against controls, sentence, three tests and note, about 780 px: 280 px of blank under the drawing. Fixed: the note moved under the drawing. Left is now about 680 px against about 620.
+  - **The rest need no change:**
+    - Fig. 25: photograph and sheet about 570 px against legend and note about 410 (160).
+    - Fig. 27: photograph about 690 px against controls, plan and quote about 510 (180).
+    - Fig. 28: drawing 683 px against five rows about 650.
+    - Figs. 3, 4 and 6: two equal columns, each a photograph up to 400 px wide with its notes beneath.
+    - Fig. 5: drawing full width, its rows beneath.
+    - Fig. 2: one flowing row.
 - **D67.** No stock form remains in my chapters. The blob rhizome is gone, and the ruler is a drawing that stands the pieces.
 - **D68.** I grepped every fact id kept in my chapters. `f6067161` and `29324471` are now only the masthead's in my files. `21da047e` and `4eb320ad` are told in the masthead as its summary, and their figures live in chapters 5 and 10.
 - **D71.** Raw-root material keeps its fixed ink (`--dye-brc-*`) in dark mode, checked in dark rasters.
 
 ## Needs another lane's file (for the lead)
 
-- `chapters/16-reading.html` line 376: the quiz answer links `#fig-form-size`, which no longer exists. Change it to `#fig-form-place`. With that one change the stitch passes. I verified this by swapping the link locally, running the stitch with `--fetch --strict` and every `--with` (585 sentences, 67 figures), then restoring the file. Without the change, the stitch refuses the page on that link.
+- `chapters/16-reading.html` line 376: the quiz answer links `#fig-form-size`, which no longer exists. The tail lane is changing it to `#fig-form-place`. With that one change the stitch passes. I verified this again after the follow-up by swapping the link locally, running the stitch with `--fetch --strict` and every `--with` (585 sentences, 67 figures), then restoring the file.
 
 ## Facts waiting
 
@@ -45,4 +60,4 @@ None proposed. Cut from the page, free for other lanes: `4bc1372d`, `b60154f7`, 
 
 ## Cost
 
-About 110 minutes, a single agent. My estimate of tokens (no meter is shown to me): about 0.4 million read, most of it repeated context, and about 45 thousand written.
+About 110 minutes, plus about 20 for the lead's follow-up on D29 and D66, a single agent. My estimate of tokens (no meter is shown to me): about 0.4 million read, most of it repeated context, and about 45 thousand written.
