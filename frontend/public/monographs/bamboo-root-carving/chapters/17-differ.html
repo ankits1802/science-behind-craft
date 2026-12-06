@@ -16,6 +16,11 @@
 #fig-differ .dr-quote p + p { margin-top: 4px; }
 #fig-differ .dr-quote p::before { content: "\201C"; }
 #fig-differ .dr-quote p::after { content: "\201D"; }
+#fig-differ .dr-t { width: 100%; margin-top: 6px; border-collapse: collapse; font: normal 400 var(--text-label)/1.35 var(--font-ui); font-variant-numeric: lining-nums tabular-nums; color: var(--ink-1); }
+#fig-differ .dr-t caption { caption-side: top; text-align: start; padding-bottom: 4px; font: italic 400 var(--text-label)/1.35 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-t th, #fig-differ .dr-t td { padding: 4px 6px 4px 0; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: bottom; }
+#fig-differ .dr-t thead th { font-weight: 500; color: var(--ink-2); }
+#fig-differ .dr-t tbody th { font-weight: 400; }
 #fig-differ .dr-by { margin-top: 4px; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-3); overflow-wrap: anywhere; }
 #fig-differ .dr-fig { margin-top: var(--space-4); padding-top: var(--space-3); border-top: 1px solid var(--rule); font: 500 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
 #fig-differ .dr-rest { margin-top: 0; }
@@ -26,11 +31,11 @@
 #fig-differ .dr-more[open] > summary::before { transform: rotate(45deg); }
 #fig-differ .dr-more > summary:hover { color: var(--indigo-hover); }
 #fig-differ .dr-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: var(--space-5) 0 0; padding: 0; list-style: none; font: 400 var(--text-label)/1.4 var(--font-ui); color: var(--ink-2); }
+#fig-differ .dr-also { margin-top: var(--space-3); font: 400 var(--text-label)/1.45 var(--font-ui); color: var(--ink-2); }
 #fig-differ .dr-legend li { display: block; position: relative; padding-inline-start: 30px; }
 #fig-differ .dr-legend i { position: absolute; inset-inline-start: 0; top: 0.3em; width: 22px; height: 12px; background: repeating-linear-gradient(135deg, var(--chart-differ) 0 1.25px, transparent 1.25px 6px); border: 1px solid var(--rule-strong); }
 #differ { margin-top: var(--space-8); }
 #differ .df-h { padding-top: var(--space-6); border-top: 1px solid var(--ink-1); font: 500 var(--text-h3)/var(--lh-h3) var(--font-reading); letter-spacing: var(--track-h3); color: var(--ink-1); }
-#differ .df-d { margin-top: var(--space-2); max-width: 62ch; font: 400 var(--text-body-sm)/var(--lh-body-sm) var(--font-reading); color: var(--ink-2); }
 @media (min-width: 1024px) { #fig-differ .dr-board { display: block; column-count: 2; column-gap: var(--space-5); } #fig-differ .dr-card { break-inside: avoid; margin-bottom: var(--space-5); } #fig-differ .dr-board.dr-mason { display: grid; column-count: auto; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-auto-rows: 1px; column-gap: var(--space-5); row-gap: 0; align-items: start; } #fig-differ .dr-mason .dr-card { margin-bottom: 0; } }
 @supports selector(::details-content) { @media (min-width: 1024px) { #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } } }
 @media print { #fig-differ .dr-board.dr-mason { display: block; } #fig-differ .dr-mason .dr-card { margin-bottom: var(--space-5); } #fig-differ .fig-key { display: none; } #fig-differ .dr-more > summary { display: none; } #fig-differ .dr-more::details-content { content-visibility: visible; display: block; } #fig-differ .dr-card[hidden] { display: block; } #fig-differ .dr-board { display: grid; column-count: auto; } }
@@ -38,19 +43,19 @@
 <div class="spread">
 <div class="main">
 <h3 class="df-h" id="differ-h">Where the sources differ</h3>
-<p class="df-d">First, the places where this page’s sources disagree, 23 of them in 4 groups. Each card quotes every reading in its source’s words and names where it stands in that source; the page settles none of them. The numbered list of every source follows the board.</p>
+
 </div>
 </div>
 
 <div class="spread">
-<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/bamboo-root-carving/figures/fig-differ.js" data-facts="c84bf7c4 a133e8b1 fa743463 fecb77fe c32c3e1b edb24549 6369c0b1 21da047e 302a40b2 31fae4c3 647734d7 6fde458f 30046ff3 9d2f86a3 209dddfd 3a72c656 f351fe95 0a268a6a a9a1c7cd f9adbba2 a07aa38c ac858481 04f9eb17 6d26b340 9b927c37 49046b2e 061e16a9 699f326a 516e39a1 a6ecceb5 a367e5b8 6fdc3f3f 0578cc48 ce7ce17d be9efd47 39fba173 f6067161 d6fef5df 03b2ca4e 9b06e749 5728ddd6 c4950504 ca9576b7 249fb3da c9aa0c27 89d6f9e5 4d754200 8877ec4a 8ef4134a 0e3d7ebb 943e11ed 53eb4e6c 54d32f59 3ebad910 206907c1 e766d499 2e79a603 447bf495 54758bf2 1a0c6ec6 40b42c70 7ee83305 cb6706d8 b3a46027" aria-labelledby="fig-differ-t">
+<figure class="kv-fig wide" id="fig-differ" data-script="/monographs/bamboo-root-carving/figures/fig-differ.js" data-facts="c84bf7c4 a133e8b1 fa743463 fecb77fe c32c3e1b edb24549 6369c0b1 21da047e 302a40b2 31fae4c3 647734d7 6fde458f 30046ff3 9d2f86a3 209dddfd 3a72c656 f351fe95 0a268a6a a9a1c7cd f9adbba2 a07aa38c ac858481 04f9eb17 6d26b340 9b927c37 49046b2e 061e16a9 699f326a 516e39a1 a6ecceb5 a367e5b8 6fdc3f3f 0578cc48 ce7ce17d be9efd47 39fba173 f6067161 d6fef5df 03b2ca4e 9b06e749 5728ddd6 c4950504 ca9576b7 249fb3da c9aa0c27 89d6f9e5 4d754200 8877ec4a 8ef4134a 0e3d7ebb 943e11ed 53eb4e6c 54d32f59 3ebad910 54758bf2 1a0c6ec6 40b42c70 7ee83305 cb6706d8 b3a46027" aria-labelledby="fig-differ-t">
 <figcaption>
 <p class="fig-no">Fig. <b data-fig-no></b></p>
-<h3 class="chart-title" id="fig-differ-t">23 questions on which the sources disagree, each reading in its source’s words</h3>
-<p class="chart-dek">Each card quotes every reading word for word and names where it stands in its source, and links to the figure that draws it where one does. It opens on when to cut, the rule the carvers’ year turns on.</p>
+<h3 class="chart-title" id="fig-differ-t">22 questions on which the sources disagree, in four groups</h3>
+<p class="chart-dek">The board opens on when to cut, the rule the carvers’ year turns on; the page settles none of the 22, and each card links the figure that draws its question.</p>
 </figcaption>
 <div class="fig-body">
-<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>23</b></button><button type="button" aria-pressed="false" data-group="age">Age and season <b>3</b></button><button type="button" aria-pressed="false" data-group="plant">The plant <b>8</b></button><button type="button" aria-pressed="false" data-group="making">Making and keeping <b>7</b></button><button type="button" aria-pressed="false" data-group="record">Land, people and record <b>5</b></button></div>
+<div class="fig-key" role="toolbar" aria-label="Show the disagreements of one part of the page" aria-controls="fig-differ-board"><button type="button" aria-pressed="true" data-group="all">All <b>22</b></button><button type="button" aria-pressed="false" data-group="age">Age and season <b>3</b></button><button type="button" aria-pressed="false" data-group="plant">The plant <b>8</b></button><button type="button" aria-pressed="false" data-group="making">Making and keeping <b>7</b></button><button type="button" aria-pressed="false" data-group="record">Land, people and record <b>4</b></button></div>
 <div class="dr-board" id="fig-differ-board">
 <article class="dr-card" data-group="age" id="fig-differ-season" aria-labelledby="fig-differ-season-h">
 <h4 class="dr-q" id="fig-differ-season-h">When should bamboo be cut?</h4>
@@ -164,8 +169,8 @@
 <li class="dr-read"><p class="dr-v">97 to 146 per cent</p><blockquote class="dr-quote"><p>The moisture content of 2-5-year-old green culms ranges from 97% to 146%. Specific gravity of 2-5-year-old culms ranges from 0.46-0.69 (green culms) and 0.73-0.82 (oven-dried culms).</p></blockquote><p class="dr-by">Plant Resources of South-East Asia, Bamboos: Bambusa balcooa, 2016, Properties, paragraph 12</p></li>
 </ol>
 <details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
-<li class="dr-read"><p class="dr-v">56.86 to 45.01 per cent, by age</p><blockquote class="dr-quote"><p>Moisture (%) as received Bulk density (OD basis) (kg m-3) Basic density (OD basis) (kg m-3) 1 2 3 4 5 1 2 3 4 5 1 2 3 4 5</p><p>Bambusa balcooa 56.86 51.46 48.35 46.78 45.01 179.00 186.00 195.00 207.00 218.00 428.00 442.00 466.00 472.00 480.90</p></blockquote><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1674, Table 1, header; p. 1674, Table 1, Bambusa balcooa row</p></li>
-<li class="dr-read"><p class="dr-v">86.51 at the foot, 41.99 at the top</p><blockquote class="dr-quote"><p>Height Moisture Water Specific Shrinkage (%) Species content % absorption % gravity Longitudinal Radial Tangential Volumetric position Mean±SD</p><p>B. balcooa Bottom 86.51±3.06c 84.60±1.44c 0.59±0.03c 1.72±0.46b 4.88±2.33a 3.35±2.15 a 10.20±2.71 a</p><p>Top 41.99±1.66a 42.76±5.10a 0.67±0.02a 2.31±1.76b 5.95±2.46a 3.59±1.75 a 11.40±3.30 a</p></blockquote><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Table 3, header; Table 3, B. balcooa bottom row; Table 3, B. balcooa top row</p></li>
+<li class="dr-read"><p class="dr-v">56.86 to 45.01 per cent, by age</p><blockquote class="dr-quote"><table class="dr-t"><caption>Moisture (%) as received</caption><thead><tr><th scope="col"></th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th></tr></thead><tbody><tr><th scope="row"><i>Bambusa balcooa</i></th><td>56.86</td><td>51.46</td><td>48.35</td><td>46.78</td><td>45.01</td></tr></tbody></table></blockquote><p class="dr-by">Physio-Chemical Properties of Bamboo Genetic Resources at Various Age…, 2017, p. 1674, Table 1, header; p. 1674, Table 1, Bambusa balcooa row</p></li>
+<li class="dr-read"><p class="dr-v">86.51 at the foot, 41.99 at the top</p><blockquote class="dr-quote"><p>Larger vascular bundles with higher percentage of parenchyma are generally present at the bottom and middle positions of culms. This results in the highest moisture content and water absorption at these heights.</p><table class="dr-t"><caption><i>B. balcooa</i>, Mean±SD</caption><thead><tr><th scope="col">Height position</th><th scope="col">Moisture content %</th></tr></thead><tbody><tr><th scope="row">Bottom</th><td>86.51±3.06</td></tr><tr><th scope="row">Top</th><td>41.99±1.66</td></tr></tbody></table></blockquote><p class="dr-by">Evaluation of Physical Properties of Some Selected Bambusa Species of…, 2022, Table 3, header; Table 3, B. balcooa bottom row; Table 3, B. balcooa top row</p></li>
 </ol>
 <p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-inside-wall" data-fig-ref></a></p></details>
 </article>
@@ -177,7 +182,7 @@
 </ol>
 <details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
 <li class="dr-read"><p class="dr-v">Lignin 17.97 to 27.93, by place</p><blockquote class="dr-quote"><p>Lignin contents were relatively higher in accessions of locations 5 (27.93% dw), 6 (27.60% dw) and 7 (27.83% dw) of B. balcooa (Fig. 3) and lowest in accessions of locations 4 (17.97% dw) and 3 (20.23% dw).</p><p>The α-cellulose content was highest in accessions of locations 3 (66.25% dw) and 4 (64.53% dw) and lowest in accessions of location 2 (51.72% dw).</p></blockquote><p class="dr-by">Screening of superior fiber-quality-traits among wild accessions of…, 2010, section 3.3, paragraph 73</p></li>
-<li class="dr-read"><p class="dr-v">Holocellulose 74.9</p><blockquote class="dr-quote"><p>B. balcooa and M. baccifera contained higher holocellulose and α-cellulose contents compared to other bamboo</p><p>Holocellulose 73.0 73.8 74.9 74.1 74.1 72.8 71.6 α-cellulose 47.0 45.1 47.2 47.0 44.9 44.3 42.1</p></blockquote><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5062, abstract; p. 5065, Table 1, holocellulose and alpha-cellulose rows</p></li>
+<li class="dr-read"><p class="dr-v">Holocellulose 74.9</p><blockquote class="dr-quote"><p>B. balcooa and M. baccifera contained higher holocellulose and α-cellulose contents compared to other bamboo</p><table class="dr-t"><caption>Particulars, as weight %</caption><thead><tr><th scope="col"></th><th scope="col"><i>B. balcooa</i></th><th scope="col"><i>M. baccifera</i></th></tr></thead><tbody><tr><th scope="row">Holocellulose</th><td>74.9</td><td>74.1</td></tr><tr><th scope="row">α-cellulose</th><td>47.2</td><td>47.0</td></tr></tbody></table></blockquote><p class="dr-by">Anatomical, morphological, and chemical characterization of Bambusa…, 2011, p. 5062, abstract; p. 5065, Table 1, holocellulose and alpha-cellulose rows</p></li>
 </ol>
 <p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-age-dense" data-fig-ref></a></p></details>
 </article>
@@ -267,11 +272,11 @@
 <h4 class="dr-q" id="fig-differ-area-h">How much of Tripura is bamboo?</h4>
 <p class="dr-s"><span class="s" data-src="0e3d7ebb 943e11ed 53eb4e6c">A 1991 Forest Survey study counted 938 km2 of bamboo forests, a Down To Earth report over 2,397 sq km of bamboo in the forest, and ISFR 2023 a bamboo-bearing area of 4,466 km2 in the recorded forest.</span></p>
 <ol class="dr-reads">
-<li class="dr-read"><p class="dr-v">938 km2 of bamboo forest, 1991</p><blockquote class="dr-quote"><p>The study carried out by Forest Survey of India (FSI,1991) has shown the average number of stems and volume per hectare</p><p>3. Bamboo forests 938 8.94 9.07 0.85</p></blockquote><p class="dr-by">State Action Plan on Climate Change: Tripura, 2011, p. 108, lines 7229-7232; p. 108, table row 3, line 7267</p></li>
+<li class="dr-read"><p class="dr-v">938 km2 of bamboo forest, 1991</p><blockquote class="dr-quote"><p>The study carried out by Forest Survey of India (FSI,1991) has shown the average number of stems and volume per hectare</p><table class="dr-t"><caption>FSI, 1991</caption><thead><tr><th scope="col">Stratum</th><th scope="col">Area (km2)</th><th scope="col">Forest area (% of Geo. Area)</th></tr></thead><tbody><tr><th scope="row">Bamboo forests</th><td>938</td><td>8.94</td></tr><tr><th scope="row">Hardwood (misc) mixed with bamboo</th><td>484</td><td>4.61</td></tr></tbody></table></blockquote><p class="dr-by">State Action Plan on Climate Change: Tripura, 2011, p. 108, lines 7229-7232; p. 108, table row 3, line 7267</p></li>
 </ol>
 <details class="dr-more"><summary>2 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
 <li class="dr-read"><p class="dr-v">Over 2,397 sq km</p><blockquote class="dr-quote"><p>Much of the forest in 'the interior' is bamboo-dominant. That's not surprising. Forests comprise 54.76 per cent of Tripura's 10, 491 sq km land mass. Of this forest area -- 5,447.84 sq km -- bamboo occupies over 2,397 sq km.</p></blockquote><p class="dr-by">Mautak will flower, 2012, section on Tripura, paragraph 52</p></li>
-<li class="dr-read"><p class="dr-v">4,466 km2 bearing bamboo, 2023</p><blockquote class="dr-quote"><p>State/UTs wise Distribution of Bamboo Area in RFA (km2)</p><p>25 Tripura 4,466 4,201 265 6.31</p></blockquote><p class="dr-by">India State of Forest Report 2023, Volume I, 2024, p. 166, Bamboo Bearing Area; p. 166, row 25</p></li>
+<li class="dr-read"><p class="dr-v">4,466 km2 bearing bamboo, 2023</p><blockquote class="dr-quote"><table class="dr-t"><caption>State/UTs wise Distribution of Bamboo Area in RFA (km2)</caption><thead><tr><th scope="col"></th><th scope="col">Bamboo bearing area as per ISFR 2023</th><th scope="col">Change in area with respect to ISFR 2021</th></tr></thead><tbody><tr><th scope="row">Tripura</th><td>4,466</td><td>265</td></tr></tbody></table></blockquote><p class="dr-by">India State of Forest Report 2023, Volume I, 2024, p. 166, Bamboo Bearing Area; p. 166, row 25</p></li>
 </ol>
 <p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-bamboo" data-fig-ref></a></p></details>
 </article>
@@ -285,19 +290,6 @@
 <li class="dr-read"><p class="dr-v">89,264 ha</p><blockquote class="dr-quote"><p>The production of rubber in 2022-23 was 93,371 MT in the State. The total area under rubber as in 2022-23 was 89,264 hectares.</p></blockquote><p class="dr-by">State Focus Paper: Tripura 2024-25, 2024, lines 4489-4490</p></li>
 </ol>
 <p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-land-rubber" data-fig-ref></a></p></details>
-</article>
-<article class="dr-card" data-group="record" id="fig-differ-artisans" aria-labelledby="fig-differ-artisans-h">
-<h4 class="dr-q" id="fig-differ-artisans-h">How many make Tripura’s crafts?</h4>
-<p class="dr-s"><span class="s" data-src="206907c1 e766d499 2e79a603 447bf495">The craft’s GI application counts about 10,000 skilled artisans in handicrafts, NABARD 30,000 to 35,000, the Development Commissioner (Handicrafts) 21,105, and Mongabay about 1.49 lakh making bamboo products.</span></p>
-<ol class="dr-reads">
-<li class="dr-read"><p class="dr-v">About 10,000</p><blockquote class="dr-quote"><p>Today the magnificent skill of artisans has been directed to produce of a wide range of more than 200 exquisite products. Presently, about 10,000 skilled artisans are engaged in production of various handicrafts in the state.</p></blockquote><p class="dr-by">Tripura Bamboo Craft, GI Application 1197: Annexure-04, Method of…, 2024, p. 1, paragraph 2</p></li>
-</ol>
-<details class="dr-more"><summary>3 more readings, and where it is drawn</summary><ol class="dr-reads dr-rest">
-<li class="dr-read"><p class="dr-v">30,000 to 35,000</p><blockquote class="dr-quote"><p>The sector is estimated to employ around 30,000 to 35,000 artisans</p></blockquote><p class="dr-by">Roadmap to Rejuvenate the Handicraft Industry in Tripura, p. 15, Present status of Handicraft Sector in Tripura</p></li>
-<li class="dr-read"><p class="dr-v">21,105</p><blockquote class="dr-quote"><p>No. of Artisans: 21105 Exports for FY 2025: 0.2 Cr</p></blockquote><p class="dr-by">State Compendium Handicrafts 2025, 2025, p. 123, Tripura, Handicraft Snapshot</p></li>
-<li class="dr-read"><p class="dr-v">About 1.49 lakh, in bamboo</p><blockquote class="dr-quote"><p>Bamboo is a prominent non-wood forest resource extensively used by tribal and rural communities in Tripura. Approximately 1.49 lakh artisans are actively involved in making several products of this unique grass.</p></blockquote><p class="dr-by">Crafting a sustainable future for artisans using bamboo, 2024, paragraph 5</p></li>
-</ol>
-<p class="dr-fig">Drawn in <a class="kv-figref inline" href="#fig-ppl-counts" data-fig-ref></a></p></details>
 </article>
 <article class="dr-card" data-group="record" id="fig-differ-bcdi" aria-labelledby="fig-differ-bcdi-h">
 <h4 class="dr-q" id="fig-differ-bcdi-h">What is BCDI?</h4>
@@ -325,6 +317,7 @@
 </article>
 </div>
 <ul class="dr-legend"><li><i></i>Between two readings: the sources differ</li></ul>
+<p class="dr-also">The three records that count Tripura’s artisans differ too; their own words are with <a class="kv-figref inline" href="#fig-ppl-counts" data-fig-ref></a>.</p>
 </div>
 <div class="fig-foot">
 <p class="fig-status" data-fig-status role="status"></p>
