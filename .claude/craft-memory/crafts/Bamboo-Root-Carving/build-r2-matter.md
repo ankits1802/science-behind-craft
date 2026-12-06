@@ -80,3 +80,26 @@ Every changed SVG was rasterised with sharp at 296 px and at its 1440 column wid
 ## Spend
 
 About 2 hours of wall time (the machine's clock read 08:06 at the start). Tokens: about 900 thousand of context read, most of it the skills, the chapters' markup, the review and the rasters.
+
+## Second pass (2026-12-06)
+
+Fast-forwarded to `deploy/craft/Bamboo-Root-Carving` (32990e84, all six lanes). The lead's check render, `brc-ck2`, still showed five blank stretches in my chapters.
+
+- **`06-age.png` y 2003–2551 (Fig. 18) and y 3241–3761 (Fig. 20): the real cause.** At 640 px and up, `#age .ag-draw` had auto inline margins and no width. A grid item with auto margins does not stretch, so each SVG fell back to about 300 px wide, in Figs. 18 and 20 and in round 2's renders too. That is also why round 2 found the culms 22 px wide and the blocks level.
+  - **The width fix.** `#age .ag-draw` now has `width: 100%` from 640 px, and `margin-inline: 0` from 1200 px.
+  - **Fig. 18.** The culm-colour paragraph moved under the drawing, and the third key item, which repeated markers 5 and 6, is cut. Estimated columns: 688 px left, about 570 px right.
+  - **Fig. 20.** The note on the scale moved under the drawing. Estimated columns: about 740 px left, 850 px right.
+- **`04-barak-2.png` y 14–281 (Fig. 11).** The rail is stretched to 1.4 times its height (viewBox 328 × 476), so the 1876, 1881 and 1889 records also stand further apart. It now ends about 185 px lower at 1440, level with the Supaul column.
+- **`04-barak.png` y 1231–1457 (Fig. 7).**
+  - The drawing is capped at 410 px at 1200 and up.
+  - The right column gains a barak sentence held but unused until now, `3f9fc0a8`: culms a hectare at seven years, by girth class.
+- **`04-barak.png` y 2635–2856 (Fig. 8).** The census sentence (`c43b869a`) moved back to the right column, now that the right column is shorter.
+- **Labels at 360.** I read every 360 screenshot of chapters 3 to 5. Every SVG label is 13 px. The HTML labels that were 12 px are now 13 px: Fig. 8's tags and kickers, the numbered key discs in all three chapters, and Fig. 12's credit line. No collision was found. Fig. 18's third key item, which listed markers 5 and 6 twice, is cut.
+- **Google Arts & Culture.**
+  - `c9339972` (dolu the lightest, muli the most prolific) is cut: it is not about barak, and no stronger source was found in the time.
+  - `fbb44095` (Dastkari Haat's 23 varieties) is cut with its differ, "19, 21 or 26 species?". That dispute's home is the differ board in `17-differ.html`, which already cites `3a72c656`, `f351fe95` and `0a268a6a`.
+- **Checks.**
+  - The stitch passes, strict, with the six kin crafts and `--fetch`: 548 cited sentences, 103 sources, 67 numbered figures, 29 scripts.
+  - `node --check` passes on my scripts.
+  - Fig. 11 was rasterised at 296 px, light and dark, and at 490 px.
+- **Still estimated.** The column heights are estimated, not measured; CI must confirm.
