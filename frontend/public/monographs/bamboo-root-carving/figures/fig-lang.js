@@ -9,7 +9,7 @@ BP.figure('fig-lang', function (fig, kit) {
   var SCRIPT = { bn: /[ঀ-৿]/ };
   var SAID = {
     en: 'English, as the page is written.',
-    bn: 'Bengali, machine-translated and checked by a second reading; the numerals and quotes stay in English.'
+    bn: 'Bengali, machine-translated and not yet checked by a reader of Bengali; the numerals and quotes stay in English.'
   };
   var asked = {};
 
@@ -51,8 +51,8 @@ BP.figure('fig-lang', function (fig, kit) {
     next.focus();
   }
 
-  buttons.forEach(function (button, index) {
-    button.tabIndex = index === 0 ? 0 : -1;
+  buttons.forEach(function (button) {
+    button.tabIndex = button.getAttribute('data-tl') === 'bn' ? 0 : -1;
     button.addEventListener('click', function () {
       buttons.forEach(function (other) { other.tabIndex = other === button ? 0 : -1; });
       show(button.getAttribute('data-tl'), true);
@@ -68,5 +68,5 @@ BP.figure('fig-lang', function (fig, kit) {
 
   fig.setAttribute('data-tl-on', '');
   bar.hidden = false;
-  show('en', false);
+  show('bn', false);
 });
