@@ -36,6 +36,13 @@ export function pageCitations() {
   return { ...counted, sources: Object.keys(cites.s).length, unresolved: [...unresolved] };
 }
 
+export function chapterBox(id) {
+  const element = document.getElementById(id);
+  if (!element) return null;
+  const box = element.getBoundingClientRect();
+  return { top: box.top + window.scrollY, height: box.height, width: document.documentElement.clientWidth };
+}
+
 export function pageOverflow() {
   const root = document.documentElement;
   const width = root.clientWidth;

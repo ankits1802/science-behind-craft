@@ -10,12 +10,12 @@ export const PRODUCTION_SITE = "https://kalavigyan.vercel.app";
 export const SLUG = /^[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*$/;
 export const SOURCES = ["built", "production"];
 export const USAGE =
-  "usage: node .claude/craft-memory/runner/review.mjs <Slug> [--from built|production] [--best <Slug>] [--root <public folder>] [--out <folder>] [--site <origin>] [--review <review.md>] [--gates-only] [--verdict]";
+  "usage: node .claude/craft-memory/runner/review.mjs <Slug> [--from built|production] [--best <Slug>] [--root <public folder>] [--out <folder>] [--site <origin>] [--review <review.md>] [--gates-only] [--verdict] [--quick] [--strict-checks]";
 
 export class UsageError extends Error {}
 
 const VALUED = new Set(["--from", "--best", "--root", "--out", "--site", "--review"]);
-const FLAGS = new Set(["--gates-only", "--verdict"]);
+const FLAGS = new Set(["--gates-only", "--verdict", "--quick", "--strict-checks"]);
 
 function parsed(argv) {
   const named = {};
@@ -53,6 +53,8 @@ export function reviewOptions(argv) {
     review: resolve(named["--review"] ?? join(craft, "review.md")),
     queue: join(MEMORY, "queue.md"),
     gatesOnly: named["--gates-only"] === true,
-    verdict: named["--verdict"] === true
+    verdict: named["--verdict"] === true,
+    quick: named["--quick"] === true,
+    strictChecks: named["--strict-checks"] === true
   };
 }
