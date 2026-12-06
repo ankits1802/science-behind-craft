@@ -13,6 +13,11 @@ on:
         description: The craft's KalaVigyan slug, rendered from the branch the run is started on
         required: true
         type: string
+      quick:
+        description: Render only this page, at 1440 light and at 360 light and dark with reduced motion, with its gates and checks
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -90,13 +95,16 @@ jobs:
         working-directory: frontend
         run: npx playwright install --with-deps chromium
 
-      - name: Render the page, Kutch Ajrakh and the best live page for the reviewer
+      - name: Render the page for the reviewer, with Kutch Ajrakh and the best live page unless quick
         env:
           HEAD_REF: ${{ github.head_ref }}
           SLUG: ${{ inputs.slug }}
+          QUICK: ${{ inputs.quick }}
         run: |
           set +e
-          node .claude/craft-memory/runner/review.mjs "${SLUG:-${HEAD_REF#craft/}}" --out "$RUNNER_TEMP/review"
+          quick=()
+          if [ "$QUICK" = "true" ]; then quick=(--quick); fi
+          node .claude/craft-memory/runner/review.mjs "${SLUG:-${HEAD_REF#craft/}}" "${quick[@]}" --out "$RUNNER_TEMP/review"
           rendered=$?
           set -e
           if [ "$rendered" -gt 1 ]; then exit "$rendered"; fi
