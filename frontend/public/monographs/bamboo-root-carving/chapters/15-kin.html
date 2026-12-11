@@ -64,6 +64,19 @@
   #fig-kin-shared .fig-body svg.sh-wide { display: block; }
   #fig-kin-shared .sh-list { columns: 2; column-gap: var(--space-7); }
 }
+#fig-scans .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
+#fig-scans .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#fig-scans .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
+#fig-scans .scan-canvas:active { cursor: grabbing; }
+#fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
+#fig-scans .scan-stage[data-live] > img { visibility: hidden; }
+#fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden], #fig-scans .scan-ctl button[hidden], #fig-scans .scan-stage > img[hidden], #fig-scans .credit[hidden] { display: none; }
+#fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
+#fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-scans .credit a { color: var(--indigo); text-underline-offset: 2px; }
+@media print { #fig-scans .scan-canvas, #fig-scans .scan-pick, #fig-scans .scan-ctl { display: none; } #fig-scans .scan-stage > img { visibility: visible; } }
 </style>
 
 <div class="kv-wrap kv-chapter">
@@ -164,6 +177,32 @@
 </div>
 <div class="fig-foot">
 <p class="fig-cap">The two groups are read from the photographs for this page; no record cited here sorts them so.</p>
+</div>
+</figure></div>
+<div class="spread"><figure class="kv-fig wide scan-shelf" id="fig-scans" data-script="/monographs/bamboo-root-carving/figures/fig-scans.js" aria-labelledby="fig-scans-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-scans-t">The same grass on other benches: three bamboo pieces from the Centre’s workshops, scanned</h3>
+<p class="chart-dek">These were made outside Tripura, the culm worked whole, split and pierced rather than carved from its root. The scans keep each piece’s shape but not its colour, so all three are shown in one plain finish.</p>
+</figcaption>
+<div class="fig-body">
+<div class="scan-stage" data-stage role="img" aria-label="An open bamboo frame on four legs, each side braced with an octagonal bamboo ring." aria-describedby="fig-scans-status">
+<img src="/monographs/bamboo-root-carving/img/scan-bamboo-frame-on-table.webp" alt="An open bamboo frame on four legs, each side braced with an octagonal bamboo ring." width="1200" height="900" loading="lazy" decoding="async">
+<img src="/monographs/bamboo-root-carving/img/scan-bamboo-sentinel.webp" alt="A bamboo piece: two upright poles on a bamboo base, with a pierced bamboo cylinder hung near the top." width="1200" height="900" loading="lazy" decoding="async" hidden>
+<img src="/monographs/bamboo-root-carving/img/scan-bamboo-stand.webp" alt="A bamboo cylinder raised on a central post and slender curved legs." width="1200" height="900" loading="lazy" decoding="async" hidden>
+</div>
+<div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece">
+<button type="button" aria-pressed="true" data-scan="/scans/Bamboo-Root-Carving/bamboo-frame-on-table.glb" data-poster="/monographs/bamboo-root-carving/img/scan-bamboo-frame-on-table.webp" data-alt="An open bamboo frame on four legs, each side braced with an octagonal bamboo ring." data-finish="plain">The frame</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Bamboo-Root-Carving/bamboo-sentinel.glb" data-poster="/monographs/bamboo-root-carving/img/scan-bamboo-sentinel.webp" data-alt="A bamboo piece: two upright poles on a bamboo base, with a pierced bamboo cylinder hung near the top." data-finish="plain">Two poles</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Bamboo-Root-Carving/bamboo-stand.glb" data-poster="/monographs/bamboo-root-carving/img/scan-bamboo-stand.webp" data-alt="A bamboo cylinder raised on a central post and slender curved legs." data-finish="plain">Cylinder on a stand</button>
+</div>
+<div class="scan-ctl" data-scan-controls hidden><button type="button" data-reset>Front view</button><button type="button" data-play aria-pressed="false" hidden>Turn it</button></div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" id="fig-scans-status" data-fig-status role="status"></p>
+<p class="credit" data-credit="scan-bamboo-frame-on-table"></p>
+<p class="credit" data-credit="scan-bamboo-sentinel" hidden></p>
+<p class="credit" data-credit="scan-bamboo-stand" hidden></p>
 </div>
 </figure></div>
 
