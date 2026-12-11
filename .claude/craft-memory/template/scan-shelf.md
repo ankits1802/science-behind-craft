@@ -54,20 +54,22 @@ BP.figure('fig-scans', function (fig, kit) {
 
 ## The chapter's styles
 
+The stitch refuses a chapter's selector that names neither the chapter nor an id inside it, so every rule is scoped to the figure's id. A second shelf on the page copies them under its own id.
+
 ```css
-.scan-shelf .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
-.scan-shelf .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-.scan-shelf .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
-.scan-shelf .scan-canvas:active { cursor: grabbing; }
-.scan-shelf .scan-stage[data-live] .scan-canvas { visibility: visible; }
-.scan-shelf .scan-stage[data-live] > img { visibility: hidden; }
-.scan-shelf .scan-pick, .scan-shelf .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-.scan-shelf .scan-pick[hidden], .scan-shelf .scan-ctl[hidden] { display: none; }
-.scan-shelf .scan-pick button, .scan-shelf .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
-.scan-shelf .scan-pick button[aria-pressed="true"], .scan-shelf .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
-.scan-shelf .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
-.scan-shelf .credit a { color: var(--indigo); text-underline-offset: 2px; }
-@media print { .scan-shelf .scan-canvas, .scan-shelf .scan-pick, .scan-shelf .scan-ctl { display: none; } .scan-shelf .scan-stage > img { visibility: visible; } }
+#fig-scans .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
+#fig-scans .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#fig-scans .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
+#fig-scans .scan-canvas:active { cursor: grabbing; }
+#fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
+#fig-scans .scan-stage[data-live] > img { visibility: hidden; }
+#fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden] { display: none; }
+#fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
+#fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-scans .credit a { color: var(--indigo); text-underline-offset: 2px; }
+@media print { #fig-scans .scan-canvas, #fig-scans .scan-pick, #fig-scans .scan-ctl { display: none; } #fig-scans .scan-stage > img { visibility: visible; } }
 ```
 
 ## The figure
