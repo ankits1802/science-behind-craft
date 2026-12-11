@@ -1861,14 +1861,14 @@
       "files": [
         "scan-wooden-spoon.webp"
       ],
-      "shows": "A still of the 3D scan: a wooden spoon standing upright, its handle worked into an open pattern",
+      "shows": "A wooden spoon standing upright, its handle worked into an open pattern",
       "author": "a still of the 3D scan by the Centre’s workshop team",
       "licence": "IIT Kharagpur project documentation",
       "licenceUrl": null,
       "source": "https://kalavigyan.vercel.app/scans/Udayagiri-Wooden-Cutlery/wooden-spoon.glb",
       "via": null,
       "retrieved": "2026-12-11",
-      "changes": null
+      "changes": "in one plain finish"
     }
   }
 }
