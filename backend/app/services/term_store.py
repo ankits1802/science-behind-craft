@@ -25,6 +25,7 @@ from app.models import (
 from app.research.composition import ComposedSentence
 from app.research.embedding import TextEmbedder
 from app.research.evidence import Quote, SourceDocument
+from app.research.judge_ladder import JudgeLadder
 from app.research.retrieval import HIDDEN_CLAIM_STATUSES, OPEN_CHUNK_ACLS
 from app.research.term_marking import GlossaryEntry, TermMarker
 from app.research.terms import Term
@@ -63,10 +64,12 @@ class SqlTermStore:
         *,
         acls: Sequence[str] = OPEN_CHUNK_ACLS,
         embed: TextEmbedder | None = None,
+        judge: JudgeLadder | None = None,
     ) -> None:
         self._sessions = sessions
         self._acls = acls
         self._embed = embed
+        self._judge = judge
 
     async def term(self, key: str) -> GlossaryTerm | None:
         async with self._sessions() as session:
@@ -100,7 +103,9 @@ class SqlTermStore:
         ]
         async with self._sessions() as session:
             kept = [await keep_document(session, document) for document in researched.documents]
-            gated = await write_through_gates(session, claims, documents, embed=None, judge=None)
+            gated = await write_through_gates(
+                session, claims, documents, embed=self._embed, judge=self._judge
+            )
             await session.commit()
             written = gated.claim_ids()
             if self._embed is not None:

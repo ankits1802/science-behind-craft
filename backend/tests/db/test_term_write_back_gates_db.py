@@ -9,12 +9,14 @@ from app.core.db import get_engine
 from app.models import CandidateCheck, Chunk, Claim, ClaimSource
 from app.research.composition import ComposedSentence, QuotedSpan
 from app.research.evidence import EvidenceItem
+from app.research.judge_ladder import JudgeLadder
 from app.research.retrieval import EVERY_CHUNK_ACLS
 from app.services.term_research import ResearchedSummary
 from app.services.term_store import SqlTermStore
 from app.sources.adapter import build_document
 
 from ..craft_fixtures import FixedEmbedder
+from ..knowledge_writes.fakes import FakeJudge
 
 pytestmark = pytest.mark.db
 
@@ -48,11 +50,13 @@ async def session() -> AsyncIterator[AsyncSession]:
             await transaction.rollback()
 
 
-def store_for(session: AsyncSession, embed: FixedEmbedder | None = None) -> SqlTermStore:
+def store_for(
+    session: AsyncSession, embed: FixedEmbedder | None = None, judge: JudgeLadder | None = None
+) -> SqlTermStore:
     def sessions() -> AsyncSession:
         return AsyncSession(bind=session.bind, expire_on_commit=False, autoflush=False)
 
-    return SqlTermStore(sessions, acls=EVERY_CHUNK_ACLS, embed=embed)
+    return SqlTermStore(sessions, acls=EVERY_CHUNK_ACLS, embed=embed, judge=judge)
 
 
 def said(text: str, quote: str) -> ComposedSentence:
@@ -101,3 +105,25 @@ async def test_a_term_s_research_is_searchable_by_vector_as_it_is_written(sessio
     cited = select(ClaimSource.sourceId).where(ClaimSource.claimId == claim.id)
     kept = (await session.scalars(select(Chunk.embedding).where(Chunk.sourceId.in_(cited)))).all()
     assert kept and all(vector is not None for vector in kept)
+
+
+async def test_with_an_embedder_and_judges_a_term_s_research_passes_all_four_gates(
+    session: AsyncSession,
+) -> None:
+    store = store_for(session, FixedEmbedder(), JudgeLadder(first=FakeJudge()))
+    term = await store.term("neerani")
+    assert term is not None
+    found = ResearchedSummary(
+        "WEB_SEARCH", (build_document(ITEM, TEXT, "FULL_TEXT"),), (said(SOAKED, SOAKED_QUOTE),)
+    )
+    written = await store.write_back(term, found)
+    assert len(written) == 1
+    checks = await session.execute(
+        select(CandidateCheck.gate, CandidateCheck.passed).where(CandidateCheck.claimId == written[0])
+    )
+    assert sorted(checks.tuples().all()) == [
+        ("DUPLICATE", True),
+        ("NOVELTY", True),
+        ("QUOTES", True),
+        ("SOURCE", True),
+    ]

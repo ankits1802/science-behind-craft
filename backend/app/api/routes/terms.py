@@ -11,6 +11,7 @@ from app.core.throttle_refusal import refuse_when_throttled
 from app.models import User
 from app.providers.catalogue import AiTask
 from app.providers.embedding import router_embedder
+from app.providers.judge_routes import thrifty_judges
 from app.providers.router import Principal
 from app.providers.structured import router_structured_model
 from app.research.subject_keys import TERM_KEY_MAX_CHARS
@@ -35,6 +36,7 @@ async def term_lookup(request: Request, reader: User | None = Depends(public_rea
         translate_model=router_structured_model(AiTask.TRANSLATE, principal),
         acls=reading_acls(reader),
         embed=router_embedder(principal),
+        judge=thrifty_judges(principal),
     )
 
 
