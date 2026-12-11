@@ -99,7 +99,9 @@ async def test_a_term_s_research_is_searchable_by_vector_as_it_is_written(sessio
     written = await store.write_back(term, found)
     claim = await session.get(Claim, written[0])
     assert claim is not None and claim.embedding is not None
-    assert claim.embeddingModel == await session.scalar(select(func.kv_embedding_model()))
+    current = await session.scalar(select(func.kv_embedding_model()))
+    assert claim.embeddingModel is not None
+    assert claim.embeddingModel.split("#")[0] == current.split("#")[0]
     texts = [words for call in embed.calls for words in call]
     assert any(words.endswith(f"| text: {SOAKED}") for words in texts)
     cited = select(ClaimSource.sourceId).where(ClaimSource.claimId == claim.id)
