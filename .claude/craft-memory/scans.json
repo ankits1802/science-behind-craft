@@ -15,7 +15,8 @@
    "workshopCaption": "Hailing from Nizamabad, Uttar Pradesh, this curated shadow-box features twenty-five wheel-thrown micro-vessels in a natural wooden grid. Spanning classic silhouettes like surahi flasks, matka pots, urns, and tumblers, the collection pairs signature lustrous black pottery with terracotta-red and olive-brown variations, etched with silvery-white floral and geometric patterns. Crafted from local clay, each vessel is treated with a kabiz bark and mustard oil slip, burnished, and smoke-fired in a rice-husk reduction kiln before its incised details are highlighted with a zinc-mercury amalgam (ranga), celebrating the precision of Nizamabad miniature ceramic artistry.",
    "walkthroughText": null,
    "status": "for its live page",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "black-elephant",
@@ -31,7 +32,8 @@
    "workshopCaption": "Handcrafted in Nizamabad, Uttar Pradesh, this ceremonial elephant sculpture showcases the region's renowned black pottery with a rich metallic-black luster and obsidian sheen. The stoutly modeled figure features an upturned trunk, ridged ears, and intricate relief-molded royal trappings, including a braided browband, crown medallion, patterned saddle cloth, and leg bands. Crafted from local clay, the piece is treated with an herbal kabiz bark and mustard oil slip, burnished to a satin smoothness, and smoke-fired in a reduction kiln fueled by rice husk and dried leaves to infuse carbon deeply into the clay without artificial glazes.",
    "walkthroughText": null,
    "status": "for its live page",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "black-ganesha-statue",
@@ -47,7 +49,8 @@
    "workshopCaption": "Hailing from the historic ceramic workshops of Nizamabad in Azamgarh, Uttar Pradesh, this handcrafted Nizamabad Black Pottery sculpture depicts a minimalist, rounded idol of Lord Ganesha with a lustrous, metallic-black sheen. Smoothly contoured with large, ridged ears, delicate etched facial markings, and a gently curving trunk resting over a globular torso, the form balances sacred iconography with tactile, sculptural simplicity.",
    "walkthroughText": null,
    "status": "for its live page",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "hand-of-blue-blossoms",
@@ -63,7 +66,8 @@
    "workshopCaption": "Handcrafted in Jaipur, Rajasthan, this Blue Pottery Hamsa—a protective stylized palm—unites auspicious symbolism with vibrant botanical artistry. Framed by a yellow rim, the pale sky-blue fingers feature dark-lined articulation above a deep cobalt palm showcasing a turquoise blossom with a terracotta center and white foliage. Unlike traditional clay ceramics, Jaipur's Turko-Persian-inspired art uses a unique quartz-stone dough molded without clay. Freehand-painted with mineral oxides, glazed in transparent alkaline, and low-fire glazed, it achieves a signature glass-like sheen and translucent depth.",
    "walkthroughText": null,
    "status": "for its live page",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "blue-floral-tile",
@@ -79,7 +83,8 @@
    "workshopCaption": "Handcrafted in Jaipur, Rajasthan, this Blue Pottery architectural tile features a symmetrical, diagonal botanical design with sage-green foliage, budding blossoms, and white-and-turquoise flowers with terracotta-coral and yellow centers against a cobalt-blue ground, framed in white, black, and cobalt. Rooted in Mughal and Turko-Persian traditions, Jaipur Blue Pottery is uniquely made without clay from a dough of crushed quartz, powdered glass, Fuller's earth, borax, gum, and water. Hand-molded and freehand-painted with natural mineral oxides—cobalt, copper, chrome, and iron—the tile is finished with a transparent alkaline glaze and low-fired for a glass-like sheen and jewel-toned clarity.",
    "walkthroughText": null,
    "status": "for its live page",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "blossom-bowl",
@@ -95,7 +100,8 @@
    "workshopCaption": null,
    "walkthroughText": "Painted in the colours and manner of Jaipur Blue Pottery from Rajasthan, this shallow oval bowl is shown upright on its rim so that its painted inside can be seen. Dark cobalt-blue blossoms with brown buds and curling white leaves spread across a turquoise ground, framed by a fine white line. Jaipur’s blue pottery is known for this cool palette of cobalt, turquoise and white: rather than ordinary clay, it is shaped from a dough of crushed quartz and glass, painted freehand with mineral oxides and sealed under a clear, low-fired glaze.",
    "status": "for its live page",
-   "confirm": "The workshop's deck gave no caption; the walkthrough wrote it 'in the manner of' Jaipur blue pottery. Confirm it is a Jaipur blue pottery piece before a page says so."
+   "confirm": null,
+   "workshopWord": "From Jaipur (the owner, 2026-12-11)."
   },
   {
    "piece": "bamboo-frame-on-table",
@@ -111,7 +117,8 @@
    "workshopCaption": null,
    "walkthroughText": "An open, box-like frame of bamboo standing on four legs, each side braced with an octagonal ring of bamboo. Bamboo is strong for its weight and can be bent as it is worked, so a few slender lengths make a frame that is both light and rigid — here every face repeats the same eight-sided ring.",
    "status": "for its live page",
-   "confirm": "A shape-only scan of whole and split bamboo work; the deck names no place or craft. Shown on Bamboo Root Carving as the Centre's bamboo pieces, never as root carving or as Tripura work, until the workshop says which craft it is."
+   "confirm": "A shape-only scan of whole and split bamboo work; the deck names no place or craft. Shown on Bamboo Root Carving as the Centre's bamboo pieces, never as root carving or as Tripura work, until the workshop says which craft it is.",
+   "workshopWord": null
   },
   {
    "piece": "bamboo-sentinel",
@@ -127,7 +134,8 @@
    "workshopCaption": null,
    "walkthroughText": "Two upright bamboo poles rise from a length of bamboo laid on split-bamboo feet, and from a short arm near the top hangs a pierced bamboo cylinder, like a lantern. The one piece shows bamboo three ways: whole in the poles, split for the feet and pierced in the hanging cylinder.",
    "status": "for its live page",
-   "confirm": "As bamboo-frame-on-table."
+   "confirm": "As bamboo-frame-on-table.",
+   "workshopWord": null
   },
   {
    "piece": "bamboo-stand",
@@ -143,7 +151,8 @@
    "workshopCaption": null,
    "walkthroughText": "A length of bamboo with its surface worked in low relief, raised on a central post and slender curved legs. Relief on bamboo is cut into the cane’s hard outer skin; set up on its stand, the cylinder is shown off like a precious object.",
    "status": "for its live page",
-   "confirm": "As bamboo-frame-on-table."
+   "confirm": "As bamboo-frame-on-table.",
+   "workshopWord": null
   },
   {
    "piece": "wooden-spoon",
@@ -159,7 +168,8 @@
    "workshopCaption": null,
    "walkthroughText": "A wooden spoon, displayed upright: a deep oval bowl below a long handle carved through in openwork. Spoons like this are cut and carved by hand from a single piece of wood — the same patient work with gouge and chisel that shapes a printing block.",
    "status": "for its live page",
-   "confirm": "A shape-only scan; the deck names no place. Shown on Udayagiri Wooden Cutlery as a carved spoon from the Centre's workshop collection, never as Udayagiri work, until the workshop confirms it."
+   "confirm": "The owner, 2026-12-11: from the Centre’s first workshop. The deck names no craft, so it is captioned on Udayagiri Wooden Cutlery as a carved spoon from the Centre’s first workshop, never as Udayagiri work.",
+   "workshopWord": null
   },
   {
    "piece": "the-basket-weaver",
@@ -175,7 +185,8 @@
    "workshopCaption": "Originating from Ghurni, Krishnanagar, in West Bengal Nadia district, this handcrafted Ghurni Clay Doll (Krishnanagar matir putul) depicts a seated female basket weaver immersed in her craft with lifelike realism. Draped in a purple-and-white patterned sari with a red bindi and dark hair, she bends forward to weave split bamboo into a rounded basket, accompanied by a small ceramic water bowl. Crafted for over two centuries by master kumbhakar (potter) artisans, these miniature sculptures are hand-modeled over wire and bamboo armatures using fine alluvial riverbed clay (etail mati) from the Jalangi River. Sun-dried or lightly baked, and finished with delicate hand-painted brushwork and mixed-media bamboo detailing, they celebrate the intimate storytelling of Bengal’s miniature clay-modeling heritage.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "festival-dancers",
@@ -191,7 +202,8 @@
    "workshopCaption": "Originating from the famed artisan quarter of Ghurni in Krishnanagar, Nadia district, West Bengal, this handcrafted Ghurni Clay Doll (Krishnanagar matir putul) depicts a lively pair of traditional tribal festival performers—a male drummer (madal player) and a female dancer—captured mid-celebration with lifelike anatomical realism and expressive grace. Dressed in vibrant yellow and crimson-red festive attire, the male figure wears a red headband crowned with colorful plumage as he plays a cylindrical madal drum slung across his shoulder, while his companion balances a painted ceremonial vessel topped with golden-orange plumes on her head, holding white dance clothes in each hand.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "harvest-guardian",
@@ -207,7 +219,8 @@
    "workshopCaption": null,
    "walkthroughText": "Modelled in the lifelike manner of the Ghurni clay dolls (Krishnanagar matir putul) of Nadia district, West Bengal, this hand-painted miniature shows a village woman seated cross-legged at work after the harvest. Wrapped in a crimson sari, with a red bindi and dark hair, she holds a shallow winnowing tray heaped with grain, while four small bowls of grain stand around her and a few loose stalks lie at her feet on a low earthen board. Like the realist figures of Krishnanagar, it turns an everyday task of rural life into a quiet, closely observed portrait.",
    "status": "staged for the page to come",
-   "confirm": "The workshop's deck gave no caption; the walkthrough wrote it 'in the lifelike manner of' the Ghurni dolls. Confirm its craft before a page names one."
+   "confirm": "The workshop's deck gave no caption; the walkthrough wrote it 'in the lifelike manner of' the Ghurni dolls. Confirm its craft before a page names one.",
+   "workshopWord": null
   },
   {
    "piece": "silent-sentinel",
@@ -223,7 +236,8 @@
    "workshopCaption": "Handcrafted in the pottery of Krishnanagar, West Bengal, this terracotta sculpture depicts a stylized standing bearded sentinel with a dark-burnished umber patina. Shaped from fine Jalangi riverbed alluvial clay using traditional tools and local kiln-firing, the figure features an elongated conical torso, expressive circular eyes, a rounded turban, a pleated collar, a handbell, and a hip pouch, celebrating the sculptural heritage of Krishnanagar master potters.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "mud-ganesha",
@@ -239,7 +253,8 @@
    "workshopCaption": "Handcrafted in West Bengal's Krishnanagar workshops, this stylized Lord Ganesha terracotta sculpture features an umber-and-ochre patina, ornate leaf-crested headgear, and a bead garland. Modeled from fine Jalangi riverbed alluvial clay using traditional tools, the piece is kiln-baked and finished with natural earthy slips to highlight its organic textures and devotional artistry.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "twin-clay-ganeshas",
@@ -255,7 +270,8 @@
    "workshopCaption": "Handcrafted in Krishnanagar, West Bengal, this pair of miniature terracotta Lord Ganesha idols features twin seated figures shaped from fine Jalangi riverbed alluvial clay (etail mati). Hand-pinched with organic fluidity, each figure wears a tiered conical headdress and displays ridged ears, applied eyes, and inward-curling trunks. Baked in local kilns without artificial glazes, the raw burnt-sienna sculptures showcase the traditional sculptural heritage of Krishnanagar's master potters.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "horse-figurine",
@@ -271,7 +287,8 @@
    "workshopCaption": "Originating from the famed pottery workshops of Krishnanagar in Nadia district, West Bengal, this handcrafted Krishnanagar Terracotta sculpture presents a stately, stylized ceremonial horse standing in proud, upright poise with a rich, dark-burnished finish. Sculpted with an elongated, arched neck, finely incised flowing mane, pointed ears, and an upturned tail, the figure is adorned with delicate relief-molded harnesses, saddle trappings, and banded leg ornaments that echo West Bengal’s age-old votive horse traditions.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "bankura-horse",
@@ -287,7 +304,8 @@
    "workshopCaption": "Handcrafted in West Bengal's Krishnanagar, this terracotta ceremonial horse features the classic Bankura votive silhouette with a dark-burnished umber finish. Characterized by a towering neck, alert ears, curved reins, and a relief-molded saddle, the figure is sculpted from fine Jalangi riverbed alluvial clay (etail mati). Shaped by hand and wheel using traditional tools and kiln-fired with natural slips, this sculpture showcases the enduring heritage of Bengal's master potters.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "peacock-shubh-labh",
@@ -303,7 +321,8 @@
    "workshopCaption": "Handcrafted in Kutch, Gujarat, this pair of Mud & Mirror Work (Lippan Kaam) wall hangings features mirrored peacock silhouettes symbolizing auspiciousness. Set on a midnight-navy base, each paisley-curved body showcases turquoise plumage, inlaid mirrors (abhla), pearl-white beads, and raised gold Gujarati script for \"Shubh\" (Auspiciousness) and \"Labh\" (Prosperity), topped by arched necks and golden crests. Rooted in Kutch's pastoral mural traditions, artisans sculpt local clay and mud relief coils by hand, embedding gleaming mirrors to celebrate the shimmering elegance of Lippan heritage.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "sunset-shores",
@@ -319,7 +338,8 @@
    "workshopCaption": "Originating from the arid desert villages of Kutch, Gujarat, this handcrafted Mud & Mirror Work (Lippan Kaam) circular wall plaque reimagines traditional relief artistry through a serene coastal sunset landscape. Framed by a terracotta-red border inlaid with triangular mirrors (abhla), the relief depicts a glowing orange sun descending behind emerald-green mountains against a golden sky with soaring birds. Below, layered cobalt and turquoise waves lap onto a warm sandy shore accented by dark pebbles. Rooted in Kutch's vernacular mural tradition, artisans sculpt raised contours from local clay and natural binders, embedding cut mirrors to catch the light and celebrate the tactile warmth and contemporary storytelling of Lippan heritage.",
    "walkthroughText": null,
    "status": "staged for the page to come",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   },
   {
    "piece": "ganesha",
@@ -335,7 +355,8 @@
    "workshopCaption": null,
    "walkthroughText": "Ganesha, the elephant-headed deity, in relief on an upright panel above a stepped base. Revered as the remover of obstacles and the lord of beginnings, Ganesha is invoked before any new undertaking — which is why his image so often stands at the threshold of a home, a shop or a workshop.",
    "status": "held: craft not recorded",
-   "confirm": "A shape-only scan; its material and craft are not recorded (the walkthrough gave it a stand-in terracotta finish). No page until the workshop names its craft."
+   "confirm": "A shape-only scan; its material and craft are not recorded (the walkthrough gave it a stand-in terracotta finish). No page until the workshop names its craft.",
+   "workshopWord": null
   },
   {
    "piece": "ganesha-statue",
@@ -351,7 +372,8 @@
    "workshopCaption": null,
    "walkthroughText": "A seated, four-armed Ganesha on a lotus base, framed by a halo behind his head. Enthroned on the lotus, haloed and four-armed, he appears in the form in which he is worshipped as the lord of beginnings: the deity honoured first, before any new work is begun.",
    "status": "held: craft not recorded",
-   "confirm": "A shape-only scan; its material and craft are not recorded (the walkthrough gave it a stand-in brass finish). No page until the workshop names its craft."
+   "confirm": "A shape-only scan; its material and craft are not recorded (the walkthrough gave it a stand-in brass finish). No page until the workshop names its craft.",
+   "workshopWord": null
   },
   {
    "piece": "sf-longpi-teapot",
@@ -364,11 +386,12 @@
    "credit": "Longpi Traditional Teapot, 3D scan by Sparsh Batra, CC BY 4.0, via Sketchfab",
    "source": "https://sketchfab.com/3d-models/longpi-traditional-teapot-c27fef06a5b54c928d3e9f53a9977edd",
    "licence": "https://creativecommons.org/licenses/by/4.0/",
-   "alt": "A black Longpi teapot, scanned.",
+   "alt": "A round, dark grey Longpi teapot with a short spout, a knobbed lid and a tall cane handle bound at its joins.",
    "workshopCaption": null,
    "walkthroughText": null,
    "status": "for Nizamabad Black Pottery, beside its Longpi sentences",
-   "confirm": null
+   "confirm": null,
+   "workshopWord": null
   }
  ]
 }

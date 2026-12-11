@@ -33,7 +33,7 @@ type Check = { measured: boolean; count: number | null; findings: Finding[]; rea
 type Checked = { advisory: boolean; passed: boolean } & Record<CheckName, Check>;
 type Checks = { checked: (renders: { variant: string; checks: unknown }[], strict: boolean) => Checked; CHECK_VARIANTS: string[] };
 type Options = { reviewOptions: (argv: string[]) => { quick: boolean; strictChecks: boolean; gatesOnly: boolean } };
-type Pages = { referenceSlugs: (options: { quick?: boolean; gatesOnly?: boolean; slug?: string }, best: string) => string[] };
+type Pages = { referenceSlugs: (options: { quick?: boolean; gatesOnly?: boolean; slug?: string }, best: string | string[]) => string[] };
 
 const RUNNER = join(__dirname, "..", "..", ".claude", "craft-memory", "runner");
 const CHECK_NAMES: CheckName[] = ["blankColumns", "panelBlanks", "smallLabels", "clippedLabels", "smallTargets", "darkStrokes", "darkFills", "toldTwice"];

@@ -6,7 +6,7 @@
   var MARGIN = 1.08;
   var TURN_SPEED = 1.1;
   var KEY_TURN = Math.PI / 24;
-  var PLAIN = 0x8f867b;
+  var PLAIN = 0x655c52;
 
   var WEBGL_FILTERS = { 9728: 'NearestFilter', 9729: 'LinearFilter', 9984: 'NearestMipmapNearestFilter', 9985: 'LinearMipmapNearestFilter', 9986: 'NearestMipmapLinearFilter', 9987: 'LinearMipmapLinearFilter' };
   var WEBGL_WRAPPINGS = { 33071: 'ClampToEdgeWrapping', 33648: 'MirroredRepeatWrapping', 10497: 'RepeatWrapping' };
