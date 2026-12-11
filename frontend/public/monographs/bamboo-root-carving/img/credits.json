@@ -1217,6 +1217,45 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-06",
       "changes": "the eight label lines cut from the toolkit documentation's full-resolution photograph of the sheet, each split at its slash into its Bengali and English halves, and stacked in the sheet's order; not enlarged"
+    },
+    "scan-bamboo-frame-on-table": {
+      "files": [
+        "scan-bamboo-frame-on-table.webp"
+      ],
+      "shows": "A still of the 3D scan: an open bamboo frame on four legs, each side braced with an octagonal bamboo ring.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Bamboo-Root-Carving/bamboo-frame-on-table.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan; the scan keeps the shape, not the colour, so it is shown in one plain finish"
+    },
+    "scan-bamboo-sentinel": {
+      "files": [
+        "scan-bamboo-sentinel.webp"
+      ],
+      "shows": "A still of the 3D scan: a bamboo piece: two upright poles on a bamboo base, with a pierced bamboo cylinder hung near the top.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Bamboo-Root-Carving/bamboo-sentinel.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan; the scan keeps the shape, not the colour, so it is shown in one plain finish"
+    },
+    "scan-bamboo-stand": {
+      "files": [
+        "scan-bamboo-stand.webp"
+      ],
+      "shows": "A still of the 3D scan: a bamboo cylinder raised on a central post and slender curved legs.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Bamboo-Root-Carving/bamboo-stand.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan; the scan keeps the shape, not the colour, so it is shown in one plain finish"
     }
   }
 }
