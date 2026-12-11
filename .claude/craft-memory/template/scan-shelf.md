@@ -28,7 +28,8 @@ Put it in the chapter on the objects, well below the page's first screen, so the
 - **Credits.** In `img/credits.json`:
   - for a workshop scan, the author is "a still of the 3D scan by the Centre's workshop team", with no `changes` line: the caption already says what the still is and what the finish is;
   - for a museum scan, the author is a still of that scan, with its own credit;
-  - `shows` ends without a full stop, since the stitch adds one.
+  - `shows` says what the piece is and ends without a full stop, since the stitch adds one; it does not open with "A still of the 3D scan", which the author already says;
+  - a shape-only scan's entry says `"changes": "in one plain finish"`, since the scan file itself carries the walkthrough's stand-in colour.
 - **One piece.** Give the `scan-pick` row `hidden`.
 - **Captions.** They describe what the scans show, or are cited sentences. The workshop's caption in `scans.json` is the team's words and is never cited.
 - **The frame's `VENDOR`** needs `addons: '/monographs/kit/vendor/three-addons-0.187.0.min.js'` and `scan: '/monographs/kit/scan.js'`.
