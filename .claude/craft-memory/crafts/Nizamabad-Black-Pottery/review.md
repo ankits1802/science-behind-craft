@@ -438,3 +438,16 @@ The page is released as reviewed above, with the three fixes. These minor defect
 The digest below is the page as released.
 
 Page: 6cf41b935c5daa2b
+
+## The scan shelf, 2026-12-11
+
+The owner asked for the Centre's 3D scans on the live pages. This page gained the elephant, the Ganesh and the twenty-five miniatures (`#fig-scans`) and the Longpi teapot (`#fig-scan-longpi`), in the kit's scan shelf (PR #321). Three fresh checks judged only the new figures, each on a quick render:
+- `review-scans-check.md`: FAIL. The "Turn it" button showed under reduced motion; the stitch credited only the first poster; credits ended in a double full stop and named their source twice; and some minor items.
+- `review-scans-check2.md`: FAIL. Every first-check defect was fixed, except that each scan credit still said "a still of the 3D scan" twice.
+- `review-scans-check3.md`: PASS. Both remaining items were fixed, and nothing else changed. All hard gates passed.
+
+The page's earlier verdict stands for everything outside the shelf.
+
+Verdict: PASS
+
+Page: d6b83dbe3c964ec3
