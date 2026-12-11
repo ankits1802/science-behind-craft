@@ -22,6 +22,19 @@
 @media (pointer: coarse) { #fig-field-objects .fg-drawer > summary { min-height: var(--control-h-touch); } }
 #fig-field-objects .fig-body { padding-block: var(--space-2) 0; }
 @media print { #fig-field-objects .fg-chev { display: none; } }
+#fig-scans .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
+#fig-scans .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#fig-scans .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
+#fig-scans .scan-canvas:active { cursor: grabbing; }
+#fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
+#fig-scans .scan-stage[data-live] > img { visibility: hidden; }
+#fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden] { display: none; }
+#fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
+#fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-scans .credit a { color: var(--indigo); text-underline-offset: 2px; }
+@media print { #fig-scans .scan-canvas, #fig-scans .scan-pick, #fig-scans .scan-ctl { display: none; } #fig-scans .scan-stage > img { visibility: visible; } }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -466,6 +479,28 @@
 <tr><th scope="row">Coaster</th><td>A round cobalt coaster painted with an orange lotus and a green leaf.</td><td>One</td><td>Reena Parajapati</td></tr>
 <tr><th scope="row">Pen stand</th><td>A turquoise pen stand painted with green leaves and a pink bud, from the side.</td><td>Two</td><td>Nandkishor Kumawat</td></tr>
 </tbody></table></div></details>
+</div>
+</figure>
+<figure class="kv-fig wide scan-shelf" id="fig-scans" data-script="/monographs/blue-pottery-of-jaipur/figures/fig-scans.js" aria-labelledby="fig-scans-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-scans-t">Three pieces from the Centre’s workshops, scanned: turn them in your hand</h3>
+<p class="chart-dek">A hand-shaped plaque, a square tile and an oval bowl, each scanned all round by the Centre’s workshop team. Where a photograph shows one face, the scan shows the edges and the back too.</p>
+</figcaption>
+<div class="fig-body">
+<div class="scan-stage" data-stage role="img" aria-label="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower." aria-describedby="fig-scans-status">
+<img src="/monographs/blue-pottery-of-jaipur/img/scan-hand-of-blue-blossoms.webp" alt="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower." width="1200" height="900" loading="lazy" decoding="async">
+</div>
+<div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece">
+<button type="button" aria-pressed="true" data-scan="/scans/Blue-Pottery-Of-Jaipur/hand-of-blue-blossoms.glb" data-poster="/monographs/blue-pottery-of-jaipur/img/scan-hand-of-blue-blossoms.webp" data-alt="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower.">The hand</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Blue-Pottery-Of-Jaipur/blue-floral-tile.glb" data-poster="/monographs/blue-pottery-of-jaipur/img/scan-blue-floral-tile.webp" data-alt="A square deep blue tile painted with white flowers and green leaves.">The tile</button>
+<button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Blue-Pottery-Of-Jaipur/blossom-bowl.glb" data-poster="/monographs/blue-pottery-of-jaipur/img/scan-blossom-bowl.webp" data-alt="An oval bowl painted with blue flowers and white leaves on turquoise, standing upright.">The bowl</button>
+</div>
+<div class="scan-ctl" data-scan-controls hidden><button type="button" data-reset>Front view</button><button type="button" data-play aria-pressed="false" hidden>Turn it</button></div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" id="fig-scans-status" data-fig-status role="status"></p>
+<p class="credit" data-credit="scan-hand-of-blue-blossoms"></p>
 </div>
 </figure>
 </div>
