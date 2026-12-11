@@ -86,9 +86,7 @@ def _message(asks: Sequence[SupportAsk]) -> str:
     for ask in asks:
         blocks.append(untrusted_block(ask.ref, f"subject of {ask.ref}", ask.subject))
         blocks += [
-            untrusted_block(
-                ask.ref, f"quote {number} of {ask.ref}, from {_source_line(quote)}", quote.text
-            )
+            untrusted_block(ask.ref, f"quote {number} of {ask.ref}, from {_source_line(quote)}", quote.text)
             for number, quote in enumerate(ask.quotes, start=1)
         ]
         blocks.append(untrusted_block(ask.ref, f"statement of {ask.ref}", ask.candidate.statement))
