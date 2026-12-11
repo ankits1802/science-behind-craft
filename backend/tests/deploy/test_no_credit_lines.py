@@ -13,8 +13,10 @@ pytestmark = pytest.mark.skipif(
 )
 
 CHECK = REPO / ".github" / "scripts" / "no_credit_lines.sh"
-AI_TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
-AI_FOOTER = "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+TOOL_TRAILER = "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+PERSON_TRAILER = "Co-authored-by: A Potter <potter@example.org>"
+TOOL_FOOTER = "🤖 Generated with [Claude Code](https://claude.com/claude-code)"
+REFUSED = "::error::a commit credits a co-author or a tool (ground rule 12, decision 0274): "
 
 
 def history(root: Path, *messages: str) -> Path:
@@ -44,35 +46,27 @@ def test_a_history_and_a_description_that_credit_no_co_author_or_tool_pass(tmp_p
     work = history(
         tmp_path,
         "Kilns: the updraft kiln",
-        "Bump anthropic from 2.12.0 to 2.17.0
-
-Updates `anthropic` from 2.12.0 to 2.17.0",
-        "Glazes
-
-Signed-off-by: dependabot[bot] <support@github.com>",
+        "Bump anthropic from 2.12.0 to 2.17.0\n\nUpdates `anthropic` from 2.12.0 to 2.17.0",
+        "Glazes\n\nSigned-off-by: dependabot[bot] <support@github.com>",
     )
     done = checked(work, "Adds the kiln notes; the anthropic SDK is pinned.")
     assert done.returncode == 0, done.stdout + done.stderr
 
 
-def test_a_commit_carrying_a_co_author_trailer_fails_by_its_id(tmp_path: Path) -> None:
-    for name, trailer in (("tool", AI_TRAILER), ("person", "Co-authored-by: A Potter <potter@example.org>")):
-        work = history(tmp_path / name, "Kilns", f"Glazes
-
-{trailer}", "Clays")
-        credited = git(work, "rev-parse", "HEAD~1")
-        done = checked(work)
-        assert done.returncode == 1, name
-        said = "::error::a commit credits a co-author or a tool (ground rule 12, decision 0274): "
-        assert done.stdout.splitlines() == [f"{said}{credited} Glazes"], name
+@pytest.mark.parametrize("trailer", [TOOL_TRAILER, PERSON_TRAILER])
+def test_a_commit_carrying_a_co_author_trailer_fails_by_its_id(tmp_path: Path, trailer: str) -> None:
+    work = history(tmp_path, "Kilns", f"Glazes\n\n{trailer}", "Clays")
+    credited = git(work, "rev-parse", "HEAD~1")
+    done = checked(work)
+    assert done.returncode == 1
+    assert done.stdout.splitlines() == [f"{REFUSED}{credited} Glazes"]
 
 
-def test_a_generated_with_footer_fails_in_a_commit_or_a_description(tmp_path: Path) -> None:
-    assert checked(history(tmp_path / "commit", f"Kilns
+def test_a_generated_with_footer_fails_in_a_commit(tmp_path: Path) -> None:
+    assert checked(history(tmp_path, f"Kilns\n\n{TOOL_FOOTER}")).returncode == 1
 
-{AI_FOOTER}")).returncode == 1
-    described = checked(history(tmp_path / "description", "Kilns"), f"Adds the kilns.
 
-{AI_FOOTER}")
+def test_a_generated_with_footer_fails_in_a_description(tmp_path: Path) -> None:
+    described = checked(history(tmp_path, "Kilns"), f"Adds the kilns.\n\n{TOOL_FOOTER}")
     assert described.returncode == 1
     assert "the pull request's description credits a co-author or a tool" in described.stdout
