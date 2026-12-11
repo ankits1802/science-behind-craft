@@ -2,6 +2,8 @@
 
 **Phase:** LIVE (2026-12-05): PR #303 merged as 14141f8c; the Vercel production build is Ready and the live page checked (18 chapters, 656 citations).
 
+**Scans (2026-12-11):** the owner asked for the Centre's 3D scans on the live pages. The kit's scan shelf (`kit/scan.js`, from #321) shows the carved spoon from the Centre's first workshop, as the owner said on 2026-12-11 (`#fig-scans`, after the handle taken apart); a shape-only scan in the plain finish, captioned without calling it Udayagiri work. The posters are in `img/` as `scan-*.webp` with their credits. A quick render and a fresh check of the new figures come before the new `Page:` line in `review.md` (lesson 80).
+
 The bar: Kutch Ajrakh is the floor; the page must beat Agra Marble Inlay, the best page live, and Sanganeri.
 
 Held at the start: **nothing**. 0 published facts, 0 sources, 0 field photographs. Every field is empty.

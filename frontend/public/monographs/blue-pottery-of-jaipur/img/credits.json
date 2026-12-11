@@ -2011,6 +2011,45 @@
       "via": "D'source (IDC, IIT Bombay)",
       "retrieved": "2026-12-03",
       "changes": "cropped"
+    },
+    "scan-hand-of-blue-blossoms": {
+      "files": [
+        "scan-hand-of-blue-blossoms.webp"
+      ],
+      "shows": "A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Blue-Pottery-Of-Jaipur/hand-of-blue-blossoms.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": null
+    },
+    "scan-blue-floral-tile": {
+      "files": [
+        "scan-blue-floral-tile.webp"
+      ],
+      "shows": "A square deep blue tile painted with white flowers and green leaves",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Blue-Pottery-Of-Jaipur/blue-floral-tile.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": null
+    },
+    "scan-blossom-bowl": {
+      "files": [
+        "scan-blossom-bowl.webp"
+      ],
+      "shows": "An oval bowl painted with blue flowers and white leaves on turquoise, standing upright",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Blue-Pottery-Of-Jaipur/blossom-bowl.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": null
     }
   }
 }

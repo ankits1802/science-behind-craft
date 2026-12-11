@@ -35,6 +35,7 @@ proposals; Staged over MCP), `monograph-document.md`, `component-specs-general.m
 | Any removal deletes every kept version (row 40) | [decision 0213](0213-what-is-removed-leaves-every-kept-version-and-a-one-page-removal-reaches-the-stored-page.md), [decision 0219](0219-a-removal-clears-the-pages-it-changes-and-a-kept-version-is-read-in-every-language-on-every-page.md) |
 | Review over MCP for Admins only, the whole refresh once a day and not over MCP (rows 51 and 91) | [decision 0170](0170-review-over-mcp-staged-and-pages-refreshed-now.md) |
 | Lesson packs for Professors only (row 87) | [decision 0062](0062-phase-d-contract.md), [decision 0067](0067-lessons-and-exports.md), [decision 0069](0069-learning-screens.md) |
+| A Master Admin's own waiting items listed and their own picture decided (item 5) | [decision 0276](0276-a-master-admin-sees-and-decides-their-own-waiting-items-and-stages-their-own-pictures-over-mcp.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

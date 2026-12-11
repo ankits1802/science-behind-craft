@@ -2,6 +2,8 @@
 
 **Phase:** LIVE (2026-12-06), through #307 with Udayagiri's follow-up #306 in one release; the Vercel production build is READY and `/crafts/Bamboo-Root-Carving` serves the page. Follow-ups found after release by the dark-fill check (`tools-gates-notes.md`, 2026-12-10): five fills fade or invert in dark mode. The spade in `fig-harvest-dig`, the chisels in `fig-mk-stuck` (1.13:1) and the chisel's cream bevel in `fig-mk-life` (1.87:1) are steel drawn in `--ink-3`. The culm in `fig-ppl-life` and `fig-ppl-start` is `--dye-brc-culm` at 55 per cent. **Branch:** `craft/Bamboo-Root-Carving`, deleted after merge. Claimed 2026-12-05 on the owner's word ("Go ahead with the Tripura one"; "ship it once it is done").
 
+**Scans (2026-12-11):** the owner asked for the Centre's 3D scans on the live pages. The kit's scan shelf (`kit/scan.js`, from #321) shows three bamboo pieces from the Centre's workshops (`#fig-scans`, in Kin after the roots carved elsewhere), shape-only scans in the shelf's plain finish; where they were made is not yet recorded, so the caption names no place and no craft. The posters are in `img/` as `scan-*.webp` with their credits. A quick render and a fresh check of the new figures come before the new `Page:` line in `review.md` (lesson 80).
+
 **Stitch:** `node .claude/craft-memory/crafts/Bamboo-Root-Carving/stitch.mjs --fetch --strict`. **Render:** `gh workflow run "Craft page" --ref craft/Bamboo-Root-Carving -f slug=Bamboo-Root-Carving`.
 
 ## Held at start

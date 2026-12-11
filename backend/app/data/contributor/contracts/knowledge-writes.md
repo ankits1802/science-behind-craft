@@ -55,7 +55,7 @@ route queue the fact first (The contribution queue, below).
 | Routes and tools | `api/routes/knowledge_writes.py`, `api/mcp_fact_tools.py`, `api/proposal_deps.py` |
 | The limits | `core/rate_limit.py` and `api/proposal_limits.py` |
 | Layout proposals | `research/layout_proposals.py`, `services/page_layout_proposals.py`, `services/review_queue_layouts.py`, `api/mcp_page_tools.py`, `models/layout_proposals.py` |
-| Structure proposals | `research/structure_proposals.py` (the contract), `research/structure_proposals_values.py` (the STATED check), `services/structure_proposals.py` (the proposal), `services/structure_proposals_dossier.py` (the dossier's own rules), `services/structure_proposals_page.py` (where an item lands on the page index), `services/structure_proposals_write.py`, `services/structure_proposals_claims.py` and `services/structure_proposals_rows.py` (what approval writes), `services/structure_proposals_review.py` (approve, reject), `api/routes/structure_proposals.py`, `api/mcp_structure_tools.py`, `api/structure_proposal_deps.py`, `models/structure_proposals.py` |
+| Structure proposals | `research/structure_proposals.py` (the contract), `research/structure_proposals_values.py` (the STATED check), `services/structure_proposals.py` (the proposal), `services/structure_proposals_dossier.py` (the dossier's own rules), `services/structure_proposals_page.py` (where an item lands on the page index), `services/structure_proposals_write.py`, `services/structure_proposals_claims.py` and `services/structure_proposals_rows.py` (what approval writes), `services/structure_proposals_review.py` (approve, reject), `api/routes/structure_proposals.py`, `api/mcp_structure_tools.py`, `api/structure_proposal_deps.py`, `models/structure_proposals.py`, `services/structure_recheck.py` and `scripts/recheck_structure_facts.py` (the one-off check of the facts written before decision 0268) |
 | Section proposals (decision 0250) | `research/section_proposals.py` (the part, the checks, the outcome), `services/section_gates.py` (the checks and the judge), `services/section_proposals.py` (the proposal, approve, reject), `services/monograph_generated_sections.py` (what approval writes), `services/review_queue_sections.py`, `models/section_proposals.py` |
 | Supplied sources (decision 0110) | `research/supplied_sources.py` (the contract, the cite url, the grade and the identity match), `services/supplied_sources.py` (storing and the upload slot), `services/supplied_sources_identity.py` (the index lookups), `services/supplied_sources_pdf.py` (a file's text), `services/supplied_sources_gate.py` (what the gates read and keep), `services/supplied_sources_review.py` (the review queue's provenance), `services/supplied_sources_views.py`, `api/mcp_studio_sources.py`, `api/routes/supplied_sources.py`, `models/studio.py` |
 
@@ -563,6 +563,13 @@ marker, a status review has not closed).
 With `claimId`, the checks are `STATED` and `HELD`, nothing is fetched, and no gate runs on a sentence.
 A group name runs no `DUPLICATE` or `NOVELTY`, since it is no fact. A `CONFLICT` has no checks.
 
+The facts approved before decision 0268, which passed only `QUOTES` and `SOURCE`, are checked once by
+`python -m app.scripts.recheck_structure_facts` (`services/structure_recheck`, decision 0275): every fact
+an approved proposal wrote with a `QUOTES` row and no `DUPLICATE` or `NOVELTY` row passes gates 4 and 5
+against the facts its craft or category held before it was written, with the worker's embedder, judges
+and thrift; `--write` records the outcomes and changes nothing else, and a fact it refuses is healed
+through the review path (decision 0268).
+
 **Placement.** Passed: the fetched pages are kept (`keep_document`, a new page marked `CONTRIBUTION`
 with the proposer) and the proposal is stored `PENDING`, or written at once (`APPROVED`) when the
 proposer is a Professor, Admin or Master Admin (the role read from the account row). Refused: stored
@@ -877,7 +884,8 @@ for gate 2. Its `judge` is the worker's `JudgeLadder`, and its later gates are t
 ones (`write_back_gates.write_back_later_gates`, with `GateThrift()`): an answer's write-back
 (`answer_routes.answer_models`, on the optional principal) and the coverage job's (under its day
 budget) ask the cheapest judge first and the configured `EVAL_JUDGE` route only for a question
-the cheap reply leaves unusable; a voice turn's and a term's write-back have no judge, so their
+the cheap reply leaves unusable; a glossary term's write-back is given the reader's embedder and
+`thrifty_judges` (`api/routes/terms.term_lookup`, decision 0275), and a voice turn's has no judge, so its
 duplicate gate refuses identical texts only. A claim already held is re-found as before (new citations, a level raised from
 hypothesis), with no gates. A refused claim is not written, and its sentence keeps no claim: the
 write-back's `skipped` list carries the gate and its first reason, and an answer never cites a held
@@ -955,8 +963,7 @@ lists the fact among its claims).
 
 Every write-back goes through `research_write_back.write_through_gates` (round 7): the answer's, the
 voice turn's and the coverage enrichment's (`store_live_research`) and the glossary term's
-(`term_store.SqlTermStore.write_back`, with no embedder, so the duplicate gate refuses identical
-texts only); no path writes a live-research claim without its checks. The write-backs stored before
+(`term_store.SqlTermStore.write_back`, with the reader's embedder and thrifty judges, decision 0275); no path writes a live-research claim without its checks. The write-backs stored before
 the gates (production showed every write-back of the 14 days to 2026-11-20 as `APPROVED` with no
 `CandidateCheck` rows) are re-checked read-only by
 `python -m app.scripts.write_back_report --gate-less` (`services/write_back_audit.py`): for each
@@ -1005,7 +1012,7 @@ field, or changes its meaning, is a new schema version.
 | The thrifty gates and the cost ledger | `backend/tests/contribution_scale/test_gate_thrift.py` and `backend/tests/db/test_cost_ledger_db.py` |
 | The hourly limits | `backend/tests/mcp/test_proposal_limits.py`, `backend/tests/test_allowances.py` and `backend/tests/db/test_shared_allowances_db.py` |
 | Layout proposals | `backend/tests/layouts/test_layout_proposal_rules.py`, `test_layout_proposal_routes.py` and `backend/tests/db/test_layout_proposals_db.py` |
-| Structure proposals and what approval writes | `backend/tests/structure/`, `backend/tests/db/test_structure_proposals_db.py`, `test_structure_writes_db.py` and `test_structure_export_db.py` |
+| Structure proposals and what approval writes | `backend/tests/structure/`, `backend/tests/db/test_structure_proposals_db.py`, `test_structure_writes_db.py` `test_structure_export_db.py` and `test_structure_recheck_db.py` |
 | Section proposals, their checks and what approval writes | `backend/tests/sections/`, `backend/tests/db/test_section_proposals_db.py` and the faithful cases in `backend/tests/knowledge_writes/test_judge_eval.py` |
 | A section followed with `get_proposal` | `backend/tests/db/test_section_tickets_db.py` (waiting, approved with the section it became, rejected with its reason, refused with its check, written at once, another contributor refused and an Admin reading any, an unknown id read as a fact's) and `backend/tests/mcp/test_mcp_fact_tools.py` |
 | Source proposals | `backend/tests/db/test_source_proposals_db.py` and `backend/tests/mcp/test_mcp_source_tools.py` |

@@ -240,3 +240,16 @@ The restored card adds a caution the food-contact chapter lacked: whether wood i
 Verdict: PASS
 
 Page: e12381660a744609
+
+## The scan shelf, 2026-12-11
+
+The owner asked for the Centre's 3D scans on the live pages. This page gained the carved spoon from the Centre's first workshop (`#fig-scans`), in the kit's scan shelf (PR #321). Three fresh checks judged only the new figures, each on a quick render:
+- `review-scans-check.md`: FAIL. The "Turn it" button showed under reduced motion; the stitch credited only the first poster; credits ended in a double full stop and named their source twice; and some minor items.
+- `review-scans-check2.md`: FAIL. Every first-check defect was fixed, except that each scan credit still said "a still of the 3D scan" twice.
+- `review-scans-check3.md`: PASS. Both remaining items were fixed, and nothing else changed. All hard gates passed.
+
+The page's earlier verdict stands for everything outside the shelf.
+
+Verdict: PASS
+
+Page: fcddacfa398085fd

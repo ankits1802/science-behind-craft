@@ -1856,6 +1856,19 @@
       "changes": "cropped, made grey",
       "photographer": "Raimund Aichbauer, International Wood Collectors Society",
       "credit": "InsideWood. 2004-onwards. Published on the Internet. https://insidewood.lib.ncsu.edu/"
+    },
+    "scan-wooden-spoon": {
+      "files": [
+        "scan-wooden-spoon.webp"
+      ],
+      "shows": "A wooden spoon standing upright, its handle worked into an open pattern",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Udayagiri-Wooden-Cutlery/wooden-spoon.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "in one plain finish"
     }
   }
 }

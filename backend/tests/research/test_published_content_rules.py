@@ -44,7 +44,7 @@ def test_every_kind_an_admin_reviews_takes_removal_or_edit_beside_its_queue_acti
         "SECTIONS": ("approve", "reject"),
         "SOURCES": ("correct", "remove"),
         "SOURCES_DIFFER": ("clear",),
-        "IMAGES": ("remove", "edit"),
+        "IMAGES": ("approve", "reject", "remove", "edit"),
         "PAGES": ("approve", "reject"),
     }
 
@@ -52,7 +52,7 @@ def test_every_kind_an_admin_reviews_takes_removal_or_edit_beside_its_queue_acti
 @pytest.mark.parametrize(
     ("refused", "says"),
     [
-        (decision(action="approve"), "A IMAGES item is remove or edit, not approve."),
+        (decision(action="raise"), "A IMAGES item is approve or reject or remove or edit, not raise."),
         (decision(action="edit"), "An edit names the fields it changes as edit"),
         (decision(edit={"fields": {"caption": "A vat"}}), "An edit names the fields it changes as edit"),
         (decision(craft="Kutch-Ajrakh"), "Only a component's removal names the one page"),

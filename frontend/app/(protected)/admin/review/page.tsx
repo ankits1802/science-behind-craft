@@ -24,7 +24,7 @@ import { useReviewQueue, type ReviewQueueState } from "./useReviewQueue";
 import { useStagedReviews } from "./useStagedReviews";
 
 const DESCRIPTION =
-  "Everything other people have given that waits for a decision: facts, artisans' testimony, pictures, component proposals and page layouts, from the site, the Knowledge API and the MCP server. Your own contributions are approved at once and never wait here.";
+  "Everything other people have given that waits for a decision: facts, artisans' testimony, pictures, component proposals and page layouts, from the site, the Knowledge API and the MCP server. Your own contributions are approved at once when their checks clear and otherwise wait for another reviewer, except a Master Admin's, which wait here for the Master Admin to decide.";
 
 export default function ReviewPage() {
   return (

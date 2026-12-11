@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Any
 
-from sqlalchemy import ColumnElement, and_, exists, false, func, or_, select, tuple_
+from sqlalchemy import ColumnElement, and_, exists, false, func, or_, select, true, tuple_
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import (
@@ -125,6 +125,10 @@ class QueueScope:
     viewer_id: uuid.UUID
     craft: Craft | None = None
     origin: str | None = None
+    sees_own: bool = False
+
+    def others(self, proposer: Any) -> ColumnElement[bool]:
+        return true() if self.sees_own else proposer.is_distinct_from(self.viewer_id)
 
 
 def gated_fact() -> ColumnElement[bool]:
@@ -188,7 +192,7 @@ async def rows_by_id(
 def _fact_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         or_(and_(Claim.status.in_(PENDING_FACT_STATUSES), gated_fact()), held_in_queue()),
-        Claim.createdById.is_distinct_from(scope.viewer_id),
+        scope.others(Claim.createdById),
     ]
     if scope.craft is not None:
         craft = scope.craft
@@ -215,7 +219,7 @@ def _testimony_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _picture_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         ImageContribution.status == PENDING,
-        ImageContribution.contributorId.is_distinct_from(scope.viewer_id),
+        scope.others(ImageContribution.contributorId),
     ]
     if scope.craft is not None:
         conditions.append(ImageContribution.craftId == scope.craft.id)
@@ -225,7 +229,7 @@ def _picture_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _component_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         ComponentProposal.status == PENDING,
-        ComponentProposal.proposerId.is_distinct_from(scope.viewer_id),
+        scope.others(ComponentProposal.proposerId),
     ]
     if scope.craft is not None:
         named = ComponentProposal.subjects.contains([{"kind": CRAFT_SUBJECT, "key": scope.craft.slug}])
@@ -236,7 +240,7 @@ def _component_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _layout_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         LayoutProposal.status == PENDING,
-        LayoutProposal.proposerId.is_distinct_from(scope.viewer_id),
+        scope.others(LayoutProposal.proposerId),
     ]
     if scope.craft is not None:
         conditions.append(LayoutProposal.craftId == scope.craft.id)
@@ -248,7 +252,7 @@ def _layout_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _structure_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         StructureProposal.status == PENDING,
-        StructureProposal.proposerId.is_distinct_from(scope.viewer_id),
+        scope.others(StructureProposal.proposerId),
     ]
     if scope.craft is not None:
         conditions.append(StructureProposal.craftId == scope.craft.id)
@@ -260,7 +264,7 @@ def _structure_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _section_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         SectionProposal.status == PENDING,
-        SectionProposal.proposerId.is_distinct_from(scope.viewer_id),
+        scope.others(SectionProposal.proposerId),
     ]
     if scope.craft is not None:
         conditions.append(SectionProposal.craftId == scope.craft.id)
@@ -272,7 +276,7 @@ def _section_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
 def _layer_conditions(scope: QueueScope) -> list[ColumnElement[bool]]:
     conditions = [
         MapLayerProposal.status == PENDING,
-        MapLayerProposal.proposerId.is_distinct_from(scope.viewer_id),
+        scope.others(MapLayerProposal.proposerId),
     ]
     if scope.craft is not None:
         conditions.append(false())

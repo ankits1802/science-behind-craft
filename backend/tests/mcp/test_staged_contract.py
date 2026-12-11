@@ -66,11 +66,19 @@ def test_mcp_review_leaves_testimony_and_pictures_to_the_site() -> None:
         decision(source={"title": "Indigo vats and their chemistry"}),
         decision(reason="Too short."),
         decision(kind="TESTIMONY"),
+        decision(kind="IMAGES", action="raise"),
+        decision(kind="IMAGES", action="approve", craft="Kutch-Ajrakh"),
     ],
 )
 def test_a_staged_decision_takes_only_what_the_review_page_allows(refused: dict[str, Any]) -> None:
     with pytest.raises(ValidationError):
         StagedDecision.model_validate(refused)
+
+
+@pytest.mark.parametrize("action", ["approve", "reject"])
+def test_a_waiting_picture_s_decision_is_staged_like_the_review_page_s(action: str) -> None:
+    staged = StagedDecision.model_validate(decision(kind="IMAGES", action=action))
+    assert (staged.kind, staged.action) == ("IMAGES", action)
 
 
 def test_a_person_may_change_a_staged_decision_but_never_its_target() -> None:
