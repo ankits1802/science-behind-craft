@@ -7,7 +7,17 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, Claim, OAuthGrant, OAuthToken, ReviewEvent, Source, StagedReviewItem, User
+from app.models import (
+    AuditLog,
+    Claim,
+    ImageContribution,
+    OAuthGrant,
+    OAuthToken,
+    ReviewEvent,
+    Source,
+    StagedReviewItem,
+    User,
+)
 from app.research.review_queue import QueueApproval
 from app.research.staged_reviews import ConfirmedItem, StagedConfirmation, StagedDecision
 from app.services import oauth_bearer, oauth_tokens, review_queue_decisions as decisions, staged_reviews
@@ -22,6 +32,7 @@ from .review_queue_seed import (
     AGENT_WAITING,
     LIVE,
     NOW,
+    PICTURE,
     PUBLISHED,
     SLUG,
     SOURCE,
@@ -167,6 +178,37 @@ async def test_confirming_applies_the_chosen_items_through_the_review_decisions_
     assert await audited(session, "review.staged_applied") == {(people.admin.id, "Claude")}
     assert await audited(session, "review.fact_approved") == {(people.admin.id, None)}
     assert await session.scalar(select(Source.title).where(Source.id == SOURCE)) == "Indigo vats"
+
+
+async def test_a_master_admin_stages_the_decision_on_their_own_waiting_picture_and_on_no_one_else_s(
+    seeded: tuple[AsyncSession, People],
+) -> None:
+    session, people = seeded
+    caller = await caller_of(session, people.admin)
+    wanted = [decided("IMAGES", PICTURE, "approve")]
+    staged = await stage_decisions(session, wanted, caller, now=NOW)
+    assert [each.reason for each in staged.refused] == [staged_reviews.OTHERS_PICTURE]
+    people.admin.role = "MASTER_ADMIN"
+    await session.flush()
+    staged = await stage_decisions(session, wanted, caller, now=NOW)
+    assert [each.reason for each in staged.refused] == [staged_reviews.OTHERS_PICTURE]
+    picture = await session.get(ImageContribution, PICTURE)
+    assert picture is not None
+    picture.contributorId = people.admin.id
+    await session.flush()
+    staged = await stage_decisions(session, wanted, caller, now=NOW)
+    assert staged.refused == [] and staged.batch is not None
+    assert [(item.kind, item.itemId, item.action) for item in staged.items] == [
+        ("IMAGES", PICTURE, "approve")
+    ]
+    assert staged.items[0].label.startswith("Picture for Review Queue Test Craft: ")
+    await session.refresh(picture)
+    assert picture.status == "PENDING"
+    chosen = StagedConfirmation(items=[as_confirmed(staged.items[0])])
+    await confirm_batch(session, staged.batch.id, chosen, people.admin, now=NOW + timedelta(hours=1))
+    await session.refresh(picture)
+    assert (picture.status, picture.reviewedById) == ("APPROVED", people.admin.id)
+    assert await audited(session, "review.image_approved") == {(people.admin.id, None)}
 
 
 async def test_confirming_checks_each_item_again_and_refuses_one_decided_meanwhile(
