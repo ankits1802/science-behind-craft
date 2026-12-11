@@ -87,6 +87,19 @@
 #fig-black-wares .bw-cards { columns: 3; }
 #fig-kin-shared .sh-list { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-6); }
 }
+#fig-scan-longpi .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
+#fig-scan-longpi .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#fig-scan-longpi .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
+#fig-scan-longpi .scan-canvas:active { cursor: grabbing; }
+#fig-scan-longpi .scan-stage[data-live] .scan-canvas { visibility: visible; }
+#fig-scan-longpi .scan-stage[data-live] > img { visibility: hidden; }
+#fig-scan-longpi .scan-pick, #fig-scan-longpi .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#fig-scan-longpi .scan-pick[hidden], #fig-scan-longpi .scan-ctl[hidden], #fig-scan-longpi .scan-ctl button[hidden], #fig-scan-longpi .scan-stage > img[hidden], #fig-scan-longpi .credit[hidden] { display: none; }
+#fig-scan-longpi .scan-pick button, #fig-scan-longpi .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
+#fig-scan-longpi .scan-pick button[aria-pressed="true"], #fig-scan-longpi .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-scan-longpi .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-scan-longpi .credit a { color: var(--indigo); text-underline-offset: 2px; }
+@media print { #fig-scan-longpi .scan-canvas, #fig-scan-longpi .scan-pick, #fig-scan-longpi .scan-ctl { display: none; } #fig-scan-longpi .scan-stage > img { visibility: visible; } }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -240,6 +253,26 @@
 <p class="fig-status" data-fig-status role="status"></p>
 <p class="src-line" data-src-line></p>
 <p class="fig-cap">No open picture of Keeladi’s, Meghalaya’s or Gorakhpur’s ware was found for this page, so their cards carry words only.</p>
+</div>
+</figure>
+<figure class="kv-fig wide scan-shelf" id="fig-scan-longpi" data-script="/monographs/nizamabad-black-pottery/figures/fig-scan-longpi.js" aria-labelledby="fig-scan-longpi-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-scan-longpi-t">A Longpi teapot, scanned: the black ware of Manipur in the round</h3>
+<p class="chart-dek">A teapot of the Longpi ware in <a class="kv-figref inline" href="#fig-black-wares" data-fig-ref></a>, scanned and shared openly by Sparsh Batra.</p>
+</figcaption>
+<div class="fig-body">
+<div class="scan-stage" data-stage role="img" aria-label="A round, dark grey Longpi teapot with a short spout, a knobbed lid and a tall cane handle bound at its joins." aria-describedby="fig-scan-longpi-status">
+<img src="/monographs/nizamabad-black-pottery/img/scan-sf-longpi-teapot.webp" alt="A round, dark grey Longpi teapot with a short spout, a knobbed lid and a tall cane handle bound at its joins." width="1200" height="900" loading="lazy" decoding="async">
+</div>
+<div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece" hidden>
+<button type="button" aria-pressed="true" data-scan="/scans/open/sf-longpi-teapot.glb" data-poster="/monographs/nizamabad-black-pottery/img/scan-sf-longpi-teapot.webp" data-alt="A round, dark grey Longpi teapot with a short spout, a knobbed lid and a tall cane handle bound at its joins.">The Longpi teapot</button>
+</div>
+<div class="scan-ctl" data-scan-controls hidden><button type="button" data-reset>Front view</button><button type="button" data-play aria-pressed="false" hidden>Turn it</button></div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" id="fig-scan-longpi-status" data-fig-status role="status"></p>
+<p class="credit" data-credit="scan-sf-longpi-teapot"></p>
 </div>
 </figure>
 </div>
