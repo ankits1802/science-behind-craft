@@ -94,13 +94,13 @@
       root.traverse(function (node) { if (node.isMesh) node.material = plain; });
     }
     root.updateMatrixWorld(true);
-    var box = new T.Box3().setFromObject(root);
+    var box = new T.Box3().setFromObject(root, true);
     var centre = box.getCenter(new T.Vector3());
     root.position.x -= centre.x;
     root.position.z -= centre.z;
     root.position.y -= box.min.y;
     root.updateMatrixWorld(true);
-    box.setFromObject(root);
+    box.setFromObject(root, true);
     return { box: box, extent: box.getSize(new T.Vector3()), centre: box.getCenter(new T.Vector3()) };
   }
 
@@ -169,12 +169,15 @@
     var T = L.T;
     var A = L.A;
     var stageEl = fig.querySelector('[data-stage]');
-    var poster = stageEl && stageEl.querySelector('img');
+    var posters = stageEl ? Array.prototype.slice.call(stageEl.querySelectorAll('img')) : [];
+    var credits = Array.prototype.slice.call(fig.querySelectorAll('[data-credit]'));
     var buttons = Array.prototype.slice.call(fig.querySelectorAll('button[data-scan]'));
     var reset = fig.querySelector('[data-reset]');
     var play = fig.querySelector('[data-play]');
     var controlsRow = fig.querySelector('[data-scan-controls]');
-    if (!stageEl || !poster || !buttons.length) return;
+    if (!stageEl || !posters.length || !buttons.length) return;
+    var onePosterEach = posters.length === buttons.length;
+    var oneCreditEach = credits.length === buttons.length;
 
     var saveData = !!(navigator.connection && navigator.connection.saveData);
     var view = { current: 0, live: false, inView: false, touched: false, playing: false, loading: null, preloading: false };
@@ -196,8 +199,13 @@
       });
       var button = buttons[at];
       var alt = button.getAttribute('data-alt') || nameOf(button);
-      poster.src = button.getAttribute('data-poster');
-      poster.alt = alt;
+      if (onePosterEach) {
+        posters.forEach(function (poster, index) { poster.hidden = index !== at; });
+      } else {
+        posters[0].src = button.getAttribute('data-poster');
+        posters[0].alt = alt;
+      }
+      if (oneCreditEach) credits.forEach(function (credit, index) { credit.hidden = index !== at; });
       stageEl.setAttribute('aria-label', alt);
       if (focus) button.focus();
       if (three) show(at);
