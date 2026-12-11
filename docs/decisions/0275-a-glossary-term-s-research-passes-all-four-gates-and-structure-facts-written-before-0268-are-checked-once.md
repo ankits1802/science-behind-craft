@@ -52,6 +52,12 @@ Structure proposals); the RUNBOOK's lead scripts say how to run it. No migration
 
 ## Consequences
 
+- **The seven duplicates are healed** through the review path on 2026-12-11, before this release: Sanganeri's
+  stage entries P02, P06, P07 and P09 (colour after) and P07 (why) were proposed again resting on
+  `4de37203`, `0b36a8d4`, `8554c29f`, `28fcd8a6` and `0db7cb78`; its open question on tapai was removed and
+  proposed again resting on `8554c29f`; and `44f3c191`, `5f9bbd70`, `3ccc072e`, `95d8c607`, `2f3959ee`,
+  `0efd0885` and `607560f0` were retracted, each batch confirmed by the owner in the client. The script
+  therefore lists the other 37, since a retracted fact is not a held one.
 - The script is run once after the release that carries this decision, first without `--write`.
 - The three glossary-term facts of 23 November wait in review as before; a reviewer decides them.
 - A voice turn's write-back still runs without a judge (`field-voices.md`); it is not changed here.
