@@ -3,6 +3,7 @@ from __future__ import annotations
 import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass
+from datetime import datetime
 
 from sqlalchemy import ColumnElement, and_, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -91,11 +92,17 @@ async def craft_subject(session: AsyncSession, slug: str | None) -> FactSubject:
 
 class SqlHeldFacts:
     def __init__(
-        self, session: AsyncSession, subject: FactSubject, *, statuses: Sequence[str] = HELD_STATUSES
+        self,
+        session: AsyncSession,
+        subject: FactSubject,
+        *,
+        statuses: Sequence[str] = HELD_STATUSES,
+        held_before: datetime | None = None,
     ) -> None:
         self._session = session
         self._subject = subject
         self._statuses = tuple(statuses)
+        self._held_before = held_before
 
     async def nearest(self, field: str | None, vector: Sequence[float], limit: int) -> list[HeldFact]:
         distance = Claim.embedding.cosine_distance(list(vector))
@@ -132,6 +139,8 @@ class SqlHeldFacts:
         ]
         if field is not None:
             conditions.append(or_(Claim.field == field, Claim.fields.contains([field])))
+        if self._held_before is not None:
+            conditions.append(Claim.createdAt < self._held_before)
         return conditions
 
 

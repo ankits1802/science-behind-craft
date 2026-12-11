@@ -13,6 +13,7 @@ from app.main import create_app
 from app.models import User
 from app.research.knowledge_writes import FactProposal, ProposalReply
 from app.research.review_switch import ReviewSwitch, ReviewSwitchUpdate
+from app.research.support_modes import SupportSwitch, SupportSwitchUpdate
 
 from .fakes import PAGE_URL, QUOTE, STATEMENT, fact_id
 
@@ -178,3 +179,42 @@ def test_an_admin_sets_one_origin_and_the_change_is_audited(monkeypatch: pytest.
     }
     assert session.commits == 1
     assert client("ADMIN").put("/api/knowledge/review-switch", json={"agent": "SOMETIMES"}).status_code == 422
+
+
+def test_only_an_admin_reads_the_support_gate_and_every_origin_starts_off(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    async def current(session: Any) -> SupportSwitch:
+        return SupportSwitch(research="HOLD")
+
+    monkeypatch.setattr(knowledge_writes.app_settings, "support_switch", current)
+    assert client("PROFESSOR").get("/api/knowledge/support-gate").status_code == 403
+    assert client("ADMIN").get("/api/knowledge/support-gate").json() == {
+        "current": {"research": "HOLD", "contribution": "OFF", "agent": "OFF"},
+        "defaults": {"research": "OFF", "contribution": "OFF", "agent": "OFF"},
+    }
+
+
+def test_an_admin_sets_the_support_gate_for_one_origin_and_the_change_is_audited(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    audited: list[dict[str, Any]] = []
+
+    async def set_switch(session: Any, update: SupportSwitchUpdate, updated_by_id: Any) -> SupportSwitch:
+        return update.applied_to(SupportSwitch())
+
+    async def record(session: Any, **entry: Any) -> None:
+        audited.append(entry)
+
+    monkeypatch.setattr(knowledge_writes.app_settings, "set_support_switch", set_switch)
+    monkeypatch.setattr(knowledge_writes.audit, "record", record)
+    session = Committed()
+    response = client("ADMIN", session).put("/api/knowledge/support-gate", json={"agent": "REFUSE"})
+    assert response.status_code == 200
+    assert response.json()["current"] == {"research": "OFF", "contribution": "OFF", "agent": "REFUSE"}
+    assert (audited[0]["action"], audited[0]["detail"]) == (
+        "settings.support_gate_updated",
+        {"modes": {"RESEARCH": "OFF", "CONTRIBUTION": "OFF", "AGENT": "REFUSE"}},
+    )
+    assert session.commits == 1
+    assert client("ADMIN").put("/api/knowledge/support-gate", json={"agent": "AUTO"}).status_code == 422

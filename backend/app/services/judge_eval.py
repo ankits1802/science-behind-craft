@@ -21,14 +21,18 @@ from app.research.judge_eval import (
     floor_checks,
     novelty_asks,
     novelty_scores,
+    support_asks,
+    support_scores,
 )
 from app.research.structured import StructuredModel
 
 from .candidate_gates import asked_judges
+from .support_gate import support_verdicts
 
 __all__ = ["JUDGE_CASES_FILE", "judge_cases", "judge_report"]
 
 JUDGE_CASES_FILE = Path(__file__).resolve().parents[1] / "data" / "eval" / "judge_cases.json"
+JUDGED = ("duplicate", "novelty", "faithful", "support")
 
 
 def judge_cases(path: Path = JUDGE_CASES_FILE) -> JudgeCases:
@@ -40,28 +44,29 @@ async def judge_report(cases: JudgeCases, ladder: Sequence[StructuredModel]) -> 
         relations, compare_model = await _relations(cases, ladder)
         adds, novelty_model = await _novelty(cases, ladder)
         details, faithful_model = await _faithful(cases, ladder)
+        supported, support_model = await _support(cases, ladder)
     except AppError as error:
         return {"ok": False, "error": str(error), "belowFloor": False}
-    duplicate = duplicate_scores(cases.duplicate, relations)
-    novelty = novelty_scores(cases.novelty, adds)
-    faithful = faithful_scores(cases.faithful, details)
-    measures = {**duplicate.measures, **novelty.measures, **faithful.measures}
+    scores = (
+        duplicate_scores(cases.duplicate, relations),
+        novelty_scores(cases.novelty, adds),
+        faithful_scores(cases.faithful, details),
+        support_scores(cases.support, supported),
+    )
+    measures = {name: value for score in scores for name, value in score.measures.items()}
     checks = floor_checks(measures, cases.floors)
+    models = (compare_model, novelty_model, faithful_model, support_model)
     return {
         "ok": True,
         "belowFloor": any(not check.held for check in checks),
-        "models": {"duplicate": compare_model, "novelty": novelty_model, "faithful": faithful_model},
-        "cases": {
-            "duplicate": len(cases.duplicate),
-            "novelty": len(cases.novelty),
-            "faithful": len(cases.faithful),
-        },
+        "models": dict(zip(JUDGED, models, strict=True)),
+        "cases": {name: len(getattr(cases, name)) for name in JUDGED},
         "measures": measures,
         "floors": [
             {"measure": check.measure, "value": check.value, "floor": check.floor, "held": check.held}
             for check in checks
         ],
-        "wrong": [*duplicate.wrong, *novelty.wrong, *faithful.wrong],
+        "wrong": [wrong for score in scores for wrong in score.wrong],
     }
 
 
@@ -90,3 +95,11 @@ async def _faithful(
 ) -> tuple[dict[str, tuple[str, ...]], str | None]:
     asks = faithful_asks(cases.faithful)
     return await asked_judges(ladder, novelty_request(asks), lambda reply: parsed_new_details(reply, asks))
+
+
+async def _support(
+    cases: JudgeCases, ladder: Sequence[StructuredModel]
+) -> tuple[dict[str, bool], str | None]:
+    verdicts = await support_verdicts(support_asks(cases.support), ladder)
+    models = [verdict.outcome.model for verdict in verdicts.values() if verdict.outcome.model]
+    return {key: verdict.outcome.passed for key, verdict in verdicts.items()}, next(iter(models), None)

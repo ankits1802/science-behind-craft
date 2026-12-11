@@ -136,8 +136,11 @@ them all), the design system
 
 - A fact is queued, never checked while you wait: `propose_facts` answers at once with a proposal
   id and its state, `QUEUED`, for each fact. The gates then fetch every source and re-find every
-  quote, grade the source and read its licence, refuse a fact the subject already holds or one that
-  adds nothing to its section, and keep a disagreement with a held fact as sources differ.
+  quote, grade the source and read its licence, test (SUPPORT, where it is switched on) that each
+  claim the fact makes is said by its quotes, refuse a fact the subject already holds or one that
+  adds nothing to its section, and keep a disagreement with a held fact as sources differ. What
+  SUPPORT asks of the quotes is in `quotes.md`; a fact it fails waits for a reviewer or is refused,
+  and its reasons name each claim that lacks a quote.
 - `get_proposal` with the id says `QUEUED` (with how many proposals are ahead), `CHECKING`, `DONE`
   with the reply (published, waiting for a reviewer or refused, each gate's reasons and the fact's
   id), or `FAILED` when the checks could not run after five tries: nothing was stored, so send it
@@ -230,7 +233,8 @@ for them before any search of your own.
   cite. Copy every quote from these passages.
 - `read_source` with `quotes`, before you propose them: the QUOTES gate's own verdict on each. A
   failure shows the nearest passage and how much of the quote it holds; mend the quote from the
-  passage.
+  passage. Add the fact's `statement` (and its `subject`) to test it as SUPPORT will on the quotes
+  that pass: each claim's status and the quote words stating it; the judge's cost counts as yours.
 - `read_source` with `archive` true and a page's address: the Wayback Machine saves it and the
   reply gives the snapshot to cite beside the live page.
 - `lookup` with `kind` compound and a name, synonym, formula or PubChem CID as `id`: the PubChem
@@ -470,7 +474,7 @@ job in order.
   themes, and preview again. It runs every check `propose_page` runs on each part, with the same
   reason and the tool that fixes it, so a part it shows passes them and a part it refuses would be
   refused; only the checks that need a model or a live read of the sources wait for `propose_page`
-  (a fact's gates, a structure item's QUOTES, SOURCE, DUPLICATE and NOVELTY, a section's FAITHFUL
+  (a fact's gates, a structure item's QUOTES, SOURCE, SUPPORT, DUPLICATE and NOVELTY, a section's FAITHFUL
   judge). A layout
   placing a label nothing makes is refused, the components the same bundle failed to make among
   them, and a published layout naming one is reported as a listed layout part: build each in the
@@ -601,6 +605,30 @@ asked in the last 90 days, the fields that would answer it and what the answer l
 - Never try to reach the person who asked, and never put a personal detail from a question in a fact.
 - An `ask` answer may draw figures the site composes from its kit, at `answerUrl`. Never draw cloth,
   a vat, a paste or a dye in your own chat; link the answer (`kalavigyan://design/answer-kit.md`).
+
+## Answering from the stored knowledge
+
+An answer your own model composes is a KalaVigyan answer when it rests on the facts the site's
+pipeline would choose, on documents read as the site's live research reads them where those facts
+leave the question open, and when every sentence passes the checks the site's composer runs on its
+own.
+
+- `retrieve_facts` with the question in English, the craft's slug and, for one section, its field
+  returns those facts in the pipeline's order, each whole with its verified quotes, its sources
+  and its scores. It embeds the question and reranks, counted against the account's AI use.
+- What they leave open is researched with `search_sources` and `read_source`; a document is cited
+  by the `url` (or `doi`) `read_source` returned for it.
+- Write each sentence from those facts and documents alone. Cite every fact it uses by `claim_id`
+  and every document by its `url` or `doi`, each with the span it rests on copied exactly (20 to
+  300 characters) from the fact's quotes or the document's text; keep the span's figures, units,
+  negations and hedges, and name no month, season, place or river they do not.
+- `check_answer` with the question, the craft and the sentences answers, sentence by sentence,
+  whether each passed, the codes of each check it failed and the level the site would give it. It
+  calls no model and stores nothing; it reads each cited document again with the same reader and
+  matcher (a page just read comes from the ten-minute cache), each counting as a source read.
+  Rewrite a failing sentence and check it again, or leave it out: the site shows none that fails.
+  A sentence resting on a hypothesis is an open question, and a fact a signed-out reader cannot see
+  is never cited.
 
 ## Pages in other languages
 

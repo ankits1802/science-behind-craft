@@ -44,6 +44,7 @@ from .coverage_reads import (
 
 __all__ = [
     "NO_DETAILS",
+    "PUBLIC_MODE",
     "UNKNOWN_CRAFT",
     "UNKNOWN_FACTS",
     "article_section",

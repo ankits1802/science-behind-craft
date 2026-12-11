@@ -29,9 +29,10 @@ flowchart LR
   class E accent
 ```
 
-The server offers 26 tools in six groups to every connection (decision 0111; decision 0114 added
+The server offers 28 tools in six groups to every connection (decision 0111; decision 0114 added
 `propose_dataset`, decision 0198 `compose_component`, decision 0222 `check_pictures`, decision 0233
-`report_site_gap` and `list_field_photos`), and four more in a seventh group, `admin`,
+`report_site_gap` and `list_field_photos`, decision 0277 `retrieve_facts` and `check_answer`), and
+four more in a seventh group, `admin`,
 listed only to a token holding the `review` scope (decision 0170); each tool names its group in `tools/list` as
 `_meta["kalavigyan/group"]`, so a screen can group them without a list of names:
 
@@ -39,6 +40,7 @@ listed only to a token holding the `review` scope (decision 0170); each tool nam
 |---|---|---|---|
 | reading | `find_crafts`, `get_page`, `get_facts`, `list_components` | read (anyone) | this file, `coverage.md`, `page-layout.md` |
 | reading | `ask` | ask | `mcp-ask-and-upload.md` |
+| reading | `retrieve_facts`, `check_answer` (signed in; `check_answer` contribute when it cites a document) | read | this file, Answering outside the site; `research.md`, Post-checks |
 | sources | `search_sources` (contribute; a pictures-only search is read), `read_source` (contribute), `lookup` (read), `supply_source` (contribute) | as listed | this file, Source tools; `knowledge-writes.md` for `supply_source` |
 | work | `list_open_work` (read; its review queues need review), `my_work`, `reserve_tasks`, `steward_craft`, `get_proposal`, `report_site_gap` | contribute | `open-work.md`, `knowledge-writes.md`; Site gaps below for `report_site_gap` |
 | proposing | `propose_facts`, `propose_structure`, `propose_source`, `propose_dataset` | contribute | `knowledge-writes.md`, decision 0108; decision 0114 for `propose_dataset`, the datasets reference for its `layer` and `review-queue.md` for `LAYERS` |
@@ -357,6 +359,54 @@ of every list a token without `review` sees (`mcp_tool_base.listed_to`), so the 
 does not grow; an Admin's list has its own budget, 26 tools and 68 KB of input (66,576 bytes and
 74,893 in all on 2026-11-23), and no admin tool lists an output schema.
 
+## Answering outside the site (decision 0277)
+
+Two reading tools let an agent compose an answer outside the site that is a KalaVigyan answer in
+everything but the composing model: the facts the answer pipeline would write from, in its order,
+and the composer's own checks on every sentence. Both need a signed-in account and are limited as
+every reading tool is, by the connection's allowance. The code is `api/mcp_answer_tools.py`,
+`services/fact_retrieval.py`, `services/answer_checks.py` and `services/answer_documents.py`, the
+contracts `research/fact_retrieval.py` and `research/sentence_checks.py`.
+
+- **`retrieve_facts {question (2 to 1,000), craft_slug?, field?, limit? (1 to 40, default 20)}`**
+  returns `RetrievedFacts {schemaVersion 1, question, craftSlug, field, fusedOrderKept,
+  facts[{fact Fact, scores {fused, lexicalRank, vectorRank, entityRank, reranked}, restatedBy[]}],
+  sources[FactSource], attribution}`. It calls the pipeline's own `planner/coverage.stored_knowledge`
+  with a `StoredKnowledgeSearch` on the call's session: the claim rankings (full text, vector, named
+  concepts) fused by `fusion_settings()`, the first 60 reranked and restatements collapsed, in the
+  reader's mode (HYBRID), the field as a section passes it (`searched_fields`: none for `OVERVIEW`).
+  `limit` is the depth's: 20 for Basic and Detailed, 40 for Expert. Only facts a signed-out reader
+  sees, each with the citations whose text is public (as `get_facts`). The question is embedded once
+  and the pool reranked once on the account's own routes, recorded and capped as the site's; when
+  the reranker fails, the fused order stands and `fusedOrderKept` is true. The question is searched
+  as given: give it in English.
+- **`check_answer {question, craft_slug?, sentences[{text, citations[{claim_id | url | doi,
+  quote}]}] (1 to 100)}`** returns `AnswerCheck {schemaVersion 1, question, craftSlug, passed,
+  sentences[{number, text, passed, failures[{code, message}], level, openQuestion}], hiddenFacts[],
+  documents[{ref, url, doi, title, read, problem}]}`.
+  - A stored fact a signed-out reader sees is offered as the composer offers a stored claim, its
+    stored verified quotes being what its spans are checked against; one the reader cannot see (or
+    no fact at all) is not offered, fails `UNKNOWN_ID` and is listed in `hiddenFacts`.
+  - A document (`url` or `doi`, as `read_source` returned it) is read again through `read_source`'s
+    own path and store, so a page read in the last ten minutes comes from its cache; each quote is
+    verified by the quote gate's matcher, and the document is offered as the composer offers a
+    document just read (`document_candidate`: the whole text up to 4,000 characters, else the
+    verified quotes, else the passages holding the question's words), level `PROVISIONAL`. An
+    unreadable or restricted document is not offered and `documents` says why. Citing a document
+    needs the contribute scope and counts one source read per document, as `read_source` does.
+  - Each sentence runs `composer/drafts.checked_block_sentence` (the codes of Post-checks in
+    `research.md`, `INTERNAL_WORDS` and `MALFORMED`, `message` the check's own detail), then the
+    sectioned flow's after-check: `section_blocks.section_sentences` for a sentence citing a stored
+    fact, `section_blocks.named_problems` over the spans for one resting only on documents (what the
+    after-check sees of the claim the write-back would write). Its reasons are coded
+    `NO_STORED_CLAIM`, `NOT_A_FACT`, `UNSTATED_FIGURE` and `UNSTATED_NAME`, the message being its own
+    sentence. Every failing code is returned. `level` is the composer's (the weakest cited, null
+    when an id is not offered), and a hypothesis-level sentence is an open question.
+  - Nothing is stored: no write-back, no answer. No model is called.
+  - What it leaves to the site: a non-English question's rendering, a quote in another script (the
+    composer translates it before a second check) and the write-back's filing of a sentence
+    resting only on documents.
+
 ## Admin reports (decision 0170)
 
 `admin_reports {report, craft_slug?, since?, answer_id?, days?, cursor?, limit?}` (the `review` scope,
@@ -435,6 +485,7 @@ not break (decision 0101, item 15). `serverInfo.version` is `1.0.0`.
 | The tools, their groups and the list's budget | `backend/tests/mcp/test_tool_budget.py`: at most 32 tools in the six groups, 100 KB of input with no component kind enumerated, 200 KB in all; an Admin's list four more tools and 108 KB of input (decision 0191) |
 | The admin reports | `backend/tests/mcp/test_admin_reports.py` and `backend/tests/db/test_admin_reports_db.py` |
 | Site gaps filed, refused and read | `backend/tests/mcp/test_site_gaps.py` |
+| Answering outside the site | `backend/tests/answering/test_answer_checks.py`, `backend/tests/mcp/test_answer_tools.py` and `backend/tests/db/test_answer_tools_db.py` |
 | The protocol, framing and the event stream | `backend/tests/mcp/test_mcp_protocol.py`, `test_mcp_route.py` and `test_mcp_stream.py` |
 | Protocol 2026-07-28: its requests, headers, errors, results and discovery | `backend/tests/mcp/test_mcp_modern.py` |
 | Browser clients | `backend/tests/mcp/test_mcp_cors.py` |

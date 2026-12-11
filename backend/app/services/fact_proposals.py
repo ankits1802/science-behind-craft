@@ -17,8 +17,9 @@ from app.research.embedding import TextEmbedder
 from app.research.fetcher import Fetcher
 from app.research.gate_thrift import GateThrift
 from app.research.knowledge_writes import FactProposal, ProposalReply, ReaderPlace, gate_reports
-from app.research.review_switch import ReviewSwitch, refused_placement
+from app.research.review_switch import APPROVAL, ReviewSwitch, placement, refused_placement
 from app.research.structured import StructuredModel
+from app.research.support_modes import UNSUPPORTED, support_holds, support_refuses
 from app.research.trust_tiers import SWITCH, TierPlacement, drawn_for_review, tier_placement
 from app.retrieval.indexing import embed_written
 
@@ -31,6 +32,7 @@ from .fact_proposals_readers import reader_place
 from .fact_proposals_words import placement_message, placement_note
 from .fact_task_checks import check_question_task
 from .proposal_writes import ProposedClaim, cite_proposal, proposal_level, write_proposed_claim
+from .support_gate import read_quotes, support_check
 from .task_reservations import complete_task, give_back_task
 from .work_grades import DoiRegistries
 
@@ -39,6 +41,7 @@ __all__ = [
     "ProposalAdapters",
     "ProposalRun",
     "embed_sources",
+    "judge_ladder",
     "propose_fact",
     "propose_fact_run",
     "role_now",
@@ -99,7 +102,9 @@ async def propose_fact_run(
     read = await read_sources(
         session, adapters.fetcher, proposal, registries=adapters.registries, proposer_id=proposer.id
     )
-    run = await _gated(_candidate(proposal, subject), read, adapters, SqlHeldFacts(session, subject))
+    mode = (await app_settings.support_switch(session)).mode(origin)
+    held = SqlHeldFacts(session, subject)
+    run = await _gated(_candidate(proposal, subject), read, adapters, held, support_mode=mode)
     switch = await app_settings.review_switch(session)
     tiered = _placed(run, switch, origin, role=role, tier=standing.tier, ticket=ticket)
     note = placement_note(origin, tiered, run, role)
@@ -131,11 +136,22 @@ def _candidate(proposal: FactProposal, subject: FactSubject) -> Candidate:
 
 
 async def _gated(
-    candidate: Candidate, read: Sequence[ReadSource], adapters: ProposalAdapters, held: HeldFacts
+    candidate: Candidate,
+    read: Sequence[ReadSource],
+    adapters: ProposalAdapters,
+    held: HeldFacts,
+    *,
+    support_mode: str,
 ) -> GateRun:
     first = first_gates(candidate, [source.cited for source in read])
     if not all(outcome.passed for outcome in first):
         return gate_run(candidate, first, None)
+    supported = await support_check(
+        candidate, read_quotes(read), mode=support_mode, ladder=judge_ladder(adapters)
+    )
+    checked = (*first, *supported)
+    if support_refuses(support_mode, supported):
+        return gate_run(candidate, checked, None)
     later = await later_gates(
         held,
         [candidate],
@@ -144,7 +160,11 @@ async def _gated(
         thrift=adapters.thrift,
         escalate=adapters.escalate,
     )
-    return gate_run(candidate, first, later[candidate.ref])
+    return gate_run(candidate, checked, later[candidate.ref], holding=support_holds(support_mode))
+
+
+def judge_ladder(adapters: ProposalAdapters) -> tuple[StructuredModel, ...]:
+    return (adapters.judge, *adapters.escalate)
 
 
 def _placed(
@@ -152,6 +172,8 @@ def _placed(
 ) -> TierPlacement:
     if not run.passed:
         return TierPlacement(refused_placement(), SWITCH)
+    if run.held_at is not None:
+        return TierPlacement(placement(APPROVAL, proposer_reviews=False), UNSUPPORTED)
     return tier_placement(
         switch.mode(origin),
         proposer_reviews=has_rank(role, PROFESSOR),

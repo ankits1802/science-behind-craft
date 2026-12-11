@@ -8,7 +8,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from app.models.base import Base, created_at, one_of, uuid_pk
 from app.models.knowledge import DIFFERS_ON_CHARS
 
-CANDIDATE_GATES = ("QUOTES", "SOURCE", "DUPLICATE", "NOVELTY")
+CANDIDATE_GATES = ("QUOTES", "SOURCE", "SUPPORT", "DUPLICATE", "NOVELTY")
 GATE_COLUMN_CHARS = 16
 MODEL_COLUMN_CHARS = 120
 

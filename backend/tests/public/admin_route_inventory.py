@@ -8,6 +8,8 @@ ADMIN_ROUTES = {
     ("PUT", "/api/knowledge/translations/languages"),
     ("GET", "/api/knowledge/review-switch"),
     ("PUT", "/api/knowledge/review-switch"),
+    ("GET", "/api/knowledge/support-gate"),
+    ("PUT", "/api/knowledge/support-gate"),
     ("GET", "/api/knowledge/trust-tiers"),
     ("GET", "/api/knowledge/trust-tiers/{user_id}"),
     ("PUT", "/api/knowledge/trust-tiers/{user_id}"),

@@ -23,6 +23,8 @@ Written by `tools/mcp_index_build.py` from the registry; never edit it by hand.
 - `get_facts`: Get a page's facts.
 - `list_components`: Search the component library.
 - `ask`: Ask KalaVigyan.
+- `retrieve_facts`: Retrieve the facts an answer rests on.
+- `check_answer`: Check an answer's sentences.
 - `search_sources`: Search sources and pictures.
 - `read_source`: Read a source and check quotes.
 - `lookup`: Look up a compound, place, plant or craft.

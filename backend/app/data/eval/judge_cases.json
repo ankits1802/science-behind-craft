@@ -1,10 +1,12 @@
 {
-  "version": 1,
+  "version": 2,
   "floors": {
     "duplicateAccuracy": 0.8,
     "distinctKept": 0.85,
     "noveltyAccuracy": 0.8,
-    "faithfulAccuracy": 0.8
+    "faithfulAccuracy": 0.8,
+    "supportAccuracy": 0.8,
+    "supportedKept": 0.85
   },
   "duplicate": [
     {
@@ -273,6 +275,267 @@
       "label": "UNFAITHFUL",
       "why": "Pethapur and its block makers are in no fact.",
       "origin": "constructed for the evaluation of section proposals (decision 0250)"
+    }
+  ],
+  "support": [
+    {
+      "key": "ajrakh-dips-verbatim",
+      "field": "PROCESS",
+      "subject": "Kutch Ajrakh · Process",
+      "statement": "The cloth is dipped in the indigo vat four times.",
+      "quotes": [
+        {
+          "title": "Indigo in Ajrakh",
+          "text": "In Dhamadka the cloth is dipped in the indigo vat four times, and the colour deepens with every dip."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The statement stands word for word in its quote.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "dabu-paraphrased",
+      "field": "MATERIALS",
+      "subject": "Sanganeri Block Printing · Materials",
+      "statement": "Dabu, the mud resist of the printers, is a mixture of black clay, gum and wheat chaff.",
+      "quotes": [
+        {
+          "title": "Resist printing in Rajasthan",
+          "text": "The mud resist, called dabu, is prepared from black clay, gum and wheat chaff."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The quote says the same in other words.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "bidri-two-quotes",
+      "field": "MATERIALS",
+      "subject": "Bidriware · Materials",
+      "statement": "Bidri objects are cast in a zinc and copper alloy, and soil from the Bidar fort blackens the alloy while the silver inlay stays bright.",
+      "quotes": [
+        {
+          "title": "The metalcraft of Bidar",
+          "text": "Bidriware is cast from an alloy of zinc and copper."
+        },
+        {
+          "title": "The metalcraft of Bidar",
+          "text": "The black surface of Bidri comes from a paste of soil from the Bidar fort, which darkens the alloy while the silver inlay stays bright."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "Each claim is stated by one of the two quotes.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "bandhani-knots-figure",
+      "field": "PROCESS",
+      "subject": "Kutch Bandhani · Process",
+      "statement": "An odhni of Kutch Bandhani carries about 6,000 hand-tied knots.",
+      "quotes": [
+        {
+          "title": "Tie and dye of Kutch",
+          "text": "Each Bandhani odhni from Kutch carries about 6,000 knots, every one tied by hand."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The quote gives the same figure for the same thing.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "pattamadai-subject-is-context",
+      "field": "MATERIALS",
+      "subject": "Pattamadai Pai · Materials",
+      "statement": "Pattamadai mats are woven from korai grass grown along the Tamirabarani river.",
+      "quotes": [
+        {
+          "title": "The mats of Pattamadai",
+          "text": "The mats are woven from korai grass that grows on the banks of the Tamirabarani river."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The quote's source is about Pattamadai mats, so the mats it names are the subject's.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "channapatna-lathe-lacquer",
+      "field": "PROCESS",
+      "subject": "Channapatna Toys · Process",
+      "statement": "Channapatna toys are turned from ivory wood on a lathe and lacquered as they spin.",
+      "quotes": [
+        {
+          "title": "Toys of Channapatna",
+          "text": "Channapatna toys are turned on a lathe from ivory wood and coloured with lacquer, applied while the toy spins."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "Every claim is in the quote, reordered.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "kalamkari-myrobalan-soak",
+      "field": "PROCESS",
+      "subject": "Srikalahasti Kalamkari · Process",
+      "statement": "Kalamkari cotton is soaked in myrobalan and buffalo milk before its outlines are drawn.",
+      "quotes": [
+        {
+          "title": "Painted cloth of Srikalahasti",
+          "text": "Before the outlines are drawn, the cotton is soaked in a solution of myrobalan and buffalo milk."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The quote states the soak and when it comes.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "dokra-measuring-cups",
+      "field": "OVERVIEW",
+      "subject": "Dokra · Overview",
+      "statement": "Measuring cups and bowls are a popular set of Dokra objects.",
+      "quotes": [
+        {
+          "title": "Dokra metal casting",
+          "text": "Dokra craftsmen make artefacts for utility, functionality and decoration."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote says only that Dokra craftsmen make artefacts for utility, functionality and decoration; it names no cups, bowls or set.",
+      "origin": "a Dokra fact caught by hand in review in December 2026: its quote supports only that Dokra craftsmen make artefacts for utility, functionality and decoration"
+    },
+    {
+      "key": "indigo-vat-recombined",
+      "field": "CHEMISTRY",
+      "subject": "Kutch Ajrakh · Chemistry",
+      "statement": "Jaggery keeps the indigo vat alkaline.",
+      "quotes": [
+        {
+          "title": "Indigo in Ajrakh",
+          "text": "The indigo vat is kept warm with jaggery, and lime keeps it alkaline."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "Its words are the quote's, joined into a claim the quote does not make: lime, not jaggery, keeps the vat alkaline.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "sanganer-natural-dyes-generalised",
+      "field": "MATERIALS",
+      "subject": "Sanganeri Block Printing · Materials",
+      "statement": "Sanganer printers use natural dyes such as madder and indigo.",
+      "quotes": [
+        {
+          "title": "Resist printing in Rajasthan",
+          "text": "Some Sanganer printers still use natural dyes such as madder and indigo."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote says some printers do; the statement makes it true of all.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "kondapalli-wrong-subject",
+      "field": "MATERIALS",
+      "subject": "Kondapalli Toys · Materials",
+      "statement": "Kondapalli toys are carved from the soft wood of the ankudu tree.",
+      "quotes": [
+        {
+          "title": "Etikoppaka toys of Andhra Pradesh",
+          "text": "Etikoppaka toys are carved from the soft wood of the ankudu tree."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote says it of Etikoppaka toys, another craft.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "ajrakh-dips-number-changed",
+      "field": "PROCESS",
+      "subject": "Kutch Ajrakh · Process",
+      "statement": "The cloth is dipped in the indigo vat three times.",
+      "quotes": [
+        {
+          "title": "Indigo in Ajrakh",
+          "text": "The cloth is dipped in the indigo vat four times."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote says four times, not three.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "ajrakh-origin-hedge-dropped",
+      "field": "HISTORY",
+      "subject": "Kutch Ajrakh · History",
+      "statement": "Ajrakh printing came to Kutch from Sindh four centuries ago.",
+      "quotes": [
+        {
+          "title": "Ajrakh in Kutch",
+          "text": "Ajrakh printing is believed to have come to Kutch from Sindh four centuries ago."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote gives it as a belief; the statement drops the hedge.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "madder-negation-added",
+      "field": "CHEMISTRY",
+      "subject": "Bagh Print · Chemistry",
+      "statement": "The areas of the cloth treated with mordant do not take up the alizarin dye.",
+      "quotes": [
+        {
+          "title": "Printing in Bagh",
+          "text": "The areas of the cloth treated with mordant take up the alizarin dye and turn red."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The statement adds a negation the quote does not hold.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "bagru-another-fact-s-quote",
+      "field": "MATERIALS",
+      "subject": "Bagru Print · Materials",
+      "statement": "Bagru printers fix the black outline with a paste of iron rust and jaggery.",
+      "quotes": [
+        {
+          "title": "Bagru prints",
+          "text": "Bagru printers wash the printed cloth in the river after each stage of printing."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The claim belongs to another fact's quote; this fact's quote is about washing.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "bagh-detail-added",
+      "field": "PROCESS",
+      "subject": "Bagh Print · Process",
+      "statement": "In Bagh, the printed cloth is boiled with dhawai flowers, alizarin and pomegranate rind to bring out the red.",
+      "quotes": [
+        {
+          "title": "Printing in Bagh",
+          "text": "In Bagh, the printed cloth is boiled with dhawai flowers and alizarin to bring out the red."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote names no pomegranate rind.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "pochampally-contradicted",
+      "field": "PROCESS",
+      "subject": "Pochampally Ikat · Process",
+      "statement": "Pochampally weavers dye the fabric after it is woven.",
+      "quotes": [
+        {
+          "title": "Ikat of Pochampally",
+          "text": "The Pochampally weavers tie and dye the warp and weft threads before they are woven."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote says the threads are dyed before weaving, the opposite.",
+      "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
     }
   ]
 }

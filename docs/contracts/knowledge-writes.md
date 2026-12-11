@@ -1,7 +1,7 @@
 # Knowledge writes
 
-Every new fact, whatever its origin, is a candidate. It is published only through four automatic
-gates, run in order, and the review switch then decides whether it goes live at once or waits for
+Every new fact, whatever its origin, is a candidate. It is published only through five automatic
+gates, run in order (the fifth, SUPPORT, only where its mode is on), and the review switch then decides whether it goes live at once or waits for
 a Professor or Admin. The same path serves a person on the site, the Knowledge API, an agent on the
 MCP server and our own research write-back, and carries layouts, structure, sources and supplied texts too.
 
@@ -13,6 +13,7 @@ MCP server and our own research write-back, and carries layouts, structure, sour
 | A page's layout record | [page-layout.md](page-layout.md) |
 | Signing in and the `contribute` scope | [mcp-oauth.md](mcp-oauth.md) |
 | Facts held and healed every night | [nightly-upkeep.md](nightly-upkeep.md) |
+| Why a fact's quotes must state it, and the SUPPORT gate's modes | [decision 0278](../decisions/0278-a-fact-s-quotes-must-state-what-it-says-checked-by-a-support-gate-held-or-refused-by-origin.md) |
 | Where a live-research fact is filed, held for a reviewer and keyed | [decision 0135](../decisions/0135-write-backs-filed-under-the-craft-they-name.md) and [decision 0136](../decisions/0136-write-backs-filed-by-their-source.md) |
 
 ## A fact's path
@@ -23,8 +24,9 @@ flowchart LR
   P["Proposal<br/>site, API, MCP"] --> D{"Door<br/>shape, key, allowance"}
   D -->|malformed| X["Refused<br/>before any gate"]
   D --> Q["Queued<br/>ticket at once"]
-  Q --> G1["QUOTES"] --> G2["SOURCE"] --> G3["DUPLICATE"] --> G4["NOVELTY"]
-  G1 & G2 & G3 & G4 -->|refuses| R["REFUSED<br/>kept for audit"]
+  Q --> G1["QUOTES"] --> G2["SOURCE"] --> G5["SUPPORT<br/>by its mode"] --> G3["DUPLICATE"] --> G4["NOVELTY"]
+  G1 & G2 & G5 & G3 & G4 -->|refuses| R["REFUSED<br/>kept for audit"]
+  G5 -->|holds| W
   G4 --> S{"Review switch<br/>and trust tier"}
   S --> PUB["PUBLISHED"]
   S --> W["WAITING<br/>review queue"]
@@ -45,6 +47,8 @@ route queue the fact first (The contribution queue, below).
 | The proposal and the reply | `research/knowledge_writes.py` |
 | The pure gate decisions | `research/candidate_gates.py` |
 | The judge's prompts, schemas and reply rules | `research/candidate_judge.py` |
+| SUPPORT: the words checks and the verdict from its parts; its judge's prompt and reply; its modes | `research/fact_support.py`, `research/support_judge.py`, `research/support_modes.py` (the setting in `services/app_settings.py`) |
+| SUPPORT run with the ladder and the escalation; the bulk re-check | `services/support_gate.py`; `services/support_recheck.py`, `scripts/recheck_support.py` |
 | The switch and where a fact is placed | `research/review_switch.py`; the switch setting in `services/app_settings.py` |
 | Fetching and grading the sources | `services/candidate_sources.py`; a DOI's registry grade, an archive copy's grade and a paper's record found by its address or exact title and year in `services/work_grades.py` (decisions 0265, 0266, 0267), and a held source graded again in `services/source_grades.py` and `scripts/source_grades.py` |
 | The subject's held facts | `services/candidate_store.py` |
@@ -55,7 +59,7 @@ route queue the fact first (The contribution queue, below).
 | Routes and tools | `api/routes/knowledge_writes.py`, `api/mcp_fact_tools.py`, `api/proposal_deps.py` |
 | The limits | `core/rate_limit.py` and `api/proposal_limits.py` |
 | Layout proposals | `research/layout_proposals.py`, `services/page_layout_proposals.py`, `services/review_queue_layouts.py`, `api/mcp_page_tools.py`, `models/layout_proposals.py` |
-| Structure proposals | `research/structure_proposals.py` (the contract), `research/structure_proposals_values.py` (the STATED check), `services/structure_proposals.py` (the proposal), `services/structure_proposals_dossier.py` (the dossier's own rules), `services/structure_proposals_page.py` (where an item lands on the page index), `services/structure_proposals_write.py`, `services/structure_proposals_claims.py` and `services/structure_proposals_rows.py` (what approval writes), `services/structure_proposals_review.py` (approve, reject), `api/routes/structure_proposals.py`, `api/mcp_structure_tools.py`, `api/structure_proposal_deps.py`, `models/structure_proposals.py` |
+| Structure proposals | `research/structure_proposals.py` (the contract), `research/structure_proposals_values.py` (the STATED check), `services/structure_proposals.py` (the proposal), `services/structure_proposals_dossier.py` (the dossier's own rules), `services/structure_proposals_page.py` (where an item lands on the page index), `services/structure_proposals_write.py`, `services/structure_proposals_claims.py` and `services/structure_proposals_rows.py` (what approval writes), `services/structure_proposals_review.py` (approve, reject), `api/routes/structure_proposals.py`, `api/mcp_structure_tools.py`, `api/structure_proposal_deps.py`, `models/structure_proposals.py`, `services/structure_recheck.py` and `scripts/recheck_structure_facts.py` (the one-off check of the facts written before decision 0268) |
 | Section proposals (decision 0250) | `research/section_proposals.py` (the part, the checks, the outcome), `services/section_gates.py` (the checks and the judge), `services/section_proposals.py` (the proposal, approve, reject), `services/monograph_generated_sections.py` (what approval writes), `services/review_queue_sections.py`, `models/section_proposals.py` |
 | Supplied sources (decision 0110) | `research/supplied_sources.py` (the contract, the cite url, the grade and the identity match), `services/supplied_sources.py` (storing and the upload slot), `services/supplied_sources_identity.py` (the index lookups), `services/supplied_sources_pdf.py` (a file's text), `services/supplied_sources_gate.py` (what the gates read and keep), `services/supplied_sources_review.py` (the review queue's provenance), `services/supplied_sources_views.py`, `api/mcp_studio_sources.py`, `api/routes/supplied_sources.py`, `models/studio.py` |
 
@@ -105,7 +109,7 @@ A malformed proposal is refused before any gate (422 on the site; a tool error o
 
 ## The gates, in order
 
-A refusal stops the run; every gate that ran is stored as one `CandidateCheck` row
+A refusal stops the run (a SUPPORT check that holds does not); every gate that ran is stored as one `CandidateCheck` row
 (`claimId, gate, passed, reasons[], relatedClaimIds[], model, checkedAt`, one per claim and gate).
 
 1. **QUOTES.** Every source is fetched by our fetcher (`research/fetcher.Fetcher`, the same one
@@ -167,7 +171,32 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    only whether its passages are public: a fetched page's full text is stored for researchers
    (`chunk_acl`); its verified short quotes are shown to every reader as attributed quotations and
    stay out of the open data (`retrieval.md`, Who may read a citation; decision 0260).
-3. **DUPLICATE.** The statement is embedded in the stored document form, titled as the stored
+3. **SUPPORT** (decision 0278; it runs only where its origin's mode is not `OFF`, The SUPPORT gate's
+   modes below). It sees only the quotes QUOTES verified, each numbered with its source's title, and
+   asks whether they state each claim the statement makes; a fact with no verified quote passes it
+   as a hypothesis. Words first, with no model (`research/fact_support.quick_support`): the statement
+   passes at once when it stands word for word, case folded (`candidate_gates.statement_key`,
+   `quotes.match_key`), inside a quote whose negations, hedges, units and number words it keeps; it
+   is not stated at once when the answer-time checks (`research/sentence_support.stance_gaps`) find a
+   negation count outside its quotes' range, a hedge every quote carries and it drops, or a changed
+   unit or number word. Otherwise every candidate of the proposal or write-back goes in one request
+   to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
+   default route only on an unusable reply; the site's single form has its one judge). The judge is
+   given the subject (the owner, concept and field the fact is filed under, `Candidate.title`), as
+   context: a quote need not name the craft when its source is about it, then the quotes and the
+   statement, and returns the statement split into claims, each `STATED`, `NOT_STATED` or
+   `CONTRADICTED`, a stated one with each quote's number and the words copied from it, and a reason
+   (`research/support_judge`). Code decides (`fact_support.judged_support`): the fact passes only when
+   every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
+   case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
+   number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
+   whose words are not in its quote counts as not stated, and so does a figure of the statement that
+   no stated claim's words hold. When the cheap judge's verdict would hold or refuse the fact, the
+   next model of the ladder is asked once about it alone and its verdict stands; a pass from the
+   cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not
+   stated and the fix ("add a quote that states it, or narrow the statement to what its quotes
+   say"), then one line per claim, and name the model that decided and that it was asked again.
+4. **DUPLICATE.** The statement is embedded in the stored document form, titled as the stored
    facts are (`Candidate.title`, `candidate_gates.candidate_text`: the owner, the concept and the
    field, `candidate_store.subject_title`; decision 0136), and compared with the
    subject's held facts in the field (primary or secondary): shown or waiting statuses (`DRAFT`,
@@ -187,7 +216,7 @@ A refusal stops the run; every gate that ran is stored as one `CandidateCheck` r
    one names none, since the outcome keeps one subject for all its pairs and each is written onto
    every fact it differs from (decision 0188). Held facts without a vector are found only by the
    identical text.
-4. **NOVELTY.** The judge lists the details the fact states that the subject's 12 nearest held
+5. **NOVELTY.** The judge lists the details the fact states that the subject's 12 nearest held
    facts in the field do not (`newDetails`) and says whether it is specific to the craft; it adds
    exactly when the list is not empty and it is specific (`candidate_verdicts.novelty_adds`), and
    the stored reason names the details. A fact that differs from a held fact passes without the
@@ -199,7 +228,9 @@ The judges are scored every night on labelled cases (`app/data/eval/judge_cases.
 cheapest priced model first, then the default route), and the run fails below the floors in that
 file: duplicate accuracy 0.80, compatible pairs kept DISTINCT 0.85, novelty accuracy 0.80
 (decision 0149), and the novelty question's `newDetails` read for a section's sentence against its
-cited facts, faithful accuracy 0.80 (`faithful`, decision 0250). `app.scripts.rejudge_differing` re-judges every live pair flagged sources differ
+cited facts, faithful accuracy 0.80 (`faithful`, decision 0250), and the whole SUPPORT gate (words,
+judge, checks and the escalation) on 17 labelled statements, accuracy 0.80 and supported facts kept
+0.85 (`support`, decision 0278; the file's version 2). `app.scripts.rejudge_differing` re-judges every live pair flagged sources differ
 and writes nothing.
 
 The subject's facts are the craft's (its own concepts and its sub-category's), or a category's
@@ -225,6 +256,7 @@ One admin setting, `knowledge.review_switch`, per origin:
 | Passed, an `ESTABLISHED` contributor, `AUTO` | `IN_REVIEW` (live, unreviewed) | yes, at its level | yes | `PUBLISHED` |
 | Passed, an `ESTABLISHED` contributor, `APPROVAL` | `DRAFT` (hidden) | no | yes | `WAITING` |
 | Refused at a gate | `REJECTED`, kept only for audit | no | no | `REFUSED` |
+| Its SUPPORT check failed under `HOLD`, whoever proposed it | `DRAFT` (hidden) | no | yes | `WAITING` |
 
 **Trust tiers** (round 7; `research/trust_tiers.py`, `services/trust_tiers.py`). An account's tier is
 read from its record at the moment of the write: its contributed facts (`Claim.origin`
@@ -291,6 +323,49 @@ refused (`REJECTED`, `RETRACTED`) and waiting (`DRAFT`, never counted for the ti
   while it is new (decision 0259).
   A newly stored source is marked `origin CONTRIBUTION` with `addedById`.
 
+## The SUPPORT gate's modes (decision 0278)
+
+One admin setting, `knowledge.support_gate`, per origin, kept and audited as the review switch is
+(`research/support_modes.py`, `services/app_settings.support_switch`; the admin page's card beside
+the review switch):
+
+| Mode | A fact its quotes do not state |
+|---|---|
+| `OFF` (the default for every origin) | the gate does not run and writes no row |
+| `HOLD` | waits for review (`DRAFT`, in the queue) whatever the trust tier, role or review switch, the SUPPORT row's reasons on its review card; the later gates still run, so a held duplicate is refused as one; the proposer's message names the claims |
+| `REFUSE` | refused like any gate, before DUPLICATE and NOVELTY; the message names the claim that lacks a quote and says adding a quote or narrowing the statement fixes it |
+
+- **Paths covered.** Every proposed fact (the contribution queue and the site's single form,
+  `services/fact_proposals`, by the proposal's origin); the research write-back given a judge
+  (`services/write_back_gates`, origin `RESEARCH`: answers, coverage enrichment and glossary terms,
+  which use the reader's thrifty ladder); a structure item that carries a new statement
+  (`services/structure_proposals`, by its origin: SUPPORT between QUOTES and SOURCE and the later
+  checks, `HOLD` keeping the item `PENDING` and never approving it at once). Not covered: a voice
+  turn's or an artisan turn's write-back (no judge), an item resting on a held fact, a group name,
+  curated dossier imports and page sections (they have FAITHFUL).
+- **A judge that cannot be reached.** A queued proposal is retried with the queue's back-off; the
+  site's form answers 503 and stores nothing; a research write-back is written `DRAFT` with a
+  SUPPORT row saying the judge could not be reached, whatever the mode, and is never published
+  unchecked. A write-back held by SUPPORT is never released by a later write-back of the same
+  sentence (`claim_writer`); review releases it.
+- **Rollout.** Every origin is `OFF` in the release that adds the gate, so it writes no SUPPORT row
+  the release before would refuse (decision 0151; `infra.md`, Migrations). Once that release serves
+  and the one before has stopped, the owner sets `HOLD`, runs the bulk re-check without `--write`
+  and then with it, and compares its verdicts with a labelled sample before choosing `REFUSE`.
+
+## The bulk SUPPORT re-check (decision 0278)
+
+`python -m app.scripts.recheck_support --max-usd <n> [--write] [--craft <slug>]`
+(`services/support_recheck.py`) lists every shown fact (`PROPOSED`, `IN_REVIEW`, `APPROVED`) with at
+least one verified quote (`ClaimSource.quoteCheck` `PASS`) and no SUPPORT row checked since its last
+change (`Claim.updatedAt`), runs the same check in batches of eight, four batches at a time, with the
+thrifty ladder under a request budget of the cap less the run's tagged spend, and prints `{write,
+facts, passed, notStated, contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field,
+verdict, unsupported, reasons, model}]}`. A batch the judge cannot answer is skipped with its error;
+once the cap is reached the rest are skipped and `stopped` says why. `--write` records each batch's
+SUPPORT rows as it finishes (checked at the run's start) and changes nothing else: no status, no
+hold; facts not stated go to people through review. A second run skips every fact already recorded.
+
 ## Routes
 
 | Route | Body | Answer |
@@ -299,6 +374,8 @@ refused (`REJECTED`, `RETRACTED`) and waiting (`DRAFT`, never counted for the ti
 | `POST /api/knowledge/layouts` | `LayoutProposalDraft` | 200 `LayoutProposalResult` (origin `CONTRIBUTION`) |
 | `GET /api/knowledge/review-switch` | none | `ReviewSwitchView {current, defaults}`, each `{research, contribution, agent}` of `AUTO` or `APPROVAL` |
 | `PUT /api/knowledge/review-switch` | `ReviewSwitchUpdate`, any of `research`, `contribution`, `agent` | `ReviewSwitchView`; audited as `settings.review_switch_updated` |
+| `GET /api/knowledge/support-gate` | none | `SupportSwitchView {current, defaults}`, each `{research, contribution, agent}` of `OFF`, `HOLD` or `REFUSE` |
+| `PUT /api/knowledge/support-gate` | `SupportSwitchUpdate`, any of `research`, `contribution`, `agent` | `SupportSwitchView`; audited as `settings.support_gate_updated` |
 
 Refusals: 401 or 403 without the capability or the contribution terms; 422 for a malformed proposal
 or an unknown subject; 403 when the proposer's account no longer exists; 409 for a layout built on a
@@ -336,6 +413,11 @@ of one.
 - **Each fact on its own.** In `propose_facts` a malformed fact is refused by its index with the
   problem (`BatchItem {index, accepted false, idempotencyKey, problem}`) and the rest go on; more than
   25 facts refuse the call. The `research_field` prompt tells the agent to pass the task key it claimed.
+- **Testing support first.** `read_source` with `quotes`, `statement` and, optionally, `subject`
+  (`{kind, slug}`) runs the SUPPORT check on the quotes that pass, with the same code and the caller's
+  thrifty ladder, and returns `support {statement, verdict (STATED, NOT_STATED or CONTRADICTED),
+  passed, reasons[], model, quotes[], claims[{claim, status, quotes[], words[], reason}]}`; the
+  judge's cost is the caller's. No quote passing leaves `support` null with a notice.
 
 ## Proposal limits
 
@@ -552,8 +634,11 @@ marker, a status review has not closed).
    fails.
 2. `QUOTES` and 3. `SOURCE`: the fact gates of the same name, on the statement and the sources (a group
    name is gated as its own statement).
-4. `DUPLICATE` and 5. `NOVELTY`: the fact gates of the same name, on the statement against the facts the
-   craft or category holds, with the same embedder, judges and thrift as gates 3 and 4 of a proposed fact
+4. `SUPPORT`, where the item's origin's mode is not `OFF`: the fact gate of the same name on the
+   statement and the quotes that passed; under `HOLD` an item it fails stays `PENDING` for review and
+   is never approved at once, under `REFUSE` it is refused here (decision 0278).
+5. `DUPLICATE` and 6. `NOVELTY`: the fact gates of the same name, on the statement against the facts the
+   craft or category holds, with the same embedder, judges and thrift as gates 4 and 5 of a proposed fact
    (above), except that a word-for-word twin is looked for in every field, not only the statement's
    (decision 0268). When `DUPLICATE` refuses because a held fact of the page's dossier says the same and
    that fact's quotes hold what the item names, the item rests on that fact instead: the check is
@@ -561,7 +646,14 @@ marker, a status review has not closed).
    quotes do not hold the item's names, is refused as a fact would be, the reason naming the fact.
 
 With `claimId`, the checks are `STATED` and `HELD`, nothing is fetched, and no gate runs on a sentence.
-A group name runs no `DUPLICATE` or `NOVELTY`, since it is no fact. A `CONFLICT` has no checks.
+A group name runs no `SUPPORT`, `DUPLICATE` or `NOVELTY`, since it is no fact. A `CONFLICT` has no checks.
+
+The facts approved before decision 0268, which passed only `QUOTES` and `SOURCE`, are checked once by
+`python -m app.scripts.recheck_structure_facts` (`services/structure_recheck`, decision 0275): every fact
+an approved proposal wrote with a `QUOTES` row and no `DUPLICATE` or `NOVELTY` row passes gates 4 and 5
+against the facts its craft or category held before it was written, with the worker's embedder, judges
+and thrift; `--write` records the outcomes and changes nothing else, and a fact it refuses is healed
+through the review path (decision 0268).
 
 **Placement.** Passed: the fetched pages are kept (`keep_document`, a new page marked `CONTRIBUTION`
 with the proposer) and the proposal is stored `PENDING`, or written at once (`APPROVED`) when the
@@ -877,8 +969,14 @@ for gate 2. Its `judge` is the worker's `JudgeLadder`, and its later gates are t
 ones (`write_back_gates.write_back_later_gates`, with `GateThrift()`): an answer's write-back
 (`answer_routes.answer_models`, on the optional principal) and the coverage job's (under its day
 budget) ask the cheapest judge first and the configured `EVAL_JUDGE` route only for a question
-the cheap reply leaves unusable; a voice turn's and a term's write-back have no judge, so their
-duplicate gate refuses identical texts only. A claim already held is re-found as before (new citations, a level raised from
+the cheap reply leaves unusable; a glossary term's write-back is given the reader's embedder and
+`thrifty_judges` (`api/routes/terms.term_lookup`, decision 0275), so it runs SUPPORT, DUPLICATE and
+NOVELTY as an answer's does, and a voice turn's and an artisan turn's write-back have no judge, so they
+run no SUPPORT check and their duplicate gate refuses identical texts only. Where the `RESEARCH` mode of
+SUPPORT is not `OFF` and a judge is given, SUPPORT runs on every claim the first two gates passed, in one
+request (The SUPPORT gate's modes above): a claim it fails under `HOLD`, or that the judge could not
+check under any mode, is written `DRAFT` and held like a held write-back below, never released by a
+later write-back; under `REFUSE` it is refused like any gate. A claim already held is re-found as before (new citations, a level raised from
 hypothesis), with no gates. A refused claim is not written, and its sentence keeps no claim: the
 write-back's `skipped` list carries the gate and its first reason, and an answer never cites a held
 fact under the writer's wording (decision 0124). Only the glossary's term summary, which shows a
@@ -955,8 +1053,7 @@ lists the fact among its claims).
 
 Every write-back goes through `research_write_back.write_through_gates` (round 7): the answer's, the
 voice turn's and the coverage enrichment's (`store_live_research`) and the glossary term's
-(`term_store.SqlTermStore.write_back`, with no embedder, so the duplicate gate refuses identical
-texts only); no path writes a live-research claim without its checks. The write-backs stored before
+(`term_store.SqlTermStore.write_back`, with the reader's embedder and thrifty judges, decision 0275); no path writes a live-research claim without its checks. The write-backs stored before
 the gates (production showed every write-back of the 14 days to 2026-11-20 as `APPROVED` with no
 `CandidateCheck` rows) are re-checked read-only by
 `python -m app.scripts.write_back_report --gate-less` (`services/write_back_audit.py`): for each
@@ -997,6 +1094,7 @@ field, or changes its meaning, is a new schema version.
 |---|---|
 | The gates, their order, reasons and the judge's replies | `backend/tests/knowledge_writes/test_candidate_gates.py`, `test_gate_orchestration.py`, `test_judge_and_contract.py`, `backend/tests/write_back/test_novelty_failure.py` (a failed novelty call), and a PDF described by its first page: `backend/tests/research/test_front_page.py`, `backend/tests/sources/test_pdf_front_page.py` and `backend/tests/db/test_producer_authors_db.py` |
 | The review switch and placement | `backend/tests/knowledge_writes/test_review_switch.py` |
+| The SUPPORT gate: its words checks, the verdict from its parts, the escalation, its modes, `read_source`'s test, the paths it covers and the bulk re-check | `backend/tests/knowledge_writes/test_fact_support.py`, `test_support_gate.py`, `test_support_placement.py`, the support cases in `test_judge_eval.py`, `backend/tests/mcp/test_lookup_support.py` and `backend/tests/db/test_support_gate_db.py` |
 | A proposal's task key | `backend/tests/knowledge_writes/test_fact_task_key.py` |
 | The routes, refusals and the reply | `backend/tests/knowledge_writes/test_knowledge_writes_routes.py` and `backend/tests/db/test_fact_proposals_db.py` |
 | Sources differ, set and settled | `backend/tests/knowledge_writes/test_sources_differ.py`, `backend/tests/db/test_review_queue_decisions_db.py`, `test_sources_differ_db.py` and `test_held_write_backs_db.py` |
@@ -1005,7 +1103,7 @@ field, or changes its meaning, is a new schema version.
 | The thrifty gates and the cost ledger | `backend/tests/contribution_scale/test_gate_thrift.py` and `backend/tests/db/test_cost_ledger_db.py` |
 | The hourly limits | `backend/tests/mcp/test_proposal_limits.py`, `backend/tests/test_allowances.py` and `backend/tests/db/test_shared_allowances_db.py` |
 | Layout proposals | `backend/tests/layouts/test_layout_proposal_rules.py`, `test_layout_proposal_routes.py` and `backend/tests/db/test_layout_proposals_db.py` |
-| Structure proposals and what approval writes | `backend/tests/structure/`, `backend/tests/db/test_structure_proposals_db.py`, `test_structure_writes_db.py` and `test_structure_export_db.py` |
+| Structure proposals and what approval writes | `backend/tests/structure/`, `backend/tests/db/test_structure_proposals_db.py`, `test_structure_writes_db.py` `test_structure_export_db.py` and `test_structure_recheck_db.py` |
 | Section proposals, their checks and what approval writes | `backend/tests/sections/`, `backend/tests/db/test_section_proposals_db.py` and the faithful cases in `backend/tests/knowledge_writes/test_judge_eval.py` |
 | A section followed with `get_proposal` | `backend/tests/db/test_section_tickets_db.py` (waiting, approved with the section it became, rejected with its reason, refused with its check, written at once, another contributor refused and an Admin reading any, an unknown id read as a fact's) and `backend/tests/mcp/test_mcp_fact_tools.py` |
 | Source proposals | `backend/tests/db/test_source_proposals_db.py` and `backend/tests/mcp/test_mcp_source_tools.py` |

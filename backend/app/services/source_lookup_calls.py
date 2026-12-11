@@ -7,12 +7,18 @@ from dataclasses import dataclass
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import sessionmaker
-from app.core.errors import ExternalFailure, InvalidInput, NotConfigured
+from app.core.errors import AppError, ExternalFailure, InvalidInput, NotConfigured
 from app.core.rate_limit import PAID_SEARCHES, SOURCE_ARCHIVES, SOURCE_READS, SOURCE_SEARCHES
 from app.models import User
-from app.research.knowledge_writes import ProposedQuote
+from app.providers.judge_routes import thrifty_judges
+from app.providers.router import Principal
+from app.research.candidate_gates import Candidate
+from app.research.fact_support import SupportAsk, SupportQuote
+from app.research.knowledge_writes import ProposalSubject, ProposedQuote
+from app.research.structured import StructuredModel
 from app.sources.reference.wikidata import WikidataAdapter
 
+from .candidate_store import proposal_subject, subject_title
 from .entity_points import entity_points
 from .source_lookup import SearchAsk, found_sources, query_for
 from .source_lookup_allowance import (
@@ -34,12 +40,14 @@ from .source_lookup_models import (
     FoundSources,
     QuoteCheck,
     SourceText,
+    StatementSupport,
 )
 from .source_lookup_pictures import found_pictures
 from .source_lookup_read import TextView, checked_quote, source_address, source_text
 from .source_lookup_reference import compound_lookup, entity_lookup
 from .source_lookup_sources import LookupSources
 from .source_lookup_store import lookup_sources
+from .support_gate import support_verdicts
 
 __all__ = [
     "LookupAsk",
@@ -51,12 +59,16 @@ __all__ = [
     "pictures_call",
     "read_call",
     "search_call",
+    "support_call",
 ]
 
 UNAVAILABLE = (
     "{service} could not be reached just now and nothing was read; call the tool again in a few minutes."
 )
 NOT_CONFIGURED = "The source tools are not set up on this server yet; nothing was read."
+UNJUDGED = "The support check could not run just now ({error}); call the tool again in a few minutes."
+NO_PASSING_QUOTE = "No quote passed, so the statement was not tested; fix the quotes first."
+STATEMENT_REF = "statement"
 NO_ADAPTER = "{name} is not among this server's sources just now; nothing was read."
 SERVICE_NAMES = {
     "fetcher": "KalaVigyan's page reader",
@@ -67,10 +79,16 @@ SERVICE_NAMES = {
 }
 
 
+def thrifty_ladder(user: User | None) -> tuple[StructuredModel, ...]:
+    principal = None if user is None else Principal(user_id=user.id, role=user.role)
+    return thrifty_judges(principal).models
+
+
 @dataclass(frozen=True)
 class LookupDeps:
     sources: Callable[[], Awaitable[LookupSources]] = lookup_sources
     tier: TierOf = account_tier
+    judges: Callable[[User | None], Sequence[StructuredModel]] = thrifty_ladder
 
 
 @dataclass(frozen=True)
@@ -130,6 +148,35 @@ async def check_call(ask: LookupAsk, url: str | None, doi: str | None, quote: Pr
     sources = await ask.sources()
     address = await source_address(sources.locator, url=url, doi=doi)
     return await external(checked_quote(ask.session, sources, address, quote, reader_id=ask.reader_id()))
+
+
+async def support_call(
+    ask: LookupAsk, statement: str, subject: ProposalSubject | None, checks: Sequence[QuoteCheck]
+) -> StatementSupport:
+    await ask.contributor()
+    passing = [check for check in checks if check.passed]
+    if not passing:
+        raise InvalidInput(NO_PASSING_QUOTE)
+    title = None
+    if subject is not None:
+        found = await proposal_subject(ask.session, subject)
+        title = subject_title(found, found.name, None)
+    candidate = Candidate(ref=STATEMENT_REF, statement=statement, field=None, title=title)
+    quotes = tuple(SupportQuote(check.doi or check.url, check.quote) for check in passing)
+    try:
+        found_verdicts = await support_verdicts([SupportAsk(candidate, quotes)], ask.deps.judges(ask.user))
+    except AppError as error:
+        raise InvalidInput(UNJUDGED.format(error=error)) from None
+    verdict = found_verdicts[STATEMENT_REF]
+    return StatementSupport(
+        statement=statement,
+        verdict=verdict.verdict,
+        passed=verdict.outcome.passed,
+        reasons=list(verdict.outcome.reasons),
+        model=verdict.outcome.model,
+        quotes=[quote.text for quote in quotes],
+        claims=list(verdict.claims),
+    )
 
 
 async def compound_call(ask: LookupAsk, name: str | None, cid: int | None) -> CompoundLookup:

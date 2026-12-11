@@ -898,6 +898,11 @@ evidence[PackedEvidence], documents[SourceDocument], failures[ResearchFailure], 
   The same check refuses a prose block and an expert take (`section_blocks.prose_problems`).
 - `sentence_level(sentence, allowed)` is the weakest level of the cited candidates, computed by
   the server, never by the model. Hypothesis-level sentences go to `openQuestions`.
+- The same post-checks and after-check run, unchanged, on sentences composed outside the site:
+  the MCP tool `check_answer` offers the cited stored facts and the documents read for the answer
+  as the composer offers its candidates, and `retrieve_facts` returns the stored facts
+  `stored_knowledge` ranks for a question (decision 0277; `knowledge-api.md`, Answering outside the
+  site).
 - Reactions are not composer output: they come from stored `Reaction` rows checked by the
   science engine (coefficients never from a model).
 

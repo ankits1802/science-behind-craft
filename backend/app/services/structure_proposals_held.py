@@ -23,6 +23,7 @@ __all__ = [
     "FAILED_QUOTE",
     "RestedChecks",
     "RestingFact",
+    "TwinsInAnyField",
     "dossier_fact",
     "gate_check",
     "later_checks",
@@ -57,7 +58,7 @@ class RestedChecks:
     rests_on: RestingFact | None = None
 
 
-class _TwinsInAnyField:
+class TwinsInAnyField:
     def __init__(self, held: HeldFacts) -> None:
         self._held = held
 
@@ -120,7 +121,7 @@ async def later_checks(
         else await craft_subject(session, owner.slug)
     )
     later = await later_gates(
-        _TwinsInAnyField(SqlHeldFacts(session, subject)),
+        TwinsInAnyField(SqlHeldFacts(session, subject)),
         [candidate],
         embed=adapters.embed,
         judge=adapters.judge,

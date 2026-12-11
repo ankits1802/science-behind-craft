@@ -29,10 +29,12 @@ from app.research.structure_proposals import (
     StructureSubject,
 )
 from app.research.structure_proposals_values import stated_check
+from app.research.support_modes import support_holds, support_refuses
 
+from . import app_settings
 from .candidate_gates import first_gates
 from .candidate_sources import ReadSource, read_source
-from .fact_proposals import ProposalAdapters, role_now
+from .fact_proposals import ProposalAdapters, judge_ladder, role_now
 from .fact_task_checks import check_question_task
 from .live_source_store import keep_document
 from .proposal_writes import mark_contributed
@@ -43,6 +45,7 @@ from .structure_proposals_page import OwnerPage, target_problem
 from .structure_proposals_review import approve_structure
 from .structure_proposals_write import held_claims
 from .supplied_sources_gate import keep_supplied
+from .support_gate import read_quotes, support_check
 from .task_reservations import complete_task, give_back_task
 
 __all__ = ["CANDIDATE_REF", "curated_subject", "fitting_structure", "propose_structure", "stated_refusal"]
@@ -60,6 +63,7 @@ MESSAGES = {
     ),
     REFUSED: "Not added: the {check} check refused it. {reason}",
 }
+HELD_MESSAGE = " It waits for a reviewer whatever the account, because the {check} check found: {reason}"
 NAME_MESSAGES = {
     STORED: (
         "Stored for review: a Professor or Admin approves or rejects it, and approval adds the name to the "
@@ -79,10 +83,19 @@ class _Checked:
     read: tuple[ReadSource, ...]
     proposal: StructureProposal
     rests_on: uuid.UUID | None = None
+    holding: frozenset[str] = frozenset()
+
+    @property
+    def refused(self) -> StructureCheck | None:
+        return next((c for c in self.checks if not c.passed and c.check not in self.holding), None)
+
+    @property
+    def held(self) -> StructureCheck | None:
+        return next((c for c in self.checks if not c.passed and c.check in self.holding), None)
 
     @property
     def passed(self) -> bool:
-        return all(check.passed for check in self.checks)
+        return self.refused is None
 
 
 async def curated_subject(
@@ -104,7 +117,8 @@ async def propose_structure(
     origin, site = context
     role = await role_now(session, user.id)
     owner = await fitting_structure(session, proposal)
-    checked = await _checked(session, owner, proposal, user.id, adapters)
+    mode = (await app_settings.support_switch(session)).mode(origin)
+    checked = await _checked(session, owner, proposal, user.id, adapters, support_mode=mode)
     kept = await _kept(session, checked.read, user.id) if checked.passed else {}
     row = _row((owner, user.id, origin), checked, kept, now)
     session.add(row)
@@ -112,10 +126,10 @@ async def propose_structure(
     if proposal.task_key is not None:
         settle = complete_task if checked.passed else give_back_task
         await settle(session, user.id, proposal.task_key, now=now)
-    if checked.passed and has_rank(role, PROFESSOR):
+    if checked.passed and checked.held is None and has_rank(role, PROFESSOR):
         note = f"approved at once: proposed by a {ROLE_LABELS.get(role, role)} account"
         await approve_structure(session, row, user, note=note, now=now)
-    return _result(row, owner, checked.checks, site)
+    return _result(row, owner, checked, site)
 
 
 async def fitting_structure(session: AsyncSession, proposal: StructureProposal) -> StructureOwner:
@@ -165,6 +179,8 @@ async def _checked(
     proposal: StructureProposal,
     proposer_id: uuid.UUID,
     adapters: ProposalAdapters,
+    *,
+    support_mode: str,
 ) -> _Checked:
     if proposal.item.kind == CONFLICT:
         return _Checked(checks=(), read=(), proposal=proposal)
@@ -177,7 +193,25 @@ async def _checked(
     stated = stated_check(proposal.item, _quotes(proposal))
     if not stated.passed:
         return _Checked(checks=(stated,), read=(), proposal=proposal)
-    read = tuple(
+    read = await _read(session, proposal, proposer_id, adapters)
+    candidate = Candidate(ref=CANDIDATE_REF, statement=_gated_statement(proposal), field=proposal.field)
+    first = tuple(gate_check(outcome) for outcome in first_gates(candidate, [s.cited for s in read]))
+    if not all(check.passed for check in first) or proposal.item.kind == GROUP_NAME:
+        return _Checked(checks=(stated, *first), read=read, proposal=proposal)
+    ladder = judge_ladder(adapters)
+    supported = await support_check(candidate, read_quotes(read), mode=support_mode, ladder=ladder)
+    checks = (stated, *first, *(gate_check(outcome) for outcome in supported))
+    if support_refuses(support_mode, supported):
+        return _Checked(checks=checks, read=read, proposal=proposal)
+    later = await later_checks(session, owner, (candidate, proposal.item), adapters)
+    rests_on = later.rests_on.id if later.rests_on is not None else None
+    return _Checked((*checks, *later.checks), read, proposal, rests_on, support_holds(support_mode))
+
+
+async def _read(
+    session: AsyncSession, proposal: StructureProposal, proposer_id: uuid.UUID, adapters: ProposalAdapters
+) -> tuple[ReadSource, ...]:
+    return tuple(
         [
             await read_source(
                 session, adapters.fetcher, s, registries=adapters.registries, proposer_id=proposer_id
@@ -185,13 +219,6 @@ async def _checked(
             for s in proposal.sources
         ]
     )
-    candidate = Candidate(ref=CANDIDATE_REF, statement=_gated_statement(proposal), field=proposal.field)
-    first = tuple(gate_check(outcome) for outcome in first_gates(candidate, [s.cited for s in read]))
-    if not all(check.passed for check in first) or proposal.item.kind == GROUP_NAME:
-        return _Checked(checks=(stated, *first), read=read, proposal=proposal)
-    later = await later_checks(session, owner, (candidate, proposal.item), adapters)
-    rests_on = later.rests_on.id if later.rests_on is not None else None
-    return _Checked((stated, *first, *later.checks), read, proposal, rests_on)
 
 
 def _quotes(proposal: StructureProposal) -> list[str]:
@@ -261,16 +288,16 @@ def _stored_source(source: Any, kept: Mapping[str, uuid.UUID]) -> dict[str, Any]
     }
 
 
-def _result(
-    row: ProposalRow, owner: StructureOwner, checks: Sequence[StructureCheck], site: str
-) -> StructureProposalResult:
+def _result(row: ProposalRow, owner: StructureOwner, checked: _Checked, site: str) -> StructureProposalResult:
     outcome = (
         REFUSED if row.status == REFUSED_STATUS else WRITTEN if row.status == APPROVED_STATUS else STORED
     )
-    refused = next((check for check in checks if not check.passed), None)
+    refused, held = checked.refused, checked.held
     message = (NAME_MESSAGES if row.kind == GROUP_NAME else MESSAGES).get(outcome, MESSAGES[outcome])
     if refused is not None:
         message = message.format(check=refused.check, reason=refused.reasons[0])
+    elif held is not None:
+        message += HELD_MESSAGE.format(check=held.check, reason=held.reasons[0])
     return StructureProposalResult(
         outcome=outcome,
         proposal_id=row.id,
@@ -278,7 +305,7 @@ def _result(
         kind=row.kind,
         subject=owner.subject,
         claim_id=row.claimId,
-        checks=list(checks),
+        checks=list(checked.checks),
         page_url=owner.page_url(site),
         message=message,
     )

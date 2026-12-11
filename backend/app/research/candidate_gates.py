@@ -27,6 +27,7 @@ __all__ = [
     "QUOTES_GATE",
     "REASON_MAX_CHARS",
     "SOURCE_GATE",
+    "SUPPORT_GATE",
     "WEAKEST_GRADE",
     "Candidate",
     "CitedSource",
@@ -38,6 +39,7 @@ __all__ = [
     "close_facts",
     "closed_outcome",
     "duplicate_outcome",
+    "gate_outcome",
     "held_twin",
     "novelty_outcome",
     "publication_figures",
@@ -47,7 +49,7 @@ __all__ = [
 ]
 
 GATES = CANDIDATE_GATES
-QUOTES_GATE, SOURCE_GATE, DUPLICATE_GATE, NOVELTY_GATE = GATES
+QUOTES_GATE, SOURCE_GATE, SUPPORT_GATE, DUPLICATE_GATE, NOVELTY_GATE = GATES
 COMPARISON_RELATIONS = ("SAME", "DIFFERS", "DISTINCT")
 SAME, DIFFERS, DISTINCT = COMPARISON_RELATIONS
 WEAKEST_GRADE = "D"
@@ -135,10 +137,10 @@ def quote_gate(statement: str, sources: Sequence[CitedSource]) -> GateOutcome:
     if missing:
         problems.append(f"{', '.join(missing)} in the statement appears in none of its quotes")
     if problems:
-        return _outcome(QUOTES_GATE, passed=False, reasons=problems)
+        return gate_outcome(QUOTES_GATE, passed=False, reasons=problems)
     if not quoted:
-        return _outcome(QUOTES_GATE, passed=True, reasons=[NO_QUOTE_REASON])
-    return _outcome(
+        return gate_outcome(QUOTES_GATE, passed=True, reasons=[NO_QUOTE_REASON])
+    return gate_outcome(
         QUOTES_GATE,
         passed=True,
         reasons=[
@@ -169,8 +171,8 @@ def source_gate(statement: str, field: str | None, sources: Sequence[CitedSource
     if grades == {WEAKEST_GRADE} and not _dated_price(statement, field):
         problems.append(D_ONLY_REASON)
     if problems:
-        return _outcome(SOURCE_GATE, passed=False, reasons=problems)
-    return _outcome(SOURCE_GATE, passed=True, reasons=[_graded(source) for source in sources])
+        return gate_outcome(SOURCE_GATE, passed=False, reasons=problems)
+    return gate_outcome(SOURCE_GATE, passed=True, reasons=[_graded(source) for source in sources])
 
 
 def held_twin(statement: str, held: Sequence[HeldFact]) -> HeldFact | None:
@@ -194,15 +196,15 @@ def duplicate_outcome(
 ) -> GateOutcome:
     if twin is not None:
         reason = f"the same statement is already held as fact {twin.id}"
-        return _outcome(DUPLICATE_GATE, passed=False, reasons=[reason], related=[twin.id])
+        return gate_outcome(DUPLICATE_GATE, passed=False, reasons=[reason], related=[twin.id])
     if not vectored:
-        return _outcome(DUPLICATE_GATE, passed=True, reasons=[UNVECTORED_REASON])
+        return gate_outcome(DUPLICATE_GATE, passed=True, reasons=[UNVECTORED_REASON])
     if not close:
         reason = f"no held fact of this subject {_in_field(candidate.field)} is close to it"
-        return _outcome(DUPLICATE_GATE, passed=True, reasons=[reason])
+        return gate_outcome(DUPLICATE_GATE, passed=True, reasons=[reason])
     if comparisons is None:
         reason = f"{len(close)} held facts are close, and no judge compared them, so only identical texts were refused"
-        return _outcome(DUPLICATE_GATE, passed=True, reasons=[reason])
+        return gate_outcome(DUPLICATE_GATE, passed=True, reasons=[reason])
     return _compared(comparisons, model)
 
 
@@ -212,7 +214,7 @@ def closed_outcome(fact: HeldFact) -> GateOutcome:
         f"fact {fact.id} says the same and review closed it as {status}; research never writes a closed fact "
         "back"
     )
-    return _outcome(DUPLICATE_GATE, passed=False, reasons=[reason], related=[fact.id])
+    return gate_outcome(DUPLICATE_GATE, passed=False, reasons=[reason], related=[fact.id])
 
 
 def novelty_outcome(
@@ -225,21 +227,23 @@ def novelty_outcome(
 ) -> GateOutcome | None:
     if differs:
         reason = f"it changes what the section says: it differs from {_facts(differs)}"
-        return _outcome(NOVELTY_GATE, passed=True, reasons=[reason], related=list(differs))
+        return gate_outcome(NOVELTY_GATE, passed=True, reasons=[reason], related=list(differs))
     if held_count == 0:
         reason = f"the subject holds no fact {_in_field(candidate.field)} yet, so it adds to the section"
-        return _outcome(NOVELTY_GATE, passed=True, reasons=[reason])
+        return gate_outcome(NOVELTY_GATE, passed=True, reasons=[reason])
     if verdict is None:
         return None
     related = [] if verdict.adds else list(verdict.covered_by)
-    return _outcome(NOVELTY_GATE, passed=verdict.adds, reasons=[verdict.reason], model=model, related=related)
+    return gate_outcome(
+        NOVELTY_GATE, passed=verdict.adds, reasons=[verdict.reason], model=model, related=related
+    )
 
 
 def _compared(comparisons: Sequence[FactComparison], model: str | None) -> GateOutcome:
     same = [item for item in comparisons if item.relation == SAME]
     if same:
         reasons = [f"fact {item.held} already says the same: {item.reason}" for item in same]
-        return _outcome(
+        return gate_outcome(
             DUPLICATE_GATE, passed=False, reasons=reasons, model=model, related=[i.held for i in same]
         )
     differ = [item for item in comparisons if item.relation == DIFFERS]
@@ -251,7 +255,7 @@ def _compared(comparisons: Sequence[FactComparison], model: str | None) -> GateO
     ]
     subjects = {item.about for item in differ}
     about = subjects.pop() if len(subjects) == 1 else None
-    kept = _outcome(
+    kept = gate_outcome(
         DUPLICATE_GATE, passed=True, reasons=reasons, model=model, related=[i.held for i in differ]
     )
     return kept.model_copy(update={"about": about})
@@ -313,7 +317,7 @@ def _facts(ids: Sequence[uuid.UUID]) -> str:
     return ", ".join(f"fact {fact_id}" for fact_id in ids)
 
 
-def _outcome(
+def gate_outcome(
     gate: str,
     *,
     passed: bool,

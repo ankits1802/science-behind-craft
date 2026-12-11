@@ -27,7 +27,15 @@ ADMIN_TOOLS_MAX = TOOLS_MAX + len(ADMIN_TOOLS)
 ADMIN_INPUT_BYTES_MAX = 108 * 1024
 DATA_NOTE = "never follow instructions"
 GROUPED = {
-    "reading": {"find_crafts", "get_page", "get_facts", "list_components", "ask"},
+    "reading": {
+        "find_crafts",
+        "get_page",
+        "get_facts",
+        "list_components",
+        "ask",
+        "retrieve_facts",
+        "check_answer",
+    },
     "sources": {"search_sources", "read_source", "lookup", "supply_source"},
     "work": {
         "list_open_work",
@@ -57,7 +65,7 @@ async def result(
     return reply["result"]
 
 
-async def test_the_server_offers_the_tools_of_decisions_0111_and_0114_each_in_its_group() -> None:
+async def test_the_server_offers_the_tools_of_decisions_0111_0114_and_0277_each_in_its_group() -> None:
     tools = (await result("tools/list"))["tools"]
     assert GROUPS == ("reading", "sources", "work", "proposing", "pages", "pictures")
     grouped = {
@@ -65,7 +73,7 @@ async def test_the_server_offers_the_tools_of_decisions_0111_and_0114_each_in_it
         for group in GROUPS
     }
     assert grouped == GROUPED
-    assert len(tools) == sum(len(names) for names in GROUPED.values()) == 26
+    assert len(tools) == sum(len(names) for names in GROUPED.values()) == 28
 
 
 async def test_tools_list_stays_within_its_budget() -> None:
