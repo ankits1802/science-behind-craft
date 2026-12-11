@@ -6,6 +6,7 @@ from .review_queue_items import (
     LayerQueueItem,
     LayoutItem,
     PictureCheckItem,
+    PictureItem,
     ReadingQueueItem,
     SectionQueueItem,
     StageQueueItem,
@@ -26,6 +27,7 @@ Labelled = (
     | LayerQueueItem
     | StageQueueItem
     | PictureCheckItem
+    | PictureItem
     | SectionQueueItem
 )
 
@@ -46,6 +48,8 @@ def queue_label(item: Labelled) -> str:
         return cut_label(f"Map layer: {item.layer.dataset.title}")
     if isinstance(item, PictureCheckItem):
         return cut_label(f"Picture: {item.check.media.title}, beside: {item.check.fact}")
+    if isinstance(item, PictureItem):
+        return cut_label(f"Picture for {item.picture.craft_name}: {item.picture.caption}")
     if isinstance(item, SectionQueueItem):
         opening = item.section.proposed[0].text if item.section.proposed else ""
         return cut_label(f"{item.section.subject_name}, {item.section.field.lower()} section: {opening}")

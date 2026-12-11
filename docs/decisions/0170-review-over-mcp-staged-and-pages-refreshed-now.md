@@ -32,6 +32,7 @@ reports).
 | A page proposal's decision, whole, by chapter or by component, staged for a person to confirm | [decision 0236](0236-a-reviewer-sees-a-page-as-it-stood-and-as-it-will-be-and-decides-it-whole-by-chapter-or-by-component.md) |
 | A staged batch confirmed by its person in their own MCP client as well as on the Review page | [decision 0243](0243-a-staged-decision-confirmed-in-the-person-s-own-mcp-client.md) |
 | `review` given and kept without a time limit, its tokens an hour like the others (items 1 and 2) | [decision 0255](0255-a-signed-in-person-stays-signed-in-on-the-site-and-over-mcp.md) |
+| A Master Admin's own waiting picture staged over MCP (item 6) | [decision 0276](0276-a-master-admin-sees-and-decides-their-own-waiting-items-and-stages-their-own-pictures-over-mcp.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

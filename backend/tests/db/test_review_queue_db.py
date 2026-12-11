@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import User
+from app.models import ImageContribution, User
 from app.research.review_queue import FactItem, ReviewFilters, ReviewQueuePage
 from app.services.review_queue import QueueAdapters, list_review_queue
 from app.services.review_queue_errors import UnknownCraft
@@ -119,6 +119,23 @@ async def test_a_professor_reviews_facts_testimony_structure_and_sections_only_a
     assert await listed(session, people.researcher) == ReviewQueuePage(
         kinds=[], counts={}, total=0, items=[], next_cursor=None
     )
+
+
+async def test_a_master_admin_sees_their_own_waiting_fact_and_picture_and_an_admin_never_does(
+    seeded: tuple[AsyncSession, People],
+) -> None:
+    session, people = seeded
+    picture = await session.get(ImageContribution, PICTURE)
+    assert picture is not None
+    picture.contributorId = people.admin.id
+    await session.flush()
+    assert {ADMIN_OWN, PICTURE}.isdisjoint(ids(await listed(session, people.admin)))
+    people.admin.role = "MASTER_ADMIN"
+    await session.flush()
+    page = await listed(session, people.admin)
+    assert ids(page) == [AGENT_WAITING, ADMIN_OWN, PROPOSAL, LIVE, PICTURE, RESEARCHED]
+    assert (page.counts["FACTS"], page.counts["IMAGES"]) == (4, 1)
+    assert ids(await listed(session, people.admin, kind="IMAGES")) == [PICTURE]
 
 
 @pytest.mark.parametrize(

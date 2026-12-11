@@ -9,6 +9,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.models import ArtisanContribution, Craft, ImageContribution, User
 from app.research.crafts import CraftRef
 from app.research.review_queue import (
@@ -79,7 +80,10 @@ async def list_review_queue(
 ) -> ReviewQueuePage:
     kinds = tuple(kind for kind in reviewed_kinds(viewer) if within is None or kind in within)
     scope = QueueScope(
-        viewer_id=viewer.id, craft=await _craft(session, filters.craft_slug), origin=filters.origin
+        viewer_id=viewer.id,
+        craft=await _craft(session, filters.craft_slug),
+        origin=filters.origin,
+        sees_own=decides_own(viewer),
     )
     counted = selected_kinds(kinds, kind=None, origin=filters.origin)
     counts = {kind: await _count(session, kind, scope) if kind in counted else 0 for kind in kinds}
@@ -124,7 +128,8 @@ async def _entries(
 
 def _reading_scope(scope: QueueScope) -> ReadingScope:
     craft_id = scope.craft.id if scope.craft is not None else None
-    return ReadingScope(viewer_id=scope.viewer_id, craft_id=craft_id, origin=scope.origin)
+    viewer_id = None if scope.sees_own else scope.viewer_id
+    return ReadingScope(viewer_id=viewer_id, craft_id=craft_id, origin=scope.origin)
 
 
 async def _craft(session: AsyncSession, slug: str | None) -> Craft | None:

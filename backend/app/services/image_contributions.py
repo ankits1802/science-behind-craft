@@ -7,6 +7,7 @@ from datetime import datetime
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.roles import decides_own
 from app.models import ImageContribution, MediaAsset, PictureDeclaration, User
 from app.research.image_contributions import ImageBatch, ImageDeclaration
 from app.research.image_screens import ScreenTools
@@ -201,7 +202,7 @@ async def _reviewable(
         raise UnknownImage(str(contribution_id))
     if row.status != PENDING:
         raise ContributionRefused("Only a picture waiting for review can be decided")
-    if row.contributorId == reviewer.id:
+    if row.contributorId == reviewer.id and not decides_own(reviewer):
         raise ContributionRefused("A reviewer does not decide their own picture")
     asset = await session.get(MediaAsset, row.assetId) if row.assetId is not None else None
     return row, asset
