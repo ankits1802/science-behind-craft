@@ -35,7 +35,8 @@ stateDiagram-v2
 | Declare, upload, list own, withdraw | `PROPOSE_KNOWLEDGE` | every role |
 | Review the queue, approve, reject | `REVIEW_CONTRIBUTIONS` | Admin, Master Admin |
 
-A reviewer never decides their own picture, but a Master Admin may decide their own (decision 0259).
+A reviewer never decides their own picture, but a Master Admin may decide their own (decision 0259),
+and the Review page lists a Master Admin's own waiting pictures for that.
 
 ## Routes (`/api/contributions/images`)
 

@@ -21,8 +21,11 @@ route per action. Reviewers and the engineers who add a kind or a decision read 
 | A staged batch confirmed by its person in their own MCP client | [decision 0243](../decisions/0243-a-staged-decision-confirmed-in-the-person-s-own-mcp-client.md) and Staged over MCP below |
 
 A reviewer's own contribution is approved at once by its own write path (`knowledge-writes.md`,
-`image-contributions.md`, `open-work.md`) and never enters the queue; the queue also leaves out
-anything the viewer proposed.
+`image-contributions.md`, `open-work.md`) when its checks clear; the queue leaves out anything the
+viewer proposed. A Master Admin decides their own (decision 0259), so their queue also lists their
+own waiting facts, pictures, components, layouts, structure, readings, layers and sections, such as
+a picture the screen could not check (`QueueScope.sees_own`); their own testimony still waits for
+another reviewer. "Not the viewer's" in the table below carries this exception.
 
 ```mermaid
 %%{init: {"theme":"base","fontFamily":"Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif","themeVariables":{"fontSize":"15px","primaryColor":"#F2E9FE","primaryTextColor":"#1E1B2E","primaryBorderColor":"#9148D2","secondaryColor":"#FAEECD","secondaryTextColor":"#1E1B2E","secondaryBorderColor":"#CD9200","tertiaryColor":"#F3F1FA","tertiaryTextColor":"#1E1B2E","tertiaryBorderColor":"#A7A3BC","mainBkg":"#F2E9FE","nodeBorder":"#9148D2","nodeTextColor":"#1E1B2E","lineColor":"#AA69E9","textColor":"#857F9E","edgeLabelBackground":"#F9F5FF","clusterBkg":"#F9F5FF","clusterBorder":"#D6B6FB","titleColor":"#762CB1"}}}%%
