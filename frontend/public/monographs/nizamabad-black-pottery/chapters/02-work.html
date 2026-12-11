@@ -103,7 +103,7 @@
 #fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
 #fig-scans .scan-stage[data-live] > img { visibility: hidden; }
 #fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden] { display: none; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden], #fig-scans .scan-ctl button[hidden], #fig-scans .scan-stage > img[hidden], #fig-scans .credit[hidden] { display: none; }
 #fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
 #fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
 #fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
@@ -318,11 +318,13 @@
 <p class="chart-dek">An elephant, a Ganesh and a frame of twenty-five miniature pots, each scanned all round by the Centre’s workshop team. Where a photograph shows one side, the scan shows every side.</p>
 </figcaption>
 <div class="fig-body">
-<div class="scan-stage" data-stage role="img" aria-label="A small black elephant figure with its trunk curled and a patterned cloth on its back." aria-describedby="fig-scans-status">
-<img src="/monographs/nizamabad-black-pottery/img/scan-black-elephant.webp" alt="A small black elephant figure with its trunk curled and a patterned cloth on its back." width="1200" height="900" loading="lazy" decoding="async">
+<div class="scan-stage" data-stage role="img" aria-label="A black elephant figure seen head-on: its ridged trunk, a braided band across its brow and small rosettes on its head." aria-describedby="fig-scans-status">
+<img src="/monographs/nizamabad-black-pottery/img/scan-black-elephant.webp" alt="A black elephant figure seen head-on: its ridged trunk, a braided band across its brow and small rosettes on its head." width="1200" height="900" loading="lazy" decoding="async">
+<img src="/monographs/nizamabad-black-pottery/img/scan-black-ganesha-statue.webp" alt="A smooth, rounded black Ganesh with broad ears and a curving trunk." width="1200" height="900" loading="lazy" decoding="async" hidden>
+<img src="/monographs/nizamabad-black-pottery/img/scan-miniature-pottery.webp" alt="A square frame of twenty-five cubbies, each with a tiny pot, most of them black." width="1200" height="900" loading="lazy" decoding="async" hidden>
 </div>
 <div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece">
-<button type="button" aria-pressed="true" data-scan="/scans/Nizamabad-Black-Pottery/black-elephant.glb" data-poster="/monographs/nizamabad-black-pottery/img/scan-black-elephant.webp" data-alt="A small black elephant figure with its trunk curled and a patterned cloth on its back.">The elephant</button>
+<button type="button" aria-pressed="true" data-scan="/scans/Nizamabad-Black-Pottery/black-elephant.glb" data-poster="/monographs/nizamabad-black-pottery/img/scan-black-elephant.webp" data-alt="A black elephant figure seen head-on: its ridged trunk, a braided band across its brow and small rosettes on its head.">The elephant</button>
 <button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Nizamabad-Black-Pottery/black-ganesha-statue.glb" data-poster="/monographs/nizamabad-black-pottery/img/scan-black-ganesha-statue.webp" data-alt="A smooth, rounded black Ganesh with broad ears and a curving trunk.">The Ganesh</button>
 <button type="button" aria-pressed="false" tabindex="-1" data-scan="/scans/Nizamabad-Black-Pottery/miniature-pottery.glb" data-poster="/monographs/nizamabad-black-pottery/img/scan-miniature-pottery.webp" data-alt="A square frame of twenty-five cubbies, each with a tiny pot, most of them black.">Twenty-five miniatures</button>
 </div>
@@ -331,6 +333,8 @@
 <div class="fig-foot">
 <p class="fig-status" id="fig-scans-status" data-fig-status role="status"></p>
 <p class="credit" data-credit="scan-black-elephant"></p>
+<p class="credit" data-credit="scan-black-ganesha-statue" hidden></p>
+<p class="credit" data-credit="scan-miniature-pottery" hidden></p>
 </div>
 </figure>
 </div>
