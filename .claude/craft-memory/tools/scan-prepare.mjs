@@ -2,15 +2,6 @@ import { mkdirSync, statSync } from "node:fs";
 import { createRequire } from "node:module";
 import { basename, join, resolve } from "node:path";
 
-/*
- * Makes a page's web copy of a workshop scan (.glb): every triangle kept, the geometry left meshopt-compressed as
- * the walkthrough wrote it, and any texture larger than --max pixels a side resized to --max and saved as JPEG
- * at --quality. The copy keeps its textures inside the .glb; the kit's scan shelf decodes them without blob URLs.
- *
- * The libraries (@gltf-transform/core, @gltf-transform/extensions, meshoptimizer and sharp) are the virtual
- * walkthrough's own: pass its node_modules with --modules. Prints each copy's triangles, textures and bytes.
- */
-
 const USAGE = "usage: node .claude/craft-memory/tools/scan-prepare.mjs --modules <walkthrough node_modules> --out <dir> [--max 2048] [--quality 85] <scan.glb>...";
 
 function options(argv) {

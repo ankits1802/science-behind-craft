@@ -4,15 +4,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { serveStatic } from "../runner/review-serve.mjs";
 
-/*
- * Renders each scan's poster: the scan shelf's own front view of it (kit/scan.js KVScan.still), 1200 by 900, on a
- * transparent ground, as WebP. The poster is what a reader sees before the scan loads, without WebGL, and on paper,
- * so it is drawn by the same code and camera as the live view. Needs a browser, so it runs in the Scan posters
- * workflow (tests and browsers run on GitHub only); unzip its artifact at the repository's root.
- *
- * Reads .claude/craft-memory/scans.json and renders every scan whose poster is missing, or all with --all.
- */
-
 const REPO = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
 const MANIFEST = join(REPO, ".claude", "craft-memory", "scans.json");
 const HARNESS = "/.claude/craft-memory/tools/scan-poster.html";

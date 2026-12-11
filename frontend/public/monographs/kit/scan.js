@@ -1,27 +1,12 @@
-/*
- * KalaVigyan scan shelf: the workshop team's 3D scans of real pieces, turned in the reader's hand.
- *
- * A page lists its pieces in a figure as buttons carrying data-scan (the .glb), data-poster (a still of the
- * same view, rendered by .claude/craft-memory/tools/scan-posters.mjs), data-alt and, for a scan that kept the
- * shape but not the colour, data-finish="plain". Without script, or without WebGL, the reader sees the posters
- * and the buttons switch them. With both, the chosen piece loads once the figure is near (the page's figure
- * loader fetches this file), the shelf's other pieces load one at a time in the background after it (not when
- * the reader has asked to save data), and the poster gives way to the scan. Drag or swipe sideways to turn it,
- * pinch or Ctrl+scroll to come closer, arrow keys and + and - on the focused stage; a plain scroll and a vertical
- * swipe still move the page. It turns by itself only when motion is allowed and the reader has not touched it.
- *
- * Needs the kit's three (window.THREE) and three-addons (window.THREE_ADDONS) loaded first.
- * KVScan.shelf(fig, kit) wires a figure; KVScan.still(url, options) renders a poster as a data URL.
- */
 (function () {
   'use strict';
 
   var FOV = 26;
   var LIFT = 0.2;
-  var MARGIN = 1.12;
+  var MARGIN = 1.08;
   var TURN_SPEED = 1.1;
   var KEY_TURN = Math.PI / 24;
-  var PLAIN = 0xc9c1b5;
+  var PLAIN = 0x8f867b;
 
   var WEBGL_FILTERS = { 9728: 'NearestFilter', 9729: 'LinearFilter', 9984: 'NearestMipmapNearestFilter', 9985: 'LinearMipmapNearestFilter', 9986: 'NearestMipmapLinearFilter', 9987: 'LinearMipmapLinearFilter' };
   var WEBGL_WRAPPINGS = { 33071: 'ClampToEdgeWrapping', 33648: 'MirroredRepeatWrapping', 10497: 'RepeatWrapping' };
@@ -40,13 +25,6 @@
     }
   }
 
-  function decodeImage(blob) {
-    if (typeof createImageBitmap === 'function') {
-      return createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(function () { return viaDataUrl(blob); });
-    }
-    return viaDataUrl(blob);
-  }
-
   function viaDataUrl(blob) {
     return new Promise(function (done, failed) {
       var reader = new FileReader();
@@ -61,12 +39,17 @@
     });
   }
 
-  /* The site's content policy allows no blob: URLs, and GLTFLoader decodes a .glb's own images through one.
-     This plugin decodes them from their bytes instead, and sets each texture as GLTFLoader's loadTextureImage does. */
-  function bloblessTextures(T) {
+  function decodeImage(blob) {
+    if (typeof createImageBitmap === 'function') {
+      return createImageBitmap(blob, { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }).catch(function () { return viaDataUrl(blob); });
+    }
+    return viaDataUrl(blob);
+  }
+
+  function texturesWithoutBlobUrls(T) {
     return function (parser) {
       return {
-        name: 'KV_blobless_textures',
+        name: 'KV_textures_without_blob_urls',
         loadTexture: function (index) {
           var json = parser.json;
           var def = json.textures[index];
@@ -101,14 +84,13 @@
   function loaderFor(T, A) {
     var loader = new A.GLTFLoader();
     loader.setMeshoptDecoder(A.MeshoptDecoder);
-    loader.register(bloblessTextures(T));
+    loader.register(texturesWithoutBlobUrls(T));
     return loader;
   }
 
-  /* Stands the piece on the ground at the origin and returns its size; a plain scan gets one neutral finish. */
   function settle(T, root, finish) {
     if (finish === 'plain') {
-      var plain = new T.MeshStandardMaterial({ color: PLAIN, roughness: 0.72, metalness: 0 });
+      var plain = new T.MeshStandardMaterial({ color: PLAIN, roughness: 0.62, metalness: 0 });
       root.traverse(function (node) { if (node.isMesh) node.material = plain; });
     }
     root.updateMatrixWorld(true);
@@ -119,8 +101,7 @@
     root.position.y -= box.min.y;
     root.updateMatrixWorld(true);
     box.setFromObject(root);
-    var sphere = box.getBoundingSphere(new T.Sphere());
-    return { box: box, sphere: sphere };
+    return { box: box, extent: box.getSize(new T.Vector3()), centre: box.getCenter(new T.Vector3()) };
   }
 
   function stage(T, A, renderer) {
@@ -132,16 +113,16 @@
     key.position.set(-2, 3, 2.5);
     scene.add(key);
     scene.add(new T.HemisphereLight(0xffffff, 0x6b625a, 0.35));
-    var camera = new T.PerspectiveCamera(FOV, 4 / 3, 0.005, 100);
-    return { scene: scene, camera: camera };
+    return { scene: scene, camera: new T.PerspectiveCamera(FOV, 4 / 3, 0.005, 100) };
   }
 
   function frontView(T, camera, size, aspect) {
-    var radius = size.sphere.radius;
     var vertical = FOV * Math.PI / 360;
     var horizontal = Math.atan(Math.tan(vertical) * aspect);
-    var distance = MARGIN * radius / Math.sin(Math.min(vertical, horizontal));
-    var target = size.sphere.center.clone();
+    var across = Math.hypot(size.extent.x, size.extent.z) / 2;
+    var tall = size.extent.y / 2 + across * Math.sin(LIFT);
+    var distance = MARGIN * Math.max(tall / Math.tan(vertical), across / Math.tan(horizontal)) + across;
+    var target = size.centre.clone();
     camera.aspect = aspect;
     camera.near = Math.max(distance / 200, 0.001);
     camera.far = distance * 20;
@@ -160,7 +141,6 @@
     return renderer;
   }
 
-  /* One still of a scan from the shelf's front view, for its poster. */
   function still(url, options) {
     var o = options || {};
     var L = libs();
@@ -239,9 +219,7 @@
       var url = buttons[at].getAttribute('data-scan');
       if (!cache[url]) {
         cache[url] = loaderFor(T, A).loadAsync(url, progress).then(function (gltf) {
-          var root = gltf.scene;
-          var size = settle(T, root, buttons[at].getAttribute('data-finish'));
-          return { root: root, size: size };
+          return { root: gltf.scene, size: settle(T, gltf.scene, buttons[at].getAttribute('data-finish')) };
         });
         cache[url].catch(function () { delete cache[url]; });
       }
@@ -259,23 +237,8 @@
       })();
     }
 
-    function fallBack() {
-      view.live = false;
-      setPlaying(false);
-      stageEl.setAttribute('data-gl', 'still');
-      stageEl.removeAttribute('data-live');
-      stageEl.removeAttribute('tabindex');
-      if (controlsRow) controlsRow.hidden = true;
-      if (three) {
-        try { three.controls.dispose(); three.renderer.dispose(); } catch (error) { /* already gone */ }
-        if (three.canvas.parentNode) three.canvas.parentNode.removeChild(three.canvas);
-      }
-      three = null;
-    }
-
     function render() {
-      if (!three) return;
-      three.renderer.render(three.scene, three.camera);
+      if (three) three.renderer.render(three.scene, three.camera);
     }
 
     function wake() {
@@ -283,8 +246,6 @@
       frame = requestAnimationFrame(tick);
     }
 
-    /* Draws only while something moves: the reader's drag settling, or the turn. The frame id stays set while the
-       controls update, so their change event cannot start a second loop. */
     function tick() {
       if (!three) { frame = 0; return; }
       var moving = three.controls.update();
@@ -302,6 +263,39 @@
         play.hidden = !view.live || kit.reduced();
       }
       wake();
+    }
+
+    function fallBack() {
+      view.live = false;
+      setPlaying(false);
+      stageEl.setAttribute('data-gl', 'still');
+      stageEl.removeAttribute('data-live');
+      stageEl.removeAttribute('tabindex');
+      if (controlsRow) controlsRow.hidden = true;
+      if (three) {
+        try { three.controls.dispose(); three.renderer.dispose(); } catch (error) { three = null; }
+        if (three && three.canvas.parentNode) three.canvas.parentNode.removeChild(three.canvas);
+      }
+      three = null;
+    }
+
+    function fit(front) {
+      if (!three || !three.size) return;
+      var w = stageEl.clientWidth;
+      var h = stageEl.clientHeight;
+      if (!w || !h) return;
+      three.renderer.setSize(w, h, false);
+      if (front) {
+        var fitted = frontView(T, three.camera, three.size, w / h);
+        three.controls.target.copy(fitted.target);
+        three.controls.minDistance = fitted.distance * 0.35;
+        three.controls.maxDistance = fitted.distance * 1.8;
+        three.controls.update();
+      } else {
+        three.camera.aspect = w / h;
+        three.camera.updateProjectionMatrix();
+      }
+      render();
     }
 
     function show(at) {
@@ -338,26 +332,6 @@
       });
     }
 
-    function fit(front) {
-      if (!three || !three.size) return;
-      var w = stageEl.clientWidth;
-      var h = stageEl.clientHeight;
-      if (!w || !h) return;
-      three.renderer.setSize(w, h, false);
-      if (front) {
-        var fitted = frontView(T, three.camera, three.size, w / h);
-        three.controls.target.copy(fitted.target);
-        three.controls.minDistance = fitted.distance * 0.35;
-        three.controls.maxDistance = fitted.distance * 1.8;
-        three.home = fitted;
-        three.controls.update();
-      } else {
-        three.camera.aspect = w / h;
-        three.camera.updateProjectionMatrix();
-      }
-      render();
-    }
-
     function turnBy(theta, phi) {
       if (!three) return;
       var offset = three.camera.position.clone().sub(three.controls.target);
@@ -385,6 +359,20 @@
       setPlaying(false);
     }
 
+    function onKey(event) {
+      if (!three || !view.live) return;
+      var acted = true;
+      if (event.key === 'ArrowLeft') turnBy(KEY_TURN, 0);
+      else if (event.key === 'ArrowRight') turnBy(-KEY_TURN, 0);
+      else if (event.key === 'ArrowUp') turnBy(0, -KEY_TURN);
+      else if (event.key === 'ArrowDown') turnBy(0, KEY_TURN);
+      else if (event.key === '+' || event.key === '=') closer(0.85);
+      else if (event.key === '-' || event.key === '_') closer(1 / 0.85);
+      else if (event.key === 'Home') fit(true);
+      else acted = false;
+      if (acted) { event.preventDefault(); touched(); }
+    }
+
     function build() {
       if (!webgl()) { stageEl.setAttribute('data-gl', 'still'); return; }
       var canvas = document.createElement('canvas');
@@ -393,7 +381,6 @@
       var renderer = makeRenderer(T, canvas, false);
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
       canvas.addEventListener('webglcontextlost', function (event) { event.preventDefault(); fallBack(); });
-      /* A plain wheel scrolls the page; only Ctrl+wheel (a trackpad pinch) reaches the controls' zoom. */
       canvas.addEventListener('wheel', function (event) {
         if (!event.ctrlKey && !event.metaKey) event.stopImmediatePropagation();
         else touched();
@@ -413,21 +400,8 @@
       controls.addEventListener('start', touched);
       controls.addEventListener('change', wake);
       three = { renderer: renderer, canvas: canvas, scene: set.scene, camera: set.camera, controls: controls, piece: null, size: null };
-
       stageEl.tabIndex = 0;
-      stageEl.addEventListener('keydown', function (event) {
-        if (!three || !view.live) return;
-        var acted = true;
-        if (event.key === 'ArrowLeft') turnBy(KEY_TURN, 0);
-        else if (event.key === 'ArrowRight') turnBy(-KEY_TURN, 0);
-        else if (event.key === 'ArrowUp') turnBy(0, -KEY_TURN);
-        else if (event.key === 'ArrowDown') turnBy(0, KEY_TURN);
-        else if (event.key === '+' || event.key === '=') closer(0.85);
-        else if (event.key === '-' || event.key === '_') closer(1 / 0.85);
-        else if (event.key === 'Home') fit(true);
-        else acted = false;
-        if (acted) { event.preventDefault(); touched(); }
-      });
+      stageEl.addEventListener('keydown', onKey);
       if (reset) reset.addEventListener('click', function () { touched(); fit(true); });
       if (play) play.addEventListener('click', function () { view.touched = true; setPlaying(!view.playing); });
       if ('ResizeObserver' in window) new ResizeObserver(function () { fit(false); }).observe(stageEl);
