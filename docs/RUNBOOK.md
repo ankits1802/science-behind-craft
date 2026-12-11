@@ -1017,7 +1017,8 @@ fixture or the category page (`docs/contracts/category-page.md`).
   change, with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
   contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field, verdict, unsupported,
   reasons, model}]}`; `--write` records the SUPPORT rows and changes nothing else, and a second run
-  skips what the first recorded. Run it, after the release before the gate's has stopped and the mode
+  skips what the first recorded; its judges ask for at most 16,000 output tokens (decision 0279), so a
+  cap of a few dollars is not spent on an estimate. Run it, after the release before the gate's has stopped and the mode
   is `HOLD`, once dry:
   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_support --max-usd 5"`,
   then with `--write` once its `byFact` list is read; facts not stated wait for people in review.

@@ -10,20 +10,32 @@ from .catalogue import PROVIDERS, AiModel, AiTask, ProviderSpec, supports
 from .router import Principal, RouteTuning
 from .structured import router_structured_model
 
-__all__ = ["JUDGE_TASK", "cheapest_judge_models", "cheapest_model", "thrifty_judges"]
+__all__ = ["JUDGE_OUTPUT_TOKENS", "JUDGE_TASK", "cheapest_judge_models", "cheapest_model", "thrifty_judges"]
 
 JUDGE_TASK = AiTask.EVAL_JUDGE
+JUDGE_OUTPUT_TOKENS = 16_000
 
 
 def thrifty_judges(
-    principal: Principal | None = None, *, request_budget_usd: RequestBudget | None = None
+    principal: Principal | None = None,
+    *,
+    request_budget_usd: RequestBudget | None = None,
+    max_tokens: int = JUDGE_OUTPUT_TOKENS,
 ) -> JudgeLadder:
     cheapest = RouteTuning(models=dict(cheapest_judge_models()))
     return JudgeLadder(
         first=router_structured_model(
-            JUDGE_TASK, principal, tuning=cheapest, request_budget_usd=request_budget_usd
+            JUDGE_TASK,
+            principal,
+            tuning=cheapest,
+            request_budget_usd=request_budget_usd,
+            max_tokens=max_tokens,
         ),
-        escalate=(router_structured_model(JUDGE_TASK, principal, request_budget_usd=request_budget_usd),),
+        escalate=(
+            router_structured_model(
+                JUDGE_TASK, principal, request_budget_usd=request_budget_usd, max_tokens=max_tokens
+            ),
+        ),
     )
 
 

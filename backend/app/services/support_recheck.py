@@ -23,6 +23,7 @@ from app.research.fact_support import (
     SupportAsk,
     SupportQuote,
     SupportVerdict,
+    quote_by,
 )
 from app.research.knowledge_writes import STATEMENT_MAX_CHARS
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
@@ -230,7 +231,7 @@ async def _verified_quotes(
     found: dict[uuid.UUID, list[SupportQuote]] = {}
     for at in range(0, len(claim_ids), IDS_PER_QUERY):
         rows = await session.execute(
-            select(ClaimSource.claimId, Source.title, ClaimSource.quote)
+            select(ClaimSource.claimId, Source.title, Source.authors, Source.publisher, ClaimSource.quote)
             .join(Source, Source.id == ClaimSource.sourceId)
             .where(
                 ClaimSource.claimId.in_(claim_ids[at : at + IDS_PER_QUERY]),
@@ -240,7 +241,8 @@ async def _verified_quotes(
             .order_by(ClaimSource.claimId, ClaimSource.id)
         )
         for row in rows:
-            found.setdefault(row.claimId, []).append(SupportQuote(row.title or UNTITLED, row.quote))
+            by = quote_by(row.authors or [], row.publisher)
+            found.setdefault(row.claimId, []).append(SupportQuote(row.title or UNTITLED, row.quote, by))
     return {claim_id: tuple(quotes) for claim_id, quotes in found.items()}
 
 

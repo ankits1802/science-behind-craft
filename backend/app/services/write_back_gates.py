@@ -13,7 +13,7 @@ from app.models import Claim
 from app.research.candidate_gates import SUPPORT_GATE, Candidate, CitedSource, GateOutcome
 from app.research.embedding import TextEmbedder
 from app.research.evidence import SourceDocument
-from app.research.fact_support import SupportAsk, SupportQuote
+from app.research.fact_support import SupportAsk, SupportQuote, quote_by
 from app.research.gate_thrift import GateThrift
 from app.research.judge_ladder import JudgeLadder
 from app.research.review_switch import RESEARCH, Placement, placement
@@ -193,7 +193,11 @@ async def _supported(
 
 def _support_quotes(claim: ClaimWriteBack) -> tuple[SupportQuote, ...]:
     return tuple(
-        SupportQuote(citation.evidence.title, citation.quote.text)
+        SupportQuote(
+            citation.evidence.title,
+            citation.quote.text,
+            quote_by(citation.evidence.authors, citation.evidence.publisher),
+        )
         for citation in claim.citations
         if citation.quote is not None and citation.quote_check == PASSED_QUOTE
     )

@@ -321,6 +321,7 @@ flowchart LR
 | [0276](0276-a-master-admin-sees-and-decides-their-own-waiting-items-and-stages-their-own-pictures-over-mcp.md) | A Master Admin sees and decides their own waiting items, and stages the decision on their own pictures over MCP | · |
 | [0277](0277-the-pipeline-s-retrieval-and-the-composer-s-checks-as-two-reading-tools-for-answers-composed-outside.md) | The answer pipeline's retrieval and the composer's checks as two reading tools, `retrieve_facts` and `check_answer`, for answers composed outside the site from stored facts and documents read | · |
 | [0278](0278-a-fact-s-quotes-must-state-what-it-says-checked-by-a-support-gate-held-or-refused-by-origin.md) | A fact's quotes must state what it says, checked by a SUPPORT gate that holds or refuses by origin | · |
+| [0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md) | The SUPPORT gate refuses without a judge only what holds whatever a long quote says, labels each quote with its authors and publisher, and its judges ask for a bounded reply | · |
 
 ## How this document is kept true
 

@@ -4,7 +4,7 @@ import pytest
 
 from app.core.errors import ExternalFailure
 from app.research.candidate_gates import Candidate
-from app.research.fact_support import SupportAsk, SupportQuote
+from app.research.fact_support import SupportAsk, SupportQuote, quote_by
 from app.research.structured import schema_problems
 from app.research.support_judge import parsed_support, support_request
 from app.services.support_gate import support_verdicts, write_back_support
@@ -104,6 +104,22 @@ def test_the_judge_sees_the_subject_each_numbered_quote_with_its_title_and_the_s
     assert f'label="quote 2 of fact, from Indigo in Ajrakh">\n{SECOND_QUOTE}\n' in request.user
     assert f'label="statement of fact">\n{STATEMENT}\n' in request.user
     assert "a quote need not name the craft when its source is about it" in request.system
+
+
+def test_each_quote_s_label_names_its_authors_and_publisher_so_attribution_to_them_is_no_claim() -> None:
+    by = quote_by(["Anjali Karolia", "Heli Buch"], "Indian Journal of Traditional Knowledge, CSIR")
+    statement = "Karolia and Buch found that " + QUOTE.lower() + "."
+    candidate = Candidate(ref="fact", statement=statement, field="PROCESS")
+    quote = SupportQuote("Ajarkh, the resist printed fabric", QUOTE, by)
+    request = support_request([SupportAsk(candidate, (quote,))])
+    assert (
+        'label="quote 1 of fact, from Ajarkh, the resist printed fabric, by Anjali Karolia; Heli Buch, '
+        'Indian Journal of Traditional Knowledge, CSIR">' in request.user
+    )
+    assert "Who says it is no claim when the statement names a quote's own source" in request.system
+    assert "A person or body no label names, said to say or do something, is a claim like any other" in (
+        request.system
+    )
 
 
 def test_a_reply_that_leaves_a_candidate_without_claims_is_unusable() -> None:

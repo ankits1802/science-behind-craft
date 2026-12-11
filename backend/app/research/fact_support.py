@@ -10,9 +10,10 @@ from pydantic import Field
 from .base import ContractModel
 from .candidate_gates import REASONS_MAX, SUPPORT_GATE, Candidate, GateOutcome, gate_outcome, statement_key
 from .quotes import match_key, occurs_in_key, unsupported_figures
-from .sentence_support import NEGATION_CHANGED, stance_gaps
+from .sentence_support import NEGATION_CHANGED, SupportGap, negation_count, stance_gaps
 
 __all__ = [
+    "AUTHORS_NAMED",
     "CLAIM_STATUSES",
     "CONTRADICTED",
     "NOT_STATED",
@@ -23,9 +24,11 @@ __all__ = [
     "SupportAsk",
     "SupportQuote",
     "SupportVerdict",
+    "certain_gaps",
     "claim_finding",
     "judged_support",
     "quick_support",
+    "quote_by",
     "rejudged",
     "unjudged_support",
     "verbatim_quote",
@@ -56,9 +59,10 @@ GAP_WORDS: Mapping[str, str] = MappingProxyType(
         NEGATION_CHANGED: "{detail}",
         "NUMBER_WORD": 'the number word "{detail}" is in none of its quotes',
         "UNIT_CHANGED": "{detail} has another unit in its quotes",
-        "DROPPED_HEDGE": 'every quote hedges it ("{detail}") and the statement does not',
     }
 )
+UNSURE_NUMBER_WORDS = frozenset({"one"})
+AUTHORS_NAMED = 3
 
 ClaimStatus = Literal[*CLAIM_STATUSES]
 
@@ -67,6 +71,7 @@ ClaimStatus = Literal[*CLAIM_STATUSES]
 class SupportQuote:
     title: str
     text: str
+    by: str = ""
 
 
 @dataclass(frozen=True)
@@ -129,7 +134,7 @@ def quick_support(ask: SupportAsk) -> SupportVerdict | None:
         return SupportVerdict(
             gate_outcome(SUPPORT_GATE, passed=True, reasons=[VERBATIM.format(number=number)])
         )
-    gaps = stance_gaps(statement, quotes)
+    gaps = certain_gaps(statement, quotes)
     if not gaps:
         return None
     said = "; ".join(GAP_WORDS[kind].format(detail=detail) for kind, detail in gaps)
@@ -137,6 +142,16 @@ def quick_support(ask: SupportAsk) -> SupportVerdict | None:
     return SupportVerdict(
         gate_outcome(SUPPORT_GATE, passed=False, reasons=[LEXICAL.format(gaps=said)]), (finding,)
     )
+
+
+def certain_gaps(statement: str, quotes: Sequence[str]) -> list[SupportGap]:
+    return [gap for gap in stance_gaps(statement, quotes) if _certain(gap, statement, quotes)]
+
+
+def quote_by(authors: Sequence[str], publisher: str | None) -> str:
+    named = [author for author in authors if author]
+    people = "; ".join(named[:AUTHORS_NAMED]) + (" et al." if len(named) > AUTHORS_NAMED else "")
+    return ", ".join(part for part in (people, publisher or "") if part)
 
 
 def verbatim_quote(statement: str, quotes: Sequence[str]) -> int | None:
@@ -210,6 +225,17 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
             return MISSING_WORDS.format(words=item.words, number=item.quote)
     missing = unsupported_figures(claim.claim, [item.words for item in claim.evidence])
     return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
+
+
+def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
+    kind, detail = gap
+    if kind == "UNIT_CHANGED":
+        return True
+    if kind == "NUMBER_WORD":
+        return detail not in UNSURE_NUMBER_WORDS
+    if kind == NEGATION_CHANGED:
+        return negation_count(statement) > sum(negation_count(quote) for quote in quotes)
+    return False
 
 
 def _stated_line(finding: ClaimFinding) -> str:

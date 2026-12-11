@@ -172,19 +172,22 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    (`chunk_acl`); its verified short quotes are shown to every reader as attributed quotations and
    stay out of the open data (`retrieval.md`, Who may read a citation; decision 0260).
 3. **SUPPORT** (decision 0278; it runs only where its origin's mode is not `OFF`, The SUPPORT gate's
-   modes below). It sees only the quotes QUOTES verified, each numbered with its source's title, and
+   modes below). It sees only the quotes QUOTES verified, each numbered with its source's title and,
+   where known, up to three authors and the publisher (`fact_support.quote_by`, decision 0279), and
    asks whether they state each claim the statement makes; a fact with no verified quote passes it
    as a hypothesis. Words first, with no model (`research/fact_support.quick_support`): the statement
    passes at once when it stands word for word, case folded (`candidate_gates.statement_key`,
    `quotes.match_key`), inside a quote whose negations, hedges, units and number words it keeps; it
-   is not stated at once when the answer-time checks (`research/sentence_support.stance_gaps`) find a
-   negation count outside its quotes' range, a hedge every quote carries and it drops, or a changed
-   unit or number word. Otherwise every candidate of the proposal or write-back goes in one request
+   is not stated at once only for a gap the answer-time checks (`research/sentence_support.stance_gaps`)
+   find that holds however long its quotes are (`fact_support.certain_gaps`, decision 0279): a changed
+   unit, a number word other than "one" that no quote holds in any form, or more negations than its
+   quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
    to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
    default route only on an unusable reply; the site's single form has its one judge). The judge is
    given the subject (the owner, concept and field the fact is filed under, `Candidate.title`), as
    context: a quote need not name the craft when its source is about it, then the quotes and the
-   statement, and returns the statement split into claims, each `STATED`, `NOT_STATED` or
+   statement; a statement naming a quote's own source (its title, or an author or the publisher its
+   label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
    `CONTRADICTED`, a stated one with each quote's number and the words copied from it, and a reason
    (`research/support_judge`). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
@@ -513,7 +516,8 @@ they cannot.
   when its reply fails the judge's checks (not JSON, off its schema, a pair or candidate left
   unanswered) on the configured route (`later_gates(..., escalate=...)`). The two are one
   `research/judge_ladder.JudgeLadder` (`first`, `escalate`), built by
-  `providers/judge_routes.thrifty_judges(principal, request_budget_usd=...)`.
+  `providers/judge_routes.thrifty_judges(principal, request_budget_usd=...)`, whose rungs ask for at most
+  16,000 output tokens (`JUDGE_OUTPUT_TOKENS`, decision 0279), so a capped request is estimated at that.
 - The site's single form (`POST /api/knowledge/facts`) keeps the gates as they were.
 
 **The cost ledger** (`research/cost_ledger.py`, `services/cost_ledger.py`). Every model call a queued
