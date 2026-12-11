@@ -326,3 +326,9 @@ The page's earlier verdict stands for everything outside the shelf.
 Verdict: PASS
 
 Page: 942aeb2abccb3fd0
+
+The owner added on 2026-12-11 that the bamboo pieces are not from Tripura, so the shelf's caption now says they were made outside Tripura. `review-scans-check4.md` checked that one sentence on a fresh render: PASS, with all hard gates passing.
+
+Verdict: PASS
+
+Page: 1703d104d2544e24
