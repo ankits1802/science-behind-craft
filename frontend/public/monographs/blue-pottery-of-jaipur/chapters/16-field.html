@@ -29,7 +29,7 @@
 #fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
 #fig-scans .scan-stage[data-live] > img { visibility: hidden; }
 #fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
-#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden] { display: none; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden], #fig-scans .scan-ctl button[hidden], #fig-scans .scan-stage > img[hidden], #fig-scans .credit[hidden] { display: none; }
 #fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
 #fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
 #fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
@@ -490,6 +490,8 @@
 <div class="fig-body">
 <div class="scan-stage" data-stage role="img" aria-label="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower." aria-describedby="fig-scans-status">
 <img src="/monographs/blue-pottery-of-jaipur/img/scan-hand-of-blue-blossoms.webp" alt="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower." width="1200" height="900" loading="lazy" decoding="async">
+<img src="/monographs/blue-pottery-of-jaipur/img/scan-blue-floral-tile.webp" alt="A square deep blue tile painted with white flowers and green leaves." width="1200" height="900" loading="lazy" decoding="async" hidden>
+<img src="/monographs/blue-pottery-of-jaipur/img/scan-blossom-bowl.webp" alt="An oval bowl painted with blue flowers and white leaves on turquoise, standing upright." width="1200" height="900" loading="lazy" decoding="async" hidden>
 </div>
 <div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece">
 <button type="button" aria-pressed="true" data-scan="/scans/Blue-Pottery-Of-Jaipur/hand-of-blue-blossoms.glb" data-poster="/monographs/blue-pottery-of-jaipur/img/scan-hand-of-blue-blossoms.webp" data-alt="A hand-shaped plaque with light blue fingers and a dark blue palm painted with a flower.">The hand</button>
@@ -501,6 +503,8 @@
 <div class="fig-foot">
 <p class="fig-status" id="fig-scans-status" data-fig-status role="status"></p>
 <p class="credit" data-credit="scan-hand-of-blue-blossoms"></p>
+<p class="credit" data-credit="scan-blue-floral-tile" hidden></p>
+<p class="credit" data-credit="scan-blossom-bowl" hidden></p>
 </div>
 </figure>
 </div>
