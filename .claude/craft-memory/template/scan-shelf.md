@@ -26,7 +26,7 @@ Put it in the chapter on the objects, well below the page's first screen, so the
 - **The first piece.** It is the button with `aria-pressed="true"`; its poster and credit are the ones not `hidden`.
 - **No thumbnails.** The buttons carry none: a page shows each picture once.
 - **Credits.** In `img/credits.json`:
-  - for a workshop scan, the author is "a still of the 3D scan by the Centre's workshop team", with no `changes` line: the caption already says what the still is and what the finish is;
+  - for a workshop scan, the author is "a still of the 3D scan by the Centre's workshop team", with no `changes` line (a shape-only scan's excepted, below), since the author already says what the still is;
   - for a museum scan, the author is a still of that scan, with its own credit;
   - `shows` says what the piece is and ends without a full stop, since the stitch adds one; it does not open with "A still of the 3D scan", which the author already says;
   - a shape-only scan's entry says `"changes": "in one plain finish"`, since the scan file itself carries the walkthrough's stand-in colour.
