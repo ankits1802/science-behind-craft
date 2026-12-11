@@ -22,6 +22,8 @@ CONTRIBUTOR_TOOLS = (
     "get_facts",
     "list_components",
     "ask",
+    "retrieve_facts",
+    "check_answer",
     "search_sources",
     "read_source",
     "lookup",

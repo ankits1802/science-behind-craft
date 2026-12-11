@@ -7,6 +7,7 @@ from typing import Any
 
 from app.core.config import get_settings
 
+from .mcp_answer_tools import ANSWER_TOOLS
 from .mcp_ask_tools import ASK_TOOLS
 from .mcp_calls import call_tool
 from .mcp_check_tools import CHECK_TOOLS
@@ -62,6 +63,7 @@ TOOLS: Mapping[str, Tool] = MappingProxyType(
         for tool in (
             *READ_TOOLS,
             *ASK_TOOLS,
+            *ANSWER_TOOLS,
             *LOOKUP_TOOLS,
             *STUDIO_SOURCE_TOOLS,
             *WORK_TOOLS,

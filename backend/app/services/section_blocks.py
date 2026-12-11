@@ -28,6 +28,7 @@ __all__ = [
     "explainer_sentence",
     "kept_sentences",
     "lede_block",
+    "named_problems",
     "prose_block",
     "prose_problems",
     "section_sentences",
@@ -91,7 +92,7 @@ def section_sentences(sentences: Sequence[KeptSentence], cited: CitedClaims) -> 
     for sentence in sentences:
         views = _views(sentence, cited)
         if _level(views) == OPEN_QUESTION_LEVEL:
-            problems = _named_problems(sentence, views)
+            problems = named_problems(sentence, views)
             shown = open_questions
         else:
             problems = _sentence_problems(sentence, views)
@@ -185,10 +186,10 @@ def _sentence_problems(sentence: KeptSentence, views: Sequence[ClaimView]) -> li
     figures = unsupported_figures(sentence.text, _supports(views))
     if figures:
         problems.append(f"states {', '.join(figures)}, which no cited claim or quote holds")
-    return problems + _named_problems(sentence, views)
+    return problems + named_problems(sentence, views)
 
 
-def _named_problems(sentence: KeptSentence, views: Sequence[ClaimView]) -> list[str]:
+def named_problems(sentence: KeptSentence, views: Sequence[ClaimView]) -> list[str]:
     stated = [
         *(view.text for view in views if view.id not in sentence.written),
         *_quotes(views),

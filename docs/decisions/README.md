@@ -317,6 +317,7 @@ flowchart LR
 | [0272](0272-a-pdf-whose-text-layer-reads-as-noise-is-refused-and-a-symbol-font-s-codes-are-read-as-its-letters.md) | A PDF whose text layer reads as noise is refused, and a symbol font's codes are read as its letters | · |
 | [0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) | One reader for the gate, the upkeep and curation; an escaped pipe matches; and one reading fails no source whole | · |
 | [0274](0274-a-release-named-by-its-id-before-the-rewrite-is-read-by-its-id-now-and-no-commit-credits-a-co-author-or-a-tool.md) | A release named by its id before the 2026-12-11 history rewrite is read by its id now, and no commit or pull request description credits a co-author or a tool | · |
+| [0277](0277-the-pipeline-s-retrieval-and-the-composer-s-checks-as-two-reading-tools-for-answers-composed-outside.md) | The answer pipeline's retrieval and the composer's checks as two reading tools, `retrieve_facts` and `check_answer`, for answers composed outside the site from stored facts and documents read | · |
 
 ## How this document is kept true
 
