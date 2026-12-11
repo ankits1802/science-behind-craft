@@ -22,7 +22,7 @@ route per action. Reviewers and the engineers who add a kind or a decision read 
 
 A reviewer's own contribution is approved at once by its own write path (`knowledge-writes.md`,
 `image-contributions.md`, `open-work.md`) when its checks clear; the queue leaves out anything the
-viewer proposed. A Master Admin decides their own (decision 0259), so their queue also lists their
+viewer proposed. A Master Admin decides their own (decisions 0259 and 0276), so their queue also lists their
 own waiting facts, pictures, components, layouts, structure, readings, layers and sections, such as
 a picture the screen could not check (`QueueScope.sees_own`); their own testimony still waits for
 another reviewer. "Not the viewer's" in the table below carries this exception.
@@ -440,7 +440,10 @@ most put a decision in front of a person, who sees it with its reason and the ap
   `SECTIONS` (decision 0250, migration `0125_section_proposals`), with
   the actions the routes above allow; `TESTIMONY` and `IMAGES` stay on the site, because they carry
   people's own voices, words and pictures, whose consent covers KalaVigyan's reviewers and not a
-  third party's model. Two corrections are staged the same way: `SOURCES` (`correct` a source's
+  third party's model. One exception (decision 0276): a Master Admin stages `approve` or `reject` on
+  a waiting picture they gave themselves, as `IMAGES` with the contribution's id, since no one
+  else's consent is in it; anyone else's waiting picture is refused (`staged_reviews.OTHERS_PICTURE`).
+  Two corrections are staged the same way: `SOURCES` (`correct` a source's
   `title`, `authors`, `year`, `containerTitle` or `kind`; a title must be a work's title and an
   author never a file's producer, `research/source_titles`, `research/front_page.producer_token`)
   and `SOURCES_DIFFER` (`clear` a fact's sources-differ mark). A page proposal is staged as `PAGES`

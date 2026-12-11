@@ -10,9 +10,10 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError, InvalidInput
-from app.core.roles import reviews_queue
-from app.models import ArtisanContribution, Claim, StagedReview, StagedReviewItem, User
+from app.core.roles import decides_own, reviews_queue
+from app.models import ArtisanContribution, Claim, ImageContribution, StagedReview, StagedReviewItem, User
 from app.research.review_labels import cut_label, queue_label
+from app.research.review_queue import IMAGES
 from app.research.staged_reviews import (
     OPEN,
     SOURCES,
@@ -34,6 +35,7 @@ from .testimony_views import Turns
 
 __all__ = [
     "ASKED_ALREADY",
+    "OTHERS_PICTURE",
     "Staged",
     "StagedRefusal",
     "request_problem",
@@ -49,6 +51,10 @@ NO_SOURCE = "No source has this id."
 NO_FACT = "No fact has this id."
 NO_TRANSCRIPTS = "Testimony is reviewed on the site, not over MCP."
 ASKED_ALREADY = "This change already waits for an Admin's confirmation on the Review page."
+OTHERS_PICTURE = (
+    "A waiting picture is staged here only by the Master Admin who gave it; anyone else's waiting picture "
+    "is reviewed on the site."
+)
 
 
 @dataclass(frozen=True)
@@ -125,6 +131,8 @@ async def _checked(
 ) -> _Checked:
     if _target(decision) in seen:
         return _Checked(decision, problem=TWICE)
+    if await _others_picture(session, decision, proposer):
+        return _Checked(decision, problem=OTHERS_PICTURE)
     try:
         filled = await published_before(session, decision)
         label = None if filled is None else await _label(session, filled, proposer, now=now)
@@ -153,6 +161,14 @@ async def _label(
         session, proposer, ItemRef(decision.kind, decision.id), adapters=adapters, now=now
     )
     return None if item is None else queue_label(item)
+
+
+async def _others_picture(session: AsyncSession, decision: StagedDecision, proposer: User) -> bool:
+    if decision.kind != IMAGES or acts_on_published(decision.action):
+        return False
+    query = select(ImageContribution.contributorId).where(ImageContribution.id == decision.id)
+    found = (await session.execute(query)).first()
+    return found is not None and not (found.contributorId == proposer.id and decides_own(proposer))
 
 
 def _target(decision: StagedDecision) -> tuple[object, ...]:

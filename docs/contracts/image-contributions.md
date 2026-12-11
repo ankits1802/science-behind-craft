@@ -36,7 +36,8 @@ stateDiagram-v2
 | Review the queue, approve, reject | `REVIEW_CONTRIBUTIONS` | Admin, Master Admin |
 
 A reviewer never decides their own picture, but a Master Admin may decide their own (decision 0259),
-and the Review page lists a Master Admin's own waiting pictures for that.
+and the Review page lists a Master Admin's own waiting pictures for that; a Master Admin may also
+stage the decision on their own waiting picture over MCP, and confirms it in one click (decision 0276).
 
 ## Routes (`/api/contributions/images`)
 

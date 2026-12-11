@@ -55,6 +55,7 @@ __all__ = [
     "EDIT",
     "MCP_QUEUE_KINDS",
     "OPEN",
+    "OWN_WAITING_ACTIONS",
     "PAGE_KINDS",
     "PUBLISHED_ACTIONS",
     "PUBLISHED_ACTION_VALUES",
@@ -109,6 +110,7 @@ PUBLISHED_ACTIONS: Mapping[str, tuple[str, ...]] = MappingProxyType(
         IMAGES: REMOVED_AND_EDITED,
     }
 )
+OWN_WAITING_ACTIONS: Mapping[str, tuple[str, ...]] = MappingProxyType({IMAGES: (APPROVE, REJECT)})
 PUBLISHED_ACTION_VALUES = frozenset(action for actions in PUBLISHED_ACTIONS.values() for action in actions)
 PUBLISHED_KIND_VALUES: tuple[str, ...] = tuple(PUBLISHED_ACTIONS)
 STAGED_KIND_ACTIONS: Mapping[str, tuple[str, ...]] = MappingProxyType(
@@ -116,7 +118,10 @@ STAGED_KIND_ACTIONS: Mapping[str, tuple[str, ...]] = MappingProxyType(
         **{kind: (*KIND_ACTIONS[kind], *PUBLISHED_ACTIONS.get(kind, ())) for kind in MCP_QUEUE_KINDS},
         SOURCES: (CORRECT, *PUBLISHED_ACTIONS[SOURCES]),
         SOURCES_DIFFER: (CLEAR,),
-        **{kind: PUBLISHED_ACTIONS[kind] for kind in PUBLISHED_ONLY_KINDS},
+        **{
+            kind: (*OWN_WAITING_ACTIONS.get(kind, ()), *PUBLISHED_ACTIONS[kind])
+            for kind in PUBLISHED_ONLY_KINDS
+        },
         **dict.fromkeys(PAGE_KINDS, (APPROVE, REJECT)),
     }
 )
