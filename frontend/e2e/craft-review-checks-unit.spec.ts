@@ -33,7 +33,7 @@ type Check = { measured: boolean; count: number | null; findings: Finding[]; rea
 type Checked = { advisory: boolean; passed: boolean } & Record<CheckName, Check>;
 type Checks = { checked: (renders: { variant: string; checks: unknown }[], strict: boolean) => Checked; CHECK_VARIANTS: string[] };
 type Options = { reviewOptions: (argv: string[]) => { quick: boolean; strictChecks: boolean; gatesOnly: boolean } };
-type Pages = { referenceSlugs: (options: { quick?: boolean; gatesOnly?: boolean; slug?: string }, best: string) => string[] };
+type Pages = { referenceSlugs: (options: { quick?: boolean; gatesOnly?: boolean; slug?: string }, best: string | string[]) => string[] };
 
 const RUNNER = join(__dirname, "..", "..", ".claude", "craft-memory", "runner");
 const CHECK_NAMES: CheckName[] = ["blankColumns", "panelBlanks", "smallLabels", "clippedLabels", "smallTargets", "darkStrokes", "darkFills", "toldTwice"];
@@ -229,4 +229,17 @@ test("--quick renders the page alone and --strict-checks makes the checks gates"
   expect(reviewOptions(["Good-Craft"])).toMatchObject({ quick: false, strictChecks: false });
   expect(referenceSlugs({ quick: true, slug: "Good-Craft" }, "Udayagiri-Wooden-Cutlery")).toEqual([]);
   expect(referenceSlugs({ quick: false, slug: "Good-Craft" }, "Udayagiri-Wooden-Cutlery")).toEqual(["Kutch-Ajrakh", "Udayagiri-Wooden-Cutlery"]);
+  expect(referenceSlugs({ quick: false, slug: "Good-Craft" }, ["Agra-Marble-Inlay", "Bamboo-Root-Carving"])).toEqual(["Kutch-Ajrakh", "Agra-Marble-Inlay", "Bamboo-Root-Carving"]);
+  expect(referenceSlugs({ quick: false, slug: "Agra-Marble-Inlay" }, ["Agra-Marble-Inlay", "Bamboo-Root-Carving"])).toEqual(["Kutch-Ajrakh", "Bamboo-Root-Carving"]);
+  expect(referenceSlugs({ gatesOnly: true, slug: "Good-Craft" }, ["Agra-Marble-Inlay", "Bamboo-Root-Carving"])).toEqual(["Kutch-Ajrakh"]);
+});
+
+test("queue.md may name two best live pages, and the review renders both beside Ajrakh", async () => {
+  const { bestPages, bestLive, bestRole } = await runner<{ bestPages: (text: string | null) => string[]; bestLive: (text: string | null) => string; bestRole: (at: number) => string }>("review-pages.mjs");
+  const two = "**The best custom pages live so far:** Agra-Marble-Inlay and Bamboo-Root-Carving (the owner, 2026-12-11). The reviewer sets a new page beside both.";
+  expect(bestPages(two)).toEqual(["Agra-Marble-Inlay", "Bamboo-Root-Carving"]);
+  expect(bestLive(two)).toBe("Agra-Marble-Inlay");
+  expect(bestPages("**The best custom page live so far:** Nizamabad-Black-Pottery (live 2026-12-11, released with Konark-Stone-Carving).")).toEqual(["Nizamabad-Black-Pottery"]);
+  expect(bestPages("# Queue\n\nNo best page yet.")).toEqual(["Kutch-Ajrakh"]);
+  expect([0, 1, 2].map(bestRole)).toEqual(["best", "best-2", "best-3"]);
 });

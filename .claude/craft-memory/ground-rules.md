@@ -21,3 +21,6 @@ These override the skill and any brief. Each rule records when the owner set it.
 11. **Spend on the page, not on ceremony.** Keep subagent context small. Report the actual tokens and minutes each run used.
 12. **Commits** carry no Co-Authored-By or other trailers.
 13. **Secrets** are never printed or committed.
+14. **The best pages are Agra Marble Inlay and Bamboo Root Carving** (2026-12-11), not the page with the most sentences or figures. A page is the best only when it is better to look at and to read beside them, chapter by chapter; the owner judges, and may overrule any ranking.
+15. **Label the real thing** (2026-12-11): "it would have been a bit better if the labeling was to be done on the actual image itself, because that would make it closer to the actual stuff." An object is shown by its photograph or film still with labels on it, not by a tracing. Draw only what a camera cannot show, such as the wheel or a section.
+16. **Use the Centre's 3D scans** (2026-12-11). Every piece in the virtual walkthroughs comes from the Centre's own workshops and was scanned by its team. A page shows its craft's scans (`.claude/craft-memory/scans.json`), loaded after the page and in the background, and openly licensed museum scans where they fit.
