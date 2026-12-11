@@ -14,7 +14,7 @@ from .section_blocks import DroppedSentence, KeptSentence, SectionSentences, kep
 from .section_context import SectionContext
 from .write_back_plan import composed_sentences
 
-__all__ = ["DROP_REASONS", "Written", "drop_reasons", "rewrite_request", "rewritten"]
+__all__ = ["DROP_REASONS", "Written", "drop_reason", "drop_reasons", "rewrite_request", "rewritten"]
 
 logger = logging.getLogger(__name__)
 
@@ -90,9 +90,9 @@ def rewrite_request(
 
 
 def drop_reasons(dropped: Sequence[DroppedSentence]) -> dict[str, int]:
-    counted = Counter(_reason(problem) for one in dropped for problem in one.problems)
+    counted = Counter(drop_reason(problem) for one in dropped for problem in one.problems)
     return dict(sorted(counted.items()))
 
 
-def _reason(problem: str) -> str:
+def drop_reason(problem: str) -> str:
     return next((reason for reason in DROP_REASONS if problem.startswith(reason)), problem)

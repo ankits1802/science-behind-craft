@@ -58,6 +58,7 @@ __all__ = [
     "ReplyForm",
     "assembled_answer",
     "assembled_lede",
+    "is_open_question",
     "lede_form",
     "refused_drafts",
     "reply_form",
@@ -171,8 +172,8 @@ def assembled_answer(draft: DraftAnswer, request: ComposeRequest) -> ComposedAns
     open_questions: list[ComposedSentence] = []
     for section in draft.sections:
         kept = [s.sentence for s in section.sentences if s.passes and s.sentence is not None]
-        stated = [s for s in kept if not _is_open_question(s, allowed)]
-        open_questions += [s for s in kept if _is_open_question(s, allowed)]
+        stated = [s for s in kept if not is_open_question(s, allowed)]
+        open_questions += [s for s in kept if is_open_question(s, allowed)]
         if stated:
             sections.append(ComposedSection(heading=section.heading, sentences=stated))
     stage_ids = [uuid.UUID(stage) for stage in draft.stage_ids]
@@ -194,7 +195,7 @@ def assembled_lede(draft: DraftAnswer, allowed: Mapping[str, ComposeCandidate]) 
     if answer is None:
         logger.warning("the lede's answer sentence did not pass its checks, so no lede is written")
     kept = [s.sentence for section in draft.sections for s in section.sentences if s.passes and s.sentence]
-    facts = [s for s in kept if s is not answer and not _is_open_question(s, allowed)]
+    facts = [s for s in kept if s is not answer and not is_open_question(s, allowed)]
     return ComposedLede(
         sentences=[answer, *facts][:LEDE_SENTENCES_MAX] if answer is not None else [],
         headings=dict(draft.headings),
@@ -206,7 +207,7 @@ def _stated_answer(draft: DraftAnswer, allowed: Mapping[str, ComposeCandidate]) 
     answer = draft.answer
     if answer is None or not answer.passes or answer.sentence is None:
         return None
-    return None if _is_open_question(answer.sentence, allowed) else answer.sentence
+    return None if is_open_question(answer.sentence, allowed) else answer.sentence
 
 
 def _with_replacements(draft: DraftAnswer, replacements: Mapping[int, DraftSentence]) -> DraftAnswer:
@@ -229,7 +230,7 @@ def refused_drafts(refused: Sequence[RefusedSentence], heading: str) -> tuple[Dr
     return tuple(DraftSentence(heading, one.text, None, tuple(one.problems)) for one in refused)
 
 
-def _is_open_question(sentence: ComposedSentence, allowed: Mapping[str, ComposeCandidate]) -> bool:
+def is_open_question(sentence: ComposedSentence, allowed: Mapping[str, ComposeCandidate]) -> bool:
     return sentence_level(sentence, allowed) == OPEN_QUESTION_LEVEL
 
 

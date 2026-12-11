@@ -602,6 +602,30 @@ asked in the last 90 days, the fields that would answer it and what the answer l
 - An `ask` answer may draw figures the site composes from its kit, at `answerUrl`. Never draw cloth,
   a vat, a paste or a dye in your own chat; link the answer (`kalavigyan://design/answer-kit.md`).
 
+## Answering from the stored knowledge
+
+An answer your own model composes is a KalaVigyan answer when it rests on the facts the site's
+pipeline would choose, on documents read as the site's live research reads them where those facts
+leave the question open, and when every sentence passes the checks the site's composer runs on its
+own.
+
+- `retrieve_facts` with the question in English, the craft's slug and, for one section, its field
+  returns those facts in the pipeline's order, each whole with its verified quotes, its sources
+  and its scores. It embeds the question and reranks, counted against the account's AI use.
+- What they leave open is researched with `search_sources` and `read_source`; a document is cited
+  by the `url` (or `doi`) `read_source` returned for it.
+- Write each sentence from those facts and documents alone. Cite every fact it uses by `claim_id`
+  and every document by its `url` or `doi`, each with the span it rests on copied exactly (20 to
+  300 characters) from the fact's quotes or the document's text; keep the span's figures, units,
+  negations and hedges, and name no month, season, place or river they do not.
+- `check_answer` with the question, the craft and the sentences answers, sentence by sentence,
+  whether each passed, the codes of each check it failed and the level the site would give it. It
+  calls no model and stores nothing; it reads each cited document again with the same reader and
+  matcher (a page just read comes from the ten-minute cache), each counting as a source read.
+  Rewrite a failing sentence and check it again, or leave it out: the site shows none that fails.
+  A sentence resting on a hypothesis is an open question, and a fact a signed-out reader cannot see
+  is never cited.
+
 ## Pages in other languages
 
 A page in another language is the same page, sentence by sentence. Each page with a monograph is

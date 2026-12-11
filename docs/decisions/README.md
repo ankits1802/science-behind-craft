@@ -319,6 +319,7 @@ flowchart LR
 | [0274](0274-a-release-named-by-its-id-before-the-rewrite-is-read-by-its-id-now-and-no-commit-credits-a-co-author-or-a-tool.md) | A release named by its id before the 2026-12-11 history rewrite is read by its id now, and no commit or pull request description credits a co-author or a tool | · |
 | [0275](0275-a-glossary-term-s-research-passes-all-four-gates-and-structure-facts-written-before-0268-are-checked-once.md) | A glossary term's research passes all four gates, and the structure facts written before decision 0268 are checked once by the duplicate and novelty gates | · |
 | [0276](0276-a-master-admin-sees-and-decides-their-own-waiting-items-and-stages-their-own-pictures-over-mcp.md) | A Master Admin sees and decides their own waiting items, and stages the decision on their own pictures over MCP | · |
+| [0277](0277-the-pipeline-s-retrieval-and-the-composer-s-checks-as-two-reading-tools-for-answers-composed-outside.md) | The answer pipeline's retrieval and the composer's checks as two reading tools, `retrieve_facts` and `check_answer`, for answers composed outside the site from stored facts and documents read | · |
 
 ## How this document is kept true
 
