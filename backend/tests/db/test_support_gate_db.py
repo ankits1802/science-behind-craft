@@ -255,7 +255,7 @@ async def test_refuse_writes_no_unsupported_write_back(session: AsyncSession) ->
     assert await session.scalar(select(func.count(Claim.id)).where(Claim.text == SOAKED)) == 0
 
 
-def known_fact(
+async def known_fact(
     session: AsyncSession, text: str, quote: str, *, status: str = "APPROVED", check: str = "PASS"
 ) -> uuid.UUID:
     claim_id, source_id = uuid.uuid4(), uuid.uuid4()
@@ -275,7 +275,9 @@ def known_fact(
             field="PROCESS",
         )
     )
+    await session.flush()
     session.add(ClaimSource(claimId=claim_id, sourceId=source_id, quote=quote, quoteCheck=check))
+    await session.flush()
     return claim_id
 
 
@@ -293,12 +295,12 @@ class Known:
 
 async def known_facts(session: AsyncSession) -> Known:
     quote = "Printers say the cloth is dipped in the vat four times before it is washed."
-    verbatim = known_fact(session, "The cloth is dipped in the vat four times.", quote)
-    judged = known_fact(session, UNSTATED_TEXT, quote)
-    stale = known_fact(session, "The cloth is dipped in the vat four times before it is washed.", quote)
-    fresh = known_fact(session, "The cloth is dipped in the vat four times!", quote)
-    known_fact(session, "Ajrakh printers dip the cloth four times in all.", quote, check="FAIL")
-    known_fact(session, "Ajrakh printers dip the cloth four times, every time.", quote, status="DRAFT")
+    verbatim = await known_fact(session, "The cloth is dipped in the vat four times.", quote)
+    judged = await known_fact(session, UNSTATED_TEXT, quote)
+    stale = await known_fact(session, "The cloth is dipped in the vat four times before it is washed.", quote)
+    fresh = await known_fact(session, "The cloth is dipped in the vat four times!", quote)
+    await known_fact(session, "Ajrakh printers dip the cloth four times in all.", quote, check="FAIL")
+    await known_fact(session, "Ajrakh printers dip the cloth four times, every time.", quote, status="DRAFT")
     await session.flush()
     now = await session.scalar(select(func.now()))
     old = now - timedelta(days=1)

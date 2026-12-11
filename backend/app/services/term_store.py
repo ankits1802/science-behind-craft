@@ -103,9 +103,7 @@ class SqlTermStore:
         ]
         async with self._sessions() as session:
             kept = [await keep_document(session, document) for document in researched.documents]
-            gated = await write_through_gates(
-                session, claims, documents, embed=self._embed, judge=self._judge
-            )
+            gated = await write_through_gates(session, claims, documents, embed=None, judge=self._judge)
             await session.commit()
             written = gated.claim_ids()
             if self._embed is not None:
