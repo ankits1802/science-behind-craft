@@ -4,11 +4,14 @@ Crafts are taken top to bottom. A craft whose `craft/<Slug>` branch exists on Gi
 
 The owner or the lead reorders this list.
 
-**The best custom page live so far:** Nizamabad-Black-Pottery (live 2026-12-11, released with Konark-Stone-Carving). Each of the two was judged by its own independent review to beat Bamboo Root Carving as a whole: Nizamabad in round 7 (862 cited sentences against 669, 122 works of its own against 116, 109 figures against 83, 40 disputes against 37), Konark in round 4 (844 cited sentences, 128 works of its own, 98 figures, 44 disputes). Neither was reviewed against the other. Nizamabad is named here because it leads on cited sentences and figures, but Konark leads on works of its own and disputes, so the next page must beat both. Where Bamboo still leads Nizamabad is the research grades (A 39 against A 21). Each run that goes live and beats it names itself here, and the next page must beat that one.
+**The best custom pages live so far:** Agra-Marble-Inlay and Bamboo-Root-Carving (the owner, 2026-12-11). The reviewer sets a new page beside both, chapter by chapter, and it goes live as the best only when it is better to look at and to read than both (ground rule 14, lesson 81). Nizamabad-Black-Pottery and Konark-Stone-Carving (live 2026-12-11) hold the most cited sentences and figures, but the owner judged them below Agra and Bamboo: too many objects traced where the photograph labelled would be truer (lesson 82). They stay live as they are for now. Where Bamboo still leads every page is its research grades (A 39).
 
 1. Agates-Of-Cambay (the lead's recommendation: the best chemistry of the stone crafts, carnelian made by heat)
 2. Mahabalipuram-Stone-Sculpture (27 field photographs; granite)
 3. Bidriware (metal: the alloy blackens and the silver stays bright)
-4. Bagru-Hand-Block-Print (its process is Sanganeri's; it needs an idea of its own before it is built)
+4. Bagru-Hand-Block-Print (its process is Sanganeri's; it needs an idea of its own before it is built). The hand-block walkthrough holds the workshop's photographs of Giriraj Prasad Chhipa's Bagru and Dabu textiles (`virtual-walkthrough` `src/museum/config/workshopTextiles.ts`, `public/artworks/`).
+5. Ghurni-Clay-Doll-Craft (the owner, 2026-12-11: to be built later; its three workshop scans are ready in `frontend/public/scans/Ghurni-Clay-Doll-Craft/`, see `scans.json`).
+6. Krishnanagar-Terracotta (the owner, 2026-12-11: to be built later; five workshop scans ready in `frontend/public/scans/Krishnanagar-Terracotta/`).
+7. Mud-Mirror-Work-Lippon-Painting (the owner, 2026-12-11: to be built later; two workshop scans of Lippan plaques ready in `frontend/public/scans/Mud-Mirror-Work-Lippon-Painting/`).
 
-Live: Kutch-Ajrakh, Blue-Pottery-Of-Jaipur, Sanganeri-Hand-Block-Printing, Agra-Marble-Inlay, Udayagiri-Wooden-Cutlery, Bamboo-Root-Carving.
+Live: Kutch-Ajrakh, Blue-Pottery-Of-Jaipur, Sanganeri-Hand-Block-Printing, Agra-Marble-Inlay, Udayagiri-Wooden-Cutlery, Bamboo-Root-Carving, Nizamabad-Black-Pottery, Konark-Stone-Carving.

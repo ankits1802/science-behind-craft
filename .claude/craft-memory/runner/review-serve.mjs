@@ -25,7 +25,8 @@ const TYPES = {
   ".mp4": "video/mp4",
   ".webm": "video/webm",
   ".mp3": "audio/mpeg",
-  ".pdf": "application/pdf"
+  ".pdf": "application/pdf",
+  ".glb": "model/gltf-binary"
 };
 const COMPRESSED = new Set([".html", ".css", ".js", ".mjs", ".json", ".svg", ".txt", ".vtt", ".xml"]);
 const SITE_API = "/api/";

@@ -7,12 +7,12 @@ import { checkLines } from "./review-check-lines.mjs";
 import { CHECK_VARIANTS, checked } from "./review-checks.mjs";
 import { REFERENCE_VARIANT, judged, verdictOf } from "./review-gates.mjs";
 import { FRONTEND, UsageError, reviewOptions } from "./review-options.mjs";
-import { PAGE_FILE, pageFolder, readText, reviewTargets } from "./review-pages.mjs";
+import { PAGE_FILE, bestRole, pageFolder, readText, reviewTargets } from "./review-pages.mjs";
 import { VARIANTS, renderTarget } from "./review-render.mjs";
 import { serveStatic } from "./review-serve.mjs";
 
 const SCHEMA_VERSION = 1;
-const ROLES = ["page", "ajrakh", "best"];
+const ROLES = ["page", "ajrakh", bestRole(0), bestRole(1), bestRole(2)];
 const GATES_FILE = "gates.json";
 
 function browserKit() {
