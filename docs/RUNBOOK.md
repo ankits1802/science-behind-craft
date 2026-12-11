@@ -495,7 +495,9 @@ Deploy backend (`.github/workflows/deploy-backend.yml`):
    older or a sideways one fails before anything is changed, so re-running an old Backend checks
    or Deploy backend run never ships older code. When `/health` names no commit the deploy goes on
    with a warning; when it names one this repository does not hold, it is refused. To serve an
-   older release, roll back on the box (Roll back, below; decision 0186).
+   older release, roll back on the box (Roll back, below; decision 0186). A commit the history
+   rewrite of 2026-12-11 replaced is read by its id now, from `.github/scripts/rewritten-commits.txt`
+   (`release_order.sh current <commit>` prints it; decision 0274).
 2. Assumes `kalavigyan-deploy` through GitHub OIDC (no static AWS keys in GitHub).
 3. Copies changed secrets into `/kalavigyan/env`.
 4. Uploads `git archive HEAD backend infra/deploy` to `s3://kalavigyan-media-626159998512/deploy/backend/<sha>/KalaVigyan_API_Release-Build_<sha12>.tar.gz`.
@@ -901,7 +903,8 @@ fixture or the category page (`docs/contracts/category-page.md`).
 - **Post-deploy check** (`.github/workflows/post-deploy.yml`): runs after Deploy web app and Deploy
   backend on main once production serves the deployed commit (the site's `/api/version` names it or a
   later commit, and the API's `/health` names that release, a later one, or one since which main
-  changes nothing the API serves, `.github/actions/await-build/served.sh`, decision 0249), hourly (is
+  changes nothing the API serves, `.github/actions/await-build/served.sh`, decision 0249; a commit
+  the 2026-12-11 rewrite replaced is read by its id now, decision 0274), hourly (is
   production serving the newest main commit, or did that commit reach
   main less than 90 minutes ago, counted from its newest run of Backend checks, Deploy backend or
   Deploy web app?), in full daily at 03:17

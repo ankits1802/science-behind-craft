@@ -83,6 +83,17 @@ def test_without_an_api_origin_only_the_site_is_read(history: History) -> None:
     assert read(history, history.api, history.first, history.api, api_origin="")["reached"] == "no"
 
 
+def test_a_site_and_an_api_named_by_rewritten_ids_are_read_by_their_ids_today(history: History) -> None:
+    site_before, api_before = "d" * 40, "e" * 40
+    scripts = history.checkout / ".github" / "scripts"
+    scripts.mkdir(parents=True, exist_ok=True)
+    (scripts / "rewritten-commits.txt").write_text(
+        f"{site_before} {history.web}\n{api_before} {history.api}\n", encoding="utf-8"
+    )
+    said = read(history, history.api, site_before, api_before)
+    assert (said["served"], said["api"], said["reached"]) == (history.web, history.api, "yes")
+
+
 def test_both_checks_after_a_deploy_wait_for_the_api_as_well_as_the_site() -> None:
     assert 'run: bash "$GITHUB_ACTION_PATH/served.sh"' in ACTION.read_text(encoding="utf-8")
     for workflow in ("post-deploy.yml", "monograph-parity.yml"):
