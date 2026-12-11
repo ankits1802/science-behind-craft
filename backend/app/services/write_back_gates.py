@@ -10,12 +10,14 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
 from app.models import Claim
-from app.research.candidate_gates import Candidate, CitedSource
+from app.research.candidate_gates import SUPPORT_GATE, Candidate, CitedSource, GateOutcome
 from app.research.embedding import TextEmbedder
 from app.research.evidence import SourceDocument
+from app.research.fact_support import SupportAsk, SupportQuote
 from app.research.gate_thrift import GateThrift
 from app.research.judge_ladder import JudgeLadder
 from app.research.review_switch import RESEARCH, Placement, placement
+from app.research.support_modes import OFF, support_holds, support_refuses
 from app.research.write_back import ClaimWriteBack, WriteBackCitation, WriteBackResult
 
 from . import app_settings
@@ -32,6 +34,7 @@ from .candidate_gates import (
 from .candidate_store import CLOSED_STATUSES, FactSubject, SqlHeldFacts, subject_title
 from .candidate_writes import mark_sources_differ, record_checks
 from .sources_differ import settle_sources_differ
+from .support_gate import CheckedSupport, write_back_support
 from .write_back_closed import (
     KeptVectors,
     Owner,
@@ -71,6 +74,7 @@ class _Gating:
     documents: Mapping[str, SourceDocument]
     embed: TextEmbedder | None
     judge: JudgeLadder | None
+    support_mode: str = OFF
 
 
 @dataclass(frozen=True)
@@ -96,7 +100,8 @@ async def gate_write_back(
     stored = await stored_statuses(session, claims)
     reopened = {key for key, status in stored.items() if status in CLOSED_STATUSES}
     new = [claim for claim in claims if claim.dedupe_key not in stored]
-    runs, closed = await _runs(session, new, _Gating(documents, embed, judge))
+    mode = (await app_settings.support_switch(session)).mode(RESEARCH) if judge is not None else OFF
+    runs, closed = await _runs(session, new, _Gating(documents, embed, judge, mode))
     runs |= {
         claim.dedupe_key: GateRun(_candidate(claim), (closed_by_id(claim, stored[claim.dedupe_key]),))
         for claim in claims
@@ -153,7 +158,12 @@ async def _runs(
         claim.dedupe_key: first_gates(candidates[claim.dedupe_key], _cited(claim, gating.documents))
         for claim in claims
     }
-    passing = [claim for claim in claims if all(outcome.passed for outcome in first[claim.dedupe_key])]
+    opened = [claim for claim in claims if all(outcome.passed for outcome in first[claim.dedupe_key])]
+    support = await _supported(opened, candidates, gating)
+    checked = {key: (*outcomes, *_own(support, key)) for key, outcomes in first.items()}
+    passing = [
+        claim for claim in opened if not _stopped(claim.dedupe_key, checked, support, gating.support_mode)
+    ]
     vectors = await _vectors(gating.embed, [candidates[claim.dedupe_key] for claim in passing])
     closed = await closed_refusals(session, passing, vectors, subjects)
     batch = _Batch(
@@ -164,7 +174,44 @@ async def _runs(
     kept = kept_vectors([candidates[claim.dedupe_key] for claim in batch.claims], vectors)
     later = await _later(session, batch, kept, gating.judge)
     later |= {key: LaterGates(outcomes=(outcome,), vector=None) for key, outcome in closed.items()}
-    return {key: gate_run(candidates[key], first[key], later.get(key)) for key in candidates}, set(closed)
+    holding = {key: _holding(key, support, gating.support_mode) for key in candidates}
+    runs = {
+        key: gate_run(candidates[key], checked[key], later.get(key), holding=holding[key])
+        for key in candidates
+    }
+    return runs, set(closed)
+
+
+async def _supported(
+    claims: Sequence[ClaimWriteBack], candidates: Mapping[str, Candidate], gating: _Gating
+) -> CheckedSupport:
+    if gating.support_mode == OFF or gating.judge is None or not claims:
+        return CheckedSupport({})
+    asks = [SupportAsk(candidates[claim.dedupe_key], _support_quotes(claim)) for claim in claims]
+    return await write_back_support(asks, gating.judge.models)
+
+
+def _support_quotes(claim: ClaimWriteBack) -> tuple[SupportQuote, ...]:
+    return tuple(
+        SupportQuote(citation.evidence.title, citation.quote.text)
+        for citation in claim.citations
+        if citation.quote is not None and citation.quote_check == PASSED_QUOTE
+    )
+
+
+def _own(support: CheckedSupport, key: str) -> tuple[GateOutcome, ...]:
+    found = support.outcomes.get(key)
+    return () if found is None else (found,)
+
+
+def _stopped(
+    key: str, checked: Mapping[str, tuple[GateOutcome, ...]], support: CheckedSupport, mode: str
+) -> bool:
+    return key not in support.unjudged and support_refuses(mode, checked[key])
+
+
+def _holding(key: str, support: CheckedSupport, mode: str) -> frozenset[str]:
+    return frozenset({SUPPORT_GATE}) if key in support.unjudged else support_holds(mode)
 
 
 async def _vectors(embed: TextEmbedder | None, candidates: Sequence[Candidate]) -> dict[str, list[float]]:

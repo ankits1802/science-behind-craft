@@ -958,9 +958,10 @@ fixture or the category page (`docs/contracts/category-page.md`).
   report stays the workflow's artifact.
 - **Gate judge evaluation** (`judge-eval.yml`): runs `app.scripts.eval_judges` on the box every night
   at 01:37 UTC and by hand from main: `gh workflow run judge-eval.yml -R cxacraftecosystem-ui/KalaVigyan
-  --ref main`. Two judge calls score the duplicate and novelty judges on the labelled cases in
+  --ref main`. Judge calls score the duplicate and novelty judges on the labelled cases in
   `backend/app/data/eval/judge_cases.json` and fail below its floors (decision 0149); the summary lists
-  each case judged otherwise than labelled.
+  each case judged otherwise than labelled. The same run scores a section's faithfulness
+  (decision 0250) and the SUPPORT gate whole on its labelled statements (decision 0278).
 - **MCP contribution round trip** (the `contribution` job of `post-deploy.yml`): after a release is
   served, the Professor E2E account (`E2E_PROFESSOR_*` secrets) proposes a marked test fact through
   MCP quoting a page with no open licence, checks that `get_facts`, the field's coverage count and the
@@ -1011,6 +1012,22 @@ fixture or the category page (`docs/contracts/category-page.md`).
   that carries decision 0275:
   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_structure_facts"`,
   then again with `--write` added after the `byFact` list is read.
+  `python -m app.scripts.recheck_support --max-usd <USD> [--write] [--craft <slug>]` (decision 0278)
+  runs the SUPPORT gate on every shown fact with a verified quote and no SUPPORT check since its last
+  change, with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
+  contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field, verdict, unsupported,
+  reasons, model}]}`; `--write` records the SUPPORT rows and changes nothing else, and a second run
+  skips what the first recorded. Run it, after the release before the gate's has stopped and the mode
+  is `HOLD`, once dry:
+  `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_support --max-usd 5"`,
+  then with `--write` once its `byFact` list is read; facts not stated wait for people in review.
+- **The SUPPORT gate's modes** (decision 0278): Settings hub, "Facts their quotes state", one choice
+  per origin (Our research, Contributors, Outside agents) of Off, Hold for review or Refuse, kept as
+  `knowledge.support_gate` and audited `settings.support_gate_updated`; or `PUT /api/knowledge/support-gate`
+  with `{"research": "HOLD", "contribution": "HOLD", "agent": "HOLD"}` as an Admin or above. Every
+  origin ships `OFF`; switch to `HOLD` only once the release that adds the gate serves and the one
+  before it has stopped, and choose `REFUSE` only after the bulk re-check's verdicts match a labelled
+  sample.
 - **Generated retrieval questions** (`eval-questions.yml`): by hand only, from main:
   `gh workflow run eval-questions.yml -R cxacraftecosystem-ui/KalaVigyan --ref main` (`-f cap=<USD>`,
   3 by default). It writes a question for each sampled published fact on the box and keeps the set as

@@ -17,6 +17,7 @@ from app.services.source_lookup_calls import (
     pictures_call,
     read_call,
     search_call,
+    support_call,
 )
 from app.services.source_lookup_models import (
     ArchivedSource,
@@ -24,6 +25,7 @@ from app.services.source_lookup_models import (
     FoundSources,
     QuoteCheck,
     SourceText,
+    StatementSupport,
 )
 from app.services.source_lookup_read import TextView
 
@@ -65,7 +67,9 @@ READ_DESCRIPTION = (
     "the archived copy; the url and doi returned are the ones to cite, a DOI being graded by its Crossref or "
     "OpenAlex record as the search grades it, and a source this account supplied is read from the text it "
     "supplied. quotes runs the gate's matcher on each without proposing: passed or failed with "
-    "the gate's reasons, where it stands, or the nearest passage and the share of its words it holds. archive "
+    "the gate's reasons, where it stands, or the nearest passage and the share of its words it holds. statement "
+    "(with subject) is then tested as the SUPPORT gate will against the quotes that pass: its verdict and each "
+    "claim's status and the quote words stating it; the judge's model cost counts against the account. archive "
     "has the Wayback Machine's Save Page Now (https://web.archive.org/save) save the page (up to two minutes). "
     "With quotes or archive the text comes back only when around or start is named. Needs a signed-in "
     "account; the text and each quote count as source reads, an archive as a source archive."
@@ -87,6 +91,7 @@ Asker = Callable[[ToolContext, str], LookupAsk]
 class _Reading:
     text: SourceText | None = None
     quotes: list[QuoteCheck] = field(default_factory=list)
+    support: StatementSupport | None = None
     archive: ArchivedSource | None = None
     notices: list[str] = field(default_factory=list)
 
@@ -103,7 +108,13 @@ class _Reading:
             return None
 
     def reply(self) -> SourceReading:
-        return SourceReading(text=self.text, quotes=self.quotes, archive=self.archive, notices=self.notices)
+        return SourceReading(
+            text=self.text,
+            quotes=self.quotes,
+            support=self.support,
+            archive=self.archive,
+            notices=self.notices,
+        )
 
 
 def _asker(deps: LookupDeps) -> Asker:
@@ -152,6 +163,9 @@ def _read(ask: Asker) -> Callable[[ToolContext, ReadSource], Awaitable[SourceRea
             if checked is None:
                 return reading.reply()
             reading.quotes.append(checked)
+        if arguments.statement is not None:
+            supported = support_call(asked, arguments.statement, arguments.subject, reading.quotes)
+            reading.support = await reading.kept(supported)
         if arguments.archive:
             reading.archive = await reading.kept(archive_call(asked, str(arguments.url)))
         return reading.reply()

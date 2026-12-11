@@ -76,6 +76,7 @@ export const GATE_LABELS: Record<string, string> = {
   STATED: "Every name and number given is in a quote",
   QUOTES: "Quotes found in the source",
   SOURCE: "Source graded and its licence allows it",
+  SUPPORT: "Every claim it makes is stated by its quotes",
   DUPLICATE: "Not a duplicate of a fact held",
   NOVELTY: "Adds to what the section says"
 };

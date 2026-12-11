@@ -10,7 +10,13 @@ from app.core.mcp_scopes import CONTRIBUTE_SCOPE, READ_SCOPE
 from app.research.base import ContractModel, HttpsUrl
 from app.research.crafts import SLUG_MAX_CHARS
 from app.research.evidence import DOI_PATTERN, SEARCH_QUERY_MAX_CHARS
-from app.research.knowledge_writes import PROPOSAL_QUOTES_MAX, ProposedQuote
+from app.research.knowledge_writes import (
+    PROPOSAL_QUOTES_MAX,
+    STATEMENT_MAX_CHARS,
+    STATEMENT_MIN_CHARS,
+    ProposalSubject,
+    ProposedQuote,
+)
 from app.services.lookup_subjects import HeldSubject
 from app.services.source_lookup_models import (
     ArchivedSource,
@@ -20,6 +26,7 @@ from app.services.source_lookup_models import (
     QuoteCheck,
     SourceHit,
     SourceText,
+    StatementSupport,
 )
 
 from .mcp_tool_base import Arguments
@@ -49,6 +56,7 @@ NAME_MAX_CHARS = 200
 AROUND_MAX_CHARS = 200
 ONE_ADDRESS = "give the source's url or its doi, one of them"
 ARCHIVE_NEEDS_URL = "archive saves a page by its address: give its url"
+STATEMENT_NEEDS_QUOTES = "statement is tested against the quotes that pass: give its quotes too"
 ONE_KEY = {
     COMPOUND: "give the compound's name or its PubChem cid as id, one of them",
     ENTITY: "give the item's name or its Wikidata qid as id, one of them",
@@ -104,6 +112,15 @@ class ReadSource(Arguments):
         description="Quotes to check as the QUOTES gate will, each {text (verbatim), locator}",
     )
     archive: bool = Field(default=False, description="True also has the Wayback Machine save the page")
+    statement: str | None = Field(
+        default=None,
+        min_length=STATEMENT_MIN_CHARS,
+        max_length=STATEMENT_MAX_CHARS,
+        description="A fact's statement to test, as the SUPPORT gate will, against the quotes that pass",
+    )
+    subject: ProposalSubject | None = Field(
+        default=None, description="The statement's craft or category {kind, slug}, given to its judge"
+    )
 
     @model_validator(mode="after")
     def _one_address(self) -> Self:
@@ -111,6 +128,8 @@ class ReadSource(Arguments):
             raise ValueError(ONE_ADDRESS)
         if self.archive and self.url is None:
             raise ValueError(ARCHIVE_NEEDS_URL)
+        if self.statement is not None and not self.quotes:
+            raise ValueError(STATEMENT_NEEDS_QUOTES)
         return self
 
     def wants_text(self) -> bool:
@@ -158,6 +177,7 @@ class SourceReading(ContractModel):
     schema_version: Literal[1] = 1
     text: SourceText | None = None
     quotes: list[QuoteCheck] = Field(default_factory=list)
+    support: StatementSupport | None = None
     archive: ArchivedSource | None = None
     notices: list[str] = Field(default_factory=list)
 

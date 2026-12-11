@@ -19,6 +19,7 @@ from app.research.embedding import TextEmbedder
 from app.research.evidence import SourceDocument
 from app.research.evidence_pack import EvidencePack
 from app.research.judge_ladder import JudgeLadder
+from app.research.review_switch import WAITING_STATUS
 from app.research.write_back import ClaimWriteBack, FoundBy, WriteBackResult
 from app.retrieval.indexing import EmbeddedCounts, embed_written
 
@@ -49,6 +50,8 @@ logger = logging.getLogger(__name__)
 NOTHING_EMBEDDED = EmbeddedCounts(claims=0, chunks=0)
 COMPARED_KEY = "compared"
 SKIPPED_SHOWN_CHARS = 160
+SUGGESTED_HOLD = "suggested for {craft}: it {reason}"
+UNSUPPORTED_HOLD = "the SUPPORT gate found its quotes may not state it"
 WRITERS: Mapping[str, str] = MappingProxyType(
     {"ANSWER": "answer {answer_id}", "BACKGROUND": "the coverage job", "VOICE": "a voice turn"}
 )
@@ -171,8 +174,16 @@ async def write_through_gates(
 ) -> GatedWrite:
     gated = await gate_write_back(session, claims, documents, embed=embed, judge=judge)
     placed = await research_placement(session)
-    results = await SqlClaimWriter(session, status=placed.status).write(gated.claims)
-    held = frozenset(claim.dedupe_key for claim in gated.claims if claim.held_because is not None)
+    unsupported = frozenset(key for key, run in gated.runs.items() if run.held_at is not None)
+    results = [
+        *await SqlClaimWriter(session, status=placed.status).write(
+            [claim for claim in gated.claims if claim.dedupe_key not in unsupported]
+        ),
+        *await SqlClaimWriter(session, status=WAITING_STATUS).write(
+            [claim for claim in gated.claims if claim.dedupe_key in unsupported]
+        ),
+    ]
+    held = unsupported | {claim.dedupe_key for claim in gated.claims if claim.held_because is not None}
     checked_at = datetime.now(UTC)
     filed = [result for result in results if result.dedupe_key not in held]
     waiting = [result for result in results if result.dedupe_key in held]
@@ -219,11 +230,12 @@ def _log_skipped(writer: str, skipped: Sequence[SkippedSentence]) -> None:
 def _log_held(writer: str, held: Sequence[ClaimWriteBack]) -> None:
     for claim in held:
         logger.info(
-            "%s held '%s' for a reviewer, suggested for %s: it %s",
+            "%s held '%s' for a reviewer: %s",
             writer,
             claim.text[:SKIPPED_SHOWN_CHARS],
-            claim.craft_slug,
-            claim.held_because,
+            UNSUPPORTED_HOLD
+            if claim.held_because is None
+            else SUGGESTED_HOLD.format(craft=claim.craft_slug, reason=claim.held_because),
         )
 
 

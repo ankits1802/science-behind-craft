@@ -19,6 +19,12 @@ fact, or a unit of a delivered component.
 - A fact rests on up to 5 sources, each with up to 6 quotes, each quote given once.
 - Every number, formula, name, colour, cause and comparison the fact states is in one of its
   quotes.
+- The quotes state every claim the statement makes, each in words of one quote; the subject is
+  context, so a quote need not name the craft its source is about. A claim no quote states (a cup
+  where the quote names only artefacts, all printers where it says some, a cause it does not give)
+  is held for a reviewer or refused by the SUPPORT gate, naming the claim: add the quote that states
+  it, or narrow the statement. `read_source` with the fact's `statement` tests it first (decision
+  0278).
 - Every local name in a fact appears in a quote, spelt as the quote spells it.
 - Tables are read: quote the row as it stands (`Date of Filing | 15-10-2025`). A table the page's
   main text leaves out is read too, each row after the text as `| cell | cell |`.

@@ -27,6 +27,7 @@ __all__ = [
     "PROPOSAL_SOURCES_MAX",
     "PROPOSAL_SUBJECT_KINDS",
     "STATEMENT_MAX_CHARS",
+    "STATEMENT_MIN_CHARS",
     "FactProposal",
     "GateReport",
     "ProposalReply",

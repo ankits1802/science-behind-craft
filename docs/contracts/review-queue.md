@@ -160,8 +160,9 @@ Each item has `id`, `kind`, `origin`, `submittedAt`, `craft {slug, name, path}` 
 
 - `fact`: `statement`, `field`, `fields`, `status`, `level`, `sourcesDiffer`, `concept {name,
   type}`, `sources [{title, url, licence, reliability, quotes [{text, locator}]}]` and `gates
-  [{gate, passed, reasons, model, related [{id, text}]}]` in gate order (QUOTES, SOURCE,
-  DUPLICATE, NOVELTY); `related` are the held facts a gate compared it with; a held write-back
+  [{gate, passed, reasons, model, related [{id, text}]}]` in gate order (QUOTES, SOURCE, SUPPORT,
+  DUPLICATE, NOVELTY); a SUPPORT check that failed under `HOLD` (decision 0278) is why the fact
+  waits, and its reasons name each claim its quotes do not state; `related` are the held facts a gate compared it with; a held write-back
   (decision 0136) also carries `held {reason, suggestedCraft}`, read from its `live_research_held`
   event, else `held` is `null` (the web accepts it absent).
 - `component`: the proposal (`label`, `title`, `description`, `kind`, `field`, `fields`,

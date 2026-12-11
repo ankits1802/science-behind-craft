@@ -17,6 +17,7 @@ from app.models import User
 from app.research.knowledge_writes import FactProposal, ProposalReply
 from app.research.layout_proposals import LayoutProposalDraft, LayoutProposalResult
 from app.research.review_switch import CONTRIBUTION, ReviewSwitchUpdate, ReviewSwitchView
+from app.research.support_modes import SupportSwitchUpdate, SupportSwitchView
 from app.services import app_settings, audit
 from app.services.own_proposals import require_terms
 from app.services.page_layout_proposals import propose_layout
@@ -28,6 +29,7 @@ switch_keeper = require(Capability.REVIEW_CONTRIBUTIONS)
 
 CHECKS_UNAVAILABLE = "The checks could not run just now; nothing was stored. Try again in a minute."
 SWITCH_ACTION = "settings.review_switch_updated"
+SUPPORT_ACTION = "settings.support_gate_updated"
 
 
 @router.post("/facts")
@@ -90,6 +92,32 @@ async def set_review_switch(
     )
     await session.commit()
     return ReviewSwitchView(current=switch)
+
+
+@router.get("/support-gate")
+async def get_support_gate(
+    _: User = Depends(switch_keeper), session: AsyncSession = Depends(get_session)
+) -> SupportSwitchView:
+    return SupportSwitchView(current=await app_settings.support_switch(session))
+
+
+@router.put("/support-gate")
+async def set_support_gate(
+    body: SupportSwitchUpdate,
+    actor: User = Depends(switch_keeper),
+    session: AsyncSession = Depends(get_session),
+) -> SupportSwitchView:
+    switch = await app_settings.set_support_switch(session, body, actor.id)
+    await audit.record(
+        session,
+        action=SUPPORT_ACTION,
+        actor=actor,
+        target_type="AppSetting",
+        target_id=app_settings.SUPPORT_SWITCH,
+        detail={"modes": switch.stored()},
+    )
+    await session.commit()
+    return SupportSwitchView(current=switch)
 
 
 def _refusal_status(error: Refused) -> int:
