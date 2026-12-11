@@ -2,19 +2,24 @@
 set -euo pipefail
 
 COMMIT='^[0-9a-f]{40}$'
+ORDER="$(dirname "${BASH_SOURCE[0]}")/../../scripts/release_order.sh"
 
 say() { printf '%s\n' "$*"; }
 
 [[ "$WAIT_SECONDS" =~ ^[0-9]+$ ]] || { say "::error::wait-seconds must be a whole number of seconds"; exit 1; }
 [ -z "$EXPECTED" ] || [[ "$EXPECTED" =~ $COMMIT ]] || { say "::error::commit must be a full commit id"; exit 1; }
 
+current() {
+  if [[ "$1" =~ $COMMIT ]]; then bash "$ORDER" current "$1"; else say "$1"; fi
+}
+
 web_commit() {
-  curl -fsS -m 15 -H 'cache-control: no-cache' "$ORIGIN/api/version" 2> /dev/null | jq -r '.commit // empty' 2> /dev/null || true
+  current "$(curl -fsS -m 15 -H 'cache-control: no-cache' "$ORIGIN/api/version" 2> /dev/null | jq -r '.commit // empty' 2> /dev/null || true)"
 }
 
 api_release() {
   [ -n "${API_ORIGIN:-}" ] || return 0
-  curl -fsS -m 15 -H 'cache-control: no-cache' "$API_ORIGIN/health" 2> /dev/null | jq -r '.release // empty' 2> /dev/null || true
+  current "$(curl -fsS -m 15 -H 'cache-control: no-cache' "$API_ORIGIN/health" 2> /dev/null | jq -r '.release // empty' 2> /dev/null || true)"
 }
 
 held() {
