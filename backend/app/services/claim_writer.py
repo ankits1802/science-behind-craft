@@ -5,14 +5,15 @@ import uuid
 from collections.abc import Sequence
 from dataclasses import dataclass
 
-from sqlalchemy import ColumnElement, and_, func, select, update
+from sqlalchemy import ColumnElement, and_, exists, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
 from app.data.craft_master_loader import ID_NAMESPACE
-from app.models import Claim, ClaimSource, Concept, Craft, Process, ProcessStage, ReviewEvent
+from app.models import CandidateCheck, Claim, ClaimSource, Concept, Craft, Process, ProcessStage, ReviewEvent
 from app.models.science import live_process
+from app.research.candidate_gates import SUPPORT_GATE
 from app.research.quotes import quote_key
 from app.research.review_switch import WAITING_STATUS
 from app.research.storable import storable_text
@@ -163,6 +164,7 @@ class SqlClaimWriter:
                 Claim.id == claim_id,
                 Claim.status == HELD_WRITE_BACK_STATUS,
                 Claim.origin == WRITE_BACK_ORIGIN,
+                ~_held_unsupported(),
             )
             .values(status=self._status)
             .returning(Claim.id)
@@ -275,6 +277,14 @@ async def _named_concept(
         if found is not None:
             return found
     return None
+
+
+def _held_unsupported() -> ColumnElement[bool]:
+    return exists().where(
+        CandidateCheck.claimId == Claim.id,
+        CandidateCheck.gate == SUPPORT_GATE,
+        CandidateCheck.passed.is_(False),
+    )
 
 
 def _event(

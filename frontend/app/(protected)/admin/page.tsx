@@ -3,8 +3,8 @@
 import { ArrowRight } from "lucide-react";
 
 import { HiddenFactsCard } from "@/components/admin/HiddenFactsCard";
+import { OriginModesCard } from "@/components/admin/OriginModesCard";
 import { PageRefreshCard } from "@/components/admin/PageRefreshCard";
-import { ReviewSwitchCard } from "@/components/admin/ReviewSwitchCard";
 import { SiteBuildCard } from "@/components/admin/SiteBuildCard";
 import { VoiceSettingsCard } from "@/components/admin/VoiceSettingsCard";
 import { useAuth } from "@/components/AuthProvider";
@@ -14,6 +14,8 @@ import { StatusBadge } from "@/components/StatusBadge";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { byCount } from "@/lib/format";
 import { canAccessRoute, canManageAccessRoster, canManageRouting } from "@/lib/permissions";
+import { REVIEW_SWITCH_SETTING } from "@/lib/reviewSwitchContract";
+import { SUPPORT_GATE_SETTING } from "@/lib/supportGateContract";
 
 type HubTool = { href: string; title: string; note: string };
 
@@ -62,7 +64,8 @@ export default function SettingsHubPage() {
           ))}
         </ul>
       </nav>
-      <ReviewSwitchCard />
+      <OriginModesCard setting={REVIEW_SWITCH_SETTING} />
+      <OriginModesCard setting={SUPPORT_GATE_SETTING} />
       <VoiceSettingsCard />
       <SiteBuildCard />
       <PageRefreshCard />

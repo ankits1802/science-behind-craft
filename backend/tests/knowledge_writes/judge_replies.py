@@ -2,7 +2,7 @@ import uuid
 from collections.abc import Sequence
 from typing import Any
 
-__all__ = ["DETAIL", "added_reason", "compared", "verdict"]
+__all__ = ["DETAIL", "added_reason", "claimed", "compared", "support_reply", "verdict"]
 
 DETAIL = "the number of dips"
 
@@ -41,3 +41,18 @@ def verdict(
 
 def added_reason(said: str) -> str:
     return f"it states what the held facts do not: {DETAIL}. {said}"
+
+
+def claimed(
+    claim: str, status: str = "STATED", *, evidence: Sequence[tuple[int, str]] = (), reason: str = "Said so."
+) -> dict[str, Any]:
+    return {
+        "claim": claim,
+        "status": status,
+        "evidence": [{"quote": number, "words": words} for number, words in evidence],
+        "reason": reason,
+    }
+
+
+def support_reply(*verdicts: tuple[str, Sequence[dict[str, Any]]]) -> dict[str, Any]:
+    return {"verdicts": [{"candidate": ref, "claims": list(claims)} for ref, claims in verdicts]}

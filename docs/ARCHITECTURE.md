@@ -211,8 +211,9 @@ Every new fact, whatever its origin, is a candidate: the site, the Knowledge API
 server (`POST /api/mcp`, decisions 0103 and 0111) and the research write-back take one path
 (`docs/contracts/knowledge-writes.md`). A proposed fact is checked at the door for its shape, its
 subject, its idempotency key and the hour's allowance, stored `QUEUED` and answered at once with a
-ticket; the contribution worker `kv-contributions` then runs the four gates in order (QUOTES, SOURCE,
-DUPLICATE, NOVELTY) off the request. The review switch (`knowledge.review_switch`, per origin) and
+ticket; the contribution worker `kv-contributions` then runs the gates in order (QUOTES, SOURCE,
+SUPPORT where its per-origin mode `knowledge.support_gate` is on, DUPLICATE, NOVELTY; decision 0278)
+off the request. The review switch (`knowledge.review_switch`, per origin) and
 the contributor's trust tier decide whether a fact that passed goes live at once or waits in the
 review queue for a Professor or Admin (`docs/contracts/review-queue.md`). An agent signs in with
 OAuth 2.1 (`docs/contracts/mcp-oauth.md`); open work, reservations and the method served over MCP

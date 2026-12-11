@@ -318,6 +318,7 @@ flowchart LR
 | [0273](0273-one-reader-for-the-gate-the-upkeep-and-curation-an-escaped-pipe-matches-and-one-reading-fails-no-source-whole.md) | One reader for the gate, the upkeep and curation; an escaped pipe matches; and one reading fails no source whole | · |
 | [0274](0274-a-release-named-by-its-id-before-the-rewrite-is-read-by-its-id-now-and-no-commit-credits-a-co-author-or-a-tool.md) | A release named by its id before the 2026-12-11 history rewrite is read by its id now, and no commit or pull request description credits a co-author or a tool | · |
 | [0276](0276-a-master-admin-sees-and-decides-their-own-waiting-items-and-stages-their-own-pictures-over-mcp.md) | A Master Admin sees and decides their own waiting items, and stages the decision on their own pictures over MCP | · |
+| [0278](0278-a-fact-s-quotes-must-state-what-it-says-checked-by-a-support-gate-held-or-refused-by-origin.md) | A fact's quotes must state what it says, checked by a SUPPORT gate that holds or refuses by origin | · |
 
 ## How this document is kept true
 

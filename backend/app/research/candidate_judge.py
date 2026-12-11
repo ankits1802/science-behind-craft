@@ -25,6 +25,7 @@ from .untrusted import untrusted_block
 
 __all__ = [
     "COMPARE_SYSTEM_PROMPT",
+    "DATA_RULE",
     "NOVELTY_SYSTEM_PROMPT",
     "JudgeAsk",
     "JudgeRequest",
@@ -33,6 +34,7 @@ __all__ = [
     "parsed_comparisons",
     "parsed_new_details",
     "parsed_novelty",
+    "validated_reply",
 ]
 
 DATA_RULE = (
@@ -162,7 +164,7 @@ def novelty_request(asks: Sequence[JudgeAsk]) -> JudgeRequest:
 
 
 def parsed_comparisons(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> dict[str, list[FactComparison]]:
-    parsed = _validated(_Comparisons, reply, "comparison")
+    parsed = validated_reply(_Comparisons, reply, "comparison")
     asked = {(ask.candidate.ref, fact.id) for ask in asks for fact in ask.held}
     answered: dict[tuple[str, uuid.UUID], FactComparison] = {}
     for item in parsed.comparisons:
@@ -182,7 +184,7 @@ def parsed_comparisons(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> di
 
 
 def parsed_novelty(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> dict[str, NoveltyVerdict]:
-    parsed = _validated(_Verdicts, reply, "novelty")
+    parsed = validated_reply(_Verdicts, reply, "novelty")
     held = {ask.candidate.ref: {fact.id for fact in ask.held} for ask in asks}
     found: dict[str, NoveltyVerdict] = {}
     for item in parsed.verdicts:
@@ -204,7 +206,7 @@ def parsed_novelty(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> dict[s
 
 
 def parsed_new_details(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> dict[str, tuple[str, ...]]:
-    parsed = _validated(_Verdicts, reply, "novelty")
+    parsed = validated_reply(_Verdicts, reply, "novelty")
     asked = {ask.candidate.ref for ask in asks}
     found: dict[str, tuple[str, ...]] = {}
     for item in parsed.verdicts:
@@ -218,7 +220,7 @@ def parsed_new_details(reply: Mapping[str, Any], asks: Sequence[JudgeAsk]) -> di
     return found
 
 
-def _validated(kind: type[ContractModel], reply: Mapping[str, Any], what: str) -> Any:
+def validated_reply(kind: type[ContractModel], reply: Mapping[str, Any], what: str) -> Any:
     try:
         return kind.model_validate(reply)
     except ValidationError as error:

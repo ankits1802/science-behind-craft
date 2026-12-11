@@ -136,8 +136,11 @@ them all), the design system
 
 - A fact is queued, never checked while you wait: `propose_facts` answers at once with a proposal
   id and its state, `QUEUED`, for each fact. The gates then fetch every source and re-find every
-  quote, grade the source and read its licence, refuse a fact the subject already holds or one that
-  adds nothing to its section, and keep a disagreement with a held fact as sources differ.
+  quote, grade the source and read its licence, test (SUPPORT, where it is switched on) that each
+  claim the fact makes is said by its quotes, refuse a fact the subject already holds or one that
+  adds nothing to its section, and keep a disagreement with a held fact as sources differ. What
+  SUPPORT asks of the quotes is in `quotes.md`; a fact it fails waits for a reviewer or is refused,
+  and its reasons name each claim that lacks a quote.
 - `get_proposal` with the id says `QUEUED` (with how many proposals are ahead), `CHECKING`, `DONE`
   with the reply (published, waiting for a reviewer or refused, each gate's reasons and the fact's
   id), or `FAILED` when the checks could not run after five tries: nothing was stored, so send it
@@ -230,7 +233,8 @@ for them before any search of your own.
   cite. Copy every quote from these passages.
 - `read_source` with `quotes`, before you propose them: the QUOTES gate's own verdict on each. A
   failure shows the nearest passage and how much of the quote it holds; mend the quote from the
-  passage.
+  passage. Add the fact's `statement` (and its `subject`) to test it as SUPPORT will on the quotes
+  that pass: each claim's status and the quote words stating it; the judge's cost counts as yours.
 - `read_source` with `archive` true and a page's address: the Wayback Machine saves it and the
   reply gives the snapshot to cite beside the live page.
 - `lookup` with `kind` compound and a name, synonym, formula or PubChem CID as `id`: the PubChem
@@ -470,7 +474,7 @@ job in order.
   themes, and preview again. It runs every check `propose_page` runs on each part, with the same
   reason and the tool that fixes it, so a part it shows passes them and a part it refuses would be
   refused; only the checks that need a model or a live read of the sources wait for `propose_page`
-  (a fact's gates, a structure item's QUOTES, SOURCE, DUPLICATE and NOVELTY, a section's FAITHFUL
+  (a fact's gates, a structure item's QUOTES, SOURCE, SUPPORT, DUPLICATE and NOVELTY, a section's FAITHFUL
   judge). A layout
   placing a label nothing makes is refused, the components the same bundle failed to make among
   them, and a published layout naming one is reported as a listed layout part: build each in the

@@ -5,6 +5,7 @@ from typing import Literal
 from pydantic import Field
 
 from app.research.base import ContractModel, absent
+from app.research.fact_support import CLAIM_STATUSES, ClaimFinding
 from app.research.vocabulary import TrustTier
 
 __all__ = [
@@ -25,6 +26,7 @@ __all__ = [
     "QuoteCheck",
     "SourceHit",
     "SourceText",
+    "StatementSupport",
 ]
 
 LOOKUP_SCHEMA_VERSION = 1
@@ -118,6 +120,17 @@ class QuoteCheck(ContractModel):
     held: bool
     licence: str | None = None
     open_licence: bool
+
+
+class StatementSupport(ContractModel):
+    schema_version: Literal[1] = LOOKUP_SCHEMA_VERSION
+    statement: str
+    verdict: Literal[*CLAIM_STATUSES]
+    passed: bool
+    reasons: list[str]
+    model: str | None = None
+    quotes: list[str] = Field(default_factory=list)
+    claims: list[ClaimFinding] = Field(default_factory=list)
 
 
 class Hazards(ContractModel):

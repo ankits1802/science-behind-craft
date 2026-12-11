@@ -65,14 +65,25 @@ class FakeEmbedder:
 
 
 class FakeJudge:
-    def __init__(self, *replies: Mapping[str, Any]) -> None:
+    def __init__(self, *replies: Mapping[str, Any], model: str = JUDGE_MODEL) -> None:
         self.replies = [dict(reply) for reply in replies]
         self.calls: list[dict[str, Any]] = []
+        self.model = model
 
     async def __call__(self, *, system: str, user: str, schema: Mapping[str, Any]) -> StructuredReply:
         self.calls.append({"system": system, "user": user, "schema": dict(schema)})
         reply = self.replies.pop(0)
-        return StructuredReply(text=json.dumps(reply), degraded=False, model=JUDGE_MODEL)
+        return StructuredReply(text=json.dumps(reply), degraded=False, model=self.model)
+
+
+class DownJudge:
+    def __init__(self, failure: Exception) -> None:
+        self.failure = failure
+        self.calls = 0
+
+    async def __call__(self, *, system: str, user: str, schema: Mapping[str, Any]) -> StructuredReply:
+        self.calls += 1
+        raise self.failure
 
 
 class FakeHeldFacts:

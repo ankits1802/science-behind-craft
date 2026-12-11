@@ -48,6 +48,7 @@ __all__ = [
     "NOVELTY_LEFT_UNJUDGED",
     "GateRun",
     "HeldFacts",
+    "LadderAnswer",
     "LaterGates",
     "NoveltyFailure",
     "asked_judges",
@@ -55,6 +56,7 @@ __all__ = [
     "candidate_vectors",
     "first_gates",
     "gate_run",
+    "ladder_answer",
     "later_gates",
 ]
 
@@ -84,14 +86,19 @@ class GateRun:
     candidate: Candidate
     outcomes: tuple[GateOutcome, ...]
     vector: list[float] | None = None
+    holding: frozenset[str] = frozenset()
 
     @property
     def passed(self) -> bool:
-        return all(outcome.passed for outcome in self.outcomes)
+        return self.refused_at is None
 
     @property
     def refused_at(self) -> GateOutcome | None:
-        return next((outcome for outcome in self.outcomes if not outcome.passed), None)
+        return next((o for o in self.outcomes if not o.passed and o.gate not in self.holding), None)
+
+    @property
+    def held_at(self) -> GateOutcome | None:
+        return next((o for o in self.outcomes if not o.passed and o.gate in self.holding), None)
 
     @property
     def differs_from(self) -> list[uuid.UUID]:
@@ -136,10 +143,16 @@ def first_gates(candidate: Candidate, sources: Sequence[CitedSource]) -> tuple[G
     return quoted, source_gate(candidate.statement, candidate.field, sources)
 
 
-def gate_run(candidate: Candidate, first: Sequence[GateOutcome], later: LaterGates | None) -> GateRun:
+def gate_run(
+    candidate: Candidate,
+    first: Sequence[GateOutcome],
+    later: LaterGates | None,
+    *,
+    holding: frozenset[str] = frozenset(),
+) -> GateRun:
     if later is None:
-        return GateRun(candidate, tuple(first))
-    return GateRun(candidate, (*first, *later.outcomes), later.vector)
+        return GateRun(candidate, tuple(first), holding=holding)
+    return GateRun(candidate, (*first, *later.outcomes), later.vector, holding)
 
 
 async def later_gates(
@@ -284,14 +297,28 @@ async def _novelty_verdicts(
         return {}, None
 
 
+@dataclass(frozen=True)
+class LadderAnswer[T]:
+    found: T
+    model: str | None
+    rest: tuple[StructuredModel, ...]
+
+
 async def asked_judges[T](
     ladder: Sequence[StructuredModel], request: JudgeRequest, parse: Callable[[dict[str, Any]], T]
 ) -> tuple[T, str | None]:
+    answer = await ladder_answer(ladder, request, parse)
+    return answer.found, answer.model
+
+
+async def ladder_answer[T](
+    ladder: Sequence[StructuredModel], request: JudgeRequest, parse: Callable[[dict[str, Any]], T]
+) -> LadderAnswer[T]:
     failure: ExternalFailure | None = None
-    for judge in ladder:
+    for at, judge in enumerate(ladder):
         reply = await judge(system=request.system, user=request.user, schema=request.schema)
         try:
-            return parse(reply_object(reply)), reply.model
+            return LadderAnswer(parse(reply_object(reply)), reply.model, tuple(ladder[at + 1 :]))
         except ExternalFailure as refused:
             failure = refused
     if failure is None:

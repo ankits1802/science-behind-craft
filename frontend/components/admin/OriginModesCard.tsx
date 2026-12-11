@@ -9,29 +9,12 @@ import { SegmentedChoice } from "@/components/ui/SegmentedChoice";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { apiErrorMessage } from "@/lib/api";
 import { canReviewContributions } from "@/lib/permissions";
-import {
-  defaultHint,
-  fetchReviewSwitch,
-  isDefault,
-  MODE_LABELS,
-  ORIGIN_COPY,
-  PROPOSAL_ORIGINS,
-  setReviewSwitch,
-  SWITCH_MODES,
-  type ProposalOrigin,
-  type ReviewSwitch,
-  type ReviewSwitchView,
-  type SwitchMode
-} from "@/lib/reviewSwitchContract";
+import { isDefault, modeHint, ORIGIN_COPY, PROPOSAL_ORIGINS, type OriginModesSetting, type OriginModesView, type ProposalOrigin } from "@/lib/reviewSwitchContract";
 
-const MODE_OPTIONS = SWITCH_MODES.map((value) => ({ value, label: MODE_LABELS[value] }));
-const LOAD_FAILED = "Couldn't read the review settings. Reload the page to try again.";
-const SAVE_FAILED = "Couldn't change the review setting. Try again.";
-
-export function ReviewSwitchCard() {
+export function OriginModesCard<M extends string>({ setting }: { setting: OriginModesSetting<M> }) {
   const { user } = useAuth();
   const allowed = canReviewContributions(user);
-  const [view, setView] = useState<ReviewSwitchView | null>(null);
+  const [view, setView] = useState<OriginModesView<M> | null>(null);
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -39,46 +22,46 @@ export function ReviewSwitchCard() {
   useEffect(() => {
     if (!allowed) return;
     let cancelled = false;
-    fetchReviewSwitch()
+    setting
+      .load()
       .then((found) => {
         if (!cancelled) setView(found);
       })
       .catch((cause) => {
-        if (!cancelled) setError(apiErrorMessage(cause, LOAD_FAILED));
+        if (!cancelled) setError(apiErrorMessage(cause, setting.loadFailed));
       });
     return () => {
       cancelled = true;
     };
-  }, [allowed]);
+  }, [allowed, setting]);
 
   if (!allowed) return null;
 
-  async function change(next: Partial<ReviewSwitch>) {
+  async function change(next: Partial<Record<ProposalOrigin, M>>) {
     setBusy(true);
     setSaved(false);
     setError(null);
     try {
-      setView(await setReviewSwitch(next));
+      setView(await setting.save(next));
       setSaved(true);
     } catch (cause) {
-      setError(apiErrorMessage(cause, SAVE_FAILED));
+      setError(apiErrorMessage(cause, setting.saveFailed));
     } finally {
       setBusy(false);
     }
   }
 
+  const titleId = `${setting.id}-title`;
   return (
-    <section aria-labelledby="review-switch-title" className="mt-section grid gap-5 border-t border-rule pt-6" data-testid="review-switch">
+    <section aria-labelledby={titleId} className="mt-section grid gap-5 border-t border-rule pt-6" data-testid={setting.id}>
       <div className="grid max-w-measure gap-2">
-        <h2 id="review-switch-title" className="font-headline text-h3 text-ink-1">
-          Review of new facts
+        <h2 id={titleId} className="font-headline text-h3 text-ink-1">
+          {setting.title}
         </h2>
-        <p className="font-ui text-ui text-ink-2">
-          Every new fact passes the automatic checks first. Choose whether it then goes live and is reviewed after, or waits for a Professor or Admin. A Professor&apos;s, Admin&apos;s or Master Admin&apos;s own fact is approved at once either way.
-        </p>
+        <p className="font-ui text-ui text-ink-2">{setting.intro}</p>
       </div>
-      {view ? <SwitchRows view={view} busy={busy} onChange={(origin, mode) => void change({ [origin]: mode })} /> : null}
-      {!view && !error ? <Skeleton shape="lede" label="Reading the review settings" /> : null}
+      {view ? <ModeRows setting={setting} view={view} busy={busy} onChange={(origin, mode) => void change({ [origin]: mode } as Partial<Record<ProposalOrigin, M>>)} /> : null}
+      {!view && !error ? <Skeleton shape="lede" label={setting.reading} /> : null}
       {view ? (
         <ActionGroup align="start">
           <Button variant="quiet" disabled={busy || isDefault(view)} onClick={() => void change(view.defaults)}>
@@ -98,7 +81,15 @@ export function ReviewSwitchCard() {
   );
 }
 
-function SwitchRows({ view, busy, onChange }: { view: ReviewSwitchView; busy: boolean; onChange: (origin: ProposalOrigin, mode: SwitchMode) => void }) {
+type RowsProps<M extends string> = {
+  setting: OriginModesSetting<M>;
+  view: OriginModesView<M>;
+  busy: boolean;
+  onChange: (origin: ProposalOrigin, mode: M) => void;
+};
+
+function ModeRows<M extends string>({ setting, view, busy, onChange }: RowsProps<M>) {
+  const options = setting.modes.map((value) => ({ value, label: setting.labels[value] }));
   return (
     <dl className="grid gap-5">
       {PROPOSAL_ORIGINS.map((origin) => (
@@ -106,14 +97,14 @@ function SwitchRows({ view, busy, onChange }: { view: ReviewSwitchView; busy: bo
           <dt className="grid gap-1">
             <span className="font-ui text-h4 text-ink-1">{ORIGIN_COPY[origin].label}</span>
             <span className="font-ui text-label text-ink-2">{ORIGIN_COPY[origin].covers}</span>
-            <span className="font-ui text-caption text-ink-3">{defaultHint(view, origin)}</span>
+            <span className="font-ui text-caption text-ink-3">{modeHint(view, origin, setting.labels)}</span>
           </dt>
           <dd>
             <SegmentedChoice
-              label={`${ORIGIN_COPY[origin].label}: when a new fact goes live`}
+              label={`${ORIGIN_COPY[origin].label}: ${setting.choice}`}
               value={view.current[origin]}
-              options={MODE_OPTIONS}
-              onChange={(next) => onChange(origin, next as SwitchMode)}
+              options={options}
+              onChange={(next) => onChange(origin, next as M)}
               disabled={busy}
             />
           </dd>

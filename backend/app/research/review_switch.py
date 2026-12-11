@@ -3,7 +3,7 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass
 from types import MappingProxyType
-from typing import Any, Literal
+from typing import Any, ClassVar, Literal
 
 from pydantic import ValidationError
 
@@ -28,6 +28,8 @@ __all__ = [
     "SWITCH_MODES",
     "WAITING",
     "WAITING_STATUS",
+    "OriginModes",
+    "OriginModesUpdate",
     "Placement",
     "ProposalOrigin",
     "ProposalOutcome",
@@ -37,6 +39,7 @@ __all__ = [
     "SwitchMode",
     "placement",
     "refused_placement",
+    "stored_modes",
     "stored_switch",
 ]
 
@@ -64,30 +67,37 @@ SwitchMode = Literal[*SWITCH_MODES]
 ProposalOutcome = Literal[*PROPOSAL_OUTCOMES]
 
 
-class ReviewSwitch(ContractModel):
-    research: SwitchMode = SWITCH_DEFAULTS[RESEARCH]
-    contribution: SwitchMode = SWITCH_DEFAULTS[CONTRIBUTION]
-    agent: SwitchMode = SWITCH_DEFAULTS[AGENT]
+class OriginModes(ContractModel):
+    setting: ClassVar[str] = "review switch"
+    modes: ClassVar[tuple[str, ...]] = SWITCH_MODES
 
     def mode(self, origin: str) -> str:
         if origin not in PROPOSAL_ORIGINS:
-            raise InvalidInput(f"No review switch is kept for the origin {origin!r}")
+            raise InvalidInput(f"No {self.setting} is kept for the origin {origin!r}")
         return str(getattr(self, origin.lower()))
 
     def stored(self) -> dict[str, str]:
         return {origin: self.mode(origin) for origin in PROPOSAL_ORIGINS}
 
 
-class ReviewSwitchUpdate(ContractModel):
-    research: SwitchMode | None = None
-    contribution: SwitchMode | None = None
-    agent: SwitchMode | None = None
-
-    def applied_to(self, current: ReviewSwitch) -> ReviewSwitch:
+class OriginModesUpdate(ContractModel):
+    def applied_to[T: OriginModes](self, current: T) -> T:
         changes = {
             name: value for name, value in self.model_dump(by_alias=False).items() if value is not None
         }
         return current.model_copy(update=changes)
+
+
+class ReviewSwitch(OriginModes):
+    research: SwitchMode = SWITCH_DEFAULTS[RESEARCH]
+    contribution: SwitchMode = SWITCH_DEFAULTS[CONTRIBUTION]
+    agent: SwitchMode = SWITCH_DEFAULTS[AGENT]
+
+
+class ReviewSwitchUpdate(OriginModesUpdate):
+    research: SwitchMode | None = None
+    contribution: SwitchMode | None = None
+    agent: SwitchMode | None = None
 
 
 class ReviewSwitchView(ContractModel):
@@ -122,13 +132,17 @@ def refused_placement() -> Placement:
 
 
 def stored_switch(value: Any) -> ReviewSwitch:
+    return stored_modes(ReviewSwitch, value)
+
+
+def stored_modes[T: OriginModes](kind: type[T], value: Any) -> T:
     if value is None:
-        return ReviewSwitch()
+        return kind()
     if not isinstance(value, Mapping) or not set(value) <= set(PROPOSAL_ORIGINS):
-        raise InvalidInput(f"The stored review switch {value!r} names origins outside {PROPOSAL_ORIGINS}")
+        raise InvalidInput(f"The stored {kind.setting} {value!r} names origins outside {PROPOSAL_ORIGINS}")
     try:
-        return ReviewSwitch.model_validate({origin.lower(): mode for origin, mode in value.items()})
+        return kind.model_validate({origin.lower(): mode for origin, mode in value.items()})
     except ValidationError as error:
         raise InvalidInput(
-            f"The stored review switch {value!r} holds a mode outside {SWITCH_MODES}"
+            f"The stored {kind.setting} {value!r} holds a mode outside {kind.modes}"
         ) from error

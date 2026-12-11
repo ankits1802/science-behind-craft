@@ -20,6 +20,12 @@ from app.providers.spend_settings import (
 )
 from app.research.field_voices import ARTISAN_IMAGES_HIDDEN, ARTISAN_IMAGES_SETTING
 from app.research.review_switch import SWITCH_DEFAULTS, ReviewSwitch, ReviewSwitchUpdate, stored_switch
+from app.research.support_modes import (
+    SUPPORT_DEFAULTS,
+    SupportSwitch,
+    SupportSwitchUpdate,
+    stored_support_switch,
+)
 
 SIGN_UP_MODE = "SIGN_UP_MODE"
 DOMAIN_ALLOWLIST = "DOMAIN_ALLOWLIST"
@@ -28,6 +34,7 @@ VOICE_MAX_LIVE_SESSIONS = "voice.max_live_sessions"
 VOICE_VOICE_ID = "voice.voice_id"
 FIELD_VOICES_ARTISAN_IMAGES = ARTISAN_IMAGES_SETTING
 REVIEW_SWITCH = "knowledge.review_switch"
+SUPPORT_SWITCH = "knowledge.support_gate"
 BUDGET_FIELDS: dict[str, str] = {
     "monthlyCeilingUsd": MONTHLY_CEILING_USD,
     "mediaCapUsd": MEDIA_CAP_USD,
@@ -55,6 +62,7 @@ DEFAULTS: dict[str, Any] = {
     VOICE_VOICE_ID: "JBFqnCBsd6RMkjVDRZzb",
     FIELD_VOICES_ARTISAN_IMAGES: ARTISAN_IMAGES_HIDDEN,
     REVIEW_SWITCH: dict(SWITCH_DEFAULTS),
+    SUPPORT_SWITCH: dict(SUPPORT_DEFAULTS),
 }
 
 
@@ -90,6 +98,18 @@ async def set_review_switch(
 ) -> ReviewSwitch:
     switch = update.applied_to(await review_switch(session))
     await set_value(session, REVIEW_SWITCH, switch.stored(), updated_by_id)
+    return switch
+
+
+async def support_switch(session: AsyncSession) -> SupportSwitch:
+    return stored_support_switch(await get_value(session, SUPPORT_SWITCH))
+
+
+async def set_support_switch(
+    session: AsyncSession, update: SupportSwitchUpdate, updated_by_id: Any
+) -> SupportSwitch:
+    switch = update.applied_to(await support_switch(session))
+    await set_value(session, SUPPORT_SWITCH, switch.stored(), updated_by_id)
     return switch
 
 

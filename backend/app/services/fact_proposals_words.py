@@ -6,6 +6,7 @@ from types import MappingProxyType
 from app.core.roles import ROLE_LABELS
 from app.research.knowledge_writes import ReaderPlace
 from app.research.sections import DISCIPLINE_TITLES
+from app.research.support_modes import UNSUPPORTED
 from app.research.trust_tiers import DRAWN, NEWCOMER, REVIEW_SAMPLE_PERCENT, ROLE, TRUSTED, TierPlacement
 
 from .candidate_gates import GateRun
@@ -27,6 +28,10 @@ MESSAGES: Mapping[str, str] = MappingProxyType(
         NEWCOMER: "Received. It stays hidden until a Professor or Admin approves it, as a new contributor's facts do.",
     }
 )
+UNSUPPORTED_MESSAGE = (
+    "Received. It stays hidden until a Professor or Admin reviews it, because the SUPPORT gate found that its "
+    "quotes may not state all it says: {reason}"
+)
 PUBLISHED_UNREVIEWED = "Published as unreviewed; a Professor or Admin will review it."
 WAITING_MESSAGE = "Received. It stays hidden until a Professor or Admin approves it."
 HIDDEN_WORDS: Mapping[str, str] = MappingProxyType(
@@ -44,6 +49,11 @@ def placement_note(origin: str, tiered: TierPlacement, run: GateRun, role: str) 
     refused = run.refused_at
     if refused is not None:
         return f"{origin} proposal refused at the {refused.gate} gate"
+    if tiered.why == UNSUPPORTED:
+        return (
+            f"{origin} proposal waits hidden for a Professor's or Admin's review: the SUPPORT gate holds it "
+            "(mode HOLD), whatever the trust tier or the review switch"
+        )
     if tiered.why == ROLE:
         return f"{origin} proposal approved at once: proposed by a {ROLE_LABELS.get(role, role)} account"
     if tiered.why == TRUSTED:
@@ -66,6 +76,9 @@ def placement_message(tiered: TierPlacement, run: GateRun, readers: ReaderPlace 
     refused = run.refused_at
     if refused is not None:
         return f"Not added: the {refused.gate} gate refused it. {refused.reasons[0]}"
+    held = run.held_at
+    if tiered.why == UNSUPPORTED and held is not None:
+        return UNSUPPORTED_MESSAGE.format(reason=held.reasons[0])
     placed = MESSAGES.get(tiered.why) or (PUBLISHED_UNREVIEWED if tiered.placed.live else WAITING_MESSAGE)
     where = reader_sentence(readers) if readers is not None and tiered.placed.live else None
     return placed if where is None else f"{placed} {where}"
