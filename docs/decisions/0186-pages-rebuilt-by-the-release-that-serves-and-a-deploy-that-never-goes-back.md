@@ -22,6 +22,7 @@ and Roll back say how to use it.
 | How a release migrates, seeds, switches and rebuilds pages | [infra.md](../contracts/infra.md), Migrations, Seeds and Stored pages |
 | A rebuild whose inputs move while it builds, and a read that claims only a stale copy | [decision 0190](0190-a-voice-turn-bound-and-answered-and-a-page-built-while-its-inputs-move.md) |
 | The version a rebuild replaces, kept so a page drawn at it still reads its rest | [decision 0210](0210-a-page-drawn-a-version-behind-reads-its-rest-and-a-where-icon-drawn-at-its-own-size.md) |
+| A release named by its id before the 2026-12-11 rewrite, read by its id now | [decision 0274](0274-a-release-named-by-its-id-before-the-rewrite-is-read-by-its-id-now-and-no-commit-credits-a-co-author-or-a-tool.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

@@ -3,6 +3,7 @@ set -euo pipefail
 
 COMMIT='^[0-9a-f]{40}$'
 ROLLBACK="sudo kv-blue-green rollback <release> on the box (docs/RUNBOOK.md, Roll back)"
+REWRITTEN=".github/scripts/rewritten-commits.txt"
 
 say() { printf '%s\n' "$*"; }
 note() { say "$*" >&2; }
@@ -10,9 +11,21 @@ warn() { say "::warning::$*" >&2; }
 fail() { say "::error::$*" >&2; exit 1; }
 api() { say "${API_BASE_URL:-the API (API_BASE_URL is not set)}"; }
 
+current() {
+  local commit="$1" map now=""
+  [[ "$commit" =~ $COMMIT ]] || fail "current needs a full commit id, not '$commit'"
+  map="$(git rev-parse --show-toplevel)/$REWRITTEN"
+  [ ! -f "$map" ] || now="$(awk -v commit="$commit" '$1 == commit { print $2; exit }' "$map")"
+  [ -n "$now" ] || now="$commit"
+  [ "$now" = "$commit" ] || note "$commit was rewritten as $now ($REWRITTEN)"
+  say "$now"
+}
+
 live() {
+  local named
   [ -n "${API_BASE_URL:-}" ] || return 0
-  curl -fsS -m 20 --retry 3 --retry-all-errors "$API_BASE_URL/health" | jq -r '.release // empty' || true
+  named="$(curl -fsS -m 20 --retry 3 --retry-all-errors "$API_BASE_URL/health" | jq -r '.release // empty' || true)"
+  if [[ "$named" =~ $COMMIT ]]; then current "$named"; else say "$named"; fi
 }
 
 held() {
@@ -42,7 +55,7 @@ descends() {
 resolved() {
   local ref="$1" found
   if [[ "$ref" =~ $COMMIT ]]; then
-    say "$ref"
+    current "$ref"
     return 0
   fi
   found="$(git ls-remote --exit-code origin "refs/heads/$ref" | cut -f1)" || fail "origin has no branch '$ref' to read as the release before"
@@ -63,9 +76,10 @@ before() {
 
 case "${1:-}" in
   live) live ;;
+  current) current "${2:-}" ;;
   descends) descends "${2:-}" ;;
   before)
     [ -n "${2:-}" ] || fail "before needs the branch or commit the change was made on"
     before "$2" ;;
-  *) fail "usage: release_order.sh live | descends <commit> | before <branch or commit>" ;;
+  *) fail "usage: release_order.sh live | current <commit> | descends <commit> | before <branch or commit>" ;;
 esac
