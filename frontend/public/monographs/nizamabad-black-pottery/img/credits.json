@@ -1293,6 +1293,58 @@
       "via": "the Centre's project Drive",
       "retrieved": "2026-12-10",
       "changes": "frame at 1:54.000 of the Centre's film of mustard oil rubbed on the pots for shine, the same footage as step 5 (oil coating and polishing); cropped to the hand and the bottle, leaving out the potter"
+    },
+    "scan-black-elephant": {
+      "files": [
+        "scan-black-elephant.webp"
+      ],
+      "shows": "A still of the 3D scan: a small black elephant figure with its trunk curled and a patterned cloth on its back.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Nizamabad-Black-Pottery/black-elephant.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan"
+    },
+    "scan-black-ganesha-statue": {
+      "files": [
+        "scan-black-ganesha-statue.webp"
+      ],
+      "shows": "A still of the 3D scan: a smooth, rounded black Ganesh with broad ears and a curving trunk.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Nizamabad-Black-Pottery/black-ganesha-statue.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan"
+    },
+    "scan-miniature-pottery": {
+      "files": [
+        "scan-miniature-pottery.webp"
+      ],
+      "shows": "A still of the 3D scan: a square frame of twenty-five cubbies, each with a tiny pot, most of them black.",
+      "author": "a still of the 3D scan by the Centre’s workshop team",
+      "licence": "IIT Kharagpur project documentation",
+      "licenceUrl": null,
+      "source": "https://kalavigyan.vercel.app/scans/Nizamabad-Black-Pottery/miniature-pottery.glb",
+      "via": null,
+      "retrieved": "2026-12-11",
+      "changes": "rendered from the scan"
+    },
+    "scan-sf-longpi-teapot": {
+      "files": [
+        "scan-sf-longpi-teapot.webp"
+      ],
+      "shows": "A still of the 3D scan: a round, dark grey Longpi teapot with a short spout, a knobbed lid and a tall cane handle bound at its joins.",
+      "author": "Sparsh Batra (3D scan “Longpi Traditional Teapot”)",
+      "licence": "CC BY 4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+      "source": "https://sketchfab.com/3d-models/longpi-traditional-teapot-c27fef06a5b54c928d3e9f53a9977edd",
+      "via": "Sketchfab",
+      "retrieved": "2026-12-11",
+      "changes": "a still rendered from the scan"
     }
   }
 }
