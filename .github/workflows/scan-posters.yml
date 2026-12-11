@@ -52,9 +52,10 @@ jobs:
       - name: Render each scan's poster with the scan shelf's own view
         env:
           ALL: ${{ inputs.all }}
+          EVENT: ${{ github.event_name }}
         run: |
           all=()
-          if [ "$ALL" = "true" ]; then all=(--all); fi
+          if [ "$ALL" = "true" ] || [ "$EVENT" = "pull_request" ]; then all=(--all); fi
           node .claude/craft-memory/tools/scan-posters.mjs --out "$RUNNER_TEMP/posters" "${all[@]}"
 
       - name: Keep the posters
