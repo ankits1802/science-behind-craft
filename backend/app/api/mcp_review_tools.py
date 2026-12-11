@@ -47,7 +47,7 @@ QUEUE_DESCRIPTION = (
     "verdict, held reason and suggested craft. Any checked picture's link opens by its id, and approving or "
     "rejecting it reverses its verdicts. With published instead, a page's published items of one kind, or one "
     "of them with the fields an edit changes. Testimony and waiting pictures are reviewed on the site, except a "
-    "Master Admin's own waiting picture, which stage_reviews stages by its contribution id. A page "
+    "Master Admin's own waiting picture, whose decision is staged by its contribution id. A page "
     "proposed whole is listed in pages; page opens it as it stands and as it will be, chapter by chapter with "
     "each sentence, component and picture marked added, changed or removed, and its renderer's pictures."
 )
