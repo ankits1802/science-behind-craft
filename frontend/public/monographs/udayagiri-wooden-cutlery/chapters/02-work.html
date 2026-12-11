@@ -128,6 +128,19 @@
 #fig-lens .ln-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); column-gap: var(--space-7); align-items: start; }
 }
 @media print { #fig-gi-set .gs-keys { display: none; } }
+#fig-scans .scan-stage { position: relative; width: 100%; max-width: 960px; aspect-ratio: 4 / 3; margin: 0 auto; overflow: hidden; border-radius: 12px; background: radial-gradient(ellipse at 50% 60%, #f6f3ed 0%, #e4ddd2 62%, #d3cbbe 100%); touch-action: pan-y; }
+#fig-scans .scan-stage > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+#fig-scans .scan-canvas { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; cursor: grab; }
+#fig-scans .scan-canvas:active { cursor: grabbing; }
+#fig-scans .scan-stage[data-live] .scan-canvas { visibility: visible; }
+#fig-scans .scan-stage[data-live] > img { visibility: hidden; }
+#fig-scans .scan-pick, #fig-scans .scan-ctl { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 12px; }
+#fig-scans .scan-pick[hidden], #fig-scans .scan-ctl[hidden], #fig-scans .scan-ctl button[hidden], #fig-scans .scan-stage > img[hidden], #fig-scans .credit[hidden] { display: none; }
+#fig-scans .scan-pick button, #fig-scans .scan-ctl button { display: inline-flex; align-items: center; min-height: 44px; padding: 4px 16px; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--raised); color: var(--ink-1); font: 500 var(--text-label)/1.2 var(--font-ui); cursor: pointer; }
+#fig-scans .scan-pick button[aria-pressed="true"], #fig-scans .scan-ctl button[aria-pressed="true"] { background: var(--indigo-wash); border-color: var(--indigo); color: var(--indigo-hover); }
+#fig-scans .credit { margin-top: 8px; font: 400 var(--text-caption)/1.4 var(--font-ui); color: var(--ink-3); }
+#fig-scans .credit a { color: var(--indigo); text-underline-offset: 2px; }
+@media print { #fig-scans .scan-canvas, #fig-scans .scan-pick, #fig-scans .scan-ctl { display: none; } #fig-scans .scan-stage > img { visibility: visible; } }
 </style>
 <div class="kv-wrap kv-chapter">
 
@@ -229,6 +242,26 @@
 <p class="fig-cap">What is known: the names, from the district and from one artisan, in two lists that do not match. What is not: which shape any name means, so no handle here carries one. The tracing is Fig. 1’s, of the masthead spoon. Its drill points are this drawing’s reading of the GI’s words, that holes are drilled to the pattern and filed: one at each opening’s middle, not marks seen on the spoon; how files open one hole is drawn in <a class="kv-figref inline" href="#fig-mk-pierce" data-fig-ref></a>. The repeating unit is read from the tracing: three openings stacked across the handle, three times. The film still shows another maker’s spoons at the two stages, two different pieces. The six handles at the foot, from the Centre’s workshop, are captioned by what they show and who made them. The names are written in Latin letters as the sources print them.</p>
 <p class="w-credit">Photographs: the Centre, IIT Kharagpur, 2026; pieces by Smt. Shaik Aliya and Smt. Shaik Rahimummisa. Still: the Centre’s 2026 workshop film, IIT Kharagpur.</p>
 <p class="src-line" data-src-line></p>
+</div>
+</figure>
+<figure class="kv-fig wide scan-shelf" id="fig-scans" data-script="/monographs/udayagiri-wooden-cutlery/figures/fig-scans.js" aria-labelledby="fig-scans-t">
+<figcaption>
+<p class="fig-no">Fig. <b data-fig-no></b></p>
+<h3 class="chart-title" id="fig-scans-t">A carved spoon from the Centre’s first workshop, scanned: its pierced handle in the round</h3>
+<p class="chart-dek">Turn it to see the openings through the handle from both faces and along its edge. The scan keeps the spoon’s shape but not its colour, so it is shown in one plain finish.</p>
+</figcaption>
+<div class="fig-body">
+<div class="scan-stage" data-stage role="img" aria-label="A wooden spoon standing upright, its handle worked into an open pattern." aria-describedby="fig-scans-status">
+<img src="/monographs/udayagiri-wooden-cutlery/img/scan-wooden-spoon.webp" alt="A wooden spoon standing upright, its handle worked into an open pattern." width="1200" height="900" loading="lazy" decoding="async">
+</div>
+<div class="scan-pick" role="toolbar" aria-label="Choose a scanned piece" hidden>
+<button type="button" aria-pressed="true" data-scan="/scans/Udayagiri-Wooden-Cutlery/wooden-spoon.glb" data-poster="/monographs/udayagiri-wooden-cutlery/img/scan-wooden-spoon.webp" data-alt="A wooden spoon standing upright, its handle worked into an open pattern." data-finish="plain">The spoon</button>
+</div>
+<div class="scan-ctl" data-scan-controls hidden><button type="button" data-reset>Front view</button><button type="button" data-play aria-pressed="false" hidden>Turn it</button></div>
+</div>
+<div class="fig-foot">
+<p class="fig-status" id="fig-scans-status" data-fig-status role="status"></p>
+<p class="credit" data-credit="scan-wooden-spoon"></p>
 </div>
 </figure>
 </div>
