@@ -7,7 +7,7 @@ from dataclasses import dataclass, replace
 from typing import Literal
 
 import httpx
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -147,9 +147,12 @@ async def stored_source(session: AsyncSession, url: str, doi: str | None = None)
     by_doi = await _stored_by_doi(session, doi) if doi is not None else None
     if by_doi is not None:
         return by_doi
-    urls = sorted({url, canonical_url(url)})
+    address = canonical_url(url)
     return await session.scalar(
-        select(Source).where(Source.url.in_(urls)).order_by(Source.createdAt, Source.id).limit(1)
+        select(Source)
+        .where(or_(Source.url.in_(sorted({url, address})), Source.canonicalUrl == address))
+        .order_by(Source.createdAt, Source.id)
+        .limit(1)
     )
 
 
