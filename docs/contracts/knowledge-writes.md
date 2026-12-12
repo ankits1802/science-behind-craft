@@ -124,9 +124,20 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    blank refuses its quotes with the reason. When our fetcher itself is down nothing is stored
    and the caller is asked to try again (503, or a tool error). A source the proposer supplied
    (Supplied sources, below) is read from the supplied text instead of being fetched, and the
-   gate's reasons say so.
+   gate's reasons say so. When the proposer supplied nothing for it and the page cannot be read
+   (refused, a failure that is not an outage, or no text), a source held already is read from the
+   ready text supplied for any stored record of the same work, whoever supplied it, else from the
+   archived copy a record holds (`SourceUpkeep.archiveUrl`, else `externalIds.archivedUrl`), fetched
+   as the page is; the reasons add "<url>: read from text supplied for this source on <day>, since the
+   page itself could not be read; it is held privately for reviewers as supplied source <id>" or
+   "<url>: read from its archived copy <snapshot>, since the page itself could not be read", and a
+   missing quote is "not in the text supplied for it" or "not in its archived copy <snapshot>". A page
+   that reads but lacks the quote is never read elsewhere: a quote stands in the source as it is
+   today (`candidate_sources.read_source`, decision 0283).
 2. **SOURCE.** Each source is graded: a source already stored, found by its DOI and then by its url,
-   keeps its own reliability. A source not held whose DOI is known (its url is a DOI address, or it
+   takes the lowest reliability among every stored record of the same work, those holding its DOI and
+   those whose address is its own once canonical, `http` and `https` and a leading `www.` aside
+   (`services/work_records`, decision 0283). A source not held whose DOI is known (its url is a DOI address, or it
    gives `doi` and Unpaywall places that DOI's open copy at its url) takes the grade the source rubric
    gives the DOI's Crossref or OpenAlex record, the best of them as `search_sources` leads with the
    best, with the record's kind, and is stored under the DOI (`services/work_grades`, decision 0265).
@@ -147,7 +158,7 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    newly fetched page, and a DOI no registry holds, takes the grade the research pipeline gives a web page
    by its host (`research/web_trust.json`; C for most hosts). A fact resting only on
    D sources is refused, except an ECONOMICS fact stating a price (the curation rule). A source
-   stored as RESTRICTED is refused. A source whose title is a file name, a file's path (a
+   any record of whose work is stored as RESTRICTED is refused. A source whose title is a file name, a file's path (a
    backslash, or a drive letter and colon first), a layout or document file's name (ending `.pmd`,
    `.doc`, `.docx`, `.indd` or `.pdf`), still carries a tag, an entity or a footnote mark, or has
    fewer than three words of letters takes the proposal's title, else, for a PDF, the title its
@@ -900,8 +911,13 @@ source of the same proposer is not fetched. The QUOTES gate reads every READY su
 that proposer, joined by a pilcrow on its own line so no quote spans two passages, and its passing
 reasons add "<url>: text supplied by the proposer, read through ... on <day>, is held privately for
 reviewers as supplied source <id>"; a missing quote is "not in the text supplied for it". The SOURCE
-gate takes a stored source's own grade, else the supplied grade; no licence is read from the text.
-Another account's supplied text is never read.
+gate takes a stored source's grade (the lowest of its work's records), else the supplied grade; no
+licence is read from the text. Another account's supplied text is read only as the QUOTES gate's
+fallback above: once a passing fact has linked it to a stored source (`SuppliedSource.sourceIds`), it
+stands in for that source's page when the page cannot be read and the proposer supplied nothing, to
+check quotes and nothing else (decision 0283). Its words never reach the proposer: `read_source`
+shows no passage of it, no `foundAt` and no nearest run, `check_answer` never offers it, and a fact
+citing it is kept under the stored record with nothing of the text stored.
 
 **What is kept**: a passing fact's supplied source becomes a link-only `Source` (`keep_supplied`: the
 DOI or url, title, authors and the grade as reliability, no chunks, marked `CONTRIBUTION` with the

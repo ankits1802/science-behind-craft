@@ -237,6 +237,11 @@ for them before any search of your own.
   that pass: each claim's status and the quote words stating it; the judge's cost counts as yours.
 - `read_source` with `archive` true and a page's address: the Wayback Machine saves it and the
   reply gives the snapshot to cite beside the live page.
+- A page the fetcher cannot read, of a source KalaVigyan holds, is read as the gates will read it:
+  from its archived copy, whose passages are shown, or from text supplied for it, which is never
+  shown (`readable` false) though its quote checks still give the gate's verdict, without the
+  nearest passage. A page that reads but lacks your quote is never read elsewhere: quote the page as
+  it stands today.
 - `lookup` with `kind` compound and a name, synonym, formula or PubChem CID as `id`: the PubChem
   record, its GHS hazards, and the name and synonyms KalaVigyan holds. `lookup` with `kind` entity
   and a name or a Wikidata Q number: the items for a place, a plant (with its taxon name) or a
@@ -492,8 +497,12 @@ you read it, and its words: the passages you will quote with their locators, the
 it, and copy each quote from your text exactly: the gates check your quotes against it, the review
 queue shows that the fact rests on text you supplied, and the text itself is never shown.
 `read_source` reads a source you supplied from your text, and checks its quotes there, exactly as the
-gate will, so test every quote before you propose it. Nobody else's quotes are ever checked against
-your text, and supplying a source counts against the hour's fact proposals.
+gate will, so test every quote before you propose it. Supplying a source counts against the hour's
+fact proposals. Once a fact resting on your text is kept, the text also stands in for that stored
+source's page whenever the fetcher cannot read the page and the person citing it supplied nothing:
+their quotes are checked against your text, and nothing of it is ever shown to them. A page
+KalaVigyan already holds needs no supply of yours when its text was supplied before or it has an
+archived copy: `read_source`'s quote checks read that text as the gates will.
 
 ## Pictures
 

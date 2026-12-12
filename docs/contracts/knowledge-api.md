@@ -261,8 +261,13 @@ twice.
   `unavailable`; when every one fails the call is an error.
 - **Reading as the gate reads.** `read_source`, reading and checking, calls `services/candidate_sources.
   read_source`, the function the QUOTES and SOURCE gates read every proposed source with, so the
-  text is the fetched page's text, `grade` is the one the gates record (the held source's, else C
-  for a fetched page) and `licence` is the page's stated licence (else the open copy's).
+  text is the fetched page's text, `grade` is the one the gates record (the lowest of the held
+  records of the work, else C for a fetched page) and `licence` is the page's stated licence (else
+  the open copy's). A page the fetcher cannot read is read as the gates read it (decision 0283): from
+  its stored source's archived copy, whose passages are then shown, or from text supplied for its
+  stored source, which is never shown: `readable` is false, `unread` says the text is held privately
+  for reviewers and checks quotes, and a quote checked against it gives the gate's verdict and
+  reasons with no `foundAt` and no nearest run.
   `passages` are lines of `research/quotes.normalise_quote_lines`, the gate's normalisation: a page
   of up to 8,000 characters from `start` (`nextStart` continues; a longer line is `cut`), or with
   `around`, up to 8 windows holding the words (a PDF's with the line before and after, a long
@@ -392,7 +397,8 @@ contracts `research/fact_retrieval.py` and `research/sentence_checks.py`.
     verified by the quote gate's matcher, and the document is offered as the composer offers a
     document just read (`document_candidate`: the whole text up to 4,000 characters, else the
     verified quotes, else the passages holding the question's words), level `PROVISIONAL`. An
-    unreadable or restricted document is not offered and `documents` says why. Citing a document
+    unreadable or restricted document, or one read from text supplied for its stored source and
+    held privately (decision 0283), is not offered and `documents` says why. Citing a document
     needs the contribute scope and counts one source read per document, as `read_source` does.
   - Each sentence runs `composer/drafts.checked_block_sentence` (the codes of Post-checks in
     `research.md`, `INTERNAL_WORDS` and `MALFORMED`, `message` the check's own detail), then the
