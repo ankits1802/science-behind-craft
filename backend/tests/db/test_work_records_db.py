@@ -18,7 +18,7 @@ pytestmark = pytest.mark.db
 
 PAGE = "https://lowest-grade.example.org/syahi-begar/"
 VARIANT = "http://www.lowest-grade.example.org/syahi-begar"
-TRACKED = "https://Lowest-Grade.example.org/syahi-begar?utm_source=feed"
+TRACKED = "https://www.Lowest-Grade.example.org/syahi-begar?utm_source=feed"
 NEIGHBOUR = "https://lowest-grade.example.org/syahi-begar-two/"
 NOTES = "https://restricted-work.example.org/notes"
 NOTES_VARIANT = "https://www.restricted-work.example.org/notes/"
