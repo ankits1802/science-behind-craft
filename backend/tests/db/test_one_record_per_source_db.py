@@ -4,7 +4,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 import pytest
-from sqlalchemy import func, select, update
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -188,9 +188,10 @@ async def test_a_structure_fact_cites_the_page_another_dossier_holds_without_a_c
     result = await proposed(session, people.researcher, NAME)
     assert result.status == "PENDING", result.checks
     (page,) = await held(session, PAGE_URL)
-    await session.execute(
-        update(Source).where(Source.id == page).values(externalIds={"curation": OTHER_DOSSIER})
-    )
+    held_page = await session.get(Source, page)
+    assert held_page is not None
+    held_page.externalIds = {"curation": OTHER_DOSSIER}
+    await session.flush()
     ref = decisions.ItemRef(STRUCTURE, result.proposal_id)
     await decisions.approve_item(session, ref, people.professor, QueueApproval(), now=NOW)
     assert await held(session, PAGE_URL) == [page]

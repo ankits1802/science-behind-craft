@@ -116,8 +116,8 @@ async def held_sources(session: AsyncSession, items: Sequence[EvidenceItem]) -> 
     for row in rows:
         if row.doi:
             by_key.setdefault(f"doi:{row.doi.lower()}", row)
-        if row.canonicalUrl:
-            by_key.setdefault(f"url:{row.canonicalUrl}", row)
+        if row.url:
+            by_key.setdefault(f"url:{canonical_url(row.url)}", row)
     held: dict[str, Source] = {}
     for item in items:
         match = next((by_key[key] for key in _keys(item) if key in by_key), None)
