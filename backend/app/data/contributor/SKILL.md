@@ -237,11 +237,10 @@ for them before any search of your own.
   that pass: each claim's status and the quote words stating it; the judge's cost counts as yours.
 - `read_source` with `archive` true and a page's address: the Wayback Machine saves it and the
   reply gives the snapshot to cite beside the live page.
-- A page the fetcher cannot read, of a source KalaVigyan holds, is read as the gates will read it:
-  from its archived copy, whose passages are shown, or from text supplied for it, which is never
-  shown (`readable` false) though its quote checks still give the gate's verdict, without the
-  nearest passage. A page that reads but lacks your quote is never read elsewhere: quote the page as
-  it stands today.
+- When the fetcher cannot read the page of a source KalaVigyan holds, `read_source` reads what the
+  gates will (the quotes reference says what): passages of its archived copy are shown, while text
+  someone supplied for it never is (`readable` false), though its quote checks still give the gate's
+  verdict, without the nearest passage.
 - `lookup` with `kind` compound and a name, synonym, formula or PubChem CID as `id`: the PubChem
   record, its GHS hazards, and the name and synonyms KalaVigyan holds. `lookup` with `kind` entity
   and a name or a Wikidata Q number: the items for a place, a plant (with its taxon name) or a
