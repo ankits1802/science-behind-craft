@@ -33,23 +33,25 @@ PROPOSED, STORAGE_KEYED, SEARCHED, UNNAMED, PLAIN, CLEAN = (
 )
 FACT, OTHER_FACT = key("fact"), key("other-fact")
 FIGSHARE_FILE = "https://figshare.com/ndownloader/files/1363105"
+OTHER_FIGSHARE_FILE = "https://figshare.com/ndownloader/files/1363106"
 OTHER_WORK = "https://textiles.example.ac.in/sanganer/dyes"
 JOURNAL = "https://journal.example.org/sanganer.pdf"
 STORAGE = (
-    "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/1363105/3283.pdf"
+    "https://44c1cec316ec56bca76dfd65d2882b20.r2.cloudflarestorage.com/figshare-com-storage/{file}/3283.pdf"
 )
 SIGNING = "X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=kv%2F20261203&X-Amz-Date=20261203T101500Z"
 QUOTE = "The printers of Sanganer wash the cloth in the river before the first printing."
 OTHER_QUOTE = "Harda is a mordant the Sanganer printers buy from the market."
 
 
-def stored_file(signature: str) -> str:
-    return f"{STORAGE}?{SIGNING}&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature={signature}"
+def stored_file(signature: str, file: int = 1363105) -> str:
+    stored = STORAGE.format(file=file)
+    return f"{stored}?{SIGNING}&X-Amz-Expires=10&X-Amz-SignedHeaders=host&X-Amz-Signature={signature}"
 
 
 SIGNED_URLS = {
     PROPOSED: stored_file("0f1e"),
-    STORAGE_KEYED: stored_file("9a8b"),
+    STORAGE_KEYED: stored_file("9a8b", 1363106),
     SEARCHED: "https://kv.s3.amazonaws.com/sanganer.pdf?X-Amz-Credential=AKIA&X-Amz-Signature=77",
     UNNAMED: "https://d1.cloudfront.net/sanganer.pdf?Expires=1796294135&Signature=c2Vn&Key-Pair-Id=K2",
 }
@@ -140,7 +142,7 @@ async def test_a_source_held_at_a_signed_address_is_given_the_one_its_proposal_n
     reads = {read.id: read for read in await seeded_reads(session)}
     assert {source_id: (read.address, read.found_in) for source_id, read in reads.items()} == {
         PROPOSED: (FIGSHARE_FILE, FROM_GIVEN),
-        STORAGE_KEYED: (FIGSHARE_FILE, FROM_FIGSHARE),
+        STORAGE_KEYED: (OTHER_FIGSHARE_FILE, FROM_FIGSHARE),
         SEARCHED: (JOURNAL, FROM_GIVEN),
         UNNAMED: (None, None),
     }
@@ -149,15 +151,13 @@ async def test_a_source_held_at_a_signed_address_is_given_the_one_its_proposal_n
     assert set(cited_claims(list(reads.values()), [PROPOSED, STORAGE_KEYED])) == {FACT, OTHER_FACT}
 
 
-async def test_the_repair_writes_each_unsigned_address_once_and_lists_the_records_one_work_now_has(
+async def test_the_repair_writes_each_unsigned_address_no_other_record_holds_and_lists_those_another_holds(
     session: AsyncSession,
 ) -> None:
     reads = await seeded_reads(session)
     shared = await shared_addresses(session, reads)
-    assert [(group.address, set(group.sources)) for group in shared] == [
-        (FIGSHARE_FILE, {CLEAN, PROPOSED, STORAGE_KEYED})
-    ]
-    assert set(await store_addresses(session, reads)) == {PROPOSED, STORAGE_KEYED, SEARCHED}
+    assert [(group.address, set(group.sources)) for group in shared] == [(FIGSHARE_FILE, {CLEAN, PROPOSED})]
+    assert set(await store_addresses(session, reads)) == {STORAGE_KEYED, SEARCHED}
     assert await store_addresses(session, reads) == []
     await session.flush()
     stored = await session.execute(
@@ -166,8 +166,8 @@ async def test_the_repair_writes_each_unsigned_address_once_and_lists_the_record
         .execution_options(populate_existing=True)
     )
     assert dict(stored.tuples().all()) == {
-        PROPOSED: FIGSHARE_FILE,
-        STORAGE_KEYED: FIGSHARE_FILE,
+        PROPOSED: SIGNED_URLS[PROPOSED],
+        STORAGE_KEYED: OTHER_FIGSHARE_FILE,
         SEARCHED: JOURNAL,
         UNNAMED: SIGNED_URLS[UNNAMED],
         **UNSIGNED_URLS,
@@ -177,4 +177,4 @@ async def test_the_repair_writes_each_unsigned_address_once_and_lists_the_record
             AuditLog.action == UNSIGNED, AuditLog.targetId.in_([str(read.id) for read in reads])
         )
     )
-    assert audited == 3
+    assert audited == 2

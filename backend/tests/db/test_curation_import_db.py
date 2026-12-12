@@ -46,6 +46,7 @@ from app.services.stored_fields import curated_field_counts
 
 from ..contracts.golden import golden_json
 from ..curation.import_support import AJRAKH, AJRAKH_GOLDEN, checked, raw
+from .shared_works import held_elsewhere, renamed
 from .test_place_db import HYDRORIVERS, store_datasets, store_rivers
 
 pytestmark = pytest.mark.db
@@ -150,15 +151,19 @@ async def test_the_served_page_matches_the_golden_fixture(session: AsyncSession)
     imported(await import_curation(session), AJRAKH)
     craft = await knowledge_view.resolve_craft(session, AJRAKH)
     assert craft is not None
-    page = craft_page(await craft_page_records(session, craft))
+    served = craft_page(await craft_page_records(session, craft))
     golden = CraftPage.model_validate(golden_json(AJRAKH_GOLDEN))
+    elsewhere = held_elsewhere(served, golden)
+    page = renamed(served, elsewhere)
     for part in CURATED_PARTS:
         assert getattr(page, part) == getattr(golden, part), part
     served = {claim.id: claim for claim in page.claims}
     own = [claim for claim in golden.claims if claim.provenance == "CURATED" and claim.id in served]
     assert own and all(served[claim.id] == claim for claim in own)
     sources = {source.id: source for source in page.sources}
-    shared = [source for source in golden.sources if source.id in sources]
+    shared = [
+        source for source in golden.sources if source.id in sources and source.id not in elsewhere.values()
+    ]
     assert shared and all(
         sources[s.id].model_dump(exclude={"supports"}) == s.model_dump(exclude={"supports"}) for s in shared
     )

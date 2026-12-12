@@ -1,11 +1,9 @@
 import uuid
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
-from alembic.migration import MigrationContext
-from alembic.operations import Operations
-from sqlalchemy import Connection, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.db import get_engine
@@ -13,7 +11,7 @@ from app.models import Answer
 from app.research.planning import RetrievalPlan
 from app.research.sections import AnswerPlans, SectionPlan
 
-from ..migration_scripts import migration
+from ..migration_scripts import migration, run_step
 
 pytestmark = pytest.mark.db
 
@@ -68,16 +66,6 @@ async def _seed(session: AsyncSession) -> None:
     await session.flush()
 
 
-def _within_alembic(connection: Connection, step: Callable[[], None]) -> None:
-    with Operations.context(MigrationContext.configure(connection)):
-        step()
-
-
-async def run(session: AsyncSession, step: Callable[[], None]) -> None:
-    connection = await session.connection()
-    await connection.run_sync(_within_alembic, step)
-
-
 async def plans(session: AsyncSession) -> dict[uuid.UUID, Any]:
     query = select(Answer.id, Answer.plan).where(Answer.id.in_((OLD, SECTIONED, BLANK)))
     return dict((await session.execute(query)).tuples().all())
@@ -86,7 +74,7 @@ async def plans(session: AsyncSession) -> dict[uuid.UUID, Any]:
 async def test_an_older_plan_becomes_the_overview_section_and_other_plans_are_left_alone(
     session: AsyncSession,
 ) -> None:
-    await run(session, STEP.upgrade)
+    await run_step(session, STEP.upgrade)
     found = await plans(session)
     assert found == {
         OLD: {
@@ -101,8 +89,8 @@ async def test_an_older_plan_becomes_the_overview_section_and_other_plans_are_le
 
 
 async def test_the_way_back_turns_each_plan_into_its_first_section_s_plan(session: AsyncSession) -> None:
-    await run(session, STEP.upgrade)
-    await run(session, STEP.downgrade)
+    await run_step(session, STEP.upgrade)
+    await run_step(session, STEP.downgrade)
     assert await plans(session) == {
         OLD: SEEDED,
         SECTIONED: SECTION_PLAN.model_dump(mode="json", by_alias=True),

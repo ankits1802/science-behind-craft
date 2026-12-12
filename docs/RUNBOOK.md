@@ -995,9 +995,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   `Expires`) with the unsigned address its proposals or its evidence id gave, or figshare's
   `ndownloader/files/<id>` for a figshare storage key, and prints `{read, found, written,
   pagesRefreshed, sources [{id, from, to, foundIn, given}], sharedAddresses [{address, sources}]}`;
-  `--write` stores each address found with a `source.unsigned` audit row and refreshes the pages citing
-  it; each address `sharedAddresses` names is held by more than one record, retired through the review
-  path as decision 0268 says (decision 0271);
+  `--write` stores each address found that no other record holds, with a `source.unsigned` audit row,
+  and refreshes the pages citing it; an address `sharedAddresses` names as another record's stays
+  signed on the record that would have taken it (decisions 0271 and 0283);
   `python -m app.scripts.recheck_failed_quotes` re-reads every source holding a `ClaimSource` with
   `quoteCheck = FAIL` and a quote, through the fetcher (its supplied text for a supplied source),
   with the matcher and table rows of decision 0273, and prints `{write, sources, failing, found,
@@ -1116,6 +1116,40 @@ fixture or the category page (`docs/contracts/category-page.md`).
   562.5 ms is when it got a connection: on the local server's HTTP/1.1 a page has six, so a request
   queued behind others shows there. To record a deliberate change, copy each page's `numbers` from
   that artifact into the record with the run id and date, in the change that says why.
+
+## One record per source (decision 0283)
+
+The release that carries migrations `0131_canonical_source_urls` and `0132_one_record_per_source` merges
+every group of source records that name one work and cannot be undone by a downgrade: the way back
+drops the new column, table and keys but leaves the merged records merged. Before releasing it:
+
+1. **Take a database snapshot** and note where it is: in the Supabase dashboard (the project, Database,
+   Backups) start one or note the latest, or run `pg_dump --format=custom` against the production
+   database from a machine that has the client. A restore from it is the only way back.
+2. **Count the groups before.** From `backend` of the release's commit, with the production
+   `DATABASE_URL` in `backend/.env`: `python -m app.scripts.source_groups`. It sets its transaction read
+   only and prints `{sources, urlGroups, doiGroups, workGroups, mergedRows, gradeConflicts}`: the records,
+   the canonical addresses and DOIs more than one record shares, the works the merge will join, the
+   records it will remove and the works whose records disagree on the grade. On 2026-12-13 production
+   held 3,284 sources, 98 shared addresses and 1 shared DOI. Keep the output.
+3. **Release** as usual. The merge locks `Source` and the tables that cite it for writes while it runs
+   (reads go on) and gives up after 60 seconds' wait for a lock, which the deploy retries. A source whose
+   address cannot be read as a URL stops the first migration with its id; correct its `url` and release
+   again.
+4. **Count after**, on the box:
+   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.source_groups"`.
+   `workGroups`, `mergedRows` and `gradeConflicts` read 0 and `doiGroups` 0; `sources` is the count before
+   less `mergedRows` before, give or take what was written since; `urlGroups` counts only the addresses
+   that hold several parts of one document under different titles, or works with different DOIs. In
+   SQL, `SELECT count(*) FROM "SourceMerge"` equals `mergedRows` before, and
+   `SELECT count(*) FROM "Source" WHERE "url" <> '' AND "canonicalUrl" IS NULL` reads 0; a row it finds
+   was written by the release before while it served (or after a rollback) and is matched by its DOI
+   only.
+
+A merged record's id stays in `SourceMerge.fromId`, beside the record it became (`intoId`), for an
+answer or saved explainer that still names it. The survivor of a work a dossier holds takes its
+dossier's grade again when the deploy imports the dossiers; the worst grade holds for works no dossier
+holds (decision 0283, Consequences).
 
 ## Roll back
 

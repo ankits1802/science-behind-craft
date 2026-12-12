@@ -44,6 +44,7 @@ from .curated_index import (
 )
 
 __all__ = [
+    "SOURCE_PREFIX",
     "OwnerPage",
     "PlacedEntry",
     "current_value",
@@ -60,6 +61,7 @@ __all__ = [
 KEY_NUMBER = re.compile(r"^([A-Z])(\d+)$")
 OwnerPage = CuratedPage | CuratedCategoryPage
 TERM_PREFIX, QUESTION_PREFIX, REACTION_PREFIX = "W", "O", "R"
+SOURCE_PREFIX = "S"
 ENTRY_WIDTH = 2
 
 

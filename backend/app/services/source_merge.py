@@ -9,6 +9,8 @@ from app.data.craft_text import fold
 from app.research.evidence import shares_an_author
 from app.research.images import without_tracking
 
+from .source_identity import PART_KINDS
+
 __all__ = [
     "PART_KINDS",
     "SOURCE_ID_KEY",
@@ -23,7 +25,6 @@ TITLE_KEY_WORDS_MIN = 5
 DOI_PREFIX = "doi:"
 URL_PREFIX = "url:"
 TITLE_PREFIX = "title:"
-PART_KINDS = frozenset({"BOOK_CHAPTER", "GI_JOURNAL"})
 DOI_HOSTS = frozenset({"doi.org", "dx.doi.org"})
 DOI_PREFIXES = ("https://doi.org/", "http://doi.org/", "https://dx.doi.org/", "http://dx.doi.org/", "doi:")
 ASIDE = re.compile(r"\([^()]*\)|\[[^\[\]]*\]")

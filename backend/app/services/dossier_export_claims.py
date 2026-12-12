@@ -15,8 +15,10 @@ from app.curation.parts import CitedQuote, Claim, Source, Subject
 
 from .curation_keys import CURATION_ACTOR, HYPOTHESIS_LEVEL, craft_concept_key
 from .dossier_export_records import Row, StoredCuration, guided, id_number
+from .source_identity import WorkIdentity, record_identity, work_identity
+from .structure_proposals_page import SOURCE_PREFIX, next_key
 
-__all__ = ["ExportedEvidence", "PlaceChoices", "claim_keys", "exported_evidence"]
+__all__ = ["ExportedEvidence", "PlaceChoices", "claim_keys", "exported_evidence", "git_source_key"]
 
 CRAFT_SUBJECT = "CRAFT"
 PLACE_SUBJECT = "PLACE"
@@ -25,7 +27,14 @@ PASSED = "PASS"
 SUBJECT_TYPES: Mapping[str, str] = MappingProxyType(
     {kind: subject for subject, kind in SUBJECT_KINDS.items() if subject != PLACE_SUBJECT}
 )
-DOI_SOURCE_NOTE = "cited through the stored source with its DOI, so it is kept as the dossier in git gives it"
+SHARED_SOURCE_NOTE = (
+    "cited through the stored record of the same work, so it is kept as the dossier in git gives it"
+)
+CURATION_MARKER = "curation"
+UNKEYED = (
+    "a quote of {slug} cites source {source_id}, which is neither the dossier's own, nor one the dossier in git "
+    "names, nor another dossier's"
+)
 
 PlaceChoices = Mapping[uuid.UUID, Sequence[Place]]
 
@@ -134,27 +143,46 @@ def _place_ref(choices: Sequence[Place], key: str, earlier: Claim | None) -> str
     return next((place.id for place in choices if key in place.claim_ids), ids[0])
 
 
+def git_source_key(previous: Dossier | None, wanted: WorkIdentity) -> str | None:
+    if previous is None:
+        return None
+    named = (source for source in previous.sources if wanted.names(record_identity(source)))
+    return next((source.id for source in named), None)
+
+
 def _source_keys(
     stored: StoredCuration, quotes: Sequence[Row], previous: Dossier | None
 ) -> dict[uuid.UUID, str]:
-    by_doi = {source.doi: source.id for source in previous.sources if source.doi} if previous else {}
     keys: dict[uuid.UUID, str] = {}
+    shared: list[uuid.UUID] = []
     for source_id in dict.fromkeys(row["sourceId"] for row in quotes):
         row = stored.sources.get(source_id)
-        found = _own_key(row, stored.slug) or (by_doi.get(row["doi"]) if row else None)
-        if found is None:
-            raise InvalidInput(
-                f"a quote of {stored.slug} cites source {source_id}, which is neither the dossier's own "
-                "nor one the dossier in git names by its DOI"
-            )
-        keys[source_id] = found
+        found = (
+            None
+            if row is None
+            else _own_key(row, stored.slug) or git_source_key(previous, work_identity(row))
+        )
+        if found is not None:
+            keys[source_id] = found
+        elif row is not None and _marker(row)[0]:
+            shared.append(source_id)
+        else:
+            raise InvalidInput(UNKEYED.format(slug=stored.slug, source_id=source_id))
+    taken = [*keys.values(), *(source.id for source in previous.sources)] if previous else list(keys.values())
+    for source_id in shared:
+        keys[source_id] = next_key(SOURCE_PREFIX, taken)
+        taken.append(keys[source_id])
     return keys
 
 
 def _own_key(row: Row | None, slug: str) -> str | None:
-    marker = str((row["externalIds"] or {}).get("curation") or "") if row else ""
-    owner, _, key = marker.rpartition(":")
+    owner, key = _marker(row) if row else ("", "")
     return key if owner == slug and key else None
+
+
+def _marker(row: Row) -> tuple[str, str]:
+    owner, _, key = str((row["externalIds"] or {}).get(CURATION_MARKER) or "").rpartition(":")
+    return (owner, key) if owner and key else ("", "")
 
 
 def _sources(
@@ -167,11 +195,11 @@ def _sources(
         row = stored.sources.get(source_id)
         if key in chosen:
             continue
-        if row is not None and _own_key(row, stored.slug) == key:
+        if row is not None and (_own_key(row, stored.slug) == key or key not in earlier):
             chosen[key] = _source(key, row)
         else:
             chosen[key] = earlier[key]
-            carried.append(f"source {key}: {DOI_SOURCE_NOTE}")
+            carried.append(f"source {key}: {SHARED_SOURCE_NOTE}")
     order = [source.id for source in previous.sources] if previous else []
     return guided(chosen.values(), lambda s: s.id, [order], lambda s: id_number(s.id)), carried
 

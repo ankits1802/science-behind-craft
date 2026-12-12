@@ -201,6 +201,14 @@ class SourceAdapter(Protocol):
   file is one work; an address that is not signed keeps those names. A page read through a redirect
   to a signed address is stored at the address before it (`FetchedPage.source_url`, below; decision
   0271).
+- One work is one stored `Source` (decision 0283). `Source.canonicalUrl` holds the canonical url of
+  its address (null without one), kept by every write (`services/source_identity.with_identity` on a
+  Core write, an ORM hook on the rest). Two records name one work when their DOIs match in any case,
+  or, when at most one has a DOI, when their canonical urls match and, for a part of a larger document
+  (`BOOK_CHAPTER`, `GI_JOURNAL`), their titles match case-folded; two different DOIs are two works.
+  Every writer matches the held record first (`held_source`, `planned_aliases`), and three unique keys
+  refuse a second record: `lower(doi)`; `canonicalUrl` for a record with no DOI that is not a part;
+  `canonicalUrl` with `lower(title)` for a part with no DOI.
 - `fetch(item_id)` returns `SourceDocument {item, text, textSha256, truncated, content}`:
   `text` is the cleaned plain text the quotes were taken from, made storable by
   `adapter.build_document` (`research/storable.storable_text`: no NUL, no C0 control but tab,

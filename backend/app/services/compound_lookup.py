@@ -19,6 +19,8 @@ from app.science.formula import hill_formula, parse_formula
 from app.sources.reference.pubchem import PUBCHEM_LICENCE, PUBCHEM_PUBLISHER, PubChemAdapter, PubChemCompound
 from app.sources.reference.registry import reference_sources
 
+from .source_identity import held_source, with_identity, work_identity
+
 __all__ = [
     "CANDIDATES",
     "CompoundFinder",
@@ -217,24 +219,27 @@ def record_source_id(cid: int) -> uuid.UUID:
 
 
 async def _record_source(session: AsyncSession, found: PubChemCompound, now: datetime) -> Source:
-    existing = (await session.scalars(select(Source).where(Source.url == found.url))).first()
+    values = with_identity(
+        {
+            "id": record_source_id(found.cid),
+            "kind": "COMPOUND_RECORD",
+            "title": f"{found.title} (PubChem CID {found.cid})",
+            "authors": [],
+            "url": found.url,
+            "publisher": PUBCHEM_PUBLISHER,
+            "licence": PUBCHEM_LICENCE,
+            "attribution": f"PubChem, {PUBCHEM_PUBLISHER}, CID {found.cid}",
+            "reliability": "A",
+            "storage": "LINK_ONLY",
+            "retrievedAt": now,
+            "origin": "ENRICHMENT",
+            "externalIds": {"pubchem_cid": str(found.cid)},
+        }
+    )
+    existing = await held_source(session, work_identity(values))
     if existing is not None:
         return existing
-    source = Source(
-        id=record_source_id(found.cid),
-        kind="COMPOUND_RECORD",
-        title=f"{found.title} (PubChem CID {found.cid})",
-        authors=[],
-        url=found.url,
-        publisher=PUBCHEM_PUBLISHER,
-        licence=PUBCHEM_LICENCE,
-        attribution=f"PubChem, {PUBCHEM_PUBLISHER}, CID {found.cid}",
-        reliability="A",
-        storage="LINK_ONLY",
-        retrievedAt=now,
-        origin="ENRICHMENT",
-        externalIds={"pubchem_cid": str(found.cid)},
-    )
+    source = Source(**values)
     session.add(source)
     await session.flush()
     return source

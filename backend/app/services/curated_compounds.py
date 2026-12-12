@@ -17,6 +17,7 @@ from app.sources.reference.pubchem import PUBCHEM_LICENCE, PUBCHEM_PUBLISHER, co
 from .compound_lookup import record_source_id
 from .curated_index import IndexMaterial
 from .curation_writes import insert_missing
+from .source_identity import canonical_address, with_identity
 
 __all__ = [
     "CURATED_COMPOUND_ORIGIN",
@@ -136,21 +137,23 @@ def _by_material(
 
 
 def _record_source(cid: int, name: str, retrieved_at: datetime) -> dict[str, Any]:
-    return {
-        "id": record_source_id(cid),
-        "kind": "COMPOUND_RECORD",
-        "title": f"{name} (PubChem CID {cid})",
-        "authors": [],
-        "url": compound_url(cid),
-        "publisher": PUBCHEM_PUBLISHER,
-        "licence": PUBCHEM_LICENCE,
-        "attribution": f"PubChem, {PUBCHEM_PUBLISHER}, CID {cid}",
-        "reliability": "A",
-        "storage": "LINK_ONLY",
-        "retrievedAt": retrieved_at,
-        "origin": CURATED_COMPOUND_ORIGIN,
-        "externalIds": {"pubchem_cid": str(cid)},
-    }
+    return with_identity(
+        {
+            "id": record_source_id(cid),
+            "kind": "COMPOUND_RECORD",
+            "title": f"{name} (PubChem CID {cid})",
+            "authors": [],
+            "url": compound_url(cid),
+            "publisher": PUBCHEM_PUBLISHER,
+            "licence": PUBCHEM_LICENCE,
+            "attribution": f"PubChem, {PUBCHEM_PUBLISHER}, CID {cid}",
+            "reliability": "A",
+            "storage": "LINK_ONLY",
+            "retrievedAt": retrieved_at,
+            "origin": CURATED_COMPOUND_ORIGIN,
+            "externalIds": {"pubchem_cid": str(cid)},
+        }
+    )
 
 
 async def _stored_compounds(session: AsyncSession, cids: Sequence[int]) -> dict[int, uuid.UUID]:
@@ -175,8 +178,12 @@ async def _unlinked_by_name(session: AsyncSession, names: Sequence[str]) -> dict
 
 
 async def _stored_sources(session: AsyncSession, cids: Sequence[int]) -> dict[int, uuid.UUID]:
-    urls = {compound_url(cid): cid for cid in cids}
-    rows = await session.execute(select(Source.url, Source.id).where(Source.url.in_(list(urls))))
+    urls = {canonical_address(compound_url(cid)): cid for cid in cids}
+    rows = await session.execute(
+        select(Source.canonicalUrl, Source.id)
+        .where(Source.canonicalUrl.in_(list(urls)))
+        .order_by(Source.createdAt, Source.id)
+    )
     found: dict[int, uuid.UUID] = {}
     for url, source_id in rows.tuples():
         found.setdefault(urls[url], source_id)

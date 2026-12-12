@@ -678,9 +678,10 @@ glossary term still gets its concept). Any other item:
   end of the page's claim order;
 - each quote is a `ClaimSource` found by `curation` (the dossier's own citation; the channel stays on
   the proposal's `origin`), id `claim_source_id(slug, key, S<key>, quote)`, from a source the dossier
-  keeps: one it already keeps by that address, else the kept page marked `externalIds.curation
-  <slug>:S<next>` with the proposal's language and access `OPEN`, else, when another dossier keeps the
-  page, a copy row `curated_id(slug, S<next>)` (refused with 409 when that page is named by its DOI);
+  keeps: the page's one record (decision 0283), its own key when the dossier keeps it, else marked
+  `externalIds.curation <slug>:S<key>` with the proposal's language and access `OPEN`, else, when
+  another dossier keeps the page, cited as it is under `S<key>`; `<key>` is the one the dossier in git
+  gives the same work, or the next after every key its records and git use;
 - the item joins the page index under the next key of its letter (`R`, `W`, `O`, two digits): a stage's
   `after` or `whyClaimId` (replacing what was there), a native name, a reaction (on a stage, also its
   stored `Reaction` row `curated_id(slug, reaction, R<nn>)` with a `ReactionCitation` per quote of its
