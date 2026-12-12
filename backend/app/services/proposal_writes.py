@@ -8,15 +8,17 @@ from datetime import datetime
 from sqlalchemy import update
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.errors import InvalidInput
 from app.models import Claim, ClaimSource, ReviewEvent, Source
 from app.research.candidate_gates import QUOTES_GATE
+from app.research.evidence import SourceDocument
 from app.research.knowledge_writes import FactProposal
 from app.research.review_switch import Placement
 from app.research.vocabulary import LABEL_LEVELS
 from app.research.write_back import WRITE_BACK_ORIGIN, WriteBackSubject
 
 from .candidate_gates import GateRun
-from .candidate_sources import ReadSource
+from .candidate_sources import SUPPLIED, ReadSource
 from .candidate_store import CATEGORY, FactSubject
 from .claim_writer import SHARED_CONCEPT_KEYS, CraftKeys, concept_id_for
 from .curation_keys import DISCIPLINE_CONCEPT_TYPES
@@ -29,7 +31,7 @@ __all__ = [
     "PROPOSAL_PREDICATE",
     "ProposedClaim",
     "cite_proposal",
-    "mark_contributed",
+    "kept_source",
     "proposal_level",
     "write_proposed_claim",
 ]
@@ -42,6 +44,7 @@ UNQUOTED_LEVEL = LABEL_LEVELS["INFERRED"]
 QUOTED_REASON = (
     "Proposed fact: every quote was re-found verbatim in its fetched source by the candidate gates"
 )
+UNHELD_STAND_IN = "{url} was read from text held for a stored source, but no stored source was named"
 PASSED_QUOTE_CHECK = "PASS"
 DIRECT = "DIRECT"
 USER_ACTOR = "USER"
@@ -105,9 +108,7 @@ async def cite_proposal(
     for source in read:
         if source.document is None:
             continue
-        source_id = await (keep_supplied if source.supplied else keep_document)(session, source.document)
-        if source.stored is None:
-            await mark_contributed(session, source_id, proposer_id)
+        source_id = await kept_source(session, source, source.document, proposer_id)
         await retitle_junk(session, source_id, source.document.item.title)
         for quote in source.proposed.quotes:
             chunk = await chunk_for_quote(session, source_id, quote.text)
@@ -130,6 +131,19 @@ async def cite_proposal(
     return kept
 
 
+async def kept_source(
+    session: AsyncSession, source: ReadSource, document: SourceDocument, proposer_id: uuid.UUID
+) -> uuid.UUID:
+    if source.fell_back:
+        if source.stored is None:
+            raise InvalidInput(UNHELD_STAND_IN.format(url=source.proposed.url))
+        return source.stored.id
+    source_id = await (keep_supplied if source.route == SUPPLIED else keep_document)(session, document)
+    if source.stored is None:
+        await _mark_contributed(session, source_id, proposer_id)
+    return source_id
+
+
 async def _concept(session: AsyncSession, subject: FactSubject, field: str) -> uuid.UUID:
     keys = (
         SHARED_CONCEPT_KEYS
@@ -140,7 +154,7 @@ async def _concept(session: AsyncSession, subject: FactSubject, field: str) -> u
     return await concept_id_for(session, keys, named)
 
 
-async def mark_contributed(session: AsyncSession, source_id: uuid.UUID, proposer_id: uuid.UUID) -> None:
+async def _mark_contributed(session: AsyncSession, source_id: uuid.UUID, proposer_id: uuid.UUID) -> None:
     await session.execute(
         update(Source)
         .where(Source.id == source_id, Source.origin == WRITE_BACK_ORIGIN, Source.addedById.is_(None))

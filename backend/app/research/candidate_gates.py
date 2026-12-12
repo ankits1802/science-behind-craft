@@ -62,6 +62,7 @@ MODEL_NAME_MAX_CHARS = 120
 CANDIDATE_TITLE_MAX_CHARS = 600
 DATE_SEPARATOR = "-"
 FULL_DATE_PARTS = 3
+ARCHIVED_NOTE = "read from its archived copy {url}, since the page itself could not be read"
 NO_QUOTE_REASON = "no quote was offered, so the fact is kept as a hypothesis, never as a quoted fact"
 UNVECTORED_REASON = (
     "only identical texts were looked for: the statement could not be embedded, so held facts were not "
@@ -101,6 +102,7 @@ class CitedSource(ContractModel):
     stated_licence: str | None = None
     restricted: bool = False
     supplied: str | None = None
+    archived: str | None = None
     published: PartialDate | None = None
     untitled: str | None = None
 
@@ -145,7 +147,7 @@ def quote_gate(statement: str, sources: Sequence[CitedSource]) -> GateOutcome:
         passed=True,
         reasons=[
             f"all {len(quoted)} quotes were found verbatim in their fetched sources",
-            *(f"{source.url}: {source.supplied}" for source in sources if source.supplied),
+            *(f"{source.url}: {note}" for source in sources if (note := _read_note(source)) is not None),
         ],
     )
 
@@ -271,9 +273,20 @@ def _quote_problems(source: CitedSource) -> list[str]:
         if trivial_quote(quote):
             problems.append(f"quote {index} from {source.url} is shorter than {QUOTE_MIN_CHARS} characters")
         elif not quote_occurs(quote, source.text):
-            where = "the text supplied for it" if source.supplied else "the page as fetched"
-            problems.append(f"quote {index} from {source.url} is not in {where}")
+            problems.append(f"quote {index} from {source.url} is not in {_read_text(source)}")
     return problems
+
+
+def _read_note(source: CitedSource) -> str | None:
+    if source.supplied:
+        return source.supplied
+    return ARCHIVED_NOTE.format(url=source.archived) if source.archived else None
+
+
+def _read_text(source: CitedSource) -> str:
+    if source.supplied:
+        return "the text supplied for it"
+    return f"its archived copy {source.archived}" if source.archived else "the page as fetched"
 
 
 def _source_problems(source: CitedSource) -> list[str]:

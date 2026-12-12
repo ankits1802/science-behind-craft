@@ -36,15 +36,13 @@ from .candidate_gates import first_gates
 from .candidate_sources import ReadSource, read_source
 from .fact_proposals import ProposalAdapters, judge_ladder, role_now
 from .fact_task_checks import check_question_task
-from .live_source_store import keep_document
-from .proposal_writes import mark_contributed
+from .proposal_writes import kept_source
 from .structure_proposals_dossier import dossier_problem
 from .structure_proposals_held import gate_check, later_checks, rested_checks, resting_fact, resting_proposal
 from .structure_proposals_owner import StructureOwner, page_or_started, subject_owner
 from .structure_proposals_page import OwnerPage, target_problem
 from .structure_proposals_review import approve_structure
 from .structure_proposals_write import held_claims
-from .supplied_sources_gate import keep_supplied
 from .support_gate import read_quotes, support_check
 from .task_reservations import complete_task, give_back_task
 
@@ -238,10 +236,9 @@ async def _kept(
     for source in read:
         if source.document is None:
             continue
-        source_id = await (keep_supplied if source.supplied else keep_document)(session, source.document)
-        if source.stored is None:
-            await mark_contributed(session, source_id, proposer_id)
-        kept[canonical_url(source.proposed.url)] = source_id
+        kept[canonical_url(source.proposed.url)] = await kept_source(
+            session, source, source.document, proposer_id
+        )
     await session.flush()
     return kept
 
