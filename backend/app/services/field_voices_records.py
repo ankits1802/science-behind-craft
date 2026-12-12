@@ -24,6 +24,7 @@ from app.services.field_voices_credit import (
     workshop_line,
 )
 from app.services.field_voices_items import FeedPerson, Segment, TranscriptItem
+from app.services.source_identity import with_identity
 
 __all__ = [
     "CHUNK_MAX_CHARS",
@@ -110,29 +111,31 @@ def source_values(
     revision: str,
     retrieved_at: datetime,
 ) -> dict[str, Any]:
-    return {
-        "kind": FIELD_SOURCE_KIND,
-        "title": plan.title,
-        "authors": list(plan.authors),
-        "year": item.recorded_at.year,
-        "url": url,
-        "publisher": PORTAL_PUBLISHERS[portal],
-        "reliability": RELIABILITY,
-        "storage": STORAGE,
-        "sha256": plan.text_sha256,
-        "origin": ORIGIN,
-        "sensitivity": SENSITIVITY,
-        "attribution": plan.credit,
-        "evidenceKind": FIELD_EVIDENCE_KIND,
-        "externalIds": {
-            PORTAL_EXTERNAL_KEYS[portal]: {
-                "mediaId": item.id,
-                "recordingId": item.recording_id,
-                "revision": revision,
-            }
-        },
-        "retrievedAt": retrieved_at,
-    }
+    return with_identity(
+        {
+            "kind": FIELD_SOURCE_KIND,
+            "title": plan.title,
+            "authors": list(plan.authors),
+            "year": item.recorded_at.year,
+            "url": url,
+            "publisher": PORTAL_PUBLISHERS[portal],
+            "reliability": RELIABILITY,
+            "storage": STORAGE,
+            "sha256": plan.text_sha256,
+            "origin": ORIGIN,
+            "sensitivity": SENSITIVITY,
+            "attribution": plan.credit,
+            "evidenceKind": FIELD_EVIDENCE_KIND,
+            "externalIds": {
+                PORTAL_EXTERNAL_KEYS[portal]: {
+                    "mediaId": item.id,
+                    "recordingId": item.recording_id,
+                    "revision": revision,
+                }
+            },
+            "retrievedAt": retrieved_at,
+        }
+    )
 
 
 def sentences_within(text: str, limit: int = CHUNK_MAX_CHARS) -> list[str]:

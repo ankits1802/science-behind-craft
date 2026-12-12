@@ -84,7 +84,7 @@ Each such use is listed in the report's `keptFromGit`.
   material and tool uses, sources, prices and workforce rows follow git's order, then their keys.
 - Layout: keys in git's order, the empty parts git writes, git's indent. Without a git file the
   text is two-space JSON without the parts left at their defaults.
-- A source cited through another dossier's stored source of the same DOI: kept as git gives it.
+- A source cited through the stored record of the same work (its DOI, or its canonical url and part title; decision 0284): kept as git gives it, under the key git gives that work. A record another dossier holds that git does not name yet is written from the record under the dossier's next free source key.
 - An overview sentence the import's prose validator dropped, when git holds the same version and
   `curatedAt`: kept where git has it.
 - A category's places, communities, stages, materials, tools, environment, native names, market
@@ -119,7 +119,7 @@ names them by field (`sections: added CHEMISTRY`, `changed CHEMISTRY (sentences)
 A dossier is refused, and the others still exported, when its slug is neither a craft of the
 register nor a category; it has no stored dossier; its page index no longer meets its model; a
 claim has no curated key; a record cites a claim the dossier does not hold; a quote cites a source
-that is neither the dossier's own nor one git names by its DOI; a stage has no stored process
+that is neither the dossier's own, nor one git names as the same work, nor another dossier's; a stage has no stored process
 stage; a picture has no media record; a price names a place the dossier lacks; a category has no
 dossier in git, or git holds another version; or the git file does not parse.
 

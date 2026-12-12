@@ -12,7 +12,7 @@ from app.research.evidence import Quote, SourceDocument
 from app.research.quotes import content_stems
 from app.research.sentence_checks import CheckedDocument, CitedDocument, SentenceToCheck
 
-from .candidate_sources import ReadSource
+from .candidate_sources import HELD_PRIVATELY, ReadSource
 from .source_lookup_allowance import LookupCaller, spend
 from .source_lookup_calls import LookupAsk, external
 from .source_lookup_read import Address, read_page, source_address
@@ -103,6 +103,8 @@ async def _read(reading: _Reading, cited: DocumentQuotes) -> tuple[ComposeCandid
         return None, _checked(cited, address, read, problem=read.cited.unread)
     if read.cited.restricted:
         return None, _checked(cited, address, read, problem=RESTRICTED_SOURCE)
+    if read.hides_text:
+        return None, _checked(cited, address, read, problem=HELD_PRIVATELY)
     candidate = document_candidate(_quoted(read.document, verified_quotes(read, cited.quotes)), reading.terms)
     if candidate is None:
         return None, _checked(cited, address, read, problem=NO_PASSAGE)

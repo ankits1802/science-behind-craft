@@ -18,6 +18,7 @@ from app.research.supplied_sources import (
     SourceAccess,
     SourceIdentity,
     cite_key,
+    held_note,
     supplied_note,
 )
 from app.sources.adapter import build_document
@@ -28,6 +29,7 @@ __all__ = [
     "SUPPLIED_ADAPTER",
     "SUPPLIED_KEY",
     "SuppliedRead",
+    "held_read",
     "keep_supplied",
     "supplied_read",
     "supplied_rows",
@@ -44,6 +46,7 @@ FULL_TEXT = "FULL_TEXT"
 class SuppliedRead:
     document: SourceDocument
     note: str
+    sources: frozenset[uuid.UUID] = frozenset()
 
 
 async def supplied_rows(session: AsyncSession, proposer_id: uuid.UUID, url: str) -> list[SuppliedSource]:
@@ -69,26 +72,25 @@ async def supplied_read(
     if not rows:
         return None
     newest = rows[-1]
-    text = PASSAGE_SEPARATOR.join(row.text or "" for row in rows)[:SUPPLIED_TEXT_MAX_CHARS]
     access = SourceAccess(how=newest.accessKind, accessed_on=newest.accessedOn, note=newest.accessNote)
-    return SuppliedRead(
-        document=build_document(_item(newest), text, FULL_TEXT), note=supplied_note(newest.id, access)
-    )
+    return SuppliedRead(document=_joined(rows), note=supplied_note(newest.id, access))
+
+
+async def held_read(session: AsyncSession, source_ids: Sequence[uuid.UUID]) -> SuppliedRead | None:
+    rows = await _linked_rows(session, source_ids)
+    if not rows:
+        return None
+    newest = rows[-1]
+    linked = frozenset(source_id for row in rows for source_id in row.sourceIds)
+    return SuppliedRead(document=_joined(rows), note=held_note(newest.id, newest.accessedOn), sources=linked)
 
 
 async def supplied_texts(session: AsyncSession, source_ids: Sequence[uuid.UUID]) -> dict[uuid.UUID, str]:
-    if not source_ids:
-        return {}
     wanted = set(source_ids)
-    rows = await session.execute(
-        select(SuppliedSource.sourceIds, SuppliedSource.text)
-        .where(SuppliedSource.state == READY, SuppliedSource.sourceIds.overlap(list(wanted)))
-        .order_by(SuppliedSource.createdAt, SuppliedSource.id)
-    )
     texts: dict[uuid.UUID, list[str]] = defaultdict(list)
-    for linked, text in rows.all():
-        for source_id in wanted.intersection(linked):
-            texts[source_id].append(text or "")
+    for row in await _linked_rows(session, source_ids):
+        for source_id in wanted.intersection(row.sourceIds):
+            texts[source_id].append(row.text or "")
     return {source_id: PASSAGE_SEPARATOR.join(parts) for source_id, parts in texts.items()}
 
 
@@ -102,6 +104,23 @@ async def keep_supplied(session: AsyncSession, document: SourceDocument) -> uuid
             .values(sourceIds=func.array_append(SuppliedSource.sourceIds, source.id))
         )
     return source.id
+
+
+async def _linked_rows(session: AsyncSession, source_ids: Sequence[uuid.UUID]) -> list[SuppliedSource]:
+    if not source_ids:
+        return []
+    return list(
+        await session.scalars(
+            select(SuppliedSource)
+            .where(SuppliedSource.state == READY, SuppliedSource.sourceIds.overlap(list(source_ids)))
+            .order_by(SuppliedSource.createdAt, SuppliedSource.id)
+        )
+    )
+
+
+def _joined(rows: Sequence[SuppliedSource]) -> SourceDocument:
+    text = PASSAGE_SEPARATOR.join(row.text or "" for row in rows)[:SUPPLIED_TEXT_MAX_CHARS]
+    return build_document(_item(rows[-1]), text, FULL_TEXT)
 
 
 def _item(row: SuppliedSource) -> EvidenceItem:

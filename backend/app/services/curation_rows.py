@@ -23,6 +23,7 @@ from .curation_keys import (
     curated_id,
     day_start,
 )
+from .source_identity import with_identity
 
 __all__ = [
     "CURATED_STORAGE",
@@ -81,25 +82,27 @@ def _source_row(slug: str, source: DossierSource, digest: str | None) -> dict[st
     }
     if source.archived_url:
         external["archivedUrl"] = source.archived_url
-    return {
-        "id": curated_id(slug, source.id),
-        "kind": source.kind,
-        "title": source.title,
-        "authors": list(source.authors),
-        "year": source.year,
-        "doi": source.doi,
-        "url": source.url,
-        "publisher": source.publisher,
-        "licence": source.licence,
-        "reliability": source.reliability,
-        "storage": CURATED_STORAGE,
-        "sha256": digest,
-        "retrievedAt": day_start(source.retrieved_at),
-        "origin": "IMPORT",
-        "sensitivity": "OPEN",
-        "evidenceKind": source.sub_kind,
-        "externalIds": external,
-    }
+    return with_identity(
+        {
+            "id": curated_id(slug, source.id),
+            "kind": source.kind,
+            "title": source.title,
+            "authors": list(source.authors),
+            "year": source.year,
+            "doi": source.doi,
+            "url": source.url,
+            "publisher": source.publisher,
+            "licence": source.licence,
+            "reliability": source.reliability,
+            "storage": CURATED_STORAGE,
+            "sha256": digest,
+            "retrievedAt": day_start(source.retrieved_at),
+            "origin": "IMPORT",
+            "sensitivity": "OPEN",
+            "evidenceKind": source.sub_kind,
+            "externalIds": external,
+        }
+    )
 
 
 def place_concept_keys(dossier: Dossier) -> dict[str, str]:

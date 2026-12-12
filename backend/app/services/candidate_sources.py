@@ -3,29 +3,30 @@ from __future__ import annotations
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
+from typing import Literal
 
 import httpx
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
 from app.core.db import session_scope
 from app.core.errors import ExternalFailure
 from app.models import Source
-from app.research.archive_copies import archive_identifier, is_archive_copy
+from app.research.archive_copies import archive_identifier, is_archive_copy, wayback_original
 from app.research.candidate_gates import CitedSource
 from app.research.evidence import SourceDocument, canonical_url
 from app.research.fetcher import FetchedPage, Fetcher, FetchRefused, FetchRequest
 from app.research.knowledge_writes import FactProposal, ProposedSource
-from app.research.retrieval import RESTRICTED_SENSITIVITY
 from app.research.source_titles import first_heading, junk_title, usable_title
 from app.sources.adapter import build_document
 from app.sources.fetcher_client import FetcherClient
 from app.sources.web.page import page_item, stated_front
 
 from .scholarly_keys import scholarly_keys
-from .supplied_sources_gate import supplied_read
+from .supplied_sources_gate import held_read, supplied_read
+from .upkeep_archive import recorded_snapshot
 from .web_fetches import web_fetch_recorder
 from .work_grades import (
     CitedWork,
@@ -39,9 +40,17 @@ from .work_grades import (
     with_match,
     with_work,
 )
+from .work_records import WorkRecords, work_records
 
 __all__ = [
+    "ARCHIVED",
+    "HELD",
+    "HELD_PRIVATELY",
+    "LIVE",
     "PROPOSAL_ADAPTER",
+    "READ_ROUTES",
+    "SUPPLIED",
+    "ReadRoute",
     "ReadSource",
     "proposal_fetcher",
     "proposal_registries",
@@ -55,6 +64,15 @@ __all__ = [
 PROPOSAL_ADAPTER = "proposal"
 FULL_TEXT = "FULL_TEXT"
 NO_TEXT = "the page has no readable text"
+ARCHIVE_UNREAD = "its archived copy {url} could not be read either: {reason}"
+HELD_PRIVATELY = (
+    "the page itself could not be read, and the text supplied for this source is held privately for "
+    "reviewers: it checks quotes as the gates do, and its words are never shown"
+)
+READ_ROUTES = ("LIVE", "SUPPLIED", "HELD", "ARCHIVED")
+LIVE, SUPPLIED, HELD, ARCHIVED = READ_ROUTES
+
+ReadRoute = Literal[*READ_ROUTES]
 
 
 @dataclass(frozen=True)
@@ -63,13 +81,32 @@ class ReadSource:
     cited: CitedSource
     document: SourceDocument | None
     stored: Source | None
-    supplied: bool = False
+    route: ReadRoute = LIVE
+
+    @property
+    def hides_text(self) -> bool:
+        return self.route == HELD
+
+    @property
+    def fell_back(self) -> bool:
+        return self.route in (HELD, ARCHIVED)
 
 
 @dataclass(frozen=True)
 class _Fetched:
     page: FetchedPage | None
     unread: str | None
+
+
+@dataclass(frozen=True)
+class _Reading:
+    document: SourceDocument | None
+    route: ReadRoute = LIVE
+    page: FetchedPage | None = None
+    unread: str | None = None
+    supplied: str | None = None
+    archived: str | None = None
+    record: Source | None = None
 
 
 @asynccontextmanager
@@ -110,9 +147,12 @@ async def stored_source(session: AsyncSession, url: str, doi: str | None = None)
     by_doi = await _stored_by_doi(session, doi) if doi is not None else None
     if by_doi is not None:
         return by_doi
-    urls = sorted({url, canonical_url(url)})
+    address = canonical_url(url)
     return await session.scalar(
-        select(Source).where(Source.url.in_(urls)).order_by(Source.createdAt, Source.id).limit(1)
+        select(Source)
+        .where(or_(Source.url.in_(sorted({url, address})), Source.canonicalUrl == address))
+        .order_by(Source.createdAt, Source.id)
+        .limit(1)
     )
 
 
@@ -126,28 +166,21 @@ async def read_source(
 ) -> ReadSource:
     doi = await cited_doi(registries, proposed.url, proposed.doi)
     stored = await stored_source(session, proposed.url, doi)
-    supplied = await supplied_read(session, proposed.url, proposer_id)
-    fetched = _Fetched(page=None, unread=None) if supplied else await _fetched(fetcher, proposed.url)
-    document = supplied.document if supplied else _document(proposed, fetched.page) if fetched.page else None
-    if document is not None and not supplied:
-        document = await _graded(document, stored, doi, registries, proposed.url)
+    reading = await _first_reading(session, fetcher, proposed, proposer_id)
+    if reading.route == LIVE and reading.document is not None:
+        document = await _graded(reading.document, stored, doi, registries, proposed.url)
+        reading = replace(reading, document=document)
         stored = stored or await _held_work(session, document, doi)
-    unread = None if document is not None else (fetched.unread or NO_TEXT)
-    cited = CitedSource(
-        url=proposed.url,
-        quotes=[quote.text for quote in proposed.quotes],
-        text=document.text if document is not None else None,
-        unread=unread,
-        grade=_grade(stored, document),
-        declared_licence=proposed.licence,
-        stated_licence=fetched.page.metadata.licence if fetched.page is not None else None,
-        restricted=stored is not None and stored.sensitivity == RESTRICTED_SENSITIVITY,
-        supplied=supplied.note if supplied else None,
-        published=_published(stored, document),
-        untitled=document.item.title if document is not None and junk_title(document.item.title) else None,
-    )
+    work = await work_records(session, proposed.url, _work_doi(doi, reading.document), stored)
+    if reading.document is None:
+        reading = await _stand_in(session, fetcher, proposed, work, reading)
+        stored = stored or reading.record
     return ReadSource(
-        proposed=proposed, cited=cited, document=document, stored=stored, supplied=bool(supplied)
+        proposed=proposed,
+        cited=_cited(proposed, reading, stored, work),
+        document=reading.document,
+        stored=stored,
+        route=reading.route,
     )
 
 
@@ -156,6 +189,67 @@ def read_title(page: FetchedPage, proposed: str | None = None) -> str | None:
     return usable_title(
         page.metadata.title, proposed, front.title if front else None, first_heading(page.text)
     )
+
+
+async def _first_reading(
+    session: AsyncSession, fetcher: Fetcher, proposed: ProposedSource, proposer_id: uuid.UUID | None
+) -> _Reading:
+    supplied = await supplied_read(session, proposed.url, proposer_id)
+    if supplied is not None:
+        return _Reading(document=supplied.document, route=SUPPLIED, supplied=supplied.note)
+    fetched = await _fetched(fetcher, proposed.url)
+    document = _document(proposed, fetched.page) if fetched.page is not None else None
+    unread = None if document is not None else fetched.unread or NO_TEXT
+    return _Reading(document=document, page=fetched.page, unread=unread)
+
+
+async def _stand_in(
+    session: AsyncSession, fetcher: Fetcher, proposed: ProposedSource, work: WorkRecords, live: _Reading
+) -> _Reading:
+    held = await held_read(session, work.ids)
+    if held is not None:
+        record = next((record for record in work.records if record.id in held.sources), work.records[0])
+        return _Reading(document=held.document, route=HELD, supplied=held.note, record=record)
+    for record in work.records:
+        snapshot = await recorded_snapshot(session, record)
+        if snapshot is not None and wayback_original(snapshot) is not None:
+            return await _archived(fetcher, proposed, live, snapshot=snapshot, record=record)
+    return live
+
+
+async def _archived(
+    fetcher: Fetcher, proposed: ProposedSource, live: _Reading, *, snapshot: str, record: Source
+) -> _Reading:
+    copy = await _fetched(fetcher, snapshot)
+    document = _document(proposed, copy.page) if copy.page is not None else None
+    if document is None:
+        missed = ARCHIVE_UNREAD.format(url=snapshot, reason=copy.unread or NO_TEXT)
+        return replace(live, unread=f"{live.unread}; {missed}")
+    return _Reading(document=document, route=ARCHIVED, page=copy.page, archived=snapshot, record=record)
+
+
+def _cited(
+    proposed: ProposedSource, reading: _Reading, stored: Source | None, work: WorkRecords
+) -> CitedSource:
+    document = reading.document
+    return CitedSource(
+        url=proposed.url,
+        quotes=[quote.text for quote in proposed.quotes],
+        text=document.text if document is not None else None,
+        unread=reading.unread if document is None else None,
+        grade=work.grade or (document.item.trust if document is not None else None),
+        declared_licence=proposed.licence,
+        stated_licence=reading.page.metadata.licence if reading.page is not None else None,
+        restricted=work.restricted,
+        supplied=reading.supplied,
+        archived=reading.archived,
+        published=_published(stored, document),
+        untitled=document.item.title if document is not None and junk_title(document.item.title) else None,
+    )
+
+
+def _work_doi(doi: str | None, document: SourceDocument | None) -> str | None:
+    return doi or (document.item.doi if document is not None else None)
 
 
 async def _fetched(fetcher: Fetcher, url: str) -> _Fetched:
@@ -223,12 +317,6 @@ async def _by_doi(
         return keyed_by(document, stored.doi) if stored.doi else document
     work = await registry_work(registries, doi)
     return document if work is None else with_work(document, work)
-
-
-def _grade(stored: Source | None, document: SourceDocument | None) -> str | None:
-    if stored is not None:
-        return stored.reliability
-    return document.item.trust if document is not None else None
 
 
 def _published(stored: Source | None, document: SourceDocument | None) -> str | None:

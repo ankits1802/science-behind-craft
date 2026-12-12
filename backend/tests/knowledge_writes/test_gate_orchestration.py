@@ -44,6 +44,9 @@ class StoredSession:
     async def scalar(self, statement: Any) -> Source | None:
         return self.source
 
+    async def scalars(self, statement: Any) -> list[Any]:
+        return []
+
 
 def proposal(licence: str | None = None) -> FactProposal:
     source = {"url": PAGE_URL, "title": DECLARED_TITLE, "licence": licence, "quotes": [{"text": QUOTE}]}

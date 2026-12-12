@@ -35,6 +35,10 @@ fact, or a unit of a delivered component.
   translate a quote.
 - A source the contributor supplied is read from the supplied text instead: quote it exactly as
   supplied, with the locator of its passage.
+- A page the fetcher cannot read, of a source KalaVigyan holds, is read from text supplied for that
+  source by anyone, else from its archived copy, and the gate's reasons say which (decision 0283).
+  A page that reads but lacks the quote is never read elsewhere: a quote stands in the source as it
+  is today.
 - Take a quote from what `read_source` returns: its passages are the fetched text after that same
   folding, so a quote copied whole from one passage, or across the neighbouring lines of a PDF, is
   found. `read_source` gives the gate's verdict on each of its `quotes` before they are proposed, and on a miss the

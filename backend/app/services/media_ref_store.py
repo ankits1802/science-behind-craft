@@ -21,6 +21,7 @@ from app.research.retrieval import EVERY_CHUNK_ACLS
 
 from . import knowledge_view
 from .field_photo_scope import shown_field_photos
+from .source_identity import canonical_address
 
 __all__ = [
     "INLINE_DISPLAY",
@@ -168,11 +169,11 @@ async def _kept(session: AsyncSession, image: ChosenImage) -> MediaRef:
 
 
 async def _page_source(session: AsyncSession, candidate: ImageCandidate) -> str | None:
+    page = canonical_address(candidate.page_url)
+    if page is None:
+        return None
     found = await session.scalar(
-        select(Source.id)
-        .where(Source.url == candidate.page_url)
-        .order_by(Source.createdAt, Source.id)
-        .limit(1)
+        select(Source.id).where(Source.canonicalUrl == page).order_by(Source.createdAt, Source.id).limit(1)
     )
     return str(found) if found else None
 

@@ -2,7 +2,7 @@ from typing import Any
 
 from app.retrieval.indexing import SourceChunk
 from app.services.claim_seed import seed_id
-from app.services.claim_seed_passages import seed_passages
+from app.services.claim_seed_passages import SeedPassages, held_passages, seed_passages
 
 GI_QUOTE = "Kutch Ajrakh is an elaborate resist block printing technique"
 KHAMIR_QUOTE = "Ajrakh printing originally came from Sindh"
@@ -39,3 +39,17 @@ def test_each_seeded_source_keeps_its_verbatim_quotes_once_with_every_locator() 
 def test_a_citation_without_a_checked_quote_stores_no_passage() -> None:
     assert seed_passages({"claims": [SEED["claims"][2], SEED["claims"][3]]}) == []
     assert seed_passages({}) == []
+
+
+def test_the_passages_of_seed_sources_of_one_work_go_once_to_the_record_that_holds_it() -> None:
+    first, second, other = seed_id("source", "ie:S1"), seed_id("source", "ie:S2"), seed_id("source", "inf:W")
+    gi = SourceChunk(text=GI_QUOTE, locator="PDF p. 1", lang="en", acl="PUBLIC")
+    khamir = SourceChunk(text=KHAMIR_QUOTE, locator="para 2", lang="en", acl="PUBLIC")
+    again = SourceChunk(text=GI_QUOTE, locator="PDF p. 4", lang="en", acl="PUBLIC")
+    planned = [
+        SeedPassages(first, (gi,)),
+        SeedPassages(second, (again, khamir)),
+        SeedPassages(other, (khamir,)),
+    ]
+    held = held_passages(planned, {second: first})
+    assert held == [SeedPassages(first, (gi, khamir)), SeedPassages(other, (khamir,))]
