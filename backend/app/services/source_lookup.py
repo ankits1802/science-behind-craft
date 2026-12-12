@@ -103,18 +103,21 @@ async def found_sources(session: AsyncSession, sources: LookupSources, ask: Sear
 
 
 async def held_sources(session: AsyncSession, items: Sequence[EvidenceItem]) -> dict[str, Source]:
-    urls = sorted({url for item in items for url in (item.url, canonical_url(item.url))})
+    urls = sorted({canonical_url(item.url) for item in items})
     dois = sorted({item.doi.lower() for item in items if item.doi})
     if not urls and not dois:
         return {}
     rows = await session.scalars(
-        select(Source).where(or_(Source.url.in_(urls), func.lower(Source.doi).in_(dois)))
+        select(Source)
+        .where(or_(Source.canonicalUrl.in_(urls), func.lower(Source.doi).in_(dois)))
+        .order_by(Source.createdAt, Source.id)
     )
     by_key: dict[str, Source] = {}
     for row in rows:
         if row.doi:
             by_key.setdefault(f"doi:{row.doi.lower()}", row)
-        by_key.setdefault(f"url:{canonical_url(row.url)}", row)
+        if row.url:
+            by_key.setdefault(f"url:{canonical_url(row.url)}", row)
     held: dict[str, Source] = {}
     for item in items:
         match = next((by_key[key] for key in _keys(item) if key in by_key), None)

@@ -46,6 +46,7 @@ from app.services.stored_fields import curated_field_counts
 
 from ..contracts.golden import golden_json
 from ..curation.import_support import AJRAKH, AJRAKH_GOLDEN, checked, raw
+from .shared_works import imported_first
 from .test_place_db import HYDRORIVERS, store_datasets, store_rivers
 
 pytestmark = pytest.mark.db
@@ -147,6 +148,7 @@ def _curated_stages(craft_id: uuid.UUID) -> Any:
 
 
 async def test_the_served_page_matches_the_golden_fixture(session: AsyncSession) -> None:
+    await imported_first(session, AJRAKH)
     imported(await import_curation(session), AJRAKH)
     craft = await knowledge_view.resolve_craft(session, AJRAKH)
     assert craft is not None

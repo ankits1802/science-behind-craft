@@ -4,20 +4,22 @@ import uuid
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import func, or_, select, update
+from sqlalchemy import select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
 from app.data.craft_master_loader import ID_NAMESPACE
 from app.models import Chunk, Source
-from app.research.evidence import EvidenceItem, SourceDocument, canonical_url
+from app.research.evidence import EvidenceItem, SourceDocument
 from app.research.licences import shown_licence
 from app.research.retrieval import PUBLIC_CHUNK_ACL, RESEARCHER_CHUNK_ACL
 from app.research.storable import storable_text
 from app.research.write_back import WRITE_BACK_ORIGIN
 from app.retrieval.indexing import replace_source_chunks
 from app.retrieval.quote_passages import source_passages
+
+from .source_identity import held_source, with_identity, work_identity
 
 __all__ = [
     "CONTENT_STORAGE",
@@ -58,35 +60,38 @@ def chunk_acl(document: SourceDocument) -> str:
 
 
 def source_values(item: EvidenceItem, document: SourceDocument | None = None) -> dict[str, Any]:
-    return {
-        "id": live_source_id(item.source_key),
-        "kind": item.source_type,
-        "title": storable_text(item.title),
-        "authors": [storable_text(author) for author in item.authors],
-        "year": int(item.published[:4]) if item.published else None,
-        "doi": item.doi,
-        "url": item.url,
-        "publisher": _storable_or_none(item.publisher),
-        "containerTitle": _storable_or_none(item.container_title),
-        "licence": _storable_or_none(item.licence),
-        "reliability": item.trust,
-        "storage": CONTENT_STORAGE[document.content] if document else LINK_ONLY,
-        "sha256": document.text_sha256 if document else None,
-        "retrievedAt": item.retrieved_at,
-        "origin": WRITE_BACK_ORIGIN,
-        "attribution": _storable_or_none(item.attribution),
-        "externalIds": {**item.external_ids, EVIDENCE_ID_KEY: item.id},
-    }
+    return with_identity(
+        {
+            "id": live_source_id(item.source_key),
+            "kind": item.source_type,
+            "title": storable_text(item.title),
+            "authors": [storable_text(author) for author in item.authors],
+            "year": int(item.published[:4]) if item.published else None,
+            "doi": item.doi,
+            "url": item.url,
+            "publisher": _storable_or_none(item.publisher),
+            "containerTitle": _storable_or_none(item.container_title),
+            "licence": _storable_or_none(item.licence),
+            "reliability": item.trust,
+            "storage": CONTENT_STORAGE[document.content] if document else LINK_ONLY,
+            "sha256": document.text_sha256 if document else None,
+            "retrievedAt": item.retrieved_at,
+            "origin": WRITE_BACK_ORIGIN,
+            "attribution": _storable_or_none(item.attribution),
+            "externalIds": {**item.external_ids, EVIDENCE_ID_KEY: item.id},
+        }
+    )
 
 
 async def source_for(
     session: AsyncSession, item: EvidenceItem, document: SourceDocument | None = None
 ) -> Source:
-    existing = await _existing(session, item)
+    values = source_values(item, document)
+    existing = await _existing(session, values)
     if existing is not None:
         return existing
-    await session.execute(insert(Source).values(source_values(item, document)).on_conflict_do_nothing())
-    stored = await _existing(session, item)
+    await session.execute(insert(Source).values(values).on_conflict_do_nothing())
+    stored = await _existing(session, values)
     if stored is None:
         raise InvalidInput(f"The source {item.source_key} could not be stored")
     return stored
@@ -106,15 +111,11 @@ async def chunk_for_quote(session: AsyncSession, source_id: uuid.UUID, quote: st
     return None if found is None else QuoteChunk(chunk_id=found.chunk_id, locator=found.locator)
 
 
-async def _existing(session: AsyncSession, item: EvidenceItem) -> Source | None:
-    same = [Source.id == live_source_id(item.source_key)]
-    if item.doi:
-        same.append(func.lower(Source.doi) == item.doi.lower())
-    else:
-        same.append(Source.url.in_(sorted({item.url, canonical_url(item.url)})))
-    return await session.scalar(
-        select(Source).where(or_(*same)).order_by(Source.createdAt, Source.id).limit(1)
-    )
+async def _existing(session: AsyncSession, values: dict[str, Any]) -> Source | None:
+    held = await held_source(session, work_identity(values))
+    if held is not None:
+        return held
+    return await session.scalar(select(Source).where(Source.id == values["id"]))
 
 
 async def _refresh_live_source(session: AsyncSession, source: Source, document: SourceDocument) -> None:

@@ -258,10 +258,9 @@ async def test_refuse_writes_no_unsupported_write_back(session: AsyncSession) ->
 async def known_fact(
     session: AsyncSession, text: str, quote: str, *, status: str = "APPROVED", check: str = "PASS"
 ) -> uuid.UUID:
-    claim_id, source_id = uuid.uuid4(), uuid.uuid4()
-    session.add(
-        Source(id=source_id, kind="WEB_PAGE", title="Indigo in Ajrakh", url=f"{PAGE_URL}#{claim_id.hex}")
-    )
+    claim_id, source_id = uuid.uuid4(), uuid.uuid5(uuid.NAMESPACE_URL, PAGE_URL)
+    if await session.get(Source, source_id) is None:
+        session.add(Source(id=source_id, kind="WEB_PAGE", title="Indigo in Ajrakh", url=PAGE_URL))
     session.add(
         Claim(
             id=claim_id,

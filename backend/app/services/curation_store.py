@@ -39,31 +39,11 @@ from .curation_structure import CONTRAST_RELATION
 from .curation_writes import delete_rows, insert_missing, keep_only, stored_values, sync_rows, update_rows
 
 __all__ = [
-    "source_aliases",
     "write_evidence",
     "write_media_and_terms",
     "write_records",
     "write_structure",
 ]
-
-
-async def source_aliases(session: AsyncSession, plan: PlanParts) -> dict[uuid.UUID, uuid.UUID]:
-    by_doi: dict[str, list[uuid.UUID]] = {}
-    for row in plan.part("sources"):
-        if row["doi"]:
-            by_doi.setdefault(row["doi"], []).append(row["id"])
-    if not by_doi:
-        return {}
-    stored = dict(
-        (await session.execute(select(Source.doi, Source.id).where(Source.doi.in_(list(by_doi)))))
-        .tuples()
-        .all()
-    )
-    aliases: dict[uuid.UUID, uuid.UUID] = {}
-    for doi, ids in by_doi.items():
-        keeper = stored.get(doi, ids[0])
-        aliases.update((source_id, keeper) for source_id in ids if source_id != keeper)
-    return aliases
 
 
 async def write_evidence(

@@ -18,6 +18,7 @@ for another's quotes") and builds on [decision 0281](0281-a-gate-trial-runs-tria
 | What it amends | [decision 0110](0110-contributor-supplied-sources.md), item 3: the gates read supplied text for its supplier only |
 | The trial that found it | [decision 0281](0281-a-gate-trial-runs-trial-facts-through-the-proposal-gates-read-only-its-judges-answered-from-a-file.md) |
 | The gates as they read a source | `docs/contracts/knowledge-writes.md`, The gates; `docs/contracts/knowledge-api.md`, Reading as the gate reads |
+| The merge that leaves one record for most works | [decision 0284](0284-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

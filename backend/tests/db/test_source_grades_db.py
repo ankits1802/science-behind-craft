@@ -44,6 +44,7 @@ FOUND_DOI = "10.1000/kv.grade.found"
 RECORD = "openalex:W1000"
 PUBLISHER_URL = "https://www.mdpi.com/kv/grade/publisher"
 SNAPSHOT_URL = "https://web.archive.org/web/20260511142957/https://cameo.mfa.org/wiki/Borax"
+CURATED_COPY_URL = "https://web.archive.org/web/20250102030405/https://cameo.mfa.org/wiki/Borax"
 ITEM_CITED = "https://archive.org/download/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt"
 ITEM_STORED = "https://dn760104.eu.archive.org/0/items/memorialsjeypor1hend/memorialsjeypor1hend_djvu.txt"
 
@@ -72,7 +73,7 @@ async def session() -> AsyncIterator[AsyncSession]:
                 source(CURATED, None, doi=CURATED_DOI, reliability="C"),
                 source(SNAPSHOT, f"proposal:{SNAPSHOT_URL}", url=SNAPSHOT_URL, reliability="C"),
                 source(ITEM, f"proposal:{ITEM_CITED}", url=ITEM_STORED, reliability="C"),
-                source(CURATED_COPY, None, url=SNAPSHOT_URL, reliability="C"),
+                source(CURATED_COPY, None, url=CURATED_COPY_URL, reliability="C"),
             ]
         )
         await opened.flush()

@@ -16,6 +16,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    func,
     text as sql_text,
 )
 from sqlalchemy.dialects.postgresql import ARRAY, JSONB, TSVECTOR, UUID
@@ -30,6 +31,10 @@ CONTAINER_TITLE_CHARS = 300
 FIELD_COLUMN_CHARS = 16
 CHUNK_KIND_CHARS = 16
 DIFFERS_ON_CHARS = 300
+SOURCE_PART_KINDS = ("BOOK_CHAPTER", "GI_JOURNAL")
+SOURCE_URL_KEY = "Source_canonicalUrl_key"
+SOURCE_PART_URL_KEY = "Source_canonicalUrl_part_key"
+SOURCE_DOI_KEY = "Source_doi_lower_key"
 
 
 class Source(Base):
@@ -42,6 +47,7 @@ class Source(Base):
     year: Mapped[int | None] = mapped_column(Integer)
     doi: Mapped[str | None] = mapped_column(String(255))
     url: Mapped[str | None] = mapped_column(Text)
+    canonicalUrl: Mapped[str | None] = mapped_column(Text)
     publisher: Mapped[str | None] = mapped_column(String(300))
     containerTitle: Mapped[str | None] = mapped_column(String(CONTAINER_TITLE_CHARS))
     licence: Mapped[str | None] = mapped_column(String(200))
@@ -65,11 +71,27 @@ class Source(Base):
     updatedAt: Mapped[datetime] = updated_at()
 
     __table_args__ = (
-        Index("Source_doi_key", "doi", unique=True, postgresql_where=sql_text("doi IS NOT NULL")),
         Index(None, "url"),
         Index(None, "origin"),
         CheckConstraint('"containerTitle" IS NULL OR "containerTitle" <> \'\'', name="containerTitle"),
     )
+
+
+_source = Source.__table__.c
+Index(SOURCE_DOI_KEY, func.lower(_source.doi), unique=True, postgresql_where=sql_text('"doi" IS NOT NULL'))
+Index(
+    SOURCE_URL_KEY,
+    _source.canonicalUrl,
+    unique=True,
+    postgresql_where=sql_text(f'"doi" IS NULL AND NOT ({one_of("kind", SOURCE_PART_KINDS)})'),
+)
+Index(
+    SOURCE_PART_URL_KEY,
+    _source.canonicalUrl,
+    func.lower(_source.title),
+    unique=True,
+    postgresql_where=sql_text(f'"doi" IS NULL AND {one_of("kind", SOURCE_PART_KINDS)}'),
+)
 
 
 class Chunk(Base):

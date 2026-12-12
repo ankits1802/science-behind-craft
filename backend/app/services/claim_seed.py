@@ -25,6 +25,7 @@ from app.models import (
 from app.models.knowledge import QUOTE_MAX_CHARS
 from app.research.vocabulary import CONCEPT_TYPE_DISCIPLINES
 from app.services.craft_seed import ids_by_slug
+from app.services.source_identity import planned_aliases, with_identity
 
 BATCH = 500
 SYSTEM_ACTOR = "import"
@@ -57,26 +58,28 @@ def source_row(row: dict[str, Any]) -> dict[str, Any]:
     external = {"seedId": row["id"]}
     if row.get("importRef"):
         external["importRef"] = row["importRef"]
-    return {
-        "id": seed_id("source", row["id"]),
-        "kind": row["kind"],
-        "title": row["title"],
-        "authors": list(row.get("authors") or []),
-        "year": row.get("year"),
-        "doi": _clip(row.get("doi"), 255),
-        "url": row.get("url"),
-        "publisher": _clip(row.get("publisher"), 300),
-        "licence": _clip(row.get("licence"), 200),
-        "reliability": row.get("reliability") or "C",
-        "storage": row.get("storage") or "LINK_ONLY",
-        "retrievedAt": _date(row.get("retrievedAt")),
-        "origin": row.get("origin") or "IMPORT",
-        "sensitivity": row.get("sensitivity") or "OPEN",
-        "attribution": row.get("attribution"),
-        "evidenceKind": _clip(row.get("evidenceKind"), 80),
-        "notes": row.get("notes"),
-        "externalIds": external,
-    }
+    return with_identity(
+        {
+            "id": seed_id("source", row["id"]),
+            "kind": row["kind"],
+            "title": row["title"],
+            "authors": list(row.get("authors") or []),
+            "year": row.get("year"),
+            "doi": _clip(row.get("doi"), 255),
+            "url": row.get("url"),
+            "publisher": _clip(row.get("publisher"), 300),
+            "licence": _clip(row.get("licence"), 200),
+            "reliability": row.get("reliability") or "C",
+            "storage": row.get("storage") or "LINK_ONLY",
+            "retrievedAt": _date(row.get("retrievedAt")),
+            "origin": row.get("origin") or "IMPORT",
+            "sensitivity": row.get("sensitivity") or "OPEN",
+            "attribution": row.get("attribution"),
+            "evidenceKind": _clip(row.get("evidenceKind"), 80),
+            "notes": row.get("notes"),
+            "externalIds": external,
+        }
+    )
 
 
 def concept_row(row: dict[str, Any]) -> dict[str, Any]:
@@ -296,8 +299,21 @@ async def _linked_edge_claims(session: AsyncSession, edges: list[dict[str, Any]]
         )
 
 
+def with_aliases(
+    plan: dict[str, list[dict[str, Any]]], aliases: dict[uuid.UUID, uuid.UUID]
+) -> dict[str, list[dict[str, Any]]]:
+    if not aliases:
+        return plan
+    cites = [
+        {**cite, "sourceId": aliases.get(cite["sourceId"], cite["sourceId"])} for cite in plan["claimSources"]
+    ]
+    sources = [row for row in plan["sources"] if row["id"] not in aliases]
+    return {**plan, "sources": sources, "claimSources": cites}
+
+
 async def seed_claims(session: AsyncSession, data: dict[str, Any] | None = None) -> dict[str, Any]:
     plan = claim_seed_plan(data if data is not None else load_seed_claims())
+    plan = with_aliases(plan, await planned_aliases(session, plan["sources"]))
     craft_ids = await ids_by_slug(session, Craft)
     sub_ids = await ids_by_slug(session, CraftSubCategory)
     concept_values = _concept_values(plan["concepts"], craft_ids, sub_ids)

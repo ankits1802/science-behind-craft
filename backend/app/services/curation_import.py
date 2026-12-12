@@ -33,13 +33,14 @@ from .curation_plan import CurationPlan, curation_plan
 from .curation_rows import CraftTarget
 from .curation_sections import publish_dossier_sections
 from .curation_seed_rows import SeedRetirement, retire_curated_seed_rows
-from .curation_store import source_aliases, write_evidence, write_records, write_structure
+from .curation_store import write_evidence, write_records, write_structure
 from .curation_terms import write_curated_term_summaries
 from .curation_writes import insert_missing, stored_values, sync_rows
 from .group_names import keep_dossier_group_names
 from .monograph_generated_sections import SectionOwner
 from .piece_lookup import craft_districts
 from .piece_store import piece_values
+from .source_identity import planned_aliases
 from .term_scales import fill_zoom_levels
 from .term_sentence_names import fill_sentence_names
 
@@ -178,7 +179,7 @@ async def import_dossier(
     behind = await unheld_approvals(session, craft_approvals(craft.id), plan)
     if behind:
         return DossierOutcome(f"{craft.slug}.json", BEHIND, craft.slug, dossier.version, problems=behind)
-    plan = plan.with_sources(await source_aliases(session, plan))
+    plan = plan.with_sources(await planned_aliases(session, plan.part("sources")))
     note = f"curation import {dossier.craft_slug} v{dossier.version}"
     marked = craft_curated_claims(craft.id)
     changed = {"claims": await write_claims(session, marked, plan.part("claims"), note)}

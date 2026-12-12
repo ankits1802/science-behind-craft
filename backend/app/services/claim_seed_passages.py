@@ -14,7 +14,8 @@ from app.research.retrieval import PUBLIC_CHUNK_ACL
 from app.retrieval.chunking import chunk_text
 from app.retrieval.indexing import SourceChunk, replace_planned_chunks
 
-from .claim_seed import seed_id
+from .claim_seed import claim_seed_plan, seed_id
+from .source_identity import planned_aliases
 
 __all__ = [
     "LOCATOR_MAX_CHARS",
@@ -23,6 +24,7 @@ __all__ = [
     "SEED_PASSAGE_ACL",
     "SEED_PASSAGE_LANG",
     "SeedPassages",
+    "held_passages",
     "seed_passages",
     "store_seed_passages",
     "vendored_chunks",
@@ -72,8 +74,20 @@ def vendored_chunks(text: VendoredText) -> tuple[SourceChunk, ...]:
     )
 
 
+def held_passages(
+    planned: Sequence[SeedPassages], aliases: Mapping[uuid.UUID, uuid.UUID]
+) -> list[SeedPassages]:
+    held: dict[uuid.UUID, dict[str, SourceChunk]] = {}
+    for passages in planned:
+        chunks = held.setdefault(aliases.get(passages.source_id, passages.source_id), {})
+        for chunk in passages.chunks:
+            chunks.setdefault(chunk.text, chunk)
+    return [SeedPassages(source_id, tuple(chunks.values())) for source_id, chunks in held.items()]
+
+
 async def store_seed_passages(session: AsyncSession, data: Mapping[str, Any]) -> int:
-    planned = seed_passages(data)
+    aliases = await planned_aliases(session, claim_seed_plan(data)["sources"])
+    planned = held_passages(seed_passages(data), aliases)
     kept = await _sources_with_chunks(session, [passages.source_id for passages in planned])
     stored = 0
     for passages in planned:

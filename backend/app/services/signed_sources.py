@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from typing import Any
 from urllib.parse import urlsplit
 
-from sqlalchemy import select, update
+from sqlalchemy import exists, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import ClaimSource, QueuedProposal, Source
@@ -15,6 +15,7 @@ from app.research.evidence import canonical_url, signed_url, untracked_url
 
 from . import audit
 from .live_source_store import EVIDENCE_ID_KEY
+from .source_identity import canonical_address
 
 __all__ = [
     "FIGSHARE_DOWNLOAD",
@@ -111,16 +112,16 @@ def figshare_address(url: str) -> str | None:
 
 async def shared_addresses(session: AsyncSession, reads: Sequence[AddressRead]) -> list[SharedAddress]:
     found = [(read.id, read.address) for read in reads if read.address is not None]
-    addresses = sorted({form for _, address in found for form in (address, canonical_url(address))})
+    addresses = sorted({canonical_url(address) for _, address in found})
     groups: dict[str, list[uuid.UUID]] = {}
     if addresses:
         held = await session.execute(
-            select(Source.id, Source.url)
-            .where(Source.url.in_(addresses))
+            select(Source.id, Source.canonicalUrl)
+            .where(Source.canonicalUrl.in_(addresses))
             .order_by(Source.createdAt, Source.id)
         )
         for source_id, url in held.tuples().all():
-            groups.setdefault(canonical_url(url), []).append(source_id)
+            groups.setdefault(url, []).append(source_id)
     for source_id, address in found:
         groups.setdefault(canonical_url(address), []).append(source_id)
     shared = ((key, tuple(dict.fromkeys(ids))) for key, ids in sorted(groups.items()))
@@ -132,8 +133,12 @@ async def store_addresses(session: AsyncSession, reads: Sequence[AddressRead]) -
     for read in reads:
         if read.address is None:
             continue
+        address = canonical_address(read.address)
+        held = select(Source.id).where(Source.canonicalUrl == address, Source.id != read.id)
         result = await session.execute(
-            update(Source).where(Source.id == read.id, Source.url == read.url).values(url=read.address)
+            update(Source)
+            .where(Source.id == read.id, Source.url == read.url, ~exists(held))
+            .values(url=read.address, canonicalUrl=address)
         )
         if not result.rowcount:
             continue

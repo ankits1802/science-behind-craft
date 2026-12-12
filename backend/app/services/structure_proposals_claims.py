@@ -9,17 +9,20 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import Refused
+from app.curation.files import CURATION_DIR
 from app.models import Claim, ClaimSource, ReviewEvent, Source, StructureProposal, User
 from app.research.candidate_gates import GATES, GateOutcome
-from app.research.evidence import canonical_url
 
 from .candidate_writes import record_checks
 from .curation_keys import CURATED_PREDICATE, CURATED_STATUS, CURATION_ACTOR, QUOTED_LEVEL, curated_id
 from .curation_rows import claim_source_id
+from .dossier_export import git_dossier
+from .dossier_export_claims import git_source_key
 from .live_source_store import chunk_for_quote
 from .proposal_writes import PROPOSAL_CLAIM_ORIGIN
+from .source_identity import record_identity
 from .structure_proposals_owner import StructureOwner, claim_marker, taken_claim_keys
-from .structure_proposals_page import next_key
+from .structure_proposals_page import SOURCE_PREFIX, next_key
 
 __all__ = [
     "CLAIM_LEVEL_REASON",
@@ -29,11 +32,9 @@ __all__ = [
     "write_curated_claim",
 ]
 
-CLAIM_PREFIX, SOURCE_PREFIX = "C", "S"
+CLAIM_PREFIX = "C"
 CLAIM_WIDTH = 3
 OPEN_ACCESS = "OPEN"
-COPIED_STORAGE = "EXCERPT"
-CONTRIBUTED_ORIGIN = "CONTRIBUTION"
 PASSED_QUOTE_CHECK = "PASS"
 DIRECT = "DIRECT"
 USER_ACTOR = "USER"
@@ -43,10 +44,6 @@ MOVED_SOURCE = "moved_source"
 CLAIM_LEVEL_REASON = "Proposed with a structure entry: every quote was re-found verbatim in its fetched source by the candidate gates"
 GONE_SOURCE = (
     "The source {url} this proposal cites is no longer stored. Reject it, and it can be proposed again."
-)
-SHARED_DOI = (
-    "The source {url} is kept by the dossier of {owner} and named there by its DOI, so this dossier cannot keep "
-    "a copy of it. Reject it, and it can be proposed citing another source."
 )
 
 
@@ -143,45 +140,23 @@ async def _dossier_source(
     owner, key = dossier_marker(source)
     if owner == slug and key is not None:
         return source, key
-    own = await _owned_copy(session, slug, source.url or str(stored["url"]))
-    if own is not None:
-        return own
-    key = next_key(SOURCE_PREFIX, taken)
+    key = _dossier_key(plan.owner, source, taken)
     if owner is None:
         source.externalIds = {**(source.externalIds or {}), **_marker(slug, key, stored)}
         source.retrievedAt = source.retrievedAt or plan.proposal.createdAt
-        return source, key
-    if source.doi:
-        raise Refused(MOVED_SOURCE, SHARED_DOI.format(url=source.url, owner=owner))
-    copy = _copied(source, curated_id(slug, key), _marker(slug, key, stored), plan)
-    session.add(copy)
-    await session.flush()
-    return copy, key
+    return source, key
+
+
+def _dossier_key(owner: StructureOwner, source: Source, taken: Sequence[str]) -> str:
+    git = git_dossier(CURATION_DIR, owner.slug, category=owner.is_category)
+    dossier = git.dossier if git is not None else None
+    named = git_source_key(dossier, record_identity(source))
+    held = [entry.id for entry in dossier.sources] if dossier is not None else []
+    return named or next_key(SOURCE_PREFIX, [*taken, *held])
 
 
 def _marker(slug: str, key: str, stored: Mapping[str, Any]) -> dict[str, Any]:
     return {MARKER: f"{slug}:{key}", "language": stored["language"], "access": OPEN_ACCESS}
-
-
-def _copied(source: Source, source_id: uuid.UUID, external: dict[str, Any], plan: ClaimPlan) -> Source:
-    return Source(
-        id=source_id,
-        kind=source.kind,
-        title=source.title,
-        authors=list(source.authors or []),
-        year=source.year,
-        url=source.url,
-        publisher=source.publisher,
-        licence=source.licence,
-        reliability=source.reliability,
-        storage=COPIED_STORAGE,
-        retrievedAt=source.retrievedAt or plan.proposal.createdAt,
-        addedById=plan.proposal.proposerId,
-        origin=CONTRIBUTED_ORIGIN,
-        sensitivity=source.sensitivity,
-        evidenceKind=source.evidenceKind,
-        externalIds=external,
-    )
 
 
 async def _source_keys(session: AsyncSession, slug: str) -> list[str]:
@@ -189,20 +164,6 @@ async def _source_keys(session: AsyncSession, slug: str) -> list[str]:
         select(Source.externalIds[MARKER].astext).where(Source.externalIds[MARKER].astext.like(f"{slug}:%"))
     )
     return [str(marker).rpartition(":")[2] for marker in markers.all()]
-
-
-async def _owned_copy(session: AsyncSession, slug: str, url: str) -> tuple[Source, str] | None:
-    urls = sorted({url, canonical_url(url)})
-    found = await session.scalar(
-        select(Source)
-        .where(Source.url.in_(urls), Source.externalIds[MARKER].astext.like(f"{slug}:%"))
-        .order_by(Source.createdAt, Source.id)
-        .limit(1)
-    )
-    if found is None:
-        return None
-    _owner, key = dossier_marker(found)
-    return (found, key) if key is not None else None
 
 
 def _kept_outcomes(checks: Sequence[Mapping[str, Any]]) -> list[GateOutcome]:
