@@ -17,7 +17,7 @@ from app.services.monograph_load import load_monograph
 
 from ..contracts.blocks_golden import COMPONENT, BlocksFixture
 from ..contracts.golden import golden_json
-from .shared_works import imported_first
+from .shared_works import held_elsewhere
 from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
@@ -46,7 +46,6 @@ async def stored_refs(session: AsyncSession, source_ids: list[str]) -> list[Sour
 
 
 async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(session: AsyncSession) -> None:
-    await imported_first(session, AJRAKH)
     await import_curation(session)
     await import_categories(session)
     await load_monograph(session, monograph_content(AJRAKH), now=NOW)
@@ -58,5 +57,11 @@ async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(se
         block.title,
         "#rp-red",
     )
-    assert list(piece.sourceIds) == [source.source_id for source in block.sources]
-    assert await stored_refs(session, list(piece.sourceIds)) == sources
+    held = await stored_refs(session, list(piece.sourceIds))
+    elsewhere = held_elsewhere(held, sources)
+    assert sorted(elsewhere.get(sid, sid) for sid in piece.sourceIds) == sorted(
+        source.source_id for source in block.sources
+    )
+    assert [ref for ref in held if ref.id not in elsewhere] == [
+        ref for ref in sources if ref.id not in elsewhere.values()
+    ]

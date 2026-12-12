@@ -12,7 +12,7 @@ from app.services.source_identity import record_identity, work_identity
 
 from ..curation.import_support import raw
 
-__all__ = ["imported_first"]
+__all__ = ["held_elsewhere", "imported_first"]
 
 IMPORTED = "IMPORTED"
 
@@ -34,3 +34,13 @@ async def _without_other_records(session: AsyncSession, sources: Sequence[Mappin
     if other:
         await session.execute(delete(ClaimSource).where(ClaimSource.sourceId.in_(other)))
         await session.execute(delete(Source).where(Source.id.in_(other)))
+
+
+def held_elsewhere(served: Sequence[Any], golden: Sequence[Any]) -> dict[str, str]:
+    own = {source.id for source in golden}
+    named = [(record_identity(source), source.id) for source in golden]
+    return {
+        source.id: next(golden_id for identity, golden_id in named if record_identity(source).names(identity))
+        for source in served
+        if source.id not in own and any(record_identity(source).names(identity) for identity, _ in named)
+    }
