@@ -9,7 +9,8 @@ does: nothing (OFF), wait for a reviewer whatever the account (HOLD) or be refus
 that lacks a quote (REFUSE). Every origin starts OFF. `read_source` tests a statement the same way,
 and a one-off script checks every fact already shown.
 
-Date: 2026-12-12. Status: accepted (the owner approved the design on 2026-12-12). It builds on
+Date: 2026-12-12. Status: accepted (the owner approved the design on 2026-12-12); items 2 and 3 and
+the consequence on extra quotes amended by [decision 0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md). It builds on
 [decision 0101](0101-knowledge-architecture-for-every-craft.md) (items 5 and 8, the gates every
 fact passes and the review switch), [decision 0149](0149-a-fact-readers-can-see.md) (the judges
 scored every night) and [decision 0151](0151-a-release-the-live-side-can-read.md) (a migration the

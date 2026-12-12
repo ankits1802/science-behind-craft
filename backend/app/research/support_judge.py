@@ -9,7 +9,7 @@ from app.core.errors import ExternalFailure
 
 from .base import ContractModel
 from .candidate_judge import DATA_RULE, JudgeRequest, validated_reply
-from .fact_support import CLAIM_STATUSES, JudgedClaim, SupportAsk
+from .fact_support import CLAIM_STATUSES, JudgedClaim, SupportAsk, SupportQuote
 from .structured import MODEL_SERVICE, schema_object
 from .untrusted import untrusted_block
 
@@ -19,12 +19,17 @@ TITLE_SHOWN_CHARS = 160
 SUPPORT_SYSTEM_PROMPT = (
     "You check whether the quotes cited for a fact proposed to a reference on Indian crafts and the science "
     "behind them state what the fact says. Each candidate comes as a subject block (the craft or category and "
-    "the concept the fact is filed under), its quotes, each numbered and labelled with its source's title, and "
-    "its statement. The subject is context: a quote need not name the craft when its source is about it. Reply "
-    "with one JSON object that matches the schema: verdicts holds exactly one entry for every candidate. Whether "
-    "the fact passes is worked out from your answers, never from a verdict of yours.\n"
+    "the concept the fact is filed under), its quotes, each numbered and labelled with its source's title "
+    "and, where known, its authors and publisher, and its statement. The subject is context: a quote need not "
+    "name the craft when its source is about it. Reply with one JSON object that matches the schema: verdicts "
+    "holds exactly one entry for every candidate. Whether the fact passes is worked out from your answers, "
+    "never from a verdict of yours.\n"
     "- claims: the statement split into its separate claims, each a subject with one property, action, part, "
-    "cause, quantity, place or time, in the statement's own words; together they say all the statement says.\n"
+    "cause, quantity, place or time, in the statement's own words; together they say all the statement says. "
+    "Who says it is no claim when the statement names a quote's own source as its sayer (its title, "
+    "or an author or the publisher its label names, as in 'Karolia and Buch found' or 'Mongabay India "
+    "reports'): the citation records that. A person or body no label names, said to say or do something, "
+    "is a claim like any other.\n"
     "- status: STATED when a quote says it, in any words; NOT_STATED when no quote says it, though none denies "
     "it (a quote that says less, says it more weakly or more narrowly, or says it of something or someone else, "
     "or a claim made by joining words from different quotes into what neither says); CONTRADICTED when a quote "
@@ -81,10 +86,13 @@ def _message(asks: Sequence[SupportAsk]) -> str:
     for ask in asks:
         blocks.append(untrusted_block(ask.ref, f"subject of {ask.ref}", ask.subject))
         blocks += [
-            untrusted_block(
-                ask.ref, f"quote {number} of {ask.ref}, from {quote.title[:TITLE_SHOWN_CHARS]}", quote.text
-            )
+            untrusted_block(ask.ref, f"quote {number} of {ask.ref}, from {_source_line(quote)}", quote.text)
             for number, quote in enumerate(ask.quotes, start=1)
         ]
         blocks.append(untrusted_block(ask.ref, f"statement of {ask.ref}", ask.candidate.statement))
     return "\n".join(blocks)
+
+
+def _source_line(quote: SupportQuote) -> str:
+    title = quote.title[:TITLE_SHOWN_CHARS]
+    return f"{title}, by {quote.by[:TITLE_SHOWN_CHARS]}" if quote.by else title

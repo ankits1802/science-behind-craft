@@ -100,9 +100,11 @@ async def test_an_answer_judges_its_write_back_on_the_cheapest_route_first(
 
 async def test_the_coverage_job_s_judges_keep_its_day_budget(monkeypatch: pytest.MonkeyPatch) -> None:
     budgets: list[Decimal | None] = []
+    caps: list[int | None] = []
 
     async def run(task: AiTask, **options: Any) -> SimpleNamespace:
         budgets.append(options["request_budget_usd"])
+        caps.append(options["max_tokens"])
         return SimpleNamespace(text="{}", degraded=False, model="m")
 
     async def left() -> Decimal:
@@ -112,3 +114,4 @@ async def test_the_coverage_job_s_judges_keep_its_day_budget(monkeypatch: pytest
     for model in thrifty_judges(request_budget_usd=left).models:
         await model(system="s", user="u", schema={"type": "object"})
     assert budgets == [Decimal("1.50"), Decimal("1.50")]
+    assert caps == [16_000, 16_000]

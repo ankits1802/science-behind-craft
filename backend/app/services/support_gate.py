@@ -12,6 +12,7 @@ from app.research.fact_support import (
     SupportVerdict,
     judged_support,
     quick_support,
+    quote_by,
     rejudged,
     unjudged_support,
 )
@@ -54,7 +55,9 @@ async def support_check(
 
 def read_quotes(read: Sequence[ReadSource]) -> tuple[SupportQuote, ...]:
     return tuple(
-        SupportQuote(source.proposed.title, quote) for source in read for quote in source.cited.quotes
+        SupportQuote(source.proposed.title, quote, _by(source))
+        for source in read
+        for quote in source.cited.quotes
     )
 
 
@@ -86,3 +89,8 @@ async def _judged(asks: Sequence[SupportAsk], ladder: Sequence[StructuredModel])
         ask.ref: rejudged(judged_support(ask, again[ask.ref], model), first=answer.model, second=model)
         for ask in failing
     }
+
+
+def _by(source: ReadSource) -> str:
+    stored = source.stored
+    return quote_by(stored.authors or [], stored.publisher) if stored is not None else ""

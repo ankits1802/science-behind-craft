@@ -19,6 +19,7 @@ def router_structured_model(
     *,
     tuning: RouteTuning | None = None,
     request_budget_usd: RequestBudget | None = None,
+    max_tokens: int | None = None,
 ) -> StructuredModel:
     async def call(*, system: str, user: str, schema: Mapping[str, Any]) -> StructuredReply:
         result = await router.run(
@@ -28,6 +29,7 @@ def router_structured_model(
             json_schema=dict(schema),
             principal=principal,
             tuning=tuning,
+            max_tokens=max_tokens,
             request_budget_usd=await request_budget_now(request_budget_usd),
         )
         return StructuredReply(text=result.text, degraded=result.degraded, model=result.model)

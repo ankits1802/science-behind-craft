@@ -10,6 +10,7 @@ from app.research.fact_support import (
     SupportQuote,
     judged_support,
     quick_support,
+    quote_by,
     rejudged,
     words_in_quote,
 )
@@ -46,18 +47,20 @@ def test_a_statement_standing_word_for_word_in_a_quote_passes_without_a_judge() 
     assert (found.verdict, found.claims) == ("STATED", ())
 
 
-def test_a_statement_inside_a_quote_that_denies_it_is_refused_by_the_negation_count() -> None:
-    found = quick_support(
-        ask(
-            "The cloth is dipped in the vat four times.",
-            "It is not true that the cloth is dipped in the vat four times.",
-        )
-    )
+def test_a_statement_adding_a_denial_no_quote_holds_is_refused_without_a_judge() -> None:
+    found = quick_support(ask("The cloth is not dipped in the vat four times.", QUOTE))
     assert found is not None and found.outcome.passed is False
     assert found.outcome.reasons == [
-        "its quotes do not state it as it stands, so no judge was asked: the sentence holds 0 negation(s) "
-        f"where its quotes hold 1 to 1; {FIX}"
+        "its quotes do not state it as it stands, so no judge was asked: the sentence holds 1 negation(s) "
+        f"where its quotes hold 0 to 0; {FIX}"
     ]
+
+
+def test_a_negation_its_quote_holds_and_the_statement_lacks_is_left_to_the_judge() -> None:
+    denied = "It is not true that the cloth is dipped in the vat four times."
+    assert quick_support(ask("The cloth is dipped in the vat four times.", denied)) is None
+    longer = QUOTE + ". The blocks are never left dry; they are kept in mustard oil."
+    assert quick_support(ask("The cloth is dipped in the vat four times.", longer)) is None
 
 
 def test_a_changed_number_word_is_not_stated_without_a_judge() -> None:
@@ -70,15 +73,17 @@ def test_a_changed_number_word_is_not_stated_without_a_judge() -> None:
     assert [claim.claim for claim in found.unsupported] == ["The cloth is dipped in the vat three times."]
 
 
-def test_a_hedge_every_quote_carries_cannot_be_dropped() -> None:
-    found = quick_support(
-        ask(
-            "Ajrakh printing came to Kutch from Sindh.",
-            "Ajrakh printing is believed to have come to Kutch from Sindh.",
-        )
-    )
-    assert found is not None and found.outcome.passed is False
-    assert 'every quote hedges it ("believed") and the statement does not' in found.outcome.reasons[0]
+def test_a_hedge_its_quotes_carry_is_left_to_the_judge_and_one_is_not_read_as_a_figure() -> None:
+    hedged = "Ajrakh printing is believed to have come to Kutch from Sindh."
+    assert quick_support(ask("Ajrakh printing came to Kutch from Sindh.", hedged)) is None
+    assert quick_support(ask("One account says the cloth is dipped in the vat four times.", QUOTE)) is None
+
+
+def test_a_source_line_names_up_to_three_authors_then_the_publisher() -> None:
+    assert quote_by(["A. Rao", "", "B. Sen"], "CSIR") == "A. Rao; B. Sen, CSIR"
+    assert quote_by(["A", "B", "C", "D"], None) == "A; B; C et al."
+    assert quote_by([], "Mongabay India") == "Mongabay India"
+    assert quote_by([], None) == ""
 
 
 def test_a_paraphrase_with_no_lexical_gap_is_left_to_the_judge_and_no_quote_asks_none() -> None:

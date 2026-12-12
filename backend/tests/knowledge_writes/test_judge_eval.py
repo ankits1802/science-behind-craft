@@ -147,17 +147,15 @@ async def test_a_judge_that_finds_a_detail_in_a_faithful_sentence_breaks_the_fai
     assert {wrong["label"] for wrong in report["wrong"]} == {"FAITHFUL"}
 
 
-async def test_the_support_cases_decided_by_their_words_alone_never_reach_the_judge() -> None:
+async def test_the_support_cases_their_words_settle_never_reach_the_judge_and_a_dropped_hedge_does() -> None:
     cases = judge_cases()
     replies = labelled_replies(cases)
     judge = FakeJudge(*replies)
     report = await judge_report(cases, (judge,))
     asked = judge.calls[3]["schema"]["properties"]["verdicts"]["items"]["properties"]["candidate"]["enum"]
-    assert {"ajrakh-dips-verbatim", "ajrakh-dips-number-changed", "ajrakh-origin-hedge-dropped"}.isdisjoint(
-        asked
-    )
-    assert "madder-negation-added" not in asked
-    assert len(asked) == 13
+    assert {"ajrakh-dips-verbatim", "ajrakh-dips-number-changed", "madder-negation-added"}.isdisjoint(asked)
+    assert "ajrakh-origin-hedge-dropped" in asked
+    assert len(asked) == 14
     assert report["measures"]["support.accuracy"] == 1.0
 
 
