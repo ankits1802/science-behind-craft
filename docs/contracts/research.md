@@ -201,7 +201,7 @@ class SourceAdapter(Protocol):
   file is one work; an address that is not signed keeps those names. A page read through a redirect
   to a signed address is stored at the address before it (`FetchedPage.source_url`, below; decision
   0271).
-- One work is one stored `Source` (decision 0283). `Source.canonicalUrl` holds the canonical url of
+- One work is one stored `Source` (decision 0284). `Source.canonicalUrl` holds the canonical url of
   its address (null without one), kept by every write (`services/source_identity.with_identity` on a
   Core write, an ORM hook on the rest). Two records name one work when their DOIs match in any case,
   or, when at most one has a DOI, when their canonical urls match and, for a part of a larger document

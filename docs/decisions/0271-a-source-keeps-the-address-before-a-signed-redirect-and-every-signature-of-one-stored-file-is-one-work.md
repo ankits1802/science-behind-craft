@@ -19,7 +19,7 @@ the fetcher). No migration.
 | The fetcher, its redirects and what a read page returns | [decision 0007](0007-web-search-and-fetcher.md) |
 | The source key and the tracking it drops | [decision 0268](0268-a-structure-item-rests-on-the-held-fact-that-states-it-a-source-s-address-drops-its-tracking-and-an-archive-item-is-described-by-its-record.md) |
 | A held source graded again, the repair this one's script follows | [decision 0265](0265-a-source-cited-by-its-doi-takes-its-registry-s-grade-wherever-it-is-graded-and-a-held-one-is-graded-again-from-the-same-record.md) |
-| The repair leaving an address another record holds, and every record of one work merged into one (amends item 3) | [decision 0283](0283-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) |
+| The repair leaving an address another record holds, and every record of one work merged into one (amends item 3) | [decision 0284](0284-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

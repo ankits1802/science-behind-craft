@@ -678,7 +678,7 @@ glossary term still gets its concept). Any other item:
   end of the page's claim order;
 - each quote is a `ClaimSource` found by `curation` (the dossier's own citation; the channel stays on
   the proposal's `origin`), id `claim_source_id(slug, key, S<key>, quote)`, from a source the dossier
-  keeps: the page's one record (decision 0283), its own key when the dossier keeps it, else marked
+  keeps: the page's one record (decision 0284), its own key when the dossier keeps it, else marked
   `externalIds.curation <slug>:S<key>` with the proposal's language and access `OPEN`, else, when
   another dossier keeps the page, cited as it is under `S<key>`; `<key>` is the one the dossier in git
   gives the same work, or the next after every key its records and git use;

@@ -997,7 +997,7 @@ fixture or the category page (`docs/contracts/category-page.md`).
   pagesRefreshed, sources [{id, from, to, foundIn, given}], sharedAddresses [{address, sources}]}`;
   `--write` stores each address found that no other record holds, with a `source.unsigned` audit row,
   and refreshes the pages citing it; an address `sharedAddresses` names as another record's stays
-  signed on the record that would have taken it (decisions 0271 and 0283);
+  signed on the record that would have taken it (decisions 0271 and 0284);
   `python -m app.scripts.recheck_failed_quotes` re-reads every source holding a `ClaimSource` with
   `quoteCheck = FAIL` and a quote, through the fetcher (its supplied text for a supplied source),
   with the matcher and table rows of decision 0273, and prints `{write, sources, failing, found,
@@ -1117,7 +1117,7 @@ fixture or the category page (`docs/contracts/category-page.md`).
   queued behind others shows there. To record a deliberate change, copy each page's `numbers` from
   that artifact into the record with the run id and date, in the change that says why.
 
-## One record per source (decision 0283)
+## One record per source (decision 0284)
 
 The release that carries migrations `0131_canonical_source_urls` and `0132_one_record_per_source` merges
 every group of source records that name one work and cannot be undone by a downgrade: the way back
@@ -1131,7 +1131,8 @@ drops the new column, table and keys but leaves the merged records merged. Befor
    only and prints `{sources, urlGroups, doiGroups, workGroups, mergedRows, gradeConflicts}`: the records,
    the canonical addresses and DOIs more than one record shares, the works the merge will join, the
    records it will remove and the works whose records disagree on the grade. On 2026-12-13 production
-   held 3,284 sources, 98 shared addresses and 1 shared DOI. Keep the output.
+   held 3,284 sources, 98 shared addresses and 1 shared DOI, and the merge would join 93 works and
+   remove 128 records. Keep the output.
 3. **Release** as usual. The merge locks `Source` and the tables that cite it for writes while it runs
    (reads go on) and gives up after 60 seconds' wait for a lock, which the deploy retries. A source whose
    address cannot be read as a URL stops the first migration with its id; correct its `url` and release
@@ -1149,7 +1150,7 @@ drops the new column, table and keys but leaves the merged records merged. Befor
 A merged record's id stays in `SourceMerge.fromId`, beside the record it became (`intoId`), for an
 answer or saved explainer that still names it. The survivor of a work a dossier holds takes its
 dossier's grade again when the deploy imports the dossiers; the worst grade holds for works no dossier
-holds (decision 0283, Consequences).
+holds (decision 0284, Consequences).
 
 ## Roll back
 

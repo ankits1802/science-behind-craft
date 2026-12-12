@@ -1,4 +1,4 @@
-# 0283. One record per source: duplicates are merged at the worst grade, and every write path matches a held record first
+# 0284. One record per source: duplicates are merged at the worst grade, and every write path matches a held record first
 
 Each work a source names is stored once. Migrations 0131 and 0132 merge the records that name one
 work (one DOI in any case, or one canonical address) into one survivor, which takes the worst grade
@@ -99,7 +99,7 @@ source key).
    then a record without a DOI at the address, then one with a DOI); `planned_aliases` points a planned
    row at the record already held, or at the first planned row of its work. Changed:
    `live_source_store.source_for` (research write-back, the claim writer, supplied sources, structure
-   proposals through `keep_document`); `claim_seed.seed_claims`; the dossier and category imports
+   proposals through `keep_document`); `claim_seed.seed_claims` and `claim_seed_passages`; the dossier and category imports
    (`curation_rows`, `curation_import`, `category_import`, replacing the exact-DOI
    `curation_store.source_aliases`); `compound_lookup` and `curated_compounds` (PubChem records);
    `field_voices_records.source_values` (each recording's own reading address); and
@@ -136,7 +136,16 @@ source key).
 - `services/candidate_sources` (`stored_source`, `_stored_by_doi`, `_held_work`) still matches by the
   address in two spellings and the DOI in any case; it moves to `held_source` with the lane that owns it.
 - The production count of 98 groups is by address alone; the parts rule keeps the GI Journal's
-  applications and the book's chapters apart, so the merge joins fewer.
+  applications and the book's chapters apart, so the merge joins fewer. Measured read-only against
+  production on 2026-12-13: 93 groups merge and 128 records are removed, and the three unique keys
+  build with no conflict.
+- **Four citations lose their passage link.** The same measurement found four `ClaimSource` rows, all
+  on the frontiersin.org article fmicb.2018.02196, whose dropped passage has no kept passage with the
+  same text: their `chunkId` becomes null and the quote and locator stay. A full-text read that
+  replaces the article's passages re-links them (`retrieval/citation_links`, decision 0121).
+- **The seed's own passages.** `claim_seed_passages.store_seed_passages` stores the checked quotes and
+  vendored texts of seed sources of one work once, on the record that holds the work
+  (`held_passages`), since the seed no longer writes a second record for them.
 
 ## How this record is kept true
 

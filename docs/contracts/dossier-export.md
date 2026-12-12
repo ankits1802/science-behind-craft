@@ -84,7 +84,7 @@ Each such use is listed in the report's `keptFromGit`.
   material and tool uses, sources, prices and workforce rows follow git's order, then their keys.
 - Layout: keys in git's order, the empty parts git writes, git's indent. Without a git file the
   text is two-space JSON without the parts left at their defaults.
-- A source cited through the stored record of the same work (its DOI, or its canonical url and part title; decision 0283): kept as git gives it, under the key git gives that work. A record another dossier holds that git does not name yet is written from the record under the dossier's next free source key.
+- A source cited through the stored record of the same work (its DOI, or its canonical url and part title; decision 0284): kept as git gives it, under the key git gives that work. A record another dossier holds that git does not name yet is written from the record under the dossier's next free source key.
 - An overview sentence the import's prose validator dropped, when git holds the same version and
   `curatedAt`: kept where git has it.
 - A category's places, communities, stages, materials, tools, environment, native names, market
