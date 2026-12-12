@@ -81,7 +81,7 @@ async def merges(session: AsyncSession) -> dict[Any, tuple[Any, ...]]:
             SourceMerge.intoUrl,
         ).where(SourceMerge.fromId.in_(SOURCES))
     )
-    return {row[0]: tuple(row[1:]) for row in found.tuples().all()}
+    return {row[0]: tuple(row[1:]) for row in found.all()}
 
 
 async def cited(session: AsyncSession) -> dict[Any, tuple[Any, Any]]:
@@ -90,7 +90,7 @@ async def cited(session: AsyncSession) -> dict[Any, tuple[Any, Any]]:
         .where(ClaimSource.id.in_(QUOTES))
         .execution_options(populate_existing=True)
     )
-    return {row[0]: (row[1], row[2]) for row in found.tuples().all()}
+    return {row[0]: (row[1], row[2]) for row in found.all()}
 
 
 async def test_one_record_of_each_work_survives_with_the_worst_grade_and_the_text_it_lacked(
@@ -130,7 +130,7 @@ async def test_one_passage_set_is_kept_and_a_quote_on_a_dropped_passage_moves_to
         .where(Chunk.sourceId.in_([KEPT, CITED_DOI]))
         .execution_options(populate_existing=True)
     )
-    assert set(passages.tuples().all()) == {
+    assert set(passages.all()) == {
         (TRACKED_ALPHA, 0, "alpha passage"),
         (TRACKED_BETA, 1, "beta passage"),
         (key("cited-chunk"), 0, "cited passage"),
@@ -152,7 +152,7 @@ async def test_every_table_and_list_that_named_a_merged_record_names_the_survivo
             SourceUpkeep.sourceId.in_([KEPT, TRACKED, ANCHORED])
         )
     )
-    assert upkeep.tuples().all() == [(KEPT, T0 + timedelta(hours=6), "FAILED")]
+    assert upkeep.all() == [(KEPT, T0 + timedelta(hours=6), "FAILED")]
     piece = await session.get(KnowledgePiece, key("piece"), populate_existing=True)
     assert piece is not None
     assert (piece.sourceIds, piece.staleSince is not None) == ([str(KEPT), UNKEYED_PIECE_ENTRY], True)
@@ -186,7 +186,7 @@ async def test_each_merge_is_recorded_with_both_grades_and_addresses(session: As
 
 async def test_the_parts_of_one_journal_under_two_titles_stay_two_records(session: AsyncSession) -> None:
     parts = await session.execute(select(Source.id, Source.canonicalUrl).where(Source.id.in_(PARTS)))
-    assert dict(parts.tuples().all()) == {PARTS[0]: JOURNAL, PARTS[1]: JOURNAL}
+    assert dict(parts.all()) == {PARTS[0]: JOURNAL, PARTS[1]: JOURNAL}
     assert not set(await merges(session)) & set(PARTS)
 
 

@@ -17,6 +17,7 @@ from app.services.monograph_load import load_monograph
 
 from ..contracts.blocks_golden import COMPONENT, BlocksFixture
 from ..contracts.golden import golden_json
+from .shared_works import imported_first
 from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
@@ -45,6 +46,7 @@ async def stored_refs(session: AsyncSession, source_ids: list[str]) -> list[Sour
 
 
 async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(session: AsyncSession) -> None:
+    await imported_first(session, AJRAKH)
     await import_curation(session)
     await import_categories(session)
     await load_monograph(session, monograph_content(AJRAKH), now=NOW)

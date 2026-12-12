@@ -218,8 +218,12 @@ async def craft_without_process(session: AsyncSession) -> Craft:
 
 async def stage_claim(session: AsyncSession, craft: Craft, name: str) -> uuid.UUID:
     concept = Concept(id=uuid.uuid4(), craftId=craft.id, type="PROCESS_STAGE", name=name)
+    page = name.lower().replace(" ", "-")
     source = Source(
-        id=uuid.uuid4(), kind="WEB_PAGE", title=f"{name} notes", url="https://crafts.example.org/stage"
+        id=uuid.uuid4(),
+        kind="WEB_PAGE",
+        title=f"{name} notes",
+        url=f"https://crafts.example.org/stage/{page}",
     )
     claim = Claim(
         id=uuid.uuid4(),
