@@ -168,7 +168,9 @@ async def test_a_quote_missing_from_the_supplied_text_is_refused(session: AsyncS
     assert reply.gates[0].reasons == [f"quote 1 from {CITE} is not in the text supplied for it"]
 
 
-async def test_another_account_s_supplied_text_is_never_read(session: AsyncSession) -> None:
+async def test_another_account_s_supplied_text_never_stands_in_for_a_page_that_reads(
+    session: AsyncSession,
+) -> None:
     await supply(session, await person(session))
     other = await person(session)
     fetcher = FakeFetcher({CITE: page("A page about something else entirely, with no dipping at all.")})

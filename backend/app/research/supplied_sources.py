@@ -41,6 +41,7 @@ __all__ = [
     "cite_key",
     "cite_url",
     "doi_address",
+    "held_note",
     "isbn13",
     "matching_work",
     "normal_doi",
@@ -307,6 +308,13 @@ def supplied_note(supplied_id: uuid.UUID, access: SourceAccess) -> str:
     return (
         f"text supplied by the proposer, {ACCESS_WORDS[access.how]} on {access.accessed_on.isoformat()}, "
         f"is held privately for reviewers as supplied source {supplied_id}"
+    )
+
+
+def held_note(supplied_id: uuid.UUID, accessed_on: date) -> str:
+    return (
+        f"read from text supplied for this source on {accessed_on.isoformat()}, since the page itself "
+        f"could not be read; it is held privately for reviewers as supplied source {supplied_id}"
     )
 
 

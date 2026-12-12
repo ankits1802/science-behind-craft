@@ -4,17 +4,16 @@ import re
 from typing import Any
 
 import httpx
-from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
-from app.models import Source, SourceUpkeep
+from app.models import Source
 from app.research.archive_copies import WAYBACK_SNAPSHOT_PATTERN
 from app.sources.http import RatePolicy, ResponseCache, SourceHttp
 
 from .source_lookup_models import ArchivedSource
 from .source_lookup_sources import Archiver, SnapshotFinder
-from .upkeep_archive import ARCHIVED_KEY
+from .upkeep_archive import recorded_snapshot
 
 __all__ = [
     "WAYBACK_AVAILABLE",
@@ -61,7 +60,7 @@ async def archived_copy(
 ) -> str | None:
     if SNAPSHOT.match(url):
         return url
-    held = await _held_snapshot(session, stored)
+    held = await recorded_snapshot(session, stored) if stored is not None else None
     if held is not None:
         return held
     return None if snapshots is None else await snapshots.closest(url)
@@ -70,16 +69,6 @@ async def archived_copy(
 async def archived_source(archiver: Archiver, url: str) -> ArchivedSource:
     snapshot = await archiver.save(url)
     return ArchivedSource(url=url, archived_url=snapshot, message=SAVED.format(url=url, snapshot=snapshot))
-
-
-async def _held_snapshot(session: AsyncSession, stored: Source | None) -> str | None:
-    if stored is None:
-        return None
-    recorded = (stored.externalIds or {}).get(ARCHIVED_KEY)
-    if isinstance(recorded, str) and recorded:
-        return recorded
-    found = await session.scalar(select(SourceUpkeep.archiveUrl).where(SourceUpkeep.sourceId == stored.id))
-    return found if isinstance(found, str) and found else None
 
 
 def _snapshot_of(payload: Any) -> str | None:

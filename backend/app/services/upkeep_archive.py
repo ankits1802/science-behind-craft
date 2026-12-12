@@ -23,6 +23,7 @@ __all__ = [
     "AtRisk",
     "SourceArchiver",
     "archive_sources",
+    "recorded_snapshot",
     "sources_at_risk",
 ]
 
@@ -78,6 +79,14 @@ async def sources_at_risk(session: AsyncSession, *, now: datetime, limit: int) -
         .limit(limit)
     )
     return [AtRisk(row.id, row.url) for row in (await session.execute(statement)).all()]
+
+
+async def recorded_snapshot(session: AsyncSession, source: Source) -> str | None:
+    recorded = (source.externalIds or {}).get(ARCHIVED_KEY)
+    if isinstance(recorded, str) and recorded:
+        return recorded
+    found = await session.scalar(select(SourceUpkeep.archiveUrl).where(SourceUpkeep.sourceId == source.id))
+    return found if isinstance(found, str) and found else None
 
 
 async def archive_sources(

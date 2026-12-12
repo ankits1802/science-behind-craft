@@ -48,7 +48,8 @@ through a proposal.
 
 `search_sources` shows the grade its adapter gives each result by these rules, or the grade of
 KalaVigyan's own record when the source is held already. `read_source`, reading or checking quotes, reports
-the grade the gates will record for the address you cite: the held source's grade; for a DOI, the grade
+the grade the gates will record for the address you cite: the held source's grade, the lowest of
+KalaVigyan's records of that work when it holds more than one (decision 0283); for a DOI, the grade
 its Crossref or OpenAlex record earns by these rules, the same grade `search_sources` shows; and for any
 other page the grade of its host (C unless it is a government, university, museum or standards site
 KalaVigyan lists). So a paper keeps its registry's grade when you cite it at its DOI address

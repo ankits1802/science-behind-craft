@@ -18,6 +18,7 @@ from app.research.candidate_gates import (
 from .fakes import PAGE_TEXT, PAGE_URL, QUOTE, SECOND_QUOTE, STATEMENT, fact_id, held
 
 CANDIDATE = Candidate(ref="c1", statement=STATEMENT, field="PROCESS")
+ARCHIVED_COPY = "https://web.archive.org/web/20260301000000/https://crafts.example.org/ajrakh/indigo"
 
 
 def cited(*quotes: str, text: str | None = PAGE_TEXT, **extra: object) -> CitedSource:
@@ -44,6 +45,23 @@ def test_a_quote_the_page_does_not_hold_or_a_trivial_quote_is_refused() -> None:
         f"quote 1 from {PAGE_URL} is not in the page as fetched",
         f"quote 2 from {PAGE_URL} is shorter than 20 characters",
     ]
+
+
+def test_quotes_read_in_the_archived_copy_of_an_unreadable_page_pass_and_name_the_copy() -> None:
+    outcome = quote_gate(STATEMENT, [cited(QUOTE, archived=ARCHIVED_COPY)])
+    assert outcome.passed
+    assert outcome.reasons == [
+        "all 1 quotes were found verbatim in their fetched sources",
+        f"{PAGE_URL}: read from its archived copy {ARCHIVED_COPY}, since the page itself could not be read",
+    ]
+
+
+def test_a_quote_missing_from_the_archived_copy_is_refused_naming_the_copy() -> None:
+    outcome = quote_gate(
+        STATEMENT, [cited("The cloth is dipped in the vat nine times", archived=ARCHIVED_COPY)]
+    )
+    assert not outcome.passed
+    assert outcome.reasons == [f"quote 1 from {PAGE_URL} is not in its archived copy {ARCHIVED_COPY}"]
 
 
 def test_an_unread_page_refuses_its_quotes_with_the_reason() -> None:

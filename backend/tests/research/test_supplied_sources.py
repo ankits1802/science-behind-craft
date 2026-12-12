@@ -15,6 +15,7 @@ from app.research.supplied_sources import (
     SupplySource,
     cite_key,
     cite_url,
+    held_note,
     isbn13,
     matching_work,
     normal_doi,
@@ -145,6 +146,14 @@ def test_no_quote_spans_two_supplied_passages() -> None:
     assert text == first.text + PASSAGE_SEPARATOR + second.text
     assert quote_occurs("washed in the river at dawn", text)
     assert not quote_occurs("river at dawn. Then it is dried", text)
+
+
+def test_a_held_note_names_the_day_the_text_was_read_and_the_supply_but_not_who_gave_it() -> None:
+    supplied = uuid.UUID("0e000000-0000-4000-8000-0000000000a2")
+    assert held_note(supplied, date(2026, 11, 2)) == (
+        "read from text supplied for this source on 2026-11-02, since the page itself could not be read; "
+        f"it is held privately for reviewers as supplied source {supplied}"
+    )
 
 
 def test_the_note_names_how_and_when_the_text_was_read_and_the_supply() -> None:

@@ -89,6 +89,7 @@ component on a page of its own with its spec whole, its place and the sentences 
 | A whole page built over many calls | the `curate_page` prompt: `edit_draft` part by part, `preview_page` with the draft and its checklist report until nothing fails, then `propose_page` with the draft |
 | A whole page's additions given at once: facts, structure, components, layout, pictures | `preview_page`, then `propose_page` with the same bundle |
 | A source only your own access opens: a paywalled paper, a book or PDF you hold, an archive, a site that refuses the fetcher | `supply_source`, then `read_source`'s quote checks against your text; cite it as its `cite_as` gives it |
+| A held source whose page the fetcher cannot read | nothing to supply when its text was supplied before, by anyone, or it has an archived copy: `read_source`'s quote checks and the gates read that text, and supplied text is never shown (decision 0283) |
 | A picture a person took or made | `give_pictures`, in the chat or as an upload slot, with the declaration the person confirms |
 | A searched picture shown beside a fact that may show something else | `check_pictures`: look at each picture of the batch and record `shows` or `does_not_show` with what it shows (12 to 300 characters); a refusal hides it beside that fact at once, a `shows` counts from a trusted account or two agreeing (decision 0222) |
 | A curated picture's focal box and stand-in | the dossier route |
