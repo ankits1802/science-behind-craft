@@ -1256,9 +1256,9 @@
         "HEALTH": 1
       },
       "sourcesByReliability": {
-        "A": 4,
+        "A": 5,
         "B": 0,
-        "C": 8,
+        "C": 7,
         "D": 0
       },
       "check": {
@@ -1974,9 +1974,9 @@
         "HEALTH": 18
       },
       "sourcesByReliability": {
-        "A": 11,
+        "A": 12,
         "B": 10,
-        "C": 10,
+        "C": 9,
         "D": 0
       },
       "check": {

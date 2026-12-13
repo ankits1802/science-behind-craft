@@ -347,7 +347,9 @@ list and the portal craft register, so a curator cannot choose the looser rules.
   `MATERIALS`, `DESIGN` or `ECONOMICS` claim about the speaker's own practice; any other claim cites
   it only beside an A or B source of another kind. Curated dossiers never cite `FIELD_TESTIMONY`
   (`CURATED_SOURCE_KINDS`); field interviews reach claims only through the answer write-back
-  (`docs/contracts/field-voices.md`, decision 0091).
+  (`docs/contracts/field-voices.md`, decision 0091). A GI application filed with the registry (its
+  Form GI-1 and statement of case, wherever a copy is hosted) is a registry document, so A
+  (decision 0286).
 - **B** theses, conference papers, edited encyclopedias, established craft institutions with
   named authors.
 - **C** reputable press features; artisan organisations' own pages with a named author; and a
