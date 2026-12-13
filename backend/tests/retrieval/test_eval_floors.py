@@ -48,7 +48,7 @@ def rounded_down_below(live: float, floor: float) -> bool:
     return live - MARGIN - 0.01 < floor <= live - MARGIN + 1e-9
 
 
-def test_each_set_and_order_starts_at_its_live_numbers_less_a_margin_rounded_down() -> None:
+def test_each_set_order_and_answer_measure_starts_at_its_live_numbers_less_a_margin_rounded_down() -> None:
     floors = eval_floors()
     for (name, order), expected in FLOORS.items():
         assert floors.retrieval_floors(name, order) == expected, (name, order)
@@ -56,10 +56,7 @@ def test_each_set_and_order_starts_at_its_live_numbers_less_a_margin_rounded_dow
         assert rounded_down_below(recall, expected["recallAt5"]), (name, order)
         assert rounded_down_below(rank, expected["meanReciprocalRank"]), (name, order)
     assert json.loads(FLOORS_FILE.read_text(encoding="utf-8"))["version"] == 2
-
-
-def test_the_answer_floors_start_at_the_claude_judge_s_numbers_less_a_margin() -> None:
-    assert eval_floors().answers.named() == ANSWER_FLOORS
+    assert floors.answers.named() == ANSWER_FLOORS
     for name, floor in ANSWER_FLOORS.items():
         assert rounded_down_below(LIVE_ANSWERS[name], floor), name
 

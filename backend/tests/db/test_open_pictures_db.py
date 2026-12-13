@@ -21,7 +21,7 @@ from app.services import image_contributions as images
 from app.services.monograph_generated_pictures import plate_spec, plates_of
 from app.services.open_pictures import ON_THE_PAGE, OpenGiven, OpenPlacing, OpenTools, place_open_pictures
 
-from ..pictures import AI_SOURCE, FakeObjects, picture, screen_tools
+from ..pictures import FakeObjects, picture, screen_tools
 from .picture_seed import FACT, NOW, SLUG, STAGE, People, people_in, seeded_session
 
 pytestmark = pytest.mark.db
@@ -224,17 +224,6 @@ async def test_a_picture_already_on_the_page_or_given_twice_is_refused(
     ]
     again = await place(session, people.other_researcher, [given(1, "https://flic.kr/p/w3wBs")], kit)
     assert [picture.refused for picture in again.pictures] == [ON_THE_PAGE]
-
-
-async def test_an_ai_marked_file_is_refused_as_any_contributed_picture_is(
-    session: AsyncSession, people: People
-) -> None:
-    files = Files({BLOCK_FETCH: picture(note=AI_SOURCE)})
-    placed = await place(
-        session, people.researcher, [given(1, BLOCK_PAGE)], tools({BLOCK_KEY: commons()}, files)
-    )
-    (refused,) = placed.pictures
-    assert refused.refused is not None and "metadata says an AI made it" in refused.refused
 
 
 async def test_an_unknown_page_is_refused_before_any_source_is_asked(

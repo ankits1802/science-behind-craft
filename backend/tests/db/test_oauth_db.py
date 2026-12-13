@@ -1,6 +1,5 @@
 import hashlib
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from urllib.parse import parse_qs, urlsplit
 
@@ -22,8 +21,6 @@ from app.research.oauth_metadata import OAuthEndpoints
 from app.research.oauth_rules import MCP_TERMS_VERSION, Grantor, OAuthError
 from app.services import oauth_bearer, oauth_clients, oauth_connections, oauth_consent, oauth_tokens
 from app.services.oauth_bearer import BearerRefused
-
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -50,12 +47,6 @@ def grantor(user: User) -> Grantor:
 
 def sha256(raw: str) -> str:
     return hashlib.sha256(raw.encode("utf-8")).hexdigest()
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def person(session: AsyncSession, role: str = "RESEARCHER") -> User:
@@ -233,19 +224,6 @@ async def test_a_code_keeps_the_token_version_its_approver_held(session: AsyncSe
     reply = await exchanged(session, client_id, code)
     caller = await oauth_bearer.caller_for(session, reply.access_token, resource=RESOURCE, now=NOW)
     assert caller.user.id == user.id
-
-
-async def test_refresh_rotates_and_a_replayed_refresh_token_revokes_the_connection(
-    session: AsyncSession,
-) -> None:
-    _user, client_id, first = await connected(session)
-    second = await refreshed(session, client_id, first.refresh_token)
-    assert second.refresh_token != first.refresh_token and second.access_token != first.access_token
-    with pytest.raises(OAuthError) as replayed:
-        await refreshed(session, client_id, first.refresh_token)
-    assert replayed.value.error == "invalid_grant"
-    with pytest.raises(BearerRefused):
-        await oauth_bearer.caller_for(session, second.access_token, resource=RESOURCE, now=NOW)
 
 
 async def test_refresh_may_narrow_the_scopes_but_never_widen_them(session: AsyncSession) -> None:

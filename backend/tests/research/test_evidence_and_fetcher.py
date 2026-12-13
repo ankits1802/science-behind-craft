@@ -4,17 +4,14 @@ import pytest
 from pydantic import ValidationError
 
 from app.research.evidence import (
-    EvidenceItem,
     OpenAccessLocation,
-    SearchQuery,
-    SourceAdapter,
     SourceDocument,
     canonical_url,
     signed_url,
     unsigned_url,
     untracked_url,
 )
-from app.research.fetcher import FETCH_MAX_BYTES, FetchedPage, Fetcher, FetchRequest
+from app.research.fetcher import FETCH_MAX_BYTES, FetchedPage, FetchRequest
 from app.research.knowledge_writes import ProposedQuote, ProposedSource
 
 from .fixtures import RETRIEVED, evidence_item
@@ -145,31 +142,6 @@ def test_a_source_document_backs_every_quote() -> None:
         )
 
 
-class FakeAdapter:
-    name = "openalex"
-    tier = "T3"
-
-    async def search(self, query: SearchQuery, k: int) -> list[EvidenceItem]:
-        return [evidence_item()][:k]
-
-    async def fetch(self, item_id: str) -> SourceDocument:
-        return SourceDocument(
-            item=evidence_item(id=item_id),
-            text=PAGE,
-            text_sha256=PAGE_SHA256,
-            truncated=False,
-            content="FULL_TEXT",
-        )
-
-
-async def test_an_adapter_meets_the_protocol_end_to_end() -> None:
-    adapter = FakeAdapter()
-    assert isinstance(adapter, SourceAdapter)
-    hits = await adapter.search(SearchQuery(text="Ajrakh alum"), 5)
-    document = await adapter.fetch(hits[0].id)
-    assert document.item.source_key == hits[0].source_key
-
-
 def test_fetch_requests_may_tighten_caps_but_never_loosen_them() -> None:
     request = FetchRequest(url="https://example.org/a.pdf")
     assert (request.timeout_seconds, request.max_bytes) == (30.0, 16 * 1024 * 1024)
@@ -214,14 +186,6 @@ def test_a_fetched_page_records_its_redirect_chain() -> None:
     ]:
         with pytest.raises(ValidationError):
             page(**changes)
-
-
-def test_the_fetcher_protocol_is_one_call() -> None:
-    class Sandbox:
-        async def fetch(self, request: FetchRequest) -> FetchedPage:
-            return page(url=request.url)
-
-    assert isinstance(Sandbox(), Fetcher)
 
 
 def test_an_open_access_location_names_a_doi_and_a_known_status() -> None:

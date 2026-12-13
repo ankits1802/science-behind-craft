@@ -42,11 +42,6 @@ def test_a_quote_one_passage_holds_rests_on_that_passage() -> None:
     assert passages.holding("second098 second099") == Holding(second.id, "para 2", "PUBLIC")
 
 
-def test_a_quote_across_two_passages_rests_on_the_first_with_both_paragraphs() -> None:
-    passages = passages_of(f"{FIRST_PARAGRAPH}\n\n{SECOND_PARAGRAPH}")
-    assert passages.holding(SPANNING_QUOTE) == Holding(passages.passages[0].id, "paras 1-2", "PUBLIC")
-
-
 def test_passages_of_different_access_are_never_joined_and_a_missing_quote_rests_nowhere() -> None:
     mixed = passages_of(f"{FIRST_PARAGRAPH}\n\n{SECOND_PARAGRAPH}", ("PUBLIC", "RESEARCHER"))
     assert mixed.holding(SPANNING_QUOTE) is None

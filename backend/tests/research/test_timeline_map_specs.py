@@ -8,10 +8,9 @@ from pydantic import ValidationError
 
 from app.data.kind_fixture_files import KIND_FIXTURES_DIR
 from app.data.skill_library import reference_text
-from app.models.component_kinds import AUTHORED_SCRIPT_KINDS, DECLARED_ONLY_KINDS
-from app.research.component_specs import CONTRIBUTABLE_KINDS, MAP_POINTER, checked_spec, not_contributable
+from app.research.component_specs import MAP_POINTER, checked_spec
 from app.research.component_specs_data_maps import TimelineMapSpec
-from app.research.component_specs_either import DELIVERED_FORMS, declared_form
+from app.research.component_specs_either import declared_form
 from app.research.component_specs_general_delivery import DeliveredUnit, spec_problems
 from app.research.component_specs_timeline_map import (
     AREA_LAYERS,
@@ -54,17 +53,6 @@ def route_map(
     }
     units = {"u0001": label("Bidar to Hyderabad"), "u0002": label("Bidar"), "u0003": label("Hyderabad")}
     return spec, {**units, "u0004": cited(text)}
-
-
-def test_the_timeline_map_is_delivered_in_its_declared_form_only() -> None:
-    assert "timeline_map" in CONTRIBUTABLE_KINDS and len(CONTRIBUTABLE_KINDS) == 28
-    assert DECLARED_ONLY_KINDS == ("timeline_map",) and AUTHORED_SCRIPT_KINDS == ("model_explainer",)
-    assert not_contributable("timeline_map") is None
-    assert not_contributable("model_explainer") == (
-        "a model_explainer lays its own stylesheet into the reader's page, outside the sandbox; deliver a "
-        "coded_figure, whose code runs in the sandboxed frame with the page's tokens, its cited values and a still"
-    )
-    assert DELIVERED_FORMS["timeline_map"] is DeclaredTimelineMapSpec
 
 
 def test_kutch_ajrakh_s_route_map_keeps_its_authored_form_and_is_never_delivered() -> None:

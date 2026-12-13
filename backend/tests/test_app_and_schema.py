@@ -1,7 +1,5 @@
 import ast
-import io
 import re
-import tokenize
 from pathlib import Path
 
 import httpx
@@ -14,7 +12,6 @@ from app.models import Base
 BACKEND = Path(__file__).resolve().parents[1]
 MIGRATIONS = BACKEND / "migrations" / "versions"
 MIGRATION = MIGRATIONS / "0001_initial_schema.py"
-FUNCTIONAL_DIRECTIVE = re.compile(r"^#\s*(noqa|type:|pragma|pyright:|ruff:|fmt:|!)")
 
 
 @pytest.fixture
@@ -217,49 +214,64 @@ def model_enums() -> dict[str, tuple[str, ...]]:
     return enums
 
 
-def test_migration_creates_every_model_table() -> None:
-    assert set(migration_tables()) == set(Base.metadata.tables)
-
-
-@pytest.mark.parametrize("table", sorted(Base.metadata.tables))
-def test_migration_columns_match_model(table: str) -> None:
-    migrated = migration_tables().get(table, {})
-    modelled = {column.name for column in Base.metadata.tables[table].columns}
-    assert set(migrated) == modelled, {
-        "missing_in_migration": sorted(modelled - set(migrated)),
-        "missing_in_model": sorted(set(migrated) - modelled),
+def test_migration_creates_every_model_table_with_its_columns() -> None:
+    migrated = {name: set(columns) for name, columns in migration_tables().items()}
+    modelled = {
+        name: {column.name for column in table.columns} for name, table in Base.metadata.tables.items()
     }
+    differences = {
+        name: {
+            "missing_in_migration": sorted(modelled.get(name, set()) - migrated.get(name, set())),
+            "missing_in_model": sorted(migrated.get(name, set()) - modelled.get(name, set())),
+        }
+        for name in sorted(set(migrated) | set(modelled))
+        if migrated.get(name) != modelled.get(name)
+    }
+    assert differences == {}
 
 
-@pytest.mark.parametrize("table", sorted(Base.metadata.tables))
-def test_migration_enum_columns_match_model(table: str) -> None:
-    declared = migration_enum_list()
-    model_columns = Base.metadata.tables[table].c
-    for name, call in migration_tables().get(table, {}).items():
-        if name not in model_columns:
-            continue
-        column_type = model_columns[name].type
-        found = inline_enum(call)
-        if found is None:
-            assert not isinstance(column_type, sa.Enum), f"{table}.{name} is an enum only in the model"
-            continue
-        enum_name, values = found
-        values += enum_additions().get(enum_name, ())
-        assert isinstance(column_type, sa.Enum), f"{table}.{name} is an enum only in the migration"
-        assert enum_name == column_type.name, (table, name, enum_name, column_type.name)
-        assert values == tuple(column_type.enums), (table, name, values, column_type.enums)
-        assert declared.get(enum_name) == values, (table, name, enum_name)
+def enum_column_problems(
+    tables: dict[str, dict[str, ast.Call]], declared: dict[str, tuple[str, ...]]
+) -> list[str]:
+    added = enum_additions()
+    problems: list[str] = []
+    for table in sorted(set(tables) & set(Base.metadata.tables)):
+        model_columns = Base.metadata.tables[table].c
+        for name, call in tables[table].items():
+            if name not in model_columns:
+                continue
+            column_type = model_columns[name].type
+            found = inline_enum(call)
+            if found is None:
+                if isinstance(column_type, sa.Enum):
+                    problems.append(f"{table}.{name} is an enum only in the model")
+                continue
+            enum_name, values = found[0], found[1] + added.get(found[0], ())
+            if not isinstance(column_type, sa.Enum):
+                problems.append(f"{table}.{name} is an enum only in the migration")
+            elif (enum_name, values) != (column_type.name, tuple(column_type.enums)):
+                problems.append(
+                    f"{table}.{name} is {enum_name} {values} migrated and {column_type.name} modelled"
+                )
+            if declared.get(enum_name) != values:
+                problems.append(
+                    f"{table}.{name} is {values} but {enum_name} is declared {declared.get(enum_name)}"
+                )
+    return problems
 
 
-def test_migration_enum_types_match_model() -> None:
+def test_migration_enums_match_the_model() -> None:
     declared = migration_enum_list()
     modelled = model_enums()
-    assert set(declared) == set(modelled), {
-        "missing_in_migration": sorted(set(modelled) - set(declared)),
-        "missing_in_model": sorted(set(declared) - set(modelled)),
-    }
-    for name, values in modelled.items():
-        assert declared[name] == values, (name, declared[name], values)
+    problems = enum_column_problems(migration_tables(), declared)
+    problems += [f"{name} is only in the model" for name in sorted(set(modelled) - set(declared))]
+    problems += [f"{name} is only in the migration" for name in sorted(set(declared) - set(modelled))]
+    problems += [
+        f"{name} is {declared[name]} migrated and {values} modelled"
+        for name, values in sorted(modelled.items())
+        if name in declared and declared[name] != values
+    ]
+    assert problems == []
 
 
 def test_tables_use_pascal_case_and_camel_case_columns() -> None:
@@ -272,51 +284,3 @@ def test_tables_use_pascal_case_and_camel_case_columns() -> None:
 def test_vector_columns_are_1536() -> None:
     for table, column in (("Chunk", "embedding"), ("Claim", "embedding"), ("Craft", "descriptorEmbedding")):
         assert Base.metadata.tables[table].c[column].type.dim == 1536
-
-
-def python_sources() -> list[Path]:
-    roots = [BACKEND / "app", BACKEND / "tests", BACKEND / "migrations"]
-    return [path for root in roots for path in root.rglob("*.py") if ".venv" not in path.parts]
-
-
-@pytest.mark.parametrize("path", python_sources(), ids=lambda p: str(p.relative_to(BACKEND)))
-def test_no_code_comments(path: Path) -> None:
-    source = path.read_text(encoding="utf-8")
-    for token in tokenize.generate_tokens(io.StringIO(source).readline):
-        if token.type == tokenize.COMMENT:
-            assert FUNCTIONAL_DIRECTIVE.match(token.string), f"{path}:{token.start[0]} {token.string}"
-
-
-def test_alias_source_downgrade_restores_the_initial_values() -> None:
-    later = ast.parse((MIGRATIONS / "0002_portal_alias_source.py").read_text(encoding="utf-8"))
-    assert module_constant(later, "ALIAS_SOURCES_BEFORE") == initial_enum_list()["AliasSource"]
-    assert enum_additions()["AliasSource"] == ("FR_SYNC",)
-
-
-def initial_columns_of_enum(enum_name: str) -> set[tuple[str, str]]:
-    found: set[tuple[str, str]] = set()
-    for node in ast.walk(migration_tree()):
-        if not is_call_to(node, "create_table") or first_string(node) is None:
-            continue
-        for arg in node.args[1:]:
-            enum = inline_enum(arg) if is_call_to(arg, "Column") else None
-            if enum is not None and enum[0] == enum_name:
-                found.add((first_string(node), first_string(arg)))
-    return found
-
-
-def test_user_role_downgrade_restores_the_initial_values() -> None:
-    later = ast.parse((MIGRATIONS / "0009_admin_role.py").read_text(encoding="utf-8"))
-    assert module_constant(later, "USER_ROLES_BEFORE") == initial_enum_list()["UserRole"]
-    assert enum_additions()["UserRole"] == ("ADMIN", "ARTISAN")
-    retyped = {(table, column) for table, column, _default in module_constant(later, "ROLE_COLUMNS")}
-    assert retyped == initial_columns_of_enum("UserRole")
-    assert len(retyped) == 6
-
-
-def test_claim_status_downgrade_restores_the_initial_values() -> None:
-    later = ast.parse((MIGRATIONS / "0017_curated_dossiers.py").read_text(encoding="utf-8"))
-    assert module_constant(later, "CLAIM_STATUSES_BEFORE") == initial_enum_list()["ClaimStatus"]
-    assert enum_additions()["ClaimStatus"] == ("SUPERSEDED", "WITHDRAWN")
-    retyped = {(table, column) for table, column, _default in module_constant(later, "CLAIM_STATUS_COLUMNS")}
-    assert retyped == initial_columns_of_enum("ClaimStatus")

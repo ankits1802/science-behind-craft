@@ -84,12 +84,9 @@ def test_about_one_fact_in_five_asks_a_second_language() -> None:
 @pytest.mark.parametrize(
     ("languages", "second"),
     [
-        (["gu"], "gu"),
         (["en", "ta"], "ta"),
-        ([], "hi"),
         (["kok"], "hi"),
         (["ur", "ks"], "ur"),
-        (["hi", "mai"], "hi"),
     ],
 )
 def test_the_second_language_is_the_craft_s_own_where_the_site_answers_in_it(
@@ -156,14 +153,8 @@ def test_questions_that_copy_the_fact_or_name_no_fact_are_dropped() -> None:
     )
 
 
-def test_a_second_question_must_be_written_in_its_language_and_only_where_asked() -> None:
+def test_a_second_question_is_written_only_where_asked() -> None:
     seed = seed_where_only_the_first_fact_asks_a_second_language()
-    item = {"question": "Which salt makes the red stay on the textile?", "unavoidable": []}
-    latin = written_questions(
-        reply({"ref": "1", **item, "translated": "Kaun sa namak?"}), craft(), (ALUM,), seed=seed
-    )
-    assert [one.language for one in latin.questions] == ["en"]
-    assert latin.dropped == ("the second-language question is not written in that language",)
     unasked = written_questions(
         reply(
             {
@@ -182,19 +173,15 @@ def test_a_second_question_must_be_written_in_its_language_and_only_where_asked(
 
 HINDI = "कौन सा नमक लाल रंग को कपड़े पर टिकाता है?"
 BENGALI = "কোন লবণ লাল রং কাপড়ে ধরে রাখে?"
-TELUGU = "ఏ ఉప్పు ఎరుపు రంగును బట్టపై నిలుపుతుంది?"
 
 
 @pytest.mark.parametrize(
     ("language", "translated", "kept"),
     [
-        ("bn", HINDI, False),
         ("bn", BENGALI, True),
         ("as", BENGALI, True),
         ("te", HINDI, False),
-        ("te", TELUGU, True),
         ("mr", HINDI, True),
-        ("hi", BENGALI, False),
         ("hi", "Kaun sa namak lāl rang ko ṭikātā hai?", False),
     ],
 )

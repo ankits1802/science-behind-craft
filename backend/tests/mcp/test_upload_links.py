@@ -1,4 +1,3 @@
-import hashlib
 import uuid
 from dataclasses import dataclass, field
 from datetime import UTC, datetime, timedelta
@@ -9,7 +8,7 @@ import pytest
 from pydantic import ValidationError
 
 from app.core.errors import InvalidInput
-from app.models import Craft, ImageContribution, UploadLink, User
+from app.models import Craft, UploadLink, User
 from app.research.image_screens import ScreenTools
 from app.research.upload_links import (
     SlotDeclaration,
@@ -19,7 +18,7 @@ from app.research.upload_links import (
     slot_upload_url,
     upload_page_url,
 )
-from app.services import image_contributions as images, knowledge_view, upload_links as links
+from app.services import knowledge_view, upload_links as links
 
 NOW = datetime(2026, 11, 19, 12, tzinfo=UTC)
 CRAFT = Craft(id=uuid.UUID(int=7), name="Kutch Ajrakh", slug="Kutch-Ajrakh")
@@ -44,10 +43,6 @@ def person(role: str = "RESEARCHER", key: int = 41, **fields: Any) -> User:
 
 def slot(*claims: uuid.UUID) -> UploadSlot:
     return UploadSlot(craft_slug=CRAFT.slug, claim_ids=list(claims or (FACT,)))
-
-
-def sha256(text: str) -> str:
-    return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
 def link_row(owner: User, **fields: Any) -> UploadLink:
@@ -134,48 +129,11 @@ def test_the_page_link_and_the_slot_address_carry_the_token_escaped() -> None:
     )
 
 
-async def test_a_link_is_issued_for_thirty_minutes_and_only_its_hash_is_kept(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    shown(monkeypatch, {FACT: "Alum binds alizarin to cotton."})
+async def test_a_link_is_refused_to_an_account_of_no_known_role(monkeypatch: pytest.MonkeyPatch) -> None:
+    shown(monkeypatch, {FACT: "x"})
     session = FakeSession(answers=[0])
-    issued = await links.start_upload(session, person(), slot(), None, now=NOW)  # type: ignore[arg-type]
-    (row,) = session.added
-    assert issued.link_token.startswith("kvup_pg_") and issued.slot_token is None
-    assert (row.linkHash, row.slotHash, row.declaration) == (sha256(issued.link_token), None, None)
-    assert (row.expiresAt, issued.expires_at) == (NOW + timedelta(minutes=30), NOW + timedelta(minutes=30))
-    assert (row.userId, row.craftId, row.claimIds) == (uuid.UUID(int=41), CRAFT.id, [FACT])
-    assert [(fact.id, fact.text) for fact in issued.facts] == [(FACT, "Alum binds alizarin to cotton.")]
-
-
-async def test_a_declared_slot_gets_its_own_token_and_keeps_the_declaration(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    shown(monkeypatch, {FACT: "Alum binds alizarin to cotton."})
-    session = FakeSession(answers=[0])
-    declaration = SlotDeclaration.model_validate(AI_IMAGE)
-    issued = await links.start_upload(session, person(), slot(), declaration, now=NOW)  # type: ignore[arg-type]
-    (row,) = session.added
-    assert issued.slot_token is not None and issued.slot_token.startswith("kvup_sl_")
-    assert row.slotHash == sha256(issued.slot_token) and issued.slot_token not in str(row.declaration)
-    assert row.declaration == AI_IMAGE | {"prompt": "An indigo vat"}
-
-
-@pytest.mark.parametrize(
-    ("user", "held", "facts", "says"),
-    [
-        (person("VISITOR"), 0, {FACT: "x"}, "needs a signed-in account"),
-        (person(), 10, {FACT: "x"}, "holds 10 open upload links"),
-        (person(), 0, {}, f"No shown fact has the id {FACT}"),
-    ],
-)
-async def test_a_link_is_refused_to_no_known_role_past_ten_open_links_or_for_a_fact_not_shown(
-    monkeypatch: pytest.MonkeyPatch, user: User, held: int, facts: dict[uuid.UUID, str], says: str
-) -> None:
-    shown(monkeypatch, facts)
-    session = FakeSession(answers=[held])
-    with pytest.raises(InvalidInput, match=says):
-        await links.start_upload(session, user, slot(), None, now=NOW)  # type: ignore[arg-type]
+    with pytest.raises(InvalidInput, match="needs a signed-in account"):
+        await links.start_upload(session, person("VISITOR"), slot(), None, now=NOW)  # type: ignore[arg-type]
     assert session.added == []
 
 
@@ -185,22 +143,6 @@ async def test_an_ai_declaration_without_its_tool_is_refused_before_anything_is_
     with pytest.raises(InvalidInput, match="names its tool and model"):
         await links.start_upload(session, person(), slot(), declaration, now=NOW)  # type: ignore[arg-type]
     assert session.queries == []
-
-
-@pytest.mark.parametrize(
-    ("fields", "refusal", "says"),
-    [
-        ({"usedAt": NOW - timedelta(minutes=1)}, links.LinkGone, "used already"),
-        ({"expiresAt": NOW}, links.LinkGone, "expired"),
-    ],
-)
-async def test_a_used_or_expired_link_takes_no_picture(
-    fields: dict[str, Any], refusal: type, says: str
-) -> None:
-    owner = person()
-    session = FakeSession(answers=[link_row(owner, **fields)])
-    with pytest.raises(refusal, match=says):
-        await links.fill_by_link(session, owner, LINK, picture(), filling=FILLING)  # type: ignore[arg-type]
 
 
 async def test_another_person_s_link_or_a_token_of_the_wrong_kind_is_unknown() -> None:
@@ -229,35 +171,6 @@ async def test_a_slot_stops_working_when_its_account_signs_out_everywhere() -> N
         await links.fill_slot(session, SLOT, b"png", filling=FILLING)  # type: ignore[arg-type]
 
 
-async def test_a_picture_through_the_link_is_declared_for_the_slot_and_closes_it(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    owner = person()
-    row = link_row(owner, claimIds=[FACT, OTHER_FACT])
-    sent = received(monkeypatch)
-    session = FakeSession(answers=[row, row], rows={(Craft, CRAFT.id): CRAFT})
-    made = await links.fill_by_link(session, owner, LINK, picture(AI_IMAGE), filling=FILLING)  # type: ignore[arg-type]
-    (declaration,) = sent.declarations
-    assert (declaration.craft_slug, declaration.claim_ids, declaration.generator) == (
-        CRAFT.slug,
-        [FACT, OTHER_FACT],
-        "ChatGPT, gpt-image-1",
-    )
-    assert sent.files == [(made.id, owner.id, b"png")]
-    assert (row.usedAt, row.contributionId) == (NOW, made.id)
-
-
-async def test_a_slot_upload_uses_the_declaration_stored_with_it(monkeypatch: pytest.MonkeyPatch) -> None:
-    owner = person()
-    row = link_row(owner, slotHash="y" * 64, declaration=PHOTO)
-    sent = received(monkeypatch)
-    session = FakeSession(answers=[row, row], rows={(User, owner.id): owner, (Craft, CRAFT.id): CRAFT})
-    made = await links.fill_slot(session, SLOT, b"png", filling=FILLING)  # type: ignore[arg-type]
-    (declaration,) = sent.declarations
-    assert (declaration.origin, declaration.caption) == ("PHOTOGRAPH", "A printer lifts the block")
-    assert (row.usedAt, row.contributionId) == (NOW, made.id)
-
-
 def picture(values: dict[str, Any] = PHOTO) -> links.Picture:
     return links.Picture(declaration=SlotDeclaration.model_validate(values), data=b"png")
 
@@ -273,32 +186,3 @@ def shown(monkeypatch: pytest.MonkeyPatch, facts: dict[uuid.UUID, str]) -> None:
 
     monkeypatch.setattr(knowledge_view, "resolve_craft", resolve)
     monkeypatch.setattr(knowledge_view, "claims_by_id", claims)
-
-
-@dataclass
-class Received:
-    declarations: list[Any] = field(default_factory=list)
-    files: list[tuple[uuid.UUID, uuid.UUID, bytes]] = field(default_factory=list)
-
-
-def received(monkeypatch: pytest.MonkeyPatch) -> Received:
-    sent = Received()
-    made = ImageContribution(id=uuid.UUID(int=77))
-
-    async def declare(session: Any, user: User, declaration: Any, *, now: datetime) -> ImageContribution:
-        sent.declarations.append(declaration)
-        return made
-
-    async def screened(session: Any, data: bytes, *, origin: str, user: User, tools: Any) -> Any:
-        return SimpleNamespace(data=data, origin=origin)
-
-    async def store_screened(
-        session: Any, contribution_id: uuid.UUID, user: User, screen: Any, *, objects: Any, now: datetime
-    ) -> ImageContribution:
-        sent.files.append((contribution_id, user.id, screen.data))
-        return made
-
-    monkeypatch.setattr(images, "declare", declare)
-    monkeypatch.setattr(links, "screened", screened)
-    monkeypatch.setattr(images, "store_screened", store_screened)
-    return sent

@@ -26,7 +26,7 @@ from app.api.mcp_protocol import SERVER_INSTRUCTIONS
 from app.api.mcp_rule_fixes import FIXES_HEAD, RULE_FIXES
 from app.api.mcp_tools import ToolContext, answer
 from app.models import PageDraft, User
-from app.research.page_proposals import PageBundle, PagePreviewResult
+from app.research.page_proposals import PageBundle, PagePreviewResult, PageSubject
 from app.research.page_report import page_report
 from app.research.page_report_rules import ReportInput
 from app.services.craft_resolver import CraftIndexStore
@@ -312,3 +312,63 @@ async def test_the_server_instructions_are_the_playbook_s_order_and_set_no_page_
         assert mark in said, mark
     for parity in ("every component kind Ajrakh has", "Ajrakh's kinds", "every chapter and every"):
         assert parity not in said, parity
+
+
+def design_addresses() -> list[str]:
+    return [page.address for page in design_sheets()]
+
+
+def opened(monkeypatch: pytest.MonkeyPatch, row: PageDraft) -> list[Any]:
+    added: list[Any] = []
+
+    async def created(session: Any, user: User, subject: PageSubject, *, now: datetime) -> PageDraft:
+        return row
+
+    async def add(
+        session: Any, user: User, draft_id: uuid.UUID, addition: Any, *, now: datetime
+    ) -> PageDraft:
+        added.append(addition)
+        return row
+
+    monkeypatch.setattr(mcp_page_tools.page_drafts, "create_draft", created)
+    monkeypatch.setattr(mcp_page_tools.page_drafts, "own_draft", owned(row))
+    monkeypatch.setattr(mcp_page_tools.page_drafts, "add_to_draft", add)
+    return added
+
+
+async def test_opening_a_draft_hands_the_design_pages_and_their_token_so_no_call_is_refused(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    added = opened(monkeypatch, draft_row({"facts": [FACT]}))
+    first = await call(
+        "edit_draft", {"subject": SUBJECT, "add": {"facts": [FACT]}}, context(session=FakeSession())
+    )
+    guide = first["structuredContent"]["guide"]
+    assert first["isError"] is False
+    assert [page["address"] for page in guide["pages"]] == design_addresses()
+    assert guide["readToken"] == design_read_token()
+    built = await call(
+        "edit_draft",
+        {"draft_id": str(DRAFT_ID), "add": {"components": [DELIVERED]}, "read_token": guide["readToken"]},
+    )
+    assert built["isError"] is False and len(added) == 2
+
+
+async def test_a_later_edit_or_a_draft_that_holds_components_is_handed_no_design_pages(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    opened(monkeypatch, draft_row({"facts": [FACT]}))
+    later = await call("edit_draft", {"draft_id": str(DRAFT_ID), "add": {"facts": [FACT]}})
+    assert later["isError"] is False and "guide" not in later["structuredContent"]
+    opened(monkeypatch, draft_row({"facts": [FACT], "components": [DELIVERED]}))
+    reopened = await call("edit_draft", {"subject": SUBJECT, "add": {"facts": [FACT]}})
+    assert reopened["isError"] is False and "guide" not in reopened["structuredContent"]
+
+
+async def test_reading_a_design_page_hands_both_and_the_token_and_another_page_hands_none() -> None:
+    for address in design_addresses():
+        guide = (await read_page({"guide": address}))["structuredContent"]["guide"]
+        assert [page["address"] for page in guide["pages"]] == design_addresses()
+        assert guide["readToken"] == design_read_token()
+    other = (await read_page({"guide": "bar/1"}))["structuredContent"]["guide"]
+    assert "readToken" not in other and [page["address"] for page in other["pages"]] == ["bar/1"]

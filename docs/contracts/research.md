@@ -729,8 +729,9 @@ schema is never dropped for free text, and a format learned as refused before is
 
 ### The planner (`app/planner/`, decision 0009)
 
-`planner.orchestrator.ResearchPlanner(model=, retriever=, sources=LiveSources)` implements
-`Planner` and adds `research(PlanRequest, *, progress=None, trail=None, reads=None) ->
+`planner.orchestrator.ResearchPlanner(model=, retriever=, sources=LiveSources)` plans in the
+shape of `Planner` (`plan(PlanRequest) -> RetrievalPlan`) and adds
+`research(PlanRequest, *, progress=None, trail=None, reads=None) ->
 EvidencePack`. `reads` is the answer's `reading.ReadCache` (decision 0138): every section and seat of
 one answer reads an evidence id once, a second asker awaiting the first read (a read that gave
 nothing is not tried again), and only the read that opened a document reports it to the trail.
@@ -1578,7 +1579,7 @@ tier and the reader that takes verbatim quotes from the pack's documents (`WEB_R
 | The resolver | `backend/tests/test_craft_resolver.py` and `backend/tests/db/test_craft_resolver_db.py` |
 | The source adapters, against recorded answers | `backend/tests/sources/` |
 | The fetcher service | `backend/tests/fetcher/` |
-| The planner, the composer and the answering service | `backend/tests/planner/`, `backend/tests/composer/`, `backend/tests/answering/test_answer_flow.py`, `test_answer_cost.py` and `backend/tests/db/test_answer_cost_db.py` (an answer's cost and latency) |
+| The planner, the composer and the answering service | `backend/tests/planner/`, `backend/tests/composer/`, `backend/tests/answering/test_answer_flow.py`, `test_answer_cost.py` and `backend/tests/db/test_answer_rows_db.py` (an answer's cost and latency) |
 | Write-back and the coverage job | `backend/tests/write_back/` (the craft a fact names: `test_write_back_names.py`, `test_write_back_filing.py`, `test_write_back_context.py` and `test_write_back_passages.py`; stored passages: `test_stored_passages.py`; the words that name another craft: `test_filing_names.py`; places abroad kept: `test_places_abroad_kept.py`), `backend/tests/research/test_composition_and_write_back.py`, `backend/tests/db/test_claim_writer_db.py`, `test_stored_passages_db.py`, `test_held_write_backs_db.py`, `test_write_back_closed_db.py`, `test_storable_text_db.py` and `test_coverage_backoff_db.py` |
 | The stance, per-source and screen checks of a sentence, the names a live sentence must quote, a sentence dropped alone | `backend/tests/research/test_grounded_sentences.py`, `backend/tests/composer/test_grounded_compose.py` and `backend/tests/answering/test_grounded_blocks.py` |
 | Passages of long documents and the copy read | `backend/tests/composer/test_passages.py` and `backend/tests/planner/test_research_run.py` |

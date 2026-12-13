@@ -15,7 +15,7 @@ from app.science.records import KnownClaim
 from app.services import climate_risk
 from app.services.answer_events import CitedClaims
 from app.services.builder_interface import BuildAsk, BuilderTools
-from app.services.climate_risk import ClimateRiskBuilder, climate_risk_block, meaning_statements
+from app.services.climate_risk import ClimateRiskBuilder
 from app.services.knowledge_view import ClaimView
 
 from ..contracts.phase_d_golden import phase_d, phase_d_blocks
@@ -156,16 +156,3 @@ async def test_an_answer_without_a_craft_adds_nothing(monkeypatch: pytest.Monkey
     request = PlanRequest(question=ask.request.question, mode="HYBRID", craft=None)
     no_craft = BuildAsk(ask.answer_id, ask.section, request, ask.blocks, ask.cited)
     assert (await builder(meaning_model([]), monkeypatch).build(no_craft)).blocks == ()
-
-
-def test_only_statements_about_water_rain_heat_or_groundwater_are_offered() -> None:
-    ask = climate_ask([CARVING, *meaning_claims()])
-    offered = meaning_statements(ask.blocks, ask.cited)
-    assert [claim.text for claim in offered.values()] == [c.text for c in meaning_claims()]
-    assert list(offered) == ["c1", "c2"]
-
-
-def test_the_block_meets_the_contract_without_meaning() -> None:
-    block = climate_risk_block(kachchh_trends(), {}, ["c1"], block_id=BLOCK_ID)
-    assert ClimateRiskBlock.model_validate(block.model_dump(mode="json", by_alias=True)) == block
-    assert block.meaning == []

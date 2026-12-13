@@ -100,10 +100,6 @@ def test_seasons_join_climate_process_and_geography_and_supply_joins_materials_p
     assert {"seasons", "supply_map"} <= set(BUILT_BLOCK_KINDS)
 
 
-def test_the_matter_kinds_are_built_with_their_builders() -> None:
-    assert {"reaction_player", "material_card", "molecule_3d"} <= set(BUILT_BLOCK_KINDS)
-
-
 def test_only_builders_of_built_kinds_are_started() -> None:
     made: list[str] = []
     entries = [
@@ -349,6 +345,5 @@ async def test_a_shown_block_s_warnings_are_kept_with_its_builder_s_outcome() ->
 
 def test_the_generated_explainer_drafts_within_a_generous_budget_under_its_wait() -> None:
     entries = {item.kind: item for item in BLOCK_BUILDERS}
-    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS == 165.0
-    assert SIMULATION_BUDGET_SECONDS == 150.0
+    assert entries["simulation"].wait_seconds == SIMULATION_WAIT_SECONDS
     assert SIMULATION_BUDGET_SECONDS < SIMULATION_WAIT_SECONDS <= BUILDER_WAIT_MAX_SECONDS

@@ -151,13 +151,18 @@ async def test_a_component_restating_a_library_one_is_refused_alike_and_one_show
     first = await propose_page(session, reviewer, registered, tools=tools(), now=NOW)
     assert [(part.outcome, part.status) for part in first.parts] == [("ACCEPTED", "APPROVED")]
     restated = PageBundle.model_validate({"subject": SUBJECT, "components": [considered(f"{TABLE}-again")]})
-    for parts in await previewed_and_proposed(session, restated):
+    previewed_restated, proposed_restated = await previewed_and_proposed(session, restated)
+    for parts in (previewed_restated, proposed_restated):
         (part,) = parts
         assert (part.part, part.outcome) == ("component", "REFUSED")
         assert part.message.startswith("1 component in the library already shows this")
         assert [(match.component.label, match.reasons) for match in part.matches] == [
             (TABLE, ["it rests on the same facts, 100% of them shared"])
         ]
+    (refusal,) = proposed_restated
+    assert len(refusal.ways_on) == 2 and refusal.ways_on[0].startswith(
+        "Place the existing component by its label"
+    )
     other = considered(f"{TABLE}-family", claim=FAMILY_CLAIM)
     previewed, proposed = await previewed_and_proposed(
         session, PageBundle.model_validate({"subject": SUBJECT, "components": [other]})

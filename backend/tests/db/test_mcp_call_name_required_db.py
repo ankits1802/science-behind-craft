@@ -14,10 +14,6 @@ WITHOUT_ITS_CLIENT = text(
     'INSERT INTO "McpToolCall" ("grantId", "tool", "outcome", "calledAt") '
     "VALUES (:grant, :tool, 'OK', now()) RETURNING \"clientName\""
 )
-WITH_ITS_CLIENT = text(
-    'INSERT INTO "McpToolCall" ("grantId", "clientName", "tool", "outcome", "calledAt") '
-    "VALUES (:grant, :name, :tool, 'OK', now()) RETURNING \"clientName\""
-)
 FILL_TRIGGERS = text("SELECT count(*) FROM pg_trigger WHERE tgname = 'McpToolCall_clientName_fill'")
 FILL_FUNCTIONS = text("SELECT count(*) FROM pg_proc WHERE proname = 'kv_fill_mcp_client_name'")
 
@@ -27,13 +23,6 @@ async def test_a_call_recorded_without_its_client_name_is_refused() -> None:
         grant = await connection(session, "Claude", LAST_USED)
         with pytest.raises(IntegrityError, match="clientName"):
             await session.scalar(WITHOUT_ITS_CLIENT, {"grant": grant.id, "tool": "search_sources"})
-
-
-async def test_a_call_that_names_its_client_keeps_the_name_it_gives() -> None:
-    async for session in rolled_back_session():
-        grant = await connection(session, "Claude", LAST_USED)
-        params = {"grant": grant.id, "name": "Claude Code", "tool": "lookup"}
-        assert await session.scalar(WITH_ITS_CLIENT, params) == "Claude Code"
 
 
 async def test_the_fill_trigger_and_its_function_are_gone() -> None:

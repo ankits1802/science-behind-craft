@@ -13,16 +13,6 @@ ARTISAN_BODY = {
 }
 
 
-@pytest.mark.parametrize("band", ["UNDER_14", "14_17", "18_22", "23_PLUS"])
-def test_every_age_band_is_accepted(band: str) -> None:
-    assert StudentProfileUpdate(ageBand=band, gender="UNSAID").ageBand == band
-
-
-@pytest.mark.parametrize("gender", ["WOMAN", "MAN", "ANOTHER", "UNSAID"])
-def test_every_gender_is_accepted(gender: str) -> None:
-    assert StudentProfileUpdate(ageBand="18_22", gender=gender).gender == gender
-
-
 @pytest.mark.parametrize(
     "body",
     [

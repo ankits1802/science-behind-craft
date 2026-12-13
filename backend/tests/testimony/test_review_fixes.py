@@ -6,19 +6,12 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
-from sqlalchemy.dialects import postgresql
 
 from app.api.testimony_deps import OWN_DETAIL, refusal
 from app.models import ArtisanContribution, ArtisanConversation, ArtisanProfile, Craft, User
 from app.research.testimony import NAME_HELD_BACK
-from app.services import testimony_claims, testimony_screens, testimony_withdrawal, testimony_writes
-from app.services.testimony_store import (
-    ContributionProblems,
-    OwnContribution,
-    _approved_rows,
-    _filters,
-    refuse_own,
-)
+from app.services import testimony_screens
+from app.services.testimony_store import OwnContribution, refuse_own
 from app.services.testimony_views import review_item
 
 ARTISAN = uuid.UUID("2b3c4d5e-6f70-4a81-92a3-b4c5d6e7f809")
@@ -104,31 +97,6 @@ class Session:
         self.added.append(row)
 
 
-def sql(statement: Any) -> str:
-    return str(statement.compile(dialect=postgresql.dialect(), compile_kwargs={"literal_binds": True}))
-
-
-async def test_withdrawing_an_approved_item_clears_its_claim_before_the_claim_is_erased() -> None:
-    item = contribution(status="APPROVED", claimId=CLAIM, approvedAt=NOW)
-    session = Session()
-    session.watched = item
-    await testimony_withdrawal._taken_back(session, item, NOW)
-    assert session.events[0] == ("flush", "WITHDRAWN", None)
-    deleted = [event[1] for event in session.events[1:]]
-    assert deleted == ["ClaimSource", "Claim"]
-    assert (item.quote, item.english, item.claimText, item.textsClearedAt) == (None, None, None, NOW)
-    assert (item.withdrawnAt, item.version) == (NOW, 3)
-
-
-async def test_clearing_a_rejected_item_also_drops_its_claim_after_the_row_lets_go() -> None:
-    item = contribution(status="REJECTED", claimId=CLAIM, rejectReason="UNCLEAR", rejectedAt=NOW)
-    session = Session()
-    session.watched = item
-    await testimony_withdrawal._claim_dropped(session, item, NOW)
-    assert session.events[0] == ("flush", "REJECTED", None)
-    assert session.events[-1] == ("execute", "Claim")
-
-
 def test_a_reviewer_never_reviews_their_own_words() -> None:
     with pytest.raises(OwnContribution):
         refuse_own(contribution(), SimpleNamespace(id=ARTISAN))
@@ -136,48 +104,6 @@ def test_a_reviewer_never_reviews_their_own_words() -> None:
     answer = refusal(OwnContribution("own"))
     assert answer.status_code == 403
     assert json.loads(answer.body) == {"detail": OWN_DETAIL}
-
-
-async def test_approve_edit_and_reject_refuse_the_reviewers_own_item() -> None:
-    item = contribution()
-    own = SimpleNamespace(id=ARTISAN)
-    session = Session({(ArtisanContribution, CONTRIBUTION): item, **artisan_rows()})
-    with pytest.raises(OwnContribution):
-        await testimony_writes.approve(
-            session, CONTRIBUTION, own, version=2, english_checked=False, corroborating_ids=[], now=NOW
-        )
-    with pytest.raises(OwnContribution):
-        await testimony_writes.edit(
-            session,
-            CONTRIBUTION,
-            own,
-            change=testimony_writes.ContributionEdit(version=2, claim_text="Washed in running water."),
-            turn_text=CLEAN_QUOTE,
-            now=NOW,
-        )
-    with pytest.raises(OwnContribution):
-        await testimony_writes.reject(
-            session, CONTRIBUTION, own, version=2, reason="UNCLEAR", note=None, now=NOW
-        )
-    assert item.status == "PENDING" and item.version == 2
-
-
-async def test_approve_screens_against_the_current_credit_not_the_stored_screens() -> None:
-    item = contribution(quote=NAMED_QUOTE, screens=[])
-    session = Session({(ArtisanContribution, CONTRIBUTION): item, **artisan_rows()})
-    with pytest.raises(ContributionProblems) as refused:
-        await testimony_writes.approve(
-            session,
-            CONTRIBUTION,
-            SimpleNamespace(id=REVIEWER),
-            version=2,
-            english_checked=False,
-            corroborating_ids=[],
-            now=NOW,
-        )
-    assert "held-back name" in str(refused.value)
-    assert item.screens == [NAME_HELD_BACK]
-    assert item.status == "PENDING"
 
 
 async def test_a_credit_change_rescreens_waiting_and_shown_items() -> None:
@@ -190,30 +116,6 @@ async def test_a_credit_change_rescreens_waiting_and_shown_items() -> None:
     named = Session(artisan_rows("FULL_NAME"), listed=[shown])
     assert await testimony_screens.rescreen_contributions(named, ARTISAN) == 0
     assert (shown.screens, shown.version) == ([], 4)
-
-
-def test_a_screened_approved_item_is_never_read_as_shown_testimony() -> None:
-    assert "cardinality(" in sql(_approved_rows())
-
-
-def test_the_review_queue_leaves_out_the_reviewers_own_items() -> None:
-    (condition,) = _filters(craft_id=None, language=None, reviewer_id=REVIEWER)
-    assert sql(condition).startswith('"ArtisanContribution"."userId" !=')
-    assert _filters(craft_id=None, language=None) == []
-
-
-async def test_testimony_attaches_only_to_testimony_concepts() -> None:
-    session = Session()
-    concept = await testimony_claims.testimony_concept(session, CRAFT, "PROCESS_STAGE", "Washing  in water")
-    (statement,) = session.statements
-    text = sql(statement)
-    assert "\"originRef\" = 'artisan-testimony'" in text
-    assert "'ATTRIBUTE_REQUIRED'" in text and "'OPEN'" not in text
-    assert (concept.sensitivity, concept.originRef, concept.name) == (
-        "ATTRIBUTE_REQUIRED",
-        "artisan-testimony",
-        "Washing in water",
-    )
 
 
 @pytest.mark.parametrize(

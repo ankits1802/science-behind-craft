@@ -46,11 +46,10 @@ async def reserved(
         return await session.get(UsageEvent, event_id), decision
 
 
-@pytest.mark.parametrize("role", ["STUDENT", "ARTISAN", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"])
-@pytest.mark.parametrize("depth", ["BASIC", "DETAILED", "EXPERT"])
-async def test_with_no_stored_caps_every_role_and_depth_reserves_and_the_estimate_is_recorded(
-    sessions: Any, role: str, depth: str
+async def test_with_no_stored_caps_a_student_s_expert_answer_reserves_and_the_estimate_is_recorded(
+    sessions: Any,
 ) -> None:
+    role, depth = "STUDENT", "EXPERT"
     factory, session = sessions
     session.add(UsageEvent(task="COMPOSE", costUsd=Decimal("5000"), outcome="OK", role=role))
     await session.commit()

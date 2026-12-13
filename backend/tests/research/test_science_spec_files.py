@@ -1,18 +1,21 @@
+import json
 import re
 from collections.abc import Iterator
 from typing import Any
 
 import pytest
 
+from app.research.component_specs_data import SPEC_MODELS_DATA
+from app.research.component_specs_plates import SPEC_MODELS_PLATES
 from app.research.component_specs_science import SPEC_MODELS_SCIENCE
 from app.research.monograph_document import spec_file_name
 from app.research.monograph_page import MonographContent
 from app.scripts.build_monograph import monograph_content
-from app.scripts.extract_specs_science import extract_specs, specs_dir, stale_specs
+from app.scripts.extract_specs_science import extract_specs, spec_text, specs_dir
 
 SLUG = "Kutch-Ajrakh"
 UNIT = re.compile(r"^u\d{4,}$")
-SCIENCE_COMPONENTS_IN_AJRAKH = 21
+EXTRACTED_KINDS = frozenset({*SPEC_MODELS_SCIENCE, *SPEC_MODELS_DATA, *SPEC_MODELS_PLATES})
 NESTED = {
     "kutch-ajrakh/chemistry/what-if-lab": [
         "kutch-ajrakh/chemistry/what-if-indigo-vat",
@@ -86,21 +89,20 @@ def units_of(value: Any) -> set[str]:
     return set().union(*(units_of(item) for item in inner))
 
 
-def test_every_ajrakh_component_of_a_science_kind_has_a_valid_spec_file(specs: dict[str, Any]) -> None:
-    assert len(specs) == SCIENCE_COMPONENTS_IN_AJRAKH
-
-
-def test_a_spec_shows_exactly_the_units_the_layout_places_in_its_component(
-    content: MonographContent, specs: dict[str, tuple[str, dict[str, Any]]]
+def test_an_extracted_spec_shows_exactly_the_units_the_layout_places_in_its_component(
+    content: MonographContent,
 ) -> None:
     within: dict[str, set[str]] = {}
     for entry in content.layout:
         if entry.within is not None and entry.kind == "unit":
             within.setdefault(entry.within, set()).add(entry.ref)
-    for label, (_kind, spec) in specs.items():
-        shown = units_of(spec)
-        assert shown <= set(content.units), label
-        assert shown == within.get(label, set()), label
+    for component in content.components:
+        if component.kind not in EXTRACTED_KINDS:
+            continue
+        path = specs_dir(SLUG) / spec_file_name(component.label)
+        shown = units_of(json.loads(path.read_bytes().decode("utf-8")))
+        assert shown <= set(content.units), component.label
+        assert shown == within.get(component.label, set()), component.label
 
 
 def test_a_spec_places_its_nested_components_where_the_page_nests_them(
@@ -113,10 +115,6 @@ def test_a_spec_places_its_nested_components_where_the_page_nests_them(
     assert {label: found for label, found in nested.items() if found} == NESTED
 
 
-def test_no_cited_passage_of_a_science_component_sits_outside_a_text_unit() -> None:
-    assert [(item.label, item.citation) for item in extract_specs(SLUG).held] == []
-
-
 def test_each_structure_carries_the_citation_of_its_pubchem_record(
     specs: dict[str, tuple[str, dict[str, Any]]],
 ) -> None:
@@ -126,4 +124,12 @@ def test_each_structure_carries_the_citation_of_its_pubchem_record(
 
 
 def test_the_committed_spec_files_are_what_the_template_extracts_to() -> None:
-    assert stale_specs(SLUG) == []
+    extraction = extract_specs(SLUG)
+    assert [(item.label, item.citation) for item in extraction.held] == []
+    folder = specs_dir(SLUG)
+    stale = [
+        label
+        for label, spec in extraction.specs.items()
+        if (folder / spec_file_name(label)).read_bytes().decode("utf-8") != spec_text(spec)
+    ]
+    assert stale == []

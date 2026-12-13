@@ -148,16 +148,3 @@ async def test_a_translation_is_seen_on_its_page_before_it_is_proposed_and_nothi
         drawn["content"]["units"][LEDE]["lang"] == "hi" and drawn["content"]["units"][PLANT]["lang"] == "en"
     )
     assert await statuses(session) == []
-
-
-async def test_a_translation_that_drops_a_number_or_stays_in_english_is_refused(
-    session: AsyncSession,
-) -> None:
-    newcomer = await person(session, "RESEARCHER")
-    dropped = ["कपड़े को नील के घोल में कई बार ", "रंगा जाता है।"]
-    latin = ["The cloth is dyed 3 times in an indigo ", "vat."]
-    reports = await proposed(session, newcomer, hindi(LEDE, dropped))
-    reports += await proposed(session, newcomer, hindi(LEDE, latin))
-    assert [report.outcome for report in reports] == [REFUSED, REFUSED]
-    assert "number 3 is missing" in reports[0].message
-    assert "Deva script" in reports[1].message

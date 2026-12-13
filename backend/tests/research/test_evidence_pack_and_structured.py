@@ -1,13 +1,9 @@
-import uuid
-
 import pytest
 from pydantic import ValidationError
 
 from app.core.errors import ExternalFailure
 from app.research.evidence_pack import EvidencePack, PackedEvidence, ResearchFailure
 from app.research.planning import (
-    COVERING_LEVELS,
-    FACET_COVERED_MIN_CLAIMS,
     FacetCoverage,
     PlanRequest,
     RetrievalPlan,
@@ -60,17 +56,6 @@ def pack(**changes: object) -> EvidencePack:
     }
     fields.update(changes)
     return EvidencePack.model_validate(fields)
-
-
-def test_mode_coverage_follows_the_plan() -> None:
-    assert FACET_COVERED_MIN_CLAIMS == 2
-    assert dict(COVERING_LEVELS) == {
-        "VERIFIED": ("VERIFIED", "REVIEWED"),
-        "HYBRID": ("VERIFIED", "REVIEWED", "PROVISIONAL"),
-        "DEEP": ("VERIFIED", "REVIEWED", "PROVISIONAL"),
-    }
-    assert not FacetCoverage(facet_index=0, claim_ids=(uuid.uuid4(),)).covered
-    assert FacetCoverage(facet_index=0, claim_ids=(uuid.uuid4(), uuid.uuid4())).covered
 
 
 def test_a_pack_is_consistent_with_its_plan() -> None:

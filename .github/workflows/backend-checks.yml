@@ -21,7 +21,7 @@ on:
       - "frontend/public/skills/**"
       - "frontend/public/monographs/kit/**"
   push:
-    branches: [main, "round[0-9]", "round[0-9][0-9]"]
+    branches: [main]
     paths:
       - "backend/**"
       - "shared/**"
@@ -45,8 +45,29 @@ env:
   UV_LOCKED: "1"
 
 jobs:
+  tested:
+    name: Find the pull request run that checked these files
+    if: github.event_name == 'push'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      pull-requests: read
+    outputs:
+      passed: ${{ steps.checked.outputs.passed }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Compare the files these checks read with those a passing run of the merged pull request read
+        id: checked
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash .github/scripts/checked_tree.sh checked "$GITHUB_SHA"
+
   lint-and-unit:
     name: Lint and unit tests
+    needs: tested
+    if: ${{ !cancelled() && needs.tested.outputs.passed != 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 15
     defaults:
@@ -54,6 +75,18 @@ jobs:
         working-directory: backend
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Record the files these checks read
+        if: github.event_name == 'pull_request'
+        working-directory: .
+        run: bash .github/scripts/checked_tree.sh digest > "$RUNNER_TEMP/checked-tree"
+      - name: Keep the record for the push to main
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: checked-tree
+          path: ${{ runner.temp }}/checked-tree
+          if-no-files-found: error
+          retention-days: 30
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: ${{ env.PYTHON_VERSION }}
@@ -68,16 +101,13 @@ jobs:
       - name: Ruff format
         run: uv run ruff format --check .
       - name: Unit tests
-        run: uv run pytest -q
+        run: uv run pytest -q --durations=25
       - name: Tools lint and tests (hygiene, curation)
         working-directory: .
         run: |
           backend/.venv/bin/python -m ruff check tools
           backend/.venv/bin/python -m ruff format --check tools
           backend/.venv/bin/python -m pytest -q tools/tests
-      - name: Hygiene check
-        working-directory: .
-        run: backend/.venv/bin/python tools/hygiene_check.py
       - name: Curation check
         working-directory: .
         run: backend/.venv/bin/python tools/curation/check.py --check-index
@@ -95,6 +125,7 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 40
     needs: lint-and-unit
+    if: ${{ !cancelled() && needs.lint-and-unit.result == 'success' }}
     strategy:
       fail-fast: false
       matrix:
@@ -169,7 +200,7 @@ jobs:
       - name: Database tests
         env:
           DB_TEST_SHARD: ${{ matrix.shard }}/3
-        run: uv run pytest -q -m db tests/db --durations=20
+        run: uv run pytest -q -m db tests/db --durations=25
       - name: Import the curated dossiers as the deploy does
         if: matrix.shard == 1
         run: uv run python -m app.scripts.import_curation

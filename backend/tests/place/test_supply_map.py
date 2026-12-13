@@ -27,6 +27,7 @@ from ..sources.recorded import WIKIDATA_API, WIKIDATA_SPARQL, Reply, wikidata_ad
 from .fixtures import dataset_rows
 from .season_supply_fixtures import (
     GOLDEN_LINKS,
+    INDIGO_TERM,
     SUPPLY,
     golden_supply,
     indigo_rows,
@@ -280,3 +281,16 @@ async def test_the_builder_places_register_districts_itself_and_asks_wikidata_fo
     assert asked == [{"Shikarpur", "Dhamadka", "Pethapur", "Gandhinagar"}]
     assert searched == [["Shikarpur", "Dhamadka", "Pethapur"]]
     assert [row.code for row in block.datasets] == ["DR_DISTRICT_SHAPES"]
+
+
+def named_offer(sentence_name: str | None) -> SupplyOffer:
+    indigo, blocks = supply_claims()
+    term = dataclasses.replace(INDIGO_TERM, sentence_name=sentence_name)
+    rows = dataclasses.replace(indigo_rows(indigo), terms=(term,))
+    return SupplyOffer(materials={"m1": rows}, statements={"c1": indigo, "c2": blocks})
+
+
+def test_a_material_is_carried_by_its_glossary_term_s_sentence_name() -> None:
+    choices = [SupplyLinkChoice.model_validate(link) for link in GOLDEN_LINKS["links"]]
+    linked = supply_links(named_offer("indigo"), choices, block_id=SUPPLY)
+    assert [link.material for link in linked] == ["indigo", "indigo", "Blocks"]

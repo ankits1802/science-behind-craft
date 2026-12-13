@@ -7,11 +7,9 @@ from pydantic import TypeAdapter, ValidationError
 from app.research.citations import SourceRef
 from app.research.component_specs import checked_spec
 from app.research.component_specs_blocks import ANSWER_BLOCK_KIND, AnswerBlockSpec
-from app.research.craft_chapters import PAGE_BLOCK_KINDS
 from app.research.craft_page import CraftPage
 from app.research.explainer import Block
 from app.services.document_components import (
-    DRAWN_BLOCK_KINDS,
     DocumentStructure,
     StructureBlock,
     document_structure,
@@ -24,7 +22,6 @@ from ..contracts.golden import golden_json
 from .test_document_structure import AJRAKH_BLOCKS, blocks
 
 BLOCK = TypeAdapter(Block)
-LEARNING_KINDS = {"quiz", "compare", "expert_view"}
 ONE_WORK = "https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1050"
 FIRST_RECORD = "d0f53ee9-4b97-5df7-a367-686957bdb7c8"
 SECOND_RECORD = "8710bbca-939e-504b-a57d-29e028dec98e"
@@ -68,11 +65,6 @@ def test_a_learning_block_whose_sources_the_page_cannot_list_is_left_out(page: C
     structure = document_structure(page, learning=learning(with_sources=False))
     kinds = {item.block.kind for item in structure.items() if isinstance(item, StructureBlock)}
     assert not kinds & {"quiz", "compare"}
-
-
-def test_quizzes_compare_tables_and_takes_are_page_kinds_and_a_map_layer_still_is_not() -> None:
-    assert LEARNING_KINDS <= DRAWN_BLOCK_KINDS and LEARNING_KINDS <= PAGE_BLOCK_KINDS
-    assert "map_layer" not in DRAWN_BLOCK_KINDS and "map_layer" not in PAGE_BLOCK_KINDS
 
 
 def test_a_stored_take_is_shown_once_and_only_when_the_page_holds_every_fact_it_cites() -> None:

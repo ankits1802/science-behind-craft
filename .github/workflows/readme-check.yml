@@ -8,14 +8,8 @@ on:
       - "docs/**/*.md"
       - ".claude/skills/**"
       - ".github/workflows/readme-check.yml"
-  push:
-    branches: [main, "round[0-9]", "round[0-9][0-9]"]
-    paths:
-      - "README.md"
-      - "docs/readme-kit/**"
-      - "docs/**/*.md"
-      - ".claude/skills/**"
-      - ".github/workflows/readme-check.yml"
+  schedule:
+    - cron: "23 4 * * 1"
   workflow_dispatch:
 
 permissions:
@@ -38,11 +32,44 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
 
       - name: Set up Node
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: "26"
+
+      - name: Choose the Markdown files GitHub renders
+        id: scope
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          all="$RUNNER_TEMP/all-markdown.txt"
+          list="$RUNNER_TEMP/markdown.txt"
+          only="$RUNNER_TEMP/only.txt"
+          node docs/readme-kit/tools/check.mjs files > "$all"
+          : > "$only"
+          if [ "$EVENT" = pull_request ] && git diff --quiet HEAD^1 HEAD -- docs/readme-kit .github/workflows/readme-check.yml; then
+            git diff --name-only --diff-filter=AMR HEAD^1 HEAD -- '*.md' | grep -Fx -f "$all" > "$list" || true
+            cp "$list" "$only"
+            echo "the pull request changes $(wc -l < "$list") Markdown file(s) GitHub renders; only they are rendered"
+          else
+            cp "$all" "$list"
+            echo "every Markdown file is rendered"
+          fi
+          mermaid=0
+          if [ -s "$list" ]; then
+            mermaid="$(xargs -d '\n' -a "$list" grep -lE '^ {0,3}(`{3,}|~{3,})[[:space:]]*mermaid' | wc -l || true)"
+          fi
+          preview=true
+          if [ "$EVENT" = pull_request ] && git diff --quiet HEAD^1 HEAD -- README.md docs/readme-kit; then preview=false; fi
+          {
+            echo "files=$(wc -l < "$list")"
+            echo "mermaid=$mermaid"
+            echo "preview=$preview"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Kit tool tests
         run: node --test docs/readme-kit/tools/markdown.test.mjs
@@ -97,6 +124,7 @@ jobs:
           exit "$status"
 
       - name: GitHub renders the Markdown
+        if: steps.scope.outputs.files != '0'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -105,7 +133,7 @@ jobs:
             jq -Rs --arg ctx "$GITHUB_REPOSITORY" '{text: ., mode: "gfm", context: $ctx}' "$1" | gh api markdown --input - > "$2"
           }
           status=0
-          for md in $(node docs/readme-kit/tools/check.mjs files); do
+          for md in $(cat "$RUNNER_TEMP/markdown.txt"); do
             html="$RUNNER_TEMP/rendered/${md//\//_}.html"
             if [ "$(wc -c < "$md")" -gt 400000 ]; then
               echo "::warning file=$md::larger than the 400 KB the Markdown API renders; its mermaid blocks are still checked above"
@@ -128,16 +156,17 @@ jobs:
           exit "$status"
 
       - name: github.com renders every mermaid block
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.mermaid != '0' }}
         env:
           RENDER_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
         run: |
+          mapfile -t only < "$RUNNER_TEMP/only.txt"
           npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-audit --no-fund "playwright@${PLAYWRIGHT_VERSION}"
           "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium || "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install chromium
-          PLAYWRIGHT_DIR="$RUNNER_TEMP/pw/node_modules" node docs/readme-kit/tools/github.mjs "$RUNNER_TEMP/github"
+          PLAYWRIGHT_DIR="$RUNNER_TEMP/pw/node_modules" node docs/readme-kit/tools/github.mjs "$RUNNER_TEMP/github" "${only[@]}"
 
       - name: Upload the github.com screenshots
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.mermaid != '0' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: github-mermaid
@@ -146,13 +175,13 @@ jobs:
           if-no-files-found: ignore
 
       - name: Render a preview
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.preview == 'true' }}
         run: |
           npm install --prefix "$RUNNER_TEMP/pp" --no-save "puppeteer@${PUPPETEER_VERSION}"
           PUPPETEER_DIR="$RUNNER_TEMP/pp/node_modules" node docs/readme-kit/tools/preview.mjs "$RUNNER_TEMP/preview" "$RUNNER_TEMP/mermaid" "$RUNNER_TEMP/rendered"
 
       - name: Upload the preview
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && steps.scope.outputs.preview == 'true' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: readme-preview

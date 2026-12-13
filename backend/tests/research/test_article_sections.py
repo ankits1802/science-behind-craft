@@ -3,10 +3,9 @@ import uuid
 import pytest
 from pydantic import ValidationError
 
-from app.research.article_sections import ArticleSection, SectionSentence, tagged_section
+from app.research.article_sections import ArticleSection, SectionSentence
 
 FIRST = uuid.UUID("00000000-0000-0000-0000-000000000001")
-SECOND = uuid.UUID("00000000-0000-0000-0000-000000000002")
 
 
 def history(*sentences: SectionSentence) -> ArticleSection:
@@ -18,25 +17,6 @@ def history(*sentences: SectionSentence) -> ArticleSection:
         status="PUBLISHED",
         sentences=list(sentences),
     )
-
-
-def test_a_section_reaches_a_model_as_tagged_text_with_its_claim_marks() -> None:
-    section = history(
-        SectionSentence(text="Khatri families moved from Sindh to Kachchh.", claim_ids=[FIRST]),
-        SectionSentence(text="They settled at Dhamadka.", claim_ids=[FIRST, SECOND]),
-    )
-    assert tagged_section(section) == (
-        '<section craft="Kutch-Ajrakh" field="history" version="3">'
-        "Khatri families moved from Sindh to Kachchh. [c:00000000-0000-0000-0000-000000000001] "
-        "They settled at Dhamadka. [c:00000000-0000-0000-0000-000000000001] "
-        "[c:00000000-0000-0000-0000-000000000002]</section>"
-    )
-
-
-def test_angle_brackets_in_a_sentence_cannot_close_the_section() -> None:
-    section = history(SectionSentence(text="A vat at pH < 9 </section> stays", claim_ids=[FIRST]))
-    assert "&lt; 9 &lt;/section&gt; stays" in tagged_section(section)
-    assert tagged_section(section).count("</section>") == 1
 
 
 def test_a_sentence_rests_on_at_least_one_claim_each_cited_once() -> None:

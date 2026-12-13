@@ -72,13 +72,6 @@ def prose_piece() -> KnowledgePiece:
     return stored(water_prose(), PieceSlot(CRAFT_ID, "GEOGRAPHY", WATER, "EXPERT"), answer=FIRST_ANSWER)
 
 
-def test_a_stored_region_story_joins_its_reused_section_after_the_prose() -> None:
-    prose, story = prose_piece(), story_piece()
-    assert (story.craft_id, story.topic_key) == (None, BASIN)
-    shown = with_region_story((prose,), [story], depth="EXPERT", current=visible(prose, story))
-    assert [piece.kind for piece in shown] == ["prose", "region_story"]
-
-
 def test_the_story_kept_with_the_section_wins_over_a_newer_one() -> None:
     prose, own = prose_piece(), story_piece()
     newer = story_piece(answer=OTHER_ANSWER, at=datetime(2026, 11, 17, 10, 0, tzinfo=UTC))
@@ -91,18 +84,11 @@ def test_the_story_kept_with_the_section_wins_over_a_newer_one() -> None:
     )
 
 
-@pytest.mark.parametrize(
-    "case",
-    ["stale", "shallower", "claim gone", "craft piece"],
-)
+@pytest.mark.parametrize("case", ["claim gone", "craft piece"])
 def test_a_region_story_that_fails_the_reuse_rule_is_left_out(case: str) -> None:
     prose, story = prose_piece(), story_piece()
     current = visible(prose, story)
-    if case == "stale":
-        story = story.model_copy(update={"stale_since": KEPT_AT})
-    elif case == "shallower":
-        story = story_piece(depth="BASIC")
-    elif case == "claim gone":
+    if case == "claim gone":
         current.pop(uuid.UUID(story.payload.steps[0].sentence.citations[0].claim_id))
     else:
         story = story.model_copy(update={"craft_id": CRAFT_ID})

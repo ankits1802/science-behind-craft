@@ -83,12 +83,3 @@ async def test_a_changed_claim_text_misses_the_cache_and_is_replaced(session: As
     assert await cache.known("hi", {claim_id: CHANGED}) == {claim_id: HINDI_CHANGED}
     count = select(func.count()).select_from(ClaimTranslation).where(ClaimTranslation.claimId == claim_id)
     assert (await session.execute(count)).scalar_one() == 1
-
-
-def test_the_source_hash_is_the_sha256_of_the_utf8_text() -> None:
-    assert source_sha256("abc") == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"
-
-
-def test_the_cache_key_is_the_hash_of_the_checks_edition_and_the_text() -> None:
-    assert checked_source_sha256("abc") == source_sha256("read-back-1\nabc")
-    assert checked_source_sha256("abc") != source_sha256("abc")

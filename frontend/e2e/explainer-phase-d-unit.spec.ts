@@ -91,10 +91,3 @@ test("a measure carries its conversion basis and the dataset row of an exact def
   expect(row.conversion.dataset?.code).toBe("NIST_SP_811_2008");
   expect(row.conversion.region).toBeNull();
 });
-
-test("every citation in the fixture names a listed source", () => {
-  const listed = new Set(FIXTURE.sources.map((source) => source.id));
-  const cited = JSON.stringify(FIXTURE.sections).match(/"sourceId":"[0-9a-f-]{36}"/g) ?? [];
-  expect(cited.length).toBeGreaterThan(0);
-  for (const entry of cited) expect(listed.has(entry.slice(12, -1))).toBe(true);
-});

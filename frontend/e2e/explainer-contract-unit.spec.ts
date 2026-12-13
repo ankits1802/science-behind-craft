@@ -5,6 +5,7 @@ import { expect, test } from "@playwright/test";
 
 import { splitSseBuffer } from "@/lib/answerStream";
 import { BLOCK_SHAPES, explainerBlockShape, explainerSectionShape, explainerShape, ledeBlockShape, termShape, understoodShape, type Explainer, type ExplainerBlock } from "@/lib/explainerContract";
+import { askingExplainer, reduceExplainer } from "@/lib/explainerState";
 import { parseExplainerStreamBlock, type ExplainerEvent } from "@/lib/explainerStream";
 import { parseShape, ShapeError } from "@/lib/shape";
 
@@ -127,4 +128,13 @@ test("a lede carries a built figure, never a section, and answers in two or thre
   expect(parseExplainerStreamBlock(`event: lede\ndata: ${JSON.stringify({ block: { ...lede, figure: MORDANT_BATH } })}`)?.type).toBe("lede");
   const heading = parseExplainerStreamBlock('event: section_heading\ndata: {"sectionId":"s1","title":"Alum holds the red"}');
   expect(heading).toEqual({ type: "section_heading", data: { sectionId: "s1", title: "Alum holds the red" } });
+});
+
+test("the scholarly services' pace is an event of the stream: parsed, drawn as nothing and never refused", () => {
+  const paced = { services: [{ service: "openalex", waitedSeconds: 1.25, waitedRequests: 3, refusals: 0, unsent: 0 }] };
+  const frame = (data: unknown) => `event: paced\ndata: ${JSON.stringify(data)}`;
+  expect(parseExplainerStreamBlock(frame(paced))).toEqual({ type: "paced", data: paced });
+  expect(() => parseExplainerStreamBlock(frame({ services: [] }))).toThrow();
+  const asking = askingExplainer("How does indigo turn blue?", "en");
+  expect(reduceExplainer(asking, { type: "paced", data: paced })).toBe(asking);
 });

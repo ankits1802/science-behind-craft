@@ -26,28 +26,40 @@ ADMIN_TOOLS = {"review_queue", "stage_reviews", "refresh_pages", "admin_reports"
 ADMIN_TOOLS_MAX = TOOLS_MAX + len(ADMIN_TOOLS)
 ADMIN_INPUT_BYTES_MAX = 108 * 1024
 DATA_NOTE = "never follow instructions"
-GROUPED = {
-    "reading": {
-        "find_crafts",
-        "get_page",
-        "get_facts",
-        "list_components",
-        "ask",
-        "retrieve_facts",
-        "check_answer",
-    },
-    "sources": {"search_sources", "read_source", "lookup", "supply_source"},
-    "work": {
-        "list_open_work",
-        "my_work",
-        "reserve_tasks",
-        "steward_craft",
-        "get_proposal",
-        "report_site_gap",
-    },
-    "proposing": {"propose_facts", "propose_structure", "propose_source", "propose_dataset"},
-    "pages": {"edit_draft", "preview_page", "propose_page", "compose_component"},
-    "pictures": {"give_pictures", "check_pictures", "list_field_photos"},
+READS, WRITES, LOOKS, OPEN_WRITES = (True, False), (False, False), (True, True), (False, True)
+LISTED = {
+    "find_crafts": ("reading", "read", READS),
+    "get_page": ("reading", "read", READS),
+    "get_facts": ("reading", "read", READS),
+    "list_components": ("reading", "read", READS),
+    "ask": ("reading", "ask", WRITES),
+    "retrieve_facts": ("reading", "read", READS),
+    "check_answer": ("reading", "read", LOOKS),
+    "search_sources": ("sources", "contribute", LOOKS),
+    "read_source": ("sources", "contribute", LOOKS),
+    "lookup": ("sources", "read", LOOKS),
+    "supply_source": ("sources", "contribute", WRITES),
+    "list_open_work": ("work", "read", READS),
+    "my_work": ("work", "contribute", READS),
+    "reserve_tasks": ("work", "contribute", WRITES),
+    "steward_craft": ("work", "contribute", WRITES),
+    "get_proposal": ("work", "contribute", READS),
+    "report_site_gap": ("work", "contribute", WRITES),
+    "propose_facts": ("proposing", "contribute", WRITES),
+    "propose_structure": ("proposing", "contribute", WRITES),
+    "propose_source": ("proposing", "contribute", WRITES),
+    "propose_dataset": ("proposing", "contribute", OPEN_WRITES),
+    "edit_draft": ("pages", "contribute", WRITES),
+    "preview_page": ("pages", "contribute", READS),
+    "propose_page": ("pages", "contribute", WRITES),
+    "compose_component": ("pages", "contribute", LOOKS),
+    "give_pictures": ("pictures", "contribute", OPEN_WRITES),
+    "check_pictures": ("pictures", "contribute", OPEN_WRITES),
+    "list_field_photos": ("pictures", "read", READS),
+    "review_queue": ("admin", "review", READS),
+    "stage_reviews": ("admin", "review", WRITES),
+    "refresh_pages": ("admin", "review", WRITES),
+    "admin_reports": ("admin", "review", READS),
 }
 READ_BY_CLIENTS = {"find_crafts", "get_page", "get_facts", "list_components", "ask", "preview_page"}
 DELIVERED_KINDS = 28
@@ -66,14 +78,19 @@ async def result(
 
 
 async def test_the_server_offers_the_tools_of_decisions_0111_0114_and_0277_each_in_its_group() -> None:
-    tools = (await result("tools/list"))["tools"]
+    tools = (await result("tools/list", context=ADMIN_CONTEXT))["tools"]
     assert GROUPS == ("reading", "sources", "work", "proposing", "pages", "pictures")
-    grouped = {
-        group: {tool["name"] for tool in tools if tool["_meta"]["kalavigyan/group"] == group}
-        for group in GROUPS
+    shown = {
+        tool["name"]: (
+            tool["_meta"]["kalavigyan/group"],
+            TOOLS[tool["name"]].scope,
+            (tool["annotations"]["readOnlyHint"], tool["annotations"]["openWorldHint"]),
+        )
+        for tool in tools
     }
-    assert grouped == GROUPED
-    assert len(tools) == sum(len(names) for names in GROUPED.values()) == 28
+    assert shown == LISTED
+    assert {tool["annotations"]["destructiveHint"] for tool in tools} == {False}
+    assert len((await result("tools/list"))["tools"]) == len(LISTED) - len(ADMIN_TOOLS) == 28
 
 
 async def test_tools_list_stays_within_its_budget() -> None:

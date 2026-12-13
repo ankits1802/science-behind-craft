@@ -17,7 +17,6 @@ from app.research.page_report_drawing import (
     answer_line,
     drawing_notes,
     drawing_report,
-    problem_line,
     unanswered_faults,
     with_drawing,
 )
@@ -104,11 +103,6 @@ def test_the_drawing_lists_the_pictures_kept_with_their_size() -> None:
         ("first-screen-390", 390, 844, 2048)
     ]
     assert drawing.widths == [390, 1440]
-
-
-def test_a_problem_of_the_whole_page_is_said_as_the_page() -> None:
-    assert problem_line(WIDE).startswith("390 px, the page: ")
-    assert problem_line(ICON) == f"390 px, {FIGURE}: an icon of 24 units draws 239px wide"
 
 
 def test_a_fault_waits_only_until_its_drawn_part_has_an_answer() -> None:

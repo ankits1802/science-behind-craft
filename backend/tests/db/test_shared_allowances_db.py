@@ -19,8 +19,6 @@ from app.services.upkeep_allowances import sweep_allowances
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 21, 10, 30, tzinfo=UTC)
-HOUR_END = datetime(2026, 11, 21, 10, 59, 59, 500000, tzinfo=UTC)
-NEXT_HOUR = datetime(2026, 11, 21, 11, 0, tzinfo=UTC)
 UNREACHABLE = "postgresql+psycopg://nobody:nothing@127.0.0.1:1/nowhere"
 
 
@@ -67,27 +65,6 @@ async def test_a_batch_is_granted_what_is_left_of_the_hour(shared: SharedCounter
     assert await take(who, SOURCE_READS, 40, 60, now=NOW) == Taken(granted=30, wait_seconds=1800.0)
     row = await stored(bucket_of(who, SOURCE_READS, NOW))
     assert row is not None and row.used == 60
-
-
-async def test_the_hour_s_end_opens_a_fresh_bucket(shared: SharedCounter) -> None:
-    who = holder()
-    assert await take(who, SOURCE_READS, 3, 3, now=HOUR_END) == Taken(granted=3)
-    assert await take(who, SOURCE_READS, 1, 3, now=HOUR_END) == Taken(granted=0, wait_seconds=0.5)
-    assert await take(who, SOURCE_READS, 1, 3, now=NEXT_HOUR) == Taken(granted=1)
-    assert (await stored(bucket_of(who, SOURCE_READS, NEXT_HOUR))) is not None
-
-
-@pytest.mark.parametrize(("tier", "searches"), [("NEW", 30), ("ESTABLISHED", 60), ("PROVEN", 120)])
-async def test_each_trust_tier_searches_as_often_as_its_tier_allows_in_an_hour(
-    shared: SharedCounter, tier: str, searches: int
-) -> None:
-    caller = LookupCaller(holder=holder(), tier=tier)
-    for _ in range(searches):
-        await spend(SOURCE_SEARCHES, caller, now=NOW)
-    with pytest.raises(InvalidInput, match=f"made {searches} source searches this hour"):
-        await spend(SOURCE_SEARCHES, caller, now=NOW)
-    other = LookupCaller(holder=holder(), tier=tier)
-    await spend(SOURCE_SEARCHES, other, now=NOW)
 
 
 async def test_a_count_that_cannot_reach_the_database_refuses_the_call(

@@ -142,14 +142,6 @@ async def test_seasons_read_subjects_and_kachchh_rainfall_from_the_stored_rows(s
     ]
 
 
-async def test_eleven_stored_months_leave_the_seasons_without_rainfall(session: AsyncSession) -> None:
-    await locate_in_kachchh(session)
-    await store_rainfall(session, KACHCHH_MM[:11])
-    ask = await ask_for(session, [HUMIDITY], "CLIMATE")
-    (block,) = (await SeasonsBuilder(tools(session)).build(ask)).blocks
-    assert (block.rainfall, block.datasets) == (None, [])
-
-
 async def test_supply_links_name_the_stored_indigo_and_list_unplaced_origins(session: AsyncSession) -> None:
     model = IndigoModel()
     ask = await ask_for(session, [INDIGO, BLOCK_MAKERS], "MATERIALS")

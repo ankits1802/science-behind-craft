@@ -5,8 +5,9 @@ from typing import Any
 import httpx
 import pytest
 from sqlalchemy import select
+from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import session_scope
+from app.core.db import get_engine, session_scope
 from app.core.security import hash_password
 from app.main import app
 from app.models import User
@@ -26,6 +27,18 @@ def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item
     items[:] = kept
     if dropped:
         config.hook.pytest_deselected(items=dropped)
+
+
+@pytest.fixture
+async def session() -> AsyncIterator[AsyncSession]:
+    async with get_engine().connect() as connection:
+        transaction = await connection.begin()
+        try:
+            opened = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
+            yield opened
+            await opened.close()
+        finally:
+            await transaction.rollback()
 
 
 @pytest.fixture(scope="session")

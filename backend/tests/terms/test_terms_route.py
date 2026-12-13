@@ -1,5 +1,5 @@
 import uuid
-from dataclasses import replace
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime
 
 import pytest
@@ -19,43 +19,58 @@ from .fakes import CHECKED_AT, KUT_ID, FakeResearch, FakeTermStore, golden_claim
 SCHEMA_KEYWORDS = {"type", "properties", "required", "additionalProperties", "items"}
 
 
-def signed_in(role: str, store: FakeTermStore | None = None) -> TestClient:
+@dataclass
+class Reader:
+    user: User | None = None
+    lookup: TermLookup | None = None
+
+
+Reading = tuple[TestClient, Reader]
+
+
+@pytest.fixture(scope="module")
+def reading() -> Reading:
     app = create_app()
-    user = User(id=uuid.UUID(int=8), name="Ravi", email="ravi@example.com", role=role)
-    kept = store or FakeTermStore({"kut": kut_term()}, stored=golden_claims())
-    lookup = TermLookup(
-        store=kept, research=FakeResearch(None), translation=translation(), clock=lambda: CHECKED_AT
-    )
-    sign_in_as(app, lambda: user)
-    app.dependency_overrides[terms.term_lookup] = lambda: lookup
-    return TestClient(app)
+    reader = Reader()
+    sign_in_as(app, lambda: reader.user)
+    app.dependency_overrides[terms.term_lookup] = lambda: reader.lookup
+    return TestClient(app), reader
 
 
-def anonymous(monkeypatch: pytest.MonkeyPatch, store: FakeTermStore) -> TestClient:
-    monkeypatch.setattr(terms, "sessionmaker", lambda: None)
-    monkeypatch.setattr(terms, "stored_term_lookup", lambda _sessions, **_kwargs: StoredTermLookup(store))
+@pytest.fixture(scope="module")
+def anonymous_client() -> TestClient:
     return TestClient(create_app())
 
 
-def test_an_anonymous_summary_from_stored_claims_keeps_one_etag_between_reads(
-    monkeypatch: pytest.MonkeyPatch,
+def signed_in(reading: Reading, role: str, store: FakeTermStore | None = None) -> TestClient:
+    client, reader = reading
+    reader.user = User(id=uuid.UUID(int=8), name="Ravi", email="ravi@example.com", role=role)
+    kept = store or FakeTermStore({"kut": kut_term()}, stored=golden_claims())
+    reader.lookup = TermLookup(
+        store=kept, research=FakeResearch(None), translation=translation(), clock=lambda: CHECKED_AT
+    )
+    return client
+
+
+def anonymous(client: TestClient, monkeypatch: pytest.MonkeyPatch, store: FakeTermStore) -> TestClient:
+    monkeypatch.setattr(terms, "sessionmaker", lambda: None)
+    monkeypatch.setattr(terms, "stored_term_lookup", lambda _sessions, **_kwargs: StoredTermLookup(store))
+    return client
+
+
+def test_an_anonymous_summary_from_stored_claims_is_public_and_keeps_one_etag_between_reads(
+    anonymous_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     changed = datetime(2026, 10, 2, 8, 15, tzinfo=UTC)
     store = FakeTermStore({"kut": kut_term()}, stored=replace(golden_claims(), changed_at=changed))
-    client = anonymous(monkeypatch, store)
+    client = anonymous(anonymous_client, monkeypatch, store)
     first = client.get("/api/terms/kut")
     second = client.get("/api/terms/kut")
-    assert first.json()["checkedAt"] == "2026-10-02T08:15:00Z"
+    assert (first.status_code, first.headers["cache-control"]) == (200, "public, max-age=300")
+    assert first.json() == {**golden_term(), "checkedAt": "2026-10-02T08:15:00Z"}
     assert first.headers["etag"] == second.headers["etag"]
     again = client.get("/api/terms/kut", headers={"If-None-Match": first.headers["etag"]})
     assert again.status_code == 304
-
-
-def test_an_anonymous_reader_gets_a_summary_built_from_stored_claims(monkeypatch: pytest.MonkeyPatch) -> None:
-    store = FakeTermStore({"kut": kut_term()}, stored=golden_claims())
-    response = anonymous(monkeypatch, store).get("/api/terms/kut")
-    assert (response.status_code, response.headers["cache-control"]) == (200, "public, max-age=300")
-    assert response.json() == golden_term()
     assert (store.calls["write_back"], store.calls["remember"]) == (0, 0)
 
 
@@ -63,48 +78,45 @@ def test_an_anonymous_reader_gets_a_summary_built_from_stored_claims(monkeypatch
     ("stored", "language"), [(False, "en"), (True, "hi")], ids=["needs research", "needs a translation"]
 )
 def test_an_anonymous_reader_never_starts_research_or_a_translation(
-    monkeypatch: pytest.MonkeyPatch, stored: bool, language: str
+    anonymous_client: TestClient, monkeypatch: pytest.MonkeyPatch, stored: bool, language: str
 ) -> None:
     store = FakeTermStore({"kut": kut_term()}, stored=golden_claims() if stored else StoredClaims())
-    response = anonymous(monkeypatch, store).get("/api/terms/kut", params={"language": language})
+    response = anonymous(anonymous_client, monkeypatch, store).get(
+        "/api/terms/kut", params={"language": language}
+    )
     assert (response.status_code, response.json()) == (401, {"detail": NEEDS_LOOKUP_MESSAGE})
     assert (store.calls["write_back"], store.calls["remember"]) == (0, 0)
 
 
 def test_an_anonymous_reader_gets_a_kept_translation_and_an_unknown_term_is_not_found(
-    monkeypatch: pytest.MonkeyPatch,
+    anonymous_client: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     kept = Term.model_validate({**golden_term(), "language": "hi"})
     store = FakeTermStore({"kut": kut_term()}, cache={(KUT_ID, "hi"): kept})
-    client = anonymous(monkeypatch, store)
+    client = anonymous(anonymous_client, monkeypatch, store)
     assert client.get("/api/terms/kut", params={"language": "hi"}).json() == kept.model_dump(
         mode="json", by_alias=True
     )
     assert client.get("/api/terms/not-a-term").status_code == 404
 
 
-def test_a_term_answers_its_cited_summary() -> None:
-    response = signed_in("STUDENT").get("/api/terms/kut", params={"language": "en"})
-    assert response.status_code == 200
-    assert response.json() == golden_term()
-
-
-def test_an_unknown_term_or_a_term_with_no_cited_summary_is_not_found() -> None:
-    client = signed_in("STUDENT", FakeTermStore({"kut": kut_term()}))
+def test_an_unknown_term_or_a_term_with_no_cited_summary_is_not_found(reading: Reading) -> None:
+    client = signed_in(reading, "STUDENT", FakeTermStore({"kut": kut_term()}))
     assert client.get("/api/terms/kut").status_code == 404
     assert client.get("/api/terms/not-a-term").status_code == 404
 
 
-def test_an_unknown_language_is_refused() -> None:
-    assert signed_in("STUDENT").get("/api/terms/kut", params={"language": "xx"}).status_code == 422
+def test_an_unknown_language_is_refused(reading: Reading) -> None:
+    client = signed_in(reading, "STUDENT")
+    assert client.get("/api/terms/kut", params={"language": "xx"}).status_code == 422
 
 
-def test_lookups_are_throttled_except_for_master_admins() -> None:
-    researcher = signed_in("RESEARCHER")
+def test_lookups_are_throttled_except_for_master_admins(reading: Reading) -> None:
+    researcher = signed_in(reading, "RESEARCHER")
     answered = [researcher.get("/api/terms/kut").status_code for _ in range(61)]
     assert answered[:60] == [200] * 60
     assert answered[60] == 429
-    master = signed_in("MASTER_ADMIN")
+    master = signed_in(reading, "MASTER_ADMIN")
     assert {master.get("/api/terms/kut").status_code for _ in range(61)} == {200}
 
 

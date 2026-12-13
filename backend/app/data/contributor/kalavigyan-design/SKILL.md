@@ -625,7 +625,8 @@ theme themselves). The full table with counts is SYSTEM.md section 6.
 - Native-script names only with a recorded, reviewed source that names the craft.
 - Existing unit specs still pass; a spec that pinned the old look is updated to the system, never
   deleted to make a run green. The hygiene check (`tools/hygiene_check.py`) passes.
-- **The phone budget.** Frontend checks load Kutch Ajrakh and `/crafts/Phone-Fixtures` at 360, CPU
+- **The phone budget.** Frontend checks, dispatched by hand with `phone_budget` (pull requests no
+  longer run it), load Kutch Ajrakh and `/crafts/Phone-Fixtures` at 360, CPU
   slowed 4×, on slow 4G (three loads, then a scroll to the end at a screen a second), and warn of
   a page past the limits drawn from `e2e/phone-budget.json`: JS, CSS and first-screen pictures 10%
   over the record; largest element 2.5 s or 1.5×; blocking 200 ms or 2×; layout shift, loading or

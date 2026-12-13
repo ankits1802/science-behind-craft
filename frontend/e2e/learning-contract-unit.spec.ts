@@ -13,10 +13,8 @@ import {
   savedExplainerListShape
 } from "@/lib/learningContract";
 import { CITATIONS_FILE_PATH, citationExportShape, LESSON_FILE_PATH, lessonListShape, lessonPackShape, lessonRequestShape } from "@/lib/lessonContract";
-import { canBuildLessons } from "@/lib/permissions";
 import { conceptCraftsPageShape, CRAFT_SHARED_SCIENCE_PATH, SHARED_CONCEPT_CRAFTS_PATH, sharedConceptShape, sharedScienceShape } from "@/lib/sharedScienceContract";
 import { parseShape, ShapeError, type Shape } from "@/lib/shape";
-import type { User, UserRole } from "@/lib/types";
 
 import { readRepo } from "./phaseBFixture";
 
@@ -78,11 +76,4 @@ test("routes are named once and escaped", () => {
   expect(SHARED_CONCEPT_CRAFTS_PATH("alum", "Kutch-Ajrakh", 100)).toBe("/shared-science/alum/crafts?craft=Kutch-Ajrakh&offset=100");
   expect(SHARED_CONCEPT_CRAFTS_PATH("alum", null, 0)).toBe("/shared-science/alum/crafts?offset=0");
   expect(DISTRICT_CRAFTS_PATH(449)).toBe("/map/districts/449");
-});
-
-test("every role builds lesson packs, and a signed-out reader does not", () => {
-  const person = (role: UserRole): User => ({ id: role, email: `${role}@example.org`, name: role, role });
-  const ladder: UserRole[] = ["STUDENT", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"];
-  expect(ladder.map((role) => canBuildLessons(person(role)))).toEqual([true, true, true, true, true]);
-  expect(canBuildLessons(null)).toBe(false);
 });

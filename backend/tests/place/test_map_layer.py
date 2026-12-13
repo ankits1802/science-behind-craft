@@ -73,6 +73,8 @@ def test_a_section_s_words_choose_its_layer_first() -> None:
         "clay-0-5cm",
         "soil-ph-0-5cm",
     ]
+    assert section_layer_order("GEOLOGY", ["The photograph shows the oregano trade."])[0] == "soil-ph-0-5cm"
+    assert section_layer_order("HISTORY", ["The rain fell."]) == []
 
 
 def test_every_registry_layer_has_one_glossary_term_whose_words_choose_it() -> None:
@@ -94,30 +96,6 @@ def test_a_layer_term_list_that_misses_a_layer_or_names_an_unknown_one_is_refuse
     unknown = {**plain, "terms": [*plain["terms"], {**plain["terms"][0], "key": "x", "layer": "humidity"}]}
     with pytest.raises(ValidationError, match="registry does not hold: humidity"):
         LayerTerms.model_validate(unknown)
-
-
-def test_a_word_inside_another_word_chooses_nothing() -> None:
-    assert section_layer_order("GEOLOGY", ["The photograph shows the oregano trade."])[0] == "soil-ph-0-5cm"
-
-
-def test_without_a_named_subject_the_registry_order_stands() -> None:
-    assert section_layer_order("GEOLOGY", []) == [
-        "soil-ph-0-5cm",
-        "soil-organic-carbon-0-5cm",
-        "clay-0-5cm",
-        "sand-0-5cm",
-        "cation-exchange-0-5cm",
-        "elevation",
-        "slope",
-        "mineral-sites",
-    ]
-    assert section_layer_order("HISTORY", ["The rain fell."]) == []
-
-
-def test_the_place_builders_add_to_their_fields() -> None:
-    fields = {entry.kind: (entry.disciplines, entry.wait_seconds) for entry in BLOCK_BUILDERS}
-    assert fields["region_story"] == ({"GEOGRAPHY"}, 20.0)
-    assert fields["map_layer"] == ({"GEOLOGY", "CLIMATE"}, 8.0)
 
 
 def climate_pipeline(pieces: MemoryPieces, research: FakeResearch | None = None) -> Any:

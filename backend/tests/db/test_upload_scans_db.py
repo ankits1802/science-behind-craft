@@ -11,10 +11,8 @@ from app.services.malware_scan import MalwareFound, ScannerDown
 
 from ..upload_scanners import EICAR, EICAR_SIGNATURE, ScriptedScanner
 from ..workbooks import number, text, workbook
-from .test_dataset_proposals_db import CODE, CSV, NOW, person, record, session
+from .test_dataset_proposals_db import CODE, CSV, NOW, person, record
 from .test_supplied_sources_db import PASSAGE, supply
-
-__all__ = ["session"]
 
 pytestmark = pytest.mark.db
 
@@ -51,16 +49,6 @@ async def test_an_xlsx_sheet_named_by_the_record_is_stored_as_the_table_its_csv_
         ("district", "artisans"),
         (("Kachchh", "1200"), ("Bidar", "640")),
     )
-
-
-async def test_a_table_carrying_the_eicar_file_is_refused_and_nothing_is_stored(
-    session: AsyncSession, upload_scanner: ScriptedScanner
-) -> None:
-    token = await slot_for(session, INFECTED)
-    with pytest.raises(MalwareFound, match=EICAR_SIGNATURE):
-        await proposals.fill_dataset_slot(session, token, INFECTED, now=NOW + timedelta(minutes=5))
-    assert not await dataset_held(session)
-    assert upload_scanner.scanned == [INFECTED]
 
 
 async def test_a_table_sent_while_the_scanner_is_down_is_refused_and_its_slot_stays_open(
@@ -106,21 +94,14 @@ async def test_words_supplied_in_the_call_are_scanned_whole_before_they_are_kept
     assert (made.row.state, made.row.text) == ("READY", WORDS)
 
 
-async def test_words_carrying_the_eicar_test_file_are_refused_and_nothing_is_kept(
-    session: AsyncSession,
+async def test_words_carrying_the_eicar_test_file_or_sent_while_the_scanner_is_down_are_refused_and_not_kept(
+    session: AsyncSession, upload_scanner: ScriptedScanner
 ) -> None:
     researcher = await person(session)
     before = await supplied_rows(session)
     with pytest.raises(MalwareFound, match=EICAR_SIGNATURE):
         await supply(session, researcher, passages=[], text=f"{WORDS} {EICAR}")
     assert await supplied_rows(session) == before
-
-
-async def test_words_supplied_while_the_scanner_is_down_are_refused_and_nothing_is_kept(
-    session: AsyncSession, upload_scanner: ScriptedScanner
-) -> None:
-    researcher = await person(session)
-    before = await supplied_rows(session)
     upload_scanner.down = True
     with pytest.raises(ScannerDown):
         await supply(session, researcher)

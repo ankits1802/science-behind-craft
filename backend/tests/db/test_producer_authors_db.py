@@ -1,10 +1,8 @@
 import uuid
-from collections.abc import AsyncIterator
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Source
 from app.services.source_titles import ProducerAuthored, producer_authored
 
@@ -16,18 +14,6 @@ TITLE = "Mutagenicity assessment of textile dyes from Sanganer (Rajasthan)"
 
 def key(name: str) -> uuid.UUID:
     return uuid.uuid5(uuid.NAMESPACE_URL, f"test-producer-authors/{name}")
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            opened = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield opened
-            await opened.close()
-        finally:
-            await transaction.rollback()
 
 
 async def test_the_report_lists_a_source_whose_authors_are_its_file_s_producer(session: AsyncSession) -> None:

@@ -1,12 +1,10 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Claim, MediaRef, MediaRefClaim
 from app.research.image_relevance import ChosenImage, Illustration
 from app.research.images import ImageCandidate
@@ -20,18 +18,6 @@ VAM_SOURCE = seed_id("source", "ie:ajrakh:S3")
 RETRIEVED = datetime(2026, 11, 17, 10, 20, tzinfo=UTC)
 VAM_PAGE = "https://collections.vam.ac.uk/item/O132500/"
 VAM_IMAGE = "https://framemark.vam.ac.uk/collections/2015HK4003/full/!100,100/0/default.jpg"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def store_for(session: AsyncSession) -> SqlMediaStore:

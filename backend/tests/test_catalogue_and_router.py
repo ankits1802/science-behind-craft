@@ -17,11 +17,6 @@ from app.providers.catalogue import (
 from app.providers.router import RouteChoice, estimate_for, order_routes, route_allowed
 
 
-def test_deepseek_is_registered_as_public_text_only() -> None:
-    assert PROVIDERS[AiProvider.DEEPSEEK].data_class == "PUBLIC_TEXT_ONLY"
-    assert PROVIDERS[AiProvider.DEEPSEEK].base_url == "https://api.deepseek.com"
-
-
 @pytest.mark.parametrize("task", list(AiTask))
 def test_deepseek_only_takes_public_text(task: AiTask) -> None:
     allowed = allows_data(AiProvider.DEEPSEEK, task)
@@ -34,14 +29,6 @@ def test_every_default_route_is_supported() -> None:
         assert entries
         for provider, model in entries:
             assert supports(provider, model, task), (task, provider, model)
-
-
-def test_default_routes_follow_plan_first_choices() -> None:
-    assert DEFAULT_ROUTES[AiTask.COMPOSE][0] == (AiProvider.ANTHROPIC, "claude-sonnet-5-5")
-    assert DEFAULT_ROUTES[AiTask.PLAN][0] == (AiProvider.GEMINI, "gemini-3.5-flash-lite")
-    assert DEFAULT_ROUTES[AiTask.EMBED] == ((AiProvider.GEMINI, "gemini-embedding-2"),)
-    assert DEFAULT_ROUTES[AiTask.VIDEO] == ((AiProvider.GEMINI, "gemini-omni-1.2-flash"),)
-    assert DEFAULT_ROUTES[AiTask.TRANSLATE][0] == (AiProvider.GEMINI, "gemini-3.8-flash")
 
 
 def test_supports_rejects_unknowns() -> None:

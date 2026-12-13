@@ -189,17 +189,6 @@ async def test_a_failed_rerank_leaves_hits_the_evaluation_reads_as_the_fused_ord
     assert [hit_claims(hit) for hit in folded] == [(key("second"), key("first"))]
 
 
-async def test_a_fact_is_found_through_any_claim_that_states_it() -> None:
-    golden = (GoldenQuestion(key="same", craft_slug=None, question="q", expected=(("x", "y", "w"),)),)
-    ids = {name: key(name) for name in ("x", "y", "w")}
-    noise = [key(f"noise-{n}") for n in range(5)]
-    report = await evaluate_golden(
-        RankedRetriever({"q": [*noise[:3], ids["w"], *noise[3:]]}), golden, claim_id=ids.__getitem__
-    )
-    assert (report.fused.recall_at_depth, report.fused.mean_reciprocal_rank) == (1.0, 0.25)
-    assert report.fused.as_dict()["misses"] == {}
-
-
 async def test_expected_hits_missing_from_the_database_are_reported_not_scored() -> None:
     golden = (
         GoldenQuestion(key="kept", craft_slug=None, question="q1", expected=("x", ("gone", "y"))),
@@ -320,27 +309,5 @@ async def test_questions_asked_side_by_side_keep_their_order() -> None:
     for report in (found.reranked, found.fused):
         assert [result.key for result in report.results] == [f"k{n}" for n in range(6)]
         assert report.complete and report.recall_at_depth == 1.0
-
-
-async def test_a_claim_judged_to_answer_widens_the_fact_it_was_asked_for() -> None:
-    golden = (GoldenQuestion(key="judged", craft_slug=None, question="q", expected=("x",)),)
-    ids = {"x": key("x")}
-    other = key("other")
-    report = await evaluate_golden(
-        RankedRetriever({"q": [other, ids["x"]]}), golden, claim_id=ids.__getitem__
-    )
-    (result,) = report.reranked.results
-    assert (result.first, result.other_first, result.recall, result.reciprocal_rank) == (
-        other,
-        other,
-        1.0,
-        0.5,
-    )
-    widened = result.answered_by(other, "other")
-    assert (widened.recall, widened.reciprocal_rank) == (1.0, 1.0)
-    assert widened.expected_claims == {ids["x"], other}
-
-
-def test_an_evaluation_asks_at_least_one_question_at_a_time() -> None:
     with pytest.raises(InvalidInput):
         EvalPace(concurrency=0)

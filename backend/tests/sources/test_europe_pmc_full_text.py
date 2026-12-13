@@ -33,7 +33,7 @@ def open_record(full_text: Reply) -> tuple[EuropePmcAdapter, Recorder]:
     return adapter({SEARCH: Reply("europe_pmc_open_record.json"), FULL_TEXT: full_text})
 
 
-async def test_an_open_access_record_is_read_in_full_after_its_abstract() -> None:
+async def test_an_open_access_record_is_read_in_full_after_its_abstract_and_under_cc_by_is_public() -> None:
     reader, recorder = open_record(Reply("europe_pmc_full_text.xml"))
     document = await reader.fetch(OPEN_RECORD)
     paragraphs = document.text.split("\n\n")
@@ -46,11 +46,6 @@ async def test_an_open_access_record_is_read_in_full_after_its_abstract() -> Non
     assert "ε (M−1cm−1)" not in document.text
     assert "Cooksey C. Sci Prog. 2013" not in document.text
     assert recorder.requests[1].url.path == "/europepmc/webservices/rest/PMC12834052/fullTextXML"
-
-
-async def test_full_text_under_cc_by_is_public() -> None:
-    reader, _ = open_record(Reply("europe_pmc_full_text.xml"))
-    document = await reader.fetch(OPEN_RECORD)
     assert document.item.licence == "cc by"
     assert chunk_acl(document) == "PUBLIC"
 

@@ -6,10 +6,8 @@ import pytest
 
 from app.providers import router
 from app.providers.answer_routes import (
-    BUILDER_MODEL,
     BUILDER_TUNING,
     COMPOSE_TUNINGS,
-    EXPERT_MODEL,
     EXPLAINER_TUNINGS,
     answer_models,
 )
@@ -50,20 +48,6 @@ def test_a_tuning_raises_the_output_cap_and_never_lowers_it() -> None:
 def test_a_tuning_refuses_an_unknown_effort() -> None:
     with pytest.raises(ValueError, match="effort"):
         RouteTuning(effort="huge")
-
-
-def test_expert_composes_on_opus_at_high_effort_and_builders_stay_on_sonnet() -> None:
-    expert = COMPOSE_TUNINGS["EXPERT"]
-    assert (dict(expert.models), expert.effort, expert.max_output_tokens) == (
-        {"ANTHROPIC": EXPERT_MODEL},
-        "high",
-        None,
-    )
-    assert EXPERT_MODEL == "claude-opus-5-5" and BUILDER_MODEL == "claude-sonnet-5-5"
-    assert dict(BUILDER_TUNING.models) == {"ANTHROPIC": "claude-sonnet-5-5"}
-    assert dict(EXPLAINER_TUNINGS["EXPERT"].models) == {"ANTHROPIC": "claude-opus-5-5"}
-    assert dict(EXPLAINER_TUNINGS["DETAILED"].models) == {"ANTHROPIC": "claude-sonnet-5-5"}
-    assert COMPOSE_TUNINGS["DETAILED"].models == {} and COMPOSE_TUNINGS["DETAILED"].max_output_tokens is None
 
 
 async def test_each_answer_model_runs_its_task_with_its_tuning(monkeypatch: pytest.MonkeyPatch) -> None:

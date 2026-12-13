@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
@@ -71,9 +71,8 @@ test("under either reduced-motion switch the sequence never plays, and Play show
   expect(played({ ...still, at: 1 }, { type: "toggle", motion: false, count: STEPS.length }).at).toBe(2);
 });
 
-test("the sequence's hook is the shared play-in-view, and the old playback reducer is gone", () => {
+test("the sequence's hook is the shared play-in-view", () => {
   const hook = readFileSync(moduleFile("@/components/monograph/kinds/general/useMapSequence"), "utf8");
   expect(staticImports(hook)).toContain("@/components/motion/usePlayInView");
-  expect(existsSync(join(FRONTEND, "components", "answer", "matter", "usePlayback.ts"))).toBe(false);
   expect(readFileSync(join(FRONTEND, "lib", "reactionPlayer.ts"), "utf8")).not.toContain("playbackStep");
 });

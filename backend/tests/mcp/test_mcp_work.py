@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from app.api import mcp_work_tools
-from app.api.mcp_tools import ToolContext, answer
+from app.api.mcp_tools import TOOLS, ToolContext, answer
 from app.core.errors import InvalidInput
 from app.models import User
 from app.research.my_tasks import TaskClaims
@@ -16,8 +16,6 @@ SITE = "https://kalavigyan.example"
 USER_ID = uuid.UUID("0d000000-0000-4000-8000-000000000001")
 UNTIL = datetime(2026, 11, 19, 14, 0, tzinfo=UTC)
 KEY = "THIN_FIELD:craft:Kutch-Ajrakh:HISTORY"
-WRITES = {"readOnlyHint": False, "destructiveHint": False, "openWorldHint": False}
-RETIRED = {"claim_task", "claim_tasks", "release_task", "my_tasks", "my_crafts", "adopt_craft", "drop_craft"}
 
 
 class FakeSession:
@@ -60,28 +58,9 @@ def claims(held: list[str]) -> TaskClaims:
     )
 
 
-async def test_the_work_tools_are_listed_in_the_work_group_with_their_hints() -> None:
-    reply = await answer(request("tools/list"), context())
-    assert reply is not None
-    tools = {tool["name"]: tool for tool in reply["result"]["tools"]}
-    assert not RETIRED & set(tools)
-    for name in ("list_open_work", "my_work", "reserve_tasks", "steward_craft", "get_proposal"):
-        assert tools[name]["_meta"]["kalavigyan/group"] == "work", name
-    for name in ("list_open_work", "my_work", "get_proposal"):
-        assert tools[name]["annotations"]["readOnlyHint"] is True, name
-    for name in ("reserve_tasks", "steward_craft"):
-        assert tools[name]["annotations"] == {"title": tools[name]["title"], **WRITES}, name
-    reserve = tools["reserve_tasks"]["inputSchema"]["properties"]
+async def test_reserving_takes_ten_keys_each_way_and_something_to_claim_or_release() -> None:
+    reserve = TOOLS["reserve_tasks"].listed()["inputSchema"]["properties"]
     assert reserve["claim"]["maxItems"] == reserve["release"]["maxItems"] == 10
-    assert "new 5, established 10, proven 20" in tools["reserve_tasks"]["description"]
-    assert set(tools["steward_craft"]["inputSchema"]["required"]) == {"craft_slug", "action"}
-
-
-async def test_reserving_needs_a_signed_in_connection_with_the_contribute_scope() -> None:
-    anonymous = await call("reserve_tasks", {"claim": [KEY]}, context(role=None))
-    assert anonymous["isError"] is True and "signed-in connection" in anonymous["content"][0]["text"]
-    unscoped = await call("reserve_tasks", {"claim": [KEY]}, context("read"))
-    assert unscoped["isError"] is True and "contribute scope" in unscoped["content"][0]["text"]
     empty = await call("reserve_tasks", {}, context("contribute"))
     assert empty["isError"] is True and "to claim, to release, or both" in empty["content"][0]["text"]
 
@@ -154,14 +133,3 @@ async def test_releases_run_before_claims_and_a_refused_release_is_listed(
     assert session.commits == 1
     gave_back = (await call("reserve_tasks", {"release": [KEY]}, context("contribute")))["structuredContent"]
     assert gave_back["message"] == "Gave back 1 tasks and refused 0; this account now holds 0 of its 5."
-
-
-async def test_a_refused_call_rolls_back(monkeypatch: pytest.MonkeyPatch) -> None:
-    async def refused(*args: Any, **kwargs: Any) -> TaskClaims:
-        raise InvalidInput("No open task has the key; list_open_work gives the open tasks.")
-
-    monkeypatch.setattr(mcp_work_tools.task_reservations, "claim_tasks", refused)
-    session = FakeSession()
-    result = await call("reserve_tasks", {"claim": [KEY]}, context("contribute", session=session))
-    assert result["isError"] is True and "list_open_work" in result["content"][0]["text"]
-    assert (session.commits, session.rollbacks) == (0, 1)

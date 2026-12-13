@@ -1,7 +1,6 @@
 import asyncio
 import dataclasses
 import json
-import uuid
 from typing import Any
 
 import pytest
@@ -10,7 +9,6 @@ from fastapi.testclient import TestClient
 from app.api.routes import public
 from app.core.db import get_session
 from app.main import create_app
-from app.models import User
 from app.research.craft_page import CraftPage
 from app.research.public_summary import PublicSummary
 from app.services.curation_keys import curated_id
@@ -23,7 +21,6 @@ from app.services.public_summary import (
 )
 
 from ..contracts.golden import dumped, golden_json, golden_text, reproduces
-from ..readers import sign_in_as
 from .summary_fixture import AJRAKH, DHOKRA, SUMMARY_GOLDEN, TIKULI, summary_fixture_records
 
 CRAFT_PAGE_GOLDEN = "craft.page.golden.json"
@@ -37,10 +34,6 @@ def built() -> PublicSummary:
 def test_the_summary_golden_is_reproduced_byte_for_byte_from_its_records() -> None:
     assert dumped(PublicSummary, built()) == golden_text(SUMMARY_GOLDEN)
     assert reproduces(PublicSummary, SUMMARY_GOLDEN)
-
-
-def test_the_counts_are_the_catalogue_summary() -> None:
-    assert built().counts == summary_fixture_records().counts
 
 
 def test_points_keep_only_reader_crafts_and_label_the_curated_ones() -> None:
@@ -93,12 +86,6 @@ def test_without_the_specimen_sentence_there_is_no_specimen_and_its_sources_go()
     summary = public_summary(dataclasses.replace(records, readings=readings))
     assert summary.specimen is None
     assert len(summary.sources) == 6
-
-
-def test_the_summary_carries_no_reader_data() -> None:
-    text = golden_text(SUMMARY_GOLDEN)
-    for key in ("email", "userId", "askedBy", "createdById", "ipHash", "role"):
-        assert f'"{key}"' not in text
 
 
 def test_a_craft_page_reads_as_its_lede_hero_and_cited_sentences() -> None:
@@ -161,10 +148,3 @@ def test_the_summary_route_answers_without_a_session_and_is_cached_a_day(
     again = client.get(PATH, headers={"If-None-Match": response.headers["etag"]})
     assert (again.status_code, again.content) == (304, b"")
     assert loads == [1]
-
-
-def test_a_signed_in_reader_gets_the_same_summary(anonymous: tuple[TestClient, list[int]]) -> None:
-    client, _loads = anonymous
-    researcher = User(id=uuid.UUID(int=3), name="Ravi", email="ravi@example.org", role="RESEARCHER")
-    sign_in_as(client.app, lambda: researcher)
-    assert client.get(PATH).json() == json.loads(golden_text(SUMMARY_GOLDEN))

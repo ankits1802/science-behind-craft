@@ -11,6 +11,19 @@ import { ShapeError } from "@/lib/shape";
 const ROOT = join(__dirname, "..", "..");
 const read = (...parts: string[]) => readFileSync(join(ROOT, ...parts), "utf8");
 const KACHCHH = 449;
+const golden = (name: string): unknown => JSON.parse(read("shared", name));
+type StoryRiver = { mainRiv: number; reachIds: number[]; districtLgds: number[] };
+const PHASE_B = golden("explainer.phase-b.golden.json") as { sections: { blocks: { kind: string; river?: StoryRiver }[] }[] };
+const PLACEHOLDER_RIVER = 3;
+const HALF_STEP = 0.00001;
+
+const basin = () => riverBasinOf(golden("river.topology.golden.json"), PLACEHOLDER_RIVER);
+
+function storyRiver(): StoryRiver {
+  const found = PHASE_B.sections.flatMap((section) => section.blocks).find((block) => block.kind === "region_story")?.river;
+  if (!found) throw new Error("the phase B fixture tells a region story with a river");
+  return found;
+}
 
 type Properties = { nextDown: number; ordStra: number; districts?: unknown };
 
@@ -106,4 +119,31 @@ test("a district list off the basin contract is refused", () => {
 test("every reach of the shared basin file lies in Kachchh from its upstream end", () => {
   const golden = riverBasinOf(JSON.parse(read("shared", "river.topology.golden.json")), 3);
   for (const id of [1, 2, 3, 4]) expect(golden.reaches.get(id)?.districts, `reach ${id}`).toEqual([{ lgd: KACHCHH, entry: 0 }]);
+});
+
+test("the phase B story's river is the loaded Khari, every reach in its basin file from headwater to outlet", () => {
+  const river = storyRiver();
+  const found = riverBasinOf(golden("river.kachchh.golden.json"), river.mainRiv);
+  expect(river.reachIds.every((id) => found.reaches.has(id))).toBe(true);
+  expect(river.reachIds.slice(1).map((id, index) => found.reaches.get(river.reachIds[index])?.nextDown === id)).toEqual(river.reachIds.slice(1).map(() => true));
+  expect(found.reaches.get(river.mainRiv)?.nextDown).toBe(0);
+  expect(river.reachIds.at(-1)).toBe(river.mainRiv);
+  expect([...found.reaches.values()].every((reach) => reach.districts?.length === 1 && reach.districts[0].lgd === 449)).toBe(true);
+});
+
+test("each reach of the basin file ends where the reach it flows into starts", () => {
+  const found = basin();
+  for (const reach of found.reaches.values()) {
+    if (reach.nextDown === 0) continue;
+    expect(found.reaches.get(reach.nextDown)?.line[0]).toEqual(reach.line.at(-1));
+  }
+});
+
+test("the basin file decodes to the source's coordinates within half a quantization step", () => {
+  const [longitude, latitude] = basin().reaches.get(1)?.line[0] ?? [Number.NaN, Number.NaN];
+  expect(Math.abs(longitude - 69.6)).toBeLessThan(HALF_STEP);
+  expect(Math.abs(latitude - 23.45)).toBeLessThan(HALF_STEP);
+  const [outletLongitude, outletLatitude] = basin().reaches.get(3)?.line.at(-1) ?? [Number.NaN, Number.NaN];
+  expect(Math.abs(outletLongitude - 69.92)).toBeLessThan(HALF_STEP);
+  expect(Math.abs(outletLatitude - 23.2)).toBeLessThan(HALF_STEP);
 });

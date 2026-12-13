@@ -289,15 +289,6 @@ async def test_a_reviewer_stages_a_professor_confirms_only_their_own_and_a_disca
         await confirm_batch(session, staged.batch.id, chosen, people.admin, now=NOW)
 
 
-async def test_staging_has_no_daily_ceiling(seeded: tuple[AsyncSession, People]) -> None:
-    session, people = seeded
-    caller = await caller_of(session, people.admin)
-    first = await stage_decisions(session, asked()[:1], caller, now=NOW)
-    second = await stage_decisions(session, asked()[1:2] + asked()[4:5], caller, now=NOW)
-    assert first.batch is not None and second.batch is not None
-    assert not hasattr(staged_reviews, "staged_today") and len(second.items) == 2
-
-
 async def test_a_confirmed_source_correction_and_differ_clearing_reach_the_records_with_their_audits(
     seeded: tuple[AsyncSession, People],
 ) -> None:

@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 
 import { explainerShape } from "@/lib/explainerContract";
-import { checkedScript, listenLanguagesOf, listenMark, scriptDuration, wordRanges } from "@/lib/listen";
+import { checkedScript, elapsedOf, listenLanguagesOf, listenMark, scriptDuration, wordRanges } from "@/lib/listen";
 import { parseShape, ShapeError } from "@/lib/shape";
 
 const SHARED = join(__dirname, "..", "..", "shared");
@@ -38,14 +38,20 @@ test("every timed word is found in order in the sentence the reader sees", () =>
 test("the word being read is marked from the track's timings", () => {
   const script = checkedScript(golden("listen.script.golden.json"), ANSWER_ID, "en");
   expect(listenMark(script, { track: 0, time: 0.5 })).toMatchObject({ sentenceId: "s2.b1.1", wordIndex: 1 });
+  expect(listenMark(script, { track: 0, time: -1 })).toBeNull();
+  expect(elapsedOf(script, { track: 0, time: 3 })).toBe(3);
   expect(listenMark(script, { track: 0, time: 6.2 })?.sentenceId).toBe("s2.b1.1");
   expect(listenMark(script, { track: 0, time: 6.25 })?.sentenceId).toBe("s2.b1.2");
 });
 
-test("a script for another answer or language is refused", () => {
+test("a script for another answer or language, or with its words out of order, is refused", () => {
   const raw = golden("listen.script.golden.json");
   expect(() => checkedScript(raw, "00000000-0000-0000-0000-000000000000", "en")).toThrow(ShapeError);
   expect(() => checkedScript(raw, ANSWER_ID, "hi")).toThrow(ShapeError);
+  const read = JSON.parse(readFileSync(join(SHARED, "listen.script.golden.json"), "utf8"));
+  const [first, second, ...rest] = read.tracks[0].words;
+  const backwards = { ...read, tracks: [{ ...read.tracks[0], words: [second, first, ...rest] }] };
+  expect(() => checkedScript(backwards, ANSWER_ID, "en")).toThrow(ShapeError);
 });
 
 test("a script the Gemini voice read is timed sentence by sentence and marks a sentence without a word", () => {

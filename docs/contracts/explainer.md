@@ -318,8 +318,8 @@ both.
   the title as an h4 and one indigo link, "Open the figure", to `href`; complete at rest, no
   motion. Golden: `shared/explainer.component.golden.json`, the Kutch Ajrakh red player as the
   catalogue places it with the eight sources the monograph load records
-  (`tests/db/test_component_sources_db.py` loads the dossiers and the monograph and reads them back;
-  decision 0178).
+  (`tests/db/test_component_sources_db.py` imports Kutch Ajrakh's dossier and its category, loads the
+  monograph and reads them back; decision 0178).
 
 ### Phase B blocks (decision 0042)
 
@@ -2358,7 +2358,7 @@ rebuilt-each-time kinds, the stream's `builds_on` and `version`, the learning ro
 | The block builders and their checks | `backend/tests/answering/test_block_builders.py`, `test_section_blocks.py` and `backend/tests/research/test_explainer_blocks.py` |
 | One claim, one rendering, and sources merged as works | `backend/tests/ledger/test_ledger_rules.py`, `test_ledger_kinds.py`, `test_restated_facts.py` and `test_source_merge.py` |
 | No gap on the page, and a question's named stages on its ladder | `backend/tests/ledger/test_gap_routing.py`, `backend/tests/research/test_gap_admissions.py`, `test_named_stages.py` and `backend/tests/answering/test_reused_stages.py` |
-| The lede's search, its answer sentence, a sentence's Sources differ flag, what its sources differ on, its tag and its readings after the paragraph | `backend/tests/answering/test_lede_answer.py`, `test_lede_flow.py`, `test_grounded_blocks.py`, `test_lede_english.py`, `backend/tests/composer/test_lede_compose.py`, `backend/tests/db/test_claim_view_reads_db.py` (a stored claim's flag reaching its sentence), `backend/tests/curation/test_curation_claim_rules.py`, `backend/tests/db/test_structure_writes_db.py` and `test_review_queue_decisions_db.py` (what the sources differ on stored with the flag) and `frontend/e2e/sentence-differ-unit.spec.ts` |
+| The lede's search, its answer sentence, a sentence's Sources differ flag, what its sources differ on, its tag and its readings after the paragraph | `backend/tests/answering/test_lede_answer.py`, `test_lede_flow.py`, `test_grounded_blocks.py`, `test_english_rendering.py`, `backend/tests/composer/test_lede_compose.py`, `backend/tests/db/test_claim_view_reads_db.py` (a stored claim's flag reaching its sentence), `backend/tests/curation/test_curation_claim_rules.py`, `backend/tests/db/test_structure_writes_db.py` and `test_review_queue_decisions_db.py` (what the sources differ on stored with the flag) and `frontend/e2e/sentence-differ-unit.spec.ts` |
 | A section a withdrawn field interview shortened: its count and its note | `backend/tests/field_voices/test_readback.py` and `frontend/e2e/sentence-differ-unit.spec.ts` |
 | The understood event's `basis` | `backend/tests/research/test_understanding_contract.py`, `backend/tests/answering/test_answer_flow.py` and `frontend/e2e/explainer-contract-unit.spec.ts` |
 

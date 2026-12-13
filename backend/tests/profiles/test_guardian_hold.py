@@ -73,7 +73,7 @@ async def test_a_student_without_the_hold_passes_and_releases_the_connection() -
     assert (session.asked, session.committed) == (1, 1)
 
 
-@pytest.mark.parametrize("role", ["ARTISAN", "RESEARCHER", "PROFESSOR", "ADMIN", "MASTER_ADMIN"])
+@pytest.mark.parametrize("role", ["ARTISAN", "MASTER_ADMIN"])
 async def test_no_other_role_is_ever_asked(role: str) -> None:
     session = Session(held=True)
     await refuse_until_guardian_consent(session, person(role), ("POST", "/api/answers/stream"))

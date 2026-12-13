@@ -26,7 +26,8 @@ async def no_session() -> AsyncIterator[Any]:
     yield None
 
 
-def client() -> TestClient:
+@pytest.fixture(scope="module")
+def http() -> TestClient:
     app = create_app()
     app.dependency_overrides[get_session] = no_session
     app.dependency_overrides[mcp_enabled] = lambda: None
@@ -59,10 +60,9 @@ async def test_switching_file_uploads_off_takes_the_files_extension_out_of_disco
     }
 
 
-@pytest.mark.parametrize("asked", ["2025-11-25", "2026-07-28", "1999-01-01"])
-async def test_a_client_that_initializes_still_agrees_the_2025_11_25_handshake(asked: str) -> None:
+async def test_a_client_that_initializes_still_agrees_the_2025_11_25_handshake() -> None:
     result = await result_of(
-        legacy("initialize", {"protocolVersion": asked, "capabilities": {}}), bare_context()
+        legacy("initialize", {"protocolVersion": VERSION, "capabilities": {}}), bare_context()
     )
     assert result["protocolVersion"] == "2025-11-25"
     assert "extensions" not in result["capabilities"] and "resultType" not in result
@@ -119,18 +119,20 @@ def test_a_name_header_is_plain_or_base64_and_anything_else_is_refused() -> None
     assert header_value("=?base64?not base64?=") is None
 
 
-def test_the_route_answers_a_new_protocol_request_whose_headers_match_its_body() -> None:
-    answered = client().post("/api/mcp", json=modern("server/discover"), headers=headers("server/discover"))
+def test_the_route_answers_a_new_protocol_request_whose_headers_match_its_body(http: TestClient) -> None:
+    answered = http.post("/api/mcp", json=modern("server/discover"), headers=headers("server/discover"))
     assert answered.status_code == 200 and answered.json()["result"]["resultType"] == "complete"
     call = modern("tools/call", tool_call("get_page", {}))
-    named = client().post("/api/mcp", json=call, headers=headers("tools/call", "get_page"))
+    named = http.post("/api/mcp", json=call, headers=headers("tools/call", "get_page"))
     assert named.status_code == 200 and named.json()["result"]["isError"] is False
     encoded = "=?base64?" + base64.b64encode(b"get_page").decode() + "?="
-    decoded = client().post("/api/mcp", json=call, headers=headers("tools/call", encoded))
+    decoded = http.post("/api/mcp", json=call, headers=headers("tools/call", encoded))
     assert decoded.status_code == 200
 
 
-def test_the_route_refuses_missing_or_mismatched_headers_with_400_and_header_mismatch() -> None:
+def test_the_route_refuses_missing_or_mismatched_headers_with_400_and_header_mismatch(
+    http: TestClient,
+) -> None:
     call = modern("tools/call", tool_call("get_page", {}))
     for sent in (
         {"mcp-protocol-version": VERSION, "mcp-name": "get_page"},
@@ -138,29 +140,29 @@ def test_the_route_refuses_missing_or_mismatched_headers_with_400_and_header_mis
         headers("tools/call", "find_crafts"),
         headers("tools/list", "get_page"),
     ):
-        refused = client().post("/api/mcp", json=call, headers=sent)
+        refused = http.post("/api/mcp", json=call, headers=sent)
         assert refused.status_code == 400, sent
         assert refused.json()["error"]["code"] == -32020, sent
 
 
-def test_the_route_answers_an_unknown_method_404_and_an_unknown_version_400_with_the_versions() -> None:
-    unknown = client().post("/api/mcp", json=modern("tools/dance"), headers=headers("tools/dance"))
+def test_the_route_answers_an_unknown_method_404_and_an_unknown_version_400_with_the_versions(
+    http: TestClient,
+) -> None:
+    unknown = http.post("/api/mcp", json=modern("tools/dance"), headers=headers("tools/dance"))
     assert unknown.status_code == 404 and unknown.json()["error"]["code"] == -32601
-    stale = client().post(
-        "/api/mcp", json=legacy("tools/list"), headers={"mcp-protocol-version": "1999-01-01"}
-    )
+    stale = http.post("/api/mcp", json=legacy("tools/list"), headers={"mcp-protocol-version": "1999-01-01"})
     assert stale.status_code == 400
     assert (
         stale.json()["error"]["code"] == -32022 and "2026-07-28" in stale.json()["error"]["data"]["supported"]
     )
     later = modern("tools/list")
     later["params"]["_meta"]["io.modelcontextprotocol/protocolVersion"] = "2030-01-01"
-    refused = client().post("/api/mcp", json=later, headers=headers("tools/list", version="2030-01-01"))
+    refused = http.post("/api/mcp", json=later, headers=headers("tools/list", version="2030-01-01"))
     assert refused.status_code == 400 and refused.json()["error"]["code"] == -32022
 
 
-def test_a_request_under_the_new_version_header_carries_the_version_in_its_body() -> None:
-    bare = client().post("/api/mcp", json=legacy("tools/list"), headers=headers("tools/list"))
+def test_a_request_under_the_new_version_header_carries_the_version_in_its_body(http: TestClient) -> None:
+    bare = http.post("/api/mcp", json=legacy("tools/list"), headers=headers("tools/list"))
     assert bare.status_code == 400 and bare.json()["error"]["code"] == -32602
-    old = client().post("/api/mcp", json=legacy("tools/list"), headers={"mcp-protocol-version": "2025-11-25"})
+    old = http.post("/api/mcp", json=legacy("tools/list"), headers={"mcp-protocol-version": "2025-11-25"})
     assert old.status_code == 200 and "resultType" not in old.json()["result"]

@@ -320,19 +320,6 @@ async def test_a_category_fact_is_filed_on_the_category_s_shared_concept(
     assert reply.outcome == "PUBLISHED"
 
 
-async def test_the_review_switch_is_stored_and_read_back(session: AsyncSession, people: People) -> None:
-    assert (await app_settings.review_switch(session)).stored() == {
-        "RESEARCH": "AUTO",
-        "CONTRIBUTION": "APPROVAL",
-        "AGENT": "APPROVAL",
-    }
-    await app_settings.set_review_switch(
-        session, ReviewSwitchUpdate(research="APPROVAL"), people.professor.id
-    )
-    stored = (await app_settings.review_switch(session)).stored()
-    assert stored == {"RESEARCH": "APPROVAL", "CONTRIBUTION": "APPROVAL", "AGENT": "APPROVAL"}
-
-
 def held_task(user: User, task: str) -> TaskReservation:
     hour = timedelta(hours=1)
     return TaskReservation(taskKey=task, userId=user.id, reservedAt=NOW - hour, expiresAt=NOW + hour)

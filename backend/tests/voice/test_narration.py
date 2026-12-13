@@ -176,19 +176,6 @@ def test_a_part_lasts_as_long_as_its_audio_or_its_last_word() -> None:
     assert part_duration(TimedSpeech(audio=b"\xff" * 16_000, starts=(0.0,), ends=(1.5,))) == 1.5
 
 
-def test_the_cache_id_changes_with_the_content_the_language_and_the_voice() -> None:
-    first = narration_cache_id(HASH, language="en", voice_id="voice_1", model="eleven_v4")
-    gemini = narration_cache_id(HASH, language="en", voice_id="Kore", model="gemini-3.8-flash-tts")
-    assert gemini != first and len(gemini) == 64
-    assert first == narration_cache_id(HASH, language="en", voice_id="voice_1", model="eleven_v4")
-    others = {
-        narration_cache_id(HASH, language="hi", voice_id="voice_1", model="eleven_v4"),
-        narration_cache_id(HASH, language="en", voice_id="voice_2", model="eleven_v4"),
-        narration_cache_id("0" * 64, language="en", voice_id="voice_1", model="eleven_v4"),
-    }
-    assert first not in others and len(others) == 3 and len(first) == 64
-
-
 def test_seconds_are_estimated_at_the_documented_thousand_characters_a_minute() -> None:
     assert [estimated_seconds(n) for n in (1, 1000, 1801, 10_000)] == [1, 60, 109, 600]
 

@@ -288,11 +288,6 @@ def test_the_zoom_joins_materials_chemistry_and_process_sections() -> None:
     assert (entry.disciplines, entry.wait_seconds) == ({"MATERIALS", "CHEMISTRY", "PROCESS"}, 20.0)
 
 
-def test_the_zoom_is_rebuilt_on_reuse_in_place_of_a_stored_story() -> None:
-    (entry,) = [entry for entry in BLOCK_BUILDERS if entry.kind == "zoom_story"]
-    assert (entry.rebuilt_on_reuse, entry.replaces_stored) == (True, True)
-
-
 def test_a_level_is_not_captioned_by_a_claim_a_figure_of_its_section_already_states() -> None:
     _, workshop, molecule = zoom_claims()
     captions = Captions.of([workshop, molecule]).without_said(sentence_keys(workshop.text))

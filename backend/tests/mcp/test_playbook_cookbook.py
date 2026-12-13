@@ -8,8 +8,6 @@ import pytest
 from app.api.mcp_guides import GUIDES, bar_text, guide_sheet, guide_sheets
 from app.api.mcp_page_texts import ADD, PREVIEW, READ_NEXT, REVIEWED, SUBMITTED
 from app.api.mcp_protocol import SERVER_INSTRUCTIONS
-from app.api.mcp_tools import TOOLS
-from app.data.contributor_kit import CONTRIBUTOR_SKILL_PATH
 from app.data.skill_library import DESIGN_SKILL, SKILL_FILES, reference_text, skill_file_text
 from app.models.component_kinds import (
     AUTHORED_ART_KINDS,
@@ -62,16 +60,6 @@ PARITY = (
     "every component kind Ajrakh has",
     "the same kinds in the same",
 )
-NEXT_STEPS = {
-    "get_page": "playbook/1",
-    "get_facts": "playbook/1",
-    "compose_component": "playbook/1",
-    "edit_draft": "playbook/1",
-    "preview_page": "playbook/1",
-    "propose_page": "playbook/1",
-    "list_components": "cookbook/1",
-    "propose_structure": "compose_component",
-}
 
 
 def entries() -> dict[str, str]:
@@ -239,13 +227,3 @@ def test_the_design_skill_is_one_text_in_the_repository_on_the_server_and_on_the
         assert skill_file_text(file.uri) == source.decode("utf-8")
     assert guide_sheets("kalavigyan-design")[0].title == "KalaVigyan design system"
     assert guide_sheets("system")[0].title == "KalaVigyan design system"
-
-
-@pytest.mark.parametrize("name", sorted(NEXT_STEPS))
-def test_where_a_page_building_tool_sits_is_told_by_the_playbook_and_the_skill_not_its_description(
-    name: str,
-) -> None:
-    playbook = reference_text("playbook")
-    assert NEXT_STEPS[name] not in TOOLS[name].description, name
-    assert NEXT_STEPS[name] in SERVER_INSTRUCTIONS or NEXT_STEPS[name] in playbook, name
-    assert f"`{name}`" in playbook or f"`{name}`" in CONTRIBUTOR_SKILL_PATH.read_text(encoding="utf-8"), name

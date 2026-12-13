@@ -174,20 +174,6 @@ async def test_a_tombstone_withdraws_the_recording_its_source_and_its_chunks() -
         assert await count(session, FieldSegment, FieldSegment.recordingId == recording.id) == 0
 
 
-async def test_a_tombstone_withdraws_the_photograph_its_media_and_its_copy() -> None:
-    async with rolled_back() as session:
-        store = KeptStore()
-        await synced(session, store)
-        image = await session.scalar(select(FieldImage).where(FieldImage.portalMediaId == "fr-img-1"))
-        assert image is not None
-        key, media_id = image.objectKey, image.mediaRefId
-        ledger = ledger_for(session, store)
-        await ledger.apply_page(await gone_page(session, "images", "fr-img-1"), {})
-        assert await count(session, FieldImage, FieldImage.portalMediaId == "fr-img-1") == 0
-        assert await count(session, MediaRef, MediaRef.id == media_id) == 0
-        assert store.deleted == [key]
-
-
 async def test_an_unknown_recording_has_no_reading_view() -> None:
     async with rolled_back() as session:
         assert await field_transcript(session, uuid.uuid4()) is None

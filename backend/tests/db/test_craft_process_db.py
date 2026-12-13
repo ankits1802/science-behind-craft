@@ -1,11 +1,9 @@
 import uuid
-from collections.abc import AsyncIterator
 
 import pytest
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import (
     Claim,
     Compound,
@@ -41,18 +39,6 @@ INSERT_ORDER = (
     ProcessCondition,
     ConditionReading,
 )
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def craft(session: AsyncSession, slug: str) -> Craft:

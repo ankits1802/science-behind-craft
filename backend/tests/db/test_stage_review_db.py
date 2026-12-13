@@ -171,7 +171,6 @@ async def test_placing_first_moves_every_stage_down(seeded: tuple[AsyncSession, 
     [
         (QueueApproval(), InvalidInput),
         (QueueApproval(process_id=CURATED, after_stage_id=CURATED_STEP), DecisionConflict),
-        (QueueApproval(process_id=SEEDED, after_stage_id=CURATED_STEP), InvalidInput),
     ],
 )
 async def test_a_stage_is_placed_only_into_a_process_that_takes_it(

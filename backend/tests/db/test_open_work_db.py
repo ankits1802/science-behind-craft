@@ -151,7 +151,6 @@ async def test_one_account_holds_at_most_five_tasks(session: AsyncSession) -> No
     [
         ("REVIEW:FACTS", "never reserved"),
         (f"MISSING_COMPONENT:{PREFIX}:what-if", "No open task"),
-        (f"MISSING_FIELD:{PREFIX}:HISTORY", "No open task"),
         ("THIN_FIELD:craft:No-Such-Craft-Anywhere:HISTORY", "No craft has the slug"),
     ],
 )

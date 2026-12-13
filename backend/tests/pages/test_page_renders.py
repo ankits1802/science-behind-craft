@@ -24,7 +24,7 @@ from app.services.page_preview_links import (
     signed_token,
     token_preview,
 )
-from app.services.page_renders import RENDER_CLIENT_SECONDS, RendererClient, page_renderer
+from app.services.page_renders import RENDER_CLIENT_SECONDS, RendererClient
 
 REPO = Path(__file__).resolve().parents[3]
 TOKEN = f"{'a' * 32}.1795000000.{'b' * 64}"
@@ -95,11 +95,6 @@ def test_the_api_s_wait_for_a_render_ends_inside_the_render_pass_and_the_edge_s_
     assert (QUEUE_SECONDS, RENDER_SECONDS) == (20.0, 85.0)
     assert RENDER_PASS_LIFETIME.total_seconds() > QUEUE_SECONDS + RENDER_SECONDS
     assert QUEUE_SECONDS + RENDER_SECONDS < RENDER_CLIENT_SECONDS < int(found.group(1))
-
-
-def test_the_api_reaches_the_renderer_on_the_box_by_default() -> None:
-    renderer = page_renderer()
-    assert isinstance(renderer, RendererClient) and renderer.endpoint == "http://127.0.0.1:8091/render"
 
 
 def test_a_render_pass_lives_two_minutes_and_is_signed_with_a_key_of_its_own() -> None:

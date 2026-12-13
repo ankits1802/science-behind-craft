@@ -10,7 +10,7 @@ from pydantic.alias_generators import to_camel
 
 from app.data.craft_master_loader import seed_uuid
 from app.research.datasets import BOUNDARY_CAPTION
-from app.research.explainer import BUILT_BLOCK_KINDS, BlockEvent, payload_sentences, with_payload_sentences
+from app.research.explainer import payload_sentences, with_payload_sentences
 from app.research.knowledge_pieces import PieceSlot, knowledge_piece, piece_slot
 from app.research.piece_topics import TopicSubjects, facet_topic
 from app.research.sandbox import SANDBOX_ATTRIBUTE, SANDBOX_CSP, SANDBOX_DATA_ELEMENT_ID, sandbox_problems
@@ -276,14 +276,6 @@ def test_each_block_is_stored_as_the_fixture_says() -> None:
         "facet": "GEOGRAPHY",
         "topicKey": "concept:falling-water-table",
     }
-
-
-@pytest.mark.parametrize("block_id", sorted(phase_c_blocks()))
-def test_every_phase_c_block_is_built_and_streams_as_the_fixture_writes_it(block_id: str) -> None:
-    block = phase_c_blocks()[block_id]
-    assert block["kind"] in BUILT_BLOCK_KINDS
-    event = BlockEvent.model_validate({"sectionId": block_id.split(".")[0], "block": block})
-    assert event.block.model_dump(mode="json", by_alias=True) == block
 
 
 def test_every_phase_c_block_can_be_kept_as_a_piece() -> None:

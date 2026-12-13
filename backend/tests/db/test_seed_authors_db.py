@@ -1,29 +1,15 @@
-from collections.abc import AsyncIterator
 from typing import Any
 
 import pytest
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Source
 from app.services.claim_seed import load_seed_claims, seed_claims, seed_id
 
 pytestmark = pytest.mark.db
 
 VAM = "ie:ajrakh:S3"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def seeded_source(seed_key: str, authors: list[str]) -> dict[str, Any]:

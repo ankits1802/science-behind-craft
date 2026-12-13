@@ -46,16 +46,6 @@ async def test_a_researchers_ai_picture_waits_private_and_an_admin_shares_it(
     )
 
 
-async def test_a_professors_clear_picture_is_approved_at_once(session: AsyncSession, people: People) -> None:
-    row = await sent(session, people.professor, picture())
-    asset = await session.get(MediaAsset, row.assetId)
-    assert (row.status, row.reviewedById, asset is not None and asset.visibility) == (
-        "APPROVED",
-        people.professor.id,
-        "CRAFT_SHARED",
-    )
-
-
 async def test_a_photograph_whose_own_metadata_says_ai_made_is_refused(
     session: AsyncSession, people: People
 ) -> None:

@@ -111,9 +111,3 @@ def test_a_draft_off_the_rules_names_what_it_breaks(changes: dict[str, Any], rul
     assert check.block is None
     assert check.rules == (rule,)
     assert any(detail in problem.detail for problem in check.problems)
-
-
-def test_the_static_check_runs_on_the_draft_s_own_data_object() -> None:
-    assert checked(draft("<script>const fall = 15;</script>")).problems == ()
-    refused = checked(draft("<script>const fall = 17;</script>"))
-    assert (refused.block, refused.rules) == (None, ("NUMBER",))

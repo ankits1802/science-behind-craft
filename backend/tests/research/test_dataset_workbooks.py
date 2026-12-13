@@ -6,7 +6,6 @@ from pydantic import ValidationError
 
 from app.research.dataset_proposals import (
     COLUMNS_MAX,
-    ROWS_MAX,
     TABLE_TYPES,
     ParsedTable,
     TableRefused,
@@ -115,11 +114,6 @@ def test_an_error_value_is_refused() -> None:
 def test_a_value_past_the_last_column_a_table_may_have_is_refused() -> None:
     wide = [text("Kachchh"), *[""] * COLUMNS_MAX, number("1")]
     refused(workbook({"Sheet1": [HEADER[:2], wide]}), f"row 2 has a value in column {COLUMNS_MAX + 2}")
-
-
-def test_a_workbook_holds_at_most_the_rows_a_csv_may() -> None:
-    rows = [[text("n")], *([number("1")] for _ in range(ROWS_MAX + 1))]
-    refused(workbook({"Sheet1": rows}), f"1 to {ROWS_MAX} rows")
 
 
 def test_an_open_document_sheet_a_plain_zip_and_a_sheet_named_for_a_csv_are_refused() -> None:

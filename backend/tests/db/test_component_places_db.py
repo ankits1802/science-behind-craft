@@ -70,13 +70,6 @@ async def test_a_craft_is_about_the_districts_of_its_own_state_and_never_a_stray
     assert azamgarh == PlacesHeld(frozenset({AZAMGARH}), frozenset({UTTAR_PRADESH}))
 
 
-async def test_a_category_holds_the_places_of_the_crafts_on_its_shelves(session: AsyncSession) -> None:
-    kutch = await subject_places(session, await subject_by_key(session, "category", KUTCH_CATEGORY_SLUG))
-    azamgarh = await subject_places(session, await subject_by_key(session, "category", UP_CATEGORY_SLUG))
-    assert KACHCHH in kutch.districts
-    assert KACHCHH not in azamgarh.districts
-
-
 async def test_the_library_offers_a_district_figure_only_to_the_craft_of_that_district(
     session: AsyncSession,
 ) -> None:

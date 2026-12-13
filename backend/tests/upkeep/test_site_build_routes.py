@@ -71,10 +71,6 @@ def test_below_admin_may_neither_see_nor_start_a_build(role: str, quiet_build: l
     assert quiet_build == []
 
 
-def test_signed_out_readers_cannot_start_a_build(quiet_build: list[dict[str, Any]]) -> None:
-    assert client(None, CountingHook()).post("/api/site/build").status_code == 401
-
-
 @pytest.mark.parametrize("role", ["ADMIN", "MASTER_ADMIN"])
 def test_an_admin_starts_one_build(role: str, quiet_build: list[dict[str, Any]]) -> None:
     hook = CountingHook()

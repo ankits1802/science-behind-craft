@@ -10,7 +10,7 @@ from pydantic import ValidationError
 
 from app.api import mcp_check_tools
 from app.api.mcp_check_tools import CheckPictures
-from app.api.mcp_tool_base import OPEN_WRITES, PICTURES, ToolContext
+from app.api.mcp_tool_base import ToolContext
 from app.api.mcp_tools import TOOLS, answer
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE
 from app.models import User
@@ -92,11 +92,8 @@ def quiet(monkeypatch: pytest.MonkeyPatch) -> list[Any]:
     return recorded
 
 
-def test_the_tool_sits_with_give_pictures_and_writes_with_a_contributor_s_scope() -> None:
-    tool = TOOLS["check_pictures"]
-    assert (tool.group, tool.scope, dict(tool.annotations)) == (PICTURES, CONTRIBUTE_SCOPE, dict(OPEN_WRITES))
-    assert tool.commits and "outputSchema" not in tool.listed()
-    verdict = tool.listed()["inputSchema"]["properties"]["verdicts"]
+def test_one_call_checks_at_most_ten_pictures() -> None:
+    verdict = TOOLS["check_pictures"].listed()["inputSchema"]["properties"]["verdicts"]
     assert verdict["maxItems"] == 10
 
 

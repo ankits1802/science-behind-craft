@@ -44,9 +44,8 @@ def test_a_listing_links_each_file_and_cites_the_newest_version_and_every_versio
     assert (
         listing.latest.files[0].download_url == "https://zenodo.org/records/300/files/claims.jsonl?download=1"
     )
-    assert listing.citation == (
-        f"{CREATOR}. (2026). KalaVigyan open knowledge (Version 2026.11.21) [Data set]. Zenodo. "
-        "https://doi.org/10.5281/zenodo.300"
+    assert listing.citation.endswith(
+        "(Version 2026.11.21) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.300"
     )
     assert len(listing.tables) == 14
     assert "rowDigests" not in listing.model_dump_json(by_alias=True)
@@ -90,9 +89,8 @@ def test_a_craft_release_is_listed_apart_by_its_craft_with_both_dois_and_its_own
         "https://doi.org/10.5281/zenodo.400",
         "https://doi.org/10.5281/zenodo.399",
     )
-    assert craft.citation == (
-        f"{CREATOR}. (2026). Kutch Ajrakh: KalaVigyan open knowledge (Version 2026.11.22) [Data set]. Zenodo. "
-        "https://doi.org/10.5281/zenodo.400"
+    assert craft.citation.endswith(
+        "(Version 2026.11.22) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.400"
     )
     assert craft.bibtex.startswith("@misc{kalavigyan_kutch_ajrakh_2026_11_22,\n")
     assert craft.files[0].download_url == "https://zenodo.org/records/400/files/claims.jsonl?download=1"

@@ -131,6 +131,16 @@ def test_a_sentence_citing_a_stored_fact_beside_a_live_page_is_not_written_with_
     assert plan.claims == ()
     assert [skipped.reason for skipped in plan.skipped] == [SKIP_BESIDE_STORED]
     assert plan.sentence_keys == (None,)
+    guess = cited(
+        "Washing may matter as much as the mordant.",
+        (str(GUESS_CLAIM_ID), "Lime in the wash water may brighten the red"),
+        (PAGE_ID, "fastness rose with mordant strength"),
+        claims=(GUESS_CLAIM_ID,),
+    )
+    plan = write_back_plan(
+        pack(), composed(open_questions=(guess,)), found_by="ANSWER", answer_id=ANSWER_ID, names=AJRAKH_NAMES
+    )
+    assert (plan.claims, [skipped.reason for skipped in plan.skipped]) == ((), [SKIP_BESIDE_STORED])
 
 
 def test_an_open_question_is_written_as_a_model_inference() -> None:
@@ -148,19 +158,6 @@ def test_an_open_question_is_written_as_a_model_inference() -> None:
     )
     assert [c.relation for c in claim.citations] == ["CONTEXTUAL"]
     assert [c.evidence.id for c in claim.citations] == [PAGE_ID]
-
-
-def test_an_open_question_on_a_stored_hypothesis_and_a_page_is_not_written() -> None:
-    guess = cited(
-        "Washing may matter as much as the mordant.",
-        (str(GUESS_CLAIM_ID), "Lime in the wash water may brighten the red"),
-        (PAGE_ID, "fastness rose with mordant strength"),
-        claims=(GUESS_CLAIM_ID,),
-    )
-    plan = write_back_plan(
-        pack(), composed(open_questions=(guess,)), found_by="ANSWER", answer_id=ANSWER_ID, names=AJRAKH_NAMES
-    )
-    assert (plan.claims, [skipped.reason for skipped in plan.skipped]) == ((), [SKIP_BESIDE_STORED])
 
 
 def test_a_quote_that_does_not_carry_the_sentence_is_contextual_and_the_claim_inferred() -> None:
@@ -207,20 +204,6 @@ def test_a_figure_without_a_passing_quote_is_skipped_with_the_reason() -> None:
     (skipped,) = plan.skipped
     assert skipped.reason.startswith("breaks the write-back contract")
     assert "90" in skipped.reason
-
-
-def test_a_sentence_with_personal_data_is_skipped_with_the_reason() -> None:
-    contact = cited(
-        "Ask dyer@example.org how alizarin forms a red lake.",
-        (ABSTRACT_ID, "Alizarin forms an insoluble red lake"),
-    )
-    plan = write_back_plan(
-        pack(), composed(contact), found_by="ANSWER", answer_id=ANSWER_ID, names=AJRAKH_NAMES
-    )
-    assert plan.claims == ()
-    (skipped,) = plan.skipped
-    assert skipped.reason.startswith("breaks the write-back contract")
-    assert "personal data (email address)" in skipped.reason
 
 
 def test_the_same_claim_twice_is_one_write_back_with_both_citations() -> None:

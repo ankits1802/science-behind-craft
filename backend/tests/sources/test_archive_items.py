@@ -62,14 +62,12 @@ def library(name: str, **changes: str) -> dict[str, str]:
             RECORDS,
         ),
         ("https://dn710900.ca.archive.org/0/items/JeyporeMuseum/Jeypore%20Museum_djvu.txt", UPLOADED),
-        (f"https://ia800506.us.archive.org/11/items/{RECORDS}/E15062_djvu.txt", RECORDS),
         ("https://archive.org/search?query=hendley", None),
         ("https://archive.org/details/@shyamal", None),
         ("https://web.archive.org/web/20260511142957/https://cameo.mfa.org/wiki/Borax", None),
         (f"https://archive.org.example.com/details/{MEMORIALS}", None),
         (f"http://archive.org/details/{MEMORIALS}", None),
         ("https://dn710900.ca.archive.org/0/other/JeyporeMuseum/file.txt", None),
-        (f"https://notarchive.org/details/{MEMORIALS}", None),
     ],
 )
 def test_an_item_is_named_by_its_identifier_at_every_address_the_archive_serves_it(

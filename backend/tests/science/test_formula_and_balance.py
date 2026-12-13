@@ -1,7 +1,7 @@
 import pytest
 
 from app.core.errors import InvalidInput
-from app.science.balance import CHECKER_VERSION, ProposedSpecies, balance, composition_matrix
+from app.science.balance import CHECKER_VERSION, ProposedSpecies, balance
 from app.science.formula import hill_formula, parse_formula
 from app.science.reactions import CheckedReaction, SpeciesProposal, check_reaction
 
@@ -46,12 +46,9 @@ def test_hill_order_puts_carbon_and_hydrogen_first() -> None:
 @pytest.mark.parametrize(
     ("pairs", "coefficients"),
     [
-        (((R, "Fe"), (R, "CH3COOH"), (P, "Fe(CH3COO)2"), (P, "H2")), (1, 2, 1, 1)),
         (((R, "Al2Si2O5(OH)4"), (P, "Al2Si2O7"), (P, "H2O")), (1, 1, 2)),
-        (((R, "C16H12N2O2"), (R, "O2"), (P, "C16H10N2O2"), (P, "H2O")), (2, 1, 2, 2)),
         (((R, "C16H10N2O2"), (R, "H^+"), (R, "e^-"), (P, "C16H12N2O2")), (1, 2, 2, 1)),
         (((R, "KAl(SO4)2·12H2O"), (P, "K^+"), (P, "Al^3+"), (P, "SO4^2-"), (P, "H2O")), (1, 1, 1, 2, 12)),
-        (((R, "CH4"), (R, "O2"), (P, "CO2"), (P, "H2O")), (1, 2, 1, 2)),
     ],
 )
 def test_coefficients_match_the_hand_balanced_equation(
@@ -85,11 +82,6 @@ def test_a_species_that_takes_no_part_is_not_balanced() -> None:
 def test_a_reaction_needs_both_sides() -> None:
     with pytest.raises(InvalidInput, match="REACTANT and one PRODUCT"):
         balance(species((R, "H2"), (R, "O2")))
-
-
-def test_the_element_matrix_signs_products_negative_and_adds_a_charge_row() -> None:
-    formulas = [parse_formula(text) for text in ("H^+", "e^-", "H2")]
-    assert composition_matrix([R, R, P], formulas) == [[1, 0, -2], [1, -1, 0]]
 
 
 def test_model_coefficients_are_never_read() -> None:

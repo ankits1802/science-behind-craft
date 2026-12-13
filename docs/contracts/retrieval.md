@@ -397,10 +397,10 @@ Every stored vector carries the model that made it and the recipe of the text it
   `python -m app.scripts.embed_craft_descriptors [--seconds N]` print a JSON report
   (`{ok, model, claims, chunks, pieces, complete}`, `model` being the full stamp, and
   `{ok, filled}`), or `{ok: false, error}` and exit 1 when the embedding route fails.
-- `.github/workflows/embed-knowledge.yml` (dispatched by hand, input `seconds`, 60 to 3,300,
-  default 1,800) runs `embed_craft_descriptors` once and then `embed_knowledge` on the box over SSM
-  again and again until a report says `complete` or the time is spent, so the lead can renew every
-  vector after a new recipe in one go. On 2026-11-22 production held 8,311 claims (about 1.07
+- The daily Coverage enrichment run (`coverage-enrichment.yml`) runs `embed_craft_descriptors` and
+  then `embed_knowledge` with no time limit, so every vector whose stamp is stale, a new recipe's
+  included, is renewed the next night (`embed-knowledge.yml`, which renewed every
+  vector in one dispatched run, was retired by decision 0287 without ever having run). On 2026-11-22 production held 8,311 claims (about 1.07
   million characters) and 8,787 passages (about 7.78 million characters, with 0.81 million of
   source titles): about 2.6 million tokens, near 0.52 US dollars at Gemini Embedding 2's 0.20 US
   dollars per million tokens.
@@ -411,8 +411,8 @@ Every stored vector carries the model that made it and the recipe of the text it
 `embed_craft_descriptors` and then `embed_knowledge`, each with `--seconds $EMBED_SECONDS`
 (240) inside `timeout` of that plus `EMBED_GRACE` (60). Their reports are logged; a failure, a
 time-out or a down embedding route is a warning and the release goes on. What is left is
-embedded by the next release or the daily Coverage enrichment run; after a release that changes
-the recipe the lead dispatches `embed-knowledge.yml` to renew every vector in one go.
+embedded by the next release or the daily Coverage enrichment run, which also renews every vector
+after a release that changes the recipe.
 
 ## Stored passages of the corpus imports
 
@@ -639,11 +639,11 @@ commented on while a floor is broken, closed when a run passes, left as it is wh
 written or when the run warned (outcome `warned`: no floor broken, but a rerank failed, so some
 reranked floors were not compared).
 
-`tests/db/test_retrieval_eval.py` keeps its own floors on the seeded test database: it seeds the
-claims and passages, embeds them with a hashed bag-of-words embedder (deterministic, no network),
-scores the hand-written questions with a seeded claim (at least the 22 seed-keyed ones) and asserts
-recall at 5 of at least 0.9 and a mean reciprocal rank of at least 0.7 in the fused order (it has no
-reranker, so every reranked ask falls back); a change that lowers either below its floor fails.
+`tests/db/test_measurement_db.py` keeps its own floors on the seeded test database: its release-check
+test seeds the claims and passages, embeds them with a hashed bag-of-words embedder (deterministic, no
+network; `tests/db/word_vectors.py`), scores the hand-written questions with a seeded claim (at least
+the 22 seed-keyed ones) and holds recall at 5 of at least 0.9 and a mean reciprocal rank of at least
+0.7 in the fused order; a change that lowers either below its floor fails.
 
 ### The release check
 
@@ -702,7 +702,7 @@ route, so the misspelt and partial names that need the semantic step are scored 
 
 | Claim | Kept true by |
 |---|---|
-| Recall at 5 of at least 0.9 and a mean reciprocal rank of at least 0.7 | `backend/tests/db/test_retrieval_eval.py`; a change that lowers either fails |
+| Recall at 5 of at least 0.9 and a mean reciprocal rank of at least 0.7 | `backend/tests/db/test_measurement_db.py`; a change that lowers either fails |
 | The scorer, its depths, both orders, folded restatements, the fallback and its report | `backend/tests/retrieval/test_evaluation.py` |
 | The generated set, its schema, its writing and the script check | `backend/tests/retrieval/test_generated_set.py`, `test_question_writing.py`, `test_question_generation.py` and `backend/tests/db/test_measurement_db.py` |
 | Misses judged once, the floors per set and order, their migration and the workflows' issues | `backend/tests/retrieval/test_miss_judging.py`, `test_eval_floors.py`, `test_eval_workflows.py` and `backend/tests/db/test_measurement_db.py` |
@@ -713,11 +713,11 @@ route, so the misspelt and partial names that need the semantic step are scored 
 | Facts embedded as they are written | `backend/tests/knowledge_writes/test_written_vectors.py`, `backend/tests/db/test_term_write_back_gates_db.py` and `test_retrieval_stamps_db.py` |
 | Rerank order, its fallback, the titles, the collapse and the released connection | `backend/tests/retrieval/test_rerank.py`, `test_rerank_search.py` and `backend/tests/db/test_rerank_search_db.py` |
 | The reranker's route, spend and adapter | `backend/tests/db/test_reranking_db.py`, `backend/tests/test_voyage_adapter.py` and `test_reranking_catalogue.py` |
-| Stamps, the recipe and embedding runs | `backend/tests/retrieval/test_stamps.py`, `test_embedding_budget.py` and `backend/tests/db/test_retrieval_stamps_db.py` |
+| Stamps, the recipe and embedding runs | `backend/tests/retrieval/test_embedding_budget.py` and `backend/tests/db/test_retrieval_stamps_db.py` |
 | Seats' field filters | `backend/tests/retrieval/test_seat_fields.py` |
 | Seed passages and the corpus | `backend/tests/retrieval/test_seed_passages.py`, `test_chunking.py` and `backend/tests/db/test_retrieval_passages_db.py` |
 | Ranking on Postgres | `backend/tests/db/test_retrieval_ranking_db.py` and `test_knowledge_retrieval_db.py` |
-| Who may read a citation, held facts and failed quotes | `backend/tests/retrieval/test_statements.py`, `backend/tests/learning/test_share_links.py` and `backend/tests/db/test_quote_visibility_db.py` |
+| Who may read a citation, held facts and failed quotes | `backend/tests/retrieval/test_citation_access.py`, `backend/tests/learning/test_share_links.py` and `backend/tests/db/test_quote_visibility_db.py` |
 | The passage that holds a quote, re-reading and the vector guard | `backend/tests/retrieval/test_quote_passages.py`, `test_chunking.py` and `backend/tests/db/test_quote_relinks_db.py` |
 
 Re-read it when the embedding model, a ranking, a question set or the evaluation's floors change.

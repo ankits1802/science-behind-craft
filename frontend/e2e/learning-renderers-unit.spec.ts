@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 
-import { BLOCK_RENDERERS } from "@/components/answer/blockRenderers";
 import { CompareTable } from "@/components/answer/learning/CompareTable";
 import { ConceptGraphView } from "@/components/answer/learning/ConceptGraphView";
 import { QuizView } from "@/components/answer/learning/QuizView";
@@ -32,10 +31,6 @@ function widened(node: ConceptNode, count: number): ConceptNode {
   });
   return { ...node, crafts };
 }
-
-test("the learning kinds have one renderer each", () => {
-  for (const kind of ["quiz", "compare", "concept_graph"] as const) expect(BLOCK_RENDERERS[kind]).toBeDefined();
-});
 
 test("quiz options are offered in alphabetical order, so the key is not given away by its place", () => {
   const [first, second, third] = quiz().questions;

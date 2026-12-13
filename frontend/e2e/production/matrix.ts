@@ -17,27 +17,6 @@ export const DESKTOP: Width = { key: "desktop", label: "Desktop 1440", device: "
 export const TABLET: Width = { key: "tablet", label: "Tablet 834", device: "Galaxy Tab S9", viewport: { width: 834, height: 1194 } };
 export const PHONE: Width = { key: "phone", label: "Phone 390", device: "Pixel 7", viewport: { width: 390, height: 844 } };
 export const SMALL_PHONE: Width = { key: "small-phone", label: "Phone 360", device: "Pixel 7", viewport: { width: 360, height: 800 } };
-export const IPHONE: Width = { key: "iphone", label: "iPhone", device: "iPhone 17", viewport: devices["iPhone 17"].viewport };
-
-export const SCREEN_WIDTHS: readonly Width[] = [WIDE, DESKTOP, TABLET, PHONE, SMALL_PHONE];
-export const ANSWER_WIDTHS: readonly Width[] = [TABLET, PHONE];
-export const ANONYMOUS_WIDTHS: readonly Width[] = [SMALL_PHONE, TABLET, DESKTOP];
-export const QUESTIONS_WIDTH = DESKTOP;
-export const QUESTIONS_SCHEME: Scheme = "light";
-
-const SCHEME_LABEL: Record<Scheme, string> = { light: "Light", dark: "Dark" };
-
-export function runLabel(width: Width, scheme: Scheme): string {
-  return `${width.label} ${SCHEME_LABEL[scheme]}`;
-}
-
-export function projectName(width: Width, scheme: Scheme): string {
-  return `production-${width.key}-${scheme}`;
-}
-
-export function anonymousProjectName(width: Width): string {
-  return `production-anonymous-${width.key}`;
-}
 
 export function contextOptions(width: Width, scheme: Scheme): BrowserContextOptions {
   return {

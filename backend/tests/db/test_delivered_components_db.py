@@ -149,25 +149,8 @@ async def test_a_professor_s_delivered_component_is_registered_at_once(session: 
     assert (
         await session.scalar(select(KnowledgePiece.kind).where(KnowledgePiece.label == LABEL)) == "fact_table"
     )
-
-
-@pytest.mark.parametrize(
-    ("units", "says"),
-    [
-        ({"u0006": {"text": "Fixes the red in 1890", "claimIds": [str(FACT)]}}, "states 1890"),
-        (
-            {"u0006": {"text": "Fixes the red", "claimIds": [str(uuid.uuid4())]}},
-            "no shown fact has as its id",
-        ),
-    ],
-)
-async def test_a_unit_rests_only_on_shown_facts_and_their_numbers(
-    session: AsyncSession, units: dict[str, Any], says: str
-) -> None:
-    changed = draft(units={**table_units(FACT), **units})
-    with pytest.raises(InvalidInput, match=says):
-        await propose_component(session, await person(session, RESEARCHER), changed, now=NOW)
-    assert await session.scalar(select(ComponentProposal.id).where(ComponentProposal.label == LABEL)) is None
+    row = await session.get(ComponentProposal, stored.proposal_id)
+    assert row is not None and (row.status, row.reviewedById, row.reviewedAt) == ("APPROVED", PROFESSOR, NOW)
 
 
 async def test_a_drawing_below_the_art_bar_is_stored_with_the_bar_s_findings_as_advice(

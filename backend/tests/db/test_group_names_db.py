@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from pathlib import Path
 
 import pytest
 from sqlalchemy import func, select
@@ -8,11 +9,10 @@ from app.media.rows import craft_facts
 from app.models import Claim, Craft, CraftGroupName, StructureProposal
 from app.research.review_queue import STRUCTURE, QueueApproval
 from app.services import review_queue_decisions as decisions
-from app.services.curation_import import import_curation
 from app.services.group_names import craft_group_names
 
+from .shared_works import imported_only
 from .structure_seed import CRAFT, NOW, People, proposed, seeded_session, stored_page
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -26,12 +26,6 @@ NAME = {"kind": "GROUP_NAME", "name": "Khatri", "groupKind": "COMMUNITY"}
 @pytest.fixture
 async def seeded() -> AsyncIterator[tuple[AsyncSession, People]]:
     async for opened in seeded_session():
-        yield opened
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
         yield opened
 
 
@@ -73,9 +67,9 @@ async def test_a_name_no_quote_states_is_refused_and_lists_nothing(
 
 
 async def test_the_dossier_import_lists_the_names_its_quotes_state_once_and_media_reads_them(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    first = await import_curation(session)
+    first = await imported_only(session, tmp_path, AJRAKH)
     outcome = next(outcome for outcome in first.dossiers if outcome.craft_slug == AJRAKH)
     assert outcome.changed["groupNames"] == len(AJRAKH_NAMES)
     craft = await session.scalar(select(Craft).where(Craft.slug == AJRAKH))
@@ -83,5 +77,3 @@ async def test_the_dossier_import_lists_the_names_its_quotes_state_once_and_medi
     kept = (await session.scalars(select(CraftGroupName).where(CraftGroupName.craftId == craft.id))).all()
     assert {name.origin for name in kept} == {"DOSSIER"}
     assert (await craft_facts(session, [craft]))[craft.id].group_names == AJRAKH_NAMES
-    again = await import_curation(session)
-    assert all("groupNames" not in outcome.changed for outcome in again.dossiers)

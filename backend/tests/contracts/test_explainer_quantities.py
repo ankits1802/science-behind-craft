@@ -4,8 +4,7 @@ import pytest
 from pydantic import TypeAdapter, ValidationError
 
 from app.research.blocks_insight import QuantitiesBlock
-from app.research.coverage_answers import FIGURE_KINDS
-from app.research.explainer import BLOCK_PHASES, BUILT_BLOCK_KINDS, Block
+from app.research.explainer import Block
 from app.services.claim_ledger import ClaimLedger, admission_batches
 from app.services.quantities_builder import amounts_stated_in, quantities_block
 
@@ -31,11 +30,6 @@ def said_blocks() -> list[dict[str, Any]]:
 
 def test_the_quantities_fixture_is_reproduced_byte_for_byte() -> None:
     assert reproduces(BlocksFixture, QUANTITIES)
-
-
-def test_the_quantities_table_is_a_built_phase_d_figure() -> None:
-    assert "quantities" in BUILT_BLOCK_KINDS and BLOCK_PHASES["quantities"] == "D"
-    assert "quantities" in FIGURE_KINDS
 
 
 def test_every_citation_resolves_to_a_seeded_claim_source_and_every_sentence_is_its_claim() -> None:

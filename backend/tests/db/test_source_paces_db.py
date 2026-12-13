@@ -9,11 +9,6 @@ from sqlalchemy.ext.asyncio import async_sessionmaker, create_async_engine
 from app.core.db import sessionmaker
 from app.core.paces import LeaseAsk, PaceAsk, PaceLane, PaceUnread, SharedPaces
 from app.models import SourceLease, SourcePace
-from app.sources.http import RatePolicy
-from app.sources.scholarly.crossref import CROSSREF_LIMITS
-from app.sources.scholarly.pacing import PacedHttp, ScholarlyPacing
-
-from ..sources.recorded import FakeClock, Recorder, Reply
 
 pytestmark = pytest.mark.db
 
@@ -108,31 +103,6 @@ async def test_a_reservation_past_the_queue_takes_no_slot(
     assert [round(wait or 0.0) for wait in waits[:2]] == [0, 20]
     long_queue = PaceAsk(interval=20.0, queue_max=100.0, hold_max=10.0)
     assert round((await second.reserve(lane, long_queue)).wait or 0.0) == 40
-
-
-async def test_two_paced_clients_on_the_shared_store_space_crossref_searches(
-    two_processes: tuple[SharedPaces, SharedPaces],
-) -> None:
-    recorder = Recorder({"api.crossref.org/works": Reply("crossref_search.json")})
-    clock = FakeClock()
-    service = fresh_service()
-    clients = [
-        PacedHttp(
-            client=recorder.client(),
-            service=service,
-            policy=RatePolicy(min_interval=0.0),
-            clock=clock,
-            sleep=clock.sleep,
-            limits=CROSSREF_LIMITS,
-            pacing=ScholarlyPacing(paces),
-        )
-        for paces in two_processes
-    ]
-    for client, query in zip(clients, ("khurja glaze", "khurja clay"), strict=True):
-        await client.get("https://api.crossref.org/works", params={"query": query})
-    assert len(clock.slept) == 1
-    assert 5 / 12 - 0.3 < clock.slept[0] <= 5 / 12 + 1e-6
-    assert len(recorder.requests) == 2
 
 
 async def test_a_pace_that_cannot_reach_the_database_is_unread() -> None:

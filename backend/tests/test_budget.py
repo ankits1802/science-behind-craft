@@ -1,5 +1,6 @@
 from datetime import UTC, date, datetime
 from decimal import Decimal
+from itertools import product
 
 import pytest
 
@@ -14,30 +15,22 @@ from .ai_caps import ceilings, unlimited
 FAR_PAST_ANY_EARLIER_CAP = budget.SpendState(Decimal(1_000_000), Decimal(1_000_000), Decimal(1_000_000))
 
 
-@pytest.mark.parametrize("is_media", [False, True])
-@pytest.mark.parametrize("depth", EXPLAINER_DEPTHS)
-@pytest.mark.parametrize("role", [*ROLE_RANK, None, "GUEST"])
-def test_no_role_or_depth_is_refused_or_degraded_by_default(
-    role: str | None, depth: str, is_media: bool
-) -> None:
-    answer = budget.AnswerSpend(depth=depth)
-    answer.hold(Decimal(500))
-    for left in (answer.left(unlimited()), answer.headroom().left(unlimited())):
-        decision = budget.evaluate(
-            unlimited(),
-            FAR_PAST_ANY_EARLIER_CAP,
-            estimate_usd=Decimal(250),
-            is_media=is_media,
-            role=role,
-            answer_left_usd=left,
-        )
-        assert (decision.allowed, decision.reason, decision.degrade, decision.month_fraction) == (
-            True,
-            None,
-            False,
-            None,
-        )
-    assert not budget.degrades(unlimited(), FAR_PAST_ANY_EARLIER_CAP, role=role)
+def test_no_role_or_depth_is_refused_or_degraded_by_default() -> None:
+    for role, depth, is_media in product([*ROLE_RANK, None, "GUEST"], EXPLAINER_DEPTHS, [False, True]):
+        answer = budget.AnswerSpend(depth=depth)
+        answer.hold(Decimal(500))
+        for left in (answer.left(unlimited()), answer.headroom().left(unlimited())):
+            decision = budget.evaluate(
+                unlimited(),
+                FAR_PAST_ANY_EARLIER_CAP,
+                estimate_usd=Decimal(250),
+                is_media=is_media,
+                role=role,
+                answer_left_usd=left,
+            )
+            outcome = (decision.allowed, decision.reason, decision.degrade, decision.month_fraction)
+            assert outcome == (True, None, False, None), (role, depth, is_media)
+        assert not budget.degrades(unlimited(), FAR_PAST_ANY_EARLIER_CAP, role=role), role
     assert not budget.past_degrade_mark(unlimited(), FAR_PAST_ANY_EARLIER_CAP)
 
 

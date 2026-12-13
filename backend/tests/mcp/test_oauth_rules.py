@@ -164,25 +164,6 @@ def test_review_is_for_professors_and_above_with_two_step_on_and_every_role_cont
     assert "review" not in held_scopes(role, ("read", "review"))
 
 
-@pytest.mark.parametrize(
-    ("who", "may"),
-    [
-        (grantor("ADMIN"), True),
-        (grantor("MASTER_ADMIN"), True),
-        (grantor("ADMIN", two_step=False), False),
-        (grantor("MASTER_ADMIN", two_step=False), False),
-        (grantor("PROFESSOR"), True),
-        (grantor("PROFESSOR", two_step=False), False),
-        (grantor("RESEARCHER"), False),
-    ],
-)
-def test_review_is_granted_by_a_professor_or_above_with_two_step_however_long_ago_they_signed_in(
-    who: Grantor, may: bool
-) -> None:
-    assert who.may_grant("review") is may
-    assert who.may_grant("read") is True
-
-
 def test_the_review_words_name_no_time_limit_and_keep_the_person_s_confirmation() -> None:
     review = SCOPE_TEXT["review"]
     assert "confirms" in review.description

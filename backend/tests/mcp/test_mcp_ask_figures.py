@@ -1,5 +1,4 @@
 import json
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -217,8 +216,3 @@ async def test_without_a_conformer_store_the_answer_keeps_its_figures_and_asks_n
         raise AssertionError("no molecule, so no conformer is asked for")
 
     assert await drawn_molecules(empty, never) is empty
-
-
-def test_the_golden_is_utf8_with_lf_endings() -> None:
-    raw = (Path(REPO) / "shared" / FIGURES_GOLDEN).read_bytes()
-    assert b"\r\n" not in raw and raw.decode("utf-8").endswith("\n")

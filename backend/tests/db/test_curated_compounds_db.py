@@ -1,5 +1,6 @@
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
@@ -8,13 +9,14 @@ from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker
 from app.core.db import get_engine
 from app.models import Compound, Material, Source
 from app.services.compound_lookup import link_compounds, record_source_id
-from app.services.curation_import import import_curation
 from app.sources.reference.pubchem import PubChemCompound
 
 from ..science.test_compound_lookup import FakeFinder
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
+AJRAKH = "Kutch-Ajrakh"
 NOW = datetime(2026, 11, 18, 9, 30, tzinfo=UTC)
 CURATED_CIDS = {
     10340: "Soda ash",
@@ -55,10 +57,9 @@ async def compounds(session: AsyncSession) -> dict[int, Compound]:
 
 
 async def test_every_curated_cid_has_a_compound_linked_to_its_material_and_pubchem_record(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    report = await import_curation(session)
-    assert report.refused == []
+    await imported_only(session, tmp_path, AJRAKH)
     found = await compounds(session)
     assert set(found) == set(CURATED_CIDS)
     for cid, compound in found.items():
@@ -70,19 +71,11 @@ async def test_every_curated_cid_has_a_compound_linked_to_its_material_and_pubch
     assert found[10340].formula is None
 
 
-async def test_a_second_import_writes_no_compound_again(session: AsyncSession) -> None:
-    await import_curation(session)
-    before = {cid: compound.id for cid, compound in (await compounds(session)).items()}
-    again = await import_curation(session)
-    assert all("compounds" not in outcome.changed for outcome in again.dossiers)
-    assert {cid: compound.id for cid, compound in (await compounds(session)).items()} == before
-
-
 async def test_the_compound_lookup_fills_the_formula_of_a_curated_record_from_pubchem(
-    sessions: async_sessionmaker[AsyncSession],
+    sessions: async_sessionmaker[AsyncSession], tmp_path: Path
 ) -> None:
     async with sessions() as session:
-        await import_curation(session)
+        await imported_only(session, tmp_path, AJRAKH)
         await session.commit()
     report = await link_compounds(sessions, FakeFinder({}, {10340: SODA_ASH_RECORD}), now=NOW)
     async with sessions() as session:

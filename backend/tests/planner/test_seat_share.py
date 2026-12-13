@@ -3,7 +3,6 @@ from typing import Any
 import pytest
 
 from app.planner import orchestrator
-from app.planner.drafting import draft_plan
 from app.planner.policy import reference_reserve, seat_reading_kinds
 from app.planner.reading import LiveSources, reading_order
 from app.research.evidence_pack import PackedEvidence
@@ -11,7 +10,7 @@ from app.research.expert_panel import EXPERT_PANEL
 from app.research.planning import ResearchShare
 
 from ..research.fixtures import evidence_item
-from .fakes import FakeAdapter, FakeFetcher, FakeLocator, ids, model_for, request, web_page
+from .fakes import FakeAdapter, FakeFetcher, FakeLocator, ids, request, web_page
 from .test_research_run import OPEN_COPY, P1, W1, planner
 
 HISTORIAN_READS = (
@@ -45,6 +44,9 @@ RANKED = [PAPER_ONE, PAPER_TWO, PAGE, ARTICLE, RECORD]
 
 def test_without_experts_each_facet_reads_its_best_item_first() -> None:
     assert ids(reading_order(RANKED, 2)) == ids([PAPER_ONE, PAGE, PAPER_TWO, ARTICLE, RECORD])
+    assert ids(reading_order(RANKED, 2, (("GI_JOURNAL",),))) == ids(
+        [PAPER_ONE, PAGE, PAPER_TWO, ARTICLE, RECORD]
+    )
 
 
 def test_each_expert_s_preferred_kind_takes_every_other_early_read() -> None:
@@ -55,11 +57,6 @@ def test_each_expert_s_preferred_kind_takes_every_other_early_read() -> None:
 def test_an_expert_reads_its_most_preferred_kind_found_not_the_best_ranked() -> None:
     ordered = reading_order(RANKED, 1, (("ENCYCLOPEDIA", "PAPER"),))
     assert ids(ordered)[:2] == ids([PAPER_ONE, ARTICLE])
-
-
-def test_an_expert_with_no_kind_found_takes_no_read() -> None:
-    ordered = reading_order(RANKED, 2, (("GI_JOURNAL",),))
-    assert ids(ordered) == ids(reading_order(RANKED, 2))
 
 
 def test_the_section_s_speaking_seats_give_their_kinds_in_seat_order() -> None:
@@ -81,15 +78,6 @@ def test_the_section_s_speaking_seats_give_their_kinds_in_seat_order() -> None:
     assert seat_reading_kinds(request(seats=seated, depth="EXPERT")) == ()
 
 
-async def test_a_section_plan_names_no_artisan_and_the_kinds_each_expert_reads() -> None:
-    model = model_for()
-    await draft_plan(model, request(focus="PROCESS", seats=("ARTISAN", "TECHNOLOGIST"), depth="DETAILED"))
-    (call,) = model.calls
-    reads = "paper, government report, gi journal, book, book chapter, web page, other"
-    assert f"Experts: textile or ceramic technologist, reading {reads}\n" in call["user"]
-    assert "artisan" not in call["user"].casefold()
-
-
 async def test_the_planner_hands_the_reading_order_the_section_s_experts(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
@@ -107,7 +95,7 @@ async def test_the_planner_hands_the_reading_order_the_section_s_experts(
     assert heard == [(HISTORIAN_READS,)]
 
 
-@pytest.mark.parametrize(("fetches", "reserved"), [(20, 6), (10, 3), (4, 1), (3, 0), (0, 0)])
+@pytest.mark.parametrize(("fetches", "reserved"), [(20, 6), (4, 1), (3, 0)])
 def test_deep_keeps_for_references_the_same_part_of_any_share(fetches: int, reserved: int) -> None:
     assert reference_reserve(fetches) == reserved
 

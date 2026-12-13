@@ -37,11 +37,6 @@ def written() -> dict[str, object]:
     return lockup()
 
 
-def test_the_generator_reads_the_woff2_fonts_in_the_backend_environment(written: dict[str, object]) -> None:
-    assert str(written["latin"]).startswith("M")
-    assert str(written["devanagari"]).startswith("M")
-
-
 def test_the_committed_outlines_are_what_the_generator_writes(written: dict[str, object]) -> None:
     rule = re.search(r"WORDMARK_RULE = \{ x: ([\d.]+),", OUTLINES.read_text(encoding="utf-8"))
     assert rule is not None

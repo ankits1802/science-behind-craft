@@ -1,7 +1,4 @@
-import base64
-import hashlib
 import json
-import re
 from pathlib import Path
 from typing import Any
 
@@ -14,7 +11,6 @@ CONTEXT = ToolContext(session=None, index=CraftIndexStore(), site=SITE)  # type:
 VIEW_URI = "ui://kalavigyan/page-preview.html"
 TOKENS_PATH = Path(__file__).resolve().parents[2] / "app" / "data" / "design" / "tokens.json"
 TOKENS = json.loads(TOKENS_PATH.read_text(encoding="utf-8"))
-RAW_MARKUP = ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function")
 
 
 async def result(method: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -28,31 +24,9 @@ async def view() -> dict[str, Any]:
     return content
 
 
-async def test_the_page_preview_view_is_listed_as_an_mcp_app_that_loads_nothing() -> None:
-    listed = {resource["uri"]: resource for resource in (await result("resources/list"))["resources"]}
-    resource = listed[VIEW_URI]
-    assert resource["mimeType"] == "text/html;profile=mcp-app"
-    assert resource["_meta"] == {
-        "ui": {"prefersBorder": True, "csp": {"connectDomains": [], "resourceDomains": []}}
-    }
-    assert "checklist rule" in resource["description"]
-
-
-async def test_the_view_is_one_self_contained_page_whose_one_script_its_policy_names() -> None:
+async def test_the_view_opens_links_through_the_host_and_names_each_verdict() -> None:
     page = (await view())["text"]
-    assert "__KV_" not in page
-    (script,) = re.findall(r"<script>(.*?)</script>", page, re.DOTALL)
-    digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
-    assert f"script-src 'sha256-{digest}'" in page
-    assert "default-src 'none'" in page and "<script src" not in page and "<link" not in page
-    assert re.findall(r"""(?:src|href)=["']https?:""", page) == []
-
-
-async def test_the_view_draws_text_as_text_opens_only_https_and_reads_the_tool_result() -> None:
-    page = (await view())["text"]
-    assert [call for call in RAW_MARKUP if call in page] == []
-    assert "textContent" in page and 'url.protocol === "https:"' in page and "ui/open-link" in page
-    assert "structuredContent" in page and "ui/notifications/tool-result" in page
+    assert "ui/open-link" in page
     for word in ("Passes", "Fails", "Yours to judge", "Open the private preview"):
         assert word in page
 
@@ -80,19 +54,3 @@ async def test_every_preview_starts_minimised_and_opening_one_minimises_the_othe
     assert 'post("opened")' in page and "message.at > shown.at" in page
     assert "setOpen(keep)" in page and "setOpen(Boolean(channel))" not in page
     assert 'el("header", "kv-line")' in page and "Open the private preview" in page
-
-
-async def test_the_card_reports_the_height_of_what_it_shows_so_a_minimised_card_shrinks() -> None:
-    page = (await view())["text"]
-    assert "ui/notifications/size-changed" in page and "root.getBoundingClientRect()" in page
-    assert "scrollHeight" not in page and "new ResizeObserver(report_size)" in page
-
-
-async def test_the_card_shows_the_agent_s_critique_beside_rule_29_and_the_server_s_read_only_when_asked() -> (
-    None
-):
-    page = (await view())["text"]
-    assert "Your design critique" in page and "design-critique/1" in page
-    assert "The server's read of the pictures" in page and "Asked for with read_pictures" in page
-    assert "drawable(report), critiqued(report), designed(report)" in page
-    assert 'held(report, "critique")' in page and 'held(report, "designRead")' in page

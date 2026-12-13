@@ -1,11 +1,10 @@
-from datetime import UTC, datetime
 from typing import Any
 
 from app.research.monograph_document import MonographDocument
-from app.research.open_work import TASK_KINDS, TASK_PROMPTS, SubjectStanding, TaskSubject, parse_task_key
+from app.research.open_work import SubjectStanding, TaskSubject
 from app.research.open_work_tasks import subject_tasks
 from app.research.page_report_drawable import HeldChange, HeldShapes
-from app.research.page_upgrades import UPGRADE_CUTOFF, upgrade_lines
+from app.research.page_upgrades import upgrade_lines
 from app.services.nightly_upkeep import UpkeepReport
 from app.services.open_work import SUBJECT_TARGETS
 
@@ -75,10 +74,6 @@ def standing(upgrade: tuple[str, ...] | None) -> SubjectStanding:
     return SubjectStanding(subject=subject, targets=SUBJECT_TARGETS["craft"], upgrade=upgrade)
 
 
-def test_the_round_reached_the_site_when_main_took_its_first_release() -> None:
-    assert datetime(2026, 11, 26, 5, 51, tzinfo=UTC) == UPGRADE_CUTOFF
-
-
 def test_a_page_whose_facts_wait_for_nothing_new_is_named_nothing() -> None:
     assert upgrade_lines(page_document(), None) == []
 
@@ -138,18 +133,6 @@ def test_no_task_without_a_raised_page_and_a_page_with_nothing_named_is_read_aga
     (task,) = [task for task in subject_tasks(standing(())) if task.kind == "UPGRADE_PAGE"]
     assert task.count == 0
     assert "against the design critique (design-critique/1)" in task.needed
-
-
-def test_the_kind_is_a_page_task_delivered_as_a_page_and_its_key_parses() -> None:
-    assert TASK_KINDS.index("UPGRADE_PAGE") == TASK_KINDS.index("PAGE_LAYOUT") + 1
-    assert TASK_PROMPTS["UPGRADE_PAGE"] == "deliver_page"
-    parsed = parse_task_key("UPGRADE_PAGE:family:Some-Family")
-    assert (parsed.kind, parsed.subject_kind, parsed.slug, parsed.detail) == (
-        "UPGRADE_PAGE",
-        "family",
-        "Some-Family",
-        None,
-    )
 
 
 def test_the_night_reports_what_it_raised() -> None:

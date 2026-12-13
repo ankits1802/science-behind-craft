@@ -9,7 +9,6 @@ from app.models.crafts import EMBEDDING_DIMENSIONS
 from app.research.candidate_gates import DUPLICATE_GATE, Candidate, GateOutcome, HeldFact
 from app.research.gate_thrift import VECTOR_TWIN_SIMILARITY, GateThrift
 from app.retrieval.claim_titles import claim_document
-from app.retrieval.text import context_title
 from app.services.candidate_gates import later_gates
 from app.services.candidate_store import FactSubject, subject_title
 
@@ -65,19 +64,15 @@ async def duplicate_gate(candidate: Candidate) -> tuple[GateOutcome, list[str]]:
     return outcome, embed.calls[0]
 
 
-def test_a_candidate_is_titled_as_the_stored_facts_are() -> None:
-    subject = FactSubject(kind="craft", name="Kutch Ajrakh", slug="Kutch-Ajrakh")
-    assert subject_title(subject, "Washing", "PROCESS") == TITLE
-    assert context_title("Kutch Ajrakh", "Washing", "PROCESS") == TITLE
-    assert stored_document() == f"title: {TITLE} | text: {STORED_TEXT}"
-
-
 async def test_a_titled_paraphrase_of_a_stored_fact_reaches_the_vector_twin_floor() -> None:
     titled = Candidate(ref="c1", statement=PARAPHRASE, field="PROCESS", title=TITLE)
     outcome, sent = await duplicate_gate(titled)
     assert sent == [f"title: {TITLE} | text: {PARAPHRASE}"]
     assert (outcome.passed, outcome.related) == (False, [STORED_ID])
     assert "nearly the same words" in outcome.reasons[0]
+    subject = FactSubject(kind="craft", name="Kutch Ajrakh", slug="Kutch-Ajrakh")
+    assert subject_title(subject, "Washing", "PROCESS") == TITLE
+    assert stored_document() == f"title: {TITLE} | text: {STORED_TEXT}"
 
 
 async def test_an_untitled_paraphrase_sits_below_the_floor() -> None:

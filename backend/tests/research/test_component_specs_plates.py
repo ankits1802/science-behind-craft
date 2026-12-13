@@ -206,22 +206,7 @@ REFUSED: dict[str, tuple[dict[str, Any], str]] = {
 
 
 def test_the_plates_group_names_a_model_for_each_of_its_twelve_kinds() -> None:
-    assert sorted(SPEC_MODELS_PLATES) == sorted(
-        [
-            "picture_plate",
-            "ai_illustration",
-            "specimen_plate",
-            "label_card",
-            "swatch_cards",
-            "swatch_pair",
-            "film",
-            "ai_video",
-            "comic",
-            "audio_player",
-            "voice",
-            "credits",
-        ]
-    )
+    assert set(SPEC_MODELS_PLATES) == set(VALID) == set(REFUSED) and len(VALID) == 12
 
 
 @pytest.mark.parametrize("kind", sorted(VALID))

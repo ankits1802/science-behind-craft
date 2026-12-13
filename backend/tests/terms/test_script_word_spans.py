@@ -20,12 +20,6 @@ def test_a_word_ends_where_no_letter_mark_or_digit_follows_in_any_script() -> No
     assert not shown_as_word("गच", "कुट")
 
 
-def test_a_rendering_inside_a_longer_word_marks_nothing() -> None:
-    indigo = [span("indigo", "indigo")]
-    assert spans_still_shown("कपड़ा नीला है।", indigo, {"indigo": "नील"}) == []
-    assert spans_still_shown("कपड़ा नील में रंगा गया।", indigo, {"indigo": "नील"}) == [span("नील", "indigo")]
-
-
 def test_a_glossary_name_marks_the_term_the_translation_rendered_its_own_way() -> None:
     alum = [span("alum", "alum")]
     names = {"alum": ("alum", "fatakdi", "फिटकरी")}

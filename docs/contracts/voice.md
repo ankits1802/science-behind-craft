@@ -439,7 +439,7 @@ in GitHub Actions secrets and the box `.env` (PLAN 15).
 | Session binding and the custom LLM turn | `backend/tests/voice/test_binding.py`, `test_agent_turn.py` and `test_llm_stream.py` |
 | Relay turns and their audio | `backend/tests/voice/test_relay.py`, `test_turns.py` and `test_audio.py` |
 | Passages a hybrid turn offers, under its reader's access, and writes back before it speaks them | `backend/tests/voice/test_turn_passages.py` and `backend/tests/db/test_stored_passages_db.py` |
-| Quota, consent, retention and languages | `backend/tests/voice/test_privacy.py`, `test_upkeep.py`, `test_languages.py` and `test_turn_languages.py` |
+| Quota, consent, retention and languages | `backend/tests/voice/test_privacy.py`, `test_upkeep.py`, `test_languages.py`, `test_turn_languages.py` and `backend/tests/db/test_voice_store_db.py` (the store's purge and close) |
 | Listen and the film's score | `backend/tests/voice/test_listen.py`, `test_listen_routes.py`, `test_narration.py`, `test_film_score.py` and `test_film_routes.py` |
 | The first block first, the rest made after the answer, the renewed leases and the makings counted | `backend/tests/voice/test_listen_progressive.py`, `test_narration_lease.py`, and `frontend/e2e/listen-pending-unit.spec.ts` against `shared/listen.script-pending.golden.json` |
 | The Gemini fallback, its sentence timings and its wire | `backend/tests/voice/test_listen_fallback.py`, `test_read_aloud.py`, `backend/tests/media/test_gemini_speech.py`, and `frontend/e2e/listen-contract-unit.spec.ts`, `listen-marks-unit.spec.ts` and `film-mode-unit.spec.ts` against `shared/listen.script-sentences.golden.json` |

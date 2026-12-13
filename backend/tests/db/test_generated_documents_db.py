@@ -6,6 +6,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import InvalidInput
 from app.models import User
+from app.research.monograph_document import MonographDocument
 from app.research.page_layout import LayoutWrite
 from app.services.monograph_generated import generated_document, generated_parts
 from app.services.monograph_generated_assembly import assembled_document
@@ -58,7 +59,17 @@ def plate_units(document: object, label: str) -> list[str]:
     return [caption["unit"] for caption in figure["captions"]] + [figure["credit"]]
 
 
-async def test_a_seeded_craft_reads_its_published_section_sources_masthead_and_picture(
+def assert_it_asks_next_from_its_questions(document: MonographDocument) -> None:
+    (asked,) = [c for c in document.content.components if c.kind == "ask_next"]
+    assert (asked.label, asked.chapter) == (f"{CRAFT_SLUG.lower()}/reading/ask-next", "reading")
+    spec = document.specs[asked.label]
+    assert (
+        spec["craft"] == CRAFT_SLUG and spec["questions"] and all(q.endswith("?") for q in spec["questions"])
+    )
+    assert not [c for c in document.content.components if c.kind == "language_switch"]
+
+
+async def test_a_seeded_craft_reads_its_published_section_sources_masthead_picture_and_next_questions(
     session: AsyncSession,
 ) -> None:
     document = await generated_document(session, "craft", CRAFT_SLUG)
@@ -94,20 +105,7 @@ async def test_a_seeded_craft_reads_its_published_section_sources_masthead_and_p
     assert document.specs[PICTURE]["setting"] == "figure"
     assert document.specs[PICTURE]["picture"]["focal"] == {"x": 0.1, "y": 0.1, "width": 0.8, "height": 0.6}
     assert document.page_url.endswith(f"/crafts/{CRAFT_SLUG}")
-
-
-async def test_a_seeded_craft_s_reading_chapter_asks_next_from_its_suggested_questions(
-    session: AsyncSession,
-) -> None:
-    document = await generated_document(session, "craft", CRAFT_SLUG)
-    assert document is not None
-    (asked,) = [c for c in document.content.components if c.kind == "ask_next"]
-    assert (asked.label, asked.chapter) == (f"{CRAFT_SLUG.lower()}/reading/ask-next", "reading")
-    spec = document.specs[asked.label]
-    assert (
-        spec["craft"] == CRAFT_SLUG and spec["questions"] and all(q.endswith("?") for q in spec["questions"])
-    )
-    assert not [c for c in document.content.components if c.kind == "language_switch"]
+    assert_it_asks_next_from_its_questions(document)
 
 
 async def test_the_craft_brings_its_own_and_its_concepts_shared_components_and_draws_the_one_with_a_spec(

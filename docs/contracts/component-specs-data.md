@@ -153,7 +153,7 @@ link units and the copy button. The kit's script switches tabs and styles and co
 |---|---|
 | Each kind's spec model and its bounds | `backend/tests/research/test_component_specs_data.py` |
 | The spec files are what extraction writes from the approved page | `backend/tests/research/test_spec_extraction_data.py`, and `python -m app.scripts.extract_specs_data Kutch-Ajrakh --check` |
-| Each view draws the approved page's elements, classes and text | `frontend/e2e/monograph-kinds-data-unit.spec.ts`, and the Monograph parity run |
+| Each view draws the approved page's elements, classes and text | `frontend/e2e/monograph-native-unit.spec.ts` (every data view drawn in place in Kutch Ajrakh's shell), and the Monograph parity run |
 
 Re-read it when a kind of this group gains a field, a held citation moves into a unit, or a chart
 becomes a data-only spec.

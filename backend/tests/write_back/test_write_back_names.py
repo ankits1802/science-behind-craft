@@ -21,16 +21,11 @@ KHOREZM = (
     "In Khorezm practice, clay is kneaded thoroughly by hand because if air remains in the clay, "
     "the container may have holes."
 )
-NIGERIAN = (
-    "In a Nigerian porcelain study, the 43.2 wt.% Si2O in the feldspar can contribute to the "
-    "formulation of the liquid phase."
-)
 PORCELAIN = (
     "Porcelain is made by heating refined kaolinite clay in a kiln at temperatures between 1200 °C - 1400 °C."
 )
 KILN_SCHEDULE = "A kiln-schedule guide likewise says damp or thick-walled work needs a longer candle."
 POLYMER = "It adds that synthetic and polymer clays offer greater consistency, durability, and ease of use."
-IN_KHURJA = "In Khurja, shaped items are air-dried and then fired in kilns, often wood-fired or coal-fired."
 KHURJA_STUDY = "Clay bodies and glazes of Khurja pottery"
 BAGH_BOILED = "Bagh print cloth is boiled with alum and madder for three hours."
 ANY_CRAFT = names_for(None, family=None)
@@ -40,34 +35,10 @@ def filed(text: str, *quotes: str, field: str | None = "MATERIALS", names=KHURJA
     return craft_filing(FilingTexts(text, tuple(quotes)), field=field, names=names)
 
 
-def test_a_fact_naming_khurja_stays_under_khurja() -> None:
-    assert filed(IN_KHURJA, field="PROCESS") == CraftFiling(KHURJA.slug)
-    assert filed("Khurja pottery is glazed before its second firing.", field="PROCESS").slug == KHURJA.slug
-
-
-def test_a_fact_whose_quote_names_khurja_stays_under_khurja() -> None:
-    quote = "In Khurja, shaped items are air-dried"
-    assert filed("Shaped items are air-dried before firing.", quote, field="PROCESS").slug == KHURJA.slug
-
-
-@pytest.mark.parametrize(("text", "place"), [(KHOREZM, "Khorezm"), (NIGERIAN, "Nigerian")])
-def test_a_fact_about_a_place_outside_india_is_kept_as_a_comparison_on_the_craft(
-    text: str, place: str
-) -> None:
-    assert filed(text) == CraftFiling(KHURJA.slug, abroad=(place,))
-    assert filed(text, field="PROCESS") == CraftFiling(KHURJA.slug, abroad=(place,))
-
-
 def test_a_quote_from_abroad_files_a_general_statement_as_a_comparison_and_not_in_the_family() -> None:
     quote = "the 43.2 wt.% Si2O in the Nigerian feldspar"
     found = filed("Feldspar can contribute to the liquid phase.", quote)
     assert (found.abroad, found.family, found.refused) == (("Nigerian",), None, None)
-
-
-@pytest.mark.parametrize("text", [PORCELAIN, POLYMER])
-def test_material_science_naming_no_craft_and_no_place_goes_to_the_family(text: str) -> None:
-    assert filed(text) == CraftFiling(None, family=MUD_FAMILY)
-    assert filed(text, field="CHEMISTRY") == CraftFiling(None, family=MUD_FAMILY)
 
 
 def test_a_statement_naming_no_craft_outside_material_science_is_filed_under_the_craft_researched() -> None:
@@ -86,15 +57,6 @@ def test_a_fact_naming_another_catalogued_craft_goes_to_that_craft() -> None:
     assert filed(text, field="PROCESS") == CraftFiling(BLUE_POTTERY.slug)
 
 
-def test_a_fact_naming_another_indian_place_but_no_craft_is_held() -> None:
-    assert filed("Clays from Azamgarh fire black.") == CraftFiling(
-        KHURJA.slug, held=HELD_OTHER_PLACE.format(places="azamgarh")
-    )
-    assert filed("In Uttar Pradesh, kaolin is fired white.").held == HELD_OTHER_PLACE.format(
-        places="uttar pradesh"
-    )
-
-
 def test_a_place_word_in_another_sense_names_no_place_abroad() -> None:
     assert filed("China clay is kaolinite, which fires white.") == CraftFiling(None, family=MUD_FAMILY)
     assert filed("Turkey red is an alizarin lake on oiled cotton.").family == MUD_FAMILY
@@ -102,7 +64,7 @@ def test_a_place_word_in_another_sense_names_no_place_abroad() -> None:
 
 
 def test_names_match_as_whole_words() -> None:
-    assert filed("The Khurjan kiln is fired with wood.", field="PROCESS") == CraftFiling(KHURJA.slug)
+    assert filed("The Khurjan kiln is fired with wood.") == CraftFiling(None, family=MUD_FAMILY)
     assert filed("Ochre gives a brown colour.") == CraftFiling(None, family=MUD_FAMILY)
 
 
@@ -208,11 +170,4 @@ def test_a_passage_decides_before_the_title_and_a_place_in_the_passage_alone_hol
     untitled = FilingTexts("The clay is aged.", passages=("Clays from Azamgarh are aged.",))
     assert craft_filing(untitled, field="CHEMISTRY", names=KHURJA_NAMES) == CraftFiling(
         KHURJA.slug, held=HELD_OTHER_PLACE.format(places="azamgarh")
-    )
-
-
-def test_a_title_from_abroad_files_what_its_passage_left_unnamed_as_a_comparison() -> None:
-    texts = FilingTexts("Feldspar melts first.", titles=("Characterisation of Nigerian porcelain bodies",))
-    assert craft_filing(texts, field="CHEMISTRY", names=KHURJA_NAMES) == CraftFiling(
-        KHURJA.slug, abroad=("Nigerian",)
     )

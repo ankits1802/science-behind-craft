@@ -1,7 +1,10 @@
 import { expect, test } from "@playwright/test";
 
 import { shotHeight } from "../production/capture";
-import { abortedRequest, webkitLeavingNoise } from "../production/checks";
+import { abortedRequest, errorHeadline, webkitLeavingNoise } from "../production/checks";
+import { GOOGLE_ORIGIN_REFUSED, PRODUCTION_ORIGIN, googleRefusesPreview, isPreview, previewConsoleNoise, roleSiteRefusal, siteRefusal } from "../production/preview";
+import { roleCredentials } from "../production/run";
+import { base32Bytes, totpCode } from "../production/twoStep";
 
 import {
   citationMode,
@@ -120,4 +123,100 @@ test("a WebKit capture keeps the first 32767 device pixels of a page taller than
   expect(shotHeight(10_922, 3)).toBeNull();
   expect(shotHeight(40_000, 1)).toBe(32_767);
   expect(shotHeight(5_000, 2)).toBeNull();
+});
+
+test("only production and this project's Vercel previews may be driven", () => {
+  const preview = "https://kalavigyan-ab12cd34e-cxacraftecosystem-8028s-projects.vercel.app";
+  expect(siteRefusal(PRODUCTION_ORIGIN)).toBeNull();
+  expect(siteRefusal(`${PRODUCTION_ORIGIN}/`)).toBeNull();
+  expect(isPreview(preview)).toBe(true);
+  expect(siteRefusal(preview)).toBeNull();
+  const refused = [
+    "https://evil.vercel.app",
+    "https://kalavigyan-ab12cd34e-someone-else.vercel.app",
+    `${preview}.evil.example`,
+    preview.replace("https:", "http:"),
+    `https://user:pass@${new URL(preview).host}`,
+    "https://kalavigyan-git-main-cxacraftecosystem-8028s-projects.vercel.app",
+    "not a url"
+  ];
+  for (const url of refused) {
+    expect(isPreview(url), url).toBe(false);
+    expect(siteRefusal(url), url).not.toBeNull();
+  }
+});
+
+test("the Professor and Admin accounts sign in only on production, never on a preview", () => {
+  const preview = "https://kalavigyan-ab12cd34e-cxacraftecosystem-8028s-projects.vercel.app";
+  expect(roleSiteRefusal(PRODUCTION_ORIGIN)).toBeNull();
+  expect(roleSiteRefusal(`${PRODUCTION_ORIGIN}/admin`)).toBeNull();
+  for (const url of [preview, "http://kalavigyan.vercel.app", "https://kalavigyan.vercel.app.evil.example", "https://localhost:3000", "not a url"]) {
+    expect(roleSiteRefusal(url), url).not.toBeNull();
+  }
+  const names = ["E2E_BASE_URL", "E2E_ADMIN_EMAIL", "E2E_ADMIN_PASSWORD", "E2E_ADMIN_TOTP_SECRET"] as const;
+  const before = names.map((name) => process.env[name]);
+  try {
+    process.env.E2E_ADMIN_EMAIL = "e2e-admin@kalavigyan.example";
+    process.env.E2E_ADMIN_PASSWORD = "unit-passphrase-only";
+    process.env.E2E_ADMIN_TOTP_SECRET = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+    process.env.E2E_BASE_URL = preview;
+    expect(roleCredentials("ADMIN")).toBeNull();
+    process.env.E2E_BASE_URL = PRODUCTION_ORIGIN;
+    expect(roleCredentials("ADMIN")?.email).toBe("e2e-admin@kalavigyan.example");
+  } finally {
+    names.forEach((name, index) => {
+      const value = before[index];
+      if (value === undefined) delete process.env[name];
+      else process.env[name] = value;
+    });
+  }
+});
+
+test("Google refusing a preview origin is told apart from every other console error", () => {
+  const forbidden = "Failed to load resource: the server responded with a status of 403 ()";
+  expect(googleRefusesPreview(GOOGLE_ORIGIN_REFUSED, "https://accounts.google.com/gsi/client")).toBe(true);
+  expect(googleRefusesPreview(forbidden, "https://accounts.google.com/gsi/button?theme=outline&client_id=1")).toBe(true);
+  expect(googleRefusesPreview(forbidden, "https://kalavigyan-ab12cd34e-cxacraftecosystem-8028s-projects.vercel.app/api/crafts")).toBe(false);
+  expect(googleRefusesPreview(forbidden, "https://accounts.google.com.evil.example/gsi/button")).toBe(false);
+  expect(googleRefusesPreview("[GSI_LOGGER]: Provided button width is invalid: 1000", "https://accounts.google.com/gsi/client")).toBe(false);
+  expect(googleRefusesPreview("TypeError: x is undefined", "https://accounts.google.com/gsi/client")).toBe(false);
+});
+
+test("on a preview, only Google's refusal and the blocked Vercel toolbar frame are noise", () => {
+  const toolbar = "Framing 'https://vercel.live/' violates the following Content Security Policy directive: \"frame-src https://accounts.google.com/gsi/\". The request has been blocked.";
+  expect(previewConsoleNoise(toolbar, "https://kalavigyan-ab12cd34e-cxacraftecosystem-8028s-projects.vercel.app/crafts")).toBe(true);
+  expect(previewConsoleNoise(GOOGLE_ORIGIN_REFUSED, "https://accounts.google.com/gsi/client")).toBe(true);
+  expect(previewConsoleNoise("Refused to load https://vercel.live/_next-live/feedback/feedback.html?dpl=dpl_1 because it does not appear in the frame-src directive of the Content Security Policy.", "")).toBe(true);
+  expect(previewConsoleNoise("Framing 'https://evil.example/' violates the following Content Security Policy directive: \"frame-src 'none'\".", "")).toBe(false);
+  expect(previewConsoleNoise("TypeError: Cannot read properties of null (reading 'textContent')", "")).toBe(false);
+});
+
+test("two-step codes match the RFC 6238 SHA-1 vectors", () => {
+  const secret = "GEZDGNBVGY3TQOJQGEZDGNBVGY3TQOJQ";
+  expect(base32Bytes(secret).toString("latin1")).toBe("12345678901234567890");
+  expect(totpCode(secret, 59_000)).toBe("287082");
+  expect(totpCode(secret, 1_111_111_109_000)).toBe("081804");
+  expect(totpCode(secret, 1_234_567_890_000)).toBe("005924");
+  expect(totpCode(secret, 20_000_000_000_000)).toBe("353130");
+  expect(() => base32Bytes("not base32!")).toThrow("the two-step secret is not base32");
+});
+
+test("a failed step is reported by its first line and Playwright's Error line, without terminal colours", () => {
+  const escape = String.fromCharCode(27);
+  const expectFailure = new Error(
+    [
+      `${escape}[2mexpect(${escape}[22m${escape}[31mlocator${escape}[39m${escape}[2m).${escape}[22mtoContainText${escape}[2m(${escape}[22m${escape}[32mexpected${escape}[39m${escape}[2m)${escape}[22m failed`,
+      "",
+      "Locator: getByRole('alert')",
+      "Expected substring: \"This craft could not be found.\"",
+      "Error: strict mode violation: getByRole('alert') resolved to 2 elements:",
+      "    1) <section role=\"alert\">…</section>"
+    ].join("\n")
+  );
+  expect(errorHeadline(expectFailure)).toBe(
+    "expect(locator).toContainText(expected) failed Error: strict mode violation: getByRole('alert') resolved to 2 elements:"
+  );
+  expect(errorHeadline(new Error("Timeout 30000ms exceeded."))).toBe("Timeout 30000ms exceeded.");
+  expect(errorHeadline("plain words")).toBe("plain words");
+  expect(errorHeadline(new Error(""))).toBe("");
 });

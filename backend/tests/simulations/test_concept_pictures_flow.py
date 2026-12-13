@@ -17,11 +17,6 @@ class PictureBuilder:
         return Built(self.blocks, {})
 
 
-def test_only_the_generated_explainer_s_builder_adds_pictures() -> None:
-    adding = [entry.kind for entry in BLOCK_BUILDERS if entry.adds_pictures]
-    assert adding == ["simulation"]
-
-
 async def test_a_concept_picture_from_the_explainer_builder_is_added_and_another_kind_s_is_refused() -> None:
     picture = concept_picture("s4.concept1", RED_CLAIM)
     (simulation,) = [entry for entry in BLOCK_BUILDERS if entry.kind == "simulation"]

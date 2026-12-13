@@ -28,7 +28,6 @@ from .staged_confirm_desk import (
 )
 
 ALL = {"confirm": {"action": "accept", "content": {"choice": "all"}}}
-NONE_OF_IT = "chose to confirm none of it"
 
 
 @pytest.fixture
@@ -90,23 +89,11 @@ async def test_confirming_all_in_the_form_confirms_the_batch_without_staging_it_
     )
 
 
-async def test_a_partial_confirmation_applies_only_the_ticked_items(desk: Desk) -> None:
-    ticked = {"choice": "some", "item_1": True, "item_2": False, "item_3": True}
-    reply = await answered(desk, await asked(desk), {"confirm": {"action": "accept", "content": ticked}})
-    assert reply["isError"] is False and desk.confirmed == [frozenset({0, 2})]
-    content = reply["structuredContent"]
-    assert [item["state"] for item in content["batch"]["items"]] == ["APPLIED", "SKIPPED", "APPLIED"]
-    assert content["message"].startswith("The person confirmed 2 of 3 staged decisions in their client")
-
-
 @pytest.mark.parametrize(
     ("responses", "how"),
     [
         ({"confirm": {"action": "decline"}}, "declined to confirm"),
-        ({"confirm": {"action": "cancel"}}, "declined to confirm"),
-        ({"confirm": {"action": "accept", "content": {"choice": "none", "item_1": True}}}, NONE_OF_IT),
         ({"confirm": {"action": "accept", "content": {"choice": "some"}}}, "ticked none of it"),
-        ({"confirm": {"action": "accept", "content": {"choice": "every one"}}}, NONE_OF_IT),
         ({}, "gave no answer"),
     ],
 )

@@ -1,9 +1,3 @@
-import type { UserRole } from "@/lib/types";
-
-export const APPBAR_NAV_MIN_WIDTH = 768;
-export const MAIN_NAV_LABEL = "Main";
-export const ACCOUNT_LABEL = "Account";
-export const MENU_LABEL = "Menu";
 export const NO_LAYER_LABEL = "Craft places";
 export const CITED_CONTENT = [
   "[data-level]",
@@ -13,7 +7,6 @@ export const CITED_CONTENT = [
   '[id^="source-"]',
   "blockquote"
 ].join(", ");
-export const OVERFLOW_LIMIT = 12;
 
 const TEXT_LIMIT = 200;
 const CONTEXT_CHARS = 30;
@@ -36,25 +29,6 @@ export const GAP_COPY_PATTERNS: readonly RegExp[] = [
   /\byet to be (?:added|built|curated|researched|written)\b/gi,
   /\bnothing (?:here|to show) yet\b/gi
 ];
-
-export type NavExpectation = { bar: string[]; account: string[]; menu: string[]; depths: string[] };
-
-const LEARNER_BAR = ["Ask", "Crafts", "Map", "Saved"];
-const CONTRIBUTOR_TOOLS = ["Lessons", "Give a picture", "Propose knowledge"];
-const ACCOUNT_LINKS = ["Connect your AI", "Settings"];
-const EVERY_DEPTH = ["Basic", "Detailed", "Expert"];
-
-export const READING_NAV_LABEL = "Reading";
-export const READING_BAR = ["Atlas", "Map", "Categories", "Compare"];
-
-export const NAV_BY_ROLE: Partial<Record<UserRole, NavExpectation>> = {
-  STUDENT: { bar: LEARNER_BAR, account: [...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], menu: [...LEARNER_BAR, ...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], depths: EVERY_DEPTH },
-  RESEARCHER: { bar: LEARNER_BAR, account: [...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], menu: [...LEARNER_BAR, ...CONTRIBUTOR_TOOLS, ...ACCOUNT_LINKS], depths: EVERY_DEPTH }
-};
-
-export function navExpectation(role: UserRole): NavExpectation | null {
-  return NAV_BY_ROLE[role] ?? null;
-}
 
 export const ABORTED_REQUESTS: readonly string[] = ["net::ERR_ABORTED", "Load request cancelled", "NS_BINDING_ABORTED"];
 
@@ -104,28 +78,4 @@ export function gapCopyFindings(text: string): string[] {
     }
   }
   return [...found];
-}
-
-export function labelProblems(where: string, expected: readonly string[], actual: readonly string[]): string[] {
-  const shown = actual.map((label) => label.replace(/\s+/g, " ").trim()).filter(Boolean);
-  const same = shown.length === expected.length && expected.every((label, index) => label === shown[index]);
-  if (same) return [];
-  return [`${where} shows [${shown.join(", ")}]; this role should see [${expected.join(", ")}]`];
-}
-
-export type OverviewServed = { curated: boolean; version: number | null; coverage: string | null; lede: number; keyFacts: number };
-export type OverviewShown = { lede: number; keyFacts: number };
-
-export function overviewNote(served: OverviewServed): string {
-  return served.curated ? `curated: version ${served.version}, ${served.coverage} coverage` : "not curated";
-}
-
-export function curatedOverviewProblems(served: OverviewServed, shown: OverviewShown): string[] {
-  if (!served.curated) return [];
-  const problems: string[] = [];
-  if (served.lede === 0) problems.push("the curated page serves no lede");
-  else if (shown.lede !== served.lede) problems.push(`the lede shows ${shown.lede} of its ${served.lede} sentences`);
-  if (served.keyFacts === 0) problems.push("the curated page serves no key facts");
-  else if (shown.keyFacts !== served.keyFacts) problems.push(`the key facts show ${shown.keyFacts} of ${served.keyFacts}`);
-  return problems;
 }

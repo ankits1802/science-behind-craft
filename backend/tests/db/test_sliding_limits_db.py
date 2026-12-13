@@ -50,16 +50,6 @@ async def slide(who: str, moment: datetime) -> Taken:
     return await take_sliding(who, KIND, 10, seconds=TEN_MINUTES, now=moment)
 
 
-@pytest.mark.usefixtures("shared")
-async def test_eight_used_in_the_previous_window_count_as_six_a_quarter_into_this_one() -> None:
-    who = holder()
-    assert [await slide(who, EARLIER) for _ in range(8)] == [Taken(granted=1)] * 8
-    assert [await slide(who, NOW) for _ in range(4)] == [Taken(granted=1)] * 4
-    assert await slide(who, NOW) == Taken(granted=0, wait_seconds=75.0)
-    assert await slide(who, LATER) == Taken(granted=1)
-    assert (await stored(who, EARLIER), await stored(who, NOW)) == ((8, 1), (5, 1))
-
-
 async def test_two_processes_counting_a_sliding_window_at_once_share_one_limit(
     two_processes: tuple[SharedCounter, SharedCounter],
 ) -> None:

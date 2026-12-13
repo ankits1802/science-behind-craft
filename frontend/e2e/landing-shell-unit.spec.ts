@@ -213,10 +213,8 @@ test("the landing's first screen carries the collection's counts once, and the c
   expect(markup.match(/data-testid="landing-stats"/g)).toHaveLength(1);
 });
 
-test("the shells sit on ground with its grain showing, and the island navigation is gone", () => {
+test("the shells sit on ground with its grain showing, with no glass", () => {
   for (const file of ["components/shell/ShellFrame.tsx", "components/AppShell.tsx", "components/shell/ReadingShell.tsx", "components/landing/Landing.tsx", "components/auth/AuthShell.tsx"]) {
     expect(readFileSync(join(FRONTEND, file), "utf8"), file).not.toMatch(/bg-ground|bg-bg-0|backdrop-blur|GlassSurface|LiquidGlass/);
   }
-  for (const gone of ["BottomIslandNav.tsx", "IslandMoreSheet.tsx", "AppSearchHeader.tsx"]) expect(existsSync(join(FRONTEND, "components", "nav", gone)), gone).toBe(false);
-  for (const gone of ["ClothRibbon.tsx", "FourChemistries.tsx", "clothTile.tsx"]) expect(existsSync(join(FRONTEND, "components", "landing", gone)), gone).toBe(false);
 });

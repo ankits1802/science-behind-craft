@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { reviewQueuePageShape, type StructureItem, type StructureReview } from "@/lib/reviewQueueContract";
-import { KIND_LABELS, KIND_NOUNS, gateLine, kindTabs } from "@/lib/reviewQueueView";
+import { gateLine } from "@/lib/reviewQueueView";
 import { parseShape } from "@/lib/shape";
 import { checkLines, entryLines, speciesLine, STRUCTURE_KIND_LABELS, structureActions, targetLine, writesLine } from "@/lib/structureReviewView";
 
@@ -60,11 +60,6 @@ test("a structure proposal from the server is read with its item, and an unknown
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [wrong] })).toThrow();
   const extra = { ...ITEM, structure: { ...REVIEW, item: { ...NAME, gloss: "blue" } } };
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [extra] })).toThrow();
-});
-
-test("the structure tab carries its count and its own names", () => {
-  expect(kindTabs(parseShape(reviewQueuePageShape, PAGE)).at(-1)?.label).toBe("Structure (1)");
-  expect([KIND_LABELS.STRUCTURE, KIND_NOUNS.STRUCTURE]).toEqual(["Structure", "Structure proposal"]);
 });
 
 test("a native name carries its language and script for the page to set its face", () => {

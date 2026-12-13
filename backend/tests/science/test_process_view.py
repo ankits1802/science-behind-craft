@@ -26,14 +26,6 @@ from .golden_process import (
     stage_id,
 )
 
-BHATTI_LONG, BHATTI_SHORT = "seed-1d9afc2d4bdccca4d5b0", "seed-1833e19a424b6f9c5df7"
-
-
-def with_claims(records: ProcessRecords, *claims: str) -> ProcessRecords:
-    known = dict(records.claims)
-    known.update({claim_id(c): known_claim(c) for c in claims})
-    return replace(records, claims=known)
-
 
 def stage(process: CraftProcess, ordinal: int):
     return next(s for s in process.processes[0].stages if s.ordinal == ordinal)
@@ -65,28 +57,6 @@ def test_a_condition_without_shown_readings_and_a_reaction_without_shown_claims_
         craft_process(replace(records, claims={k: v for k, v in records.claims.items() if k not in gone})), 11
     )
     assert (red.conditions, red.reactions, red.materials) == ([], [], [])
-
-
-def test_readings_from_two_sources_far_apart_are_flagged() -> None:
-    records = with_claims(golden_records(), BHATTI_LONG, BHATTI_SHORT)
-    bath = ConditionRecord(
-        owner_id=stage_id(RED),
-        key="boiling",
-        label="Boiling with alizarin",
-        quantity="DURATION",
-        readings=(
-            ReadingRecord(
-                claim_id(BHATTI_SHORT), str(citation_id(BHATTI_SHORT, 2)), "about three hours", 3, 3, "hour"
-            ),
-            ReadingRecord(
-                claim_id(BHATTI_LONG), str(citation_id(BHATTI_LONG, 0)), "five to six hours", 5, 6, "hour"
-            ),
-        ),
-    )
-    red = stage(craft_process(replace(records, conditions=(*records.conditions, bath))), 11)
-    boiling = next(c for c in red.conditions if c.id.endswith(".boiling"))
-    assert [(r.min, r.max) for r in boiling.readings] == [(5.0, 6.0), (3.0, 3.0)]
-    assert boiling.sources_differ is True
 
 
 def test_a_temperature_outside_the_dye_envelope_is_shown_with_its_status() -> None:

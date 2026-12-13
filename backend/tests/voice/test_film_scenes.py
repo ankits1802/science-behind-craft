@@ -82,7 +82,7 @@ def test_the_scenes_hash_is_the_sha_256_of_the_prompt_version_and_each_scene_s_i
 
 @pytest.mark.parametrize(
     ("seconds", "bed"),
-    [([39, 6, 18, 19], 90.0), ([5], 30.0), ([29.9], 30.0), ([120], 120.0), ([120.1], 130.0), ([400], 180.0)],
+    [([39, 6, 18, 19], 90.0), ([5], 30.0), ([120], 120.0), ([120.1], 130.0), ([400], 180.0)],
 )
 def test_the_bed_is_the_film_rounded_up_to_ten_seconds_within_thirty_and_one_eighty(
     seconds: list[float], bed: float

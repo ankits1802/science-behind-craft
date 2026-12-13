@@ -1,4 +1,5 @@
 from collections.abc import AsyncIterator
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
@@ -10,11 +11,11 @@ from app.services.compose_components import ComposeDeps, compose_component
 from app.services.compose_held import About
 from app.services.compose_named import UNNAMED
 from app.services.compose_reads import craft_held
-from app.services.curation_import import import_curation
 from app.services.curation_keys import curated_id
 from app.sources.reference.pubchem import PubChemCompound
 
 from ..compose.held import CONFORMER_SDF
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
@@ -72,9 +73,9 @@ async def owned(session: AsyncSession, slug: str) -> set[object]:
 
 
 async def test_sanganeri_s_own_reactions_compose_its_player_and_cite_none_of_kutch_ajrakh_s_facts(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH, SANGANERI)
     result = await compose_component(session, ComposeDeps(), SANGANERI, "reaction_player", About())
     assert result.composed, result.missing
     (component,) = result.components
@@ -93,9 +94,9 @@ async def test_sanganeri_s_own_reactions_compose_its_player_and_cite_none_of_kut
 
 
 async def test_a_page_without_its_colours_after_is_told_what_to_propose_and_ajrakh_s_dips_in_its_own(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH, SANGANERI)
     refused = await compose_component(session, ComposeDeps(), SANGANERI, "dip_player", About())
     assert refused.components == ()
     assert any(
@@ -114,9 +115,9 @@ async def test_a_page_without_its_colours_after_is_told_what_to_propose_and_ajra
 
 
 async def test_a_compound_sanganeri_s_own_facts_name_is_composed_and_one_they_never_name_is_refused(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH, SANGANERI)
     deps = ComposeDeps(conformers=conformers, records=pubchem)
     found = await compose_component(session, deps, SANGANERI, "molecule_3d", About(compound=6293))
     assert found.composed, found.missing

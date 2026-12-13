@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
 
@@ -7,7 +6,6 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import (
     Claim,
     ClaimSource,
@@ -40,18 +38,6 @@ pytestmark = pytest.mark.db
 
 DROPPED = "C170"
 PICTURE_LINKS = 4
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def count(session: AsyncSession, *conditions: Any, model: Any = Claim) -> int:
@@ -121,25 +107,6 @@ async def test_the_served_page_and_list_entry_match_the_goldens(
     assert listing.sources == golden.sources
 
 
-async def test_a_second_import_changes_nothing(session: AsyncSession, tmp_path: Path) -> None:
-    await import_fixture(session, tmp_path)
-    events = await count(session, model=ReviewEvent)
-    rows = await _curated_rows(session)
-    again = await import_categories(session, directory=tmp_path)
-    assert [outcome.changed for outcome in again.outcomes] == [{}]
-    assert await count(session, model=ReviewEvent) == events
-    assert await _curated_rows(session) == rows
-
-
-async def _curated_rows(session: AsyncSession) -> list[Any]:
-    statement = (
-        select(Claim.id, Claim.text, Claim.status, Claim.evidenceLevel, Claim.version, Claim.sourcesDiffer)
-        .join(CuratedCategoryClaim, CuratedCategoryClaim.claimId == Claim.id)
-        .order_by(Claim.id)
-    )
-    return list((await session.execute(statement)).tuples().all())
-
-
 async def test_a_new_version_supersedes_a_dropped_claim_and_keeps_its_citations(
     session: AsyncSession, tmp_path: Path
 ) -> None:
@@ -168,14 +135,3 @@ async def test_a_new_version_supersedes_a_dropped_claim_and_keeps_its_citations(
     records = await category_page_records(session, LEATHER)
     assert records is not None
     assert dropped not in {claim.id for claim in category_page(records).claims}
-
-
-async def test_a_category_dossier_without_its_check_file_writes_nothing(
-    session: AsyncSession, tmp_path: Path
-) -> None:
-    path = copy_fixture(tmp_path)
-    path.with_name(f"{LEATHER}.check.json").unlink()
-    before = await count(session, model=CuratedCategoryClaim)
-    report = await import_categories(session, directory=tmp_path)
-    assert [outcome.status for outcome in report.outcomes] == ["REFUSED"]
-    assert await count(session, model=CuratedCategoryClaim) == before

@@ -40,6 +40,7 @@ No migration.
 |---|---|
 | The restrictions, their costs and the recommendations | the lead's audit, `.lead/data/audit/decisions-without-owner.md` |
 | The other lanes of the same reversal | decisions 0259 (roles), 0260 (research) and 0261 (pictures) |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Decision

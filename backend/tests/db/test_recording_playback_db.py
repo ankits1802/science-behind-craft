@@ -1,4 +1,3 @@
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
@@ -14,17 +13,11 @@ from app.services.recording_playback import (
     withdraw_playback_consent,
 )
 
-from .testimony_seed import Seeded, rolled_back_session, seed
+from .testimony_seed import Seeded, seed
 
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 29, 9, 0, tzinfo=UTC)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def approved(session: AsyncSession) -> Seeded:

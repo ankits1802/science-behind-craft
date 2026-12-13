@@ -161,25 +161,19 @@ async def test_without_a_configured_api_origin_the_link_is_the_only_way(
 
 
 @pytest.mark.parametrize(
-    ("tool_context", "arguments", "says"),
+    ("arguments", "says"),
     [
-        (context(None), {}, "needs a signed-in connection"),
-        (context(scopes=frozenset({READ_SCOPE})), {}, "needs the contribute scope"),
-        (context(), {"pictures": [upload(claim_ids=[])]}, "names the facts it shows"),
-        (
-            context(),
-            {"pictures": [upload(image_url="https://files.example.org/a.png")]},
-            "exactly one of them",
-        ),
-        (context(), {"declaration": DECLARATION | {"rights_confirmed": False}}, "declaration"),
-        (context(), {"pictures": []}, "pictures"),
+        ({"pictures": [upload(claim_ids=[])]}, "names the facts it shows"),
+        ({"pictures": [upload(image_url="https://files.example.org/a.png")]}, "exactly one of them"),
+        ({"declaration": DECLARATION | {"rights_confirmed": False}}, "declaration"),
+        ({"pictures": []}, "pictures"),
     ],
 )
-async def test_it_needs_sign_in_the_contribute_scope_and_a_well_formed_slot(
-    monkeypatch: pytest.MonkeyPatch, tool_context: ToolContext, arguments: dict[str, Any], says: str
+async def test_it_needs_a_well_formed_slot_and_declaration(
+    monkeypatch: pytest.MonkeyPatch, arguments: dict[str, Any], says: str
 ) -> None:
     seen = issuing(monkeypatch)
-    result = await call({"pictures": [upload()]} | arguments, tool_context)
+    result = await call({"pictures": [upload()]} | arguments, context())
     assert result["isError"] is True and says in result["content"][0]["text"]
     assert seen == []
 
@@ -199,16 +193,3 @@ async def test_a_slot_that_cannot_be_opened_refuses_that_picture_only(
         "This account holds 10 open upload links. Use one, or wait for them to expire."
     ] * 2
     assert reply["nextStep"].startswith("No picture was given and no upload was started")
-
-
-async def test_it_is_listed_as_one_open_world_write_in_the_pictures_group() -> None:
-    reply = await answer({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, context(None))
-    assert reply is not None
-    tools = {tool["name"]: tool for tool in reply["result"]["tools"]}
-    for name in ("start_image_upload", "give_image", "give_images"):
-        assert name not in tools
-    listed = tools["give_pictures"]
-    assert (listed["annotations"]["readOnlyHint"], listed["annotations"]["openWorldHint"]) == (False, True)
-    assert listed["_meta"]["kalavigyan/group"] == "pictures"
-    assert "single-use link" in listed["description"] and "30 minutes" in listed["description"]
-    assert mcp_picture_tools.GIVE_PICTURES.scope == CONTRIBUTE_SCOPE

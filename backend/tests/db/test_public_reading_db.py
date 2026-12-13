@@ -8,7 +8,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine, get_session
+from app.core.db import get_session
 from app.core.deps import get_current_user, get_optional_user
 from app.main import app
 from app.models import Claim, ClaimSource, Craft, User
@@ -53,18 +53,6 @@ CLAIM_READS = (
 NEVER_SHOWN = (RESTRICTED_CHUNK_QUOTE, RESTRICTED_SOURCE_QUOTE, GUARDED, WITHDRAWN)
 STUDENT = User(id=uuid.uuid4(), name="Asha", email="asha@example.com", role="STUDENT")
 RESEARCHER = User(id=uuid.uuid4(), name="Ravi", email="ravi@example.com", role="RESEARCHER")
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def hide_material(session: AsyncSession) -> None:
@@ -139,7 +127,7 @@ def term_lookup(store: SqlTermStore) -> TermLookup:
     )
 
 
-async def test_an_anonymous_reader_gets_a_student_s_reads_a_closed_short_quote_and_no_restricted_text(
+async def test_an_anonymous_reader_gets_a_student_s_reads_and_a_researcher_the_closed_quotes_and_no_one_restricted_text(
     session: AsyncSession,
 ) -> None:
     await hide_material(session)
@@ -151,12 +139,6 @@ async def test_an_anonymous_reader_gets_a_student_s_reads_a_closed_short_quote_a
         assert shown(anonymous.text, NEVER_SHOWN) == [], path
     page = await read(session, PAGE, None)
     assert shown(page.text, (CLOSED_QUOTE, CLOSED_ONLY)) == [CLOSED_QUOTE, CLOSED_ONLY]
-
-
-async def test_a_researcher_still_reads_the_closed_quotes_and_never_the_restricted_text(
-    session: AsyncSession,
-) -> None:
-    await hide_material(session)
     page = await read(session, PAGE, RESEARCHER)
     alum = await read(session, SHARED_ALUM, RESEARCHER)
     assert (page.status_code, alum.status_code) == (200, 200)

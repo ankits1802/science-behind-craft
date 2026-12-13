@@ -155,11 +155,3 @@ def test_a_tool_call_that_accepts_the_stream_is_answered_in_server_sent_events()
     assert reply["id"] == 4 and reply["result"]["isError"] is False
     assert len(reply["result"]["structuredContent"]["fields"]) == 16
     assert session.commits == 1
-
-
-def test_a_client_that_takes_only_json_still_gets_plain_json() -> None:
-    response = streaming_client(FakeSession()).post(
-        "/api/mcp", json=CALL, headers={"accept": "application/json"}
-    )
-    assert response.headers["content-type"].startswith("application/json")
-    assert response.json()["result"]["isError"] is False

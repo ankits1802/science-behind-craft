@@ -3,6 +3,7 @@ import uuid
 from typing import Any
 
 import pytest
+from fastapi import FastAPI
 from fastapi.routing import iter_route_contexts
 from fastapi.testclient import TestClient
 
@@ -280,13 +281,27 @@ def test_exactly_the_public_reads_take_the_optional_reader() -> None:
     assert {method for method, _path in PUBLIC_ROUTES} == {"GET"}
 
 
-@pytest.mark.parametrize("route", sorted(_classed(GUARDED_CLASSES)), ids=" ".join)
-def test_every_guarded_route_answers_401_to_an_anonymous_reader(route: tuple[str, str]) -> None:
-    method, path = route
+@pytest.fixture(scope="module")
+def anonymous_app() -> FastAPI:
     app = create_app()
     app.dependency_overrides[voice_call_enabled] = lambda: True
     app.dependency_overrides[artisan_conversation_enabled] = lambda: True
-    response = TestClient(app).request(method, re.sub(r"\{[^}]+\}", "1", path), json={})
+    return app
+
+
+@pytest.fixture(scope="module")
+def student_app() -> FastAPI:
+    app = create_app()
+    sign_in_as(app, lambda: STUDENT)
+    return app
+
+
+@pytest.mark.parametrize("route", sorted(_classed(GUARDED_CLASSES)), ids=" ".join)
+def test_every_guarded_route_answers_401_to_an_anonymous_reader(
+    route: tuple[str, str], anonymous_app: FastAPI
+) -> None:
+    method, path = route
+    response = TestClient(anonymous_app).request(method, re.sub(r"\{[^}]+\}", "1", path), json={})
     assert response.status_code == 401, route
 
 
@@ -300,9 +315,7 @@ def test_every_public_read_is_counted_and_only_the_named_assets_in_their_own_buc
 
 
 @pytest.mark.parametrize("route", sorted(ADMIN_ROUTES), ids=" ".join)
-def test_every_admin_route_refuses_a_signed_in_student(route: tuple[str, str]) -> None:
+def test_every_admin_route_refuses_a_signed_in_student(route: tuple[str, str], student_app: FastAPI) -> None:
     method, path = route
-    app = create_app()
-    sign_in_as(app, lambda: STUDENT)
-    response = TestClient(app).request(method, _filled(path), json={})
+    response = TestClient(student_app).request(method, _filled(path), json={})
     assert response.status_code == 403, route

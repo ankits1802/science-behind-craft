@@ -34,7 +34,7 @@ async def seeded_afresh(session: AsyncSession) -> int:
     return await store_seed_passages(session, data)
 
 
-async def test_the_seed_import_keeps_each_checked_quote_as_a_passage_of_its_source() -> None:
+async def test_the_seed_import_keeps_each_checked_quote_as_a_passage_its_craft_s_search_finds() -> None:
     async with rolled_back() as session:
         assert await seeded_afresh(session) > 0
         gi = (
@@ -51,11 +51,6 @@ async def test_the_seed_import_keeps_each_checked_quote_as_a_passage_of_its_sour
         assert wood and {row.acl for row in wood} == {"PUBLIC"}
         assert any(WOOD_PASSAGE in row.text and row.locator.startswith(WOOD_LOCATOR) for row in wood)
         assert await store_seed_passages(session, load_seed_claims()) == 0
-
-
-async def test_seeded_passages_are_found_for_their_craft() -> None:
-    async with rolled_back() as session:
-        await seeded_afresh(session)
         found = await StoredKnowledgeSearch(session, embed=FixedEmbedder()).search(
             KnowledgeQuery(craft_slug="Kutch-Ajrakh", text="GI specification of Kutch Ajrakh", mode="HYBRID")
         )

@@ -33,6 +33,13 @@ async def test_a_section_plan_names_its_field_and_the_experts_who_speak_to_it() 
     experts = "Experts: chemist, reading paper, book, compound record, encyclopedia, book chapter, gi journal, web page"
     assert f"Section: chemistry\n{experts}\n" in call["user"]
     assert "Queries: at most 1\n" in call["user"]
+    technologist = model_for()
+    asked = request(focus="PROCESS", seats=("ARTISAN", "TECHNOLOGIST"), depth="DETAILED")
+    await draft_plan(technologist, asked)
+    (call,) = technologist.calls
+    reads = "paper, government report, gi journal, book, book chapter, web page, other"
+    assert f"Experts: textile or ceramic technologist, reading {reads}\n" in call["user"]
+    assert "artisan" not in call["user"].casefold()
 
 
 async def test_a_section_researches_within_its_share() -> None:

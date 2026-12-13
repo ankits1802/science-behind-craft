@@ -24,7 +24,7 @@ async function held(page: Page, read: () => Promise<string | null>): Promise<boo
   return (await read()) === before;
 }
 
-test("a reaction player starts playing when it comes into view, from its first step, with one Pause", async ({ page }) => {
+test("a reaction player plays in view from its first step with one Pause; a step pressed while it plays is shown at once and it plays on from it; Pause holds it", async ({ page }) => {
   await opened(page, "allowed");
   const player = page.locator("figure.rp");
   const play = player.locator(".rp-play");
@@ -33,16 +33,6 @@ test("a reaction player starts playing when it comes into view, from its first s
   await expect(play).toHaveText("Pause");
   await expect(player).toHaveAttribute("data-step", "1");
   await expect(player.locator(".rp-status")).toHaveAttribute("aria-live", "off");
-  await expect(player).toHaveAttribute("data-step", "2", { timeout: 6000 });
-  await expect(player).toHaveAttribute("data-step", "1", { timeout: 6000 });
-});
-
-test("a step pressed while it plays is shown at once and the player plays on from it; Pause holds it", async ({ page }) => {
-  await opened(page, "allowed");
-  const player = page.locator("figure.rp");
-  const play = player.locator(".rp-play");
-  await centred(player);
-  await expect(play).toHaveAttribute("aria-pressed", "true");
   await player.locator(".rp-rail button").nth(1).click();
   await expect(player).toHaveAttribute("data-step", "2");
   await expect(play).toHaveAttribute("aria-pressed", "true");
@@ -138,19 +128,17 @@ test("a dip player plays its dips on its own in view, its one button pausing it"
   expect(await held(page, () => dip.getAttribute("data-dips"))).toBe(true);
 });
 
-for (const motion of SWITCHES) {
-  test(`under the ${motion} switch a dip player rests, and Dip again still steps one phase a press`, async ({ page }) => {
-    await opened(page, motion);
-    const dip = page.locator("figure.vat");
-    const button = dip.locator(".vat-dip");
-    await centred(dip);
-    expect(await held(page, () => dip.getAttribute("data-dips"))).toBe(true);
-    await expect(button).toHaveText("Dip again");
-    await expect(button).not.toHaveAttribute("aria-pressed", /.*/);
-    await button.click();
-    await expect(dip.locator(".vs").first()).toHaveAttribute("aria-current", "step");
-  });
-}
+test("under the system switch a dip player rests, and Dip again still steps one phase a press", async ({ page }) => {
+  await opened(page, "system");
+  const dip = page.locator("figure.vat");
+  const button = dip.locator(".vat-dip");
+  await centred(dip);
+  expect(await held(page, () => dip.getAttribute("data-dips"))).toBe(true);
+  await expect(button).toHaveText("Dip again");
+  await expect(button).not.toHaveAttribute("aria-pressed", /.*/);
+  await button.click();
+  await expect(dip.locator(".vs").first()).toHaveAttribute("aria-current", "step");
+});
 
 test("a stage player that is not Kutch Ajrakh's plays its stages in view and a stage pressed plays on from there", async ({ page }) => {
   await opened(page, "allowed");
@@ -212,16 +200,14 @@ test("a molecule turns slowly on its own in view, and holds still under the poin
   expect(await held(page, () => dial.getAttribute("aria-valuenow"))).toBe(true);
 });
 
-for (const motion of SWITCHES) {
-  test(`under the ${motion} switch a molecule rests at its angle and Turn turns it a quarter at once`, async ({ page }) => {
-    await opened(page, motion);
-    const molecule = page.locator(".mol[data-cid]");
-    const dial = molecule.locator(".mol-dial");
-    await centred(molecule);
-    expect(await held(page, () => dial.getAttribute("aria-valuenow"))).toBe(true);
-    await expect(molecule.locator(".mol-turn")).toHaveText("Turn");
-    const before = Number(await dial.getAttribute("aria-valuenow"));
-    await molecule.locator(".mol-turn").click();
-    await expect(dial).toHaveAttribute("aria-valuenow", String((before + 90) % 360));
-  });
-}
+test("under the system switch a molecule rests at its angle and Turn turns it a quarter at once", async ({ page }) => {
+  await opened(page, "system");
+  const molecule = page.locator(".mol[data-cid]");
+  const dial = molecule.locator(".mol-dial");
+  await centred(molecule);
+  expect(await held(page, () => dial.getAttribute("aria-valuenow"))).toBe(true);
+  await expect(molecule.locator(".mol-turn")).toHaveText("Turn");
+  const before = Number(await dial.getAttribute("aria-valuenow"));
+  await molecule.locator(".mol-turn").click();
+  await expect(dial).toHaveAttribute("aria-valuenow", String((before + 90) % 360));
+});

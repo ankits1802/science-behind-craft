@@ -7,7 +7,6 @@ from PIL import Image
 
 from app.core.errors import InvalidInput
 from app.research.image_intake_pixels import THUMBNAIL_SIDE, thumbnail
-from app.research.licences import ALL_RIGHTS_RESERVED, NO_DERIVATIVES, NON_COMMERCIAL, licence_restrictions
 from app.research.open_pictures import (
     AUTHOR_UNKNOWN,
     COMMONS,
@@ -176,18 +175,14 @@ def test_all_rights_reserved_unknown_and_missing_licences_are_refused_by_name(
     assert str(refused.value).startswith(says) and ACCEPTED in str(refused.value)
 
 
-def test_each_restriction_is_named_from_a_licence_s_name_or_address() -> None:
-    assert licence_restrictions("Attribution-NonCommercial License") == {NON_COMMERCIAL}
-    both = {NON_COMMERCIAL, NO_DERIVATIVES}
-    assert licence_restrictions("https://creativecommons.org/licenses/by-nc-nd/4.0/") == both
-    assert licence_restrictions("Attribution-NoDerivs License") == {NO_DERIVATIVES}
-    assert licence_restrictions("All rights reserved") == {ALL_RIGHTS_RESERVED}
-    assert licence_restrictions("CC BY-SA 4.0") == frozenset() == licence_restrictions(None)
-
-
-@pytest.mark.parametrize("author", [None, "", "   ", "Unknown author", "anonymous", HIDDEN_MARKS])
 @pytest.mark.parametrize(
-    "licence", ["CC BY-SA 4.0", "CC BY 2.0", "https://creativecommons.org/licenses/by/4.0/"]
+    ("author", "licence"),
+    [
+        (None, "CC BY-SA 4.0"),
+        ("   ", "CC BY 2.0"),
+        ("Unknown author", "https://creativecommons.org/licenses/by/4.0/"),
+        (HIDDEN_MARKS, "CC BY-SA 4.0"),
+    ],
 )
 def test_a_picture_whose_licence_asks_for_an_author_and_names_none_is_refused(
     author: str | None, licence: str
@@ -196,14 +191,13 @@ def test_a_picture_whose_licence_asks_for_an_author_and_names_none_is_refused(
         credited_author(author, licence=licence)
 
 
-@pytest.mark.parametrize("author", [None, "", "Unknown", "anonymous", HIDDEN_MARKS])
 @pytest.mark.parametrize(
-    "licence",
+    ("author", "licence"),
     [
-        "CC0 1.0",
-        "Public Domain Mark 1.0",
-        "Public domain",
-        "https://creativecommons.org/publicdomain/zero/1.0/",
+        (None, "CC0 1.0"),
+        ("Unknown", "Public Domain Mark 1.0"),
+        ("anonymous", "Public domain"),
+        (HIDDEN_MARKS, "https://creativecommons.org/publicdomain/zero/1.0/"),
     ],
 )
 def test_a_public_domain_or_cc0_picture_with_no_author_is_credited_author_unknown(

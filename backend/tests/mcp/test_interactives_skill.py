@@ -95,13 +95,6 @@ def test_each_copy_of_the_skill_holds_only_the_served_files(folder: Path) -> Non
     assert held == set(SERVED)
 
 
-def test_the_skill_names_itself_for_agents_that_load_skills() -> None:
-    head = skill_file_text(ENTRY_URI).split("---")[1]
-    assert f"name: {SKILL}" in head and "description:" in head
-    assert skill_file_text(FLAGSHIPS_URI).startswith("# The family flagships\n\n")
-    assert skill_file_text(STORYBOARD_URI).startswith("# The storyboard of a flagship\n\n")
-
-
 async def test_each_file_is_a_resource_read_back_whole_with_its_place_on_the_site() -> None:
     listed = {resource["uri"]: resource for resource in (await result("resources/list"))["resources"]}
     for name in SERVED:

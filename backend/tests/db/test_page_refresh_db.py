@@ -25,18 +25,10 @@ from app.services.page_refresh_jobs import (
 )
 from app.services.page_refresh_run import run_refresh_job
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 19, 12, tzinfo=UTC)
 SLUG = "Page-Refresh-Test-Craft"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def person(session: AsyncSession, role: str) -> User:

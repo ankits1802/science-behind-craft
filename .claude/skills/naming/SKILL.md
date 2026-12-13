@@ -77,7 +77,7 @@ Portal_Entity_Date[_Time]_Place_Craft_Subject_What[_Sequence][_n].ext
 
 | What | Kept true by |
 |---|---|
-| Names built by both sides agree | `shared/naming-golden.json`, read by `backend/tests/media/test_naming.py` and `frontend/e2e/production-checks-unit.spec.ts` |
+| Names built by both sides agree | `shared/naming-golden.json`, read by `backend/tests/media/test_naming.py` and `frontend/e2e/naming-unit.spec.ts` |
 | A stored file's key | `backend/tests/field_voices/test_field_image_names.py` and the other tests that read the same golden |
 
 Re-read it when the convention document changes, or a new kind of name is generated.

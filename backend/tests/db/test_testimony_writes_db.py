@@ -1,6 +1,6 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import pytest
 from sqlalchemy import func, select
@@ -27,17 +27,11 @@ from app.services.testimony_readback import refreshed_document
 from app.services.testimony_store import approved_quotes, quote_states
 from app.services.testimony_writes import ContributionEdit
 
-from .testimony_seed import TURN_TEXT, RecordedObjects, Seeded, rolled_back_session, seed
+from .testimony_seed import TURN_TEXT, RecordedObjects, Seeded, seed
 
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 18, 9, 0, tzinfo=UTC)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def approved(session: AsyncSession, seeded: Seeded) -> ArtisanContribution:
@@ -61,10 +55,7 @@ async def erased(session: AsyncSession, claim_id: object) -> tuple[object, ...]:
     return tuple((await session.execute(found)).one())
 
 
-async def test_approval_writes_one_testimony_source(session: AsyncSession) -> None:
-    seeded = await seed(session)
-    await approved(session, seeded)
-    await session.flush()
+async def assert_one_testimony_source(session: AsyncSession, seeded: Any) -> None:
     source = await session.get(Source, seeded.conversation.sourceId)
     assert source is not None
     assert (source.kind, source.origin, source.sensitivity, source.storage) == (
@@ -80,12 +71,7 @@ async def test_approval_writes_one_testimony_source(session: AsyncSession) -> No
     assert source.externalIds == {"kalavigyan": {"conversationId": str(seeded.conversation.id)}}
 
 
-async def test_approval_writes_the_claim_its_citation_and_the_records(session: AsyncSession) -> None:
-    seeded = await seed(session)
-    item = await approved(session, seeded)
-    await session.flush()
-    claim = await session.get(Claim, item.claimId)
-    assert claim is not None
+async def assert_an_artisan_claim(session: AsyncSession, claim: Claim, seeded: Any) -> None:
     assert (claim.origin, claim.evidenceLevel, claim.sensitivity, claim.status) == (
         "ARTISAN",
         "PROVISIONAL",
@@ -103,6 +89,17 @@ async def test_approval_writes_the_claim_its_citation_and_the_records(session: A
         "ATTRIBUTE_REQUIRED",
         "artisan-testimony",
     )
+
+
+async def test_approval_writes_one_testimony_source_the_claim_its_citation_and_the_records(
+    session: AsyncSession,
+) -> None:
+    seeded = await seed(session)
+    item = await approved(session, seeded)
+    await session.flush()
+    claim = await session.get(Claim, item.claimId)
+    assert claim is not None
+    await assert_an_artisan_claim(session, claim, seeded)
     cite = await session.scalar(select(ClaimSource).where(ClaimSource.claimId == claim.id))
     assert cite is not None
     assert (cite.quote, cite.locator, cite.quoteCheck, cite.relation, cite.foundBy) == (
@@ -119,6 +116,7 @@ async def test_approval_writes_the_claim_its_citation_and_the_records(session: A
     assert seeded.contribution.quote not in str(audit.detail)
     assert (item.status, item.englishSource, item.version) == ("APPROVED", "REVIEWED", 2)
     assert item.corroboratingClaimIds == [seeded.fact_claim]
+    await assert_one_testimony_source(session, seeded)
 
 
 async def consented(session: AsyncSession, seeded: Seeded, *, withdrawn: bool = False) -> None:

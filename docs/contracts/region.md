@@ -337,7 +337,7 @@ RiverTrace {datasetCode: "HYDRORIVERS_1_0", mainRiv, reachIds[] (>= 1), district
   read and its connection released before the bucket is read; files are kept in a per-process
   cache by hash. `shared/river.topology.golden.json` is a hand-made placeholder basin as the geo
   ETL writes it (reproduced by `etl/geo/tests/test_rivers.py`, parsed by
-  `e2e/river-topology-golden-unit.spec.ts` and drawn by the place renderer specs);
+  `e2e/river-topology-unit.spec.ts` and drawn by the place renderer specs);
   `shared/river.kachchh.golden.json` is the loaded Khari's basin file, the phase B fixture's river
   (decision 0160). The client draws
   the path's reaches from it with the districts from its district shapes, the boundary caption
@@ -396,7 +396,7 @@ under `CLIMATE`, and the state aggregates leave them out (`STATE_AGGREGATIONS` n
 | The headline set | `backend/tests/geo/test_headline.py` |
 | The stored state series and the load's refresh | `backend/tests/geo/test_state_values.py`, `backend/tests/db/test_state_values_db.py`, `etl/geo/tests/test_load.py` and `backend/tests/contracts/test_region_contract.py` |
 | The two rules that follow the ETL | `etl/geo/tests/test_region_rules.py` and `backend/tests/geo/test_aggregation.py` |
-| Rivers, their traces and topology files | `backend/tests/geo/test_river_trace.py`, `test_river_routes.py`, `backend/tests/db/test_rivers_db.py`, `etl/geo/tests/test_rivers.py` and `frontend/e2e/river-topology-golden-unit.spec.ts` |
+| Rivers, their traces and topology files | `backend/tests/geo/test_river_trace.py`, `test_river_routes.py`, `backend/tests/db/test_rivers_db.py`, `etl/geo/tests/test_rivers.py` and `frontend/e2e/river-topology-unit.spec.ts` |
 | Monthly rainfall and climate trends | `backend/tests/geo/test_rainfall.py` and `test_climate_trends.py` |
 | The map's layers on the client | `frontend/e2e/map-layers-unit.spec.ts` and the other `map-*-unit.spec.ts` |
 

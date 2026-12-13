@@ -9,7 +9,7 @@ import pytest
 from app.core.errors import InvalidInput
 from app.models import answer_gaps as gap_rows
 from app.models.enums import DISCIPLINES
-from app.research.open_work import TASK_KINDS, TASK_PROMPTS, parse_task_key
+from app.research.open_work import TASK_KINDS, parse_task_key
 from app.research.open_work_gap_keys import gap_detail, gap_id, is_gap_detail
 from app.research.open_work_gaps import (
     ANSWER_MIN_SIMILARITY,
@@ -181,11 +181,6 @@ def test_a_gap_key_names_its_group_and_parses_as_an_open_work_key() -> None:
     assert gap_id("gap-123") is None and not is_gap_detail(f"gap-{GAP.hex.upper()}")
     with pytest.raises(InvalidInput):
         parse_task_key("ANSWER_GAP:craft:Kutch-Ajrakh:gap-123")
-
-
-def test_the_new_kind_is_researched_as_a_field() -> None:
-    assert TASK_KINDS[-1] == "ANSWER_GAP"
-    assert TASK_PROMPTS["ANSWER_GAP"] == "research_field"
 
 
 def test_the_site_parses_every_task_kind_and_offers_the_new_one_with_the_fact_tasks() -> None:

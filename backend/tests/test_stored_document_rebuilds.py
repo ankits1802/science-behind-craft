@@ -130,7 +130,3 @@ async def test_a_refresh_the_web_did_not_confirm_drops_nothing_and_leaves_the_ve
     quiet = patched(monkeypatch, outcome=Rebuilt.UNCHANGED)
     await rebuilds.rebuild_wanted("category", "Metal-Craft-Category")
     assert (quiet.refreshed, quiet.dropped) == ([], [])
-
-
-def test_a_rebuilt_document_moved_only_when_it_was_built_changed_or_removed() -> None:
-    assert [outcome.value for outcome in Rebuilt if outcome.moved] == ["built", "changed", "removed"]

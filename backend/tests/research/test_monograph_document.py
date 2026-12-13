@@ -65,11 +65,8 @@ def test_a_spec_for_an_unknown_component_or_both_ways_at_once_is_refused() -> No
         document(specs={LABEL: {}}, fragments={LABEL: "<figure></figure>"})
 
 
-def test_a_specs_file_name_replaces_the_labels_slashes() -> None:
+def test_a_spec_s_and_a_fragment_s_file_names_replace_the_label_s_slashes() -> None:
     assert spec_file_name(LABEL) == "kutch-ajrakh__chemistry__alum-player.json"
-
-
-def test_a_fragments_file_name_replaces_the_labels_slashes() -> None:
     assert fragment_file_name(LABEL) == "kutch-ajrakh__chemistry__alum-player.html"
 
 

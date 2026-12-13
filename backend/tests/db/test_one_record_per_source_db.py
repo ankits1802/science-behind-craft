@@ -1,6 +1,7 @@
 import uuid
 from collections.abc import AsyncIterator
 from datetime import UTC, datetime
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -14,15 +15,14 @@ from app.services import review_queue_decisions as decisions
 from app.services.claim_seed import seed_claims, seed_id
 from app.services.curated_compounds import linked_compounds
 from app.services.curated_index import IndexMaterial
-from app.services.curation_import import import_curation
 from app.services.curation_keys import curated_id
 from app.services.live_source_store import source_for
 from app.services.source_identity import canonical_address
 
 from ..research.fixtures import evidence_item
 from ..structure.pages import PAGE_URL
+from .shared_works import imported_only
 from .structure_seed import NOW, People, proposed, seeded_session
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -43,12 +43,6 @@ def source(
     name: str, url: str | None, *, kind: str = "WEB_PAGE", title: str | None = None, **given: Any
 ) -> Source:
     return Source(id=key(name), kind=kind, title=title or name, url=url, **given)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def held(session: AsyncSession, url: str) -> list[uuid.UUID]:
@@ -128,9 +122,10 @@ async def test_seeding_one_page_twice_stores_one_record_both_claims_cite(session
     assert cited.all() == [seed_id("source", "kv-one-record:S1")] * 2
 
 
-async def test_every_dossier_citing_one_registry_file_cites_its_one_record(session: AsyncSession) -> None:
-    report = await import_curation(session)
-    assert report.refused == []
+async def test_every_dossier_citing_one_registry_file_cites_its_one_record(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    await imported_only(session, tmp_path, *REGISTRY_CITES)
     (record,) = await held(session, REGISTRY)
     for slug, claims in REGISTRY_CITES.items():
         ids = [curated_id(slug, claim) for claim in claims]
@@ -138,9 +133,10 @@ async def test_every_dossier_citing_one_registry_file_cites_its_one_record(sessi
         assert record in set(cited.all()), slug
 
 
-async def test_the_chapters_of_one_book_at_one_address_stay_three_records(session: AsyncSession) -> None:
-    report = await import_curation(session)
-    assert report.refused == []
+async def test_the_chapters_of_one_book_at_one_address_stay_three_records(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    await imported_only(session, tmp_path, "Cane-Bamboo-Craft")
     book = "https://www.fao.org/3/y2783e/y2783e.pdf"
     chapters = await session.scalars(
         select(Source.id).where(Source.canonicalUrl == book, Source.kind == "BOOK_CHAPTER")

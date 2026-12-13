@@ -9,6 +9,7 @@ Date: 2026-11-18. Status: accepted. Extends decision 0029.
 | For | Read |
 |---|---|
 | What it builds on | [0029 E2E against production, on dispatch, as one Researcher account](0029-e2e-production-run.md): the Professor and Admin screens it left not covered |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

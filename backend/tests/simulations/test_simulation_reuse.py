@@ -7,7 +7,6 @@ from app.research.knowledge_pieces import KnowledgePiece, PieceSlot, knowledge_p
 from app.research.piece_reuse import SIMULATION_FACETS, reusable_simulation, with_simulation
 from app.services.block_builders import BLOCK_BUILDERS, BlockBuilders, BuilderEntry
 from app.services.piece_lookup import view_states
-from app.services.piece_store import storable
 from app.services.simulation_builder import SIMULATION_WAIT_SECONDS, SimulationBuilder
 
 from ..answering.test_block_builders import CARD, CARD_SOURCES, FakeBuilder, ask
@@ -16,7 +15,6 @@ from .fixtures import (
     STORED_AT,
     WATER_CLAIM,
     build_ask,
-    golden_block,
     stored_simulation,
     water_view,
 )
@@ -68,12 +66,6 @@ def test_a_reused_section_shows_its_stored_explainer_after_its_prose() -> None:
     hidden = simulation.model_copy(update={"hidden_at": BUILT_AT})
     assert with_simulation((prose,), [hidden], depth="EXPERT", current=current) == (prose,)
     assert with_simulation((prose,), [], depth="EXPERT", current=current) == (prose,)
-
-
-def test_a_placed_piece_is_never_stored_again() -> None:
-    marker = ReuseMarker(piece_id=uuid.uuid4(), stored_at=STORED_AT)
-    assert storable(golden_block())
-    assert not storable(golden_block(reuse=marker.model_dump(mode="json", by_alias=True)))
 
 
 def test_the_simulation_builder_joins_mechanism_fields_and_may_place_a_stored_piece() -> None:

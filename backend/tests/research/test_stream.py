@@ -123,13 +123,6 @@ def test_the_wire_refuses_uncited_sentences_and_unknown_events() -> None:
         stream.event_frame("ping", {})
 
 
-@pytest.mark.parametrize("name", ["match", "section", "sentence", "reaction"])
-def test_the_retired_events_are_no_longer_on_the_wire(name: str) -> None:
-    assert name not in stream.STREAM_EVENTS
-    with pytest.raises(InvalidInput):
-        stream.event_frame(name, {})
-
-
 def test_the_retired_resolving_step_is_refused() -> None:
     assert stream.STATUS_STEPS == (
         "PLANNING",

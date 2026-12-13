@@ -31,33 +31,10 @@ from app.core.roles import (
     requires_two_factor,
     role_rank,
 )
-from app.services.app_settings import DEFAULTS, ROLE_DAILY_USD
 
 SHARED_ROLES = Path(__file__).resolve().parents[2] / "shared" / "roles.json"
 
 LADDER = (STUDENT, ARTISAN, RESEARCHER, PROFESSOR, ADMIN, MASTER_ADMIN)
-
-
-def test_role_ranks_match_plan() -> None:
-    assert ROLE_RANK == {
-        MASTER_ADMIN: 60,
-        ADMIN: 50,
-        PROFESSOR: 40,
-        RESEARCHER: 30,
-        ARTISAN: 18,
-        STUDENT: 15,
-    }
-
-
-def test_role_labels() -> None:
-    assert ROLE_LABELS == {
-        MASTER_ADMIN: "Master Admin",
-        ADMIN: "Admin",
-        PROFESSOR: "Professor",
-        RESEARCHER: "Researcher",
-        ARTISAN: "Artisan",
-        STUDENT: "Student",
-    }
 
 
 def test_unknown_role_has_no_rank() -> None:
@@ -252,27 +229,17 @@ def test_daily_allowances_follow_the_table_when_one_is_set() -> None:
     assert daily_allowance(STUDENT, "VIDEO") == 0
     assert daily_allowance(PROFESSOR, "VIDEO") == 10
     assert daily_allowance(MASTER_ADMIN, "VIDEO") is None
+    assert [daily_allowance(ADMIN, resource) for resource in ("VOICE_SECONDS", "IMAGE", "VIDEO")] == [
+        3600,
+        100,
+        20,
+    ]
 
 
 @pytest.mark.usefixtures("allowances_an_owner_might_set")
 def test_artisans_have_no_allowance_cap_and_do_not_fall_back_to_students() -> None:
     for resource in ("VOICE_SECONDS", "IMAGE", "VIDEO"):
         assert daily_allowance(ARTISAN, resource) is None
-
-
-@pytest.mark.usefixtures("allowances_an_owner_might_set")
-def test_admin_daily_allowances_when_set() -> None:
-    assert daily_allowance(ADMIN, "VOICE_SECONDS") == 3600
-    assert daily_allowance(ADMIN, "IMAGE") == 100
-    assert daily_allowance(ADMIN, "VIDEO") == 20
-
-
-def test_artisans_have_their_own_rows_and_no_cap_in_them() -> None:
-    assert [daily_allowance(ARTISAN, resource) for resource in ("VOICE_SECONDS", "IMAGE", "VIDEO")] == [
-        None
-    ] * 3
-    assert DEFAULTS[ROLE_DAILY_USD][ARTISAN] is None
-    assert set(DEFAULTS[ROLE_DAILY_USD]) == set(ROLE_RANK)
 
 
 def refusal(call: object, *args: object) -> HTTPException:

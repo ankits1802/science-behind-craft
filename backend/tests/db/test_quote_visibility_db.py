@@ -70,6 +70,9 @@ async def test_a_closed_page_s_short_quote_is_shown_to_every_reader_and_its_pass
     assert [(c["sourceId"], c["quote"], c["evidence"]) for c in public[UNLINKED].citations] == [
         (str(CLOSED_PAGE), CLOSED_QUOTE, "QUOTED")
     ]
+    assert public[UNLINKED].readable_citation_ids() == frozenset(
+        str(c["id"]) for c in public[UNLINKED].citations
+    )
     assert CLOSED_TEXT not in repr(public)
     assert CLOSED_PAGE in sources
     assert [(c["quote"], c["evidence"]) for c in public[UNQUOTED].citations] == [(None, "INFERRED")]

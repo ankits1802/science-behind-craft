@@ -3,7 +3,7 @@ import logging
 
 import pytest
 
-from app.geo.climate import TREND_DATASETS, climate_trends
+from app.geo.climate import climate_trends
 from app.geo.records import DatasetRecord, ValueRecord
 from app.research.blocks_climate import TREND_SIGNIFICANCE
 from app.research.blocks_place import DistrictRef
@@ -115,7 +115,3 @@ def test_significance_is_the_contract_s_threshold() -> None:
         for v in kachchh_rain()
     ]
     assert climate_trends([KACHCHH], at, {CHIRPS: dataset(CHIRPS)}).trends[0].significant is False
-
-
-def test_each_trend_variable_reads_its_own_dataset() -> None:
-    assert dict(TREND_DATASETS) == {"annual_precipitation": CHIRPS, "annual_mean_temperature": GHCN}

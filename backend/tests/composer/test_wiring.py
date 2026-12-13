@@ -9,7 +9,7 @@ from app.composer.prompt import COMPOSE_SYSTEM_PROMPT, compose_schema
 from app.core.errors import NEXT_ROUTE_KINDS
 from app.providers import router
 from app.providers.base import ProviderError
-from app.providers.catalogue import DEFAULT_ROUTES, AiProvider, AiTask
+from app.providers.catalogue import AiTask
 from app.providers.registry import build_adapter
 from app.providers.structured import router_structured_model
 
@@ -36,13 +36,6 @@ async def test_the_composer_runs_through_the_router_compose_task(monkeypatch: py
     assert call["system"] == COMPOSE_SYSTEM_PROMPT
     assert call["json_schema"] == compose_schema()
     assert call["principal"] == principal
-
-
-def test_compose_routes_to_sonnet_first_and_gemini_next() -> None:
-    assert DEFAULT_ROUTES[AiTask.COMPOSE][:2] == (
-        (AiProvider.ANTHROPIC, "claude-sonnet-5-5"),
-        (AiProvider.GEMINI, "gemini-3.8-flash"),
-    )
 
 
 def test_a_missing_sonnet_key_moves_the_router_to_the_next_route() -> None:

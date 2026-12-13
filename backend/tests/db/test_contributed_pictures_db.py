@@ -1,6 +1,6 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
+from pathlib import Path
 from typing import Any
 
 import pytest
@@ -9,34 +9,30 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import Craft, ImageContribution, MediaAsset, User
 from app.research.image_contributions import IMAGE_TERMS_VERSION
 from app.services import image_contributions as images, knowledge_view
-from app.services.category_import import import_categories
 from app.services.contributed_pictures import approved_pictures, shown_picture
 from app.services.craft_page_snapshots import served_page
 from app.services.craft_page_stamp import page_stamp
-from app.services.curation_import import import_curation
 
 from ..contracts.golden import golden_json
-from .testimony_seed import rolled_back_session
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
 AJRAKH = "Kutch-Ajrakh"
+TEXTILES = "Textiles-Based-Craft-Category"
 NOW = datetime.now(UTC)
 TOOL = "ChatGPT, gpt-image-1"
 
 
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
-
-
-async def ajrakh(session: AsyncSession) -> Craft:
-    assert (await import_curation(session)).refused == []
-    assert (await import_categories(session)).refused == []
+async def stored_craft(session: AsyncSession) -> Craft:
     craft = await knowledge_view.resolve_craft(session, AJRAKH)
     assert craft is not None
     return craft
+
+
+async def ajrakh(session: AsyncSession, folder: Path) -> Craft:
+    await imported_only(session, folder, AJRAKH, categories=(TEXTILES,))
+    return await stored_craft(session)
 
 
 def history_fact() -> uuid.UUID:
@@ -95,7 +91,7 @@ async def contributed(
 async def test_only_the_craft_s_approved_shared_pictures_are_read_in_approval_order(
     session: AsyncSession,
 ) -> None:
-    craft = await ajrakh(session)
+    craft = await stored_craft(session)
     contributor = await person(session, "RESEARCHER")
     later = await contributed(
         session, craft, contributor, status="APPROVED", reviewedAt=NOW + timedelta(hours=1)
@@ -113,8 +109,10 @@ async def test_only_the_craft_s_approved_shared_pictures_are_read_in_approval_or
     assert await shown_picture(session, uuid.uuid4()) is None
 
 
-async def test_approving_a_picture_moves_the_stamp_and_places_it_on_the_page(session: AsyncSession) -> None:
-    craft = await ajrakh(session)
+async def test_approving_a_picture_moves_the_stamp_and_places_it_on_the_page(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    craft = await ajrakh(session, tmp_path)
     contributor, admin = await person(session, "RESEARCHER"), await person(session, "ADMIN")
     before = await page_stamp(session, craft, "OPEN")
     picture = await contributed(

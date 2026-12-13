@@ -7,9 +7,8 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.api.routes.craft_monograph import DocumentAsk, served_document
 from app.core.db import get_engine
-from app.models import ArticleSection, Craft, StoredDocumentVersion, User
+from app.models import ArticleSection, StoredDocumentVersion, User
 from app.research.page_layout import LayoutWrite
 from app.services import stored_documents
 from app.services.app_settings import set_value
@@ -176,26 +175,6 @@ async def test_a_rebuild_keeps_the_version_it_replaces_readable_and_keeps_nothin
     assert await superseded_copy(session, subject, SECTIONS_VERSION, language="hi") is None
     assert await rebuild_document(session, subject, now=NOW + timedelta(hours=1)) == Rebuilt.UNCHANGED
     assert await kept_versions(session) == 1
-
-
-async def test_a_page_drawn_at_the_version_a_rebuild_replaced_still_reads_it_and_an_unknown_one_reads_none(
-    session: AsyncSession,
-) -> None:
-    subject = await craft(session)
-    first = await stored_copy(session, subject)
-    assert first is not None
-    await laid_out(session)
-    assert await rebuild_document(session, subject, now=NOW) == Rebuilt.CHANGED
-    row = await session.get(Craft, CRAFT)
-    assert row is not None
-    earlier = await served_document(session, row, DocumentAsk(language="en", version=SECTIONS_VERSION))
-    assert earlier is not None
-    assert (earlier.text, earlier.version, earlier.etag) == (first.text, SECTIONS_VERSION, first.etag)
-    latest = await served_document(session, row, DocumentAsk(language="en"))
-    assert latest is not None and latest.version == SECTIONS_VERSION + 1
-    assert (
-        await served_document(session, row, DocumentAsk(language="en", version=SECTIONS_VERSION + 5)) is None
-    )
 
 
 async def test_a_withdrawn_page_takes_its_superseded_versions_with_it(session: AsyncSession) -> None:

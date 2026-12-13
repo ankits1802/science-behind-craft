@@ -100,13 +100,6 @@ test("zoom levels are the five scales and a timeline cites its boundary row", ()
   expect(() => parsed("timeline_map", { ...raw, geometry: [[31.2, 30.0]] })).toThrow(ShapeError);
 });
 
-test("every citation in the fixture names a listed source", () => {
-  const listed = new Set(FIXTURE.sources.map((source) => source.id));
-  const cited = JSON.stringify(FIXTURE.sections).match(/"sourceId":"[0-9a-f-]{36}"/g) ?? [];
-  expect(cited.length).toBeGreaterThan(0);
-  for (const entry of cited) expect(listed.has(entry.slice(12, -1))).toBe(true);
-});
-
 test("the film score is read only for the answer and language asked", () => {
   const answerId = String(SCORE.answerId);
   const score = checkedFilmScore(structuredClone(SCORE), answerId, "en");

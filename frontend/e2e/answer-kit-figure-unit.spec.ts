@@ -100,23 +100,6 @@ for (const width of WIDTHS) {
   });
 }
 
-test("the vat figure's motion plays only when pressed and never under either reduced-motion switch", async ({ page }) => {
-  const body = drawn(figures()[0]);
-  const names = () => page.evaluate(() => [...document.querySelectorAll("[data-kit-move]")].map((node) => getComputedStyle(node).animationName));
-  const play = () => page.evaluate(() => document.querySelectorAll("[data-kit-move]").forEach((node) => node.setAttribute("data-playing", "")));
-  await page.setContent(answerPage(body));
-  expect(await names()).toEqual(["none", "none"]);
-  await play();
-  expect(await names()).toEqual(["kv-dip", "kv-dip"]);
-  await page.setContent(answerPage(body, 'data-reduced-motion="true"'));
-  await play();
-  expect(await names()).toEqual(["none", "none"]);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setContent(answerPage(body));
-  await play();
-  expect(await names()).toEqual(["none", "none"]);
-});
-
 test("the frame names the design's tokens a generated explainer uses and the channels they read", () => {
   const html = '<style>.kv{color:var(--ink-1);background:var(--chart-series)}</style>';
   expect(frameTokenNames(html)).toEqual(["--sunk", "--ink-1", "--font-ui", "--chart-series"]);
@@ -134,7 +117,7 @@ test("the frame names the design's tokens a generated explainer uses and the cha
   expect(sandboxDocument(html, [], { tokens: {}, reducedMotion: false }).startsWith('<!doctype html><html lang="en"><head>')).toBe(true);
 });
 
-test("inside the frame the tokens resolve and nothing moves under either switch", async ({ page }) => {
+test("inside the frame the tokens resolve, and with motion allowed the explainer's own motion runs", async ({ page }) => {
   const html = '<style>.kv{color:var(--ink-1);transition:color 1s ease;animation:spin 2s infinite}@keyframes spin{to{opacity:1}}</style><p class="kv">Still</p>';
   const tokens = { "--ink-1": "rgb(28, 26, 23)", "--sunk": "rgb(239, 233, 221)", "--font-ui": "sans-serif" };
   const read = () => page.evaluate(() => {
@@ -144,9 +127,4 @@ test("inside the frame the tokens resolve and nothing moves under either switch"
   });
   await page.setContent(sandboxDocument(html, [], { tokens, reducedMotion: false }));
   expect(await read()).toEqual(["rgb(28, 26, 23)", "spin", "1s", "rgb(239, 233, 221)"]);
-  await page.setContent(sandboxDocument(html, [], { tokens, reducedMotion: true }));
-  expect((await read()).slice(1, 3)).toEqual(["none", "0s"]);
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.setContent(sandboxDocument(html, [], { tokens, reducedMotion: false }));
-  expect((await read()).slice(1, 3)).toEqual(["none", "0s"]);
 });

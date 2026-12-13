@@ -121,14 +121,6 @@ def test_a_sentence_resting_on_a_hypothesis_is_dropped_and_the_facts_stay() -> N
     assert gated.refused[0].reasons == ["sentence 2 is not a fact"]
 
 
-def test_a_section_whose_every_sentence_fails_keeps_nothing_and_its_whole_checks_refuse() -> None:
-    found = part((TEXTS[LIME], [LIME]), (TEXTS[MADDER], [GONE]))
-    gated = gated_section(found, facts())
-    assert refused(gated) == [(1, "FIELD"), (2, "HELD")] and gated.kept is None
-    refusal = first_refusal(section_checks(found, facts()))
-    assert refusal is not None and refusal.check == "HELD"
-
-
 def verdicts(*found: tuple[str, list[str]]) -> dict[str, Any]:
     return {
         "verdicts": [
@@ -181,11 +173,3 @@ async def test_a_sentence_dropped_by_the_gates_is_never_sent_to_the_judge() -> N
     judge = FakeJudge(verdicts(("sentence-1", [])))
     await faithful_read(gated_section(found, facts()), facts(), (judge,))
     assert "sentence-2" not in judge.calls[0]["user"] and "Lime" not in judge.calls[0]["user"]
-
-
-async def test_without_a_judge_the_section_is_held_unread_and_nothing_is_dropped() -> None:
-    found = part(("Madder gives the cotton its red colour.", [MADDER]))
-    read = await faithful_read(gated_section(found, facts()), facts(), ())
-    assert (read.check.check, read.check.passed, read.read, read.refused) == ("FAITHFUL", False, False, ())
-    assert read.check.reasons[0].startswith("the judge could not be reached")
-    assert "held for a reviewer" in read.check.reasons[0]

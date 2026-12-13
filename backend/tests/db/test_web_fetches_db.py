@@ -8,7 +8,6 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import WebFetch
 from app.services.web_fetches import web_fetch_recorder, write_web_fetch
 from app.sources.fetcher_client import FetchRecord
@@ -20,18 +19,6 @@ MIRROR = "https://mirror.example.net/test-web-fetches/ajrakh"
 INTRANET = "https://intranet.example.org/test-web-fetches/admin"
 BODY_HASH = hashlib.sha256(b"test-web-fetches: the same page bytes").hexdigest()
 FETCHED = datetime(2026, 11, 22, 8, 15, tzinfo=UTC)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            opened = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield opened
-            await opened.close()
-        finally:
-            await transaction.rollback()
 
 
 def read_page(url: str) -> FetchRecord:

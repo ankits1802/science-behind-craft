@@ -1,7 +1,7 @@
 import asyncio
 from dataclasses import dataclass, field
 
-from app.planner.coverage import facet_coverage, stored_knowledge
+from app.planner.coverage import facet_coverage
 from app.research.planning import Facet
 from app.research.retrieval import KnowledgeHits, KnowledgeQuery
 
@@ -33,10 +33,3 @@ async def test_the_facets_are_searched_at_once_and_read_no_passages() -> None:
         ("mordant bath", ("MECHANISM",), False, False),
         ("washing", ("PROCESS_STAGE",), False, False),
     ]
-
-
-async def test_the_stored_pack_still_reads_passages_and_asks_for_reranking() -> None:
-    retriever = TogetherRetriever(asyncio.Barrier(1))
-    await stored_knowledge(retriever, craft_slug="Kutch-Ajrakh", mode="HYBRID", question="Why alum?")
-    (query,) = retriever.queries
-    assert (query.passages, query.rerank) == (True, True)

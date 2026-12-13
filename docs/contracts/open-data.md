@@ -204,16 +204,16 @@ or renaming one is a new schema.
 
 | Claim | Kept true by |
 |---|---|
-| What each table releases and leaves out, and same data, same bytes | `backend/tests/db/test_open_data_db.py`, on a seeded database |
+| What each table releases and leaves out, and same data, same bytes | `backend/tests/db/test_open_data_db.py` and, for same data, same bytes, `backend/tests/db/test_open_data_scope_db.py`, on a seeded database |
 | What a craft release holds and leaves out, same bytes per scope, and the latest per target and scope | `backend/tests/db/test_open_data_scope_db.py`, on a seeded database, and `backend/tests/open_data/test_open_data_scope.py` |
 | The files, the descriptor and the checksums | `backend/tests/open_data/test_open_data_files.py` and, for a craft, `test_open_data_craft_files.py` |
 | Versions, DOIs and target rules | `backend/tests/open_data/test_open_data_identity.py` |
 | Changes against the latest release | `backend/tests/open_data/test_open_data_changes.py` |
 | The command's steps and the workflow's inputs | `backend/tests/open_data/test_build_open_data_script.py` and `test_open_data_workflow.py` |
 | The Zenodo adapter and the deposit's refusals | `backend/tests/open_data/test_open_data_zenodo.py` and `test_open_data_craft_deposit.py` |
-| The scope column, its uniqueness and its migration | `backend/tests/test_open_data_scope_migration.py` |
+| The scope column, its uniqueness and its migration | `backend/tests/db/test_open_data_scope_db.py` (the latest per target and scope) and `backend/tests/test_migration_ids.py` (the scope's length and its unique key) |
 | The public listing and its golden | `backend/tests/open_data/test_open_data_listing.py` and `shared/open-data.golden.json` |
-| The page and the craft page's DOI line | `frontend/e2e/open-data-unit.spec.ts` and `frontend/e2e/open-data-crafts-unit.spec.ts` |
+| The page and the craft page's DOI line | `frontend/e2e/open-data-unit.spec.ts` |
 
 Re-read it when a table or column is added, a release step changes, a craft scope changes, or
 Zenodo's metadata rules move.

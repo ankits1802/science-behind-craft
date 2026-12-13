@@ -5,10 +5,9 @@ import pytest
 
 from app.api.mcp_compose_tools import ComposeComponent, compose_tools
 from app.api.mcp_page_arguments import EditDraft
-from app.api.mcp_tool_base import LOOKS, PAGES, ToolContext
+from app.api.mcp_tool_base import ToolContext
 from app.api.mcp_tools import TOOLS
 from app.core.errors import InvalidInput
-from app.core.mcp_scopes import CONTRIBUTE_SCOPE
 from app.models import User
 from app.services.compose_components import ComposeDeps
 from app.services.compose_held import CraftHeld
@@ -54,11 +53,8 @@ async def composed(
     return reply.model_dump(mode="json", by_alias=True)
 
 
-def test_the_tool_sits_in_the_pages_group_beside_edit_draft_and_writes_nothing() -> None:
-    tool = TOOLS["compose_component"]
-    assert (tool.group, tool.scope, dict(tool.annotations)) == (PAGES, CONTRIBUTE_SCOPE, dict(LOOKS))
-    assert not tool.commits and "outputSchema" not in tool.listed()
-    kinds = tool.listed()["inputSchema"]["properties"]["kind"]["enum"]
+def test_the_tool_composes_the_four_kinds_of_a_craft_s_own_interactive() -> None:
+    kinds = TOOLS["compose_component"].listed()["inputSchema"]["properties"]["kind"]["enum"]
     assert kinds == ["reaction_player", "dip_player", "molecule_3d", "experiment_lab", None]
 
 

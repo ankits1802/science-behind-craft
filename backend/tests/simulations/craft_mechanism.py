@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import uuid
+from functools import cache
 from typing import Any
 
 from app.research.blocks_play import SimulationBlock
@@ -44,6 +45,7 @@ def recorded_draft() -> dict[str, Any]:
     }
 
 
+@cache
 def ajrakh_matter_and_ask(
     claim: uuid.UUID = KUT_BLACK, question: str = QUESTION
 ) -> tuple[CraftMatter, BuildAsk]:

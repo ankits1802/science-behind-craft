@@ -37,17 +37,9 @@ export type BuiltShape = {
 
 export type BuiltRead = { root: string; chapter: string; cited: string; generated: string };
 
-export type EssayShape = {
-  question: string;
-  lede: number;
-  ledeCited: number;
-  actions: string[];
-};
-
 export const DOCUMENT_ROOT = ".kv-monograph";
 export const RECORD_ROOT = '[data-testid="craft-without-monograph"]';
 export const HUB_ROOT = '[data-testid="category-hub"]';
-export const ESSAY_ROOT = '[data-testid="answer-view"]';
 export const RAIL_LINKS = 'nav[aria-label="Chapters"] a[href^="#"]';
 export const REST_HOLDER = `[${DEFERRED_ATTRIBUTE}]`;
 export const DOCUMENT_READ: DocumentRead = { root: DOCUMENT_ROOT, rail: RAIL_LINKS, rest: REST_HOLDER };
@@ -105,23 +97,5 @@ export function hubShape(rootSelector: string): HubShape | null {
     shelves: root.querySelectorAll('[data-testid="collection-shelf"]').length,
     plates: root.querySelectorAll('[data-testid="collection-plate"], [data-testid="photo-card"]').length,
     chapters: root.querySelectorAll("section.kv-ch").length
-  };
-}
-
-export function essayShape(rootSelector: string): EssayShape | null {
-  const root = document.querySelector(rootSelector);
-  if (!root) return null;
-  const lede = Array.from(root.querySelectorAll('[data-testid="answer-lede"] [data-testid="answer-sentence"]'));
-  const actions = Array.from(root.querySelectorAll('[data-testid="answer-actions"] button'));
-  const said = (button: Element) => {
-    const copy = button.cloneNode(true) as Element;
-    copy.querySelectorAll('[aria-hidden="true"]').forEach((hidden) => hidden.remove());
-    return (copy.textContent ?? "").replace(/\s+/g, " ").trim();
-  };
-  return {
-    question: (root.querySelector("h1")?.textContent ?? "").replace(/\s+/g, " ").trim(),
-    lede: lede.length,
-    ledeCited: lede.filter((sentence) => sentence.querySelector('[data-testid="citation-chip"]') !== null).length,
-    actions: actions.map(said)
   };
 }

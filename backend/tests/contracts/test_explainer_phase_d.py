@@ -290,11 +290,6 @@ def test_phase_d_blocks_are_refused_until_their_lane_builds_them(block_id: str) 
         BlockEvent.model_validate(event)
 
 
-def test_compare_and_the_concept_graph_are_built_and_the_quiz_never_streams() -> None:
-    assert {"compare", "concept_graph"} <= set(BUILT_BLOCK_KINDS)
-    assert "quiz" not in BUILT_BLOCK_KINDS
-
-
 @pytest.mark.parametrize("block_id", ["s1.b1", "s2.b1", "s3.b1", "s6.b1"])
 def test_a_rebuilt_kind_is_never_a_stored_piece(block_id: str, monkeypatch: pytest.MonkeyPatch) -> None:
     block = blocks()[block_id]

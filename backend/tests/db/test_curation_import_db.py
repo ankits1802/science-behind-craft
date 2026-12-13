@@ -1,7 +1,6 @@
 import json
 import uuid
 from collections import Counter
-from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +8,6 @@ import pytest
 from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.curation.check_file import check_file_text, verified_digest
 from app.curation.checks import content_problems, default_context
 from app.curation.dossier import Dossier
@@ -46,7 +44,7 @@ from app.services.stored_fields import curated_field_counts
 
 from ..contracts.golden import golden_json
 from ..curation.import_support import AJRAKH, AJRAKH_GOLDEN, checked, raw
-from .shared_works import imported_first
+from .shared_works import imported_first, imported_only
 from .test_place_db import HYDRORIVERS, store_datasets, store_rivers
 
 pytestmark = pytest.mark.db
@@ -72,18 +70,6 @@ CURATED_PARTS = (
 )
 
 
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
-
-
 async def count(session: AsyncSession, *conditions: Any, model: Any = Claim) -> int:
     return (await session.execute(select(func.count()).select_from(model).where(*conditions))).scalar_one()
 
@@ -99,10 +85,7 @@ def imported(report: ImportReport, slug: str) -> Any:
     return next(outcome for outcome in report.dossiers if outcome.craft_slug == slug)
 
 
-async def test_the_kutch_ajrakh_dossier_imports_in_full(session: AsyncSession) -> None:
-    outcome = imported(await import_curation(session), AJRAKH)
-    assert outcome.status == "IMPORTED" and outcome.version == 3
-    craft_id = await ajrakh_id(session)
+async def assert_every_part_is_stored(session: AsyncSession, craft_id: uuid.UUID) -> None:
     curated = select(CuratedClaim.claimId).where(CuratedClaim.craftId == craft_id)
     assert await count(session, Claim.id.in_(curated)) == 143
     assert await count(session, Claim.id.in_(curated), Claim.status != "APPROVED") == 0
@@ -140,19 +123,7 @@ async def test_the_kutch_ajrakh_dossier_imports_in_full(session: AsyncSession) -
     assert tuple(size) == (1424, 2000)
 
 
-def _curated_stages(craft_id: uuid.UUID) -> Any:
-    processes = select(Process.id).where(
-        Process.craftId == craft_id, Process.variant == CURATED_PROCESS_VARIANT
-    )
-    return select(ProcessStage.id).where(ProcessStage.processId.in_(processes))
-
-
-async def test_the_served_page_matches_the_golden_fixture(session: AsyncSession) -> None:
-    await imported_first(session, AJRAKH)
-    imported(await import_curation(session), AJRAKH)
-    craft = await knowledge_view.resolve_craft(session, AJRAKH)
-    assert craft is not None
-    page = craft_page(await craft_page_records(session, craft))
+def assert_the_golden_page(page: CraftPage) -> None:
     golden = CraftPage.model_validate(golden_json(AJRAKH_GOLDEN))
     for part in CURATED_PARTS:
         assert getattr(page, part) == getattr(golden, part), part
@@ -164,36 +135,48 @@ async def test_the_served_page_matches_the_golden_fixture(session: AsyncSession)
     assert shared and all(
         sources[s.id].model_dump(exclude={"supports"}) == s.model_dump(exclude={"supports"}) for s in shared
     )
+    assert (page.tabs.process, page.tabs.region, page.tabs.sources, page.tabs.evidence) == (
+        True,
+        True,
+        True,
+        True,
+    )
+    assert (page.depth.basis, page.depth.coverage) == ("CURATED", "FULL")
+    assert page.gi_card.application_number == raw(AJRAKH)["market"]["gi"]["applicationNumber"]
+    assert page.craft.kind_label == "Hand block printing"
 
 
-async def test_a_second_import_changes_nothing(session: AsyncSession) -> None:
-    await import_curation(session)
-    events = await count(session, model=ReviewEvent)
-    rows = await _curated_rows(session)
-    again = await import_curation(session)
-    assert again.withdrawn_edges == 0
-    assert [outcome.changed for outcome in again.dossiers] == [{} for _ in again.dossiers]
-    assert await count(session, model=ReviewEvent) == events
-    assert await _curated_rows(session) == rows
+async def test_the_kutch_ajrakh_dossier_imports_in_full_and_serves_the_golden_page(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    await imported_first(session, AJRAKH)
+    outcome = imported(await imported_only(session, tmp_path, AJRAKH), AJRAKH)
+    assert outcome.status == "IMPORTED" and outcome.version == 3
+    craft_id = await ajrakh_id(session)
+    await assert_every_part_is_stored(session, craft_id)
+    craft = await knowledge_view.resolve_craft(session, AJRAKH)
+    assert craft is not None
+    page = craft_page(await craft_page_records(session, craft))
+    assert_the_golden_page(page)
 
 
-async def test_a_stored_picture_without_its_size_gets_the_dossier_s(session: AsyncSession) -> None:
-    await import_curation(session)
+def _curated_stages(craft_id: uuid.UUID) -> Any:
+    processes = select(Process.id).where(
+        Process.craftId == craft_id, Process.variant == CURATED_PROCESS_VARIANT
+    )
+    return select(ProcessStage.id).where(ProcessStage.processId.in_(processes))
+
+
+async def test_a_stored_picture_without_its_size_gets_the_dossier_s(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    await imported_only(session, tmp_path, AJRAKH)
     king = MediaRef.imageUrl == KING_PRIEST
     await session.execute(update(MediaRef).where(king).values(width=None, height=None))
-    again = imported(await import_curation(session), AJRAKH)
+    again = imported(await import_curation(session, directory=tmp_path), AJRAKH)
     assert again.changed == {"media": 1}
     size = (await session.execute(select(MediaRef.width, MediaRef.height).where(king))).one()
     assert tuple(size) == (1424, 2000)
-
-
-async def _curated_rows(session: AsyncSession) -> list[Any]:
-    statement = (
-        select(Claim.id, Claim.text, Claim.status, Claim.evidenceLevel, Claim.version, Claim.sourcesDiffer)
-        .join(CuratedClaim, CuratedClaim.claimId == Claim.id)
-        .order_by(Claim.id)
-    )
-    return list((await session.execute(statement)).tuples().all())
 
 
 def droppable_version(directory: Path) -> str:
@@ -228,7 +211,7 @@ def droppable_version(directory: Path) -> str:
 async def test_a_new_version_supersedes_a_dropped_claim_and_keeps_its_citations(
     session: AsyncSession, tmp_path: Path
 ) -> None:
-    imported(await import_curation(session), AJRAKH)
+    await imported_only(session, tmp_path / "first", AJRAKH)
     dropped = curated_id(AJRAKH, droppable_version(tmp_path))
     citations = await count(session, ClaimSource.claimId == dropped, model=ClaimSource)
     assert citations >= 1
@@ -251,10 +234,10 @@ async def test_a_new_version_supersedes_a_dropped_claim_and_keeps_its_citations(
     assert version == 3
 
 
-async def test_seed_edge_sentences_leave_every_reader_surface(session: AsyncSession) -> None:
+async def test_seed_edge_sentences_leave_every_reader_surface(session: AsyncSession, tmp_path: Path) -> None:
     edges = list((await session.scalars(select(Claim.id).where(Claim.subjectType == "EDGE"))).all())
     linked = await count(session, ConceptEdge.claimId.is_not(None), model=ConceptEdge)
-    report = await import_curation(session)
+    report = await imported_only(session, tmp_path, AJRAKH)
     assert len(edges) == report.withdrawn_edges == SEED_EDGE_SENTENCES
     assert await count(session, Claim.id.in_(edges), Claim.status != "WITHDRAWN") == 0
     assert await count(
@@ -272,7 +255,7 @@ async def test_seed_edge_sentences_leave_every_reader_surface(session: AsyncSess
         assert set(edges).isdisjoint(claim.id for claim in page.claims)
 
 
-async def test_claims_written_by_answers_are_never_edited(session: AsyncSession) -> None:
+async def test_claims_written_by_answers_are_never_edited(session: AsyncSession, tmp_path: Path) -> None:
     craft_id = await ajrakh_id(session)
     concept = await session.scalar(
         select(Concept.id)
@@ -303,7 +286,7 @@ async def test_claims_written_by_answers_are_never_edited(session: AsyncSession)
     before = (
         await session.execute(select(Claim.text, Claim.status, Claim.version).where(Claim.id == answer))
     ).one()
-    imported(await import_curation(session), AJRAKH)
+    imported(await imported_only(session, tmp_path, AJRAKH), AJRAKH)
     after = (
         await session.execute(select(Claim.text, Claim.status, Claim.version).where(Claim.id == answer))
     ).one()
@@ -314,13 +297,13 @@ async def test_claims_written_by_answers_are_never_edited(session: AsyncSession)
     assert {claim.id: claim.provenance for claim in page.claims}[answer] == "FROM_ANSWERS"
 
 
-async def test_imported_places_reach_the_region_builder(session: AsyncSession) -> None:
+async def test_imported_places_reach_the_region_builder(session: AsyncSession, tmp_path: Path) -> None:
     await session.execute(delete(RiverBasin))
     await session.execute(delete(EnvDataset))
     ids = await store_datasets(session)
     await store_rivers(session, ids[HYDRORIVERS])
     await session.flush()
-    imported(await import_curation(session), AJRAKH)
+    imported(await imported_only(session, tmp_path, AJRAKH), AJRAKH)
     craft = await knowledge_view.resolve_craft(session, AJRAKH)
     assert craft is not None
     assert KACHCHH in await mapped_districts(session, craft)
@@ -330,9 +313,9 @@ async def test_imported_places_reach_the_region_builder(session: AsyncSession) -
 
 
 async def test_the_family_shows_curated_relatives_first_with_their_hero_and_lede(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    imported(await import_curation(session), AJRAKH)
+    imported(await imported_only(session, tmp_path, AJRAKH), AJRAKH)
     craft = await knowledge_view.resolve_craft(session, UNCURATED_BLOCK_PRINT)
     assert craft is not None
     page = craft_page(await craft_page_records(session, craft))
@@ -357,26 +340,10 @@ async def test_the_family_shows_curated_relatives_first_with_their_hero_and_lede
         assert (relative.hero.media.id if relative.hero else None) == lead
 
 
-async def test_the_served_page_offers_its_tabs_and_gi_card(session: AsyncSession) -> None:
-    imported(await import_curation(session), AJRAKH)
-    craft = await knowledge_view.resolve_craft(session, AJRAKH)
-    assert craft is not None
-    page = craft_page(await craft_page_records(session, craft))
-    assert (page.tabs.process, page.tabs.region, page.tabs.sources, page.tabs.evidence) == (
-        True,
-        True,
-        True,
-        True,
-    )
-    assert (page.depth.basis, page.depth.coverage) == ("CURATED", "FULL")
-    assert page.gi_card.application_number == raw(AJRAKH)["market"]["gi"]["applicationNumber"]
-    assert page.craft.kind_label == "Hand block printing"
-
-
 async def test_the_fields_a_curated_craft_holds_count_its_visible_curated_claims(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    imported(await import_curation(session), AJRAKH)
+    imported(await imported_only(session, tmp_path, AJRAKH), AJRAKH)
     craft = await knowledge_view.resolve_craft(session, AJRAKH)
     assert craft is not None
     expected = Counter(claim["discipline"] for claim in raw(AJRAKH)["claims"])

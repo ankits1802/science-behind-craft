@@ -68,9 +68,6 @@ def test_a_figure_drawing_only_from_its_data_is_accepted_with_free_labels() -> N
     ("spec", "reason"),
     [
         (_in_script('fetch("/api/crafts");'), "the code uses fetch, which the frame refuses"),
-        (_in_script("const crumbs = document.cookie;"), "the code uses cookie, which the frame refuses"),
-        (_in_script('top.location.href = "#";'), "the code uses location, which the frame refuses"),
-        (_in_script("localStorage.clear();"), "the code uses localStorage, which the frame refuses"),
         (
             _code("</script>", '</script><script src="https://cdn.example/x.js"></script>'),
             "a script element with attributes",

@@ -1,6 +1,6 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
@@ -10,26 +10,18 @@ from app.models import KnowledgePiece, Source
 from app.research.blocks_component import ComponentBlock
 from app.research.citations import SourceRef
 from app.services import knowledge_view
-from app.services.category_import import import_categories
-from app.services.curation_import import import_curation
 from app.services.monograph_document import monograph_content
 from app.services.monograph_load import load_monograph
 
 from ..contracts.blocks_golden import COMPONENT, BlocksFixture
 from ..contracts.golden import golden_json
-from .shared_works import held_elsewhere
-from .testimony_seed import rolled_back_session
+from .shared_works import held_elsewhere, imported_only
 
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 23, 12, tzinfo=UTC)
 AJRAKH = "Kutch-Ajrakh"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
+TEXTILES = "Textiles-Based-Craft-Category"
 
 
 def recorded() -> tuple[ComponentBlock, list[SourceRef]]:
@@ -45,9 +37,10 @@ async def stored_refs(session: AsyncSession, source_ids: list[str]) -> list[Sour
     return [refs[sid] for sid in source_ids]
 
 
-async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(session: AsyncSession) -> None:
-    await import_curation(session)
-    await import_categories(session)
+async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(
+    session: AsyncSession, tmp_path: Path
+) -> None:
+    await imported_only(session, tmp_path, AJRAKH, categories=(TEXTILES,))
     await load_monograph(session, monograph_content(AJRAKH), now=NOW)
     block, sources = recorded()
     piece = await session.scalar(select(KnowledgePiece).where(KnowledgePiece.label == block.label))

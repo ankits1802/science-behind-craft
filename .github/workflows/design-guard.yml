@@ -2,9 +2,6 @@ name: Design guard
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - ".github/workflows/design-guard.yml"
 
 permissions:
   contents: read

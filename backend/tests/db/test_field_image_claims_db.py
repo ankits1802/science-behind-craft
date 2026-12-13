@@ -124,16 +124,21 @@ async def test_a_changed_photograph_is_linked_again_from_its_caption_and_labels(
         assert (named, "TEXT") in await links(session, media)
 
 
-async def test_withdrawing_a_photograph_deletes_its_media_and_every_claim_it_illustrated() -> None:
+async def test_withdrawing_a_photograph_deletes_it_its_copy_its_media_and_every_claim_it_illustrated() -> (
+    None
+):
     async with rolled_back() as session:
         store = KeptStore()
         await synced(session, store)
-        craft, _image, media = await photographed(session)
+        craft, image, media = await photographed(session)
+        key = image.objectKey
         both = await stated(session, craft, NAMES_BOTH)
         await link_photo_claims(session, media, described=INVENTED_WORDS, craft_ids=[craft.id])
         await ledger_for(session, store).apply_page(await gone_page(session, "images", "fr-img-1"), {})
         assert await count(session, MediaRefClaim, MediaRefClaim.mediaRefId == media) == 0
         assert await count(session, MediaRef, MediaRef.id == media) == 0
+        assert await count(session, FieldImage, FieldImage.portalMediaId == "fr-img-1") == 0
+        assert store.deleted == [key]
         assert await count(session, Claim, Claim.id == both) == 1
 
 

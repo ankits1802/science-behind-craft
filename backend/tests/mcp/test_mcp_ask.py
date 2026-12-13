@@ -99,8 +99,7 @@ async def finished() -> dict[str, Any]:
     return reply.model_dump(mode="json", by_alias=True)
 
 
-async def test_ask_returns_the_question_its_craft_and_the_link_to_the_same_answer() -> None:
-    shown = await finished()
+def held_whole(shown: dict[str, Any]) -> None:
     assert shown["schemaVersion"] == 1
     assert (shown["answerId"], shown["version"], shown["question"]) == (str(ANSWER_ID), 1, QUESTION)
     assert shown["crafts"] == [
@@ -116,8 +115,7 @@ async def test_ask_returns_the_question_its_craft_and_the_link_to_the_same_answe
     assert (shown["attribution"], shown["dataNote"]) == (ATTRIBUTION, DATA_NOTE)
 
 
-async def test_ask_returns_each_section_with_its_cited_sentences_components_and_sources() -> None:
-    shown = await finished()
+def held_sections(shown: dict[str, Any]) -> None:
     (section,) = shown["sections"]
     assert (section["id"], section["field"], section["title"]) == (
         "s1",
@@ -148,8 +146,10 @@ async def test_ask_returns_each_section_with_its_cited_sentences_components_and_
     ]
 
 
-async def test_ask_names_each_field_it_consulted_with_its_cited_sentences_sources_and_figures() -> None:
+async def test_ask_returns_the_question_its_cited_sections_its_sources_and_the_fields_it_consulted() -> None:
     shown = await finished()
+    held_whole(shown)
+    held_sections(shown)
     (consulted,) = shown["fields"]
     assert (consulted["field"], consulted["sections"], consulted["sentences"], consulted["sources"]) == (
         "CHEMISTRY",
@@ -196,20 +196,6 @@ async def call(arguments: dict[str, Any], tool_context: ToolContext) -> dict[str
     reply = await answer(message, tool_context)
     assert reply is not None and "result" in reply, reply
     return reply["result"]
-
-
-@pytest.mark.parametrize(
-    ("tool_context", "says"),
-    [
-        (context(None), "ask needs a signed-in connection"),
-        (context(person(), scopes=frozenset({READ_SCOPE})), "ask needs the ask scope"),
-    ],
-)
-async def test_ask_needs_a_signed_in_connection_with_the_ask_scope(
-    tool_context: ToolContext, says: str
-) -> None:
-    result = await call({"question": QUESTION}, tool_context)
-    assert result["isError"] is True and says in result["content"][0]["text"]
 
 
 async def test_ask_refuses_one_craft_and_any_craft_together() -> None:

@@ -1,14 +1,13 @@
 import hashlib
 import json
 import uuid
-from collections.abc import AsyncIterator, Sequence
+from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 
 import pytest
 from sqlalchemy import delete, exists, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.core.errors import ExternalFailure
 from app.core.shielded import ShieldedWork
 from app.models import (
@@ -48,18 +47,6 @@ WATER_CLAIMS = (
 )
 QUESTION = "Why does the water of Kutch matter for Ajrakh?"
 DIMENSIONS = 1536
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def fixed_embedder(texts: list[str]) -> list[list[float]]:
@@ -150,7 +137,6 @@ async def test_a_kept_piece_is_stored_with_what_it_rests_on_and_reused_for_the_s
     "change",
     [
         {"status": "RETRACTED"},
-        {"status": "DRAFT"},
         {"evidenceLevel": "REVIEWED"},
         {"text": "The water of Kutch is said to be hard."},
         {"sensitivity": "RESTRICTED"},

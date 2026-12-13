@@ -20,12 +20,15 @@ PMC_PAGE = "https://www.ncbi.nlm.nih.gov/pmc/articles/10337186"
 PMC_PDF = "https://pmc.ncbi.nlm.nih.gov/articles/PMC10337186/pdf/12995_2023_Article_379.pdf"
 
 
-def test_crossref_and_openalex_say_what_a_doi_is_and_no_search_only_adapter_claims_to() -> None:
+def test_crossref_and_openalex_say_what_a_doi_is_and_only_openalex_finds_works_by_address() -> None:
     crossref, _ = adapter_for(CrossrefAdapter, {}, contact_email=CONTACT)
     openalex, _ = adapter_for(OpenAlexAdapter, {}, contact_email=CONTACT)
     semantic, _ = adapter_for(SemanticScholarAdapter, {})
     assert isinstance(crossref, WorkRegistry) and isinstance(openalex, WorkRegistry)
     assert not isinstance(semantic, WorkRegistry)
+    assert isinstance(openalex, LocationRegistry) and isinstance(openalex, TitleRegistry)
+    assert isinstance(crossref, TitleRegistry) and not isinstance(crossref, LocationRegistry)
+    assert not isinstance(semantic, TitleRegistry) and not isinstance(semantic, LocationRegistry)
 
 
 async def test_crossref_grades_a_journal_article_by_its_doi_as_the_rubric_grades_a_paper() -> None:
@@ -65,15 +68,6 @@ async def test_a_doi_neither_registry_holds_is_not_found() -> None:
         with pytest.raises(ExternalFailure) as failure:
             await registry.work("10.9999/missing")
         assert failure.value.kind == "not_found"
-
-
-def test_openalex_finds_works_by_address_and_title_and_crossref_by_title_only() -> None:
-    crossref, _ = adapter_for(CrossrefAdapter, {}, contact_email=CONTACT)
-    openalex, _ = adapter_for(OpenAlexAdapter, {}, contact_email=CONTACT)
-    semantic, _ = adapter_for(SemanticScholarAdapter, {})
-    assert isinstance(openalex, LocationRegistry) and isinstance(openalex, TitleRegistry)
-    assert isinstance(crossref, TitleRegistry) and not isinstance(crossref, LocationRegistry)
-    assert not isinstance(semantic, TitleRegistry) and not isinstance(semantic, LocationRegistry)
 
 
 async def test_openalex_asks_for_the_address_in_each_form_and_names_the_work_listed_there() -> None:

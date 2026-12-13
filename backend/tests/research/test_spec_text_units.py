@@ -67,11 +67,6 @@ def _refs(spec: dict[str, Any]) -> set[str]:
     return {value for value in spec_strings(spec) if UNIT_REF.match(value)}
 
 
-def test_every_kind_fixture_is_proven_here() -> None:
-    assert set(FIXTURES) >= set(TEXT_PLACES)
-    assert len(FIXTURES) == 31
-
-
 @pytest.mark.parametrize("label", sorted(FIXTURES))
 def test_each_kind_draws_every_unit_it_names_from_the_page_s_units(label: str) -> None:
     fixture = FIXTURES[label]

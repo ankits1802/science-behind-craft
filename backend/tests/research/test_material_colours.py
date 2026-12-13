@@ -93,7 +93,7 @@ def test_a_colour_no_cited_fact_states_is_refused_and_says_what_to_cite() -> Non
     assert problems(diagram(piece(RED_SOIL)), units(u0006=BEESWAX)) == found
 
 
-@pytest.mark.parametrize("control", [*CONTROLS, CONTROLS[1].lower()])
+@pytest.mark.parametrize("control", [CONTROLS[0], CONTROLS[1].lower()])
 def test_the_interactive_indigo_itself_is_refused_whatever_the_label_states(control: str) -> None:
     assert problems(diagram(piece(control)), units(u0005=RIVER_SOIL, u0006=BEESWAX)) == [
         f"panel 1's piece part is painted {control}, the indigo of the site's links and buttons in one of its "

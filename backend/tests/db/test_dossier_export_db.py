@@ -1,5 +1,4 @@
 import shutil
-from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
 
@@ -7,7 +6,6 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.curation.files import CURATION_DIR, check_path
 from app.models import Claim, ReviewEvent
 from app.services.category_import import import_categories
@@ -16,23 +14,12 @@ from app.services.curation_keys import curated_id
 from app.services.dossier_export import CURRENT, LAYOUT, SAME, export_dossier, export_dossiers
 
 from ..curation.import_support import AJRAKH
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
 RETRACTED = "RETRACTED"
 CATEGORY_PREFIX = "categories/"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def _events(session: AsyncSession) -> int:
@@ -47,15 +34,13 @@ async def _import_all(session: AsyncSession, directory: Path = CURATION_DIR) -> 
     return changed | {outcome.file: outcome.changed for outcome in categories.outcomes}
 
 
-async def test_the_imported_kutch_ajrakh_dossier_exports_as_its_file_in_git(session: AsyncSession) -> None:
-    await _import_all(session)
-    found = await export_dossier(session, AJRAKH)
-    assert found.text == (CURATION_DIR / f"{AJRAKH}.json").read_text(encoding="utf-8")
-    assert (found.status, found.check, found.changes, found.reviewed) == (SAME, CURRENT, (), ())
-
-
-async def test_exporting_then_importing_changes_nothing(session: AsyncSession, tmp_path: Path) -> None:
+async def test_every_dossier_imports_and_exporting_then_importing_it_again_changes_nothing(
+    session: AsyncSession, tmp_path: Path
+) -> None:
     first = await _import_all(session)
+    ajrakh = await export_dossier(session, AJRAKH)
+    assert ajrakh.text == (CURATION_DIR / f"{AJRAKH}.json").read_text(encoding="utf-8")
+    assert (ajrakh.status, ajrakh.check, ajrakh.changes, ajrakh.reviewed) == (SAME, CURRENT, (), ())
     run = await export_dossiers(session, [])
     assert run.refused == ()
     assert {export.file for export in run.exports} == set(first)
@@ -74,8 +59,8 @@ async def test_exporting_then_importing_changes_nothing(session: AsyncSession, t
     assert await _events(session) == events
 
 
-async def test_a_claim_a_review_retracted_is_reported_and_kept(session: AsyncSession) -> None:
-    await _import_all(session)
+async def test_a_claim_a_review_retracted_is_reported_and_kept(session: AsyncSession, tmp_path: Path) -> None:
+    await imported_only(session, tmp_path, AJRAKH)
     claim_id = curated_id(AJRAKH, "C001")
     await session.execute(update(Claim).where(Claim.id == claim_id).values(status=RETRACTED))
     found = await export_dossier(session, AJRAKH)

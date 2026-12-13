@@ -26,26 +26,27 @@ async def no_session() -> AsyncIterator[Any]:
     yield None
 
 
-def client() -> TestClient:
+@pytest.fixture(scope="module")
+def http() -> TestClient:
     app = create_app()
     app.dependency_overrides[get_session] = no_session
     app.dependency_overrides[mcp_enabled] = lambda: None
     return TestClient(app)
 
 
-def preflight(path: str, origin: str = BROWSER_CLIENT) -> Any:
+def preflight(http: TestClient, path: str, origin: str = BROWSER_CLIENT) -> Any:
     asked = {
         "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Headers": "authorization,content-type",
     }
-    return client().options(path, headers={"Origin": origin, **asked})
+    return http.options(path, headers={"Origin": origin, **asked})
 
 
 @pytest.mark.parametrize("path", OPEN)
 def test_every_endpoint_an_agent_calls_answers_a_preflight_from_any_origin_without_credentials(
-    path: str,
+    http: TestClient, path: str
 ) -> None:
-    answered = preflight(path)
+    answered = preflight(http, path)
     assert answered.status_code == 204
     assert answered.headers["access-control-allow-origin"] == "*"
     assert "access-control-allow-credentials" not in answered.headers
@@ -54,25 +55,25 @@ def test_every_endpoint_an_agent_calls_answers_a_preflight_from_any_origin_witho
     assert "POST" in answered.headers["access-control-allow-methods"]
 
 
-def test_a_browser_client_reads_the_mcp_reply_and_its_challenge_headers() -> None:
-    answered = client().post("/api/mcp", json=INITIALIZE, headers={"Origin": BROWSER_CLIENT})
+def test_a_browser_client_reads_the_mcp_reply_and_its_challenge_headers(http: TestClient) -> None:
+    answered = http.post("/api/mcp", json=INITIALIZE, headers={"Origin": BROWSER_CLIENT})
     assert answered.status_code == 200
     assert answered.headers["access-control-allow-origin"] == "*"
     exposed = answered.headers["access-control-expose-headers"].lower()
     assert "www-authenticate" in exposed and "retry-after" in exposed
 
 
-def test_even_the_site_s_own_origin_gets_the_open_answer_never_credentials() -> None:
-    answered = client().post("/api/mcp", json=INITIALIZE, headers={"Origin": "http://localhost:3000"})
+def test_even_the_site_s_own_origin_gets_the_open_answer_never_credentials(http: TestClient) -> None:
+    answered = http.post("/api/mcp", json=INITIALIZE, headers={"Origin": "http://localhost:3000"})
     assert answered.headers["access-control-allow-origin"] == "*"
     assert "access-control-allow-credentials" not in answered.headers
 
 
-def test_the_site_s_own_routes_keep_their_configured_origins() -> None:
-    refused = preflight("/api/auth/login", "https://evil.example")
+def test_the_site_s_own_routes_keep_their_configured_origins(http: TestClient) -> None:
+    refused = preflight(http, "/api/auth/login", "https://evil.example")
     assert refused.status_code == 400
     assert "access-control-allow-origin" not in refused.headers
-    consent = preflight("/api/oauth/authorize/approve")
+    consent = preflight(http, "/api/oauth/authorize/approve")
     assert consent.headers.get("access-control-allow-origin") != "*"
     assert is_open_path("/api/mcp/") and not is_open_path("/api/oauth/authorize/request")
 

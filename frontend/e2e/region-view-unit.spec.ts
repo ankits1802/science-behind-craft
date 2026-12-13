@@ -3,8 +3,7 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import type { CraftPage, PagePlace } from "@/lib/craftPageContract";
-import { pageSourceNumbers, pageSourcesById, sourceGroups } from "@/lib/craftPageView";
+import type { PagePlace } from "@/lib/craftPageContract";
 import { placesInDistrict } from "@/lib/craftPlaces";
 import { chosenLayerId } from "@/lib/mapLayers";
 import { craftRegionShape, mapLayerListShape, mapLayerShape, type CraftRegion, type MapLayer, type RegionPlace } from "@/lib/regionContract";
@@ -31,8 +30,6 @@ import {
   valueReading
 } from "@/lib/regionView";
 import { parseShape, ShapeError } from "@/lib/shape";
-
-import { emptyPage } from "./craftPageFixture";
 
 const SHARED = join(__dirname, "..", "..", "shared");
 
@@ -250,19 +247,6 @@ test("each dataset lists its distinct methods once", () => {
     "SOILGRIDS_2_0",
     "USGS_MRDS"
   ]);
-});
-
-test("a location's source is numbered and linked even when no claim cites it", () => {
-  const body = region();
-  const [place] = body.places;
-  const page: CraftPage = emptyPage();
-  expect([page.claims.length, page.sources.length]).toEqual([0, 0]);
-  const numbers = pageSourceNumbers(page, body.sources);
-  const byId = pageSourcesById(page, body.sources);
-  expect(place.basis.kind).toBe("CRAFT_LOCATION");
-  expect(numbers.get(place.basis.sourceId ?? "")).toBe(1);
-  expect(byId.get(place.basis.sourceId ?? "")?.url).toBe("https://search.ipindia.gov.in/GIRPublicSearch/Application/Details/1050");
-  expect(sourceGroups(byId.values(), numbers).flatMap((group) => group.sources.map((source) => source.id))).toEqual([place.basis.sourceId]);
 });
 
 test("the client refuses a place whose source is not listed", () => {

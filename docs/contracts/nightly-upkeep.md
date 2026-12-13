@@ -402,7 +402,7 @@ the build as not triggered, and the admin control says so.
 |---|---|
 | Re-verifying quotes and their bounds | `backend/tests/upkeep/test_quote_recheck.py` |
 | Holds, healing and link rot | `backend/tests/upkeep/test_healing_rules.py`, `test_healing_tasks.py` and `backend/tests/db/test_claim_holds_db.py` |
-| A held fact left out of search and views, and failed quotes never shown | `backend/tests/db/test_quote_visibility_db.py` and `backend/tests/retrieval/test_statements.py` |
+| A held fact left out of search and views, and failed quotes never shown | `backend/tests/db/test_quote_visibility_db.py` and `backend/tests/retrieval/test_citation_access.py` |
 | A contributor's `get_facts` keeps a held fact and a reader's leaves it out; one hold rule | `backend/tests/db/test_claim_view_reads_db.py`, `backend/tests/mcp/test_held_fact_reads.py` and `backend/tests/upkeep/test_one_hold_rule.py` |
 | Archives and orphaned concepts | `backend/tests/upkeep/test_archive_and_orphans.py` and `backend/tests/db/test_orphan_concepts_db.py` |
 | Abandoned client registrations | `backend/tests/db/test_upkeep_clients_db.py` |

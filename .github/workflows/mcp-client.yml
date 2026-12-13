@@ -58,7 +58,7 @@ jobs:
           missing=""
           [ -n "$E2E_EMAIL" ] || missing="$missing E2E_EMAIL"
           [ -n "$E2E_PASSWORD" ] || missing="$missing E2E_PASSWORD"
-          [ -z "$missing" ] || { echo "::error::Set the repository secrets:$missing (docs/RUNBOOK.md, E2E production run)"; exit 1; }
+          [ -z "$missing" ] || { echo "::error::Set the repository secrets:$missing (docs/RUNBOOK.md, E2E accounts)"; exit 1; }
           [ -n "$E2E_API_URL" ] || { echo "::error::repository variable API_BASE_URL is not set (docs/RUNBOOK.md)"; exit 1; }
           echo "::add-mask::$E2E_PASSWORD"
 

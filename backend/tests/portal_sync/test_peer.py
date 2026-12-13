@@ -3,13 +3,7 @@ import pytest
 
 from app.core.errors import ExternalFailure, NotConfigured, Refused
 from app.services.portal_peer import peer_for, peer_signature
-from tests.portal_sync.fixtures import (
-    TOKEN,
-    designer_payload,
-    reference_signature,
-    settings,
-    signed_transport,
-)
+from tests.portal_sync.fixtures import TOKEN, designer_payload, settings, signed_transport
 
 DESIGNER_PORTAL_SIGNATURE = "23cad0533be57bffb503168b57ca582581991c4929bec2785a60b9c80d12bdb6"
 
@@ -92,16 +86,3 @@ def test_missing_settings_are_not_configured(overrides: dict, name: str) -> None
     with pytest.raises(NotConfigured) as caught:
         peer_for(settings(**overrides), "DESIGNER")
     assert caught.value.name == name
-
-
-def test_the_fixture_signer_agrees_with_the_designer_portal() -> None:
-    assert (
-        reference_signature(
-            TOKEN,
-            b'{"schemaVersion":1}',
-            method="GET",
-            path="/cross-portal/peer/crafts",
-            nonce="0123456789abcdef0123456789abcdef",
-        )
-        == DESIGNER_PORTAL_SIGNATURE
-    )

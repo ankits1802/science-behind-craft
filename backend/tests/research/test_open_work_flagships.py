@@ -7,15 +7,11 @@ import pytest
 
 from app.research.component_proposals import ComponentProposalDraft, task_problem
 from app.research.open_work import (
-    TASK_KINDS,
-    TASK_PROMPTS,
     CoverageTargets,
     SubjectStanding,
-    TaskKey,
     TaskSubject,
     Viewer,
     WorkFilters,
-    parse_task_key,
 )
 from app.research.open_work_tasks import chosen_tasks, subject_tasks
 
@@ -62,13 +58,6 @@ def draft(**changes: Any) -> ComponentProposalDraft:
         "task_key": METAL_KEY,
     }
     return ComponentProposalDraft.model_validate({**values, **changes})
-
-
-def test_the_kind_sits_beside_the_component_task_and_its_key_names_the_family_page() -> None:
-    assert TASK_KINDS.index("FLAGSHIP") == TASK_KINDS.index("MISSING_COMPONENT") + 1
-    assert TASK_KINDS[-1] == "ANSWER_GAP"
-    assert TASK_PROMPTS["FLAGSHIP"] == "deliver_page"
-    assert parse_task_key(METAL_KEY) == TaskKey("FLAGSHIP", "category", METAL, None)
 
 
 def test_a_family_page_drawing_no_player_holds_its_flagship_task_from_the_backlog() -> None:

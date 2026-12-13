@@ -343,10 +343,12 @@ each one stands (one placed by another native view has no slot: its owner draws 
   them.
 - **Proof.** `e2e/monograph-native-unit.spec.ts` renders the whole shell from
   `shared/monograph.document.golden.json` and compares it with the approved page's `main`, element
-  by element and text node by text node, for each native component and for the whole page.
+  by element and text node by text node, for the whole page with every native component in place.
   `e2e/monograph-native.smoke.spec.ts` runs in the smoke job against the built site with a local API
   that serves the golden document, and as edition 2 the same document drawn entirely from fragments.
-  At 360, 834 and 1440 in light and dark it checks that the page reads as the approved page (every
+  At 360 in light and at 1440 in dark (the native views are the same markup at every width and in
+  either scheme, which the unit spec holds, and Monograph parity compares all six after a deploy)
+  it checks that the page reads as the approved page (every
   line of `#kv-main`), that the first citation's popover and Fig. 1 answer as there, and that each
   native view looks as its fragment does on the same React page, every sticky or fixed bar hidden in
   both captures so a bar's place cannot differ between them (decision 0177). Each view is taken from
@@ -361,10 +363,10 @@ each one stands (one placed by another native view has no slot: its owner draws 
   makes too); a page that stops answering while it opens (the approved page twice stalled there for
   good, on 24 November) is closed with its context and opened once more, and a second stall fails
   the run naming the page, the scroll it stopped at and the call frames its script is stuck in, if
-  it stopped running script. Each width and scheme is its own test of at most 8
-  minutes (each took 1.9 to 3.6 on GitHub), so three of them in turn on each of the job's two
-  workers end inside 24, and the job's 45 hold them and the phone budget's runs after them
-  (decision 0205). A Vercel preview cannot show a
+  it stopped running script. Each of the two is its own test of at most 8 minutes (they took 2.0
+  and 3.6 on GitHub), and the job's 45 hold them; the phone budget runs after them in the same job
+  only when Frontend checks is dispatched with `phone_budget` (decision 0205). A Vercel preview
+  cannot show a
   branch's `native.json`, because it reads the production API's stored document.
 - **Native (73 of 80, 2026-11-23).** All except the ground figure
   `kutch-ajrakh/geography/why-here`, whose fragment is the React page's drawing captured in a

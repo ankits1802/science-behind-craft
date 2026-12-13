@@ -116,18 +116,14 @@ async def noop(*args: Any, **kwargs: Any) -> None:
     return None
 
 
-def test_edit_draft_and_supply_source_are_contribute_writes_schemed_in_snake_case() -> None:
-    for name, group in (("edit_draft", "pages"), ("supply_source", "sources")):
-        tool = TOOLS[name]
-        assert (tool.scope, tool.group, tool.annotations["readOnlyHint"]) == ("contribute", group, False)
-        names = property_names(tool.listed()["inputSchema"])
+def test_edit_draft_and_supply_source_are_schemed_in_snake_case() -> None:
+    for name in ("edit_draft", "supply_source"):
+        names = property_names(TOOLS[name].listed()["inputSchema"])
         assert [each for each in names if each != each.lower()] == []
         assert "draft_id" in names
     assert {"subject", "add", "remove", "lists"} <= property_names(
         TOOLS["edit_draft"].listed()["inputSchema"]
     )
-    for name in ("create_draft", "add_to_draft", "remove_from_draft", "get_draft"):
-        assert name not in TOOLS
 
 
 @pytest.mark.parametrize(

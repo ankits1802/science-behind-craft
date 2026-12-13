@@ -173,15 +173,6 @@ async def test_a_spent_allowance_refuses_until_midnight_ist() -> None:
     assert spent.value.retry_after == SECONDS_TO_IST_MIDNIGHT
 
 
-async def test_three_open_jobs_make_a_fourth_wait() -> None:
-    memory = store()
-    for n in range(3):
-        await submit_job(deps(memory), learner(), ask(f"media:open-job-{n:010d}"))
-    with pytest.raises(MediaRefused) as busy:
-        await submit_job(deps(memory), learner(), ask("media:open-job-0000000009"))
-    assert (busy.value.reason, busy.value.retry_after) == ("busy", 30)
-
-
 async def test_a_budget_refusal_is_the_router_s_sentence_and_spends_nothing() -> None:
     memory = store()
     budget = FakeBudget(

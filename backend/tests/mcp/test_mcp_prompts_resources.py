@@ -268,24 +268,11 @@ async def test_every_prompt_uses_the_one_set_of_argument_names_and_names_real_to
             "craft_slug",
         ),
         (
-            {"name": "propose_component", "arguments": {"craft_slug": "Kutch-Ajrakh", "need": "a-film"}},
-            "need",
-        ),
-        (
             {"name": "propose_component", "arguments": {"craft_slug": "Kutch-Ajrakh", "tone": "loud"}},
             "no argument tone",
         ),
         ({"name": "write_section", "arguments": {"craft_slug": 7, "field": "HISTORY"}}, "object of strings"),
-        ({"name": "deliver_page", "arguments": {"subject_kind": "state", "slug": "Gujarat"}}, "subject_kind"),
         ({"name": "deliver_page", "arguments": {"subject_kind": "craft", "slug": "a b"}}, "slug: is a slug"),
-        ({"name": "give_picture", "arguments": {}}, "craft_slug: is required"),
-        (
-            {
-                "name": "deliver_dataset",
-                "arguments": {"craft_slug": "Kutch-Ajrakh", "kind": "drawing"},
-            },
-            "kind: is one of",
-        ),
     ],
 )
 async def test_a_wrong_prompt_or_argument_is_an_invalid_params_error(

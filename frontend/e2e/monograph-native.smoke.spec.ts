@@ -9,7 +9,7 @@ import { alignPhase } from "./parity/parityPhase";
 import { restingVat } from "./parity/parityRest";
 import { selfHostedFaces, servedFaces } from "./parity/parityStyles";
 import { openedPage } from "./parity/parityVisit";
-import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, TABLET, type Scheme, type Width } from "./production/matrix";
+import { contextOptions, DESKTOP, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
 import { PageStalled } from "./production/stuckPage";
 import { FRAGMENT_VERSION, smokeApiAddress } from "./smokeApi";
 import { framesDrawn, roomBelow, tiledCapture, type Unplaced } from "./tiledCapture";
@@ -20,7 +20,6 @@ const FRAGMENTS = `/crafts/Kutch-Ajrakh/v${FRAGMENT_VERSION}`;
 const PIXEL_TOLERANCE = 0.02;
 const SHOT_TIMEOUT_MS = 10_000;
 const RUN_TIMEOUT_MS = 8 * 60_000;
-const WIDTHS: readonly Width[] = [SMALL_PHONE, TABLET, DESKTOP];
 const SMOKE_PROJECT = "desktop";
 const REACT_FAILURE = /Minified React error|hydrat/i;
 const OPENS_MOST = 2;
@@ -29,6 +28,11 @@ type Shot = PixelDifference | Unplaced | "hidden";
 type Prepare = (page: Page) => Promise<void> | void;
 type Pages = { approved: Page; native: Page; fragments: Page; errors: string[] };
 type Run = { key: string; width: Width; scheme: Scheme };
+
+const RUNS: readonly Run[] = [
+  { key: `${SMALL_PHONE.key}-light`, width: SMALL_PHONE, scheme: "light" },
+  { key: `${DESKTOP.key}-dark`, width: DESKTOP, scheme: "dark" }
+];
 
 test.beforeAll(() => {
   test.skip(test.info().project.name !== SMOKE_PROJECT || smokeApiAddress() === null, "runs once, against the local build with its API at a local address");
@@ -129,12 +133,9 @@ async function checkRun(browser: Browser, run: Run): Promise<void> {
   expect.soft(Object.keys(shots).filter((key) => differs(shots[key])), `${run.key}: native views that differ from their fragments`).toEqual([]);
 }
 
-for (const width of WIDTHS) {
-  for (const scheme of SCHEMES) {
-    const run = { key: `${width.key}-${scheme}`, width, scheme };
-    test(`Kutch Ajrakh's native views read and answer as the approved page and look as their fragments at ${run.key}`, async ({ browser }) => {
-      test.setTimeout(RUN_TIMEOUT_MS);
-      await checkRun(browser, run);
-    });
-  }
+for (const run of RUNS) {
+  test(`Kutch Ajrakh's native views read and answer as the approved page and look as their fragments at ${run.key}`, async ({ browser }) => {
+    test.setTimeout(RUN_TIMEOUT_MS);
+    await checkRun(browser, run);
+  });
 }

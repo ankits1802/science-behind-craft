@@ -30,12 +30,6 @@ async def test_a_wav_is_charged_its_length_rounded_up_without_decoding() -> None
     assert await upload_seconds(wav(60.0, rate=8_000), "audio/wav", never_decoded) == 60
 
 
-async def test_a_wav_over_a_minute_is_refused_whatever_its_size() -> None:
-    with pytest.raises(Refused) as refused:
-        await upload_seconds(wav(61.0, rate=8_000, width=1), "audio/wav", never_decoded)
-    assert refused.value.reason == "too_long"
-
-
 def test_a_wav_that_lies_about_its_data_size_is_measured_by_what_it_holds() -> None:
     honest = wav(3.0)
     swollen = honest[:40] + struct.pack("<I", 0xFFFFFFFF) + honest[44:]
@@ -59,11 +53,6 @@ async def test_a_low_rate_upload_decoding_past_a_minute_is_refused_before_speech
     with pytest.raises(Refused) as refused:
         await upload_seconds(b"x" * 300_000, "audio/webm", lasting(400.0))
     assert refused.value.reason == "too_long"
-
-
-async def test_compressed_audio_above_the_byte_ceiling_is_refused_without_decoding() -> None:
-    with pytest.raises(Refused):
-        await upload_seconds(b"x" * 300_001, "audio/webm", never_decoded)
 
 
 async def test_the_decoder_s_last_progress_time_is_the_recording_s_length() -> None:

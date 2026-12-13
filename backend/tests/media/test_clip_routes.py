@@ -110,39 +110,12 @@ async def test_a_still_is_cut_once_at_the_clip_s_middle_and_kept() -> None:
     assert bucket.puts == [(STILL_KEY, "image/jpeg")]
 
 
-async def test_a_clip_with_no_copy_or_no_cut_has_no_still_and_nothing_is_kept() -> None:
-    async def never(clip: bytes, at_seconds: float) -> bytes:
-        raise AssertionError("nothing to cut")
-
-    async def broken(clip: bytes, at_seconds: float) -> bytes:
-        raise NotConfigured("ffmpeg", "ffmpeg is not installed on this machine")
-
-    assert await clip_still(Bucket(), SHARED, cut=never) is None
-    copied = Bucket({PAGE_KEY: b"mp4 bytes"})
-    assert await clip_still(copied, SHARED, cut=broken) is None
-    assert copied.puts == []
-
-
 def test_ffmpeg_is_asked_for_one_jpeg_frame_at_the_time_given() -> None:
     args = still_args("/tmp/clip.mp4", 4.0)
     assert args[0] == "ffmpeg"
     assert args[args.index("-ss") + 1] == "4.000" and args[args.index("-i") + 1] == "/tmp/clip.mp4"
     assert args[args.index("-frames:v") + 1] == "1" and args[args.index("-c:v") + 1] == "mjpeg"
     assert args.index("-ss") < args.index("-i") and args[-1] == "pipe:1"
-
-
-async def test_a_delivered_clip_has_its_still_cut_and_kept_before_any_export_asks() -> None:
-    bucket = Bucket({PAGE_KEY: b"mp4 bytes"})
-    asked: list[float] = []
-
-    async def cut(clip: bytes, at_seconds: float) -> bytes:
-        asked.append(at_seconds)
-        return JPEG
-
-    assert await delivered_stills(bucket, [SHARED], cut=cut) == [CLIP]
-    assert bucket.stored[STILL_KEY] == JPEG and asked == [4.0]
-    assert await delivered_stills(bucket, [SHARED], cut=cut) == [CLIP]
-    assert asked == [4.0]
 
 
 async def test_a_delivery_with_no_bucket_or_no_cut_keeps_nothing_and_is_not_refused() -> None:

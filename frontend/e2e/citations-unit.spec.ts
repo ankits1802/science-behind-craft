@@ -82,33 +82,6 @@ const passage = (sourceId: string, claimId: string, quote: string | null, locato
   level: "PROVISIONAL"
 });
 
-test("a sentence citing sources 1 4 1 4 5 1 shows 1 4 5, each once, with every quote behind its number", () => {
-  const numbers = new Map([
-    ["gi-journal", 1],
-    ["edwards", 4],
-    ["karolia", 5]
-  ]);
-  const citations = [
-    passage("gi-journal", "C003", "printed on both sides", "p. 6"),
-    passage("edwards", "C006", "resist and mordant"),
-    passage("gi-journal", "C006", "sixteen stages", "p. 7"),
-    passage("edwards", "C007", "resist and mordant"),
-    passage("karolia", "C007", "harda and alum"),
-    passage("gi-journal", "C007", "printed on both sides", "p. 6")
-  ];
-  const groups = citationsBySource(citations, numbers);
-  expect(groups.map((group) => group.number)).toEqual([1, 4, 5]);
-  expect(groups[0].citations.map((citation) => [citation.quote, citation.locator])).toEqual([
-    ["printed on both sides", "p. 6"],
-    ["sixteen stages", "p. 7"]
-  ]);
-  expect(groups[1].citations.map((citation) => citation.claimId)).toEqual(["C006"]);
-  for (const citation of citations) {
-    const group = groups.find((found) => found.sourceId === citation.sourceId);
-    expect(group?.citations.some((kept) => kept.quote === citation.quote && kept.locator === citation.locator)).toBe(true);
-  }
-});
-
 test("a source the reading has not numbered follows the numbered ones in the order it was cited", () => {
   const groups = citationsBySource([passage("later", "C1", "a"), passage("first", "C2", "b"), passage("unknown", "C3", null)], new Map([["first", 2], ["later", 9]]));
   expect(groups.map((group) => [group.sourceId, group.number])).toEqual([

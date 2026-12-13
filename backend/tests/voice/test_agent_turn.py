@@ -77,10 +77,8 @@ async def test_the_bound_conversation_reaches_its_session() -> None:
     [
         ("forged conversation id", "session record"),
         ("forged nonce", "binding"),
-        ("reused nonce", "binding"),
         ("ended", "session record"),
         ("missing bearer", "bearer"),
-        ("wrong bearer", "bearer"),
         ("expired", "session record"),
         ("no conversation header", "conversation header"),
     ],
@@ -95,15 +93,10 @@ async def test_every_unbound_request_is_refused_alike_and_the_log_names_the_chec
         request = call("conv_forged")
     elif case == "forged nonce":
         store.sessions[SESSION_ID] = replace(record, nonce_hash="f" * 64)
-    elif case == "reused nonce":
-        store.sessions[SESSION_ID] = replace(record, conversation_id="conv_second")
-        request = call("conv_second")
     elif case == "ended":
         await store.end(SESSION_ID, NOW)
     elif case == "missing bearer":
         request = call(bearer=None)
-    elif case == "wrong bearer":
-        request = call(bearer=BEARER + "x")
     elif case == "no conversation header":
         request = call(None)
     else:

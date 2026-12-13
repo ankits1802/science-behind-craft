@@ -80,23 +80,12 @@ export function craftSubCategoryName(index: CraftIndex, craft: CatalogueCraft): 
   return craft.kindLabel ?? sub?.label ?? sub?.name ?? "";
 }
 
-export function craftPath(index: CraftIndex, craft: CatalogueCraft): string {
-  const category = craftCategoryName(index, craft);
-  const sub = craftSubCategoryName(index, craft);
-  if (category && sub) return `${category} · ${sub}`;
-  return category || sub || "Not on the list";
-}
-
 export function craftStatesLine(craft: CatalogueCraft): string {
   return craft.stateOfPractice.join(", ");
 }
 
 export function isReaderCraft(craft: CatalogueCraft): boolean {
   return (craft.status ?? "ACTIVE") === "ACTIVE" && !craft.isCatchAll;
-}
-
-export function readerCount(crafts: readonly CatalogueCraft[]): number {
-  return crafts.filter(isReaderCraft).length;
 }
 
 export function craftSearchScore(index: CraftIndex, craft: CatalogueCraft, query: string): number | null {
@@ -153,32 +142,6 @@ export function searchCatalogue(catalogue: CraftCatalogue, query: string): Catal
   return { concepts, crafts: found };
 }
 
-export function withinCategory(found: CatalogueSearch, categoryId: string): CatalogueSearch {
-  if (!categoryId) return found;
-  const inCategory = (craft: CatalogueCraft) => craft.categoryId === categoryId;
-  const concepts = found.concepts
-    .map((hit) => ({ concept: hit.concept, crafts: hit.crafts.filter(inCategory) }))
-    .filter((hit) => hit.crafts.length > 0);
-  return { concepts, crafts: found.crafts.filter(inCategory) };
-}
-
-export type CraftGroup = { key: string; heading: string; crafts: CatalogueCraft[] };
-
-export function groupCrafts(catalogue: CraftCatalogue, crafts: readonly CatalogueCraft[]): CraftGroup[] {
-  const index = craftIndex(catalogue);
-  const groups = new Map<string, CraftGroup>();
-  for (const craft of crafts) {
-    const key = craft.subCategoryId ?? craft.categoryId ?? "none";
-    let group = groups.get(key);
-    if (!group) {
-      group = { key, heading: craftPath(index, craft), crafts: [] };
-      groups.set(key, group);
-    }
-    group.crafts.push(craft);
-  }
-  return [...groups.values()];
-}
-
 export function findCraftByText(catalogue: CraftCatalogue, text: string | null | undefined): CatalogueCraft | null {
   const q = foldCraftText(text);
   if (!q) return null;
@@ -189,21 +152,9 @@ export function findCraftByText(catalogue: CraftCatalogue, text: string | null |
   return alias.length === 1 ? alias[0] : null;
 }
 
-export function catalogueCountLine(catalogue: CraftCatalogue): string {
-  const { crafts, giRegistered, states } = catalogue.summary;
-  return `${crafts} ${crafts === 1 ? "craft" : "crafts"} · ${giRegistered} GI-registered · ${states} ${states === 1 ? "state" : "states"}`;
-}
-
 export function placedCountLine(catalogue: CraftCatalogue): string {
   const { placed, states } = catalogue.summary;
   return `${placed} ${placed === 1 ? "craft" : "crafts"} placed in ${states} ${states === 1 ? "state" : "states"}`;
-}
-
-export function shownCountLine(catalogue: CraftCatalogue, shown: readonly CatalogueCraft[]): string {
-  const total = catalogue.summary.crafts;
-  const line = `Showing ${readerCount(shown)} of ${total} ${total === 1 ? "craft" : "crafts"}`;
-  const others = shown.filter((craft) => craft.isCatchAll).length;
-  return others ? `${line} and ${others} “Other” ${others === 1 ? "entry" : "entries"}` : line;
 }
 
 function bestScore(texts: readonly (string | null | undefined)[], query: string): number {

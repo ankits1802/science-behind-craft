@@ -2,7 +2,11 @@ import { expect, test } from "@playwright/test";
 
 import { PageStalled } from "../production/stuckPage";
 
+import { phaseMargin } from "./parityPhase";
+import { atRest, type LiveSample } from "./parityRest";
 import { MOST_SCREENS, nextTop, PageVisit } from "./parityVisit";
+
+const at = (time: number, lines: string, playing = 0): LiveSample => ({ at: time, lines, playing });
 
 test.use({ trace: "off" });
 
@@ -25,4 +29,25 @@ test("a visit scrolls through its page one screen a step to its end and back to 
   await visit.scrollThrough();
   expect(await page.evaluate(() => (window as unknown as { asked: number[] }).asked)).toEqual([0, 500, 1000, 1500, 2000, 0]);
   expect(await page.evaluate(() => window.scrollY)).toBe(0);
+});
+
+test("a gap of 31 CSS px is padded by 1 to the next multiple of 8", () => {
+  expect(phaseMargin(112, 143)).toBe(1);
+});
+
+test("pages already on the same phase get no margin", () => {
+  expect(phaseMargin(100, 100)).toBe(0);
+  expect(phaseMargin(96, 112)).toBe(0);
+});
+
+test("a fractional gap is padded to the next multiple of 8", () => {
+  expect(phaseMargin(100, 108.5)).toBe(7.5);
+});
+
+test("players are at rest once their status lines have held a second with nothing playing", () => {
+  expect(atRest([at(0, "Dip 1 of 4."), at(500, "Dip 1 of 4."), at(1100, "Dip 1 of 4.")])).toBe(true);
+  expect(atRest([at(0, "Lifted out: the cloth is bright green."), at(500, "In the air the cloth turns blue, from the top down."), at(1200, "In the air the cloth turns blue, from the top down.")])).toBe(false);
+  expect(atRest([at(0, "Lifted out", 1), at(300, "In the air"), at(1400, "In the air")])).toBe(true);
+  expect(atRest([at(0, "In the air"), at(2000, "In the air", 1)])).toBe(false);
+  expect(atRest([])).toBe(false);
 });

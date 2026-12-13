@@ -37,14 +37,10 @@ async def test_the_plan_call_asks_for_native_queries_only_outside_english(
     assert f"Native-language queries: at most {native}" in call["user"]
 
 
-async def test_the_answer_language_is_named_for_the_planner() -> None:
-    model = model_for()
-    await draft_plan(model, request(language="ta"))
-    assert "Answer language: ta (Tamil)" in model.calls[0]["user"]
-
-
 async def test_native_queries_search_the_answer_languages_wikis_for_open_facets() -> None:
-    draft = await draft_plan(model_for(NATIVE_PLAN), request(language="hi"))
+    model = model_for(NATIVE_PLAN)
+    draft = await draft_plan(model, request(language="hi"))
+    assert "Answer language: hi (Hindi)" in model.calls[0]["user"]
     plan = retrieval_plan(request(language="hi"), draft, [COVERED, OPEN], mode="HYBRID")
     assert [(q.tier, q.facet_index, q.query.text, q.query.language) for q in plan.queries] == [
         ("T4", 1, "Kutch Ajrakh alizarin alum lake chemistry", "en"),

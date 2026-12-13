@@ -26,11 +26,12 @@ from app.services.claim_seed import load_seed_claims, seed_claims, seed_id
 from app.services.claim_seed_passages import store_seed_passages
 
 from .field_voices_rows import rolled_back
-from .test_retrieval_eval import word_embedder, word_reranker
+from .word_vectors import word_embedder, word_reranker
 
 pytestmark = pytest.mark.db
 
 SLUG = "Measurement-Test-Craft"
+SEEDED_QUESTIONS_FLOOR = 22
 FLOORS = parse_floors(
     {
         "version": 2,
@@ -153,7 +154,27 @@ def tools_of(sessions: async_sessionmaker[AsyncSession], rerank: Reranker) -> Ev
     )
 
 
-async def test_the_release_check_passes_on_the_seeded_index_and_warns_without_generated_questions() -> None:
+def assert_a_failed_rerank_warns_and_compares_only_the_fused_floors(failed: Any) -> None:
+    shown = failed.as_dict()
+    assert failed.verdict is ReleaseVerdict.WARNED and failed.exit_code == 2, shown
+    fell_back = failed.reports["releaseSample"]
+    assert fell_back.fell_back == tuple(result.key for result in fell_back.reranked.results)
+    assert len(fell_back.fell_back) == 2
+    assert [one.measure for one in failed.checks] == [
+        "handWritten.fused.recallAt5",
+        "handWritten.fused.meanReciprocalRank",
+        "releaseSample.fused.recallAt5",
+    ]
+    assert all(one.held for one in failed.checks), shown
+    assert any(
+        warning.startswith("the rerank failed for 2 of 2 questions of releaseSample")
+        for warning in shown["warnings"]
+    )
+
+
+async def test_the_release_check_holds_the_seeded_floors_and_warns_without_generated_questions_or_a_rerank() -> (
+    None
+):
     async with embedded_sessions() as sessions:
         sets = QuestionSets(
             golden_questions(), generated_of(*(verbatim(r["id"], r["text"]) for r in ajrakh_claims(3)))
@@ -167,7 +188,11 @@ async def test_the_release_check_passes_on_the_seeded_index_and_warns_without_ge
             floors=FLOORS,
             deadline=Deadline.after(3600),
         )
+        failed = await release_run(
+            tools_of(sessions, failing_reranker), sets, floors=FLOORS, deadline=Deadline.after(3600)
+        )
     assert check.verdict is ReleaseVerdict.PASSED, check.as_dict()
+    assert check.reports["handWritten"].fused.overall().questions >= SEEDED_QUESTIONS_FLOOR
     sample = check.reports["releaseSample"]
     assert (sample.reranked.overall().questions, sample.fused.overall().questions, sample.fell_back) == (
         2,
@@ -183,31 +208,7 @@ async def test_the_release_check_passes_on_the_seeded_index_and_warns_without_ge
     ]
     assert alone.verdict is ReleaseVerdict.WARNED and alone.exit_code == 2, alone.as_dict()
     assert all(one.held for one in alone.checks)
-
-
-async def test_a_rerank_that_fails_in_the_release_check_warns_and_compares_only_the_fused_floors() -> None:
-    async with embedded_sessions() as sessions:
-        sets = QuestionSets(
-            golden_questions(), generated_of(*(verbatim(r["id"], r["text"]) for r in ajrakh_claims(3)))
-        )
-        check = await release_run(
-            tools_of(sessions, failing_reranker), sets, floors=FLOORS, deadline=Deadline.after(3600)
-        )
-    shown = check.as_dict()
-    assert check.verdict is ReleaseVerdict.WARNED and check.exit_code == 2, shown
-    sample = check.reports["releaseSample"]
-    assert sample.fell_back == tuple(result.key for result in sample.reranked.results)
-    assert len(sample.fell_back) == 2
-    assert [one.measure for one in check.checks] == [
-        "handWritten.fused.recallAt5",
-        "handWritten.fused.meanReciprocalRank",
-        "releaseSample.fused.recallAt5",
-    ]
-    assert all(one.held for one in check.checks), shown
-    assert any(
-        warning.startswith("the rerank failed for 2 of 2 questions of releaseSample")
-        for warning in shown["warnings"]
-    )
+    assert_a_failed_rerank_warns_and_compares_only_the_fused_floors(failed)
 
 
 class AgreeingJudge:

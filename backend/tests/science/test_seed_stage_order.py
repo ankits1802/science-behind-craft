@@ -22,10 +22,6 @@ def craft_stages() -> list[dict[str, Any]]:
     return [c for c in seed()["concepts"] if c.get("stage") and c.get("craftSlug")]
 
 
-def test_the_seed_states_no_ordinal_for_four_craft_stages() -> None:
-    assert {c["key"] for c in craft_stages() if c["stage"].get("ordinal") is None} == UNORDERED
-
-
 def test_no_stated_sequence_joins_an_unordered_stage_to_its_craft_s_ladder() -> None:
     precedes = [e for e in seed()["edges"] if e["relation"] == "PRECEDES"]
     touching = [(e["src"], e["dst"]) for e in precedes if {e["src"], e["dst"]} & UNORDERED]

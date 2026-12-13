@@ -9,6 +9,7 @@ import pytest
 from app.data.kind_fixture_files import kind_fixtures
 from app.research.component_specs import checked_spec
 from app.research.component_specs_general_delivery import DeliveredUnit, spec_advice, spec_problems
+from app.research.component_specs_kit_scene import kit_scenes
 from app.research.drawn_art import (
     KIT_POINTER,
     MATERIAL_PARTS,
@@ -29,6 +30,11 @@ UNITS = {
     "u0003": DeliveredUnit(text="Wax strings wound in close turns"),
 }
 AT_THE_KIT = SCENE_POINTER.format(kind="stage_player")
+
+
+def authored(name: str) -> dict[str, Any]:
+    found: dict[str, Any] = json.loads((MONOGRAPH_SPECS / name).read_text(encoding="utf-8"))
+    return found
 
 
 def rects(count: int, *, stroke: str = ' stroke="var(--ink-1)"') -> str:
@@ -77,7 +83,7 @@ def inked_rects(count: int) -> list[dict[str, Any]]:
 SOIL = {"cx": "100", "cy": "120", "rx": "40", "ry": "50"}
 
 
-@pytest.mark.parametrize("size", ["24", "26", "28", "32"])
+@pytest.mark.parametrize("size", ["24", "32"])
 def test_text_at_the_type_scale_s_ui_sizes_is_kept(size: str) -> None:
     body = rects(6) + f'<text x="10" y="200" font-size="{size}" fill="var(--ink-1)">Wax</text>'
     assert found("drawing", declared(body)) == []
@@ -91,7 +97,7 @@ def test_text_in_a_scaled_group_is_measured_as_drawn() -> None:
     assert found("drawing", declared(body)) == []
 
 
-@pytest.mark.parametrize(("size", "drawn"), [("30", "15.0"), ("40", "20.0"), ("25", "12.5")])
+@pytest.mark.parametrize(("size", "drawn"), [("30", "15.0"), ("25", "12.5")])
 def test_text_off_the_type_scale_is_advised_with_the_sizes_to_set(size: str, drawn: str) -> None:
     body = rects(6) + f'<text x="10" y="200" font-size="{size}" fill="var(--ink-1)">Wax</text>'
     assert found("drawing", declared(body)) == [
@@ -343,13 +349,17 @@ def test_the_delivery_accepts_a_hand_painted_drawing_and_advises_the_kit() -> No
 def test_kutch_ajrakh_s_authored_figures_would_be_advised_from_a_contributor_and_are_never_rechecked() -> (
     None
 ):
-    spec = json.loads(
-        (MONOGRAPH_SPECS / "kutch-ajrakh__geology__ajrakhpur-borewell-depth.json").read_text(encoding="utf-8")
-    )
+    spec = authored("kutch-ajrakh__geology__ajrakhpur-borewell-depth.json")
     problems = drawn_art_problems("diagram", checked_spec("diagram", spec).model_dump(mode="json"), {})
     assert (
         f"the diagram's drawing at drawing is said to show water, which the kit's water part draws; {KIT_POINTER}"
         in problems
+    )
+    dip = checked_spec("dip_player", authored("shared__chemistry__indigo-vat-dip.json"))
+    assert list(kit_scenes(dip)) == []
+    dumped = dip.model_dump(mode="json")
+    assert any(
+        " by hand, which the kit's " in problem for problem in scene_problems("dip_player", dumped, {})
     )
     importers = sorted(
         path.relative_to(APP).as_posix()

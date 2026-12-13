@@ -1,7 +1,6 @@
 import httpx
-import pytest
 
-from app.core.key_checks import KEY_NOT_ACCEPTED, KEY_SPENT, KeyVerdict
+from app.core.key_checks import KeyVerdict
 from app.sources.web.brave import check_key
 
 BRAVE_KEY = "test-brave-key-not-real"
@@ -24,15 +23,3 @@ async def test_the_key_travels_in_the_subscription_token_header_of_a_one_result_
     assert sent.headers["x-subscription-token"] == BRAVE_KEY
     assert (sent.url.params["q"], sent.url.params["count"]) == ("kalamkari", "1")
     assert BRAVE_KEY not in str(sent.url)
-
-
-@pytest.mark.parametrize(
-    ("status", "verdict"),
-    [
-        (401, KeyVerdict(ok=False, error=KEY_NOT_ACCEPTED)),
-        (403, KeyVerdict(ok=False, error=KEY_NOT_ACCEPTED)),
-        (429, KeyVerdict(ok=False, error=KEY_SPENT)),
-    ],
-)
-async def test_a_refused_or_spent_key_says_so(status: int, verdict: KeyVerdict) -> None:
-    assert await checked(status, []) == verdict

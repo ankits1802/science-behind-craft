@@ -1,11 +1,9 @@
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import CandidateCheck, Chunk, Claim, ClaimSource
 from app.research.composition import ComposedSentence, QuotedSpan
 from app.research.evidence import EvidenceItem
@@ -36,18 +34,6 @@ ITEM = EvidenceItem(
     retrieved_at=datetime(2026, 11, 20, 10, 0, tzinfo=UTC),
     trust="C",
 )
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def store_for(

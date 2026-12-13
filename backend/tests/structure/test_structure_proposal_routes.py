@@ -12,12 +12,14 @@ from app.core.db import get_session
 from app.core.deps import get_current_user
 from app.core.errors import ExternalFailure, InvalidInput, Refused
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE, READ_SCOPE
+from app.core.rate_limit import STRUCTURE_PROPOSALS
 from app.main import create_app
 from app.models import User
 from app.research.structure_proposals import StructureProposal, StructureProposalResult, StructureSubject
 from app.services.craft_resolver import CraftIndexStore
 from app.services.structure_proposals_write import STALE_STRUCTURE
 
+from ..allowance_counter import MemoryCounter
 from .pages import NAME_QUOTE, SLUG, source
 
 SITE = "https://kalavigyan.example"
@@ -102,12 +104,15 @@ def test_a_malformed_structure_proposal_never_reaches_the_service(monkeypatch: p
     assert response.status_code == 422 and seen == []
 
 
-def test_the_twenty_first_structure_proposal_in_an_hour_waits(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_the_twenty_first_structure_proposal_in_an_hour_waits(
+    monkeypatch: pytest.MonkeyPatch, allowance_counter: MemoryCounter
+) -> None:
     seen: list[str] = []
     client = http("RESEARCHER", monkeypatch, RESULT, seen)
-    statuses = [client.post("/api/knowledge/structure", json=BODY).status_code for _ in range(21)]
-    assert statuses[:20] == [200] * 20 and statuses[20] == 429
-    assert len(seen) == 20
+    allowance_counter.fill(str(person("RESEARCHER").id), STRUCTURE_PROPOSALS, 19)
+    statuses = [client.post("/api/knowledge/structure", json=BODY).status_code for _ in range(2)]
+    assert statuses == [200, 429]
+    assert seen == ["CONTRIBUTION"]
 
 
 class Ended:

@@ -1,29 +1,15 @@
 import uuid
-from collections.abc import AsyncIterator
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Answer
 from app.services.builder_record import BUILDS_KEY, BuilderOutcome, answer_build_record
 
 pytestmark = pytest.mark.db
 
 READING_STYLE = {"readingStyle": None}
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            opened = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield opened
-            await opened.close()
-        finally:
-            await transaction.rollback()
 
 
 async def test_each_section_s_builders_are_added_to_the_answer_s_plan(session: AsyncSession) -> None:

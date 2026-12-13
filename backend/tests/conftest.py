@@ -9,6 +9,7 @@ os.environ.setdefault("TWO_FACTOR_ENCRYPTION_KEY", "MDEyMzQ1Njc4OWFiY2RlZjAxMjM0
 os.environ.setdefault("BACKEND_CORS_ORIGINS", "http://localhost:3000")
 
 import math
+from pathlib import Path
 
 import pytest
 
@@ -19,13 +20,25 @@ from .ai_caps import ALLOWANCES_AN_OWNER_MIGHT_SET
 from .allowance_counter import MemoryCounter
 from .upload_scanners import ScriptedScanner
 
+DB_TESTS = Path(__file__).resolve().parent / "db"
+
 
 def pytest_collection_modifyitems(config: pytest.Config, items: list[pytest.Item]) -> None:
+    unmarked = [
+        item.nodeid
+        for item in items
+        if item.path.resolve().is_relative_to(DB_TESTS) and item.get_closest_marker("db") is None
+    ]
+    if unmarked:
+        raise pytest.UsageError(
+            "every test under tests/db carries the db marker, or it runs in neither job: "
+            + ", ".join(unmarked)
+        )
     if os.environ.get("RUN_DB_TESTS") == "1":
         return
     skip = pytest.mark.skip(reason="needs Postgres with pgvector and PostGIS; set RUN_DB_TESTS=1")
     for item in items:
-        if "db" in item.keywords:
+        if item.get_closest_marker("db") is not None:
             item.add_marker(skip)
 
 

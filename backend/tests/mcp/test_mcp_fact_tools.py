@@ -88,34 +88,6 @@ def queued(seen: list[tuple[list[QueuedFact], str]]) -> Any:
     return enqueue
 
 
-async def test_the_fact_tools_are_listed_with_their_scopes_groups_and_hints() -> None:
-    reply = await answer({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, context(None))
-    assert reply is not None
-    tools = {tool["name"]: tool for tool in reply["result"]["tools"]}
-    assert "propose_fact" not in tools
-    assert tools["propose_facts"]["annotations"]["readOnlyHint"] is False
-    assert tools["propose_facts"]["_meta"]["kalavigyan/group"] == "proposing"
-    assert tools["get_proposal"]["annotations"]["readOnlyHint"] is True
-    assert tools["get_proposal"]["_meta"]["kalavigyan/group"] == "work"
-    followed = tools["get_proposal"]
-    assert "kind FACT" in followed["description"] and "kind SECTION" in followed["description"]
-    assert "section's proposal id" in followed["inputSchema"]["properties"]["proposal_id"]["description"]
-    batch = tools["propose_facts"]["inputSchema"]
-    assert batch["properties"]["facts"]["maxItems"] == 25
-    single = batch["$defs"]["FactFields"]
-    assert {
-        "craft_slug",
-        "category_slug",
-        "field",
-        "statement",
-        "sources",
-        "task_key",
-        "idempotency_key",
-    } <= set(single["properties"])
-    assert set(single["required"]) == {"field", "statement", "sources"}
-    assert all(tool.scope == CONTRIBUTE_SCOPE for tool in mcp_fact_tools.FACT_TOOLS)
-
-
 @pytest.mark.parametrize(
     ("tool_context", "said"),
     [
@@ -185,19 +157,6 @@ async def test_an_old_name_inside_a_fact_still_works_and_says_so(monkeypatch: py
     ]
     (([fact], _),) = seen
     assert (fact.proposal.subject.slug, fact.proposal.task_key) == ("Kutch-Ajrakh", TASK_KEY)
-
-
-async def test_a_retired_tool_name_is_an_unknown_tool() -> None:
-    reply = await answer(
-        {
-            "jsonrpc": "2.0",
-            "id": 2,
-            "method": "tools/call",
-            "params": {"name": "propose_fact", "arguments": FACT},
-        },
-        context("RESEARCHER"),
-    )
-    assert reply is not None and reply["error"]["code"] == -32602
 
 
 async def test_a_malformed_fact_is_refused_by_its_index_with_a_correctable_problem(

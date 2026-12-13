@@ -3,10 +3,10 @@ import logging
 import pytest
 
 from app.core.errors import ExternalFailure, InvalidInput
-from app.research.evidence import OpenAccessLocator, SearchQuery, SourceAdapter
+from app.research.evidence import OpenAccessLocator, SearchQuery
 from app.sources.scholarly.open_copies import OpenCopyLocator
 from app.sources.scholarly.unpaywall import UnpaywallLocator
-from app.sources.scholarly.zenodo import ZENODO_LIMITS, ZenodoAdapter, ZenodoLocator
+from app.sources.scholarly.zenodo import ZenodoAdapter, ZenodoLocator
 
 from .recorded import CONTACT, RETRIEVED, Recorder, Reply, fixed_clock, source_http
 
@@ -100,12 +100,6 @@ async def test_zenodo_fetch_returns_the_record_description() -> None:
     with pytest.raises(ExternalFailure) as missing:
         await reader.fetch("zenodo:not-a-number")
     assert missing.value.kind == "not_found"
-
-
-def test_zenodo_is_a_source_adapter_paced_under_its_search_limit() -> None:
-    search, _ = adapter({})
-    assert isinstance(search, SourceAdapter)
-    assert ZENODO_LIMITS.search.interval == pytest.approx(2.5)
 
 
 async def test_an_open_record_under_an_open_licence_offers_its_pdf() -> None:

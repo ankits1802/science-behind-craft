@@ -164,10 +164,9 @@ Last reviewed: 2026-11-22.
 
 ### The live agent call has not run in a browser
 
-- **What:** the release check `e2e/production/voice.spec.ts` drives the dock on `/design/voice`
-  at desktop and phone widths in both themes: the notice, a relay turn recorded from Chromium's
-  fake microphone, sent, answered from the relay goldens and played, and the end, with the dock
-  inside the screen and its contrast checked (decision 0140). The `AGENT` path (the ElevenLabs
+- **What:** `e2e/voice-rate.smoke.spec.ts` drives the dock on `/design/voice` against the built
+  site on every pull request: the notice, a relay turn recorded from Chromium's fake microphone,
+  sent and answered from the relay goldens (decision 0140). The `AGENT` path (the ElevenLabs
   WebRTC call joining a LiveKit room, the server writing each turn to the transcript as it is
   spoken) has not run, nor has the dock above the bottom island, since no page with the island
   mounts it while the call is switched off (decision 0035).
@@ -418,9 +417,9 @@ Last reviewed: 2026-11-22.
   `tests/experts/test_panel_retakes.py`) and against recorded replies, but no production answer
   has been read for its views and an "Experts differ" card.
 - **Why left:** it needs a paid production run, which only the lead dispatches.
-- **Clears it:** the production questions run dispatched with `questions=true`: its Expert answer
-  carries a note of the panel's views and Experts differ pairs (`e2e/production/expertPanel.ts`),
-  read with the `COMPOSE` spend of that answer in Usage.
+- **Clears it:** an Expert answer asked on production and read for its panel's views and Experts
+  differ pairs, with the `COMPOSE` spend of that answer in Usage (the E2E production questions run
+  that once did this is retired).
 
 ## Phase C contract (decision 0054)
 
@@ -539,11 +538,12 @@ Last reviewed: 2026-11-22.
   first (decision 0153), but no capture of Kutch Ajrakh's timeline map or of a Kutch Ajrakh water
   answer's region story has been taken on production. Several curated `whyClaimId`s (C062, C080,
   C088) describe a step rather than explain it.
-- **Why left:** a capture needs a browser on production (the production E2E's water question,
-  `e2e/production/waterStory.ts`, after the river load of decision 0153); the why claims are dossier
-  content a reviewer rewrites (the curation lane, one agent per dossier).
-- **Clears it:** the production E2E's capture of the timeline map and the water story after the
-  river reload; the three why claims reviewed in the dossier.
+- **Why left:** a capture needs a browser on production, after the river load of decision 0153 (the
+  E2E production run that would have taken it is retired); the why claims are dossier content a
+  reviewer rewrites (the curation lane, one agent per dossier).
+- **Clears it:** a Capture screens run (`capture.yml`) of Kutch Ajrakh's timeline map and a water
+  answer's region story read on production after the river reload; the three why claims reviewed
+  in the dossier.
 
 ### The craft page's film score and its AI media on the monograph
 
@@ -746,7 +746,7 @@ Last reviewed: 2026-11-22.
   the rules a page's lead elements match, which needs the lead's markup at build or render, not its
   scopes.
 - **Clears it:** each measured by the phone budget's path record (`phone-measure.json` `paths`,
-  decision 0209); the entry is deleted when both pages paint their largest element within 2.5 s,
+  decision 0209), from a Frontend checks run dispatched with `phone_budget`; the entry is deleted when both pages paint their largest element within 2.5 s,
   or rewritten to what is left.
 
 ### The geo ETL stays on Python 3.14

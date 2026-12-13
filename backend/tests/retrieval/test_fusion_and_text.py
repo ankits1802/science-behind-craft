@@ -1,12 +1,15 @@
 import pytest
 
 from app.core.errors import InvalidInput
-from app.retrieval.fusion import RRF_K, VOTING_DEPTH, reciprocal_rank_fusion
-from app.retrieval.text import TSQUERY_MAX_TERMS, document_text, or_tsquery, query_text
-
-
-def test_the_fusion_constant_is_the_published_sixty() -> None:
-    assert RRF_K == 60
+from app.retrieval.fusion import VOTING_DEPTH, reciprocal_rank_fusion
+from app.retrieval.text import (
+    TSQUERY_MAX_TERMS,
+    document_text,
+    or_tsquery,
+    query_terms,
+    query_text,
+    tsquery_terms,
+)
 
 
 def test_fused_scores_add_one_over_k_plus_rank_from_each_ranking() -> None:
@@ -17,11 +20,8 @@ def test_fused_scores_add_one_over_k_plus_rank_from_each_ranking() -> None:
     assert scores["c"] == pytest.approx(0.032266459, abs=1e-9)
     assert scores["b"] == pytest.approx(0.016129032, abs=1e-9)
     assert {item.key: item.ranks for item in fused} == {"a": (1, 2), "b": (2, None), "c": (3, 1)}
-
-
-def test_a_small_constant_weights_the_top_ranks_harder() -> None:
-    fused = reciprocal_rank_fusion([["a", "b"]], k=1)
-    assert [(item.key, item.score) for item in fused] == [("a", 0.5), ("b", pytest.approx(1 / 3))]
+    small = reciprocal_rank_fusion([["a", "b"]], k=1)
+    assert [(item.key, item.score) for item in small] == [("a", 0.5), ("b", pytest.approx(1 / 3))]
 
 
 def test_equal_scores_fall_back_to_the_best_rank_then_the_key() -> None:
@@ -35,14 +35,13 @@ def test_no_rankings_fuse_to_nothing() -> None:
     assert reciprocal_rank_fusion([[], []]) == []
 
 
-def test_a_ranking_that_repeats_an_item_is_refused() -> None:
+def test_a_repeated_item_a_constant_or_a_voting_depth_below_one_is_refused() -> None:
     with pytest.raises(InvalidInput, match="lists 'a' twice"):
         reciprocal_rank_fusion([["a", "b", "a"]])
-
-
-def test_a_fusion_constant_below_one_is_refused() -> None:
     with pytest.raises(InvalidInput):
         reciprocal_rank_fusion([["a"]], k=0)
+    with pytest.raises(InvalidInput, match="at least its first item"):
+        reciprocal_rank_fusion([["a"]], voting_depth=0)
 
 
 def ranking(prefix: str, length: int, placed: dict[int, str]) -> list[str]:
@@ -74,16 +73,6 @@ def test_an_item_found_only_below_the_voting_depth_follows_every_voted_item() ->
     assert all(item.voted > 0 for item in fused[: keys.index("deep")])
 
 
-def test_a_voting_depth_below_one_is_refused() -> None:
-    with pytest.raises(InvalidInput, match="at least its first item"):
-        reciprocal_rank_fusion([["a"]], voting_depth=0)
-
-
-def test_the_text_query_ors_distinct_words_of_three_or_more_characters_then_the_short_ones() -> None:
-    query = or_tsquery("What mordant is used in Ajrakh? Ajrakh uses alum; pH 4")
-    assert query == "what | mordant | used | ajrakh | uses | alum | is | in | ph"
-
-
 def test_the_text_query_folds_width_and_case_and_drops_operators() -> None:
     assert or_tsquery("ＡＬＵＭ & (madder) | !iron:*") == "alum | madder | iron"
 
@@ -105,3 +94,15 @@ def test_queries_and_documents_carry_the_retrieval_task_prefixes() -> None:
     assert query_text("  dye\n fast ") == "task: search result | query: dye fast"
     assert document_text("Alum  fixes\nmadder.") == "title: none | text: Alum fixes madder."
     assert document_text("x", title=" Wood  Handbook ") == "title: Wood Handbook | text: x"
+
+
+def test_the_query_terms_are_the_distinct_words_the_or_query_joins() -> None:
+    question = "When did Ismail Khatri settle in Bagh, and did Ismail stay?"
+    assert query_terms(question) == ["when", "did", "ismail", "khatri", "settle", "bagh", "and", "stay"]
+    assert or_tsquery(question) == "when | did | ismail | khatri | settle | bagh | and | stay | in"
+
+
+def test_an_or_query_splits_back_into_its_terms_once_each() -> None:
+    assert tsquery_terms("alum | madder | alum") == ["alum", "madder"]
+    assert tsquery_terms("alum") == ["alum"]
+    assert tsquery_terms(" | ") == []

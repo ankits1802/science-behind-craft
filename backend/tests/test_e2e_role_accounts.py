@@ -5,7 +5,7 @@ from typing import Any
 
 import pytest
 
-from app.core.roles import ADMIN, MASTER_ADMIN, PROFESSOR, STUDENT, Capability, can, requires_two_factor
+from app.core.roles import ADMIN, MASTER_ADMIN, PROFESSOR, STUDENT
 from app.schemas.admin import AccessRosterCreate
 from app.schemas.auth import ForgotPasswordRequest
 from app.services import e2e_account, two_factor
@@ -99,16 +99,6 @@ def test_the_role_addresses_are_reserved_and_pass_every_api_address_check() -> N
         assert ForgotPasswordRequest(email=account.email).email == account.email
 
 
-def test_the_role_accounts_are_a_professor_and_an_admin_who_must_use_two_step() -> None:
-    assert [account.role for account in E2E_ROLE_ACCOUNTS] == [PROFESSOR, ADMIN]
-    assert all(requires_two_factor(account.role) for account in E2E_ROLE_ACCOUNTS)
-    assert can(PROFESSOR, Capability.BUILD_LESSONS)
-    assert can(ADMIN, Capability.MANAGE_ACCESS)
-    assert MASTER_ADMIN not in {account.role for account in E2E_ROLE_ACCOUNTS}
-    assert E2E_PROFESSOR.secret_name("TOTP_SECRET") == "E2E_PROFESSOR_TOTP_SECRET"
-    assert E2E_ADMIN.secret_name("PASSWORD") == "E2E_ADMIN_PASSWORD"
-
-
 async def test_provisioning_turns_two_step_on_with_the_secret_it_was_given(accounts: FakeAccounts) -> None:
     done = await provision_all(FIRST)
     assert [item.outcome for item in done] == [CREATED, CREATED]
@@ -141,29 +131,6 @@ async def test_a_code_from_the_given_secret_passes_the_servers_check(accounts: F
     assert two_factor.match_totp_step(stored, two_factor.current_totp(SECRETS[PROFESSOR])) is not None
 
 
-async def test_provisioning_again_changes_nothing_but_ends_sessions(accounts: FakeAccounts) -> None:
-    await provision_all(FIRST)
-    before = {email: (id(user), user.tokenVersion) for email, user in accounts.users.items()}
-    again = await provision_all(LATER)
-    assert [item.outcome for item in again] == [UPDATED, UPDATED]
-    assert set(accounts.users) == {E2E_PROFESSOR.email, E2E_ADMIN.email}
-    for account in E2E_ROLE_ACCOUNTS:
-        user = accounts.users[account.email]
-        assert (id(user), user.tokenVersion) == (before[account.email][0], before[account.email][1] + 1)
-        assert (user.emailVerifiedAt, user.twoFactorEnabledAt, user.twoFactorEnabled) == (FIRST, FIRST, True)
-        assert two_factor.decrypt_secret(user.twoFactorSecret) == SECRETS[account.role]
-
-
-async def test_a_new_secret_replaces_the_old_one_and_restarts_two_step(accounts: FakeAccounts) -> None:
-    await provision_all(FIRST)
-    fresh = {role: two_factor.generate_secret() for role in SECRETS}
-    await provision_all(LATER, fresh)
-    for account in E2E_ROLE_ACCOUNTS:
-        user = accounts.users[account.email]
-        assert two_factor.decrypt_secret(user.twoFactorSecret) == fresh[account.role]
-        assert user.twoFactorEnabledAt == LATER
-
-
 async def test_provisioning_restores_an_account_someone_locked_or_changed(accounts: FakeAccounts) -> None:
     changed = blank_user(E2E_ADMIN.email, "Renamed", STUDENT)
     changed.twoFactorRecoveryCodes = ["hash"]
@@ -182,21 +149,6 @@ async def test_provisioning_restores_an_account_someone_locked_or_changed(accoun
         changed.twoFactorLockedUntil,
     ) == ([], 0, None)
     assert changed.twoFactorPendingSecret is None
-
-
-async def test_other_accounts_are_never_touched(accounts: FakeAccounts) -> None:
-    owner = blank_user(OWNER, "Owner", MASTER_ADMIN)
-    owner.twoFactorEnabled, owner.twoFactorSecret = (
-        True,
-        two_factor.encrypt_secret(two_factor.generate_secret()),
-    )
-    accounts.users[OWNER] = owner
-    snapshot = dict(vars(owner))
-    await provision_all(FIRST)
-    await provision_all(LATER)
-    assert vars(owner) == snapshot
-    assert set(accounts.calls) == {E2E_PROFESSOR.email, E2E_ADMIN.email}
-    assert OWNER not in accounts.rosters
 
 
 @pytest.mark.parametrize(

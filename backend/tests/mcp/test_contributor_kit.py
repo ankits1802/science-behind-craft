@@ -98,12 +98,6 @@ def test_the_design_tokens_resource_is_the_design_skill_s_tokens() -> None:
     assert DESIGN_TOKENS_PATH.read_bytes() == SKILL_TOKENS.read_bytes()
 
 
-def test_the_skill_names_itself_for_agents_that_load_skills() -> None:
-    head = CONTRIBUTOR_SKILL_PATH.read_bytes().decode("utf-8").split("---")[1]
-    assert "name: kalavigyan-contributor" in head
-    assert "description:" in head
-
-
 def test_the_fields_reference_lists_every_field_with_its_title_and_what_it_covers() -> None:
     rows = [match.groupdict() for match in ROW.finditer(reference_text("fields"))]
     assert [row["field"] for row in rows] == list(DISCIPLINES)
@@ -141,14 +135,6 @@ def test_the_skill_teaches_every_contributor_tool_by_its_name() -> None:
     assert {name for name, tool in TOOLS.items() if tool.scope == REVIEW_SCOPE} == set(ADMIN_TOOLS)
     assert [name for name in ADMIN_TOOLS if f"`{name}`" in text] == []
     assert "taskKey" not in text and "craftSlug" not in text and "claimId" not in text
-
-
-def test_the_skill_teaches_every_tool_the_server_offers() -> None:
-    text = CONTRIBUTOR_SKILL_PATH.read_bytes().decode("utf-8")
-    untaught = sorted(
-        name for name, tool in TOOLS.items() if tool.scope != REVIEW_SCOPE and f"`{name}`" not in text
-    )
-    assert untaught == []
 
 
 def test_the_source_tool_allowances_the_skill_teaches_are_the_server_s() -> None:

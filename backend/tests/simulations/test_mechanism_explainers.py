@@ -116,15 +116,6 @@ def concept_picture(block_id: str, claim: str) -> ImagesBlock:
     )
 
 
-def test_the_chemistry_section_s_concept_is_the_stored_reaction_its_prose_cites() -> None:
-    (concept,) = section_concepts(matter().records, chemistry_ask().blocks)
-    assert (concept.key, concept.label) == (f"reaction:{ALIZARIN_LAKE}", LAKE_LABEL)
-    assert [view.id for view in concept.reactions] == [ALIZARIN_LAKE]
-    assert concept.shown_claim_ids == (claim_id(RED_CLAIM),)
-    assert concept.words == ("Alizarin",)
-    assert concept.position == 1
-
-
 def test_a_sentence_naming_iron_acetate_finds_the_iron_reaction_and_its_balanced_equation() -> None:
     (concept,) = section_concepts(matter().records, iron_ask().blocks)
     assert concept.key == f"reaction:{IRON_REACTION}"
@@ -243,18 +234,6 @@ async def test_a_basic_answer_explains_a_further_concept_after_three_others() ->
     built = await shared.build(iron_ask(answer_id=answer, depth="BASIC"))
     assert [b.kind for b in built.blocks] == ["simulation"]
     assert len(explainer.calls) == 1 and pictures.asked == []
-
-
-def test_an_answer_explains_every_concept_once_whatever_its_depth() -> None:
-    answer = AnswerConcepts()
-    assert [answer.take(k) for k in ("a", "a", "b", "c", "d")] == [True, False, True, True, True]
-    answer.give_back("b")
-    assert (answer.picture("b"), answer.picture("b"), answer.take("b"), answer.picture("a")) == (
-        True,
-        False,
-        False,
-        False,
-    )
 
 
 def test_the_mechanism_golden_is_a_valid_explainer_resting_on_statements_and_a_reaction() -> None:

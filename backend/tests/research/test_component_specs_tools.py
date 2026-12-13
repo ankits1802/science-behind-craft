@@ -3,11 +3,9 @@ from pydantic import ValidationError
 
 from app.research.component_specs_tools import (
     SPEC_MODELS_TOOLS,
-    GeneratorSpec,
     LanguageSwitchSpec,
     QuizQuestion,
     QuoteCard,
-    spec_component_labels,
     spec_unit_refs,
 )
 from app.research.monograph_page import render_nodes
@@ -17,10 +15,7 @@ from app.scripts.extract_specs_tools_markup import inline_nodes, parse_markup
 
 SLUG = "Kutch-Ajrakh"
 QUIZ = "kutch-ajrakh/overview/check-yourself-quiz"
-ASK = "kutch-ajrakh/overview/ask-next"
 LANGUAGES = "kutch-ajrakh/overview/answer-in-hindi-and-urdu"
-GENERATOR = "kutch-ajrakh/overview/watch-it-being-made"
-EXPLAINER = "kutch-ajrakh/overview/how-to-read-citations"
 
 
 @pytest.fixture(scope="module")
@@ -51,29 +46,11 @@ def test_every_unit_within_a_tool_component_is_drawn_by_its_spec(specs: dict[str
         assert all(ref in content.units for ref in drawn)
 
 
-def test_the_quiz_asks_the_three_words_the_page_blanks(specs: dict[str, dict]) -> None:
-    questions = specs[QUIZ]["questions"]
-    assert [[choice["term"] for choice in q["choices"] if choice["right"]] for q in questions] == [
-        ["kut"],
-        ["mizan"],
-        ["kasanu"],
-    ]
-    assert questions[0]["before"] == "Printed on harde-treated cloth,"
-    assert questions[0]["cite"] == {"key": "rm:p0b399a40611b.2", "sources": ["g1", "g3"]}
-
-
 def test_each_quiz_sentence_renders_back_to_the_page_markup(specs: dict[str, dict], content) -> None:
     page = content.data["kv-data"]["quiz"]
     for question, original in zip(specs[QUIZ]["questions"], page, strict=True):
         for choice, option in zip(question["choices"], original["opts"], strict=True):
             assert render_nodes(choice["sentence"], content.sources) == option["html"]
-
-
-def test_ask_next_asks_six_questions_about_the_craft(specs: dict[str, dict]) -> None:
-    spec = specs[ASK]
-    assert spec["craft"] == "Kutch-Ajrakh"
-    assert len(spec["questions"]) == 6
-    assert spec["questions"][0] == "How is the indigo vat prepared and kept working for ajrakh?"
 
 
 def test_the_language_switch_offers_english_hindi_and_urdu(specs: dict[str, dict], content) -> None:
@@ -91,27 +68,11 @@ def test_the_language_switch_offers_english_hindi_and_urdu(specs: dict[str, dict
     for panel in spec["panels"]:
         render_nodes(panel["lede"], content.sources)
         render_nodes(panel["section"]["body"], content.sources)
-
-
-def test_the_generator_places_each_sections_pictures_and_the_film(specs: dict[str, dict], content) -> None:
-    spec = specs[GENERATOR]
-    assert [section["number"] for section in spec["sections"]] == [1, 2, 3, 4, 5, 6, 7]
-    assert spec["sections"][0]["media"] == [
-        "kutch-ajrakh/chemistry/ai-cloth-lifted-from-vat",
-        "kutch-ajrakh/chemistry/ai-video-blue-in-the-air",
-    ]
-    assert spec["sections"][1]["title"] == "From Sindh to Kutch at a king's invitation"
-    assert spec["film"] == "kutch-ajrakh/overview/answer-as-a-film"
-    labels = {component.label for component in content.components}
-    placed = spec_component_labels(GeneratorSpec.model_validate(spec), labels)
-    assert len(placed) == 9
-
-
-def test_the_explainer_cards_quote_sources_six_and_eleven(specs: dict[str, dict], content) -> None:
-    cards = specs[EXPLAINER]["cards"]
-    assert [content.sources[card["source"]].number for card in cards] == [6, 11]
-    assert [card["keyed"] for card in cards] == [True, False]
-    assert cards[1]["quoteUnit"] == "u0980"
+    shown = LanguageSwitchSpec.model_validate(spec)
+    assert shown.english is not None and len(shown.panels) == len(shown.options) - 1
+    unlinked = {key: value for key, value in spec.items() if key != "english"}
+    with pytest.raises(ValidationError, match="links every option"):
+        LanguageSwitchSpec.model_validate(unlinked)
 
 
 def test_inline_markup_becomes_the_pages_marks() -> None:

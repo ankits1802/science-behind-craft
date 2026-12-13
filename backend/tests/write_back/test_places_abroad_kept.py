@@ -66,16 +66,10 @@ def test_without_the_historical_sites_the_present_country_files_the_same_sentenc
     assert filed(CHANHU, CHANHU_PASSAGE, abroad=bare) == CraftFiling(CAMBAY.slug, abroad=("Pakistan",))
 
 
-def test_goods_found_abroad_keep_the_craft_its_source_names() -> None:
-    assert filed(SUDAN, SUDAN_PASSAGE) == CraftFiling(CAMBAY.slug)
-
-
 @pytest.mark.parametrize(
     ("text", "place"),
     [
         ("In Khorezm practice, clay is kneaded thoroughly by hand.", "Khorezm"),
-        ("In a Nigerian porcelain study, the feldspar forms the liquid phase.", "Nigerian"),
-        ("In Sudan, carnelian beads are drilled with a bow drill.", "Sudan"),
         ("Researchers found that Nigerian kaolin fires white.", "Nigerian"),
         ("In Afghanistan, painters grind lapis lazuli for their blue.", "Afghanistan"),
     ],
@@ -97,6 +91,7 @@ def test_the_reading_tells_practice_from_origin_trade_and_history() -> None:
     assert abroad.read(LAPIS) == AbroadReading((), ("Afghanistan",))
     assert abroad.read("Indian carnelian was exported to Mesopotamia.") == AbroadReading((), ("Mesopotamia",))
     assert abroad.read(CHANHU) == AbroadReading((), ("Pakistan",))
+    assert abroad.read(SUDAN) == AbroadReading((), ("Sudan",))
     assert abroad.read("Potters in Pakistan glaze tiles blue.") == AbroadReading(("Pakistan",), ())
     assert abroad.read("Cobalt from Persia; in Persia potters paint it.") == AbroadReading(("Persia",), ())
 

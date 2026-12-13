@@ -93,12 +93,12 @@ and refused, and exits 2 only when a dossier does not parse).
 Each curated craft's first `PageLayout` comes from its dossier's picture placements: run
 `python -m app.scripts.backfill_layouts` on the box once after the deploy that adds migration 0042.
 
-The parity proof of decision 0106 is the **Monograph parity** workflow, which runs after every
-deploy of main once production serves it (the site's `/api/version` names the commit or a later one
+The parity proof of decision 0106 is the **Monograph parity** workflow, which the post-deploy check
+starts after every deploy of main once production serves it (the site's `/api/version` names the commit or a later one
 and the API's `/health` release is that build's API, decision 0249), and by hand (optionally on a preview URL, or with
 `check` set to `monograph` or `borrowed` for one part). It compares `/crafts/Kutch-Ajrakh/monograph`
-with the approved static page at 360, 834 and 1440 in light and dark, text, chapters and the first
-citation and figure, then every component borrowed from Kutch Ajrakh on the pages that place it
+with the approved static page at 360, 834 and 1440 in light and dark: chapters at all six, the text in
+the three light projects, and the first citation and figure at 360 and 1440 in light, then every component borrowed from Kutch Ajrakh on the pages that place it
 (decision 0151: the run after a deploy compares all of it, so a change to the approved page fails
 the release), and keeps `text.json`, `pixels.json`, `interactions.json` and the differing chapters'
 screenshots as its artifact. Each capture of a chapter, figure or borrowed component scrolls the
@@ -313,7 +313,7 @@ own log is `/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log`; 
 
 ## Secrets
 
-Every secret and every repository variable is in GitHub and in Parameter Store (owner, 2026-11-21: "store all the variables in AWS too"). What the box reads is in three places: a GitHub Actions secret, `/kalavigyan/env/<NAME>` in Parameter Store, and `/opt/kalavigyan/.env` on the box. What only CI reads stays outside `/kalavigyan/env/`, so it never reaches the box `.env`: the E2E accounts under `/kalavigyan/e2e/` (the Researcher's `E2E_EMAIL` and `E2E_PASSWORD`, the Professor's and Admin's emails, passwords and two-step secrets; E2E production run, below), `VERCEL_AUTOMATION_BYPASS_SECRET` under `/kalavigyan/ci/`, and every GitHub variable as a plain String under `/kalavigyan/config/<NAME>`. Deploy backend keeps them in step on every run: its step "Mirror the CI secrets and the repository variables into Parameter Store" writes what changed (the deploy role may write only `/kalavigyan/env/*`, `/kalavigyan/e2e/*`, `/kalavigyan/ci/*` and `/kalavigyan/config/*`), and a name not set in GitHub keeps what Parameter Store has.
+Every secret and every repository variable is in GitHub and in Parameter Store (owner, 2026-11-21: "store all the variables in AWS too"). What the box reads is in three places: a GitHub Actions secret, `/kalavigyan/env/<NAME>` in Parameter Store, and `/opt/kalavigyan/.env` on the box. What only CI reads stays outside `/kalavigyan/env/`, so it never reaches the box `.env`: the E2E accounts under `/kalavigyan/e2e/` (the Researcher's `E2E_EMAIL` and `E2E_PASSWORD`, the Professor's and Admin's emails, passwords and two-step secrets; E2E accounts, below), `VERCEL_AUTOMATION_BYPASS_SECRET` under `/kalavigyan/ci/`, and every GitHub variable as a plain String under `/kalavigyan/config/<NAME>`. Deploy backend keeps them in step on every run: its step "Mirror the CI secrets and the repository variables into Parameter Store" writes what changed (the deploy role may write only `/kalavigyan/env/*`, `/kalavigyan/e2e/*`, `/kalavigyan/ci/*` and `/kalavigyan/config/*`), and a name not set in GitHub keeps what Parameter Store has.
 
 - GitHub secrets: `DATABASE_URL`, `JWT_SECRET`, `SECRETS_ENCRYPTION_KEY`, `TWO_FACTOR_ENCRYPTION_KEY`, `ORIGIN_VERIFY_SECRET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `DATA_GOV_IN_API_KEY`, `GOOGLE_CLIENT_ID`, `MASTER_ADMIN_EMAIL`, `MASTER_ADMIN_NAME`.
 - GitHub variables: `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_RIVER_LOAD_ROLE_ARN` (decision 0050), `EC2_INSTANCE_ID`, `MEDIA_BUCKET`, `API_BASE_URL`, `CLOUDFRONT_DISTRIBUTION_ID`, `WEB_ORIGIN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
@@ -490,6 +490,8 @@ flowchart TD
 
 Automatic: a push to `main` that touches `backend/**`, `shared/**`, `infra/deploy/**`, `backend-checks.yml` or `deploy-backend.yml` → **Backend checks** → **Deploy backend**. The web app follows the API (Frontend, below).
 
+On that push Backend checks first runs `.github/scripts/checked_tree.sh checked <sha>`: every pull request run records, as its `checked-tree` artifact, a hash of the files its path filter covers as the merge holds them, and when a passing run of the pull request that brought the commit to `main` recorded the same hash, the lint, unit and database jobs are skipped and the run passes, since they would check the same files again. A direct push, a `main` that moved after the pull request was checked, or any lookup that fails runs them all.
+
 Deploy backend (`.github/workflows/deploy-backend.yml`):
 
 1. Refuses a commit that does not come after the release production serves: it checks out the
@@ -561,7 +563,7 @@ nothing in those paths changed since, so a web build never ships ahead of the AP
   when the API that `main` needs is the one answering. While an earlier API push is still in
   Backend checks or Deploy backend, or failed there, it builds nothing and says so in a warning;
   the next Deploy backend that ships builds. A push that changes only the specs under
-  `frontend/e2e/**` builds nothing; Frontend checks still run them.
+  `frontend/e2e/**` builds nothing; Frontend checks run them on the pull request (they no longer run again on `main`).
 - By hand: run **Deploy web app** from Actions (it goes through the same check), or **Start a build** in admin
   settings.
 
@@ -914,7 +916,8 @@ fixture or the category page (`docs/contracts/category-page.md`).
   UTC, and by hand: `gh workflow run post-deploy.yml -R craftecosystem-ui/KalaVigyan -f
   commit=<sha>`. It reads 20 key pages and the public MCP tools, and keeps two issues: `Production is
   not serving main` and `Production pages or MCP tools are failing`, each closed when its check
-  passes. After Deploy backend only (`E2E_SIGN_IN_PROBE`), it also starts one Expert answer with the
+  passes. Once production serves the deployed commit it starts **MCP client** and **Monograph parity** on
+  main. After Deploy backend only (`E2E_SIGN_IN_PROBE`), it also starts one Expert answer with the
   E2E account, waits for its research to begin, signs in twice beside it and fails when a sign-in
   takes more than 10 s (`frontend/e2e/release/signInProbe.ts`, decision 0146); it then closes the
   answer, so the probe spends one partly researched Expert answer per backend deploy.
@@ -1075,12 +1078,11 @@ fixture or the category page (`docs/contracts/category-page.md`).
   -f agent=false`. The
   `paid-checks-<run id>` artifact holds every reply and `paid_checks_report.json` (the spend and
   each finding); commit the replies as the fixtures `docs/TECH_DEBT.md` names.
-- **Re-embed knowledge** (`embed-knowledge.yml`): by hand only, from main, once after a release that
-  changes the embedding stamp's recipe (decision 0129):
-  `gh workflow run embed-knowledge.yml -R craftecosystem-ui/KalaVigyan --ref main` (`-f seconds=`,
-  60 to 3300, 1800 by default). It runs `embed_craft_descriptors` and then `embed_knowledge` on the box
-  until every claim and passage vector carries the current stamp or the time is spent; the daily
-  Coverage enrichment embeds what is left. About 2.6 million tokens (0.52 US dollars) on 2026-11-22.
+- **Re-embedding after a recipe change** (decision 0129): the daily Coverage enrichment runs
+  `embed_craft_descriptors` and then `embed_knowledge` with no time limit, which embed every claim
+  and passage vector that does not carry the current stamp, so a release that changes the embedding
+  stamp's recipe is caught up the following night. The hand-run Re-embed knowledge workflow
+  (`embed-knowledge.yml`) was retired on 2026-12-13.
 - **Answer quality** (`answer-quality.yml`): by hand, from main (`-f limit=`, `-f only=`, `-f cap=`;
   `-f fresh=true` answers each question afresh, reusing no stored section, so two routes compare on
   equal terms).
@@ -1102,7 +1104,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   `-f audit=false` skips it. To ratchet the budgets, copy `audit-baseline.candidate.json` from a
   production run's artifact over `frontend/e2e/release/audit-baseline.json`. A new axe rule on a
   recorded page is fixed, never accepted by the candidate.
-- **Phone budget**: the Frontend checks' smoke job measures `/crafts/Kutch-Ajrakh` and
+- **Phone budget**: by hand only (pull requests no longer run it), Frontend checks dispatched with
+  `phone_budget` (`gh workflow run frontend-checks.yml -R craftecosystem-ui/KalaVigyan --ref <branch>
+  -f phone_budget=true`) measures, in its smoke job, `/crafts/Kutch-Ajrakh` and
   `/crafts/Phone-Fixtures` (every kind, served by the smoke API) at 360 with the CPU slowed four
   times and Lighthouse's slow 4G, three loads each and a read to the end, and warns (an annotation
   for each breach and the job summary; the check passes, decision 0262) when a page passes the
@@ -1199,11 +1203,14 @@ As provisioned on 2026-11-16, each layer was checked:
 - SearXNG JSON returned results, and Redis answered PONG.
 - The box reached Postgres 17.11 through the session pooler, with the five extensions and the RLS event trigger present.
 
-## E2E production run
+## E2E accounts
 
-Decisions 0029 and 0076. **E2E production** (`.github/workflows/e2e-production.yml`, dispatch only, deploy repository only) drives `https://kalavigyan.vercel.app`, or a preview given as `base_url` (below), with Playwright at 1920x1080, 1440x900, 834x1194, 390x844 and 360x800, each in light and dark (projects `production-<width>-<scheme>`), plus a WebKit iPhone on a preview. It visits landing, sign up, forgot password, privacy, session ended and login, signs in through the login form, then visits Ask, Crafts, Kutch Ajrakh (Overview, Process, Region, Shared science, Sources, All evidence), Agra Marble Inlay, Cane Bamboo Craft, Sanganeri Hand Block Printing, an unknown craft, Compare idle and with Kutch Ajrakh and Bagru, Saved, the map with a layer chosen, Settings and the 404 page. Before each capture it scrolls to the end, waits for quiet network, fonts, 3D molecules and finished animations, and returns to the top. A screen fails on console errors of its own frames (a frame of another origin, such as Cloudflare Turnstile's challenge on Sign up, logs under its own policy and is not counted; a third-party script in our page still is, decision 0182), failed requests, sideways scroll (the report names the outermost boxes and positioned pseudo-elements past the screen), overflowing text, error alerts, gap copy, a menu that does not match the role, a page not in the run's theme, a headline word or the largest element below full opacity, a screen-high tile of one flat colour (judged from captures of at most eight screens, because Chromium stops painting a very tall full-page screenshot and fills the rest with background; where that happens the screen gets a note, not a failure), a citation cluster that repeats a source number, a picture that never loaded, a 3D molecule that never reported ready, Loading, Searching or Checking text left on screen, or a Region tab longer than three screens before "All measurements". With `questions=true` it also asks the known-answer questions, up to 10 minutes each: at Detailed depth the mordant in English and Hindi (alum) and the water of Kachchh for Kutch Ajrakh, which passes only on a `region_story` with a traced river and every step cited; at Expert depth how indigo turns blue on Kutch Ajrakh cloth (decision 0061), which passes when every generated explainer the stream sends is drawn in a `sandbox="allow-scripts"` frame whose document opens with the sandbox policy, draws something, offers no peer connection, and attempts no network request (each one is aborted and recorded) and no load its policy refuses; when the builder chose no concept the report notes it and does not fail. The run tells for itself whether the river lines are loaded: it reads `GET /api/rivers/41063203` (the Khari, the phase B fixture's river) and counts them loaded when every reach of that basin file carries its districts, as the decision 0153 load writes them (`e2e/production/riversLoaded.ts`, decision 0160); until then a missing story is written to the report's notes, not failed. It also asks at Detailed depth how the seasons and rainfall of Kachchh shape the printing, which passes only on a `seasons` block, and how the Ganga at Varanasi shapes Varanasi soft stone jali work, whose region story is timed and only noted when absent; every region story, seasons block and supply map of an answer is noted with the seconds it arrived after its section's first block and what it shows (rows and how many are timed, links and how many origins are pinned, the river and its reaches; `e2e/production/builtBlocks.ts`). After the questions it opens the English answer's stored explainer (`/ask?explainer=<id>`) and downloads, through its Export menu, the report PDF and the APA, BibTeX, RIS and CSL-JSON citations: each must open (a PDF with pages, a parseable CSL-JSON list) and carry every source the answer streamed (its DOI or URL link in the PDF, APA and BibTeX, its title in RIS and CSL-JSON). Then the Professor account signs in on a fresh desktop page, answering two-step sign-in with a code made from `E2E_PROFESSOR_TOTP_SECRET`, asks the English question once more (an explainer is its asker's own), builds a lesson pack from that explainer through Make a lesson, and downloads its HTML deck, PPTX and PDF: the pack must cite at least one source and none the answer did not stream, and each file must open (an HTML file with slides, a zip of slides, a PDF with pages) and carry every source of the pack by its DOI or URL link. A failure at any of these steps, or a Professor secret missing on production, fails the run; a preview run gets no Professor secret and only notes the step (`e2e/production/lessonProof.ts`). Each answer also fails on a repeated sentence or picture and on the screen gates above, and after the exports every stored answer is opened again at 834 and 390, light and dark (`<width> <scheme> answers` in the summary).
+The release checks sign in as reserved E2E accounts: the post-deploy check and the MCP client as the
+Researcher, the MCP contribution round trip and Agent acceptance as the Professor. The E2E production
+run that drove every screen with them (decisions 0029 and 0076) was retired on 2026-12-13; the
+post-deploy check, Capture screens and Monograph parity read production since.
 
-The account is `e2e-researcher@kalavigyan.example`: Researcher (Deep allowed, no two-step), active on the roster, email verified, voice consent unset.
+The Researcher is `e2e-researcher@kalavigyan.example`: Researcher (Deep allowed, no two-step), active on the roster, email verified, voice consent unset.
 
 1. Provision it on the box, once a backend deploy has shipped `app.scripts.provision_e2e_account`. It prompts for the password (12 to 200 characters) and never prints it. Running it again resets the password, role, roster row and two-step, and ends the account's sessions.
    ```bash
@@ -1215,15 +1222,10 @@ The account is `e2e-researcher@kalavigyan.example`: Researcher (Deep allowed, no
    gh secret set E2E_EMAIL --repo craftecosystem-ui/KalaVigyan
    gh secret set E2E_PASSWORD --repo craftecosystem-ui/KalaVigyan
    ```
-3. Dispatch it (Actions, **E2E production**, Run workflow, or):
-   ```bash
-   gh workflow run e2e-production.yml --repo craftecosystem-ui/KalaVigyan
-   gh workflow run e2e-production.yml --repo craftecosystem-ui/KalaVigyan -f questions=true
-   ```
 
 ### Professor and Admin E2E accounts
 
-Professor and Admin screens (`/lessons`, `/admin`, at 1440 light) run only when all three of a role's secrets exist, and are skipped otherwise: `E2E_PROFESSOR_EMAIL`, `E2E_PROFESSOR_PASSWORD`, `E2E_PROFESSOR_TOTP_SECRET` and `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`, `E2E_ADMIN_TOTP_SECRET`. They run only against production. A `questions=true` run on production also needs the Professor's three secrets to prove a lesson pack, and fails without them (E2E production run, above). A preview run gets none of the six secrets and skips both screens, because a preview can be built from any branch's code and must never receive an Admin sign-in. The accounts are `e2e-professor@kalavigyan.example` (Professor) and `e2e-admin@kalavigyan.example` (Admin): active on the roster, email verified, two-step on with a TOTP secret made on the operator's machine, no recovery codes. Each password and secret is kept in two places: a GitHub secret, which E2E production reads, and a SecureString parameter under `/kalavigyan/e2e/`, which the box reads. That path is outside `/kalavigyan/env/`, so the values never reach the box `.env`.
+The accounts are `e2e-professor@kalavigyan.example` (Professor) and `e2e-admin@kalavigyan.example` (Admin): active on the roster, email verified, two-step on with a TOTP secret made on the operator's machine, no recovery codes. Their secrets are `E2E_PROFESSOR_EMAIL`, `E2E_PROFESSOR_PASSWORD`, `E2E_PROFESSOR_TOTP_SECRET` and `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`, `E2E_ADMIN_TOTP_SECRET`. Each password and secret is kept in two places: a GitHub secret, which the release checks read, and a SecureString parameter under `/kalavigyan/e2e/`, which the box reads. That path is outside `/kalavigyan/env/`, so the values never reach the box `.env`. A run against a preview gets none of them, because a preview can be built from any branch's code and must never receive an Admin sign-in.
 
 1. Once, let the box role read `/kalavigyan/e2e/*` (`ReadE2EAccountParameters` in `infra/terraform/iam.tf`). The plan must change only `aws_iam_role_policy.box`, in place:
    ```bash
@@ -1240,13 +1242,12 @@ Professor and Admin screens (`/lessons`, `/admin`, at 1440 light) run only when 
    ```bash
    gh workflow run e2e-accounts.yml --repo craftecosystem-ui/KalaVigyan --ref main
    ```
-4. Dispatch **E2E production** as above. The role screens sign in with the password, then type the current code made from the TOTP secret.
 
-After `--rotate`, dispatch E2E accounts again before the next E2E production run, or the role screens fail at sign-in.
+After `--rotate`, dispatch E2E accounts again before the next release, or the Professor's round trip fails at sign-in.
 
 ### Driving a Vercel preview
 
-The run refuses any site but production and this project's previews, `https://kalavigyan-<9 characters>-cxacraftecosystem-8028s-projects.vercel.app`, because it types the E2E passwords into it. On a preview only the Researcher account signs in; the Professor and Admin screens are skipped. Once per environment:
+The post-deploy check (`base_url`), Capture screens and Monograph parity read a preview of this project, `https://kalavigyan-<9 characters>-cxacraftecosystem-8028s-projects.vercel.app`, instead of production. Once per environment:
 
 1. Let the API accept preview origins. Put the two slugs in Parameter Store, either by hand or with `seed_secrets.py --preview-cors`, and run **Deploy backend** (it rewrites the box `.env` and restarts the API):
    ```bash
@@ -1258,17 +1259,9 @@ The run refuses any site but production and this project's previews, `https://ka
    ```bash
    gh secret set VERCEL_AUTOMATION_BYPASS_SECRET --repo craftecosystem-ui/KalaVigyan
    ```
-   The run sends it once, as `x-vercel-protection-bypass` with `x-vercel-set-bypass-cookie`, to the preview origin only, and the browser keeps Vercel's bypass cookie. Without it a protected preview answers 401 and the run warns.
+   The run sends it once, as `x-vercel-protection-bypass` with `x-vercel-set-bypass-cookie`, to the preview origin only, and the browser keeps Vercel's bypass cookie. Without it a protected preview answers 401.
 
-Then dispatch with the preview's deployment URL (a preview uses the production API, through the Preview env vars `seed_secrets.py` sets):
-```bash
-gh workflow run e2e-production.yml --repo craftecosystem-ui/KalaVigyan -f base_url=https://kalavigyan-<id>-cxacraftecosystem-8028s-projects.vercel.app
-```
-The media bucket's CORS lists only production and localhost, so media a script fetches is refused on a preview.
-
-Google takes no wildcard in a client's authorised JavaScript origins, so it refuses every preview origin: on a preview the Google button on Login and Sign up does not load. The run expects exactly Google's refusal there (`[GSI_LOGGER]: The given origin is not allowed for the given client ID.` and a failed load under `https://accounts.google.com/gsi/`) and still fails on any other console error; a production run expects neither. The run signs in with its password accounts, so nothing else it checks depends on Google.
-
-The run summary has a table per screen and width, and one per question. Two artifacts carry the run id: `e2e-production-screenshots-<run id>` and `e2e-production-report-<run id>` (`KalaVigyan_Eval-Run_<date>_<time>_<Width>-Screens_Report.json`, `..._Known-Answers_Report.json` with each answer's sentences, citations, sources and timing, and `..._Summary_Report.md`). Each question is one Detailed answer (`HYBRID` research) under the Researcher daily cap.
+The media bucket's CORS lists only production and localhost, so media a script fetches is refused on a preview. Google takes no wildcard in a client's authorised JavaScript origins, so on a preview the Google button on Login and Sign up does not load.
 
 ## Terraform
 

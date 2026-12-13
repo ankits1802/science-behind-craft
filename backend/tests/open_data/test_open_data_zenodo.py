@@ -4,7 +4,7 @@ from datetime import date
 import httpx
 import pytest
 
-from app.core.errors import ExternalFailure, InvalidInput, NotConfigured
+from app.core.errors import ExternalFailure, InvalidInput
 from app.services.open_data_changes import release_changes
 from app.services.open_data_deposit import ReleaseFolder, deposit_files, release_folder
 from app.services.open_data_files import release_files
@@ -107,11 +107,6 @@ def test_a_deposit_refuses_files_built_for_another_draft_or_a_doi_zenodo_did_not
     moved = FakeZenodo(published_doi="10.5072/zenodo.201")
     with pytest.raises(ExternalFailure, match="not the reserved DOI"):
         deposit_files(fake_deposit(moved), _folder(), record_id=200, publish=True, site=SITE)
-
-
-def test_no_token_means_nothing_is_sent() -> None:
-    with pytest.raises(NotConfigured, match="ZENODO_TOKEN"):
-        ZenodoDeposit(httpx.Client(), target="ZENODO", token="")
 
 
 def test_a_refusal_names_the_status_and_never_the_token() -> None:

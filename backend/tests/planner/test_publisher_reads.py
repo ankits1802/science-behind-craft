@@ -39,16 +39,13 @@ async def test_a_closed_doi_the_publisher_holds_is_read_from_the_publisher() -> 
     assert [request.url.path for request in recorder.requests][-1] == f"/content/article/doi/{ELSEVIER_DOI}"
 
 
-async def test_a_closed_doi_no_publisher_holds_is_not_read() -> None:
+async def test_a_closed_doi_no_publisher_holds_or_without_a_publisher_is_not_read() -> None:
     held, recorder = publisher(HELD_ROUTES)
     reader = deep_reader(held, FakeFetcher(), FakeLocator())
     assert await reader.open_access_document(paper(UNHELD_DOI)) is None
     assert recorder.requests == []
-
-
-async def test_without_a_publisher_a_closed_doi_is_not_read() -> None:
-    reader = deep_reader(None, FakeFetcher(), FakeLocator())
-    assert await reader.open_access_document(paper(ELSEVIER_DOI)) is None
+    unheld = deep_reader(None, FakeFetcher(), FakeLocator())
+    assert await unheld.open_access_document(paper(ELSEVIER_DOI)) is None
 
 
 async def test_an_open_copy_is_still_read_through_the_fetcher_before_any_publisher() -> None:

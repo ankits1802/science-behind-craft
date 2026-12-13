@@ -4,6 +4,8 @@ import { opensAsDocument } from "@/lib/builtMonographs";
 
 import { builtMonographs } from "../../next.config";
 
+import { BUILT_READ, DOCUMENT_READ, HUB_ROOT, RAIL_LINKS, RECORD_ROOT, builtShape, documentShape, hubShape, recordShape } from "../production/pageShapes";
+
 import { KEY_PAGES, auditPaths, expectedStatus, pageProblems, returnsTo, type KeyPage, type PageSeen } from "./keyPages";
 
 const DOCUMENT_PAGE: KeyPage = { name: "Kutch Ajrakh", path: "/crafts/Kutch-Ajrakh", marker: { kind: "document", heading: /Ajrakh/ }, audit: true };
@@ -134,4 +136,47 @@ test("the audited pages are the ones asked for, else the reader pages marked for
     "/login",
     "/ask"
   ]);
+});
+
+test("a document is read from its chapters, its rail and its cited sentences, by their sources or their citation button", async ({ page }) => {
+  await page.setContent(
+    `<div class="kv-monograph"><nav aria-label="Chapters"><a href="#answer">The answer</a><a href="#made">How it is made</a><a href="#answer">The answer</a></nav>` +
+      `<section class="kv-ch" id="answer" data-label="The answer"><h1>Kutch Ajrakh</h1><p><span class="s" data-src="a1">One.</span> <span class="s">Two <span class="nw">words.<button class="kcite">1</button></span></span> <span class="s">Three.</span></p></section>` +
+      `<section class="kv-ch" id="cloth" data-label="The cloth"></section></div>`
+  );
+  expect(await page.evaluate(documentShape, DOCUMENT_READ)).toEqual({
+    heading: "Kutch Ajrakh",
+    chapters: ["The answer", "The cloth"],
+    railTargets: ["answer", "made"],
+    missingTargets: ["made"],
+    citedSentences: 2,
+    restWaiting: false
+  });
+});
+
+test("a built monograph is read from its own page: its heading, its chapter sections and its cited sentences", async ({ page }) => {
+  await page.setContent(
+    `<main id="kv-main"><section class="kv-ch kv-mast" id="opening"><h1 class="lc-title">Blue Pottery  of Jaipur</h1></section>` +
+      `<section class="kv-ch" id="dough"><p><span class="s" data-src="7ae94119 cdf7a5b7">Quartz.</span> <span class="s">Uncited.</span> <span class="s" data-src="a254ed53">Gum.</span></p></section></main>`
+  );
+  expect(await page.evaluate(builtShape, BUILT_READ)).toEqual({ heading: "Blue Pottery of Jaipur", chapters: 2, citedSentences: 2 });
+  await page.setContent(`<main id="kv-main"><p>Not found</p></main>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toEqual({ heading: "", chapters: 0, citedSentences: 0 });
+});
+
+test("the app's generated document drawn in a built page's place is no built monograph", async ({ page }) => {
+  await page.setContent(`<main id="main-content"><div class="kv-monograph"><section class="kv-ch" data-label="The answer"><h1>Blue Pottery of Jaipur</h1><p><span class="s" data-src="a1">One.</span></p></section></div></main>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toBeNull();
+  await page.setContent(`<div><h1>Blue Pottery of Jaipur</h1></div>`);
+  expect(await page.evaluate(builtShape, BUILT_READ)).toBeNull();
+});
+
+test("a craft record and a hub are read from their markup", async ({ page }) => {
+  await page.setContent(
+    `<article data-testid="craft-without-monograph"><h1>Kasuti Embroidery</h1><div data-testid="typographic-plate"></div><dl data-testid="fact-grid"><dt>Family</dt><dd>Textiles</dd><dt>Home state</dt><dd>Karnataka</dd></dl>` +
+      `<div data-testid="empty-state"><h2>Start the research on Kasuti Embroidery</h2><a href="/ask?q=a">A</a><a href="/ask?q=b">B</a><a href="/crafts">All crafts</a></div></article>`
+  );
+  expect(await page.evaluate(recordShape, { root: RECORD_ROOT, rail: RAIL_LINKS })).toEqual({ heading: "Kasuti Embroidery", facts: 2, start: "Start the research on Kasuti Embroidery", questions: 2, plate: true, rail: 0, citeThis: false });
+  await page.setContent(`<div data-testid="category-hub"><div data-testid="hub-plate"><h1><span>Textiles</span></h1></div><section data-testid="collection-shelf"><a data-testid="collection-plate"></a><a data-testid="photo-card"></a></section></div>`);
+  expect(await page.evaluate(hubShape, HUB_ROOT)).toEqual({ heading: "Textiles", plate: true, shelves: 1, plates: 2, chapters: 0 });
 });

@@ -71,13 +71,6 @@ test("season months are calendar months and a map layer cites two dataset rows",
   expect(() => parsed("map_layer", { ...layer, datasets: (layer.datasets as unknown[]).slice(0, 1) })).toThrow(ShapeError);
 });
 
-test("every citation in the fixture names a listed source", () => {
-  const listed = new Set(FIXTURE.sources.map((source) => source.id));
-  const cited = JSON.stringify(FIXTURE.sections).match(/"sourceId":"[0-9a-f-]{36}"/g) ?? [];
-  expect(cited.length).toBeGreaterThan(0);
-  for (const entry of cited) expect(listed.has(entry.slice(12, -1))).toBe(true);
-});
-
 test("experts differ is drawn once per pair both seats state, with both citations", () => {
   const historian = parsed("expert_view", fixtureBlock("s5.b1")) as ExpertViewBlock;
   const anthropologist = parsed("expert_view", fixtureBlock("s5.b2")) as ExpertViewBlock;

@@ -7,7 +7,7 @@ import pytest
 from app.core.errors import InvalidInput
 from app.research.component_specs_science_geometry import MoleculeGeometry
 from app.research.drawing_rules import text_floor
-from app.science.molecule_conformer import conformer_geometry, hill_formula, undrawn_elements
+from app.science.molecule_conformer import conformer_geometry, undrawn_elements
 from app.science.molecule_drawing import molecule_drawing
 
 from ..compose.held import SILICA
@@ -29,16 +29,6 @@ def ajrakh_model() -> dict[str, Any]:
         (AJRAKH / "specs" / "shared__chemistry__alizarin-purpurin-3d.json").read_text(encoding="utf-8")
     )
     return next(model for model in spec["molecules"] if model["cid"] == int(ALIZARIN_CID))
-
-
-def test_pubchem_s_recorded_conformer_gives_the_geometry_kutch_ajrakh_s_page_turns() -> None:
-    geometry = conformer_geometry(SDF)
-    held = ajrakh_data()
-    assert [list(atom) for atom in geometry.atoms] == held["atoms"]
-    assert [list(bond) for bond in geometry.bonds] == held["bonds"]
-    assert geometry.radius == held["R"]
-    assert hill_formula(geometry) == "C14H8O4"
-    assert undrawn_elements(geometry) == []
 
 
 def unlettered(node: dict[str, Any]) -> dict[str, Any]:

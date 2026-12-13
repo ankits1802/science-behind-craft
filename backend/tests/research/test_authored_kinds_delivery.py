@@ -41,11 +41,6 @@ def _quiz() -> tuple[dict[str, Any], dict[str, DeliveredUnit]]:
     return copy.deepcopy(fixture["spec"]), _units(fixture)
 
 
-def test_a_delivered_quiz_whose_questions_are_its_cited_sentences_is_taken() -> None:
-    spec, units = _quiz()
-    assert spec_problems("quiz", spec, units) == []
-
-
 def test_a_delivered_quiz_question_with_a_cite_of_its_own_is_refused() -> None:
     spec, units = _quiz()
     spec["questions"][0]["cite"] = {"key": "1", "sources": ["S03"]}

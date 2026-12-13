@@ -7,7 +7,7 @@ from app.services.open_data_changes import release_changes
 from app.services.open_data_deposit import release_folder
 from app.services.open_data_files import csv_bytes, jsonl_bytes, manifest_text, release_files, sha256_of
 from app.services.open_data_structure_tables import MATERIALS
-from app.services.open_data_tables import FAMILIES, TABLES, TABLES_BY_NAME
+from app.services.open_data_tables import FAMILIES, TABLES
 
 from .release_fixtures import SITE, STAMP, empty_tables, family_row, tables_with
 
@@ -73,14 +73,6 @@ def test_a_release_holds_two_files_per_table_and_the_five_about_it() -> None:
     assert built.files["claims.csv"].decode("utf-8").startswith("id,text,language,field,fields,level,status")
 
 
-def test_the_same_data_builds_the_same_bytes() -> None:
-    tables = tables_with(families=[family_row("Embroidery", "Embroidery", 2)])
-    first = release_files(tables, STAMP, NO_CHANGES, site=SITE)
-    second = release_files(tables, STAMP, NO_CHANGES, site=SITE)
-    assert first.files == second.files
-    assert first.manifest_sha256() == second.manifest_sha256()
-
-
 def test_the_descriptor_describes_every_field_and_hashes_every_data_file() -> None:
     built = release_files(empty_tables(), STAMP, NO_CHANGES, site=SITE)
     package = json.loads(built.files["datapackage.json"])
@@ -131,10 +123,3 @@ def test_a_release_folder_is_taken_only_when_every_file_matches_its_manifest() -
         release_folder({**built.files, "families.csv": b"slug\n"})
     with pytest.raises(InvalidInput, match="holds no"):
         release_folder({name: body for name, body in built.files.items() if name != "SHA256SUMS"})
-
-
-def test_the_open_data_hands_on_no_picture_no_quote_and_no_dataset_value() -> None:
-    columns = {name for table in TABLES for name in table.names()}
-    assert columns.isdisjoint({"quote", "picture", "image_url", "file_url", "picture_url", "thumbnail"})
-    datasets = TABLES_BY_NAME["datasets"].names()
-    assert "redistributable" in datasets and not any("value" in name for name in datasets)

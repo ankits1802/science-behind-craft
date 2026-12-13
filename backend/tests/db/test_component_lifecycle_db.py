@@ -109,8 +109,12 @@ async def test_only_the_proposer_or_an_admin_may_take_it_off_its_pages_at_once_n
     with pytest.raises(own_proposals.UnknownProposal):
         await own_proposals.withdraw_component(session, stranger, OWN_PROPOSAL, now=NOW)
     for refused in (STRANGER, STEWARD):
-        with pytest.raises(Refused, match=NOT_YOURS):
+        with pytest.raises(Refused, match=NOT_YOURS) as told:
             await retirable_piece(session, await person(session, refused), OWN)
+        assert told.value.message == (
+            f"Only the proposer of {OWN} or an Admin may take it off its pages or replace it at once; "
+            "a steward of its craft may ask."
+        )
     for allowed in (PROPOSER, ADMIN):
         assert (await retirable_piece(session, await person(session, allowed), OWN)).label == OWN
     assert await hidden(session, OWN) == (None, None) and await removals(session) == set()
@@ -208,18 +212,6 @@ async def test_an_admin_s_staged_removal_changes_nothing_until_a_person_confirms
     on_page = await labels_on_page(session)
     assert OWN not in on_page and CONCEPT_PLAYER not in on_page
     assert await removals(session) == {(ADMIN, OWN, None), (ADMIN, CONCEPT_PLAYER, f"craft:{CRAFT_SLUG}")}
-
-
-async def test_a_stranger_is_told_who_takes_a_component_off_at_once_and_that_a_steward_may_ask(
-    session: AsyncSession,
-) -> None:
-    with pytest.raises(Refused) as refused:
-        await retirable_piece(session, await person(session, STRANGER), OWN)
-    assert refused.value.message == (
-        f"Only the proposer of {OWN} or an Admin may take it off its pages or replace it at once; "
-        "a steward of its craft may ask."
-    )
-    assert (await retirable_piece(session, await person(session, PROPOSER), OWN)).label == OWN
 
 
 async def test_a_one_page_removal_is_refused_on_a_page_that_does_not_draw_the_component(

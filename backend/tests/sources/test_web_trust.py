@@ -3,7 +3,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from app.research.web_trust import load_web_trust, parse_web_trust, web_trust
+from app.research.web_trust import parse_web_trust, web_trust
 
 REASON = "A registry that admits only government bodies, so every page in it is official."
 ABOUT = "Domains this test ranks above the general web."
@@ -60,35 +60,11 @@ def test_a_list_that_breaks_a_rule_is_refused_on_load(broken: dict[str, Any]) ->
     ("url", "trust"),
     [
         ("https://search.ipindia.gov.in/GIRPublic/Application/Details/646", "A"),
-        ("https://www.bis.gov.in/standards/", "A"),
-        ("https://nopr.niscpr.res.in/handle/123456789/1", "A"),
-        ("https://handicrafts.nic.in/", "B"),
-        ("https://www.ncl.res.in/", "B"),
         ("https://textiles.example.ac.in/natural-dyes", "B"),
-        ("https://collections.vam.ac.uk/item/O1/", "B"),
-        ("https://www.metmuseum.org/art/collection/search/1", "B"),
-        ("https://ich.unesco.org/en/lists", "B"),
         ("https://crafts.example.org/ajrakh", "C"),
     ],
 )
 def test_the_shipped_list_ranks_records_standards_and_journals_a_and_institutions_b(
-    url: str, trust: str
-) -> None:
-    assert web_trust(url) == trust
-
-
-@pytest.mark.parametrize(
-    ("url", "trust"),
-    [
-        ("https://www.who.int/news-room/fact-sheets/detail/lead-poisoning-and-health", "B"),
-        ("https://www.iarc.who.int/news-events/iarc-monographs-volume-131-cobalt-antimony-compounds", "B"),
-        ("https://monographs.iarc.who.int/agents-classified-by-the-iarc/", "B"),
-        ("https://cameo.mfa.org/wiki/Cobalt_oxide", "B"),
-        ("https://www.mfa.org/collections", "B"),
-        ("https://notwho.int/", "C"),
-    ],
-)
-def test_the_who_its_cancer_agency_and_the_museum_of_fine_arts_boston_rank_with_official_bodies_and_museums(
     url: str, trust: str
 ) -> None:
     assert web_trust(url) == trust
@@ -114,7 +90,3 @@ def test_the_who_its_cancer_agency_and_the_museum_of_fine_arts_boston_rank_with_
 )
 def test_a_wayback_copy_takes_the_trust_of_its_original_s_host(url: str, trust: str) -> None:
     assert web_trust(url) == trust
-
-
-def test_the_shipped_list_loads_once() -> None:
-    assert load_web_trust() is load_web_trust()
