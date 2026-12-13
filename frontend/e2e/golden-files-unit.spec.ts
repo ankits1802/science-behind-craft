@@ -17,7 +17,10 @@ const BACKEND_ONLY: Record<string, string> = {
   "voice.llm-request.golden.json": "the request ElevenLabs sends the API's custom language model route",
   "sandbox.corpus.golden.json": "the static check's corpus of generated explainer markup, read by the backend's check",
   "explainer.piece.golden.json": "a stored knowledge piece; the web reads its block inside explainer.document.golden.json",
-  "science.process.golden.json": "the science process the backend's contract tests check; the web retired its process route (decision 0145)"
+  "science.process.golden.json": "the science process the backend's contract tests check; the web retired its process route (decision 0145)",
+  "category.list.golden.json": "the category list the backend's curation and golden-field tests check; the category hub draws from the catalogue (decision 0287)",
+  "category.page.golden.json": "the category page the backend's curation and golden-field tests check; the category hub draws from its monograph document (decision 0287)",
+  "category.page.not-curated.golden.json": "an uncurated category page the backend's curation tests check; the category hub draws from its monograph document (decision 0287)"
 };
 
 function specSources(): Map<string, string> {

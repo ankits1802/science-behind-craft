@@ -606,8 +606,8 @@ theme themselves). The full table with counts is SYSTEM.md section 6.
 
 - Board-versus-implementation screenshots at 360, 390, 834, 1194, 1440 and 1920, light and dark,
   plus high contrast and Larger text at 360, against `docs/design/master-board.html` and
-  `docs/design/design-system.html` (SYSTEM.md section 8). Capture through Playwright on CI (the E2E
-  production run, decision 0076); nothing heavy runs on the laptop.
+  `docs/design/design-system.html` (SYSTEM.md section 8). Capture through Playwright on CI (Capture
+  screens, `capture.yml`, and Monograph parity); nothing heavy runs on the laptop.
 - No sideways page scroll at any width, Larger text on (phone shelves scroll inside themselves).
 - The design guard passes (section 11): no new retired or stock class, hex, colour literal,
   alias, physical utility, off-list media query or misplaced `var()` value; no `font-display` on a
