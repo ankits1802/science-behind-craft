@@ -360,6 +360,13 @@ list and the portal craft register, so a curator cannot choose the looser rules.
 
 The rating is the curator's; the checker reads it, it does not infer it.
 
+**One work, one grade (decision 0285).** Every entry that names one work, in any dossier, gives it the
+same grade: the same DOI in any case, or the same canonical address and, for a book chapter or a GI
+journal entry, the same title (decision 0284's work identity). A new entry for a work another dossier
+cites copies its grade, or changes every entry. The import writes a dossier's grade onto the record
+that dossier holds, so the agreed grade stands over one that live research or an older import gave a
+record merged into it.
+
 Never used: shadow libraries, AI-generated content farms, social media posts, unattributed blog
 spam, anything behind a login.
 
@@ -724,5 +731,6 @@ The critic's brief (plan section 7).
 | A file behind approved structure is not imported, and a live differing fact's flag is kept | `backend/tests/curation/test_curation_approvals.py`, `backend/tests/db/test_structure_export_db.py` and `backend/tests/db/test_sources_differ_db.py` |
 | A retired dossier leaves no places, GI, price or workforce rows | `backend/tests/db/test_seed_retirement_db.py` |
 | Category dossiers | `backend/tests/curation/test_category_dossiers.py` and `backend/tests/db/test_category_import_db.py` |
+| One work, one grade across the dossiers | `backend/tests/curation/test_shared_work_grades.py` |
 
 Re-read it when the dossier schema version changes, a check is added, or a kind of structure stops entering by bulk import.

@@ -93,8 +93,8 @@
       },
       "sourcesByReliability": {
         "A": 11,
-        "B": 1,
-        "C": 9,
+        "B": 2,
+        "C": 8,
         "D": 6
       },
       "check": {
@@ -252,8 +252,8 @@
       },
       "sourcesByReliability": {
         "A": 5,
-        "B": 2,
-        "C": 4,
+        "B": 3,
+        "C": 3,
         "D": 1
       },
       "check": {
@@ -610,8 +610,8 @@
       },
       "sourcesByReliability": {
         "A": 2,
-        "B": 3,
-        "C": 9,
+        "B": 4,
+        "C": 8,
         "D": 2
       },
       "check": {
@@ -1205,8 +1205,8 @@
         "DESIGN": 9
       },
       "sourcesByReliability": {
-        "A": 3,
-        "B": 4,
+        "A": 4,
+        "B": 3,
         "C": 20,
         "D": 2
       },
@@ -1410,8 +1410,8 @@
         "DESIGN": 22
       },
       "sourcesByReliability": {
-        "A": 8,
-        "B": 3,
+        "A": 7,
+        "B": 4,
         "C": 8,
         "D": 1
       },
@@ -1974,9 +1974,9 @@
         "HEALTH": 18
       },
       "sourcesByReliability": {
-        "A": 9,
-        "B": 11,
-        "C": 11,
+        "A": 11,
+        "B": 10,
+        "C": 10,
         "D": 0
       },
       "check": {
