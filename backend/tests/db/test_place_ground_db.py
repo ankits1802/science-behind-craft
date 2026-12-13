@@ -1,3 +1,4 @@
+import dataclasses
 import uuid
 from datetime import UTC, datetime
 from typing import Any
@@ -8,6 +9,8 @@ from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.data.river_names import NamedRiver
+from app.geo.ground_layers import Deposit
+from app.geo.place_ground import direct_measures
 from app.models import (
     AdminDistrict,
     AdminState,
@@ -29,6 +32,8 @@ from app.models import (
 from app.research.datasets import DatasetRef
 from app.research.rivers import HYDRORIVERS_DATASET_CODE
 from app.services import knowledge_view, place_ground as service
+
+from ..geo.ground_fixtures import fixture_layers
 
 pytestmark = pytest.mark.db
 
@@ -61,6 +66,13 @@ MATERIALS = (
     (uuid.UUID("9e0d0000-0000-4000-8000-000000000012"), "Ground test river clay", "CLAY", "INPUT"),
     (uuid.UUID("9e0d0000-0000-4000-8000-000000000013"), "Ground test iron hammer", "METAL", "TOOL"),
 )
+
+
+@pytest.fixture(autouse=True)
+def iron_nearby(monkeypatch: pytest.MonkeyPatch) -> None:
+    iron = Deposit(7, "Near iron", SPOT[0], SPOT[1] + 0.1, 0, "Occurrence", ("Iron",))
+    layers = dataclasses.replace(fixture_layers(), deposits=(iron,))
+    monkeypatch.setattr(service, "ground_measures", lambda: direct_measures(layers))
 
 
 def point(longitude: float, latitude: float) -> WKTElement:

@@ -22,6 +22,7 @@ pytestmark = pytest.mark.db
 NOW = datetime(2026, 11, 23, 12, tzinfo=UTC)
 AJRAKH = "Kutch-Ajrakh"
 TEXTILES = "Textiles-Based-Craft-Category"
+CITED_ELSEWHERE = ("Bagru-Hand-Block-Print", "Sanganeri-Hand-Block-Printing")
 
 
 def recorded() -> tuple[ComponentBlock, list[SourceRef]]:
@@ -40,7 +41,7 @@ async def stored_refs(session: AsyncSession, source_ids: list[str]) -> list[Sour
 async def test_the_red_player_rests_on_the_sources_the_monograph_load_records(
     session: AsyncSession, tmp_path: Path
 ) -> None:
-    await imported_only(session, tmp_path, AJRAKH, categories=(TEXTILES,))
+    await imported_only(session, tmp_path, AJRAKH, *CITED_ELSEWHERE, categories=(TEXTILES,))
     await load_monograph(session, monograph_content(AJRAKH), now=NOW)
     block, sources = recorded()
     piece = await session.scalar(select(KnowledgePiece).where(KnowledgePiece.label == block.label))

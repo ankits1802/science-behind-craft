@@ -85,6 +85,7 @@ async def finished(session: AsyncSession) -> uuid.UUID:
             explainer=golden(answer_id),
             steps=[PLANNED],
         )
+    return answer_id
 
 
 async def test_a_finished_answer_keeps_its_sentences_citations_steps_request_cost_and_time(

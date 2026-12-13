@@ -29,7 +29,7 @@ SEER_QUOTE = "In Kachchh a seer weighed 0.933 kg."
 async def test_the_imported_registry_records_and_dated_prices_reach_the_market_blocks(
     session: AsyncSession, tmp_path: Path
 ) -> None:
-    await imported_only(session, tmp_path, AJRAKH.slug)
+    await imported_only(session, tmp_path, AJRAKH.slug, DHOKRA.slug, TIKULI.slug)
     ajrakh, dhokra, tikuli = await market_offers(session, [AJRAKH, DHOKRA, TIKULI])
     block = market_block(ajrakh, block_id="s5.market1")
     assert block is not None and block.gi is not None
