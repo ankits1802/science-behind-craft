@@ -9,7 +9,6 @@ from app.research.page_drafts import PageLists
 from app.research.page_report import ReportInput, page_report, picture_licence
 from app.research.page_report_rules import checked_rules
 from app.research.structure_proposals import ReactionItem
-from app.services.monograph_generated_units import MASTHEAD_CHAPTER
 from app.services.page_report import checklist_titles
 
 from .page_report_rules_fixtures import (
@@ -48,10 +47,6 @@ def verdicts(report_input: ReportInput) -> dict[int, str]:
 
 def evidence(report_input: ReportInput, rule: int) -> list[str]:
     return checked_rules(report_input)[rule][1]
-
-
-def test_the_opening_chapter_is_the_generated_document_s_masthead() -> None:
-    assert MASTHEAD_CHAPTER == "opening"
 
 
 def test_every_rule_is_reported_and_the_machine_checks_give_their_verdicts() -> None:

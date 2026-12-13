@@ -299,7 +299,7 @@ jobs:
           body-file: ${{ steps.found.outputs.pages_md }}
 
   client:
-    name: Run the MCP client against the new production
+    name: Run the MCP client and Monograph parity against the new production
     needs: [served, pages]
     if: >-
       !cancelled() && github.event_name == 'workflow_run' && needs.served.outputs.verdict == 'served'
@@ -308,10 +308,12 @@ jobs:
     permissions:
       actions: write
     steps:
-      - name: Dispatch MCP client on main
+      - name: Dispatch MCP client and Monograph parity on main
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh workflow run mcp-client.yml -R "$GITHUB_REPOSITORY" --ref main
+        run: |
+          gh workflow run mcp-client.yml -R "$GITHUB_REPOSITORY" --ref main
+          gh workflow run monograph-parity.yml -R "$GITHUB_REPOSITORY" --ref main
 
   contribution:
     name: A Professor's MCP fact reaches a signed-out reader, then is retracted

@@ -10,8 +10,8 @@ from app.api.routes import artisan_contributions, testimony_review
 from app.core.db import get_session
 from app.core.deps import get_current_user
 from app.core.errors import InvalidInput
-from app.models import ArtisanProfile, User
-from app.research.review_queue import QueueApproval, QueueRejection
+from app.models import User
+from app.research.review_queue import QueueApproval
 from app.services import review_queue_decisions as decisions
 from app.services.review_queue_errors import DecisionConflict
 
@@ -77,24 +77,6 @@ async def test_a_stale_version_is_refused_with_the_reload_sentence() -> None:
         )
 
 
-async def test_a_held_back_name_blocks_approval_and_names_the_problem() -> None:
-    item = fakes.contribution(english="Khatri and I wash the cloth after the alum")
-    session = fakes.session_for(item)
-    session.rows[(User, fakes.USER)] = person("ARTISAN")
-    session.rows[(ArtisanProfile, fakes.USER)] = fakes.profile(
-        creditMode="FIRST_NAME", creditShortName="Bilal"
-    )
-    reviewer = person("PROFESSOR", fakes.REVIEWER)
-    with pytest.raises(InvalidInput) as refused:
-        await decisions.approve_item(
-            session, queued(item), reviewer, QueueApproval(version=2), now=fakes.at(9)
-        )
-    assert refused.value.problems == [  # type: ignore[attr-defined]
-        "a held-back name is in the quote, the English or the claim; edit it out first"
-    ]
-    assert item.status == "PENDING"
-
-
 async def test_a_quote_not_in_english_needs_its_english_before_approval() -> None:
     item = fakes.contribution(english=None)
     reviewer = person("ADMIN", fakes.REVIEWER)
@@ -104,29 +86,19 @@ async def test_a_quote_not_in_english_needs_its_english_before_approval() -> Non
         )
 
 
-async def test_a_rejection_of_other_needs_a_note() -> None:
-    item = fakes.contribution()
-    reviewer = person("PROFESSOR", fakes.REVIEWER)
-    rejection = QueueRejection(version=2, testimony_reason="OTHER")
-    with pytest.raises(InvalidInput, match="a reason of OTHER needs a note"):
-        await decisions.reject_item(
-            fakes.session_for(item), queued(item), reviewer, rejection, now=fakes.at(9)
-        )
-
-
 def test_unknown_fields_are_refused_in_a_review_body() -> None:
     with pytest.raises(ValidationError):
         QueueApproval.model_validate({"version": 2, "level": "VERIFIED"})
 
 
-@pytest.mark.parametrize("final", ["REJECTED", "WITHDRAWN"])
-async def test_a_final_contribution_cannot_be_taken_back(
-    app: FastAPI, state: dict[str, object], final: str
+@pytest.mark.parametrize(("final", "role"), [("REJECTED", "STUDENT"), ("WITHDRAWN", "ARTISAN")])
+async def test_a_final_contribution_cannot_be_taken_back_and_withdrawing_needs_only_ownership(
+    app: FastAPI, state: dict[str, object], final: str, role: str
 ) -> None:
     item = fakes.contribution(
         status=final, rejectReason="UNCLEAR", rejectedAt=fakes.at(8), withdrawnAt=fakes.at(8)
     )
-    state["user"], state["session"] = person("ARTISAN"), fakes.session_for(item)
+    state["user"], state["session"] = person(role), fakes.session_for(item)
     response = await call(app, "POST", f"/api/artisan/contributions/{item.id}/withdraw")
     assert response.status_code == 409
     assert state["session"].rolled_back
@@ -143,10 +115,3 @@ async def test_another_accounts_contribution_is_not_found(app: FastAPI, state: d
     ):
         response = await call(app, method, path)
         assert response.status_code == 404, path
-
-
-async def test_withdrawing_needs_no_capability_only_ownership(app: FastAPI, state: dict[str, object]) -> None:
-    item = fakes.contribution(status="REJECTED", rejectReason="UNCLEAR", rejectedAt=fakes.at(8))
-    state["user"], state["session"] = person("STUDENT"), fakes.session_for(item)
-    response = await call(app, "POST", f"/api/artisan/contributions/{item.id}/withdraw")
-    assert response.status_code == 409

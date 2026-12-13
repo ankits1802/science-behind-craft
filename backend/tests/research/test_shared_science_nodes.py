@@ -90,6 +90,7 @@ def test_a_craft_whose_claims_never_name_the_term_has_no_edge() -> None:
     node = concept_node(alum(SANGANER_SILENT, BAGRU_ALUM, AJRAKH_ALUM), focus=None)
     assert node is not None
     assert crafts_of(node) == [BAGRU.slug, AJRAKH.slug]
+    assert node.craft_count == 2
 
 
 def test_a_claim_about_another_concept_backs_no_edge() -> None:
@@ -174,11 +175,6 @@ def test_one_shared_concept_cites_every_craft_s_source_in_order() -> None:
     focused = shared_concept(alum(BAGRU_ALUM, AJRAKH_ALUM), sources, focus=AJRAKH.slug)
     assert focused is not None and [s.id for s in focused.sources] == ["s1", "s2"]
     assert shared_concept(alum(AJRAKH_ALUM), sources) is None
-
-
-def test_a_node_counts_every_craft_whose_own_claims_name_the_term() -> None:
-    node = concept_node(alum(SANGANER_SILENT, BAGRU_ALUM, AJRAKH_ALUM), focus=None)
-    assert node is not None and node.craft_count == 2
 
 
 def test_the_pages_of_a_node_continue_its_order_and_its_sentence_numbers() -> None:

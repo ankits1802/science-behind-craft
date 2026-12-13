@@ -35,7 +35,6 @@ from app.research.review_queue import (
     newest_first,
     parsed_cursor,
     reviewed_kinds,
-    sees_proposer,
     selected_kinds,
 )
 from app.research.review_queue_components import closest_components
@@ -71,11 +70,6 @@ NOON = datetime(2026, 11, 19, 12, 0, 0, 123456, tzinfo=UTC)
 )
 def test_each_role_reviews_the_kinds_its_capabilities_name(role: str, kinds: tuple[str, ...]) -> None:
     assert reviewed_kinds(role) == kinds
-
-
-@pytest.mark.parametrize(("role", "shown"), [("PROFESSOR", False), ("ADMIN", True), ("MASTER_ADMIN", True)])
-def test_only_admins_and_master_admins_see_who_proposed(role: str, shown: bool) -> None:
-    assert sees_proposer(role) is shown
 
 
 @pytest.mark.parametrize(
@@ -276,12 +270,14 @@ def test_the_closest_components_lead_with_the_most_reasons_then_the_most_shared_
     ]
 
 
-@pytest.mark.parametrize("reason", ["no", "x" * 501])
-def test_a_rejection_or_retraction_needs_a_reason_of_three_to_five_hundred_characters(reason: str) -> None:
-    with pytest.raises(ValidationError):
-        QueueRejection.model_validate({"reason": reason})
-    with pytest.raises(ValidationError):
-        FactRetraction.model_validate({"reason": reason})
+def test_a_rejection_or_retraction_needs_a_reason_of_three_to_five_hundred_characters() -> None:
+    for reason in ("no", "x" * 501):
+        with pytest.raises(ValidationError):
+            QueueRejection.model_validate({"reason": reason})
+        with pytest.raises(ValidationError):
+            FactRetraction.model_validate({"reason": reason})
+    assert QueueRejection.model_validate({"reason": "abc"}).reason == "abc"
+    assert FactRetraction.model_validate({"reason": "y" * 500}).reason == "y" * 500
 
 
 def test_a_rejection_names_its_reason_in_words_unless_testimony_gives_its_reason() -> None:
@@ -299,11 +295,6 @@ def test_a_testimony_approval_names_at_most_five_corroborating_facts() -> None:
     assert len(QueueApproval.model_validate({"corroboratingClaimIds": five}).corroborating_claim_ids) == 5
     with pytest.raises(ValidationError):
         QueueApproval.model_validate({"corroboratingClaimIds": [*five, str(uuid.UUID(int=6))]})
-
-
-def test_a_reason_at_the_limits_is_kept() -> None:
-    assert QueueRejection.model_validate({"reason": "abc"}).reason == "abc"
-    assert FactRetraction.model_validate({"reason": "y" * 500}).reason == "y" * 500
 
 
 @pytest.mark.parametrize("limit", [0, 51])

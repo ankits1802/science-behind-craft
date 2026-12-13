@@ -156,12 +156,6 @@ async def test_a_clip_the_page_does_not_hold_is_refused_by_its_key(
     ]
 
 
-async def test_a_clip_nobody_stored_is_refused(session: AsyncSession) -> None:
-    missing = uuid.uuid4()
-    placed = await filmed_spec(session, figure(missing), [SHOWN])
-    assert placed.spec is None and len(placed.problems) == 1 and str(missing) in placed.problems[0]
-
-
 def delivered(spec: object, *, cited: uuid.UUID) -> ComponentProposalDraft:
     units = {
         ref: {"text": unit["text"], **({"claimIds": [str(cited)]} if unit.get("claims") else {})}

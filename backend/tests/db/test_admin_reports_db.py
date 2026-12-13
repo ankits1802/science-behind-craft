@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from typing import Any
@@ -15,8 +14,6 @@ from app.services.admin_spend import SpendRow, spend_by_day_and_task
 from app.services.app_settings import set_value
 from app.services.craft_resolver import CraftIndexStore
 from app.services.upkeep_hidden import HIDDEN_FACTS_SETTING
-
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -57,12 +54,6 @@ def key(name: str) -> uuid.UUID:
     return uuid.uuid5(uuid.NAMESPACE_URL, f"test-admin-reports/{name}")
 
 
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
-
-
 def admin_context(session: AsyncSession) -> ToolContext:
     admin = User(id=uuid.uuid4(), name="Meera Iyer", email="meera@example.org", role="ADMIN")
     return ToolContext(
@@ -100,7 +91,9 @@ async def every_source_row(context: ToolContext) -> tuple[list[dict[str, Any]], 
         offset = int(page.next_cursor)
 
 
-async def test_spend_sums_only_settled_costs_by_india_day_and_task(session: AsyncSession) -> None:
+async def test_spend_sums_only_settled_costs_by_india_day_and_task_and_pages_newest_day_first(
+    session: AsyncSession,
+) -> None:
     await spent(session)
     week = await spend_by_day_and_task(session, days=7, now=NOW, offset=0, limit=50)
     assert (week.first_day, week.last_day) == (date(2031, 3, 4), date(2031, 3, 10))
@@ -113,10 +106,6 @@ async def test_spend_sums_only_settled_costs_by_india_day_and_task(session: Asyn
     today = await spend_by_day_and_task(session, days=1, now=NOW, offset=0, limit=50)
     assert [(row.task, row.calls) for row in today.rows] == [("COMPOSE", 2), ("PLAN", 1)]
     assert (today.total, today.cost_usd) == (2, Decimal("0.850000"))
-
-
-async def test_the_spend_report_pages_its_rows_newest_day_first(session: AsyncSession) -> None:
-    await spent(session)
     context = admin_context(session)
     first = await spend_report(context, ReportAsk(now=NOW, days=7, limit=2))
     assert first.items == [

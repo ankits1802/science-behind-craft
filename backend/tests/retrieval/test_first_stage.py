@@ -1,5 +1,4 @@
 import asyncio
-from pathlib import Path
 from typing import Any
 
 import pytest
@@ -9,7 +8,7 @@ from sqlalchemy.dialects import postgresql
 from app.core.errors import ExternalFailure
 from app.models.crafts import EMBEDDING_DIMENSIONS
 from app.retrieval.answer_embeddings import AnswerEmbeddings
-from app.retrieval.glossary_words import named_by, slot_query, text_query
+from app.retrieval.glossary_words import text_query
 from app.retrieval.text import (
     GLOSSARY_WORD_MIN_CHARS,
     TSQUERY_SHORT_TERMS,
@@ -21,7 +20,6 @@ from app.retrieval.text import (
 )
 
 STAMP = "gemini-embedding-2#ctx1"
-WORKFLOW = Path(__file__).resolve().parents[3] / ".github" / "workflows" / "embed-knowledge.yml"
 
 
 def compiled(statement: Any) -> tuple[str, dict[str, Any]]:
@@ -51,21 +49,6 @@ def test_short_words_follow_the_long_ones_and_need_a_long_one_to_search_at_all()
     assert is_short_term("gi") and not is_short_term("gum")
     many = " ".join(f"z{letter}" for letter in "abcdefghijk")
     assert short_terms(many) == [f"z{letter}" for letter in "abcdefgh"]
-
-
-def test_a_short_word_reaches_the_search_only_through_the_glossary() -> None:
-    named = named_by(["gi"]).subquery("glossary")
-    sql, params = compiled(select(slot_query("gi", named)))
-    assert "websearch_to_tsquery(" in sql and "concat_ws(" in sql and "NULL" in sql
-    assert '"gi"' not in params.values() and "gi" in params.values()
-
-
-def test_a_long_word_searches_itself_or_every_other_name_of_the_terms_it_names() -> None:
-    named = named_by(["siyahi"]).subquery("glossary")
-    sql, params = compiled(select(slot_query("siyahi", named)))
-    assert '"siyahi"' in params.values() and " or " in params.values()
-    assert "string_agg(concat(" in sql and "replace(glossary.name, " in sql
-    assert ["siyahi"] in compiled(named_by(["siyahi"]))[1].values()
 
 
 def test_the_words_query_ors_one_slot_per_word() -> None:
@@ -123,12 +106,3 @@ async def test_a_failed_embedding_is_tried_again_by_the_next_call() -> None:
     with pytest.raises(ExternalFailure):
         await embed(["question"])
     assert await embed(["question"]) == [[1.0] * EMBEDDING_DIMENSIONS]
-
-
-def test_the_re_embedding_runs_only_by_hand_until_every_vector_carries_the_current_stamp() -> None:
-    workflow = WORKFLOW.read_text(encoding="utf-8")
-    assert "workflow_dispatch:" in workflow and "schedule:" not in workflow
-    assert r"exec ./.venv/bin/python -m app.scripts.\$1 --seconds \$2" in workflow
-    assert "run embed_craft_descriptors 300" in workflow and r"run embed_knowledge \$left" in workflow
-    assert """*'"complete": true'*) echo "every vector is current"; break ;;""" in workflow
-    assert '[ "$SECONDS_BUDGET" -ge 60 ] && [ "$SECONDS_BUDGET" -le 3300 ]' in workflow

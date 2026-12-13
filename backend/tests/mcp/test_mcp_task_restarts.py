@@ -9,9 +9,9 @@ from app.api.mcp_protocol import RequestError
 from app.api.mcp_tasks import McpTasks
 from app.api.mcp_tool_base import ToolContext
 
-from .modern_client import TASKS, error_of, modern
+from .modern_client import TASKS, modern
 from .task_stores import HeldTaskStore
-from .test_mcp_tasks import OTHER, echo_call, gate, polled, result_of, settled, signed_in
+from .test_mcp_tasks import echo_call, gate, polled, result_of, settled, signed_in
 
 __all__ = ["gate"]
 
@@ -26,39 +26,6 @@ def on(store: HeldTaskStore) -> ToolContext:
 
 def restarted(context: ToolContext, store: HeldTaskStore) -> ToolContext:
     return replace(context, tasks=McpTasks(store))
-
-
-async def test_a_task_that_finished_before_a_deploy_is_read_by_the_next_process(gate: asyncio.Event) -> None:
-    store = HeldTaskStore()
-    first = on(store)
-    task_id = (await result_of(echo_call("indigo"), first))["taskId"]
-    gate.set()
-    await settled(first, task_id)
-    done = await polled(restarted(first, store), task_id)
-    assert (done["status"], done["taskId"]) == ("completed", task_id)
-    assert done["result"]["structuredContent"] == {"text": "indigo"}
-    record = store.records[task_id]
-    assert (record.tool, record.principal, len(record.arguments)) == (
-        "slow_echo",
-        str(signed_in().principal),
-        64,
-    )
-
-
-async def test_a_task_still_running_when_its_process_stops_is_failed_with_a_reason_to_call_again(
-    gate: asyncio.Event,
-) -> None:
-    store = HeldTaskStore()
-    first = on(store)
-    task_id = (await result_of(echo_call(), first))["taskId"]
-    assert first.tasks is not None
-    runner = first.tasks.running(task_id)
-    await first.tasks.close()
-    assert runner is not None and runner.done()
-    failed = await polled(restarted(first, store), task_id)
-    assert (failed["status"], failed["statusMessage"]) == ("failed", SERVER_STOPPED)
-    assert failed["error"] == {"code": -32603, "message": SERVER_STOPPED}
-    assert "result" not in failed
 
 
 async def test_a_task_whose_process_died_fails_once_its_heartbeat_falls_silent_and_not_before(
@@ -110,23 +77,6 @@ async def test_a_heartbeat_keeps_a_task_alive_and_a_cancel_from_another_process_
         "cancelled",
         "The task was cancelled before it finished.",
     )
-
-
-async def test_tasks_held_by_an_earlier_process_count_against_the_account_and_stay_its_own(
-    gate: asyncio.Event,
-) -> None:
-    store = HeldTaskStore()
-    first = on(store)
-    task_id = (await result_of(echo_call(), first))["taskId"]
-    later = restarted(first, store)
-    assert later.tasks is not None and later.principal is not None
-    held = await store.held(later.principal, now=datetime.now(UTC))
-    assert (held.mine, held.everyone) == (1, 1)
-    stranger = replace(later, user=OTHER)
-    refused = await error_of(modern("tasks/get", {"taskId": task_id}, capabilities=TASKS), stranger)
-    assert refused["code"] == -32602
-    gate.set()
-    await settled(first, task_id)
 
 
 async def test_an_expired_task_is_unknown_to_the_next_process(gate: asyncio.Event) -> None:

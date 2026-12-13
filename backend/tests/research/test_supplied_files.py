@@ -52,8 +52,8 @@ async def test_a_text_file_is_read_as_utf8_and_refused_otherwise() -> None:
 PARAGRAPH = chr(10) * 2
 
 
-def scanned_pdf(pages: int) -> bytes:
-    sheets = [Image.new("RGB", (2400, 3200), (240, 236, 228)) for _ in range(pages)]
+def scanned_pdf(pages: int, size: tuple[int, int] = (2400, 3200)) -> bytes:
+    sheets = [Image.new("RGB", size, (240, 236, 228)) for _ in range(pages)]
     out = io.BytesIO()
     sheets[0].save(out, format="PDF", save_all=True, append_images=sheets[1:])
     return out.getvalue()
@@ -75,11 +75,12 @@ async def test_a_scanned_pdf_is_read_page_by_page_through_the_scan_reader() -> N
 
 
 async def test_a_scanned_pdf_without_a_scan_reader_or_any_text_read_still_asks_for_its_passages() -> None:
+    small = scanned_pdf(1, (200, 300))
     with pytest.raises(InvalidInput, match="no text layer"):
-        await file_text(scanned_pdf(1), "pdf")
+        await file_text(small, "pdf")
 
     async def blank(pictures: Sequence[VisionImage]) -> list[str]:
         return ["" for _ in pictures]
 
     with pytest.raises(InvalidInput, match="No text could be read"):
-        await file_text(scanned_pdf(1), "pdf", scans=blank)
+        await file_text(small, "pdf", scans=blank)

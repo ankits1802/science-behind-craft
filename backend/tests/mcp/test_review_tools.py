@@ -16,7 +16,6 @@ from app.research.page_refresh import PageRefreshState
 from app.services.craft_resolver import CraftIndexStore
 
 SITE = "https://kalavigyan.example"
-ADMIN_TOOLS = ("review_queue", "stage_reviews", "refresh_pages", "admin_reports")
 DECISION = {"kind": "FACTS", "id": str(uuid.uuid4()), "action": "approve", "reason": "Both quotes say this."}
 
 
@@ -56,16 +55,6 @@ async def called(tool: str, arguments: dict[str, Any], where: ToolContext) -> di
 
 def said(result: dict[str, Any]) -> str:
     return str(result["content"][0]["text"])
-
-
-async def test_a_contributor_never_sees_the_admin_tools_and_an_admin_with_review_does() -> None:
-    message = {"jsonrpc": "2.0", "id": 1, "method": "tools/list"}
-    contributor = await answer(message, context("RESEARCHER", "read", "contribute"))
-    admin = await answer(message, context("ADMIN", "read", "review"))
-    assert contributor is not None and admin is not None
-    names = {tool["name"] for tool in contributor["result"]["tools"]}
-    assert names.isdisjoint(ADMIN_TOOLS)
-    assert set(ADMIN_TOOLS) <= {tool["name"] for tool in admin["result"]["tools"]}
 
 
 @pytest.mark.parametrize("tool", ["review_queue", "stage_reviews", "refresh_pages"])

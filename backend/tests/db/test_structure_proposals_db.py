@@ -1,3 +1,4 @@
+import uuid
 from collections.abc import AsyncIterator
 
 import pytest
@@ -96,7 +97,25 @@ async def test_a_researcher_s_native_name_passes_the_checks_and_waits_for_a_revi
     assert listed.counts["STRUCTURE"] == 1
 
 
-async def test_approval_writes_the_name_into_the_page_and_its_dossier_with_a_curated_fact(
+async def assert_cited_from_a_source_the_dossier_keeps(session: AsyncSession, claim_id: uuid.UUID) -> None:
+    (cited,) = (await session.scalars(select(ClaimSource).where(ClaimSource.claimId == claim_id))).all()
+    assert (cited.foundBy, cited.locator, cited.quote, cited.quoteCheck) == (
+        "curation",
+        "para 1",
+        NAME_QUOTE,
+        "PASS",
+    )
+    source = await session.get(Source, cited.sourceId)
+    assert {key: source.externalIds[key] for key in ("curation", "language", "access")} == {
+        "curation": f"{SLUG}:S01",
+        "language": "en",
+        "access": "OPEN",
+    }
+    gates = await session.scalars(select(CandidateCheck.gate).where(CandidateCheck.claimId == claim_id))
+    assert sorted(gates.all()) == ["DUPLICATE", "NOVELTY", "QUOTES", "SOURCE"]
+
+
+async def test_approval_writes_the_name_into_the_page_and_its_dossier_with_a_curated_fact_citing_its_kept_source(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -121,30 +140,7 @@ async def test_approval_writes_the_name_into_the_page_and_its_dossier_with_a_cur
     assert (claim.subjectId, claim.createdById) == (HISTORY_CONCEPT, people.researcher.id)
     marker = await session.get(CuratedClaim, claim_id)
     assert (marker.key, marker.discipline, marker.craftId) == ("C004", "HISTORY", CRAFT)
-
-
-async def test_the_approved_fact_cites_its_quote_from_a_source_the_dossier_now_keeps(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    result = await proposed(session, people.researcher, NAME)
-    await approve(session, people, result.proposal_id)
-    claim_id = curated_key("C004")
-    (cited,) = (await session.scalars(select(ClaimSource).where(ClaimSource.claimId == claim_id))).all()
-    assert (cited.foundBy, cited.locator, cited.quote, cited.quoteCheck) == (
-        "curation",
-        "para 1",
-        NAME_QUOTE,
-        "PASS",
-    )
-    source = await session.get(Source, cited.sourceId)
-    assert {key: source.externalIds[key] for key in ("curation", "language", "access")} == {
-        "curation": f"{SLUG}:S01",
-        "language": "en",
-        "access": "OPEN",
-    }
-    gates = await session.scalars(select(CandidateCheck.gate).where(CandidateCheck.claimId == claim_id))
-    assert sorted(gates.all()) == ["DUPLICATE", "NOVELTY", "QUOTES", "SOURCE"]
+    await assert_cited_from_a_source_the_dossier_keeps(session, claim_id)
     row = await session.get(StructureProposal, result.proposal_id)
     assert (row.status, row.reviewedById, row.reviewNote, row.claimId) == (
         "APPROVED",

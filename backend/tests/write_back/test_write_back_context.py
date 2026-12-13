@@ -76,13 +76,6 @@ def family_key(text: str) -> str:
     return hashlib.sha256("\x1f".join(parts).encode("utf-8")).hexdigest()
 
 
-def test_a_khurja_study_s_title_files_its_unnamed_process_sentence_under_khurja() -> None:
-    plan = written(PROCESS, said(f"{AGED}.", KHURJA_STUDY, AGED))
-    (claim,) = plan.claims
-    assert (claim.craft_slug, claim.category_slug, claim.held_because) == (KHURJA.slug, None, None)
-    assert plan.held == ()
-
-
 def test_a_khurja_study_s_chemistry_goes_to_khurja_not_to_the_family() -> None:
     plan = written(
         CHEMISTRY, said("Copper oxide in an alkaline glaze gives turquoise.", KHURJA_STUDY, TURQUOISE)

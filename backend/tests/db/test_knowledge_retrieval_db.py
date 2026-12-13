@@ -227,21 +227,6 @@ async def test_fields_keep_the_fields_claims_their_secondary_ones_and_the_unfiel
     assert await found() == {ALUM, IRON, GUESS}
 
 
-async def test_a_concept_the_question_names_ranks_its_claims_and_a_longer_name_ranks_first(
-    session: AsyncSession,
-) -> None:
-    search = StoredKnowledgeSearch(session, embed=FixedEmbedder())
-    named = await search.search(
-        KnowledgeQuery(craft_slug="Zelvar-Print", text="Why does iron tannate need alum?", mode="HYBRID")
-    )
-    ranked = sorted((h.entity_rank, h.claim_id) for h in named.claims if h.entity_rank is not None)
-    assert ranked == [(1, IRON), (2, ALUM), (3, GUESS)]
-    unnamed = await search.search(
-        KnowledgeQuery(craft_slug="Zelvar-Print", text="Why is the cloth washed?", mode="HYBRID")
-    )
-    assert all(hit.entity_rank is None for hit in unnamed.claims)
-
-
 async def test_restricted_text_is_stored_but_never_embedded(session: AsyncSession) -> None:
     await _index_chunks(session)
     restricted = (await session.scalars(select(Chunk).where(Chunk.sourceId == RESTRICTED_SOURCE))).one()

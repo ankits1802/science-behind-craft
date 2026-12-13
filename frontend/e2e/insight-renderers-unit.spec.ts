@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 
-import { BLOCK_RENDERERS } from "@/components/answer/blockRenderers";
 import { ClimateRiskView } from "@/components/answer/insight/ClimateRiskView";
 import { MarketGiView } from "@/components/answer/insight/MarketGiView";
 import { MeasureView } from "@/components/answer/insight/MeasureView";
@@ -73,10 +72,6 @@ function warmingClimate(): ClimateRiskBlock {
   const datasets = [...block.datasets, { ...block.datasets[0], code: "ERA5_LAND", title: "ERA5-Land monthly means" }];
   return parseShape(BLOCK_SHAPES.climate_risk, { ...block, trends: [temperature, ...block.trends], groundwater, datasets });
 }
-
-test("the insight kinds have one renderer each", () => {
-  for (const kind of ["measure", "market_gi", "climate_risk"] as const) expect(BLOCK_RENDERERS[kind]).toBeDefined();
-});
 
 test("a measure shows the stated quantity, its metric value, the exact definition and its dataset row", () => {
   const block = measure();

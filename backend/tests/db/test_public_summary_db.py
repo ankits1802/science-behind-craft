@@ -1,9 +1,10 @@
+from pathlib import Path
+
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.research.craft_catalogue import CraftCatalogue
 from app.services.craft_catalogue import load_catalogue
-from app.services.curation_import import import_curation
 from app.services.curation_keys import curated_id
 from app.services.public_summary import (
     SPECIMEN_CLAIM_KEY,
@@ -13,17 +14,15 @@ from app.services.public_summary import (
 )
 
 from ..curation.import_support import AJRAKH
-from .test_curation_import_db import imported, session
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
-__all__ = ["session"]
 
-
-async def test_the_summary_counts_are_the_catalogue_s_and_ajrakh_is_featured_and_cited(
-    session: AsyncSession,
+async def test_the_summary_counts_are_the_catalogue_s_ajrakh_is_featured_and_cited_and_placed(
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    imported(await import_curation(session), AJRAKH)
+    await imported_only(session, tmp_path, AJRAKH)
     summary = public_summary(await summary_records(session))
     catalogue = CraftCatalogue.model_validate(await load_catalogue(session))
     assert summary.counts == catalogue.summary
@@ -33,12 +32,6 @@ async def test_the_summary_counts_are_the_catalogue_s_and_ajrakh_is_featured_and
     assert summary.specimen is not None and summary.specimen.craft.slug == SPECIMEN_CRAFT_SLUG
     claim = str(curated_id(SPECIMEN_CRAFT_SLUG, SPECIMEN_CLAIM_KEY))
     assert claim in {citation.claim_id for citation in summary.specimen.sentence.citations}
-
-
-async def test_the_placed_points_carry_only_crafts_the_catalogue_counts(session: AsyncSession) -> None:
-    imported(await import_curation(session), AJRAKH)
-    summary = public_summary(await summary_records(session))
-    catalogue = CraftCatalogue.model_validate(await load_catalogue(session))
     counted = {craft.slug for craft in catalogue.crafts if not craft.is_catch_all}
     assert summary.points
     assert all(craft.slug in counted for point in summary.points for craft in point.curated)

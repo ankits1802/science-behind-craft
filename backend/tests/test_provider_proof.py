@@ -1,4 +1,3 @@
-import ast
 import time
 import uuid
 from typing import Any
@@ -15,7 +14,6 @@ from app.services.oidc_sign_in import CodeGrant
 from app.services.provider_proof import ProofRefused, ProviderProof, issued_recently, require_fresh_proof
 from tests.google_fake import GOOGLE_CLIENT_ID, FakeGoogle
 from tests.oidc_fake_idp import REDIRECT_URI, VERIFIER, YAHOO_CLIENT_ID, FakeIdP, login_body
-from tests.test_app_and_schema import MIGRATIONS, enum_additions, initial_enum_list, module_constant
 
 NOW = 1_800_000_000.0
 
@@ -252,22 +250,6 @@ def test_a_change_password_body_carries_one_whole_proof() -> None:
         ChangePasswordRequest(newPassword="a-new-password-1", **{**login_body("YAHOO"), "oidcCode": None})
     with pytest.raises(ValidationError):
         ChangePasswordRequest(newPassword="a-new-password-1", **login_body("GOOGLE"))
-
-
-def test_the_migration_adds_first_password_and_its_downgrade_restores_the_three_before() -> None:
-    later = ast.parse((MIGRATIONS / "0011_first_password_proof.py").read_text(encoding="utf-8"))
-    assert module_constant(later, "AUTH_NONCE_PURPOSES_BEFORE") == (
-        "GOOGLE_SIGN_IN",
-        "GOOGLE_LINK",
-        "OIDC_SIGN_IN",
-    )
-    assert initial_enum_list()["AuthNoncePurpose"] + ("OIDC_SIGN_IN",) == (
-        "GOOGLE_SIGN_IN",
-        "GOOGLE_LINK",
-        "OIDC_SIGN_IN",
-    )
-    assert enum_additions()["AuthNoncePurpose"] == ("OIDC_SIGN_IN", "FIRST_PASSWORD")
-    assert provider_proof.NONCE_PURPOSE == "FIRST_PASSWORD"
 
 
 async def test_the_first_password_routes_need_a_session() -> None:

@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import httpx
@@ -15,18 +14,12 @@ from app.services.testimony_store import approved_quotes, quote_states
 from app.services.testimony_writes import ContributionEdit
 
 from .accounts import bearer, create_user, login, unique_email
-from .testimony_seed import TURN_TEXT, Seeded, rolled_back_session, seed
+from .testimony_seed import TURN_TEXT, Seeded, seed
 
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 18, 9, 0, tzinfo=UTC)
 NAMED_ENGLISH = "Khatri and I wash the cloth after the alum"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def approve(

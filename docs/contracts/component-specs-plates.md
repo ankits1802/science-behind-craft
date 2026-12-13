@@ -152,7 +152,7 @@ held text (a credit the template holds with its link).
 |---|---|
 | Each kind's spec model and the shared parts | `backend/tests/research/test_component_specs_plates.py` |
 | The spec files are what extraction writes, and extraction is strict | `backend/tests/research/test_spec_extraction_plates.py`, and `python -m app.scripts.extract_specs_plates Kutch-Ajrakh --check` |
-| Each view draws the approved page's elements, classes and text | `frontend/e2e/monograph-kinds-plates-unit.spec.ts` with `e2e/monographKinds.ts`, and the Monograph parity run |
+| Each view draws the approved page's elements, classes and text | `frontend/e2e/monograph-native-unit.spec.ts` (every plate view drawn in place in Kutch Ajrakh's shell), and the Monograph parity run |
 | The depicted materials are generated, never typed | `tools/design_tokens.py --check` and `tools/tests/test_design_tokens.py` |
 | A colour's single swatch, its colour in words and its why | `backend/tests/research/test_component_specs_plates.py` and `frontend/e2e/colour-key-unit.spec.ts` |
 

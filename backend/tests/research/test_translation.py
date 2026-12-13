@@ -5,19 +5,7 @@ from app.research.quotes import figures_in, fold_digits, numbers_in, unsupported
 from app.research.translation import TranslationRequest, protected_tokens, translation_problems
 from app.research.vocabulary import ANSWER_LANGUAGES, CANONICAL_LANGUAGE, text_direction
 
-SCRIPT_ZEROS = {
-    "Devanagari": 0x0966,
-    "Bengali": 0x09E6,
-    "Gurmukhi": 0x0A66,
-    "Gujarati": 0x0AE6,
-    "Odia": 0x0B66,
-    "Tamil": 0x0BE6,
-    "Telugu": 0x0C66,
-    "Kannada": 0x0CE6,
-    "Malayalam": 0x0D66,
-    "Arabic-Indic": 0x0660,
-    "Extended Arabic-Indic": 0x06F0,
-}
+SCRIPT_ZEROS = {"Devanagari": 0x0966, "Extended Arabic-Indic": 0x06F0}
 ENGLISH = "Mordant baths held 8 g/L alum and were heated to 60 °C."
 HINDI = "मॉर्डेंट के घोल में 8 g/L फिटकरी थी और उसे 60 °C तक गरम किया गया।"
 

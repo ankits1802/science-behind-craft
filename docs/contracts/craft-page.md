@@ -107,7 +107,7 @@ checks it with `frontend/lib/craftPageChecks.ts` (the version 2 parts with
 screen draws, before parsing (`craftPageContract.UNREAD_CHAPTERS`), so it reads a page with or
 without them (decision 0162); the monograph's answer blocks parse with the explainer's own parser
 (`components/monograph/kinds/blocks/answerBlockSpec.ts`). Its specs are
-`frontend/e2e/craft-page-unit.spec.ts` and `craft-page-context-unit.spec.ts`, the golden's drawn
+`frontend/e2e/craft-page-unit.spec.ts`, the golden's drawn
 blocks are read by `monograph-blocks-unit.spec.ts`, and the vocabularies are pinned in
 `frontend/e2e/backend-vocabulary-unit.spec.ts`. The contract test also holds the served Kutch
 Ajrakh page to 250 KB gzipped.
@@ -687,8 +687,8 @@ EvidenceEntry {claimId, foldedIds[]}
 | Both goldens, byte for byte, and the served Kutch Ajrakh page under 250 KB gzipped | `backend/tests/contracts/test_craft_page_contract.py` |
 | The chapters, their order and rules | `backend/tests/curation/test_craft_chapters.py`, `test_chapter_rules.py`, `test_chapter_balance.py` and `test_craft_page.py` |
 | Contributed pictures | `backend/tests/curation/test_contributed_plates.py`, `test_contributed_placement.py` and `backend/tests/db/test_contributed_plates_db.py` |
-| Caching, the stamp and snapshots, and no archived version | `backend/tests/curation/test_craft_page_route.py`, `backend/tests/db/test_craft_page_stamp_db.py` and `test_craft_page_snapshots_db.py` |
-| The client parses the page without its chapters | `frontend/e2e/craft-page-unit.spec.ts` and `craft-page-context-unit.spec.ts`; the golden's drawn blocks in `monograph-blocks-unit.spec.ts`; vocabularies in `backend-vocabulary-unit.spec.ts` |
+| Caching, the stamp and snapshots, and no archived version | `backend/tests/curation/test_craft_page_route.py` and `backend/tests/db/test_craft_page_snapshots_db.py` |
+| The client parses the page without its chapters | `frontend/e2e/craft-page-unit.spec.ts`; the golden's drawn blocks in `monograph-blocks-unit.spec.ts`; vocabularies in `backend-vocabulary-unit.spec.ts` |
 
 Re-read it when a chapter is built or retired, the schema version moves (version 2 parts leave by
 2026-12-18), or a new part kind is added.

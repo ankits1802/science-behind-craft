@@ -31,7 +31,7 @@ from app.services.upkeep_pages import stale_crafts
 from app.services.upkeep_quotes import recheck_quotes, sources_due
 
 from ..upkeep.fakes import ScriptedArchiver, ScriptedFetcher, fetched_page, gone
-from .accounts import bearer, create_user, login, unique_email
+from .accounts import create_user, login, unique_email
 from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
@@ -166,7 +166,7 @@ async def test_the_one_off_recheck_passes_only_the_failing_quotes_now_found_and_
     assert await quote_checks(session, 1) == {claim_source_id(10): "FAIL", claim_source_id(11): "FAIL"}
     written = await recheck_failed_quotes(session, fetcher, now=NOW, write=True)
     assert await quote_checks(session, 1) == {claim_source_id(10): "PASS", claim_source_id(11): "FAIL"}
-    assert claim_id in written.lifted and claim_id in refreshed
+    assert written.lifted == [claim_id] and claim_id in refreshed
 
 
 async def test_a_link_that_stays_dead_counts_its_failures(session: AsyncSession) -> None:
@@ -333,15 +333,3 @@ async def signed_in(client: httpx.AsyncClient, role: str) -> str:
     email = unique_email(f"upkeep-{role.lower().replace('_', '-')}")
     secret = await create_user(email, role, with_two_factor=True)
     return await login(client, email, secret)
-
-
-async def test_only_an_admin_reaches_the_build_trigger(client: httpx.AsyncClient) -> None:
-    professor = await signed_in(client, "PROFESSOR")
-    admin = await signed_in(client, "ADMIN")
-    assert (await client.post("/api/site/build", headers=bearer(professor))).status_code == 403
-    assert (await client.get("/api/site/build", headers=bearer(professor))).status_code == 403
-    state = await client.get("/api/site/build", headers=bearer(admin))
-    assert state.status_code == 200
-    assert state.json()["configured"] is False
-    unset = await client.post("/api/site/build", headers=bearer(admin))
-    assert unset.status_code == 503

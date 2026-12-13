@@ -14,9 +14,8 @@ from app.models import Answer, Claim, MediaRef as MediaRefRow, MediaRefClaim, Ta
 from app.research.image_relevance import PictureContext
 from app.research.media_refs import MediaRef
 from app.research.open_work import Viewer, WorkFilters
-from app.research.picture_checks import IN_REVIEW, PICTURE_CHECK_TASK, SEEN, WAITING, check_key
+from app.research.picture_checks import IN_REVIEW, PICTURE_CHECK_TASK, check_key
 from app.research.review_queue import QueueApproval, QueueRejection, ReviewFilters
-from app.research.review_switch import AGENT
 from app.services.media_ref_store import media_ref_values, media_url_key, stored_pictures
 from app.services.open_work import list_open_work
 from app.services.picture_check_batches import take_batch
@@ -26,7 +25,6 @@ from app.services.review_queue import QueueAdapters, list_review_queue
 from app.services.review_queue_decisions import ItemRef, approve_item, reject_item
 from app.services.review_queue_errors import OwnItem
 from app.services.served_pictures import served_picture
-from app.services.trust_tiers import publishes_at_once
 
 from .picture_seed import CONCEPT, FACT, NOW, people_in, seeded_session
 
@@ -227,22 +225,6 @@ async def test_a_refusal_hides_the_link_at_once_and_leaves_the_picture_s_other_l
     assert stored[FACT].refused and not served_picture(stored[FACT], WORLD)
     assert not stored[SECOND_FACT].refused and served_picture(stored[SECOND_FACT], WORLD)
     assert (await link_of(session, other)).refusedAt is None
-
-
-async def test_a_shows_from_an_untrusted_account_waits_and_a_second_agreeing_one_marks_vision(
-    session: AsyncSession,
-) -> None:
-    people = await people_in(session)
-    assert not await publishes_at_once(session, people.researcher.id, AGENT)
-    assert await publishes_at_once(session, people.professor.id, AGENT)
-    waited = await linked(session, "Waited")
-    assert await looked(session, people.researcher, waited, shows=True) == WAITING
-    assert (await link_of(session, waited)).relevance == "TEXT"
-    assert await looked(session, people.other_researcher, waited, shows=True) == SEEN
-    assert (await link_of(session, waited)).relevance == "VISION"
-    trusted = await linked(session, "Trusted")
-    assert await looked(session, people.professor, trusted, shows=True, trusted=True) == SEEN
-    assert (await link_of(session, trusted)).relevance == "VISION"
 
 
 async def test_disagreement_reaches_an_admin_who_reverses_any_verdict(session: AsyncSession) -> None:

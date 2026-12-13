@@ -1,6 +1,5 @@
 import dataclasses
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 from typing import Any
 
@@ -9,7 +8,6 @@ from geoalchemy2 import WKTElement
 from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.data.river_names import NamedRiver
 from app.geo.ground_layers import Deposit
 from app.geo.place_ground import direct_measures
@@ -68,18 +66,6 @@ MATERIALS = (
     (uuid.UUID("9e0d0000-0000-4000-8000-000000000012"), "Ground test river clay", "CLAY", "INPUT"),
     (uuid.UUID("9e0d0000-0000-4000-8000-000000000013"), "Ground test iron hammer", "METAL", "TOOL"),
 )
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 @pytest.fixture(autouse=True)
@@ -181,13 +167,6 @@ async def test_the_map_reads_the_ground_only_at_a_craft_place(session: AsyncSess
     assert found is not None
     assert (found.district, found.ground.deposit_total) == ("Ground Test District", 1)
     assert await service.map_ground_at(session, (SPOT[0] + 0.3, SPOT[1])) is None
-
-
-async def test_a_craft_without_an_open_place_has_no_ground(session: AsyncSession) -> None:
-    craft = await seed(session)
-    await session.execute(delete(CraftLocation).where(CraftLocation.sourceId == OPEN_SOURCE))
-    assert await service.craft_ground_of(session, craft) is None
-    assert await service.subject_ground(session, CRAFT) is None
 
 
 def dossier_place(
@@ -329,14 +308,3 @@ async def test_a_place_abroad_within_reach_is_pinned_and_a_named_river_is_cited_
         OSM_NAMES,
         OSM_CREDIT,
     )
-
-
-async def test_a_river_without_its_name_s_dataset_row_is_not_drawn(
-    session: AsyncSession, monkeypatch: pytest.MonkeyPatch
-) -> None:
-    monkeypatch.setattr(service, "place_river", lambda name, lgd: NAMED_RIVER)
-    monkeypatch.setattr(service, "name_dataset", {}.get)
-    craft = await seed_beyond(session)
-    ground = await service.craft_ground_of(session, craft)
-    assert ground is not None
-    assert (len(ground.abroad), ground.rivers) == (1, [])

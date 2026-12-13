@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
+import { CRAFT_STATUSES, FAMILY_PALETTES } from "@/lib/craftCatalogueContract";
 import { DEPTH_BASES, ENVIRONMENT_FACTORS, EVENT_KINDS, PICTURE_ROLES } from "@/lib/craftPageContext";
 import {
   BORROWED_SCOPES,
@@ -55,6 +56,8 @@ function backendTuple(file: string, name: string): string[] {
 }
 
 const PAIRS: [string, string, readonly string[]][] = [
+  ["data/craft_families.py", "FAMILY_PALETTES", FAMILY_PALETTES],
+  ["models/enums.py", "CRAFT_STATUSES", CRAFT_STATUSES],
   ["models/enums.py", "STAGE_TYPES", STAGE_TYPES],
   ["models/enums.py", "MATERIAL_KINDS", MATERIAL_KINDS],
   ["models/enums.py", "MATERIAL_ROLES", MATERIAL_ROLES],

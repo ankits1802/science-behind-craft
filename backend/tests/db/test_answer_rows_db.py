@@ -1,6 +1,8 @@
 import json
 import uuid
 from collections.abc import AsyncIterator
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -9,7 +11,7 @@ from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import request_id_scope
-from app.models import Answer, AnswerCitation, AnswerSentence, AnswerTrace, Claim
+from app.models import Answer, AnswerCitation, AnswerSentence, AnswerTrace, Claim, UsageEvent
 from app.research.explainer import Explainer
 from app.research.sections import AnswerPlans
 from app.services.answer_steps import TracedStep
@@ -21,6 +23,7 @@ pytestmark = pytest.mark.db
 
 REPO = Path(__file__).resolve().parents[3]
 REQUEST = "answer-rows-request-0001"
+OTHER = "answer-rows-request-0002"
 PLANNED = TracedStep(step="status", ms=12, detail={"step": "PLANNING", "message": "Planning the research"})
 
 
@@ -52,11 +55,26 @@ async def kept_claims(session: AsyncSession, explainer: Explainer) -> list[str]:
     return sorted(claim if claim in stored else "None" for claim in cited)
 
 
-async def test_a_finished_answer_keeps_its_sentences_citations_steps_and_request(
-    session: AsyncSession,
-) -> None:
+async def spent(session: AsyncSession) -> None:
+    session.add_all(
+        UsageEvent(task=task, requestId=request, costUsd=cost, outcome="OK")
+        for task, request, cost in (
+            ("PLAN", REQUEST, Decimal("0.012500")),
+            ("COMPOSE", REQUEST, Decimal("0.031000")),
+            ("EMBED", REQUEST, Decimal("0.000250")),
+            ("COMPOSE", OTHER, Decimal("0.900000")),
+        )
+    )
+    await session.flush()
+
+
+async def finished(session: AsyncSession) -> uuid.UUID:
     store = answer_store(session)
-    ask = AnswerAsk(question="Why does alum keep Zelvar red?", depth="DETAILED")
+    ask = AnswerAsk(
+        question="Why does alum keep Zelvar red?",
+        depth="DETAILED",
+        asked_at=datetime.now(UTC) - timedelta(seconds=3),
+    )
     with request_id_scope(REQUEST):
         answer_id = await store.begin(ask, UNDERSTOOD)
         await store.finish(
@@ -67,9 +85,19 @@ async def test_a_finished_answer_keeps_its_sentences_citations_steps_and_request
             explainer=golden(answer_id),
             steps=[PLANNED],
         )
+    return answer_id
+
+
+async def test_a_finished_answer_keeps_its_sentences_citations_steps_request_cost_and_time(
+    session: AsyncSession,
+) -> None:
+    await spent(session)
+    answer_id = await finished(session)
     row = await session.get(Answer, answer_id)
     await session.refresh(row)
     assert row.requestId == REQUEST
+    assert row.costUsd == Decimal("0.043750")
+    assert row.latencyMs is not None and 3000 <= row.latencyMs < 120_000
     assert await counted(session, AnswerSentence, AnswerSentence.answerId, answer_id) == 12
     cited = (
         select(func.count())

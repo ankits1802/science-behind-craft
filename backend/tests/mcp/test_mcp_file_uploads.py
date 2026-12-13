@@ -225,21 +225,6 @@ async def test_switched_off_uploads_list_no_file_argument_and_take_no_file(
     assert refused["isError"] is True and "takes no files" in refused["content"][0]["text"] and drafts == []
 
 
-async def test_a_client_without_the_extension_keeps_today_s_upload_slot(
-    monkeypatch: pytest.MonkeyPatch, lookups: list[Any]
-) -> None:
-    supplying(monkeypatch)
-    content = (
-        await result_of(
-            file_call(
-                "supply_source", {"identity": IDENTITY, "access": ACCESS, "upload": "pdf"}, capabilities=FORMS
-            ),
-            sending(),
-        )
-    )["structuredContent"]
-    assert content["upload"]["uploadUrl"] == SLOT_URL
-
-
 def issuing(monkeypatch: pytest.MonkeyPatch) -> list[SlotDeclaration | None]:
     seen: list[SlotDeclaration | None] = []
 

@@ -1,4 +1,3 @@
-from dataclasses import replace
 from types import SimpleNamespace
 from typing import Any
 
@@ -61,15 +60,6 @@ def test_a_generated_page_still_reads_the_version_its_rebuild_replaced_in_englis
     assert http.get(PATH, params={"version": 2}).json()["version"] == 2
 
 
-def test_a_generated_page_s_version_never_kept_is_not_found(monkeypatch: pytest.MonkeyPatch) -> None:
-    http, calls = served(monkeypatch, stored=False, generated=True)
-    rebuilt_since(monkeypatch, calls)
-    missing = http.get(PATH, params={"version": 7})
-    assert missing.status_code == 404
-    assert missing.json()["detail"] == route.NO_VERSION_DETAIL
-    assert calls.made[-1] == "superseded craft Kutch-Ajrakh 7"
-
-
 def asked_refreshes(monkeypatch: pytest.MonkeyPatch, *, by_web: bool, claims: list[bool]) -> list[Any]:
     seen: list[Any] = []
 
@@ -115,15 +105,3 @@ def test_a_visitor_s_read_a_version_above_the_current_or_one_still_kept_asks_no_
     calls.kept[1] = stored_copy(GENERATED, current=False)
     assert http.get(PATH, params={"version": 1}).status_code == 200
     assert (seen, web) == ([], [])
-
-
-def test_a_version_a_removal_reached_is_served_to_a_read_naming_it_and_marked_withheld(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    http, calls = served(monkeypatch, stored=False, generated=True)
-    rebuilt_since(monkeypatch, calls)
-    calls.kept[1] = replace(stored_copy(GENERATED, current=False), withheld=True)
-    read = http.get(PATH, params={"version": 1})
-    assert read.status_code == 200
-    assert read.json()["version"] == 1
-    assert read.headers["etag"] == f'"v1-{generated_digest()}"'

@@ -4,8 +4,6 @@ from typing import Any
 import pytest
 
 from app.core.config import Settings
-from app.research.blocks_signature import SIGNATURE_KINDS
-from app.research.explainer import BUILT_BLOCK_KINDS, BUILT_FIGURE_KINDS
 from app.services import signature_blocks
 from app.services.answer_events import CitedClaims
 from app.services.answer_lede import LedeTools
@@ -77,11 +75,6 @@ def test_the_figures_are_on_unless_the_setting_turns_them_off(monkeypatch: pytes
         signature_blocks, "get_settings", lambda: SimpleNamespace(signature_figures_enabled=True)
     )
     assert isinstance(signature_blocks.signature_figures(sessions=None), SignatureFigures)
-
-
-def test_the_four_kinds_are_built_as_lede_figures_and_never_as_section_blocks() -> None:
-    assert BUILT_FIGURE_KINDS == SIGNATURE_KINDS
-    assert not set(BUILT_FIGURE_KINDS) & set(BUILT_BLOCK_KINDS)
 
 
 def test_the_ajrakh_mordant_bath_shows_alum_red_and_iron_black_from_their_own_claims() -> None:

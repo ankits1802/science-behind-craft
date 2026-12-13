@@ -349,11 +349,10 @@ def test_the_site_s_picture_and_component_routes_share_the_limits(
     assert not allowance_counter.asked(str(unknown.id), kind)
 
 
-@pytest.mark.parametrize("kind", [FACT_PROPOSALS, STRUCTURE_PROPOSALS, COMPONENT_PROPOSALS])
 async def test_a_page_s_parts_count_against_an_hour_sized_for_one_whole_page(
-    kind: str, allowance_counter: MemoryCounter
+    allowance_counter: MemoryCounter,
 ) -> None:
-    researcher = person("RESEARCHER", 37)
+    kind, researcher = COMPONENT_PROPOSALS, person("RESEARCHER", 37)
     await spend(kind, researcher)
     with pytest.raises(InvalidInput, match=f"{LIMITS[kind]} {LIMIT_NOUNS[kind]}"):
         await refuse_tool_when_spent(kind, researcher)

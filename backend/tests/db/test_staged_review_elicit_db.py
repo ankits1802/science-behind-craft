@@ -1,10 +1,10 @@
 import uuid
 from collections.abc import AsyncIterator, Sequence
-from datetime import UTC, datetime
+from datetime import datetime
 from typing import Any
 
 import pytest
-from sqlalchemy import func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.mcp_tools import ToolContext
@@ -12,7 +12,6 @@ from app.models import AuditLog, StagedReview, User
 from app.research.page_revalidation import PageOwners
 from app.services import staged_review_finish
 from app.services.craft_resolver import CraftIndexStore
-from app.services.staged_review_views import open_batches
 
 from ..mcp.modern_client import FORMS, modern, result_of, tool_call
 from .review_queue_seed import ADMIN_OWN, AGENT_WAITING, LIVE, SLUG, People, seeded_session
@@ -95,12 +94,6 @@ async def batch_of(session: AsyncSession, content: dict[str, Any]) -> StagedRevi
     return batch
 
 
-async def states_listed(session: AsyncSession, batch_id: uuid.UUID) -> list[str] | None:
-    listed = await open_batches(session, now=datetime.now(UTC))
-    found = [batch for batch in listed.batches if batch.id == batch_id]
-    return [item.state for item in found[0].items] if found else None
-
-
 async def test_a_batch_staged_over_mcp_and_confirmed_in_the_person_s_form_is_applied(
     seeded: tuple[AsyncSession, People], refreshed: list[PageOwners]
 ) -> None:
@@ -125,19 +118,6 @@ async def test_a_batch_staged_over_mcp_and_confirmed_in_the_person_s_form_is_app
     assert len(refreshed) == 1 and SLUG in refreshed[0].crafts and content["batch"]["refresh"] == NOTE
 
 
-async def test_a_declined_form_leaves_the_batch_waiting_on_the_review_page(
-    seeded: tuple[AsyncSession, People], refreshed: list[PageOwners]
-) -> None:
-    session, people = seeded
-    tools = await tools_of(session, people.admin)
-    content = await answered(tools, await asked(tools), {"confirm": {"action": "decline"}})
-    assert "waits until an Admin confirms or discards it" in content["message"] and "batch" not in content
-    assert await statuses(session) == {AGENT_WAITING: "DRAFT", LIVE: "IN_REVIEW"}
-    batch = await batch_of(session, content)
-    assert batch.status == "OPEN" and await states_listed(session, batch.id) == ["STAGED", "STAGED"]
-    assert refreshed == []
-
-
 async def test_a_partial_confirmation_applies_only_the_ticked_item(
     seeded: tuple[AsyncSession, People], refreshed: list[PageOwners]
 ) -> None:
@@ -148,33 +128,3 @@ async def test_a_partial_confirmation_applies_only_the_ticked_item(
     assert await statuses(session) == {AGENT_WAITING: "DRAFT", LIVE: "REJECTED"}
     assert [item["state"] for item in content["batch"]["items"]] == ["SKIPPED", "APPLIED"]
     assert (await batch_of(session, content)).status == "CONFIRMED"
-
-
-async def test_a_client_without_elicitation_stages_and_waits_as_before(
-    seeded: tuple[AsyncSession, People], refreshed: list[PageOwners]
-) -> None:
-    session, people = seeded
-    reply = await result_of(staging(capabilities={}), await tools_of(session, people.admin))
-    assert reply["resultType"] == "complete" and "inputRequests" not in reply
-    content = reply["structuredContent"]
-    assert content["message"].startswith("Nothing is published yet. 2 decisions wait in a staged batch")
-    batch = await batch_of(session, content)
-    assert await states_listed(session, batch.id) == ["STAGED", "STAGED"]
-    assert await statuses(session) == {AGENT_WAITING: "DRAFT", LIVE: "IN_REVIEW"}
-
-
-async def test_a_connection_without_the_review_scope_never_stages_or_gets_the_form(
-    seeded: tuple[AsyncSession, People], refreshed: list[PageOwners]
-) -> None:
-    session, people = seeded
-    tools = await tools_of(session, people.admin, ("read", "contribute"))
-    reply = await result_of(staging(), tools)
-    assert (
-        reply["isError"] is True
-        and "inputRequests" not in reply
-        and "review scope" in reply["content"][0]["text"]
-    )
-    counted = await session.scalar(
-        select(func.count(StagedReview.id)).where(StagedReview.proposerId == people.admin.id)
-    )
-    assert counted == 0

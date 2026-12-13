@@ -129,12 +129,6 @@ async def test_no_file_carries_a_quote_a_contributor_or_a_restricted_source(sess
     assert b"Alum fixes the madder red." in every
 
 
-async def test_the_same_database_builds_the_same_bytes(session: AsyncSession) -> None:
-    first = await build_release(session, FIRST, site=SITE)
-    again = await build_release(session, FIRST, site=SITE)
-    assert first.files.files == again.files.files
-
-
 async def test_a_published_release_is_listed_and_the_next_one_names_its_changes(
     session: AsyncSession,
 ) -> None:

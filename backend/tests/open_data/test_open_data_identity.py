@@ -5,7 +5,7 @@ import pytest
 from app.core.errors import InvalidInput
 from app.services.open_data_release import ReleaseStamp, checked_doi, released_on
 from app.services.open_data_schema import Table
-from app.services.open_data_tables import TABLES
+from app.services.open_data_tables import TABLES, TABLES_BY_NAME
 from app.services.open_data_text import citation_bibtex, citation_text
 
 from .release_fixtures import STAMP
@@ -70,9 +70,8 @@ def _every_column(tables: tuple[Table, ...]) -> set[str]:
     return {column.name for table in tables for column in table.columns}
 
 
-def test_no_table_carries_a_quote_a_contributor_or_a_private_text() -> None:
-    columns = _every_column(TABLES)
-    for private in (
+def test_no_table_carries_a_quote_a_picture_a_contributor_a_private_text_or_a_dataset_value() -> None:
+    private = {
         "quote",
         "quotes",
         "created_by",
@@ -81,5 +80,8 @@ def test_no_table_carries_a_quote_a_contributor_or_a_private_text() -> None:
         "reviewer",
         "supplied_text",
         "email",
-    ):
-        assert private not in columns
+    }
+    pictures = {"picture", "image_url", "file_url", "picture_url", "thumbnail"}
+    assert _every_column(TABLES).isdisjoint(private | pictures)
+    datasets = TABLES_BY_NAME["datasets"].names()
+    assert "redistributable" in datasets and not any("value" in name for name in datasets)

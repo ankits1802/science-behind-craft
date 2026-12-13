@@ -1,6 +1,5 @@
 import uuid
 from collections.abc import AsyncIterator
-from datetime import timedelta
 from typing import Any
 
 import pytest
@@ -23,8 +22,8 @@ from app.research.staged_reviews import ConfirmedItem, StagedConfirmation, Stage
 from app.services.contributed_pictures import shown_contributions
 from app.services.open_work_subjects import craft_subject
 from app.services.page_layouts import layout_of, store_layout
-from app.services.review_queue_errors import DecisionConflict, NotYourQueue
-from app.services.staged_review_confirm import Confirmed, confirm_batch, discard_batch
+from app.services.review_queue_errors import NotYourQueue
+from app.services.staged_review_confirm import Confirmed, confirm_batch
 from app.services.staged_review_views import open_batches
 from app.services.staged_reviews import Staged, stage_decisions
 
@@ -263,18 +262,6 @@ async def removed_version(session: AsyncSession, people: People, version: int) -
     return layout.version, [entry.ref for entry in layout.entries]
 
 
-async def test_removing_a_layout_that_was_itself_a_restore_never_brings_back_the_removed_one(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    assert await removed_version(session, people, 2) == (3, ["u0001"])
-    assert await removed_version(session, people, 3) == (4, [])
-    restored = [
-        (each.detail["version"], each.detail["restored"]) for each in await audits(session, "layout.removed")
-    ]
-    assert sorted(restored) == [(2, 1), (3, None)]
-
-
 async def test_a_removal_restores_the_latest_earlier_arrangement_no_removal_took_off(
     seeded: tuple[AsyncSession, People],
 ) -> None:
@@ -284,23 +271,6 @@ async def test_a_removal_restores_the_latest_earlier_arrangement_no_removal_took
     assert await removed_version(session, people, 3) == (4, ["u0001", "u0002"])
     assert await removed_version(session, people, 4) == (5, ["u0001"])
     assert await removed_version(session, people, 5) == (6, [])
-
-
-async def test_a_discarded_batch_leaves_published_content_and_one_confirmed_days_later_applies(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    first = await stage(session, people, decided("IMAGES", PICTURE, "remove"))
-    assert first.batch is not None
-    await discard_batch(session, first.batch.id, people.admin, now=NOW)
-    second = await stage(
-        session, people, decided("FACTS", QUOTED, "edit", edit={"fields": {"text": GOOD_TEXT}})
-    )
-    with pytest.raises(DecisionConflict):
-        await confirm(session, people, first, now=NOW)
-    await confirm(session, people, second, now=NOW + timedelta(days=3, minutes=1))
-    claim = await session.get(Claim, QUOTED, populate_existing=True)
-    assert await shown(session) == [PICTURE] and claim is not None and claim.text == GOOD_TEXT
 
 
 async def test_only_an_admin_stages_or_confirms_a_change_to_published_content(

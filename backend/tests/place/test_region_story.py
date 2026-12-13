@@ -10,7 +10,6 @@ from pydantic import ValidationError
 
 from app.composer.region_story import StoryChoice, StoryStepChoice
 from app.core.errors import ExternalFailure
-from app.research import explainer
 from app.research.blocks_place import RegionStoryBlock
 from app.research.citations import Citation
 from app.research.datasets import BOUNDARY_DATASET_CODE, DatasetRef
@@ -195,12 +194,6 @@ def named_offer(datasets: dict[str, DatasetRef]) -> RegionOffer:
     return dataclasses.replace(offer, rivers=(named,))
 
 
-async def test_an_unnamed_river_is_drawn_unnamed(stored: dict[str, Any]) -> None:
-    block = await story(stored)
-    assert block.steps[1].sentence.text.startswith("The river Saran in Dhamadka")
-    assert block.river.name is None
-
-
 async def test_a_river_the_names_dataset_names_is_drawn_with_that_name_citing_its_row(
     stored: dict[str, Any],
 ) -> None:
@@ -238,18 +231,6 @@ async def test_no_story_for_any_craft_or_without_districts(stored: dict[str, Any
 async def test_a_reply_off_its_schema_fails_the_builder(stored: dict[str, Any]) -> None:
     with pytest.raises(ExternalFailure, match="off its schema"):
         await story(stored, {"river": "r1", "riverName": "Saran", "steps": [], "layers": []})
-
-
-async def test_the_story_is_a_built_kind_the_explainer_accepts(stored: dict[str, Any]) -> None:
-    block = await story(stored)
-    assert "region_story" in explainer.BUILT_BLOCK_KINDS
-    event = explainer.BlockEvent.model_validate({"sectionId": "s1", "block": block.model_dump(by_alias=True)})
-    assert event.block == block
-
-
-async def test_a_reused_section_without_a_stored_story_gets_one_built(stored: dict[str, Any]) -> None:
-    assert next(entry for entry in BLOCK_BUILDERS if entry.kind == "region_story").rebuilt_on_reuse
-    assert await story(stored) is not None
 
 
 async def test_a_section_that_already_carries_a_stored_story_builds_no_second(stored: dict[str, Any]) -> None:

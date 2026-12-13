@@ -1,7 +1,6 @@
 import uuid
 from collections.abc import AsyncIterator
-from datetime import UTC, datetime, timedelta
-from decimal import Decimal
+from datetime import UTC, datetime
 
 import pytest
 from sqlalchemy import func, select
@@ -16,9 +15,7 @@ from app.models import (
     Craft,
     ReviewEvent,
     Source,
-    UsageEvent,
 )
-from app.providers.router import tagged_spend
 from app.research.composition import ComposedSentence, QuotedSpan
 from app.research.review_switch import ReviewSwitchUpdate
 from app.research.write_back import ClaimWriteBack
@@ -248,26 +245,6 @@ async def test_the_least_covered_open_crafts_come_first(session: AsyncSession) -
     assert (zelvar.claims, dict(zelvar.field_claims)) == (1, {"MATERIALS": 1})
 
 
-async def test_tagged_spend_sums_only_the_tagged_events_of_the_day(session: AsyncSession) -> None:
-    now = datetime.now(UTC)
-    since = now - timedelta(hours=1)
-    rows = [
-        ("enrichment-0001aaaa", Decimal("0.120000"), "OK", now),
-        ("enrichment-0002bbbb", Decimal("0.030000"), "OK", now),
-        ("enrichment-0003cccc", Decimal("0.500000"), "OK", now - timedelta(days=1)),
-        ("answer-request-0001", Decimal("0.700000"), "OK", now),
-    ]
-    session.add_all(
-        UsageEvent(task="PLAN", requestId=tag, costUsd=cost, outcome=outcome, createdAt=at)
-        for tag, cost, outcome, at in rows
-    )
-    await session.flush()
-    assert await tagged_spend(session, request_id_prefix="enrichment-", since=since) == Decimal("0.150000")
-    assert await tagged_spend(session, request_id_prefix="enrichment-0001", since=since) == Decimal(
-        "0.120000"
-    )
-
-
 async def test_an_answer_keeps_its_research_and_cites_what_it_wrote(session: AsyncSession) -> None:
     store = answer_store(session)
     ask = AnswerAsk(question="Why does alum keep Zelvar red?", depth="DETAILED")
@@ -302,20 +279,6 @@ async def test_an_answer_keeps_its_research_and_cites_what_it_wrote(session: Asy
         str(IMPORTED),
     )
     assert cited.sources[str(IMPORTED)]["title"] == "Imported lake paper"
-
-
-async def test_verified_answers_read_only_reviewed_and_verified_claims(session: AsyncSession) -> None:
-    store = answer_store(session)
-    await kept_answer(
-        store,
-        AnswerAsk(question="Why alum?", depth="DETAILED"),
-        answer(said(FIGURE_TEXT, ABSTRACT_ID, FIGURE_QUOTE)),
-    )
-    verified = await store.stored_claims(ZELVAR.slug, "alum", "VERIFIED")
-    hybrid = await store.stored_claims(ZELVAR.slug, "alum", "HYBRID")
-    claim_id = expected_claim_id(FIGURE_KEY)
-    assert claim_id not in verified.views
-    assert claim_id in hybrid.views
 
 
 async def test_research_for_any_craft_writes_its_claims_on_shared_concepts(session: AsyncSession) -> None:

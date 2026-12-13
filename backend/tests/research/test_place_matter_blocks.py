@@ -30,11 +30,6 @@ def refused(body: dict[str, Any], message: str) -> None:
         BLOCK.validate_python(body)
 
 
-def test_every_fixture_block_validates() -> None:
-    for body in phase_b_blocks().values():
-        assert BLOCK.validate_python(body).id == body["id"]
-
-
 @pytest.mark.parametrize(
     ("change", "message"),
     [

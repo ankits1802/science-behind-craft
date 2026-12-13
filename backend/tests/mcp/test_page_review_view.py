@@ -1,6 +1,3 @@
-import base64
-import hashlib
-import re
 import uuid
 from typing import Any
 
@@ -15,7 +12,6 @@ from app.services.craft_resolver import CraftIndexStore
 SITE = "https://kalavigyan.example"
 CONTEXT = ToolContext(session=None, index=CraftIndexStore(), site=SITE)  # type: ignore[arg-type]
 VIEW_URI = "ui://kalavigyan/page-review.html"
-RAW_MARKUP = ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function")
 PROPOSAL = uuid.UUID("6f1c2a4e-8d3b-4c5a-9e7f-0a1b2c3d4e61")
 
 
@@ -30,26 +26,9 @@ async def view() -> str:
     return str(content["text"])
 
 
-async def test_the_page_review_view_is_an_mcp_app_that_loads_nothing_and_review_queue_draws_with_it() -> None:
-    listed = {resource["uri"]: resource for resource in (await result("resources/list"))["resources"]}
-    resource = listed[VIEW_URI]
-    assert resource["mimeType"] == "text/html;profile=mcp-app"
-    assert resource["_meta"] == {
-        "ui": {"prefersBorder": True, "csp": {"connectDomains": [], "resourceDomains": []}}
-    }
+def test_review_queue_draws_a_page_proposal_in_the_page_review_view() -> None:
     assert TOOLS["review_queue"].meta()["ui/resourceUri"] == VIEW_URI
     assert "page" in TOOLS["review_queue"].arguments.model_fields
-
-
-async def test_the_view_is_one_self_contained_page_that_draws_text_as_text() -> None:
-    page = await view()
-    assert "__KV_" not in page
-    (script,) = re.findall(r"<script>(.*?)</script>", page, re.DOTALL)
-    digest = base64.b64encode(hashlib.sha256(script.encode("utf-8")).digest()).decode("ascii")
-    assert f"script-src 'sha256-{digest}'" in page
-    assert "default-src 'none'" in page and "<script src" not in page and "<link" not in page
-    assert [call for call in RAW_MARKUP if call in page] == []
-    assert "textContent" in page and "structuredContent" in page and "ui/notifications/tool-result" in page
 
 
 async def test_a_page_proposal_starts_as_one_line_marks_each_change_and_minimises_the_others() -> None:

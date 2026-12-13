@@ -22,6 +22,7 @@ question writer). The contracts are `docs/contracts/frontend.md`, `docs/contract
 | The golden field check leaving out what the web never parses | [decision 0168](0168-a-table-under-a-said-sentence-and-python-within-budget.md) |
 | The review page skipping a review kind it does not know | [decision 0167](0167-answer-leftovers-kept-true.md) |
 | The probe read under the release production serves too | [decision 0186](0186-pages-rebuilt-by-the-release-that-serves-and-a-deploy-that-never-goes-back.md) |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

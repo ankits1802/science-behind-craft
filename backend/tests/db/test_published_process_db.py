@@ -102,15 +102,19 @@ async def test_a_craft_page_lists_its_published_readings_and_placed_stages_and_t
     assert pictures == []
 
 
-async def test_a_removed_reading_leaves_its_pages_with_its_reason_kept_on_its_row(
+async def test_a_removed_reading_leaves_its_pages_with_its_reason_kept_and_moves_its_stamps_once_confirmed(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
+    before = await stamps_of_the_craft(session)
     staged = await stage(session, people, decided("READINGS", READING, "remove"))
+    assert await stamps_of_the_craft(session) == before
     assert [item.label for item in staged.items] == ["Remove Reading: Vat heat 30 °C, Reducing the vat"]
     status = await session.scalar(select(ConditionReading.reviewStatus).where(ConditionReading.id == READING))
     assert status is None
     confirmed = await confirm(session, people, staged)
+    after = await stamps_of_the_craft(session)
+    assert (after[0] != before[0], after[1] != before[1]) == (True, True)
     row = await session.get(ConditionReading, READING, populate_existing=True)
     assert row is not None and (row.reviewStatus, row.reviewNote, row.reviewedById) == (
         "REJECTED",
@@ -209,18 +213,6 @@ async def stamps_of_the_craft(session: AsyncSession) -> tuple[str, str]:
     return await page_stamp(session, craft, "OPEN"), await document_stamp(
         session, await craft_subject(session, SLUG)
     )
-
-
-async def test_a_removed_reading_moves_its_craft_s_stamps_and_staging_the_removal_alone_does_not(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    before = await stamps_of_the_craft(session)
-    staged = await stage(session, people, decided("READINGS", READING, "remove"))
-    assert await stamps_of_the_craft(session) == before
-    await confirm(session, people, staged)
-    after = await stamps_of_the_craft(session)
-    assert (after[0] != before[0], after[1] != before[1]) == (True, True)
 
 
 async def kept_of(session: AsyncSession) -> list[str]:

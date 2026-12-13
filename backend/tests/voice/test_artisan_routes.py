@@ -20,17 +20,16 @@ GUARDED = [
 ]
 
 
+@pytest.fixture(scope="module")
+def switched_off() -> TestClient:
+    return TestClient(create_app())
+
+
 @pytest.mark.parametrize(("method", "path"), GUARDED)
-def test_every_conversation_route_is_not_found_while_the_switch_is_off(method: str, path: str) -> None:
-    client = TestClient(create_app())
-    assert client.request(method, path, json={}).status_code == 404
-
-
-@pytest.mark.parametrize(("method", "path"), GUARDED[:4])
-def test_with_the_switch_on_the_routes_need_a_session(method: str, path: str) -> None:
-    app = create_app()
-    app.dependency_overrides[artisan_deps.artisan_conversation_enabled] = lambda: True
-    assert TestClient(app).request(method, path, json={}).status_code == 401
+def test_every_conversation_route_is_not_found_while_the_switch_is_off(
+    switched_off: TestClient, method: str, path: str
+) -> None:
+    assert switched_off.request(method, path, json={}).status_code == 404
 
 
 def test_the_custom_llm_route_refuses_a_call_without_the_bearer_when_on() -> None:

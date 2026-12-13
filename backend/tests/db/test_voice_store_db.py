@@ -60,7 +60,9 @@ def live(user: User, **changes: object) -> SessionRecord:
     return voice_session(**{**defaults, **changes})
 
 
-async def test_a_created_session_reads_back_with_its_role_and_craft(store: Stores) -> None:
+async def test_a_created_session_reads_back_and_one_live_session_per_user_is_held_by_the_index(
+    store: Stores,
+) -> None:
     voice, session = store
     user = await learner(session)
     record = live(user)
@@ -76,12 +78,6 @@ async def test_a_created_session_reads_back_with_its_role_and_craft(store: Store
     assert found.retention_until == record.hard_end + timedelta(days=30)
     chat = await session.get(Conversation, record.chat_id)
     assert chat is not None and chat.channel == "VOICE"
-
-
-async def test_one_live_session_per_user_is_held_by_the_index(store: Stores) -> None:
-    voice, session = store
-    user = await learner(session)
-    assert await voice.create(live(user))
     assert not await voice.create(live(user))
     assert await voice.has_live(user.id, NOW) and await voice.live_count(NOW) >= 1
 
@@ -214,19 +210,15 @@ async def test_consent_is_read_by_version(store: Stores) -> None:
     assert not await voice.consented(user.id, "2026-12-01")
 
 
-async def test_the_claim_pack_holds_the_seeded_cited_claims(store: Stores) -> None:
-    voice, _ = store
-    pack = await voice.pack(AJRAKH, "HYBRID", OPEN_CHUNK_ACLS)
-    alum = [view for view in pack.cited.views.values() if view.text == ALUM]
-    assert alum and alum[0].citations
-    assert all(cite["sourceId"] in pack.cited.sources for view in alum for cite in view.citations)
-    assert pack.craft == AJRAKH and pack.mode == "HYBRID"
-
-
-async def test_a_student_s_pack_and_a_researcher_s_both_quote_a_closed_page_s_short_quote(
+async def test_a_pack_holds_the_seeded_cited_claims_and_both_a_student_and_a_researcher_quote_a_closed_short_quote(
     store: Stores,
 ) -> None:
     voice, session = store
+    opened = await voice.pack(AJRAKH, "HYBRID", OPEN_CHUNK_ACLS)
+    alum = [view for view in opened.cited.views.values() if view.text == ALUM]
+    assert alum and alum[0].citations
+    assert all(cite["sourceId"] in opened.cited.sources for view in alum for cite in view.citations)
+    assert opened.craft == AJRAKH and opened.mode == "HYBRID"
     await store_closed_sources(session)
     fact = Claim(
         id=uuid.uuid4(),

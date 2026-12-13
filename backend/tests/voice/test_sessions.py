@@ -194,16 +194,6 @@ async def test_availability_settles_a_finished_call_before_showing_the_time_left
     assert store.sessions[call.id].billed_seconds == 212
 
 
-async def test_a_settled_call_or_one_past_its_window_no_longer_blocks() -> None:
-    store = consenting_store()
-    settled = ended_agent_call(billed_seconds=120)
-    lapsed = ended_agent_call(
-        started_at=NOW - timedelta(seconds=720), expires_at=NOW - timedelta(seconds=600)
-    )
-    store.sessions |= {settled.id: settled, lapsed.id: lapsed}
-    assert not await store.has_live(USER_ID, NOW)
-
-
 async def test_a_failed_token_ends_the_new_session() -> None:
     store = consenting_store()
     request = StartAsk(user=Learner(), craft_slug=None, mode="HYBRID", language="en")

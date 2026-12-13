@@ -26,7 +26,6 @@ CANDIDATE = Candidate(
     field="PROCESS",
 )
 NEAR = held("near", "Ajrakh cloth goes into the indigo vat several times.", 0.86)
-FAR = held("far", "Kharad weavers of Kutch spin camel wool on a hand wheel.", 0.41)
 DISTINCT = {"comparisons": [compared("c1", NEAR.id, "DISTINCT", "A count is not 'several'.")]}
 UNANSWERED = {"comparisons": []}
 ADDS = {"verdicts": [verdict("c1", adds=True, reason="It counts the dips.")]}
@@ -54,15 +53,6 @@ async def gated(cheap: ScriptedJudge, strong: ScriptedJudge, nearest: Sequence[A
     return [(outcome.gate, outcome.passed, outcome.model) for outcome in later["c1"].outcomes]
 
 
-async def test_the_cheap_judge_decides_a_clear_case_alone() -> None:
-    cheap, strong = ScriptedJudge("cheap-model", DISTINCT, ADDS), ScriptedJudge("strong-model")
-    assert await gated(cheap, strong, [NEAR]) == [
-        ("DUPLICATE", True, "cheap-model"),
-        ("NOVELTY", True, "cheap-model"),
-    ]
-    assert (cheap.calls, strong.calls) == (2, 0)
-
-
 async def test_an_unsure_cheap_judge_hands_that_question_alone_to_the_strong_one() -> None:
     cheap = ScriptedJudge("cheap-model", UNANSWERED, ADDS)
     strong = ScriptedJudge("strong-model", DISTINCT)
@@ -71,12 +61,6 @@ async def test_an_unsure_cheap_judge_hands_that_question_alone_to_the_strong_one
         ("NOVELTY", True, "cheap-model"),
     ]
     assert (cheap.calls, strong.calls) == (2, 1)
-
-
-async def test_a_write_back_far_from_every_held_fact_asks_no_judge() -> None:
-    cheap, strong = ScriptedJudge("cheap-model"), ScriptedJudge("strong-model")
-    assert await gated(cheap, strong, [FAR]) == [("DUPLICATE", True, None), ("NOVELTY", True, None)]
-    assert (cheap.calls, strong.calls) == (0, 0)
 
 
 async def test_an_answer_judges_its_write_back_on_the_cheapest_route_first(

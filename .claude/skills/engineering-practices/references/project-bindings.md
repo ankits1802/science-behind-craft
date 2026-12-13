@@ -172,8 +172,8 @@ lib/                       the API client (api.ts), session, formatters, permiss
                            the runtime shape kit (shape.ts) and the contract shapes (*Contract.ts)
 lib/server/                server-only code (apiProxy.ts)
 e2e/                       Playwright: *-unit.spec.ts (unit project) and smoke.spec.ts
-e2e/production/            the E2E production run (decision 0029): projects exist only with
-                           E2E_PRODUCTION=1, never in Frontend checks
+e2e/production/            helpers the release checks import (matrix.ts, preview.ts); the E2E
+                           production run they served (decision 0029) was retired on 2026-12-13
 public/, fonts/            static assets
 ```
 
@@ -279,8 +279,9 @@ The frontend's size and import-boundary rules are not yet automated (see `docs/T
 ## Version control
 
 Git. `main` is what ships; a round integrates on its own `round<N>` branch, its lanes open pull
-requests into it, and the round merges into `main` (Backend checks and the README check run on
-pushes to `main` and the round branches). Commits are authored and committed as ankits1802
+requests into it, and the round merges into `main` (pull requests into a round branch are checked
+like any other; on a push to `main`, Backend checks skips its jobs when a passing run of the merged
+pull request checked the same files, and the README check runs only on pull requests). Commits are authored and committed as ankits1802
 (`ankits1802@gmail.com`) with no co-author trailers. Agents do not commit or push unless the
 owner asks. Only a push to `main` of `craftecosystem-ui/KalaVigyan` (remote `deploy`) deploys:
 Backend checks, then Deploy backend; the web app is built from that `main` through the Vercel

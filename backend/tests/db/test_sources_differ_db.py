@@ -62,20 +62,7 @@ def fact(claim_id: uuid.UUID) -> decisions.ItemRef:
     return decisions.ItemRef("FACTS", claim_id)
 
 
-async def test_retracting_the_only_differing_fact_clears_its_rival_s_flag(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    await decisions.approve_item(session, fact(AGENT_WAITING), people.admin, QueueApproval(), now=NOW)
-    assert await flags(session, AGENT_WAITING, HELD) == {AGENT_WAITING: True, HELD: True}
-    decided = await decisions.retract_fact(
-        session, AGENT_WAITING, people.professor, FactRetraction(reason=WRONG), now=NOW
-    )
-    assert (decided.status, decided.sources_differ) == ("RETRACTED", False)
-    assert await flags(session, AGENT_WAITING, HELD) == {AGENT_WAITING: False, HELD: False}
-
-
-async def test_approving_a_fact_the_judge_found_differing_names_what_both_facts_differ_on(
+async def test_approving_a_fact_the_judge_found_differing_flags_both_and_its_retraction_clears_them(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -87,9 +74,11 @@ async def test_approving_a_fact_the_judge_found_differing_names_what_both_facts_
     await decisions.approve_item(session, fact(AGENT_WAITING), people.admin, QueueApproval(), now=NOW)
     assert await flags(session, AGENT_WAITING, HELD) == {AGENT_WAITING: True, HELD: True}
     assert await subjects(session, AGENT_WAITING, HELD) == {AGENT_WAITING: SIDES, HELD: SIDES}
-    await decisions.retract_fact(
+    decided = await decisions.retract_fact(
         session, AGENT_WAITING, people.professor, FactRetraction(reason=WRONG), now=NOW
     )
+    assert (decided.status, decided.sources_differ) == ("RETRACTED", False)
+    assert await flags(session, AGENT_WAITING, HELD) == {AGENT_WAITING: False, HELD: False}
     assert await subjects(session, AGENT_WAITING, HELD) == {AGENT_WAITING: None, HELD: None}
 
 

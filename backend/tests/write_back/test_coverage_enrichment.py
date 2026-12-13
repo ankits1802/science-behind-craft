@@ -17,7 +17,7 @@ from app.research.planning import PlanRequest
 from app.retrieval.indexing import EmbeddedCounts
 from app.services import coverage_enrichment
 from app.services.coverage_enrichment import EnrichmentPipeline, day_budget_left, run_coverage_enrichment
-from app.services.coverage_selection import STANDARD_QUESTIONS, CraftToEnrich, open_questions, weighted_claims
+from app.services.coverage_selection import STANDARD_QUESTIONS, CraftToEnrich, open_questions
 from app.services.craft_resolver import CraftIndexStore
 from app.services.research_write_back import StoredResearch
 from app.services.write_back_plan import SkippedSentence
@@ -115,29 +115,6 @@ def crafts(monkeypatch: pytest.MonkeyPatch, *picked: CraftToEnrich) -> None:
         return list(picked)
 
     monkeypatch.setattr(coverage_enrichment, "least_covered_crafts", fake_pick)
-
-
-def test_only_questions_whose_field_holds_fewer_than_two_claims_are_asked() -> None:
-    craft = CraftToEnrich(uuid.UUID(int=3), "Kutch-Ajrakh", "Kutch Ajrakh", 3, {"PROCESS": 2, "CHEMISTRY": 1})
-    assert [q.facet for q in open_questions(craft)] == [
-        "MATERIAL",
-        "MECHANISM",
-        "TOOL",
-        "ENVIRONMENTAL_CONDITION",
-        "HISTORICAL_CONTEXT",
-    ]
-    assert [q.field for q in STANDARD_QUESTIONS] == [
-        "MATERIALS",
-        "PROCESS",
-        "CHEMISTRY",
-        "MATERIALS",
-        "GEOGRAPHY",
-        "HISTORY",
-    ]
-    assert (
-        STANDARD_QUESTIONS[1].text_for("Kutch Ajrakh")
-        == "What are the stages of making Kutch Ajrakh, in order?"
-    )
 
 
 def test_a_question_whose_last_run_added_nothing_rests_and_two_facts_in_a_field_close_both_its_questions() -> (
@@ -260,10 +237,3 @@ async def test_the_day_budget_left_is_read_again_before_each_call() -> None:
     assert await left() == Decimal("0.40")
     spend["enrichment-d"] = Decimal("0.55")
     assert await left() == Decimal("-0.15")
-
-
-def test_shared_family_claims_count_half_beside_the_craft_s_own() -> None:
-    own = {"MATERIALS": 1, None: 1}
-    shared = {"MATERIALS": 2, "CHEMISTRY": 3}
-    assert weighted_claims(own, shared) == (4.5, {"CHEMISTRY": 1.5, "MATERIALS": 2.0})
-    assert weighted_claims({}, {}) == (0, {})

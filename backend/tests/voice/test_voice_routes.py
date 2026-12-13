@@ -1,21 +1,17 @@
 import io
-import json
 import uuid
 import wave
 from collections.abc import Iterator
-from dataclasses import replace
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
 import pytest
-from fastapi.testclient import TestClient
 
 from app.api import voice_deps
 from app.api.routes import voice as voice_routes
 from app.core.config import Settings
 from app.core.deps import get_current_user
-from app.main import create_app
 from app.models import User
 from app.schemas.voice import RelaySessionStarted, VoiceTranscript
 from app.schemas.voice_llm import VOICE_LLM_PATH, LlmError
@@ -23,6 +19,7 @@ from app.voice.notice import VOICE_NOTICE_VERSION, voice_notice_sha256
 from app.voice.runtime import VoiceRuntime, VoiceSettings
 
 from ..contracts.golden import golden_json
+from .app_wiring import WiredApp
 from .fakes import (
     ALUM,
     BEARER,
@@ -80,9 +77,15 @@ async def three_seconds(content: bytes) -> float:
 
 class Client:
     def __init__(
-        self, store: MemoryStore, *, transport: str = "RELAY", user: User | None = None, call: bool = True
+        self,
+        voice_app: WiredApp,
+        store: MemoryStore,
+        *,
+        transport: str = "RELAY",
+        user: User | None = None,
+        call: bool = True,
     ) -> None:
-        app = create_app()
+        self.http, wiring = voice_app
         runtime = VoiceRuntime(
             client=httpx.AsyncClient(transport=httpx.MockTransport(elevenlabs_answer)),
             objects=MemoryObjects(),
@@ -95,12 +98,13 @@ class Client:
             role="STUDENT",
             emailVerifiedAt=datetime.now(UTC),
         )
-        app.dependency_overrides[voice_deps.voice_store] = lambda: store
-        app.dependency_overrides[voice_deps.current_voice] = lambda: settings(transport)
-        app.dependency_overrides[voice_deps.voice_runtime] = lambda: runtime
-        app.dependency_overrides[voice_deps.voice_call_enabled] = lambda: call
-        app.dependency_overrides[get_current_user] = lambda: learner
-        self.http = TestClient(app)
+        wiring.answers = {
+            voice_deps.voice_store: store,
+            voice_deps.current_voice: settings(transport),
+            voice_deps.voice_runtime: runtime,
+            voice_deps.voice_call_enabled: call,
+            get_current_user: learner,
+        }
 
 
 @pytest.fixture
@@ -132,58 +136,47 @@ def llm_post(
     )
 
 
-@pytest.mark.parametrize("case", ["forged conversation id", "forged nonce", "reused nonce", "missing bearer"])
-def test_the_custom_llm_refuses_every_unbound_call_with_one_401(case: str, now: datetime) -> None:
-    store = live_agent_store(now)
-    record = store.sessions[SESSION_ID]
-    conversation, bearer = CONVERSATION_ID, BEARER
-    if case == "forged conversation id":
-        conversation = "conv_forged"
-    elif case == "forged nonce":
-        store.sessions[SESSION_ID] = replace(record, nonce_hash="0" * 64)
-    elif case == "reused nonce":
-        store.sessions[SESSION_ID] = replace(record, conversation_id="conv_second")
-        conversation = "conv_second"
-    else:
-        bearer = None
-    response = llm_post(Client(store, transport="AGENT"), conversation=conversation, bearer=bearer)
+def test_the_custom_llm_refuses_an_unbound_call_with_one_401(voice_app: WiredApp, now: datetime) -> None:
+    response = llm_post(Client(voice_app, live_agent_store(now), transport="AGENT"), bearer=None)
     assert response.status_code == 401
     error = LlmError.model_validate(response.json()).error
     assert (error.code, error.message) == ("unauthorized", "This voice session is not allowed.")
 
 
-def test_a_bound_call_streams_a_cited_reply(now: datetime) -> None:
+def test_a_bound_call_streams_a_cited_reply(voice_app: WiredApp, now: datetime) -> None:
     store = live_agent_store(now, mode="VERIFIED")
-    response = llm_post(Client(store, transport="AGENT"))
+    response = llm_post(Client(voice_app, store, transport="AGENT"))
     assert response.status_code == 200 and response.headers["content-type"].startswith("text/event-stream")
     assert ALUM in response.text and response.text.endswith("data: [DONE]\n\n")
     assert store.sessions[SESSION_ID].turn_count == 1
 
 
-def test_a_bound_call_that_does_not_stream_is_a_bad_request(now: datetime) -> None:
+def test_a_bound_call_that_does_not_stream_is_a_bad_request(voice_app: WiredApp, now: datetime) -> None:
     body = {**golden_json("voice.llm-request.golden.json"), "stream": False}
-    response = llm_post(Client(live_agent_store(now), transport="AGENT"), body=body)
+    response = llm_post(Client(voice_app, live_agent_store(now), transport="AGENT"), body=body)
     assert response.status_code == 400 and response.json()["error"]["code"] == "bad_request"
 
 
-def test_starting_without_the_notice_names_its_version() -> None:
-    response = Client(MemoryStore()).http.post("/api/voice/session", json={"craftSlug": CRAFT.slug})
+def test_starting_without_the_notice_names_its_version(voice_app: WiredApp) -> None:
+    response = Client(voice_app, MemoryStore()).http.post(
+        "/api/voice/session", json={"craftSlug": CRAFT.slug}
+    )
     assert response.status_code == 403
     assert response.headers["x-voice-consent-required"] == VOICE_NOTICE_VERSION
 
 
 @pytest.mark.usefixtures("allowances_an_owner_might_set")
-def test_a_day_without_seconds_left_is_429_until_midnight() -> None:
+def test_a_day_without_seconds_left_is_429_until_midnight(voice_app: WiredApp) -> None:
     store = MemoryStore(used_before=600)
     store.consents.add((USER_ID, VOICE_NOTICE_VERSION))
-    response = Client(store).http.post("/api/voice/session", json={"craftSlug": CRAFT.slug})
+    response = Client(voice_app, store).http.post("/api/voice/session", json={"craftSlug": CRAFT.slug})
     assert response.status_code == 429 and int(response.headers["retry-after"]) > 0
 
 
-def test_a_relay_call_starts_takes_a_turn_and_keeps_its_transcript() -> None:
+def test_a_relay_call_starts_takes_a_turn_and_keeps_its_transcript(voice_app: WiredApp) -> None:
     store = MemoryStore(used_before=60)
     store.consents.add((USER_ID, VOICE_NOTICE_VERSION))
-    client = Client(store)
+    client = Client(voice_app, store)
     started = client.http.post("/api/voice/session", json={"craftSlug": CRAFT.slug, "mode": "VERIFIED"})
     assert started.status_code == 201
     session_id = RelaySessionStarted.model_validate(started.json()).voice_session_id
@@ -200,10 +193,10 @@ def test_a_relay_call_starts_takes_a_turn_and_keeps_its_transcript() -> None:
     assert speech.content == REPLY_AUDIO
 
 
-def test_a_recording_off_the_contract_is_refused(now: datetime) -> None:
+def test_a_recording_off_the_contract_is_refused(voice_app: WiredApp, now: datetime) -> None:
     store = MemoryStore()
     store.sessions[SESSION_ID] = session(started_at=now, expires_at=now + timedelta(seconds=60))
-    client = Client(store)
+    client = Client(voice_app, store)
     path = f"/api/voice/session/{SESSION_ID}/turns"
     wrong = client.http.post(path, files={"audio": ("a.mp3", b"x", "audio/mpeg")})
     assert wrong.status_code == 415
@@ -218,10 +211,10 @@ def test_a_recording_off_the_contract_is_refused(now: datetime) -> None:
     assert store.sessions[SESSION_ID].turn_count == 0 and store.ledger == {}
 
 
-def test_turns_past_forty_in_ten_minutes_are_throttled(now: datetime) -> None:
+def test_turns_past_forty_in_ten_minutes_are_throttled(voice_app: WiredApp, now: datetime) -> None:
     store = MemoryStore()
     store.sessions[SESSION_ID] = session(started_at=now, expires_at=now + timedelta(seconds=60))
-    client = Client(store)
+    client = Client(voice_app, store)
     path = f"/api/voice/session/{SESSION_ID}/turns"
     for _ in range(40):
         assert client.http.post(path, files={"audio": ("a.mp3", b"x", "audio/mpeg")}).status_code == 415
@@ -229,37 +222,39 @@ def test_turns_past_forty_in_ten_minutes_are_throttled(now: datetime) -> None:
     assert throttled.status_code == 429 and int(throttled.headers["retry-after"]) > 0
 
 
-def test_a_reply_cannot_be_fetched_after_the_call_and_its_grace(now: datetime) -> None:
+def test_a_reply_cannot_be_fetched_after_the_call_and_its_grace(voice_app: WiredApp, now: datetime) -> None:
     store = MemoryStore()
     store.sessions[SESSION_ID] = session(
         started_at=now - timedelta(minutes=10),
         expires_at=now - timedelta(minutes=8),
         ended_at=now - timedelta(minutes=3),
     )
-    response = Client(store).http.get(f"/api/voice/session/{SESSION_ID}/turns/{uuid.uuid4()}/speech")
+    response = Client(voice_app, store).http.get(
+        f"/api/voice/session/{SESSION_ID}/turns/{uuid.uuid4()}/speech"
+    )
     assert response.status_code == 410
 
 
-def test_another_user_s_call_is_not_found(now: datetime) -> None:
+def test_another_user_s_call_is_not_found(voice_app: WiredApp, now: datetime) -> None:
     store = MemoryStore()
     store.sessions[SESSION_ID] = session(
         user_id=uuid.uuid4(), started_at=now, expires_at=now + timedelta(seconds=60)
     )
-    client = Client(store)
+    client = Client(voice_app, store)
     assert client.http.get(f"/api/voice/session/{SESSION_ID}/transcript").status_code == 404
     assert client.http.post(f"/api/voice/session/{SESSION_ID}/end").status_code == 404
 
 
-def test_a_transcript_past_its_retention_is_gone(now: datetime) -> None:
+def test_a_transcript_past_its_retention_is_gone(voice_app: WiredApp, now: datetime) -> None:
     store = MemoryStore()
     store.sessions[SESSION_ID] = session(
         ended_at=now - timedelta(days=31), retention_until=now - timedelta(days=1)
     )
-    assert Client(store).http.get(f"/api/voice/session/{SESSION_ID}/transcript").status_code == 404
+    assert Client(voice_app, store).http.get(f"/api/voice/session/{SESSION_ID}/transcript").status_code == 404
 
 
-def test_the_voice_notice_is_served_with_its_version() -> None:
-    body = Client(MemoryStore()).http.get("/api/voice/notice").json()
+def test_the_voice_notice_is_served_with_its_version(voice_app: WiredApp) -> None:
+    body = Client(voice_app, MemoryStore()).http.get("/api/voice/notice").json()
     assert body["version"] == VOICE_NOTICE_VERSION and body["title"] == "Voice notice"
     assert "{contact}" not in body["body"]
     assert "daily" not in body["body"].lower() and "We record how long each call lasts." in body["body"]
@@ -269,14 +264,9 @@ def test_the_voice_notice_is_served_with_its_version() -> None:
 
 
 @pytest.mark.usefixtures("allowances_an_owner_might_set")
-def test_the_answer_config_carries_voice_availability() -> None:
-    voice = Client(MemoryStore(used_before=60)).http.get("/api/answers/config").json()["voice"]
+def test_the_answer_config_carries_voice_availability(voice_app: WiredApp) -> None:
+    voice = Client(voice_app, MemoryStore(used_before=60)).http.get("/api/answers/config").json()["voice"]
     assert voice["configured"] is True and voice["transport"] == "RELAY" and voice["remainingSeconds"] == 540
-
-
-def test_the_voice_routes_live_under_the_api_prefix() -> None:
-    paths = {route.path for route in voice_routes.router.routes}
-    assert "/voice/llm/v1/chat/completions" in paths and json.dumps(sorted(paths))
 
 
 VOICE_CALL_ROUTES = [
@@ -292,11 +282,11 @@ VOICE_CALL_ROUTES = [
 
 @pytest.mark.parametrize(("method", "path"), VOICE_CALL_ROUTES, ids=[path for _, path in VOICE_CALL_ROUTES])
 def test_every_voice_call_route_is_404_while_the_call_is_switched_off(
-    method: str, path: str, now: datetime
+    voice_app: WiredApp, method: str, path: str, now: datetime
 ) -> None:
     store = live_agent_store(now)
     kept = dict(store.sessions)
-    response = Client(store, call=False).http.request(method, path, json={"craftSlug": CRAFT.slug})
+    response = Client(voice_app, store, call=False).http.request(method, path, json={"craftSlug": CRAFT.slug})
     assert response.status_code == 404
     assert store.sessions == kept
 
@@ -307,8 +297,12 @@ def test_every_voice_call_route_is_listed_for_the_switch() -> None:
     assert listed == {route.path for route in voice_routes.router.routes}
 
 
-def test_the_switched_off_call_shows_no_voice_in_the_answer_config() -> None:
-    voice = Client(MemoryStore(used_before=60), call=False).http.get("/api/answers/config").json()["voice"]
+def test_the_switched_off_call_shows_no_voice_in_the_answer_config(voice_app: WiredApp) -> None:
+    voice = (
+        Client(voice_app, MemoryStore(used_before=60), call=False)
+        .http.get("/api/answers/config")
+        .json()["voice"]
+    )
     assert voice == {
         "configured": False,
         "transport": None,

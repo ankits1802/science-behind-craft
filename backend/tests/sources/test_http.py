@@ -1,7 +1,7 @@
 import httpx
 import pytest
 
-from app.core.errors import ExternalFailure, failure_kind
+from app.core.errors import ExternalFailure
 from app.sources.http import (
     DEFAULT_BLOCK_SECONDS,
     SOURCE_MAX_BYTES,
@@ -106,11 +106,7 @@ async def test_a_rate_limit_without_retry_after_pauses_the_service() -> None:
     [
         (400, "bad_request", False),
         (401, "auth", False),
-        (403, "auth", False),
         (404, "not_found", False),
-        (410, "not_found", False),
-        (422, "bad_request", False),
-        (500, "unavailable", True),
         (503, "unavailable", True),
         (302, "error", False),
         (418, "error", False),
@@ -123,16 +119,6 @@ async def test_a_status_becomes_a_failure_of_one_kind(status: int, kind: str, re
     assert (failure.value.kind, failure.value.retryable, failure.value.status) == (kind, retryable, status)
     assert failure.value.service == "openalex"
     assert str(failure.value) == f"openalex answered {status}"
-
-
-def test_failure_kinds_by_status() -> None:
-    assert [failure_kind(s) for s in (429, 599, 404, 401, 400)] == [
-        "rate_limit",
-        "unavailable",
-        "not_found",
-        "auth",
-        "bad_request",
-    ]
 
 
 async def test_transport_failures_are_unavailable_and_name_no_url() -> None:

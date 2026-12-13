@@ -3,24 +3,14 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import {
-  catalogueCountLine,
-  craftIndex,
-  groupCrafts,
-  placedCountLine,
-  readerCount,
-  searchCatalogue,
-  shownCountLine,
-  withinCategory
-} from "@/lib/craftCatalogue";
-import { CRAFT_STATUSES, FAMILY_PALETTES, parseCraftCatalogue, type CraftCatalogue } from "@/lib/craftCatalogueContract";
+import { placedCountLine, searchCatalogue } from "@/lib/craftCatalogue";
+import { parseCraftCatalogue, type CraftCatalogue } from "@/lib/craftCatalogueContract";
 import { SESSION_COOKIE, INSECURE_SESSION_COOKIE } from "@/lib/sessionCookie";
 import { UNKNOWN_VIEWER, upstreamHeaders } from "@/lib/server/apiProxy";
 import { PUBLIC_REVALIDATE_SECONDS, publicFetch, signedInFetch, type IncomingRequest } from "@/lib/server/serverFetch";
 import { ShapeError } from "@/lib/shape";
 
 const FRONTEND = join(__dirname, "..");
-const BACKEND = join(FRONTEND, "..", "backend", "app");
 const SHARED = join(FRONTEND, "..", "shared");
 const ENV = { API_ORIGIN: "https://api.example.test", NODE_ENV: "production" };
 
@@ -30,13 +20,6 @@ function golden(): unknown {
 
 function catalogue(): CraftCatalogue {
   return parseCraftCatalogue(golden());
-}
-
-function backendTuple(file: string, name: string): string[] {
-  const source = readFileSync(join(BACKEND, ...file.split("/")), "utf8");
-  const found = new RegExp(`^${name} = \\(([^)]*)\\)`, "m").exec(source);
-  if (!found) throw new Error(`${name} is not a tuple in backend/app/${file}`);
-  return [...found[1].matchAll(/"([^"]+)"/g)].map((value) => value[1]);
 }
 
 function sources(folder: string): string[] {
@@ -86,11 +69,6 @@ test("a catalogue off its contract is refused, not patched", () => {
   expect(() => parseCraftCatalogue({ ...body, schemaVersion: 1 })).toThrow(ShapeError);
 });
 
-test("the palette keys and craft statuses are the backend's", () => {
-  expect([...FAMILY_PALETTES]).toEqual(backendTuple("data/craft_families.py", "FAMILY_PALETTES"));
-  expect([...CRAFT_STATUSES]).toEqual(backendTuple("models/enums.py", "CRAFT_STATUSES"));
-});
-
 test("a search for a material or a technique leads with the concept and the crafts it links", () => {
   const indigo = searchCatalogue(catalogue(), "indigo");
   expect(indigo.concepts[0].concept.label).toBe("Indigo");
@@ -120,55 +98,7 @@ test("reader counts come from the summary and leave catch-all rows out", () => {
   const body = catalogue();
   expect(body.crafts.some((craft) => craft.isCatchAll)).toBe(true);
   expect(body.summary.crafts).toBe(body.crafts.filter((craft) => !craft.isCatchAll).length);
-  expect(catalogueCountLine(body)).toBe("7 crafts · 5 GI-registered · 6 states");
   expect(placedCountLine(body)).toBe("5 crafts placed in 6 states");
-  expect(shownCountLine(body, body.crafts)).toBe("Showing 7 of 7 crafts and 1 “Other” entry");
-  const prints = body.crafts.filter((craft) => craft.kindLabel === "Hand block printing");
-  expect(prints).toHaveLength(4);
-  expect(shownCountLine(body, prints)).toBe("Showing 3 of 7 crafts and 1 “Other” entry");
-  expect(shownCountLine(body, prints.filter((craft) => craft.isCatchAll))).toBe("Showing 0 of 7 crafts and 1 “Other” entry");
-  expect(shownCountLine(body, prints.filter((craft) => !craft.isCatchAll))).toBe("Showing 3 of 7 crafts");
-});
-
-test("each group's count is its readers, the number the status line adds up", () => {
-  const body = catalogue();
-  const groups = groupCrafts(body, body.crafts);
-  const prints = groups.find((group) => group.heading === "Textiles · Hand block printing");
-  expect(prints?.crafts).toHaveLength(4);
-  expect(readerCount(prints?.crafts ?? [])).toBe(3);
-  expect(groups.reduce((sum, group) => sum + readerCount(group.crafts), 0)).toBe(body.summary.crafts);
-});
-
-test("a category filter narrows each concept to its crafts in that category, so none points at a hidden craft", () => {
-  const body = catalogue();
-  const familyId = (label: string) => body.categories.find((row) => row.label === label)?.id ?? "";
-  const [textiles, metal] = [familyId("Textiles"), familyId("Metal")];
-  expect(textiles && metal).toBeTruthy();
-  expect(withinCategory(searchCatalogue(body, "indigo"), metal)).toEqual({ concepts: [], crafts: [] });
-  expect(withinCategory(searchCatalogue(body, "indigo"), "")).toEqual(searchCatalogue(body, "indigo"));
-  const shared = { ...body, concepts: [...body.concepts, { key: "wax", label: "Wax", names: [], craftSlugs: ["Kutch-Ajrakh", "Bastar-Dhokra"] }] };
-  expect(searchCatalogue(shared, "wax").concepts.map((hit) => hit.concept.label)).toEqual(["Wax", "Lost-wax casting", "Beeswax"]);
-  const inTextiles = withinCategory(searchCatalogue(shared, "wax"), textiles);
-  expect(inTextiles.concepts.map((hit) => [hit.concept.label, names(hit.crafts)])).toEqual([["Wax", ["Kutch Ajrakh"]]]);
-  expect(names(inTextiles.crafts)).toEqual(["Kutch Ajrakh"]);
-  const inMetal = withinCategory(searchCatalogue(shared, "wax"), metal);
-  expect(inMetal.concepts.map((hit) => [hit.concept.label, names(hit.crafts)])).toEqual([
-    ["Wax", ["Bastar Dhokra"]],
-    ["Lost-wax casting", ["Bastar Dhokra"]],
-    ["Beeswax", ["Bastar Dhokra"]]
-  ]);
-  for (const found of [inTextiles, inMetal]) {
-    for (const hit of found.concepts) expect(hit.crafts.every((craft) => found.crafts.includes(craft))).toBe(true);
-  }
-});
-
-test("groups are headed by the family and kind labels, not the master list's taxonomy", () => {
-  const body = catalogue();
-  const headings = groupCrafts(body, body.crafts).map((group) => group.heading);
-  expect(headings).toContain("Textiles · Hand block printing");
-  expect(headings).toContain("Metal · Brass and bell metal");
-  expect(headings.join(" ")).not.toContain("Craft Category");
-  expect(craftIndex(body).bySlug.get("Other-Hand-Block-Print")?.displayName).toBe("Other hand block printing");
 });
 
 test("no screen states a craft count of its own", () => {

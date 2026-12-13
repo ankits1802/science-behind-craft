@@ -111,7 +111,9 @@ def new_conversation(user: User, craft: Craft, consent: ConsentRecord) -> NewCon
     )
 
 
-async def test_a_started_conversation_holds_an_artisan_voice_session_and_reads_back(store: Stores) -> None:
+async def test_a_started_conversation_holds_the_one_live_artisan_voice_session_and_reads_back(
+    store: Stores,
+) -> None:
     artisans, session = store
     user, craft, consent = await artisan(session)
     new = new_conversation(user, craft, consent)
@@ -130,12 +132,6 @@ async def test_a_started_conversation_holds_an_artisan_voice_session_and_reads_b
     assert [ref.slug for _, ref in facts.crafts] == [craft.slug]
     assert facts.consent == (consent.id, RECORDING_NOTICE_VERSION)
     assert await artisans.held_back(user.id) == frozenset({"khatri"})
-
-
-async def test_a_second_live_conversation_is_refused_by_the_one_live_session_rule(store: Stores) -> None:
-    artisans, session = store
-    user, craft, consent = await artisan(session)
-    assert await artisans.start(new_conversation(user, craft, consent))
     assert not await artisans.start(new_conversation(user, craft, consent))
 
 

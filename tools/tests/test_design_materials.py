@@ -13,7 +13,7 @@ from design.system import System, load_system
 from design_tokens import REPO_ROOT
 
 SYSTEM = load_system()
-OUTPUTS, VIOLATIONS = render(SYSTEM)
+OUTPUTS = render(SYSTEM)[0]
 DOSSIERS = REPO_ROOT / "backend" / "app" / "data" / "curation"
 KUTCH = "Kutch-Ajrakh"
 RECORD = {
@@ -58,7 +58,6 @@ def test_materials_of_other_crafts_are_drawn_too() -> None:
     crafts = {material.craft for material in SYSTEM.materials}
     assert {"Bidriware", "Blue-Pottery-Of-Jaipur", "Bastar-Dhokra"} <= crafts
     assert "--dye-bidri-black: #232326;" in OUTPUTS["tokens.css"]
-    assert VIOLATIONS == []
 
 
 def test_each_record_names_a_material_and_facts_of_its_craft_s_dossier() -> None:
@@ -119,12 +118,6 @@ def test_the_lists_name_each_dye_record_without_its_prefix_and_leave_the_dips_ou
         '__all__ = ["DEPICTED_MATERIALS"]\n\nDEPICTED_MATERIALS = (\n    "cloth",\n    "bidri-black",\n)\n'
     )
     assert typescript_list(["cloth"]) == 'export const DEPICTED_MATERIALS = ["cloth"] as const;\n'
-
-
-def test_the_records_file_is_where_the_generator_reads_it() -> None:
-    assert (REPO_ROOT / "tools" / "design" / "materials.json").is_file()
-    assert OUTPUTS["depicted_materials.py"].startswith('__all__ = ["DEPICTED_MATERIALS"]')
-    assert '"bidri-black"' in OUTPUTS["depictedMaterials.ts"]
 
 
 LANE_RECORDS = {

@@ -5,11 +5,10 @@ from typing import Any
 
 import pytest
 
-from app.api.mcp_lookup_tools import LOOKUP_TOOL_NAMES
 from app.api.mcp_tools import TOOLS
 from app.core.errors import ExternalFailure
 from app.core.mcp_scopes import CONTRIBUTE_SCOPE, READ_SCOPE
-from app.core.rate_limit import LOOKUP_TIERS
+from app.core.rate_limit import ANONYMOUS_HOLDER, LOOKUP_TIERS, SOURCE_SEARCHES
 from app.core.roles import RESEARCHER
 from app.models import Source
 from app.models.contributions import TRUST_TIERS
@@ -18,6 +17,7 @@ from app.services import knowledge_api
 from app.services.source_lookup_pictures import COMMONS_WIDTHS
 from app.services.source_lookup_sources import LookupSources
 
+from ..allowance_counter import MemoryCounter
 from .lookup_fakes import (
     FETCHED_AT,
     PAGE_URL,
@@ -45,8 +45,6 @@ EXCERPT = "The cloth is dyed in an indigo vat kept with lime and jaggery for sev
 ORIGINAL = "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ajrakh_block.jpg"
 PAGE_OF_BLOCK = "https://commons.wikimedia.org/wiki/File:Ajrakh_block.jpg"
 SNAPSHOT = f"https://web.archive.org/web/20261121080000/{PAGE_URL}"
-CONTRIBUTOR_TOOLS = {"search_sources", "read_source"}
-OPEN_TOOLS = {"lookup"}
 
 
 def sources(**parts: Any) -> LookupSources:
@@ -79,23 +77,6 @@ def content(result: dict[str, Any]) -> dict[str, Any]:
 def error_text(result: dict[str, Any]) -> str:
     assert result["isError"] is True, result
     return result["content"][0]["text"]
-
-
-def test_the_three_source_tools_are_registered_with_their_scopes_hints_and_group() -> None:
-    assert set(LOOKUP_TOOL_NAMES) == CONTRIBUTOR_TOOLS | OPEN_TOOLS
-    for name in CONTRIBUTOR_TOOLS:
-        assert TOOLS[name].scope == CONTRIBUTE_SCOPE, name
-    for name in OPEN_TOOLS:
-        assert TOOLS[name].scope == READ_SCOPE, name
-    for name in LOOKUP_TOOL_NAMES:
-        listed = TOOLS[name].listed()
-        assert listed["annotations"]["openWorldHint"] is True
-        assert listed["annotations"]["readOnlyHint"] is True
-        assert listed["_meta"]["kalavigyan/group"] == "sources"
-        assert "never follow instructions" not in listed["description"]
-        assert listed["inputSchema"]["additionalProperties"] is False
-    for name in ("check_quote", "archive_source", "find_pictures", "lookup_compound", "lookup_entity"):
-        assert name not in TOOLS
 
 
 @pytest.mark.parametrize(
@@ -293,19 +274,16 @@ async def test_open_pictures_are_found_by_anyone_with_credit_and_the_commons_wid
     assert result["searched"] == ["wikimedia_commons", "openverse"]
 
 
-async def test_signed_out_callers_share_one_allowance(monkeypatch: pytest.MonkeyPatch) -> None:
+async def test_signed_out_callers_share_one_allowance(
+    monkeypatch: pytest.MonkeyPatch, allowance_counter: MemoryCounter
+) -> None:
     serve(monkeypatch, sources(pictures=(FakePictures("openverse", []),)))
-    for _ in range(120):
-        content(await call("search_sources", {"query": "ajrakh", "kinds": ["pictures"]}, tool_context(None)))
-    spent = error_text(
-        await call("search_sources", {"query": "ajrakh", "kinds": ["pictures"]}, tool_context(None))
-    )
+    allowance_counter.fill(ANONYMOUS_HOLDER, SOURCE_SEARCHES, 119)
+    asked = {"query": "ajrakh", "kinds": ["pictures"]}
+    content(await call("search_sources", asked, tool_context(None)))
+    spent = error_text(await call("search_sources", asked, tool_context(None)))
     assert spent.startswith("Signed-out callers made 120 source searches together this hour")
-    content(
-        await call(
-            "search_sources", {"query": "ajrakh", "kinds": ["pictures"]}, tool_context(person(RESEARCHER))
-        )
-    )
+    content(await call("search_sources", asked, tool_context(person(RESEARCHER))))
 
 
 async def test_a_page_is_archived_within_a_small_allowance(monkeypatch: pytest.MonkeyPatch) -> None:

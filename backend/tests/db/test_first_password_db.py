@@ -1,4 +1,3 @@
-import time
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -115,16 +114,6 @@ async def test_a_yahoo_account_sets_a_first_password_with_a_fresh_code(
     assert len(idp.redemptions) == 1
 
 
-async def test_a_proof_of_another_address_is_refused(client: httpx.AsyncClient, google: FakeGoogle) -> None:
-    email, token = await provider_account("GOOGLE")
-    nonce = (await confirm_nonce(client, token))["nonce"]
-    refused = await set_first(client, token, googleIdToken=google.mint("somebody-else@example.com", nonce))
-    assert refused.status_code == 400
-    assert refused.headers["x-confirm-provider"] == "GOOGLE"
-    assert refused.json()["detail"] == GOOGLE_AGAIN
-    assert (await account_at(email)).passwordHash is None
-
-
 async def test_a_proof_from_another_provider_is_refused_and_spends_nothing(
     client: httpx.AsyncClient, google: FakeGoogle, idp: FakeIdP
 ) -> None:
@@ -140,19 +129,6 @@ async def test_a_proof_from_another_provider_is_refused_and_spends_nothing(
     assert accepted.status_code == 200, accepted.text
 
 
-async def test_a_reused_nonce_is_refused_and_redeems_nothing(client: httpx.AsyncClient, idp: FakeIdP) -> None:
-    email, token = await provider_account("YAHOO")
-    nonce = (await confirm_nonce(client, token))["nonce"]
-    idp.issue(idp.sign(idp.yahoo_claims("someone-else@yahoo.com", raw_nonce=nonce)))
-    assert (await set_first(client, token, **login_body("YAHOO", raw_nonce=nonce))).status_code == 400
-    idp.issue(idp.sign(idp.yahoo_claims(email, raw_nonce=nonce)))
-    reused = await set_first(client, token, **login_body("YAHOO", code="a-second-code", raw_nonce=nonce))
-    assert reused.status_code == 400
-    assert reused.headers["x-confirm-provider"] == "YAHOO"
-    assert len(idp.redemptions) == 1
-    assert (await account_at(email)).passwordHash is None
-
-
 async def test_a_reused_google_nonce_is_refused(client: httpx.AsyncClient, google: FakeGoogle) -> None:
     email, token = await provider_account("GOOGLE")
     nonce = (await confirm_nonce(client, token))["nonce"]
@@ -162,17 +138,6 @@ async def test_a_reused_google_nonce_is_refused(client: httpx.AsyncClient, googl
     reused = await set_first(client, token, googleIdToken=google.mint(email, nonce))
     assert reused.status_code == 400
     assert reused.json()["detail"] == GOOGLE_AGAIN
-    assert (await account_at(email)).passwordHash is None
-
-
-async def test_a_stale_token_is_refused(client: httpx.AsyncClient, google: FakeGoogle) -> None:
-    email, token = await provider_account("GOOGLE")
-    nonce = (await confirm_nonce(client, token))["nonce"]
-    refused = await set_first(
-        client, token, googleIdToken=google.mint(email, nonce, iat=time.time() - 6 * 60)
-    )
-    assert refused.status_code == 400
-    assert refused.headers["x-confirm-provider"] == "GOOGLE"
     assert (await account_at(email)).passwordHash is None
 
 

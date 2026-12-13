@@ -46,16 +46,3 @@ async def test_no_trigger_marks_windows_and_no_chunk_is_left_signed_in(session: 
     rows = [{"sourceId": SOURCE, "ordinal": 0, "text": "Researcher: How is it made?", "acl": "PUBLIC"}]
     await session.execute(insert(Chunk.__table__).values(rows))
     assert await stored_kinds(session) == [(0, "PUBLIC", "PASSAGE")]
-
-
-async def test_this_release_writes_a_public_window_and_its_kind_stands(session: AsyncSession) -> None:
-    session.add_all(
-        [
-            Chunk(sourceId=SOURCE, ordinal=0, text="We grind the alum with tamarind seed.", acl="PUBLIC"),
-            Chunk(
-                sourceId=SOURCE, ordinal=1, text="Researcher: How is it made?", acl="PUBLIC", kind="WINDOW"
-            ),
-        ]
-    )
-    await session.flush()
-    assert await stored_kinds(session) == [(0, "PUBLIC", "PASSAGE"), (1, "PUBLIC", "WINDOW")]

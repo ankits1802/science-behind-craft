@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 
 import pytest
@@ -9,20 +8,12 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.models import OAuthClient, OAuthCode, OAuthGrant, User
 from app.services.upkeep_clients import abandoned_client_count, remove_abandoned_clients
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
 
 DAY = timedelta(days=1)
 REDIRECT = "https://claude.ai/api/mcp/auth_callback"
 RESOURCE = "https://api.kalavigyan.example/api/mcp"
 CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 def registered(name: str, created: datetime) -> OAuthClient:

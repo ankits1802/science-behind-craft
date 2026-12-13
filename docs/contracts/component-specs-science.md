@@ -440,15 +440,16 @@ painted by hand.
 | Claim | Kept true by |
 |---|---|
 | A valid and a refused spec of each kind, the drawing and colour rules, spaces kept | `backend/tests/research/test_component_specs_science.py` |
-| Every Ajrakh spec validates, shows exactly the units the layout places in its component, nests the components the page nests, holds back the 22 cited passages, and equals what the template extracts to | `backend/tests/research/test_science_spec_files.py` |
+| Every Ajrakh spec validates | `backend/tests/research/test_component_specs.py` |
+| Every Ajrakh science, data and plate spec shows exactly the units the layout places in its component; a science spec nests the components the page nests, holds back none of its cited passages, and equals what the template extracts to | `backend/tests/research/test_science_spec_files.py` |
 | The template reader | `backend/tests/test_extract_specs_science_script.py` |
-| Each of the 21 views, drawn from its spec file, gives the template element's markup (attribute order, entity spelling, style spacing and JSON formatting aside), with the held passages removed and foreign nested components as slots | `frontend/e2e/monograph-science-parity-unit.spec.ts` |
-| One component of each kind checked by hand against the approved page, the client's kinds against the backend's, and the shape refusals | `frontend/e2e/monograph-science-views-unit.spec.ts` |
+| Each of the 21 views, drawn from its spec file, gives the approved page's markup | `frontend/e2e/monograph-native-unit.spec.ts` (every science view drawn in place in Kutch Ajrakh's shell) |
+| The step buttons named by their words, a choice toggle drawn alone, the client's kinds against the backend's, and the shape refusals | `frontend/e2e/monograph-science-views-unit.spec.ts` |
 | The colours a drawing accepts, as the interactives skill lists them | `backend/tests/mcp/test_interactives_skill.py`, against `COLOUR_TOKEN_PATTERN` |
 | A model's geometry and its drawn group, and a molecule key's atom swatches | `backend/tests/research/test_molecule_geometry_spec.py` |
 | A composed reaction step's species: the reagent that arrives, the bond that breaks, the colours its materials record, a colourless species' mark, the line work kept for a crowded reaction | `backend/tests/compose/test_compose_scene.py`, `backend/tests/compose/test_compose_reaction.py` |
 | Every player playing in view from its first step, one Pause, a step pressed playing on, a molecule turning and holding still, nothing moving under either switch, and no part of a player scrolling at 320 px | `frontend/e2e/players-play-unit.spec.ts`, `frontend/e2e/composed-interactives-unit.spec.ts`, `frontend/e2e/kit-players-unit.spec.ts`, `backend/tests/research/test_kit_style_rules.py` |
-| PubChem's recorded conformer gives Ajrakh's alizarin data, and its projection Ajrakh's drawing | `backend/tests/science/test_molecule_model.py` |
+| PubChem's recorded conformer gives Ajrakh's alizarin data, and its projection Ajrakh's drawing | `backend/tests/compose/test_compose_molecule.py` (the data) and `backend/tests/science/test_molecule_model.py` (the drawing) |
 | A delivered molecule carries its own `mol-data` to a generated page | `backend/tests/layouts/test_generated_molecules.py` |
 | Each kind composed from fixture facts, refused with what to propose, citing only the craft's own facts; its scenes built from kit parts (`test_compose_kit.py`); a dip from colour names alone, a colour in words, a molecule with sulphur and a metal | `backend/tests/compose/`, `backend/tests/mcp/test_compose_tool.py` |
 | The atoms the design colours, their radii in the server and the kit, their key labels and the model's margin | `backend/tests/science/test_molecule_elements.py`, `tools/tests/test_design_atoms.py` |

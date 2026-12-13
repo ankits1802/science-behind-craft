@@ -21,18 +21,6 @@ async def session() -> AsyncIterator[AsyncSession]:
         yield opened
 
 
-async def test_a_claimed_picture_task_is_listed_open_with_what_it_asks(session: AsyncSession) -> None:
-    people = await people_in(session)
-    await claim_task(session, people.researcher.id, MASTHEAD, site=SITE, now=NOW)
-    mine = await my_tasks(session, people.researcher, site=SITE, now=NOW)
-    (held,) = mine.claimed
-    assert held.task_key == MASTHEAD and held.task is not None
-    assert (held.task.kind, held.task.needed) == (
-        "MISSING_PICTURE",
-        "A first picture for the page of Image Contribution Test Craft, shown at its top.",
-    )
-
-
 async def test_a_picture_task_and_a_field_task_of_one_page_are_both_listed_open(
     session: AsyncSession,
 ) -> None:
@@ -44,3 +32,9 @@ async def test_a_picture_task_and_a_field_task_of_one_page_are_both_listed_open(
         MASTHEAD: True,
         MISSING_PROCESS: True,
     }
+    picture = next(held for held in mine.claimed if held.task_key == MASTHEAD)
+    assert picture.task is not None
+    assert (picture.task.kind, picture.task.needed) == (
+        "MISSING_PICTURE",
+        "A first picture for the page of Image Contribution Test Craft, shown at its top.",
+    )

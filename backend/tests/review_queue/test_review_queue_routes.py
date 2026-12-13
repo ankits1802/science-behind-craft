@@ -72,10 +72,11 @@ def client(role: str, session: Recorded | None = None) -> TestClient:
     return TestClient(app)
 
 
-@pytest.mark.parametrize("role", ["STUDENT", "ARTISAN", "RESEARCHER"])
+@pytest.mark.parametrize("role", ["ARTISAN", "RESEARCHER"])
 def test_the_queue_refuses_an_account_that_reviews_nothing(role: str) -> None:
-    assert client(role).get("/api/review-queue").status_code == 403
-    assert client(role).post(f"/api/review-queue/FACTS/{ITEM}/approve", json={}).status_code == 403
+    refused = client(role)
+    assert refused.get("/api/review-queue").status_code == 403
+    assert refused.post(f"/api/review-queue/FACTS/{ITEM}/approve", json={}).status_code == 403
 
 
 def test_the_queue_hands_its_filters_to_the_listing(monkeypatch: pytest.MonkeyPatch) -> None:

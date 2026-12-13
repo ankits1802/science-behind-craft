@@ -579,7 +579,7 @@ to `specs`).
 | The static build byte for byte, a unit's entities, Kutch Ajrakh's chapter names as its rail and menu give them | `tests/research/test_monograph_page.py` |
 | The route | `tests/public/test_craft_monograph_route.py` |
 | A new version stored, an unchanged one not, each language its own versions, the load | `tests/db/test_monograph_document_db.py` |
-| The key | `tests/test_document_language_migration.py` |
+| The key | `tests/test_migration_ids.py` |
 | Parts, their budget and their tag | `tests/test_document_parts.py` and `tests/layouts/test_page_document_routes.py` |
 | A generated document stored, served and rebuilt, and a variant drawn from its stored English copy | `tests/db/test_stored_documents_db.py` and `tests/db/test_translated_documents_db.py` |
 | What a removal, an edit, a retraction or a withdrawal leaves of a page's kept versions, a one-page removal and a reading's review in the stamp, one rebuild of a page at a time | `tests/db/test_removed_versions_db.py`, `tests/db/test_published_process_db.py` and `tests/db/test_stored_documents_db.py` |
@@ -593,7 +593,7 @@ to `specs`).
 | The fallback, citations from the English, the hold, the marks the renderer writes | `tests/research/test_page_translation_variant.py` |
 | Languages, priority, the task key, the part | `tests/research/test_translation_regions.py` |
 | The web's codes, scripts and names are the server's | `tests/research/test_document_language_seam.py` |
-| The translations' tables | `tests/test_page_translations_migration.py` |
+| The translations' tables | `tests/test_migration_ids.py` |
 | Placement, the variant, the hold on change, the preview | `tests/db/test_page_translations_db.py` |
 | The tasks, a claim completed, review | `tests/db/test_translation_work_db.py` |
 | The languages on the web | `frontend/e2e/document-languages-unit.spec.ts` |

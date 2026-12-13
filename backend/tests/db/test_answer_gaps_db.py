@@ -130,7 +130,7 @@ async def grouped(session: AsyncSession) -> dict[str, object]:
     return (await refresh_answer_gaps(session, None, now=NOW)).as_dict()
 
 
-async def test_thin_questions_group_by_craft_and_meaning_and_count_each_reader_once(
+async def test_thin_questions_group_by_craft_and_meaning_count_each_reader_once_and_are_one_task_each(
     session: AsyncSession, grouped: dict[str, object]
 ) -> None:
     counted = {key: grouped[key] for key in ("questions", "dropped", "joined", "opened", "answered")}
@@ -144,12 +144,7 @@ async def test_thin_questions_group_by_craft_and_meaning_and_count_each_reader_o
         "OPEN",
     )
     assert gap.lastAskedAt == NOW - timedelta(days=1)
-
-
-async def test_each_group_is_one_task_of_its_craft_by_how_many_asked(
-    session: AsyncSession, grouped: dict[str, object]
-) -> None:
-    founded, alone = await gap_of(session, FOUNDER.text), await gap_of(session, APART.text)
+    founded, alone = gap, await gap_of(session, APART.text)
     tasks = await gap_tasks(session)
     assert [task.key for task in tasks] == [
         f"ANSWER_GAP:craft:{SLUG}:gap-{founded.id.hex}",
@@ -239,15 +234,9 @@ class Screener:
         return StructuredReply(text=json.dumps({"questions": screened}), degraded=False)
 
 
-async def test_the_nightly_names_screen_masks_a_lone_first_name(session: AsyncSession) -> None:
-    await asked(session, Question("Why does Ramesh boil qelmorant twice?", FIRST, 1))
-    screened = await refresh_answer_gaps(session, None, now=NOW, names=Screener({"Ramesh"}))
-    assert (screened.grouped.dropped, screened.grouped.held, screened.grouped.opened) == (0, 0, 1)
-    (task,) = await gap_tasks(session)
-    assert task.needed.startswith('Readers asked "Why does [name] boil qelmorant twice?"')
-
-
-async def test_questions_the_screen_could_not_read_wait_for_the_next_night(session: AsyncSession) -> None:
+async def test_questions_the_screen_could_not_read_wait_for_the_next_night_which_masks_a_lone_first_name(
+    session: AsyncSession,
+) -> None:
     await asked(session, Question("Why does Ramesh boil qelmorant twice?", FIRST, 1))
     held = await refresh_answer_gaps(session, None, now=NOW, names=Screener(set(), failing=True))
     assert (held.grouped.held, held.grouped.opened, held.as_dict()["namesError"]) == (
@@ -258,3 +247,5 @@ async def test_questions_the_screen_could_not_read_wait_for_the_next_night(sessi
     assert await gap_tasks(session) == []
     again = await refresh_answer_gaps(session, None, now=NOW, names=Screener({"Ramesh"}))
     assert (again.grouped.candidates, again.grouped.opened) == (1, 1)
+    (task,) = await gap_tasks(session)
+    assert task.needed.startswith('Readers asked "Why does [name] boil qelmorant twice?"')

@@ -1,5 +1,4 @@
 import uuid
-from dataclasses import replace
 from datetime import timedelta
 from pathlib import Path
 
@@ -37,7 +36,7 @@ def ended_agent_session(reserved: int = 252) -> MemoryStore:
     return store
 
 
-async def test_transcripts_are_purged_after_thirty_days() -> None:
+async def test_the_upkeep_closes_sessions_left_open_and_purges_transcripts_past_thirty_days() -> None:
     store = MemoryStore()
     kept = session(
         id=uuid.uuid4(), ended_at=START, retention_until=NOW + timedelta(days=1), transcript=cipher().seal({})
@@ -48,18 +47,12 @@ async def test_transcripts_are_purged_after_thirty_days() -> None:
         retention_until=NOW - timedelta(seconds=1),
         transcript=cipher().seal({}),
     )
-    store.sessions |= {kept.id: kept, old.id: old}
-    report = await run_upkeep(store, None, now=NOW)
-    assert report.purged == 1
-    assert store.sessions[old.id].transcript is None and store.sessions[kept.id].transcript is not None
-
-
-async def test_a_session_left_open_is_closed_at_its_hard_end() -> None:
-    store = MemoryStore()
     left = session()
-    store.sessions[left.id] = left
+    store.sessions |= {kept.id: kept, old.id: old, left.id: left}
     report = await run_upkeep(store, None, now=NOW)
-    assert report.closed == 1 and store.sessions[left.id].ended_at == left.hard_end
+    assert (report.purged, report.closed) == (1, 1)
+    assert store.sessions[old.id].transcript is None and store.sessions[kept.id].transcript is not None
+    assert store.sessions[left.id].ended_at == left.hard_end
 
 
 async def test_a_finished_call_is_billed_its_duration_and_refunded_the_rest() -> None:
@@ -106,15 +99,6 @@ async def test_a_failed_lookup_is_reported_and_retried_later() -> None:
     store = ended_agent_session()
     report = await run_upkeep(store, elevenlabs(None, status=503)[0], now=NOW)
     assert len(report.failures) == 1 and next(iter(store.sessions.values())).billed_seconds is None
-
-
-async def test_relay_sessions_are_not_looked_up() -> None:
-    store = MemoryStore()
-    record = replace(session(), ended_at=START + timedelta(minutes=2))
-    store.sessions[record.id] = record
-    voice, calls = elevenlabs("conversation_done.json")
-    report = await run_upkeep(store, voice, now=NOW)
-    assert calls == [] and report.reconciled == 0
 
 
 async def test_a_silent_call_without_a_single_turn_is_billed_what_elevenlabs_counted() -> None:

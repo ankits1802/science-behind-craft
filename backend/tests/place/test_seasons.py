@@ -6,7 +6,7 @@ from typing import Any
 import pytest
 from pydantic import ValidationError
 
-from app.geo.rainfall import MonthValue, rainfall_from
+from app.geo.rainfall import rainfall_from
 from app.research.blocks_place import DistrictRef, SeasonsBlock
 from app.research.knowledge_pieces import PieceSlot, knowledge_piece, piece_slot
 from app.science.records import KnownClaim, StageRecord
@@ -49,11 +49,6 @@ SLOW_DRYING = written_claim(
     "slow-drying",
     "Printed cloth dries slowly in the monsoon.",
     "printed cloth dries slowly in the monsoon",
-)
-OILED_BLOCKS = written_claim(
-    "oiled-blocks",
-    "Blocks are soaked in mustard oil when not in use so they do not expand in the rainy season.",
-    "Blocks are soaked in mustard oil when not in use so they do not expand in the rainy season.",
 )
 DRYING_STAGE = uuid.uuid5(uuid.NAMESPACE_URL, "test-seasons/Drying in the sun")
 DRYING = written_claim(
@@ -197,12 +192,6 @@ async def test_a_season_name_maps_to_months_only_through_a_cited_mapping(stored:
     assert [(row.season, row.months) for row in unmapped.rows] == [("MONSOON", []), ("MONSOON", [])]
 
 
-async def test_a_season_its_clause_rules_out_places_no_row(stored: dict[str, Any]) -> None:
-    (humidity,) = season_claims()
-    block = await build([humidity, OILED_BLOCKS, MAPPING])
-    assert [row.sentence.text for row in block.rows] == [humidity.text, MAPPING.text]
-
-
 async def test_a_mapping_stated_only_in_a_claim_s_text_maps_nothing(stored: dict[str, Any]) -> None:
     stated = written_claim(
         "monsoon-text", "The monsoon lasts from June to September.", "Rain comes mid-year."
@@ -223,13 +212,6 @@ async def test_two_sources_that_disagree_on_a_season_s_months_map_nothing(stored
     )
     block = await build([season_claims()[0], MAPPING, other])
     assert [row.months for row in block.rows] == [[], [], []]
-
-
-async def test_a_date_is_not_a_month_of_the_year(stored: dict[str, Any]) -> None:
-    dated = written_claim(
-        "gi", "The application was advertised in December 2023.", "advertised December 19, 2023"
-    )
-    assert await build([dated], discipline="PROCESS") is None
 
 
 async def test_rainfall_is_the_first_craft_district_with_twelve_normals(stored: dict[str, Any]) -> None:
@@ -258,15 +240,6 @@ async def test_a_district_without_a_register_row_gives_no_rainfall(stored: dict[
     assert block.rainfall.district == KACHCHH_REF
 
 
-async def test_missing_monthly_data_drops_the_rainfall_row(stored: dict[str, Any]) -> None:
-    gap = months(KACHCHH_MM)
-    gap[6] = MonthValue(depth_or_period=gap[6].depth_or_period, value=None, unit="mm/month")
-    stored["rain"] = {KACHCHH: gap}
-    block = await build([season_claims()[0]])
-    assert (block.rainfall, block.datasets) == (None, [])
-    assert shown(block) == [(MONSOON_HUMIDITY, None, [], "MONSOON")]
-
-
 async def test_no_timed_row_and_no_craft_build_nothing(stored: dict[str, Any]) -> None:
     assert await build([pa_claim()], discipline="PROCESS") is None
     built = await SeasonsBuilder(season_tools()).build(section_ask(season_claims(), craft=False))
@@ -287,13 +260,6 @@ async def test_a_climate_section_whose_facts_name_no_month_shows_its_district_s_
         "millimetres": [0.4, 0.9, 0.3, 0.2, 2.1, 38.5, 141.2, 112.6, 61.3, 9.8, 2.4, 0.6],
     }
     assert [(dataset.code, dataset.period) for dataset in block.datasets] == [("CHIRPS_3_0", "2016-2025")]
-
-
-@pytest.mark.parametrize("discipline", ["PROCESS", "GEOGRAPHY"])
-async def test_another_field_whose_facts_name_no_month_gets_no_seasons_block(
-    stored: dict[str, Any], discipline: str
-) -> None:
-    assert await build([SHADED_DRYING], discipline=discipline) is None
 
 
 async def test_a_climate_section_with_no_month_and_no_stored_rainfall_gets_no_seasons_block(

@@ -403,7 +403,7 @@ and the generated `assets/` differ. Improve the kit in designer-portal first, th
 
 ## 12. CI
 
-`.github/workflows/readme-check.yml` runs on any change to `README.md`, a Markdown file under `docs/` or `.claude/skills/`, the kit or the workflow. It checks every one of those files, not only the README:
+`.github/workflows/readme-check.yml` runs on a pull request that changes `README.md`, a Markdown file under `docs/` or `.claude/skills/`, the kit or the workflow, weekly and on dispatch. A pull request renders the Markdown files it changes (every one when the kit or the workflow changes); the weekly run and a dispatch check every one of those files, not only the README:
 
 | Step | Fails when |
 |---|---|

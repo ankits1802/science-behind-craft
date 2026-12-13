@@ -204,12 +204,6 @@ async def test_an_answer_for_any_craft_gets_no_concept_graph() -> None:
     assert (built.blocks, load.calls) == ((), [])
 
 
-def test_comparisons_and_shared_concepts_are_rebuilt_on_reuse_and_never_stored() -> None:
-    entries = {entry.kind: entry for entry in BLOCK_BUILDERS}
-    assert entries["compare"].rebuilt_on_reuse and entries["concept_graph"].rebuilt_on_reuse
-    assert "CHEMISTRY" in entries["concept_graph"].disciplines and "HISTORY" in entries["compare"].disciplines
-
-
 async def test_a_built_comparison_passes_the_registry_s_checks(monkeypatch: pytest.MonkeyPatch) -> None:
     compare = next(entry for entry in BLOCK_BUILDERS if entry.kind == "compare")
     monkeypatch.setattr(block_builders, "BUILT_BLOCK_KINDS", (*block_builders.BUILT_BLOCK_KINDS, "compare"))

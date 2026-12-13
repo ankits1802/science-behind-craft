@@ -1,11 +1,9 @@
 import uuid
-from collections.abc import AsyncIterator
 
 import pytest
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.core.shielded import ShieldedWork
 from app.models import Answer, Compound, KnowledgePiece as PieceRow, Reaction
 from app.research.blocks_matter import MaterialCardBlock
@@ -28,18 +26,6 @@ QUESTION = "What does alum do in Ajrakh?"
 ALUM_MATERIAL = seed_id("material", "ie:ajrakh.material.alum")
 POTASSIUM_ALUM = seed_id("compound", "potassium-alum")
 ALIZARIN = seed_id("compound", "alizarin")
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def sessions_of(session: AsyncSession):

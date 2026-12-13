@@ -1,7 +1,7 @@
 import json
 
 from app.composer.candidates import compose_request
-from app.voice.compose import VOICE_FORM, voice_composed
+from app.voice.compose import voice_composed
 
 from ..composer.fixtures import ALUM_CLAIM_ID, QUESTION, pack, quote, sentence
 from .fakes import FakeModel
@@ -19,10 +19,6 @@ LONG_REPLY = json.dumps(
         "followUps": ["Which plant gives the red?", "Why is the cloth washed?"],
     }
 )
-
-
-def test_the_voice_form_is_one_section_of_three_sentences_and_no_follow_ups() -> None:
-    assert (VOICE_FORM.sections, VOICE_FORM.sentences, VOICE_FORM.follow_ups) == (1, 3, 0)
 
 
 async def test_a_longer_voice_reply_is_trimmed_to_one_section_of_three_sentences() -> None:

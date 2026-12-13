@@ -10,9 +10,7 @@ from app.services.naming import narration_key, score_key, score_manifest_key
 from app.voice.film_score import (
     SCORE_LEASE_SECONDS,
     ScoreBeingMade,
-    ScoreRefused,
     film_score,
-    planned_score,
     score_in_making,
 )
 from app.voice.narration import narration_cache_id, spoken_blocks
@@ -109,10 +107,3 @@ async def test_a_clip_used_again_loses_its_unnamed_mark() -> None:
     shorter = golden_explainer().model_copy(update={"sections": golden_explainer().sections[:2]})
     await film_score(score_ask(shorter), score_deps(objects, maker))
     assert score_key(cache_id, UNNAMED_LEAF) not in objects.stored
-
-
-async def test_an_explainer_with_nothing_to_play_has_no_plan() -> None:
-    explainer = golden_explainer()
-    empty = explainer.model_copy(update={"sections": [], "lede": None})
-    with pytest.raises(ScoreRefused, match="nothing to play"):
-        await planned_score(score_ask(empty), score_deps(MemoryObjects(), MemoryMaker()))

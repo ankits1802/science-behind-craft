@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import datetime, timedelta
 
 import pytest
@@ -13,17 +12,10 @@ from app.services import oauth_bearer, oauth_connections, oauth_tokens
 from app.services.oauth_bearer import BearerRefused
 
 from .test_oauth_db import NOW, RESOURCE, connected
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
 YEAR = timedelta(days=365)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def refreshed_at(session: AsyncSession, client_id: str, refresh_token: str, at: datetime) -> TokenReply:

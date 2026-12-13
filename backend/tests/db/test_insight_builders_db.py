@@ -1,21 +1,21 @@
 import uuid
-from collections.abc import AsyncIterator
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Claim, ClaimSource, CuratedClaim
 from app.research.crafts import CraftRef
 from app.research.retrieval import EVERY_CHUNK_ACLS
 from app.services import knowledge_view
-from app.services.curation_import import import_curation
 from app.services.market_builder import market_block
 from app.services.market_store import market_offers
 from app.services.measure_regions import stated_region
 from app.services.measure_store import craft_places, regional_factors
+
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
@@ -26,22 +26,10 @@ KACHCHH, GUJARAT, BARMER = 449, 24, 90
 SEER_QUOTE = "In Kachchh a seer weighed 0.933 kg."
 
 
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
-
-
 async def test_the_imported_registry_records_and_dated_prices_reach_the_market_blocks(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH.slug, DHOKRA.slug, TIKULI.slug)
     ajrakh, dhokra, tikuli = await market_offers(session, [AJRAKH, DHOKRA, TIKULI])
     block = market_block(ajrakh, block_id="s5.market1")
     assert block is not None and block.gi is not None
@@ -60,9 +48,9 @@ async def test_the_imported_registry_records_and_dated_prices_reach_the_market_b
 
 
 async def test_a_seer_converts_only_once_a_stored_quote_states_its_value_for_kachchh(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH.slug)
     craft = await knowledge_view.resolve_craft(session, AJRAKH.slug)
     assert craft is not None
     places = await craft_places(session, craft)

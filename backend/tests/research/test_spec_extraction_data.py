@@ -1,18 +1,13 @@
-import json
-import re
 from typing import Any
 
 import pytest
 
 from app.core.errors import InvalidInput
-from app.research.component_specs_data import SPEC_MODELS_DATA
 from app.research.monograph_page import MonographContent
-from app.scripts.build_monograph import monograph_content
 from app.scripts.extract_specs_data import DATA, bar_share
-from app.scripts.extract_specs_files import extracted_specs, spec_path, stale_specs
+from app.scripts.extract_specs_files import extracted_specs, stale_specs
 
 SLUG = "Kutch-Ajrakh"
-UNIT_ID = re.compile(r"^u\d{4}$")
 YARD = (
     '<main><figure class="yard" aria-labelledby="yd-t"><p class="fig-no" data-fig="pt:7"><kv-slot unit="u0839"></kv-slot></p>'
     '<p class="chart-title" id="yd-t"><kv-slot unit="u0840"></kv-slot></p>'
@@ -50,16 +45,6 @@ def _content(*components: dict[str, Any]) -> MonographContent:
             "layout": [],
         }
     )
-
-
-def _units(value: Any) -> set[str]:
-    if isinstance(value, str):
-        return {value} if UNIT_ID.match(value) else set()
-    if isinstance(value, dict):
-        return set().union(set(), *(_units(item) for item in value.values()))
-    if isinstance(value, list):
-        return set().union(set(), *(_units(item) for item in value))
-    return set()
 
 
 def test_a_bar_is_drawn_to_its_share_of_the_largest_to_two_places() -> None:
@@ -107,31 +92,6 @@ def test_a_component_holding_another_its_spec_does_not_name_is_refused() -> None
     )
     with pytest.raises(InvalidInput, match="holds the components"):
         extracted_specs(DATA, content, held)
-
-
-@pytest.fixture(scope="module")
-def ajrakh() -> MonographContent:
-    return monograph_content(SLUG)
-
-
-def test_every_ajrakh_data_component_has_a_spec_file_that_validates(ajrakh: MonographContent) -> None:
-    data = [component for component in ajrakh.components if component.kind in SPEC_MODELS_DATA]
-    assert len(data) == 25
-    for component in data:
-        SPEC_MODELS_DATA[component.kind].model_validate_json(
-            spec_path(SLUG, component.label).read_bytes().decode("utf-8")
-        )
-
-
-def test_each_ajrakh_data_spec_shows_exactly_the_units_its_component_holds(ajrakh: MonographContent) -> None:
-    for component in ajrakh.components:
-        if component.kind not in SPEC_MODELS_DATA:
-            continue
-        spec = json.loads(spec_path(SLUG, component.label).read_bytes().decode("utf-8"))
-        within = {
-            entry.ref for entry in ajrakh.layout if entry.kind == "unit" and entry.within == component.label
-        }
-        assert _units(spec) == within, component.label
 
 
 def test_the_committed_data_specs_are_what_extraction_writes() -> None:

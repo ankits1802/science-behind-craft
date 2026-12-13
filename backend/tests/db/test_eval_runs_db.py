@@ -1,4 +1,3 @@
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 
@@ -10,19 +9,11 @@ from app.models import EvalRun
 from app.retrieval.eval_floors import FloorCheck
 from app.services.eval_run_store import EvalKind, EvalRunRecord, RunTimes, latest_eval_runs, store_eval_run
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
 
 NOW = datetime(2031, 3, 10, 12, 0, tzinfo=UTC)
 RELEASE = "45ce9a17" + "2" * 32
 RECALL = "handWritten.reranked.recallAt5"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 def run(kind: EvalKind, days_ago: int, means: dict[str, float], **flags: bool | None) -> EvalRunRecord:

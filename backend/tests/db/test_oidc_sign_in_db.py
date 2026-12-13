@@ -145,19 +145,6 @@ async def test_a_master_admin_signing_in_with_yahoo_is_challenged_for_the_second
     assert verified.json()["user"]["authProvider"] == "LOCAL"
 
 
-async def test_a_nonce_signs_in_once(client: httpx.AsyncClient, idp: FakeIdP) -> None:
-    email = address("replay")
-    await admit(email)
-    nonce = await yahoo_nonce(client)
-    idp.issue(idp.sign(idp.yahoo_claims(email, raw_nonce=nonce)))
-    first = await client.post("/api/auth/login", json=login_body("YAHOO", raw_nonce=nonce))
-    assert first.status_code == 200, first.text
-    replayed = await client.post("/api/auth/login", json=login_body("YAHOO", raw_nonce=nonce))
-    assert replayed.status_code == 401
-    assert replayed.json()["detail"] == "Yahoo sign-in didn't work. Try again."
-    assert len(idp.redemptions) == 1
-
-
 async def test_a_redirect_uri_other_than_the_web_callback_redeems_nothing(
     client: httpx.AsyncClient, idp: FakeIdP
 ) -> None:

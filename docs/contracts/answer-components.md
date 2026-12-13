@@ -93,7 +93,7 @@ downgrade deletes rows of that kind, of which there are none.
 | Claim | Kept true by |
 |---|---|
 | The offer, the schema, the parse and dropped labels | `backend/tests/composer/test_component_compose.py` |
-| The block, its link, what it stands for, the kinds' home and the migration | `backend/tests/contracts/test_component_block_contract.py` |
+| The block, its link, what it stands for and the migration | `backend/tests/contracts/test_component_block_contract.py` and `backend/tests/test_migration_ids.py` |
 | Placement, sources and builders skipped, with fakes | `backend/tests/answering/test_answer_components.py` |
 | The catalogue on Postgres | `backend/tests/db/test_answer_catalogue_db.py` |
 | The client shape and the card | `frontend/e2e/answer-component-unit.spec.ts` |

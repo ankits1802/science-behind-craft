@@ -190,15 +190,6 @@ async def test_the_first_named_compound_with_a_conformer_is_drawn(stored: dict[s
     assert [request.url.path.split("/")[-3] for request in recorder.requests] == ["24856", "6293"]
 
 
-async def test_a_kept_conformer_makes_no_second_pubchem_call(stored: dict[str, Any]) -> None:
-    objects = MemoryObjects()
-    first, _ = pubchem({f"{PUG}/6293/record/SDF": ALIZARIN_SDF})
-    await molecules(objects, first).build(chemistry_ask())
-    second, recorder = pubchem({})
-    (molecule,) = (await molecules(objects, second).build(chemistry_ask())).blocks
-    assert molecule.pubchem_cid == 6293 and recorder.requests == []
-
-
 async def test_without_the_media_bucket_no_molecule_is_looked_up(stored: dict[str, Any]) -> None:
     adapter, recorder = pubchem({})
     assert (await molecules(None, adapter).build(chemistry_ask())).blocks == ()

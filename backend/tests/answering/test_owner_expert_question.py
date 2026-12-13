@@ -68,28 +68,23 @@ def fields_of(kind: str) -> frozenset[str]:
     return next(entry.disciplines for entry in BLOCK_BUILDERS if entry.kind == kind)
 
 
-async def test_the_owner_s_expert_question_builds_every_piece_its_claims_and_rows_support(
-    seed_matter: None,
-) -> None:
-    explainer = await answered(owner())
+def every_piece_is_built_once(explainer: Any) -> None:
     built = kinds(explainer)
     shown = {section.discipline for section in explainer.sections}
     assert [kind for kind in INTERACTIVE if not built[kind]] == []
     assert {kind: built[kind] for kind in ONCE} == dict.fromkeys(ONCE, 1)
     assert all(1 <= built[kind] <= len(fields_of(kind) & shown) for kind in PER_FIELD)
-
-
-async def test_the_owner_s_answer_shows_one_market_card_per_craft(seed_matter: None) -> None:
-    explainer = await answered(owner())
     markets = Counter(b.craft.slug for s in explainer.sections for b in s.blocks if b.kind == "market_gi")
     assert markets == {"Kutch-Ajrakh": 1}
+    (player,) = [b for s in explainer.sections for b in s.blocks if b.kind == "reaction_player"]
+    assert {step.label for step in player.steps if step.balanced} >= BALANCED_SEED
+    assert len(player.steps) == len(golden_records().reactions)
+    visible = frozenset(c.claim_id for s in explainer.sections for b in s.blocks for c in b.citations())
+    quiz = explainer_quiz(explainer, visible_claim_ids=visible)
+    assert quiz is not None and len(quiz.quiz.questions) >= 3
 
 
-async def test_the_owner_s_question_leads_with_how_ajrakh_works_and_covers_every_stored_field(
-    seed_matter: None,
-) -> None:
-    curated = curated_ajrakh()
-    explainer = await answered(owner())
+def how_ajrakh_works_leads_and_every_stored_field_follows(explainer: Any, curated: Any) -> None:
     held = [d for d in fields_held(curated.claim_disciplines) if d not in OWNER_UNDERSTOOD["disciplines"]]
     assert [s.discipline for s in explainer.sections][:5] == [
         "PROCESS",
@@ -102,10 +97,7 @@ async def test_the_owner_s_question_leads_with_how_ajrakh_works_and_covers_every
     assert set(held) == {"MATERIALS", "BOTANY"}
 
 
-async def test_curated_sections_are_the_floor_research_adds_to_at_expert(seed_matter: None) -> None:
-    curated = curated_ajrakh()
-    run = owner()
-    explainer = await answered(run)
+def research_adds_to_the_curated_floor(explainer: Any, run: Any, curated: Any) -> None:
     pieces = {piece.facet: piece for piece in curated.pieces}
     for discipline in ("CHEMISTRY", "HISTORY", "GEOGRAPHY", "ECONOMICS", "DESIGN", "PROCESS"):
         prose = first_curated(explainer, discipline)
@@ -115,6 +107,40 @@ async def test_curated_sections_are_the_floor_research_adds_to_at_expert(seed_ma
     assert {"CHEMISTRY", "HISTORY", "GEOGRAPHY", "ECONOMICS", "DESIGN", "PROCESS"} <= researched
     (process,) = [section for section in explainer.sections if section.discipline == "PROCESS"]
     assert [block.kind for block in process.blocks][:2] == ["process_ladder", "prose"]
+
+
+def every_builder_is_asked_for_its_fields_and_a_craft_level_one_once(explainer: Any, run: Any) -> None:
+    shown = {section.discipline for section in explainer.sections}
+    asked_for = {kind: [d for d, _ in builder.asked] for kind, builder in run.builders.items()}
+    for kind, fields in asked_for.items():
+        if kind in ONCE_PER_ANSWER_KINDS:
+            assert len(fields) == 1 and set(fields) <= fields_of(kind), kind
+        else:
+            assert set(fields) == fields_of(kind) & shown, kind
+
+
+def the_kept_pieces_hold_the_floor_and_what_was_built_on_it(run: Any) -> None:
+    ((_, depth, sections),) = run.pieces.kept
+    kept = {section.facet: [block.kind for block in section.blocks] for section in sections}
+    assert depth == "EXPERT"
+    assert kept["PROCESS"][:2] == ["process_ladder", "prose"]
+    assert "reaction_player" in kept["CHEMISTRY"]
+    assert all(block.reuse is None for section in sections for block in section.blocks)
+    curated = [piece for piece in run.pieces.pieces if piece.created_from_answer_id is None]
+    assert curated and all(piece.superseded_by_id is None for piece in curated)
+
+
+async def test_the_owner_s_expert_question_is_answered_whole_over_the_curated_floor(
+    seed_matter: None,
+) -> None:
+    curated = curated_ajrakh()
+    run = owner()
+    explainer = await answered(run)
+    every_piece_is_built_once(explainer)
+    how_ajrakh_works_leads_and_every_stored_field_follows(explainer, curated)
+    research_adds_to_the_curated_floor(explainer, run, curated)
+    every_builder_is_asked_for_its_fields_and_a_craft_level_one_once(explainer, run)
+    the_kept_pieces_hold_the_floor_and_what_was_built_on_it(run)
 
 
 async def test_a_floor_whose_research_composes_nothing_new_is_not_researched_again(seed_matter: None) -> None:
@@ -129,50 +155,6 @@ async def test_a_floor_whose_research_composes_nothing_new_is_not_researched_aga
     fresh = {request.focus for request in quiet.requests if request.fresh}
     assert fresh and not fresh & floors
     assert all(section.blocks for section in explainer.sections if section.discipline in floors)
-
-
-async def test_the_reaction_player_plays_the_stored_seed_reactions_with_their_equations(
-    seed_matter: None,
-) -> None:
-    explainer = await answered(owner())
-    (player,) = [b for s in explainer.sections for b in s.blocks if b.kind == "reaction_player"]
-    balanced = {step.label for step in player.steps if step.balanced}
-    assert balanced >= BALANCED_SEED
-    assert len(player.steps) == len(golden_records().reactions)
-
-
-async def test_every_builder_is_asked_for_its_fields_and_a_craft_level_one_once(seed_matter: None) -> None:
-    run = owner()
-    explainer = await answered(run)
-    shown = {section.discipline for section in explainer.sections}
-    asked_for = {kind: [d for d, _ in builder.asked] for kind, builder in run.builders.items()}
-    for kind, fields in asked_for.items():
-        if kind in ONCE_PER_ANSWER_KINDS:
-            assert len(fields) == 1 and set(fields) <= fields_of(kind), kind
-        else:
-            assert set(fields) == fields_of(kind) & shown, kind
-
-
-async def test_the_kept_pieces_hold_the_floor_and_what_was_built_on_it_beside_the_curated_ones(
-    seed_matter: None,
-) -> None:
-    run = owner()
-    await answered(run)
-    ((_, depth, sections),) = run.pieces.kept
-    kept = {section.facet: [block.kind for block in section.blocks] for section in sections}
-    assert depth == "EXPERT"
-    assert kept["PROCESS"][:2] == ["process_ladder", "prose"]
-    assert "reaction_player" in kept["CHEMISTRY"]
-    assert all(block.reuse is None for section in sections for block in section.blocks)
-    curated = [piece for piece in run.pieces.pieces if piece.created_from_answer_id is None]
-    assert curated and all(piece.superseded_by_id is None for piece in curated)
-
-
-async def test_a_quiz_is_built_from_the_owner_s_answer(seed_matter: None) -> None:
-    explainer = await answered(owner())
-    visible = frozenset(c.claim_id for s in explainer.sections for b in s.blocks for c in b.citations())
-    quiz = explainer_quiz(explainer, visible_claim_ids=visible)
-    assert quiz is not None and len(quiz.quiz.questions) >= 3
 
 
 async def test_a_curated_section_that_fails_to_send_stops_alone(
@@ -210,11 +192,6 @@ async def test_at_detailed_curated_sections_are_reused_and_still_enriched(seed_m
         for t in getattr(sentence, "terms", [])
     ]
     assert "alum" in marked
-
-
-async def test_below_expert_reuse_asks_no_generated_explainer_and_no_expert_panel(seed_matter: None) -> None:
-    run = owner()
-    await answered(run, "DETAILED")
     assert (run.builders["simulation"].asked, run.builders["expert_view"].asked) == ([], [])
 
 

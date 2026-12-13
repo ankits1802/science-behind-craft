@@ -1,4 +1,3 @@
-import ast
 import logging
 import time
 from collections.abc import AsyncIterator
@@ -23,7 +22,6 @@ from tests.oidc_fake_idp import (
     fake_settings,
     login_body,
 )
-from tests.test_app_and_schema import MIGRATIONS, enum_additions, initial_enum_list, module_constant
 
 
 @pytest.fixture
@@ -319,12 +317,3 @@ async def test_no_nonce_and_no_sign_in_for_a_provider_that_is_off(
 async def test_the_nonce_route_names_only_the_two_providers(client: httpx.AsyncClient) -> None:
     response = await client.post("/api/auth/oidc/nonce", json={"provider": "GITHUB"})
     assert response.status_code == 422
-
-
-def test_the_migration_downgrade_restores_the_initial_values() -> None:
-    later = ast.parse((MIGRATIONS / "0010_oidc_sign_in.py").read_text(encoding="utf-8"))
-    initial = initial_enum_list()
-    assert module_constant(later, "AUTH_PROVIDERS_BEFORE") == initial["AuthProvider"] == ("LOCAL", "GOOGLE")
-    assert module_constant(later, "AUTH_NONCE_PURPOSES_BEFORE") == initial["AuthNoncePurpose"]
-    assert enum_additions()["AuthProvider"] == ("MICROSOFT", "YAHOO")
-    assert dict(module_constant(later, "ENUM_ADDITIONS"))["AuthNoncePurpose"] == ("OIDC_SIGN_IN",)

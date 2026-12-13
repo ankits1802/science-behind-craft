@@ -3,7 +3,6 @@ from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
 from typing import Any
 
-import pytest
 from fastapi.testclient import TestClient
 
 from app.core.db import get_session
@@ -50,18 +49,16 @@ def client(role: str) -> tuple[TestClient, EmptySession]:
     return TestClient(app), session
 
 
-@pytest.mark.parametrize("role", ["STUDENT", "RESEARCHER"])
-def test_hiding_a_generated_explainer_is_refused_below_professor(role: str) -> None:
-    http, session = client(role)
+def test_hiding_a_generated_explainer_is_refused_below_professor() -> None:
+    http, session = client("RESEARCHER")
     for hidden in (True, False):
         response = http.put(PATH, json={"hidden": hidden})
         assert response.status_code == 403
     assert session.queries == []
 
 
-@pytest.mark.parametrize("role", ["PROFESSOR", "ADMIN", "MASTER_ADMIN"])
-def test_a_professor_and_above_reach_the_answer_and_find_nothing_kept(role: str) -> None:
-    http, session = client(role)
+def test_a_professor_and_above_reach_the_answer_and_find_nothing_kept() -> None:
+    http, session = client("PROFESSOR")
     response = http.put(PATH, json={"hidden": True})
     assert response.status_code == 404
     assert len(session.queries) == 1

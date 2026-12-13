@@ -86,7 +86,7 @@ async def session() -> AsyncIterator[AsyncSession]:
         yield opened
 
 
-async def test_approved_pictures_are_drawn_in_their_places_with_the_contributed_credit(
+async def test_approved_pictures_are_drawn_in_their_places_with_their_credit_and_no_waiting_or_unsupported_one(
     session: AsyncSession,
 ) -> None:
     document = await generated_document(session, "craft", CRAFT_SLUG)
@@ -102,13 +102,6 @@ async def test_approved_pictures_are_drawn_in_their_places_with_the_contributed_
     caption, credit = spec["figure"]["captions"][0]["unit"], spec["figure"]["credit"]
     assert document.content.units[caption].nodes == [f"The cloth after the alum bath ({RECORD.hex[:4]})"]
     assert document.content.units[credit].nodes == ["Contributed to KalaVigyan"]
-
-
-async def test_the_curated_masthead_keeps_the_hero_and_no_waiting_or_unsupported_picture_is_drawn(
-    session: AsyncSession,
-) -> None:
-    document = await generated_document(session, "craft", CRAFT_SLUG)
-    assert document is not None
     assert document.content.layout[0].ref == PICTURE
     drawn = {entry.label for entry in document.content.components}
     assert label(WAITING) not in drawn and label(AI_UNSHOWN) not in drawn

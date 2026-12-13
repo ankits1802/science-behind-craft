@@ -1,4 +1,3 @@
-from app.research.coverage_chapters import FIELD_CHAPTERS
 from app.research.coverage_seats import FIELD_LEADS, covering_seats, relevant_fields, uncovered_fields
 
 
@@ -61,24 +60,3 @@ def test_relevant_fields_are_those_asked_that_the_craft_holds_claims_in() -> Non
     assert relevant_fields(asked, None) == ("CHEMISTRY", "HISTORY", "GEOLOGY")
     assert relevant_fields(asked, ("HISTORY", "GEOLOGY", "BOTANY")) == ("HISTORY", "GEOLOGY")
     assert relevant_fields(asked, ()) == ()
-
-
-def test_every_field_is_placed_in_the_chapter_rule_23_names() -> None:
-    assert dict(FIELD_CHAPTERS) == {
-        "OVERVIEW": "glance",
-        "PROCESS": "made",
-        "CHEMISTRY": "chem",
-        "PHYSICS": "chem",
-        "MATERIALS": "made",
-        "GEOGRAPHY": "why",
-        "GEOLOGY": "why",
-        "CLIMATE": "why",
-        "ECOLOGY": "why",
-        "BOTANY": "chem",
-        "HISTORY": "history",
-        "ECONOMICS": "market",
-        "DESIGN": "people",
-        "HEALTH": "made",
-        "SOCIETY": "people",
-        "POLICY": "market",
-    }

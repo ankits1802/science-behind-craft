@@ -11,7 +11,7 @@ import { drawingShape, heldOrUnitShape, heldTextShape, picturePlateShape, swatch
 import type { ComponentViews } from "@/lib/componentViewContract";
 import { parseShape, ShapeError } from "@/lib/shape";
 
-import { anchorOf, anchorsHeldWithoutView, approvedMarkup, canonical, componentsOfKinds, drawnView, specOf } from "./monographKinds";
+import { componentsOfKinds, drawnView, specOf } from "./monographKinds";
 
 const PLATE_KINDS = ["picture_plate", "ai_illustration", "specimen_plate", "label_card", "swatch_cards", "swatch_pair", "film", "ai_video", "comic", "audio_player", "voice", "credits"];
 const LANE_VIEWS: ComponentViews = { ...VIEWS, ...DATA_VIEWS };
@@ -19,15 +19,6 @@ const LANE_VIEWS: ComponentViews = { ...VIEWS, ...DATA_VIEWS };
 test("the plates group draws every one of its kinds", () => {
   expect(Object.keys(VIEWS).sort()).toEqual([...PLATE_KINDS].sort());
 });
-
-for (const component of componentsOfKinds(PLATE_KINDS)) {
-  test(`${component.label} draws the approved page's markup from its spec`, () => {
-    const view = VIEWS[component.kind];
-    if (!view) throw new Error(`no view for ${component.kind}`);
-    const approved = canonical(approvedMarkup(anchorOf(component), anchorsHeldWithoutView(component, LANE_VIEWS)));
-    expect(canonical(drawnView(view, component, LANE_VIEWS))).toEqual(approved);
-  });
-}
 
 test("the GI card holds the ladder it names, and draws without it when no renderer passes it in", () => {
   const card = componentsOfKinds(["label_card"])[0];

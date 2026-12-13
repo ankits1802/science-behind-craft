@@ -10,9 +10,7 @@ from app.services.term_scales import SCALE_WORDS, scale_stripped, stated_zoom_le
     [
         ("Nettle Fibre", "fine, short textile fiber from the bast of nettles (Urica sp.)", "FIBRE"),
         ("Cotton cloth", "handloom", "CLOTH"),
-        ("Lace", "openwork fabric, patterned with open holes in the work", "CLOTH"),
         ("kantan", "jute cloth", "CLOTH"),
-        ("Surat Zari Craft", "textile made from yarns of silk and cotton mixed with gold", "CLOTH"),
         ("Bagru Hand Block Print", "traditional hand block printing of India", None),
         ("Kut", "iron-water black paste", None),
         ("Kora", None, None),

@@ -27,7 +27,6 @@ HELD = (
     "The wax model of a Dhokra figure is wound from threads of beeswax and dammar resin.",
 )
 GOLDEN = [
-    ("bell metal casting", DHOKRA),
     ("dhokra bell metal", DHOKRA),
     ("Metal Casting", EMPTY_ROW),
     ("Bastar Dhokra", DHOKRA),

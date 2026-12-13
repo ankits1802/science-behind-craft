@@ -1,4 +1,3 @@
-from collections.abc import AsyncIterator
 from datetime import timedelta
 from urllib.parse import parse_qs, urlsplit
 
@@ -13,17 +12,10 @@ from app.services import oauth_bearer, oauth_connections, oauth_consent, oauth_t
 from app.services.oauth_bearer import BearerRefused
 
 from .test_oauth_db import ENDPOINTS, NOW, RESOURCE, asked, connected, exchanged, grantor, person, registered
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
 REVIEW_ASKED = "read contribute review"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def account(session: AsyncSession, role: str, *, two_step: bool) -> User:

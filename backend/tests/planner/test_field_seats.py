@@ -49,10 +49,6 @@ async def test_every_field_the_question_touches_and_the_craft_holds_gets_a_speak
     assert relevant == ("CHEMISTRY", "HISTORY", "BOTANY")
     assert uncovered_fields(relevant, seats) == ()
     assert all(speaking_seats(field, seats, depth="DETAILED") for field in relevant)
-
-
-async def test_a_field_the_craft_holds_no_claims_in_takes_no_seat_of_its_own() -> None:
-    seats = await understood(Held(HELD))
     assert speaking_seats("GEOGRAPHY", seats, depth="DETAILED") == ()
 
 
@@ -64,13 +60,3 @@ async def test_when_the_fields_held_cannot_be_read_every_asked_field_is_seated_w
 async def test_the_expert_depth_keeps_the_model_s_seats_because_its_panel_widens_per_field() -> None:
     assert await understood(Held(HELD), depth="EXPERT") == ["CHEMIST"]
     assert understood_seats(ASKED, ["CHEMIST"], depth="EXPERT", held=HELD) == ["CHEMIST"]
-
-
-def test_the_basic_depth_seats_at_most_two() -> None:
-    assert understood_seats(ASKED, [], depth="BASIC", held=None) == ["CHEMIST", "HISTORIAN"]
-
-
-def test_the_model_s_experts_never_crowd_out_a_field_the_question_asks_about() -> None:
-    seats = understood_seats(["CHEMISTRY"], ["HYDROLOGIST", "GEOLOGIST"], depth="BASIC", held=None)
-    assert seats == ["CHEMIST", "HYDROLOGIST"]
-    assert speaking_seats("CHEMISTRY", seats, depth="BASIC") == ("CHEMIST",)

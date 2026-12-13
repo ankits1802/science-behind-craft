@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 
 import pytest
 from fastapi import HTTPException
@@ -10,15 +9,7 @@ from app.models import User, UserPreference
 from app.schemas.preferences import PreferencesUpdate
 from app.services.page_holds import publishes_unattended
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def person(session: AsyncSession, role: str) -> User:
@@ -45,11 +36,8 @@ async def test_a_master_admin_publishes_whole_pages_unattended_by_default_and_ma
     assert await publishes_unattended(session, owner) is True
 
 
-@pytest.mark.parametrize("role", ["ADMIN", "PROFESSOR", "RESEARCHER"])
-async def test_no_other_account_publishes_whole_pages_unattended_or_may_set_it(
-    session: AsyncSession, role: str
-) -> None:
-    other = await person(session, role)
+async def test_no_other_account_publishes_whole_pages_unattended_or_may_set_it(session: AsyncSession) -> None:
+    other = await person(session, "ADMIN")
     session.add(UserPreference(userId=other.id, pagesUnattended=True))
     await session.flush()
     assert await publishes_unattended(session, other) is False

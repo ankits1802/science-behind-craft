@@ -30,14 +30,8 @@ def iron_step(records: ProcessRecords) -> ReactionStep:
     return next(step for step in block.steps if step.reaction_id == IRON_ACETATE)
 
 
-def test_a_step_carries_the_reaction_s_stored_and_cited_delta_h() -> None:
+def test_the_step_shows_the_stored_cited_delta_h_the_process_tab_shows() -> None:
     records, claim = energetic(FIXTURE_KJ_PER_MOL)
-    dumped = iron_step(records).model_dump(mode="json", by_alias=True)
-    assert dumped["deltaH"] == {"kjPerMol": -89.5, "claimId": str(claim)}
-
-
-def test_the_step_shows_the_same_delta_h_the_process_tab_shows() -> None:
-    records, _ = energetic(FIXTURE_KJ_PER_MOL)
     views = [r for p in craft_process(records).processes for s in p.stages for r in s.reactions]
     view = next(r for r in views if r.id == IRON_ACETATE)
     step = iron_step(records)
@@ -46,6 +40,7 @@ def test_the_step_shows_the_same_delta_h_the_process_tab_shows() -> None:
         view.delta_h.kj_per_mol,
         str(view.delta_h.claim_id),
     )
+    assert step.model_dump(mode="json", by_alias=True)["deltaH"] == {"kjPerMol": -89.5, "claimId": str(claim)}
 
 
 def test_a_reaction_without_a_stored_delta_h_leaves_the_field_out() -> None:

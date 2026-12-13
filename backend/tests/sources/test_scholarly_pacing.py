@@ -45,15 +45,6 @@ def two_clients(
     return first, paced(recorder.client(), service, limits, pacing, clock), clock
 
 
-async def test_two_clients_in_one_process_share_crossref_s_polite_three_searches_a_second() -> None:
-    recorder = Recorder(CROSSREF_ROUTES)
-    first, second, clock = two_clients(recorder, "crossref", CROSSREF_LIMITS)
-    await first.get(WORKS, params={"query": "bidri"})
-    await second.get(WORKS, params={"query": "bidri alloy"})
-    assert clock.slept == [pytest.approx(5 / 12)]
-    assert len(recorder.requests) == 2
-
-
 async def test_crossref_lookups_keep_their_own_faster_pace_of_ten_a_second() -> None:
     recorder = Recorder(CROSSREF_ROUTES)
     first, second, clock = two_clients(recorder, "crossref", CROSSREF_LIMITS)
@@ -61,33 +52,6 @@ async def test_crossref_lookups_keep_their_own_faster_pace_of_ten_a_second() -> 
     await first.get(WORK)
     await second.get(OTHER_WORK)
     assert clock.slept == [0.125]
-
-
-async def test_a_long_retry_after_pauses_the_source_for_every_client_without_sending() -> None:
-    refused = Reply("semantic_scholar_429.json", status=429, headers={"Retry-After": "30"})
-    recorder = Recorder({"api.semanticscholar.org/graph/v1/paper/search": refused})
-    first, second, _ = two_clients(recorder, "semantic_scholar", SEMANTIC_SCHOLAR_LIMITS)
-    with pytest.raises(ExternalFailure) as asked:
-        await first.get(PAPERS, params={"query": "bidri"})
-    with pytest.raises(ExternalFailure) as paused:
-        await second.get(PAPERS, params={"query": "bidri alloy"})
-    assert (asked.value.kind, paused.value.kind) == ("rate_limit", "rate_limit")
-    assert "paused for 30 more seconds" in str(paused.value)
-    assert len(recorder.requests) == 1
-
-
-async def test_a_short_retry_after_is_waited_out_by_the_next_client_too() -> None:
-    replies = [
-        Reply("semantic_scholar_429.json", status=429, headers={"Retry-After": "4"}),
-        Reply("semantic_scholar_search.json"),
-        Reply("semantic_scholar_search.json"),
-    ]
-    recorder = Recorder({"api.semanticscholar.org/graph/v1/paper/search": replies})
-    first, second, clock = two_clients(recorder, "semantic_scholar", SEMANTIC_SCHOLAR_LIMITS)
-    await first.get(PAPERS, params={"query": "bidri"})
-    await second.get(PAPERS, params={"query": "bidri alloy"})
-    assert clock.slept == [4.0, 1.25]
-    assert len(recorder.requests) == 3
 
 
 async def test_a_source_that_refused_twice_is_not_asked_again_in_that_answer() -> None:

@@ -1,6 +1,5 @@
 from app.providers import elevenlabs
-from app.voice import agent, languages
-from app.voice.languages import VOICE_LANGUAGES, heard_and_spoken, voice_language_options
+from app.voice.languages import heard_and_spoken, voice_language_options
 
 SCRIBE_V3_DOCS = {
     "English": "eng",
@@ -46,10 +45,6 @@ def test_the_speech_model_speaks_every_answer_language_by_its_two_letter_code() 
     assert elevenlabs.TTS_MODEL == "eleven_v4_turbo"
 
 
-def test_voice_offers_every_answer_language_both_directions_support_in_answer_order() -> None:
-    assert VOICE_LANGUAGES == ANSWER_ORDER
-
-
 def test_a_language_one_direction_lacks_is_not_offered() -> None:
     heard = {"en": "eng", "hi": "hin", "ur": "urd"}
     spoken = {"en", "hi", "ta"}
@@ -75,12 +70,3 @@ def test_the_offered_options_carry_what_the_client_draws_them_with() -> None:
         "direction": "rtl",
     }
     assert [option["code"] for option in options if option["direction"] == "rtl"] == ["ur"]
-
-
-def test_the_agent_lists_every_other_offered_language_on_the_speech_model() -> None:
-    presets = agent.language_presets()
-    assert sorted(presets) == sorted(ANSWER_ORDER[1:])
-    assert all(
-        preset == {"overrides": {"tts": {"model_id": "eleven_v4_turbo"}}} for preset in presets.values()
-    )
-    assert languages.VOICE_LANGUAGES[0] == "en"

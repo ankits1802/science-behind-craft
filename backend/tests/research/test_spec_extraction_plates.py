@@ -1,14 +1,11 @@
-import json
 import re
 from typing import Any
 
 import pytest
 
 from app.core.errors import InvalidInput
-from app.research.component_specs_plates import SPEC_MODELS_PLATES
 from app.research.monograph_page import CitedSource, MonographContent
-from app.scripts.build_monograph import monograph_content
-from app.scripts.extract_specs_files import extracted_specs, spec_path, stale_specs
+from app.scripts.extract_specs_files import extracted_specs, stale_specs
 from app.scripts.extract_specs_markup import find_anchor, parse_markup
 from app.scripts.extract_specs_plates import PLATES
 
@@ -144,30 +141,6 @@ def test_a_held_citation_showing_other_numbers_than_its_sources_is_refused() -> 
     wrong = PLATE_MARKUP.replace('aria-label="Source 3">3<', 'aria-label="Source 4">4<')
     with pytest.raises(InvalidInput, match="other numbers"):
         extracted_specs(PLATES, _content("picture_plate", '[class="kv-banni wrap"]'), wrong)
-
-
-@pytest.fixture(scope="module")
-def ajrakh() -> MonographContent:
-    return monograph_content(SLUG)
-
-
-def test_every_ajrakh_plate_component_has_a_spec_file_that_validates(ajrakh: MonographContent) -> None:
-    plates = [component for component in ajrakh.components if component.kind in SPEC_MODELS_PLATES]
-    assert len(plates) == 27
-    for component in plates:
-        raw = spec_path(SLUG, component.label).read_bytes().decode("utf-8")
-        SPEC_MODELS_PLATES[component.kind].model_validate_json(raw)
-
-
-def test_each_ajrakh_plate_spec_shows_exactly_the_units_its_component_holds(ajrakh: MonographContent) -> None:
-    for component in ajrakh.components:
-        if component.kind not in SPEC_MODELS_PLATES:
-            continue
-        spec = json.loads(spec_path(SLUG, component.label).read_bytes().decode("utf-8"))
-        within = {
-            entry.ref for entry in ajrakh.layout if entry.kind == "unit" and entry.within == component.label
-        }
-        assert _units(spec) == within, component.label
 
 
 def test_the_committed_plate_specs_are_what_extraction_writes() -> None:

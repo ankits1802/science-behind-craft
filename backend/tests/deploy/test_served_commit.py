@@ -94,10 +94,14 @@ def test_a_site_and_an_api_named_by_rewritten_ids_are_read_by_their_ids_today(hi
     assert (said["served"], said["api"], said["reached"]) == (history.web, history.api, "yes")
 
 
-def test_both_checks_after_a_deploy_wait_for_the_api_as_well_as_the_site() -> None:
+def test_the_check_after_a_deploy_waits_for_the_api_and_the_site_before_it_starts_parity() -> None:
     assert 'run: bash "$GITHUB_ACTION_PATH/served.sh"' in ACTION.read_text(encoding="utf-8")
-    for workflow in ("post-deploy.yml", "monograph-parity.yml"):
-        text = (WORKFLOWS / workflow).read_text(encoding="utf-8")
-        step = text[text.index(AWAITED) :]
-        assert text.count(AWAITED) == 1, workflow
-        assert API_INPUT in step[: step.index("      - name:")], workflow
+    text = (WORKFLOWS / "post-deploy.yml").read_text(encoding="utf-8")
+    step = text[text.index(AWAITED) :]
+    assert text.count(AWAITED) == 1
+    assert API_INPUT in step[: step.index("      - name:")]
+    client = text[text.index("  client:\n") : text.index("  contribution:\n")]
+    assert "needs.served.outputs.verdict == 'served'" in client
+    assert 'gh workflow run monograph-parity.yml -R "$GITHUB_REPOSITORY" --ref main' in client
+    parity = (WORKFLOWS / "monograph-parity.yml").read_text(encoding="utf-8")
+    assert "workflow_run:" not in parity and AWAITED not in parity

@@ -1,13 +1,9 @@
-from collections.abc import AsyncIterator
-
 import pytest
 from sqlalchemy import text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.logging import redact_secrets
-
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -17,12 +13,6 @@ REFUSED_ROW = (
     'INSERT INTO "AllowanceBucket" ("holder", "kind", "hourStart", "used", "lastTaken") '
     "VALUES (:holder, :kind, now(), -1, 0)"
 )
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def test_a_failed_statement_never_carries_the_values_it_was_given(session: AsyncSession) -> None:

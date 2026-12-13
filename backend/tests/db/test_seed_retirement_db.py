@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from pathlib import Path
 from typing import Any
 
@@ -7,10 +6,7 @@ import pytest
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.core.errors import InvalidInput
-from app.curation.checks import default_context
-from app.curation.files import CURATION_DIR
 from app.models import (
     Claim,
     Concept,
@@ -34,18 +30,16 @@ from app.services.craft_page import craft_page
 from app.services.craft_page_records import craft_page_records
 from app.services.craft_process import process_records
 from app.services.curated_index import CuratedPage
-from app.services.curation_import import import_curation, import_path
 from app.services.curation_keys import CURATED_PROCESS_VARIANT, curated_id
 from app.services.curation_retire import retire_dossier
 from app.services.curation_seed_rows import (
-    SEED_RESTORED_NOTE,
-    SEED_RETIRED_NOTE,
     retire_curated_seed_rows,
     seed_claim,
 )
 
 from ..curation.import_support import AJRAKH, raw
 from ..migration_scripts import migration
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
@@ -59,18 +53,6 @@ SEEDED_AND_CURATED = (
 AJRAKH_GI_RECORDS, AJRAKH_PRICES, AJRAKH_WORKFORCE = 1, 1, 5
 KASANU = "kasanu"
 KASANU_CLAIM = "C067"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            opened = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield opened
-            await opened.close()
-        finally:
-            await transaction.rollback()
 
 
 async def craft_id(session: AsyncSession, slug: str) -> uuid.UUID:
@@ -97,11 +79,12 @@ async def every_seed_row(session: AsyncSession) -> dict[str, tuple[int, int]]:
     return {slug: await shown_seed_rows(session, slug) for slug in SEEDED_AND_CURATED}
 
 
-async def test_the_import_leaves_a_curated_craft_only_its_curated_rows(session: AsyncSession) -> None:
+async def test_the_import_leaves_a_curated_craft_only_its_curated_rows(
+    session: AsyncSession, tmp_path: Path
+) -> None:
     before = await every_seed_row(session)
     assert all(shown > 0 and live == 1 for shown, live in before.values()), before
-    report = await import_curation(session)
-    assert report.refused == []
+    report = await imported_only(session, tmp_path, *SEEDED_AND_CURATED)
     assert report.retired_seed_rows.processes == len(SEEDED_AND_CURATED)
     assert report.retired_seed_rows.claims == sum(shown for shown, _ in before.values())
     assert await every_seed_row(session) == dict.fromkeys(SEEDED_AND_CURATED, (0, 0))
@@ -117,8 +100,8 @@ async def test_the_import_leaves_a_curated_craft_only_its_curated_rows(session: 
     assert (await session.execute(searched)).scalar_one() == 0
 
 
-async def test_a_seed_row_that_comes_back_is_retired_again(session: AsyncSession) -> None:
-    await import_curation(session)
+async def test_a_seed_row_that_comes_back_is_retired_again(session: AsyncSession, tmp_path: Path) -> None:
+    await imported_only(session, tmp_path, AJRAKH)
     owner = await craft_id(session, AJRAKH)
     one = await session.scalar(select(Claim.id).where(*seed_claims_of(owner)).limit(1))
     await session.execute(update(Claim).where(Claim.id == one).values(status="PROPOSED"))
@@ -129,10 +112,10 @@ async def test_a_seed_row_that_comes_back_is_retired_again(session: AsyncSession
 
 
 async def test_the_migration_downgrade_restores_the_seed_rows_and_its_upgrade_retires_them(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
     before = await every_seed_row(session)
-    await import_curation(session)
+    await imported_only(session, tmp_path, *SEEDED_AND_CURATED)
     steps = migration("0067_seed_rows_retired")
     for statement in steps.restore_statements():
         await session.execute(statement)
@@ -142,21 +125,19 @@ async def test_the_migration_downgrade_restores_the_seed_rows_and_its_upgrade_re
     assert await every_seed_row(session) == dict.fromkeys(SEEDED_AND_CURATED, (0, 0))
 
 
-def test_the_migration_and_the_import_retire_with_one_note() -> None:
-    params = migration("0067_seed_rows_retired").SEED_PARAMS
-    assert (params["retired_note"], params["restored_note"]) == (SEED_RETIRED_NOTE, SEED_RESTORED_NOTE)
-    assert params["seed_variant"] == SEED_PROCESS_VARIANT
-
-
-async def test_a_retired_dossier_leaves_its_claims_superseded_and_its_seed_rows_restored(
+async def test_a_retired_dossier_leaves_its_claims_superseded_its_seed_rows_restored_and_no_record_row(
     session: AsyncSession, tmp_path: Path
 ) -> None:
     before = await shown_seed_rows(session, AJRAKH)
-    await import_curation(session)
+    await imported_only(session, tmp_path / "imported", AJRAKH)
     owner = await craft_id(session, AJRAKH)
     page = CuratedPage.model_validate(
         await session.scalar(select(CuratedCraft.page).where(CuratedCraft.craftId == owner))
     )
+    places = list(page.location_ids())
+    assert places
+    records = await curated_records(session, owner, places)
+    assert records == (AJRAKH_GI_RECORDS, len(places), AJRAKH_PRICES, AJRAKH_WORKFORCE)
     with pytest.raises(InvalidInput):
         await retire_dossier(session, AJRAKH)
     retired = await retire_dossier(session, AJRAKH, directory=tmp_path)
@@ -164,6 +145,7 @@ async def test_a_retired_dossier_leaves_its_claims_superseded_and_its_seed_rows_
     statuses = await session.scalars(select(Claim.status).where(Claim.id.in_(curated)).distinct())
     assert set(statuses.all()) == {"SUPERSEDED"}
     assert retired.claims == len(raw(AJRAKH)["claims"]) and retired.processes == 1
+    assert retired.records == sum(records)
     overview = list(page.piece_ids().values())
     stale = await session.scalars(select(KnowledgePiece.staleSince).where(KnowledgePiece.id.in_(overview)))
     assert overview and all(stamp is not None for stamp in stale.all())
@@ -173,23 +155,6 @@ async def test_a_retired_dossier_leaves_its_claims_superseded_and_its_seed_rows_
     )
     assert (await session.execute(curated_process)).scalar_one() == 0
     assert await shown_seed_rows(session, AJRAKH) == before
-
-
-async def test_a_retired_dossier_leaves_no_gi_record_place_price_or_workforce_row(
-    session: AsyncSession, tmp_path: Path
-) -> None:
-    outcome = await import_path(session, CURATION_DIR / f"{AJRAKH}.json", default_context())
-    assert outcome.status == "IMPORTED", outcome.problems
-    owner = await craft_id(session, AJRAKH)
-    page = CuratedPage.model_validate(
-        await session.scalar(select(CuratedCraft.page).where(CuratedCraft.craftId == owner))
-    )
-    places = list(page.location_ids())
-    assert places
-    before = await curated_records(session, owner, places)
-    assert before == (AJRAKH_GI_RECORDS, len(places), AJRAKH_PRICES, AJRAKH_WORKFORCE)
-    retired = await retire_dossier(session, AJRAKH, directory=tmp_path)
-    assert retired.records == sum(before)
     assert await curated_records(session, owner, places) == (0, 0, 0, 0)
 
 
@@ -209,9 +174,9 @@ async def curated_records(
 
 
 async def test_a_curated_glossary_meaning_reaches_the_term_route_as_a_stored_summary(
-    session: AsyncSession,
+    session: AsyncSession, tmp_path: Path
 ) -> None:
-    await import_curation(session)
+    await imported_only(session, tmp_path, AJRAKH)
     term_id = await session.scalar(select(Term.id).where(Term.key == KASANU))
     row = await session.scalar(
         select(TermSummary).where(TermSummary.termId == term_id, TermSummary.language == "en")

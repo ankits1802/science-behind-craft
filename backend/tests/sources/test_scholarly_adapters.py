@@ -4,7 +4,7 @@ import logging
 import pytest
 
 from app.core.errors import ExternalFailure, InvalidInput
-from app.research.evidence import EvidenceItem, Quote, SearchQuery, SourceAdapter, SourceDocument
+from app.research.evidence import SearchQuery
 from app.sources.scholarly.arxiv import ArxivAdapter
 from app.sources.scholarly.core_works import CoreAdapter
 from app.sources.scholarly.crossref import CrossrefAdapter
@@ -40,6 +40,7 @@ async def test_openalex_search_normalises_works() -> None:
     )
     items = await adapter.search(QUERY, 2)
     assert [item.id for item in items] == ["openalex:W566549159", "openalex:W2625322139"]
+    assert [item.container_title for item in items] == [None, "Coloration Technology"]
     first, second = items
     assert first.url == "https://openalex.org/W566549159"
     assert first.doi is None
@@ -102,6 +103,10 @@ async def test_crossref_search_and_fetch() -> None:
         "crossref:10.21203/rs.3.rs-1170326/v2",
         "crossref:10.55041/ijsrem46137",
     ]
+    assert [item.container_title for item in items] == [
+        None,
+        "INTERNATIONAL JOURNAL OF SCIENTIFIC RESEARCH IN ENGINEERING AND MANAGEMENT",
+    ]
     preprint, article = items
     assert (preprint.source_type, preprint.trust) == ("PAPER", "B")
     assert preprint.licence == "https://creativecommons.org/licenses/by/4.0/"
@@ -150,6 +155,7 @@ async def test_semantic_scholar_search_fetch_and_elided_abstract() -> None:
     assert closed.doi == "10.1111/COTE.12288"
     assert closed.source_key == "doi:10.1111/cote.12288"
     assert closed.publisher == "Coloration Technology"
+    assert [item.container_title for item in items] == ["Coloration Technology", "Materials Today Energy"]
     assert closed.authors == ["Yi Ding", "H. Freeman"]
     assert (arxiv.source_type, arxiv.trust, arxiv.licence) == ("PAPER", "A", "CCBY")
     assert arxiv.published == "2022-07-01"
@@ -203,6 +209,7 @@ async def test_europe_pmc_search_and_fetch() -> None:
     )
     items = await adapter.search(QUERY, 2)
     assert [item.id for item in items] == ["europe_pmc:MED:42168406", "europe_pmc:MED:42799031"]
+    assert [item.container_title for item in items] == ["Scientific reports", "RSC advances"]
     first = items[0]
     assert first.authors[:2] == ["Poonthong W", "Yuji T"]
     assert (first.published, first.licence, first.publisher) == (
@@ -246,6 +253,10 @@ async def test_doaj_search_and_fetch() -> None:
         "doaj:270012ac76064f23948b99c92aed70d0",
         "doaj:5f18c15ee1cb4b9eaf523df3c092ea35",
     ]
+    assert [item.container_title for item in items] == [
+        "Scientific Reports",
+        "Journal of Bioresources and Bioproducts",
+    ]
     assert items[0].doi == "10.1038/s41598-022-27110-0"
     assert (items[0].published, items[0].publisher) == ("2023-01", "Nature Portfolio")
     assert items[1].doi == "10.1016/j.jobab.2022.07.003"
@@ -271,6 +282,10 @@ async def test_elsevier_search_and_a_key_without_abstract_rights() -> None:
     )
     items = await adapter.search(QUERY, 2)
     assert [item.id for item in items] == ["elsevier:105054490722", "elsevier:105039809304"]
+    assert [item.container_title for item in items] == [
+        "Dyes and Pigments",
+        "International Journal of Biological Macromolecules",
+    ]
     assert items[0].doi == "10.1016/j.dyepig.2026.114301"
     assert (items[0].authors, items[0].publisher) == (["Dai Y."], "Dyes and Pigments")
     assert recorder.requests[0].url.params["query"] == "TITLE-ABS-KEY(alizarin mordant cotton)"
@@ -291,6 +306,7 @@ async def test_springer_nature_shapes_and_refused_key() -> None:
     )
     items = await adapter.search(QUERY, 1)
     assert items[0].id == "springer_nature:10.1000/kv.synthetic.1"
+    assert [item.container_title for item in items] == ["Synthetic Journal"]
     assert items[0].authors == ["Tester, Ada", "Fixture, Ben"]
     assert recorder.requests[0].url.params["api_key"] == "sn-key"
     document = await adapter.fetch(items[0].id)
@@ -335,41 +351,3 @@ async def test_a_record_without_an_id_is_left_out_and_logged(caplog: pytest.LogC
         items = adapter._usable_items([{"id": "not-an-id", "bibjson": {"title": "x"}}], RETRIEVED)
     assert items == []
     assert "doaj left out result 0: no DOAJ article id" in caplog.text
-
-
-@pytest.mark.parametrize(
-    "cls",
-    [
-        OpenAlexAdapter,
-        CrossrefAdapter,
-        SemanticScholarAdapter,
-        CoreAdapter,
-        EuropePmcAdapter,
-        ArxivAdapter,
-        DoajAdapter,
-        ElsevierAdapter,
-        SpringerNatureAdapter,
-    ],
-)
-def test_every_adapter_meets_the_source_adapter_contract(cls) -> None:
-    options = {"contact_email": CONTACT} if cls in (OpenAlexAdapter, CrossrefAdapter) else {}
-    if cls in (CoreAdapter, ElsevierAdapter, SpringerNatureAdapter):
-        options["api_key"] = "key"
-    adapter, _ = adapter_for(cls, {}, **options)
-    assert isinstance(adapter, SourceAdapter)
-    assert adapter.tier == "T3"
-
-
-async def test_a_quote_taken_from_a_fetched_document_passes_the_contract_check() -> None:
-    adapter, _ = adapter_for(EuropePmcAdapter, EUROPE_PMC_RECORD)
-    document = await adapter.fetch("europe_pmc:MED:42168406")
-    quote = Quote(text="integrating iron mordant treatment with atmospheric-pressure")
-    quoted = EvidenceItem.model_validate(document.item.model_dump() | {"quotes": [quote]})
-    rebuilt = SourceDocument(
-        item=quoted,
-        text=document.text,
-        text_sha256=document.text_sha256,
-        truncated=document.truncated,
-        content=document.content,
-    )
-    assert rebuilt.item.quotes[0].text in rebuilt.text

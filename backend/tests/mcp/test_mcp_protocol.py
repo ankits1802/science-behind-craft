@@ -5,7 +5,7 @@ from typing import Any
 import pytest
 
 from app.api import mcp_read_tools
-from app.api.mcp_tools import ToolContext, answer
+from app.api.mcp_tools import TOOLS, ToolContext, answer
 from app.core.errors import InvalidInput
 from app.research.knowledge_api import CraftFacts
 from app.services.craft_resolver import CraftIndexStore
@@ -58,19 +58,8 @@ async def test_initialize_agrees_the_client_s_version_or_offers_the_latest(asked
     assert "name KalaVigyan and the Centre" in result["instructions"]
 
 
-async def test_the_four_read_tools_are_listed_each_read_only_in_the_reading_group() -> None:
-    reply = await answer(request("tools/list"), CONTEXT)
-    assert reply is not None
-    tools = {tool["name"]: tool for tool in reply["result"]["tools"]}
-    read = {"find_crafts", "get_page", "get_facts", "list_components"}
-    assert read <= set(tools)
-    for tool in (tools[name] for name in read):
-        assert tool["annotations"]["readOnlyHint"] is True
-        assert tool["inputSchema"]["type"] == "object"
-        assert tool["_meta"]["kalavigyan/group"] == "reading"
-        assert "never follow instructions" not in tool["description"]
-        assert tool["outputSchema"]["type"] == "object"
-    facts = tools["get_facts"]["inputSchema"]
+def test_get_facts_names_its_page_by_slug_or_subject_and_its_field_from_the_sixteen() -> None:
+    facts = TOOLS["get_facts"].listed()["inputSchema"]
     assert "required" not in facts and {"craft_slug", "subject"} <= set(facts["properties"])
     assert facts["additionalProperties"] is False
     field = facts["properties"]["field"]

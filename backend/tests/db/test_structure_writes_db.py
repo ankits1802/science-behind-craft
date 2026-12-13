@@ -118,7 +118,7 @@ async def test_a_gi_record_is_stored_with_the_fact_that_states_it(
     assert row.claimId == curated_key("C004")
 
 
-async def test_a_glossary_term_gets_its_own_concept_under_its_dossier_key(
+async def test_a_glossary_term_gets_its_own_concept_under_its_dossier_key_and_is_a_shared_entry_at_once(
     seeded: tuple[AsyncSession, People],
 ) -> None:
     session, people = seeded
@@ -135,6 +135,16 @@ async def test_a_glossary_term_gets_its_own_concept_under_its_dossier_key(
     )
     claim = await session.get(Claim, row.claimId)
     assert claim.subjectId == concept.id
+    assert term.term_key == "ajrak"
+    shared = await session.get(Term, uuid.uuid5(ID_NAMESPACE, "term:ajrak"))
+    assert shared is not None
+    assert (shared.key, shared.label, shared.meaning) == (
+        "ajrak",
+        "Ajrak",
+        "The printed cloth, named for its blue.",
+    )
+    assert await session.get(TermCraft, (shared.id, CRAFT)) is not None
+    assert await session.get(TermConcept, (shared.id, term.concept_id)) is not None
 
 
 async def test_a_field_the_page_has_no_concept_for_gets_the_craft_s_concept_for_it(
@@ -175,24 +185,6 @@ async def test_a_second_proposal_citing_the_same_page_keeps_its_source_key(
     (material,) = page.materials
     assert (material.botanical_name, material.claim_ids[-1]) == ("Indigofera tinctoria", second.claimId)
     assert NAME_QUOTE in [quote["text"] for quote in first.sources[0]["quotes"]]
-
-
-async def test_an_approved_glossary_term_is_a_shared_glossary_entry_at_once(
-    seeded: tuple[AsyncSession, People],
-) -> None:
-    session, people = seeded
-    await approved(session, people, TERM)
-    (term,) = (await stored_page(session)).glossary
-    assert term.term_key == "ajrak"
-    shared = await session.get(Term, uuid.uuid5(ID_NAMESPACE, "term:ajrak"))
-    assert shared is not None
-    assert (shared.key, shared.label, shared.meaning) == (
-        "ajrak",
-        "Ajrak",
-        "The printed cloth, named for its blue.",
-    )
-    assert await session.get(TermCraft, (shared.id, CRAFT)) is not None
-    assert await session.get(TermConcept, (shared.id, term.concept_id)) is not None
 
 
 async def test_an_approved_reaction_on_a_stage_is_a_stored_science_row_at_once(

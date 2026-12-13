@@ -16,7 +16,7 @@ from app.research.image_screens import ScreenSummary, ScreenTools
 from app.research.upload_links import SlotCraft
 from app.services.upload_links_give import Giving
 
-from .test_picture_uploads import DECLARATION, OWNER, WORDS, context, issuing
+from .test_picture_uploads import DECLARATION, WORDS, context, issuing
 
 STAGE = uuid.UUID(int=5)
 MADE = uuid.UUID(int=77)
@@ -232,9 +232,3 @@ async def test_the_description_states_the_declaration_is_the_person_s_own_and_na
     assert {"confirmation", "declaration", "pictures", "craft_slug"} <= set(
         listed["inputSchema"]["properties"]
     )
-
-
-async def test_giving_a_picture_needs_a_signed_in_connection(given: list[Giving]) -> None:
-    result = await call(one(), context(None))
-    assert result["isError"] is True and "signed-in connection" in result["content"][0]["text"]
-    assert OWNER.role == "RESEARCHER"

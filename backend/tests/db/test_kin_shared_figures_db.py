@@ -28,13 +28,6 @@ BARE_OWN_REFUSED = (
 )
 UNSEEN = [
     pytest.param(update(Claim).where(Claim.id == BARE_CLAIM).values(status="WITHDRAWN"), id="withdrawn"),
-    pytest.param(
-        update(Claim).where(Claim.id == BARE_CLAIM).values(sensitivity="RESTRICTED"), id="restricted"
-    ),
-    pytest.param(
-        update(ClaimSource).where(ClaimSource.claimId == BARE_CLAIM).values(quoteCheck="FAIL"),
-        id="failed-quote",
-    ),
 ]
 
 

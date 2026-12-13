@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
@@ -7,7 +6,6 @@ from sqlalchemy import select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Craft, CuratedCraft, Term, TermConcept, TermCraft, TermSummary
 from app.services.claim_seed import seed_id
 from app.services.term_glossary import seed_terms, term_id
@@ -16,18 +14,6 @@ pytestmark = pytest.mark.db
 
 KUT_MATERIAL = seed_id("concept", "ie:ajrakh.material.kut-iron-paste")
 CHECKED_AT = datetime(2026, 11, 23, 9, 0, tzinfo=UTC)
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 async def craft_id(session: AsyncSession, slug: str) -> uuid.UUID:

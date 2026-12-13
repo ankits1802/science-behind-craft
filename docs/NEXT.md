@@ -166,7 +166,8 @@ and released together, each batch verified on production.
 - **Proof on production:** the first clean production questions run, 45292939163 (38 of 38,
   2026-11-24); parity 25 of 25 after every release; CloudWatch without errors but one false
   stored-page alarm, whose cause decision 0190 fixed.
-- **Phone speed:** CI's phone budget (decision 0205: 360 px, CPU 4x, slow 4G, HTTP/1.1) measures
+- **Phone speed:** the phone budget (decision 0205: 360 px, CPU 4x, slow 4G, HTTP/1.1; run by dispatching
+  Frontend checks with `phone_budget`) measures
   Kutch Ajrakh's largest element at 2.77 s after decision 0221 (4.61 s before), blocking 351 ms:
   the masthead photograph is asked for before the faces and only the kit rules of the boxes a page
   draws block its paint. The 2.5 s target waits on the two Newsreader faces sharing the network with

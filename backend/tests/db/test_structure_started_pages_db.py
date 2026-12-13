@@ -78,16 +78,6 @@ async def test_the_first_approved_structure_starts_the_craft_s_curated_page(
     assert SLUG not in crafts
 
 
-async def test_a_professor_s_structure_starts_the_page_at_once(
-    uncurated: tuple[AsyncSession, People],
-) -> None:
-    session, people = uncurated
-    result = await proposed(session, people.professor, NAME)
-    assert (result.outcome, result.status) == ("WRITTEN", "APPROVED")
-    page = await stored_page(session)
-    assert page.started and [name.text for name in page.native_names] == ["Ajrak"]
-
-
 async def test_a_stage_the_started_page_does_not_hold_is_still_refused(
     uncurated: tuple[AsyncSession, People],
 ) -> None:

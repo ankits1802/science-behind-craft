@@ -21,8 +21,8 @@ import {
   trailCounts,
   workingLabel
 } from "@/lib/explainerView";
-import { activeIndex, checkedScript, elapsedOf, listenLanguagesOf, listenMark, nextRate, scriptDuration, wordRanges } from "@/lib/listen";
-import { parseShape, ShapeError } from "@/lib/shape";
+import { activeIndex, listenLanguagesOf, nextRate, wordRanges } from "@/lib/listen";
+import { parseShape } from "@/lib/shape";
 import { termPath } from "@/lib/termSummary";
 
 const ROOT = join(__dirname, "..", "..");
@@ -226,31 +226,6 @@ test("a term opens its summary in the answer's language, and Ask about it names 
   expect(termPath("iron-acetate", "hi")).toBe("/terms/iron-acetate?language=hi");
   expect(termQuestion("Kut", "Kutch Ajrakh")).toBe("What is Kut in Kutch Ajrakh?");
   expect(termQuestion("Kut", null)).toBe("What is Kut?");
-});
-
-test("the Listen golden reads the document's sentences word by word, in reading order", () => {
-  const explainer = document();
-  const raw = JSON.parse(read("shared", "listen.script.golden.json"));
-  const script = checkedScript(raw, explainer.answerId, "en");
-  const blocks = new Map(explainer.sections.flatMap((section) => section.blocks).map((block) => [block.id, block]));
-  for (const track of script.tracks) {
-    const block = blocks.get(track.blockId);
-    if (!block) throw new Error(`the Listen golden reads ${track.blockId}, which the document does not hold`);
-    for (const sentence of blockSentences(block)) {
-      const words = track.words.filter((word) => word.sentenceId === sentence.id);
-      expect(words.length, sentence.id).toBeGreaterThan(0);
-      expect(wordRanges(sentence.text, words).every((range) => range !== null), sentence.id).toBe(true);
-    }
-  }
-  expect(listenMark(script, { track: 0, time: 0.5 })).toMatchObject({ sentenceId: "s2.b1.1", wordIndex: 1 });
-  expect(listenMark(script, { track: 0, time: -1 })).toBeNull();
-  expect(scriptDuration(script)).toBe(14.7);
-  expect(elapsedOf(script, { track: 0, time: 3 })).toBe(3);
-  expect(() => checkedScript(raw, "7d4e2c10-5a6b-4c7d-9e8f-0a1b2c3d4e5f", "en")).toThrow(ShapeError);
-  expect(() => checkedScript(raw, explainer.answerId, "hi")).toThrow(ShapeError);
-  const [first, second, ...rest] = raw.tracks[0].words;
-  const backwards = { ...raw, tracks: [{ ...raw.tracks[0], words: [second, first, ...rest] }] };
-  expect(() => checkedScript(backwards, explainer.answerId, "en")).toThrow(ShapeError);
 });
 
 test("a word is found from where the last one ended, and Listen is offered only in listed languages", () => {

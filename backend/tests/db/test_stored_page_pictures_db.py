@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
@@ -20,8 +19,6 @@ from app.models import (
 from app.services.craft_page_records import craft_page_records
 from app.services.media_ref_store import media_ref_id, media_url_key
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
 
 TEXTILES = "Textiles based Craft Category"
@@ -30,12 +27,6 @@ PICTURES = "https://pictures.example.org"
 RETRIEVED = datetime(2026, 11, 25, 6, 0, tzinfo=UTC)
 DHAMADKA = "stretch of art, dhamadka kutch"
 STAMPED = "Akola printers stamp a dabu resist of clay and gum on the cloth before it is dyed."
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def akola(session: AsyncSession) -> tuple[Craft, uuid.UUID]:

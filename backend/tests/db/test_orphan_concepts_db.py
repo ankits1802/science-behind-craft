@@ -19,7 +19,7 @@ from app.models import (
     Term,
     TermConcept,
 )
-from app.services.orphan_concepts import OrphanConcept, orphan_concepts, remove_orphan_concepts, sweep_orphans
+from app.services.orphan_concepts import OrphanConcept, remove_orphan_concepts, sweep_orphans
 
 from .testimony_seed import rolled_back_session
 
@@ -97,14 +97,12 @@ async def standing(session: AsyncSession) -> set[str]:
     return {name for name, concept_id in IDS.items() if concept_id in found}
 
 
-async def test_only_an_old_unlinked_research_concept_is_an_orphan(session: AsyncSession) -> None:
-    found = await orphan_concepts(session, now=NOW, limit=100_000)
-    assert [orphan.concept_id for orphan in found if orphan.concept_id in IDS.values()] == [IDS["lone"]]
-
-
-async def test_an_orphan_is_reported_first_and_removed_the_next_night(session: AsyncSession) -> None:
+async def test_only_an_old_unlinked_research_concept_is_reported_first_and_removed_the_next_night(
+    session: AsyncSession,
+) -> None:
     first = await sweep_orphans(session, now=NOW)
-    assert str(IDS["lone"]) in first.reported
+    tested = {str(concept) for concept in IDS.values()}
+    assert {concept for concept in first.reported if concept in tested} == {str(IDS["lone"])}
     assert await standing(session) == set(NAMES)
     second = await sweep_orphans(session, now=NOW + timedelta(days=1))
     assert second.removed >= 1

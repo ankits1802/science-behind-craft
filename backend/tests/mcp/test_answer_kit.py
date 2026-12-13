@@ -5,6 +5,8 @@ import re
 from pathlib import Path
 from typing import Any
 
+import pytest
+
 from app.api.mcp_tools import ToolContext, answer
 from app.services.craft_resolver import CraftIndexStore
 
@@ -15,6 +17,8 @@ SITE = "https://kalavigyan.example"
 CONTEXT = ToolContext(session=None, index=CraftIndexStore(), site=SITE)  # type: ignore[arg-type]
 KIT_URI = "kalavigyan://design/answer-kit.md"
 VIEW_URI = "ui://kalavigyan/answer.html"
+VIEWS = (VIEW_URI, "ui://kalavigyan/page-preview.html", "ui://kalavigyan/page-review.html")
+NO_NETWORK = {"connectDomains": [], "resourceDomains": []}
 RAW_MARKUP = ("innerHTML", "outerHTML", "insertAdjacentHTML", "document.write", "eval(", "new Function")
 
 
@@ -29,14 +33,18 @@ async def read(uri: str) -> dict[str, Any]:
     return content
 
 
-async def test_the_answer_kit_and_the_answer_view_are_listed_beside_the_tokens() -> None:
+async def test_the_answer_kit_is_listed_beside_the_tokens_as_markdown() -> None:
     listed = {resource["uri"]: resource for resource in (await result("resources/list"))["resources"]}
     assert {KIT_URI, VIEW_URI, "kalavigyan://design/tokens.json"} <= set(listed)
     assert listed[KIT_URI]["mimeType"] == "text/markdown"
-    assert listed[VIEW_URI]["mimeType"] == "text/html;profile=mcp-app"
-    no_network = {"connectDomains": [], "resourceDomains": []}
-    assert listed[VIEW_URI]["_meta"] == {"ui": {"prefersBorder": True, "csp": no_network}}
     assert "_meta" not in listed[KIT_URI]
+
+
+@pytest.mark.parametrize("uri", VIEWS)
+async def test_each_view_is_listed_as_an_mcp_app_that_loads_nothing(uri: str) -> None:
+    listed = {resource["uri"]: resource for resource in (await result("resources/list"))["resources"]}
+    assert listed[uri]["mimeType"] == "text/html;profile=mcp-app"
+    assert listed[uri]["_meta"] == {"ui": {"prefersBorder": True, "csp": NO_NETWORK}}
 
 
 async def test_the_kit_spells_out_the_answer_s_parts_with_the_light_and_dark_tokens() -> None:
@@ -50,8 +58,11 @@ async def test_the_kit_spells_out_the_answer_s_parts_with_the_light_and_dark_tok
     assert "Centre of Excellence" in text and "answerUrl" in text
 
 
-async def test_the_view_is_one_self_contained_page_whose_one_script_its_policy_names() -> None:
-    view = await read(VIEW_URI)
+@pytest.mark.parametrize("uri", VIEWS)
+async def test_each_view_is_one_self_contained_page_that_draws_text_as_text_and_links_only_https(
+    uri: str,
+) -> None:
+    view = await read(uri)
     page = view["text"]
     assert view["mimeType"] == "text/html;profile=mcp-app" and "_meta" in view
     assert "__KV_" not in page
@@ -60,21 +71,9 @@ async def test_the_view_is_one_self_contained_page_whose_one_script_its_policy_n
     assert f"script-src 'sha256-{digest}'" in page
     assert "default-src 'none'" in page and "<script src" not in page and "<link" not in page
     assert re.findall(r"""(?:src|href)=["']https?:""", page) == []
-
-
-async def test_the_view_draws_every_text_as_text_and_links_only_https() -> None:
-    page = (await read(VIEW_URI))["text"]
     assert [call for call in RAW_MARKUP if call in page] == []
     assert "textContent" in page and 'url.protocol === "https:"' in page
     assert "structuredContent" in page and "ui/notifications/tool-result" in page
-
-
-async def test_the_view_carries_the_light_and_dark_tokens() -> None:
-    page = (await read(VIEW_URI))["text"]
-    ground = TOKENS["color"]["ground"]
-    assert f"--ground:{ground['light']['hex']};" in page
-    assert f':root[data-theme="dark"]{{color-scheme:dark;--ground:{ground["dark"]["hex"]};' in page
-    assert TOKENS["type"]["families"]["reading"]["stack"] in page
 
 
 async def test_the_view_carries_the_depicted_materials_atoms_and_motion_durations_its_figures_draw_with() -> (
@@ -87,17 +86,3 @@ async def test_the_view_carries_the_depicted_materials_atoms_and_motion_duration
     assert f"--mol-bond:{TOKENS['molecule']['kit']['mol-bond']['light']['hex']};" in page
     for name, value in TOKENS["motion"]["durations"].items():
         assert f"--dur-{name}:{value};" in page
-
-
-async def test_the_view_plays_its_figures_with_one_pause_and_no_slider_or_scroll_bar() -> None:
-    page = (await read(VIEW_URI))["text"]
-    assert "range" not in page
-    for part in (
-        "IntersectionObserver",
-        "prefers-reduced-motion: reduce",
-        "data-reduced-motion",
-        "aria-pressed",
-        '"Pause"',
-    ):
-        assert part in page
-    assert [rule for rule in ("overflow:auto", "overflow-x:auto", "overflow:scroll") if rule in page] == []

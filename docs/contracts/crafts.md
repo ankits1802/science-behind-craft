@@ -145,8 +145,8 @@ The resolver is built: `docs/contracts/research.md` (The resolver) and decision 
 
 `.github/workflows/craft-data.yml`:
 
-- **checks:** runs on push or PR touching this lane, and on schedule or dispatch. It runs `sha1sum -c`, ruff and the pure tests.
-- **regenerate:** runs on schedule (Mondays 02:17 UTC) and dispatch only. It re-runs the Wikidata link with no cache and re-merges aliases, reusing the IMMERSIVE aliases from the committed file because the sibling repos are absent on the runner. It writes a status-diff summary and uploads both files as the artifact `craft-data-<run>`. It never commits or opens a PR.
+- **checks:** runs on a pull request touching this lane, and on dispatch. It runs `sha1sum -c`, ruff and the pure tests.
+- **regenerate:** runs on dispatch only (decision 0287). It re-runs the Wikidata link with no cache and re-merges aliases, reusing the IMMERSIVE aliases from the committed file because the sibling repos are absent on the runner. It writes a status-diff summary and uploads both files as the artifact `craft-data-<run>`. It never commits or opens a PR.
 
 ## How this document is kept true
 
@@ -156,7 +156,7 @@ The resolver is built: `docs/contracts/research.md` (The resolver) and decision 
 | The loader, the seed plan and the catalogue shape | `etl/crafts/tests/test_loader.py` |
 | Aliases, `norm`, `latin` and collisions | `etl/crafts/tests/test_aliases.py` and `test_text.py` |
 | Wikidata scoring and its caps | `etl/crafts/tests/test_wikidata_scoring.py` |
-| The seed claims' rows | `etl/crafts/tests/test_seed_claims.py`, and `backend/tests/db/test_claim_seed.py` and `test_craft_seed.py` on Postgres |
+| The seed claims' rows | `etl/crafts/tests/test_seed_claims.py` and `backend/tests/test_claim_seed_plan.py`, and `backend/tests/db/test_claim_seed.py` on Postgres |
 | The seed's stored authors, an organisation whole and people split outside brackets | `etl/crafts/tests/test_source_authors.py` and `test_seed_authors.py`, which reads the committed `seed_claims.json` |
 | Editorial names and state languages | their loaders, `craft_names.py` and `state_languages.py`, which refuse the rows named above |
 

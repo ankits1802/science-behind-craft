@@ -1,7 +1,6 @@
 import ast
 from pathlib import Path
 
-from app.models.enums import AI_PROVIDERS, AI_TASKS
 from app.providers.catalogue import (
     DEFAULT_ROUTES,
     PROVIDERS,
@@ -12,8 +11,6 @@ from app.providers.catalogue import (
     catalogue,
     supports,
 )
-from app.providers.presets import ALLOWED_KEY_NAMES, BY_PRESET
-from app.services import managed_secrets
 
 MIGRATION = Path(__file__).resolve().parents[1] / "migrations" / "versions" / "0060_reranking.py"
 
@@ -64,28 +61,3 @@ def test_the_admin_catalogue_lists_voyage_with_its_rerank_model() -> None:
     assert [(m["id"], m["tasks"], m["pricePerMTok"]) for m in entry["models"]] == [
         ("rerank-3", ["RERANK"], [0.05, 0.0])
     ]
-
-
-def test_the_key_is_a_managed_key_the_voyage_preset_may_read() -> None:
-    assert "VOYAGE_API_KEY" in managed_secrets.MANAGED_KEYS and "VOYAGE_API_KEY" in ALLOWED_KEY_NAMES
-    assert managed_secrets.MANAGED_KEYS["VOYAGE_API_KEY"].settings_attr == "voyage_api_key"
-    assert BY_PRESET["voyage"]["base_url"] == "https://api.voyageai.com/v1"
-
-
-def test_the_migration_adds_the_two_values_the_models_hold_and_seeds_the_default_route() -> None:
-    held = constants()
-    assert (held["revision"], held["down_revision"]) == ("0060_reranking", "0059_page_translations")
-    assert held["ENUM_ADDITIONS"] == (("AiProvider", ("VOYAGE",)), ("AiTask", ("RERANK",)))
-    assert AI_PROVIDERS[-1] == "VOYAGE" and AI_TASKS[-2:] == ("RERANK", "UNDERSTAND")
-    route = held["RERANK_ROUTE"]
-    assert isinstance(route, dict)
-    assert ((AiProvider(route["provider"]), route["model"]),) == DEFAULT_ROUTES[AiTask.RERANK]
-    provider = held["VOYAGE"]
-    assert isinstance(provider, dict)
-    spec = PROVIDERS[AiProvider.VOYAGE]
-    assert (provider["preset"], provider["kind"], provider["baseUrl"], provider["apiKeySecretKey"]) == (
-        spec.preset,
-        spec.kind,
-        spec.base_url,
-        spec.managed_key,
-    )

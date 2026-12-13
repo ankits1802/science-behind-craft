@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Answer, CandidateCheck, Claim, ClaimSource, Concept, Craft, Source
-from app.services.write_back_report import report_window, write_back_report
+from app.services.write_back_report import write_back_report
 
 from .testimony_seed import rolled_back_session
 
@@ -101,10 +101,3 @@ async def test_the_report_reads_the_window_s_answers_claims_citations_and_gates(
     assert report["gates"]["QUOTES"] == {"passed": 1, "refused": 0}
     assert report["crafts"] == [{"craft": SLUG, "written": 2}]
     assert {row["claimId"] for row in report["latest"]} == {str(key("live")), str(key("approved"))}
-
-
-def test_a_report_window_covers_at_least_one_day() -> None:
-    window = report_window(NOW, 1)
-    assert (window.start, window.end) == (NOW - timedelta(days=1), NOW)
-    with pytest.raises(ValueError, match="at least one day"):
-        report_window(NOW, 0)

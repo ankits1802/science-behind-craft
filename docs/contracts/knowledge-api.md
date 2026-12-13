@@ -488,7 +488,7 @@ not break (decision 0101, item 15). `serverInfo.version` is `1.0.0`.
 
 | Claim | Kept true by |
 |---|---|
-| The tools, their groups and the list's budget | `backend/tests/mcp/test_tool_budget.py`: at most 32 tools in the six groups, 100 KB of input with no component kind enumerated, 200 KB in all; an Admin's list four more tools and 108 KB of input (decision 0191) |
+| The tools, their groups and the list's budget | `backend/tests/mcp/test_tool_budget.py`: at most 32 tools in the six groups, one table of every tool's group, scope and read-only and open-world hints, none destructive; 100 KB of input with no component kind enumerated, 200 KB in all; an Admin's list four more tools and 108 KB of input (decision 0191) |
 | The admin reports | `backend/tests/mcp/test_admin_reports.py` and `backend/tests/db/test_admin_reports_db.py` |
 | Site gaps filed, refused and read | `backend/tests/mcp/test_site_gaps.py` |
 | Answering outside the site | `backend/tests/answering/test_answer_checks.py`, `backend/tests/mcp/test_answer_tools.py` and `backend/tests/db/test_answer_tools_db.py` |

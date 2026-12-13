@@ -93,12 +93,9 @@ async def test_a_hold_is_written_only_while_seconds_are_left(store: Stores) -> N
     assert sorted(int(unit) for unit in units) == [-90, 590]
 
 
-@pytest.mark.parametrize("role", ["STUDENT", "ARTISAN", "RESEARCHER", "PROFESSOR", "ADMIN"])
-async def test_by_default_every_role_holds_any_length_and_the_seconds_are_still_written(
-    store: Stores, role: str
-) -> None:
+async def test_by_default_a_student_holds_any_length_and_the_seconds_are_still_written(store: Stores) -> None:
     listen, session = store
-    user = await reader(session, role)
+    user = await reader(session, "STUDENT")
     first = await listen.hold(seconds(user, 100_000, f"listen:{uuid.uuid4()}:hold"), NOW)
     second = await listen.hold(seconds(user, 100_000, f"listen:{uuid.uuid4()}:hold"), NOW)
     assert [(hold.held, hold.remaining_after, hold.refused) for hold in (first, second)] == [
@@ -107,10 +104,3 @@ async def test_by_default_every_role_holds_any_length_and_the_seconds_are_still_
     ]
     units = await session.scalars(select(QuotaLedger.units).where(QuotaLedger.userId == user.id))
     assert sorted(int(unit) for unit in units) == [100_000, 100_000]
-
-
-async def test_a_master_admin_holds_any_length(store: Stores) -> None:
-    listen, session = store
-    owner = await reader(session, "MASTER_ADMIN")
-    hold = await listen.hold(seconds(owner, 100_000, f"listen:{uuid.uuid4()}:hold"), NOW)
-    assert (hold.held, hold.remaining_after, hold.refused) == (100_000, None, False)

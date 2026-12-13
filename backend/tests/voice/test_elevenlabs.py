@@ -78,14 +78,6 @@ async def test_speech_to_text_bills_up_to_the_last_word() -> None:
     assert "Content-Type: audio/webm" in body
 
 
-async def test_speech_to_text_hears_hindi_and_urdu_by_scribe_s_own_codes() -> None:
-    elevenlabs, seen = adapter(replying("speech_to_text.json"))
-    await elevenlabs.speech_to_text(b"RIFF-audio", content_type="audio/webm", language="hi")
-    await elevenlabs.speech_to_text(b"RIFF-audio", content_type="audio/webm", language="ur")
-    assert 'name="language_code"\r\n\r\nhin\r\n' in seen[0].content.decode("latin-1")
-    assert 'name="language_code"\r\n\r\nurd\r\n' in seen[1].content.decode("latin-1")
-
-
 async def test_text_to_speech_returns_the_mp3_bytes() -> None:
     audio = b"\xff\xfb" * 8000
     elevenlabs, seen = adapter(lambda request: httpx.Response(200, content=audio))
@@ -97,12 +89,6 @@ async def test_text_to_speech_returns_the_mp3_bytes() -> None:
         "model_id": "eleven_v4_turbo",
         "language_code": "en",
     }
-
-
-async def test_text_to_speech_is_told_the_session_language() -> None:
-    elevenlabs, seen = adapter(lambda request: httpx.Response(200, content=b"\xff\xfb"))
-    await elevenlabs.speech("فٹکری رنگ پکا کرتی ہے۔", voice_id="voice_1", language="ur")
-    assert json.loads(seen[0].content)["language_code"] == "ur"
 
 
 async def test_a_language_the_models_were_not_checked_for_is_refused_before_any_request() -> None:

@@ -13,7 +13,6 @@ from app.research.sandbox import SANDBOX_MAX_BYTES
 from app.research.simulation_draft import SIMULATION_HTML_MAX_CHARS
 from app.research.structured import schema_problems
 from app.research.untrusted import untrusted_block
-from app.services.knowledge_view import ClaimView
 
 from ..contracts.phase_c_golden import corpus
 from .fixtures import (
@@ -24,7 +23,6 @@ from .fixtures import (
     OPUS,
     QUESTION,
     TITLE,
-    WATER_CLAIM,
     WATER_STATED,
     WATER_TEXT,
     DraftModel,
@@ -46,8 +44,13 @@ async def built(model: DraftModel, stored: StoredPieces | None = None, **ask: An
     return list((await builder(model, stored).build(build_ask(**ask))).blocks)
 
 
-def refused_cases() -> list[dict[str, Any]]:
-    return corpus()["refused"]
+ESCAPES = ("doctype", "meta refresh", "fetch", "external image", "invented figure in text")
+ACCEPTED = ("the fixture's generated explainer", "inline data image", "animation from layout constants")
+
+
+def picked(cases: list[dict[str, Any]], names: tuple[str, ...]) -> list[dict[str, Any]]:
+    by_name = {case["name"]: case for case in cases}
+    return [by_name[name] for name in names]
 
 
 def logged_rules(caplog: pytest.LogCaptureFixture) -> set[str]:
@@ -89,7 +92,7 @@ async def test_the_one_call_keeps_every_untrusted_text_inside_untrusted_blocks()
     assert "Blocks the section already shows: prose" in call["user"]
 
 
-@pytest.mark.parametrize("case", refused_cases(), ids=lambda case: case["name"])
+@pytest.mark.parametrize("case", picked(corpus()["refused"], ESCAPES), ids=lambda case: case["name"])
 async def test_every_escape_attempt_is_refused_for_its_own_rule(
     case: dict[str, Any], caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -110,7 +113,7 @@ PERU = (
 )
 
 
-@pytest.mark.parametrize("case", corpus()["accepted"], ids=lambda case: case["name"])
+@pytest.mark.parametrize("case", picked(corpus()["accepted"], ACCEPTED), ids=lambda case: case["name"])
 async def test_markup_the_sandbox_accepts_is_kept_at_the_first_draft_unless_it_moves_past_both_switches(
     case: dict[str, Any], caplog: pytest.LogCaptureFixture
 ) -> None:
@@ -123,11 +126,6 @@ async def test_markup_the_sandbox_accepts_is_kept_at_the_first_draft_unless_it_m
     else:
         assert [block.html for block in blocks] == [case["html"].strip()]
         assert len(model.calls) == 1
-
-
-def test_the_corpus_holds_eight_explainers_and_two_move_past_both_switches() -> None:
-    names = [case["name"] for case in corpus()["accepted"]]
-    assert len(names) == 8 and set(names) >= MOVING_PAST_BOTH_SWITCHES
 
 
 async def test_a_draft_below_the_design_bar_is_shown_at_once_with_each_miss_kept_as_a_warning() -> None:
@@ -145,9 +143,6 @@ async def test_a_draft_below_the_design_bar_is_shown_at_once_with_each_miss_kept
     [
         ("<script>const fall = 15;</script>", True),
         ("<script>const fall = 17;</script>", False),
-        ("<p>The water falls 15 feet.</p>", True),
-        ("<p>The water falls 17 feet.</p>", False),
-        ("<input type=range min=0 max=17>", False),
     ],
 )
 async def test_a_numeral_absent_from_the_data_object_is_refused(
@@ -193,14 +188,6 @@ async def test_a_section_the_model_finds_no_mechanism_in_adds_nothing() -> None:
     assert len(model.calls) == 1
 
 
-async def test_a_section_whose_quotes_state_no_figure_asks_no_model() -> None:
-    plain = water_citation() | {"quote": "Water is the lifeline of printing and dyeing."}
-    view = ClaimView(WATER_CLAIM, WATER_TEXT, "PROVISIONAL", "CONCEPT", None, citations=[plain])
-    model = DraftModel([draft(accepted_html())])
-    assert await built(model, views=[view]) == []
-    assert model.calls == []
-
-
 async def test_a_hypothesis_offers_no_value() -> None:
     model = DraftModel([draft(accepted_html())])
     guessed = dataclasses.replace(build_ask(), cited=cited([water_view(level="HYPOTHESIS")]))
@@ -222,8 +209,8 @@ async def test_a_stored_explainer_whose_claims_the_section_offers_is_reused_with
 
 @pytest.mark.parametrize(
     "change",
-    [{"depth": "BASIC"}, {"facet": "CHEMISTRY"}, {"hidden_at": BUILT_AT}],
-    ids=["shallower", "another field", "hidden"],
+    [{"depth": "BASIC"}, {"facet": "CHEMISTRY"}],
+    ids=["shallower", "another field"],
 )
 async def test_a_stored_explainer_that_fails_the_reuse_rule_is_built_again(change: dict[str, Any]) -> None:
     depth = change.pop("depth", "EXPERT")

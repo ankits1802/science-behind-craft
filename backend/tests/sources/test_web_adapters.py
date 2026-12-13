@@ -242,23 +242,20 @@ async def test_fewer_than_three_hits_add_brave_hits_without_duplicate_sources() 
     assert [h.id for h in hits] == ["searxng:https://site0.example.org/", "brave:https://site9.example.org/"]
 
 
-async def test_a_searxng_error_falls_back_to_brave() -> None:
+async def test_a_searxng_error_falls_back_to_brave_and_both_failing_raises_brave_chained() -> None:
     fallback = Scripted("brave", urls(2, "brave"))
     hits = await WebSearch(Scripted("searxng", DOWN), fallback).search(QUERY, 5)
     assert [h.adapter for h in hits] == ["brave", "brave"]
+    brave_down = ExternalFailure("brave answered 429", kind="rate_limit", retryable=True, service="brave")
+    with pytest.raises(ExternalFailure) as failure:
+        await WebSearch(Scripted("searxng", DOWN), Scripted("brave", brave_down)).search(QUERY, 5)
+    assert (failure.value, failure.value.__cause__) == (brave_down, DOWN)
 
 
 async def test_a_searxng_error_without_brave_is_raised_not_hidden() -> None:
     with pytest.raises(ExternalFailure) as failure:
         await WebSearch(Scripted("searxng", DOWN)).search(QUERY, 5)
     assert failure.value is DOWN
-
-
-async def test_both_failing_raises_the_brave_failure_chained_to_searxng() -> None:
-    brave_down = ExternalFailure("brave answered 429", kind="rate_limit", retryable=True, service="brave")
-    with pytest.raises(ExternalFailure) as failure:
-        await WebSearch(Scripted("searxng", DOWN), Scripted("brave", brave_down)).search(QUERY, 5)
-    assert (failure.value, failure.value.__cause__) == (brave_down, DOWN)
 
 
 async def test_a_brave_failure_keeps_the_few_searxng_hits() -> None:

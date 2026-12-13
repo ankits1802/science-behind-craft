@@ -9,6 +9,7 @@ Date: 2026-11-17. Status: accepted.
 | For | Read |
 |---|---|
 | What built on it | [0076 The release gate looks at what the reader sees](0076-release-gate-that-sees.md): the Professor and Admin screens it left not covered |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

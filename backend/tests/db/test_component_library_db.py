@@ -173,6 +173,7 @@ async def test_a_craft_lists_its_own_and_the_shared_components_that_apply_to_it(
     listed = {item.label: item for item in (await library_components(session, slug=SLUG)).components}
     assert sorted(listed) == sorted([OWN, SECRET, INDIGO_PLAYER, TANNIN_MOLECULE, ALUM_CRYSTAL, CRAFT_LINKED])
     assert listed[OWN].craft_slug == SLUG and listed[OWN].subjects == []
+    assert listed[SECRET].subjects == []
     assert listed[INDIGO_PLAYER].craft_slug is None
     assert listed[INDIGO_PLAYER].subjects == [
         ComponentSubject(kind="CONCEPT", key=str(INDIGO_REDUCTION), name="Indigo reduction")
@@ -183,12 +184,6 @@ async def test_a_craft_lists_its_own_and_the_shared_components_that_apply_to_it(
     assert listed[CRAFT_LINKED].subjects == [
         ComponentSubject(kind="CRAFT", key=SLUG, name="Component Library Test Craft")
     ]
-
-
-async def test_a_restricted_concept_is_never_named_as_a_subject(session: AsyncSession) -> None:
-    await _library(session)
-    listed = {item.label: item for item in (await library_components(session, slug=SLUG)).components}
-    assert listed[SECRET].subjects == []
 
 
 async def test_field_and_kind_narrow_the_library(session: AsyncSession) -> None:

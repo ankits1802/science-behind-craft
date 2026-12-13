@@ -1,38 +1,26 @@
 import itertools
 import uuid
-from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.research.component_specs import checked_spec
 from app.research.component_specs_blocks import ANSWER_BLOCK_KIND, AnswerBlockSpec
 from app.research.monograph_document import MonographDocument
 from app.research.monograph_page import TextUnit
 from app.services import knowledge_view
 from app.services.craft_page_snapshots import OPEN, built_page
-from app.services.curation_import import import_curation
 from app.services.monograph_generated import generated_document
+
+from .shared_works import imported_only
 
 pytestmark = pytest.mark.db
 
 CRAFTS = ("Bastar-Dhokra", "Kutch-Bandhani", "Bagru-Hand-Block-Print")
 PICTURE_KIND = "picture_plate"
 DIFFER_HEADING = "Where the sources differ"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def citations(node: Any) -> list[dict[str, Any]]:
@@ -76,11 +64,10 @@ def block_pictures(document: MonographDocument) -> set[str]:
 
 
 @pytest.mark.parametrize("slug", CRAFTS)
-async def test_a_curated_craft_s_document_shows_every_cited_claim_and_figure_its_tabbed_page_showed(
-    session: AsyncSession, slug: str
+async def test_a_curated_craft_s_document_shows_every_cited_claim_and_figure_and_leads_with_cited_facts(
+    session: AsyncSession, tmp_path: Path, slug: str
 ) -> None:
-    report = await import_curation(session)
-    assert report.refused == []
+    await imported_only(session, tmp_path, slug)
     craft = await knowledge_view.resolve_craft(session, slug)
     assert craft is not None
     page = await built_page(session, craft, OPEN)
@@ -104,6 +91,15 @@ async def test_a_curated_craft_s_document_shows_every_cited_claim_and_figure_its
     for kind in ("process_ladder", "reaction_player", "market_gi", "region_story"):
         assert (kind in kinds) == (kind in drawn), kind
     assert document.version >= 3
+    kicker = document.content.units["masthead-kicker"].nodes
+    assert [node["m"] for node in kicker] == ["span", "span"] and kicker[0]["c"] == ["Monograph"]
+    glance = top_units(document, "glance")
+    assert glance[0].tag == "h2"
+    facts = list(itertools.takewhile(lambda unit: unit.tag in ("dt", "dd"), glance[1:]))
+    assert len(facts) >= 4 and [unit.tag for unit in facts] == ["dt", "dd"] * (len(facts) // 2)
+    assert all(unit.claim_ids for unit in facts if unit.tag == "dd")
+    topics = differ_topics(document)
+    assert topics and all(topic[:1].isupper() for topic in topics), topics
 
 
 def top_units(document: MonographDocument, chapter: str) -> list[TextUnit]:
@@ -129,24 +125,3 @@ def differ_topics(document: MonographDocument) -> list[str]:
             elif under and unit.tag == "dt":
                 topics.append(unit_text(unit))
     return topics
-
-
-@pytest.mark.parametrize("slug", CRAFTS)
-async def test_a_curated_craft_s_glance_leads_with_cited_facts_and_each_disagreement_reads_in_sentence_case(
-    session: AsyncSession, slug: str
-) -> None:
-    report = await import_curation(session)
-    assert report.refused == []
-    craft = await knowledge_view.resolve_craft(session, slug)
-    assert craft is not None
-    document = await generated_document(session, "craft", craft.slug)
-    assert document is not None
-    kicker = document.content.units["masthead-kicker"].nodes
-    assert [node["m"] for node in kicker] == ["span", "span"] and kicker[0]["c"] == ["Monograph"]
-    glance = top_units(document, "glance")
-    assert glance[0].tag == "h2"
-    facts = list(itertools.takewhile(lambda unit: unit.tag in ("dt", "dd"), glance[1:]))
-    assert len(facts) >= 4 and [unit.tag for unit in facts] == ["dt", "dd"] * (len(facts) // 2)
-    assert all(unit.claim_ids for unit in facts if unit.tag == "dd")
-    topics = differ_topics(document)
-    assert topics and all(topic[:1].isupper() for topic in topics), topics

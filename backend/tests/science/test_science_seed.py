@@ -1,4 +1,5 @@
 import copy
+import uuid
 from functools import cache
 from typing import Any
 
@@ -9,6 +10,7 @@ from app.research.licences import open_licence
 from app.science.balance import CHECKER_VERSION
 from app.services.claim_seed import claim_seed_plan, load_seed_claims, seed_id
 from app.services.science_seed import SciencePlan, constants_data, load_science_seed, science_seed_plan
+from app.services.science_seed_prune import compound_key, seeded_compounds
 
 HAND_BALANCED = {
     ("ie:ajrakh.process_stage.kut", "iron-acetate"): [1, 2, 1, 1],
@@ -16,6 +18,11 @@ HAND_BALANCED = {
     ("ie:ajrakh.process_stage.indigo-dyeing", "indigo-oxidation"): [2, 1, 2, 2],
     ("ie:machilipatnam-kalamkari.process_stage.mordant-printing-kasim", "iron-acetate"): [1, 2, 1, 1],
 }
+MYROBALAN = "ie:machilipatnam-kalamkari.material.myrobalan-karakkaya"
+TREATMENT = "ie:machilipatnam-kalamkari.process_stage.myrobalan-treatment"
+SECOND_PRINTING = "ie:machilipatnam-kalamkari.process_stage.second-printing"
+COPPER_POT = "ie:ajrakh.tool.copper-dye-pot"
+RED_DYEING = "ie:ajrakh.process_stage.red-dyeing"
 SPECIES_ONLY = {
     ("ie:ajrakh.process_stage.red-dyeing", "alizarin-lake"),
     ("ie:bagh.process_stage.bhatti", "alizarin-lake"),
@@ -52,9 +59,6 @@ def test_every_reaction_balances_to_its_hand_derived_coefficients() -> None:
         row = rows[seed_id("reaction", f"{stage}:{key}")]
         assert (row["balanced"], row["coefficients"], row["equationInput"]) == (False, None, None)
     assert len(rows) == len(HAND_BALANCED) + len(SPECIES_ONLY)
-
-
-def test_the_iron_acetate_equation_is_written_from_its_species() -> None:
     row = next(r for r in plan().rows["reactions"] if r["label"] == "Scrap iron dissolving into iron acetate")
     assert row["equationBalanced"] == "Fe + 2 CH3COOH -> Fe(CH3COO)2 + H2"
     assert [s["compoundId"] for s in row["species"]] == [
@@ -149,9 +153,71 @@ def test_constant_claims_attach_to_concepts_that_exist() -> None:
         assert claim["subjectKey"] in known
 
 
-def test_readings_and_conditions_belong_to_one_seeded_stage() -> None:
-    conditions = {row["id"]: row for row in plan().rows["conditions"]}
-    for reading in plan().rows["readings"]:
-        assert reading["conditionId"] in conditions
-    assert all(row["reactionId"] is None for row in conditions.values())
-    assert len(plan().rows["readings"]) == sum(len(c["readings"]) for c in load_science_seed()["conditions"])
+def use_of(material_key: str, stage_key: str) -> dict[str, Any]:
+    key = f"{stage_key}|USES|{material_key.removeprefix('ie:')}"
+    return next(row for row in plan().rows["stageMaterials"] if row["id"] == seed_id("stage-material", key))
+
+
+def test_a_stage_whose_quote_states_another_role_takes_it_and_the_others_keep_the_material_s() -> None:
+    assert use_of(MYROBALAN, SECOND_PRINTING)["role"] == "DYE"
+    assert use_of(MYROBALAN, TREATMENT)["role"] == "MORDANT"
+
+
+def test_a_tool_a_seeded_stage_uses_is_a_tool_stage_material_of_kind_other() -> None:
+    use = use_of(COPPER_POT, RED_DYEING)
+    assert (use["role"], use["stageId"], use["materialId"]) == (
+        "TOOL",
+        seed_id("stage", RED_DYEING),
+        seed_id("material", COPPER_POT),
+    )
+    assert use["claimId"] is not None
+    tool = next(row for row in plan().rows["materials"] if row["id"] == use["materialId"])
+    assert (tool["name"], tool["kind"], tool["compoundId"]) == (
+        "Copper dye pot and stirring sticks",
+        "OTHER",
+        None,
+    )
+    assert tool["conceptId"] == seed_id("concept", COPPER_POT)
+
+
+def test_a_stage_role_that_is_not_a_material_role_is_refused() -> None:
+    def wrong(science: dict[str, Any]) -> None:
+        science["materials"][MYROBALAN]["stageRoles"] = {SECOND_PRINTING: "COLOURANT"}
+
+    with pytest.raises(InvalidInput, match="COLOURANT"):
+        plan_with(wrong)
+
+
+def test_a_stage_role_for_a_stage_that_does_not_use_the_material_is_refused() -> None:
+    def wrong(science: dict[str, Any]) -> None:
+        science["materials"][MYROBALAN]["stageRoles"] = {RED_DYEING: "DYE"}
+
+    with pytest.raises(InvalidInput, match="no USES edge"):
+        plan_with(wrong)
+
+
+def test_a_tool_listed_among_the_materials_is_refused() -> None:
+    def wrong(science: dict[str, Any]) -> None:
+        science["materials"][COPPER_POT] = {"kind": "OTHER", "role": "INPUT", "compound": None}
+
+    with pytest.raises(InvalidInput, match="is listed among the materials"):
+        plan_with(wrong)
+
+
+def test_a_compound_is_keyed_by_the_slug_of_its_name() -> None:
+    assert compound_key("Iron(II) acetate") == "iron-ii-acetate"
+    assert compound_key("Potassium alum") == "potassium-alum"
+
+    def wrong(science: dict[str, Any]) -> None:
+        science["compounds"][0]["key"] = "ferrous-acetate"
+
+    with pytest.raises(InvalidInput, match="must be keyed iron-ii-acetate"):
+        plan_with(wrong)
+
+
+def test_only_an_unplanned_compound_with_the_seed_id_of_its_name_is_the_seed_s_to_delete() -> None:
+    zinc = seed_id("compound", "zinc-oxide")
+    alizarin = seed_id("compound", "alizarin")
+    curated = uuid.uuid5(uuid.NAMESPACE_URL, "curated-compound:1092")
+    stored = [(zinc, "Zinc oxide"), (alizarin, "Alizarin"), (curated, "Zinc oxide")]
+    assert seeded_compounds(stored, planned={alizarin}) == [zinc]

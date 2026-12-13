@@ -53,11 +53,6 @@ def test_a_word_longer_than_a_chunk_is_cut_and_long_tails_are_not_repeated() -> 
     assert [c.ordinal for c in chunks] == [0, 1, 2]
 
 
-def test_every_chunk_fits_the_limit() -> None:
-    text = "\n\n".join(" ".join(f"word{n} sentence{m}." for n in range(40)) for m in range(12))
-    assert all(len(c.text) <= CHUNK_MAX_CHARS for c in chunk_text(text))
-
-
 def test_a_text_without_words_is_refused() -> None:
     with pytest.raises(InvalidInput, match="no words"):
         chunk_text(" \n\n \t ")

@@ -113,17 +113,18 @@ def test_every_markdown_resource_but_the_index_is_a_guide_beside_the_bar_and_the
     assert {guide.whole for guide in GUIDES.values()} == (markdown - {INDEX_URI}) | made
 
 
-@pytest.mark.parametrize("topic", sorted(SERVED))
-def test_every_guide_is_paged_within_the_size_and_read_back_whole(topic: str) -> None:
-    sheets = guide_sheets(topic)
-    count = len(sheets)
-    assert "".join(sheet.text for sheet in sheets) == GUIDES[topic].text()
-    assert [sheet.page for sheet in sheets] == list(range(1, count + 1))
-    assert [sheet.address for sheet in sheets] == [f"{topic}/{number}" for number in range(1, count + 1)]
-    assert [sheet.next for sheet in sheets] == [*(f"{topic}/{n}" for n in range(2, count + 1)), None]
-    assert {sheet.pages for sheet in sheets} == {count}
-    assert all(len(sheet.text.encode("utf-8")) <= GUIDES[topic].size for sheet in sheets)
-    assert sheets[0].sections[0] == sheets[0].title and all(sheet.sections for sheet in sheets)
+def test_every_guide_is_paged_within_the_size_and_read_back_whole() -> None:
+    for topic in sorted(SERVED):
+        sheets = guide_sheets(topic)
+        count = len(sheets)
+        numbers = range(1, count + 1)
+        assert "".join(sheet.text for sheet in sheets) == GUIDES[topic].text(), topic
+        assert [sheet.page for sheet in sheets] == list(numbers), topic
+        assert [sheet.address for sheet in sheets] == [f"{topic}/{number}" for number in numbers], topic
+        assert [sheet.next for sheet in sheets] == [*(f"{topic}/{n}" for n in range(2, count + 1)), None]
+        assert {sheet.pages for sheet in sheets} == {count}, topic
+        assert all(len(sheet.text.encode("utf-8")) <= GUIDES[topic].size for sheet in sheets), topic
+        assert sheets[0].sections[0] == sheets[0].title and all(sheet.sections for sheet in sheets), topic
 
 
 async def test_a_page_read_as_a_resource_names_where_it_sits_then_holds_its_text() -> None:

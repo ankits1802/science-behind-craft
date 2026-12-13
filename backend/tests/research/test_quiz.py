@@ -19,59 +19,6 @@ from app.research.quiz import (
 from ..contracts.explainer_golden import DOCUMENT, golden_json
 
 WATER_ALUM_CLAIM = "826c1d72"
-DOCUMENT_QUIZ = [
-    (
-        "Outlines where white is required are printed with a carved block and a lime and tree-gum _____.",
-        ["harde", "kut", "mavi", "resist-paste"],
-        3,
-    ),
-    (
-        "Presence of iron in the water supply dulls and darkens the final result; _____, tin or chrome "
-        "deposits help brighten colours.",
-        ["alum", "gach", "indigo", "soft-water"],
-        0,
-    ),
-    (
-        "Ajrakh colours come from _____, madder and iron acetate.",
-        ["gach", "indigo", "kut", "resist-paste"],
-        1,
-    ),
-    (
-        "Areas where black is required are printed with _____ paste, usually an infill (datla) between "
-        "khariyanu outlines.",
-        ["alizarin", "harde", "kut", "mavi"],
-        2,
-    ),
-    (
-        "Ajrakh printing got concentrated where extra _____ was available.",
-        ["gach", "indigo", "resist-paste", "soft-water"],
-        3,
-    ),
-    (
-        "_____ with alum is printed where larger red areas are required (red ground gudh or mavi infill); the "
-        "clay and millet resist indigo while the alum acts as mordant.",
-        ["gach", "harde", "kut", "resist-paste"],
-        0,
-    ),
-    (
-        "Printed on _____-treated cloth, kut develops a deep fast chocolate-black as iron reacts with the "
-        "tannic acid.",
-        ["alizarin", "alum", "harde", "mavi"],
-        2,
-    ),
-    (
-        "Pa, a smooth paste of alum in tamarind-seed paste, is printed with blocks patterned for the _____ "
-        "areas where red is required.",
-        ["alizarin", "indigo", "mavi", "soft-water"],
-        2,
-    ),
-    (
-        "_____ crystals or steeped madder roots are heated in a copper pot; dyeing the purest reds continues "
-        "for up to four hours.",
-        ["alizarin", "alum", "indigo", "soft-water"],
-        0,
-    ),
-]
 
 
 def document() -> Explainer:
@@ -110,16 +57,6 @@ ALUM = sentence("a", "Alum fixes the red.", [("Alum", "alum")], "c1", "Alum fixe
 MADDER = sentence("b", "Madder gives the red.", [("Madder", "madder")], "c2")
 INDIGO = sentence("c", "Indigo gives the blue.", [("Indigo", "indigo")], "c3")
 LIME = sentence("d", "Lime is used in the vat.", [("Lime", "lime")], "c4")
-
-
-def test_the_document_quiz_blanks_its_own_sentences_with_terms_of_other_claims() -> None:
-    quiz = explainer_quiz(document(), visible_claim_ids=every_claim(document()))
-    assert quiz is not None
-    found = [(q.prompt, [o.term_key for o in q.options], q.answer) for q in quiz.quiz.questions]
-    assert found == DOCUMENT_QUIZ
-    texts = {s.text for sec in document().sections for b in sec.blocks for s in b.cited_sentences()}
-    assert all(o.sentence.text in texts for q in quiz.quiz.questions for o in q.options)
-    assert quiz.answer_id == document().answer_id and quiz.language == "en"
 
 
 def test_a_quiz_answer_whose_claim_is_no_longer_shown_is_dropped() -> None:

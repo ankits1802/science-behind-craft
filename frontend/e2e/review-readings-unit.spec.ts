@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import { envelopeLine, rangeLine, READING_ACTIONS, readingLine, readingTitle, stageLine } from "@/lib/readingReviewView";
 import { reviewQueuePageShape, type ReadingItem } from "@/lib/reviewQueueContract";
-import { KIND_LABELS, KIND_NOUNS, kindTabs } from "@/lib/reviewQueueView";
 import { parseShape } from "@/lib/shape";
 
 const READING = {
@@ -56,9 +55,7 @@ test("in production a kind this page does not know yet is left out of the tabs a
   expect(page.items.map((each) => each.kind)).toEqual(["READINGS"]);
 });
 
-test("the readings tab carries its count and its own names", () => {
-  expect(kindTabs(parseShape(reviewQueuePageShape, PAGE)).at(-1)?.label).toBe("Readings (1)");
-  expect([KIND_LABELS.READINGS, KIND_NOUNS.READINGS]).toEqual(["Readings", "Reading outside its range"]);
+test("a reading outside its range is approved or rejected, never edited", () => {
   expect(READING_ACTIONS).toEqual(["approve", "reject"]);
 });
 

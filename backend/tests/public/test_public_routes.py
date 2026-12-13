@@ -1,6 +1,4 @@
 import uuid
-from datetime import UTC, datetime
-from types import SimpleNamespace
 from typing import Any
 
 import httpx
@@ -12,7 +10,6 @@ from app.core import rate_limit
 from app.core.db import get_session
 from app.core.deps import SIGN_IN_DETAIL
 from app.core.http_cache import PRIVATE_NO_CACHE, PUBLIC_READ_CACHE
-from app.core.rate_limit import PUBLIC_READS_PER_WINDOW
 from app.main import create_app
 from app.models import User
 
@@ -40,14 +37,6 @@ PUBLIC_READS = (
     SUMMARY,
 )
 ASSET_READS = ("/api/map/layers/soil-ph-0-5cm", f"/api/rivers/{OUTLET}", "/api/molecules/6293/conformer")
-PAGE_VIEW_READS = (
-    f"/api/crafts/{AJRAKH}/page",
-    f"/api/crafts/{AJRAKH}/region",
-    f"/api/crafts/{AJRAKH}/shared-science",
-    "/api/map/layers",
-    f"/api/crafts/{AJRAKH}/field-voices",
-    *(["/api/terms/kut"] * 5),
-)
 CLAIM_READS = {
     f"/api/crafts/{AJRAKH}/page": "craft_page_records",
     f"/api/crafts/{AJRAKH}/shared-science": "craft_shared_science",
@@ -60,7 +49,6 @@ CLAIM_READS = {
 READER_KEYS = ("email", "userId", "askedBy", "createdById", "ipHash", "passwordHash", "accessToken")
 SUMMARY_CACHE = "public, max-age=86400"
 ROUTE_LIMIT = 5
-MOMENT = datetime(2026, 11, 22, 10, 5, tzinfo=UTC)
 STUDENT = User(id=uuid.UUID(int=7), name="Asha", email="asha@example.com", role="STUDENT")
 RESEARCHER = User(id=uuid.UUID(int=8), name="Ravi", email="ravi@example.com", role="RESEARCHER")
 
@@ -102,32 +90,22 @@ def shown(response: httpx.Response) -> Any:
 
 @pytest.mark.usefixtures("stored")
 @pytest.mark.parametrize("path", PUBLIC_READS)
-def test_an_anonymous_reader_gets_exactly_what_a_student_gets(path: str) -> None:
-    anonymous = reader_client(None).get(path)
+def test_an_anonymous_read_is_the_student_s_publicly_cached_and_a_signed_in_read_stays_private(
+    path: str,
+) -> None:
+    client = reader_client(None)
+    anonymous = client.get(path)
     student = reader_client(STUDENT).get(path)
     assert (anonymous.status_code, student.status_code) == (200, 200), path
     assert shown(anonymous) == shown(student)
     assert not set(READER_KEYS) & _keys(shown(anonymous))
-
-
-@pytest.mark.usefixtures("stored")
-@pytest.mark.parametrize("path", PUBLIC_READS)
-def test_anonymous_reads_are_public_short_lived_and_revalidated(path: str) -> None:
-    client = reader_client(None)
-    first = client.get(path)
-    assert first.headers["cache-control"] == (SUMMARY_CACHE if path == SUMMARY else PUBLIC_READ_CACHE)
-    if path != SUMMARY:
-        assert "Authorization" in first.headers["vary"]
-    again = client.get(path, headers={"If-None-Match": first.headers["etag"]})
+    assert anonymous.headers["cache-control"] == (SUMMARY_CACHE if path == SUMMARY else PUBLIC_READ_CACHE)
+    again = client.get(path, headers={"If-None-Match": anonymous.headers["etag"]})
     assert (again.status_code, again.content) == (304, b"")
-
-
-@pytest.mark.usefixtures("stored")
-@pytest.mark.parametrize("path", [path for path in PUBLIC_READS if path != SUMMARY])
-def test_signed_in_reads_stay_private(path: str) -> None:
-    response = reader_client(STUDENT).get(path)
-    assert response.headers["cache-control"] == PRIVATE_NO_CACHE
-    assert "Authorization" in response.headers["vary"]
+    if path != SUMMARY:
+        assert "Authorization" in anonymous.headers["vary"]
+        assert student.headers["cache-control"] == PRIVATE_NO_CACHE
+        assert "Authorization" in student.headers["vary"]
 
 
 @pytest.mark.parametrize(
@@ -179,28 +157,6 @@ def test_anonymous_reads_are_limited_per_address_and_signed_in_reads_are_not(
     assert reader_client(STUDENT).get("/api/map/crafts").status_code == 200
 
 
-async def test_the_limit_counts_each_address_on_its_own() -> None:
-    def visitor(address: str) -> Any:
-        return SimpleNamespace(client=SimpleNamespace(host=address), headers={})
-
-    async def read(connection: Any) -> bool:
-        return (await rate_limit.public_read_attempt(connection, now=MOMENT))[0]
-
-    first, second = visitor("203.0.113.5"), visitor("198.51.100.7")
-    assert [await read(first) for _ in range(PUBLIC_READS_PER_WINDOW)] == [True] * PUBLIC_READS_PER_WINDOW
-    assert await read(first) is False
-    assert await read(second) is True
-
-
-@pytest.mark.usefixtures("stored")
-def test_one_address_reads_a_campus_worth_of_kutch_ajrakh_pages_in_a_window() -> None:
-    assert len(PAGE_VIEW_READS) <= rate_limit.COUNTED_READS_PER_PAGE_VIEW
-    client = reader_client(None)
-    for _ in range(rate_limit.CAMPUS_PAGE_VIEWS_PER_WINDOW):
-        for path in (*PAGE_VIEW_READS, *ASSET_READS):
-            assert client.get(path).status_code == 200, path
-
-
 @pytest.mark.usefixtures("stored")
 def test_long_cached_reads_are_answered_after_the_page_allowance_is_spent(
     monkeypatch: pytest.MonkeyPatch,
@@ -225,8 +181,3 @@ def test_long_cached_reads_are_limited_per_address_in_a_bucket_of_their_own(
     assert int(refused.headers["retry-after"]) >= 1
     assert client.get("/api/map/crafts").status_code == 200
     assert reader_client(STUDENT).get(ASSET_READS[0]).status_code == 200
-
-
-def test_an_address_reads_ten_long_cached_assets_for_every_counted_read() -> None:
-    assert rate_limit.PUBLIC_ASSET_READS_PER_WINDOW == 9000
-    assert rate_limit.SERVER_ASSET_READS_PER_WINDOW == 90_000

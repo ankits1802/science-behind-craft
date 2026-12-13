@@ -1,6 +1,5 @@
 import hashlib
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -18,7 +17,6 @@ from app.services.dataset_cells import checked_cells
 from app.services.dataset_registry import dataset_record, sync_registry
 
 from ..knowledge_writes.fakes import FakeFetcher, page
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -27,12 +25,6 @@ LANDING = "https://example.org/artisans"
 CSV = b"district,artisans\nKachchh,1200\nBidar,640\n"
 CODE = "KV_TEST_ARTISANS_DB"
 CHELSA = "CHELSA_2_1_1981_2010"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def person(session: AsyncSession, role: str = "RESEARCHER") -> User:

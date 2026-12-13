@@ -729,7 +729,7 @@ The critic's brief (plan section 7).
 | Reading and matching quotes | `tools/tests/test_curation_reading.py` |
 | Migrating a dossier and its pictures | `tools/tests/test_curation_migrate_and_pictures.py` |
 | Every committed dossier passes | `tools/curation/check.py --check-index`, run in Backend checks |
-| The import, superseding and idempotence | `backend/tests/curation/test_curation_import_plan.py` and `backend/tests/db/test_curation_import_db.py` |
+| The import, superseding and idempotence | `backend/tests/curation/test_curation_import_plan.py` and `backend/tests/db/test_curation_import_db.py`; every committed dossier imported again changes nothing in `backend/tests/db/test_dossier_export_db.py` |
 | A file behind approved structure is not imported, and a live differing fact's flag is kept | `backend/tests/curation/test_curation_approvals.py`, `backend/tests/db/test_structure_export_db.py` and `backend/tests/db/test_sources_differ_db.py` |
 | A retired dossier leaves no places, GI, price or workforce rows | `backend/tests/db/test_seed_retirement_db.py` |
 | Category dossiers | `backend/tests/curation/test_category_dossiers.py` and `backend/tests/db/test_category_import_db.py` |

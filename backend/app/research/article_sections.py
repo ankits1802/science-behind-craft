@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import uuid
-from html import escape
 from typing import Literal, Self
 
 from pydantic import Field, model_validator
@@ -16,7 +15,6 @@ __all__ = [
     "SECTION_SUBJECT_KINDS",
     "ArticleSection",
     "SectionSentence",
-    "tagged_section",
 ]
 
 ARTICLE_SECTION_SCHEMA_VERSION = 1
@@ -47,16 +45,3 @@ class ArticleSection(ContractModel):
     version: int = Field(ge=1)
     status: SectionStatus
     sentences: list[SectionSentence] = Field(min_length=1)
-
-
-def tagged_section(section: ArticleSection) -> str:
-    body = " ".join(_tagged_sentence(sentence) for sentence in section.sentences)
-    return (
-        f'<section {section.subject_kind}="{section.subject_slug}" field="{section.field.lower()}" '
-        f'version="{section.version}">{body}</section>'
-    )
-
-
-def _tagged_sentence(sentence: SectionSentence) -> str:
-    marks = " ".join(f"[c:{claim_id}]" for claim_id in sentence.claim_ids)
-    return f"{escape(sentence.text, quote=False)} {marks}"

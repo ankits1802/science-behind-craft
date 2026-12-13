@@ -3,7 +3,6 @@ import { expect, test } from "@playwright/test";
 import type { LayerReview } from "@/lib/layerReviewContract";
 import { boundsLine, layerClassLabel, layerTerms, simplificationLine, sizeLine, valueLine } from "@/lib/layerReviewView";
 import { reviewQueuePageShape, type LayerItem } from "@/lib/reviewQueueContract";
-import { KIND_LABELS, KIND_NOUNS, kindTabs } from "@/lib/reviewQueueView";
 import { parseShape } from "@/lib/shape";
 
 const DATASET = {
@@ -72,11 +71,6 @@ test("a map layer proposal from the server is read with its record, plan and bou
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [wrong] })).toThrow();
   const missing = { ...ITEM, layer: { ...REVIEW, bounds: { west: 69.75, south: 22.5, east: 72.5 } } };
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [missing] })).toThrow();
-});
-
-test("the map layers tab carries its count and its own names", () => {
-  expect(kindTabs(parseShape(reviewQueuePageShape, PAGE)).at(-1)?.label).toBe("Map layers (1)");
-  expect([KIND_LABELS.LAYERS, KIND_NOUNS.LAYERS]).toEqual(["Map layers", "Map layer proposal"]);
 });
 
 test("a layer's lines say its class, simplification, values, size and span", () => {

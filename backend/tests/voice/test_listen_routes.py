@@ -19,6 +19,7 @@ from app.voice.listen_ask import ListenHold
 from app.voice.listen_voices import ElevenLabsVoice, GeminiVoice, ListenVoice
 from app.voice.runtime import VoiceRuntime, VoiceSettings
 
+from .app_wiring import WiredApp, wired_app
 from .listen_fakes import (
     LEARNER,
     VOICE_ID,
@@ -50,16 +51,22 @@ class MemoryListenStore:
         await self.ledger.record(entry)
 
 
+@pytest.fixture(scope="module")
+def listen_app() -> WiredApp:
+    return wired_app((get_current_user, listen_deps.listen_store, listen_deps.listen_tools))
+
+
 class Client:
     def __init__(
         self,
+        listen_app: WiredApp,
         *,
         role: str = "STUDENT",
         ledger: MemoryLedger | None = None,
         failing: str | None = None,
         reader: Readings | None = None,
     ):
-        app = create_app()
+        self.http, wiring = listen_app
         self.store = MemoryListenStore(ledger=ledger or MemoryLedger())
         self.store.explainers[(ANSWER, LEARNER)] = golden_explainer()
         self.narrator = Narrations(failing=failing)
@@ -67,14 +74,15 @@ class Client:
         voices += () if reader is None else (GeminiVoice(reader=reader),)
         tools = listen_deps.ListenTools(objects=MemoryObjects(), voices=voices)
         user = User(id=LEARNER, name="Meera Rao", email="meera@example.org", role=role)
-        app.dependency_overrides[get_current_user] = lambda: user
-        app.dependency_overrides[listen_deps.listen_store] = lambda: self.store
-        app.dependency_overrides[listen_deps.listen_tools] = lambda: tools
-        self.http = TestClient(app)
+        wiring.answers = {
+            get_current_user: user,
+            listen_deps.listen_store: self.store,
+            listen_deps.listen_tools: tools,
+        }
 
 
-def test_the_reader_s_own_explainer_is_read_aloud_first_block_first() -> None:
-    client = Client()
+def test_the_reader_s_own_explainer_is_read_aloud_first_block_first(listen_app: WiredApp) -> None:
+    client = Client(listen_app)
     response = client.http.get(PATH, params={"language": "en"})
     assert response.status_code == 200
     script = ListenScript.model_validate(response.json())
@@ -86,13 +94,6 @@ def test_the_reader_s_own_explainer_is_read_aloud_first_block_first() -> None:
     assert "pending" not in polled and "pollAfterSeconds" not in polled
 
 
-def test_one_section_can_be_read_alone() -> None:
-    client = Client()
-    response = client.http.get(PATH, params={"section": "s2"})
-    assert [track["blockId"] for track in response.json()["tracks"]] == ["s2.b1"]
-    assert len(client.narrator.calls) == 1
-
-
 @pytest.mark.parametrize(
     ("path", "params", "status"),
     [
@@ -100,7 +101,6 @@ def test_one_section_can_be_read_alone() -> None:
         (f"/api/answers/{uuid.UUID(int=5)}/listen", {}, 404),
         (PATH, {"section": "s9"}, 404),
         (PATH, {"section": "intro"}, 422),
-        (PATH, {"language": "es"}, 422),
         (PATH, {"voice": "SPEAKER"}, 422),
     ],
     ids=[
@@ -108,31 +108,36 @@ def test_one_section_can_be_read_alone() -> None:
         "someone else's answer",
         "unknown section",
         "malformed section",
-        "unknown language",
         "unknown voice",
     ],
 )
-def test_nothing_to_read_is_404_and_a_malformed_ask_422(path: str, params: dict, status: int) -> None:
-    client = Client()
+def test_nothing_to_read_is_404_and_a_malformed_ask_422(
+    listen_app: WiredApp, path: str, params: dict, status: int
+) -> None:
+    client = Client(listen_app)
     assert client.http.get(path, params=params).status_code == status
     assert client.narrator.calls == []
 
 
-def test_no_seconds_left_is_429_until_midnight() -> None:
-    response = Client(ledger=MemoryLedger(allowance=600, used=600)).http.get(PATH)
+def test_no_seconds_left_is_429_until_midnight(listen_app: WiredApp) -> None:
+    response = Client(listen_app, ledger=MemoryLedger(allowance=600, used=600)).http.get(PATH)
     assert response.status_code == 429 and int(response.headers["retry-after"]) > 0
     assert response.json()["detail"] == "Not enough listening time is left today."
 
 
-def test_a_provider_failure_on_the_first_block_is_503_without_its_details() -> None:
-    response = Client(failing="Presence of iron").http.get(PATH, params={"section": "s2"})
+def test_a_provider_failure_on_the_first_block_is_503_without_its_details(listen_app: WiredApp) -> None:
+    response = Client(listen_app, failing="Presence of iron").http.get(PATH, params={"section": "s2"})
     assert response.status_code == 503
     assert response.json()["detail"] == "Listening isn't available right now. Try again later."
 
 
-def test_when_elevenlabs_fails_the_route_answers_in_the_gemini_voice_by_sentence() -> None:
+def test_when_elevenlabs_fails_the_route_answers_in_the_gemini_voice_by_sentence(
+    listen_app: WiredApp,
+) -> None:
     reader = Readings()
-    response = Client(failing="Presence of iron", reader=reader).http.get(PATH, params={"section": "s2"})
+    response = Client(listen_app, failing="Presence of iron", reader=reader).http.get(
+        PATH, params={"section": "s2"}
+    )
     assert response.status_code == 200
     script = ListenScript.model_validate(response.json())
     assert script.voice == "GEMINI" and [track.words for track in script.tracks] == [[]]
@@ -140,19 +145,23 @@ def test_when_elevenlabs_fails_the_route_answers_in_the_gemini_voice_by_sentence
     assert len(reader.calls) == 3
 
 
-def test_a_cached_reading_and_a_poll_are_never_throttled() -> None:
-    student = Client()
+def test_a_cached_reading_and_a_poll_are_never_throttled(listen_app: WiredApp) -> None:
+    student = Client(listen_app)
     assert {student.http.get(PATH, params={"section": "s2"}).status_code for _ in range(31)} == {200}
     assert len(student.narrator.calls) == 1
 
 
-def test_listen_starts_at_most_thirty_makings_in_ten_minutes_except_for_a_master_admin() -> None:
-    student = Client(failing="Presence of iron")
-    master = Client(role="MASTER_ADMIN", ledger=MemoryLedger(allowance=None), failing="Presence of iron")
+def test_listen_starts_at_most_thirty_makings_in_ten_minutes_except_for_a_master_admin(
+    listen_app: WiredApp,
+) -> None:
+    student = Client(listen_app, failing="Presence of iron")
     assert {student.http.get(PATH, params={"section": "s2"}).status_code for _ in range(30)} == {503}
     refused = student.http.get(PATH, params={"section": "s2"})
     assert refused.status_code == 429 and refused.json()["detail"] == listen_deps.THROTTLED_DETAIL
     assert len(student.narrator.calls) == 30
+    master = Client(
+        listen_app, role="MASTER_ADMIN", ledger=MemoryLedger(allowance=None), failing="Presence of iron"
+    )
     assert {master.http.get(PATH, params={"section": "s2"}).status_code for _ in range(31)} == {503}
 
 

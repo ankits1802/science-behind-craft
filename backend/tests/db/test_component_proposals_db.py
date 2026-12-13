@@ -13,7 +13,7 @@ from app.services.component_proposals import propose_component
 from app.services.open_work import list_open_work
 from app.services.task_reservations import claim_task
 
-from .open_work_seed import NOW, PROFESSOR, RESEARCHER, SITE, SLUG, WHAT_IF, opened_session
+from .open_work_seed import NOW, RESEARCHER, SITE, SLUG, WHAT_IF, opened_session
 
 pytestmark = pytest.mark.db
 
@@ -85,12 +85,6 @@ async def test_a_new_component_waits_for_review_and_closes_the_task_it_completes
     assert MOLECULES_TASK not in [task.key for task in work.tasks]
     with pytest.raises(InvalidInput, match="already waits"):
         await propose_component(session, await person(session, RESEARCHER), draft(), now=NOW)
-
-
-async def test_a_professor_s_proposal_is_approved_at_once(session: AsyncSession) -> None:
-    stored = await propose_component(session, await person(session, PROFESSOR), draft(), now=NOW)
-    row = await session.get(ComponentProposal, stored.proposal_id)
-    assert row is not None and (row.status, row.reviewedById, row.reviewedAt) == ("APPROVED", PROFESSOR, NOW)
 
 
 async def test_a_subject_link_extends_the_component_it_names(session: AsyncSession) -> None:

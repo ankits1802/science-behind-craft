@@ -10,7 +10,6 @@ from app.planner.plans import effective_mode, retrieval_plan
 from app.research.crafts import craft_block
 from app.research.planning import FacetCoverage
 from app.research.retrieval import KnowledgeHits
-from app.research.structured import schema_problems
 from app.research.untrusted import UNTRUSTED_TAG
 
 from ..research.fixtures import AJRAKH
@@ -26,16 +25,6 @@ async def test_the_plan_schema_offers_only_registered_values() -> None:
     assert facet["type"]["enum"] == list(CONCEPT_TYPES)
     assert schema["properties"]["queries"]["items"]["properties"]["tier"]["enum"] == ["T3", "T4"]
     assert schema["properties"]["queries"]["items"]["properties"]["facetIndex"]["enum"] == list(range(8))
-    assert schema_problems(schema) == []
-    assert schema["required"] == [
-        "intent",
-        "needsRegion",
-        "facets",
-        "queries",
-        "nativeQueries",
-        "nativeCraftName",
-        "englishQuestion",
-    ]
 
 
 async def test_the_question_reaches_the_model_only_as_untrusted_data() -> None:
@@ -51,13 +40,6 @@ async def test_the_question_reaches_the_model_only_as_untrusted_data() -> None:
         "Kutch Ajrakh (slug Kutch-Ajrakh)\n</untrusted_source>"
     )
     assert "Queries: at most 12" in call["user"]
-
-
-async def test_a_fenced_reply_is_read_and_degradation_is_carried() -> None:
-    model = FakeModel(["```json\n" + json.dumps(TWO_FACET_PLAN) + "\n```"], degraded=True)
-    draft = await draft_plan(model, request("DEEP"))
-    assert [facet.target for facet in draft.facets] == ["alum", "mordant binding"]
-    assert draft.degraded is True
 
 
 async def test_an_unusable_reply_is_retried_once_then_refused() -> None:
@@ -122,17 +104,6 @@ async def test_verified_never_plans_live_research() -> None:
         request("VERIFIED"), draft, [OPEN, OPEN.model_copy(update={"facet_index": 1})], mode="VERIFIED"
     )
     assert (plan.tiers, plan.queries, plan.max_fetches) == (["T0", "T1"], [], 0)
-
-
-async def test_an_open_facet_without_a_query_gets_one_from_the_craft_and_target() -> None:
-    only_first = {**TWO_FACET_PLAN, "queries": [TWO_FACET_PLAN["queries"][0]]}
-    draft = await draft_plan(model_for(only_first), request())
-    open_both = [FacetCoverage(facet_index=0), FacetCoverage(facet_index=1)]
-    plan = retrieval_plan(request(), draft, open_both, mode="HYBRID")
-    assert [(q.tier, q.query.text) for q in plan.queries] == [
-        ("T3", "Ajrakh alum mordant"),
-        ("T3", "Kutch Ajrakh mordant binding"),
-    ]
 
 
 async def test_queries_carrying_personal_or_withheld_terms_are_left_out() -> None:

@@ -1,7 +1,6 @@
 import { expect, test } from "@playwright/test";
 
 import { decisionBody, reviewQueuePageShape, type StageItem } from "@/lib/reviewQueueContract";
-import { KIND_LABELS, KIND_NOUNS, kindTabs } from "@/lib/reviewQueueView";
 import { parseShape } from "@/lib/shape";
 import { CHOOSE_PLACE, placementOf, placeOptions, placeProblem, stageFactsLine, stageSources } from "@/lib/stageReviewView";
 
@@ -53,12 +52,6 @@ test("a process stage answers found is read with its processes and facts, and a 
   expect([item.kind, item.stage.name, item.stage.processes[0].stages.map((stage) => stage.name)]).toEqual(["STAGES", "Drying in the sun", ["Soaking", "Printing"]]);
   const untold = { ...ITEM, stage: { ...ITEM.stage, processes: [{ id: PROCESS, name: "Process", stages: [{ id: SOAK, ordinal: "1", name: "Soaking" }] }] } };
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [untold] })).toThrow();
-});
-
-test("the stages tab is named and counted with the other kinds", () => {
-  const page = parseShape(reviewQueuePageShape, PAGE);
-  expect([KIND_LABELS.STAGES, KIND_NOUNS.STAGES]).toEqual(["Process stages", "Process stage"]);
-  expect(kindTabs(page).map((tab) => tab.label)).toEqual(["All (1)", "Facts (0)", "Testimony (0)", "Structure (0)", "Process stages (1)"]);
 });
 
 test("a stage is placed first or after a numbered stage of its process", () => {

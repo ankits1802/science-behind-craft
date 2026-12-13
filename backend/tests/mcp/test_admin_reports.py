@@ -21,8 +21,6 @@ SITE = "https://kalavigyan.example"
 NO_SESSION: Any = None
 NOW = datetime(2026, 11, 23, 6, 0, tzinfo=UTC)
 ANSWER = uuid.UUID("0d000000-0000-4000-8000-0000000000a1")
-READ_ONLY = {"readOnlyHint": True, "destructiveHint": False, "openWorldHint": False}
-ARGUMENT_NAMES = {"report", "craft_slug", "since", "answer_id", "days", "cursor", "limit"}
 SEVEN = [{"n": n} for n in range(7)]
 CUT_SAID = " Lists longer than 20 are cut to their first 20; an item's cut gives each one's full length."
 PAGE_SAID = " This page stops at 8 rows to keep the reply small; next_cursor goes on from there."
@@ -48,28 +46,11 @@ def context(*scopes: str, role: str | None = None) -> ToolContext:
     )
 
 
-async def listed(tool_context: ToolContext) -> dict[str, dict[str, Any]]:
-    reply = await answer({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, tool_context)
-    assert reply is not None and "result" in reply, reply
-    return {tool["name"]: tool for tool in reply["result"]["tools"]}
-
-
 async def called(arguments: dict[str, Any], tool_context: ToolContext) -> dict[str, Any]:
     params = {"name": "admin_reports", "arguments": arguments}
     reply = await answer({"jsonrpc": "2.0", "id": 2, "method": "tools/call", "params": params}, tool_context)
     assert reply is not None and "result" in reply, reply
     return reply["result"]
-
-
-async def test_the_reports_are_listed_only_to_a_connection_with_the_review_scope() -> None:
-    assert "admin_reports" not in await listed(context("read"))
-    assert "admin_reports" not in await listed(context("read", "ask", "contribute"))
-    tool = (await listed(context("read", "review")))["admin_reports"]
-    assert tool["annotations"] == {"title": tool["title"], **READ_ONLY}
-    assert tool["_meta"]["kalavigyan/group"] == "admin"
-    assert set(tool["inputSchema"]["properties"]) == ARGUMENT_NAMES
-    assert tool["inputSchema"]["required"] == ["report"]
-    assert len(tool["description"]) <= 520
 
 
 @pytest.mark.parametrize("role", ["RESEARCHER", "PROFESSOR"])
@@ -81,12 +62,6 @@ async def test_an_account_below_admin_is_refused_even_with_the_review_scope(role
 async def test_the_tool_itself_refuses_a_connection_with_no_account() -> None:
     with pytest.raises(InvalidInput, match="for Admins and Master Admins"):
         await REPORT_TOOLS[0].run(context("read", "review"), AdminReportArguments(report="evaluations"))
-
-
-async def test_an_admin_without_the_review_scope_is_refused_before_the_tool_runs() -> None:
-    result = await called({"report": "evaluations"}, context("read", role="ADMIN"))
-    assert result["isError"] is True
-    assert "review scope" in result["content"][0]["text"]
 
 
 @pytest.mark.parametrize("role", ["ADMIN", "MASTER_ADMIN"])

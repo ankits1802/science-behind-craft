@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import { CHANGES_SHOWN, changeLine, layoutActions, placeLine, subjectLine, versionLine } from "@/lib/layoutReviewView";
 import { reviewQueuePageShape, type LayoutItem, type LayoutReview } from "@/lib/reviewQueueContract";
-import { KIND_LABELS, KIND_NOUNS, kindTabs } from "@/lib/reviewQueueView";
 import { parseShape } from "@/lib/shape";
 
 const HERO = { ref: "kutch-ajrakh/pictures/i01", chapter: "glance", order: 1, role: "HERO", crop: { x: 0.1, y: 0, width: 0.8, height: 1 }, size: "BLEED", caption: null };
@@ -54,11 +53,6 @@ test("a layout proposal from the server is read with its changes, and an unknown
   expect(item.layout.changes[1].after).toEqual(MOVED);
   const wrong = { ...ITEM, layout: { ...REVIEW, changes: [{ ref: "x", change: "SWAPPED", before: null, after: null }] } };
   expect(() => parseShape(reviewQueuePageShape, { ...PAGE, items: [wrong] })).toThrow();
-});
-
-test("the layouts tab carries its count and its own names", () => {
-  expect(kindTabs(parseShape(reviewQueuePageShape, PAGE)).at(-1)?.label).toBe("Layouts (1)");
-  expect([KIND_LABELS.LAYOUTS, KIND_NOUNS.LAYOUTS]).toEqual(["Layouts", "Layout proposal"]);
 });
 
 test("a proposal built on an older version can only be rejected", () => {

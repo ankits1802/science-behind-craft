@@ -68,35 +68,11 @@ def answered(outcome: Any, seen: list[tuple[SourceProposal, str, str]]) -> Any:
     return source_proposed
 
 
-async def test_propose_source_is_listed_as_a_write_needing_the_contribute_scope() -> None:
-    reply = await answer({"jsonrpc": "2.0", "id": 1, "method": "tools/list"}, context(None))
-    assert reply is not None
-    (tool,) = [tool for tool in reply["result"]["tools"] if tool["name"] == "propose_source"]
-    assert tool["annotations"] == {
-        "title": "Propose a source for a fact",
-        "readOnlyHint": False,
-        "destructiveHint": False,
-        "openWorldHint": False,
-    }
-    assert tool["inputSchema"]["required"] == ["proposal"]
-    assert mcp_source_tools.PROPOSE_SOURCE.scope == CONTRIBUTE_SCOPE
-
-
-@pytest.mark.parametrize(
-    ("tool_context", "said"),
-    [
-        (context(None), "needs a signed-in connection"),
-        (context("RESEARCHER", frozenset({READ_SCOPE})), "needs the contribute scope"),
-        (context("VISITOR"), "needs a signed-in account"),
-    ],
-)
-async def test_a_source_without_sign_in_scope_or_rank_is_a_tool_error(
-    monkeypatch: pytest.MonkeyPatch, tool_context: ToolContext, said: str
-) -> None:
+async def test_an_account_of_no_known_role_cannot_propose_a_source(monkeypatch: pytest.MonkeyPatch) -> None:
     seen: list[tuple[SourceProposal, str, str]] = []
     monkeypatch.setattr(mcp_source_tools, "source_proposed", answered(REPLY, seen))
-    result = await call({"proposal": PROPOSAL}, tool_context)
-    assert result["isError"] is True and said in result["content"][0]["text"]
+    result = await call({"proposal": PROPOSAL}, context("VISITOR"))
+    assert result["isError"] is True and "needs a signed-in account" in result["content"][0]["text"]
     assert seen == []
 
 

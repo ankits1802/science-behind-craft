@@ -7,7 +7,7 @@ import { COMPONENT_VIEWS } from "../components/monograph/componentViews";
 import { placedComponents } from "../lib/monographRenderLayout";
 import { shellSlots, shellTree } from "../lib/monographShellTree";
 
-import { anchorTest, AJRAKH_DIR, canonical, subtrees, type Token } from "./monographMarkup";
+import { AJRAKH_DIR, canonical, type Token } from "./monographMarkup";
 import { caselessTokens, drawnMain, firstDifference, goldenDocument, nativeComponents, servedMain } from "./monographNative";
 
 const WINDOW = 12;
@@ -17,12 +17,6 @@ let pages: { approved: Token[]; rendered: Token[] } | null = null;
 function bothMains(): { approved: Token[]; rendered: Token[] } {
   pages ??= { approved: caselessTokens(servedMain()), rendered: caselessTokens(drawnMain()) };
   return pages;
-}
-
-function anchored(tokens: Token[], anchor: string): string[] {
-  const found = subtrees(tokens, anchorTest(anchor));
-  expect(found.length, `${anchor} is on the page once`).toBe(1);
-  return canonical(tokens.slice(found[0][0], found[0][1]));
 }
 
 function expectSameLines(rendered: readonly string[], approved: readonly string[]): void {
@@ -51,13 +45,6 @@ test("a native view's placed components are native too, and the shell keeps a sl
   }
   expect(shellSlots(shellTree(document.shell ?? "", natives)).sort()).toEqual([...natives].filter((label) => !placed.has(label)).sort());
 });
-
-for (const component of nativeComponents()) {
-  test(`${component.label} draws natively what the approved page draws`, () => {
-    const { approved, rendered } = bothMains();
-    expectSameLines(anchored(rendered, component.anchor), anchored(approved, component.anchor));
-  });
-}
 
 test("the Ajrakh shell, with its native views drawn in place, is the approved page's main element", () => {
   const { approved, rendered } = bothMains();

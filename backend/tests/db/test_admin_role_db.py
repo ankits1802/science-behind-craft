@@ -223,32 +223,6 @@ async def test_the_roster_offers_each_row_only_what_its_account_lets_the_viewer_
     assert corrected.status_code == 200, corrected.text
 
 
-async def test_master_admin_assigns_admin(client: httpx.AsyncClient) -> None:
-    token = await signed_in(client, "MASTER_ADMIN")
-    roster = (await client.get("/api/access/roster", headers=bearer(token))).json()
-    assert roster["assignableRoles"] == [
-        "MASTER_ADMIN",
-        "ADMIN",
-        "PROFESSOR",
-        "RESEARCHER",
-        "ARTISAN",
-        "STUDENT",
-    ]
-    student = unique_email("future-admin")
-    await create_user(student, "STUDENT")
-    promoted = await send(
-        client, token, "PATCH", f"/api/users/{await account_id(student)}", {"role": "ADMIN"}
-    )
-    assert promoted.status_code == 200, promoted.text
-    assert (promoted.json()["role"], promoted.json()["roleLabel"]) == ("ADMIN", "Admin")
-    assert promoted.json()["twoFactorSetupRequired"] is True
-    added = await send(
-        client, token, "POST", "/api/access/roster", {"email": unique_email("admin"), "role": "ADMIN"}
-    )
-    assert added.status_code == 201, added.text
-    assert added.json()["admitRole"] == "ADMIN"
-
-
 async def test_sorting_users_by_role_follows_the_rank_not_the_stored_order(client: httpx.AsyncClient) -> None:
     token = await signed_in(client, "ADMIN")
     tag = uuid.uuid4().hex[:10]

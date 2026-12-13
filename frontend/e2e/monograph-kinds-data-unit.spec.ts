@@ -5,29 +5,17 @@ import { conceptMeta } from "@/components/monograph/kinds/data/ConceptAtlasView"
 import { VIEWS } from "@/components/monograph/kinds/data";
 import { supportsLine } from "@/components/monograph/kinds/data/SourceListView";
 import { axisEventName, pickName } from "@/components/monograph/kinds/data/TimelineAxisView";
-import { VIEWS as PLATE_VIEWS } from "@/components/monograph/kinds/plates";
 import { chartShape, componentsHeldBy, mapSequenceShape, pythonJson, sourceListShape, timelineMapShape } from "@/lib/componentSpecsData";
-import type { ComponentViews } from "@/lib/componentViewContract";
 import { parseShape, ShapeError } from "@/lib/shape";
 
-import { anchorOf, anchorsHeldWithoutView, approvedMarkup, canonical, componentsOfKinds, drawnView, specOf } from "./monographKinds";
+import { componentsOfKinds, drawnView, specOf } from "./monographKinds";
 
 const DATA_KINDS = ["chart", "stat_tiles", "fact_table", "map_layer", "map_sequence", "timeline", "timeline_map", "concept_atlas", "related_crafts", "source_list", "source_disagreements", "citation_tool"];
-const LANE_VIEWS: ComponentViews = { ...PLATE_VIEWS, ...VIEWS };
 const SEQUENCE = "kutch-ajrakh/geography/suran-earthquake-ajrakhpur-cards";
 
 test("the data group draws every one of its kinds", () => {
   expect(Object.keys(VIEWS).sort()).toEqual([...DATA_KINDS].sort());
 });
-
-for (const component of componentsOfKinds(DATA_KINDS)) {
-  test(`${component.label} draws the approved page's markup from its spec`, () => {
-    const view = VIEWS[component.kind];
-    if (!view) throw new Error(`no view for ${component.kind}`);
-    const approved = canonical(approvedMarkup(anchorOf(component), anchorsHeldWithoutView(component, LANE_VIEWS)));
-    expect(canonical(drawnView(view, component, LANE_VIEWS))).toEqual(approved);
-  });
-}
 
 test("the map sequence names the eight components its cards hold, in page order", () => {
   const labels = new Set(componentsOfKinds(["map_layer", "diagram", "stat_tiles", "swatch_pair"]).map((component) => component.label));

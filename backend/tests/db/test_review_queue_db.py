@@ -144,8 +144,6 @@ async def test_a_master_admin_sees_their_own_waiting_fact_and_picture_and_an_adm
         ({"origin": "AGENT"}, [AGENT_WAITING, PROPOSAL]),
         ({"origin": "CONTRIBUTION"}, [LIVE, PICTURE]),
         ({"origin": "RESEARCH"}, [RESEARCHED]),
-        ({"origin": "TESTIMONY"}, []),
-        ({"kind": "IMAGES"}, [PICTURE]),
         ({"kind": "FACTS", "origin": "AGENT"}, [AGENT_WAITING]),
     ],
 )

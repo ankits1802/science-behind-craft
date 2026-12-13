@@ -4,7 +4,6 @@ import { join } from "node:path";
 import { expect, test } from "@playwright/test";
 import { createElement } from "react";
 
-import { BLOCK_RENDERERS } from "@/components/answer/blockRenderers";
 import type { CitationLookup } from "@/components/answer/CitationContext";
 import { MaterialCardView } from "@/components/answer/matter/MaterialCardView";
 import { MOLECULE_MOVES, MoleculeTools, MoleculeView, moveMolecule } from "@/components/answer/matter/MoleculeView";
@@ -46,10 +45,6 @@ const card = () => phaseBBlock("material_card", "s4.b2");
 const molecule = () => phaseBBlock("molecule_3d", "s4.b3");
 const RECORDED_SDF = readRepo("backend", "tests", "sources", "fixtures", "pubchem_conformer.sdf");
 const ALIZARIN_RECORD = "ffd974aa-9172-566a-8a38-dcc5c3c4f2d6";
-
-test("the matter kinds and the expert view have one renderer each", () => {
-  for (const kind of ["reaction_player", "material_card", "molecule_3d", "expert_view"] as const) expect(BLOCK_RENDERERS[kind]).toBeDefined();
-});
 
 test("a player plays with two steps or more and motion allowed, and names the step it shows by its place", () => {
   expect([playable(1, false), playable(4, true), playable(4, false)]).toEqual([false, false, true]);

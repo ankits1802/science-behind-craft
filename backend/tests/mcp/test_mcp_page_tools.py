@@ -15,7 +15,6 @@ from ..research.general_spec_fixtures import TABLE
 
 SITE = "https://kalavigyan.example"
 USER_ID = uuid.UUID("0e000000-0000-4000-8000-000000000001")
-PAGE_TOOL_NAMES = ("edit_draft", "preview_page", "propose_page")
 VIEW = "ui://kalavigyan/page-preview.html"
 COMPONENT = {
     "label": "kutch-ajrakh/chemistry/alum-table",
@@ -91,20 +90,13 @@ def proposed(monkeypatch: pytest.MonkeyPatch) -> list[tuple[PageBundle, str, str
     return seen
 
 
-def test_the_page_tools_are_contribute_tools_in_the_pages_group() -> None:
-    for name in PAGE_TOOL_NAMES:
-        tool = TOOLS[name]
-        assert tool.scope == "contribute" and tool.group == "pages", name
-        assert tool.annotations["readOnlyHint"] is (name == "preview_page"), name
-    assert TOOLS["preview_page"].records and TOOLS["preview_page"].commits
+def test_a_preview_draws_in_its_view_and_a_proposal_takes_a_bundle_a_draft_and_drawing_answers() -> None:
     meta = TOOLS["preview_page"].listed()["_meta"]
     assert meta == {
         "kalavigyan/group": "pages",
         "ui": {"resourceUri": VIEW, "visibility": ["model", "app"]},
         "ui/resourceUri": VIEW,
     }
-    for name in ("propose_component", "propose_layout", "create_draft", "submit_draft", "preview_draft"):
-        assert name not in TOOLS
     schema = TOOLS["propose_page"].listed()["inputSchema"]
     assert set(schema["properties"]) == {"bundle", "draft_id", "drawing_answers"}
     answers = schema["properties"]["drawing_answers"]
@@ -222,12 +214,3 @@ async def test_a_preview_returns_its_private_link_read_only_and_kept(monkeypatch
     assert shown["structuredContent"]["previewUrl"] == f"{SITE}/preview/token"
     assert shown["structuredContent"]["draftId"] is None
     assert session.commits == 1
-
-
-@pytest.mark.parametrize("name", PAGE_TOOL_NAMES)
-async def test_an_account_of_no_known_role_cannot_deliver_pages_or_components(name: str) -> None:
-    arguments = {"subject": SUBJECT, "lists": {"mechanisms": ["Alum fixes the red"]}}
-    if name != "edit_draft":
-        arguments = {"bundle": BUNDLE}
-    result = await call(name, arguments, context(role="VISITOR"))
-    assert result["isError"] is True and "needs a signed-in account" in result["content"][0]["text"]

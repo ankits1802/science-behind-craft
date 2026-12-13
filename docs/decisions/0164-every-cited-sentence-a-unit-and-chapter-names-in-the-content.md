@@ -20,6 +20,7 @@ authored page, and where an authored page's chapter names live). The contracts a
 | The document, its content and its units | [monograph-document.md](../contracts/monograph-document.md) |
 | The renderer, the page plan and the native views | [monograph-renderer.md](../contracts/monograph-renderer.md) |
 | The shell measured and its register entries rewritten to what is left | [decision 0177](0177-differences-named-and-the-monograph-shell-measured.md) |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

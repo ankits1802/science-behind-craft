@@ -142,7 +142,6 @@ def test_the_owner_reads_the_link_privately(monkeypatch: pytest.MonkeyPatch) -> 
     [
         (links.UnknownLink(LINK), 404, "No upload link of yours has that address."),
         (links.LinkGone(links.EXPIRED_DETAIL), 410, links.EXPIRED_DETAIL),
-        (links.LinkGone(links.USED_DETAIL), 410, links.USED_DETAIL),
     ],
 )
 def test_an_unknown_used_or_expired_link_says_so(

@@ -3,7 +3,7 @@ from pydantic import ValidationError
 
 from app.research.crafts import CraftCandidate, CraftRef, CraftResolution, MatchReason, clear_winner
 from app.research.evidence import SearchQuery
-from app.research.planning import MODE_POLICIES, RetrievalPlan
+from app.research.planning import RetrievalPlan
 
 from .fixtures import AJRAKH, BAGRU
 
@@ -58,18 +58,6 @@ def test_a_clear_winner_needs_score_and_margin() -> None:
     assert clear_winner([candidate(AJRAKH, 0.85)])
     assert not clear_winner([candidate(AJRAKH, 0.84)])
     assert not clear_winner([])
-
-
-def test_mode_policies_follow_the_plan() -> None:
-    summary = {
-        mode: (policy.tiers, policy.live_only_for_open_facets, policy.max_queries, policy.max_fetches)
-        for mode, policy in MODE_POLICIES.items()
-    }
-    assert summary == {
-        "VERIFIED": (("T0", "T1"), True, 0, 0),
-        "HYBRID": (("T0", "T1", "T2", "T3", "T4"), True, 12, 32),
-        "DEEP": (("T0", "T1", "T2", "T3", "T4"), False, 48, 96),
-    }
 
 
 def plan(**changes: object) -> RetrievalPlan:

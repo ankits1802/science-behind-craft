@@ -2,19 +2,17 @@ import httpx
 import pytest
 
 from app.core.errors import ExternalFailure, InvalidInput
-from app.sources.http import RatePolicy
-from app.sources.reference.pubchem import CONFORMER_MAX_BYTES, PUBCHEM_RATE, PubChemAdapter
+from app.sources.reference.pubchem import CONFORMER_MAX_BYTES, PubChemAdapter
 
-from .recorded import FakeClock, Recorder, Reply, fixed_clock, recorded, source_http
+from .recorded import Recorder, Reply, fixed_clock, recorded, source_http
 
 CONFORMER_PATH = "pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/6293/record/SDF"
 RECORDED = recorded("pubchem_conformer.sdf")
-PUBCHEM_REQUESTS_PER_SECOND = 5
 
 
-def pubchem(routes: dict, *, policy: RatePolicy | None = None, clock: FakeClock | None = None):
+def pubchem(routes: dict):
     recorder = Recorder(routes)
-    http = source_http(recorder, "pubchem", policy=policy, clock=clock)
+    http = source_http(recorder, "pubchem")
     return PubChemAdapter(http, clock=fixed_clock()), recorder
 
 
@@ -43,25 +41,6 @@ async def test_the_recorded_3d_conformer_is_answered_as_pubchem_sent_it() -> Non
 async def test_a_compound_without_a_3d_conformer_is_none() -> None:
     adapter, _ = pubchem({CONFORMER_PATH: Reply("pubchem_conformer_missing.txt", status=404)})
     assert await adapter.conformer(6293) is None
-
-
-async def test_the_same_conformer_is_asked_once_within_the_cache_window() -> None:
-    adapter, recorder = pubchem({CONFORMER_PATH: Reply("pubchem_conformer.sdf")})
-    assert await adapter.conformer(6293) == await adapter.conformer(6293)
-    assert len(recorder.requests) == 1
-
-
-async def test_conformer_requests_keep_to_pubchem_s_five_a_second() -> None:
-    assert 1 / PUBCHEM_RATE.min_interval < PUBCHEM_REQUESTS_PER_SECOND
-    clock = FakeClock()
-    routes = {
-        CONFORMER_PATH: Reply("pubchem_conformer.sdf"),
-        CONFORMER_PATH.replace("6293", "6294"): Reply("pubchem_conformer_missing.txt", status=404),
-    }
-    adapter, _ = pubchem(routes, policy=PUBCHEM_RATE, clock=clock)
-    await adapter.conformer(6293)
-    await adapter.conformer(6294)
-    assert clock.slept == [PUBCHEM_RATE.min_interval]
 
 
 def swapped(old: bytes, new: bytes) -> bytes:

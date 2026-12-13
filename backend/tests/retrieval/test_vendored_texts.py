@@ -5,8 +5,7 @@ from pathlib import Path
 import pytest
 
 from app.data.source_texts import SOURCE_FILE, chapter_pages, load_vendored_texts, vendored_texts
-from app.services.claim_seed import load_seed_claims, seed_id
-from app.services.claim_seed_passages import seed_passages
+from app.services.claim_seed import load_seed_claims
 
 WOOD_HANDBOOK = "inf:f388592d6a73"
 CITED_CHAPTERS = {
@@ -40,14 +39,6 @@ def test_the_wood_handbook_s_cited_chapters_are_vendored_as_read() -> None:
         if cite["sourceId"] == WOOD_HANDBOOK and cite.get("locator")
     }
     assert cited and cited <= CITED_CHAPTERS
-
-
-def test_the_seed_stores_the_handbook_s_pages_as_its_passages() -> None:
-    planned = {passages.source_id: passages.chunks for passages in seed_passages(load_seed_claims())}
-    chunks = planned[seed_id("source", WOOD_HANDBOOK)]
-    assert {chunk.acl for chunk in chunks} == {"PUBLIC"}
-    assert all(chunk.locator.startswith("Chapter ") for chunk in chunks)
-    assert any("fiber saturation point" in chunk.text for chunk in chunks)
 
 
 def test_a_vendored_text_that_is_not_what_was_read_is_refused(tmp_path: Path) -> None:

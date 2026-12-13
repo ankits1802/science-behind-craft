@@ -4,6 +4,7 @@ from app.planner.failures import FailureLog
 from app.planner.reading import DocumentReader, LiveSources
 from app.research.evidence import EvidenceItem
 from app.research.licences import (
+    ALL_RIGHTS_RESERVED,
     NO_DERIVATIVES,
     NON_COMMERCIAL,
     copied_whole,
@@ -32,18 +33,12 @@ def full_text(item: EvidenceItem) -> str:
     "licence",
     [
         "CC BY 4.0",
-        "cc-by",
         "CC BY-SA 3.0 IGO",
-        "cc-by-sa",
-        "CC0",
-        "CC0 1.0",
         "cc0 1.0 universal",
         "PDDL",
-        "Public domain",
         "public-domain",
         "Creative Commons Attribution-Share Alike 4.0",
         "Creative Commons Attribution-ShareAlike License",
-        "http://creativecommons.org/licenses/by/4.0/",
         "https://creativecommons.org/licenses/by-sa/4.0/legalcode",
         "https://creativecommons.org/publicdomain/zero/1.0/",
         "https://opendatacommons.org/licenses/pddl/1-0/",
@@ -65,35 +60,9 @@ def test_open_licences_are_recognised_by_name_or_canonical_url(licence: str) -> 
 @pytest.mark.parametrize(
     "licence",
     [
-        None,
-        "",
-        ELSEVIER_TDM,
-        "https://www.springer.com/tdm",
-        "publisher-specific-oa",
-        "implied-oa",
-        "other-oa",
-        "acs-specific: authorchoice/editors choice usage agreement",
-        "cc-by-nc",
-        "CC BY-NC-SA 4.0",
-        "cc-by-nd",
-        "https://creativecommons.org/licenses/by-nc/4.0/",
-        "https://www.ncbi.nlm.nih.gov/home/about/policies/",
-        "All rights reserved",
-    ],
-)
-def test_every_other_licence_is_closed(licence: str | None) -> None:
-    assert not open_licence(licence)
-
-
-@pytest.mark.parametrize(
-    "licence",
-    [
         "CC BY 2.5 IN",
-        "cc by-sa 2.5 in",
-        "CC BY-SA 3.0 DE",
         "CC-BY-SA-2.0-UK",
         "Creative Commons Attribution 2.5 India",
-        "Creative Commons Attribution-Share Alike 3.0 Germany",
         "https://creativecommons.org/licenses/by/2.5/in/",
     ],
 )
@@ -120,45 +89,21 @@ def test_common_prose_naming_an_open_licence_is_open(licence: str) -> None:
     assert open_licence(licence)
 
 
-@pytest.mark.parametrize(
-    "licence",
-    [
-        "CC BY-NC 2.5 IN",
-        "Creative Commons Attribution-NonCommercial 4.0 International License",
-        "Creative Commons Attribution-NoDerivatives 4.0 International License",
-        "This is an open access article under the CC BY-NC-ND license.",
-        "Text under CC BY 4.0; figures copyright the publisher, all rights reserved.",
-        "Licensed under a Creative Commons licence.",
-        "This work is in the public domain in India because its term of copyright has expired.",
-        "This is an open access article under the CC BY license (https://www.elsevier.com/tdm/userlicense/1.0/).",
-        "PD Dr. Meier holds the rights.",
-    ],
-)
-def test_prose_with_a_restriction_a_place_or_no_named_open_licence_is_closed(licence: str) -> None:
-    assert not open_licence(licence)
-
-
 NC_AND_ND = [
     "cc-by-nc",
-    "CC BY-NC-SA 4.0",
     "cc-by-nd",
-    "cc-by-nc-nd-1.0",
     "CC BY-NC 2.5 IN",
-    "Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)",
     "Creative Commons Attribution-NonCommercial 4.0 International License",
     "Creative Commons Attribution-NoDerivatives 4.0 International License",
     "Creative Commons Attribution-Non Commercial-No Derivatives 4.0",
     "This is an open access article under the CC BY-NC-ND license.",
     "https://creativecommons.org/licenses/by-nc/4.0/",
-    "https://creativecommons.org/licenses/by-nc-sa/2.0/",
     "https://creativecommons.org/licenses/by-nd/2.5/in/",
-    "https://creativecommons.org/licenses/by-nc-nd/4.0/legalcode",
 ]
 NEVER_SHOWN = [
     None,
     "",
     "All rights reserved",
-    "© The museum. All rights reserved.",
     "Text under CC BY 4.0; figures copyright the publisher, all rights reserved.",
     "Free for personal use",
     "For reference only",
@@ -167,6 +112,17 @@ NEVER_SHOWN = [
     ELSEVIER_TDM,
     "https://creativecommons.org/licenses/by-nc/4.0/ and https://www.elsevier.com/tdm/userlicense/1.0/",
     "This work is in the public domain in India because its term of copyright has expired.",
+    "This is an open access article under the CC BY license (https://www.elsevier.com/tdm/userlicense/1.0/).",
+    "PD Dr. Meier holds the rights.",
+    "implied-oa",
+    "other-oa",
+    "acs-specific: authorchoice/editors choice usage agreement",
+    "https://www.springer.com/tdm",
+    "https://www.ncbi.nlm.nih.gov/home/about/policies/",
+    "Open Government Data Platform India",
+    "an open database of block prints",
+    "https://rightsstatements.org/vocab/InC/1.0/",
+    "No known copyright restrictions; all rights reserved by the museum",
 ]
 
 
@@ -208,19 +164,6 @@ def test_a_museum_s_open_access_terms_are_shown_but_never_handed_on(
     assert not copied_whole(licence, url) and not redistributable(licence, url)
 
 
-@pytest.mark.parametrize(
-    "terms",
-    [
-        "Open Government Data Platform India",
-        "an open database of block prints",
-        "https://rightsstatements.org/vocab/InC/1.0/",
-        "No known copyright restrictions; all rights reserved by the museum",
-    ],
-)
-def test_prose_near_an_open_government_or_museum_name_is_not_one(terms: str) -> None:
-    assert not open_licence(terms) and not shown_licence(terms)
-
-
 def test_open_and_nd_terms_are_copied_whole_and_nc_reserved_or_unknown_ones_never() -> None:
     for licence in ("CC BY-SA 4.0", "CC BY-ND 4.0", "https://creativecommons.org/licenses/by-nd/2.0/", "CC0"):
         assert copied_whole(licence), licence
@@ -241,28 +184,27 @@ def test_each_restriction_is_read_and_only_nd_asks_for_the_picture_whole() -> No
     assert no_derivatives("CC BY 2.0", "https://creativecommons.org/licenses/by-nd/2.0/")
     assert no_derivatives("Attribution-NoDerivs License", None)
     assert not no_derivatives("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/")
+    assert licence_restrictions("Attribution-NonCommercial License") == {NON_COMMERCIAL}
+    assert licence_restrictions("https://creativecommons.org/licenses/by-nc-nd/4.0/") == {
+        NON_COMMERCIAL,
+        NO_DERIVATIVES,
+    }
+    assert licence_restrictions("Attribution-NoDerivs License") == {NO_DERIVATIVES}
+    assert licence_restrictions("All rights reserved") == {ALL_RIGHTS_RESERVED}
+    assert licence_restrictions(None) == frozenset()
 
 
-@pytest.mark.parametrize("licence", ["CC BY-NC 4.0", "cc-by-nc-nd-1.0", "CC BY-ND 4.0"])
-def test_full_text_under_non_commercial_or_no_derivatives_terms_is_public(licence: str) -> None:
+@pytest.mark.parametrize("licence", ["CC BY 4.0", "CC BY-NC 4.0", "CC BY-ND 4.0"])
+def test_full_text_under_open_non_commercial_or_no_derivatives_terms_is_public(licence: str) -> None:
     item = scholarly("W10", doi="10.1000/w10").model_copy(update={"licence": licence})
     assert full_text(item) == "PUBLIC"
 
 
-@pytest.mark.parametrize("licence", ["All rights reserved", "Free for personal use", ""])
-def test_full_text_under_reserved_or_unknown_terms_stays_for_researchers(licence: str) -> None:
+@pytest.mark.parametrize("licence", ["All rights reserved", ELSEVIER_TDM, None])
+def test_full_text_under_reserved_publisher_or_missing_terms_stays_for_researchers(
+    licence: str | None,
+) -> None:
     item = scholarly("W11", doi="10.1000/w11").model_copy(update={"licence": licence})
-    assert full_text(item) == "RESEARCHER"
-
-
-def test_full_text_under_an_open_licence_is_public() -> None:
-    item = scholarly("W7", doi="10.1000/w7").model_copy(update={"licence": "CC BY 4.0"})
-    assert full_text(item) == "PUBLIC"
-
-
-@pytest.mark.parametrize("licence", [ELSEVIER_TDM, "publisher-specific-oa", "implied-oa", None])
-def test_full_text_under_a_publisher_or_missing_licence_is_for_researchers(licence: str | None) -> None:
-    item = scholarly("W8", doi="10.1000/w8").model_copy(update={"licence": licence})
     assert full_text(item) == "RESEARCHER"
 
 

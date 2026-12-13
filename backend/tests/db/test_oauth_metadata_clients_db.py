@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from typing import Any
 from urllib.parse import parse_qs, urlsplit
 
@@ -16,15 +15,8 @@ from app.services.oauth_client_documents import ClientDocuments, FetchedDocument
 
 from ..mcp.client_documents import CLAUDE_DOCUMENT, CLAUDE_ID, CLAUDE_RETURN, document_bytes
 from .test_oauth_db import API, ENDPOINTS, NOW, RESOURCE, asked, exchanged, grantor, person, refreshed
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 def publish(monkeypatch: pytest.MonkeyPatch, documents: dict[str, dict[str, Any]]) -> list[str]:

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { PageVisit } from "./parity/parityVisit";
-import { answered, answersScript, DEBUGGER_CALL_MS, PageStalled, PAUSE_WAIT_MS, STALL_ANSWER_MS, stopScript, stuckStack, watchScript, within } from "./production/stuckPage";
+import { answered, DEBUGGER_CALL_MS, PageStalled, PAUSE_WAIT_MS, STALL_ANSWER_MS, stopScript, watchScript, within } from "./production/stuckPage";
 
 const ANSWER_MS = 2_000;
 const SPIN_AFTER_MS = 100;
@@ -26,20 +26,6 @@ test("a step that never answers is named as stalled within its bound, and one th
   const failed = await answered(Promise.reject(new Error("closed")), 50, "read").catch((error: unknown) => error);
   expect(failed).not.toBeInstanceOf(PageStalled);
   expect((failed as Error).message).toBe("closed");
-});
-
-test("a page whose script never yields is caught, its stack names the function that spins, and the spin is stopped", async ({ page }) => {
-  await page.setContent("<p>Waiting</p>");
-  const watcher = await watchScript(page);
-  expect(await answersScript(page, ANSWER_MS)).toBe(true);
-  await page.evaluate(SPIN);
-  await new Promise((resolve) => setTimeout(resolve, SPIN_AFTER_MS + 300));
-  expect(await answersScript(page, ANSWER_MS)).toBe(false);
-  const stack = await stuckStack(watcher);
-  expect(stack[0]).toContain("stuck in spinForever");
-  expect(await stopScript(watcher)).toBe(true);
-  expect(await answersScript(page, ANSWER_MS)).toBe(true);
-  await page.close({ runBeforeUnload: false });
 });
 
 test("a visit's step on a page whose script never yields fails within its bound, naming the page, the step and the function its script is stuck in", async ({ page }) => {

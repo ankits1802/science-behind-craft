@@ -22,10 +22,6 @@ def filed(text: str, *places: str) -> CraftFiling:
     return craft_filing(FilingTexts(text), field="PROCESS", names=placed(ROGAN, *places))
 
 
-def test_a_craft_placed_in_kachchh_is_named_by_kutch_the_name_its_sources_use() -> None:
-    assert filed(BOILED, "Gujarat", "Kachchh") == CraftFiling(ROGAN.slug)
-
-
 def test_a_craft_placed_under_kutch_is_named_by_kachchh_the_register_s_name() -> None:
     assert filed(BOILED_IN_KACHCHH, "Gujarat", "Kutch") == CraftFiling(ROGAN.slug)
 

@@ -6,7 +6,6 @@ from app.planner.orchestrator import ResearchPlanner
 from app.planner.reading import DocumentReader, LiveSources
 from app.planner.references import dois_in
 from app.research.evidence_pack import EvidencePack, PackedEvidence
-from app.research.planning import Planner
 from app.sources.web.fallback import WebSearch
 
 from .fakes import (
@@ -44,19 +43,21 @@ def hybrid_sources() -> tuple[FakeAdapter, FakeAdapter, FakeAdapter]:
     return openalex, crossref, web
 
 
-async def test_the_planner_satisfies_the_planner_protocol() -> None:
-    assert isinstance(planner(LiveSources(searchers=())), Planner)
-
-
 async def test_stored_knowledge_that_covers_every_facet_runs_no_live_research() -> None:
     covered = [claim("alum one"), claim("alum two")]
     binding = [claim("binding one"), claim("binding two")]
     retriever = FakeRetriever({"alum": covered, "mordant binding": binding})
     openalex, crossref, web = hybrid_sources()
+    steps: list[tuple[str, int]] = []
+
+    async def progress(step: str, count: int) -> None:
+        steps.append((step, count))
+
     pack = await planner(LiveSources(searchers=(openalex, crossref, web)), retriever=retriever).research(
-        request()
+        request(), progress=progress
     )
     assert pack.plan.queries == [] and pack.evidence == () and pack.documents == ()
+    assert steps == [("SEARCHING_STORED", 2)] and pack.searched == ()
     assert [entry.covered for entry in pack.coverage] == [True, True]
     assert openalex.searched == crossref.searched == web.searched == []
     assert [(q.text, q.facets, q.limit) for q in retriever.queries] == [
@@ -121,6 +122,7 @@ async def test_one_failing_source_is_recorded_and_every_source_failing_is_raised
     crossref.search_failure = ExternalFailure("crossref is down", kind="unavailable", service="crossref")
     pack = await planner(LiveSources(searchers=(openalex, crossref, web))).research(request())
     assert next((f.stage, f.service, f.kind) for f in pack.failures) == ("SEARCH", "crossref", "unavailable")
+    assert pack.searched == ("openalex", "crossref", "web")
     for adapter in (openalex, web):
         adapter.search_failure = ExternalFailure("down", kind="rate_limit", service=adapter.name)
     with pytest.raises(ExternalFailure, match="every live search failed"):
@@ -236,28 +238,13 @@ async def test_research_reports_each_step_with_its_count() -> None:
     assert steps == [("SEARCHING_STORED", 2), ("RESEARCHING", 2), ("READING", 5)]
 
 
-async def test_covered_questions_report_only_the_stored_search() -> None:
-    steps: list[tuple[str, int]] = []
-
-    async def progress(step: str, count: int) -> None:
-        steps.append((step, count))
-
-    retriever = FakeRetriever(
-        {"alum": [claim("alum one"), claim("alum two")], "mordant binding": [claim("b one"), claim("b two")]}
-    )
-    sources = LiveSources(searchers=hybrid_sources())
-    await planner(sources, retriever=retriever).research(request(), progress=progress)
-    assert steps == [("SEARCHING_STORED", 2)]
-
-
-@pytest.mark.parametrize("mode", ["HYBRID", "DEEP"])
-async def test_a_crossref_work_without_an_abstract_is_read_through_its_open_copy(mode: str) -> None:
+async def test_a_crossref_work_without_an_abstract_is_read_through_its_open_copy() -> None:
     crossref = FakeAdapter("crossref", "T3", [C2], texts={})
     locator = FakeLocator({"10.1000/c": OPEN_COPY})
     fetcher = FakeFetcher({OPEN_COPY: "Alum binds alizarin to cotton in the open copy."})
     web = FakeAdapter("web", "T4", [], texts={})
     sources = LiveSources(searchers=(crossref, web), fetcher=fetcher, locator=locator)
-    pack = await planner(sources).research(request(mode))
+    pack = await planner(sources).research(request())
     (document,) = pack.documents
     assert (
         document.item.doi == "10.1000/c"

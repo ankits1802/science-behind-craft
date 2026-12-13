@@ -16,7 +16,6 @@ from app.research.coverage_eval import (
     rubric_score,
 )
 from app.research.explainer import Explainer
-from app.research.gap_admissions import gap_admissions
 from app.research.structured import StructuredReply, schema_problems
 
 from ..contracts.explainer_golden import DOCUMENT, golden_json
@@ -67,22 +66,6 @@ def test_the_cited_part_is_the_share_of_shown_sentences_on_the_question_and_reso
     assert rubric_score(every_one_off) == pytest.approx((0.75 + 0.75 + 0 + 1 + 1) / 5)
     silent = measures.model_copy(update={"sentences": 0})
     assert rubric_score(silent) == pytest.approx((0.75 + 0.75 + 0 + 1 + 1) / 5)
-
-
-@pytest.mark.parametrize(
-    ("text", "admits"),
-    [
-        ("No source records the date the vat was first used.", True),
-        ("There is not enough evidence to say how hot the bath was.", True),
-        ("We could not find the dyers' own name for the stage.", True),
-        ("The firing temperature is not documented.", True),
-        ("Little is known about the earliest printers.", True),
-        ("The cloth is dyed with indigo for 12 hours before washing.", False),
-        ("No dye is applied where the resist paste lies.", False),
-    ],
-)
-def test_a_gap_admission_is_found_and_an_ordinary_negative_is_not(text: str, admits: bool) -> None:
-    assert bool(gap_admissions([text])) is admits
 
 
 def test_the_judge_schema_uses_only_keywords_every_judge_route_accepts() -> None:

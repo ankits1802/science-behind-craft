@@ -70,12 +70,11 @@ async def read(session: AsyncSession, url: str) -> ReadSource:
     )
 
 
-async def test_every_stored_record_of_one_page_is_found_and_no_other_page(session: AsyncSession) -> None:
+async def test_every_stored_record_of_one_page_is_found_and_graded_by_the_lowest_of_them(
+    session: AsyncSession,
+) -> None:
     found = await work_records(session, PAGE, None)
     assert set(found.ids) == {key("page"), key("variant"), key("tracked")}
-
-
-async def test_a_page_held_as_several_records_is_graded_by_the_lowest_of_them(session: AsyncSession) -> None:
     graded = await read(session, PAGE)
     assert graded.stored is not None and graded.stored.id == key("page")
     assert (graded.cited.grade, graded.cited.restricted) == ("C", False)

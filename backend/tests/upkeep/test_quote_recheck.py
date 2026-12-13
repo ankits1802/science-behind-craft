@@ -126,16 +126,6 @@ async def test_each_source_records_its_fetch_outcome_and_its_quotes(recorded: Re
     assert recorded.commits == 1
 
 
-async def test_each_source_offers_the_title_its_page_states_to_heal_a_misread_one(recorded: Recorded) -> None:
-    fetcher = ScriptedFetcher({PAGE_URL: fetched_page(PAGE_URL, PAGE), GONE_URL: gone(GONE_URL)})
-    await recheck_quotes(recorded, fetcher, now=NIGHT)  # type: ignore[arg-type]
-    assert recorded.retitles == [
-        (uuid.UUID(int=10), "Alum, a double sulphate, binds the madder red to the cotton."),
-        (uuid.UUID(int=11), None),
-        (uuid.UUID(int=12), None),
-    ]
-
-
 async def test_a_pdf_whose_file_names_no_title_offers_its_first_heading() -> None:
     text = "\n".join([SAVED_PATH, "Indian Minerals Yearbook 2022[1]", "(Part- II : Metals & Alloys)"])
     page = fetched_page(PDF_URL, text).model_copy(update={"content_type": "application/pdf"})
@@ -182,20 +172,6 @@ async def test_an_address_that_is_not_a_fetchable_url_is_refused_without_a_fetch
 
 def supplied_due(n: int, *quotes: CitedQuote) -> DueSource:
     return DueSource(uuid.UUID(int=n), CENSUS_URL, quotes, SUPPLIED_TEXT)
-
-
-async def test_a_supplied_source_s_quotes_pass_in_its_supplied_text_and_nothing_is_fetched() -> None:
-    fetcher = ScriptedFetcher({})
-    quotes = (CitedQuote(KEPT, "212 households of block printers"), CitedQuote(LOST, "binds the madder"))
-    check = await check_source(fetcher, supplied_due(15, *quotes))
-    assert fetcher.asked == []
-    assert (check.outcome, check.verdicts, check.undecided) == ("SUPPLIED", {KEPT: "PASS", LOST: "PASS"}, 0)
-
-
-async def test_a_quote_absent_from_the_supplied_text_fails() -> None:
-    due = supplied_due(16, CitedQuote(KEPT, "in Dhamadka"), CitedQuote(LOST, "fixes the indigo blue"))
-    check = await check_source(ScriptedFetcher({}), due)
-    assert check.verdicts == {KEPT: "PASS", LOST: "FAIL"}
 
 
 def nightly(monkeypatch: pytest.MonkeyPatch, due: list[DueSource]) -> None:

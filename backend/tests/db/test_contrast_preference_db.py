@@ -44,13 +44,6 @@ async def test_a_contrast_choice_is_kept_as_sent(client: httpx.AsyncClient, choi
     assert (await client.get("/api/preferences/me", headers=bearer(token))).json()["highContrast"] == choice
 
 
-async def test_an_old_client_s_on_switch_is_kept_as_high(client: httpx.AsyncClient) -> None:
-    token = await reader_token(client)
-    saved = await client.put("/api/preferences/me", headers=bearer(token), json={"highContrast": True})
-    assert saved.status_code == 200, saved.text
-    assert saved.json()["highContrast"] == "high"
-
-
 async def test_the_migration_turns_on_into_high_and_off_into_the_device() -> None:
     migration = contrast_migration()
     query = text(

@@ -80,4 +80,4 @@ jobs:
                    --query "$( [ "$stream" = stdout ] && echo StandardOutputContent || echo StandardErrorContent )" --output text
             echo "::endgroup::"
           done
-          [ "$status" = Success ] || { echo "::error::E2E accounts ended $status; the box output above names any missing or refused parameter (docs/RUNBOOK.md, E2E production run)"; exit 1; }
+          [ "$status" = Success ] || { echo "::error::E2E accounts ended $status; the box output above names any missing or refused parameter (docs/RUNBOOK.md, E2E accounts)"; exit 1; }

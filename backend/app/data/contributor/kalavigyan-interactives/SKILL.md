@@ -211,8 +211,8 @@ design's bar or left out.
   page, at rest; and the release controls spec (`frontend/e2e/release/controls.spec.ts` with
   `playerControls.ts`) choosing a step, returning to the first, playing, seeing it move and pausing
   on a live page. A new kind adds its own case to each.
-- A kind whose React view is heavy joins `kinds/nearViews.tsx`, and the phone budget measures the
-  pages that draw it and warns past their record.
+- A kind whose React view is heavy joins `kinds/nearViews.tsx`, and the phone budget (Frontend
+  checks dispatched with `phone_budget`) measures the pages that draw it and warns past their record.
 
 ## Cost rules
 

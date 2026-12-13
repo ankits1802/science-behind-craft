@@ -1,26 +1,21 @@
-import json
 import uuid
-from collections.abc import AsyncIterator, Callable
+from collections.abc import Callable
 
 import pytest
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.research.blocks import ProseBlock
-from app.research.blocks_play import WhatIfBlock
 from app.research.planning import PlanRequest
 from app.research.sections import SectionSpec
 from app.services.answer_events import cited_claims
 from app.services.builder_evidence import fact_sentence, known_fact
-from app.services.builder_interface import BuildAsk, BuilderTools
+from app.services.builder_interface import BuildAsk
 from app.services.claim_seed import seed_id
 from app.services.craft_matter import craft_matter, section_sentences
 from app.services.knowledge_view import claims_by_id
-from app.services.what_if_builder import WhatIfBuilder
 from app.services.what_if_evidence import what_if_evidence
 from app.services.what_if_offers import OfferedInput, group_concepts, named_groups, what_if_inputs
 
-from ..planner.fakes import FakeModel
 from ..what_if.fixtures import (
     ALIZARIN_CONCEPT,
     ALIZARIN_ID,
@@ -36,7 +31,6 @@ from ..what_if.fixtures import (
     SHIFT,
     SYNTHESISED,
     TAPANO,
-    golden_what_if,
 )
 from .test_matter_db import AJRAKH
 
@@ -44,18 +38,6 @@ pytestmark = pytest.mark.db
 
 RED = seed_id("stage", "ie:ajrakh.process_stage.red-dyeing")
 USES_MADDER = "seed-2c13d7992152d36c2218"
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def sessions_of(session: AsyncSession) -> Callable[[], AsyncSession]:
@@ -129,27 +111,3 @@ async def test_the_red_stage_s_dyes_are_offered_with_their_stored_relationships(
     ]
     reacted = {o.claim.id: o.reaction_id for o in alizarin.outcomes[4:]}
     assert reacted == {claim(RED_STAGE): ALIZARIN_LAKE, claim(LAKE_MECHANISM): ALIZARIN_LAKE}
-
-
-async def test_the_builder_rebuilds_the_fixture_s_dyes_from_the_seeded_rows(session: AsyncSession) -> None:
-    ask, red = await red_input(session)
-    madder, alizarin = red.options
-    refs = {o.claim.id: o.ref for o in (*madder.outcomes, *alizarin.outcomes)}
-    reply = {
-        "input": red.ref,
-        "changed": "Red dye",
-        "options": [
-            {"option": madder.ref, "outcomes": [madder.outcomes[0].ref, madder.outcomes[1].ref]},
-            {"option": alizarin.ref, "outcomes": [refs[claim(SYNTHESISED)], refs[claim(LAKE_MECHANISM)]]},
-        ],
-    }
-    tools = BuilderTools(
-        sessions_of(session), live=None, plan_model=FakeModel([json.dumps(reply)]), compose_model=None
-    )
-    (block,) = (await WhatIfBuilder(tools).build(ask)).blocks
-    golden = WhatIfBlock.model_validate(golden_what_if())
-    assert block.stage_id == golden.stage_id == RED
-    for built, expected in zip(block.options, golden.options[:2], strict=True):
-        assert (built.label, built.material_id) == (expected.label, expected.material_id)
-        assert [o.sentence.text for o in built.outcomes] == [o.sentence.text for o in expected.outcomes]
-        assert [o.reaction_id for o in built.outcomes] == [o.reaction_id for o in expected.outcomes]

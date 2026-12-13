@@ -37,28 +37,16 @@ def test_the_nonce_expires_when_the_session_can_last_run() -> None:
     assert f".{record.nonce_exp}." in session_nonce(HMAC_KEY, record, CONVERSATION_ID)
 
 
-def test_a_bound_session_matches_its_own_conversation_only() -> None:
+def test_a_session_binds_its_own_conversation_only_and_never_an_altered_reused_or_ended_one() -> None:
     record = agent_session()
     assert session_is_bound(HMAC_KEY, record, CONVERSATION_ID)
     assert not session_is_bound(HMAC_KEY, record, "conv_forged")
-
-
-def test_an_altered_row_or_forged_nonce_does_not_bind() -> None:
-    record = agent_session()
     assert not session_is_bound(HMAC_KEY, replace(record, nonce_hash="0" * 64), CONVERSATION_ID)
-    other_user = replace(record, user_id=SESSION_ID)
-    assert not session_is_bound(HMAC_KEY, other_user, CONVERSATION_ID)
+    assert not session_is_bound(HMAC_KEY, replace(record, user_id=SESSION_ID), CONVERSATION_ID)
     assert not session_is_bound(b"another-binding-key-of-enough-length-000", record, CONVERSATION_ID)
-
-
-def test_a_nonce_reused_for_another_conversation_does_not_bind() -> None:
-    first = agent_session()
-    second = replace(first, conversation_id="conv_second", nonce_hash=first.nonce_hash)
-    assert not session_is_bound(HMAC_KEY, second, "conv_second")
-
-
-def test_an_ended_session_has_no_nonce_and_does_not_bind() -> None:
-    assert not session_is_bound(HMAC_KEY, replace(agent_session(), nonce_hash=None), CONVERSATION_ID)
+    reused = replace(record, conversation_id="conv_second", nonce_hash=record.nonce_hash)
+    assert not session_is_bound(HMAC_KEY, reused, "conv_second")
+    assert not session_is_bound(HMAC_KEY, replace(record, nonce_hash=None), CONVERSATION_ID)
 
 
 def test_the_bearer_must_match_exactly() -> None:

@@ -108,11 +108,3 @@ async def test_every_model_call_of_a_stream_is_ledgered_per_account_and_day(sess
     ]
     assert (ledger.calls, ledger.cost_usd) == (5, 0.5022)
     assert await stream_spend(session, FIRST) == (3, Decimal("0.002100"))
-
-
-def test_a_ledger_covers_a_forward_range_of_at_most_ninety_two_days() -> None:
-    with pytest.raises(ValueError, match="ends before it starts"):
-        LedgerRange(day_from=date(2026, 11, 20), day_to=date(2026, 11, 19))
-    with pytest.raises(ValueError, match="at most 92 days"):
-        LedgerRange(day_from=date(2026, 8, 1), day_to=date(2026, 11, 1))
-    assert LedgerRange(day_from=date(2026, 8, 2), day_to=date(2026, 11, 1)).day_to == date(2026, 11, 1)

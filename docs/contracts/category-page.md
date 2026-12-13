@@ -31,9 +31,8 @@ The models are `backend/app/research/category_page.py`; the rows are read by
 `services/category_records.py` and `services/category_register.py` in a fixed number of queries
 however many categories are curated, the page is built by the pure
 `services/category_page.py`, and `services/category_preview.py` builds the same page with no
-database. The web client parses both answers with `frontend/lib/categoryContract.ts` (spec
-`frontend/e2e/category-contract-unit.spec.ts`). Change the models, this page, the goldens and both
-sides' tests together.
+database. The web client does not read these answers: a category page draws its monograph document
+and the craft catalogue. Change the models, this page and the goldens together.
 
 Last reviewed: 2026-11-18.
 
@@ -194,7 +193,6 @@ dropped ones marked stale; a second import of the same files writes nothing.
 | Claim | Kept true by |
 |---|---|
 | Both answers match their goldens | `backend/tests/contracts/test_category_contract.py`, which fails until the goldens are regenerated |
-| The client parses both answers | `frontend/e2e/category-contract-unit.spec.ts` |
 | The page's rules | `backend/tests/curation/test_category_page.py`, `test_category_records.py` and `test_category_reactions.py` |
 | The routes, their caching and counting | `backend/tests/curation/test_category_routes.py` |
 | The import and superseding | `backend/tests/db/test_category_import_db.py` |

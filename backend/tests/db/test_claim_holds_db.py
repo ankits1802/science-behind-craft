@@ -6,7 +6,7 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import AuditLog, Claim, ClaimSource, Craft, Source, SourceUpkeep
+from app.models import AuditLog, Claim, Craft, Source, SourceUpkeep
 from app.research.open_work import task_key
 from app.research.review_queue import FACTS
 from app.services.claim_holds import (
@@ -128,14 +128,6 @@ async def test_the_nightly_healing_records_holds_and_attaches_archives(session: 
     assert any(str(HELD) in (detail or {}).get("claimIds", []) for detail in logged.all())
     rotten = set((await session.scalars(rotten_source_ids())).all())
     assert SOURCES["archived"] not in rotten
-
-
-async def test_a_quote_found_again_lifts_the_hold(session: AsyncSession) -> None:
-    row = await session.get(ClaimSource, quote_row(HELD, "two", 0))
-    assert row is not None
-    row.quoteCheck = "PASS"
-    await session.flush()
-    assert await held_claim_ids(session, [HELD]) == frozenset()
 
 
 async def test_a_failing_source_is_checked_again_after_a_week(session: AsyncSession) -> None:

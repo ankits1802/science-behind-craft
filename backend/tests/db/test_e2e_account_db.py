@@ -52,7 +52,9 @@ async def password_login(client: httpx.AsyncClient, email: str, password: str) -
     return await client.post("/api/auth/login", json={"email": email, "password": password})
 
 
-async def test_provisioning_creates_a_verified_researcher_with_no_consents() -> None:
+async def test_provisioning_creates_a_verified_researcher_who_signs_in_without_two_step_and_may_ask_deep(
+    client: httpx.AsyncClient,
+) -> None:
     email = unique_email("e2e-researcher")
     assert await provision(email) == CREATED
     user = await account(email)
@@ -68,13 +70,6 @@ async def test_provisioning_creates_a_verified_researcher_with_no_consents() -> 
     assert (row.status, row.admitRole, row.fullName) == ("ACTIVE", "RESEARCHER", E2E_ACCOUNT_NAME)
     assert row.joinedAt is not None
     assert await consent_kinds(user) == []
-
-
-async def test_the_provisioned_account_signs_in_without_two_step_and_may_ask_deep(
-    client: httpx.AsyncClient,
-) -> None:
-    email = unique_email("e2e-researcher")
-    await provision(email)
     response = await password_login(client, email, PASSWORD)
     assert response.status_code == 200, response.text
     body = response.json()

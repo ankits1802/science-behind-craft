@@ -30,6 +30,7 @@ const LISTING = MONOGRAPH_ONLY ? null : readListing(PARITY_REPORT_DIR);
 const LISTED: SubjectPage[] = LISTING && "pages" in LISTING ? LISTING.pages : [];
 const CASES = borrowedCases(LISTED);
 const VISITS = pagesToVisit(CASES, LISTED);
+const LISTING_PROJECT = "parity-desktop-light";
 
 type Visits = { approved: PageVisit; rendered: PageVisit };
 type ChapterFindings = {
@@ -77,6 +78,7 @@ test.beforeEach(async ({ context }) => {
 
 test("the React page reads exactly as the approved page", async ({ context }) => {
   test.skip(BORROWED_ONLY, "this run checks the borrowed components only");
+  test.skip(test.info().project.name.endsWith("-dark"), "the page's text is the same in either scheme, so it is read in light");
   const { approved, rendered } = await bothPages(context);
   const lines = { approved: await approved.step("read its text", () => mainText(approved.page)), rendered: await rendered.step("read its text", () => mainText(rendered.page)) };
   const diff = lineDiff(lines.approved, lines.rendered);
@@ -157,6 +159,8 @@ async function figureAnswers(page: Page): Promise<Record<string, string | null>>
 
 test("a citation and the first figure answer as on the approved page", async ({ context }) => {
   test.skip(BORROWED_ONLY, "this run checks the borrowed components only");
+  const project = test.info().project.name;
+  test.skip(project.endsWith("-dark") || project.includes("-tablet-"), "the answers are the same in either scheme, and the phone's sheet and the desktop's popover hold them");
   const answers: Record<string, Record<string, string | null>> = {};
   for (const [name, path] of Object.entries({ approved: APPROVED, rendered: RENDERED })) {
     const visit = await PageVisit.inNewPage(context, path);
@@ -177,6 +181,7 @@ async function wideContext(browser: Browser, scheme: Scheme): Promise<BrowserCon
 
 test("the components borrowed from Kutch Ajrakh and the pages that place them are listed", () => {
   test.skip(MONOGRAPH_ONLY, "this run checks the Kutch Ajrakh page only");
+  test.skip(test.info().project.name !== LISTING_PROJECT, "the listing is the same for every project, so it is read once");
   const pages = listedPages(LISTING);
   const cases = borrowedCases(pages);
   report("borrowed-pages.json", { pages: pages.map(({ components, ...page }) => ({ ...page, components: components.map((found) => `${found.kind} ${found.label}`) })), cases: cases.map((found) => `${found.label} on ${found.page.path}`), visits: pagesToVisit(cases, pages).map((page) => page.path) });

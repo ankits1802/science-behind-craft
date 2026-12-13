@@ -172,10 +172,6 @@ async def test_a_craft_s_coverage_counts_cited_claims_sources_sections_and_figur
     assert counts(coverage, "HISTORY") == (1, 0, 1, 0, 0, 0, THIN)
     assert counts(coverage, "BOTANY") == (0, 0, 0, 0, 0, 0, MISSING)
     assert (coverage.claims, coverage.sources) == (4, 2)
-
-
-async def test_communities_count_for_society_and_the_gi_record_for_policy(session: AsyncSession) -> None:
-    coverage = await craft_coverage(session, SLUG)
     assert counts(coverage, "SOCIETY") == (1, 1, 1, 0, 0, 0, THIN)
     assert counts(coverage, "POLICY") == (1, 1, 1, 0, 0, 0, THIN)
     assert coverage.covered == ["CHEMISTRY"]

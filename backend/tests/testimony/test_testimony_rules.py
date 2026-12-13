@@ -31,10 +31,6 @@ def test_the_moves_are_the_contracts_table() -> None:
     }
 
 
-def test_rejected_and_withdrawn_are_final() -> None:
-    assert not any(source in {"REJECTED", "WITHDRAWN"} for source, _target in CONTRIBUTION_MOVES)
-
-
 def test_a_rejection_names_a_known_reason_and_other_needs_a_note() -> None:
     assert _reason_problems("UNCLEAR", None) == []
     assert _reason_problems("OTHER", "  ") == ["a reason of OTHER needs a note"]

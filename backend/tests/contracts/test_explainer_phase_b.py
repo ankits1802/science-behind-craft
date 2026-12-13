@@ -5,14 +5,13 @@ from datetime import UTC, datetime
 from typing import Any
 
 import pytest
-from pydantic import ValidationError
 from pydantic.alias_generators import to_camel
 
 from app.data.craft_master_loader import seed_uuid
 from app.geo.layers import LAYERS_BY_ID
 from app.research.datasets import BOUNDARY_CAPTION
 from app.research.expert_panel import EXPERT_PANEL
-from app.research.explainer import BUILT_BLOCK_KINDS, BlockEvent, payload_sentences, with_payload_sentences
+from app.research.explainer import payload_sentences, with_payload_sentences
 from app.research.knowledge_pieces import PieceSlot, knowledge_piece, piece_slot
 from app.research.piece_topics import TopicSubjects, facet_topic
 from app.services.claim_seed import load_seed_claims, seed_id
@@ -342,27 +341,6 @@ def test_each_block_is_stored_as_the_fixture_says() -> None:
             )
     assert phase_b()["pieces"] == expected
     assert {block.kind for block in blocks().values() if not storable(block)} == {"map_layer", "molecule_3d"}
-
-
-@pytest.mark.parametrize("block_id", sorted(phase_b_blocks()))
-def test_phase_b_blocks_are_refused_until_their_lane_builds_them(block_id: str) -> None:
-    block = phase_b_blocks()[block_id]
-    event = {"sectionId": block_id.split(".")[0], "block": block}
-    if block["kind"] in BUILT_BLOCK_KINDS:
-        assert BlockEvent.model_validate(event).block.id == block_id
-        return
-    with pytest.raises(ValidationError, match="not built yet"):
-        BlockEvent.model_validate(event)
-
-
-def test_a_phase_b_piece_is_refused_until_built() -> None:
-    slot = PieceSlot(None, "GEOGRAPHY", f"water:basin-{KHARI_OUTLET}", "EXPERT")
-    waiting = [
-        block for block in blocks().values() if block.kind not in BUILT_BLOCK_KINDS and storable(block)
-    ]
-    for block in waiting:
-        with pytest.raises(ValidationError, match="not built yet"):
-            knowledge_piece(block, slot, piece_id=seed_id("piece", "x"), answer_id=None, created_at=AT)
 
 
 def test_a_built_region_story_is_stored_as_a_cross_craft_basin_piece() -> None:

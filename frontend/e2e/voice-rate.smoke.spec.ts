@@ -8,8 +8,13 @@ import { formFile, fullMinuteCeiling, recordedRate } from "./voiceRate";
 
 const RECORDED_MS = 4_000;
 const REPLY_TIMEOUT_MS = 20_000;
+const SMOKE_PROJECT = "desktop";
 
 test.use({ permissions: ["microphone"], launchOptions: { args: FAKE_MICROPHONE_ARGS } });
+
+test.beforeAll(() => {
+  test.skip(test.info().project.name !== SMOKE_PROJECT, "the fake microphone records at one rate on every screen, so it runs once");
+});
 
 test("the dock records a turn from the fake microphone at a rate a full minute fits under the send point", async ({ page }) => {
   const sent: SentTurn[] = [];

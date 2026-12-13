@@ -11,10 +11,9 @@ from app.research.expert_panel import EXPERT_PANEL, panel_seats, speaking_seats,
 from app.research.retrieval import ChunkHit, ClaimHit, KnowledgeHits, KnowledgeQuery
 from app.services.answer_events import cited_claims, joined_claims
 from app.services.artisan_seat import Heard, HeardQuote, artisan_take, stored_voices
-from app.services.block_builders import BLOCK_BUILDERS
 from app.services.builder_interface import BuilderTools
 from app.services.claim_ledger import ClaimLedger
-from app.services.expert_views import EXPERT_VIEW_WAIT_SECONDS, ExpertPanelBuilder
+from app.services.expert_views import ExpertPanelBuilder
 from app.services.seat_search import (
     SEAT_CLAIMS_MAX,
     SeatEvidence,
@@ -274,8 +273,3 @@ async def test_the_artisan_seat_reads_no_transcript_with_field_voices_off() -> N
     (query,) = retriever.queries
     assert query.chunk_acls == ("PUBLIC",)
     assert query.chunk_kinds == ("PASSAGE", "WINDOW")
-
-
-def test_the_panel_builder_waits_long_enough_for_a_call_per_seat() -> None:
-    (entry,) = [entry for entry in BLOCK_BUILDERS if entry.kind == "expert_view"]
-    assert entry.wait_seconds == EXPERT_VIEW_WAIT_SECONDS == 90.0

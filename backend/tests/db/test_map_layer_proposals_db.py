@@ -1,7 +1,6 @@
 import hashlib
 import json
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
@@ -21,7 +20,6 @@ from app.services.review_queue_decisions import ItemRef, approve_item, reject_it
 from app.services.review_queue_errors import OwnItem
 
 from .review_queue_seed import TurnsOf
-from .testimony_seed import rolled_back_session
 
 pytestmark = pytest.mark.db
 
@@ -56,12 +54,6 @@ PLAN = {
     "unit": "count",
     "method": "counted from the survey's site records",
 }
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def person(session: AsyncSession, role: str) -> User:

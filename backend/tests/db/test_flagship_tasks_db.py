@@ -1,5 +1,4 @@
 import uuid
-from collections.abc import AsyncIterator
 from datetime import UTC, datetime
 
 import pytest
@@ -20,8 +19,6 @@ from app.research.open_work import TaskKey, Viewer, WorkFilters
 from app.services.open_work import list_open_work, open_task
 from app.services.task_reservations import claim_task
 
-from .testimony_seed import rolled_back_session
-
 pytestmark = pytest.mark.db
 
 NOW = datetime(2026, 11, 21, 12, 0, tzinfo=UTC)
@@ -32,12 +29,6 @@ WAX = uuid.UUID("f1a90000-0000-4000-8000-000000000001")
 WAX_FACT = uuid.UUID("f1a90000-0000-4000-8000-000000000002")
 RESEARCHER = uuid.UUID("f1a90000-0000-4000-8000-000000000003")
 FIRST_FACT = uuid.UUID("b6ecc15b-7df9-5345-910e-3567fcde20d1")
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async for opened in rolled_back_session():
-        yield opened
 
 
 async def family_page(session: AsyncSession) -> uuid.UUID:

@@ -135,23 +135,16 @@ def test_the_general_drawing_intake_drops_an_image_set_and_an_escape_and_keeps_a
     assert "clip-path=\"url('#c')\"" in clean
 
 
-def test_every_stored_drawing_passes_the_stricter_check() -> None:
+def test_every_stored_drawing_passes_the_stricter_check_and_both_sides_hold_the_classes_it_carries() -> None:
     checked = 0
+    carried: set[str] = set()
     for path in _stored_files():
         for name, value in _attributes(json.loads(path.read_text(encoding="utf-8"))):
             assert drawing_attribute_problem(name, value) is None, f"{path.name}: {name}={value!r}"
             checked += 1
+            if name.lower() in CLASS_NAMES:
+                carried.update(value.split())
     assert checked > 10_000
-
-
-def test_both_sides_hold_one_list_of_the_classes_the_kit_s_own_drawings_carry() -> None:
-    carried = {
-        name
-        for path in _stored_files()
-        for attribute, value in _attributes(json.loads(path.read_text(encoding="utf-8")))
-        if attribute.lower() in CLASS_NAMES
-        for name in value.split()
-    }
     assert sorted(DRAWING_CLASSES) == CASES["drawingClasses"] == sorted(carried)
     assert not SITE_UTILITIES & DRAWING_CLASSES
 

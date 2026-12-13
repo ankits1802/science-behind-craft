@@ -1,5 +1,5 @@
 import uuid
-from collections.abc import AsyncIterator, Sequence
+from collections.abc import Sequence
 from datetime import UTC, datetime
 
 import pytest
@@ -7,7 +7,6 @@ from sqlalchemy import func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.db import get_engine
 from app.models import Claim, Craft, CuratedClaim, Term, TermConcept, TermCraft, TermSummary
 from app.research.composition import ComposedSentence, QuotedSpan
 from app.research.evidence import EvidenceItem
@@ -32,18 +31,6 @@ KUT_MATERIAL = seed_id("concept", "ie:ajrakh.material.kut-iron-paste")
 PAGE = "https://crafts.example.org/ajrakh/neerani"
 TEXT = "Neerani is an emulsion of castor oil, soda ash and camel dung. Cloth is soaked in it at least three times."
 SENTENCE = "Neerani is an emulsion of castor oil, soda ash and camel dung."
-
-
-@pytest.fixture
-async def session() -> AsyncIterator[AsyncSession]:
-    async with get_engine().connect() as connection:
-        transaction = await connection.begin()
-        try:
-            session = AsyncSession(bind=connection, expire_on_commit=False, autoflush=False)
-            yield session
-            await session.close()
-        finally:
-            await transaction.rollback()
 
 
 def store_for(session: AsyncSession, acls: Sequence[str] = OPEN_CHUNK_ACLS) -> SqlTermStore:

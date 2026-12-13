@@ -16,7 +16,6 @@ from app.research.knowledge_pieces import (
     PieceSlot,
     ReuseAsk,
     knowledge_piece,
-    piece_text,
     placed_block,
     region_topic,
 )
@@ -189,11 +188,6 @@ def test_the_golden_piece_placement_is_the_golden_reused_block() -> None:
     document = golden_json(DOCUMENT)
     reused = next(b for s in document["sections"] for b in s["blocks"] if b["reuse"])
     assert placed_block(stored, reused["id"]).model_dump(mode="json", by_alias=True) == reused
-
-
-def test_piece_text_is_the_sentences_read_in_order() -> None:
-    block = golden_block("s3.b1")
-    assert piece_text(block) == " ".join(s.text for s in block.sentences)
 
 
 def test_a_claim_counts_as_visible_only_with_its_citations_and_level_unchanged() -> None:

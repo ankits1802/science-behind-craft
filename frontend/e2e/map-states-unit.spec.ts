@@ -119,11 +119,6 @@ test("labels take the first free side of their circle and drop when every side i
   ]);
 });
 
-test("no reading in the dataset is the cross-hatch, named in the legend", () => {
-  expect(NO_READING_EXTRA.label).toBe(NO_READING_LABEL);
-  expect(NO_READING_EXTRA.fill).toBe("url(#kv-map-nodata)");
-});
-
 test("craft places are paper discs, coloured by family only where one family holds the place", () => {
   const catalogue = parseCraftCatalogue(golden("craft.catalogue.golden.json"));
   const markers = placeMarkers([point("district-449", "Kachchh", ["Kutch-Ajrakh"]), point("district-9", "Bastar", ["Bastar-Dhokra", "Kutch-Ajrakh"]), point("state-24", "Gujarat", ["Kutch-Ajrakh"])], catalogue);

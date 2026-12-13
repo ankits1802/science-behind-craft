@@ -22,6 +22,7 @@ what a release gains on a phone to the lead's Lighthouse because CI ran none. Th
 | The kind fixtures the page of every kind draws | [decision 0114](0114-kinds-and-datasets.md), [decision 0196](0196-a-contributor-s-map-drawn-by-the-site-from-places-it-resolves.md) |
 | The design rule: complete at rest, the largest element never at opacity 0 | `.claude/skills/kalavigyan-design`, section 6 |
 | The path to the first screen recorded, the views' stylesheets as one sheet, the masthead's photograph first | [decision 0209](0209-a-phone-load-s-path-to-its-first-screen-recorded-and-cut.md) |
+| What the tests and CI cut changed here | [decision 0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

@@ -39,10 +39,7 @@ async def test_searches_sharing_one_session_take_turns() -> None:
     await asyncio.gather(search.search(query("alum mordant")), search.search(query("indigo vat")))
     assert session.most == 1
     assert session.statements == 2 * (3 + 4)
-
-
-async def test_a_search_without_passages_runs_only_the_three_claim_rankings() -> None:
-    session = OverlapSession()
-    search = StoredKnowledgeSearch(cast(AsyncSession, session), embed=FixedEmbedder())
+    claims_only = OverlapSession()
+    search = StoredKnowledgeSearch(cast(AsyncSession, claims_only), embed=FixedEmbedder())
     found = await search.search(query("alum mordant", passages=False))
-    assert (found.claims, found.chunks, session.statements) == ((), (), 3)
+    assert (found.claims, found.chunks, claims_only.statements) == ((), (), 3)

@@ -38,7 +38,6 @@ export type PlaceRow = {
   claimIds: string[];
 };
 
-export type PlaceDistricts = { made: Set<number>; named: Map<number, string> };
 
 function areaKey(area: PageArea | null): string {
   return area ? `${area.lgd ?? ""}:${area.name}` : "";
@@ -62,18 +61,6 @@ export function placeRows(places: readonly PagePlace[]): PlaceRow[] {
     rows.set(key, row);
   }
   return [...rows.values()].map((row) => ({ ...row, roles: [...row.roles].sort((a, b) => PLACE_ROLES.indexOf(a) - PLACE_ROLES.indexOf(b)) }));
-}
-
-export function placeDistricts(places: readonly PagePlace[]): PlaceDistricts {
-  const made = new Set<number>();
-  const named = new Map<number, string>();
-  for (const place of places) {
-    const lgd = place.district?.lgd ?? null;
-    if (lgd === null || !place.district) continue;
-    named.set(lgd, place.district.name);
-    if (MAKING_ROLES.has(place.role)) made.add(lgd);
-  }
-  return { made, named };
 }
 
 export function placesInDistrict(places: readonly PagePlace[], districtLgd: number): string[] {

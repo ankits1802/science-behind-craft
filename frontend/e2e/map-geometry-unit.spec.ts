@@ -6,6 +6,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 
 import { decodeBasemap, decodeRings, mapFrame, MAP_FRAME_DEGREES, NATURAL_EARTH_CREDIT, type NeighbourFile } from "@/components/map/basemap";
+import { decodeBorders } from "@/components/map/borderGeometry";
 import { indiaRings, type Ring } from "@/components/map/indiaGeometry";
 import { COUNTRY_LABELS, MapCanvas, RANN_LABEL } from "@/components/map/MapCanvas";
 import { project } from "@/components/map/projection";
@@ -133,4 +134,14 @@ test("neighbouring land reads apart from India, the sea and the page in light an
   expect(distance(channels("map-land-foreign", dark), darkGround)).toBeGreaterThan(6);
   expect(distance(channels("map-land-foreign", dark), channels("map-land", dark))).toBeGreaterThan(3.5);
   expect(distance(channels("map-land-foreign", dark), channels("map-water", dark))).toBeGreaterThan(5);
+});
+
+test("state borders decode as lines of degrees, each a count then zigzag deltas in thousandths", () => {
+  expect(decodeBorders("Ew-Bw-BofA")).toEqual([
+    [
+      [1, 1],
+      [1.5, 1]
+    ]
+  ]);
+  expect(decodeBorders("")).toEqual([]);
 });

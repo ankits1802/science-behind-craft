@@ -27,34 +27,12 @@ on:
       - "backend/app/api/routes/knowledge.py"
       - "infra/terraform/variables.tf"
       - ".github/workflows/frontend-checks.yml"
-  push:
-    branches: [main, "round[0-9]", "round[0-9][0-9]"]
-    paths:
-      - "frontend/**"
-      - "shared/*.golden.*"
-      - "shared/roles.json"
-      - "shared/naming-golden.json"
-      - "backend/app/research/vocabulary.py"
-      - "backend/app/research/explainer.py"
-      - "backend/app/research/blocks.py"
-      - "backend/app/research/media_refs.py"
-      - "backend/app/research/terms.py"
-      - "backend/app/research/craft_page.py"
-      - "backend/app/research/craft_page_context.py"
-      - "backend/app/research/craft_page_process.py"
-      - "backend/app/research/craft_catalogue.py"
-      - "backend/app/data/craft_families.py"
-      - "backend/app/data/craft_families.json"
-      - "backend/app/research/reactions.py"
-      - "backend/app/curation/vocabulary.py"
-      - "backend/app/models/enums.py"
-      - "backend/app/schemas/**"
-      - "backend/app/core/roles.py"
-      - "backend/app/research/depth.py"
-      - "backend/app/api/routes/knowledge.py"
-      - "infra/terraform/variables.tf"
-      - ".github/workflows/frontend-checks.yml"
   workflow_dispatch:
+    inputs:
+      phone_budget:
+        description: Also measure the craft pages on a slowed phone and warn of any past their budget
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -205,7 +183,7 @@ jobs:
         run: npm run test:smoke
 
       - name: Measure the craft pages on a slowed phone and warn of any past their budget
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && inputs.phone_budget }}
         env:
           E2E_SMOKE: "1"
           E2E_PHONE_BUDGET: "1"
