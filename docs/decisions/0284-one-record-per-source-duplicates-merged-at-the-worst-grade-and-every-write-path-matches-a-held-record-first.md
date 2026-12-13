@@ -23,6 +23,7 @@ source key).
 | The trial that found the duplicates | [decision 0281](0281-a-gate-trial-runs-trial-facts-through-the-proposal-gates-read-only-its-judges-answered-from-a-file.md) |
 | The tools that raise a grade from registry evidence | [decision 0265](0265-a-source-cited-by-its-doi-takes-its-registry-s-grade-wherever-it-is-graded-and-a-held-one-is-graded-again-from-the-same-record.md) |
 | The lowest grade read across the records one address still keeps apart | [decision 0283](0283-a-page-the-fetcher-cannot-read-is-read-from-text-held-for-its-source-or-its-archived-copy-and-a-page-held-twice-takes-its-lowest-grade.md) |
+| The grade the dossiers give a work they share, settled | [decision 0285](0285-every-dossier-gives-one-work-one-grade-and-a-curated-grade-stands-over-an-automatic-or-older-one.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

@@ -326,7 +326,8 @@ flowchart LR
 | [0281](0281-a-gate-trial-runs-trial-facts-through-the-proposal-gates-read-only-its-judges-answered-from-a-file.md) | A gate trial runs trial facts through the proposal gates read-only, its judges answered from a file | · |
 | [0282](0282-kalavigyan-moves-to-craftecosystem-ui-and-the-deploy-roles-trust-its-new-subject.md) | KalaVigyan moves to craftecosystem-ui, and the deploy roles trust its new subject | · |
 | [0283](0283-a-page-the-fetcher-cannot-read-is-read-from-text-held-for-its-source-or-its-archived-copy-and-a-page-held-twice-takes-its-lowest-grade.md) | A page the fetcher cannot read is read from text held for its source or its archived copy, and a page held twice takes its lowest grade | · |
-| [0284](0284-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) | One record per source: duplicates are merged at the worst grade, and every write path matches a held record first | · |
+| [0284](0284-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) | One record per source: duplicates are merged at the worst grade, and every write path matches a held record first | [0285](0285-every-dossier-gives-one-work-one-grade-and-a-curated-grade-stands-over-an-automatic-or-older-one.md) |
+| [0285](0285-every-dossier-gives-one-work-one-grade-and-a-curated-grade-stands-over-an-automatic-or-older-one.md) | Every dossier gives one work one grade, and a curated grade stands over an automatic or older one | · |
 
 ## How this document is kept true
 
