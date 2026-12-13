@@ -16,6 +16,7 @@ left to the owner (its Consequences, "A dossier's own grade"). The contract is
 |---|---|
 | The merge and the import's grade this settles | [decision 0284](0284-one-record-per-source-duplicates-merged-at-the-worst-grade-and-every-write-path-matches-a-held-record-first.md) |
 | The rubric the grades are chosen by | [curation.md](../contracts/curation.md) (Reliability rubric) |
+| The two GI applications this left, graded A | [decision 0286](0286-a-gi-application-filed-with-the-registry-is-graded-a-as-a-registry-document.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context
