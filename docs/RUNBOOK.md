@@ -1010,6 +1010,9 @@ fixture or the category page (`docs/contracts/category-page.md`).
   Run it once after the release that carries decision 0273:
   `cd /opt/kalavigyan/current/backend && sudo runuser -u kalavigyan -- bash -c "set -a; . /opt/kalavigyan/.env; set +a; exec ./.venv/bin/python -m app.scripts.recheck_failed_quotes"`,
   then again with `--write` added after the `bySource` list is read.
+  On 5 December 2026 a one-off step after that release, not done by the script, reset about 110
+  `FAIL` quotes on sources the matcher could not judge to `NA`, and since decision 0288 the SUPPORT
+  re-check judges facts with `NA` quotes.
   `python -m app.scripts.recheck_structure_facts` puts every fact an approved structure proposal wrote
   with a `QUOTES` row and no `DUPLICATE` or `NOVELTY` row through those two gates, against the facts its
   page held before it, and prints `{write, facts, passed, refused, written, byFact [{claim, kind, page,

@@ -1,13 +1,23 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from app.services.field_voices_credit import Credited, credit_line, person_line, workshop_line
 from app.services.field_voices_items import ImageItem, Placement
 
-__all__ = ["MEDIA_TEXT_MAX", "PhotoPlan", "photo_groups", "photo_plan"]
+__all__ = ["FILE_NAME_CAPTION", "MEDIA_TEXT_MAX", "PhotoPlan", "photo_groups", "photo_plan", "reader_caption"]
 
 MEDIA_TEXT_MAX = 300
+FILE_NAME_CAPTION = re.compile(
+    r"""^\s*(?:
+        [A-Za-z0-9_().-]*\d[A-Za-z0-9_().-]*
+        |.*\.(?:jpe?g|png|heic|heif|webp|gif|tiff?|bmp|dng|raw)
+        |whatsapp\ image\b.*
+        |(?:img|dsc|dscn|dscf|pxl|mvimg|screenshot)[\ _-]\d.*
+    )\s*$""",
+    re.IGNORECASE | re.VERBOSE,
+)
 PROTOTYPE = "PROTOTYPE"
 GROUP_FALLBACKS = {
     "PRODUCT": "Product",
@@ -54,14 +64,21 @@ def photo_plan(item: ImageItem, *, portal: str) -> PhotoPlan:
     workshop = workshop_line(item.workshop, any_unnamed=unnamed, fallback_day=fallback) if fallback else None
     groups = photo_groups(item.belongs_to)
     labels = "; ".join(group.label for group in groups)
+    caption = reader_caption(item.caption)
     return PhotoPlan(
         groups=groups,
         credited=names,
         credit=credit_line(names, workshop=workshop, day=day, portal=portal)[:MEDIA_TEXT_MAX],
         workshop_line=workshop,
-        title=(item.caption or labels or craft)[:MEDIA_TEXT_MAX],
-        alt=f"Photograph of {craft}: {item.caption or labels}"[:MEDIA_TEXT_MAX],
+        title=(caption or labels or craft)[:MEDIA_TEXT_MAX],
+        alt=f"Photograph of {craft}: {caption or labels}"[:MEDIA_TEXT_MAX],
     )
+
+
+def reader_caption(caption: str | None) -> str | None:
+    if caption is None or FILE_NAME_CAPTION.match(caption):
+        return None
+    return caption
 
 
 def photo_groups(placements: tuple[Placement, ...]) -> tuple[PhotoGroupPlan, ...]:

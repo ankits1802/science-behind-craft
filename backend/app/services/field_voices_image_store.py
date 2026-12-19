@@ -15,7 +15,7 @@ from app.services.field_voices_feed import Live
 from app.services.field_voices_illustrations import link_photo_claims, photo_described
 from app.services.field_voices_images import StoredCopy
 from app.services.field_voices_items import ImageItem
-from app.services.field_voices_photos import PhotoPlan, photo_plan
+from app.services.field_voices_photos import PhotoPlan, photo_plan, reader_caption
 from app.services.field_voices_store import ApplyContext, resolve_crafts
 from app.services.media_ref_store import INLINE_DISPLAY, media_ref_id, media_url_key
 from app.services.object_store import ObjectStore
@@ -99,7 +99,7 @@ async def apply_image(
 
 
 def _described(item: ImageItem, plan: PhotoPlan) -> str:
-    return photo_described(item.caption, [(group.kind, group.label) for group in plan.groups])
+    return photo_described(reader_caption(item.caption), [(group.kind, group.label) for group in plan.groups])
 
 
 async def _relink(session: AsyncSession, image_id: uuid.UUID, craft_ids: tuple[uuid.UUID, ...]) -> None:
@@ -147,7 +147,7 @@ def _kept_copy(row: FieldImage) -> StoredCopy:
 def _image_values(item: ImageItem, plan: PhotoPlan, copy: StoredCopy) -> dict[str, Any]:
     return {
         "takenAt": item.taken_at,
-        "caption": item.caption,
+        "caption": reader_caption(item.caption),
         "artisanLinked": item.artisan_linked,
         "belongsTo": [placement.model_dump(mode="json", by_alias=True) for placement in item.belongs_to],
         "context": {
