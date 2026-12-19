@@ -5,9 +5,11 @@ import unicodedata
 from collections.abc import Iterable
 
 from .stated_figures import (
+    StatedQuantity,
     element_formulas_in,
     quantities_in,
     quantity_supported,
+    rounded_from,
 )
 from .storable import storable_text
 
@@ -30,6 +32,7 @@ __all__ = [
     "quote_key",
     "quote_occurs",
     "quote_overlap",
+    "rounded_figures",
     "spans_in_key",
     "states_value",
     "trivial_quote",
@@ -207,7 +210,7 @@ def figures_in(text: str) -> list[str]:
 def unsupported_figures(text: str, cited_texts: Iterable[str]) -> list[str]:
     cited = [_figure_text(each) for each in cited_texts]
     said = _figure_text(text)
-    held = [quantity for each in cited for quantity in quantities_in(_without_digit_formulas(each))]
+    held = _held_quantities(cited)
     formulas = {formula for each in cited for formula in [*formulas_in(each), *element_formulas_in(each)]}
     numbers = [
         quantity.number
@@ -216,6 +219,24 @@ def unsupported_figures(text: str, cited_texts: Iterable[str]) -> list[str]:
     ]
     shapes = [f for f in [*formulas_in(said), *element_formulas_in(said)] if f not in formulas]
     return list(dict.fromkeys([*shapes, *numbers]))
+
+
+def rounded_figures(text: str, cited_texts: Iterable[str]) -> list[str]:
+    held = _held_quantities([_figure_text(each) for each in cited_texts])
+    found = [
+        (quantity, rounded)
+        for quantity in quantities_in(_without_digit_formulas(_figure_text(text)))
+        if (rounded := rounded_from(quantity, held)) is not None
+    ]
+    return list(dict.fromkeys(f"{_shown(quantity)} rounds {_shown(rounded)}" for quantity, rounded in found))
+
+
+def _held_quantities(cited: Iterable[str]) -> list[StatedQuantity]:
+    return [quantity for each in cited for quantity in quantities_in(_without_digit_formulas(each))]
+
+
+def _shown(quantity: StatedQuantity) -> str:
+    return f"{quantity.number} {quantity.unit}".strip()
 
 
 def _without_digit_formulas(text: str) -> str:

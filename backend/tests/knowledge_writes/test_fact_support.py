@@ -1,19 +1,8 @@
-from typing import Any
-
 import pytest
 
 from app.core.errors import InvalidInput
-from app.research.candidate_gates import Candidate, GateOutcome
-from app.research.fact_support import (
-    JudgedClaim,
-    SupportAsk,
-    SupportQuote,
-    judged_support,
-    quick_support,
-    quote_by,
-    rejudged,
-    words_in_quote,
-)
+from app.research.candidate_gates import GateOutcome
+from app.research.fact_support import quick_support, quote_by, rejudged, words_in_quote
 from app.research.sentence_support import negation_count
 from app.research.support_modes import (
     SupportSwitch,
@@ -26,6 +15,7 @@ from app.services import app_settings
 
 from .fakes import JUDGE_MODEL, QUOTE, SECOND_QUOTE, STATEMENT
 from .judge_replies import claimed
+from .support_asks import ask, judged
 
 FIX = "add a quote that states it, or narrow the statement to what its quotes say"
 WARM = "The dyers keep the bath warm for 3 hours before the cloth goes in."
@@ -43,17 +33,6 @@ DOCUMENTED = "A 2024 documentation says the cloth is dipped in the vat four time
 DIPPED = claimed(
     "the cloth is dipped in the vat four times", evidence=[(1, "cloth is dipped in the vat four times")]
 )
-
-
-def ask(statement: str, *quotes: str, sources: tuple[str, ...] = ()) -> SupportAsk:
-    candidate = Candidate(ref="fact", statement=statement, field="PROCESS", title="Kutch Ajrakh · Process")
-    named = sources or ("indigo-in-ajrakh",) * len(quotes)
-    given = zip(quotes, named, strict=True)
-    return SupportAsk(candidate, tuple(SupportQuote("Indigo", quote, source=of) for quote, of in given))
-
-
-def judged(asked: SupportAsk, *claims: dict[str, Any]):
-    return judged_support(asked, [JudgedClaim.model_validate(claim) for claim in claims], JUDGE_MODEL)
 
 
 def test_a_statement_standing_word_for_word_in_a_quote_passes_without_a_judge() -> None:

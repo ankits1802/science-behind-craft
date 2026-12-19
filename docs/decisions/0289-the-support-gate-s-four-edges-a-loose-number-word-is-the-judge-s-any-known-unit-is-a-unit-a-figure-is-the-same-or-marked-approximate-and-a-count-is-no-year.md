@@ -1,0 +1,127 @@
+# 0289. The SUPPORT gate's four edges: a loose number word is the judge's, any known unit is a unit, a figure is the same or marked approximate, and a count of a noun is no year
+
+The gate no longer refuses without a judge a statement whose loose number word ("hundreds", "thousands",
+"half") a quote states as a figure or in other words; it fails a changed unit whichever unit it is
+among every unit it knows, not only the symbol table's; it accepts a figure only when the quote holds
+the same figure or the statement marks the figure approximate; and it no longer reads "1500 looms" as the
+year 1500.
+
+Date: 2026-12-20. Status: accepted (the four edges the audit of 19 December 2026 left open in decision 0288).
+It amends [decision 0288](0288-the-support-gate-after-the-fact-audit-a-bare-figure-a-source-s-own-year-one-source-a-claim-and-a-kept-limit.md),
+item 2's last sentence and item 1's units, and builds on
+[decision 0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md)
+(what is refused without a judge) and
+[decision 0146](0146-answers-recorded-and-bounded-on-the-box.md) (converted quantities).
+The contract is `docs/contracts/knowledge-writes.md` (The gates, in order).
+
+| For | Read |
+|---|---|
+| What the gate refuses without a judge | [decision 0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md) |
+| The gate after the fact audit | [decision 0288](0288-the-support-gate-after-the-fact-audit-a-bare-figure-a-source-s-own-year-one-source-a-claim-and-a-kept-limit.md) |
+| Every decision, by group | [README.md](README.md) |
+
+## Context
+
+The wide audit of 19 December 2026 ran the gate's pure functions on about 45 made-up statement and
+quote pairs. Four of its findings were about the gate's code checks, each shown by handing the
+functions a statement and quotes, never by the live judge, so how often the judge errs into them is
+unmeasured.
+
+- **A supported statement refused with certainty.** `fact_support._certain` held only "one" as unsure.
+  "Hundreds of families weave in the town" against "About 300 families weave in the town today", and
+  "Half of the weavers are women" against "Women make up 50 % of the weavers", were refused with no
+  judge: the check compares the word's nominal value (hundreds is 100, half is 0.5) with the quote's
+  figures, and a loose word never equals one.
+- **A changed unit passed.** The unit check read only `translation.SYMBOL_UNITS` and `NUMBER_UNITS`
+  (`sentence_support.figure_units`). "Soaked for 3 days" against "soaked for 3 hours", "5 kg" against
+  "5 grams" and "2 lakh" against "2 thousand" raised no gap, and `stated_figures.quantity_supported`
+  accepted any equal number whatever the units beside it.
+- **A rounding passed as the same figure.** `quantity_supported` accepted a cited quantity of the same
+  dimension that converted to the statement's number after rounding to the statement's decimals: "1 kg"
+  by "1.4 kg", "3 hours" by "200 minutes", "800 °C" by "800.4 °C", "1 kg" by "1499 g".
+- **A count read as a year.** `figure_measures.stated_years` read any four digits from 1000 to 2100 with
+  no unit after them as a year. "The village has 1500 looms" held the year 1500, and a quote's "built in
+  1500" excused the figure from every copied word.
+
+## Decision
+
+1. **A loose number word goes to the judge.** `fact_support.UNSURE_NUMBER_WORDS` holds "one", "single",
+   "double", "triple", "twice", "thrice", "pair", "half", "dozens", "hundreds", "thousands" and
+   "millions". A statement whose only gap is one of them is no longer refused without a judge. The
+   exact cardinals (two to ninety, "hundred", "dozen", "thousand", "million") stay certain: "A hundred
+   families" against "About 300 families" is still refused. The audit proposed this set; the words
+   other than the indefinite plurals ("single", "double", "twice", "half", "pair") are a choice, taken
+   because each names a quantity a quote states in other words ("a solid block", "a second time", "both
+   the warp and the weft"), which code cannot read. `NUMBER_WORD_VALUES`, the composer's table, is not
+   changed.
+2. **Every unit the gate knows is a unit, and an unknown one is never the same.** The unit gap
+   (`sentence_support.changed_units`, public since this decision) reads figures with
+   `figure_measures.figure_spellings`, so hours, days, weeks, months, years, spelled-out units
+   (grams, kilograms, metres), the local units and the multipliers lakh, crore, thousand, million and
+   billion are units beside a figure, each in one canonical form (`canonical_unit`; lakhs is lakh,
+   crores is crore). A statement's figure with a unit is a gap when a quote holds the same number with
+   units and none of them is the same unit; a bare degree is the same unit as degrees Celsius and
+   Fahrenheit (`figure_measures.units_alike`), and a unit with no canonical form equals only itself. It
+   runs in the two places the gate had it: `fact_support.certain_gaps` before any judge, where it is
+   certain only when no quote holds the figure bare or with the same unit (decision 0288, item 1,
+   unchanged), and on a claim the judge stated, against the words it copied (reason: "5 kilograms in
+   the claim has another unit in the words copied from its quote"). In `quotes.unsupported_figures` the
+   same number is supported only when its unit is the same or either side has none, by the units
+   `research/stated_figures` reads. A word outside every vocabulary stays a bare word and a count noun
+   ("12 villages") is no unit; it is the judge's reading that decides it.
+3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
+   accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
+   figure), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
+   1 kg by 1000 g; compared within a relative 1e-9 for float noise), or that rounds to it at the
+   statement's decimals when the figure stands directly after "about", "approximately", "roughly",
+   "nearly", "around", "almost", "some", "approx.", "circa", "ca.", "c." or "~"
+   (`stated_figures.APPROXIMATE_WORDS` holds the first seven, the words `stated_quantities` already read,
+   now defined once there).
+   The marker belongs to the figure it stands before, never to the statement: in "The pot weighs 1 kg
+   and the lid weighs about 2 kg" only the lid's figure may round. Rounding is half up (2.5 is 3), where
+   the old check used Python's `round`, which takes 2.5 to 2.
+   Which was accepted is said twice. This record says it, and a passing verdict's reasons carry one
+   line, "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg" (`quotes.rounded_figures`,
+   `stated_figures.rounded_from`), so a reviewer sees that a marked rounding, not the same figure,
+   carried the fact. An exact figure or conversion adds no line.
+4. **A count of a noun is no year.** `figure_measures.stated_years` no longer reads four digits as a
+   year when the next word is a count noun of a closed list (families, households, artisans, weavers,
+   looms, villages, workers, people, rupees and the like) and no year lead stands before the number:
+   "in", "since", "by", "from", "until", "till", "during", "before", "after", "year", "circa", "ca." or
+   "c.". "The village has 1500 looms", "About 1500 families" and "He paid 1500 rupees" state no year;
+   "In 1850 weavers moved", "Since 1947 families left", "The 1947 riots" and "A 2024 documentation" do.
+   The list is closed because "any noun after the number" would turn "A 2024 documentation says" and
+   "A 2019 R. Sharma paper" into counts, the years decision 0288, item 2 accepts. This replaces that
+   item's last sentence ("a count of four digits with no unit after it reads as a year when a quote
+   holds it the same way"): such a count is a year only when no listed noun follows it or a year lead
+   precedes it. A quote's own "1500 looms" is no year either, so it licenses no "In 1500".
+
+## Not changed
+
+- **Everything else decision 0288 decided:** a bare figure a quote holds passes a changed unit to the
+  judge, a year a quote holds as a year passes among the loose figures, a year is no figure with a
+  unit, a unit letter or a price, one source states a claim, a dropped limit is not stated, the
+  re-check judges `NA` quotes and `--failed-before` judges old failures, and the judge ladder.
+- **What the audit's finding 3 also raised, left for a later record:** a price with the currency after
+  the number ("1500 Rs", "USD 1500"), "page 1500", and a year that a quote of another source holds.
+- **"In 1500 villages".** A year lead before a count noun keeps the number a year; the shape is the
+  same as "In 1850 weavers", and where the shape is in doubt in this direction the year stands.
+
+## Consequences
+
+- **The judge's load.** Item 1 sends statements to the cheap judge that code refused before: each is one
+  more claim in a request, and a pass stands (`services/support_gate._judged`). Items 2, 3 and 4 add
+  checks after a judge's pass. A verdict that passes the judge and fails a code check is a failing
+  verdict, and `_judged` asks the next model of the ladder once about every failing fact
+  (`rejudged`), so each such fact costs one call of the dearer model that it did not cost before. A
+  changed unit found in `certain_gaps` costs none: it is refused before any call. The two directions
+  are not measured; the count of facts each rule moves is read from the next run of
+  `recheck_support --failed-before` and its `notStated` total.
+- **Other callers.** `quotes.unsupported_figures` and `sentence_support.stance_gaps` have callers beyond
+  the SUPPORT gate (the composer's sentence checks, write-backs, page checks, published edits and
+  blocks). They now refuse a statement that states a figure with another known unit than its quote's,
+  and a figure that only rounds without being marked approximate. This is the same rule everywhere on
+  purpose: two readings of one figure is the outcome 0288 set out to end.
+- The nightly judge suite is unchanged; the new rules are pure code and have unit tests
+  (`backend/tests/knowledge_writes/test_support_edges.py`, `backend/tests/research/test_stated_figures.py`,
+  `backend/tests/research/test_figure_measures.py`), with expected values written by hand.

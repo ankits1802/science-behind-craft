@@ -1,6 +1,6 @@
 import pytest
 
-from app.research.quotes import unsupported_figures
+from app.research.quotes import rounded_figures, unsupported_figures
 from app.research.stated_figures import element_formulas_in
 
 
@@ -28,3 +28,67 @@ def test_element_only_formulas_are_figures_but_acronyms_are_not() -> None:
     assert unsupported_figures("Salt is NaCl.", ["common salt is added"]) == ["NaCl"]
     assert unsupported_figures("The WHO and the NHS agree.", []) == []
     assert element_formulas_in("CuO and FeO but not Indigo or WHO") == ["CuO", "FeO"]
+
+
+@pytest.mark.parametrize(
+    ("sentence", "quote", "left"),
+    [
+        ("The pot weighs 1 kg.", "The pot weighs 1.4 kg.", ["1"]),
+        ("It is fired for 3 hours.", "It is fired for 200 minutes.", ["3"]),
+        ("It is fired at 800 \u00b0C.", "It is fired at 800.4 \u00b0C.", ["800"]),
+        ("The pot weighs 1 kg.", "The pot holds 1499 g.", ["1"]),
+        ("The wash is 38 \u00b0C.", "The wash is 100 \u00b0F.", ["38"]),
+        ("The pot weighs about 1 kg.", "The pot weighs 1.6 kg.", ["1"]),
+        (
+            "The pot weighs 1 kg and the lid weighs about 2 kg.",
+            "The pot weighs 1.4 kg and the lid 2.4 kg.",
+            ["1"],
+        ),
+    ],
+)
+def test_a_quantity_that_only_rounds_to_the_statements_is_supported_only_when_marked_approximate(
+    sentence: str, quote: str, left: list[str]
+) -> None:
+    assert unsupported_figures(sentence, [quote]) == left
+
+
+@pytest.mark.parametrize(
+    ("sentence", "quote"),
+    [
+        ("The pot weighs about 1 kg.", "The pot weighs 1.4 kg."),
+        ("It is fired for roughly 3 hours.", "It is fired for 200 minutes."),
+        ("It is fired at nearly 800 \u00b0C.", "It is fired at 800.4 \u00b0C."),
+        ("The wash is about 38 \u00b0C.", "The wash is 100 \u00b0F."),
+        ("The pot weighs about 3 kg.", "The pot weighs 2.5 kg."),
+        ("The pot weighs 1.0 kg.", "The pot weighs 1 kg."),
+        ("The pot weighs 1 kg.", "The pot holds 1000 g."),
+    ],
+)
+def test_a_marked_rounding_the_same_figure_and_an_exact_conversion_are_supported(
+    sentence: str, quote: str
+) -> None:
+    assert unsupported_figures(sentence, [quote]) == []
+
+
+@pytest.mark.parametrize(
+    ("sentence", "quote", "left"),
+    [
+        ("Soak it for 3 days.", "It is soaked for 3 hours.", ["3"]),
+        ("The cloth is 5 m long.", "The cloth is 5 mm long.", ["5"]),
+        ("Heat it to 100 \u00b0C.", "It is heated to 100 \u00b0F.", ["100"]),
+        ("Soak it for 3 days.", "It is soaked for 3 hours in 3 baths.", []),
+    ],
+)
+def test_the_same_number_beside_another_known_unit_is_not_supported_unless_a_bare_figure_is_held(
+    sentence: str, quote: str, left: list[str]
+) -> None:
+    assert unsupported_figures(sentence, [quote]) == left
+
+
+def test_a_figure_accepted_as_a_marked_rounding_is_named_and_an_exact_or_unmarked_one_is_not() -> None:
+    assert rounded_figures("The pot weighs about 1 kg.", ["The pot weighs 1.4 kg."]) == ["1 kg rounds 1.4 kg"]
+    assert rounded_figures("The wash is about 38 \u00b0C.", ["The wash is 100 \u00b0F."]) == [
+        "38 \u00b0C rounds 100 \u00b0F"
+    ]
+    assert rounded_figures("The pot weighs about 1 kg.", ["The pot weighs 1 kg."]) == []
+    assert rounded_figures("The pot weighs 1 kg.", ["The pot weighs 1.4 kg."]) == []

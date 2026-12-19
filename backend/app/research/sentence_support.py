@@ -5,6 +5,7 @@ from collections.abc import Iterable, Mapping, Sequence
 from types import MappingProxyType
 
 from .evidence import personal_data_in
+from .figure_measures import canonical_unit, figure_spellings, units_alike
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
 from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text
@@ -17,6 +18,7 @@ __all__ = [
     "SPAN_SHARED_MIN",
     "STANCE_KINDS",
     "SupportGap",
+    "changed_units",
     "figure_units",
     "negation_count",
     "negation_gap",
@@ -106,7 +108,7 @@ def stance_gaps(text: str, quotes: Sequence[str]) -> list[SupportGap]:
     if negation is not None:
         gaps.append((NEGATION_CHANGED, negation))
     gaps += [("NUMBER_WORD", word) for word in _unheld_number_words(text, quotes)]
-    gaps += [("UNIT_CHANGED", figure) for figure in _changed_units(text, quotes)]
+    gaps += [("UNIT_CHANGED", figure) for figure in changed_units(text, quotes)]
     gaps += [("DROPPED_HEDGE", hedge) for hedge in dropped_doubt(text, quotes)]
     return gaps
 
@@ -161,16 +163,24 @@ def _unheld_number_words(text: str, quotes: Sequence[str]) -> list[str]:
     ]
 
 
-def _changed_units(text: str, quotes: Iterable[str]) -> list[str]:
+def changed_units(text: str, quotes: Iterable[str]) -> list[str]:
     held: dict[str, set[str]] = {}
     for quote in quotes:
-        for number, unit in figure_units(quote):
-            held.setdefault(number, set()).add(unit.casefold())
+        for number, unit in _measured(quote):
+            held.setdefault(number, set()).add(_canonical(unit))
     return [
         f"{number} {unit}"
-        for number, unit in dict.fromkeys(figure_units(text))
-        if number in held and unit.casefold() not in held[number]
+        for number, unit in dict.fromkeys(_measured(text))
+        if number in held and not any(units_alike(_canonical(unit), other) for other in held[number])
     ]
+
+
+def _canonical(unit: str) -> str:
+    return canonical_unit(unit) or unit
+
+
+def _measured(text: str) -> list[tuple[str, str]]:
+    return [(number, unit) for number, unit in figure_spellings(text) if unit is not None]
 
 
 def _support_items(text: str) -> set[str]:

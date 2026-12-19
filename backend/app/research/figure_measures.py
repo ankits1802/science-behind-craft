@@ -9,10 +9,82 @@ from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS
 from .stated_quantities import UNIT_WORDS as LOCAL_UNIT_WORDS
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
-__all__ = ["YEAR_MAX", "YEAR_MIN", "canonical_unit", "figure_measures", "stated_years"]
+__all__ = [
+    "YEAR_MAX",
+    "YEAR_MIN",
+    "canonical_unit",
+    "figure_measures",
+    "figure_spellings",
+    "stated_years",
+    "units_alike",
+]
 
 YEAR_MIN, YEAR_MAX = 1000, 2100
 COUNT_WORDS = ("times", "fold")
+MULTIPLIERS: Mapping[str, str] = MappingProxyType(
+    {
+        "lakh": "lakh",
+        "lakhs": "lakh",
+        "crore": "crore",
+        "crores": "crore",
+        "thousand": "thousand",
+        "million": "million",
+        "billion": "billion",
+    }
+)
+DEGREE = "degree"
+DEGREE_UNITS = frozenset({"degC", "degF"})
+COUNT_NOUNS = frozenset(
+    {
+        "families",
+        "households",
+        "houses",
+        "homes",
+        "people",
+        "persons",
+        "men",
+        "women",
+        "children",
+        "artisans",
+        "weavers",
+        "dyers",
+        "printers",
+        "potters",
+        "workers",
+        "craftspeople",
+        "craftsmen",
+        "farmers",
+        "villagers",
+        "looms",
+        "workshops",
+        "units",
+        "shops",
+        "villages",
+        "towns",
+        "districts",
+        "temples",
+        "pieces",
+        "blocks",
+        "vats",
+        "pots",
+        "trees",
+        "plants",
+        "species",
+        "studies",
+        "samples",
+        "specimens",
+        "schools",
+        "members",
+        "cooperatives",
+        "clusters",
+        "rupees",
+        "dollars",
+    }
+)
+YEAR_LEAD = re.compile(
+    r"(?i:\b(?:in|since|by|from|until|till|during|before|after|year)|\bc\.|\bca\.|\bcirca)\s*$"
+)
+YEAR_LEAD_CHARS = 12
 DEGREE_SIGNS = ("o", chr(0x030A), chr(0x00BA), chr(0x02DA))
 CURRENCY_BEFORE = re.compile(r"(?:Rs\.?|INR|[" + chr(0x20B9) + r"$])\s*$", re.IGNORECASE)
 CURRENCY_CHARS = 6
@@ -87,6 +159,7 @@ WORD_CANON: Mapping[str, str] = MappingProxyType(
     {
         **LOCAL_UNIT_WORDS,
         **{word: word for word in COUNT_WORDS},
+        **MULTIPLIERS,
         **{word.casefold(): unit for word, unit in FIGURE_UNIT_WORDS.items() if len(word) > 2},
         **SPELLED_UNITS,
     }
@@ -103,14 +176,25 @@ YEAR = re.compile(r"(?<![\w.,-])(\d{4})(?:s(?!\w)|(?!\w))")
 NOT_A_YEAR = re.compile(
     r"[.,]\d|\s*(?:-|to\b)\s*\d|-[^\W\d_]|[\s-]?(?i:" + SYMBOLS + "|" + WORDS + ")" + WORD_END
 )
+NEXT_WORD = re.compile(r"\s+([^\W\d_]+)")
 
 
 def figure_measures(text: str) -> list[tuple[str, str | None]]:
+    return [(number, canonical_unit(unit)) for number, unit in figure_spellings(text)]
+
+
+def figure_spellings(text: str) -> list[tuple[str, str | None]]:
     folded = fold_digits(normalise_quote_text(text))
     return [
-        (found.group(1).replace(",", ""), None if _is_a_decade(found) else canonical_unit(found.group(3)))
+        (found.group(1).replace(",", ""), None if _is_a_decade(found) else found.group(3))
         for found in FIGURE_MEASURE.finditer(folded)
     ]
+
+
+def units_alike(first: str, second: str) -> bool:
+    if first == second:
+        return True
+    return DEGREE in (first, second) and {first, second} <= {DEGREE, *DEGREE_UNITS}
 
 
 def canonical_unit(unit: str | None) -> str | None:
@@ -134,7 +218,16 @@ def _is_a_year(text: str, found: re.Match[str]) -> bool:
         return False
     if CURRENCY_BEFORE.search(text[max(0, found.start() - CURRENCY_CHARS) : found.start()]):
         return False
-    return NOT_A_YEAR.match(text, found.end()) is None
+    if NOT_A_YEAR.match(text, found.end()) is not None:
+        return False
+    return not _counts_something(text, found)
+
+
+def _counts_something(text: str, found: re.Match[str]) -> bool:
+    following = NEXT_WORD.match(text, found.end())
+    if following is None or following.group(1).casefold() not in COUNT_NOUNS:
+        return False
+    return YEAR_LEAD.search(text[max(0, found.start() - YEAR_LEAD_CHARS) : found.start()]) is None
 
 
 def _is_a_decade(found: re.Match[str]) -> bool:
