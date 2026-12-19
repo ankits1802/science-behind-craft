@@ -284,7 +284,7 @@ label {text, model, generatedOn}, altText, visibility}`.
   state; no person's name, no finer place), golden rows `fieldVoiceFiles` in
   `shared/naming-golden.json`. Its `MediaRef` (`provider` `designer_portal` or `field_repository`,
   `display` `INLINE`, `licence` null, `objectKey` the key) points at
-  `GET /api/field-voices/images/{id}`, which answers 302 to a 15-minute presigned URL. Shown inline
+  `GET /api/field-voices/images/{id}`, which answers 302 to a 2-minute presigned URL. Shown inline
   with its credit; never offered for reuse, download or export.
 
 - S3 key `media/<requesterUserId>/<uuid32hex>/<fileName>` (`MEDIA_S3_KEY_PATTERN`), private

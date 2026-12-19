@@ -11,8 +11,6 @@ from app.core.errors import AppError, ExternalFailure
 from app.core.shielded import ShieldedWork
 from app.providers.elevenlabs import ElevenLabs, HeardSpeech, audio_seconds, speech_seconds
 from app.providers.quota import LedgerEntry, remaining_today, seconds_until_next_day
-from app.research.evidence import personal_data_in
-from app.research.untrusted import clean_untrusted_text
 from app.schemas.artisan import TranscriptTurn, artisan_frame, artisan_speech_path
 from app.schemas.voice import MAX_TURNS, RELAY_MAX_TURN_SECONDS
 from app.services.naming import artisan_audio_file_name, artisan_audio_key
@@ -23,7 +21,7 @@ from .artisan_session import ArtisanRefused, ConversationDeps, end_conversation
 from .artisan_transcript import open_transcript, sealed_merge, words_from
 from .audio import scanned_seconds
 from .audio_decode import Measure
-from .privacy import heard_text
+from .privacy import heard_personal_data, heard_text
 from .records import SessionRecord, TurnClaim, TurnHold
 from .relay import SPEECH_GRACE
 from .seconds import (
@@ -224,7 +222,7 @@ class _ArtisanTurn:
         received = self.base.clock()
         duration_ms = max(heard.seconds, upload.least_seconds) * MS
         offset = max(previous_end, round((received - session.started_at).total_seconds() * MS) - duration_ms)
-        scrubbed = bool(personal_data_in(clean_untrusted_text(heard.text)))
+        scrubbed = heard_personal_data(heard.text)
         words = None if scrubbed or not heard.words else words_from(heard.words, offset)
         end_ms = offset + (round(heard.words[-1].end * MS) if heard.words else duration_ms)
         audio = (

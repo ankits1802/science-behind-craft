@@ -23,7 +23,7 @@ def test_the_field_scrub_takes_the_wider_forms(case: dict[str, Any]) -> None:
 SHARED = [
     case
     for case in CASES
-    if not any(kind in case["name"] for kind in ("PAN", "voter", "IFSC", "dot", "slash"))
+    if not any(kind in case["name"] for kind in ("PAN", "voter", "IFSC", "dot", "slash", "bracketed"))
 ]
 
 
@@ -39,6 +39,12 @@ PROSE = [
     "the 1500000 rupees",
     "from 0123456",
     "Since 1995 i have printed here",
+    "Workshop 12.03.2025-14.03.2025",
+    "Session 14.03.2025 10.30",
+    "14/03/2025 10:30",
+    "sizes 10/12/14/16/18/20 cm",
+    "temperature 60.5 70.5 80.5 90.5",
+    "turnover of INR 1500000",
 ]
 
 

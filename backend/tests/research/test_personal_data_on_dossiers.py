@@ -41,6 +41,8 @@ def newly_refused(text: str) -> list[str]:
         "150-163 (2025)",
         "pp. 1234/5678/9012",
         "0.123 4.567 8.901 2.345",
+        "16 (2015) 1021\u20131034",
+        "Dyes Pigm. 92 (2012) 150\u2013163",
     ],
 )
 def test_a_figure_table_doi_or_range_is_not_read_as_a_number_to_hide(text: str) -> None:

@@ -1,7 +1,7 @@
 # 0289. Private text and images are screened wider, and a stored copy is deleted before its row is
 
-The legal-floor scrub takes numbers grouped by dots, brackets, slashes, dashes, thin or non-breaking
-spaces, a masked Aadhaar number, "at the rate" and bracketed spoken email addresses, and PAN-, voter ID- and
+The legal-floor scrub takes numbers grouped by dots or slashes between groups of three or more digits,
+brackets, dashes, thin or non-breaking spaces, a masked Aadhaar number, "at the rate" and bracketed spoken email addresses, and PAN-, voter ID- and
 IFSC-like codes spelled with a space, a hyphen or fullwidth letters. The artisan voice text is scrubbed after its
 whitespace is collapsed. The never-sent refusal covers more key names. A given JPEG keeps nothing after its end of
 image, loses metadata between scans and keeps only a colour profile in APP2; a WebP keeps only the chunks listed.
@@ -16,7 +16,8 @@ Choices:
 2. The permission statement and rights holder of a field photo are scrubbed in place, not nulled, for both are
    required.
 3. The public photo route signs for 120 seconds and lets the redirect be cached for 60, down from 900 and 300, so a
-   link issued before a HIDE dies within two minutes.
+   link issued before a HIDE dies within two minutes. The testimony recording route is not part of this choice and
+   keeps 900 seconds and a cache of 300.
 4. Comma-grouped numbers, the spoken form with a literal dot ("at gmail.com") and the Devanagari spoken form are not
    matched: research text holds year lists and "available at doi.org" that they would flag.
 5. The wider cases are in a KalaVigyan vectors file of their own, since the main vectors file is byte-pinned to both portals.

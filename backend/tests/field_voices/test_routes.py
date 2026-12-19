@@ -104,3 +104,20 @@ async def test_a_photograph_link_lives_two_minutes_and_is_cached_for_one(
     assert response.headers["location"] == "https://bucket.test/field/ab/photo.jpg"
     assert response.headers["cache-control"] == "private, max-age=60"
     assert bucket.seconds == [120]
+
+
+async def test_a_recording_link_lives_fifteen_minutes_and_is_cached_for_five(
+    client: httpx.AsyncClient, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    bucket = RecordingBucket()
+
+    async def playable(_session: Any, _contribution_id: uuid.UUID) -> Any:
+        return types.SimpleNamespace(objectKey="field/ab/voice.mp3")
+
+    monkeypatch.setattr(field_voices, "playable_audio", playable)
+    monkeypatch.setattr(field_voices, "media_bucket", lambda: bucket)
+    response = await client.get(f"/api/field-voices/testimony/{uuid.uuid4()}/audio", follow_redirects=False)
+    assert response.status_code == 302
+    assert response.headers["location"] == "https://bucket.test/field/ab/voice.mp3"
+    assert response.headers["cache-control"] == "private, max-age=300"
+    assert bucket.seconds == [900]

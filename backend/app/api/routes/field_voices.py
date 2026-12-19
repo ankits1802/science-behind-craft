@@ -22,6 +22,7 @@ from app.services.recording_playback import playable_audio
 router = APIRouter(tags=["field-voices"])
 
 IMAGE_LINK_SECONDS = 120
+AUDIO_LINK_SECONDS = 900
 UNKNOWN_CURSOR = "Unknown cursor."
 NO_IMAGES = "Field photographs are not available right now."
 NO_AUDIO = "Recordings are not available right now."
@@ -106,9 +107,11 @@ async def get_testimony_audio(
         link = bucket.presigned_get(
             audio.objectKey,
             disposition=content_disposition(leaf, inline=True),
-            seconds=IMAGE_LINK_SECONDS,
+            seconds=AUDIO_LINK_SECONDS,
             now=datetime.now(UTC),
         )
     except NotConfigured:
         raise HTTPException(status.HTTP_503_SERVICE_UNAVAILABLE, NO_AUDIO) from None
-    return RedirectResponse(link.url, status.HTTP_302_FOUND, headers={"Cache-Control": "private, max-age=60"})
+    return RedirectResponse(
+        link.url, status.HTTP_302_FOUND, headers={"Cache-Control": "private, max-age=300"}
+    )

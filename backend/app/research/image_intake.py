@@ -186,7 +186,7 @@ def _jpeg_without_metadata(data: bytes) -> tuple[bytes, tuple[int, int]]:
             continue
         if _kept_jpeg_segment(marker, segment):
             kept.append(segment)
-        elif marker == JPEG_EXIF_APP:
+        elif marker == JPEG_EXIF_APP and not scanned:
             kept.extend(_orientation_only(segment))
         position = end
     if not scanned or size is None:

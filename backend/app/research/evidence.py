@@ -56,7 +56,7 @@ ADAPTER_NAME_PATTERN = r"^[a-z][a-z0-9_]{1,39}$"
 DOI_PATTERN = r"^10\.\d{4,9}/\S+$"
 OPEN_ACCESS_STATUSES = ("GOLD", "DIAMOND", "HYBRID", "BRONZE", "GREEN", "CLOSED")
 NUMBER_GAP = r"[\s\u2010-\u2015-]"
-SPEECH_NUMBER_GAP = r"[\s.\u2010-\u2015/-]"
+SPEECH_NUMBER_GAP = r"(?:[\s\u2010-\u2015-]|(?<=\d{3})[./](?=\d{3}))"
 SPOKEN_AT = r"(?:\s+at(?:\s+the\s+rate(?:\s+of)?)?\s+|\s*[\[(]at[\])]\s*)"
 SPOKEN_DOT = r"(?:\s+dot\s+|\s*[\[(]dot[\])]\s*)"
 
@@ -65,10 +65,11 @@ def _aadhaar_like(gap: str) -> re.Pattern[str]:
     return re.compile(rf"(?<!\d)\d{{4}}{gap}{{0,3}}\d{{4}}{gap}{{0,3}}\d{{4}}(?!\d)")
 
 
-def _phone_like(gap: str) -> re.Pattern[str]:
+def _phone_like(gap: str, *, area_code: bool) -> re.Pattern[str]:
     plain = rf"\+?\d(?:{gap}{{0,2}}\d){{9,}}"
     with_area_code = rf"\+?\(\d{{2,5}}\){gap}{{0,2}}\d(?:{gap}{{0,2}}\d){{4,}}"
-    return re.compile(rf"(?<!\d)(?:{plain}|{with_area_code})(?!\d)")
+    shapes = f"{plain}|{with_area_code}" if area_code else plain
+    return re.compile(rf"(?<!\d)(?:{shapes})(?!\d)")
 
 
 PERSONAL_DATA = {
@@ -78,12 +79,12 @@ PERSONAL_DATA = {
     ),
     "Aadhaar-like number": _aadhaar_like(NUMBER_GAP),
     "masked Aadhaar-like number": re.compile(r"(?<![A-Za-z0-9])[Xx*]{4}[ -]?[Xx*]{4}[ -]?\d{4}(?!\d)"),
-    "phone-like number": _phone_like(NUMBER_GAP),
+    "phone-like number": _phone_like(NUMBER_GAP, area_code=False),
 }
 SPEECH_PERSONAL_DATA = {
     **PERSONAL_DATA,
     "Aadhaar-like number": _aadhaar_like(SPEECH_NUMBER_GAP),
-    "phone-like number": _phone_like(SPEECH_NUMBER_GAP),
+    "phone-like number": _phone_like(SPEECH_NUMBER_GAP, area_code=True),
 }
 NAME_WORD = re.compile(r"[^\W_]+")
 TRACKING_PREFIXES = ("utm_", "__cf_chl_")

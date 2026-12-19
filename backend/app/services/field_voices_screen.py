@@ -13,13 +13,15 @@ LETTER = r"[A-Za-z\uff21-\uff3a\uff41-\uff5a]"
 CAPITAL = r"[A-Z\uff21-\uff3a]"
 NOT_WITHIN = r"(?<![A-Za-z0-9])"
 NOT_BEFORE = r"(?![A-Za-z0-9])"
+CURRENCY_CODES = r"(?:INR|USD|EUR|GBP)"
 FIELD_PERSONAL_DATA = {
     **SPEECH_PERSONAL_DATA,
     "PAN-like code": re.compile(
         rf"{NOT_WITHIN}(?:{LETTER}{{5}}\d{{4}}{LETTER}|{CAPITAL}{{5}}[ -]?\d{{4}}[ -]?{CAPITAL}){NOT_BEFORE}"
     ),
     "voter ID-like code": re.compile(
-        rf"{NOT_WITHIN}(?:{LETTER}{{3}}\d{{7}}|{CAPITAL}{{3}}[ -]?\d{{7}}){NOT_BEFORE}"
+        rf"{NOT_WITHIN}(?:{LETTER}{{3}}\d{{7}}"
+        rf"|(?!{CURRENCY_CODES}[ -]){CAPITAL}{{3}}[ -]?\d{{7}}){NOT_BEFORE}"
     ),
     "IFSC-like code": re.compile(
         rf"{NOT_WITHIN}(?:{LETTER}{{4}}0[A-Za-z0-9]{{6}}|{CAPITAL}{{4}}[ -]?0[A-Za-z0-9]{{6}}){NOT_BEFORE}"

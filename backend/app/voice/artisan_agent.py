@@ -4,7 +4,6 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import datetime
 
-from app.research.evidence import speech_personal_data_in
 from app.research.untrusted import clean_untrusted_text
 from app.schemas.artisan import TranscriptTurn
 from app.schemas.voice import MAX_TURNS
@@ -18,7 +17,7 @@ from .artisan_session import ArtisanRefused, ConversationDeps, end_conversation
 from .artisan_transcript import open_transcript, sealed_merge
 from .binding import ARTISAN_NONCE_CONTEXT, bearer_matches, session_is_bound
 from .llm import AgentReply, EndCall
-from .privacy import heard_text
+from .privacy import heard_personal_data, heard_text
 from .records import SessionRecord
 
 __all__ = ["HeardMessage", "artisan_agent_reply", "authorised_artisan_session", "heard_message"]
@@ -60,7 +59,7 @@ async def authorised_artisan_session(
 def heard_message(request: LlmChatRequest) -> HeardMessage:
     asked = next((m for m in reversed(request.messages) if m.role == "user"), None)
     raw = clean_untrusted_text(asked.content or "") if asked else ""
-    return HeardMessage(text=heard_text(raw), scrubbed=bool(speech_personal_data_in(raw)))
+    return HeardMessage(text=heard_text(raw), scrubbed=heard_personal_data(raw))
 
 
 async def artisan_agent_reply(
