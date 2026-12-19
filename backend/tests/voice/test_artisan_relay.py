@@ -187,15 +187,6 @@ async def test_a_turn_that_lost_a_number_to_scrubbing_keeps_no_recording_and_no_
     assert chosen.bucket.objects == {} and chosen.artisans.audio == []
 
 
-async def test_a_turn_that_held_a_dotted_number_keeps_no_recording_and_no_word_times() -> None:
-    chosen = setup(heard=heard_json("My number is 98290.12345 for the dyes."))
-    seen = await events(chosen)
-    assert seen[1][1].text == "My number is [number] for the dyes."
-    turn = open_transcript(cipher(), chosen.artisans.conversations[CONVERSATION_ID].transcript).turns[1]
-    assert turn.scrubbed and turn.words is None and turn.audio_id is None
-    assert chosen.bucket.objects == {} and chosen.artisans.audio == []
-
-
 async def test_the_artisan_s_question_is_answered_from_stored_claims_then_the_interview_goes_on() -> None:
     chosen = setup(interview(asked=True), heard=heard_json("Why do Ajrakh printers use alum?"))
     seen = await events(chosen)

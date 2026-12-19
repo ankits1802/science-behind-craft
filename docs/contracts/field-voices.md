@@ -193,14 +193,12 @@ consent store withholds everything in that refresh (the export's rule).
 Never sent, by either portal, in any field, and refused by KalaVigyan as a whole page when any key
 names it (`field_voices_never_sent`; a key is lower-cased and stripped to letters and digits):
 
-- **Whole keys:** accuracy, age, agegroup, ageyears, altitude, city, cityname, clustername,
-  coordinates, dob, geolocation, lat, lng, lon, long, mobile, mob, otp, pan, pannumber, pin, place,
-  placename, sex, tel, upi, venue, whatsapp.
+- **Whole keys** (version 1's list plus the version 2 additions in bold): age, agegroup, ageyears,
+  dob, gender, mobile, whatsapp, lat, lng, lon, long, gps, coordinates, geo, geolocation, altitude,
+  accuracy, village, placename, place, locality, **city, venue, clustername, ifsc, upi, otp**.
 - **Key parts** anywhere in a key: phone, email, aadhaar, pehchan, fingerprint, birth, address,
-  pincode, postcode, latitude, longitude, bank, password, signature, empanelment, mobile, whatsapp,
-  gps, geo, ifsc, village, locality, gender, upiid, location, coord, latlng, latlong, voter, epic,
-  account, rationcard, idnumber, cardnumber, contact, telephone, street, houseno, landmark, tehsil,
-  hometown, caste, religion (so `mobileNumber`, `geoPoint` and `homeLocation` are refused).
+  pincode, postcode, latitude, longitude, **bank, password, signature, empanelment**. KalaVigyan's
+  scan also treats mobile and whatsapp as key parts (so `mobileNumber` is refused too).
 - **No exemption:** the scrub counts are sent as a list of `{"kind", "count"}` (below), so the kind
   names `EMAIL` and `NUMBER` are values, never keys. A count keyed by its kind would name `email`
   and is refused like any other never-sent key, by the portals' self-check and by KalaVigyan's scan
@@ -583,18 +581,9 @@ never withheld. Only the legal floor is scrubbed:
    email address become `[email]`; Aadhaar-like numbers (twelve digits grouped by spaces, hyphens
    or dots), phone-like numbers (ten or more digits), PAN-like, voter ID-like and IFSC-like codes
    become `[number]` (the same replacement function, which keeps a trailing space or hyphen). The
-   field screen is `research/evidence.SPEECH_PERSONAL_DATA` plus the three codes. Both the shared
-   research set and the field screen take digits joined by spaces (thin, non-breaking or doubled
-   included) or dashes, a masked Aadhaar number (`XXXX XXXX 1234`) and a spoken email written with
-   "at the rate", "at the rate of" or a bracketed "(at)" and "(dot)". Only the field screen also
-   takes digits joined by a dot or a slash between groups of three or more digits, a bracketed
-   area code before a phone-like number, and the three codes, spelled with a space or hyphen or in
-   fullwidth capitals (a spaced voter ID code does not take a currency code such as
-   `INR 1500000`). The shared set also screens research text, URLs and identifiers (a Europe PMC id
-   such as `PMC1234567` has the voter ID shape), so it keeps those out: a figure, a date or a
-   journal citation is not read as a number.
-   The wider cases are in `backend/tests/field_voices/recorded/field-voices-scrub-wider-forms.json`;
-   the main vectors file below is unchanged.
+   email, spoken email and phone-like patterns are `research/evidence.PERSONAL_DATA`'s own; the
+   dotted Aadhaar form and the three codes are kept out of that shared list, which also screens
+   research URLs and identifiers (a Europe PMC id such as `PMC1234567` has the voter ID shape).
 2. **Held-back numbers and email addresses of the item's linked people**: their phone numbers
    (digits, with and without the country code, with spaces, dots or hyphens between digits) and
    Pehchan card numbers become `[number]`, their email addresses `[email]`. The linked people are
