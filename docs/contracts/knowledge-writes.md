@@ -210,8 +210,8 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
    whose words are not in its quote counts as not stated, and so does a figure of the statement that no stated claim's words
    hold, unless it is a year by its shape (`figure_measures.stated_years`: four digits, 1000 to
-   2100, no unit after it, never a range's lower end) and stands in one of the fact's quotes
-   (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
+   2100, no unit after it in any case, no currency mark before it, never a range's lower end) and
+   one of the fact's quotes holds it as a year too, a decade only as that decade (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not
    stated and the fix ("add a quote that states it, or narrow the statement to what its quotes

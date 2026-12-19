@@ -63,6 +63,7 @@ GAP_WORDS: Mapping[str, str] = MappingProxyType(
     }
 )
 UNSURE_NUMBER_WORDS = frozenset({"one"})
+DECADE_MARK = "s"
 AUTHORS_NAMED = 3
 
 ClaimStatus = Literal[*CLAIM_STATUSES]
@@ -229,9 +230,12 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
 
 def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
     statement = ask.candidate.statement
-    in_no_quote = unsupported_figures(statement, [quote.text for quote in ask.quotes])
-    years = set(stated_years(statement)) - set(in_no_quote)
-    return [figure for figure in unsupported_figures(statement, copied) if figure not in years]
+    quoted = {year for quote in ask.quotes for year in stated_years(quote.text)}
+    forms: dict[str, set[str]] = {}
+    for year in stated_years(statement):
+        forms.setdefault(year.removesuffix(DECADE_MARK), set()).add(year)
+    held = {figure for figure, written in forms.items() if written <= quoted}
+    return [figure for figure in unsupported_figures(statement, copied) if figure not in held]
 
 
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:

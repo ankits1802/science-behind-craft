@@ -56,21 +56,24 @@ production without writing. Where they disagreed, the stored checks showed five 
    `fact_support.certain_gaps` keeps a `UNIT_CHANGED` gap only when no quote holds that figure with
    no unit beside it or with the same unit in another spelling (`figure_measures.figure_measures`,
    `canonical_unit`). Units are compared in one canonical form, so min, minute and minutes, h, hr
-   and hours, s, sec and seconds, %, per cent and percent, °C and degrees Celsius, and L, litre and
-   liter are each one unit: "held for 60 min" against "60 °C for 60 minutes" goes to the judge,
+   and hours, s, sec and seconds, %, per cent and percent, °C and degrees Celsius, L, litre and
+   liter, and inch and inches, ft, foot and feet, yd and yard are each one unit: "held for 60 min" against "60 °C for 60 minutes" goes to the judge,
    while "60 °F" against "held at 60 °C for 60 minutes" is still refused. Otherwise the judge
    decides. No conversion is tried: the gap is the same number under another
    unit, which no conversion makes equal.
-2. **A year left out of every claim passes when a quote holds it.** A figure of the statement
-   that no stated claim's copied words hold is accepted only when it is a year by its shape
-   (`figure_measures.stated_years`: four digits from 1000 to 2100, a whole number, not the lower
-   end of a range, no unit symbol or word after it in any case; "1990s" is the year 1990, and an
-   initial after it, as in "2019 K. Sharma", is no unit) and stands in one of the fact's quotes,
-   which QUOTES tied to the source. Every other such figure fails as before ("About 500 families",
-   "12 villages", "10 metres", "3-4 hours", "Rs 500", "pH 9"), since a quote's number may count
-   something else, and a year in no quote still fails. A count of four digits in that range with no
-   unit after it ("1500 families") reads as a year; the rule is by shape. The check on each claim (`MISSING_FIGURE`: a figure of the claim
-   is in the words copied for it) is unchanged.
+2. **A year left out of every claim passes when a quote holds it as a year.** A figure of the
+   statement that no stated claim's copied words hold is accepted only when it is a year by its
+   shape (`figure_measures.stated_years`) and one of the fact's quotes, which QUOTES tied to the
+   source, holds it as a year too. A year is four digits from `YEAR_MIN` 1000 to `YEAR_MAX` 2100,
+   a whole number, not the lower end of a range, with no unit symbol or word after it in any case
+   ("1500 KG", "1990 Degrees", "1990 ºC"), no single-letter unit symbol after it even as an
+   initial ("2019 K. Sharma" fails; "2019 R. Sharma" is a year), and no currency mark before it
+   (Rs, ₹, $, INR). "1990s" is a decade, never seconds, and a decade and its first year do not
+   stand for each other. A quote's "1990 kg of wood" or "1,990 of them" licenses no "In 1990".
+   Every other such figure fails as before ("About 500 families", "12 villages", "10 metres",
+   "3-4 hours", "Rs 500", "pH 9"), and where the shape is in doubt the figure fails. A count of
+   four digits in that range with no unit after it ("1500 families") reads as a year when a quote
+   holds it the same way; the rule is by shape.
 3. **One source states a claim, by the judge's rule.** The prompt asks for the words of one source
    that states the claim whole, one of them when several sources state it, and never words joined
    from two sources. Code does not enforce it: two sources that each state a claim are
