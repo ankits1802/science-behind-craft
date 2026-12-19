@@ -1,3 +1,4 @@
+import uuid
 from typing import Any
 
 import httpx
@@ -219,3 +220,50 @@ async def test_a_repeat_signup_whose_mail_is_refused_leaves_the_earlier_link_wor
     assert len([raw for address, raw in outbox["tokens"] if address == applicant]) == 2
     kept = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
     assert kept.status_code == 200, kept.text
+
+
+async def pending_account_with_two_links() -> tuple[uuid.UUID, tuple[str, str], tuple[str, str]]:
+    from app.services import credential_links
+
+    async with session_scope() as session:
+        account = User(email=unique_email("overlap"), name="Overlap Applicant", role="STUDENT")
+        session.add(account)
+        await session.flush()
+        user_id = account.id
+    links = []
+    for _ in range(2):
+        async with session_scope() as session:
+            account = await session.get(User, user_id)
+            issued, raw = await credential_links.issue_link(
+                session, user=account, purpose="INVITE", issued_by_id=None
+            )
+            links.append((issued.id, raw))
+    return user_id, links[0], links[1]
+
+
+async def test_ending_the_other_links_spares_a_link_issued_after_the_kept_one(
+    client: httpx.AsyncClient,
+) -> None:
+    from app.services import credential_links
+
+    user_id, (older_id, _older_raw), (_newer_id, newer_raw) = await pending_account_with_two_links()
+    async with session_scope() as session:
+        ended = await credential_links.revoke_others(session, user_id, uuid.UUID(older_id))
+    assert ended == 0
+    confirmed = await client.post("/api/auth/set-password", json={"token": newer_raw, "password": PASSWORD})
+    assert confirmed.status_code == 200, confirmed.text
+
+
+async def test_ending_the_other_links_ends_a_link_issued_before_the_kept_one(
+    client: httpx.AsyncClient,
+) -> None:
+    from app.services import credential_links
+
+    user_id, (_older_id, older_raw), (newer_id, newer_raw) = await pending_account_with_two_links()
+    async with session_scope() as session:
+        ended = await credential_links.revoke_others(session, user_id, uuid.UUID(newer_id))
+    assert ended == 1
+    refused = await client.post("/api/auth/set-password", json={"token": older_raw, "password": PASSWORD})
+    assert refused.status_code >= 400
+    confirmed = await client.post("/api/auth/set-password", json={"token": newer_raw, "password": PASSWORD})
+    assert confirmed.status_code == 200, confirmed.text

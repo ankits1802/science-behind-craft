@@ -146,8 +146,14 @@ async def revoke_outstanding(session: AsyncSession, user_id: uuid.UUID) -> int:
 
 
 async def revoke_others(session: AsyncSession, user_id: uuid.UUID, kept_id: uuid.UUID) -> int:
+    kept_created = (
+        select(PasswordResetToken.createdAt).where(PasswordResetToken.id == kept_id).scalar_subquery()
+    )
     return await _revoke_unused(
-        session, PasswordResetToken.userId == user_id, PasswordResetToken.id != kept_id
+        session,
+        PasswordResetToken.userId == user_id,
+        PasswordResetToken.id != kept_id,
+        PasswordResetToken.createdAt < kept_created,
     )
 
 
