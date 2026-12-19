@@ -105,6 +105,14 @@ def test_a_changed_unit_outside_the_symbol_table_fails_a_claim_the_judge_stated(
     )
 
 
+def test_a_figure_the_copied_words_also_hold_bare_is_left_to_the_judge_s_reading() -> None:
+    found = judged(
+        ask("The cloth is soaked for 3 days.", "The cloth is soaked for 3 hours in 3 baths."),
+        claimed("the cloth is soaked for 3 days", evidence=[(1, "soaked for 3 hours in 3 baths")]),
+    )
+    assert (found.outcome.passed, found.verdict) == (True, "STATED")
+
+
 def test_one_unit_in_two_spellings_passes_a_claim_the_judge_stated() -> None:
     found = judged(
         ask("The dyer adds 5 grams of alum.", "The dyer adds 5 g of alum to the bath."),

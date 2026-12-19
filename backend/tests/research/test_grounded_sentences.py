@@ -71,7 +71,10 @@ def test_number_words_are_read_and_one_as_a_pronoun_is_not(text: str, words: lis
 
 
 def test_a_unit_that_differs_from_the_quote_is_refused() -> None:
-    assert one("The bath is kept at 30 °F.", CELSIUS) == [("UNIT_CHANGED", "30 °F")]
+    assert one("The bath is kept at 30 °F.", CELSIUS) == [
+        ("UNSUPPORTED_FIGURE", "30"),
+        ("UNIT_CHANGED", "30 °F"),
+    ]
     assert one("The bath is kept at 30 °C.", CELSIUS) == []
 
 

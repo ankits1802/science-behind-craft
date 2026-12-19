@@ -246,7 +246,7 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
     missing = unsupported_figures(claim.claim, copied)
     if missing:
         return MISSING_FIGURE.format(figures=", ".join(missing))
-    changed = changed_units(claim.claim, copied)
+    changed = [figure for figure in changed_units(claim.claim, copied) if _unit_certain(figure, copied)]
     return CHANGED_UNIT.format(figures=", ".join(changed)) if changed else None
 
 
@@ -263,18 +263,22 @@ def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
     kind, detail = gap
     if kind == "UNIT_CHANGED":
-        number, _, unit = detail.partition(" ")
-        stands = canonical_unit(unit) or unit
-        return not any(
-            figure == number and (held is None or units_alike(held, stands))
-            for quote in quotes
-            for figure, held in figure_measures(quote)
-        )
+        return _unit_certain(detail, quotes)
     if kind == "NUMBER_WORD":
         return detail not in UNSURE_NUMBER_WORDS
     if kind == NEGATION_CHANGED:
         return negation_count(statement) > sum(negation_count(quote) for quote in quotes)
     return False
+
+
+def _unit_certain(figure: str, quotes: Sequence[str]) -> bool:
+    number, _, unit = figure.partition(" ")
+    stands = canonical_unit(unit) or unit
+    return not any(
+        found == number and (held is None or units_alike(held, stands))
+        for quote in quotes
+        for found, held in figure_measures(quote)
+    )
 
 
 def _rounded_lines(findings: Sequence[ClaimFinding]) -> list[str]:
