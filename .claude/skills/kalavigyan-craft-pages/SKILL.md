@@ -121,7 +121,8 @@ text: everyone in it consented to its publication (the owner, 2026-12-19, decisi
 name, a portrait, or a phone number on a banner or a card stays. Remove a field photograph only when
 it shows another craft, does not show what its caption says, comes from a shop, a stock agency or a
 vendor, or is too poor to read; an identity document (Aadhaar, Pehchan, voter, PAN, passport,
-licence) stays under the legal floor and is raised with the owner.
+licence) stays under the legal floor and is raised with the owner. How a hand-built page frames and
+names a person is the monograph skill's People rule (the owner, 2026-12-10), unchanged here.
 
 ## The bar (Kutch Ajrakh, version 3)
 
