@@ -108,3 +108,42 @@ def test_a_concentration_written_per_litre_is_the_same_figure_as_its_slash_form(
 def test_a_concentration_is_not_supported_by_another_concentration_or_by_its_numerator_unit() -> None:
     assert unsupported_figures("The bath holds 5 mg per litre.", ["The bath holds 5 g/L."]) == ["5"]
     assert unsupported_figures("The bath holds 5 g/L of alum.", ["The dyer adds 5 g of alum."]) == ["5"]
+
+
+BAGH = "The proportions are: 50 g of alum to 1 litre of water."
+
+
+@pytest.mark.parametrize(
+    ("sentence", "quote"),
+    [
+        ("The bath holds 50 g per litre of alum.", BAGH),
+        ("Alum is added at 20 g per litre of water.", "20 g of alum is added for every litre of water."),
+        ("The bath holds 5 g per litre of alum.", "Add 5 g of alum per litre of water."),
+        ("The bath holds 5 g per litre of alum.", "To a litre of water add 5 g of alum."),
+        ("The bath holds 50 g/L of alum.", BAGH),
+        ("Add 5 g of alum per litre of water.", "The bath holds 5000 mg/L of alum."),
+        ("Add 5 g of alum per litre of water.", "Add 5 g per litre of alum."),
+    ],
+)
+def test_a_mass_by_one_litre_in_its_own_clause_is_the_mass_and_the_rate(sentence: str, quote: str) -> None:
+    assert unsupported_figures(sentence, [quote]) == []
+
+
+@pytest.mark.parametrize(
+    ("sentence", "quote"),
+    [
+        ("The bath holds 5 g per litre of alum.", "Add 5 g of alum to 2 litres of water."),
+        ("The bath holds 5 g per litre of alum.", "Add 5.2 g of alum per litre of water."),
+        ("The bath holds 5 g/L of alum.", "Add 5 g of alum to half a litre of water."),
+        ("The bath holds 5 g/L of alum.", "The dyer adds 5 g of alum, then 20 g of soda per litre."),
+        ("The bath holds 5 mg per litre of iron.", "Add 5 g of iron per litre of water."),
+    ],
+)
+def test_a_mass_not_by_one_litre_in_its_own_clause_is_not_the_rate(sentence: str, quote: str) -> None:
+    assert unsupported_figures(sentence, [quote]) == ["5"]
+
+
+def test_a_rate_that_only_rounds_to_the_mass_by_one_litre_is_named_when_marked_approximate() -> None:
+    assert rounded_figures(
+        "The bath holds about 5 g per litre of alum.", ["Add 5.2 g of alum per litre of water."]
+    ) == ["5 g per litre rounds 5.2 g"]

@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 import re
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from types import MappingProxyType
 
 from .quotes import fold_digits, normalise_quote_text, numbers_in
-from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS, marked_approximate
+from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS, by_one_litre, marked_approximate
 from .stated_quantities import UNIT_WORDS as LOCAL_UNIT_WORDS
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
@@ -16,6 +16,7 @@ __all__ = [
     "canonical_unit",
     "figure_measures",
     "figure_spellings",
+    "litre_spellings",
     "stated_years",
     "units_alike",
 ]
@@ -235,13 +236,25 @@ def figure_spellings(text: str) -> list[tuple[str, str | None]]:
 
 def approximate_spellings(text: str) -> set[tuple[str, str]]:
     folded = fold_digits(normalise_quote_text(text))
-    return {
-        (found.group(1).replace(",", ""), found.group(3))
+    return _all_alike(
+        ((found.group(1).replace(",", ""), found.group(3)), marked_approximate(folded, found.start()))
+        for found in FIGURE_MEASURE.finditer(folded)
+        if found.group(3) is not None and not _is_a_decade(found)
+    )
+
+
+def litre_spellings(text: str) -> set[tuple[str, str]]:
+    folded = fold_digits(normalise_quote_text(text))
+    return _all_alike(
+        ((found.group(1).replace(",", ""), found.group(3)), by_one_litre(folded, found.start(), found.end()))
         for found in FIGURE_MEASURE.finditer(folded)
         if found.group(3) is not None
-        and not _is_a_decade(found)
-        and marked_approximate(folded, found.start())
-    }
+    )
+
+
+def _all_alike(found: Iterable[tuple[tuple[str, str], bool]]) -> set[tuple[str, str]]:
+    figures = list(found)
+    return {figure for figure, held in figures if held} - {figure for figure, held in figures if not held}
 
 
 def units_alike(first: str, second: str) -> bool:

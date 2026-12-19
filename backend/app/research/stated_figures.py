@@ -16,11 +16,13 @@ __all__ = [
     "APPROXIMATE_WORDS",
     "UNIT_WORDS",
     "StatedQuantity",
+    "by_one_litre",
     "element_formulas_in",
     "marked_approximate",
     "quantities_in",
     "quantity_supported",
     "rounded_from",
+    "unit_readings",
 ]
 
 APPROXIMATE_WORDS = ("about", "approximately", "roughly", "nearly", "around", "almost", "some")
@@ -29,6 +31,14 @@ APPROXIMATE_BEFORE = re.compile(
 )
 APPROXIMATE_CHARS = 16
 EXACT_TOLERANCE = 1e-9
+RATE_PER_LITRE: Mapping[str, str] = MappingProxyType({"g": "g/L", "mg": "mg/L"})
+LITRE = r"(?:(?i:lit(?:re|er))|L)(?![^\W\d_])"
+ONE = r"(?:(?<![^\W\d_])(?:(?i:each|every|one)|(?<!(?i:half)\s)(?<!(?i:of)\s)(?i:a))\s+|(?<![\d.,])1\s?)"
+PER = r"(?:(?<![^\W\d_])(?i:per)\s+|/\s?)"
+SAME_CLAUSE = r"[^\d.;]{0,60}"
+LITRE_AFTER = re.compile(SAME_CLAUSE + "?(?:" + ONE + "|" + PER + ")" + LITRE)
+LITRE_BEFORE = re.compile(ONE + LITRE + SAME_CLAUSE + "$")
+LITRE_CHARS = 80
 
 UNIT_WORDS: Mapping[str, str] = MappingProxyType(
     {
@@ -85,6 +95,7 @@ class StatedQuantity:
     number: str
     unit: str | None
     approximate: bool = False
+    by_the_litre: bool = False
 
 
 def quantities_in(text: str) -> list[StatedQuantity]:
@@ -93,9 +104,21 @@ def quantities_in(text: str) -> list[StatedQuantity]:
             match.group(1).replace(",", ""),
             match.group(2),
             marked_approximate(text, match.start()),
+            by_one_litre(text, match.start(), match.end()),
         )
         for match in QUANTITY.finditer(text)
     ]
+
+
+def by_one_litre(text: str, start: int, end: int) -> bool:
+    if LITRE_AFTER.match(text, end) is not None:
+        return True
+    return LITRE_BEFORE.search(text, max(0, start - LITRE_CHARS), start) is not None
+
+
+def unit_readings(unit: str, *, by_the_litre: bool) -> tuple[str, ...]:
+    rate = RATE_PER_LITRE.get(unit) if by_the_litre else None
+    return (unit, rate) if rate else (unit,)
 
 
 def quantity_supported(stated: StatedQuantity, cited: Sequence[StatedQuantity]) -> bool:
@@ -143,20 +166,34 @@ def _same_number(first: str, second: str) -> bool:
 def _same_unit(other: StatedQuantity, stated: StatedQuantity) -> bool:
     if other.unit is None or stated.unit is None:
         return True
-    return UNIT_WORDS[other.unit] == UNIT_WORDS[stated.unit]
+    return not set(_units(other)).isdisjoint(_units(stated))
+
+
+def _units(quantity: StatedQuantity) -> tuple[str, ...]:
+    if quantity.unit is None:
+        return ()
+    return unit_readings(UNIT_WORDS[quantity.unit], by_the_litre=quantity.by_the_litre)
 
 
 def _converts_to(other: StatedQuantity, stated: StatedQuantity, *, rounding: bool) -> bool:
+    return any(
+        _unit_converts(other.number, held, stated.number, wanted, rounding=rounding)
+        for held in _units(other)
+        for wanted in _units(stated)
+    )
+
+
+def _unit_converts(number: str, unit: str, stated: str, stated_unit: str, *, rounding: bool) -> bool:
     registry = unit_registry()
     try:
-        wanted = registry.Quantity(float(stated.number), UNIT_WORDS[stated.unit or ""])
-        found = registry.Quantity(float(other.number), UNIT_WORDS[other.unit or ""])
+        wanted = registry.Quantity(float(stated), stated_unit)
+        found = registry.Quantity(float(number), unit)
         if found.dimensionality != wanted.dimensionality:
             return False
         converted = found.to(wanted.units).magnitude
-        if math.isclose(converted, float(stated.number), rel_tol=EXACT_TOLERANCE, abs_tol=EXACT_TOLERANCE):
+        if math.isclose(converted, float(stated), rel_tol=EXACT_TOLERANCE, abs_tol=EXACT_TOLERANCE):
             return True
-        return rounding and _rounded(converted, stated.number) == Decimal(stated.number)
+        return rounding and _rounded(converted, stated) == Decimal(stated)
     except PintError, ValueError, KeyError, InvalidOperation:
         return False
 

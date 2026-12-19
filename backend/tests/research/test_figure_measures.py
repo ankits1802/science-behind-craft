@@ -4,6 +4,7 @@ from app.research.figure_measures import (
     approximate_spellings,
     figure_measures,
     figure_spellings,
+    litre_spellings,
     stated_years,
     units_alike,
 )
@@ -70,6 +71,20 @@ def test_a_concentration_written_per_litre_is_one_unit_in_every_spelling() -> No
 def test_a_marked_figure_is_found_by_its_number_and_spelling_beside_the_approximate_word() -> None:
     assert approximate_spellings("The pot weighs 1 kg and the lid about 2 kilograms.") == {("2", "kilograms")}
     assert approximate_spellings("About 3 Days, then 5 g.") == {("3", "Days")}
+
+
+def test_a_figure_written_twice_with_one_unit_is_approximate_only_when_both_are_marked() -> None:
+    assert approximate_spellings("The pot weighs 2 kg and the lid about 2 kg.") == set()
+    assert approximate_spellings("The pot weighs about 2 kg and the lid about 2 kg.") == {("2", "kg")}
+
+
+def test_a_figure_standing_by_one_litre_in_its_own_clause_is_found_by_its_number_and_spelling() -> None:
+    assert litre_spellings("Add 5 g of alum per litre and 20 grams of soda to 2 litres.") == {("5", "g")}
+    assert litre_spellings("To a litre of water add 50 g of alum.") == {("50", "g")}
+    assert litre_spellings("50 grams of alum to 1 litre of water") == {("50", "grams")}
+    assert litre_spellings("Add 5 g of alum to half a litre of water.") == set()
+    assert litre_spellings("Add 5 g of alum to 1.5 litres of water.") == set()
+    assert litre_spellings("Add 5 g of alum per litre, then 5 g of soda.") == set()
 
 
 def test_two_units_are_alike_when_equal_or_when_one_is_a_bare_degree_beside_a_temperature_scale() -> None:

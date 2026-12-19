@@ -92,7 +92,13 @@ unmeasured.
    per litre", "5 g per litre" and "5 g/L" are one unit, in `figure_measures` and in `stated_figures`), and
    a rate beside its numerator unit in a quote ("50 g/L" by "50 grams of alum to 1 litre of water") is left to
    the figure check and the judge (`sentence_support.changed_units`), while "5 g" by "5 g/L", "5 mg per
-   litre" by "5 g/L" and "5 kJ/mol" by "5 kJ" are still gaps.
+   litre" by "5 g/L" and "5 kJ/mol" by "5 kJ" are still gaps. A gram or milligram figure that stands by one
+   litre in its own clause (a "per", "a", "each", "every", "one" or "1" litre after it, or one litre before
+   it, with no other figure or full stop between) is read as the mass and as the rate, in the figure check
+   (`stated_figures.by_one_litre`, `unit_readings`) and in the unit check (`figure_measures.litre_spellings`),
+   so "50 g per litre of alum" and "50 g of alum to 1 litre of water" are one figure, and so are "5 g of
+   alum per litre of water" and "5 g per litre of alum"; half a litre, 2 litres and 1.5 litres are not one
+   litre.
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
    figure, and so are 05 and 5), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
@@ -108,7 +114,9 @@ unmeasured.
    line, "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg", placed second, after the summary
    and before the line per claim, so the cap on reasons never drops it (`quotes.rounded_figures`,
    `stated_figures.rounded_from`), so a reviewer sees that a marked rounding, not the same figure,
-   carried the fact. An exact figure or conversion adds no line.
+   carried the fact. An exact figure or conversion adds no line. A figure written twice with the same unit
+   is approximate only when both are marked: in "The pot weighs 2 kg and the lid about 2 kg" neither is, so
+   the unmarked one is not relented by its marked twin (`figure_measures.approximate_spellings`).
 4. **A count of a noun is no year.** `figure_measures.stated_years` no longer reads four digits as a
    year when the next word is a count noun of a closed list (families, households, artisans, weavers,
    looms, villages, workers, people, rupees and the like), whatever stands before the number. "The
@@ -142,10 +150,17 @@ unmeasured.
   check fails at decision 0288 without the stray digit. "2 kg" by "2000 grams and holds 2 L" reaches the judge
   and then fails the figure check, where decision 0288 refused it before the judge. "about 1 kg" by "1.4 kg and
   holds 1 litre" passes with no rounding line, because `stated_figures` reads "1 litre" as a bare 1.
-- **Rates the units do not reach.** "5 grams of alum per litre" by "5 g/L" is still refused, because the unit and
-  "per litre" stand apart. "5 g/L" by the quote's "5 g" is no longer a unit gap: it reaches the judge and then
-  fails the figure check ("5 in the claim is not in the words copied from its quote"), and the composer still
-  refuses it as an unsupported figure. kJ/mol, mol/L and g/cm3 have no spelled form.
+- **Rates the units do not reach.** "5 g/L" by the quote's "5 g" is no longer a unit gap: it reaches the judge
+  and then fails the figure check ("5 in the claim is not in the words copied from its quote"), and the
+  composer still refuses it as an unsupported figure. kJ/mol, mol/L and g/cm3 have no spelled form. The litre
+  is read only in the figure's own clause: "Per litre of water, 20 g of alum is added" is not read by the
+  litre (a "per" before the figure; reading it would also mark the 3 g in "5 g per litre and soda at 3 g"). A
+  litre in another sentence, or beyond another figure, is not read: in "5 g of alum and 20 g of soda per
+  litre" only the 20 g is by the litre. Copied words that leave the litre out fail the figure check. "5 g/L"
+  by "Add 5 g of alum per kg of cloth, in a litre of water." is read by the litre and left to the judge. The
+  same figure and unit twice in one text, once by the litre and once not, is read as not by the litre. New
+  passes beyond main, all the same equivalence: "5 g/L" or "5 mg/L" against the same mass by one litre,
+  either way; "5 g of alum per litre" by "5000 mg/L"; "5 g per Litre" by "5 g/L".
 
 ## Consequences
 
