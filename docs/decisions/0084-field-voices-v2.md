@@ -11,6 +11,7 @@ Date: 2026-11-18. Status: accepted. Amends decision 0072.
 |---|---|
 | What amended it | [0097 Everything reads without signing in except asking](0097-public-reading-everywhere-but-asking.md): point 3, now that the full transcript is public |
 | What amended it | [0112 Each field photograph filed on an artisan is reviewed by a person before it is shown](0112-reviewed-field-photographs.md): point 5 of its amendment of 2026-11-18; the legal floor stands |
+| What amended it | [0293 Personal details in the field record are no reason to hide it](0293-personal-details-in-the-field-record-are-no-reason-to-hide-it.md): the owner decision of 2026-11-18 on contact details; the legal floor and the scrub stand |
 | What it amends | [0072 Field voices come through signed peer routes, filtered by consent at the portal](0072-field-voices-contract.md): version 2, for both portals, full transcripts and craft images, by cursor with tombstones |
 | What it amends | [0079 Craft, category, map and science pages read without signing in](0079-public-reading.md): point 3, with full transcripts for signed-in readers only |
 | What built on it | [0091 Field voices v2 in KalaVigyan: storage, citation, the craft page and the reading view](0091-field-voices-kalavigyan-side.md): its KalaVigyan side |
