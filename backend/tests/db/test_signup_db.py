@@ -198,3 +198,24 @@ async def test_a_sixth_signup_inside_the_hour_revokes_nothing_and_the_fifth_link
         assert refused.status_code >= 400
     fifth = await client.post("/api/auth/set-password", json={"token": issued[4], "password": PASSWORD})
     assert fifth.status_code == 200, fifth.text
+
+
+async def test_a_repeat_signup_whose_mail_is_refused_leaves_the_earlier_link_working(
+    client: httpx.AsyncClient, outbox: Outbox, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.services import mailer
+
+    applicant = unique_email("mail-down")
+    first = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+    assert first.status_code == 202, first.text
+    earlier = token_for(outbox, applicant)
+
+    async def refused_send(_mail: Any) -> bool:
+        return False
+
+    monkeypatch.setattr(mailer, "send", refused_send)
+    again = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+    assert (again.status_code, again.json()) == (202, {"status": "EMAIL_SENT", "email": applicant})
+    assert len([raw for address, raw in outbox["tokens"] if address == applicant]) == 2
+    kept = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
+    assert kept.status_code == 200, kept.text

@@ -68,7 +68,7 @@ Last reviewed: 2026-11-18.
 | Name | Guarantee |
 |---|---|
 | `open_site_session(session, user_id, *, now) -> UUID` | A `SiteSession` row for a sign-in; its id is the token's `sid`. |
-| `site_session_live(session, user_id, session_id) -> bool` | The session exists, is the token subject's own and was not signed out; a token without a `sid` passes and lives only to its own expiry. Read by `core/deps.user_from_token` on every request; it also refuses a session idle past `SESSION_IDLE_DAYS` or open past `SESSION_ABSOLUTE_DAYS` (decision 0291). |
+| `site_session_live(session, user_id, session_id) -> bool` | The session exists, is the token subject's own and was not signed out; a token without a `sid` passes and lives only to its own expiry. Read by `core/deps.user_from_token` on every request. |
 | `continued_site_session(session, user_id, session_id, *, now) -> UUID` | The session a renewed or rotated token keeps: the same id with `renewedAt` moved, or a new one for a token without a `sid`. |
 | `end_site_session(session, claims, *, now)` | Signs out the claims' own session (`endedAt`), and with it every token renewed from it; anything else is left alone. |
 

@@ -1,5 +1,4 @@
 import uuid
-from datetime import UTC, datetime
 from types import SimpleNamespace
 
 import pytest
@@ -27,13 +26,7 @@ class RecordingSession:
     async def get(self, model: object, key: object) -> object:
         self.calls.append("get")
         if model is SiteSession:
-            return SimpleNamespace(
-                id=key,
-                userId=self.user.id if self.user else None,
-                endedAt=None,
-                createdAt=datetime.now(UTC),
-                renewedAt=datetime.now(UTC),
-            )
+            return SimpleNamespace(id=key, userId=self.user.id if self.user else None, endedAt=None)
         return self.user
 
     async def commit(self) -> None:

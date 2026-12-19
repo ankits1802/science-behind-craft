@@ -137,7 +137,8 @@ async def _send_signup_link(email: str, user_id: uuid.UUID, *, repeat: bool = Fa
             )
         except credential_links.IssueThrottled:
             return
-        if repeat:
-            await credential_links.revoke_others(session, account.id, uuid.UUID(issued.id))
         await session.commit()
-        await mailer.send(mailer.signup_link_mail(email, issued.link, credential_links.INVITE_MINUTES))
+        sent = await mailer.send(mailer.signup_link_mail(email, issued.link, credential_links.INVITE_MINUTES))
+        if repeat and sent:
+            await credential_links.revoke_others(session, user_id, uuid.UUID(issued.id))
+            await session.commit()

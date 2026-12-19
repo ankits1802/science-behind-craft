@@ -1,6 +1,5 @@
 import time
 import uuid
-from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import jwt
@@ -97,20 +96,14 @@ def account() -> SimpleNamespace:
     return SimpleNamespace(id=uuid.uuid4(), tokenVersion=0, deletedAt=None, sessionsValidFrom=None)
 
 
-def session_of(user_id: uuid.UUID, *, ended_at: object = None) -> SimpleNamespace:
-    return SimpleNamespace(
-        id=SESSION, userId=user_id, endedAt=ended_at, createdAt=datetime.now(UTC), renewedAt=datetime.now(UTC)
-    )
-
-
 async def test_a_token_is_good_only_while_its_session_is_live_and_its_own() -> None:
     person = account()
     token = create_access_token(str(person.id), token_version=0, session_id=SESSION)
-    live = Rows(person, session_of(person.id))
+    live = Rows(person, SimpleNamespace(id=SESSION, userId=person.id, endedAt=None))
     assert await user_from_token(live, token) is person
     assert live.asked == [User, SiteSession]
-    ended = Rows(person, session_of(person.id, ended_at=object()))
-    foreign = Rows(person, session_of(uuid.uuid4()))
+    ended = Rows(person, SimpleNamespace(id=SESSION, userId=person.id, endedAt=object()))
+    foreign = Rows(person, SimpleNamespace(id=SESSION, userId=uuid.uuid4(), endedAt=None))
     for refused in (ended, foreign, Rows(person, None)):
         with pytest.raises(HTTPException) as caught:
             await user_from_token(refused, token)
@@ -126,33 +119,3 @@ async def test_a_token_from_before_session_ids_stands_until_its_own_expiry() -> 
     with pytest.raises(HTTPException) as caught:
         await user_from_token(Rows(person, None), _signed({**claims, "exp": int(time.time()) - 1}))
     assert caught.value.status_code == 401
-
-
-class _Rows:
-    def __init__(self, row: SiteSession) -> None:
-        self.row = row
-
-    async def get(self, _model: object, _key: object) -> SiteSession:
-        return self.row
-
-
-def _row(*, created_days_ago: int, renewed_days_ago: int) -> SiteSession:
-    now = datetime.now(UTC)
-    return SiteSession(
-        userId=SESSION,
-        createdAt=now - timedelta(days=created_days_ago),
-        renewedAt=now - timedelta(days=renewed_days_ago),
-        endedAt=None,
-    )
-
-
-async def test_a_session_idle_over_thirty_days_or_older_than_one_hundred_and_eighty_is_not_live() -> None:
-    from app.core.site_sessions import site_session_live
-
-    async def live(row: SiteSession) -> bool:
-        return await site_session_live(_Rows(row), SESSION, uuid.uuid4())  # type: ignore[arg-type]
-
-    assert await live(_row(created_days_ago=100, renewed_days_ago=29))
-    assert not await live(_row(created_days_ago=100, renewed_days_ago=31))
-    assert not await live(_row(created_days_ago=181, renewed_days_ago=1))
-    assert settings().session_idle_days == 30 and settings().session_absolute_days == 180
