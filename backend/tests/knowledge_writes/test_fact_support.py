@@ -29,6 +29,22 @@ from .judge_replies import claimed
 
 FIX = "add a quote that states it, or narrow the statement to what its quotes say"
 WARM = "The dyers keep the bath warm for 3 hours before the cloth goes in."
+MOISTURE = (
+    "At 32.2 °C (90 °F) the Wood Handbook's table gives wood an equilibrium moisture content of 12.6 per "
+    "cent at 70 per cent relative humidity and 15.4 per cent at 80 per cent."
+)
+MOISTURE_TABLE = (
+    "5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95%",
+    "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6 13.9 15.4 17.3 19.8 23.3",
+    "Table 4-2. Moisture content of wood in equilibrium with stated temperature and relative humidity",
+)
+PRINTED = "Printed in India First Printing, 2024"
+DOCUMENTED = "A 2024 documentation says the cloth is dipped in the vat four times."
+DIPPED = claimed(
+    "the cloth is dipped in the vat four times", evidence=[(1, "cloth is dipped in the vat four times")]
+)
+HARDA = "The tannic acid of myrobalam (harda) forms black colour with ferous (syahee)"
+TANNATE = "a water-soluble ferrous tannate complex is formed."
 
 
 def ask(statement: str, *quotes: str) -> SupportAsk:
@@ -79,6 +95,17 @@ def test_a_changed_number_word_is_not_stated_without_a_judge() -> None:
         f"of its quotes; {FIX}"
     ]
     assert [claim.claim for claim in found.unsupported] == ["The cloth is dipped in the vat three times."]
+
+
+def test_a_changed_unit_is_refused_without_a_judge_only_when_no_quote_holds_the_figure_bare() -> None:
+    changed = quick_support(ask("The bath is held at 60 °F for an hour.", "The bath is held at 60 °C."))
+    assert changed is not None and changed.verdict == "NOT_STATED"
+    assert changed.outcome.reasons == [
+        "its quotes do not state it as it stands, so no judge was asked: 60 °F has another unit in its "
+        f"quotes; {FIX}"
+    ]
+    assert quick_support(ask(MOISTURE, *MOISTURE_TABLE)) is None
+    assert quick_support(ask(MOISTURE, MOISTURE_TABLE[0], MOISTURE_TABLE[2])) is not None
 
 
 def test_a_hedge_its_quotes_carry_is_left_to_the_judge_and_one_is_not_read_as_a_figure() -> None:
@@ -147,16 +174,45 @@ def test_a_figure_missing_from_the_copied_words_counts_as_not_stated() -> None:
     assert found.unsupported[0].reason == "3 in the claim is not in the words copied from its quote"
 
 
-def test_a_figure_of_the_statement_no_stated_claim_holds_is_not_stated() -> None:
-    found = judged(
+def test_a_figure_no_claim_holds_is_accepted_when_a_quote_holds_it() -> None:
+    found = judged(ask(DOCUMENTED, QUOTE, PRINTED), DIPPED)
+    assert (found.outcome.passed, found.verdict) == (True, "STATED")
+    warm = judged(
         ask("Dyers keep the dye bath warm for 3 hours.", WARM),
         claimed("Dyers keep the dye bath warm", evidence=[(1, "keep the bath warm")]),
     )
+    assert warm.outcome.passed is True
+
+
+def test_a_figure_of_the_statement_in_no_quote_is_not_stated() -> None:
+    found = judged(ask(DOCUMENTED, QUOTE), DIPPED)
     assert found.outcome.passed is False
     assert found.outcome.reasons[1] == (
-        'not stated: "Dyers keep the dye bath warm for 3 hours." (3 in the statement is in no words copied for '
-        "a claim stated)"
+        'not stated: "A 2024 documentation says the cloth is dipped in the vat four times." (2024 in the '
+        "statement is in no claim stated and in none of its quotes)"
     )
+
+
+def test_a_claim_stated_by_joining_two_quotes_is_not_stated_and_two_parts_of_one_quote_are() -> None:
+    joined = judged(
+        ask("Syahi's iron joins harda's tannic acid as ferrous tannate.", HARDA, TANNATE),
+        claimed(
+            "Syahi's iron joins harda's tannic acid as ferrous tannate",
+            evidence=[(1, HARDA), (2, "a water-soluble ferrous tannate complex is formed")],
+        ),
+    )
+    assert (joined.outcome.passed, joined.verdict) == (False, "NOT_STATED")
+    assert joined.unsupported[0].reason == (
+        "the judge joined words from quotes 1 and 2, and a claim is stated by one quote alone"
+    )
+    whole = judged(
+        ask("The tannic acid of harda forms a black colour with syahi.", HARDA, TANNATE),
+        claimed(
+            "The tannic acid of harda forms a black colour with syahi",
+            evidence=[(1, "The tannic acid of myrobalam (harda)"), (1, "forms black colour with ferous")],
+        ),
+    )
+    assert (whole.outcome.passed, whole.claims[0].quotes) == (True, [1, 1])
 
 
 def test_a_quote_never_given_or_no_words_at_all_support_nothing() -> None:

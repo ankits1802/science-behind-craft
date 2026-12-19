@@ -25,7 +25,7 @@ from app.services.contribution_queue_tickets import own_ticket
 from app.services.contribution_queue_worker import drain
 from app.services.fact_proposals import ProposalAdapters, propose_fact
 from app.services.review_queue import QueueAdapters, list_review_queue
-from app.services.support_recheck import RecheckRun, recheck_support
+from app.services.support_recheck import RecheckRun, facts_to_check, recheck_support
 from app.services.term_research import ResearchedSummary
 from app.services.term_store import SqlTermStore
 from app.services.work_grades import DoiRegistries
@@ -343,3 +343,36 @@ async def test_the_bulk_re_check_records_only_with_write_changes_no_status_and_r
     assert set(await session.scalars(select(Claim.status).where(Claim.id.in_(ids)))) == {"APPROVED"}
     again = (await recheck_support(session, run)).as_dict()
     assert (again["facts"], again["byFact"]) == (0, [])
+
+
+async def test_the_re_check_takes_a_quote_never_checked_and_leaves_a_fact_whose_only_quote_failed(
+    session: AsyncSession,
+) -> None:
+    quote = "Printers say the cloth is dipped in the vat four times before it is washed."
+    unchecked = await known_fact(session, "The cloth is dipped in the vat four times.", quote, check="NA")
+    await known_fact(session, "Ajrakh printers dip the cloth four times in all.", quote, check="FAIL")
+    (taken,) = await facts_to_check(session, craft=SLUG)
+    assert taken.claim_id == unchecked
+    assert taken.ask is not None and [given.text for given in taken.ask.quotes] == [quote]
+
+
+async def test_failed_before_takes_again_only_a_failed_check_made_before_that_time(
+    session: AsyncSession,
+) -> None:
+    quote = "Printers say the cloth is dipped in the vat four times before it is washed."
+    early = await known_fact(session, "The cloth is dipped in the vat four times.", quote)
+    late = await known_fact(session, "The cloth is dipped in the vat four times!", quote)
+    stated = await known_fact(session, "The cloth is dipped in the vat four times?", quote)
+    now = await session.scalar(select(func.now()))
+    later = now + timedelta(days=1)
+    session.add_all(
+        [
+            CandidateCheck(claimId=early, gate="SUPPORT", passed=False, reasons=["old"], checkedAt=now),
+            CandidateCheck(claimId=late, gate="SUPPORT", passed=False, reasons=["new"], checkedAt=later),
+            CandidateCheck(claimId=stated, gate="SUPPORT", passed=True, reasons=["kept"], checkedAt=now),
+        ]
+    )
+    await session.flush()
+    assert await facts_to_check(session, craft=SLUG) == []
+    taken = await facts_to_check(session, craft=SLUG, failed_before=now + timedelta(hours=1))
+    assert [found.claim_id for found in taken] == [early]

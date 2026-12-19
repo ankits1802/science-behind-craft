@@ -191,21 +191,26 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    `quotes.match_key`), inside a quote whose negations, hedges, units and number words it keeps; it
    is not stated at once only for a gap the answer-time checks (`research/sentence_support.stance_gaps`)
    find that holds however long its quotes are (`fact_support.certain_gaps`, decision 0279): a changed
-   unit, a number word other than "one" that no quote holds in any form, or more negations than its
-   quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
+   unit whose figure no quote holds bare, with no unit beside it (`sentence_support.bare_figures`,
+   decision 0288), a number word other than "one" that no quote holds in any form, or more negations
+   than its quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
    to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
    default route only on an unusable reply; the site's single form has its one judge). The judge is
    given the subject (the owner, concept and field the fact is filed under, `Candidate.title`), as
    context: a quote need not name the craft when its source is about it, then the quotes and the
    statement; a statement naming a quote's own source (its title, or an author or the publisher its
    label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
-   `CONTRADICTED`, a stated one with each quote's number and the words copied from it, and a reason
-   (`research/support_judge`). Code decides (`fact_support.judged_support`): the fact passes only when
+   `CONTRADICTED`, a stated one with the number of the one quote that states it whole and the words
+   copied from it, and a reason (`research/support_judge`); a claim that drops or widens a limit its
+   quote sets (a place, a period, a group, a share such as "some" or "most") is not stated
+   (decision 0288). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
    number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
-   whose words are not in its quote counts as not stated, and so does a figure of the statement that
-   no stated claim's words hold. When the cheap judge's verdict would hold or refuse the fact, the
+   whose words are not in its quote counts as not stated, and so do a claim whose copied words come
+   from more than one quote and a figure of the statement that is in none of its quotes (a figure
+   the judge left out of every claim, such as its source's own year, passes when a quote holds it;
+   decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not
    stated and the fix ("add a quote that states it, or narrow the statement to what its quotes
@@ -243,7 +248,7 @@ cheapest priced model first, then the default route), and the run fails below th
 file: duplicate accuracy 0.80, compatible pairs kept DISTINCT 0.85, novelty accuracy 0.80
 (decision 0149), and the novelty question's `newDetails` read for a section's sentence against its
 cited facts, faithful accuracy 0.80 (`faithful`, decision 0250), and the whole SUPPORT gate (words,
-judge, checks and the escalation) on 17 labelled statements, accuracy 0.80 and supported facts kept
+judge, checks and the escalation) on 21 labelled statements, accuracy 0.80 and supported facts kept
 0.85 (`support`, decision 0278; the file's version 2). `app.scripts.rejudge_differing` re-judges every live pair flagged sources differ
 and writes nothing.
 
@@ -369,10 +374,13 @@ the review switch):
 
 ## The bulk SUPPORT re-check (decision 0278)
 
-`python -m app.scripts.recheck_support --max-usd <n> [--write] [--craft <slug>]`
+`python -m app.scripts.recheck_support --max-usd <n> [--write] [--craft <slug>] [--failed-before <ISO time>]`
 (`services/support_recheck.py`) lists every shown fact (`PROPOSED`, `IN_REVIEW`, `APPROVED`) with at
-least one verified quote (`ClaimSource.quoteCheck` `PASS`) and no SUPPORT row checked since its last
-change (`Claim.updatedAt`), runs the same check in batches of eight, four batches at a time, with the
+least one quote that has not failed its check (`ClaimSource.quoteCheck` `PASS`, or `NA` for a quote
+no check was recorded for; a `FAIL` quote is never given to the judge, decision 0288) and no SUPPORT
+row checked since its last change (`Claim.updatedAt`); with `--failed-before`, a time with its
+offset, also every such fact whose SUPPORT row failed and was checked before that time, so facts an
+older rule failed are judged again while those that passed stay skipped. It runs the same check in batches of eight, four batches at a time, with the
 thrifty ladder under a request budget of the cap less the run's tagged spend, and prints `{write,
 facts, passed, notStated, contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field,
 verdict, unsupported, reasons, model}]}`. A batch the judge cannot answer is skipped with its error;

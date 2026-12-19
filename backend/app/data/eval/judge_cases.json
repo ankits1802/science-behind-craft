@@ -388,6 +388,40 @@
       "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
     },
     {
+      "key": "wood-moisture-table-bare-figure",
+      "field": "MATERIALS",
+      "subject": "Wood · Materials",
+      "statement": "At 32.2 °C (90 °F) the Wood Handbook's table gives wood an equilibrium moisture content of 12.6 per cent at 70 per cent relative humidity and 15.4 per cent at 80 per cent.",
+      "quotes": [
+        {
+          "title": "Wood Handbook",
+          "text": "Table 4-2. Moisture content of wood in equilibrium with stated temperature and relative humidity 5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6 13.9 15.4 17.3 19.8 23.3"
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The row for 32.2 (90) holds 12.6 under 70% and 15.4 under 80%; the 90 beside 32.2 stands bare, so the 90% of the heading is no changed unit.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A026, which the unit check refused without a judge; its statement as stored, and its three quotes (the table's title, heading row and data row) given here as the one quote the table is"
+    },
+    {
+      "key": "nift-year-from-the-imprint",
+      "field": "OVERVIEW",
+      "subject": "Terracotta · Overview",
+      "statement": "A 2024 NIFT documentation says there is an influx of ceramic and clay look-alikes.",
+      "quotes": [
+        {
+          "title": "NIFT craft documentation",
+          "text": "Printed in India First Printing, 2024"
+        },
+        {
+          "title": "NIFT craft documentation",
+          "text": "There is an influx of ceramic and clay look-alikes."
+        }
+      ],
+      "label": "SUPPORTED",
+      "why": "The second quote states the influx; the year is the source's own, word for word in its imprint, and naming the source is no claim.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A044, failed for a year no claim held; the imprint quote is the fact's own, and the statement and the second quote are cut to the words the audit gave"
+    },
+    {
       "key": "dokra-measuring-cups",
       "field": "OVERVIEW",
       "subject": "Dokra · Overview",
@@ -536,6 +570,40 @@
       "label": "UNSUPPORTED",
       "why": "The quote says the threads are dyed before weaving, the opposite.",
       "origin": "constructed for the evaluation of the SUPPORT gate (decision 0278)"
+    },
+    {
+      "key": "syahi-harda-two-quotes-joined",
+      "field": "CHEMISTRY",
+      "subject": "Mordant printing · Chemistry",
+      "statement": "Syahi's iron joins harda's tannic acid as ferrous tannate.",
+      "quotes": [
+        {
+          "title": "The first source cited",
+          "text": "The tannic acid of myrobalam (harda) forms black colour with ferous (syahee)"
+        },
+        {
+          "title": "The second source cited",
+          "text": "a water-soluble ferrous tannate complex is formed."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "One quote names harda and syahi and the other the ferrous tannate; neither says alone that the two form it.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A033, which the cheap judge passed on words joined from its two quotes; statement and quotes as stored, the titles stand in for its sources'"
+    },
+    {
+      "key": "chandraketugarh-limit-dropped",
+      "field": "HISTORY",
+      "subject": "Chandraketugarh terracotta · History",
+      "statement": "Terracottas from Chandraketugarh are the most numerous and varied of their period from any single region.",
+      "quotes": [
+        {
+          "title": "The terracottas of Chandraketugarh",
+          "text": "the greatest number and variety of specimens from this time period found from any single region in the Indian subcontinent."
+        }
+      ],
+      "label": "UNSUPPORTED",
+      "why": "The quote limits the claim to the Indian subcontinent and the statement drops the limit.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A022, which the cheap judge passed; the statement without the words the audit left out, the quote from where the audit's copy begins, and a title that stands in for its source's"
     }
   ]
 }

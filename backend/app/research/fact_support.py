@@ -10,7 +10,7 @@ from pydantic import Field
 from .base import ContractModel
 from .candidate_gates import REASONS_MAX, SUPPORT_GATE, Candidate, GateOutcome, gate_outcome, statement_key
 from .quotes import match_key, occurs_in_key, unsupported_figures
-from .sentence_support import NEGATION_CHANGED, SupportGap, negation_count, stance_gaps
+from .sentence_support import NEGATION_CHANGED, SupportGap, bare_figures, negation_count, stance_gaps
 
 __all__ = [
     "AUTHORS_NAMED",
@@ -53,7 +53,8 @@ NO_EVIDENCE = "the judge copied no words from a quote that state it"
 UNKNOWN_QUOTE = "the judge named quote {number}, which it was not given"
 MISSING_WORDS = 'the words "{words}" are not in quote {number}'
 MISSING_FIGURE = "{figures} in the claim is not in the words copied from its quote"
-LOOSE_FIGURE = "{figures} in the statement is in no words copied for a claim stated"
+JOINED_QUOTES = "the judge joined words from quotes {numbers}, and a claim is stated by one quote alone"
+LOOSE_FIGURE = "{figures} in the statement is in no claim stated and in none of its quotes"
 GAP_WORDS: Mapping[str, str] = MappingProxyType(
     {
         NEGATION_CHANGED: "{detail}",
@@ -167,9 +168,7 @@ def verbatim_quote(statement: str, quotes: Sequence[str]) -> int | None:
 def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | None) -> SupportVerdict:
     findings = [claim_finding(claim, ask.quotes) for claim in claims]
     if all(finding.status == STATED for finding in findings):
-        loose = unsupported_figures(
-            ask.candidate.statement, [w for finding in findings for w in finding.words]
-        )
+        loose = unsupported_figures(ask.candidate.statement, [quote.text for quote in ask.quotes])
         if loose:
             reason = LOOSE_FIGURE.format(figures=", ".join(loose))
             findings.append(ClaimFinding(claim=ask.candidate.statement, status=NOT_STATED, reason=reason))
@@ -223,6 +222,9 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
             return UNKNOWN_QUOTE.format(number=item.quote)
         if not words_in_quote(item.words, quotes[item.quote - 1].text):
             return MISSING_WORDS.format(words=item.words, number=item.quote)
+    joined = sorted({item.quote for item in claim.evidence})
+    if len(joined) > 1:
+        return JOINED_QUOTES.format(numbers=" and ".join(str(number) for number in joined))
     missing = unsupported_figures(claim.claim, [item.words for item in claim.evidence])
     return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
 
@@ -230,7 +232,7 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
     kind, detail = gap
     if kind == "UNIT_CHANGED":
-        return True
+        return detail.split(" ", 1)[0] not in {figure for quote in quotes for figure in bare_figures(quote)}
     if kind == "NUMBER_WORD":
         return detail not in UNSURE_NUMBER_WORDS
     if kind == NEGATION_CHANGED:

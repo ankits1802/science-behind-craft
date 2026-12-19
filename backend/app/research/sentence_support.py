@@ -7,7 +7,7 @@ from types import MappingProxyType
 from .evidence import personal_data_in
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
-from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text
+from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text, numbers_in
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
@@ -17,6 +17,7 @@ __all__ = [
     "SPAN_SHARED_MIN",
     "STANCE_KINDS",
     "SupportGap",
+    "bare_figures",
     "figure_units",
     "negation_count",
     "negation_gap",
@@ -146,6 +147,10 @@ def negation_gap(text: str, quotes: Sequence[str]) -> str | None:
 def figure_units(text: str) -> list[tuple[str, str]]:
     folded = fold_digits(normalise_quote_text(text))
     return [(found.group(1).replace(",", ""), found.group(2)) for found in FIGURE_UNIT.finditer(folded)]
+
+
+def bare_figures(text: str) -> list[str]:
+    return numbers_in(FIGURE_UNIT.sub(" ", fold_digits(normalise_quote_text(text))))
 
 
 def _unheld_number_words(text: str, quotes: Sequence[str]) -> list[str]:

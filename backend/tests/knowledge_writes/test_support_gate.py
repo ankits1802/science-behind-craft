@@ -19,6 +19,10 @@ DIPPED = claimed(
 )
 DEEPENS = claimed("the colour deepens with each dip", evidence=[(2, "the colour deepens with every dip")])
 UNSTATED = claimed("the colour deepens with each dip", "NOT_STATED", reason="No quote says so.")
+JOINED = claimed(
+    "Ajrakh cloth deepens in colour over four dips",
+    evidence=[(1, "dipped in the vat four times"), (2, "the colour deepens with every dip")],
+)
 
 
 def ask(ref: str, statement: str = STATEMENT, *quotes: str) -> SupportAsk:
@@ -59,6 +63,17 @@ async def test_a_refusal_from_the_cheap_judge_is_asked_once_of_the_next_which_de
         "cheap-judge found it unsupported, so default-judge was asked once more and decided"
     )
     assert found["other"].outcome.passed is True
+
+
+async def test_a_claim_the_cheap_judge_states_by_joining_two_quotes_is_asked_of_the_next() -> None:
+    cheap = FakeJudge(support_reply(("fact", [JOINED])), model=CHEAP)
+    default = FakeJudge(support_reply(("fact", [JOINED])), model=DEFAULT)
+    found = await support_verdicts([ask("fact")], (cheap, default))
+    assert asked_refs(default) == ["fact"]
+    assert (found["fact"].outcome.passed, found["fact"].outcome.model) == (False, DEFAULT)
+    assert found["fact"].unsupported[0].reason == (
+        "the judge joined words from quotes 1 and 2, and a claim is stated by one quote alone"
+    )
 
 
 async def test_when_both_judges_find_it_unsupported_the_next_one_s_verdict_is_kept() -> None:
@@ -104,6 +119,9 @@ def test_the_judge_sees_the_subject_each_numbered_quote_with_its_title_and_the_s
     assert f'label="quote 2 of fact, from Indigo in Ajrakh">\n{SECOND_QUOTE}\n' in request.user
     assert f'label="statement of fact">\n{STATEMENT}\n' in request.user
     assert "a quote need not name the craft when its source is about it" in request.system
+    assert "A claim that drops or widens a limit its quote sets" in request.system
+    assert "the one quote that states it whole" in request.system
+    assert "never words from two quotes" in request.system
 
 
 def test_each_quote_s_label_names_its_authors_and_publisher_so_attribution_to_them_is_no_claim() -> None:

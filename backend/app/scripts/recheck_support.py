@@ -13,7 +13,9 @@ from app.providers.router import Principal
 from app.services.support_recheck import RECHECK_TAG, RecheckRun, recheck_support
 
 
-async def run(*, write: bool, max_usd: Decimal, craft: str | None) -> dict[str, Any]:
+async def run(
+    *, write: bool, max_usd: Decimal, craft: str | None, failed_before: datetime | None = None
+) -> dict[str, Any]:
     started = datetime.now(UTC)
     tag = f"{RECHECK_TAG}{uuid.uuid4().hex}"
 
@@ -25,13 +27,28 @@ async def run(*, write: bool, max_usd: Decimal, craft: str | None) -> dict[str, 
         return max_usd - await spent(tag)
 
     ladder = thrifty_judges(Principal(), request_budget_usd=left).models
-    checked = RecheckRun(ladder=ladder, now=started, spent=spent, tag=tag, write=write, craft=craft)
+    checked = RecheckRun(
+        ladder=ladder,
+        now=started,
+        spent=spent,
+        tag=tag,
+        write=write,
+        craft=craft,
+        failed_before=failed_before,
+    )
     try:
         async with session_scope() as session:
             report = await recheck_support(session, checked)
     finally:
         await dispose_engine()
     return report.as_dict()
+
+
+def moment(value: str) -> datetime:
+    parsed = datetime.fromisoformat(value)
+    if parsed.tzinfo is None:
+        raise argparse.ArgumentTypeError("give the time with its offset, as in 2026-12-19T00:00:00+00:00")
+    return parsed
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -43,8 +60,15 @@ def main(argv: list[str] | None = None) -> int:
         "--max-usd", type=Decimal, required=True, help="stop asking the judges once the run has spent this"
     )
     parser.add_argument("--craft", default=None, help="check only the facts of the craft with this slug")
+    parser.add_argument(
+        "--failed-before",
+        type=moment,
+        default=None,
+        help="also check again the facts whose SUPPORT check failed and was made before this ISO time",
+    )
     args = parser.parse_args(argv)
-    print(json.dumps(asyncio.run(run(write=args.write, max_usd=args.max_usd, craft=args.craft))))
+    report = run(write=args.write, max_usd=args.max_usd, craft=args.craft, failed_before=args.failed_before)
+    print(json.dumps(asyncio.run(report)))
     return 0
 
 
