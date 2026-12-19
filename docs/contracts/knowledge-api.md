@@ -73,7 +73,7 @@ listed only to a token holding the `review` scope (decision 0170); each tool nam
   `sudo kv-render-env`); while off it answers 404.
 - Without a token every call counts against the same per-address limit as the public pages
   (`core/rate_limit.public_read_attempt`), and a spent limit answers 429 with `Retry-After`; with a
-  token, the per-connection limit of `mcp-oauth.md`.
+  token, the per-connection and per-account limits of `mcp-oauth.md`.
 - **Browsers.** `/api/mcp`, the two OAuth metadata documents and the registration, token and
   revocation endpoints answer any origin without credentials (`api/mcp_cors.OpenCorsMiddleware`,
   outside the site's own CORS): a preflight (`OPTIONS` with `Access-Control-Request-Method`) is 204

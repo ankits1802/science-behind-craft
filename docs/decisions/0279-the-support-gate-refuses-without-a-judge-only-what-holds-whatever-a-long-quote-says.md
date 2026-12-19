@@ -19,6 +19,7 @@ items 2 and 3 and its consequence on extra quotes. The contract is
 |---|---|
 | The gate this corrects | [decision 0278](0278-a-fact-s-quotes-must-state-what-it-says-checked-by-a-support-gate-held-or-refused-by-origin.md) |
 | The answer-time checks the words-first step borrows | [decision 0277](0277-the-pipeline-s-retrieval-and-the-composer-s-checks-as-two-reading-tools-for-answers-composed-outside.md) |
+| What amended part of it | [decision 0291](0291-the-mcp-and-judge-prompts-carry-their-own-guards-and-the-page-policy-limits-scripts-and-objects.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

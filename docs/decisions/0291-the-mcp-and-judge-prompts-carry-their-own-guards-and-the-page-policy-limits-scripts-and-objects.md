@@ -5,7 +5,7 @@ account, signed-out lookups per address, and `retrieve_facts` and the support ch
 The support judge sees a source's title and authors inside the quoted block.
 
 Date: 2026-12-19. Status: accepted (the security audit of 19 December 2026). Session lifetime is not changed
-here: decision 0255 stands, and a shorter session needs the owner's own word first.
+here: decision 0255 stands, and a shorter session needs the owner's own word first. It amends [decision 0111](0111-fewer-mcp-tools.md) (the data note is no longer said once: it also ends every successful tool result), [decision 0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md), items 2 and 3, and [decision 0288](0288-the-support-gate-after-the-fact-audit-a-bare-figure-a-source-s-own-year-one-source-a-claim-and-a-kept-limit.md), item 3 (a quote's label keeps its number and its source's number; the title, authors and publisher are on a source line inside the quoted block).
 
 ## Context
 

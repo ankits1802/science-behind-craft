@@ -294,6 +294,9 @@ its own documentation gives them).
   rotated tokens so a refresh does not reset it, and across every API process and both slots
   (decision 0139), then 429 with `Retry-After`
   (`core/rate_limit.mcp_connection_attempt`). It protects the service and is not a spend cap.
+- **Rate limit per account**: 3,000 calls in 10 minutes for one account, counted across all its
+  connections in the same window, then the same 429 with `Retry-After`
+  (`core/rate_limit.mcp_account_attempt`), so connecting more clients does not widen the allowance.
 - **Audit**: each `tools/call` with a token writes `McpToolCall {grantId, tokenId, clientName,
   tool, outcome, reason, calledAt}`, outcome `OK`, `TOOL_ERROR` or `PROTOCOL_ERROR`, and
   `clientName` the connection's `OAuthClient.name` (decision 0150). A name that is not a tool is

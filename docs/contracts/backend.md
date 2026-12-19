@@ -136,7 +136,7 @@ List and view: LIST_USERS (PROFESSOR+). Role changes: CHANGE_ROLES; suspend, res
 | GET | `/users` | `search, role, access (ACTIVE, PENDING, REJECTED, SUSPENDED, NOT_LISTED), sort (created, name, email, role, lastLogin), dir, page, pageSize (<=100)` | `{items: user[], total, page, pageSize, pages}`; each item has `accessStatus`, and `access` filters on that same value (the configured Master Admin is `ACTIVE` with or without a roster row); `sort=role` orders by rank, `dir=desc` from Master Admin down to Student (decision 0155) |
 | GET | `/users/{id}` | | user |
 | PATCH | `/users/{id}` | `{name?, role?, affiliation?, mustChangePassword?}` | user |
-| POST | `/users/{id}/suspend` | `{reason?}` (optional body) | user with `accessStatus:"SUSPENDED"`; sessions end |
+| POST | `/users/{id}/suspend` | `{reason?}` (optional body) | user with `accessStatus:"SUSPENDED"`; sessions end and the account's unused password links are revoked |
 | POST | `/users/{id}/restore` | | user with `accessStatus:"ACTIVE"` |
 | POST | `/users/{id}/sign-out-everywhere` | | user |
 | DELETE | `/users/{id}/two-factor` | | user (2FA off, sessions end; the user must set it up again at next sign-in if their role requires it) |
