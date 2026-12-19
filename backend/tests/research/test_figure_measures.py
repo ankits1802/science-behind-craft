@@ -87,6 +87,20 @@ def test_a_figure_standing_by_one_litre_in_its_own_clause_is_found_by_its_number
     assert litre_spellings("Add 5 g of alum per litre, then 5 g of soda.") == set()
 
 
+def test_a_litre_that_is_a_part_or_more_than_one_is_not_one_litre() -> None:
+    assert litre_spellings("Add 5 g of alum to a litre and a half of water.") == set()
+    assert litre_spellings("Add 5 g of alum to less than a litre of water.") == set()
+    assert litre_spellings("Add 5 g of alum to a quarter of one litre of water.") == set()
+    assert litre_spellings("Add 5 g of alum to a litre or more of water.") == set()
+    assert litre_spellings("Dissolve 5 g of alum in a final volume of 1 litre.") == {("5", "g")}
+
+
+def test_a_formula_that_holds_a_digit_is_no_figure_between_a_mass_and_its_litre() -> None:
+    assert litre_spellings("Add 5 g of FeSO4 per litre of water.") == {("5", "g")}
+    assert litre_spellings("Dissolve 20 g of Na2CO3 in each litre of water.") == {("20", "g")}
+    assert litre_spellings("Add 5 g of Na2CO3 to 2 litres of water.") == set()
+
+
 def test_two_units_are_alike_when_equal_or_when_one_is_a_bare_degree_beside_a_temperature_scale() -> None:
     assert units_alike("hour", "hour") is True
     assert units_alike("hour", "day") is False

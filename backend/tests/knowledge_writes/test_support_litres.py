@@ -23,6 +23,9 @@ BAGH_QUOTE = "The proportions are: 50 g of alum to 1 litre of water."
         ("The dye bath uses 5 gms per litre.", "The dye bath uses 5 g per litre."),
         ("Add 5 g of alum per litre of water.", "The bath holds 5000 mg per litre of alum for 5 hours."),
         (BAGH_BATH, BAGH_QUOTE),
+        ("Dissolve 5 g of alum in a final volume of 1 litre.", ALUM_PER_LITRE),
+        ("Add 5 g of FeSO4 per litre of water.", "The bath holds 5 g per litre of FeSO4."),
+        ("Dissolve 20 g of Na2CO3 in each litre of water.", "The bath holds 20 g per litre of Na2CO3."),
     ],
 )
 def test_a_mass_by_one_litre_in_its_own_clause_is_also_its_rate_and_is_left_to_the_judge(
@@ -38,6 +41,9 @@ def test_a_mass_by_one_litre_in_its_own_clause_is_also_its_rate_and_is_left_to_t
         ("Add 5 g of alum to half a litre of water.", ALUM_PER_LITRE, "5 g"),
         ("Add 5 mg of iron per litre of water.", "The bath holds 5 g/L of iron.", "5 mg"),
         ("The dyer adds 5 g of alum.", ALUM_PER_LITRE, "5 g"),
+        ("Add 5 g of alum to less than a litre of water.", ALUM_PER_LITRE, "5 g"),
+        ("Add 5 g of alum to a quarter of one litre of water.", ALUM_PER_LITRE, "5 g"),
+        ("Add 5 g of Na2CO3 to 2 litres of water.", "The bath holds 5 g per litre of Na2CO3.", "5 g"),
     ],
 )
 def test_a_mass_not_by_one_litre_is_still_a_changed_unit_beside_a_rate_refused_in_code(

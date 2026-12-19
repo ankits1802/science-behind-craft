@@ -96,9 +96,12 @@ unmeasured.
    litre in its own clause (a "per", "a", "each", "every", "one" or "1" litre after it, or one litre before
    it, with no other figure or full stop between) is read as the mass and as the rate, in the figure check
    (`stated_figures.by_one_litre`, `unit_readings`) and in the unit check (`figure_measures.litre_spellings`),
-   so "50 g per litre of alum" and "50 g of alum to 1 litre of water" are one figure, and so are "5 g of
-   alum per litre of water" and "5 g per litre of alum"; half a litre, 2 litres and 1.5 litres are not one
-   litre.
+   both after formulas that hold digits are dropped (`quotes.without_digit_formulas`), so the 4 of FeSO4 is
+   no figure between; "50 g per litre of alum" and "50 g of alum to 1 litre of water" are one figure, and
+   so are "5 g of alum per litre of water" and "5 g per litre of alum"; half a litre, 2 litres and 1.5 litres
+   are not one litre, and neither is a part of one litre ("a quarter of one litre", "half of 1 litre"), a
+   litre after "than" ("less than a litre", "more than one litre"), "a litre and a half" or "a litre or
+   more" (`stated_figures.NOT_A_PART`, `NO_MORE`).
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
    figure, and so are 05 and 5), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
@@ -160,7 +163,14 @@ unmeasured.
   by "Add 5 g of alum per kg of cloth, in a litre of water." is read by the litre and left to the judge. The
   same figure and unit twice in one text, once by the litre and once not, is read as not by the litre. New
   passes beyond main, all the same equivalence: "5 g/L" or "5 mg/L" against the same mass by one litre,
-  either way; "5 g of alum per litre" by "5000 mg/L"; "5 g per Litre" by "5 g/L".
+  either way; "5 g of alum per litre" by "5000 mg/L"; "5 g per Litre" by "5 g/L". An approximate or
+  unrelated litre is read as one litre and left to the judge ("nearly one litre", "about a litre of water",
+  "A litre of water weighs more than 5 g of alum"). The litre is read only as litre, liter or L: "5 g L-1",
+  "5 g·L-1", "1 l", "ltr" and "1000 ml" are not read, and a full stop after the unit ("5 g. of alum per
+  litre") ends the clause, so "5 g per litre" by any of them fails the figure check where main passed it,
+  and "5 gm of alum per ltr" by "5 g per litre" is refused before any judge; spelling the unit out ("5
+  grams per litre") passes. Reading "g L-1" as a unit was tried with four rows in `UNIT_WORDS` and is not
+  prescribed: it leaves "g·L-1" and "g.L-1" unread.
 
 ## Consequences
 
@@ -178,5 +188,6 @@ unmeasured.
   and a figure that only rounds without being marked approximate. This is the same rule everywhere on
   purpose: two readings of one figure is the outcome 0288 set out to end.
 - The nightly judge suite is unchanged; the new rules are pure code and have unit tests
-  (`backend/tests/knowledge_writes/test_support_edges.py`, `backend/tests/research/test_stated_figures.py`,
+  (`backend/tests/knowledge_writes/test_support_edges.py`,
+  `backend/tests/knowledge_writes/test_support_litres.py`, `backend/tests/research/test_stated_figures.py`,
   `backend/tests/research/test_figure_measures.py`), with expected values written by hand.

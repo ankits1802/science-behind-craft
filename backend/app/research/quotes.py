@@ -37,6 +37,7 @@ __all__ = [
     "states_value",
     "trivial_quote",
     "unsupported_figures",
+    "without_digit_formulas",
 ]
 
 QUOTE_MIN_CHARS = 20
@@ -214,7 +215,7 @@ def unsupported_figures(text: str, cited_texts: Iterable[str]) -> list[str]:
     formulas = {formula for each in cited for formula in [*formulas_in(each), *element_formulas_in(each)]}
     numbers = [
         quantity.number
-        for quantity in quantities_in(_without_digit_formulas(said))
+        for quantity in quantities_in(without_digit_formulas(said))
         if not quantity_supported(quantity, held)
     ]
     shapes = [f for f in [*formulas_in(said), *element_formulas_in(said)] if f not in formulas]
@@ -225,21 +226,21 @@ def rounded_figures(text: str, cited_texts: Iterable[str]) -> list[str]:
     held = _held_quantities([_figure_text(each) for each in cited_texts])
     found = [
         (quantity, rounded)
-        for quantity in quantities_in(_without_digit_formulas(_figure_text(text)))
+        for quantity in quantities_in(without_digit_formulas(_figure_text(text)))
         if (rounded := rounded_from(quantity, held)) is not None
     ]
     return list(dict.fromkeys(f"{_shown(quantity)} rounds {_shown(rounded)}" for quantity, rounded in found))
 
 
 def _held_quantities(cited: Iterable[str]) -> list[StatedQuantity]:
-    return [quantity for each in cited for quantity in quantities_in(_without_digit_formulas(each))]
+    return [quantity for each in cited for quantity in quantities_in(without_digit_formulas(each))]
 
 
 def _shown(quantity: StatedQuantity) -> str:
     return f"{quantity.number} {quantity.unit}".strip()
 
 
-def _without_digit_formulas(text: str) -> str:
+def without_digit_formulas(text: str) -> str:
     return FORMULA.sub(lambda match: " " if any(c.isdigit() for c in match.group()) else match.group(), text)
 
 
