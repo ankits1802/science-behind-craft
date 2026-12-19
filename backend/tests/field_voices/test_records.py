@@ -140,6 +140,7 @@ def test_photographs_are_grouped_by_step_product_and_prototype_and_credited() ->
         "Screenshot (12)",
         "image (1)",
         "kiln.jpg (2)",
+        "Screenshot 2026-03-14 at 10.15.00",
     ],
 )
 def test_a_caption_shaped_like_a_file_name_is_no_caption(caption: str) -> None:
@@ -163,6 +164,8 @@ def test_a_caption_shaped_like_a_file_name_is_no_caption(caption: str) -> None:
         "1850s",
         "Fe2O3",
         "Img 2 shows the vat",
+        "1947-48",
+        "c.1850",
     ],
 )
 def test_a_written_caption_is_kept(caption: str) -> None:

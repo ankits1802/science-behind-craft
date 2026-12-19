@@ -11,9 +11,11 @@ __all__ = ["FILE_NAME_CAPTION", "MEDIA_TEXT_MAX", "PhotoPlan", "photo_groups", "
 MEDIA_TEXT_MAX = 300
 FILE_NAME_CAPTION = re.compile(
     r"""^\s*(?:
-        (?:copy\ of\ )?(?!\d{4}s?\s*$)[A-Za-z0-9_().-]*\d{4}[A-Za-z0-9_().-]*(?:\ (?:copy|\(\d+\)))*
+        (?:copy\ of\ )?(?!(?:c\.|circa|a\.d\.)?\(?\d{4}(?:s|[-–]\d{2,4}|ad|ce|bce?)?\)?\.?\s*$)
+        [A-Za-z0-9_().-]*\d{4}[A-Za-z0-9_().-]*(?:\ (?:copy|\(\d+\)))*
         |.*\.(?:jpe?g|png|heic|heif|webp|gif|tiff?|bmp|dng|raw)(?:\ \(\d+\))?
         |whatsapp\ image\b.*
+        |screenshot[\ _-]\d{4}-\d{2}-\d{2}.*
         |(?:copy\ of\ )?(?:img|image|dsc|dscn|dscf|pxl|mvimg|screenshot)[\ _-]\(?\d+\)?(?:\ (?:copy|\(\d+\)))*
     )\s*$""",
     re.IGNORECASE | re.VERBOSE,
