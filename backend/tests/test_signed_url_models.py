@@ -12,7 +12,7 @@ from app.schemas.listen import ListenTrack
 from app.schemas.media import MediaAssetView
 
 HOST = "https://kalavigyan-media-example.s3.ap-south-1.amazonaws.com"
-TOKEN_CHARS = 1600
+TOKEN_CHARS = 2400
 
 
 def signed(token_chars: int) -> str:

@@ -1314,9 +1314,13 @@ role's trust is narrowed only after a real token has proved the jobs role's `job
 4. Dispatch **Craft sync** and read its "Assume the jobs role" step: it must pass, which proves
    `job_workflow_ref` on the jobs role. If it says `Not authorized to perform sts:AssumeRoleWithWebIdentity`,
    the claim does not read as `craftecosystem-ui/KalaVigyan/.github/workflows/<file>@refs/heads/main`:
-   remove that one condition line from the jobs role's trust only, apply, and read a real token's
-   claim before restoring it.
-5. Run a full `terraform apply`. It narrows the deploy role's trust to the two deploy workflow
+   remove that one condition line from the jobs role's trust only and apply it with
+   `terraform apply -target=aws_iam_role.jobs`; the plan must read "0 to add, 1 to change, 0 to
+   destroy" (the jobs role's trust). Never run a plain `terraform apply` here, which would also
+   narrow the deploy role. Read a real token's claim before restoring the condition.
+5. Only after step 4 passed with the condition in place; if it was backed out, stop here and leave
+   the deploy trust as it is until a real token's claim has been read and both file lists
+   corrected. Run a full `terraform apply`. It narrows the deploy role's trust to the two deploy workflow
    files; the plan must read "0 to add, 1 to change, 0 to destroy" (the deploy role's trust).
    Then re-run the newest Deploy backend run: it must go green on the narrowed trust.
 6. `seed_secrets.py` now sets `AWS_JOBS_ROLE_ARN` with the other variables and no longer writes the
@@ -1343,7 +1347,9 @@ fails to load with no refetch (decision 0290, left).
    as the `kalavigyan` user from the release venv with the key unset, print only the length of a
    link signed with the role: `len(media_bucket().presigned_get(...).url)` for a Listen part and an
    export. It must be under 8192 (`SIGNED_URL_MAX_CHARS`, the ceiling of the models that carry
-   presigned links); print the count, never the link.
+   presigned links); print the count, never the link. Also record the role credential's
+   `LastUpdated` and `Expiration` from instance metadata (those two timestamps only, never the
+   keys) at two times an hour apart, so the real rotation lead is known.
 2. Delete the GitHub secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
    (`gh secret delete ... --repo craftecosystem-ui/KalaVigyan`). Deploy backend no longer reads them.
 3. Delete the two parameters (`MSYS_NO_PATHCONV=1` in Git Bash):
@@ -1356,7 +1362,8 @@ fails to load with no refetch (decision 0290, left).
    the box role.
 5. Watch for a day: open a page's media, a field photo, an export download and a Listen play;
    `kv-api` and `kv-worker` in CloudWatch Logs must show no `AccessDenied` and no
-   `The media credentials are about to expire`. Links signed with role credentials end when the
+   `The media credentials are about to expire` and no `Attempting credential expiration extension`
+   (botocore's own made-up expiry, decision 0290, left). Links signed with role credentials end when the
    role's session ends, so `ObjectStore.presigned_get` ends a link a minute before the session and
    states the shorter `expires_at`; Listen and film links ask for an hour and, while the cached credentials have between 61 and 15
    minutes left, last 14 to 59 minutes (decision 0290, left).
@@ -1391,7 +1398,8 @@ never created; delegating the domain to it is done at the registrar). Set `api_d
    plugin, add an nginx server on 443 for that host with the same `X-Origin-Verify` guard, and
    renew it on a timer. This change does not ship that nginx work: it is an open item, and
    without it step 3 takes the API down.
-3. Only when `https://origin.api.example.org/health` answers from the box: apply again with
+3. Only when, on the box over SSM, `curl -sS -o /dev/null -w '%{http_code}' --resolve origin.api.example.org:443:127.0.0.1 -H "X-Origin-Verify: $ORIGIN_VERIFY_SECRET" https://origin.api.example.org/health`
+   prints 200 (the certificate must verify; no `-k`): apply again with
    `-var origin_https=true` and the same two variables. CloudFront then calls the origin over HTTPS and the security group
    swaps port 80 for 443 from the CloudFront prefix list. The prefix list weighs about 55 of the
    60 rules a group may hold, so both ports at once (`origin_http_ingress=true`) need the quota

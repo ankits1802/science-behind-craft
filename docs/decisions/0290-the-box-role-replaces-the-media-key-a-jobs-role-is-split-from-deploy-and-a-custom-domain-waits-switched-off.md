@@ -111,6 +111,9 @@ The audit found five things in `infra/terraform` and `.github/workflows`.
 - A link signed with role credentials carries the session token in its query string. The models
   that hold presigned links accept `SIGNED_URL_MAX_CHARS` (8192) characters, and the runbook's
   role proof prints the length of a real link.
+- botocore reports an expiry of its own making (now plus 17 to 25 minutes) when the metadata service
+  returns credentials with less than that left; in that state a link can outlive the real session and
+  its stated `expires_at`.
 - No WAF web ACL, CloudFront access logging or media bucket access logging is declared (audit,
   minor); not in this change.
 - The jobs run up to 260 minutes (Answer quality) and the roles' sessions last one hour; a command
