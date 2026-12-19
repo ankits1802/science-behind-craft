@@ -14,6 +14,7 @@ from app.research.page_layout import PageLayout, picture_label
 
 from .field_photo_scope import shown_field_photos, shown_size
 from .field_voices_image_store import IMAGE_ROUTE
+from .field_voices_photos import reader_caption
 from .monograph_generated_pictures import PlateSource
 from .open_work_subjects import WorkSubject
 
@@ -97,10 +98,15 @@ def _cleared(subject: WorkSubject, image: FieldImage, media: MediaRef, size: tup
         width=size[0],
         height=size[1],
         alt=media.alt,
-        caption=image.caption or media.title or media.alt,
+        caption=_shown_caption(image, media),
         credit=photo_credit(media.author, None, media.site),
         taken_on=image.takenAt.astimezone(INDIA_TZ).date() if image.takenAt else None,
     )
+
+
+def _shown_caption(image: FieldImage, media: MediaRef) -> str:
+    written = (reader_caption(each) for each in (image.caption, media.title, media.alt))
+    return next((each for each in written if each), media.alt)
 
 
 def _plate(photo: ClearedPhoto, layout: PageLayout) -> PlateSource:

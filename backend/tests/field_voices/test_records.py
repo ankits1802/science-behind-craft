@@ -1,8 +1,10 @@
 from typing import Any
 
+import pytest
+
 from app.services.field_voices_feed import Live, parse_page
 from app.services.field_voices_items import ImageItem, TranscriptItem
-from app.services.field_voices_photos import photo_plan
+from app.services.field_voices_photos import photo_plan, reader_caption
 from app.services.field_voices_records import recording_plan, sentences_within, source_values
 from tests.field_voices.fixtures import DR, FR, recorded
 
@@ -119,3 +121,56 @@ def test_photographs_are_grouped_by_step_product_and_prototype_and_credited() ->
     ]
     assert designed.credited == ("Ravi Demo", "Meera Demo")
     assert designed.alt == "Photograph of Bagru Hand Block Print: Second prototype after the colour trial"
+
+
+@pytest.mark.parametrize(
+    "caption",
+    [
+        "DSCN0283",
+        "IMG_1234",
+        "DSC_0001",
+        "PXL_20260314_101500123",
+        "WhatsApp Image 2026-03-14 at 10.15.00",
+        "kiln firing.JPG",
+        "IMG 1234 copy",
+        "20260314_101500",
+        "P1010023",
+        "DSCN0283 copy",
+        "Copy of DSCN0283",
+        "Screenshot (12)",
+        "image (1)",
+        "kiln.jpg (2)",
+        "Screenshot 2026-03-14 at 10.15.00",
+    ],
+)
+def test_a_caption_shaped_like_a_file_name_is_no_caption(caption: str) -> None:
+    designer_image = item("designer-images-all-1", DR).item
+    plan = photo_plan(designer_image.model_copy(update={"caption": caption}), portal=DR)
+    assert reader_caption(caption) is None
+    assert plan.title == "Indigo dabu table runner"
+    assert plan.alt == "Photograph of Bagru Hand Block Print: Indigo dabu table runner"
+
+
+@pytest.mark.parametrize(
+    "caption",
+    [
+        "Indigo preparation",
+        "Tour visit 2",
+        "Kiln",
+        "Second prototype after the colour trial",
+        "Firing at 800 degrees",
+        "Stage2",
+        "2026",
+        "1850s",
+        "Fe2O3",
+        "Img 2 shows the vat",
+        "1947-48",
+        "c.1850",
+    ],
+)
+def test_a_written_caption_is_kept(caption: str) -> None:
+    designer_image = item("designer-images-all-1", DR).item
+    plan = photo_plan(designer_image.model_copy(update={"caption": caption}), portal=DR)
+    assert reader_caption(caption) == caption
+    assert plan.title == caption
+    assert plan.alt == f"Photograph of Bagru Hand Block Print: {caption}"

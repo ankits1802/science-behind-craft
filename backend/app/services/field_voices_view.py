@@ -24,6 +24,7 @@ from app.retrieval.field_scope import shown_recordings
 from app.services.field_photo_scope import shown_field_photos, shown_size
 from app.services.field_voices_credit import Credited, citation_line, month_year, person_line, span_locator
 from app.services.field_voices_items import FeedPerson
+from app.services.field_voices_photos import reader_caption
 from app.services.field_voices_records import sentences_within
 
 from . import knowledge_view, testimony_store
@@ -310,7 +311,7 @@ def _photo(row: FieldImage, url: str, size: tuple[int, int]) -> PageFieldPhoto:
         image_url=url,
         width=size[0],
         height=size[1],
-        caption=row.caption,
+        caption=reader_caption(row.caption),
         alt=context.get("alt") or FALLBACK_ALT,
         credit=context.get("credit") or row.rightsHolder,
         credited=[name for name in credited if name],

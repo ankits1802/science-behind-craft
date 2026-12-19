@@ -946,7 +946,8 @@ the key from a new `naming.field_voice_key(sha256, leaf)`, both with golden rows
 points at it: `display` `INLINE`, `provider` `designer_portal` or `field_repository`, `objectKey`
 the stored key (a read presigns it for 900 seconds, inline, with its leaf name, in place of
 `imageUrl`), `pageUrl` and `imageUrl` the stable `https://<API host>/api/field-voices/images/<id>`
-(public; 302 to a fresh presigned URL), `title` and `alt` the caption or the placement's labels,
+(public; 302 to a fresh presigned URL), `title` and `alt` the caption or the placement's labels (a caption shaped like a camera or file
+name, `field_voices_photos.FILE_NAME_CAPTION`, counts as no caption and is not kept or shown),
 `author` the credited names, `site` the publisher, `credit` "<names> · <workshop>, <date> ·
 <publisher>", `licence` null, the statement and rights holder shown. Field images join the
 illustration candidates of their crafts' claims (`MediaRefClaim`, relevance `TEXT` from caption

@@ -2,6 +2,7 @@ import dataclasses
 import uuid
 from datetime import date
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -144,3 +145,34 @@ async def test_the_agent_lists_the_craft_s_photographs_with_their_labels_and_how
     assert asked == [BAGH] and listed["total"] == 1 and listed["nextStep"] == PLACE_STEP
     (photo,) = listed["photos"]
     assert (photo["label"], photo["credit"], photo["takenOn"]) == (cleared(IMAGE).label, CREDIT, "2026-03-04")
+
+
+@pytest.mark.parametrize(
+    ("caption", "title", "alt", "shown"),
+    [
+        (None, "The craft", "Photograph of Bagh Print: The craft", "The craft"),
+        (
+            "IMG_1234.jpg",
+            "First resist printing",
+            "Photograph of Bagh Print: DSCN0283",
+            "First resist printing",
+        ),
+        (
+            "Printing the first colour",
+            "DSCN0283",
+            "Photograph of Bagh Print: DSCN0283",
+            "Printing the first colour",
+        ),
+    ],
+)
+def test_a_stored_file_name_is_never_the_caption_of_a_placed_photograph(
+    caption: str | None, title: str, alt: str, shown: str
+) -> None:
+    image: Any = SimpleNamespace(id=IMAGE, caption=caption, takenAt=None)
+    media: Any = SimpleNamespace(
+        title=title,
+        alt=alt,
+        author="Ramesh Khatri",
+        site="Field Repository",
+    )
+    assert field_photo_plates._cleared(BAGH, image, media, (1600, 1200)).caption == shown

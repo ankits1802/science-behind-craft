@@ -143,5 +143,5 @@ def _verified(body: bytes, image: SignedImage) -> bytes:
 def _place(item: ImageItem) -> PlaceParts:
     areas: list[FeedArea | None] = [item.workshop.area if item.workshop else None]
     areas += [person.area for person in item.people]
-    area = next((each for each in areas if each is not None), None)
+    area = next((each for each in areas if each is not None and (each.district or each.state)), None)
     return PlaceParts(district=area.district, state=area.state) if area else PlaceParts()

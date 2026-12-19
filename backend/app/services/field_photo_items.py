@@ -22,6 +22,7 @@ from app.research.field_photo_reviews import (
     photo_risk,
 )
 from app.research.field_voices import PORTAL_PUBLISHERS
+from app.services.field_voices_photos import reader_caption
 
 from .field_photo_crops import PhotoObjects
 from .field_photo_decisions import names_someone
@@ -64,7 +65,7 @@ def photo_item(row: PhotoRow, shown: Shown) -> FieldPhotoItem:
         origin=image.portal,
         publisher=PORTAL_PUBLISHERS[image.portal],
         sha256=image.sha256,
-        caption=image.caption,
+        caption=reader_caption(image.caption),
         alt=context.get("alt") or FALLBACK_ALT,
         taken_on=image.takenAt.astimezone(INDIA_TZ).date() if image.takenAt else None,
         crafts=[craft.get("name") for craft in context.get("crafts") or [] if craft.get("name")],
