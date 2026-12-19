@@ -183,15 +183,15 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    (`chunk_acl`); its verified short quotes are shown to every reader as attributed quotations and
    stay out of the open data (`retrieval.md`, Who may read a citation; decision 0260).
 3. **SUPPORT** (decision 0278; it runs only where its origin's mode is not `OFF`, The SUPPORT gate's
-   modes below). It sees only the quotes QUOTES verified, each numbered with its source's title and,
-   where known, up to three authors and the publisher (`fact_support.quote_by`, decision 0279), and
+   modes below). It sees only the quotes QUOTES verified, each numbered with its source's number
+   (`SupportQuote.source`, the source's identity, decision 0288), its title and, where known, up to three authors and the publisher (`fact_support.quote_by`, decision 0279), and
    asks whether they state each claim the statement makes; a fact with no verified quote passes it
    as a hypothesis. Words first, with no model (`research/fact_support.quick_support`): the statement
    passes at once when it stands word for word, case folded (`candidate_gates.statement_key`,
    `quotes.match_key`), inside a quote whose negations, hedges, units and number words it keeps; it
    is not stated at once only for a gap the answer-time checks (`research/sentence_support.stance_gaps`)
    find that holds however long its quotes are (`fact_support.certain_gaps`, decision 0279): a changed
-   unit whose figure no quote holds bare, with no unit beside it (`sentence_support.bare_figures`,
+   unit whose figure no quote holds bare, with no unit or count word beside it (`sentence_support.bare_figures`,
    decision 0288), a number word other than "one" that no quote holds in any form, or more negations
    than its quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
    to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
@@ -200,18 +200,17 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    context: a quote need not name the craft when its source is about it, then the quotes and the
    statement; a statement naming a quote's own source (its title, or an author or the publisher its
    label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
-   `CONTRADICTED`, a stated one with each quote's number and the words copied from it, all from
-   quotes of one source, and a reason (`research/support_judge`); a claim that drops or widens a limit its
+   `CONTRADICTED`, a stated one with each quote's number and the words copied from it, the words of
+   one source and never joined from two (the judge's rule alone; code does not refuse two sources
+   that each state a claim), and a reason (`research/support_judge`); a claim that drops or widens a limit its
    quote sets (a place, a period, a group, a share such as "some" or "most") is not stated
    (decision 0288). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
    number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
-   whose words are not in its quote counts as not stated, and so do a claim whose copied words come
-   from quotes of more than one source (`SupportQuote.source`, the source's identity; words from
-   several quotes of one source stand) and a figure of the statement that is in none of its quotes (a figure
-   the judge left out of every claim, such as its source's own year, passes when a quote holds it;
-   decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
+   whose words are not in its quote counts as not stated, and so does a figure of the statement that no stated claim's words
+   hold, unless it is bare in the statement, as a source's own year is, and stands in one of the
+   fact's quotes (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not
    stated and the fix ("add a quote that states it, or narrow the statement to what its quotes
@@ -379,7 +378,7 @@ the review switch):
 (`services/support_recheck.py`) lists every shown fact (`PROPOSED`, `IN_REVIEW`, `APPROVED`) with at
 least one quote that has not failed its check (`ClaimSource.quoteCheck` `PASS`, or `NA` for a quote
 no check was recorded for; a `FAIL` quote is never given to the judge, decision 0288) and no SUPPORT
-row checked since its last change (`Claim.updatedAt`); with `--failed-before`, a time with its
+row checked since its last change (`Claim.updatedAt`); with `--failed-before`, a past time with its
 offset, also every such fact whose SUPPORT row failed and was checked before that time, so facts an
 older rule failed are judged again while those that passed stay skipped. It runs the same check in batches of eight, four batches at a time, with the
 thrifty ladder under a request budget of the cap less the run's tagged spend, and prints `{write,

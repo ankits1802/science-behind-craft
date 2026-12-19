@@ -8,6 +8,8 @@ from .evidence import personal_data_in
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
 from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text, numbers_in
+from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS
+from .stated_quantities import UNIT_WORDS as LOCAL_UNIT_WORDS
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
@@ -93,6 +95,16 @@ UNIT_NAMES = sorted({*SYMBOL_UNITS, *NUMBER_UNITS}, key=lambda unit: (-len(unit)
 FIGURE_UNIT = re.compile(
     r"(?<![\d.,])(\d+(?:[.,]\d+)*)\s?(" + "|".join(re.escape(unit) for unit in UNIT_NAMES) + r")(?![^\W\d_])"
 )
+COUNT_WORDS = ("per cent", "percent", "times", "fold", "seconds", "second")
+SYMBOL_UNIT_NAMES = sorted({*UNIT_NAMES, *FIGURE_UNIT_WORDS}, key=lambda unit: (-len(unit), unit))
+WORD_UNIT_NAMES = sorted({*LOCAL_UNIT_WORDS, *COUNT_WORDS}, key=lambda unit: (-len(unit), unit))
+FIGURE_WITH_UNIT = re.compile(
+    r"(?<![\d.,])\d+(?:[.,]\d+)*[\s-]?(?:"
+    + "|".join(re.escape(unit) for unit in SYMBOL_UNIT_NAMES)
+    + "|(?i:"
+    + "|".join(r"\s+".join(map(re.escape, unit.split())) for unit in WORD_UNIT_NAMES)
+    + r"))(?![^\W\d_])"
+)
 LINK = re.compile(
     r"https?:|www\.|(?<![\w@.-])[a-z0-9-]+(?:\.[a-z0-9-]+)*\.(?:com|org|net|in|shop|store|info|biz)(?![\w-])"
 )
@@ -150,7 +162,7 @@ def figure_units(text: str) -> list[tuple[str, str]]:
 
 
 def bare_figures(text: str) -> list[str]:
-    return numbers_in(FIGURE_UNIT.sub(" ", fold_digits(normalise_quote_text(text))))
+    return numbers_in(FIGURE_WITH_UNIT.sub(" ", fold_digits(normalise_quote_text(text))))
 
 
 def _unheld_number_words(text: str, quotes: Sequence[str]) -> list[str]:

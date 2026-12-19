@@ -43,8 +43,6 @@ DOCUMENTED = "A 2024 documentation says the cloth is dipped in the vat four time
 DIPPED = claimed(
     "the cloth is dipped in the vat four times", evidence=[(1, "cloth is dipped in the vat four times")]
 )
-HARDA = "The tannic acid of myrobalam (harda) forms black colour with ferous (syahee)"
-TANNATE = "a water-soluble ferrous tannate complex is formed."
 
 
 def ask(statement: str, *quotes: str, sources: tuple[str, ...] = ()) -> SupportAsk:
@@ -107,6 +105,8 @@ def test_a_changed_unit_is_refused_without_a_judge_only_when_no_quote_holds_the_
         f"quotes; {FIX}"
     ]
     assert quick_support(ask(MOISTURE, *MOISTURE_TABLE)) is None
+    timed = quick_support(ask("The bath is held at 60 °F.", "The bath is held at 60 °C for 60 minutes."))
+    assert timed is not None and timed.verdict == "NOT_STATED"
     assert quick_support(ask(MOISTURE, MOISTURE_TABLE[0], MOISTURE_TABLE[2])) is not None
 
 
@@ -176,47 +176,45 @@ def test_a_figure_missing_from_the_copied_words_counts_as_not_stated() -> None:
     assert found.unsupported[0].reason == "3 in the claim is not in the words copied from its quote"
 
 
-def test_a_figure_no_claim_holds_is_accepted_when_a_quote_holds_it() -> None:
+def test_a_bare_figure_no_claim_holds_is_accepted_when_a_quote_holds_it() -> None:
     found = judged(ask(DOCUMENTED, QUOTE, PRINTED), DIPPED)
     assert (found.outcome.passed, found.verdict) == (True, "STATED")
-    warm = judged(
-        ask("Dyers keep the dye bath warm for 3 hours.", WARM),
-        claimed("Dyers keep the dye bath warm", evidence=[(1, "keep the bath warm")]),
-    )
-    assert warm.outcome.passed is True
 
 
-def test_a_figure_of_the_statement_in_no_quote_is_not_stated() -> None:
+def test_a_bare_figure_in_no_quote_and_a_figure_with_a_unit_no_claim_holds_are_not_stated() -> None:
     found = judged(ask(DOCUMENTED, QUOTE), DIPPED)
     assert found.outcome.passed is False
     assert found.outcome.reasons[1] == (
         'not stated: "A 2024 documentation says the cloth is dipped in the vat four times." (2024 in the '
-        "statement is in no claim stated and in none of its quotes)"
+        "statement is in no words copied for a claim stated)"
+    )
+    warm = judged(
+        ask("Dyers keep the dye bath warm for 3 hours.", WARM),
+        claimed("Dyers keep the dye bath warm", evidence=[(1, "keep the bath warm")]),
+    )
+    assert warm.outcome.passed is False
+    assert warm.outcome.reasons[1] == (
+        'not stated: "Dyers keep the dye bath warm for 3 hours." (3 in the statement is in no words copied '
+        "for a claim stated)"
     )
 
 
-def test_a_claim_joined_from_two_sources_is_not_stated_and_one_from_two_quotes_of_a_source_is() -> None:
-    statement = "Syahi's iron joins harda's tannic acid as ferrous tannate."
-    tannate = claimed(
-        "Syahi's iron joins harda's tannic acid as ferrous tannate",
-        evidence=[(1, HARDA), (2, "a water-soluble ferrous tannate complex is formed")],
+def test_a_claim_two_sources_each_state_and_one_read_from_two_quotes_of_a_source_are_stated() -> None:
+    both = judged(
+        ask("The cloth is dipped in the vat four times in all.", QUOTE, QUOTE, sources=("record", "paper")),
+        claimed("The cloth is dipped in the vat four times in all", evidence=[(1, QUOTE), (2, QUOTE)]),
     )
-    joined = judged(ask(statement, HARDA, TANNATE, sources=("a-craft-record", "a-dye-paper")), tannate)
-    assert (joined.outcome.passed, joined.verdict) == (False, "NOT_STATED")
-    assert joined.unsupported[0].reason == (
-        "the judge joined words from quotes 1 and 2, which come from different sources"
+    assert (both.outcome.passed, both.claims[0].quotes) == (True, [1, 2])
+    row = "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6"
+    cells = judged(
+        ask(MOISTURE, *MOISTURE_TABLE),
+        claimed(
+            "at 32.2 °C (90 °F) wood holds 12.6 per cent moisture at 70 per cent relative humidity",
+            evidence=[(1, "70%"), (2, row)],
+        ),
+        claimed("it holds 15.4 per cent at 80 per cent", evidence=[(1, "80%"), (2, "15.4")]),
     )
-    whole = judged(ask(statement, HARDA, TANNATE), tannate)
-    assert (whole.outcome.passed, whole.claims[0].quotes) == (True, [1, 2])
-
-
-def test_a_table_cell_read_from_its_heading_row_and_data_row_of_one_source_is_stated() -> None:
-    cell = claimed(
-        "at 32.2 °C wood holds 12.6 per cent moisture at 70 per cent relative humidity",
-        evidence=[(1, "70%"), (2, "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6")],
-    )
-    found = judged(ask(MOISTURE, *MOISTURE_TABLE), cell)
-    assert (found.outcome.passed, found.claims[0].quotes) == (True, [1, 2])
+    assert (cells.outcome.passed, [claim.quotes for claim in cells.claims]) == (True, [[1, 2], [1, 2]])
 
 
 def test_a_quote_never_given_or_no_words_at_all_support_nothing() -> None:

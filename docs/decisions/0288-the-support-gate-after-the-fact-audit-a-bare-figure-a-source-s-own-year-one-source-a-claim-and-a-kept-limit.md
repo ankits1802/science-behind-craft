@@ -1,9 +1,9 @@
 # 0288. The SUPPORT gate after the fact audit: a bare figure, a source's own year, one source a claim and a kept limit
 
 SUPPORT no longer refuses a changed unit without a judge when a quote holds the figure bare, accepts
-a figure the judge left out of every claim when a quote holds it, counts a claim the judge states
-from quotes of more than one source as not stated, and tells the judge that a claim dropping or widening a
-limit its quote sets is not stated. The bulk re-check also judges a fact whose quote has no recorded
+a bare figure, such as a year, the judge left out of every claim when a quote holds it, tells the
+judge to cite the words of one source and never to join two, numbering each quote's source in its
+label, and tells it that a claim dropping or widening a limit its quote sets is not stated. The bulk re-check also judges a fact whose quote has no recorded
 check (`NA`), and with `--failed-before` judges again the facts an older rule failed.
 
 Date: 2026-12-19. Status: accepted (the corrections the fact audit of 19 December 2026 called for).
@@ -55,19 +55,27 @@ production without writing. Where they disagreed, the stored checks showed five 
 1. **A changed unit is certain only when no quote holds the figure bare.**
    `fact_support.certain_gaps` keeps a `UNIT_CHANGED` gap only when no quote holds that figure with
    no unit beside it (`sentence_support.bare_figures`); the same unit in a quote was never a gap.
+   A figure is bare when no unit symbol, unit word or count word follows it (the symbol and number
+   units, the unit words of `stated_figures` and `stated_quantities`, and "per cent", "times",
+   "fold" and "seconds"), so "60 minutes" in a quote does not excuse "60 °F" against "60 °C".
    Otherwise the judge decides. No conversion is tried: the gap is the same number under another
    unit, which no conversion makes equal.
-2. **A figure left out of every claim passes when a quote holds it.** `fact_support.judged_support`
-   checks the statement's figures against the fact's quotes, which QUOTES tied to the source, not
-   against the copied words alone. A figure in no quote still fails. The check on each claim
-   (`MISSING_FIGURE`: a figure of the claim is in the words copied for it) is unchanged.
-3. **One source states a claim.** A claim judged stated whose copied words come from quotes of more
-   than one source is not stated, with the quotes named ("the judge joined words from quotes 1 and
-   2, which come from different sources"). Words from several quotes of one source stand.
-   `SupportQuote.source` carries the source's identity, never its title: the stored source's id in
-   the bulk re-check, the read address for a proposal, the evidence item's source key for a
-   write-back, the DOI or address for `read_source`'s test, and the case's title in the nightly
-   suite. The prompt says the same: words from quotes of one source, never joined from two.
+2. **A bare figure left out of every claim passes when a quote holds it.** A figure of the
+   statement that no stated claim's copied words hold is accepted only when it is bare in the
+   statement, as a year is ("A 2024 documentation", "brought up to 1938"), and stands in one of the
+   fact's quotes, which QUOTES tied to the source. A figure with a unit or count word ("3 hours")
+   must be in the words copied for a claim, since a quote's "3" may count something else, and a
+   figure in no quote still fails. The check on each claim (`MISSING_FIGURE`: a figure of the claim
+   is in the words copied for it) is unchanged.
+3. **One source states a claim, by the judge's rule.** The prompt asks for the words of one source
+   that states the claim whole, one of them when several sources state it, and never words joined
+   from two sources. Code does not enforce it: two sources that each state a claim are
+   corroboration, and code cannot tell that from a join. So that the judge can follow the rule,
+   each quote's label numbers its source ("quote 2 of <fact>, source 1: <title>, by <authors>"),
+   from `SupportQuote.source`, the source's identity and never its title: the stored source's id in
+   the bulk re-check, the DOI or else the address for a proposal and a write-back and for
+   `read_source`'s test, and the case's title in the nightly suite. Words from several quotes of
+   one source stand.
 4. **A dropped or widened limit is not stated.** The prompt says so in one rule: a place, a period,
    a group, a share such as "some" or "most".
 5. **The re-check judges a quote with no recorded check.** `support_recheck.facts_to_check` takes
@@ -77,7 +85,7 @@ production without writing. Where they disagreed, the stored checks showed five 
 6. **`--failed-before` judges old failures again.** `recheck_support --failed-before <ISO time>`
    (`RecheckRun.failed_before`) also takes a fact whose SUPPORT row failed and was checked before
    that time. A fact that passed stays skipped, and a written run moves the row's time forward, so a
-   second run skips it.
+   second run skips it. A time without its offset, or one still to come, is refused.
 
 ## Not changed
 
@@ -94,9 +102,9 @@ production without writing. Where they disagreed, the stored checks showed five 
 - Fact A026 now reaches the judge, and a cell read from its heading row and its data row, two
   quotes of one source, can be stated. The nightly case `wood-moisture-table-bare-figure` holds its
   three quotes as stored.
-- Fact A033's two quotes come from one source, so its join now stands in code. The nightly case
-  `syahi-harda-two-quotes-joined` gives the two quotes under two sources, to hold the rule across
-  sources.
+- Fact A033's two quotes come from one source, so its join stands. The nightly case
+  `syahi-harda-two-quotes-joined` gives the two quotes under two sources; only the judge refuses a
+  join across sources, and that case measures it.
 - The about 1,970 not-stated rows of 12 December can be judged again by one run with
   `--failed-before` set to this release's time, under its spend cap.
 - Seed facts whose quotes were never checked (`NA`) are now in the re-check's list, so a full run

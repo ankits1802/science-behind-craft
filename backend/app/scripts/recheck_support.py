@@ -48,6 +48,10 @@ def moment(value: str) -> datetime:
     parsed = datetime.fromisoformat(value)
     if parsed.tzinfo is None:
         raise argparse.ArgumentTypeError("give the time with its offset, as in 2026-12-19T00:00:00+00:00")
+    if parsed > datetime.now(UTC):
+        raise argparse.ArgumentTypeError(
+            "give a time that has passed, or every run judges the same facts again"
+        )
     return parsed
 
 

@@ -53,8 +53,7 @@ NO_EVIDENCE = "the judge copied no words from a quote that state it"
 UNKNOWN_QUOTE = "the judge named quote {number}, which it was not given"
 MISSING_WORDS = 'the words "{words}" are not in quote {number}'
 MISSING_FIGURE = "{figures} in the claim is not in the words copied from its quote"
-JOINED_SOURCES = "the judge joined words from quotes {numbers}, which come from different sources"
-LOOSE_FIGURE = "{figures} in the statement is in no claim stated and in none of its quotes"
+LOOSE_FIGURE = "{figures} in the statement is in no words copied for a claim stated"
 GAP_WORDS: Mapping[str, str] = MappingProxyType(
     {
         NEGATION_CHANGED: "{detail}",
@@ -169,7 +168,7 @@ def verbatim_quote(statement: str, quotes: Sequence[str]) -> int | None:
 def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | None) -> SupportVerdict:
     findings = [claim_finding(claim, ask.quotes) for claim in claims]
     if all(finding.status == STATED for finding in findings):
-        loose = unsupported_figures(ask.candidate.statement, [quote.text for quote in ask.quotes])
+        loose = _loose_figures(ask, [words for finding in findings for words in finding.words])
         if loose:
             reason = LOOSE_FIGURE.format(figures=", ".join(loose))
             findings.append(ClaimFinding(claim=ask.candidate.statement, status=NOT_STATED, reason=reason))
@@ -223,11 +222,19 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
             return UNKNOWN_QUOTE.format(number=item.quote)
         if not words_in_quote(item.words, quotes[item.quote - 1].text):
             return MISSING_WORDS.format(words=item.words, number=item.quote)
-    if len({quotes[item.quote - 1].source for item in claim.evidence}) > 1:
-        joined = sorted({item.quote for item in claim.evidence})
-        return JOINED_SOURCES.format(numbers=" and ".join(str(number) for number in joined))
     missing = unsupported_figures(claim.claim, [item.words for item in claim.evidence])
     return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
+
+
+def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
+    statement = ask.candidate.statement
+    in_no_quote = set(unsupported_figures(statement, [quote.text for quote in ask.quotes]))
+    bare = set(bare_figures(statement))
+    return [
+        figure
+        for figure in unsupported_figures(statement, copied)
+        if figure in in_no_quote or figure not in bare
+    ]
 
 
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
