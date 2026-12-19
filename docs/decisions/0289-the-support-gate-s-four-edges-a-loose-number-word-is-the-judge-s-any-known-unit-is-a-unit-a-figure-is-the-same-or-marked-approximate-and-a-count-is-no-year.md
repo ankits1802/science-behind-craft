@@ -65,23 +65,32 @@ unmeasured.
    units and none of them is the same unit; a bare degree is the same unit as degrees Celsius and
    Fahrenheit (`figure_measures.units_alike`), and a unit with no canonical form equals only itself. A figure that a quote holds by an exact
    conversion is no gap, whatever else stands beside the same digits there: "2 days" by "48 hours with 2 kg
-   of alum", "60 °C" by "140 °F for 60 minutes", "2 kg" by "2000 g and 2 litres"
-   (`sentence_support.changed_units` asks `quantity_supported` about the quotes' other figures, only for
-   the units `research/stated_figures` converts; a rounding never relents it). "3 days" by "3 hours, then
+   of alum", "60 °C" by "140 °F for 60 minutes", "2 kg" by "2000 g and 2 litres". The units are compared in
+   their canonical form, so any spelling of a unit that `research/stated_figures` converts counts ("2 kilograms"
+   by "2000 g and 2 litres", "2 Days" by "48 hours", "60 degrees Celsius" by "140 °F", "2 metres" by "200 cm
+   and 2 mm"), and a figure the statement marks approximate relents when a quote's other figure rounds to it
+   ("about 1 kg" by "1.4 kg and holds 1 litre"); an unmarked "1 kg" by the same quote is still a gap
+   (`sentence_support.changed_units` asks `quantity_supported` about the quotes' other figures). Quintal,
+   decade, century, pound, ounce, acre and gallon are compared but not converted (the registry holds no
+   quintal and its gallon is the US one), so "1 decade" by "10 years with 1 kg" is still a gap. "3 days" by "3 hours, then
    72 minutes" is still a gap. It runs in the two places the gate had it: `fact_support.certain_gaps` before any judge, where it is
    certain only when no quote holds the figure bare or with the same unit (decision 0288, item 1,
    unchanged), and on a claim the judge stated, against the words it copied (reason: "5 kilograms in
    the claim has another unit in the words copied from its quote"). In `quotes.unsupported_figures` the
    same number is supported only when its unit is the same or either side has none, by the units
    `research/stated_figures` reads. A word outside every vocabulary stays a bare word and a count noun
-   ("12 villages") is no unit; it is the judge's reading that decides it. Units still read as bare words
-   are those the tables do not hold: spelled-out units that do not convert in code ("2 kilograms" by
-   "2000 grams"), a digit against a number word ("2 days" by "two days"), "lakh" against digits
-   ("2 lakh" by "200,000"), and any unit not listed above (stone, seer, maund, bigha, feet, inches, miles,
-   cubic centimetres and the like).
+   ("12 villages") is no unit; it is the judge's reading that decides it. The local units of
+   `stated_quantities.UNIT_WORDS` (seer, maund, bigha, feet, inches, yards, miles and the rest) are units, and a
+   change among them or to a metric unit is a gap. Units still read as bare words are those no table holds
+   (stone, cubic centimetres spelled out and the like). Three shapes are not converted in code and fail the
+   figure check after the judge, as before this decision ("2 in the claim is not in the words copied from
+   its quote"): a spelled-out unit against its conversion with no other figure beside it ("2 kilograms" by
+   "2000 grams"), a digit against a number word ("2 days" by "two days") and "lakh" against digits
+   ("2 lakh" by "200,000"); the last two are refused before any judge when the same digits also stand
+   beside another unit in the quotes.
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
-   figure), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
+   figure, and so are 05 and 5), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
    1 kg by 1000 g; compared within a relative 1e-9 for float noise), or that rounds to it at the
    statement's decimals when the figure stands directly after "about", "approximately", "roughly",
    "nearly", "around", "almost", "some", "approx.", "circa", "ca.", "c." or "~"
@@ -122,6 +131,12 @@ unmeasured.
   number and the noun ("1500 Khatri families", "1500 handloom weavers", "2000 registered artisans",
   "1200 craftspersons", "2000 spindles"), keeps the four digits a year. Widening the list or reading past
   an adjective is for a later record.
+- **Units compared but not converted, and shapes the figure check still fails.** Quintal, decade, century,
+  pound, ounce, acre and gallon are compared but not converted, so "1 decade" by "10 years with 1 kg" is still
+  refused. A digit against a number word ("2 hours" by "two hours with 2 kg") is still refused, as its figure
+  check fails at decision 0288 without the stray digit. "2 kg" by "2000 grams and holds 2 L" reaches the judge
+  and then fails the figure check, where decision 0288 refused it before the judge. "about 1 kg" by "1.4 kg and
+  holds 1 litre" passes with no rounding line, because `stated_figures` reads "1 litre" as a bare 1.
 
 ## Consequences
 

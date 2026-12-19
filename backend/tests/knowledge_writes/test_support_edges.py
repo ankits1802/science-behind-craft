@@ -141,6 +141,19 @@ def test_a_figure_that_only_rounds_to_the_claims_fails_unless_the_claim_marks_it
     ]
 
 
+def test_a_rounding_the_statement_marks_is_said_when_the_judge_s_claims_leave_the_figure_out() -> None:
+    found = judged(
+        ask("About 1 kg of alum is used in the bath.", "1.4 kg of alum is used in the bath."),
+        claimed("Alum is used in the bath", evidence=[(1, "1.4 kg of alum is used in the bath")]),
+    )
+    assert (found.outcome.passed, found.verdict) == (True, "STATED")
+    assert found.outcome.reasons == [
+        "each of its 1 claims is stated by its quotes, in the words the judge copied from them",
+        "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg",
+        'stated: "Alum is used in the bath" (quote 1: "1.4 kg of alum is used in the bath")',
+    ]
+
+
 def test_a_figure_the_quote_holds_exactly_passes_with_no_rounding_said() -> None:
     found = judged(
         ask("It is fired for 2 days.", "It is fired for 48 hours."),
@@ -171,6 +184,14 @@ def test_a_year_before_a_noun_that_is_no_count_still_passes_when_a_quote_holds_i
         ("The cloth is soaked for 2 days.", "The cloth is soaked for 48 hours with 2 kg of alum."),
         ("The yield rose 3 times.", "The yield rose 3-fold."),
         ("It grew 10 fold.", "It grew 10 times."),
+        ("The pot weighs 2 kg.", "The pot weighs 2000 grams and holds 2 litres."),
+        ("The pot weighs 2 kilograms.", "The pot weighs 2000 g and holds 2 litres."),
+        ("The bath is held at 60 degrees Celsius.", "The bath is held at 140 °F for 60 minutes."),
+        ("The cloth is soaked for 2 Days.", "The cloth is soaked for 48 hours with 2 kg of alum."),
+        ("The cloth is 2 metres wide.", "The cloth is 200 cm wide and 2 mm thick."),
+        ("The pot weighs about 1 kg.", "The pot weighs 1.4 kg and holds 1 litre."),
+        ("The cloth is soaked for about 2 days.", "The cloth is soaked for 40 hours with 2 kg of alum."),
+        ("The bath is held at about 38 °C.", "The bath is held at 100 °F for 38 minutes."),
     ],
 )
 def test_a_figure_a_quote_holds_by_an_exact_conversion_is_left_to_the_judge_whatever_else_stands_beside_its_digits(
@@ -193,6 +214,25 @@ def test_a_figure_only_a_different_unit_converts_to_in_no_quote_is_still_refused
     )
     assert found is not None and found.verdict == "NOT_STATED"
     assert found.outcome.reasons == [f"{REFUSED}3 days has another unit in its quotes; {FIX}"]
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote", "figure"),
+    [
+        (
+            "The cloth is soaked for about 3 days.",
+            "The cloth is soaked for 3 hours, then 72 minutes.",
+            "3 days",
+        ),
+        ("The pot weighs 1 kg.", "The pot weighs 1.4 kg and holds 1 litre.", "1 kg"),
+    ],
+)
+def test_a_marked_rounding_or_an_unmarked_one_a_quote_does_not_hold_is_still_refused_in_code(
+    statement: str, quote: str, figure: str
+) -> None:
+    found = quick_support(ask(statement, quote))
+    assert found is not None and found.verdict == "NOT_STATED"
+    assert found.outcome.reasons == [f"{REFUSED}{figure} has another unit in its quotes; {FIX}"]
 
 
 @pytest.mark.parametrize(

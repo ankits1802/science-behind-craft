@@ -30,6 +30,9 @@ __all__ = [
 ]
 
 SPAN_SHARED_MIN = 2
+CONVERTIBLE_SPELLING: Mapping[str, str] = MappingProxyType(
+    {name: spelling for spelling, name in CONVERTIBLE_UNITS.items()}
+)
 NEGATION_CHANGED = "NEGATION_CHANGED"
 STANCE_KINDS = (NEGATION_CHANGED, "NUMBER_WORD", "UNIT_CHANGED", "DROPPED_HEDGE")
 SCREEN_KINDS = ("LINK_OR_MARKUP", "PERSONAL_DATA")
@@ -170,25 +173,36 @@ def changed_units(text: str, quotes: Iterable[str]) -> list[str]:
     for quote in cited:
         for number, unit in _measured(quote):
             held.setdefault(number, set()).add(_canonical(unit))
+    marked = {
+        (found.number, found.unit)
+        for found in quantities_in(fold_digits(normalise_quote_text(text)))
+        if found.approximate
+    }
     return [
         f"{number} {unit}"
         for number, unit in dict.fromkeys(_measured(text))
         if number in held
         and not any(units_alike(_canonical(unit), other) for other in held[number])
-        and not _converted(number, unit, cited)
+        and not _converted(number, unit, cited, rounding=(number, unit) in marked)
     ]
 
 
-def _converted(number: str, unit: str, quotes: Sequence[str]) -> bool:
-    if unit not in CONVERTIBLE_UNITS:
+def _converted(number: str, unit: str, quotes: Sequence[str], *, rounding: bool) -> bool:
+    wanted = _convertible(number, unit)
+    if wanted is None:
         return False
     cited = [
-        quantity
+        found
         for quote in quotes
-        for quantity in quantities_in(fold_digits(normalise_quote_text(quote)))
-        if quantity.unit and quantity.number != number
+        for other, held in _measured(quote)
+        if other != number and (found := _convertible(other, held)) is not None
     ]
-    return quantity_supported(StatedQuantity(number, unit), cited)
+    return quantity_supported(StatedQuantity(wanted.number, wanted.unit, rounding), cited)
+
+
+def _convertible(number: str, unit: str) -> StatedQuantity | None:
+    spelling = unit if unit in CONVERTIBLE_UNITS else CONVERTIBLE_SPELLING.get(_canonical(unit))
+    return StatedQuantity(number, spelling) if spelling else None
 
 
 def _canonical(unit: str) -> str:

@@ -195,7 +195,7 @@ def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | 
     if not failing:
         reasons = [
             ALL_STATED.format(total=len(findings)),
-            *_rounded_lines(findings),
+            *_rounded_lines(ask.candidate.statement, findings),
             *(_stated_line(f) for f in findings),
         ]
         return SupportVerdict(
@@ -284,8 +284,9 @@ def _unit_certain(figure: str, quotes: Sequence[str]) -> bool:
     )
 
 
-def _rounded_lines(findings: Sequence[ClaimFinding]) -> list[str]:
+def _rounded_lines(statement: str, findings: Sequence[ClaimFinding]) -> list[str]:
     figures = [text for finding in findings for text in rounded_figures(finding.claim, finding.words)]
+    figures += rounded_figures(statement, [words for finding in findings for words in finding.words])
     return [ROUNDED.format(figures=", ".join(dict.fromkeys(figures)))] if figures else []
 
 
