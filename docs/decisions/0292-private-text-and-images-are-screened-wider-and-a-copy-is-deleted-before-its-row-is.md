@@ -1,4 +1,4 @@
-# 0289. Private text and images are screened wider, and a stored copy is deleted before its row is
+# 0292. Private text and images are screened wider, and a stored copy is deleted before its row is
 
 The legal-floor scrub takes numbers grouped by dots or slashes between groups of three or more digits,
 brackets, dashes, thin or non-breaking spaces, a masked Aadhaar number, "at the rate" and bracketed spoken email addresses, and PAN-, voter ID- and
