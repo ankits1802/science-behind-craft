@@ -3,7 +3,6 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
-from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth_session import THROTTLED_DETAIL, find_user, role_for_email
@@ -40,7 +39,7 @@ async def signup(
     existing = await find_user(session, email)
     if existing is not None:
         if existing.deletedAt is None and existing.emailVerifiedAt is None and existing.passwordHash is None:
-            await _replace_pending_signup(session, existing, payload)
+            await _note_repeat_signup(session, existing, request)
             await session.commit()
             background.add_task(_send_signup_link, email, existing.id)
         return _signup_answer(email)
@@ -86,14 +85,16 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
     return user
 
 
-async def _replace_pending_signup(session: AsyncSession, user: User, payload: SignUpRequest) -> None:
-    now = datetime.now(UTC)
-    await session.execute(delete(ConsentRecord).where(ConsentRecord.userId == user.id))
-    await session.execute(delete(RoleRequest).where(RoleRequest.userId == user.id))
-    user.name = payload.name.strip()[:200]
-    user.affiliation = (payload.affiliation or "").strip() or None
-    user.ageAttestedAt = now
-    _add_signup_records(session, user, payload, now)
+async def _note_repeat_signup(session: AsyncSession, user: User, request: Request) -> None:
+    await credential_links.revoke_outstanding(session, user.id)
+    await audit.record(
+        session,
+        action="auth.signup.repeated",
+        actor=None,
+        target_type="User",
+        target_id=user.id,
+        ip_hash=ip_hash(client_ip(request)),
+    )
 
 
 def _add_signup_records(session: AsyncSession, user: User, payload: SignUpRequest, now: datetime) -> None:

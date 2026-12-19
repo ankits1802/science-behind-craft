@@ -22,3 +22,5 @@ share them for now.
 ## Follows
 
 An account signed in for longer than 180 days signs in again. `docs/CORE_API.md` lists `mcp_account_attempt`.
+
+The page policy allows these hosts beyond the site's own: accounts.google.com/gsi/ and challenges.cloudflare.com (scripts, styles, frames), fonts.googleapis.com (style-src, the craft pages' font stylesheet), fonts.gstatic.com (font-src, the font files), the media bucket and the ElevenLabs LiveKit hosts (connect-src). script-src carries 'wasm-unsafe-eval' for the meshopt decoder the 3D scans use.
