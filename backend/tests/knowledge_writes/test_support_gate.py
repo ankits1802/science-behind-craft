@@ -28,7 +28,8 @@ JOINED = claimed(
 def ask(ref: str, statement: str = STATEMENT, *quotes: str) -> SupportAsk:
     candidate = Candidate(ref=ref, statement=statement, field="PROCESS", title="Kutch Ajrakh · Process")
     given = quotes or (QUOTE, SECOND_QUOTE)
-    return SupportAsk(candidate, tuple(SupportQuote("Indigo in Ajrakh", quote) for quote in given))
+    quoted = tuple(SupportQuote("Indigo in Ajrakh", quote, source="indigo") for quote in given)
+    return SupportAsk(candidate, quoted)
 
 
 def asked_refs(judge: FakeJudge, at: int = 0) -> list[str]:
@@ -65,15 +66,22 @@ async def test_a_refusal_from_the_cheap_judge_is_asked_once_of_the_next_which_de
     assert found["other"].outcome.passed is True
 
 
-async def test_a_claim_the_cheap_judge_states_by_joining_two_quotes_is_asked_of_the_next() -> None:
+async def test_a_claim_the_cheap_judge_joins_from_two_sources_is_asked_of_the_next() -> None:
     cheap = FakeJudge(support_reply(("fact", [JOINED])), model=CHEAP)
     default = FakeJudge(support_reply(("fact", [JOINED])), model=DEFAULT)
-    found = await support_verdicts([ask("fact")], (cheap, default))
+    candidate = Candidate(ref="fact", statement=STATEMENT, field="PROCESS", title="Kutch Ajrakh · Process")
+    quotes = (
+        SupportQuote("Indigo in Ajrakh", QUOTE, source="indigo"),
+        SupportQuote("Dyes of Kutch", SECOND_QUOTE, source="dyes"),
+    )
+    found = await support_verdicts([SupportAsk(candidate, quotes)], (cheap, default))
     assert asked_refs(default) == ["fact"]
     assert (found["fact"].outcome.passed, found["fact"].outcome.model) == (False, DEFAULT)
     assert found["fact"].unsupported[0].reason == (
-        "the judge joined words from quotes 1 and 2, and a claim is stated by one quote alone"
+        "the judge joined words from quotes 1 and 2, which come from different sources"
     )
+    one_source = FakeJudge(support_reply(("fact", [JOINED])), model=CHEAP)
+    assert (await support_verdicts([ask("fact")], (one_source,)))["fact"].outcome.passed is True
 
 
 async def test_when_both_judges_find_it_unsupported_the_next_one_s_verdict_is_kept() -> None:
@@ -120,15 +128,14 @@ def test_the_judge_sees_the_subject_each_numbered_quote_with_its_title_and_the_s
     assert f'label="statement of fact">\n{STATEMENT}\n' in request.user
     assert "a quote need not name the craft when its source is about it" in request.system
     assert "A claim that drops or widens a limit its quote sets" in request.system
-    assert "the one quote that states it whole" in request.system
-    assert "never words from two quotes" in request.system
+    assert "words from quotes of one source; never join words from two sources" in request.system
 
 
 def test_each_quote_s_label_names_its_authors_and_publisher_so_attribution_to_them_is_no_claim() -> None:
     by = quote_by(["Anjali Karolia", "Heli Buch"], "Indian Journal of Traditional Knowledge, CSIR")
     statement = "Karolia and Buch found that " + QUOTE.lower() + "."
     candidate = Candidate(ref="fact", statement=statement, field="PROCESS")
-    quote = SupportQuote("Ajarkh, the resist printed fabric", QUOTE, by)
+    quote = SupportQuote("Ajarkh, the resist printed fabric", QUOTE, by, source="karolia-buch")
     request = support_request([SupportAsk(candidate, (quote,))])
     assert (
         'label="quote 1 of fact, from Ajarkh, the resist printed fabric, by Anjali Karolia; Heli Buch, '

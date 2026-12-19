@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Literal
 
@@ -53,7 +53,7 @@ NO_EVIDENCE = "the judge copied no words from a quote that state it"
 UNKNOWN_QUOTE = "the judge named quote {number}, which it was not given"
 MISSING_WORDS = 'the words "{words}" are not in quote {number}'
 MISSING_FIGURE = "{figures} in the claim is not in the words copied from its quote"
-JOINED_QUOTES = "the judge joined words from quotes {numbers}, and a claim is stated by one quote alone"
+JOINED_SOURCES = "the judge joined words from quotes {numbers}, which come from different sources"
 LOOSE_FIGURE = "{figures} in the statement is in no claim stated and in none of its quotes"
 GAP_WORDS: Mapping[str, str] = MappingProxyType(
     {
@@ -73,6 +73,7 @@ class SupportQuote:
     title: str
     text: str
     by: str = ""
+    source: str = field(kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -222,9 +223,9 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
             return UNKNOWN_QUOTE.format(number=item.quote)
         if not words_in_quote(item.words, quotes[item.quote - 1].text):
             return MISSING_WORDS.format(words=item.words, number=item.quote)
-    joined = sorted({item.quote for item in claim.evidence})
-    if len(joined) > 1:
-        return JOINED_QUOTES.format(numbers=" and ".join(str(number) for number in joined))
+    if len({quotes[item.quote - 1].source for item in claim.evidence}) > 1:
+        joined = sorted({item.quote for item in claim.evidence})
+        return JOINED_SOURCES.format(numbers=" and ".join(str(number) for number in joined))
     missing = unsupported_figures(claim.claim, [item.words for item in claim.evidence])
     return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
 

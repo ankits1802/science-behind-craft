@@ -32,12 +32,12 @@ SUPPORT_SYSTEM_PROMPT = (
     "is a claim like any other.\n"
     "- status: STATED when a quote says it, in any words; NOT_STATED when no quote says it, though none denies "
     "it (a quote that says less, says it more weakly or more narrowly, or says it of something or someone else, "
-    "or a claim made by joining words from different quotes into what neither says). A claim that drops or "
-    "widens a limit its quote sets (a place, a period, a group, a share such as 'some' or 'most') is "
-    "NOT_STATED. CONTRADICTED when a quote says otherwise.\n"
-    "- evidence: for a STATED claim, the one quote that states it whole, by its number, with the words that "
-    "state it copied exactly from that quote, contiguous and unchanged, and never words from two quotes; "
-    "empty for any other status.\n"
+    "or a claim made by joining words from quotes of different sources into what neither says). A claim that "
+    "drops or widens a limit its quote sets (a place, a period, a group, a share such as 'some' or 'most') "
+    "is NOT_STATED. CONTRADICTED when a quote says otherwise.\n"
+    "- evidence: for a STATED claim, each quote that states it, by its number, with the words that state it "
+    "copied exactly from that quote, contiguous and unchanged: words from quotes of one source; never join "
+    "words from two sources. Empty for any other status.\n"
     "- reason: one sentence saying why.\n"
     "Judge only what the quotes say, never what you know of the craft.\n" + DATA_RULE
 )

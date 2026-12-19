@@ -55,7 +55,7 @@ async def support_check(
 
 def read_quotes(read: Sequence[ReadSource]) -> tuple[SupportQuote, ...]:
     return tuple(
-        SupportQuote(source.proposed.title, quote, _by(source))
+        SupportQuote(source.proposed.title, quote, _by(source), source=source.cited.url)
         for source in read
         for quote in source.cited.quotes
     )

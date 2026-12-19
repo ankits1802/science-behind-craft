@@ -395,12 +395,20 @@
       "quotes": [
         {
           "title": "Wood Handbook",
-          "text": "Table 4-2. Moisture content of wood in equilibrium with stated temperature and relative humidity 5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95% 32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6 13.9 15.4 17.3 19.8 23.3"
+          "text": "5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95%"
+        },
+        {
+          "title": "Wood Handbook",
+          "text": "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6 13.9 15.4 17.3 19.8 23.3"
+        },
+        {
+          "title": "Wood Handbook",
+          "text": "Table 4-2. Moisture content of wood in equilibrium with stated temperature and relative humidity"
         }
       ],
       "label": "SUPPORTED",
-      "why": "The row for 32.2 (90) holds 12.6 under 70% and 15.4 under 80%; the 90 beside 32.2 stands bare, so the 90% of the heading is no changed unit.",
-      "origin": "the 19 December 2026 fact audit (decision 0288), fact A026, which the unit check refused without a judge; its statement as stored, and its three quotes (the table's title, heading row and data row) given here as the one quote the table is"
+      "why": "The data row for 32.2 (90) holds 12.6 under the heading row's 70% and 15.4 under its 80%, both rows of one source's table; the 90 beside 32.2 stands bare, so the heading's 90% is no changed unit.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A026, which the unit check refused without a judge; its statement and its three quotes as stored, all from one source"
     },
     {
       "key": "nift-year-from-the-imprint",
@@ -587,8 +595,8 @@
         }
       ],
       "label": "UNSUPPORTED",
-      "why": "One quote names harda and syahi and the other the ferrous tannate; neither says alone that the two form it.",
-      "origin": "the 19 December 2026 fact audit (decision 0288), fact A033, which the cheap judge passed on words joined from its two quotes; statement and quotes as stored, the titles stand in for its sources'"
+      "why": "One source names harda and syahi and the other the ferrous tannate; neither says that the two form it, and words of two sources are not joined.",
+      "origin": "the 19 December 2026 fact audit (decision 0288), fact A033; statement and quotes as stored, but given here under two sources, by two stand-in titles, so that the join is across sources and stays unsupported; from one source it would stand"
     },
     {
       "key": "chandraketugarh-limit-dropped",

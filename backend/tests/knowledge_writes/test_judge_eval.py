@@ -84,7 +84,7 @@ def labelled_replies(cases: JudgeCases, relation: dict[str, str] | None = None) 
         for case, ask in zip(cases.faithful, faithful_asks(cases.faithful), strict=True)
     ]
     supported = [
-        (ask.ref, [labelled_claim(case.statement, case.label, ask.quotes[0].text)])
+        (ask.ref, [labelled_claim(case.statement, case.label, [quote.text for quote in ask.quotes])])
         for case, ask in zip(cases.support, support_asks(cases.support), strict=True)
     ]
     return [
@@ -95,9 +95,9 @@ def labelled_replies(cases: JudgeCases, relation: dict[str, str] | None = None) 
     ]
 
 
-def labelled_claim(statement: str, label: str, quote: str) -> dict[str, Any]:
+def labelled_claim(statement: str, label: str, quotes: list[str]) -> dict[str, Any]:
     if label == "SUPPORTED":
-        return claimed(statement, evidence=[(1, quote)])
+        return claimed(statement, evidence=list(enumerate(quotes, start=1)))
     return claimed(statement, "NOT_STATED", reason="No quote states it.")
 
 

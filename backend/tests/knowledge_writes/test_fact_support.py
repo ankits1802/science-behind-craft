@@ -47,9 +47,11 @@ HARDA = "The tannic acid of myrobalam (harda) forms black colour with ferous (sy
 TANNATE = "a water-soluble ferrous tannate complex is formed."
 
 
-def ask(statement: str, *quotes: str) -> SupportAsk:
+def ask(statement: str, *quotes: str, sources: tuple[str, ...] = ()) -> SupportAsk:
     candidate = Candidate(ref="fact", statement=statement, field="PROCESS", title="Kutch Ajrakh · Process")
-    return SupportAsk(candidate, tuple(SupportQuote("Indigo in Ajrakh", quote) for quote in quotes))
+    named = sources or ("indigo-in-ajrakh",) * len(quotes)
+    given = zip(quotes, named, strict=True)
+    return SupportAsk(candidate, tuple(SupportQuote("Indigo", quote, source=of) for quote, of in given))
 
 
 def judged(asked: SupportAsk, *claims: dict[str, Any]):
@@ -193,26 +195,28 @@ def test_a_figure_of_the_statement_in_no_quote_is_not_stated() -> None:
     )
 
 
-def test_a_claim_stated_by_joining_two_quotes_is_not_stated_and_two_parts_of_one_quote_are() -> None:
-    joined = judged(
-        ask("Syahi's iron joins harda's tannic acid as ferrous tannate.", HARDA, TANNATE),
-        claimed(
-            "Syahi's iron joins harda's tannic acid as ferrous tannate",
-            evidence=[(1, HARDA), (2, "a water-soluble ferrous tannate complex is formed")],
-        ),
+def test_a_claim_joined_from_two_sources_is_not_stated_and_one_from_two_quotes_of_a_source_is() -> None:
+    statement = "Syahi's iron joins harda's tannic acid as ferrous tannate."
+    tannate = claimed(
+        "Syahi's iron joins harda's tannic acid as ferrous tannate",
+        evidence=[(1, HARDA), (2, "a water-soluble ferrous tannate complex is formed")],
     )
+    joined = judged(ask(statement, HARDA, TANNATE, sources=("a-craft-record", "a-dye-paper")), tannate)
     assert (joined.outcome.passed, joined.verdict) == (False, "NOT_STATED")
     assert joined.unsupported[0].reason == (
-        "the judge joined words from quotes 1 and 2, and a claim is stated by one quote alone"
+        "the judge joined words from quotes 1 and 2, which come from different sources"
     )
-    whole = judged(
-        ask("The tannic acid of harda forms a black colour with syahi.", HARDA, TANNATE),
-        claimed(
-            "The tannic acid of harda forms a black colour with syahi",
-            evidence=[(1, "The tannic acid of myrobalam (harda)"), (1, "forms black colour with ferous")],
-        ),
+    whole = judged(ask(statement, HARDA, TANNATE), tannate)
+    assert (whole.outcome.passed, whole.claims[0].quotes) == (True, [1, 2])
+
+
+def test_a_table_cell_read_from_its_heading_row_and_data_row_of_one_source_is_stated() -> None:
+    cell = claimed(
+        "at 32.2 °C wood holds 12.6 per cent moisture at 70 per cent relative humidity",
+        evidence=[(1, "70%"), (2, "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6")],
     )
-    assert (whole.outcome.passed, whole.claims[0].quotes) == (True, [1, 1])
+    found = judged(ask(MOISTURE, *MOISTURE_TABLE), cell)
+    assert (found.outcome.passed, found.claims[0].quotes) == (True, [1, 2])
 
 
 def test_a_quote_never_given_or_no_words_at_all_support_nothing() -> None:

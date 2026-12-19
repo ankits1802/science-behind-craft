@@ -162,7 +162,9 @@ async def support_call(
         found = await proposal_subject(ask.session, subject)
         title = subject_title(found, found.name, None)
     candidate = Candidate(ref=STATEMENT_REF, statement=statement, field=None, title=title)
-    quotes = tuple(SupportQuote(check.doi or check.url, check.quote) for check in passing)
+    quotes = tuple(
+        SupportQuote(check.doi or check.url, check.quote, source=check.doi or check.url) for check in passing
+    )
     try:
         found_verdicts = await support_verdicts([SupportAsk(candidate, quotes)], ask.deps.judges(ask.user))
     except AppError as error:

@@ -200,15 +200,16 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    context: a quote need not name the craft when its source is about it, then the quotes and the
    statement; a statement naming a quote's own source (its title, or an author or the publisher its
    label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
-   `CONTRADICTED`, a stated one with the number of the one quote that states it whole and the words
-   copied from it, and a reason (`research/support_judge`); a claim that drops or widens a limit its
+   `CONTRADICTED`, a stated one with each quote's number and the words copied from it, all from
+   quotes of one source, and a reason (`research/support_judge`); a claim that drops or widens a limit its
    quote sets (a place, a period, a group, a share such as "some" or "most") is not stated
    (decision 0288). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
    number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
    whose words are not in its quote counts as not stated, and so do a claim whose copied words come
-   from more than one quote and a figure of the statement that is in none of its quotes (a figure
+   from quotes of more than one source (`SupportQuote.source`, the source's identity; words from
+   several quotes of one source stand) and a figure of the statement that is in none of its quotes (a figure
    the judge left out of every claim, such as its source's own year, passes when a quote holds it;
    decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the

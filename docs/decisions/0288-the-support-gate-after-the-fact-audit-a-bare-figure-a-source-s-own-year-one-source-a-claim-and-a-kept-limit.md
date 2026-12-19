@@ -1,8 +1,8 @@
-# 0288. The SUPPORT gate after the fact audit: a bare figure, a source's own year, one quote a claim and a kept limit
+# 0288. The SUPPORT gate after the fact audit: a bare figure, a source's own year, one source a claim and a kept limit
 
 SUPPORT no longer refuses a changed unit without a judge when a quote holds the figure bare, accepts
 a figure the judge left out of every claim when a quote holds it, counts a claim the judge states
-from more than one quote as not stated, and tells the judge that a claim dropping or widening a
+from quotes of more than one source as not stated, and tells the judge that a claim dropping or widening a
 limit its quote sets is not stated. The bulk re-check also judges a fact whose quote has no recorded
 check (`NA`), and with `--failed-before` judges again the facts an older rule failed.
 
@@ -35,10 +35,11 @@ production without writing. Where they disagreed, the stored checks showed five 
   year in a quote ("Printed in India First Printing, 2024"; "GAZETTEER OF THE NELLORE DISTRICT
   BROUGHT UP TO 1938"). The judge, told that naming the source is no claim, stated every claim and
   copied no words with the year, so code failed both.
-- **Joined quotes passed.** The prompt called a claim made by joining words from different quotes
-  not stated, and the next judge failed fact A014 for it, but the cheap judge passed fact A033 on
-  one claim with words from two quotes, and code accepted it. The prompt also asked for "each quote
-  that states it", which invites two.
+- **Joined quotes were judged both ways.** The prompt called a claim made by joining words from
+  different quotes not stated. The next judge failed fact A014 for it, the cheap judge passed fact
+  A033 on one claim with words from two quotes, and code checked neither. A quote is at most 300
+  characters, so one source's sentence or table is often split across quotes, and both readers
+  accepted such joins (A014, A026). The joining to guard against is across sources.
 - **A dropped limit passed.** Fact A022 says terracottas from Chandraketugarh are the most numerous
   and varied "from any single region"; its quote ends "in the Indian subcontinent". The cheap judge
   passed it.
@@ -60,10 +61,13 @@ production without writing. Where they disagreed, the stored checks showed five 
    checks the statement's figures against the fact's quotes, which QUOTES tied to the source, not
    against the copied words alone. A figure in no quote still fails. The check on each claim
    (`MISSING_FIGURE`: a figure of the claim is in the words copied for it) is unchanged.
-3. **One quote states a claim.** A claim judged stated whose copied words come from more than one
-   quote is not stated, with the quotes named ("the judge joined words from quotes 1 and 2, and a
-   claim is stated by one quote alone"). Several passages of one quote stay allowed. The prompt now
-   asks for the one quote that states the claim whole and never words from two.
+3. **One source states a claim.** A claim judged stated whose copied words come from quotes of more
+   than one source is not stated, with the quotes named ("the judge joined words from quotes 1 and
+   2, which come from different sources"). Words from several quotes of one source stand.
+   `SupportQuote.source` carries the source's identity, never its title: the stored source's id in
+   the bulk re-check, the read address for a proposal, the evidence item's source key for a
+   write-back, the DOI or address for `read_source`'s test, and the case's title in the nightly
+   suite. The prompt says the same: words from quotes of one source, never joined from two.
 4. **A dropped or widened limit is not stated.** The prompt says so in one rule: a place, a period,
    a group, a share such as "some" or "most".
 5. **The re-check judges a quote with no recorded check.** `support_recheck.facts_to_check` takes
@@ -87,9 +91,12 @@ production without writing. Where they disagreed, the stored checks showed five 
 
 ## Consequences
 
-- Fact A026 now reaches the judge, but each of its cells needs the heading row and the data row,
-  which are two quotes, so it stays not stated until the table is quoted as one quote. The nightly
-  case `wood-moisture-table-bare-figure` gives the table so.
+- Fact A026 now reaches the judge, and a cell read from its heading row and its data row, two
+  quotes of one source, can be stated. The nightly case `wood-moisture-table-bare-figure` holds its
+  three quotes as stored.
+- Fact A033's two quotes come from one source, so its join now stands in code. The nightly case
+  `syahi-harda-two-quotes-joined` gives the two quotes under two sources, to hold the rule across
+  sources.
 - The about 1,970 not-stated rows of 12 December can be judged again by one run with
   `--failed-before` set to this release's time, under its spend cap.
 - Seed facts whose quotes were never checked (`NA`) are now in the re-check's list, so a full run

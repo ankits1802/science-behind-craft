@@ -246,7 +246,14 @@ async def _standing_quotes(
     found: dict[uuid.UUID, list[SupportQuote]] = {}
     for at in range(0, len(claim_ids), IDS_PER_QUERY):
         rows = await session.execute(
-            select(ClaimSource.claimId, Source.title, Source.authors, Source.publisher, ClaimSource.quote)
+            select(
+                ClaimSource.claimId,
+                ClaimSource.sourceId,
+                Source.title,
+                Source.authors,
+                Source.publisher,
+                ClaimSource.quote,
+            )
             .join(Source, Source.id == ClaimSource.sourceId)
             .where(
                 ClaimSource.claimId.in_(claim_ids[at : at + IDS_PER_QUERY]),
@@ -257,7 +264,8 @@ async def _standing_quotes(
         )
         for row in rows:
             by = quote_by(row.authors or [], row.publisher)
-            found.setdefault(row.claimId, []).append(SupportQuote(row.title or UNTITLED, row.quote, by))
+            quote = SupportQuote(row.title or UNTITLED, row.quote, by, source=str(row.sourceId))
+            found.setdefault(row.claimId, []).append(quote)
     return {claim_id: tuple(quotes) for claim_id, quotes in found.items()}
 
 
