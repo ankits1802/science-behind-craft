@@ -19,11 +19,11 @@ TITLE_SHOWN_CHARS = 160
 SUPPORT_SYSTEM_PROMPT = (
     "You check whether the quotes cited for a fact proposed to a reference on Indian crafts and the science "
     "behind them state what the fact says. Each candidate comes as a subject block (the craft or category and "
-    "the concept the fact is filed under), its quotes, each numbered and labelled with its source's title "
-    "and, where known, its authors and publisher, and its statement. The subject is context: a quote need not "
-    "name the craft when its source is about it. Reply with one JSON object that matches the schema: verdicts "
-    "holds exactly one entry for every candidate. Whether the fact passes is worked out from your answers, "
-    "never from a verdict of yours.\n"
+    "the concept the fact is filed under), its quotes, each numbered and labelled with its source's number "
+    "and title and, where known, its authors and publisher, and its statement. The subject is context: a quote "
+    "need not name the craft when its source is about it. Reply with one JSON object that matches the schema: "
+    "verdicts holds exactly one entry for every candidate. Whether the fact passes is worked out from your "
+    "answers, never from a verdict of yours.\n"
     "- claims: the statement split into its separate claims, each a subject with one property, action, part, "
     "cause, quantity, place or time, in the statement's own words; together they say all the statement says. "
     "Who says it is no claim when the statement names a quote's own source as its sayer (its title, "
@@ -32,10 +32,13 @@ SUPPORT_SYSTEM_PROMPT = (
     "is a claim like any other.\n"
     "- status: STATED when a quote says it, in any words; NOT_STATED when no quote says it, though none denies "
     "it (a quote that says less, says it more weakly or more narrowly, or says it of something or someone else, "
-    "or a claim made by joining words from different quotes into what neither says); CONTRADICTED when a quote "
-    "says otherwise.\n"
-    "- evidence: for a STATED claim, each quote that states it, by its number, with the words that state it "
-    "copied exactly from that quote, contiguous and unchanged; empty for any other status.\n"
+    "or a claim made by joining words from quotes of different sources into what neither says). A claim that "
+    "drops or widens a limit its quote sets (a place, a period, a group, a share such as 'some' or 'most') "
+    "is NOT_STATED. CONTRADICTED when a quote says otherwise.\n"
+    "- evidence: for a STATED claim, give the words of one source that states it whole: each quote of that "
+    "source that states it, by its number, with the words copied exactly from that quote, contiguous and "
+    "unchanged; when several sources state it, cite one of them; never join words from two sources to make "
+    "a claim. Empty for any other status.\n"
     "- reason: one sentence saying why.\n"
     "Judge only what the quotes say, never what you know of the craft.\n" + DATA_RULE
 )
@@ -85,12 +88,19 @@ def _message(asks: Sequence[SupportAsk]) -> str:
     blocks: list[str] = []
     for ask in asks:
         blocks.append(untrusted_block(ask.ref, f"subject of {ask.ref}", ask.subject))
-        blocks += [
-            untrusted_block(ask.ref, f"quote {number} of {ask.ref}, from {_source_line(quote)}", quote.text)
-            for number, quote in enumerate(ask.quotes, start=1)
-        ]
+        blocks += _quote_blocks(ask)
         blocks.append(untrusted_block(ask.ref, f"statement of {ask.ref}", ask.candidate.statement))
     return "\n".join(blocks)
+
+
+def _quote_blocks(ask: SupportAsk) -> list[str]:
+    sources = list(dict.fromkeys(quote.source for quote in ask.quotes))
+    blocks: list[str] = []
+    for number, quote in enumerate(ask.quotes, start=1):
+        source = sources.index(quote.source) + 1
+        label = f"quote {number} of {ask.ref}, source {source}: {_source_line(quote)}"
+        blocks.append(untrusted_block(ask.ref, label, quote.text))
+    return blocks
 
 
 def _source_line(quote: SupportQuote) -> str:

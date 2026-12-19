@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from types import MappingProxyType
 from typing import Literal
 
@@ -9,6 +9,7 @@ from pydantic import Field
 
 from .base import ContractModel
 from .candidate_gates import REASONS_MAX, SUPPORT_GATE, Candidate, GateOutcome, gate_outcome, statement_key
+from .figure_measures import canonical_unit, figure_measures, stated_years
 from .quotes import match_key, occurs_in_key, unsupported_figures
 from .sentence_support import NEGATION_CHANGED, SupportGap, negation_count, stance_gaps
 
@@ -62,6 +63,7 @@ GAP_WORDS: Mapping[str, str] = MappingProxyType(
     }
 )
 UNSURE_NUMBER_WORDS = frozenset({"one"})
+DECADE_MARK = "s"
 AUTHORS_NAMED = 3
 
 ClaimStatus = Literal[*CLAIM_STATUSES]
@@ -72,6 +74,7 @@ class SupportQuote:
     title: str
     text: str
     by: str = ""
+    source: str = field(kw_only=True)
 
 
 @dataclass(frozen=True)
@@ -167,9 +170,7 @@ def verbatim_quote(statement: str, quotes: Sequence[str]) -> int | None:
 def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | None) -> SupportVerdict:
     findings = [claim_finding(claim, ask.quotes) for claim in claims]
     if all(finding.status == STATED for finding in findings):
-        loose = unsupported_figures(
-            ask.candidate.statement, [w for finding in findings for w in finding.words]
-        )
+        loose = _loose_figures(ask, [words for finding in findings for words in finding.words])
         if loose:
             reason = LOOSE_FIGURE.format(figures=", ".join(loose))
             findings.append(ClaimFinding(claim=ask.candidate.statement, status=NOT_STATED, reason=reason))
@@ -227,10 +228,24 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
     return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
 
 
+def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
+    statement = ask.candidate.statement
+    quoted = {year for quote in ask.quotes for year in stated_years(quote.text)}
+    forms: dict[str, set[str]] = {}
+    for year in stated_years(statement):
+        forms.setdefault(year.removesuffix(DECADE_MARK), set()).add(year)
+    held = {figure for figure, written in forms.items() if written <= quoted}
+    return [figure for figure in unsupported_figures(statement, copied) if figure not in held]
+
+
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
     kind, detail = gap
     if kind == "UNIT_CHANGED":
-        return True
+        number, _, unit = detail.partition(" ")
+        stands = (None, canonical_unit(unit))
+        return not any(
+            figure == number and held in stands for quote in quotes for figure, held in figure_measures(quote)
+        )
     if kind == "NUMBER_WORD":
         return detail not in UNSURE_NUMBER_WORDS
     if kind == NEGATION_CHANGED:

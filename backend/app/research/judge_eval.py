@@ -164,7 +164,7 @@ def support_asks(cases: Sequence[SupportCase]) -> list[SupportAsk]:
     return [
         SupportAsk(
             Candidate(ref=case.key, statement=case.statement, field=case.field, title=case.subject),
-            tuple(SupportQuote(quote.title, quote.text) for quote in case.quotes),
+            tuple(SupportQuote(quote.title, quote.text, source=quote.title) for quote in case.quotes),
         )
         for case in cases
     ]

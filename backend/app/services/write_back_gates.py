@@ -197,6 +197,7 @@ def _support_quotes(claim: ClaimWriteBack) -> tuple[SupportQuote, ...]:
             citation.evidence.title,
             citation.quote.text,
             quote_by(citation.evidence.authors, citation.evidence.publisher),
+            source=citation.evidence.source_key,
         )
         for citation in claim.citations
         if citation.quote is not None and citation.quote_check == PASSED_QUOTE

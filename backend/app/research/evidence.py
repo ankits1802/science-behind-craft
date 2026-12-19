@@ -39,6 +39,7 @@ __all__ = [
     "personal_data_in",
     "shares_an_author",
     "signed_url",
+    "source_key",
     "unsigned_url",
     "untracked_url",
     "without_personal_data",
@@ -171,9 +172,7 @@ class EvidenceItem(ContractModel):
 
     @property
     def source_key(self) -> str:
-        if self.doi:
-            return f"doi:{self.doi.lower()}"
-        return f"url:{canonical_url(self.url)}"
+        return source_key(self.url, self.doi)
 
 
 class SearchQuery(ContractModel):
@@ -254,6 +253,10 @@ def shares_an_author(declared: Sequence[str], listed: Sequence[str]) -> bool:
 
 def _name_words(name: str) -> tuple[str, ...]:
     return tuple(word.casefold() for word in NAME_WORD.findall(name))
+
+
+def source_key(url: str, doi: str | None) -> str:
+    return f"doi:{doi.lower()}" if doi else f"url:{canonical_url(url)}"
 
 
 def canonical_url(url: str) -> str:

@@ -29,11 +29,27 @@ from .judge_replies import claimed
 
 FIX = "add a quote that states it, or narrow the statement to what its quotes say"
 WARM = "The dyers keep the bath warm for 3 hours before the cloth goes in."
+MOISTURE = (
+    "At 32.2 °C (90 °F) the Wood Handbook's table gives wood an equilibrium moisture content of 12.6 per "
+    "cent at 70 per cent relative humidity and 15.4 per cent at 80 per cent."
+)
+MOISTURE_TABLE = (
+    "5% 10% 15% 20% 25% 30% 35% 40% 45% 50% 55% 60% 65% 70% 75% 80% 85% 90% 95%",
+    "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6 13.9 15.4 17.3 19.8 23.3",
+    "Table 4-2. Moisture content of wood in equilibrium with stated temperature and relative humidity",
+)
+PRINTED = "Printed in India First Printing, 2024"
+DOCUMENTED = "A 2024 documentation says the cloth is dipped in the vat four times."
+DIPPED = claimed(
+    "the cloth is dipped in the vat four times", evidence=[(1, "cloth is dipped in the vat four times")]
+)
 
 
-def ask(statement: str, *quotes: str) -> SupportAsk:
+def ask(statement: str, *quotes: str, sources: tuple[str, ...] = ()) -> SupportAsk:
     candidate = Candidate(ref="fact", statement=statement, field="PROCESS", title="Kutch Ajrakh · Process")
-    return SupportAsk(candidate, tuple(SupportQuote("Indigo in Ajrakh", quote) for quote in quotes))
+    named = sources or ("indigo-in-ajrakh",) * len(quotes)
+    given = zip(quotes, named, strict=True)
+    return SupportAsk(candidate, tuple(SupportQuote("Indigo", quote, source=of) for quote, of in given))
 
 
 def judged(asked: SupportAsk, *claims: dict[str, Any]):
@@ -79,6 +95,30 @@ def test_a_changed_number_word_is_not_stated_without_a_judge() -> None:
         f"of its quotes; {FIX}"
     ]
     assert [claim.claim for claim in found.unsupported] == ["The cloth is dipped in the vat three times."]
+
+
+def test_a_changed_unit_is_refused_without_a_judge_only_when_no_quote_holds_the_figure_bare() -> None:
+    changed = quick_support(ask("The bath is held at 60 °F for an hour.", "The bath is held at 60 °C."))
+    assert changed is not None and changed.verdict == "NOT_STATED"
+    assert changed.outcome.reasons == [
+        "its quotes do not state it as it stands, so no judge was asked: 60 °F has another unit in its "
+        f"quotes; {FIX}"
+    ]
+    assert quick_support(ask(MOISTURE, *MOISTURE_TABLE)) is None
+    assert quick_support(ask(MOISTURE, MOISTURE_TABLE[0], MOISTURE_TABLE[2])) is not None
+    timed = quick_support(ask("The bath is held at 60 °F.", "The bath is held at 60 °C for 60 minutes."))
+    assert timed is not None and timed.verdict == "NOT_STATED"
+
+
+def test_one_unit_spelt_as_a_symbol_and_as_a_word_is_no_changed_unit() -> None:
+    spelt = (
+        ("The bath is held for 60 min.", "The bath is held at 60 °C for 60 minutes."),
+        ("It boils for 2 h.", "It boils in 2 L of water for 2 hours."),
+        ("Alum is 12 % of the bath.", "The bath is kept at 12 °C and alum is 12 per cent of it."),
+    )
+    assert [quick_support(ask(statement, quote)) for statement, quote in spelt] == [None, None, None]
+    other = quick_support(ask("It is 30 cm wide.", "It is 30 mm thick and 30 inches wide."))
+    assert other is not None and other.verdict == "NOT_STATED"
 
 
 def test_a_hedge_its_quotes_carry_is_left_to_the_judge_and_one_is_not_read_as_a_figure() -> None:
@@ -147,16 +187,89 @@ def test_a_figure_missing_from_the_copied_words_counts_as_not_stated() -> None:
     assert found.unsupported[0].reason == "3 in the claim is not in the words copied from its quote"
 
 
-def test_a_figure_of_the_statement_no_stated_claim_holds_is_not_stated() -> None:
-    found = judged(
+def test_a_bare_figure_no_claim_holds_is_accepted_when_a_quote_holds_it() -> None:
+    found = judged(ask(DOCUMENTED, QUOTE, PRINTED), DIPPED)
+    assert (found.outcome.passed, found.verdict) == (True, "STATED")
+
+
+def test_a_bare_figure_in_no_quote_and_a_figure_with_a_unit_no_claim_holds_are_not_stated() -> None:
+    found = judged(ask(DOCUMENTED, QUOTE), DIPPED)
+    assert found.outcome.passed is False
+    assert found.outcome.reasons[1] == (
+        'not stated: "A 2024 documentation says the cloth is dipped in the vat four times." (2024 in the '
+        "statement is in no words copied for a claim stated)"
+    )
+    warm = judged(
         ask("Dyers keep the dye bath warm for 3 hours.", WARM),
         claimed("Dyers keep the dye bath warm", evidence=[(1, "keep the bath warm")]),
     )
-    assert found.outcome.passed is False
-    assert found.outcome.reasons[1] == (
-        'not stated: "Dyers keep the dye bath warm for 3 hours." (3 in the statement is in no words copied for '
-        "a claim stated)"
+    assert warm.outcome.passed is False
+    assert warm.outcome.reasons[1] == (
+        'not stated: "Dyers keep the dye bath warm for 3 hours." (3 in the statement is in no words copied '
+        "for a claim stated)"
     )
+
+
+YEARS_QUOTE = (
+    "In 2019 the dyers keep the bath warm; 500 families in 12 villages boil 10 metres for 3 to 4 hours."
+)
+WARM_CLAIM = claimed("the dyers keep the bath warm", evidence=[(1, "the dyers keep the bath warm")])
+
+
+def loose(statement: str, *more: str) -> str | None:
+    found = judged(ask(statement, YEARS_QUOTE, *more), WARM_CLAIM)
+    return None if found.outcome.passed else found.unsupported[0].reason
+
+
+def said(figures: str) -> str:
+    return f"{figures} in the statement is in no words copied for a claim stated"
+
+
+def test_only_a_year_a_quote_holds_is_accepted_among_the_figures_no_claim_holds() -> None:
+    assert loose("A 2019 R. Sharma paper says the dyers keep the bath warm.") is None
+    assert loose("In the 1990s the dyers keep the bath warm.", "It revived in the 1990s.") is None
+    assert loose("About 500 families of the dyers keep the bath warm.") == said("500")
+    assert loose("The dyers of 12 villages keep the bath warm.") == said("12")
+    assert loose("The dyers keep the bath warm for 10 metres of cloth.") == said("10")
+    assert loose("The dyers keep the bath warm for 3-4 hours.") == said("3, 4")
+    assert loose("The dyers keep the bath warm at pH 9 for Rs 500.") == said("9, 500")
+
+
+def test_a_year_is_no_figure_with_a_unit_in_any_case_a_unit_letter_or_a_price() -> None:
+    assert loose("With 2019 KG of dye the dyers keep the bath warm.") == said("2019")
+    assert loose("With 2019 ML of dye the dyers keep the bath warm.") == said("2019")
+    assert loose("At 2019 Degrees the dyers keep the bath warm.") == said("2019")
+    assert loose("At 2019 ºC the dyers keep the bath warm.") == said("2019")
+    assert loose("A 2019 K. Sharma paper says the dyers keep the bath warm.") == said("2019")
+    assert loose("For Rs 2019 the dyers keep the bath warm.") == said("2019")
+    assert loose("For ₹2019 the dyers keep the bath warm.") == said("2019")
+    assert loose("In 2019 the dyers keep the bath warm.") is None
+
+
+def test_a_quote_must_hold_the_year_as_a_year_and_a_decade_is_not_its_first_year() -> None:
+    assert loose("In 1990 the dyers keep the bath warm.", "They burn 1990 kg of wood.") == said("1990")
+    assert loose("In 1990 the dyers keep the bath warm.", "There are 1,990 of them.") == said("1990")
+    assert loose("In 1990 the dyers keep the bath warm.", "It revived in the 1990s.") == said("1990")
+    assert loose("In the 1990s the dyers keep the bath warm.", "It revived in 1990.") == said("1990")
+    assert loose("In 1990 the dyers keep the bath warm.", "It revived in 1990.") is None
+
+
+def test_a_claim_two_sources_each_state_and_one_read_from_two_quotes_of_a_source_are_stated() -> None:
+    both = judged(
+        ask("The cloth is dipped in the vat four times in all.", QUOTE, QUOTE, sources=("record", "paper")),
+        claimed("The cloth is dipped in the vat four times in all", evidence=[(1, QUOTE), (2, QUOTE)]),
+    )
+    assert (both.outcome.passed, both.claims[0].quotes) == (True, [1, 2])
+    row = "32.2 (90) 1.2 2.3 3.4 4.3 5.1 5.9 6.7 7.4 8.1 8.9 9.7 10.5 11.5 12.6"
+    cells = judged(
+        ask(MOISTURE, *MOISTURE_TABLE),
+        claimed(
+            "at 32.2 °C (90 °F) wood holds 12.6 per cent moisture at 70 per cent relative humidity",
+            evidence=[(1, "70%"), (2, row)],
+        ),
+        claimed("it holds 15.4 per cent at 80 per cent", evidence=[(1, "80%"), (2, "15.4")]),
+    )
+    assert (cells.outcome.passed, [claim.quotes for claim in cells.claims]) == (True, [[1, 2], [1, 2]])
 
 
 def test_a_quote_never_given_or_no_words_at_all_support_nothing() -> None:

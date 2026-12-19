@@ -35,7 +35,7 @@ def test_the_shipped_set_holds_the_sanganeri_cases_with_their_labels_and_its_flo
     assert {labelled[key] for key in CLEARED_ON_2026_11_22} == {"DISTINCT"}
     assert {case.key: case.label for case in cases.novelty}["sanganer-indigofera"] == "ADDS"
     assert Counter(case.label for case in cases.faithful) == {"FAITHFUL": 3, "UNFAITHFUL": 3}
-    assert Counter(case.label for case in cases.support) == {"SUPPORTED": 7, "UNSUPPORTED": 10}
+    assert Counter(case.label for case in cases.support) == {"SUPPORTED": 9, "UNSUPPORTED": 12}
     assert {case.key: case.label for case in cases.support}["dokra-measuring-cups"] == "UNSUPPORTED"
     floors = cases.floors
     assert (floors.duplicate_accuracy, floors.distinct_kept, floors.novelty_accuracy) == (0.8, 0.85, 0.8)
@@ -57,7 +57,7 @@ def test_scores_are_shares_of_cases_judged_as_labelled() -> None:
     assert faithful.measures == {"faithful.accuracy": 0.5}
     assert {wrong["label"] for wrong in faithful.wrong} == {"UNFAITHFUL"}
     support = support_scores(cases.support, {case.key: False for case in cases.support})
-    assert support.measures == {"support.accuracy": 0.5882, "support.supportedKept": 0.0}
+    assert support.measures == {"support.accuracy": 0.5714, "support.supportedKept": 0.0}
     measures = {**scores.measures, **novelty.measures, **faithful.measures, **support.measures}
     checks = floor_checks(measures, cases.floors)
     assert [(check.measure, check.held) for check in checks] == [
@@ -84,7 +84,7 @@ def labelled_replies(cases: JudgeCases, relation: dict[str, str] | None = None) 
         for case, ask in zip(cases.faithful, faithful_asks(cases.faithful), strict=True)
     ]
     supported = [
-        (ask.ref, [labelled_claim(case.statement, case.label, ask.quotes[0].text)])
+        (ask.ref, [labelled_claim(case.statement, case.label, [quote.text for quote in ask.quotes])])
         for case, ask in zip(cases.support, support_asks(cases.support), strict=True)
     ]
     return [
@@ -95,9 +95,9 @@ def labelled_replies(cases: JudgeCases, relation: dict[str, str] | None = None) 
     ]
 
 
-def labelled_claim(statement: str, label: str, quote: str) -> dict[str, Any]:
+def labelled_claim(statement: str, label: str, quotes: list[str]) -> dict[str, Any]:
     if label == "SUPPORTED":
-        return claimed(statement, evidence=[(1, quote)])
+        return claimed(statement, evidence=list(enumerate(quotes, start=1)))
     return claimed(statement, "NOT_STATED", reason="No quote states it.")
 
 
@@ -119,7 +119,7 @@ async def test_a_judge_that_answers_as_labelled_holds_every_floor() -> None:
         "faithful": JUDGE_MODEL,
         "support": JUDGE_MODEL,
     }
-    assert report["cases"] == {"duplicate": 13, "novelty": 7, "faithful": 6, "support": 17}
+    assert report["cases"] == {"duplicate": 13, "novelty": 7, "faithful": 6, "support": 21}
 
 
 async def test_a_judge_that_calls_compatible_facts_a_disagreement_breaks_the_floor() -> None:
@@ -155,7 +155,8 @@ async def test_the_support_cases_their_words_settle_never_reach_the_judge_and_a_
     asked = judge.calls[3]["schema"]["properties"]["verdicts"]["items"]["properties"]["candidate"]["enum"]
     assert {"ajrakh-dips-verbatim", "ajrakh-dips-number-changed", "madder-negation-added"}.isdisjoint(asked)
     assert "ajrakh-origin-hedge-dropped" in asked
-    assert len(asked) == 14
+    assert len(asked) == 18
+    assert {"wood-moisture-table-bare-figure", "syahi-harda-two-quotes-joined"} <= set(asked)
     assert report["measures"]["support.accuracy"] == 1.0
 
 
@@ -167,5 +168,5 @@ async def test_a_judge_that_finds_nothing_stated_breaks_the_supported_floor() ->
     )
     report = await judge_report(cases, (FakeJudge(*replies),))
     assert (report["ok"], report["belowFloor"]) == (True, True)
-    assert report["measures"]["support.supportedKept"] == 0.1429
-    assert report["measures"]["support.accuracy"] == 0.6471
+    assert report["measures"]["support.supportedKept"] == 0.1111
+    assert report["measures"]["support.accuracy"] == 0.619

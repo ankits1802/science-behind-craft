@@ -8,7 +8,7 @@ from datetime import datetime
 from decimal import Decimal
 from typing import Any
 
-from sqlalchemy import ColumnElement, exists, select
+from sqlalchemy import ColumnElement, exists, or_, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -28,6 +28,7 @@ from app.research.fact_support import (
 from app.research.knowledge_writes import STATEMENT_MAX_CHARS
 from app.research.retrieval import SHOWN_CLAIM_STATUSES
 from app.research.structured import StructuredModel
+from app.retrieval.citation_access import FAILED_QUOTE
 from app.retrieval.claim_titles import titled_claims
 from app.retrieval.text import context_title
 
@@ -46,7 +47,6 @@ RECHECK_TAG = "support-recheck-"
 BATCH_SIZE = 8
 CONCURRENCY = 4
 IDS_PER_QUERY = 1000
-PASSED_QUOTE = "PASS"
 SKIPPED = "SKIPPED"
 UNTITLED = "an untitled source"
 TOO_LONG = "the statement is longer than a judge is given"
@@ -64,6 +64,7 @@ class RecheckRun:
     tag: str
     write: bool = False
     craft: str | None = None
+    failed_before: datetime | None = None
     batch: int = BATCH_SIZE
     concurrency: int = CONCURRENCY
 
@@ -127,7 +128,7 @@ class _Judged:
 
 
 async def recheck_support(session: AsyncSession, run: RecheckRun) -> RecheckReport:
-    facts = await facts_to_check(session, craft=run.craft)
+    facts = await facts_to_check(session, craft=run.craft, failed_before=run.failed_before)
     report = RecheckReport(write=run.write, facts=len(facts))
     for fact in facts:
         if fact.ask is None:
@@ -148,12 +149,17 @@ async def recheck_support(session: AsyncSession, run: RecheckRun) -> RecheckRepo
     return report
 
 
-async def facts_to_check(session: AsyncSession, *, craft: str | None = None) -> list[FactToCheck]:
-    query = titled_claims().where(Claim.status.in_(SHOWN_CLAIM_STATUSES), _quoted(), ~_checked_since_change())
+async def facts_to_check(
+    session: AsyncSession, *, craft: str | None = None, failed_before: datetime | None = None
+) -> list[FactToCheck]:
+    due = ~_checked_since_change()
+    if failed_before is not None:
+        due = or_(due, _failed_before(failed_before))
+    query = titled_claims().where(Claim.status.in_(SHOWN_CLAIM_STATUSES), _quoted(), due)
     if craft is not None:
         query = query.where(Craft.slug == craft)
     rows = (await session.execute(query.order_by(Claim.id))).all()
-    quotes = await _verified_quotes(session, [row.id for row in rows])
+    quotes = await _standing_quotes(session, [row.id for row in rows])
     return [_fact(row, quotes.get(row.id, ())) for row in rows]
 
 
@@ -213,7 +219,16 @@ def _quoted() -> ColumnElement[bool]:
     return exists().where(
         ClaimSource.claimId == Claim.id,
         ClaimSource.quote.is_not(None),
-        ClaimSource.quoteCheck == PASSED_QUOTE,
+        ClaimSource.quoteCheck != FAILED_QUOTE,
+    )
+
+
+def _failed_before(moment: datetime) -> ColumnElement[bool]:
+    return exists().where(
+        CandidateCheck.claimId == Claim.id,
+        CandidateCheck.gate == SUPPORT_GATE,
+        CandidateCheck.passed.is_(False),
+        CandidateCheck.checkedAt < moment,
     )
 
 
@@ -225,24 +240,32 @@ def _checked_since_change() -> ColumnElement[bool]:
     )
 
 
-async def _verified_quotes(
+async def _standing_quotes(
     session: AsyncSession, claim_ids: Sequence[uuid.UUID]
 ) -> dict[uuid.UUID, tuple[SupportQuote, ...]]:
     found: dict[uuid.UUID, list[SupportQuote]] = {}
     for at in range(0, len(claim_ids), IDS_PER_QUERY):
         rows = await session.execute(
-            select(ClaimSource.claimId, Source.title, Source.authors, Source.publisher, ClaimSource.quote)
+            select(
+                ClaimSource.claimId,
+                ClaimSource.sourceId,
+                Source.title,
+                Source.authors,
+                Source.publisher,
+                ClaimSource.quote,
+            )
             .join(Source, Source.id == ClaimSource.sourceId)
             .where(
                 ClaimSource.claimId.in_(claim_ids[at : at + IDS_PER_QUERY]),
                 ClaimSource.quote.is_not(None),
-                ClaimSource.quoteCheck == PASSED_QUOTE,
+                ClaimSource.quoteCheck != FAILED_QUOTE,
             )
             .order_by(ClaimSource.claimId, ClaimSource.id)
         )
         for row in rows:
             by = quote_by(row.authors or [], row.publisher)
-            found.setdefault(row.claimId, []).append(SupportQuote(row.title or UNTITLED, row.quote, by))
+            quote = SupportQuote(row.title or UNTITLED, row.quote, by, source=str(row.sourceId))
+            found.setdefault(row.claimId, []).append(quote)
     return {claim_id: tuple(quotes) for claim_id, quotes in found.items()}
 
 
