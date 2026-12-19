@@ -42,7 +42,11 @@ def test_a_field_image_key_is_filed_under_kalavigyans_copy_hash() -> None:
 
 def test_an_area_with_no_district_and_no_state_is_passed_over_for_the_place() -> None:
     empty = FeedPerson(id="p-1", kind="ARTISAN", area=FeedArea())
-    placed = FeedPerson(id="p-2", kind="ARTISAN", area=FeedArea(district="Bankura", state="West Bengal"))
+    placed = FeedPerson(
+        id="p-2",
+        kind="ARTISAN",
+        area=FeedArea(district="Bankura", state="West Bengal", district_lgd=305, state_lgd=19),
+    )
     item = ImageItem.model_construct(workshop=None, people=(empty, placed))
     assert _place(item) == PlaceParts(district="Bankura", state="West Bengal")
     assert _place(ImageItem.model_construct(workshop=None, people=(empty,))) == PlaceParts()
