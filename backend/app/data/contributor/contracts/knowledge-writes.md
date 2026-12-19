@@ -207,10 +207,10 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    (decision 0288). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
-   number or formula of the claim is in those words (`quotes.unsupported_figures`: the same figure, or a conversion that is exact, or a rounding the claim marks as approximate with "about", "roughly", "nearly" and the like before the figure, and the outcome's reasons then say which, decision 0289) and none of them is beside another unit there (`sentence_support.changed_units`); a stated claim
+   number or formula of the claim is in those words (`quotes.unsupported_figures`: the same figure, or a conversion that is exact, or a rounding the claim marks as approximate with "about", "roughly", "nearly" and the like before the figure, and the outcome's reasons then say which, decision 0289) and none of them is beside another unit there unless a quote holds that figure by an exact conversion (`sentence_support.changed_units`); a stated claim
    whose words are not in its quote counts as not stated, and so does a figure of the statement that no stated claim's words
    hold, unless it is a year by its shape (`figure_measures.stated_years`: four digits, 1000 to
-   2100, no unit after it in any case, no listed count noun after it unless "in", "since", "by" or another year lead stands before it, no currency mark before it, never a range's lower end) and
+   2100, no unit after it in any case, no listed count noun after it, whatever stands before it, no currency mark before it, never a range's lower end) and
    one of the fact's quotes holds it as a year too, a decade only as that decade (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not

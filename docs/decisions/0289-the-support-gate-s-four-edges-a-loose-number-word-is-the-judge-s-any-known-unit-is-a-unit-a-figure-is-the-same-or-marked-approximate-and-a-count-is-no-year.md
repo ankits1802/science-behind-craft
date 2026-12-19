@@ -59,16 +59,26 @@ unmeasured.
    `figure_measures.figure_spellings`, so hours, days, weeks, months, years, spelled-out units
    (grams, kilograms, metres), the local units and the multipliers lakh, crore, thousand, million and
    billion are units beside a figure, each in one canonical form (`canonical_unit`; lakhs is lakh,
-   crores is crore). A statement's figure with a unit is a gap when a quote holds the same number with
+   crores is crore), and so are years in the spellings yr and yrs, decades, centuries, pounds, ounces,
+   quintals, kilos, acres, gallons and square and cubic metres (m2, m3) or kilometres (km2); "times" and
+   "fold" are one count word. A statement's figure with a unit is a gap when a quote holds the same number with
    units and none of them is the same unit; a bare degree is the same unit as degrees Celsius and
-   Fahrenheit (`figure_measures.units_alike`), and a unit with no canonical form equals only itself. It
-   runs in the two places the gate had it: `fact_support.certain_gaps` before any judge, where it is
+   Fahrenheit (`figure_measures.units_alike`), and a unit with no canonical form equals only itself. A figure that a quote holds by an exact
+   conversion is no gap, whatever else stands beside the same digits there: "2 days" by "48 hours with 2 kg
+   of alum", "60 °C" by "140 °F for 60 minutes", "2 kg" by "2000 g and 2 litres"
+   (`sentence_support.changed_units` asks `quantity_supported` about the quotes' other figures, only for
+   the units `research/stated_figures` converts; a rounding never relents it). "3 days" by "3 hours, then
+   72 minutes" is still a gap. It runs in the two places the gate had it: `fact_support.certain_gaps` before any judge, where it is
    certain only when no quote holds the figure bare or with the same unit (decision 0288, item 1,
    unchanged), and on a claim the judge stated, against the words it copied (reason: "5 kilograms in
    the claim has another unit in the words copied from its quote"). In `quotes.unsupported_figures` the
    same number is supported only when its unit is the same or either side has none, by the units
    `research/stated_figures` reads. A word outside every vocabulary stays a bare word and a count noun
-   ("12 villages") is no unit; it is the judge's reading that decides it.
+   ("12 villages") is no unit; it is the judge's reading that decides it. Units still read as bare words
+   are those the tables do not hold: spelled-out units that do not convert in code ("2 kilograms" by
+   "2000 grams"), a digit against a number word ("2 days" by "two days"), "lakh" against digits
+   ("2 lakh" by "200,000"), and any unit not listed above (stone, seer, maund, bigha, feet, inches, miles,
+   cubic centimetres and the like).
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
    figure), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
@@ -81,20 +91,24 @@ unmeasured.
    and the lid weighs about 2 kg" only the lid's figure may round. Rounding is half up (2.5 is 3), where
    the old check used Python's `round`, which takes 2.5 to 2.
    Which was accepted is said twice. This record says it, and a passing verdict's reasons carry one
-   line, "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg" (`quotes.rounded_figures`,
+   line, "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg", placed second, after the summary
+   and before the line per claim, so the cap on reasons never drops it (`quotes.rounded_figures`,
    `stated_figures.rounded_from`), so a reviewer sees that a marked rounding, not the same figure,
    carried the fact. An exact figure or conversion adds no line.
 4. **A count of a noun is no year.** `figure_measures.stated_years` no longer reads four digits as a
    year when the next word is a count noun of a closed list (families, households, artisans, weavers,
-   looms, villages, workers, people, rupees and the like) and no year lead stands before the number:
-   "in", "since", "by", "from", "until", "till", "during", "before", "after", "year", "circa", "ca." or
-   "c.". "The village has 1500 looms", "About 1500 families" and "He paid 1500 rupees" state no year;
-   "In 1850 weavers moved", "Since 1947 families left", "The 1947 riots" and "A 2024 documentation" do.
-   The list is closed because "any noun after the number" would turn "A 2024 documentation says" and
-   "A 2019 R. Sharma paper" into counts, the years decision 0288, item 2 accepts. This replaces that
-   item's last sentence ("a count of four digits with no unit after it reads as a year when a quote
-   holds it the same way"): such a count is a year only when no listed noun follows it or a year lead
-   precedes it. A quote's own "1500 looms" is no year either, so it licenses no "In 1500".
+   looms, villages, workers, people, rupees and the like), whatever stands before the number. "The
+   village has 1500 looms", "About 1500 families", "Woven by 1500 families", "From 1500 looms",
+   "Circa 1500 families", "In 1500 villages were founded" and "He paid 1500 rupees" state no year;
+   "In 1850 the weavers moved", "Since 1947 the families left", "The 1947 riots" and "A 2024
+   documentation" do. The list is closed because "any noun after the number" would turn "A 2024
+   documentation says" and "A 2019 R. Sharma paper" into counts, the years decision 0288, item 2
+   accepts. The two errors are not equal: a count read as a year publishes a figure no copied word
+   holds, a year read as a count only asks that the year stand in the copied words, which a dated
+   claim's evidence holds, so the count wins and no year lead is read. This replaces item 2's last
+   sentence of decision 0288 ("a count of four digits with no unit after it reads as a year when a quote
+   holds it the same way"): such a count is a year only when no listed noun follows it. A quote's own
+   "1500 looms" is no year either, so it licenses no "In 1500".
 
 ## Not changed
 
@@ -104,8 +118,10 @@ unmeasured.
   re-check judges `NA` quotes and `--failed-before` judges old failures, and the judge ladder.
 - **What the audit's finding 3 also raised, left for a later record:** a price with the currency after
   the number ("1500 Rs", "USD 1500"), "page 1500", and a year that a quote of another source holds.
-- **"In 1500 villages".** A year lead before a count noun keeps the number a year; the shape is the
-  same as "In 1850 weavers", and where the shape is in doubt in this direction the year stands.
+- **A count the list does not reach.** A noun outside the closed list, or an adjective between the
+  number and the noun ("1500 Khatri families", "1500 handloom weavers", "2000 registered artisans",
+  "1200 craftspersons", "2000 spindles"), keeps the four digits a year. Widening the list or reading past
+  an adjective is for a later record.
 
 ## Consequences
 

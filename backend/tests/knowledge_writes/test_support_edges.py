@@ -136,8 +136,8 @@ def test_a_figure_that_only_rounds_to_the_claims_fails_unless_the_claim_marks_it
     assert (marked.outcome.passed, marked.verdict) == (True, "STATED")
     assert marked.outcome.reasons == [
         "each of its 1 claims is stated by its quotes, in the words the judge copied from them",
-        'stated: "the pot weighs about 1 kg" (quote 1: "pot weighs 1.4 kg")',
         "a rounding the claim marks as approximate: 1 kg rounds 1.4 kg",
+        'stated: "the pot weighs about 1 kg" (quote 1: "pot weighs 1.4 kg")',
     ]
 
 
@@ -161,3 +161,94 @@ def test_a_year_before_a_noun_that_is_no_count_still_passes_when_a_quote_holds_i
     asked = ask("In 1500 the village had looms.", "The village had looms.", FORT, sources=("survey", "fort"))
     found = judged(asked, claimed("the village had looms", evidence=[(1, "The village had looms")]))
     assert (found.outcome.passed, found.verdict) == (True, "STATED")
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote"),
+    [
+        ("The bath is held at 60 °C.", "The bath is held at 140 °F for 60 minutes."),
+        ("The pot weighs 2 kg.", "The pot weighs 2000 g and holds 2 litres."),
+        ("The cloth is soaked for 2 days.", "The cloth is soaked for 48 hours with 2 kg of alum."),
+        ("The yield rose 3 times.", "The yield rose 3-fold."),
+        ("It grew 10 fold.", "It grew 10 times."),
+    ],
+)
+def test_a_figure_a_quote_holds_by_an_exact_conversion_is_left_to_the_judge_whatever_else_stands_beside_its_digits(
+    statement: str, quote: str
+) -> None:
+    assert quick_support(ask(statement, quote)) is None
+
+
+def test_a_figure_a_quote_holds_by_an_exact_conversion_passes_a_claim_the_judge_stated() -> None:
+    found = judged(
+        ask("The cloth is soaked for 2 days.", "The cloth is soaked for 48 hours with 2 kg of alum."),
+        claimed("the cloth is soaked for 2 days", evidence=[(1, "soaked for 48 hours with 2 kg of alum")]),
+    )
+    assert (found.outcome.passed, found.verdict) == (True, "STATED")
+
+
+def test_a_figure_only_a_different_unit_converts_to_in_no_quote_is_still_refused_in_code() -> None:
+    found = quick_support(
+        ask("The cloth is soaked for 3 days.", "The cloth is soaked for 3 hours, then 72 minutes.")
+    )
+    assert found is not None and found.verdict == "NOT_STATED"
+    assert found.outcome.reasons == [f"{REFUSED}3 days has another unit in its quotes; {FIX}"]
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote", "figure"),
+    [
+        ("The dyer uses 5 pounds of it.", "The dyer uses 5 kg of it.", "5 pounds"),
+        ("The dyer uses 5 kilos of it.", "The dyer uses 5 grams of it.", "5 kilos"),
+        ("The field covers 5 acres.", "The field covers 5 hectares.", "5 acres"),
+        ("The tank holds 5 gallons.", "The tank holds 5 litres.", "5 gallons"),
+        ("The kiln stood for 3 decades.", "The kiln stood for 3 years.", "3 decades"),
+        ("The kiln stood for 3 yrs.", "The kiln stood for 3 months.", "3 yrs"),
+        ("The floor spans 5 square metres.", "The floor spans 5 metres.", "5 square metres"),
+        ("The tank holds 5 cubic metres.", "The tank holds 5 metres.", "5 cubic metres"),
+    ],
+)
+def test_a_figure_beside_a_common_unit_the_vocabulary_now_holds_is_a_changed_unit_refused_in_code(
+    statement: str, quote: str, figure: str
+) -> None:
+    found = quick_support(ask(statement, quote))
+    assert found is not None and found.verdict == "NOT_STATED"
+    assert found.outcome.reasons == [f"{REFUSED}{figure} has another unit in its quotes; {FIX}"]
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote"),
+    [
+        ("The dyer uses 5 pounds of it.", "The dyer uses 5 lb of it."),
+        ("The kiln stood for 3 yrs.", "The kiln stood for 3 years."),
+        ("The floor spans 5 square metres.", "The floor spans 5 sq m."),
+        ("The field covers 5 acres.", "The field covers 5 acre."),
+    ],
+)
+def test_one_common_unit_in_two_spellings_is_left_to_the_judge(statement: str, quote: str) -> None:
+    assert quick_support(ask(statement, quote)) is None
+
+
+def test_a_four_digit_count_after_a_preposition_that_governs_a_count_is_no_year() -> None:
+    asked = ask(
+        "The cloth is woven by 1500 families.",
+        "The cloth is woven by families.",
+        FORT,
+        sources=("survey", "fort"),
+    )
+    found = judged(
+        asked, claimed("the cloth is woven by families", evidence=[(1, "The cloth is woven by families")])
+    )
+    assert found.outcome.passed is False
+    assert found.unsupported[0].reason == "1500 in the statement is in no words copied for a claim stated"
+    villages = ask(
+        "The craft lives in 1500 villages.",
+        "The craft lives in many villages.",
+        FORT,
+        sources=("survey", "fort"),
+    )
+    again = judged(
+        villages, claimed("the craft lives in villages", evidence=[(1, "The craft lives in many villages")])
+    )
+    assert again.outcome.passed is False
+    assert again.unsupported[0].reason == "1500 in the statement is in no words copied for a claim stated"

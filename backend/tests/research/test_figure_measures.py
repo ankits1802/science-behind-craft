@@ -12,14 +12,20 @@ from app.research.figure_measures import figure_measures, figure_spellings, stat
         ("1500 Families live there.", []),
         ("He paid 1500 rupees.", []),
         ("It had 1500 looms in 1850.", ["1850"]),
-        ("In 1850 weavers moved to the town.", ["1850"]),
-        ("Since 1947 families have left.", ["1947"]),
-        ("By 1990 artisans had left.", ["1990"]),
+        ("In 1850 weavers moved to the town.", []),
+        ("Since 1947 families have left.", []),
+        ("By 1990 artisans had left.", []),
+        ("The cloth is woven by 1500 families.", []),
+        ("Run by 1500 women.", []),
+        ("Circa 1500 families live there.", []),
+        ("In 1500 villages were founded.", []),
+        ("In 1500 the village had looms.", ["1500"]),
+        ("Since 1947 the families have left.", ["1947"]),
         ("The 1947 riots displaced weavers.", ["1947"]),
         ("A 2024 documentation says it.", ["2024"]),
     ],
 )
-def test_a_four_digit_number_before_a_count_noun_is_a_count_unless_a_year_lead_stands_before_it(
+def test_a_four_digit_number_before_a_count_noun_is_a_count_whatever_stands_before_it(
     text: str, years: list[str]
 ) -> None:
     assert stated_years(text) == years
@@ -33,6 +39,18 @@ def test_a_figure_keeps_the_unit_beside_it_in_one_canonical_form_and_its_spellin
     ]
     assert figure_spellings("5 kilograms in the 1990s") == [("5", "kilograms"), ("1990", None)]
     assert figure_measures("5 kilograms and 5 g") == [("5", "kg"), ("5", "g")]
+
+
+def test_a_common_unit_outside_the_first_tables_has_one_canonical_form_and_both_count_words_are_one() -> None:
+    assert figure_measures("5 pounds, 5 lb, 3 yrs, 3 decades, 5 acres and 5 sq. m.") == [
+        ("5", "lb"),
+        ("5", "lb"),
+        ("3", "year"),
+        ("3", "decade"),
+        ("5", "acre"),
+        ("5", "m2"),
+    ]
+    assert figure_measures("3 times and 10-fold") == [("3", "times"), ("10", "times")]
 
 
 def test_two_units_are_alike_when_equal_or_when_one_is_a_bare_degree_beside_a_temperature_scale() -> None:

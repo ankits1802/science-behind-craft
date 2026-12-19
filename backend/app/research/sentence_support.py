@@ -9,6 +9,7 @@ from .figure_measures import canonical_unit, figure_spellings, units_alike
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
 from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text
+from .stated_figures import UNIT_WORDS as CONVERTIBLE_UNITS, StatedQuantity, quantities_in, quantity_supported
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
@@ -164,15 +165,30 @@ def _unheld_number_words(text: str, quotes: Sequence[str]) -> list[str]:
 
 
 def changed_units(text: str, quotes: Iterable[str]) -> list[str]:
+    cited = list(quotes)
     held: dict[str, set[str]] = {}
-    for quote in quotes:
+    for quote in cited:
         for number, unit in _measured(quote):
             held.setdefault(number, set()).add(_canonical(unit))
     return [
         f"{number} {unit}"
         for number, unit in dict.fromkeys(_measured(text))
-        if number in held and not any(units_alike(_canonical(unit), other) for other in held[number])
+        if number in held
+        and not any(units_alike(_canonical(unit), other) for other in held[number])
+        and not _converted(number, unit, cited)
     ]
+
+
+def _converted(number: str, unit: str, quotes: Sequence[str]) -> bool:
+    if unit not in CONVERTIBLE_UNITS:
+        return False
+    cited = [
+        quantity
+        for quote in quotes
+        for quantity in quantities_in(fold_digits(normalise_quote_text(quote)))
+        if quantity.unit and quantity.number != number
+    ]
+    return quantity_supported(StatedQuantity(number, unit), cited)
 
 
 def _canonical(unit: str) -> str:

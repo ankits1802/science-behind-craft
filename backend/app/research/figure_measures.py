@@ -81,10 +81,6 @@ COUNT_NOUNS = frozenset(
         "dollars",
     }
 )
-YEAR_LEAD = re.compile(
-    r"(?i:\b(?:in|since|by|from|until|till|during|before|after|year)|\bc\.|\bca\.|\bcirca)\s*$"
-)
-YEAR_LEAD_CHARS = 12
 DEGREE_SIGNS = ("o", chr(0x030A), chr(0x00BA), chr(0x02DA))
 CURRENCY_BEFORE = re.compile(r"(?:Rs\.?|INR|[" + chr(0x20B9) + r"$])\s*$", re.IGNORECASE)
 CURRENCY_CHARS = 6
@@ -145,6 +141,43 @@ SPELLED_UNITS: Mapping[str, str] = MappingProxyType(
         "degree": "degree",
         "degrees": "degree",
         "deg": "degree",
+        "yr": "year",
+        "yrs": "year",
+        "decade": "decade",
+        "decades": "decade",
+        "century": "century",
+        "centuries": "century",
+        "pound": "lb",
+        "pounds": "lb",
+        "lb": "lb",
+        "lbs": "lb",
+        "ounce": "oz",
+        "ounces": "oz",
+        "oz": "oz",
+        "quintal": "quintal",
+        "quintals": "quintal",
+        "kilo": "kg",
+        "kilos": "kg",
+        "acre": "acre",
+        "acres": "acre",
+        "gallon": "gallon",
+        "gallons": "gallon",
+        "square metre": "m2",
+        "square metres": "m2",
+        "square meter": "m2",
+        "square meters": "m2",
+        "sq m": "m2",
+        "sq. m.": "m2",
+        "cubic metre": "m3",
+        "cubic metres": "m3",
+        "cubic meter": "m3",
+        "cubic meters": "m3",
+        "square kilometre": "km2",
+        "square kilometres": "km2",
+        "square kilometer": "km2",
+        "square kilometers": "km2",
+        "sq km": "km2",
+        "sq. km.": "km2",
     }
 )
 SYMBOL_CANON: Mapping[str, str] = MappingProxyType(
@@ -158,7 +191,7 @@ SYMBOL_CANON: Mapping[str, str] = MappingProxyType(
 WORD_CANON: Mapping[str, str] = MappingProxyType(
     {
         **LOCAL_UNIT_WORDS,
-        **{word: word for word in COUNT_WORDS},
+        **dict.fromkeys(COUNT_WORDS, COUNT_WORDS[0]),
         **MULTIPLIERS,
         **{word.casefold(): unit for word, unit in FIGURE_UNIT_WORDS.items() if len(word) > 2},
         **SPELLED_UNITS,
@@ -225,9 +258,7 @@ def _is_a_year(text: str, found: re.Match[str]) -> bool:
 
 def _counts_something(text: str, found: re.Match[str]) -> bool:
     following = NEXT_WORD.match(text, found.end())
-    if following is None or following.group(1).casefold() not in COUNT_NOUNS:
-        return False
-    return YEAR_LEAD.search(text[max(0, found.start() - YEAR_LEAD_CHARS) : found.start()]) is None
+    return following is not None and following.group(1).casefold() in COUNT_NOUNS
 
 
 def _is_a_decade(found: re.Match[str]) -> bool:

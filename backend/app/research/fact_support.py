@@ -193,8 +193,11 @@ def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | 
             findings.append(ClaimFinding(claim=ask.candidate.statement, status=NOT_STATED, reason=reason))
     failing = [finding for finding in findings if finding.status != STATED]
     if not failing:
-        reasons = [ALL_STATED.format(total=len(findings)), *(_stated_line(f) for f in findings)]
-        reasons += _rounded_lines(findings)
+        reasons = [
+            ALL_STATED.format(total=len(findings)),
+            *_rounded_lines(findings),
+            *(_stated_line(f) for f in findings),
+        ]
         return SupportVerdict(
             gate_outcome(SUPPORT_GATE, passed=True, reasons=reasons, model=model), tuple(findings)
         )
