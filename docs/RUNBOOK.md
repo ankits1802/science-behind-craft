@@ -1296,48 +1296,70 @@ terraform plan      # must read "No changes" before any edit
 
 ### Rolling out the jobs role and the box's media access (decision 0290)
 
-In this order, in one sitting, because between steps 2 and 3 the twelve job workflows on `main`
-still name the deploy role and a job that starts then fails (the next run or a dispatch repeats it).
+In this order. The jobs role is created first on its own, so the twelve job workflows on `main`,
+which still name the deploy role, and Deploy backend keep working until the merge, and the deploy
+role's trust is narrowed only after a real token has proved the jobs role's `job_workflow_ref` claim.
 
-1. Set the repository variable `AWS_JOBS_ROLE_ARN` to `arn:aws:iam::626159998512:role/kalavigyan-jobs`
-   (`gh variable set AWS_JOBS_ROLE_ARN --repo craftecosystem-ui/KalaVigyan --body ...`). Nothing reads it yet.
-2. `terraform plan` from the branch's tree must read "3 to add, 2 to change, 0 to destroy": the jobs
-   role and its policy, the box's `kalavigyan-box-media` policy, and in place the box role's
-   description and the deploy role's trust (it now also names the two deploy workflow files by
-   `job_workflow_ref`). The three moved addresses of the media user, its policy and its key show as
-   "has moved" and change nothing. Apply.
-3. Merge the pull request at once. Deploy backend runs on the deploy role under its new trust: it
-   must go green. Then dispatch **Craft sync** and read its "Assume the jobs role" step: it must
-   pass. If either says `Not authorized to perform sts:AssumeRoleWithWebIdentity`, the
-   `job_workflow_ref` claim does not read as `craftecosystem-ui/KalaVigyan/.github/workflows/<file>@refs/heads/main`;
-   remove that one condition line from the two trust policies, apply, and read a real token's claim
-   before restoring it.
-4. `seed_secrets.py` now sets `AWS_JOBS_ROLE_ARN` with the other variables and no longer writes the
+1. Additive apply only, from the branch's tree:
+   `terraform apply -target=aws_iam_role.jobs -target=aws_iam_role_policy.jobs -target=aws_iam_role_policy.box_media -target=aws_iam_user.media -target=aws_iam_user_policy.media -target=aws_iam_access_key.media`.
+   The plan must read "3 to add, 1 to change, 0 to destroy": the jobs role and its policy and the
+   box's `kalavigyan-box-media` policy are added, and the box role's description changes in place.
+   The deploy role is untouched. The three media targets are named because Terraform refuses a
+   targeted plan that leaves the `moved` addresses of the media user, its policy and its key out;
+   they show as "has moved" and change nothing.
+2. Set the repository variable `AWS_JOBS_ROLE_ARN` to `arn:aws:iam::626159998512:role/kalavigyan-jobs`
+   (`gh variable set AWS_JOBS_ROLE_ARN --repo craftecosystem-ui/KalaVigyan --body ...`). Nothing on
+   `main` reads it yet.
+3. Merge the pull request. Deploy backend runs on the unchanged deploy trust and must go green.
+4. Dispatch **Craft sync** and read its "Assume the jobs role" step: it must pass, which proves
+   `job_workflow_ref` on the jobs role. If it says `Not authorized to perform sts:AssumeRoleWithWebIdentity`,
+   the claim does not read as `craftecosystem-ui/KalaVigyan/.github/workflows/<file>@refs/heads/main`:
+   remove that one condition line from the jobs role's trust only, apply, and read a real token's
+   claim before restoring it.
+5. Run a full `terraform apply`. It narrows the deploy role's trust to the two deploy workflow
+   files; the plan must read "0 to add, 1 to change, 0 to destroy" (the deploy role's trust).
+   Then re-run the newest Deploy backend run: it must go green on the narrowed trust.
+6. `seed_secrets.py` now sets `AWS_JOBS_ROLE_ARN` with the other variables and no longer writes the
    media key to Parameter Store or GitHub.
 
 ### Retire the media key (decision 0290)
 
 The box already uses the default credential chain (`services/object_store.py`); the key only
-reaches it through `/opt/kalavigyan/.env`. After step 3 above the box role holds the same four
+reaches it through `/opt/kalavigyan/.env`. After step 1 above the box role holds the same four
 statements as the media user, so the key can go. Order matters: remove it from every place it is
 copied, or the next deploy puts it back.
+
+Precondition: the web client's ListenDock and FilmSound must fetch the listing again when their audio
+fails to load, or Listen audio must be served through an API redirect as field photos are. Until
+then do not start step 2: after the key is retired a link of an hour is cut short on about 46
+minutes of every six-hour credential cycle, and a reader still listening past it gets a track that
+fails to load with no refetch (decision 0290, left).
 
 1. Prove the role on the box, over SSM, with the key hidden from the process:
    `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY aws sts get-caller-identity` must name
    `assumed-role/kalavigyan-box`; then
    `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY aws s3 cp - s3://kalavigyan-media-626159998512/exports/_role-probe/ok.txt --sse AES256 <<< ok`
-   and the same `cp` back out must succeed (the probe expires with `exports/` in 7 days).
+   and the same `cp` back out must succeed (the probe expires with `exports/` in 7 days). Then,
+   as the `kalavigyan` user from the release venv with the key unset, print only the length of a
+   link signed with the role: `len(media_bucket().presigned_get(...).url)` for a Listen part and an
+   export. It must be under 8192 (`SIGNED_URL_MAX_CHARS`, the ceiling of the models that carry
+   presigned links); print the count, never the link.
 2. Delete the GitHub secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
    (`gh secret delete ... --repo craftecosystem-ui/KalaVigyan`). Deploy backend no longer reads them.
 3. Delete the two parameters (`MSYS_NO_PATHCONV=1` in Git Bash):
    `aws ssm delete-parameters --names /kalavigyan/env/AWS_ACCESS_KEY_ID /kalavigyan/env/AWS_SECRET_ACCESS_KEY`.
-4. Run Deploy backend (or `sudo kv-render-env` and restart the colours). `grep -c '^AWS_ACCESS_KEY_ID' /opt/kalavigyan/.env`
-   must print 0. The API and the worker now sign with the box role.
+4. Run Deploy backend (or `sudo kv-render-env` then `sudo kv-blue-green restart`, which restarts the
+   API colour and the four workers). `grep -c '^AWS_ACCESS_KEY_ID' /opt/kalavigyan/.env` must print 0.
+   For `kv-worker` and `kv-contributions`, `tr '\0' '\n' < /proc/<MainPID>/environ | grep -c '^AWS_ACCESS_KEY_ID'`
+   (`<MainPID>` from `systemctl show -p MainPID <unit>`) must also print 0: a process started
+   before the render keeps the old key in its environment. The API and the workers now sign with
+   the box role.
 5. Watch for a day: open a page's media, a field photo, an export download and a Listen play;
    `kv-api` and `kv-worker` in CloudWatch Logs must show no `AccessDenied` and no
    `The media credentials are about to expire`. Links signed with role credentials end when the
    role's session ends, so `ObjectStore.presigned_get` ends a link a minute before the session and
-   states the shorter `expires_at`; Listen and film links ask for an hour and can be cut short (decision 0290, left).
+   states the shorter `expires_at`; Listen and film links ask for an hour and, while the cached credentials have between 61 and 15
+   minutes left, last 14 to 59 minutes (decision 0290, left).
 6. `aws iam update-access-key --user-name kalavigyan-media --access-key-id <id> --status Inactive`
    (id from `aws iam list-access-keys`). A `terraform plan` now shows the key's status as drift;
    do not apply it. If anything breaks, set it Active again, put the key back in Parameter Store and
@@ -1359,8 +1381,8 @@ change. It needs an existing public Route 53 hosted zone for the domain (the zon
 never created; delegating the domain to it is done at the registrar). Set `api_domain`
 (`api.example.org`) and `api_zone_name` (`example.org`).
 
-1. `terraform apply -var api_domain=api.example.org -var api_zone_name=example.org -var origin_https=false`
-   creates the certificate in us-east-1 with its DNS validation records, waits for it to be issued,
+1. `terraform apply -var api_domain=api.example.org -var api_zone_name=example.org`
+   (`origin_https` defaults to false) creates the certificate in us-east-1 with its DNS validation records, waits for it to be issued,
    adds the CloudFront alias with viewer policy `TLSv1.2_2021` and SNI, the `A` and `AAAA` alias
    records, the `origin.api.example.org` record to the Elastic IP, and the box role's policy to
    prove `_acme-challenge.origin.api.example.org` over DNS. The origin and the security group stay
@@ -1369,8 +1391,8 @@ never created; delegating the domain to it is done at the registrar). Set `api_d
    plugin, add an nginx server on 443 for that host with the same `X-Origin-Verify` guard, and
    renew it on a timer. This change does not ship that nginx work: it is an open item, and
    without it step 3 takes the API down.
-3. Only when `https://origin.api.example.org/health` answers from the box: apply again without
-   `origin_https=false`. CloudFront then calls the origin over HTTPS and the security group
+3. Only when `https://origin.api.example.org/health` answers from the box: apply again with
+   `-var origin_https=true` and the same two variables. CloudFront then calls the origin over HTTPS and the security group
    swaps port 80 for 443 from the CloudFront prefix list. The prefix list weighs about 55 of the
    60 rules a group may hold, so both ports at once (`origin_http_ingress=true`) need the quota
    "Inbound or outbound rules per security group" raised to at least 120 first. With the swap, a
@@ -1379,7 +1401,8 @@ never created; delegating the domain to it is done at the registrar). Set `api_d
    their own change; this one does not.
 
 The viewer still accepts TLS 1.0 and 1.1 on `*.cloudfront.net`, and CloudFront still calls the
-origin over HTTP, until a domain is set and step 3 is done.
+origin over HTTP, until a domain is set and step 3 is done. Setting `origin_https=true` before
+the box serves 443 closes port 80 and answers 502 on the whole API until the next apply.
 
 Rebuilding the box:
 

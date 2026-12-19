@@ -188,9 +188,9 @@ variable "api_zone_name" {
 }
 
 variable "origin_https" {
-  description = "With api_domain set, CloudFront calls the box over HTTPS at origin.<api_domain>. Set false for the first apply, which creates the certificate, alias and DNS records but leaves the origin as it is, until nginx on the box serves 443 with a certificate for that host."
+  description = "With api_domain set, true makes CloudFront call the box over HTTPS at origin.<api_domain> and swaps the security group's port 80 for 443. It is the explicit second step: set it only once https://origin.<api_domain>/health answers from the box, because nginx on the box has no 443 server until then. False leaves the origin and the security group as they are while the certificate, alias and DNS records are created."
   type        = bool
-  default     = true
+  default     = false
 }
 
 variable "origin_http_ingress" {
