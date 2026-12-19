@@ -148,21 +148,30 @@ async def test_the_agent_lists_the_craft_s_photographs_with_their_labels_and_how
 
 
 @pytest.mark.parametrize(
-    ("caption", "title", "shown"),
+    ("caption", "title", "alt", "shown"),
     [
-        ("DSCN0283", "DSCN0283", "Photograph of Bagh Print: The craft"),
-        ("IMG_1234.jpg", "First resist printing", "First resist printing"),
-        (None, "DSCN0283", "Photograph of Bagh Print: The craft"),
-        ("Printing the first colour", "DSCN0283", "Printing the first colour"),
+        (None, "The craft", "Photograph of Bagh Print: The craft", "The craft"),
+        (
+            "IMG_1234.jpg",
+            "First resist printing",
+            "Photograph of Bagh Print: DSCN0283",
+            "First resist printing",
+        ),
+        (
+            "Printing the first colour",
+            "DSCN0283",
+            "Photograph of Bagh Print: DSCN0283",
+            "Printing the first colour",
+        ),
     ],
 )
 def test_a_stored_file_name_is_never_the_caption_of_a_placed_photograph(
-    caption: str | None, title: str, shown: str
+    caption: str | None, title: str, alt: str, shown: str
 ) -> None:
     image: Any = SimpleNamespace(id=IMAGE, caption=caption, takenAt=None)
     media: Any = SimpleNamespace(
         title=title,
-        alt="Photograph of Bagh Print: The craft",
+        alt=alt,
         author="Ramesh Khatri",
         site="Field Repository",
     )

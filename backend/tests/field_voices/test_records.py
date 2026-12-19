@@ -135,6 +135,11 @@ def test_photographs_are_grouped_by_step_product_and_prototype_and_credited() ->
         "IMG 1234 copy",
         "20260314_101500",
         "P1010023",
+        "DSCN0283 copy",
+        "Copy of DSCN0283",
+        "Screenshot (12)",
+        "image (1)",
+        "kiln.jpg (2)",
     ],
 )
 def test_a_caption_shaped_like_a_file_name_is_no_caption(caption: str) -> None:
@@ -153,6 +158,11 @@ def test_a_caption_shaped_like_a_file_name_is_no_caption(caption: str) -> None:
         "Kiln",
         "Second prototype after the colour trial",
         "Firing at 800 degrees",
+        "Stage2",
+        "2026",
+        "1850s",
+        "Fe2O3",
+        "Img 2 shows the vat",
     ],
 )
 def test_a_written_caption_is_kept(caption: str) -> None:
