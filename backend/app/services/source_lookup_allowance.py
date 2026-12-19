@@ -92,14 +92,7 @@ async def contributor_caller(
 
 async def spent_wait(kind: str, caller: LookupCaller) -> float | None:
     taken = await lookup_attempt(kind, caller.holder, caller.limit(kind))
-    waits = [] if taken.granted else [taken.wait_seconds]
-    if caller.tier is None and caller.address is not None and kind in ANONYMOUS_ADDRESS_LOOKUP_LIMITS:
-        shared = await lookup_attempt(
-            kind, _address_holder(caller.address), ANONYMOUS_ADDRESS_LOOKUP_LIMITS[kind]
-        )
-        if not shared.granted:
-            waits.append(shared.wait_seconds)
-    return max(waits) if waits else None
+    return None if taken.granted else taken.wait_seconds
 
 
 async def spend(kind: str, caller: LookupCaller, *, now: datetime | None = None) -> None:

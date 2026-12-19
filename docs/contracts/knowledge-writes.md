@@ -199,7 +199,7 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    given the subject (the owner, concept and field the fact is filed under, `Candidate.title`), as
    context: a quote need not name the craft when its source is about it, then the quotes and the
    statement; a statement naming a quote's own source (its title, or an author or the publisher its
-   label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
+   source line shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
    `CONTRADICTED`, a stated one with each quote's number and the words copied from it, the words of
    one source and never joined from two (the judge's rule alone; code does not refuse two sources
    that each state a claim), and a reason (`research/support_judge`); a claim that drops or widens a limit its

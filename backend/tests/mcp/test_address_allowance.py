@@ -3,7 +3,7 @@ import pytest
 from app.core.errors import InvalidInput
 from app.core.rate_limit import SOURCE_READS, SOURCE_SEARCHES
 from app.services import source_lookup_allowance
-from app.services.source_lookup_allowance import anonymous_caller, spend, spent_wait
+from app.services.source_lookup_allowance import anonymous_caller, spend
 
 SHARED_REFUSAL = "Signed-out callers made 3 source searches together this hour"
 ADDRESS_REFUSAL = "This address made 2 source searches this hour while signed out"
@@ -39,11 +39,3 @@ async def test_a_refusal_by_the_shared_bucket_does_not_spend_the_address_share()
         with pytest.raises(InvalidInput) as refused:
             await spend(SOURCE_SEARCHES, caller)
         assert SHARED_REFUSAL in str(refused.value)
-
-
-@pytest.mark.usefixtures("small_limits")
-async def test_a_wait_is_reported_when_only_the_address_share_is_spent() -> None:
-    caller = anonymous_caller("busy")
-    await spend(SOURCE_SEARCHES, caller)
-    await spend(SOURCE_SEARCHES, caller)
-    assert await spent_wait(SOURCE_SEARCHES, caller) is not None

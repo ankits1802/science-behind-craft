@@ -18,8 +18,11 @@ The note is added where a result is built, so no tool can leave it out. The per-
 connection's window, so connecting more clients does not widen it. The source line is collapsed to one line
 inside the quoted block and the judge's prompt says it is never evidence.
 
+A hosted client reaches the server from its vendor's addresses, so its signed-out users share one address's 20
+searches and 60 reads an hour; signing in lifts it. The owner chose to keep this share on 19 December 2026.
+
 ## Follows
 
 `docs/CORE_API.md` lists `mcp_account_attempt`.
 
-The page policy allows these hosts beyond the site's own: accounts.google.com/gsi/ and challenges.cloudflare.com (scripts, styles, frames), fonts.googleapis.com (style-src, the craft pages' font stylesheet), fonts.gstatic.com (font-src, the font files), the media bucket and the ElevenLabs LiveKit hosts (connect-src). script-src carries 'wasm-unsafe-eval' for the meshopt decoder the 3D scans use.
+The page policy allows these hosts beyond the site's own: accounts.google.com/gsi/ (scripts, styles, frames) and challenges.cloudflare.com (scripts, frames), fonts.googleapis.com (style-src, the craft pages' font stylesheet), fonts.gstatic.com (font-src, the font files), the media bucket and the ElevenLabs LiveKit hosts (connect-src). script-src carries 'wasm-unsafe-eval' for the meshopt decoder the 3D scans use.
