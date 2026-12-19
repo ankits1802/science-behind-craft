@@ -1,4 +1,4 @@
-# 0289. A session has an idle timeout and an absolute lifetime, and the MCP and judge prompts carry their own guards
+# 0291. A session has an idle timeout and an absolute lifetime, and the MCP and judge prompts carry their own guards
 
 A site session is refused after `SESSION_IDLE_DAYS` (30) without a renewal or `SESSION_ABSOLUTE_DAYS` (180)
 since it opened, whichever comes first. Every MCP tool result ends with the quoted-material note. Signed-in

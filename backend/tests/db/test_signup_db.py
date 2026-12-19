@@ -181,3 +181,20 @@ async def test_a_repeat_signup_keeps_the_first_details_and_ends_the_earlier_link
         "/api/auth/set-password", json={"token": token_for(outbox, applicant), "password": PASSWORD}
     )
     assert latest.status_code == 200, latest.text
+
+
+async def test_a_sixth_signup_inside_the_hour_revokes_nothing_and_the_fifth_link_still_works(
+    client: httpx.AsyncClient, outbox: Outbox
+) -> None:
+    applicant = unique_email("slow-mail")
+    for _ in range(6):
+        response = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+        assert (response.status_code, response.json()) == (202, {"status": "EMAIL_SENT", "email": applicant})
+    issued = [raw for address, raw in outbox["tokens"] if address == applicant]
+    assert len(issued) == 5
+    assert [mail.to for mail in outbox["mail"]] == [applicant] * 5
+    for earlier in issued[:4]:
+        refused = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
+        assert refused.status_code >= 400
+    fifth = await client.post("/api/auth/set-password", json={"token": issued[4], "password": PASSWORD})
+    assert fifth.status_code == 200, fifth.text

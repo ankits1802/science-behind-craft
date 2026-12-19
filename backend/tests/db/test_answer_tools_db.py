@@ -13,6 +13,7 @@ from app.research.reranking import Relevance
 from app.retrieval.hybrid import StoredKnowledgeSearch
 from app.services.craft_resolver import CraftIndexStore
 from app.services.knowledge_api import PUBLIC_MODE
+from app.services.source_lookup_calls import LookupDeps
 
 from ..craft_fixtures import FixedEmbedder, unit
 from .testimony_seed import rolled_back_session
@@ -52,6 +53,10 @@ RELEVANCE = {SECRET: 0.99, ALUM: 0.9, WASH: 0.6, INDIGO: 0.3}
 PERSON = User(
     id=key("person"), name="Answer Tools Tester", email="answer-tools@example.org", role="RESEARCHER"
 )
+
+
+async def proven(session: object, user: object) -> str:
+    return "PROVEN"
 
 
 class ByText:
@@ -118,9 +123,10 @@ def context(session: AsyncSession) -> ToolContext:
 async def test_retrieve_facts_returns_the_pipeline_s_own_ranking_of_the_facts_readers_see(
     session: AsyncSession,
 ) -> None:
-    tool = answer_tools(AnswerRoutes(embedder=lambda user: FixedEmbedder(), reranker=lambda user: ByText()))[
-        0
-    ]
+    routes = AnswerRoutes(
+        embedder=lambda user: FixedEmbedder(), reranker=lambda user: ByText(), lookup=LookupDeps(tier=proven)
+    )
+    tool = answer_tools(routes)[0]
     reply = await tool.run(context(session), RetrieveFacts(question=QUESTION, craft_slug=SLUG))
     search = StoredKnowledgeSearch(session, embed=FixedEmbedder(), rerank=ByText())
     pipeline = await stored_knowledge(

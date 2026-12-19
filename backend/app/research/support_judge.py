@@ -20,7 +20,8 @@ SUPPORT_SYSTEM_PROMPT = (
     "You check whether the quotes cited for a fact proposed to a reference on Indian crafts and the science "
     "behind them state what the fact says. Each candidate comes as a subject block (the craft or category and "
     "the concept the fact is filed under), its quotes, each numbered and labelled with its source's number, "
-    "its first line giving the source's title and, where known, its authors and publisher, and its statement. The subject is context: a quote "
+    "its first line giving the source's title and, where known, its authors and publisher, and its statement. "
+    "The source line names the source and is never evidence for a claim. The subject is context: a quote "
     "need not name the craft when its source is about it. Reply with one JSON object that matches the schema: "
     "verdicts holds exactly one entry for every candidate. Whether the fact passes is worked out from your "
     "answers, never from a verdict of yours.\n"
@@ -104,5 +105,9 @@ def _quote_blocks(ask: SupportAsk) -> list[str]:
 
 
 def _source_line(quote: SupportQuote) -> str:
-    title = quote.title[:TITLE_SHOWN_CHARS]
-    return f"{title}, by {quote.by[:TITLE_SHOWN_CHARS]}" if quote.by else title
+    title = _one_line(quote.title)
+    return f"{title}, by {_one_line(quote.by)}" if quote.by else title
+
+
+def _one_line(text: str) -> str:
+    return " ".join(text.split())[:TITLE_SHOWN_CHARS]

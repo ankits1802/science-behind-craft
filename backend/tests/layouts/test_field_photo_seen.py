@@ -88,7 +88,7 @@ async def test_a_photograph_whose_copy_cannot_be_read_is_listed_without_a_thumbn
     serving(monkeypatch, {IMAGE, OTHER})
     objects = Photos({KEYS[IMAGE]: picture(1800, 2400, seed=3, kind="JPEG")})
     result = await listed(monkeypatch, objects)
-    assert [item["type"] for item in result["content"]] == ["text", "text", "image"]
+    assert [item["type"] for item in result["content"]] == ["text", "text", "image", "text"]
     message = result["structuredContent"]["message"]
     assert "1 of them are shown below" in message and "1 could not be shown as thumbnails" in message
     assert len(result["structuredContent"]["photos"]) == 2
@@ -99,7 +99,7 @@ async def test_without_the_media_bucket_no_photograph_is_read_and_each_opens_at_
 ) -> None:
     serving(monkeypatch, {IMAGE, OTHER})
     result = await listed(monkeypatch, None)
-    assert [item["type"] for item in result["content"]] == ["text"]
+    assert [item["type"] for item in result["content"]] == ["text", "text"]
     assert "2 could not be shown as thumbnails just now" in result["structuredContent"]["message"]
 
 

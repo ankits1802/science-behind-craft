@@ -103,6 +103,7 @@ async def test_a_citation_names_one_fact_or_one_document() -> None:
 async def test_retrieve_facts_spends_the_hourly_search_allowance_and_is_refused_when_it_is_spent(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    serve(monkeypatch, FakeFetcher({}))
     spent = {"source searches": {"NEW": 0, "ESTABLISHED": 0, "PROVEN": 0}}
     monkeypatch.setattr("app.services.source_lookup_allowance.LOOKUP_LIMITS", spent)
     result = await call("retrieve_facts", {"question": QUESTION}, tool_context(person(RESEARCHER)))

@@ -1,5 +1,6 @@
 import time
 import uuid
+from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace
 
 import jwt
@@ -96,14 +97,20 @@ def account() -> SimpleNamespace:
     return SimpleNamespace(id=uuid.uuid4(), tokenVersion=0, deletedAt=None, sessionsValidFrom=None)
 
 
+def session_of(user_id: uuid.UUID, *, ended_at: object = None) -> SimpleNamespace:
+    return SimpleNamespace(
+        id=SESSION, userId=user_id, endedAt=ended_at, createdAt=datetime.now(UTC), renewedAt=datetime.now(UTC)
+    )
+
+
 async def test_a_token_is_good_only_while_its_session_is_live_and_its_own() -> None:
     person = account()
     token = create_access_token(str(person.id), token_version=0, session_id=SESSION)
-    live = Rows(person, SimpleNamespace(id=SESSION, userId=person.id, endedAt=None))
+    live = Rows(person, session_of(person.id))
     assert await user_from_token(live, token) is person
     assert live.asked == [User, SiteSession]
-    ended = Rows(person, SimpleNamespace(id=SESSION, userId=person.id, endedAt=object()))
-    foreign = Rows(person, SimpleNamespace(id=SESSION, userId=uuid.uuid4(), endedAt=None))
+    ended = Rows(person, session_of(person.id, ended_at=object()))
+    foreign = Rows(person, session_of(uuid.uuid4()))
     for refused in (ended, foreign, Rows(person, None)):
         with pytest.raises(HTTPException) as caught:
             await user_from_token(refused, token)
@@ -130,8 +137,6 @@ class _Rows:
 
 
 def _row(*, created_days_ago: int, renewed_days_ago: int) -> SiteSession:
-    from datetime import UTC, datetime, timedelta
-
     now = datetime.now(UTC)
     return SiteSession(
         userId=SESSION,

@@ -41,7 +41,7 @@ async def signup(
         if existing.deletedAt is None and existing.emailVerifiedAt is None and existing.passwordHash is None:
             await _note_repeat_signup(session, existing, request)
             await session.commit()
-            background.add_task(_send_signup_link, email, existing.id)
+            background.add_task(_send_signup_link, email, existing.id, repeat=True)
         return _signup_answer(email)
     user = await _record_signup(session, payload, email, request)
     await session.commit()
@@ -86,7 +86,6 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
 
 
 async def _note_repeat_signup(session: AsyncSession, user: User, request: Request) -> None:
-    await credential_links.revoke_outstanding(session, user.id)
     await audit.record(
         session,
         action="auth.signup.repeated",
@@ -127,7 +126,7 @@ def _signup_notes(payload: SignUpRequest) -> str:
     return "\n".join(parts)
 
 
-async def _send_signup_link(email: str, user_id: uuid.UUID) -> None:
+async def _send_signup_link(email: str, user_id: uuid.UUID, *, repeat: bool = False) -> None:
     async with session_scope() as session:
         account = await session.get(User, user_id)
         if account is None or account.deletedAt is not None or account.emailVerifiedAt is not None:
@@ -138,5 +137,7 @@ async def _send_signup_link(email: str, user_id: uuid.UUID) -> None:
             )
         except credential_links.IssueThrottled:
             return
+        if repeat:
+            await credential_links.revoke_others(session, account.id, uuid.UUID(issued.id))
         await session.commit()
         await mailer.send(mailer.signup_link_mail(email, issued.link, credential_links.INVITE_MINUTES))
