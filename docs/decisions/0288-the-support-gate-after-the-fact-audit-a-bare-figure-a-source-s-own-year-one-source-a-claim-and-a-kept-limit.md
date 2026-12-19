@@ -96,8 +96,16 @@ production without writing. Where they disagreed, the stored checks showed five 
 
 ## Not changed
 
-- **The judge ladder.** The next judge is asked only when the cheap judge fails a fact. Asking it to
-  confirm every pass would multiply the cost of each check and needs measuring first.
+- **The judge ladder.** It stays as it is: Haiku first, Opus only on a Haiku fail. Whether Opus
+  should confirm Haiku's passes was measured on 19 December. The 150 facts of the 10 December
+  audit sample were judged again under the revised SUPPORT prompt, without the subject block or
+  the code checks, by claude-haiku-5-5 and by claude-opus-5-5. On the 145 facts the gate had
+  judged, Cohen's kappa against the person's labels (97 facts) was 0.28 for the gate as it ran on
+  12 December, 0.38 for Haiku under the revised prompt, 0.37 for Opus, and 0.35 for Haiku with
+  Opus confirming its passes. Against a model's first-pass labels (145 facts) it was 0.25, 0.31,
+  0.36 and 0.32, and on the 85 facts where the two readers agree 0.28, 0.38, 0.39 and 0.34. The
+  revised prompt accounts for the gain; Opus confirming Haiku's passes adds none. The data and
+  the script are kept with the preprint's review records, not in this repository.
 - **A name from the source's title.** A statement naming its quote's own source as its sayer still
   makes no claim (decision 0279, item 3), the rule the audit proposed for names.
 - **A fact whose every quote failed.** It gets no SUPPORT verdict. It is held from readers when read
