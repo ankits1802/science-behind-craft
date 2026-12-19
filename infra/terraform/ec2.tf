@@ -19,12 +19,15 @@ resource "aws_security_group" "api" {
   name        = "${var.project}-api"
   description = "KalaVigyan API: HTTP to nginx from CloudFront origin-facing servers only; no SSH"
 
-  ingress {
-    description     = "CloudFront origin-facing"
-    from_port       = 80
-    to_port         = 80
-    protocol        = "tcp"
-    prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront_origin_facing.id]
+  dynamic "ingress" {
+    for_each = local.origin_ports
+    content {
+      description     = "CloudFront origin-facing"
+      from_port       = ingress.value
+      to_port         = ingress.value
+      protocol        = "tcp"
+      prefix_list_ids = [data.aws_ec2_managed_prefix_list.cloudfront_origin_facing.id]
+    }
   }
 
   egress {
