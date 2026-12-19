@@ -157,6 +157,12 @@ def test_a_webp_keeps_only_the_chunks_it_needs() -> None:
     assert int.from_bytes(image.data[4:8], "little") == len(image.data) - 8
 
 
+def test_a_webp_keeps_nothing_past_its_riff_size() -> None:
+    image = inspected_image(_webp(1200, 900) + _webp_chunk(b"ICCP", GPS_NOTE))
+    assert GPS_NOTE not in image.data and b"ICCP" not in image.data
+    assert int.from_bytes(image.data[4:8], "little") == len(image.data) - 8
+
+
 @pytest.mark.parametrize(
     "made",
     [

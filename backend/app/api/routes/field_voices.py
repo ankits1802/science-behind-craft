@@ -11,6 +11,7 @@ from app.core.db import get_session
 from app.core.errors import InvalidInput, NotConfigured
 from app.models import User
 from app.research.field_voices import FIELD_LIST_KINDS
+from app.research.testimony import AUDIO_LINK_SECONDS
 from app.services import knowledge_view
 from app.services.answering import NOT_FOUND_DETAIL
 from app.services.field_photo_scope import served_photo
@@ -22,7 +23,6 @@ from app.services.recording_playback import playable_audio
 router = APIRouter(tags=["field-voices"])
 
 IMAGE_LINK_SECONDS = 120
-AUDIO_LINK_SECONDS = 900
 UNKNOWN_CURSOR = "Unknown cursor."
 NO_IMAGES = "Field photographs are not available right now."
 NO_AUDIO = "Recordings are not available right now."
