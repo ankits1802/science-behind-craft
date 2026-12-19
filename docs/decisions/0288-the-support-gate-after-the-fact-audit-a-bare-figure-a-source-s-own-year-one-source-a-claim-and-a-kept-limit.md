@@ -1,7 +1,7 @@
 # 0288. The SUPPORT gate after the fact audit: a bare figure, a source's own year, one source a claim and a kept limit
 
 SUPPORT no longer refuses a changed unit without a judge when a quote holds the figure bare, accepts
-a bare figure, such as a year, the judge left out of every claim when a quote holds it, tells the
+a year the judge left out of every claim when a quote holds it, tells the
 judge to cite the words of one source and never to join two, numbering each quote's source in its
 label, and tells it that a claim dropping or widening a limit its quote sets is not stated. The bulk re-check also judges a fact whose quote has no recorded
 check (`NA`), and with `--failed-before` judges again the facts an older rule failed.
@@ -54,18 +54,22 @@ production without writing. Where they disagreed, the stored checks showed five 
 
 1. **A changed unit is certain only when no quote holds the figure bare.**
    `fact_support.certain_gaps` keeps a `UNIT_CHANGED` gap only when no quote holds that figure with
-   no unit beside it (`sentence_support.bare_figures`); the same unit in a quote was never a gap.
-   A figure is bare when no unit symbol, unit word or count word follows it (the symbol and number
-   units, the unit words of `stated_figures` and `stated_quantities`, and "per cent", "times",
-   "fold" and "seconds"), so "60 minutes" in a quote does not excuse "60 °F" against "60 °C".
-   Otherwise the judge decides. No conversion is tried: the gap is the same number under another
+   no unit beside it or with the same unit in another spelling (`figure_measures.figure_measures`,
+   `canonical_unit`). Units are compared in one canonical form, so min, minute and minutes, h, hr
+   and hours, s, sec and seconds, %, per cent and percent, °C and degrees Celsius, and L, litre and
+   liter are each one unit: "held for 60 min" against "60 °C for 60 minutes" goes to the judge,
+   while "60 °F" against "held at 60 °C for 60 minutes" is still refused. Otherwise the judge
+   decides. No conversion is tried: the gap is the same number under another
    unit, which no conversion makes equal.
-2. **A bare figure left out of every claim passes when a quote holds it.** A figure of the
-   statement that no stated claim's copied words hold is accepted only when it is bare in the
-   statement, as a year is ("A 2024 documentation", "brought up to 1938"), and stands in one of the
-   fact's quotes, which QUOTES tied to the source. A figure with a unit or count word ("3 hours")
-   must be in the words copied for a claim, since a quote's "3" may count something else, and a
-   figure in no quote still fails. The check on each claim (`MISSING_FIGURE`: a figure of the claim
+2. **A year left out of every claim passes when a quote holds it.** A figure of the statement
+   that no stated claim's copied words hold is accepted only when it is a year by its shape
+   (`figure_measures.stated_years`: four digits from 1000 to 2100, a whole number, not the lower
+   end of a range, no unit symbol or word after it in any case; "1990s" is the year 1990, and an
+   initial after it, as in "2019 K. Sharma", is no unit) and stands in one of the fact's quotes,
+   which QUOTES tied to the source. Every other such figure fails as before ("About 500 families",
+   "12 villages", "10 metres", "3-4 hours", "Rs 500", "pH 9"), since a quote's number may count
+   something else, and a year in no quote still fails. A count of four digits in that range with no
+   unit after it ("1500 families") reads as a year; the rule is by shape. The check on each claim (`MISSING_FIGURE`: a figure of the claim
    is in the words copied for it) is unchanged.
 3. **One source states a claim, by the judge's rule.** The prompt asks for the words of one source
    that states the claim whole, one of them when several sources state it, and never words joined
@@ -73,8 +77,8 @@ production without writing. Where they disagreed, the stored checks showed five 
    corroboration, and code cannot tell that from a join. So that the judge can follow the rule,
    each quote's label numbers its source ("quote 2 of <fact>, source 1: <title>, by <authors>"),
    from `SupportQuote.source`, the source's identity and never its title: the stored source's id in
-   the bulk re-check, the DOI or else the address for a proposal and a write-back and for
-   `read_source`'s test, and the case's title in the nightly suite. Words from several quotes of
+   the bulk re-check, the lower-cased DOI or else the canonical address (`evidence.source_key`) for a proposal, a
+   write-back and `read_source`'s test, and the case's title in the nightly suite. Words from several quotes of
    one source stand.
 4. **A dropped or widened limit is not stated.** The prompt says so in one rule: a place, a period,
    a group, a share such as "some" or "most".

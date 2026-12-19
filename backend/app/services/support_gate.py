@@ -6,7 +6,7 @@ from dataclasses import dataclass
 
 from app.core.errors import AppError
 from app.research.candidate_gates import Candidate, GateOutcome
-from app.research.evidence import canonical_url
+from app.research.evidence import source_key
 from app.research.fact_support import (
     SupportAsk,
     SupportQuote,
@@ -56,7 +56,7 @@ async def support_check(
 
 def read_quotes(read: Sequence[ReadSource]) -> tuple[SupportQuote, ...]:
     return tuple(
-        SupportQuote(source.proposed.title, quote, _by(source), source=_source_key(source))
+        SupportQuote(source.proposed.title, quote, _by(source), source=_key(source))
         for source in read
         for quote in source.cited.quotes
     )
@@ -92,9 +92,8 @@ async def _judged(asks: Sequence[SupportAsk], ladder: Sequence[StructuredModel])
     }
 
 
-def _source_key(source: ReadSource) -> str:
-    doi = source.proposed.doi
-    return f"doi:{doi.lower()}" if doi else f"url:{canonical_url(source.cited.url)}"
+def _key(source: ReadSource) -> str:
+    return source_key(source.cited.url, source.proposed.doi)
 
 
 def _by(source: ReadSource) -> str:

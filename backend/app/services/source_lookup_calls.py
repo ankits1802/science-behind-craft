@@ -13,6 +13,7 @@ from app.models import User
 from app.providers.judge_routes import thrifty_judges
 from app.providers.router import Principal
 from app.research.candidate_gates import Candidate
+from app.research.evidence import source_key
 from app.research.fact_support import SupportAsk, SupportQuote
 from app.research.knowledge_writes import ProposalSubject, ProposedQuote
 from app.research.structured import StructuredModel
@@ -163,7 +164,8 @@ async def support_call(
         title = subject_title(found, found.name, None)
     candidate = Candidate(ref=STATEMENT_REF, statement=statement, field=None, title=title)
     quotes = tuple(
-        SupportQuote(check.doi or check.url, check.quote, source=check.doi or check.url) for check in passing
+        SupportQuote(check.doi or check.url, check.quote, source=source_key(check.url, check.doi))
+        for check in passing
     )
     try:
         found_verdicts = await support_verdicts([SupportAsk(candidate, quotes)], ask.deps.judges(ask.user))

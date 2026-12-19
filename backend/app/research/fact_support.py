@@ -9,8 +9,9 @@ from pydantic import Field
 
 from .base import ContractModel
 from .candidate_gates import REASONS_MAX, SUPPORT_GATE, Candidate, GateOutcome, gate_outcome, statement_key
+from .figure_measures import canonical_unit, figure_measures, stated_years
 from .quotes import match_key, occurs_in_key, unsupported_figures
-from .sentence_support import NEGATION_CHANGED, SupportGap, bare_figures, negation_count, stance_gaps
+from .sentence_support import NEGATION_CHANGED, SupportGap, negation_count, stance_gaps
 
 __all__ = [
     "AUTHORS_NAMED",
@@ -228,19 +229,19 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
 
 def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
     statement = ask.candidate.statement
-    in_no_quote = set(unsupported_figures(statement, [quote.text for quote in ask.quotes]))
-    bare = set(bare_figures(statement))
-    return [
-        figure
-        for figure in unsupported_figures(statement, copied)
-        if figure in in_no_quote or figure not in bare
-    ]
+    in_no_quote = unsupported_figures(statement, [quote.text for quote in ask.quotes])
+    years = set(stated_years(statement)) - set(in_no_quote)
+    return [figure for figure in unsupported_figures(statement, copied) if figure not in years]
 
 
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
     kind, detail = gap
     if kind == "UNIT_CHANGED":
-        return detail.split(" ", 1)[0] not in {figure for quote in quotes for figure in bare_figures(quote)}
+        number, _, unit = detail.partition(" ")
+        stands = (None, canonical_unit(unit))
+        return not any(
+            figure == number and held in stands for quote in quotes for figure, held in figure_measures(quote)
+        )
     if kind == "NUMBER_WORD":
         return detail not in UNSURE_NUMBER_WORDS
     if kind == NEGATION_CHANGED:

@@ -6,6 +6,7 @@ import pytest
 
 from app.core.errors import ExternalFailure
 from app.research.candidate_gates import Candidate
+from app.research.evidence import source_key
 from app.research.fact_support import SupportAsk, SupportQuote, quote_by
 from app.research.structured import schema_problems
 from app.research.support_judge import parsed_support, support_request
@@ -140,6 +141,13 @@ def test_each_quote_s_label_numbers_its_source_in_the_order_the_sources_first_ap
     assert 'label="quote 1 of fact, source 1: Indigo in Ajrakh">' in request.user
     assert 'label="quote 2 of fact, source 2: Dyes of Kutch">' in request.user
     assert 'label="quote 3 of fact, source 1: Indigo in Ajrakh">' in request.user
+
+
+def test_a_source_is_keyed_by_its_doi_in_lower_case_or_else_its_address() -> None:
+    assert source_key("https://crafts.example.org/ajrakh", "10.1000/ABC.Def") == "doi:10.1000/abc.def"
+    assert source_key("https://crafts.example.org/ajrakh", None).startswith("url:")
+    one = source_key("https://crafts.example.org/ajrakh", None)
+    assert one != source_key("https://crafts.example.org/bagru", None)
 
 
 def test_failed_before_takes_a_past_time_with_its_offset_only() -> None:

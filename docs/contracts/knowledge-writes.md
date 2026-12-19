@@ -191,8 +191,8 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    `quotes.match_key`), inside a quote whose negations, hedges, units and number words it keeps; it
    is not stated at once only for a gap the answer-time checks (`research/sentence_support.stance_gaps`)
    find that holds however long its quotes are (`fact_support.certain_gaps`, decision 0279): a changed
-   unit whose figure no quote holds bare, with no unit or count word beside it (`sentence_support.bare_figures`,
-   decision 0288), a number word other than "one" that no quote holds in any form, or more negations
+   unit whose figure no quote holds bare or with the same unit in another spelling
+   (`figure_measures.figure_measures`: min and minutes, % and per cent are one unit, decision 0288), a number word other than "one" that no quote holds in any form, or more negations
    than its quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
    to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
    default route only on an unusable reply; the site's single form has its one judge). The judge is
@@ -209,8 +209,9 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
    number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
    whose words are not in its quote counts as not stated, and so does a figure of the statement that no stated claim's words
-   hold, unless it is bare in the statement, as a source's own year is, and stands in one of the
-   fact's quotes (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
+   hold, unless it is a year by its shape (`figure_measures.stated_years`: four digits, 1000 to
+   2100, no unit after it, never a range's lower end) and stands in one of the fact's quotes
+   (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not
    stated and the fix ("add a quote that states it, or narrow the statement to what its quotes

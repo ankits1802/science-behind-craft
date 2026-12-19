@@ -107,6 +107,17 @@ def test_a_changed_unit_is_refused_without_a_judge_only_when_no_quote_holds_the_
     assert quick_support(ask(MOISTURE, *MOISTURE_TABLE)) is None
     timed = quick_support(ask("The bath is held at 60 °F.", "The bath is held at 60 °C for 60 minutes."))
     assert timed is not None and timed.verdict == "NOT_STATED"
+
+
+def test_one_unit_spelt_as_a_symbol_and_as_a_word_is_no_changed_unit() -> None:
+    spelt = (
+        ("The bath is held for 60 min.", "The bath is held at 60 °C for 60 minutes."),
+        ("It boils for 2 h.", "It boils in 2 L of water for 2 hours."),
+        ("Alum is 12 % of the bath.", "The bath is kept at 12 °C and alum is 12 per cent of it."),
+    )
+    assert [quick_support(ask(statement, quote)) for statement, quote in spelt] == [None, None, None]
+    other = quick_support(ask("It is 30 cm wide.", "It is 30 mm thick and 30 inches wide."))
+    assert other is not None and other.verdict == "NOT_STATED"
     assert quick_support(ask(MOISTURE, MOISTURE_TABLE[0], MOISTURE_TABLE[2])) is not None
 
 
@@ -197,6 +208,31 @@ def test_a_bare_figure_in_no_quote_and_a_figure_with_a_unit_no_claim_holds_are_n
         'not stated: "Dyers keep the dye bath warm for 3 hours." (3 in the statement is in no words copied '
         "for a claim stated)"
     )
+
+
+def test_only_a_year_a_quote_holds_is_accepted_among_the_figures_no_claim_holds() -> None:
+    quote = "In 2019 the dyers keep the bath warm; 500 families in 12 villages boil 10 metres for 3 to 4 hours."
+    revived = "It revived in the 1990s."
+    warm = claimed("the dyers keep the bath warm", evidence=[(1, "the dyers keep the bath warm")])
+    years = (
+        "A 2019 K. Sharma paper says the dyers keep the bath warm.",
+        "In the 1990s the dyers keep the bath warm.",
+    )
+    passed = [judged(ask(statement, quote, revived), warm).outcome.passed for statement in years]
+    assert passed == [True, True]
+    counted = {
+        "About 500 families of the dyers keep the bath warm.": "500",
+        "The dyers of 12 villages keep the bath warm.": "12",
+        "The dyers keep the bath warm for 10 metres of cloth.": "10",
+        "The dyers keep the bath warm for 3-4 hours.": "3, 4",
+        "The dyers keep the bath warm at pH 9 for Rs 500.": "9, 500",
+        "In 2019 g of dye the dyers keep the bath warm.": "2019",
+    }
+    for statement, figures in counted.items():
+        found = judged(ask(statement, quote), warm)
+        assert found.outcome.passed is False, statement
+        reason = f"{figures} in the statement is in no words copied for a claim stated"
+        assert found.unsupported[0].reason == reason, statement
 
 
 def test_a_claim_two_sources_each_state_and_one_read_from_two_quotes_of_a_source_are_stated() -> None:
