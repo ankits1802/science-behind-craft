@@ -3,6 +3,7 @@ from datetime import UTC, datetime
 from typing import Any
 
 from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+from sqlalchemy import delete
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.api.auth_session import THROTTLED_DETAIL, find_user, role_for_email
@@ -39,6 +40,8 @@ async def signup(
     existing = await find_user(session, email)
     if existing is not None:
         if existing.deletedAt is None and existing.emailVerifiedAt is None and existing.passwordHash is None:
+            await _replace_pending_signup(session, existing, payload)
+            await session.commit()
             background.add_task(_send_signup_link, email, existing.id)
         return _signup_answer(email)
     user = await _record_signup(session, payload, email, request)
@@ -71,6 +74,29 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
     )
     session.add(user)
     await session.flush()
+    _add_signup_records(session, user, payload, now)
+    await audit.record(
+        session,
+        action="auth.signup",
+        actor=None,
+        target_type="User",
+        target_id=user.id,
+        ip_hash=ip_hash(client_ip(request)),
+    )
+    return user
+
+
+async def _replace_pending_signup(session: AsyncSession, user: User, payload: SignUpRequest) -> None:
+    now = datetime.now(UTC)
+    await session.execute(delete(ConsentRecord).where(ConsentRecord.userId == user.id))
+    await session.execute(delete(RoleRequest).where(RoleRequest.userId == user.id))
+    user.name = payload.name.strip()[:200]
+    user.affiliation = (payload.affiliation or "").strip() or None
+    user.ageAttestedAt = now
+    _add_signup_records(session, user, payload, now)
+
+
+def _add_signup_records(session: AsyncSession, user: User, payload: SignUpRequest, now: datetime) -> None:
     session.add(
         ConsentRecord(
             userId=user.id, kind="PRIVACY_NOTICE", noticeVersion=payload.privacyNoticeVersion, acceptedAt=now
@@ -85,15 +111,6 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
             note=_signup_notes(payload),
         )
     )
-    await audit.record(
-        session,
-        action="auth.signup",
-        actor=None,
-        target_type="User",
-        target_id=user.id,
-        ip_hash=ip_hash(client_ip(request)),
-    )
-    return user
 
 
 def _signup_answer(email: str) -> dict[str, Any]:

@@ -10,6 +10,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.allowances import ALLOWANCE_UNREAD
 from app.core.errors import InvalidInput
 from app.core.rate_limit import (
+    ANONYMOUS_ADDRESS_LOOKUP_LIMITS,
     ANONYMOUS_HOLDER,
     ANONYMOUS_LOOKUP_LIMITS,
     LOOKUP_LIMITS,
@@ -41,6 +42,10 @@ SPENT_SIGNED_OUT = (
     "Signed-out callers made {limit} {noun} together this hour, the most KalaVigyan allows them. "
     "Sign in, or try again in {wait}."
 )
+SPENT_THIS_ADDRESS = (
+    "This address made {limit} {noun} this hour while signed out, the most KalaVigyan allows one address. "
+    "Sign in, or try again in {wait}."
+)
 NOT_A_CONTRIBUTOR = "{tool} needs a signed-in account, the accounts that contribute to KalaVigyan."
 MINUTE = 60
 
@@ -51,6 +56,7 @@ TierOf = Callable[[AsyncSession, User], Awaitable[str]]
 class LookupCaller:
     holder: str
     tier: str | None = None
+    address: str | None = None
 
     def limit(self, kind: str) -> int:
         if self.tier is None:
@@ -64,13 +70,15 @@ async def account_tier(session: AsyncSession, user: User) -> str:
     return (await trust_tiers.account_standing(session, user.id)).tier
 
 
-def anonymous_caller() -> LookupCaller:
-    return LookupCaller(holder=ANONYMOUS_HOLDER)
+def anonymous_caller(address: str | None = None) -> LookupCaller:
+    return LookupCaller(holder=ANONYMOUS_HOLDER, address=address)
 
 
-async def lookup_caller(session: AsyncSession, user: User | None, tier_of: TierOf) -> LookupCaller:
+async def lookup_caller(
+    session: AsyncSession, user: User | None, tier_of: TierOf, *, address: str | None = None
+) -> LookupCaller:
     if user is None:
-        return anonymous_caller()
+        return anonymous_caller(address)
     return LookupCaller(holder=str(user.id), tier=await tier_of(session, user))
 
 
@@ -88,6 +96,8 @@ async def spent_wait(kind: str, caller: LookupCaller) -> float | None:
 
 
 async def spend(kind: str, caller: LookupCaller, *, now: datetime | None = None) -> None:
+    if caller.tier is None and caller.address is not None:
+        await _spend_address(kind, caller.address, now)
     taken = await lookup_attempt(kind, caller.holder, caller.limit(kind), now=now)
     if taken.granted:
         return
@@ -97,6 +107,16 @@ async def spend(kind: str, caller: LookupCaller, *, now: datetime | None = None)
     tier = (caller.tier or "").lower()
     wait = wait_words(taken.wait_seconds)
     raise InvalidInput(words.format(limit=caller.limit(kind), noun=kind, tier=tier, wait=wait))
+
+
+async def _spend_address(kind: str, address: str, now: datetime | None) -> None:
+    limit = ANONYMOUS_ADDRESS_LOOKUP_LIMITS[kind]
+    taken = await lookup_attempt(kind, f"{ANONYMOUS_HOLDER}:{address}", limit, now=now)
+    if taken.granted:
+        return
+    if taken.unread:
+        raise InvalidInput(ALLOWANCE_UNREAD)
+    raise InvalidInput(SPENT_THIS_ADDRESS.format(limit=limit, noun=kind, wait=wait_words(taken.wait_seconds)))
 
 
 def wait_words(seconds: float) -> str:

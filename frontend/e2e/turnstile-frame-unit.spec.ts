@@ -22,3 +22,11 @@ test("the frame policy still names only the sign-in frames it needs", () => {
   expect(directive(CONTENT_SECURITY_POLICY, "frame-src")).toEqual(["https://accounts.google.com/gsi/", "https://challenges.cloudflare.com"]);
   expect(directive(CONTENT_SECURITY_POLICY, "frame-ancestors")).toEqual(["'none'"]);
 });
+
+test("the CSP restricts scripts, plugins, base and forms to what the site loads", () => {
+  expect(directive(CONTENT_SECURITY_POLICY, "default-src")).toEqual(["'self'"]);
+  expect(directive(CONTENT_SECURITY_POLICY, "script-src")).toEqual(["'self'", "'unsafe-inline'", "blob:", "https://accounts.google.com/gsi/", "https://challenges.cloudflare.com"]);
+  expect(directive(CONTENT_SECURITY_POLICY, "object-src")).toEqual(["'none'"]);
+  expect(directive(CONTENT_SECURITY_POLICY, "base-uri")).toEqual(["'none'"]);
+  expect(directive(CONTENT_SECURITY_POLICY, "form-action")).toEqual(["'self'"]);
+});
