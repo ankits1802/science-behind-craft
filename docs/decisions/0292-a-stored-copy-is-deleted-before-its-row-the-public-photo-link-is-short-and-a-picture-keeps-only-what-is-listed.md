@@ -4,7 +4,7 @@ A withdrawn field photograph's stored copy and a withdrawn review's crop are del
 committed. The public photo route's link and cache are shorter. A given JPEG or WebP keeps only the parts a
 list names, where it used to lose only the parts a list named.
 
-Date: 2026-12-19. Status: accepted (the data-integrity and file-safety findings of the privacy audit of 19 December 2026).
+Date: 2026-12-19. Status: accepted (the data-integrity and file-safety findings of the privacy audit of 19 December 2026). It amends [decision 0104](0104-image-contributions-intake.md), item 3 (a JPEG and a WebP keep only what a list names), and [decision 0112](0112-reviewed-field-photographs.md), its consequence that the image route answers with a 15-minute link a browser may keep for five minutes (now two minutes and one). The contracts are `docs/contracts/image-contributions.md` (rule 3), `docs/contracts/backend.md` and `docs/contracts/field-voices.md`.
 
 Choices:
 

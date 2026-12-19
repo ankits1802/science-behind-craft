@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 
 from app.core.errors import InvalidInput
@@ -67,7 +68,7 @@ JPEG_END = 0xD9
 JPEG_EXIF_APP = 0xE1
 JPEG_ICC_APP = 0xE2
 JPEG_ICC_HEADER = b"ICC_PROFILE\x00"
-JPEG_RESTARTS = range(0xD0, 0xD8)
+JPEG_SCAN_END = re.compile(rb"\xff[^\x00\xd0-\xd7\xff]")
 JPEG_KEPT = frozenset({0xC4, 0xCC, 0xDB, 0xDC, 0xDD, 0xE0, 0xEE})
 JPEG_FRAMES = frozenset({0xC0, 0xC1, 0xC2, 0xC3, 0xC5, 0xC6, 0xC7, 0xC9, 0xCA, 0xCB, 0xCD, 0xCE, 0xCF})
 EXIF_HEADER = b"Exif\x00\x00"
@@ -202,15 +203,8 @@ def _kept_jpeg_segment(marker: int, segment: bytes) -> bool:
 
 
 def _scan_end(data: bytes, position: int) -> int:
-    while True:
-        found = data.find(b"\xff", position)
-        if found == -1 or found + 1 >= len(data):
-            return len(data)
-        following = data[found + 1]
-        if following == 0 or following in JPEG_RESTARTS or following == 0xFF:
-            position = found + (1 if following == 0xFF else 2)
-            continue
-        return found
+    found = JPEG_SCAN_END.search(data, position)
+    return found.start() if found else len(data)
 
 
 def _orientation_only(segment: bytes) -> list[bytes]:
