@@ -707,9 +707,13 @@ uploader, the place and the subject); each portal's naming documentation records
 `url` is `s3.presign_get_url_aged(key, filename="<sha256>.<ext>", mime_type=…, expires_in=900,
 disposition="inline")`. Its path is exactly `/field-voices/<sha256>.<ext>` and any file name in its
 query is that same leaf. Its host is the bucket's own (virtual-hosted, dual-stack, what
-`s3._client()` signs for when `AWS_S3_ENDPOINT` is unset): in production
+`s3._client()` signs for when `AWS_S3_ENDPOINT` is unset) or the portal's CloudFront media
+distribution: either portal may serve its images from its media distribution with signed URLs, as
+the Field Repository has since 13 December 2026. The production hosts are four:
 `designrepo-media-626159998512.s3.dualstack.ap-south-1.amazonaws.com` and
-`fieldrepo-media-626159998512.s3.dualstack.ap-south-1.amazonaws.com`. `expiresAt` is now plus the
+`fieldrepo-media-626159998512.s3.dualstack.ap-south-1.amazonaws.com` (the buckets), and
+`d27edxlp162wzs.cloudfront.net` (the designer portal's media distribution) and
+`d1ijcatn5zmkya.cloudfront.net` (the Field Repository's). `expiresAt` is now plus the
 window `presign_get_url_aged` returns plus 450 seconds (its cache reuses a URL for the first half
 of its 900 seconds).
 
@@ -736,8 +740,9 @@ Code: `backend/app/services/portal_peer.py` (`PortalPeer.signed_json`, unchanged
 Tests: `backend/tests/field_voices/` against recorded version 2 answers of both portals.
 
 - **Settings:** `FIELD_VOICES_ENABLED` (default `false`; off, the reader refuses to start with
-  `NotConfigured`), `FIELD_VOICES_IMAGE_HOSTS` (both production hosts above, comma-separated bare
-  host names; required when on), `CROSS_PORTAL_TOKEN`, `DESIGNER_PORTAL_API_URL`,
+  `NotConfigured`), `FIELD_VOICES_IMAGE_HOSTS` (the four production hosts above, the two bucket hosts
+  and the two CloudFront media distributions, comma-separated bare host names; required when on;
+  an image on a host not listed is refused), `CROSS_PORTAL_TOKEN`, `DESIGNER_PORTAL_API_URL`,
   `FIELD_REPOSITORY_API_URL`.
 - **Every answer:** the signature over the path and nonce (else `Refused("unsigned_answer")`);
   `schemaVersion` 2; the portal it called; no never-sent key; the contract's types and limits
