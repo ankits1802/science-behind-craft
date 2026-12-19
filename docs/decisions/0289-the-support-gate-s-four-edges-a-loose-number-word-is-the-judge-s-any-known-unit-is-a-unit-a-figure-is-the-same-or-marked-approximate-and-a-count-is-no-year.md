@@ -69,7 +69,8 @@ unmeasured.
    their canonical form, so any spelling of a unit that `research/stated_figures` converts counts ("2 kilograms"
    by "2000 g and 2 litres", "2 Days" by "48 hours", "60 degrees Celsius" by "140 °F", "2 metres" by "200 cm
    and 2 mm"), and a figure the statement marks approximate relents when a quote's other figure rounds to it
-   ("about 1 kg" by "1.4 kg and holds 1 litre"); an unmarked "1 kg" by the same quote is still a gap
+   ("about 1 kg" by "1.4 kg and holds 1 litre", "about 2 kilograms" by "1.6 kg and holds 2 litres"; the marker
+   is read before the same match that gives the unit's spelling, so it relents in every spelling); an unmarked "1 kg" by the same quote is still a gap
    (`sentence_support.changed_units` asks `quantity_supported` about the quotes' other figures). Quintal,
    decade, century, pound, ounce, acre and gallon are compared but not converted (the registry holds no
    quintal and its gallon is the US one), so "1 decade" by "10 years with 1 kg" is still a gap. "3 days" by "3 hours, then
@@ -87,7 +88,11 @@ unmeasured.
    its quote"): a spelled-out unit against its conversion with no other figure beside it ("2 kilograms" by
    "2000 grams"), a digit against a number word ("2 days" by "two days") and "lakh" against digits
    ("2 lakh" by "200,000"); the last two are refused before any judge when the same digits also stand
-   beside another unit in the quotes.
+   beside another unit in the quotes. "Per litre" after grams or milligrams is the rate g/L or mg/L ("5 grams
+   per litre", "5 g per litre" and "5 g/L" are one unit, in `figure_measures` and in `stated_figures`), and
+   a rate beside its numerator unit in a quote ("50 g/L" by "50 grams of alum to 1 litre of water") is left to
+   the figure check and the judge (`sentence_support.changed_units`), while "5 g" by "5 g/L", "5 mg per
+   litre" by "5 g/L" and "5 kJ/mol" by "5 kJ" are still gaps.
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
    figure, and so are 05 and 5), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
@@ -137,6 +142,10 @@ unmeasured.
   check fails at decision 0288 without the stray digit. "2 kg" by "2000 grams and holds 2 L" reaches the judge
   and then fails the figure check, where decision 0288 refused it before the judge. "about 1 kg" by "1.4 kg and
   holds 1 litre" passes with no rounding line, because `stated_figures` reads "1 litre" as a bare 1.
+- **Rates the units do not reach.** "5 grams of alum per litre" by "5 g/L" is still refused, because the unit and
+  "per litre" stand apart. "5 g/L" by the quote's "5 g" is no longer a unit gap: it reaches the judge and then
+  fails the figure check ("5 in the claim is not in the words copied from its quote"), and the composer still
+  refuses it as an unsupported figure. kJ/mol, mol/L and g/cm3 have no spelled form.
 
 ## Consequences
 

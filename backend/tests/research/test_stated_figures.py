@@ -92,3 +92,19 @@ def test_a_figure_accepted_as_a_marked_rounding_is_named_and_an_exact_or_unmarke
     ]
     assert rounded_figures("The pot weighs about 1 kg.", ["The pot weighs 1 kg."]) == []
     assert rounded_figures("The pot weighs 1 kg.", ["The pot weighs 1.4 kg."]) == []
+
+
+def test_a_concentration_written_per_litre_is_the_same_figure_as_its_slash_form() -> None:
+    assert (
+        unsupported_figures(
+            "Raw effluent carried 132 mg per litre of chromium.",
+            ["total chromium of 132 mg/l against a norm of 10 mg/l"],
+        )
+        == []
+    )
+    assert unsupported_figures("The bath holds 5 g per litre.", ["The bath holds 5 g/L."]) == []
+
+
+def test_a_concentration_is_not_supported_by_another_concentration_or_by_its_numerator_unit() -> None:
+    assert unsupported_figures("The bath holds 5 mg per litre.", ["The bath holds 5 g/L."]) == ["5"]
+    assert unsupported_figures("The bath holds 5 g/L of alum.", ["The dyer adds 5 g of alum."]) == ["5"]

@@ -5,11 +5,11 @@ from collections.abc import Iterable, Mapping, Sequence
 from types import MappingProxyType
 
 from .evidence import personal_data_in
-from .figure_measures import canonical_unit, figure_spellings, units_alike
+from .figure_measures import approximate_spellings, canonical_unit, figure_spellings, units_alike
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
 from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text
-from .stated_figures import UNIT_WORDS as CONVERTIBLE_UNITS, StatedQuantity, quantities_in, quantity_supported
+from .stated_figures import UNIT_WORDS as CONVERTIBLE_UNITS, StatedQuantity, quantity_supported
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
@@ -30,6 +30,7 @@ __all__ = [
 ]
 
 SPAN_SHARED_MIN = 2
+PER = "/"
 CONVERTIBLE_SPELLING: Mapping[str, str] = MappingProxyType(
     {name: spelling for spelling, name in CONVERTIBLE_UNITS.items()}
 )
@@ -173,16 +174,13 @@ def changed_units(text: str, quotes: Iterable[str]) -> list[str]:
     for quote in cited:
         for number, unit in _measured(quote):
             held.setdefault(number, set()).add(_canonical(unit))
-    marked = {
-        (found.number, found.unit)
-        for found in quantities_in(fold_digits(normalise_quote_text(text)))
-        if found.approximate
-    }
+    marked = approximate_spellings(text)
     return [
         f"{number} {unit}"
         for number, unit in dict.fromkeys(_measured(text))
         if number in held
         and not any(units_alike(_canonical(unit), other) for other in held[number])
+        and _numerator(_canonical(unit)) not in held[number]
         and not _converted(number, unit, cited, rounding=(number, unit) in marked)
     ]
 
@@ -198,6 +196,10 @@ def _converted(number: str, unit: str, quotes: Sequence[str], *, rounding: bool)
         if other != number and (found := _convertible(other, held)) is not None
     ]
     return quantity_supported(StatedQuantity(wanted.number, wanted.unit, rounding), cited)
+
+
+def _numerator(unit: str) -> str | None:
+    return unit.partition(PER)[0] if PER in unit and unit in CONVERTIBLE_SPELLING else None
 
 
 def _convertible(number: str, unit: str) -> StatedQuantity | None:

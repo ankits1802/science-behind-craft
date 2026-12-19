@@ -192,6 +192,10 @@ def test_a_year_before_a_noun_that_is_no_count_still_passes_when_a_quote_holds_i
         ("The pot weighs about 1 kg.", "The pot weighs 1.4 kg and holds 1 litre."),
         ("The cloth is soaked for about 2 days.", "The cloth is soaked for 40 hours with 2 kg of alum."),
         ("The bath is held at about 38 °C.", "The bath is held at 100 °F for 38 minutes."),
+        ("The cloth is about 2 metres wide.", "The cloth is 190 cm wide and 2 mm thick."),
+        ("The pot weighs about 2 kilograms.", "The pot weighs 1.6 kg and holds 2 litres."),
+        ("The cloth is soaked for about 2 Days.", "The cloth is soaked for 40 hours with 2 kg of alum."),
+        ("The bath is held at about 38 degrees Celsius.", "The bath is held at 100 °F for 38 minutes."),
     ],
 )
 def test_a_figure_a_quote_holds_by_an_exact_conversion_is_left_to_the_judge_whatever_else_stands_beside_its_digits(
@@ -225,6 +229,17 @@ def test_a_figure_only_a_different_unit_converts_to_in_no_quote_is_still_refused
             "3 days",
         ),
         ("The pot weighs 1 kg.", "The pot weighs 1.4 kg and holds 1 litre.", "1 kg"),
+        (
+            "The cloth is soaked for about 3 Days.",
+            "The cloth is soaked for 3 hours, then 72 minutes.",
+            "3 Days",
+        ),
+        ("The pot weighs 2 kilograms.", "The pot weighs 1.6 kg and holds 2 litres.", "2 kilograms"),
+        (
+            "The pot weighs 1 kilogram and the lid about 2 kg.",
+            "The pot weighs 1.4 kg and holds 1 litre; the lid is 2 kg.",
+            "1 kilogram",
+        ),
     ],
 )
 def test_a_marked_rounding_or_an_unmarked_one_a_quote_does_not_hold_is_still_refused_in_code(
@@ -292,3 +307,36 @@ def test_a_four_digit_count_after_a_preposition_that_governs_a_count_is_no_year(
     )
     assert again.outcome.passed is False
     assert again.unsupported[0].reason == "1500 in the statement is in no words copied for a claim stated"
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote"),
+    [
+        ("The bath holds 5 grams per litre of alum.", "The bath holds 5 g/L of alum."),
+        ("The bath holds 5 g/L of alum.", "The bath holds 5 grams per litre of alum."),
+        ("The bath holds 5 g per litre of alum.", "The bath holds 5 g/L of alum."),
+        ("The bath holds 50 mg/L of iron.", "The bath holds 50 mg per litre of iron."),
+        ("Alum is soaked at 50 g/L of water.", "The proportions are: 50 grams of alum to 1 litre of water."),
+    ],
+)
+def test_a_concentration_in_its_spelled_out_and_symbol_forms_is_left_to_the_judge(
+    statement: str, quote: str
+) -> None:
+    assert quick_support(ask(statement, quote)) is None
+
+
+@pytest.mark.parametrize(
+    ("statement", "quote", "figure"),
+    [
+        ("The dyer adds 5 g of alum.", "The bath holds 5 g/L of alum.", "5 g"),
+        ("The bath holds 5 mg per litre of alum.", "The bath holds 5 g/L of alum.", "5 mg per litre"),
+        ("The bath holds 5 grams per litre of alum.", "The bath holds 5 mg/L of alum.", "5 grams per litre"),
+        ("It gives 5 kJ/mol.", "It gives 5 kJ.", "5 kJ/mol"),
+    ],
+)
+def test_a_rate_beside_another_unit_than_its_own_or_its_numerator_is_still_refused_in_code(
+    statement: str, quote: str, figure: str
+) -> None:
+    found = quick_support(ask(statement, quote))
+    assert found is not None and found.verdict == "NOT_STATED"
+    assert found.outcome.reasons == [f"{REFUSED}{figure} has another unit in its quotes; {FIX}"]

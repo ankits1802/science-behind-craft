@@ -17,6 +17,7 @@ __all__ = [
     "UNIT_WORDS",
     "StatedQuantity",
     "element_formulas_in",
+    "marked_approximate",
     "quantities_in",
     "quantity_supported",
     "rounded_from",
@@ -38,6 +39,12 @@ UNIT_WORDS: Mapping[str, str] = MappingProxyType(
         "mg/l": "mg/L",
         "g/L": "g/L",
         "g/l": "g/L",
+        "mg per litre": "mg/L",
+        "mg per liter": "mg/L",
+        "mg per L": "mg/L",
+        "g per litre": "g/L",
+        "g per liter": "g/L",
+        "g per L": "g/L",
         "mg": "mg",
         "kg": "kg",
         "g": "g",
@@ -85,7 +92,7 @@ def quantities_in(text: str) -> list[StatedQuantity]:
         StatedQuantity(
             match.group(1).replace(",", ""),
             match.group(2),
-            _approximate(text[max(0, match.start() - APPROXIMATE_CHARS) : match.start()]),
+            marked_approximate(text, match.start()),
         )
         for match in QUANTITY.finditer(text)
     ]
@@ -116,8 +123,8 @@ def _element_formula(token: str) -> bool:
     return all(symbol in ELEMENTS for symbol in symbols) and any(len(symbol) == 2 for symbol in symbols)
 
 
-def _approximate(before: str) -> bool:
-    return APPROXIMATE_BEFORE.search(before) is not None
+def marked_approximate(text: str, start: int) -> bool:
+    return APPROXIMATE_BEFORE.search(text[max(0, start - APPROXIMATE_CHARS) : start]) is not None
 
 
 def _same_figure(other: StatedQuantity, stated: StatedQuantity) -> bool:

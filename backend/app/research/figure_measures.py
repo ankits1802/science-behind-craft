@@ -5,13 +5,14 @@ from collections.abc import Mapping
 from types import MappingProxyType
 
 from .quotes import fold_digits, normalise_quote_text, numbers_in
-from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS
+from .stated_figures import UNIT_WORDS as FIGURE_UNIT_WORDS, marked_approximate
 from .stated_quantities import UNIT_WORDS as LOCAL_UNIT_WORDS
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
     "YEAR_MAX",
     "YEAR_MIN",
+    "approximate_spellings",
     "canonical_unit",
     "figure_measures",
     "figure_spellings",
@@ -129,6 +130,14 @@ SPELLED_UNITS: Mapping[str, str] = MappingProxyType(
         "kilogram": "kg",
         "kilograms": "kg",
         "kgs": "kg",
+        "gram per litre": "g/L",
+        "grams per litre": "g/L",
+        "gram per liter": "g/L",
+        "grams per liter": "g/L",
+        "milligram per litre": "mg/L",
+        "milligrams per litre": "mg/L",
+        "milligram per liter": "mg/L",
+        "milligrams per liter": "mg/L",
         "gm": "g",
         "gms": "g",
         "tonne": "tonne",
@@ -222,6 +231,17 @@ def figure_spellings(text: str) -> list[tuple[str, str | None]]:
         (found.group(1).replace(",", ""), None if _is_a_decade(found) else found.group(3))
         for found in FIGURE_MEASURE.finditer(folded)
     ]
+
+
+def approximate_spellings(text: str) -> set[tuple[str, str]]:
+    folded = fold_digits(normalise_quote_text(text))
+    return {
+        (found.group(1).replace(",", ""), found.group(3))
+        for found in FIGURE_MEASURE.finditer(folded)
+        if found.group(3) is not None
+        and not _is_a_decade(found)
+        and marked_approximate(folded, found.start())
+    }
 
 
 def units_alike(first: str, second: str) -> bool:

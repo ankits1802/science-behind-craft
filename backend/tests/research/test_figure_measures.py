@@ -1,6 +1,12 @@
 import pytest
 
-from app.research.figure_measures import figure_measures, figure_spellings, stated_years, units_alike
+from app.research.figure_measures import (
+    approximate_spellings,
+    figure_measures,
+    figure_spellings,
+    stated_years,
+    units_alike,
+)
 
 
 @pytest.mark.parametrize(
@@ -51,6 +57,19 @@ def test_a_common_unit_outside_the_first_tables_has_one_canonical_form_and_both_
         ("5", "m2"),
     ]
     assert figure_measures("3 times and 10-fold") == [("3", "times"), ("10", "times")]
+
+
+def test_a_concentration_written_per_litre_is_one_unit_in_every_spelling() -> None:
+    assert figure_measures("5 g per litre, 5 grams per litre and 5 milligrams per liter") == [
+        ("5", "g/L"),
+        ("5", "g/L"),
+        ("5", "mg/L"),
+    ]
+
+
+def test_a_marked_figure_is_found_by_its_number_and_spelling_beside_the_approximate_word() -> None:
+    assert approximate_spellings("The pot weighs 1 kg and the lid about 2 kilograms.") == {("2", "kilograms")}
+    assert approximate_spellings("About 3 Days, then 5 g.") == {("3", "Days")}
 
 
 def test_two_units_are_alike_when_equal_or_when_one_is_a_bare_degree_beside_a_temperature_scale() -> None:
