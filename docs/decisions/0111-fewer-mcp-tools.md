@@ -20,6 +20,7 @@ allowances and contracts stand.
 | The list's budget raised to 32 tools and 100 KB of input | [decision 0191](0191-room-for-the-page-quality-tools.md) |
 | Two more tools, `report_site_gap` and `list_field_photos`, 26 in six groups | [decision 0233](0233-room-for-a-whole-page-its-reading-tools-and-the-site-s-own-gaps.md) |
 | Two more reading tools, `retrieve_facts` and `check_answer`, 28 in six groups | [decision 0277](0277-the-pipeline-s-retrieval-and-the-composer-s-checks-as-two-reading-tools-for-answers-composed-outside.md) |
+| What amended part of it | [decision 0291](0291-the-mcp-and-judge-prompts-carry-their-own-guards-and-the-page-policy-limits-scripts-and-objects.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

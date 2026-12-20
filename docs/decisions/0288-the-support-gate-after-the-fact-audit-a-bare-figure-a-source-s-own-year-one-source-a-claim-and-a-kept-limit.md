@@ -18,6 +18,7 @@ gates, in order; The bulk SUPPORT re-check).
 |---|---|
 | The gate | [decision 0278](0278-a-fact-s-quotes-must-state-what-it-says-checked-by-a-support-gate-held-or-refused-by-origin.md) |
 | What it refuses without a judge | [decision 0279](0279-the-support-gate-refuses-without-a-judge-only-what-holds-whatever-a-long-quote-says.md) |
+| What amended part of it | [decision 0291](0291-the-mcp-and-judge-prompts-carry-their-own-guards-and-the-page-policy-limits-scripts-and-objects.md) |
 | Every decision, by group | [README.md](README.md) |
 
 ## Context

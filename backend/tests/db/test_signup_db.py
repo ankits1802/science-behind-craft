@@ -1,3 +1,4 @@
+import uuid
 from typing import Any
 
 import httpx
@@ -152,3 +153,117 @@ async def test_signup_cannot_take_over_a_rostered_address(
         "/api/auth/login", json={"email": victim, "password": "owner-chosen-password"}
     )
     assert signed_in.status_code == 200, signed_in.text
+
+
+async def test_a_repeat_signup_keeps_the_first_details_and_ends_the_earlier_link(
+    client: httpx.AsyncClient, outbox: Outbox
+) -> None:
+    from app.models import AuditLog, RoleRequest
+
+    applicant = unique_email("pending")
+    first = await client.post("/api/auth/signup", json=sign_up_body(applicant, "Asha Rao", "RESEARCHER"))
+    assert first.status_code == 202, first.text
+    earlier = token_for(outbox, applicant)
+    again = await client.post("/api/auth/signup", json=sign_up_body(applicant, "Someone Else", "PROFESSOR"))
+    assert (again.status_code, again.json()) == (202, {"status": "EMAIL_SENT", "email": applicant})
+    account = await rostered_account(applicant)
+    assert account.name == "Asha Rao"
+    async with session_scope() as session:
+        requests = (await session.scalars(select(RoleRequest).where(RoleRequest.userId == account.id))).all()
+        repeats = (await session.scalars(select(AuditLog).where(AuditLog.targetId == str(account.id)))).all()
+    assert [request.requestedRole for request in requests] == ["RESEARCHER"]
+    assert sorted(entry.action for entry in repeats if entry.action.startswith("auth.signup")) == [
+        "auth.signup",
+        "auth.signup.repeated",
+    ]
+    refused = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
+    assert refused.status_code >= 400
+    latest = await client.post(
+        "/api/auth/set-password", json={"token": token_for(outbox, applicant), "password": PASSWORD}
+    )
+    assert latest.status_code == 200, latest.text
+
+
+async def test_a_sixth_signup_inside_the_hour_revokes_nothing_and_the_fifth_link_still_works(
+    client: httpx.AsyncClient, outbox: Outbox
+) -> None:
+    applicant = unique_email("slow-mail")
+    for _ in range(6):
+        response = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+        assert (response.status_code, response.json()) == (202, {"status": "EMAIL_SENT", "email": applicant})
+    issued = [raw for address, raw in outbox["tokens"] if address == applicant]
+    assert len(issued) == 5
+    assert [mail.to for mail in outbox["mail"]] == [applicant] * 5
+    for earlier in issued[:4]:
+        refused = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
+        assert refused.status_code >= 400
+    fifth = await client.post("/api/auth/set-password", json={"token": issued[4], "password": PASSWORD})
+    assert fifth.status_code == 200, fifth.text
+
+
+async def test_a_repeat_signup_whose_mail_is_refused_leaves_the_earlier_link_working(
+    client: httpx.AsyncClient, outbox: Outbox, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.services import mailer
+
+    applicant = unique_email("mail-down")
+    first = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+    assert first.status_code == 202, first.text
+    earlier = token_for(outbox, applicant)
+
+    async def refused_send(_mail: Any) -> bool:
+        return False
+
+    monkeypatch.setattr(mailer, "send", refused_send)
+    again = await client.post("/api/auth/signup", json=sign_up_body(applicant))
+    assert (again.status_code, again.json()) == (202, {"status": "EMAIL_SENT", "email": applicant})
+    assert len([raw for address, raw in outbox["tokens"] if address == applicant]) == 2
+    kept = await client.post("/api/auth/set-password", json={"token": earlier, "password": PASSWORD})
+    assert kept.status_code == 200, kept.text
+
+
+async def pending_account_with_two_links() -> tuple[uuid.UUID, tuple[str, str], tuple[str, str]]:
+    from app.services import credential_links
+
+    async with session_scope() as session:
+        account = User(email=unique_email("overlap"), name="Overlap Applicant", role="STUDENT")
+        session.add(account)
+        await session.flush()
+        user_id = account.id
+    links = []
+    for _ in range(2):
+        async with session_scope() as session:
+            account = await session.get(User, user_id)
+            issued, raw = await credential_links.issue_link(
+                session, user=account, purpose="INVITE", issued_by_id=None
+            )
+            links.append((issued.id, raw))
+    return user_id, links[0], links[1]
+
+
+async def test_ending_the_other_links_spares_a_link_issued_after_the_kept_one(
+    client: httpx.AsyncClient,
+) -> None:
+    from app.services import credential_links
+
+    user_id, (older_id, _older_raw), (_newer_id, newer_raw) = await pending_account_with_two_links()
+    async with session_scope() as session:
+        ended = await credential_links.revoke_others(session, user_id, uuid.UUID(older_id))
+    assert ended == 0
+    confirmed = await client.post("/api/auth/set-password", json={"token": newer_raw, "password": PASSWORD})
+    assert confirmed.status_code == 200, confirmed.text
+
+
+async def test_ending_the_other_links_ends_a_link_issued_before_the_kept_one(
+    client: httpx.AsyncClient,
+) -> None:
+    from app.services import credential_links
+
+    user_id, (_older_id, older_raw), (newer_id, newer_raw) = await pending_account_with_two_links()
+    async with session_scope() as session:
+        ended = await credential_links.revoke_others(session, user_id, uuid.UUID(newer_id))
+    assert ended == 1
+    refused = await client.post("/api/auth/set-password", json={"token": older_raw, "password": PASSWORD})
+    assert refused.status_code >= 400
+    confirmed = await client.post("/api/auth/set-password", json={"token": newer_raw, "password": PASSWORD})
+    assert confirmed.status_code == 200, confirmed.text

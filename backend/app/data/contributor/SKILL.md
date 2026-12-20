@@ -253,13 +253,14 @@ Each use has its own allowance an hour, by trust tier:
 
 | Use | Tools | NEW | ESTABLISHED | PROVEN |
 |---|---|---|---|---|
-| source searches | each kind of `search_sources`, its pictures too | 30 | 60 | 120 |
-| source reads | the text and each quote of `read_source`, and `lookup` | 120 | 240 | 480 |
+| source searches | each kind of `search_sources`, its pictures too, and each `retrieve_facts` | 30 | 60 | 120 |
+| source reads | the text and each quote of `read_source`, its statement check once a quote passes, and `lookup` | 120 | 240 | 480 |
 | paid searches | the Brave and Elsevier routes of `search_sources` | 5 | 15 | 30 |
 | source archives | `read_source` with archive | 5 | 10 | 20 |
 
 A search whose paid searches are spent still runs over the free routes and says so. Signed-out
-callers share one allowance between them.
+callers share one allowance between them, and one address takes at most 20 searches and 60 reads
+of it an hour.
 
 ## Stewardship
 
@@ -623,7 +624,7 @@ own.
 
 - `retrieve_facts` with the question in English, the craft's slug and, for one section, its field
   returns those facts in the pipeline's order, each whole with its verified quotes, its sources
-  and its scores. It embeds the question and reranks, counted against the account's AI use.
+  and its scores. It embeds the question and reranks, counted against the account's AI use and as one source search.
 - What they leave open is researched with `search_sources` and `read_source`; a document is cited
   by the `url` (or `doi`) `read_source` returned for it.
 - Write each sentence from those facts and documents alone. Cite every fact it uses by `claim_id`

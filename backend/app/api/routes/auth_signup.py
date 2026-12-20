@@ -39,7 +39,9 @@ async def signup(
     existing = await find_user(session, email)
     if existing is not None:
         if existing.deletedAt is None and existing.emailVerifiedAt is None and existing.passwordHash is None:
-            background.add_task(_send_signup_link, email, existing.id)
+            await _note_repeat_signup(session, existing, request)
+            await session.commit()
+            background.add_task(_send_signup_link, email, existing.id, repeat=True)
         return _signup_answer(email)
     user = await _record_signup(session, payload, email, request)
     await session.commit()
@@ -71,6 +73,30 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
     )
     session.add(user)
     await session.flush()
+    _add_signup_records(session, user, payload, now)
+    await audit.record(
+        session,
+        action="auth.signup",
+        actor=None,
+        target_type="User",
+        target_id=user.id,
+        ip_hash=ip_hash(client_ip(request)),
+    )
+    return user
+
+
+async def _note_repeat_signup(session: AsyncSession, user: User, request: Request) -> None:
+    await audit.record(
+        session,
+        action="auth.signup.repeated",
+        actor=None,
+        target_type="User",
+        target_id=user.id,
+        ip_hash=ip_hash(client_ip(request)),
+    )
+
+
+def _add_signup_records(session: AsyncSession, user: User, payload: SignUpRequest, now: datetime) -> None:
     session.add(
         ConsentRecord(
             userId=user.id, kind="PRIVACY_NOTICE", noticeVersion=payload.privacyNoticeVersion, acceptedAt=now
@@ -85,15 +111,6 @@ async def _record_signup(session: AsyncSession, payload: SignUpRequest, email: s
             note=_signup_notes(payload),
         )
     )
-    await audit.record(
-        session,
-        action="auth.signup",
-        actor=None,
-        target_type="User",
-        target_id=user.id,
-        ip_hash=ip_hash(client_ip(request)),
-    )
-    return user
 
 
 def _signup_answer(email: str) -> dict[str, Any]:
@@ -109,7 +126,7 @@ def _signup_notes(payload: SignUpRequest) -> str:
     return "\n".join(parts)
 
 
-async def _send_signup_link(email: str, user_id: uuid.UUID) -> None:
+async def _send_signup_link(email: str, user_id: uuid.UUID, *, repeat: bool = False) -> None:
     async with session_scope() as session:
         account = await session.get(User, user_id)
         if account is None or account.deletedAt is not None or account.emailVerifiedAt is not None:
@@ -121,4 +138,7 @@ async def _send_signup_link(email: str, user_id: uuid.UUID) -> None:
         except credential_links.IssueThrottled:
             return
         await session.commit()
-        await mailer.send(mailer.signup_link_mail(email, issued.link, credential_links.INVITE_MINUTES))
+        sent = await mailer.send(mailer.signup_link_mail(email, issued.link, credential_links.INVITE_MINUTES))
+        if repeat and sent:
+            await credential_links.revoke_others(session, user_id, uuid.UUID(issued.id))
+            await session.commit()
