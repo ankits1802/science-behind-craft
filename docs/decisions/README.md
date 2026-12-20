@@ -331,6 +331,7 @@ flowchart LR
 | [0286](0286-a-gi-application-filed-with-the-registry-is-graded-a-as-a-registry-document.md) | A GI application filed with the registry is graded A, as a registry document | · |
 | [0287](0287-tests-and-ci-cut-to-what-catches-a-bug-each-rule-held-once-and-the-pipeline-runs-a-tree-once.md) | Tests and CI cut to what catches a bug: each rule held once, and the pipeline runs a tree once | · |
 | [0288](0288-the-support-gate-after-the-fact-audit-a-bare-figure-a-source-s-own-year-one-source-a-claim-and-a-kept-limit.md) | The SUPPORT gate after the fact audit: a changed unit is certain only when no quote holds the figure bare, a figure left out of every claim passes when a quote holds it, one source states a claim, a dropped limit is not stated, and the re-check judges unchecked quotes and old failures | · |
+| [0290](0290-the-box-role-replaces-the-media-key-a-jobs-role-is-split-from-deploy-and-a-custom-domain-waits-switched-off.md) | The box role replaces the media key, scheduled and dispatched jobs get their own role, and a custom API domain waits switched off | · |
 
 ## How this document is kept true
 

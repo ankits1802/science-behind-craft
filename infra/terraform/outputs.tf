@@ -38,6 +38,11 @@ output "deploy_role_arn" {
   value       = aws_iam_role.deploy.arn
 }
 
+output "jobs_role_arn" {
+  description = "Role the scheduled and dispatched workflows assume through OIDC (AWS_JOBS_ROLE_ARN)."
+  value       = aws_iam_role.jobs.arn
+}
+
 output "river_load_role_arn" {
   description = "Role the Geo ETL assumes through OIDC to upload river topologies (AWS_RIVER_LOAD_ROLE_ARN)."
   value       = aws_iam_role.river_load.arn
@@ -64,13 +69,13 @@ output "log_groups" {
 }
 
 output "media_access_key_id" {
-  description = "Access key id of the API's media user (AWS_ACCESS_KEY_ID)."
-  value       = aws_iam_access_key.media.id
+  description = "Access key id of the API's media user; null once media_user_enabled is false."
+  value       = one(aws_iam_access_key.media[*].id)
 }
 
 output "media_secret_access_key" {
-  description = "Secret of the API's media user (AWS_SECRET_ACCESS_KEY)."
-  value       = aws_iam_access_key.media.secret
+  description = "Secret of the API's media user; null once media_user_enabled is false."
+  value       = one(aws_iam_access_key.media[*].secret)
   sensitive   = true
 }
 
@@ -78,4 +83,14 @@ output "origin_verify_secret" {
   description = "Header value CloudFront sends to nginx (ORIGIN_VERIFY_SECRET)."
   value       = random_password.origin_verify.result
   sensitive   = true
+}
+
+output "api_custom_url" {
+  description = "HTTPS base URL on the custom domain; null while api_domain is empty."
+  value       = local.custom_domain ? "https://${var.api_domain}" : null
+}
+
+output "api_origin_host" {
+  description = "Origin host CloudFront calls over HTTPS and the box certificate must name; null while api_domain is empty."
+  value       = local.custom_domain ? local.origin_host : null
 }

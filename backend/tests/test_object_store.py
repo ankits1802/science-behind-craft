@@ -1,26 +1,33 @@
 import io
+from datetime import UTC, datetime, timedelta
+from typing import Any
 
 import boto3
 import pytest
 from botocore.config import Config
+from botocore.credentials import RefreshableCredentials
 from botocore.response import StreamingBody
 from botocore.stub import Stubber
 
 from app.core.errors import ExternalFailure
-from app.services.object_store import ObjectStore
+from app.services.object_store import ObjectStore, PresignedGet
 
 BUCKET = "kalavigyan-media-example"
 KEY = "media/narration/" + "a" * 64 + "/narration.json"
 
 
-def stubbed() -> tuple[ObjectStore, Stubber]:
-    client = boto3.client(
+def s3_client() -> Any:
+    return boto3.client(
         "s3",
         region_name="ap-south-1",
         aws_access_key_id="test-only-access-key",
         aws_secret_access_key="test-only-secret-not-real",
         config=Config(signature_version="s3v4", s3={"addressing_style": "virtual"}),
     )
+
+
+def stubbed() -> tuple[ObjectStore, Stubber]:
+    client = s3_client()
     return ObjectStore(bucket=BUCKET, region="ap-south-1", client=client), Stubber(client)
 
 
@@ -115,3 +122,63 @@ async def test_a_copy_stays_in_the_bucket_and_is_encrypted() -> None:
     )
     with stub:
         await store.copy(KEY, target)
+
+
+NOW = datetime(2026, 12, 20, 6, 0, tzinfo=UTC)
+
+
+class SessionCredentials:
+    def __init__(self, expires_in: int) -> None:
+        self._expiry_time = NOW + timedelta(seconds=expires_in)
+
+    def get_frozen_credentials(self) -> None:
+        return None
+
+
+def linked(credentials: object) -> ObjectStore:
+    return ObjectStore(bucket=BUCKET, region="ap-south-1", client=s3_client(), credentials=credentials)
+
+
+def sign(store: ObjectStore, seconds: int) -> PresignedGet:
+    return store.presigned_get(KEY, disposition="inline", seconds=seconds, now=NOW)
+
+
+def botocore_credentials(expires_in: int) -> RefreshableCredentials:
+    return RefreshableCredentials(
+        "test-only-access-key",
+        "test-only-secret-not-real",
+        "test-only-token",
+        NOW + timedelta(seconds=expires_in),
+        dict,
+        "test",
+        time_fetcher=lambda: NOW,
+    )
+
+
+def test_a_link_with_no_session_lasts_what_was_asked() -> None:
+    link = sign(linked(None), 3600)
+    assert "X-Amz-Expires=3600" in link.url
+    assert link.expires_at == NOW + timedelta(seconds=3600)
+
+
+def test_a_link_shorter_than_the_session_lasts_what_was_asked() -> None:
+    link = sign(linked(SessionCredentials(7200)), 900)
+    assert "X-Amz-Expires=900" in link.url
+    assert link.expires_at == NOW + timedelta(seconds=900)
+
+
+def test_a_link_longer_than_the_session_ends_a_minute_before_it() -> None:
+    link = sign(linked(SessionCredentials(1800)), 3600)
+    assert "X-Amz-Expires=1740" in link.url
+    assert link.expires_at == NOW + timedelta(seconds=1740)
+
+
+def test_a_session_about_to_end_signs_nothing() -> None:
+    with pytest.raises(ExternalFailure) as failure:
+        sign(linked(SessionCredentials(80)), 900)
+    assert failure.value.kind == "unavailable" and failure.value.retryable
+
+
+def test_botocore_session_credentials_carry_the_expiry_the_clamp_reads() -> None:
+    assert sign(linked(botocore_credentials(7200)), 3600).expires_at == NOW + timedelta(seconds=3600)
+    assert sign(linked(botocore_credentials(2000)), 3600).expires_at == NOW + timedelta(seconds=1940)

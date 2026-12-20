@@ -8,7 +8,7 @@ from typing import Literal, Self
 
 from pydantic import AwareDatetime, Field, model_validator
 
-from app.research.base import ContractModel, HttpsUrl
+from app.research.base import ContractModel, SignedUrl
 from app.research.blocks import BLOCK_ID_MAX_CHARS, BLOCK_ID_PATTERN
 from app.research.vocabulary import AnswerLanguage
 
@@ -44,7 +44,7 @@ FILM_SCENE_SECONDS: Mapping[str, float] = MappingProxyType({"step": 4.0, "pictur
 
 
 class ScoreMusic(ContractModel):
-    audio_url: HttpsUrl
+    audio_url: SignedUrl
     duration_seconds: float = Field(ge=SCORE_MUSIC_SECONDS_MIN, le=SCORE_MUSIC_SECONDS_MAX)
     model: str = Field(min_length=1, max_length=120)
 
@@ -52,7 +52,7 @@ class ScoreMusic(ContractModel):
 class ScoreCue(ContractModel):
     block_id: str = Field(min_length=1, max_length=BLOCK_ID_MAX_CHARS, pattern=BLOCK_ID_PATTERN)
     offset_seconds: float = Field(ge=0)
-    audio_url: HttpsUrl
+    audio_url: SignedUrl
     duration_seconds: float = Field(ge=SCORE_CUE_SECONDS_MIN, le=SCORE_CUE_SECONDS_MAX)
     model: str = Field(min_length=1, max_length=120)
 

@@ -8,7 +8,7 @@ from typing import Literal, Self
 
 from pydantic import Field, model_validator
 
-from app.research.base import ContractModel, HttpsUrl
+from app.research.base import ContractModel, SignedUrl
 from app.research.crafts import CraftRef
 from app.research.vocabulary import MediaKind
 
@@ -188,7 +188,7 @@ class MediaAssetView(ContractModel):
     width: int = Field(ge=1)
     height: int = Field(ge=1)
     duration_seconds: float | None = Field(gt=0)
-    url: HttpsUrl
+    url: SignedUrl
     url_expires_at: datetime
     file_name: str = Field(pattern=MEDIA_FILE_NAME_PATTERN, max_length=150)
     label: MediaLabel

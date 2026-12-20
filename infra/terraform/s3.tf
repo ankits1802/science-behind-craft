@@ -54,26 +54,28 @@ resource "aws_s3_bucket_policy" "media" {
   depends_on = [aws_s3_bucket_public_access_block.media]
   policy = jsonencode({
     Version = "2012-10-17"
-    Statement = [
-      {
-        Sid       = "TlsOnly"
-        Effect    = "Deny"
-        Principal = "*"
-        Action    = "s3:*"
-        Resource  = [aws_s3_bucket.media.arn, "${aws_s3_bucket.media.arn}/*"]
-        Condition = { Bool = { "aws:SecureTransport" = "false" } }
-      },
-      {
+    Statement = concat(
+      [
+        {
+          Sid       = "TlsOnly"
+          Effect    = "Deny"
+          Principal = "*"
+          Action    = "s3:*"
+          Resource  = [aws_s3_bucket.media.arn, "${aws_s3_bucket.media.arn}/*"]
+          Condition = { Bool = { "aws:SecureTransport" = "false" } }
+        },
+      ],
+      [for user in aws_iam_user.media : {
         Sid       = "ApiKeyNeverTouchesBackupsOrDeploys"
         Effect    = "Deny"
-        Principal = { AWS = aws_iam_user.media.arn }
+        Principal = { AWS = user.arn }
         Action    = "s3:*"
         Resource = [
           "${aws_s3_bucket.media.arn}/backups/*",
           "${aws_s3_bucket.media.arn}/deploy/*",
         ]
-      },
-    ]
+      }],
+    )
   })
 }
 
