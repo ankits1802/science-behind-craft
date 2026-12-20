@@ -90,9 +90,14 @@ Cheap first; the vision call is the last step and runs only for a picture that p
    pixels and 128 MB decoded, refused from the header before decoding (`image_intake_pixels.py`,
    Pillow with pillow-heif, decoded in a worker thread, two at a time). An SVG is at most 2 MB and
    its size comes from its `viewBox` or its width and height.
-3. **Metadata removed**: PNG text, EXIF and time chunks; JPEG EXIF (except a rebuilt orientation),
-   XMP, IPTC, comments and Content Credentials (APP11); WebP EXIF, XMP and C2PA chunks, with the
-   extended header's flags cleared; AVIF Exif, XMP and URI items emptied in place and `uuid` boxes
+3. **Metadata removed**: PNG text, EXIF and time chunks; a JPEG keeps only its frame, tables, scans,
+   restart interval and line count, its JFIF (APP0) and Adobe (APP14) headers and a colour profile
+   (APP2 `ICC_PROFILE`), so EXIF (except an orientation rebuilt from an EXIF segment before the
+   first scan), XMP, IPTC, comments, Content Credentials (APP11), a multi-picture index or any other
+   APP2, every such segment between scans and everything after the end of image (a gain map, a depth
+   map or a motion-photo clip) are removed; a WebP keeps only its `VP8X`, `VP8 `, `VP8L`, `ALPH`,
+   `ICCP`, `ANIM` and `ANMF` chunks, with the extended header's EXIF and XMP flags cleared, and
+   nothing past its RIFF size; AVIF Exif, XMP and URI items emptied in place and `uuid` boxes
    made `free` (`image_intake_avif.py`); converted files carry nothing but their colour profile; an
    SVG loses scripts, event handlers, foreign objects, embedded and linked pictures, links outside
    the drawing, `@import` and outside `url()`, `<metadata>` and editor attributes, and a document

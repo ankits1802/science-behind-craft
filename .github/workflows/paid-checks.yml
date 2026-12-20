@@ -74,10 +74,10 @@ jobs:
           [ -n "$checks" ] || { echo "::error::choose at least one check"; exit 1; }
           echo "CHECKS=$checks" >> "$GITHUB_ENV"
 
-      - name: Assume the deploy role
+      - name: Assume the jobs role
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_JOBS_ROLE_ARN }}
           role-session-name: paid-checks-${{ github.run_id }}
           aws-region: ${{ vars.AWS_REGION }}
 

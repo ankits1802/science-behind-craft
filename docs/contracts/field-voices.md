@@ -42,9 +42,13 @@ present over there with me as well", and full transcripts are public on KalaVigy
 with a transcript and every image now comes across, above the legal floor below (decision 0084,
 amendment of 2026-11-18). The same night the owner added, for images filed on artisans: "Bring it,
 but do not show, we will figure out something later, but do not close the path" (`artisanLinked`,
-below).
+below). On 2026-12-19 the owner set personal details aside as a reason to hide anything: "All the
+information that is there is already there through consent, be it images or text or whatever." A
+field photograph or a field voice is never hidden for the people it shows or the contact details it
+carries; the legal floor below stands, and an identity document stays held until a Master Admin
+decides (decision 0293).
 
-Last reviewed: 2026-11-21 (reviewed field photographs, decision 0112).
+Last reviewed: 2026-12-19 (personal details no reason to hide, decision 0293).
 
 Status: the KalaVigyan side of version 2 is built (decision 0091), behind `FIELD_VOICES_ENABLED`
 (default off). The portal side is built in both portals, loosened as below, and not yet deployed;
@@ -944,7 +948,7 @@ in KalaVigyan's media bucket under `media/field-voices/<sha256 of KalaVigyan's c
 left out when unknown; place the district, else the state; no person's name, no finer place), and
 the key from a new `naming.field_voice_key(sha256, leaf)`, both with golden rows. A `MediaRef`
 points at it: `display` `INLINE`, `provider` `designer_portal` or `field_repository`, `objectKey`
-the stored key (a read presigns it for 900 seconds, inline, with its leaf name, in place of
+the stored key (a read presigns it for 120 seconds, inline, with its leaf name, in place of
 `imageUrl`), `pageUrl` and `imageUrl` the stable `https://<API host>/api/field-voices/images/<id>`
 (public; 302 to a fresh presigned URL), `title` and `alt` the caption or the placement's labels (a caption shaped like a camera or file
 name, `field_voices_photos.FILE_NAME_CAPTION`, counts as no caption and is not kept or shown),

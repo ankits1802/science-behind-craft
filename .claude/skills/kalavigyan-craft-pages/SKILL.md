@@ -116,6 +116,14 @@ the Review page or in the form a client that shows forms puts to them at once; n
 for them. Contributors withdraw their own components through a page's `withdrawals`, never
 these tools.
 
+Personal details are never a reason to remove or hide anything from the field record, pictures or
+text: everyone in it consented to its publication (the owner, 2026-12-19, decision 0293). A face, a
+name, a portrait, or a phone number on a banner or a card stays. Remove a field photograph only when
+it shows another craft, does not show what its caption says, comes from a shop, a stock agency or a
+vendor, or is too poor to read; an identity document (Aadhaar, Pehchan, voter, PAN, passport,
+licence) stays under the legal floor and is raised with the owner. How a hand-built page frames and
+names a person is the monograph skill's People rule (the owner, 2026-12-10), unchanged here.
+
 ## The bar (Kutch Ajrakh, version 3)
 
 A finished craft page has:

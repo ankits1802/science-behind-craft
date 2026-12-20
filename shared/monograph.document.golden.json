@@ -5254,7 +5254,8 @@
     "C040"
    ],
    "mb:aj:C004+aj:C128": [
-    "C004"
+    "C004",
+    "C128"
    ],
    "pt:C086": [
     "C086"
@@ -5305,7 +5306,8 @@
     "C046"
    ],
    "rm:pbb5ac88fca9f.3": [
-    "C004"
+    "C004",
+    "C128"
    ],
    "chem:q78": [
     "C093"
@@ -5332,13 +5334,16 @@
     "C061"
    ],
    "mb:aj:C001+aj:C002": [
-    "C001"
+    "C001",
+    "C002"
    ],
    "chem:q122": [
     "C112"
    ],
    "rm:pbb5ac88fca9f.2": [
-    "C003"
+    "C003",
+    "C006",
+    "C007"
    ],
    "kv:kv:ironair": [
     "C078"
@@ -5365,7 +5370,9 @@
     "C051"
    ],
    "mb:aj:C003+aj:C046+aj:C006": [
-    "C003"
+    "C003",
+    "C046",
+    "C006"
    ],
    "chem:q134": [
     "C076"
@@ -5561,7 +5568,8 @@
     "C076"
    ],
    "rm:pbb5ac88fca9f.1": [
-    "C001"
+    "C001",
+    "C002"
    ],
    "chem:q74": [
     "C097"
@@ -5792,7 +5800,9 @@
     "C081"
    ],
    "mb:aj:C003+aj:C006+aj:C007": [
-    "C003"
+    "C003",
+    "C006",
+    "C007"
    ],
    "chem:q91": [
     "C041"
@@ -11461,8 +11471,12 @@
     ],
     "claimIds": [
      "C001",
+     "C002",
      "C003",
-     "C004"
+     "C006",
+     "C007",
+     "C004",
+     "C128"
     ]
    },
    "u0049": {
@@ -11638,7 +11652,9 @@
      }
     ],
     "claimIds": [
-     "C003"
+     "C003",
+     "C046",
+     "C006"
     ]
    },
    "u0059": {
@@ -26280,7 +26296,7 @@
     "tag": "p",
     "field": "POLICY",
     "nodes": [
-     "From application to certificate took 447 days"
+     "Applied 31 January 2023, certificate 22 April 2024"
     ],
     "claimIds": []
    },
@@ -30250,8 +30266,12 @@
     ],
     "claimIds": [
      "C001",
+     "C002",
      "C003",
-     "C004"
+     "C006",
+     "C007",
+     "C004",
+     "C128"
     ]
    },
    "u1041": {
@@ -32903,8 +32923,8 @@
     "chapter": "market",
     "anchor": "[class=\"gi-ladder\"]",
     "kind": "timeline",
-    "title": "From application to certificate took 447 days",
-    "description": "Fig. 20: a three-point timeline of the Kutch Ajrakh GI: application on 31 January 2023, publication in the GI journal on 19 December 2023 after 322 days, and the certificate on 22 April 2024 after 125 more. Place it where a page needs the GI's dates on their own.",
+    "title": "Applied 31 January 2023, certificate 22 April 2024",
+    "description": "Fig. 20: a three-point timeline of the Kutch Ajrakh GI: application on 31 January 2023, publication in the GI journal on 19 December 2023, and the certificate on 22 April 2024. Place it where a page needs the GI's dates on their own.",
     "field": "POLICY",
     "fields": [
      "HISTORY"
@@ -86803,7 +86823,7 @@
    },
    "title": "u0848",
    "scale": {
-    "label": "Application on 31 January 2023, journal on 19 December 2023 after 322 days, certificate on 22 April 2024 after 125 more days",
+    "label": "Application on 31 January 2023, journal on 19 December 2023, certificate on 22 April 2024",
     "marks": [
      {
       "left": "0%",
@@ -86818,16 +86838,7 @@
       "final": true
      }
     ],
-    "spans": [
-     {
-      "left": "36.0%",
-      "text": "322 days"
-     },
-     {
-      "left": "86.0%",
-      "text": "125 days"
-     }
-    ],
+    "spans": [],
     "ticks": [
      {
       "left": "0",

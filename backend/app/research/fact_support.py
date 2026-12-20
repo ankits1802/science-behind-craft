@@ -9,9 +9,9 @@ from pydantic import Field
 
 from .base import ContractModel
 from .candidate_gates import REASONS_MAX, SUPPORT_GATE, Candidate, GateOutcome, gate_outcome, statement_key
-from .figure_measures import canonical_unit, figure_measures, stated_years
-from .quotes import match_key, occurs_in_key, unsupported_figures
-from .sentence_support import NEGATION_CHANGED, SupportGap, negation_count, stance_gaps
+from .figure_measures import canonical_unit, figure_measures, stated_years, units_alike
+from .quotes import match_key, occurs_in_key, rounded_figures, unsupported_figures
+from .sentence_support import NEGATION_CHANGED, SupportGap, changed_units, negation_count, stance_gaps
 
 __all__ = [
     "AUTHORS_NAMED",
@@ -54,6 +54,8 @@ NO_EVIDENCE = "the judge copied no words from a quote that state it"
 UNKNOWN_QUOTE = "the judge named quote {number}, which it was not given"
 MISSING_WORDS = 'the words "{words}" are not in quote {number}'
 MISSING_FIGURE = "{figures} in the claim is not in the words copied from its quote"
+CHANGED_UNIT = "{figures} in the claim has another unit in the words copied from its quote"
+ROUNDED = "a rounding the claim marks as approximate: {figures}"
 LOOSE_FIGURE = "{figures} in the statement is in no words copied for a claim stated"
 GAP_WORDS: Mapping[str, str] = MappingProxyType(
     {
@@ -62,7 +64,22 @@ GAP_WORDS: Mapping[str, str] = MappingProxyType(
         "UNIT_CHANGED": "{detail} has another unit in its quotes",
     }
 )
-UNSURE_NUMBER_WORDS = frozenset({"one"})
+UNSURE_NUMBER_WORDS = frozenset(
+    {
+        "one",
+        "single",
+        "double",
+        "triple",
+        "twice",
+        "thrice",
+        "pair",
+        "half",
+        "dozens",
+        "hundreds",
+        "thousands",
+        "millions",
+    }
+)
 DECADE_MARK = "s"
 AUTHORS_NAMED = 3
 
@@ -176,7 +193,11 @@ def judged_support(ask: SupportAsk, claims: Sequence[JudgedClaim], model: str | 
             findings.append(ClaimFinding(claim=ask.candidate.statement, status=NOT_STATED, reason=reason))
     failing = [finding for finding in findings if finding.status != STATED]
     if not failing:
-        reasons = [ALL_STATED.format(total=len(findings)), *(_stated_line(f) for f in findings)]
+        reasons = [
+            ALL_STATED.format(total=len(findings)),
+            *_rounded_lines(ask.candidate.statement, findings),
+            *(_stated_line(f) for f in findings),
+        ]
         return SupportVerdict(
             gate_outcome(SUPPORT_GATE, passed=True, reasons=reasons, model=model), tuple(findings)
         )
@@ -224,8 +245,12 @@ def _evidence_problem(claim: JudgedClaim, quotes: Sequence[SupportQuote]) -> str
             return UNKNOWN_QUOTE.format(number=item.quote)
         if not words_in_quote(item.words, quotes[item.quote - 1].text):
             return MISSING_WORDS.format(words=item.words, number=item.quote)
-    missing = unsupported_figures(claim.claim, [item.words for item in claim.evidence])
-    return MISSING_FIGURE.format(figures=", ".join(missing)) if missing else None
+    copied = [item.words for item in claim.evidence]
+    missing = unsupported_figures(claim.claim, copied)
+    if missing:
+        return MISSING_FIGURE.format(figures=", ".join(missing))
+    changed = [figure for figure in changed_units(claim.claim, copied) if _unit_certain(figure, copied)]
+    return CHANGED_UNIT.format(figures=", ".join(changed)) if changed else None
 
 
 def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
@@ -241,16 +266,28 @@ def _loose_figures(ask: SupportAsk, copied: Sequence[str]) -> list[str]:
 def _certain(gap: SupportGap, statement: str, quotes: Sequence[str]) -> bool:
     kind, detail = gap
     if kind == "UNIT_CHANGED":
-        number, _, unit = detail.partition(" ")
-        stands = (None, canonical_unit(unit))
-        return not any(
-            figure == number and held in stands for quote in quotes for figure, held in figure_measures(quote)
-        )
+        return _unit_certain(detail, quotes)
     if kind == "NUMBER_WORD":
         return detail not in UNSURE_NUMBER_WORDS
     if kind == NEGATION_CHANGED:
         return negation_count(statement) > sum(negation_count(quote) for quote in quotes)
     return False
+
+
+def _unit_certain(figure: str, quotes: Sequence[str]) -> bool:
+    number, _, unit = figure.partition(" ")
+    stands = canonical_unit(unit) or unit
+    return not any(
+        found == number and (held is None or units_alike(held, stands))
+        for quote in quotes
+        for found, held in figure_measures(quote)
+    )
+
+
+def _rounded_lines(statement: str, findings: Sequence[ClaimFinding]) -> list[str]:
+    figures = [text for finding in findings for text in rounded_figures(finding.claim, finding.words)]
+    figures += rounded_figures(statement, [words for finding in findings for words in finding.words])
+    return [ROUNDED.format(figures=", ".join(dict.fromkeys(figures)))] if figures else []
 
 
 def _stated_line(finding: ClaimFinding) -> str:

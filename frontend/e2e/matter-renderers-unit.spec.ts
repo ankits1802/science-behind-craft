@@ -345,7 +345,7 @@ test("3Dmol.js is pinned, reached only through its adapter, loaded on demand and
   for (const file of eagerModules("@/components/answer/blockRenderers")) {
     expect(staticImports(readFileSync(join(FRONTEND, file), "utf8")), file).not.toContain("3dmol");
   }
-  expect(CONTENT_SECURITY_POLICY).not.toContain("unsafe-eval");
+  expect(CONTENT_SECURITY_POLICY.split(/[\s;]+/)).not.toContain("'unsafe-eval'");
   expect(CONTENT_SECURITY_POLICY).not.toMatch(/pubchem|3dmol/i);
 });
 

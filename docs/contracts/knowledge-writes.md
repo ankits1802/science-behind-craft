@@ -192,14 +192,14 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    is not stated at once only for a gap the answer-time checks (`research/sentence_support.stance_gaps`)
    find that holds however long its quotes are (`fact_support.certain_gaps`, decision 0279): a changed
    unit whose figure no quote holds bare or with the same unit in another spelling
-   (`figure_measures.figure_measures`: min and minutes, % and per cent are one unit, decision 0288), a number word other than "one" that no quote holds in any form, or more negations
-   than its quotes hold together; a dropped negation or hedge, and "one", go to the judge. Otherwise every candidate of the proposal or write-back goes in one request
+   (`figure_measures.figure_measures`: min and minutes, % and per cent are one unit, decision 0288; every unit it knows counts, hours and days, grams and kilograms, lakh and thousand, decision 0289), an exact number word (two to ninety, a hundred, a dozen, a thousand) that no quote holds in any form, or more negations
+   than its quotes hold together; a dropped negation or hedge, and a loose number word ("one", "single", "double", "twice", "half", "dozens", "hundreds", "thousands", "millions"), go to the judge (decision 0289). Otherwise every candidate of the proposal or write-back goes in one request
    to the thrifty ladder (`providers/judge_routes.thrifty_judges`: the cheapest priced model, the
    default route only on an unusable reply; the site's single form has its one judge). The judge is
    given the subject (the owner, concept and field the fact is filed under, `Candidate.title`), as
    context: a quote need not name the craft when its source is about it, then the quotes and the
    statement; a statement naming a quote's own source (its title, or an author or the publisher its
-   label shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
+   source line shows) as its sayer makes no claim of that. It returns the statement split into claims, each `STATED`, `NOT_STATED` or
    `CONTRADICTED`, a stated one with each quote's number and the words copied from it, the words of
    one source and never joined from two (the judge's rule alone; code does not refuse two sources
    that each state a claim), and a reason (`research/support_judge`); a claim that drops or widens a limit its
@@ -207,10 +207,10 @@ A refusal stops the run (a SUPPORT check that holds does not); every gate that r
    (decision 0288). Code decides (`fact_support.judged_support`): the fact passes only when
    every claim is stated, the copied words occur in the quote named (`fact_support.words_in_quote`:
    case folded, whole words, edge punctuation dropped, the boundaries `quote_occurs` uses) and every
-   number or formula of the claim is in those words (`quotes.unsupported_figures`); a stated claim
+   number or formula of the claim is in those words (`quotes.unsupported_figures`: the same figure, or a conversion that is exact, or a rounding the claim marks as approximate with "about", "roughly", "nearly" and the like before the figure, and the outcome's reasons then say which, decision 0289) and none of them is beside another unit there unless a quote holds that figure by an exact conversion or a rounding the statement marks approximate, or holds a rate's numerator unit beside its digits, a gram or milligram figure by one litre in its own clause counting as its rate too (`sentence_support.changed_units`); a stated claim
    whose words are not in its quote counts as not stated, and so does a figure of the statement that no stated claim's words
    hold, unless it is a year by its shape (`figure_measures.stated_years`: four digits, 1000 to
-   2100, no unit after it in any case, no currency mark before it, never a range's lower end) and
+   2100, no unit after it in any case, no listed count noun after it, whatever stands before it, no currency mark before it, never a range's lower end) and
    one of the fact's quotes holds it as a year too, a decade only as that decade (decision 0288). When the cheap judge's verdict would hold or refuse the fact, the
    next model of the ladder is asked once about it alone and its verdict stands; a pass from the
    cheap judge stands (`services/support_gate`). The outcome's reasons open with the claims not

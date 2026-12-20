@@ -78,8 +78,14 @@ RETIRED_TOOLS = (
     "find_pictures",
 )
 LOOKUP_TABLE = {
-    "source searches": ("each kind of `search_sources`, its pictures too", (30, 60, 120)),
-    "source reads": ("the text and each quote of `read_source`, and `lookup`", (120, 240, 480)),
+    "source searches": (
+        "each kind of `search_sources`, its pictures too, and each `retrieve_facts`",
+        (30, 60, 120),
+    ),
+    "source reads": (
+        "the text and each quote of `read_source`, its statement check once a quote passes, and `lookup`",
+        (120, 240, 480),
+    ),
     "paid searches": ("the Brave and Elsevier routes of `search_sources`", (5, 15, 30)),
     "source archives": ("`read_source` with archive", (5, 10, 20)),
 }

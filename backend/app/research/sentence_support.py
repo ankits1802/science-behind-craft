@@ -2,12 +2,26 @@ from __future__ import annotations
 
 import re
 from collections.abc import Iterable, Mapping, Sequence
+from dataclasses import replace
 from types import MappingProxyType
 
 from .evidence import personal_data_in
+from .figure_measures import (
+    approximate_spellings,
+    canonical_unit,
+    figure_spellings,
+    litre_spellings,
+    units_alike,
+)
 from .gate_thrift import NEGATION
 from .hedges import dropped_doubt
 from .quotes import content_stems, figures_in, fold_digits, normalise_quote_text
+from .stated_figures import (
+    UNIT_WORDS as CONVERTIBLE_UNITS,
+    StatedQuantity,
+    quantity_supported,
+    unit_readings,
+)
 from .translation import NUMBER_UNITS, SYMBOL_UNITS
 
 __all__ = [
@@ -17,6 +31,7 @@ __all__ = [
     "SPAN_SHARED_MIN",
     "STANCE_KINDS",
     "SupportGap",
+    "changed_units",
     "figure_units",
     "negation_count",
     "negation_gap",
@@ -27,6 +42,10 @@ __all__ = [
 ]
 
 SPAN_SHARED_MIN = 2
+PER = "/"
+CONVERTIBLE_SPELLING: Mapping[str, str] = MappingProxyType(
+    {name: spelling for spelling, name in CONVERTIBLE_UNITS.items()}
+)
 NEGATION_CHANGED = "NEGATION_CHANGED"
 STANCE_KINDS = (NEGATION_CHANGED, "NUMBER_WORD", "UNIT_CHANGED", "DROPPED_HEDGE")
 SCREEN_KINDS = ("LINK_OR_MARKUP", "PERSONAL_DATA")
@@ -106,7 +125,7 @@ def stance_gaps(text: str, quotes: Sequence[str]) -> list[SupportGap]:
     if negation is not None:
         gaps.append((NEGATION_CHANGED, negation))
     gaps += [("NUMBER_WORD", word) for word in _unheld_number_words(text, quotes)]
-    gaps += [("UNIT_CHANGED", figure) for figure in _changed_units(text, quotes)]
+    gaps += [("UNIT_CHANGED", figure) for figure in changed_units(text, quotes)]
     gaps += [("DROPPED_HEDGE", hedge) for hedge in dropped_doubt(text, quotes)]
     return gaps
 
@@ -161,15 +180,57 @@ def _unheld_number_words(text: str, quotes: Sequence[str]) -> list[str]:
     ]
 
 
-def _changed_units(text: str, quotes: Iterable[str]) -> list[str]:
+def changed_units(text: str, quotes: Iterable[str]) -> list[str]:
+    cited = [figure for quote in quotes for figure in _measured(quote)]
     held: dict[str, set[str]] = {}
-    for quote in quotes:
-        for number, unit in figure_units(quote):
-            held.setdefault(number, set()).add(unit.casefold())
+    for figure in cited:
+        held.setdefault(figure.number, set()).update(_readings(figure))
     return [
-        f"{number} {unit}"
-        for number, unit in dict.fromkeys(figure_units(text))
-        if number in held and unit.casefold() not in held[number]
+        f"{figure.number} {figure.unit}"
+        for figure in _measured(text)
+        if figure.number in held
+        and not any(units_alike(own, other) for own in _readings(figure) for other in held[figure.number])
+        and _numerator(_canonical(figure.unit or "")) not in held[figure.number]
+        and not _converted(figure, cited)
+    ]
+
+
+def _converted(figure: StatedQuantity, cited: Sequence[StatedQuantity]) -> bool:
+    wanted = _convertible(figure)
+    if wanted is None:
+        return False
+    others = [
+        found
+        for other in cited
+        if other.number != figure.number and (found := _convertible(other)) is not None
+    ]
+    return quantity_supported(wanted, others)
+
+
+def _numerator(unit: str) -> str | None:
+    return unit.partition(PER)[0] if PER in unit and unit in CONVERTIBLE_SPELLING else None
+
+
+def _convertible(figure: StatedQuantity) -> StatedQuantity | None:
+    unit = figure.unit or ""
+    spelling = unit if unit in CONVERTIBLE_UNITS else CONVERTIBLE_SPELLING.get(_canonical(unit))
+    return replace(figure, unit=spelling) if spelling else None
+
+
+def _readings(figure: StatedQuantity) -> tuple[str, ...]:
+    return unit_readings(_canonical(figure.unit or ""), by_the_litre=figure.by_the_litre)
+
+
+def _canonical(unit: str) -> str:
+    return canonical_unit(unit) or unit
+
+
+def _measured(text: str) -> list[StatedQuantity]:
+    marked, by_the_litre = approximate_spellings(text), litre_spellings(text)
+    return [
+        StatedQuantity(number, unit, (number, unit) in marked, (number, unit) in by_the_litre)
+        for number, unit in dict.fromkeys(figure_spellings(text))
+        if unit is not None
     ]
 
 

@@ -6,7 +6,7 @@ from typing import Literal
 
 from pydantic import AwareDatetime, Field
 
-from .base import ContractModel, HttpsUrl
+from .base import ContractModel, SignedUrl
 from .lessons import LESSON_FORMATS
 
 __all__ = [
@@ -38,5 +38,5 @@ class ExportLink(ContractModel):
     schema_version: Literal[1]
     format: ExportFormat
     file_name: str = Field(min_length=1, max_length=150, pattern=r"^[A-Za-z0-9_.-]+$")
-    url: HttpsUrl
+    url: SignedUrl
     expires_at: AwareDatetime

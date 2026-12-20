@@ -72,8 +72,6 @@ jobs:
           SECRETS_ENCRYPTION_KEY: ${{ secrets.SECRETS_ENCRYPTION_KEY }}
           TWO_FACTOR_ENCRYPTION_KEY: ${{ secrets.TWO_FACTOR_ENCRYPTION_KEY }}
           ORIGIN_VERIFY_SECRET: ${{ secrets.ORIGIN_VERIFY_SECRET }}
-          AWS_ACCESS_KEY_ID_APP: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY_APP: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -129,8 +127,6 @@ jobs:
                       GOOGLE_CLIENT_ID MASTER_ADMIN_EMAIL MASTER_ADMIN_NAME PUBLIC_WEB_URL S3_BUCKET TURNSTILE_SITE_KEY; do
             sync "$name"
           done
-          sync AWS_ACCESS_KEY_ID AWS_ACCESS_KEY_ID_APP
-          sync AWS_SECRET_ACCESS_KEY AWS_SECRET_ACCESS_KEY_APP
 
       - name: Mirror the CI secrets and the repository variables into Parameter Store
         env:

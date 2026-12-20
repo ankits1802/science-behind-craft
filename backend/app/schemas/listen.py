@@ -6,7 +6,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import Field, model_validator
 
-from app.research.base import ContractModel, HttpsUrl, absent, empty
+from app.research.base import ContractModel, SignedUrl, absent, empty
 from app.research.blocks import BLOCK_ID_MAX_CHARS, BLOCK_ID_PATTERN
 from app.research.vocabulary import AnswerLanguage
 
@@ -56,7 +56,7 @@ class ListenSentence(ContractModel):
 
 class ListenTrack(ContractModel):
     block_id: BlockId
-    audio_url: HttpsUrl
+    audio_url: SignedUrl
     duration_seconds: float = Field(gt=0)
     words: list[ListenWord] = Field(default_factory=list)
     sentences: list[ListenSentence] = Field(default_factory=list, exclude_if=empty)

@@ -9,6 +9,7 @@ from types import MappingProxyType
 
 from .local_units import LOCAL_UNITS
 from .measures import DEFINED_UNITS
+from .stated_figures import APPROXIMATE_WORDS
 from .unit_registry import measures_alike, metric_unit_named
 
 __all__ = [
@@ -23,7 +24,7 @@ __all__ = [
 
 NUMBER_PATTERN = r"\d+(?:[.,]\d+)*"
 RANGE_JOIN = r"\s*(?:-|–|—|to)\s*"
-APPROXIMATELY = r"(?:(?i:about|approximately|roughly|nearly|around|almost|some|c\.)\s*)?"
+APPROXIMATELY = r"(?:(?i:" + "|".join(APPROXIMATE_WORDS) + r"|c\.)\s*)?"
 EQUALS = (
     r"(?:=|(?i:(?:is|was|were|being)(?:\s+(?:equal|equivalent)\s+to)?|equals?|equalled|equaled|"
     r"weigh(?:s|ed)?|measur(?:es|ed)|amounts?\s+to|comes?\s+to|came\s+to))"

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from urllib.parse import quote
 
-from sqlalchemy import func, select, update
+from sqlalchemy import ColumnElement, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import get_settings
@@ -142,13 +142,25 @@ async def revoke_link(session: AsyncSession, link_id: uuid.UUID) -> bool:
 
 
 async def revoke_outstanding(session: AsyncSession, user_id: uuid.UUID) -> int:
+    return await _revoke_unused(session, PasswordResetToken.userId == user_id)
+
+
+async def revoke_others(session: AsyncSession, user_id: uuid.UUID, kept_id: uuid.UUID) -> int:
+    kept_created = (
+        select(PasswordResetToken.createdAt).where(PasswordResetToken.id == kept_id).scalar_subquery()
+    )
+    return await _revoke_unused(
+        session,
+        PasswordResetToken.userId == user_id,
+        PasswordResetToken.id != kept_id,
+        PasswordResetToken.createdAt < kept_created,
+    )
+
+
+async def _revoke_unused(session: AsyncSession, *conditions: ColumnElement[bool]) -> int:
     result = await session.execute(
         update(PasswordResetToken)
-        .where(
-            PasswordResetToken.userId == user_id,
-            PasswordResetToken.usedAt.is_(None),
-            PasswordResetToken.revokedAt.is_(None),
-        )
+        .where(*conditions, PasswordResetToken.usedAt.is_(None), PasswordResetToken.revokedAt.is_(None))
         .values(revokedAt=datetime.now(UTC))
     )
     return int(result.rowcount or 0)

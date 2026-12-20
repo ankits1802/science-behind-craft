@@ -16,11 +16,11 @@ This page lists what is provisioned, how to deploy, and how to roll back. It hol
 | AWS account / region | `626159998512` / `ap-south-1` |
 | API box | EC2 `i-0a58a2feb528241aa` (`kalavigyan-api`, t3.large, Ubuntu 26.04, 40 GB gp3 encrypted, IMDSv2 only, no key pair) |
 | Elastic IP | `13.206.8.117` (`ec2-13-206-8-117.ap-south-1.compute.amazonaws.com`). Port 80 answers CloudFront only. Nothing listens publicly on 22 or 443. |
-| Security group | `sg-07ac2689e2bf12426` (`kalavigyan-api`): inbound 80 from prefix list `com.amazonaws.global.cloudfront.origin-facing` only |
+| Security group | `sg-07ac2689e2bf12426` (`kalavigyan-api`): inbound 80 from prefix list `com.amazonaws.global.cloudfront.origin-facing` only (52 entries today; the list counts as 55 of the 60 rules a group may hold, so a second port from it needs the quota raised, decision 0290) |
 | HTTPS API | `https://d89rsltpszebp.cloudfront.net`, CloudFront `E3J72POLWOPQ8T`, origin `kalavigyan-ec2-origin`, http-only to the origin, header `X-Origin-Verify`, CachingDisabled + AllViewerExceptHostHeader, PriceClass_200 |
 | Media bucket | `kalavigyan-media-626159998512`: private, public access blocked, versioned, SSE-S3, TLS-only policy, CORS for `https://kalavigyan.vercel.app` + localhost:3000 |
 | Terraform state | `s3://kalavigyan-tfstate-626159998512/kalavigyan/infra.tfstate` (versioned, private, S3 lockfile). DR's and FR's state are not touched. |
-| IAM | user `kalavigyan-media` (API's S3 key), role + instance profile `kalavigyan-box`, role `kalavigyan-deploy` (GitHub OIDC, `repo:craftecosystem-ui/KalaVigyan:ref:refs/heads/main` only) |
+| IAM | role + instance profile `kalavigyan-box` (SSM, release tarballs, environment parameters and the app's media objects), user `kalavigyan-media` (the API's old S3 key, kept until `media_user_enabled` is false; Retire the media key), role `kalavigyan-deploy` (GitHub OIDC, `repo:craftecosystem-ui/KalaVigyan:ref:refs/heads/main`, the two deploy workflows only) and role `kalavigyan-jobs` (the same subject, the twelve scheduled and dispatched workflows only; decision 0290) |
 | Parameter Store | `/kalavigyan/env/*` (SecureString, one parameter per env key, the box's source of truth). `/kalavigyan/db-password` (Supabase DB password backup) |
 | CloudWatch Logs | `/kalavigyan/kv-api`, `kv-worker`, `kv-fetcher`, `kv-contributions`, `kv-renderer`, `nginx-access`, `nginx-error`, each kept 30 days; the box role may write them (inline policy `kalavigyan-box-logs`). See Logs |
 | Database | Supabase project `science-behind-craft`, ref `inqbqiqspgvhfamupwuc`, org `pifvglrcqwrizapmooik`, ap-south-1, Postgres 17.11 on Small compute (`max_connections` 90). Session pooler `aws-1-ap-south-1.pooler.supabase.com:5432`, user `postgres.inqbqiqspgvhfamupwuc`, pool size 45 (raised by the owner from 30 on 2026-11-23; `max_client_conn` 400); see Connection budget |
@@ -315,8 +315,8 @@ own log is `/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log`; 
 
 Every secret and every repository variable is in GitHub and in Parameter Store (owner, 2026-11-21: "store all the variables in AWS too"). What the box reads is in three places: a GitHub Actions secret, `/kalavigyan/env/<NAME>` in Parameter Store, and `/opt/kalavigyan/.env` on the box. What only CI reads stays outside `/kalavigyan/env/`, so it never reaches the box `.env`: the E2E accounts under `/kalavigyan/e2e/` (the Researcher's `E2E_EMAIL` and `E2E_PASSWORD`, the Professor's and Admin's emails, passwords and two-step secrets; E2E accounts, below), `VERCEL_AUTOMATION_BYPASS_SECRET` under `/kalavigyan/ci/`, and every GitHub variable as a plain String under `/kalavigyan/config/<NAME>`. Deploy backend keeps them in step on every run: its step "Mirror the CI secrets and the repository variables into Parameter Store" writes what changed (the deploy role may write only `/kalavigyan/env/*`, `/kalavigyan/e2e/*`, `/kalavigyan/ci/*` and `/kalavigyan/config/*`), and a name not set in GitHub keeps what Parameter Store has.
 
-- GitHub secrets: `DATABASE_URL`, `JWT_SECRET`, `SECRETS_ENCRYPTION_KEY`, `TWO_FACTOR_ENCRYPTION_KEY`, `ORIGIN_VERIFY_SECRET`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `DATA_GOV_IN_API_KEY`, `GOOGLE_CLIENT_ID`, `MASTER_ADMIN_EMAIL`, `MASTER_ADMIN_NAME`.
-- GitHub variables: `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_RIVER_LOAD_ROLE_ARN` (decision 0050), `EC2_INSTANCE_ID`, `MEDIA_BUCKET`, `API_BASE_URL`, `CLOUDFRONT_DISTRIBUTION_ID`, `WEB_ORIGIN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
+- GitHub secrets: `DATABASE_URL`, `JWT_SECRET`, `SECRETS_ENCRYPTION_KEY`, `TWO_FACTOR_ENCRYPTION_KEY`, `ORIGIN_VERIFY_SECRET`, `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `DATA_GOV_IN_API_KEY`, `GOOGLE_CLIENT_ID`, `MASTER_ADMIN_EMAIL`, `MASTER_ADMIN_NAME`.
+- GitHub variables: `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `AWS_JOBS_ROLE_ARN` (decision 0290), `AWS_RIVER_LOAD_ROLE_ARN` (decision 0050), `EC2_INSTANCE_ID`, `MEDIA_BUCKET`, `API_BASE_URL`, `CLOUDFRONT_DISTRIBUTION_ID`, `WEB_ORIGIN`, `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID`.
 - Parameter Store also holds non-secret config (`APP_ENV`, `BACKEND_CORS_ORIGINS`, `FORWARDED_CLIENT_HOPS`, `REDIS_URL`, `SEARXNG_URL`, …). See `infra/.env.example` for every name.
 - Copied from the DR box without printing them: `GEMINI_API_KEY`, `ELEVENLABS_API_KEY`, `GOOGLE_CLIENT_ID`, `MASTER_ADMIN_EMAIL`, `MASTER_ADMIN_NAME`.
 - `CROSS_PORTAL_TOKEN`: copied without printing from the shared SSM SecureString `/iit/shared/cross-portal-token` (the designer and documentation portals' value) into `/kalavigyan/env/CROSS_PORTAL_TOKEN` and the GitHub secret on 2026-11-16. `DESIGNER_PORTAL_API_URL` and `FIELD_REPOSITORY_API_URL` are in Parameter Store. The box `.env` gets all three at the next deploy's render.
@@ -503,7 +503,7 @@ Deploy backend (`.github/workflows/deploy-backend.yml`):
    older release, roll back on the box (Roll back, below; decision 0186). A commit the history
    rewrite of 2026-12-11 replaced is read by its id now, from `.github/scripts/rewritten-commits.txt`
    (`release_order.sh current <commit>` prints it; decision 0274).
-2. Assumes `kalavigyan-deploy` through GitHub OIDC (no static AWS keys in GitHub).
+2. Assumes `kalavigyan-deploy` through GitHub OIDC (no static AWS keys in GitHub; the role admits only this workflow and Deploy web app).
 3. Copies changed secrets into `/kalavigyan/env`.
 4. Uploads `git archive HEAD backend infra/deploy` to `s3://kalavigyan-media-626159998512/deploy/backend/<sha>/KalaVigyan_API_Release-Build_<sha12>.tar.gz`.
 5. Runs `infra/deploy/release.sh <sha>` on the box over SSM `AWS-RunShellScript`, logging to `deploy/logs/<sha>/`. The script installs units, renders the env, ships the logs, installs the renderer's browser (`install_renderer.sh`; a failure is a warning, and previews then say their pictures could not be made), installs and checks the upload scanner (`install_scanner.sh`; a failure is a warning, and uploads are refused until it runs), installs the CPython that `infra/deploy/python.pin` names into `/opt/cpython/<version>+<build>` unless it is there (over https, checksum checked before it is unpacked, staged then moved, root-owned; decision 0118), builds the venv with uv on that interpreter, writes `RELEASE=<sha>` to the release's `release.env` (the API colour reads it, so `/health` names the commit it runs), then `blue_green.sh release <sha> --within <seconds>`:
@@ -714,7 +714,7 @@ Download menu. The file is built once per served tag, whatever the day, and kept
 (the download is named for its day), which the `expire-page-exports` lifecycle rule clears a day
 after it was filed and `expire-exports` a day after that from the bucket's noncurrent versions, so
 the file of a version a removal dropped is gone within two days (decision 0219); nothing else keeps
-or deletes it, and no IAM change is needed (the media user already puts and reads `exports/*`). A route answering 503 `This file can't be made right now.` means
+or deletes it, and no IAM change is needed (the box role, and the media user while it exists, already put and read `exports/*`). A route answering 503 `This file can't be made right now.` means
 `S3_BUCKET` is not set on that process or the bucket refused; 503 with `Retry-After: 30` and
 `Other files are being made just now.` means both of the process's page export slots stayed busy
 for 5 s; 429 with `Retry-After` means that address or account started 10 new files in 10 minutes.
@@ -951,7 +951,7 @@ fixture or the category page (`docs/contracts/category-page.md`).
   weighs those notes and never passes or fails the run. It needs the secrets `ANTHROPIC_API_KEY` and
   `E2E_PROFESSOR_*` and the variable `API_BASE_URL`.
 - **Retrieval evaluation** (`retrieval-eval.yml`): runs `app.scripts.eval_retrieval` on the box,
-  weekly and by hand, from main only (the deploy role trusts main):
+  weekly and by hand, from main only (the jobs role trusts main and this workflow's file):
   `gh workflow run retrieval-eval.yml -R craftecosystem-ui/KalaVigyan --ref main` (`-f cap=<USD>`
   lowers the judge's spend, at most 1 US dollar). It scores the hand-written and generated questions
   in the reranked and the fused order against `backend/app/data/eval/floors.json`, one Voyage rerank
@@ -1027,7 +1027,7 @@ fixture or the category page (`docs/contracts/category-page.md`).
   [--failed-before <ISO time>]` (decision 0278) runs the SUPPORT gate on every shown fact with a quote
   that has not failed its check and no SUPPORT check since its last change (and, with
   `--failed-before`, on every fact whose SUPPORT check failed before that time, as after a release
-  that changes the gate's rules, decision 0288), with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
+  that changes the gate's rules, decisions 0288 and 0289), with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
   contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field, verdict, unsupported,
   reasons, model}]}`; `--write` records the SUPPORT rows and changes nothing else, and a second run
   skips what the first recorded; its judges ask for at most 16,000 output tokens (decision 0279), so a
@@ -1280,18 +1280,137 @@ terraform plan      # must read "No changes" before any edit
 
 - The instance and the bucket have `prevent_destroy`.
 - `ami` and `user_data` are ignored after creation, so an edit to `user_data.sh` only affects a rebuilt box.
-- State holds the media user's secret and the origin header value. It lives only in the state bucket.
+- State holds the media user's secret (until `media_user_enabled` is false) and the origin header value. It lives only in the state bucket.
 - `logs.tf` holds the six log groups (`aws_cloudwatch_log_group.box`, retention `log_retention_days`
   = 30) and the box role's `kalavigyan-box-logs` policy (create streams, put events, describe
   streams, on those groups only). Apply it before the first release that ships the agent's files,
   or the agent logs `ResourceNotFoundException` until it is applied; nothing else waits on it.
 - `iam.tf`'s `AppStoppedShareFiles` lets the media user delete objects under
   `exports/00000000-0000-0000-0000-000000000000/` only, the files a share link's readers are given
-  (decision 0155); the owner's own exports stay put-and-read. Apply it with
-  `terraform plan -target=aws_iam_user_policy.media` (the plan must change only that policy, in
-  place) and `terraform apply -target=aws_iam_user_policy.media`. Until it is applied, stopping a
+  (decision 0155); the owner's own exports stay put-and-read. The statements are one list
+  (`local.media_statements`) held by the user's policy and the box role's `kalavigyan-box-media`;
+  apply a change to them with `terraform plan -target=aws_iam_user_policy.media -target=aws_iam_role_policy.box_media`
+  (the plan must change only those policies, in place) and the same with `apply`. Until it is applied, stopping a
   share logs that its files are kept for the next sweep, and the `exports/` lifecycle rule removes
   them as before.
+
+### Rolling out the jobs role and the box's media access (decision 0290)
+
+In this order. The jobs role is created first on its own, so the twelve job workflows on `main`,
+which still name the deploy role, and Deploy backend keep working until the merge, and the deploy
+role's trust is narrowed only after a real token has proved the jobs role's `job_workflow_ref` claim.
+
+1. Additive apply only, from the branch's tree:
+   `terraform apply -target=aws_iam_role.jobs -target=aws_iam_role_policy.jobs -target=aws_iam_role_policy.box_media -target=aws_iam_user.media -target=aws_iam_user_policy.media -target=aws_iam_access_key.media`.
+   The plan must read "3 to add, 1 to change, 0 to destroy": the jobs role and its policy and the
+   box's `kalavigyan-box-media` policy are added, and the box role's description changes in place.
+   The deploy role is untouched. The three media targets are named because Terraform refuses a
+   targeted plan that leaves the `moved` addresses of the media user, its policy and its key out;
+   they show as "has moved" and change nothing.
+2. Set the repository variable `AWS_JOBS_ROLE_ARN` to `arn:aws:iam::626159998512:role/kalavigyan-jobs`
+   (`gh variable set AWS_JOBS_ROLE_ARN --repo craftecosystem-ui/KalaVigyan --body ...`). Nothing on
+   `main` reads it yet.
+3. Merge the pull request. Deploy backend runs on the unchanged deploy trust and must go green.
+4. Dispatch **Craft sync** and read its "Assume the jobs role" step: it must pass, which proves
+   `job_workflow_ref` on the jobs role. If it says `Not authorized to perform sts:AssumeRoleWithWebIdentity`,
+   the claim does not read as `craftecosystem-ui/KalaVigyan/.github/workflows/<file>@refs/heads/main`:
+   remove that one condition line from the jobs role's trust only and apply it with
+   `terraform apply -target=aws_iam_role.jobs`; the plan must read "0 to add, 1 to change, 0 to
+   destroy" (the jobs role's trust). Never run a plain `terraform apply` here, which would also
+   narrow the deploy role. Read a real token's claim before restoring the condition.
+5. Only after step 4 passed with the condition in place; if it was backed out, stop here and leave
+   the deploy trust as it is until a real token's claim has been read and both file lists
+   corrected. Run a full `terraform apply`. It narrows the deploy role's trust to the two deploy workflow
+   files; the plan must read "0 to add, 1 to change, 0 to destroy" (the deploy role's trust).
+   Then re-run the newest Deploy backend run: it must go green on the narrowed trust.
+6. `seed_secrets.py` now sets `AWS_JOBS_ROLE_ARN` with the other variables and no longer writes the
+   media key to Parameter Store or GitHub.
+
+### Retire the media key (decision 0290)
+
+The box already uses the default credential chain (`services/object_store.py`); the key only
+reaches it through `/opt/kalavigyan/.env`. After step 1 above the box role holds the same four
+statements as the media user, so the key can go. Order matters: remove it from every place it is
+copied, or the next deploy puts it back.
+
+Precondition: the web client's ListenDock and FilmSound must fetch the listing again when their audio
+fails to load, or Listen audio must be served through an API redirect as field photos are. Until
+then do not start step 2: after the key is retired a link of an hour is cut short on about 46
+minutes of every six-hour credential cycle, and a reader still listening past it gets a track that
+fails to load with no refetch (decision 0290, left).
+
+1. Prove the role on the box, over SSM, with the key hidden from the process:
+   `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY aws sts get-caller-identity` must name
+   `assumed-role/kalavigyan-box`; then
+   `env -u AWS_ACCESS_KEY_ID -u AWS_SECRET_ACCESS_KEY aws s3 cp - s3://kalavigyan-media-626159998512/exports/_role-probe/ok.txt --sse AES256 <<< ok`
+   and the same `cp` back out must succeed (the probe expires with `exports/` in 7 days). Then,
+   as the `kalavigyan` user from the release venv with the key unset, print only the length of a
+   link signed with the role: `len(media_bucket().presigned_get(...).url)` for a Listen part and an
+   export. It must be under 8192 (`SIGNED_URL_MAX_CHARS`, the ceiling of the models that carry
+   presigned links); print the count, never the link. Also record the role credential's
+   `LastUpdated` and `Expiration` from instance metadata (those two timestamps only, never the
+   keys) at two times an hour apart, so the real rotation lead is known.
+2. Delete the GitHub secrets `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`
+   (`gh secret delete ... --repo craftecosystem-ui/KalaVigyan`). Deploy backend no longer reads them.
+3. Delete the two parameters (`MSYS_NO_PATHCONV=1` in Git Bash):
+   `aws ssm delete-parameters --names /kalavigyan/env/AWS_ACCESS_KEY_ID /kalavigyan/env/AWS_SECRET_ACCESS_KEY`.
+4. Run Deploy backend (or `sudo kv-render-env` then `sudo kv-blue-green restart`, which restarts the
+   API colour and the four workers). `grep -c '^AWS_ACCESS_KEY_ID' /opt/kalavigyan/.env` must print 0.
+   For `kv-worker` and `kv-contributions`, `tr '\0' '\n' < /proc/<MainPID>/environ | grep -c '^AWS_ACCESS_KEY_ID'`
+   (`<MainPID>` from `systemctl show -p MainPID <unit>`) must also print 0: a process started
+   before the render keeps the old key in its environment. The API and the workers now sign with
+   the box role.
+5. Watch for a day: open a page's media, a field photo, an export download and a Listen play;
+   `kv-api` and `kv-worker` in CloudWatch Logs must show no `AccessDenied` and no
+   `The media credentials are about to expire` and no `Attempting credential expiration extension`
+   (botocore's own made-up expiry, decision 0290, left). Links signed with role credentials end when the
+   role's session ends, so `ObjectStore.presigned_get` ends a link a minute before the session and
+   states the shorter `expires_at`; Listen and film links ask for an hour and, while the cached credentials have between 61 and 15
+   minutes left, last 14 to 59 minutes (decision 0290, left).
+6. `aws iam update-access-key --user-name kalavigyan-media --access-key-id <id> --status Inactive`
+   (id from `aws iam list-access-keys`). A `terraform plan` now shows the key's status as drift;
+   do not apply it. If anything breaks, set it Active again, put the key back in Parameter Store and
+   GitHub, and the old path is whole.
+7. After a quiet day, change the default of `media_user_enabled` in `infra/terraform/variables.tf` to
+   `false` in a pull request, then `terraform plan`: "3 to destroy" (the key, the user policy, the
+   user) and the bucket policy loses the statement `ApiKeyNeverTouchesBackupsOrDeploys` in place.
+   Apply. Turning it back to `true` makes a new user and a new key, never the old one.
+
+The box role also holds `deploy/backend/*` reads and `deploy/logs/*` writes, and the media user
+was denied `backups/*` and `deploy/*` by that bucket statement. With the key retired the API
+process shares the box role, so it can read release tarballs and write deploy logs; nothing in
+the box role reaches `backups/`.
+
+### Custom API domain (decision 0290)
+
+Off while `api_domain` is empty: a plan with the default reads no CloudFront or security group
+change. It needs an existing public Route 53 hosted zone for the domain (the zone is looked up,
+never created; delegating the domain to it is done at the registrar). Set `api_domain`
+(`api.example.org`) and `api_zone_name` (`example.org`).
+
+1. `terraform apply -var api_domain=api.example.org -var api_zone_name=example.org`
+   (`origin_https` defaults to false) creates the certificate in us-east-1 with its DNS validation records, waits for it to be issued,
+   adds the CloudFront alias with viewer policy `TLSv1.2_2021` and SNI, the `A` and `AAAA` alias
+   records, the `origin.api.example.org` record to the Elastic IP, and the box role's policy to
+   prove `_acme-challenge.origin.api.example.org` over DNS. The origin and the security group stay
+   as they are.
+2. On the box, issue a certificate for `origin.api.example.org` with certbot's `dns-route53`
+   plugin, add an nginx server on 443 for that host with the same `X-Origin-Verify` guard, and
+   renew it on a timer. This change does not ship that nginx work: it is an open item, and
+   without it step 3 takes the API down.
+3. Only when, on the box over SSM, `curl -sS -o /dev/null -w '%{http_code}' --resolve origin.api.example.org:443:127.0.0.1 -H "X-Origin-Verify: $ORIGIN_VERIFY_SECRET" https://origin.api.example.org/health`
+   prints 200 (the certificate must verify; no `-k`): apply again with
+   `-var origin_https=true` and the same two variables. CloudFront then calls the origin over HTTPS and the security group
+   swaps port 80 for 443 from the CloudFront prefix list. The prefix list weighs about 55 of the
+   60 rules a group may hold, so both ports at once (`origin_http_ingress=true`) need the quota
+   "Inbound or outbound rules per security group" raised to at least 120 first. With the swap, a
+   few minutes of 502 are possible while CloudFront finishes deploying.
+4. Point `NEXT_PUBLIC_API_URL`, `API_BASE_URL`, `PUBLIC_API_URL` and the web CSP at the new host in
+   their own change; this one does not.
+
+The viewer still accepts TLS 1.0 and 1.1 on `*.cloudfront.net`, and CloudFront still calls the
+origin over HTTP, until a domain is set and step 3 is done. Setting `origin_https=true` before
+the box serves 443 closes port 80 and answers 502 on the whole API until the next apply.
 
 Rebuilding the box:
 

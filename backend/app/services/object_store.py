@@ -10,6 +10,8 @@ from app.core.config import Settings, get_settings
 from app.core.errors import ExternalFailure, NotConfigured, failure_kind
 
 __all__ = [
+    "CREDENTIAL_MARGIN_SECONDS",
+    "MIN_LINK_SECONDS",
     "SERVER_SIDE_ENCRYPTION",
     "ObjectStore",
     "PresignedGet",
@@ -24,6 +26,8 @@ SERVICE = "s3"
 MISSING_CODES = frozenset({"NoSuchKey", "404"})
 PRESENT_CODES = frozenset({"PreconditionFailed", "ConditionalRequestConflict", "412"})
 ANY_OBJECT = "*"
+CREDENTIAL_MARGIN_SECONDS = 60
+MIN_LINK_SECONDS = 30
 
 
 @dataclass(frozen=True)
@@ -33,12 +37,13 @@ class PresignedGet:
 
 
 class ObjectStore:
-    def __init__(self, *, bucket: str, region: str, client: Any) -> None:
+    def __init__(self, *, bucket: str, region: str, client: Any, credentials: Any = None) -> None:
         if not bucket:
             raise NotConfigured("S3_BUCKET", "The media bucket is not configured")
         self.bucket = bucket
         self.region = region
         self._client = client
+        self._credentials = credentials
 
     @property
     def host(self) -> str:
@@ -84,14 +89,36 @@ class ObjectStore:
             raise _failure(error, "copy") from error
 
     def presigned_get(self, key: str, *, disposition: str, seconds: int, now: datetime) -> PresignedGet:
+        lifetime = self._link_lifetime(seconds, now)
         url = self._client.generate_presigned_url(
             "get_object",
             Params={"Bucket": self.bucket, "Key": key, "ResponseContentDisposition": disposition},
-            ExpiresIn=seconds,
+            ExpiresIn=lifetime,
         )
         if not url.startswith(f"{self.host}/"):
             raise NotConfigured("S3_BUCKET", "Presigned media links must use the bucket's regional host")
-        return PresignedGet(url=url, expires_at=now + timedelta(seconds=seconds))
+        return PresignedGet(url=url, expires_at=now + timedelta(seconds=lifetime))
+
+    def _link_lifetime(self, seconds: int, now: datetime) -> int:
+        expiry = self._credential_expiry()
+        if expiry is None:
+            return seconds
+        left = int((expiry - now).total_seconds()) - CREDENTIAL_MARGIN_SECONDS
+        if left < MIN_LINK_SECONDS:
+            raise ExternalFailure(
+                "The media credentials are about to expire",
+                kind="unavailable",
+                retryable=True,
+                service=SERVICE,
+            )
+        return min(seconds, left)
+
+    def _credential_expiry(self) -> datetime | None:
+        if self._credentials is None:
+            return None
+        self._credentials.get_frozen_credentials()
+        expiry: datetime | None = getattr(self._credentials, "_expiry_time", None)
+        return expiry
 
     def _get(self, key: str) -> bytes | None:
         try:
@@ -145,10 +172,11 @@ class ObjectStore:
 def object_store(settings: Settings, *, client: Any = None) -> ObjectStore:
     if not settings.s3_bucket:
         raise NotConfigured("S3_BUCKET", "The media bucket is not configured")
+    if client is not None:
+        return ObjectStore(bucket=settings.s3_bucket, region=settings.aws_region, client=client)
+    made, credentials = _s3_client(settings.aws_region)
     return ObjectStore(
-        bucket=settings.s3_bucket,
-        region=settings.aws_region,
-        client=client or _s3_client(settings.aws_region),
+        bucket=settings.s3_bucket, region=settings.aws_region, client=made, credentials=credentials
     )
 
 
@@ -172,12 +200,13 @@ def _bucket(bucket: str | None, region: str) -> ObjectStore | None:
     return object_store(get_settings())
 
 
-def _s3_client(region: str) -> Any:
+def _s3_client(region: str) -> tuple[Any, Any]:
     import boto3
     from botocore.config import Config
 
     config = Config(signature_version="s3v4", s3={"addressing_style": "virtual"})
-    return boto3.client(SERVICE, region_name=region, config=config)
+    session = boto3.Session(region_name=region)
+    return session.client(SERVICE, config=config), session.get_credentials()
 
 
 def _error_code(error: Exception) -> str:

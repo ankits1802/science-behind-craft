@@ -71,8 +71,6 @@ GITHUB_SECRETS = (
     "MEDIA_BUNDLE_HMAC_KEY",
     "ORIGIN_VERIFY_SECRET",
     "WEB_PROXY_SECRET",
-    "AWS_ACCESS_KEY_ID",
-    "AWS_SECRET_ACCESS_KEY",
     *COPYABLE,
 )
 STALE = (
@@ -256,8 +254,6 @@ def standing_values(tf, params, current):
     for key in GENERATED:
         wanted[key] = current.get(key) or generated_value(key)
     wanted["DATABASE_URL"] = database_url(params)
-    wanted["AWS_ACCESS_KEY_ID"] = tf["media_access_key_id"]
-    wanted["AWS_SECRET_ACCESS_KEY"] = tf["media_secret_access_key"]
     wanted["ORIGIN_VERIFY_SECRET"] = tf["origin_verify_secret"]
     wanted.update(
         {
@@ -310,6 +306,7 @@ def seed_github(tf, current):
     variables = {
         "AWS_REGION": REGION,
         "AWS_DEPLOY_ROLE_ARN": tf["deploy_role_arn"],
+        "AWS_JOBS_ROLE_ARN": tf["jobs_role_arn"],
         "AWS_RIVER_LOAD_ROLE_ARN": tf["river_load_role_arn"],
         "EC2_INSTANCE_ID": tf["instance_id"],
         "MEDIA_BUCKET": tf["media_bucket"],

@@ -44,10 +44,10 @@ jobs:
           [ -z "$CAP" ] || args="--cap $CAP"
           echo "EVAL_ARGS=$args" >> "$GITHUB_ENV"
 
-      - name: Assume the deploy role
+      - name: Assume the jobs role
         uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          role-to-assume: ${{ vars.AWS_JOBS_ROLE_ARN }}
           role-session-name: retrieval-eval-${{ github.run_id }}
           aws-region: ${{ vars.AWS_REGION }}
 

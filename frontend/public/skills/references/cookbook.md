@@ -423,7 +423,7 @@ and dates with no map, quantities with no figure); it is yours to judge, never a
 
 - **Shows**: a short ladder of dated steps about one thing.
 - **When a page needs it**: a few dates in one sequence, such as a registration's path.
-- **In Kutch Ajrakh**: its GI took 447 days from application to certificate in three dated steps
+- **In Kutch Ajrakh**: its GI went from application to certificate in three dated steps
   (`ajrakh-market/1`): `kutch-ajrakh/policy/gi-application-to-certificate` (`[class="gi-ladder"]`).
   Its longer dated record, across places, is a `timeline_map`.
 - **Made by**: `edit_draft`, a declared spec.
