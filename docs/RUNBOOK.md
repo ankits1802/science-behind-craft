@@ -1027,7 +1027,7 @@ fixture or the category page (`docs/contracts/category-page.md`).
   [--failed-before <ISO time>]` (decision 0278) runs the SUPPORT gate on every shown fact with a quote
   that has not failed its check and no SUPPORT check since its last change (and, with
   `--failed-before`, on every fact whose SUPPORT check failed before that time, as after a release
-  that changes the gate's rules, decision 0288), with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
+  that changes the gate's rules, decisions 0288 and 0289), with the thrifty judges under that spend cap, and prints `{write, facts, passed, notStated,
   contradicted, skipped, spentUsd, stopped, byFact [{claimId, craft, field, verdict, unsupported,
   reasons, model}]}`; `--write` records the SUPPORT rows and changes nothing else, and a second run
   skips what the first recorded; its judges ask for at most 16,000 output tokens (decision 0279), so a
