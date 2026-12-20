@@ -126,6 +126,10 @@ BAGH = "The proportions are: 50 g of alum to 1 litre of water."
         ("The bath holds 5 g/L of alum.", "Dissolve 5 g of alum in a final volume of 1 litre."),
         ("The bath holds 5 g/L of alum.", "Add 5 g of alum per litre and a pinch of soda."),
         ("The bath holds 5 g per litre of FeSO4.", "Add 5 g of FeSO4 per litre of water."),
+        ("The bath holds 5 g per litre of alum.", "Add 5 g of alum per litre or soda ash in its place."),
+        ("Alum is used at 20 g per litre or more.", "Use 20 g of alum per litre or more for dark shades."),
+        ("The bath holds 5 g/L of alum.", "Add 5 g of alum per litre and a half cup of salt."),
+        ("The bath holds 5 g/L of alum.", "Dissolve 5 g of alum in one litre or soak the cloth first."),
     ],
 )
 def test_a_mass_by_one_litre_in_its_own_clause_is_the_mass_and_the_rate(sentence: str, quote: str) -> None:
@@ -146,6 +150,8 @@ def test_a_mass_by_one_litre_in_its_own_clause_is_the_mass_and_the_rate(sentence
         ("The bath holds 5 g/L of alum.", "Add 5 g of alum to a litre or more of water."),
         ("The bath holds 5 g/L of alum.", "Add 5 g of alum to half of 1 litre of water."),
         ("The bath holds 5 g/L of alum.", "Add 5 g of alum to more than one litre of water."),
+        ("The bath holds 5 g/L of alum.", "Add 5 g of alum to a litre or so of water."),
+        ("The bath holds 5 g/L of alum.", "Add 5 g of alum to one litre and a half of water."),
     ],
 )
 def test_a_mass_not_by_one_litre_in_its_own_clause_is_not_the_rate(sentence: str, quote: str) -> None:

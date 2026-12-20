@@ -95,6 +95,14 @@ def test_a_litre_that_is_a_part_or_more_than_one_is_not_one_litre() -> None:
     assert litre_spellings("Dissolve 5 g of alum in a final volume of 1 litre.") == {("5", "g")}
 
 
+def test_a_litre_after_per_is_a_rate_and_the_bounds_are_whole_words() -> None:
+    assert litre_spellings("Add 5 g of alum per litre or soda ash in its place.") == {("5", "g")}
+    assert litre_spellings("Use 20 g of alum per litre or more for dark shades.") == {("20", "g")}
+    assert litre_spellings("Dissolve 5 g of alum in one litre or soak the cloth first.") == {("5", "g")}
+    assert litre_spellings("Add 5 g of alum to a litre or so of water.") == set()
+    assert litre_spellings("Add 5 g of alum to a litre or two of water.") == set()
+
+
 def test_a_formula_that_holds_a_digit_is_no_figure_between_a_mass_and_its_litre() -> None:
     assert litre_spellings("Add 5 g of FeSO4 per litre of water.") == {("5", "g")}
     assert litre_spellings("Dissolve 20 g of Na2CO3 in each litre of water.") == {("20", "g")}

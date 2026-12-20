@@ -34,16 +34,16 @@ EXACT_TOLERANCE = 1e-9
 RATE_PER_LITRE: Mapping[str, str] = MappingProxyType({"g": "g/L", "mg": "mg/L"})
 LITRE_PARTS = ("half", "quarter", "quarters", "third", "thirds")
 NOT_A_PART = r"(?<!(?i:than)\s)" + "".join(rf"(?<!(?i:{part})\sof\s)" for part in LITRE_PARTS)
-NO_MORE = r"(?!\s+(?i:and\s+a\s+(?:half|quarter|third)|or\s+(?:more|so|less|two)))"
-LITRE = r"(?:(?i:lit(?:re|er))|L)(?![^\W\d_])" + NO_MORE
+NO_MORE = r"(?!\s+(?i:and\s+a\s+(?:half|quarter|third)|or\s+(?:more|so|less|two))(?![^\W\d_]))"
+LITRE = r"(?:(?i:lit(?:re|er))|L)(?![^\W\d_])"
 ONE = (
     r"(?:(?<![^\W\d_])" + NOT_A_PART + r"(?:(?i:each|every|one)|(?<!(?i:half)\s)(?<!(?i:of)\s)(?i:a))\s+"
     r"|(?<![\d.,])" + NOT_A_PART + r"1\s?)"
 )
 PER = r"(?:(?<![^\W\d_])(?i:per)\s+|/\s?)"
 SAME_CLAUSE = r"[^\d.;]{0,60}"
-LITRE_AFTER = re.compile(SAME_CLAUSE + "?(?:" + ONE + "|" + PER + ")" + LITRE)
-LITRE_BEFORE = re.compile(ONE + LITRE + SAME_CLAUSE + "$")
+LITRE_AFTER = re.compile(SAME_CLAUSE + "?(?:" + ONE + LITRE + NO_MORE + "|" + PER + LITRE + ")")
+LITRE_BEFORE = re.compile(ONE + LITRE + NO_MORE + SAME_CLAUSE + "$")
 LITRE_CHARS = 80
 
 UNIT_WORDS: Mapping[str, str] = MappingProxyType(

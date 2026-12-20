@@ -99,9 +99,12 @@ unmeasured.
    both after formulas that hold digits are dropped (`quotes.without_digit_formulas`), so the 4 of FeSO4 is
    no figure between; "50 g per litre of alum" and "50 g of alum to 1 litre of water" are one figure, and
    so are "5 g of alum per litre of water" and "5 g per litre of alum"; half a litre, 2 litres and 1.5 litres
-   are not one litre, and neither is a part of one litre ("a quarter of one litre", "half of 1 litre"), a
-   litre after "than" ("less than a litre", "more than one litre"), "a litre and a half" or "a litre or
-   more" (`stated_figures.NOT_A_PART`, `NO_MORE`).
+   are not one litre, and neither is a half, quarter or third of one litre ("a quarter of one litre", "half of 1 litre",
+   `stated_figures.LITRE_PARTS`), a
+   litre after "than" ("less than a litre", "more than one litre"), or "a", "one" or "1" litre followed by
+   the whole words "and a half", "and a quarter", "and a third", "or more", "or so", "or less" or "or two"
+   (`stated_figures.NOT_A_PART`, `NO_MORE`); a litre after "per" or a slash is the rate whatever follows
+   it ("5 g of alum per litre or more", "per litre or soda ash").
 3. **A figure is accepted only as the same figure or a marked rounding.** `stated_figures.quantity_supported`
    accepts a cited quantity that holds the same number in the same unit (1.0 kg and 1 kg are the same
    figure, and so are 05 and 5), or that converts to the statement's number exactly (60 °C by 140 °F, 2 days by 48 hours,
@@ -162,10 +165,10 @@ unmeasured.
   litre" only the 20 g is by the litre. Copied words that leave the litre out fail the figure check. "5 g/L"
   by "Add 5 g of alum per kg of cloth, in a litre of water." is read by the litre and left to the judge. The
   same figure and unit twice in one text, once by the litre and once not, is read as not by the litre. New
-  passes beyond main, all the same equivalence: "5 g/L" or "5 mg/L" against the same mass by one litre,
+  passes beyond main by the same equivalence: "5 g/L" or "5 mg/L" against the same mass by one litre,
   either way; "5 g of alum per litre" by "5000 mg/L"; "5 g per Litre" by "5 g/L". An approximate or
   unrelated litre is read as one litre and left to the judge ("nearly one litre", "about a litre of water",
-  "A litre of water weighs more than 5 g of alum"). The litre is read only as litre, liter or L: "5 g L-1",
+  "A litre of water weighs more than 5 g of alum"). The guards are closed lists. Read as one litre and left to the judge, as main left them for a statement written "g per litre": another part ("a fifth of one litre", "a tenth of 1 litre"), a bound without "than" ("under a litre", "over one litre", "up to one litre", "at least a litre", "a litre at most") and more than one litre in other words ("a litre and three quarters", "a litre-and-a-half", "1 litre and 200 ml", "a litre or three"); for "5 g/L" these are new passes beyond main. After "a", "one" or "1" litre, "and a half", "and a quarter" or "and a third" is never one litre even when the words begin another amount, so "5 g per litre" by "Dissolve 5 g of alum in 1 litre and a half teaspoon of soda." fails the figure check where main passed it. The litre is read only as litre, liter or L: "5 g L-1",
   "5 g·L-1", "1 l", "ltr" and "1000 ml" are not read, and a full stop after the unit ("5 g. of alum per
   litre") ends the clause, so "5 g per litre" by any of them fails the figure check where main passed it,
   and "5 gm of alum per ltr" by "5 g per litre" is refused before any judge; spelling the unit out ("5
