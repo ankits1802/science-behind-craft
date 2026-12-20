@@ -18,7 +18,7 @@ and the contract's owner decisions ("never with contact or identity details"), w
 
 | For | Read |
 |---|---|
-| What it amends | [0112 Each field photograph filed on an artisan is reviewed by a person before it is shown](0112-reviewed-field-photographs.md): the reasons a reviewer gives; a Master Admin's last word on an identity document stands |
+| What it amends | [0112 Each field photograph filed on an artisan is reviewed by a person before it is shown](0112-reviewed-field-photographs.md): the reasons a reviewer gives; a Master Admin's last word on an identity document and on an unnamed face stands |
 | What it amends | [0084 Field voices v2: both portals, full transcripts and craft images, by cursor with tombstones](0084-field-voices-v2.md): the owner decision of 2026-11-18 on contact details; the legal floor and the scrub stand |
 | The restrictions on pictures reversed before, for the same reason | [decision 0261](0261-pictures-and-content-the-lead-restricted-without-the-owner-are-reversed.md) |
 | A picture from a shop, a stock agency or an auction | [decision 0211](0211-a-picture-from-a-shop-a-stock-agency-or-an-auction-is-not-shown.md) |
@@ -50,7 +50,11 @@ restored.
 2. **What a reviewer may still hide a field photograph for.** Another craft (`NOT_THIS_CRAFT`);
    poor quality (`POOR_QUALITY`); a picture from a shop, a stock agency, a vendor or a catalogue,
    or a caption the picture does not show (`OTHER`, with the note saying which). `NOT_AGREED` and
-   `PRIVATE_PLACE` stay in `HIDE_REASONS` and are not given for anyone in the field record.
+   `PRIVATE_PLACE` stay in `HIDE_REASONS` and are not given for anyone in the field record. The
+   screens still flag faces, and decision 0112's point 4 is unchanged in the code: a photograph
+   flagged `FACE` whose record names no one is shown only by a Master Admin. The Master Admin shows
+   it whole by clearing the flag with a note naming this record, never by a crop, and an Admin
+   leaves it waiting, not hidden.
 3. **An identity document stays under the legal floor.** An Aadhaar, Pehchan, voter, PAN or other
    identity card, a passport or a licence is never sent when its portal recognises it, and held when
    it does not (contract rules 2 and 3); only a Master Admin shows one (decision 0112). A reviewer or
