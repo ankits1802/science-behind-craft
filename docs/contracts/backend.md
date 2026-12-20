@@ -205,7 +205,7 @@ Keys: GEMINI_API_KEY, ANTHROPIC_API_KEY, OPENAI_API_KEY, DEEPSEEK_API_KEY, ELEVE
 |---|---|---|---|
 | GET | `/crafts/{slug}/field-voices?kind=quotes|images&cursor=<offset>` | public reading (`public_reader`) | `FieldVoicesList {schemaVersion 1, craft, kind, total, cursor, nextCursor, quotes[PageVoice], images[PageFieldPhoto]}`, 25 a page, newest first; quotes merge the portals' field quotes with approved KalaVigyan testimony; `cursor` is the page's offset (a multiple of 25), else 400 `{"detail": "Unknown cursor."}`; 404 for an unknown craft |
 | GET | `/field-voices/recordings/{id}` | public (`public_reader`, counted; decision 0097) | `FieldTranscript {schemaVersion 1, id, origin, publisher, title, mediaType, recordedAt, durationMs, crafts[], workshop, context[], stage, speakers[{key, label, role}], lines[{id, position, speakerKey, locator, language, text, english, englishSource, quotable}], english, englishSource, sourceId, citation}`, the same for every reader, with the portals' scrubbing; `ETag`, `Vary: Authorization`, `public, max-age=300` without a token and `private, no-cache` with one; 404 for a recording withdrawn, hidden or stale |
-| GET | `/field-voices/images/{id}` | public | 302 to a 15-minute presigned URL of the stored copy (`Cache-Control: private, max-age=300`); 404 when withdrawn, hidden or stale; 503 without the media bucket |
+| GET | `/field-voices/images/{id}` | public | 302 to a 2-minute presigned URL of the stored copy (`Cache-Control: private, max-age=60`); 404 when withdrawn, hidden or stale; 503 without the media bucket |
 
 The shapes are `research/field_voices.py` (client `frontend/lib/fieldVoicesContract.ts`). A stream
 whose last good contact is over 7 days old serves nothing (`retrieval/field_scope.py`).
