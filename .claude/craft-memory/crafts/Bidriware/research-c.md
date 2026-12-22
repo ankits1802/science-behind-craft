@@ -2,7 +2,9 @@
 
 23 December 2026, first wave, finished. 114 facts sent: 99 published, 13 refused, 2 waiting for a reviewer. The keys carry the gap number, with `bdr-c-` before them.
 
-Every claim but the one named under Refused was tested against its quotes with read_source's statement check before it was sent, often several facts' claims in one grouped statement. In ten facts the final wording or quotes differ a little from the tested ones and were not tested again: g51-03, g55-01, g58-02, g58-08, g58-12, g59-01, g67-03, g68-25, g71-12 and g74-04.
+The task allowed up to 100 facts. That was read as facts published, so the places left by refusals were filled: 114 were sent. The two still waiting could bring the total to 101.
+
+Claims were tested against their quotes with read_source's statement check before they were sent, often several facts' claims in one grouped statement. The final wording of these differs a little from the tested one and was not tested again: g51-03, g51-04, g55-01, g58-02, g58-08, g58-13, g59-01, g67-03, g68-25, g71-12 and g74-04. g58-12 went with one quote that had not been checked, and was refused for it.
 
 Two source titles were typed from memory and are not the works' own: "Ancient artworks of Bidar: Bidriware (The National)" should be "Ancient artworks: Bindari bidriware", and "Ground Water Information Booklet, Bidar District, Karnataka (Central Ground Water Board, 2012)" is a description. The lead may correct both on the sources.
 
@@ -156,41 +158,50 @@ About 23 works not cited for Bidriware before this lane: Deccan Herald 2011, 201
 
 ## Gaps closed
 
-- **G52, G53, G54, G57, G62, G64, G66, G68, G71, G75** have witnesses. G75 covers access to the fort's soil and its substitute; no source says where spent bath or soil goes.
+- **G52, G53, G54, G62, G64, G66, G68, G71, G75** have witnesses. G75 covers access to the fort's soil and its substitute; no source says where spent bath or soil goes.
 - **G60** has one fact on care. **G67** has a maker's denial of harm from dust and fumes; the claim of eye trouble was refused.
 - **G59 and G58**, from the census and from the Kannada book of 2016: the kit, the wax, the chisel's edge, the draw plate.
 - **G74**: castor oil and resin in the mould, groundnut or coconut oil at the end.
 - **G51, G55 (in part), G56, G63, G65, G69**, from the census. `fig-societies` now has both societies' years.
-- **G72**: awards, and the stamp's issue dates. No artist or piece named.
-- **G70**: the book gives the Kannada terms.
+- **G72**: awards and honours only. The fact on the stamp's dates was refused.
+- **G70**: the Kannada terms are in Patel's book, seen but not sent as facts.
 - **G61**: climate of the place only.
 
 ## Gaps still open, and what was searched
 
 - **The census monograph** opened only on 23 December, about 01:13. Until then KalaVigyan's reader refused the site's certificate (TLS_MISMATCH); it was not bypassed. 14 facts then went from it (G49, G51, G55, G56, G58, G59, G63, G65, G69). **G50**, how wire and sheet are set, was not sent; the page holds one fact on bithana and one on zar buland.
+- **G57**, a witness on the piece turning grey: no fact of this lane stands. g57-01 was refused as already covered by the held fact on filing or sanding, g57-02 as already covered by the held fact on freehand drawing, and g57-03 waits. `fig-vanish` must rest on that held fact and on g58-11, with no named witness.
 - **G61**, the rains and the bench: one web search and every maker's page read; no source ties them. A figure on rain at the bench must fall back to the climate and to the sheltered soil.
-- **G72**, the stamp's artist: India Post's pages did not open; StampData is for members, Colnect gave no list text.
+- **G72**, the stamp: g72-08, its dates (16 October 1967, 1 March 1975, 1 November 1976), was refused as too general, so no stamp fact is on the page. For the artist, India Post's pages did not open; StampData is for members, Colnect gave no list text.
 - **G70**, Urdu, Hindi and Telugu: Telugu Wikipedia titles the craft బిద్రీ కళ and Kannada ಬಿದ್ರಿ ಕಲೆ; no citable source read in Urdu or Hindi script.
 - **G67**: this lane found no study of eyes, lungs or metals in bidri workers. The page's oral health survey of 80 workers and its line on exposure to metals came from elsewhere.
 
 ## Conflicts between sources (`fig-differ`)
 
-- **Crucibles.** From Rajahmundry (census, paragraph 14) or from Madras and other places (Patel 2016).
+This is a list of what the sources say, not of what the page holds. Draw only a position whose key is published in the table above or which the page already holds; check the others first.
+
+- **Crucibles.** From Rajahmundry (census, paragraph 14) or from Madras and other places (Patel 2016; g56-01 waiting). Neither is on the page.
 - **Pay at Bidar.** Paragraph 59 gives Rs 30 to 70 by task and names no period. The gap list calls it monthly; the source does not say so, and the figure must not.
 - **Counts of makers.** 61 households and 96 workers (census, already held); about 500 (GI papers, 2005); 200-odd (Deccan Herald 2011); 250 registered and 100 unregistered (Deccan Herald 2018); two manufacturers left in Hyderabad (TNM 2019); 150 to 160 (TNM 2021); 700 down to 180 (Khaleej Times, pandemic years); about 150 registered (Gulf News 2022); 250 (South First); 500, half gone (30 Stades 2023); more than 300 down to 150 (IJSREM 2025); barely 150, with 20 to 25 in Hyderabad (Live History India). Units and places differ: never join them into one line.
 - **The bath.** Dipped; or paste rubbed on heated pieces when large (Deccan Herald 2015); or at room temperature, slower and paler (Ujjal Dey).
-- **The soil.** Only the fort's; or once a mine (some makers, Live History India); nitrate broken down by sunlight (Quadri's own explanation); asked against by Arjun Narne, who wonders what the Persians used. Whose word, and when, is in each statement.
+- **The soil.** Only the fort's; or once a mine (some makers, Live History India); nitrate broken down by sunlight (Quadri's own explanation; g53-02 refused, not on the page); asked against by Arjun Narne, who wonders what the Persians used (g75-04 refused, not on the page). Whose word, and when, is in each statement.
 - **Reaching the soil.** The guards do not seem to mind (NewsMeter); restricted (Gulf News); not allowed (MeMeraki); taken out of the ASI security's sight (Arts Illustrated).
 - **Alloy.** 16 to 1; 95 to 5; 90 to 10 (Live History India); 60 g of copper to 1 kg of zinc (Kannada book).
 - **Stages.** 6 (Deccan Herald 2015), 8, 10 (Kannada book), 36 (Khaleej Times).
 - **Finishing oil.** Groundnut (GI papers), coconut (D'source, Live History India), either (Kannada book).
 - **Who does the work.** Each worker expert in one step (Ujjal Dey) against makers who do the whole.
-- **Health.** Abdul Bari says no harm from dust or fumes; Rehaman Patel and Make Heritage Fun report eye trouble.
+- **Health.** Abdul Bari says no harm from dust or fumes; Rehaman Patel and Make Heritage Fun report eye trouble (g67-03 refused, not on the page).
 - **Origins.** Ajmer; tomb builders; followers of Chisti; Abdullah bin Kaiser. Each is recorded as told.
 - **Terms.** Pardashkari, or prakashkari as Quadri says it.
 - **Honours.** Quadri's Shilp Guru of 2012 (NewsMeter) or 2015 (Deccan Herald 2019, Wikipedia).
 - **Names.** Qadri, Quadri and Rashid; Rauf and Rouff: each source's own spelling is kept.
 - Gulf News prints "aluminium floride" for the bath. Do not quote it as chemistry.
+
+## Notes on single facts
+
+- **g55-01**: the reader's text breaks before "intact", so the statement stops at "keep the arrangement inside". The source means that the inner arrangement is kept intact, and it is describing a goglet.
+- **g51-03, g51-04**: the source says only "the metal". It must be zinc, as copper is priced apart at Rs 12.50 a kg, but zinc is not named: `fig-zinc-road` should say "metal" or show the inference.
+- **g65-02**: Gulisthan's production and sales of 1963-64 are the same to the paisa, 42,951.93. Check the page image for a printing or reading slip.
 
 ## Refused and waiting
 
