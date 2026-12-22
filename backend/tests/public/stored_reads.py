@@ -114,8 +114,11 @@ def _science_reads(asked: Asked) -> dict[Any, dict[str, Any]]:
         asked.heard("science_facts", acls)
         return ScienceFacts(schema_version=1, facts=[], sources=[])
 
-    listed = SharedMaterials(schema_version=1, materials=[])
-    return {science: {"science_facts": facts, "shared_materials": returning(listed)}}
+    async def materials(_session: Any, *, acls: Sequence[str]) -> SharedMaterials:
+        asked.heard("shared_materials", acls)
+        return SharedMaterials(schema_version=1, materials=[])
+
+    return {science: {"science_facts": facts, "shared_materials": materials}}
 
 
 def _craft_reads(asked: Asked) -> dict[Any, dict[str, Any]]:

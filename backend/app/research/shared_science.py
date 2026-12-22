@@ -32,6 +32,7 @@ __all__ = [
     "TermOffer",
     "concept_crafts_page",
     "concept_node",
+    "naming_craft_count",
     "shared_concept",
     "shared_science",
 ]
@@ -123,6 +124,11 @@ def concept_node(offer: TermOffer, *, focus: str | None, id_prefix: str = "") ->
     except ValidationError as refused:
         logger.warning("the shared concept %s is not shown: %s", offer.key, refused)
         return None
+
+
+def naming_craft_count(offer: TermOffer) -> int:
+    ordered = _naming_crafts(offer, None)
+    return 0 if ordered is None else len(ordered)
 
 
 def concept_crafts_page(

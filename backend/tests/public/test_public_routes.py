@@ -49,6 +49,7 @@ CLAIM_READS = {
     "/api/map/districts/449": "district_records",
     "/api/terms/kut": "term_lookup",
     SCIENCE_FACTS: "science_facts",
+    "/api/science/materials": "shared_materials",
 }
 READER_KEYS = ("email", "userId", "askedBy", "createdById", "ipHash", "passwordHash", "accessToken")
 SUMMARY_CACHE = "public, max-age=86400"

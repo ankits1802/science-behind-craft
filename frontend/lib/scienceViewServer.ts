@@ -13,7 +13,7 @@ import {
   type SharedMaterial
 } from "@/lib/scienceView";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
-import { requiredCraftCatalogue } from "@/lib/server/readingPages";
+import { STATIC_FETCH_TIMEOUT_MS, requiredCraftCatalogue } from "@/lib/server/readingPages";
 import { bodyOrAbsent, publicFetch } from "@/lib/server/serverFetch";
 import { parseShape } from "@/lib/shape";
 import { SHARED_CONCEPT_CRAFTS_PATH, conceptCraftsPageShape, type ConceptCraftsPage } from "@/lib/sharedScienceContract";
@@ -49,7 +49,8 @@ export async function serverIdeas(): Promise<IdeaView[]> {
 export async function serverMaterials(): Promise<SharedMaterial[]> {
   const result = await publicFetch(SCIENCE_MATERIALS_PATH, {
     parse: (body) => parseShape(sharedMaterialsShape, body),
-    tags: [SCIENCE_TAG]
+    tags: [SCIENCE_TAG],
+    deps: { timeoutMs: STATIC_FETCH_TIMEOUT_MS }
   });
   if (!result.ok) throw new Error(`${SCIENCE_UNAVAILABLE}: ${result.failure}`);
   return result.body.materials;

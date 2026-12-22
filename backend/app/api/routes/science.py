@@ -35,5 +35,5 @@ async def get_shared_materials(
     reader: User | None = Depends(public_reader),
     session: AsyncSession = Depends(get_session),
 ) -> Any:
-    body = await shared_materials(session)
+    body = await shared_materials(session, acls=reading_acls(reader))
     return cached_read(request, response, reader, body.model_dump(mode="json", by_alias=True))

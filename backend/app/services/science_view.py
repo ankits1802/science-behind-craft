@@ -2,12 +2,12 @@ from __future__ import annotations
 
 import uuid
 from collections.abc import Sequence
+from itertools import batched
 
-from sqlalchemy import distinct, func, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Claim, Concept, Craft, SharedTermCraft, Term, TermConcept
-from app.research.blocks_learning import COMPARE_CRAFTS_MIN
+from app.models import Concept, SharedTermCraft, TermConcept
 from app.research.citations import cited_source_ids
 from app.research.retrieval import OPEN_CHUNK_ACLS, VISIBLE_SENSITIVITY
 from app.research.science_view import (
@@ -17,16 +17,16 @@ from app.research.science_view import (
     SharedMaterial,
     SharedMaterials,
 )
-from app.research.vocabulary import FACT_LEVELS
-from app.retrieval.citation_access import HELD_LEFT_OUT, reader_fact
+from app.research.shared_science import naming_craft_count
 
 from . import knowledge_view
 from .learning_facts import fact_sentence, source_refs
+from .shared_concepts import term_offers
 
 __all__ = ["science_facts", "shared_materials"]
 
-MERGED = "MERGED"
 MATERIAL = "MATERIAL"
+TERMS_PER_BATCH = 50
 
 
 async def science_facts(
@@ -46,35 +46,30 @@ async def science_facts(
     )
 
 
-async def shared_materials(session: AsyncSession) -> SharedMaterials:
-    linked = (
-        select(
-            SharedTermCraft.termId.label("term_id"),
-            SharedTermCraft.craftId.label("craft_id"),
-            func.unnest(SharedTermCraft.claimIds).label("claim_id"),
-        )
-        .join(Craft, Craft.id == SharedTermCraft.craftId)
-        .where(Craft.status != MERGED)
-        .subquery()
-    )
-    materials = (
-        select(TermConcept.termId)
-        .join(Concept, Concept.id == TermConcept.conceptId)
-        .where(Concept.type == MATERIAL, Concept.sensitivity == VISIBLE_SENSITIVITY)
-    )
-    crafts = func.count(distinct(linked.c.craft_id))
-    rows = await session.execute(
-        select(Term.key, Term.label, crafts.label("craft_count"))
-        .join(linked, linked.c.term_id == Term.id)
-        .join(Claim, Claim.id == linked.c.claim_id)
-        .where(Term.id.in_(materials), Claim.evidenceLevel.in_(FACT_LEVELS), *reader_fact(HELD_LEFT_OUT))
-        .group_by(Term.id)
-        .having(crafts >= COMPARE_CRAFTS_MIN)
-        .order_by(crafts.desc(), Term.label, Term.key)
-    )
+async def shared_materials(
+    session: AsyncSession, *, acls: Sequence[str] = OPEN_CHUNK_ACLS
+) -> SharedMaterials:
+    listed: list[SharedMaterial] = []
+    for batch in batched(await _material_term_ids(session), TERMS_PER_BATCH, strict=False):
+        offers = (await term_offers(session, batch, acls=acls)).offers
+        listed += [
+            SharedMaterial(key=offer.key, label=offer.label, craft_count=count)
+            for offer in offers
+            if (count := naming_craft_count(offer))
+        ]
     return SharedMaterials(
         schema_version=SCIENCE_VIEW_SCHEMA_VERSION,
-        materials=[
-            SharedMaterial(key=row.key, label=row.label, craft_count=row.craft_count) for row in rows.all()
-        ],
+        materials=sorted(listed, key=lambda one: (-one.craft_count, one.label.casefold(), one.key)),
     )
+
+
+async def _material_term_ids(session: AsyncSession) -> list[uuid.UUID]:
+    rows = await session.scalars(
+        select(SharedTermCraft.termId)
+        .join(TermConcept, TermConcept.termId == SharedTermCraft.termId)
+        .join(Concept, Concept.id == TermConcept.conceptId)
+        .where(Concept.type == MATERIAL, Concept.sensitivity == VISIBLE_SENSITIVITY)
+        .distinct()
+        .order_by(SharedTermCraft.termId)
+    )
+    return list(rows)

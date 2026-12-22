@@ -67,10 +67,10 @@ function ComparePicker({ idea, compared, onToggle, onClear }: { idea: IdeaView; 
   );
 }
 
-export function IdeaReading({ idea }: { idea: IdeaView }) {
+export function IdeaReading({ idea, asked }: { idea: IdeaView; asked: string | null }) {
   const pathname = usePathname();
-  const { params, reader } = useUrlSearch();
-  const compared = comparedSlugs(params.get(COMPARE_QUERY), idea.crafts);
+  const { params, known, reader } = useUrlSearch();
+  const compared = comparedSlugs(known ? params.get(COMPARE_QUERY) : asked, idea.crafts);
   const numbers = useMemo(() => listedSourceNumbers(idea.sources), [idea]);
   const choose = (next: readonly string[]) => window.history.replaceState(null, "", next.length > 0 ? `${pathname}?${COMPARE_QUERY}=${next.map(encodeURIComponent).join(",")}` : pathname);
 

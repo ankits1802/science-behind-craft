@@ -157,7 +157,10 @@ async def test_the_science_reads_leave_out_a_withdrawn_or_restricted_fact(sessio
     assert (facts.status_code, materials.status_code) == (200, 200)
     assert [fact["claimId"] for fact in facts.json()["facts"]] == [str(KUT_CLAIM)]
     assert shown(facts.text, NEVER_SHOWN) == []
-    assert "alum" in [material["key"] for material in materials.json()["materials"]]
+    counts = {one["key"]: one["craftCount"] for one in materials.json()["materials"]}
+    page = await read(session, "/api/shared-science/alum/crafts?offset=0", None)
+    assert page.status_code == 200
+    assert counts["alum"] == page.json()["craftCount"]
 
 
 async def test_a_term_summary_never_quotes_restricted_text_to_any_reader(

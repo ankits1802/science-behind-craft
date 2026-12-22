@@ -3,6 +3,7 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
+import { isReadingRoute } from "@/lib/readingRoutes";
 import { IDEA_CRAFTS_MIN, REQUIRED_ROLES, SCIENCE_FACTS_PATH, comparedSlugs, ideaFactIds, ideaView, materialView, partLabel, scienceFactsShape, sharedMaterialsShape, shownCrafts, toggledSlugs, type ScienceFacts } from "@/lib/scienceView";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
 import { parseShape } from "@/lib/shape";
@@ -113,4 +114,9 @@ test("the answers the backend writes are the ones the pages read", () => {
   const golden = JSON.parse(readFileSync(join(__dirname, "..", "..", "shared", "science.view.golden.json"), "utf8"));
   expect(parseShape(scienceFactsShape, golden.facts, "refuse")).toEqual(golden.facts);
   expect(parseShape(sharedMaterialsShape, golden.materials, "refuse")).toEqual(golden.materials);
+});
+
+test("a signed-out reader may open the science pages", () => {
+  expect(isReadingRoute("/science")).toBe(true);
+  expect(isReadingRoute("/science/alum")).toBe(true);
 });

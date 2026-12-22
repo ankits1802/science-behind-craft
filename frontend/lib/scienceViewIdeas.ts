@@ -101,8 +101,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
         slug: "Machilipatnam-Kalamkari",
         parts: [
           { roles: ["in", "out"], facts: ["24e38f05-f17d-59f4-bb30-05a059d283d1"] },
-          { roles: ["done"], facts: ["278fbf07-3721-50c9-95e1-8eae1778e016"] },
-          { roles: ["differs"], facts: ["c0655daf-f7d1-5b5b-a617-f70bdcc8db29"] }
+          { roles: ["done"], facts: ["278fbf07-3721-50c9-95e1-8eae1778e016"] }
         ]
       }
     ]

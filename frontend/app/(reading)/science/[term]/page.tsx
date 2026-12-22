@@ -7,6 +7,7 @@ import { isTermKey } from "@/lib/atlasSearch";
 import { serverIdea, serverMaterial } from "@/lib/scienceViewServer";
 
 type Params = { params: Promise<{ term: string }> };
+type Props = Params & { searchParams: Promise<{ compare?: string | string[] }> };
 
 async function read(params: Params["params"]) {
   const { term } = await params;
@@ -22,8 +23,10 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   return { title: found.idea ? found.idea.title : `${found.material.label} across crafts` };
 }
 
-export default async function ScienceTermPage({ params }: Params) {
+export default async function ScienceTermPage({ params, searchParams }: Props) {
   const found = await read(params);
   if (!found) notFound();
-  return found.idea ? <IdeaReading idea={found.idea} /> : <MaterialReading material={found.material} />;
+  if (!found.idea) return <MaterialReading material={found.material} />;
+  const { compare } = await searchParams;
+  return <IdeaReading idea={found.idea} asked={typeof compare === "string" ? compare : null} />;
 }
