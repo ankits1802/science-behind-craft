@@ -91,7 +91,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
         { craft: "Dabu-Hand-Block-Printing", claim: "6a0c8dd8-193c-5d06-bda4-558df593a75d", quote: "combining clay, beden, lime and natural gum", marks: ["Lime", "Gum", "Clay"] }
       ]
     },
-    photographs: { "Kutch-Ajrakh": "fd16ac24-a80e-57dc-8651-0a693d781ce8", "Kutch-Bandhani": "a76c188d-a677-5f9e-bc5c-0c1fff63735d" },
+    photographs: { "Kutch-Ajrakh": "fd16ac24-a80e-57dc-8651-0a693d781ce8", "Kutch-Bandhani": "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd" },
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520"], differs: ["a240ab02-a997-5cbf-af61-e6d70e5cfb18"] } },
       { slug: "Kutch-Bandhani", states: "out", cells: { in: ["9ae59d6e-a60f-5a12-9e95-f4a5977d6731"], done: ["b5e6be42-a346-5957-8baa-282d6321a173"], out: ["552a8945-3901-5532-90a3-2575ccb06547"] } },
