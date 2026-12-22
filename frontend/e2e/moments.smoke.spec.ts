@@ -9,7 +9,7 @@ const SLUGS = Object.keys(momentPages());
 const PHOTOS = SLUGS.filter((slug) => slug !== "Kutch-Ajrakh");
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 
-test.describe.configure({ mode: "serial" });
+test.describe.configure({ mode: "default", timeout: 180_000 });
 
 test.beforeEach(async ({ request }, testInfo) => {
   test.skip(testInfo.project.name !== "desktop", "the widths are set here");
@@ -69,10 +69,16 @@ for (const width of WIDTHS) {
     });
 
     test(`pictures of the vat moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
-      const page = await opened(browser, width, scheme);
-      await openMoment(page, "Kutch-Ajrakh").catch(() => undefined);
-      for (const phase of ["vat", "air", "rest"]) {
-        await expect(hero(page)).toHaveAttribute("data-vat-phase", phase, { timeout: 20_000 });
+      const page = await opened(browser, width, scheme, { reducedMotion: "reduce" });
+      await expect(async () => {
+        await page.goto("/?moment=Kutch-Ajrakh");
+        await expect(hero(page)).toHaveAttribute("data-vat-phase", "rest", { timeout: 3_000 });
+      }).toPass();
+      const play = hero(page).getByRole("button", { name: "Play again" });
+      for (const phase of ["vat", "lifted", "air", "rest"]) {
+        await play.click();
+        await expect(hero(page)).toHaveAttribute("data-vat-phase", phase);
+        await page.evaluate(() => window.scrollTo(0, 0));
         await keep(page, testInfo, `Kutch-Ajrakh-${width.viewport.width}-${scheme}-${phase}`);
       }
       await page.context().close();
