@@ -3,13 +3,14 @@
 import { useCallback, useEffect, useReducer, useRef, useState, type RefObject } from "react";
 
 import { motionAllowedNow } from "@/components/motion/useMotionAllowed";
-import { IN_VIEW_MARGIN, isPlaying, played, restingPlay } from "@/lib/playInView";
+import { IN_VIEW_MARGIN, isPlaying, played, restingPlay, type PlayOptions } from "@/lib/playInView";
 
 export type PlayInView = {
   at: number;
   playing: boolean;
   motion: boolean;
   choose: (at: number) => void;
+  release: () => void;
   toggle: () => void;
 };
 
@@ -17,8 +18,8 @@ export type BeatLength = (at: number) => number;
 
 const IN_VIEW = { rootMargin: IN_VIEW_MARGIN };
 
-export function usePlayInView(count: number, rest: number, watched: RefObject<Element | null>, beat: BeatLength): PlayInView {
-  const [state, dispatch] = useReducer(played, rest, restingPlay);
+export function usePlayInView(count: number, rest: number, watched: RefObject<Element | null>, beat: BeatLength, options?: PlayOptions): PlayInView {
+  const [state, dispatch] = useReducer(played, rest, (at) => restingPlay(at, options));
   const [chosen, setChosen] = useState(0);
   const length = useRef(beat);
   const playing = isPlaying(state, count);
@@ -52,5 +53,7 @@ export function usePlayInView(count: number, rest: number, watched: RefObject<El
 
   const toggle = useCallback(() => dispatch({ type: "toggle", motion: motionAllowedNow(), count }), [count]);
 
-  return { at: state.at, playing, motion: state.motion, choose, toggle };
+  const release = useCallback(() => dispatch({ type: "release" }), []);
+
+  return { at: state.at, playing, motion: state.motion, choose, release, toggle };
 }

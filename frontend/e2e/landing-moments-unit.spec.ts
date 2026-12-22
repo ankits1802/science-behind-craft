@@ -1,4 +1,4 @@
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
@@ -12,11 +12,12 @@ import { LANDING_CRAFT_SLUG, emptyLanding, landingContent } from "@/components/l
 import { heroMoments } from "@/components/landing/moments/heroMoment";
 import { momentView } from "@/components/landing/moments/momentLinks";
 import { MOMENTS, type PhotoDefinition } from "@/components/landing/moments/momentList";
-import { creditLine, photoMoment } from "@/components/landing/moments/resolveMoment";
+import { claimIdsOf, creditLine, frameOf, photoMoment } from "@/components/landing/moments/resolveMoment";
 import type { CraftPage } from "@/lib/craftPageContract";
 import { indiaDay, momentOfDay, nextWhole } from "@/lib/momentDay";
 
 import { rawPage } from "./craftPageFixture";
+import { momentPage } from "./momentFixtures";
 import { FRONTEND } from "./moduleGraph";
 
 const PHOTOS = MOMENTS.filter((moment): moment is PhotoDefinition => moment.kind === "photos");
@@ -30,7 +31,8 @@ function pageFor(definition: PhotoDefinition, level = "PROVISIONAL"): CraftPage 
   const cited = base.claims.find((claim) => claim.citations.length > 0)!;
   const source = { ...base.sources[0], id: OWN_SOURCE };
   const citations = [{ ...cited.citations[0], sourceId: OWN_SOURCE }];
-  return { ...base, sources: [source], claims: [{ ...cited, id: definition.claimId, level, text: SENTENCE, citations } as CraftPage["claims"][number]] };
+  const claims = claimIdsOf(definition).map((id) => ({ ...cited, id, level, text: SENTENCE, citations }) as CraftPage["claims"][number]);
+  return { ...base, sources: [source], claims };
 }
 
 const reading = (broken: readonly string[] = []) => async (slug: string) => {
@@ -138,4 +140,35 @@ test("the vat moment keeps its citations among the other days", async () => {
   expect(section).toContain("vat-tint");
   expect(section).toContain("kv-cite");
   expect(section).toContain("Next moment");
+});
+
+function jpegSize(path: string): [number, number] {
+  const bytes = readFileSync(path);
+  for (let at = 2; at < bytes.length; at += 2 + bytes.readUInt16BE(at + 2)) {
+    const marker = bytes[at + 1];
+    if (marker >= 0xc0 && marker <= 0xc3) return [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)];
+  }
+  throw new Error(`${path} states no size`);
+}
+
+test("a moment's stills have the sizes recorded for them and share a shape", () => {
+  for (const definition of PHOTOS) {
+    for (const step of definition.steps) {
+      const file = definition.credits[step.picture].files.find((name) => name.includes("-960."))!;
+      expect(jpegSize(join(FRONTEND, "public", "monographs", definition.folder, "img", file)), step.picture).toEqual([...step.size]);
+    }
+    const steps = definition.steps.map((step) => ({ width: step.size[0], height: step.size[1] }));
+    const frame = frameOf(steps);
+    for (const step of steps) expect(Math.abs(step.width / step.height / frame.ratio - 1), definition.slug).toBeLessThan(0.15);
+    expect(frame.width).toBeLessThanOrEqual(Math.min(...steps.map((step) => step.width)));
+  }
+});
+
+test("every moment is whole from the stored facts the smoke run serves", () => {
+  for (const definition of PHOTOS) {
+    const moment = photoMoment(momentPage(definition.slug), definition);
+    expect(moment?.sentences.map((sentence) => sentence.id), definition.slug).toEqual(claimIdsOf(definition));
+  }
+  const ajrakh = landingContent(momentPage(LANDING_CRAFT_SLUG), (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
+  expect(ajrakh.vat).not.toBeNull();
 });

@@ -213,11 +213,63 @@
     gap: 12px;
   }
 
+  .kv-moment-card {
+    display: contents;
+  }
+
+  .kv-moment-plate {
+    width: 100%;
+    overflow: hidden;
+    border-radius: var(--radius-plate);
+    background-color: var(--raised);
+    box-shadow: var(--shadow-label);
+    color: var(--ink-1);
+  }
+
+  .kv-moment-rail {
+    padding: 4px 12px 8px;
+  }
+
   .kv-moment-frame {
+    position: relative;
     display: grid;
     width: 100%;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: minmax(0, 1fr);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+
+  .kv-moment-light {
+    position: absolute;
+    border: 2px solid var(--photo-ink-1);
+    border-radius: var(--radius-card);
+    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--photo-focus-ring) 55%, transparent);
+    pointer-events: none;
+  }
+
+  .kv-moment-light > b {
+    position: absolute;
+    inset-block-end: 100%;
+    inset-inline-start: -2px;
+    padding: 2px 8px;
+    border-radius: var(--radius-control);
+    background-color: var(--raised);
+    color: var(--ink-1);
+    font-family: var(--font-ui);
+    font-size: var(--text-caption);
+    line-height: 1.3;
+  }
+
+  .kv-moment-sentence {
+    display: block;
+    color: var(--ink-2);
+  }
+
+  .kv-moment-sentence + .kv-moment-sentence {
+    margin-top: 6px;
+  }
+
+  .kv-moment-sentence[data-current] {
+    color: var(--ink-1);
   }
 
   .kv-moment-layer {
@@ -238,12 +290,32 @@
   }
 
   .kv-moment-layer .kv-photo img {
-    object-fit: contain;
+    object-fit: cover;
   }
 
   @media (prefers-reduced-motion: no-preference) {
     :root:not([data-reduced-motion="true"]) .kv-moment-layer {
       transition: opacity var(--dur-oxidise) var(--ease-inout);
+    }
+
+    :root:not([data-reduced-motion="true"]) .kv-moment-light {
+      transition-duration: var(--dur-dip);
+      transition-property: inset, width, height;
+      transition-timing-function: var(--ease-inout);
+    }
+  }
+
+  @media print {
+    .kv-moment-layer {
+      opacity: 0;
+    }
+
+    .kv-moment-layer:last-of-type {
+      opacity: 1;
+    }
+
+    .kv-moment-light {
+      display: none;
     }
   }
 
@@ -292,8 +364,11 @@
       display: contents;
     }
 
-    .kv-hero[data-moment] .kv-moment-frame {
+    .kv-hero[data-moment] .kv-moment-plate {
       order: -1;
+      width: auto;
+      margin-inline: calc(-1 * var(--space-4));
+      border-radius: 0;
     }
   }
 
@@ -310,12 +385,24 @@
     }
 
     .kv-hero[data-moment] .kv-hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
     }
 
     .kv-hero[data-moment] .kv-hero-side {
       width: 100%;
       align-items: flex-end;
+    }
+
+    .kv-moment-card {
+      display: flex;
+      width: 100%;
+      flex-direction: column;
+    }
+
+    .kv-hero[data-moment] .kv-hero-label {
+      width: 100%;
+      border-start-start-radius: 0;
+      border-start-end-radius: 0;
     }
   }
 

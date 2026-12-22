@@ -67,7 +67,7 @@ export function exampleLine(name: string): string {
 export function HowToRead({ content }: { content: LandingContent }) {
   const moment = useShown()?.slot?.moment ?? null;
   const demo = content.demo;
-  const sources = useMemo(() => (moment ? sourcesInOrder([moment.sentence, demo], [...moment.sources, ...content.sources]) : content.sources), [moment, demo, content.sources]);
+  const sources = useMemo(() => (moment ? sourcesInOrder([...moment.sentences, demo], [...moment.sources, ...content.sources]) : content.sources), [moment, demo, content.sources]);
   const cite = useCiteMaps(sources);
   if (!demo) return null;
   const entries = citationCluster(demo.citations, cite.numbers, cite.sourcesById).entries;

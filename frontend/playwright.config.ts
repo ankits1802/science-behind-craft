@@ -1,6 +1,7 @@
 import { defineConfig, devices, type Project } from "@playwright/test";
 
 import { DESKTOP, SCHEMES, SMALL_PHONE, TABLET, WIDE, contextOptions, type Scheme, type Width } from "./e2e/production/matrix";
+import { SMOKE_REVALIDATE_SECRET } from "./e2e/momentFixtures";
 import { captureLooks, captureProjectName, type CaptureLook } from "./e2e/capture/captureParts";
 
 const BASE_URL = process.env.E2E_BASE_URL ?? "http://localhost:3000";
@@ -76,7 +77,8 @@ export default defineConfig({
           command: "npm run start",
           url: BASE_URL,
           reuseExistingServer: false,
-          timeout: 120_000
+          timeout: 120_000,
+          env: { WEB_REVALIDATE_SECRET: SMOKE_REVALIDATE_SECRET }
         }
       : undefined
 });

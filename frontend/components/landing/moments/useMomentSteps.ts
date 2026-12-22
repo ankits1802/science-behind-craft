@@ -1,43 +1,41 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState, type RefObject } from "react";
 
-import { motionAllowedNow } from "@/components/motion/useMotionAllowed";
+import { usePlayInView } from "@/components/motion/usePlayInView";
 import { parseDuration } from "@/lib/motion";
-import { wrapped } from "@/lib/momentDay";
 
-export type MomentSteps = { at: number; armed: boolean; show: (step: number) => void; play: () => void };
+export type MomentSteps = { at: number; armed: boolean; ready: boolean; playing: boolean; show: (step: number) => void; toggle: () => void };
 
-export function useMomentSteps(count: number): MomentSteps {
-  const [at, setAt] = useState(count - 1);
+const beat = () => parseDuration(getComputedStyle(document.documentElement).getPropertyValue("--dur-vat"));
+
+function arrived(image: HTMLImageElement): Promise<void> {
+  if (image.complete && image.naturalWidth > 0) return Promise.resolve();
+  return new Promise((resolve) => image.addEventListener("load", () => resolve(), { once: true }));
+}
+
+export function useMomentSteps(count: number, watched: RefObject<HTMLElement | null>): MomentSteps {
+  const play = usePlayInView(count, count - 1, watched, beat, { once: true, held: true });
   const [armed, setArmed] = useState(false);
-  const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
+  const [ready, setReady] = useState(false);
+  const { release } = play;
 
-  const stop = useCallback(() => {
-    timers.current.forEach(clearTimeout);
-    timers.current = [];
-  }, []);
-
-  useEffect(() => stop, [stop]);
-
-  const show = useCallback(
-    (step: number) => {
-      stop();
-      setArmed(true);
-      setAt(step);
-    },
-    [stop]
-  );
-
-  const play = useCallback(() => {
-    if (!motionAllowedNow()) {
-      show(wrapped(at + 1, count));
-      return;
+  useEffect(() => {
+    let live = true;
+    const pictures = () => [...(watched.current?.querySelectorAll("img") ?? [])];
+    if (!armed) {
+      void Promise.all(pictures().map(arrived)).then(() => live && setArmed(true));
+    } else {
+      void Promise.all(pictures().map(arrived)).then(() => {
+        if (!live) return;
+        setReady(true);
+        release();
+      });
     }
-    show(0);
-    const beat = parseDuration(getComputedStyle(document.documentElement).getPropertyValue("--dur-vat"));
-    for (let step = 1; step < count; step += 1) timers.current.push(setTimeout(() => setAt(step), step * beat));
-  }, [at, count, show]);
+    return () => {
+      live = false;
+    };
+  }, [armed, watched, release]);
 
-  return { at, armed, show, play };
+  return { at: play.at, armed, ready, playing: play.playing, show: play.choose, toggle: play.toggle };
 }
