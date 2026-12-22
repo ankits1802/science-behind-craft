@@ -12,9 +12,10 @@ from sqlalchemy import ColumnElement, and_, exists, or_, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import ExternalFailure
-from app.models import ClaimSource, FieldRecording, Source, SourceUpkeep
+from app.models import ClaimSource, Source, SourceUpkeep
 from app.research.fetcher import Fetcher, FetchRefused, FetchRequest
 from app.research.quotes import match_key, quote_found
+from app.retrieval.field_scope import portal_field_sources
 
 from .candidate_sources import read_title
 from .source_titles import retitle_misread
@@ -155,7 +156,7 @@ async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> li
         .outerjoin(SourceUpkeep, SourceUpkeep.sourceId == Source.id)
         .where(
             Source.url.startswith(HTTPS_PREFIX),
-            Source.id.not_in(select(FieldRecording.sourceId)),
+            ~portal_field_sources(),
             exists().where(ClaimSource.sourceId == Source.id),
             _due(now),
         )

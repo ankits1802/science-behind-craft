@@ -80,7 +80,7 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
 
 ### 1. Quotes
 
-- **A field recording's `Source` is not re-checked here** (decision 0294): the field voices sync
+- **A portal field recording's `Source` is not re-checked here** (decision 0294): the field voices sync
   judges its quotes against the transcript each time the recording changes (`field-voices.md`).
 
 - **Which sources:** every source with an `https://` address cited by at least one claim, never

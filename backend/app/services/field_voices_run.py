@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import logging
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -13,12 +14,15 @@ from app.research.embedding import TextEmbedder
 from app.services.field_voices_images import ImageCopier
 from app.services.field_voices_ledger import OpenSession, SqlFieldVoicesLedger
 from app.services.field_voices_reader import field_voices_reader, image_hosts
+from app.services.field_voices_report import FactTally, flood_warning
 from app.services.field_voices_store import ApplyContext
 from app.services.field_voices_sync import PortalReport, SyncClock, sync_portal
 from app.services.object_store import ObjectStore, object_store
 from app.services.portal_craft_feed import PORTALS
 
 __all__ = ["FieldVoicesRun", "run_field_voices"]
+
+logger = logging.getLogger(__name__)
 
 
 @dataclass
@@ -31,8 +35,21 @@ class FieldVoicesRun:
     def ok(self) -> bool:
         return self.error is None and all(portal.as_dict()["ok"] for portal in self.portals)
 
+    def facts(self) -> FactTally:
+        tally = FactTally()
+        for portal in self.portals:
+            for stream in portal.streams:
+                tally.add(stream.facts.changes())
+        return tally
+
     def as_dict(self) -> dict[str, Any]:
+        total = self.facts().as_dict()["total"]
+        warning = flood_warning(total)
+        if warning:
+            logger.error(warning)
         return {
+            "warning": warning,
+            "facts": total,
             "ok": self.ok,
             "enabled": self.enabled,
             "error": self.error,

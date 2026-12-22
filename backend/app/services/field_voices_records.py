@@ -23,7 +23,7 @@ from app.services.field_voices_credit import (
     span_locator,
     workshop_line,
 )
-from app.services.field_voices_items import FeedArea, FeedPerson, Segment, Speaker, TranscriptItem
+from app.services.field_voices_items import FeedPerson, Segment, TranscriptItem
 from app.services.source_identity import with_identity
 
 __all__ = [
@@ -35,7 +35,6 @@ __all__ = [
     "recording_plan",
     "sentences_within",
     "source_values",
-    "speaker_labels",
 ]
 
 QUOTE_MIN_CHARS = 40
@@ -75,7 +74,6 @@ class RecordingPlan:
     segments: tuple[PlannedSegment, ...]
     chunks: tuple[SourceChunk, ...]
     text_sha256: str
-    labels: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -100,7 +98,6 @@ def recording_plan(item: TranscriptItem, *, portal: str) -> RecordingPlan:
         workshop_line=workshop,
         segments=segments,
         chunks=(*_quote_chunks(segments), *_window_chunks(segments, labels)),
-        labels=tuple(labels.values()),
         text_sha256=hashlib.sha256("\n".join(s.text for s in segments).encode("utf-8")).hexdigest(),
     )
 
@@ -208,20 +205,15 @@ def _planned(segment: Segment, person: FeedPerson | None, role: str | None, *, t
     )
 
 
-def speaker_labels(
-    speakers: Sequence[Speaker], people: Sequence[FeedPerson], *, craft: str, area: FeedArea | None
-) -> dict[str, str]:
-    known = {person.id: person for person in people}
+def _speaker_labels(item: TranscriptItem) -> dict[str, str]:
+    people = _people(item)
+    craft = item.crafts[0].name
     labels: dict[str, str] = {}
-    for speaker in speakers:
-        person = known.get(speaker.person_id) if speaker.person_id else None
-        named = person_line(Credited(person, craft, area)) if person else None
+    for speaker in item.speakers:
+        person = people.get(speaker.person_id) if speaker.person_id else None
+        named = person_line(Credited(person, craft, item.area)) if person else None
         labels[speaker.key] = named or speaker.label
     return labels
-
-
-def _speaker_labels(item: TranscriptItem) -> dict[str, str]:
-    return speaker_labels(item.speakers, item.people, craft=item.crafts[0].name, area=item.area)
 
 
 def _quote_chunks(segments: Sequence[PlannedSegment]) -> list[SourceChunk]:

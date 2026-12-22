@@ -89,14 +89,21 @@ def page_of(stream: str, view: str, cursor: str | None, changes: list[dict[str, 
     return parse_page(payload, portal=FR, asked=(stream, view, cursor))
 
 
-async def gone_page(session: AsyncSession, stream: str, item_id: str) -> FieldVoicesPage:
+async def gone_page(
+    session: AsyncSession,
+    stream: str,
+    item_id: str,
+    *,
+    reason: str = "WITHDRAWN",
+    successor: str | None = None,
+) -> FieldVoicesPage:
     row = await session.get(FieldVoiceStream, (FR, stream.upper()))
     tombstone = {
         "state": "GONE",
         "id": item_id,
         "updatedAt": "2026-11-18T02:59:00.000001Z",
-        "reason": "WITHDRAWN",
-        "successorId": None,
+        "reason": reason,
+        "successorId": successor,
     }
     return page_of(stream, "gone", row.goneCursor if row else None, [tombstone])
 

@@ -22,10 +22,10 @@ from app.models import (
 )
 from app.retrieval.indexing import replace_planned_chunks
 from app.services.field_voices_feed import TRANSCRIPTS, Live, stream_digest
-from app.services.field_voices_items import FeedArea, FeedCraft, FeedPerson, Speaker, TranscriptItem
-from app.services.field_voices_recheck import recheck_quoted_claims, withdraw_source_claims
-from app.services.field_voices_records import RecordingPlan, recording_plan, source_values, speaker_labels
-from app.services.field_voices_view import craft_name_of
+from app.services.field_voices_items import FeedCraft, TranscriptItem
+from app.services.field_voices_recheck import recheck_quoted_claims
+from app.services.field_voices_records import RecordingPlan, recording_plan, source_values
+from app.services.field_voices_report import FactChange
 
 __all__ = [
     "CRAFT_CHAIN_MAX",
@@ -41,7 +41,6 @@ __all__ = [
     "resolve_crafts",
     "stored_digest",
     "stream_row",
-    "withdraw_recording",
 ]
 
 CRAFT_CHAIN_MAX = 10
@@ -60,7 +59,7 @@ class ApplyContext:
 @dataclass(frozen=True)
 class AppliedRecording:
     source_id: uuid.UUID
-    claim_ids: tuple[uuid.UUID, ...]
+    facts: tuple[FactChange, ...]
 
 
 @dataclass(frozen=True)
@@ -130,7 +129,6 @@ async def apply_transcript(
         existing.hiddenAt = None
         return None
     plan = recording_plan(item, portal=portal)
-    labels = (*plan.labels, *(_stored_labels(existing) if existing is not None else ()))
     source_id = await _upsert_source(session, plan, change, portal=portal, context=context)
     crafts = await resolve_crafts(session, portal, item.crafts)
     await _upsert_recording(session, change, plan, portal=portal, context=context, crafts=crafts)
@@ -138,24 +136,9 @@ async def apply_transcript(
     if existing is not None:
         await session.execute(delete(Chunk).where(Chunk.sourceId == source_id))
     await replace_planned_chunks(session, source_id, plan.chunks)
-    claims: tuple[uuid.UUID, ...] = ()
-    if existing is not None:
-        claims = await recheck_quoted_claims(session, source_id, labels=labels, now=context.now)
+    facts = await recheck_quoted_claims(session, source_id, media_id=item.id, now=context.now)
     await _relink(session, recording_id, crafts.craft_ids)
-    return AppliedRecording(source_id, claims)
-
-
-async def withdraw_recording(session: AsyncSession, portal: str, media_id: str) -> tuple[uuid.UUID, ...]:
-    source_id = await session.scalar(
-        select(FieldRecording.sourceId).where(
-            FieldRecording.portal == portal, FieldRecording.portalMediaId == media_id
-        )
-    )
-    if source_id is None:
-        return ()
-    claims = await withdraw_source_claims(session, source_id)
-    await session.execute(delete(Source).where(Source.id == source_id))
-    return claims
+    return AppliedRecording(source_id, facts)
 
 
 async def stored_digest(session: AsyncSession, model: Any, portal: str) -> tuple[int, str]:
@@ -174,17 +157,6 @@ async def hide_stored(session: AsyncSession, model: Any, portal: str, now: datet
 def reading_url(context: ApplyContext, recording_id: uuid.UUID) -> str | None:
     base = (context.web_base or "").rstrip("/")
     return f"{base}{READING_PATH.format(id=recording_id)}" if base.startswith("https://") else None
-
-
-def _stored_labels(recording: FieldRecording) -> tuple[str, ...]:
-    area = recording.context.get("area")
-    labels = speaker_labels(
-        [Speaker.model_validate(speaker) for speaker in recording.speakers],
-        [FeedPerson.model_validate(person) for person in recording.people],
-        craft=craft_name_of(recording.context),
-        area=FeedArea.model_validate(area) if area else None,
-    )
-    return tuple(labels.values())
 
 
 async def _end_of_chain(
@@ -214,6 +186,7 @@ async def _upsert_source(
     )
     statement = insert(Source).values(id=source_id, **values)
     await session.execute(statement.on_conflict_do_update(index_elements=[Source.id], set_=values))
+    await session.get(Source, source_id, populate_existing=True)
     return source_id
 
 

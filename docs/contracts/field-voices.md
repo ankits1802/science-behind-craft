@@ -142,7 +142,8 @@ says, in both portals and in KalaVigyan:
    bank details; passwords, sessions, two-step codes and every other account credential.
 
 Both streams carry tombstones, so a record deleted, withdrawn, replaced or merged in a portal
-leaves KalaVigyan at its next sync.
+leaves public reading at KalaVigyan's next sync. Only a consent withdrawal (`WITHDRAWN`) erases the
+words a transcript gave a fact (How KalaVigyan withdraws).
 
 ## Why peer routes (kept)
 
@@ -333,7 +334,7 @@ deletion or withdrawal made since the last refresh is a tombstone before KalaVig
 | `updatedAt` | the ledger stamp (below), strictly increasing in the stream's order |
 | `revision` | the first 32 hex characters of SHA-256 over the item as sent, without `state`, `revision`, `updatedAt`, `image.url` and `image.expiresAt`, serialised as `json.dumps(item, sort_keys=True, separators=(",", ":"), ensure_ascii=False)` in UTF-8; KalaVigyan recomputes it and refuses a page where it differs |
 | `reason` | `DELETED` (the record or the media is gone, removed, rejected, or its session, workshop, design workshop or stage row deleted, or a linked artisan deleted without a merge), `WITHDRAWN` (a refusal above), `REPLACED` (a take replaced by another: the old `QuestionnaireRecording` soft-removed with the reason "replaced by …"), `MERGED` (an image whose content is the same as another listed image), `UNLISTED` (no longer meets a listing rule: lost its transcript, every craft or every placement, or became a legal-floor image) |
-| `successorId` | for `REPLACED` and `MERGED`: the item that takes its place, else null |
+| `successorId` | for `REPLACED` and `MERGED`: the item that takes its place, else null. What KalaVigyan does with each reason: How KalaVigyan withdraws |
 
 ### The ledger behind the pages (new, portal side)
 
@@ -790,6 +791,11 @@ take far longer than a release may wait. For each portal, then each stream:
 
 The script prints one JSON line per run (per portal and stream: pages, live applied, gone applied,
 images stored, refused pages, `portalScrubMisses`) and exits 1 when any stream failed.
+It also carries `facts`, the facts `kept`, `repointed`, `held`, `restored`, `erased` and `standing`
+(a citation failed, the fact stands on another source), in total and per stream and recording;
+`pageRefresh` per stream (`pages`, `unrefreshed`, `reason`), a page not refreshed failing its
+stream; and `warning`, set when one run holds at least 20 facts and more than a tenth of those it
+rechecked. The run does not stop for it.
 
 ## How KalaVigyan stores, links, cites and shows it (built)
 
@@ -1022,37 +1028,57 @@ every reading until its own decision shows it:
 
 ## How KalaVigyan withdraws (changed)
 
-- **A tombstone** (`DELETED`, `WITHDRAWN`, `REPLACED`, `MERGED`, `UNLISTED`) withdraws the item at
-  once: its segments, chunks, `Source`, craft links, citations, the image copy, its object and its
-  `MediaRef` are deleted, and a claim that cites only it is erased (decision 0294): its row and
-  review history stay, its `text` becomes "Withdrawn with its recording.", its status `WITHDRAWN`,
-  its translations and candidate checks are deleted, its value, level reason,
-  `differsOn`, embedding and `createdById` are cleared, and one `ReviewEvent` is added
-  (`SYSTEM` actor `field_voices_withdrawal`). A claim with another source keeps standing on it; knowledge pieces and stored explainers that hold
-  it are rebuilt without it, and a saved explainer that quoted it says a quote was withdrawn. For
-  `REPLACED` and `MERGED` nothing else changes: the successor arrives as its own live change.
+- **A tombstone** takes the item out of every public reader at the sync that reads it: its
+  segments, chunks and craft links are deleted, and knowledge pieces and stored explainers that hold
+  it are rebuilt without it. An image's `FieldImage`, copy, object and `MediaRef` are deleted for
+  every reason. What happens to the facts citing a recording depends on the reason:
+
+  | Reason | The facts citing the recording |
+  |---|---|
+  | `WITHDRAWN` (consent) | The `Source` goes with every citation of it, and every `SuppliedSource` of the recording's page or `Source`. A claim nothing else cites is erased: its row and review history stay, its `text` becomes "Withdrawn with its recording.", its status `WITHDRAWN`, its translations and candidate checks are deleted, its value, level reason, `differsOn`, embedding and `createdById` are cleared, and one `ReviewEvent` is added (`SYSTEM`, `field_voices_withdrawal`). A claim another source cites keeps standing on it. The same applies to the citations still waiting for this recording as a successor |
+  | `REPLACED`, `MERGED` | Each citation moves to the successor's `Source`: `PASS` with the successor's chunk and locator when the successor's transcript holds the quote, else `FAIL`, so the fact is held. A successor not yet stored: the facts are held on the old `Source`, and move when it arrives |
+  | `DELETED`, `UNLISTED`, absent from a re-read (`ABSENT`) | Held, never erased by the sync: a deletion may be a duplicate being tidied or a maker's wish, and only a person can tell. Listed for that person, who restores or erases each fact |
+
+  A held or waiting recording keeps its `Source` only while something cites it, marked
+  `RESTRICTED`, with `externalIds.fieldGone` `{portal, mediaId, reason, successorId, restored?}`;
+  no reader is shown a `RESTRICTED` source. Its quoted citations are `FAIL` with no chunk and one
+  `ReviewEvent` each (`SYSTEM`, `field_voices_recheck`); quote, claim text and history are untouched.
+  Listed again under the same id, the recording takes the `Source` back and its citations are
+  checked again. A supplied copy of a held recording's page stays stored: only its supplier and the
+  gates read it. A tombstone read a second time changes nothing.
+- **A person decides a held fact:** `GET /api/field-voices/held-facts` (Admins) lists the held
+  facts whose recording is no longer listed, with the quote and the reason; `POST
+  /api/field-voices/held-facts/{claimId}` `{decision: RESTORE|ERASE}` (Master Admins, audited
+  `field_voices.held_fact`). `RESTORE` passes the citation, shows the `Source` without a page
+  address and adds a `ReviewEvent`; a later tombstone does not hold it again. `ERASE` erases the
+  claim as a withdrawal does (`systemActor` `field_voices_person`). The facts are also in the
+  `FACTS` review queue.
+- **What a withdrawal leaves:** the claim's row, subject and predicate; its review events, with any
+  note a reviewer typed; the `text` of a claim another source cites; quotes copied into stored
+  answers' citations, proposal payloads and knowledge pieces.
 - **A changed revision** replaces the stored item. The recording's chunks are deleted and made
   again (new ids, so no citation points at other text), and every quoted citation of its `Source`
   is checked again (`field_voices_recheck`, decision 0294), in this order:
   1. a `PASSAGE` chunk holds the quote: the citation takes its chunk and locator;
   2. the `WINDOW` chunks of one language, read in order as one text, hold it: the citation takes the
      chunk where it begins and keeps its own locator;
-  3. the stored turns, joined in order per language and without speakers' labels, hold it (a quote
-     running from one turn into the next; a speaker's label quoted with it is left out): the citation
-     keeps its own locator and takes the window of the turn where it begins, if one holds it; the
-     recording's whole English of a `TEXT` transcript is read the same way;
-  4. none of them holds it: a claim that another source cites loses this citation and stands on the
-     other. Otherwise the citation stays with its quote, `quoteCheck` `FAIL` and no chunk, so the
-     claim is held (`nightly-upkeep.md` 1a): no reader is shown it, it waits in the `FACTS` review
-     queue and as a `RESOURCE_FACT` task, and a source added with `propose_source` or the words
-     returning to the transcript lifts the hold.
+  3. the stored turns of one language, or the recording's whole English of a `TEXT` transcript,
+     hold it, a speaker's label of up to 600 characters ending in ": " being passed over where it
+     stands before the start of a turn: no list of past labels is kept, so any number of relabels
+     changes nothing. The citation keeps its own locator and takes the window of the turn where it
+     begins, if one holds it;
+  4. none of them holds it: the citation stays with its quote, `quoteCheck` `FAIL` and no chunk,
+     whether or not another source cites the claim. A claim with no other standing quote is held
+     (`nightly-upkeep.md` 1a): no reader is shown it, it waits in the `FACTS` review queue and as a
+     `RESOURCE_FACT` task, and a source added with `propose_source` or the words returning to the
+     transcript lifts the hold.
 
-  A verdict that changes adds a `ReviewEvent` (`SYSTEM` actor `field_voices_recheck`); none is edited
-  or deleted, and no claim is deleted. A citation with no quote is left as it is. The pages of the
-  claims touched are refreshed after the commit. The nightly quote re-check and the failed-quote
-  repair leave a recording's `Source` alone: only the sync judges a quote against a transcript. A
-  person re-keyed by `mergedIds` is re-keyed in every stored item's `people`, recordings' `speakers`
-  and images' `credits`.
+  A verdict that changes adds a `ReviewEvent` (`SYSTEM`, `field_voices_recheck`); none is edited or
+  deleted, and no claim or citation is deleted. A citation with no quote is left as it is. Each
+  sync also checks again the stored recordings holding a `FAIL` citation, changed or not. The
+  nightly quote re-check and the failed-quote repair leave a portal recording's `Source` alone: only
+  the sync judges a quote against a transcript. A person re-keyed by `mergedIds` is re-keyed in
+  every stored item's `people`, recordings' `speakers` and images' `credits`.
 - **Staleness:** nothing of a stream is served when its `lastContactAt` (a verified state and gone
   view) is older than 7 days; it shows again after the next good run. "Nothing" includes the claims
   written back from its recordings: a citation of a hidden, stale or unlinked recording is not
@@ -1162,7 +1188,7 @@ answers 404 and its streams are skipped.
 | Storage | migration `0027_field_voices` (the six tables, `ChunkAcl` `SIGNED_IN`, `MediaRef.objectKey`, `FieldImage.artisanLinked` with its index), `0080_stream_stamps_differs_on` (each view's last stamp on `FieldVoiceStream`), and `0097_chunk_kinds` (`Chunk.kind`, the windows marked `WINDOW`, decision 0179); `services/field_voices_store.py`, `field_voices_records.py`, `field_voices_image_store.py`, `field_voices_images.py`, `field_voices_photos.py`, `field_voices_credit.py` | `FieldVoiceStream.rereadFrom` and `seenAt` on both item tables mark a re-read after a digest mismatch, so items that read does not list are withdrawn at its end |
 | Images | the downloaded original passes the malware scan before Pillow opens it (decision 0245: a found signature refuses its page, a scanner that does not answer stops the pictures stream for that run unread and uncounted as refused); the neutral copy is made again in KalaVigyan (orientation applied, re-encoded, no metadata) and stored at `naming.field_voice_key` | `MediaRef.imageUrl` and `pageUrl` are the stable `/api/field-voices/images/{id}` route, which answers 302 to a fresh 15-minute presigned URL; reads never presign. `objectKey` names the stored copy for the cascade. `services/field_voices_illustrations.py` links each applied image to the claims its caption and labels name (above); `media_ref_store.unshown_field_media` keeps a field image not shown away from every sentence, and `field_media` keeps every field image out of the craft page's own pictures |
 | Retrieval | `retrieval/field_scope.py` adds the chunks of shown field recordings of the craft to stored-knowledge chunk retrieval, and `withheld_field_sources` (recordings hidden, stale or linked to no craft) is left out of `claim_conditions` (through `citation_access.reader_fact`), `citation_access.reader_citations` and `chunk_conditions`; `composer/candidates.field_candidate` offers each as an `EVIDENCE` candidate labelled "field interview: …"; `services/field_voices_citations.py` turns a cited passage into the write-back's document (`field_hit_documents`, shared by the answer's write-back and the artisan seat's), so the sentence becomes a `PROVISIONAL` claim citing the recording's `Source` and chunk | answers read `PUBLIC` quote chunks only (the stored pack is read with `OPEN_CHUNK_ACLS`). The rubric's limit is enforced by `write_back_plan`, which cannot tell which facet a sentence is about: a sentence citing only field interviews is written back only when every facet the section planned is `PROCESS`, `MATERIALS`, `DESIGN` or `ECONOMICS` (by `CONCEPT_TYPE_DISCIPLINES`), filed under the first such facet; a sentence citing field interviews beside other sources is filed under the facet of its first other source and, when that facet is of another discipline, written back only when an other source is A or B |
-| Withdrawal | `field_voices_store.withdraw_recording`, `field_voices_recheck` (`withdraw_source_claims`, `recheck_quoted_claims`); `services/field_voices_readback.py` (`current_field_voices`), applied wherever a stored explainer is read: the explainer versions and their exports and lesson packs, the quiz, Listen and film mode | a stored explainer is filtered when it is read, not rewritten: a citation of a portal interview is shown only while its recording is shown and its claim still cites it with a quote that has not failed; a prose sentence carrying such a citation is dropped, any other block carrying one is dropped, images left illustrating no cited claim go, the sources are renumbered, and a section left with nothing is shown `EMPTY` with "A field interview this section quoted is no longer shown."; an explainer left with no ready section is not shown. A section only partly affected carries `withdrawn`, the count of sentences and artisan quotes taken out of it, and the reader sees "A field interview this section quoted is no longer shown, so one passage was taken out." (or "N passages") under it (`docs/contracts/explainer.md`, decision 0156) |
+| Withdrawal | `field_voices_gone` (`withdraw_recording`, `adopt_predecessors`), `field_voices_recheck`, `field_voices_held_facts` and `api/routes/field_voices_held_facts.py`, `field_voices_report`; `services/field_voices_readback.py` (`current_field_voices`), applied wherever a stored explainer is read: the explainer versions and their exports and lesson packs, the quiz, Listen and film mode | a stored explainer is filtered when it is read, not rewritten: a citation of a portal interview is shown only while its recording is shown and its claim still cites it with a quote that has not failed; a prose sentence carrying such a citation is dropped, any other block carrying one is dropped, images left illustrating no cited claim go, the sources are renumbered, and a section left with nothing is shown `EMPTY` with "A field interview this section quoted is no longer shown."; an explainer left with no ready section is not shown. A section only partly affected carries `withdrawn`, the count of sentences and artisan quotes taken out of it, and the reader sees "A field interview this section quoted is no longer shown, so one passage was taken out." (or "N passages") under it (`docs/contracts/explainer.md`, decision 0156) |
 | Craft page | `voices` (`PageVoice`: the `VoiceQuote` of `research/voices.py` with `stage`, `citation`, `recordingId`), `fieldPhotos` (`PageFieldPhoto`), `fieldVoicesTotal {quotes, images}`; each quote's `Source` is listed in `sources`; KalaVigyan testimony is merged from `services/testimony_store` | portal quotes and testimony are paged in one SQL order (`field_voices_view.quote_order`): newest recording or conversation first, then portal quotes before testimony, then the recording and the turn's position (testimony: approval time and id); a page loads only its own 25 rows. `recordedOn` is a partial date: `YYYY-MM-DD` for portal quotes, `YYYY-MM` for testimony. The web draws the first page of the list route, not these fields (`components/craft/FieldVoicesPart`, Craft pages above; decision 0156) |
 | Reading | `GET /api/crafts/{slug}/field-voices?kind=quotes|images&cursor=<offset>` (public, 25 a page), `GET /api/field-voices/recordings/{id}` (public since decision 0097), `GET /api/field-voices/images/{id}` (public 302), web page `/voices/<id>` | the list cursor is the offset of the page, a multiple of 25 |
 | Held images | `FieldImage.artisanLinked`; `models/field_photo_reviews.py` (`FieldPhotoReview`, `FieldPhotoScreen`, migration `0054_field_photo_reviews`); `services/field_photo_scope.py`, `field_photo_screens.py`, `field_photo_decisions.py`, `field_photo_crops.py`, `field_photo_queue.py`, `field_photo_items.py`, `field_voices_held.py`; `api/routes/field_photo_reviews.py` and `field_voices_held.py`; the web's `/admin/field-photos` | decided one photograph at a time (decision 0112); the setting is the master kill switch |

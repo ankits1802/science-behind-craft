@@ -1,164 +1,228 @@
 from __future__ import annotations
 
+import re
 import uuid
-from collections.abc import Sequence
+from collections.abc import Iterator, Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from itertools import groupby
 
-from sqlalchemy import delete, select
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models import Chunk, ClaimSource, FieldRecording, FieldSegment, ReviewEvent
-from app.research.quotes import quote_key, quote_occurs, spans_in_key
+from app.research.quotes import occurs_in_key, quote_key, quote_occurs, spans_in_key
 from app.research.retrieval import PASSAGE_CHUNK_KIND, WINDOW_CHUNK_KIND
 from app.retrieval.citation_access import FAILED_QUOTE
 
-from .testimony_claims import erase_claims
+from .claim_holds import held_claim_ids
+from .field_voices_report import HELD, KEPT, REPOINTED, RESTORED, STANDING, FactChange
 
 __all__ = [
     "RECHECK_ACTOR",
-    "WITHDRAWAL_ACTOR",
-    "WITHDRAWN_TEXT",
+    "fail_citation",
     "recheck_quoted_claims",
-    "withdraw_source_claims",
+    "repoint_citations",
+    "settled_changes",
 ]
 
 RECHECK_ACTOR = "field_voices_recheck"
-WITHDRAWAL_ACTOR = "field_voices_withdrawal"
-WITHDRAWN_TEXT = "Withdrawn with its recording."
 PASSED_QUOTE = "PASS"
-HELD_NOTE = "The quoted words are no longer in the recording's transcript, so this citation failed."
+GONE_NOTE = "The quoted words are no longer in the recording's transcript, so this citation failed."
 RESTORED_NOTE = "The quoted words are in the recording's transcript again, so this citation passed."
+MOVED_NOTE = "The recording was replaced, and the successor's transcript holds the quoted words."
+MOVED_FAILED_NOTE = "The recording was replaced, and the successor's transcript lacks the quoted words."
+LABEL_END = ": "
+LABEL_MAX_CHARS = 600
 OPENING_CHARS = 60
-
-
-class _Stretch[Part]:
-    def __init__(self, parts: Sequence[tuple[Part, str]]) -> None:
-        self._parts = [(part, quote_key(text)) for part, text in parts]
-        self._key = " ".join(key for _, key in self._parts)
-
-    def starting(self, quote: str) -> Part | None:
-        spans = spans_in_key(quote, self._key)
-        if not spans:
-            return None
-        end = -1
-        for part, key in self._parts:
-            end += len(key) + 1
-            if spans[0][0] < end:
-                return part
-        return None
+WORD_START = re.compile(r"(?<= )\S")
+FAILED = "failed"
 
 
 @dataclass(frozen=True)
 class _Holding:
     chunk_id: uuid.UUID | None
-    locator: str | None = None
+    locator: str | None
+    passage: bool = False
+
+
+@dataclass(frozen=True)
+class _Turn:
+    key: str
+    chunk: Chunk | None
+
+
+class _Windows:
+    def __init__(self, chunks: Sequence[Chunk]) -> None:
+        self._parts = [(chunk, quote_key(chunk.text)) for chunk in chunks]
+        self._key = " ".join(key for _, key in self._parts)
+
+    def starting(self, quote: str) -> Chunk | None:
+        spans = spans_in_key(quote, self._key)
+        if not spans:
+            return None
+        end = -1
+        for chunk, key in self._parts:
+            end += len(key) + 1
+            if spans[0][0] < end:
+                return chunk
+        return None
+
+
+def _after_labels(words: str) -> Iterator[str]:
+    yield words
+    end = words.find(LABEL_END)
+    while 0 <= end <= LABEL_MAX_CHARS:
+        yield words[end + len(LABEL_END) :]
+        end = words.find(LABEL_END, end + 1)
+
+
+def _from_turn_start(quote: str, turns: Sequence[_Turn], index: int) -> bool:
+    if index >= len(turns):
+        return False
+    turn = turns[index].key
+    for words in _after_labels(quote):
+        if words and turn.startswith(words) and occurs_in_key(words, turn):
+            return True
+        if words.startswith(f"{turn} ") and _from_turn_start(words[len(turn) + 1 :], turns, index + 1):
+            return True
+    return False
+
+
+def _runs_on(quote: str, turns: Sequence[_Turn], index: int) -> bool:
+    turn = turns[index].key
+    for found in WORD_START.finditer(turn):
+        tail = turn[found.start() :]
+        if quote.startswith(f"{tail} ") and _from_turn_start(quote[len(tail) + 1 :], turns, index + 1):
+            return True
+    return False
+
+
+def _first_turn(quote: str, turns: Sequence[_Turn]) -> _Turn | None:
+    for index, turn in enumerate(turns):
+        if (
+            occurs_in_key(quote, turn.key)
+            or _from_turn_start(quote, turns, index)
+            or _runs_on(quote, turns, index)
+        ):
+            return turn
+    return None
 
 
 @dataclass(frozen=True)
 class _Transcript:
     passages: Sequence[Chunk]
-    windows: Sequence[Chunk]
-    spoken: Sequence[_Stretch[str]]
-    labels: Sequence[str]
+    windows: Sequence[_Windows]
+    turns: Sequence[Sequence[_Turn]]
 
     def holding(self, quote: str) -> _Holding | None:
         passage = next((chunk for chunk in self.passages if quote_occurs(quote, chunk.text)), None)
         if passage is not None:
-            return _Holding(passage.id, passage.locator)
-        for _, run in groupby(self.windows, key=lambda chunk: chunk.lang):
-            found = _Stretch([(chunk.id, chunk.text) for chunk in run]).starting(quote)
-            if found is not None:
-                return _Holding(found)
-        return self._spoken_holding(self._without_labels(quote))
-
-    def _spoken_holding(self, words: str) -> _Holding | None:
-        for stretch in self.spoken:
-            opening = stretch.starting(words)
-            if opening is not None:
-                start = quote_key(opening)[:OPENING_CHARS]
-                window = next((c for c in self.windows if start in quote_key(c.text)), None)
-                return _Holding(window.id if window else None)
+            return _Holding(passage.id, passage.locator, passage=True)
+        for run in self.windows:
+            chunk = run.starting(quote)
+            if chunk is not None:
+                return _Holding(chunk.id, chunk.locator)
+        words = quote_key(quote)
+        for turns in self.turns:
+            turn = _first_turn(words, turns) if words else None
+            if turn is not None:
+                chunk = turn.chunk
+                return _Holding(chunk.id, chunk.locator) if chunk else _Holding(None, None)
         return None
-
-    def _without_labels(self, quote: str) -> str:
-        for label in sorted(self.labels, key=len, reverse=True):
-            quote = quote.replace(f"{label}: ", "")
-        return quote
 
 
 async def recheck_quoted_claims(
-    session: AsyncSession, source_id: uuid.UUID, *, labels: Sequence[str], now: datetime
-) -> tuple[uuid.UUID, ...]:
-    transcript = await _stored_transcript(session, source_id, labels)
-    cites = list(
-        await session.scalars(
-            select(ClaimSource)
-            .where(ClaimSource.sourceId == source_id, ClaimSource.quote.is_not(None))
-            .order_by(ClaimSource.id)
-            .execution_options(populate_existing=True)
-        )
-    )
-    elsewhere = await _cited_elsewhere(session, source_id)
-    changed: list[uuid.UUID] = []
+    session: AsyncSession, source_id: uuid.UUID, *, media_id: str, now: datetime
+) -> tuple[FactChange, ...]:
+    cites = await _quoted_citations(session, source_id)
+    if not cites:
+        return ()
+    transcript = await _stored_transcript(session, source_id)
+    outcomes: list[tuple[uuid.UUID, str]] = []
     for cite in cites:
         holding = transcript.holding(cite.quote or "")
-        if holding is not None:
-            cite.chunkId = holding.chunk_id
-            cite.locator = holding.locator or cite.locator
-            if cite.quoteCheck != FAILED_QUOTE:
-                continue
-            _judge(session, cite, PASSED_QUOTE, RESTORED_NOTE, now)
-        elif cite.claimId in elsewhere:
-            await session.delete(cite)
-        elif cite.quoteCheck != FAILED_QUOTE:
-            cite.chunkId = None
-            _judge(session, cite, FAILED_QUOTE, HELD_NOTE, now)
-        else:
+        if holding is None:
+            if fail_citation(session, cite, now, GONE_NOTE):
+                outcomes.append((cite.claimId, FAILED))
             continue
-        changed.append(cite.claimId)
+        cite.chunkId = holding.chunk_id
+        if holding.passage or not cite.locator:
+            cite.locator = holding.locator or cite.locator
+        if cite.quoteCheck == FAILED_QUOTE:
+            _judge(session, cite, PASSED_QUOTE, now, RESTORED_NOTE)
+            outcomes.append((cite.claimId, RESTORED))
+        else:
+            outcomes.append((cite.claimId, KEPT))
     await session.flush()
-    return tuple(dict.fromkeys(changed))
+    return await settled_changes(session, media_id, outcomes)
 
 
-async def withdraw_source_claims(session: AsyncSession, source_id: uuid.UUID) -> tuple[uuid.UUID, ...]:
-    cited = list(
-        await session.scalars(
-            select(ClaimSource.claimId)
-            .where(ClaimSource.sourceId == source_id)
-            .distinct()
-            .order_by(ClaimSource.claimId)
+async def repoint_citations(
+    session: AsyncSession,
+    cites: Sequence[ClaimSource],
+    source_id: uuid.UUID,
+    *,
+    media_id: str,
+    now: datetime,
+) -> tuple[FactChange, ...]:
+    transcript = await _stored_transcript(session, source_id)
+    outcomes: list[tuple[uuid.UUID, str]] = []
+    for cite in cites:
+        holding = transcript.holding(cite.quote) if cite.quote else None
+        cite.sourceId = source_id
+        cite.chunkId = holding.chunk_id if holding else None
+        if holding is not None:
+            cite.locator = holding.locator or cite.locator
+            _judge(session, cite, PASSED_QUOTE, now, MOVED_NOTE)
+            outcomes.append((cite.claimId, REPOINTED))
+        elif cite.quote:
+            _judge(session, cite, FAILED_QUOTE, now, MOVED_FAILED_NOTE)
+            outcomes.append((cite.claimId, FAILED))
+    await session.flush()
+    return await settled_changes(session, media_id, outcomes)
+
+
+def fail_citation(session: AsyncSession, cite: ClaimSource, now: datetime, note: str) -> bool:
+    cite.chunkId = None
+    if cite.quoteCheck == FAILED_QUOTE:
+        return False
+    _judge(session, cite, FAILED_QUOTE, now, note)
+    return True
+
+
+async def settled_changes(
+    session: AsyncSession, media_id: str, outcomes: Sequence[tuple[uuid.UUID, str]]
+) -> tuple[FactChange, ...]:
+    held = await held_claim_ids(session, (claim_id for claim_id, _ in outcomes))
+    rank = (KEPT, REPOINTED, RESTORED, FAILED)
+    worst: dict[uuid.UUID, str] = {}
+    for claim_id, outcome in sorted(outcomes, key=lambda each: rank.index(each[1])):
+        worst[claim_id] = outcome
+    return tuple(
+        FactChange(
+            media_id, claim_id, (HELD if claim_id in held else STANDING) if outcome == FAILED else outcome
         )
+        for claim_id, outcome in worst.items()
     )
-    elsewhere = await _cited_elsewhere(session, source_id)
-    await erase_claims(
-        session,
-        [claim_id for claim_id in cited if claim_id not in elsewhere],
-        text=WITHDRAWN_TEXT,
-        actor=WITHDRAWAL_ACTOR,
-    )
-    await session.execute(delete(ClaimSource).where(ClaimSource.sourceId == source_id))
-    await session.flush()
-    return tuple(cited)
 
 
-async def _cited_elsewhere(session: AsyncSession, source_id: uuid.UUID) -> frozenset[uuid.UUID]:
-    here = select(ClaimSource.claimId).where(ClaimSource.sourceId == source_id)
-    rows = await session.scalars(
-        select(ClaimSource.claimId).where(ClaimSource.claimId.in_(here), ClaimSource.sourceId != source_id)
-    )
-    return frozenset(rows.all())
-
-
-def _judge(session: AsyncSession, cite: ClaimSource, verdict: str, note: str, now: datetime) -> None:
+def _judge(session: AsyncSession, cite: ClaimSource, verdict: str, now: datetime, note: str) -> None:
     cite.quoteCheck, cite.checkedAt = verdict, now
     session.add(ReviewEvent(claimId=cite.claimId, actorKind="SYSTEM", systemActor=RECHECK_ACTOR, note=note))
 
 
-async def _stored_transcript(
-    session: AsyncSession, source_id: uuid.UUID, labels: Sequence[str]
-) -> _Transcript:
+async def _quoted_citations(session: AsyncSession, source_id: uuid.UUID) -> list[ClaimSource]:
+    rows = await session.scalars(
+        select(ClaimSource)
+        .where(ClaimSource.sourceId == source_id, ClaimSource.quote.is_not(None))
+        .order_by(ClaimSource.id)
+        .execution_options(populate_existing=True)
+    )
+    return list(rows.all())
+
+
+async def _stored_transcript(session: AsyncSession, source_id: uuid.UUID) -> _Transcript:
     chunks = list(
         await session.scalars(
             select(Chunk)
@@ -167,6 +231,7 @@ async def _stored_transcript(
             .execution_options(populate_existing=True)
         )
     )
+    windows = [chunk for chunk in chunks if chunk.kind == WINDOW_CHUNK_KIND]
     segments = list(
         await session.execute(
             select(FieldSegment.text, FieldSegment.english)
@@ -175,13 +240,28 @@ async def _stored_transcript(
             .order_by(FieldSegment.position)
         )
     )
-    original = [(row.text, row.text) for row in segments]
-    english = [(row.english, row.english) for row in segments if row.english]
     whole = await session.scalar(select(FieldRecording.english).where(FieldRecording.sourceId == source_id))
-    recording_english = [(whole["text"], whole["text"])] if whole else []
+    spoken = [
+        [row.text for row in segments],
+        [row.english for row in segments if row.english],
+        [whole["text"]] if whole else [],
+    ]
     return _Transcript(
         passages=[chunk for chunk in chunks if chunk.kind == PASSAGE_CHUNK_KIND],
-        windows=[chunk for chunk in chunks if chunk.kind == WINDOW_CHUNK_KIND],
-        spoken=[_Stretch(original), _Stretch(english), _Stretch(recording_english)],
-        labels=labels,
+        windows=[_Windows(list(run)) for _, run in groupby(windows, key=lambda chunk: chunk.lang)],
+        turns=[_turns(texts, windows) for texts in spoken],
     )
+
+
+def _turns(texts: Sequence[str], windows: Sequence[Chunk]) -> list[_Turn]:
+    keys = [quote_key(chunk.text) for chunk in windows]
+    turns: list[_Turn] = []
+    at = 0
+    for key in (quote_key(text) for text in texts):
+        if not key:
+            continue
+        opening = key[:OPENING_CHARS]
+        found = next((index for index in range(at, len(keys)) if opening in keys[index]), None)
+        at = at if found is None else found
+        turns.append(_Turn(key, None if found is None else windows[found]))
+    return turns

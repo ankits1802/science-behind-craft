@@ -13,11 +13,27 @@ from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.errors import AppError
-from app.models import FieldImage, FieldImageCraft, FieldRecording, FieldRecordingCraft, FieldSegment
+from app.models import (
+    ClaimSource,
+    FieldImage,
+    FieldImageCraft,
+    FieldRecording,
+    FieldRecordingCraft,
+    FieldSegment,
+)
 from app.research.embedding import TextEmbedder
+from app.retrieval.citation_access import FAILED_QUOTE
 from app.retrieval.indexing import embed_written
-from app.services.claim_pages import refresh_claim_pages
-from app.services.field_voices_feed import IMAGES, TRANSCRIPTS, VIEW_GONE, FieldVoicesPage, Live, StreamState
+from app.services.field_voices_feed import (
+    IMAGES,
+    TRANSCRIPTS,
+    VIEW_GONE,
+    FieldVoicesPage,
+    Gone,
+    Live,
+    StreamState,
+)
+from app.services.field_voices_gone import ABSENT, adopt_predecessors, withdraw_recording
 from app.services.field_voices_illustrations import relink_photo_claims
 from app.services.field_voices_image_store import (
     apply_image,
@@ -27,6 +43,8 @@ from app.services.field_voices_image_store import (
 )
 from app.services.field_voices_images import StoredCopy
 from app.services.field_voices_items import FeedCraft, FeedPerson
+from app.services.field_voices_recheck import recheck_quoted_claims
+from app.services.field_voices_report import KEPT, FactChange, PageRefresh
 from app.services.field_voices_store import (
     ApplyContext,
     apply_transcript,
@@ -34,10 +52,10 @@ from app.services.field_voices_store import (
     resolve_crafts,
     stored_digest,
     stream_row,
-    withdraw_recording,
 )
 from app.services.field_voices_sync import AppliedPage, Stamp, StreamCursors
 from app.services.object_store import ObjectStore
+from app.services.page_revalidation import claim_owners, nightly_refresh
 
 __all__ = ["OpenSession", "SqlFieldVoicesLedger", "rekey_people", "rekeyed"]
 
@@ -59,10 +77,12 @@ class _PageWork:
     images: int = 0
     sources: list[uuid.UUID] = field(default_factory=list)
     orphans: list[str] = field(default_factory=list)
-    claims: list[uuid.UUID] = field(default_factory=list)
+    facts: list[FactChange] = field(default_factory=list)
 
-    def applied(self) -> AppliedPage:
-        return AppliedPage(live=self.live, gone=self.gone, images=self.images)
+    def applied(self, pages: PageRefresh) -> AppliedPage:
+        return AppliedPage(
+            live=self.live, gone=self.gone, images=self.images, facts=tuple(self.facts), pages=pages
+        )
 
 
 class SqlFieldVoicesLedger:
@@ -105,15 +125,36 @@ class SqlFieldVoicesLedger:
                 if isinstance(change, Live):
                     await self._live(session, page, change, copies.get(change.id), work)
                     continue
-                await self._withdraw_one(session, page.stream, page.portal, change.id, work)
+                await self._withdraw_one(session, page.stream, page.portal, change, work)
                 work.gone += 1
             await self._advance(session, page)
             for key in work.orphans:
                 await delete_orphaned_copy(self._store, key)
             await session.commit()
-            await refresh_claim_pages(session, work.claims)
+            pages = await _refreshed(session, work.facts)
         await self._embed_sources(work.sources)
-        return work.applied()
+        return work.applied(pages)
+
+    async def recheck_failed(self, portal: str) -> AppliedPage:
+        work = _PageWork(context=self._now())
+        async with self._open() as session:
+            stored = await session.execute(
+                select(FieldRecording.sourceId, FieldRecording.portalMediaId)
+                .where(
+                    FieldRecording.portal == portal,
+                    FieldRecording.sourceId.in_(
+                        select(ClaimSource.sourceId).where(ClaimSource.quoteCheck == FAILED_QUOTE)
+                    ),
+                )
+                .order_by(FieldRecording.portalMediaId)
+            )
+            for row in stored.all():
+                work.facts += await recheck_quoted_claims(
+                    session, row.sourceId, media_id=row.portalMediaId, now=work.context.now
+                )
+            await session.commit()
+            pages = await _refreshed(session, work.facts)
+        return work.applied(pages)
 
     async def contact(self, portal: str, stream: str) -> None:
         model = MODELS[stream]
@@ -140,7 +181,7 @@ class SqlFieldVoicesLedger:
     async def restart(self, portal: str, stream: str) -> None:
         await self._stamp(portal, stream, cursor=None, lastAt=None, lastId=None, rereadFrom=datetime.now(UTC))
 
-    async def finish_reread(self, portal: str, stream: str) -> int:
+    async def finish_reread(self, portal: str, stream: str) -> AppliedPage:
         model = MODELS[stream]
         async with self._open() as session:
             row = await stream_row(session, portal, stream)
@@ -154,15 +195,16 @@ class SqlFieldVoicesLedger:
                 if since
                 else []
             )
-            work = _PageWork(context=self._now())
+            work = _PageWork(context=self._now(), gone=len(stale))
             for media_id in stale:
-                await self._withdraw_one(session, stream, portal, media_id, work)
+                absent = Gone(media_id, work.context.now, ABSENT, None)
+                await self._withdraw_one(session, stream, portal, absent, work)
             row.rereadFrom = None
             for key in work.orphans:
                 await delete_orphaned_copy(self._store, key)
             await session.commit()
-            await refresh_claim_pages(session, work.claims)
-        return len(stale)
+            pages = await _refreshed(session, work.facts)
+        return work.applied(pages)
 
     async def hide(self, portal: str, stream: str) -> None:
         async with self._open() as session:
@@ -188,7 +230,8 @@ class SqlFieldVoicesLedger:
             recording = await apply_transcript(session, change, portal=portal, context=work.context)
             if recording is not None:
                 work.sources.append(recording.source_id)
-                work.claims += recording.claim_ids
+                work.facts += recording.facts
+                work.facts += await adopt_predecessors(session, portal, change.id, now=work.context.now)
                 work.live += 1
         else:
             applied = await apply_image(session, change, portal=portal, copy=copy, context=work.context)
@@ -200,12 +243,24 @@ class SqlFieldVoicesLedger:
                 await rekey_people(session, MODELS[page.stream], portal, person)
 
     async def _withdraw_one(
-        self, session: AsyncSession, stream: str, portal: str, media_id: str, work: _PageWork
+        self,
+        session: AsyncSession,
+        stream: str,
+        portal: str,
+        gone: Gone,
+        work: _PageWork,
     ) -> None:
         if stream == TRANSCRIPTS:
-            work.claims += await withdraw_recording(session, portal, media_id)
+            work.facts += await withdraw_recording(
+                session,
+                portal,
+                gone.id,
+                reason=gone.reason,
+                successor_id=gone.successor_id,
+                now=work.context.now,
+            )
             return
-        orphan = await withdraw_image(session, portal, media_id)
+        orphan = await withdraw_image(session, portal, gone.id)
         work.orphans += [orphan] if orphan else []
 
     async def _advance(self, session: AsyncSession, page: FieldVoicesPage) -> None:
@@ -238,6 +293,14 @@ class SqlFieldVoicesLedger:
                 await embed_written(session, self._embed, claim_ids=[], source_ids=sources)
         except AppError as error:
             logger.warning("field voices stored without vectors, left for embed_knowledge: %s", error)
+
+
+async def _refreshed(session: AsyncSession, facts: list[FactChange]) -> PageRefresh:
+    changed = [fact.claim_id for fact in facts if fact.outcome != KEPT]
+    if not changed:
+        return PageRefresh()
+    sent = await nightly_refresh(await claim_owners(session, changed))
+    return PageRefresh(sent["pages"], tuple(sent["unrefreshed"]), sent.get("reason"))
 
 
 async def rekey_people(session: AsyncSession, model: Any, portal: str, person: FeedPerson) -> None:
