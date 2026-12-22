@@ -7,6 +7,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 ## How to read this file
 
 - **Held** gives the first eight characters of a published fact's id; `get_page` (brief) has the full id. **Gap** gives `G01` to `G75` in `research-gaps.md`. A sentence resting on a gap is a lead, not a fact: nothing of it is drawn until its fact publishes.
+- **Settled 2026-12-23** under a figure is its verdict after the research: **stands**, **stands in part**, or **falls back**. It gives the published facts to cite, and it wins over the older "Research" and "If the research fails" lines. The page is built from it.
 - **(cond.)** marks a figure whose centre is a gap. Its "If the research fails" line says what it becomes.
 - **P01** to **P37** are picture slots in `pictures.md`. **D1** to **D5** are the datasets in `research-gaps.md`.
 - **Figure numbers** here give the order only. The stitch numbers the page; the fixed name of a figure is its `fig-` id. Links between lanes use the id.
@@ -84,6 +85,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-bath`
 
+- **Settled 2026-12-23. Stands.** As planned. Photographs of the alloy before and after are the paper's Fig. 2 (P10), small. The silver's result comes from the workshop bath, the other three from replication tests: the note says so. **Home facts:** `50559522` `5daf44e5` `f4adfe25` `baf02ca0`.
 - **Shows:** the same bath gives four results: pure zinc turns whitish-grey, zinc with 2 to 10 per cent copper turns black, brass is unaffected, silver keeps its colour.
 - **Form:** four small bars cut in the shape of a wire-inlaid tile, dipped together in one vessel; after the dip a lens opens on the alloy bar and leads to Fig. 15 (`fig-dendrite`) and Fig. 22 (`fig-pale-crystals`). Beside it stand two photographs of the real alloy, before and after (P10). At rest the figure shows the bars already dipped, half in and half out, so before and after stand in one still.
 - **Reader:** choose a metal and predict its colour, then dip; or set the copper share on a slider that names only the tested bands (none, 2 to 10 per cent, brass) and leaves the untested stretch hatched and marked "not tested here".
@@ -103,6 +105,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-pandan`
 
+- **Settled 2026-12-23. Stands.** Labels on P01, P02, P03. **Home facts:** `53b899c0` `c96ffd62` `e6f4f7db`.
 - **Shows:** which parts of one real pandan are cast body, black skin and silver, and how lid and base meet. The museum records silver only on this piece; brass is met in Fig. 11 (`fig-brass`).
 - **Form:** P01 with its labels on the photograph; lid and base photographs (P02, P03) turn it into a set of three views.
 - **Reader:** tap a metal in the key; its areas light on the photograph and the rest dims.
@@ -115,6 +118,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-huqqa`
 
+- **Settled 2026-12-23. Stands.** Labels on P04, with P04b as a second form. **Home facts:** `662ad26d` `e5f363ac`.
 - **Shows:** what the vessel held and how it was used.
 - **Form:** P04 (LACMA) with labels on neck, shoulder and foot; beside it a line drawing of only the missing parts, which no photograph of the base shows, marked "drawn".
 - **Reader:** three taps follow the smoke through the water.
@@ -127,6 +131,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-table`
 
+- **Settled 2026-12-23. Stands.** A shelf of real pieces: S1, S2, S6, S7, P12b, and the V&A records cited. The carpet weight and the lime box have no open picture beyond the V&A's own page. **Home facts:** `04612586` `99f29a8f` `29cf25dd` `1a63600b` `b45fdd96` `302f6546` `1f4b8e37` `c2ef3eec` `7eab2a52` `00120c9d` `93e837ae`. **Also cites:** `662ad26d`.
 - **Shows:** the objects changed with the buyer: huqqas, basins and spittoons; then vases and cigar boxes; then ashtrays and cufflinks.
 - **Form:** a shelf of nine photographs in three rows, each photograph at the same scale where its size is recorded.
 - **Reader:** switch the row's buyer: court, exhibition, emporium.
@@ -139,6 +144,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-motifs`
 
+- **Settled 2026-12-23. Stands.** Each motif outlined on a photograph where one shows it: poppy P04, fish S7 and P09, star work W2. A motif with no photograph is a line of text, not a drawing. **Home facts:** `14869229` `6f6806d7` `d69139ca` `64616ba3` `0a27a0f7` `76a9ba89` `c9832791` `df7029d3` `ddc8493d` `2a3eed05` `f4b610aa` `fc71098d`. **Also cites:** `1f072d88` `2b4a1b55` `e06e97d6` `27872efd` `c849c2bb`.
 - **Shows:** five named patterns on real pieces: poppy, coriander leaf, vine, star, fish.
 - **Form:** one photograph for each motif with its outline on the image, and its dates beneath.
 - **Reader:** hunt: tap where the motif is; the outline answers.
@@ -151,6 +157,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-now`
 
+- **Settled 2026-12-23. Stands.** Three vases of 2022, P05 to P07, with the airport tiles and the use of software as notes. **Home facts:** `a14eaf44` `0abbf9aa` `1d992176` `52ad30f2`. **Also cites:** `00120c9d`.
 - **Shows:** what a living maker does with the old contrast: one line; lines like trickling water; dots like stars.
 - **Form:** P05, P06, P07 (V&A) at one height, each with the museum's words beside it.
 - **Reader:** compare the share of silver by a button that dims the black. No percentage is given unless measured.
@@ -169,6 +176,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-five`
 
+- **Settled 2026-12-23. Stands.** Five sections, with photographs P04, P08, P09 beside them. The paired reading of zar buland and zar nashin is shown as a dispute. **Home facts:** `5fb19dde` `8592f27d` `011210bc` `7057d3fc` `53436a40` `81efeb0d` `7ea009d0` `8d2d009f` `6bf9c845` `b89867be`. **Also cites:** `da08c645` `c10a3994`.
 - **Shows:** the depth of each kind: wire in a line groove; sheet flush in a sunk field; low relief; high relief over lead; and silver as the ground with the design left black.
 - **Form:** one sectioned bar holding all five in a row, drawn once at one stated scale, each section tied to a photograph of a piece made that way (P04, P08, P09).
 - **Reader:** run a finger along the bar: a height line shows flush, raised, or sunk.
@@ -181,6 +189,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-aftabi`
 
+- **Settled 2026-12-23. Stands.** Labels on P08. **Home facts:** `da08c645`.
 - **Shows:** in aftabi work the silver covers the ground and the design is black.
 - **Form:** P08 beside P04; a wipe between two states of one motif cut from P08's own photograph.
 - **Reader:** press to exchange silver and black, and see which one the maker cut.
@@ -193,6 +202,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-pad`
 
+- **Settled 2026-12-23. Stands.** Section drawn from the facts; P09 and P09b beside it. **Home facts:** `b1bd5526` `c9d92014`. **Also cites:** `53436a40`.
 - **Shows:** how a raised petal is made: leaf rubbed to take the design, cut larger, its rim bent, the hollow filled with lead, pressed into the outline and punched down.
 - **Form:** a strip of six sections drawn under P09, LACMA's raised fish plate from Lucknow.
 - **Reader:** step through; the petal on the photograph lights at the last step.
@@ -205,6 +215,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-gold-last`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `ccefdafe` `7629c6b9` `e0737219`.
 - **Shows:** in Ganga-Yamuna work the gold is set only after the black, since it tends to fall out in buffing.
 - **Form:** two ordered strips of the same five steps, one with gold early and one with gold last; the early strip stops at the buffing wheel.
 - **Reader:** move the gold step and see where it fails.
@@ -217,6 +228,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-brass`
 
+- **Settled 2026-12-23. Stands in part.** A dated row holding **only** pieces with a published fact, and P21b, P12, S5 as pictures of brass inlay. The claim that no two-metal piece was made after 1725 stands beside the brass base bought in 1851, as a disagreement. **Home facts:** `9fd61288` `f9bd4998` `cc917b24` `8bdc2792` `c66d682c` `7a433a4c` `0baf7884` `f88ce472`.
 - **Shows:** early pieces carry silver and brass; one scholar says two-metal bidri was not made after 1725; another source gives brass until the eighteenth century.
 - **Form:** dated museum pieces on a line of years, each a thumbnail marked silver, brass or both (D2), with the 1725 claim as a line across.
 - **Reader:** filter by metal; tap a piece that falls after the line.
@@ -235,6 +247,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-ruler`
 
+- **Settled 2026-12-23. Stands.** One ruler of copper share, every recipe on it. The 1813 account's "tin" is marked as its word. **Home facts:** `ba429e0f` `72d43013` `54d37743` `b0a25287` `3f2f0285` `b1940c58` `8ff9c436` `0dcab299` `dd74a153` `713135a8` `7b439663` `94b762f5` `22b37f60`.
 - **Shows:** how much copper each account puts in: 16 to 1; 60 g to the kilo; 6 to 7 per cent; the 2 to 10 per cent found in old vessels; and the older towns' recipes.
 - **Form:** one ruler of copper share, 0 to 30 per cent, each recipe a tick with its town and year, the 2 to 10 band shaded, computed shares marked "computed".
 - **Reader:** tap a tick for the recipe in its own units.
@@ -247,6 +260,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-kilo`
 
+- **Settled 2026-12-23. Stands.** 60 gm in a kilogram, with the measured densities. **Home facts:** `1c2ec800`. **Also cites:** `72d43013`.
 - **Shows:** how small the copper is by eye.
 - **Form:** two cubes at true relative volume, computed from the cited masses and cited densities.
 - **Reader:** press to melt them into one bar.
@@ -259,6 +273,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-extras`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `2fdaad0d` `4f87f22d` `2deab667`. **Also cites:** `3f2f0285` `0dcab299` `dd74a153` `713135a8` `7b439663` `94b762f5`.
 - **Shows:** a 1908 recipe with lead and tin; workers who say only zinc and copper; analyses that find traces; a thesis that calls them accidental.
 - **Form:** four voices around one bar, each marking which metals it admits.
 - **Reader:** choose a voice; its metals stay in the bar.
@@ -271,6 +286,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-dendrite`
 
+- **Settled 2026-12-23. Stands in part.** Drawn, and marked as drawn: no open micrograph of the alloy itself was found. R2 shows the skin, not the alloy. **Home facts:** `45b5356c` `679e34c5` `e8752379`.
 - **Shows:** the alloy is not uniform: copper-rich trees of 12 to 30 per cent copper stand in metal with 2 to 5 per cent.
 - **Form:** a micrograph of the alloy if an open one is found (P11; Rolla's shows the patina, not the trees); else a drawn field, marked as drawn, with a probe that reads the cited range for tree or ground.
 - **Reader:** move the probe; see which part of the skin will grow on which.
@@ -283,6 +299,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-zinc-road`
 
+- **Settled 2026-12-23. Stands in part.** Four dated cards, no route line: Chinese zinc by the Portuguese, lead isotopes against Zawar, the Sawar account, the metal quota of 1966. The quota says "metal", never zinc. **Home facts:** `6c7053c0` `c0d7223e` `14c90cee` `9cab7852` `0798e4d2` `14e58e38` `da5b1217`. **Also cites:** `713135a8` `7b439663` `94b762f5` `3a155d77`.
 - **Shows:** the metal's supply in dated steps: from the sea at Purnea in 1809 to 1810; on a government quota in Hyderabad in 1966; today's.
 - **Form:** three dated cards on one map, only the roads a source states.
 - **Reader:** choose a year.
@@ -301,6 +318,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-surface`
 
+- **Settled 2026-12-23. Stands.** As planned: zinc leaves, copper stays. **Home facts:** `65fc81c9` `03726d01` `9373be2b` `81c1d21a` `f8da0d0e` `47dfb013` `d09c038a`. **Also cites:** `e8752379`.
 - **Shows:** ammonium chloride takes zinc from the surface and leaves copper behind; two authors suggest nitrate then oxidises that copper, and call it unproven.
 - **Form:** a section of the outermost metal in three states; the third is drawn in broken line because its fact is a hypothesis.
 - **Reader:** press through before, zinc leaving, and the proposed last step.
@@ -313,6 +331,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-bath-parts`
 
+- **Settled 2026-12-23. Stands.** As planned, 5 to 30 beside the laboratory baths. **Home facts:** `65628841` `3ee77244` `acb14b0f` `b68da6b4` `af142ce0`.
 - **Shows:** the workshop's 30 parts earth to 5 of sal ammoniac; one laboratory's 1 part potassium nitrate to 4 of ammonium chloride; another's 20 g and 5 g in 100 ml of water. The last two are the same ratio.
 - **Form:** three vessels with their contents drawn as measured layers, on one scale of ammonium chloride.
 - **Reader:** match the two that agree; the ratio appears, marked "computed".
@@ -325,6 +344,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-heat`
 
+- **Settled 2026-12-23. Stands.** One scale, each reading credited: about 80 °C, 110 to 150 °C, boiling, and room temperature. Never averaged. **Home facts:** `8fd7c6e4` `3e2dd201` `2fcc56d7` `0b59bb5a`. **Also cites:** `5daf44e5`.
 - **Shows:** three accounts: boiling; about 80 °C; 110 to 150 °C.
 - **Form:** one thermometer with three bands, each tied to who measured or said it.
 - **Reader:** tap a band for its words.
@@ -337,6 +357,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-lifted`
 
+- **Settled 2026-12-23. Stands.** P13's four photographs, then the drying and the oil. **Home facts:** `014f6589` `fa19c799` `f20f2ee0` `88ce11ec` `4235bdf8` `7368f3d0` `10cd9edd`. **Also cites:** `2fcc56d7`.
 - **Shows:** the last quarter hour: rolled in the slurry, lifted out, dried five to ten minutes, then rubbed with groundnut oil, which deepens the black.
 - **Form:** one ribbon of time under Rolla's photographs of the steps (P13), with the piece's surface colour along it, and hatching where no source gives a time.
 - **Reader:** scrub the ribbon.
@@ -349,6 +370,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-still-bright`
 
+- **Settled 2026-12-23. Falls back.** **Falls back into `fig-bath`.** No source gives a cause for silver keeping its colour; one says only that brass and silver are both unaffected. R1 may sit beside it.
 - **Shows:** what the same bath does to silver, and why.
 - **Form:** the edge of one inlay at high magnification: alloy, skin, silver, with the ions of the bath above.
 - **Reader:** move the bath's edge from alloy to silver.
@@ -367,6 +389,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-pale-crystals`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `056c39e4` `764eedf7` `8165426d` `5a28f77b` `3ee29e1c` `a8b1fd08`.
 - **Shows:** the main crystals found in the black skin: simonkolleite and zincite, which are white, and cuprite, which is reddish. The black oxide that was expected was only rarely found.
 - **Form:** a disc of bidri black that parts into three coloured heaps on a light card, and a fourth place, nearly empty, for tenorite.
 - **Reader:** press to sort the black; press to put it back.
@@ -379,6 +402,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-three-answers`
 
+- **Settled 2026-12-23. Stands.** **Told as an open question, each reading credited, none declared right.** (1) 1998, surface study: a highly dispersed phase like zinc oxide (`9f1f3308`). (2) 2015, La Niece: small needle-like particles that absorb light, with no further component needed (`4d03f226`, `93344306`). (3) An IIT Madras thesis: the copper-enriched surface turns to copper oxides, which look black (`3021ebdb`). The card "still unknown" carries `20a90641`. The needles are drawn at the measured size in `5a28f77b`. **Home facts:** `3021ebdb` `4d03f226` `20a90641` `93344306` `81a1b4a3` `a54d3409` `67f51d1a` `9eaddc25` `56fef9d7` `9f1f3308`.
 - **Shows:** black copper oxides (inferred by a thesis); small needle-shaped grains that hold light (proposed by La Niece); a finely spread zinc-oxide-like phase (reported from a 1998 study of British Museum samples, a gap).
 - **Form:** three panels over the same skin. In each, a beam of the reader's own meets what that account proposes: a dark grain, a thicket of needles, a scatter of tiny particles. Each carries its status: inferred, proposed, proposed.
 - **Reader:** aim the beam; each panel answers by its own rule. No panel wins.
@@ -391,6 +415,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-thin`
 
+- **Settled 2026-12-23. Stands.** One depth scale with each reading and its instrument: about 0.5 micrometres in one study, three to ten in another. Never averaged. **Home facts:** `5704d0a9` `2e906c8d` `b4b2585b` `ab94cf52` `eb4c1d22` `8cc41f0e`. **Also cites:** `a54d3409` `67f51d1a` `9eaddc25` `56fef9d7` `9f1f3308`.
 - **Shows:** the skin beside a hair-thin line and a sheet of paper: 3 to 10 micrometres in one experiment; other studies give less.
 - **Form:** a true-ratio zoom from the wall of the vessel to the skin, each step's scale printed.
 - **Reader:** zoom in steps of ten.
@@ -403,6 +428,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-instruments`
 
+- **Settled 2026-12-23. Stands.** As planned, with R2. **Home facts:** `425d0871` `0fca88b5`. **Also cites:** `45b5356c` `056c39e4` `a54d3409` `67f51d1a` `9eaddc25` `56fef9d7` `9f1f3308` `5a28f77b` `3ee29e1c` `a8b1fd08` `2e906c8d` `b4b2585b` `ab94cf52` `eb4c1d22` `8cc41f0e`.
 - **Shows:** each study of the skin, what instrument it used, and what that instrument can and cannot see.
 - **Form:** a table drawn as windows onto one skin: elements, crystals, shapes, the outermost layer.
 - **Reader:** choose an instrument; the skin shows only what it can see.
@@ -421,6 +447,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-where-soil`
 
+- **Settled 2026-12-23. Stands.** P14, P15 and P23. "Found only there" is told as what sources at Bidar say. **Home facts:** `0398786f` `69eaefa4` `747baf7e` `84af80e3` `f63fc861`. **Also cites:** `49b157d5` `6dbcdd56`.
 - **Shows:** the places the sources name: the fort's ruins and walls, old buildings of mud only, no lime.
 - **Form:** labels on a photograph of the fort (P14) and on Rolla's figure of the site if its licence allows (P15). No point is marked as a digging place unless a source shows it.
 - **Reader:** tap a kind of wall: yes or no, and why.
@@ -433,6 +460,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-shelter`
 
+- **Settled 2026-12-23. Stands.** **It no longer falls back to `fig-rain`: `fig-rain` comes here.** The sheltered place, the salts and the reason offered (sunlight breaks nitrate down) are cited. The reason is a maker's, reported by a news site: say so. The district's twelve months of rain (D1) sit as a strip with the words "no source measures rain against nitrate here". **Home facts:** `49b157d5` `6dbcdd56` `2e0a15d1` `3c89382f` `f86b0745` `2dcb2e84`.
 - **Shows:** nitrate forms in earth fouled by people and animals, and rain washes it out; under a roof it stays.
 - **Form:** two halves of one wall, one roofed and one open, under Bidar's own twelve months of rain (D1).
 - **Reader:** run the year; the open half loses its salt after June.
@@ -445,6 +473,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-clay-inside`
 
+- **Settled 2026-12-23. Stands.** As planned, with R3. **Home facts:** `31d7bd76` `d9fabe79` `d8171820` `4f499847` `ae1fc5ad`.
 - **Shows:** the analysis of unused fort clay: silica, aluminium, magnesium, iron, antimony, carbon, sulphur; chloride, indium and barium noted as distinct.
 - **Form:** a handful of soil as grouped tiles, sized only if the source's figures publish; grouped as "in most soils" and "called distinct here".
 - **Reader:** sort the tiles; ask which one the bath needs, and see nitrate absent from that list, with the reason that the method does not report it if G15 confirms it.
@@ -457,6 +486,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-soil-lives`
 
+- **Settled 2026-12-23. Stands.** Three or four dips. The fifth is hatched: the source says the soil loses its power, not at which use. **Home facts:** `2d4d70a3`.
 - **Shows:** the same earth blackens three or four times, then no more.
 - **Form:** one bowl of soil and a row of small pieces; each dip takes some of the soil's strength.
 - **Reader:** dip until it stops. The figure lets the third or fourth be the last, as the source does, and says what the number depends on.
@@ -469,6 +499,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-taste`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `65f4afc9` `6dd28125` `c32c9e00`.
 - **Shows:** makers taste the soil to judge it; what a laboratory measures to judge the same thing.
 - **Form:** two test cards for one spoonful: tongue and instrument, each with what it can tell.
 - **Reader:** choose good or poor soil and see each test's answer, only where a source states it.
@@ -481,6 +512,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-no-fort`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `356f52e2` `4ae9c862` `b2f6b80c` `02fd18d2` `1ff7f764` `70ce8697` `28e9ca86` `aa6f8821` `60f6e709` `a69d368b` `905dc10e` `62de31cf` `a83b2511`. **Also cites:** `3ee77244` `acb14b0f` `69eaefa4` `430e2cbe` `74f707f8`.
 - **Shows:** the case both ways: makers and sources who say only this soil works, two laboratory mixtures that also blackened the alloy, and the fort's protection.
 - **Form:** a balance of evidence, drawn as two columns of short cited cards that meet at an open question.
 - **Reader:** add a card to either side; none tips it for good.
@@ -499,6 +531,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-flask`
 
+- **Settled 2026-12-23. Stands.** Drawn from the facts, marked as drawn. Today's sand mould, and the wax of the older accounts as a second state. **Home facts:** `f5e0939c` `9ce01059` `fc51a842` `2126b94c` `6dfbace6` `020f892c` `82abaa98` `9e1abee1`. **Also cites:** `5f50cc57` `fe3ef7ee` `4161fdc7`.
 - **Shows:** pattern, white stone powder, fine red clay with resin and castor oil, ordinary clay, the turn, the pipe, the channel, the pour.
 - **Form:** a cutaway of the darza box in eight states, drawn; the census's own plates beside it if their terms allow (P17).
 - **Reader:** step through; at the pour, metal runs down the V-shaped channel.
@@ -511,6 +544,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-furnace`
 
+- **Settled 2026-12-23. Stands.** Drawn, marked as drawn. **Home facts:** `db219978` `5f50cc57` `fe3ef7ee` `4161fdc7` `31f405e4` `8b8519b4`. **Also cites:** `3183d43c`.
 - **Shows:** the order of melting, the burnt-out railway coal of the 1960s, and why each.
 - **Form:** a section of the furnace with two metals and their melting points on one scale.
 - **Reader:** add copper first, or zinc first, and see what each source says of the order.
@@ -523,6 +557,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-hollow`
 
+- **Settled 2026-12-23. Stands.** Drawn, marked as drawn: iron pins, belly, neck and base cast apart and soldered, five minutes to cool. The clay core stays in words from the 1813 account. **Home facts:** `5554d73a` `4c0d3597` `dc1e23a2` `58f97019`.
 - **Shows:** a water flask cast round a ball of clay, in two halves, then soldered; the clay broken out.
 - **Form:** one flask opening in section.
 - **Reader:** pull the halves apart; take out the clay.
@@ -535,6 +570,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-skin-off`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `1ea648de`. **Also cites:** `f4adfe25`.
 - **Shows:** the piece is smoothed on lathe, by file or buffing; and an uncleaned cast surface will not take the black.
 - **Form:** one bar half filed, then dipped.
 - **Reader:** file a patch, then dip: only the patch turns.
@@ -553,6 +589,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-vanish`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `2b90646f` `3955c079` `654d3cf4` `db7c6258`. **Also cites:** `5daf44e5`.
 - **Shows:** the piece through five surfaces: pale metal; a temporary black so the lines can be seen; silver hammered in; filed level, when the temporary black goes and silver lies in zinc-white; then the bath, and the picture stands out.
 - **Form:** one tile carrying one motif, taken from a photographed piece, scrubbed through its five surfaces with the three material tokens. At the fourth state the motif is almost lost, and a "find the silver" button outlines it.
 - **Reader:** scrub, or drag a file across the tile, then dip.
@@ -565,6 +602,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-bench`
 
+- **Settled 2026-12-23. Stands.** Labels on P33 and P18, P19 as a second view. **Home facts:** `a5f7b6dd` `ba123671` `31b59f80` `1bbc056a` `301fd438`.
 - **Shows:** hand, chisel, hammer, wax bed and wire at work.
 - **Form:** labels on P18, with P19 as a second view.
 - **Reader:** tap a thing; its name and job.
@@ -577,6 +615,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-groove`
 
+- **Settled 2026-12-23. Stands.** Section drawn, P33 beside it. **Home facts:** `09f2cc25` `d84f758a` `0be170f7`. **Also cites:** `8592f27d` `31b59f80` `1bbc056a` `123302a4` `301fd438`.
 - **Shows:** the groove cut, the wire laid by a flat chisel, struck, spread and filed flush.
 - **Form:** a section across one groove in four states.
 - **Reader:** strike; the wire spreads with each blow, marked "drawn, not measured".
@@ -589,6 +628,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-wire`
 
+- **Settled 2026-12-23. Stands.** P33 shows the coil; the plate is drawn. **Home facts:** `8ced89db` `ec261a6d` `5c4c037f` `5d8260f8` `acb41863` `809c783d` `08ce2938`.
 - **Shows:** silver bar to wire to finer wire: the goldsmith, then the maker's own plate, held between the feet.
 - **Form:** a plate with its row of holes; the wire lengthens as it thins, by computed volume.
 - **Reader:** pull through the next hole.
@@ -601,6 +641,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-freehand`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `5d4122a6`. **Also cites:** `2b90646f` `3955c079`.
 - **Shows:** the experienced maker draws straight on the metal; others now print the design by screen.
 - **Form:** two starts to one motif, by hand and by screen, meeting at the same groove.
 - **Reader:** draw over a faint line with a finger, on the temporary black.
@@ -613,6 +654,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-count-steps`
 
+- **Settled 2026-12-23. Stands.** Each source's count side by side, none taken as right. **Home facts:** `2e65c333` `abcda45b` `449f1dbc` `6064a0b7` `69981fc3` `ba8947ff`.
 - **Shows:** each source cuts the same work into a different number of steps.
 - **Form:** one ribbon of the work, ruled four ways.
 - **Reader:** choose whose ruler.
@@ -631,6 +673,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-kit`
 
+- **Settled 2026-12-23. Stands in part.** A price list of January 1962, the wax recipe, the value of a society's tools, and where the crucibles came from. No photograph of the tools laid out was found: the tools are named and priced, and only those seen in P33 are pictured. **Home facts:** `07ae95c5` `186c9cd5` `8fcdebf6` `3183d43c` `1c815745`.
 - **Shows:** the census's list of a co-operative's tools, with their price then: a crucible, a drawplate, a dozen chisels.
 - **Form:** a shop list set as type at sizes that follow the price; a photograph joins a line only where one shows that very tool.
 - **Reader:** fill a basket; the total runs against the census's estimate of a society's whole kit.
@@ -643,6 +686,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-kalams`
 
+- **Settled 2026-12-23. Stands.** Three marks at large scale; the chisel in P33. **Home facts:** `123302a4` `de0f4532`. **Also cites:** `ba123671` `1bbc056a` `0b4acd13`.
 - **Shows:** the drawing pen, the cutting chisel and the flat chisel, and the mark each leaves.
 - **Form:** three marks at large scale on the temporary black, each made by the reader; the tools shown by photograph if found.
 - **Reader:** pick a tool and pull it across.
@@ -655,6 +699,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-file-life`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `0b4acd13`.
 - **Shows:** a file wears out in about a month, and used files are made into scrapers and chisels.
 - **Form:** one steel bar changing jobs along a line of months.
 - **Reader:** turn the month; the bar is reground.
@@ -673,6 +718,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-ageing`
 
+- **Settled 2026-12-23. Stands in part.** Labels on P21b and P30a for what the eye sees: empty grooves, scrapes, dark patches. No museum record names a cause, so none is given. The cracked base in `d27e90d0` is another object and is told in words. **Home facts:** `d27e90d0`. **Also cites:** `26f84a7a` `ec46b57f` `bf738891`.
 - **Shows:** wear on a real old piece: black rubbed thin, silver darkened, inlay lost.
 - **Form:** labels on P21, only for damage a museum record names.
 - **Reader:** tap a mark; the note says what made it.
@@ -685,6 +731,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-polish`
 
+- **Settled 2026-12-23. Stands.** A small table of advice, each line with its source. **Home facts:** `ec46b57f` `bf738891` `73e73c19` `b0b60f60` `c167eae7`. **Also cites:** `f172f5cb`.
 - **Shows:** what cleans the silver can strip the black.
 - **Form:** a tile of silver in black; three ways of cleaning, each with its cited effect on each metal.
 - **Reader:** choose a method and wipe.
@@ -697,6 +744,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-rust`
 
+- **Settled 2026-12-23. Stands.** As planned. Sources differ on what water does: show both. **Home facts:** `26f84a7a` `0bfaf08e` `1f5aa2b2` `da26d82f` `379e1804` `f172f5cb`.
 - **Shows:** the skin is credited with protecting the metal; what happens when it is scratched through.
 - **Form:** two halves of one piece under one drop of water.
 - **Reader:** scratch, then wait.
@@ -715,6 +763,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-map`
 
+- **Settled 2026-12-23. Stands in part.** One map with dated notes. No open file of the border before 1956 was found, so no old line is drawn. **Home facts:** `809caf6c` `22e4bd7f` `b4addab9` `e71c475c` `791a3300` `b290dc4f` `b4883bf3` `0cb4c732`.
 - **Shows:** the GI's district, the town, and Hyderabad, before and after the states were redrawn in 1956.
 - **Form:** the site's own district map (Survey of India outline) with a switch for 1955 and 1957.
 - **Reader:** move the border; the makers' own movement follows as an arrow without a number unless one is cited.
@@ -727,6 +776,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-walls`
 
+- **Settled 2026-12-23. Stands.** Labels on P23, P23b, P23c. P23 is titled the Gunpowder Room by its photographer. The published fact speaks only of vaults below ground that seem meant for powder: do not say they are the same place. **Home facts:** `ceb8d73c` `98e5c22a` `8d07a601` `cca5c14d` `74f707f8`. **Also cites:** `0398786f`.
 - **Shows:** stone, mud and mortar in the fort, and which of them the craft can use.
 - **Form:** labels on P23, a wall seen near.
 - **Reader:** tap a material.
@@ -739,6 +789,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-rain`
 
+- **Settled 2026-12-23. Falls back.** **Falls back into `fig-shelter`.** No source ties the rains to the bench or the soil. If the strip is drawn it takes the site's own district data (D1, LGD 529). The Ground Water Board's 886 mm is a side of a card in `fig-differ`, never the chart.
 - **Shows:** Bidar's twelve months of rain and heat, with the craft's own weather notes on them.
 - **Form:** a ring of months from the site's district data (D1); the makers' notes sit on their months.
 - **Reader:** turn the ring.
@@ -751,6 +802,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-chevron`
 
+- **Settled 2026-12-23. Stands.** P01 beside P24, with P25 as the third view. Both halves are cited: the tower's chevron tiles (Yazdani), and the chevron as the usual motif of Bidar's huqqas (the V&A's record of a Purnea base). No published fact says one copied the other. The Cleveland museum's note on its photograph does say the tower "echoes patterns on Bidri ware", but the reader cannot fetch it: see the list for the lead. **Home facts:** `6d41de0a`. **Also cites:** `c849c2bb`.
 - **Shows:** the museum's own remark that the pandan's pattern echoes the tiles of Mahmud Gawan's madrasa at Bidar.
 - **Form:** P24, a photograph of the tiled minaret, and P01, the pandan, with the zigzag outlined on both; P25, the 1890 print, as the third view.
 - **Reader:** slide one pattern over the other.
@@ -769,6 +821,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-two-clocks`
 
+- **Settled 2026-12-23. Stands.** As planned. It also takes the painting of about 1625. **Home facts:** `368f6cb3` `58bdba9e` `ad7f6717` `6922b472` `5774404a` `961ef7be` `45a00d5c` `60eb8e0e` `2547a511` `f8eff1d0` `55c07e3e` `774f1e47` `c0b805ca`. **Also cites:** `e5f363ac` `17aa2d2c` `441f0dc8`.
 - **Shows:** above the line, what is told: about 900 years; the 1420s and 1430s; 400 years. Below it, what is found: no piece or picture of the fifteenth or sixteenth century; a painting of about 1625; a text of 1759.
 - **Form:** one line of years, legends above in open outline, evidence below in solid.
 - **Reader:** press "only what survives"; the upper half fades and the gap is left bare.
@@ -781,6 +834,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-road`
 
+- **Settled 2026-12-23. Stands.** As planned, marked "as told". **Home facts:** `352e8842` `a67d5ca3` `0c8794ac` `3d456f01` `e9fd2514` `17aa2d2c` `441f0dc8` `e5222d44` `04fbf245` `3eada54a` `2055ceac`. **Also cites:** `58bdba9e`.
 - **Shows:** the makers' own account: from Iran or Iraq to Bijapur, then Bidar; a craftsman from the west, a carpenter Sivanna who learned it, a sultan who sent for them.
 - **Form:** a dotted road on a plain map, each stop a line of the account; the whole marked "as told". Bijapur (today Vijayapura) appears here and nowhere else.
 - **Reader:** walk the road; switch between the versions, whose stops differ.
@@ -793,6 +847,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-first-picture`
 
+- **Settled 2026-12-23. Falls back.** **Falls back into `fig-two-clocks`.** No open copy of the painting was found, and no other painting stands in.
 - **Shows:** the painted huqqa that scholars take for the earliest bidri.
 - **Form:** labels on a photograph of the painting, if an open one exists (P27), beside a real base of the century.
 - **Reader:** match the painted vessel to the metal one.
@@ -805,6 +860,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-exhibitions`
 
+- **Settled 2026-12-23. Stands.** P28, P28b, P29 and P30e. **Home facts:** `6fa0781e` `f995b966` `44ddabfc` `3753ad94`.
 - **Shows:** 1851, 1855 and 1903: what was shown, what followed, and the complaint of repeated patterns.
 - **Form:** three dated cases with pieces bought or shown there (P28), and Kipling's drawing of a Lucknow engraver of 1870 (P29).
 - **Reader:** open a case; read the label of its day.
@@ -817,6 +873,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-schools`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `68a733d8` `b4646efe` `93421477` `c1b7107f` `51b4f830` `1bdabda0`.
 - **Shows:** a school about 1900 with the masters Ramanna and Irsangu; the Nizam's school of 1931, merged in 1938; government training from 1950.
 - **Form:** three class registers, with years open and shut.
 - **Reader:** turn the page.
@@ -835,6 +892,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-towns`
 
+- **Settled 2026-12-23. Stands in part.** Five cards, four photographs: P30a, P04b, P30c, P30e. No piece surely from Murshidabad was found; its card says so. Benares and Kashmir are lines of text. **Home facts:** `d7c094d0` `2197a38d` `9d664f23` `455bce7a` `9ca6e159` `4ab83f7f` `27e41be9` `5b6947e9` `1f072d88` `2b4a1b55` `e06e97d6` `27872efd` `c849c2bb`. **Also cites:** `64616ba3` `b1bd5526`.
 - **Shows:** Bidar, Hyderabad, Purnea, Murshidabad, Lucknow: when each appears, and what marks its work.
 - **Form:** five photographs on five places, each with one mark outlined on the piece.
 - **Reader:** guess the town from the piece, then check.
@@ -847,6 +905,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-old-baths`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `430e2cbe` `ad55d61c` `ed3613f0` `5f41f819` `ed275586` `2ce41d1b` `c984bf22`. **Also cites:** `5daf44e5` `b1940c58` `8ff9c436`.
 - **Shows:** how old accounts blackened it elsewhere: a cold paste with earth from old mud walls, left for days; a paste warmed by the sun; and Bidar's hot bath.
 - **Form:** recipe cards on one clock of hours, each with its ingredients in the same order so a missing one leaves a gap.
 - **Reader:** line two cards up; what differs lights.
@@ -859,6 +918,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-purnea`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `a9953c46` `ee5a30b5` `a147f238`.
 - **Shows:** what Francis Buchanan watched: weighed metals, two crucibles, and the work parted among sets of men.
 - **Form:** his account as a sequence, his weights turned to grams and marked "computed".
 - **Reader:** follow the metal from hand to hand.
@@ -871,6 +931,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-five-families`
 
+- **Settled 2026-12-23. Stands.** **1813, not 1817.** Heyne's account was printed in October 1813; the journal of 1817 reprinted it. The held fact `c5a838de` still says 1817 and needs an editor before this figure is set. **Home facts:** `c5a838de`.
 - **Shows:** Heyne's note that a craft that once enriched Bidar scarcely fed five families, and what later counts found.
 - **Form:** his sentence large, with the later counts linked to Fig. 70 (`fig-makers-count`).
 - **Reader:** none needed; the sentence is the figure.
@@ -889,6 +950,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-cost`
 
+- **Settled 2026-12-23. Stands in part.** The three small pieces only, and the quarter and three quarters. The plate and the Buddha are **not** drawn: their table fails the support check, and the Buddha's items do not add up to its printed total (see `research-settle.md`). **Home facts:** `99e30824` `617fa727` `871aa489` `747f9cdd` `f9e2a4c1` `47cb0904`. **Also cites:** `f63fc861`.
 - **Shows:** the census's costing of a Buddha and a plate: metal, silver, moulding, engraving, inlay, finish; and the finding that wages and sundries are about three quarters.
 - **Form:** each piece's price as a bar cut into its steps, each cut tied to the chapter that shows that work.
 - **Reader:** change the piece; see which step grows.
@@ -901,6 +963,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-silver`
 
+- **Settled 2026-12-23. Stands in part.** Dated cards, not bars: no source gives silver's price for the same place in two years. **Home facts:** `1b6071c5` `29257745` `0102fddc` `3a155d77` `1e4d4095` `5513a32b`. **Also cites:** `617fa727` `809c783d`.
 - **Shows:** what a rise in silver does to a maker.
 - **Form:** one piece with its silver fixed and the price around it moving, only between years a source gives.
 - **Reader:** choose a year.
@@ -913,6 +976,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-societies`
 
+- **Settled 2026-12-23. Stands.** As planned. The two societies' years are not the same measure throughout: label each step made or sold. **Home facts:** `bf74d1bd` `2f1ebfac` `df1d259d` `7541dd11` `3502b59e` `32ca75df` `fc83b102` `6647a397` `bdd96dc0` `7052e753`.
 - **Shows:** what two Hyderabad co-operatives made and sold, 1958 to 1965.
 - **Form:** paired steps of made and sold, year by year, the gap between them being the unsold shelf.
 - **Reader:** pick a society.
@@ -925,6 +989,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-gi`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `430d1e05` `b052bd5c` `0fb3285c` `09a37bec` `c0cafbbf` `c41476bf`.
 - **Shows:** filed 24 January 2005; certificate 30 January 2006; valid to 23 January 2035; and a source that says 2008.
 - **Form:** the registration as a stamped line of years, today marked by the reader's own clock.
 - **Reader:** tap a stamp for its words.
@@ -937,6 +1002,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-real`
 
+- **Settled 2026-12-23. Stands in part.** What makers say to ask, on P32, P32b, P32c. No test by the registry was found. **Home facts:** `65741968` `359e19ef` `d5f95c25` `0e281d0a` `59b221a4` `e8658151` `2521aa86`. **Also cites:** `54d37743`.
 - **Shows:** what a buyer can check, from makers' and registry's words.
 - **Form:** a true piece and the questions to ask of it, labelled on a photograph (P32).
 - **Reader:** ask each question.
@@ -955,6 +1021,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-eighty`
 
+- **Settled 2026-12-23. Stands.** As planned. The survey gives 96% in its results and 92.1% in its discussion: show both. It took one look at one time, with no comparison group stated. **Home facts:** `ea70bbef` `414718a6` `e2239e10` `fc89b849` `bc2cae8e` `0e9c5316` `5d5c72db` `c2325c65` `5f26a997` `5ecf26c3`.
 - **Shows:** a 2024 survey of 80 bidri workers of Bidar: how many had gum disease, worn teeth, or used tobacco.
 - **Form:** eighty small tiles, one for each worker, that regroup for each finding.
 - **Reader:** ask a question; the tiles sort.
@@ -967,6 +1034,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-exposure`
 
+- **Settled 2026-12-23. Stands in part.** Marks only where a source names a hazard. No study of lungs, fumes or posture among bidri makers was found. **Home facts:** `3c372ea7` `75ff154b` `10fb8ecb`.
 - **Shows:** which step brings which hazard: melting, the lead cushion, files, the bath.
 - **Form:** the ribbon of Fig. 41 (`fig-count-steps`) again, with a mark at each step a source names.
 - **Reader:** tap a mark for what protects.
@@ -985,6 +1053,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-words`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `41de23c7` `01747dd7` `9cf814ff` `e57f9fdc` `eb241d57` `17f0b75d` `17d8820a`. **Also cites:** `72d43013` `2d4d70a3` `65f4afc9` `4e790591` `18bcf625` `e36782f8` `191bc8a2` `ad656560`.
 - **Shows:** makers on the soil, the silver, the pay and their children.
 - **Form:** a wall of named quotations, sized by nothing, ordered by the piece's own making.
 - **Reader:** choose a step or a person.
@@ -997,6 +1066,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-hands`
 
+- **Settled 2026-12-23. Stands.** Four rows: 1809 to 1810, 1813, 1888, and the census of 1966. The pay table names no period: say so. One newspaper says many women inlay; a survey found 6.25 per cent women: show both, and list the pair in `fig-differ`. **Home facts:** `92ae2b11` `e5d7f117` `ff3356ed` `b84fff1e` `4b7c5c13` `3bb2af64` `16568a30` `26781487` `fecc2652` `374c56a8` `051e17b2` `328b9142` `46b98b92` `c10a3994` `b3be5818` `119ebb8f` `108bec41` `f68f4e2c` `b49734d0` `20899dc7`. **Also cites:** `a9953c46`.
 - **Shows:** how the work was parted, and among whom: castes and communities, women, boys.
 - **Form:** three workshops as three rows of the same steps, the people named at each.
 - **Reader:** follow one step through three dates.
@@ -1009,6 +1079,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-makers-count`
 
+- **Settled 2026-12-23. Stands.** As planned. No line joins the counts. **Home facts:** `40398ebc` `fe6522c3` `fabd6cef` `e8903357` `462097bd` `c76dd942` `3af5f29f` `fb68a0ad` `b45d0bdb` `b95c4c9e` `c7af023a`. **Also cites:** `c5a838de` `bf74d1bd` `92ae2b11` `f68f4e2c`.
 - **Shows:** the counts and what each counted: five families in 1817; 61 households and 96 workers in the census monograph; about 500 in the GI's papers; later news.
 - **Form:** each count drawn as that many marks under its year, with its place and its unit; no line joins them.
 - **Reader:** switch between people and households, Bidar and Hyderabad.
@@ -1021,6 +1092,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-honours`
 
+- **Settled 2026-12-23. Stands in part.** P34 with the awards. No published fact dates the stamp: its caption reads what is printed on it. **Home facts:** `46aa5d29` `3159cf11` `9078ad01` `374aa348` `382eb86f` `8503d46c`.
 - **Shows:** the craft's honours with the people who hold them.
 - **Form:** two Indian postage stamps (P34, P35) and the 2023 Padma entry, each with its maker where the record names one.
 - **Reader:** turn each over for its record.
@@ -1033,6 +1105,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-next`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `576476a1` `1bba2ae8` `4e790591` `3060b216` `18bcf625` `e36782f8` `e4ee70b2` `690e104f` `191bc8a2` `ad656560` `defe5ee0` `f8bf8d83` `6f5045e7` `ff395a04`. **Also cites:** `1b6071c5` `41de23c7` `e57f9fdc` `eb241d57` `b95c4c9e`.
 - **Shows:** the reasons given for leaving and for staying: pay, silver, soil, orders; training; women's groups.
 - **Form:** two doors, in and out, each reason a cited card at one of them.
 - **Reader:** open a door.
@@ -1051,6 +1124,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-what-if`
 
+- **Settled 2026-12-23. Stands.** No copper; brass; skin left on; nitrate at 0.5, 1 and 1.5 g; silica added; gold set too early. The soil's fifth use is hatched. **Home facts:** `fe07a97c` `3b504b8f`. **Also cites:** `50559522` `f4adfe25` `ccefdafe` `9373be2b` `2d4d70a3` `0b59bb5a` `af142ce0`.
 - **Shows:** no copper; too much copper (brass); casting skin left on; soil on its fifth use; bath without the nitrate; gold set too early.
 - **Form:** one tile that keeps the reader's choice through the bath and shows the cited result. A change no source has tested ends in a hatched tile that says "not tested".
 - **Reader:** change one thing, dip, then change it back.
@@ -1070,6 +1144,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-mirror`
 
+- **Settled 2026-12-23. Stands.** P06 or P21 beside P36. Nizamabad's own fact `45317475` is cited from its page. **Home facts:** none. **Also cites:** `5daf44e5` `ba429e0f`.
 - **Shows:** bidri and Nizamabad black pottery side by side: a metal and a clay; an earth bath and smoke; real silver and a rubbed-in metal powder. That pottery's GI papers say its silver work grew from bidri.
 - **Form:** two photographs split down one middle line, five rows of difference; each row links to its home on its page.
 - **Reader:** guess which is metal, then lift the skin.
@@ -1082,6 +1157,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-inlay-kin`
 
+- **Settled 2026-12-23. Stands.** As planned; the stone half is cited from Agra's page. **Home facts:** `f725c420`. **Also cites:** `1bbc056a`.
 - **Shows:** how bidri's wire and Agra's stone are held: by a hammered groove, and by glue.
 - **Form:** two sections at one scale, each from its own page's facts.
 - **Reader:** try to pull each inlay out.
@@ -1094,6 +1170,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-metal-kin`
 
+- **Settled 2026-12-23. Stands in part.** Two kin, not three: shakudo (P37) and koftgari (P37b). Sulphur-blackened metal has no fact and is left out. **Home facts:** `8c78c802` `44a25cc8`. **Also cites:** `f725c420`.
 - **Shows:** other metals made black on purpose, and damascened steel (koftgari), and how each differs.
 - **Form:** three labelled museum photographs (P37) with one line each on what makes the black.
 - **Reader:** sort by "skin", "inlay", "sulphur".
@@ -1112,6 +1189,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-languages`
 
+- **Settled 2026-12-23. Stands in part.** English until a reader of each language has checked it (owner's list).
 - **Shows:** eight sentences, one for each question of the page.
 - **Form:** English, Kannada, Urdu (right to left), Hindi and Telugu, sentence locked to sentence, so a tap in one lights the rest. Kannada and Urdu open first. No hand-built page yet opens in Kannada.
 - **Reader:** choose two languages to read side by side.
@@ -1124,6 +1202,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-terms`
 
+- **Settled 2026-12-23. Stands.** As planned, in Latin spellings, and in Kannada only where Patel's book prints the word. **Home facts:** `91b1f0f5`. **Also cites:** `5fb19dde` `65628841` `f5e0939c` `ba123671` `31b59f80` `1bbc056a` `ec261a6d`.
 - **Shows:** each term, who uses it, and the figure that shows it.
 - **Form:** a glossary ordered by the making, not the alphabet; spellings a source gives (teh nashin, tainishan) under one head.
 - **Reader:** filter by step; follow to the figure.
@@ -1136,6 +1215,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-ask`
 
+- **Settled 2026-12-23. Stands.** Drawn from the page's own facts.
 - **Shows:** twelve plain questions (will it rust, is it silver, may I polish it, is it still made), each answered in one cited sentence with a link to its home.
 - **Form:** disclosure list.
 - **Reader:** open one.
@@ -1154,6 +1234,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-differ`
 
+- **Settled 2026-12-23. Stands.** As planned. **Home facts:** `f75f262e`. **Also cites:** `81efeb0d` `c0cafbbf` `20899dc7` `ba8947ff`.
 - **Shows:** each dispute with its sides: origin; first date; recipe; heat; time; the black; thickness; soil; steps; zar nashin and zar buland; the GI's date; the number of makers; who is named a centre.
 - **Form:** a board of cards; each has its sides, their grades, and what would settle it.
 - **Reader:** filter by chapter; open a card.
@@ -1166,6 +1247,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-sources`
 
+- **Settled 2026-12-23. Stands.** The stitch.
 - **Shows:** all works by kind and grade, with the page's own counted apart from the kin's.
 - **Form:** the stitch's list. **Reader:** filter. **360 / 1440 / paper:** list.
 - **Research:** the stitch. **If the research fails:** not applicable. **Why this form:** one number for one source.
@@ -1174,16 +1256,29 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-pictures`
 
+- **Settled 2026-12-23. Stands.** From `pictures.md`.
 - **Shows:** each file's maker, licence and page.
 - **Form:** thumbnails with credits. **Reader:** open. **360 / 1440 / paper:** list.
 - **Research:** `pictures.md`. **If the research fails:** not applicable. **Why this form:** the photographers are part of the page.
+
+## The figures after the research
+
+Settled 2026-12-23.
+
+| Verdict | Count | Figures |
+|---|---|---|
+| Stands | 65 | `fig-bath`, `fig-pandan`, `fig-huqqa`, `fig-table`, `fig-motifs`, `fig-now`, `fig-five`, `fig-aftabi`, `fig-pad`, `fig-gold-last`, `fig-ruler`, `fig-kilo`, `fig-extras`, `fig-surface`, `fig-bath-parts`, `fig-heat`, `fig-lifted`, `fig-pale-crystals`, `fig-three-answers`, `fig-thin`, `fig-instruments`, `fig-where-soil`, `fig-shelter`, `fig-clay-inside`, `fig-soil-lives`, `fig-taste`, `fig-no-fort`, `fig-flask`, `fig-furnace`, `fig-hollow`, `fig-skin-off`, `fig-vanish`, `fig-bench`, `fig-groove`, `fig-wire`, `fig-freehand`, `fig-count-steps`, `fig-kalams`, `fig-file-life`, `fig-polish`, `fig-rust`, `fig-walls`, `fig-chevron`, `fig-two-clocks`, `fig-road`, `fig-exhibitions`, `fig-schools`, `fig-old-baths`, `fig-purnea`, `fig-five-families`, `fig-societies`, `fig-gi`, `fig-eighty`, `fig-words`, `fig-hands`, `fig-makers-count`, `fig-next`, `fig-what-if`, `fig-mirror`, `fig-inlay-kin`, `fig-terms`, `fig-ask`, `fig-differ`, `fig-sources`, `fig-pictures` |
+| Stands in part | 14 | `fig-brass`, `fig-dendrite`, `fig-zinc-road`, `fig-kit`, `fig-ageing`, `fig-map`, `fig-towns`, `fig-cost`, `fig-silver`, `fig-real`, `fig-exposure`, `fig-honours`, `fig-metal-kin`, `fig-languages` |
+| Falls back | 3 | `fig-still-bright`, `fig-rain`, `fig-first-picture` |
+
+The page therefore draws 79 figures. No figure rests on a fact that is waiting for a reviewer.
 
 ## Where each central fact is told
 
 | Fact | Its one home | Elsewhere only a phrase and a link |
 |---|---|---|
 | The copper window: 2 to 10 per cent goes black | Fig. 1 (`fig-bath`) | masthead, Fig. 12 (`fig-ruler`), Fig. 73 (`fig-what-if`) |
-| Silver keeps its colour in the bath | Fig. 1 (`fig-bath`) | Fig. 36 (`fig-vanish`); its cause in Fig. 21 (`fig-still-bright`) |
+| Silver keeps its colour in the bath | Fig. 1 (`fig-bath`) | Fig. 36 (`fig-vanish`). No cause was found, so Fig. 21 (`fig-still-bright`) folds in here |
 | The recipe, 16 to 1 | Fig. 12 (`fig-ruler`) | masthead, Fig. 13 (`fig-kilo`) |
 | Copper gathers in trees | Fig. 15 (`fig-dendrite`) | Fig. 17 (`fig-surface`) |
 | Zinc leaves, copper stays | Fig. 17 (`fig-surface`) | Fig. 23 (`fig-three-answers`) |
@@ -1193,6 +1288,8 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 | 30 parts earth to 5 of sal ammoniac | Fig. 18 (`fig-bath-parts`) | Fig. 20 (`fig-lifted`) |
 | The bath's heat | Fig. 19 (`fig-heat`) | Fig. 80 (`fig-differ`) |
 | The soil's places | Fig. 26 (`fig-where-soil`) | Fig. 49 (`fig-walls`) |
+| Sheltered from sun and rain, rich in nitrate | Fig. 27 (`fig-shelter`) | Fig. 26 (`fig-where-soil`); Fig. 50 (`fig-rain`) folds in here |
+| The tower's zigzag tiles and the box's | Fig. 51 (`fig-chevron`) | Fig. 2 (`fig-pandan`) |
 | Usable three or four times | Fig. 29 (`fig-soil-lives`) | Fig. 73 (`fig-what-if`) |
 | Tasted by the makers | Fig. 30 (`fig-taste`) | Fig. 68 (`fig-words`) |
 | The fort is protected, so the craft is at risk | Fig. 31 (`fig-no-fort`) | Fig. 72 (`fig-next`) |
@@ -1200,7 +1297,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 | The five inlays | Fig. 7 (`fig-five`) | Fig. 2 (`fig-pandan`), Fig. 78 (`fig-terms`) |
 | Lead under high relief | Fig. 9 (`fig-pad`) | Fig. 67 (`fig-exposure`) |
 | Gold after the black | Fig. 10 (`fig-gold-last`) | Fig. 73 (`fig-what-if`) |
-| No piece or picture before about 1600 | Fig. 52 (`fig-two-clocks`) | Fig. 54 (`fig-first-picture`) |
+| No piece or picture before about 1600 | Fig. 52 (`fig-two-clocks`) | Fig. 54 (`fig-first-picture`) folds in here |
 | The founding stories | Fig. 53 (`fig-road`) | Fig. 52 (`fig-two-clocks`) marks their dates only |
 | Migration to Hyderabad in 1956 and 1957 | Fig. 48 (`fig-map`) | Fig. 63 (`fig-societies`) |
 | The other towns | Fig. 57 (`fig-towns`) | Fig. 58 (`fig-old-baths`) |
@@ -1212,32 +1309,34 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 ## The targets
 
+The last two columns were counted on 2026-12-23. A fact may serve two chapters and is counted in both. On Agra's page a fact carries about 1.33 cited sentences, so the number in brackets is an estimate of what the facts can carry. What is missing, and what was searched, is in `research-gaps.md`.
+
 Cited sentences, works and figures by chapter. Each is at or above its counterpart in Agra or Bamboo, or states why not.
 
-| # | Chapter | Sentences | Works | Figures | Counterpart (sentences/works/figures) |
-|---|---|---|---|---|---|
-| 1 | The answer (`#answer`) | 7 | 10 | 1 | Agra 5/10/1 |
-| 2 | The work: night and silver (`#work`) | 34 | 17 | 5 | Agra 32/16/6 |
-| 3 | Five ways to set silver (`#inlay`) | 30 | 14 | 5 | Bamboo form 19/9/4 |
-| 4 | Zinc, and a little copper (`#alloy`) | 58 | 19 | 5 | Agra stones 57/18/6 |
-| 5 | Into the bath (`#black`) | 41 | 15 | 5 | Agra marble 40/14/5 |
-| 6 | What is the black? (`#why`) | 34 | 14 | 4 | Bamboo inside 28/12/5; Agra marble 40/14/5 |
-| 7 | Earth that has a taste (`#soil`) | 61 | 18 | 6 | Agra Makrana 60/15/5; Bamboo harvest 33/17/3 |
-| 8 | From crucible to blank (`#casting`) | 28 | 12 | 4 | with the next chapter, Bamboo making 65/14/7 |
-| 9 | Draw, cut, hammer, vanish (`#bench`) | 50 | 16 | 6 | the two together 78 sentences and 10 figures |
-| 10 | A file's second life (`#tools`) | 20 | 15 | 3 | Agra cut 19/15/7 |
-| 11 | Keeping night and silver apart (`#keeping`) | 34 | 19 | 3 | Bamboo 33/19/7 |
-| 12 | Bidar and its fort (`#bidar`) | 62 | 28 | 4 | Bamboo land 61/27/7. Below Agra air (104/14/5), which had pollution data; this craft has none |
-| 13 | Legends and evidence (`#origins`) | 80 | 27 | 5 | Agra 79/26/6 |
-| 14 | Five towns, five bidris (`#towns`) | 34 | 18 | 4 | none; near the median chapter |
-| 15 | What a piece costs (`#market`) | 50 | 21 | 5 | Bamboo 49/20/5 |
-| 16 | What the work does to the body (`#body`) | 24 | 10 | 2 | none; one study. Below the median, a named shortfall |
-| 17 | The makers (`#makers`) | 52 | 19 | 5 | Bamboo 50/18/5 |
-| 18 | Change one thing (`#what-if`) | 16 | 17 | 1 | Bamboo 14/17/1 |
-| 19 | Kin (`#kin`) | 35 | 32 | 3 | Bamboo 34/31/3 |
-| 20 | Reading tools (`#reading`) | 110 | 30 | 3 | Bamboo 79/25/4. Below Agra 194/30/3, of which 112 are translations; eight sentences in four other languages are 32 |
-| 21 | Sources (`#sources`) | 43 | 45 | 3 | Bamboo differ 42/44/1 |
-| | **The page** | **903** | **139 different works** | **82** | Agra 771/116/65; Bamboo 669/133/71 |
+| # | Chapter | Sentences | Works | Figures | Counterpart (sentences/works/figures) | Published facts (sentences they can carry) | Works now | State |
+|---|---|---|---|---|---|---|---|---|
+| 1 | The answer (`#answer`) | 7 | 10 | 1 | Agra 5/10/1 | 4 (5) | 6 | short |
+| 2 | The work: night and silver (`#work`) | 34 | 17 | 5 | Agra 32/16/6 | 37 (49) | 24 | at target |
+| 3 | Five ways to set silver (`#inlay`) | 30 | 14 | 5 | Bamboo form 19/9/4 | 29 (39) | 15 | at target |
+| 4 | Zinc, and a little copper (`#alloy`) | 58 | 19 | 5 | Agra stones 57/18/6 | 29 (39) | 16 | short |
+| 5 | Into the bath (`#black`) | 41 | 15 | 5 | Agra marble 40/14/5 | 32 (43) | 18 | at target |
+| 6 | What is the black? (`#why`) | 34 | 14 | 4 | Bamboo inside 28/12/5; Agra marble 40/14/5 | 25 (33) | 8 | short |
+| 7 | Earth that has a taste (`#soil`) | 61 | 18 | 6 | Agra Makrana 60/15/5; Bamboo harvest 33/17/3 | 35 (47) | 19 | works at target, sentences short |
+| 8 | From crucible to blank (`#casting`) | 28 | 12 | 4 | with the next chapter, Bamboo making 65/14/7 | 23 (31) | 11 | sentences at target, works short |
+| 9 | Draw, cut, hammer, vanish (`#bench`) | 50 | 16 | 6 | the two together 78 sentences and 10 figures | 31 (41) | 15 | short |
+| 10 | A file's second life (`#tools`) | 20 | 15 | 3 | Agra cut 19/15/7 | 10 (13) | 3 | short |
+| 11 | Keeping night and silver apart (`#keeping`) | 34 | 19 | 3 | Bamboo 33/19/7 | 12 (16) | 10 | short |
+| 12 | Bidar and its fort (`#bidar`) | 62 | 28 | 4 | Bamboo land 61/27/7. Below Agra air (104/14/5), which had pollution data; this craft has none | 20 (27) | 9 | short |
+| 13 | Legends and evidence (`#origins`) | 80 | 27 | 5 | Agra 79/26/6 | 35 (47) | 18 | short |
+| 14 | Five towns, five bidris (`#towns`) | 34 | 18 | 4 | none; near the median chapter | 39 (52) | 19 | at target |
+| 15 | What a piece costs (`#market`) | 50 | 21 | 5 | Bamboo 49/20/5 | 38 (51) | 16 | sentences at target, works short |
+| 16 | What the work does to the body (`#body`) | 24 | 10 | 2 | none; one study. Below the median, a named shortfall | 13 (17) | 3 | short |
+| 17 | The makers (`#makers`) | 52 | 19 | 5 | Bamboo 50/18/5 | 67 (89) | 29 | at target |
+| 18 | Change one thing (`#what-if`) | 16 | 17 | 1 | Bamboo 14/17/1 | 9 (12) | 6 | short |
+| 19 | Kin (`#kin`) | 35 | 32 | 3 | Bamboo 34/31/3 | 6 (8) | 5 | short |
+| 20 | Reading tools (`#reading`) | 110 | 30 | 3 | Bamboo 79/25/4. Below Agra 194/30/3, of which 112 are translations; eight sentences in four other languages are 32 | 8 (11) | 3 | short |
+| 21 | Sources (`#sources`) | 43 | 45 | 3 | Bamboo differ 42/44/1 | 5 (7) | 7 | short |
+| | **The page** | **903** | **139 different works** | **82** | Agra 771/116/65; Bamboo 669/133/71 | **430 on the page, 422 placed (561)** | **75** | short |
 
 Works repeat between chapters, so the page total is not their sum.
 
@@ -1245,18 +1344,23 @@ Translations in Fig. 77 (`fig-languages`) are inside the Reading count. **What t
 
 ## The labelled photographs
 
+Slots as judged in `pictures.md` on 2026-12-23, every file opened.
+
 | Object | Photograph | Figure |
 |---|---|---|
+| Masthead | P12 | Chapter 1 |
 | A pandan, whole, lid and base | P01, P02, P03 | Fig. 2 (`fig-pandan`), Fig. 51 (`fig-chevron`) |
-| A huqqa base in wire and sheet | P04 | Fig. 3 (`fig-huqqa`), Fig. 7 (`fig-five`) |
+| A huqqa base in wire and sheet | P04, P04b | Fig. 3 (`fig-huqqa`), Fig. 7 (`fig-five`) |
 | A huqqa base with black design on silver | P08 | Fig. 8 (`fig-aftabi`), Fig. 7 (`fig-five`) |
 | A raised fish plate from Lucknow | P09 | Fig. 9 (`fig-pad`), Fig. 7 (`fig-five`) |
-| A maker chiselling inlay | P18, P19 | Fig. 37 (`fig-bench`) |
-| The fort's walls | P14, P23 | Fig. 26 (`fig-where-soil`), Fig. 49 (`fig-walls`) |
-| The tiled minaret | P24 | Fig. 51 (`fig-chevron`) |
-| An old piece with wear | P21 | Fig. 45 (`fig-ageing`) |
-| Pieces from five towns | P30 and its set | Fig. 57 (`fig-towns`) |
-| Two stamps | P34, P35 | Fig. 71 (`fig-honours`) |
+| Hands setting the wire | P33 | Fig. 37 (`fig-bench`), Fig. 38 (`fig-groove`), Fig. 39 (`fig-wire`) |
+| The fort's ground and walls | P23, P23b, P14 | Fig. 49 (`fig-walls`), Fig. 26 (`fig-where-soil`) |
+| The tiled minaret | P24, P25 | Fig. 51 (`fig-chevron`) |
+| An old piece with losses | P21b | Fig. 45 (`fig-ageing`) |
+| Pieces from the towns | P30a, P04b, P30c, P30e | Fig. 57 (`fig-towns`) |
+| Other black metals | P37, P37b | Fig. 76 (`fig-metal-kin`) |
+| Nizamabad's black pot | P36 | Fig. 74 (`fig-mirror`) |
+| A stamp | P34 | Fig. 71 (`fig-honours`) |
 
 A photograph used by two figures is shown whole in its first and only as a named crop in the other, or the second links to the first; the stitch shows each file once.
 
@@ -1325,7 +1429,7 @@ The brief asks for few and strong. The page has 82 figures because the skill's g
 3. **No field photograph, film or scan.** The dip has one paper's photographs (P13). Casting and the furnace may have none; drawings carry them, and say they are drawn.
 4. **Climate, ecology and botany are empty today.** G61 and G73 to G75 look for them in sources that name bidri. The page does not pad them: Fig. 50 (`fig-rain`) and Fig. 27 (`fig-shelter`) stand only if a source ties them to the soil or the bench.
 5. **Health rests on one study** of mouths, not lungs.
-6. **The conservation chapter has no source yet that names bidri's care.**
+6. **The conservation chapter now has one seller's advice and museum tests that name bidri.** No conservator's treatment was found.
 7. **Three chapters stand mostly on gaps:** tools, keeping and body. If their gaps fail, tools joins the bench chapter, and keeping and body become one short chapter.
 8. **The 1966 census is about Hyderabad.** Its figures for Bidar are second-hand and are named so.
 
