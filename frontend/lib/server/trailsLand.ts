@@ -2,8 +2,8 @@ import { cache } from "react";
 
 import { decodeRings } from "@/components/map/basemap";
 import { cutStill, NO_WATERS } from "@/components/map/mapStillCut";
-import { rangeLabels, riverLabels } from "@/components/map/placesMapLabels";
-import { ringsIn } from "@/lib/groundFrame";
+import { inFrame, rangeLabels, riverLabels } from "@/components/map/placesMapLabels";
+import { project } from "@/components/map/projection";
 import { RANN_RINGS } from "@/components/map/rannGeometry";
 import { decodeRing } from "@/components/map/shapeGeometry";
 import { heldLayers } from "@/lib/server/mapStills";
@@ -19,12 +19,12 @@ const COVER_GRID = 240;
 
 export const trailLand = cache(async (view: TrailView): Promise<TrailLand> => {
   const box = cameraBox(view.stops, view.kind);
-  const geometry = cutStill(await heldLayers(), box, { physical: ["relief", "rivers"], base: true, home: [] }, NO_WATERS, LAND_GRID);
+  const geometry = cutStill(await heldLayers(), box, { physical: ["relief", "rivers"], base: true, district: null, home: [] }, NO_WATERS, LAND_GRID);
   const districts = new Set(view.stops.map((stop) => stop.district));
   return {
     still: { ...geometry, valued: null, district: null },
     labels: [...rangeLabels(relief, box), ...riverLabels(rivers, box, [])],
-    salt: ringsIn(box, decodeRings(RANN_RINGS)).length > 0,
+    salt: decodeRings(RANN_RINGS).some((ring) => ring.some(([longitude, latitude]) => inFrame(box, project(longitude, latitude)))),
     shapes: shapes.districts
       .filter((district) => districts.has(district.lgd))
       .map((district) => ({ lgd: district.lgd, stateLgd: district.stateLgd, rings: district.rings.map(decodeRing), centroid: [district.centroid[0], district.centroid[1]] }))
@@ -32,6 +32,6 @@ export const trailLand = cache(async (view: TrailView): Promise<TrailLand> => {
 });
 
 export async function coverLand(view: TrailView): Promise<CoverLand> {
-  const geometry = cutStill(await heldLayers(), coverFrame(view.stops), { physical: [], base: true, home: [] }, NO_WATERS, COVER_GRID);
+  const geometry = cutStill(await heldLayers(), coverFrame(view.stops), { physical: [], base: true, district: null, home: [] }, NO_WATERS, COVER_GRID);
   return { still: { ...geometry, lines: null, valued: null, district: null } };
 }
