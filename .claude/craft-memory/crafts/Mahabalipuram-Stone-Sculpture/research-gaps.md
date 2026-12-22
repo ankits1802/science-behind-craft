@@ -12,13 +12,13 @@ No source belongs to two lanes, and no gap belongs to two lanes. If a lane finds
 |---|---|---|---|---|---|
 | **A. The bench** | `mss-a-NNN` | The Centre's record, carvers' tools and process, sound, measure, shilpa texts, Tamil terms | 5, 7, 8, 9; parts of 2, 4, 13, 14, 17 | 140 | 30 |
 | **B. The ground** | `mss-b-NNN` | Geology, minerals, optics, salt, climate, quarries, shore | 3, 4, 10, 11; ch. 1's reason | 150 | 45 |
-| **C. The town** | `mss-c-NNN` | Monuments and their method, history, market, law, people, kin | 6, 12, 13, 14, 16; part of 2 and 11 | 150 | 50 |
+| **C. The town** | `mss-c-NNN` | Monuments and their method, history, market, law, people, kin | 6, 12, 13, 14, 16; parts of 2, 8 and 11 | 150 | 50 |
 
 | Lane | Facts by chapter |
 |---|---|
-| A, 140 | ch. 2: 6. ch. 4: 6. ch. 5: 16. ch. 7: 14. ch. 8: 49. ch. 9: 25. ch. 13: 8. ch. 14: 16 |
+| A, 140 | ch. 2: 10. ch. 4: 6. ch. 5: 16. ch. 7: 14. ch. 8: 45. ch. 9: 25. ch. 13: 8. ch. 14: 16 |
 | B, 150 | ch. 1: 6. ch. 3: 40. ch. 4: 26. ch. 10: 46. ch. 11: 32 |
-| C, 150 | ch. 2: 10. ch. 6: 28. ch. 11: 12. ch. 12: 44. ch. 13: 24. ch. 14: 12. ch. 16: 20 |
+| C, 150 | ch. 2: 4. ch. 6: 28. ch. 8: 6. ch. 11: 12. ch. 12: 44. ch. 13: 24. ch. 14: 12. ch. 16: 20 |
 
 Each lane needs at least two waves (at most 100 proposals a wave), and should expect refusals: send about a fifth more than the target.
 
@@ -154,9 +154,10 @@ G03 and G04 are not used.
 
 1. **The method of the unfinished rocks (G12)** carries chapter 6 and has no open source yet. If *The Unfinished* cannot be supplied, Figs. 15 and 16 become photographs with visible labels only.
 2. **The reason for the two colours (G01)** is textbook optics, and the gate refuses textbook facts. It needs a paper that names a South Indian black granite. Without it Fig. 1 still works, without its reason.
-3. **The bell (G10, G11)** may stay the carver's word alone, and one text may contradict it. Both are printed.
-4. **Salt leans on one paper.** Forty-six facts for chapter 10 need its citations followed.
-5. **Three lanes from 20 works to 140.** If the works fall short, the chapters say so before the build.
+3. **Bronze icon facts (G42)** may be refused under this craft, and Swamimalai's page holds none to link. Send two first and wait for the outcome.
+4. **The bell (G10, G11)** may stay the carver's word alone, and one text may contradict it. Both are printed.
+5. **Salt leans on one paper.** Forty-six facts for chapter 10 need its citations followed.
+6. **Three lanes from 20 works to 140.** If the works fall short, the chapters say so before the build.
 
 ## Only the owner can supply
 

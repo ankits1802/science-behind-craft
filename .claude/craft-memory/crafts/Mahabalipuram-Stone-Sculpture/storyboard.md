@@ -2,7 +2,7 @@
 
 Written 2026-12-22 on branch `craft/Mahabalipuram-Stone-Sculpture`. This file designs the page; it builds nothing and proposes no fact. Companions: `research-gaps.md` (every gap, its lane and sources), `research-brief.md` (the lanes' rules), `pictures.md` (every picture slot with candidates).
 
-**18 chapters after the opening, 56 figures.** Ajrakh has 45, Agra 65, Bamboo 71 (`chapter-counts.mjs`). The number is kept down on purpose: a figure stays only if it shows something a sentence cannot.
+**18 chapters after the opening, 56 numbered figures.** Agra has 65 and Bamboo 71 (`chapter-counts.mjs`). Ajrakh's page carries no figure numbers for that tool to count; earlier reviews counted 56 figures on it, pictures included. The number here is kept down on purpose: a figure stays only if it shows something a sentence cannot. "Shortfalls foreseen" says what happens if conditional figures fall out.
 
 ## How to read this file
 
@@ -136,12 +136,12 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 
 ## Chapter 3. Three rocks, one word
 
-### Fig. 6 `fig-hill-or-lorry`. One stone was never moved, the other never belonged here
+### Fig. 6 `fig-hill-or-lorry`. One stone was never moved, the other is bought in
 
-- **One fact:** the rathas were each hewn out of a boulder where it lay (ee4a4830), while the workshops' black granite usually came from Chennai and Thiruvannamalai (e06cdc5c).
+- **One fact:** the workshops' black granite usually came from Chennai and Thiruvannamalai, by one researcher's finding (e06cdc5c). The rathas' own boulders are a phrase here and a link to Fig. 16.
 - **Form:** split drawing on one ground line: left, a boulder with a temple emerging, photograph P06 set in it; right, a pit, a road and a workshop, photograph P07 set in it.
 - **Reader:** press "who says local?" and the four sources' lines appear at the place each one names. **360:** left above right, one continuous ground line turned downward. **1440:** one strip. **Paper:** both with all four lines.
-- **Held:** ee4a4830, 46baa74b, e06cdc5c, acac2862, 36cf169e, e1c999b2. **Gap:** G25, G26. **If research fails:** complete now on held facts.
+- **Held:** 46baa74b, e06cdc5c, acac2862, 36cf169e, e1c999b2. **Gap:** G25, G26. **If research fails:** complete now on held facts. The title says "bought in", not "from far": other sources call the stone local, and the figure prints them.
 - **Why:** it stops the page's commonest confusion before any chemistry starts.
 
 ### Fig. 7 `fig-name-tags`. Name the stones on the bench
@@ -150,6 +150,7 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 - **Form:** one bench of real rough and worked pieces cropped from workshop photographs (P08) with paper tags on strings. Choosing a speaker (D'source, the GI, Sivonen, the Centre's carver) rewrites the tags; a speaker who gives no name leaves the tag blank.
 - **360:** speaker buttons above, bench in two rows. **1440:** bench full width. **Paper:** a four-row tag sheet.
 - **Held:** 9e01c314, 36cf169e, 6545a201, 387e99c4, 9938fb64, 6a5671ad, bd710994, e1c999b2. **C:** C09. **If research fails:** complete now. Konark's fork of names (its Fig. 7) is linked: that one goes from name to mineral, this one from speaker to name.
+- **Why:** a glossary hides that the names disagree; tags that change on the same stones show it.
 
 ### Fig. 8 `fig-tombstone`. The rock named after a gravestone (cond.)
 
@@ -190,7 +191,7 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 - **One fact:** the "black granite" mostly used is blue metal, slightly softer, and it holds details better than high-density granite (e1c999b2).
 - **Form:** one eyelid edge, one drawn width, laid over a coarse mosaic and a fine one at the same scale. In the coarse stone the edge follows the grains and breaks into steps.
 - **Reader:** narrow the line until the coarse stone can no longer hold it. **360:** stacked. **1440:** side by side under one scale bar. **Paper:** three widths in each stone.
-- **Held:** e1c999b2. **Gap:** G09 (real grain sizes). **If research fails:** grains are labelled "coarse" and "fine", with no scale bar and no millimetres.
+- **Held:** e1c999b2. **Gap:** G09 (real grain sizes). **If research fails:** no grains are drawn. Two plain slabs carry the source's own words, "holds details better" and "high-density granite", and the reason is left out.
 - **Why:** it explains a buying decision, a face and a price with one line.
 
 ## Chapter 5. The stone that rings
@@ -198,19 +199,19 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 ### Fig. 13 `fig-ring`. Strike it and listen
 
 - **One fact:** a granite carver at the Centre's meeting said female granite gives a bell sound when struck with metal, and is the stone for idols (24825751).
-- **Form:** two blocks, each with a line of vibration running along it. The reader taps with a small steel hammer: the female block's line swings long; the male block's dies at once. The carver's words appear beneath in the quote's own form.
+- **Form:** two blocks, each with a line of vibration running along it. The reader taps with a small steel hammer and the female block's line swings long. **The male block stays blank, marked "the carver did not say", until G11 gives its behaviour**: no held fact says it is silent, and one lead gives the bell to the male stone. The carver's words appear beneath in the quote's own form.
 - **Sound:** none unless a recording of a real block at Mamallapuram is supplied. Then the button is a plain "play the recording", credited. Never a synthetic tone.
 - **Reader:** tap either block at any of three places. If G10 closes, a third block with a crack drawn in it falls silent. **360:** two blocks stacked, tap areas 88 px high. **1440:** abreast with one shared time line. **Paper:** three frames of each line.
 - **Held:** 24825751. **C:** C10, C11. **Gap:** G10, G11. **Caution:** the lines are a picture of "long" and "short", not a measurement, and are labelled so until G10 gives data.
-- **If research fails:** two blocks and the carver's words, with the line drawn as "rings" and "does not ring".
+- **If research fails:** the female block and the carver's words, and beside it the male block with its use and no line.
 - **Why:** hardness scales are printed everywhere. No page lets a reader choose a god's stone by ear.
 
 ### Fig. 14 `fig-where-it-lies`. Pillars from the mountain, gods from under the ground
 
-- **One fact:** female granite lies under the surface and becomes idols; male granite becomes pillars and temples (24825751).
+- **One fact:** the carver places male granite in the mountains and female granite under the earth, and sends them to different work (C09). Its home is here; the bell's is Fig. 13.
 - **Form:** one cut through a landscape: a bare hill above, a pit below, and from each a path to its use, ending in photographs P14 (pillars) and P03c (idol).
 - **Reader:** pick a pillar or a god and the path back to its place in the ground lights. **360:** the section stands upright: hill at the top, pit at the bottom. **1440:** wide section. **Paper:** both paths.
-- **Held:** 24825751, 591845f1. **C:** C09. **Gap:** G11, G25. **If research fails:** complete on held facts, the hill's part marked as the carver's account.
+- **Held:** 591845f1; link to 24825751 (Fig. 13). **C:** C09. **Gap:** G11, G25. **If research fails:** the pit, the pillars and the idols on held facts; the hill is not drawn.
 - **Why:** it joins sound, place and use in one ground.
 
 ## Chapter 6. The hill that stopped halfway
@@ -231,6 +232,7 @@ Sentences: d5393009, 46baa74b (linked), 3d92bce2, 47c6f7f3, a5ff8ea2.
 - **Form:** labelled photograph of the unfinished ratha (P06), then a panorama of the Five Rathas (P15) where each is marked for what is finished and what is not.
 - **Reader:** press a ratha to see its unfinished part ringed. **360:** the panorama scrolls in its box, five stops. **1440:** full width. **Paper:** both.
 - **Held:** ee4a4830, e9e779b2, 582eb198, 46ad9ef8. **Gap:** G12, G13. **If research fails:** labels of visible finish only; "from the top" is dropped.
+- **Why:** the finished top and the raw foot stand in one photograph, so the order of work can be seen without a diagram.
 
 ### Fig. 17 `fig-wood-in-stone`. Carpentry, in granite
 
@@ -238,6 +240,7 @@ Sentences: d5393009, 46baa74b (linked), 3d92bce2, 47c6f7f3, a5ff8ea2.
 - **Form:** labelled photograph of one ratha (P16): each copied part keyed to a small drawing of the same joint as it works in timber or thatch.
 - **Reader:** press a part to see what it would hold up if it were wood, and that here it holds up nothing. **360:** one part at a time. **1440:** photograph centre, joints round it. **Paper:** all joints.
 - **Held:** dd13b88f, f46e17ad. **Gap:** G13 (the parts named by a source). **If research fails:** photograph with two or three parts a source names, no joints drawn.
+- **Why:** only the joint beside its copy shows that the stone part does no work.
 
 ### Fig. 18 `fig-two-reliefs`. The rehearsal and the performance
 
@@ -253,6 +256,7 @@ Sentences: d5393009, 46baa74b (linked), 3d92bce2, 47c6f7f3, a5ff8ea2.
 - **Form:** labelled photograph of the row of slots on a split boulder in the town (P19), over a section of one hole with its peg.
 - **Reader:** drive the pegs in turn; the crack runs from hole to hole. **360:** section below the photograph. **1440:** abreast. **Paper:** three frames.
 - **Gap:** G15. **Caution:** the photographer's page tells of wooden wedges swollen with water. That is a visitor's account; it goes to Fig. 56 unless a source with grounds states it. The holes are not dated here. **If research fails:** dropped.
+- **Why:** the reader makes the crack run, and sees that granite is parted along a line of small pushes and not one great one.
 
 ## Chapter 7. The measure
 
@@ -272,6 +276,7 @@ Sentences: 657af996, 2307c5e8, d9ccd6ac.
 - **Form:** two real heads (P03, P21b) with the face height as a bracket and the allowed crown drawn above as a faint ceiling line.
 - **Reader:** raise the crown until it meets the ceiling. **360:** heads side by side, tight crops. **1440:** the same, larger, with the text's words under each. **Paper:** both with ceilings.
 - **Held:** 0ecefea4, 7cbf4c7f. **If research fails:** complete now.
+- **Why:** the rule is a ceiling, so the reader pushes against it.
 
 ### Fig. 22 `fig-three-tempers`. Three tempers a stone may have
 
@@ -279,6 +284,7 @@ Sentences: 657af996, 2307c5e8, d9ccd6ac.
 - **Form:** three real pieces from the town's shops (P22a to c), labelled at brow, hands and seat. The page names a piece's temper only where a source does; otherwise it asks the reader and gives the GI's words.
 - **360:** column. **1440:** three abreast at one eye level. **Paper:** three.
 - **Held:** 5c3a063a, 9f310cd5. **Gap:** G17. **If research fails:** folded into Fig. 21 as a sentence, and the number left empty.
+- **Why:** a temper is read off a brow and a hand, so real faces must carry it, not three words.
 
 ## Chapter 8. From block to god
 
@@ -298,13 +304,14 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** a small patch of stone in a loop of four frames: line, blows, line gone, line redrawn one layer deeper; a depth gauge counts the layers.
 - **Reader:** press "draw" and "strike" in turn; striking twice without drawing loses the way. **360:** one patch, two buttons. **1440:** four frames open in a row with the live patch at the left. **Paper:** four frames.
 - **Held:** ab0c2736, 60cb9beb. **C:** C02 (dossier 256 to 266). **Gap:** G18 (guide lines painted on a workshop block). **If research fails:** the first drawing and its fixing only, as a labelled still inside Fig. 23.
+- **Why:** a list of steps says "draw" once; only a loop shows that the drawing is remade at every depth.
 
 ### Fig. 25 `fig-polish-then-carve`. Two orders of work
 
-- **One fact:** the GI polishes and then carves the face (4d876a1d); D'source polishes last (aa96236f).
+- **One fact:** D'source polishes last (aa96236f), against the GI's order told in Fig. 1. This figure's own fact is the disagreement.
 - **Form:** labelled photograph of the fish (P04b: glossy black skin, pale cut ribs, rough block beneath, all in one frame) above two tracks of the same tools in two orders. At each track's end, the skin that order would leave.
 - **Reader:** run each order and see where the pale line survives. **360:** tracks stacked. **1440:** photograph wide above, tracks abreast. **Paper:** both.
-- **Held:** 4d876a1d, aa96236f, db60eee1. **C:** C05. **If research fails:** complete now.
+- **Held:** aa96236f, db60eee1; link to 4d876a1d (Fig. 1). **C:** C05. **If research fails:** complete now.
 - **Why:** a disagreement between two sources becomes something the reader can test by eye.
 
 ### Fig. 26 `fig-one-slip`. No mending, except once
@@ -313,6 +320,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** the slice from Fig. 23 at stage six, with a crack set by the reader's slip; beside it the poet's sentence, set as an inscription with the name Lalitaya.
 - **Reader:** press for one blow too many. The crack stays: no reset button until the reader reads Lalitaya's line. **360:** slice, then inscription. **1440:** abreast. **Paper:** both.
 - **Held:** 772488c8, d3de5cd8, fa731f92. **Gap:** G19 (what repair workshops do now). **If research fails:** complete now.
+- **Why:** the missing reset button is the fact.
 
 ### Fig. 27 `fig-workshop-floor`. A workshop floor, read from the ground up
 
@@ -320,6 +328,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** labelled photograph of four men at work, 2010 (P23). Labels: chips, hammer, stool, power tool, raised block, how each man sits.
 - **Reader:** press "hand" or "machine" to light the tools of each. **360:** pan box with numbers. **1440:** full width; the file is 984 px, so it is shown no wider than that and notes fill the side. **Paper:** all labels.
 - **Held:** b9bcfee7, 7bf24ce6. **C:** C06 (laid down for heavy work, stood up for fine work), C07. **Gap:** G08. **People:** faces are turned away or down; the picture lane checks at full size whether anyone may be young, and if so crops to hands. **If research fails:** labels of visible things only.
+- **Why:** one real floor shows hand and machine side by side, which a row of tool pictures would part.
 
 ### Fig. 28 `fig-height-and-months`. How long a god takes
 
@@ -337,6 +346,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** the two field photographs on their inch grids (P24, P25) set to one scale: five short, stout chisels against five long, thin, flat ones.
 - **Reader:** slide one kit over the other on the shared grid. **360:** stacked at one scale. **1440:** abreast. **Paper:** both.
 - **Held:** e231384e. **Gap:** G21. **Caution:** lengths are read off the grid and said to be read off the grid. **If research fails:** the photographs with their captions' words alone. Konark's two kits (its Fig. 40) are linked; there the comparison is two carvers, here it is one maker's own sorting.
+- **Why:** one grid makes the difference in build plain at once: short and stout against long and thin.
 
 ### Fig. 30 `fig-forge`. Why a chisel goes back to the fire
 
@@ -352,6 +362,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** the field photographs of blade, cutter, bits and pads (P26a to f) laid along the slice of Fig. 23, each under the stage it serves, with a bare stretch where only the hand works.
 - **Reader:** press a stage to raise its tools. **360:** stage by stage. **1440:** one bench. **Paper:** all.
 - **Held:** b9bcfee7, 7bf24ce6, 2725452d, ca94cdb8, 7a741090, 6b305304. **Gap:** G23 (which tool at which stage). **If research fails:** tools grouped by their captions, not by stage.
+- **Why:** laid along the stages, the bare stretch at the end shows what no machine has taken.
 
 ### Fig. 32 `fig-wet-cut`. Water on the blade
 
@@ -359,6 +370,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** section of a blade's rim in a cut: diamond, metal, stone, water; and a hard grain that chips the blade (C12).
 - **Reader:** turn the water off and on; reach the hard grain. **360:** section full width. **1440:** section with the 110 mm blade photograph P26a at one scale. **Paper:** wet and dry.
 - **Held:** 7db143e9. **C:** C12. **Gap:** G23. **If research fails:** water and heat only, with no temperature.
+- **Why:** the rim meets the stone inside the cut, where no camera sees.
 
 ### Fig. 33 `fig-shanakal`. Rubbing down to black
 
@@ -366,6 +378,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** one scratch profile, drawn, that flattens as grits pass: chisel pits, stone, pad, paper. The patch of colour above darkens in step.
 - **Reader:** rub (drag or press) and count the passes. **360:** profile full width. **1440:** profile with the polishing bits P27 above their marks. **Paper:** four profiles.
 - **Held:** 6fe6f922, d82e7789, aa96236f, 5e4af7d5. **C:** C05 (shanakal, with water). **Gap:** G01, G23. **If research fails:** order of tools without depths.
+- **Why:** colour and roughness change together, and the reader's own rubbing links them.
 
 ## Chapter 10. Salt
 
@@ -375,6 +388,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** labelled photograph of the temple (P28) with the damaged band and the sea's side marked, and the paper's own close view of the holes (P29).
 - **Reader:** walk round the four sides. **360:** the temple, then the close view. **1440:** abreast. **Paper:** both.
 - **Held:** d2651c4d. **Gap:** G27 (height band, sides). **If research fails:** the photograph and the held sentence.
+- **Why:** the loss has a side and a height, and only the building itself can show both.
 
 ### Fig. 35 `fig-salt-skin`. A stone with no room for salt
 
@@ -382,6 +396,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** section with grain edges as the only way in; crystals grow at the skin and lift a grain.
 - **Reader:** wet, dry, wet, dry. **360 / 1440 / paper:** full width / with the paper's electron micrograph P30 beside it / three frames.
 - **Gap:** G28. **If research fails:** dropped; Fig. 34 carries the chapter. Konark's salt-in-a-pore is linked as the opposite case: a stone with too much room.
+- **Why:** the damage starts inside the first millimetre, so the drawing has to be a section.
 
 ### Fig. 36 `fig-salt-year`. The wall that melts and freezes salt (cond.)
 
@@ -389,6 +404,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** one stretch of wall repeated through twelve months, wet or crystalline, over the district's monthly rain (dataset D1).
 - **Reader:** move through the year. **360:** twelve strips stacked in threes. **1440:** a continuous frieze. **Paper:** frieze.
 - **Gap:** G29. **Caution:** the district series is a gridded average, not a reading at the temple. **If research fails:** dropped; rain goes to Fig. 42's notes.
+- **Why:** the point is a wall that keeps crossing one line, which a climate chart would bury.
 
 ### Fig. 37 `fig-poultice`. Drawing the salt out with paper (cond.)
 
@@ -404,6 +420,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **Form:** labelled photograph of the remnant (P32) and a section: sea, salt, coat, stone.
 - **Reader:** put the coat on and take it off; salt stops in the coat or in the stone. **360 / 1440 / paper:** stacked / abreast / both states.
 - **Gap:** G31. **If research fails:** one sentence.
+- **Why:** taking the coat off shows what it was for.
 
 ## Chapter 11. Hill, pit and shore
 
@@ -415,6 +432,7 @@ Sentences: 5b7effff, 113c0b24, 11aaf789, 11682de0, fcbd5a38, 6228301f, c10a4cb8.
 - **Form:** the site's `MapCanvas`: coast, the villages, Kancheepuram, Chennai, Thiruvannamalai, the quarries, today's district line and the older one.
 - **Reader:** three layers: makers, stone, district lines before and after 29.11.2019. **360:** map 4:5 with a list. **1440:** map with villages listed beside. **Paper:** all layers.
 - **Held:** fc1d7986, 16905a27, 11682de0, 11aaf789, 113c0b24, 5b7effff, 6228301f, c10a4cb8, fcbd5a38, e06cdc5c, acac2862. **C:** C13. **If research fails:** complete now.
+- **Why:** makers, stone and district lines disagree about one place, and layers let the reader see each alone.
 
 ### Fig. 40 `fig-surveyors-map`. The hill in 1808
 
@@ -430,6 +448,7 @@ Sentences: 5b7effff, 113c0b24, 11aaf789, 11682de0, fcbd5a38, 6228301f, c10a4cb8.
 - **Form:** section of a dyke of black rock in pale rock, quarried bench by bench. Each bench down adds rock to lift and rupees to the block.
 - **Reader:** take the pit down a bench; the price tag moves only between sourced values. **360:** upright section. **1440:** wide section with the second supply road, from Andhra Pradesh and Karnataka, entering at the right. **Paper:** three depths.
 - **C:** C14, C15. **Gap:** G24, G25, G26. **If research fails:** the pit without prices.
+- **Why:** the price rises with depth, so depth is the control.
 
 ### Fig. 42 `fig-guarding-the-shore`. What stands between temple and sea (cond.)
 
@@ -437,6 +456,7 @@ Sentences: 5b7effff, 113c0b24, 11aaf789, 11682de0, fcbd5a38, 6228301f, c10a4cb8.
 - **Form:** section from sea to temple over the photograph's skyline (P34), with each defence dated.
 - **Reader:** remove a defence to see what then reaches the wall. **360:** section scrolls seaward. **1440:** full width. **Paper:** dated section.
 - **Gap:** G33, G34. **If research fails:** the photograph with what is visible, or dropped. This is also the page's only honest botany: casuarina, and granite powder given to plants (C16).
+- **Why:** removing a defence shows its work better than a list of dates.
 
 ## Chapter 12. A trade that began again
 
@@ -448,6 +468,7 @@ Sentences: 0f491286, 0e57b6a7, ecde170f, a7c80b93, 51509760, 1ae7834b, 98129338,
 - **Form:** a long rock face. Dated work is cut into it; the centuries with no record of a carving trade here are left as raw rock. Above it runs the claim of continuity as a painted line, uncut.
 - **Reader:** walk the face; press the painted line to hear who makes the claim. **360:** the face runs down the screen. **1440:** one long frieze. **Paper:** frieze.
 - **Held:** b926fed5, 57cf46f1, 9190c831, 010a9acc, 0f491286, 0b181c85, ea8ab132, 57a44ceb, 0028c0bb. **Gap:** G35 (what is known between the 9th century and 1957). **Caution:** raw rock means "no source found by us", in those words. **If research fails:** complete now.
+- **Why:** a timeline draws silence as an empty gap nobody notices; raw rock makes it the largest thing in the picture.
 
 ### Fig. 44 `fig-seven-names`. The carvers who signed
 
@@ -463,13 +484,15 @@ Sentences: 0f491286, 0e57b6a7, ecde170f, a7c80b93, 51509760, 1ae7834b, 98129338,
 - **Form:** three real pictures in register (P36 drawing, P37 Boeck's plate, P18): the same elephant at the same size in each.
 - **Reader:** move a window from one eye to the next. **360:** stacked, elephant aligned. **1440:** three abreast on one line. **Paper:** three.
 - **Held:** aedaf4f6 (Seven Pagodas, the name those visitors used). **Gap:** G37 (dates and digging). **If research fails:** three pictures with their makers and dates, and no claim about the ground.
+- **Why:** in register, the pictures show what each eye chose to see.
 
 ### Fig. 46 `fig-college`. A school for sthapatis
 
 - **One fact:** the 1957 training centre gave diplomas from 1975-76 and degrees from 1984 (ea8ab132, e95d30fc, 52de1b72).
 - **Form:** one classroom bench that lengthens with each date, laid with what is taught: a scale, a sketch, a chisel, a text, a lump of wax.
 - **Reader:** press an object to read the subject it stands for. **360:** bench as three steps. **1440:** one bench. **Paper:** bench.
-- **Held:** ea8ab132, e95d30fc, 52de1b72, f41d1df0, 23a09a5f, 816db974, 2307c5e8. **C:** C17. **If research fails:** complete now. Objects are photographs from slots already used, never icons.
+- **Held:** ea8ab132, e95d30fc, 52de1b72, f41d1df0, 23a09a5f, 816db974, 2307c5e8. **C:** C17. **If research fails:** complete now. The chisel and block are crops of field photographs. No slot holds a scale, a text or a lump of wax: each is a picture still to find, and until then its subject is a word on the bench, never an icon.
+- **Why:** one bench that grows shows a school adding to itself, where three dates would not.
 
 ## Chapter 13. Selling a god
 
@@ -481,6 +504,7 @@ Sentences: 8ef73249, 6d59789b, 0aaa9c10, 344dbb69.
 - **Form:** a slab lettered with the record as a carver would set it out: number, holder, dates, class, authorised users, inspection. A second face, turned by the reader, shows what it does not say.
 - **Reader:** turn the slab. **360:** two faces stacked. **1440:** both abreast. **Paper:** both.
 - **Held:** f7bcc1a3, 53827d3e, 736b0e75, be2e0a64, dcdd8387, 9ea6e010, 3d019b1e, 6c81a64c, 0403cf64, 6ea529cc, 288befba. **Gap:** G38 (users today). **If research fails:** complete now.
+- **Why:** the back of the slab, what the law leaves unsaid, is the half a record card never shows.
 
 ### Fig. 48 `fig-price-cubes`. What five hundred rupees of stone was
 
@@ -488,6 +512,7 @@ Sentences: 8ef73249, 6d59789b, 0aaa9c10, 344dbb69.
 - **Form:** five equal squares of stone against one, at one scale, with the Chaplin statue's two sums (C21) as a second pair: stone bought, statue sold.
 - **Reader:** set the money and see the stone it buys then and now. **360:** squares wrap in one row of five small. **1440:** one bench. **Paper:** both pairs.
 - **C:** C14, C21. **Gap:** G24. **Caution:** "once" has no date in the record, and the page says "once". **If research fails:** dropped; no invented year.
+- **Why:** the money stays the same and the stone shrinks, which is how a buyer meets a price.
 
 ### Fig. 49 `fig-where-gods-went`. Where the gods went
 
@@ -495,6 +520,7 @@ Sentences: 8ef73249, 6d59789b, 0aaa9c10, 344dbb69.
 - **Form:** a map of lines from one small town, each ending in a named piece or temple where a source names one, or in an open circle where only a country is named.
 - **Reader:** press an end to read what went. **360:** a list with a small map. **1440:** world strip. **Paper:** map and list.
 - **Held:** 04720c4c, e8278918, 13b40963, a778e271. **C:** C24. **Gap:** G39. **If research fails:** four open circles would be a poor figure: use a sentence and drop it.
+- **Why:** it is drawn only if the lines can end in real pieces.
 
 ## Chapter 14. The carvers
 
@@ -514,6 +540,7 @@ Sentences: d5cf4afd, f71d6ad4, adceb27b, 30b01f3d, 0aaa9c10.
 - **Form:** a path of hands over one chisel: photographs of hands and work only if supplied, otherwise the speaker's words set along a line that breaks where the grandfather could not teach and is joined again by his students.
 - **Reader:** press a joint for the words. **360:** path runs down. **1440:** across. **Paper:** whole path.
 - **Held:** f71d6ad4, d5cf4afd. **C:** C18, C19. **People:** quoted as recorded, in the quote's own person; the lane never decides who "he" is. The son is studying and his age is not recorded: no picture of him except hands and work. **If research fails:** the college's bench (Fig. 46) is linked and this number left empty.
+- **Why:** the line breaks and is joined by students, which a family tree cannot draw.
 
 ### Fig. 52 `fig-the-glove`. Every guard costs a sense
 
@@ -531,6 +558,7 @@ Sentences: d5cf4afd, f71d6ad4, adceb27b, 30b01f3d, 0aaa9c10.
 - **Form:** the slice of Fig. 23 and the skin of Fig. 1, with seven switches: soft stone; slanted point; carve before polish; no water; a cracked block; a slip at stage six; ten years by the sea. Each result repeats a fact told above and links to it.
 - **360:** switches as a list, slice fixed above. **1440:** slice centre, switches either side. **Paper:** seven small results.
 - **Held:** links only. **If research fails:** a switch whose figure was dropped is dropped with it. At least five must remain.
+- **Why:** the reader has met every cause; here the causes meet in one skin.
 
 ## Chapter 16. Kin
 
@@ -540,6 +568,7 @@ Sentences: d5cf4afd, f71d6ad4, adceb27b, 30b01f3d, 0aaa9c10.
 - **Form:** close real photographs of tool marks at one scale where scale is known (P38a to c), each over the section of its stone.
 - **Reader:** strike each. **360:** column. **1440:** three abreast. **Paper:** three.
 - **Held:** kin pages' own facts through `--with Konark-Stone-Carving --with Agra-Marble-Inlay`. **If research fails:** cards with links.
+- **Why:** the blow is the same, so the stones do the talking.
 
 ### Fig. 55 `fig-added-or-removed`. Same measure, opposite hands
 
@@ -547,6 +576,7 @@ Sentences: d5cf4afd, f71d6ad4, adceb27b, 30b01f3d, 0aaa9c10.
 - **Form:** two slices of one torso: wax growing outward from a core, granite shrinking inward from a block, meeting at the same outline.
 - **Reader:** move both at once to the moment they match. **360:** stacked. **1440:** abreast. **Paper:** three pairs.
 - **Held:** 73cd5e72 (link). **Gap:** G42. `Swamimalai-Bronze-Icons` holds no facts today, so this rests on lane C. **If research fails:** a link card.
+- **Why:** two opposite motions that end in one outline show the kinship that two photographs would only claim.
 
 ## Chapter 17. Reading in Tamil
 
@@ -562,17 +592,20 @@ No figure. English and Tamil (the craft's own language; the site's first Tamil c
 - **Disputes ready now:** the towers' century (2db448d2 against 0b181c85); Rajasimha's reign (abefaacc against 0b181c85); Mahendravarman's dates (11328cfd against e88e2ef7); caves, nine or thirteen (0c832b2e, 597fe5e7); UNESCO 1984 or 1985 (57a44ceb, c49a26fc); 56 or 60 km (c10a4cb8, 6228301f); Pallava only, or Chola, or neither (86d6cd27, 6ad3dc28, 40fb5f97); unbroken or restarted (9190c831, b926fed5); densest or slightly softer stone (3263ddd2, e1c999b2); local or brought stone (9e01c314, acac2862, e06cdc5c); polish last or before the face (aa96236f, 4d876a1d); sandstone primary or rare (6545a201, 387e99c4); chisel or machine (7bf24ce6, b9bcfee7); Viswakarma or no longer (d5cf4afd, f71d6ad4); one boulder each or one outcrop (ee4a4830, e9e779b2); district (5b7effff, 16905a27); mended or not mendable (d3de5cd8, 772488c8).
 - **Disputes waiting on research:** the hill's rock (G06); which sex of stone rings (G11); wooden wedges (G15); number of sculptors (G40); what the great relief shows (G14).
 - **If research fails:** seventeen stand on held facts.
+- **Why:** both sayings stay whole, side by side, with nothing averaged between them.
 
 ## The homes: one fact, one figure
 
 | Central fact | Drawn in | Elsewhere, a phrase and a link |
 |---|---|---|
-| Face carved after polish | Fig. 25 (order), Fig. 1 (colour) | 23, 53, 56 |
+| Face carved after polish | Fig. 1 | 23, 25, 53, 56 |
+| D'source's order, polish last | Fig. 25 | 56 |
 | Crushed skin is pale | Fig. 1 | 25, 33 |
 | Upright point | Fig. 11 | 27, 29, 53 |
 | Blue metal holds detail | Fig. 12 | 6, 7, 56 |
-| Female stone rings | Fig. 13 | 14, 53, 56 |
-| Where stone comes from | Fig. 6 (two stones), Fig. 39 (places) | 14, 41 |
+| Female stone rings | Fig. 13 | 14, 56 |
+| Mountain and under the earth | Fig. 14 | 13 |
+| Where the black stone comes from | Fig. 6 | 14, 39, 41 |
 | Names of stones | Fig. 7 | 9, 56 |
 | Rathas from boulders | Fig. 16 | 6, 15 |
 | Six stages | Fig. 23 | 24, 31, 53 |
@@ -581,7 +614,8 @@ No figure. English and Tamil (the craft's own language; the site's first Tamil c
 | Machines of the 1990s | Fig. 31 | 27, 56 |
 | Water | Fig. 32 | 52, 53 |
 | Sea spray | Fig. 34 | 35, 38, 42, 53 |
-| 1957 college | Fig. 43 (the break), Fig. 46 (the school) | opening |
+| The trade grew from the college and tourism | Fig. 43 | opening, 46 |
+| The college's own dates | Fig. 46 | 43 |
 | GI | Fig. 47 | opening |
 | 162 units | Fig. 50 | none |
 | Price of stone | Fig. 48 | 41 |
@@ -589,19 +623,19 @@ No figure. English and Tamil (the craft's own language; the site's first Tamil c
 
 ## The targets
 
-Each chapter meets the better of Bamboo's and Agra's counterpart, except where noted. Counts from `chapter-counts.mjs`, run 2026-12-22 (Bamboo 669 / 133, Agra 771 / 116 of which 112 translated, Ajrakh 45 figures).
+Each chapter meets the better of Bamboo's and Agra's counterpart, except where noted. Counts from `chapter-counts.mjs`, run 2026-12-22 (Bamboo 669 / 133, Agra 771 / 116 of which 112 translated).
 
 | # | Chapter | Target, sentences / works | Counterpart (A Agra, B Bamboo) | Held facts at home here | Facts to find, by lane |
 |---|---|---|---|---|---|
 | 0 | Opening | 6 / 8 | A 5/4, B 5/8 | 3 | 0 |
 | 1 | One stone, two colours | 6 / 10 | A 5/10, B 5/6 | 3 | B 6 |
-| 2 | The work | 33 / 16 | A 32/16, B 26/8 | 19 | A 6, C 10 |
-| 3 | Three rocks, one word | 58 / 20 | A 57/18, B 56/20 | 12 | B 40 |
+| 2 | The work | 33 / 16 | A 32/16, B 26/8 | 19 | A 10, C 4 |
+| 3 | Three rocks, one word | 58 / 20 | A 57/18, B 56/20 | 11 | B 40 |
 | 4 | A grain at a time | 40 / 14 | A 40/14, B 28/12 | 2 | A 6, B 26 |
 | 5 | The stone that rings | 24 / 12 | B 23/12 | 2 | A 16 |
-| 6 | The hill that stopped halfway | 34 / 17 | B 33/17 | 11 | C 28 |
+| 6 | The hill that stopped halfway | 34 / 17 | B 33/17 | 12 | C 28 |
 | 7 | The measure | 20 / 9 | B 19/9 | 7 | A 14 |
-| 8 | From block to god | 66 / 14 | A 20/6, B 65/14 | 19 | A 49 |
+| 8 | From block to god | 66 / 14 | A 20/6, B 65/14 | 19 | A 45, C 6 |
 | 9 | Steel, fire and diamond | 30 / 15 | A 19/15 | 7 | A 25 |
 | 10 | Salt | 60 / 20 | A 104/14, B 33/19 | 1 | B 46 |
 | 11 | Hill, pit and shore | 62 / 27 | A 60/15, B 61/27 | 9 | B 32, C 12 |
@@ -616,7 +650,7 @@ Each chapter meets the better of Bamboo's and Agra's counterpart, except where n
 
 Works in the chapters repeat from one to another, so the column does not add up to the page's total.
 
-**Salt is the one chapter set below its counterpart.** Agra's `marble-air` has 104 sentences because the Taj Mahal has decades of papers. This page holds one fact there and has found one full paper on the Shore Temple. The target follows Bamboo's `keeping` nearly doubled; lane B takes it to 104 only if the literature is there. The page total still beats Agra's.
+**Two chapters are set below Agra's counterpart: Reading and Salt.** Reading asks for 130 against 194; Agra translates 112 sentences into two languages, this page 80 into one, and it stays above Bamboo's 79. As for Salt, Agra's `marble-air` has 104 sentences because the Taj Mahal has decades of papers. This page holds one fact there and has found one full paper on the Shore Temple. The target follows Bamboo's `keeping` nearly doubled; lane B takes it to 104 only if the literature is there. The page total still beats Agra's.
 
 **What this asks of research.** A cited sentence rests on one to three facts and each fact has one home, so 844 sentences (80 of them translations, and about 110 in chapters 15, 17 and 18 that reuse facts told above) need about **590 published facts**. The page holds 150. Lanes A, B and C are asked for **140, 150 and 150**: 440. Works: 20 held, 125 to find, to pass 140 with at least 120 of its own.
 
@@ -698,13 +732,14 @@ No bar, pie, line chart, number line, icon or generated picture.
 
 ## Shortfalls foreseen
 
-- **Making has almost no photographs.** Commons gave one good workshop picture, Flickr two small ones. Without the maker's own pictures or film, chapter 8 rests on the slice, the fish and one floor.
+- **Making has almost no photographs.** Commons gave one good workshop picture, Flickr two small ones. In two of them the stone looks pale, so none is confirmed as black granite being carved. Without the maker's own pictures or film, chapter 8 rests on the slice, the fish and one floor.
 - **The bell has no recording**, and no measurement of an idol block at Mamallapuram was found.
 - **The unfinished faces are the best evidence and the least sourced.** The study that treats them, Dehejia and Rockwell's *The Unfinished*, was found only as an excerpt.
+- **Fig. 55 rests on facts about Swamimalai bronze.** The gate may refuse them under this craft, and that craft's page holds none.
 - **Salt rests on one paper**, whose PDF the reader refuses; its HTML page reads.
 - **Several Centre statements are garbled** in the transcript (sizes, sums). They are used only where the line is clear.
 - **Tamil shilpa texts on male, female and neuter stone** were searched for and not found.
-- **Eleven figures are conditional or drop if their gap stays open** (8, 10, 19, 22, 35, 36, 37, 38, 42, 48, 49). If all fail, 45 remain, equal to Ajrakh. If more than that fail, the lead must add figures before the build.
+- **Eleven figures are conditional or drop if their gap stays open** (8, 10, 19, 22, 35, 36, 37, 38, 42, 48, 49). Three more, 51, 54 and 55, also fall to nothing if theirs do. If all fourteen fail, 42 numbered figures remain, fewer than the 56 earlier reviews counted on Ajrakh. So a dropped figure's photograph stays as a captioned picture, and the lead adds figures before the build if the count of figures and pictures falls below 56.
 
 ## Build notes
 
@@ -748,7 +783,6 @@ Generated from this file and the facts as read on 2026-12-22. "Sentence" means t
 | Fig. 5 | `40fb5f97-0492-5175-8f0c-6226523f6f2d` | Historian Gopu Rangaratnam told DT Next he had visited Mamallapuram about 30 times without seeing one Pallava-style … |
 | Fig. 5 | `288befba-ac16-550a-97cd-e5b3b5a5741f` | The chairman and managing director of the Tamil Nadu Handicrafts Development Corporation said the GI tag extends to … |
 | Fig. 5 | `9f310cd5-415d-57a9-94c9-df295da5f4ae` | Pallava portrait sculptures worshipped as deities have a static pose, the right hand in the abhaya mudra that … |
-| Fig. 6 | `ee4a4830-808c-59e4-a050-4eb6f42f7e40` | UNESCO describes the five monolithic temples, locally called rathas, as each hewn out of a huge boulder. |
 | Fig. 6 | `e06cdc5c-1f14-5947-a000-6ea6f9bc7c63` | Sivonen found that the black granite mostly used in Mamallapuram usually came from Chennai and the town of … |
 | Fig. 6 | `46baa74b-0453-5f97-9133-454730f78a83` | UNESCO notes that the natural landscape was used in carving out the Mahabalipuram structures, making the ability of … |
 | Fig. 6 | `acac2862-f608-598e-89a2-9760ad08a508` | The GI journal says the stone used is pure granite extracted from the Kanchipuram district. |
@@ -767,6 +801,7 @@ Generated from this file and the facts as read on 2026-12-22. "Sentence" means t
 | Ch. 6, sentence | `d5393009-9ef0-5dfe-9a35-7b3dc8fcd503` | The GI journal names three kinds of Pallava architecture at Mamallapuram: cave architecture (Kuzhai Kovil), rock … |
 | Ch. 6, sentence | `3d92bce2-c7ab-5169-8b8e-ec9d2a821732` | Impart judges Mamallapuram's early rock reliefs rougher and more rigid than cave reliefs of western India and the … |
 | Ch. 6, sentence | `a5ff8ea2-659e-5ead-a29c-f985613bd054` | Mahabalipuram is known especially for its rathas, temples in the form of chariots, its mandapas or cave sanctuaries, … |
+| Fig. 16 | `ee4a4830-808c-59e4-a050-4eb6f42f7e40` | UNESCO describes the five monolithic temples, locally called rathas, as each hewn out of a huge boulder. |
 | Fig. 16 | `e9e779b2-332a-515b-8139-7961cc4f478f` | Impart states that the Pancha Rathas and three large animal sculptures of a lion, an elephant and a bull are carved … |
 | Fig. 16 | `582eb198-83e0-59dd-a335-715bc10f8491` | Of the nine monolithic temples at Mahabalipuram, the most important are the Five Rathas, known after the five … |
 | Fig. 16 | `46ad9ef8-5162-5888-9a86-32677a2fb5df` | The Five Rathas were excavated during the reign of Narasimhavarman I and are the earliest monuments of their kind in … |

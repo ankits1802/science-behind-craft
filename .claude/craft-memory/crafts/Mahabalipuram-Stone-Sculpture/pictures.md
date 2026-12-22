@@ -8,7 +8,7 @@ Written 2026-12-22 beside `storyboard.md`. **Nothing has been downloaded into th
 - **Flickr.** The photograph's own page was opened and its licence read there. Sizes are those of the largest copy that page names.
 - **Field photographs.** Listed by the site's own record for this craft.
 - **The Heritage paper.** Its licence was read on the article's page. The figures' pixel sizes were **not** read: the site refused a direct fetch.
-- **Place and craft.** Commons and Flickr pages name the town. **None names the stone, the stage or the maker.** Captions must not either.
+- **Place and craft.** The town is given by each file's title, description, category or tag. For P01 and the fish it rests on the category Mahabalipuram and the file's own coordinates (12.6133 N, 80.1911 E), which fall in the town. **No page names the stone, the stage or the maker.** Captions must not either.
 
 Each photograph has one slot. Letters (P01b) are crops of the same file. P18 serves two figures as the finished relief, and its second use names it as the same photograph. The fish (P04) is only a stand-in for P01, never both.
 
@@ -75,6 +75,8 @@ Each photograph has one slot. Letters (P01b) are crops of the same file. P18 ser
 
 Seen in a search but not confirmed, so not candidates: premasagar's "The Sculptures of Mamallapuram" (its page did not open) and Mrs Hilksom's workshop pictures (CC BY-NC-ND, which could only be used whole and unlabelled).
 
+**No confirmed picture of black granite being carved.** In P23 and in "Sculptor" the stone looks pale, and neither page names it. Chapter 8 uses them for the floor, the posture and the tools, never for the stone.
+
 ## The Shore Temple paper
 
 Kumar and Singh, "Salt Weathering of 7th Century CE Granite Monument of Shore Temple, Mahabalipuram", *Heritage* 2019, 2(1), 17. CC BY 4.0. Page: [https://www.mdpi.com/2571-9408/2/1/17/html](https://www.mdpi.com/2571-9408/2/1/17/html). Sizes not read.
@@ -115,6 +117,7 @@ Check in each caption that the paper does not credit the picture to someone else
 | P11a | 9 | The Mukundanayanar shrine's stone | Commons under other spellings; ASI |
 | P35 | 44 | The rock with the seven names, or a published rubbing | Epigraphia Indica scans on Commons (public domain by age; check the volume) |
 | P38a to c | 54 | Tool marks close up on Konark's stone, Agra's marble and this town's granite | The two kin pages' own pictures; for granite, a crop of a file not used above |
+| none | 46 | A measuring scale, a page of a shilpa text, a wax model, as taught at the college | The college; Commons |
 | none | 23, 51 | Hands and stages at one maker's bench | Only the owner's team |
 
 ## Needs permission
