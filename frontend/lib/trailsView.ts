@@ -95,8 +95,8 @@ export function straightKm(from: { latitude: number; longitude: number }, to: { 
 }
 
 export function kmText(km: number): string {
-  const rounded = km >= 100 ? Math.round(km / 10) * 10 : Math.round(km / 5) * 5;
-  return `${rounded.toLocaleString("en-IN")} km`;
+  const nearest = km >= 100 ? Math.round(km / 10) * 10 : Math.round(km / 5) * 5;
+  return `${nearest.toLocaleString("en-IN")} km`;
 }
 
 function monthly(facets: readonly RegionFacet[], variable: string): number[] | null {
