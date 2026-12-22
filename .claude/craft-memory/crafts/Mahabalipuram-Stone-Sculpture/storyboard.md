@@ -121,7 +121,7 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 ### Fig. 4 `fig-out-of-the-rock`. How far a figure leaves its rock
 
 - **One fact:** the GI names three kinds by how much of the figure is free: Chitram, all round; Arthachitram, relief; Chitra Basam, seen in one view (7d53aba3, 9cfef500).
-- **Form:** three real pieces (P01b, P20, P04), each over a drawn plan section at chest height showing rock kept and rock removed.
+- **Form:** two real pieces (P01b free, P20 relief), each over a drawn plan section at chest height showing rock kept and rock removed; the third place holds the GI's own words, because no photograph of a Chitra Basam was found.
 - **Reader:** drag one handle from "all rock" to "free"; it stops at the three named kinds. **360:** three stacked, handle below. **1440:** three abreast on one floor line. **Paper:** three sections.
 - **Held:** 7d53aba3, 9cfef500. **If research fails:** complete now; the third kind keeps the GI's own words, with no drawing beyond them.
 - **Why:** the terms become a depth, not a glossary.
@@ -162,9 +162,9 @@ Sentences with no figure: 50fa4ede, bae53dcb (linked), 6d59789b.
 ### Fig. 9 `fig-three-temples`. Three temples, three colours
 
 - **One fact:** the GI gives three temples three granites: Mukundanayanar reddish, Okkaleshwar greyish-white, the Shore Temple black (6c581827).
-- **Form:** three photographs (P11a to c), each with a square sampled from its own stone beneath it, and the geologists' name for that rock where one is found.
+- **Form:** three photographs (P11a to c; none found yet of the Mukundanayanar shrine), each with a square sampled from its own stone beneath it, and the geologists' name for that rock where one is found.
 - **Reader:** press a temple to set the GI's colour word against the sampled square. **360:** column. **1440:** three abreast. **Paper:** three.
-- **Held:** 6c581827, bd710994. **Gap:** G06. **Caution:** weathering, light and camera change colour, and the caption says so. **If research fails:** complete without the geologists' names.
+- **Held:** 6c581827, bd710994. **Gap:** G06. **Caution:** weathering, light and camera change colour, and the caption says so. **If research fails:** complete without the geologists' names. Without P11a, two temples and the GI's word for the third.
 - **Why:** it lets the reader see "black" granite standing pale brown in the sun, and ask why.
 
 ## Chapter 4. A grain at a time
@@ -297,7 +297,7 @@ Sentences: f49dc7f0, 4f7534fa, 56562b5e, db60eee1, 6b305304, 6c81a64c.
 - **One fact:** the carver draws, chisels the drawing away, and draws again, many times (C02).
 - **Form:** a small patch of stone in a loop of four frames: line, blows, line gone, line redrawn one layer deeper; a depth gauge counts the layers.
 - **Reader:** press "draw" and "strike" in turn; striking twice without drawing loses the way. **360:** one patch, two buttons. **1440:** four frames open in a row with the live patch at the left. **Paper:** four frames.
-- **Held:** ab0c2736, 60cb9beb. **C:** C02 (dossier 256 to 266). **Gap:** G18 (guide lines on a workshop block, from the 1980s photographs' text). **If research fails:** the first drawing and its fixing only, as a labelled still inside Fig. 23.
+- **Held:** ab0c2736, 60cb9beb. **C:** C02 (dossier 256 to 266). **Gap:** G18 (guide lines painted on a workshop block). **If research fails:** the first drawing and its fixing only, as a labelled still inside Fig. 23.
 
 ### Fig. 25 `fig-polish-then-carve`. Two orders of work
 
@@ -459,7 +459,7 @@ Sentences: 0f491286, 0e57b6a7, ecde170f, a7c80b93, 51509760, 1ae7834b, 98129338,
 
 ### Fig. 45 `fig-three-eyes`. One relief, three eyes
 
-- **One fact:** the same relief was drawn, then photographed in the 1890s, and photographed again now; the ground in front of it is not the same (G37).
+- **One fact:** the same relief was drawn, then photographed by an early traveller, and photographed again now (G37).
 - **Form:** three real pictures in register (P36 drawing, P37 Boeck's plate, P18): the same elephant at the same size in each.
 - **Reader:** move a window from one eye to the next. **360:** stacked, elephant aligned. **1440:** three abreast on one line. **Paper:** three.
 - **Held:** aedaf4f6 (Seven Pagodas, the name those visitors used). **Gap:** G37 (dates and digging). **If research fails:** three pictures with their makers and dates, and no claim about the ground.
