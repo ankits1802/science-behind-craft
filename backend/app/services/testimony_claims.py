@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import unicodedata
 import uuid
+from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import datetime
 from typing import Any
@@ -50,6 +51,7 @@ __all__ = [
     "drop_orphans",
     "ensure_source",
     "erase_claim",
+    "erase_claims",
     "fold_name",
     "rewrite_credit",
     "testimony_concept",
@@ -241,26 +243,37 @@ async def claim_versions(session: AsyncSession, claim_id: uuid.UUID | None) -> l
 
 
 async def erase_claim(session: AsyncSession, claim_id: uuid.UUID | None) -> int:
-    versions = await claim_versions(session, claim_id)
-    if not versions:
+    return await erase_claims(session, await claim_versions(session, claim_id))
+
+
+async def erase_claims(
+    session: AsyncSession,
+    claim_ids: Sequence[uuid.UUID],
+    *,
+    text: str = ERASED_TEXT,
+    actor: str = ERASURE_ACTOR,
+) -> int:
+    if not claim_ids:
         return 0
-    claims = list(await session.scalars(select(Claim).where(Claim.id.in_(versions))))
+    claims = list(await session.scalars(select(Claim).where(Claim.id.in_(claim_ids))))
     events = [
         ReviewEvent(
             claimId=claim.id,
             actorKind="SYSTEM",
-            systemActor=ERASURE_ACTOR,
+            systemActor=actor,
             fromStatus=claim.status,
             toStatus=ERASED_STATUS,
         )
         for claim in claims
         if claim.status != ERASED_STATUS
     ]
-    await session.execute(delete(ClaimSource).where(ClaimSource.claimId.in_(versions)))
-    await session.execute(update(Claim).where(Claim.id.in_(versions)).values(ERASED_VALUES))
+    await session.execute(delete(ClaimSource).where(ClaimSource.claimId.in_(claim_ids)))
+    await session.execute(
+        update(Claim).where(Claim.id.in_(claim_ids)).values({**ERASED_VALUES, "text": text})
+    )
     for event in events:
         session.add(event)
-    return len(versions)
+    return len(claim_ids)
 
 
 async def drop_orphans(session: AsyncSession, conversation: ArtisanConversation) -> None:

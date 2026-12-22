@@ -10,7 +10,7 @@ from typing import Any
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import ClaimSource, Source
+from app.models import ClaimSource, FieldRecording, Source
 from app.research.fetcher import Fetcher
 
 from .claim_holds import shown_held_ids
@@ -81,7 +81,11 @@ async def failing_sources(session: AsyncSession) -> list[DueSource]:
     rows = await session.execute(
         select(ClaimSource.id, ClaimSource.quote, Source.id.label("source_id"), Source.url)
         .join(Source, Source.id == ClaimSource.sourceId)
-        .where(ClaimSource.quoteCheck == FAIL, ClaimSource.quote.is_not(None))
+        .where(
+            ClaimSource.quoteCheck == FAIL,
+            ClaimSource.quote.is_not(None),
+            Source.id.not_in(select(FieldRecording.sourceId)),
+        )
         .order_by(Source.url, Source.id, ClaimSource.id)
     )
     urls: dict[uuid.UUID, str] = {}

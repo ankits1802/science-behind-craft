@@ -862,7 +862,8 @@ Indexes: (`status`, `createdAt`), (`craftId`, `status`), (`userId`, `createdAt`)
   refuses every update and delete, and a claim's events go with it by cascade), so an erased claim
   is redacted rather than deleted: its citations are deleted, its `text` becomes "Withdrawn by its
   speaker.", its status `WITHDRAWN`, and its value, level reason, embedding and `createdById` are
-  cleared. One `ReviewEvent` per version is appended (to `WITHDRAWN`, `SYSTEM` actor
+  cleared. A withdrawn field recording erases the claims that rest only on it the same way
+  (`erase_claims`, with its own text and actor, `field-voices.md`). One `ReviewEvent` per version is appended (to `WITHDRAWN`, `SYSTEM` actor
   `testimony_erasure`); earlier events are never altered and hold no testimony text.
 
 ### 8.4 The speaker line

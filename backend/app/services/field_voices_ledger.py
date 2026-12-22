@@ -16,6 +16,7 @@ from app.core.errors import AppError
 from app.models import FieldImage, FieldImageCraft, FieldRecording, FieldRecordingCraft, FieldSegment
 from app.research.embedding import TextEmbedder
 from app.retrieval.indexing import embed_written
+from app.services.claim_pages import refresh_claim_pages
 from app.services.field_voices_feed import IMAGES, TRANSCRIPTS, VIEW_GONE, FieldVoicesPage, Live, StreamState
 from app.services.field_voices_illustrations import relink_photo_claims
 from app.services.field_voices_image_store import (
@@ -58,6 +59,7 @@ class _PageWork:
     images: int = 0
     sources: list[uuid.UUID] = field(default_factory=list)
     orphans: list[str] = field(default_factory=list)
+    claims: list[uuid.UUID] = field(default_factory=list)
 
     def applied(self) -> AppliedPage:
         return AppliedPage(live=self.live, gone=self.gone, images=self.images)
@@ -103,13 +105,13 @@ class SqlFieldVoicesLedger:
                 if isinstance(change, Live):
                     await self._live(session, page, change, copies.get(change.id), work)
                     continue
-                orphan = await self._withdraw_one(session, page.stream, page.portal, change.id)
-                work.orphans += [orphan] if orphan else []
+                await self._withdraw_one(session, page.stream, page.portal, change.id, work)
                 work.gone += 1
             await self._advance(session, page)
             for key in work.orphans:
                 await delete_orphaned_copy(self._store, key)
             await session.commit()
+            await refresh_claim_pages(session, work.claims)
         await self._embed_sources(work.sources)
         return work.applied()
 
@@ -152,11 +154,14 @@ class SqlFieldVoicesLedger:
                 if since
                 else []
             )
-            orphans = [await self._withdraw_one(session, stream, portal, media_id) for media_id in stale]
+            work = _PageWork(context=self._now())
+            for media_id in stale:
+                await self._withdraw_one(session, stream, portal, media_id, work)
             row.rereadFrom = None
-            for key in orphans:
+            for key in work.orphans:
                 await delete_orphaned_copy(self._store, key)
             await session.commit()
+            await refresh_claim_pages(session, work.claims)
         return len(stale)
 
     async def hide(self, portal: str, stream: str) -> None:
@@ -180,9 +185,11 @@ class SqlFieldVoicesLedger:
     ) -> None:
         portal = page.portal
         if page.stream == TRANSCRIPTS:
-            source = await apply_transcript(session, change, portal=portal, context=work.context)
-            work.sources += [source] if source else []
-            work.live += 1 if source else 0
+            recording = await apply_transcript(session, change, portal=portal, context=work.context)
+            if recording is not None:
+                work.sources.append(recording.source_id)
+                work.claims += recording.claim_ids
+                work.live += 1
         else:
             applied = await apply_image(session, change, portal=portal, copy=copy, context=work.context)
             work.live += 1 if applied.changed else 0
@@ -193,12 +200,13 @@ class SqlFieldVoicesLedger:
                 await rekey_people(session, MODELS[page.stream], portal, person)
 
     async def _withdraw_one(
-        self, session: AsyncSession, stream: str, portal: str, media_id: str
-    ) -> str | None:
+        self, session: AsyncSession, stream: str, portal: str, media_id: str, work: _PageWork
+    ) -> None:
         if stream == TRANSCRIPTS:
-            await withdraw_recording(session, portal, media_id)
-            return None
-        return await withdraw_image(session, portal, media_id)
+            work.claims += await withdraw_recording(session, portal, media_id)
+            return
+        orphan = await withdraw_image(session, portal, media_id)
+        work.orphans += [orphan] if orphan else []
 
     async def _advance(self, session: AsyncSession, page: FieldVoicesPage) -> None:
         row = await stream_row(session, page.portal, page.stream)
