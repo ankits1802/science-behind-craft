@@ -7,7 +7,7 @@ Written 2026-12-22 by the storyboard lane. **Nothing was downloaded, and no pict
 - **Licence and credit** as each row gives them. Commons files under CC BY-SA keep that licence on the page's crop. Non-commercial licences are fine, since KalaVigyan is non-commercial. No picture with an ND licence is a first choice here.
 - **V&A:** 768 px at most on the longest side, credited "© Victoria and Albert Museum, London", for up to five years, and at most a quarter of the page's pictures. **The tally below is 8 of about 46, or 17 per cent.** Count again before the build.
 - **Met pictures** are public domain under its Open Access. Their pixel sizes are not in the records read, so the tables say "not recorded".
-- **People:** `people-rule.md` decides. A maker may be shown and named. A person whose age is not recorded and who may be young is shown as hands and work only, cut into the file with a 40 px margin. The 1966 census speaks of boys among the workers: look at each census plate for that before any use.
+- **People:** `people-rule.md` decides. A maker may be shown and named. A person whose age is not recorded and who may be young is shown as hands and work only, cut into the file with a 40 px margin. The 1966 census speaks of boys among the workers: look at each census plate for that before any use. Look first, too, at P13, P19, P25 (people posed about 1890) and P33.
 - **No picture stands in for another craft's or another painting's.** An empty slot stays a drawing that says it is drawn.
 - **Metal:** view each file for glare. A flash photograph turns bidri's black grey and its silver white, and misleads in a page about colour.
 
@@ -24,12 +24,12 @@ Written 2026-12-22 by the storyboard lane. **Nothing was downloaded, and no pict
 | **P07** | `fig-now` | [Vase, 2022, O1743505](https://collections.vam.ac.uk/item/O1743505/) | © V&A | 768 at most | Bidar, 2022 |
 | **P08** | `fig-aftabi`, `fig-five`; opener of Five ways | [Water-pipe base, M.81.181](https://commons.wikimedia.org/wiki/File:Water-Pipe_Base_LACMA_M.81.181.jpg) | LACMA, public domain | 986 × 2100 | Hyderabad or Bidar, 19th century; aftabi and tehnishan |
 | **P09** | `fig-pad`, `fig-five` | [Plate with pairs of fish, M.2001.100](https://commons.wikimedia.org/wiki/File:Plate_with_Emblematic_Pairs_of_Fish_(mahi-ye_maratib)_LACMA_M.2001.100_(1_of_3).jpg) | LACMA, public domain | 2100 × 1927 | Lucknow, about 1880; zarbuland. Two more views: 2100 × 1830 and 2100 × 1714 |
-| **P10** | opener of Zinc | none found | | | A piece before it is blackened. P18's alloy bar may serve as a crop |
-| **P11** | `fig-dendrite` | none found | | | A micrograph of the alloy. Rolla's Fig. 5 if its licence allows |
+| **P10** | opener of Zinc; `fig-bath` | [Rolla and others, 2023, Fig. 2](https://ijcs.ro/public/IJCS-23-95_Rolla.pdf) | the authors; the journal's site states CC BY-NC 4.0 | not recorded | The alloy before (a) and after (b) treatment with fort clay |
+| **P11** | `fig-dendrite` | none found | | | A micrograph of the alloy itself. Rolla's Fig. 5a is of the patina's surface: it suits `fig-instruments`, not this |
 | **P12** | masthead | [Hookah Bowl with Roses, 2020.207](https://clevelandart.org/art/2020.207) | Cleveland Museum of Art, CC0 | 3400 × 3225 | Bidar, 1650s; zinc alloy with silver and brass |
-| **P13** | opener of Into the bath | none found | | | The dip, or a vessel of the mud. Owner's list |
+| **P13** | opener of Into the bath; `fig-lifted` | [Rolla and others, 2023, Fig. 3](https://ijcs.ro/public/IJCS-23-95_Rolla.pdf) | the authors; the journal's site states CC BY-NC 4.0 | not recorded | Four photographs: water added to the clay, the slurry boiling, the piece rolled in it, the finished piece |
 | **P14** | `fig-where-soil`; opener of Earth | [Bidar Fort 1](https://commons.wikimedia.org/wiki/File:Bidar_Fort_1.jpg) | Varun Wudayagiri, CC BY-SA 3.0 | 3617 × 2848 | The fort; which part is not said |
-| **P15** | `fig-where-soil` | [Rolla and others, Fig. 1](https://ijcs.ro/public/IJCS-23-95_Rolla.pdf) | the authors; **licence not confirmed** | not recorded | The place where the clay was dug |
+| **P15** | `fig-where-soil` | [Rolla and others, 2023, Fig. 1](https://ijcs.ro/public/IJCS-23-95_Rolla.pdf) | the authors; the journal's site states CC BY-NC 4.0 | not recorded | The fort, and the core premises where the clay is quarried |
 | **P16** | opener of Casting | none found | | | Owner's list |
 | **P17** | `fig-flask`, `fig-hollow` | Census of India 1961, Andhra Pradesh, VII-A (3), plates 1 to 27 | Government of India; **terms not confirmed** | not recorded | See "The census plates" |
 | **P18** | `fig-bench`; opener of Draw, cut | [Making Bidriware](https://commons.wikimedia.org/wiki/File:Making_Bidriware.jpg) | Footlooseinme, CC BY-SA 4.0 | 6000 × 4000 | A man chiselling silver inlay on an alloy bar not yet finished, 2019 |
@@ -98,6 +98,10 @@ For `fig-table`, `fig-motifs` and `fig-brass`. All the Met's are public domain, 
 
 **These records already test the claim in `9fd61288`** that two-metal pieces were not made after 1725: the Met dates several with silver and brass later. Lane B should read each record with care before `fig-brass` says so.
 
+## The paper's own photographs
+
+P10, P13 and P15 come from one paper. Its PDF carries no licence line of its own; the journal's site says its work is under CC BY-NC 4.0. The pictures lane confirms on the article's page that this covers the article, and credits the authors, the journal and the licence. Its Fig. 4 (patina with silver inlay), Fig. 5 (microscopy and diffraction) and Fig. 7 (unused clay) can serve `fig-instruments` and `fig-clay-inside` on the same terms.
+
 ## The census plates
 
 The 1966 monograph's plates follow the work step by step: dusting the pattern, filling the box, the pour, the filing, drawing wire, embedding it, filing it level, blackening. They may be the only stage-by-stage set there is. **For the lead:** its terms of reuse were not found. It is a Government of India work on a survey of February 1966, with a foreword of 1964; its year of printing was not confirmed. Do not place a plate until its year and terms are settled. Until then the drawings of `fig-flask` and `fig-hollow` stand alone.
@@ -115,5 +119,5 @@ The 1966 monograph's plates follow the work step by step: dusting the pattern, f
 
 ## Not finished
 
-- Searches for a photograph of the pour, the furnace, the dip, the soil being dug, and the painting of about 1625 returned nothing, or Commons refused the search as too busy. Browsing categories worked. The pictures lane should try again, with Flickr and the state's own tourism and handicrafts pages.
+- Searches for a photograph of the pour, the furnace, the soil being dug, and the painting of about 1625 returned nothing, or Commons refused the search as too busy. Browsing categories worked. The pictures lane should try again, with Flickr and the state's own tourism and handicrafts pages.
 - The Art Institute of Chicago refused the interface. The Smithsonian's bidri set has open data, but its picture rights were not checked.

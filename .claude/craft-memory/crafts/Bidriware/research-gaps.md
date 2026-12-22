@@ -8,18 +8,20 @@ Every gap in `storyboard.md`, with its chapter, home figure, field, lane and lik
 
 | Lane | Key prefix | Its kind of source | Gaps | Fields | Target: facts published | Target: new works cited |
 |---|---|---|---|---|---|---|
-| **A. The laboratory** | `bdr-a-` | Science, conservation and medical works; reference data for compounds and metals | G01 to G24 | CHEMISTRY, PHYSICS, MATERIALS, GEOLOGY, PROCESS, HEALTH | 130 | 32 |
-| **B. The old record and the place** | `bdr-b-` | Museum records and catalogues, art history, books and reports up to 1950, monuments and land | G25 to G48 | HISTORY, DESIGN, GEOGRAPHY, POLICY, PROCESS, MATERIALS, SOCIETY | 160 | 50 |
-| **C. The living workshop** | `bdr-c-` | The 1966 census monograph, the GI's papers, news, interviews, makers' and government pages after 1950 | G49 to G72 | PROCESS, ECONOMICS, SOCIETY, MATERIALS, DESIGN, HISTORY, HEALTH, CLIMATE, GEOLOGY | 140 | 38 |
+| **A. The laboratory** | `bdr-a-` | Science, conservation and medical works; reference data for compounds and metals | G01 to G24 | CHEMISTRY, PHYSICS, MATERIALS, GEOLOGY, PROCESS, HEALTH | 130 | 22 |
+| **B. The old record and the place** | `bdr-b-` | Museum records and catalogues, art history, books and reports up to 1950, monuments and land | G25 to G48, G73 | HISTORY, DESIGN, GEOGRAPHY, POLICY, PROCESS, MATERIALS, SOCIETY, BOTANY | 195 | 58 |
+| **C. The living workshop** | `bdr-c-` | The 1966 census monograph, the GI's papers, news, interviews, makers' and government pages after 1950 | G49 to G72, G74, G75 | PROCESS, ECONOMICS, SOCIETY, MATERIALS, DESIGN, HISTORY, HEALTH, CLIMATE, GEOLOGY, BOTANY, ECOLOGY | 180 | 40 |
 
-Together: 430 facts and 120 works, over the 159 facts and 19 works held. At most 100 proposals a lane in one wave, so two waves each.
+Together: 505 facts and 120 works, over the 159 facts and 19 works held. At most 100 proposals a lane in one wave, so two waves for A and at least two or three for B and C, counting refusals.
+
+**A passage copied from an older book belongs to the lane that holds the older book.** The census repeats Watt (1903) on relief inlay almost word for word, and quotes the 1908 Gazetteer and a pamphlet of 1933. Lane C leaves those passages; lane B sends them from the originals.
 
 **Where two lanes come near each other.**
 
 | Subject | Lane A | Lane B | Lane C |
 |---|---|---|---|
 | The soil | What analysis finds | The fort as a monument | What makers say and do |
-| Recipes | Rolla and the thesis | Up to 1950 | The census, the GI, makers |
+| Recipes | Rolla and the thesis | Up to 1950, wherever quoted | The census's own survey, the GI, makers |
 | The black | Why it is black | Old pastes | The dip as seen |
 | Zinc | Metallurgy | None | Quota and price |
 | Other towns | Rolla's table only | All else | None |
@@ -31,7 +33,7 @@ An address marked "refused" was tried by this lane.
 | Source | Lane | State |
 |---|---|---|
 | **A1** | A | Varma, IIT Madras thesis, 2017 (held). `acr.iitm.ac.in/wp-content/uploads/2018/08/AkshayKumar-Varma-MM13B006.pdf`. Line 278 credits zinc with the deep black, against its own tests: a differ line |
-| **A2** | A | Rolla and others, IJCS 14, 2023 (held). `ijcs.ro/public/IJCS-23-95_Rolla.pdf` |
+| **A2** | A | Rolla and others, IJCS 14, 2023 (held). `ijcs.ro/public/IJCS-23-95_Rolla.pdf`. The journal's site states CC BY-NC 4.0 |
 | **A3** | A | La Niece and Martin, *Studies in Conservation*, 1987 (held, abstract only) |
 | **A4** | A | La Niece, 2015 (held, abstract only) |
 | **A5** | A | Anderle and others, AVS 45th Symposium, paper AS-MoP10, 1998. `www2.avs.org/symposium1998/Papers/Paper_AS-MoP10.html`. Open, not held |
@@ -42,6 +44,9 @@ An address marked "refused" was tried by this lane.
 | **A10** | A | Conservation guidance: Smithsonian MCI, Canadian Conservation Institute, Icon |
 | **A11** | A | RUHS Journal of Health Sciences 9(3), 2024, doi 10.37821/ruhsjhs.9.3.2024.711 (held; one fact, `d5da1dd2`, is on Nizamabad's page and must not be sent again) |
 | **A12** | A | Studies of Indian metal craft workers |
+| **A13** | A | Mulik and others, 2022, on pH and the stability of the bidri patina, doi 10.1016/j.inoche.2022.110314. Closed: abstract |
+| **A14** | A | Khan, 2025, "Sustainable synthetic patina development for ancient Bidri art: Replicating Bidar fort soil", doi 10.1016/j.jics.2025.102204. Copy not tried. The most important unread source for `fig-no-fort` |
+| **A15** | A | Craddock, "Enigmas of bidri", *Surface Engineering*, 2005, doi 10.1179/174329305X64286, and its 2006 form. Copy not tried |
 | **B1** | B | Cleveland Museum of Art records (2020.205, 2020.206, 2020.207, 2024.81) |
 | **B2** | B | LACMA records |
 | **B3** | B | The Met's records and essays |
@@ -57,7 +62,7 @@ An address marked "refused" was tried by this lane.
 | **B13** | B | Mukharji, *Art-Manufactures of India*, 1888. archive.org `artmanufactureso00mukhuoft`, pages 180 to 186 |
 | **B14** | B | Catalogues and studies: Stronge 1985, Krishna Lal 1990, Mittal 2011, Zebrowski; Birdwood 1880 |
 | **B15** | B | Hyderabad State reports; the Imperial Gazetteer of 1908 |
-| **C1** | C | Census of India 1961, Andhra Pradesh, VII-A (3), Bidriware of Hyderabad (held). The whole of it is lane C's, its quotations of older books included |
+| **C1** | C | Census of India 1961, Andhra Pradesh, VII-A (3), Bidriware of Hyderabad (held). Lane C's, but for passages it copies from older books |
 | **C2** | C | GI application 20, Form GI-1 (held) |
 | **C3** | C | GI registry pages (held) |
 | **C4** | C | Deccan Herald: "No shine in it for artisans", 25 July 2011, `deccanherald.com/content/178987/no-shine-artisans.html`; 703481 |
@@ -66,9 +71,10 @@ An address marked "refused" was tried by this lane.
 | **C7** | C | NID, "Chronicles of Bidri", 2018, `issuu.com/ankita_raj/docs/final_doc`; ThePrint 1426660 and 2101507 (the second refused); LiveHistoryIndia |
 | **C8** | C | Homo Faber's profile of Mohammed Abdul Bari; Gulf News, "Exploring Bidriware"; Local Samosa 12588754 |
 | **C9** | C | The Kannada book of 2016, archive.org `kashilpa.jagattinabidrika0000drre` |
-| **C10** | C | Aksharasurya (held); ShodhKosh (held); Pandey 2016, doi 10.29121/granthaalayah.v4.i3.2016.2799; Minchana and Nischay on door handles |
+| **C10** | C | Aksharasurya (held); ShodhKosh (held); Pandey 2016, doi 10.29121/granthaalayah.v4.i3.2016.2799; Minchana and Nischay on door handles, doi 10.64643/jatirv1i1-140055-001 (held as a source) |
 | **C11** | C | ICSSR's survey of Bidar district; ODOP, KSHDC, PIB (Padma 2023, held) |
 | **C12** | C | India Post's stamp records |
+| **C13** | C | Mudda and Patil, 2025, on bidri artisans after COVID, doi 10.55041/ijsrem54938 (CC BY). Not held, not read |
 
 ## Lane A: the laboratory
 
@@ -85,16 +91,16 @@ An address marked "refused" was tried by this lane.
 | **G09** | Rolla's diffraction, microscopy and stability tests of the patina | `#why` | `fig-pale-crystals`, `fig-instruments` | CHEMISTRY | A | A2 |
 | **G10** | The V&A's 2011 study with surface analysis: authors, thickness, result | `#why` | `fig-three-answers`, `fig-thin`, `fig-instruments` | PHYSICS | A | A6 V&A Conservation Journal 55; the guessed address answers 404; try the journal's index and the Wayback Machine. Is it the "Imperial College" work a newspaper names? |
 | **G11** | The wall thickness of a real vessel | `#why` | `fig-thin` | PHYSICS | A | A3, A7; else none |
-| **G12** | Moretto and others on the same samples | `#why` | `fig-instruments` | CHEMISTRY | A | A4 for La Niece's later view of them; A7, whose CORE copy answers 403 |
+| **G12** | Moretto and others on the same samples, and Craddock's "Enigmas of bidri" | `#why` | `fig-instruments` | CHEMISTRY | A | A15; A4 for La Niece's later view of them; A7, whose CORE copy answers 403 |
 | **G13** | Rolla's sampling site at the fort, and the licence of its figures | `#soil` | `fig-where-soil` | GEOLOGY | A | A2, Fig. 1 |
 | **G14** | How nitrate gathers in Indian earth and is washed out by rain | `#soil` | `fig-shelter` | GEOLOGY | A | A9 a work on Indian saltpetre earth. The gate may refuse it as general: the fact must name bidri, Bidar or its soil |
 | **G15** | Rolla's and the thesis's figures for the clay, and whether the method can report nitrogen | `#soil` | `fig-clay-inside` | GEOLOGY | A | A1, A2 |
 | **G16** | What marks good soil from spent soil in a laboratory | `#soil` | `fig-taste` | CHEMISTRY | A | A1, A2 |
-| **G17** | Whether the laboratory's black matches the soil's and how long it lasts | `#soil` | `fig-no-fort` | CHEMISTRY | A | A1, A2, A3 |
+| **G17** | Whether the laboratory's black matches the soil's and how long it lasts | `#soil` | `fig-no-fort` | CHEMISTRY | A | A14 Khan 2025, on replicating the fort's soil; A1, A2, A3 |
 | **G18** | Why zinc is melted first; melting points | `#casting` | `fig-furnace` | PHYSICS | A | A1; `lookup` |
 | **G19** | How the hammered silver is held | `#bench` | `fig-groove`, `fig-inlay-kin` | PROCESS | A | A3, A7, A10 |
 | **G20** | Conservators' advice that names bidri: what strips the black | `#keeping` | `fig-ageing`, `fig-polish` | PROCESS | A | A10 (the Smithsonian record 1221430 describes a matt black patina with silver inlay easily damaged by silver cleaning; it did not name bidri in what was seen) |
-| **G21** | Measured corrosion of the patina, and the pH range in which it lasts | `#keeping` | `fig-rust` | CHEMISTRY | A | A1, A2 |
+| **G21** | Measured corrosion of the patina, and the pH range in which it lasts | `#keeping` | `fig-rust` | CHEMISTRY | A | A13 Mulik and others 2022, on the patina and pH; A1, A2 |
 | **G22** | The survey of 80 workers: ages, sex, gum disease, wear, tobacco, and its limits | `#body` | `fig-eighty` | HEALTH | A | A11 RUHS 2024, lines 157 to 382 still unread |
 | **G23** | Zinc fume, lead and sal ammoniac fume at this bench | `#body` | `fig-exposure` | HEALTH | A | A11; A12 any study of Indian metal craft that names bidri |
 | **G24** | Each bath ingredient tried alone | `#what-if` | `fig-what-if` | CHEMISTRY | A | A1, A2, A3 |
@@ -127,13 +133,14 @@ An address marked "refused" was tried by this lane.
 | **G46** | Sources that compare bidri with koftgari or other blackened metals by name | `#kin` | `fig-metal-kin` | DESIGN | B | B12, B14, B3 |
 | **G47** | Who bought it: Mughal, Rajput, Maratha and Asaf Jahi courts | `#towns` | `fig-towns` | HISTORY | B | B3, B5, B14 |
 | **G48** | The bridegroom's set of bidri, from bed legs to spittoon | `#work` | `fig-table` | SOCIETY | B | B13, page 183 |
+| **G73** | Which plants the motifs are (poppy, coriander leaf, rose, iris), as a source on bidri names them | `#work` | `fig-motifs` | BOTANY | B | B1 to B5, B14; `lookup` for the taxon |
 
 ## Lane C: the living workshop
 
 | Gap | What is needed | Chapter | Home figure (first) and others | Field | Lane | Likely sources |
 |---|---|---|---|---|---|---|
 | **G49** | Old and new articles listed by the census | `#work` | `fig-table` | DESIGN | C | C1, paragraphs 47 to 50 |
-| **G50** | How each inlay is made, by the census | `#inlay` | `fig-five`, `fig-pad` | PROCESS | C | C1, paragraphs 38 and 42 |
+| **G50** | How wire and sheet are set, by the census; its passage on relief work belongs to lane B | `#inlay` | `fig-five` | PROCESS | C | C1, paragraphs 38 (first part) and 42 |
 | **G51** | Metal quota, market and controlled prices, 1966 | `#alloy` | `fig-zinc-road` | ECONOMICS | C | C1, paragraph 12 |
 | **G52** | A witness's time in the bath | `#black` | `fig-lifted` | PROCESS | C | C4 (reports about a minute) |
 | **G53** | Earth that has seen "neither sunlight nor rain", and the end of the soil | `#soil` | `fig-where-soil`, `fig-shelter` | GEOLOGY | C | C4 |
@@ -151,11 +158,13 @@ An address marked "refused" was tried by this lane.
 | **G65** | Two societies' production and sales, 1958 to 1965 | `#market` | `fig-societies` | ECONOMICS | C | C1, paragraph 54 |
 | **G66** | How to tell bidri from a fake | `#market` | `fig-real` | ECONOMICS | C | C2, C3, C8 |
 | **G67** | What makers wear, breathe and suffer | `#body` | `fig-exposure` | HEALTH | C | C7, C8 |
-| **G68** | Named makers on pay, orders, children and women's work | `#makers` | `fig-words`, `fig-next` | SOCIETY | C | C4 to C8 |
+| **G68** | Named makers on pay, orders, children and women's work | `#makers` | `fig-words`, `fig-next` | SOCIETY | C | C4 to C8, C13 |
 | **G69** | Monthly pay by task at Bidar's six societies; castes of 85 adults | `#makers` | `fig-hands` | ECONOMICS | C | C1, paragraph 59 |
 | **G70** | Names and terms in Kannada, Urdu, Hindi and Telugu script, as sources write them | `#reading` | `fig-terms` | SOCIETY | C | C9 Kannada book of 2016; C2; C10 |
-| **G71** | Later counts of makers, each with its place, year and unit | `#makers` | `fig-makers-count`, `fig-next` | SOCIETY | C | C4, C5, C7, C11 |
+| **G71** | Later counts of makers, each with its place, year and unit | `#makers` | `fig-makers-count`, `fig-next` | SOCIETY | C | C4, C5, C7, C11, C13 |
 | **G72** | The stamps of 1967, 1975 and 1976: issue, artist, piece | `#makers` | `fig-honours` | HISTORY | C | C12 India Post |
+| **G74** | The plants on the bench: castor oil, resin and groundnut oil, and what each does | `#black` | `fig-lifted` | BOTANY | C | C1, paragraphs 11, 20 and 41; C2 |
+| **G75** | What digging does to the fort's ground, and where spent soil and bath go | `#soil` | `fig-no-fort` | ECOLOGY | C | C4, C5, C8, C13 |
 
 ## Datasets
 
@@ -173,7 +182,8 @@ An address marked "refused" was tried by this lane.
 - **No study found** of lungs, fumes or posture among bidri workers (one web search). G23 may stay open.
 - **No care advice found** that names bidri (one web search). G20 may rest on makers' words alone.
 - **Climate:** no source seen ties the rains to the bench. G14 and G61 decide whether `fig-shelter` stands.
-- **Ecology and botany:** no gap is written. Nothing seen bears on this craft but resin, castor oil and groundnut oil, which stay in PROCESS.
+- **Ecology and botany:** G73 to G75 are written, with no strong source seen yet.
+- **Lane A's works:** a scholarly search found about eight papers that name bidri's science. Its share of works is therefore 22, and lane B's museum records carry more.
 - **The Bidar district soil layer on the site** is a farmland model at 250 m. It says nothing of the fort's earth and is not used.
 
 ## What only the owner or the Centre can supply
@@ -181,5 +191,6 @@ An address marked "refused" was tried by this lane.
 1. Photographs or film from Bidar's workshops: melting, the mould, engraving, and the dip.
 2. A 3D scan of a piece, and a macro photograph of one inlay.
 3. A handful of fort soil, or word on who may take it.
-4. Copies of A3, A4, A6, B6 and the books of B14, for `supply_source`.
-5. Readers of Kannada, Urdu and Telugu to check the translations.
+4. Copies of A3, A4, A6, A13, A14, A15, B6 and the books of B14, for `supply_source`.
+5. Leave to use the test-strip photographs in A1, if the Centre can ask IIT Madras.
+6. Readers of Kannada, Urdu and Telugu to check the translations.

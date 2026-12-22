@@ -17,7 +17,8 @@ Bidriware (`Bidriware`). Three lanes, split by source, so that no two propose th
 ## This craft's own traps
 
 - **Stay with your sources.** The source decides the lane, not the subject. If you need a line from another lane's source, write it in your log for that lane.
-- **Old scans have broken numbers.** The machine text of the old books and the census reads fractions and prices wrongly: Buchanan's half and quarter tolas appear as "£" and "1^", and a rupee sum in Mukharji as "84,500". Choose quotes with no damaged character. If a number matters, read the page image, and if text and image differ, do not quote the number.
+- **Copied passages.** The census repeats Watt on relief inlay and quotes the 1908 Gazetteer. Those belong to lane B, from the originals.
+- **Old scans have broken numbers.** The machine text of the old books and the census reads fractions and prices wrongly: Buchanan's fractions of a tola appear as "£" and "1^", and a rupee sum in Mukharji as "84,500". Choose quotes with no damaged character. If a number matters, read the page image, and if text and image differ, do not quote the number.
 - **Disputes are wanted.** When two sources disagree on heat, time, thickness, recipe, date, origin or count, propose each as its own fact in its own source's words, and note the pair for `fig-differ`. Never average and never choose.
 - **Keep a hypothesis a hypothesis.** If a source says "propose", "suggest" or "probably", the fact says so. No fact may say that the cause of the black is settled.
 - **"Only at Bidar" is a claim.** State who says it. Old accounts of other towns describe blacking without the fort's soil.
@@ -44,17 +45,17 @@ Bidriware (`Bidriware`). Three lanes, split by source, so that no two propose th
 
 | Lane | First | Then | Last |
 |---|---|---|---|
-| **A** `bdr-a-` | The two flagships and the black: G01, G04, G06, G08, G09 | G02, G10, G13, G15, G22 | the closed papers, G05, G14, G20, G23 |
-| **B** `bdr-b-` | The eye-witnesses: G36, G37, G38, G45, G48 | Museum records: G25 to G31, G35; then G32, G34 | G40, G41, G43 |
-| **C** `bdr-c-` | The census whole: G49 to G51, G55, G56, G58, G59, G63, G65, G69 | Makers' words: G52 to G54, G57, G64, G68, G71 | G61, G66, G70, G72 |
+| **A** `bdr-a-` | The two flagships and the black: G01, G04, G06, G08, G09 | G17 (Khan 2025), G02, G10, G12, G13, G15, G21, G22 | the closed papers, G05, G14, G20, G23 |
+| **B** `bdr-b-` | The eye-witnesses: G36, G37, G38, G45, G48 | Museum records: G25 to G31, G35; then G32, G34 | G40, G41, G43, G73 |
+| **C** `bdr-c-` | The census whole: G49 to G51, G55, G56, G58, G59, G63, G65, G69 | Makers' words: G52 to G54, G57, G64, G68, G71 | G61, G66, G70, G72, G74, G75 |
 
 ## Targets
 
 | Lane | Facts published | New works cited |
 |---|---|---|
-| A | 130 | 32 |
-| B | 160 | 50 |
-| C | 140 | 38 |
-| **Together** | **430** | **120** |
+| A | 130 | 22 |
+| B | 195 | 58 |
+| C | 180 | 40 |
+| **Together** | **505** | **120** |
 
 The floor is Kutch Ajrakh. The bar is Agra Marble Inlay and Bamboo Root Carving, chapter by chapter, by eye. The build starts only when each chapter is at its target in `storyboard.md`, or its shortfall is named in `research-gaps.md` with what was searched (lesson 48). A lane that cannot reach its number says so early: a named shortfall is better than general facts about zinc, forts or silver.

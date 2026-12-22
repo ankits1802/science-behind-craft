@@ -6,7 +6,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 ## How to read this file
 
-- **Held** gives the first eight characters of a published fact's id; `get_page` (brief) has the full id. **Gap** gives `G01` to `G72` in `research-gaps.md`. A sentence resting on a gap is a lead, not a fact: nothing of it is drawn until its fact publishes.
+- **Held** gives the first eight characters of a published fact's id; `get_page` (brief) has the full id. **Gap** gives `G01` to `G75` in `research-gaps.md`. A sentence resting on a gap is a lead, not a fact: nothing of it is drawn until its fact publishes.
 - **(cond.)** marks a figure whose centre is a gap. Its "If the research fails" line says what it becomes.
 - **P01** to **P37** are picture slots in `pictures.md`. **D1** to **D5** are the datasets in `research-gaps.md`.
 - **Figure numbers** here give the order only. The stitch numbers the page; the fixed name of a figure is its `fig-` id. Links between lanes use the id.
@@ -85,7 +85,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 `fig-bath`
 
 - **Shows:** the same bath gives four results: pure zinc turns whitish-grey, zinc with 2 to 10 per cent copper turns black, brass is unaffected, silver keeps its colour.
-- **Form:** four small bars cut in the shape of a wire-inlaid tile, dipped together in one vessel; after the dip a lens opens on the alloy bar and leads to Fig. 15 (`fig-dendrite`) and Fig. 22 (`fig-pale-crystals`). At rest the figure shows the bars already dipped, half in and half out, so before and after stand in one still.
+- **Form:** four small bars cut in the shape of a wire-inlaid tile, dipped together in one vessel; after the dip a lens opens on the alloy bar and leads to Fig. 15 (`fig-dendrite`) and Fig. 22 (`fig-pale-crystals`). Beside it stand two photographs of the real alloy, before and after (P10). At rest the figure shows the bars already dipped, half in and half out, so before and after stand in one still.
 - **Reader:** choose a metal and predict its colour, then dip; or set the copper share on a slider that names only the tested bands (none, 2 to 10 per cent, brass) and leaves the untested stretch hatched and marked "not tested here".
 - **360:** the four bars in a two by two grid, the vessel above, the slider full width. **1440:** the vessel and bars left, the lens right. **Paper:** the half-dipped still with four captions.
 - **Care:** zinc, alloy and brass were compared in replication tests; the silver's result comes from the workshop's bath. The figure's note says so.
@@ -143,11 +143,11 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **Form:** one photograph for each motif with its outline on the image, and its dates beneath.
 - **Reader:** hunt: tap where the motif is; the outline answers.
 - **360:** one piece at a time. **1440:** five in a row, one opened. **Paper:** five with outlines on.
-- **Research:** Held `14869229` `6f6806d7` `d69139ca` `64616ba3` `0a27a0f7` `76a9ba89` `c9832791`. Gap G28.
+- **Research:** Held `14869229` `6f6806d7` `d69139ca` `64616ba3` `0a27a0f7` `76a9ba89` `c9832791`. Gap G28, G73 (which plant each motif is).
 - **If the research fails:** only motifs a museum record names on that very piece are outlined.
 - **Why this form:** a reader who has found one poppy sees them everywhere.
 
-### Fig. 6. Three vases at the V&A, 2022
+### Fig. 6. Three vases at the V&A, 2022 (cond.)
 
 `fig-now`
 
@@ -197,7 +197,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **Form:** a strip of six sections drawn under P09, LACMA's raised fish plate from Lucknow.
 - **Reader:** step through; the petal on the photograph lights at the last step.
 - **360:** six stacked steps. **1440:** strip under the plate. **Paper:** strip.
-- **Research:** Held `53436a40` `b1bd5526`. Gap G50 (census paragraph 38), G36 (Watt's account).
+- **Research:** Held `53436a40` `b1bd5526`. Gap G36 (Watt's account of 1903; the census repeats it almost word for word, so only lane B sends it).
 - **If the research fails:** two states only: pad, then silver over it.
 - **Why this form:** the lead is invisible in every finished piece.
 
@@ -229,7 +229,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `#alloy`
 
-**Asks:** what is the grey metal? **Opener:** P10, an unblackened or part-worked piece if one is found; else the fig-dendrite drawing opens. **Pairs with:** Agra "The stones", Bamboo "Inside the root".
+**Asks:** what is the grey metal? **Opener:** P10, the alloy before its bath (Rolla's Fig. 2a). **Pairs with:** Agra "The stones", Bamboo "Inside the root".
 
 ### Fig. 12. Every recipe on one ruler
 
@@ -272,7 +272,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 `fig-dendrite`
 
 - **Shows:** the alloy is not uniform: copper-rich trees of 12 to 30 per cent copper stand in metal with 2 to 5 per cent.
-- **Form:** a micrograph if an open one is found (P11); else a drawn field, marked as drawn, with a probe that reads the cited range for tree or ground.
+- **Form:** a micrograph of the alloy if an open one is found (P11; Rolla's shows the patina, not the trees); else a drawn field, marked as drawn, with a probe that reads the cited range for tree or ground.
 - **Reader:** move the probe; see which part of the skin will grow on which.
 - **360:** square field, reading below. **1440:** field and reading side by side. **Paper:** both ranges labelled.
 - **Research:** Held `45b5356c`. Gap G04 (solubility of copper in zinc; the thesis's table of copper, zinc and chlorine).
@@ -295,7 +295,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `#black`
 
-**Asks:** what happens in the vessel? **Opener:** P13, a dip or a vessel of mud if one is found; else Fig. 18 (`fig-bath-parts`) opens. **Pairs with:** Ajrakh "The chemistry", Agra "The marble".
+**Asks:** what happens in the vessel? **Opener:** P13, the slurry boiling and the piece rolled in it (Rolla's Fig. 3). **Pairs with:** Ajrakh "The chemistry", Agra "The marble".
 
 ### Fig. 17. What leaves and what stays
 
@@ -338,10 +338,10 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 `fig-lifted`
 
 - **Shows:** the last quarter hour: rolled in the slurry, lifted out, dried five to ten minutes, then rubbed with groundnut oil, which deepens the black.
-- **Form:** one ribbon of time with the piece's surface colour along it, and hatching where no source gives a time.
+- **Form:** one ribbon of time under Rolla's photographs of the steps (P13), with the piece's surface colour along it, and hatching where no source gives a time.
 - **Reader:** scrub the ribbon.
 - **360:** ribbon down the screen. **1440:** across. **Paper:** across.
-- **Research:** Held `2fcc56d7` `014f6589` `fa19c799` `f20f2ee0`. Gap G52 (a witness's minutes in the bath).
+- **Research:** Held `2fcc56d7` `014f6589` `fa19c799` `f20f2ee0`. Gap G52 (a witness's minutes in the bath), G74 (the oils).
 - **If the research fails:** the dip's length stays hatched.
 - **Why this form:** it shows what is timed and what nobody has timed.
 
@@ -485,7 +485,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **Form:** a balance of evidence, drawn as two columns of short cited cards that meet at an open question.
 - **Reader:** add a card to either side; none tips it for good.
 - **360:** pairs stacked. **1440:** two columns. **Paper:** two columns.
-- **Research:** Held `356f52e2` `69eaefa4` `3ee77244` `acb14b0f`. Gap G17 (does the laboratory's black match or last?), G32 (what the monument's law allows).
+- **Research:** Held `356f52e2` `69eaefa4` `3ee77244` `acb14b0f`. Gap G17 (a 2025 paper sets out to replicate the fort's soil: does its black match, and last?), G75 (what digging and the spent bath do to the ground), G32 (what the monument's law allows).
 - **If the research fails:** it stands.
 - **Why this form:** the craft's future hangs on this, and the evidence is split.
 
@@ -627,7 +627,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 **Asks:** what does a maker own? **Opener:** P20, a tools photograph if found; else Fig. 42 (`fig-kit`) opens. **Pairs with:** Agra "The cut", Bamboo "Tools and keeping".
 
-### Fig. 42. A workshop's tools, priced in 1962
+### Fig. 42. A workshop's tools, priced in 1962 (cond.)
 
 `fig-kit`
 
@@ -651,7 +651,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **If the research fails:** two held tools and the flat chisel unnamed.
 - **Why this form:** a tool is known by its mark.
 
-### Fig. 44. One month a file, then a chisel
+### Fig. 44. One month a file, then a chisel (cond.)
 
 `fig-file-life`
 
@@ -681,7 +681,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **If the research fails:** dropped; Fig. 46 (`fig-polish`) carries the chapter.
 - **Why this form:** an old piece is the only honest test of ageing.
 
-### Fig. 46. One cloth, two metals
+### Fig. 46. One cloth, two metals (cond.)
 
 `fig-polish`
 
@@ -735,7 +735,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **If the research fails:** merged into Fig. 26 (`fig-where-soil`).
 - **Why this form:** it teaches the eye before the fort is only a view.
 
-### Fig. 50. A year over the fort
+### Fig. 50. A year over the fort (cond.)
 
 `fig-rain`
 
@@ -747,7 +747,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **If the research fails:** the rain moves inside Fig. 27 (`fig-shelter`); no climate figure stands alone (lesson 46).
 - **Why this form:** weather matters here only where the craft touches it.
 
-### Fig. 51. The zigzag on the tower and on the box
+### Fig. 51. The zigzag on the tower and on the box (cond.)
 
 `fig-chevron`
 
@@ -755,8 +755,8 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **Form:** P24, a photograph of the tiled minaret, and P01, the pandan, with the zigzag outlined on both; P25, the 1890 print, as the third view.
 - **Reader:** slide one pattern over the other.
 - **360:** one above the other. **1440:** side by side. **Paper:** side by side.
-- **Research:** Gap G35 (Cleveland's records 2020.206 and 2024.81).
-- **If the research fails:** dropped.
+- **Research:** Gap G35 (Cleveland's records 2020.206 and 2024.81, both open and read by this lane).
+- **If the research fails:** it stays, as two photographs and the museum's remark in the caption, without outlines.
 - **Why this form:** the town is on the box. It is seen, not argued.
 
 ## 13. Legends and evidence
@@ -951,7 +951,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 **Asks:** what does it cost the maker's health? **Opener:** none; the chapter opens on Fig. 66 (`fig-eighty`). **Pairs with:** Agra "The air" (its hard-stone dust), Bamboo's what-if on dust.
 
-### Fig. 66. Eighty makers at the dentist
+### Fig. 66. Eighty makers at the dentist (cond.)
 
 `fig-eighty`
 
@@ -963,7 +963,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 - **If the research fails:** that one fact, in text.
 - **Why this form:** a percentage of eighty people is people. The study had no control group if G22 confirms it, and the figure must say so.
 
-### Fig. 67. What the bench gives off
+### Fig. 67. What the bench gives off (cond.)
 
 `fig-exposure`
 
@@ -1217,31 +1217,31 @@ Cited sentences, works and figures by chapter. Each is at or above its counterpa
 | # | Chapter | Sentences | Works | Figures | Counterpart (sentences/works/figures) |
 |---|---|---|---|---|---|
 | 1 | The answer (`#answer`) | 7 | 10 | 1 | Agra 5/10/1 |
-| 2 | The work: night and silver (`#work`) | 36 | 18 | 5 | Agra 32/16/6 |
-| 3 | Five ways to set silver (`#inlay`) | 40 | 17 | 5 | Bamboo form 19/9/4 |
-| 4 | Zinc, and a little copper (`#alloy`) | 58 | 20 | 5 | Agra stones 57/18/6 |
-| 5 | Into the bath (`#black`) | 42 | 16 | 5 | Agra marble 40/14/5 |
-| 6 | What is the black? (`#why`) | 42 | 16 | 4 | Bamboo inside 28/12/5; Agra marble 40/14/5 |
-| 7 | Earth that has a taste (`#soil`) | 61 | 20 | 6 | Agra Makrana 60/15/5; Bamboo harvest 33/17/3 |
-| 8 | From crucible to blank (`#casting`) | 36 | 15 | 4 | shares Bamboo making with bench |
-| 9 | Draw, cut, hammer, vanish (`#bench`) | 66 | 17 | 6 | Bamboo making 65/14/7 |
+| 2 | The work: night and silver (`#work`) | 34 | 17 | 5 | Agra 32/16/6 |
+| 3 | Five ways to set silver (`#inlay`) | 30 | 14 | 5 | Bamboo form 19/9/4 |
+| 4 | Zinc, and a little copper (`#alloy`) | 58 | 19 | 5 | Agra stones 57/18/6 |
+| 5 | Into the bath (`#black`) | 41 | 15 | 5 | Agra marble 40/14/5 |
+| 6 | What is the black? (`#why`) | 34 | 14 | 4 | Bamboo inside 28/12/5; Agra marble 40/14/5 |
+| 7 | Earth that has a taste (`#soil`) | 61 | 18 | 6 | Agra Makrana 60/15/5; Bamboo harvest 33/17/3 |
+| 8 | From crucible to blank (`#casting`) | 28 | 12 | 4 | with the next chapter, Bamboo making 65/14/7 |
+| 9 | Draw, cut, hammer, vanish (`#bench`) | 50 | 16 | 6 | the two together 78 sentences and 10 figures |
 | 10 | A file's second life (`#tools`) | 20 | 15 | 3 | Agra cut 19/15/7 |
-| 11 | Keeping night and silver apart (`#keeping`) | 34 | 20 | 3 | Bamboo 33/19/7 |
+| 11 | Keeping night and silver apart (`#keeping`) | 34 | 19 | 3 | Bamboo 33/19/7 |
 | 12 | Bidar and its fort (`#bidar`) | 62 | 28 | 4 | Bamboo land 61/27/7. Below Agra air (104/14/5), which had pollution data; this craft has none |
 | 13 | Legends and evidence (`#origins`) | 80 | 27 | 5 | Agra 79/26/6 |
-| 14 | Five towns, five bidris (`#towns`) | 40 | 18 | 4 | none; near the median chapter |
+| 14 | Five towns, five bidris (`#towns`) | 34 | 18 | 4 | none; near the median chapter |
 | 15 | What a piece costs (`#market`) | 50 | 21 | 5 | Bamboo 49/20/5 |
 | 16 | What the work does to the body (`#body`) | 24 | 10 | 2 | none; one study. Below the median, a named shortfall |
 | 17 | The makers (`#makers`) | 52 | 19 | 5 | Bamboo 50/18/5 |
 | 18 | Change one thing (`#what-if`) | 16 | 17 | 1 | Bamboo 14/17/1 |
-| 19 | Kin (`#kin`) | 36 | 32 | 3 | Bamboo 34/31/3 |
-| 20 | Reading tools (`#reading`) | 200 | 31 | 3 | Agra 194/30/3 |
-| 21 | Sources (`#sources`) | 46 | 45 | 3 | Bamboo differ 42/44/1 |
-| | **The page** | **1048** | **139 different works** | **82** | Agra 771/116/65; Bamboo 669/133/71 |
+| 19 | Kin (`#kin`) | 35 | 32 | 3 | Bamboo 34/31/3 |
+| 20 | Reading tools (`#reading`) | 110 | 30 | 3 | Bamboo 79/25/4. Below Agra 194/30/3, of which 112 are translations; eight sentences in four other languages are 32 |
+| 21 | Sources (`#sources`) | 43 | 45 | 3 | Bamboo differ 42/44/1 |
+| | **The page** | **903** | **139 different works** | **82** | Agra 771/116/65; Bamboo 669/133/71 |
 
 Works repeat between chapters, so the page total is not their sum.
 
-Translations in Fig. 77 (`fig-languages`) count apart. The page needs about 120 works beyond the 19 held, and about 430 new facts beyond the 159. The lanes' shares are in `research-gaps.md`.
+Translations in Fig. 77 (`fig-languages`) count apart. **What the targets cost.** Agra's page rests 771 cited sentences on about 580 different facts, and Bamboo's 669 on about 590 (counted as distinct ids in each page file). At Agra's rate, 903 sentences need about 680 facts. About 145 of the held ones are usable and about 30 come from kin pages, so the lanes must publish about 505. The page also needs about 120 works beyond the 19 held. The lanes' shares are in `research-gaps.md`.
 
 ## The labelled photographs
 
@@ -1276,20 +1276,20 @@ A photograph used by two figures is shown whole in its first and only as a named
 
 ## New ideas no earlier page had
 
-Checked against the lists in Agra's, Bamboo's and Konark's storyboards.
+Checked against the lists in the storyboards of Agra, Bamboo, Konark, Nizamabad, Sanganeri and Udayagiri; Blue Pottery's file has no such list, so its ideas were read from Sanganeri's.
 
-1. **One bath on several metals** (Fig. 1 (`fig-bath`)): the reader finds the narrow window of copper by dipping.
+1. **The window** (Fig. 1 (`fig-bath`)). Konark set one blow on four stones. Here the reader finds a narrow band of composition inside which the craft exists, with pure zinc on one side and brass on the other.
 2. **A craft that develops like a photograph** (Fig. 36 (`fig-vanish`)): the picture is lost at the file and returns in the bath.
-3. **Three rival theories worked on one surface** (Fig. 23 (`fig-three-answers`)), with none declared the winner.
+3. **Three rival theories worked on one surface** (Fig. 23 (`fig-three-answers`)), none declared the winner. Sanganeri drew two models of one molecule; this gives each theory its own behaviour under the reader's beam.
 4. **A colour taken apart into other colours** (Fig. 22 (`fig-pale-crystals`)): a black sorted into white, white and red.
 5. **An ingredient that is a protected monument** (Fig. 26 (`fig-where-soil`), Fig. 31 (`fig-no-fort`)).
 6. **A chemical judged by tongue and by instrument** (Fig. 30 (`fig-taste`)).
 7. **Legend above the line, evidence below** (Fig. 52 (`fig-two-clocks`)), with the gap left bare.
-8. **Recipes from two centuries on one copper ruler** (Fig. 12 (`fig-ruler`)).
-9. **A town's tilework on its own box** (Fig. 51 (`fig-chevron`)).
-10. **A tool that becomes another tool** (Fig. 44 (`fig-file-life`)).
-11. **What an instrument cannot see** (Fig. 25 (`fig-instruments`)).
-12. **A page that opens in Kannada** (Fig. 77 (`fig-languages`)).
+8. **A town's tilework on its own box** (Fig. 51 (`fig-chevron`)).
+9. **What an instrument cannot see** (Fig. 25 (`fig-instruments`)).
+10. **A page that opens in Kannada** (Fig. 77 (`fig-languages`)).
+
+**Not claimed as new,** though they serve: the copper ruler (Nizamabad put recipes on a periodic table), the file that becomes a chisel (Bamboo told a chisel's thirty years), the old baths on one clock (Nizamabad's four firings), and Fig. 74 (`fig-mirror`) (Nizamabad's own Fig. 86 tells the pair from its side, so this one must be drawn from bidri's).
 
 ## Figures by kind of form
 
@@ -1322,11 +1322,12 @@ The brief asks for few and strong. The page has 82 figures because the skill's g
 
 1. **The two key papers are closed.** Only the abstracts of La Niece and Martin (1987) and La Niece (2015) are held. Their measurements may stay out of reach.
 2. **The paper on the origins (2023) is open by licence but its publisher refuses the reader.** Another copy or a supplied source is needed for G40.
-3. **No field photograph, film or scan.** Casting, the furnace and the dip may have no picture at all. Drawings carry them, and say they are drawn.
-4. **Climate, ecology and botany about this craft are thin by nature.** The page does not pad them: Fig. 50 (`fig-rain`) and Fig. 27 (`fig-shelter`) stand only if a source ties them to the soil or the bench.
+3. **No field photograph, film or scan.** The dip has one paper's photographs (P13). Casting and the furnace may have none; drawings carry them, and say they are drawn.
+4. **Climate, ecology and botany are empty today.** G61 and G73 to G75 look for them in sources that name bidri. The page does not pad them: Fig. 50 (`fig-rain`) and Fig. 27 (`fig-shelter`) stand only if a source ties them to the soil or the bench.
 5. **Health rests on one study** of mouths, not lungs.
 6. **The conservation chapter has no source yet that names bidri's care.**
-7. **The 1966 census is about Hyderabad.** Its figures for Bidar are second-hand and are named so.
+7. **Three chapters stand mostly on gaps:** tools, keeping and body. If their gaps fail, tools joins the bench chapter, and keeping and body become one short chapter.
+8. **The 1966 census is about Hyderabad.** Its figures for Bidar are second-hand and are named so.
 
 ## Build notes
 
