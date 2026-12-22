@@ -205,8 +205,8 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     ]
   },
   {
-    slug: "left-to-ferment",
-    title: "Left to ferment before use",
+    slug: "ferment-before-use",
+    title: "Ferment before use",
     crafts: [
       {
         slug: "Kutch-Ajrakh",
