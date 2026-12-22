@@ -1,6 +1,6 @@
 # Agates of Cambay (Khambhat, Gujarat): state
 
-**Phase:** STORYBOARD (claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"). Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
+**Phase:** RESEARCH (storyboard done 2026-12-22; claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"). Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Agates-Of-Cambay`. Worktree `C:/dev/IIT/kv-aoc`.
 
 ## Held at start
 
@@ -14,3 +14,4 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 
 | Date | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|
+| 2026-12-22 | STORYBOARD | not metered | not metered | 19 chapters, 72 figures (61 of the craft's own, 11 the site's tools and boards), signature `fig-fire`; 87 gaps in three lanes (about 551 facts, 123 new works); 11 of 40 source reads, 5 of 30 web searches. No facts proposed, nothing downloaded for the page. No open photograph of the Khambhat bench found: owner needed |
