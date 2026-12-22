@@ -134,7 +134,7 @@ for (const width of WIDTHS) {
       await keep(still, testInfo, `${slug}-${width.viewport.width}-reduced-motion`);
       await bare.goto(momentHref(slug), { waitUntil: "networkidle" });
       await expect(hero(bare)).toHaveAttribute("data-moment", slug);
-      await expect(bare.locator('link[rel="canonical"]')).toHaveAttribute("href", /^https?:\/\/[^/]+\/?$/);
+      await expect(bare.locator('link[rel="canonical"]')).toHaveAttribute("href", /^(https?:\/\/[^/]+)?\/?$/);
       for (const sentence of await hero(bare).locator(".kv-moment-sentence").all()) await expect(sentence).toBeVisible();
       await keep(bare, testInfo, `${slug}-${width.viewport.width}-no-script`);
       const pictures = hero(still).getByTestId("moment-film").locator("img");

@@ -342,12 +342,14 @@
   @media (max-width: 1023px) {
     .kv-hero[data-moment] {
       --kv-film-h: max(100svh, 640px);
+      --kv-film-box: var(--kv-film-h);
       --kv-strip-at: calc(var(--appbar-h) + 200px);
+      --kv-clear-at: var(--appbar-h);
       background-image: linear-gradient(var(--scrim-deep), var(--scrim-deep));
     }
 
     .kv-moment-film {
-      height: var(--kv-film-h);
+      height: var(--kv-film-box);
       inset-block-end: auto;
       mask-image: linear-gradient(180deg, var(--ink-1) 80%, transparent);
     }
@@ -363,8 +365,8 @@
       background-image: linear-gradient(
         180deg,
         color-mix(in srgb, var(--photo-focus-ring) 84%, transparent) 0,
-        color-mix(in srgb, var(--photo-focus-ring) 78%, transparent) calc(var(--kv-strip-at) - 164px),
-        transparent calc(var(--kv-strip-at) - 120px),
+        color-mix(in srgb, var(--photo-focus-ring) 78%, transparent) var(--kv-clear-at),
+        transparent calc(var(--kv-clear-at) + 44px),
         transparent calc(var(--kv-strip-at) - 60px),
         color-mix(in srgb, var(--photo-focus-ring) 86%, transparent) calc(var(--kv-strip-at) - 8px),
         color-mix(in srgb, var(--photo-focus-ring) 86%, transparent) calc(var(--kv-strip-at) + 112px),
@@ -423,6 +425,7 @@
   @media (max-width: 767px) {
     .kv-hero[data-moment] {
       --kv-strip-at: calc(3.5rem + 200px);
+      --kv-clear-at: calc(var(--kv-strip-at) - 164px);
     }
   }
 
@@ -455,6 +458,19 @@
       gap: 2px;
       margin-top: 8px;
       padding-top: 6px;
+    }
+  }
+
+  @media (min-width: 640px) and (max-width: 1023px) and (orientation: portrait) {
+    .kv-hero[data-moment] {
+      --kv-film-box: 640px;
+      --kv-strip-at: calc(var(--appbar-h) + 360px);
+      --kv-clear-at: var(--appbar-h);
+    }
+
+    .kv-moment-still img,
+    .kv-moment-reel {
+      object-position: 100% 0;
     }
   }
 
