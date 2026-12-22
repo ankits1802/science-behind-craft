@@ -6,6 +6,7 @@ read by an `updatedAt` cursor with tombstones. Its amendment the same day publis
 the legal floor.
 
 Date: 2026-11-18. Status: accepted. Amends decision 0072.
+Amended by [decision 0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) on what a changed or withdrawn recording does to a fact.
 
 | For | Read |
 |---|---|

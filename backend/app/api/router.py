@@ -19,6 +19,7 @@ from app.api.routes import (
     field_photo_reviews,
     field_voices,
     field_voices_held,
+    field_voices_held_facts,
     film,
     image_contributions,
     knowledge,
@@ -92,6 +93,7 @@ api_router.include_router(explainers.router)
 api_router.include_router(explainer_exports.router)
 api_router.include_router(field_voices.router)
 api_router.include_router(field_voices_held.router)
+api_router.include_router(field_voices_held_facts.router)
 api_router.include_router(field_photo_reviews.router)
 api_router.include_router(film.router)
 api_router.include_router(design.router)
