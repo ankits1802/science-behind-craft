@@ -137,7 +137,19 @@ export function readerFactProblems(facts: Json, claimId: string, source: SourceC
 
 export function documentHolds(document: Json, claimId: string): boolean {
   const content = record(document.content);
-  return Object.values(record(content?.units) ?? {}).some((unit) => (record(unit)?.claimIds as unknown[] | undefined)?.includes(claimId) ?? false);
+  const written = Object.values(record(content?.units) ?? {}).some((unit) => (record(unit)?.claimIds as unknown[] | undefined)?.includes(claimId) ?? false);
+  return written || comparedClaims(document, content).includes(claimId);
+}
+
+function comparedClaims(document: Json, content: Json | null): unknown[] {
+  const specs = record(document.specs) ?? {};
+  return records(content?.components)
+    .map((component) => record(record(specs[String(component.label)])?.block))
+    .filter((block) => block?.kind === "compare")
+    .flatMap((block) => records(block?.rows))
+    .flatMap((row) => records(row.cells))
+    .flatMap((cell) => records(record(cell.sentence)?.citations))
+    .map((citation) => citation.claimId);
 }
 
 export function recordHolds(page: Json, claimId: string): boolean {
