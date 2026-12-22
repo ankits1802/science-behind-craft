@@ -1,7 +1,11 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+
 import { expect, test } from "@playwright/test";
 
-import { IDEA_CRAFTS_MIN, REQUIRED_ROLES, SCIENCE_FACTS_PATH, comparedSlugs, ideaFactIds, ideaView, materialView, partLabel, shownCrafts, toggledSlugs, type ScienceFacts } from "@/lib/scienceView";
+import { IDEA_CRAFTS_MIN, REQUIRED_ROLES, SCIENCE_FACTS_PATH, comparedSlugs, ideaFactIds, ideaView, materialView, partLabel, scienceFactsShape, sharedMaterialsShape, shownCrafts, toggledSlugs, type ScienceFacts } from "@/lib/scienceView";
 import { SCIENCE_IDEAS, type ScienceIdea } from "@/lib/scienceViewIdeas";
+import { parseShape } from "@/lib/shape";
 
 const SCIENCE_FACTS_QUERY_MAX = 60;
 
@@ -31,7 +35,7 @@ function read(ids: readonly string[]): ScienceFacts {
       sentence: { id: `fact.${id}`, text: `Text ${id}`, level: "PROVISIONAL", translated: false, terms: [], citations: [{ sourceId: `source-${id}`, quote: "q", locator: "l" }] }
     })),
     sources: ids.map((id) => ({ id: `source-${id}`, kind: "BOOK", title: id, authors: [], year: null, doi: null, url: null, publisher: null, licence: null, attribution: null }))
-  } as ScienceFacts;
+  } as unknown as ScienceFacts;
 }
 
 const ALL = ["a1", "b1", "b2", "b3", "c1", "c2", "d1", "d2"];
@@ -103,4 +107,10 @@ test("the pages of a shared material are joined and each source listed once", ()
   const view = materialView([page(0, ["one", "two"]), page(2, ["two", "three"])]);
   expect([view.key, view.label, view.craftCount]).toEqual(["alum", "Alum", 3]);
   expect(view.sources.map((one) => one.id)).toEqual(["source-one", "source-two", "source-three"]);
+});
+
+test("the answers the backend writes are the ones the pages read", () => {
+  const golden = JSON.parse(readFileSync(join(__dirname, "..", "..", "shared", "science.view.golden.json"), "utf8"));
+  expect(parseShape(scienceFactsShape, golden.facts, "refuse")).toEqual(golden.facts);
+  expect(parseShape(sharedMaterialsShape, golden.materials, "refuse")).toEqual(golden.materials);
 });
