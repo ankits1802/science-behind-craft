@@ -79,3 +79,30 @@ export function labelSides(spots: readonly Projected[], frame: MapBox): LabelSid
 export function withHeadroom(frame: MapBox, share: number = GAUGE_ROOM): MapBox {
   return { x: frame.x, y: frame.y - frame.height * share, width: frame.width, height: frame.height * (1 + share) };
 }
+
+export function within(spot: Projected, frame: MapBox): boolean {
+  return spot.x >= frame.x && spot.x <= frame.x + frame.width && spot.y >= frame.y && spot.y <= frame.y + frame.height;
+}
+
+export function spreadBoxes(spots: readonly Projected[], frame: MapBox, boxPx: { width: number; height: number }, widthPx: number): Projected[] {
+  const width = (boxPx.width * frame.width) / widthPx;
+  const height = (boxPx.height * frame.width) / widthPx;
+  const placed = spots.map((spot) => ({ x: spot.x, y: spot.y }));
+  for (let pass = 0; pass < PASSES; pass += 1) {
+    let moved = false;
+    for (let first = 0; first < placed.length; first += 1) {
+      for (let second = first + 1; second < placed.length; second += 1) {
+        const a = placed[first];
+        const b = placed[second];
+        const across = Math.abs(b.x - a.x);
+        if (across >= width - 0.01 || Math.abs(b.y - a.y) >= height) continue;
+        const push = ((width - across) / 2) * (b.x >= a.x ? 1 : -1);
+        a.x -= push;
+        b.x += push;
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return placed;
+}

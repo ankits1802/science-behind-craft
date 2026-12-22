@@ -98,7 +98,6 @@ export function TrailWalk({ view }: { view: TrailView }) {
             key={stop.craft.slug}
             id={stopAnchor(index)}
             ref={(node) => hold(index, node)}
-            tabIndex={-1}
             className="kv-trail-step"
             data-testid="trail-stop"
           >

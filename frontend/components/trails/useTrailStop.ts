@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 
 const READING_LINE = 0.55;
+const BESIDE_LINE = 0.3;
 const SIDE_BY_SIDE = 1024;
 
 export function useTrailStop(map: RefObject<HTMLElement | null>) {
@@ -13,8 +14,9 @@ export function useTrailStop(map: RefObject<HTMLElement | null>) {
     let frame = 0;
     const read = () => {
       frame = 0;
-      const covered = window.innerWidth < SIDE_BY_SIDE ? Math.max(0, map.current?.getBoundingClientRect().bottom ?? 0) : 0;
-      const line = covered + (window.innerHeight - covered) * READING_LINE;
+      const stacked = window.innerWidth < SIDE_BY_SIDE;
+      const covered = stacked ? Math.max(0, map.current?.getBoundingClientRect().bottom ?? 0) : 0;
+      const line = covered + (window.innerHeight - covered) * (stacked ? READING_LINE : BESIDE_LINE);
       let found = -1;
       steps.current.forEach((step, index) => {
         if (step && step.getBoundingClientRect().top <= line) found = index;

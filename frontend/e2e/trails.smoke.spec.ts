@@ -73,6 +73,11 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
   for (let index = 0; index < trail.stops.length; index += 1) {
     await toStop(page, index);
     await shot(page, `${name}-${index + 1}-stop`);
+    if (index === 1) {
+      await page.evaluate(() => window.scrollBy({ top: window.innerHeight * 0.3, behavior: "instant" }));
+      await page.waitForTimeout(SETTLE_MS);
+      await shot(page, `${name}-under-the-map`);
+    }
   }
   await page.getByRole("navigation", { name: "Stops" }).getByRole("link").nth(2).press("Enter");
   await page.waitForTimeout(SETTLE_MS);

@@ -41,9 +41,6 @@ export const serverTrail = cache(async (slug: string): Promise<TrailView | null>
 });
 
 export async function serverTrails(): Promise<TrailView[]> {
-  const read = await Promise.allSettled(TRAILS.map((trail) => serverTrail(trail.slug)));
-  const views = read.flatMap((one) => (one.status === "fulfilled" && one.value ? [one.value] : []));
-  const failed = read.find((one) => one.status === "rejected");
-  if (views.length === 0 && failed) throw failed.reason;
-  return views;
+  const views = await Promise.all(TRAILS.map((trail) => serverTrail(trail.slug)));
+  return views.flatMap((view) => view ?? []);
 }

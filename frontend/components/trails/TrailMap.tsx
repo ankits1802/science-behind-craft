@@ -4,16 +4,16 @@ import { viewBoxOf, type MapBox } from "@/components/map/basemap";
 import { IndiaMapBase } from "@/components/map/IndiaMap";
 import { LABEL_FONT, LABEL_HALO, MapAt, MapLabelLayer } from "@/components/map/MapLabelLayer";
 import { project, type Projected } from "@/components/map/projection";
-import { labelSides, spreadSpots, type Ground, type LabelSide } from "@/lib/trailsMap";
+import { labelSides, spreadBoxes, spreadSpots, within, type Ground, type LabelSide } from "@/lib/trailsMap";
 import { cn } from "@/lib/utils";
 
 export type TrailMapStop = Ground & { key: string; name: string };
 
 export type TrailMarkProps = { index: number; stop: TrailMapStop };
 
-export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, named = false, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; named?: boolean; className?: string }) {
+export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, markBox, named = false, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; markBox?: { width: number; height: number }; named?: boolean; className?: string }) {
   const truth: Projected[] = stops.map((stop) => project(stop.longitude, stop.latitude));
-  const spots = spreadSpots(truth, frame, gapPx, widthPx);
+  const spots = markBox && widthPx ? spreadBoxes(truth, frame, markBox, widthPx) : spreadSpots(truth, frame, gapPx, widthPx);
   const sides = labelSides(spots, frame);
   const unit = frame.width / 420;
   return (
@@ -38,11 +38,13 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
         ))}
       </svg>
       <MapLabelLayer>
-        {spots.map((spot, index) => (
-          <MapAt key={stops[index].key} frame={frame} at={spot}>
-            {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={named ? stops[index].name : null} side={sides[index]} />}
-          </MapAt>
-        ))}
+        {spots.map((spot, index) =>
+          within(truth[index], frame) ? (
+            <MapAt key={stops[index].key} frame={frame} at={spot}>
+              {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={named ? stops[index].name : null} side={sides[index]} />}
+            </MapAt>
+          ) : null
+        )}
       </MapLabelLayer>
     </div>
   );

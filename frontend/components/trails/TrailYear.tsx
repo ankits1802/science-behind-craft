@@ -18,6 +18,8 @@ import { cn } from "@/lib/utils";
 const MONTH_MS = 1100;
 const GAUGE_PX = 64;
 const YEAR_SHARE = 0.3;
+const GAUGE_BOX = { width: 42, height: 92 };
+const YEAR_MAP_PX = 320;
 
 function Gauge({ number, stop, month, most }: { number: number; stop: ClimateStop; month: number; most: number }) {
   const rain = stop.climate.rain[month];
@@ -97,7 +99,7 @@ export function TrailYear({ view }: { view: TrailView }) {
               </Button>
             ) : null}
           </div>
-          <TrailMap stops={mapStops} frame={frame} gapPx={58} widthPx={380} mark={({ index }) => <Gauge number={view.stops.indexOf(stops[index]) + 1} stop={stops[index]} month={month} most={most} />} />
+          <TrailMap stops={mapStops} frame={frame} markBox={GAUGE_BOX} widthPx={YEAR_MAP_PX} mark={({ index }) => <Gauge number={view.stops.indexOf(stops[index]) + 1} stop={stops[index]} month={month} most={most} />} />
           <figcaption className="font-ui text-caption text-ink-3">
             Ring: how warm the month is. Column: its rain; a full column is {rainText(most)}.
           </figcaption>

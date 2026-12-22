@@ -95,7 +95,7 @@ export const TRAILS: readonly Trail[] = [
   {
     slug: "hard-things-give-way",
     title: "Where hard things give way",
-    idea: "Each craft here takes something hard and makes it give way.",
+    idea: "Each of these materials resists the hand, and each craft has found the one way to persuade it.",
     cover: "Firozabad-Glass",
     stops: [
       {
@@ -140,7 +140,7 @@ export const TRAILS: readonly Trail[] = [
   {
     slug: "polished-until-it-shines",
     title: "Polished until it shines",
-    idea: "Work that is finished by rubbing, until the surface answers the light.",
+    idea: "The shape is already there; the last long stage is what makes people stop and look.",
     cover: "Aranmula-Kannadi",
     stops: [
       {

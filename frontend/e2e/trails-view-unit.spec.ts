@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
-import { frameFor, labelSides, legPoints, spreadSpots } from "@/lib/trailsMap";
+import { frameFor, labelSides, legPoints, spreadBoxes, spreadSpots, within } from "@/lib/trailsMap";
 import { TRAILS, type Trail } from "@/lib/trails";
 import { MIN_STOPS, kmText, shownKm, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
 import { heatStep, readingText, climateStops, yearFinding } from "@/lib/trailsYear";
@@ -143,4 +143,12 @@ test("a stop's name is written away from its nearest neighbour and inside the fr
   const frame = { x: 0, y: 0, width: 100, height: 90 };
   expect(labelSides([{ x: 45, y: 40 }, { x: 55, y: 40 }], frame)).toEqual(["end", "start"]);
   expect(labelSides([{ x: 90, y: 10 }, { x: 10, y: 10 }], frame)).toEqual(["end", "start"]);
+});
+
+test("a mark outside the frame is not drawn and two gauges never share a column of the map", () => {
+  const frame = { x: 0, y: 0, width: 320, height: 320 };
+  expect([{ x: 10, y: 10 }, { x: -1, y: 10 }, { x: 10, y: 321 }].map((spot) => within(spot, frame))).toEqual([true, false, false]);
+  const [upper, lower, far] = spreadBoxes([{ x: 100, y: 100 }, { x: 104, y: 160 }, { x: 104, y: 300 }], frame, { width: 40, height: 90 }, 320);
+  expect(lower.x - upper.x).toBeCloseTo(40, 1);
+  expect([upper.y, lower.y, far.x]).toEqual([100, 160, 104]);
 });
