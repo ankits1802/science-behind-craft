@@ -161,17 +161,17 @@ Each fact is counted once, in its first chapter. The 111 sent are 100 first draf
 
 ## New works
 
-Works first cited here, or first used by this lane: H, E, A, G, T, K, M, S, U, R, and the press pieces N, F, J, C and D: 15 with published facts, against a target of 45 over two waves. I, Z and V were read and support no fact of this wave unless the table shows them.
+Works first cited here, or first used by this lane: H, E, A, G, T, K, M, S, U, R, and the press pieces N, F, J, C and D: 15 with published facts, against a target of 45 over two waves. I, Z and V were read, and no fact rests on them.
 
 ## Gaps of the brief
 
 | Gap | State | On what |
 |---|---|---|
 | G01 pale struck skin | open for the carvers' stone | No source names a South Indian stone. Three searches of the registries and two of the web. Two measured studies of other granites were found and not sent: Careddu and others, Episodes 2017 (on a bush-hammered Sardinian granite the dents are "always in the form of little white dots"), whose publisher's file the reader may not open; Sanmartin and others 2011 (between finishes, lightness shifts most, and most in dark granites), which also has no Indian stone. Fig. 1 works without its reason, as the gaps file says |
-| G02 what a point does | half | Interlocking grains, very strong rock and low water uptake for charnockite (E); no test of a point on any stone of Tamil Nadu found |
+| G02 what a point does | half | Closely compacted crystals, very strong rock and low water uptake for charnockite (E); no test of a point on any stone of Tamil Nadu found |
 | G05 name, tomb, type rock | closed | G, E, I |
 | G06 the monuments' rock | closed as a dispute | see the conflicts |
-| G07 minerals | closed | H, sections and shares |
+| G07 minerals | closed for the minerals | H, thin sections, grain sizes and oxides; no share for each mineral |
 | G09 black granite and its grain | open | Published: dolerite dykes cross Kancheepuram's charnockite (110). The sentence that labels the dyke deposits Black Granite (103, 109, 111) cleared the statement check, and was refused three times only because the archive took over 30 seconds. No source gives a grain size or ties a dyke to the carvers. Papers on the Villupuram and Ranipet dykes exist and name neither town nor carver |
 | G25, G26 quarries and shrinking supply | closed | M, N |
 | G27 to G31 salt, climate, poultice, plaster | closed | H, A, D, C |
