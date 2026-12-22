@@ -25,7 +25,6 @@ function IdeaCraftPicker({ idea, chosen, onChoose }: { idea: IdeaView; chosen: r
   const names = idea.crafts.filter((craft) => chosen.includes(craft.slug)).map((craft) => craft.name);
   const phone = phoneCrafts(idea.crafts, chosen);
   const onPhone = idea.crafts.filter((craft) => phone.has(craft.slug)).map((craft) => craft.name);
-  const drawn = figure !== null && idea.figure !== null;
   const choose = (next: readonly string[]) => (event: MouseEvent) => {
     event.preventDefault();
     onChoose(next);

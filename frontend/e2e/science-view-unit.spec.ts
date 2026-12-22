@@ -130,7 +130,7 @@ test("every listed idea states itself in three or more crafts, within one read",
     expect(Boolean(idea.figure || idea.strip), `${idea.slug} shows something`).toBe(true);
     for (const line of idea.strip?.lines ?? []) {
       const quotes = facts[line.claim].citations.map((citation) => citation.quote);
-      expect(quotes.some((quote) => quote.includes(line.quote)), `${idea.slug} ${line.craft}: ${line.quote}`).toBe(true);
+      expect(quotes.some((quote) => quote?.includes(line.quote)), `${idea.slug} ${line.craft}: ${line.quote}`).toBe(true);
       expect(slugs, idea.slug).toContain(line.craft);
     }
     if (idea.figure) expect(slugs, idea.slug).toContain(idea.figure.craft);
