@@ -1,0 +1,32 @@
+# Research lane C: Agates of Cambay
+
+Keys `aoc-c-NNN`. One wave of at most 100. Log is written as it is sent.
+
+## Sources claimed by lane C
+Francis 1993 (10.7264/frv2dg79); Jeychandran 2025 (10.1017/s0001972025101216); Barbosa (Hakluyt 1918); Varthema 1863; Tavernier (Ball) I and II; della Valle 1892; Linschoten 1885 II; Thevenot and Careri 1949; Hamilton 1727; Forbes 1813 III; Rousselet 1882; Pliny (Bostock) VI 1857; Schoff Periplus 1912; McCrindle Ptolemy 1885; Watt 1908; Watt 1903; Birdwood 1880; Imperial Gazetteer Bombay II 1909; English Factories 1624-29, 1630-33; Pires 1944; Orta 1913; Nikitin 1857; Mandelslo 1669; Mundy II; Ibn Battuta IV; Mackay 1938 and 1943; Woolley 1934; Graves 2019 (Columbia); Rao, Expedition; Patel and Rangiya 2018 (te100125, held, for ch 15 and 17).
+
+<!-- log -->
+## Sent (20)
+
+| Key | Field | Statement | Source, locator | Ch. | Figure | Gap | Proposal id |
+|---|---|---|---|---|---|---|---|
+| aoc-c-001 | GEOLOGY | The agates of the Ratanmal mines in Rajpipla State began as geodes in the Deccan trap basalt and were set free when the enclosing rock disintegrated. | Imperial Gazetteer of India, Vol. XXI (Clarendon Press, 1908), Rewa Kantha, Geology | 9 | fig-journey | C01 | 5eda47e1-1531-44b6-8e69-649239c2f234 |
+| aoc-c-002 | GEOLOGY | The exceptional value of the Ratanmal agates is put down to the iron-bearing lateritic matrix they lie in. | Imperial Gazetteer of India, Vol. XXI (Clarendon Press, 1908), Rewa Kantha, p. 292 | 9 | fig-journey | C02 | 98ae6b4a-4b04-41e0-a588-7616a8affdd1 |
+| aoc-c-003 | GEOLOGY | The agate-bearing conglomerates of the coastal areas of Saurashtra have been considered Lower Pleistocene in age. | The Quaternary Geology of the Gujarat Alluvial Plains, line 1576 | 9 | fig-journey | C01 | f8b7ca35-6600-4060-85be-1d1d23fe94f0 |
+| aoc-c-005 | GEOGRAPHY | Agates were cut chiefly at Cambay, but the industry also existed at Jabbalpur. | The Periplus of the Erythraean Sea (translated by Wilfred H. Schoff, 1912), note to section 49 | 9 | fig-differ | C10 | 2d7a6169-c92e-456e-a626-17d7bbe1d78c |
+| aoc-c-006 | GEOGRAPHY | The cornelian mines of Ratanpur lie eighteen miles east of Broach. | India and Its Native Princes (Louis Rousselet), line 6411 | 9 | fig-who-mines | C10 | 8cc201d9-f821-4ac7-ab82-0cbc188e5387 |
+| aoc-c-007 | GEOLOGY | Near Ratanpur the ground was literally covered with agates. | India and Its Native Princes (Louis Rousselet), line 6436 | 9 | fig-journey | C01 | c4a1561a-06a6-4c43-81ef-75d71bdee185 |
+| aoc-c-008 | GEOLOGY | In the cornelian mines of Ratanpur, galleries ran through a thick stratum of loam in which the cornelians and agates were embedded. | India and Its Native Princes (Louis Rousselet), line 6439 | 9 | fig-who-mines | C10 | 16865908-875b-4ab8-9786-f8e7e8f01dc3 |
+| aoc-c-009 | PROCESS | Stones from the cornelian mines of Ratanpur were spread out at the village and left in the sun for eight to ten months to deepen their colour. | India and Its Native Princes (Louis Rousselet), line 6443 | 10 | fig-differ | C10 | c0463a9d-0a12-4a8d-87fd-22ddfc11afef |
+| aoc-c-010 | MATERIALS | Cornelians were baked in earthen pots over a fire of sheep's dung, any other fuel being said to be useless. | India and Its Native Princes (Louis Rousselet), line 6445 | 9 | fig-differ | C10 | 6a47d49d-fcc2-4d38-a76a-a783d0925686 |
+| aoc-c-011 | CHEMISTRY | Baking changed the cornelians of the Ratanpur mines from their natural black to a brilliant red. | India and Its Native Princes (Louis Rousselet), line 6447 | 9 | fig-differ | C10 | 99f91f5c-c270-4322-9775-a77ab2214a4f |
+| aoc-c-012 | ECONOMICS | Stones of the Ratanpur cornelian mines were wrought into balls and pendants, in which there was a considerable export trade with Africa and Arabia. | India and Its Native Princes (Louis Rousselet), line 6449 | 12 | fig-shores | C12 | f92dd484-e91b-4221-a149-ebe39766a86d |
+| aoc-c-013 | GEOGRAPHY | High spring tides at Cambay, a town celebrated for agate and carnelian, rise and fall as much as 33 feet. | Imperial Gazetteer of India, Vol. IX (Clarendon Press, 1908), Cambay Town | 10 | fig-gulf | C04 | 0c5091e4-49c5-465d-8526-d33144c0447b |
+| aoc-c-014 | SOCIETY | In Cambay the Kunbis, mainly cultivators, came to work as carnelian polishers, an art formerly practised by the Musalmans. | Imperial Gazetteer of India, Vol. IX (Clarendon Press, 1908), Cambay State | 17 | fig-kin | C18 | 3c028637-6d45-499a-8acd-e836731c80f9 |
+| aoc-c-015 | CLIMATE | In a description of 1821, the Bhils who mined carnelian near Ratanpur started work about September and left off in April. | Imperial Gazetteer of India, Vol. IX (Clarendon Press, 1908), Cambay Town | 10 | fig-year | C20 | de8f01e6-ed5c-408d-b2e2-22edd90ed902 |
+| aoc-c-016 | PROCESS | Carnelians were burnt in earthen pots placed in a hole one yard square, by a description of 1821. | Imperial Gazetteer of India, Vol. IX (Clarendon Press, 1908), Cambay Town | 9 | fig-who-mines | C10 | 316c0006-6c5e-4b4b-a2f1-7768d1afd82b |
+| aoc-c-017 | MATERIALS | By an 1821 description, the pots of carnelians had a layer of cow or goat dung about 6 or 7 inches deep strewn above and below them and set on fire. | Imperial Gazetteer of India, Vol. IX (Clarendon Press, 1908), Cambay Town | 10 | fig-differ | C10 | 95e02c98-8feb-4acb-8af8-7a03355552a3 |
+| aoc-c-018 | GEOGRAPHY | In former times, when the sea flowed near its walls, Cambay was the grand emporium of Gujarat and drew merchants from every quarter of the globe. | Oriental Memoirs, Vol. III (James Forbes, 1813), p. 85 | 10 | fig-gulf | C04 | 746e7971-d96c-475c-a903-60137640baf5 |
+| aoc-c-019 | GEOGRAPHY | Caesar Fredericke, a merchant of Venice, wrote that no great ships could reach Cambay because of the shallow water, so its trade went in small barks. | Oriental Memoirs, Vol. III (James Forbes, 1813), p. 86 | 10 | fig-gulf | C04 | 8ad3e93d-4910-41f3-aba4-270704810850 |
+| aoc-c-021 | GEOGRAPHY | James Forbes wrote that the best cornelians came from Rajpipla and that cutting and polishing them seemed exclusively confined to Cambay. | Oriental Memoirs, Vol. III (James Forbes, 1813), p. 72 | 12 | fig-differ | C10 | 5401a0d8-6f57-4f3d-93fc-a722a7f66589 |
+| aoc-c-022 | DESIGN | On a visit to Cambay James Forbes wore a cornelian ring cut with the name Forbes in Persian characters, and used it as a seal on official papers. | Oriental Memoirs, Vol. III (James Forbes, 1813), line 8052 | 12 | fig-ports | C10 | 9c74732d-de51-4823-befd-adc9e1fa74ba |
