@@ -205,6 +205,121 @@
     }
   }
 
+  .kv-hero-side {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .kv-moment-frame {
+    display: grid;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+  }
+
+  .kv-moment-layer {
+    grid-area: 1 / 1;
+    min-width: 0;
+    min-height: 0;
+    opacity: 0;
+  }
+
+  .kv-moment-layer[data-shown] {
+    opacity: 1;
+  }
+
+  .kv-moment-layer .kv-photo {
+    width: 100%;
+    height: 100%;
+    background-color: transparent;
+  }
+
+  .kv-moment-layer .kv-photo img {
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :root:not([data-reduced-motion="true"]) .kv-moment-layer {
+      transition: opacity var(--dur-oxidise) var(--ease-inout);
+    }
+  }
+
+  .kv-moment-step {
+    display: grid;
+    width: 100%;
+    min-height: var(--target);
+    align-content: start;
+    gap: 2px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  .kv-moment-days {
+    display: grid;
+    width: 100%;
+    gap: 6px;
+  }
+
+  .kv-moment-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 4px 20px;
+    margin: 0;
+    color: var(--photo-ink-1);
+  }
+
+  .kv-moment-links > a {
+    display: inline-flex;
+    min-height: var(--target);
+    align-items: center;
+  }
+
+  @media (max-width: 1023px) {
+    .kv-hero[data-moment] .kv-hero-grid {
+      padding-top: calc(var(--appbar-h) + 16px);
+    }
+
+    .kv-hero[data-moment] .kv-hero-side {
+      display: contents;
+    }
+
+    .kv-hero[data-moment] .kv-moment-frame {
+      order: -1;
+    }
+  }
+
+  @media (max-width: 639px) {
+    .kv-hero[data-moment] .kv-hero-grid {
+      padding-top: calc(3.5rem + var(--target) + 16px);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .kv-hero-side {
+      width: 390px;
+      justify-self: end;
+    }
+
+    .kv-hero[data-moment] .kv-hero-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 520px);
+    }
+
+    .kv-hero[data-moment] .kv-hero-side {
+      width: 100%;
+      align-items: flex-end;
+    }
+  }
+
   .kv-chapter-no {
     display: flex;
     align-items: center;
