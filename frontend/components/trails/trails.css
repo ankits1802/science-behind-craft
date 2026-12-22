@@ -38,12 +38,11 @@
   }
 
   .kv-trail-cover {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 6 / 7;
   }
 
-  .kv-trail-cardmap svg {
-    height: 100%;
-    object-fit: cover;
+  .kv-trail-note {
+    grid-column: 1 / -1;
   }
 
   .kv-trail-jump {
@@ -167,8 +166,8 @@
       column-gap: 2rem;
     }
 
-    .kv-trail-cover {
-      aspect-ratio: 4 / 4.4;
+    .kv-trail-photo {
+      aspect-ratio: 3 / 2;
     }
 
     .kv-trail-yearmap {
@@ -190,6 +189,7 @@
 
     html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
       width: min(100%, 40svh);
+      gap: 0.25rem;
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-steps {
@@ -231,15 +231,14 @@
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-map {
-      display: grid;
-      align-content: center;
       align-self: start;
-      height: 100svh;
+      top: 1rem;
+      background-color: transparent;
       border-block-end: 0;
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-map-inner {
-      width: min(100%, calc((100svh - 9rem) / 0.9));
+      width: min(100%, calc((100svh - 6rem) / 0.9));
     }
 
     html:not([data-reduced-motion="true"]) .kv-trail-step {

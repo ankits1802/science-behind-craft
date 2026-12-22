@@ -16,7 +16,7 @@ function TrailCard({ view, priority }: { view: TrailView; priority: boolean }) {
           </div>
         ) : null}
         <div className="kv-trail-cardmap overflow-hidden rounded-plate border border-rule" aria-hidden="true">
-          <TrailMap stops={mapStops} frame={frameFor(mapStops, OVERVIEW_SHARE, WHOLE_MAP.width, 1.25)} gapPx={24} widthPx={220} />
+          <TrailMap stops={mapStops} frame={frameFor(mapStops, OVERVIEW_SHARE, WHOLE_MAP.width, 1.75)} gapPx={24} widthPx={220} />
         </div>
       </div>
       <div className="grid content-start gap-2">

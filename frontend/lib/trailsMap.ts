@@ -60,3 +60,17 @@ export function between(from: MapBox, to: MapBox, share: number): MapBox {
   const at = (a: number, b: number) => a + (b - a) * share;
   return { x: at(from.x, to.x), y: at(from.y, to.y), width: at(from.width, to.width), height: at(from.height, to.height) };
 }
+
+export type LabelSide = "start" | "end";
+
+export function labelSides(spots: readonly Projected[], frame: MapBox): LabelSide[] {
+  return spots.map((spot, index) => {
+    const share = (spot.x - frame.x) / frame.width;
+    if (share > 0.7) return "end";
+    if (share < 0.3) return "start";
+    const others = spots.filter((_, other) => other !== index);
+    if (others.length === 0) return "start";
+    const nearest = others.reduce((best, one) => (Math.hypot(one.x - spot.x, one.y - spot.y) < Math.hypot(best.x - spot.x, best.y - spot.y) ? one : best));
+    return nearest.x > spot.x ? "end" : "start";
+  });
+}

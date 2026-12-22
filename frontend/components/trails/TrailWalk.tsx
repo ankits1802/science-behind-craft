@@ -82,7 +82,7 @@ export function TrailWalk({ view }: { view: TrailView }) {
     <section className="kv-trail-walk" aria-label="The trail, stop by stop">
       <div ref={map} className="kv-trail-map" data-testid="trail-map" data-current={shown}>
         <div className="kv-trail-map-inner">
-          <TrailMap stops={mapStops} frame={frame} current={shown} />
+          <TrailMap stops={mapStops} frame={frame} current={shown} named />
           <nav aria-label="Stops" className="flex flex-wrap items-center gap-2 print:hidden">
             {view.stops.map((stop, index) => (
               <a key={stop.craft.slug} href={`#${stopAnchor(index)}`} className="kv-trail-jump" aria-current={index === shown ? "step" : undefined}>
@@ -92,9 +92,6 @@ export function TrailWalk({ view }: { view: TrailView }) {
               </a>
             ))}
           </nav>
-          <p className="font-ui text-caption text-ink-3">
-            Lines join district points in trail order; they are not roads. <MapSourceLine caption={view.boundaryCaption} counts={false} />
-          </p>
         </div>
       </div>
       <ol className="kv-trail-steps">
@@ -111,6 +108,9 @@ export function TrailWalk({ view }: { view: TrailView }) {
           </li>
         ))}
       </ol>
+      <p className="kv-trail-note font-ui text-caption text-ink-3">
+        Lines join district points in trail order; they are not roads. <MapSourceLine caption={view.boundaryCaption} counts={false} />
+      </p>
     </section>
   );
 }

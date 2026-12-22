@@ -4,16 +4,17 @@ import { viewBoxOf, type MapBox } from "@/components/map/basemap";
 import { IndiaMapBase } from "@/components/map/IndiaMap";
 import { LABEL_FONT, LABEL_HALO, MapAt, MapLabelLayer } from "@/components/map/MapLabelLayer";
 import { project, type Projected } from "@/components/map/projection";
-import { spreadSpots, type Ground } from "@/lib/trailsMap";
+import { labelSides, spreadSpots, type Ground, type LabelSide } from "@/lib/trailsMap";
 import { cn } from "@/lib/utils";
 
 export type TrailMapStop = Ground & { key: string; name: string };
 
 export type TrailMarkProps = { index: number; stop: TrailMapStop };
 
-export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; className?: string }) {
+export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, named = false, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; named?: boolean; className?: string }) {
   const truth: Projected[] = stops.map((stop) => project(stop.longitude, stop.latitude));
   const spots = spreadSpots(truth, frame, gapPx, widthPx);
+  const sides = labelSides(spots, frame);
   const unit = frame.width / 420;
   return (
     <div className={cn("relative", className)}>
@@ -39,7 +40,7 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
       <MapLabelLayer>
         {spots.map((spot, index) => (
           <MapAt key={stops[index].key} frame={frame} at={spot}>
-            {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={index === current ? stops[index].name : null} />}
+            {mark ? mark({ index, stop: stops[index] }) : <TrailPin number={index + 1} current={index === current} name={named ? stops[index].name : null} side={sides[index]} />}
           </MapAt>
         ))}
       </MapLabelLayer>
@@ -47,16 +48,17 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
   );
 }
 
-export function TrailPin({ number, current = false, name = null }: { number: number; current?: boolean; name?: string | null }) {
+export function TrailPin({ number, current = false, name = null, side = "start" }: { number: number; current?: boolean; name?: string | null; side?: LabelSide }) {
+  const radius = current ? 14 : 11;
   return (
     <g data-testid="trail-pin" data-current={current ? "" : undefined}>
       {current ? <circle r={19} fill="none" stroke="var(--map-selection)" strokeWidth={2} /> : null}
-      <circle r={current ? 14 : 11} fill={current ? "var(--map-label)" : "var(--map-marker)"} stroke="var(--map-marker-ring)" strokeWidth={1.5} />
+      <circle r={radius} fill={current ? "var(--map-label)" : "var(--map-marker)"} stroke="var(--map-marker-ring)" strokeWidth={1.5} />
       <text textAnchor="middle" dominantBaseline="central" fill={current ? "var(--map-label-halo)" : "var(--map-label)"} className="font-ui font-semibold [font-variant-numeric:lining-nums_tabular-nums]" style={{ fontSize: LABEL_FONT }} data-map-label="">
         {number}
       </text>
       {name ? (
-        <text y={34} textAnchor="middle" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className="font-ui font-semibold" style={{ fontSize: LABEL_FONT }} data-map-label="">
+        <text x={(side === "start" ? 1 : -1) * (radius + (current ? 9 : 5))} textAnchor={side} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className={cn("font-ui", current && "font-semibold")} style={{ fontSize: LABEL_FONT }} data-map-label="">
           {name}
         </text>
       ) : null}

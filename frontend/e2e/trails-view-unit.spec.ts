@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 import { readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
-import { frameFor, legPoints, spreadSpots } from "@/lib/trailsMap";
+import { frameFor, labelSides, legPoints, spreadSpots } from "@/lib/trailsMap";
 import { TRAILS, type Trail } from "@/lib/trails";
 import { MIN_STOPS, kmText, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
 import { heatStep, readingText, climateStops, yearFinding } from "@/lib/trailsYear";
@@ -129,4 +129,10 @@ test("the camera holds the leg being walked and marks never sit on one another",
   expect(frame.height).toBeCloseTo(frame.width * 0.9, 5);
   const [first, second] = spreadSpots([{ x: 10, y: 10 }, { x: 10, y: 10 }], { x: 0, y: 0, width: 420, height: 378 }, 30);
   expect(Math.hypot(second.x - first.x, second.y - first.y)).toBeCloseTo(30, 1);
+});
+
+test("a stop's name is written away from its nearest neighbour and inside the frame", () => {
+  const frame = { x: 0, y: 0, width: 100, height: 90 };
+  expect(labelSides([{ x: 45, y: 40 }, { x: 55, y: 40 }], frame)).toEqual(["end", "start"]);
+  expect(labelSides([{ x: 90, y: 10 }, { x: 10, y: 10 }], frame)).toEqual(["end", "start"]);
 });

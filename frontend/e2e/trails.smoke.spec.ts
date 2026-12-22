@@ -131,7 +131,7 @@ test("a trail is complete and still with reduced motion, without script and in p
     const { page } = await visit(browser, options, trailHref(WALKED.slug));
     await expect(page.getByTestId("trail-stop")).toHaveCount(WALKED.stops.length);
     await expect(page.getByTestId("trail-map")).toHaveCSS("position", name === "print" ? "sticky" : "static");
-    if (name !== "no-script") await picturesDrawn(page);
+    await picturesDrawn(page);
     if (name === "print") {
       await page.emulateMedia({ media: "print" });
       await expect(page.getByTestId("trail-map")).toHaveCSS("position", "static");

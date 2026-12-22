@@ -170,7 +170,7 @@ export const TRAILS: readonly Trail[] = [
         place: "Aranmula",
         see: ["90ce88d1-c79d-5a77-b284-c06ce50c7139", "bf282a2a-0a5c-558b-9bbb-81833d7aec76"],
         season: { claim: "6ef9c351-357e-521f-ad81-bd432980f761", tag: "Onam brings buyers in August", months: [8] },
-        photo: { id: "0dc653a2-7c95-5db6-b03e-b9ea82f93599", caption: "A newly cast metal mirror in its blue mount, before its last polish." }
+        photo: { id: "2aa64dbb-dc33-5f23-b2c3-8b9a71f76e03", caption: "A finished Aranmula mirror in its brass frame, laid on white cloth on a brass plate." }
       }
     ]
   }
