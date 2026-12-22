@@ -85,15 +85,15 @@ export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) 
         <div className="kv-trail-map-inner">
           <TrailMap stops={mapStops} frame={frame} current={shown} named land={land} names={names} />
           <div className="flex items-center justify-between gap-3">
-          <nav aria-label="Stops" className="flex flex-wrap items-center gap-2 print:hidden">
-            {view.stops.map((stop, index) => (
-              <a key={stop.craft.slug} href={`#${stopAnchor(index)}`} className="kv-trail-jump" aria-current={index === shown ? "step" : undefined}>
-                <span aria-hidden="true">{index + 1}</span>
-                <span className="kv-trail-jump-name">{stop.town}</span>
-                <span className="sr-only">, stop {index + 1}</span>
-              </a>
-            ))}
-          </nav>
+            <nav aria-label="Stops" className="flex flex-wrap items-center gap-2 print:hidden">
+              {view.stops.map((stop, index) => (
+                <a key={stop.craft.slug} href={`#${stopAnchor(index)}`} className="kv-trail-jump" aria-current={index === shown ? "step" : undefined}>
+                  <span aria-hidden="true">{index + 1}</span>
+                  <span className="kv-trail-jump-name">{stop.town}</span>
+                  <span className="sr-only">, stop {index + 1}</span>
+                </a>
+              ))}
+            </nav>
             <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} className="kv-trail-locator" />
           </div>
           <TrailKey view={view} land={land} className="kv-trail-key-beside" />
