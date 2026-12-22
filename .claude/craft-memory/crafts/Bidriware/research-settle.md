@@ -197,11 +197,13 @@ With the 11 boys this makes the 96 workers the text names.
 | Source `b0bd0604` | Author T. N. Mukharji; year 2016 becomes 1888 |
 | Source `7b855405` | Author Sir George Watt; year 1903 |
 | Source `99373d55` | Author R. Montgomery Martin, from Francis Buchanan's survey; year 1838 |
-| Source `abf73c67` | Year is empty. The survey is of February 1966; the year of printing was not confirmed |
+| Source `abf73c67` | **Not settled.** Year is empty. The survey is of February 1966; the year of printing must be read from the volume's title page |
 | Sources `5891911f`, `12e103cb` | One work, La Niece 2015: merge |
 | Sources `d3ee75f9`, `202cfe1c` | One V&A record, O153328: merge |
+| `2dcb2e84` | "Rasheed Quadri explains that sunlight breaks down nitrate, which would be why the soil in the parts of the fort sheltered from sunlight is rich in nitrates." The published sentence lost his name. The new wording was not tested; add the source's words "Quadri explains the scientific reason behind it." |
+| Source `edacec03` | Title is right. Author: Paul T. Craddock (read on the paper's first page) |
 | Source of lane C's waiting `g57-03` | The page's title is "Ancient artworks: Bindari bidriware" |
-| Source `213eb730` | The booklet's own title page should be checked against the title held |
+| Source `213eb730` | Checked against the title page: the title is right (Central Ground Water Board, Bangalore, August 2012). No change |
 
 ## Second wave
 
@@ -286,11 +288,35 @@ No figure rests on these three.
 
 - **430 published facts** (159 before the lanes, 228 from the lanes, 43 from the second wave), from 75 source records. A few records are one work held twice, so the number of works is a little lower.
 - **At target:** `#work`, `#inlay`, `#black`, `#towns`, `#makers`. **Sentences at target, works short:** `#casting`, `#market`. **Short:** `#answer`, `#alloy`, `#why`, `#soil`, `#bench`, `#tools`, `#keeping`, `#bidar`, `#origins`, `#body`, `#what-if`, `#kin`, `#reading`, `#sources`.
-- **Figures:** 65 stand, 14 stand in part, 3 fall back. The verdict for each is in `storyboard.md`.
+- **Figures:** 63 stand, 15 stand in part, 4 fall back. The verdict for each is in `storyboard.md`.
+- **Can it be built? In part, and the choice is the lead's.** The facts can carry about 561 sentences against a target of 903. Bamboo has 669 and Agra 771. Fourteen chapters are short. The figures do not wait on this; the prose does.
 - **Why chapters are short** is in `research-gaps.md`, chapter by chapter.
+
+## Found, but not sent: the allowance of sixty was used
+
+None of these has been tested or proposed, except where it says so. Each is checked against the page's facts only by a word search.
+
+| Chapter | What it would say | Source and words |
+|---|---|---|
+| `#keeping` | Bidri is brittle and easily broken (against the Puraniya account, `379e1804`) | Yazdani, p. 20 note: "Bidri-ware does not rust, but is brittle and easily broken." |
+| `#alloy` | A recipe with far more copper: zinc 83.5, copper 12, lead 3 | The same note: "Bidri-ware is made of metal composed of zinc 83*5 per cent., copper 12 per cent., lead 3 per cent." |
+| `#work` | In the poppy pattern the leaves are silver and the flowers gold | Watt, 1903, p. 47: "leaves being in silver and the flowers in gold" |
+| `#towns` | Lucknow set large patches of silver as fish, flowers and leaves | Watt, p. 48: "Large patches of silver, in the form of fish, flowers and leaves, are encrusted all over the surface." |
+| `#towns` | Kashmir sent pieces by Subhana of Srinagar, with little wire | Watt, p. 48: "remarkably little wire is employed, much less than in any other form of bidri ware" |
+| `#origins` | Medals of 1903 to Trailokya Nath Dass, Kadar Beg and Chandu Beg | Watt, list of awards |
+| `#market` | Gold for inlay had to be at least 96 per cent pure | Census, p. 17: "Gold used for inlay work should have a mi- nimum of 96% purity when analysed" |
+| `#makers` | Of 25 workers sampled in private concerns, 15 were aged 10 to 25 | Census, p. 17, paragraph 60 (table above) |
+| `#bidar` | Bidar has no permanent museum of its own craft | Deccan Herald, 2019: "Bidar doesn’t have a permanent art gallery or museum to exhibit Bidri artefacts" |
+| `#work` | A huqqa base in Kolkata shows a forest and deer, a rare motif | Deccan Herald, 2019: "This huqqa base represents the scene of forest and deer, a rare motif on Bidriware." |
+| `#bidar` | The canal of Naubad has twenty-one manholes (tested: stated) | Yazdani: "The subterranean canal of Naubad has twenty-one such manholes" |
+| `#origins` | Three versions of the origin, one with Hindu kings and offerings of flowers | Deccan Herald, 2012, `deccanherald.com/content/228233/breathtaking.html` |
+| `#tools` | A moulder, an engraver and an inlayer, shown in a museum's model | Salar Jung Museum on Google Arts and Culture, "Model of a Bidri craftsman" |
+
+Yazdani's book and the 2012 article were read by word search, not whole. They are the likeliest places for `#bidar` and `#origins` to grow.
 
 ## For the lead
 
+0. **Your decision: a third wave, or build now.** The list above and a whole reading of Yazdani would feed the shortest chapters. It needs your word, because the sixty are spent.
 1. **An editor's texts:** the table under "Repairs". The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
 2. **A reviewer:** the waiting facts here and in the lanes' list above.
 3. **A gate fault to report:** NOVELTY refuses facts while its own reason calls them new (`g67-03`, `g15-02`, `k04-cost`).
