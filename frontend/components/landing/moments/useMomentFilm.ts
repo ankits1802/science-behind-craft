@@ -22,13 +22,14 @@ export type VideoEvents = {
   onError: () => void;
 };
 
+export type FilmParts = { frame: RefObject<HTMLDivElement | null>; video: RefObject<HTMLVideoElement | null> };
+
 export type MomentFilm = {
   at: number;
   phase: FilmPhase;
   src: string | null;
   uncovered: boolean;
   playing: boolean;
-  video: RefObject<HTMLVideoElement | null>;
   events: VideoEvents;
   show: (step: number) => void;
   toggle: () => void;
@@ -59,10 +60,15 @@ function pageLoaded(): Promise<void> {
   return new Promise((resolve) => window.addEventListener("load", () => resolve(), { once: true }));
 }
 
-export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame: RefObject<HTMLElement | null>): MomentFilm {
+function seek(film: HTMLVideoElement, time: number): void {
+  film.preload = "auto";
+  film.currentTime = time;
+}
+
+export function useMomentFilm(folder: string, steps: readonly FilmTimes[], { frame, video }: FilmParts): MomentFilm {
   const rest = steps.length - 1;
-  const video = useRef<HTMLVideoElement | null>(null);
   const wanted = useRef(true);
+  const resting = useRef(false);
   const [at, setAt] = useState(rest);
   const [phase, setPhase] = useState<FilmPhase>("waiting");
   const [src, setSrc] = useState<string | null>(null);
@@ -71,19 +77,21 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame
 
   const restOnStill = useCallback((step: number) => {
     wanted.current = false;
+    resting.current = true;
     video.current?.pause();
     setUncovered(false);
     setPlaying(false);
     setAt(step);
-  }, []);
+  }, [video]);
 
   const start = useCallback(() => {
+    resting.current = false;
     video.current?.play().catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "AbortError") return;
       wanted.current = false;
       setPlaying(false);
     });
-  }, []);
+  }, [video]);
 
   useEffect(() => {
     let live = true;
@@ -110,7 +118,7 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame
     );
     observer.observe(node);
     return () => observer.disconnect();
-  }, [phase, frame, start]);
+  }, [phase, frame, video, start]);
 
   useEffect(() => {
     const finished = () => restOnStill(rest);
@@ -124,7 +132,7 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame
       setPhase("still");
       return;
     }
-    if (video.current) setAt(stepAt(steps, video.current.currentTime));
+    if (video.current && !resting.current) setAt(stepAt(steps, video.current.currentTime));
   };
 
   const events: VideoEvents = {
@@ -147,13 +155,13 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame
 
   const show = (step: number) => {
     const film = video.current;
+    resting.current = false;
     setAt(step);
     if (phase !== "film" || !film) {
       setPhase("still");
       return;
     }
-    film.preload = "auto";
-    film.currentTime = playing ? steps[step].from : steps[step].still;
+    seek(film, playing ? steps[step].from : steps[step].still);
   };
 
   const toggle = () => {
@@ -169,9 +177,9 @@ export function useMomentFilm(folder: string, steps: readonly FilmTimes[], frame
       return;
     }
     wanted.current = true;
-    if (film.ended || film.currentTime >= film.duration - END_SECONDS) film.currentTime = 0;
+    if (film.ended || film.currentTime >= film.duration - END_SECONDS) seek(film, 0);
     start();
   };
 
-  return { at, phase, src, uncovered, playing, video, events, show, toggle };
+  return { at, phase, src, uncovered, playing, events, show, toggle };
 }

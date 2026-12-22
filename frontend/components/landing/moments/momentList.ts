@@ -60,7 +60,7 @@ export const MOMENTS: readonly MomentDefinition[] = [
     steps: [
       { from: 0, still: 1.5, label: "Outline marked", claimId: "fd8c4422-fbab-4daf-b6af-071eb21b8189", shows: "A hand marks an outline with a pointed tool on a marble plate coloured pink" },
       { from: 2.71, still: 4.4, label: "Grooves cut", claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", shows: "A chisel cuts a white recess into the pink face of a marble plate" },
-      { from: 5.62, still: 8, label: "Filled with polished pieces", shows: "Another plate, finished: flowers of blue stone set level in white marble" }
+      { from: 5.62, still: 8, label: "Filled with stone", shows: "Another plate, finished: flowers of blue stone set level in white marble" }
     ]
   },
   {
@@ -72,7 +72,7 @@ export const MOMENTS: readonly MomentDefinition[] = [
     film: { credit: EPICTETUS, source: "https://drive.google.com/file/d/1llgz0N2qZ1ieMN2GUx8xukXPnDZ7r6tL/view" },
     steps: [
       { from: 0, still: 1.2, label: "Rough sketch", shows: "A block of stone with a figure sketched on it in red lines" },
-      { from: 2.21, still: 3.2, label: "Edges chiselled away", shows: "A wooden mallet strikes a chisel held on the block, beside the red lines" },
+      { from: 2.21, still: 3.2, label: "Edges cut away", shows: "A wooden mallet strikes a chisel held on the block, beside the red lines" },
       { from: 4, still: 5.62, label: "Figure standing out", shows: "The carved figure stands out from the block as a grinder works round it" }
     ]
   }

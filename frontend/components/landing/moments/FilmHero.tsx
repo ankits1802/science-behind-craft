@@ -19,17 +19,18 @@ function playState({ phase, playing, uncovered }: MomentFilm): string {
 export function FilmHero({ titleId, moment, lead, days }: { titleId: string; moment: FilmMoment; lead: (rail: ReactNode) => ReactNode; days: ReactNode }) {
   const cite = useCiteMaps(moment.sources);
   const frame = useRef<HTMLDivElement | null>(null);
-  const film = useMomentFilm(moment.folder, moment.steps, frame);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const film = useMomentFilm(moment.folder, moment.steps, { frame, video });
   const step = moment.steps[film.at];
   const rail = <MomentRail name={moment.name} steps={moment.steps} film={film} />;
   return (
     <section className="kv-hero" data-moment={moment.slug} data-play={playState(film)} aria-labelledby={titleId} data-testid="landing-hero">
-      <MomentPicture folder={moment.folder} steps={moment.steps} film={film} frame={frame} />
+      <MomentPicture folder={moment.folder} steps={moment.steps} film={film} frame={frame} video={video} />
       <div className="kv-hero-scrim" aria-hidden />
       <div className="kv-shell-wrap kv-hero-grid">
         {lead(
           <div className="kv-moment-strip" data-testid="moment-strip">
-            <p className="font-ui text-caption font-semibold">{[moment.name, moment.place].filter(Boolean).join(" · ")}</p>
+            <p className="font-ui text-caption font-semibold">{moment.name}</p>
             {rail}
           </div>
         )}

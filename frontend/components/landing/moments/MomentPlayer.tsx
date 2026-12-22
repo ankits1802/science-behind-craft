@@ -1,29 +1,29 @@
 "use client";
 
-import { useId, type RefObject } from "react";
+import { useId } from "react";
 
 import { PHONE_FILM_MEDIA, STILL_SIZE, stillFile } from "@/components/landing/moments/filmFiles";
 import type { MomentStep } from "@/components/landing/moments/resolveMoment";
-import type { MomentFilm } from "@/components/landing/moments/useMomentFilm";
+import type { FilmParts, MomentFilm } from "@/components/landing/moments/useMomentFilm";
 import { buttonLook } from "@/components/ui/button";
 
 function Still({ folder, step, alt, first, shown }: { folder: string; step: number; alt: string; first: boolean; shown: boolean }) {
   const [width, height] = STILL_SIZE.desktop;
   return (
-    <picture className="kv-moment-still" data-shown={shown ? "" : undefined} aria-hidden={shown ? undefined : true}>
+    <picture className="kv-moment-still" data-shown={shown ? "" : undefined}>
       <source media={PHONE_FILM_MEDIA} srcSet={stillFile(folder, "phone", step)} width={STILL_SIZE.phone[0]} height={STILL_SIZE.phone[1]} />
-      <img src={stillFile(folder, "desktop", step)} alt={alt} width={width} height={height} decoding="async" fetchPriority={first ? "high" : undefined} />
+      <img src={stillFile(folder, "desktop", step)} alt={shown ? alt : ""} width={width} height={height} decoding="async" fetchPriority={first ? "high" : undefined} />
     </picture>
   );
 }
 
-export function MomentPicture({ folder, steps, film, frame }: { folder: string; steps: readonly MomentStep[]; film: MomentFilm; frame: RefObject<HTMLDivElement | null> }) {
+export function MomentPicture({ folder, steps, film, frame, video }: FilmParts & { folder: string; steps: readonly MomentStep[]; film: MomentFilm }) {
   const rest = steps.length - 1;
   const shown = film.phase === "still" ? film.at : rest;
   return (
     <div ref={frame} className="kv-moment-film" data-testid="moment-film">
       {steps.map((step, index) => (index === rest || film.phase === "still" ? <Still key={step.label} folder={folder} step={index} alt={step.shows} first={index === rest} shown={index === shown} /> : null))}
-      {film.phase === "film" && film.src ? <video ref={film.video} className="kv-moment-reel" data-uncovered={film.uncovered ? "" : undefined} src={film.src} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden {...film.events} /> : null}
+      {film.phase === "film" && film.src ? <video ref={video} className="kv-moment-reel" data-uncovered={film.uncovered ? "" : undefined} src={film.src} muted playsInline preload="none" disablePictureInPicture tabIndex={-1} aria-hidden {...film.events} /> : null}
     </div>
   );
 }
