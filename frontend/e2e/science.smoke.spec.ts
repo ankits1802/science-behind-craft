@@ -23,7 +23,7 @@ test.beforeAll(() => {
 });
 
 async function settled(page: Page): Promise<void> {
-  for (const image of await page.locator("main img").all()) {
+  for (const image of await page.locator("main img").filter({ visible: true }).all()) {
     await image.scrollIntoViewIfNeeded();
     await expect.soft(image).toHaveJSProperty("complete", true, { timeout: PICTURE_TIMEOUT_MS });
     expect.soft(await image.evaluate((node) => (node as HTMLImageElement).naturalWidth), "a picture that did not load").toBeGreaterThan(0);
