@@ -203,3 +203,96 @@ With the 11 boys this makes the 96 workers the text names.
 | Source of lane C's waiting `g57-03` | The page's title is "Ancient artworks: Bindari bidriware" |
 | Source `213eb730` | The booklet's own title page should be checked against the title held |
 
+## Second wave
+
+Sixty facts sent, the whole allowance: **43 published, 3 waiting, 14 refused.** Each statement was tested against its quotes before it was sent. Two batches of thirty, 22 December 2026 (UTC). Keys are `bdr-s-` and the name below.
+
+| Key | Home | Fact | Statement |
+|---|---|---|---|
+| t01-prices | `#tools` `fig-kit` | `186c9cd5` | A stock report of January 1962 valued a bidri worker's hand drill at Rs. 14, a scraper at Rs. 4, a wire-drawing scale at Rs. 5 and a dozen chisels of different sizes at Rs. 4. |
+| t02-vice | `#tools` `fig-kit` | `8fcdebf6` | A stock report of January 1962 priced a vice for bidri work at Rs. 12 to 60 and a grinder at Rs. 25. |
+| m01-boyspay | `#makers` `fig-hands` | `108bec41` | In the pay table for the bidri co-operative societies of Bidar, the boys who did the colouring got from Rs. 15 to Rs. 30. |
+| m02-elevenboys | `#makers` `fig-hands` `fig-makers-count` | `f68f4e2c` | Of the 96 bidri workers counted at Bidar, 11 were boys. |
+| m03-twowomen | `#makers` `fig-hands` | `b49734d0` | Of the 77 Muslim adults working in bidri at Bidar, 75 were men and two were women. |
+| m04-outside | `#market` `fig-societies` | `32ca75df` | When demand exceeded their capacity, Hyderabad's bidri co-operative societies had articles made at piece rates by workers outside the society. |
+| k02-qmark | `#market` `fig-real` | `2521aa86` | A quality marking scheme introduced in the State on a voluntary basis in 1960 was extended by phases to Bidriware at Hyderabad. |
+| k03-abroad | `#market` `fig-societies` | `fc83b102` | Bidri's regular consumers abroad were the U.K., the U.S.A. and the Middle East, according to the census monograph. |
+| a01-remelt | `#casting` `fig-furnace` | `8b8519b4` | Much of the alloy that comes off a bidri piece in moulding, smoothing and engraving is melted in the crucible for casting again. |
+| g36-11 | `#casting` `fig-hollow` | `4c0d3597` | In the 1813 account of Biddery ware, iron pins were driven through the mould in various directions to fasten its outer to its inner clay form. |
+| g36-04 | `#soil` `#towns` `fig-old-baths` | `c984bf22` | The 1813 account of Biddery ware describes the local saltpetre earth as reddish when dry, like the soil about Biddery. |
+| a02-goldsmith | `#bench` `fig-wire` `fig-silver` | `809c783d` | A goldsmith charged 10 paise per tola to make bars of silver into wire or sheet for bidri. |
+| c01-redclay | `#casting` `fig-flask` | `9e1abee1` | The red clay for bidri was fetched from the ground nearby by the small boys of the workshop and cost nothing. |
+| b03-feet | `#bench` `fig-wire` | `08ce2938` | The steel plate through which bidri's wire is drawn is about 8 inches long and is held between the worker's two feet. |
+| d01-feather | `#work` `fig-motifs` | `f4b610aa` | Borders of feather design, akin to those on Egyptian mummy cases, were very common on Bidriware. |
+| d02-railway | `#work` `fig-motifs` | `fc71098d` | A popular bidri design has lines like a railway track crossed by sleepers. |
+| p01-mull | `#keeping` `fig-polish` | `b0b60f60` | Finished bidri is rubbed with the thumb and a mull cloth, and the more it is rubbed the more it shines. |
+| t04-crucible | `#tools` `fig-kit` `fig-furnace` | `3183d43c` | Crucibles for Hyderabad's bidri workshops were obtained from Rajahmundry. |
+| h01-parts | `#casting` `fig-hollow` | `dc1e23a2` | The round belly, long neck and base of a bidri goglet are prepared separately and afterwards soldered together. |
+| h03-minutes | `#casting` `fig-hollow` | `58f97019` | The metal of a bidri casting solidifies within a few minutes, and the mould box is taken apart after five minutes. |
+| b01-hands | `#bench` `fig-bench` `fig-groove` | `301fd438` | In engraving bidri, the chisel is held in the left hand and the hammer in the right, and the chisel works from right to left. |
+| y01-chevron | `#bidar` `fig-chevron` | `6d41de0a` | The lower part of the tower of the Madrasa at Bidar was originally decorated with encaustic tiles arranged in a chevron pattern, in yellow, light green and white. |
+| y03-vaults | `#bidar` `fig-walls` | `8d07a601` | Bidar fort had a large number of magazines for arms and explosives, and some vaults built below the ground level appear to have been meant for gunpowder. |
+| y04-moat | `#bidar` `fig-walls` | `cca5c14d` | The moat of Bidar fort is 30 feet deep, and its scarp stands 32 feet 8 inches to 43 feet above its rock-base. |
+| y05-plateau | `#bidar` `fig-map` | `b290dc4f` | The plateau of Bidar is an irregular oblong twenty-two miles long and twelve miles broad at its widest. |
+| y06-springs | `#bidar` `fig-map` | `b4883bf3` | Seven springs of perennial flow rise in the vicinity of Bidar. |
+| y07-canals | `#bidar` `fig-map` | `0cb4c732` | The Muslim kings of Bidar had underground canals laid out in the rock by widening its natural rift. |
+| n01-scrapings | `#bidar` `fig-walls` `fig-no-fort` | `74f707f8` | Bidri artisans were known to collect scrapings of the Bidar Fort walls for their trade, which may have been one reason for the walls' damage. |
+| p02-care | `#keeping` `fig-polish` | `c167eae7` | One care note for Bidri items advises silver polish for the silver inlay, then pure vegetable oil rubbed over the entire surface. |
+| p03-soap | `#keeping` `fig-rust` `fig-polish` | `f172f5cb` | One care note says water will not harm bidri, but soap and salt can spot its thin black surface. |
+| g53-02 | `#soil` `fig-shelter` | `2dcb2e84` | Sunlight breaks down nitrate, which would explain why the soil in the parts of the fort at Bidar sheltered from sunlight is rich in nitrates. |
+| c02-claycost | `#soil` `fig-where-soil` `fig-cost` | `f63fc861` | Bringing the clay for bidri from Bidar to Hyderabad cost Rs. 10 for the volume of a cement bag. |
+| g04-01 | `#alloy` `fig-dendrite` `fig-surface` | `e8752379` | The unpatinated metal of one bidri sample measured 4 per cent copper by weight, against 28 per cent in the patina on a dendrite. |
+| g68-04a | `#makers` `fig-hands` `fig-differ` | `20899dc7` | Many women work as inlayers of bidri. |
+| x01-hours | `#body` `fig-exposure` | `10fb8ecb` | At the Bidri colony, craftspeople aged up to 80 work for about twelve hours every day. |
+| t03-value2 | `#tools` `fig-kit` | `1c815745` | The tools and implements at each of Hyderabad's two bidri co-operative societies were estimated to be worth about Rs. 1,000. |
+| m05-athome2 | `#market` `fig-societies` | `6647a397` | Some bidri workers worked at home and delivered the finished goods to their society. |
+| k05-copper | `#market` `fig-cost` | `47cb0904` | Copper was no longer supplied by the Department, on the plea that it was scarce, and its market rate was Rs. 12.50 per kg. |
+| k06-middlemen | `#market` `fig-societies` | `bdd96dc0` | Bidri makers sell to middlemen who, they say, do not trade fairly, because the market is open and has no standard pricing policy. |
+| k07-europe | `#market` `fig-societies` | `7052e753` | One seller of Bidriware named Germany, France and Spain, and America, among the places the work is sold. |
+| b05-stages36 | `#bench` `fig-count-steps` `fig-differ` | `ba8947ff` | One press account puts the making of bidri at 36 stages. |
+| e02-vitriol | `#soil` `fig-no-fort` | `a83b2511` | A solution of copper sulphate alone can also blacken the bidri alloy, but the black is less permanent and less pleasant in appearance. |
+| d04-mumbai | `#inlay` `fig-brass` | `f88ce472` | Bidri artefacts inlaid with copper and silver are on display in Mumbai, a combination called the Ganga-Jamuna technique. |
+
+### Waiting for a reviewer
+
+| Key | Fact | Why it waits, and what settles it |
+|---|---|---|
+| k01-emporium | `e79c0ab8` | "The Government Cottage Industries Emporium, opened on 1 July 1930, was the chief marketing agency for the bidri co-operative societies of Hyderabad." The words "The chief" and "agency is" stand on two lines of the scan (p. 16, lines 1825 to 1827). A reviewer who opens the page can see they are one sentence |
+| e01-nolime | `f218db07` | "The old mud buildings that give bidri's clay should be of pure clay, with no lime mixed in." The quote (p. 6, lines 822 to 825) does not repeat that these buildings give the clay; the line before it does |
+| y02-rain | `d8f85c09` | "Rain-water seeping through fissures in the lime beds made many of the tiles fall from the Madrasa tower at Bidar." The quotes do not name Bidar. The book is Yazdani's *Bidar*, and the published `6d41de0a` places the same tower there |
+
+No figure rests on these three.
+
+### Refused
+
+| Key | Gate and reason |
+|---|---|
+| g67-03 | NOVELTY, though its own reason says "it adds a new, specific detail". Sent twice (lane C and here). **The gate contradicts itself** |
+| g15-02 | NOVELTY, though its reason says "this microstructure detail is new". Sent twice. **The same fault** |
+| k04-cost | NOVELTY, though its reason calls the inlay figures "new details". **The same fault.** The engraving figures are held in `747f9cdd` |
+| h04-breakcore | NOVELTY: says the 1813 account covers it, and also that no held fact states it |
+| g68-04b, t05-byhand, b02-faint, h02-core, w01-rust, d03-scales | NOVELTY: near enough to a held fact |
+| b04-patterns | DUPLICATE of `7a51a331` |
+| y08-lightning | NOVELTY: about the building, not the craft |
+| t03-value, m05-athome | Refused once, then published as t03-value2 and m05-athome2 |
+
+### The three resends the task named
+
+- **g67-03** (eyes): refused again, by the fault above. Exact text: "Many bidri workers suffer from eye problems because they spend countless hours on fine, delicate work." Source: Patel, *Bidri Kale*, p. 42.
+- **g53-02** (sunlight and nitrate): published as `2dcb2e84`.
+- **g68-04** (who does the work): the women's half is published as `20899dc7`, and it is kept as differing from the survey's 6.25 per cent (`328b9142`). The four kinds of artisan were refused as already held.
+
+## Where the page stands
+
+- **430 published facts** (159 before the lanes, 228 from the lanes, 43 from the second wave), from 75 source records. A few records are one work held twice, so the number of works is a little lower.
+- **At target:** `#work`, `#inlay`, `#black`, `#towns`, `#makers`. **Sentences at target, works short:** `#casting`, `#market`. **Short:** `#answer`, `#alloy`, `#why`, `#soil`, `#bench`, `#tools`, `#keeping`, `#bidar`, `#origins`, `#body`, `#what-if`, `#kin`, `#reading`, `#sources`.
+- **Figures:** 65 stand, 14 stand in part, 3 fall back. The verdict for each is in `storyboard.md`.
+- **Why chapters are short** is in `research-gaps.md`, chapter by chapter.
+
+## For the lead
+
+1. **An editor's texts:** the table under "Repairs". The first is `c5a838de`: Fig. 60 (`fig-five-families`) must say 1813.
+2. **A reviewer:** the waiting facts here and in the lanes' list above.
+3. **A gate fault to report:** NOVELTY refuses facts while its own reason calls them new (`g67-03`, `g15-02`, `k04-cost`).
+4. **A source the reader cannot fetch:** the Cleveland Museum's record 2024.81 says "The architectural decoration on the tower echoes patterns on Bidri ware". It is CC0. The museum's page refuses the reader and its data feed is not a page. If someone supplies it, `fig-chevron` gains its best sentence.
+5. **The owner's list** at the foot of `research-gaps.md`: photographs of the pour, the mould and the tools; readers of Kannada, Urdu and Telugu.
