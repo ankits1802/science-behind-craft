@@ -130,18 +130,18 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     strip: {
       form: "marks",
       title: "What does the rubbing",
-      columns: ["Stone", "Cloth", "Sandpaper", "Powder or slurry"],
+      columns: ["Stone", "Cloth", "Sand\u00adpaper", "Powder or slurry"],
       lines: [
         { craft: "Aranmula-Kannadi", claim: "bf282a2a-0a5c-558b-9bbb-81833d7aec76", quote: "hessian and velvet cloth", marks: ["Cloth"] },
         { craft: "Agates-Of-Cambay", claim: "d96ebc44-9fde-5c4d-b50a-bc42ff999f51", quote: "abrasive slurry", marks: ["Powder or slurry"] },
         { craft: "Nizamabad-Black-Pottery", claim: "a7fab460-f316-56d3-a1fc-7ed211f90c39", quote: "burnished stone", marks: ["Stone"] },
         { craft: "Nizamabad-Black-Pottery", claim: "a7fab460-f316-56d3-a1fc-7ed211f90c39", quote: "pure cotton cloth", marks: ["Cloth"] },
         { craft: "Bidriware", claim: "fa19c799-08ac-5b9e-9b72-dfe0a8b6e202", quote: "fine charcoal powder", marks: ["Powder or slurry"] },
-        { craft: "Mahabalipuram-Stone-Sculpture", claim: "aa96236f-2937-510e-8107-16a0f5331e75", quote: "rubbing it with sandpaper", marks: ["Sandpaper"] },
+        { craft: "Mahabalipuram-Stone-Sculpture", claim: "aa96236f-2937-510e-8107-16a0f5331e75", quote: "rubbing it with sandpaper", marks: ["Sand\u00adpaper"] },
         { craft: "Mahabalipuram-Stone-Sculpture", claim: "d82e7789-2634-50b6-83c8-00b1f5f24b65", quote: "Sand stone is rubbed", marks: ["Stone"] },
         { craft: "Konark-Stone-Carving", claim: "d5c239f7-7549-4436-aa57-bfd3a4d74488", quote: "earthen slate", marks: ["Stone"] },
         { craft: "Konark-Stone-Carving", claim: "440342ef-f34f-4a7f-b250-80941a8d277a", quote: "sandy stone", marks: ["Stone"] },
-        { craft: "Konark-Stone-Carving", claim: "5dc81a87-4f31-4ba5-aca0-1f0ccd4011dd", quote: "sandpaper", marks: ["Sandpaper"] }
+        { craft: "Konark-Stone-Carving", claim: "5dc81a87-4f31-4ba5-aca0-1f0ccd4011dd", quote: "sandpaper", marks: ["Sand\u00adpaper"] }
       ]
     },
     photographs: { "Bidriware": "cf9210d7-f290-5a0f-904a-c67b2f7102a6", "Agates-Of-Cambay": "8abd370b-b427-5eda-baae-da1ad4e17d91" },
