@@ -2,12 +2,12 @@ export const FIBRE_VIEW = { x: 13, y: 15, side: 74 } as const;
 export const FIBRE = { x: 50, y: 52, across: 27, down: 21 } as const;
 export const FIBRE_MARKS = {
   tannin: { name: "Tannin", token: "--dye-harda" },
-  iron: { name: "Iron", token: "--ink-1" },
+  iron: { name: "Iron", token: "--dye-kut" },
   lime: { name: "Lime and gum paste", token: "--dye-lime" },
-  alum: { name: "Alum", token: "--raised" },
+  alum: { name: "Alum", token: "--dye-cloth" },
   clay: { name: "Clay and millet paste", token: "--dye-mud" },
   leuco: { name: "Leucoindigo", token: "--dye-leuco" },
-  oxygen: { name: "Oxygen", token: "--ground" },
+  oxygen: { name: "Oxygen", token: "--dye-cloth" },
   indigo: { name: "Indigo", token: "--dye-indigo" },
   alizarin: { name: "Madder dye", token: "--dye-madder" }
 } as const;

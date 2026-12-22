@@ -274,6 +274,8 @@
   flex: none;
   inline-size: 1.625rem;
   block-size: 1.25rem;
+  background-color: var(--dye-cloth);
+  outline: 1px solid var(--rule-strong);
   forced-color-adjust: none;
 }
 
