@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type RefObject } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 
 import { isWhole, momentHref, momentView, type MomentSlot } from "@/components/landing/moments/momentLinks";
 import { indiaDay, nextWhole } from "@/lib/momentDay";
@@ -12,7 +12,7 @@ export type ShownMoment<T> = {
   isToday: boolean;
   others: number;
   announcement: string;
-  pressed: RefObject<MomentControl | null>;
+  takePressed: () => MomentControl | null;
   step: (direction: 1 | -1) => void;
   today: () => void;
 };
@@ -21,6 +21,12 @@ export function useShownMoment<T>(slots: readonly MomentSlot<T>[], day: number):
   const [view, setView] = useState(() => momentView(slots, day));
   const [announcement, setAnnouncement] = useState("");
   const pressed = useRef<MomentControl | null>(null);
+
+  const takePressed = useCallback(() => {
+    const control = pressed.current;
+    pressed.current = null;
+    return control;
+  }, []);
 
   useEffect(() => {
     setView(momentView(slots, indiaDay(new Date()), new URLSearchParams(window.location.search).get("moment")));
@@ -38,7 +44,7 @@ export function useShownMoment<T>(slots: readonly MomentSlot<T>[], day: number):
     isToday: view.index === view.today,
     others: slots.filter(isWhole).length - 1,
     announcement,
-    pressed,
+    takePressed,
     step: (direction) => show(nextWhole(slots, view.index + direction, isWhole, direction), direction > 0 ? "next" : "previous"),
     today: () => show(view.today, "next")
   };

@@ -9,13 +9,13 @@ import { TextLink } from "@/components/ui/TextLink";
 export function MomentDaysNav<T>({ shown }: { shown: ShownMoment<T> }) {
   const previous = useRef<HTMLButtonElement | null>(null);
   const next = useRef<HTMLButtonElement | null>(null);
-  const { pressed, slot } = shown;
+  const { takePressed, slot } = shown;
 
   useEffect(() => {
-    if (!pressed.current) return;
-    (pressed.current === "next" ? next : previous).current?.focus({ preventScroll: true });
-    pressed.current = null;
-  }, [pressed, slot]);
+    const control = takePressed();
+    if (!control) return;
+    (control === "next" ? next : previous).current?.focus({ preventScroll: true });
+  }, [takePressed, slot]);
 
   if (!slot || shown.others < 1) return null;
   const look = buttonLook({ variant: "quiet", size: "sm", onPhoto: true });
