@@ -35,7 +35,7 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 | Watt | sal ammoniac, saltpetre, rape seed oil, charcoal; no earth | several hours |
 | Salar Jung 1961 | clay with saltpetre from Bidar Fort | not given |
 
-**None of the eye-witnesses before 1947 names the fort.** The two who name an earth's place say old mud walls. That belongs beside `fig-no-fort`.
+**None of these accounts before 1961 names the fort.** The two that say where the earth came from say old mud walls. That belongs beside `fig-no-fort`.
 
 ## Pairs for `fig-differ`
 
@@ -148,7 +148,7 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 | g29-03 | G42, G44 | DESIGN | V&A O18886 | #work fig-table, #towns | A bidri huqqa made in Calcutta by Hamilton & Co. is a hybrid of Indian and high Victorian taste, with lotus flowers twining round its stem. | quotes checked, support not tested |
 | g30-01 | G45 | DESIGN | V&A O69191 | #makers fig-hands | A drawing of a Bidri engraver at Lucknow in 1870 shows a spectacled man in a workshop engraving a design onto metal with a small mallet. | quotes checked, support not tested |
 | g31-10 | G44, G28 | DESIGN | V&A O84940 | #towns fig-towns, #work fig-motifs | A Purnea bidri huqqa base of about 1850 follows contemporary Bidar huqqas but has broad and narrow horizontal lines instead of the usual chevron motif. | quotes checked, support not tested |
-| g33-02 | G33 | PHYSICS | V&A O154744 | #keeping fig-ageing | One old bidri huqqa base has lost a large section of its base and has a wide vertical crack from the neck moulding to the bottom. | quotes checked, support not tested |
+| g33-02 | G33 | PHYSICS | V&A O154744 | #keeping fig-ageing | One bidri huqqa base has lost a large section of its base and has a wide vertical crack from the neck moulding to the bottom. | quotes checked, support not tested |
 | g35-01 | G29 | DESIGN | V&A O1743505 | #work fig-now | A bidri vase bought new from Evoke in London is decorated with small inlaid silver dots in a random pattern, evoking stars in the evening sky. | quotes checked, support not tested |
 | g35-02 | G29 | DESIGN | V&A O1743504 | #work fig-now | Broken silver lines running down the sides of a bidri vase give the impression of water trickling down. | quotes checked, support not tested |
 | g48-03 | G34, G46 | GEOLOGY | Yazdani 1947 | #bidar fig-walls | The old walls near the main entrance of Bidar fort are of trap, a stone not found locally that must have been brought from quarries in the Gulbarga district. | quotes checked, support not tested |
@@ -204,7 +204,7 @@ From the museums' own records. A row is not a published fact unless a key above 
 - **Seven facts went with a loose source title.** `g38-01` to `g38-06` and `g38-08` were sent with the title "Description of Biddery Ware, Madras Journal of Literature and Science, 1856". The article is "Description of the Manufacture of Biddery Ware", October to December 1856. My typing slip; the quotes, addresses and locators are right. Please correct the title on the source record.
 - **Held `c5a838de` says 1817.** Heyne's account was printed in Annals of Philosophy, October 1813. Change the fact and the date in `fig-five-families`.
 - B11 is that Annals paper. Buchanan reads best in Martin's Eastern India, volume 3, 1838; the DLI copy is truncated.
-- Mukharji's scan garbles "Bidri-ware". Three quotes carry the broken word ("Bidri-yidiVe", "Bidri-vidiXQ", "Bidri-vjaxey") because the matcher needs whole words. Do not print those quotes without the page image.
+- Mukharji's scan garbles "Bidri-ware". Quotes in `g47-01`, `g47-02`, `g47-03`, `g39-02` and `g31-03` carry the broken word ("Bidri-yidiVe", "Bidri-vidiXQ", "Bidri-vjaxey", "Bidri-worVf") because the matcher needs whole words. Do not print those quotes without the page image.
 - Buchanan's tables list "Bidri 71", "Bidri vessel, Export 2000" and "Bidriwaleh 1"; their headings and units are unclear, so nothing was sent.
 - The Met's and Cleveland's live pages refuse the reader; the Wayback addresses above work. LACMA's pages fail to parse and its snapshots drop the notes, so cite Markel's catalogue.
 
