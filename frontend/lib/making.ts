@@ -3,7 +3,7 @@ import type { PageStage } from "@/lib/craftPageProcess";
 import type { Citation } from "@/lib/types";
 
 export const MAKING_MOVES = ["still", "rise", "fall", "stamp", "soak", "turn", "rinse"] as const;
-export const BARE_TOKEN = "rule";
+export const BARE_TOKEN = "ink-3";
 export const NO_COLOUR = "The sources give no colour for this stage, so the drawing keeps the colours the last one left.";
 export const UNNUMBERED_STAGE = "Recorded without a stage number";
 

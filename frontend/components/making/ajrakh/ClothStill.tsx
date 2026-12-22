@@ -71,7 +71,7 @@ export function ClothSymbols() {
       <CellSymbol />
       <EdgeSymbol />
       <pattern id={WEAVE} width="3" height="3" patternUnits="userSpaceOnUse">
-        <path d="M0 0.4H3M0.4 0V3" stroke="var(--ink-1)" strokeWidth="0.5" strokeOpacity="0.12" />
+        <path d="M0 0.4H3M0.4 0V3" stroke="var(--ink-1)" strokeWidth="0.5" strokeOpacity="0.07" />
       </pattern>
       <symbol id={CLOTH} viewBox={`0 0 ${CLOTH_UNITS} ${CLOTH_UNITS}`}>
         <rect width={CLOTH_UNITS} height={CLOTH_UNITS} fill={partFill("ground")} />

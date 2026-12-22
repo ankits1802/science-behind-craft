@@ -90,7 +90,7 @@ test("each colour a stage paints is the specimen its own fact is recorded for", 
 test("the same cloth changes only where a stage's facts say so", () => {
   const view = ajrakh();
   const ground = view.beats.map((entry) => entry.surface.ground.token);
-  expect(ground).toEqual(["dye-indigo-deep", "rule", "dye-cloth", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-leuco", "dye-indigo", "dye-indigo", "dye-indigo", "dye-indigo-deep", "dye-indigo-deep", "dye-indigo-deep"]);
+  expect(ground).toEqual(["dye-indigo-deep", "ink-3", "dye-cloth", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-leuco", "dye-indigo", "dye-indigo", "dye-indigo", "dye-indigo-deep", "dye-indigo-deep", "dye-indigo-deep"]);
   for (const id of ["drying", "washing", "final-wash"]) {
     const index = view.beats.findIndex((entry) => entry.id === id);
     expect(view.beats[index].surface).toEqual(view.beats[index - 1].surface);
@@ -140,7 +140,7 @@ test("a second craft needs only its script: the engine draws no cloth of its own
     ]
   };
   const view = makingView(curatedPage(), script);
-  expect(view.beats.map((entry) => entry.surface.body.token)).toEqual(["dye-cloth", "rule", "dye-cloth"]);
+  expect(view.beats.map((entry) => entry.surface.body.token)).toEqual(["dye-cloth", "ink-3", "dye-cloth"]);
   expect(view.aside).toHaveLength(curatedPage().process.stages.length - 1);
   expect(beatSurfaces(script, () => [], () => true)[2]).toEqual(bareSurface(["body"]));
 });

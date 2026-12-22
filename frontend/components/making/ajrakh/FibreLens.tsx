@@ -31,10 +31,10 @@ function MarkShape({ mark }: { mark: FibreMark }) {
 
 export function FibreLens({ inner }: { inner: MakingInner }) {
   return (
-    <svg className="kv-making-fibre" viewBox={`0 0 ${FIBRE_VIEW} ${FIBRE_VIEW}`} aria-hidden focusable="false">
-      <rect width={FIBRE_VIEW} height={FIBRE_VIEW} fill="var(--sunk)" />
+    <svg className="kv-making-fibre" viewBox={`${FIBRE_VIEW.x} ${FIBRE_VIEW.y} ${FIBRE_VIEW.side} ${FIBRE_VIEW.side}`} aria-hidden focusable="false">
+      <rect x={FIBRE_VIEW.x} y={FIBRE_VIEW.y} width={FIBRE_VIEW.side} height={FIBRE_VIEW.side} fill="var(--sunk)" />
       {NEIGHBOURS.map((fibre) => (
-        <ellipse key={fibre.x} cx={fibre.x} cy={fibre.y} rx={FIBRE.across * 0.8} ry={FIBRE.down * 0.8} fill="var(--raised)" stroke="var(--rule-strong)" strokeWidth="0.6" />
+        <ellipse key={fibre.x} cx={fibre.x} cy={fibre.y} rx={FIBRE.across * 0.72} ry={FIBRE.down * 0.72} fill="var(--raised)" stroke="var(--rule-strong)" strokeWidth="0.6" />
       ))}
       <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across} ry={FIBRE.down} fill="var(--raised)" stroke="var(--ink-2)" strokeWidth="0.9" />
       <path d={`M${FIBRE.x - 11} ${FIBRE.y}Q${FIBRE.x} ${FIBRE.y - 4} ${FIBRE.x + 11} ${FIBRE.y}`} fill="none" stroke="var(--rule-strong)" strokeWidth="1.6" strokeLinecap="round" />

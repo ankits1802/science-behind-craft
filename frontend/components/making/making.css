@@ -5,6 +5,7 @@
   --making-hold: calc(min(100vw - 2rem, 42svh) + 3rem);
   --making-step: 88svh;
   --making-columns: minmax(0, 1fr);
+  --making-under: var(--ground);
 }
 
 @media (min-width: 1024px) {
@@ -13,6 +14,7 @@
     --making-hold: 0rem;
     --making-step: 82svh;
     --making-columns: minmax(0, 1fr) minmax(0, 1fr);
+    --making-under: transparent;
   }
 }
 
@@ -89,7 +91,7 @@
   justify-items: center;
   gap: var(--space-2);
   padding-block: var(--space-3) var(--space-2);
-  background-color: var(--ground);
+  background-color: var(--making-under);
 }
 
 .kv-making-frame {

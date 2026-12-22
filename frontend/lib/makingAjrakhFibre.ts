@@ -1,4 +1,4 @@
-export const FIBRE_VIEW = 100;
+export const FIBRE_VIEW = { x: 13, y: 15, side: 74 } as const;
 export const FIBRE = { x: 50, y: 52, across: 27, down: 21 } as const;
 export const FIBRE_MARKS = {
   tannin: { name: "Tannin", token: "--dye-harda" },
@@ -40,7 +40,7 @@ function withinFibre(index: number, turn: number): Spot {
 
 export function markSpot(mark: FibreMark, place: FibrePlace, index: number): Spot {
   if (place === "over") return onRing(index, COAT_COPIES, 1.1);
-  if (place === "outside") return onRing(index + 0.4, COPIES, 1.48);
+  if (place === "outside") return onRing(index + 0.4, COPIES, 1.24);
   const [x, y] = withinFibre(index, TURNS[mark]);
   const [across, down] = place === "joined" ? (JOINED_OFFSETS[mark] ?? [0, 0]) : [0, 0];
   return [x + across, y + down];
