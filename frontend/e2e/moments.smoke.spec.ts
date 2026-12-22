@@ -135,16 +135,18 @@ for (const width of WIDTHS) {
     await expect(hero(printed).locator(".kv-hero-label .kv-moment-step").last()).toHaveAttribute("aria-pressed", "true");
     await keep(printed, testInfo, `${FILM_SLUGS[0]}-${width.viewport.width}-print`);
     await printed.context().close();
+    await bare.context().close();
+    const today = await opened(browser, width, "light", { javaScriptEnabled: false });
     const pictures: string[] = [];
-    bare.on("request", (request) => {
+    today.on("request", (request) => {
       if (request.resourceType() === "image") pictures.push(decodeURIComponent(request.url()));
     });
-    await bare.goto("/", { waitUntil: "networkidle" });
-    if (await hero(bare).getAttribute("data-moment")) {
+    await today.goto("/", { waitUntil: "networkidle" });
+    if (await hero(today).getAttribute("data-moment")) {
       expect(pictures.filter((path) => path.includes("/landing/"))).toEqual([expect.stringMatching(/\/landing\/film\/.+-3\.webp$/)]);
     }
-    await keep(bare, testInfo, `today-${width.viewport.width}-no-script`);
-    await bare.context().close();
+    await keep(today, testInfo, `today-${width.viewport.width}-no-script`);
+    await today.context().close();
   });
 }
 
@@ -161,4 +163,46 @@ test("previous and next keep focus on the pressed control and announce the momen
     await expect(page.getByRole("status").filter({ hasText: "Showing the moment of" })).toHaveCount(1);
   }
   await page.context().close();
+});
+
+type Largest = { ms: number; element: string };
+
+async function largestPaint(browser: Browser, markup: string): Promise<Largest> {
+  const page = await opened(browser, SMALL_PHONE, "light");
+  const network = await page.context().newCDPSession(page);
+  await network.send("Network.enable");
+  await network.send("Network.emulateNetworkConditions", { offline: false, latency: 150, downloadThroughput: 200_000, uploadThroughput: 94_000 });
+  await page.route("**/*", (route) => route.fulfill({ contentType: "text/html", body: markup }), { times: 1 });
+  await page.goto("/", { waitUntil: "networkidle" });
+  const largest = await page.evaluate(
+    () =>
+      new Promise<{ ms: number; element: string }>((resolve) => {
+        new PerformanceObserver((list) => {
+          const entry = list.getEntries().at(-1) as PerformanceEntry & { url?: string; element?: Element };
+          resolve({ ms: Math.round(entry.startTime), element: entry.url || entry.element?.tagName || "" });
+        }).observe({ type: "largest-contentful-paint", buffered: true });
+      })
+  );
+  await page.context().close();
+  return largest;
+}
+
+test("a film day's first screen paints its largest element about as soon as the Ajrakh day's", async ({ browser }) => {
+  const medians: Record<string, number> = {};
+  for (const slug of SLUGS) {
+    const source = await opened(browser, SMALL_PHONE, "light", { reducedMotion: "reduce" });
+    if (FILM_SLUGS.includes(slug)) await openMoment(source, slug);
+    else {
+      await source.goto(`/?moment=${slug}`);
+      await expect(hero(source).locator("#landing-specimen")).toHaveText(slug.replaceAll("-", " "));
+    }
+    const markup = (await source.content()).replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, "");
+    await source.context().close();
+    const paints: Largest[] = [];
+    for (let load = 0; load < 3; load += 1) paints.push(await largestPaint(browser, markup));
+    paints.sort((one, other) => one.ms - other.ms);
+    medians[slug] = paints[1].ms;
+    console.log(`largest paint ${slug} ${paints.map((paint) => paint.ms).join(" ")} ms, ${paints[1].element}`);
+  }
+  for (const slug of FILM_SLUGS) expect(medians[slug]).toBeLessThan(medians[SLUGS[0]] * 1.5 + 500);
 });
