@@ -75,7 +75,7 @@ for (const width of WIDTHS) {
         await expect(hero(page)).toHaveAttribute("data-vat-phase", "rest", { timeout: 3_000 });
       }).toPass();
       const play = hero(page).getByRole("button", { name: "Play again" });
-      for (const phase of ["vat", "lifted", "air", "rest"]) {
+      for (const phase of ["in", "lifted", "air", "rest"]) {
         await play.click();
         await expect(hero(page)).toHaveAttribute("data-vat-phase", phase);
         await page.evaluate(() => window.scrollTo(0, 0));

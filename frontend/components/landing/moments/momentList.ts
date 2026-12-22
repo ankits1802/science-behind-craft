@@ -49,7 +49,7 @@ export const MOMENTS: readonly MomentDefinition[] = [
     credits: konarkCredits.pictures,
     steps: [
       { label: "Outline incised", picture: "workshop-film-pink-block-outline-chiselled", size: [960, 432] },
-      { label: "Unwanted stone removed", picture: "workshop-film-pink-relief-figures-emerging", size: [960, 421] },
+      { label: "Stone removed", picture: "workshop-film-pink-relief-figures-emerging", size: [960, 421] },
       { label: "Figure brought out", picture: "workshop-film-pink-relief-near-finished", size: [960, 421] }
     ]
   },
@@ -61,7 +61,7 @@ export const MOMENTS: readonly MomentDefinition[] = [
     folder: "agra-marble-inlay",
     credits: agraCredits.pictures,
     steps: [
-      { label: "Outlines scratched", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "22d69abc-98b9-55b1-bc0b-87f3113e71ce", focus: { x: 26, y: 52, width: 22, height: 16 } },
+      { label: "Outlines scratched", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "22d69abc-98b9-55b1-bc0b-87f3113e71ce", focus: { x: 26, y: 49, width: 17, height: 11 } },
       { label: "Stones shaped to fit", picture: "agra-artisan-setting-stones", size: [960, 640], claimId: "e948191f-4b41-58e4-a9e0-6389f9f322df", focus: { x: 41, y: 44, width: 15, height: 14 } },
       { label: "Joins almost invisible", picture: "agra-artisan-setting-stones", size: [960, 640], focus: { x: 39, y: 68, width: 14, height: 13 } }
     ]
