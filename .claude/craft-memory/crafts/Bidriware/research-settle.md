@@ -98,3 +98,76 @@ A waiting fact counts as held, so sending it again in other words is refused as 
 | b-g47-03 | NOVELTY |
 
 Lane C's 13 refusals are in its own log.
+
+## The census tables, read from the page images
+
+*Selected Crafts of Andhra Pradesh*, Census of India 1961, Part VII-A (3), volume II, monograph on Bidriware of Hyderabad City, surveyed in February 1966. "PDF" is the page of the file; "p." is the printed page.
+
+**Paragraph 14, prices from a stock check of January 1962 (PDF 19, p. 7).** Rupees.
+
+| Tool | Price | Tool | Price |
+|---|---|---|---|
+| Files | 1.50 to 18.00 | Pliers (amboor) | 4.00 |
+| Hand drill (barma) | 14.00 | Wire drawing scale (tarpatti) | 5.00 |
+| Scraper (randa) | 4.00 | Tongs | 2.25 |
+| Hammer | 5.00 | Sharpening stone | 2.00 |
+| Blower | 12.00 | Balance (tarazu) | 8.00 |
+| Small hammer (hathodi) | 4.00 | Scales | 6.00 |
+| Teapoy or small stool (tipai) | 3.00 | Crucible (moose) | 5.00 |
+| Vice (mangan) | 12.00 to 60.00 | Brush | 4.00 |
+| Grinder | 25.00 | Polish brush | 12.00 |
+| Saw | 4.00 | Chisels, a dozen of different sizes | 4.00 |
+| Scissors | 5.00 | | |
+
+**Paragraph 52, the cost of two pieces (PDF 35, p. 13) and of three small ones (PDF 36, p. 14).** Rupees. The figures came from the director of Gulisthan Bidri Works, and the monograph calls them "obviously too approximate".
+
+| Item | Padmapani Buddha, 10 inches high | Plate, 10 inches across | Tray, 6 × 3 inches | Hexagon ashtray, 5½ inches | Cigarette case for 10 |
+|---|---|---|---|---|---|
+| Zinc and copper | 4.00 | 5.00 | 1.50 | 2.50 | 2.25 |
+| Silver | 8.50 | 14.00 | 1.50 | 2.50 | 2.00 |
+| Moulding | 2.00 | 2.00 | 1.20 | 2.25 | 2.00 |
+| Smoothening | 6.00 | 3.00 | 1.00 | 1.25 | 2.00 |
+| Engraving | 2.50 | 4.00 | 4.00 | 8.00 | 7.00 |
+| Inlaying silver | 2.50 | 4.00 | 2.00 | 4.00 | 3.00 |
+| Finishing and colour | 3.00 | 4.00 | 1.75 | 2.00 | 1.00 |
+| Sand paper | 0.31 | 0.31 | | | |
+| **Total as printed** | **27.81** | **36.31** | **12.95** | **22.50** | **19.25** |
+| Sum of the items | 28.81 | 36.31 | 12.95 | 22.50 | 19.25 |
+| Sale price | 35.00 | 45.00 | | | |
+| Sale price to the Handicrafts Emporium, "less 12½%" | 29.62 | 39.37 | | | |
+
+The Buddha's items add up to one rupee more than its printed total. Its emporium price is one rupee below 35.00 less 12½% (30.62) too. Draw the plate and the three small pieces, whose sums agree, or draw the Buddha's items with that note. The monograph's summary, a quarter for raw materials and three quarters for labour and sundries, does not hold for the plate: its metal and silver are 19.00 of 36.31, a little over half.
+
+**Paragraph 54, the two Hyderabad societies (PDF 37 and 38, pp. 15 and 16).** Rupees.
+
+| Year | Mumtaz: production | sales | loan | members | share capital | working capital | grants, once and recurring | Gulisthan: production | sales | loan | members | share capital | working capital | grants, once and recurring |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1958-59 | 25,908.23 | 20,172.73 | 4,000 | 14 | 2,220 | 6,220 | 5,000; 4,050 | 28,250.00 | 23,594.75 | 4,000 | 15 | 3,460 | 7,460 | 5,000; 4,050 |
+| 1959-60 | 36,384.98 | 28,952.48 | 7,000 | 14 | 2,220 | 9,220 | 500; 4,050 | 31,529.19 | 26,318.82 | 7,000 | 23 | 3,620 | 10,620 | 500; 4,050 |
+| 1960-61 | 47,512.90 | 29,045.51 | 15,000 | 21 | 2,360 | 17,360 | none; 3,954 | 39,465.27 | 25,643.27 | 15,000 | 24 | 3,680 | 18,680 | none; 3,954 |
+| 1961-62 | 47,955.57 | 36,506.92 | 15,000 | 21 | 2,360 | 17,360 | 500; 1,200 | 42,745.03 | 28,829.53 | 15,000 | 24 | 3,680 | 18,680 | 500; 1,200 |
+| 1962-63 | 46,604.00 | 42,823.74 | 15,000 | 21 | 2,360 | 17,360 | none | 40,566.00 | 39,591.52 | 15,000 | 24 | 3,680 | 18,680 | none |
+| 1963-64 | 49,513.00 | 49,893.16 | 15,000 | 21 | 2,360 | 17,360 | none | 42,951.93 | 42,951.93 | 15,000 | 24 | 3,680 | 18,680 | none |
+| 1964-65 | 32,870.00 | 31,928.39 | 15,000 | 21 | 2,360 | 17,360 | none | 25,230.00 | 24,526.08 | not given | not given | not given | not given | not given |
+
+"None" stands for the page's dots. Gulisthan's production and sales for 1963-64 are printed as the same figure, 42,951.93.
+
+**Paragraph 59, pay and workers at the Bidar societies (PDF 41, p. 17).** The pay table heads its columns "From", "To" and "Rs." and **names no period**: never write "a month" or "a day" beside it. The page's text says only "ranged as follows".
+
+| Work | From, Rs | To, Rs |
+|---|---|---|
+| Moulding and casting | 30 | 40 |
+| Designing and engraving | 60 | 70 |
+| Filing and buffing | 40 | 50 |
+| Colouring etc. (boys) | 15 | 30 |
+
+| Caste or community | Families | Adult workers | Men | Women |
+|---|---|---|---|---|
+| Muslim | 55 | 77 | 75 | 2 |
+| Medar | 5 | 7 | 7 | none |
+| Bestha | 1 | 1 | 1 | none |
+| **All** | **61** | **85** | **83** | **2** |
+
+With the 11 boys this makes the 96 workers the text names.
+
+**Paragraph 60, six private concerns at Hyderabad (PDF 42, p. 18).** 37 workers in all; of a sample of 25, 15 were 10 to 25 years old, 9 were 25 to 40 and 1 was 40 to 65.
