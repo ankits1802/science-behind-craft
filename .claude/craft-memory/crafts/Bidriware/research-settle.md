@@ -174,6 +174,8 @@ With the 11 boys this makes the 96 workers the text names.
 
 ## Repairs
 
+**`repairs.md` replaces the tables below.** It has the full ids, the present and corrected texts and the quotes.
+
 **Done**
 
 | Fact | What was done |
@@ -197,7 +199,7 @@ With the 11 boys this makes the 96 workers the text names.
 | Source `b0bd0604` | Author T. N. Mukharji; year 2016 becomes 1888 |
 | Source `7b855405` | Author Sir George Watt; year 1903 |
 | Source `99373d55` | Author R. Montgomery Martin, from Francis Buchanan's survey; year 1838 |
-| Source `abf73c67` | **Not settled.** Year is empty. The survey is of February 1966; the year of printing must be read from the volume's title page |
+| Source `abf73c67` | **Settled in the third wave.** The title page prints no year. The survey is of February 1966 and the text speaks of October 1966 as still to come, so the book is undated and not before 1966. See `repairs.md` |
 | Sources `5891911f`, `12e103cb` | One work, La Niece 2015: merge |
 | Sources `d3ee75f9`, `202cfe1c` | One V&A record, O153328: merge |
 | `2dcb2e84` | "Rasheed Quadri explains that sunlight breaks down nitrate, which would be why the soil in the parts of the fort sheltered from sunlight is rich in nitrates." The published sentence lost his name. The new wording was not tested; add the source's words "Quadri explains the scientific reason behind it." |
@@ -322,3 +324,31 @@ Yazdani's book and the 2012 article were read by word search, not whole. They ar
 3. **A gate fault to report:** NOVELTY refuses facts while its own reason calls them new (`g67-03`, `g15-02`, `k04-cost`).
 4. **A source the reader cannot fetch:** the Cleveland Museum's record 2024.81 says "The architectural decoration on the tower echoes patterns on Bidri ware". It is CC0. The museum's page refuses the reader and its data feed is not a page. If someone supplies it, `fig-chevron` gains its best sentence.
 5. **The owner's list** at the foot of `research-gaps.md`: photographs of the pour, the mould and the tools; readers of Kannada, Urdu and Telugu.
+
+## The three facts the NOVELTY gate refused, in its own words
+
+For whoever looks at the gate. None was sent again in the third wave. In each case QUOTES, SOURCE, SUPPORT and DUPLICATE passed, and the reason that NOVELTY gives for refusing says that the fact is new.
+
+### g67-03
+
+- **Proposal** `ef11dcb7-fe39-4358-a8e4-ced7ac5e18c2`, rejected fact `c5034ac8-88bf-457e-90a7-a8b950926acc`, finished 2026-12-22 22:39 UTC
+- **Statement:** Many bidri workers suffer from eye problems because they spend countless hours on fine, delicate work.
+- **Verdict, verbatim:**
+
+  > The candidate claims eye problems from fine work, but the held facts cover only oral health and a worker's denial of health issues; the eye-problem claim itself is not stated or supported by any held fact, so it adds a new, specific detail rather than duplicating what is already there.
+
+### g15-02
+
+- **Proposal** `b59cda13-6dbf-4550-a911-3d824ab99a91`, rejected fact `30f963db-2461-487b-8505-fef745da1c70`, finished 2026-12-22 22:38 UTC
+- **Statement:** Unused Bidar fort clay is granular in structure under the electron microscope.
+- **Verdict, verbatim:**
+
+  > The held facts on elemental and oxide composition of Bidar fort clay already cover the material's make-up, but none of them mention that the clay is granular under the electron microscope, so this microstructure detail is new.
+
+### k04-cost
+
+- **Proposal** `1a9043c6-6754-4578-ae2e-ffd653776b1b`, rejected fact `5b23d867-c4cc-4a31-808d-310c3fd3bf63`, finished 2026-12-22 22:41 UTC
+- **Statement:** In a cost analysis of three small bidri pieces, engraving cost Rs. 4.00, 8.00 and 7.00, and inlaying the silver Rs. 2.00, 4.00 and 3.00.
+- **Verdict, verbatim:**
+
+  > The candidate's engraving costs (Rs. 4, 8, 7) and inlay costs (Rs. 2, 4, 3) are specific, but the engraving figures are already stated in the held fact, and the inlay figures are not in any held fact, so the held fact must be checked: the inlay amounts Rs. 2.00, 4.00 and 3.00 are not stated by any held fact, making them new details.
