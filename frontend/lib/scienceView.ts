@@ -30,7 +30,7 @@ export const scienceFactsShape: Shape<ScienceFacts> = object<ScienceFacts>({
 
 export type SciencePhotograph = { url: string; width: number | null; height: number | null; alt: string; credit: string; rights: string | null };
 export type ScienceCraft = { slug: string; name: string; photograph: SciencePhotograph | null; material: PlateMaterial };
-export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>> };
+export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>>; opening?: IdeaRow };
 export type StripEntry<T> = T & { sentence: ExplainerSentence };
 export type StripRow<T> = { slug: string; name: string; entries: StripEntry<T>[] };
 export type IdeaStripView =
@@ -88,7 +88,7 @@ export function comparedCells(crafts: readonly IdeaCraftView[], lede: ExplainerS
       const rest = (craft.cells[row] ?? []).filter((sentence) => sentence.id !== lede.id);
       if (rest.length > 0) cells[row] = rest;
     }
-    return { ...craft, cells };
+    return { ...craft, cells, opening: ROWS.find((row) => craft.cells[row]?.some((sentence) => sentence.id === lede.id)) };
   });
   const thin = ROWS.filter((row) => row !== "differs" && unsaid.filter((craft) => craft.cells[row]).length * 2 < unsaid.length);
   return unsaid.map((craft) => {

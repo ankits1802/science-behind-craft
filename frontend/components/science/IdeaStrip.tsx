@@ -12,7 +12,7 @@ function Cited({ entries }: { entries: StripRow<SpanLine | MarkLine>["entries"] 
 function Scale({ strip }: { strip: Extract<IdeaStripView, { form: "range" }> }) {
   const percent = (value: number) => `${(value / strip.max) * 100}%`;
   return (
-    <div className="grid min-w-0 gap-3 px-2">
+    <div className="grid min-w-0 gap-3 px-3">
       <ul className="grid min-w-0 gap-3">
         {strip.rows.map((row) => (
           <li key={row.slug} className="grid min-w-0 gap-1">
@@ -35,11 +35,13 @@ function Scale({ strip }: { strip: Extract<IdeaStripView, { form: "range" }> }) 
           </li>
         ))}
       </ul>
-      <p className="flex justify-between font-ui text-caption text-ink-3 tabular-nums lining-nums" aria-hidden>
-        {Array.from({ length: TICKS + 1 }, (_, tick) => (
-          <span key={tick}>{(strip.max / TICKS) * tick}</span>
+      <div className="relative h-4 font-ui text-caption text-ink-3 tabular-nums lining-nums" aria-hidden>
+        {Array.from({ length: TICKS + 1 }, (_, tick) => (strip.max / TICKS) * tick).map((value) => (
+          <span key={value} className="absolute top-0 flex w-0 justify-center" style={{ insetInlineStart: percent(value) }}>
+            {value}
+          </span>
         ))}
-      </p>
+      </div>
       <p className="text-end font-ui text-caption text-ink-3">{strip.unit}</p>
     </div>
   );

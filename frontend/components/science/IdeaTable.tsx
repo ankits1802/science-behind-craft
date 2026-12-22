@@ -60,7 +60,7 @@ export function IdeaTable({ title, crafts, all, chosen, pictured }: TableProps) 
                     <p key={sentence.id}>
                       <ExplainerSentence sentence={sentence} />
                     </p>
-                  )) ?? (row === "differs" ? null : <span className="font-ui text-label font-normal text-ink-3">No separate fact</span>)}
+                  )) ?? (craft.opening !== row && row === "differs" ? null : <span className="font-ui text-label font-normal text-ink-3">{craft.opening === row ? "In the opening sentence" : "No separate fact"}</span>)}
                 </td>
               ))}
             </tr>

@@ -68,7 +68,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     lede: "5ea651be-c85b-5599-9538-6fd3d5846cba",
     picture: "Bagru-Hand-Block-Print",
     figure: { craft: "Sanganeri-Hand-Block-Printing", kind: "reaction_player", steps: "tann" },
-    photographs: { "Kutch-Ajrakh": "fd16ac24-a80e-57dc-8651-0a693d781ce8", "Sanganeri-Hand-Block-Printing": "FIELD_REPOSITORY:cmqlwlu0g005aejb864klch0b" },
+    photographs: { "Sanganeri-Hand-Block-Printing": "FIELD_REPOSITORY:cmqlwlu0g005aejb864klch0b" },
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { in: ["c8153b0c-45e7-57ce-b149-0990640dacaf"], done: ["76c28e36-98a9-52a3-b09f-80250bab237c"], differs: ["f6c7ddb3-483f-5014-bf9f-46c0ccf456d1"] } },
       { slug: "Bagru-Hand-Block-Print", states: "out", cells: { in: ["a2e81cf7-d679-5c4a-ac29-e1b4858e1d15"], done: ["b135b1a6-fa18-5f34-b5ab-1863721c079b"], out: ["5ea651be-c85b-5599-9538-6fd3d5846cba"] } },
@@ -91,7 +91,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
         { craft: "Dabu-Hand-Block-Printing", claim: "6a0c8dd8-193c-5d06-bda4-558df593a75d", quote: "combining clay, beden, lime and natural gum", marks: ["Lime", "Gum", "Clay"] }
       ]
     },
-    photographs: { "Kutch-Ajrakh": "fd16ac24-a80e-57dc-8651-0a693d781ce8", "Kutch-Bandhani": "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd" },
+    photographs: { "Kutch-Ajrakh": "892f4273-0d5c-5219-ade6-ed9128835fe3", "Kutch-Bandhani": "3c1ab0e3-eeb3-5593-92a5-e35b5957c5dd" },
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520"], differs: ["a240ab02-a997-5cbf-af61-e6d70e5cfb18"] } },
       { slug: "Kutch-Bandhani", states: "out", cells: { in: ["9ae59d6e-a60f-5a12-9e95-f4a5977d6731"], done: ["b5e6be42-a346-5957-8baa-282d6321a173"], out: ["552a8945-3901-5532-90a3-2575ccb06547"] } },
@@ -101,7 +101,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "ferment-before-use",
     title: "Ferment before use",
-    lede: "e4413868-86a8-52e3-890f-9cf385188518",
+    lede: "294632cc-4f46-543a-8397-442645bc92c1",
     picture: "Machilipatnam-Kalamkari",
     strip: {
       form: "range",
@@ -125,7 +125,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "rubbing-makes-a-surface-smooth",
     title: "Rubbing makes a surface smooth and bright",
-    lede: "a7fab460-f316-56d3-a1fc-7ed211f90c39",
+    lede: "d5c239f7-7549-4436-aa57-bfd3a4d74488",
     picture: "Nizamabad-Black-Pottery",
     strip: {
       form: "marks",
@@ -179,7 +179,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "dung-and-sun-bleach-cloth",
     title: "Dung and sun bleach the cloth",
-    lede: "3e760c08-9613-53b7-93ba-d39354fe5fc3",
+    lede: "11e5687f-49ac-513d-be1d-7233d71b3396",
     picture: "Kutch-Ajrakh",
     figure: { craft: "Sanganeri-Hand-Block-Printing", kind: "reaction_player", steps: "alkali" },
     strip: {

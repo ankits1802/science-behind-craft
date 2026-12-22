@@ -67,6 +67,7 @@ test("an idea shows its crafts in aligned rows and never repeats its opening sen
   expect(view && ideaRows(view.crafts)).toEqual(["done", "differs"]);
   expect(view?.lede.text).toBe("Text a2");
   expect(view?.crafts[0].cells.out).toBeUndefined();
+  expect(view?.crafts.map((craft) => craft.opening)).toEqual(["out", undefined, undefined, undefined]);
   expect(view?.crafts[1].cells.differs?.map((sentence) => sentence.text)).toEqual(["Text b1", "Text b2"]);
 });
 

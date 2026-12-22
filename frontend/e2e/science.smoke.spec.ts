@@ -143,5 +143,8 @@ test("an idea is complete with reduced motion, without script and in print", asy
   await settled(paper.page);
   await paper.page.emulateMedia({ media: "print" });
   await still(paper.page, "science-mordant-print");
+  await paper.page.goto(scienceHref("ferment-before-use"), { waitUntil: "networkidle" });
+  await settled(paper.page);
+  await still(paper.page, "science-ferment-print");
   await paper.page.context().close();
 });
