@@ -1,6 +1,6 @@
 # Bidriware: research lane B, the old record and the place (keys `bdr-b-`)
 
-22 December 2026. One wave: 90 fact proposals sent, none refused at intake, outcomes not polled. Each statement came back STATED from `read_source` with its quotes before it was sent. 2 more facts are drafted and unsent (table below).
+22 December 2026. One wave: 90 fact proposals sent, none refused at intake. **Every outcome has since been read: 64 published, 14 waiting, 12 refused (`research-settle.md`).** Each statement came back STATED from `read_source` with its quotes before it was sent. 2 more facts are drafted and unsent (table below).
 
 **The key numbers are not the gap numbers.** I numbered the keys before the final gap table; use the Gap column. `g36` is Heyne, `g37` Buchanan, `g38` Smith, `g45` Balfour and Watt.
 

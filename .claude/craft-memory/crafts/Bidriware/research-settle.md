@@ -1,0 +1,100 @@
+# Bidriware: the settle pass (keys `bdr-s-`)
+
+23 December 2026. This file holds the outcome of every proposal the lanes left unread, the repairs, the second wave, and the census tables read from the page images.
+
+## Outcomes
+
+| Lane | Sent | Published | Waiting | Refused |
+|---|---|---|---|---|
+| A | 99 | 65 | 16 | 18 |
+| B | 90 | 64 | 14 | 12 |
+| C | 114 | 99 | 2 | 13 |
+| All | 303 | 228 | 32 | 43 |
+
+The page held 159 facts before the lanes and 387 after them. Lane A's and B's published facts were found by matching their statements word for word with the page's brief. Every other proposal of theirs was read one by one with `get_proposal`; none is still queued. Lane C's own table was checked against its two waiting and three named refusals.
+
+### Published, key by key
+
+The first eight characters of the fact's id.
+
+**Lane A:** g01-01 `93344306`, g01-02 `81a1b4a3`, g02-01 `b1940c58`, g02-04 `8ff9c436`, g03-01 `1c2ec800`, g04-02 `679e34c5`, g05-01 `6c7053c0`, g05-02 `c0d7223e`, g05-04 `14c90cee`, g05-05 `9cab7852`, g06-01 `81c1d21a`, g06-02 `f8da0d0e`, g06-03 `47dfb013`, g06-04 `d09c038a`, g07-01 `baf02ca0`, g08-01 `a54d3409`, g08-02 `67f51d1a`, g08-03 `9eaddc25`, g08-04 `56fef9d7`, g08-05 `9f1f3308`, g09-01 `5a28f77b`, g09-03 `3ee29e1c`, g09-07 `a8b1fd08`, g10-01 `2e906c8d`, g10-02 `b4b2585b`, g10-03 `ab94cf52`, g10-04 `eb4c1d22`, g10-08 `8cc41f0e`, g11-01 `0fca88b5`, g13-01 `747baf7e`, g15-01b `d8171820`, g15-03 `4f499847`, g15-04 `ae1fc5ad`, g17-01 `4ae9c862`, g17-02 `b2f6b80c`, g17-04 `02fd18d2`, g17-05 `1ff7f764`, g17-07 `70ce8697`, g17-08 `28e9ca86`, g18-01 `5f50cc57`, g18-02 `fe3ef7ee`, g18-04 `4161fdc7`, g19-01 `09f2cc25`, g19-02 `d84f758a`, g19-04 `0be170f7`, g20-02 `ec46b57f`, g20-03 `bf738891`, g21-01 `0bfaf08e`, g21-02 `1f5aa2b2`, g21-03 `da26d82f`, g22-01 `ea70bbef`, g22-02 `414718a6`, g22-03 `e2239e10`, g22-04 `fc89b849`, g22-05 `bc2cae8e`, g22-06 `0e9c5316`, g22-07 `5d5c72db`, g22-08 `c2325c65`, g22-09 `5f26a997`, g22-11 `5ecf26c3`, g23-01 `3c372ea7`, g24-01 `0b59bb5a`, g24-02 `af142ce0`, g24-03 `fe07a97c`, g24-05 `3b504b8f`.
+
+**Lane B:** g36-03 `430e2cbe`, g36-06 `0dcab299`, g36-07 `dd74a153`, g36-08 `5b6947e9`, g36-14 `df7029d3`, g36-16 `ff3356ed`, g37-01 `713135a8`, g37-02 `7b439663`, g37-03 `94b762f5`, g37-04 `ee5a30b5`, g37-06 `a147f238`, g37-07 `ad55d61c`, g37-08 `ed3613f0`, g37-09 `379e1804`, g37-11 `b84fff1e`, g37-12 `4b7c5c13`, g37-14 `e9fd2514`, g38-04 `5f41f819`, g38-05 `7ea009d0`, g38-06 `871aa489`, g38-08 `8d2d009f`, g45-01 `2126b94c`, g45-02 `5c4c037f`, g41-01 `17aa2d2c`, g47-01 `99f29a8f`, g47-02 `29cf25dd`, g39-01 `3bb2af64`, g39-02 `16568a30`, g39-03 `26781487`, g39-05 `fecc2652`, g31-01 `1f072d88`, g31-03 `2b4a1b55`, g31-05 `e06e97d6`, g31-06 `27872efd`, g31-09 `c9d92014`, g45-05 `ed275586`, g45-06 `2ce41d1b`, g45-07 `22b37f60`, g41-02 `441f0dc8`, g41-03 `c0b805ca`, g27-01 `cc917b24`, g33-01 `8146d0f2`, g44-01 `51b4f830`, g43-03 `1bdabda0`, g48-01 `44a25cc8`, g48-02 `ceb8d73c`, g25-01 `1a63600b`, g25-03 `ddc8493d`, g25-04 `0798e4d2`, g27-02 `8bdc2792`, g27-03 `c66d682c`, g27-04 `7a433a4c`, g28-01 `2a3eed05`, g28-03 `b45fdd96`, g28-04 `302f6546`, g29-01 `1f4b8e37`, g29-02 `c2ef3eec`, g29-03 `7eab2a52`, g30-01 `374c56a8`, g31-10 `c849c2bb`, g33-02 `d27e90d0`, g35-01 `a14eaf44`, g35-02 `0abbf9aa`, g48-04 `98e5c22a`.
+
+**Lane C:** g49-01 `93e837ae`, g49-03 `00120c9d`, g49-04 `164d20ad`, g51-01 `3a155d77`, g51-02 `5d8260f8`, g51-03 `da5b1217`, g51-04 `14e58e38`, g52-01 `88ce11ec`, g52-02 `4235bdf8`, g52-03 `10cd9edd`, g53-01 `6dbcdd56`, g53-03 `84af80e3`, g54-01 `6dd28125`, g54-03 `c32c9e00`, g55-01 `82abaa98`, g56-02 `31f405e4`, g58-01 `0baf7884`, g58-02 `b89867be`, g58-06 `de0f4532`, g58-07 `6bf9c845`, g58-08 `91b1f0f5`, g58-11 `db7c6258`, g58-13 `acb41863`, g59-01 `07ae95c5`, g59-02 `123302a4`, g59-03 `0b4acd13`, g60-01 `73e73c19`, g61-01 `2e0a15d1`, g61-02 `f86b0745`, g61-03 `3c89382f`, g61-04 `c752d92e`, g62-01 `04fbf245`, g62-02 `3eada54a`, g62-03 `2055ceac`, g62-04 `e5222d44`, g63-01 `f9e2a4c1`, g63-02 `747f9cdd`, g64-01 `1e4d4095`, g64-02 `5513a32b`, g64-03 `defe5ee0`, g64-04 `0102fddc`, g64-05 `29257745`, g65-01 `7541dd11`, g65-02 `3502b59e`, g66-01 `d5f95c25`, g66-02 `0e281d0a`, g66-03 `359e19ef`, g66-05 `e8658151`, g66-06 `59b221a4`, g67-02 `75ff154b`, g68-01 `01747dd7`, g68-02 `191bc8a2`, g68-03 `18bcf625`, g68-05 `4e790591`, g68-06 `e55eb0b2`, g68-09 `e57f9fdc`, g68-10 `eb241d57`, g68-11 `6f5045e7`, g68-12 `1d992176`, g68-13 `e36782f8`, g68-14 `52ad30f2`, g68-15 `051e17b2`, g68-16 `9cf814ff`, g68-17 `690e104f`, g68-18 `17d8820a`, g68-19 `ad656560`, g68-20 `f8bf8d83`, g68-21 `ff395a04`, g68-22 `01b76686`, g68-25 `17f0b75d`, g68-29 `c10a3994`, g69-01 `46b98b92`, g69-02 `b3be5818`, g69-03 `119ebb8f`, g71-01 `e8903357`, g71-02 `3060b216`, g71-03 `462097bd`, g71-04 `fabd6cef`, g71-05 `1bba2ae8`, g71-06 `b95c4c9e`, g71-07 `c76dd942`, g71-08 `3af5f29f`, g71-10 `328b9142`, g71-11 `e4ee70b2`, g71-12 `c7af023a`, g71-13 `fb68a0ad`, g71-14 `b45d0bdb`, g72-01 `9078ad01`, g72-02 `374aa348`, g72-04 `8503d46c`, g72-07 `382eb86f`, g74-01 `020f892c`, g74-04 `7368f3d0`, g74-05 `6dfbace6`, g75-01 `aa6f8821`, g75-02 `62de31cf`, g75-03 `a69d368b`, g75-05 `60f6e709`, g75-07 `905dc10e`.
+
+### Waiting for a reviewer
+
+A waiting fact counts as held, so sending it again in other words is refused as a duplicate. The last column is the text or the quote with which a reviewer could accept it. No figure rests on any of these.
+
+| Key | Fact | Why it waits | What would settle it |
+|---|---|---|---|
+| a-g02-02 | `43ddb543` | no quote ties the 2 to 10% rule to blackening | The composition reported for Lucknow's bidri alloy exceeded 20% copper. |
+| a-g02-03 | `ae556f85` | "old production sites differ" is framing | The alloys reported for bidri were 16 parts zinc to 1 of copper at Bidar and 176 to 9 at Purnea. |
+| a-g02-05 | `3c41f092` | "no tin or iron" has no plain negation in the quotes | Analysis of an alloy sample sold in Hyderabad as bidri work found lead along with copper and zinc. |
+| a-g06-05 | `9760cb38` | "laboratory substitute" is not tied to the rates | needs a quote naming the bath; the two rates also rest on an all-zinc assumption, so better left out |
+| a-g06-06 | `eb0504f9` | "substitute bath" is not in the quote | Bidri alloy samples left in a bath at 80 °C for 5, 10, 15 and 20 minutes turned browner as the time increased. |
+| a-g06-07 | `c02cceeb` | "substitute bath" is not in the quote | needs a quote naming the bath beside the rate |
+| a-g06-08 | `51404aaf` | "blackened in a substitute bath" is not in the quote | needs a quote naming the bath beside the micrograph |
+| a-g10-05 | `9bc9dc34` | negation without a plain negation in the quotes | leave out |
+| a-g10-07 | `5a403930` | no quote says the finds were by X-ray fluorescence | the same statement without "by X-ray fluorescence" |
+| a-g13-02 | `35122da9` | negation without a plain negation | leave out |
+| a-g14-01 | `d8b50c84` | "no sulphate or ammonia" has no plain negation | An analysis of the earth used at Bidar to blacken bidri found 14% of it soluble in water, with nitrate and chloride present. |
+| a-g14-02 | `cd5c4ace` | "a chemist" is not in the quote | T. R. Gairola held that the active agent in Bidar's earth is an alkali nitrate. |
+| a-g15-06 | `30fd4b47` | "does not dissolve" has no plain negation | The part of Bidar's blackening earth that is insoluble in water contains calcium carbonate and iron. |
+| a-g17-03 | `7c5cac24` | "substitute" and "bidri alloy" are not in the quote | the same statement without those words |
+| a-g18-03 | `7fb5dc0c` | "one historian of metals writes" is not in the quote | the same statement without that opening |
+| a-g24-04 | `72668fc3` | three of its four claims are not stated | decline |
+| b-g36-01 | `937c971d` | no quote says that this paste makes the black | needs the quote on the change of colour (it stands in `430e2cbe`) |
+| b-g36-02 | `286b62ff` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-09 | `8bac9e8d` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-10 | `3486d6ee` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-12 | `2c5ad729` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-15 | `8fe3f516` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-17 | `b5ba6f6f` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g36-18 | `26e5dadb` | the year 1813 is not in the claim's own quote | add the page-head quote "1813.] An Account of the Biddery Ware in India", as `430e2cbe` has, or drop the year |
+| b-g37-13 | `ce842084` | "at Puraniya" is not tied to the claim | add the quote "At Puraniya, I had a full opportunity of examining the process for making the compound metal called Bidri" |
+| b-g38-01 | `668cc9f7` | the year 1856 is not in the claim's own quote | add the page-head quote "1856. ] Description of Biddery Ware", as `5f41f819` has, or drop the year |
+| b-g38-02 | `e67cb022` | the year 1856 is not in the claim's own quote | add the page-head quote "1856. ] Description of Biddery Ware", as `5f41f819` has, or drop the year |
+| b-g38-03 | `d44ee5d5` | "made at Beder" is not stated | the same statement without the place |
+| b-g43-01 | `f29423de` | the department's date and purpose are not stated | the same statement without date and purpose |
+| b-g48-03 | `487dd37e` | the stone is not tied to the entrance walls | the same statement without the walls |
+| c-g56-01 | `c4fb61fb` | the quote names ಮೂಸ among the tools and does not call it a crucible | The musa used in bidri is a clay pot made at Madras and other places. |
+| c-g57-03 | `7a51a331` | patterns are kept "in the workshops", not tied to Rauf's | Bidri workshops keep pictures and patterns so as to repeat pieces. |
+
+### Refused
+
+| Key | Gate |
+|---|---|
+| a-g01-03 | NOVELTY |
+| a-g04-01 | NOVELTY: its reason calls the 4% of bare metal new |
+| a-g04-03 | NOVELTY |
+| a-g05-03 | NOVELTY |
+| a-g08-06 | NOVELTY |
+| a-g09-02 | NOVELTY |
+| a-g09-04 | NOVELTY |
+| a-g09-05 | NOVELTY and SUPPORT |
+| a-g09-06 | NOVELTY |
+| a-g10-06 | NOVELTY and SUPPORT |
+| a-g15-01 | QUOTES, a mistyped quote; `g15-01b` replaces it and is published as `d8171820` |
+| a-g15-02 | NOVELTY: its reason calls the granular structure new |
+| a-g15-05 | DUPLICATE of `425d0871` |
+| a-g17-06 | NOVELTY |
+| a-g19-03 | NOVELTY |
+| a-g20-01 | NOVELTY |
+| a-g20-04 | NOVELTY |
+| a-g24-06 | NOVELTY |
+| b-g31-04 | NOVELTY |
+| b-g31-07 | NOVELTY |
+| b-g31-08 | NOVELTY |
+| b-g36-04 | NOVELTY: its reason calls the reddish colour new |
+| b-g36-05 | NOVELTY and SUPPORT |
+| b-g36-11 | QUOTES: the source timed out, the quote is good |
+| b-g36-13 | NOVELTY |
+| b-g38-07 | NOVELTY |
+| b-g39-04 | DUPLICATE |
+| b-g45-03 | NOVELTY |
+| b-g45-04 | DUPLICATE of the waiting `937c971d` |
+| b-g47-03 | NOVELTY |
+
+Lane C's 13 refusals are in its own log.

@@ -1,6 +1,6 @@
 # Bidriware: research lane A, the laboratory (keys `bdr-a-`)
 
-22 December 2026. Wave 1 sent in five batches: 99 fact proposals, none refused at intake, still in the shared queue when this was written. 18 outcomes seen: 14 published, 2 waiting for a reviewer, 2 refused (table below). The other 81 are unread: check each with `get_proposal`. This account's facts are approved at once when the gates pass, so no second reader has seen the published ones.
+22 December 2026. Wave 1 sent in five batches: 99 fact proposals, none refused at intake. **Every outcome has since been read: 65 published, 16 waiting, 18 refused (`research-settle.md`).** The table below holds only the first 18 seen. This account's facts are approved at once when the gates pass, so no second reader has seen the published ones.
 
 | Outcome | Keys (claim ids) |
 |---|---|
