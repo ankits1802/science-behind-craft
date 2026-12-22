@@ -171,3 +171,35 @@ The Buddha's items add up to one rupee more than its printed total. Its emporium
 With the 11 boys this makes the 96 workers the text names.
 
 **Paragraph 60, six private concerns at Hyderabad (PDF 42, p. 18).** 37 workers in all; of a sample of 25, 15 were 10 to 25 years old, 9 were 25 to 40 and 1 was 40 to 65.
+
+## Repairs
+
+**Done**
+
+| Fact | What was done |
+|---|---|
+| `49b157d5` | La Niece 2015 (p. 188) added as a source: the thesis copies its words |
+| `4f87f22d` | La Niece 2015 (p. 187) added as a source, for the same reason |
+| `g15-01b` | Published as `d8171820`; it replaces `g15-01`, which should be rejected |
+
+**For an editor: exact text.** Nobody on this pass can change a published sentence or a source record.
+
+| Record | Change |
+|---|---|
+| `49b157d5` | "An IIT Madras thesis says the fort soil matters" becomes "La Niece (2015) says the fort soil matters". The rest stands |
+| `4f87f22d` | "An IIT Madras thesis says" becomes "La Niece (2015) says". The rest stands |
+| `5704d0a9` | New text, tested as stated: "An experimental patina of the kind made on bidri measured only three to ten micrometres thick in cross-section under the electron microscope." Its first source is La Niece 2015, p. 188 |
+| `c5a838de` | New text, tested as stated: "An 1813 account reports the makers of Biddery ware complaining that their work, which had once supported a numerous class, scarcely yielded food to the five families that remained." Source: Annals of Philosophy, vol. 2, October 1813, p. 261. The Asiatic Journal of March 1817 reprinted it, so 1817 is not false, only not the first printing |
+| `ed275586` (g45-05) | "George Watt's 1903 catalogue of the Delhi exhibition has bidri coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal." The attribution was not put through the statement check |
+| Source `7e4056c4` (the seven g38 facts) | Title: "Description of the Manufacture of Biddery Ware, Madras Journal of Literature and Science, October to December 1856" |
+| Source `152955b5` | Authors: Beardmore, Martin, McPhail and Chater. Year: 2007 |
+| Source `664e212e` | Year 1814 becomes 1813 (October) |
+| Source `b0bd0604` | Author T. N. Mukharji; year 2016 becomes 1888 |
+| Source `7b855405` | Author Sir George Watt; year 1903 |
+| Source `99373d55` | Author R. Montgomery Martin, from Francis Buchanan's survey; year 1838 |
+| Source `abf73c67` | Year is empty. The survey is of February 1966; the year of printing was not confirmed |
+| Sources `5891911f`, `12e103cb` | One work, La Niece 2015: merge |
+| Sources `d3ee75f9`, `202cfe1c` | One V&A record, O153328: merge |
+| Source of lane C's waiting `g57-03` | The page's title is "Ancient artworks: Bindari bidriware" |
+| Source `213eb730` | The booklet's own title page should be checked against the title held |
+

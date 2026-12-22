@@ -107,7 +107,7 @@ Rewritten on 23 December 2026 by the settle pass. **Every picture below was open
 | none | Soil being dug, or a maker tasting it | Nothing found. Owner's list |
 | none | A piece surely from Murshidabad | Nothing found: `fig-towns` shows four pieces and leaves that card without a picture |
 
-Openverse could not be searched: its interface answered "too many requests" to every query, twice, and KalaVigyan's own search reported it unavailable. The Met's and LACMA's own pages refuse the reader, so their pieces are cited here from Commons copies.
+Openverse could not be searched: its interface answered "too many requests" to every query, twice, and KalaVigyan's own search reported it unavailable. The Met's own pages refuse the reader and LACMA's do not parse in it, so their pieces are cited here from Commons copies.
 
 ## Struck after looking
 
@@ -121,7 +121,7 @@ Openverse could not be searched: its interface answered "too many requests" to e
 | Bidri Work Items at ISTA 32nd Congress | Coloured stage light falsifies both metals |
 | Tumblers and Boxes | Too dark to read the inlay |
 | Art and craft; Bidriware Bidar | Cut-out collages, small |
-| Other fort views opened (110, 130, 170, 50, 70, Solah Khamba, audience hall) | Sound pictures, but they show nothing a figure needs |
+| Other fort views opened (110, 130, 170, 50, 70, 4279001633, 4279739228) | Sound pictures, but they show nothing a figure needs |
 | Damascening-Toledo; Walters hexagonal box | A Spanish workshop, and a black and white photograph |
 | Bidri-inspired motifs by Art Projects MKCL KF; Newari Anti with Khola; Srab pyala; Republic Day tableau, 2011 | Refused by the storyboard lane: not shown to be bidri |
 
@@ -131,4 +131,4 @@ P10, P13, P15 and R1 to R3 come from one paper. Its PDF has no licence line of i
 
 ## The census plates
 
-The 1966 monograph's plates follow the work step by step. Its terms of reuse are not stated in the file or on its catalogue page. **For the lead:** do not place a plate until they are settled. The drawings of `fig-flask` and `fig-hollow` stand alone until then.
+The 1966 monograph's plates follow the work step by step. Its terms of reuse are not stated in the file. **For the lead:** do not place a plate until they are settled. The drawings of `fig-flask` and `fig-hollow` stand alone until then.
