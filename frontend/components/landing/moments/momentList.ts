@@ -1,7 +1,6 @@
 import { LANDING_CRAFT_NAME, LANDING_CRAFT_SLUG } from "@/components/landing/landingContent";
 import konarkCredits from "@/public/monographs/konark-stone-carving/img/credits.json";
 import nizamabadCredits from "@/public/monographs/nizamabad-black-pottery/img/credits.json";
-import udayagiriCredits from "@/public/monographs/udayagiri-wooden-cutlery/img/credits.json";
 
 export type PictureRecord = { files: string[]; shows: string; author: string; licence: string; source: string; changes: string | null };
 
@@ -36,20 +35,6 @@ export const MOMENTS: readonly MomentDefinition[] = [
       { label: "Into the clay pot", picture: "workshop-film-hands-loading-matka" },
       { label: "Goat dung cakes", picture: "workshop-film-dung-cake-on-lid" },
       { label: "Deep black", picture: "workshop-film-black-pots-in-opened-matka" }
-    ]
-  },
-  {
-    kind: "photos",
-    slug: "Udayagiri-Wooden-Cutlery",
-    name: "Udayagiri Wooden Cutlery",
-    claimId: "316e167d-3421-4678-bad0-b8cf7a8f5ed1",
-    folder: "udayagiri-wooden-cutlery",
-    frame: "2 / 1",
-    credits: udayagiriCredits.pictures,
-    steps: [
-      { label: "Primary shaping", picture: "film-primary-shaping-hands" },
-      { label: "Nakshi cutting", picture: "film-cutting-nakshi-close" },
-      { label: "Finishing", picture: "film-final-finishing" }
     ]
   },
   {
