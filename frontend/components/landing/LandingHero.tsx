@@ -1,17 +1,16 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 import { useAuth } from "@/components/AuthProvider";
 import { SpecimenLabel } from "@/components/editorial/SpecimenLabel";
 import { CitedText, useCiteMaps } from "@/components/landing/CitedText";
 import { HERO_SPECIMEN, HeroCredit, HeroPhoto } from "@/components/landing/heroPicture";
 import type { LandingStat } from "@/components/landing/landingCollection";
-import { sourcesInOrder, type LandingContent } from "@/components/landing/landingContent";
-import type { HeroMoments } from "@/components/landing/moments/heroMoment";
+import type { LandingContent } from "@/components/landing/landingContent";
 import { MomentDaysNav } from "@/components/landing/moments/MomentDaysNav";
 import { PhotoHero } from "@/components/landing/moments/PhotoHero";
-import { useShownMoment } from "@/components/landing/moments/useShownMoment";
+import { useShown } from "@/components/landing/moments/ShownMomentProvider";
 import { VAT_PLAYED_KEY, VatSteps } from "@/components/landing/VatSteps";
 import { useVatMoment } from "@/components/motion/useVatMoment";
 import { ActionGroup } from "@/components/ui/ActionGroup";
@@ -107,8 +106,7 @@ function HeroText({ craftCount, stats }: { craftCount: number | null; stats: rea
 }
 
 function VatHero({ content, lead, days }: { content: LandingContent; lead: ReactNode; days: ReactNode }) {
-  const sources = useMemo(() => sourcesInOrder([content.vat, content.gi], content.sources), [content]);
-  const cite = useCiteMaps(sources);
+  const cite = useCiteMaps(content.sources);
   const host = useRef<HTMLElement | null>(null);
   const shown = usePhotoShown(host);
   const vat = useVatMoment({ autoplayKey: shown ? VAT_PLAYED_KEY : undefined });
@@ -141,13 +139,11 @@ function VatHero({ content, lead, days }: { content: LandingContent; lead: React
   );
 }
 
-const NO_MOMENTS: HeroMoments = { day: 0, slots: [] };
-
-export function LandingHero({ craftCount, content, stats = null, hero = NO_MOMENTS }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null; hero?: HeroMoments }) {
-  const shown = useShownMoment(hero.slots, hero.day);
-  const moment = shown.slot?.moment ?? null;
+export function LandingHero({ craftCount, content, stats = null }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null }) {
+  const shown = useShown();
+  const moment = shown?.slot?.moment ?? null;
   const lead = <HeroText craftCount={craftCount} stats={stats} />;
-  const days = <MomentDaysNav shown={shown} />;
+  const days = shown ? <MomentDaysNav shown={shown} /> : null;
   if (moment) return <PhotoHero key={moment.slug} titleId={HERO_TITLE_ID} moment={moment} lead={lead} days={days} />;
   return <VatHero content={content} lead={lead} days={days} />;
 }

@@ -10,6 +10,7 @@ export type PhotoMoment = {
   name: string;
   family: string | null;
   place: string | null;
+  frame: string;
   sentence: LandingSentence;
   sources: SourceRef[];
   steps: MomentStep[];
@@ -40,5 +41,5 @@ export function photoMoment(page: CraftPage | null, definition: PhotoDefinition)
   const cited = new Set(sentence.citations.map((citation) => citation.sourceId));
   const steps = definition.steps.map((step) => momentStep(definition, step)).filter((step) => step !== null);
   if (sources.length !== cited.size || steps.length !== definition.steps.length) return null;
-  return { slug: definition.slug, name: definition.name, family: kickerLine(page.masthead), place: page.masthead.place, sentence, sources, steps };
+  return { slug: definition.slug, name: definition.name, family: kickerLine(page.masthead), place: page.masthead.place, frame: definition.frame, sentence, sources, steps };
 }

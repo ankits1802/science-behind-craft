@@ -12,6 +12,6 @@ export default async function LandingPage() {
   const fields = await serverFieldHoldings(catalogue);
   const content = landingContent(page, (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
   const craftCount = summary?.counts.crafts ?? catalogue?.summary.crafts ?? null;
-  const today = await heroMoments({ content, at: new Date(), readPage: serverCraftPage });
-  return <Landing craftCount={craftCount} content={today.content} collection={landingCollection(catalogue)} fields={fields} hero={today.hero} />;
+  const hero = await heroMoments({ content, at: new Date(), readPage: serverCraftPage });
+  return <Landing craftCount={craftCount} content={content} collection={landingCollection(catalogue)} fields={fields} hero={hero} />;
 }

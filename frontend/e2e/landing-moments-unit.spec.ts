@@ -9,7 +9,8 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { curatedClaimId } from "@/components/landing/curatedClaim";
 import { Landing } from "@/components/landing/Landing";
 import { LANDING_CRAFT_SLUG, emptyLanding, landingContent } from "@/components/landing/landingContent";
-import { firstShown, heroMoments } from "@/components/landing/moments/heroMoment";
+import { heroMoments } from "@/components/landing/moments/heroMoment";
+import { momentView } from "@/components/landing/moments/momentLinks";
 import { MOMENTS, type PhotoDefinition } from "@/components/landing/moments/momentList";
 import { creditLine, photoMoment } from "@/components/landing/moments/resolveMoment";
 import type { CraftPage } from "@/lib/craftPageContract";
@@ -22,10 +23,14 @@ const PHOTOS = MOMENTS.filter((moment): moment is PhotoDefinition => moment.kind
 const AJRAKH = landingContent(rawPage(), (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
 const SENTENCE = "Dense smoke in the sealed space turns the pottery deep black.";
 
+const OWN_SOURCE = "00000000-0000-4000-8000-0000000000aa";
+
 function pageFor(definition: PhotoDefinition, level = "PROVISIONAL"): CraftPage {
   const base = rawPage();
   const cited = base.claims.find((claim) => claim.citations.length > 0)!;
-  return { ...base, claims: [{ ...cited, id: definition.claimId, level, text: SENTENCE } as CraftPage["claims"][number]] };
+  const source = { ...base.sources[0], id: OWN_SOURCE };
+  const citations = [{ ...cited.citations[0], sourceId: OWN_SOURCE }];
+  return { ...base, sources: [source], claims: [{ ...cited, id: definition.claimId, level, text: SENTENCE, citations } as CraftPage["claims"][number]] };
 }
 
 const reading = (broken: readonly string[] = []) => async (slug: string) => {
@@ -82,25 +87,40 @@ test("a moment without its stored fact, with only a hypothesis, or with an ND or
   expect(photoMoment(page, { ...definition, credits: {} })).toBeNull();
 });
 
-test("every moment is read for the day in India, and a broken one is passed over", async () => {
-  const at = new Date("2026-12-22T12:00:00Z");
-  const { hero } = await heroMoments({ content: AJRAKH, at, readPage: reading() });
-  expect(hero.day).toBe(20809);
-  expect(hero.slots.map((slot) => [slot.slug, slot.whole])).toEqual(MOMENTS.map((moment) => [moment.slug, true]));
-  expect(hero.slots[0].moment).toBeNull();
-  const todays = MOMENTS[20809 % MOMENTS.length].slug;
-  const broken = await heroMoments({ content: AJRAKH, at, readPage: reading([todays]) });
-  expect(broken.hero.slots.find((slot) => slot.slug === todays)?.whole).toBe(todays === "Kutch-Ajrakh");
-  const none = await heroMoments({ content: emptyLanding(), at, readPage: async () => null });
-  expect(none.hero.slots.every((slot) => !slot.whole)).toBe(true);
-  expect(firstShown(none.hero)).toBeNull();
+const slot = (slug: string, whole = true) => ({ slug, name: slug, whole, moment: null });
+
+test("today's moment shows unless another is asked for, and a stale page's day is left behind", () => {
+  const slots = [slot("a"), slot("b"), slot("c")];
+  expect(momentView(slots, 20809)).toEqual({ index: 1, today: 1 });
+  expect(momentView(slots, 20810)).toEqual({ index: 2, today: 2 });
+  expect(momentView(slots, 20809, "a")).toEqual({ index: 0, today: 1 });
+  expect(momentView(slots, 20809, "unknown")).toEqual({ index: 1, today: 1 });
+  expect(momentView([slot("a"), slot("b", false), slot("c")], 20809)).toEqual({ index: 2, today: 2 });
+  expect(momentView([slot("a"), slot("b"), slot("c", false)], 20809, "c")).toEqual({ index: 0, today: 1 });
+  expect(momentView([], 20809)).toEqual({ index: -1, today: -1 });
 });
 
+test("every moment is read for the day in India, and a broken one is not whole", async () => {
+  const at = new Date("2026-12-22T12:00:00Z");
+  const hero = await heroMoments({ content: AJRAKH, at, readPage: reading() });
+  expect(hero.day).toBe(20809);
+  expect(hero.slots.map((entry) => [entry.slug, entry.whole])).toEqual(MOMENTS.map((moment) => [moment.slug, true]));
+  expect(hero.slots[0].moment).toBeNull();
+  const broken = await heroMoments({ content: AJRAKH, at, readPage: reading([PHOTOS[0].slug]) });
+  expect(broken.slots.find((entry) => entry.slug === PHOTOS[0].slug)?.whole).toBe(false);
+  const none = await heroMoments({ content: emptyLanding(), at, readPage: async () => null });
+  expect(none.slots.some((entry) => entry.whole)).toBe(false);
+});
+
+const shownOn = async (index: number) => {
+  const day = 20809 - (20809 % MOMENTS.length) + index;
+  const hero = await heroMoments({ content: AJRAKH, at: new Date(day * 86_400_000), readPage: reading() });
+  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content: AJRAKH, collection: null, fields: null, hero })));
+  return { markup, section: markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0] };
+};
+
 test("a photograph moment is drawn at rest with its cited sentence, one picture and the way to other days", async () => {
-  const day = 20809 - (20809 % MOMENTS.length) + 1;
-  const { hero, content } = await heroMoments({ content: AJRAKH, at: new Date(day * 86_400_000), readPage: reading() });
-  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content, collection: null, fields: null, hero })));
-  const section = markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0];
+  const { markup, section } = await shownOn(1);
   expect(section).toContain(`data-moment="${PHOTOS[0].slug}"`);
   expect(section).toContain(SENTENCE);
   expect(section).toContain("kv-cite");
@@ -111,4 +131,11 @@ test("a photograph moment is drawn at rest with its cited sentence, one picture 
   expect(section).toContain("Next moment");
   expect(section).not.toContain("vat-tint");
   expect(markup.match(/<h1/g)).toHaveLength(1);
+});
+
+test("the vat moment keeps its citations among the other days", async () => {
+  const { section } = await shownOn(0);
+  expect(section).toContain("vat-tint");
+  expect(section).toContain("kv-cite");
+  expect(section).toContain("Next moment");
 });

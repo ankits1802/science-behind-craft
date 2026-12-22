@@ -19,7 +19,7 @@ export function PhotoHero({ titleId, moment, lead, days }: { titleId: string; mo
       <div className="kv-shell-wrap kv-hero-grid">
         {lead}
         <div className="kv-hero-side">
-          <MomentPicture steps={moment.steps} player={player} />
+          <MomentPicture steps={moment.steps} frame={moment.frame} player={player} />
           <SpecimenLabel
             variant="landing"
             onPhoto

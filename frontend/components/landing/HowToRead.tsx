@@ -1,8 +1,11 @@
 "use client";
 
+import { useMemo } from "react";
+
 import { ReliabilityMark } from "@/components/editorial/EvidenceMark";
 import { CitedText, useCiteMaps } from "@/components/landing/CitedText";
-import type { LandingContent } from "@/components/landing/landingContent";
+import { sourcesInOrder, type LandingContent } from "@/components/landing/landingContent";
+import { useShown } from "@/components/landing/moments/ShownMomentProvider";
 import { TextLink } from "@/components/ui/TextLink";
 import { citationCluster, entryByline, shortTitle, type ClusterEntry } from "@/lib/citationCluster";
 
@@ -62,8 +65,10 @@ export function exampleLine(name: string): string {
 }
 
 export function HowToRead({ content }: { content: LandingContent }) {
-  const cite = useCiteMaps(content.sources);
+  const moment = useShown()?.slot?.moment ?? null;
   const demo = content.demo;
+  const sources = useMemo(() => (moment ? sourcesInOrder([moment.sentence, demo], [...moment.sources, ...content.sources]) : content.sources), [moment, demo, content.sources]);
+  const cite = useCiteMaps(sources);
   if (!demo) return null;
   const entries = citationCluster(demo.citations, cite.numbers, cite.sourcesById).entries;
   return (

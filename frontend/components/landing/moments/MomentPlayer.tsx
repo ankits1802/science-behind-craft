@@ -9,9 +9,9 @@ import { TextLink } from "@/components/ui/TextLink";
 
 const SIZES = "(min-width: 1024px) 560px, 100vw";
 
-export function MomentPicture({ steps, player }: { steps: readonly MomentStep[]; player: MomentSteps }) {
+export function MomentPicture({ steps, frame, player }: { steps: readonly MomentStep[]; frame: string; player: MomentSteps }) {
   return (
-    <div className="kv-moment-frame">
+    <div className="kv-moment-frame" style={{ aspectRatio: frame }}>
       {steps.map((step, index) => {
         const shown = index === player.at;
         if (!shown && !player.armed) return null;
