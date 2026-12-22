@@ -37,7 +37,7 @@ EMPTIED = (
 
 def wanted_claims(listing: str) -> dict[str, list[str]]:
     wanted = {VAT_SLUG: [str(uuid.uuid5(CURATION, f"curation:{VAT_SLUG}:{key}")) for key in VAT_KEYS]}
-    for block in listing.split('kind: "photos",')[1:]:
+    for block in listing.split('kind: "film",')[1:]:
         slug = SLUG.search(block)
         if slug:
             wanted[slug.group(1)] = list(dict.fromkeys(CLAIM.findall(block)))

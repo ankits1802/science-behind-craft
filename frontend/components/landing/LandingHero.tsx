@@ -9,7 +9,7 @@ import { HERO_SPECIMEN, HeroCredit, HeroPhoto } from "@/components/landing/heroP
 import type { LandingStat } from "@/components/landing/landingCollection";
 import type { LandingContent } from "@/components/landing/landingContent";
 import { MomentDaysNav } from "@/components/landing/moments/MomentDaysNav";
-import { PhotoHero } from "@/components/landing/moments/PhotoHero";
+import { FilmHero } from "@/components/landing/moments/FilmHero";
 import { useShown } from "@/components/landing/moments/ShownMomentProvider";
 import { VAT_PLAYED_KEY, VatSteps } from "@/components/landing/VatSteps";
 import { useVatMoment } from "@/components/motion/useVatMoment";
@@ -91,9 +91,10 @@ function HeroLedger({ stats }: { stats: readonly LandingStat[] }) {
   );
 }
 
-function HeroText({ craftCount, stats }: { craftCount: number | null; stats: readonly LandingStat[] | null }) {
+function HeroText({ craftCount, stats, strip }: { craftCount: number | null; stats: readonly LandingStat[] | null; strip?: ReactNode }) {
   return (
     <div className="kv-hero-in kv-on-photo">
+      {strip}
       <p className="kicker kv-hero-kicker">Science behind craft</p>
       <h1 id={HERO_TITLE_ID} className="kv-hero-title font-headline text-hero lining-nums">
         The science in India’s crafts, <em>sourced to the sentence.</em>
@@ -142,8 +143,7 @@ function VatHero({ content, lead, days }: { content: LandingContent; lead: React
 export function LandingHero({ craftCount, content, stats = null }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null }) {
   const shown = useShown();
   const moment = shown?.slot?.moment ?? null;
-  const lead = <HeroText craftCount={craftCount} stats={stats} />;
   const days = shown ? <MomentDaysNav shown={shown} /> : null;
-  if (moment) return <PhotoHero key={moment.slug} titleId={HERO_TITLE_ID} moment={moment} lead={lead} days={days} />;
-  return <VatHero content={content} lead={lead} days={days} />;
+  if (moment) return <FilmHero key={moment.slug} titleId={HERO_TITLE_ID} moment={moment} lead={(strip) => <HeroText craftCount={craftCount} stats={stats} strip={strip} />} days={days} />;
+  return <VatHero content={content} lead={<HeroText craftCount={craftCount} stats={stats} />} days={days} />;
 }

@@ -76,14 +76,3 @@ test("the sequence's hook is the shared play-in-view", () => {
   expect(staticImports(hook)).toContain("@/components/motion/usePlayInView");
   expect(readFileSync(join(FRONTEND, "lib", "reactionPlayer.ts"), "utf8")).not.toContain("playbackStep");
 });
-
-test("a player held until its pictures arrive plays once, rests on its last step and replays from the first", () => {
-  const start: PlayAction[] = [{ type: "seen", on: true, motion: true }];
-  const held = start.reduce(played, restingPlay(2, { once: true, held: true }));
-  expect(isPlaying(held, 3)).toBe(false);
-  const run: PlayAction[] = [{ type: "release" }, { type: "start" }, { type: "tick", count: 3 }, { type: "tick", count: 3 }];
-  const done = run.reduce(played, held);
-  expect([done.at, isPlaying(done, 3)]).toEqual([2, false]);
-  const again = played(done, { type: "toggle", motion: true, count: 3 });
-  expect([again.at, isPlaying(again, 3)]).toEqual([0, true]);
-});

@@ -213,75 +213,42 @@
     gap: 12px;
   }
 
-  .kv-moment-card {
-    display: contents;
+  .kv-moment-film {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    overflow: hidden;
   }
 
-  .kv-moment-plate {
+  .kv-moment-still,
+  .kv-moment-still img,
+  .kv-moment-reel {
+    position: absolute;
+    inset: 0;
     width: 100%;
-    overflow: hidden;
-    border-radius: var(--radius-plate);
-    background-color: var(--raised);
-    box-shadow: var(--shadow-label);
-    color: var(--ink-1);
+    height: 100%;
   }
 
-  .kv-moment-caption {
-    display: grid;
-    gap: 2px;
-    margin: 0;
-    padding: 0 12px 10px;
-    color: var(--ink-2);
+  .kv-moment-still img,
+  .kv-moment-reel {
+    object-fit: cover;
+    object-position: 100% 30%;
   }
 
-  .kv-moment-rail {
-    padding: 4px 12px 8px;
+  .kv-moment-still,
+  .kv-moment-reel {
+    opacity: 0;
   }
 
-  .kv-moment-frame {
-    position: relative;
-    display: grid;
-    width: 100%;
-    margin-inline: auto;
-    overflow: hidden;
+  .kv-moment-still[data-shown],
+  .kv-moment-reel[data-uncovered] {
+    opacity: 1;
   }
 
-  .kv-moment-light {
-    position: absolute;
-    border: 2px solid var(--photo-ink-1);
-    border-radius: var(--radius-card);
-    box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--photo-focus-ring) 55%, transparent);
-    pointer-events: none;
-  }
-
-  .kv-moment-light > b {
-    position: absolute;
-    inset-block-end: 100%;
-    inset-inline-start: -2px;
-    padding: 2px 8px;
-    border-radius: var(--radius-control);
-    background-color: var(--raised);
-    color: var(--ink-1);
-    font-family: var(--font-ui);
-    font-size: var(--text-caption);
-    line-height: 1.3;
-  }
-
-  .kv-moment-loupe {
-    position: absolute;
-    inset-block-start: 8px;
-    inset-inline-end: 8px;
-    width: 46%;
-    height: 40%;
-    overflow: hidden;
-    border: 2px solid var(--photo-ink-1);
-    border-radius: var(--radius-card);
-    pointer-events: none;
-  }
-
-  .kv-moment-loupe > span {
-    position: absolute;
-    background-size: 100% 100%;
+  .kv-hero:where([data-moment]) .kv-hero-scrim {
+    background-image:
+      linear-gradient(180deg, color-mix(in srgb, var(--photo-focus-ring) 84%, transparent) 0, color-mix(in srgb, var(--photo-focus-ring) 78%, transparent) var(--appbar-h), transparent calc(var(--appbar-h) + 72px)),
+      var(--photo-scrim-start);
   }
 
   .kv-moment-sentences {
@@ -309,51 +276,14 @@
     }
   }
 
-  .kv-moment-layer {
-    grid-area: 1 / 1;
-    min-width: 0;
-    min-height: 0;
-    opacity: 0;
-  }
-
-  .kv-moment-layer[data-shown] {
-    opacity: 1;
-  }
-
-  .kv-moment-layer .kv-photo {
-    width: 100%;
-    height: 100%;
-    background-color: transparent;
-  }
-
-  .kv-moment-layer .kv-photo img {
-    object-fit: cover;
-  }
-
   @media (prefers-reduced-motion: no-preference) {
-    :root:not([data-reduced-motion="true"]) .kv-moment-layer {
-      transition: opacity var(--dur-oxidise) var(--ease-inout);
-    }
-
-    :root:not([data-reduced-motion="true"]) .kv-moment-light {
-      transition-duration: var(--dur-dip);
-      transition-property: inset, width, height;
-      transition-timing-function: var(--ease-inout);
+    :root:not([data-reduced-motion="true"]) .kv-moment-reel {
+      transition: opacity var(--dur-dip) var(--ease-inout);
     }
   }
 
   @media print {
-    .kv-moment-layer {
-      transition: none !important;
-      opacity: 0;
-    }
-
-    .kv-moment-layer:last-of-type {
-      opacity: 1;
-    }
-
-    .kv-moment-light,
-    .kv-moment-loupe {
+    .kv-moment-reel {
       display: none;
     }
   }
@@ -373,6 +303,10 @@
     cursor: pointer;
   }
 
+  .kv-moment-strip {
+    display: none;
+  }
+
   .kv-moment-days {
     display: grid;
     width: 100%;
@@ -383,7 +317,7 @@
   }
 
   .kv-hero[data-moment] .kv-moment-days {
-    background-color: transparent;
+    background-color: color-mix(in srgb, var(--photo-focus-ring) 86%, transparent);
   }
 
   .kv-moment-links {
@@ -402,31 +336,91 @@
   }
 
   @media (max-width: 1023px) {
+    .kv-hero[data-moment] {
+      --kv-film-h: max(100svh, 640px);
+      --kv-strip-at: calc(var(--appbar-h) + 200px);
+    }
+
+    .kv-moment-film {
+      height: var(--kv-film-h);
+      inset-block-end: auto;
+      mask-image: linear-gradient(180deg, var(--ink-1) 72%, transparent);
+    }
+
+    .kv-moment-still img,
+    .kv-moment-reel {
+      object-position: 50% 0;
+    }
+
+    .kv-hero:where([data-moment]) .kv-hero-scrim {
+      height: var(--kv-film-h);
+      inset-block-end: auto;
+      background-image: linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--photo-focus-ring) 84%, transparent) 0,
+        color-mix(in srgb, var(--photo-focus-ring) 78%, transparent) calc(var(--kv-strip-at) - 164px),
+        transparent calc(var(--kv-strip-at) - 120px),
+        transparent calc(var(--kv-strip-at) - 60px),
+        color-mix(in srgb, var(--photo-focus-ring) 86%, transparent) calc(var(--kv-strip-at) - 8px),
+        color-mix(in srgb, var(--photo-focus-ring) 92%, transparent) calc(var(--kv-strip-at) + 180px),
+        var(--scrim-deep)
+      );
+    }
+
     .kv-hero[data-moment] .kv-hero-grid {
-      padding-top: calc(var(--appbar-h) + 16px);
+      padding-top: var(--kv-strip-at);
     }
 
-    .kv-hero[data-moment] .kv-hero-side {
-      display: contents;
+    .kv-hero[data-moment] .kv-hero-label .kv-moment-rail {
+      display: none;
     }
 
-    .kv-hero[data-moment] .kv-moment-plate {
-      order: -1;
-      width: auto;
-      margin-inline: calc(-1 * var(--space-4));
-      border-radius: 0;
+    .kv-moment-strip {
+      display: block;
+      margin: 0 0 14px;
+      color: var(--photo-ink-1);
+    }
+
+    .kv-moment-strip > p {
+      margin: 0 0 4px;
+    }
+
+    .kv-moment-strip .kv-steps > li {
+      border-top-color: color-mix(in srgb, var(--photo-ink-1) 40%, transparent);
+      color: var(--photo-ink-2);
+    }
+
+    .kv-moment-strip .kv-steps > li[aria-current="step"] {
+      border-top-color: var(--photo-ink-1);
+      color: var(--photo-ink-1);
+    }
+
+    .kv-moment-strip .kv-moment-play {
+      color: var(--photo-ink-1);
+    }
+
+    .kv-hero[data-moment] .kv-hero-kicker {
+      margin-bottom: 8px;
+    }
+
+    .kv-hero[data-moment] .kv-hero-dek {
+      margin-top: 14px;
+    }
+
+    .kv-hero[data-moment] .kv-hero-actions {
+      margin-top: 18px;
     }
   }
 
-  @media (max-width: 1023px) {
-    .kv-moment-label-credit {
-      display: none;
+  @media (max-width: 767px) {
+    .kv-hero[data-moment] {
+      --kv-strip-at: calc(3.5rem + 200px);
     }
   }
 
   @media (max-width: 639px) {
-    .kv-hero[data-moment] .kv-hero-grid {
-      padding-top: calc(3.5rem + var(--target) + 16px);
+    .kv-hero[data-moment] {
+      --kv-strip-at: calc(3.5rem + var(--target) + 146px);
     }
   }
 
@@ -434,46 +428,11 @@
     .kv-hero-side {
       width: 390px;
       justify-self: end;
-    }
-
-    .kv-hero[data-moment] .kv-hero-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 600px);
-    }
-
-    .kv-hero[data-moment] .kv-hero-side {
-      width: 100%;
       align-items: flex-end;
-    }
-
-    .kv-moment-card {
-      display: flex;
-      width: 100%;
-      max-width: min(600px, max(420px, calc((100svh - 560px) * var(--kv-ratio))));
-      flex-direction: column;
-    }
-
-    .kv-moment-caption {
-      display: none;
     }
 
     .kv-hero[data-moment] .kv-hero-grid {
       padding-bottom: 24px;
-    }
-
-    .kv-hero[data-moment] .kv-moment-days {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: center;
-      column-gap: 16px;
-      padding-top: 4px;
-      padding-bottom: 4px;
-    }
-
-    .kv-hero[data-moment] .kv-hero-label {
-      width: 100%;
-      border-start-start-radius: 0;
-      border-start-end-radius: 0;
     }
   }
 

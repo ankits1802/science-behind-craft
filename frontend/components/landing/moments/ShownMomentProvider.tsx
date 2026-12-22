@@ -3,10 +3,10 @@
 import { createContext, useContext, type ReactNode } from "react";
 
 import type { HeroMoments } from "@/components/landing/moments/heroMoment";
-import type { PhotoMoment } from "@/components/landing/moments/resolveMoment";
+import type { FilmMoment } from "@/components/landing/moments/resolveMoment";
 import { useShownMoment, type ShownMoment } from "@/components/landing/moments/useShownMoment";
 
-const ShownMomentContext = createContext<ShownMoment<PhotoMoment> | null>(null);
+const ShownMomentContext = createContext<ShownMoment<FilmMoment> | null>(null);
 
 const NO_MOMENTS: HeroMoments = { day: 0, slots: [] };
 
@@ -22,6 +22,6 @@ export function ShownMomentProvider({ hero = NO_MOMENTS, children }: { hero?: He
   );
 }
 
-export function useShown(): ShownMoment<PhotoMoment> | null {
+export function useShown(): ShownMoment<FilmMoment> | null {
   return useContext(ShownMomentContext);
 }

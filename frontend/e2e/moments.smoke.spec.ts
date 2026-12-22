@@ -8,7 +8,9 @@ import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width 
 import { smokeApiAddress } from "./smokeApi";
 
 const SLUGS = MOMENTS.map((moment) => moment.slug);
-const PHOTOS = MOMENTS.filter((moment) => moment.kind === "photos").map((moment) => moment.slug);
+const FILMS = MOMENTS.filter((moment) => moment.kind === "film");
+const FILM_SLUGS = FILMS.map((moment) => moment.slug);
+const CARD = "specimen-label";
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 
 test.describe.configure({ mode: "default", timeout: 180_000 });
@@ -39,13 +41,29 @@ async function openMoment(page: Page, slug: string): Promise<void> {
   await expect(hero(page)).not.toHaveAttribute("data-play", "loading");
 }
 
-test("each photograph moment plays once on its own and rests on its last step", async ({ browser }) => {
-  for (const slug of PHOTOS) {
+const rail = (page: Page, width: Width) => hero(page).getByTestId(width === DESKTOP ? CARD : "moment-strip");
+const stepsOf = (page: Page, width: Width) => rail(page, width).getByRole("list").getByRole("button");
+const reel = (page: Page) => hero(page).locator("video");
+
+async function hold(page: Page, at: number): Promise<void> {
+  await reel(page).evaluate((video: HTMLVideoElement, time) => {
+    video.pause();
+    video.currentTime = time;
+  }, at);
+  await expect.poll(() => reel(page).evaluate((video: HTMLVideoElement) => !video.seeking && video.readyState >= 2)).toBe(true);
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.waitForTimeout(800);
+}
+
+test("each film plays once on its own, without sound, and rests on its last step", async ({ browser }) => {
+  for (const slug of FILM_SLUGS) {
     const page = await opened(browser, DESKTOP, "light");
     await openMoment(page, slug);
-    const steps = hero(page).getByRole("list").getByRole("button");
-    await expect(steps.first()).toHaveAttribute("aria-pressed", "true");
-    await expect(steps.last()).toHaveAttribute("aria-pressed", "true", { timeout: 20_000 });
+    await expect(hero(page)).toHaveAttribute("data-play", "playing");
+    expect(await reel(page).evaluate((video: HTMLVideoElement) => video.muted)).toBe(true);
+    await expect(stepsOf(page, DESKTOP).first()).toHaveAttribute("aria-pressed", "true");
+    await expect.poll(() => reel(page).evaluate((video: HTMLVideoElement) => video.ended), { timeout: 40_000 }).toBe(true);
+    await expect(stepsOf(page, DESKTOP).last()).toHaveAttribute("aria-pressed", "true");
     await expect(hero(page).getByRole("button", { name: "Play" })).toHaveAttribute("aria-pressed", "false");
     await page.context().close();
   }
@@ -53,26 +71,23 @@ test("each photograph moment plays once on its own and rests on its last step", 
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    test(`pictures of every photograph moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
+    test(`pictures of every film moment at ${width.viewport.width} in ${scheme}`, async ({ browser }, testInfo) => {
       const page = await opened(browser, width, scheme);
-      for (const slug of PHOTOS) {
+      for (const { slug, steps } of FILMS) {
         await openMoment(page, slug);
-        const pause = hero(page).getByRole("button", { name: "Pause" });
-        if (await pause.isVisible()) await pause.click();
-        const steps = hero(page).getByRole("list").getByRole("button");
-        for (const [index, step] of (await steps.all()).entries()) {
-          await step.click();
-          await page.evaluate(() => window.scrollTo(0, 0));
-          await page.waitForTimeout(1_700);
-          await keep(page, testInfo, `${slug}-${width.viewport.width}-${scheme}-step-${index + 1}`);
+        await expect(reel(page)).toHaveAttribute("data-uncovered", "");
+        const name = `${slug}-${width.viewport.width}-${scheme}`;
+        const moments = { start: 0.4, middle: steps[1].still, end: steps[2].still };
+        for (const [part, at] of Object.entries(moments)) {
+          await hold(page, at);
+          await keep(page, testInfo, `${name}-${part}`);
         }
-        if (width === DESKTOP) {
-          await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
-          await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
-        } else {
-          await expect(page.getByTestId("moment-caption")).toBeInViewport({ ratio: 1 });
-        }
-        await hero(page).screenshot({ path: testInfo.outputPath(`${slug}-${width.viewport.width}-${scheme}-whole.png`) });
+        await expect(stepsOf(page, width).last()).toHaveAttribute("aria-pressed", "true");
+        await stepsOf(page, width).first().click();
+        await expect(stepsOf(page, width).first()).toHaveAttribute("aria-pressed", "true");
+        await expect(hero(page).getByRole("link", { name: "Explore the crafts" })).toBeInViewport({ ratio: 1 });
+        if (width === DESKTOP) await expect(page.getByTestId("moment-days")).toBeInViewport({ ratio: 1 });
+        await hero(page).screenshot({ path: testInfo.outputPath(`${name}-whole.png`) });
       }
       await page.context().close();
     });
@@ -97,18 +112,22 @@ for (const width of WIDTHS) {
 
   test(`pictures at rest under reduced motion and with no script at ${width.viewport.width}`, async ({ browser }, testInfo) => {
     const still = await opened(browser, width, "light", { reducedMotion: "reduce" });
-    for (const slug of PHOTOS) {
+    for (const slug of FILM_SLUGS) {
       await openMoment(still, slug);
-      await expect(hero(still).getByRole("list").getByRole("button").last()).toHaveAttribute("aria-pressed", "true");
+      await expect(hero(still)).toHaveAttribute("data-play", "still");
+      await expect(reel(still)).toHaveCount(0);
+      await expect(stepsOf(still, width).last()).toHaveAttribute("aria-pressed", "true");
       await keep(still, testInfo, `${slug}-${width.viewport.width}-reduced-motion`);
+      await stepsOf(still, width).first().click();
+      await expect(hero(still).getByTestId("moment-film").getByRole("img")).toHaveCount(1);
     }
     await still.context().close();
     const printed = await opened(browser, width, "light");
-    await openMoment(printed, PHOTOS[0]);
+    await openMoment(printed, FILM_SLUGS[0]);
     await printed.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await printed.emulateMedia({ media: "print" });
-    await expect(hero(printed).getByRole("list").getByRole("button").last()).toHaveAttribute("aria-pressed", "true");
-    await keep(printed, testInfo, `${PHOTOS[0]}-${width.viewport.width}-print`);
+    await expect(hero(printed).locator(".kv-hero-label .kv-moment-step").last()).toHaveAttribute("aria-pressed", "true");
+    await keep(printed, testInfo, `${FILM_SLUGS[0]}-${width.viewport.width}-print`);
     await printed.context().close();
     const bare = await opened(browser, width, "light", { javaScriptEnabled: false });
     const pictures: string[] = [];
@@ -117,8 +136,7 @@ for (const width of WIDTHS) {
     });
     await bare.goto("/");
     if (await hero(bare).getAttribute("data-moment")) {
-      expect(pictures.filter((path) => path.includes("/monographs/"))).toHaveLength(1);
-      expect(pictures.filter((path) => path.includes("/landing/"))).toEqual([]);
+      expect(pictures.filter((path) => path.includes("/landing/"))).toEqual([expect.stringMatching(/\/landing\/film\/.+-3\.webp$/)]);
     }
     await keep(bare, testInfo, `${(await hero(bare).getAttribute("data-moment")) ?? "Kutch-Ajrakh"}-${width.viewport.width}-no-script`);
     await bare.context().close();
@@ -127,7 +145,7 @@ for (const width of WIDTHS) {
 
 test("previous and next keep focus on the pressed control and announce the moment", async ({ browser }) => {
   const page = await opened(browser, DESKTOP, "light");
-  await openMoment(page, PHOTOS[0]);
+  await openMoment(page, FILM_SLUGS[0]);
   for (const name of ["Next moment", "Next moment", "Previous moment", "Next moment", "Next moment"]) {
     const shown = await hero(page).getByTestId("specimen-label").getByRole("paragraph").nth(1).textContent();
     const control = page.getByRole("button", { name });

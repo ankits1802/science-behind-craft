@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { statSync } from "node:fs";
 import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
@@ -11,8 +11,10 @@ import { Landing } from "@/components/landing/Landing";
 import { LANDING_CRAFT_SLUG, emptyLanding, landingContent } from "@/components/landing/landingContent";
 import { heroMoments } from "@/components/landing/moments/heroMoment";
 import { momentView } from "@/components/landing/moments/momentLinks";
-import { MOMENTS, type PhotoDefinition } from "@/components/landing/moments/momentList";
-import { claimIdsOf, creditLine, frameOf, photoMoment } from "@/components/landing/moments/resolveMoment";
+import { FILM_FORMATS, filmFile, stillFile, type FilmShape } from "@/components/landing/moments/filmFiles";
+import { stepAt } from "@/components/landing/moments/filmSteps";
+import { MOMENTS, WAITING_MOMENTS, type FilmDefinition } from "@/components/landing/moments/momentList";
+import { claimIdsOf, filmMoment } from "@/components/landing/moments/resolveMoment";
 import type { CraftPage } from "@/lib/craftPageContract";
 import { indiaDay, momentOfDay, nextWhole } from "@/lib/momentDay";
 
@@ -20,13 +22,17 @@ import { rawPage } from "./craftPageFixture";
 import { momentPage } from "./momentFixtures";
 import { FRONTEND } from "./moduleGraph";
 
-const PHOTOS = MOMENTS.filter((moment): moment is PhotoDefinition => moment.kind === "photos");
+const FILMS = MOMENTS.filter((moment): moment is FilmDefinition => moment.kind === "film");
+const PREPARED = [...FILMS, ...WAITING_MOMENTS];
+const MEGABYTE = 1_000_000;
+const MOST_BYTES: Record<FilmShape, number> = { desktop: 4 * MEGABYTE, phone: 1.5 * MEGABYTE };
+const SHAPES = Object.keys(MOST_BYTES) as FilmShape[];
 const AJRAKH = landingContent(rawPage(), (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
 const SENTENCE = "Dense smoke in the sealed space turns the pottery deep black.";
 
 const OWN_SOURCE = "00000000-0000-4000-8000-0000000000aa";
 
-function pageFor(definition: PhotoDefinition, level = "PROVISIONAL"): CraftPage {
+function pageFor(definition: FilmDefinition, level = "PROVISIONAL"): CraftPage {
   const base = rawPage();
   const cited = base.claims.find((claim) => claim.citations.length > 0)!;
   const source = { ...base.sources[0], id: OWN_SOURCE };
@@ -36,7 +42,7 @@ function pageFor(definition: PhotoDefinition, level = "PROVISIONAL"): CraftPage 
 }
 
 const reading = (broken: readonly string[] = []) => async (slug: string) => {
-  const definition = PHOTOS.find((entry) => entry.slug === slug);
+  const definition = FILMS.find((entry) => entry.slug === slug);
   return definition && !broken.includes(slug) ? pageFor(definition) : null;
 };
 
@@ -62,31 +68,35 @@ test("a moment that is not whole gives way to the next one that is, either way r
   expect(nextWhole([1, 3], 0, even)).toBe(-1);
 });
 
-test("every moment's step shows a photograph on file, with a licence that allows showing it", () => {
+test("every moment is a film on file with a still for each step, light enough to follow the first screen", () => {
   expect(MOMENTS[0]).toMatchObject({ kind: "vat", slug: "Kutch-Ajrakh" });
-  expect(new Set(MOMENTS.map((moment) => moment.slug)).size).toBe(MOMENTS.length);
-  for (const definition of PHOTOS) {
-    const moment = photoMoment(pageFor(definition), definition);
-    expect(moment?.steps, definition.slug).toHaveLength(3);
-    for (const step of moment!.steps) {
-      expect(existsSync(join(FRONTEND, "public", step.src)), step.src).toBe(true);
-      expect(step.credit).not.toMatch(/\bND\b/);
-      expect(step.alt.length).toBeGreaterThan(10);
+  expect(new Set([...MOMENTS, ...WAITING_MOMENTS].map((moment) => moment.slug)).size).toBe(MOMENTS.length + WAITING_MOMENTS.length);
+  const bytes = (file: string) => statSync(join(FRONTEND, "public", file)).size;
+  for (const { folder, steps } of PREPARED) {
+    expect(steps, folder).toHaveLength(3);
+    for (const shape of SHAPES) {
+      for (const { extension } of FILM_FORMATS) expect(bytes(filmFile(folder, shape, extension)), `${folder} ${shape} ${extension}`).toBeLessThan(MOST_BYTES[shape]);
+      for (const index of steps.keys()) expect(bytes(stillFile(folder, shape, index)), `${folder} ${shape} still ${index}`).toBeGreaterThan(0);
     }
   }
-  expect(creditLine({ files: [], shows: "", author: "A", licence: "CC BY-SA 4.0", source: "", changes: "cropped" })).toBe("A, CC BY-SA 4.0, cropped");
 });
 
-test("a moment without its stored fact, with only a hypothesis, or with an ND or missing picture is not whole", () => {
-  const definition = PHOTOS[0];
+test("a film's step is the last one begun, and each step's still lies inside it", () => {
+  for (const { folder, steps } of PREPARED) {
+    expect(steps.map((step) => stepAt(steps, step.from)), folder).toEqual([0, 1, 2]);
+    expect(steps.map((step) => stepAt(steps, step.still)), folder).toEqual([0, 1, 2]);
+  }
+  expect(stepAt(FILMS[0].steps, 600)).toBe(2);
+});
+
+test("a moment without its stored fact, or with only a hypothesis, is not whole", () => {
+  const definition = FILMS[0];
   const page = pageFor(definition);
-  expect(photoMoment(null, definition)).toBeNull();
-  expect(photoMoment({ ...page, claims: [] }, definition)).toBeNull();
-  expect(photoMoment(pageFor(definition, "HYPOTHESIS"), definition)).toBeNull();
-  expect(photoMoment({ ...page, sources: [] }, definition)).toBeNull();
-  const nd = Object.fromEntries(Object.entries(definition.credits).map(([key, record]) => [key, { ...record, licence: "CC BY-ND 4.0" }]));
-  expect(photoMoment(page, { ...definition, credits: nd })).toBeNull();
-  expect(photoMoment(page, { ...definition, credits: {} })).toBeNull();
+  expect(filmMoment(page, definition)?.steps).toHaveLength(3);
+  expect(filmMoment(null, definition)).toBeNull();
+  expect(filmMoment({ ...page, claims: [] }, definition)).toBeNull();
+  expect(filmMoment(pageFor(definition, "HYPOTHESIS"), definition)).toBeNull();
+  expect(filmMoment({ ...page, sources: [] }, definition)).toBeNull();
 });
 
 const slot = (slug: string, whole = true) => ({ slug, name: slug, whole, moment: null });
@@ -108,8 +118,8 @@ test("every moment is read for the day in India, and a broken one is not whole",
   expect(hero.day).toBe(20809);
   expect(hero.slots.map((entry) => [entry.slug, entry.whole])).toEqual(MOMENTS.map((moment) => [moment.slug, true]));
   expect(hero.slots[0].moment).toBeNull();
-  const broken = await heroMoments({ content: AJRAKH, at, readPage: reading([PHOTOS[0].slug]) });
-  expect(broken.slots.find((entry) => entry.slug === PHOTOS[0].slug)?.whole).toBe(false);
+  const broken = await heroMoments({ content: AJRAKH, at, readPage: reading([FILMS[0].slug]) });
+  expect(broken.slots.find((entry) => entry.slug === FILMS[0].slug)?.whole).toBe(false);
   const none = await heroMoments({ content: emptyLanding(), at, readPage: async () => null });
   expect(none.slots.some((entry) => entry.whole)).toBe(false);
 });
@@ -121,17 +131,19 @@ const shownOn = async (index: number) => {
   return { markup, section: markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0] };
 };
 
-test("a photograph moment is drawn at rest with its cited sentence, one picture and the way to other days", async () => {
+test("a film moment is drawn at rest with its cited sentence, one picture and the way to other days", async () => {
   const { markup, section } = await shownOn(1);
-  expect(section).toContain(`data-moment="${PHOTOS[0].slug}"`);
+  expect(section).toContain(`data-moment="${FILMS[0].slug}"`);
   expect(section).toContain(SENTENCE);
   expect(section).toContain("kv-cite");
   expect(section.match(/<img/g)).toHaveLength(1);
   expect(section).toMatch(/aria-current="step"[^>]*>(?:(?!<\/li>)[\s\S])*Deep black/);
-  expect(section).toContain(`href="/?moment=${PHOTOS[0].slug}"`);
+  expect(section).toContain(`href="/?moment=${FILMS[0].slug}"`);
   expect(section).toContain("Previous moment");
   expect(section).toContain("Next moment");
   expect(section).not.toContain("vat-tint");
+  expect(section).not.toContain("<video");
+  expect(section).toContain(FILMS[0].film.source);
   expect(markup.match(/<h1/g)).toHaveLength(1);
 });
 
@@ -142,31 +154,9 @@ test("the vat moment keeps its citations among the other days", async () => {
   expect(section).toContain("Next moment");
 });
 
-function jpegSize(path: string): [number, number] {
-  const bytes = readFileSync(path);
-  for (let at = 2; at < bytes.length; at += 2 + bytes.readUInt16BE(at + 2)) {
-    const marker = bytes[at + 1];
-    if (marker >= 0xc0 && marker <= 0xc3) return [bytes.readUInt16BE(at + 7), bytes.readUInt16BE(at + 5)];
-  }
-  throw new Error(`${path} states no size`);
-}
-
-test("a moment's stills have the sizes recorded for them and share a shape", () => {
-  for (const definition of PHOTOS) {
-    for (const step of definition.steps) {
-      const file = definition.credits[step.picture].files.find((name) => name.includes("-960."))!;
-      expect(jpegSize(join(FRONTEND, "public", "monographs", definition.folder, "img", file)), step.picture).toEqual([...step.size]);
-    }
-    const steps = definition.steps.map((step) => ({ width: step.size[0], height: step.size[1] }));
-    const frame = frameOf(steps);
-    for (const step of steps) expect(Math.abs(step.width / step.height / frame.ratio - 1), definition.slug).toBeLessThan(0.15);
-    expect(frame.width).toBeLessThanOrEqual(Math.min(...steps.map((step) => step.width)));
-  }
-});
-
 test("every moment is whole from the stored facts the smoke run serves", () => {
-  for (const definition of PHOTOS) {
-    const moment = photoMoment(momentPage(definition.slug), definition);
+  for (const definition of PREPARED) {
+    const moment = filmMoment(momentPage(definition.slug), definition);
     expect(moment?.sentences.map((sentence) => sentence.id), definition.slug).toEqual(claimIdsOf(definition));
   }
   const ajrakh = landingContent(momentPage(LANDING_CRAFT_SLUG), (key) => curatedClaimId(LANDING_CRAFT_SLUG, key));
