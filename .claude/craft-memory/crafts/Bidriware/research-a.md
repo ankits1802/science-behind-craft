@@ -6,7 +6,7 @@
 |---|---|
 | Published | `g03-01` (`1c2ec800`), `g08-01` (`a54d3409`), `g08-02` (`67f51d1a`), `g08-03` (`9eaddc25`), `g08-04` (`56fef9d7`), `g08-05` (`9f1f3308`), `g09-01` (`5a28f77b`), `g10-01` (`2e906c8d`), `g10-02` (`b4b2585b`), `g10-03` (`ab94cf52`), `g10-04` (`eb4c1d22`), `g10-08` (`8cc41f0e`), `g19-01` (`09f2cc25`), `g21-01` (`0bfaf08e`) |
 | Waiting | `g10-05` (`9bc9dc34`): SUPPORT, the sentence says "no elements" and its quotes hold no plain negation. `g10-07` (`5a403930`): SUPPORT, no quote says the finds were by X-ray fluorescence. Both need a better quote or a narrower sentence |
-| Refused | `g08-06`: NOVELTY, too general; drop it. `g10-06` ("still a mystery"): SUPPORT (no quote says box and disc, or that it is a journal paper) and NOVELTY. It is the page's firmest open verdict, so send it again, narrowed |
+| Refused | `g08-06`: NOVELTY, too general; drop it. `g10-06` ("still a mystery"): SUPPORT (no quote says box and disc, or that it is a journal paper) and NOVELTY. NOVELTY read the model in `g08-05` as already implying the question is open, so a reworded fact may fail again |
 
 ## What the sources say on why bidri is black
 
@@ -19,7 +19,7 @@ No source settles it. Four accounts stand, all to be told as proposals:
 | Copper oxides CuO and Cu2O | Varma's thesis | asserted, but CuO is only rarely found (La Niece) or in traces (Rolla) |
 | Unidentified amorphous phases | La Niece and Martin 1987 | suggested, then superseded by La Niece 2015 |
 
-The V&A journal paper (Beardmore, Martin, McPhail, Chater, 2007) ends with "there is still a mystery".
+The V&A journal paper (Beardmore, Martin, McPhail, Chater, 2007) ends with "still a mystery", but no published fact carries that yet (`g10-06` was refused). Do not print it until one does.
 
 ## Works
 
@@ -135,7 +135,7 @@ Already held and quoted again: Varma's thesis, Rolla 2023, RUHS 2024, the 1987 a
 
 `g15-01` carries a quote I mistyped (not in the paper), so the QUOTES gate should refuse it. `g15-01b` replaces it. If `g15-01` is ever published, retract it.
 
-**Sources added to held facts** (`propose_source`, La Niece 2015): `b0a25287`, `f4adfe25`, `056c39e4`. Refused as already quoted word for word: `5704d0a9`, `45b5356c`, `764eedf7`.
+**Sources added to held facts** (`propose_source`, La Niece 2015): `b0a25287`, `f4adfe25`, `056c39e4`. Refused because the same words are already cited, from the thesis's copy: `5704d0a9`, `45b5356c`, `764eedf7`. Not tried: `4f87f22d`, `49b157d5`, `26f84a7a`.
 
 ## Pairs for `fig-differ`
 
@@ -155,6 +155,10 @@ RUHS also contradicts itself on tobacco (37 non-users in Table 2, 12 in the disc
 ## Corrections for the lead
 
 - **G01 in research-gaps.md:** the thesis's lines 270 to 383 are its literature survey, mostly copied almost word for word from La Niece 2015, Table 1.1 included. The dips of a pure zinc sheet, of the sheet with copper sulphate and of the 4% alloy, and the "amorphous" copper, stand in that survey too but not in La Niece 2015; their first source was not traced (perhaps La Niece and Martin 1987). None is the thesis's own test. La Niece 2015 says the patina does not form on pure zinc, and that her own discs were about 7% copper. Never count the thesis and La Niece as two witnesses for `5704d0a9`, `45b5356c`, `056c39e4`, `764eedf7`, `4f87f22d`, `49b157d5`, `f4adfe25`, `26f84a7a`, `b0a25287`.
+- **`5704d0a9` joins two experiments.** The depth of 3 to 10 µm was measured on La Niece's discs, cast to about 7% copper, whose bare surface read about 4%. The "specially prepared alloy" with 4% copper is another paragraph of the thesis's survey. Reword the fact before `fig-thin` draws it; do not add La Niece as its source as it stands.
+- `4f87f22d` and `49b157d5` say "An IIT Madras thesis says", but the words are La Niece 2015's: credit her.
+- `g06-05`: the thesis works out its 0.1 and 0.27 A/cm² as if the alloy were all zinc.
+- Craddock 2015 (IJHS): I gave the subtitle "Continuity and Innovation" from memory. Check the title before it is cited.
 - The thesis's own work: the four substitute baths, the nitrate steps, weight loss, the potential, the EDAX tables, XRD and FTIR comparisons.
 - Rolla's Table 3 (used against unused clay) is misaligned in the text: quote no value without the page image. Rolla lists no nitrogen for the clay; Gairola did find nitrate.
 - The site records the V&A paper as 2010 with authors "Victoria, Albert Museum, Online Museum, Web Team". It is Beardmore, Martin, McPhail and Chater, 2007: correct the source record before it is cited on the page.
@@ -181,8 +185,17 @@ RUHS also contradicts itself on tobacco (37 non-users in Table 2, 12 in the disc
 ## For the owner
 
 - Closed papers, no lawful open copy found: Khan 2025 (10.1016/j.jics.2025.102204); Mulik 2022, on variable pH and the patina's stability (10.1016/j.inoche.2022.110314); Craddock 2005, Enigmas of Bidri (10.1179/174329305X64286); La Niece and Martin 1987, full text.
+- Also closed or not found open: Craddock 2006 (10.1201/9781003423874-30); Bidriware Brilliance 2025 (10.1007/s40962-025-01622-7); Stronge 1993.
+- Page images of Gairola 1956, pp. 116 to 118, for the damaged decimals.
+- Measurements nobody has published: good against spent fort soil (G16), why silver stays bright in the bath (G07), fume and lead exposure in a workshop (G23), the wall thickness of a vessel (G11).
 - Rolla's Table 3 and figures: a clean copy or the authors' data.
 - Permission for any figure from La Niece 2015 (all rights reserved) or the V&A paper.
+
+## Lessons from the gates
+
+- Framing is judged as a claim: "a journal paper", "by X-ray fluorescence", "one historian of metals writes" each need a quote, or leave them out.
+- A sentence with "no" or "not" needs a quote with a plain negation.
+- 4 of the 18 seen did not publish, and several queued sentences are framed the same way, so expect more.
 
 ## Tools
 
