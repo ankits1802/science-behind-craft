@@ -1,6 +1,6 @@
 # Bidriware: research lane C, the living workshop (keys `bdr-c-`)
 
-23 December 2026, first wave, finished. 113 facts sent: 86 published, 11 refused, 2 waiting for a reviewer. The keys carry the gap number, with `bdr-c-` before them.
+23 December 2026, first wave, finished. 113 facts sent: 98 published, 13 refused, 2 waiting for a reviewer. The keys carry the gap number, with `bdr-c-` before them.
 
 Every claim was tested against its quotes with read_source's statement check before it was sent, often several facts' claims in one grouped statement. In ten facts the final wording or quotes differ a little from the tested ones and were not tested again: g51-03, g55-01, g58-02, g58-08, g58-12, g59-01, g67-03, g68-25, g71-12 and g74-04.
 
@@ -109,20 +109,20 @@ Two source titles were typed from memory and are not the works' own: "Ancient ar
 | g57-03 | G57 | DESIGN | The National | #work fig-now | Rauf's workshop keeps pictures and patterns so as to repeat pieces. | `0d8d70fd-7fa0-4dca-8532-ab9734375996` | waiting |
 | g75-07 | G75 | ECOLOGY | PSA | #soil fig-no-fort | RuTAG, IIT Madras: a lab-treated compound in place of the fort's clay-sand. | `b67fb2cd-22cc-419d-ba6b-928d9a0e9f18` | published |
 | g66-05 | G66 | POLICY | SpicyIP | #market fig-real, #towns | GI authorised users: Karnataka artisans only, Hyderabad left out. | `d2283681-0793-4061-89bf-a73c837689ff` | published |
-| g65-01 | G65 | ECONOMICS | Census monograph | #market fig-societies | Mumtaz: sales Rs 28,952.48 in 1959-60, 49,893.16 in 1963-64, 31,928.39 in 1964-65; production down from 49,513 to 32,870. | `1c0c7f73-f1c8-400a-8f82-2986536e2642` | queued |
-| g65-02 | G65 | ECONOMICS | Census monograph | #market fig-societies | Gulisthan: production Rs 28,250 in 1958-59, 42,951.93 in 1963-64, 25,230 in 1964-65, with the sales of each year. | `90e080d9-5ea9-48a7-acd8-f445766f4a81` | queued |
-| g69-01 | G69 | ECONOMICS | Census monograph | #makers fig-hands | Pay at Bidar: Rs 60-70 designing and engraving, 40-50 filing and buffing, 30-40 moulding and casting. | `df981009-5597-41d6-9b9f-8ce510417f3f` | queued |
-| g69-02 | G69 | ECONOMICS | Census monograph | #makers fig-hands | Bidar societies, working capital Rs 45,000, worked in practice as proprietary concerns. | `4b817380-188e-4639-a47a-8cb3b0847c7b` | queued |
-| g56-02 | G56 | MATERIALS | Census monograph | #casting fig-furnace | Spent railway coal, picked up by poor women and sold at 50 paise a basket. | `264d28ad-f155-4b81-baba-06c931767698` | queued |
-| g56-03 | G56 | MATERIALS | Census monograph | #casting fig-furnace | Coal once burnt in railway engines, because it does not emit smoke. | `ef838042-0424-48c3-bc07-d592f90aa11a` | queued |
-| g51-03 | G51 | ECONOMICS | Census monograph | #alloy fig-zinc-road | Metal: controlled rate about Rs 3.00 a kg, market Rs 4.50 to 4.75. | `40abb50a-6af7-4c84-954f-bf1e049bf148` | queued |
-| g51-04 | G51 | ECONOMICS | Census monograph | #alloy fig-zinc-road | February 1966: 500 kg to each society, hardly enough for 1 or 2 months. | `228bd92a-a029-409b-9b83-580477ff99c6` | queued |
-| g59-03 | G59 | MATERIALS | Census monograph | #tools fig-file-life, fig-kalams | A file lasted about a month and cost Rs 1.50 to 18.00; used-up files became scrapers and chisels. | `96283a99-0db5-46bb-aa96-5abbedb5a4a8` | queued |
-| g63-02 | G63 | ECONOMICS | Census monograph | #market fig-cost | Three small pieces: engraving Rs 4.00, 8.00, 7.00 of Rs 12.95, 22.50, 19.25. | `bd377837-b569-41de-9520-eedf06a47d7c` | queued |
-| g55-01 | G55 | PROCESS | Census monograph | #casting fig-flask | The worker stands upon the box while pouring. | `fcf75475-2947-4d0e-9858-d81e675c357a` | queued |
-| g58-12 | G58 | PROCESS | Census monograph | #bench fig-wire | Drawn wire is heated on a charcoal hearth and beaten slightly to keep its size. | `7ed8a3c6-cec8-40f4-a071-d01acc55f484` | queued |
-| g69-03 | G69 | SOCIETY | Census monograph | #makers fig-hands | Hyderabad societies: from 9 a.m., Friday off, paid overtime at night and on holidays. | `0204e23e-a5ce-4db9-b2fd-55294ced8fd0` | queued |
-| g49-04 | G49 | HISTORY | Census monograph | #makers | It is said that a few expert craftsmen went to Pakistan at partition and set up works. | `d6a10464-eff9-4460-a956-d321597d688e` | queued |
+| g65-01 | G65 | ECONOMICS | Census monograph | #market fig-societies | Mumtaz: sales Rs 28,952.48 in 1959-60, 49,893.16 in 1963-64, 31,928.39 in 1964-65; production down from 49,513 to 32,870. | `1c0c7f73-f1c8-400a-8f82-2986536e2642` | published |
+| g65-02 | G65 | ECONOMICS | Census monograph | #market fig-societies | Gulisthan: production Rs 28,250 in 1958-59, 42,951.93 in 1963-64, 25,230 in 1964-65, with the sales of each year. | `90e080d9-5ea9-48a7-acd8-f445766f4a81` | published |
+| g69-01 | G69 | ECONOMICS | Census monograph | #makers fig-hands | Pay at Bidar: Rs 60-70 designing and engraving, 40-50 filing and buffing, 30-40 moulding and casting. | `df981009-5597-41d6-9b9f-8ce510417f3f` | published |
+| g69-02 | G69 | ECONOMICS | Census monograph | #makers fig-hands | Bidar societies, working capital Rs 45,000, worked in practice as proprietary concerns. | `4b817380-188e-4639-a47a-8cb3b0847c7b` | published |
+| g56-02 | G56 | MATERIALS | Census monograph | #casting fig-furnace | Spent railway coal, picked up by poor women and sold at 50 paise a basket. | `264d28ad-f155-4b81-baba-06c931767698` | published |
+| g56-03 | G56 | MATERIALS | Census monograph | #casting fig-furnace | Coal once burnt in railway engines, because it does not emit smoke. | `ef838042-0424-48c3-bc07-d592f90aa11a` | refused |
+| g51-03 | G51 | ECONOMICS | Census monograph | #alloy fig-zinc-road | Metal: controlled rate about Rs 3.00 a kg, market Rs 4.50 to 4.75. | `40abb50a-6af7-4c84-954f-bf1e049bf148` | published |
+| g51-04 | G51 | ECONOMICS | Census monograph | #alloy fig-zinc-road | February 1966: 500 kg to each society, hardly enough for 1 or 2 months. | `228bd92a-a029-409b-9b83-580477ff99c6` | published |
+| g59-03 | G59 | MATERIALS | Census monograph | #tools fig-file-life, fig-kalams | A file lasted about a month and cost Rs 1.50 to 18.00; used-up files became scrapers and chisels. | `96283a99-0db5-46bb-aa96-5abbedb5a4a8` | published |
+| g63-02 | G63 | ECONOMICS | Census monograph | #market fig-cost | Three small pieces: engraving Rs 4.00, 8.00, 7.00 of Rs 12.95, 22.50, 19.25. | `bd377837-b569-41de-9520-eedf06a47d7c` | published |
+| g55-01 | G55 | PROCESS | Census monograph | #casting fig-flask | The worker stands upon the box while pouring. | `fcf75475-2947-4d0e-9858-d81e675c357a` | published |
+| g58-12 | G58 | PROCESS | Census monograph | #bench fig-wire | Drawn wire is heated on a charcoal hearth and beaten slightly to keep its size. | `7ed8a3c6-cec8-40f4-a071-d01acc55f484` | refused |
+| g69-03 | G69 | SOCIETY | Census monograph | #makers fig-hands | Hyderabad societies: from 9 a.m., Friday off, paid overtime at night and on holidays. | `0204e23e-a5ce-4db9-b2fd-55294ced8fd0` | published |
+| g49-04 | G49 | HISTORY | Census monograph | #makers | It is said that a few expert craftsmen went to Pakistan at partition and set up works. | `d6a10464-eff9-4460-a956-d321597d688e` | published |
 
 ## Facts by chapter
 
@@ -132,20 +132,20 @@ Each fact is counted once, at its first chapter. The target is the chapter's sen
 |---|---|---|---|
 | `#work` | 6 | 4 | 34 |
 | `#inlay` | 5 | 4 | 30 |
-| `#alloy` | 2 | 0 | 58 |
+| `#alloy` | 2 | 2 | 58 |
 | `#black` | 4 | 4 | 41 |
 | `#why` | 1 | 0 | 34 |
 | `#soil` | 11 | 9 | 61 |
-| `#casting` | 6 | 2 | 28 |
+| `#casting` | 6 | 4 | 28 |
 | `#bench` | 4 | 1 | 50 |
-| `#tools` | 4 | 3 | 20 |
+| `#tools` | 4 | 4 | 20 |
 | `#keeping` | 1 | 1 | 34 |
 | `#bidar` | 4 | 4 | 62 |
 | `#origins` | 4 | 4 | 80 |
 | `#towns` | 1 | 1 | 34 |
-| `#market` | 15 | 11 | 50 |
+| `#market` | 15 | 14 | 50 |
 | `#body` | 2 | 1 | 24 |
-| `#makers` | 42 | 36 | 52 |
+| `#makers` | 42 | 40 | 52 |
 | `#reading` | 1 | 1 | 110 |
 | `#sources` | 0 | 0 | 43 |
 
@@ -156,7 +156,7 @@ About 23 works not cited for Bidriware before this lane: Deccan Herald 2011, 201
 ## Gaps closed
 
 - **G52, G53, G54, G57, G62, G64, G66, G68, G71, G75** have witnesses. G75 covers access to the fort's soil and its substitute; no source says where spent bath or soil goes.
-- **G60** has one fact on care. **G67** has a claim of eye trouble and a maker's denial of harm from dust and fumes.
+- **G60** has one fact on care. **G67** has a maker's denial of harm from dust and fumes; the claim of eye trouble was refused.
 - **G59 and G58**, from the census and from the Kannada book of 2016: the kit, the wax, the chisel's edge, the draw plate.
 - **G74**: castor oil and resin in the mould, groundnut or coconut oil at the end.
 - **G51, G55 (in part), G56, G63, G65, G69**, from the census. `fig-societies` now has both societies' years.
@@ -170,7 +170,7 @@ About 23 works not cited for Bidriware before this lane: Deccan Herald 2011, 201
 - **G61**, the rains and the bench: one web search and every maker's page read; no source ties them. A figure on rain at the bench must fall back to the climate and to the sheltered soil.
 - **G72**, the stamp's artist: India Post's pages did not open; StampData is for members, Colnect gave no list text.
 - **G70**, Urdu, Hindi and Telugu: Telugu Wikipedia titles the craft బిద్రీ కళ and Kannada ಬಿದ್ರಿ ಕಲೆ; no citable source read in Urdu or Hindi script.
-- **G67**: no medical study of bidri workers found.
+- **G67**: this lane found no study of eyes, lungs or metals in bidri workers. The page's oral health survey of 80 workers and its line on exposure to metals came from elsewhere.
 
 ## Conflicts between sources (`fig-differ`)
 
@@ -193,7 +193,7 @@ About 23 works not cited for Bidriware before this lane: Deccan Herald 2011, 201
 
 ## Refused and waiting
 
-- **Refused**, all by the NOVELTY gate and none for a missing quote: g49-02, g53-02, g54-04, g57-01, g57-02, g58-05, g64-06, g67-03, g68-04, g72-08, g75-04. For g67-03 (eye trouble), g53-02 (sunlight and nitrate) and g68-04 (four kinds of artisan, women as inlayers) the gate's own reason says the detail is new, so a reviewer may want to look at them. They were not sent again. `fig-exposure` has only the maker's denial until eye trouble is accepted.
+- **Refused**, all by the NOVELTY gate and none for a missing quote: g49-02, g53-02, g54-04, g57-01, g57-02, g58-05, g64-06, g67-03, g68-04, g72-08, g75-04. For g67-03 (eye trouble), g53-02 (sunlight and nitrate) and g68-04 (four kinds of artisan, women as inlayers) the gate's own reason says the detail is new, so a reviewer may want to look at them. They were not sent again. From this lane `fig-exposure` has only the maker's denial until eye trouble is accepted.
 - **Waiting**: g56-01 (the quote names the musa but does not call it a crucible) and g57-03 (patterns kept "in the workshops", not tied to Rauf's).
 - The 14 census facts were sent in the places left by these, so that the wave stays within 100 facts that can stand.
 
