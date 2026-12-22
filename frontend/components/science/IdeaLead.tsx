@@ -22,7 +22,7 @@ export function IdeaLead({ idea, figure }: { idea: IdeaView; figure: ScienceFigu
     <figure className="grid max-w-3xl min-w-0 gap-2" data-testid="science-photograph">
       <CraftPhoto craft={idea.picture} role="masthead" priority className="aspect-[16/9]" />
       <figcaption className="font-ui text-caption text-ink-3">
-        {idea.picture.photograph ? `${idea.picture.photograph.alt}. ` : null}
+        {idea.picture.photograph ? `${idea.picture.photograph.alt.replace(/\.$/, "")}. ` : null}
         {idea.picture.name}. {photoLine(idea.picture)}
       </figcaption>
     </figure>
