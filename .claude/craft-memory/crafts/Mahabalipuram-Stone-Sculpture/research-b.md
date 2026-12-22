@@ -150,12 +150,12 @@ Geology and minerals, the struck and polished surface, quarries, salt, climate a
 | 11 | 32 | 28 | 25 |
 | All | 150 | 111 | 92 |
 
-Each fact is counted once, in its first chapter. The 111 sent are 100 first drafts, 3 later drafts (106 to 108) and 8 second tries (101 to 105, 109 to 111). Four wait for a reviewer: 066, 080, 100 and 106. In 066 and 080 the quote does hold the words the check said it lacked; in 100 and 106 the quotes do not name the place together with the find. This account did not repair or approve them. 15 were refused: ten for novelty alone, one (046) for support and novelty, four because the archive timed out (103, 104, 109, 111; 104 went through as 110).
+Each fact is counted once, in its first chapter. The 111 sent are 100 first drafts, 5 later drafts (103, 104, 106 to 108) and 6 second tries (101, 102, 105, 109 to 111). Four wait for a reviewer: 066, 080, 100 and 106. In 066 and 080 the quote does hold the words the check said it lacked; in 100 and 106 the quotes do not name the place together with the find. For 100 the reviewer can join them: in the report the two quotes are neighbouring sentences ("on the eastern face of a boulder at Saluvankuppam, five kms north of Mamallapuram(Fig.l). The receding tsunami waves had eroded about 60 cm of sand around the boulder"). This account did not repair or approve them. 15 were refused: ten for novelty alone, one (046) for support and novelty, four because the archive timed out (103, 104, 109, 111; 104 went through as 110).
 
 ## Which figures now stand
 
 - **Stand on this lane's facts:** 8, 10, 34, 35, 37, 38, 39, 41, 42. Fig. 10 has its minerals but no measured share for each, so its "read its share" step has nothing to show.
-- **Stronger:** 6, 7, 9, 11, 15, 19 (two facts on splitting with wedges), 29, 30, 33, and the board of disputes, 56.
+- **Stronger:** 6, 7, 9, 11, 15, 19 (084 and 085, on splitting with wedges: today's workshop practice as R tells it, not evidence for the undated holes in the monuments' rock), 29, 30, 33, and the board of disputes, 56.
 - **Half:** 36. The humidity by the temple is published (31% to 98.97%), but no source gives the humidity at which the salt turns to brine, so its one fact is not yet sourced.
 - **Fall back:** the reason in Fig. 1 and the grain sizes in Fig. 12.
 
@@ -167,12 +167,12 @@ Works first cited here, or first used by this lane: H, E, A, G, T, K, M, S, U, R
 
 | Gap | State | On what |
 |---|---|---|
-| G01 pale struck skin | open for the carvers' stone | No source names a South Indian stone. Three searches of the registries and two of the web. Two measured studies of other granites were found and not sent: Careddu and others, Episodes 2017 (on a bush-hammered Sardinian granite the dents are "always in the form of little white dots"), whose publisher's file the reader may not open; Sanmartin and others 2011 (between finishes, lightness shifts most, and most in dark granites), which also has no Indian stone. Fig. 1 works without its reason, as the gaps file says |
-| G02 what a point does | half | Closely compacted crystals, very strong rock and low water uptake for charnockite (E); no test of a point on any stone of Tamil Nadu found |
+| G01 pale struck skin | open for the carvers' stone | No source names a South Indian stone. Three searches of the registries and two of the web. Two measured studies of other granites were found and not sent: Careddu and others, Episodes 2017 (the dents of a bush-hammered Sardinian granite show as small white dots), whose file host's robots rule bars the site's reader. This lane had downloaded that file directly before the reader reported the rule, and sent nothing from it; Sanmartin and others 2011 (between finishes, lightness shifts most, and most in dark granites), which also has no Indian stone. Fig. 1 works without its reason, as the gaps file says |
+| G02 what a point does | half | Closely compacted crystals, very strong rock and low water uptake for charnockite (E); no test of a point on any stone of Tamil Nadu found. Searched in the registries: stone carving, granite, tool marks, point chisel, impact, crushing, microcracks; and hard-stone carving in Egypt, stun marks, crushed crystals |
 | G05 name, tomb, type rock | closed | G, E, I |
 | G06 the monuments' rock | closed as a dispute | see the conflicts |
 | G07 minerals | closed for the minerals | H, thin sections, grain sizes and oxides; no share for each mineral |
-| G09 black granite and its grain | open | Published: dolerite dykes cross Kancheepuram's charnockite (110). The sentence that labels the dyke deposits Black Granite (103, 109, 111) cleared the statement check, and was refused three times only because the archive took over 30 seconds. No source gives a grain size or ties a dyke to the carvers. Papers on the Villupuram and Ranipet dykes exist and name neither town nor carver |
+| G09 black granite and its grain | open | Published: dolerite dykes cross Kancheepuram's charnockite (110). The sentence that labels the dyke deposits Black Granite (103, 109, 111) cleared the statement check, and was refused three times only because the archive took over 30 seconds. No source gives a grain size or ties a dyke to the carvers. Searched in the registries: fine-grained dolerite dykes of Tamil Nadu, black granite, idol carving, petrography, grain size. Papers on the Villupuram and Ranipet dykes turned up, none seen to name the town or its carvers; one on a Mettur dyke (10.5281/zenodo.7928847, CC BY 4.0) could not be read, its Zenodo file answering 403 |
 | G25, G26 quarries and shrinking supply | closed | M, N |
 | G27 to G31 salt, climate, poultice, plaster | closed | H, A, D, C |
 | G33, G34 groyne, trees, tsunami, moving shore | closed | H, A, F, J, K, S, T |
@@ -210,7 +210,7 @@ Works first cited here, or first used by this lane: H, E, A, G, T, K, M, S, U, R
 
 ## Drafts for the second wave
 
-- **Send again when the archive answers:** 111, word for word.
+- **Send again when the archive answers:** the statement and quote of 111, word for word, under a new key.
 - **For lane A, from R (2025, CC BY, interviews in Mamallapuram workshops):** names, sizes and jobs of about twenty tools: kottalan (2 to 5 kg), udaiyaappu, vettumunai uli, tharaipattu uli, koochu uli, kandathuvara uli, six palamunai, four arappasam. This lane sent only seven facts from it.
 - **For lane A or C, a lead from R's references:** Alexander Rea, Monograph on Stone Carving and Inlaying in Southern India, Madras, 1906. Not looked for yet.
 - **H:** orthoclase and microcline hydrolysed; bird droppings; grain of the plaster's sand, mostly 100 to 500 micrometres; the Aw climate.
