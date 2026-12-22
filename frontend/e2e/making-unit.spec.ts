@@ -3,7 +3,8 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { placedMarks, shownMarks } from "@/components/making/ajrakh/fibre";
+import { FIBRE, placedMarks, shownMarks } from "@/components/making/ajrakh/fibre";
+import { lensPose } from "@/components/making/ajrakh/fibreMotion";
 import { AJRAKH_FACTS, AJRAKH_STAGES, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { drawnScript, madeParams, madePath, MAKING_SCRIPTS, makingScript } from "@/components/making/scripts";
@@ -175,10 +176,47 @@ test("every script has a scene and every scene a script, and a script alone has 
   expect(drawnScript("a-stone", scripts, { "A-Stone": {} })?.slug).toBe("A-Stone");
 });
 
-test("the fibre keeps every mark in the page and shows only the ones a stage names", () => {
-  const before = placedMarks({ tannin: "in" });
-  const after = placedMarks({ tannin: "in", alum: "joined" });
+const TANNIN = { tannin: "in" } as const;
+
+test("the thread keeps every mark in the page and shows only the ones an act names", () => {
+  const before = placedMarks([TANNIN], 0);
+  const after = placedMarks([TANNIN, { ...TANNIN, alum: "joined" }], 1);
   expect(after.map((mark) => mark.key)).toEqual(before.map((mark) => mark.key));
-  expect(new Set(after.filter((mark) => mark.shown).map((mark) => mark.mark))).toEqual(new Set(["tannin", "alum"]));
+  expect(new Set(after.filter((mark) => mark.shown === 1).map((mark) => mark.mark))).toEqual(new Set(["tannin", "alum"]));
+  expect(after.filter((mark) => mark.shown > 0 && mark.shown < 1)).toEqual([]);
   expect(shownMarks({ clay: "over", tannin: "in", unknown: "in" })).toEqual(["tannin", "clay"]);
+});
+
+test("a substance comes from outside the thread to its own place, and leucoindigo turns to indigo where it lies", () => {
+  const entering = placedMarks([{}, TANNIN], 0.3).find((mark) => mark.key === "tannin-0");
+  const arrived = placedMarks([{}, TANNIN], 1).find((mark) => mark.key === "tannin-0");
+  const reach = (mark?: { x: number; y: number }) => Math.hypot(((mark?.x ?? 0) - FIBRE.x) / FIBRE.across, ((mark?.y ?? 0) - FIBRE.y) / FIBRE.down);
+  expect(reach(entering)).toBeGreaterThan(reach(arrived));
+  const turning = placedMarks([{ leuco: "in" }, { indigo: "in" }], 0.5);
+  const spot = (key: string) => turning.filter((mark) => mark.key === key).map(({ x, y }) => [x, y]);
+  expect(spot("indigo-2")).toEqual(spot("leuco-2"));
+  expect(turning.filter((mark) => mark.key === "indigo-7").map((mark) => mark.shown)).toEqual([0]);
+});
+
+test("the window rests on a stage's finished thread, carries on in the same thread and closes before it shows another", () => {
+  const inner = (id: string) => beat(ajrakh(), id).inner;
+  const [vat, air, washing] = [inner("indigo-vat"), inner("indigo-air"), inner("washing")];
+  expect(lensPose(vat, air, 0)).toEqual({ inner: vat, at: 1, open: 1 });
+  expect(lensPose(vat, air, 0.5).open).toBe(1);
+  expect(lensPose(air, washing, 0.13).open).toBe(0);
+  expect(lensPose(air, washing, 0.99)).toEqual({ inner: washing, at: 0, open: 1 });
+  expect(lensPose(null, air, 0.99)).toEqual({ inner: air, at: 2, open: 1 });
+  expect(lensPose(washing, null, 0.5).open).toBe(0);
+});
+
+test("the second round quotes both sources' words, each with its source, and is drawn no lighter than the first dip", () => {
+  const round = beat(ajrakh(), "second-round");
+  expect(round.colourSaid.map((words) => /“([^”]+)”/.exec(words.text)?.[1])).toEqual(["brighter and more brilliant", "deeper shades of indigo and madder"]);
+  const quotes = round.colourSaid.map((words) => words.citations.map((citation) => citation.quote).join(" "));
+  expect(quotes[0]).toContain("brighter and more brilliant");
+  expect(quotes[1]).toContain("deeper shades of indigo and madder");
+  const { materials } = json(join(ROOT, "tools", "design", "materials.json")) as { materials: (Material & { oklch?: number[] })[] };
+  const [first, second] = ["dye-indigo", "dye-indigo-second"].map((token) => materials.find((entry) => entry.token === token)?.oklch ?? []);
+  expect(second[0]).toBeLessThanOrEqual(first[0]);
+  expect(second[1]).toBeGreaterThan(first[1]);
 });

@@ -1,58 +1,93 @@
-import type { MakingInner } from "@/lib/making";
-import { FIBRE, FIBRE_MARKS, FIBRE_VIEW, placedMarks, shownMarks, type FibreMark } from "@/components/making/ajrakh/fibre";
+import type { CSSProperties } from "react";
 
-const HEXAGON = "M0 -2.6L2.3 -1.3V1.3L0 2.6L-2.3 1.3V-1.3Z";
-const TRIANGLE = "M0 -2.7L2.5 1.8H-2.5Z";
-const LOZENGE = "M0 -2.7L2.7 0L0 2.7L-2.7 0Z";
-const NEIGHBOURS = [
-  { x: 4, y: 20 },
-  { x: 97, y: 24 },
-  { x: 8, y: 92 },
-  { x: 94, y: 90 }
-] as const;
+import { FIBRE, FIBRE_MARK_KEYS, FIBRE_MARKS, FIBRE_VIEW, markSpot, placedMarks, shownMarks, SLOT_POINTS, type FibreMark } from "@/components/making/ajrakh/fibre";
+import type { MakingInner, MakingSurface } from "@/lib/making";
+
+const HEXAGON = "M0 -3.4L3 -1.7V1.7L0 3.4L-3 1.7V-1.7Z";
+const TRIANGLE = "M0 -3.5L3.2 2.4H-3.2Z";
+const LOZENGE = "M0 -3.6L3.6 0L0 3.6L-3.6 0Z";
+const TOP = FIBRE.y - FIBRE.down;
+const BOTTOM = FIBRE.y + FIBRE.down;
+const BODY = `M-2 ${TOP}H${FIBRE.x}A${FIBRE.across} ${FIBRE.down} 0 0 0 ${FIBRE.x} ${BOTTOM}H-2Z`;
+const TWISTS = [2, 13, 24] as const;
+const CLOSED: CSSProperties = { opacity: 0 };
 
 function MarkShape({ mark }: { mark: FibreMark }) {
-  const look = { fill: `var(${FIBRE_MARKS[mark].token})`, stroke: "var(--dye-kut)", strokeWidth: 0.5 };
+  const look = { fill: `var(${FIBRE_MARKS[mark].token})`, stroke: "var(--dye-kut)", strokeWidth: 0.6 };
+  if (mark === "black") return <ellipse rx="9.4" ry="7.6" fill={look.fill} />;
+  if (mark === "ring") return <path d="M0 -4.4L3.8 -2.2V2.2L0 4.4L-3.8 2.2V-2.2Z" fill="none" stroke={look.fill} strokeWidth="1.3" />;
   if (mark === "tannin") return <path d={HEXAGON} {...look} />;
-  if (mark === "iron") return <rect x="-1.7" y="-1.7" width="3.4" height="3.4" {...look} />;
-  if (mark === "alum") return <path d={TRIANGLE} {...look} strokeWidth={0.8} />;
+  if (mark === "iron") return <rect x="-2.4" y="-2.4" width="4.8" height="4.8" {...look} />;
+  if (mark === "alum") return <path d={TRIANGLE} {...look} strokeWidth={0.9} />;
   if (mark === "alizarin") return <path d={LOZENGE} {...look} />;
-  if (mark === "lime" || mark === "clay") return <ellipse rx="5.4" ry="4.2" {...look} strokeWidth={0.35} />;
+  if (mark === "lime" || mark === "clay") return <ellipse rx="6.6" ry="5" {...look} strokeWidth={0.4} />;
   if (mark === "oxygen") {
     return (
       <>
-        <circle cx="-1.5" r="1.9" {...look} strokeWidth={0.8} />
-        <circle cx="1.5" r="1.9" {...look} strokeWidth={0.8} />
+        <circle cx="-1.9" r="2.4" {...look} strokeWidth={0.9} />
+        <circle cx="1.9" r="2.4" {...look} strokeWidth={0.9} />
       </>
     );
   }
-  return <circle r="2.3" {...look} />;
+  return <circle r="3.1" {...look} />;
 }
 
-export function FibreLens({ inner }: { inner: MakingInner }) {
+function Thread() {
   return (
-    <svg className="kv-making-circle" viewBox={`${FIBRE_VIEW.x} ${FIBRE_VIEW.y} ${FIBRE_VIEW.side} ${FIBRE_VIEW.side}`} aria-hidden focusable="false">
-      <rect x={FIBRE_VIEW.x} y={FIBRE_VIEW.y} width={FIBRE_VIEW.side} height={FIBRE_VIEW.side} fill="var(--sunk)" />
-      {NEIGHBOURS.map((fibre) => (
-        <ellipse key={fibre.x} cx={fibre.x} cy={fibre.y} rx={FIBRE.across * 0.72} ry={FIBRE.down * 0.72} fill="var(--dye-cloth)" stroke="var(--rule-strong)" strokeWidth="0.6" />
+    <>
+      <path d={BODY} fill="var(--thread)" stroke="var(--dye-kut)" strokeWidth="0.8" />
+      {TWISTS.map((x) => (
+        <path key={x} d={`M${x} ${TOP}C${x + 14} ${TOP + 18} ${x - 6} ${BOTTOM - 18} ${x + 8} ${BOTTOM}`} fill="none" stroke="var(--dye-kut)" strokeWidth="0.7" strokeOpacity="0.45" />
       ))}
-      <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across} ry={FIBRE.down} fill="var(--dye-cloth)" stroke="var(--dye-kut)" strokeWidth="0.9" />
-      {placedMarks(inner.marks).map((placed) => (
-        <g key={placed.key} className="kv-making-mark" data-shown={placed.shown} style={{ transform: `translate(${placed.x}px, ${placed.y}px)` }}>
-          <MarkShape mark={placed.mark} />
-        </g>
+      <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across} ry={FIBRE.down} fill="var(--thread)" stroke="var(--dye-kut)" strokeWidth="0.8" />
+      <ellipse cx={FIBRE.x} cy={FIBRE.y} rx={FIBRE.across - 2.6} ry={FIBRE.down - 2.6} fill="color-mix(in srgb, var(--thread) 24%, var(--dye-cloth))" />
+    </>
+  );
+}
+
+function leader(mark: FibreMark): string {
+  const { slot, labelled } = FIBRE_MARKS[mark];
+  const [x, y] = markSpot(mark, labelled);
+  return `M${SLOT_POINTS[slot].join(" ")}L${x.toFixed(1)} ${y.toFixed(1)}`;
+}
+
+export function FibreLens({ inner, surface }: { inner: MakingInner | null; surface: MakingSurface }) {
+  const acts = inner?.acts ?? [];
+  const named = new Set(shownMarks(acts.at(-1) ?? {}));
+  const shownStyle = (mark: FibreMark): CSSProperties => ({ opacity: named.has(mark) ? 1 : 0 });
+  const root = { "--thread": `var(--${surface[inner?.part ?? "ground"].token})`, ...(inner ? {} : CLOSED) } as CSSProperties;
+  return (
+    <div className="kv-making-window" data-inner="" data-large={inner?.large ?? false} style={root}>
+      <svg viewBox={`0 0 ${FIBRE_VIEW} ${FIBRE_VIEW}`} aria-hidden focusable="false">
+        <Thread />
+        {placedMarks(acts, acts.length - 1).map((placed) => (
+          <g key={placed.key} data-mark={placed.key} style={{ transform: `translate(${placed.x}px, ${placed.y}px)`, opacity: placed.shown }}>
+            <MarkShape mark={placed.mark} />
+          </g>
+        ))}
+        {FIBRE_MARK_KEYS.map((mark) => (
+          <path key={mark} data-label={`${mark}-line`} d={leader(mark)} stroke="var(--dye-kut)" strokeWidth="0.7" style={shownStyle(mark)} />
+        ))}
+      </svg>
+      {FIBRE_MARK_KEYS.map((mark) => (
+        <span key={mark} data-label={mark} data-slot={FIBRE_MARKS[mark].slot} className="kv-making-label" style={shownStyle(mark)}>
+          {FIBRE_MARKS[mark].label}
+        </span>
       ))}
-    </svg>
+      <p className="kv-making-place" data-place="">
+        {inner?.place ?? ""}
+      </p>
+    </div>
   );
 }
 
 export function FibreKey({ inner }: { inner: MakingInner }) {
   return (
     <ul className="kv-making-key" data-testid="making-inner-key">
-      {shownMarks(inner.marks).map((mark) => (
+      {shownMarks(inner.acts.at(-1) ?? {}).map((mark) => (
         <li key={mark}>
-          <svg viewBox="-6.5 -5 13 10" className="kv-making-glyph" aria-hidden focusable="false">
-            <rect x="-6.5" y="-5" width="13" height="10" fill="var(--dye-cloth)" />
+          <svg viewBox="-9.75 -7.5 19.5 15" className="kv-making-glyph" aria-hidden focusable="false">
+            <rect x="-9.75" y="-7.5" width="19.5" height="15" fill="var(--dye-cloth)" />
             <MarkShape mark={mark} />
           </svg>
           {FIBRE_MARKS[mark].name}

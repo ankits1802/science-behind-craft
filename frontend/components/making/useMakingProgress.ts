@@ -2,7 +2,10 @@
 
 import { useEffect, useRef } from "react";
 
-import { easedProgress, makingProgress, makingRun } from "@/lib/makingScroll";
+import { easedProgress, makingProgress, makingRun, OPENING_MS, openingProgress } from "@/lib/makingScroll";
+
+export type ProgressListener = (shown: number, target: number) => void;
+type Followed = { ids: readonly string[]; on: boolean; opens: boolean; onProgress: ProgressListener };
 
 function measuredProgress(ids: readonly string[]): number {
   const anchors = ids.flatMap((id) => document.getElementById(id) ?? []);
@@ -14,8 +17,10 @@ function measuredProgress(ids: readonly string[]): number {
   return makingProgress(tops, line + 1, makingRun(window.innerHeight, line, held));
 }
 
-export function useMakingProgress(ids: readonly string[], on: boolean, onProgress: (shown: number, target: number) => void): void {
+export function useMakingProgress({ ids, on, opens, onProgress }: Followed): void {
   const listener = useRef(onProgress);
+  const shown = useRef(0);
+  const opened = useRef(false);
   useEffect(() => {
     listener.current = onProgress;
   }, [onProgress]);
@@ -23,21 +28,22 @@ export function useMakingProgress(ids: readonly string[], on: boolean, onProgres
     if (!on) return;
     let frame = 0;
     let before = performance.now();
-    let shown = measuredProgress(ids);
+    shown.current = measuredProgress(ids);
     const step = (now: number) => {
       frame = 0;
       const target = measuredProgress(ids);
-      shown = easedProgress(shown, target, Math.min(100, now - before));
+      shown.current = easedProgress(shown.current, target, Math.min(100, now - before));
       before = now;
-      listener.current(shown, target);
-      if (shown !== target) frame = requestAnimationFrame(step);
+      listener.current(shown.current, target);
+      if (shown.current !== target) frame = requestAnimationFrame(step);
     };
     const schedule = () => {
+      opened.current = true;
       if (frame) return;
       before = performance.now();
       frame = requestAnimationFrame(step);
     };
-    listener.current(shown, shown);
+    listener.current(shown.current, shown.current);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {
@@ -46,4 +52,18 @@ export function useMakingProgress(ids: readonly string[], on: boolean, onProgres
       window.removeEventListener("resize", schedule);
     };
   }, [ids, on]);
+  useEffect(() => {
+    if (!on || !opens || opened.current || shown.current > 0 || window.scrollY > 0) return;
+    const began = performance.now();
+    let frame = 0;
+    const play = (now: number) => {
+      if (opened.current) return;
+      shown.current = openingProgress(now - began);
+      listener.current(shown.current, 0);
+      if (now - began < OPENING_MS) frame = requestAnimationFrame(play);
+      else opened.current = true;
+    };
+    frame = requestAnimationFrame(play);
+    return () => cancelAnimationFrame(frame);
+  }, [on, opens]);
 }

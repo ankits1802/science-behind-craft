@@ -114,7 +114,7 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: CLOTH_PARTS, token: "dye-harda", name: "Yellow from the harda", claim: F.yellowTinge }],
     said: [F.hardaSoak, F.yellowTinge],
     inside: [F.tanninHolds],
-    inner: { place: "a thread of the soaked cloth", marks: { tannin: "in" }, claims: [F.tanninHolds] }
+    inner: { place: "Thread of the soaked cloth", part: "white", acts: [{}, { tannin: "in" }], claims: [F.tanninHolds] }
   },
   {
     id: "outline",
@@ -124,7 +124,7 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["white"], token: "dye-lime", name: "White outlines in lime and gum", claim: F.whiteOutlines, raised: true }],
     said: [F.whiteOutlines, F.bothSides],
     inside: [F.limeDischarges],
-    inner: { place: "a thread under a white outline", marks: { tannin: "in", lime: "over" }, claims: [F.whiteOutlines, F.tanninHolds] }
+    inner: { place: "Thread under a white outline", part: "white", acts: [{ tannin: "in" }, { tannin: "in", lime: "over" }], claims: [F.whiteOutlines, F.tanninHolds] }
   },
   { id: "drying", label: "Drying", stage: S.drying, move: "turn", paints: [], said: [F.turnedToDry], inside: [], inner: null },
   {
@@ -135,7 +135,7 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["black"], token: "dye-kut", name: "Chocolate-black from the iron", claim: F.chocolateBlack }],
     said: [F.katPrints],
     inside: [F.chocolateBlack],
-    inner: { place: "a thread under the black", marks: { tannin: "in", iron: "joined" }, claims: [F.chocolateBlack] }
+    inner: { place: "Thread under the black", part: "black", acts: [{ tannin: "in" }, { tannin: "in", iron: "joined" }, { tannin: "in", iron: "joined", black: "joined" }], large: true, claims: [F.chocolateBlack] }
   },
   {
     id: "alum",
@@ -145,8 +145,8 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["star"], token: "dye-kesari", name: "Kesari tint in the star paste", claim: F.kesariStars, raised: true }],
     raises: ["red"],
     said: [F.kesariStars, F.paWhereRed],
-    inside: [],
-    inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined" }, claims: [F.paWhereRed, F.tanninHolds] },
+    inside: [F.tanninHolds],
+    inner: { place: "Thread where red will be", part: "red", acts: [{ tannin: "in" }, { tannin: "in", alum: "joined" }], claims: [F.paWhereRed, F.tanninHolds] },
     colourNote: "The sources give no colour for the pa paste. It is drawn as a raised layer, with the cloth's own colour left on it."
   },
   {
@@ -157,7 +157,7 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["red", "star"], token: "dye-mud", name: "Red clay in the khor resist", claim: F.redClayResist, raised: true }],
     said: [F.redClayResist],
     inside: [F.clayResists],
-    inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined", clay: "over" }, claims: [F.clayResists] },
+    inner: { place: "Thread where red will be", part: "red", acts: [{ tannin: "in", alum: "joined" }, { tannin: "in", alum: "joined", clay: "over" }], claims: [F.clayResists] },
     colourNote: "The facts here do not say whether this paste also covers the small stars. The drawing covers them with the other red parts."
   }
 ];
@@ -172,7 +172,7 @@ const DYEING: readonly MakingBeat[] = [
     paints: [{ parts: ["ground"], token: "dye-leuco", name: "Bright green as it leaves the vat", claim: F.greenThenBlue }],
     said: [F.indigoDip],
     inside: [F.bacteriaReduce, F.leucoPenetrates],
-    inner: { place: "a thread of the open ground", marks: { tannin: "in", leuco: "in" }, claims: [F.leucoPenetrates] }
+    inner: { place: "Thread of the open ground", part: "ground", acts: [{ tannin: "in" }, { tannin: "in", leuco: "in" }], large: true, claims: [F.leucoPenetrates] }
   },
   {
     id: "indigo-air",
@@ -183,7 +183,7 @@ const DYEING: readonly MakingBeat[] = [
     paints: [{ parts: ["ground"], token: "dye-indigo", name: "Blue once the dye has met oxygen", claim: F.greenThenBlue }],
     said: [F.greenThenBlue, F.moreDips],
     inside: [],
-    inner: { place: "a thread of the open ground", marks: { tannin: "in", indigo: "in", oxygen: "outside" }, claims: [F.greenThenBlue, F.leucoPenetrates] }
+    inner: { place: "Thread of the open ground", part: "ground", acts: [{ tannin: "in", leuco: "in" }, { tannin: "in", leuco: "in", oxygen: "outside" }, { tannin: "in", indigo: "in", oxygen: "outside" }], large: true, claims: [F.greenThenBlue, F.leucoPenetrates] }
   },
   {
     id: "washing",
@@ -193,7 +193,7 @@ const DYEING: readonly MakingBeat[] = [
     paints: [],
     said: [F.resistStays],
     inside: [],
-    inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined", clay: "over" }, claims: [F.resistStays, F.clayResists] }
+    inner: { place: "Thread where red will be", part: "red", acts: [{ tannin: "in", alum: "joined", clay: "over" }], claims: [F.resistStays, F.clayResists] }
   },
   {
     id: "red",
@@ -206,7 +206,7 @@ const DYEING: readonly MakingBeat[] = [
     ],
     said: [F.redBoil, F.redDevelops],
     inside: [F.alizarinNeedsAlum, F.chelateRings, F.pinkishTinge],
-    inner: { place: "a thread of the red", marks: { tannin: "in", alum: "joined", alizarin: "joined" }, claims: [F.chelateRings] }
+    inner: { place: "Thread of the red", part: "red", acts: [{ tannin: "in", alum: "joined" }, { tannin: "in", alum: "joined", alizarin: "joined" }, { tannin: "in", alum: "joined", alizarin: "joined", ring: "joined" }], large: true, claims: [F.chelateRings] }
   }
 ];
 
@@ -217,12 +217,17 @@ const FINISHING: readonly MakingBeat[] = [
     stage: S.second,
     move: "rise",
     paints: [
-      { parts: ["ground"], token: "dye-indigo-second", name: "Brighter, more brilliant blue", claim: F.brighterShades },
-      { parts: ["red", "star"], token: "dye-madder-second", name: "Brighter, more brilliant red", claim: F.brighterShades }
+      { parts: ["ground"], token: "dye-indigo-second", name: "Blue after the second round", claim: F.brighterShades },
+      { parts: ["red", "star"], token: "dye-madder-second", name: "Red after the second round", claim: F.brighterShades }
     ],
     said: [F.minakari, F.brighterShades],
     inside: [F.deeperShades],
-    inner: { place: "a thread of the blue", marks: { tannin: "in", indigo: "double" }, claims: [F.deeperShades] }
+    inner: { place: "Thread of the blue", part: "ground", acts: [{ tannin: "in", indigo: "in" }, { tannin: "in", indigo: "in", leuco: "extra" }, { tannin: "in", indigo: "double" }], large: true, claims: [F.deeperShades, F.leucoPenetrates] },
+    colourSaid: [
+      { text: "Karolia and Buch call the result “brighter and more brilliant”.", claim: F.brighterShades },
+      { text: "Judy Frater says printing and dyeing twice gives “deeper shades of indigo and madder”.", claim: F.deeperShades }
+    ],
+    colourNote: "No source states an exact shade. The drawing takes both words: the blue is no lighter than after the first dip, and both colours are richer."
   },
   {
     id: "sun-bleaching",
@@ -242,14 +247,14 @@ const FINISHING: readonly MakingBeat[] = [
     paints: [],
     said: [F.coolWater],
     inside: [],
-    inner: { place: "a thread of the red", marks: { tannin: "in", alum: "joined", alizarin: "joined" }, claims: [F.coolWater, F.chelateRings] }
+    inner: { place: "Thread of the red", part: "red", acts: [{ tannin: "in", alum: "joined", alizarin: "joined", ring: "joined" }], claims: [F.coolWater, F.chelateRings] }
   }
 ];
 
 export const KUTCH_AJRAKH_MAKING: MakingScript = {
   slug: "Kutch-Ajrakh",
   title: "How one Ajrakh cloth is made",
-  intro: "One drawn cloth goes through the stages listed on the Kutch Ajrakh page, in that page's order. It takes only the colours the sources name; where they name none, the step says so.",
+  intro: "One drawn cloth, un-made and then made again in the order of the Kutch Ajrakh page. It takes only the colours the sources name; where they name none, the step says so.",
   about: [F.fourteenStages, F.fifteenOrSixteen, F.sixteenStages],
   bare: "dye-cotton-bare",
   parts: CLOTH_PARTS,

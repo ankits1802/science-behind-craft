@@ -27,6 +27,13 @@ export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, sce
   const painter = useRef<ScenePainter | null>(null);
   const progress = useRef(0);
   const [ready, setReady] = useState(false);
+  const [turned, setTurned] = useState(0);
+  useEffect(() => {
+    const upright = window.matchMedia("(orientation: portrait)");
+    const turn = () => setTurned((times) => times + 1);
+    upright.addEventListener("change", turn);
+    return () => upright.removeEventListener("change", turn);
+  }, []);
   useEffect(() => {
     const node = canvas.current;
     if (!on || !node) return;
@@ -55,7 +62,7 @@ export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, sce
       themes.disconnect();
       contrast.removeEventListener("change", redraw);
     };
-  }, [canvas, scene, beats, on]);
+  }, [canvas, scene, beats, on, turned]);
   const show = useCallback(
     (next: number) => {
       progress.current = next;

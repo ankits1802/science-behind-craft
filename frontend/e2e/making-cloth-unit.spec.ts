@@ -4,7 +4,7 @@ import { AJRAKH_CLOTH, CLOTH_PARTS, sampleCloth, shapePath } from "@/components/
 import { paintCloth, rasterMaps, reachedShare, stampOrder, type PartColour } from "@/components/making/woven/clothRaster";
 import { blockAt, turnedCloth } from "@/components/making/woven/clothMoves";
 import { BLOCK_DEPTH, blockPixels } from "@/components/making/woven/printingBlock";
-import { beatPosition, easedProgress, JUMP_BEATS, makingProgress, reachedBeat } from "@/lib/makingScroll";
+import { beatPosition, isBetween, OPENING_MS, openingProgress, easedProgress, JUMP_BEATS, makingProgress, reachedBeat } from "@/lib/makingScroll";
 
 const partAt = (u: number, v: number) => CLOTH_PARTS[sampleCloth(u, v).part];
 
@@ -84,6 +84,12 @@ test("the finished cloth unmakes evenly, the red first and the white outlines la
   expect(seen("ground", 0.45)[0]).toBeLessThan(200);
   expect(seen("black", 0.45)).toEqual([0]);
   expect([seen("white", 0.7), seen("white", 1)]).toEqual([[0], [200]]);
+});
+
+test("the opening takes the cloth apart once and brings it back whole within five seconds", () => {
+  expect(OPENING_MS).toBeLessThanOrEqual(5000);
+  expect([openingProgress(0), openingProgress(2600), openingProgress(OPENING_MS)]).toEqual([0, 1, 0]);
+  expect([isBetween(3), isBetween(3.5)]).toEqual([false, true]);
 });
 
 const STEPS_BETWEEN = Array.from({ length: 101 }, (_, index) => index / 100);

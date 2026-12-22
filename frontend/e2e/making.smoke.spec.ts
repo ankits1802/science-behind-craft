@@ -13,6 +13,7 @@ const SMOKE_PROJECT = "desktop";
 const FIRST_LOAD_LIMIT = 3 * 1024 * 1024;
 const FRAME_LIMIT_MS = 30;
 const FRAME_PASSES = 3;
+const SHEET_PX = 2400;
 const STOPS = ["finished", "bare", "scouring", "myrobalan", "outline", "drying", "iron-black", "alum", "gach", "indigo-vat", "indigo-air", "washing", "red", "second-round", "sun-bleaching", "final-wash"] as const;
 const LANDSCAPE_PHONE: Width = { key: "landscape-phone", label: "Phone 740 by 360", device: "Pixel 7", viewport: { width: 740, height: 360 } };
 const SHEET: Width = { key: "print", label: "A4 sheet", device: "Desktop Chrome", viewport: { width: 794, height: 1123 } };
@@ -39,6 +40,14 @@ async function sidewaysRoom(page: Page): Promise<number> {
 }
 
 const shot = (name: string): { path: string } => ({ path: test.info().outputPath(`made-${name}.png`) });
+
+async function wholePage(page: Page, name: string): Promise<void> {
+  const { width, height } = await page.evaluate(() => ({ width: document.documentElement.clientWidth, height: document.documentElement.scrollHeight }));
+  for (let y = 0, part = 1; y < height; y += SHEET_PX, part += 1) {
+    const clip = { x: 0, y, width, height: Math.min(SHEET_PX, height - y) };
+    await page.screenshot({ ...shot(`${name}-${String(part).padStart(2, "0")}`), fullPage: true, scale: "css", clip });
+  }
+}
 
 async function openedMaking(browser: Browser, width: Width, scheme: Scheme): Promise<Page> {
   const page = await (await browser.newContext(contextOptions(width, scheme))).newPage();
@@ -69,6 +78,11 @@ for (const { width, scheme, stops } of LOOKS) {
     page.on("pageerror", (error) => errors.push(error.message));
     await expect(page.getByTestId("making-step")).toHaveCount(STEPS);
     await expect(page.locator("[data-chapter-rail]")).toHaveCSS("background-color", /^rgb\(/);
+    const whole = await page.getByTestId("making-frame").boundingBox();
+    expect((whole?.y ?? 0) + (whole?.height ?? 0), "the finished cloth is whole on the first screen").toBeLessThanOrEqual(width.viewport.height);
+    await page.waitForTimeout(1500);
+    await page.screenshot(shot(`${width.key}-${scheme}-top-coming-apart`));
+    await page.waitForTimeout(4000);
     await page.screenshot(shot(`${width.key}-${scheme}-top`));
     for (const stop of stops) {
       await drawnAt(page, stop);
@@ -101,9 +115,9 @@ test("half-way between any two stages the cloth is whole, and its caption names 
 });
 
 test("a quarter and three quarters of the way the cloth is whole too, where it comes apart, is printed and is turned", async ({ browser }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(120_000);
   const page = await openedMaking(browser, SMALL_PHONE, "light");
-  for (const stop of ["bare", "outline", "drying"]) {
+  for (const stop of ["bare", "outline", "drying", "iron-black", "indigo-vat", "indigo-air", "washing", "red", "second-round"]) {
     for (const share of [0.25, 0.75]) {
       await partWayTo(page, stop, share);
       await page.screenshot(shot(`part-${stop}-${share * 100}`));
@@ -133,7 +147,7 @@ test("on paper every stage is a still with its words and its disagreements open"
   await page.emulateMedia({ media: "print" });
   await expect(page.getByTestId("making-object")).toBeHidden();
   await expect(page.locator(".kv-differ-body p").first()).toBeVisible();
-  await page.screenshot({ ...shot("print"), fullPage: true });
+  await wholePage(page, "print");
   await page.context().close();
 });
 
@@ -151,7 +165,7 @@ for (const [name, options] of [
     for (let index = 0; index < STEPS; index += 1) await expect(stills.nth(index)).toBeVisible();
     await page.locator(".kv-making-photo").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
-    await page.screenshot({ ...shot(name.replace(" ", "-")), fullPage: true });
+    await wholePage(page, name.replace(" ", "-"));
     await context.close();
   });
 }

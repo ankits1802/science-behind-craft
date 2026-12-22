@@ -274,11 +274,11 @@
         "C091"
       ],
       "oklch": [
-        0.37,
-        0.088,
-        260
+        0.3,
+        0.078,
+        259
       ],
-      "shows": "Indigo after the second round, brighter and more brilliant. No source states an exact shade."
+      "shows": "Indigo after the second round, drawn large: no lighter than the first dip and richer, since one source says deeper and one brighter. No source states an exact shade. dye-indigo-deep, the approved page's record of the same cloth, reads as black at this size."
     },
     {
       "token": "dye-madder-second",
@@ -288,11 +288,11 @@
         "C091"
       ],
       "oklch": [
-        0.46,
-        0.18,
+        0.42,
+        0.166,
         18
       ],
-      "shows": "Madder after the second round, brighter and more brilliant. No source states an exact shade."
+      "shows": "Madder after the second round, drawn large: richer than the first dyeing, since one source says deeper and one brighter. No source states an exact shade. dye-madder-bright, the approved page's record of the same cloth, reads as pink at this size."
     },
     {
       "token": "dye-bidri-white",

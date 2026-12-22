@@ -6,7 +6,9 @@ export const NO_COLOUR = "The sources give no colour for this stage, so the draw
 export const UNNUMBERED_STAGE = "Recorded without a stage number";
 
 export type MakingPaint = { parts: readonly string[]; token: string; name: string; claim: string; raised?: boolean };
-export type MakingInner = { place: string; marks: Readonly<Record<string, string>>; claims: readonly string[] };
+export type CitedWords = { text: string; claim: string };
+export type InnerMarks = Readonly<Record<string, string>>;
+export type MakingInner = { place: string; part: string; acts: readonly InnerMarks[]; claims: readonly string[]; large?: boolean };
 export type MakingBeat = {
   id: string;
   label: string;
@@ -22,6 +24,7 @@ export type MakingBeat = {
   said: readonly string[];
   inside: readonly string[];
   inner: MakingInner | null;
+  colourSaid?: readonly CitedWords[];
   colourNote?: string;
 };
 export type MakingScript = {
@@ -52,6 +55,7 @@ export type BeatView = {
   inside: SaidFact[];
   after: SaidFact | null;
   colours: ColourEntry[];
+  colourSaid: SaidFact[];
   colourNote: string | null;
   differs: DifferNote[];
   move: string;
@@ -152,6 +156,13 @@ function colourEntries(reading: Reading, paints: readonly MakingPaint[]): Colour
   return paints.map((paint) => ({ token: paint.token, name: paint.name, citations: reading.claims.get(paint.claim)?.citations ?? [] }));
 }
 
+function citedWords(reading: Reading, beat: MakingBeat): SaidFact[] {
+  return (beat.colourSaid ?? []).flatMap(({ text, claim }) => {
+    const citations = reading.claims.get(claim)?.citations;
+    return citations ? [{ id: `${beat.id}-${claim}`, text, citations }] : [];
+  });
+}
+
 function beatView(reading: Reading, beat: MakingBeat, state: MakingState): BeatView | null {
   const stage = reading.page.process.stages.find((entry) => entry.id === beat.stage) ?? null;
   if (beat.stage && !stage) return null;
@@ -172,6 +183,7 @@ function beatView(reading: Reading, beat: MakingBeat, state: MakingState): BeatV
     inside: saidFacts(reading.claims, beat.inside),
     after,
     colours,
+    colourSaid: citedWords(reading, beat),
     colourNote: beat.colourNote ?? (colours.length === 0 && !after ? NO_COLOUR : null),
     differs,
     move: beat.move,
@@ -217,6 +229,7 @@ function shownFacts(differs: readonly DifferNote[], beats: readonly BeatView[], 
     ...beat.inside.flatMap((fact) => fact.citations),
     ...(beat.after?.citations ?? []),
     ...beat.colours.flatMap((entry) => entry.citations),
+    ...beat.colourSaid.flatMap((fact) => fact.citations),
     ...beat.differs.flatMap((note) => note.readings.flatMap((fact) => fact.citations))
   ]);
   const inIntro = differs.flatMap((note) => note.readings.flatMap((fact) => fact.citations));

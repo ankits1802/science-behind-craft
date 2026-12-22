@@ -8,9 +8,9 @@ const FIELD_OF_MOVE: Readonly<Record<string, ClothField>> = { rise: "rise", fall
 const UNMAKING = "unmake";
 const WOOD = "plate-wood";
 const SHADOW = "dye-kut";
-const RIPPLE_TOKEN = "ground";
 const SLICE_MS = 8;
-const RIPPLES = 5;
+const WET_BAND = 0.42;
+const WETNESS = 0.42;
 
 function nextTask(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0));
@@ -71,18 +71,19 @@ function drawBlock(context: CanvasRenderingContext2D, cloth: WovenCloth, share: 
   context.restore();
 }
 
-function drawRipples(context: CanvasRenderingContext2D, share: number, [red, green, blue]: Rgb): void {
+function drawWater(context: CanvasRenderingContext2D, share: number, dark: Rgb): void {
   const size = context.canvas.width;
+  const middle = size * (share * (1 + WET_BAND) - WET_BAND / 2);
+  const reach = (size * WET_BAND) / 2;
+  const tint = (strength: number) => `rgb(${dark.join(" ")} / ${strength})`;
+  const band = context.createLinearGradient(0, middle - reach, size * 0.12, middle + reach);
+  band.addColorStop(0, tint(0));
+  band.addColorStop(0.72, tint(WETNESS));
+  band.addColorStop(1, tint(0));
   context.save();
-  context.strokeStyle = `rgb(${red} ${green} ${blue})`;
-  context.lineWidth = size / 160;
-  context.globalAlpha = 0.5 * Math.sin(Math.PI * share);
-  for (let ripple = 0; ripple < RIPPLES; ripple += 1) {
-    const x = ((ripple / RIPPLES + share * 0.8) % 1) * size;
-    context.beginPath();
-    for (let y = 0; y <= size; y += size / 40) context.lineTo(x + Math.sin(y / (size / 14) + ripple * 2) * size * 0.018, y);
-    context.stroke();
-  }
+  context.globalCompositeOperation = "source-atop";
+  context.fillStyle = band;
+  context.fillRect(0, 0, size, size);
   context.restore();
 }
 
@@ -116,7 +117,7 @@ function painterOf(cloth: WovenCloth, parts: readonly string[], maps: RasterMaps
       const between = share > 0 && share < 1;
       shown.canvas.style.transform = between && move === "turn" ? turnedPose(share, shown.canvas.clientWidth) : "";
       if (between && move === "stamp" && block) drawBlock(shown, cloth, share, { picture: block, dark: colourOf(SHADOW) });
-      if (between && move === "rinse") drawRipples(shown, share, colourOf(RIPPLE_TOKEN));
+      if (between && move === "rinse") drawWater(shown, share, colourOf(SHADOW));
     }
   };
 }

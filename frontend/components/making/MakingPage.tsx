@@ -32,6 +32,21 @@ function AlsoRecorded({ stages, kicker }: { stages: readonly AsideStage[]; kicke
   ));
 }
 
+function MakingHead({ view }: { view: MakingView }) {
+  return (
+    <header className="kv-making-head">
+      <p className="kicker">
+        <TextLink href={view.craftPath}>{view.craftName}</TextLink>
+      </p>
+      <h1 className="font-headline text-h1 text-ink-1">{view.title}</h1>
+      <p className="max-w-measure font-reading text-lede text-ink-2">{view.intro}</p>
+      <div className="max-w-measure">
+        <DifferNotes notes={view.differs} />
+      </div>
+    </header>
+  );
+}
+
 export function MakingPage({ view }: { view: MakingView }) {
   const scene = MAKING_SCENES[view.slug];
   const beats = view.beats.map(({ id, label, state, move, inner }) => ({ id, label, state, move, inner }));
@@ -40,20 +55,11 @@ export function MakingPage({ view }: { view: MakingView }) {
     <MakingReading numbers={view.numbers} sources={view.sources}>
       <article className="kv-making" lang="en" data-testid="making-page">
         <scene.Symbols />
-        <header className="kv-making-head">
-          <p className="kicker">
-            <TextLink href={view.craftPath}>{view.craftName}</TextLink>
-          </p>
-          <h1 className="font-headline text-h1 text-ink-1">{view.title}</h1>
-          <p className="max-w-measure font-reading text-lede text-ink-2">{view.intro}</p>
-          <div className="max-w-measure">
-            <DifferNotes notes={view.differs} />
-          </div>
-        </header>
         <ChapterRail chapters={beats.map(({ id, label }) => ({ id, label }))} label="Stages" />
         <div className="kv-making-body">
           <MakingObject slug={view.slug} beats={beats} />
           <div className="kv-making-steps">
+            <MakingHead view={view} />
             {view.beats.map((beat) => (
               <MakingStep key={beat.id} beat={beat} scene={scene} />
             ))}

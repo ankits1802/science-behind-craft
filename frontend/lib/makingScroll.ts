@@ -27,6 +27,23 @@ export function easedProgress(shown: number, target: number, elapsedMs: number):
   return shown + distance * (1 - Math.exp(-elapsedMs / EASE_MS));
 }
 
+const OPENING_WAITS = 700;
+const OPENING_PARTS = 1700;
+const OPENING_RESTS = 500;
+export const OPENING_MS = OPENING_WAITS + 2 * OPENING_PARTS + OPENING_RESTS;
+
+export function openingProgress(elapsedMs: number): number {
+  const parted = clamped((elapsedMs - OPENING_WAITS) / OPENING_PARTS);
+  const joined = clamped((elapsedMs - OPENING_WAITS - OPENING_PARTS - OPENING_RESTS) / OPENING_PARTS);
+  const share = parted - joined;
+  return share * share * (3 - 2 * share);
+}
+
+export function isBetween(progress: number): boolean {
+  const share = progress - Math.floor(progress);
+  return share > 0.04;
+}
+
 export type BeatPosition = { from: number; to: number; share: number };
 
 export function beatPosition(progress: number, beats: number): BeatPosition {

@@ -38,6 +38,11 @@ function ColourKey({ beat, scene }: { beat: BeatView; scene: MakingScene }) {
           ))}
         </ul>
       ) : null}
+      {beat.colourSaid.map((words) => (
+        <p key={words.id} className="kv-making-note">
+          <SaidSentence fact={words} />
+        </p>
+      ))}
       {beat.colourNote ? <p className="kv-making-note">{beat.colourNote}</p> : null}
     </div>
   );
@@ -47,7 +52,7 @@ function InsideThread({ beat, scene }: { beat: BeatView; scene: MakingScene }) {
   if (beat.inside.length === 0 && !beat.inner) return null;
   return (
     <div className="kv-making-inside" data-testid="making-inside">
-      <h3 className="kicker">{beat.inner ? `Inside ${beat.inner.place}` : scene.words.inside}</h3>
+      <h3 className="kicker">{beat.inner ? `${scene.words.inside}: ${beat.inner.place}` : scene.words.inside}</h3>
       <Sentences facts={beat.inside} />
       {beat.inner ? <scene.InnerKey inner={beat.inner} /> : null}
     </div>
@@ -58,7 +63,7 @@ function StepStill({ beat, scene }: { beat: BeatView; scene: MakingScene }) {
   return (
     <div className="kv-making-still" aria-hidden data-testid="making-still">
       <scene.Still state={beat.state} />
-      {beat.inner ? <scene.Inner inner={beat.inner} /> : null}
+      {beat.inner ? <scene.Inner inner={beat.inner} surface={beat.state.surface} /> : null}
     </div>
   );
 }
