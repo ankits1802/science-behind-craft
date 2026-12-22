@@ -138,19 +138,18 @@ export function readerFactProblems(facts: Json, claimId: string, source: SourceC
 export function documentHolds(document: Json, claimId: string): boolean {
   const content = record(document.content);
   const written = Object.values(record(content?.units) ?? {}).some((unit) => (record(unit)?.claimIds as unknown[] | undefined)?.includes(claimId) ?? false);
-  return written || drawnSpecs(document, content).some((spec) => citesClaim(spec, claimId));
+  return written || comparedClaims(document, content).includes(claimId);
 }
 
-function drawnSpecs(document: Json, content: Json | null): unknown[] {
+function comparedClaims(document: Json, content: Json | null): unknown[] {
   const specs = record(document.specs) ?? {};
-  return records(content?.components).map((component) => specs[String(component.label)]);
-}
-
-function citesClaim(value: unknown, claimId: string): boolean {
-  if (Array.isArray(value)) return value.some((item) => citesClaim(item, claimId));
-  const held = record(value);
-  if (!held) return false;
-  return held.claimId === claimId || Object.values(held).some((item) => citesClaim(item, claimId));
+  return records(content?.components)
+    .map((component) => record(record(specs[String(component.label)])?.block))
+    .filter((block) => block?.kind === "compare")
+    .flatMap((block) => records(block?.rows))
+    .flatMap((row) => records(row.cells))
+    .flatMap((cell) => records(record(cell.sentence)?.citations))
+    .map((citation) => citation.claimId);
 }
 
 export function recordHolds(page: Json, claimId: string): boolean {
