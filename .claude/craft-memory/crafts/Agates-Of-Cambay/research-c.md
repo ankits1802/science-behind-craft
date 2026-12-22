@@ -30,3 +30,82 @@ Francis 1993 (10.7264/frv2dg79); Jeychandran 2025 (10.1017/s0001972025101216); B
 | aoc-c-019 | GEOGRAPHY | Caesar Fredericke, a merchant of Venice, wrote that no great ships could reach Cambay because of the shallow water, so its trade went in small barks. | Oriental Memoirs, Vol. III (James Forbes, 1813), p. 86 | 10 | fig-gulf | C04 | 8ad3e93d-4910-41f3-aba4-270704810850 |
 | aoc-c-021 | GEOGRAPHY | James Forbes wrote that the best cornelians came from Rajpipla and that cutting and polishing them seemed exclusively confined to Cambay. | Oriental Memoirs, Vol. III (James Forbes, 1813), p. 72 | 12 | fig-differ | C10 | 5401a0d8-6f57-4f3d-93fc-a722a7f66589 |
 | aoc-c-022 | DESIGN | On a visit to Cambay James Forbes wore a cornelian ring cut with the name Forbes in Persian characters, and used it as a seal on official papers. | Oriental Memoirs, Vol. III (James Forbes, 1813), line 8052 | 12 | fig-ports | C10 | 9c74732d-de51-4823-befd-adc9e1fa74ba |
+
+## Datasets D1 to D5 (read 2026-12-22 UTC; nothing interpolated)
+
+**D1, rain and temperature by month: found.** `https://kalavigyan.vercel.app/api/map/districts/440` (Anand) and `/442` (Bharuch), under `land.facets`, facet CLIMATE. Draw from the API, not from this copy.
+- Rain, mm a month, normal 1981-2025: CHIRPS_3_0, version 3.0, 0.05 degree, CC BY 4.0, doi 10.15780/G2JQ0P.
+- Mean temperature, degC, normal 1981-2010: CHELSA_2_1_1981_2010, version 2.1, 30 arc-seconds, CC0 1.0, doi 10.16904/envidat.228. The two periods differ: say both in the caption.
+
+| | Jan | Feb | Mar | Apr | May | Jun | Jul | Aug | Sep | Oct | Nov | Dec | Year |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Anand rain, mm | 0.3 | 0.1 | 0.4 | 0.4 | 8.2 | 105.9 | 341.5 | 241.5 | 166.6 | 31.3 | 10.0 | 0.8 | 907.1 |
+| Bharuch rain, mm | 0.4 | 0.3 | 0.3 | 0.2 | 7.9 | 125.5 | 355.1 | 282.2 | 181.5 | 42.4 | 10.8 | 1.5 | 1007.9 |
+| Anand mean, degC | 20.5 | 22.6 | 27.2 | 30.8 | 32.7 | 31.7 | 29.1 | 28.1 | 28.9 | 28.2 | 24.6 | 21.5 | |
+| Bharuch mean, degC | 21.6 | 23.5 | 27.7 | 30.6 | 31.8 | 30.7 | 28.4 | 27.7 | 28.4 | 28.5 | 25.5 | 22.5 | |
+
+June to September share of the year's rain (`monsoon_share_jjas`): Anand 0.943, Bharuch 0.937.
+
+**D2, elevation, rivers, outline: on the site.** Same API, facets TERRAIN and WATER. Elevation COPERNICUS_DEM_GLO90 (2021_1, 3 arc-seconds, Copernicus DEM licence): mean 26.8 m Anand, 31.5 m Bharuch. Rivers HYDRORIVERS_1_0 (v1.0; lines only inside a derived product, never a download). District shapes DR_DISTRICT_SHAPES (2026, "For reference only"). Caption the API gives: "External boundaries of India as depicted by Survey of India. District boundaries are indicative."
+
+**D3, places: eight of nine found.** Wikidata, coordinate location (P625), CC0 1.0, query service, degrees WGS 84.
+
+| Place | Item | Lat | Lon | Note |
+|---|---|---|---|---|
+| Khambhat | Q1740527 | 22.313114 | 72.619408 | |
+| Bharuch | Q760153 | 21.69482 | 72.9805 | item holds a second point, 21.7, 72.966667 |
+| Ratanpur (Bharuch) | Q2769991 | 21.68333 | 73.15 | village in Zaghadia taluka; given to the minute only, so draw it as approximate |
+| Jhagadia | OpenStreetMap node 1604246988 | 21.71572 | 73.14970 | no Wikidata item under this spelling with a point; ODbL 1.0, credit "© OpenStreetMap contributors" |
+| Kapadvanj | Q2341421 | 23.02 | 73.07 | |
+| Ranpur | Q2770373 | 22.375161 | 71.689811 | second point 22.3667, 71.75 is some 6 km off |
+| Tankara | Q7683522 | 22.66 | 70.73 | |
+| Lothal | Q9443 | 22.521389 | 72.249444 | |
+| Limbodara | not found | | | Searched Wikidata labels Limbodara and Limodra, Nominatim, and Overpass names (limodra, limbodra, limbodara) over 21.5-21.95 N, 72.9-73.5 E. Do not place it by guess |
+
+Not Ratanpur: Q720204 is the Chhattisgarh town.
+
+**D4, present shoreline: found.** OpenStreetMap `natural=coastline`, Overpass API, base of 2026-12-22T23:19:45Z, box 21.85-22.45 N, 72.15-72.95 E: 32 ways, 2,036 points, last edited between 2018-08-22 and 2025-12-01. ODbL 1.0, "© OpenStreetMap contributors". Query: `[out:json];way[natural=coastline](21.85,72.15,22.45,72.95);out geom meta;`. The nearest point of that line to Khambhat's Wikidata point is 2.7 km (my arithmetic, not a published value). Limits: contributors traced it from imagery (many ways carry source PGS or Bing), and the tide moves over wide flats here, so call it "the coast as OpenStreetMap draws it". Not dated imagery; Gupta's shoreline study (10.22541/au.174102790.05440689/v1) refused the reader.
+
+**D5, land cover: found.** `/api/map/layers/<id>`, values by district. ESA_WORLDCOVER_2021_V200 (v200, 2021, 10 m, CC BY 4.0, doi 10.5281/zenodo.7254221), share of the district; HANSEN_GFC_2025_V1_13 (1.13, CC BY 4.0, doi 10.1126/science.1244693).
+
+| Layer | Unit | Anand 440 | Bharuch 442 | Narmada 452 |
+|---|---|---|---|---|
+| tree-cover-share, 2021 | fraction | 0.218 | 0.140 | 0.341 |
+| cropland-share, 2021 | fraction | 0.658 | 0.646 | 0.419 |
+| built-up-share, 2021 | fraction | 0.046 | 0.032 | 0.009 |
+| bare-ground-share, 2021 | fraction | 0.020 | 0.025 | 0.003 |
+| tree-cover-2000 | % | 0.067 | 0.137 | 1.670 |
+| forest-loss-2001-2025 | fraction of 2000 forest | 0.052 | 0.000 | 0.011 |
+
+The two sources define trees differently (0.341 against 1.67%): never set one against the other as change. Tree cover is not forest: it counts orchards and field trees. The figure can show tree cover by district; it cannot show mining's effect.
+
+## Pairs that disagree (for fig-differ)
+
+- Fuel: sheep's dung only (c-010) / cow or goat dung (c-017).
+- Raw colour: black (c-011) / yellow (held).
+- Sunning: eight to ten months (c-009) / weeks or months (held).
+- Season: September to April (c-015) / the held season facts.
+- Place of cutting: Cambay alone (c-021) / Jabbalpur too (c-005).
+- Ratanpur from Broach: 18 miles east (c-006) / 14 miles (c-103).
+- Ptolemy's sardonyx mountain: Cubburpunj hills (c-023) / Ratanpur (c-024).
+- Age of the agate beds: Lower Pleistocene (c-003) / early Miocene Babaguru (held).
+- Best stone: found nowhere else (c-040) / Sana's finer (c-049).
+- Bava Gor's origin: Nubia (c-066) / Kano (c-067).
+
+## Sources that refused the reader (not worked round)
+
+10.22541/au.174102790.05440689/v1 (403); 10.1016/j.qeh.2024.100016 (403); 10.1515/9783110607628-009 and 10.1016/j.jas.2004.02.007 (no text); SSRN 5172837 (403); British Museum (403); The Met (robots); 10.1163/156852086x00108 (403); Zenodo files (content type). Rao's Lothal report (MASI 78) and the Broach volume of 1961: scan text unusable.
+
+## Supplied sources
+
+- Pliny VI (1857) dde883c4-0b2c-4323-a799-66bb6f0660b1; Mackay 1938 15288c2b-ba5c-4eeb-b676-1063b06b8e23; Woolley 1934 666a2bca-d7a8-40ce-a762-f7e553230a57; Imperial Gazetteer Bombay II fd2c1003-d1a8-4dc4-8b5d-70cbef1dfe62 (not needed: vol. XXI and IX read directly).
+- **Do not cite** 3086d434-4a8b-43e2-b29c-d641da73a25f: I supplied Watt 1908, and the server matched it to 10.1038/079281a0, a 1909 review in *Nature*. C03 (mine leases) therefore stays open.
+
+## Leads
+
+- Held fact `7270d4f5-2c9f-49d1-b517-aa41f48ff40c` publishes a stray registry row with a named person's personal address: for the lead.
+- Unread: Patel and Rangiya 2018 (te100125) lines 241-299 and 430-589; Jeychandran lines 583 on; Ras Mala; Mai Misra's Khicari (core.ac.uk 10691854); Graves 2021 (10.6082/uchicago.3019); Failaka beads (10.7264/x80v8x40); Jhagadia soils (10.9734/acri/2024/v24i10934); tides of the Gulf (10.1016/s0272-7714(02)00349-9); Lothal animal remains (dli.zoological.occpapers.222).
+
+## Reads
+
+`read_source` counts one read for the text and one for each quote. I first counted calls, not reads: 78 calls were 185 reads in the hour to 23:17 UTC on 22 December, over the 120 an hour set for this lane. I stopped then and paced by reads after. No web searches used.
