@@ -15,7 +15,7 @@ export type ScienceFixture = {
   pages: Record<string, unknown>;
 };
 
-export const UNREADABLE_IDEA = "heat-softens-before-shaping";
+export const UNREADABLE_IDEA = "melted-metal-takes-the-mould";
 export const UNREADABLE_PAGE = "Sanganeri-Hand-Block-Printing";
 export const SMOKE_READABLE_PATH = "/science-smoke/readable";
 

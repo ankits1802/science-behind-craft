@@ -4,7 +4,7 @@ import { useMemo } from "react";
 
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
-import { CraftPhoto, photoLine } from "@/components/science/CraftPhoto";
+import { CraftCredit, CraftPhoto, PictureRights } from "@/components/science/CraftPhoto";
 import { SiteLink } from "@/components/ui/SiteLink";
 import { listedSourceNumbers } from "@/lib/citations";
 import { citedSourceIdsOf, joinedSources, scienceHref, type IdeaView } from "@/lib/scienceView";
@@ -16,7 +16,7 @@ function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
         <CraftPhoto craft={idea.picture} role="lead" priority={priority} />
       </SiteLink>
       <p className="font-ui text-caption text-ink-3">
-        {idea.picture.name}. {photoLine(idea.picture)}
+        {idea.picture.name}. <CraftCredit craft={idea.picture} />
       </p>
       <h2 className="font-headline text-h2 text-ink-1">
         <SiteLink href={scienceHref(idea.slug)} className="hover:text-indigo hover:underline hover:underline-offset-3">
@@ -26,7 +26,7 @@ function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
       <p className="font-reading text-body text-ink-1">
         <ExplainerSentence sentence={idea.lede} />
       </p>
-      <p className="font-ui text-label font-normal text-ink-3">{idea.crafts.map((craft) => craft.name).join(" · ")}</p>
+      <p className="font-ui text-label font-normal text-ink-3">{idea.crafts.length} crafts: {idea.crafts.map((craft) => craft.name).join(" · ")}</p>
     </li>
   );
 }
@@ -45,12 +45,13 @@ export function ScienceIndex({ ideas }: { ideas: readonly IdeaView[] }) {
         <p className="max-w-[52ch] font-reading text-lede text-ink-2">Pick an idea and see it at work in several crafts, each statement cited to its source.</p>
       </header>
       <CitedReading sources={sources} numbers={numbers}>
-        <ul className="grid min-w-0 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid min-w-0 gap-x-6 gap-y-10 md:grid-cols-3 md:[&>li:last-child:nth-child(3n+1)]:col-span-3">
           {ideas.map((idea, index) => (
             <IdeaCard key={idea.slug} idea={idea} priority={index === 0} />
           ))}
         </ul>
         <ListedSources sources={sources} idPrefix="science-source" />
+        <PictureRights crafts={ideas.map((idea) => idea.picture)} />
       </CitedReading>
     </div>
   );

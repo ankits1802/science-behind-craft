@@ -9,25 +9,13 @@ import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 15_000;
-const SIDEWAYS_PX = 420;
 const AIR = "air-turns-the-dye-blue";
 const COMPARED = `${scienceHref(AIR)}?compare=Kutch-Ajrakh,Dabu-Hand-Block-Printing`;
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
-const EVERY_SCHEME: readonly { name: string; path: string }[] = [
+const PAGES: readonly { name: string; path: string }[] = [
   { name: "index", path: "/science" },
-  { name: "air", path: scienceHref(AIR) },
-  { name: "air-compared", path: COMPARED }
-];
-const LIGHT_ONLY: readonly { name: string; path: string }[] = [
-  { name: "heat", path: scienceHref("heat-changes-colour") },
-  { name: "rubbing", path: scienceHref("rubbing-makes-a-surface-smooth") },
-  { name: "mordant", path: scienceHref("the-mordant-decides-the-colour") },
-  { name: "iron", path: scienceHref("iron-and-tannin-make-black") },
-  { name: "metal", path: scienceHref("melted-metal-takes-the-mould") },
-  { name: "resist", path: scienceHref("keeping-colour-out") },
-  { name: "ferment", path: scienceHref("ferment-before-use") },
-  { name: "dung", path: scienceHref("dung-bleaches-cloth") },
-  { name: "soften", path: scienceHref(UNREADABLE_IDEA) }
+  { name: "air-compared", path: COMPARED },
+  ...SCIENCE_IDEAS.map((idea) => ({ name: idea.slug, path: scienceHref(idea.slug) }))
 ];
 
 test.beforeAll(() => {
@@ -81,7 +69,8 @@ test("one idea that cannot be read leaves the others listed, and returns once it
   await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length - 1);
   await expect(page.locator(`a[href="${scienceHref(UNREADABLE_IDEA)}"]`)).toHaveCount(0);
   await page.goto(scienceHref("ferment-before-use"), { waitUntil: "networkidle" });
-  await expect(page.getByTestId("science-table").getByText("No credited photograph yet"), `${UNREADABLE_PAGE} keeps its place without a photograph`).toHaveCount(1);
+  await expect(page.getByTestId("science-table").locator("thead th"), `${UNREADABLE_PAGE} keeps its place without its photograph`).toHaveCount(4);
+  await expect(page.getByTestId("picture-rights").getByText("Sanganeri", { exact: false })).toHaveCount(0);
   await page.goto(scienceHref(UNREADABLE_IDEA), { waitUntil: "networkidle" });
   await expect(page.locator('[data-testid^="error-"]').first()).toBeVisible();
   await expect(page.getByTestId("error-not-found")).toHaveCount(0);
@@ -92,13 +81,10 @@ test("one idea that cannot be read leaves the others listed, and returns once it
 });
 
 for (const width of WIDTHS) {
-  for (const { name, path } of EVERY_SCHEME) {
+  for (const { name, path } of PAGES) {
     for (const scheme of SCHEMES) {
       test(`${name} at ${width.key} in ${scheme}`, async ({ browser }) => captured(browser, name, path, width, scheme));
     }
-  }
-  for (const { name, path } of LIGHT_ONLY) {
-    test(`${name} at ${width.key}`, async ({ browser }) => captured(browser, name, path, width, "light"));
   }
 }
 
@@ -116,7 +102,7 @@ test("two crafts are chosen with the keyboard", async ({ browser }) => {
   const columns = page.locator('[data-testid="science-table"] thead th');
   const all = await columns.count();
   expect(all).toBeGreaterThanOrEqual(3);
-  const chips = page.getByRole("group", { name: "Choose two crafts to compare" }).locator("button[aria-pressed]");
+  const chips = page.getByRole("group", { name: "Choose two crafts to compare" }).getByRole("link", { name: /^(?!Show all)/ });
   await chips.nth(0).press("Enter");
   await expect(page.getByRole("status").filter({ hasText: "Choose one more." })).toBeVisible();
   await chips.nth(1).press("Enter");
@@ -131,19 +117,11 @@ test("a citation opens on a phone", async ({ browser }) => {
   await page.context().close();
 });
 
-test("the row names stay in view when the crafts are swiped on a phone", async ({ browser }) => {
+test("a phone shows two crafts at a time and nothing to swipe", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(SMALL_PHONE, "light"), scienceHref(AIR));
-  await settled(page);
   const table = page.getByTestId("science-table");
-  await table.scrollIntoViewIfNeeded();
-  const swiped = await table.evaluate((region, by) => (region.scrollLeft = by), SIDEWAYS_PX);
-  expect(swiped).toBeGreaterThan(0);
-  expect(await table.evaluate((region) => region.scrollLeft)).toBeGreaterThan(SIDEWAYS_PX / 2);
-  for (const label of await table.locator('th[scope="rowgroup"] span').all()) {
-    const box = await label.boundingBox();
-    expect(box && box.x >= 0 && box.x + box.width <= SMALL_PHONE.viewport.width).toBe(true);
-  }
-  await still(page, "science-air-swiped-small-phone");
+  await expect(table.locator("thead th").filter({ visible: true })).toHaveCount(2);
+  expect(await table.evaluate((region) => region.scrollWidth - region.clientWidth)).toBeLessThanOrEqual(0);
   await page.context().close();
 });
 
@@ -155,6 +133,8 @@ test("an idea is complete with reduced motion, without script and in print", asy
 
   const plain = await visit(browser, { ...contextOptions(SMALL_PHONE, "light"), javaScriptEnabled: false }, scienceHref(AIR));
   await expect(plain.page.getByTestId("science-table")).toBeVisible();
+  await plain.page.getByRole("group", { name: "Choose two crafts to compare" }).getByRole("link", { name: "Kutch Ajrakh" }).click();
+  await expect(plain.page.getByRole("status").filter({ hasText: "Kutch Ajrakh chosen" })).toBeVisible();
   await settled(plain.page);
   await still(plain.page, "science-air-no-script");
   await plain.page.context().close();

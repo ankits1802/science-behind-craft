@@ -32,14 +32,14 @@ export function pagePhotograph(body: unknown, id: string): SciencePhotograph | n
   if (taken) {
     const photo = parseShape(pageFieldPhotoShape, taken, "ignore");
     const { imageUrl: url, width, height, alt, credit } = photo;
-    return { url, width, height, alt, credit: `Photo: ${credit}. ${rightsLine(photo)}` };
+    return { url, width, height, alt, credit: `Photo: ${credit.split(" · ")[0]} · Field Repository`, rights: `${credit}. ${rightsLine(photo)}` };
   }
   const found = page.pictures?.find((picture) => picture.media.id === id);
   if (!found) return null;
   const media = parseShape(mediaRefShape, found.media, "ignore");
   if (media.display !== "INLINE" || !media.author || !media.licence) return null;
   const { imageUrl: url, width, height, alt, author, licence, site } = media;
-  return { url, width, height, alt, credit: heroCredit({ url, width, height, alt, author, licence, licenceUrl: media.licenceUrl, site, pageUrl: media.pageUrl }) };
+  return { url, width, height, alt, rights: null, credit: heroCredit({ url, width, height, alt, author, licence, licenceUrl: media.licenceUrl, site, pageUrl: media.pageUrl }) };
 }
 
 export function scienceFigure(body: unknown, figure: IdeaFigure): ScienceFigure | null {

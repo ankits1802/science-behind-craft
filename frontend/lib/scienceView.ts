@@ -1,7 +1,7 @@
 import { UUID, sourceRefShape } from "@/lib/answerShapes";
 import { explainerSentenceShape, type ExplainerSentence } from "@/lib/explainerBlockBase";
 import type { PlateMaterial } from "@/components/editorial/TypographicPlate";
-import type { IdeaFigure, IdeaRow, ScienceIdea } from "@/lib/scienceViewIdeas";
+import type { IdeaFigure, IdeaRow, IdeaStripData, MarkLine, ScienceIdea, SpanLine } from "@/lib/scienceViewIdeas";
 import { list, object, oneOf, type Shape } from "@/lib/shape";
 import type { SourceRef } from "@/lib/types";
 
@@ -28,22 +28,28 @@ export const scienceFactsShape: Shape<ScienceFacts> = object<ScienceFacts>({
   sources: list(sourceRefShape)
 });
 
-export type SciencePhotograph = { url: string; width: number | null; height: number | null; alt: string; credit: string };
+export type SciencePhotograph = { url: string; width: number | null; height: number | null; alt: string; credit: string; rights: string | null };
 export type ScienceCraft = { slug: string; name: string; photograph: SciencePhotograph | null; material: PlateMaterial };
 export type IdeaCraftView = ScienceCraft & { cells: Partial<Record<IdeaRow, ExplainerSentence[]>> };
+export type StripEntry<T> = T & { sentence: ExplainerSentence };
+export type StripRow<T> = { slug: string; name: string; entries: StripEntry<T>[] };
+export type IdeaStripView =
+  | { form: "range"; title: string; unit: string; max: number; rows: StripRow<SpanLine>[] }
+  | { form: "marks"; title: string; columns: readonly string[]; rows: StripRow<MarkLine>[] };
 export type IdeaView = {
   slug: string;
   title: string;
   lede: ExplainerSentence;
   picture: IdeaCraftView;
   figure: IdeaFigure | null;
+  strip: IdeaStripView | null;
   crafts: IdeaCraftView[];
   sources: SourceRef[];
 };
 
 export function ideaFactIds(idea: ScienceIdea): string[] {
   const cells = idea.crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []));
-  return [...new Set([idea.lede, ...cells])];
+  return [...new Set([idea.lede, ...cells, ...(idea.strip?.lines.map((line) => line.claim) ?? [])])];
 }
 
 export function citedSourceIdsOf(sentences: readonly ExplainerSentence[]): Set<string> {
@@ -54,9 +60,49 @@ export function ideaRows(crafts: readonly IdeaCraftView[]): IdeaRow[] {
   return ROWS.filter((row) => crafts.some((craft) => craft.cells[row]));
 }
 
+function stripRows<T extends { craft: string; claim: string }>(lines: readonly T[], crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): StripRow<T>[] {
+  return crafts.flatMap((craft) => {
+    const entries = lines.filter((line) => line.craft === craft.slug).flatMap((line) => {
+      const sentence = sentences.get(line.claim);
+      return sentence ? [{ ...line, sentence }] : [];
+    });
+    return entries.length > 0 ? [{ slug: craft.slug, name: craft.name, entries }] : [];
+  });
+}
+
+export function stripView(strip: IdeaStripData, crafts: readonly IdeaCraftView[], sentences: ReadonlyMap<string, ExplainerSentence>): IdeaStripView | null {
+  if (strip.form === "range") {
+    const { form, title, unit, max } = strip;
+    const rows = stripRows(strip.lines, crafts, sentences);
+    return rows.length > 1 ? { form, title, unit, max, rows } : null;
+  }
+  const { form, title, columns } = strip;
+  const rows = stripRows(strip.lines, crafts, sentences);
+  return rows.length > 1 ? { form, title, columns, rows } : null;
+}
+
+export function comparedCells(crafts: readonly IdeaCraftView[], lede: ExplainerSentence): IdeaCraftView[] {
+  const unsaid = crafts.map((craft) => {
+    const cells: IdeaCraftView["cells"] = {};
+    for (const row of ROWS) {
+      const rest = (craft.cells[row] ?? []).filter((sentence) => sentence.id !== lede.id);
+      if (rest.length > 0) cells[row] = rest;
+    }
+    return { ...craft, cells };
+  });
+  const thin = ROWS.filter((row) => row !== "differs" && unsaid.filter((craft) => craft.cells[row]).length * 2 < unsaid.length);
+  return unsaid.map((craft) => {
+    const cells = { ...craft.cells };
+    const moved = thin.flatMap((row) => cells[row] ?? []);
+    for (const row of thin) delete cells[row];
+    if (moved.length > 0) cells.differs = [...moved, ...(cells.differs ?? [])];
+    return { ...craft, cells };
+  });
+}
+
 export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyMap<string, ScienceCraft>): IdeaView | null {
   const sentences = new Map(read.facts.map((fact) => [fact.claimId, fact.sentence]));
-  const crafts = idea.crafts.flatMap((entry): IdeaCraftView[] => {
+  const found = idea.crafts.flatMap((entry): IdeaCraftView[] => {
     const craft = known.get(entry.slug);
     const cells: IdeaCraftView["cells"] = {};
     for (const row of ROWS) {
@@ -65,22 +111,34 @@ export function ideaView(idea: ScienceIdea, read: ScienceFacts, known: ReadonlyM
     }
     return craft && cells[entry.states] ? [{ ...craft, cells }] : [];
   });
-  if (crafts.length < IDEA_CRAFTS_MIN) return null;
+  if (found.length < IDEA_CRAFTS_MIN) return null;
   const states = new Map(idea.crafts.map((entry) => [entry.slug, entry.states]));
-  const lede = sentences.get(idea.lede) ?? crafts[0].cells[states.get(crafts[0].slug)!]![0];
+  const lede = sentences.get(idea.lede) ?? found[0].cells[states.get(found[0].slug)!]![0];
+  const crafts = comparedCells(found, lede);
   const listed = (slug: string) => crafts.find((craft) => craft.slug === slug);
   const chosen = listed(idea.picture);
   const picture = chosen?.photograph ? chosen : (crafts.find((craft) => craft.photograph) ?? crafts[0]);
-  const cited = citedSourceIdsOf([lede, ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? []))]);
+  const strip = idea.strip ? stripView(idea.strip, crafts, sentences) : null;
+  const cited = citedSourceIdsOf([
+    lede,
+    ...crafts.flatMap((craft) => ROWS.flatMap((row) => craft.cells[row] ?? [])),
+    ...(strip?.rows.flatMap((row) => row.entries.map((entry) => entry.sentence)) ?? [])
+  ]);
   return {
     slug: idea.slug,
     title: idea.title,
     lede,
     picture,
     figure: idea.figure && listed(idea.figure.craft) ? idea.figure : null,
+    strip,
     crafts,
     sources: read.sources.filter((source) => cited.has(source.id))
   };
+}
+
+export function phoneCrafts(crafts: readonly { slug: string }[], chosen: readonly string[]): ReadonlySet<string> {
+  const first = [...chosen, ...crafts.map((craft) => craft.slug).filter((slug) => !chosen.includes(slug))];
+  return new Set(first.slice(0, COMPARED_MAX));
 }
 
 export function settledIdeas(results: readonly PromiseSettledResult<IdeaView | null>[]): IdeaView[] {
