@@ -1,4 +1,4 @@
-import { mkdirSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 
 import { expect, test, type Page } from "@playwright/test";
 
@@ -75,6 +75,54 @@ for (const [name, options] of [
   });
 }
 
+test("the site's own reduced-motion switch shows the stills at once, and turning it off brings the cloth back", async ({ browser }) => {
+  const context = await browser.newContext(contextOptions(SMALL_PHONE, "dark"));
+  const page = await context.newPage();
+  await page.goto(MADE);
+  await expect(page.getByTestId("making-object")).toBeVisible();
+  await page.evaluate(() => document.documentElement.setAttribute("data-reduced-motion", "true"));
+  await expect(page.getByTestId("making-object")).toBeHidden();
+  const stills = page.getByTestId("making-still");
+  for (let index = 0; index < STEPS; index += 1) await expect(stills.nth(index)).toBeVisible();
+  await page.evaluate(() => document.documentElement.removeAttribute("data-reduced-motion"));
+  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
+  await context.close();
+});
+
+test("at 360 in dark no stage's heading lies under the cloth, and a slowed phone's frames are recorded", async ({ browser }) => {
+  test.setTimeout(150_000);
+  const context = await browser.newContext(contextOptions(SMALL_PHONE, "dark"));
+  const page = await context.newPage();
+  await page.goto(MADE);
+  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
+  const stops = await page.getByTestId("making-step").evaluateAll((steps) => steps.map((step) => step.getAttribute("data-step") ?? ""));
+  for (const stop of stops) {
+    await page.evaluate((id) => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }), stop);
+    await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", stop);
+    const heading = await page.locator(`#${stop}-h`).boundingBox();
+    const cloth = await page.getByTestId("making-object").boundingBox();
+    expect(heading?.y ?? 0, `${stop}'s heading is clear of the cloth`).toBeGreaterThanOrEqual((cloth?.y ?? 0) + (cloth?.height ?? 0));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: test.info().outputPath(`made-dark-phone-${stop}.png`) });
+  }
+  const session = await context.newCDPSession(page);
+  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  const frames = await page.evaluate(async () => {
+    window.scrollTo({ top: 1500, behavior: "instant" });
+    const gaps: number[] = [];
+    let before = performance.now();
+    for (let frame = 0; frame < 90; frame += 1) {
+      window.scrollBy({ top: 24, behavior: "instant" });
+      const now = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(performance.now())));
+      gaps.push(now - before);
+      before = now;
+    }
+    return gaps.sort((a, b) => a - b);
+  });
+  writeFileSync(test.info().outputPath("made-frames.json"), JSON.stringify({ medianMs: frames[45], slowTenthMs: frames[81] }));
+  await context.close();
+});
+
 test("a stage's own link opens on that stage, by keyboard too, and the first load is light", async ({ browser }) => {
   const context = await browser.newContext(contextOptions(DESKTOP, "light"));
   const page = await context.newPage();
@@ -89,7 +137,10 @@ test("a stage's own link opens on that stage, by keyboard too, and the first loa
   await page.locator('[data-chapter-rail] a[href="#red"]').focus();
   await page.keyboard.press("Enter");
   await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", "red");
+  const reading = page.locator(".kv-differ-body p").first();
+  await expect(reading).toBeHidden();
   await page.emulateMedia({ media: "print" });
+  await expect(reading).toBeVisible();
   await expect(page.getByTestId("making-object")).toBeHidden();
   await expect(page.getByTestId("making-still").first()).toBeVisible();
   await context.close();

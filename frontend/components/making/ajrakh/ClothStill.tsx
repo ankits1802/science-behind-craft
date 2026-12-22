@@ -1,14 +1,14 @@
 import type { CSSProperties } from "react";
 
 import type { MakingSurface } from "@/lib/making";
-import { BORDER_RULES, BORDER_SHAPES, BORDER_UNITS, CELL_RULE, CELL_SHAPES, CELL_UNITS, CLOTH_UNITS, shapePath, type MotifShape } from "@/lib/makingAjrakhCloth";
+import { BORDER_RULES, BORDER_SHAPES, BORDER_UNITS, CELL_RULE, CELL_SHAPES, CELL_UNITS, CLOTH_UNITS, CORNER_SHIFT, shapePath, type MotifShape } from "@/lib/makingAjrakhCloth";
 
 const CLOTH = "kv-ajrakh-cloth";
 const CELL = "kv-ajrakh-cell";
 const EDGE = "kv-ajrakh-edge";
 const WEAVE = "kv-ajrakh-weave";
 const REPEATS = [0, 1, 2] as const;
-const TILES = Array.from({ length: CLOTH_UNITS / BORDER_UNITS }, (_, index) => index);
+const TILES = Array.from({ length: CLOTH_UNITS / BORDER_UNITS - 1 }, (_, index) => (index === 0 ? CORNER_SHIFT : index * BORDER_UNITS));
 const TURNS = [0, 90, 180, 270] as const;
 
 const partFill = (part: string): string => `var(--part-${part})`;
@@ -54,7 +54,7 @@ function EdgeSymbol() {
       <path d={`M${outer.inset} ${outer.inset}H${CLOTH_UNITS - outer.inset}`} stroke={partFill("white")} strokeWidth={outer.width} />
       <path d={`M${inner.inset} ${inner.inset}H${CLOTH_UNITS - inner.inset}`} stroke={partFill("white")} strokeWidth={inner.width} />
       {TILES.map((tile) => (
-        <g key={tile} transform={`translate(${tile * BORDER_UNITS} 0)`}>
+        <g key={tile} transform={`translate(${tile} 0)`}>
           {BORDER_SHAPES.map((shape, index) => (
             <Motif key={index} shape={shape} />
           ))}

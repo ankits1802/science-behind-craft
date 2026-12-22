@@ -34,9 +34,11 @@ function tokenReader(context: CanvasRenderingContext2D): (token: string) => stri
   };
 }
 
-function rgbOf(hex: string): Rgb {
-  const value = Number.parseInt(hex.slice(1, 7), 16);
-  return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
+function rgbOf(context: CanvasRenderingContext2D, colour: string): Rgb {
+  context.fillStyle = colour;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+  return [red, green, blue];
 }
 
 function drawBlock(context: CanvasRenderingContext2D, cloth: WovenCloth, share: number, ink: Ink): void {
@@ -98,7 +100,7 @@ function painterOf(cloth: WovenCloth, parts: readonly string[], maps: RasterMaps
   let colours = new Map<string, Rgb>();
   let ink: Ink = { line: "", paper: "" };
   const colourOf = (token: string): Rgb => {
-    const held = colours.get(token) ?? rgbOf(tokenReader(woven)(token));
+    const held = colours.get(token) ?? rgbOf(woven, tokenReader(woven)(token));
     colours.set(token, held);
     return held;
   };

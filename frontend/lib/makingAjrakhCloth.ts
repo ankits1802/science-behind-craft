@@ -58,6 +58,8 @@ export const CELL_SHAPES: readonly MotifShape[] = [
 
 export const BORDER_SHAPES: readonly MotifShape[] = [shape("lozenge", [15, 17.5], 7.6, "black", 1.4), shape("round", [15, 17.5], 2, "white")];
 
+export const CORNER_SHIFT = 2.5;
+
 export function shapeDistance({ form, x, y, r }: MotifShape, u: number, v: number): number {
   const dx = Math.abs(u - x);
   const dy = Math.abs(v - y);
@@ -101,6 +103,7 @@ function sampleBorder(along: number, across: number): ClothSample {
 export function sampleCloth(u: number, v: number): ClothSample {
   const x = Math.min(u, CLOTH_UNITS - u);
   const y = Math.min(v, CLOTH_UNITS - v);
+  if (x < BORDER_UNITS && y < BORDER_UNITS) return sampleBorder(Math.max(x, y) - CORNER_SHIFT, Math.min(x, y));
   if (y < BORDER_UNITS && y <= x) return sampleBorder(u, y);
   if (x < BORDER_UNITS) return sampleBorder(v, x);
   return sampleCell((u - BORDER_UNITS) % CELL_UNITS, (v - BORDER_UNITS) % CELL_UNITS);

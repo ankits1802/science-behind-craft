@@ -1,3 +1,7 @@
+:root {
+  --making-bare: color-mix(in srgb, var(--ink-3) 40%, var(--ground));
+}
+
 .kv-making {
   --making-live: grid;
   --making-still: none;
@@ -50,6 +54,11 @@
   .kv-making .kv-chapters {
     display: none;
   }
+
+  .kv-making .kv-differ::details-content {
+    block-size: auto;
+    content-visibility: visible;
+  }
 }
 
 :root[data-reduced-motion="true"] .kv-making {
@@ -90,7 +99,8 @@
   z-index: calc(var(--z-sticky) - 1);
   justify-items: center;
   gap: var(--space-2);
-  padding-block: var(--space-3) var(--space-2);
+  margin-inline: -4px;
+  padding: var(--space-3) 4px var(--space-2);
   background-color: var(--making-under);
 }
 
@@ -170,6 +180,12 @@
 .kv-making-now b {
   color: var(--ink-1);
   font-weight: 600;
+}
+
+@media (max-width: 639.98px) {
+  .kv-making-now b:not(:last-child) {
+    display: none;
+  }
 }
 
 .kv-making-step {
