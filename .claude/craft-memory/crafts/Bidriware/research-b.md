@@ -151,8 +151,8 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 
 | Key | Gap | Field | Source | Home | Statement | Why unsent |
 |---|---|---|---|---|---|---|
-| g26-02 | G26, G28 | DESIGN | Met 454601 | #work fig-motifs | Persian verses praising tobacco are inlaid in brass and silver on one huqqa base, and inlaid calligraphy is rare in bidri ware. | the reader leaves the Met description out of its text, so no quote passes; supply the page text, then test |
-| g26-03 | G26, G28 | DESIGN | Met 447094 | #work fig-table | One bidri spittoon imitates in its form a pair of huqqa bases, and its type is seen in miniature painting. | the reader leaves the Met description out of its text, so no quote passes; supply the page text, then test |
+| g26-02 | G26, G28 | DESIGN | Met 454601 | #work fig-motifs | Persian verses praising tobacco are inlaid in brass and silver on one huqqa base, and inlaid calligraphy is rare in bidri ware. | the reader leaves the Met description out of its text, so no quote passes; supplying the page text may fix it (not tried) |
+| g26-03 | G26, G28 | DESIGN | Met 447094 | #work fig-table | One bidri spittoon imitates in its form a pair of huqqa bases, and its type is seen in miniature painting. | the reader leaves the Met description out of its text, so no quote passes; supplying the page text may fix it (not tried) |
 
 ## Sources
 
@@ -195,7 +195,7 @@ From the museums' own records. A row is not a published fact unless a key above 
 
 **The Met, public domain:** 453366 pan box, early to mid 17th c., silver and brass; 453243 irises base, late 17th c., brass only; 454601 poetry base, early 18th c., silver and brass; 447088 ewer, 18th c.; 447094 spittoon, late 18th to early 19th c., silver; 444588, 18th to 19th c., silver and brass; 447090 base, 18th to 19th c.; 447089 basin, 19th c.; 506810 hawking drum.
 
-**V&A, © V&A, free for non-commercial use up to 768 px:** O16058 bowl, early 17th c., silver and brass; O153328 base, mid 17th c., brass only; O73990 ewer, mid 17th c., silver and brass; O153325, late 17th to early 18th c., silver and brass; O120690 salver, 17th or 18th c., silver and brass; O153383, early 18th c., silver and brass; O153318 mango lime box, early 18th c., silver; O152842 and O67379, first half 18th c., silver; O113428, late 18th c., perhaps Bengal; O128833, c.1830; O74175 spittoon, early 19th c.; O84940 Purnea c.1850; O16017 Bidar c.1850; O452257 c.1850, silver and brass; O452902 Bidar c.1851, brass; O114887 and O114910 Purnea c.1865; O18886 Calcutta, 1860s; O452883 Surat c.1870, tin and brass; O114923 Purnea teapot c.1880; O129757 Lucknow c.1885; O190158 box 1985; O1743503, O1743504, O1743505 vases 2022. Worn or damaged: O154758, O154744, O452945.
+**V&A, © V&A, free for non-commercial use up to 768 px:** O16058 bowl, early 17th c., silver and brass; O153328 base, mid 17th c., brass only; O73990 ewer, mid 17th c., silver and brass; O153325, late 17th to early 18th c., silver and brass; O120690 salver, 17th or 18th c., silver and brass; O153383, early 18th c., silver and brass; O153316 domed carpet weights, late 17th to early 18th c., silver and brass; O153318 mango lime box, early 18th c., silver; O152842 and O67379, first half 18th c., silver; O113428, late 18th c., perhaps Bengal; O128833, c.1830; O74175 spittoon, early 19th c.; O84940 Purnea c.1850; O16017 Bidar c.1850; O452257 c.1850, silver and brass; O452902 Bidar c.1851, brass; O114887 and O114910 Purnea c.1865; O18886 Calcutta, 1860s; O452883 Surat c.1870, tin and brass; O114923 Purnea teapot c.1880; O129757 Lucknow c.1885; O69191 drawing of a Lucknow bidri engraver by John Lockwood Kipling, 1870 (the scan carries the same V&A copyright line); O190158 box 1985; O1743503, O1743504, O1743505 vases 2022. Worn or damaged: O154758, O154744, O452945.
 
 **LACMA, public domain copies on Commons:** M.73.5.160 tray c.1650-1700 Bidar, silver and brass (no image); M.89.19 tray c.1675-1700 Bidar, silver and brass; M.81.278.1 plate c.1750 Bidar; M.81.278.4 pandan c.1750-1800, silver wire; M.89.131.4 base c.1750-1800, silver; M.2001.101 base, Hyderabad, c.1775-1800 (no image); M.81.181 aftabi, early 19th c.; M.81.278.3 spittoon c.1850; M.2001.100 fish plate, Lucknow, c.1880.
 
@@ -203,6 +203,8 @@ From the museums' own records. A row is not a published fact unless a key above 
 
 - **Seven facts went with a loose source title.** `g38-01` to `g38-06` and `g38-08` were sent with the title "Description of Biddery Ware, Madras Journal of Literature and Science, 1856". The article is "Description of the Manufacture of Biddery Ware", October to December 1856. My typing slip; the quotes, addresses and locators are right. Please correct the title on the source record.
 - **Held `c5a838de` says 1817.** Heyne's account was printed in Annals of Philosophy, October 1813. Change the fact and the date in `fig-five-families`.
+- **Name the account in the page's sentence.** `g45-05` says flatly how bidri is coloured; it is Watt 1903, and the accounts disagree. `g25-01` (sailabchi basins) does not say bidri; the museum's basin is. `g43-03` names no ruler and no date; Yazdani wrote in 1947.
+- **Likeliest to wait for a reviewer:** `g27-04` (the judge tested only one claim, and its reason says the purchase and the huqqa base stand in different quotes); `g35-01` and `g43-01` (passed only when the second judge was asked). `g27-04` repair: "A brass-inlaid huqqa base of Bidar, of about 1850, is held as Indian modern from the 1851 exhibition" (not tested).
 - B11 is that Annals paper. Buchanan reads best in Martin's Eastern India, volume 3, 1838; the DLI copy is truncated.
 - Mukharji's scan garbles "Bidri-ware". Quotes in `g47-01`, `g47-02`, `g47-03`, `g39-02` and `g31-03` carry the broken word ("Bidri-yidiVe", "Bidri-vidiXQ", "Bidri-vjaxey", "Bidri-worVf") because the matcher needs whole words. Do not print those quotes without the page image.
 - Buchanan's tables list "Bidri 71", "Bidri vessel, Export 2000" and "Bidriwaleh 1"; their headings and units are unclear, so nothing was sent.
@@ -235,7 +237,7 @@ From the museums' own records. A row is not a published fact unless a key above 
 - The matcher needs whole words as the reader holds them. A quote that stops inside a joined or garbled word fails even when the nearest passage shows a full share.
 - The judge treats object, holder, date, author and what "it" refers to as claims. A page-head quote carries the year; "In Zar buland bidri" needed its own quote.
 - The support judge runs only when every quote is counted: quotes and text each spend from the 480 an hour shared by all lanes. One test at a time, 25 seconds apart, works; four at once mostly returns "could not count".
-- Copy museum quotes from the reader, not from a download. The Met snapshots behind `g26-02` and `g26-03` hold the sentences in their HTML, but the reader's text leaves them out. Repair: `supply_source` with each page's text, then test again.
+- Copy museum quotes from the reader, not from a download. The Met snapshots behind `g26-02` and `g26-03` hold the sentences in their HTML, but the reader's text leaves them out. Possible repair, not tried: `supply_source` with each page's text, then test again.
 - "Under" a ruler, or a catalogue's exhibition years, fails unless one quote ties it to the fact. `g43-03` and `g45-05` passed once those words were dropped.
 - Build proposal text from a file and compare what was sent with it; that is how the title slip was found.
 
