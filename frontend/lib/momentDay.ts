@@ -14,11 +14,10 @@ export function wrapped(index: number, length: number): number {
   return ((index % length) + length) % length;
 }
 
-export async function firstWhole<T, R>(list: readonly T[], start: number, load: (item: T) => Promise<R | null>): Promise<{ index: number; value: R } | null> {
+export function nextWhole<T>(list: readonly T[], start: number, isWhole: (item: T) => boolean, direction: 1 | -1 = 1): number {
   for (let step = 0; step < list.length; step += 1) {
-    const index = wrapped(start + step, list.length);
-    const value = await load(list[index]);
-    if (value !== null) return { index, value };
+    const index = wrapped(start + step * direction, list.length);
+    if (isWhole(list[index])) return index;
   }
-  return null;
+  return -1;
 }

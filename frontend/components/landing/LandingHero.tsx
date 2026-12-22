@@ -1,24 +1,22 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 
 import { useAuth } from "@/components/AuthProvider";
 import { SpecimenLabel } from "@/components/editorial/SpecimenLabel";
 import { CitedText, useCiteMaps } from "@/components/landing/CitedText";
 import { HERO_SPECIMEN, HeroCredit, HeroPhoto } from "@/components/landing/heroPicture";
 import type { LandingStat } from "@/components/landing/landingCollection";
-import type { LandingContent } from "@/components/landing/landingContent";
+import { sourcesInOrder, type LandingContent } from "@/components/landing/landingContent";
+import type { HeroMoments } from "@/components/landing/moments/heroMoment";
 import { MomentDaysNav } from "@/components/landing/moments/MomentDaysNav";
-import type { MomentDays } from "@/components/landing/moments/momentLinks";
-import { MomentPicture, MomentRail } from "@/components/landing/moments/MomentPlayer";
-import type { PhotoMoment } from "@/components/landing/moments/resolveMoment";
-import { useMomentSteps } from "@/components/landing/moments/useMomentSteps";
+import { PhotoHero } from "@/components/landing/moments/PhotoHero";
+import { useShownMoment } from "@/components/landing/moments/useShownMoment";
 import { VAT_PLAYED_KEY, VatSteps } from "@/components/landing/VatSteps";
 import { useVatMoment } from "@/components/motion/useVatMoment";
 import { ActionGroup } from "@/components/ui/ActionGroup";
 import { buttonLook } from "@/components/ui/button";
 import { SiteLink } from "@/components/ui/SiteLink";
-import { TextLink } from "@/components/ui/TextLink";
 
 export const HERO_TITLE_ID = "landing-title";
 
@@ -108,10 +106,9 @@ function HeroText({ craftCount, stats }: { craftCount: number | null; stats: rea
   );
 }
 
-type HeroProps = { craftCount: number | null; content: LandingContent; stats: readonly LandingStat[] | null; days: MomentDays | null };
-
-function VatHero({ craftCount, content, stats, days }: HeroProps) {
-  const cite = useCiteMaps(content.sources);
+function VatHero({ content, lead, days }: { content: LandingContent; lead: ReactNode; days: ReactNode }) {
+  const sources = useMemo(() => sourcesInOrder([content.vat, content.gi], content.sources), [content]);
+  const cite = useCiteMaps(sources);
   const host = useRef<HTMLElement | null>(null);
   const shown = usePhotoShown(host);
   const vat = useVatMoment({ autoplayKey: shown ? VAT_PLAYED_KEY : undefined });
@@ -121,7 +118,7 @@ function VatHero({ craftCount, content, stats, days }: HeroProps) {
       <div className="vat-tint kv-hero-tint" aria-hidden />
       <div className="kv-hero-scrim" aria-hidden />
       <div className="kv-shell-wrap kv-hero-grid">
-        <HeroText craftCount={craftCount} stats={stats} />
+        {lead}
         <div className="kv-hero-side">
           <SpecimenLabel
             variant="landing"
@@ -137,51 +134,20 @@ function VatHero({ craftCount, content, stats, days }: HeroProps) {
             credit={<HeroCredit />}
             className="kv-hero-label"
           />
-          {days ? <MomentDaysNav days={days} /> : null}
+          {days}
         </div>
       </div>
     </section>
   );
 }
 
-function PhotoHero({ craftCount, stats, days, moment }: Omit<HeroProps, "content"> & { moment: PhotoMoment }) {
-  const cite = useCiteMaps(moment.sources);
-  const player = useMomentSteps(moment.steps.length);
-  const step = moment.steps[player.at];
-  return (
-    <section className="kv-hero" data-moment={moment.slug} aria-labelledby={HERO_TITLE_ID} data-testid="landing-hero">
-      <div className="kv-shell-wrap kv-hero-grid">
-        <HeroText craftCount={craftCount} stats={stats} />
-        <div className="kv-hero-side">
-          <MomentPicture steps={moment.steps} player={player} />
-          <SpecimenLabel
-            variant="landing"
-            onPhoto
-            kicker={HERO_SPECIMEN.kicker}
-            family={moment.family ?? undefined}
-            name={moment.name}
-            nameId="landing-specimen"
-            sentence={<CitedText sentence={moment.sentence} cite={cite} />}
-            steps={<MomentRail name={moment.name} steps={moment.steps} player={player} />}
-            place={moment.place ?? undefined}
-            credit={
-              <>
-                Photo:{" "}
-                <TextLink href={step.page} external className="font-normal text-inherit">
-                  {step.credit}
-                </TextLink>
-              </>
-            }
-            className="kv-hero-label"
-          />
-          {days ? <MomentDaysNav days={days} /> : null}
-        </div>
-      </div>
-    </section>
-  );
-}
+const NO_MOMENTS: HeroMoments = { day: 0, slots: [] };
 
-export function LandingHero({ craftCount, content, stats = null, moment = null, days = null }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null; moment?: PhotoMoment | null; days?: MomentDays | null }) {
-  if (moment) return <PhotoHero key={moment.slug} craftCount={craftCount} stats={stats} days={days} moment={moment} />;
-  return <VatHero craftCount={craftCount} content={content} stats={stats} days={days} />;
+export function LandingHero({ craftCount, content, stats = null, hero = NO_MOMENTS }: { craftCount: number | null; content: LandingContent; stats?: readonly LandingStat[] | null; hero?: HeroMoments }) {
+  const shown = useShownMoment(hero.slots, hero.day);
+  const moment = shown.slot?.moment ?? null;
+  const lead = <HeroText craftCount={craftCount} stats={stats} />;
+  const days = <MomentDaysNav shown={shown} />;
+  if (moment) return <PhotoHero key={moment.slug} titleId={HERO_TITLE_ID} moment={moment} lead={lead} days={days} />;
+  return <VatHero content={content} lead={lead} days={days} />;
 }

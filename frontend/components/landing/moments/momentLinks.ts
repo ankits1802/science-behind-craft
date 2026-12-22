@@ -1,6 +1,4 @@
-export type MomentLink = { slug: string; name: string };
-
-export type MomentDays = { current: MomentLink; previous: MomentLink; next: MomentLink; isToday: boolean };
+export type MomentSlot<T> = { slug: string; name: string; whole: boolean; moment: T | null };
 
 export function momentHref(slug: string): string {
   return `/?moment=${encodeURIComponent(slug)}`;

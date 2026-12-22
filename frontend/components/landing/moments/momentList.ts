@@ -1,5 +1,4 @@
 import { LANDING_CRAFT_NAME, LANDING_CRAFT_SLUG } from "@/components/landing/landingContent";
-import blueCredits from "@/public/monographs/blue-pottery-of-jaipur/img/credits.json";
 import konarkCredits from "@/public/monographs/konark-stone-carving/img/credits.json";
 import nizamabadCredits from "@/public/monographs/nizamabad-black-pottery/img/credits.json";
 import udayagiriCredits from "@/public/monographs/udayagiri-wooden-cutlery/img/credits.json";
@@ -32,9 +31,9 @@ export const MOMENTS: readonly MomentDefinition[] = [
     folder: "nizamabad-black-pottery",
     credits: nizamabadCredits.pictures,
     steps: [
-      { label: "Dipped in slip", picture: "workshop-film-hands-dipping-pot-in-slip" },
-      { label: "The clay pot furnace", picture: "workshop-film-clay-coated-matka-on-grass" },
-      { label: "Out black", picture: "workshop-film-black-pots-in-opened-matka" }
+      { label: "Into the clay pot", picture: "workshop-film-hands-loading-matka" },
+      { label: "Sealed space", picture: "workshop-film-clay-coated-matka-on-grass" },
+      { label: "Deep black", picture: "workshop-film-black-pots-in-opened-matka" }
     ]
   },
   {
@@ -45,35 +44,22 @@ export const MOMENTS: readonly MomentDefinition[] = [
     folder: "udayagiri-wooden-cutlery",
     credits: udayagiriCredits.pictures,
     steps: [
-      { label: "Shaping", picture: "film-primary-shaping-hands" },
+      { label: "Primary shaping", picture: "film-primary-shaping-hands" },
       { label: "Nakshi cutting", picture: "film-cutting-nakshi-close" },
-      { label: "Block to spoon", picture: "film-sequence-block-to-spoon" }
-    ]
-  },
-  {
-    kind: "photos",
-    slug: "Blue-Pottery-Of-Jaipur",
-    name: "Blue Pottery of Jaipur",
-    claimId: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18",
-    folder: "blue-pottery-of-jaipur",
-    credits: blueCredits.pictures,
-    steps: [
-      { label: "Painted with oxide", picture: "design-filled-with-oxide-colours" },
-      { label: "Into the kiln", picture: "pieces-stacked-in-kiln" },
-      { label: "A finished piece", picture: "designer-vase-jaipur" }
+      { label: "Finishing", picture: "film-final-finishing" }
     ]
   },
   {
     kind: "photos",
     slug: "Konark-Stone-Carving",
     name: "Konark Stone Carving",
-    claimId: "061239a4-e7a1-4119-89a7-7fe5911a2797",
+    claimId: "a929a541-727b-514f-a827-67e105ba638d",
     folder: "konark-stone-carving",
     credits: konarkCredits.pictures,
     steps: [
-      { label: "Rough work", picture: "workshop-film-pink-block-roughing-out" },
-      { label: "Figures emerge", picture: "workshop-film-pink-relief-figures-emerging" },
-      { label: "Carved", picture: "workshop-film-pink-relief-near-finished" }
+      { label: "Outline incised", picture: "workshop-film-pink-block-outline-chiselled" },
+      { label: "Unwanted stone removed", picture: "workshop-film-pink-relief-figures-emerging" },
+      { label: "Figure brought out", picture: "workshop-film-pink-relief-near-finished" }
     ]
   }
 ];

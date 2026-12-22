@@ -9,11 +9,11 @@ import { AuthProvider } from "@/components/AuthProvider";
 import { curatedClaimId } from "@/components/landing/curatedClaim";
 import { Landing } from "@/components/landing/Landing";
 import { LANDING_CRAFT_SLUG, emptyLanding, landingContent } from "@/components/landing/landingContent";
-import { heroMoment } from "@/components/landing/moments/heroMoment";
+import { firstShown, heroMoments } from "@/components/landing/moments/heroMoment";
 import { MOMENTS, type PhotoDefinition } from "@/components/landing/moments/momentList";
 import { creditLine, photoMoment } from "@/components/landing/moments/resolveMoment";
 import type { CraftPage } from "@/lib/craftPageContract";
-import { firstWhole, indiaDay, momentOfDay } from "@/lib/momentDay";
+import { indiaDay, momentOfDay, nextWhole } from "@/lib/momentDay";
 
 import { rawPage } from "./craftPageFixture";
 import { FRONTEND } from "./moduleGraph";
@@ -47,11 +47,12 @@ test("the day picks a moment by its place in the list, and a longer list shares 
   expect(momentOfDay(new Date("1969-12-31T00:00:00Z"), 5)).toBe(4);
 });
 
-test("a moment that is not whole gives way to the next one that is, round the end of the list", async () => {
-  const load = async (value: number) => (value % 2 === 0 ? value : null);
-  expect(await firstWhole([1, 2, 3, 4], 2, load)).toEqual({ index: 3, value: 4 });
-  expect(await firstWhole([2, 1, 3], 1, load)).toEqual({ index: 0, value: 2 });
-  expect(await firstWhole([1, 3], 0, load)).toBeNull();
+test("a moment that is not whole gives way to the next one that is, either way round the list", () => {
+  const even = (value: number) => value % 2 === 0;
+  expect(nextWhole([1, 2, 3, 4], 2, even)).toBe(3);
+  expect(nextWhole([2, 1, 3], 1, even)).toBe(0);
+  expect(nextWhole([2, 1, 4, 3], 1, even, -1)).toBe(0);
+  expect(nextWhole([1, 3], 0, even)).toBe(-1);
 });
 
 test("every moment's step shows a photograph on file, with a licence that allows showing it", () => {
@@ -81,32 +82,33 @@ test("a moment without its stored fact, with only a hypothesis, or with an ND or
   expect(photoMoment(page, { ...definition, credits: {} })).toBeNull();
 });
 
-test("a link opens on its moment, an unknown one on today's, and a broken one on the next that is whole", async () => {
+test("every moment is read for the day in India, and a broken one is passed over", async () => {
   const at = new Date("2026-12-22T12:00:00Z");
-  const hero = (asked: string | undefined, broken: readonly string[] = []) => heroMoment({ content: AJRAKH, asked, at, readPage: reading(broken) });
-  const today = MOMENTS[20809 % MOMENTS.length];
-  expect((await hero(undefined)).days?.current.slug).toBe(today.slug);
-  expect((await hero("No-Such-Craft")).days?.current.slug).toBe(today.slug);
-  const asked = await hero(PHOTOS[0].slug);
-  expect(asked.moment?.slug).toBe(PHOTOS[0].slug);
-  expect(asked.days).toMatchObject({ previous: { slug: "Kutch-Ajrakh" }, next: { slug: PHOTOS[1].slug } });
-  expect((await hero(PHOTOS[0].slug, [PHOTOS[0].slug])).moment?.slug).toBe(PHOTOS[1].slug);
-  const vat = await hero("Kutch-Ajrakh");
-  expect([vat.moment, vat.days?.current.slug]).toEqual([null, "Kutch-Ajrakh"]);
-  const none = await heroMoment({ content: emptyLanding(), asked: undefined, at, readPage: async () => null });
-  expect([none.moment, none.days]).toEqual([null, null]);
+  const { hero } = await heroMoments({ content: AJRAKH, at, readPage: reading() });
+  expect(hero.day).toBe(20809);
+  expect(hero.slots.map((slot) => [slot.slug, slot.whole])).toEqual(MOMENTS.map((moment) => [moment.slug, true]));
+  expect(hero.slots[0].moment).toBeNull();
+  const todays = MOMENTS[20809 % MOMENTS.length].slug;
+  const broken = await heroMoments({ content: AJRAKH, at, readPage: reading([todays]) });
+  expect(broken.hero.slots.find((slot) => slot.slug === todays)?.whole).toBe(todays === "Kutch-Ajrakh");
+  const none = await heroMoments({ content: emptyLanding(), at, readPage: async () => null });
+  expect(none.hero.slots.every((slot) => !slot.whole)).toBe(true);
+  expect(firstShown(none.hero)).toBeNull();
 });
 
 test("a photograph moment is drawn at rest with its cited sentence, one picture and the way to other days", async () => {
-  const hero = await heroMoment({ content: AJRAKH, asked: PHOTOS[0].slug, at: new Date("2026-12-22T12:00:00Z"), readPage: reading() });
-  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content: hero.content, collection: null, fields: null, moment: hero.moment, days: hero.days })));
+  const day = 20809 - (20809 % MOMENTS.length) + 1;
+  const { hero, content } = await heroMoments({ content: AJRAKH, at: new Date(day * 86_400_000), readPage: reading() });
+  const markup = renderToStaticMarkup(createElement(AuthProvider, null, createElement(Landing, { craftCount: 461, content, collection: null, fields: null, hero })));
   const section = markup.match(/<section[^>]*data-testid="landing-hero"[\s\S]*?<\/section>/)![0];
+  expect(section).toContain(`data-moment="${PHOTOS[0].slug}"`);
   expect(section).toContain(SENTENCE);
   expect(section).toContain("kv-cite");
   expect(section.match(/<img/g)).toHaveLength(1);
-  expect(section).toMatch(/aria-current="step"[^>]*>(?:(?!<\/li>)[\s\S])*Out black/);
-  expect(section).toContain(`href="/?moment=Kutch-Ajrakh"`);
-  expect(section).toContain(`href="/?moment=${PHOTOS[1].slug}"`);
+  expect(section).toMatch(/aria-current="step"[^>]*>(?:(?!<\/li>)[\s\S])*Deep black/);
+  expect(section).toContain(`href="/?moment=${PHOTOS[0].slug}"`);
+  expect(section).toContain("Previous moment");
+  expect(section).toContain("Next moment");
   expect(section).not.toContain("vat-tint");
   expect(markup.match(/<h1/g)).toHaveLength(1);
 });
