@@ -19,9 +19,9 @@ Beside this file: `research-gaps.md` (what must be found, by lane), `research-br
 1. **Heat does not add a colour. It changes the iron already in the stone.** The red is ferric oxide, developed when sun or fire drives water out of ferric hydrate (`3f62ff44`, `ba422cd7`).
 2. **Most Cambay stones never meet the fire.** By the GI application only Rajpipla carnelian needs it (`800b3e59`). Three old accounts disagree over which pebbles those are (Fig. 6).
 3. **The same fire does a second job.** It makes the stone break cleanly, so the maker can shape it (`64d1a449`).
-4. **More heat is not more colour.** Too little leaves salmon; too much and the colour is lost (`a22b71fe`). The best red is reached slowly and repeatedly (`9fb71b5f`).
+4. **More heat is not more colour.** Too little leaves salmon; too much and the colour is lost (`a22b71fe`). The deep red stones must be heated slowly and repeatedly, or they break (`9fb71b5f`).
 
-So the line for the page is: **the red was in the stone; the craft is knowing how to let it out, and when to stop.**
+So the line for the page is: **the red was in the stone; the craft is knowing how much fire lets it out, and how much burns it away.**
 
 ## The rules this design obeys
 
@@ -36,7 +36,7 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 | Type and touch (53, 54, 63) | Labels at least 12 px at 360, inside their own drawing; targets 44 px |
 | Material tokens (13, 52, 61) | Stone colours are opaque tokens in `<style id="kv-page-tokens">`, the same in both themes, with a line token each. No colour through `<use>` |
 | V&A pictures (27, 31) | At most 768 px on the longest side, credited "© Victoria and Albert Museum, London", with the five-year term logged |
-| Agreement is not proof | The Gazetteer of 1880, the census monograph of 1961 and the GI journal of 2008 share whole sentences. Three of them agreeing counts once (Fig. 42) |
+| Agreement is not proof | The Gazetteer of 1880 (itself compiled from reports of 1787 to 1848), the census monograph of 1961 and the GI journal of 2008 share whole sentences. Three of them agreeing counts once (Fig. 42) |
 
 ## The craft's own story
 
@@ -92,17 +92,17 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 
 **Opener:** the figure itself, then six sentences: iron in the stone (`3f62ff44`), only one family of stone is fired (`800b3e59`), sun first (`0ef37749`), slow and repeated (`9fb71b5f`), too little and too much (`a22b71fe`), and the fire's second gift, a stone that breaks well (`64d1a449`).
 
-### Fig. 1. One pebble, and when to stop `fig-fire`
+### Fig. 1. One pebble, and how much fire `fig-fire`
 
 **The page's signature figure.**
 
-- **Shows:** one cut pebble through six states, each a sentence somebody wrote down. **Raw:** cloudy brown and yellow (`756e5819`). **Sun:** weeks in the open, brown passing to red (`0ef37749`, `3f62ff44`). **Taken out too soon:** salmon (`a22b71fe`). **Right:** orange gone red, light brown gone white, and clear bands where there was cloud (`5cb3ac8b`, `756e5819`). **Again, slowly:** deep blood-red (`9fb71b5f`). **Too far:** the colour lost (`a22b71fe`). Beside the pebble, a lens on one yellow band: iron holding water, then iron oxide without it (`3f62ff44`).
-- **Form:** a large pebble in section, hand-drawn in SVG from one fixed band pattern, so nothing moves but colour. The band edges are blurred in the raw state and sharpen when fired. Colours are the named ones (salmon, maize, chestnut, rosy, red, white), sampled from the page's own photographs where one shows it. **Six stops, not a temperature slider:** no source gives a colour for a degree, and the sources disagree on the range. The degrees live in Fig. 15.
-- **Reader:** feeds the fire. A "one more night" button moves the pebble on; "take it out" ends the run and names what they have. Two endings are losses. Arrow keys and six named stops do the same. At first paint it stands at *right*, with *raw* as a sliver beside it, so the picture is finished before anyone touches it.
+- **Shows:** one cut pebble through six states, each a sentence somebody wrote down. **Raw:** cloudy brown and yellow (`756e5819`). **Sun:** weeks in the open, brown passing to red (`0ef37749`, `3f62ff44`). **Too little heat:** salmon (`a22b71fe`). **Right:** orange gone red, light brown gone white, and clear bands where there was cloud (`5cb3ac8b`, `756e5819`). **Again, slowly:** the deep blood-red stones, which must be heated slowly and repeatedly or they break (`9fb71b5f`). **Too much heat:** the colour lost entirely (`a22b71fe`). Beside the pebble, a lens on one yellow band: iron holding water, then iron oxide without it (`3f62ff44`).
+- **Form:** a large pebble in section, hand-drawn in SVG from one fixed band pattern, so nothing moves but colour. The band edges are blurred in the raw state and sharpen when fired. Colours are the named ones (salmon, maize, chestnut, rosy, red, white), sampled from the page's own photographs where one shows it. **Six stops, not a temperature slider:** no source gives a colour for a degree, and the sources disagree on the range. The degrees live in Fig. 15. The states are named by **heat, never by time**: the sources say "too low a temperature" and "excessive" heat, and none read says how long is too long.
+- **Reader:** chooses the fire: *sun*, *too little*, *right*, *too much*; after *right*, *heat it again*. Each choice names what they have. Two of the six states are losses. Arrow keys and six named stops do the same. At first paint it stands at *right*, with *raw* as a sliver beside it, so the picture is finished before anyone touches it.
 - **360:** pebble 328 px wide, the lens under it, stops as a two-row strip of six 44 px swatches. **1440:** pebble at 620 px, lens at 300 px to its right, the strip across the full width below; both end level. **Paper:** all six pebbles in a row with their sentences.
-- **Research:** Held, complete. Gaps enrich only: seven to ten firings (B01), a night's burn from sunset to sunrise (A03).
-- **If the research fails:** nothing is lost; it stands on seven held facts. The button then reads "heat it again".
-- **Why this form:** Ajrakh's answer is a dip the reader makes; Agra's an identity; Bamboo's a plant put back. This one gives the reader the maker's real decision, which is when to stop, and lets them ruin a stone.
+- **Research:** Held for five states in full. The fifth, *again, slowly*, holds that repetition prevents breakage; that repetition also **deepens** the red is a gap (B01), and until it closes the caption says only what `9fb71b5f` says. Enriched by: sawdust for low heat, dung cake or charcoal for high (B01), sunset to sunrise (A03).
+- **If the research fails:** nothing is lost; it stands on six held facts, with the fifth state's caption as `9fb71b5f` has it.
+- **Why this form:** Ajrakh's answer is a dip the reader makes; Agra's an identity; Bamboo's a plant put back. This one gives the reader the maker's real decision, how much fire, and lets them ruin a stone.
 - **Motion:** colour crosses in 400 ms; none under either reduced-motion switch.
 
 ---
@@ -162,11 +162,11 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 
 ### Fig. 6. Four accounts of which stones are fired `fig-which-fire`
 
-- **Shows:** the same tray of Rajpipla pebbles sorted by four accounts. Gazetteer 1880: all baked **except** three, *mora* or *bawa ghori* onyx, *cheshamdar* cat's-eye, *rori* or *lasania* (A01). Census 1961, its text: **only** those three need heat (A02). Census 1961, its own Table XII: those three marked "No" (A02). GI journal 2008: Rajpipla carnelian needs firing, the other stones do not (`800b3e59`).
-- **Form:** one drawn tray of four named stones and a fire. Four tabs named by source and year. Pebbles slide into the fire or stay out.
+- **Shows:** the same tray of Rajpipla pebbles sorted by four accounts. Gazetteer 1880: all baked **except** three, *mora* or *bawa ghori* onyx, *cheshamdar* cat's-eye, *rori* or *lasania* (A01). Census 1961, its text: **only** those three need heat (A02). Census 1961, its own Table XII: those three marked "No" (A02). GI journal 2008: Rajpipla carnelian needs firing, the other stones do not (`800b3e59`); it does not name the three, so they stand apart, marked *not said*.
+- **Form:** one drawn tray of four named stones and a fire. Four tabs named by source and year. Pebbles slide into the fire, stay out, or stand apart as *not said*.
 - **Reader:** switches source and watches the pebbles change sides; the last tab lays all four as a grid with the odd one out marked by the Sources-differ hatch.
 - **360:** tray over tabs, tabs two by two. **1440:** four trays side by side, no tabs. **Paper:** the four trays.
-- **Research:** Held `800b3e59`; Gaps A01, A02. This lane has read all four passages; the 1961 text and its own table do contradict each other.
+- **Research:** Held `800b3e59`; Gaps A01, A02. This lane has read all four passages; the 1961 text and its own table appear to contradict each other. The table's text layer is garbled, so lane A confirms it on the page image before anything is drawn.
 - **If it fails:** the GI's rule as a sentence in chapter 5, and the figure goes.
 - **Why this form:** a dispute is dull in prose. Moving pebbles make it visible in one press, and show the reader how a slip of "except" travels.
 
@@ -258,7 +258,7 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 
 ### Fig. 14. Seven to ten times `fig-again`
 
-- **Shows:** the deepest red is not one fire but many: some beads need seven to ten (B01), at any stage, before shaping, after shaping and after polishing (B09), slowly (`9fb71b5f`).
+- **Shows:** some beads need seven to ten firings before they reach the deep red (B01), at any stage, before shaping, after shaping and after polishing (B09), slowly (`9fb71b5f`).
 - **Form:** one bead drawn as a string of ten, each a little redder, over a rail that shows which fuel, sawdust for low heat and dung cake or charcoal for high (B01). The steps between firings are marked where they fall.
 - **Reader:** runs a finger along the string; one bead in it is cracked, and pressing it says what was lost.
 - **360:** string wraps to two rows of five. **1440:** one string across. **Paper:** same.
@@ -390,13 +390,13 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 - **Form:** one cup in section, seen from above and the side together.
 - **Reader:** drills: each tap sinks a hole; when the floor is full, "chip" clears it a layer down. Three layers make the cup, which turns into Fig. 2's section.
 - **360:** the top view as a 7-hole grid of 44 px targets, the section below. **1440:** both side by side. **Paper:** four states.
-- **Research:** Gap A10 (read by this lane in the Gazetteer of 1880; not held).
+- **Research:** Gap A10 (read by this lane in the Gazetteer, compiled 1880 from reports of 1787 to 1848; not held).
 - **If it fails:** cut. No other source found describes it.
 - **Why this form:** a tool that only makes holes makes a bowl. No page has let a reader discover that.
 
-### Fig. 26. A cannon bored with twelve diamonds `fig-cannon`
+### Fig. 26. A toy mortar, and a drill with twelve diamonds `fig-cannon`
 
-- **Shows:** a toy gun of agate, really bored: first a small head, then two diamonds, and so on up to a ring of twelve (A11), on the V&A's agate mortar, which the museum says was made in Cambay (A25).
+- **Shows:** how miniature cannon were bored: first a small head, then two diamonds, and so on up to a ring of twelve (A11), set beside the V&A's agate model of a siege mortar, which the museum says was made in Cambay (A25).
 - **Form:** labelled photograph of 08267(IS), its bore, vent, carriage and axle rods named; a strip of drill heads, two to twelve, under it.
 - **Reader:** presses a drill head to see the ring it cuts laid on the muzzle.
 - **360:** picture whole, strip below. **1440:** 768 px at most, labels in the margin. **Paper:** all.
@@ -470,9 +470,9 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 - **If it fails:** stands without ages beyond "early Miocene".
 - **Why this form:** two births and a burial, in order. Prose loses the order.
 
-### Fig. 32. Down the shaft, across a century `fig-shaft`
+### Fig. 32. Three observers, three depths `fig-shaft`
 
-- **Shows:** the mine as different observers found it: shafts four feet across, about thirty feet deep, with galleries (A14, 1880); thirteen to fifteen feet (A15, 1961); holes of about three feet, worked by teams of three to five (`3f066a3e`, 1981).
+- **Shows:** the mine as different observers found it: shafts four feet across, about thirty feet deep, with galleries (A14, in the Gazetteer compiled in 1880 from reports of 1787 to 1848, whose own note says the mines were found given up in 1842); thirteen to fifteen feet (A15, 1961); holes of about three feet, worked by teams of three to five (`3f066a3e`, 1981).
 - **Form:** three sections on one ground line and one scale, the layers named: gravel, red and yellow ochre, fuller's earth, an iron-bearing seam, then the carnelian clay (A14). The iron seam is marked: the Gazetteer supposed the stones owe it their colour.
 - **Reader:** lowers a basket in each and reads what a day brings up: ten to forty pounds for two men (A14).
 - **360:** three narrow shafts side by side fit at 100 px each. **1440:** same drawing, wider, layers labelled in the margin. **Paper:** same.
@@ -568,7 +568,7 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 ### Fig. 40. One man, several centuries `fig-pir`
 
 - **Shows:** Baba Ghor, or Gori Pir, by each teller: a companion of the Prophet's time (`a6c7f9e5`, a tradition), an arrival in the 15th century as most scholars hold (`29d1d7fb`), a merchant with a factory in the 17th (`8b151715`), a saint who revived the craft (`fba9341f`), one of the first Sidis, come with twelve brothers, as a Sidi leader told it (`66e642d3`), trading by sea to Africa from Cambay (`d283c3d6`), and perhaps the one who made heating precise (`c44de0b8`).
-- **Form:** a time rail with one figure standing at several places on it, solid where scholars agree, hatched for tradition. No portrait: a lamp stands for him.
+- **Form:** a time rail with one lamp standing at several places on it, solid where scholars agree, hatched for tradition. No portrait: a lamp stands in place of a figure.
 - **Reader:** presses a teller; the lamp moves.
 - **360:** rail upright, tellers as cards. **1440:** rail across. **Paper:** all lamps.
 - **Research:** Held six, three of them marked HYPOTHESIS and labelled as such on the page. Gap C09 (Francis's paper on Baba Ghor and the Ratanpur demoness).
@@ -649,7 +649,7 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 - **Form:** one string of beads across an ocean, each bead a spelling with its date and writer.
 - **Reader:** slides along the string and hears each spelling's owner.
 - **360:** string runs down. **1440:** across. **Paper:** across.
-- **Research:** Held `83e04283`, `31e4033d`; Gap C15 (Francis; the reading of the collar is his and is said to be).
+- **Research:** Held `83e04283`, `31e4033d`; Gap C15 (Francis; the reading of the collar is that historian's and is said to be).
 - **If it fails:** cut.
 - **Why this form:** the longest journey of all is the name's, and it is a surprise worth a whole line of the page.
 
@@ -798,7 +798,7 @@ So the line for the page is: **the red was in the stone; the craft is knowing ho
 
 ### Fig. 60. One bead, six choices `fig-lab`
 
-- **Shows:** the pebble of Fig. 1 taken through the bench with six switches: skip the sun (`0ef37749`); take it out early (`a22b71fe`); leave it too long (`a22b71fe`); strike it raw (`64d1a449`, B12); drill from one end only (`2b7b23b3`); grind it dry (`17956ae8`).
+- **Shows:** the pebble of Fig. 1 taken through the bench with six switches: skip the sun (`0ef37749`); too little heat (`a22b71fe`); too much heat (`a22b71fe`); strike it raw (`64d1a449`, B12); drill from one end only (`2b7b23b3`); grind it dry (`17956ae8`).
 - **Form:** one bead, one bench, switches combinable; the result is drawn, never scored.
 - **Reader:** makes a bead, then ruins it.
 - **360:** bead pinned on top, switches as a two-by-three grid. **1440:** bead centre, three switches each side. **Paper:** seven beads: the right one and six wrong.
@@ -842,7 +842,7 @@ The site's own, numbered with the rest:
 
 ### Fig. 70. Where the sources differ `fig-differ`
 
-- **Shows:** each disagreement as a card with every reading in its source's words and a link to its figure. Target 16 or more. **First card: which stones are fired** (Fig. 6). Then:
+- **Shows:** each disagreement as a card with every reading in its source's words and a link to its figure. Sixteen are visible now; more will come. **First card: which stones are fired** (Fig. 6). Then:
   1. how hot: 300 to 400, 300 to 450, about 340 °C (Fig. 15);
   2. how long in the sun: one and a half to two months (`0ef37749`) or two to three (`531f311c`);
   3. how many barrel days: two or three (`e69eab28`) or about a week (`6e8487b4`);
@@ -854,13 +854,12 @@ The site's own, numbered with the rest:
   9. how far the mines are: 80 to 100, 125 or 200 km (Fig. 36);
   10. who mined: Siddis (`2e60b9e1`) or Bhils (`d4dadb72`), at different times and places;
   11. whether the 19th century was a decline (`4048b7e1`) or not (`e48b1081`);
-  12. whether grinding takes little skill (`51dcdfd1`, one visitor's inference) or much (A28);
-  13. the disease named as tuberculosis in the GI journal and as silicosis by physicians (`17956ae8`, B28);
-  14. *samado*: emery (`dfcf3cf8`) or a mixture with lac (A12);
-  15. the word *agate*: a Sicilian river, or Arabic for a riverbed (`83e04283`, A01);
-  16. the GI's area: Gujarat (`cfe45b81`) or Cambay in Anand (`864b39c4`).
+  12. the disease named as tuberculosis in the GI journal and as silicosis by physicians (`17956ae8`, B28);
+  13. *samado*: emery (`dfcf3cf8`) or a mixture with lac (A12);
+  14. the word *agate*: a Sicilian river, or Arabic for a riverbed (`83e04283`, A01);
+  15. the GI's area: Gujarat (`cfe45b81`) or Cambay in Anand (`864b39c4`).
 - **Form:** cards with the Sources-differ hatch between readings. **360:** one a row, each keeping its frame. **1440:** two a row, level. **Paper:** all open.
-- **Research:** Held for eleven of the seventeen; the rest close with their gaps.
+- **Research:** Held on both sides for ten of the sixteen; the rest close with their gaps.
 - **Why this form:** the site's own. The reader sees where knowledge stops.
 
 Fig. 71 every source, numbered once `fig-sources`. Fig. 72 pictures and data `fig-credits`.
@@ -898,9 +897,25 @@ One home each. Every other place links by id.
 | Dry grinding | Fig. 52 |
 | GI and logo | Fig. 51 |
 
+## Research behind the figures
+
+As of 2026-12-22. "Held" means the figure can be drawn whole from published facts.
+
+| State | Figures |
+|---|---|
+| **Held** | 1 |
+| **Held in part; its gaps in brackets** | 3 (A21, A22), 4 (A23), 5 (A24), 6 (A01, A02), 7 (A04), 8 (B02), 9 (B03, B04), 10 (A05, B05), 11 (B06), 12 (B07), 13 (A03, B08), 14 (B01, B09), 15 (A06, B06), 16 (B10, B11), 17 (A07), 18 (A08), 19 (B12, B13, B14), 21 (A09, B17), 22 (A09, B18), 23 (B19), 24 (B20), 27 (A12), 28 (B21), 29 (A13, B22), 30 (B18), 31 (C01, C02), 32 (A14, A15), 34 (A17, B23, C20), 35 (A18, C04), 36 (A19), 38 (B24, C07), 39 (C08), 40 (C09), 41 (B25, C10), 42 (A26, A27), 43 (A28, C11), 44 (A29, A30, C12), 45 (C13), 47 (C15), 51 (C16), 52 (B26), 53 (B27), 56 (B23, B31), 59 (B32, B33, C17), 60 (B12), 61 (C18) |
+| **Gap open: nothing central is held** | 2 (A20), 20 (B15), 25 (A10), 26 (A11, A25), 46 (C14), 48 (A31), 49 (A32), 54 (B28, B29), 55 (B30), 57 (A34), 58 (A35) |
+| **Conditional** | 33 (A16, C03), 37 (C05, C06), 50 (A33) |
+| **Site tools and boards** | 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72 |
+
+**The signature figure does not wait.** Fig. 1 can be built today. Five of the other six wow figures lean on gaps: Fig. 16 for the flake's side (B10), Fig. 25 and Fig. 2 wholly (A10, A20), Fig. 42 for its older books (A26, A27), and Fig. 31 only for ages (C01, C02).
+
 ## The targets
 
 The bar, counted 2026-12-22 with `chapter-counts.mjs`: Agra 771 cited sentences, 116 works, 65 numbered figures; Bamboo 669, 133, 71; Ajrakh about 348 citations, 68 sources, 71 figures. Quality is judged by eye, never by these counts. The build starts when a chapter is at target or its shortfall is a named gap (lesson 48).
+
+Each target is at or above the chapter's counterpart in the best live page; chapter 12, which has none, takes more than Bamboo's median (34/18). Reading's 90 is before translations.
 
 "Held" is the held facts this storyboard gives a home in that chapter.
 
@@ -908,15 +923,15 @@ The bar, counted 2026-12-22 with `chapter-counts.mjs`: Agra 771 cited sentences,
 |---|---|---|---|---|---|
 | 1 Answer | Agra 5/10, Bamboo 5/6 | 6 | 10 | 8 | 0 |
 | 2 The work | Agra 32/16, Bamboo 26/8 | 34 | 18 | 6 | 28 |
-| 3 Akik | Agra 57/18, Bamboo 56/20 | 40 | 16 | 8 | 32 |
-| 4 Inside | Agra 40/14, Bamboo 28/12 | 30 | 14 | 3 | 27 |
+| 3 Akik | Agra 57/18, Bamboo 56/20 | 58 | 21 | 8 | 50 |
+| 4 Inside | Agra 40/14, Bamboo 28/12 | 40 | 14 | 3 | 37 |
 | 5 Fire | Bamboo Keeping 33/19 | 66 | 24 | 8 | 58 |
 | 6 Breaking | Bamboo Form 19/9; Agra How made 20/6 | 46 | 16 | 11 | 35 |
 | 7 Drilling | Bamboo Carving 65/14 (split here over 6 to 8) | 48 | 16 | 7 | 41 |
-| 8 Polishing | Agra Abrasive 19/15 | 36 | 14 | 14 | 22 |
-| 9 Gravel | Agra Makrana 60/15; Bamboo Harvest 33/17 | 46 | 18 | 16 | 30 |
-| 10 The year | Agra Why 17/14; Bamboo Land 61/27 | 52 | 22 | 9 | 43 |
-| 11 History | Agra 79/26, Bamboo 47/20 | 64 | 30 | 36 | 28 |
+| 8 Polishing | Agra Abrasive 19/15 | 36 | 15 | 14 | 22 |
+| 9 Gravel | Agra Makrana 60/15; Bamboo Harvest 33/17 | 60 | 18 | 16 | 44 |
+| 10 The year | Agra Why 17/14; Bamboo Land 61/27 | 62 | 27 | 9 | 53 |
+| 11 History | Agra 79/26, Bamboo 47/20 | 80 | 30 | 36 | 44 |
 | 12 Shores | none | 44 | 24 | 5 | 39 |
 | 13 Market | Agra 27/14, Bamboo 49/20 | 50 | 20 | 10 | 40 |
 | 14 Dust | Agra People and health 43/16 | 52 | 22 | 4 | 48 |
@@ -925,13 +940,17 @@ The bar, counted 2026-12-22 with `chapter-counts.mjs`: Agra 771 cited sentences,
 | 17 Kin | Agra 26/15, Bamboo 34/31 | 34 | 30 | kin pages | 34 |
 | 18 Reading | Agra 194/30 (112 translated), Bamboo 79/25 | 90 | 25 | reuses | from the chapters |
 | 19 Sources | Agra 35/44, Bamboo 42/44 | 44 | 44 | reuses | from the chapters |
-| **Page** | Agra 771/116, Bamboo 669/133 | **848** | **140 of its own** | **151** | **about 551** |
+| **Page** | Agra 771/116, Bamboo 669/133 | **916** | **140 of its own** | **151** | **about 619** |
 
-About 550 new accepted facts are wanted. A lane may send 100 proposals a wave, so A and C need two waves and B three; the split by lane is in `research-gaps.md`. A sentence may rest on a dataset or restate a dispute, so the sentence total runs above the facts.
+About 620 new accepted facts are wanted. A lane may send 100 proposals a wave, so A needs two waves and B and C three; the split by lane is in `research-gaps.md`. A sentence may rest on a dataset or restate a dispute, so the sentence total runs above the facts.
 
 ## Pictures, slot by slot
 
 Eleven labelled or full-width photographs, all from open or museum collections, in `pictures.md`, each used once: Fig. 2, Fig. 3, Fig. 5, Fig. 26, Fig. 35, Fig. 45, Fig. 46, and four supporting pictures (the Shulgi bead, a Nagra shrine view or the Jami Masjid, the Nawab's portrait from Forbes, the goats on the agate waste). **No open photograph of a Khambhat maker, kiln, drill or mine was found.**
+
+## The scans
+
+`.claude/craft-memory/scans.json` holds no scan of agate, a bead or this bench (checked 2026-12-22), so no figure shows one. If the Centre can scan a raw nodule, a roughout and a finished bead, they go in chapter 6 beside Fig. 19. A museum's openly licensed scan of a Harappan bead would go beside Fig. 45; none was searched for, and lane C adds one to `pictures.md` if it meets it.
 
 ## Ajrakh and the best pages, by role
 
@@ -939,7 +958,7 @@ Eleven labelled or full-width photographs, all from open or museum collections, 
 
 | # | This page | Ajrakh | Agra | Bamboo | How it means to beat them |
 |---|---|---|---|---|---|
-| 1 | A pebble the reader fires and can ruin | Vat dip | Answer in stone and hardness | God's head back to the plant | The reader decides when to stop. Two of six endings are losses |
+| 1 | A pebble the reader fires and can ruin | Vat dip | Answer in stone and hardness | God's head back to the plant | The reader chooses how much fire. Two of the six states are losses |
 | 2 | A stone cup 1.3 mm thick, true size | Fact table, swatches | Work and its pieces | True-size ruler | Astonishment first, then true size |
 | 3 | Four books sort the same stones | Material cards | Palette | Names of barak | A dispute that moves |
 | 4 | A band under four lenses; fire against dye | None | Marble's grain | Freckles are bundles | Starts from a museum piece's own rim |
@@ -957,11 +976,11 @@ Eleven labelled or full-width photographs, all from open or museum collections, 
 | 16 | One bead, six rules broken | Lab, three toggles | One lab | Seven changes | Level in form |
 | 17 | Kin by act | Kin cards | Kin | Atlas | Kin that teach |
 | 18 | Gujarati | Hindi, Urdu | Hindi | Bengali | First page in Gujarati, if no earlier page has it at the build |
-| 19 | Seventeen disputes | Experts differ | Differ | Eyes | Opens on a contradiction inside one book |
+| 19 | Sixteen disputes | Experts differ | Differ | Eyes | Opens on a contradiction inside one book |
 
 ## New ideas no earlier page had
 
-1. **Knowing when to stop** (Fig. 1): the reader can spoil the object.
+1. **How much is too much** (Fig. 1): the reader can spoil the object.
 2. **A page that shows its sources copying each other** (Fig. 42).
 3. **The fault you cannot see from where the buyer looks** (Fig. 21).
 4. **A cup made by a tool that only makes holes** (Fig. 25).

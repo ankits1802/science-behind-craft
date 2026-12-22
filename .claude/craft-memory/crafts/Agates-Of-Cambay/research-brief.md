@@ -15,8 +15,8 @@ Agates of Cambay (`Agates-Of-Cambay`), Khambhat, Gujarat. Three lanes, `aoc-a-`,
 
 ## This craft's traps
 
-- **Agreement is not proof.** The Gazetteer of 1880, the 1961 monograph and the GI journal of 2008 share sentences. Date a practice by its first book, and name the book in the fact: "The Bombay Gazetteer of 1880 says…".
-- **Whose time?** Bench practice is recorded in 1787 to 1848, 1880, 1961, 1981, 1989 to 1991, 2000 and 2008. Every PROCESS fact names its source and, when the source gives it, its year. Never write "today" for 1981.
+- **Agreement is not proof.** The Gazetteer of 1880, the 1961 monograph and the GI journal of 2008 share sentences. Date a practice by its first book, and name the book in the fact: "The Bombay Gazetteer, printed in 1880, says…".
+- **Whose time?** Bench practice is recorded in 1961, 1981, 1989 to 1991, 2000 and 2008, and in the Gazetteer, compiled in 1880 from reports of 1787 to 1848: never give its bench or its mine the date 1880. Every PROCESS fact names its source and, when the source gives it, its year. Never write "today" for 1981.
 - **Place names.** Ratanpur here is in Bharuch district. "Rajpipla" stone is from Ratanpur (`f4ee9f30`). Limbodara, Limodra and Nimodra are one place in most books: keep the source's spelling.
 - **Baba Ghor's names** are a man, a hill, a stone and a bead. Say which.
 - **Harappan is not Khambhat.** Beads of the third millennium BC come from Harappan workshops. Never call them Khambhat's.
@@ -55,7 +55,7 @@ Agates of Cambay (`Agates-Of-Cambay`), Khambhat, Gujarat. Three lanes, `aoc-a-`,
 
 The bar is Kutch Ajrakh as the floor, and Agra Marble Inlay (771 cited sentences, 116 works) and Bamboo Root Carving (669, 133) to beat, by eye.
 
-- **A:** about 187 accepted facts, 18 new works. **B:** about 200 and 45. **C:** about 164 and 60.
+- **A:** about 195 accepted facts, 18 new works. **B:** about 220 and 45. **C:** about 204 and 60.
 - Order within a lane: first the gaps of the seven wow figures (`fig-fire`, `fig-spike`, `fig-meet`, `fig-honeycomb`, `fig-thin-cup`, `fig-journey`, `fig-one-text`), then the chapters furthest from target.
 - The build starts when every chapter is at target or its shortfall is a named gap in `research-gaps.md`, with what was searched.
 

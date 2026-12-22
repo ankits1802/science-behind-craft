@@ -48,7 +48,7 @@ So chapters 5 to 8 have no photograph of work. The remedy is the owner's: see th
 | Pixels | 2500 × 1875; **use 768 × 576** |
 | Check | The record does not say which stone is which. Outline none until the museum's own numbering is matched |
 
-### 4. The cannon · Fig. 26 (`fig-cannon`)
+### 4. The mortar · Fig. 26 (`fig-cannon`)
 
 | | Candidate |
 |---|---|

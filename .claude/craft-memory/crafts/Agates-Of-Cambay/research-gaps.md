@@ -12,15 +12,15 @@ They share no source and no fact. A source belongs to one lane whole, whatever c
 | **Owns these sources** | Gazetteer of the Bombay Presidency VI (1880) and the reports it lists; Census of India 1961 monograph; GI Journal Supplementary 1; all V&A records | Kenoyer, Vidale and Bhan 1991; Kenoyer 2003; Possehl 1981; Roux (ed.) 2000 and the Roux and Bril papers; mineral, heat and dye papers; Farrington and Laufer 1927; the encyclopaedia entries of 1911; every health paper | Kenoyer and Bhan 2004; Law; the carnelian study page; Karanth 1988; Kenoyer et al. 2025; Chanhu-daro 2026; Francis; travellers' own books; Greek and Roman texts; museums other than the V&A; GI Registry records; district, forest, mineral and climate sources; Patel and Rangiya 2018; news and government pages; kin pages |
 | **Main fields** | PROCESS, DESIGN, ECONOMICS, SOCIETY | PROCESS, PHYSICS, CHEMISTRY, HEALTH | GEOLOGY, GEOGRAPHY, CLIMATE, ECOLOGY, BOTANY, HISTORY, POLICY |
 | **Main chapters** | 2, 3, 13, 15, and parts of 5, 7, 9 | 4 to 8, 14 | 9 to 12, 17 |
-| **Target: accepted facts** | 187 | 200 | 164 |
+| **Target: accepted facts** | 195 | 220 | 204 |
 | **Target: new works** | 18 | 45 | 60 |
-| **Waves of at most 100** | 2 | 3 | 2 |
+| **Waves of at most 100** | 2 | 3 | 3 |
 
 With the 22 or so works held, that is about 140 of the page's own.
 
 **Where two lanes meet, the older rule decides:**
 
-- *Firing, chipping, drilling, polishing.* A sends what the books of 1880, 1961 and 2008 say was done, dated. B sends what was seen and measured from 1981 on. If a step reads the same in both, **A sends it only if B's authors do not add to it, and says so in its log**; the duplicate gate will refuse the second.
+- *Firing, chipping, drilling, polishing.* A sends what the books say was done, dated: the Gazetteer (compiled 1880 from reports of 1787 to 1848), 1961 and 2008. B sends what was seen and measured from 1981 on. If a step reads the same in both, **A sends it only if B's authors do not add to it, and says so in its log**; the duplicate gate will refuse the second.
 - *Baba Ghor, the Sidis, the ports.* C, always, except the words of the GI journal, which are held.
 - *Counts of workers.* A to 1961; B for 1990 and the health papers; C since 2011.
 - *Travellers.* C from their own books. A never passes on a traveller quoted by the Gazetteer.
@@ -30,21 +30,21 @@ With the 22 or so works held, that is about 140 of the page's own.
 | Chapter | A | B | C | To find |
 |---|---|---|---|---|
 | 2 | 28 |  |  | 28 |
-| 3 | 18 | 14 |  | 32 |
-| 4 | 3 | 24 |  | 27 |
+| 3 | 26 | 24 |  | 50 |
+| 4 | 3 | 34 |  | 37 |
 | 5 | 20 | 38 |  | 58 |
 | 6 | 8 | 27 |  | 35 |
 | 7 | 20 | 21 |  | 41 |
 | 8 | 8 | 14 |  | 22 |
-| 9 | 10 |  | 20 | 30 |
-| 10 | 7 | 3 | 33 | 43 |
-| 11 | 5 | 3 | 20 | 28 |
+| 9 | 10 |  | 34 | 44 |
+| 10 | 7 | 3 | 43 | 53 |
+| 11 | 5 | 3 | 36 | 44 |
 | 12 | 8 |  | 31 | 39 |
 | 13 | 26 |  | 14 | 40 |
 | 14 |  | 48 |  | 48 |
 | 15 | 26 | 8 | 12 | 46 |
 | 17 |  |  | 34 | 34 |
-| **All** | **187** | **200** | **164** | **551** |
+| **All** | **195** | **220** | **204** | **619** |
 
 Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If a chapter falls short, name what was searched here (lesson 48); do not pad it.
 
@@ -67,7 +67,7 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 | A11 | Miniature cannon bored by heads of two to twelve diamonds | 7 | Fig. 26 | PROCESS | A | Gazetteer p. 202 |
 | A12 | Disc recipes: 3 to 1, 2½ to 1, equal lac and carnelian dust; what *samado* is | 8 | Fig. 27 (also 70) | MATERIALS | A | Gazetteer pp. 201 to 202; Census. The Census glossary's columns have slipped in the text layer: check each term on the page image |
 | A13 | The leather bag: two feet long, ten to fifteen days, two men, kept wet | 8 | Fig. 29 | PROCESS | A | Gazetteer p. 202 |
-| A14 | The mine of 1880: shafts, galleries, layers in order, bands of thirteen, ten to forty pounds a day; the iron seam as the supposed cause of colour | 9 | Fig. 32 | GEOLOGY; PROCESS | A | Gazetteer pp. 12 and 198 to 199 |
+| A14 | The mine as the Gazetteer compiled it in 1880 from reports of 1787 to 1848 (its note: given up by 1842): shafts, galleries, layers in order, bands of thirteen, ten to forty pounds a day; the iron seam as the supposed cause of colour | 9 | Fig. 32 | GEOLOGY; PROCESS | A | Gazetteer pp. 12 and 198 to 199 |
 | A15 | The mine of 1961: depth, tools, day's yield, villages, output by year | 9 | Fig. 32 | GEOLOGY; ECONOMICS | A | Census, mining chapter and tonnage table |
 | A16 | The yearly auction of the right to mine and what it fetched | 9 | Fig. 33 | ECONOMICS; POLICY | A | Gazetteer p. 199 |
 | A17 | The monsoon: pits closed, sun-drying impossible, polishing before drilling in the monograph's order | 10 | Fig. 34 (also 70) | CLIMATE; PROCESS | A | Census, baking, mining, polishing and drilling |
@@ -81,7 +81,7 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 | A25 | The agate mortar: made in Cambay, bored with a bow drill, lac and pins; and other Cambay pieces for chapter 2 (spoon O472611, moss agate cup O472609, bowl O428521, engraved cup O472367) | 7 | Fig. 26 | DESIGN | A | V&A 08267(IS) (O472605) and the others, one work each |
 | A26 | The Gazetteer's own list of its sources (1787, 1813, 1832, 1848) | 11 | Fig. 42 | HISTORY | A | Gazetteer note 1, p. 198 |
 | A27 | Matching phrases in the monograph, each pair with both quotes, and the places it cites the Gazetteer | 11 | Fig. 42 | HISTORY | A | Census, with Gazetteer |
-| A28 | The 19th century in counts: polishers 200 to 100, wheel workers steady at 300, drillers 100, frame polishers 50; dealers 100 to 50; 167 families gone, and where | 11 | Fig. 43 (also 70) | ECONOMICS; HISTORY | A | Gazetteer pp. 203 to 204. Knapping's skill: the monograph's proverb and words |
+| A28 | The 19th century in counts: polishers 200 to 100, wheel workers steady at 300, drillers 100, frame polishers 50; dealers 100 to 50; 167 families gone, and where | 11 | Fig. 43 | ECONOMICS; HISTORY | A | Gazetteer pp. 203 to 204 |
 | A29 | What each market bought: China's flat stones and fifty-bead necklaces, Arabia's rings and rosaries, Europe's desk goods; seals, balls and octagons in 1787 | 12 | Fig. 44 | DESIGN; ECONOMICS | A | Gazetteer pp. 202 to 203 |
 | A30 | Beads for Nagaland and Assam and their use at marriage | 12 | Fig. 44 | DESIGN; SOCIETY | A | Census, markets and Kesarisinh Mavsinh Thakor's life |
 | A31 | Raw stone, labour and finished goods in rupees, all agate and Rajpipla carnelian | 13 | Fig. 48 | ECONOMICS | A | Census, economics |
@@ -140,7 +140,7 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 | C05 | What agate mining leaves around Jhagadia; forest rules | 10 | Fig. 37 | ECOLOGY | C | Forest Survey of India, Bharuch and Narmada; district survey reports for minerals |
 | C06 | The living things the craft uses: lac insect, bamboo, tamarind, coconut, buffalo, the driller's reed | 10 | Fig. 37 | BOTANY; ECOLOGY | C | botanical and lac sources tied to Gujarat. **Do not send the Census lines on reed and tamarind; they are lane A's under A09** |
 | C07 | Lothal's bead workshop and kiln: what was found | 11 | Fig. 38 | HISTORY | C | S. R. Rao's report and ASI's pages on Lothal; Chanhu-daro 2026 (held) |
-| C08 | Samples by site and by source in the INAA study | 11 | Fig. 39 | HISTORY; GEOLOGY | C | Law, chapter 8 (held; 38 MB, refused by the reader) or his published papers |
+| C08 | Samples by site and by source in the INAA study | 11 | Fig. 39 | HISTORY; GEOLOGY | C | Law, chapter 8 (held; 38 MB, refused by the reader) or other published papers by the same author |
 | C09 | Baba Ghor and the Ratanpur demoness | 11 | Fig. 40 | HISTORY | C | Francis 1986 (10.1163/156852086x00108); Kenoyer and Bhan 2004 (held) |
 | C10 | Khambhat in travellers' eyes: Varthema, Barbosa, Tavernier and others, from their own books | 11 | Fig. 41 | HISTORY | C | open editions of each on archive.org. **Never quote them from the Gazetteer or the monograph; those are lane A's** |
 | C11 | Ptolemy, the Periplus and Pliny on western India's agate | 11 | Fig. 43 | HISTORY | C | open translations (McCrindle, Schoff, Bostock) |
@@ -176,9 +176,13 @@ Chapter 1 is complete on held facts. Chapters 16, 18 and 19 reuse the others. If
 
 ## 6. Research risks, already met
 
+**Lane A's sources open in the gate's reader** (tested 2026-12-22): the Gazetteer at `https://archive.org/stream/cu31924070623545/cu31924070623545_djvu.txt` returns the honeycomb passage at lines 13439 to 13441; the V&A's page for O18936 returns whole; the 1961 monograph opens at its held address, 8,284 lines. **Quote each exactly as the reader returns it**, scanning errors included ("the fourth of an inch", ". , The prominent places"), or choose a clean span. In the monograph the text runs in two columns, so a phrase may be split: "Except these three varieties" was not found as one phrase.
+
+**Lane A's target is exposed to the duplicate gate.** The GI journal's held facts already carry much of what the Gazetteer and the monograph say of baking, bags and boards. Send first what only the older books have: the honeycombed cup, disc recipes, guild feasts, galleries, trade lists, piece rates, lives.
+
 | Source | What happened on 2026-12-22 | What to do |
 |---|---|---|
-| Law, chapter 8 (held) | `read_source` refuses it: 38,178,766 bytes against a cap of 16,777,216 | Look for his papers or thesis chapters in smaller files; else ask the lead about `supply_source`. Fig. 39 has a fallback |
+| Law, chapter 8 (held) | `read_source` refuses it: 38,178,766 bytes against a cap of 16,777,216 | Look for the author's papers or thesis chapters in smaller files; else ask the lead about `supply_source`. Fig. 39 has a fallback |
 | Bhagia and Sadhu 2008 (held) | PMC returns a browser check, so the reader sees two lines | Try the publisher's own page or Europe PMC; else `supply_source` |
 | Li et al. 2023 | Too many redirects at the open copy | Try the article page on the journal's new address |
 | 10.1186/s12995-023-00379-1 (held) | Its supplied text is private: it can check a quote and never shows words | Read the article at the publisher, then check quotes |
