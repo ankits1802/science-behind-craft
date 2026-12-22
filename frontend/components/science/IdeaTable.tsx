@@ -44,7 +44,7 @@ export function IdeaTable({ title, crafts, all, chosen, pictured }: TableProps) 
           </tr>
         </tbody>
         {ideaRows(all).map((row) => (
-          <tbody key={row} data-row={row}>
+          <tbody key={row} data-row={row} className={crafts.some((craft) => phone.has(craft.slug) && (craft.cells[row] || craft.opening === row)) ? undefined : "hidden sm:table-row-group print:table-row-group"}>
             <tr>
               <th scope="rowgroup" colSpan={Math.min(crafts.length, COMPARED_MAX)} className="border-t border-rule pt-4 pb-1.5 text-start font-ui text-label font-semibold text-ink-2 sm:hidden print:hidden">
                 {ROW_PHRASES[row]}
