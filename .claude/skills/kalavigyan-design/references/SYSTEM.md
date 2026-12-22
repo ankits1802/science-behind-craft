@@ -151,7 +151,7 @@ Depicted materials. They do not change with the theme. Each is a material record
 | `--dip-4` | `#253045` | 10.0 from indigo-hover | Four dips, the darkest blue. |
 | `--dye-cotton-bare` | `#D4C9B7` | 13.5 from turmeric | Cotton before saaj. No source states its shade. |
 | `--dye-indigo-second` | `#142D54` | 6.8 from indigo-hover | Indigo after the second round, drawn large: no lighter than the first dip and richer, since one source says deeper and one brighter. No source states an exact shade. dye-indigo-deep, the approved page's record of the same cloth, reads as black at this size. |
-| `--dye-madder-second` | `#920428` | 6.1 from madder | Madder after the second round, drawn large: richer than the first dyeing, since one source says deeper and one brighter. No source states an exact shade. dye-madder-bright, the approved page's record of the same cloth, reads as pink at this size. |
+| `--dye-madder-second` | `#920428` | 6.1 from madder | Madder after the second round, drawn large: richer than the first dyeing and a little lighter, since a screen has no richer red at the first one's depth. One source says deeper and one brighter. No source states an exact shade. dye-madder-bright, the approved page's record of the same cloth, reads as pink at this size. |
 | `--dye-bidri-white` | `#D6D5CE` | 16.7 from turmeric | Bidriware: the alloy sanded zinc-white. |
 | `--dye-bidri-black` | `#232326` | 14.9 from indigo-hover | Bidriware: the matt black patina of the fort-earth bath. |
 | `--dye-bidri-silver` | `#BFC2C6` | 15.9 from turmeric | Bidriware: the silver inlay. |

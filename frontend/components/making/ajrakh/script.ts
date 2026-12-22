@@ -227,7 +227,7 @@ const FINISHING: readonly MakingBeat[] = [
       { text: "Karolia and Buch call the result “brighter and more brilliant”.", claim: F.brighterShades },
       { text: "Judy Frater says printing and dyeing twice gives “deeper shades of indigo and madder”.", claim: F.deeperShades }
     ],
-    colourNote: "No source states an exact shade. The drawing takes both words: the blue is no lighter than after the first dip, and both colours are richer."
+    colourNote: "No source states an exact shade. The drawn blue is richer and no lighter than after the first dip. The drawn red is richer and a little lighter, because a screen has no richer red at the first one's depth."
   },
   {
     id: "sun-bleaching",

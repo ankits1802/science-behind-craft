@@ -13,6 +13,7 @@ const SMOKE_PROJECT = "desktop";
 const FIRST_LOAD_LIMIT = 3 * 1024 * 1024;
 const FRAME_LIMIT_MS = 30;
 const FRAME_PASSES = 3;
+const FRAMES_FROM = ["scouring", "drying", "gach", "washing"] as const;
 const SHEET_PX = 2400;
 const STOPS = ["finished", "bare", "scouring", "myrobalan", "outline", "drying", "iron-black", "alum", "gach", "indigo-vat", "indigo-air", "washing", "red", "second-round", "sun-bleaching", "final-wash"] as const;
 const LANDSCAPE_PHONE: Width = { key: "landscape-phone", label: "Phone 740 by 360", device: "Pixel 7", viewport: { width: 740, height: 360 } };
@@ -224,9 +225,11 @@ test("at 360 in dark no stage's heading lies under the cloth", async ({ browser 
   await page.context().close();
 });
 
-async function scrolledFrames(page: Page): Promise<{ medianMs: number; slowTenthMs: number }> {
-  const gaps = await page.evaluate(async () => {
-    window.scrollTo({ top: 1500, behavior: "instant" });
+type FramePass = { medianMs: number; slowTenthMs: number };
+
+async function scrolledFrames(page: Page, from: string): Promise<FramePass> {
+  const gaps = await page.evaluate(async (id) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" });
     const found: number[] = [];
     let before = performance.now();
     for (let frame = 0; frame < 90; frame += 1) {
@@ -236,22 +239,25 @@ async function scrolledFrames(page: Page): Promise<{ medianMs: number; slowTenth
       before = now;
     }
     return found.sort((a, b) => a - b);
-  });
+  }, from);
   return { medianMs: gaps[45], slowTenthMs: gaps[81] };
 }
 
 test("on a phone slowed four times a scrolled frame stays under the limit", async ({ browser }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const page = await openedMaking(browser, SMALL_PHONE, "dark");
   const session = await page.context().newCDPSession(page);
   await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  const passes: { medianMs: number; slowTenthMs: number }[] = [];
-  for (let pass = 0; pass < FRAME_PASSES; pass += 1) passes.push(await scrolledFrames(page));
+  const passes: Record<string, FramePass[]> = {};
+  for (const from of FRAMES_FROM) {
+    passes[from] = [];
+    for (let pass = 0; pass < FRAME_PASSES; pass += 1) passes[from].push(await scrolledFrames(page, from));
+  }
   await page.reload();
   await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 60_000 });
   const drawnMs = await page.evaluate(() => performance.now());
   writeFileSync(test.info().outputPath("made-frames.json"), JSON.stringify({ passes, drawnMs }));
-  expect(Math.min(...passes.map((pass) => pass.medianMs))).toBeLessThan(FRAME_LIMIT_MS);
+  for (const from of FRAMES_FROM) expect(Math.min(...passes[from].map((pass) => pass.medianMs)), `scrolling on from ${from}`).toBeLessThan(FRAME_LIMIT_MS);
   await page.context().close();
 });
 
