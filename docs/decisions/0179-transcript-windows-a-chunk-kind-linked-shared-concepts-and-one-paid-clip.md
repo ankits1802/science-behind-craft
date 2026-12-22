@@ -13,6 +13,7 @@ media checks; the owner approved one paid Gemini clip on 2026-11-23). It amends
 `docs/contracts/field-voices.md` (Chunks and their ACL), `docs/contracts/retrieval.md` (the
 craft's scope, `chunkKinds`), `docs/contracts/research.md` (Stored-knowledge retrieval) and
 `docs/contracts/media.md` (Models, queues and limits).
+Amended by [decision 0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) on what a changed or withdrawn recording does to a fact.
 
 | For | Read |
 |---|---|

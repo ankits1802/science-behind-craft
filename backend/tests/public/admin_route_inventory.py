@@ -47,6 +47,8 @@ ADMIN_ROUTES = {
     ("PUT", "/api/crafts/{slug}/pieces/{piece_id}/hidden"),
     ("GET", "/api/field-voices/held-images"),
     ("PUT", "/api/field-voices/held-images/visibility"),
+    ("GET", "/api/field-voices/held-facts"),
+    ("POST", "/api/field-voices/held-facts/{claim_id}"),
     ("GET", "/api/field-photos/review"),
     ("POST", "/api/field-photos/{image_id}/decision"),
     ("POST", "/api/field-photos/screen"),

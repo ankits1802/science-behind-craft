@@ -80,6 +80,9 @@ The orchestration is `services/nightly_upkeep.py` (`run_nightly_upkeep`, and the
 
 ### 1. Quotes
 
+- **A portal field recording's `Source` is not re-checked here** (decision 0294): the field voices sync
+  judges its quotes against the transcript each time the recording changes (`field-voices.md`).
+
 - **Which sources:** every source with an `https://` address cited by at least one claim, never
   checked first, then the longest unchecked; a source checked within 30 days waits.
 - **How:** the page is fetched through the fetcher (`sources/fetcher_client.py`, the same limits

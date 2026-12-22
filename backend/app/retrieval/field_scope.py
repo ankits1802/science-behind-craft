@@ -13,8 +13,14 @@ from app.models import (
     FieldRecording,
     FieldRecordingCraft,
     FieldVoiceStream,
+    Source,
 )
-from app.research.field_voices import ARTISAN_IMAGES_SETTING, ARTISAN_IMAGES_SHOWN
+from app.research.field_voices import (
+    ARTISAN_IMAGES_SETTING,
+    ARTISAN_IMAGES_SHOWN,
+    FIELD_SOURCE_KIND,
+    PORTAL_PUBLISHERS,
+)
 
 __all__ = [
     "FIELD_STALE_AFTER",
@@ -22,6 +28,7 @@ __all__ = [
     "field_interview_sources",
     "fresh_portals",
     "held_images",
+    "portal_field_sources",
     "shown_images",
     "shown_recordings",
     "withheld_field_sources",
@@ -72,6 +79,10 @@ def shown_images(craft_id: uuid.UUID | None = None) -> list[ColumnElement[bool]]
 
 def held_images() -> list[ColumnElement[bool]]:
     return [FieldImage.hiddenAt.is_(None), FieldImage.artisanLinked.is_(True)]
+
+
+def portal_field_sources() -> ColumnElement[bool]:
+    return and_(Source.kind == FIELD_SOURCE_KIND, Source.publisher.in_(list(PORTAL_PUBLISHERS.values())))
 
 
 def field_interview_sources(craft_id: uuid.UUID | None = None) -> Select[tuple[uuid.UUID]]:

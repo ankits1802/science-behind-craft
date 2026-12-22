@@ -21,6 +21,7 @@ from app.models import (
 from app.research.explainer import Explainer
 from app.research.retrieval import EVERY_CHUNK_KINDS, OPEN_CHUNK_ACLS
 from app.retrieval.statements import CraftScope, chunk_conditions
+from app.services.claim_holds import is_held
 from app.services.field_voices_items import FeedPerson
 from app.services.field_voices_ledger import rekey_people, rekeyed
 from app.services.field_voices_readback import Withdrawn, current_field_voices, field_withdrawals
@@ -126,17 +127,18 @@ async def test_a_hidden_stream_serves_nothing_and_hides_the_claims_it_supports()
         assert await field_chunks(session, craft) == set()
 
 
-async def test_a_tombstone_deletes_the_write_back_claim_that_cited_only_the_recording() -> None:
+async def test_a_tombstone_erases_the_write_back_claim_that_cited_only_the_recording() -> None:
     async with rolled_back() as session:
         store = KeptStore()
         await synced(session, store)
         _craft, recording, claim = await quoted(session)
         await ledger_for(session, store).apply_page(await gone_page(session, "transcripts", "fr-media-1"), {})
-        assert await count(session, Claim, Claim.id == claim) == 0
+        stored = await session.get(Claim, claim, populate_existing=True)
+        assert stored is not None and stored.status == "WITHDRAWN" and KEPT_QUOTE not in stored.text
         assert await count(session, ClaimSource, ClaimSource.sourceId == recording.sourceId) == 0
 
 
-async def test_an_edited_turn_drops_the_claim_its_edit_removed_and_repoints_the_one_it_kept() -> None:
+async def test_an_edited_turn_holds_the_claim_its_edit_removed_and_repoints_the_one_it_kept() -> None:
     async with rolled_back() as session:
         store = KeptStore()
         await synced(session, store)
@@ -151,8 +153,7 @@ async def test_an_edited_turn_drops_the_claim_its_edit_removed_and_repoints_the_
         assert (await ledger_for(session, store).apply_page(page, {})).live == 1
         after = set(await session.scalars(select(Chunk.id).where(Chunk.sourceId == recording.sourceId)))
         assert after and before.isdisjoint(after)
-        assert await count(session, Claim, Claim.id == cut) == 0
-        assert await count(session, Claim, Claim.id == kept) == 1
+        assert await is_held(session, cut) and not await is_held(session, kept)
         cite = await session.scalar(
             select(ClaimSource).where(ClaimSource.claimId == kept).execution_options(populate_existing=True)
         )
@@ -165,7 +166,7 @@ async def test_an_edited_turn_drops_the_claim_its_edit_removed_and_repoints_the_
         )
 
 
-async def test_an_edit_drops_a_claim_whose_words_only_a_transcript_window_holds() -> None:
+async def test_an_edit_keeps_a_claim_whose_words_only_a_transcript_window_holds() -> None:
     async with rolled_back() as session:
         store = KeptStore()
         await synced(session, store)
@@ -181,8 +182,8 @@ async def test_an_edit_drops_a_claim_whose_words_only_a_transcript_window_holds(
             select(Chunk.text).where(Chunk.sourceId == recording.sourceId, Chunk.kind == "WINDOW")
         )
         assert any(ASKED in text for text in windows.all())
-        assert await count(session, Claim, Claim.id == windowed) == 0
-        assert await count(session, Claim, Claim.id == kept) == 1
+        assert not await is_held(session, windowed)
+        assert not await is_held(session, kept)
 
 
 async def window_cited_claim(
@@ -320,3 +321,20 @@ async def test_a_stored_explainer_drops_the_sentence_that_quoted_a_withdrawn_int
         assert shown is not None
         assert source_id not in {source.id for source in shown.sources}
         assert "Asha Demo" not in shown.model_dump_json()
+
+
+async def test_a_stored_explainer_drops_the_sentence_whose_quote_was_edited_away() -> None:
+    async with rolled_back() as session:
+        store = KeptStore()
+        await synced(session, store)
+        _craft, recording, claim = await quoted(session, CUT_QUOTE)
+        source_id = str(recording.sourceId)
+        stored = explainer_citing(source_id, claim)
+        assert await field_withdrawals(session, stored) == Withdrawn()
+
+        def edited(change: dict[str, Any]) -> None:
+            change["transcript"]["segments"][1]["english"] = EDITED_ENGLISH
+
+        page = page_of("transcripts", "all", "fr-t-3", [recorded_recording(edited)])
+        await ledger_for(session, store).apply_page(page, {})
+        assert (str(claim), source_id) in (await field_withdrawals(session, stored)).citations

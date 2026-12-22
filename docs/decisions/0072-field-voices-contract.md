@@ -7,6 +7,7 @@ photographs travel as derived copies.
 
 Date: 2026-11-18. Status: accepted; amended by 0084 (version 2: both portals, full transcripts and
 craft images, by cursor with tombstones).
+Amended by [decision 0294](0294-a-field-fact-is-held-or-erased-never-deleted-and-its-quote-is-judged-against-the-whole-transcript.md) on what a changed or withdrawn recording does to a fact.
 
 | For | Read |
 |---|---|
