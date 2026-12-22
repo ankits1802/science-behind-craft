@@ -1,6 +1,6 @@
 # Bidriware: research lane B, the old record and the place (keys `bdr-b-`)
 
-22 December 2026. One wave: 61 fact proposals sent, none refused at intake, outcomes not polled. Each statement came back STATED from `read_source` with its quotes before it was sent. 31 more facts are drafted and unsent (table below).
+22 December 2026. One wave: 90 fact proposals sent, none refused at intake, outcomes not polled. Each statement came back STATED from `read_source` with its quotes before it was sent. 2 more facts are drafted and unsent (table below).
 
 **The key numbers are not the gap numbers.** I numbered the keys before the final gap table; use the Gap column. `g36` is Heyne, `g37` Buchanan, `g38` Smith, `g45` Balfour and Watt.
 
@@ -32,7 +32,7 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 | Smith | a powder "supposed" to be chalky earth and muriate of ammonia, on a warm vase (`g38-04`) | not given |
 | Newbold | saltpetre ("Shorah ki Mutti") and sal ammoniac in brackish water (`g45-03`) | a few hours |
 | Balfour | sal ammoniac, saltpetre, common salt, blue vitriol; no earth (`g45-04`) | a dip |
-| Watt | sal ammoniac, saltpetre, rape seed oil, charcoal; no earth | several hours |
+| Watt | sal ammoniac, saltpetre, rape seed oil, charcoal; no earth (`g45-05`) | several hours (`g45-06`) |
 | Salar Jung 1961 | clay with saltpetre from Bidar Fort | not given |
 
 **None of these accounts before 1961 names the fort.** The two that say where the earth came from say old mud walls. That belongs beside `fig-no-fort`.
@@ -48,9 +48,9 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 | Who began it? | a Hindu king of Bidar (`g41-01`); temple ware at Bijapur, early 15th century (`g41-02`); the Moguls, from the west (`g37-14`); held Bahmani and Persian accounts |
 | When did brass stop? | generally superseded 1700-25 (`g27-01`); held `9fd61288` says never after 1725; but V&A O452902 (c.1851) is brass and O452257 (c.1850) silver and brass |
 | Are the painted huqqas bidri? | held `45a00d5c`, `e5f363ac`; perhaps brass with black lac (`g41-03`) |
-| Whose zinc? | Sawar in Rajasthan (Cleveland 2020.207); lane A's isotopes (`c0d7223e`) |
+| Whose zinc? | Sawar in Rajasthan (`g25-04`); lane A's isotopes (`c0d7223e`) |
 | Is it brittle? | very far from brittle (`g37-09`); brittle and easily broken (Yazdani 1947) |
-| What is the fort built of? | trap near the entrance (Yazdani); six miles of laterite (UNESCO 5887) |
+| What is the fort built of? | trap near the main entrance (`g48-03`); six miles of laterite (`g48-04`) |
 
 ## Sent
 
@@ -111,48 +111,48 @@ Heyne and Smith name tin or pewter as the main metal; the rest name zinc. No sou
 | g31-03 | G44, G28 | DESIGN | Mukharji 1888 | #towns fig-towns, #work fig-motifs | Zarbuland, a modified form of Bidri made at Lucknow with slightly raised patterns, imitates encrusted copper and brass ware, specially that of Tanjore in South India. | `f24faa1a-844b-46d3-a16a-c34c70a065d6` |
 | g31-04 | G44, G28 | DESIGN | Watt 1903 | #towns fig-towns, #work fig-motifs | The poppy plant is one of the oldest and at the same time most beautiful patterns employed in true bidri. | `9ca573e0-668b-4c3c-abc3-2789bbe8c3af` |
 | g31-05 | G44, G28 | DESIGN | Watt 1903 | #towns fig-towns, #work fig-motifs | Perhaps after the poppy, the most prevalent Hyderabad bidri pattern is one of silver wire alone, in minute crosses or stars set diagonally. | `a2d2a0d5-92ab-49dc-aa92-43f16f42e800` |
+| g31-06 | G44, G28 | DESIGN | Watt 1903 | #towns fig-towns, #work fig-motifs | In Purnea and Murshidabad bidri, wire alone is never used, and the silver or gold is cut in fairly large patches as flowers or animals. | `de96999f-153b-4f0f-8a77-f87de4c9b997` |
 | g31-07 | G44, G28 | HISTORY | Watt 1903 | #towns fig-towns, #work fig-motifs | The art of making bidri in Lucknow seems to have been carried from Bidar during the time of the Kings of Oudh. | `eb45f2c9-b95d-41fc-b2fc-6f4471076f9d` |
 | g31-08 | G44, G28 | DESIGN | Watt 1903 | #towns fig-towns, #work fig-motifs | Lucknow bidri was encrusted all over the surface with large patches of silver in the form of fish, flowers and leaves. | `3faef197-a089-4d4b-984d-3ebe664487df` |
+| g31-09 | G44, G28 | PROCESS | Watt 1903 | #inlay fig-pad | In raised Zar buland work, one of the two main forms of bidri, silver leaf pieces have their rims bent over, are filled with soft lead, turned over and pressed into the engraved outline. | `c5fa6a93-795a-47e4-83bc-364633db96da` |
+| g45-05 | G36 | CHEMISTRY | Watt 1903 | #black fig-old-baths | Bidri is coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal. | `548e1f43-e75b-4889-9df8-b95306f9caa0` |
+| g45-06 | G36 | PROCESS | Watt 1903 | #black fig-old-baths | One method of colouring bidri slightly heats the vessel in the sun, rubs it with the colouring preparation and leaves it to cool for several hours. | `1bac38b4-877f-4c49-a726-42a8e1c66203` |
 | g45-07 | G36 | MATERIALS | Watt 1903 | #alloy fig-ruler, #towns | In bidri alloys the chief metal at Lucknow was zinc, while at Hyderabad zinc seemed greatly reduced and lead much increased, and Murshidabad left lead out. | `28a43564-3023-4b57-aea5-1d575e3a56b7` |
 | g41-02 | G40, G41 | HISTORY | Markel 2020 | #origins fig-road, fig-two-clocks | Stephen Markel's catalogue of metalware at LACMA says bidri-ware was first made for temple use in the early fifteenth century by artisans in Bijapur. | `41df127d-962d-4e9d-b22f-f8e0531ef4bb` |
 | g41-03 | G40, G41 | HISTORY | Markel 2020 | #origins fig-first-picture | Some decorative objects in paintings could be taken for bidri-ware, but might instead have been intended to represent brassware inlaid with black lac. | `ac040143-ef7b-4524-99da-9f12a1261ecc` |
 | g27-01 | G31 | DESIGN | Markel 2020 | #inlay fig-brass | Brass, or brass mixed with gold, was at first favoured for bidri-ware's inlay and overlay, but silver generally superseded it around 1700-25. | `4bb99acc-fed1-4325-aaeb-11387ac987b6` |
+| g43-01 | G43 | POLICY | Salar Jung 1961 | #origins fig-schools | In the first half of the 20th century the Nizam's Government opened a department for Bidri Ware in the Central School of Arts and Crafts at Hyderabad, to revive the industry. | `5792b2b7-a666-4561-a28d-3f7098452b65` |
+| g33-01 | G33 | PHYSICS | Salar Jung 1961 | #alloy | Pieces of Bidri Ware of equal size differ in weight with their alloy, and the heavier ones have a greater proportion of lead in them. | `e1e0f47d-cfba-4708-a65a-3c7499524f12` |
+| g44-01 | G43 | HISTORY | Yazdani 1947 | #origins fig-schools | Bidar had no railway connexion, and its industries, among which Bidri-ware was the most notable, fell into decay. | `f12f3bdc-20cf-4701-858e-bf7a0bc4970f` |
+| g43-03 | G43 | POLICY | Yazdani 1947 | #origins fig-schools | Large sums were advanced for the revival of the Bidri-ware industry, according to an account of Bidar. | `a9fc7385-bbb0-448c-af90-39d7620b07b8` |
+| g48-01 | G34, G46 | HISTORY | Yazdani 1947 | #kin fig-metal-kin | Bidri-ware was originally connected with the Arab and Persian inlay of silver and gold on steel, but using an alloy instead of steel was a development peculiar to India, particularly the Deccan. | `0d3e787c-c761-4321-91d4-0cfefe1898ea` |
+| g48-02 | G34, G46 | GEOLOGY | Yazdani 1947 | #bidar fig-walls | The upper crust of the Bidar plateau is laterite, a soft porous rock 100 to 500 feet deep, resting on a bed of much harder trap. | `faae6822-39c6-4176-86ce-f0c4058fc2f0` |
+| g25-01 | G25 | DESIGN | Cleveland 2020.205 | #work fig-table | Wide-rimmed basins called sailabchi caught water poured from a pitcher during hand washing before prayer and before and after meals. | `68f4dc8a-a4e9-4b59-9e4e-5193a58a9b63` |
+| g25-03 | G25 | DESIGN | Cleveland 2020.207 | #work fig-motifs | The flowering rose bushes on an early bidri hookah bowl would have called to mind poetical works such as the Gulistan of Sa'di. | `95d3ef84-961e-4f3d-b48d-4ebbb1479d58` |
+| g25-04 | G25 | MATERIALS | Cleveland 2020.207 | #alloy fig-zinc-road | One account has Bidri ware cast from condensed vapors of zinc mined from Sawar in Rajasthan. | `82df938a-0f4c-44d5-986e-10aac1b74e58` |
+| g27-02 | G31 | MATERIALS | Met 453243 | #inlay fig-brass | A huqqa base with irises, made in Bidar in the late 17th century, is bidri ware inlaid with brass. | `4de3b310-8d58-429e-b615-504b2d02886a` |
+| g27-03 | G31 | MATERIALS | V&A O153328 | #inlay fig-brass | A mid-17th century water pipe base made in the Deccan is unusual among bidri in being inlaid only with brass. | `c6b8366d-1518-4f78-ba63-542c23803295` |
+| g27-04 | G31 | HISTORY | V&A O452902 | #inlay fig-brass | The South Kensington Museum bought a brass-inlaid bidri huqqa base of Bidar from the 1851 exhibition as "Indian modern". | `0de98a95-46bd-40eb-94a5-c834e97e8223` |
+| g28-01 | G28, G31 | DESIGN | V&A O73990 | #work fig-motifs | A bidri ewer of the mid 17th century carries a spurious inscription linking it with Timur, probably added in the 19th century. | `644a3437-a3f2-4bf4-895d-7912a39090e9` |
+| g28-03 | G28, G31 | DESIGN | V&A O153316 | #work fig-table | Dome-shaped bidri weights held down the corners of light floor coverings that the breeze might catch on open terraces. | `4f32d0e9-3f39-45c2-bc6d-6eba37d0a447` |
+| g28-04 | G28, G31 | DESIGN | V&A O153318 | #work fig-table | A bidri container for lime, one of the ingredients used to make pan, takes the form of a mango inlaid with silver. | `267e2f67-4f95-4cb9-9186-31c14658136e` |
+| g29-01 | G42, G44 | DESIGN | V&A O128833 | #work fig-table, #towns | A bidri huqqa base carries the initials, family crest and motto of William Kelso, who served in the Madras Army from 1803 until he retired in 1833. | `dd08af8c-4bba-44f8-9b61-ac74e56b0608` |
+| g29-02 | G42, G44 | HISTORY | V&A O114887 | #work fig-table, #towns | A bidri basin carries under its rim the inscription "From the Purnea shop of Loodoo Lall". | `635d1156-dfc0-46a8-b44c-bc0cd2c3ac8e` |
+| g29-03 | G42, G44 | DESIGN | V&A O18886 | #work fig-table, #towns | A bidri huqqa made in Calcutta by Hamilton & Co. is a hybrid of Indian and high Victorian taste, with lotus flowers twining round its stem. | `a8425e4f-1684-4365-a611-437d3737b8e0` |
+| g30-01 | G45 | DESIGN | V&A O69191 | #makers fig-hands | A drawing of a Bidri engraver at Lucknow in 1870 shows a spectacled man in a workshop engraving a design onto metal with a small mallet. | `56729cf9-ed00-46db-8487-12ea6610c35f` |
+| g31-10 | G44, G28 | DESIGN | V&A O84940 | #towns fig-towns, #work fig-motifs | A Purnea bidri huqqa base of about 1850 follows contemporary Bidar huqqas but has broad and narrow horizontal lines instead of the usual chevron motif. | `cb646275-8e9d-4503-bf3d-115a62da4fa2` |
+| g33-02 | G33 | PHYSICS | V&A O154744 | #keeping fig-ageing | One bidri huqqa base has lost a large section of its base and has a wide vertical crack from the neck moulding to the bottom. | `b29495a7-0b9e-45dc-8c98-c3810de2561f` |
+| g35-01 | G29 | DESIGN | V&A O1743505 | #work fig-now | A bidri vase bought new from Evoke in London is decorated with small inlaid silver dots in a random pattern, evoking stars in the evening sky. | `2ccdfd56-8585-4195-b68f-c6d93ea2171f` |
+| g35-02 | G29 | DESIGN | V&A O1743504 | #work fig-now | Broken silver lines running down the sides of a bidri vase give the impression of water trickling down. | `a2de532c-cd4a-4fbe-b03a-210d7e50c0ef` |
+| g48-03 | G34, G46 | GEOLOGY | Yazdani 1947 | #bidar fig-walls | The stone used in the walls near the main entrance of Bidar fort is trap, which is not found locally and must have been brought from quarries in the Gulbarga district. | `58166485-9e32-4ab5-8e6d-396c7f01e782` |
+| g48-04 | G34, G46 | GEOLOGY | UNESCO 5887 | #bidar fig-walls | The fort wall of Bidar is six miles long, built with huge blocks of reddish laterite stone and strengthened with 37 bastions. | `784c8284-2e25-42e2-ac25-6a8802955413` |
 
 ## Drafted and unsent
 
 | Key | Gap | Field | Source | Home | Statement | Why unsent |
 |---|---|---|---|---|---|---|
-| g31-06 | G44, G28 | DESIGN | Watt 1903 | #towns fig-towns, #work fig-motifs | In Purnea and Murshidabad bidri, wire alone is never used, and the silver or gold is cut in fairly large patches as flowers or animals. | quotes checked, support not tested |
-| g31-09 | G44, G28 | PROCESS | Watt 1903 | #inlay fig-pad | In raised Zar buland work, one of the two main forms of bidri, silver leaf pieces have their rims bent over, are filled with soft lead, turned over and pressed into the engraved outline. | quotes checked, support not tested |
-| g45-05 | G36 | CHEMISTRY | Watt 1903 | #black fig-old-baths | The Delhi Exhibition catalogue of 1902-1903 has bidri coloured dark green or black by a paste of sal ammoniac and saltpetre, moistened in rape seed oil and thickened with charcoal. | quotes checked, support not tested |
-| g45-06 | G36 | PROCESS | Watt 1903 | #black fig-old-baths | One method of colouring bidri slightly heats the vessel in the sun, rubs it with the colouring preparation and leaves it to cool for several hours. | quotes checked, support not tested |
-| g43-01 | G43 | POLICY | Salar Jung 1961 | #origins fig-schools | In the first half of the 20th century the Nizam's Government opened a department for Bidri Ware in the Central School of Arts and Crafts at Hyderabad, to revive the industry. | quotes checked, support not tested |
-| g33-01 | G33 | PHYSICS | Salar Jung 1961 | #alloy | Pieces of Bidri Ware of equal size differ in weight with their alloy, and the heavier ones have a greater proportion of lead in them. | quotes checked, support not tested |
-| g44-01 | G43 | HISTORY | Yazdani 1947 | #origins fig-schools | Bidar had no railway connexion, and its industries, among which Bidri-ware was the most notable, fell into decay. | quotes checked, support not tested |
-| g43-03 | G43 | POLICY | Yazdani 1947 | #origins fig-schools | Under Nawab Sir Mir Osman Ali Khan, large sums were advanced for the revival of the Bidri-ware industry at Bidar. | quotes checked, support not tested |
-| g48-01 | G34, G46 | HISTORY | Yazdani 1947 | #kin fig-metal-kin | Bidri-ware was originally connected with the Arab and Persian inlay of silver and gold on steel, but using an alloy instead of steel was a development peculiar to India, particularly the Deccan. | quotes checked, support not tested |
-| g48-02 | G34, G46 | GEOLOGY | Yazdani 1947 | #bidar fig-walls | The upper crust of the Bidar plateau is laterite, a soft porous rock 100 to 500 feet deep, resting on a bed of much harder trap. | quotes checked, support not tested |
-| g25-01 | G25 | DESIGN | Cleveland 2020.205 | #work fig-table | Wide-rimmed basins called sailabchi, some of them bidri, caught water poured from a pitcher during hand washing before prayer and before and after meals. | quotes checked, support not tested |
-| g25-03 | G25 | DESIGN | Cleveland 2020.207 | #work fig-motifs | The flowering rose bushes on an early bidri hookah bowl would have called to mind poetical works such as the Gulistan of Sa'di. | quotes checked, support not tested |
-| g25-04 | G25 | MATERIALS | Cleveland 2020.207 | #alloy fig-zinc-road | One account has Bidri ware cast from condensed vapors of zinc mined from Sawar in Rajasthan. | quotes checked, support not tested |
-| g26-02 | G26, G28 | DESIGN | Met 454601 | #work fig-motifs | Persian verses praising tobacco are inlaid in brass and silver on one huqqa base, and inlaid calligraphy is rare in bidri ware. | quotes checked, support not tested |
-| g27-02 | G31 | MATERIALS | Met 453243 | #inlay fig-brass | A huqqa base with irises, made in Bidar in the late 17th century, is bidri ware inlaid with brass. | quotes checked, support not tested |
-| g26-03 | G26, G28 | DESIGN | Met 447094 | #work fig-table | One bidri spittoon imitates in its form a pair of huqqa bases, and its type is seen in miniature painting. | quotes checked, support not tested |
-| g27-03 | G31 | MATERIALS | V&A O153328 | #inlay fig-brass | A mid-17th century water pipe base made in the Deccan is unusual among bidri in being inlaid only with brass. | quotes checked, support not tested |
-| g27-04 | G31 | HISTORY | V&A O452902 | #inlay fig-brass | The South Kensington Museum bought a brass-inlaid bidri huqqa base of Bidar from the 1851 exhibition as "Indian modern". | quotes checked, support not tested |
-| g28-01 | G28, G31 | DESIGN | V&A O73990 | #work fig-motifs | A bidri ewer of the mid 17th century carries a spurious inscription linking it with Timur, probably added in the 19th century. | quotes checked, support not tested |
-| g28-03 | G28, G31 | DESIGN | V&A O153316 | #work fig-table | Dome-shaped bidri weights held down the corners of light floor coverings that the breeze might catch on open terraces. | quotes checked, support not tested |
-| g28-04 | G28, G31 | DESIGN | V&A O153318 | #work fig-table | A bidri container for lime, one of the ingredients used to make pan, takes the form of a mango inlaid with silver. | quotes checked, support not tested |
-| g29-01 | G42, G44 | DESIGN | V&A O128833 | #work fig-table, #towns | A bidri huqqa base carries the initials, family crest and motto of William Kelso, who served in the Madras Army from 1803 until he retired in 1833. | quotes checked, support not tested |
-| g29-02 | G42, G44 | HISTORY | V&A O114887 | #work fig-table, #towns | A bidri basin carries under its rim the inscription "From the Purnea shop of Loodoo Lall". | quotes checked, support not tested |
-| g29-03 | G42, G44 | DESIGN | V&A O18886 | #work fig-table, #towns | A bidri huqqa made in Calcutta by Hamilton & Co. is a hybrid of Indian and high Victorian taste, with lotus flowers twining round its stem. | quotes checked, support not tested |
-| g30-01 | G45 | DESIGN | V&A O69191 | #makers fig-hands | A drawing of a Bidri engraver at Lucknow in 1870 shows a spectacled man in a workshop engraving a design onto metal with a small mallet. | quotes checked, support not tested |
-| g31-10 | G44, G28 | DESIGN | V&A O84940 | #towns fig-towns, #work fig-motifs | A Purnea bidri huqqa base of about 1850 follows contemporary Bidar huqqas but has broad and narrow horizontal lines instead of the usual chevron motif. | quotes checked, support not tested |
-| g33-02 | G33 | PHYSICS | V&A O154744 | #keeping fig-ageing | One bidri huqqa base has lost a large section of its base and has a wide vertical crack from the neck moulding to the bottom. | quotes checked, support not tested |
-| g35-01 | G29 | DESIGN | V&A O1743505 | #work fig-now | A bidri vase bought new from Evoke in London is decorated with small inlaid silver dots in a random pattern, evoking stars in the evening sky. | quotes checked, support not tested |
-| g35-02 | G29 | DESIGN | V&A O1743504 | #work fig-now | Broken silver lines running down the sides of a bidri vase give the impression of water trickling down. | quotes checked, support not tested |
-| g48-03 | G34, G46 | GEOLOGY | Yazdani 1947 | #bidar fig-walls | The old walls near the main entrance of Bidar fort are of trap, a stone not found locally that must have been brought from quarries in the Gulbarga district. | quotes checked, support not tested |
-| g48-04 | G34, G46 | GEOLOGY | UNESCO 5887 | #bidar fig-walls | Bidar's fort wall is described as six miles long and built of huge blocks of reddish laterite stone. | quotes checked, support not tested |
+| g26-02 | G26, G28 | DESIGN | Met 454601 | #work fig-motifs | Persian verses praising tobacco are inlaid in brass and silver on one huqqa base, and inlaid calligraphy is rare in bidri ware. | the reader leaves the Met description out of its text, so no quote passes; supply the page text, then test |
+| g26-03 | G26, G28 | DESIGN | Met 447094 | #work fig-table | One bidri spittoon imitates in its form a pair of huqqa bases, and its type is seen in miniature painting. | the reader leaves the Met description out of its text, so no quote passes; supply the page text, then test |
 
 ## Sources
 
@@ -211,7 +211,7 @@ From the museums' own records. A row is not a published fact unless a key above 
 ## Figures, if the wave publishes
 
 - **Stand on sent facts:** fig-ruler, fig-old-baths, fig-extras (Heyne's tin only as reported), fig-purnea, fig-hands, fig-flask, fig-five-families (date corrected), fig-road, fig-first-picture (as a doubt).
-- **Stand once the unsent museum and place facts go in:** fig-table, fig-motifs, fig-towns (Lucknow and Hyderabad stand now), fig-brass, fig-now, fig-walls, fig-schools, fig-ageing, fig-metal-kin (one line).
+- **Stand on the museum and place facts, also sent:** fig-table (without the spittoon), fig-motifs (without the Persian verses), fig-towns, fig-brass, fig-now, fig-walls, fig-schools, fig-ageing, fig-metal-kin (one line).
 - **Fall back:** fig-no-fort's law (G32 unfound); fig-two-clocks (the 2023 paper is unread); fig-exhibitions (1851, 1888 and 1903 only in passing); fig-five's depths (no source measures one).
 
 ## Gaps left
@@ -235,6 +235,8 @@ From the museums' own records. A row is not a published fact unless a key above 
 - The matcher needs whole words as the reader holds them. A quote that stops inside a joined or garbled word fails even when the nearest passage shows a full share.
 - The judge treats object, holder, date, author and what "it" refers to as claims. A page-head quote carries the year; "In Zar buland bidri" needed its own quote.
 - The support judge runs only when every quote is counted: quotes and text each spend from the 480 an hour shared by all lanes. One test at a time, 25 seconds apart, works; four at once mostly returns "could not count".
+- Copy museum quotes from the reader, not from a download. The Met snapshots behind `g26-02` and `g26-03` hold the sentences in their HTML, but the reader's text leaves them out. Repair: `supply_source` with each page's text, then test again.
+- "Under" a ruler, or a catalogue's exhibition years, fails unless one quote ties it to the fact. `g43-03` and `g45-05` passed once those words were dropped.
 - Build proposal text from a file and compare what was sent with it; that is how the title slip was found.
 
 ## Tools
