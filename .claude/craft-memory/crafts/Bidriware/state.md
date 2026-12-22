@@ -1,6 +1,6 @@
 # Bidriware (Bidar, Karnataka): state
 
-**Phase:** STORYBOARD (claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"). Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Bidriware`. Worktree `C:/dev/IIT/kv-bdr`.
+**Phase:** RESEARCH (claimed 2026-12-22 by the lead's session, on the owner's word: "Build all three parallelly"). Built alongside Agates-Of-Cambay, Mahabalipuram-Stone-Sculpture and Bidriware. **Branch:** `craft/Bidriware`. Worktree `C:/dev/IIT/kv-bdr`.
 
 ## Held at start
 
@@ -14,3 +14,4 @@ Kutch Ajrakh is the floor. The page must beat Agra Marble Inlay and Bamboo Root 
 
 | Date | Phase | Tokens | Minutes | Notes |
 |---|---|---|---|---|
+| 2026-12-22 | STORYBOARD | not measured by the lane | not measured by the lane | 21 chapters, 82 figures, 72 gaps in three lanes split by source, 37 picture slots (8 empty). All 159 held facts read; none proposed; no picture downloaded or viewed. Vijayapura checked: it appears only in the origin story, so it is drawn once as a legend and is not a producing district. Signature: `fig-bath` |
