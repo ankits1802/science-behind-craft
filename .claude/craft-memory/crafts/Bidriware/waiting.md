@@ -1,6 +1,6 @@
 # Bidriware: the facts that wait for a reviewer
 
-35 facts passed every gate but one and wait for a reviewer. The words under "Why it waits" are the gate's own. The view is that of the agent that sent them, so it is not a judgement: **16 stand as written, 16 stand if narrowed, 3 should be rejected.** No figure on the storyboard rests on any of them.
+35 facts passed every gate but one and wait for a reviewer. 10 more, from the third wave, are at the end. The words under "Why it waits" are the gate's own. The view is that of the agent that sent them, so it is not a judgement. Of the first 35, **16 stand as written, 16 stand if narrowed, 3 should be rejected.** No figure on the storyboard rests on any of them.
 
 A waiting fact counts as held, so a corrected text cannot be proposed until the waiting one is rejected or an editor changes it.
 
@@ -487,3 +487,141 @@ The replacement texts have not been tested, except where they repeat the quote.
 **Why it waits.** SUPPORT: not stated: "The copper sulphate dip came before a substitute black bath" (Quote 3 says the experiment sought an alternative to Bidri sand, but no quote says the copper sulphate step preceded a substitute black bath.) SUPPORT: not stated: "The copper sulphate process gave an uneven black" (Quote 1 reports uneven black patination without tying it to the copper sulphate step, and quote 2 says that step's black was temporary, not uneven.) SUPPORT: not stated: "The tester judged the process not feasible" (Quote 1 calls 'this process' not feasible, but nothing shows it is the copper sulphate process the statement describes.)
 
 **View.** **Does not stand; reject.** The quotes do not say that the copper sulphate dip caused the uneven black.
+
+## From the third wave
+
+10 more facts wait, all at the SUPPORT gate: **5 stand as written, 5 stand if narrowed, 0 should be rejected.** Most wait because the sentence says where a piece is or who says so, and no quote does. No figure rests on any of them.
+
+### bdr-t-a03-evenalloy · `d07b2087-9199-4e88-aa9e-307188fca74e`
+
+**Text.** In a replication of bidri's black, the patina on a specially prepared zinc alloy with 4% copper was even and adhered well to the metal.
+
+**Source.** Alternative Method of Processing Bidri-ware Crafts: An Electrochemical Study · <https://acr.iitm.ac.in/wp-content/uploads/2018/08/AkshayKumar-Varma-MM13B006.pdf>
+
+- “Similar experiments were performed with a specially prepared alloy of zinc containing 4% copper.” (p. 6)
+- “it turned as deep black instantly and the patina was even and adhered well to the metal surface” (p. 6)
+
+**Why it waits.** SUPPORT: not stated: "The patina on that alloy was even and adhered well to the metal" (Quote 2 describes an even, well-adhering patina but does not say which specimen it refers to, so it cannot be tied to the 4% copper alloy.)
+
+**View.** **Stands as written.** In the thesis the second quote follows the first and describes the same specimen. The quotes alone do not show it, so a reviewer should open p. 6.
+
+### bdr-t-o08-goldsmith11c · `260ba438-8d14-431a-b2c3-d2c892336bd7`
+
+**Text.** In one version of bidri's origin, Abdullah bin Kaisar migrated to Bidar in the 11th century and made friends with a local goldsmith, and their joint efforts gave birth to the craft.
+
+**Source.** Breathtaking · <https://www.deccanherald.com/content/228233/breathtaking.html>
+
+- “Abdullah bin Kaisar had himself migrated to Bidar in the 11th century and made friends with a local goldsmith and their joint efforts gave birth to bidri” (paragraph on versions)
+
+**Why it waits.** SUPPORT: not stated: "this is one version of bidri's origin" (The quote does not present this account as one of several versions of the origin.)
+
+**View.** **Stands as written.** Only the words "in one version" are ours. The page tells several origin stories, so they are needed.
+
+### bdr-t-n02-sialkot · `d8b90312-37d8-4fc8-bbd8-23efcc098331`
+
+**Text.** Sialkot had an overlaid ware on brass whose process differed from bidri's, with the silver or gold fixed in partly engraved grooves and then worked up on the surface by chasing and punching.
+
+**Source.** Indian art at Delhi, 1903 : being the offical catalogue of the Delhi exhibition, 1902-1903 · <https://archive.org/stream/indianartatdelhi00indiuoft/indianartatdelhi00indiuoft_djvu.txt>
+
+- “But the process pursued is different from that followed in any of the centres of bidri ware production proper.” (p. 47)
+- “The pattern is only partially engraved. The silver or gold is fixed within the grooves, then worked up on the surface by chasing and punching.” (p. 47)
+- “ground metal is brass and the finished article overlaid with both silver and gold” (p. 47)
+- “met with in Sialkot in which the” (p. 47)
+
+**Why it waits.** SUPPORT: not stated: "Sialkot had an overlaid ware" (Quote 4 is a fragment mentioning Sialkot and quote 3 mentions overlaid ware, but no quote joins them into a statement that Sialkot had such ware.)
+
+**View.** **Stands as written.** The words are one passage on p. 47, broken by the scan's margin notes. A reviewer can read it whole there.
+
+### bdr-t-e04-dailywage · `459e203c-a995-4275-8740-53e0b0cb454d`
+
+**Text.** During the COVID-19 pandemic some Bidri artisans were forced to leave the craft for a time and take daily-wage work, including construction, to support their families, Rehan says.
+
+**Source.** Brands Keeping It Alive: The Future of Bidri Craft Lies with the Artisans Who Keep it Alive · <https://www.localsamosa.com/guides/the-need-to-preserve-the-century-old-legacy-of-bidri-12588754>
+
+- “Rehan says some artisans were forced to leave the craft temporarily and take up daily-wage work, including construction, to support their families.” (paragraph 22)
+- “the COVID-19 pandemic made these vulnerabilities more visible” (paragraph 22)
+- “only around 40 to 50 active Bidri artisans remain today” (paragraph 15)
+
+**Why it waits.** SUPPORT: not stated: "this happened during the COVID-19 pandemic" (Quote 2 says only that the pandemic made vulnerabilities more visible and no quote places the artisans' leaving during the pandemic.)
+
+**View.** **Stands as written.** The first two sentences share paragraph 22 and are about the pandemic. The third quote names the craft.
+
+### bdr-t-e03-intermediaries · `abd786a6-bacb-45b0-9755-33b7cc81b4e6`
+
+**Text.** Rehan, whose family has worked with Bidri for more than a century, says intermediaries could leave artisans a relatively small share of the final selling price while others along the chain earned considerably more.
+
+**Source.** Brands Keeping It Alive: The Future of Bidri Craft Lies with the Artisans Who Keep it Alive · <https://www.localsamosa.com/guides/the-need-to-preserve-the-century-old-legacy-of-bidri-12588754>
+
+- “a fourth-generation member of a family that has worked with Bidri for more than a century” (paragraph 4)
+- “Rehan points to the historical role of intermediaries, where artisans could receive a relatively small share of the final selling price while others further along the chain earned considerably more.” (paragraph 32)
+
+**Why it waits.** SUPPORT: not stated: "Rehan's family has worked with Bidri for more than a century" (Quote 1 describes an unnamed fourth-generation family member and never says this person is Rehan.)
+
+**View.** **Stands as written.** The two quotes are about the same speaker. The first describes Rehan and the second names Rehan. The gate could not join them.
+
+### bdr-t-l01-lead3 · `cb0b9b01-5203-4b83-8706-b44a7c4b9b79`
+
+**Text.** Lead above 3% in analysed bidri was judged probably too high to have come with the zinc ore, and might be from recycled items with tin-lead solder or white metal mistaken for zinc.
+
+**Source.** Bidri ware and its black patina · <https://web.archive.org/web/20241231101445/http://eprints.nias.res.in/756/1/2015-SP7-Metals%20and%20Civilizations.pdf>
+
+- “Martin considered that levels above 3% were probably too high to be contributions from the ore” (p. 187)
+- “Four of the 27 items analysed contained more than 3% lead” (p. 187)
+- “especially items with tin-lead soft solders, or even white metal items which were mistaken for zinc” (p. 187)
+
+**Why it waits.** SUPPORT: not stated: "the lead might be from recycled items with tin-lead solder or white metal mistaken for zinc" (Quote 3 mentions items with tin-lead soft solders and white metal mistaken for zinc, but no quote says these were recycled or that the excess lead might come from them.)
+
+**View.** **Stands if narrowed.** Proposed text: "Lead above 3% in analysed bidri was judged probably too high to have come with the zinc ore." The recycled metal is already held in `b1940c58`.
+
+### bdr-t-d02-sixhundred · `e094a970-058e-4ef7-a9b4-bf8e30a7600b`
+
+**Text.** The Salar Jung Museum at Hyderabad describes its bidri collection as nearly 600 pieces from the 16th to the 20th century.
+
+**Source.** Quaint Elegance - The Craft of Bidri · <https://artsandculture.google.com/story/quaint-elegance-the-craft-of-bidri-salar-jung-museum/GwXhA9CfUoMkJw>
+
+- “Consisting of nearly 600 pieces from the 16th to 20th century, the collection has huqqa (hubble-bubble) bases, ewers, trays, basins, boxes” (Salar Jung's Amazing Collection)
+- “An amazing collection of Bidri is seen in the collection of the Salar Jung Museum at Hyderabad.” (Salar Jung's Amazing Collection)
+
+**Why it waits.** SUPPORT: not stated: "The Salar Jung Museum itself describes its collection this way" (The quotes come from a separate source and never attribute this description to the museum.)
+
+**View.** **Stands if narrowed.** Proposed text: "The Salar Jung Museum at Hyderabad has a collection of nearly 600 pieces of Bidri, from the 16th to the 20th century." The museum is not quoted as saying it. Other sources date the earliest pieces later, so the 16th century must stay this source's claim.
+
+### bdr-t-o06-artschool · `97b25686-7f14-44f2-8d2b-2f212ed11172`
+
+**Text.** To revive the bidri industry and save it from extinction, a department for it was opened in the Central School of Arts and Crafts.
+
+**Source.** Bidri Ware Illustrated Catalogue By Anil Roy Choudhury Art Illustrated Hyderabad 1961 Salar Jung Museum · <https://archive.org/stream/imfo_bidri-ware-illustrated-catalogue-by-anil-roy-choudhury-art-illustrated-hyde/Bidri%20Ware%20Illustrated%20Catalogue%20By%20Anil%20Roy%20Choudhury%20Art%20Illustrated%20Hyderabad%201961%20-%20Salar%20Jung%20Museum_djvu.txt>
+
+- “They opened a department for it in the Central School of Arts and Crafts” (Foreword)
+- “The industry is now flourishing and there is a great demand for Bidri Ware in foreign markets.” (Foreword)
+- “did what it could to revive the industry and to save it from extinction” (Foreword)
+
+**Why it waits.** SUPPORT: not stated: "The department was opened to revive the bidri industry and save it from extinction." (Quote 3 says someone did what it could to revive the industry, but no quote links the opening of the department to that purpose.)
+
+**View.** **Stands if narrowed.** Proposed text: "A department for the bidri industry was opened in the Central School of Arts and Crafts." The aim is in the same foreword, but the quotes do not join the two.
+
+### bdr-t-r10-mirefarsh · `907ce215-ec8e-4279-a4ce-307af1ca5afd`
+
+**Text.** In the bidri collection of the Salar Jung Museum, a mir-e-farsh is a floor-weight, palang-paer are cot legs, a shamadan is a candelabrum and a sini is a tray.
+
+**Source.** Quaint Elegance - The Craft of Bidri · <https://artsandculture.google.com/story/quaint-elegance-the-craft-of-bidri-salar-jung-museum/GwXhA9CfUoMkJw>
+
+- “"mir-e-farsh'' (floor-weight), "palang-paer" (cot legs), ''shamadan'' (candelabra), "sini" (tray)” (list of articles)
+- “An amazing collection of Bidri is seen in the collection of the Salar Jung Museum at Hyderabad.” (story text)
+
+**Why it waits.** SUPPORT: not stated: "these objects are in the bidri collection of the Salar Jung Museum" (Quote 2 mentions the museum's bidri collection but no quote says these items are in it.)
+
+**View.** **Stands if narrowed.** Proposed text: "Among bidri articles, a mir-e-farsh is a floor-weight, palang-paer are cot legs, a shamadan is a candelabrum and a sini is a tray."
+
+### bdr-t-r11-changair · `16de0cb8-739d-4be2-a158-89ab1253248c`
+
+**Text.** The Salar Jung Museum's bidri includes a changair for carrying garlands, a gulab-pash for sprinkling rose water and an ittardan for scent.
+
+**Source.** Quaint Elegance - The Craft of Bidri · <https://artsandculture.google.com/story/quaint-elegance-the-craft-of-bidri-salar-jung-museum/GwXhA9CfUoMkJw>
+
+- “''changair'' (garland carrier), ''gulab-pash'' (rose water sprinkler),''ittardan'' (scent box), soap-boxes” (list of articles)
+- “An amazing collection of Bidri is seen in the collection of the Salar Jung Museum at Hyderabad.” (story text)
+
+**Why it waits.** SUPPORT: not stated: "The Salar Jung Museum's bidri includes a changair for carrying garlands" (Quote 1 names the changair as a garland carrier but does not tie it to the museum's collection, and joining it with quote 2 makes a claim neither quote states.) not stated: "The Salar Jung Museum's bidri includes a gulab-pash for sprinkling rose water" (Quote 1 names the gulab-pash as a rose water sprinkler but no quote places it in the museum's collection.) not stated: "The Salar Jung Museum's bidri includes an ittardan for scent" (Quote 1 names the ittardan as a scent box but no quote places it in the museum's collection.)
+
+**View.** **Stands if narrowed.** Proposed text: "Among bidri articles, a changair carries garlands, a gulab-pash sprinkles rose water and an ittardan is a scent box."
