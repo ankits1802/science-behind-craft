@@ -1,4 +1,4 @@
-import { FIBRE_MARK_KEYS, FIBRE_MARKS, placedMarks, type PlacedMark } from "@/components/making/ajrakh/fibre";
+import { FIBRE_LABELS, placedMarks, type PlacedMark } from "@/components/making/ajrakh/fibre";
 import type { InnerFrame, InnerMover } from "@/components/making/sceneContract";
 import type { MakingInner } from "@/lib/making";
 
@@ -59,10 +59,10 @@ function drawMarks(marks: Map<string, Drawn>, labels: Map<string, Drawn>, placed
     showNode(drawn, mark.shown);
   }
   const shownOf = new Map(placed.map((mark) => [mark.key, mark.shown]));
-  for (const mark of FIBRE_MARK_KEYS) {
-    const shown = held(((shownOf.get(`${mark}-${FIBRE_MARKS[mark].labelled}`) ?? 0) - 0.5) * 2);
-    showNode(labels.get(mark), shown);
-    showNode(labels.get(`${mark}-line`), shown);
+  for (const { key, mark, copy } of FIBRE_LABELS) {
+    const shown = held(((shownOf.get(`${mark}-${copy}`) ?? 0) - 0.5) * 2);
+    showNode(labels.get(key), shown);
+    showNode(labels.get(`${key}-line`), shown);
   }
 }
 

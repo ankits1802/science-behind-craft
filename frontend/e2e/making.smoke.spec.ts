@@ -17,6 +17,9 @@ const FRAMES_FROM = ["scouring", "drying", "gach", "washing"] as const;
 const SHEET_PX = 2400;
 const STOPS = ["finished", "bare", "scouring", "myrobalan", "outline", "drying", "iron-black", "alum", "gach", "indigo-vat", "indigo-air", "washing", "red", "second-round", "sun-bleaching", "final-wash"] as const;
 const LANDSCAPE_PHONE: Width = { key: "landscape-phone", label: "Phone 740 by 360", device: "Pixel 7", viewport: { width: 740, height: 360 } };
+const SHORT_LANDSCAPE: Width = { key: "short-landscape-phone", label: "Phone 640 by 360", device: "Pixel 7", viewport: { width: 640, height: 360 } };
+const LONG_LANDSCAPE: Width = { key: "long-landscape-phone", label: "Phone 932 by 430", device: "Pixel 7", viewport: { width: 932, height: 430 } };
+const PANEL_STOPS = ["myrobalan", "outline", "iron-black", "alum", "gach", "indigo-vat", "indigo-air", "washing", "red", "second-round", "final-wash"] as const;
 const SHEET: Width = { key: "print", label: "A4 sheet", device: "Desktop Chrome", viewport: { width: 794, height: 1123 } };
 const LOOKS: readonly { width: Width; scheme: Scheme; stops: readonly string[] }[] = [
   { width: SMALL_PHONE, scheme: "light", stops: STOPS },
@@ -145,26 +148,43 @@ test("a quarter and three quarters of the way the cloth is whole too, where it c
   for (const stop of ["bare", "outline", "drying", "iron-black", "indigo-vat", "indigo-air", "washing", "red", "second-round"]) {
     for (const share of [0.25, 0.75]) {
       await partWayTo(page, stop, share);
+      if (stop === "second-round" && share === 0.75) await expect(page.getByTestId("making-frame").locator('[data-label="leuco-again"]')).toBeVisible();
       await page.screenshot(shot(`part-${stop}-${share * 100}`));
     }
   }
   await page.context().close();
 });
 
-test("on a phone held sideways the cloth stands beside the words", async ({ browser }) => {
-  const page = await openedMaking(browser, LANDSCAPE_PHONE, "light");
-  for (const stop of ["outline", "red"]) {
-    await drawnAt(page, stop);
-    await expectThreadFinished(page, stop);
-    const heading = await page.locator(`#${stop}-h`).boundingBox();
-    const cloth = await page.getByTestId("making-object").boundingBox();
-    expect(heading?.x ?? 0).toBeGreaterThanOrEqual((cloth?.x ?? 0) + (cloth?.width ?? 0));
-    expect((cloth?.y ?? 0) + (cloth?.height ?? 0)).toBeLessThanOrEqual(LANDSCAPE_PHONE.viewport.height);
-    await page.screenshot(shot(`${LANDSCAPE_PHONE.key}-${stop}`));
-  }
-  expect(await sidewaysRoom(page)).toBeLessThanOrEqual(0);
-  await page.context().close();
-});
+async function expectPanelBeside(page: Page, stop: string, mostlyBeside: boolean): Promise<void> {
+  const frame = await page.getByTestId("making-frame").boundingBox();
+  const panel = page.getByTestId("making-frame").locator("[data-inner]");
+  const box = await panel.boundingBox();
+  const heading = await page.locator(`#${stop}-h`).boundingBox();
+  if (!frame || !box || !heading) throw new Error(`${stop} has no cloth, panel or heading`);
+  expect(box.x + box.width, `${stop}'s panel is clear of the words`).toBeLessThanOrEqual(heading.x);
+  if (mostlyBeside) expect(frame.x + frame.width - box.x, `${stop}'s panel leaves over half the cloth's width`).toBeLessThan(frame.width / 2);
+  const cut = await panel.locator("[data-place]").evaluate((line) => line.scrollWidth - line.clientWidth);
+  expect(cut, `${stop}'s panel shows its whole caption`).toBeLessThanOrEqual(0);
+}
+
+for (const width of [LANDSCAPE_PHONE, SHORT_LANDSCAPE, LONG_LANDSCAPE]) {
+  test(`on a phone held sideways the cloth and its thread stand beside the words at ${width.key}`, async ({ browser }) => {
+    test.setTimeout(120_000);
+    const page = await openedMaking(browser, width, "light");
+    for (const stop of PANEL_STOPS) {
+      await drawnAt(page, stop);
+      await expectThreadFinished(page, stop);
+      await expectPanelBeside(page, stop, width !== SHORT_LANDSCAPE);
+      const heading = await page.locator(`#${stop}-h`).boundingBox();
+      const cloth = await page.getByTestId("making-object").boundingBox();
+      expect(heading?.x ?? 0).toBeGreaterThanOrEqual((cloth?.x ?? 0) + (cloth?.width ?? 0));
+      expect((cloth?.y ?? 0) + (cloth?.height ?? 0)).toBeLessThanOrEqual(width.viewport.height);
+      await page.screenshot(shot(`${width.key}-${stop}`));
+    }
+    expect(await sidewaysRoom(page)).toBeLessThanOrEqual(0);
+    await page.context().close();
+  });
+}
 
 test("on paper every stage is a still with its words and its disagreements open", async ({ browser }) => {
   const page = await openedMaking(browser, SHEET, "light");

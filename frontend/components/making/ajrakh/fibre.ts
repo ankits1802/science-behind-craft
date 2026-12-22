@@ -28,6 +28,13 @@ export type FibrePlace = (typeof FIBRE_PLACES)[number];
 export type PlacedMark = { key: string; mark: FibreMark; x: number; y: number; shown: number };
 export const SLOT_POINTS: Readonly<Record<LabelSlot, Point>> = { "top-start": [16, 11], "top-end": [84, 11], "bottom-start": [16, 89], "bottom-end": [84, 89] };
 
+export type FibreLabel = { key: string; mark: FibreMark; text: string; slot: LabelSlot; copy: number };
+const SECOND_ROUND_LEUCO: FibreLabel = { key: "leuco-again", mark: "leuco", text: FIBRE_MARKS.leuco.label, slot: "top-end", copy: 8 };
+export const FIBRE_LABELS: readonly FibreLabel[] = [
+  ...FIBRE_MARK_KEYS.map((mark) => ({ key: mark, mark, text: FIBRE_MARKS[mark].label, slot: FIBRE_MARKS[mark].slot, copy: FIBRE_MARKS[mark].labelled })),
+  SECOND_ROUND_LEUCO
+];
+
 const PAIRED = 7;
 const DYES = 9;
 const DYES_FIRST_ROUND = 6;

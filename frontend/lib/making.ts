@@ -6,7 +6,7 @@ export const NO_COLOUR = "The sources give no colour for this stage, so the draw
 export const UNNUMBERED_STAGE = "Recorded without a stage number";
 
 export type MakingPaint = { parts: readonly string[]; token: string; name: string; claim: string; raised?: boolean };
-export type CitedWords = { text: string; claim: string };
+export type CitedWords = { text: string; claims: readonly string[] };
 export type InnerMarks = Readonly<Record<string, string>>;
 export type MakingInner = { place: string; part: string; acts: readonly InnerMarks[]; claims: readonly string[]; large?: boolean };
 export type MakingBeat = {
@@ -157,9 +157,9 @@ function colourEntries(reading: Reading, paints: readonly MakingPaint[]): Colour
 }
 
 function citedWords(reading: Reading, beat: MakingBeat): SaidFact[] {
-  return (beat.colourSaid ?? []).flatMap(({ text, claim }) => {
-    const citations = reading.claims.get(claim)?.citations;
-    return citations ? [{ id: `${beat.id}-${claim}`, text, citations }] : [];
+  return (beat.colourSaid ?? []).flatMap(({ text, claims }) => {
+    const held = claims.flatMap((claim) => reading.claims.get(claim) ?? []);
+    return held.length === claims.length ? [{ id: `${beat.id}-${claims.join("-")}`, text, citations: held.flatMap((claim) => claim.citations) }] : [];
   });
 }
 

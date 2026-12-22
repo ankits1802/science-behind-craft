@@ -223,11 +223,8 @@ const FINISHING: readonly MakingBeat[] = [
     said: [F.minakari, F.brighterShades],
     inside: [F.deeperShades],
     inner: { place: "Thread of the blue", part: "ground", acts: [{ tannin: "in", indigo: "in" }, { tannin: "in", indigo: "in", leuco: "extra" }, { tannin: "in", indigo: "double" }], large: true, claims: [F.deeperShades, F.leucoPenetrates] },
-    colourSaid: [
-      { text: "Karolia and Buch call the result “brighter and more brilliant”.", claim: F.brighterShades },
-      { text: "Judy Frater says printing and dyeing twice gives “deeper shades of indigo and madder”.", claim: F.deeperShades }
-    ],
-    colourNote: "No source states an exact shade. The drawn blue is richer and no lighter than after the first dip. The drawn red is richer and a little lighter, because a screen has no richer red at the first one's depth."
+    colourSaid: [{ text: "Karolia and Buch call the second round’s colours “brighter and more brilliant”, and Judy Frater calls them “deeper”.", claims: [F.brighterShades, F.deeperShades] }],
+    colourNote: "No source states an exact shade."
   },
   {
     id: "sun-bleaching",

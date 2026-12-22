@@ -3,7 +3,7 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
-import { FIBRE, placedMarks, shownMarks } from "@/components/making/ajrakh/fibre";
+import { FIBRE, FIBRE_LABELS, placedMarks, shownMarks } from "@/components/making/ajrakh/fibre";
 import { lensPose } from "@/components/making/ajrakh/fibreMotion";
 import { AJRAKH_FACTS, AJRAKH_STAGES, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
 import { MAKING_SCENES } from "@/components/making/scenes";
@@ -198,6 +198,13 @@ test("a substance comes from outside the thread to its own place, and leucoindig
   expect(turning.filter((mark) => mark.key === "indigo-7").map((mark) => mark.shown)).toEqual([0]);
 });
 
+test("the second round's leucoindigo carries its name on a dot that shows, and only while it shows", () => {
+  const { acts } = beat(ajrakh(), "second-round").inner ?? { acts: [] };
+  const again = FIBRE_LABELS.find((label) => label.key === "leuco-again");
+  const shown = (at: number) => placedMarks(acts, at).find((mark) => mark.key === `leuco-${again?.copy}`)?.shown;
+  expect([shown(0), shown(1), shown(acts.length - 1)]).toEqual([0, 1, 0]);
+});
+
 test("the window rests on a stage's finished thread, carries on in the same thread and closes before it shows another", () => {
   const inner = (id: string) => beat(ajrakh(), id).inner;
   const [vat, air, washing] = [inner("indigo-vat"), inner("indigo-air"), inner("washing")];
@@ -212,10 +219,11 @@ test("the window rests on a stage's finished thread, carries on in the same thre
 
 test("the second round quotes both sources' words, each with its source, and its blue is no lighter than the first dip", () => {
   const round = beat(ajrakh(), "second-round");
-  expect(round.colourSaid.map((words) => /“([^”]+)”/.exec(words.text)?.[1])).toEqual(["brighter and more brilliant", "deeper shades of indigo and madder"]);
-  const quotes = round.colourSaid.map((words) => words.citations.map((citation) => citation.quote).join(" "));
-  expect(quotes[0]).toContain("brighter and more brilliant");
-  expect(quotes[1]).toContain("deeper shades of indigo and madder");
+  expect(round.colourSaid).toHaveLength(1);
+  const [{ text, citations }] = round.colourSaid;
+  const words = Array.from(text.matchAll(/“([^”]+)”/g), (found) => found[1]);
+  expect(words).toEqual(["brighter and more brilliant", "deeper"]);
+  for (const word of words) expect(citations.some((citation) => citation.quote?.includes(word)), word).toBe(true);
   const { materials } = json(join(ROOT, "tools", "design", "materials.json")) as { materials: (Material & { oklch?: number[] })[] };
   const shade = (token: string) => materials.find((entry) => entry.token === token)?.oklch ?? [];
   expect(shade("dye-indigo-second")[0]).toBeLessThanOrEqual(shade("dye-indigo")[0]);

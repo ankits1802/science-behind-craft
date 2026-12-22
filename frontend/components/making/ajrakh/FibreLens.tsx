@@ -1,6 +1,6 @@
 import type { CSSProperties } from "react";
 
-import { FIBRE, FIBRE_MARK_KEYS, FIBRE_MARKS, FIBRE_VIEW, markSpot, placedMarks, shownMarks, SLOT_POINTS, type FibreMark } from "@/components/making/ajrakh/fibre";
+import { FIBRE, FIBRE_LABELS, FIBRE_MARKS, FIBRE_VIEW, markSpot, placedMarks, shownMarks, SLOT_POINTS, type FibreLabel, type FibreMark } from "@/components/making/ajrakh/fibre";
 import type { MakingInner, MakingSurface } from "@/lib/making";
 
 const HEXAGON = "M0 -3.4L3 -1.7V1.7L0 3.4L-3 1.7V-1.7Z";
@@ -46,32 +46,32 @@ function Thread({ colour }: { colour: string }) {
   );
 }
 
-function leader(mark: FibreMark): string {
-  const { slot, labelled } = FIBRE_MARKS[mark];
-  const [x, y] = markSpot(mark, labelled);
+function leader({ mark, slot, copy }: FibreLabel): string {
+  const [x, y] = markSpot(mark, copy);
   return `M${SLOT_POINTS[slot].join(" ")}L${x.toFixed(1)} ${y.toFixed(1)}`;
 }
 
 export function FibreLens({ inner, surface }: { inner: MakingInner | null; surface: MakingSurface }) {
   const acts = inner?.acts ?? [];
-  const named = new Set(shownMarks(acts.at(-1) ?? {}));
-  const shownStyle = (mark: FibreMark): CSSProperties => (named.has(mark) ? {} : HIDDEN);
+  const resting = placedMarks(acts, acts.length - 1);
+  const there = new Set(resting.filter((placed) => placed.shown > 0).map((placed) => placed.key));
+  const shownStyle = ({ mark, copy }: FibreLabel): CSSProperties => (there.has(`${mark}-${copy}`) ? {} : HIDDEN);
   return (
     <div className="kv-making-window" data-inner="" data-large={inner?.large ?? false} style={inner ? undefined : CLOSED}>
       <svg viewBox={`0 0 ${FIBRE_VIEW} ${FIBRE_VIEW}`} aria-hidden focusable="false">
         <Thread colour={`var(--${surface[inner?.part ?? "ground"].token})`} />
-        {placedMarks(acts, acts.length - 1).map((placed) => (
+        {resting.map((placed) => (
           <g key={placed.key} data-mark={placed.key} style={{ transform: `translate(${placed.x}px, ${placed.y}px)`, ...(placed.shown > 0 ? {} : HIDDEN) }}>
             <MarkShape mark={placed.mark} />
           </g>
         ))}
-        {FIBRE_MARK_KEYS.map((mark) => (
-          <path key={mark} data-label={`${mark}-line`} d={leader(mark)} stroke="var(--dye-kut)" strokeWidth="0.7" style={shownStyle(mark)} />
+        {FIBRE_LABELS.map((label) => (
+          <path key={label.key} data-label={`${label.key}-line`} d={leader(label)} stroke="var(--dye-kut)" strokeWidth="0.7" style={shownStyle(label)} />
         ))}
       </svg>
-      {FIBRE_MARK_KEYS.map((mark) => (
-        <span key={mark} data-label={mark} data-slot={FIBRE_MARKS[mark].slot} className="kv-making-label" style={shownStyle(mark)}>
-          {FIBRE_MARKS[mark].label}
+      {FIBRE_LABELS.map((label) => (
+        <span key={label.key} data-label={label.key} data-slot={label.slot} className="kv-making-label" style={shownStyle(label)}>
+          {label.text}
         </span>
       ))}
       <p className="kv-making-place" data-place="">
