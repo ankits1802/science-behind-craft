@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 export function TrailKey({ view, land, className }: { view: TrailView; land: TrailLand; className?: string }) {
   const places = view.stops.map((stop) => ({ name: stop.town, stateName: stop.stateName }));
   return (
-    <div className={cn("grid min-w-0 content-start gap-3 font-ui text-caption text-ink-3", className)} data-testid="trail-key">
+    <div className={cn("min-w-0 content-start gap-3 font-ui text-caption text-ink-3", className)} data-testid="trail-key">
       <div className="grid grid-cols-[6rem_minmax(0,1fr)] items-start gap-3">
         <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} />
         <p>

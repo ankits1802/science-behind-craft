@@ -46,6 +46,7 @@
   }
 
   .kv-trail-key-after {
+    display: grid;
     grid-column: 1 / -1;
   }
 

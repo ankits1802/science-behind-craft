@@ -14,7 +14,7 @@ import shapes from "@/public/boundaries/district-shapes.json";
 import relief from "@/public/layers/relief.json";
 import rivers from "@/public/layers/rivers.json";
 
-const LAND_GRID = 1_100;
+const LAND_GRID = 800;
 const COVER_GRID = 240;
 
 export const trailLand = cache(async (view: TrailView): Promise<TrailLand> => {
