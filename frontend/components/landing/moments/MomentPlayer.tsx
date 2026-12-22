@@ -13,13 +13,23 @@ function lightAt({ x, y, width, height }: NonNullable<MomentStep["focus"]>): CSS
   return { insetInlineStart: `${x}%`, insetBlockStart: `${y}%`, width: `${width}%`, height: `${height}%` };
 }
 
+function Loupe({ step, focus }: { step: MomentStep; focus: NonNullable<MomentStep["focus"]> }) {
+  const centreX = ((focus.x + focus.width / 2) / 100) * step.width;
+  const centreY = ((focus.y + focus.height / 2) / 100) * step.height;
+  return (
+    <span className="kv-moment-loupe" aria-hidden data-testid="moment-loupe">
+      <span style={{ width: step.width, height: step.height, backgroundImage: `url(${step.src})`, insetInlineStart: `calc(50% - ${centreX}px)`, insetBlockStart: `calc(50% - ${centreY}px)` }} />
+    </span>
+  );
+}
+
 export function MomentPicture({ steps, player, watched }: { steps: readonly MomentStep[]; player: MomentSteps; watched: RefObject<HTMLDivElement | null> }) {
   const current = steps[player.at];
   const rest = steps[steps.length - 1];
   const pictures = [...new Map(steps.map((step) => [step.src, step])).values()];
   const { ratio, width } = frameOf(steps);
   return (
-    <div ref={watched} className="kv-moment-frame" style={{ aspectRatio: ratio, maxInlineSize: width }}>
+    <div ref={watched} dir="ltr" className="kv-moment-frame" style={{ aspectRatio: ratio, maxInlineSize: width }}>
       {pictures.map((step) => {
         const shown = step.src === current.src;
         if (!player.armed && step.src !== rest.src) return null;
@@ -30,9 +40,12 @@ export function MomentPicture({ steps, player, watched }: { steps: readonly Mome
         );
       })}
       {current.focus ? (
-        <span className="kv-moment-light" style={lightAt(current.focus)} aria-hidden>
-          <b>{player.at + 1}</b>
-        </span>
+        <>
+          <span className="kv-moment-light" style={lightAt(current.focus)} aria-hidden>
+            <b>{player.at + 1}</b>
+          </span>
+          <Loupe step={current} focus={current.focus} />
+        </>
       ) : null}
     </div>
   );

@@ -74,6 +74,7 @@ for (const width of WIDTHS) {
         await page.goto("/?moment=Kutch-Ajrakh");
         await expect(hero(page)).toHaveAttribute("data-vat-phase", "rest", { timeout: 3_000 });
       }).toPass();
+      await expect.poll(() => hero(page).getByRole("img").first().evaluate((image: HTMLImageElement) => image.complete && image.naturalWidth > 0)).toBe(true);
       const play = hero(page).getByRole("button", { name: "Play again" });
       for (const phase of ["in", "lifted", "air", "rest"]) {
         await play.click();
