@@ -186,6 +186,29 @@ An address marked "refused" was tried by this lane.
 - **Lane A's works:** a scholarly search found about eight papers that name bidri's science. Its share of works is therefore 22, and lane B's museum records carry more.
 - **The Bidar district soil layer on the site** is a farmland model at 250 m. It says nothing of the fort's earth and is not used.
 
+## Shortfalls after the settle pass, chapter by chapter
+
+Counted 2026-12-23 from the published facts. A fact carries about 1.33 cited sentences on Agra's page, so "about" is an estimate, not a count of prose. The chapters not listed are at target.
+
+| # | Chapter | Short by | What is missing, and what was searched |
+|---|---|---|---|
+| 1 | `#answer` | sentences: 4 facts give about 5 of 7; works: 6 of 10 | Six sentences are planned, and they are phrases with links to facts whose home is in later chapters. No search needed. |
+| 4 | `#alloy` | sentences: 29 facts give about 39 of 58; works: 16 of 19 | **No open micrograph or phase analysis of the cast alloy,** and no maker's reason for the choice of zinc. Searched: scholarly search by lane A, the open papers read whole, museum collections, Commons. |
+| 6 | `#why` | sentences: 25 facts give about 33 of 34; works: 8 of 14 | **Works, not facts.** The black's science is in about eight papers, and several are closed (La Niece and Martin 1987, Mulik 2022, Khan 2025, Craddock 2005). Searched by lane A; an archived copy of La Niece 2015 was found and read. |
+| 7 | `#soil` | sentences: 35 facts give about 47 of 61 | **No published analysis of the fort earth by depth or place, and none that ties rain or shelter to its nitrate.** Searched: scholarly search, two web searches on this pass, the thesis and Rolla's paper whole. |
+| 8 | `#casting` | works: 11 of 12 | **No photograph of the pour or of an opened mould with open terms.** The facts come mostly from the census and three old accounts. Searched: the same, Commons, museum collections. |
+| 9 | `#bench` | sentences: 31 facts give about 41 of 50; works: 15 of 16 | **No timing of each stage by the hour, and no measured depth of a groove.** Searched: census, thesis, press articles on named makers. |
+| 10 | `#tools` | sentences: 10 facts give about 13 of 20; works: 3 of 15 | **No maker's list of tools in Kannada or Urdu with their uses, and no photograph of a kit laid out.** Searched: census, Patel's Kannada book, one web search on this pass. |
+| 11 | `#keeping` | sentences: 12 facts give about 16 of 34; works: 10 of 19 | **No conservator's published treatment of a bidri piece beyond the tests held.** Searched: two web searches (one here); one seller's care page and the museum tests answer. |
+| 12 | `#bidar` | sentences: 20 facts give about 27 of 62; works: 9 of 28 | **No source that ties the bench to the fort's rooms or the seasons.** Yazdani's book gives the place. No open file of the border before 1956. Searched: Yazdani's book by word search, one web search on monsoon and tools. |
+| 13 | `#origins` | sentences: 35 facts give about 47 of 80; works: 18 of 27 | **The 2023 paper on origins stays closed to the reader, and no open copy of the painting of about 1625.** Searched: museum collections, scholarly search, the older accounts. |
+| 15 | `#market` | works: 16 of 21 | **No price for the same piece in two years, and no registry test of a genuine piece.** Searched: census, GI papers, press. |
+| 16 | `#body` | sentences: 13 facts give about 17 of 24; works: 3 of 10 | **No study of lungs, eyes, fumes or posture among bidri workers.** Searched: two web searches (lane C and here). One study of the mouth, and makers' own words. |
+| 18 | `#what-if` | sentences: 9 facts give about 12 of 16; works: 6 of 17 | Its sentences restate facts whose home is elsewhere, each with its own citation. The fifth use of the soil is unknown. |
+| 19 | `#kin` | sentences: 6 facts give about 8 of 35; works: 5 of 32 | **Its facts are the kin pages' own.** Nizamabad and Agra hold them; cite them from there. Only two metal kin have a held fact. Sulphur-blackened metal has none. |
+| 20 | `#reading` | sentences: 8 facts give about 11 of 110; works: 3 of 30 | Most of its sentences are translations and term cards built from facts held elsewhere, so the count is not a shortage of research. **A reader of each language must check them** (owner's list). |
+| 21 | `#sources` | sentences: 5 facts give about 7 of 43; works: 7 of 45 | Its sentences are built from every disagreement and source in the page. The disagreements are in the lanes' logs. No search needed. |
+
 ## What only the owner or the Centre can supply
 
 1. Photographs or film from Bidar's workshops: melting, the mould, engraving, and the dip.
