@@ -1063,9 +1063,9 @@ every reading until its own decision shows it:
   2. the `WINDOW` chunks of one language, read in order as one text, hold it: the citation takes the
      chunk where it begins and keeps its own locator;
   3. the stored turns of one language, or the recording's whole English of a `TEXT` transcript,
-     hold it, a speaker's label of up to 600 characters ending in ": " being passed over where it
-     stands before the start of a turn: no list of past labels is kept, so any number of relabels
-     changes nothing. The citation keeps its own locator and takes the window of the turn where it
+     hold it. Before the start of a turn one speaker's label is passed over: the words up to the
+     first ": ", at most 200 characters with no "?", "!" or danda. No list of past labels is kept,
+     so any number of relabels changes nothing. The citation keeps its own locator and takes the window of the turn where it
      begins, if one holds it;
   4. none of them holds it: the citation stays with its quote, `quoteCheck` `FAIL` and no chunk,
      whether or not another source cites the claim. A claim with no other standing quote is held

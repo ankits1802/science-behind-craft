@@ -22,8 +22,8 @@ withdrawn while a reviewed fact cited it.
 ## Decision
 
 1. **The quote is judged against the whole transcript:** passages, then the windows of one language
-   read as one text, then the turns and the recording's whole English, passing over a speaker's
-   label wherever it stands before the start of a turn. No past label is remembered.
+   read as one text, then the turns and the recording's whole English, passing over one speaker's
+   label before the start of a turn. No past label is remembered.
 2. **Words gone, fact held.** The citation keeps its quote with `quoteCheck` `FAIL`, which is the
    hold of decision 0121 and needs no new status. This holds for a claim with another source too:
    its field citation row stays, marked `FAIL`, so the words returning restore it.
@@ -50,5 +50,5 @@ withdrawn while a reviewed fact cited it.
 ## How this record is kept true
 
 It is not edited after acceptance except to mark it superseded. The behaviour is in the contract
-and held by `backend/tests/db/test_field_voices_citations_db.py` and
-`test_field_voices_withdrawal_db.py`.
+and held by `backend/tests/db/test_field_voices_citations_db.py`,
+`test_field_voices_gone_db.py` and `test_field_voices_withdrawal_db.py`.

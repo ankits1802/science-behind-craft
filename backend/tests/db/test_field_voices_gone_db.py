@@ -49,6 +49,7 @@ pytestmark = pytest.mark.db
 
 
 SUCCESSOR = "fr-media-next"
+MID_TURN = "prepare the mordant? Asha:"
 
 
 def successor_of(words: str | None = None) -> Any:
@@ -268,3 +269,20 @@ async def test_a_failed_verdict_on_an_unchanged_recording_is_checked_again() -> 
         assert outcomes(await ledger.recheck_failed("FIELD_REPOSITORY")) == [("fr-media-1", "restored")]
         assert (await ledger.recheck_failed("FIELD_REPOSITORY")).facts == ()
         assert await events(session, claim) == 2
+
+
+async def test_a_labelled_quote_fails_when_the_words_before_the_label_are_edited_away() -> None:
+    async with rolled_back() as session:
+        craft, recording = await window_only_recording(session)
+        quotes = (f"Field Researcher Demo: {ASKED} Asha: We grind the alum", f"{MID_TURN} We grind the alum")
+        claims = [await reviewed_claim(session, craft, recording.sourceId, q) for q in quotes]
+
+        def asked_otherwise(item: dict[str, Any]) -> None:
+            window_only(item)
+            item["transcript"]["segments"][0]["english"] = "Which stone do you use?"
+
+        await received(session, asked_otherwise)
+        for claim in claims:
+            [cite] = await citations(session, claim)
+            assert cite.quoteCheck == "FAIL"
+            assert claim not in await shown(session, craft)

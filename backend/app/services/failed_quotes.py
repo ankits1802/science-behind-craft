@@ -82,7 +82,11 @@ async def failing_sources(session: AsyncSession) -> list[DueSource]:
     rows = await session.execute(
         select(ClaimSource.id, ClaimSource.quote, Source.id.label("source_id"), Source.url)
         .join(Source, Source.id == ClaimSource.sourceId)
-        .where(ClaimSource.quoteCheck == FAIL, ClaimSource.quote.is_not(None), ~portal_field_sources())
+        .where(
+            ClaimSource.quoteCheck == FAIL,
+            ClaimSource.quote.is_not(None),
+            portal_field_sources().is_not(True),
+        )
         .order_by(Source.url, Source.id, ClaimSource.id)
     )
     urls: dict[uuid.UUID, str] = {}

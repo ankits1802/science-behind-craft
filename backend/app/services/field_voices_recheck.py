@@ -33,7 +33,8 @@ RESTORED_NOTE = "The quoted words are in the recording's transcript again, so th
 MOVED_NOTE = "The recording was replaced, and the successor's transcript holds the quoted words."
 MOVED_FAILED_NOTE = "The recording was replaced, and the successor's transcript lacks the quoted words."
 LABEL_END = ": "
-LABEL_MAX_CHARS = 600
+LABEL_MAX_CHARS = 200
+SENTENCE_END = re.compile(r"[?!\u0964\u0965]")
 OPENING_CHARS = 60
 WORD_START = re.compile(r"(?<= )\S")
 FAILED = "failed"
@@ -72,9 +73,8 @@ class _Windows:
 def _after_labels(words: str) -> Iterator[str]:
     yield words
     end = words.find(LABEL_END)
-    while 0 <= end <= LABEL_MAX_CHARS:
+    if 0 < end <= LABEL_MAX_CHARS and not SENTENCE_END.search(words, 0, end):
         yield words[end + len(LABEL_END) :]
-        end = words.find(LABEL_END, end + 1)
 
 
 def _from_turn_start(quote: str, turns: Sequence[_Turn], index: int) -> bool:
@@ -91,7 +91,7 @@ def _from_turn_start(quote: str, turns: Sequence[_Turn], index: int) -> bool:
 
 def _runs_on(quote: str, turns: Sequence[_Turn], index: int) -> bool:
     turn = turns[index].key
-    for found in WORD_START.finditer(turn):
+    for found in WORD_START.finditer(turn, max(0, len(turn) - len(quote))):
         tail = turn[found.start() :]
         if quote.startswith(f"{tail} ") and _from_turn_start(quote[len(tail) + 1 :], turns, index + 1):
             return True

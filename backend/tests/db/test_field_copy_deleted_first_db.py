@@ -95,7 +95,7 @@ async def test_a_reread_withdrawal_deletes_the_copy_before_it_commits() -> None:
         ledger = ledger_for(session, OrderedStore(log))
         await ledger.restart(FR, "images")
         logged_commits(session, log)
-        assert await ledger.finish_reread(FR, "images") == 1
+        assert (await ledger.finish_reread(FR, "images")).gone == 1
         assert log == ["delete", "commit"]
 
 

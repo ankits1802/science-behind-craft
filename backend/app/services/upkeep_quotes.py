@@ -156,7 +156,7 @@ async def sources_due(session: AsyncSession, *, now: datetime, limit: int) -> li
         .outerjoin(SourceUpkeep, SourceUpkeep.sourceId == Source.id)
         .where(
             Source.url.startswith(HTTPS_PREFIX),
-            ~portal_field_sources(),
+            portal_field_sources().is_not(True),
             exists().where(ClaimSource.sourceId == Source.id),
             _due(now),
         )
