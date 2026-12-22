@@ -57,7 +57,7 @@ async function still(page: Page, name: string): Promise<void> {
 
 async function captured(browser: Browser, name: string, path: string, width: Width, scheme: Scheme): Promise<void> {
   const { page, errors } = await visit(browser, contextOptions(width, scheme), path);
-  await expect(page.locator("main h1")).toBeVisible();
+  await expect(page.locator('main [data-testid="science-idea"], main [data-testid="science-table"]').first()).toBeVisible();
   await settled(page);
   expect.soft(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth), "sideways scroll").toBeLessThanOrEqual(0);
   await still(page, `science-${name}-${width.key}-${scheme}`);

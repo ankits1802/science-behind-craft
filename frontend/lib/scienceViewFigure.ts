@@ -32,5 +32,5 @@ export function scienceFigure(body: unknown, figure: IdeaFigure): ScienceFigure 
     block = { ...block, steps, notes: block.notes?.filter((note) => steps.some((step) => step.reactionId === note.reactionId)) };
   }
   const cited = new Set(blockSourceIds(block));
-  return { block, sources: parseShape(list(sourceRefShape), page.sources).filter((source) => cited.has(source.id)) };
+  return { block, sources: parseShape(list(sourceRefShape), page.sources, "ignore").filter((source) => cited.has(source.id)) };
 }
