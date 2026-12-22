@@ -16,8 +16,10 @@ from app.models import (
     ArtisanContribution,
     ArtisanConversation,
     ArtisanProfile,
+    CandidateCheck,
     Claim,
     ClaimSource,
+    ClaimTranslation,
     Concept,
     ConsentRecord,
     Craft,
@@ -79,6 +81,8 @@ ERASED_VALUES: dict[str, Any] = {
     "levelReason": None,
     "embedding": None,
     "createdById": None,
+    "differsOn": None,
+    "sourcesDiffer": False,
 }
 
 
@@ -267,7 +271,8 @@ async def erase_claims(
         for claim in claims
         if claim.status != ERASED_STATUS
     ]
-    await session.execute(delete(ClaimSource).where(ClaimSource.claimId.in_(claim_ids)))
+    for derived in (ClaimSource, ClaimTranslation, CandidateCheck):
+        await session.execute(delete(derived).where(derived.claimId.in_(claim_ids)))
     await session.execute(
         update(Claim).where(Claim.id.in_(claim_ids)).values({**ERASED_VALUES, "text": text})
     )

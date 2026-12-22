@@ -1038,7 +1038,8 @@ every reading until its own decision shows it:
      chunk where it begins and keeps its own locator;
   3. the stored turns, joined in order per language and without speakers' labels, hold it (a quote
      running from one turn into the next; a speaker's label quoted with it is left out): the citation
-     keeps its own locator and takes the window of the turn where it begins;
+     keeps its own locator and takes the window of the turn where it begins, if one holds it; the
+     recording's whole English of a `TEXT` transcript is read the same way;
   4. none of them holds it: a claim that another source cites loses this citation and stands on the
      other. Otherwise the citation stays with its quote, `quoteCheck` `FAIL` and no chunk, so the
      claim is held (`nightly-upkeep.md` 1a): no reader is shown it, it waits in the `FACTS` review

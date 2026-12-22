@@ -177,9 +177,11 @@ async def _stored_transcript(
     )
     original = [(row.text, row.text) for row in segments]
     english = [(row.english, row.english) for row in segments if row.english]
+    whole = await session.scalar(select(FieldRecording.english).where(FieldRecording.sourceId == source_id))
+    recording_english = [(whole["text"], whole["text"])] if whole else []
     return _Transcript(
         passages=[chunk for chunk in chunks if chunk.kind == PASSAGE_CHUNK_KIND],
         windows=[chunk for chunk in chunks if chunk.kind == WINDOW_CHUNK_KIND],
-        spoken=[_Stretch(original), _Stretch(english)],
+        spoken=[_Stretch(original), _Stretch(english), _Stretch(recording_english)],
         labels=labels,
     )

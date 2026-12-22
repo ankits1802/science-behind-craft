@@ -5,7 +5,9 @@ words are gone is held, not deleted. A withdrawn recording erases the words of t
 only on it and keeps their rows and review history.
 
 Date: 2026-12-23. Status: accepted. It amends [decision 0072](0072-field-voices-contract.md) and
-[decision 0084](0084-field-voices-v2.md) on what a changed or withdrawn recording does to a fact.
+[decision 0084](0084-field-voices-v2.md) on what a changed or withdrawn recording does to a fact, and
+[decision 0179](0179-transcript-windows-a-chunk-kind-linked-shared-concepts-and-one-paid-clip.md), whose recheck read quote
+chunks only.
 The contract is `docs/contracts/field-voices.md` (How KalaVigyan withdraws).
 
 ## Context
@@ -20,7 +22,7 @@ withdrawn while a reviewed fact cited it.
 ## Decision
 
 1. **The quote is judged against the whole transcript:** passages, then the windows of one language
-   read as one text, then the stored turns without speakers' labels.
+   read as one text, then the stored turns without speakers' labels and the recording's whole English.
 2. **Words gone, fact held.** The citation keeps its quote with `quoteCheck` `FAIL`, which is the
    hold of decision 0121 and needs no new status: hidden from readers, listed for review, repaired
    with a new source, lifted when the words return. A claim another source cites loses the failed

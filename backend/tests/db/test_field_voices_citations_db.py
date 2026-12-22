@@ -6,8 +6,18 @@ import pytest
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.models import Chunk, Claim, ClaimSource, Concept, Craft, FieldRecording, ReviewEvent, Source
-from app.services.claim_holds import is_held
+from app.models import (
+    Chunk,
+    Claim,
+    ClaimSource,
+    ClaimTranslation,
+    Concept,
+    Craft,
+    FieldRecording,
+    ReviewEvent,
+    Source,
+)
+from app.services.claim_holds import is_held, shown_held_ids
 from app.services.knowledge_view import claims_for
 from app.services.upkeep_quotes import sources_due
 from tests.db.field_voices_rows import (
@@ -208,6 +218,8 @@ async def test_a_changed_maker_link_keeps_every_reviewed_fact(relinked: Any) -> 
         quotes = (ASKED, GROUND, ACROSS_LINES, LABELLED)
         claims = {q: await reviewed_claim(session, craft, recording.sourceId, q) for q in quotes}
         await received(session, relinked)
+        page = page_of("transcripts", "all", "fr-t-3", [recorded_recording(relinked)])
+        assert (await ledger_for(session, KeptStore()).apply_page(page, {})).live == 0
         for quote, claim in claims.items():
             [cite] = await citations(session, claim)
             assert (cite.quote, cite.quoteCheck) == (quote, "PASS")
@@ -252,6 +264,7 @@ async def test_a_quote_edited_away_holds_the_fact_and_keeps_its_wording_and_hist
         [cite] = await citations(session, claim)
         assert (cite.quote, cite.quoteCheck, cite.chunkId) == (RESTS, "FAIL", None)
         assert await is_held(session, claim)
+        assert claim in await shown_held_ids(session)
         assert claim not in await shown(session, craft)
         assert await events(session, claim) == 2
         await received(session, edited_away_redated)
@@ -269,11 +282,14 @@ async def test_a_withdrawn_recording_erases_the_words_of_a_reviewed_fact_and_kee
         craft, recording = await window_only_recording(session)
         claim = await reviewed_claim(session, craft, recording.sourceId, GROUND)
         source_id = recording.sourceId
+        session.add(ClaimTranslation(claimId=claim, language="hi", sourceSha256="0" * 64, text=GROUND))
+        await session.flush()
         for _ in range(2):
             await withdrawn(session)
             stored = await stored_claim(session, claim)
             assert (stored.status, stored.text) == ("WITHDRAWN", "Withdrawn with its recording.")
             assert await citations(session, claim) == []
+            assert await count(session, ClaimTranslation, ClaimTranslation.claimId == claim) == 0
             assert await events(session, claim) == 2
             assert await count(session, Source, Source.id == source_id) == 0
 
@@ -311,3 +327,25 @@ async def test_the_nightly_quote_check_leaves_a_recording_to_the_sync() -> None:
         assert source is not None and (source.url or "").startswith("https://")
         due = await sources_due(session, now=datetime.now(UTC), limit=10_000)
         assert recording.sourceId not in {each.source_id for each in due}
+
+
+def whole_english(words: str) -> Any:
+    def change(item: dict[str, Any]) -> None:
+        window_only(item)
+        item["transcript"].update(source="TEXT", version=None, english={"text": words, "source": "MACHINE"})
+        for segment in item["transcript"]["segments"]:
+            segment.update(startMs=None, endMs=None, english=None, englishSource=None)
+
+    return change
+
+
+async def test_a_quote_of_the_recordings_whole_english_keeps_its_fact() -> None:
+    async with rolled_back() as session:
+        await synced(session, KeptStore())
+        await received(session, whole_english(f"{GROUND} before printing."))
+        recording = await stored_recording(session)
+        craft = await ajrakh(session)
+        claim = await reviewed_claim(session, craft, recording.sourceId, GROUND)
+        await received(session, whole_english(f"{GROUND} before every printing."))
+        [cite] = await citations(session, claim)
+        assert (cite.quoteCheck, await events(session, claim)) == ("PASS", 1)
