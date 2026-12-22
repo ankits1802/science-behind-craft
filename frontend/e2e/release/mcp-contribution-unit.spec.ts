@@ -120,3 +120,12 @@ test("a signed-out reader sees the fact cited by the closed page with its short 
   expect(documentHolds({ content: { units: {} } }, CLAIM)).toBe(false);
   expect(fieldClaims({ fields: [{ field: "POLICY", claims: 3 }] }, "POLICY")).toBe(3);
 });
+
+test("a fact a page draws in a table counts as shown, and one no drawn component cites does not", () => {
+  const label = "agates-of-cambay/blocks/kin-compare";
+  const cited = (claimId: string) => ({ block: { rows: [{ facet: "BOTANY", cells: [{ sentence: { citations: [{ claimId }] } }] }] } });
+  const page = (components: { label: string }[], claimId: string) => ({ content: { units: {}, components }, specs: { [label]: cited(claimId) } });
+  expect(documentHolds(page([{ label }], CLAIM), CLAIM)).toBe(true);
+  expect(documentHolds(page([{ label }], "another-claim"), CLAIM)).toBe(false);
+  expect(documentHolds(page([], CLAIM), CLAIM)).toBe(false);
+});
