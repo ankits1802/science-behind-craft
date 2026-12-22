@@ -7,7 +7,7 @@ import { StillLines, StillNeighbours, StillRelief, StillRivers, StillStates } fr
 import { inFrame, mapLabel } from "@/components/map/placesMapLabels";
 import { project, type Projected } from "@/components/map/projection";
 import type { CoverLand, TrailLand } from "@/lib/trailsLandView";
-import { labelSides, spreadBoxes, spreadSpots, within, type Ground, type LabelSide } from "@/lib/trailsMap";
+import { crowded, labelSides, spreadBoxes, spreadSpots, within, type Ground, type LabelSide } from "@/lib/trailsMap";
 import { cn } from "@/lib/utils";
 
 export type TrailMapStop = Ground & { key: string; name: string };
@@ -27,22 +27,26 @@ function Land({ land }: { land: CoverLand | TrailLand }) {
   );
 }
 
-function Named({ frame, land, names }: { frame: MapBox; land: TrailLand; names: TrailMapNames }) {
+function Named({ frame, land, names, stops }: { frame: MapBox; land: TrailLand; names: TrailMapNames; stops: readonly Projected[] }) {
   const at = (place: Ground) => project(place.longitude, place.latitude);
-  const states = names.states.filter((state) => inFrame(frame, at(state))).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
+  const states = names.states.filter((state) => inFrame(frame, at(state)) && !names.cities.some((city) => city.name === state.name)).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
   const cities = names.cities.filter((city) => inFrame(frame, at(city)));
   return (
     <>
       <PlacedLabels frame={frame} labels={land.labels.filter((label) => inFrame(frame, label.at))} testId="trail-land-labels" />
       <PlacedLabels frame={frame} labels={states} testId="trail-state-labels" />
-      {cities.map((city) => (
-        <MapAt key={city.name} frame={frame} at={at(city)} testId="trail-city">
-          <rect x={-3} y={-3} width={6} height={6} fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={1.5} />
-          <text x={8} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className="font-ui" style={{ fontSize: LABEL_FONT }} data-map-label="">
-            {city.name}
-          </text>
-        </MapAt>
-      ))}
+      {cities.map((city) => {
+        const spot = at(city);
+        const before = crowded(spot, stops, frame, "start");
+        return (
+          <MapAt key={city.name} frame={frame} at={spot} testId="trail-city">
+            <rect x={-3} y={-3} width={6} height={6} fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={1.5} />
+            <text x={before ? -8 : 8} textAnchor={before ? "end" : "start"} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className="font-ui" style={{ fontSize: LABEL_FONT }} data-map-label="">
+              {city.name}
+            </text>
+          </MapAt>
+        );
+      })}
     </>
   );
 }
@@ -80,7 +84,7 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
       <MapLabelLayer>
         {land && names && "labels" in land ? (
           <>
-            <Named frame={frame} land={land} names={names} />
+            <Named frame={frame} land={land} names={names} stops={spots} />
             <LabelScale frame={frame} />
           </>
         ) : null}

@@ -65,6 +65,17 @@ export function between(from: MapBox, to: MapBox, share: number): MapBox {
 
 export type LabelSide = "start" | "end";
 
+const LABEL_REACH = 0.3;
+const LABEL_BAND = 0.07;
+
+export function crowded(spot: Projected, others: readonly Projected[], frame: MapBox, side: LabelSide): boolean {
+  const way = side === "start" ? 1 : -1;
+  return others.some((one) => {
+    const along = (one.x - spot.x) * way;
+    return along > 0 && along < frame.width * LABEL_REACH && Math.abs(one.y - spot.y) < frame.width * LABEL_BAND;
+  });
+}
+
 export function labelSides(spots: readonly Projected[], frame: MapBox): LabelSide[] {
   return spots.map((spot, index) => {
     const share = (spot.x - frame.x) / frame.width;
@@ -72,6 +83,8 @@ export function labelSides(spots: readonly Projected[], frame: MapBox): LabelSid
     if (share < 0.3) return "start";
     const others = spots.filter((_, other) => other !== index);
     if (others.length === 0) return "start";
+    const after = crowded(spot, others, frame, "start");
+    if (after !== crowded(spot, others, frame, "end")) return after ? "end" : "start";
     const nearest = others.reduce((best, one) => (Math.hypot(one.x - spot.x, one.y - spot.y) < Math.hypot(best.x - spot.x, best.y - spot.y) ? one : best));
     return nearest.x > spot.x ? "end" : "start";
   });

@@ -73,7 +73,7 @@ export function TrailYear({ view, land }: { view: TrailView; land: TrailLand }) 
   const { host, month, moving, wanted, playing, choose, toggle } = useYearClock(stops.length ? wettestOnTrail(stops) : 0);
   const mapStops = useMemo(() => stops.map((stop) => ({ key: stop.craft.slug, name: stop.town, latitude: stop.latitude, longitude: stop.longitude })), [stops]);
   const frame = useMemo(() => yearFrame(mapStops), [mapStops]);
-  const names = useMemo(() => ({ states: view.states, cities: [] }), [view.states]);
+  const names = useMemo(() => ({ states: [], cities: [] }), []);
   if (stops.length === 0) return null;
   const most = mostRain(stops);
   const rows = climateRows(stops);

@@ -2,7 +2,7 @@
 
 import { useMemo, useRef } from "react";
 
-import { IndiaLocator, LOCATOR_INSET, locatorLabel } from "@/components/map/IndiaLocator";
+import { IndiaLocator, locatorLabel } from "@/components/map/IndiaLocator";
 import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import { PictureCredit, TrailImage } from "@/components/trails/TrailPhoto";
 import { TrailKey } from "@/components/trails/TrailKey";
@@ -83,10 +83,8 @@ export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) 
     <section className="kv-trail-walk" aria-label="The trail, stop by stop">
       <div ref={map} className="kv-trail-map" data-testid="trail-map" data-current={shown}>
         <div className="kv-trail-map-inner">
-          <div className="relative min-w-0">
-            <TrailMap stops={mapStops} frame={frame} current={shown} named land={land} names={names} />
-            <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} className={LOCATOR_INSET} />
-          </div>
+          <TrailMap stops={mapStops} frame={frame} current={shown} named land={land} names={names} />
+          <div className="flex items-center justify-between gap-3">
           <nav aria-label="Stops" className="flex flex-wrap items-center gap-2 print:hidden">
             {view.stops.map((stop, index) => (
               <a key={stop.craft.slug} href={`#${stopAnchor(index)}`} className="kv-trail-jump" aria-current={index === shown ? "step" : undefined}>
@@ -96,6 +94,8 @@ export function TrailWalk({ view, land }: { view: TrailView; land: TrailLand }) 
               </a>
             ))}
           </nav>
+            <IndiaLocator marked={land.shapes} frame={null} label={locatorLabel(places)} className="kv-trail-locator" />
+          </div>
           <TrailKey view={view} land={land} className="kv-trail-key-beside" />
         </div>
       </div>

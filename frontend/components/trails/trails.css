@@ -39,6 +39,11 @@
     fill: var(--map-salt);
   }
 
+  .kv-trail-locator {
+    flex: none;
+    width: 3.5rem;
+  }
+
   .kv-trail-photo {
     aspect-ratio: 4 / 3;
   }
