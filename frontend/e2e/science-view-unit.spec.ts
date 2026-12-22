@@ -131,6 +131,7 @@ test("a photograph chosen from a craft page is the page's own, credited, and goe
     const photograph = pagePhotograph(pages[slug], id);
     expect(photograph?.url, slug).toMatch(/^https:\/\//);
     expect(photograph?.credit, slug).toMatch(/^Photo: /);
+    if (id.startsWith("FIELD_REPOSITORY:")) expect(photograph?.credit, slug).toContain("Not openly licensed");
     expect(pagePhotograph({ pictures: [], fieldPhotos: [] }, id), slug).toBeNull();
   }
 });

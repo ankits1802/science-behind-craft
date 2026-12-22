@@ -16,6 +16,7 @@ export type ScienceFixture = {
 };
 
 export const UNREADABLE_IDEA = "heat-softens-before-shaping";
+export const UNREADABLE_PAGE = "Sanganeri-Hand-Block-Printing";
 export const SMOKE_READABLE_PATH = "/science-smoke/readable";
 
 export function scienceFixture(): ScienceFixture {
@@ -44,6 +45,9 @@ export function scienceRoutes(): [string, Route][] {
     [SMOKE_READABLE_PATH, switched],
     ["/api/science/facts", facts],
     [`/api${CRAFT_CATALOGUE_PATH}`, stored(fixture.catalogue)],
-    ...Object.entries(fixture.pages).map(([slug, page]): [string, Route] => [`/api${CRAFT_PAGE_PATH(slug)}`, stored(page)])
+    ...Object.entries(fixture.pages).map(([slug, page]): [string, Route] => {
+      const read = stored(page);
+      return [`/api${CRAFT_PAGE_PATH(slug)}`, (query) => (!readable && slug === UNREADABLE_PAGE ? { status: 500, body: JSON.stringify({ detail: "Unavailable" }) } : read(query))];
+    })
   ];
 }

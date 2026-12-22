@@ -4,7 +4,7 @@ import { scienceHref } from "../lib/scienceView";
 import { SCIENCE_IDEAS } from "../lib/scienceViewIdeas";
 
 import { contextOptions, DESKTOP, SCHEMES, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
-import { SMOKE_READABLE_PATH, UNREADABLE_IDEA } from "./scienceSmokeApi";
+import { SMOKE_READABLE_PATH, UNREADABLE_IDEA, UNREADABLE_PAGE } from "./scienceSmokeApi";
 import { smokeApiAddress } from "./smokeApi";
 
 const SMOKE_PROJECT = "desktop";
@@ -26,7 +26,7 @@ const LIGHT_ONLY: readonly { name: string; path: string }[] = [
   { name: "metal", path: scienceHref("melted-metal-takes-the-mould") },
   { name: "resist", path: scienceHref("keeping-colour-out") },
   { name: "ferment", path: scienceHref("ferment-before-use") },
-  { name: "dung", path: scienceHref("dung-and-sun-whiten-cloth") },
+  { name: "dung", path: scienceHref("dung-bleaches-cloth") },
   { name: "soften", path: scienceHref(UNREADABLE_IDEA) }
 ];
 
@@ -80,6 +80,8 @@ test("one idea that cannot be read leaves the others listed, and returns once it
   const { page } = await visit(browser, contextOptions(DESKTOP, "light"), "/science");
   await expect(page.getByTestId("science-idea")).toHaveCount(SCIENCE_IDEAS.length - 1);
   await expect(page.locator(`a[href="${scienceHref(UNREADABLE_IDEA)}"]`)).toHaveCount(0);
+  await page.goto(scienceHref("ferment-before-use"), { waitUntil: "networkidle" });
+  await expect(page.getByTestId("science-table").getByText("No credited photograph yet"), `${UNREADABLE_PAGE} keeps its place without a photograph`).toHaveCount(1);
   await page.goto(scienceHref(UNREADABLE_IDEA), { waitUntil: "networkidle" });
   await expect(page.locator('[data-testid^="error-"]').first()).toBeVisible();
   await expect(page.getByTestId("error-not-found")).toHaveCount(0);

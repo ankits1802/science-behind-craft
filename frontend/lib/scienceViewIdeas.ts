@@ -9,7 +9,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "heat-changes-colour",
     title: "Heat changes a colour",
-    lede: "ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8",
+    lede: "ab3382a7-8c28-5bfc-b1fa-75d6f812cb18",
     picture: "Blue-Pottery-Of-Jaipur",
     crafts: [
       { slug: "Agates-Of-Cambay", states: "done", cells: { in: ["ba422cd7-4b8e-5dc1-91c2-8e62fa643bc8"], done: ["06917dd6-df48-59f2-9fe3-d1d9fd121cc1", "a22b71fe-f819-5b86-b288-9b56a9d588f9"], out: ["5cb3ac8b-fdc6-5e8a-b39b-6de68dc20713"], differs: ["3f62ff44-f8f0-59c7-841d-b79d7fa1eb1e"] } },
@@ -46,7 +46,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "iron-and-tannin-make-black",
     title: "Iron and tannin make black",
-    lede: "76c28e36-98a9-52a3-b09f-80250bab237c",
+    lede: "5ea651be-c85b-5599-9538-6fd3d5846cba",
     picture: "Bagru-Hand-Block-Print",
     figure: { craft: "Sanganeri-Hand-Block-Printing", kind: "reaction_player", steps: "tann" },
     crafts: [
@@ -59,7 +59,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
   {
     slug: "keeping-colour-out",
     title: "Keeping colour out of the cloth",
-    lede: "0013afaa-c9e1-58c2-8380-5547f1c323e2",
+    lede: "552a8945-3901-5532-90a3-2575ccb06547",
     picture: "Kutch-Bandhani",
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["efaa0585-7a92-59fe-b6fa-fc7f8969d520"], differs: ["a240ab02-a997-5cbf-af61-e6d70e5cfb18"] } },
@@ -71,7 +71,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     slug: "ferment-before-use",
     title: "Ferment before use",
     lede: "e4413868-86a8-52e3-890f-9cf385188518",
-    picture: "Kutch-Ajrakh",
+    picture: "Machilipatnam-Kalamkari",
     crafts: [
       { slug: "Kutch-Ajrakh", states: "done", cells: { in: ["294632cc-4f46-543a-8397-442645bc92c1"], done: ["38564577-3b35-5c78-82ee-6a37666bea8d"] } },
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { done: ["37a66d9a-afa2-5d43-b0ff-13ddce4b7195"] } },
@@ -107,7 +107,7 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     slug: "heat-softens-before-shaping",
     title: "Heat softens a material so it can be shaped",
     lede: "dbf22725-80ac-5f2f-9ff7-231d9176ccae",
-    picture: "Firozabad-Glass",
+    picture: "Bareilly-Cane-Bamboo-Craft",
     crafts: [
       { slug: "Firozabad-Glass", states: "done", cells: { in: ["128a994d-5595-51be-b4de-e46efda88101"], done: ["f526f046-ed7c-5058-b4cb-e8db76e063fc"], out: ["8ffd287b-00d1-5789-9c5b-8f9009b04295"] } },
       { slug: "Bareilly-Cane-Bamboo-Craft", states: "done", cells: { done: ["dbf22725-80ac-5f2f-9ff7-231d9176ccae"], out: ["d45ea4f0-e4cc-51dd-9ede-d9504e94ccc2"], differs: ["9ee05160-fa23-5c26-a437-b24596cf5a8d"] } },
@@ -115,10 +115,10 @@ export const SCIENCE_IDEAS: readonly ScienceIdea[] = [
     ]
   },
   {
-    slug: "dung-and-sun-whiten-cloth",
-    title: "Dung and sun whiten cloth",
+    slug: "dung-bleaches-cloth",
+    title: "Dung bleaches cloth",
     lede: "983f9623-a226-5562-8ca4-c7e6dc6ad738",
-    picture: "Machilipatnam-Kalamkari",
+    picture: "Kutch-Ajrakh",
     crafts: [
       { slug: "Sanganeri-Hand-Block-Printing", states: "done", cells: { in: ["997943d7-eea6-5612-996d-d2d9b16f0f6b"], done: ["3e760c08-9613-53b7-93ba-d39354fe5fc3"], out: ["11e5687f-49ac-513d-be1d-7233d71b3396"], differs: ["dfb1a1a4-f807-59b6-937c-a3d97e39ca67"] } },
       { slug: "Kutch-Ajrakh", states: "done", cells: { done: ["983f9623-a226-5562-8ca4-c7e6dc6ad738"] } },

@@ -2,6 +2,7 @@ import { heroCredit } from "@/components/crafts/PhotoCard";
 import { sourceRefShape } from "@/lib/answerShapes";
 import { mediaRefShape } from "@/lib/explainerBlockBase";
 import { pageFieldPhotoShape } from "@/lib/fieldVoicesContract";
+import { rightsLine } from "@/lib/fieldVoicesView";
 import { reactionPlayerBlockShape, type ReactionPlayerBlock } from "@/lib/explainerMatter";
 import { indigoVatBlockShape, type IndigoVatBlock } from "@/lib/explainerSignature";
 import { blockSourceIds } from "@/lib/explainerView";
@@ -29,8 +30,9 @@ export function pagePhotograph(body: unknown, id: string): SciencePhotograph | n
   const page = body as CraftPageBody;
   const taken = page.fieldPhotos?.find((photo) => photo.itemId === id);
   if (taken) {
-    const { imageUrl: url, width, height, alt, credit } = parseShape(pageFieldPhotoShape, taken, "ignore");
-    return { url, width, height, alt, credit: `Photo: ${credit}` };
+    const photo = parseShape(pageFieldPhotoShape, taken, "ignore");
+    const { imageUrl: url, width, height, alt, credit } = photo;
+    return { url, width, height, alt, credit: `Photo: ${credit}. ${rightsLine(photo)}` };
   }
   const found = page.pictures?.find((picture) => picture.media.id === id);
   if (!found) return null;
