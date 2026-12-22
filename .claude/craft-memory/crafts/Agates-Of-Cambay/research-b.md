@@ -152,10 +152,9 @@ Each side is in this wave or held unless marked *not sent*.
 
 ## Wow figures
 
-- `fig-spike` stands: 001 to 004 are published, and the flake leaves at the iron point.
-- `fig-meet` stands on 006 and 007, published; the 1 in 100 accident rate (005) waits. The straight bore is a sign of skill.
+- `fig-spike` stands on 001 to 004, published: the flake leaves at the iron point. Clear the false "sources differ" flag on 002 first.
+- `fig-meet` stands for the diamond bore only (006, 007, published); the stone-drill bore was not sent, and the 1 in 100 accident rate (005) waits.
 - `fig-fire` stands on 008 to 011, published. It has no temperature for the colour heat, so it must not draw one.
-- None of lane B's wow figures falls back.
 
 ## Gaps still open
 
@@ -166,11 +165,18 @@ Each side is in this wave or held unless marked *not sent*.
 - B07: 034 and 035 are on the chalcedony of flint (Schmidt et al. 2012, HAL copy), not on carnelian. No source read explains cracking in agate itself.
 - B12: hand sawing not sent (KVB 1991, lines 355 to 366). B08: permanent and rubble kilns not sent (lines 273 to 275).
 - B21: four or five minutes on a powered wheel not sent (lines 382 to 383; the copy prints "modem" for "modern").
+- B11: the contrast with an anvil was sent; what direct striking does to a bead blank was not found.
+- B13: chips made into smaller beads not sent (KVB 1991, lines 303 to 304).
+- B15: the twelve craftsmen and 80 roughouts not sent (Roux 8727, lines 10 to 11).
+- B17: the shape of a stone-drilled bore not sent (Kenoyer 2003, lines 290 to 295, poor scan).
+- B32: the end of the guilds not sent (Roux 8717, line 6).
 - B25: the port's zenith, 11th to 16th centuries, not sent (Roux 8717, line 4).
 - B27: the clinic's own limits not sent (Chaudhury 2010, paragraph 28); it is a clinic's rate, not the town's.
 - B28: two papers met a browser check on PubMed Central and were not used: Rupani 2023 (10.1186/s13690-023-01189-x, CC BY) and
   the review of exposure without the job (10.4103/0019-5278.111744, CC BY-NC-SA; 15.28 against 3.03 µg/m3 of quartz in the air near and away from the wheels).
-- B30: Aggarwal 2013 read only as an abstract. B33: the 50,000 comes from the review's reference 20, which I did not trace.
+- B30: Aggarwal 2013 read only as an abstract.
+- B33: traced one step. Rupani 2023 (reference 20, 50,000) and Falk 2019 (reference 8, 15,000 to 50,000) both cite
+  Patel and Robbins 2011, a closed paper. They are one source, not two, and the count's origin lies in that paper or behind it.
 - PubMed Central pages answer the reader at some times and not at others. If the health facts from Bhagia and Sadhu, Falk or Rupani fail QUOTES,
   that is the likely cause. Snapshots saved today: `https://web.archive.org/web/20261222155715/https://pmc.ncbi.nlm.nih.gov/articles/PMC6842016/`
   and `https://web.archive.org/web/20261222155716/https://pmc.ncbi.nlm.nih.gov/articles/PMC11180111/`.
@@ -181,6 +187,25 @@ Roux ch. 1: prices, markets (Nigeria, Saudi Arabia, Nagaland, Tibet), bead names
 (lines 25 to 65). Ch. 4: diamond and stone drill rates (lines 19 to 26). Ch. 6: beads a day at each stage (lines 231 to 428), hammer use (231),
 wheel life (294). Unread: ch. 2 lines 64 to 207, ch. 3 lines 72 to 220, ch. 4 lines 40 to 222, most of ch. 5's results.
 
+## Facts to date or qualify on the page
+
+The brief asks each health fact to name its study and year. These do not, so the prose must, and the next wave should corroborate them:
+
+- 093: readings from a 2002 study by the National Institute of Occupational Health, quoted in Falk 2019's introduction; not Falk's own 2015 survey.
+- 095, 097: workers tested June to October 2023. 101: patients registered January 2006 to February 2022. 085, 086: a project of 2004 to 2006.
+- 100: 13 deaths among 53 patients with chest symptoms, so not a rate for the trade.
+- 068: rupees of about 1990. 088: rupees of about 2006 to 2008.
+- 028 and 103 use the present tense for fieldwork of about 1990. Do not write "today".
+- 104: the 50,000 is quoted second-hand (see B33).
+- 034, 035: flint, not carnelian.
+
+## Bookkeeping
+
+- Keys never used: 015, 016, 053, 071, 078, 081, 084, 099.
+- Quotes sent without passing the reader's matcher first: most of the quotes were compared by script with text the reader had returned. The second quote
+  of 100 and the first half of 088's second quote were compared only with Europe PMC's copy.
+- 054 may wait like 005: "1.6" in the statement, "1,6" in the quote.
+
 ## Corrections for the lead's files
 
 - `research-gaps.md`: the French chapters of Roux do open in full, and hold most of the numbers.
@@ -189,7 +214,8 @@ wheel life (294). Unread: ch. 2 lines 64 to 207, ch. 3 lines 72 to 220, ch. 4 li
 
 ## For the owner
 
-- Closed works: Roux, Bril and Dietrich 1995 (10.1080/00438243.1995.9980293); Bril and Biryukova's papers on hammer movement;
-  Patel and Robbins 2011 (10.2190/ns.21.1.l); the full text of Aggarwal 2013 (10.1539/joh.12-0167-oa); Kenoyer, Vidale and Bhan 1994.
+- **First: Patel and Robbins 2011**, *New Solutions* 21(1), 117 to 139 (10.2190/ns.21.1.l), closed. Both worker counts rest on it.
+- Other closed works: Roux, Bril and Dietrich 1995 (10.1080/00438243.1995.9980293); Bril and Biryukova's papers on hammer movement;
+  the full text of Aggarwal 2013 (10.1539/joh.12-0167-oa); Kenoyer, Vidale and Bhan 1994.
 - A reviewer's decision on `aoc-b-005` and any other fact left waiting.
 - Photographs or film of the stake, the drill and the kiln at work, with permission.
