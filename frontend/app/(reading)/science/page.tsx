@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { connection } from "next/server";
 
 import { ScienceIndex } from "@/components/science/ScienceIndex";
-import { serverIdeas, serverMaterials } from "@/lib/scienceViewServer";
+import { serverIdeas } from "@/lib/scienceViewServer";
 
 export const metadata: Metadata = {
   title: "Science across crafts",
@@ -11,6 +11,5 @@ export const metadata: Metadata = {
 
 export default async function SciencePage() {
   await connection();
-  const [ideas, materials] = await Promise.all([serverIdeas(), serverMaterials()]);
-  return <ScienceIndex ideas={ideas} materials={materials} />;
+  return <ScienceIndex ideas={await serverIdeas()} />;
 }

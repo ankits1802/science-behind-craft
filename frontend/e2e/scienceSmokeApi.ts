@@ -1,0 +1,42 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { gunzipSync } from "node:zlib";
+
+import { CRAFT_CATALOGUE_PATH } from "../lib/craftCatalogueContract";
+import { CRAFT_PAGE_PATH } from "../lib/craftPageContract";
+import type { ExplainerSentence } from "../lib/explainerBlockBase";
+import { SCIENCE_IDEAS } from "../lib/scienceViewIdeas";
+import type { SourceRef } from "../lib/types";
+
+export type ScienceFixture = {
+  catalogue: unknown;
+  facts: Record<string, ExplainerSentence>;
+  sources: SourceRef[];
+  pages: Record<string, unknown>;
+};
+
+export const UNREADABLE_IDEA = "heat-softens-before-shaping";
+
+export function scienceFixture(): ScienceFixture {
+  return JSON.parse(gunzipSync(readFileSync(join(__dirname, "scienceFixture.json.gz"))).toString("utf8"));
+}
+
+type Answer = { status: number; body: string };
+type Route = (query: URLSearchParams) => Answer;
+
+export function scienceRoutes(): [string, Route][] {
+  const fixture = scienceFixture();
+  const unreadable = SCIENCE_IDEAS.find((idea) => idea.slug === UNREADABLE_IDEA)?.lede;
+  const facts: Route = (query) => {
+    const asked = query.getAll("id");
+    if (asked.includes(unreadable ?? "")) return { status: 500, body: JSON.stringify({ detail: "Unavailable" }) };
+    const found = asked.flatMap((claimId) => (fixture.facts[claimId] ? [{ claimId, sentence: fixture.facts[claimId] }] : []));
+    return { status: 200, body: JSON.stringify({ schemaVersion: 1, facts: found, sources: fixture.sources }) };
+  };
+  const stored = (body: unknown): Route => () => ({ status: 200, body: JSON.stringify(body) });
+  return [
+    ["/api/science/facts", facts],
+    [`/api${CRAFT_CATALOGUE_PATH}`, stored(fixture.catalogue)],
+    ...Object.entries(fixture.pages).map(([slug, page]): [string, Route] => [`/api${CRAFT_PAGE_PATH(slug)}`, stored(page)])
+  ];
+}

@@ -6,95 +6,69 @@ import { usePathname } from "next/navigation";
 import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
 import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
 import { useUrlSearch } from "@/components/hooks/useUrlSearch";
-import { ScienceHeader } from "@/components/science/ScienceHeader";
+import { IdeaLead } from "@/components/science/IdeaLead";
+import { IdeaTable } from "@/components/science/IdeaTable";
+import { Button } from "@/components/ui/button";
 import { Chip } from "@/components/ui/Chip";
-import { SiteLink } from "@/components/ui/SiteLink";
 import { TextLink } from "@/components/ui/TextLink";
-import { craftHref } from "@/lib/atlasCollection";
 import { listedSourceNumbers } from "@/lib/citations";
-import { COMPARED_MAX, SCIENCE_PATH, comparedSlugs, shownCrafts, toggledSlugs, type IdeaCraftView, type IdeaView } from "@/lib/scienceView";
+import { SCIENCE_PATH, choiceStatus, chosenCrafts, joinedSources, shownCrafts, toggledChoice, type IdeaView } from "@/lib/scienceView";
+import type { ScienceFigure } from "@/lib/scienceViewFigure";
 
 const COMPARE_QUERY = "compare";
 
-function CraftColumn({ craft }: { craft: IdeaCraftView }) {
+function IdeaCraftPicker({ idea, chosen, onToggle, onClear }: { idea: IdeaView; chosen: readonly string[]; onToggle: (slug: string) => void; onClear: () => void }) {
+  const names = idea.crafts.filter((craft) => chosen.includes(craft.slug)).map((craft) => craft.name);
   return (
-    <article className="grid min-w-0 content-start gap-4 border-t border-ink-1 pt-3" data-testid="science-craft">
-      <h2 className="font-reading text-h3 text-ink-1">
-        <SiteLink href={craftHref(craft)} className="hover:text-indigo hover:underline hover:underline-offset-3">
-          {craft.name}
-        </SiteLink>
-      </h2>
-      <dl className="grid min-w-0 gap-4">
-        {craft.parts.map((part) => (
-          <div key={part.label} className="grid min-w-0 gap-1">
-            <dt className="font-ui text-label font-semibold text-ink-2">{part.label}</dt>
-            <dd className="font-reading text-body text-ink-1">
-              {part.sentences.map((sentence) => (
-                <ExplainerSentence key={sentence.id} sentence={sentence} />
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </article>
-  );
-}
-
-function ComparePicker({ idea, compared, onToggle, onClear }: { idea: IdeaView; compared: readonly string[]; onToggle: (slug: string) => void; onClear: () => void }) {
-  const names = idea.crafts.filter((craft) => compared.includes(craft.slug)).map((craft) => craft.name);
-  const status = compared.length === COMPARED_MAX ? `Showing ${names.join(" and ")}` : `Showing all ${idea.crafts.length} crafts`;
-  return (
-    <div className="grid min-w-0 gap-2" role="group" aria-labelledby="science-compare">
+    <div className="grid min-w-0 gap-2 print:hidden" role="group" aria-labelledby="science-compare">
       <p id="science-compare" className="font-ui text-label font-semibold text-ink-2">
         Choose two crafts to compare
       </p>
       <div className="flex min-w-0 flex-wrap gap-2">
         {idea.crafts.map((craft) => (
-          <Chip key={craft.slug} pressed={compared.includes(craft.slug)} onClick={() => onToggle(craft.slug)}>
+          <Chip key={craft.slug} pressed={chosen.includes(craft.slug)} onClick={() => onToggle(craft.slug)}>
             {craft.name}
           </Chip>
         ))}
       </div>
       <p className="flex flex-wrap items-center gap-3 font-ui text-label font-normal text-ink-3">
-        <span role="status">{status}</span>
-        {compared.length > 0 ? (
-          <TextLink onClick={onClear} standalone>
-            Show all crafts
-          </TextLink>
-        ) : null}
+        <span role="status">{choiceStatus(names, idea.crafts.length)}</span>
+        <Button variant="text" size="sm" disabled={chosen.length === 0} onClick={onClear}>
+          Show all crafts
+        </Button>
       </p>
     </div>
   );
 }
 
-export function IdeaReading({ idea, asked }: { idea: IdeaView; asked: string | null }) {
+export function IdeaReading({ idea, figure, asked }: { idea: IdeaView; figure: ScienceFigure | null; asked: string | null }) {
   const pathname = usePathname();
   const { params, known, reader } = useUrlSearch();
-  const compared = comparedSlugs(known ? params.get(COMPARE_QUERY) : asked, idea.crafts);
-  const numbers = useMemo(() => listedSourceNumbers(idea.sources), [idea]);
+  const chosen = chosenCrafts(known ? params.get(COMPARE_QUERY) : asked, idea.crafts);
+  const sources = useMemo(() => joinedSources(idea.sources, figure?.sources ?? []), [idea, figure]);
+  const numbers = useMemo(() => listedSourceNumbers(sources), [sources]);
   const choose = (next: readonly string[]) => window.history.replaceState(null, "", next.length > 0 ? `${pathname}?${COMPARE_QUERY}=${next.map(encodeURIComponent).join(",")}` : pathname);
 
   return (
     <div className="grid min-w-0 gap-8 pb-section">
       {reader}
-      <ScienceHeader
-        above={
-          <TextLink href={SCIENCE_PATH} standalone>
-            Science across crafts
-          </TextLink>
-        }
-        title={idea.title}
-      >
-        {idea.crafts.length} crafts
-      </ScienceHeader>
-      <ComparePicker idea={idea} compared={compared} onToggle={(slug) => choose(toggledSlugs(compared, slug))} onClear={() => choose([])} />
-      <CitedReading sources={idea.sources} numbers={numbers}>
-        <div className="grid min-w-0 gap-x-6 gap-y-8 sm:grid-cols-2">
-          {shownCrafts(idea.crafts, compared).map((craft) => (
-            <CraftColumn key={craft.slug} craft={craft} />
-          ))}
-        </div>
-        <ListedSources sources={idea.sources} idPrefix="science-source" />
+      <CitedReading sources={sources} numbers={numbers}>
+        <header className="grid gap-3 pt-6">
+          <div className="justify-self-start">
+            <TextLink href={SCIENCE_PATH} standalone>
+              Science across crafts
+            </TextLink>
+          </div>
+          <p className="kicker">{idea.crafts.length} crafts</p>
+          <h1 className="font-headline text-h1 text-ink-1">{idea.title}</h1>
+          <p className="max-w-[52ch] font-reading text-lede text-ink-1">
+            <ExplainerSentence sentence={idea.lede} />
+          </p>
+        </header>
+        <IdeaLead idea={idea} figure={figure} />
+        <IdeaCraftPicker idea={idea} chosen={chosen} onToggle={(slug) => choose(toggledChoice(chosen, slug))} onClear={() => choose([])} />
+        <IdeaTable title={idea.title} crafts={shownCrafts(idea.crafts, chosen)} all={idea.crafts} />
+        <ListedSources sources={sources} idPrefix="science-source" />
       </CitedReading>
     </div>
   );

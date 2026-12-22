@@ -69,7 +69,6 @@ PUBLIC_ROUTES = {
     ("GET", "/api/public/summary"),
     ("GET", "/api/rivers/{main_riv}"),
     ("GET", "/api/science/facts"),
-    ("GET", "/api/science/materials"),
     ("GET", "/api/shared-science/{term_key}"),
     ("GET", "/api/shared-science/{term_key}/crafts"),
     ("GET", "/api/answers/languages"),

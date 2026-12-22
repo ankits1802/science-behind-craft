@@ -21,7 +21,7 @@ from app.data.craft_master_catalogue import build_catalogue
 from app.research.craft_compare import CraftComparison
 from app.research.craft_page import CraftPage
 from app.research.field_voices import FieldTranscript, FieldVoicesList
-from app.research.science_view import ScienceFacts, SharedMaterials
+from app.research.science_view import ScienceFacts
 from app.research.shared_science import ConceptCraftsPage, SharedConcept, SharedScience
 from app.services import craft_catalogue, knowledge_view
 from app.services.craft_page_cache import ServedPage, served_content
@@ -114,11 +114,7 @@ def _science_reads(asked: Asked) -> dict[Any, dict[str, Any]]:
         asked.heard("science_facts", acls)
         return ScienceFacts(schema_version=1, facts=[], sources=[])
 
-    async def materials(_session: Any, *, acls: Sequence[str]) -> SharedMaterials:
-        asked.heard("shared_materials", acls)
-        return SharedMaterials(schema_version=1, materials=[])
-
-    return {science: {"science_facts": facts, "shared_materials": materials}}
+    return {science: {"science_facts": facts}}
 
 
 def _craft_reads(asked: Asked) -> dict[Any, dict[str, Any]]:

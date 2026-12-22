@@ -1,39 +1,57 @@
-import { MaterialList } from "@/components/science/MaterialList";
-import { ScienceHeader } from "@/components/science/ScienceHeader";
-import { SiteLink } from "@/components/ui/SiteLink";
-import { scienceHref, type IdeaView, type SharedMaterial } from "@/lib/scienceView";
+"use client";
 
-function IdeaRow({ idea }: { idea: IdeaView }) {
+import { useMemo } from "react";
+
+import { CitedReading, ListedSources } from "@/components/answer/CitedReading";
+import { ExplainerSentence } from "@/components/answer/ExplainerSentence";
+import { CraftPhoto, photoLine } from "@/components/science/CraftPhoto";
+import { SiteLink } from "@/components/ui/SiteLink";
+import { listedSourceNumbers } from "@/lib/citations";
+import { citedSourceIdsOf, joinedSources, scienceHref, type IdeaView } from "@/lib/scienceView";
+
+function IdeaCard({ idea, priority }: { idea: IdeaView; priority: boolean }) {
   return (
-    <li className="grid min-w-0 content-start gap-1 border-t border-rule py-4" data-testid="science-idea">
-      <SiteLink href={scienceHref(idea.slug)} className="w-fit font-reading text-h3 text-ink-1 hover:text-indigo hover:underline hover:underline-offset-3">
-        {idea.title}
+    <li className="grid min-w-0 content-start gap-2" data-testid="science-idea">
+      <SiteLink href={scienceHref(idea.slug)} tabIndex={-1} aria-hidden className="block min-w-0">
+        <CraftPhoto craft={idea.picture} role="lead" priority={priority} />
       </SiteLink>
-      <span className="font-ui text-label font-normal text-ink-3">{idea.crafts.length} crafts</span>
-      <span className="font-reading text-body-sm text-ink-2">{idea.crafts.map((craft) => craft.name).join(" · ")}</span>
+      <p className="font-ui text-caption text-ink-3">
+        {idea.picture.name}. {photoLine(idea.picture)}
+      </p>
+      <h2 className="font-headline text-h2 text-ink-1">
+        <SiteLink href={scienceHref(idea.slug)} className="hover:text-indigo hover:underline hover:underline-offset-3">
+          {idea.title}
+        </SiteLink>
+      </h2>
+      <p className="font-reading text-body text-ink-1">
+        <ExplainerSentence sentence={idea.lede} />
+      </p>
+      <p className="font-ui text-label font-normal text-ink-3">{idea.crafts.map((craft) => craft.name).join(" · ")}</p>
     </li>
   );
 }
 
-export function ScienceIndex({ ideas, materials }: { ideas: readonly IdeaView[]; materials: readonly SharedMaterial[] }) {
+export function ScienceIndex({ ideas }: { ideas: readonly IdeaView[] }) {
+  const sources = useMemo(() => {
+    const cited = citedSourceIdsOf(ideas.map((idea) => idea.lede));
+    return joinedSources(...ideas.map((idea) => idea.sources)).filter((source) => cited.has(source.id));
+  }, [ideas]);
+  const numbers = useMemo(() => listedSourceNumbers(sources), [sources]);
   return (
     <div className="grid min-w-0 gap-8 pb-section">
-      <ScienceHeader above={<p className="kicker">Across crafts</p>} title="Science across crafts">
-        See one scientific idea at work in many crafts, each statement cited to its source.
-      </ScienceHeader>
-      {ideas.length > 0 ? (
-        <section className="grid min-w-0 gap-3" aria-labelledby="science-ideas">
-          <h2 id="science-ideas" className="font-headline text-h2 text-ink-1">
-            Ideas
-          </h2>
-          <ul className="grid min-w-0 gap-x-6 md:grid-cols-2">
-            {ideas.map((idea) => (
-              <IdeaRow key={idea.slug} idea={idea} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
-      {materials.length > 0 ? <MaterialList materials={materials} /> : null}
+      <header className="grid gap-3 pt-6">
+        <p className="kicker">Across crafts</p>
+        <h1 className="font-headline text-h1 text-ink-1">Science across crafts</h1>
+        <p className="max-w-[52ch] font-reading text-lede text-ink-2">Pick an idea and see it at work in several crafts, each statement cited to its source.</p>
+      </header>
+      <CitedReading sources={sources} numbers={numbers}>
+        <ul className="grid min-w-0 gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+          {ideas.map((idea, index) => (
+            <IdeaCard key={idea.slug} idea={idea} priority={index === 0} />
+          ))}
+        </ul>
+        <ListedSources sources={sources} idPrefix="science-source" />
+      </CitedReading>
     </div>
   );
 }
