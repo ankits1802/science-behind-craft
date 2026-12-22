@@ -1,14 +1,21 @@
 import { expect, test } from "@playwright/test";
 
-import { readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
-import { frameFor, labelSides, legPoints, spreadBoxes, spreadSpots, within } from "@/lib/trailsMap";
+import { decodeRing } from "@/components/map/shapeGeometry";
+import { WHOLE_MAP } from "@/components/map/layout";
+import { listedTrails, readTrail, TRAILS_UNAVAILABLE } from "@/lib/trailsServer";
+import { cameraBox, frameFor, labelSides, legPoints, spreadBoxes, spreadSpots, walkFrame, within } from "@/lib/trailsMap";
+import { TOWNS } from "@/lib/trailPlaces";
 import { TRAILS, type Trail } from "@/lib/trails";
 import { MIN_STOPS, kmText, shownKm, straightKm, trailClimate, trailView, type TrailReads } from "@/lib/trailsView";
-import { heatStep, readingText, climateStops, yearFinding } from "@/lib/trailsYear";
+import { climateRows, heatStep, readingText, climateStops, yearFinding } from "@/lib/trailsYear";
+import shapes from "@/public/boundaries/district-shapes.json";
 
 import { trailsFixture, type TrailsFixture } from "./trailsSmokeApi";
 
-const printing = TRAILS.find((trail) => trail.slug === "printing-and-the-rains")!;
+const named = (slug: string) => TRAILS.find((trail) => trail.slug === slug)!;
+const printing = named("printing-and-the-rains");
+const jaipur = named("jaipur-in-the-sun");
+const long: Trail = { ...jaipur, stops: [...jaipur.stops, named("kachchh-keeping-out").stops[0]] };
 
 function reads(fixture: TrailsFixture): TrailReads {
   return {
@@ -25,14 +32,35 @@ function withdraw(fixture: TrailsFixture, craft: string, claims: readonly string
   return fixture;
 }
 
-test("every trail holds four to seven stops, no neighbouring pair in one district and no photograph twice", () => {
+test("every trail holds three to seven stops and no photograph appears twice", () => {
   const photographs = TRAILS.flatMap((trail) => trail.stops.map((stop) => stop.photo.id));
   expect(new Set(photographs).size).toBe(photographs.length);
   for (const trail of TRAILS) {
-    expect(trail.stops.length).toBeGreaterThanOrEqual(4);
+    expect(trail.stops.length).toBeGreaterThanOrEqual(MIN_STOPS);
     expect(trail.stops.length).toBeLessThanOrEqual(7);
     expect(trail.stops.map((stop) => stop.craft)).toContain(trail.cover);
-    trail.stops.slice(1).forEach((stop, index) => expect(stop.district).not.toBe(trail.stops[index].district));
+  }
+});
+
+test("a local trail stays in one district and a trail of ideas changes district at every stop", () => {
+  for (const trail of TRAILS) {
+    const districts = trail.stops.map((stop) => TOWNS[stop.town].district);
+    expect(new Set(districts).size).toBe(trail.kind === "local" ? 1 : trail.stops.length);
+  }
+});
+
+function inside(longitude: number, latitude: number, ring: readonly (readonly number[])[]): boolean {
+  return ring.reduce((odd, [x1, y1], index) => {
+    const [x2, y2] = ring[(index + 1) % ring.length];
+    return y1 > latitude !== y2 > latitude && longitude < ((x2 - x1) * (latitude - y1)) / (y2 - y1) + x1 ? !odd : odd;
+  }, false);
+}
+
+test("every town lies inside the outline of the district it is listed under", () => {
+  for (const town of Object.values(TOWNS)) {
+    const district = shapes.districts.find((one) => one.lgd === town.district)!;
+    const holding = district.rings.filter((ring) => inside(town.longitude, town.latitude, decodeRing(ring)));
+    expect(holding.length % 2, town.name).toBe(1);
   }
 });
 
@@ -45,6 +73,7 @@ test("every trail draws every stop with its sentences, its photograph and its cl
       expect(stop.see.map((claim) => claim.id)).toEqual(trail.stops[index].see);
       expect(stop.season?.claim.id).toBe(trail.stops[index].season?.claim);
       expect(stop.picture, `${trail.slug} ${stop.craft.slug}`).not.toBeNull();
+      expect(stop.town).toBe(TOWNS[trail.stops[index].town].name);
       expect(stop.climate).not.toBeNull();
     }
     expect(view.cover).not.toBeNull();
@@ -52,17 +81,17 @@ test("every trail draws every stop with its sentences, its photograph and its cl
 });
 
 test("a stop whose sentences are all withdrawn drops by itself and the rest stay in order", () => {
-  const fixture = withdraw(trailsFixture(), "Bagru-Hand-Block-Print", printing.stops[1].see);
-  expect(crafts(printing, fixture)).toEqual(["Kutch-Ajrakh", "Dabu-Hand-Block-Printing", "Bagh-Prints-Of-Madhya-Pradesh"]);
+  const fixture = withdraw(trailsFixture(), "Sanganeri-Hand-Block-Printing", jaipur.stops[1].see);
+  expect(crafts(long, fixture)).toEqual(["Blue-Pottery-Of-Jaipur", "Bagru-Hand-Block-Print", "Kutch-Ajrakh"]);
 });
 
-test("on a trail joined by the rains, a withdrawn season fact takes its stop", () => {
+test("on a trail joined by the rains, a withdrawn season fact takes its stop and here its trail", () => {
   const fixture = withdraw(trailsFixture(), "Kutch-Ajrakh", [printing.stops[0].season!.claim]);
-  expect(crafts(printing, fixture)).toEqual(["Bagru-Hand-Block-Print", "Dabu-Hand-Block-Printing", "Bagh-Prints-Of-Madhya-Pradesh"]);
+  expect(trailView(printing, reads(fixture))).toBeNull();
 });
 
 test("on any other trail, a withdrawn season fact leaves the stop and takes only its season", () => {
-  const polished = TRAILS.find((trail) => trail.slug === "polished-until-it-shines")!;
+  const polished = named("polished-until-it-shines");
   const fixture = withdraw(trailsFixture(), "Mahabalipuram-Stone-Sculpture", [polished.stops[0].season!.claim]);
   const view = trailView(polished, reads(fixture))!;
   expect(view.stops[0].season).toBeNull();
@@ -71,15 +100,14 @@ test("on any other trail, a withdrawn season fact leaves the stop and takes only
 
 test("a craft that leaves its district on the map drops its stop", () => {
   const fixture = trailsFixture();
-  fixture.points = fixture.points.map((point) => (point.key === "district-95" ? { ...point, crafts: [] } : point));
-  expect(crafts(printing, fixture)).toEqual(["Kutch-Ajrakh", "Bagru-Hand-Block-Print", "Bagh-Prints-Of-Madhya-Pradesh"]);
+  fixture.points = fixture.points.map((point) => (point.key === "district-449" ? { ...point, crafts: [] } : point));
+  expect(crafts(long, fixture)).toEqual(jaipur.stops.map((stop) => stop.craft));
 });
 
 test("a trail left under three stops is not a trail", () => {
   expect(MIN_STOPS).toBe(3);
   const fixture = trailsFixture();
-  delete fixture.pages["Kutch-Ajrakh"];
-  delete fixture.pages["Bagru-Hand-Block-Print"];
+  delete fixture.pages["Dabu-Hand-Block-Printing"];
   expect(trailView(printing, reads(fixture))).toBeNull();
 });
 
@@ -96,20 +124,55 @@ function served(fixture: TrailsFixture, failing: string, status: number) {
 }
 
 test("a craft page that is gone drops the stop, and a read that fails is not taken for one", async () => {
-  const path = "/api/crafts/Bagru-Hand-Block-Print/page";
-  const gone = await readTrail(printing, served(trailsFixture(), path, 404));
-  expect(gone?.stops.map((stop) => stop.craft.slug)).not.toContain("Bagru-Hand-Block-Print");
+  const path = "/api/crafts/Sanganeri-Hand-Block-Printing/page";
+  const gone = await readTrail(long, served(trailsFixture(), path, 404));
+  expect(gone?.stops.map((stop) => stop.craft.slug)).not.toContain("Sanganeri-Hand-Block-Printing");
   expect(gone?.stops).toHaveLength(3);
-  await expect(readTrail(printing, served(trailsFixture(), path, 500))).rejects.toThrow(TRAILS_UNAVAILABLE);
+  await expect(readTrail(long, served(trailsFixture(), path, 500))).rejects.toThrow(TRAILS_UNAVAILABLE);
 });
 
-test("distance is the straight line between the district points", () => {
+test("a district that cannot be read costs the trail its year and nothing else", async () => {
+  const view = await readTrail(jaipur, served(trailsFixture(), "/api/map/districts/102", 500));
+  expect(view?.stops.map((stop) => [stop.town, stop.districtName, stop.climate])).toEqual(jaipur.stops.map((stop) => [TOWNS[stop.town].name, "Jaipur", null]));
+});
+
+test("the list of crafts on the map must be read", async () => {
+  await expect(readTrail(jaipur, served(trailsFixture(), "/api/map/crafts", 500))).rejects.toThrow(TRAILS_UNAVAILABLE);
+});
+
+test("the index keeps the trails that read and fails only when none does", async () => {
+  const deps = served(trailsFixture(), "/api/crafts/Agra-Marble-Inlay/page", 500);
+  const listed = await listedTrails((trail) => readTrail(trail, deps));
+  expect(listed.map((view) => view.slug)).toEqual(TRAILS.map((trail) => trail.slug).filter((slug) => slug !== "wheel-and-flame"));
+  await expect(listedTrails((trail) => readTrail(trail, served(trailsFixture(), "/api/map/crafts", 500)))).rejects.toThrow(TRAILS_UNAVAILABLE);
+});
+
+test("distance is the straight line between the towns", () => {
   expect(straightKm({ latitude: 0, longitude: 0 }, { latitude: 0, longitude: 1 })).toBeCloseTo(111.19, 1);
   expect(straightKm({ latitude: 10, longitude: 75 }, { latitude: 11, longitude: 75 })).toBeCloseTo(111.19, 1);
-  expect(kmText(shownKm(111.19))).toBe("110 km");
-  expect(kmText(shownKm(42))).toBe("40 km");
-  const view = trailView(printing, reads(trailsFixture()))!;
+  expect([111.19, 42, 12.4].map((km) => kmText(shownKm(km)))).toEqual(["110 km", "40 km", "12 km"]);
+  const view = trailView(jaipur, reads(trailsFixture()))!;
+  expect(view.stops[1].legKm).toBe(shownKm(straightKm(TOWNS.jaipur, TOWNS.sanganer)));
   expect(view.totalKm).toBe(view.stops.reduce((total, stop) => total + (stop.legKm ?? 0), 0));
+});
+
+test("a local map is drawn close and the land is cut to cover every frame the camera holds", () => {
+  const stops = jaipur.stops.map((stop) => TOWNS[stop.town]);
+  expect(walkFrame(stops, -1, "local").width).toBeLessThan(WHOLE_MAP.width * 0.03);
+  const box = cameraBox(stops, "local");
+  for (const current of [-1, 0, 1, 2]) {
+    const frame = walkFrame(stops, current, "local");
+    expect(frame.x).toBeGreaterThanOrEqual(box.x);
+    expect(frame.y).toBeGreaterThanOrEqual(box.y);
+    expect(frame.x + frame.width).toBeLessThanOrEqual(box.x + box.width + 1e-9);
+    expect(frame.y + frame.height).toBeLessThanOrEqual(box.y + box.height + 1e-9);
+  }
+});
+
+test("stops in one district share one year", () => {
+  const rows = (trail: Trail) => climateRows(climateStops(trailView(trail, reads(trailsFixture()))!.stops)).map((row) => row.length);
+  expect(rows(jaipur)).toEqual([3]);
+  expect(rows(printing)).toEqual([1, 1, 1]);
 });
 
 test("the year is the twelve stored months, and is left out when a month is missing", () => {

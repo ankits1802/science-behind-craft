@@ -3,21 +3,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { CitationChips } from "@/components/answer/CitationContext";
-import { WHOLE_MAP } from "@/components/map/layout";
 import { LABEL_FONT, LABEL_HALO } from "@/components/map/MapLabelLayer";
 import { useMotionAllowed } from "@/components/motion/useMotionAllowed";
 import { TrailMap } from "@/components/trails/TrailMap";
 import { Button } from "@/components/ui/button";
 import { DatasetCredit } from "@/components/DatasetCredit";
 import { MONTHS, MONTH_NAMES, monthInitial, monthsText, rainText } from "@/lib/seasonsView";
-import { frameFor, withHeadroom } from "@/lib/trailsMap";
-import { HEAT_LABELS, climateStops, heatStep, mostRain, readingText, wettestOnTrail, yearFinding, type ClimateStop } from "@/lib/trailsYear";
+import type { TrailLand } from "@/lib/trailsLandView";
+import { yearFrame } from "@/lib/trailsMap";
+import { HEAT_LABELS, climateRows, climateStops, heatStep, mostRain, readingText, wettestOnTrail, yearFinding, type ClimateStop } from "@/lib/trailsYear";
 import type { TrailView } from "@/lib/trailsView";
 import { cn } from "@/lib/utils";
 
 const MONTH_MS = 1100;
 const GAUGE_PX = 64;
-const YEAR_SHARE = 0.3;
 const GAUGE_BOX = { width: 42, height: 92 };
 const YEAR_MAP_PX = 320;
 
@@ -69,14 +68,18 @@ function useYearClock(start: number) {
   return { host, month, moving, wanted, playing, choose, toggle: () => setWanted((now) => !now) };
 }
 
-export function TrailYear({ view }: { view: TrailView }) {
+export function TrailYear({ view, land }: { view: TrailView; land: TrailLand }) {
   const stops = useMemo(() => climateStops(view.stops), [view.stops]);
   const { host, month, moving, wanted, playing, choose, toggle } = useYearClock(stops.length ? wettestOnTrail(stops) : 0);
-  const mapStops = useMemo(() => stops.map((stop) => ({ key: stop.craft.slug, name: stop.districtName, latitude: stop.latitude, longitude: stop.longitude })), [stops]);
-  const frame = useMemo(() => (mapStops.length ? withHeadroom(frameFor(mapStops, YEAR_SHARE, WHOLE_MAP.width, 1)) : WHOLE_MAP), [mapStops]);
+  const mapStops = useMemo(() => stops.map((stop) => ({ key: stop.craft.slug, name: stop.town, latitude: stop.latitude, longitude: stop.longitude })), [stops]);
+  const frame = useMemo(() => yearFrame(mapStops), [mapStops]);
+  const names = useMemo(() => ({ states: view.states, cities: [] }), [view.states]);
   if (stops.length === 0) return null;
   const most = mostRain(stops);
-  const finding = yearFinding(stops);
+  const rows = climateRows(stops);
+  const mapped = rows.length > 1;
+  const finding = yearFinding(rows.map((row) => row[0]));
+  const numberOf = (stop: ClimateStop) => view.stops.indexOf(stop) + 1;
 
   return (
     <section id="trail-year" aria-labelledby="trail-year-h" className="grid min-w-0 gap-6 border-t border-ink-1 pt-6" data-testid="trail-year">
@@ -87,22 +90,26 @@ export function TrailYear({ view }: { view: TrailView }) {
         </h2>
         {finding ? <p className="max-w-measure font-reading text-lede text-ink-2">{finding}.</p> : null}
       </div>
-      <div ref={host} className="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]">
-        <figure className="kv-trail-yearmap grid gap-3">
+      <div ref={host} className={cn("grid min-w-0 items-start gap-8", mapped && "lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]")}>
+        <figure className="kv-trail-yearmap grid gap-3" data-testid="trail-year-head">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="font-headline text-h3 text-ink-1" data-testid="trail-month" aria-live={playing ? "off" : "polite"}>
               {MONTH_NAMES[month]}
             </p>
             {moving ? (
-              <Button type="button" variant="quiet" size="sm" aria-pressed={!wanted} onClick={toggle} className="print:hidden">
+              <Button type="button" variant="quiet" size="sm" onClick={toggle} className="print:hidden">
                 {wanted ? "Pause" : "Play the year"}
               </Button>
             ) : null}
           </div>
-          <TrailMap stops={mapStops} frame={frame} markBox={GAUGE_BOX} widthPx={YEAR_MAP_PX} mark={({ index }) => <Gauge number={view.stops.indexOf(stops[index]) + 1} stop={stops[index]} month={month} most={most} />} />
-          <figcaption className="font-ui text-caption text-ink-3">
-            Ring: how warm the month is. Column: its rain; a full column is {rainText(most)}.
-          </figcaption>
+          {mapped ? (
+            <>
+              <TrailMap stops={mapStops} frame={frame} land={land} names={names} markBox={GAUGE_BOX} widthPx={YEAR_MAP_PX} mark={({ index }) => <Gauge number={numberOf(stops[index])} stop={stops[index]} month={month} most={most} />} />
+              <figcaption className="font-ui text-caption text-ink-3">Ring: how warm the month is. Column: its rain; a full column is {rainText(most)}.</figcaption>
+            </>
+          ) : (
+            <figcaption className="font-ui text-caption text-ink-3">The stops share one district, so they share one year. A full column is {rainText(most)} of rain.</figcaption>
+          )}
         </figure>
         <div className="grid min-w-0 gap-4">
           <div className="kv-trail-months print:hidden" role="group" aria-label="Choose a month">
@@ -114,34 +121,41 @@ export function TrailYear({ view }: { view: TrailView }) {
             ))}
           </div>
           <ul className="grid gap-6">
-            {stops.map((stop) => (
-              <li key={stop.craft.slug} className="grid gap-2" data-testid="trail-row">
-                <p className="flex flex-wrap items-baseline justify-between gap-x-4 font-ui text-ui text-ink-1">
-                  <span className="font-semibold">
-                    {view.stops.indexOf(stop) + 1} · {stop.districtName}
-                  </span>
+            {rows.map((row) => (
+              <li key={row[0].craft.slug} className="grid gap-2" data-testid="trail-row">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 font-ui text-ui text-ink-1">
+                  <ul className="grid">
+                    {row.map((stop) => (
+                      <li key={stop.craft.slug} className="font-semibold">
+                        {numberOf(stop)} · {stop.craft.name}, {stop.town}
+                      </li>
+                    ))}
+                  </ul>
                   <span className="text-ink-2 [font-variant-numeric:lining-nums_tabular-nums]">
-                    {MONTH_NAMES[month].slice(0, 3)} · {readingText(stop, month)}
+                    {MONTH_NAMES[month].slice(0, 3)} · {readingText(row[0], month)}
                   </span>
-                </p>
+                </div>
                 <div className="kv-trail-strip" aria-hidden="true">
                   {MONTHS.map((number) => (
                     <span key={number} className={cn("kv-trail-cell", month === number - 1 && "kv-trail-cell-on")}>
-                      <span className="kv-trail-heat" style={{ background: `var(--heat-${heatStep(stop.climate.temperature[number - 1])})` }} />
+                      <span className="kv-trail-heat" style={{ background: `var(--heat-${heatStep(row[0].climate.temperature[number - 1])})` }} />
                       <span className="kv-trail-rain">
-                        <span style={{ blockSize: `${(stop.climate.rain[number - 1] / most) * 100}%` }} />
+                        <span style={{ blockSize: `${(row[0].climate.rain[number - 1] / most) * 100}%` }} />
                       </span>
-                      <span className={cn("kv-trail-mark", stop.season?.inYear && stop.season.months.includes(number) && "kv-trail-mark-on")} />
+                      <span className={cn("kv-trail-mark", row.some((stop) => stop.season?.months.includes(number)) && "kv-trail-mark-on")} />
                     </span>
                   ))}
                 </div>
-                {stop.season?.inYear ? (
-                  <p className="font-ui text-label text-ink-2" data-cite-host="">
-                    <span className="font-semibold text-ink-1">{stop.season.tag}</span>
-                    <CitationChips citations={stop.season.claim.citations} />
-                    {stop.season.months.length ? ` (${monthsText(stop.season.months)}, underlined)` : ""}
-                  </p>
-                ) : null}
+                {row.map((stop) =>
+                  stop.season ? (
+                    <p key={stop.craft.slug} className="font-ui text-label text-ink-2" data-cite-host="">
+                      {row.length > 1 ? `${numberOf(stop)} · ` : ""}
+                      <span className="font-semibold text-ink-1">{stop.season.tag}</span>
+                      <CitationChips citations={stop.season.claim.citations} />
+                      {stop.season.months.length ? ` (${monthsText(stop.season.months)}, underlined)` : ""}
+                    </p>
+                  ) : null
+                )}
               </li>
             ))}
           </ul>
@@ -166,8 +180,8 @@ export function TrailYear({ view }: { view: TrailView }) {
                 <thead>
                   <tr>
                     <th scope="col" className="pe-3 text-start">Month</th>
-                    {stops.map((stop) => (
-                      <th key={stop.craft.slug} scope="col" className="pe-3 text-start">{stop.districtName}</th>
+                    {rows.map((row) => (
+                      <th key={row[0].craft.slug} scope="col" className="pe-3 text-start">{row[0].districtName}</th>
                     ))}
                   </tr>
                 </thead>
@@ -175,8 +189,8 @@ export function TrailYear({ view }: { view: TrailView }) {
                   {MONTHS.map((number) => (
                     <tr key={number} className="border-t border-rule">
                       <th scope="row" className="pe-3 text-start">{MONTH_NAMES[number - 1]}</th>
-                      {stops.map((stop) => (
-                        <td key={stop.craft.slug} className="whitespace-nowrap pe-3">{readingText(stop, number - 1)}</td>
+                      {rows.map((row) => (
+                        <td key={row[0].craft.slug} className="whitespace-nowrap pe-3">{readingText(row[0], number - 1)}</td>
                       ))}
                     </tr>
                   ))}
@@ -187,7 +201,7 @@ export function TrailYear({ view }: { view: TrailView }) {
         </div>
       </div>
       <p className="max-w-measure font-ui text-caption text-ink-3">
-        Temperature by month: CHELSA, 1981–2010. Rain by month: CHIRPS, 1981–2025. Each is averaged over the stop&rsquo;s district.
+        Temperature by month: CHELSA, 1981–2010. Rain by month: CHIRPS, 1981–2025. Each is averaged over the whole district.
       </p>
       <div className="grid gap-3">
         {view.datasets

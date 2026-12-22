@@ -9,7 +9,7 @@ import { smokeApiAddress } from "./smokeApi";
 const SMOKE_PROJECT = "desktop";
 const PICTURE_TIMEOUT_MS = 20_000;
 const WALKED = TRAILS[0];
-const CROWDED = TRAILS.find((trail) => trail.slug === "hard-things-give-way") ?? TRAILS[0];
+const DARK = TRAILS.filter((trail) => trail === WALKED || trail.slug === "printing-and-the-rains");
 const WIDTHS: readonly Width[] = [SMALL_PHONE, DESKTOP];
 const SETTLE_MS = 1_200;
 
@@ -73,35 +73,34 @@ async function walked(browser: Browser, width: Width, scheme: Scheme, trail: Tra
   for (let index = 0; index < trail.stops.length; index += 1) {
     await toStop(page, index);
     await shot(page, `${name}-${index + 1}-stop`);
-    if (index === 1) {
+    if (trail === WALKED && index === 1) {
       await page.evaluate(() => window.scrollBy({ top: window.innerHeight * 0.3, behavior: "instant" }));
       await page.waitForTimeout(SETTLE_MS);
       await shot(page, `${name}-under-the-map`);
     }
   }
-  await page.getByRole("navigation", { name: "Stops" }).getByRole("link").nth(2).press("Enter");
-  await page.waitForTimeout(SETTLE_MS);
-  await shot(page, `${name}-jumped-3`);
+  if (trail === WALKED) {
+    await page.getByRole("navigation", { name: "Stops" }).getByRole("link").nth(2).press("Enter");
+    await page.waitForTimeout(SETTLE_MS);
+    await shot(page, `${name}-jumped-3`);
+  }
   await page.getByTestId("trail-year").evaluate((node) => node.scrollIntoView({ block: "start", behavior: "instant" }));
   await page.getByTestId("trail-year").getByRole("button", { name: "July" }).click();
   await page.waitForTimeout(SETTLE_MS);
   await shot(page, `${name}-year-july`);
   await page.getByTestId("trail-year").screenshot({ path: test.info().outputPath(`${name}-year-whole.png`) });
-  await page.getByTestId("trail-year").getByRole("button", { name: "March" }).click();
-  await page.waitForTimeout(SETTLE_MS);
-  await shot(page, `${name}-year-march`);
   expect.soft(errors, "errors the page threw").toEqual([]);
   await page.context().close();
 }
 
 for (const width of WIDTHS) {
   for (const scheme of SCHEMES) {
-    for (const trail of [WALKED, CROWDED]) {
+    for (const trail of scheme === "light" ? TRAILS : DARK) {
       test(`${trail.slug}, stop by stop, at ${width.key} in ${scheme}`, async ({ browser }) => walked(browser, width, scheme, trail));
     }
 
-    test(`the index and every trail at ${width.key} in ${scheme}`, async ({ browser }) => {
-      for (const [name, path] of [["index", "/trails"], ...TRAILS.map((trail) => [trail.slug, trailHref(trail.slug)])]) {
+    test(`the index and a still trail at ${width.key} in ${scheme}`, async ({ browser }) => {
+      for (const [name, path] of [["index", "/trails"], ...DARK.map((trail) => [trail.slug, trailHref(trail.slug)])]) {
         const { page, errors } = await visit(browser, { ...contextOptions(width, scheme), reducedMotion: "reduce" }, path);
         await picturesDrawn(page);
         await noSidewaysScroll(page);
@@ -112,6 +111,27 @@ for (const width of WIDTHS) {
     });
   }
 }
+
+test("what a phone downloads for the index and each trail", async ({ browser }) => {
+  const lines: string[] = [];
+  for (const path of ["/trails", ...TRAILS.map((trail) => trailHref(trail.slug))]) {
+    const page = await (await browser.newContext(contextOptions(SMALL_PHONE, "light"))).newPage();
+    const sizes: Promise<{ type: string; bytes: number }>[] = [];
+    page.on("requestfinished", (request) =>
+      sizes.push(request.sizes().then((size) => ({ type: request.resourceType(), bytes: size.responseBodySize + size.responseHeadersSize })))
+    );
+    await page.goto(path, { waitUntil: "networkidle" });
+    await picturesDrawn(page);
+    await page.waitForLoadState("networkidle");
+    const measured = await Promise.all(sizes);
+    const byType = new Map<string, number>();
+    for (const { type, bytes } of measured) byType.set(type, (byType.get(type) ?? 0) + bytes);
+    const total = measured.reduce((sum, one) => sum + one.bytes, 0);
+    lines.push(`PHONE ${path} ${Math.round(total / 1024)} KB (${[...byType].map(([type, bytes]) => `${type} ${Math.round(bytes / 1024)}`).join(", ")})`);
+    await page.context().close();
+  }
+  console.log(lines.join("\n"));
+});
 
 test("the year plays by itself and can be paused from the keyboard", async ({ browser }) => {
   const { page } = await visit(browser, contextOptions(DESKTOP, "light"), trailHref(WALKED.slug));
@@ -143,6 +163,7 @@ test("a trail is complete and still with reduced motion, without script and in p
     await expect(page.getByTestId("trail-stop")).toHaveCount(WALKED.stops.length);
     await expect(page.getByTestId("trail-map")).toHaveCSS("position", name === "print" ? "sticky" : "static");
     await picturesDrawn(page);
+    if (name === "no-script") await expect(page.getByTestId("still-neighbours").first()).toBeAttached();
     if (name === "print") {
       await page.emulateMedia({ media: "print" });
       await expect(page.getByTestId("trail-map")).toHaveCSS("position", "static");

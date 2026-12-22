@@ -7,12 +7,15 @@ import { commonsSrcSet, commonsThumb, isCommonsFile } from "@/lib/commonsPicture
 import { photoCredit } from "@/lib/editorialText";
 import { listedSourceNumbers } from "@/lib/citations";
 import { boolean, list, nullable, number, object, text, type Shape } from "@/lib/shape";
-import type { Trail, TrailStop } from "@/lib/trails";
+import { CITIES, TOWNS, type Place } from "@/lib/trailPlaces";
+import type { Trail, TrailKind, TrailStop } from "@/lib/trails";
 import type { Citation, SourceRef } from "@/lib/types";
 
 export const TRAILS_PATH = "/trails";
 export const MIN_STOPS = 3;
 export const EARTH_RADIUS_KM = 6371;
+const DISTRICT_POINT = "district-";
+const STATE_POINT = "state-";
 const PHOTO_WIDTH = 960;
 
 export const trailHref = (slug: string) => `${TRAILS_PATH}/${slug}`;
@@ -58,12 +61,12 @@ export type TrailStopView = {
   district: number;
   districtName: string;
   stateName: string;
-  place: string;
+  town: string;
   latitude: number;
   longitude: number;
   legKm: number | null;
   see: TrailClaim[];
-  season: { claim: TrailClaim; tag: string; months: readonly number[]; inYear: boolean } | null;
+  season: { claim: TrailClaim; tag: string; months: readonly number[] } | null;
   picture: TrailPicture | null;
   climate: TrailClimate | null;
 };
@@ -71,6 +74,9 @@ export type TrailView = {
   slug: string;
   title: string;
   idea: string;
+  kind: TrailKind;
+  cities: Place[];
+  states: { name: string; latitude: number; longitude: number }[];
   cover: TrailPicture | null;
   stops: TrailStopView[];
   totalKm: number;
@@ -95,7 +101,8 @@ export function straightKm(from: { latitude: number; longitude: number }, to: { 
 }
 
 export function shownKm(km: number): number {
-  return km >= 100 ? Math.round(km / 10) * 10 : Math.round(km / 5) * 5;
+  const step = km >= 100 ? 10 : km >= 20 ? 5 : 1;
+  return Math.round(km / step) * step;
 }
 
 export function kmText(km: number): string {
@@ -163,27 +170,28 @@ function stopPicture(page: TrailPageRead, photo: TrailStop["photo"]): TrailPictu
 type Placed = { stop: Omit<TrailStopView, "legKm">; sources: SourceRef[] };
 
 function placedStop(stop: TrailStop, needsSeason: boolean, reads: TrailReads): Placed | null {
-  const point = reads.points.find((one) => one.key === `district-${stop.district}`);
+  const town = TOWNS[stop.town];
+  const point = reads.points.find((one) => one.key === `${DISTRICT_POINT}${town.district}`);
   const craft = point?.crafts.find((one) => one.slug === stop.craft);
   const page = reads.pages.get(stop.craft);
-  if (!point || !craft || !page) return null;
+  if (!craft || !page) return null;
   const claims = new Map(page.claims.map((claim) => [claim.id, claim]));
   const see = stop.see.flatMap((id) => claims.get(id) ?? []).filter((claim) => claim.citations.length > 0);
   if (see.length === 0) return null;
   const seasonClaim = stop.season ? claims.get(stop.season.claim) : undefined;
-  const season = stop.season && seasonClaim && seasonClaim.citations.length > 0 ? { claim: seasonClaim, tag: stop.season.tag, months: stop.season.months ?? [], inYear: stop.season.inYear !== false } : null;
+  const season = stop.season && seasonClaim && seasonClaim.citations.length > 0 ? { claim: seasonClaim, tag: stop.season.tag, months: stop.season.months ?? [] } : null;
   if (needsSeason && !season) return null;
-  const read = reads.districts.get(stop.district) ?? null;
+  const read = reads.districts.get(town.district) ?? null;
   const used = new Set([...see, ...(season ? [season.claim] : [])].flatMap((claim) => claim.citations.map((citation) => citation.sourceId)));
   const shown = {
     craft,
     curated: page.curated,
-    district: stop.district,
-    districtName: read?.district.name ?? stop.place,
-    stateName: read?.district.stateName ?? "",
-    place: stop.place,
-    latitude: point.latitude,
-    longitude: point.longitude,
+    district: town.district,
+    districtName: town.districtName,
+    stateName: town.stateName,
+    town: town.name,
+    latitude: town.latitude,
+    longitude: town.longitude,
     see,
     season,
     picture: stopPicture(page, stop.photo),
@@ -197,12 +205,15 @@ export function trailView(trail: Trail, reads: TrailReads): TrailView | null {
   if (placed.length < MIN_STOPS) return null;
   const stops: TrailStopView[] = placed.map(({ stop }, index) => ({ ...stop, legKm: index === 0 ? null : shownKm(straightKm(placed[index - 1].stop, stop)) }));
   const sources = [...new Map(placed.flatMap((stop) => stop.sources).map((source) => [source.id, source])).values()];
-  const districts = stops.flatMap((stop) => reads.districts.get(stop.district) ?? []);
+  const districts = [...new Set(stops.map((stop) => stop.district))].flatMap((lgd) => reads.districts.get(lgd) ?? []);
   const datasets = [...new Map(districts.flatMap((read) => read.datasets).map((dataset) => [dataset.code, dataset])).values()];
   return {
     slug: trail.slug,
     title: trail.title,
     idea: trail.idea,
+    kind: trail.kind,
+    cities: trail.cities.map((key) => CITIES[key]),
+    states: reads.points.filter((point) => point.key.startsWith(STATE_POINT)).map(({ name, latitude, longitude }) => ({ name, latitude, longitude })),
     cover: (stops.find((stop) => stop.craft.slug === trail.cover) ?? stops[0]).picture,
     stops,
     totalKm: stops.reduce((total, stop) => total + (stop.legKm ?? 0), 0),

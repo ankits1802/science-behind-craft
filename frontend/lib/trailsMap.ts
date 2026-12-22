@@ -1,4 +1,5 @@
 import type { MapBox } from "@/components/map/basemap";
+import { WHOLE_MAP } from "@/components/map/layout";
 import { project, type Projected } from "@/components/map/projection";
 
 export const MAP_ASPECT = 0.9;
@@ -105,4 +106,38 @@ export function spreadBoxes(spots: readonly Projected[], frame: MapBox, boxPx: {
     if (!moved) break;
   }
   return placed;
+}
+
+export const WALK_SHARES = {
+  local: { overview: 0.022, leg: 0.016, stop: 0.016 },
+  ideas: { overview: OVERVIEW_SHARE, leg: LEG_SHARE, stop: STOP_SHARE }
+} as const;
+export const YEAR_SHARE = 0.3;
+export const COVER_ASPECT = 1.75;
+
+export type WalkKind = keyof typeof WALK_SHARES;
+
+export function walkFrame(stops: readonly Ground[], current: number, kind: WalkKind): MapBox {
+  const shares = WALK_SHARES[kind];
+  const share = current < 0 ? shares.overview : current === 0 ? shares.stop : shares.leg;
+  return frameFor(legPoints(stops, current), share, WHOLE_MAP.width);
+}
+
+export function yearFrame(stops: readonly Ground[]): MapBox {
+  return withHeadroom(frameFor(stops, YEAR_SHARE, WHOLE_MAP.width, 1));
+}
+
+export function coverFrame(stops: readonly Ground[]): MapBox {
+  return frameFor(stops, OVERVIEW_SHARE, WHOLE_MAP.width, COVER_ASPECT);
+}
+
+export function unionBox(boxes: readonly MapBox[]): MapBox {
+  const x = Math.min(...boxes.map((box) => box.x));
+  const y = Math.min(...boxes.map((box) => box.y));
+  return { x, y, width: Math.max(...boxes.map((box) => box.x + box.width)) - x, height: Math.max(...boxes.map((box) => box.y + box.height)) - y };
+}
+
+export function cameraBox(stops: readonly Ground[], kind: WalkKind): MapBox {
+  const walked = [-1, ...stops.keys()].map((current) => walkFrame(stops, current, kind));
+  return unionBox(kind === "local" ? walked : [...walked, yearFrame(stops)]);
 }

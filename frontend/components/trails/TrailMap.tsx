@@ -2,16 +2,52 @@ import type { ReactNode } from "react";
 
 import { viewBoxOf, type MapBox } from "@/components/map/basemap";
 import { IndiaMapBase } from "@/components/map/IndiaMap";
-import { LABEL_FONT, LABEL_HALO, MapAt, MapLabelLayer } from "@/components/map/MapLabelLayer";
+import { LABEL_FONT, LABEL_HALO, LabelScale, MapAt, MapLabelLayer, PlacedLabels } from "@/components/map/MapLabelLayer";
+import { StillLines, StillNeighbours, StillRelief, StillRivers, StillStates } from "@/components/map/MapStillLayers";
+import { inFrame, mapLabel } from "@/components/map/placesMapLabels";
 import { project, type Projected } from "@/components/map/projection";
+import type { CoverLand, TrailLand } from "@/lib/trailsLandView";
 import { labelSides, spreadBoxes, spreadSpots, within, type Ground, type LabelSide } from "@/lib/trailsMap";
 import { cn } from "@/lib/utils";
 
 export type TrailMapStop = Ground & { key: string; name: string };
 
 export type TrailMarkProps = { index: number; stop: TrailMapStop };
+export type TrailMapNames = { states: readonly (Ground & { name: string })[]; cities: readonly (Ground & { name: string })[] };
 
-export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, markBox, named = false, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; markBox?: { width: number; height: number }; named?: boolean; className?: string }) {
+function Land({ land }: { land: CoverLand | TrailLand }) {
+  const { still } = land;
+  return (
+    <>
+      {still.neighbours ? <StillNeighbours still={still} d={still.neighbours} /> : null}
+      {still.relief ? <StillRelief still={still} bands={still.relief} /> : null}
+      {still.lines ? <StillLines still={still} d={still.lines} /> : null}
+      {still.rivers ? <StillRivers still={still} rivers={still.rivers} lakes={still.lakes} /> : null}
+    </>
+  );
+}
+
+function Named({ frame, land, names }: { frame: MapBox; land: TrailLand; names: TrailMapNames }) {
+  const at = (place: Ground) => project(place.longitude, place.latitude);
+  const states = names.states.filter((state) => inFrame(frame, at(state))).map((state) => mapLabel(`state-${state.name}`, at(state), state.name, { tone: "var(--ink-2)", weight: "semibold" }));
+  const cities = names.cities.filter((city) => inFrame(frame, at(city)));
+  return (
+    <>
+      <PlacedLabels frame={frame} labels={land.labels.filter((label) => inFrame(frame, label.at))} testId="trail-land-labels" />
+      <PlacedLabels frame={frame} labels={states} testId="trail-state-labels" />
+      {cities.map((city) => (
+        <MapAt key={city.name} frame={frame} at={at(city)} testId="trail-city">
+          <rect x={-3} y={-3} width={6} height={6} fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={1.5} />
+          <text x={8} dominantBaseline="central" fill="var(--map-label)" stroke="var(--map-label-halo)" strokeWidth={LABEL_HALO} strokeLinejoin="round" paintOrder="stroke" className="font-ui" style={{ fontSize: LABEL_FONT }} data-map-label="">
+            {city.name}
+          </text>
+        </MapAt>
+      ))}
+    </>
+  );
+}
+
+export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark, markBox, named = false, land, names, className }: { stops: readonly TrailMapStop[]; frame: MapBox; current?: number; gapPx?: number; widthPx?: number; mark?: (props: TrailMarkProps) => ReactNode; markBox?: { width: number; height: number }; named?: boolean; land?: CoverLand | TrailLand; names?: TrailMapNames; className?: string }) {
   const truth: Projected[] = stops.map((stop) => project(stop.longitude, stop.latitude));
   const spots = markBox && widthPx ? spreadBoxes(truth, frame, markBox, widthPx) : spreadSpots(truth, frame, gapPx, widthPx);
   const sides = labelSides(spots, frame);
@@ -19,7 +55,11 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
   return (
     <div className={cn("relative", className)}>
       <svg viewBox={viewBoxOf(frame)} className="block h-auto w-full rounded-plate" aria-hidden="true" focusable="false">
-        <IndiaMapBase frame={frame} />
+        <IndiaMapBase
+          frame={frame}
+          underlay={land ? <Land land={land} /> : undefined}
+          states={land?.still.states ? <StillStates still={land.still} d={land.still.states} /> : land ? null : undefined}
+        />
         {truth.slice(1).map((to, index) => {
           const from = truth[index];
           const reached = current < 0 || index < current;
@@ -38,6 +78,12 @@ export function TrailMap({ stops, frame, current = -1, gapPx = 26, widthPx, mark
         ))}
       </svg>
       <MapLabelLayer>
+        {land && names && "labels" in land ? (
+          <>
+            <Named frame={frame} land={land} names={names} />
+            <LabelScale frame={frame} />
+          </>
+        ) : null}
         {spots.map((spot, index) =>
           within(truth[index], frame) ? (
             <MapAt key={stops[index].key} frame={frame} at={spot}>

@@ -7,9 +7,10 @@ import { rightsAnchor } from "@/components/trails/TrailPhoto";
 import { TrailWalk, stopAnchor } from "@/components/trails/TrailWalk";
 import { TrailYear } from "@/components/trails/TrailYear";
 import { TextLink } from "@/components/ui/TextLink";
+import type { TrailLand } from "@/lib/trailsLandView";
 import { TRAILS_PATH, kmText, trailNumbers, type TrailView } from "@/lib/trailsView";
 
-export function TrailReading({ view }: { view: TrailView }) {
+export function TrailReading({ view, land }: { view: TrailView; land: TrailLand }) {
   const numbers = useMemo(() => trailNumbers(view), [view]);
   const rights = view.stops.filter((stop) => stop.picture?.rights);
   return (
@@ -28,15 +29,15 @@ export function TrailReading({ view }: { view: TrailView }) {
           <p className="max-w-[54ch] font-reading text-lede text-ink-2">{view.idea}</p>
           <p className="flex flex-wrap gap-x-6 gap-y-1 font-ui text-ui print:hidden">
             <a href={`#${stopAnchor(0)}`} className="kv-link pointer-coarse:min-h-11">
-              Start in {view.stops[0].districtName}
+              Start in {view.stops[0].town}
             </a>
             <a href="#trail-year" className="kv-link pointer-coarse:min-h-11">
               See the year
             </a>
           </p>
         </header>
-        <TrailWalk view={view} />
-        <TrailYear view={view} />
+        <TrailWalk view={view} land={land} />
+        <TrailYear view={view} land={land} />
         <ListedSources sources={view.sources} idPrefix="trail-source" />
         {rights.length > 0 ? (
           <section aria-labelledby="trail-rights-h" className="grid gap-2 border-t border-rule pt-4">

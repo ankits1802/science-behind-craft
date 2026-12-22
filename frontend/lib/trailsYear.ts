@@ -11,6 +11,10 @@ export function climateStops(stops: readonly TrailStopView[]): ClimateStop[] {
   return stops.filter((stop): stop is ClimateStop => stop.climate !== null);
 }
 
+export function climateRows(stops: readonly ClimateStop[]): ClimateStop[][] {
+  return [...new Set(stops.map((stop) => stop.district))].map((district) => stops.filter((stop) => stop.district === district));
+}
+
 export function heatStep(temperature: number): number {
   const found = HEAT_STEPS.findIndex((step) => temperature < step);
   return (found < 0 ? HEAT_STEPS.length : found) + 1;
@@ -33,5 +37,5 @@ export function yearFinding(stops: readonly ClimateStop[]): string | null {
   const shares = stops.flatMap((stop) => stop.climate.monsoonShare ?? []);
   if (shares.length !== stops.length || shares.length === 0) return null;
   const low = Math.floor(Math.min(...shares) * 100);
-  return low < FINDING_FLOOR ? null : `At ${stops.length === 1 ? "this stop" : "every stop"}, at least ${low}% of the year's rain falls between June and September`;
+  return low < FINDING_FLOOR ? null : `At ${stops.length === 1 ? "these stops" : "every stop"}, at least ${low}% of the year's rain falls between June and September`;
 }
