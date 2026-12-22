@@ -1241,7 +1241,7 @@ Cited sentences, works and figures by chapter. Each is at or above its counterpa
 
 Works repeat between chapters, so the page total is not their sum.
 
-Translations in Fig. 77 (`fig-languages`) count apart. **What the targets cost.** Agra's page rests 771 cited sentences on about 580 different facts, and Bamboo's 669 on about 590 (counted as distinct ids in each page file). At Agra's rate, 903 sentences need about 680 facts. About 145 of the held ones are usable and about 30 come from kin pages, so the lanes must publish about 505. The page also needs about 120 works beyond the 19 held. The lanes' shares are in `research-gaps.md`.
+Translations in Fig. 77 (`fig-languages`) are inside the Reading count. **What the targets cost.** Agra's page rests 771 cited sentences on about 580 different facts, and Bamboo's 669 on about 590 (counted as distinct ids in each page file). At Agra's rate, 903 sentences need about 680 facts. About 145 of the held ones are usable and about 30 come from kin pages, so the lanes must publish about 505. The page also needs about 120 works beyond the 19 held. The lanes' shares are in `research-gaps.md`.
 
 ## The labelled photographs
 
