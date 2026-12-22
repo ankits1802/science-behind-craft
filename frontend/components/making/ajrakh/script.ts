@@ -1,5 +1,5 @@
+import { CLOTH_PARTS } from "@/components/making/ajrakh/cloth";
 import type { MakingBeat, MakingScript } from "@/lib/making";
-import { CLOTH_PARTS } from "@/lib/makingAjrakhCloth";
 
 export const AJRAKH_STAGES = {
   scouring: "cdc649eb-c316-552e-bbff-72333f803497",
@@ -51,7 +51,10 @@ export const AJRAKH_FACTS = {
   minakari: "dd83856a-ca2b-5818-bf23-155ef6a61ff3",
   deeperShades: "0e8ba7fb-7b68-5ebe-bb98-7791f416d506",
   sunAndDung: "983f9623-a226-5562-8ca4-c7e6dc6ad738",
-  coolWater: "18259828-30cc-5e3e-8812-81cf8bb97bf5"
+  coolWater: "18259828-30cc-5e3e-8812-81cf8bb97bf5",
+  fourteenStages: "4fa58d34-7f65-5ff0-91c6-df06c4d4afbc",
+  fifteenOrSixteen: "bd3a7650-0c02-5396-8303-5be039f3b339",
+  sixteenStages: "43c95874-db3b-5e1c-bc34-c5d59cd658f1"
 } as const;
 
 const S = AJRAKH_STAGES;
@@ -67,9 +70,9 @@ const OPENING: readonly MakingBeat[] = [
     heading: "Four colours, one cloth",
     move: "still",
     paints: [
-      { parts: ["ground"], token: "dye-indigo-deep", name: "Blue", claim: F.fourColours },
+      { parts: ["ground"], token: "dye-indigo-second", name: "Blue", claim: F.fourColours },
       { parts: ["black"], token: "dye-kut", name: "Black", claim: F.fourColours },
-      { parts: ["red", "star"], token: "dye-madder-bright", name: "Red", claim: F.fourColours },
+      { parts: ["red", "star"], token: "dye-madder-second", name: "Red", claim: F.fourColours },
       { parts: ["white"], token: "dye-cloth", name: "White", claim: F.fourColours }
     ],
     said: [F.fourColours],
@@ -83,12 +86,12 @@ const OPENING: readonly MakingBeat[] = [
     start: "bare",
     kicker: "Before the first stage",
     heading: "Bare cotton",
-    move: "soak",
+    move: "unmake",
     paints: [],
     said: [F.cottonCounts],
     inside: [],
     inner: null,
-    colourNote: "The sources give no colour for the cotton before it is scoured, so it is drawn as plain grey threads."
+    colourNote: "The sources give no colour for the cotton before it is scoured, so the drawing's shade for it is a choice."
   }
 ];
 
@@ -97,7 +100,7 @@ const PRINTING: readonly MakingBeat[] = [
     id: "scouring",
     label: "Scouring",
     stage: S.scouring,
-    move: "soak",
+    move: "rise",
     paints: [{ parts: CLOTH_PARTS, token: "dye-cloth", name: "Bright white cotton", claim: F.brightWhite }],
     said: [F.saajMarhalo, F.neerani, F.brightWhite],
     inside: [],
@@ -107,7 +110,7 @@ const PRINTING: readonly MakingBeat[] = [
     id: "myrobalan",
     label: "Myrobalan",
     stage: S.myrobalan,
-    move: "soak",
+    move: "rise",
     paints: [{ parts: CLOTH_PARTS, token: "dye-harda", name: "Yellow from the harda", claim: F.yellowTinge }],
     said: [F.hardaSoak, F.yellowTinge],
     inside: [F.tanninHolds],
@@ -142,7 +145,7 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["star"], token: "dye-kesari", name: "Kesari tint in the star paste", claim: F.kesariStars, raised: true }],
     raises: ["red"],
     said: [F.kesariStars, F.paWhereRed],
-    inside: [F.alizarinNeedsAlum],
+    inside: [],
     inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined" }, claims: [F.paWhereRed, F.tanninHolds] },
     colourNote: "The sources give no colour for the pa paste. It is drawn as a raised layer, with the cloth's own colour left on it."
   },
@@ -154,7 +157,8 @@ const PRINTING: readonly MakingBeat[] = [
     paints: [{ parts: ["red", "star"], token: "dye-mud", name: "Red clay in the khor resist", claim: F.redClayResist, raised: true }],
     said: [F.redClayResist],
     inside: [F.clayResists],
-    inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined", clay: "over" }, claims: [F.clayResists] }
+    inner: { place: "a thread where red will be", marks: { tannin: "in", alum: "joined", clay: "over" }, claims: [F.clayResists] },
+    colourNote: "The facts here do not say whether this paste also covers the small stars. The drawing covers them with the other red parts."
   }
 ];
 
@@ -201,7 +205,7 @@ const DYEING: readonly MakingBeat[] = [
       { parts: ["white"], token: "dye-pink", name: "Pinkish tinge natural madder often leaves", claim: F.pinkishTinge }
     ],
     said: [F.redBoil, F.redDevelops],
-    inside: [F.chelateRings, F.pinkishTinge],
+    inside: [F.alizarinNeedsAlum, F.chelateRings, F.pinkishTinge],
     inner: { place: "a thread of the red", marks: { tannin: "in", alum: "joined", alizarin: "joined" }, claims: [F.chelateRings] }
   }
 ];
@@ -213,8 +217,8 @@ const FINISHING: readonly MakingBeat[] = [
     stage: S.second,
     move: "rise",
     paints: [
-      { parts: ["ground"], token: "dye-indigo-deep", name: "Brighter, more brilliant blue", claim: F.brighterShades },
-      { parts: ["red", "star"], token: "dye-madder-bright", name: "Brighter, more brilliant red", claim: F.brighterShades }
+      { parts: ["ground"], token: "dye-indigo-second", name: "Brighter, more brilliant blue", claim: F.brighterShades },
+      { parts: ["red", "star"], token: "dye-madder-second", name: "Brighter, more brilliant red", claim: F.brighterShades }
     ],
     said: [F.minakari, F.brighterShades],
     inside: [F.deeperShades],
@@ -245,7 +249,9 @@ const FINISHING: readonly MakingBeat[] = [
 export const KUTCH_AJRAKH_MAKING: MakingScript = {
   slug: "Kutch-Ajrakh",
   title: "How one Ajrakh cloth is made",
-  intro: "One drawn cloth goes through every stage the sources record, in their order, and its colours are the ones they state.",
+  intro: "One drawn cloth goes through the stages listed on the Kutch Ajrakh page, in that page's order. It takes only the colours the sources name; where they name none, the step says so.",
+  about: [F.fourteenStages, F.fifteenOrSixteen, F.sixteenStages],
+  bare: "dye-cotton-bare",
   parts: CLOTH_PARTS,
   beats: [...OPENING, ...PRINTING, ...DYEING, ...FINISHING]
 };

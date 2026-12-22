@@ -3,12 +3,12 @@ import { join } from "node:path";
 
 import { expect, test } from "@playwright/test";
 
+import { placedMarks, shownMarks } from "@/components/making/ajrakh/fibre";
+import { AJRAKH_FACTS, AJRAKH_STAGES, KUTCH_AJRAKH_MAKING } from "@/components/making/ajrakh/script";
 import { MAKING_SCENES } from "@/components/making/scenes";
+import { drawnScript, madeParams, madePath, MAKING_SCRIPTS, makingScript } from "@/components/making/scripts";
 import { bareSurface, beatSurfaces, makingView, NO_COLOUR, UNNUMBERED_STAGE, type BeatView, type MakingScript, type MakingView } from "@/lib/making";
-import { AJRAKH_FACTS, AJRAKH_STAGES, KUTCH_AJRAKH_MAKING } from "@/lib/makingAjrakh";
-import { placedMarks, shownMarks } from "@/lib/makingAjrakhFibre";
 import { stageAfters } from "@/lib/makingRecord";
-import { madeParams, madePath, makingScript } from "@/lib/makingScripts";
 
 import { CRAFT_PAGE_GOLDEN, curatedPage } from "./craftPageFixture";
 
@@ -89,15 +89,15 @@ test("each colour a stage paints is the specimen recorded for its fact, but two 
 
 test("the same cloth changes only where a stage's facts say so", () => {
   const view = ajrakh();
-  const ground = view.beats.map((entry) => entry.surface.ground.token);
-  expect(ground).toEqual(["dye-indigo-deep", "making-bare", "dye-cloth", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-leuco", "dye-indigo", "dye-indigo", "dye-indigo", "dye-indigo-deep", "dye-indigo-deep", "dye-indigo-deep"]);
+  const ground = view.beats.map((entry) => entry.state.surface.ground.token);
+  expect(ground).toEqual(["dye-indigo-second", "dye-cotton-bare", "dye-cloth", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-harda", "dye-leuco", "dye-indigo", "dye-indigo", "dye-indigo", "dye-indigo-second", "dye-indigo-second", "dye-indigo-second"]);
   for (const id of ["drying", "washing", "final-wash"]) {
     const index = view.beats.findIndex((entry) => entry.id === id);
-    expect(view.beats[index].surface).toEqual(view.beats[index - 1].surface);
+    expect(view.beats[index].state).toEqual(view.beats[index - 1].state);
     expect(view.beats[index].colourNote).toBe(NO_COLOUR);
   }
-  expect(beat(view, "alum").surface.red).toEqual({ token: "dye-harda", raised: true });
-  expect(view.beats[0].surface).toEqual(view.beats.at(-1)?.surface);
+  expect(beat(view, "alum").state.surface.red).toEqual({ token: "dye-harda", raised: true });
+  expect(view.beats[0].state).toEqual(view.beats.at(-1)?.state);
 });
 
 test("a colour whose fact leaves the page leaves the drawing too", () => {
@@ -106,7 +106,7 @@ test("a colour whose fact leaves the page leaves the drawing too", () => {
     return body;
   };
   const view = makingView(without(curatedPage()), KUTCH_AJRAKH_MAKING);
-  expect(beat(view, "myrobalan").surface.ground.token).toBe("dye-cloth");
+  expect(beat(view, "myrobalan").state.surface.ground.token).toBe("dye-cloth");
   expect(beat(view, "myrobalan").colours).toEqual([]);
   expect(beat(view, "myrobalan").colourNote).toBe(NO_COLOUR);
 });
@@ -114,8 +114,20 @@ test("a colour whose fact leaves the page leaves the drawing too", () => {
 test("disagreeing sources stay beside the stage they are about", () => {
   const about = beat(ajrakh(), "red").differs.map((note) => note.about);
   expect(about).toContain("Whether the first red dyeing comes before or after the gach resists and indigo dyeing");
+  expect(about).toContain("Whether synthetic alizarin is chemically the same as natural madder");
   expect(beat(ajrakh(), "indigo-vat").differs).toEqual([]);
   expect(beat(ajrakh(), "indigo-air").differs.map((note) => note.about)).toEqual(["How long a natural indigo vat ferments"]);
+});
+
+test("the page's own count of stages carries the sources that count them otherwise, and no disagreement about the making is left out", () => {
+  const view = ajrakh();
+  expect(view.differs.map((note) => note.about)).toEqual(["How many stages the ajrakh process has"]);
+  expect(view.differs[0].readings).toHaveLength(3);
+  expect(view.intro).not.toContain("every stage");
+  const listed = new Set(view.sources.map((source) => source.id));
+  expect(view.differs.flatMap((note) => note.readings.flatMap((fact) => fact.citations)).filter((citation) => !listed.has(citation.sourceId))).toEqual([]);
+  const shown = new Set([...view.differs, ...view.beats.flatMap((entry) => entry.differs)].map((note) => note.key));
+  expect(curatedPage().sourcesDiffer.filter((row) => row.weight > 1 && !shown.has(row.key))).toEqual([]);
 });
 
 test("a stage's stored colour line is read from the served page, and a page without one still draws", () => {
@@ -126,31 +138,41 @@ test("a stage's stored colour line is read from the served page, and a page with
   expect(stageAfters({ chapters: [{ items: [{ block: { kind: "process_ladder" } }] }] })).toEqual({});
 });
 
-test("a second craft needs only its script: the engine draws no cloth of its own", () => {
+test("a second craft needs only its script: the engine passes its moves and forms on and draws no cloth of its own", () => {
   const [first] = curatedPage().process.stages;
   const script: MakingScript = {
     slug: "A-Stone",
     title: "A stone",
     intro: "A stone.",
+    about: [],
+    bare: "dye-lime",
     parts: ["body"],
     beats: [
-      { id: "end", label: "End", stage: null, start: "finished", move: "still", paints: [], said: [AJRAKH_FACTS.fourColours], inside: [], inner: null },
-      { id: "raw", label: "Raw", stage: null, start: "bare", move: "still", paints: [], said: [AJRAKH_FACTS.fourColours], inside: [], inner: null },
-      { id: "cut", label: "Cut", stage: first.id, move: "fall", paints: [{ parts: ["body"], token: "dye-cloth", name: "Cut", claim: AJRAKH_FACTS.brightWhite }], said: [], inside: [], inner: null }
+      { id: "end", label: "End", stage: null, start: "finished", move: "still", form: "carved", paints: [], said: [AJRAKH_FACTS.fourColours], inside: [], inner: null },
+      { id: "raw", label: "Raw", stage: null, start: "bare", move: "quarry", form: "rough", paints: [], said: [AJRAKH_FACTS.fourColours], inside: [], inner: null },
+      { id: "cut", label: "Cut", stage: first.id, move: "chisel", form: "carved", paints: [{ parts: ["body"], token: "dye-cloth", name: "Cut", claim: AJRAKH_FACTS.brightWhite }], said: [], inside: [], inner: null }
     ]
   };
   const view = makingView(curatedPage(), script);
-  expect(view.beats.map((entry) => entry.surface.body.token)).toEqual(["dye-cloth", "making-bare", "dye-cloth"]);
+  expect(view.beats.map((entry) => entry.state.surface.body.token)).toEqual(["dye-cloth", "dye-lime", "dye-cloth"]);
+  expect(view.beats.map((entry) => [entry.move, entry.state.form])).toEqual([["still", "carved"], ["quarry", "rough"], ["chisel", "carved"]]);
   expect(view.aside).toHaveLength(curatedPage().process.stages.length - 1);
-  expect(beatSurfaces(script, () => [], () => true)[2]).toEqual(bareSurface(["body"]));
+  expect(beatSurfaces(script, () => [], () => true)[2]).toEqual(bareSurface(script));
 });
 
 test("only a craft with a script and a scene has the page, in either letter case", () => {
   expect(makingScript("kutch-ajrakh")?.slug).toBe("Kutch-Ajrakh");
   expect(makingScript("Bastar-Dhokra")).toBeNull();
-  expect(Object.keys(MAKING_SCENES)).toEqual(["Kutch-Ajrakh"]);
   expect(madeParams([{ slug: "Bastar-Dhokra" }, { slug: "Kutch-Ajrakh" }])).toEqual([{ slug: "Kutch-Ajrakh" }]);
   expect(madePath("/crafts/Kutch-Ajrakh")).toBe("/crafts/Kutch-Ajrakh/made");
+});
+
+test("every script has a scene and every scene a script, and a script alone has no page", () => {
+  expect(Object.keys(MAKING_SCRIPTS).sort()).toEqual(Object.keys(MAKING_SCENES).sort());
+  expect(Object.entries(MAKING_SCRIPTS).filter(([key, script]) => script.slug !== key)).toEqual([]);
+  const scripts = { "A-Stone": { ...KUTCH_AJRAKH_MAKING, slug: "A-Stone" } };
+  expect(drawnScript("a-stone", scripts, {})).toBeNull();
+  expect(drawnScript("a-stone", scripts, { "A-Stone": {} })?.slug).toBe("A-Stone");
 });
 
 test("the fibre keeps every mark in the page and shows only the ones a stage names", () => {

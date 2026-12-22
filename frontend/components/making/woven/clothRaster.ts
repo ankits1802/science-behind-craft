@@ -1,7 +1,8 @@
 export const FIELDS = ["rise", "fall", "stamp", "soak"] as const;
 export type ClothField = (typeof FIELDS)[number];
 export type ClothSample = { part: number; depth: number };
-export type WovenCloth = { units: number; border: number; repeats: number; sample: (u: number, v: number) => ClothSample };
+export type FadeWindow = readonly [number, number];
+export type WovenCloth = { units: number; border: number; repeats: number; sample: (u: number, v: number) => ClothSample; fades: readonly FadeWindow[] };
 export type Rgb = readonly [number, number, number];
 export type PartColour = { rgb: Rgb; raised: boolean };
 export type RasterMaps = {
@@ -12,7 +13,8 @@ export type RasterMaps = {
   alpha: Uint8Array;
   fields: Readonly<Record<ClothField, Uint8Array>>;
 };
-export type RasterFrame = { from: readonly PartColour[]; to: readonly PartColour[]; field: ClothField; share: number };
+export type Spread = { field: ClothField } | { fades: readonly FadeWindow[] };
+export type RasterFrame = { from: readonly PartColour[]; to: readonly PartColour[]; spread: Spread; share: number };
 
 const LEVELS = 256;
 const FULL_SHADE = 200;
@@ -20,15 +22,16 @@ const THREADS = 230;
 const FRINGE = 0.014;
 const RELIEF_GAIN = 58;
 const RELIEF_DEPTH = 1.1;
-const FRONTS: Readonly<Record<ClothField, number>> = { rise: 0.12, fall: 0.12, soak: 0.12, stamp: 0.02 };
+const DAMPNESS: Readonly<Record<ClothField, number>> = { rise: 0.64, fall: 0.64, stamp: 0.64, soak: 0 };
+const FRONTS: Readonly<Record<ClothField, number>> = { rise: 0.12, fall: 0.12, soak: 0.7, stamp: 0.02 };
 
-function hashed(x: number, y: number): number {
+export function hashed(x: number, y: number): number {
   let value = Math.imul(x, 374761393) + Math.imul(y, 668265263);
   value = Math.imul(value ^ (value >>> 13), 1274126177);
   return ((value ^ (value >>> 16)) >>> 0) / 4294967296;
 }
 
-const eased = (t: number): number => t * t * (3 - 2 * t);
+export const eased = (t: number): number => t * t * (3 - 2 * t);
 
 export function smoothNoise(x: number, y: number): number {
   const cellX = Math.floor(x);
@@ -60,7 +63,7 @@ function fieldLevels(cloth: WovenCloth, place: Place): Record<ClothField, number
     rise: level((1 - down) * 0.86 + broad * 0.08 + wick * 0.06),
     fall: level(down * 0.74 + broad * 0.17 + fine * 0.05 + wick * 0.04),
     stamp: level((stampOrder(cloth, place.u, place.v) + 0.5 + fine * 0.12) / prints),
-    soak: level(broad * 0.62 + fine * 0.24 + hashed(place.warp, place.weft) * 0.14)
+    soak: level(broad * 0.72 + fine * 0.2 + hashed(place.warp, place.weft) * 0.08)
   };
 }
 
@@ -156,20 +159,29 @@ export function reachedShare(threshold: number, share: number, front: number = F
   return Math.max(0, Math.min(1, (share * (1 + front) - threshold) / front));
 }
 
+export function fadedShare([starts, ends]: FadeWindow, share: number): number {
+  return eased(Math.max(0, Math.min(1, (share - starts) / (ends - starts))));
+}
+
 function changes(from: PartColour, to: PartColour): boolean {
   return from.raised !== to.raised || from.rgb.some((value, channel) => value !== to.rgb[channel]);
 }
 
 type LookUp = { colour: Float32Array; relief: Float32Array };
 
+function reachedAt({ spread, share }: RasterFrame, part: number, step: number): number {
+  if ("fades" in spread) return fadedShare(spread.fades[part], share);
+  return reachedShare(step / (LEVELS - 1), share, FRONTS[spread.field]);
+}
+
 export function partLookUp(frame: RasterFrame): LookUp {
   const colour = new Float32Array(frame.from.length * LEVELS * 3);
   const relief = new Float32Array(frame.from.length * LEVELS);
   frame.from.forEach((from, part) => {
     const to = frame.to[part];
-    const dampness = changes(from, to) ? 0.64 : 0;
+    const dampness = "field" in frame.spread && changes(from, to) ? DAMPNESS[frame.spread.field] : 0;
     for (let step = 0; step < LEVELS; step += 1) {
-      const reached = reachedShare(step / (LEVELS - 1), frame.share, FRONTS[frame.field]);
+      const reached = reachedAt(frame, part, step);
       const wet = 1 - dampness * reached * (1 - reached);
       const at = part * LEVELS + step;
       relief[at] = (from.raised ? 1 - reached : 0) + (to.raised ? reached : 0);
@@ -181,7 +193,7 @@ export function partLookUp(frame: RasterFrame): LookUp {
 
 export function paintCloth(out: Uint8ClampedArray, maps: RasterMaps, frame: RasterFrame): void {
   const { colour, relief } = partLookUp(frame);
-  const field = maps.fields[frame.field];
+  const field = maps.fields["field" in frame.spread ? frame.spread.field : "soak"];
   for (let at = 0; at < maps.part.length; at += 1) {
     const key = maps.part[at] * LEVELS + field[at];
     const light = maps.shade[at] / FULL_SHADE + (relief[key] * maps.relief[at]) / 255;

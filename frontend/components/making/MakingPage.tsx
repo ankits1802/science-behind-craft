@@ -3,13 +3,11 @@ import { ChapterRail } from "@/components/editorial/ChapterRail";
 import { Plate } from "@/components/editorial/Plate";
 import { MakingObject } from "@/components/making/MakingObject";
 import { MakingReading, SaidSentence } from "@/components/making/MakingReading";
-import { MakingStep } from "@/components/making/MakingStep";
+import { DifferNotes, MakingStep } from "@/components/making/MakingStep";
 import { MAKING_SCENES } from "@/components/making/scenes";
 import { TextLink } from "@/components/ui/TextLink";
 import { photoCredit } from "@/lib/editorialText";
 import type { AsideStage, MakingView } from "@/lib/making";
-
-const NOT_TO_SCALE = "The cloth and the circle are drawings made from the cited sentences, not to scale. The circle shows one cotton fibre cut across.";
 
 function FinishedPhotograph({ view }: { view: MakingView }) {
   if (!view.picture) return null;
@@ -18,10 +16,10 @@ function FinishedPhotograph({ view }: { view: MakingView }) {
   return <Plate src={media.imageUrl} alt={media.alt} caption={caption} credit={credit} originalWidth={media.width ?? undefined} className="kv-making-photo" />;
 }
 
-function AlsoRecorded({ stages }: { stages: readonly AsideStage[] }) {
+function AlsoRecorded({ stages, kicker }: { stages: readonly AsideStage[]; kicker: string }) {
   return stages.map((stage) => (
     <section key={stage.id} className="kv-making-aside" aria-labelledby={`aside-${stage.id}`} data-testid="making-aside">
-      <p className="kicker">Beside the cloth</p>
+      <p className="kicker">{kicker}</p>
       <h2 id={`aside-${stage.id}`} className="font-headline text-h2 text-ink-1">
         {stage.name}
       </h2>
@@ -36,7 +34,7 @@ function AlsoRecorded({ stages }: { stages: readonly AsideStage[] }) {
 
 export function MakingPage({ view }: { view: MakingView }) {
   const scene = MAKING_SCENES[view.slug];
-  const beats = view.beats.map(({ id, label, surface, move, inner }) => ({ id, label, surface, move, inner }));
+  const beats = view.beats.map(({ id, label, state, move, inner }) => ({ id, label, state, move, inner }));
   const sources = view.sources.map((source, index) => ({ number: index + 1, id: source.id, source }));
   return (
     <MakingReading numbers={view.numbers} sources={view.sources}>
@@ -48,6 +46,9 @@ export function MakingPage({ view }: { view: MakingView }) {
           </p>
           <h1 className="font-headline text-h1 text-ink-1">{view.title}</h1>
           <p className="max-w-measure font-reading text-lede text-ink-2">{view.intro}</p>
+          <div className="max-w-measure">
+            <DifferNotes notes={view.differs} />
+          </div>
         </header>
         <ChapterRail chapters={beats.map(({ id, label }) => ({ id, label }))} label="Stages" />
         <div className="kv-making-body">
@@ -60,8 +61,8 @@ export function MakingPage({ view }: { view: MakingView }) {
         </div>
         <footer className="kv-making-foot">
           <FinishedPhotograph view={view} />
-          <AlsoRecorded stages={view.aside} />
-          <p className="kv-making-note">{NOT_TO_SCALE}</p>
+          <AlsoRecorded stages={view.aside} kicker={scene.words.aside} />
+          <p className="kv-making-note">{scene.words.note}</p>
           <SourcesList entries={sources} idPrefix="making-source" />
           <p>
             <TextLink href={view.craftPath}>Read the whole page on {view.craftName}</TextLink>

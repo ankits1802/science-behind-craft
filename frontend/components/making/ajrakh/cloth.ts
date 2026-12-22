@@ -1,4 +1,4 @@
-import type { ClothSample, WovenCloth } from "@/lib/makingClothRaster";
+import type { ClothSample, FadeWindow, WovenCloth } from "@/components/making/woven/clothRaster";
 
 export const CLOTH_PARTS = ["ground", "white", "black", "star", "red"] as const;
 export type ClothPart = (typeof CLOTH_PARTS)[number];
@@ -128,4 +128,6 @@ export function shapePath({ form, x, y, r }: MotifShape): string {
     .join("L")}Z`;
 }
 
-export const AJRAKH_CLOTH: WovenCloth = { units: CLOTH_UNITS, border: BORDER_UNITS, repeats: 3, sample: sampleCloth };
+const FADES: Readonly<Record<ClothPart, FadeWindow>> = { red: [0, 0.42], star: [0, 0.42], ground: [0.26, 0.7], black: [0.56, 0.94], white: [0.74, 1] };
+
+export const AJRAKH_CLOTH: WovenCloth = { units: CLOTH_UNITS, border: BORDER_UNITS, repeats: 3, sample: sampleCloth, fades: CLOTH_PARTS.map((part) => FADES[part]) };

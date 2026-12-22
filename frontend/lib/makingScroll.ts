@@ -1,6 +1,8 @@
 export const EASE_MS = 140;
 export const JUMP_BEATS = 1.5;
 export const SETTLED = 0.0015;
+const READING_SHARE = 0.85;
+const SHORTEST_RUN = 120;
 
 const clamped = (value: number): number => Math.min(1, Math.max(0, value));
 
@@ -13,6 +15,10 @@ export function makingProgress(tops: AnchorTops, line: number, run: number): num
     total += clamped(1 - (tops[index] - line) / span);
   }
   return total;
+}
+
+export function makingRun(viewport: number, line: number, held: number): number {
+  return Math.max(SHORTEST_RUN, (viewport - line - held) * READING_SHARE);
 }
 
 export function easedProgress(shown: number, target: number, elapsedMs: number): number {
@@ -30,6 +36,6 @@ export function beatPosition(progress: number, beats: number): BeatPosition {
   return { from, to: Math.min(last, from + 1), share: held - from };
 }
 
-export function nearestBeat(progress: number, beats: number): number {
-  return Math.min(Math.max(0, beats - 1), Math.max(0, Math.round(progress)));
+export function reachedBeat(progress: number, beats: number): number {
+  return Math.min(Math.max(0, beats - 1), Math.max(0, Math.floor(progress)));
 }

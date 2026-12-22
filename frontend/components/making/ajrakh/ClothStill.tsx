@@ -1,7 +1,7 @@
 import type { CSSProperties } from "react";
 
-import type { MakingSurface } from "@/lib/making";
-import { BORDER_RULES, BORDER_SHAPES, BORDER_UNITS, CELL_RULE, CELL_SHAPES, CELL_UNITS, CLOTH_UNITS, CORNER_SHIFT, shapePath, type MotifShape } from "@/lib/makingAjrakhCloth";
+import type { MakingState, MakingSurface } from "@/lib/making";
+import { BORDER_RULES, BORDER_SHAPES, BORDER_UNITS, CELL_RULE, CELL_SHAPES, CELL_UNITS, CLOTH_UNITS, CORNER_SHIFT, shapePath, type MotifShape } from "@/components/making/ajrakh/cloth";
 
 const CLOTH = "kv-ajrakh-cloth";
 const CELL = "kv-ajrakh-cell";
@@ -93,9 +93,18 @@ function surfaceStyle(surface: MakingSurface): CSSProperties {
   return Object.fromEntries(Object.entries(surface).flatMap(([part, paint]) => [[`--part-${part}`, `var(--${paint.token})`], [`--edge-${part}`, paint.raised ? "var(--ink-3)" : "transparent"]])) as CSSProperties;
 }
 
-export function ClothStill({ surface }: { surface: MakingSurface }) {
+export function ClothSwatch({ token }: { token: string }) {
   return (
-    <svg className="kv-making-cloth" viewBox={`0 0 ${CLOTH_UNITS} ${CLOTH_UNITS}`} style={surfaceStyle(surface)} aria-hidden focusable="false">
+    <svg viewBox="0 0 24 24" className="kv-making-swatch" aria-hidden focusable="false">
+      <rect width="24" height="24" fill={`var(--${token})`} />
+      <path d="M0 6H24M0 12H24M0 18H24M6 0V24M12 0V24M18 0V24" stroke="var(--ink-1)" strokeOpacity="0.16" />
+    </svg>
+  );
+}
+
+export function ClothStill({ state }: { state: MakingState }) {
+  return (
+    <svg className="kv-making-picture" viewBox={`0 0 ${CLOTH_UNITS} ${CLOTH_UNITS}`} style={surfaceStyle(state.surface)} aria-hidden focusable="false">
       <use href={`#${CLOTH}`} width={CLOTH_UNITS} height={CLOTH_UNITS} />
     </svg>
   );

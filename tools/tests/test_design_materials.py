@@ -44,7 +44,7 @@ def test_kutch_ajrakh_s_dyes_are_the_first_records_and_draw_as_the_approved_boar
     ):
         assert line in css
     kutch = [material.token for material in SYSTEM.materials if material.craft == KUTCH]
-    assert len(kutch) == 21
+    assert len(kutch) == 24
     assert kutch[:3] == ["dye-cloth", "dye-harda", "dye-harda-dry"]
     assert build(SYSTEM)["specimen"]["dye-indigo"]["material"] == {
         "craft": KUTCH,
@@ -148,3 +148,10 @@ def test_each_dye_and_pigment_the_crafts_name_is_recorded_with_the_quote_that_st
     assert any(words in quote for quote in quotes), token
     assert f"--{token}: {record.hex};" in OUTPUTS["tokens.css"]
     assert f'"{token.removeprefix("dye-")}"' in OUTPUTS["depicted_materials.py"]
+
+
+def test_the_second_round_and_the_bare_cotton_say_that_no_source_states_their_shade() -> None:
+    records = {material.token: material for material in SYSTEM.materials}
+    for token in ("dye-cotton-bare", "dye-indigo-second", "dye-madder-second"):
+        assert "No source states" in records[token].shows
+    assert not records["dye-cotton-bare"].stated

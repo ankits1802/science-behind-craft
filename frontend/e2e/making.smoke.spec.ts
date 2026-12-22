@@ -1,6 +1,8 @@
 import { mkdirSync, writeFileSync } from "node:fs";
 
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Browser, type Page } from "@playwright/test";
+
+import { makingRun } from "@/lib/makingScroll";
 
 import { contextOptions, DESKTOP, SMALL_PHONE, type Scheme, type Width } from "./production/matrix";
 import { smokeApiAddress } from "./smokeApi";
@@ -9,10 +11,15 @@ const MADE = "/crafts/Kutch-Ajrakh/made";
 const STEPS = 16;
 const SMOKE_PROJECT = "desktop";
 const FIRST_LOAD_LIMIT = 3 * 1024 * 1024;
+const FRAME_LIMIT_MS = 30;
+const FRAME_PASSES = 3;
+const STOPS = ["finished", "bare", "scouring", "myrobalan", "outline", "drying", "iron-black", "alum", "gach", "indigo-vat", "indigo-air", "washing", "red", "second-round", "sun-bleaching", "final-wash"] as const;
+const LANDSCAPE_PHONE: Width = { key: "landscape-phone", label: "Phone 740 by 360", device: "Pixel 7", viewport: { width: 740, height: 360 } };
+const SHEET: Width = { key: "print", label: "A4 sheet", device: "Desktop Chrome", viewport: { width: 794, height: 1123 } };
 const LOOKS: readonly { width: Width; scheme: Scheme; stops: readonly string[] }[] = [
-  { width: SMALL_PHONE, scheme: "light", stops: ["finished", "alum", "indigo-vat", "red"] },
-  { width: DESKTOP, scheme: "dark", stops: ["finished", "bare", "gach", "second-round"] },
-  { width: DESKTOP, scheme: "light", stops: ["myrobalan", "outline", "indigo-air"] }
+  { width: SMALL_PHONE, scheme: "light", stops: STOPS },
+  { width: DESKTOP, scheme: "light", stops: STOPS },
+  { width: DESKTOP, scheme: "dark", stops: ["finished", "bare", "second-round"] }
 ];
 
 test.beforeAll(() => {
@@ -31,15 +38,38 @@ async function sidewaysRoom(page: Page): Promise<number> {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
+const shot = (name: string): { path: string } => ({ path: test.info().outputPath(`made-${name}.png`) });
+
+async function openedMaking(browser: Browser, width: Width, scheme: Scheme): Promise<Page> {
+  const page = await (await browser.newContext(contextOptions(width, scheme))).newPage();
+  expect((await page.goto(MADE))?.status()).toBe(200);
+  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
+  return page;
+}
+
+async function halfWayTo(page: Page, stop: string): Promise<void> {
+  const place = await page.evaluate((id) => {
+    const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-step] > span[id]"));
+    const at = anchors.findIndex((anchor) => anchor.id === id);
+    const tops = anchors.slice(at - 1, at + 1).map((anchor) => anchor.getBoundingClientRect().top + window.scrollY);
+    const held = (anchors[0].parentElement?.getBoundingClientRect().top ?? 0) - anchors[0].getBoundingClientRect().top;
+    return { tops, held, line: parseFloat(getComputedStyle(anchors[0]).scrollMarginTop), viewport: window.innerHeight };
+  }, stop);
+  const [before, next] = place.tops;
+  const span = Math.min(next - before, makingRun(place.viewport, place.line, place.held));
+  await page.evaluate((top) => window.scrollTo({ top, behavior: "instant" }), next - place.line - 1 - span / 2);
+  await page.waitForTimeout(900);
+}
+
 for (const { width, scheme, stops } of LOOKS) {
   test(`the cloth stays in view and follows the stages at ${width.key} in ${scheme}`, async ({ browser }) => {
-    const context = await browser.newContext(contextOptions(width, scheme));
-    const page = await context.newPage();
+    test.setTimeout(150_000);
+    const page = await openedMaking(browser, width, scheme);
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    expect((await page.goto(MADE))?.status()).toBe(200);
     await expect(page.getByTestId("making-step")).toHaveCount(STEPS);
-    await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
+    await expect(page.locator("[data-chapter-rail]")).toHaveCSS("background-color", /^rgb\(/);
+    await page.screenshot(shot(`${width.key}-${scheme}-top`));
     for (const stop of stops) {
       await drawnAt(page, stop);
       const heading = await page.locator(`#${stop}-h`).boundingBox();
@@ -47,16 +77,53 @@ for (const { width, scheme, stops } of LOOKS) {
       expect(heading && heading.y >= 0 && heading.y + heading.height <= width.viewport.height, `${stop}'s heading is on the screen`).toBe(true);
       expect(cloth && cloth.y >= 0 && cloth.y < width.viewport.height / 2, `the cloth is in view at ${stop}`).toBe(true);
       if (width === SMALL_PHONE) expect((heading?.y ?? 0) >= (cloth?.y ?? 0) + (cloth?.height ?? 0), `${stop}'s heading is clear of the cloth`).toBe(true);
-      await page.screenshot({ path: test.info().outputPath(`made-${width.key}-${scheme}-${stop}.png`) });
-      await page.evaluate((share) => window.scrollBy(0, window.innerHeight * share), 0.62);
-      await page.waitForTimeout(900);
-      await page.screenshot({ path: test.info().outputPath(`made-${width.key}-${scheme}-${stop}-after.png`) });
+      await page.screenshot(shot(`${width.key}-${scheme}-${String(STOPS.findIndex((id) => id === stop)).padStart(2, "0")}-${stop}`));
     }
     expect(await sidewaysRoom(page)).toBeLessThanOrEqual(0);
     expect(errors).toEqual([]);
-    await context.close();
+    await page.context().close();
   });
 }
+
+test("half-way between any two stages the cloth is whole, and its caption names the stage the rail marks", async ({ browser }) => {
+  test.setTimeout(150_000);
+  for (const [width, stops] of [[SMALL_PHONE, STOPS.slice(1)], [DESKTOP, ["bare", "drying", "gach"]]] as const) {
+    const page = await openedMaking(browser, width, "light");
+    for (const stop of stops) {
+      await halfWayTo(page, stop);
+      const left = STOPS[STOPS.findIndex((id) => id === stop) - 1];
+      await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", left);
+      await expect(page.locator(`[data-chapter-rail] a[href="#${left}"]`)).toHaveAttribute("aria-current", "location");
+      await page.screenshot(shot(`${width.key}-half-${String(STOPS.findIndex((id) => id === stop)).padStart(2, "0")}-to-${stop}`));
+    }
+    await page.context().close();
+  }
+});
+
+test("on a phone held sideways the cloth stands beside the words", async ({ browser }) => {
+  const page = await openedMaking(browser, LANDSCAPE_PHONE, "light");
+  for (const stop of ["outline", "red"]) {
+    await drawnAt(page, stop);
+    const heading = await page.locator(`#${stop}-h`).boundingBox();
+    const cloth = await page.getByTestId("making-object").boundingBox();
+    expect(heading?.x ?? 0).toBeGreaterThanOrEqual((cloth?.x ?? 0) + (cloth?.width ?? 0));
+    expect((cloth?.y ?? 0) + (cloth?.height ?? 0)).toBeLessThanOrEqual(LANDSCAPE_PHONE.viewport.height);
+    await page.screenshot(shot(`${LANDSCAPE_PHONE.key}-${stop}`));
+  }
+  expect(await sidewaysRoom(page)).toBeLessThanOrEqual(0);
+  await page.context().close();
+});
+
+test("on paper every stage is a still with its words and its disagreements open", async ({ browser }) => {
+  const page = await openedMaking(browser, SHEET, "light");
+  await page.locator(".kv-making-photo").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(1500);
+  await page.emulateMedia({ media: "print" });
+  await expect(page.getByTestId("making-object")).toBeHidden();
+  await expect(page.locator(".kv-differ-body p").first()).toBeVisible();
+  await page.screenshot({ ...shot("print"), fullPage: true });
+  await page.context().close();
+});
 
 for (const [name, options] of [
   ["reduced motion", { reducedMotion: "reduce" as const }],
@@ -70,7 +137,9 @@ for (const [name, options] of [
     const stills = page.getByTestId("making-still");
     await expect(stills).toHaveCount(STEPS);
     for (let index = 0; index < STEPS; index += 1) await expect(stills.nth(index)).toBeVisible();
-    await page.screenshot({ path: test.info().outputPath(`made-${name.replace(" ", "-")}.png`), fullPage: true });
+    await page.locator(".kv-making-photo").scrollIntoViewIfNeeded();
+    await page.waitForTimeout(1500);
+    await page.screenshot({ ...shot(name.replace(" ", "-")), fullPage: true });
     await context.close();
   });
 }
@@ -89,38 +158,50 @@ test("the site's own reduced-motion switch shows the stills at once, and turning
   await context.close();
 });
 
-test("at 360 in dark no stage's heading lies under the cloth, and a slowed phone's frames are recorded", async ({ browser }) => {
-  test.setTimeout(150_000);
-  const context = await browser.newContext(contextOptions(SMALL_PHONE, "dark"));
-  const page = await context.newPage();
-  await page.goto(MADE);
-  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 30_000 });
-  const stops = await page.getByTestId("making-step").evaluateAll((steps) => steps.map((step) => step.getAttribute("data-step") ?? ""));
-  for (const stop of stops) {
+test("at 360 in dark no stage's heading lies under the cloth", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const page = await openedMaking(browser, SMALL_PHONE, "dark");
+  for (const stop of STOPS) {
     await page.evaluate((id) => document.getElementById(id)?.scrollIntoView({ behavior: "instant", block: "start" }), stop);
     await expect(page.getByTestId("making-object")).toHaveAttribute("data-beat", stop);
     const heading = await page.locator(`#${stop}-h`).boundingBox();
     const cloth = await page.getByTestId("making-object").boundingBox();
     expect(heading?.y ?? 0, `${stop}'s heading is clear of the cloth`).toBeGreaterThanOrEqual((cloth?.y ?? 0) + (cloth?.height ?? 0));
     await page.waitForTimeout(700);
-    await page.screenshot({ path: test.info().outputPath(`made-dark-phone-${stop}.png`) });
+    await page.screenshot(shot(`dark-phone-${stop}`));
   }
-  const session = await context.newCDPSession(page);
-  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
-  const frames = await page.evaluate(async () => {
+  await page.context().close();
+});
+
+async function scrolledFrames(page: Page): Promise<{ medianMs: number; slowTenthMs: number }> {
+  const gaps = await page.evaluate(async () => {
     window.scrollTo({ top: 1500, behavior: "instant" });
-    const gaps: number[] = [];
+    const found: number[] = [];
     let before = performance.now();
     for (let frame = 0; frame < 90; frame += 1) {
       window.scrollBy({ top: 24, behavior: "instant" });
       const now = await new Promise<number>((resolve) => requestAnimationFrame(() => resolve(performance.now())));
-      gaps.push(now - before);
+      found.push(now - before);
       before = now;
     }
-    return gaps.sort((a, b) => a - b);
+    return found.sort((a, b) => a - b);
   });
-  writeFileSync(test.info().outputPath("made-frames.json"), JSON.stringify({ medianMs: frames[45], slowTenthMs: frames[81] }));
-  await context.close();
+  return { medianMs: gaps[45], slowTenthMs: gaps[81] };
+}
+
+test("on a phone slowed four times a scrolled frame stays under the limit", async ({ browser }) => {
+  test.setTimeout(120_000);
+  const page = await openedMaking(browser, SMALL_PHONE, "dark");
+  const session = await page.context().newCDPSession(page);
+  await session.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  const passes: { medianMs: number; slowTenthMs: number }[] = [];
+  for (let pass = 0; pass < FRAME_PASSES; pass += 1) passes.push(await scrolledFrames(page));
+  await page.reload();
+  await expect(page.getByTestId("making-object")).toHaveAttribute("data-drawn", "true", { timeout: 60_000 });
+  const drawnMs = await page.evaluate(() => performance.now());
+  writeFileSync(test.info().outputPath("made-frames.json"), JSON.stringify({ passes, drawnMs }));
+  expect(Math.min(...passes.map((pass) => pass.medianMs))).toBeLessThan(FRAME_LIMIT_MS);
+  await page.context().close();
 });
 
 test("a stage's own link opens on that stage, by keyboard too, and the first load is light", async ({ browser }) => {

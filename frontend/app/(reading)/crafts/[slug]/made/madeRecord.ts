@@ -2,7 +2,7 @@ import { cache } from "react";
 
 import { makingView, type MakingView } from "@/lib/making";
 import { stageAfters } from "@/lib/makingRecord";
-import { makingScript } from "@/lib/makingScripts";
+import { makingScript } from "@/components/making/scripts";
 import { checkedCraftPage } from "@/lib/craftPageChecks";
 import { CRAFT_PAGE_PATH, craftPageShape } from "@/lib/craftPageContract";
 import { craftPageTag, STATIC_FETCH_TIMEOUT_MS } from "@/lib/server/readingPages";

@@ -252,6 +252,49 @@
       "shows": "Four dips, the darkest blue."
     },
     {
+      "token": "dye-cotton-bare",
+      "craft": "Kutch-Ajrakh",
+      "material": "M01",
+      "claims": [
+        "C108"
+      ],
+      "oklch": [
+        0.84,
+        0.028,
+        82
+      ],
+      "shows": "Cotton before saaj. No source states its shade.",
+      "stated": false
+    },
+    {
+      "token": "dye-indigo-second",
+      "craft": "Kutch-Ajrakh",
+      "material": "M16",
+      "claims": [
+        "C091"
+      ],
+      "oklch": [
+        0.37,
+        0.088,
+        260
+      ],
+      "shows": "Indigo after the second round, brighter and more brilliant. No source states an exact shade."
+    },
+    {
+      "token": "dye-madder-second",
+      "craft": "Kutch-Ajrakh",
+      "material": "M19",
+      "claims": [
+        "C091"
+      ],
+      "oklch": [
+        0.46,
+        0.18,
+        18
+      ],
+      "shows": "Madder after the second round, brighter and more brilliant. No source states an exact shade."
+    },
+    {
       "token": "dye-bidri-white",
       "craft": "Bidriware",
       "material": "M01",

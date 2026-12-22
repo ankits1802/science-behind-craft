@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 
 import { MakingPage } from "@/components/making/MakingPage";
 import type { MakingView } from "@/lib/making";
-import { madeParams, madePath } from "@/lib/makingScripts";
+import { madeParams, madePath } from "@/components/making/scripts";
 import { sharedPicture } from "@/lib/readingMetadata";
 import { prerenderedPages } from "@/lib/server/readingPages";
 import type { CraftParams } from "@/lib/sitePagesContract";

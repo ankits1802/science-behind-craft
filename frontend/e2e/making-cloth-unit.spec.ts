@@ -1,8 +1,10 @@
 import { expect, test } from "@playwright/test";
 
-import { AJRAKH_CLOTH, CLOTH_PARTS, sampleCloth, shapePath } from "@/lib/makingAjrakhCloth";
-import { paintCloth, rasterMaps, reachedShare, stampOrder, type PartColour } from "@/lib/makingClothRaster";
-import { beatPosition, easedProgress, JUMP_BEATS, makingProgress, nearestBeat } from "@/lib/makingScroll";
+import { AJRAKH_CLOTH, CLOTH_PARTS, sampleCloth, shapePath } from "@/components/making/ajrakh/cloth";
+import { paintCloth, rasterMaps, reachedShare, stampOrder, type PartColour } from "@/components/making/woven/clothRaster";
+import { blockAt, turnedCloth } from "@/components/making/woven/clothMoves";
+import { BLOCK_DEPTH, blockPixels } from "@/components/making/woven/printingBlock";
+import { beatPosition, easedProgress, JUMP_BEATS, makingProgress, reachedBeat } from "@/lib/makingScroll";
 
 const partAt = (u: number, v: number) => CLOTH_PARTS[sampleCloth(u, v).part];
 
@@ -40,7 +42,7 @@ test("the painted cloth is the first colour before, the second after, and each a
   const plain = (rgb: [number, number, number]): PartColour[] => CLOTH_PARTS.map(() => ({ rgb, raised: false }));
   const redIsMore = (share: number, at: number) => {
     const out = new Uint8ClampedArray(60 * 60 * 4);
-    paintCloth(out, maps, { from: plain([200, 0, 0]), to: plain([0, 0, 200]), field: "rise", share });
+    paintCloth(out, maps, { from: plain([200, 0, 0]), to: plain([0, 0, 200]), spread: { field: "rise" }, share });
     return out[at * 4] > out[at * 4 + 2];
   };
   const top = 60 * 6 + 30;
@@ -65,5 +67,37 @@ test("the cloth follows the scroll smoothly and lands at once on a far stage", (
   expect(easedProgress(1, 1 + JUMP_BEATS + 0.1, 16)).toBe(1 + JUMP_BEATS + 0.1);
   expect(beatPosition(1.25, 4)).toEqual({ from: 1, to: 2, share: 0.25 });
   expect(beatPosition(9, 4)).toEqual({ from: 3, to: 3, share: 0 });
-  expect([nearestBeat(1.4, 4), nearestBeat(1.6, 4)]).toEqual([1, 2]);
+  expect([reachedBeat(1.4, 4), reachedBeat(1.99, 4), reachedBeat(2, 4), reachedBeat(9, 4)]).toEqual([1, 1, 2, 3]);
+});
+
+test("the finished cloth unmakes evenly, the red first and the white outlines last", () => {
+  const maps = rasterMaps(AJRAKH_CLOTH, 60);
+  const plain = (value: number): PartColour[] => CLOTH_PARTS.map(() => ({ rgb: [value, value, value], raised: false }));
+  const seen = (part: (typeof CLOTH_PARTS)[number], share: number) => {
+    const out = new Uint8ClampedArray(60 * 60 * 4);
+    paintCloth(out, { ...maps, shade: maps.shade.map(() => 200) }, { from: plain(0), to: plain(200), spread: { fades: AJRAKH_CLOTH.fades }, share });
+    return [...new Set(Array.from(maps.part).flatMap((held, at) => (CLOTH_PARTS[held] === part ? [out[at * 4]] : [])))];
+  };
+  expect(seen("red", 0.45)).toEqual([200]);
+  expect(seen("ground", 0.45)).toHaveLength(1);
+  expect(seen("ground", 0.45)[0]).toBeGreaterThan(0);
+  expect(seen("ground", 0.45)[0]).toBeLessThan(200);
+  expect(seen("black", 0.45)).toEqual([0]);
+  expect([seen("white", 0.7), seen("white", 1)]).toEqual([[0], [200]]);
+});
+
+const STEPS_BETWEEN = Array.from({ length: 101 }, (_, index) => index / 100);
+
+test("the turned cloth never narrows below three fifths, and lies flat at both ends", () => {
+  expect(Math.min(...STEPS_BETWEEN.map((share) => turnedCloth(share).width))).toBeGreaterThan(0.6);
+  expect([turnedCloth(0).width, turnedCloth(1).width].map((width) => Number(width.toFixed(6)))).toEqual([1, 1]);
+});
+
+test("the printing block visits each repeat in turn, rests on it and stays on the cloth", () => {
+  const places = STEPS_BETWEEN.map((share) => blockAt(AJRAKH_CLOTH, 360, share));
+  expect(places.filter(({ x, y, side }) => x < 0 || y - side * BLOCK_DEPTH < -0.001 || x + side > 360 || y + side > 360)).toEqual([]);
+  const pressed = [0, 4, 8].map((print) => blockAt(AJRAKH_CLOTH, 360, (print + 0.5) / 9)).map(({ x, y, lift }) => [x, y, lift].map((value) => Math.round(value)));
+  expect(pressed).toEqual([[30, 30, 0], [130, 130, 0], [230, 230, 0]]);
+  const { width, height, data } = blockPixels(40, [176, 138, 95]);
+  expect([width, height, data.length]).toEqual([40, 52, 40 * 52 * 4]);
 });

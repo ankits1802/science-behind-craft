@@ -11,7 +11,7 @@ const LARGEST_ON_PHONE = 560;
 const PHONE_WIDTH = 640;
 const THEME_ATTRIBUTES = ["data-theme", "data-high-contrast"];
 
-export type DrawnBeat = Pick<BeatView, "surface" | "move">;
+export type DrawnBeat = Pick<BeatView, "state" | "move">;
 
 function rasterSize(canvas: HTMLCanvasElement): number {
   const wanted = Math.round(canvas.clientWidth * Math.min(2, window.devicePixelRatio || 1));
@@ -20,7 +20,7 @@ function rasterSize(canvas: HTMLCanvasElement): number {
 
 function drawAt(painter: ScenePainter, beats: readonly DrawnBeat[], progress: number): void {
   const { from, to, share } = beatPosition(progress, beats.length);
-  painter.draw({ from: beats[from].surface, to: beats[to].surface, move: beats[to].move, share });
+  painter.draw({ from: beats[from].state, to: beats[to].state, move: beats[to].move, share });
 }
 
 export function useScenePainter(canvas: RefObject<HTMLCanvasElement | null>, scene: MakingScene, beats: readonly DrawnBeat[], on: boolean) {

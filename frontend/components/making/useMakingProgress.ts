@@ -2,9 +2,7 @@
 
 import { useEffect, useRef } from "react";
 
-import { easedProgress, makingProgress } from "@/lib/makingScroll";
-
-const READING_SHARE = 0.85;
+import { easedProgress, makingProgress, makingRun } from "@/lib/makingScroll";
 
 function measuredProgress(ids: readonly string[]): number {
   const anchors = ids.flatMap((id) => document.getElementById(id) ?? []);
@@ -13,10 +11,10 @@ function measuredProgress(ids: readonly string[]): number {
   const line = parseFloat(getComputedStyle(first).scrollMarginTop) || 0;
   const tops = anchors.map((anchor) => anchor.getBoundingClientRect().top);
   const held = (first.parentElement?.getBoundingClientRect().top ?? tops[0]) - tops[0];
-  return makingProgress(tops, line + 1, Math.max(120, (window.innerHeight - line - held) * READING_SHARE));
+  return makingProgress(tops, line + 1, makingRun(window.innerHeight, line, held));
 }
 
-export function useMakingProgress(ids: readonly string[], on: boolean, onProgress: (progress: number) => void): void {
+export function useMakingProgress(ids: readonly string[], on: boolean, onProgress: (shown: number, target: number) => void): void {
   const listener = useRef(onProgress);
   useEffect(() => {
     listener.current = onProgress;
@@ -31,7 +29,7 @@ export function useMakingProgress(ids: readonly string[], on: boolean, onProgres
       const target = measuredProgress(ids);
       shown = easedProgress(shown, target, Math.min(100, now - before));
       before = now;
-      listener.current(shown);
+      listener.current(shown, target);
       if (shown !== target) frame = requestAnimationFrame(step);
     };
     const schedule = () => {
@@ -39,7 +37,7 @@ export function useMakingProgress(ids: readonly string[], on: boolean, onProgres
       before = performance.now();
       frame = requestAnimationFrame(step);
     };
-    listener.current(shown);
+    listener.current(shown, shown);
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
     return () => {

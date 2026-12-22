@@ -2,12 +2,9 @@ import type { CraftPage, PageClaim, PagePlate, PageSource } from "@/lib/craftPag
 import type { PageStage } from "@/lib/craftPageProcess";
 import type { Citation } from "@/lib/types";
 
-export const MAKING_MOVES = ["still", "rise", "fall", "stamp", "soak", "turn", "rinse"] as const;
-export const BARE_TOKEN = "making-bare";
 export const NO_COLOUR = "The sources give no colour for this stage, so the drawing keeps the colours the last one left.";
 export const UNNUMBERED_STAGE = "Recorded without a stage number";
 
-export type MakingMove = (typeof MAKING_MOVES)[number];
 export type MakingPaint = { parts: readonly string[]; token: string; name: string; claim: string; raised?: boolean };
 export type MakingInner = { place: string; marks: Readonly<Record<string, string>>; claims: readonly string[] };
 export type MakingBeat = {
@@ -17,7 +14,8 @@ export type MakingBeat = {
   start?: "finished" | "bare";
   kicker?: string;
   heading?: string;
-  move: MakingMove;
+  move: string;
+  form?: string;
   paints: readonly MakingPaint[];
   raises?: readonly string[];
   lowers?: readonly string[];
@@ -26,10 +24,19 @@ export type MakingBeat = {
   inner: MakingInner | null;
   colourNote?: string;
 };
-export type MakingScript = { slug: string; title: string; intro: string; parts: readonly string[]; beats: readonly MakingBeat[] };
+export type MakingScript = {
+  slug: string;
+  title: string;
+  intro: string;
+  about: readonly string[];
+  bare: string;
+  parts: readonly string[];
+  beats: readonly MakingBeat[];
+};
 
 export type PartPaint = { token: string; raised: boolean };
 export type MakingSurface = Readonly<Record<string, PartPaint>>;
+export type MakingState = { surface: MakingSurface; form: string | null };
 export type SaidFact = { id: string; text: string; citations: Citation[] };
 export type StageAfters = Readonly<Record<string, { text: string; citations: Citation[] }>>;
 export type ColourEntry = { token: string; name: string; citations: Citation[] };
@@ -47,8 +54,8 @@ export type BeatView = {
   colours: ColourEntry[];
   colourNote: string | null;
   differs: DifferNote[];
-  move: MakingMove;
-  surface: MakingSurface;
+  move: string;
+  state: MakingState;
   inner: MakingInner | null;
 };
 export type AsideStage = { id: string; name: string; said: SaidFact[] };
@@ -58,6 +65,7 @@ export type MakingView = {
   craftPath: string;
   title: string;
   intro: string;
+  differs: DifferNote[];
   beats: BeatView[];
   aside: AsideStage[];
   picture: PagePlate | null;
@@ -90,12 +98,25 @@ function firstBeatOf(script: MakingScript, stage: string): string | undefined {
   return script.beats.find((beat) => beat.stage === stage)?.id;
 }
 
-function differNotes(reading: Reading, beat: MakingBeat, stage: PageStage | null): DifferNote[] {
-  if (!stage || lastBeatOf(reading.script, stage.id) !== beat.id) return [];
+function ownFacts(beat: MakingBeat): string[] {
+  return [...beat.said, ...beat.inside, ...beat.paints.map((paint) => paint.claim)];
+}
+
+function toldFacts(script: MakingScript, beat: MakingBeat): string[] {
+  if (beat.stage === null) return ownFacts(beat);
+  return script.beats.filter((entry) => entry.stage === beat.stage).flatMap(ownFacts);
+}
+
+function differsAbout(reading: Reading, facts: readonly string[], keys: readonly string[] = []): DifferNote[] {
   return reading.page.sourcesDiffer
-    .filter((row) => stage.differ.includes(row.key) || row.claimIds.some((id) => stage.claimIds.includes(id)))
+    .filter((row) => keys.includes(row.key) || row.claimIds.some((id) => facts.includes(id)))
     .map((row) => ({ key: row.key, about: row.about, readings: saidFacts(reading.claims, row.claimIds) }))
     .filter((note) => note.readings.length > 1);
+}
+
+function differNotes(reading: Reading, beat: MakingBeat, stage: PageStage | null): DifferNote[] {
+  if (stage && lastBeatOf(reading.script, stage.id) !== beat.id) return [];
+  return differsAbout(reading, [...toldFacts(reading.script, beat), ...(stage?.claimIds ?? [])], stage?.differ);
 }
 
 function unplacedClaims(reading: Reading, beat: MakingBeat, stage: PageStage | null, shown: readonly DifferNote[]): string[] {
@@ -131,7 +152,7 @@ function colourEntries(reading: Reading, paints: readonly MakingPaint[]): Colour
   return paints.map((paint) => ({ token: paint.token, name: paint.name, citations: reading.claims.get(paint.claim)?.citations ?? [] }));
 }
 
-function beatView(reading: Reading, beat: MakingBeat, surface: MakingSurface): BeatView | null {
+function beatView(reading: Reading, beat: MakingBeat, state: MakingState): BeatView | null {
   const stage = reading.page.process.stages.find((entry) => entry.id === beat.stage) ?? null;
   if (beat.stage && !stage) return null;
   const differs = differNotes(reading, beat, stage);
@@ -154,13 +175,13 @@ function beatView(reading: Reading, beat: MakingBeat, surface: MakingSurface): B
     colourNote: beat.colourNote ?? (colours.length === 0 && !after ? NO_COLOUR : null),
     differs,
     move: beat.move,
-    surface,
+    state,
     inner: heldInner
   };
 }
 
-export function bareSurface(parts: readonly string[]): MakingSurface {
-  return Object.fromEntries(parts.map((part) => [part, { token: BARE_TOKEN, raised: false }]));
+export function bareSurface({ parts, bare }: Pick<MakingScript, "parts" | "bare">): MakingSurface {
+  return Object.fromEntries(parts.map((part) => [part, { token: bare, raised: false }]));
 }
 
 export function paintedSurface(before: MakingSurface, beat: MakingBeat, paints: readonly MakingPaint[]): MakingSurface {
@@ -172,16 +193,24 @@ export function paintedSurface(before: MakingSurface, beat: MakingBeat, paints: 
 }
 
 export function beatSurfaces(script: MakingScript, stated: (beat: MakingBeat) => readonly MakingPaint[], shown: (beat: MakingBeat) => boolean): MakingSurface[] {
-  let current = bareSurface(script.parts);
+  let current = bareSurface(script);
   const surfaces = script.beats.map((beat) => {
-    if (beat.start === "bare") current = bareSurface(script.parts);
+    if (beat.start === "bare") current = bareSurface(script);
     else if (!beat.start && shown(beat)) current = paintedSurface(current, beat, stated(beat));
     return current;
   });
   return script.beats.map((beat, index) => (beat.start === "finished" ? current : surfaces[index]));
 }
 
-function shownFacts(beats: readonly BeatView[], aside: readonly AsideStage[]): Citation[] {
+export function beatForms(script: MakingScript): (string | null)[] {
+  let current: string | null = null;
+  return script.beats.map((beat) => {
+    current = beat.form ?? current;
+    return current;
+  });
+}
+
+function shownFacts(differs: readonly DifferNote[], beats: readonly BeatView[], aside: readonly AsideStage[]): Citation[] {
   const inBeats = beats.flatMap((beat) => [
     ...beat.timing.flatMap((fact) => fact.citations),
     ...beat.said.flatMap((fact) => fact.citations),
@@ -190,7 +219,8 @@ function shownFacts(beats: readonly BeatView[], aside: readonly AsideStage[]): C
     ...beat.colours.flatMap((entry) => entry.citations),
     ...beat.differs.flatMap((note) => note.readings.flatMap((fact) => fact.citations))
   ]);
-  return [...inBeats, ...aside.flatMap((stage) => stage.said.flatMap((fact) => fact.citations))];
+  const inIntro = differs.flatMap((note) => note.readings.flatMap((fact) => fact.citations));
+  return [...inIntro, ...inBeats, ...aside.flatMap((stage) => stage.said.flatMap((fact) => fact.citations))];
 }
 
 function numberedSources(page: CraftPage, citations: readonly Citation[]): Pick<MakingView, "numbers" | "sources"> {
@@ -212,17 +242,20 @@ export function makingView(page: CraftPage, script: MakingScript, afters: StageA
   const reading: Reading = { page, script, afters, claims, placed: placedClaims(script) };
   const stages = new Set(page.process.stages.map((stage) => stage.id));
   const surfaces = beatSurfaces(script, (beat) => statedPaints(reading, beat), (beat) => beat.stage === null || stages.has(beat.stage));
-  const beats = script.beats.flatMap((beat, index) => beatView(reading, beat, surfaces[index]) ?? []);
+  const forms = beatForms(script);
+  const beats = script.beats.flatMap((beat, index) => beatView(reading, beat, { surface: surfaces[index], form: forms[index] }) ?? []);
   const aside = asideStages(reading);
+  const differs = differsAbout(reading, script.about);
   return {
     slug: script.slug,
     craftName: page.craft.name,
     craftPath: page.craft.path,
     title: script.title,
     intro: script.intro,
+    differs,
     beats,
     aside,
     picture: page.masthead.picture,
-    ...numberedSources(page, shownFacts(beats, aside))
+    ...numberedSources(page, shownFacts(differs, beats, aside))
   };
 }
