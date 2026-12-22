@@ -1,6 +1,6 @@
 # Bidriware: research lane C, the living workshop (keys `bdr-c-`)
 
-23 December 2026, first wave, in progress. 40 facts sent. Every statement came back STATED from the statement check before it was sent. The keys carry the gap number, with `bdr-c-` before them.
+23 December 2026, first wave, in progress. 66 facts sent. Every statement came back STATED from the statement check before it was sent. The keys carry the gap number, with `bdr-c-` before them.
 
 ## Sent
 
@@ -46,5 +46,31 @@
 | g68-11 | G68 | SOCIETY | NewsMeter | #makers fig-next | Quadri: a son of 30 has taken up the profession. | `c8e16369-130d-482e-8533-93629439d110` | queued |
 | g67-02 | G67 | HEALTH | Ujjal Dey | #body fig-exposure | Abdul Bari claimed that they never get any health issues from the dust or fumes. | `b37df76e-efc2-4682-ac05-ea5d1ef93ec8` | queued |
 | g74-01 | G74 | BOTANY | Homo Faber | #casting fig-flask | Mohammed Abdul Bari: the mould is the hardest stage; soil, castor oil and resin must bind perfectly. | `5ccacb91-cd32-40d9-a6e2-a70787465e3d` | queued |
+| g75-02 | G75 | ECOLOGY | Gulf 2022 | #soil fig-no-fort | The fort's authorities restrict access, fearing damage; makers have found ways round. | `8db40136-13fd-42fc-ac3d-20a5b082e41e` | queued |
+| g68-04 | G68 | SOCIETY | DH 2015 | #makers fig-hands | Four kinds of artisan: moulder, designer, engraver, inlay artist; many women inlay. | `52e970d9-6c1d-46f4-92b5-69c9e8155253` | queued |
+| g52-02 | G52 | PROCESS | DH 2015 | #black fig-lifted | Small articles are dipped in the paste; large ones are heated and the paste is rubbed on. | `f8cd0ada-7278-4c5f-b606-9478177e4ea0` | queued |
+| g71-08 | G71 | SOCIETY | Gulf 2022 | #makers fig-makers-count | Around 150 registered artisans in Bidar, only a handful of them masters. | `951d363a-ce9c-4136-996d-1ee4cd4b905b` | queued |
+| g68-12 | G68 | DESIGN | Gulf 2022 | #work fig-now | The family of MA Rauf Siddiqui uses software such as Autocad for patterns. | `ec346a90-1006-4255-9140-c95e3f617bf1` | queued |
+| g68-13 | G68 | SOCIETY | Homo Faber | #makers fig-next, fig-words | Mohammed Abdul Bari studied electronics; at 16 a shortage of artisans pulled Bari into the workshop. | `ac4b8f0c-e045-4e34-a96e-7a10d9a12684` | queued |
+| g68-14 | G68 | DESIGN | Homo Faber | #work fig-now | Bari and his father spent four months on Bidri tiles for Bengaluru's international airport. | `4e73d19d-44e3-44ee-9e5c-d924b7eab34e` | queued |
+| g66-03 | G66 | PROCESS | Homo Faber | #market fig-real | Bari: the cuts must be sharp, the silver flush and the blackening even. | `1f801c73-18da-40fd-a92b-6744dcddff53` | queued |
+| g54-03 | G54 | SOCIETY | Ujjal Dey | #soil fig-taste | The right soil gives a tingling sensation, unlike ordinary soils. | `27985e69-2e22-4838-a5d7-942423a922a3` | queued |
+| g52-03 | G52 | PROCESS | Ujjal Dey | #black fig-lifted | The bath also works at room temperature, but slower and less dark. | `ccf77e54-93e9-4b1f-b7fe-f04d5242230f` | queued |
+| g68-15 | G68 | SOCIETY | Ujjal Dey | #makers fig-hands | Each worker of Mr. Rauf is an expert in only one step. | `d66d85dd-eec3-4455-8bc7-5ec058a8ec92` | queued |
+| g68-16 | G68 | SOCIETY | Ujjal Dey | #makers fig-words | Lakshmi Amma, an award-winning maker, works 12 hours a day with her son. | `b95756bd-43ee-477a-b974-44650bed4e8a` | queued |
+| g75-03 | G75 | POLICY | Arts Illustrated | #soil fig-no-fort | A whisper at Mohammed Rauf's studio: they have to get the mud without the ASI security seeing. | `2da2afaf-242f-4c7b-b19a-6b4dbeb7d360` | queued |
+| g75-04 | G75 | GEOLOGY | Arts Illustrated | #soil fig-no-fort, #sources fig-differ | Arjun Narne asks where the Persians got their soil, if Bidar's is unique. | `d2cbed89-e16f-4cf9-b537-d265cdb04b49` | queued |
+| g75-05 | G75 | SOCIETY | Arts Illustrated | #soil fig-no-fort | Mohammed Kareemuddin recalls a group who moved to Aurangabad; it did not work like that. | `0eee4ee7-b99d-425e-8e29-b3c910803e9c` | queued |
+| g68-19 | G68 | SOCIETY | Arts Illustrated | #makers fig-next, fig-words | Rauf: the showroom lane used to have many studios; now only old men. | `57cc6f8e-6411-4bc5-8c5b-c1fc031b291c` | queued |
+| g71-10 | G71 | SOCIETY | IJSREM 2025 | #makers fig-hands | Of 144 artisans surveyed, 93.75 per cent men and 6.25 per cent women. | `7f7d793e-6f1b-4f71-b9e5-9357f76ae14e` | queued |
+| g71-11 | G71 | SOCIETY | IJSREM 2025 | #makers fig-next | 84.03 per cent had no formal education. | `d98901e2-9b99-4bb8-88ef-1c0c85f4b6f0` | queued |
+| g68-17 | G68 | ECONOMICS | IJSREM 2025 | #makers fig-next | After the pandemic 22.22 per cent earned below 5,000 a month and 44.46 per cent 5,000 to 10,000. | `1562f96d-3d91-4865-930e-76a2b31aee7c` | queued |
+| g64-05 | G64 | ECONOMICS | IJSREM 2025 | #market fig-silver | 80.56 per cent faced a raw material problem after the pandemic; demand had fallen. | `76dfe08f-dbc7-4f54-ac65-51503c9ae3f3` | queued |
+| g68-18 | G68 | ECONOMICS | Sahapedia | #makers fig-words | M.A. Rauf: orders to deliver over the next two years, even if he took no more. | `1d34ebd6-9e59-4e0a-90d2-0aebde8f6be2` | queued |
+| g49-01 | G49 | HISTORY | Sahapedia | #work fig-table | Jagdish Mittal first met bidri in 1951, sold as discarded household goods on a Hyderabad footpath. | `78828576-0816-4494-93ea-4dbe6c45d04d` | queued |
+| g49-02 | G49 | HISTORY | Sahapedia | #work fig-table | Mittal puts those sales down to the abolition of the zamindari system. | `06321fcb-5c18-4de4-85e8-5aa2244cdc13` | queued |
+| g49-03 | G49 | SOCIETY | Sahapedia | #work fig-table, fig-now | Mr Sajjat: a common gift in Hyderabad, when shirt buttons and cufflinks were in fashion. | `55d15994-1d4f-4d5e-a0dd-1af1e7d238c1` | queued |
+| g64-06 | G64 | DESIGN | Sahapedia | #market fig-silver | Articles today mostly have wire work, which cuts cost and time. | `96f32635-5286-4b66-b984-744fe33c2171` | queued |
+| g68-20 | G68 | ECONOMICS | IJSREM 2025 | #makers fig-next | Low pay named the main cause of the fall in artisans. | `fd62377e-eb3d-4f27-85a2-d45e4ff707db` | queued |
 
 
