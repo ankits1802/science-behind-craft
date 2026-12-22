@@ -105,18 +105,20 @@ for (const width of WIDTHS) {
     await still.context().close();
     const printed = await opened(browser, width, "light");
     await openMoment(printed, PHOTOS[0]);
+    await printed.evaluate(() => window.dispatchEvent(new Event("beforeprint")));
     await printed.emulateMedia({ media: "print" });
+    await expect(hero(printed).getByRole("list").getByRole("button").last()).toHaveAttribute("aria-pressed", "true");
     await keep(printed, testInfo, `${PHOTOS[0]}-${width.viewport.width}-print`);
     await printed.context().close();
     const bare = await opened(browser, width, "light", { javaScriptEnabled: false });
     const pictures: string[] = [];
     bare.on("request", (request) => {
-      if (request.resourceType() === "image") pictures.push(new URL(request.url()).pathname);
+      if (request.resourceType() === "image") pictures.push(decodeURIComponent(request.url()));
     });
     await bare.goto("/");
     if (await hero(bare).getAttribute("data-moment")) {
-      expect(pictures.filter((path) => path.startsWith("/monographs/"))).toHaveLength(1);
-      expect(pictures.filter((path) => path.startsWith("/landing/"))).toEqual([]);
+      expect(pictures.filter((path) => path.includes("/monographs/"))).toHaveLength(1);
+      expect(pictures.filter((path) => path.includes("/landing/"))).toEqual([]);
     }
     await keep(bare, testInfo, `${(await hero(bare).getAttribute("data-moment")) ?? "Kutch-Ajrakh"}-${width.viewport.width}-no-script`);
     await bare.context().close();

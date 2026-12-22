@@ -1,9 +1,3 @@
-"""Write the craft pages the smoke run serves for the landing's moments.
-
-Reads the moments and their fact ids from momentList.ts, fetches each craft's published page and
-keeps only what a moment reads, so a new moment needs its entry there and one run of this script.
-"""
-
 from __future__ import annotations
 
 import json
@@ -25,8 +19,19 @@ CURATION = uuid.uuid5(uuid.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8"), "craft-
 SLUG = re.compile(r'slug: "([^"]+)"')
 CLAIM = re.compile(r'claimId: "([0-9a-f-]{36})"')
 EMPTIED = (
-    "lede", "sameFamily", "events", "environment", "sourcesDiffer", "places", "communities",
-    "glossary", "pictures", "openQuestions", "voices", "fieldPhotos", "chapters",
+    "lede",
+    "sameFamily",
+    "events",
+    "environment",
+    "sourcesDiffer",
+    "places",
+    "communities",
+    "glossary",
+    "pictures",
+    "openQuestions",
+    "voices",
+    "fieldPhotos",
+    "chapters",
 )
 
 

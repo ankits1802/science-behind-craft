@@ -7,6 +7,7 @@ export type PlayAction =
   | { type: "still" }
   | { type: "start" }
   | { type: "release" }
+  | { type: "settle"; at: number }
   | { type: "tick"; count: number }
   | { type: "choose"; at: number }
   | { type: "toggle"; motion: boolean; count: number };
@@ -34,6 +35,8 @@ export function played(state: PlayState, action: PlayAction): PlayState {
       return state.started ? state : { ...state, at: 0, started: true };
     case "release":
       return state.held ? { ...state, held: false } : state;
+    case "settle":
+      return { ...state, at: action.at, started: true, wanted: false };
     case "tick": {
       const at = nextStop(state.at, action.count);
       return state.once && at === action.count - 1 ? { ...state, at, wanted: false } : { ...state, at };

@@ -50,11 +50,15 @@ export function PhotoHero({ titleId, moment, lead, days }: { titleId: string; mo
               family={moment.family ?? undefined}
               name={moment.name}
               nameId="landing-specimen"
-              sentence={moment.sentences.map((sentence) => (
-                <span key={sentence.id} className="kv-moment-sentence" data-current={sentence.id === step.sentenceId ? "" : undefined}>
-                  <CitedText sentence={sentence} cite={cite} />
+              sentence={
+                <span className="kv-moment-sentences">
+                  {moment.sentences.map((sentence) => (
+                    <span key={sentence.id} className="kv-moment-sentence" data-current={sentence.id === step.sentenceId ? "" : undefined}>
+                      <CitedText sentence={sentence} cite={cite} />
+                    </span>
+                  ))}
                 </span>
-              ))}
+              }
               place={moment.place ?? undefined}
               credit={<span className="kv-moment-label-credit">{credit}</span>}
               className="kv-hero-label"

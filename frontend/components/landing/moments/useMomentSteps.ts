@@ -18,7 +18,13 @@ export function useMomentSteps(count: number, watched: RefObject<HTMLElement | n
   const play = usePlayInView(count, count - 1, watched, beat, { once: true, held: true });
   const [armed, setArmed] = useState(false);
   const [ready, setReady] = useState(false);
-  const { release } = play;
+  const { release, settle } = play;
+
+  useEffect(() => {
+    const finished = () => settle(count - 1);
+    window.addEventListener("beforeprint", finished);
+    return () => window.removeEventListener("beforeprint", finished);
+  }, [count, settle]);
 
   useEffect(() => {
     let live = true;

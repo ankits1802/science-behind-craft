@@ -11,7 +11,7 @@ import { ENGLISH } from "@/lib/answerLanguages";
 export const NO_CITATIONS: CitationLookup = { numbers: new Map(), sourcesById: new Map() };
 
 export function stillPlay(at: number, playing = false, motion = false): PlayInView {
-  return { at, playing, motion, choose: () => undefined, release: () => undefined, toggle: () => undefined };
+  return { at, playing, motion, choose: () => undefined, release: () => undefined, settle: () => undefined, toggle: () => undefined };
 }
 
 export function withReading(child: ReactElement, lookup: CitationLookup = NO_CITATIONS): string {

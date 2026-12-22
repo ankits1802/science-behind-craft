@@ -11,6 +11,7 @@ export type PlayInView = {
   motion: boolean;
   choose: (at: number) => void;
   release: () => void;
+  settle: (at: number) => void;
   toggle: () => void;
 };
 
@@ -55,5 +56,7 @@ export function usePlayInView(count: number, rest: number, watched: RefObject<El
 
   const release = useCallback(() => dispatch({ type: "release" }), []);
 
-  return { at: state.at, playing, motion: state.motion, choose, release, toggle };
+  const settle = useCallback((at: number) => dispatch({ type: "settle", at }), []);
+
+  return { at: state.at, playing, motion: state.motion, choose, release, settle, toggle };
 }

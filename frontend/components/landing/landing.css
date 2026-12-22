@@ -284,17 +284,29 @@
     background-size: 100% 100%;
   }
 
-  .kv-moment-sentence {
-    display: block;
-    color: var(--ink-2);
+  .kv-moment-sentences {
+    display: grid;
   }
 
-  .kv-moment-sentence + .kv-moment-sentence {
-    margin-top: 6px;
+  .kv-moment-sentence {
+    display: block;
+    grid-area: 1 / 1;
+    visibility: hidden;
   }
 
   .kv-moment-sentence[data-current] {
-    color: var(--ink-1);
+    visibility: visible;
+  }
+
+  @media print, (scripting: none) {
+    .kv-moment-sentence {
+      grid-area: auto;
+      visibility: visible;
+    }
+
+    .kv-moment-sentence + .kv-moment-sentence {
+      margin-top: 6px;
+    }
   }
 
   .kv-moment-layer {
@@ -332,6 +344,7 @@
 
   @media print {
     .kv-moment-layer {
+      transition: none !important;
       opacity: 0;
     }
 
@@ -367,6 +380,10 @@
     padding: 8px 8px 0;
     border-radius: var(--radius-card);
     background-color: color-mix(in srgb, var(--photo-focus-ring) 72%, transparent);
+  }
+
+  .kv-hero[data-moment] .kv-moment-days {
+    background-color: transparent;
   }
 
   .kv-moment-links {
@@ -431,7 +448,7 @@
     .kv-moment-card {
       display: flex;
       width: 100%;
-      max-width: min(600px, max(420px, calc((100svh - 540px) * var(--kv-ratio))));
+      max-width: min(600px, max(420px, calc((100svh - 560px) * var(--kv-ratio))));
       flex-direction: column;
     }
 
@@ -447,7 +464,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-end;
+      justify-content: center;
       column-gap: 16px;
       padding-top: 4px;
       padding-bottom: 4px;
