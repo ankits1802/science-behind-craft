@@ -1,8 +1,8 @@
 # Bidriware: research lane C, the living workshop (keys `bdr-c-`)
 
-23 December 2026, first wave, finished. 113 facts sent: 98 published, 13 refused, 2 waiting for a reviewer. The keys carry the gap number, with `bdr-c-` before them.
+23 December 2026, first wave, finished. 114 facts sent: 99 published, 13 refused, 2 waiting for a reviewer. The keys carry the gap number, with `bdr-c-` before them.
 
-Every claim was tested against its quotes with read_source's statement check before it was sent, often several facts' claims in one grouped statement. In ten facts the final wording or quotes differ a little from the tested ones and were not tested again: g51-03, g55-01, g58-02, g58-08, g58-12, g59-01, g67-03, g68-25, g71-12 and g74-04.
+Every claim but the one named under Refused was tested against its quotes with read_source's statement check before it was sent, often several facts' claims in one grouped statement. In ten facts the final wording or quotes differ a little from the tested ones and were not tested again: g51-03, g55-01, g58-02, g58-08, g58-12, g59-01, g67-03, g68-25, g71-12 and g74-04.
 
 Two source titles were typed from memory and are not the works' own: "Ancient artworks of Bidar: Bidriware (The National)" should be "Ancient artworks: Bindari bidriware", and "Ground Water Information Booklet, Bidar District, Karnataka (Central Ground Water Board, 2012)" is a description. The lead may correct both on the sources.
 
@@ -123,6 +123,7 @@ Two source titles were typed from memory and are not the works' own: "Ancient ar
 | g58-12 | G58 | PROCESS | Census monograph | #bench fig-wire | Drawn wire is heated on a charcoal hearth and beaten slightly to keep its size. | `7ed8a3c6-cec8-40f4-a071-d01acc55f484` | refused |
 | g69-03 | G69 | SOCIETY | Census monograph | #makers fig-hands | Hyderabad societies: from 9 a.m., Friday off, paid overtime at night and on holidays. | `0204e23e-a5ce-4db9-b2fd-55294ced8fd0` | published |
 | g49-04 | G49 | HISTORY | Census monograph | #makers | It is said that a few expert craftsmen went to Pakistan at partition and set up works. | `d6a10464-eff9-4460-a956-d321597d688e` | published |
+| g58-13 | G58 | PROCESS | Census monograph | #bench fig-wire | g58-12 sent again with only its tested quotes: drawn wire heated on a charcoal hearth and beaten slightly to keep its size. | `3f85e3b0-fad3-4ab4-8bdb-986a49f6e45a` | published |
 
 ## Facts by chapter
 
@@ -137,7 +138,7 @@ Each fact is counted once, at its first chapter. The target is the chapter's sen
 | `#why` | 1 | 0 | 34 |
 | `#soil` | 11 | 9 | 61 |
 | `#casting` | 6 | 4 | 28 |
-| `#bench` | 4 | 1 | 50 |
+| `#bench` | 5 | 2 | 50 |
 | `#tools` | 4 | 4 | 20 |
 | `#keeping` | 1 | 1 | 34 |
 | `#bidar` | 4 | 4 | 62 |
@@ -193,9 +194,10 @@ About 23 works not cited for Bidriware before this lane: Deccan Herald 2011, 201
 
 ## Refused and waiting
 
-- **Refused**, all by the NOVELTY gate and none for a missing quote: g49-02, g53-02, g54-04, g57-01, g57-02, g58-05, g64-06, g67-03, g68-04, g72-08, g75-04. For g67-03 (eye trouble), g53-02 (sunlight and nitrate) and g68-04 (four kinds of artisan, women as inlayers) the gate's own reason says the detail is new, so a reviewer may want to look at them. They were not sent again. From this lane `fig-exposure` has only the maker's denial until eye trouble is accepted.
+- **Refused by the QUOTES gate**: g58-12, for one quote that had not been checked. Its fact went again as g58-13 with the checked quotes.
+- **Refused by the NOVELTY gate**: g49-02, g53-02, g54-04, g56-03, g57-01, g57-02, g58-05, g64-06, g67-03, g68-04, g72-08, g75-04. For g67-03 (eye trouble), g53-02 (sunlight and nitrate) and g68-04 (four kinds of artisan, women as inlayers) the gate's own reason says the detail is new, so a reviewer may want to look at them. They were not sent again. From this lane `fig-exposure` has only the maker's denial until eye trouble is accepted.
 - **Waiting**: g56-01 (the quote names the musa but does not call it a crucible) and g57-03 (patterns kept "in the workshops", not tied to Rauf's).
-- The 14 census facts were sent in the places left by these, so that the wave stays within 100 facts that can stand.
+- The census facts were sent in the places left by the first 99's refusals, so that the wave stays within 100 published facts.
 
 ## Drafts left for a second wave
 
