@@ -1,6 +1,12 @@
 # Bidriware: research lane A, the laboratory (keys `bdr-a-`)
 
-22 December 2026. Wave 1 sent in five batches: 99 fact proposals, none refused at intake, still in the shared queue when this was written. Outcomes seen so far: `g08-01`, `g08-05` and `g03-01` published. All the others are unread: check each with `get_proposal`. This account's facts are approved at once when the gates pass, so no second reader has seen them.
+22 December 2026. Wave 1 sent in five batches: 99 fact proposals, none refused at intake, still in the shared queue when this was written. 18 outcomes seen: 14 published, 2 waiting for a reviewer, 2 refused (table below). The other 81 are unread: check each with `get_proposal`. This account's facts are approved at once when the gates pass, so no second reader has seen the published ones.
+
+| Outcome | Keys (claim ids) |
+|---|---|
+| Published | `g03-01` (`1c2ec800`), `g08-01` (`a54d3409`), `g08-02` (`67f51d1a`), `g08-03` (`9eaddc25`), `g08-04` (`56fef9d7`), `g08-05` (`9f1f3308`), `g09-01` (`5a28f77b`), `g10-01` (`2e906c8d`), `g10-02` (`b4b2585b`), `g10-03` (`ab94cf52`), `g10-04` (`eb4c1d22`), `g10-08` (`8cc41f0e`), `g19-01` (`09f2cc25`), `g21-01` (`0bfaf08e`) |
+| Waiting | `g10-05` (`9bc9dc34`): SUPPORT, the sentence says "no elements" and its quotes hold no plain negation. `g10-07` (`5a403930`): SUPPORT, no quote says the finds were by X-ray fluorescence. Both need a better quote or a narrower sentence |
+| Refused | `g08-06`: NOVELTY, too general; drop it. `g10-06` ("still a mystery"): SUPPORT (no quote says box and disc, or that it is a journal paper) and NOVELTY. It is the page's firmest open verdict, so send it again, narrowed |
 
 ## What the sources say on why bidri is black
 
@@ -49,7 +55,7 @@ Already held and quoted again: Varma's thesis, Rolla 2023, RUHS 2024, the 1987 a
 | g06-03 | PHYSICS | Varma | #black fig-surface | At the start of the bath a bidri alloy's measured potential is close to zinc's, and it moves toward copper's as zinc dissolves and the surface grows richer in copper. | `e1645c1b-d24c-4d28-89f2-edeefb9002d5` |
 | g06-04 | PHYSICS | Varma | #black fig-surface | A bidri alloy sample dipped in ammonium chloride and potassium nitrate settled at a constant voltage near -650 to -680 millivolts, where the reaction is stable. | `f4a49355-898b-46ae-9cf9-6071cd692aba` |
 | g06-05 | CHEMISTRY | Varma | #black fig-surface | For a laboratory substitute for Bidri sand, the reaction rate came out at about 0.1 amperes per square centimetre by polarisation and 0.27 by weight loss. | `10e5f4a4-79d3-40c5-a596-056d69624fce` |
-| g06-06 | CHEMISTRY | Varma | #black fig-surface | When bidri alloy samples were left in a substitute bath at 80 °C for 5, 10, 15 and 20 minutes, the surface turned brown as the time increased. | `be572cd9-5cf8-427d-b4ca-d5e028cf7884` |
+| g06-06 | CHEMISTRY | Varma | #black fig-surface | When bidri alloy samples were left in a substitute bath at 80 Â°C for 5, 10, 15 and 20 minutes, the surface turned brown as the time increased. | `be572cd9-5cf8-427d-b4ca-d5e028cf7884` |
 | g06-07 | CHEMISTRY | Varma | #black fig-surface | Samples of bidri alloy held in a hot substitute bath for up to 20 minutes lost weight at a rate of 6.7 x 10-4 grams per second. | `61415bfb-e896-4f59-86a0-fc79c9fca41a` |
 | g06-08 | CHEMISTRY | Varma | #black fig-surface | Electron micrographs of test samples blackened in a substitute bath showed a loosely packed, needle-like structure close to that observed in Bidri samples. | `f2af4f71-432b-4c72-a5d4-52be7e4cad68` |
 | g07-01 | CHEMISTRY | La Niece | #answer fig-bath, #black fig-still-bright | In bidri's black bath the brass inlay stays unaffected like the silver, even though brass is also an alloy of zinc and copper, but with more copper than zinc. | `3bc6bdaa-992f-48f2-910c-38df09f18dac` |
@@ -87,15 +93,15 @@ Already held and quoted again: Varma's thesis, Rolla 2023, RUHS 2024, the 1987 a
 | g15-05 | CHEMISTRY | Rolla | #soil fig-clay-inside | X-ray fluorescence of a patinated bidri surface showed traces of sulphur, potassium, calcium and iron besides its zinc and copper. | `24da6000-709b-40b5-830e-71dc55ef2d87` |
 | g15-06 | GEOLOGY | Gairola | #soil fig-clay-inside | The part of Bidar's blackening earth that does not dissolve in water contains calcium carbonate and a sufficient quantity of iron. | `e97da4a4-923d-49a2-9b21-4f08b9f86db3` |
 | g17-01 | CHEMISTRY | La Niece | #soil fig-no-fort | One chemical substitute for the Bidar fort soil is a solution of 1 part potassium nitrate, 4 parts ammonium chloride and 1 part sodium chloride in hot water. | `091f4f7f-0487-4a04-86b1-9828a248d933` |
-| g17-02 | PROCESS | Varma | #soil fig-no-fort | Dipping bidri alloy for 2 minutes in a bath of potassium nitrate and ammonium chloride at 80 °C gave an unwanted rough surface, because the dissolving zinc left it porous. | `7bc3f362-94e2-4a15-8729-073aa9c05f5c` |
-| g17-03 | PROCESS | Varma | #soil fig-no-fort | Shortening the dip to 24 seconds in a substitute bath at 80 °C gave bidri alloy a finish similar to that of Bidri sand in both colour and roughness. | `e53432ae-eb9e-47df-ba4d-1e49dcc300c4` |
+| g17-02 | PROCESS | Varma | #soil fig-no-fort | Dipping bidri alloy for 2 minutes in a bath of potassium nitrate and ammonium chloride at 80 Â°C gave an unwanted rough surface, because the dissolving zinc left it porous. | `7bc3f362-94e2-4a15-8729-073aa9c05f5c` |
+| g17-03 | PROCESS | Varma | #soil fig-no-fort | Shortening the dip to 24 seconds in a substitute bath at 80 Â°C gave bidri alloy a finish similar to that of Bidri sand in both colour and roughness. | `e53432ae-eb9e-47df-ba4d-1e49dcc300c4` |
 | g17-04 | CHEMISTRY | Varma | #soil fig-no-fort | Treating the base metal with Bidri sand raised its surface copper from 4.94% to 17.28% by weight and its oxygen from 3.54% to 21.86%. | `65b66d99-1721-46ce-88f7-6d29fde0a95f` |
 | g17-05 | CHEMISTRY | Varma | #soil fig-no-fort | The surface made by a 24-second dip in a substitute bath held 18.91% copper, 60.57% zinc and 20.52% oxygen by weight, a composition similar to a sample treated with Bidri sand. | `a106368e-013e-48de-8273-fa1db22b0a6a` |
 | g17-06 | CHEMISTRY | Varma | #soil fig-no-fort | X-ray diffraction peaks from a substitute-bath sample stood in almost the same positions and intensities as those from a Bidri-sand sample, so the tester concluded the phases are similar. | `fe6ed2cc-1637-460d-b147-87994788f6f7` |
 | g17-07 | PROCESS | Varma | #soil fig-no-fort | To bring a laboratory finish still closer to bidri, one thesis proposes a viscous organic solution in place of water, to dissolve less zinc and give a smoother surface. | `11bb7e7d-5d87-4695-a128-78969e363952` |
 | g17-08 | PROCESS | Varma | #soil fig-no-fort | In tests of substitutes for Bidri sand, coconut oil was applied to the sample after the bath and left to dry for at least 24 hours. | `155ed5e3-aaca-4365-bd0e-5f3c9ba8d98b` |
 | g18-01 | PROCESS | La Niece | #casting fig-furnace, fig-flask | Bidri is cast by sand casting today, but earlier references describe it as being made by the lost-wax process. | `61921047-a748-41f1-92f6-2aef2cb5c11c` |
-| g18-02 | MATERIALS | Varma | #casting fig-furnace, fig-flask | To cast bidri test pieces, a mixture of 95% zinc and 5% copper was heated to 1200 °C, above the melting points given for copper, 1083 °C, and zinc, 420 °C. | `4d7e87f7-07b5-4ea3-b207-7b4ae8e57a52` |
+| g18-02 | MATERIALS | Varma | #casting fig-furnace, fig-flask | To cast bidri test pieces, a mixture of 95% zinc and 5% copper was heated to 1200 Â°C, above the melting points given for copper, 1083 Â°C, and zinc, 420 Â°C. | `4d7e87f7-07b5-4ea3-b207-7b4ae8e57a52` |
 | g18-03 | PROCESS | Craddock IJHS | #casting fig-furnace, fig-flask | Bidri is the only traditional casting process in South Asia for artistic or prestige items to use sand casting, one historian of metals writes. | `9fe89575-5aa9-4ccb-805b-fd317cd97d5f` |
 | g18-04 | PROCESS | Craddock IJHS | #casting fig-furnace, fig-flask | Claims that old bidri was cast by the lost wax process are judged less likely by one writer, because its simple vessels and boxes would be easy to cast in two-piece clay moulds or sand. | `d0424c2c-8a1b-44b4-9ad6-3a0bdc040389` |
 | g19-01 | PROCESS | V&A | #bench fig-groove | Small, neat, circular dents mapped in the inlay of a bidri box could, its examiners concluded, be where the metal had been hammered into the engravings. | `c2fe0606-76cd-4192-9a99-3ef586b55197` |
@@ -135,7 +141,7 @@ Already held and quoted again: Varma's thesis, Rolla 2023, RUHS 2024, the 1987 a
 
 | Question | Sides |
 |---|---|
-| How thick is the black? | 0.5 µm (`g08-01`); 3 µm (`g10-01`); 3 to 10 µm (held `5704d0a9`) |
+| How thick is the black? | 0.5 Âµm (`g08-01`); 3 Âµm (`g10-01`); 3 to 10 Âµm (held `5704d0a9`) |
 | Why black? | the four accounts above (`g08-05`, `g01-01`, held `4d03f226`, `3021ebdb`) |
 | What crystals? | simonkolleite, zincite, cuprite (held `056c39e4`); Zn5O12, Cu0.025Zn0.975, Mg(OH)2, MgO (`g09-03`) |
 | Must copper be 2 to 10%? | yes (held `50559522`); Lucknow over 20% (`g02-02`) |
@@ -148,9 +154,10 @@ RUHS also contradicts itself on tobacco (37 non-users in Table 2, 12 in the disc
 
 ## Corrections for the lead
 
-- **G01 in research-gaps.md:** the thesis's lines 270 to 383 are its literature survey, copied almost word for word from La Niece 2015. The dips of zinc sheet, with copper sulphate and of the 4% alloy, Table 1.1 and the amorphous copper are not the thesis's own tests; no fact here says they are. Never count the thesis and La Niece as two witnesses for `5704d0a9`, `45b5356c`, `056c39e4`, `764eedf7`, `4f87f22d`, `49b157d5`, `f4adfe25`, `26f84a7a`, `b0a25287`.
+- **G01 in research-gaps.md:** the thesis's lines 270 to 383 are its literature survey, mostly copied almost word for word from La Niece 2015, Table 1.1 included. The dips of a pure zinc sheet, of the sheet with copper sulphate and of the 4% alloy, and the "amorphous" copper, stand in that survey too but not in La Niece 2015; their first source was not traced (perhaps La Niece and Martin 1987). None is the thesis's own test. La Niece 2015 says the patina does not form on pure zinc, and that her own discs were about 7% copper. Never count the thesis and La Niece as two witnesses for `5704d0a9`, `45b5356c`, `056c39e4`, `764eedf7`, `4f87f22d`, `49b157d5`, `f4adfe25`, `26f84a7a`, `b0a25287`.
 - The thesis's own work: the four substitute baths, the nitrate steps, weight loss, the potential, the EDAX tables, XRD and FTIR comparisons.
 - Rolla's Table 3 (used against unused clay) is misaligned in the text: quote no value without the page image. Rolla lists no nitrogen for the clay; Gairola did find nitrate.
+- The site records the V&A paper as 2010 with authors "Victoria, Albert Museum, Online Museum, Web Team". It is Beardmore, Martin, McPhail and Chater, 2007: correct the source record before it is cited on the page.
 - Rolla calls Cu0.025Zn0.975 "cuprous oxide"; keep it in the paper's words.
 - Gairola's alloy figures (lead 1.65, copper 3.65, zinc 92.72%) are damaged in the scan's text; `g02-05` gives none.
 
@@ -162,7 +169,7 @@ RUHS also contradicts itself on tobacco (37 non-users in Table 2, 12 in the disc
 
 ## Gaps left
 
-- G07: no cause. G11: no vessel wall thickness found; only the 3 mm test alloys. G14: only Gairola's analysis. G16: nothing measured. G18: no source on why zinc is melted first, only the melting points (`g18-02`). G23: no fume or lead study of bidri makers. G01: the zinc-sheet dips need sending from La Niece and Martin 1987, which is closed.
+- G07: no cause. G11: no vessel wall thickness found; only the 3 mm test alloys. G14: only Gairola's analysis. G16: nothing measured. G18: no source on why zinc is melted first, only the melting points (`g18-02`). G23: no fume or lead study of bidri makers. G01: the zinc-sheet dips were not sent. They can go in now from the thesis as what its survey reports; the first source needs tracing.
 - **For a second wave, ready to send:** Gairola on copper sulphate alone and on iron oxide and calcium carbonate; Craddock 2013 (IJHS 48(1), `insa.nic.in/.../Vol48_1_1_PTCraddock.pdf`, reader works) on Deccan bidri and Chinese zinc, which would be one more new work; Craddock 2015 on the near-extinction and Hyderabad revival; the 20-minute weight loss table; the FTIR comparison; lead above 3% too high to come from ore; lack of research on Bidri workers.
 - Not tried: Giumlia-Mair 2020 (10.1016/j.aia.2020.10.001), Kharakwal and Gurjar 2006 (10.5334/aa.06112), Eaton 2023 (10.1080/09528822.2023.2273059), saltpetre earth works.
 
