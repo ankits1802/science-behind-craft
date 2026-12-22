@@ -32,7 +32,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 1. **A pale metal is made to look like night.** Zinc with a little copper is cast, smoothed and engraved, and silver is hammered into the cuts. At that moment the piece is almost all one pale colour: the drawing nearly disappears.
 2. **Then one bath develops the picture.** In a hot mix of earth and sal ammoniac the zinc alloy turns black and the silver does not. The same bath leaves pure zinc whitish-grey and does nothing to brass. The craft lives in a narrow window: zinc with 2 to 10 per cent copper.
-3. **Nobody has settled why it is black.** The crystals found most in the skin are white, white and reddish. One study infers black copper oxides; another scientist proposes needle-shaped grains that hold the light; a third group is reported to propose something else (G08). The skin is a few thousandths of a millimetre thick.
+3. **Nobody has settled why it is black.** The crystals found most in the skin are white, white and reddish. One study infers black copper oxides; another scientist proposes needle-shaped grains that hold the light; a third team, in 1998, proposes a finely dispersed phase like zinc oxide. The skin is a few thousandths of a millimetre thick.
 4. **At Bidar the chemical is a place.** The makers take earth from the ruins of the fort, taste it, and use it three or four times. The fort is protected, so the craft leans on ground it does not own. Yet other towns have made their black without that earth, and so has a laboratory.
 5. **The dates pull apart.** Families tell of a craftsman from the west and of fifteenth-century sultans. No piece or picture before about 1600 is known.
 6. **It travelled and came home.** Purnea, Murshidabad, Lucknow and Hyderabad each made it their own way. Today the names that carry it are Bidar's and Hyderabad's makers.
@@ -176,7 +176,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-five`
 
-- **Settled 2026-12-23. Stands.** Five sections, with photographs P04, P08, P09 beside them. The paired reading of zar buland and zar nashin is shown as a dispute. **Home facts:** `5fb19dde` `8592f27d` `011210bc` `7057d3fc` `53436a40` `81efeb0d` `7ea009d0` `8d2d009f` `6bf9c845` `b89867be`. **Also cites:** `da08c645` `c10a3994`.
+- **Settled 2026-12-23. Stands.** Five sections, with photographs P04, P08, P09 beside them. The paired reading of zar buland and zar nashin is shown as a dispute. **Home facts:** `5fb19dde` `8592f27d` `011210bc` `7057d3fc` `53436a40` `81efeb0d` `7ea009d0` `8d2d009f` `6bf9c845` `b89867be` `f88ce472`. **Also cites:** `da08c645` `c10a3994`.
 - **Shows:** the depth of each kind: wire in a line groove; sheet flush in a sunk field; low relief; high relief over lead; and silver as the ground with the design left black.
 - **Form:** one sectioned bar holding all five in a row, drawn once at one stated scale, each section tied to a photograph of a piece made that way (P04, P08, P09).
 - **Reader:** run a finger along the bar: a height line shows flush, raised, or sunk.
@@ -228,7 +228,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-brass`
 
-- **Settled 2026-12-23. Stands in part.** A dated row holding **only** pieces with a published fact, and P21b, P12, S5 as pictures of brass inlay. The claim that no two-metal piece was made after 1725 stands beside the brass base bought in 1851, as a disagreement. **Home facts:** `9fd61288` `f9bd4998` `cc917b24` `8bdc2792` `c66d682c` `7a433a4c` `0baf7884` `f88ce472`.
+- **Settled 2026-12-23. Stands in part.** A dated row holding **only** pieces with a published fact, and P21b, P12, S5 as pictures of brass inlay. The claim that no two-metal piece was made after 1725 stands beside the brass base bought in 1851, as a disagreement. **Home facts:** `9fd61288` `f9bd4998` `cc917b24` `8bdc2792` `c66d682c` `7a433a4c` `0baf7884`.
 - **Shows:** early pieces carry silver and brass; one scholar says two-metal bidri was not made after 1725; another source gives brass until the eighteenth century.
 - **Form:** dated museum pieces on a line of years, each a thumbnail marked silver, brass or both (D2), with the 1725 claim as a line across.
 - **Reader:** filter by metal; tap a piece that falls after the line.
@@ -460,7 +460,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-shelter`
 
-- **Settled 2026-12-23. Stands.** **It no longer falls back to `fig-rain`: `fig-rain` comes here.** The sheltered place, the salts and the reason offered (sunlight breaks nitrate down) are cited. The reason is a maker's, reported by a news site: say so. The district's twelve months of rain (D1) sit as a strip with the words "no source measures rain against nitrate here". **Home facts:** `49b157d5` `6dbcdd56` `2e0a15d1` `3c89382f` `f86b0745` `2dcb2e84`.
+- **Settled 2026-12-23. Stands in part.** **It no longer falls back to `fig-rain`: `fig-rain` comes here.** The sheltered place, the salts and the reason offered (sunlight breaks nitrate down) are cited. The reason is Rasheed Quadri's own, reported by one news site; no test of it was found. Write "Rasheed Quadri explains", though `2dcb2e84` is published without his name (an editor's text is in `research-settle.md`). The district's twelve months of rain (D1) sit as a strip with the words "no source measures rain against nitrate here". **Home facts:** `49b157d5` `6dbcdd56` `2e0a15d1` `3c89382f` `f86b0745` `2dcb2e84`.
 - **Shows:** nitrate forms in earth fouled by people and animals, and rain washes it out; under a roof it stays.
 - **Form:** two halves of one wall, one roofed and one open, under Bidar's own twelve months of rain (D1).
 - **Reader:** run the year; the open half loses its salt after June.
@@ -763,7 +763,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-map`
 
-- **Settled 2026-12-23. Stands in part.** One map with dated notes. No open file of the border before 1956 was found, so no old line is drawn. **Home facts:** `809caf6c` `22e4bd7f` `b4addab9` `e71c475c` `791a3300` `b290dc4f` `b4883bf3` `0cb4c732`.
+- **Settled 2026-12-23. Stands in part.** One map with dated notes. No open file of the border before 1956 was found, so no old line is drawn. **Home facts:** `809caf6c` `22e4bd7f` `b4addab9` `e71c475c` `791a3300`.
 - **Shows:** the GI's district, the town, and Hyderabad, before and after the states were redrawn in 1956.
 - **Form:** the site's own district map (Survey of India outline) with a switch for 1955 and 1957.
 - **Reader:** move the border; the makers' own movement follows as an arrow without a number unless one is cited.
@@ -776,7 +776,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-walls`
 
-- **Settled 2026-12-23. Stands.** Labels on P23, P23b, P23c. P23 is titled the Gunpowder Room by its photographer. The published fact speaks only of vaults below ground that seem meant for powder: do not say they are the same place. **Home facts:** `ceb8d73c` `98e5c22a` `8d07a601` `cca5c14d` `74f707f8`. **Also cites:** `0398786f`.
+- **Settled 2026-12-23. Stands.** Labels on P23, P23b, P23c. P23 is titled the Gunpowder Room by its photographer. The published fact speaks only of vaults below ground that seem meant for powder: do not say they are the same place. **Home facts:** `ceb8d73c` `98e5c22a` `8d07a601` `cca5c14d` `b290dc4f` `b4883bf3` `0cb4c732` `74f707f8`. **Also cites:** `0398786f`.
 - **Shows:** stone, mud and mortar in the fort, and which of them the craft can use.
 - **Form:** labels on P23, a wall seen near.
 - **Reader:** tap a material.
@@ -802,7 +802,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-chevron`
 
-- **Settled 2026-12-23. Stands.** P01 beside P24, with P25 as the third view. Both halves are cited: the tower's chevron tiles (Yazdani), and the chevron as the usual motif of Bidar's huqqas (the V&A's record of a Purnea base). No published fact says one copied the other. The Cleveland museum's note on its photograph does say the tower "echoes patterns on Bidri ware", but the reader cannot fetch it: see the list for the lead. **Home facts:** `6d41de0a`. **Also cites:** `c849c2bb`.
+- **Settled 2026-12-23. Stands in part.** P01 beside P24, with P25 as the third view. Both halves are cited: the tower's chevron tiles (Yazdani), and the chevron as the usual motif of Bidar's huqqas (the V&A's record of a Purnea base). **No published fact links the two, so the caption must not:** the reader sees two chevrons from one town, and that is all that is claimed. The Cleveland museum's note on its photograph does say the tower "echoes patterns on Bidri ware", but the reader cannot fetch it: see the list for the lead. **Home facts:** `6d41de0a`. **Also cites:** `c849c2bb`.
 - **Shows:** the museum's own remark that the pandan's pattern echoes the tiles of Mahmud Gawan's madrasa at Bidar.
 - **Form:** P24, a photograph of the tiled minaret, and P01, the pandan, with the zigzag outlined on both; P25, the 1890 print, as the third view.
 - **Reader:** slide one pattern over the other.
@@ -1157,7 +1157,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-inlay-kin`
 
-- **Settled 2026-12-23. Stands.** As planned; the stone half is cited from Agra's page. **Home facts:** `f725c420`. **Also cites:** `1bbc056a`.
+- **Settled 2026-12-23. Stands.** As planned; the stone half is cited from Agra's page. **Home facts:** `f725c420` `8c78c802` `44a25cc8`. **Also cites:** `1bbc056a`.
 - **Shows:** how bidri's wire and Agra's stone are held: by a hammered groove, and by glue.
 - **Form:** two sections at one scale, each from its own page's facts.
 - **Reader:** try to pull each inlay out.
@@ -1170,7 +1170,7 @@ Written 2026-12-22 by the storyboard lane. All 159 held facts were read whole. N
 
 `fig-metal-kin`
 
-- **Settled 2026-12-23. Stands in part.** Two kin, not three: shakudo (P37) and koftgari (P37b). Sulphur-blackened metal has no fact and is left out. **Home facts:** `8c78c802` `44a25cc8`. **Also cites:** `f725c420`.
+- **Settled 2026-12-23. Falls back.** **Folds into `fig-inlay-kin`**, first on the storyboard's own cut list. Its own two facts are on koftgari and on Arab and Persian inlay. Koftgari (P37b) becomes one card there. Shakudo (P37) becomes another, citing `81a1b4a3`: a black skin on another metal, compared with bidri in the science of the black. Sulphur-blackened metal has no fact and is left out.
 - **Shows:** other metals made black on purpose, and damascened steel (koftgari), and how each differs.
 - **Form:** three labelled museum photographs (P37) with one line each on what makes the black.
 - **Reader:** sort by "skin", "inlay", "sulphur".
@@ -1267,11 +1267,11 @@ Settled 2026-12-23.
 
 | Verdict | Count | Figures |
 |---|---|---|
-| Stands | 65 | `fig-bath`, `fig-pandan`, `fig-huqqa`, `fig-table`, `fig-motifs`, `fig-now`, `fig-five`, `fig-aftabi`, `fig-pad`, `fig-gold-last`, `fig-ruler`, `fig-kilo`, `fig-extras`, `fig-surface`, `fig-bath-parts`, `fig-heat`, `fig-lifted`, `fig-pale-crystals`, `fig-three-answers`, `fig-thin`, `fig-instruments`, `fig-where-soil`, `fig-shelter`, `fig-clay-inside`, `fig-soil-lives`, `fig-taste`, `fig-no-fort`, `fig-flask`, `fig-furnace`, `fig-hollow`, `fig-skin-off`, `fig-vanish`, `fig-bench`, `fig-groove`, `fig-wire`, `fig-freehand`, `fig-count-steps`, `fig-kalams`, `fig-file-life`, `fig-polish`, `fig-rust`, `fig-walls`, `fig-chevron`, `fig-two-clocks`, `fig-road`, `fig-exhibitions`, `fig-schools`, `fig-old-baths`, `fig-purnea`, `fig-five-families`, `fig-societies`, `fig-gi`, `fig-eighty`, `fig-words`, `fig-hands`, `fig-makers-count`, `fig-next`, `fig-what-if`, `fig-mirror`, `fig-inlay-kin`, `fig-terms`, `fig-ask`, `fig-differ`, `fig-sources`, `fig-pictures` |
-| Stands in part | 14 | `fig-brass`, `fig-dendrite`, `fig-zinc-road`, `fig-kit`, `fig-ageing`, `fig-map`, `fig-towns`, `fig-cost`, `fig-silver`, `fig-real`, `fig-exposure`, `fig-honours`, `fig-metal-kin`, `fig-languages` |
-| Falls back | 3 | `fig-still-bright`, `fig-rain`, `fig-first-picture` |
+| Stands | 63 | `fig-bath`, `fig-pandan`, `fig-huqqa`, `fig-table`, `fig-motifs`, `fig-now`, `fig-five`, `fig-aftabi`, `fig-pad`, `fig-gold-last`, `fig-ruler`, `fig-kilo`, `fig-extras`, `fig-surface`, `fig-bath-parts`, `fig-heat`, `fig-lifted`, `fig-pale-crystals`, `fig-three-answers`, `fig-thin`, `fig-instruments`, `fig-where-soil`, `fig-clay-inside`, `fig-soil-lives`, `fig-taste`, `fig-no-fort`, `fig-flask`, `fig-furnace`, `fig-hollow`, `fig-skin-off`, `fig-vanish`, `fig-bench`, `fig-groove`, `fig-wire`, `fig-freehand`, `fig-count-steps`, `fig-kalams`, `fig-file-life`, `fig-polish`, `fig-rust`, `fig-walls`, `fig-two-clocks`, `fig-road`, `fig-exhibitions`, `fig-schools`, `fig-old-baths`, `fig-purnea`, `fig-five-families`, `fig-societies`, `fig-gi`, `fig-eighty`, `fig-words`, `fig-hands`, `fig-makers-count`, `fig-next`, `fig-what-if`, `fig-mirror`, `fig-inlay-kin`, `fig-terms`, `fig-ask`, `fig-differ`, `fig-sources`, `fig-pictures` |
+| Stands in part | 15 | `fig-brass`, `fig-dendrite`, `fig-zinc-road`, `fig-shelter`, `fig-kit`, `fig-ageing`, `fig-map`, `fig-chevron`, `fig-towns`, `fig-cost`, `fig-silver`, `fig-real`, `fig-exposure`, `fig-honours`, `fig-languages` |
+| Falls back | 4 | `fig-still-bright`, `fig-rain`, `fig-first-picture`, `fig-metal-kin` |
 
-The page therefore draws 79 figures. No figure rests on a fact that is waiting for a reviewer.
+The page therefore draws 78 figures. No figure rests on a fact that is waiting for a reviewer.
 
 ## Where each central fact is told
 
@@ -1420,17 +1420,17 @@ Only Fig. 23 (`fig-three-answers`) may need canvas or WebGL. It rests as an SVG 
 
 ## Strong first, thin first to go
 
-The brief asks for few and strong. The page has 82 figures because the skill's gate asks for at least as many as Ajrakh (about 71). If a chapter is short, these go first, in this order: Fig. 76 (`fig-metal-kin`), Fig. 16 (`fig-zinc-road`), Fig. 62 (`fig-silver`), Fig. 47 (`fig-rust`), Fig. 49 (`fig-walls`), Fig. 65 (`fig-real`), Fig. 72 (`fig-next`). The seven on the wow list are never cut.
+The brief asks for few and strong. The page has 82 figures because the skill's gate asks for at least as many as Ajrakh (about 71). **Settled 2026-12-23:** Fig. 76 (`fig-metal-kin`) goes, into Fig. 75 (`fig-inlay-kin`). The other six stay: each has published facts of its own. If a chapter is short, these go first, in this order: Fig. 76 (`fig-metal-kin`), Fig. 16 (`fig-zinc-road`), Fig. 62 (`fig-silver`), Fig. 47 (`fig-rust`), Fig. 49 (`fig-walls`), Fig. 65 (`fig-real`), Fig. 72 (`fig-next`). The seven on the wow list are never cut.
 
 ## Shortfalls foreseen
 
-1. **The two key papers are closed.** Only the abstracts of La Niece and Martin (1987) and La Niece (2015) are held. Their measurements may stay out of reach.
+1. **One key paper is open to us now, one is closed.** La Niece (2015) was found in an archived copy and read whole. La Niece and Martin (1987) is still held as an abstract only, and so are Mulik (2022), Khan (2025) and Craddock (2005).
 2. **The paper on the origins (2023) is open by licence but its publisher refuses the reader.** Another copy or a supplied source is needed for G40.
 3. **No field photograph, film or scan.** The dip has one paper's photographs (P13). Casting and the furnace may have none; drawings carry them, and say they are drawn.
-4. **Climate, ecology and botany are empty today.** G61 and G73 to G75 look for them in sources that name bidri. The page does not pad them: Fig. 50 (`fig-rain`) and Fig. 27 (`fig-shelter`) stand only if a source ties them to the soil or the bench.
+4. **Climate, ecology and botany stay thin** (3, 5 and 4 facts). Settled 2026-12-23: Fig. 27 (`fig-shelter`) stands in part, on the soil. Fig. 50 (`fig-rain`) folds into it.
 5. **Health rests on one study** of mouths, not lungs.
 6. **The conservation chapter now has one seller's advice and museum tests that name bidri.** No conservator's treatment was found.
-7. **Three chapters stand mostly on gaps:** tools, keeping and body. If their gaps fail, tools joins the bench chapter, and keeping and body become one short chapter.
+7. **Tools, keeping and body.** Settled 2026-12-23. **Tools joins the bench chapter** as its last section, `#tools` kept as its address: ten facts from three works do not carry a chapter, and with the bench it has 41. **Keeping and body stay two chapters.** Each has a dozen facts of its own and they answer different questions. Both are short, and say what is not known.
 8. **The 1966 census is about Hyderabad.** Its figures for Bidar are second-hand and are named so.
 
 ## Build notes
